@@ -1,5 +1,5 @@
 """``connectors`` tool: what the user connected, which tool uses each, setup guides, and requests for missing services
-(REBUILD-PLAN §2.2, D2 §6.5). Replaces the per-connection guides that used to live in the session prompt section:
+Replaces the per-connection guides that used to live in the session prompt section:
 the section now only names what is connected; the recipes are capability-tree leaves (``accounts-<family>`` etc.) named
 by each connection's ``setupGuide`` (packages/protocol/connections.json ``setup_guide``; old names mapped by LEGACY_GUIDES).
 

@@ -1,6 +1,5 @@
 // Rules-of-hooks gate as a Vite plugin (eslint.config.mjs via scripts/hooks-lint.sh): a build of a client that ships the
 // shared UI lints its own sources plus @vixi/ui before bundling, so no build script or OTA publish can skip it. Used by
-// apps/mobile-cap (every Capacitor bundle: release-build.sh, publish-bundle.mjs, ios-sim.sh, android-debug.sh, `pnpm build`)
 // and apps/shell. apps/desktop lints in its package.json build instead. Seconds, cached.
 import { execFileSync } from "node:child_process";
 import path from "node:path";

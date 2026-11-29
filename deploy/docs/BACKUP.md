@@ -20,12 +20,12 @@ install -m 600 "$B/env" .env                # then use the old secrets
 ./vixi-ctl.sh compose exec -T postgres pg_restore -U vixi -d litellm --clean --if-exists < "$B/litellm.dump"
 project=$(sed -n 's/^COMPOSE_PROJECT_NAME=//p' .env); envid=$(sed -n 's/^VIXI_ENV_ID=//p' .env)
 docker volume create --label com.docker.compose.project="$project" --label com.docker.compose.volume=blobs "${project}_blobs"
-gunzip -c "$B/blobs.tar.gz" | docker run --rm -i -v "${project}_blobs:/v" busybox tar -C /v -xf -
+gunzip -c "$B/blobs.tar.gz" | docker run --rm -i -v "${project}_blobs:/v" busybox:1.37.0 tar -C /v -xf -
 for f in "$B"/instances/*.tar.gz; do
   [ -e "$f" ] || continue
   v=$(basename "$f" .tar.gz)
   docker volume create --label hermes.managed=control --label hermes.env="$envid" "$v"
-  gunzip -c "$f" | docker run --rm -i -v "$v:/v" busybox tar -C /v -xf -
+  gunzip -c "$f" | docker run --rm -i -v "$v:/v" busybox:1.37.0 tar -C /v -xf -
 done
 ./vixi-ctl.sh up
 ```

@@ -1,4 +1,4 @@
-"""Session event journal + event helpers for the session-chat stream (REBUILD-PLAN §2.1 patch 5, D9).
+"""Session event journal + event helpers for the session-chat stream.
 
 Installed at gateway/platforms/vixi_events.py by images/hermes-user/patches. Observation only: it never runs a
 tool or decides anything. Every event of ``/api/sessions/{id}/chat/stream`` gets a session-monotonic ``seq`` and

@@ -37,7 +37,7 @@ struct AskTutiIntent: AppIntent {
 // Calendar / Today intents. No App Group in this build, so both use UserDefaults.standard of the app process:
 // - "Add todo" appends to `tavix.pendingTodos` ([String]); JS drains it (PhoneKit.takePendingTodos) and POSTs /v1/todos
 //   with plannedFor = today.
-// - "What's next" reads `tavix.timeSnapshot` (JSON string, the WidgetSnapshot shape of apps/mobile-cap
+// - "What's next" reads `tavix.timeSnapshot` (JSON string, the shared WidgetSnapshot shape
 //   src/host/time-reminders.ts) that JS writes (PhoneKit.setTimeSnapshot) whenever events/todos refresh.
 let tavixPendingTodosKey = "tavix.pendingTodos"
 let tavixTimeSnapshotKey = "tavix.timeSnapshot"

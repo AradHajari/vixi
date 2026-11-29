@@ -87,7 +87,7 @@ PROVIDERS: dict[str, tuple[frozenset[str], str]] = {
     "twilio": (frozenset({"api.twilio.com"}), "https://api.twilio.com/2010-04-01"),
     # The school's own Canvas host comes from the saved connection (see _hosts).
     "canvas": (frozenset(), "/api/v1"),
-    # Custom API (REBUILD-PLAN §2.2): the user's own base URL + header template + key, saved in the vault; the only allowed
+    # Custom API: the user's own base URL + header template + key, saved in the vault; the only allowed
     # host is the base URL's, the header is the template with {secret} filled in (see _hosts, _custom_values, _send).
     "custom_api": (frozenset(), ""),
 }

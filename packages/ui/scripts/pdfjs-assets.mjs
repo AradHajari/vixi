@@ -5,7 +5,7 @@
 //   iccs/            the CMYK profile
 // They are served next to the app at /pdfjs/<pdfjs version>/ (pdf-assets.ts builds the same URL), so each version is
 // immutable and an upgrade never mixes files. Every host gets them without a manual step:
-//   - Vite builds (apps/shell, apps/desktop, apps/mobile-cap): the `pdfjsAssets()` plugin serves them in dev and copies
+//   - Vite builds (apps/shell, apps/desktop): the `pdfjsAssets()` plugin serves them in dev and copies
 //     them into the build output.
 //   - Next (apps/website): `node ../../packages/ui/scripts/pdfjs-assets.mjs public/pdfjs` runs before dev/build
 //     (public/pdfjs is git-ignored).

@@ -84,13 +84,26 @@ services:
       # Email is optional (magic links, invites): set RESEND_API_KEY and EMAIL_FROM in .env.
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       EMAIL_FROM: ${EMAIL_FROM:-}
-      # Optional sign-in / connection apps. Redirect URI: <PUBLIC_URL>/v1/oauth/callback/<provider>.
+      # Optional OAuth sign-in / connections.
+      # Connection callback: <PUBLIC_URL>/v1/oauth/callback/<provider>
+      # Google sign-in callback: <PUBLIC_URL>/v1/auth/oauth/google/callback
+      # Additional providers from services/control/src/env.ts can be added via compose.override.yml.
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      MICROSOFT_CLIENT_ID: ${MICROSOFT_CLIENT_ID:-}
+      MICROSOFT_CLIENT_SECRET: ${MICROSOFT_CLIENT_SECRET:-}
       GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
       GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
       SLACK_CLIENT_ID: ${SLACK_CLIENT_ID:-}
       SLACK_CLIENT_SECRET: ${SLACK_CLIENT_SECRET:-}
+      NOTION_CLIENT_ID: ${NOTION_CLIENT_ID:-}
+      NOTION_CLIENT_SECRET: ${NOTION_CLIENT_SECRET:-}
+      LINEAR_CLIENT_ID: ${LINEAR_CLIENT_ID:-}
+      LINEAR_CLIENT_SECRET: ${LINEAR_CLIENT_SECRET:-}
+      SPOTIFY_CLIENT_ID: ${SPOTIFY_CLIENT_ID:-}
+      SPOTIFY_CLIENT_SECRET: ${SPOTIFY_CLIENT_SECRET:-}
+      DROPBOX_CLIENT_ID: ${DROPBOX_CLIENT_ID:-}
+      DROPBOX_CLIENT_SECRET: ${DROPBOX_CLIENT_SECRET:-}
       # Models
       MODEL_PROXY_URL: http://model-proxy:4000
       LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?run ./install.sh first}

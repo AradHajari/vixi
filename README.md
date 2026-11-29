@@ -4,9 +4,12 @@
 [![Clients: Apache-2.0](https://img.shields.io/badge/clients-Apache--2.0-green)](LICENSE-APACHE)
 [![Docker](https://img.shields.io/badge/docker-amd64%20%7C%20arm64-2496ED?logo=docker&logoColor=white)](#quickstart)
 
-Vixi is an AI agent that does work for you. Each user gets a private sandbox with a shell, a browser and document tools.
-You can talk to it from the web, desktop and mobile apps, and it asks before it does anything risky. Run it on your own
-server with your own model keys, or use Vixi Cloud.
+Vixi is an AI agent that does work for you. Each user gets a private sandbox with a shell, a browser and document tools,
+protected by a tested per-workspace nftables firewall (with optional gVisor on Linux). You can talk to it from the web,
+desktop, mobile and browser extension apps, and it asks before it does anything risky. Run it on your own server with
+your own model keys or Ollama, or use [Vixi Cloud](https://tavix.dev).
+
+**[Documentation](https://tavix.dev/docs)** · **[Self-hosting guide](https://tavix.dev/docs/self-hosting)** · **[Architecture](https://tavix.dev/docs/architecture)** · **[Benchmarks](https://tavix.dev/docs/benchmarks)** · **[Downloads](https://tavix.dev/downloads)**
 
 ## Quickstart
 
@@ -24,7 +27,16 @@ domain, Vixi is available only on that computer, at http://localhost:8080. To re
 git clone --branch v0.1.0 --depth 1 https://github.com/AradHajari/vixi && cd vixi/deploy && less install.sh && ./install.sh
 ```
 
-Then use `./vixi-ctl.sh status`, `logs`, `backup`, `upgrade` and `doctor`.
+Then use `./vixi-ctl.sh status`, `logs`, `backup`, `upgrade` and `doctor` (which also probes live sandbox isolation).
+
+## Connecting your apps
+
+Every client discovers your server through `https://<your-domain>/.well-known/vixi.json`:
+
+- **Web app:** open your server's address directly in any browser.
+- **Desktop & mobile apps:** choose **Self-hosted server** on the sign-in screen and enter your server address.
+- **Browser extension:** open extension **Options → Server → Custom server**.
+- **Your own computer (`vixi-node`):** run `vixi-node login --server https://<your-domain>`.
 
 ## Architecture
 
@@ -56,7 +68,7 @@ flowchart LR
 | Models | Included in your plan | Your own keys, or a local Ollama server |
 | Billing | Subscription | None; you pay your model provider and your server |
 | Your data | On our servers | On your server (messages still go to the model provider you choose) |
-| Sandboxes | Managed | Docker on your server; gVisor recommended |
+| Sandboxes | Managed | Docker with a per-workspace nftables firewall verified before every start; optional gVisor on Linux |
 | Company sign-in (SAML, SCIM) | Available | Not included |
 
 Read [the security model](deploy/docs/SECURITY-MODEL.md) before you open a server to other people. See also
@@ -72,7 +84,6 @@ Railway cannot run the sandboxes ([why](deploy/templates/railway/README.md)).
 | `packages/` | protocol, client, ui and test servers |
 | `python/` | hermes_cloud (agent plugins), hermes_files (document tools), hermes_node (your own computer) |
 | `images/`, `deploy/` | container images and the self-host kit |
-| `evals/k6/` | load test for the edge |
 
 [CONTRIBUTING.md](CONTRIBUTING.md) explains how to build and test. Report vulnerabilities as [SECURITY.md](SECURITY.md)
 describes, never in a public issue.

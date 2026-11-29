@@ -1,7 +1,7 @@
 # hermes_files
 
 Document/media toolkit behind the `hermes_cloud_files` agent tools (contract: `docs/FILES.md` §3–4). It runs as one
-shared service container per worker (`images/hermes-files`, `scripts/worker-files-service.sh`; REBUILD-PLAN §2.9): the
+shared service container (`images/hermes-files`): the
 venv `/opt/files` (CPython 3.12) with the CLI `/opt/files/bin/hermes-files` and `hermes_files/server.py` on
 `172.17.0.1:8700`. Instances never run the CLI themselves: `hermes_cloud/hermes_plugin/files_client.py` POSTs
 `argv + input files` as a tar to `/v1/run` and gets the same one JSON object (plus the output files) back.

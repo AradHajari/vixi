@@ -1,4 +1,4 @@
--- Connector request hub (REBUILD-PLAN §2.2): services users ask Vixi to integrate; one row per (user, service).
+-- Connector request hub: services users ask Vixi to integrate; one row per (user, service).
 CREATE TABLE IF NOT EXISTS "connector_requests" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"user_id" uuid NOT NULL,

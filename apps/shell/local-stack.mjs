@@ -1,5 +1,5 @@
 // The local dev stack (scripts/dev up; ports in infra/dev/ENDPOINTS.md): the one place the web-built clients (apps/shell,
-// apps/desktop's UI, apps/mobile-cap) get its URLs. Native clients keep their own copy next to their staging/production hosts
+// apps/desktop's UI) get its URLs. Native clients keep their own copy next to their staging/production hosts
 // (desktop src-tauri/src/env.rs, macos TavixEnvironment, mobile app.config.ts) with the same ports and the same override:
 //   VIXI_LOCAL_HOST   the host the direct loopback ports are reached on (default localhost; 10.0.2.2 from an Android emulator
 //                     without `adb reverse`, a LAN IP for a phone).

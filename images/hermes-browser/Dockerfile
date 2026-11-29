@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-# hermes-browser: the per-worker read-only browser volume (REBUILD-PLAN §2.9, audit K2 §2).
+# hermes-browser: the shared read-only browser volume mounted into user workspaces.
 # chrome-headless-shell (Chrome for Testing) + node + agent-browser, built once per Chromium bump and copied
 # into the named volume `hermes-browser-<rev>` on every worker (scripts/browser-volume.sh). Instances mount it
 # at /opt/browser:ro; nothing of it is in the instance image. /opt/browser/lib carries libgbm + mesa-libgallium +

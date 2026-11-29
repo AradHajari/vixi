@@ -1,4 +1,4 @@
-// W5 connector request hub (REBUILD-PLAN §2.2, D2 §6.5): a user (or their instance, through the `connectors` tool) asks
+// Connector request hub: a user (or their instance, through the `connectors` tool) asks
 // for a service Vixi has no connector for; one row per (user, service); admin sees counts per service.
 // Once a request names a configured catalog connection (a deploy added it, or its OAuth app was set up), the minutely
 // sweep marks it available and tells the person who asked, once (sweepAvailableRequests).

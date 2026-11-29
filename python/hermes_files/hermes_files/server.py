@@ -1,4 +1,4 @@
-"""hermes-files as a shared HTTP service (REBUILD-PLAN §2.9): one container per worker, the instances talk to it
+"""hermes-files as a shared HTTP service: one container per host, and user workspaces talk to it
 through ``hermes_cloud.hermes_plugin.files_client``.
 
 ``GET /healthz`` → ``{"ok": true, "version"}``. ``POST /v1/run`` takes an uncompressed tar with ``argv.json`` (the

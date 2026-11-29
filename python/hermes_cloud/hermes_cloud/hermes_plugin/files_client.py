@@ -1,4 +1,4 @@
-"""Client for the per-worker ``hermes-files`` service (``hermes_files/server.py``, REBUILD-PLAN §2.9).
+"""Client for the shared ``hermes-files`` service (``hermes_files/server.py``).
 
 ``run(argv)`` keeps the toolkit's one-JSON-object contract: local input files in ``argv`` are streamed to the
 service in a tar, the outputs the caller asked for (``--out``, ``--out-dir``, the ``out`` positional of thumb/render3d,

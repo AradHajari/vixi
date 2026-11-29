@@ -1,5 +1,5 @@
 /* The base every host of the app shares (web shell, desktop, Capacitor): colours and the design system, the
-   bundled fonts (fonts.ts), Tailwind over the shared UI. Hosts add only their own chrome on top (desktop/src/shell.css, mobile-cap/src/native-chrome.css). */
+   bundled fonts (fonts.ts), Tailwind over the shared UI. Hosts add only their own chrome on top (desktop/src/shell.css). */
 @import "@vixi/ui/styles/globals.css";
 @import "@vixi/ui/styles/i18n.css";
 @import "tailwindcss";

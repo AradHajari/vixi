@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-# hermes-files: the per-worker document/media service (REBUILD-PLAN §2.9, audit K2 §2). The toolkit that used to be
+# hermes-files: the shared document and media processing service. The toolkit that used to be
 # baked into every hermes-user instance (LibreOffice, pandoc, tesseract, ffmpeg, the CPython 3.12 venv, the baked
 # STT/TTS models) now runs once per worker behind hermes_files/server.py; instances reach it through
 # hermes_cloud/hermes_plugin/files_client.py on 172.17.0.1:8700 (scripts/worker-files-service.sh).

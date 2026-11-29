@@ -240,7 +240,7 @@ export function timeCardOf(name: string, result: unknown): TimeCard | null {
   return typeof k === "string" && ["event", "events", "find_time", "todo", "todos", "plan_day", "automation", "automations"].includes(k) ? (c as TimeCard) : null;
 }
 
-// ---------- Siri "What's next" snapshot (same shape as apps/mobile-cap src/host/time-reminders.ts WidgetSnapshot) ----------
+// ---------- Siri "What's next" snapshot (same shape as apps/mobile src/host/time-reminders.ts WidgetSnapshot) ----------
 
 export interface TimeSnapshot {
   v: 1; updatedAt: string; signedIn: boolean; openTodos: number;

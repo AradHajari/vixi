@@ -9,7 +9,7 @@ Each ``p??_*.py`` module exposes ``apply(root) -> list[Path]`` (the files it rew
 
 ``MODULES`` are new files copied verbatim into the tree before the patches run (the patches import them):
 ``vixi_events.py`` for the session stream, ``vixi_cron_wake.py`` for the cron ticker (p05), ``vixi_swarm_events.py`` for swarm events on a live run (p09), ``vixi_bridge.py`` for direct calls to deferred tools (p05) and compact schemas in argument errors (p07), ``vixi_swarm.py`` for the delegate_task swarm seams (p08), ``vixi_session_search.py`` for full-text chat search (p11), ``vixi_session_edit.py`` for rewind / branch from a message (p12), ``vixi_model_lock.py`` for resetting a chat's model lock (p13), ``vixi_bg.py`` for background-process notices in Vixi chats (p15), ``vixi_interrupt.py`` for Send now (p16), ``vixi_detach.py`` for Send now's background turns (p19), ``vixi_runtime_lock.py`` for model-locked chats on the session-runner path (p20), ``vixi_memory_turn.py`` for memory sync of interrupted turns (p21), ``vixi_browser_*.py`` for the browser lifecycle ported from the
-page-builder runtime (REBUILD-PLAN D8, §2.3; images/hermes-user/patches/p07..p13).
+page-builder runtime (images/hermes-user/patches/p07..p13).
 """
 from __future__ import annotations
 
