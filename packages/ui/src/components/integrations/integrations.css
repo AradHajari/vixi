@@ -1,0 +1,60 @@
+/* Weather / map / location cards (components/integrations). Thread cards (.vc in chat.css); tokens only. */
+.ig-stack { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.ig-stack:first-child { margin-top: 0; }
+.ig-temp { flex: none; font-size: 34px; line-height: 1; font-weight: 300; letter-spacing: -0.02em; color: var(--text); }
+.ig-wx-tile { color: var(--accent); }
+.ig-wx-tile[data-wx="clear"], .ig-wx-tile[data-wx="partly"] { color: var(--warn); }
+.ig-facts { font-size: var(--fs-13); line-height: 18px; color: var(--muted); overflow-wrap: anywhere; }
+.ig-focus { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: color-mix(in oklab, var(--accent) 10%, transparent); font-size: var(--fs-14); line-height: 20px; }
+.ig-focus > svg { flex: none; color: var(--accent); }
+/* The next hours: one row that scrolls sideways on narrow screens, snapping per hour. */
+.ig-hours { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(44px, 1fr); gap: 4px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; padding: 2px 0; margin: 0 -4px; }
+.ig-hours::-webkit-scrollbar { display: none; }
+.ig-hour { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 2px; border-radius: 10px; scroll-snap-align: start; }
+.ig-hour:first-child { background: var(--hover); }
+.ig-hour-t { font-size: var(--fs-12); line-height: 16px; color: var(--muted); white-space: nowrap; }
+.ig-hour-v { font-size: var(--fs-14); font-weight: 500; }
+.ig-hour > svg { color: var(--text); }
+/* Days: name, glyph, rain, low, range bar, high (the bar spans the week's low..high, like a weather app). */
+.ig-day { gap: 10px; }
+.ig-day-name { flex: none; width: 56px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ig-day-icon { flex: none; color: var(--text); }
+.ig-day-rain { flex: none; width: 52px; font-size: var(--fs-12); color: var(--accent); text-align: end; }
+.ig-day-lo, .ig-day-hi { flex: none; width: 34px; text-align: end; font-variant-numeric: tabular-nums; }
+.ig-day-lo { color: var(--muted); }
+.ig-range { position: relative; flex: 1; min-width: 40px; height: 4px; border-radius: var(--r-full); background: color-mix(in oklab, var(--text) 8%, transparent); }
+.ig-range > span { position: absolute; top: 0; bottom: 0; border-radius: var(--r-full); background: linear-gradient(90deg, color-mix(in oklab, var(--accent) 70%, transparent), var(--warn)); }
+@container (max-width: 380px) { .ig-day-rain { display: none; } .ig-day-name { width: 44px; } .ig-temp { font-size: var(--fs-28); } }
+/* Map: drawn here (no tiles). */
+.ig-map { display: block; width: 100%; height: auto; aspect-ratio: 640 / 260; border-radius: 12px; overflow: hidden; }
+.ig-map-bg { fill: var(--hover); }
+.ig-grid { fill: none; stroke: var(--border); stroke-width: 1; opacity: 0.6; }
+.ig-casing { fill: none; stroke: var(--surface); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.ig-line { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: ig-draw 900ms var(--ease-out) 120ms forwards; }
+.ig-straight { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 2 8; stroke-linecap: round; }
+.ig-origin { fill: var(--surface); stroke: var(--accent); stroke-width: 5; }
+.ig-dest > circle:first-child { fill: var(--accent); stroke: var(--surface); stroke-width: 4; filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.25)); }
+.ig-dest-dot { fill: var(--surface); }
+.ig-place > circle { fill: var(--accent); stroke: var(--surface); stroke-width: 2.5; }
+.ig-place > text { fill: #fff; font-size: var(--fs-15); font-weight: 600; text-anchor: middle; font-variant-numeric: tabular-nums; }
+@keyframes ig-draw { to { stroke-dashoffset: 0; } }
+.ig-n { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: var(--r-full); background: var(--accent); color: #fff; font-size: var(--fs-11); font-weight: 600; }
+.ig-link { color: var(--text); text-decoration: none; }
+.ig-link:hover { text-decoration: underline; }
+.ig-wrap { white-space: normal; overflow-wrap: anywhere; }
+/* Steps fold under a quiet toggle; the height animates with grid rows (no jump). */
+.ig-steps-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 36px; font-size: var(--fs-14); font-weight: 500; color: var(--text); }
+.ig-chev { transition: transform var(--t-2) var(--ease-out); color: var(--muted); }
+.ig-steps-toggle[aria-expanded="true"] .ig-chev { transform: rotate(180deg); }
+.ig-steps-body { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--t-3) var(--ease-out), opacity var(--t-2) ease; }
+.ig-steps-body[data-open] { grid-template-rows: 1fr; opacity: 1; }
+.ig-steps-body > ol { min-height: 0; overflow: hidden; }
+/* Location consent. */
+.ig-loc { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; }
+.ig-ask-foot { justify-content: space-between; }
+.ig-fade { animation: vx-fade var(--t-2) ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .ig-line { animation: none; stroke-dashoffset: 0; }
+  .ig-chev, .ig-steps-body { transition: none; }
+  .ig-fade { animation: none; }
+}

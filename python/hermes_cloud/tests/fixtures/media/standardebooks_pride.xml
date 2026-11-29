@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet href="https://standardebooks.org/feeds/opds/style" type="text/xsl"?>
+	<feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:schema="http://schema.org/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">
+		<script xmlns="http://www.w3.org/1999/xhtml" src="https://standardebooks.org/scripts/xslt-polyfill.min.js"/>
+		<id>https://standardebooks.org/feeds/opds/all?query=pride&amp;page=1&amp;per-page=12</id>
+		<link href="https://standardebooks.org/feeds/opds/all?query=pride&amp;page=1&amp;per-page=12" rel="self" type="application/atom+xml;profile=opds-catalog; charset=utf-8"/>
+		<link rel="first" href="https://standardebooks.org/feeds/opds/all?query=pride&amp;page=1&amp;per-page=12" type="application/atom+xml;profile=opds-catalog; charset=utf-8"/>
+						<link rel="last" href="https://standardebooks.org/feeds/opds/all?query=pride&amp;page=1&amp;per-page=12" type="application/atom+xml;profile=opds-catalog; charset=utf-8"/>
+		<link rel="search" href="https://standardebooks.org/opensearch" type="application/opensearchdescription+xml" title="Standard Ebooks"/>
+		<link href="https://standardebooks.org/ebooks/ebooks?query=pride&amp;page=1&amp;per-page=12" rel="alternate" type="application/xhtml+xml"/>
+		<opensearch:totalResults>7</opensearch:totalResults>
+		<opensearch:startIndex>1</opensearch:startIndex>
+		<opensearch:itemsPerPage>12</opensearch:itemsPerPage>
+		<link href="https://standardebooks.org/feeds/opds" rel="start" type="application/atom+xml;profile=opds-catalog;kind=navigation; charset=utf-8"/>
+		<link href="https://standardebooks.org/feeds/opds/all" rel="http://opds-spec.org/crawlable" type="application/atom+xml;profile=opds-catalog;kind=acquisition; charset=utf-8"/>
+		<title>Search Results</title>
+		<subtitle>Results for “pride”</subtitle>
+		<icon>https://standardebooks.org/images/logo.png</icon>
+		<updated>2026-11-18T23:00:16Z</updated>
+		<author>
+			<name>Standard Ebooks</name>
+			<uri>https://standardebooks.org</uri>
+		</author>
+					<entry>
+	<id>https://standardebooks.org/ebooks/joseph-jacobs/indian-fairy-tales</id>
+	<dc:identifier>https://standardebooks.org/ebooks/joseph-jacobs/indian-fairy-tales</dc:identifier>
+	<title>Indian Fairy Tales</title>
+			<author>
+			<name>Joseph Jacobs</name>
+			<uri>https://standardebooks.org/ebooks/joseph-jacobs</uri>
+										<schema:sameAs>https://en.wikipedia.org/wiki/Joseph_Jacobs</schema:sameAs>
+										<schema:sameAs>https://id.loc.gov/authorities/names/n79065901.html</schema:sameAs>
+					</author>
+		<published>2021-03-25T17:02:30Z</published>
+	<dc:issued>2021-03-25T17:02:30Z</dc:issued>
+	<updated>2026-11-15T03:03:13Z</updated>
+	<dc:language>en-GB</dc:language>
+	<dc:publisher>Standard Ebooks</dc:publisher>
+	<rights>Public domain in the United States. Users located outside of the United States must check their local laws before using this ebook. Original content released to the public domain via the Creative Commons CC0 1.0 Universal Public Domain Dedication.</rights>
+	<summary type="text">A collection of fairy tales that exhibits India’s rich folk tale tradition.</summary>
+	<content type="html">&lt;p&gt;Although many readers might associate the term “fairy tales” with the Germanic or Celtic folk tale tradition—like in the stories collected by the Brothers Grimm—countries like India have their own rich history of fairy tales. Many of these tales, infused with a local flavor, bear a striking structural and thematic similarity to those with which Western readers are accustomed: moral allegories, talking animals, gambling incidents, and the like. &lt;a href=&quot;https://standardebooks.org/ebooks/joseph-jacobs&quot;&gt;Joseph Jacobs&lt;/a&gt; has carefully selected 29 fairy tales from the Jatakas, the &lt;i&gt;Fables of Bidpai&lt;/i&gt;, the &lt;i&gt;Tales of the Sun&lt;/i&gt;, the &lt;i&gt;Baluchi Folktales&lt;/i&gt;, the &lt;i&gt;Folktales of Kashmir&lt;/i&gt;, and other Sanskrit sources. These stories are a humorous and imaginative showcase of India’s rich fairy tale tradition.&lt;/p&gt;
+			&lt;p&gt;Joseph Jacobs was an Australian folklorist who devoted most of his career to collecting fairy tales from around the world. His collections on English fairy tales have immortalized stories such as “Jack and the Beanstalk,” “Goldilocks and the Three Bears,” “The Three Little Pigs,” “Jack the Giant Killer” and “The History of Tom Thumb.”&lt;/p&gt;</content>
+			<category scheme="http://purl.org/dc/terms/LCSH" term="Fairy Tales"/>
+			<category scheme="http://purl.org/dc/terms/LCSH" term="Fairy tales--India"/>
+			<category scheme="http://purl.org/dc/terms/LCSH" term="Folklore--India"/>
+				<category scheme="https://standardebooks.org/vocab/subjects" term="Children’s"/>
+			<category scheme="https://standardebooks.org/vocab/subjects" term="Shorts"/>
+		<link href="https://standardebooks.org/ebooks/joseph-jacobs/indian-fairy-tales/downloads/cover.jpg" rel="http://opds-spec.org/image" type="image/jpeg"/>
+	<link href="https://standardebooks.org/ebooks/joseph-jacobs/indian-fairy-tales/downloads/cover-thumbnail.jpg" rel="http://opds-spec.org/image/thumbnail" type="image/jpeg"/>
+	<link href="https://standardebooks.org/ebooks/joseph-jacobs/indian-fairy-tales" rel="alternate" title="This ebook’s page at Standard Ebooks" type="application/xhtml+xml"/>
+			<link href="https://standardebooks.org/ebooks/joseph-jacobs/indian-fairy-tales/downloads/joseph-jacobs_indian-fairy-tales.epub?source=feed" length="711264" rel="http://opds-spec.org/acquisition/open-access" title="Recommended compatible epub" type="application/epub+zip" />
+				<link href="https://standardebooks.org/ebooks/joseph-jacobs/indian-fairy-tales/downloads/joseph-jacobs_indian-fairy-tales_advanced.epub?source=feed" length="1072886" rel="http://opds-spec.org/acquisition/open-access" title="Advanced epub" type="application/epub+zip" />
+				<link href="https://standardebooks.org/ebooks/joseph-jacobs/indian-fairy-tales/downloads/joseph-jacobs_indian-fairy-tales.kepub.epub?source=feed" length="652724" rel="http://opds-spec.org/acquisition/open-access" title="Kobo Kepub epub" type="application/kepub+zip" />
+				<link href="https://standardebooks.org/ebooks/joseph-jacobs/indian-fairy-tales/downloads/joseph-jacobs_indian-fairy-tales.azw3?source=feed" length="772519" rel="http://opds-spec.org/acquisition/open-access" title="Amazon Kindle azw3" type="application/x-mobipocket-ebook" />
+				<link href="https://standardebooks.org/ebooks/joseph-jacobs/indian-fairy-tales/text/single-page" length="529072" rel="http://opds-spec.org/acquisition/open-access" title="XHTML" type="application/xhtml+xml" />
+	</entry>
+					<entry>
+	<id>https://standardebooks.org/ebooks/a-n-afanasyev/russian-folktales/leonard-a-magnus</id>
+	<dc:identifier>https://standardebooks.org/ebooks/a-n-afanasyev/russian-folktales/leonard-a-magnus</dc:identifier>
+	<title>Russian Folktales</title>
+			<author>
+			<name>A. N. Afanasyev</name>
+			<uri>https://standardebooks.org/ebooks/a-n-afanasyev</uri>
+							<schema:alternateName>Aleksandr Nikolaevich Afanasyev</schema:alternateName>
+										<schema:sameAs>https://en.wikipedia.org/wiki/Alexander_Afanasyev</schema:sameAs>
+										<schema:sameAs>https://id.loc.gov/authorities/names/n80061266.html</schema:sameAs>
+					</author>
+		<published>2024-08-18T03:14:13Z</published>
+	<dc:issued>2024-08-18T03:14:13Z</dc:issued>
+	<updated>2026-11-15T02:54:52Z</updated>
+	<dc:language>en-GB</dc:language>
+	<dc:publisher>Standard Ebooks</dc:publisher>
+	<rights>Public domain in the United States. Users located outside of the United States must check their local laws before using this ebook. Original content released to the public domain via the Creative Commons CC0 1.0 Universal Public Domain Dedication.</rights>
+	<summary type="text">A collection of Russian folktales compiled by A. N. Afanasyev, translated and edited by Leonard A. Magnus.</summary>
+	<content type="html">&lt;p&gt;&lt;i&gt;Russian Folktales&lt;/i&gt; (also translated as &lt;i&gt;Russian Fairy Tales&lt;/i&gt;) is a collection of folktales in the Russian language, collected and edited in the 19th century by folklorist &lt;a href=&quot;https://standardebooks.org/ebooks/a-n-afanasyev&quot;&gt;A. N. Afanasyev&lt;/a&gt;. Despite the title, these stories are not just Russian ones, but are also folk and fairy tales told by people from many eastern Slavic-speaking regions like Belarus and Ukraine.&lt;/p&gt;
+			&lt;p&gt;The stories in this collection focus both on pre-Christian elements like spirits and pagan entities, and Christian elements like saints, angels, and apostles, who appear as characters in some of the stories. References to God and liturgical practices abound.&lt;/p&gt;
+			&lt;p&gt;Although traditional tales like these don’t form a uniform and consistent corpus, some stock characters appear in several stories, like Koshchéy the Deathless, Iván Tsárevich, and Bába Yága.&lt;/p&gt;
+			&lt;p&gt;This edition is based on the 1916 translation by Leonard A. Magnus, who curated a selection of stories from Afanasyev’s original Russian edition. The Russian edition is much larger, with over five hundred stories in total.&lt;/p&gt;</content>
+			<category scheme="http://purl.org/dc/terms/LCSH" term="Folklore--Russia"/>
+				<category scheme="https://standardebooks.org/vocab/subjects" term="Fantasy"/>
+			<category scheme="https://standardebooks.org/vocab/subjects" term="Shorts"/>
+		<link href="https://standardebooks.org/ebooks/a-n-afanasyev/russian-folktales/leonard-a-magnus/downloads/cover.jpg" rel="http://opds-spec.org/image" type="image/jpeg"/>
+	<link href="https://standardebooks.org/ebooks/a-n-afanasyev/russian-folktales/leonard-a-magnus/downloads/cover-thumbnail.jpg" rel="http://opds-spec.org/image/thumbnail" type="image/jpeg"/>
+	<link href="https://standardebooks.org/ebooks/a-n-afanasyev/russian-folktales/leonard-a-magnus" rel="alternate" title="This ebook’s page at Standard Ebooks" type="application/xhtml+xml"/>
+			<link href="https://standardebooks.org/ebooks/a-n-afanasyev/russian-folktales/leonard-a-magnus/downloads/a-n-afanasyev_russian-folktales_leonard-a-magnus.epub?source=feed" length="1093108" rel="http://opds-spec.org/acquisition/open-access" title="Recommended compatible epub" type="application/epub+zip" />
+				<link href="https://standardebooks.org/ebooks/a-n-afanasyev/russian-folktales/leonard-a-magnus/downloads/a-n-afanasyev_russian-folktales_leonard-a-magnus_advanced.epub?source=feed" length="1021570" rel="http://opds-spec.org/acquisition/open-access" title="Advanced epub" type="application/epub+zip" />
+				<link href="https://standardebooks.org/ebooks/a-n-afanasyev/russian-folktales/leonard-a-magnus/downloads/a-n-afanasyev_russian-folktales_leonard-a-magnus.kepub.epub?source=feed" length="999553" rel="http://opds-spec.org/acquisition/open-access" title="Kobo Kepub epub" type="application/kepub+zip" />
+				<link href="https://standardebooks.org/ebooks/a-n-afanasyev/russian-folktales/leonard-a-magnus/downloads/a-n-afanasyev_russian-folktales_leonard-a-magnus.azw3?source=feed" length="1139145" rel="http://opds-spec.org/acquisition/open-access" title="Amazon Kindle azw3" type="application/x-mobipocket-ebook" />
+				<link href="https://standardebooks.org/ebooks/a-n-afanasyev/russian-folktales/leonard-a-magnus/text/single-page" length="724134" rel="http://opds-spec.org/acquisition/open-access" title="XHTML" type="application/xhtml+xml" />
+	</entry>
+					<entry>
+	<id>https://standardebooks.org/ebooks/langston-hughes/poetry</id>
+	<dc:identifier>https://standardebooks.org/ebooks/langston-hughes/poetry</dc:identifier>
+	<title>Poetry</title>
+			<author>
+			<name>Langston Hughes</name>
+			<uri>https://standardebooks.org/ebooks/langston-hughes</uri>
+							<schema:alternateName>James Mercer Langston Hughes</schema:alternateName>
+										<schema:sameAs>https://en.wikipedia.org/wiki/Langston_Hughes</schema:sameAs>
+										<schema:sameAs>https://id.loc.gov/authorities/names/n80014956.html</schema:sameAs>
+					</author>
+		<published>2024-01-11T22:18:02Z</published>
+	<dc:issued>2024-01-11T22:18:02Z</dc:issued>
+	<updated>2026-11-15T03:03:54Z</updated>
+	<dc:language>en-US</dc:language>
+	<dc:publisher>Standard Ebooks</dc:publisher>
+	<rights>Public domain in the United States. Users located outside of the United States must check their local laws before using this ebook. Original content released to the public domain via the Creative Commons CC0 1.0 Universal Public Domain Dedication.</rights>
+	<summary type="text">A collection of poems by Langston Hughes.</summary>
+	<content type="html">&lt;p&gt;&lt;a href=&quot;https://standardebooks.org/ebooks/langston-hughes&quot;&gt;Langston Hughes&lt;/a&gt; was a leading poet in the Harlem Renaissance and a pioneer in the form of jazz poetry. While working as a hotel busboy in Washington, D.C. in the early 1920s, he was “discovered” by fellow poet Vachel Lindsay, who helped publicize his work. In 1926 he published his first poetry collection, &lt;i&gt;The Weary Blues&lt;/i&gt;, which opens with one of his best-known poems, “The Negro Speaks of Rivers.” Themes he explores in his poetry include the lives of the Black working class, jazz and blues music, and race consciousness.&lt;/p&gt;
+			&lt;p&gt;This Standard Ebooks edition compiles all of the publicly accessible poems by Langston Hughes known to be in the U.S. public domain, which is limited to about the first decade of his work.&lt;/p&gt;</content>
+			<category scheme="http://purl.org/dc/terms/LCSH" term="African Americans--Poetry"/>
+				<category scheme="https://standardebooks.org/vocab/subjects" term="Poetry"/>
+		<link href="https://standardebooks.org/ebooks/langston-hughes/poetry/downloads/cover.jpg" rel="http://opds-spec.org/image" type="image/jpeg"/>
+	<link href="https://standardebooks.org/ebooks/langston-hughes/poetry/downloads/cover-thumbnail.jpg" rel="http://opds-spec.org/image/thumbnail" type="image/jpeg"/>
+	<link href="https://standardebooks.org/ebooks/langston-hughes/poetry" rel="alternate" title="This ebook’s page at Standard Ebooks" type="application/xhtml+xml"/>
+			<link href="https://standardebooks.org/ebooks/langston-hughes/poetry/downloads/langston-hughes_poetry.epub?source=feed" length="342504" rel="http://opds-spec.org/acquisition/open-access" title="Recommended compatible epub" type="application/epub+zip" />
+				<link href="https://standardebooks.org/ebooks/langston-hughes/poetry/downloads/langston-hughes_poetry_advanced.epub?source=feed" length="522694" rel="http://opds-spec.org/acquisition/open-access" title="Advanced epub" type="application/epub+zip" />
+				<link href="https://standardebooks.org/ebooks/langston-hughes/poetry/downloads/langston-hughes_poetry.kepub.epub?source=feed" length="415505" rel="http://opds-spec.org/acquisition/open-access" title="Kobo Kepub epub" type="application/kepub+zip" />
+				<link href="https://standardebooks.org/ebooks/langston-hughes/poetry/downloads/langston-hughes_poetry.azw3?source=feed" length="464425" rel="http://opds-spec.org/acquisition/open-access" title="Amazon Kindle azw3" type="application/x-mobipocket-ebook" />
+				<link href="https://standardebooks.org/ebooks/langston-hughes/poetry/text/single-page" length="314686" rel="http://opds-spec.org/acquisition/open-access" title="XHTML" type="application/xhtml+xml" />
+	</entry>
+					<entry>
+	<id>https://standardebooks.org/ebooks/ambrose-bierce/poetry</id>
+	<dc:identifier>https://standardebooks.org/ebooks/ambrose-bierce/poetry</dc:identifier>
+	<title>Poetry</title>
+			<author>
+			<name>Ambrose Bierce</name>
+			<uri>https://standardebooks.org/ebooks/ambrose-bierce</uri>
+							<schema:alternateName>Ambrose Gwinnett Bierce</schema:alternateName>
+										<schema:sameAs>https://en.wikipedia.org/wiki/Ambrose_Bierce</schema:sameAs>
+										<schema:sameAs>https://id.loc.gov/authorities/names/n79100683.html</schema:sameAs>
+					</author>
+		<published>2022-09-26T19:15:51Z</published>
+	<dc:issued>2022-09-26T19:15:51Z</dc:issued>
+	<updated>2026-11-15T02:54:48Z</updated>
+	<dc:language>en-US</dc:language>
+	<dc:publisher>Standard Ebooks</dc:publisher>
+	<rights>Public domain in the United States. Users located outside of the United States must check their local laws before using this ebook. Original content released to the public domain via the Creative Commons CC0 1.0 Universal Public Domain Dedication.</rights>
+	<summary type="text">A collection of Ambrose Bierce’s poetry.</summary>
+	<content type="html">&lt;p&gt;While better known for his short stories and his satirical &lt;i&gt;&lt;a href=&quot;https://standardebooks.org/ebooks/ambrose-bierce/the-devils-dictionary&quot;&gt;The Devil’s Dictionary&lt;/a&gt;&lt;/i&gt;, American journalist &lt;a href=&quot;https://standardebooks.org/ebooks/ambrose-bierce&quot;&gt;Ambrose Bierce&lt;/a&gt; was also a prolific writer of serious, comic, sentimental, and satirical poetry, verse, and epigrams.&lt;/p&gt;
+			&lt;p&gt;Bierce’s poetry contains similar themes as much of his other work. His bitter cynicism on human nature is exemplified in “Montefiore,” “Incurable,” and “The Man Born Blind.” Echoes of the American Civil War, in which Bierce fought for the Union, appear in works such as “At a ‘National Encampment,’ ” “The Death of Grant,” and “The Hesitating Veteran.” Religion is not spared, and he addresses it in “The Lord’s Prayer on a Coin,” “Religion,” and “Theosophistry.” He even wrote several short satirical dramas in verse, addressing, among other topics, Prohibition (“Metempsychosis”), the railroads (“The Birth of the Rail”), and Chinese expulsion in California (“ ‘Peaceful Expulsion’ ”). His poems such as “A Vision of Doom,” “Avalon,” “The Passing Show,” and “Invocation” (one of his most well-known poems) capture his metaphysical outlook and pessimism. He even pens a fine elegy to his cat in “In Memoriam.”&lt;/p&gt;
+			&lt;p&gt;This comprehensive collection contains much of Bierce’s poetical work from multiple sources: his early poems and epigrams published in &lt;i&gt;The Fiend’s Delight&lt;/i&gt; under his pseudonym “Dod Grile”; his poetry collections &lt;i&gt;Shapes of Clay&lt;/i&gt; and &lt;i&gt;Black Beetles in Amber&lt;/i&gt;, as edited and revised by him in his &lt;i&gt;Collected Works&lt;/i&gt;; his various “ante-mortem” epitaphs on individuals who had not yet died (“On Stone”); his collection of hundreds of epigrams, also published in his &lt;i&gt;Collected Works&lt;/i&gt;; and several uncollected poems, published in various newspapers.&lt;/p&gt;</content>
+			<category scheme="http://purl.org/dc/terms/LCSH" term="American poetry"/>
+				<category scheme="https://standardebooks.org/vocab/subjects" term="Poetry"/>
+		<link href="https://standardebooks.org/ebooks/ambrose-bierce/poetry/downloads/cover.jpg" rel="http://opds-spec.org/image" type="image/jpeg"/>
+	<link href="https://standardebooks.org/ebooks/ambrose-bierce/poetry/downloads/cover-thumbnail.jpg" rel="http://opds-spec.org/image/thumbnail" type="image/jpeg"/>
+	<link href="https://standardebooks.org/ebooks/ambrose-bierce/poetry" rel="alternate" title="This ebook’s page at Standard Ebooks" type="application/xhtml+xml"/>
+			<link href="https://standardebooks.org/ebooks/ambrose-bierce/poetry/downloads/ambrose-bierce_poetry.epub?source=feed" length="752929" rel="http://opds-spec.org/acquisition/open-access" title="Recommended compatible epub" type="application/epub+zip" />
+				<link href="https://standardebooks.org/ebooks/ambrose-bierce/poetry/downloads/ambrose-bierce_poetry_advanced.epub?source=feed" length="701541" rel="http://opds-spec.org/acquisition/open-access" title="Advanced epub" type="application/epub+zip" />
+				<link href="https://standardebooks.org/ebooks/ambrose-bierce/poetry/downloads/ambrose-bierce_poetry.kepub.epub?source=feed" length="763757" rel="http://opds-spec.org/acquisition/open-access" title="Kobo Kepub epub" type="application/kepub+zip" />
+				<link href="https://standardebooks.org/ebooks/ambrose-bierce/poetry/downloads/ambrose-bierce_poetry.azw3?source=feed" length="1513950" rel="http://opds-spec.org/acquisition/open-access" title="Amazon Kindle azw3" type="application/x-mobipocket-ebook" />
+				<link href="https://standardebooks.org/ebooks/ambrose-bierce/poetry/text/single-page" length="1545905" rel="http://opds-spec.org/acquisition/open-access" title="XHTML" type="application/xhtml+xml" />
+	</entry>
+					<entry>
+	<id>https://standardebooks.org/ebooks/o-henry/short-fiction</id>
+	<dc:identifier>https://standardebooks.org/ebooks/o-henry/short-fiction</dc:identifier>
+	<title>Short Fiction</title>
+			<author>
+			<name>O. Henry</name>
+			<uri>https://standardebooks.org/ebooks/o-henry</uri>
+										<schema:sameAs>https://en.wikipedia.org/wiki/O._Henry</schema:sameAs>
+										<schema:sameAs>https://id.loc.gov/authorities/names/n79071080.html</schema:sameAs>
+					</author>
+		<published>2020-03-23T23:34:12Z</published>
+	<dc:issued>2020-03-23T23:34:12Z</dc:issued>
+	<updated>2026-11-18T15:48:21Z</updated>
+	<dc:language>en-US</dc:language>
+	<dc:publisher>Standard Ebooks</dc:publisher>
+	<rights>Public domain in the United States. Users located outside of the United States must check their local laws before using this ebook. Original content released to the public domain via the Creative Commons CC0 1.0 Universal Public Domain Dedication.</rights>
+	<summary type="text">A collection of O. Henry short stories, ordered by date of publication.</summary>
+	<content type="html">&lt;p&gt;William Sydney Porter, known to readers as &lt;a href=&quot;https://standardebooks.org/ebooks/o-henry&quot;&gt;O. Henry&lt;/a&gt;, was a true raconteur. As a draftsman, a bank teller, a newspaper writer, a fugitive from justice in Central America, and a writer living in New York City, he told stories at each stop and about each stop. His stories are known for their vivid characters who come to life, and sometimes death, in only a few pages. But the most famous characteristic of O. Henry’s stories are the famous “twist” endings, where the outcome comes as a surprise both to the characters and the readers. O. Henry’s work was widely recognized and lauded, so much so that a few years after his death an award was founded in his name to recognize the best American short story (now stories) of the year.&lt;/p&gt;
+			&lt;p&gt;This collection gathers all of his available short stories that are in the U.S. public domain. They were published in various popular magazines of the time, as well as in the Houston &lt;i&gt;Post&lt;/i&gt;, where they were not attributed to him until many years after his death.&lt;/p&gt;</content>
+			<category scheme="http://purl.org/dc/terms/LCSH" term="Fiction"/>
+			<category scheme="http://purl.org/dc/terms/LCSH" term="Short stories, American"/>
+				<category scheme="https://standardebooks.org/vocab/subjects" term="Fiction"/>
+			<category scheme="https://standardebooks.org/vocab/subjects" term="Shorts"/>
+		<link href="https://standardebooks.org/ebooks/o-henry/short-fiction/downloads/cover.jpg" rel="http://opds-spec.org/image" type="image/jpeg"/>
+	<link href="https://standardebooks.org/ebooks/o-henry/short-fiction/downloads/cover-thumbnail.jpg" rel="http://opds-spec.org/image/thumbnail" type="image/jpeg"/>
+	<link href="https://standardebooks.org/ebooks/o-henry/short-fiction" rel="alternate" title="This ebook’s page at Standard Ebooks" type="application/xhtml+xml"/>
+			<link href="https://standardebooks.org/ebooks/o-henry/short-fiction/downloads/o-henry_short-fiction.epub?source=feed" length="3122882" rel="http://opds-spec.org/acquisition/open-access" title="Recommended compatible epub" type="application/epub+zip" />
+				<link href="https://standardebooks.org/ebooks/o-henry/short-fiction/downloads/o-henry_short-fiction_advanced.epub?source=feed" length="3594705" rel="http://opds-spec.org/acquisition/open-access" title="Advanced epub" type="application/epub+zip" />
+				<link href="https://standardebooks.org/ebooks/o-henry/short-fiction/downloads/o-henry_short-fiction.kepub.epub?source=feed" length="3426371" rel="http://opds-spec.org/acquisition/open-access" title="Kobo Kepub epub" type="application/kepub+zip" />
+				<link href="https://standardebooks.org/ebooks/o-henry/short-fiction/downloads/o-henry_short-fiction.azw3?source=feed" length="4377421" rel="http://opds-spec.org/acquisition/open-access" title="Amazon Kindle azw3" type="application/x-mobipocket-ebook" />
+				<link href="https://standardebooks.org/ebooks/o-henry/short-fiction/text/single-page" length="5664570" rel="http://opds-spec.org/acquisition/open-access" title="XHTML" type="application/xhtml+xml" />
+	</entry>
+					<entry>
+	<id>https://standardebooks.org/ebooks/washington-irving/the-sketchbook-of-geoffrey-crayon-gent</id>
+	<dc:identifier>https://standardebooks.org/ebooks/washington-irving/the-sketchbook-of-geoffrey-crayon-gent</dc:identifier>
+	<title>The Sketchbook of Geoffrey Crayon, Gent.</title>
+			<author>
+			<name>Washington Irving</name>
+			<uri>https://standardebooks.org/ebooks/washington-irving</uri>
+										<schema:sameAs>https://en.wikipedia.org/wiki/Washington_Irving</schema:sameAs>
+										<schema:sameAs>https://id.loc.gov/authorities/names/n79005645.html</schema:sameAs>
+					</author>
+		<published>2018-02-12T06:10:18Z</published>
+	<dc:issued>2018-02-12T06:10:18Z</dc:issued>
+	<updated>2026-11-15T03:09:53Z</updated>
+	<dc:language>en-US</dc:language>
+	<dc:publisher>Standard Ebooks</dc:publisher>
+	<rights>Public domain in the United States. Users located outside of the United States must check their local laws before using this ebook. Original content released to the public domain via the Creative Commons CC0 1.0 Universal Public Domain Dedication.</rights>
+	<summary type="text">A collection of 34 essays and short stories, including “The Legend of Sleepy Hollow” and “Rip Van Winkle.”</summary>
+	<content type="html">&lt;p&gt;Initially published throughout 1819 and 1820, &lt;i&gt;The Sketchbook&lt;/i&gt; is a collection of 34 essays and short stories, collected and ordered according to the Author’s Revised Edition published in 1848. &lt;i&gt;The Sketchbook&lt;/i&gt; is the first publication to use &lt;a href=&quot;https://standardebooks.org/ebooks/washington-irving&quot;&gt;Irving’s&lt;/a&gt; pseudonym Geoffrey Crayon, which he would carry into later works.&lt;/p&gt;
+			&lt;p&gt;The stories vary in nature, from the comical “The Mutability of Literature” to the eerie and seemingly supernatural “The Legend of Sleepy Hollow,” but the personality of their narrator, Geoffrey Crayon, connects the stories and attracts their readers. Some stories are written on American topics, forming the need for separate American and English editions, and others consist of English life and landscape, written from the perspective of living in England for a time.&lt;/p&gt;
+			&lt;p&gt;Two of the stories, “The Legend of Sleepy Hollow” and “Rip Van Winkle,” are Irving’s most well-known works, and are presented as posthumous writings of fictional Dutch historian Diedrich Knickerbocker. From these stories came the iconic characters Rip Van Winkle, Ichabod Crane, and the Headless Horseman.&lt;/p&gt;</content>
+			<category scheme="http://purl.org/dc/terms/LCSH" term="Irving, Washington, 1783-1859--Travel--England"/>
+			<category scheme="http://purl.org/dc/terms/LCSH" term="England--Social life and customs--19th century"/>
+			<category scheme="http://purl.org/dc/terms/LCSH" term="Fantasy fiction, American"/>
+			<category scheme="http://purl.org/dc/terms/LCSH" term="Hudson River Valley (N.Y. and N.J.)--Fiction"/>
+			<category scheme="http://purl.org/dc/terms/LCSH" term="Americans--England--History--19th century"/>
+			<category scheme="http://purl.org/dc/terms/LCSH" term="Catskill Mountains Region (N.Y.)--Fiction"/>
+				<category scheme="https://standardebooks.org/vocab/subjects" term="Fantasy"/>
+			<category scheme="https://standardebooks.org/vocab/subjects" term="Shorts"/>
+		<link href="https://standardebooks.org/ebooks/washington-irving/the-sketchbook-of-geoffrey-crayon-gent/downloads/cover.jpg" rel="http://opds-spec.org/image" type="image/jpeg"/>
+	<link href="https://standardebooks.org/ebooks/washington-irving/the-sketchbook-of-geoffrey-crayon-gent/downloads/cover-thumbnail.jpg" rel="http://opds-spec.org/image/thumbnail" type="image/jpeg"/>
+	<link href="https://standardebooks.org/ebooks/washington-irving/the-sketchbook-of-geoffrey-crayon-gent" rel="alternate" title="This ebook’s page at Standard Ebooks" type="application/xhtml+xml"/>
+			<link href="https://standardebooks.org/ebooks/washington-irving/the-sketchbook-of-geoffrey-crayon-gent/downloads/washington-irving_the-sketchbook-of-geoffrey-crayon-gent.epub?source=feed" length="889009" rel="http://opds-spec.org/acquisition/open-access" title="Recommended compatible epub" type="application/epub+zip" />
+				<link href="https://standardebooks.org/ebooks/washington-irving/the-sketchbook-of-geoffrey-crayon-gent/downloads/washington-irving_the-sketchbook-of-geoffrey-crayon-gent_advanced.epub?source=feed" length="821465" rel="http://opds-spec.org/acquisition/open-access" title="Advanced epub" type="application/epub+zip" />
+				<link href="https://standardebooks.org/ebooks/washington-irving/the-sketchbook-of-geoffrey-crayon-gent/downloads/washington-irving_the-sketchbook-of-geoffrey-crayon-gent.kepub.epub?source=feed" length="773088" rel="http://opds-spec.org/acquisition/open-access" title="Kobo Kepub epub" type="application/kepub+zip" />
+				<link href="https://standardebooks.org/ebooks/washington-irving/the-sketchbook-of-geoffrey-crayon-gent/downloads/washington-irving_the-sketchbook-of-geoffrey-crayon-gent.azw3?source=feed" length="1009749" rel="http://opds-spec.org/acquisition/open-access" title="Amazon Kindle azw3" type="application/x-mobipocket-ebook" />
+				<link href="https://standardebooks.org/ebooks/washington-irving/the-sketchbook-of-geoffrey-crayon-gent/text/single-page" length="920214" rel="http://opds-spec.org/acquisition/open-access" title="XHTML" type="application/xhtml+xml" />
+	</entry>
+					<entry>
+	<id>https://standardebooks.org/ebooks/jane-austen/pride-and-prejudice</id>
+	<dc:identifier>https://standardebooks.org/ebooks/jane-austen/pride-and-prejudice</dc:identifier>
+	<title>Pride and Prejudice</title>
+			<author>
+			<name>Jane Austen</name>
+			<uri>https://standardebooks.org/ebooks/jane-austen</uri>
+										<schema:sameAs>https://en.wikipedia.org/wiki/Jane_Austen</schema:sameAs>
+										<schema:sameAs>https://id.loc.gov/authorities/names/n79032879.html</schema:sameAs>
+					</author>
+		<published>2014-05-25T00:00:00Z</published>
+	<dc:issued>2014-05-25T00:00:00Z</dc:issued>
+	<updated>2026-11-15T03:02:19Z</updated>
+	<dc:language>en-GB</dc:language>
+	<dc:publisher>Standard Ebooks</dc:publisher>
+	<rights>Public domain in the United States. Users located outside of the United States must check their local laws before using this ebook. Original content released to the public domain via the Creative Commons CC0 1.0 Universal Public Domain Dedication.</rights>
+	<summary type="text">A Regency-era novel of manners in which five women try to adjust to their new neighbor, an eligible gentleman.</summary>
+	<content type="html">&lt;p&gt;&lt;i&gt;Pride and Prejudice&lt;/i&gt; may today be one of &lt;a href=&quot;https://standardebooks.org/ebooks/jane-austen&quot;&gt;Jane Austen’s&lt;/a&gt; most enduring novels, having been widely adapted to stage, screen, and other media since its publication in 1813. The novel tells the tale of five unmarried sisters and how their lives change when a wealthy eligible bachelor moves in to their neighborhood.&lt;/p&gt;</content>
+			<category scheme="http://purl.org/dc/terms/LCSH" term="England--Fiction"/>
+			<category scheme="http://purl.org/dc/terms/LCSH" term="Young women--Fiction"/>
+			<category scheme="http://purl.org/dc/terms/LCSH" term="Love stories"/>
+			<category scheme="http://purl.org/dc/terms/LCSH" term="Sisters--Fiction"/>
+			<category scheme="http://purl.org/dc/terms/LCSH" term="Domestic fiction"/>
+			<category scheme="http://purl.org/dc/terms/LCSH" term="Courtship--Fiction"/>
+			<category scheme="http://purl.org/dc/terms/LCSH" term="Social classes--Fiction"/>
+				<category scheme="https://standardebooks.org/vocab/subjects" term="Fiction"/>
+		<link href="https://standardebooks.org/ebooks/jane-austen/pride-and-prejudice/downloads/cover.jpg" rel="http://opds-spec.org/image" type="image/jpeg"/>
+	<link href="https://standardebooks.org/ebooks/jane-austen/pride-and-prejudice/downloads/cover-thumbnail.jpg" rel="http://opds-spec.org/image/thumbnail" type="image/jpeg"/>
+	<link href="https://standardebooks.org/ebooks/jane-austen/pride-and-prejudice" rel="alternate" title="This ebook’s page at Standard Ebooks" type="application/xhtml+xml"/>
+			<link href="https://standardebooks.org/ebooks/jane-austen/pride-and-prejudice/downloads/jane-austen_pride-and-prejudice.epub?source=feed" length="831932" rel="http://opds-spec.org/acquisition/open-access" title="Recommended compatible epub" type="application/epub+zip" />
+				<link href="https://standardebooks.org/ebooks/jane-austen/pride-and-prejudice/downloads/jane-austen_pride-and-prejudice_advanced.epub?source=feed" length="823315" rel="http://opds-spec.org/acquisition/open-access" title="Advanced epub" type="application/epub+zip" />
+				<link href="https://standardebooks.org/ebooks/jane-austen/pride-and-prejudice/downloads/jane-austen_pride-and-prejudice.kepub.epub?source=feed" length="802471" rel="http://opds-spec.org/acquisition/open-access" title="Kobo Kepub epub" type="application/kepub+zip" />
+				<link href="https://standardebooks.org/ebooks/jane-austen/pride-and-prejudice/downloads/jane-austen_pride-and-prejudice.azw3?source=feed" length="974161" rel="http://opds-spec.org/acquisition/open-access" title="Amazon Kindle azw3" type="application/x-mobipocket-ebook" />
+				<link href="https://standardebooks.org/ebooks/jane-austen/pride-and-prejudice/text/single-page" length="861844" rel="http://opds-spec.org/acquisition/open-access" title="XHTML" type="application/xhtml+xml" />
+	</entry>
+			</feed>

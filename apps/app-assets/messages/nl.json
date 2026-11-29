@@ -1,0 +1,288 @@
+{
+  "common": {
+    "language": {
+      "label": "Taal",
+      "button": "Taal wijzigen. Huidige taal: {language}"
+    },
+    "theme": {
+      "toDark": "Donkere modus aanzetten",
+      "toLight": "Lichte modus aanzetten"
+    },
+    "status": {
+      "soon": "Binnenkort",
+      "soonSr": ": binnenkort",
+      "comingSoon": "Binnenkort",
+      "beta": "Bèta",
+      "available": "Beschikbaar",
+      "live": "Live",
+      "pending": "Wordt ingericht",
+      "preview": "Preview"
+    },
+    "skipToContent": "Naar de inhoud",
+    "loading": "Laden",
+    "close": "Sluiten",
+    "tryAgain": "Opnieuw proberen",
+    "more": "{label}: meer",
+    "media": {
+      "pause": "Animatie pauzeren",
+      "play": "Animatie afspelen"
+    }
+  },
+  "brandMark": {
+    "mascot": {
+      "wave": "Vixi zwaait gedag",
+      "hello2": "Vixi zegt hoi",
+      "code": "Vixi programmeert op een laptop",
+      "calendar": "Vixi houdt een agenda vast",
+      "mail": "Vixi sorteert een stapel post",
+      "chat": "Vixi chat in tekstballonnen",
+      "travel": "Vixi met een koffer en een instapkaart",
+      "pay": "Vixi houdt een betaalkaart vast",
+      "devices": "Vixi verbonden met een telefoon, een laptop en een horloge",
+      "memory": "Vixi denkt aan je favoriete dingen",
+      "sleep": "Vixi slaapt onder de maan",
+      "celebrate": "Vixi viert feest",
+      "branch": "Vixi houdt een codebranch vast",
+      "shop": "Vixi met een boodschappentas",
+      "voice": "Vixi belt met een telefoon",
+      "idea": "Vixi heeft een goed idee",
+      "shield": "Vixi met een beveiligingsschild",
+      "read": "Vixi leest een boek",
+      "build": "Vixi met een bouwhelm en bouwtekeningen",
+      "music": "Vixi luistert muziek met een koptelefoon",
+      "morning": "Vixi met een ochtendkoffie in de zon",
+      "heart": "Vixi knuffelt een groot hart",
+      "peek": "Vixi gluurt over de rand",
+      "point": "Vixi wijst",
+      "approve": "Vixi met een groen vinkje"
+    }
+  },
+  "auth": {
+    "layout": {
+      "body": "Vixi werkt in je apps en doet taken voor je. Vixi vraagt eerst voordat er namens jou iets wordt gestuurd of betaald.",
+      "privacy": "Privacy",
+      "terms": "Voorwaarden",
+      "status": "Status"
+    },
+    "signin": {
+      "meta": {
+        "title": "Inloggen",
+        "description": "Log in bij Vixi AI en ga verder waar je met Vixi was gebleven."
+      },
+      "og": {
+        "eyebrow": "Inloggen",
+        "title": "Welkom terug.",
+        "subtitle": "Ga verder waar je met Vixi was gebleven."
+      },
+      "title": "Welkom terug",
+      "sub": "Log in om terug te gaan naar je chats, koppelingen en geheugen.",
+      "submit": "Inloggen",
+      "switch": "Nieuw bij Vixi? <link>Maak een account aan</link>"
+    },
+    "signup": {
+      "meta": {
+        "title": "Maak je Vixi aan",
+        "description": "Maak je Vixi AI-account aan en leer Vixi kennen, je persoonlijke AI-agent. Begin gratis, geen creditcard nodig."
+      },
+      "title": "Maak je Vixi aan",
+      "sub": "We zetten je eigen privé-Vixi voor je klaar. Dat duurt zo’n 30 seconden.",
+      "submit": "Maak mijn Vixi aan",
+      "switch": "Heb je Vixi al? <link>Inloggen</link>",
+      "agree": "Door verder te gaan ga je akkoord met de <terms>Voorwaarden</terms> en het <privacy>Privacybeleid</privacy>.",
+      "og": {
+        "eyebrow": "Start met Vixi",
+        "title": "Maak je Vixi aan.",
+        "subtitle": "Begin gratis. Geen creditcard nodig."
+      },
+      "subPlans": "We zetten je eigen privé-Vixi klaar. Dat duurt ongeveer 30 seconden."
+    },
+    "form": {
+      "unreachable": "Vixi is nu niet bereikbaar. Controleer je verbinding en probeer het opnieuw.",
+      "retry": "Opnieuw",
+      "apple": "Doorgaan met Apple",
+      "google": "Doorgaan met Google",
+      "or": "of",
+      "method": "Inlogmethode",
+      "password": "Wachtwoord",
+      "emailCode": "Code per e-mail",
+      "name": "Naam",
+      "namePlaceholder": "Alex Morgan",
+      "email": "E-mail",
+      "emailPlaceholder": "jij@voorbeeld.nl",
+      "forgot": "Wachtwoord vergeten?",
+      "passwordNew": "Minstens 8 tekens",
+      "passwordCurrent": "Je wachtwoord",
+      "codeSent": "We hebben een code van 6 cijfers gestuurd naar <strong>{email}</strong>.",
+      "codeResent": "We hebben een nieuwe code gestuurd naar <strong>{email}</strong>. Eerdere codes werken niet meer.",
+      "code": "Code",
+      "devCode": "Alleen staging: je code is <mono>{value}</mono>",
+      "otherEmail": "Ander e-mailadres gebruiken",
+      "resend": "Stuur een nieuwe code",
+      "sendCode": "Stuur me een code",
+      "plan": "Abonnement",
+      "planFree": "Intelligentie: {level}. Gratis, geen creditcard nodig.",
+      "planTrial": "Intelligentie: {level}. 1 maand gratis proberen, daarna {price}{period}. Hierna voeg je een kaart toe; zeg je op vóór het einde van de proefperiode, dan betaal je niets.",
+      "continueTrial": "Verder naar gratis proefperiode",
+      "invite": "Je bent uitgenodigd voor het team van een bedrijf op Vixi AI. Log in of maak een account met het e-mailadres waar de uitnodiging naartoe ging.",
+      "sso": {
+        "button": "Inloggen met SSO",
+        "help": "Vul je werkmail in. We sturen je naar de inlogpagina van je bedrijf.",
+        "submit": "Verder met SSO",
+        "none": "{domain} gebruikt geen single sign-on met Vixi AI. Log in met je wachtwoord of een code per e-mail.",
+        "required": "Je bedrijf laat je inloggen met single sign-on. Ga verder met SSO.",
+        "back": "Andere manieren om in te loggen"
+      },
+      "startTrial": "Verder naar gratis proefperiode",
+      "passkey": "Inloggen met een passkey",
+      "passkeyFailed": "Je passkey kon niet worden gebruikt. Probeer het opnieuw of log op een andere manier in.",
+      "signedOut": "Je bent op dit apparaat uitgelogd. Log opnieuw in om verder te gaan.",
+      "accountDeleted": "Je account en de bijbehorende gegevens zijn verwijderd.",
+      "resetLink": "Wachtwoord opnieuw instellen",
+      "reset": {
+        "title": "Wachtwoord opnieuw instellen",
+        "sub": "We mailen je een code. Vul die in met een nieuw wachtwoord en je bent ingelogd.",
+        "newPassword": "Nieuw wachtwoord",
+        "submit": "Wachtwoord instellen en inloggen",
+        "back": "Terug naar inloggen"
+      },
+      "errors": {
+        "emailInvalid": "Vul een volledig e-mailadres in, zoals name@example.com.",
+        "passwordShort": "Gebruik minstens 8 tekens voor je wachtwoord.",
+        "wrongPassword": "Dit e-mailadres en wachtwoord horen niet bij elkaar. Probeer het opnieuw of gebruik een code per e-mail.",
+        "codeFormat": "Vul de code van 6 cijfers uit de e-mail in.",
+        "codeWrong": "Die code klopt niet. Kijk in de nieuwste e-mail van Vixi AI.",
+        "codeExpired": "Die code is verlopen. Vraag een nieuwe code aan.",
+        "codeAttempts": "Te veel pogingen. Vraag een nieuwe code aan.",
+        "emailTaken": "Er is al een account met dit e-mailadres. Log in.",
+        "nameInvalid": "Vul een naam in van maximaal 80 tekens.",
+        "tooMany": "Te veel pogingen. Wacht een minuut en probeer het opnieuw.",
+        "checkFields": "Controleer wat je hebt ingevuld en probeer het opnieuw."
+      }
+    },
+    "callback": {
+      "meta": {
+        "title": "Inloggen"
+      },
+      "signingIn": "Je wordt ingelogd…",
+      "failed": "Inloggen is niet gelukt",
+      "missingCode": "Deze inloglink mist de code. Probeer opnieuw in te loggen.",
+      "back": "Terug naar inloggen"
+    },
+    "work": {
+      "eyebrow": "Vixi AI for Work · {plan}-abonnement",
+      "plans": {
+        "team": "Team",
+        "business": "Business"
+      },
+      "signupTitle": "Maak je account",
+      "signinTitle": "Log in om verder te gaan",
+      "sub": "Begin met je eigen account. Daarna maak je het team van je bedrijf aan en nodig je je collega's uit."
+    },
+    "edu": {
+      "choice": "Ik ben…",
+      "role": {
+        "student": "Leerling/student",
+        "teacher": "Docent"
+      },
+      "title": {
+        "student": "Begin met leren met Vixi",
+        "teacher": "Nakijken en plannen met Vixi"
+      },
+      "sub": {
+        "student": "Maak van je aantekeningen, slides en foto’s flashcards, quizzen en een studieplanning. Gratis voor leerlingen en studenten.",
+        "teacher": "Voeg een stapel handgeschreven werk toe en Vixi stelt de cijfers voor volgens je rubric, zodat jij ze alleen nog controleert. Quizzen en werkbladen maak je ook in de chat."
+      }
+    }
+  },
+  "copy": {
+    "copy": "Kopiëren",
+    "copied": "Gekopieerd"
+  },
+  "plans": {
+    "aria": "{name}-abonnement",
+    "interval": {
+      "aria": "Factuurperiode",
+      "month": "Maandelijks",
+      "year": "Jaarlijks",
+      "yearSave": "2 maanden gratis"
+    },
+    "freePrice": "Gratis",
+    "freeNote": "voor altijd",
+    "perMonth": "/maand",
+    "perYear": "/jaar",
+    "yearlyNote": "Maar {monthly}/maand · bespaar {saving}",
+    "monthlyNote": "of {yearly}/jaar (2 maanden gratis)",
+    "intelligence": "Intelligentie: {level}",
+    "popular": "Populairst",
+    "ctaFree": "Aan de slag",
+    "ctaFreeNote": "Geen creditcard nodig",
+    "ctaTrial": "Probeer 1 maand gratis",
+    "ctaTrialNote": "Kaart nodig · altijd opzegbaar",
+    "items": {
+      "free": {
+        "tagline": "Je eigen Vixi, elke dag.",
+        "intelligence": "Dagelijks",
+        "features": [
+          "Je eigen privé-Vixi in de cloud",
+          "Web-app en Android-app (iPhone binnenkort)",
+          "Alle koppelingen",
+          "Betalen in de chat, altijd met jouw goedkeuring"
+        ]
+      },
+      "plus": {
+        "tagline": "Slimmere hulp voor meer van je dag.",
+        "intelligence": "Slimmer",
+        "features": [
+          "Alles uit Free",
+          "Voorrang bij wekken"
+        ]
+      },
+      "pro": {
+        "tagline": "De krachtigste Vixi.",
+        "intelligence": "Krachtigst",
+        "features": [
+          "Alles uit Plus",
+          "Altijd-aan-optie (Keep awake)",
+          "Best-of-two-programmeren",
+          "Meerdere computers",
+          "Nieuwe functies eerder en voorrang bij support"
+        ]
+      }
+    }
+  },
+  "browserSetup": {
+    "chromeDownloadTitle": "Download Vixi AI for Chrome.",
+    "chromeDownload": "Download de extensie (.zip)",
+    "chromeAddTitle": "Voeg hem toe aan Chrome.",
+    "chromeAdd": "Pak het bestand uit. Open <code>chrome://extensions</code>, zet <b>Ontwikkelaarsmodus</b> aan (rechtsboven), klik op <b>Uitgepakte extensie laden</b> en kies de uitgepakte map.",
+    "chromeCopy": "Kopieer chrome://extensions",
+    "chromeConnectTitle": "Koppel.",
+    "chromeConnect": "Klik op het pictogram van de extensie in de werkbalk (zet het vast via het puzzelstukmenu) → <b>Connect</b>, en dan op <b>Allow</b> in het tabblad dat opent.",
+    "safariInstallTitle": "Download Vixi AI voor Mac.",
+    "safariInstall": "Open de app en log in met dit account. Hij maakt zelf verbinding.",
+    "safariDownload": "Downloaden voor Mac",
+    "safariEnableTitle": "Zet Safari aan in de Vixi AI-app.",
+    "safariEnable": "Open in de app <b>Koppelingen → Safari</b> en zet <b>Vixi mag Safari gebruiken</b> aan.",
+    "safariAllowTitle": "Sta het toe in Safari.",
+    "safariAllow": "Safari → <b>Settings → Advanced</b> → zet <b>“Show features for web developers”</b> aan. Zet daarna in het tabblad <b>Developer</b> <b>“Allow JavaScript from Apple Events”</b> aan.",
+    "safariFirst": "De eerste keer dat Vixi Safari gebruikt, vraagt macOS of <b>Vixi AI Computer Use</b> Safari mag bedienen: klik op <b>OK</b>.",
+    "safariSettings": "Gemist? <b>Systeeminstellingen → Privacy en beveiliging → Automatisering → Vixi AI Computer Use</b> → zet <b>Safari</b> aan.",
+    "safariOpenSettings": "Automatiseringsinstellingen openen",
+    "safariSwitch": "Vixi mag Safari gebruiken",
+    "safariHelperOff": "Je kunt dit aanzetten zodra Vixi AI deze Mac heeft gekoppeld.",
+    "vixiChromeTitle": "Geen extensie? Gebruik een Vixi Chrome-venster.",
+    "vixiChromeBody": "Vixi opent een eigen Chrome-venster op deze computer en werkt daarin. Log één keer in op sites in dat venster en je blijft ingelogd. Je gewone Chrome, de wachtwoorden en tabbladen daarin blijven onaangeroerd.",
+    "vixiChromeSwitch": "Vixi een eigen Chrome-venster laten openen",
+    "vixiChromeHelperOff": "Je kunt dit aanzetten zodra Vixi AI klaar is met het verbinden van deze computer.",
+    "chromeStoreTitle": "Voeg Vixi AI toe vanuit de Chrome Web Store.",
+    "chromeStoreButton": "Open de Chrome Web Store",
+    "chromeBrowsers": "Werkt hetzelfde in Edge, Brave en Arc.",
+    "chromeManual": "Of installeer het handmatig"
+  },
+  "brand": {
+    "tagline": "Maak kennis met Vixi, de AI die dingen gedaan krijgt.",
+    "oneLiner": "Vixi is een AI-assistent van Vixi AI. Vixi werkt in je apps en op je apparaten, onthoudt wat je leuk vindt en doet taken voor je: draait je codeeragents, betaalt met jouw goedkeuring, boekt vluchten, plant afspraken en beantwoordt e-mail.",
+    "boilerplate": "Vixi AI maakt Vixi, een AI-assistent die in je apps en op je apparaten werkt. Vixi koppelt met GitHub, Slack, Gmail, Google Agenda, WhatsApp, Telegram, Signal, Spotify en je computer, en doet daarin taken voor je. Bij het coderen draait Vixi je eigen Claude Code of Codex: Vixi schrijft de prompt, beoordeelt het werk en stuurt je de pull request. Vixi onthoudt je mensen en voorkeuren in elke chat en op elk apparaat, en je kunt elke herinnering bekijken, aanpassen en verwijderen. Vixi betaalt met jouw goedkeuring, boekt vluchten, plant afspraken en schrijft concept-e-mails. Gratis om mee te beginnen, op het web en op Android.",
+    "beta": "Vixi is in openbare bèta"
+  }
+}

@@ -1,0 +1,12 @@
+refactor the whole codebase to use async await
+rename getUser to fetchUser everywhere
+migrate this project from javascript to typescript
+upgrade the app from react 17 to react 19
+move all the api calls into a services folder
+replace moment.js with date-fns across the project
+convert all class components to hooks
+split this 3000 line file into modules
+migrate from pages router to app router
+switch the project from npm to pnpm and fix the imports
+update every endpoint to the new auth middleware
+port this flask app to fastapi

@@ -1,0 +1,288 @@
+{
+  "common": {
+    "language": {
+      "label": "语言",
+      "button": "更改语言。当前语言：{language}"
+    },
+    "theme": {
+      "toDark": "切换到深色模式",
+      "toLight": "切换到浅色模式"
+    },
+    "status": {
+      "soon": "即将",
+      "soonSr": "：即将推出",
+      "comingSoon": "即将推出",
+      "beta": "测试版",
+      "available": "可用",
+      "live": "已上线",
+      "pending": "待设置",
+      "preview": "预览"
+    },
+    "skipToContent": "跳到正文",
+    "loading": "正在加载",
+    "close": "关闭",
+    "tryAgain": "重试",
+    "more": "{label}：更多",
+    "media": {
+      "pause": "暂停动画",
+      "play": "播放动画"
+    }
+  },
+  "brandMark": {
+    "mascot": {
+      "wave": "挥手打招呼的 Vixi",
+      "hello2": "说你好的 Vixi",
+      "code": "在笔记本电脑上写代码的 Vixi",
+      "calendar": "拿着日历的 Vixi",
+      "mail": "整理一叠信件的 Vixi",
+      "chat": "在对话气泡里聊天的 Vixi",
+      "travel": "带着行李箱和登机牌的 Vixi",
+      "pay": "拿着支付卡的 Vixi",
+      "devices": "连接着手机、笔记本电脑和手表的 Vixi",
+      "memory": "想着你喜欢的东西的 Vixi",
+      "sleep": "在月亮下睡觉的 Vixi",
+      "celebrate": "正在庆祝的 Vixi",
+      "branch": "拿着代码分支的 Vixi",
+      "shop": "拎着购物袋的 Vixi",
+      "voice": "在打电话的 Vixi",
+      "idea": "有了好点子的 Vixi",
+      "shield": "拿着安全盾牌的 Vixi",
+      "read": "正在看书的 Vixi",
+      "build": "戴着安全帽、拿着图纸的 Vixi",
+      "music": "戴着耳机听音乐的 Vixi",
+      "morning": "在阳光下喝早晨咖啡的 Vixi",
+      "heart": "抱着一颗大爱心的 Vixi",
+      "peek": "从边缘探头的 Vixi",
+      "point": "用手指着的 Vixi",
+      "approve": "带着绿色对勾的 Vixi"
+    }
+  },
+  "auth": {
+    "layout": {
+      "body": "Vixi 在你的应用之间工作，替你完成任务。以你的名义发送或付款前，它会先问你。",
+      "privacy": "隐私",
+      "terms": "条款",
+      "status": "服务状态"
+    },
+    "signin": {
+      "meta": {
+        "title": "登录",
+        "description": "登录 Vixi AI，接着和 Vixi 继续之前的事。"
+      },
+      "og": {
+        "eyebrow": "登录",
+        "title": "欢迎回来。",
+        "subtitle": "接着和 Vixi 继续之前的事。"
+      },
+      "title": "欢迎回来",
+      "sub": "登录后回到你的聊天、连接和记忆。",
+      "submit": "登录",
+      "switch": "第一次用 Vixi？<link>创建账号</link>"
+    },
+    "signup": {
+      "meta": {
+        "title": "创建你的 Vixi",
+        "description": "创建 Vixi AI 账号，认识你的个人 AI 智能体 Vixi。免费开始，无需绑卡。"
+      },
+      "title": "创建你的 Vixi",
+      "sub": "我们会为你准备一个专属的私人 Vixi，大约只需 30 秒。",
+      "submit": "创建我的 Vixi",
+      "switch": "已经有 Vixi 了？<link>登录</link>",
+      "agree": "继续即表示你同意<terms>条款</terms>和<privacy>隐私政策</privacy>。",
+      "og": {
+        "eyebrow": "获取 Vixi",
+        "title": "创建你的 Vixi。",
+        "subtitle": "免费开始，无需绑卡。"
+      },
+      "subPlans": "我们会为你准备专属的私人 Vixi，大约需要 30 秒。"
+    },
+    "form": {
+      "unreachable": "暂时无法连接 Vixi。请检查网络后重试。",
+      "retry": "重试",
+      "apple": "通过 Apple 继续",
+      "google": "通过 Google 继续",
+      "or": "或",
+      "method": "登录方式",
+      "password": "密码",
+      "emailCode": "邮箱验证码",
+      "name": "姓名",
+      "namePlaceholder": "Alex Morgan",
+      "email": "邮箱",
+      "emailPlaceholder": "you@example.com",
+      "forgot": "忘记密码？",
+      "passwordNew": "至少 8 个字符",
+      "passwordCurrent": "你的密码",
+      "codeSent": "我们已向 <strong>{email}</strong> 发送了 6 位验证码。",
+      "codeResent": "我们已向 <strong>{email}</strong> 发送了新的验证码。之前的验证码已失效。",
+      "code": "验证码",
+      "devCode": "仅限测试环境：你的验证码是 <mono>{value}</mono>",
+      "otherEmail": "使用其他邮箱",
+      "resend": "发送新验证码",
+      "sendCode": "通过邮件发送验证码",
+      "plan": "方案",
+      "planFree": "{level}智能。免费，无需绑卡。",
+      "planTrial": "{level}智能。1 个月免费试用，之后 {price}{period}。下一步需要添加银行卡；试用结束前随时取消，不会扣费。",
+      "continueTrial": "继续开始免费试用",
+      "invite": "你受邀加入 Vixi AI 上的公司团队。请使用收到邀请的邮箱登录或创建账号。",
+      "sso": {
+        "button": "使用 SSO 登录",
+        "help": "输入你的工作邮箱，我们会带你前往公司的登录页面。",
+        "submit": "通过 SSO 继续",
+        "none": "{domain} 未在 Vixi AI 上启用单点登录。请用密码或邮件验证码登录。",
+        "required": "你的公司要求使用单点登录。请通过 SSO 继续。",
+        "back": "其他登录方式"
+      },
+      "startTrial": "继续免费试用",
+      "passkey": "使用通行密钥登录",
+      "passkeyFailed": "无法使用你的通行密钥。请重试，或用其他方式登录。",
+      "signedOut": "你已在此设备上退出登录。请重新登录以继续。",
+      "accountDeleted": "你的账号及其数据已删除。",
+      "resetLink": "重置密码",
+      "reset": {
+        "title": "重置密码",
+        "sub": "我们会通过邮件发送验证码。输入验证码和新密码即可登录。",
+        "newPassword": "新密码",
+        "submit": "设置密码并登录",
+        "back": "返回登录"
+      },
+      "errors": {
+        "emailInvalid": "请输入完整的邮箱地址，例如 name@example.com。",
+        "passwordShort": "密码至少需要 8 个字符。",
+        "wrongPassword": "邮箱和密码不匹配。请重试，或使用邮件验证码。",
+        "codeFormat": "请输入邮件中的 6 位验证码。",
+        "codeWrong": "验证码不正确。请查看 Vixi AI 发来的最新邮件。",
+        "codeExpired": "验证码已过期。请发送新验证码。",
+        "codeAttempts": "尝试次数过多。请发送新验证码。",
+        "emailTaken": "该邮箱已有账户。请直接登录。",
+        "nameInvalid": "请输入不超过 80 个字符的名字。",
+        "tooMany": "尝试次数过多。请等一分钟后再试。",
+        "checkFields": "请检查你输入的内容，然后重试。"
+      }
+    },
+    "callback": {
+      "meta": {
+        "title": "正在登录"
+      },
+      "signingIn": "正在为你登录…",
+      "failed": "登录未完成",
+      "missingCode": "这个登录链接缺少验证码。请重新登录。",
+      "back": "返回登录"
+    },
+    "work": {
+      "eyebrow": "Vixi AI for Work · {plan} 方案",
+      "plans": {
+        "team": "Team",
+        "business": "商务"
+      },
+      "signupTitle": "创建账号",
+      "signinTitle": "登录以继续",
+      "sub": "先创建你自己的账号。接下来你会创建公司团队并邀请同事。"
+    },
+    "edu": {
+      "choice": "我是…",
+      "role": {
+        "student": "学生",
+        "teacher": "教师"
+      },
+      "title": {
+        "student": "和 Vixi 一起开始学习",
+        "teacher": "和 Vixi 一起批改和备课"
+      },
+      "sub": {
+        "student": "把你的笔记、幻灯片和照片变成抽认卡、测验和学习计划。学生免费。",
+        "teacher": "附上一摞手写作业，Vixi 按你的评分标准起草分数，由你来审核。测验和练习卷也能在聊天里做。"
+      }
+    }
+  },
+  "copy": {
+    "copy": "复制",
+    "copied": "已复制"
+  },
+  "plans": {
+    "aria": "{name} 方案",
+    "interval": {
+      "aria": "计费周期",
+      "month": "按月",
+      "year": "按年",
+      "yearSave": "免 2 个月费用"
+    },
+    "freePrice": "免费",
+    "freeNote": "永久免费",
+    "perMonth": "/月",
+    "perYear": "/年",
+    "yearlyNote": "每月仅 {monthly} · 省 {saving}",
+    "monthlyNote": "或 {yearly}/年（免 2 个月费用）",
+    "intelligence": "{level}智能",
+    "popular": "最受欢迎",
+    "ctaFree": "开始使用",
+    "ctaFreeNote": "无需绑卡",
+    "ctaTrial": "开始 1 个月免费试用",
+    "ctaTrialNote": "需绑卡 · 随时取消",
+    "items": {
+      "free": {
+        "tagline": "你专属的 Vixi，每天相伴。",
+        "intelligence": "日常",
+        "features": [
+          "云端专属的私人 Vixi",
+          "网页版和 Android 应用（iPhone 即将推出）",
+          "全部连接",
+          "聊天内付款，始终需你批准"
+        ]
+      },
+      "plus": {
+        "tagline": "更聪明的帮手，照顾你一天中的更多事。",
+        "intelligence": "进阶",
+        "features": [
+          "包含 Free 的全部内容",
+          "优先唤醒"
+        ]
+      },
+      "pro": {
+        "tagline": "最强大的 Vixi。",
+        "intelligence": "最强",
+        "features": [
+          "包含 Plus 的全部内容",
+          "常驻运行选项（保持唤醒）",
+          "二选一择优编程",
+          "多台电脑",
+          "抢先体验新功能和优先支持"
+        ]
+      }
+    }
+  },
+  "browserSetup": {
+    "chromeDownloadTitle": "下载 Vixi AI for Chrome。",
+    "chromeDownload": "下载扩展程序（.zip）",
+    "chromeAddTitle": "添加到 Chrome。",
+    "chromeAdd": "解压文件。打开 <code>chrome://extensions</code>，开启右上角的<b>开发者模式</b>，点击<b>加载已解压的扩展程序</b>，然后选择解压后的文件夹。",
+    "chromeCopy": "复制 chrome://extensions",
+    "chromeConnectTitle": "连接。",
+    "chromeConnect": "点击工具栏中的扩展程序图标（可在拼图菜单中固定）→ <b>Connect</b>，然后在打开的标签页中点击 <b>Allow</b>。",
+    "safariInstallTitle": "获取 Mac 版 Vixi AI。",
+    "safariInstall": "打开它，并用这个账号登录。它会自动连接。",
+    "safariDownload": "下载 Mac 版",
+    "safariEnableTitle": "在 Vixi AI 应用中开启 Safari。",
+    "safariEnable": "在应用中打开<b>连接 → Safari</b>，开启<b>允许 Vixi 使用 Safari</b>。",
+    "safariAllowTitle": "在 Safari 中允许。",
+    "safariAllow": "Safari → <b>Settings → Advanced</b> → 开启 <b>“Show features for web developers”</b>。然后在 <b>Developer</b> 标签中，开启 <b>“Allow JavaScript from Apple Events”</b>。",
+    "safariFirst": "Vixi 第一次使用 Safari 时，macOS 会询问是否允许 <b>Vixi AI Computer Use</b> 控制 Safari：点击<b>OK</b>。",
+    "safariSettings": "如果错过了：<b>系统设置 → 隐私与安全性 → 自动化 → Vixi AI Computer Use</b> → 打开 <b>Safari</b>。",
+    "safariOpenSettings": "打开自动化设置",
+    "safariSwitch": "允许 Vixi 使用 Safari",
+    "safariHelperOff": "Vixi AI 连接好这台 Mac 后即可开启。",
+    "vixiChromeTitle": "不想装扩展？使用 Vixi Chrome 窗口。",
+    "vixiChromeBody": "Vixi 会在这台电脑上打开自己的 Chrome 窗口并在其中操作。在该窗口里登录网站一次，之后会保持登录。你日常使用的 Chrome 及其密码和标签页都不会被动到。",
+    "vixiChromeSwitch": "允许 Vixi 打开自己的 Chrome 窗口",
+    "vixiChromeHelperOff": "Vixi AI 连接好这台电脑后即可开启。",
+    "chromeStoreTitle": "从 Chrome 应用商店添加 Vixi AI。",
+    "chromeStoreButton": "打开 Chrome 应用商店",
+    "chromeBrowsers": "在 Edge、Brave 和 Arc 中用法相同。",
+    "chromeManual": "或手动安装"
+  },
+  "brand": {
+    "tagline": "认识 Vixi，把事办成的 AI。",
+    "oneLiner": "Vixi 是 Vixi AI 推出的 AI 助手。它在你的应用和设备之间工作，记得你的喜好，替你完成任务：运行你的编程智能体，经你批准后付款，订机票，安排会议，回复邮件。",
+    "boilerplate": "Vixi AI 打造了 Vixi，一款在你的应用和设备之间工作的 AI 助手。Vixi 连接 GitHub、Slack、Gmail、Google 日历、WhatsApp、Telegram、Signal、Spotify 和你的电脑，并替你在这些应用里完成任务。写代码时，它运行你自己的 Claude Code 或 Codex：写好提示词，检查成果，把拉取请求交给你。它在每次对话、每台设备上都记得你身边的人和你的偏好，每一条记忆你都能查看、编辑和删除。它经你批准后付款，订机票，安排会议，起草邮件。免费开始使用，支持网页和 Android。",
+    "beta": "Vixi 正在公开测试"
+  }
+}

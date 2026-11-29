@@ -1,0 +1,29 @@
+analyse this csv with python and give me the averages
+write a script that renames my files by date
+write a python script to merge all my csv files
+convert this json file to csv
+scrape the titles from this page with a script and save them to a file
+wirte a script that downlaods all images from a page
+write a scirpt to resize images
+clean up this messy spreadsheet with pandas
+calculate the monthly totals from this excel file in python
+remove duplicate rows from this csv with a script
+plot sales over time with matplotlib
+Escribe un script en Python que lea un CSV y calcule promedios
+Écris un script qui renomme toutes mes photos par date
+Hazme un script en Python que junte varios archivos de Excel
+Faz um script em Python que conte as palavras de um arquivo de texto
+Scrivi uno script che elimini le righe duplicate da un file CSV
+Schreib mir ein kleines Programm, das doppelte Zeilen aus einer Datei entfernt
+Schrijf een script dat al mijn foto's hernoemt op datum
+Napisz skrypt w Pythonie, który zliczy słowa w pliku
+Tolong buatkan skrip Python untuk merapikan data CSV aku
+एक पाइथन स्क्रिप्ट लिखो जो फोल्डर की सारी फाइलें गिने
+Pythonで重複行を削除するスクリプトを書いて
+帮我写一个爬取网页标题的Python脚本
+파이썬으로 엑셀 파일 합치는 스크립트 짜줘
+اكتب لي سكربت بايثون يدمج ملفات إكسل
+یک اسکریپت بنویس که اسم فایل‌ها را به تاریخ تغییر بدهد
+Bir klasördeki tüm dosyaların adını değiştiren bir script yazar mısın?
+Напиши скрипт на Python, который объединяет все CSV в одну таблицу
+Напиши скрипт на Python, который скачивает картинки по списку ссылок

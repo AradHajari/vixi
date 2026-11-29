@@ -1,0 +1,58 @@
+/*
+ * Per-locale typography and RTL rules. Imported by app/[locale]/layout.tsx. <html> carries lang, dir and
+ * data-script (latin | cyrillic | arabic | hebrew | devanagari | thai | cjk).
+ */
+
+/* ---------- script fonts: Inter first (Latin brand names, digits), then the script face, then the OS ---------- */
+html[data-script="arabic"] {
+  --font-sans: var(--font-inter), var(--font-noto-arabic), "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-noto-arabic), "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
+}
+html[data-script="hebrew"] {
+  --font-sans: var(--font-inter), var(--font-noto-hebrew), "Arial Hebrew", "Segoe UI", Arial, sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-noto-hebrew), "Arial Hebrew", "Segoe UI", Arial, sans-serif;
+}
+html[data-script="devanagari"] {
+  --font-sans: var(--font-inter), var(--font-noto-devanagari), "Kohinoor Devanagari", "Nirmala UI", Mangal, sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-noto-devanagari), "Kohinoor Devanagari", "Nirmala UI", sans-serif;
+}
+html[data-script="thai"] {
+  --font-sans: var(--font-inter), var(--font-noto-thai), Thonburi, "Leelawadee UI", Tahoma, sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-noto-thai), Thonburi, "Leelawadee UI", Tahoma, sans-serif;
+}
+html[lang="ja"] {
+  --font-cjk: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", YuGothic, Meiryo, "Noto Sans JP", "Noto Sans CJK JP";
+}
+html[lang="ko"] {
+  --font-cjk: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", "Nanum Gothic";
+}
+html[lang="zh-CN"] {
+  --font-cjk: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC";
+}
+html[lang="zh-TW"] {
+  --font-cjk: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", "Source Han Sans TC";
+}
+html[data-script="cjk"] {
+  --font-sans: var(--font-inter), var(--font-cjk), sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-cjk), sans-serif;
+}
+/* Tailwind inlines its theme fonts into .font-sans / .font-display, so re-point them at the per-script stacks. */
+html:not([data-script="latin"]):not([data-script="cyrillic"]) :is(body, .font-sans) { font-family: var(--font-sans); }
+html:not([data-script="latin"]):not([data-script="cyrillic"]) .font-display { font-family: var(--font-display); }
+
+/* ---------- tracking + leading: the tight Latin display tracking breaks joined (Arabic) and dense scripts ---------- */
+html:not([data-script="latin"]):not([data-script="cyrillic"]) :is(body, body *) { letter-spacing: normal; }
+html:is([data-script="arabic"], [data-script="devanagari"], [data-script="thai"]) :is(.display-1, .display-2, h1, h2) { line-height: 1.28; }
+html:is([data-script="arabic"], [data-script="devanagari"], [data-script="thai"]) :is(.display-3, h3, .lead) { line-height: 1.45; }
+html[data-script="cjk"] :is(.display-1, .display-2, h1, h2) { line-height: 1.18; }
+html:is([lang="ja"], [lang="zh-CN"], [lang="zh-TW"]) { line-break: strict; }
+html[lang="ko"] { word-break: keep-all; }
+
+/* ---------- RTL ---------- */
+/* Code, terminals, URLs, keyboard keys and the wordmark read left to right in every locale. */
+[dir="rtl"] :is(pre, code, kbd, samp, .ltr, [data-ltr]) { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] pre, [dir="rtl"] .ltr-block { text-align: left; }
+/* Icons that point somewhere (chevrons, arrows) mirror; add .flip-rtl or the Tailwind rtl:-scale-x-100 variant. */
+[dir="rtl"] .flip-rtl { scale: -1 1; }
+/* The shared "›" chevron (components/marketing Chevron) points forward, so it mirrors; its hover nudge mirrors with it. */
+[dir="rtl"] .chev { scale: -1 1; }

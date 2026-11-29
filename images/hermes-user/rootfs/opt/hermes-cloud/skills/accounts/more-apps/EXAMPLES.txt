@@ -1,0 +1,60 @@
+turn on the kitchen lights
+what was my oura sleep score last night
+how many runs did I do on strava this week
+post a tweet saying we just launched
+show my saved posts on reddit
+any new comments on my figma file
+what zoom meetings do I have today
+pull my readwise highlights from the last book
+export my canva design as a png
+what's the temperature set to on home assistant
+add a sticky note to my miro board
+dim the living room lights to 30 percent
+turn of the lights in the bedrom
+whats my strava milage this month
+post to X for me
+Enciende las luces del salón con Home Assistant
+Quel est mon score de sommeil Oura cette nuit ?
+Zeig mir meine Strava-Läufe von dieser Woche
+Figmaのファイルのコメントを見せて
+Покажи мои встречи в Zoom на сегодня
+dim the living room lights to 30
+did i hit my step goal on oura
+whats my readiness score today
+any new comments on my figma file
+start a zoom meeting link for 3pm
+show my top highlights from readwise
+turn off the thermostat in the bedroom
+how far did I run on strava last weekend
+what's trending in my reddit feed
+lock the front door pls
+make a post on x about our new feature
+add sticky notes to my miro board with the todo list
+share my canva design link
+is the garage door open
+ugh my home assistant says offline, whats up
+list my recent strava rides
+reply to the comment on my reddit post
+whats my sleep score fro last nite
+turn on the bedrom light pls
+post a tweat that we are hiring
+my oura readyness this week
+schedule a zom call with the team
+figma file comments pls
+세탁기 끝났는지 홈어시스턴트로 확인해줘
+Zet de lampen in de woonkamer uit
+Włącz światło w kuchni przez Home Assistant
+Hur sov jag inatt enligt Oura?
+Tolong nyalakan lampu kamar tidur lewat Home Assistant
+Tối qua mình ngủ bao nhiêu tiếng theo Oura
+मेरे Strava पर इस हफ्ते कितने किलोमीटर दौड़ा
+Stravaで先月のランニング距離を教えて
+帮我看看Oura今天的睡眠得分
+هل ضوء غرفة المعيشة مفتوح الآن
+امروز در استراوا چقدر دویدم
+Home Assistant ile salondaki ışığı kapat
+Покажи мои последние заметки в Readwise
+Starte ein Zoom-Meeting für morgen um zehn
+Quels commentaires ai-je sur mon fichier Figma ?
+Apaga las luces del salón desde Home Assistant
+Quanto corri esta semana no Strava?

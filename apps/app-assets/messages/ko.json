@@ -1,0 +1,288 @@
+{
+  "common": {
+    "language": {
+      "label": "언어",
+      "button": "언어 변경. 현재 언어: {language}"
+    },
+    "theme": {
+      "toDark": "다크 모드로 전환",
+      "toLight": "라이트 모드로 전환"
+    },
+    "status": {
+      "soon": "예정",
+      "soonSr": ": 출시 예정",
+      "comingSoon": "출시 예정",
+      "beta": "베타",
+      "available": "사용 가능",
+      "live": "제공 중",
+      "pending": "설정 준비 중",
+      "preview": "미리 보기"
+    },
+    "skipToContent": "본문으로 건너뛰기",
+    "loading": "불러오는 중",
+    "close": "닫기",
+    "tryAgain": "다시 시도",
+    "more": "{label}: 더 보기",
+    "media": {
+      "pause": "애니메이션 일시 정지",
+      "play": "애니메이션 재생"
+    }
+  },
+  "brandMark": {
+    "mascot": {
+      "wave": "손을 흔들며 인사하는 Vixi",
+      "hello2": "안녕이라고 말하는 Vixi",
+      "code": "노트북으로 코딩하는 Vixi",
+      "calendar": "캘린더를 든 Vixi",
+      "mail": "우편물 더미를 정리하는 Vixi",
+      "chat": "말풍선으로 대화하는 Vixi",
+      "travel": "여행 가방과 탑승권을 든 Vixi",
+      "pay": "결제 카드를 든 Vixi",
+      "devices": "휴대폰, 노트북, 시계와 연결된 Vixi",
+      "memory": "좋아하는 것들을 떠올리는 Vixi",
+      "sleep": "달 아래에서 잠든 Vixi",
+      "celebrate": "축하하는 Vixi",
+      "branch": "코드 브랜치를 든 Vixi",
+      "shop": "쇼핑백을 든 Vixi",
+      "voice": "전화로 이야기하는 Vixi",
+      "idea": "좋은 아이디어가 떠오른 Vixi",
+      "shield": "보안 방패를 든 Vixi",
+      "read": "책을 읽는 Vixi",
+      "build": "안전모를 쓰고 설계도를 든 Vixi",
+      "music": "헤드폰으로 음악을 듣는 Vixi",
+      "morning": "햇살 아래 모닝커피를 든 Vixi",
+      "heart": "큰 하트를 안은 Vixi",
+      "peek": "가장자리 너머로 빼꼼 보는 Vixi",
+      "point": "손가락으로 가리키는 Vixi",
+      "approve": "초록색 체크 표시를 든 Vixi"
+    }
+  },
+  "auth": {
+    "layout": {
+      "body": "Vixi는 앱을 넘나들며 할 일을 대신 처리해요. 사용자 이름으로 보내거나 결제하기 전에 물어봐요.",
+      "privacy": "개인정보 처리방침",
+      "terms": "이용약관",
+      "status": "서비스 상태"
+    },
+    "signin": {
+      "meta": {
+        "title": "로그인",
+        "description": "Vixi AI에 로그인하고 Vixi와 하던 일을 이어서 하세요."
+      },
+      "og": {
+        "eyebrow": "로그인",
+        "title": "다시 오셨네요.",
+        "subtitle": "Vixi와 하던 일을 이어서 하세요."
+      },
+      "title": "다시 오셨네요",
+      "sub": "로그인하고 채팅, 연결, 메모리로 돌아가세요.",
+      "submit": "로그인",
+      "switch": "Vixi가 처음이세요? <link>계정 만들기</link>"
+    },
+    "signup": {
+      "meta": {
+        "title": "내 Vixi 만들기",
+        "description": "Vixi AI 계정을 만들고 개인 AI 에이전트 Vixi를 만나 보세요. 무료로 시작하고, 카드는 필요 없어요."
+      },
+      "title": "내 Vixi 만들기",
+      "sub": "나만의 비공개 Vixi를 준비해 드려요. 30초 정도 걸려요.",
+      "submit": "내 Vixi 만들기",
+      "switch": "이미 Vixi가 있으세요? <link>로그인</link>",
+      "agree": "계속하면 <terms>이용약관</terms> 및 <privacy>개인정보 처리방침</privacy>에 동의하게 돼요.",
+      "og": {
+        "eyebrow": "Vixi 시작하기",
+        "title": "내 Vixi를 만들어 보세요.",
+        "subtitle": "무료로 시작하세요. 카드 필요 없음."
+      },
+      "subPlans": "나만의 비공개 Vixi를 준비할게요. 30초 정도 걸려요."
+    },
+    "form": {
+      "unreachable": "지금은 Vixi에 연결할 수 없어요. 연결 상태를 확인하고 다시 시도해 주세요.",
+      "retry": "다시 시도",
+      "apple": "Apple로 계속하기",
+      "google": "Google로 계속하기",
+      "or": "또는",
+      "method": "로그인 방법",
+      "password": "비밀번호",
+      "emailCode": "이메일 코드",
+      "name": "이름",
+      "namePlaceholder": "홍길동",
+      "email": "이메일",
+      "emailPlaceholder": "you@example.com",
+      "forgot": "비밀번호를 잊으셨나요?",
+      "passwordNew": "8자 이상",
+      "passwordCurrent": "비밀번호",
+      "codeSent": "<strong>{email}</strong>(으)로 6자리 코드를 보냈어요.",
+      "codeResent": "<strong>{email}</strong>(으)로 새 코드를 보냈어요. 이전 코드는 더 이상 쓸 수 없어요.",
+      "code": "코드",
+      "devCode": "스테이징 전용: 코드는 <mono>{value}</mono>예요",
+      "otherEmail": "다른 이메일 사용",
+      "resend": "새 코드 보내기",
+      "sendCode": "이메일로 코드 받기",
+      "plan": "플랜",
+      "planFree": "지능: {level}. 무료, 카드 필요 없음.",
+      "planTrial": "지능: {level}. 1개월 무료 체험 후 {price}{period}. 다음 단계에서 카드를 등록해요. 체험이 끝나기 전에 언제든 취소하면 요금이 청구되지 않아요.",
+      "continueTrial": "무료 체험 계속하기",
+      "invite": "Vixi AI의 회사 팀에 초대받았어요. 초대를 받은 이메일 주소로 로그인하거나 계정을 만드세요.",
+      "sso": {
+        "button": "SSO로 로그인",
+        "help": "회사 이메일을 입력하세요. 회사 로그인 페이지로 안내해 드려요.",
+        "submit": "SSO로 계속",
+        "none": "{domain}은(는) Vixi AI에서 싱글 사인온을 사용하지 않아요. 비밀번호나 이메일 코드로 로그인하세요.",
+        "required": "회사에서 싱글 사인온으로 로그인하도록 설정했어요. SSO로 계속하세요.",
+        "back": "다른 방법으로 로그인"
+      },
+      "startTrial": "무료 체험으로 계속",
+      "passkey": "패스키로 로그인",
+      "passkeyFailed": "패스키를 사용할 수 없습니다. 다시 시도하거나 다른 방법으로 로그인하세요.",
+      "signedOut": "이 기기에서 로그아웃되었습니다. 계속하려면 다시 로그인하세요.",
+      "accountDeleted": "계정과 계정 데이터가 삭제되었습니다.",
+      "resetLink": "비밀번호 재설정",
+      "reset": {
+        "title": "비밀번호 재설정",
+        "sub": "이메일로 코드를 보내 드립니다. 새 비밀번호와 함께 입력하면 바로 로그인됩니다.",
+        "newPassword": "새 비밀번호",
+        "submit": "비밀번호 설정 후 로그인",
+        "back": "로그인으로 돌아가기"
+      },
+      "errors": {
+        "emailInvalid": "name@example.com처럼 전체 이메일 주소를 입력하세요.",
+        "passwordShort": "비밀번호는 8자 이상으로 입력하세요.",
+        "wrongPassword": "이메일과 비밀번호가 일치하지 않아요. 다시 시도하거나 이메일 코드를 사용하세요.",
+        "codeFormat": "이메일로 받은 6자리 코드를 입력하세요.",
+        "codeWrong": "코드가 올바르지 않아요. Vixi AI에서 보낸 최신 이메일을 확인하세요.",
+        "codeExpired": "코드가 만료됐어요. 새 코드를 받으세요.",
+        "codeAttempts": "시도 횟수가 너무 많아요. 새 코드를 받으세요.",
+        "emailTaken": "이미 이 이메일로 만든 계정이 있어요. 로그인하세요.",
+        "nameInvalid": "이름은 80자 이내로 입력하세요.",
+        "tooMany": "시도 횟수가 너무 많아요. 1분 후에 다시 시도하세요.",
+        "checkFields": "입력한 내용을 확인하고 다시 시도하세요."
+      }
+    },
+    "callback": {
+      "meta": {
+        "title": "로그인 중"
+      },
+      "signingIn": "로그인하는 중…",
+      "failed": "로그인을 완료하지 못했어요",
+      "missingCode": "이 로그인 링크에 코드가 없어요. 다시 로그인해 주세요.",
+      "back": "로그인으로 돌아가기"
+    },
+    "work": {
+      "eyebrow": "Vixi AI for Work · {plan} 요금제",
+      "plans": {
+        "team": "팀",
+        "business": "비즈니스"
+      },
+      "signupTitle": "계정 만들기",
+      "signinTitle": "계속하려면 로그인하세요",
+      "sub": "먼저 내 계정을 만드세요. 다음 단계에서 회사 팀을 만들고 동료를 초대해요."
+    },
+    "edu": {
+      "choice": "저는…",
+      "role": {
+        "student": "학생",
+        "teacher": "교사"
+      },
+      "title": {
+        "student": "Vixi와 공부를 시작하세요",
+        "teacher": "Vixi와 채점하고 수업 준비하세요"
+      },
+      "sub": {
+        "student": "노트, 슬라이드, 사진을 플래시카드, 퀴즈, 학습 계획으로 바꿔 보세요. 학생은 무료예요.",
+        "teacher": "손글씨 답안 묶음을 첨부하면 Vixi가 선생님의 루브릭에 맞춰 채점 초안을 만들고, 확인은 선생님이 해요. 퀴즈와 연습지도 채팅에서 만들 수 있어요."
+      }
+    }
+  },
+  "copy": {
+    "copy": "복사",
+    "copied": "복사됨"
+  },
+  "plans": {
+    "aria": "{name} 플랜",
+    "interval": {
+      "aria": "청구 주기",
+      "month": "월간",
+      "year": "연간",
+      "yearSave": "2개월 무료"
+    },
+    "freePrice": "무료",
+    "freeNote": "평생 무료",
+    "perMonth": "/월",
+    "perYear": "/년",
+    "yearlyNote": "월 {monthly}꼴 · {saving} 절약",
+    "monthlyNote": "또는 {yearly}/년(2개월 무료)",
+    "intelligence": "지능: {level}",
+    "popular": "가장 인기",
+    "ctaFree": "시작하기",
+    "ctaFreeNote": "카드 필요 없음",
+    "ctaTrial": "1개월 무료 체험 시작",
+    "ctaTrialNote": "카드 필요 · 언제든 취소",
+    "items": {
+      "free": {
+        "tagline": "나만의 Vixi를, 매일.",
+        "intelligence": "일상용",
+        "features": [
+          "클라우드 속 나만의 비공개 Vixi",
+          "웹 앱과 Android 앱 (iPhone은 곧 출시)",
+          "모든 연결",
+          "채팅 속 결제, 항상 내 승인으로"
+        ]
+      },
+      "plus": {
+        "tagline": "하루 더 많은 순간에, 더 똑똑한 도움을.",
+        "intelligence": "더 똑똑함",
+        "features": [
+          "Free의 모든 기능",
+          "우선 깨우기"
+        ]
+      },
+      "pro": {
+        "tagline": "가장 유능한 Vixi.",
+        "intelligence": "최고 성능",
+        "features": [
+          "Plus의 모든 기능",
+          "상시 실행 옵션(깨어 있기)",
+          "베스트 오브 투 코딩",
+          "여러 대의 컴퓨터",
+          "신기능 우선 체험과 우선 지원"
+        ]
+      }
+    }
+  },
+  "browserSetup": {
+    "chromeDownloadTitle": "Vixi AI for Chrome을 다운로드하세요.",
+    "chromeDownload": "확장 프로그램 다운로드(.zip)",
+    "chromeAddTitle": "Chrome에 추가하세요.",
+    "chromeAdd": "파일 압축을 푸세요. <code>chrome://extensions</code>를 열고 오른쪽 위의 <b>개발자 모드</b>를 켠 다음, <b>압축해제된 확장 프로그램을 로드합니다</b>를 클릭하고 압축을 푼 폴더를 선택하세요.",
+    "chromeCopy": "chrome://extensions 복사",
+    "chromeConnectTitle": "연결하세요.",
+    "chromeConnect": "툴바의 확장 프로그램 아이콘(퍼즐 조각 메뉴에서 고정할 수 있어요) → <b>Connect</b>를 클릭한 다음, 열리는 탭에서 <b>Allow</b>를 클릭하세요.",
+    "safariInstallTitle": "Mac용 Vixi AI를 받으세요.",
+    "safariInstall": "앱을 열고 이 계정으로 로그인하세요. 알아서 연결돼요.",
+    "safariDownload": "Mac용 다운로드",
+    "safariEnableTitle": "Vixi AI 앱에서 Safari를 켜세요.",
+    "safariEnable": "앱에서 <b>연결 → Safari</b>를 열고 <b>Vixi가 Safari 사용</b>을 켜세요.",
+    "safariAllowTitle": "Safari에서 허용하세요.",
+    "safariAllow": "Safari → <b>Settings → Advanced</b> → <b>“Show features for web developers”</b>를 켜세요. 그런 다음 <b>Developer</b> 탭에서 <b>“Allow JavaScript from Apple Events”</b>를 켜세요.",
+    "safariFirst": "Vixi가 Safari를 처음 사용할 때 macOS가 <b>Vixi AI Computer Use</b>가 Safari를 제어해도 되는지 물어요. <b>OK</b>를 클릭하세요.",
+    "safariSettings": "놓쳤다면: <b>시스템 설정 → 개인정보 보호 및 보안 → 자동화 → Vixi AI Computer Use</b> → <b>Safari</b>를 켜세요.",
+    "safariOpenSettings": "자동화 설정 열기",
+    "safariSwitch": "Vixi가 Safari 사용",
+    "safariHelperOff": "Vixi AI가 이 Mac 연결을 마치면 켤 수 있어요.",
+    "vixiChromeTitle": "확장 프로그램 없이? Vixi Chrome 창을 사용하세요.",
+    "vixiChromeBody": "Vixi가 이 컴퓨터에서 전용 Chrome 창을 열고 그 안에서 작업합니다. 그 창에서 사이트에 한 번 로그인하면 로그인 상태가 유지됩니다. 평소 쓰는 Chrome과 비밀번호, 탭은 건드리지 않습니다.",
+    "vixiChromeSwitch": "Vixi가 전용 Chrome 창을 열도록 허용",
+    "vixiChromeHelperOff": "Vixi AI가 이 컴퓨터 연결을 마치면 켤 수 있습니다.",
+    "chromeStoreTitle": "Chrome 웹 스토어에서 Vixi AI를 추가하세요.",
+    "chromeStoreButton": "Chrome 웹 스토어 열기",
+    "chromeBrowsers": "Edge, Brave, Arc에서도 똑같이 작동해요.",
+    "chromeManual": "또는 직접 설치하기"
+  },
+  "brand": {
+    "tagline": "할 일을 끝내 주는 AI, Vixi를 만나 보세요.",
+    "oneLiner": "Vixi는 Vixi AI의 AI 어시스턴트예요. 앱과 기기를 넘나들며 일하고, 내 취향을 기억하고, 할 일을 대신 처리해요. 코딩 에이전트를 실행하고, 승인을 받아 결제하고, 항공권을 예약하고, 회의를 잡고, 이메일에 답장해요.",
+    "boilerplate": "Vixi AI는 앱과 기기를 넘나들며 일하는 AI 어시스턴트 Vixi를 만들어요. Vixi는 GitHub, Slack, Gmail, Google 캘린더, WhatsApp, Telegram, Signal, Spotify, 그리고 내 컴퓨터에 연결해 그 안에서 할 일을 대신 처리해요. 코딩에서는 내 Claude Code나 Codex를 실행해요. 프롬프트를 쓰고, 작업을 검토하고, 풀 리퀘스트를 보내 줘요. 모든 채팅과 모든 기기에서 주변 사람과 취향을 기억하고, 모든 메모리는 직접 보고, 수정하고, 삭제할 수 있어요. 승인을 받아 결제하고, 항공권을 예약하고, 회의 일정을 잡고, 이메일 초안을 써요. 무료로 시작할 수 있고, 웹과 Android에서 쓸 수 있어요.",
+    "beta": "Vixi는 공개 베타 중이에요"
+  }
+}

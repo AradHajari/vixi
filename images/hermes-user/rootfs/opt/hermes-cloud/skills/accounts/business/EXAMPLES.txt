@@ -1,0 +1,60 @@
+how many invoices are still unpaid in quickbooks
+what's my stripe balance and when is the next payout
+any new tickets in zendesk that nobody has answered yet
+pull up the xero contact for Brightside Ltd and show their outstanding bills
+reply to that customer on intercom and tell them we'll ship tomorrow
+did my last mailchimp campaign get good open rates
+text this number through twilio saying the delivery is on its way
+which of our customers owe us money right now, check the books
+list the last 10 charges on our stripe account
+send the receipt email through sendgrid to the client after I approve it
+show me overdue invoices from the accounting software, oldest first
+what came in on stripe this week, payouts and refunds included
+how many unpaid invoces do I have in quickbooks
+whats the balence on my stripe account
+open zendesk tickts from today
+¿Cuántas facturas pendientes tengo en QuickBooks?
+Quels sont mes tickets Zendesk encore ouverts ?
+Wie hoch ist mein aktuelles Stripe-Guthaben und wann kommt die nächste Auszahlung?
+未払いの請求書をXeroで確認してください
+Покажи неоплаченные счета в QuickBooks
+who still owes me money in quickbooks
+stripe balance?
+did my payout from stripe land yet
+any new zendesk tickets rn
+ugh a customer says they never got the intercom reply, can u check the conversation
+send the newsletter through mailchimp to my subscribers list
+how much did I invoice last month in xero
+text my customer via twilio that their order is ready for pickup
+list overdue xero invoices and tell me the total
+is there an urgent ticket in zendesk from today
+pls check how my mailchimp campaign did, open rate and clicks
+what's my last 5 stripe charges
+refund the customer who paid 49 dollars yesterday on my stripe
+can u email the receipts using sendgrid
+which customers have unpaid bills over 500 in quickbooks
+reply to the intercom chat from the guy asking about shipping
+wheres my stripe payout, its been 3 days
+any unpaid invoces in quickbooks
+sned an sms with twilio to my 3 clients
+how many zendsk tickets are open right now
+my mailchimp campain stats pls
+stripe says balance but I cant see the payouts
+내 스트라이프 계정에 이번 주 입금된 금액이 얼마야
+Zijn er openstaande facturen in mijn QuickBooks?
+Sprawdź, czy klient zapłacił fakturę w Xero
+Visa mina obetalda fakturor i Xero
+Tolong cek saldo Stripe aku hari ini
+Có ticket nào mới trên Zendesk không
+मेरे QuickBooks में कौन से इनवॉइस बकाया हैं
+Zendeskの未解決チケットを見せて
+帮我看看Mailchimp上次活动的打开率
+كم رصيدي في سترايب الآن
+آیا مشتری فاکتور را در QuickBooks پرداخت کرده
+Stripe hesabımda bu ayki ödemeler ne kadar
+Покажи неоплаченные счета в QuickBooks
+Wie viele offene Tickets habe ich gerade bei Zendesk?
+Envoie un SMS à mon client avec Twilio pour confirmer la livraison
+¿Cuánto me deben mis clientes en Xero?
+Mostra as faturas em atraso no meu QuickBooks
+Controlla il saldo del mio Stripe e i bonifici in arrivo

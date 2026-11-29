@@ -1,0 +1,150 @@
+/* The inline document reader and paper card in chat (viewer/inline-reader.tsx). Existing tokens only. */
+.pr-card {
+  display: flex; flex-direction: column; width: 100%; max-width: 760px; margin: 8px 0; overflow: hidden; border-radius: var(--r-lg);
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  animation: pr-in var(--t-3) var(--ease-out) both;
+}
+@keyframes pr-in { from { opacity: 0; transform: translateY(6px) scale(0.985); } to { opacity: 1; transform: none; } }
+.pr-card[data-state="error"] { padding: 16px; gap: 8px; align-items: flex-start; }
+.pr-bar, .pr-find { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; min-height: 44px; padding: 4px 8px; border-bottom: 1px solid var(--border); background: var(--surface-1); }
+.pr-spacer { flex: 1 1 0; }
+.pr-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: none; min-width: 32px; height: 32px; padding: 0 6px;
+  border-radius: var(--r-sm); color: var(--muted); font-size: var(--fs-13); font-weight: 500;
+  transition: background-color var(--t-1) ease, color var(--t-1) ease, transform var(--t-1) var(--ease-out);
+}
+.pr-btn::before { content: ""; position: absolute; inset: -6px; }
+.pr-btn:hover:not(:disabled) { background: var(--hover); color: var(--text); }
+.pr-btn[data-on] { background: var(--pressed); color: var(--text); }
+.pr-btn:active:not(:disabled) { transform: scale(0.94); }
+.pr-btn:disabled { opacity: 0.35; }
+.pr-btn:focus-visible, .pr-fit:focus-visible, .pr-seg-btn:focus-visible, .pr-thumb:focus-visible, .pr-outline button:focus-visible, .pr-sections button:focus-visible, .pr-chip:focus-visible, .pr-fold:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pr-pager, .pr-zoom { display: inline-flex; align-items: center; gap: 2px; }
+.pr-page { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-13); color: var(--muted); font-variant-numeric: tabular-nums; }
+.pr-page input { width: 3.2ch; min-width: 28px; height: 28px; padding: 0 4px; text-align: center; border-radius: var(--r-xs); background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); color: var(--text); }
+.pr-fit { min-width: 48px; height: 32px; padding: 0 6px; border-radius: var(--r-sm); font-size: var(--fs-13); color: var(--muted); font-variant-numeric: tabular-nums; }
+.pr-fit:hover { background: var(--hover); color: var(--text); }
+.pr-seg { display: inline-flex; padding: 2px; border-radius: var(--r-sm); background: var(--hover); margin-inline-end: 4px; }
+.pr-seg-btn { height: 28px; padding: 0 12px; border-radius: calc(var(--r-sm) - 2px); font-size: var(--fs-13); font-weight: 550; color: var(--muted); transition: background-color var(--t-1) ease, color var(--t-1) ease; }
+.pr-seg-btn[aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgb(11 11 16 / 0.12); }
+.pr-find { border-bottom: 1px solid var(--border); background: var(--surface); flex-wrap: nowrap; }
+.pr-find input { flex: 1; min-width: 0; height: 32px; padding: 0 10px; border-radius: var(--r-sm); background: var(--hover); color: var(--text); font-size: var(--fs-14); }
+.pr-find-n { min-width: 7ch; font-size: var(--fs-12); color: var(--faint-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pr-body { position: relative; display: flex; height: min(560px, 72dvh); min-height: 260px; background: var(--surface-2); }
+.pr-stage { position: relative; flex: 1; min-width: 0; }
+.pr-stage[hidden] { display: none; }
+.pr-stage .files-pdf, .files-pdf[data-inline] { inset: 0; }
+.pr-loading { position: absolute; inset: 0; display: grid; place-items: center; }
+.pr-loading .files-thumb-shimmer { width: 60%; height: 80%; border-radius: var(--r-md); opacity: 0.3; }
+.pr-loading .pr-note { position: absolute; bottom: 14px; }
+.pr-note { font-size: var(--fs-13); color: var(--muted); }
+.pr-rail { flex: none; display: flex; flex-direction: column; width: 148px; border-inline-end: 1px solid var(--border); background: var(--surface); animation: pr-rail var(--t-3) var(--ease-out) both; }
+@keyframes pr-rail { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+[dir="rtl"] .pr-rail { animation-name: pr-rail-rtl; }
+@keyframes pr-rail-rtl { from { opacity: 0; transform: translateX(8px); } to { opacity: 1; transform: none; } }
+.pr-rail-tabs { display: flex; gap: 2px; padding: 6px; }
+.pr-rail-tabs button { flex: 1; height: 28px; border-radius: var(--r-xs); font-size: var(--fs-12); font-weight: 550; color: var(--muted); }
+.pr-rail-tabs button[aria-pressed="true"] { background: var(--pressed); color: var(--text); }
+.pr-rail-tabs button:disabled { opacity: 0.4; }
+.pr-thumbs, .pr-outline { flex: 1; margin: 0; padding: 4px 8px 12px; list-style: none; overflow-y: auto; overscroll-behavior: contain; }
+.pr-thumbs { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.pr-thumb { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px; border-radius: var(--r-sm); font-size: var(--fs-11); color: var(--muted); font-variant-numeric: tabular-nums; }
+.pr-thumb canvas { display: block; width: 96px; min-height: 124px; background: var(--doc-paper); border-radius: 3px; box-shadow: 0 1px 4px rgb(11 11 16 / 0.2); }
+.pr-thumb[aria-current] { background: var(--pressed); color: var(--text); }
+.pr-outline button, .pr-sections button { display: flex; width: 100%; align-items: baseline; justify-content: space-between; gap: 8px; min-height: 32px; padding: 4px 8px; border-radius: var(--r-xs); text-align: start; font-size: var(--fs-13); color: var(--text); }
+.pr-outline button:hover, .pr-sections button:hover { background: var(--hover); }
+.pr-outline button[aria-current] { background: var(--pressed); font-weight: 550; }
+.pr-pg { flex: none; font-size: var(--fs-12); color: var(--faint-text); font-variant-numeric: tabular-nums; }
+.pr-paper { flex: 1; min-width: 0; overflow-y: auto; overscroll-behavior: contain; padding: 20px 24px 28px; background: var(--surface); animation: pr-in var(--t-3) var(--ease-out) both; }
+.pr-title { margin: 0; font-size: var(--fs-20); font-weight: 650; letter-spacing: -0.015em; line-height: 1.25; text-wrap: balance; }
+.pr-authors { margin: 8px 0 0; font-size: var(--fs-14); color: var(--muted); line-height: 1.5; }
+.pr-meta { margin: 4px 0 0; font-size: var(--fs-12); color: var(--faint-text); }
+.pr-paper section { margin-top: 20px; }
+.pr-paper h4 { margin: 0 0 8px; font-size: var(--fs-12); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--faint-text); }
+.pr-abstract { margin: 0; font-size: var(--fs-15); line-height: 1.6; text-wrap: pretty; }
+.pr-sections, .pr-figs, .pr-refs { margin: 0; padding: 0; list-style: none; }
+.pr-figs li, .pr-refs li { padding: 6px 0; font-size: var(--fs-13); line-height: 1.5; color: var(--muted); border-bottom: 1px solid var(--border); }
+.pr-figs strong { color: var(--text); font-weight: 600; }
+.pr-refs { list-style: decimal; padding-inline-start: 28px; }
+.pr-chip { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; margin-inline-start: 4px; border-radius: var(--r-full); font-size: var(--fs-12); font-weight: 550; color: var(--accent); background: var(--hover); vertical-align: baseline; }
+.pr-chip:hover { background: var(--pressed); }
+.pr-fold { display: inline-flex; align-items: center; gap: 6px; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; }
+.pr-count { padding: 0 6px; border-radius: var(--r-full); background: var(--hover); font-size: var(--fs-11); }
+/* A page citation inside an answer: "p. 4". */
+.pr-cite { display: inline-flex; align-items: center; height: 1.55em; padding: 0 0.55em; margin: 0 0.1em; border-radius: var(--r-full); font-size: 0.82em; font-weight: 600; color: var(--accent); background: var(--hover); font-variant-numeric: tabular-nums; vertical-align: baseline; transition: background-color var(--t-1) ease, transform var(--t-1) var(--ease-out); }
+.pr-cite:hover { background: var(--pressed); }
+.pr-cite:active { transform: scale(0.95); }
+.pr-cite:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* The expand control on a PDF's file card. */
+.pr-expand { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: var(--r-sm); font-size: var(--fs-13); font-weight: 550; color: var(--accent); }
+.pr-expand:hover { background: var(--hover); }
+.pr-expand:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pr-expand svg { transition: transform var(--t-2) var(--ease-out); }
+.pr-expand[aria-expanded="true"] svg { transform: rotate(180deg); }
+/* Phones: the rail becomes a strip above the pages' column, and the body takes more of the screen. */
+@media (max-width: 640px) {
+  .pr-card { border-radius: var(--r-md); }
+  .pr-rail { position: absolute; inset-block: 0; inset-inline-start: 0; z-index: 3; width: min(78%, 260px); box-shadow: 0 12px 40px -8px rgb(0 0 0 / 0.4); }
+  .pr-body { height: min(520px, 68dvh); }
+  .pr-open span { display: none; }
+  .pr-zoom { display: none; }
+  .pr-paper { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pr-card, .pr-rail, .pr-paper { animation: none; }
+  .pr-expand svg, .pr-cite, .pr-btn { transition: none; }
+}
+/* The files tray under an answer. */
+.pr-tray { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.pr-tile { position: relative; display: flex; align-items: center; gap: 4px; min-width: 0; max-width: min(100%, 280px); min-height: 52px; padding: 6px 6px 6px 6px; border-radius: 12px; background: var(--hover); transition: background-color var(--t-1) ease; animation: pr-in var(--t-3) var(--ease-out) both; }
+.pr-tile:hover { background: var(--pressed); }
+.pr-tile[data-loading] { opacity: 0.6; }
+.pr-tile-main { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; text-align: start; border-radius: var(--r-sm); color: inherit; }
+.pr-tile-main:focus-visible, .pr-tile-dl:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pr-tile-thumb { width: 36px; height: 36px; flex: none; }
+.pr-tile-text { display: flex; flex-direction: column; min-width: 0; font-size: var(--fs-14); font-weight: 500; line-height: 18px; }
+.pr-tile-text > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr-tile-text small { font-size: var(--fs-12); line-height: 16px; font-weight: 400; color: var(--faint-text); font-variant-numeric: tabular-nums; }
+.pr-tile-dl { position: relative; display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--r-xs); color: var(--muted); }
+.pr-tile-dl::before { content: ""; position: absolute; inset: -6px; }
+.pr-tile-dl:hover { background: var(--hover); color: var(--text); }
+@media (max-width: 640px) { .pr-tile { max-width: 100%; flex: 1 1 100%; } }
+@media (prefers-reduced-motion: reduce) { .pr-tile { animation: none; } }
+/* Chat prose styles lists; these are controls. */
+.pr-card :is(.pr-thumbs, .pr-outline, .pr-sections, .pr-figs) { list-style: none; margin: 0; }
+.pr-card .pr-thumbs, .pr-card .pr-outline { padding: 4px 8px 12px; }
+.pr-card :is(.pr-sections, .pr-figs) { padding: 0; }
+.pr-card :is(.pr-thumbs, .pr-outline, .pr-sections, .pr-figs) > li { margin: 0; padding-inline-start: 0; }
+.pr-card :is(.pr-thumbs, .pr-outline, .pr-sections, .pr-figs) > li::marker { content: none; }
+.pr-card .pr-sections > li { padding-inline-start: 0; }
+/* Search hits in a page's text layer (the text itself is transparent over the canvas: the mark is the highlight). */
+.files-pdf-page .textLayer mark { color: transparent; background: rgb(255 196 0 / 0.42); border-radius: 2px; mix-blend-mode: multiply; }
+.pr-loading { gap: 8px; align-content: center; }
+.pr-loading .pr-note { position: absolute; bottom: 52px; }
+.pr-loading .files-preview-dl { position: absolute; bottom: 10px; min-height: 36px; margin: 0; background: var(--text); color: var(--bg); }
+/* The code of a file chip, shown in the chat. */
+.pr-code { width: 100%; max-width: 760px; margin: 6px 0 2px; animation: pr-in var(--t-3) var(--ease-out) both; }
+.pr-code-name { padding: 0 2px 4px; font-size: var(--fs-12); font-weight: 550; color: var(--faint-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr-code-skel { display: block; height: 120px; border-radius: var(--r-lg); opacity: 0.25; }
+@media (prefers-reduced-motion: reduce) { .pr-code { animation: none; } }
+.pr-figs li { display: flex; gap: 12px; align-items: flex-start; }
+.pr-figs .pr-thumb { flex: none; padding: 0; }
+.pr-figs .pr-thumb canvas { width: 72px; min-height: 93px; }
+.pr-figs .pr-thumb span { display: none; }
+/* The collapsed paper header under a PDF card (viewer/paper-card.tsx). */
+.pr-pcard { gap: 0; margin-top: 4px; }
+.pr-pcard-head { padding: 14px 16px 8px; }
+.pr-pcard .pr-title { font-size: var(--fs-16); }
+.pr-clamp-1, .pr-clamp-3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.pr-clamp-1 { -webkit-line-clamp: 1; }
+.pr-clamp-3 { -webkit-line-clamp: 3; margin: 8px 0 0; font-size: var(--fs-13); line-height: 1.5; color: var(--muted); }
+.pr-pfigs { display: flex; gap: 12px; margin: 0; padding: 4px 16px 8px; list-style: none; overflow-x: auto; scrollbar-width: thin; }
+.pr-pfigs > li { flex: none; width: 128px; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.pr-pfigs > li::marker { content: none; }
+.pr-pfigs .pr-thumb { padding: 0; width: 100%; }
+.pr-pfigs .pr-thumb canvas { width: 100%; min-height: 150px; border-radius: var(--r-sm); border: 1px solid var(--border); background: var(--surface-1); }
+.pr-pfigs .pr-thumb span { display: none; }
+.pr-pfig-cap { display: flex; flex-direction: column; gap: 2px; font-size: var(--fs-12); line-height: 1.35; color: var(--muted); }
+.pr-pfig-cap strong { color: var(--text); font-weight: 600; }
+.pr-pfig-cap > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.pr-pcard-foot { display: flex; padding: 4px 8px 8px; }

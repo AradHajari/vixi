@@ -1,0 +1,50 @@
+/* Activity page: layout only. Rows are .group-row, tiles .tile, filters .chip-filter, badges .badge (system.css). */
+@layer properties, theme, base, components, utilities;
+@layer components {
+  /* Filter chips: they wrap on wide screens; on phones one row scrolls sideways instead of becoming a wall. */
+  .act-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  @media (max-width: 767.98px) {
+    .act-filters {
+      flex-wrap: nowrap; margin-inline: calc(-1 * var(--gutter)); padding: 6px var(--gutter); overflow-x: auto; scrollbar-width: none;
+      mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter) - 24px), transparent);
+    }
+    .act-filters::-webkit-scrollbar { display: none; }
+  }
+  /* A picked filter keeps its ink fill under the pointer (system.css: .chip:hover outranks .chip-filter[aria-pressed]; reported to the lead). */
+  .act-filters .chip-filter[aria-pressed="true"]:hover { background: var(--fill); color: var(--fill-fg); }
+
+  /* A day: sticky label, then its rows in one grouped card. */
+  .act-day { position: relative; margin-top: 16px; }
+  .act-day-mark { position: absolute; top: 0; height: 1px; width: 1px; pointer-events: none; }
+  .act-day-label {
+    position: sticky; top: 0; z-index: 2; display: flex; align-items: baseline; gap: 8px; margin-inline: calc(-1 * var(--gutter)); padding: 10px calc(var(--gutter) + 4px) 8px;
+    background: var(--bg); font-size: var(--fs-13); font-weight: 600; letter-spacing: -0.003em; color: var(--text);
+  }
+  .act-day-count { font-weight: 400; color: var(--faint-text); }
+
+  .act-row { min-height: 56px; padding-block: 12px; }
+  .act-text { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 1px; }
+  .act-text-inset { padding-inline-start: 44px; }
+  .act-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+  .act-time { flex: none; align-self: center; font-size: var(--fs-13); color: var(--faint-text); font-variant-numeric: tabular-nums; }
+  .act-link { margin-top: 4px; align-self: flex-start; font-size: var(--fs-13); }
+  .act-chevron { width: 16px; height: 16px; flex: none; align-self: center; color: var(--faint-text); }
+  .act-chevron-turn { transition: transform var(--t-2) var(--ease-out); }
+  .act-item[data-open="true"] .act-chevron-turn { transform: rotate(180deg); }
+  /* Rows are list items here (some wrap a button or link), so the hairline between them hangs on the item. */
+  .act-list > li { position: relative; }
+  .act-list > li + li::before { content: ""; position: absolute; top: 0; inset-inline: 16px 0; height: 1px; background: var(--border); }
+
+  /* Open chat row: the steps Vixi took, aligned under the title. */
+  .act-detail { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 4px 16px 16px 60px; }
+  .act-steps { display: flex; flex-direction: column; gap: 6px; font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
+  .act-steps > li { display: flex; align-items: baseline; gap: 10px; overflow-wrap: anywhere; }
+  .act-steps .dot { position: relative; top: -2px; width: 5px; height: 5px; color: var(--border-strong); }
+  .act-steps-more { padding-inline-start: 15px; color: var(--faint-text); }
+
+  .act-skel { gap: 8px; }
+  .act-skel > :first-child { width: var(--w, 50%); }
+  .act-skel > :last-child { width: calc(var(--w, 50%) * 0.6); }
+
+  .act-note { display: flex; align-items: flex-start; gap: 8px; margin-top: 32px; padding-inline: 4px; font-size: var(--fs-13); line-height: 20px; color: var(--muted); }
+}

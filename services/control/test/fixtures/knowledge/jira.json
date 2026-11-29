@@ -1,0 +1,48 @@
+{
+  "search": [
+    { "issues": [
+      { "id": "10001", "key": "ENG-1", "self": "https://api.atlassian.com/ex/jira/j1/rest/api/3/issue/10001", "fields": {
+        "summary": "Deploy freeze", "updated": "2026-10-12T09:00:00.000+0000", "status": { "name": "In Progress" }, "issuetype": { "name": "Task" },
+        "project": { "key": "ENG", "name": "Engineering" }, "security": null,
+        "reporter": { "accountId": "acc-ana", "displayName": "Ana Lima", "emailAddress": "ana@acme.test" },
+        "assignee": { "accountId": "acc-cat", "displayName": "Cat Ruiz", "emailAddress": null },
+        "description": { "type": "doc", "version": 1, "content": [
+          { "type": "heading", "attrs": { "level": 2 }, "content": [{ "type": "text", "text": "Why" }] },
+          { "type": "paragraph", "content": [{ "type": "text", "text": "Freeze starts Friday, ask " }, { "type": "mention", "attrs": { "id": "acc-ben", "text": "@Ben Ode" } }, { "type": "hardBreak" }, { "type": "text", "text": "for exceptions." }] },
+          { "type": "bulletList", "content": [
+            { "type": "listItem", "content": [{ "type": "paragraph", "content": [{ "type": "text", "text": "Hotfixes allowed" }] },
+              { "type": "bulletList", "content": [{ "type": "listItem", "content": [{ "type": "paragraph", "content": [{ "type": "text", "text": "with a second reviewer" }] }] }] }] },
+            { "type": "listItem", "content": [{ "type": "paragraph", "content": [{ "type": "text", "text": "No migrations" }] }] }
+          ] },
+          { "type": "codeBlock", "attrs": { "language": "sh" }, "content": [{ "type": "text", "text": "make freeze" }] }
+        ] },
+        "comment": { "comments": [{ "author": { "accountId": "acc-ben", "displayName": "Ben Ode" }, "created": "2026-10-12T10:00:00.000+0000",
+          "body": { "type": "doc", "version": 1, "content": [{ "type": "paragraph", "content": [{ "type": "text", "text": "Ack, freeze noted." }] }] } }] }
+      } }
+    ], "nextPageToken": "t2", "isLast": false },
+    { "issues": [
+      { "id": "10002", "key": "ENG-2", "self": "https://api.atlassian.com/ex/jira/j1/rest/api/3/issue/10002", "fields": {
+        "summary": "Security incident follow-up", "updated": "2026-10-13T09:00:00.000+0000", "status": { "name": "Open" }, "issuetype": { "name": "Bug" },
+        "project": { "key": "ENG", "name": "Engineering" }, "security": { "id": "10100", "name": "Security team" },
+        "reporter": { "accountId": "acc-ana", "displayName": "Ana Lima", "emailAddress": "ana@acme.test" },
+        "assignee": { "accountId": "acc-cat", "displayName": "Cat Ruiz", "emailAddress": null },
+        "description": { "type": "doc", "version": 1, "content": [{ "type": "paragraph", "content": [{ "type": "text", "text": "INCIDENTSECRET details." }] }] },
+        "comment": { "comments": [] }
+      } }
+    ], "isLast": true }
+  ],
+  "roles": { "ENG": {
+    "Administrators": "https://acme.atlassian.net/rest/api/3/project/ENG/role/10002",
+    "Developers": "https://acme.atlassian.net/rest/api/3/project/ENG/role/10001"
+  } },
+  "role": {
+    "10002": { "name": "Administrators", "id": 10002, "actors": [{ "id": 1, "type": "atlassian-user-role-actor", "actorUser": { "accountId": "acc-adm" } }] },
+    "10001": { "name": "Developers", "id": 10001, "actors": [
+      { "id": 2, "type": "atlassian-group-role-actor", "actorGroup": { "name": "eng-team", "displayName": "eng-team" } },
+      { "id": 3, "type": "atlassian-group-role-actor", "actorGroup": { "name": "jira-software-users", "displayName": "jira-software-users" } },
+      { "id": 4, "type": "atlassian-user-role-actor", "actorUser": { "accountId": "acc-cat" } }
+    ] }
+  },
+  "users": { "acc-adm": { "accountId": "acc-adm", "emailAddress": "adm@acme.test" }, "acc-ana": { "accountId": "acc-ana", "emailAddress": "ana@acme.test" }, "acc-cat": { "accountId": "acc-cat", "emailAddress": null } },
+  "webhook": { "webhookRegistrationResult": [{ "createdWebhookId": 77 }] }
+}

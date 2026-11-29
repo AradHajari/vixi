@@ -1,0 +1,20 @@
+{
+  "name": "vixi",
+  "private": true,
+  "packageManager": "pnpm@10.18.0",
+  "scripts": {
+    "build": "pnpm -r --if-present build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "sh scripts/hooks-lint.sh",
+    "test": "pnpm -r --if-present test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@typescript-eslint/parser": "8.46.4",
+    "eslint": "9.39.1",
+    "eslint-plugin-react-hooks": "7.0.1"
+  },
+  "license": "AGPL-3.0-only"
+}

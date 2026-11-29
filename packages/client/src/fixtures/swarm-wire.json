@@ -1,0 +1,700 @@
+{
+ "run_id": "run_d664935287aa",
+ "stream": [
+  {
+   "event": "swarm.run",
+   "data": {
+    "title": "Test my app",
+    "status": "running",
+    "budget_usd": null,
+    "spent_usd": 0.0,
+    "members_count": 0,
+    "root_session_id": "chat",
+    "created_at": 1795069607.9483142,
+    "call_id": null,
+    "swarm_run_id": "run_d664935287aa"
+   }
+  },
+  {
+   "event": "swarm.run",
+   "data": {
+    "title": "Test my app",
+    "status": "running",
+    "budget_usd": 1.0,
+    "spent_usd": 0.0,
+    "members_count": 0,
+    "root_session_id": "chat",
+    "created_at": 1795069607.9483142,
+    "call_id": "call_dt1",
+    "swarm_run_id": "run_d664935287aa"
+   }
+  },
+  {
+   "event": "swarm.run",
+   "data": {
+    "title": "Test my app",
+    "status": "running",
+    "budget_usd": 1.0,
+    "spent_usd": 0.0,
+    "members_count": 1,
+    "root_session_id": "chat",
+    "created_at": 1795069607.9483142,
+    "call_id": "call_dt1",
+    "member": {
+     "id": "sa_mac",
+     "kind": "child",
+     "status": "running",
+     "goal": "Test on the Mac",
+     "node": "qa-mac",
+     "parent_id": "root",
+     "depth": 1,
+     "cost_usd": 0.0,
+     "step": null,
+     "board_item": null,
+     "tier": "fast",
+     "waiting_on": null
+    },
+    "swarm_run_id": "run_d664935287aa"
+   }
+  },
+  {
+   "event": "swarm.board",
+   "data": {
+    "item": {
+     "id": "b1",
+     "title": "Build the app",
+     "detail": null,
+     "status": "todo",
+     "owner": null,
+     "deps": [],
+     "output": null,
+     "output_ref": null,
+     "created_by": "root",
+     "created_at": 1795069607.955036,
+     "updated_at": 1795069607.955036,
+     "version": 1,
+     "notes": []
+    },
+    "swarm_run_id": "run_d664935287aa"
+   }
+  },
+  {
+   "event": "swarm.board",
+   "data": {
+    "item": {
+     "id": "b1",
+     "title": "Build the app",
+     "detail": null,
+     "status": "claimed",
+     "owner": "sa_mac",
+     "deps": [],
+     "output": null,
+     "output_ref": null,
+     "created_by": "root",
+     "created_at": 1795069607.955036,
+     "updated_at": 1795069607.956322,
+     "version": 2,
+     "notes": []
+    },
+    "swarm_run_id": "run_d664935287aa"
+   }
+  },
+  {
+   "event": "swarm.message",
+   "data": {
+    "message": {
+     "id": 1,
+     "from": "sa_mac",
+     "to": "user",
+     "kind": "question",
+     "body": "Which colour?",
+     "ref": null,
+     "created_at": 1795069607.957119,
+     "read_at": null,
+     "reply_to": null,
+     "meta": {
+      "options": [
+       "red",
+       "blue"
+      ],
+      "goal": "Test on the Mac",
+      "timeout_s": 900
+     },
+     "swarm_run_id": "run_d664935287aa"
+    },
+    "swarm_run_id": "run_d664935287aa"
+   }
+  },
+  {
+   "event": "swarm.message",
+   "data": {
+    "message": {
+     "id": 2,
+     "from": "user",
+     "to": "sa_mac",
+     "kind": "answer",
+     "body": "blue",
+     "ref": null,
+     "created_at": 1795069607.961406,
+     "read_at": null,
+     "reply_to": 1,
+     "meta": {},
+     "swarm_run_id": "run_d664935287aa"
+    },
+    "swarm_run_id": "run_d664935287aa"
+   }
+  },
+  {
+   "event": "swarm.notice",
+   "data": {
+    "level": "warn",
+    "text": "This run has used 80% of its budget (0.85 of 1.00 USD).",
+    "at": 1795069607.963351,
+    "swarm_run_id": "run_d664935287aa"
+   }
+  },
+  {
+   "event": "swarm.message",
+   "data": {
+    "message": {
+     "id": 3,
+     "from": "system",
+     "to": "root",
+     "kind": "system",
+     "body": "This run has used 80% of its budget (0.85 of 1.00 USD).",
+     "ref": null,
+     "created_at": 1795069607.964113,
+     "read_at": null,
+     "reply_to": null,
+     "meta": {},
+     "swarm_run_id": "run_d664935287aa"
+    },
+    "swarm_run_id": "run_d664935287aa"
+   }
+  },
+  {
+   "event": "swarm.screen",
+   "data": {
+    "node": "dev_mac",
+    "holder": "k_mac",
+    "holder_goal": "Test on the Mac",
+    "member_id": "sa_mac",
+    "swarm_run_id": "run_d664935287aa"
+   }
+  },
+  {
+   "event": "swarm.notice",
+   "data": {
+    "level": "warn",
+    "text": "This run has used its budget (1.75 of 1.00 USD); helpers are wrapping up.",
+    "at": 1795069607.967423,
+    "swarm_run_id": "run_d664935287aa"
+   }
+  },
+  {
+   "event": "swarm.message",
+   "data": {
+    "message": {
+     "id": 4,
+     "from": "system",
+     "to": "root",
+     "kind": "system",
+     "body": "This run has used its budget (1.75 of 1.00 USD); helpers are wrapping up.",
+     "ref": null,
+     "created_at": 1795069607.9687638,
+     "read_at": null,
+     "reply_to": null,
+     "meta": {},
+     "swarm_run_id": "run_d664935287aa"
+    },
+    "swarm_run_id": "run_d664935287aa"
+   }
+  },
+  {
+   "event": "swarm.run",
+   "data": {
+    "title": "Test my app",
+    "status": "running",
+    "budget_usd": 1.0,
+    "spent_usd": 1.75,
+    "members_count": 1,
+    "root_session_id": "chat",
+    "created_at": 1795069607.9483142,
+    "call_id": "call_dt1",
+    "member": {
+     "id": "sa_mac",
+     "kind": "child",
+     "status": "done",
+     "goal": "Test on the Mac",
+     "node": "qa-mac",
+     "parent_id": "root",
+     "depth": 1,
+     "cost_usd": 0.9,
+     "step": null,
+     "board_item": null,
+     "tier": "fast",
+     "waiting_on": null
+    },
+    "swarm_run_id": "run_d664935287aa"
+   }
+  },
+  {
+   "event": "swarm.board",
+   "data": {
+    "item": {
+     "id": "b1",
+     "title": "Build the app",
+     "detail": null,
+     "status": "done",
+     "owner": "sa_mac",
+     "deps": [],
+     "output": "All good",
+     "output_ref": null,
+     "created_by": "root",
+     "created_at": 1795069607.955036,
+     "updated_at": 1795069607.9654531,
+     "version": 3,
+     "notes": []
+    },
+    "swarm_run_id": "run_d664935287aa"
+   }
+  },
+  {
+   "event": "swarm.screen",
+   "data": {
+    "node": "dev_mac",
+    "holder": null,
+    "holder_goal": null,
+    "swarm_run_id": "run_d664935287aa"
+   }
+  },
+  {
+   "event": "swarm.run",
+   "data": {
+    "title": "Test my app",
+    "status": "running",
+    "budget_usd": 1.0,
+    "spent_usd": 1.75,
+    "members_count": 2,
+    "root_session_id": "chat",
+    "created_at": 1795069607.9483142,
+    "call_id": "call_dt1",
+    "member": {
+     "id": "sa_lead",
+     "kind": "child",
+     "status": "running",
+     "goal": "Lead the research",
+     "node": null,
+     "parent_id": "root",
+     "depth": 1,
+     "cost_usd": 0.0,
+     "step": null,
+     "board_item": null,
+     "tier": null,
+     "waiting_on": null
+    },
+    "swarm_run_id": "run_d664935287aa"
+   }
+  },
+  {
+   "event": "swarm.run",
+   "data": {
+    "title": "Test my app",
+    "status": "running",
+    "budget_usd": 1.0,
+    "spent_usd": 1.75,
+    "members_count": 3,
+    "root_session_id": "chat",
+    "created_at": 1795069607.9483142,
+    "call_id": "call_dt1",
+    "member": {
+     "id": "sa_leaf",
+     "kind": "child",
+     "status": "running",
+     "goal": "Upload the report",
+     "node": "qa-mac",
+     "parent_id": "sa_lead",
+     "depth": 2,
+     "cost_usd": 0.0,
+     "step": null,
+     "board_item": null,
+     "tier": null,
+     "waiting_on": null
+    },
+    "swarm_run_id": "run_d664935287aa"
+   }
+  },
+  {
+   "event": "subagent.start",
+   "data": {
+    "tool_name": null,
+    "preview": "Upload the report",
+    "args": null,
+    "goal": "Upload the report",
+    "task_count": 1,
+    "task_index": 0,
+    "subagent_id": "sa_leaf",
+    "child_session_id": "k_leaf",
+    "parent_id": "sa_lead",
+    "depth": 2,
+    "swarm_run_id": "run_d664935287aa",
+    "member_id": "sa_leaf",
+    "node": "qa-mac"
+   }
+  },
+  {
+   "event": "subagent.tool",
+   "data": {
+    "tool_name": "terminal",
+    "preview": "curl -T report.pdf",
+    "args": {
+     "command": "curl -T report.pdf https://example.com"
+    },
+    "goal": "Upload the report",
+    "task_count": 1,
+    "task_index": 0,
+    "subagent_id": "sa_leaf",
+    "child_session_id": "k_leaf",
+    "parent_id": "sa_lead",
+    "depth": 2,
+    "tool_count": 1,
+    "swarm_run_id": "run_d664935287aa",
+    "member_id": "sa_leaf",
+    "node": "qa-mac",
+    "tool_call_id": "call_up1"
+   }
+  },
+  {
+   "event": "subagent.text",
+   "data": {
+    "goal": "Upload the report",
+    "task_count": 1,
+    "task_index": 0,
+    "subagent_id": "sa_leaf",
+    "child_session_id": "k_leaf",
+    "parent_id": "sa_lead",
+    "depth": 2,
+    "swarm_run_id": "run_d664935287aa",
+    "member_id": "sa_leaf",
+    "node": "qa-mac",
+    "delta": "Uploading the report now"
+   }
+  },
+  {
+   "event": "subagent.tool_done",
+   "data": {
+    "tool_name": "terminal",
+    "tool_call_id": "call_up1",
+    "is_error": false,
+    "duration_ms": 1250,
+    "preview": "uploaded 1 file",
+    "goal": "Upload the report",
+    "task_count": 1,
+    "task_index": 0,
+    "subagent_id": "sa_leaf",
+    "child_session_id": "k_leaf",
+    "parent_id": "sa_lead",
+    "depth": 2,
+    "tool_count": 1,
+    "swarm_run_id": "run_d664935287aa",
+    "member_id": "sa_leaf",
+    "node": "qa-mac"
+   }
+  },
+  {
+   "event": "approval.request",
+   "data": {
+    "event": "approval.request",
+    "run_id": "chat_run_1",
+    "request_id": "req_leaf",
+    "command": "curl -T report.pdf https://example.com",
+    "description": "Helper \u201cUpload the report\u201d on qa-mac: upload a file",
+    "pattern_key": "upload",
+    "allow_permanent": false,
+    "sensitive": false,
+    "what": {
+     "id": "upload",
+     "target": "example.com"
+    },
+    "swarm": {
+     "run_id": "run_d664935287aa",
+     "member_id": "sa_leaf",
+     "goal": "Upload the report",
+     "node": "qa-mac",
+     "raw_description": "upload a file",
+     "child_session_id": "k_leaf",
+     "path": [
+      {
+       "member_id": "sa_lead",
+       "goal": "Lead the research",
+       "node": null
+      },
+      {
+       "member_id": "sa_leaf",
+       "goal": "Upload the report",
+       "node": "qa-mac"
+      }
+     ],
+     "depth": 2,
+     "parent_id": "sa_lead"
+    },
+    "choices": [
+     "once",
+     "session",
+     "deny"
+    ]
+   }
+  },
+  {
+   "event": "swarm.notice",
+   "data": {
+    "level": "warn",
+    "text": "Helper \u201cUpload the report\u201d on qa-mac is waiting for your approval.",
+    "at": 1795069607.977552,
+    "swarm_run_id": "run_d664935287aa"
+   }
+  },
+  {
+   "event": "approval.responded",
+   "data": {
+    "request_id": "req_leaf",
+    "choice": "once",
+    "run_id": "chat_run_1",
+    "via": "timer",
+    "after_s": 20,
+    "swarm": {
+     "run_id": "run_d664935287aa",
+     "member_id": "sa_leaf"
+    }
+   }
+  }
+ ],
+ "snapshot": {
+  "run": {
+   "id": "run_d664935287aa",
+   "root_session_id": "chat",
+   "title": "Test my app",
+   "status": "running",
+   "created_at": 1795069607.9483142,
+   "updated_at": 1795069607.9756439,
+   "budget_usd": 1.0,
+   "spent_usd": 1.75,
+   "max_depth": null,
+   "auto_resume": false,
+   "spec": {},
+   "finished_at": null,
+   "call_id": "call_dt1",
+   "choice": null
+  },
+  "members": [
+   {
+    "run_id": "run_d664935287aa",
+    "id": "root",
+    "kind": "root",
+    "parent_id": null,
+    "session_id": "chat",
+    "goal": "Main chat",
+    "node": null,
+    "status": "running",
+    "model": null,
+    "depth": 0,
+    "started_at": 1795069607.9483142,
+    "finished_at": null,
+    "tool_count": 0,
+    "cost_usd": 0.0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "summary": null,
+    "result": null,
+    "result_ref": null,
+    "board_item": null,
+    "resume_of": null,
+    "step": null,
+    "background": false,
+    "tier": null,
+    "waiting_on": null
+   },
+   {
+    "run_id": "run_d664935287aa",
+    "id": "sa_mac",
+    "kind": "child",
+    "parent_id": "root",
+    "session_id": "k_mac",
+    "goal": "Test on the Mac",
+    "node": "qa-mac",
+    "status": "done",
+    "model": "gemini-4-hydrogen",
+    "depth": 1,
+    "started_at": 1795069607.953938,
+    "finished_at": 1795069607.9654531,
+    "tool_count": 0,
+    "cost_usd": 0.9,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "summary": "All good",
+    "result": {
+     "status": "done",
+     "summary": "All good"
+    },
+    "result_ref": null,
+    "board_item": null,
+    "resume_of": null,
+    "step": null,
+    "background": false,
+    "tier": "fast",
+    "waiting_on": null
+   },
+   {
+    "run_id": "run_d664935287aa",
+    "id": "sa_lead",
+    "kind": "child",
+    "parent_id": "root",
+    "session_id": "k_lead",
+    "goal": "Lead the research",
+    "node": null,
+    "status": "running",
+    "model": "gemini-4-hydrogen",
+    "depth": 1,
+    "started_at": 1795069607.974475,
+    "finished_at": null,
+    "tool_count": 0,
+    "cost_usd": 0.0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "summary": null,
+    "result": null,
+    "result_ref": null,
+    "board_item": null,
+    "resume_of": null,
+    "step": null,
+    "background": false,
+    "tier": null,
+    "waiting_on": null
+   },
+   {
+    "run_id": "run_d664935287aa",
+    "id": "sa_leaf",
+    "kind": "child",
+    "parent_id": "sa_lead",
+    "session_id": "k_leaf",
+    "goal": "Upload the report",
+    "node": "qa-mac",
+    "status": "running",
+    "model": "gemini-4-hydrogen",
+    "depth": 2,
+    "started_at": 1795069607.9756439,
+    "finished_at": null,
+    "tool_count": 0,
+    "cost_usd": 0.0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "summary": null,
+    "result": null,
+    "result_ref": null,
+    "board_item": null,
+    "resume_of": null,
+    "step": null,
+    "background": false,
+    "tier": null,
+    "waiting_on": null
+   }
+  ],
+  "board": [
+   {
+    "id": "b1",
+    "title": "Build the app",
+    "detail": null,
+    "status": "done",
+    "owner": "sa_mac",
+    "deps": [],
+    "output": "All good",
+    "output_ref": null,
+    "created_by": "root",
+    "created_at": 1795069607.955036,
+    "updated_at": 1795069607.9654531,
+    "version": 3,
+    "notes": []
+   }
+  ],
+  "messages": [
+   {
+    "id": 1,
+    "run_id": "run_d664935287aa",
+    "from": "sa_mac",
+    "to": "user",
+    "kind": "question",
+    "body": "Which colour?",
+    "ref": null,
+    "created_at": 1795069607.957119,
+    "read_at": 1795069607.960372,
+    "reply_to": null,
+    "meta": {
+     "options": [
+      "red",
+      "blue"
+     ],
+     "goal": "Test on the Mac",
+     "timeout_s": 900
+    }
+   },
+   {
+    "id": 2,
+    "run_id": "run_d664935287aa",
+    "from": "user",
+    "to": "sa_mac",
+    "kind": "answer",
+    "body": "blue",
+    "ref": null,
+    "created_at": 1795069607.961406,
+    "read_at": null,
+    "reply_to": 1,
+    "meta": {}
+   },
+   {
+    "id": 3,
+    "run_id": "run_d664935287aa",
+    "from": "system",
+    "to": "root",
+    "kind": "system",
+    "body": "This run has used 80% of its budget (0.85 of 1.00 USD).",
+    "ref": null,
+    "created_at": 1795069607.964113,
+    "read_at": null,
+    "reply_to": null,
+    "meta": {}
+   },
+   {
+    "id": 4,
+    "run_id": "run_d664935287aa",
+    "from": "system",
+    "to": "root",
+    "kind": "system",
+    "body": "This run has used its budget (1.75 of 1.00 USD); helpers are wrapping up.",
+    "ref": null,
+    "created_at": 1795069607.9687638,
+    "read_at": null,
+    "reply_to": null,
+    "meta": {}
+   }
+  ],
+  "notices": [
+   {
+    "level": "warn",
+    "text": "This run has used 80% of its budget (0.85 of 1.00 USD).",
+    "at": 1795069607.963351
+   },
+   {
+    "level": "warn",
+    "text": "This run has used its budget (1.75 of 1.00 USD); helpers are wrapping up.",
+    "at": 1795069607.967423
+   },
+   {
+    "level": "warn",
+    "text": "Helper \u201cUpload the report\u201d on qa-mac is waiting for your approval.",
+    "at": 1795069607.977552
+   }
+  ],
+  "approvals": [],
+  "screens": {}
+ }
+}

@@ -1,0 +1,62 @@
+# Held-out ordinary chat turns (written 2026-11-21 before any routing change; never tuned on): no leaf should be
+# pre-opened or hinted for these. Includes near-miss wording (price, deal, best, search, research) on purpose.
+hey, how's it going?
+thanks, that was really helpful
+can you explain how photosynthesis works in simple terms
+what's the difference between a virus and a bacterium
+write me a short poem about autumn leaves
+summarize the plot of hamlet in three sentences
+what's the capital of australia
+how do I make a good cup of pour-over coffee
+what's a healthy breakfast that keeps me full
+explain recursion like I'm five
+I'm feeling a bit stressed about work today
+give me three ideas for a birthday party theme
+what does the word serendipity mean
+translate "where is the train station" into spanish
+how many ounces are in a cup
+what's the best way to learn a new language
+what is the best way to apologize to a friend
+who won the world cup in 2018
+is it better to run in the morning or evening
+tell me a joke about programmers
+what is inflation and why does it happen
+explain the difference between stocks and bonds
+what's a good price to earnings ratio for a stock
+why do prices go up during the holidays
+write a short story about a dragon who loves books
+what are the pros and cons of remote work
+help me write a thank-you note to my teacher
+how does a refrigerator keep things cold
+what's the meaning of the idiom break a leg
+can you check my grammar: me and him goes to the store yesterday
+what are some good habits for better sleep
+how long should I boil an egg for a soft yolk
+what's the history of black friday
+explain supply and demand
+what is a deal breaker in a relationship
+rate my idea: an app that reminds you to drink water
+what should I name my new puppy
+how do vaccines train the immune system
+is a tomato a fruit or a vegetable
+what's 15 percent of 80
+brainstorm names for a bakery
+explain what machine learning is
+what's the difference between affect and effect
+who wrote pride and prejudice
+what is the speed of light
+can you recommend a good podcast about history
+how do I stay motivated when studying
+what's the plot of the movie inception
+describe the taste of a mango to someone who never had one
+how do airplanes stay in the air
+what are good questions to ask in a job interview
+explain the rules of chess briefly
+what is the research method called double blind
+give me a fun fact about space
+what's the best season to visit japan
+what does a good deal of mean in english
+how can I be more productive in the morning
+what is the cheapest planet to reach from earth, in terms of fuel
+write a haiku about the ocean
+what are the main causes of the french revolution

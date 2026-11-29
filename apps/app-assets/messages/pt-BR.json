@@ -1,0 +1,288 @@
+{
+  "common": {
+    "language": {
+      "label": "Idioma",
+      "button": "Mudar idioma. Idioma atual: {language}"
+    },
+    "theme": {
+      "toDark": "Mudar para o modo escuro",
+      "toLight": "Mudar para o modo claro"
+    },
+    "status": {
+      "soon": "Em breve",
+      "soonSr": ": em breve",
+      "comingSoon": "Em breve",
+      "beta": "Beta",
+      "available": "Disponível",
+      "live": "Ativo",
+      "pending": "Configuração pendente",
+      "preview": "Prévia"
+    },
+    "skipToContent": "Pular para o conteúdo",
+    "loading": "Carregando",
+    "close": "Fechar",
+    "tryAgain": "Tentar de novo",
+    "more": "{label}: mais",
+    "media": {
+      "pause": "Pausar animação",
+      "play": "Reproduzir animação"
+    }
+  },
+  "brandMark": {
+    "mascot": {
+      "wave": "Vixi acenando",
+      "hello2": "Vixi dizendo oi",
+      "code": "Vixi programando num notebook",
+      "calendar": "Vixi segurando uma agenda",
+      "mail": "Vixi organizando uma pilha de cartas",
+      "chat": "Vixi conversando em balões de mensagem",
+      "travel": "Vixi com uma mala e um cartão de embarque",
+      "pay": "Vixi segurando um cartão de pagamento",
+      "devices": "Vixi conectado a um celular, um notebook e um relógio",
+      "memory": "Vixi pensando nas suas coisas favoritas",
+      "sleep": "Vixi dormindo sob a lua",
+      "celebrate": "Vixi comemorando",
+      "branch": "Vixi segurando um branch de código",
+      "shop": "Vixi com uma sacola de compras",
+      "voice": "Vixi falando ao telefone",
+      "idea": "Vixi com uma ideia brilhante",
+      "shield": "Vixi com um escudo de segurança",
+      "read": "Vixi lendo um livro",
+      "build": "Vixi de capacete com plantas de projeto",
+      "music": "Vixi ouvindo música no fone",
+      "morning": "Vixi com o café da manhã ao sol",
+      "heart": "Vixi abraçando um coração grande",
+      "peek": "Vixi espiando pela borda",
+      "point": "Vixi apontando",
+      "approve": "Vixi com um sinal de visto verde"
+    }
+  },
+  "auth": {
+    "layout": {
+      "body": "O Vixi trabalha nos seus apps e faz tarefas por você. Ele pergunta antes de enviar em seu nome ou pagar.",
+      "privacy": "Privacidade",
+      "terms": "Termos",
+      "status": "Status"
+    },
+    "signin": {
+      "meta": {
+        "title": "Entrar",
+        "description": "Entre na Vixi AI e continue com o Vixi de onde parou."
+      },
+      "og": {
+        "eyebrow": "Entrar",
+        "title": "Que bom ver você de novo.",
+        "subtitle": "Continue com o Vixi de onde parou."
+      },
+      "title": "Boas-vindas de volta",
+      "sub": "Entre para voltar aos seus chats, conexões e memória.",
+      "submit": "Entrar",
+      "switch": "Novo no Vixi? <link>Crie uma conta</link>"
+    },
+    "signup": {
+      "meta": {
+        "title": "Crie o seu Vixi",
+        "description": "Crie sua conta Vixi AI e conheça o Vixi, seu agente de IA pessoal. Comece grátis, sem cartão."
+      },
+      "title": "Crie o seu Vixi",
+      "sub": "Vamos preparar o seu Vixi privado. Leva uns 30 segundos.",
+      "submit": "Criar meu Vixi",
+      "switch": "Já tem o Vixi? <link>Entrar</link>",
+      "agree": "Ao continuar, você concorda com os <terms>Termos</terms> e a <privacy>Política de privacidade</privacy>.",
+      "og": {
+        "eyebrow": "Comece com o Vixi",
+        "title": "Crie o seu Vixi.",
+        "subtitle": "Comece grátis. Sem cartão."
+      },
+      "subPlans": "Vamos preparar o seu Vixi privado. Leva uns 30 segundos."
+    },
+    "form": {
+      "unreachable": "Não foi possível falar com o Vixi agora. Verifique sua conexão e tente de novo.",
+      "retry": "Tentar de novo",
+      "apple": "Continuar com a Apple",
+      "google": "Continuar com o Google",
+      "or": "ou",
+      "method": "Forma de entrar",
+      "password": "Senha",
+      "emailCode": "Código por e-mail",
+      "name": "Nome",
+      "namePlaceholder": "Alex Morgan",
+      "email": "E-mail",
+      "emailPlaceholder": "voce@exemplo.com",
+      "forgot": "Esqueceu a senha?",
+      "passwordNew": "Pelo menos 8 caracteres",
+      "passwordCurrent": "Sua senha",
+      "codeSent": "Enviamos um código de 6 dígitos para <strong>{email}</strong>.",
+      "codeResent": "Enviamos um novo código para <strong>{email}</strong>. Os códigos anteriores não funcionam mais.",
+      "code": "Código",
+      "devCode": "Só no staging: seu código é <mono>{value}</mono>",
+      "otherEmail": "Usar outro e-mail",
+      "resend": "Enviar um novo código",
+      "sendCode": "Enviar um código por e-mail",
+      "plan": "Plano",
+      "planFree": "Inteligência {level}. Grátis, sem cartão.",
+      "planTrial": "Inteligência {level}. 1 mês de teste grátis, depois {price}{period}. No próximo passo você adiciona um cartão; cancele a qualquer momento antes do fim do teste e você não paga nada.",
+      "continueTrial": "Continuar para o teste grátis",
+      "invite": "Você foi convidado para a equipe de uma empresa no Vixi AI. Entre ou crie uma conta com o e-mail que recebeu o convite.",
+      "sso": {
+        "button": "Entrar com SSO",
+        "help": "Digite seu e-mail de trabalho. Levamos você para a página de login da sua empresa.",
+        "submit": "Continuar com SSO",
+        "none": "{domain} não usa login único com o Vixi AI. Entre com sua senha ou com um código por e-mail.",
+        "required": "Sua empresa usa login único. Continue com SSO.",
+        "back": "Outras formas de entrar"
+      },
+      "startTrial": "Continuar para o teste grátis",
+      "passkey": "Entrar com uma passkey",
+      "passkeyFailed": "Não foi possível usar sua passkey. Tente de novo ou entre de outro jeito.",
+      "signedOut": "Você saiu da conta neste dispositivo. Entre de novo para continuar.",
+      "accountDeleted": "Sua conta e os dados dela foram excluídos.",
+      "resetLink": "Redefinir senha",
+      "reset": {
+        "title": "Redefinir sua senha",
+        "sub": "Vamos enviar um código por e-mail. Digite-o com uma nova senha e você já entra.",
+        "newPassword": "Nova senha",
+        "submit": "Definir senha e entrar",
+        "back": "Voltar para entrar"
+      },
+      "errors": {
+        "emailInvalid": "Digite um endereço de e-mail completo, como name@example.com.",
+        "passwordShort": "Use pelo menos 8 caracteres na senha.",
+        "wrongPassword": "O e-mail e a senha não correspondem. Tente de novo ou use um código por e-mail.",
+        "codeFormat": "Digite o código de 6 dígitos do e-mail.",
+        "codeWrong": "Esse código não está certo. Confira o e-mail mais recente do Vixi AI.",
+        "codeExpired": "Esse código expirou. Envie um novo código.",
+        "codeAttempts": "Muitas tentativas. Envie um novo código.",
+        "emailTaken": "Esse e-mail já tem uma conta. Entre com ele.",
+        "nameInvalid": "Digite um nome com até 80 caracteres.",
+        "tooMany": "Muitas tentativas. Espere um minuto e tente de novo.",
+        "checkFields": "Confira o que você digitou e tente de novo."
+      }
+    },
+    "callback": {
+      "meta": {
+        "title": "Entrando"
+      },
+      "signingIn": "Entrando…",
+      "failed": "Não foi possível concluir o login",
+      "missingCode": "Falta o código neste link de login. Tente entrar de novo.",
+      "back": "Voltar para o login"
+    },
+    "work": {
+      "eyebrow": "Vixi AI for Work · plano {plan}",
+      "plans": {
+        "team": "Team",
+        "business": "Business"
+      },
+      "signupTitle": "Crie sua conta",
+      "signinTitle": "Entre para continuar",
+      "sub": "Comece com a sua própria conta. Depois você cria a equipe da sua empresa e convida seus colegas."
+    },
+    "edu": {
+      "choice": "Sou…",
+      "role": {
+        "student": "Estudante",
+        "teacher": "Professor"
+      },
+      "title": {
+        "student": "Comece a estudar com o Vixi",
+        "teacher": "Corrija e planeje com o Vixi"
+      },
+      "sub": {
+        "student": "Transforme suas anotações, slides e fotos em flashcards, quizzes e um plano de estudos. Grátis para estudantes.",
+        "teacher": "Anexe uma pilha de trabalhos manuscritos e o Vixi propõe as notas pela sua rubrica para você revisar. Quizzes e listas de exercícios no chat, também."
+      }
+    }
+  },
+  "copy": {
+    "copy": "Copiar",
+    "copied": "Copiado"
+  },
+  "plans": {
+    "aria": "Plano {name}",
+    "interval": {
+      "aria": "Período de cobrança",
+      "month": "Mensal",
+      "year": "Anual",
+      "yearSave": "2 meses grátis"
+    },
+    "freePrice": "Grátis",
+    "freeNote": "para sempre",
+    "perMonth": "/mês",
+    "perYear": "/ano",
+    "yearlyNote": "Só {monthly}/mês · economize {saving}",
+    "monthlyNote": "ou {yearly}/ano (2 meses grátis)",
+    "intelligence": "Inteligência {level}",
+    "popular": "Mais popular",
+    "ctaFree": "Começar",
+    "ctaFreeNote": "Sem cartão",
+    "ctaTrial": "Testar grátis por 1 mês",
+    "ctaTrialNote": "Cartão obrigatório · cancele quando quiser",
+    "items": {
+      "free": {
+        "tagline": "O seu próprio Vixi, todo dia.",
+        "intelligence": "Essencial",
+        "features": [
+          "O seu próprio Vixi privado na nuvem",
+          "App web e app Android (iPhone em breve)",
+          "Todas as conexões",
+          "Pagamentos no chat, sempre com a sua aprovação"
+        ]
+      },
+      "plus": {
+        "tagline": "Ajuda mais inteligente para mais do seu dia.",
+        "intelligence": "Avançada",
+        "features": [
+          "Tudo do Free",
+          "Despertar prioritário"
+        ]
+      },
+      "pro": {
+        "tagline": "O Vixi mais capaz.",
+        "intelligence": "Máxima",
+        "features": [
+          "Tudo do Plus",
+          "Opção sempre ativo (Keep awake)",
+          "Programação melhor-de-dois",
+          "Vários computadores",
+          "Novidades antes e suporte prioritário"
+        ]
+      }
+    }
+  },
+  "browserSetup": {
+    "chromeDownloadTitle": "Baixe o Vixi AI for Chrome.",
+    "chromeDownload": "Baixar a extensão (.zip)",
+    "chromeAddTitle": "Adicione ao Chrome.",
+    "chromeAdd": "Descompacte o arquivo. Abra <code>chrome://extensions</code>, ative o <b>Modo do desenvolvedor</b> (no canto superior direito), clique em <b>Carregar sem compactação</b> e escolha a pasta descompactada.",
+    "chromeCopy": "Copiar chrome://extensions",
+    "chromeConnectTitle": "Conecte.",
+    "chromeConnect": "Clique no ícone da extensão na barra de ferramentas (fixe pelo menu da peça de quebra-cabeça) → <b>Connect</b> e depois em <b>Allow</b> na aba que abrir.",
+    "safariInstallTitle": "Baixe o Vixi AI para Mac.",
+    "safariInstall": "Abra e entre com esta conta. Ele se conecta sozinho.",
+    "safariDownload": "Baixar para Mac",
+    "safariEnableTitle": "Ative o Safari no app Vixi AI.",
+    "safariEnable": "No app, abra <b>Conexões → Safari</b> e ative <b>Deixar o Vixi usar o Safari</b>.",
+    "safariAllowTitle": "Permita no Safari.",
+    "safariAllow": "Safari → <b>Settings → Advanced</b> → ative <b>“Show features for web developers”</b>. Depois, na aba <b>Developer</b>, ative <b>“Allow JavaScript from Apple Events”</b>.",
+    "safariFirst": "Na primeira vez que o Vixi usa o Safari, o macOS pergunta se o <b>Vixi AI Computer Use</b> pode controlar o Safari: clique em <b>OK</b>.",
+    "safariSettings": "Se você perdeu: <b>Ajustes do Sistema → Privacidade e Segurança → Automação → Vixi AI Computer Use</b> → ative o <b>Safari</b>.",
+    "safariOpenSettings": "Abrir ajustes de Automação",
+    "safariSwitch": "Deixar o Vixi usar o Safari",
+    "safariHelperOff": "Você pode ativar isso quando o Vixi AI terminar de conectar este Mac.",
+    "vixiChromeTitle": "Sem extensão? Use uma janela do Vixi Chrome.",
+    "vixiChromeBody": "O Vixi abre a própria janela do Chrome neste computador e trabalha nela. Entre nos sites uma vez nessa janela e você continua conectado. Seu Chrome de sempre, as senhas e as abas dele não são tocados.",
+    "vixiChromeSwitch": "Deixar o Vixi abrir a própria janela do Chrome",
+    "vixiChromeHelperOff": "Você pode ativar isso quando o Vixi AI terminar de conectar este computador.",
+    "chromeStoreTitle": "Adicione o Vixi AI pela Chrome Web Store.",
+    "chromeStoreButton": "Abrir a Chrome Web Store",
+    "chromeBrowsers": "Funciona do mesmo jeito no Edge, no Brave e no Arc.",
+    "chromeManual": "Ou instale manualmente"
+  },
+  "brand": {
+    "tagline": "Conheça o Vixi, a IA que resolve.",
+    "oneLiner": "O Vixi é um assistente de IA da Vixi AI. Ele trabalha nos seus apps e dispositivos, lembra do que você gosta e faz tarefas por você: roda seus agentes de código, paga com a sua aprovação, reserva voos, marca reuniões e responde e-mails.",
+    "boilerplate": "A Vixi AI faz o Vixi, um assistente de IA que trabalha nos seus apps e dispositivos. O Vixi se conecta ao GitHub, Slack, Gmail, Google Agenda, WhatsApp, Telegram, Signal, Spotify e ao seu computador, e faz tarefas neles por você. Para programar, ele roda o seu próprio Claude Code ou Codex: escreve o prompt, revisa o trabalho e envia o pull request para você. Ele lembra das suas pessoas e preferências em cada chat e em cada dispositivo, e você pode ver, editar e apagar cada memória. Ele paga com a sua aprovação, reserva voos, marca reuniões e escreve rascunhos de e-mail. É grátis para começar, na web e no Android.",
+    "beta": "O Vixi está em beta público"
+  }
+}

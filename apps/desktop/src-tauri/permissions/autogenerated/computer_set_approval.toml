@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-computer-set-approval"
+description = "Enables the computer_set_approval command without any pre-configured scope."
+commands.allow = ["computer_set_approval"]
+
+[[permission]]
+identifier = "deny-computer-set-approval"
+description = "Denies the computer_set_approval command without any pre-configured scope."
+commands.deny = ["computer_set_approval"]

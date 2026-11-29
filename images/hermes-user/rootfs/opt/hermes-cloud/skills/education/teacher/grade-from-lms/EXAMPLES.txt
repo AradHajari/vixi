@@ -1,0 +1,60 @@
+grade my google classroom assignment
+grade the canvas submissions for essay 2
+import my students' work from classroom
+send the grades back to canvas when I approve them
+grade what my class turned in yesterday
+pull the submissions for the unit test from my LMS and mark them
+go through everything handed in on my classroom course and draft scores
+post the approved marks back to google classroom
+my students submitted on canvas, can you grade them with my rubric
+fetch all the turned-in work from period 3 and grade it
+return grades to my students in classroom after I review
+look at who has turned in the lab report in canvas and grade it
+grde my canvas submisions
+send grades back to classrom
+import student work from google clasroom
+Califica las entregas de mi curso en Google Classroom
+Note les devoirs rendus sur Canvas et renvoie les notes
+Bewerte die abgegebenen Aufgaben in meinem Classroom-Kurs
+Google Classroomの提出物を採点して成績を返却して
+Проверь работы, сданные в Canvas, и выставь оценки после моего одобрения
+what's still ungraded in my classroom stream
+pull in the canvas quiz 4 submissions and score them against the key
+ok i approve, push those marks to canvas
+can u grade the late google classroom turn-ins too
+my 8th graders posted their book reports in classroom, mark them pls
+log into my canvas course and grade the discussion posts
+which students haven't turned in the classroom assignment yet and grade the ones who did
+grade the history DBQ submissions on canvas, 4 points per paragraph
+draft feedback for each classroom submission but don't return anything yet
+sync the final grades to my google classroom gradebook
+ugh i have 60 canvas essays waiting, can you start on them
+return the marked work to the kids in classroom with my comments
+grade rn: classroom assignment 'Cell Diagram' period 2
+download everything submitted for the canvas midterm and grade it with my rubric
+did anyone resubmit in classroom? regrade those
+use my rubric from canvas to score the lab write-ups
+gradde the canvas submissons for quiz 3
+pull classrom work and mark it
+send my aproved grades to canvas
+grade the asignments in google clasroom
+canvas submisions need grading, can u do it
+post marks to classrrom when im done reviewing
+Beoordeel de ingeleverde opdrachten in mijn Google Classroom en zet de cijfers terug na mijn akkoord
+Oceń prace uczniów oddane w Google Classroom i wyślij oceny po mojej akceptacji
+Betygsätt elevernas inlämningar i Canvas och skicka tillbaka betygen när jag godkänt
+Tolong nilai tugas siswa yang dikumpulkan di Google Classroom lalu kirim nilainya kembali
+Chấm bài học sinh đã nộp trên Canvas rồi trả điểm lại cho lớp giúp tôi
+मेरे Google Classroom में जमा हुए असाइनमेंट जाँचो और मेरी मंज़ूरी के बाद नंबर वापस भेजो
+Canvasに提出されたレポートを採点して、承認したら成績を反映してください
+批改我在 Google Classroom 里学生交的作业，我确认后再把成绩回传
+صحح الواجبات التي سلمها الطلاب في Google Classroom وأرسل الدرجات بعد موافقتي
+تکالیف تحویل‌داده‌شده دانش‌آموزان در Canvas را نمره بده و بعد از تأیید من برگردان
+Canvas'a yüklenen öğrenci ödevlerini notlandır, onayımdan sonra notları geri gönder
+Оцени задания, которые ученики сдали в Google Classroom, и верни оценки после проверки
+Bewerte die Abgaben meiner Klasse in Canvas und übertrage die Noten erst nach meiner Freigabe
+Corrige les travaux rendus dans mon cours Google Classroom et renvoie les notes une fois validées
+Revisa y califica las tareas que mis alumnos entregaron en Canvas y devuélveles las notas
+Corrija as tarefas que os alunos entregaram no Google Classroom e devolva as notas depois da minha aprovação
+Valuta i compiti consegnati dai miei studenti su Canvas e restituisci i voti quando li approvo
+구글 클래스룸에 학생들이 제출한 과제를 채점하고 제가 확인하면 점수를 돌려보내 주세요

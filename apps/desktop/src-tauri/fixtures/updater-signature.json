@@ -1,0 +1,7 @@
+{
+  "_about": "Throwaway key (seed 0x01 x 32), made by scripts/release/updater-lib.mjs; checked by cmds.rs and src/release.test.ts",
+  "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEI4NzU0MDdGMEY5MkJCMUQKUldRZHU1SVBmMEIxdUlxSTQ5MTBDZkdWL1ZMYkxUeTZYWExLWndtL0haUVNHL04waUFHMEQyOWMK",
+  "data": "Vixi AI update fixture",
+  "version": "26.1109.1430",
+  "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIFZpeGkgQUkgZGVza3RvcCB1cGRhdGUga2V5ClJVUWR1NUlQZjBCMXVObTB6RjNHSjEvQ3RuTHYyT3UwandlbTM5QTBVemJqNzBPRVhoS1R4WmdmR1NsZ0k2TVNZOTVHZnMxODQrd3p4VFpVR21US201YUk3WUtCYzFjNFh3az0KdHJ1c3RlZCBjb21tZW50OiB0aW1lc3RhbXA6MTc2MjY5ODYwMAlmaWxlOlZpeGktQUlfMjYuMTEwOS4xNDMwX2FhcmNoNjQuYXBwLnRhci5negl2ZXJzaW9uOjI2LjExMDkuMTQzMApvTjhiOFBzRWlUak9YaWFCbjAyaHRBcTMyNnIyWks4aUFFNkNkdENrRjNaQ3FvdVc1Q21ocmFoNm8xVUxtUnNlazN4LzhLOEp0WjlDZjExU2NkZUhBUT09Cg=="
+}

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-coding-keys"
+description = "Enables the coding_keys command without any pre-configured scope."
+commands.allow = ["coding_keys"]
+
+[[permission]]
+identifier = "deny-coding-keys"
+description = "Denies the coding_keys command without any pre-configured scope."
+commands.deny = ["coding_keys"]

@@ -1,0 +1,7 @@
+Metadata-Version: 2.4
+Name: hermes-files
+Version: 0.1.0
+Summary: Vixi AI document/media toolkit: inspect, thumbnail, convert, create documents/spreadsheets/archives, transcribe, speak.
+Requires-Python: >=3.12
+Provides-Extra: test
+Requires-Dist: pytest>=8; extra == "test"

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-save-file-target"
+description = "Enables the save_file_target command without any pre-configured scope."
+commands.allow = ["save_file_target"]
+
+[[permission]]
+identifier = "deny-save-file-target"
+description = "Denies the save_file_target command without any pre-configured scope."
+commands.deny = ["save_file_target"]

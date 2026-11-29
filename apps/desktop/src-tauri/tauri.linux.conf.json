@@ -1,0 +1,7 @@
+{
+  "bundle": {
+    "resources": {
+      "cua-driver-linux/": "cua-driver/"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+that tool isn't available
+which tool do you use for that
+is there a tool for converting video
+how do you find the right tool
+I thought you had a tool for this, where did it go
+what tools do you have
+you said you could do that but the tool is missing
+how are your tools organised
+tool not in my list
+can you look up tools you don't have loaded
+describe the tool you used there
+list the abilities you can call
+wich tool is that
+is ther a tool for pdfs
+tol not avaliable
+¿Qué herramienta usas para eso?
+Quels outils as-tu à ta disposition ?
+Gibt es ein Werkzeug dafür? Es fehlt in deiner Liste
+そのツールが見つからないと言われました、どう探すの？
+Какие у тебя есть инструменты и как ты их находишь?
+tool_call how
+what's tool_describe for
+u have a pdf tool or nah
+which of ur tools are always on
+you keep saying tool not found, can u look it up properly
+is there something that can resize photos
+how do you decide which tool to use
+can you check what tools exist for spreadsheets before telling me no
+it's not in the tool list but maybe it's loaded on demand?
+ugh the tool you used yesterday is gone
+search ur tools for anything calendar related pls
+what does tool_search do
+show me the schema of that tool
+do you have access to a tool for sending texts rn
+list everything you can do with the browser
+before you say you cant, look for a tool
+whcih tool do you use to read files
+is ther a tool for translating audio
+i dont see the tool u mentioned, can you find it
+waht tools are loaded by default
+can u use tool_call to run somethng that isnt in ur list
+how do you discover tools you dont have yet
+어떤 도구를 쓸 수 있는지 알려줘
+Welke tools heb je tot je beschikking?
+Jakich narzędzi używasz do tego zadania?
+Vilka verktyg har du tillgång till?
+Alat apa saja yang kamu punya?
+Bạn có công cụ nào để làm việc này không?
+तुम्हारे पास कौन से टूल हैं?
+どんなツールが使えるの？
+你有哪些工具可以用？
+ما الأدوات المتاحة لديك؟
+چه ابزارهایی در اختیار داری؟
+Какие инструменты у тебя есть?
+Hangi araçları kullanabiliyorsun?
+Welche Werkzeuge stehen dir zur Verfügung?
+Quels outils as-tu à ta disposition ?
+¿Qué herramientas tienes disponibles?
+Quais ferramentas você tem disponíveis?
+Quali strumenti hai a disposizione?

@@ -1,0 +1,60 @@
+list my repos on github
+any open issues on the hermes-cloud repo
+which PRs are waiting for my review
+open an issue saying the login button breaks on mobile safari
+what were the last 5 commits on main
+comment on the pull request that I'll look tomorrow
+merge that PR if the checks passed
+show me the README from my project repo on gitlab
+are there any merge requests assigned to me on gitlab
+what changed in the latest commit to the api repo
+can you look at pr 482 and tell me if it's safe to merge
+who has been committing the most to our repo this month
+show me my githb repos
+creat a github issue for the crash bug
+whats open on gitlab merge requests
+Muéstrame los issues abiertos de mi repositorio en GitHub
+Ouvre une pull request pour la branche fix-login sur GitHub
+Zeig mir die letzten Commits auf dem main-Branch
+GitHubのプルリクエストをレビューして
+Покажи открытые merge request в GitLab
+what did I commit to main yesterday
+any failing merge requests on gitlab
+merge that PR pls
+show me the readme of my portfolio repo
+did anyone comment on my pull request
+ugh github says I have a review request, whats it about
+close issue 42 on the api repo, its fixed
+how many stars does my repo have rn
+create a new issue for the dark mode bug on gitlab
+what changed in the last commit on hermes-cloud
+list branches in my website repo
+read the package.json from my github repo
+is there a merge request waiting for me on gitlab
+comment on PR 17 that I'll look at it tomorrow
+who opened the latest issue on my project
+show open bugs labeled urgent
+pls lst my github repos
+whats in the latest pul request
+comit history for my gitlab project pls
+opn an issue about the broken signup page
+did my pr get mergd yet
+any new isues on my repo
+내 깃허브 레포에 새로운 이슈가 있어?
+Welke pull requests wachten op mijn review op GitHub?
+Pokaż ostatnie commity w moim repozytorium na GitLabie
+Finns det några öppna issues i mitt repo på GitHub?
+Tolong buka issue baru di repositori GitHub aku soal bug login
+Cho mình xem các pull request đang chờ trên GitHub
+मेरे GitHub रिपॉज़िटरी में कितने ओपन इश्यू हैं
+GitHubの自分のリポジトリにあるプルリクを一覧にして
+看看我GitLab上有没有待审核的合并请求
+هل هناك طلبات دمج جديدة في مستودعي على جيت هاب
+در گیت‌هاب من issue تازه‌ای باز شده؟
+GitHub'daki deponun son commitlerini göster
+Покажи открытые pull request в моём репозитории на GitHub
+Gibt es neue Kommentare zu meinem Pull Request auf GitHub?
+Ouvre une issue sur mon dépôt GitHub pour le bug de paiement
+Muéstrame los últimos commits de mi repositorio de GitHub
+Lista as issues abertas no meu repositório do GitLab
+Unisci la pull request e chiudi la issue su GitHub

@@ -1,0 +1,61 @@
+/* U4 asks (docs/handoffs/subagent-tree/ui.md §7.5, §8): the helper path on ask cards, the pinned stack above the composer
+   in a helper chat, the sidebar's "needs you" mark. A card is a thread card (.vc in chat.css); this lays out what is
+   inside it. Tokens only: no new colours, durations, easings or radii. */
+
+/* ---------- the path: [helpers] Helper  Vixi › Research flights › Check prices  [Mac mini] ---------- */
+.ask-path { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
+.ask-glyph { flex: none; width: 16px; height: 16px; }
+.ask-who { flex: none; font-weight: 500; color: var(--text); }
+.ask-crumbs { display: flex; align-items: center; gap: 4px; min-width: 0; flex: 0 1 auto; }
+.ask-path > .sw-chip { flex: none; max-width: 140px; }
+/* A step (separator + button): the asker keeps the most, Vixi and "…" never shrink. A path too long for its line folds its
+   middle to "…" (helper-path.tsx measures it), so ancestors show whole or not at all; the floor below only holds where it
+   can't be measured, so a step never shrinks to an empty slot between two separators. */
+.ask-step { display: inline-flex; align-items: center; gap: 4px; min-width: 3em; flex: 0 4 auto; }
+.ask-step[data-kind="root"], .ask-step[data-kind="gap"] { flex: none; min-width: 0; }
+.ask-step[data-kind="last"] { flex: 0 1 auto; min-width: 4em; }
+.ask-seg { position: relative; display: inline-flex; min-width: 0; padding: 0; border-radius: var(--r-xs); color: inherit; text-align: start; transition: color var(--t-1) ease; -webkit-tap-highlight-color: transparent; }
+.ask-seg-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ask-step[data-kind="last"] .ask-seg { color: var(--text); font-weight: 500; }
+.ask-seg:hover { color: var(--text); }
+.ask-seg:hover > .ask-seg-t { text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 35%, transparent); text-underline-offset: 3px; }
+.ask-seg:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ask-seg[aria-current="page"] { cursor: default; }
+.ask-seg[aria-current="page"]:hover > .ask-seg-t { text-decoration: none; }
+.ask-sep, .ask-gap { flex: none; color: var(--faint-text); user-select: none; }
+[dir="rtl"] .ask-sep { display: inline-block; transform: scaleX(-1); }
+/* Touch: a 44 px tall target without making the line taller. */
+@media (pointer: coarse) { .ask-seg::after { content: ""; position: absolute; inset: -13px -2px; } }
+/* A narrow card: who + device on the first line, the path on its own line under it. */
+@container (max-width: 420px) {
+  .ask-path:not(.is-compact) { flex-wrap: wrap; row-gap: 4px; }
+  .ask-path:not(.is-compact) > .ask-crumbs { order: 3; flex-basis: 100%; }
+  .ask-path:not(.is-compact) > .sw-chip { margin-inline-start: auto; }
+  /* Deep paths keep only their ends here: Vixi › … › the asker (the full path stays in the title and aria-label). */
+  .ask-step[data-kind="parent"] { display: none; }
+}
+
+/* ---------- a helper's approval card ---------- */
+.vc-result[data-tone="none"] > svg { color: var(--faint-text); }
+/* Compact (pinned above the composer): one row, what + who/where, then the countdown and Deny / Allow (they wrap under
+   the text, end-aligned, when the row is narrow). */
+.ask-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px; min-width: 0; }
+.ask-row-text { flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+/* dir="auto" headline (a command reads left to right on any page): its box hugs the text, so it keeps the page's start. */
+.ask-row-text > .vc-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: fit-content; max-width: 100%; }
+.ask-row-foot.vc-foot { flex: 0 0 auto; margin-inline-start: auto; padding: 0; }
+.ask-row-foot .vc-result { min-height: 32px; font-size: var(--fs-13); }
+
+/* ---------- the pinned stack (other helpers' asks, in a helper chat) ---------- */
+.ask-pins { display: flex; flex-direction: column; min-width: 0; width: 100%; max-width: var(--col); margin-inline: auto; }
+.ask-pins > .vx-collapse > div { padding-bottom: 8px; }
+.ask-more { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px; margin-bottom: 8px; padding: 0 12px; border-radius: var(--r-md); background: var(--warn-soft); font-size: var(--fs-13); font-weight: 500; color: var(--text); text-align: start; transition: background-color var(--t-1) ease; -webkit-tap-highlight-color: transparent; }
+.ask-more:hover { background: color-mix(in oklab, var(--warn-soft) 70%, var(--hover)); }
+.ask-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ask-more > .dot { color: var(--warn); }
+.ask-more > svg { flex: none; width: 16px; height: 16px; margin-inline-start: auto; color: var(--muted); }
+[dir="rtl"] .ask-more > svg { transform: scaleX(-1); }
+@media (pointer: coarse) { .ask-more { min-height: 44px; } }
+
+/* ---------- the sidebar's "needs you" mark ---------- */
+.ask-needs { display: inline-flex; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 0 2px color-mix(in oklab, var(--warn) 22%, transparent); }

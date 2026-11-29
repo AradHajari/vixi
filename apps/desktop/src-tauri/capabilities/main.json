@@ -1,0 +1,83 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "The app window: the whole @vixi/ui app. It reaches the keychain, files the user picks, the node and the cloud API (through Rust), nothing else.",
+  "windows": [
+    "main",
+    "win-*"
+  ],
+  "permissions": [
+    "core:event:default",
+    "core:window:allow-start-dragging",
+    "allow-app-info",
+    "allow-server-discover",
+    "allow-server-choose",
+    "allow-window-ready",
+    "allow-open-chat-window",
+    "allow-window-set-chat",
+    "allow-window-set-sidebar",
+    "allow-chat-windows",
+    "allow-windows-reopen",
+    "allow-session-state",
+    "allow-secret-get",
+    "allow-secret-set",
+    "allow-secret-delete",
+    "allow-pick-files",
+    "allow-read-picked",
+    "allow-save-file-target",
+    "allow-open-external",
+    "allow-save-file",
+    "allow-local-login",
+    "allow-notify",
+    "allow-automation-result",
+    "allow-copy-text",
+    "allow-native-approve",
+    "allow-computer-state",
+    "allow-computer-set-app",
+    "allow-computer-allow-all",
+    "allow-computer-set-folder",
+    "allow-computer-add-folder",
+    "allow-computer-remove-folder",
+    "allow-computer-set-approval",
+    "allow-computer-full-access-get",
+    "allow-computer-full-access-set",
+    "allow-computer-set-browser",
+    "allow-runner-status",
+    "allow-runner-set",
+    "allow-runner-set-preferred",
+    "allow-coding-keys",
+    "allow-coding-key-set",
+    "allow-coding-key-clear",
+    "allow-coding-key-check",
+    "allow-factory-bridge",
+    "allow-computer-request-access",
+    "allow-computer-stop",
+    "allow-computer-resume",
+    "allow-approver-enroll",
+    "allow-pair-start",
+    "allow-pair-cancel",
+    "allow-pair-status",
+    "allow-remove-computer",
+    "allow-node-control",
+    "allow-autostart-get",
+    "allow-autostart-set",
+    "allow-update-check",
+    "allow-update-install",
+    "allow-open-logs",
+    "allow-set-tray-next",
+    {
+      "identifier": "http:default",
+      "allow": [
+        {
+          "url": "https://*.tavix.dev"
+        },
+        {
+          "url": "http://127.0.0.1:*"
+        },
+        {
+          "url": "http://localhost:*"
+        }
+      ]
+    }
+  ]
+}

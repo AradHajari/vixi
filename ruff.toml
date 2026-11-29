@@ -1,0 +1,47 @@
+# Root Ruff configuration for Vixi Python packages, patches, and ops scripts (PY-11).
+target-version = "py312"
+line-length = 120
+
+extend-exclude = [
+    ".venv",
+    ".dev",
+    "node_modules",
+    "dist",
+    "build",
+    "benchmarks/results",
+    "evidence",
+    "scratch",
+    "docs",
+]
+
+[lint]
+# High-signal correctness, syntax, bugbear, and unsafe-eval rules matching the existing codebase.
+select = [
+    "E9",    # Syntax / IO errors
+    "F631",  # Assert on non-empty tuple
+    "F632",  # == / != to literal
+    "F633",  # Invalid print syntax
+    "F634",  # If tuple
+    "F701",  # Break outside loop
+    "F702",  # Continue outside loop
+    "F704",  # Yield outside function
+    "F706",  # Return outside function
+    "F707",  # Default except not last
+    "F722",  # Forward annotation syntax error
+    "F822",  # Undefined name in __all__
+    "F823",  # Local variable referenced before assignment
+    "B006",  # Mutable argument default
+    "B008",  # Function call in default argument
+    "B012",  # Jump statement in finally
+    "B015",  # Useless comparison
+    "B016",  # Cannot raise literal
+    "B021",  # f-string docstring
+    "B022",  # Useless contextlib.suppress
+    "B032",  # Unintentional type annotation
+    "S307",  # Suspicious eval() usage
+]
+
+[lint.per-file-ignores]
+"images/hermes-user/patches/*.py" = ["E501"]
+"**/tests/**/*.py" = ["S101", "S105", "S106"]
+"infra/tests/**/*.py" = ["S101", "S105", "S106"]

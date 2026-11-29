@@ -1,0 +1,1 @@
+ALTER TABLE "question_grades" ADD COLUMN "item_anchors" jsonb DEFAULT '[]'::jsonb NOT NULL;

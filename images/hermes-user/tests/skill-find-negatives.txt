@@ -1,0 +1,27 @@
+# Chit-chat and world-knowledge requests that need no skill: skill_find(query) must not open a leaf for them.
+# Tuning set for skills.OPEN_FLOOR / OPEN_KEY_FLOOR (with skill-find-eval.tsv); keep the bench report set out of here.
+what's the tallest mountain in europe
+tell me a fun fact about octopuses
+good morning
+how many days until christmas
+what is 45 divided by 9
+who painted the mona lisa
+write a limerick about a dog
+ok thanks
+what does ephemeral mean
+convert 30 celsius to fahrenheit
+recommend a good sci-fi novel
+why is the sky blue
+how do I say thank you in german
+what year did the berlin wall fall
+can you help me
+give me a motivational quote
+what's the square root of 144
+who are you
+describe the water cycle
+is coffee bad for you
+tell me a riddle
+what's a black hole
+list three primary colors
+how far is the moon
+what rhymes with orange

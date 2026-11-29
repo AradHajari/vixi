@@ -1,0 +1,11 @@
+{
+  "name": "@hermes/shopify-schema",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shopify Admin GraphQL 2026-04 SDL (local copy) used to validate skill recipes and to back the mock Admin API. Source: shopify.dev Admin GraphQL schema, API version 2026-04.",
+  "exports": {
+    "./admin-2026-04.graphql": "./admin-2026-04.graphql"
+  },
+  "license": "Apache-2.0"
+}

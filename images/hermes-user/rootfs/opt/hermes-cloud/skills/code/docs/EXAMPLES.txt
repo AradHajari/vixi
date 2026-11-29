@@ -1,0 +1,11 @@
+how do I use the new next.js server actions
+what's the right way to call the openai sdk v5
+is useEffect still recommended for data fetching
+check the docs for tailwind v4 config
+which version of react is installed in my project
+the method doesn't exist in this version of the library
+look up the stripe api for creating a checkout session
+what changed in pydantic v2
+how do i parse a date in pyhton
+what are the options for this cli tool
+find the official docs for expo router

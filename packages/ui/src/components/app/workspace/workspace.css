@@ -1,0 +1,182 @@
+/* Side panel (the workspace dock beside the chat) and its panes. Layout only: every control is a system primitive
+   (styles/system.css). What is left here is what the system has no primitive for: the dock/sheet frame, the replay
+   viewport overlays, the JSON and terminal viewers. Tokens only: --r-*, --e-*, --t-*, --ease-*. */
+
+@keyframes ws-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.82); } }
+@keyframes ws-blink { 50% { opacity: 0; } }
+
+.ws-spin { display: inline-flex; line-height: 0; will-change: transform; backface-visibility: hidden; animation: vx-spin 0.9s linear infinite; }   /* own HTML layer: see .ct-mark-spin */
+.ws-live { animation: ws-pulse 1.4s ease-in-out infinite; }
+.ws-caret { display: inline-block; width: 1.5px; height: 1.05em; margin-inline-start: 1px; vertical-align: -0.16em; background: currentColor; animation: ws-blink 1s steps(1) infinite; }
+
+/* ── PROPOSED FOR system.css ─────────────────────────────────────────────────
+   1. Tab chips: a .chip used as role="tab" is neutral when selected (accent stays for toggles that are "on").
+   2. Slider: one slim accent track with a round thumb (set --pct to the filled part).
+   3. Row: a tidy 44 px list row with a .tile-sm (step lists, activity rows). */
+.ws-tab[data-on] { background: var(--hover); }
+.ws-tab[data-on] > .chip, .ws-tabs .chip[aria-selected="true"] { color: var(--text); }
+
+.ws-range { appearance: none; -webkit-appearance: none; height: 20px; background: transparent; cursor: pointer; border-radius: var(--r-full); }
+.ws-range::-webkit-slider-runnable-track { height: 4px; border-radius: var(--r-full); background: linear-gradient(to right, var(--accent) var(--pct), var(--pressed) var(--pct)); }
+.ws-range::-moz-range-track { height: 4px; border-radius: var(--r-full); background: linear-gradient(to right, var(--accent) var(--pct), var(--pressed) var(--pct)); }
+[dir="rtl"] .ws-range::-webkit-slider-runnable-track, [dir="rtl"] .ws-range::-moz-range-track { background: linear-gradient(to left, var(--accent) var(--pct), var(--pressed) var(--pct)); }
+.ws-range::-webkit-slider-thumb {
+  -webkit-appearance: none; box-sizing: border-box; width: 16px; height: 16px; margin-top: -6px; border-radius: var(--r-full);
+  background: var(--accent); border: 2px solid var(--bg); transition: transform var(--t-1) var(--ease-out);
+}
+.ws-range::-moz-range-thumb { box-sizing: border-box; width: 16px; height: 16px; border-radius: var(--r-full); background: var(--accent); border: 2px solid var(--bg); }
+.ws-range:active::-webkit-slider-thumb { transform: scale(1.15); }
+.ws-range:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+.ws-row {
+  display: flex; width: 100%; min-height: var(--h-lg); align-items: center; gap: 12px; padding: 6px 8px; border-radius: var(--r-sm);
+  font-size: var(--fs-14); line-height: 20px; color: var(--text); text-align: start; outline: none;
+  transition: background-color var(--t-1) ease, opacity var(--t-2) ease;
+}
+.ws-row:hover, .ws-row[aria-current], .ws-row[aria-expanded="true"] { background: var(--hover); }
+.ws-row:active { background: var(--pressed); }
+.ws-row:focus-visible { box-shadow: var(--focus-ring); }
+.ws-row[data-future] { opacity: 0.55; }
+.ws-row .tile-sm { color: var(--muted); }
+.ws-row[aria-current] .tile-sm, .ws-row[data-running] .tile-sm { background: var(--accent-soft); color: var(--accent-strong); }
+/* ── end of proposals ──────────────────────────────────────────────────────── */
+
+/* ── Dock (desktop): the wrapper's width slides, the fixed-width panel inside glides in, so nothing squishes. ── */
+.ws-dock { width: 0; contain: layout paint; transition: width var(--t-2) var(--ease-in); }
+.ws-dock[data-open] { width: var(--ws-w); transition: width var(--t-3) var(--ease-out); }
+.ws-dock-inner {
+  width: var(--ws-w); background: var(--bg); border-inline-start: 1px solid var(--border);
+  opacity: 0; transform: translate3d(24px, 0, 0); transition: opacity var(--t-1) ease, transform var(--t-2) var(--ease-in);
+}
+[dir="rtl"] .ws-dock-inner { transform: translate3d(-24px, 0, 0); }
+.ws-dock[data-open] .ws-dock-inner { opacity: 1; transform: none; transition: opacity var(--t-3) ease, transform var(--t-3) var(--ease-out); }
+.ws-dock[data-drag], .ws-dock[data-drag] .ws-dock-inner { transition: none; }
+.ws-resize::after {
+  content: ""; position: absolute; inset-block: 0; inset-inline-start: 4px; width: 2px; border-radius: var(--r-full);
+  background: var(--accent); opacity: 0; transition: opacity var(--t-1) ease;
+}
+.ws-resize:hover::after { opacity: 0.35; transition-delay: var(--t-1); }
+.ws-resize[data-active]::after, .ws-resize:focus-visible::after { opacity: 1; }
+.ws-resize:focus-visible { outline: none; }
+:root.ws-resizing, :root.ws-resizing * { cursor: col-resize !important; user-select: none !important; }
+:root.ws-resizing iframe { pointer-events: none; }
+
+/* ── Sheet (phones): slides up over a scrim. ── */
+.ws-scrim { background: var(--scrim); opacity: 0; transition: opacity var(--t-2) var(--ease-in); }
+.ws-sheet-root[data-shown] .ws-scrim { opacity: 1; transition: opacity var(--t-3) var(--ease-out); }
+.ws-sheet {
+  height: calc(100dvh - 24px - env(safe-area-inset-top)); padding-bottom: env(safe-area-inset-bottom);
+  border-radius: var(--r-2xl) var(--r-2xl) 0 0; background: var(--bg); box-shadow: var(--e-3);
+  transform: translate3d(0, 100%, 0); transition: transform var(--t-2) var(--ease-in);
+}
+.ws-sheet-root[data-shown] .ws-sheet { transform: none; transition: transform var(--t-3) var(--ease-out); }
+.ws-sheet[data-drag] { transition: none; }
+.ws-grabber { width: 36px; height: 4px; border-radius: var(--r-full); background: var(--pressed); }
+
+/* ── Header: one quiet tab strip, add, close. ── */
+.ws-tabs { scrollbar-width: none; mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent); }
+[dir="rtl"] .ws-tabs { mask-image: linear-gradient(to left, #000 calc(100% - 16px), transparent); }
+.ws-tabs::-webkit-scrollbar { display: none; }
+.ws-tab { display: flex; flex: none; align-items: center; height: 32px; border-radius: var(--r-sm); transition: background-color var(--t-1) ease; }
+.ws-tab > .chip { max-width: 184px; }
+.ws-tab[data-on] > .chip { background: transparent; }
+.ws-tab-acts { display: flex; align-items: center; padding-inline-end: 2px; }
+.ws-add-menu { position: absolute; inset-inline-end: 0; top: calc(100% + 6px); width: 272px; transform-origin: top right; }
+[dir="rtl"] .ws-add-menu { transform-origin: top left; }
+.ws-pane-in { animation: vx-fade var(--t-2) var(--ease-out) both; }
+.ws-scroll-x { scrollbar-width: none; }
+.ws-scroll-x::-webkit-scrollbar { display: none; }
+
+/* ── Browser: address field, framed page, overlays that show what Vixi did. ── */
+.ws-address { flex: 1; min-width: 0; min-height: 32px; font-size: var(--fs-13); }
+.ws-address > input { font-size: var(--fs-13); }
+@media (pointer: coarse) { .ws-address > input { font-size: var(--fs-16); } }
+.ws-address > input:focus, .ws-address > input:focus-visible { outline: none; box-shadow: none; }
+.ws-frame { position: relative; overflow: hidden; border-radius: 12px; background: var(--surface-2); }
+.ws-frame::after { content: ""; position: absolute; inset: 0; z-index: 9; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--border); pointer-events: none; }
+.ws-vp { container-type: size; isolation: isolate; }
+.ws-shot { transition: opacity var(--t-3) var(--ease-out); user-select: none; }
+
+.ws-progress { position: absolute; inset-inline: 0; top: 0; z-index: 4; height: 2px; background: var(--accent); transform-origin: left center; pointer-events: none; }
+.ws-progress.is-running { animation: ws-prog-run 2.4s var(--ease-out) both; }
+.ws-progress.is-done { animation: ws-prog-done 900ms var(--ease-out) both; }
+@keyframes ws-prog-run { from { transform: scaleX(0.04); } to { transform: scaleX(0.86); } }
+@keyframes ws-prog-done { 0% { transform: scaleX(0.3); opacity: 1; } 60% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+
+/* Position on the page: fractions --cx/--cy of the viewport (container units), through `translate` so `transform`
+   stays free for the enter animations. */
+.ws-cursor, .ws-ripple, .ws-target, .ws-typing {
+  position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none;
+  translate: calc(var(--cx) * 100cqw) calc(var(--cy) * 100cqh);
+}
+.ws-cursor { z-index: 7; margin: -3px 0 0 -4px; transition: translate var(--t-4) var(--ease-out); animation: vx-fade var(--t-2) var(--ease-out) both; }
+.ws-ripple::before, .ws-ripple::after {
+  content: ""; position: absolute; left: -16px; top: -16px; width: 32px; height: 32px; border-radius: var(--r-full);
+  border: 2px solid var(--accent); opacity: 0; animation: ws-ripple var(--t-4) var(--ease-out) var(--t-4) both;
+}
+.ws-ripple::after { animation-delay: calc(var(--t-4) + 80ms); border-width: 1.5px; }
+@keyframes ws-ripple { 0% { opacity: 0.9; transform: scale(0.3); } 100% { opacity: 0; transform: scale(1.5); } }
+.ws-target, .ws-typing, .ws-caption {
+  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: var(--r-sm);
+  font-size: var(--fs-12); font-weight: 500; color: var(--text); white-space: nowrap; background: var(--float); box-shadow: var(--e-2);
+}
+.ws-target { z-index: 6; max-width: 72cqw; transform: translate(-50%, calc(-100% - 12px)); animation: ws-target-in var(--t-3) var(--ease-out) both; }
+@keyframes ws-target-in { from { opacity: 0; transform: translate(-50%, calc(-100% - 6px)) scale(0.96); } }
+.ws-typing { z-index: 8; max-width: 70cqw; margin-top: 22px; transform: translateX(-50%); animation: ws-below-in var(--t-3) var(--ease-out) var(--t-3) both; }
+.ws-caption { position: absolute; bottom: 10px; left: 50%; z-index: 6; max-width: calc(100% - 24px); transform: translateX(-50%); animation: ws-below-in var(--t-3) var(--ease-out) both; }
+@keyframes ws-below-in { from { opacity: 0; transform: translate(-50%, 6px); } }
+.ws-scroll {
+  position: absolute; inset-inline-end: 6px; top: 22%; bottom: 22%; z-index: 5; width: 4px; border-radius: var(--r-full);
+  background: var(--pressed); animation: ws-scroll-fade 1500ms ease-out both; pointer-events: none;
+}
+.ws-scroll-thumb { position: absolute; inset-inline: 0; top: 0; height: 32%; border-radius: var(--r-full); background: var(--faint); animation: ws-scroll-down 900ms var(--ease-out) var(--t-1) both; }
+.ws-scroll.is-up .ws-scroll-thumb { animation-name: ws-scroll-up; }
+@keyframes ws-scroll-down { from { transform: translateY(0); } to { transform: translateY(212%); } }
+@keyframes ws-scroll-up { from { transform: translateY(212%); } to { transform: translateY(0); } }
+@keyframes ws-scroll-fade { 0% { opacity: 0; } 12% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ── JSON and terminal viewers ── */
+.ws-json { border-radius: 12px; background: var(--code-bg); border: 1px solid var(--border); padding: 10px 12px; overflow-x: auto; }
+.ws-json .ws-json { border: 0; padding: 0; background: none; }
+.ws-j-row { display: flex; align-items: baseline; gap: 2px; min-width: 0; white-space: pre-wrap; word-break: break-word; text-align: start; }
+.ws-j-toggle { width: 100%; border-radius: var(--r-xs); transition: background-color var(--t-1) ease; }
+.ws-j-toggle:hover { background: var(--hover); }
+.ws-j-chev { flex-shrink: 0; align-self: center; margin-inline-end: 2px; color: var(--faint); transition: transform var(--t-1) var(--ease-out); }
+.ws-j-children { padding-inline-start: 14px; border-inline-start: 1px solid var(--border); margin-inline-start: 4px; }
+.ws-j-str { color: var(--success-text); }
+.ws-j-num { color: var(--accent); }
+.ws-j-lit { color: var(--warn); }
+.ws-eyebrow { font-size: var(--fs-12); font-weight: 500; color: var(--faint-text); }
+/* The terminal is always dark, in both themes. */
+.ws-term { border-radius: 12px; background: var(--stage-bg); color: rgb(255 255 255 / 0.88); }
+[data-theme="dark"] .ws-term { background: var(--code-bg); box-shadow: inset 0 0 0 1px var(--border); }
+.ws-term-pre { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.2) transparent; }
+.ws-term .btn-ghost { color: rgb(255 255 255 / 0.6); }
+.ws-term .btn-ghost:hover:not(:disabled) { background: rgb(255 255 255 / 0.1); color: #fff; }
+
+/* ── Files and notes ── */
+.ws-file-tile { border-radius: 12px; outline: none; }
+.ws-file-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ws-file-tile:focus-visible { box-shadow: var(--focus-ring); }
+.ws-file-thumb.files-thumb, .ws-file-thumb {
+  display: flex; width: 100%; height: auto; aspect-ratio: 4 / 3; align-items: center; justify-content: center; overflow: hidden;
+  border-radius: 12px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border);
+}
+.ws-file-thumb img { width: 100%; height: 100%; object-fit: cover; }
+/* Small actions that float over a thumbnail. */
+.ws-float-btn { background: var(--float); color: var(--text); box-shadow: var(--e-1); }
+.ws-float-btn:hover:not(:disabled) { background: var(--float); }
+.ws-notes::placeholder { white-space: pre-line; }
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="ws-"], [class*="ws-"]::before, [class*="ws-"]::after { animation: none !important; transition: none !important; }
+  .ws-ripple, .ws-scroll, .ws-progress.is-done { display: none; }
+  .ws-progress.is-running { transform: scaleX(0.6); }
+}
+
+/* Small viewports (phones, a narrow dock): the step list below already says what happened. */
+@container (max-width: 380px) {
+  .ws-caption { display: none; }
+  .ws-target, .ws-typing { height: 24px; padding: 0 8px; gap: 4px; }
+  .ws-typing { margin-top: 16px; }
+}

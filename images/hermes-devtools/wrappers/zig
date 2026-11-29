@@ -1,0 +1,9 @@
+#!/bin/sh
+# zig with a pre-built global cache: the first compile in a fresh home copies /opt/devtools/zig-seed (glibc stubs, crt,
+# compiler-rt for C, built under gVisor when the volume was filled) instead of rebuilding them.
+c="${ZIG_GLOBAL_CACHE_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/zig}"
+if [ ! -d "$c" ] && [ -d /opt/devtools/zig-seed ]; then
+    mkdir -p "${c%/*}" && cp -R /opt/devtools/zig-seed "$c.seed$$" 2>/dev/null && mv -T "$c.seed$$" "$c" 2>/dev/null
+    rm -rf "$c.seed$$"
+fi
+exec /opt/devtools/zig/zig "$@"

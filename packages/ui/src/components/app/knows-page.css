@@ -1,0 +1,141 @@
+/* "What Vixi knows" (knows-page.tsx, knowledge-tree.tsx). Layout only: shapes, depth, controls and motion come from
+   styles/system.css. */
+
+/* Tab switch: hugs its two options on wide screens, full width on phones. */
+.kn-seg { display: inline-grid; min-width: 240px; margin-bottom: 20px; }
+@media (max-width: 639.98px) { .kn-seg { display: grid; } }
+
+/* Toolbar: search takes the row, small actions sit after it. */
+.kn-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+.kn-search { flex: 1; min-width: 0; padding-inline-end: 4px; }
+.kn-search > input::-webkit-search-cancel-button { display: none; }
+.kn-search > input:focus, .kn-search > input:focus-visible { outline: none; box-shadow: none; }
+.kn-search-clear { opacity: 0; pointer-events: none; transition: opacity var(--t-1) ease, background-color var(--t-1) ease, color var(--t-1) ease, transform var(--t-1) var(--ease-out); }
+.kn-search-clear[data-on="true"] { opacity: 1; pointer-events: auto; }
+.kn-more { position: relative; display: flex; }
+/* The "more" menu sits at the top of the page, so it opens downwards from its button. */
+.kn-menu { top: 100%; bottom: auto; margin: 8px 0 0; transform-origin: top right; white-space: nowrap; }
+[dir="rtl"] .kn-menu { transform-origin: top left; }
+.kn-chip-count { color: var(--faint-text); font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] > .kn-chip-count { color: inherit; opacity: 0.7; }
+
+/* Memory: a column of collapsible groups. */
+.kn-list { display: grid; gap: 12px; }
+.kn-head { padding-block: 0; padding-inline-end: 12px; gap: 4px; }
+.kn-head-btn { display: flex; flex: 1; min-width: 0; align-items: center; gap: 8px; min-height: 52px; text-align: start; outline: none; -webkit-tap-highlight-color: transparent; }
+.kn-head-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.kn-head-title::first-letter, .kn-sub-title::first-letter { text-transform: uppercase; }
+.kn-chev { flex: none; width: 16px; height: 16px; margin-inline-start: auto; color: var(--faint-text); transform: rotate(-90deg); transition: transform var(--t-3) var(--ease-out), color var(--t-1) ease; }
+[dir="rtl"] .kn-chev { transform: rotate(90deg); }
+.kn-head-btn[aria-expanded="true"] .kn-chev { transform: none; }
+.kn-head-btn:hover .kn-chev { color: var(--text); }
+.kn-head-btn:focus-visible { box-shadow: var(--focus-ring); border-radius: var(--r-sm); }
+/* Rows inside a section are not siblings of the head row, so each draws its own hairline. */
+.kn-body .group-row::before { content: ""; position: absolute; top: 0; inset-inline: 16px 0; height: 1px; background: var(--border); }
+.kn-sub { min-height: 44px; padding-block: 4px; padding-inline-end: 12px; }
+.kn-sub-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-13); font-weight: 600; color: var(--muted); }
+
+/* A remembered row: text and a quiet line under it; actions appear on hover and focus, and are always there on touch. */
+.kn-row { align-items: flex-start; gap: 8px; padding-inline-end: 12px; }
+.kn-row-main { flex: 1; min-width: 0; padding-block: 3px; }
+.kn-fact { font-size: var(--fs-14); line-height: 22px; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+.kn-summary { flex: 1; min-width: 0; padding-block: 3px; font-size: var(--fs-14); line-height: 22px; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+.kn-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 2px; font-size: var(--fs-13); line-height: 22px; color: var(--muted); }
+.kn-meta .badge > svg { width: 12px; height: 12px; }
+.kn-actions { display: flex; flex: none; gap: 2px; opacity: 0; transition: opacity var(--t-1) ease; }
+.kn-row:hover .kn-actions, .kn-row:focus-within .kn-actions { opacity: 1; }
+@media (hover: none) { .kn-actions { opacity: 1; } }
+.kn-danger:hover:not(:disabled) { color: var(--danger-text); }
+
+/* Editing in place: the row's text becomes a field with Save / Cancel under it. */
+.kn-edit { flex: 1; min-width: 0; display: grid; gap: 8px; padding-block: 2px; }
+.kn-edit > .textarea { display: block; resize: vertical; field-sizing: content; min-height: 66px; max-height: 320px; }
+.kn-edit-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.kn-edit-extra { margin-inline-start: auto; }
+
+/* Loading: rows shaped like a remembered row (a line of text and a short line). */
+.kn-skel-row { flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; min-height: 64px; }
+.kn-waking { display: flex; align-items: center; gap: 8px; min-height: 22px; margin-top: 16px; font-size: var(--fs-13); line-height: 18px; color: var(--muted); opacity: 0; transition: opacity var(--t-3) var(--ease-out); }
+.kn-waking[data-on="true"] { opacity: 1; }
+.kn-waking-title { font-weight: 500; color: var(--text); }
+
+/* Undo after a reset. */
+.kn-undo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 16px; margin-bottom: 16px; font-size: var(--fs-14); }
+.kn-undo-icon { width: 18px; height: 18px; flex: none; color: var(--muted); }
+.kn-undo-text { flex: 1; min-width: 160px; }
+
+/* Reset: one quiet row at the very end of the page. */
+.kn-reset { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 32px; padding: 16px 4px 0; border-top: 1px solid var(--border); }
+.kn-reset > p { flex: 1 1 240px; }
+.kn-reset-label { margin-top: 16px; }
+.kn-radio { cursor: pointer; }
+.kn-radio > input { flex: none; width: 16px; height: 16px; accent-color: var(--accent); }
+
+/* Forms in sheets, and the place picker's list. */
+.kn-form { display: grid; gap: 16px; }
+.kn-paths { max-height: 280px; overflow-y: auto; margin-top: 12px; padding: 6px; }
+.kn-path { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Skills: sections of cards, two across on wide screens. */
+.kn-skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 639.98px) { .kn-skills { grid-template-columns: minmax(0, 1fr); } }
+.kn-skill { display: flex; flex-direction: column; align-items: stretch; gap: 4px; min-height: 104px; padding: 16px; text-align: start; -webkit-tap-highlight-color: transparent; transition: background-color var(--t-1) ease, transform var(--t-1) var(--ease-out); }
+button.kn-skill:hover { background: var(--hover); }
+button.kn-skill:active { transform: scale(0.97); }
+.kn-skill-top { display: flex; align-items: center; gap: 8px; min-height: 22px; }
+.kn-skill-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.kn-skill-top > .badge { margin-inline-start: auto; }
+.kn-skill-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.kn-skill-use { margin-top: auto; padding-top: 4px; font-size: var(--fs-12); line-height: 16px; color: var(--faint-text); }
+.kn-skill > .ui-skeleton + .ui-skeleton { margin-top: 6px; }
+.kn-lock { display: inline-flex; flex: none; color: var(--faint-text); }
+@media (prefers-reduced-motion: reduce) { button.kn-skill:active { transform: none; } }
+
+/* One skill, opened. */
+.kn-back { margin: 0 0 12px -10px; }
+[dir="rtl"] .kn-back { margin: 0 -10px 12px 0; }
+.kn-leaf-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; }
+.kn-leaf-title { flex: 1 1 280px; min-width: 0; }
+.kn-leaf-title > h2 { font-family: var(--font-display); font-size: var(--fs-20); line-height: 26px; font-weight: 650; letter-spacing: -0.02em; }
+.kn-leaf-path { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: start; font-size: var(--fs-13); line-height: 18px; color: var(--faint-text); }
+.kn-leaf-title > .kn-meta { margin-top: 8px; }
+.kn-leaf-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+.kn-leaf-lead { margin-top: 16px; }
+.kn-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.kn-tools > .badge { font-family: var(--font-mono, ui-monospace, monospace); font-weight: 500; }
+.kn-leaf-body { padding: 16px; }
+.kn-leaf > .kn-form { margin-top: 24px; }
+.kn-code { font-family: var(--font-mono, ui-monospace, monospace); font-size: var(--fs-13); line-height: 20px; }
+
+/* A learned skill's saved code (skill-tool-card.tsx): review state, what it can reach, why, and the code on demand. */
+.kn-toolcard { margin-top: 24px; }
+.kn-toolcard-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.kn-toolcard-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.kn-toolcard-row > .badge { display: inline-flex; align-items: center; gap: 6px; }
+.kn-toolcard-ver { font-size: var(--fs-13); color: var(--faint-text); font-variant-numeric: tabular-nums; }
+.kn-toolcard-status { margin: 0; }
+.kn-toolcard-facts { display: grid; grid-template-columns: minmax(96px, max-content) 1fr; gap: 8px 16px; margin: 0; }
+.kn-toolcard-facts > dt { font-size: var(--fs-13); line-height: 20px; color: var(--faint-text); }
+.kn-toolcard-facts > dd { margin: 0; min-width: 0; }
+.kn-toolcard-perms, .kn-toolcard-reasons { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.kn-toolcard-perms > li { display: flex; align-items: center; gap: 6px; font-size: var(--fs-13); line-height: 20px; }
+.kn-toolcard-perms > li > svg { flex: none; color: var(--faint-text); }
+.kn-toolcard-reasons > li { font-size: var(--fs-13); line-height: 20px; overflow-wrap: anywhere; }
+.kn-toolcard-toggle { align-self: flex-start; margin-inline-start: -10px; }
+.kn-toolcard-chev { transition: transform var(--dur-base) var(--ease-tavix); }
+.kn-toolcard-chev.is-open { transform: rotate(180deg); }
+.kn-toolcard-code { margin: 0; padding: 12px 14px; max-height: 420px; overflow: auto; border-radius: var(--radius-sm);
+  background: var(--code-bg); color: var(--text); border: 1px solid var(--border); white-space: pre; tab-size: 4; text-align: left; }
+@media (max-width: 480px) { .kn-toolcard-facts { grid-template-columns: 1fr; gap: 4px; } .kn-toolcard-facts > dd + dt { margin-top: 8px; } }
+
+/* Memory v2: archived search hits, the archive list, the keeping row of the options dialog, a temporary fact whose day has passed. */
+.kn-archived-hits { padding: 0; overflow: hidden; }
+.kn-hit { width: 100%; text-align: start; }
+.kn-hit:hover { background: var(--hover); }
+.kn-archive { max-height: 60vh; overflow-y: auto; }
+.kn-archive .kn-edit-bar { margin-top: 8px; }
+.kn-keep { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.kn-keep > p { flex: 1 1 180px; min-width: 0; }
+.badge.kn-past { color: var(--faint-text); }
+/* Phones: the archive chip keeps its icon and count so the search field keeps its room. */
+@media (max-width: 480px) { .kn-chip-label { display: none; } }

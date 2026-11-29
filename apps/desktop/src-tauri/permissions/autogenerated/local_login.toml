@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-local-login"
+description = "Enables the local_login command without any pre-configured scope."
+commands.allow = ["local_login"]
+
+[[permission]]
+identifier = "deny-local-login"
+description = "Denies the local_login command without any pre-configured scope."
+commands.deny = ["local_login"]

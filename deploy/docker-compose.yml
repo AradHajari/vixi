@@ -1,0 +1,385 @@
+# Vixi, self-hosted. Start it with ./install.sh (it writes .env), manage it with ./vixi-ctl.sh.
+#
+# Needs Docker Compose 2.24 or newer. Every secret comes from .env; a missing one stops `docker compose` with a message.
+# Each service gets only the variables listed under it (no env_file): the edge never sees the signing key, and the model
+# proxy gets provider keys only from control (through its admin API, stored encrypted with LITELLM_SALT_KEY).
+#
+# Networks (explained in docs/SECURITY-MODEL.md beside this file; deploy/docs/SECURITY-MODEL.md in the repository):
+#   front    caddy, web, control, edge            the only published ports are caddy's
+#   app      control, edge, model-proxy, gateway  services talking to each other, outbound internet
+#   data     postgres, redis and their clients    internal: no internet, no published ports
+#   docker   docker-proxy and control             internal: the only way to the Docker API, and it is policy-checked
+#   files    the files service and the gateway    internal: document tools have no internet
+#   sandbox  user sandboxes, gateway and canary   each sandbox's own firewall allows only the gateway and the internet
+name: vixi
+
+x-logging: &logging { driver: json-file, options: { max-size: "10m", max-file: "5" } }
+x-hardened: &hardened
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  logging: *logging
+
+services:
+  caddy:
+    <<: *hardened
+    image: caddy:2.11.9-alpine
+    environment:
+      # ":80" = plain HTTP (localhost, or behind your own proxy). A domain name = automatic HTTPS (docker-compose.tls.yml).
+      VIXI_SITE_ADDRESS: ${VIXI_SITE_ADDRESS:-:80}
+      VIXI_TRUSTED_PROXIES: ${VIXI_TRUSTED_PROXIES:-127.0.0.1/32}
+    ports:
+      - "127.0.0.1:${VIXI_HTTP_PORT:-8080}:80"
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    networks: [front]
+    depends_on:
+      control: { condition: service_healthy }
+      edge: { condition: service_healthy }
+      web: { condition: service_healthy }
+
+  web:
+    <<: *hardened
+    image: ${VIXI_REGISTRY:-ghcr.io/aradhajari}/vixi-web:${VIXI_VERSION:-v0.1.0}
+    environment:
+      PUBLIC_URL: ${PUBLIC_URL:?run ./install.sh first}
+    read_only: true
+    tmpfs: ["/run/vixi:mode=1777,size=1m", "/tmp:size=16m"]
+    cap_drop: [ALL]
+    networks: [front]
+
+  control:
+    <<: *hardened
+    image: ${VIXI_REGISTRY:-ghcr.io/aradhajari}/vixi-control:${VIXI_VERSION:-v0.1.0}
+    environment:
+      NODE_ENV: production
+      SELF_HOSTED: "true"
+      EDITION: self-hosted
+      VERSION: ${VIXI_VERSION:-v0.1.0}
+      PORT: "8080"
+      PUBLIC_URL: ${PUBLIC_URL:?run ./install.sh first}
+      VIXI_DOMAIN: ${VIXI_DOMAIN:-}
+      HERMES_API_URL: ${PUBLIC_URL}
+      HERMES_EDGE_URL: ${PUBLIC_URL}
+      HERMES_WEB_URL: ${PUBLIC_URL}
+      CORS_ORIGINS: ${PUBLIC_URL}
+      SETUP_TOKEN: ${SETUP_TOKEN:?run ./install.sh first}
+      # Migrations run on every start.
+      DATABASE_URL: postgresql://vixi:${POSTGRES_PASSWORD:?run ./install.sh first}@postgres:5432/${POSTGRES_DB:?run ./install.sh first}
+      LITELLM_DATABASE_URL: postgresql://vixi:${POSTGRES_PASSWORD}@postgres:5432/litellm
+      REDIS_URL: redis://default:${REDIS_PASSWORD:?run ./install.sh first}@redis:6379
+      JWT_SECRET: ${JWT_SECRET:?run ./install.sh first}
+      JWT_PRIVATE_KEY: ${JWT_PRIVATE_KEY:?run ./install.sh first}
+      JWT_ACCEPT_HS256: "0"
+      VAULT_MASTER_KEY: ${VAULT_MASTER_KEY:?run ./install.sh first}
+      EDGE_SHARED_SECRET: ${EDGE_SHARED_SECRET:?run ./install.sh first}
+      FILES_TOKEN_SECRET: ${FILES_TOKEN_SECRET:?run ./install.sh first}
+      BLOB_DRIVER: fs
+      BLOB_DIR: /data/blobs
+      PAYMENTS_PROCESSOR: none
+      PUSH_PROVIDER: "off"
+      # Email is optional (magic links, invites): set RESEND_API_KEY and EMAIL_FROM in .env.
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      EMAIL_FROM: ${EMAIL_FROM:-}
+      # Optional sign-in / connection apps. Redirect URI: <PUBLIC_URL>/v1/oauth/callback/<provider>.
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+      SLACK_CLIENT_ID: ${SLACK_CLIENT_ID:-}
+      SLACK_CLIENT_SECRET: ${SLACK_CLIENT_SECRET:-}
+      # Models
+      MODEL_PROXY_URL: http://model-proxy:4000
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?run ./install.sh first}
+      # Optional: the owner's settings in the app can set these too. Ollama needs both its URL and a model.
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-}
+      # Sandboxes: plain containers through docker-proxy (control never mounts the Docker socket).
+      INSTANCE_DRIVER: container
+      DOCKER_SOCKET: http://:${DOCKER_PROXY_TOKEN:?run ./install.sh first}@docker-proxy:2375
+      WORKER_CONSTRAINT: ""
+      DISK_GUARD_INTERVAL_MS: "0"
+      HERMES_USER_IMAGE: ${VIXI_REGISTRY:-ghcr.io/aradhajari}/vixi-user:${VIXI_VERSION:-v0.1.0}
+      HERMES_BROWSER_VOLUME: ${HERMES_BROWSER_VOLUME:-}
+      HERMES_DEVTOOLS_VOLUME: ${HERMES_DEVTOOLS_VOLUME:-}
+      INSTANCE_NETWORK: ${INSTANCE_NETWORK:-${COMPOSE_PROJECT_NAME}_sandbox}
+      INSTANCE_EXTRA_HOSTS: ${INSTANCE_EXTRA_HOSTS:-}
+      # What a sandbox uses instead of PUBLIC_URL ("localhost" inside a sandbox is the sandbox itself).
+      INSTANCE_API_URL: http://vixi-gateway:8080
+      INSTANCE_EDGE_URL: http://vixi-gateway:8081
+      INSTANCE_MODEL_PROXY_URL: http://vixi-gateway:4000
+      HERMES_FILES_URL: http://vixi-gateway:8700
+      INSTANCE_MEMORY_BYTES: ${INSTANCE_MEMORY_BYTES:-1610612736}
+      INSTANCE_MEMORY_RESERVE_BYTES: ${INSTANCE_MEMORY_RESERVE_BYTES:-805306368}
+      INSTANCE_NANO_CPUS: ${INSTANCE_NANO_CPUS:-2000000000}
+      WORKER_MEMORY_HEADROOM_BYTES: ${WORKER_MEMORY_HEADROOM_BYTES:-2147483648}
+      MAX_AWAKE_INSTANCES: ${MAX_AWAKE_INSTANCES:-10}
+      # runc counts processes per user id across all sandboxes, so the image's own limit would be shared by everyone. Each
+      # sandbox's PidsLimit still applies. docker-compose.gvisor.yml turns this off.
+      INSTANCE_NPROC_LIMIT: ${INSTANCE_NPROC_LIMIT-0}
+    read_only: true
+    tmpfs: ["/tmp:size=256m"]
+    volumes: ["blobs:/data/blobs"]
+    cap_drop: [ALL]
+    networks: [front, app, data, docker]
+    depends_on:
+      blobs-init: { condition: service_completed_successfully }
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      model-proxy: { condition: service_healthy }
+      docker-proxy: { condition: service_healthy }
+      canary: { condition: service_healthy }
+
+  # A new named volume belongs to root; control runs as uid 1000 (node) without any capability to change that itself.
+  blobs-init:
+    image: busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+    command: ["chown", "1000:1000", "/data/blobs"]
+    network_mode: none
+    volumes: ["blobs:/data/blobs"]
+    cap_drop: [ALL]
+    cap_add: [CHOWN]
+    restart: "no"
+
+  edge:
+    <<: *hardened
+    image: ${VIXI_REGISTRY:-ghcr.io/aradhajari}/vixi-edge:${VIXI_VERSION:-v0.1.0}
+    environment:
+      NODE_ENV: production
+      PORT: "8080"
+      CONTROL_URL: http://control:8080
+      REDIS_URL: redis://default:${REDIS_PASSWORD}@redis:6379
+      EDGE_SHARED_SECRET: ${EDGE_SHARED_SECRET}
+      JWT_PUBLIC_KEYS: ${JWT_PUBLIC_KEYS:?run ./install.sh first}
+      CORS_ORIGINS: ${PUBLIC_URL}
+      WAKE_HOLD_MS: "90000"
+    read_only: true
+    tmpfs: ["/tmp:size=64m"]
+    cap_drop: [ALL]
+    networks: [front, app, data]
+    depends_on:
+      control: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  # The only holder of the Docker socket. It forwards exactly the calls control's container driver makes, only for this
+  # install's own hermes-u-* / hermes-n-* containers, and refuses everything else. Control must present a token.
+  docker-proxy:
+    <<: *hardened
+    image: ${VIXI_REGISTRY:-ghcr.io/aradhajari}/vixi-control:${VIXI_VERSION:-v0.1.0}
+    command: ["node", "dist/docker-proxy.mjs"]
+    user: "0:0"
+    environment:
+      PORT: "2375"
+      ENV_ID: ${VIXI_ENV_ID:?run ./install.sh first}
+      PROXY_TOKEN: ${DOCKER_PROXY_TOKEN}
+      INSTANCE_NETWORK: ${INSTANCE_NETWORK:-${COMPOSE_PROJECT_NAME}_sandbox}
+      USER_IMAGE_RE: ${VIXI_USER_IMAGE_RE:?run ./install.sh first}
+      WORKER_CONSTRAINT: ""
+      ALLOW_NPROC_LIMIT: ${ALLOW_NPROC_LIMIT:-1}
+      # Every sandbox gets its own firewall, tested with real connections, before it starts (docs/SECURITY-MODEL.md).
+      SANDBOX_FIREWALL: "1"
+      # Optional: more IPv4 ranges no sandbox may reach (comma list), such as this server's own public address.
+      SANDBOX_BLOCK: ${SANDBOX_BLOCK:-}
+      JOB_IMAGE: busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+    volumes: ["${DOCKER_SOCKET_PATH:-/var/run/docker.sock}:/var/run/docker.sock"]
+    read_only: true
+    cap_drop: [ALL]
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/2375"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+      start_interval: 1s
+    networks: [docker]
+
+  # A neighbour no sandbox may reach: before every start, docker-proxy checks that this answers it but not the sandbox.
+  canary:
+    <<: *hardened
+    image: ${VIXI_REGISTRY:-ghcr.io/aradhajari}/vixi-control:${VIXI_VERSION:-v0.1.0}
+    command: ["node", "dist/sandbox-canary.mjs"]
+    read_only: true
+    cap_drop: [ALL]
+    mem_limit: 128m
+    pids_limit: 64
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/7777"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+      start_interval: 1s
+    networks: [sandbox]
+
+  # What sandboxes may reach inside the install: four services, only their sandbox-facing routes (caddy/Caddyfile.gateway).
+  gateway:
+    <<: *hardened
+    image: caddy:2.11.9-alpine
+    command: ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
+    volumes: ["./caddy/Caddyfile.gateway:/etc/caddy/Caddyfile:ro"]
+    read_only: true
+    tmpfs: ["/data", "/config"]
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE] # the caddy binary carries this file capability and will not start without it
+    networks:
+      app: { aliases: [vixi-gateway] }
+      files: {}
+      sandbox: { aliases: [vixi-gateway] }
+    depends_on:
+      control: { condition: service_healthy }
+      edge: { condition: service_healthy }
+
+  model-proxy:
+    <<: *hardened
+    image: ghcr.io/berriai/litellm:v1.104.3@sha256:c1909418aea76c798222f701ccd27a1b963d8cf713f797fa072fd222a6a774a4
+    command: ["--config", "/app/config.yaml", "--port", "4000", "--num_workers", "1"]
+    environment:
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
+      LITELLM_SALT_KEY: ${LITELLM_SALT_KEY:?run ./install.sh first}
+      DATABASE_URL: postgresql://vixi:${POSTGRES_PASSWORD}@postgres:5432/litellm
+      STORE_MODEL_IN_DB: "True"
+      USE_PRISMA_MIGRATE: "True"
+      DISABLE_ADMIN_UI: "True"
+      LITELLM_TELEMETRY: "False"
+      LITELLM_LOCAL_MODEL_COST_MAP: "True"
+      LITELLM_LOG: ERROR
+    extra_hosts: ["host.docker.internal:host-gateway"] # an Ollama / vLLM server on this machine
+    volumes:
+      - ./model-proxy/config.selfhosted.yaml:/app/config.yaml:ro
+      - ./model-proxy/tavix_dlp.py:/app/tavix_dlp.py:ro
+      - ./model-proxy/provider_safe.py:/app/provider_safe.py:ro
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:4000/health/liveliness', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 180s
+      start_interval: 3s
+    networks: [app, data]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  postgres:
+    <<: *hardened
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: vixi
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes: ["postgres:/var/lib/postgresql/data"]
+    configs:
+      - { source: postgres-init, target: /docker-entrypoint-initdb.d/10-litellm.sql }
+    shm_size: 128m
+    stop_grace_period: 30s
+    healthcheck:
+      # -h: the first-boot init server listens on the socket only, so this is not healthy before the litellm database exists.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U vixi -d $$POSTGRES_DB"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+      start_interval: 1s
+    networks: [data]
+
+  redis:
+    <<: *hardened
+    image: redis:7-alpine
+    # The password is read from the environment, so it is not in the container's command line.
+    command: ["sh", "-c", "printf 'requirepass %s\\nappendonly yes\\nsave \"\"\\n' \"$$REDIS_PASSWORD\" | exec redis-server -"]
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      REDISCLI_AUTH: ${REDIS_PASSWORD}
+    volumes: ["redis:/data"]
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+      start_interval: 1s
+    networks: [data]
+
+  # --- optional: document and media tools (about 4 GB of image) ---
+  files:
+    <<: *hardened
+    image: ${VIXI_REGISTRY:-ghcr.io/aradhajari}/vixi-files:${VIXI_VERSION:-v0.1.0}
+    profiles: [files]
+    # Root inside the container only to give every job its own throwaway uid; no other capability.
+    user: "0:0"
+    environment:
+      HERMES_FILES_BIND: 0.0.0.0:8700
+      HERMES_FILES_AUTH: required
+      HERMES_FILES_ROOTS: ${FILES_TOKEN_SECRET}
+    read_only: true
+    tmpfs: ["/tmp:size=2g"]
+    mem_limit: 3g
+    pids_limit: 1024
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETUID, SETGID, KILL]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8700/healthz >/dev/null || exit 1"]
+      interval: 60s
+      timeout: 15s
+      retries: 3
+      start_period: 60s
+    networks: [files]
+
+  # --- optional: the browser and coding tools every sandbox mounts read-only ---
+  # One-shot: each copies its tools into a volume named after the version, once (the marker file is written last).
+  browser-init:
+    image: ${VIXI_REGISTRY:-ghcr.io/aradhajari}/vixi-browser:${VIXI_VERSION:-v0.1.0}
+    profiles: [browser]
+    command: ["sh", "-c", "set -e; cmp -s /opt/browser/VERSION /vol/.vixi-complete && exit 0; rm -rf /vol/*; cp -a /opt/browser/. /vol/; cp /opt/browser/VERSION /vol/.vixi-complete"]
+    network_mode: none
+    volumes: ["browser:/vol"]
+    restart: "no"
+
+  devtools-init:
+    image: ${VIXI_REGISTRY:-ghcr.io/aradhajari}/vixi-devtools:${VIXI_VERSION:-v0.1.0}
+    profiles: [browser]
+    command: ["sh", "-c", "set -e; cmp -s /src/devtools/VERSION /opt/devtools/.vixi-complete && exit 0; rm -f /opt/devtools/.vixi-complete; /fill.sh; cp /src/devtools/VERSION /opt/devtools/.vixi-complete"]
+    network_mode: none
+    volumes: ["devtools:/opt/devtools"]
+    restart: "no"
+
+  # --- optional: a local model server. Pull a model with: ./vixi-ctl.sh compose exec ollama ollama pull <model> ---
+  ollama:
+    <<: *hardened
+    image: ollama/ollama:0.40.19
+    profiles: [ollama]
+    volumes: ["ollama:/root/.ollama"]
+    networks: [app]
+
+networks:
+  front: {}
+  app: {}
+  data: { internal: true }
+  docker: { internal: true }
+  files: { internal: true }
+  sandbox: {}
+
+volumes:
+  postgres: {}
+  redis: {}
+  blobs: {}
+  caddy-data: {}
+  caddy-config: {}
+  ollama: {}
+  browser: { name: "${HERMES_BROWSER_VOLUME:-hermes-browser-unused}" }
+  devtools: { name: "${HERMES_DEVTOOLS_VOLUME:-hermes-devtools-unused}" }
+
+configs:
+  postgres-init:
+    content: |
+      CREATE DATABASE litellm;

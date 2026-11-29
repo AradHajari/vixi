@@ -1,0 +1,65 @@
+/*
+  Sign in, sign up, reset, email code (auth-form.tsx) and the brand panel beside it (brand/auth-panel.tsx).
+  Layout only, built on system.css: one calm column, 380 px wide.
+*/
+@layer properties, theme, base, components, utilities;
+@layer components {
+  .au { width: 100%; max-width: 380px; }
+  .au-head { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 28px; }
+  .au-eyebrow { margin-top: 16px; font-size: var(--fs-13); font-weight: 500; color: var(--muted); }
+  .au-title { margin-top: 16px; font-family: var(--font-display); font-size: var(--fs-28); line-height: 34px; font-weight: 650; letter-spacing: -0.022em; text-wrap: balance; }
+  .au-eyebrow + .au-title { margin-top: 4px; }
+  .au-sub { margin-top: 8px; max-width: 34ch; font-size: var(--fs-15); line-height: 22px; color: var(--muted); text-wrap: pretty; }
+  .au-step { animation: vx-rise var(--t-3) var(--ease-out) both; }
+
+  .au-stack { display: grid; gap: 16px; }
+  .au-stack > * { min-width: 0; }
+  .au-oauth { display: grid; gap: 8px; }
+  .au-oauth .btn > svg { width: 18px; height: 18px; flex: none; }
+  .au-note { padding: 12px 16px; border-radius: var(--r-lg); background: var(--hover); font-size: var(--fs-14); line-height: 20px; color: var(--text); }
+  .au-subhead { font-size: var(--fs-14); line-height: 20px; color: var(--muted); text-wrap: pretty; }
+
+  /* Fields: label row (label left, a quiet link right), the field, then a rule or an error under it. */
+  .au-field { animation: vx-fade var(--t-3) var(--ease-out) both; }
+  .au-label-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .au-quiet { position: relative; font-size: var(--fs-13); color: var(--muted); transition: color var(--t-1) ease; }
+  .au-quiet::before { content: ""; position: absolute; inset: -14px -8px; }
+  .au-quiet:hover { color: var(--text); }
+  .au-quiet:disabled { opacity: 0.45; cursor: not-allowed; }
+  .au-code { text-align: center; font-family: var(--font-mono, ui-monospace, monospace); font-size: var(--fs-18); letter-spacing: 0.4em; }
+  .au-row { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; }
+  /* A password rule that ticks itself as you type. */
+  .au-rule { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: var(--fs-13); line-height: 18px; color: var(--muted); transition: color var(--t-2) ease; }
+  .au-rule > svg { width: 14px; height: 14px; flex: none; color: var(--faint); transition: color var(--t-2) ease, transform var(--t-2) var(--ease-spring); }
+  .au-rule > svg path { stroke-dasharray: 12; stroke-dashoffset: 12; transition: stroke-dashoffset var(--t-2) var(--ease-out); }
+  .au-rule[data-ok="true"] { color: var(--text); }
+  .au-rule[data-ok="true"] > svg { color: var(--success); transform: scale(1.1); }
+  .au-rule[data-ok="true"] > svg path { stroke-dashoffset: 0; }
+
+  /* Plan / role: a compact choice under the fields with one line that says what it means. */
+  .au-choice-line { margin-top: 8px; font-size: var(--fs-13); line-height: 18px; color: var(--muted); text-wrap: pretty; }
+
+  .au-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 12px; }
+  .au-foot { margin-top: 28px; text-align: center; font-size: var(--fs-14); line-height: 20px; color: var(--muted); }
+  .au-foot + .au-foot { margin-top: 8px; font-size: var(--fs-13); line-height: 18px; color: var(--faint-text); }
+  .au-foot + .au-foot a { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Phones: 16 px fields (no zoom on focus) and the primary action stays in reach on the long sign-up form. */
+  @media (max-width: 639.98px) {
+    .au .input { font-size: var(--fs-16); }
+    .au-head { margin-bottom: 24px; }
+  }
+
+  /* Brand panel (wide screens only): Vixi, alive, on a quiet tinted card. */
+  .au-panel { position: relative; display: none; padding: 12px; }
+  @media (min-width: 1024px) { .au-panel { display: block; } }
+  .au-panel-card { position: sticky; top: 12px; display: flex; height: calc(100dvh - 24px); flex-direction: column; align-items: center; justify-content: center; overflow: hidden; padding: 0 40px; border-radius: var(--r-2xl); background: var(--surface-2); text-align: center; }
+  .au-panel-tagline { position: relative; margin-top: 32px; max-width: 440px; font-family: var(--font-display); font-size: var(--fs-28); line-height: 34px; font-weight: 650; letter-spacing: -0.022em; color: var(--text); }
+  .au-panel-tagline > span { display: block; }
+  .au-panel-body { position: relative; margin-top: 12px; max-width: 380px; font-size: var(--fs-15); line-height: 22px; color: var(--muted); text-wrap: pretty; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .au-step, .au-field { animation: none; }
+  .au-rule, .au-rule > svg, .au-rule > svg path { transition: none; }
+}

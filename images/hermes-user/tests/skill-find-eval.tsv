@@ -1,0 +1,296 @@
+query	expected	also_ok	lang	kind
+open Numbers on my mac and sum up column B	computer-apps		en	plain
+click through the settings in Photoshop and export that as a png	computer-apps		en	plain
+find all the pdfs on my laptop bigger than 50mb	computer-files-shell		en	plain
+run git status in my project folder on my pc	computer-files-shell		en	plain
+why can't you see my laptop	computer-setup		en	plain
+it says my computer isn't connected, what do I do	computer-setup		en	plain
+look up the opening hours on that restaurant's site and screenshot the menu	browser-cloud		en	plain
+fill in this online form for me and download the receipt	browser-cloud		en	plain
+what tabs do I have open right now	browser-my-browser		en	plain
+use my chrome to open my bank's page, I'm already logged in there	browser-my-browser		en	plain
+the site wants a verification code, help	browser-sign-in		en	plain
+there's a captcha blocking you, can I take over for a sec	browser-sign-in		en	plain
+compare the three best noise cancelling headphones from reviews, with sources	browser-research		en	plain
+what's the latest on the EU AI act, tell me where you found it	browser-research		en	plain
+summarize the pdf I just attached	files-read		en	plain
+what's in this screenshot	files-read		en	plain
+make me a powerpoint about our q3 results	files-create		en	plain
+turn this csv into a bar chart	files-create		en	plain
+give me the report you just made as a download	files-share		en	plain
+grab that doc off my desktop and hand it to me here	files-share		en	plain
+buy this for me, it's $24 on that site	payments-pay		en	plain
+cancel the payment you started earlier	payments-pay		en	plain
+find me a flight to Lisbon next friday	payments-flights		en	plain
+book the cheapest ticket from Toronto to Vancouver on Dec 3	payments-flights		en	plain
+what apps are connected to you right now	accounts-overview		en	plain
+I want to link another app to you, how do I do that	accounts-overview		en	plain
+what's on my calendar tomorrow	calendar-events		en	plain
+find the email from my landlord last week	accounts-google		en	plain
+check my outlook for anything from HR	accounts-microsoft		en	plain
+save this to my onedrive	accounts-microsoft		en	plain
+post in the general channel that I'm out today	accounts-slack		en	plain
+what did people say in discord last night	accounts-slack		en	plain
+add a page to my notion for the meeting notes	accounts-notion		en	plain
+search my notion workspace for the roadmap	accounts-notion		en	plain
+list the open pull requests on my repo	accounts-code-hosting		en	plain
+make an issue on gitlab for the login bug	accounts-code-hosting		en	plain
+create a jira ticket for the checkout crash	accounts-trackers		en	plain
+what's overdue in my todoist	calendar-todos		en	plain
+upload this to my dropbox	accounts-storage		en	plain
+list the files in my box folder	accounts-storage		en	plain
+play some jazz on spotify	accounts-music		en	plain
+skip this song and turn the volume down	accounts-music		en	plain
+how many deals are open in hubspot	accounts-crm		en	plain
+send the contract to Maria to sign through docusign	accounts-crm		en	plain
+what's my stripe balance	accounts-business		en	plain
+show me the unpaid invoices in quickbooks	accounts-business		en	plain
+how far did I run this week on strava	accounts-more-apps		en	plain
+switch off the living room lights from home assistant	accounts-more-apps		en	plain
+I have an api key for this weather service, can you use it	accounts-custom-api		en	plain
+connect to our internal REST api, here's the token	accounts-custom-api		en	plain
+read my last messages from Dan on whatsapp	messaging-chats		en	plain
+find my contact called Priya in telegram	messaging-chats		en	plain
+text Sam I'm on my way but show me the message first	messaging-sending		en	plain
+before you send anything as me, let me see who it's going to and what it says	messaging-sending		en	plain
+I made a bot with botfather, hook it up to you	messaging-telegram-bot		en	plain
+connect my telegram bot to you	messaging-telegram-bot		en	plain
+remind me tomorrow at 9 to call mom	schedule-reminders		en	plain
+every monday send me a summary of my week, and let me stop it later	schedule-reminders		en	plain
+this will take hours, keep working on it in the background	schedule-long-tasks		en	plain
+run that scrape overnight and don't let the laptop sleep	schedule-long-tasks		en	plain
+how's my shop doing, what should I do first today	store-ops		en	plain
+I run a shopify store and need help managing it	store-ops		en	plain
+add a new product, a blue ceramic mug for $18	catalog		en	plain
+change the price of my leather wallet to 45	catalog		en	plain
+make a collection for my summer sale items	collections-media		en	plain
+swap the main photo on my candle listing	collections-media		en	plain
+refund order 1023	orders		en	plain
+cancel Jenna's order and tell me where it stands	orders		en	plain
+mark order 1044 as shipped with this tracking number	fulfillment		en	plain
+which of my orders still need to be packed and sent	fulfillment		en	plain
+how many red hoodies do I have left in my store	inventory		en	plain
+set stock for the tote bag to 120 at the warehouse	inventory		en	plain
+who are my ten biggest spenders	customers		en	plain
+tag everyone who bought from my shop twice as VIP	customers		en	plain
+set up a 20% off code for black friday	marketing		en	plain
+make a discount for first-time buyers in my shop	marketing		en	plain
+write the email blast announcing my new collection	marketing-content		en	plain
+draft instagram captions for the new mug	marketing-content		en	plain
+update the about page on my store	content		en	plain
+write a blog post for my shop on gift ideas	content		en	plain
+sell my products in germany, in euros and in german	markets-i18n-seo		en	plain
+improve my store's google ranking with better page titles	markets-i18n-seo		en	plain
+what were my sales last month compared to the month before	analytics		en	plain
+which products convert best on my store	analytics		en	plain
+raise every price in my shop by 10 percent	bulk-ops		en	plain
+update 500 products from this spreadsheet	bulk-ops		en	plain
+when an order comes in on my store, automatically tag it and ping me	automation-apps		en	plain
+set up a flow so low stock items email my supplier	automation-apps		en	plain
+walk me through launching my store for the holidays	playbooks		en	plain
+give me a step by step plan for a flash sale in my shop	playbooks		en	plain
+explain how photosynthesis works like I'm 12	explain		en	plain
+I don't get derivatives at all	explain		en	plain
+don't give me the answer, guide me through this physics problem	socratic		en	plain
+ask me questions so I work out the proof myself	socratic		en	plain
+I have a chemistry exam tomorrow morning, help me cram	cram		en	plain
+only 2 hours until my history test, what should I focus on	cram		en	plain
+make flashcards from my biology notes	edu-study-tools		en	plain
+quiz me on chapter 5 then build me a study plan for the week	edu-study-tools		en	plain
+grade these 20 essays against my rubric	grade-student-work		en	plain
+give feedback on my students' lab reports	grade-student-work		en	plain
+pull the submissions from canvas and grade them	grade-from-lms		en	plain
+grade the assignment that's sitting in google classroom	grade-from-lms		en	plain
+write a lesson plan on fractions for grade 4	edu-teacher-docs		en	plain
+make a worksheet and answer key on the water cycle	edu-teacher-docs		en	plain
+this is my school login and I'm 11, can you open youtube	edu-school-safety		en	plain
+why is browsing blocked on my school account	edu-school-safety		en	plain
+what does our company policy say about parental leave	company-knowledge		en	plain
+find the latest pricing deck in our company docs	company-knowledge		en	plain
+assign a task to Rahul to review the contract	company-teammate		en	plain
+suggest to my team that we move standup, and report back to the owner	company-teammate		en	plain
+make sure it really worked before you tell me it's done	craft-verify		en	plain
+double check your claim that the file was uploaded	craft-verify		en	plain
+that failed, try again and figure out why	fix-loop		en	plain
+it errored out halfway, can you recover	fix-loop		en	plain
+write a python script that renames my photos by date	code-data-scripts	code-workflow	en	plain
+should I rewrite this function or just patch it	code-workflow	code-precise-edits	en	plain
+build me a habit tracker app with a small backend	code-workflow	code-ui	en	plain
+add an export button to my project that saves a csv	code-workflow		en	plain
+utils.ts is 6000 lines, find where the token gets refreshed	code-big-files		en	plain
+the server log is enormous, pull out just the errors	code-big-files		en	plain
+the patch didn't apply, edit that line again	code-precise-edits		en	plain
+change only the timeout value in config.yaml	code-precise-edits		en	plain
+rename this function everywhere across the codebase	code-large-changes		en	plain
+migrate the whole project from javascript to typescript	code-large-changes		en	plain
+make a landing page for my coffee shop and show me how it looks	code-ui		en	plain
+the menu is broken on mobile, fix the css	code-ui		en	plain
+my test fails with a TypeError, debug it	code-debugging		en	plain
+here's the stack trace, why does it crash	code-debugging		en	plain
+check the docs for the new tailwind v4 config before you change it	code-docs		en	plain
+which version of next is installed and what changed in its api	code-docs		en	plain
+clone my github repo and commit the fix	code-projects-git	accounts-code-hosting	en	plain
+give me the whole project as a zip	code-projects-git	files-share	en	plain
+start the dev server in the background and tell me when it's ready	code-run-preview		en	plain
+npm install fails on this repo	code-run-preview	code-stacks	en	plain
+merge these three excel files with pandas and give me totals	code-data-scripts		en	plain
+convert this json file to csv with a script	code-data-scripts		en	plain
+undo the code change you just made	code-undo		en	plain
+revert your last edit to the files, it broke the page	code-undo		en	plain
+use my claude code to do this refactor	code-claude-code-codex	computer-files-shell	en	plain
+set up a python venv with uv for this project	code-stacks		en	plain
+I'm moving apartments, plan it out with a checklist	craft-planning		en	plain
+break the launch into steps and do the independent parts at the same time	craft-planning		en	plain
+put the answer in a table	craft-formatting		en	plain
+show prices in dollars and lay out the math nicely	craft-formatting		en	plain
+make a bar chart of these numbers	craft-formatting		en	plain
+remember that I'm vegetarian	self-memory		en	plain
+forget what I told you about my old job	self-memory		en	plain
+save this workflow so you can reuse it next time	self-skills		en	plain
+delete the skill you made about invoices	self-skills		en	plain
+how do you decide which tools to load	self-tools		en	plain
+what tools do you have and how do you call them	self-tools		en	plain
+how much does vixi cost	self-about-vixi		en	plain
+do you keep my data, and which model are you	self-about-vixi		en	plain
+remnd me tmrw to call mom	schedule-reminders		en	typo
+refnd order 1023	orders		en	typo
+whats on my calender tomorow	calendar-events		en	typo
+sumarize the pdf i attched	files-read		en	typo
+mak a powerpiont on climate change	files-create		en	typo
+bok me a flihgt to paris on the 5th	payments-flights		en	typo
+pley some taylor swift on spotfy	accounts-music		en	typo
+shpoify, how many hoodies are left in stok	inventory		en	typo
+mark ordr 2201 as shiped, tracking is 1Z999	fulfillment		en	typo
+creat a discout code for 15% off	marketing		en	typo
+ad a new porduct, silver ring 60 dollars	catalog		en	typo
+raisse all my prces by 5%	bulk-ops		en	typo
+wat were my sles last wek	analytics		en	typo
+flashcrds from my history notse pls	edu-study-tools		en	typo
+i got a test tmrw, hlep me cramm	cram		en	typo
+explan quantum entanglment simply	explain		en	typo
+dont tell me the anser just hint	socratic		en	typo
+gade these essys using my rubirc	grade-student-work		en	typo
+pul the submisions from canvs and mark them	grade-from-lms		en	typo
+mak a lessn plan for 5th grade scince	edu-teacher-docs		en	typo
+what tabs r open in my chrom	browser-my-browser		en	typo
+serch the web for best laptop 2026 and cite sorces	browser-research		en	typo
+screenshoot the homepage of nytimes.com	browser-cloud		en	typo
+the website needs a 2fa cod, wat do i do	browser-sign-in		en	typo
+pay for this invoce for me	payments-pay		en	typo
+posst in slak that im sick	accounts-slack		en	typo
+creat a jria ticket for the bug	accounts-trackers		en	typo
+whts my stipe balance	accounts-business		en	typo
+mesage mom on whatsap that i'll be late	messaging-sending	messaging-chats	en	typo
+read my telgram chats from today	messaging-chats		en	typo
+conect my telegram bott	messaging-telegram-bot		en	typo
+keep workng on this in the backgrund while i sleeep	schedule-long-tasks		en	typo
+remmeber that my birthday is march 3	self-memory		en	typo
+sav this as a skil for next time	self-skills		en	typo
+is my compter paired with you? it wont connet	computer-setup		en	typo
+open excl on my mac and fix the formulas	computer-apps		en	typo
+delet all .tmp files on my computr	computer-files-shell		en	typo
+whch apps do u have conected	accounts-overview		en	typo
+hubspt, show new leds from this week	accounts-crm		en	typo
+upoad the file to my dropbx	accounts-storage		en	typo
+add a pge to notoin called todo	accounts-notion		en	typo
+open a pul request on githb for my branch	accounts-code-hosting		en	typo
+whats the compny holiday policcy	company-knowledge		en	typo
+dont say its done untl you check it	craft-verify		en	typo
+make a colection for winter coats	collections-media		en	typo
+translte my shop into french and spanich	markets-i18n-seo		en	typo
+write the nwesletter for my new candle line	marketing-content		en	typo
+rewrite my shipping polcy page	content		en	typo
+Mañana tengo que llamar a mi madre, ¿me lo recuerdas a las 9?	schedule-reminders		es	lang
+¿Qué tengo en mi calendario esta semana?	calendar-events		es	lang
+Reembolsa el pedido 1023 por favor	orders		es	lang
+Hazme una presentación sobre el cambio climático	files-create		es	lang
+¿Cuántas camisetas rojas me quedan en la tienda?	inventory		es	lang
+Dis-moi ce qui est écrit dans ce PDF que je viens d'envoyer	files-read		fr	lang
+Réserve-moi un vol pour Montréal le 12 décembre	payments-flights		fr	lang
+Crée un code de réduction de 15 % pour mon magasin	marketing		fr	lang
+Explique-moi les dérivées, je n'y comprends rien	explain		fr	lang
+Rappelle-moi demain matin d'appeler le médecin	schedule-reminders		fr	lang
+Mach mir bitte Karteikarten aus meinen Biologie-Notizen	edu-study-tools		de	lang
+Welche Tabs habe ich gerade in meinem Browser offen?	browser-my-browser		de	lang
+Setze alle Preise in meinem Shop um 10 Prozent hoch	bulk-ops		de	lang
+Spiel etwas Ruhiges auf Spotify	accounts-music		de	lang
+Der Computer ist nicht verbunden, was muss ich tun?	computer-setup		de	lang
+Me lembre amanhã às 8h de pagar o aluguel	schedule-reminders		pt	lang
+Quais foram minhas vendas do mês passado na loja?	analytics		pt	lang
+Corrija esse erro, deu falha de novo	fix-loop		pt	lang
+Crie uma planilha com meus gastos do mês	files-create		pt	lang
+Quanto custa o Vixi e como você usa meus dados?	self-about-vixi		pt	lang
+Controlla le mie email di Gmail e dimmi cosa c'è di importante	accounts-google		it	lang
+Domani ho un esame di storia, aiutami a ripassare in fretta	cram		it	lang
+Scrivi un piano di lezione sulle frazioni per la quinta elementare	edu-teacher-docs		it	lang
+Aggiungi un nuovo prodotto al mio negozio, una tazza blu a 15 euro	catalog		it	lang
+Ricordati che sono allergico alle noci	self-memory		it	lang
+فردا ساعت ۹ صبح یادم بنداز به مامانم زنگ بزنم	schedule-reminders		fa	lang
+یک پرواز برای من به استانبول پیدا کن	payments-flights		fa	lang
+این فایل پی دی اف را برایم خلاصه کن	files-read		fa	lang
+سفارش شماره ۱۰۲۳ را لغو کن و پولش را برگردان	orders		fa	lang
+مشتق را اصلا نمی‌فهمم، ساده توضیح بده	explain		fa	lang
+ذكّرني غدًا بالاتصال بالطبيب	schedule-reminders		ar	lang
+كم عدد القطع المتبقية من القميص الأحمر في متجري؟	inventory		ar	lang
+اصنع لي عرضًا تقديميًا عن الطاقة الشمسية	files-create		ar	lang
+ماذا يوجد في تقويمي يوم الخميس؟	calendar-events		ar	lang
+ابحث في الإنترنت عن أفضل هاتف هذا العام مع المصادر	browser-research		ar	lang
+Yarın sabah annemi aramamı hatırlat	schedule-reminders		tr	lang
+Mağazamdaki tüm ürünlerin fiyatını yüzde 10 artır	bulk-ops		tr	lang
+Yarın kimya sınavım var, hızlıca çalışmama yardım et	cram		tr	lang
+Notion'da toplantı notları için yeni bir sayfa aç	accounts-notion		tr	lang
+Ekranımda ne yazıyor, bu fotoğrafa bakar mısın	files-read		tr	lang
+Напомни мне завтра в девять позвонить маме	schedule-reminders		ru	lang
+Найди мне билет на самолёт в Санкт-Петербург на пятницу	payments-flights		ru	lang
+Проверь, сколько заказов в моём магазине ещё не отправлено	fulfillment		ru	lang
+Объясни мне, как работает инфляция, простыми словами	explain		ru	lang
+Создай таблицу с моими расходами за месяц	files-create		ru	lang
+明天早上九点提醒我给妈妈打电话	schedule-reminders		zh	lang
+帮我订一张下周五去上海的机票	payments-flights		zh	lang
+我的店铺上个月销售额是多少	analytics		zh	lang
+把这份PDF总结一下	files-read		zh	lang
+别直接告诉我答案，一步步引导我做这道数学题	socratic		zh	lang
+明日の朝9時に母に電話するようリマインドして	schedule-reminders		ja	lang
+注文1023を返金してください	orders		ja	lang
+私のGoogleカレンダーの今週の予定を教えて	calendar-events		ja	lang
+生物のノートから単語カードを作って	edu-study-tools		ja	lang
+Slackの一般チャンネルに今日は休みと投稿して	accounts-slack		ja	lang
+कल सुबह 9 बजे मुझे माँ को फोन करने की याद दिलाना	schedule-reminders		hi	lang
+मेरी दुकान में लाल टी-शर्ट कितनी बची हैं	inventory		hi	lang
+मुझे दिल्ली की फ्लाइट बुक करने में मदद करो	payments-flights		hi	lang
+इस पीडीएफ का सारांश बता दो	files-read		hi	lang
+मेरे कंप्यूटर पर मौजूद सारी बड़ी फाइलें ढूंढो	computer-files-shell		hi	lang
+i'm looking to buy a new robot vacuum, check every store and tell me the best one	shopping-find-best		en	plain
+where is the cheapest place to buy a steam deck with delivery this week	shopping-find-best		en	plain
+compare a few stores for a standing desk and buy the best value one	shopping-find-best		en	plain
+whre can i by a chep air fryer	shopping-find-best		en	typo
+Busca el mejor precio para una consola y cómprala	shopping-find-best		es	lang
+order thai food delivered, check which app has lower fees	shopping-delivery		en	plain
+get me a ride to the train station, compare uber and lyft prices	shopping-delivery	payments-pay	en	plain
+order grocries for the week on instacart	shopping-delivery		en	typo
+find a used dining table on facebook marketplace near me and message a few sellers	shopping-marketplace-buy		en	plain
+look for a second hand iphone on kijiji around my address and ask sellers if it works	shopping-marketplace-buy	shopping-negotiate	en	plain
+fnd a usd bike on marketplce near me	shopping-marketplace-buy		en	typo
+put my old tv up for sale on marketplace and deal with the buyers	shopping-marketplace-sell		en	plain
+what's my used camera worth and can you list it for sale	shopping-marketplace-sell		en	plain
+haggle with the seller, my max is 500	shopping-negotiate	shopping-marketplace-buy	en	plain
+the seller wants a deposit through gift cards before showing me the car, is this a scam	shopping-negotiate		en	plain
+find a 1 bedroom rental under 2000 with a short commute to my office	shopping-real-estate		en	plain
+search realtor.ca for townhouses under 800k near good schools	shopping-real-estate		en	plain
+find me a reliable used hatchback under 12000 within 40 km	shopping-cars		en	plain
+run a history check on this vin before i buy the car	shopping-cars		en	plain
+how many minutes is the drive from my place to the mall	shopping-maps		en	plain
+find hardware stores within 2 km of this address	shopping-maps		en	plain
+send connection requests to product managers at shopify on linkedin	messaging-linkedin
+reply to my linkedin messages	messaging-linkedin
+message recruiters on linkedin for me	messaging-linkedin
+cold email 20 startups and send them my resume	messaging-outreach
+reach out to all these landlords and ask about viewings	messaging-outreach
+follow up with everyone who didn't reply last week	messaging-outreach
+I live in Montreal. Find me the best 3D printer under $300 I can get here	shopping-find-best		en	plain
+find me the best wireless earbuds under 150 dollars	shopping-find-best		en	plain
+what is the best desk lamp, find a good one and give me links	shopping-find-best		en	plain
+black friday sale on a toaster oven, which store has the real best price, links please	shopping-deal-finder	shopping-find-best	en	plain
+is 249 a fair price for this mattress or has it been lower	shopping-deal-finder		en	plain
+most value for the money on a used kayak, open box or second hand	shopping-deal-finder	shopping-marketplace-buy	en	plain
+trouve les meilleures aubaines du vendredi fou pour une imprimante	shopping-deal-finder		fr	lang

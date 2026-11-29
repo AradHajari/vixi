@@ -1,0 +1,40 @@
+# The single public origin: the web app at /, control under /v1 (and a few fixed paths), the edge on its own paths.
+{
+	admin off
+	servers {
+		trusted_proxies static {$VIXI_TRUSTED_PROXIES}
+		trusted_proxies_strict
+	}
+}
+
+{$VIXI_SITE_ADDRESS} {
+	encode zstd gzip
+	header -Server
+
+	# Control and the edge use the last X-Forwarded-For entry as the client's address, so they get exactly one.
+	# Service-to-service routes: these callers are on the private networks, never on the internet.
+	@private path /internal/edge /internal/edge/* /internal/worker /internal/worker/* /metrics
+	respond @private 404
+
+	# Edge: instance traffic (HTTP + event streams), file links, media links, and the two websockets.
+	@edge path /u /u/* /s/* /m/* /v1/connect /v1/tunnel
+	handle @edge {
+		reverse_proxy edge:8080 {
+			header_up X-Forwarded-For {client_ip}
+			flush_interval -1
+			stream_close_delay 5m
+		}
+	}
+
+	@control path /v1/* /.well-known/vixi.json /internal/* /hooks/* /mcp/* /version /healthz
+	handle @control {
+		reverse_proxy control:8080 {
+			header_up X-Forwarded-For {client_ip}
+			flush_interval -1
+		}
+	}
+
+	handle {
+		reverse_proxy web:8080
+	}
+}

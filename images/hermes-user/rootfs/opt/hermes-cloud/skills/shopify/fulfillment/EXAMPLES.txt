@@ -1,0 +1,60 @@
+mark order 1042 as shipped
+add a tracking number to this order
+fulfill order #1088
+what are my shipping rates
+which orders are still unfulfilled
+orders not shipped yet
+ship all the paid orders
+tracking for order 1055
+buy a shipping label
+set up a free shipping zone for canada
+send the tracking link to the customer
+create a fulfillment for just the first two items
+mark as shiped
+add trakcing number
+unfulfilld orders
+Marca el pedido 1042 como enviado con este número de seguimiento
+Quelles commandes n'ont pas encore été expédiées ?
+Trage die Sendungsnummer für Bestellung 1023 ein
+ヤマト運輸の伝票番号を入れて、注文を出荷済みにしてください
+Какие заказы ещё не отправлены? Добавь трек-номер к заказу
+ship it
+which orders went out today
+tracking number for the Jones order is 1Z999AA10123456784, UPS, pls add it
+customer is asking where their package is, can u check if it got tracking
+i shipped 3 orders this morning but shopify still shows them unfulfilled
+split this order into two shipments, half is backordered
+what carriers do i have set up
+add free shipping over 50 to my rates
+flat rate shipping for canada rn
+my 3pl handles some products, can u fulfill only the ones i ship myself
+ugh so many unfulfilled orders, mark all the paid ones as fulfilled
+send the customer a shipping confirmation with the tracking link
+change tracking on order 1101, i typed the wrong number
+set local delivery for orders in my city
+mark ordr 1055 as shiped
+unfullfilled orders from last week
+shiping rates for europe pls
+ad tracking nubmer to order 1090
+fulfilment holds on my orders?
+whats my shiping zone setup
+오늘 들어온 주문 전부 발송 처리해줘
+송장번호 넣고 배송 시작으로 바꿔줘
+Kun je bestelling 1088 als verzonden markeren met trackingcode?
+Welke bestellingen zijn nog niet verzonden vanuit mijn winkel?
+Oznacz zamówienie jako wysłane i dodaj numer przesyłki
+Hur mycket tar jag i frakt till Norge?
+Tolong tandai pesanan ini sudah dikirim dan masukkan nomor resi
+Cho mình thêm mã vận đơn cho đơn hàng này với
+मेरे शॉप के सारे पेंडिंग ऑर्डर शिप कर दो और ट्रैकिंग नंबर डाल दो
+注文を発送済みにして、追跡番号を登録してください
+帮我把这个订单标记为已发货,并填上快递单号
+شحن الطلب رقم 1042 وأضف رقم التتبع من فضلك
+سفارش‌های پرداخت‌شده را ارسال‌شده کن و کد پیگیری پست را بزن
+Siparişi kargoya verildi olarak işaretle, takip numarası da ekle
+Отметь заказ как отправленный и добавь трек-номер
+Markiere alle bezahlten Bestellungen als versendet und trage die Sendungsnummer ein
+Peux-tu expédier la commande 1077 et ajouter le numéro de suivi ?
+Marca el pedido como enviado y agrega el número de seguimiento
+Marque o pedido como enviado e adicione o código de rastreio
+Segna l'ordine come spedito e aggiungi il numero di tracciamento

@@ -1,0 +1,14 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "quickask",
+  "description": "Quick Ask panel: type, Enter, done.",
+  "windows": [
+    "quickask"
+  ],
+  "permissions": [
+    "core:event:default",
+    "allow-app-info",
+    "allow-quickask-submit",
+    "allow-quickask-hide"
+  ]
+}

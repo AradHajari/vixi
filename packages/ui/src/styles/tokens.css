@@ -1,0 +1,158 @@
+/*
+  Vixi AI tokens. Light is the default (<html data-theme="light">); dark via data-theme="dark".
+  Brand tokens (paper, mist, cloud, ink, line, iris, prism) + the app's semantic tokens (bg, surface, text…)
+  mapped onto them, so the web app inherits the brand. Spec: docs/brand/BRAND.md.
+*/
+:root,
+[data-theme="light"] {
+  /* "go" green: primary positive actions, progress, done marks. White text on it is >= 4.5:1 in both themes. */
+  --go: #13804d;
+  --go-hover: #0f7344;
+  --go-fg: #ffffff;
+  /* theme-invariant ink for always-dark stages (file viewer, live screen, terminals) and on-colour text */
+  --white: #ffffff;
+  --black: #000000;
+  --stage-fg: #f5f5f7;
+  --stage-bg: #0b0b10;
+  /* brand */
+  --paper: #ffffff;
+  --mist: #f5f5f7;
+  --cloud: #fbfbfd;
+  --ink: #0b0b10;
+  --ink-fg: #ffffff; /* text on an ink fill */
+  /* Filled controls (primary button, selected chip, send) and the user's chat bubble. Light = ink; dark = soft
+     neutrals so no large area glares (packages/ui/src/styles/tokens.test.ts holds the ceiling and the contrast). */
+  --fill: var(--ink);
+  --fill-fg: var(--ink-fg);
+  --bubble: var(--ink);
+  --bubble-fg: var(--ink-fg);
+  --doc-paper: #ffffff; /* page previews of files */
+  --logo-ink: #0b0b10; /* logo letters + symbol squares (ink); the star is always --logo-star */
+  --logo-star: #ef4036;
+  --line: #e6e6eb;
+  --line-dark: #2a2a33;
+  --iris: #5b4ff5;
+  --p-violet: #8b7cff;
+  --p-sky: #5ec8ff;
+  --p-mint: #5fe3b0;
+  --p-peach: #ffb38a;
+  --prism: linear-gradient(90deg, var(--p-violet) 0%, var(--p-sky) 36%, var(--p-mint) 68%, var(--p-peach) 100%);
+  --glow-opacity: 0.55;
+
+  /* app semantics */
+  --bg: var(--paper);
+  --surface: #ffffff;
+  --surface-0: var(--paper);
+  --surface-1: var(--mist);
+  --surface-2: var(--mist);
+  --surface-3: #ebebf0;
+  --border: var(--line);
+  --border-strong: #d2d2d7;
+  --text: var(--ink);
+  --muted: #6e6e73;
+  --faint: #86868b; /* hairline-ish UI only (placeholders, dots); text uses --faint-text */
+  --faint-text: #6e6e73;
+  --accent: var(--iris);
+  --accent-strong: #4a3ee0;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(91, 79, 245, 0.1);
+  --success: #1db46f; /* icons and dots */
+  --success-text: #0b7342; /* AA on white, mist and success-soft */
+  --success-soft: rgba(29, 180, 111, 0.12);
+  --warn: #f5a524;
+  --warn-soft: rgba(245, 165, 36, 0.14);
+  --danger: #e5484d; /* icons and fills */
+  --danger-text: #b42328; /* text: AA on white, mist and danger-soft */
+  --danger-soft: rgba(229, 72, 77, 0.1);
+  --ring: var(--iris); /* solid: ≥ 3:1 against paper and mist */
+  --code-bg: #f5f5f7;
+  --shadow: 0 12px 40px rgba(11, 11, 16, 0.1), 0 2px 8px rgba(11, 11, 16, 0.04);
+  --header-bg: rgba(255, 255, 255, 0.72);
+  --tool-notes-soft: #f8f0ff; --tool-notes-tint: #eedcff; --tool-notes: #7d3db5;
+  --tool-cards-soft: #fdfbdc; --tool-cards-tint: #f8ef94; --tool-cards: #7f6500;
+  --tool-quiz-soft: #effbe3; --tool-quiz-tint: #cdf3a6; --tool-quiz: #3b7608;
+  --tool-tutor-soft: #e6fafb; --tool-tutor-tint: #bdeef1; --tool-tutor: #0a7780;
+  --tool-grade-soft: #fff0eb; --tool-grade-tint: #ffcdbd; --tool-grade: #b9431f;
+  --tool-capture-soft: #ebf4ff; --tool-capture-tint: #c4e0ff; --tool-capture: #1f5fb8;
+  --tool-plan-soft: #fff3e6; --tool-plan-tint: #ffd8ae; --tool-plan: #a6560f;
+  --correct: #138a5e; --correct-soft: #e7f8ef; --wrong: #c93a3a; --wrong-soft: #fdecec;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --go: #158550;
+  --go-hover: #117a49;
+  --paper: #000000;
+  --mist: #0b0b0f;
+  --cloud: #14141a;
+  --ink: #f5f5f7;
+  --ink-fg: #000000;
+  --fill: #d9d9de; /* 86% lightness: the brightest fill on a dark screen */
+  --fill-fg: #0b0b10;
+  --bubble: #2a2a32; /* user bubble: an elevated neutral, a few steps above the black chat */
+  --bubble-fg: #e8e8ea;
+  --doc-paper: #d9d9de;
+  --logo-ink: #ffffff;
+  --logo-star: #ef4036;
+  --line: #33333e;
+  --iris: #9d90ff;
+  --glow-opacity: 0.32;
+
+  --bg: var(--paper);
+  --surface: var(--mist);
+  --surface-0: #000000;
+  --surface-1: #0b0b0f;
+  --surface-2: #14141a;
+  --surface-3: #1c1c23;
+  --border: var(--line);
+  --border-strong: #363640;
+  --text: var(--ink);
+  --muted: #a1a1aa;
+  --faint: #76767f;
+  --faint-text: #8e8e96;
+  --accent: var(--iris);
+  --accent-strong: #b3a9ff;
+  --accent-fg: #0b0b10;
+  --accent-soft: rgba(157, 144, 255, 0.15);
+  --success: #3dd68c;
+  --success-text: #3dd68c;
+  --success-soft: rgba(61, 214, 140, 0.14);
+  --warn: #f5b84a;
+  --warn-soft: rgba(245, 184, 74, 0.14);
+  --danger: #ff6369;
+  --danger-text: #ff6369;
+  --danger-soft: rgba(255, 99, 105, 0.14);
+  --ring: var(--iris);
+  --code-bg: #0f0f13;
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  --header-bg: rgba(0, 0, 0, 0.7);
+  /* Vixi AI for Education: soft per-tool accents (components/learn/ui/tokens.ts). soft = card/tab tint, tint = icon tile,
+     fg = icon/text on either. Dark mode keeps them as low-alpha washes so the calm ink surfaces stay in charge. */
+  --tool-notes-soft: rgba(205, 141, 225, 0.11); --tool-notes-tint: rgba(205, 141, 225, 0.2); --tool-notes: #e2b9f4;
+  --tool-cards-soft: rgba(240, 228, 110, 0.09); --tool-cards-tint: rgba(240, 228, 110, 0.18); --tool-cards: #efe27a;
+  --tool-quiz-soft: rgba(170, 236, 112, 0.09); --tool-quiz-tint: rgba(170, 236, 112, 0.18); --tool-quiz: #b4ec82;
+  --tool-tutor-soft: rgba(120, 222, 230, 0.09); --tool-tutor-tint: rgba(120, 222, 230, 0.18); --tool-tutor: #8ee4ea;
+  --tool-grade-soft: rgba(255, 150, 120, 0.1); --tool-grade-tint: rgba(255, 150, 120, 0.2); --tool-grade: #ffae95;
+  --tool-capture-soft: rgba(120, 178, 255, 0.1); --tool-capture-tint: rgba(120, 178, 255, 0.2); --tool-capture: #a1c9ff;
+  --tool-plan-soft: rgba(255, 186, 120, 0.1); --tool-plan-tint: rgba(255, 186, 120, 0.19); --tool-plan: #ffc690;
+  --correct: #3ddc97; --correct-soft: rgba(61, 220, 151, 0.12); --wrong: #ff7b7b; --wrong-soft: rgba(255, 107, 107, 0.12);
+  color-scheme: dark;
+}
+
+:root { --gutter: 16px; }
+@media (min-width: 640px) { :root { --gutter: 24px; } }
+@media (min-width: 1024px) { :root { --gutter: 32px; } }
+
+/* Semantic z-index scale (FE-013): use these instead of ad-hoc magic numbers. */
+:root {
+  --z-base: 0;
+  --z-sticky: 10;
+  --z-dropdown: 30;
+  --z-overlay: 40;
+  --z-drawer: 50;
+  --z-popover: 60;
+  --z-toast: 70;
+  --z-modal: 80;
+  --z-skip: 90;
+  --z-viewer: 100;
+}
+

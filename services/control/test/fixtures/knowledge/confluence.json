@@ -1,0 +1,55 @@
+{
+  "accessible-resources": [{ "id": "c1d2e3f4-0000-4000-8000-000000000001", "url": "https://acme.atlassian.net", "name": "acme", "scopes": ["read:confluence-content.all"] }],
+  "spaces": { "results": [
+    { "id": "100", "key": "ENG", "name": "Engineering", "type": "global", "homepageId": "1001" },
+    { "id": "200", "key": "HR", "name": "People", "type": "global", "homepageId": "2001" }
+  ], "_links": { "base": "https://acme.atlassian.net/wiki" } },
+  "pages": {
+    "100": [
+      { "results": [
+        { "id": "1001", "status": "current", "title": "Runbook", "spaceId": "100", "parentId": null, "authorId": "acc-ana", "ownerId": "acc-ana",
+          "version": { "number": 4, "createdAt": "2026-10-12T09:00:00.000Z" },
+          "body": { "storage": { "value": "<h2>Paging</h2><p>Page the primary first, then the secondary after 10 minutes.</p><ul><li>Sev 1</li></ul>", "representation": "storage" } },
+          "_links": { "webui": "/spaces/ENG/pages/1001/Runbook" } },
+        { "id": "1002", "status": "trashed", "title": "Old notes", "spaceId": "100", "authorId": "acc-ana",
+          "version": { "number": 2, "createdAt": "2026-10-11T09:00:00.000Z" }, "body": { "storage": { "value": "<p>gone</p>" } },
+          "_links": { "webui": "/spaces/ENG/pages/1002/Old" } }
+      ], "_links": { "next": "/wiki/api/v2/spaces/100/pages?body-format=storage&limit=250&sort=-modified-date&status=current&status=archived&status=trashed&cursor=p2", "base": "https://acme.atlassian.net/wiki" } },
+      { "results": [
+        { "id": "1003", "status": "current", "title": "Leads only", "spaceId": "100", "parentId": "1001", "authorId": "acc-ben", "ownerId": "acc-ben",
+          "version": { "number": 1, "createdAt": "2026-10-10T09:00:00.000Z" }, "body": { "storage": { "value": "<p>Reorg plan LEADSECRET.</p>" } },
+          "_links": { "webui": "/spaces/ENG/pages/1003/Leads" } }
+      ], "_links": { "base": "https://acme.atlassian.net/wiki" } }
+    ],
+    "200": [
+      { "results": [
+        { "id": "2001", "status": "current", "title": "Handbook", "spaceId": "200", "authorId": "acc-ben", "ownerId": "acc-ben",
+          "version": { "number": 9, "createdAt": "2026-10-09T09:00:00.000Z" }, "body": { "storage": { "value": "<p>Holidays: 25 days.</p>" } },
+          "_links": { "webui": "/spaces/HR/pages/2001/Handbook" } },
+        { "id": "2002", "status": "current", "title": "Comp bands", "spaceId": "200", "parentId": "2005", "authorId": "acc-ben", "ownerId": "acc-ben",
+          "version": { "number": 3, "createdAt": "2026-10-08T09:00:00.000Z" }, "body": { "storage": { "value": "<p>Bands COMPSECRET.</p>" } },
+          "_links": { "webui": "/spaces/HR/pages/2002/Comp" } }
+      ], "_links": { "base": "https://acme.atlassian.net/wiki" } }
+    ]
+  },
+  "permissions": {
+    "100": { "results": [
+      { "id": "p1", "principal": { "type": "group", "id": "g-users" }, "operation": { "key": "read", "targetType": "space" } },
+      { "id": "p2", "principal": { "type": "user", "id": "acc-ana" }, "operation": { "key": "read", "targetType": "space" } },
+      { "id": "p3", "principal": { "type": "user", "id": "acc-ana" }, "operation": { "key": "administer", "targetType": "space" } }
+    ], "_links": {} },
+    "200": { "results": [
+      { "id": "p4", "principal": { "type": "group", "id": "g-hr" }, "operation": { "key": "read", "targetType": "space" } },
+      { "id": "p5", "principal": { "type": "user", "id": "acc-ben" }, "operation": { "key": "read", "targetType": "space" } },
+      { "id": "p6", "principal": { "type": "group", "id": "g-users" }, "operation": { "key": "create", "targetType": "page" } }
+    ], "_links": {} }
+  },
+  "groups": { "g-users": { "type": "group", "name": "confluence-users", "id": "g-users" }, "g-hr": { "type": "group", "name": "HR-Team", "id": "g-hr" } },
+  "restrictions": {
+    "1003": { "operation": "read", "restrictions": { "user": { "results": [{ "type": "known", "accountId": "acc-ben" }] }, "group": { "results": [{ "type": "group", "name": "Leads" }] } } },
+    "2002": { "operation": "read", "restrictions": { "user": { "results": [{ "accountId": "acc-ben" }, { "accountId": "acc-ana", "email": "ana@acme.test" }] }, "group": { "results": [] } } },
+    "2005": { "operation": "read", "restrictions": { "user": { "results": [{ "accountId": "acc-ben" }] }, "group": { "results": [] } } }
+  },
+  "ancestors": { "1003": { "results": [{ "id": "1001", "type": "page" }] }, "2002": { "results": [{ "id": "2005", "type": "page" }] } },
+  "users": [{ "accountId": "acc-ana", "email": "ana@acme.test", "publicName": "Ana Lima" }, { "accountId": "acc-ben", "publicName": "Ben Ode" }]
+}

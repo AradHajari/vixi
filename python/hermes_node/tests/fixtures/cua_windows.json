@@ -1,0 +1,44 @@
+{
+ "_source": "CONTRACT fixture, not a live recording: shapes from cua-driver 0.38.0 windows-x86_64's own tool descriptions (list_apps: running + installed, kind desktop|uwp, launch_path = exe commandline or shell:appsFolder\\AUMID; list_windows: window_id = HWND, pid, app_name, title, bounds, z_index, is_on_screen, minimized; health_report as recorded on Linux with platform windows; background_unavailable error shape from the Windows guide). Replace with a recording from a real PC (docs/handoffs/swarm-c.md, manual test step 6).",
+ "answers": {
+  "health_report": {"schema_version": "1", "platform": "windows", "driver_version": "0.38.0", "overall": "ok", "build": {"version": "0.38.0"},
+   "checks": [{"name": "binary_version", "status": "pass"}, {"name": "platform_supported", "status": "pass"},
+              {"name": "tcc_accessibility", "status": "skip"}, {"name": "ax_capability", "status": "pass", "message": "UI Automation reachable"},
+              {"name": "screen_capture_capability", "status": "pass"}]},
+  "start_session": {"active": true, "session": "Vixi"},
+  "end_session": {"active": false, "session": "Vixi"},
+  "check_permissions": {"uia": true},
+  "list_apps": {"apps": [
+   {"name": "Notepad", "pid": 4120, "running": true, "active": false, "kind": "uwp", "bundle_id": "Microsoft.WindowsNotepad_8wekyb3d8bbwe!App",
+    "launch_path": "shell:appsFolder\\Microsoft.WindowsNotepad_8wekyb3d8bbwe!App", "windows": []},
+   {"name": "Calculator", "pid": 0, "running": false, "active": false, "kind": "uwp", "bundle_id": null,
+    "launch_path": "shell:appsFolder\\Microsoft.WindowsCalculator_8wekyb3d8bbwe!App", "windows": []},
+   {"name": "Paint.NET", "pid": 0, "running": false, "active": false, "kind": "desktop", "bundle_id": null,
+    "launch_path": "\"C:\\Program Files\\paint.net\\paintdotnet.exe\"", "windows": []},
+   {"name": "Registry Editor", "pid": 900, "running": true, "active": false, "kind": "desktop", "bundle_id": null, "launch_path": "C:\\Windows\\regedit.exe", "windows": []},
+   {"name": "Command Prompt", "pid": 901, "running": true, "active": false, "kind": "desktop", "bundle_id": null, "launch_path": "C:\\Windows\\system32\\cmd.exe", "windows": []},
+   {"name": "Bitwarden", "pid": 0, "running": false, "active": false, "kind": "desktop", "bundle_id": null,
+    "launch_path": "\"C:\\Users\\a\\AppData\\Local\\Programs\\Bitwarden\\Bitwarden.exe\"", "windows": []},
+   {"name": "svchost", "pid": 700, "running": true, "active": false, "kind": null, "bundle_id": null, "launch_path": null, "windows": []}]},
+  "list_windows": {"windows": [
+   {"window_id": 66001, "pid": 4120, "app_name": "Notepad", "title": "Untitled - Notepad", "bounds": {"x": 100, "y": 100, "width": 800, "height": 600},
+    "is_on_screen": true, "minimized": false, "z_index": 9, "layer": 0},
+   {"window_id": 66009, "pid": 900, "app_name": "Registry Editor", "title": "Registry Editor", "bounds": {"x": 0, "y": 0, "width": 600, "height": 400},
+    "is_on_screen": true, "minimized": false, "z_index": 3, "layer": 0}]},
+  "get_window_state": {"snapshot_id": "s00000001", "pid": 4120, "window_id": 66001, "window_title": "Untitled - Notepad", "app_name": "Notepad",
+   "window_bounds": {"x": 100, "y": 100, "width": 800, "height": 600}, "screenshot_width": 800, "screenshot_height": 600, "coordinate_frame": "window",
+   "elements": [
+    {"element_index": 0, "element_token": "s00000001:0", "role": "MenuItem", "label": "File", "depth": 3, "frame": {"x": 100, "y": 130, "w": 40, "h": 24}},
+    {"element_index": 1, "element_token": "s00000001:1", "role": "Document", "label": "Text editor", "value": "", "depth": 3, "frame": {"x": 100, "y": 160, "w": 800, "h": 500}},
+    {"element_index": 2, "element_token": "s00000001:2", "role": "Edit", "label": "Password", "depth": 4, "frame": {"x": 120, "y": 170, "w": 200, "h": 20}},
+    {"element_index": 3, "element_token": "s00000001:3", "role": "Button", "label": "Close", "depth": 2, "frame": {"x": 860, "y": 100, "w": 40, "h": 30}}]},
+  "type_text": {"ok": true, "effect": "unverifiable", "route": "accessibility", "delivery": {"mode": "background"}, "summary": "Typed 5 character(s)."},
+  "set_value": {"ok": true, "effect": "confirmed", "route": "accessibility", "evidence": [{"kind": "value_readback"}]},
+  "click": {"ok": true, "effect": "unverifiable", "route": "accessibility"},
+  "launch_app": {"pid": 4120, "name": "Notepad", "running": true, "windows": [{"window_id": 66001, "pid": 4120, "title": "Untitled - Notepad",
+   "bounds": {"x": 100, "y": 100, "width": 800, "height": 600}, "is_on_screen": true, "z_index": 9}]},
+  "bring_to_front": {"previous_fg_hwnd": 1, "now_fg_hwnd": 66001, "landed_on_target": true}
+ },
+ "background_refused": {"code": "background_unavailable", "target_class": "Notepad", "event_kind": "key_combo",
+  "escalation": {"recommended": "foreground", "reason": "known-dropped event kind"}, "suggestion": "Retry this action with delivery_mode:\"foreground\"."}
+}

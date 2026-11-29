@@ -1,0 +1,30 @@
+{
+  "conversations.info": {
+    "C0GENERAL": { "ok": true, "channel": { "id": "C0GENERAL", "name": "general", "is_channel": true, "is_private": false, "is_ext_shared": false, "is_im": false, "is_mpim": false, "created": 1700000000 } },
+    "G0LEADS": { "ok": true, "channel": { "id": "G0LEADS", "name": "leads", "is_channel": true, "is_private": true, "is_ext_shared": false, "is_im": false, "is_mpim": false, "created": 1700000000 } }
+  },
+  "users.list": { "ok": true, "members": [
+    { "id": "U01ANA", "team_id": "T01", "name": "ana", "real_name": "Ana Lima", "deleted": false, "profile": { "real_name": "Ana Lima", "email": "ana@acme.test" } },
+    { "id": "U02BEN", "team_id": "T01", "name": "ben", "real_name": "Ben Ode", "deleted": false, "profile": { "real_name": "Ben Ode", "email": "ben@acme.test" } },
+    { "id": "U03OLD", "team_id": "T01", "name": "old", "deleted": true, "profile": { "real_name": "Former", "email": "old@acme.test" } },
+    { "id": "B01BOT", "team_id": "T01", "name": "deploybot", "is_bot": true, "deleted": false, "profile": { "real_name": "Deploy Bot" } }
+  ], "response_metadata": { "next_cursor": "" } },
+  "conversations.history": {
+    "C0GENERAL": [
+      { "type": "message", "user": "U01ANA", "text": "Deploy freeze starts Friday at noon <@U02BEN>", "ts": "1792058400.000100", "reply_count": 1, "thread_ts": "1792058400.000100" },
+      { "type": "message", "user": "U02BEN", "text": "Noted, see <https://wiki.acme.test/freeze|the freeze page>", "ts": "1792062000.000200" },
+      { "type": "message", "subtype": "channel_join", "user": "U03OLD", "text": "<@U03OLD> has joined the channel", "ts": "1792063000.000300" },
+      { "type": "message", "user": "U01ANA", "text": "Freeze lifted, ship away", "ts": "1792144800.000400" }
+    ],
+    "G0LEADS": [
+      { "type": "message", "user": "U02BEN", "text": "Globex wants a pilot in November", "ts": "1792058500.000500" }
+    ]
+  },
+  "conversations.replies": {
+    "1792058400.000100": { "ok": true, "messages": [
+      { "type": "message", "user": "U01ANA", "text": "Deploy freeze starts Friday at noon <@U02BEN>", "ts": "1792058400.000100", "thread_ts": "1792058400.000100", "reply_count": 1 },
+      { "type": "message", "user": "U02BEN", "text": "Hotfixes still allowed with a second reviewer", "ts": "1792058460.000150", "thread_ts": "1792058400.000100" }
+    ] }
+  },
+  "conversations.members": { "G0LEADS": { "ok": true, "members": ["U01ANA", "U03OLD"], "response_metadata": { "next_cursor": "" } } }
+}

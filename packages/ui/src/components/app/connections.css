@@ -1,0 +1,99 @@
+/*
+  Connections: the app list and the connect dialogs. Layout only, on system.css + pages.css.
+*/
+@layer properties, theme, base, components, utilities;
+@layer components {
+  /* Toolbar: search on the left, category chips after it; the chips scroll sideways on phones. */
+  .cn-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
+  .cn-bar > .search { flex: 0 1 280px; min-width: 200px; }
+  .cn-chips { display: flex; flex: 1 1 320px; min-width: 0; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-block: 6px; margin-block: -6px; }
+  .cn-chips::-webkit-scrollbar { display: none; }
+  @media (max-width: 639.98px) {
+    .cn-bar > .search { flex-basis: 100%; min-height: var(--h-lg); }
+    .cn-chips { flex-basis: 100%; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+  }
+
+  /* App tile: neutral, one look for every app (logo, glyph or first letter). */
+  .cn-icon { font-weight: 600; letter-spacing: -0.01em; text-transform: uppercase; color: var(--text); user-select: none; }
+  .cn-icon > svg { width: 55%; height: 55%; }
+  .cn-icon[data-dim="true"] { opacity: 0.55; }
+
+  /* Dense grid of apps: three across on a wide page, one per row on phones. Each cell is one compact card. */
+  .cn-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+  .cn-app { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 68px; padding: 12px 12px 12px 16px; transition: border-color var(--t-2) var(--ease-out), box-shadow var(--t-2) var(--ease-out); }
+  .cn-app-text { min-width: 0; flex: 1 1 0; }
+  .cn-app-name { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: var(--fs-14); font-weight: 550; line-height: 20px; color: var(--text); }
+  .cn-app-name > h3 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cn-app-desc { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
+  .cn-app-end { display: flex; flex: none; align-items: center; gap: 4px; }
+  .cn-app[data-focused="true"] { border-color: var(--accent); box-shadow: var(--focus-ring); }
+  .cn-app[data-unconfigured="true"] { background: transparent; }
+
+  /* AI subscriptions (coding agents): the same card; the detail (sign-in help, key, usage) opens under it and spans the row. */
+  .cn-agent { flex-wrap: wrap; align-self: start; }
+  .cn-agent[data-open="true"] { grid-column: 1 / -1; }
+  .cn-agent-more { display: grid; flex: 1 1 100%; gap: 8px; margin-top: 2px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .cn-agent-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .cn-agent-actions:empty { display: none; }
+
+  /* Connected accounts: group rows; the actions wrap under the text on phones. */
+  .cn-row[data-focused="true"] { background: var(--accent-soft); }
+  .cn-row { transition: background-color var(--t-3) var(--ease-out); }
+  @media (max-width: 639.98px) {
+    .cn-row { flex-wrap: wrap; }
+    .cn-row > .pg-row-text { flex-basis: calc(100% - 44px); }
+    .cn-row > .pg-row-end { margin-inline-start: 44px; flex-wrap: wrap; }
+  }
+
+  /* ── Connect dialogs ── */
+  .cn-flow { display: grid; gap: 16px; }
+  .cn-flow-center { justify-items: center; text-align: center; }
+  /* A paired browser that is not linked right now (S9): a quiet warn dot, when it was last seen, and the way back. */
+  .cn-browser-offline .pg-row-text { display: grid; gap: 2px; flex: 1; }
+  .cn-offline-mark { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: var(--r-full); background: var(--warn-soft); color: var(--warn); }
+  .cn-offline-mark > .dot { width: 8px; height: 8px; }
+  .cn-browser-offline-help { padding: 0 16px; padding-inline-start: 52px; }
+  .cn-browser-offline-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px 14px; padding-inline-start: 52px; }
+  /* Numbered steps: number tile, then the instruction. */
+  .cn-steps { display: grid; gap: 10px; counter-reset: cn-step; font-size: var(--fs-14); line-height: 20px; color: var(--text); text-align: start; }
+  .cn-steps > li { position: relative; padding-inline-start: 34px; min-height: 24px; counter-increment: cn-step; }
+  .cn-steps > li::before {
+    content: counter(cn-step); position: absolute; inset-inline-start: 0; top: -2px; display: grid; place-items: center; width: 24px; height: 24px;
+    border-radius: var(--r-xs); background: var(--hover); font-size: var(--fs-12); font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+  /* The one-time code of a device sign-in or pairing: large, spaced, selectable. */
+  .cn-code { width: 100%; padding: 20px 12px; border-radius: var(--r-lg); background: var(--hover); font-family: var(--font-mono); font-size: var(--fs-28); line-height: 34px; font-weight: 600; letter-spacing: 0.18em; text-align: center; user-select: all; overflow-wrap: anywhere; }
+  .cn-code-input { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.14em; }
+  /* Waiting line: spinner + words, centred. */
+  .cn-wait { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 24px; font-size: var(--fs-14); color: var(--muted); }
+  /* Finished: drawn check, one line, a muted line. */
+  .cn-done { display: grid; justify-items: center; gap: 12px; padding-block: 8px; text-align: center; animation: vx-fade var(--t-3) var(--ease-out) both; }
+  .cn-done-title { font-size: var(--fs-15); font-weight: 600; line-height: 22px; color: var(--text); }
+  .cn-done-text { max-width: 44ch; font-size: var(--fs-14); line-height: 20px; color: var(--muted); text-wrap: pretty; }
+  /* QR codes sit on their own white plate in both themes (cameras need the contrast). */
+  .cn-qr { display: block; width: 100%; max-width: 232px; aspect-ratio: 1; margin-inline: auto; padding: 12px; border-radius: var(--r-lg); background: #fff; box-shadow: var(--e-1); }
+  /* "Have a code?" disclosure inside a dialog. */
+  .cn-more > summary { display: flex; align-items: center; gap: 6px; min-height: var(--h-md); font-size: var(--fs-14); color: var(--muted); cursor: pointer; list-style: none; transition: color var(--t-1) ease; }
+  .cn-more > summary::-webkit-details-marker { display: none; }
+  .cn-more > summary:hover { color: var(--text); }
+  .cn-more > summary > svg { width: 14px; height: 14px; transition: transform var(--t-2) var(--ease-out); }
+  .cn-more[open] > summary > svg { transform: rotate(90deg); }
+  [dir="rtl"] .cn-more:not([open]) > summary > svg { transform: scaleX(-1); }
+  .cn-inline-form { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cn-inline-form > .input { flex: 1 1 180px; width: auto; }
+  /* The approve-a-pairing page: two tiles joined by a line (Vixi and the browser or computer). */
+  .cn-pair { display: flex; align-items: center; gap: 12px; color: var(--faint-text); }
+  .cn-pair-line { width: 28px; height: 1px; background: var(--border-strong); }
+  .cn-list { display: grid; gap: 10px; font-size: var(--fs-14); line-height: 20px; }
+  .cn-list > li { display: flex; align-items: flex-start; gap: 10px; }
+  .cn-list > li > svg { width: 16px; height: 16px; flex: none; margin-top: 2px; color: var(--muted); }
+  .cn-warn { padding: 12px; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-14); line-height: 20px; }
+}
+
+/* The search field's own ring is the focus mark; the global focus outline (unlayered) and the browser's search "x" would double it. */
+.cn-bar > .search > input:focus-visible { outline: none; }
+.cn-bar > .search > input::-webkit-search-cancel-button { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cn-done { animation: none; }
+}

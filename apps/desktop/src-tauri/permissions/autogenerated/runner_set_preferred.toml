@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-runner-set-preferred"
+description = "Enables the runner_set_preferred command without any pre-configured scope."
+commands.allow = ["runner_set_preferred"]
+
+[[permission]]
+identifier = "deny-runner-set-preferred"
+description = "Denies the runner_set_preferred command without any pre-configured scope."
+commands.deny = ["runner_set_preferred"]

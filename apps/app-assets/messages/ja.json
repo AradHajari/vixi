@@ -1,0 +1,288 @@
+{
+  "common": {
+    "language": {
+      "label": "言語",
+      "button": "言語を変更。現在の言語：{language}"
+    },
+    "theme": {
+      "toDark": "ダークモードに切り替え",
+      "toLight": "ライトモードに切り替え"
+    },
+    "status": {
+      "soon": "近日",
+      "soonSr": "：近日公開",
+      "comingSoon": "近日公開",
+      "beta": "ベータ",
+      "available": "利用可能",
+      "live": "提供中",
+      "pending": "設定準備中",
+      "preview": "プレビュー"
+    },
+    "skipToContent": "本文へスキップ",
+    "loading": "読み込み中",
+    "close": "閉じる",
+    "tryAgain": "もう一度試す",
+    "more": "{label}：もっと見る",
+    "media": {
+      "pause": "アニメーションを一時停止",
+      "play": "アニメーションを再生"
+    }
+  },
+  "brandMark": {
+    "mascot": {
+      "wave": "手を振ってあいさつするVixi",
+      "hello2": "こんにちはと言うVixi",
+      "code": "ノートパソコンでコードを書くVixi",
+      "calendar": "カレンダーを持つVixi",
+      "mail": "郵便物の山を仕分けるVixi",
+      "chat": "吹き出しでチャットするVixi",
+      "travel": "スーツケースと搭乗券を持つVixi",
+      "pay": "支払いカードを持つVixi",
+      "devices": "スマートフォン、ノートパソコン、腕時計とつながるVixi",
+      "memory": "あなたの好きなものを思い浮かべるVixi",
+      "sleep": "月の下で眠るVixi",
+      "celebrate": "お祝いするVixi",
+      "branch": "コードのブランチを持つVixi",
+      "shop": "買い物袋を持つVixi",
+      "voice": "電話で話すVixi",
+      "idea": "ひらめいたVixi",
+      "shield": "セキュリティの盾を持つVixi",
+      "read": "本を読むVixi",
+      "build": "ヘルメットをかぶり設計図を持つVixi",
+      "music": "ヘッドホンで音楽を聴くVixi",
+      "morning": "日差しの中で朝のコーヒーを楽しむVixi",
+      "heart": "大きなハートを抱きしめるVixi",
+      "peek": "端からのぞき込むVixi",
+      "point": "指さすVixi",
+      "approve": "緑のチェックマークを持つVixi"
+    }
+  },
+  "auth": {
+    "layout": {
+      "body": "Vixiはアプリをまたいで、あなたの代わりにタスクをこなします。あなたとして送信する前や支払う前には確認します。",
+      "privacy": "プライバシー",
+      "terms": "利用規約",
+      "status": "稼働状況"
+    },
+    "signin": {
+      "meta": {
+        "title": "サインイン",
+        "description": "Vixi AIにサインインして、Vixiとの続きから始めましょう。"
+      },
+      "og": {
+        "eyebrow": "サインイン",
+        "title": "おかえりなさい。",
+        "subtitle": "Vixiとの続きから始めましょう。"
+      },
+      "title": "おかえりなさい",
+      "sub": "サインインして、チャット、接続、メモリに戻りましょう。",
+      "submit": "サインイン",
+      "switch": "Vixiは初めてですか？<link>アカウントを作成</link>"
+    },
+    "signup": {
+      "meta": {
+        "title": "Vixiを作成",
+        "description": "Vixi AIのアカウントを作成して、パーソナルAIエージェントのVixiと出会いましょう。無料で始められ、カード登録は不要です。"
+      },
+      "title": "Vixiを作成",
+      "sub": "あなた専用のプライベートなVixiを用意します。かかるのは30秒ほどです。",
+      "submit": "Vixiを作成",
+      "switch": "すでにVixiをお持ちですか？<link>サインイン</link>",
+      "agree": "続行すると、<terms>利用規約</terms>と<privacy>プライバシーポリシー</privacy>に同意したことになります。",
+      "og": {
+        "eyebrow": "Vixiを始める",
+        "title": "Vixiを作成しましょう。",
+        "subtitle": "無料で始めよう。カード登録不要。"
+      },
+      "subPlans": "あなた専用のプライベートなVixiを用意します。かかるのは30秒ほどです。"
+    },
+    "form": {
+      "unreachable": "現在Vixiに接続できません。接続を確認して、もう一度お試しください。",
+      "retry": "再試行",
+      "apple": "Appleで続ける",
+      "google": "Googleで続ける",
+      "or": "または",
+      "method": "サインイン方法",
+      "password": "パスワード",
+      "emailCode": "メールでコード",
+      "name": "名前",
+      "namePlaceholder": "山田 太郎",
+      "email": "メール",
+      "emailPlaceholder": "you@example.com",
+      "forgot": "パスワードをお忘れですか？",
+      "passwordNew": "8文字以上",
+      "passwordCurrent": "パスワード",
+      "codeSent": "<strong>{email}</strong>に6桁のコードを送りました。",
+      "codeResent": "<strong>{email}</strong>に新しいコードを送りました。以前のコードは使えなくなりました。",
+      "code": "コード",
+      "devCode": "ステージング環境のみ：コードは<mono>{value}</mono>です",
+      "otherEmail": "別のメールアドレスを使う",
+      "resend": "新しいコードを送る",
+      "sendCode": "コードをメールで受け取る",
+      "plan": "プラン",
+      "planFree": "知能：{level}。無料、カード登録不要。",
+      "planTrial": "知能：{level}。1か月の無料トライアル後、{price}{period}。次にカードを登録します。トライアル終了前ならいつでもキャンセルでき、料金はかかりません。",
+      "continueTrial": "無料トライアルに進む",
+      "invite": "Vixi AIの会社のチームに招待されています。招待メールを受け取ったアドレスでサインインするか、アカウントを作成してください。",
+      "sso": {
+        "button": "SSOでサインイン",
+        "help": "仕事用のメールアドレスを入力してください。会社のサインインページに移動します。",
+        "submit": "SSOで続ける",
+        "none": "{domain}はVixi AIのシングルサインオンを使っていません。パスワードかメールのコードでサインインしてください。",
+        "required": "あなたの会社はシングルサインオンを使っています。SSOで続けてください。",
+        "back": "ほかの方法でサインイン"
+      },
+      "startTrial": "無料トライアルに進む",
+      "passkey": "パスキーでサインイン",
+      "passkeyFailed": "パスキーを使用できませんでした。もう一度試すか、別の方法でサインインしてください。",
+      "signedOut": "このデバイスでサインアウトされました。続けるにはもう一度サインインしてください。",
+      "accountDeleted": "アカウントとそのデータは削除されました。",
+      "resetLink": "パスワードをリセット",
+      "reset": {
+        "title": "パスワードをリセット",
+        "sub": "メールでコードをお送りします。新しいパスワードと一緒に入力すると、そのままサインインできます。",
+        "newPassword": "新しいパスワード",
+        "submit": "パスワードを設定してサインイン",
+        "back": "サインインに戻る"
+      },
+      "errors": {
+        "emailInvalid": "name@example.comのように、メールアドレスを最後まで入力してください。",
+        "passwordShort": "パスワードは8文字以上にしてください。",
+        "wrongPassword": "メールアドレスとパスワードが一致しません。もう一度試すか、メールのコードを使ってください。",
+        "codeFormat": "メールに記載された6桁のコードを入力してください。",
+        "codeWrong": "コードが正しくありません。Vixi AIからの最新のメールを確認してください。",
+        "codeExpired": "コードの有効期限が切れました。新しいコードを送ってください。",
+        "codeAttempts": "試行回数が多すぎます。新しいコードを送ってください。",
+        "emailTaken": "このメールアドレスのアカウントはすでにあります。サインインしてください。",
+        "nameInvalid": "名前は80文字以内で入力してください。",
+        "tooMany": "試行回数が多すぎます。1分ほど待ってからもう一度お試しください。",
+        "checkFields": "入力内容を確認して、もう一度お試しください。"
+      }
+    },
+    "callback": {
+      "meta": {
+        "title": "サインイン中"
+      },
+      "signingIn": "サインインしています…",
+      "failed": "サインインが完了しませんでした",
+      "missingCode": "このサインインリンクにはコードがありません。もう一度サインインしてください。",
+      "back": "サインインに戻る"
+    },
+    "work": {
+      "eyebrow": "Vixi AI for Work · {plan}プラン",
+      "plans": {
+        "team": "チーム",
+        "business": "ビジネス"
+      },
+      "signupTitle": "アカウントを作成",
+      "signinTitle": "サインインして続ける",
+      "sub": "まずはご自身のアカウントを作成します。次に会社のチームを作り、同僚を招待します。"
+    },
+    "edu": {
+      "choice": "私は…",
+      "role": {
+        "student": "学生",
+        "teacher": "教師"
+      },
+      "title": {
+        "student": "Vixiと学習を始めましょう",
+        "teacher": "Vixiと採点も授業準備も"
+      },
+      "sub": {
+        "student": "ノート、スライド、写真を単語カード、小テスト、学習計画に変えましょう。学生は無料です。",
+        "teacher": "手書き答案の束を添付すると、Vixiがあなたのルーブリックで採点の下書きを作り、あなたが確認します。小テストやプリントもチャットで作れます。"
+      }
+    }
+  },
+  "copy": {
+    "copy": "コピー",
+    "copied": "コピーしました"
+  },
+  "plans": {
+    "aria": "{name}プラン",
+    "interval": {
+      "aria": "請求期間",
+      "month": "月払い",
+      "year": "年払い",
+      "yearSave": "2か月分無料"
+    },
+    "freePrice": "無料",
+    "freeNote": "ずっと無料",
+    "perMonth": "/月",
+    "perYear": "/年",
+    "yearlyNote": "月あたりわずか{monthly} · {saving}お得",
+    "monthlyNote": "または{yearly}/年（2か月分無料）",
+    "intelligence": "知能：{level}",
+    "popular": "いちばん人気",
+    "ctaFree": "始める",
+    "ctaFreeNote": "カード登録不要",
+    "ctaTrial": "1か月の無料トライアルを始める",
+    "ctaTrialNote": "カード登録が必要 · いつでもキャンセル可",
+    "items": {
+      "free": {
+        "tagline": "あなただけのVixiを、毎日。",
+        "intelligence": "日常向け",
+        "features": [
+          "クラウド上のあなた専用のプライベートなVixi",
+          "Webアプリ・Androidアプリ（iPhoneは近日公開）",
+          "すべての接続",
+          "チャット内での支払い（常にあなたの承認つき）"
+        ]
+      },
+      "plus": {
+        "tagline": "もっと賢いサポートを、一日のもっと多くの場面で。",
+        "intelligence": "より賢い",
+        "features": [
+          "Freeのすべての機能",
+          "優先起動"
+        ]
+      },
+      "pro": {
+        "tagline": "最も高性能なVixi。",
+        "intelligence": "最も高性能",
+        "features": [
+          "Plusのすべての機能",
+          "常時稼働オプション（スリープ防止）",
+          "ベスト・オブ・ツーのコーディング",
+          "複数のコンピューター",
+          "新機能の先行利用と優先サポート"
+        ]
+      }
+    }
+  },
+  "browserSetup": {
+    "chromeDownloadTitle": "Vixi AI for Chromeをダウンロード。",
+    "chromeDownload": "拡張機能をダウンロード（.zip）",
+    "chromeAddTitle": "Chromeに追加。",
+    "chromeAdd": "ファイルを解凍します。<code>chrome://extensions</code>を開き、右上の<b>デベロッパー モード</b>をオンにして、<b>パッケージ化されていない拡張機能を読み込む</b>をクリックし、解凍したフォルダを選びます。",
+    "chromeCopy": "chrome://extensionsをコピー",
+    "chromeConnectTitle": "接続。",
+    "chromeConnect": "ツールバーの拡張機能アイコン（パズルピースのメニューから固定できます）→ <b>Connect</b>をクリックし、開いたタブで<b>Allow</b>をクリックします。",
+    "safariInstallTitle": "Mac用のVixi AIを入手する。",
+    "safariInstall": "アプリを開き、このアカウントでサインインします。自動的に接続されます。",
+    "safariDownload": "Mac用をダウンロード",
+    "safariEnableTitle": "Vixi AIアプリでSafariをオンにする。",
+    "safariEnable": "アプリで<b>接続 → Safari</b>を開き、<b>VixiにSafariの使用を許可</b>をオンにします。",
+    "safariAllowTitle": "Safariで許可する。",
+    "safariAllow": "Safari → <b>Settings → Advanced</b> → <b>“Show features for web developers”</b>をオンにします。次に<b>Developer</b>タブで<b>“Allow JavaScript from Apple Events”</b>をオンにします。",
+    "safariFirst": "VixiがはじめてSafariを使うとき、<b>Vixi AI Computer Use</b>にSafariの操作を許可するかmacOSが確認します。<b>OK</b>をクリックしてください。",
+    "safariSettings": "見逃した場合: <b>システム設定 → プライバシーとセキュリティ → オートメーション → Vixi AI Computer Use</b> → <b>Safari</b> をオンにします。",
+    "safariOpenSettings": "オートメーション設定を開く",
+    "safariSwitch": "VixiにSafariの使用を許可",
+    "safariHelperOff": "Vixi AIがこのMacの接続を終えるとオンにできます。",
+    "vixiChromeTitle": "拡張機能なしで使うには：Vixi Chrome ウィンドウ",
+    "vixiChromeBody": "Vixi はこのコンピュータで専用の Chrome ウィンドウを開き、その中で作業します。そのウィンドウでサイトに一度サインインすれば、サインインしたままになります。普段お使いの Chrome、そのパスワードやタブには触れません。",
+    "vixiChromeSwitch": "Vixi に専用の Chrome ウィンドウを開かせる",
+    "vixiChromeHelperOff": "Vixi AI がこのコンピュータの接続を終えると、オンにできます。",
+    "chromeStoreTitle": "ChromeウェブストアからVixi AIを追加。",
+    "chromeStoreButton": "Chromeウェブストアを開く",
+    "chromeBrowsers": "Edge、Brave、Arcでも同じように使えます。",
+    "chromeManual": "または手動でインストール"
+  },
+  "brand": {
+    "tagline": "やることを片づけるAI、Vixi。",
+    "oneLiner": "VixiはVixi AIのAIアシスタントです。アプリやデバイスをまたいで動き、あなたの好みを覚えて、タスクをこなします。コーディングエージェントを動かし、承認を得て支払い、航空券を予約し、会議を設定し、メールに返信します。",
+    "boilerplate": "Vixi AIは、アプリやデバイスをまたいで動くAIアシスタントのVixiを開発しています。VixiはGitHub、Slack、Gmail、Google カレンダー、WhatsApp、Telegram、Signal、Spotify、そしてあなたのコンピューターとつながり、その中でタスクをこなします。コーディングでは、あなたのClaude CodeやCodexを動かします。プロンプトを書き、作業をレビューし、プルリクエストを届けます。あなたの周りの人や好みをすべてのチャット、すべてのデバイスで覚えていて、メモリはいつでも確認、編集、削除できます。承認を得て支払い、航空券を予約し、会議を設定し、メールの下書きを作ります。無料で始められ、WebとAndroidで使えます。",
+    "beta": "Vixiはパブリックベータ中です"
+  }
+}

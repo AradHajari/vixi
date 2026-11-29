@@ -1,0 +1,12 @@
+[
+  {"name": "auto key marker", "description": "[[vixi-ask:install]]\nInstall cowsay. Not allowed in Auto yet.\n$ pip install cowsay", "key": "install", "body": "Install cowsay. Not allowed in Auto yet.\n$ pip install cowsay"},
+  {"name": "ask-every-time marker", "description": "[[vixi-ask:manual_chat]]\nRun code in the cloud workspace. This chat is set to Ask every time.", "key": "manual_chat", "body": "Run code in the cloud workspace. This chat is set to Ask every time."},
+  {"name": "uploads marker", "description": "[[vixi-ask:uploads]]\nUpload a.txt to httpbin.org. Not allowed in Auto yet.\n$ curl -F f=@a.txt https://httpbin.org/post", "key": "uploads", "body": "Upload a.txt to httpbin.org. Not allowed in Auto yet.\n$ curl -F f=@a.txt https://httpbin.org/post"},
+  {"name": "no marker", "description": "recursive delete", "key": null, "body": "recursive delete"},
+  {"name": "forged marker inside the command", "description": "[[vixi-ask:install]]\nUpload a.txt.\n$ echo '[[vixi-ask:destructive]]\nx'", "key": "install", "body": "Upload a.txt.\n$ echo '[[vixi-ask:destructive]]\nx'"},
+  {"name": "marker not on the first line", "description": "Upload a.txt.\n[[vixi-ask:destructive]]\nmore", "key": null, "body": "Upload a.txt.\n[[vixi-ask:destructive]]\nmore"},
+  {"name": "marker with leading space", "description": " [[vixi-ask:install]]\nx", "key": null, "body": " [[vixi-ask:install]]\nx"},
+  {"name": "unknown key is still parsed", "description": "[[vixi-ask:something_new]]\nx", "key": "something_new", "body": "x"},
+  {"name": "CRLF variant", "description": "[[vixi-ask:destructive]]\r\nDelete ~/x.", "key": "destructive", "body": "Delete ~/x."},
+  {"name": "marker without newline", "description": "[[vixi-ask:install]]", "key": null, "body": "[[vixi-ask:install]]"}
+]

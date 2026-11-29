@@ -1,0 +1,60 @@
+export all orders from this year
+update many products at once
+bulk edit the vendor on all my products
+give me a csv export of every customer
+raise all prices by 10 percent
+change every price in the shop to end in .99
+for every product in the winter collection, add a tag
+update all products at once with a new shipping weight
+dump the full product list with SKUs into a spreadsheet
+do a mass change on 2,000 variants without breaking anything
+decrease all prices by 15 percent for clearance
+export the whole catalog to csv
+raise all pricess by 5 precent
+bulk eddit my prodcts
+expot all ordrs
+Exporta todos mis pedidos a CSV
+Augmente tous les prix de 10 % d'un seul coup
+Ändere die Preise aller Produkte auf einmal
+全商品の価格を一括で5％値上げしてください
+Выгрузи все заказы за год в CSV
+export every product with its sku and price to a csv
+mark down everything by 20% for the sale
+can u change all the product vendors in one go
+dump all my orders from last year into a spreadsheet
+add the tag clearance to every product under $10
+delete all the draft products at once
+set every variant weight to 0.5 kg
+pls update prices on all 3000 items, +5%
+export all customer emails to csv
+i need the whole catalog as a file
+change the product type on all my candles to Home Fragrance
+undo that big price change from earlier
+round all prices up to the nearest dollar
+get me a list of every product with no image
+bulk archive products that have zero stock
+apply the same description footer to all products, thousands of them
+everything in my store needs its vendor renamed
+export orders from jan to march with line items
+ralse all prcies by 10 percent
+export al my products to csv pls
+update the tags on a bunch of products at once
+chnage every sku prefix from AB to XY
+모든 상품 가격을 10% 올려줘
+Verhoog alle prijzen in mijn winkel met 5 procent
+Zmień ceny wszystkich produktów o 10 procent
+Höj alla priser i butiken med 10 procent
+Naikkan harga semua produk sebesar 10 persen
+Tăng giá tất cả sản phẩm lên 10 phần trăm
+सभी प्रोडक्ट्स की कीमत एक साथ 10 प्रतिशत बढ़ा दो
+すべての商品の価格を一括で10%値上げして
+把所有商品的价格统一提高10%
+ارفع أسعار جميع المنتجات بنسبة 10 بالمائة دفعة واحدة
+قیمت همه محصولات را یکجا ۱۰ درصد افزایش بده
+Повысь цены на все товары на 10 процентов
+Tüm ürünlerin fiyatını tek seferde yüzde 10 artır
+Erhöhe alle Preise im Shop auf einmal um 10 Prozent
+Augmente les prix de tous mes produits de 10 %
+Sube todos los precios de la tienda un 10 por ciento
+Aumente o preço de todos os produtos em 10 por cento
+Aumenta i prezzi di tutti i prodotti del 10 per cento

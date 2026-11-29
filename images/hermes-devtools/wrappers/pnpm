@@ -1,0 +1,2 @@
+#!/bin/sh
+exec node /opt/devtools/lib/pnpm/bin/pnpm.mjs "$@"

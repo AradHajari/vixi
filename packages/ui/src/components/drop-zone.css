@@ -1,0 +1,9 @@
+/* Drop overlay (DropZone): a dimmed card while files hover over the area. */
+.drop-overlay { transition: opacity 0.18s ease; }
+.drop-overlay[data-on="false"] { opacity: 0; pointer-events: none; }
+.drop-overlay-card { transition: transform 0.24s var(--ease-tavix); }
+.drop-overlay[data-on="false"] .drop-overlay-card { transform: scale(0.97); }
+
+@media (prefers-reduced-motion: reduce) {
+  .drop-overlay, .drop-overlay-card { transition: none; }
+}

@@ -1,0 +1,41 @@
+{
+  "extends": "expo/tsconfig.base.json",
+  "compilerOptions": {
+    "strict": true,
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ],
+      "@hermes/audioinput": [
+        "../../modules/audioinput/src/index.ts"
+      ],
+      "@hermes/phonekit": [
+        "../../modules/phonekit/src/index.ts"
+      ],
+      "@hermes/spotlight": [
+        "../../modules/spotlight/src/index.ts"
+      ],
+      "@hermes/voice": [
+        "../../modules/voice/src/index.ts"
+      ],
+      "@time-ui/*": [
+        "../../packages/ui/src/*"
+      ]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "../../modules/audioinput/src/**/*.ts",
+    "../../modules/phonekit/src/**/*.ts",
+    "../../modules/voice/src/**/*.ts",
+    "../../modules/spotlight/src/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "android",
+    "ios",
+    "dist"
+  ]
+}

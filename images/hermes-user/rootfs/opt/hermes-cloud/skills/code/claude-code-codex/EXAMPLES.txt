@@ -1,0 +1,8 @@
+use claude code for this refactor
+run codex on my repo to add tests
+have claude code fix the build on my laptop
+use my codex subscription for this
+let claude code handle it on my mac
+ask codex to review the project on my pc
+run claude -p on my machine
+use claude code on my pc to fix the failing test

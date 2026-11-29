@@ -1,0 +1,288 @@
+{
+  "common": {
+    "language": {
+      "label": "שפה",
+      "button": "החלפת שפה. השפה הנוכחית: {language}"
+    },
+    "theme": {
+      "toDark": "מעבר למצב כהה",
+      "toLight": "מעבר למצב בהיר"
+    },
+    "status": {
+      "soon": "בקרוב",
+      "soonSr": ": בקרוב",
+      "comingSoon": "בקרוב",
+      "beta": "בטא",
+      "available": "זמין",
+      "live": "פעיל",
+      "pending": "ממתין להגדרה",
+      "preview": "תצוגה מקדימה"
+    },
+    "skipToContent": "דילוג לתוכן",
+    "loading": "טוען",
+    "close": "סגירה",
+    "tryAgain": "לנסות שוב",
+    "more": "{label}: עוד",
+    "media": {
+      "pause": "השהיית האנימציה",
+      "play": "הפעלת האנימציה"
+    }
+  },
+  "brandMark": {
+    "mascot": {
+      "wave": "Vixi מנופף לשלום",
+      "hello2": "Vixi אומר היי",
+      "code": "Vixi מקודד על מחשב נייד",
+      "calendar": "Vixi מחזיק יומן",
+      "mail": "Vixi ממיין ערימת מכתבים",
+      "chat": "Vixi מצ׳וטט בבועות הודעה",
+      "travel": "Vixi עם מזוודה וכרטיס עלייה",
+      "pay": "Vixi מחזיק כרטיס אשראי",
+      "devices": "Vixi מחובר לטלפון, למחשב נייד ולשעון",
+      "memory": "Vixi חושב על הדברים שאתם אוהבים",
+      "sleep": "Vixi ישן מתחת לירח",
+      "celebrate": "Vixi חוגג",
+      "branch": "Vixi מחזיק branch של קוד",
+      "shop": "Vixi עם שקית קניות",
+      "voice": "Vixi מדבר בטלפון",
+      "idea": "Vixi עם רעיון מבריק",
+      "shield": "Vixi עם מגן אבטחה",
+      "read": "Vixi קורא ספר",
+      "build": "Vixi עם קסדת עבודה ושרטוטים",
+      "music": "Vixi מאזין למוזיקה באוזניות",
+      "morning": "Vixi עם קפה של בוקר בשמש",
+      "heart": "Vixi מחבק לב גדול",
+      "peek": "Vixi מציץ מעבר לקצה",
+      "point": "Vixi מצביע",
+      "approve": "Vixi עם וי ירוק"
+    }
+  },
+  "auth": {
+    "layout": {
+      "body": "Vixi עובד בכל האפליקציות שלכם ועושה משימות בשבילכם. הוא שואל לפני ששולח בשמכם או משלם.",
+      "privacy": "פרטיות",
+      "terms": "תנאים",
+      "status": "סטטוס"
+    },
+    "signin": {
+      "meta": {
+        "title": "התחברות",
+        "description": "התחברו ל-Vixi AI והמשיכו עם Vixi מאיפה שעצרתם."
+      },
+      "og": {
+        "eyebrow": "התחברות",
+        "title": "טוב שחזרתם.",
+        "subtitle": "ממשיכים עם Vixi מאיפה שעצרתם."
+      },
+      "title": "טוב שחזרתם",
+      "sub": "התחברו כדי לחזור לצ׳אטים, לחיבורים ולזיכרון שלכם.",
+      "submit": "התחברות",
+      "switch": "חדשים ב-Vixi? <link>יצירת חשבון</link>"
+    },
+    "signup": {
+      "meta": {
+        "title": "צרו את ה-Vixi שלכם",
+        "description": "צרו חשבון Vixi AI והכירו את Vixi, סוכן ה-AI האישי שלכם. מתחילים בחינם, בלי כרטיס."
+      },
+      "title": "צרו את ה-Vixi שלכם",
+      "sub": "נקים לכם Vixi פרטי משלכם. זה לוקח כ-30 שניות.",
+      "submit": "יצירת ה-Vixi שלי",
+      "switch": "כבר יש לכם Vixi? <link>התחברות</link>",
+      "agree": "בהמשך אתם מסכימים ל<terms>תנאים</terms> ול<privacy>מדיניות הפרטיות</privacy>.",
+      "og": {
+        "eyebrow": "התחילו עם Vixi",
+        "title": "צרו את ה-Vixi שלכם.",
+        "subtitle": "מתחילים בחינם. בלי כרטיס."
+      },
+      "subPlans": "נכין לך Vixi פרטי משלך. זה לוקח כ-30 שניות."
+    },
+    "form": {
+      "unreachable": "אין גישה ל-Vixi כרגע. בדקו את החיבור ונסו שוב.",
+      "retry": "לנסות שוב",
+      "apple": "המשך עם Apple",
+      "google": "המשך עם Google",
+      "or": "או",
+      "method": "שיטת התחברות",
+      "password": "סיסמה",
+      "emailCode": "קוד במייל",
+      "name": "שם",
+      "namePlaceholder": "Alex Morgan",
+      "email": "אימייל",
+      "emailPlaceholder": "you@example.com",
+      "forgot": "שכחתם סיסמה?",
+      "passwordNew": "לפחות 8 תווים",
+      "passwordCurrent": "הסיסמה שלכם",
+      "codeSent": "שלחנו קוד בן 6 ספרות אל <strong>{email}</strong>.",
+      "codeResent": "שלחנו קוד חדש אל <strong>{email}</strong>. קודים קודמים כבר לא עובדים.",
+      "code": "קוד",
+      "devCode": "בסביבת הבדיקות בלבד: הקוד שלכם הוא <mono>{value}</mono>",
+      "otherEmail": "שימוש במייל אחר",
+      "resend": "שליחת קוד חדש",
+      "sendCode": "שלחו לי קוד במייל",
+      "plan": "תוכנית",
+      "planFree": "בינה: {level}. חינם, בלי כרטיס.",
+      "planTrial": "בינה: {level}. חודש ניסיון חינם, ואחר כך {price}{period}. בשלב הבא תוסיפו כרטיס; בטלו בכל עת לפני סוף תקופת הניסיון ולא תחויבו.",
+      "continueTrial": "המשך לתקופת הניסיון",
+      "invite": "הוזמנת לצוות של חברה ב-Vixi AI. אפשר להתחבר או ליצור חשבון עם כתובת האימייל שאליה נשלחה ההזמנה.",
+      "sso": {
+        "button": "התחברות עם SSO",
+        "help": "יש להזין את אימייל העבודה. נעביר אותך לדף ההתחברות של החברה.",
+        "submit": "המשך עם SSO",
+        "none": "‏{domain} לא משתמש בכניסה אחידה עם Vixi AI. אפשר להתחבר עם סיסמה או עם קוד באימייל.",
+        "required": "החברה שלך מחייבת כניסה אחידה. יש להמשיך עם SSO.",
+        "back": "דרכים אחרות להתחבר"
+      },
+      "startTrial": "המשך לתקופת הניסיון",
+      "passkey": "התחברות עם מפתח גישה",
+      "passkeyFailed": "לא ניתן היה להשתמש במפתח הגישה. נסו שוב או התחברו בדרך אחרת.",
+      "signedOut": "התנתקתם במכשיר הזה. התחברו שוב כדי להמשיך.",
+      "accountDeleted": "החשבון שלכם והנתונים שלו נמחקו.",
+      "resetLink": "איפוס סיסמה",
+      "reset": {
+        "title": "איפוס הסיסמה",
+        "sub": "נשלח לכם קוד במייל. הזינו אותו יחד עם סיסמה חדשה ותתחברו.",
+        "newPassword": "סיסמה חדשה",
+        "submit": "הגדרת סיסמה והתחברות",
+        "back": "חזרה להתחברות"
+      },
+      "errors": {
+        "emailInvalid": "צריך להזין כתובת אימייל מלאה, למשל ⁨name@example.com⁩.",
+        "passwordShort": "הסיסמה צריכה להכיל לפחות 8 תווים.",
+        "wrongPassword": "האימייל והסיסמה לא תואמים. אפשר לנסות שוב או להשתמש בקוד במייל.",
+        "codeFormat": "צריך להזין את הקוד בן 6 הספרות מהמייל.",
+        "codeWrong": "הקוד לא נכון. כדאי לבדוק את המייל האחרון מ-Vixi AI.",
+        "codeExpired": "תוקף הקוד פג. אפשר לשלוח קוד חדש.",
+        "codeAttempts": "יותר מדי ניסיונות. אפשר לשלוח קוד חדש.",
+        "emailTaken": "כבר יש חשבון עם האימייל הזה. אפשר להתחבר במקום זאת.",
+        "nameInvalid": "צריך להזין שם של עד 80 תווים.",
+        "tooMany": "יותר מדי ניסיונות. כדאי לחכות דקה ולנסות שוב.",
+        "checkFields": "כדאי לבדוק את מה שהוזן ולנסות שוב."
+      }
+    },
+    "callback": {
+      "meta": {
+        "title": "מתחברים"
+      },
+      "signingIn": "מחברים אתכם…",
+      "failed": "ההתחברות לא הושלמה",
+      "missingCode": "חסר קוד בקישור ההתחברות הזה. נסו להתחבר שוב.",
+      "back": "חזרה להתחברות"
+    },
+    "work": {
+      "eyebrow": "Vixi AI for Work · תוכנית {plan}",
+      "plans": {
+        "team": "Team",
+        "business": "Business"
+      },
+      "signupTitle": "יצירת חשבון",
+      "signinTitle": "התחברות כדי להמשיך",
+      "sub": "מתחילים בחשבון האישי שלך. אחר כך יוצרים את הצוות של החברה ומזמינים את העמיתים."
+    },
+    "edu": {
+      "choice": "אני…",
+      "role": {
+        "student": "תלמיד/ה",
+        "teacher": "מורה"
+      },
+      "title": {
+        "student": "התחילו ללמוד עם Vixi",
+        "teacher": "בודקים ומתכננים עם Vixi"
+      },
+      "sub": {
+        "student": "הפכו סיכומים, מצגות ותמונות לכרטיסיות, בחנים ותוכנית לימוד. בחינם לתלמידים.",
+        "teacher": "צרפו ערימה של עבודות בכתב יד, ו-Vixi מכין טיוטת ציונים לפי המחוון שלכם, לבדיקה שלכם. גם בחנים ודפי עבודה, ישר בצ׳אט."
+      }
+    }
+  },
+  "copy": {
+    "copy": "העתקה",
+    "copied": "הועתק"
+  },
+  "plans": {
+    "aria": "תוכנית {name}",
+    "interval": {
+      "aria": "תקופת חיוב",
+      "month": "חודשי",
+      "year": "שנתי",
+      "yearSave": "חודשיים חינם"
+    },
+    "freePrice": "חינם",
+    "freeNote": "לתמיד",
+    "perMonth": "/חודש",
+    "perYear": "/שנה",
+    "yearlyNote": "רק {monthly}/חודש · חיסכון של {saving}",
+    "monthlyNote": "או {yearly}/שנה (חודשיים חינם)",
+    "intelligence": "בינה: {level}",
+    "popular": "הכי פופולרית",
+    "ctaFree": "מתחילים",
+    "ctaFreeNote": "בלי כרטיס",
+    "ctaTrial": "התחילו חודש ניסיון חינם",
+    "ctaTrialNote": "נדרש כרטיס · ביטול בכל עת",
+    "items": {
+      "free": {
+        "tagline": "Vixi משלכם, כל יום.",
+        "intelligence": "יומיומית",
+        "features": [
+          "Vixi פרטי משלכם בענן",
+          "אפליקציית ווב ואפליקציית Android (iPhone בקרוב)",
+          "כל החיבורים",
+          "תשלומים בצ׳אט, תמיד באישור שלכם"
+        ]
+      },
+      "plus": {
+        "tagline": "עזרה חכמה יותר לעוד חלקים מהיום.",
+        "intelligence": "חכמה יותר",
+        "features": [
+          "כל מה שב-Free",
+          "התעוררות בעדיפות"
+        ]
+      },
+      "pro": {
+        "tagline": "ה-Vixi המתקדם ביותר.",
+        "intelligence": "המתקדמת ביותר",
+        "features": [
+          "כל מה שב-Plus",
+          "אפשרות לפעולה רציפה (השארה במצב ער)",
+          "קוד בשיטת הטוב-מבין-שניים",
+          "כמה מחשבים",
+          "גישה מוקדמת ליכולות ותמיכה בעדיפות"
+        ]
+      }
+    }
+  },
+  "browserSetup": {
+    "chromeDownloadTitle": "הורידו את Vixi AI for Chrome.",
+    "chromeDownload": "הורדת התוסף (.zip)",
+    "chromeAddTitle": "הוסיפו אותו ל-Chrome.",
+    "chromeAdd": "חלצו את הקובץ. פתחו את <code>chrome://extensions</code>, הפעילו את <b>Developer mode</b> (למעלה מימין), לחצו על <b>Load unpacked</b> ובחרו את התיקייה שחולצה.",
+    "chromeCopy": "העתקת chrome://extensions",
+    "chromeConnectTitle": "התחברו.",
+    "chromeConnect": "לחצו על הסמל של התוסף בסרגל הכלים (הצמידו אותו מתפריט חלק הפאזל), ואז על <b>Connect</b>, ואחר כך על <b>Allow</b> בכרטיסייה שנפתחת.",
+    "safariInstallTitle": "הורידו את Vixi AI ל-Mac.",
+    "safariInstall": "פתחו אותה והתחברו עם החשבון הזה. היא מתחברת מעצמה.",
+    "safariDownload": "הורדה ל-Mac",
+    "safariEnableTitle": "הפעילו את Safari באפליקציית Vixi AI.",
+    "safariEnable": "באפליקציה, פתחו את <b>חיבורים ← Safari</b> והפעילו את <b>לאפשר ל-Vixi להשתמש ב-Safari</b>.",
+    "safariAllowTitle": "אשרו את זה ב-Safari.",
+    "safariAllow": "ב-Safari פתחו את <b>Settings → Advanced</b> והפעילו את <b>“Show features for web developers”</b>. אחר כך, בכרטיסייה <b>Developer</b>, הפעילו את <b>“Allow JavaScript from Apple Events”</b>.",
+    "safariFirst": "בפעם הראשונה ש-Vixi משתמש ב-Safari, macOS שואל אם <b>Vixi AI Computer Use</b> רשאי לשלוט ב-Safari: לחצו על <b>OK</b>.",
+    "safariSettings": "אם פספסת: <b>הגדרות המערכת ← פרטיות ואבטחה ← אוטומציה ← Vixi AI Computer Use</b> ← הפעל את <b>Safari</b>.",
+    "safariOpenSettings": "פתיחת הגדרות האוטומציה",
+    "safariSwitch": "לאפשר ל-Vixi להשתמש ב-Safari",
+    "safariHelperOff": "אפשר להפעיל את זה אחרי ש-Vixi AI מסיים לחבר את ה-Mac הזה.",
+    "vixiChromeTitle": "בלי תוסף? השתמשו בחלון Vixi Chrome.",
+    "vixiChromeBody": "Vixi פותח חלון Chrome משלו במחשב הזה ועובד בו. התחברו לאתרים פעם אחת בחלון הזה וההתחברות נשמרת. ה-Chrome הרגיל שלכם, הסיסמאות והכרטיסיות שלו לא נוגעים בהם.",
+    "vixiChromeSwitch": "לאפשר ל-Vixi לפתוח חלון Chrome משלו",
+    "vixiChromeHelperOff": "אפשר להפעיל את זה אחרי ש-Vixi AI יסיים לחבר את המחשב הזה.",
+    "chromeStoreTitle": "הוסיפו את Vixi AI מ-Chrome Web Store.",
+    "chromeStoreButton": "פתחו את Chrome Web Store",
+    "chromeBrowsers": "עובד באותה צורה ב-Edge, ב-Brave וב-Arc.",
+    "chromeManual": "או התקינו אותו ידנית"
+  },
+  "brand": {
+    "tagline": "הכירו את Vixi, ה-AI שעושה דברים.",
+    "oneLiner": "Vixi הוא עוזר AI של Vixi AI. הוא עובד בכל האפליקציות והמכשירים שלכם, זוכר מה אתם אוהבים ועושה משימות בשבילכם: מפעיל את סוכני הקוד שלכם, משלם באישורכם, מזמין טיסות, קובע פגישות עונה לאימיילים.",
+    "boilerplate": "Vixi AI מפתחת את Vixi, עוזר AI שעובד בכל האפליקציות והמכשירים שלכם. Vixi מתחבר ל-GitHub, Slack, Gmail, יומן Google, WhatsApp, Telegram, Signal, Spotify ולמחשב שלכם, ועושה בהם משימות בשבילכם. בקוד, הוא מפעיל את Claude Code או Codex שלכם: כותב את ההנחיה, בודק את העבודה ושולח לכם את ה-pull request. הוא זוכר את האנשים וההעדפות שלכם בכל שיחה ובכל מכשיר, ואפשר לראות, לערוך ולמחוק כל זיכרון. הוא משלם באישורכם, מזמין טיסות, קובע פגישות וכותב טיוטות לאימייל. אפשר להתחיל בחינם, באינטרנט וב-Android.",
+    "beta": "Vixi בבטא ציבורית"
+  }
+}

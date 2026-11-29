@@ -1,0 +1,288 @@
+{
+  "common": {
+    "language": {
+      "label": "Bahasa",
+      "button": "Ganti bahasa. Bahasa saat ini: {language}"
+    },
+    "theme": {
+      "toDark": "Beralih ke mode gelap",
+      "toLight": "Beralih ke mode terang"
+    },
+    "status": {
+      "soon": "Segera",
+      "soonSr": ": segera hadir",
+      "comingSoon": "Segera hadir",
+      "beta": "Beta",
+      "available": "Tersedia",
+      "live": "Aktif",
+      "pending": "Menunggu penyiapan",
+      "preview": "Pratinjau"
+    },
+    "skipToContent": "Langsung ke konten",
+    "loading": "Memuat",
+    "close": "Tutup",
+    "tryAgain": "Coba lagi",
+    "more": "{label}: lainnya",
+    "media": {
+      "pause": "Jeda animasi",
+      "play": "Putar animasi"
+    }
+  },
+  "brandMark": {
+    "mascot": {
+      "wave": "Vixi melambaikan tangan",
+      "hello2": "Vixi menyapa",
+      "code": "Vixi coding di laptop",
+      "calendar": "Vixi memegang kalender",
+      "mail": "Vixi memilah tumpukan surat",
+      "chat": "Vixi mengobrol lewat gelembung pesan",
+      "travel": "Vixi dengan koper dan boarding pass",
+      "pay": "Vixi memegang kartu pembayaran",
+      "devices": "Vixi terhubung ke ponsel, laptop, dan jam tangan",
+      "memory": "Vixi memikirkan hal-hal favoritmu",
+      "sleep": "Vixi tertidur di bawah bulan",
+      "celebrate": "Vixi merayakan",
+      "branch": "Vixi memegang cabang kode",
+      "shop": "Vixi dengan tas belanja",
+      "voice": "Vixi menelepon",
+      "idea": "Vixi dengan ide cemerlang",
+      "shield": "Vixi dengan perisai keamanan",
+      "read": "Vixi membaca buku",
+      "build": "Vixi memakai helm proyek dengan cetak biru",
+      "music": "Vixi mendengarkan musik dengan headphone",
+      "morning": "Vixi dengan kopi pagi di bawah sinar matahari",
+      "heart": "Vixi memeluk hati besar",
+      "peek": "Vixi mengintip dari tepi",
+      "point": "Vixi menunjuk",
+      "approve": "Vixi dengan tanda centang hijau"
+    }
+  },
+  "auth": {
+    "layout": {
+      "body": "Vixi bekerja di berbagai aplikasimu dan mengerjakan tugas untukmu. Vixi bertanya dulu sebelum mengirim atas namamu atau membayar.",
+      "privacy": "Privasi",
+      "terms": "Ketentuan",
+      "status": "Status"
+    },
+    "signin": {
+      "meta": {
+        "title": "Masuk",
+        "description": "Masuk ke Vixi AI dan lanjutkan bersama Vixi dari terakhir kali."
+      },
+      "og": {
+        "eyebrow": "Masuk",
+        "title": "Selamat datang kembali.",
+        "subtitle": "Lanjutkan bersama Vixi dari terakhir kali."
+      },
+      "title": "Selamat datang kembali",
+      "sub": "Masuk untuk kembali ke chat, koneksi, dan memorimu.",
+      "submit": "Masuk",
+      "switch": "Baru di Vixi? <link>Buat akun</link>"
+    },
+    "signup": {
+      "meta": {
+        "title": "Buat Vixi-mu",
+        "description": "Buat akun Vixi AI dan kenalan dengan Vixi, agen AI pribadimu. Mulai gratis, tanpa kartu."
+      },
+      "title": "Buat Vixi-mu",
+      "sub": "Kami akan menyiapkan Vixi pribadimu sendiri. Hanya sekitar 30 detik.",
+      "submit": "Buat Vixi-ku",
+      "switch": "Sudah punya Vixi? <link>Masuk</link>",
+      "agree": "Dengan melanjutkan, kamu menyetujui <terms>Ketentuan</terms> dan <privacy>Kebijakan privasi</privacy>.",
+      "og": {
+        "eyebrow": "Dapatkan Vixi",
+        "title": "Buat Vixi-mu.",
+        "subtitle": "Mulai gratis. Tanpa kartu."
+      },
+      "subPlans": "Kami siapkan Vixi pribadimu. Hanya sekitar 30 detik."
+    },
+    "form": {
+      "unreachable": "Vixi tidak bisa dihubungi saat ini. Periksa koneksimu lalu coba lagi.",
+      "retry": "Coba lagi",
+      "apple": "Lanjutkan dengan Apple",
+      "google": "Lanjutkan dengan Google",
+      "or": "atau",
+      "method": "Cara masuk",
+      "password": "Kata sandi",
+      "emailCode": "Kode email",
+      "name": "Nama",
+      "namePlaceholder": "Alex Morgan",
+      "email": "Email",
+      "emailPlaceholder": "kamu@contoh.com",
+      "forgot": "Lupa kata sandi?",
+      "passwordNew": "Minimal 8 karakter",
+      "passwordCurrent": "Kata sandimu",
+      "codeSent": "Kami mengirim kode 6 digit ke <strong>{email}</strong>.",
+      "codeResent": "Kami mengirim kode baru ke <strong>{email}</strong>. Kode sebelumnya tidak berlaku lagi.",
+      "code": "Kode",
+      "devCode": "Khusus staging — kodemu <mono>{value}</mono>",
+      "otherEmail": "Pakai email lain",
+      "resend": "Kirim kode baru",
+      "sendCode": "Kirimi aku kode lewat email",
+      "plan": "Paket",
+      "planFree": "Kecerdasan {level}. Gratis, tanpa kartu.",
+      "planTrial": "Kecerdasan {level}. Uji coba gratis 1 bulan, lalu {price}{period}. Berikutnya kamu menambahkan kartu; batalkan kapan saja sebelum uji coba berakhir dan kamu tidak akan ditagih.",
+      "continueTrial": "Lanjut ke uji coba gratis",
+      "invite": "Kamu diundang ke tim perusahaan di Vixi AI. Masuk atau buat akun dengan alamat email yang menerima undangan.",
+      "sso": {
+        "button": "Masuk dengan SSO",
+        "help": "Masukkan email kantormu. Kami arahkan ke halaman masuk perusahaanmu.",
+        "submit": "Lanjut dengan SSO",
+        "none": "{domain} tidak memakai single sign-on dengan Vixi AI. Masuk dengan kata sandi atau kode email.",
+        "required": "Perusahaanmu memakai single sign-on. Lanjutkan dengan SSO.",
+        "back": "Cara masuk lainnya"
+      },
+      "startTrial": "Lanjut ke uji coba gratis",
+      "passkey": "Masuk dengan passkey",
+      "passkeyFailed": "Passkey-mu tidak bisa dipakai. Coba lagi, atau masuk dengan cara lain.",
+      "signedOut": "Kamu telah dikeluarkan di perangkat ini. Masuk lagi untuk melanjutkan.",
+      "accountDeleted": "Akun kamu dan datanya telah dihapus.",
+      "resetLink": "Atur ulang kata sandi",
+      "reset": {
+        "title": "Atur ulang kata sandi",
+        "sub": "Kami akan mengirim kode lewat email. Masukkan bersama kata sandi baru dan kamu langsung masuk.",
+        "newPassword": "Kata sandi baru",
+        "submit": "Simpan kata sandi dan masuk",
+        "back": "Kembali ke halaman masuk"
+      },
+      "errors": {
+        "emailInvalid": "Masukkan alamat email lengkap, misalnya name@example.com.",
+        "passwordShort": "Gunakan minimal 8 karakter untuk kata sandi.",
+        "wrongPassword": "Email dan kata sandi tidak cocok. Coba lagi atau pakai kode email.",
+        "codeFormat": "Masukkan kode 6 digit dari email.",
+        "codeWrong": "Kode itu salah. Cek email terbaru dari Vixi AI.",
+        "codeExpired": "Kode itu sudah kedaluwarsa. Kirim kode baru.",
+        "codeAttempts": "Terlalu banyak percobaan. Kirim kode baru.",
+        "emailTaken": "Email itu sudah punya akun. Masuk saja.",
+        "nameInvalid": "Masukkan nama maksimal 80 karakter.",
+        "tooMany": "Terlalu banyak percobaan. Tunggu satu menit lalu coba lagi.",
+        "checkFields": "Periksa isianmu lalu coba lagi."
+      }
+    },
+    "callback": {
+      "meta": {
+        "title": "Sedang masuk"
+      },
+      "signingIn": "Sedang memasukkanmu…",
+      "failed": "Proses masuk tidak selesai",
+      "missingCode": "Tautan masuk ini tidak memiliki kode. Coba masuk lagi.",
+      "back": "Kembali ke halaman masuk"
+    },
+    "work": {
+      "eyebrow": "Vixi AI for Work · paket {plan}",
+      "plans": {
+        "team": "Team",
+        "business": "Business"
+      },
+      "signupTitle": "Buat akunmu",
+      "signinTitle": "Masuk untuk melanjutkan",
+      "sub": "Mulai dengan akunmu sendiri. Setelah itu kamu membuat tim perusahaan dan mengundang rekan kerjamu."
+    },
+    "edu": {
+      "choice": "Saya…",
+      "role": {
+        "student": "Pelajar",
+        "teacher": "Guru"
+      },
+      "title": {
+        "student": "Mulai belajar dengan Vixi",
+        "teacher": "Menilai dan merencanakan bersama Vixi"
+      },
+      "sub": {
+        "student": "Ubah catatan, slide, dan fotomu jadi flashcard, kuis, dan rencana belajar. Gratis untuk pelajar.",
+        "teacher": "Lampirkan setumpuk tulisan tangan, dan Vixi menyusun draf nilai sesuai rubrikmu untuk kamu periksa. Kuis dan lembar kerja juga di chat."
+      }
+    }
+  },
+  "copy": {
+    "copy": "Salin",
+    "copied": "Disalin"
+  },
+  "plans": {
+    "aria": "Paket {name}",
+    "interval": {
+      "aria": "Periode penagihan",
+      "month": "Bulanan",
+      "year": "Tahunan",
+      "yearSave": "Gratis 2 bulan"
+    },
+    "freePrice": "Gratis",
+    "freeNote": "selamanya",
+    "perMonth": "/bulan",
+    "perYear": "/tahun",
+    "yearlyNote": "Hanya {monthly}/bulan · hemat {saving}",
+    "monthlyNote": "atau {yearly}/tahun (gratis 2 bulan)",
+    "intelligence": "Kecerdasan {level}",
+    "popular": "Paling populer",
+    "ctaFree": "Mulai",
+    "ctaFreeNote": "Tanpa kartu",
+    "ctaTrial": "Mulai uji coba gratis 1 bulan",
+    "ctaTrialNote": "Perlu kartu · batalkan kapan saja",
+    "items": {
+      "free": {
+        "tagline": "Vixi milikmu sendiri, setiap hari.",
+        "intelligence": "Harian",
+        "features": [
+          "Vixi pribadimu sendiri di cloud",
+          "Aplikasi web dan aplikasi Android (iPhone segera hadir)",
+          "Semua koneksi",
+          "Pembayaran di chat, selalu dengan persetujuanmu"
+        ]
+      },
+      "plus": {
+        "tagline": "Bantuan lebih cerdas untuk lebih banyak harimu.",
+        "intelligence": "Lebih Cerdas",
+        "features": [
+          "Semua yang ada di Free",
+          "Bangun prioritas"
+        ]
+      },
+      "pro": {
+        "tagline": "Vixi yang paling andal.",
+        "intelligence": "Paling Andal",
+        "features": [
+          "Semua yang ada di Plus",
+          "Opsi selalu aktif (tetap terjaga)",
+          "Coding terbaik-dari-dua",
+          "Banyak komputer",
+          "Fitur lebih awal dan dukungan prioritas"
+        ]
+      }
+    }
+  },
+  "browserSetup": {
+    "chromeDownloadTitle": "Unduh Vixi AI for Chrome.",
+    "chromeDownload": "Unduh ekstensinya (.zip)",
+    "chromeAddTitle": "Tambahkan ke Chrome.",
+    "chromeAdd": "Ekstrak file-nya. Buka <code>chrome://extensions</code>, nyalakan <b>Mode pengembang</b> (kanan atas), klik <b>Muat yang belum dibuka</b>, lalu pilih folder hasil ekstrak.",
+    "chromeCopy": "Salin chrome://extensions",
+    "chromeConnectTitle": "Hubungkan.",
+    "chromeConnect": "Klik ikon ekstensi di toolbar (sematkan dari menu kepingan puzzle) → <b>Connect</b>, lalu <b>Allow</b> di tab yang terbuka.",
+    "safariInstallTitle": "Dapatkan Vixi AI untuk Mac.",
+    "safariInstall": "Buka dan masuk dengan akun ini. Aplikasi akan terhubung sendiri.",
+    "safariDownload": "Unduh untuk Mac",
+    "safariEnableTitle": "Nyalakan Safari di aplikasi Vixi AI.",
+    "safariEnable": "Di aplikasi, buka <b>Koneksi → Safari</b> lalu nyalakan <b>Izinkan Vixi memakai Safari</b>.",
+    "safariAllowTitle": "Izinkan di Safari.",
+    "safariAllow": "Safari → <b>Settings → Advanced</b> → nyalakan <b>“Show features for web developers”</b>. Lalu di tab <b>Developer</b>, nyalakan <b>“Allow JavaScript from Apple Events”</b>.",
+    "safariFirst": "Saat Vixi pertama kali memakai Safari, macOS bertanya apakah <b>Vixi AI Computer Use</b> boleh mengontrol Safari: klik <b>OK</b>.",
+    "safariSettings": "Jika terlewat: <b>Pengaturan Sistem → Privasi & Keamanan → Otomatisasi → Vixi AI Computer Use</b> → nyalakan <b>Safari</b>.",
+    "safariOpenSettings": "Buka pengaturan Otomatisasi",
+    "safariSwitch": "Izinkan Vixi memakai Safari",
+    "safariHelperOff": "Anda bisa menyalakannya setelah Vixi AI selesai menghubungkan Mac ini.",
+    "vixiChromeTitle": "Tanpa ekstensi? Pakai jendela Vixi Chrome.",
+    "vixiChromeBody": "Vixi membuka jendela Chrome miliknya sendiri di komputer ini dan bekerja di sana. Masuk ke situs sekali saja di jendela itu dan Anda tetap masuk. Chrome harian Anda, kata sandi, dan tabnya tidak disentuh.",
+    "vixiChromeSwitch": "Izinkan Vixi membuka jendela Chrome sendiri",
+    "vixiChromeHelperOff": "Anda bisa menyalakannya setelah Vixi AI selesai menghubungkan komputer ini.",
+    "chromeStoreTitle": "Tambahkan Vixi AI dari Chrome Web Store.",
+    "chromeStoreButton": "Buka Chrome Web Store",
+    "chromeBrowsers": "Cara kerjanya sama di Edge, Brave, dan Arc.",
+    "chromeManual": "Atau pasang secara manual"
+  },
+  "brand": {
+    "tagline": "Kenalan dengan Vixi, AI yang menyelesaikan urusanmu.",
+    "oneLiner": "Vixi adalah asisten AI dari Vixi AI. Vixi bekerja di berbagai aplikasi dan perangkatmu, mengingat apa yang kamu suka, lalu mengerjakan tugas untukmu: menjalankan agen coding-mu, membayar dengan persetujuanmu, memesan tiket pesawat, menjadwalkan rapat, dan membalas email.",
+    "boilerplate": "Vixi AI membuat Vixi, asisten AI yang bekerja di berbagai aplikasi dan perangkatmu. Vixi terhubung ke GitHub, Slack, Gmail, Google Kalender, WhatsApp, Telegram, Signal, Spotify, dan komputermu, lalu mengerjakan tugas di sana untukmu. Untuk coding, Vixi menjalankan Claude Code atau Codex milikmu sendiri: menulis prompt, meninjau hasilnya, dan mengirimimu pull request. Vixi mengingat orang-orang dan preferensimu di setiap chat dan di setiap perangkat, dan kamu bisa melihat, mengedit, dan menghapus setiap memori. Vixi membayar dengan persetujuanmu, memesan tiket pesawat, menjadwalkan rapat, dan menyusun draf email. Gratis untuk mulai, di web dan Android.",
+    "beta": "Vixi sedang dalam beta publik"
+  }
+}

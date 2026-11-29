@@ -1,0 +1,165 @@
+#!/command/with-contenv sh
+# shellcheck shell=sh
+# Vixi AI instance boot. Runs as root once per container start, before the two longruns (gateway,
+# hermes-cloud-agent), which s6 then starts in parallel. One script replaces upstream's 01-hermes-setup (stage2),
+# 015-supervise-perms, 02-reconcile-profiles and our former 016-hermes-cloud (docs/handoffs/slim-image-port-notes.md).
+# The user's writable skill tree is only touched by skills_sync.py (managed leaves replaced, user edits and
+# deletions kept), so a volume made by the previous (fat) image boots unchanged and can go back to it.
+set -eu
+
+HERMES_HOME="${HERMES_HOME:-/opt/data}"
+CE=/run/s6/container_environment
+RUN=/run/hermes-cloud
+MANAGED=/opt/hermes-cloud
+
+# 1. Instance/backup secrets leave the shared container environment (with-contenv feeds $CE to every
+#    supervised process, including tools the model runs); hermes-cloud-agent alone reads them back.
+#    $RUN is root-owned and sticky: hermes creates its socket there but cannot rename root's secrets dir aside
+#    and plant its own (the agent's run script reads that dir as root).
+mkdir -p "$RUN/secrets"
+chown root:hermes "$RUN"; chmod 1770 "$RUN"
+chown root:root "$RUN/secrets"; chmod 0700 "$RUN/secrets"
+for n in HERMES_INSTANCE_TOKEN RESTIC_REPOSITORY RESTIC_PASSWORD AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY \
+         AWS_SESSION_TOKEN AWS_DEFAULT_REGION AWS_REGION TELEGRAM_API_ID TELEGRAM_API_HASH; do
+    if [ -f "$CE/$n" ]; then mv -f "$CE/$n" "$RUN/secrets/$n"; chmod 0600 "$RUN/secrets/$n"; fi
+done
+
+# 2. The volume. A fresh volume is root-owned; hand the top level and the state dirs to hermes without a
+#    recursive chown (a user volume can hold millions of files). Never follow a symlinked home.
+if [ -L "$HERMES_HOME" ]; then echo "[vixi] refusing symlinked HERMES_HOME" >&2; exit 1; fi
+mkdir -p "$HERMES_HOME"
+[ "$(stat -c %u "$HERMES_HOME")" = "$(id -u hermes)" ] || chown hermes:hermes "$HERMES_HOME"
+for d in workspaces plugins skills sessions memories logs files cache cron .hermes-cloud; do  # cron: the sidecar watches cron/jobs.json (fsgate)
+    # A state dir that is a symlink (the model's terminal can create one) is moved aside, never followed as root and
+    # never a reason to refuse the boot.
+    if [ -L "$HERMES_HOME/$d" ]; then mv -f "$HERMES_HOME/$d" "$HERMES_HOME/$d.symlink-$(date +%s)"; fi
+    (umask 077; mkdir -p "$HERMES_HOME/$d")
+    # Wrong owner (a fresh volume, or a restore run as root): repair the whole dir, which is small or new in those cases.
+    [ "$(stat -c %u "$HERMES_HOME/$d")" = "$(id -u hermes)" ] || chown -hR hermes:hermes "$HERMES_HOME/$d"
+done
+mkdir -p "$XDG_RUNTIME_DIR"; chown hermes:hermes "$XDG_RUNTIME_DIR"; chmod 0700 "$XDG_RUNTIME_DIR"
+
+# 2b. On-device runner (docs/perf/on-device-offload.md): the user's computer ran the agent since this volume last booted.
+#     Bring its newest state in before the gateway opens state.db. A failed import boots on the local state (logged).
+if [ "${HERMES_STATE_IMPORT:-}" = 1 ] && [ -f "$RUN/secrets/HERMES_INSTANCE_TOKEN" ]; then
+    HERMES_INSTANCE_TOKEN="$(cat "$RUN/secrets/HERMES_INSTANCE_TOKEN")" HERMES_HOME="$HERMES_HOME" \
+        s6-setuidgid hermes /opt/hermes-cloud/venv/bin/python -m hermes_cloud.runner_state import \
+        || echo "[vixi] runner import failed; booting with the local state" >&2
+fi
+
+# 3. API server key (>= 16 chars or the gateway refuses to start). It answers approval cards, so the model's
+#    terminal (same unix user as the gateway) must never read it: it lives root-only and reaches the gateway and
+#    the sidecar over an inherited fd (their run scripts), never .env or the shared environment. Kept across boots
+#    in a root-owned dir of the volume (the gateway derives run-owner scopes from it). The volume's top level is
+#    hermes-owned, so that dir can be swapped from the terminal: it is trusted only when it is a real root-owned
+#    dir; anything else is moved aside and a new key is made. A key in .env is never adopted (it could be planted).
+KEYDIR="$HERMES_HOME/.vixi-root"
+if [ -L "$KEYDIR" ] || { [ -e "$KEYDIR" ] && { [ ! -d "$KEYDIR" ] || [ "$(stat -c %u "$KEYDIR")" != 0 ]; }; }; then
+    mv -f "$KEYDIR" "$KEYDIR.untrusted-$(date +%s)"
+fi
+mkdir -p "$KEYDIR"; chown root:root "$KEYDIR"; chmod 0700 "$KEYDIR"
+key="$(cat "$CE/API_SERVER_KEY" 2>/dev/null || true)"
+rm -f "$CE/API_SERVER_KEY"
+if [ "${#key}" -lt 16 ] && [ -f "$KEYDIR/api_server_key" ] && [ ! -L "$KEYDIR/api_server_key" ]; then
+    key="$(cat "$KEYDIR/api_server_key")"
+fi
+[ "${#key}" -ge 16 ] || key="$(od -An -N32 -tx1 /dev/urandom | tr -d ' \n')"
+(umask 077; printf '%s' "$key" > "$KEYDIR/api_server_key"; printf '%s' "$key" > "$RUN/secrets/HERMES_CLOUD_API_SERVER_KEY")
+unset key
+[ -L "$HERMES_HOME/.env" ] && rm -f "$HERMES_HOME/.env"  # never chmod/chown through a link as root
+touch "$HERMES_HOME/.env"; chown -h hermes:hermes "$HERMES_HOME/.env"; chmod 0600 "$HERMES_HOME/.env"
+sed -i '/^API_SERVER_KEY=/d' "$HERMES_HOME/.env"
+# restic and git stay 0755: gVisor refuses to exec a binary the user cannot read (execute-only 0711 broke git and restic
+# for every tool, staging 2026-11-11). A build that had set 0711 on a volume-backed overlay is put back here.
+for b in "$(command -v restic || true)" /usr/bin/git /usr/lib/git-core/git /usr/lib/git-core/git-remote-http; do
+    [ -n "$b" ] && [ -f "$b" ] || continue
+    [ "$(stat -Lc %a "$b")" = 755 ] || chmod 0755 "$b" || true
+done
+
+# 4. Managed content comes from the image on every boot: the two plugins and SOUL.md are links into /opt/hermes-cloud
+#    (an image upgrade ships plugin upgrades, no per-boot copy; a volume from the previous image holds copies, which
+#    are replaced). Upstream's bundled skill catalogue is not seeded (marker); skills_sync.py below removes the
+#    copies an older image seeded and ships the capability tree into the WRITABLE $HERMES_HOME/skills.
+# Benchmark-only ablations (docs/benchmarks/ABLATIONS.md): VIXI_ABLATION is set only by benchmarks/lib/adapter.py. Unset = the
+# product path below, unchanged. config_init.py (strict) rejects an unknown key right after this step.
+ABL=",$(printf '%s' "${VIXI_ABLATION:-}" | tr -d ' '),"
+rm -rf "$HERMES_HOME/plugins/hermes-cloud" "$HERMES_HOME/plugins/vixi-memory"
+ln -s "$MANAGED/plugin" "$HERMES_HOME/plugins/hermes-cloud"
+case "$ABL" in *,no-memory,*) ;; *) ln -s "$MANAGED/plugins/vixi-memory" "$HERMES_HOME/plugins/vixi-memory" ;; esac
+[ -L "$HERMES_HOME/SOUL.md" ] || rm -f "$HERMES_HOME/SOUL.md"
+case "$ABL" in
+    *,upstream-prompt,*)   # upstream's own persona (docker/SOUL.md, what stock upstream seeds), not Vixi's SOUL.md
+        rm -f "$HERMES_HOME/SOUL.md"
+        if [ -f /opt/hermes/docker/SOUL.md ]; then cp /opt/hermes/docker/SOUL.md "$HERMES_HOME/SOUL.md"; fi ;;
+    *) ln -sfn "$MANAGED/SOUL.md" "$HERMES_HOME/SOUL.md" ;;
+esac
+rm -f "$HERMES_HOME/.no-bundled-skills"
+printf '%s\n' 'This profile opted out of bundled-skill seeding (Vixi AI instance image).' > "$HERMES_HOME/.no-bundled-skills"
+chown -h hermes:hermes "$HERMES_HOME/plugins/hermes-cloud" "$HERMES_HOME/.no-bundled-skills"
+for f in "$HERMES_HOME/plugins/vixi-memory" "$HERMES_HOME/SOUL.md"; do
+    if [ -e "$f" ] || [ -L "$f" ]; then chown -h hermes:hermes "$f"; fi
+done
+# Stale runtime files from a killed container (the old s6 slot lived on tmpfs and left nothing else behind).
+rm -f "$HERMES_HOME/gateway.pid" "$HERMES_HOME/processes.json"
+# Top-level files a restore or an older image may have left root-owned (the gateway runs as hermes).
+for f in .env config.yaml auth.json state.db state.db-wal state.db-shm gateway_state.json; do
+    if [ -e "$HERMES_HOME/$f" ] && [ ! -L "$HERMES_HOME/$f" ] && [ "$(stat -c %u "$HERMES_HOME/$f")" != "$(id -u hermes)" ]; then
+        chown hermes:hermes "$HERMES_HOME/$f"
+    fi
+done
+
+# 4b. Overlay-carried upstream patches (p64..p66): idempotent no-op once baked into :base; when running on an older
+#     :base, patches the 4 touched files under /opt/hermes and recompiles their checked-hash .pyc files (~80 ms once).
+if [ -d "$MANAGED/patches" ] && ! { grep -q "Vixi p64" /opt/hermes/agent/transports/anthropic.py 2>/dev/null \
+    && grep -q "Vixi p65" /opt/hermes/agent/conversation_compression.py 2>/dev/null \
+    && grep -q "Vixi p66" /opt/hermes/agent/agent_runtime_helpers.py 2>/dev/null; }; then
+    /opt/hermes/.venv/bin/python - <<'PYEOF' || echo "[vixi] overlay patch apply failed; continuing on base" >&2
+import importlib.util, py_compile, sys
+from pathlib import Path
+pdir = Path("/opt/hermes-cloud/patches")
+sys.path.insert(0, str(pdir))
+root = Path("/opt/hermes")
+touched = []
+for name in ("p64_tool_signature", "p65_stable_compaction_prompt", "p66_preserve_delegation_row"):
+    p = pdir / f"{name}.py"
+    if not p.is_file():
+        continue
+    spec = importlib.util.spec_from_file_location(name, p)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    touched.extend(mod.apply(root))
+    mod.verify(root)
+for f in set(touched):
+    py_compile.compile(str(f), doraise=True, invalidation_mode=py_compile.PycInvalidationMode.CHECKED_HASH)
+PYEOF
+fi
+
+# 5. config.yaml (model proxy provider, API server, approvals, gateway desired_state=running) and the skill tree.
+#    config_init failing is fatal (no config, no gateway); skills_sync failing keeps the existing skills.
+#    Approvals (floors + the mode) are also pinned in upstream's managed layer, /etc/hermes/config.yaml: root-owned,
+#    overlaid on config.yaml at every read, so editing config.yaml from the terminal cannot turn them off. The hermes
+#    user writes it only through descriptors root opens here (boot) and in the agent's run script (mode changes).
+mkdir -p /etc/hermes; : > /etc/hermes/config.yaml; chown root:root /etc/hermes/config.yaml; chmod 0644 /etc/hermes/config.yaml
+HERMES_CLOUD_MANAGED_FD=4 s6-setuidgid hermes /opt/hermes/.venv/bin/python "$MANAGED/boot_init.py" 4<>/etc/hermes/config.yaml
+
+# 6. Login shells (the terminal tool's snapshot runs `bash -l`; Debian's /etc/profile resets PATH) get the coding
+#    toolchain env too (docs/CODING.md "Toolchain").
+mkdir -p /etc/profile.d; ln -sf /usr/local/bin/vixi-devtools-env.sh /etc/profile.d/vixi-devtools.sh
+# Toolchain caches live in the user's volume and only ever grow: at each wake, clear one that is over its cap (they
+# rebuild on demand; installed packages in ~/.local are not caches and are left alone). MB caps per cache dir.
+# Drop privileges to hermes and guard against symlinks so a planted link under ~/.cache can never delete outside paths.
+s6-setuidgid hermes sh -c '
+cache_root="$1/.cache"
+[ -d "$cache_root" ] && [ ! -L "$cache_root" ] || exit 0
+for c in npm:600 uv:1500 pip:400 zig:800 node/corepack:200 node-gyp:300; do
+    rel="${c%%:*}"; cap="${c##*:}"
+    d="$cache_root/$rel"
+    parent="${d%/*}"
+    [ ! -L "$parent" ] && [ -d "$d" ] && [ ! -L "$d" ] || continue
+    used=$(du -sm "$d" 2>/dev/null | cut -f1)
+    if [ "${used:-0}" -gt "$cap" ] && [ ! -L "$cache_root" ] && [ ! -L "$parent" ] && [ ! -L "$d" ]; then
+        rm -rf "$d"
+    fi
+done
+' _ "$HERMES_HOME" >/dev/null 2>&1 &   # in the background: du over a big cache is slow under gVisor and must not delay the wake
+echo "[vixi] boot setup complete"

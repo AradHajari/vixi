@@ -1,0 +1,12 @@
+change 2025 to 2026 everywhere in the attached contract
+add a slide about pricing after slide 2
+delete the last slide of my presentation
+add these three expenses to the spreadsheet
+insert a row for March in the budget sheet
+replace Acme with Globex in the deck and the doc
+put the new total in cell B12
+rename Sheet1 to Q1 sales
+remove the paragraph about the old office
+fill in the client name in this word template
+update the speaker notes on slide 4
+duplicate slide 1 and change the title

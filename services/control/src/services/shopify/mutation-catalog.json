@@ -1,0 +1,913 @@
+{
+ "productCreate": {
+  "title": "Create a product",
+  "impact": "storefront"
+ },
+ "productUpdate": {
+  "title": "Update a product",
+  "impact": "storefront"
+ },
+ "productSet": {
+  "title": "Create or replace a product",
+  "impact": "storefront"
+ },
+ "productDuplicate": {
+  "title": "Duplicate a product",
+  "impact": "storefront"
+ },
+ "productChangeStatus": {
+  "title": "Change a product's status",
+  "impact": "storefront"
+ },
+ "productDelete": {
+  "title": "Delete a product",
+  "impact": "destructive",
+  "risk": "high"
+ },
+ "productPublish": {
+  "title": "Publish a product to sales channels",
+  "impact": "storefront"
+ },
+ "productUnpublish": {
+  "title": "Unpublish a product from sales channels",
+  "impact": "storefront"
+ },
+ "productVariantsBulkCreate": {
+  "title": "Add product variants",
+  "impact": "storefront"
+ },
+ "productVariantsBulkUpdate": {
+  "title": "Update product variants (prices, SKUs, options)",
+  "impact": "storefront"
+ },
+ "productVariantsBulkDelete": {
+  "title": "Delete product variants",
+  "impact": "destructive",
+  "risk": "high"
+ },
+ "productOptionsCreate": {
+  "title": "Add product options",
+  "impact": "storefront"
+ },
+ "productOptionUpdate": {
+  "title": "Update a product option",
+  "impact": "storefront"
+ },
+ "productOptionsDelete": {
+  "title": "Delete product options",
+  "impact": "storefront"
+ },
+ "productCreateMedia": {
+  "title": "Add product media",
+  "impact": "storefront"
+ },
+ "productUpdateMedia": {
+  "title": "Update product media",
+  "impact": "storefront"
+ },
+ "productDeleteMedia": {
+  "title": "Remove product media",
+  "impact": "storefront"
+ },
+ "productReorderMedia": {
+  "title": "Reorder product media",
+  "impact": "storefront"
+ },
+ "productBundleCreate": {
+  "title": "Create a product bundle",
+  "impact": "storefront"
+ },
+ "productBundleUpdate": {
+  "title": "Update a product bundle",
+  "impact": "storefront"
+ },
+ "collectionCreate": {
+  "title": "Create a collection",
+  "impact": "storefront"
+ },
+ "collectionUpdate": {
+  "title": "Update a collection",
+  "impact": "storefront"
+ },
+ "collectionDelete": {
+  "title": "Delete a collection",
+  "impact": "destructive"
+ },
+ "collectionAddProducts": {
+  "title": "Add products to a collection",
+  "impact": "storefront"
+ },
+ "collectionAddProductsV2": {
+  "title": "Add products to a collection",
+  "impact": "storefront"
+ },
+ "collectionRemoveProducts": {
+  "title": "Remove products from a collection",
+  "impact": "storefront"
+ },
+ "collectionReorderProducts": {
+  "title": "Reorder products in a collection",
+  "impact": "storefront"
+ },
+ "collectionPublish": {
+  "title": "Publish a collection",
+  "impact": "storefront"
+ },
+ "collectionUnpublish": {
+  "title": "Unpublish a collection",
+  "impact": "storefront"
+ },
+ "publishablePublish": {
+  "title": "Publish to sales channels",
+  "impact": "storefront"
+ },
+ "publishableUnpublish": {
+  "title": "Unpublish from sales channels",
+  "impact": "storefront"
+ },
+ "tagsAdd": {
+  "title": "Add tags",
+  "impact": "internal"
+ },
+ "tagsRemove": {
+  "title": "Remove tags",
+  "impact": "internal"
+ },
+ "metafieldsSet": {
+  "title": "Set metafield values",
+  "impact": "storefront"
+ },
+ "metafieldsDelete": {
+  "title": "Delete metafield values",
+  "impact": "storefront"
+ },
+ "metafieldDefinitionCreate": {
+  "title": "Create a metafield definition",
+  "impact": "storefront"
+ },
+ "metafieldDefinitionUpdate": {
+  "title": "Update a metafield definition",
+  "impact": "storefront"
+ },
+ "metafieldDefinitionDelete": {
+  "title": "Delete a metafield definition",
+  "impact": "destructive"
+ },
+ "metaobjectCreate": {
+  "title": "Create a metaobject entry",
+  "impact": "storefront"
+ },
+ "metaobjectUpdate": {
+  "title": "Update a metaobject entry",
+  "impact": "storefront"
+ },
+ "metaobjectUpsert": {
+  "title": "Create or update a metaobject entry",
+  "impact": "storefront"
+ },
+ "metaobjectDelete": {
+  "title": "Delete a metaobject entry",
+  "impact": "destructive"
+ },
+ "metaobjectBulkDelete": {
+  "title": "Delete metaobject entries in bulk",
+  "impact": "destructive",
+  "risk": "high"
+ },
+ "metaobjectDefinitionCreate": {
+  "title": "Create a metaobject definition",
+  "impact": "storefront"
+ },
+ "metaobjectDefinitionDelete": {
+  "title": "Delete a metaobject definition",
+  "impact": "destructive"
+ },
+ "customerCreate": {
+  "title": "Create a customer",
+  "impact": "customer"
+ },
+ "customerUpdate": {
+  "title": "Update a customer",
+  "impact": "customer"
+ },
+ "customerSet": {
+  "title": "Create or update a customer",
+  "impact": "customer"
+ },
+ "customerDelete": {
+  "title": "Delete a customer",
+  "impact": "destructive",
+  "risk": "high"
+ },
+ "customerMerge": {
+  "title": "Merge two customers",
+  "impact": "destructive",
+  "risk": "high"
+ },
+ "customerAddressCreate": {
+  "title": "Add a customer address",
+  "impact": "customer"
+ },
+ "customerAddressUpdate": {
+  "title": "Update a customer address",
+  "impact": "customer"
+ },
+ "customerAddressDelete": {
+  "title": "Delete a customer address",
+  "impact": "customer"
+ },
+ "customerEmailMarketingConsentUpdate": {
+  "title": "Change a customer's email marketing consent",
+  "impact": "customer"
+ },
+ "customerSmsMarketingConsentUpdate": {
+  "title": "Change a customer's SMS marketing consent",
+  "impact": "customer"
+ },
+ "customerSendAccountInviteEmail": {
+  "title": "Email a customer an account invite",
+  "impact": "customer"
+ },
+ "customerGenerateAccountActivationUrl": {
+  "title": "Generate a customer account activation link",
+  "impact": "customer"
+ },
+ "customerRequestDataErasure": {
+  "title": "Request erasure of a customer's data",
+  "impact": "destructive",
+  "risk": "high"
+ },
+ "orderUpdate": {
+  "title": "Update an order",
+  "impact": "customer"
+ },
+ "orderClose": {
+  "title": "Close an order",
+  "impact": "customer"
+ },
+ "orderOpen": {
+  "title": "Reopen an order",
+  "impact": "customer"
+ },
+ "orderCancel": {
+  "title": "Cancel an order",
+  "impact": "destructive",
+  "risk": "high"
+ },
+ "orderDelete": {
+  "title": "Delete an order",
+  "impact": "destructive",
+  "risk": "high"
+ },
+ "orderCapture": {
+  "title": "Capture a payment",
+  "impact": "money",
+  "risk": "high"
+ },
+ "orderMarkAsPaid": {
+  "title": "Mark an order as paid",
+  "impact": "money",
+  "risk": "high"
+ },
+ "orderCreate": {
+  "title": "Create an order",
+  "impact": "customer"
+ },
+ "orderCreateManualPayment": {
+  "title": "Record a manual payment on an order",
+  "impact": "money",
+  "risk": "high"
+ },
+ "orderCreateMandatePayment": {
+  "title": "Charge a payment mandate on an order",
+  "impact": "money",
+  "risk": "high"
+ },
+ "orderInvoiceSend": {
+  "title": "Email an order invoice",
+  "impact": "customer"
+ },
+ "orderCustomerSet": {
+  "title": "Set an order's customer",
+  "impact": "customer"
+ },
+ "orderCustomerRemove": {
+  "title": "Remove an order's customer",
+  "impact": "customer"
+ },
+ "orderEditBegin": {
+  "title": "Start editing an order",
+  "impact": "internal"
+ },
+ "orderEditAddVariant": {
+  "title": "Add an item to an order",
+  "impact": "customer"
+ },
+ "orderEditAddCustomItem": {
+  "title": "Add a custom item to an order",
+  "impact": "customer"
+ },
+ "orderEditSetQuantity": {
+  "title": "Change an order item's quantity",
+  "impact": "customer"
+ },
+ "orderEditAddLineItemDiscount": {
+  "title": "Discount an order item",
+  "impact": "customer"
+ },
+ "orderEditAddShippingLine": {
+  "title": "Add shipping to an order",
+  "impact": "customer"
+ },
+ "orderEditCommit": {
+  "title": "Save order edits",
+  "impact": "money",
+  "risk": "high"
+ },
+ "transactionVoid": {
+  "title": "Void a payment transaction",
+  "impact": "money",
+  "risk": "high"
+ },
+ "refundCreate": {
+  "title": "Refund an order",
+  "impact": "money",
+  "risk": "high"
+ },
+ "returnCreate": {
+  "title": "Create a return",
+  "impact": "customer"
+ },
+ "returnRequest": {
+  "title": "Request a return",
+  "impact": "customer"
+ },
+ "returnApproveRequest": {
+  "title": "Approve a return request",
+  "impact": "customer"
+ },
+ "returnDeclineRequest": {
+  "title": "Decline a return request",
+  "impact": "customer"
+ },
+ "returnCancel": {
+  "title": "Cancel a return",
+  "impact": "customer"
+ },
+ "returnClose": {
+  "title": "Close a return",
+  "impact": "customer"
+ },
+ "returnRefund": {
+  "title": "Refund a return",
+  "impact": "money",
+  "risk": "high"
+ },
+ "returnProcess": {
+  "title": "Process a return",
+  "impact": "money",
+  "risk": "high"
+ },
+ "draftOrderCreate": {
+  "title": "Create a draft order",
+  "impact": "internal"
+ },
+ "draftOrderUpdate": {
+  "title": "Update a draft order",
+  "impact": "internal"
+ },
+ "draftOrderDelete": {
+  "title": "Delete a draft order",
+  "impact": "internal"
+ },
+ "draftOrderDuplicate": {
+  "title": "Duplicate a draft order",
+  "impact": "internal"
+ },
+ "draftOrderCalculate": {
+  "title": "Calculate a draft order",
+  "impact": "internal"
+ },
+ "draftOrderComplete": {
+  "title": "Complete a draft order",
+  "impact": "money"
+ },
+ "draftOrderInvoiceSend": {
+  "title": "Email a draft order invoice",
+  "impact": "customer"
+ },
+ "draftOrderBulkDelete": {
+  "title": "Delete draft orders in bulk",
+  "impact": "destructive"
+ },
+ "fulfillmentCreate": {
+  "title": "Fulfill order items",
+  "impact": "customer"
+ },
+ "fulfillmentCancel": {
+  "title": "Cancel a fulfillment",
+  "impact": "customer"
+ },
+ "fulfillmentTrackingInfoUpdate": {
+  "title": "Update fulfillment tracking",
+  "impact": "customer"
+ },
+ "fulfillmentOrderHold": {
+  "title": "Hold a fulfillment order",
+  "impact": "customer"
+ },
+ "fulfillmentOrderReleaseHold": {
+  "title": "Release a fulfillment order hold",
+  "impact": "customer"
+ },
+ "fulfillmentOrderMove": {
+  "title": "Move a fulfillment order to another location",
+  "impact": "customer"
+ },
+ "fulfillmentOrderCancel": {
+  "title": "Cancel a fulfillment order",
+  "impact": "customer"
+ },
+ "fulfillmentOrderClose": {
+  "title": "Close a fulfillment order",
+  "impact": "customer"
+ },
+ "discountCodeBasicCreate": {
+  "title": "Create a discount code",
+  "impact": "storefront"
+ },
+ "discountCodeBasicUpdate": {
+  "title": "Update a discount code",
+  "impact": "storefront"
+ },
+ "discountCodeBxgyCreate": {
+  "title": "Create a buy-X-get-Y discount code",
+  "impact": "storefront"
+ },
+ "discountCodeFreeShippingCreate": {
+  "title": "Create a free shipping discount code",
+  "impact": "storefront"
+ },
+ "discountCodeActivate": {
+  "title": "Activate a discount code",
+  "impact": "storefront"
+ },
+ "discountCodeDeactivate": {
+  "title": "Deactivate a discount code",
+  "impact": "storefront"
+ },
+ "discountCodeDelete": {
+  "title": "Delete a discount code",
+  "impact": "destructive",
+  "risk": "high"
+ },
+ "discountCodeBulkDelete": {
+  "title": "Delete discount codes in bulk",
+  "impact": "destructive",
+  "risk": "high"
+ },
+ "discountCodeBulkActivate": {
+  "title": "Activate discount codes in bulk",
+  "impact": "storefront"
+ },
+ "discountCodeBulkDeactivate": {
+  "title": "Deactivate discount codes in bulk",
+  "impact": "storefront"
+ },
+ "discountAutomaticBasicCreate": {
+  "title": "Create an automatic discount",
+  "impact": "storefront"
+ },
+ "discountAutomaticBasicUpdate": {
+  "title": "Update an automatic discount",
+  "impact": "storefront"
+ },
+ "discountAutomaticBxgyCreate": {
+  "title": "Create an automatic buy-X-get-Y discount",
+  "impact": "storefront"
+ },
+ "discountAutomaticFreeShippingCreate": {
+  "title": "Create an automatic free shipping discount",
+  "impact": "storefront"
+ },
+ "discountAutomaticActivate": {
+  "title": "Activate an automatic discount",
+  "impact": "storefront"
+ },
+ "discountAutomaticDeactivate": {
+  "title": "Deactivate an automatic discount",
+  "impact": "storefront"
+ },
+ "discountAutomaticDelete": {
+  "title": "Delete an automatic discount",
+  "impact": "destructive",
+  "risk": "high"
+ },
+ "discountAutomaticBulkDelete": {
+  "title": "Delete automatic discounts in bulk",
+  "impact": "destructive",
+  "risk": "high"
+ },
+ "giftCardCreate": {
+  "title": "Create a gift card",
+  "impact": "money",
+  "risk": "high"
+ },
+ "giftCardCredit": {
+  "title": "Add funds to a gift card",
+  "impact": "money",
+  "risk": "high"
+ },
+ "giftCardDebit": {
+  "title": "Remove funds from a gift card",
+  "impact": "money",
+  "risk": "high"
+ },
+ "giftCardDeactivate": {
+  "title": "Deactivate a gift card",
+  "impact": "money",
+  "risk": "high"
+ },
+ "giftCardUpdate": {
+  "title": "Update a gift card",
+  "impact": "money",
+  "risk": "high"
+ },
+ "giftCardSendNotificationToCustomer": {
+  "title": "Email a gift card to the customer",
+  "impact": "customer"
+ },
+ "giftCardSendNotificationToRecipient": {
+  "title": "Email a gift card to the recipient",
+  "impact": "customer"
+ },
+ "storeCreditAccountCredit": {
+  "title": "Add store credit",
+  "impact": "money",
+  "risk": "high"
+ },
+ "storeCreditAccountDebit": {
+  "title": "Remove store credit",
+  "impact": "money",
+  "risk": "high"
+ },
+ "inventoryAdjustQuantities": {
+  "title": "Adjust inventory quantities",
+  "impact": "storefront"
+ },
+ "inventorySetQuantities": {
+  "title": "Set inventory quantities",
+  "impact": "storefront"
+ },
+ "inventorySetOnHandQuantities": {
+  "title": "Set on-hand inventory quantities",
+  "impact": "storefront"
+ },
+ "inventoryMoveQuantities": {
+  "title": "Move inventory between states",
+  "impact": "storefront"
+ },
+ "inventoryActivate": {
+  "title": "Stock an item at a location",
+  "impact": "storefront"
+ },
+ "inventoryDeactivate": {
+  "title": "Stop stocking an item at a location",
+  "impact": "destructive"
+ },
+ "inventoryItemUpdate": {
+  "title": "Update an inventory item",
+  "impact": "storefront"
+ },
+ "inventoryTransferCreate": {
+  "title": "Create an inventory transfer",
+  "impact": "internal"
+ },
+ "inventoryTransferCancel": {
+  "title": "Cancel an inventory transfer",
+  "impact": "internal"
+ },
+ "locationAdd": {
+  "title": "Add a location",
+  "impact": "storefront"
+ },
+ "locationEdit": {
+  "title": "Edit a location",
+  "impact": "storefront"
+ },
+ "locationDeactivate": {
+  "title": "Deactivate a location",
+  "impact": "destructive"
+ },
+ "locationDelete": {
+  "title": "Delete a location",
+  "impact": "destructive",
+  "risk": "high"
+ },
+ "marketCreate": {
+  "title": "Create a market",
+  "impact": "storefront"
+ },
+ "marketUpdate": {
+  "title": "Update a market",
+  "impact": "storefront"
+ },
+ "marketDelete": {
+  "title": "Delete a market",
+  "impact": "destructive",
+  "risk": "high"
+ },
+ "marketCurrencySettingsUpdate": {
+  "title": "Change a market's currency settings",
+  "impact": "storefront"
+ },
+ "priceListCreate": {
+  "title": "Create a price list",
+  "impact": "storefront"
+ },
+ "priceListUpdate": {
+  "title": "Update a price list",
+  "impact": "storefront"
+ },
+ "priceListDelete": {
+  "title": "Delete a price list",
+  "impact": "destructive"
+ },
+ "priceListFixedPricesAdd": {
+  "title": "Add fixed prices to a price list",
+  "impact": "storefront"
+ },
+ "priceListFixedPricesUpdate": {
+  "title": "Update fixed prices in a price list",
+  "impact": "storefront"
+ },
+ "priceListFixedPricesDelete": {
+  "title": "Remove fixed prices from a price list",
+  "impact": "storefront"
+ },
+ "pageCreate": {
+  "title": "Create a page",
+  "impact": "storefront"
+ },
+ "pageUpdate": {
+  "title": "Update a page",
+  "impact": "storefront"
+ },
+ "pageDelete": {
+  "title": "Delete a page",
+  "impact": "destructive"
+ },
+ "blogCreate": {
+  "title": "Create a blog",
+  "impact": "storefront"
+ },
+ "blogUpdate": {
+  "title": "Update a blog",
+  "impact": "storefront"
+ },
+ "blogDelete": {
+  "title": "Delete a blog",
+  "impact": "destructive"
+ },
+ "articleCreate": {
+  "title": "Create a blog article",
+  "impact": "storefront"
+ },
+ "articleUpdate": {
+  "title": "Update a blog article",
+  "impact": "storefront"
+ },
+ "articleDelete": {
+  "title": "Delete a blog article",
+  "impact": "destructive"
+ },
+ "menuCreate": {
+  "title": "Create a navigation menu",
+  "impact": "storefront"
+ },
+ "menuUpdate": {
+  "title": "Update a navigation menu",
+  "impact": "storefront"
+ },
+ "menuDelete": {
+  "title": "Delete a navigation menu",
+  "impact": "destructive"
+ },
+ "urlRedirectCreate": {
+  "title": "Create a URL redirect",
+  "impact": "storefront"
+ },
+ "urlRedirectUpdate": {
+  "title": "Update a URL redirect",
+  "impact": "storefront"
+ },
+ "urlRedirectDelete": {
+  "title": "Delete a URL redirect",
+  "impact": "storefront"
+ },
+ "urlRedirectBulkDeleteByIds": {
+  "title": "Delete URL redirects",
+  "impact": "storefront"
+ },
+ "fileCreate": {
+  "title": "Upload files",
+  "impact": "storefront"
+ },
+ "fileUpdate": {
+  "title": "Update files",
+  "impact": "storefront"
+ },
+ "fileDelete": {
+  "title": "Delete files",
+  "impact": "destructive"
+ },
+ "themeCreate": {
+  "title": "Create a theme",
+  "impact": "storefront"
+ },
+ "themeUpdate": {
+  "title": "Rename a theme",
+  "impact": "storefront"
+ },
+ "themePublish": {
+  "title": "Publish a theme (goes live)",
+  "impact": "storefront"
+ },
+ "themeDuplicate": {
+  "title": "Duplicate a theme",
+  "impact": "internal"
+ },
+ "themeDelete": {
+  "title": "Delete a theme",
+  "impact": "destructive",
+  "risk": "high"
+ },
+ "themeFilesUpsert": {
+  "title": "Edit theme files",
+  "impact": "storefront"
+ },
+ "themeFilesCopy": {
+  "title": "Copy theme files",
+  "impact": "storefront"
+ },
+ "themeFilesDelete": {
+  "title": "Delete theme files",
+  "impact": "destructive"
+ },
+ "shopPolicyUpdate": {
+  "title": "Update a store policy",
+  "impact": "storefront"
+ },
+ "shopLocaleEnable": {
+  "title": "Enable a store language",
+  "impact": "storefront"
+ },
+ "shopLocaleUpdate": {
+  "title": "Update a store language",
+  "impact": "storefront"
+ },
+ "shopLocaleDisable": {
+  "title": "Disable a store language",
+  "impact": "storefront"
+ },
+ "translationsRegister": {
+  "title": "Save translations",
+  "impact": "storefront"
+ },
+ "translationsRemove": {
+  "title": "Remove translations",
+  "impact": "storefront"
+ },
+ "webhookSubscriptionCreate": {
+  "title": "Create a webhook subscription",
+  "impact": "storefront"
+ },
+ "webhookSubscriptionUpdate": {
+  "title": "Update a webhook subscription",
+  "impact": "storefront"
+ },
+ "webhookSubscriptionDelete": {
+  "title": "Delete a webhook subscription",
+  "impact": "storefront"
+ },
+ "webPixelCreate": {
+  "title": "Add a web pixel",
+  "impact": "storefront"
+ },
+ "webPixelDelete": {
+  "title": "Remove a web pixel",
+  "impact": "storefront"
+ },
+ "scriptTagCreate": {
+  "title": "Add a script tag to the storefront",
+  "impact": "storefront"
+ },
+ "scriptTagDelete": {
+  "title": "Remove a script tag",
+  "impact": "storefront"
+ },
+ "segmentCreate": {
+  "title": "Create a customer segment",
+  "impact": "internal"
+ },
+ "segmentUpdate": {
+  "title": "Update a customer segment",
+  "impact": "internal"
+ },
+ "segmentDelete": {
+  "title": "Delete a customer segment",
+  "impact": "internal"
+ },
+ "savedSearchCreate": {
+  "title": "Create a saved search",
+  "impact": "internal"
+ },
+ "savedSearchDelete": {
+  "title": "Delete a saved search",
+  "impact": "internal"
+ },
+ "marketingActivityCreateExternal": {
+  "title": "Record a marketing activity",
+  "impact": "internal"
+ },
+ "stagedUploadsCreate": {
+  "title": "Prepare a file upload",
+  "impact": "internal"
+ },
+ "bulkOperationRunMutation": {
+  "title": "Run a bulk mutation",
+  "impact": "destructive",
+  "risk": "high"
+ },
+ "bulkOperationRunQuery": {
+  "title": "Run a bulk export",
+  "impact": "internal"
+ },
+ "bulkOperationCancel": {
+  "title": "Cancel a bulk operation",
+  "impact": "internal"
+ },
+ "sellingPlanGroupCreate": {
+  "title": "Create a subscription plan group",
+  "impact": "storefront"
+ },
+ "sellingPlanGroupDelete": {
+  "title": "Delete a subscription plan group",
+  "impact": "destructive"
+ },
+ "subscriptionContractCancel": {
+  "title": "Cancel a subscription contract",
+  "impact": "customer"
+ },
+ "carrierServiceCreate": {
+  "title": "Add a carrier service",
+  "impact": "storefront"
+ },
+ "carrierServiceDelete": {
+  "title": "Remove a carrier service",
+  "impact": "destructive"
+ },
+ "deliveryProfileCreate": {
+  "title": "Create a shipping profile",
+  "impact": "storefront"
+ },
+ "deliveryProfileUpdate": {
+  "title": "Update a shipping profile",
+  "impact": "storefront"
+ },
+ "deliveryProfileRemove": {
+  "title": "Remove a shipping profile",
+  "impact": "destructive"
+ },
+ "paymentCustomizationCreate": {
+  "title": "Create a payment customization",
+  "impact": "storefront"
+ },
+ "deliveryCustomizationCreate": {
+  "title": "Create a delivery customization",
+  "impact": "storefront"
+ },
+ "checkoutBrandingUpsert": {
+  "title": "Update checkout branding",
+  "impact": "storefront"
+ },
+ "storefrontAccessTokenCreate": {
+  "title": "Create a storefront access token",
+  "impact": "storefront"
+ },
+ "delegateAccessTokenCreate": {
+  "title": "Create a delegate access token",
+  "impact": "storefront",
+  "risk": "high"
+ },
+ "appUninstall": {
+  "title": "Uninstall the app",
+  "impact": "destructive",
+  "risk": "high"
+ },
+ "appRevokeAccessScopes": {
+  "title": "Revoke app access scopes",
+  "impact": "destructive",
+  "risk": "high"
+ }
+}

@@ -1,0 +1,22 @@
+[
+  { "name": "recursive delete (mock/upstream pattern)", "command": "rm -rf ./build", "description": "recursive delete", "patternKey": "recursive delete", "sensitive": true, "kind": "deletion" },
+  { "name": "plain list", "command": "ls -la", "description": "list files", "sensitive": false },
+  { "name": "git status", "command": "git status", "description": "This chat is set to Ask every time.", "sensitive": false },
+  { "name": "payment tool", "tool": "request_payment", "command": "", "description": "Pay $20", "sensitive": true, "kind": "payment" },
+  { "name": "checkout", "command": "", "description": "Click Checkout on shop.example.com", "sensitive": true, "kind": "payment" },
+  { "name": "wire", "command": "", "description": "Wire 500 to the supplier", "sensitive": true, "kind": "money" },
+  { "name": "merge", "command": "gh pr merge 42 --squash", "description": "merge", "sensitive": true, "kind": "merge" },
+  { "name": "deploy", "command": "npm run deploy", "description": "run a script", "sensitive": true, "kind": "release" },
+  { "name": "npm publish", "command": "npm publish", "description": "", "sensitive": true, "kind": "release" },
+  { "name": "force push is destructive", "command": "git push origin main --force", "description": "", "sensitive": true, "kind": "destructive" },
+  { "name": "reset hard", "command": "git reset --hard HEAD~3", "description": "", "sensitive": true, "kind": "destructive" },
+  { "name": "drop table", "command": "psql -c 'DROP TABLE users'", "description": "", "sensitive": true, "kind": "destructive" },
+  { "name": "signing", "command": "codesign --force --sign - app.app", "description": "", "sensitive": true, "kind": "signing" },
+  { "name": "sign in is not signing", "command": "", "description": "Click Sign in on example.com", "sensitive": false },
+  { "name": "delete a file", "command": "", "description": "Delete report.pdf from your computer", "sensitive": true, "kind": "deletion" },
+  { "name": "cancel subscription", "command": "", "description": "Cancel your subscription", "sensitive": true, "kind": "deletion" },
+  { "name": "payload is not pay", "command": "curl -d payload.json", "description": "", "sensitive": false },
+  { "name": "writes a normal file", "tool": "write_file", "command": "", "description": "Write notes.md on your Mac.", "sensitive": false },
+  { "name": "rm single file", "command": "rm notes.txt", "description": "", "sensitive": true, "kind": "deletion" },
+  { "name": "remote origin is not rm", "command": "git remote -v", "description": "", "sensitive": false }
+]

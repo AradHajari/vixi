@@ -1,0 +1,8 @@
+{
+  "bundle": {
+    "resources": {
+      "resources/mac/VixiAIComputerUse.zip": "VixiAIComputerUse.zip",
+      "resources/mac/CuaDriver.zip": "CuaDriver.zip"
+    }
+  }
+}

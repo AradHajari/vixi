@@ -1,0 +1,9 @@
+#!/bin/sh
+# Shopify's Dev MCP server (stdio). The package ships in the image (/opt/hermes-cloud/shopify-dev-mcp); node itself comes
+# from the per-worker browser volume (/opt/browser/node/bin), so this image holds no node.
+NODE=/opt/browser/node/bin/node
+if [ ! -x "$NODE" ]; then
+    echo "shopify-dev-mcp: node is not available (the browser volume is not mounted at /opt/browser); Shopify schema/docs lookup is offline." >&2
+    exit 69
+fi
+exec "$NODE" /opt/hermes-cloud/shopify-dev-mcp/node_modules/@shopify/dev-mcp/dist/index.js "$@"

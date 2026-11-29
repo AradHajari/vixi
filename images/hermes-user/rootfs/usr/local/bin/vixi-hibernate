@@ -1,0 +1,222 @@
+#!/usr/local/bin/python3 -IS
+"""vixi-hibernate: the hibernate tier's root helper (gVisor checkpoint/restore). Control runs it with `docker exec -u 0`
+around `docker checkpoint create` / `docker start --checkpoint`; the sidecar answers it on its socket for root only.
+
+  vixi-hibernate prepare [--no-backup] [--force]
+      Before the freeze: the sidecar closes its edge tunnel (4002 "hibernating") and dials nothing until resume, then
+      flushes like a stop (WAL checkpoint, state upload, final activity report, backup unless --no-backup).
+      --force skips the busy check. Prints the sidecar's JSON (ms, each step, errors) on success.
+  vixi-hibernate resume
+      After the restore: the rotated instance token from this exec's HERMES_INSTANCE_TOKEN goes to the sidecar
+      (which redials the edge at once) and into /run/hermes-cloud/secrets for later readers (the agent's run script).
+
+Exit: 0 on HTTP 200, 3 when the sidecar is busy (409: a turn or background work runs), 1 on any other failure
+(status and body on stderr), 2 on bad usage.
+
+Who is listening. The socket's directory is group-writable for `hermes`, and the model's terminal runs as `hermes` too,
+so it can move agent.sock aside and listen at the path itself (review-ui-idle-hibernate #8). So before a byte is sent:
+  1. the listener must be the s6-supervised sidecar: the kernel's SO_PEERCRED for this connection (the pid and uid
+     that called listen()) must equal `s6-svstat -o pid` of the service (its run script execs down to the python
+     process, so that pid IS the listener) and the `hermes` uid. Anything else: refused, nothing sent, exit 1.
+  2. SO_PEERCRED keeps the pid of a listener whose creator has exited (Linux and gVisor alike), so a recycled pid could
+     pass 1. Hence the new token is sent sealed under the current instance token (root's secrets file; in the sidecar's
+     memory, never the model's), and a 200 counts only with the sidecar's proof of that same key for this call's nonce.
+     A listener without the key reads nothing and cannot fake a success.
+The token never appears in an argv or a child's environment (/proc/<pid>/cmdline is readable by every user in the
+sandbox): it is read from this process's environment, and the only child (s6-svstat) gets a clean one.
+-I -S: no PYTHON* variables, user site, site-packages or script/working directory on the import path."""
+from __future__ import annotations
+
+import hashlib
+import hmac
+import json
+import os
+import pwd
+import re
+import socket
+import struct
+import subprocess
+import sys
+import time
+from typing import NoReturn
+
+SOCK = os.environ.get("HERMES_CLOUD_SOCKET") or "/run/hermes-cloud/agent.sock"
+SECRETS = os.environ.get("HERMES_CLOUD_SECRETS_DIR") or "/run/hermes-cloud/secrets"
+SERVICE = os.environ.get("VIXI_HIBERNATE_SERVICE") or "/run/service/hermes-cloud-agent"   # s6-overlay's scandir
+SVSTAT = os.environ.get("VIXI_HIBERNATE_SVSTAT") or "/command/s6-svstat"
+SIDECAR_USER = os.environ.get("VIXI_HIBERNATE_USER") or "hermes"
+TOKEN_RE = re.compile(r"[A-Za-z0-9_-]{1,256}")
+USAGE = "usage: vixi-hibernate prepare [--no-backup] [--force] | vixi-hibernate resume"
+
+
+def die(msg: str, rc: int = 1) -> NoReturn:
+    print(f"vixi-hibernate: {msg}", file=sys.stderr)
+    sys.exit(rc)
+
+
+# ------------------------------------------------------------------ the seal (same as the sidecar's, agent.py)
+def hib_key(token: str, nonce: str) -> bytes:
+    return hmac.new(token.encode(), b"vixi-hibernate v1 " + nonce.encode(), hashlib.sha256).digest()
+
+
+def keystream(key: bytes, n: int) -> bytes:
+    return b"".join(hmac.new(key, b"enc %d" % i, hashlib.sha256).digest() for i in range((n + 31) // 32))[:n]
+
+
+def seal(key: bytes, secret: str) -> dict:
+    ct = bytes(a ^ b for a, b in zip(secret.encode(), keystream(key, len(secret))))
+    return {"ct": ct.hex(), "tag": hmac.new(key, b"tag " + ct, hashlib.sha256).hexdigest()}
+
+
+def proof(key: bytes, path: str) -> str:
+    return hmac.new(key, b"ok " + path.encode(), hashlib.sha256).hexdigest()
+
+
+# ------------------------------------------------------------------ root's copy of the instance token
+def secrets_dir_ok() -> bool:
+    try:
+        st = os.lstat(SECRETS)
+    except OSError:
+        return False
+    return os.path.isdir(SECRETS) and not os.path.islink(SECRETS) and st.st_uid == os.geteuid()
+
+
+def current_token() -> str:
+    """The instance token the sidecar holds now: root's secrets file (cont-init 010-vixi; rewritten by each resume)."""
+    if secrets_dir_ok():
+        try:
+            fd = os.open(os.path.join(SECRETS, "HERMES_INSTANCE_TOKEN"), os.O_RDONLY | os.O_NOFOLLOW)
+            with os.fdopen(fd, "rb") as f:
+                tok = f.read(1024).decode("ascii", "replace").strip()
+            if TOKEN_RE.fullmatch(tok):
+                return tok
+        except OSError:
+            pass
+    die(f"no current instance token in {SECRETS}: cannot check that the sidecar answers")
+
+
+def write_token(tok: str) -> None:
+    """Later readers of the secret (the agent's run script on an s6 restart, the runner import) get the new token.
+    Written beside it, then renamed into place; never through a link."""
+    if not secrets_dir_ok():
+        return
+    tmp = os.path.join(SECRETS, f".HERMES_INSTANCE_TOKEN.{os.getpid()}")
+    try:
+        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        with os.fdopen(fd, "w") as f:
+            f.write(tok)
+        os.replace(tmp, os.path.join(SECRETS, "HERMES_INSTANCE_TOKEN"))
+    except OSError:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        print(f"vixi-hibernate: resume: could not update {SECRETS}/HERMES_INSTANCE_TOKEN", file=sys.stderr)
+
+
+# ------------------------------------------------------------------ who listens
+def sidecar_pid() -> int | None:
+    try:
+        r = subprocess.run([SVSTAT, "-o", "pid", SERVICE], env={"PATH": "/command:/usr/bin:/bin"},
+                           stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    out = r.stdout.strip()
+    return int(out) if r.returncode == 0 and out.isdigit() and int(out) > 0 else None   # -1 while down
+
+
+def listener(s: socket.socket) -> tuple[int, int]:
+    """(pid, uid) of the process that called listen() on the socket this one is connected to, from the kernel."""
+    if sys.platform == "darwin":   # the laptop's tests: LOCAL_PEERPID, and the uid in LOCAL_PEERCRED's struct xucred
+        return struct.unpack("i", s.getsockopt(0, 2, 4))[0], struct.unpack_from("Ii", s.getsockopt(0, 1, 76))[1]
+    pid, uid, _gid = struct.unpack("3i", s.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, struct.calcsize("3i")))
+    return pid, uid
+
+
+def connect(path: str, timeout: float) -> socket.socket:
+    try:
+        want_uid = pwd.getpwnam(SIDECAR_USER).pw_uid
+    except KeyError:
+        die(f"{path}: no user {SIDECAR_USER!r}")
+    s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    s.settimeout(timeout)
+    try:
+        s.connect(SOCK)
+    except OSError as e:
+        die(f"{path}: no answer from the sidecar on {SOCK} ({e.strerror or e})")
+    pid, uid = listener(s)
+    want_pid = sidecar_pid()
+    if want_pid is None or pid != want_pid or uid != want_uid:
+        s.close()
+        die(f"{path}: refused: {SOCK} is served by pid {pid} uid {uid}, not the sidecar "
+            f"(s6 pid {want_pid if want_pid is not None else 'none'}, uid {want_uid}); nothing sent")
+    return s
+
+
+# ------------------------------------------------------------------ one HTTP/1.1 exchange on that connection
+def post(path: str, payload: dict, key: bytes, timeout: float) -> dict:
+    """Prints nothing; returns the 200 body. Exits 3 on 409, 1 on anything else (incl. a 200 without the proof)."""
+    s = connect(path, timeout)
+    body = json.dumps(payload).encode()
+    deadline = time.monotonic() + timeout
+    data = b""
+    try:
+        s.sendall(f"POST {path} HTTP/1.1\r\nHost: localhost\r\nContent-Type: application/json\r\n"
+                  f"Content-Length: {len(body)}\r\nConnection: close\r\n\r\n".encode() + body)
+        while len(data) < 4 << 20:
+            s.settimeout(max(0.05, deadline - time.monotonic()))
+            chunk = s.recv(65536)
+            if not chunk:
+                break
+            data += chunk
+    except OSError:
+        pass
+    finally:
+        s.close()
+    head, sep, rest = data.partition(b"\r\n\r\n")
+    m = re.match(rb"HTTP/1\.[01] (\d{3})", head)
+    if not sep or not m:
+        die(f"{path}: no answer from the sidecar on {SOCK}")
+    code = int(m.group(1))
+    n = re.search(rb"(?im)^content-length:\s*(\d+)\s*$", head)
+    text = (rest[: int(n.group(1))] if n else rest).decode("utf-8", "replace").strip()
+    if code == 409:
+        die(f"{path} busy: {text}", 3)
+    if code != 200:
+        die(f"{path} failed: HTTP {code} {text}")
+    try:
+        out = json.loads(text)
+    except ValueError:
+        out = None
+    got = out.pop("proof", None) if isinstance(out, dict) else None
+    if not isinstance(got, str) or not hmac.compare_digest(got.encode(), proof(key, path).encode()):
+        die(f"{path}: the 200 did not carry the sidecar's proof; not trusted")
+    return out
+
+
+def main(argv: list[str]) -> None:
+    cmd, args = (argv[0], argv[1:]) if argv else ("", [])
+    nonce = os.urandom(16).hex()
+    if cmd == "prepare":
+        if any(a not in ("--no-backup", "--force") for a in args):
+            die(USAGE, 2)
+        key = hib_key(current_token(), nonce)
+        out = post("/hibernate/prepare", {"backup": "--no-backup" not in args, "force": "--force" in args, "nonce": nonce},
+                   key, 90)
+        print(json.dumps(out))
+    elif cmd == "resume":
+        if args:
+            die(USAGE, 2)
+        tok = os.environ.get("HERMES_INSTANCE_TOKEN", "")
+        if not TOKEN_RE.fullmatch(tok):
+            die("resume: HERMES_INSTANCE_TOKEN must be set to 1-256 letters, digits, _ or - only")
+        key = hib_key(current_token(), nonce)
+        out = post("/hibernate/resume", {"nonce": nonce, "sealed": seal(key, tok)}, key, 15)
+        write_token(tok)
+        print(json.dumps(out))
+    else:
+        die(USAGE, 2)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

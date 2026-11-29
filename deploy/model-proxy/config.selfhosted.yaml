@@ -1,0 +1,53 @@
+# LiteLLM for a self-hosted Vixi AI server (ghcr.io/berriai/litellm v1.104.3). Mount tavix_dlp.py and provider_safe.py beside
+# this file (/app/tavix_dlp.py, /app/provider_safe.py).
+#
+# There is no model_list on purpose. Control writes the models below into LiteLLM's database (its admin API) when it starts and
+# when the owner changes a provider. Don't add the same names here: LiteLLM would split requests between both entries.
+#
+# This container needs:
+#   DATABASE_URL          its own Postgres database, not control's
+#   LITELLM_MASTER_KEY    the same value control has
+#   LITELLM_SALT_KEY      encrypts the stored provider keys; never change it after the first start
+#   STORE_MODEL_IN_DB=True
+#
+# Provider keys go to CONTROL, not to this container. One provider is enough. Set any of them in control's environment, or in
+# the setup wizard or the owner's settings:
+#   OPENAI_API_KEY        OPENAI_MODEL      (default gpt-5.6)
+#   ANTHROPIC_API_KEY     ANTHROPIC_MODEL   (default claude-opus-5-5)
+#   GEMINI_API_KEY        GEMINI_MODEL      (default gemini-3.8-flash)
+#   OPENROUTER_API_KEY    OPENROUTER_MODEL  (default anthropic/claude-opus-5.5)
+#   OLLAMA_BASE_URL       OLLAMA_MODEL      (both required, e.g. http://host.docker.internal:11434)
+# vLLM or another OpenAI-compatible server: choose OpenAI in the wizard or settings and enter its address, model and key.
+#
+# Names control and the user image ask for:
+#   chat     gemini-3.8-flash, gemini-4-neon, gemini-4-neon-low, gemini-4-neon-medium, gemini-4-neon-high,
+#            gemini-4-carbon, gemini-4-hydrogen   (just names: all go to the chosen provider, whichever it is)
+#   vectors  embed                    (1024 dimensions; OpenAI or Gemini)
+#   images   gemini-nano-banana-2.1   (OpenAI or Gemini)
+# With only Anthropic, OpenRouter, Ollama or a custom address there are no vectors (search uses keywords) and no images.
+# Changing the vector provider leaves old vectors that don't match the new ones.
+guardrails:
+  - guardrail_name: tavix-dlp
+    litellm_params:
+      guardrail: tavix_dlp.TavixDlp
+      mode: [pre_call, post_call]
+      default_on: true
+  - guardrail_name: provider-safe
+    litellm_params:
+      guardrail: provider_safe.StripCacheControl
+      mode: [pre_call]
+      default_on: true
+router_settings:
+  num_retries: 2
+  retry_after: 0
+litellm_settings:
+  drop_params: true
+  request_timeout: 600
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  user_api_key_cache_ttl: 5
+  database_url: os.environ/DATABASE_URL
+  disable_spend_logs: false
+  store_prompts_in_spend_logs: false
+  maximum_spend_logs_retention_period: "90d"
+  maximum_spend_logs_retention_interval: "1d"

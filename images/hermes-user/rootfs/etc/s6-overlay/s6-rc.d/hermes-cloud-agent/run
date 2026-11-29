@@ -1,0 +1,33 @@
+#!/command/with-contenv sh
+# shellcheck shell=sh
+# hermes-cloud-agent (W2.2): outbound tunnel to the edge, activity reports, flush/backup hooks.
+# Supervised by s6 like upstream's dashboard; on `docker stop` s6 sends SIGTERM and the agent
+# checkpoints SQLite, sends a final activity report and (if configured) a restic snapshot within
+# S6_SERVICES_GRACETIME.
+export HOME=/opt/data
+# Same process ceiling as the gateway, same override (gateway/run, docs/perf/user-limits.md): 1024 unless HERMES_NPROC_LIMIT says.
+case "${HERMES_NPROC_LIMIT:-1024}" in 0) ;; *[!0-9]*) ulimit -p 1024 2>/dev/null || true ;; *) ulimit -p "${HERMES_NPROC_LIMIT:-1024}" 2>/dev/null || true ;; esac
+# Fewer glibc malloc arenas: ~20-30 threads each grew their own (perf 2026-11-15, ~8 MB less per instance).
+export MALLOC_ARENA_MAX=2
+cd /opt/data
+
+[ "$(id -u)" = 0 ] || exec /usr/local/bin/hermes-cloud-agent run
+# Secrets that cont-init moved out of the shared environment are given to this process only, on an inherited fd
+# (`NAME base64` lines) that the agent reads after it made itself non-dumpable: an exported variable would sit in
+# /proc/<pid>/environ, readable by the model's terminal until that moment. The dir is root's (010-vixi).
+S=/run/hermes-cloud/secrets
+if [ -d "$S" ] && [ ! -L "$S" ] && [ "$(stat -c %u "$S")" = 0 ]; then
+    exec 3<<EOF_SECRETS
+$(for f in "$S"/*; do
+    [ -f "$f" ] || continue
+    printf '%s %s\n' "$(basename "$f")" "$(base64 -w0 < "$f")"
+done)
+EOF_SECRETS
+    export HERMES_CLOUD_SECRETS_FD=3
+fi
+# The approval mode pin in upstream's managed layer (root-owned, 010-vixi): this process alone may update it.
+if [ -f /etc/hermes/config.yaml ] && [ ! -L /etc/hermes/config.yaml ]; then
+    exec 4<>/etc/hermes/config.yaml
+    export HERMES_CLOUD_MANAGED_FD=4
+fi
+exec s6-setuidgid hermes /usr/local/bin/hermes-cloud-agent run

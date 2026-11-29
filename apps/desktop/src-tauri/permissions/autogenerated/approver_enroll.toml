@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-approver-enroll"
+description = "Enables the approver_enroll command without any pre-configured scope."
+commands.allow = ["approver_enroll"]
+
+[[permission]]
+identifier = "deny-approver-enroll"
+description = "Denies the approver_enroll command without any pre-configured scope."
+commands.deny = ["approver_enroll"]

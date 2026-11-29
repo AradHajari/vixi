@@ -1,0 +1,106 @@
+/* A helper's chat (team/member-layer.tsx, member-chat.tsx, crumbs.tsx; lane U3). Tokens only (styles/system.css,
+   globals.css); the thread itself is chat.css (.ct-thread, .ct-user, .ct-turn, .ct-line). Prefix mc-. */
+
+/* ---------- the layer over the main thread ---------- */
+.mc-layer { position: absolute; inset: 0; z-index: 20; overflow: hidden; }
+/* Phones: the layer also covers the page's header (member-layer.tsx `coverRef`): one header, the helper's. */
+.mc-layer[data-cover] { top: calc(-1 * var(--mc-cover, 0px)); z-index: 30; }
+.mc-layer[data-cover] .mc-head { padding-top: max(6px, var(--mc-cover-pad, 0px)); }
+.mc-scrim { position: absolute; inset: 0; background: var(--scrim); opacity: 0; pointer-events: none; }
+.mc-layer[data-mode="push"] .mc-scrim { opacity: 1; }
+.mc-panel { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--bg); }
+.mc-layer[data-mode="push"] .mc-panel { box-shadow: var(--e-3); }
+/* Phones: vertical scrolling stays the browser's, a sideways move from the leading edge is the back swipe. */
+.mc-layer[data-mode="push"] .mc-panel, .mc-layer[data-mode="push"] .mc-scroller { touch-action: pan-y pinch-zoom; }
+.mc-content { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+/* A deeper helper's parent chat under the edge swipe (member-layer.tsx): parked where the push left it, -24 %. */
+.mc-layer .mc-under { transform: translateX(-24%); box-shadow: none; pointer-events: none; }
+[dir="rtl"] .mc-layer .mc-under { transform: translateX(24%); }
+.mc-chat { position: relative; display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.mc-scroller { flex: 1; min-height: 0; overflow-y: auto; }
+
+/* ---------- header strip: crumbs (wide) or back + names (phones), status, device, tier, cost, Stop ---------- */
+.mc-head {
+  position: relative; z-index: 2; display: flex; flex: none; align-items: center; gap: 8px; min-height: 48px;
+  padding-block: 6px; padding-inline: var(--gutter); background: var(--bg);
+}
+.mc-head-main { display: flex; flex: 1; align-items: center; min-width: 0; }
+.mc-head-side { display: flex; flex: none; align-items: center; gap: 8px; }
+.mc-back { display: none; margin-inline-start: -8px; }
+.mc-back-chev { width: 20px; height: 20px; transform: scaleX(-1); }
+[dir="rtl"] .mc-back-chev { transform: none; }
+.mc-head-names { display: none; flex-direction: column; min-width: 0; }
+/* A name in its own direction (bdi dir=auto): an English name in an Arabic page (or the reverse) keeps its first
+   words and ends in its own "…", while it still sits at the page's start. */
+.mc-trunc { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: top; }
+.mc-head-name { min-width: 0; font-size: var(--fs-15); font-weight: 600; line-height: 20px; color: var(--text); white-space: nowrap; }
+.mc-head-parent { min-width: 0; font-size: var(--fs-12); line-height: 16px; color: var(--muted); white-space: nowrap; }
+.mc-badge { font-variant-numeric: tabular-nums; }
+.mc-badge.badge-warn .dot { color: var(--warn); }
+.mc-head-device, .mc-head-tier { display: inline-flex; min-width: 0; }
+.mc-head-device:empty, .mc-head-tier:empty { display: none; }
+.mc-head-cost { white-space: nowrap; }
+/* Stop is the composer's filled Stop circle (.cmp-send[data-mode="stop"]): 32 px, a 44 px target around it. */
+.mc-stop { flex: none; }
+@media (max-width: 640px) {
+  .mc-head { gap: 4px; min-height: 52px; padding-inline: 12px; }
+  .mc-back { display: inline-grid; }
+  .mc-head .mc-head-crumbs { display: none; }
+  .mc-head-names { display: flex; }
+  .mc-head-device, .mc-head-tier, .mc-head-cost { display: none; }
+}
+
+/* ---------- crumbs: Vixi › Research flights › Check prices ---------- */
+/* The strip spans the layer (a toolbar, like the page header above it), so whole names fit; when they don't, the
+   ancestors give way first and the open chat's own name keeps the most. */
+.mc-crumbs { min-width: 0; flex: 1; }
+.mc-crumbs > ol { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.mc-crumb-item { display: flex; flex: 0 1 auto; align-items: center; min-width: 0; }
+.mc-crumb-item:first-child { flex: none; }
+.mc-crumb-item[aria-current] { flex: 1 1 auto; min-width: 48px; }
+.mc-crumb {
+  position: relative; max-width: 100%; height: 28px; padding: 0 6px; overflow: hidden; border-radius: var(--r-sm);
+  font-size: var(--fs-13); line-height: 28px; color: var(--muted); white-space: nowrap; text-align: start;
+  transition: background-color var(--t-1) ease, color var(--t-1) ease; -webkit-tap-highlight-color: transparent;
+}
+.mc-crumb:hover { background: var(--hover); color: var(--text); }
+.mc-crumb:active { background: var(--pressed); }
+.mc-crumb-more { display: inline-grid; place-items: center; width: 28px; padding: 0; overflow: visible; }
+.mc-crumb-here { display: block; min-width: 0; padding: 0 6px; overflow: hidden; font-size: var(--fs-13); font-weight: 500; line-height: 28px; color: var(--text); white-space: nowrap; }
+.mc-crumb-sep { display: inline-grid; flex: none; place-items: center; color: var(--faint-text); }
+[dir="rtl"] .mc-crumb-sep > svg { transform: scaleX(-1); }
+/* The folded middle opens below its trigger (the strip is at the top of the layer). */
+.mc-crumbs .menu { top: 100%; bottom: auto; margin-top: 6px; margin-bottom: 0; transform-origin: top left; }
+[dir="rtl"] .mc-crumbs .menu { transform-origin: top right; }
+@media (pointer: coarse) { .mc-crumb { height: 36px; line-height: 36px; } .mc-crumb-more { width: 36px; } }
+
+/* ---------- the task from its parent (top of the thread, never the person's bubble) ---------- */
+.mc-task { display: flex; flex-direction: column; gap: 6px; padding: 12px 16px; overflow: hidden; border-radius: var(--r-lg); background: var(--hover); }
+.mc-task-from { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: var(--fs-12); font-weight: 550; line-height: 16px; color: var(--muted); }
+.mc-task-text {
+  display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4;
+  font-size: var(--fs-14); line-height: 20px; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.mc-task[data-open] .mc-task-text { display: block; -webkit-line-clamp: unset; }
+.mc-task-more { align-self: flex-start; font-size: var(--fs-13); font-weight: 500; line-height: 20px; color: var(--accent); }
+.mc-task-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- the person's message to this helper: "To this helper" under the bubble ---------- */
+.mc-steer-mark { display: flex; align-items: center; gap: 4px; max-width: 80%; padding-inline-end: 4px; font-size: var(--fs-12); line-height: 16px; color: var(--faint-text); }
+.ct-user[data-state="pending"] .ct-bubble { opacity: 0.85; }
+
+/* ---------- what it waits for, how it ended, its result ---------- */
+.mc-wait .sw-dot, .mc-end .sw-dot { margin-top: 0; }
+.mc-end { display: flex; flex-direction: column; gap: 8px; }
+.mc-end > .ct-line[data-status="done"] .ct-line-lead { color: var(--success); }
+.mc-end-body { padding: 12px 16px; }
+.mc-end-body > .sw-result:first-child { margin-top: 0; }
+.mc-end-body > .sw-result:first-child > .sw-kicker:first-child { margin-top: 0; }
+
+/* ---------- finished: send to Vixi instead (the button alone, at the thread's start edge) ---------- */
+.mc-tomain { display: flex; align-items: center; margin-top: -8px; }
+
+/* ---------- its own helpers (the inline tree) and its own asks ---------- */
+.ct-turn + .mc-subs-li { margin-top: -12px; }
+.mc-asks { display: flex; flex-direction: column; gap: 12px; }
+.mc-asks:empty { display: none; }

@@ -1,0 +1,2 @@
+[console_scripts]
+hermes-files = hermes_files.cli:main

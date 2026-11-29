@@ -1,0 +1,16 @@
+/* The base every host of the app shares (web shell, desktop, Capacitor): colours and the design system, the
+   bundled fonts (fonts.ts), Tailwind over the shared UI. Hosts add only their own chrome on top (desktop/src/shell.css, mobile-cap/src/native-chrome.css). */
+@import "@vixi/ui/styles/globals.css";
+@import "@vixi/ui/styles/i18n.css";
+@import "tailwindcss";
+@source "../../../packages/ui/src";
+
+/* next/font defines these variables on the website; here the bundled faces do. */
+:root {
+  --font-inter: "Inter Variable";
+  --font-inter-tight: "Inter Tight Variable";
+  --font-noto-arabic: "Noto Sans Arabic Variable";
+  --font-noto-hebrew: "Noto Sans Hebrew Variable";
+  --font-noto-devanagari: "Noto Sans Devanagari Variable";
+  --font-noto-thai: "Noto Sans Thai Variable";
+}

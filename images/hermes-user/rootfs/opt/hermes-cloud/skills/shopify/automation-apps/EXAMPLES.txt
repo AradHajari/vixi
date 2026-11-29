@@ -1,0 +1,60 @@
+can shopify do this automatically
+set up a shopify flow that tags big orders
+which app should I use for product reviews
+automatically email me when an order comes in
+what are webhooks and how do I add one
+can I write a shopify function for custom discounts
+install an app on my store
+is there a way to automate low stock notifications
+what automation does the store support, and what are the limits
+send an alert to slack for every new order
+which apps are installed on my shop
+can I auto-hide products when they sell out
+automatc tagging in shopfiy
+shopfy flow for refunds
+whch app for upsells
+¿Puede Shopify hacer esto automáticamente cuando llega un pedido?
+Quelle application installer pour automatiser mes e-mails clients ?
+Kann ich in Shopify Flow eine Automatisierung für Bestellungen einrichten?
+注文が入ったら自動で通知する仕組みは作れますか
+Можно ли автоматизировать теги для заказов через Shopify Flow?
+is there an app for abandoned cart emails
+flow or app, which is better for tagging vip customers
+can shopify auto-hide a product when it sells out
+send me a slack message whenever someone buys something over $500
+how do i make shopify do something every time an order is refunded
+what apps do u recommend for upsells
+can i get a webhook when inventory changes
+write me a function that gives free shipping over 75
+do i need a developer to build a shopify app
+set up a flow to tag orders from first time buyers
+what can't shopify flow do
+can my store text customers automatically when their order ships
+which subscription app works with my theme
+auto-archive orders after 60 days possible?
+i want something to happen on its own when a customer signs up
+check if my store already has any flows running
+can u build me a little custom app for my store
+is there a shopify app for loyalty points
+whats the diffrence between a webhook and flow
+can shopify automaticaly tag orders from instagram
+i need an app that syncs my stock with ebay, any ideas
+how do i set up an automtic email when stock is low
+쇼핑몰에 주문이 들어오면 자동으로 알림 받을 수 있어?
+Kan Shopify automatisch een e-mail sturen bij een nieuwe bestelling?
+Czy Shopify może automatycznie oznaczać duże zamówienia?
+Kan Shopify automatiskt skicka ett mejl när en order läggs?
+Apakah Shopify bisa otomatis kirim notifikasi kalau ada pesanan masuk?
+Shopify có tự động gắn thẻ đơn hàng lớn được không?
+क्या शॉपिफाई अपने आप नए ऑर्डर पर मुझे मैसेज भेज सकता है?
+注文が入ったら自動でタグを付けることはできますか？
+Shopify 能不能在有新订单时自动给我发通知？
+هل يمكن لشوبيفاي إرسال بريد تلقائي عند وصول طلب جديد؟
+آیا شاپیفای می‌تواند وقتی سفارش جدید می‌آید خودکار پیام بفرستد؟
+Может ли Shopify автоматически помечать крупные заказы?
+Shopify yeni sipariş gelince otomatik bildirim gönderebilir mi?
+Kann Shopify bei jeder neuen Bestellung automatisch eine Nachricht schicken?
+Shopify peut-il envoyer un e-mail automatique à chaque commande ?
+¿Shopify puede avisarme automáticamente cuando entra un pedido?
+O Shopify consegue marcar pedidos grandes automaticamente?
+Shopify può inviare in automatico una mail quando arriva un ordine?

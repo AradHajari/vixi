@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hermes-files"
+version = "0.1.0"
+description = "Vixi AI document/media toolkit: inspect, thumbnail, convert, create documents/spreadsheets/archives, transcribe, speak."
+requires-python = ">=3.12"
+# Pinned + hashed in requirements.lock (installed into /opt/toolchains/files by images/hermes-user/Dockerfile).
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+hermes-files = "hermes_files.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["hermes_files*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

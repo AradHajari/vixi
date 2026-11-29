@@ -1,0 +1,60 @@
+how were sales last week
+what are my top selling products
+revenue this month compared to last month
+how much did I sell yesterday
+which items are my best sellers this quarter
+what's my conversion rate
+give me a report of sales by day for the past 30 days
+how is the shop performing lately
+average order value this year
+what was my best day for sales in december
+run a shopifyql query for sales by country
+which product brought in the most money
+how much did i sel last wek
+top sellers in my shoup
+revnue by month
+¿Cuánto vendí la semana pasada en mi tienda?
+Quels sont mes produits les plus vendus ce mois-ci ?
+Wie hoch war mein Umsatz im letzten Monat?
+先月の売上と人気商品を教えてください
+Какая у меня выручка за эту неделю в магазине?
+sales today?
+did i make more this week than last
+what sold best on black friday
+how much revenue did the shop make in september
+break down my sales by product type
+which day of the week do i sell the most
+show me the average order value for the last 90 days
+my sales feel flat lately, can u pull the numbers
+run a shopifyql report on sales by channel
+which products are making me the most money
+how many orders came in over the weekend
+what's my repeat customer rate
+compare q3 to q2 revenue pls
+are sales up or down vs same time last year
+what was my best day ever
+ok so how's the store doing rn, give me the quick version
+how mcuh did i sell last week
+whats my top sellng item this month
+revneue by month for this year
+shwo me conversion rate for the last 30 days
+what are my best sellers, I need to know what to restock
+total sals for yesterday pls
+내 쇼핑몰 지난주 매출이 얼마야?
+Hoeveel omzet heeft mijn winkel vorige maand gedraaid?
+Ile sprzedałem w tym tygodniu w moim sklepie?
+Hur mycket sålde jag i min butik förra veckan?
+Berapa omzet toko saya bulan ini?
+Doanh thu cửa hàng của mình tuần trước là bao nhiêu?
+पिछले हफ्ते मेरी दुकान की बिक्री कितनी रही?
+先週のお店の売上はいくらでしたか？
+我的店铺上个月销售额是多少？
+كم بلغت مبيعات متجري هذا الأسبوع؟
+فروش فروشگاه من این هفته چقدر بوده؟
+Сколько мой магазин заработал за прошлый месяц?
+Bu ay mağazamın cirosu ne kadar oldu?
+Wie viel Umsatz hat mein Shop letzte Woche gemacht?
+Combien ai-je vendu cette semaine dans ma boutique ?
+¿Cuánto vendió mi tienda el mes pasado?
+Quanto minha loja faturou na semana passada?
+Quanto ha incassato il mio negozio questa settimana?

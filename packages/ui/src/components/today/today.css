@@ -1,0 +1,104 @@
+/* Today panel (today-panel.tsx): agenda + todos beside the calendar, full screen on phones. Layout only; controls,
+   radii, depth and motion come from styles/system.css. Rows match the todo rows of the chat time cards (.vc-row + .tm-check:
+   44 high, 12 gap, 18 px rounded-square check that fills with the accent, 14/20 text). */
+.td-panel { --td-g: 20px; position: relative; display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; background: var(--bg); }
+.td-panel[data-full] { --td-g: 16px; }
+.td-head { display: flex; align-items: center; gap: 4px; padding: 16px calc(var(--td-g) - 8px) 12px var(--td-g); }
+.td-head > .btn { margin-inline-end: 4px; }
+.td-title { font-family: var(--font-display); font-size: var(--fs-20); line-height: 26px; font-weight: 650; letter-spacing: -0.02em; }
+.td-date { font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
+.td-menu { top: 100%; bottom: auto; margin: 6px 0 0; transform-origin: top right; }
+[dir="rtl"] .td-menu { transform-origin: top left; }
+
+/* List filter: one row that scrolls sideways; the far edge fades instead of cutting a chip in half. */
+.td-lists {
+  display: flex; flex: none; gap: 6px; overflow-x: auto; padding: 0 var(--td-g) 12px; scrollbar-width: none; scroll-padding-inline: var(--td-g);
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--td-g), #000 calc(100% - 40px), transparent 100%);
+}
+.td-lists::-webkit-scrollbar { display: none; }
+.td-add { flex: none; margin: 0 var(--td-g) 4px; }
+.td-add > input { text-overflow: ellipsis; }
+.td-add > input:focus-visible { outline: none; } /* the field itself shows the focus ring */
+@media (pointer: coarse) { .td-add { min-height: var(--h-lg); } .td-add > input { font-size: var(--fs-16); } }
+
+.td-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 96px; }
+.td-sec { display: flex; align-items: center; gap: 6px; margin: 16px 0 2px; padding-inline: var(--td-g); }
+h3.td-sec:has(> button) { display: block; padding: 0; }
+.td-done-toggle { display: flex; width: 100%; align-items: center; gap: 6px; min-height: 32px; margin: 0; padding-inline: var(--td-g); text-align: start; transition: color var(--t-1) ease; }
+.td-done-toggle:hover { color: var(--text); }
+.td-count { font-weight: 400; color: var(--faint-text); font-variant-numeric: tabular-nums; }
+.td-chev { transition: transform var(--t-2) var(--ease-out); }
+[dir="rtl"] .td-chev { transform: scaleX(-1); }
+.td-done-toggle[aria-expanded="true"] .td-chev { transform: rotate(90deg); }
+.td-list { position: relative; }
+.td-list[data-dragging] { cursor: grabbing; }
+
+/* Row. The <li> is the fold (.vx-collapse); a checked row draws its mark, strikes and fades, then folds away. */
+.td-row { position: relative; touch-action: pan-y; transition: grid-template-rows var(--t-3) var(--ease-out), transform var(--t-2) var(--ease-out); }
+.td-row-clip { position: relative; }
+.td-row[data-lifted] { z-index: 5; }
+.td-row[data-lifted] .td-row-inner { background: var(--float); box-shadow: var(--e-2); }
+.td-row[data-pending] .td-body { opacity: 0.7; }
+.td-row[data-leaving] { pointer-events: none; }
+.td-swipe-bg { position: absolute; inset: 0 8px; display: flex; align-items: center; padding: 0 16px; border-radius: var(--r-sm); background: var(--fill); color: var(--fill-fg); }
+.td-swipe-bg[data-dir="plan"] { justify-content: flex-end; }
+.td-swipe-bg[data-dir="done"] { background: var(--success); color: #fff; }
+.td-row-inner {
+  position: relative; display: flex; align-items: flex-start; gap: 12px; min-height: 44px; margin-inline: 8px; padding: 12px 8px 12px calc(var(--td-g) - 8px);
+  border-radius: var(--r-sm); background: var(--bg);
+  transition: background-color var(--t-1) ease, opacity var(--t-3) var(--ease-out) var(--t-2), transform var(--t-2) var(--ease-out);
+}
+@media (hover: hover) { .td-row-inner:hover { background: color-mix(in oklab, var(--text) 5%, var(--bg)); } }
+.td-row[data-leaving] .td-row-inner { opacity: 0.45; }
+.td-row[data-leaving="out"] .td-row-inner { opacity: 0; transition-delay: 0s; }
+.td-grip { position: absolute; inset-block: 0; inset-inline-start: 0; display: grid; place-items: center; width: calc(var(--td-g) - 8px); color: var(--faint); opacity: 0; cursor: grab; touch-action: none; transition: opacity var(--t-1) ease; }
+.td-row-inner:hover .td-grip { opacity: 1; }
+@media (hover: none) { .td-grip { opacity: 0.6; } }
+.td-mark { display: grid; place-items: center; flex: none; width: 18px; height: 20px; color: var(--accent); }
+
+.td-check { position: relative; display: grid; place-items: center; flex: none; width: 18px; height: 18px; margin-top: 1px; border-radius: var(--r-xs); transition: transform var(--t-1) var(--ease-out); }
+.td-check::before { content: ""; position: absolute; inset: -13px; }
+.td-check:active { transform: scale(0.9); }
+.td-check svg { width: 18px; height: 18px; overflow: visible; }
+.td-check-ring { fill: transparent; stroke: var(--border-strong); stroke-width: 1.5; transition: fill var(--t-2) var(--ease-out), stroke var(--t-2) var(--ease-out); }
+.td-check:hover .td-check-ring { stroke: var(--muted); }
+.td-check-tick { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 12; stroke-dashoffset: 12; transition: stroke-dashoffset var(--t-2) var(--ease-spring); }
+.td-row[data-done] .td-check-ring { fill: var(--accent); stroke: var(--accent); }
+.td-row[data-done] .td-check-tick { stroke-dashoffset: 0; transition-delay: var(--t-1); }
+
+.td-body { min-width: 0; flex: 1; }
+.td-text {
+  font-size: var(--fs-14); line-height: 20px; color: var(--text); overflow-wrap: anywhere;
+  text-decoration: line-through; text-decoration-color: transparent; transition: color var(--t-3) var(--ease-out), text-decoration-color var(--t-3) var(--ease-out);
+}
+.td-row[data-done] .td-text { color: var(--muted); text-decoration-color: color-mix(in oklab, var(--muted) 55%, transparent); }
+.td-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 6px; font-size: var(--fs-12); color: var(--muted); }
+.td-link { font-size: var(--fs-13); }
+/* Trailing cell: time and list dot at rest; the row's actions take their place on hover (same cell, so nothing moves). */
+.td-trail { display: grid; flex: none; align-items: center; justify-items: end; min-height: 20px; }
+.td-trail > * { grid-area: 1 / 1; transition: opacity var(--t-1) ease; }
+.td-info { display: inline-flex; align-items: center; gap: 8px; }
+.td-time { font-size: var(--fs-13); line-height: 20px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.td-list-dot { width: 8px; height: 8px; }
+.td-actions { display: inline-flex; gap: 2px; margin-block: -4px; opacity: 0; pointer-events: none; }
+@media (hover: hover) {
+  .td-row-inner:hover .td-actions, .td-row-inner:focus-within .td-actions { opacity: 1; pointer-events: auto; }
+  .td-row-inner:hover .td-info:not(:only-child), .td-row-inner:focus-within .td-info:not(:only-child) { opacity: 0; }
+}
+@media (hover: none) { .td-actions { display: none; } }
+
+/* All done for today: one line and a short burst. */
+.td-alldone { position: relative; display: grid; justify-items: center; padding: 28px 16px 20px; text-align: center; }
+.td-alldone-text { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-15); font-weight: 600; }
+.td-burst { position: absolute; top: 38px; left: 50%; width: 0; height: 0; pointer-events: none; }
+.td-burst span { position: absolute; width: 6px; height: 6px; border-radius: var(--r-full); opacity: 0; animation: td-fly var(--t-4) var(--ease-out) forwards; }
+@keyframes td-fly { 0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(1); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(var(--d) * -1)) scale(0.6); } }
+
+/* PROPOSED FOR system.css: a picked filter chip keeps its ink while hovered (today `.chip:hover` out-ranks the picked
+   state, so the chip under the pointer turns grey right after it is clicked). */
+.chip-filter:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"]):hover:not(:disabled) { background: color-mix(in oklab, var(--fill) 86%, var(--bg)); color: var(--fill-fg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .td-row, .td-row-inner, .td-check-ring, .td-check-tick, .td-text, .td-chev { transition: none; }
+  .td-burst { display: none; }
+}

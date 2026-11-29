@@ -1,0 +1,64 @@
+{
+  "_doc": "Parity suite for src/access.ts and python hermes_plugin/oauth_access.py, run against connections.json.",
+  "norm": [
+    { "in": "https://www.googleapis.com/auth/gmail.readonly", "out": "gmail.readonly" },
+    { "in": "https://graph.microsoft.com/Mail.Send", "out": "mail.send" },
+    { "in": " Mail.Read ", "out": "mail.read" },
+    { "in": "https://mail.google.com/", "out": "https://mail.google.com/" }
+  ],
+  "state": [
+    { "name": "google old broad grant: all on", "conn": "google", "granted": ["gmail.modify", "calendar", "drive.readonly"], "on": ["gmail_read", "calendar_read", "drive_read", "gmail_send", "gmail_organize", "calendar_edit"] },
+    { "name": "google full mail scope implies everything mail", "conn": "google", "granted": ["https://mail.google.com/", "calendar.readonly", "drive.readonly"], "on": ["gmail_read", "calendar_read", "drive_read", "gmail_send", "gmail_organize"] },
+    { "name": "google read-only first grant", "conn": "google", "granted": ["https://www.googleapis.com/auth/gmail.readonly", "https://www.googleapis.com/auth/calendar.readonly", "https://www.googleapis.com/auth/drive.readonly", "openid", "email"], "on": ["gmail_read", "calendar_read", "drive_read"] },
+    { "name": "google drive unticked: limited", "conn": "google", "granted": ["gmail.readonly", "calendar.readonly"], "on": ["gmail_read", "calendar_read"], "limited": true },
+    { "name": "google send-only does not satisfy compose", "conn": "google", "granted": ["gmail.readonly", "gmail.send", "calendar.readonly", "drive.readonly"], "on": ["gmail_read", "calendar_read", "drive_read"] },
+    { "name": "unknown grant: all on", "conn": "google", "granted": ["?"], "on": ["gmail_read", "calendar_read", "drive_read", "gmail_send", "gmail_organize", "calendar_edit", "tasks_edit"] },
+    { "name": "github old repo grant", "conn": "github", "granted": ["repo", "read:user"], "on": ["github_profile", "github_repos"] },
+    { "name": "github profile only", "conn": "github", "granted": ["read:user"], "on": ["github_profile"] },
+    { "name": "slack old full set", "conn": "slack", "granted": ["channels:read", "channels:history", "groups:read", "groups:history", "im:read", "im:history", "mpim:read", "mpim:history", "users:read", "users:read.email", "team:read", "search:read", "chat:write"], "on": ["slack_read", "slack_send"] },
+    { "name": "microsoft old broad grant", "conn": "microsoft", "granted": ["Mail.ReadWrite", "Mail.Send", "Calendars.ReadWrite", "User.Read"], "on": ["mail_read", "calendar_read", "mail_send", "mail_organize", "calendar_edit"] },
+    { "name": "todoist old read_write grant", "conn": "todoist", "granted": ["data:read_write"], "on": ["todoist_read", "todoist_write"] },
+    { "name": "xero old write grant", "conn": "xero", "granted": ["openid", "email", "profile", "offline_access", "accounting.invoices", "accounting.payments", "accounting.contacts", "accounting.settings.read"], "on": ["xero_read", "xero_write"] }
+  ],
+  "request": [
+    { "name": "google first connect", "conn": "google", "granted": null, "incremental": true, "out": ["gmail.readonly", "calendar.readonly", "drive.readonly"] },
+    { "name": "google incremental send", "conn": "google", "granted": ["gmail.readonly", "calendar.readonly", "drive.readonly"], "add": "gmail_send", "incremental": true, "out": ["gmail.compose"] },
+    { "name": "google incremental base re-grant", "conn": "google", "granted": ["gmail.readonly", "calendar.readonly"], "add": "base", "incremental": true, "out": ["drive.readonly"] },
+    { "name": "slack non-incremental keeps writes on", "conn": "slack", "granted": ["channels:read", "channels:history", "groups:read", "groups:history", "im:read", "im:history", "mpim:read", "mpim:history", "users:read", "users:read.email", "team:read", "search:read"], "add": "slack_send", "incremental": false, "out": ["channels:read", "channels:history", "groups:read", "groups:history", "im:read", "im:history", "mpim:read", "mpim:history", "users:read", "users:read.email", "team:read", "search:read", "chat:write"] },
+    { "name": "microsoft keeps earlier write", "conn": "microsoft", "granted": ["Mail.Read", "Calendars.Read", "Mail.Send", "User.Read"], "add": "calendar_edit", "incremental": false, "out": ["User.Read", "Mail.Read", "Calendars.Read", "Mail.Send", "Calendars.ReadWrite"] },
+    { "name": "github first connect", "conn": "github", "granted": null, "incremental": false, "out": ["read:user"] }
+  ],
+  "rules": [
+    { "name": "gmail send", "conn": "google", "method": "POST", "host": "gmail.googleapis.com", "path": "/gmail/v1/users/me/messages/send", "out": "gmail_send" },
+    { "name": "gmail create draft", "conn": "google", "method": "POST", "host": "gmail.googleapis.com", "path": "/gmail/v1/users/me/drafts", "out": "gmail_send" },
+    { "name": "gmail send draft", "conn": "google", "method": "POST", "host": "gmail.googleapis.com", "path": "/gmail/v1/users/me/drafts/send", "out": "gmail_send" },
+    { "name": "gmail modify labels", "conn": "google", "method": "POST", "host": "gmail.googleapis.com", "path": "/gmail/v1/users/me/messages/abc/modify", "out": "gmail_organize" },
+    { "name": "gmail read", "conn": "google", "method": "GET", "host": "gmail.googleapis.com", "path": "/gmail/v1/users/me/messages", "out": null },
+    { "name": "calendar insert", "conn": "google", "method": "POST", "host": "www.googleapis.com", "path": "/calendar/v3/calendars/primary/events", "out": "calendar_edit" },
+    { "name": "calendar freeBusy is a read", "conn": "google", "method": "POST", "host": "www.googleapis.com", "path": "/calendar/v3/freeBusy", "out": null },
+    { "name": "drive POST not prechecked", "conn": "google", "method": "POST", "host": "www.googleapis.com", "path": "/drive/v3/files", "out": null },
+    { "name": "graph sendMail", "conn": "microsoft", "method": "POST", "host": "graph.microsoft.com", "path": "/v1.0/me/sendMail", "out": "mail_send" },
+    { "name": "graph move message", "conn": "microsoft", "method": "POST", "host": "graph.microsoft.com", "path": "/v1.0/me/messages/x/move", "out": "mail_organize" },
+    { "name": "graph event create", "conn": "microsoft", "method": "POST", "host": "graph.microsoft.com", "path": "/v1.0/me/events", "out": "calendar_edit" },
+    { "name": "google tasks write", "conn": "google", "method": "PATCH", "host": "tasks.googleapis.com", "path": "/tasks/v1/lists/a/tasks/b", "out": "tasks_edit" },
+    { "name": "graph to do write", "conn": "microsoft", "method": "POST", "host": "graph.microsoft.com", "path": "/v1.0/me/todo/lists/a/tasks", "out": "tasks_edit" },
+    { "name": "graph getSchedule is a read", "conn": "microsoft", "method": "POST", "host": "graph.microsoft.com", "path": "/v1.0/me/calendar/getSchedule", "out": null },
+    { "name": "slack post", "conn": "slack", "method": "POST", "host": "slack.com", "path": "/api/chat.postMessage", "out": "slack_send" },
+    { "name": "slack read POST", "conn": "slack", "method": "POST", "host": "slack.com", "path": "/api/conversations.history", "out": null },
+    { "name": "dropbox list POST is a read", "conn": "dropbox", "method": "POST", "host": "api.dropboxapi.com", "path": "/2/files/list_folder", "out": null },
+    { "name": "dropbox list POST reactive maps to the one write", "conn": "dropbox", "method": "POST", "host": "api.dropboxapi.com", "path": "/2/files/list_folder", "reactive": true, "out": "dropbox_save" },
+    { "name": "dropbox upload", "conn": "dropbox", "method": "POST", "host": "content.dropboxapi.com", "path": "/2/files/upload", "out": "dropbox_save" },
+    { "name": "linear graphql not prechecked", "conn": "linear", "method": "POST", "host": "api.linear.app", "path": "/graphql", "out": null },
+    { "name": "jira search POST is a read", "conn": "atlassian", "method": "POST", "host": "api.atlassian.com", "path": "/ex/jira/c1/rest/api/3/search/jql", "out": null },
+    { "name": "jira create issue", "conn": "atlassian", "method": "POST", "host": "api.atlassian.com", "path": "/ex/jira/c1/rest/api/3/issue", "out": "jira_write" },
+    { "name": "confluence page", "conn": "atlassian", "method": "POST", "host": "api.atlassian.com", "path": "/ex/confluence/c1/wiki/api/v2/pages", "out": "confluence_write" },
+    { "name": "github create issue", "conn": "github", "method": "POST", "host": "api.github.com", "path": "/repos/o/r/issues", "out": "github_repos" },
+    { "name": "github graphql read", "conn": "github", "method": "POST", "host": "api.github.com", "path": "/graphql", "out": null }
+  ],
+  "scope": [
+    { "conn": "slack", "scope": "chat:write", "out": "slack_send" },
+    { "conn": "dropbox", "scope": "files.content.write", "out": "dropbox_save" },
+    { "conn": "google", "scope": "https://www.googleapis.com/auth/gmail.compose", "out": "gmail_send" },
+    { "conn": "google", "scope": "nope", "out": null }
+  ]
+}

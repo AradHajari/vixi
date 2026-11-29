@@ -1,0 +1,75 @@
+# Cross-compile the Windows build (x86_64-pc-windows-msvc, NSIS installer) on the Linux build host with cargo-xwin.
+# Same context as ./Dockerfile (src-tauri/ and dist/) plus hermes_node/ (python/hermes_node, added by ../build-linux.sh).
+# `cargo test` cannot run Windows binaries here, so tests are only compiled (--no-run).
+#
+# The node sidecar is real (no Windows machine needed to build it): the official Windows embeddable CPython + the
+# hermes_node wheel and its dependencies installed for win_amd64 (`pip --platform win_amd64 --only-binary=:all:`; every
+# dependency ships a Windows wheel). It is bundled as the resource folder `node/` next to vixi-ai.exe
+# (src-tauri/tauri.windows.conf.json) and started as `node\python.exe -I -m hermes_node` (supervisor.rs).
+
+# ---------------------------------------------------------------- node sidecar for Windows
+FROM --platform=$BUILDPLATFORM python:3.12-slim AS nodewin
+ARG PY_VERSION=3.12.10
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates unzip && rm -rf /var/lib/apt/lists/*
+COPY hermes_node /src/hermes_node
+RUN set -eux; mkdir -p /node-win \
+ && curl -fsSLo /tmp/py.zip "https://www.python.org/ftp/python/${PY_VERSION}/python-${PY_VERSION}-embed-amd64.zip" \
+ && unzip -q /tmp/py.zip -d /node-win && rm /tmp/py.zip \
+ && PTH=$(ls /node-win/python3*._pth) && ZIP=$(ls /node-win/python3*.zip | xargs -n1 basename) \
+ && printf '%s\r\n.\r\nLib\\site-packages\r\nimport site\r\n' "$ZIP" > "$PTH" \
+ && pip wheel --no-deps -q -w /wheels /src/hermes_node \
+ && pip install -q --no-compile --target /node-win/Lib/site-packages --platform win_amd64 --python-version 3.12 \
+      --implementation cp --abi cp312 --only-binary=:all: /wheels/hermes_node-*.whl \
+ && find /node-win -name '__pycache__' -prune -exec rm -rf {} + \
+ && rm -rf /node-win/Lib/site-packages/*.dist-info/RECORD /node-win/Lib/site-packages/bin \
+ && printf '@echo off\r\nrem Vixi AI node CLI: vixi-node chat "hello", vixi-node status (same home as the app: %%APPDATA%%\\Vixi\\node)\r\n"%%~dp0python.exe" -I -m hermes_node %%*\r\nexit /b %%ERRORLEVEL%%\r\n' > /node-win/vixi-node.cmd \
+ && ls /node-win && ls /node-win/Lib/site-packages && du -sh /node-win \
+ && test -f /node-win/python.exe && test -d /node-win/Lib/site-packages/hermes_node \
+ && ls /node-win/Lib/site-packages/cryptography/hazmat/bindings/ | grep -q '_rust.*pyd' \
+ && PYTHONPATH=/node-win/Lib/site-packages python -c "import ast,pathlib; [ast.parse(p.read_text(encoding='utf-8')) for p in pathlib.Path('/node-win/Lib/site-packages/hermes_node').rglob('*.py')]; print('hermes_node sources parse')"
+
+# ---------------------------------------------------------------- screen-control driver: pinned cua-driver.exe, sha256-checked
+FROM --platform=$BUILDPLATFORM ubuntu:24.04 AS cuadriver
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates unzip && rm -rf /var/lib/apt/lists/*
+COPY cua /cua
+RUN sh /cua/fetch-cua-driver.sh windows-x86_64 /cua-driver-win && test -f /cua-driver-win/cua-driver.exe
+
+# ---------------------------------------------------------------- app
+FROM --platform=$BUILDPLATFORM ubuntu:24.04 AS build
+ENV DEBIAN_FRONTEND=noninteractive RUSTUP_HOME=/rustup CARGO_HOME=/cargo PATH=/cargo/bin:$PATH XWIN_ACCEPT_LICENSE=1 XWIN_CACHE_DIR=/xwin
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential curl ca-certificates git file xz-utils pkg-config \
+    clang lld llvm nsis nodejs npm unzip zip libayatana-appindicator3-dev libgtk-3-0 libwebkit2gtk-4.1-0 libxdo3 && rm -rf /var/lib/apt/lists/*
+RUN curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain 1.90.0 -t x86_64-pc-windows-msvc
+RUN --mount=type=cache,target=/cargo/registry cargo install --locked cargo-xwin
+RUN npm i -g @tauri-apps/cli@2
+WORKDIR /work
+COPY src-tauri /work/src-tauri
+COPY dist /work/dist
+COPY --from=nodewin /node-win /work/src-tauri/node-win
+# installed as cua-driver\ next to vixi-ai.exe (tauri.windows.conf.json); the node (node\python.exe) finds it at ..\cua-driver\cua-driver.exe
+COPY --from=cuadriver /cua-driver-win /work/src-tauri/cua-driver-win
+# Compile once, then bundle with retries; tauri's exit status (and any "failed to bundle") fails this step (no `| tail` hides it).
+COPY tauri-bundle.sh /work/tauri-bundle.sh
+# The app version (scripts/release/version.mjs) and channel (cloud + update feed) come from ../build-linux.sh.
+ARG VIXI_VERSION=0.1.0
+ARG TAVIX_ENV=production
+ARG CARGO_JOBS=4
+ARG XWIN_ARCH=x86_64
+ENV CARGO_BUILD_JOBS=${CARGO_JOBS} CARGO_PROFILE_RELEASE_LTO=false CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 TAVIX_ENV=${TAVIX_ENV}
+# The target and xwin caches have their own id per target arch (XWIN_ARCH) and channel and sharing=locked (QA #77): concurrent builds sharing one target cache
+# wiped each other's bundle folder, and the Linux build used the same /work/src-tauri/target cache id before.
+RUN --mount=type=cache,target=/cargo/registry --mount=type=cache,target=/cargo/git \
+    --mount=type=cache,id=vixi-windows-${XWIN_ARCH}-xwin-${TAVIX_ENV},sharing=locked,target=/xwin \
+    --mount=type=cache,id=vixi-windows-${XWIN_ARCH}-target-${TAVIX_ENV},sharing=locked,target=/work/src-tauri/target \
+    cd /work/src-tauri && : > binaries/vixi-node-x86_64-pc-windows-msvc.exe \
+ && { cargo xwin test --release --lib --no-run --target x86_64-pc-windows-msvc > /tmp/t.log 2>&1 || { tail -80 /tmp/t.log; exit 1; }; } \
+ && tail -8 /tmp/t.log \
+ && sh /work/tauri-bundle.sh target/x86_64-pc-windows-msvc/release/bundle nsis cargo-xwin -- --target x86_64-pc-windows-msvc \
+      --config "{\"build\":{\"beforeBuildCommand\":\"\"},\"version\":\"${VIXI_VERSION}\"}" --config tauri.windows.conf.json \
+ && ls target/x86_64-pc-windows-msvc/release/bundle/nsis/*_${VIXI_VERSION}_*-setup.exe \
+ && test -f target/x86_64-pc-windows-msvc/release/node/python.exe \
+ && test -f target/x86_64-pc-windows-msvc/release/node/Lib/site-packages/hermes_node/cli.py \
+ && test -f target/x86_64-pc-windows-msvc/release/cua-driver/cua-driver.exe \
+ && mkdir -p /out && cp -r target/x86_64-pc-windows-msvc/release/bundle/nsis /out/ && cp target/x86_64-pc-windows-msvc/release/vixi-ai.exe /out/ && ls -R /out
+FROM scratch AS out
+COPY --from=build /out /

@@ -1,0 +1,60 @@
+refund order 1043
+cancel this order
+find the order for jane@example.com
+edit order 1070 to remove one item
+the customer wants a refund for a damaged mug
+create a draft order for a phone sale
+put order 1021 on hold
+where is order 1099
+look up order number 1010
+process a return for the hoodie
+partial refund of 10 dollars on order 1060
+the customer says they never got their package, check the order
+refnd order 1043
+cancle this order
+find an ordr by number
+Reembolsa el pedido 1043 al cliente
+Annule la commande 1050 et rembourse le client
+Storniere Bestellung 1032 und erstatte den Betrag
+注文1043を返金して、返品を処理してください
+Отмени заказ 1043 и верни деньги покупателю
+where's order 1099
+last 10 orders pls
+customer says they were charged twice, check order 1120
+partial refund of 15 bucks on the Smith order
+make a draft order for a phone sale, 3 hoodies
+put order 1033 on hold, address looks fake
+the buyer changed their mind right after paying, cancel and refund
+add a gift note to order 1065
+change the shipping address on this order before it goes out
+how many orders came in this week and what's the total
+customer wants to return 2 of 3 items, set up the return
+restock the item when I refund it
+send an invoice link for a draft order to my client
+can i undo that cancellation
+refnd order 1043 pls
+fnd the order for john smith
+cancle ordr 1100
+retrun request for order 1088
+drat order for a wholesale customer
+the order total is wrong, edit it
+주문 1043번 환불해줘
+고객이 주문 취소를 원해요, 처리해줘
+Zoek de bestelling van Anna de Vries op
+Ik wil bestelling 1042 gedeeltelijk terugbetalen
+Znajdź zamówienie klienta o nazwisku Kowalski
+Kunden vill returnera sin beställning, kan du hjälpa till?
+Tolong batalkan pesanan nomor 1050 dan refund pembeli
+Khách muốn hủy đơn hàng này và hoàn tiền, làm giúp mình
+ग्राहक ने ऑर्डर कैंसिल करने को कहा है, रिफंड कर दो
+注文1056をキャンセルして返金してください
+帮我查一下订单1042的状态,客户想退款
+ألغِ الطلب رقم 1077 وأعد المبلغ للعميل
+سفارش شماره ۱۰۴۳ را پیدا کن و پولش را برگردان
+Müşteri siparişini iptal etmek istiyor, iade yapar mısın?
+Найди заказ покупателя и оформи возврат денег
+Storniere die Bestellung 1099 und erstatte den Betrag
+Annule la commande 1050 et rembourse le client en entier
+Busca el pedido de María y hazle un reembolso parcial
+Cancele o pedido 1088 e faça o reembolso ao cliente
+Trova l'ordine di Marco e annullalo per favore

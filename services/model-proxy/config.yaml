@@ -1,0 +1,90 @@
+# LiteLLM model proxy (HANDOFF B1/W5.1). Google Gemini API (env GEMINI_API_KEY, Keychain GEMINI_API_KEY_VIXI), held only here.
+# 2026-11-23: migrated from AWS Bedrock/Anthropic (AWS disabled). Served models: gemini-3.8-flash (Fast, base, default, helpers: owner order),
+#   gemini-4-neon (Pro) plus its two level aliases below, gemini-nano-banana-2.1 (images), embed (= gemini-embedding-2 at 1024 dims, was Titan).
+#   gemini-4-carbon and gemini-4-hydrogen are retired: they stay below as ALIASES routed to gemini-3.8-flash.
+# COSTS: Google list prices (read 2026-11-23, USD per 1M tokens): gemini-3.8-flash in 0.75 / out 3.75 / cache-read 0.075 through 2026-12-31, then
+# 1.5 / 7.5 / 0.15 from 2027-01-01 UTC; neon 3 / 15 / 0.15. LiteLLM cannot switch a price by date, so these are the CURRENT rates and only a
+# fallback: control bills from exact tokens with its own dated table (services/control/src/services/model-costs.ts). On 2027-01-01 also set
+# gemini-3.8-flash and the two aliases here to 0.0000015 / 0.0000075 / 0.00000015 (cosmetic: LiteLLM's spend column and key budgets only).
+model_list:
+  - model_name: gemini-4-neon
+    litellm_params: { model: gemini/gemini-4-neon, api_key: os.environ/GEMINI_API_KEY, stream_timeout: 150, timeout: 300 }
+    model_info: { input_cost_per_token: 0.000003, output_cost_per_token: 0.000015, cache_read_input_token_cost: 0.00000015 }
+  # Neon at a fixed thinking level (owner 2026-11-25: the top plan stays on neon for both tiers; Fast = low thinking, Best = high).
+  # The same model and price as gemini-4-neon; thinking tokens come back in output_tokens and are billed as output. reasoning_effort
+  # maps to Gemini's thinkingLevel; neon refuses MINIMAL, so low is the lowest. provider_safe.py drops a client's own `thinking`
+  # budget for these two names (it would override reasoning_effort), so the alias alone decides. Plain gemini-4-neon follows the client.
+  - model_name: gemini-4-neon-low
+    litellm_params: { model: gemini/gemini-4-neon, api_key: os.environ/GEMINI_API_KEY, reasoning_effort: low, stream_timeout: 150, timeout: 300 }
+    model_info: { input_cost_per_token: 0.000003, output_cost_per_token: 0.000015, cache_read_input_token_cost: 0.00000015 }
+  - model_name: gemini-4-neon-medium
+    litellm_params: { model: gemini/gemini-4-neon, api_key: os.environ/GEMINI_API_KEY, reasoning_effort: medium, stream_timeout: 150, timeout: 300 }
+    model_info: { input_cost_per_token: 0.000003, output_cost_per_token: 0.000015, cache_read_input_token_cost: 0.00000015 }
+  - model_name: gemini-4-neon-high
+    litellm_params: { model: gemini/gemini-4-neon, api_key: os.environ/GEMINI_API_KEY, reasoning_effort: high, stream_timeout: 150, timeout: 300 }
+    model_info: { input_cost_per_token: 0.000003, output_cost_per_token: 0.000015, cache_read_input_token_cost: 0.00000015 }
+  # Gemini 3.x flash (owner order 2026-11-23: the base / Fast / helper model is gemini-3.8-flash). Price: introductory 0.75 / 3.75 /
+  # cache 0.075 through 2026-12-31, 1.5 / 7.5 / 0.15 from 2027-01-01 (control's table switches by date; after that set these to the
+  # higher rate).
+  - model_name: gemini-3.8-flash
+    litellm_params: { model: gemini/gemini-3.8-flash, api_key: os.environ/GEMINI_API_KEY, stream_timeout: 150, timeout: 300 }
+    model_info: { input_cost_per_token: 0.00000075, output_cost_per_token: 0.00000375, cache_read_input_token_cost: 0.000000075 }
+  # Retired names kept as routing ALIASES to gemini-3.8-flash (owner/orchestrator 2026-11-23): stored sessions, old clients and old
+  # instances that still ask for carbon or hydrogen never 404. Spend rows carry the real model (gemini/gemini-3.8-flash).
+  - model_name: gemini-4-carbon
+    litellm_params: { model: gemini/gemini-3.8-flash, api_key: os.environ/GEMINI_API_KEY, stream_timeout: 150, timeout: 300 }
+    model_info: { input_cost_per_token: 0.00000075, output_cost_per_token: 0.00000375, cache_read_input_token_cost: 0.000000075 }
+  - model_name: gemini-4-hydrogen
+    litellm_params: { model: gemini/gemini-3.8-flash, api_key: os.environ/GEMINI_API_KEY, stream_timeout: 150, timeout: 300 }
+    model_info: { input_cost_per_token: 0.00000075, output_cost_per_token: 0.00000375, cache_read_input_token_cost: 0.000000075 }
+  # Knowledge embeddings (control KNOWLEDGE_EMBED_MODEL=embed): gemini-embedding-2, 1024 dims via outputDimensionality
+  # (litellm `dimensions`). Vectors differ from Titan's: existing rows must be re-embedded (docs/proposals/FACTORY-DECISIONS.md).
+  - model_name: embed
+    litellm_params: { model: gemini/gemini-embedding-2, api_key: os.environ/GEMINI_API_KEY, dimensions: 1024 }
+    model_info: { mode: embedding, input_cost_per_token: 0.00000002, output_cost_per_token: 0 }
+  # Image generation (upstream image_generate via config_init image_gen.openai -> /v1/images/generations). Nano Banana 2.1, the
+  # latest Gemini image model (models list 2026-11-27). Google list price (Standard, read 2026-11-27): $0.0336 per 1K image,
+  # $0.0504 at 2K, $0.113 at 4K (image output $30 / 1M tokens, 1120 tokens per 1K image).
+  - model_name: gemini-nano-banana-2.1
+    litellm_params: { model: gemini/gemini-nano-banana-2.1, api_key: os.environ/GEMINI_API_KEY }
+    model_info: { mode: image_generation, output_cost_per_image: 0.0336 }
+# provider_safe.py (mounted next to this file too) strips Anthropic-only cache_control: Gemini answers 400 on it.
+# Vixi AI for Work DLP (E2.7): tavix_dlp.py must be mounted next to this file (/app/tavix_dlp.py). It only acts on keys
+# whose team/key metadata has `tavix_dlp` (control sets it from orgs.settings.dlp), so consumer keys are untouched.
+# Verified on ghcr.io/berriai/litellm:v1.104.3 (block → 400, output redaction) on 2026-10-17.
+guardrails:
+  - guardrail_name: tavix-dlp
+    litellm_params:
+      guardrail: tavix_dlp.TavixDlp
+      mode: [pre_call, post_call]
+      default_on: true
+  - guardrail_name: provider-safe
+    litellm_params:
+      guardrail: provider_safe.StripCacheControl
+      mode: [pre_call]
+      default_on: true
+# A request Gemini accepted but never answered sat for the full 600 s (owner's helper, 2026-11-25: first chunk after 448 s, another
+# call killed at 600 s, a retry after 245 s; the same alias answers in 3-5 s normally). stream_timeout is the time to the FIRST chunk of
+# a streamed reply (timeout is the whole non-streamed call); a request over it is cancelled and asked again (num_retries), so a silent
+# upstream costs about 150 s once instead of 10 minutes. Healthy first chunks seen: up to ~80 s at high thinking. Verified on
+# ghcr.io/berriai/litellm:v1.104.3 against a server that accepts and never replies (stream_timeout 4, num_retries 2: error after ~16 s).
+router_settings:
+  num_retries: 2
+  retry_after: 0
+litellm_settings:
+  drop_params: true
+  request_timeout: 600
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  # Each worker caches a key's models/budget in memory; /key/update only clears the worker that served it, so with 2
+  # workers a plan change (free -> Pro) was refused by the other worker for up to the 60 s default (measured 2026-11-15:
+  # 18 of 33 Sonnet calls 403 over 59 s). 5 s = one key read per active key per worker per 5 s. Kept with 1 worker.
+  user_api_key_cache_ttl: 5
+  database_url: os.environ/DATABASE_URL
+  disable_spend_logs: false
+  store_prompts_in_spend_logs: false
+  # Spend logs are copied into control's usage_events every 5 min (services/control usage-sync, read straight from this
+  # table); the longest report still reading them directly is 90 days (/v1/billing/usage, /v1/admin/usage). Older rows
+  # only grew the table (500 MB after one month of QA load). Budgets live on the key/user rows, not here.
+  maximum_spend_logs_retention_period: "90d"
+  maximum_spend_logs_retention_interval: "1d"

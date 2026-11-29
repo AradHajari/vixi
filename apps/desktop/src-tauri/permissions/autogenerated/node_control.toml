@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-node-control"
+description = "Enables the node_control command without any pre-configured scope."
+commands.allow = ["node_control"]
+
+[[permission]]
+identifier = "deny-node-control"
+description = "Denies the node_control command without any pre-configured scope."
+commands.deny = ["node_control"]

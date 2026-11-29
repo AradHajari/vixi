@@ -1,0 +1,60 @@
+show me my customer list
+tag customers who spent over 200 dollars
+create a segment of people who bought twice
+merge duplicate customers
+who has marketing consent for emails
+who bought the black jacket
+who are my best customers
+who spends the most in my shop
+list repeat buyers
+find the customer with this email
+who hasn't ordered in 6 months
+which customers are subscribed to email marketing
+my top custmers
+tag custmers from canada
+merge dupliate customers
+¿Quiénes son mis mejores clientes?
+Quels clients ont acheté plus de deux fois ?
+Wer hat mehr als 500 Euro in meinem Shop ausgegeben?
+リピーター顧客の一覧を見せて、タグを付けて
+Покажи покупателей, которые давно ничего не заказывали
+find the customer named Sarah Lee
+what's the email for the guy who ordered the blue coat
+how many customers do i have in total
+tag everyone from canada as intl
+who hasn't ordered in 6 months
+show me customers who signed up for my newsletter
+this customer is in my store twice, can u combine them
+who are my repeat buyers
+remove the vip tag from jake
+list customers who bought more than 3 times
+add a note to a customer's profile
+customers who spent over 500 this year pls
+how many new customers joined this month
+make a segment for people who abandoned carts
+unsubscribe this customer from marketing emails
+who's my biggest spender, I wanna send a thank you
+find customers in london
+get me phone numbers of people who bought last week
+show me my top custmers
+taag all customers who ordered twice
+mrege two duplicate customer accounts
+who hasnt opted in to marketing
+고객 목록에서 단골 손님을 찾아줘
+Wie zijn mijn beste klanten?
+Kto jest moim najlepszym klientem w sklepie?
+Vilka är mina bästa kunder?
+Siapa pelanggan terbaik di toko saya?
+Ai là khách hàng thân thiết nhất của cửa hàng mình?
+मेरे सबसे अच्छे ग्राहक कौन हैं?
+うちのお店の優良顧客は誰ですか？
+谁是我店里最好的客户？
+من هم أفضل عملاء متجري؟
+بهترین مشتری‌های فروشگاه من چه کسانی هستند؟
+Кто мои лучшие клиенты в магазине?
+En iyi müşterilerim kimler?
+Wer sind meine besten Kunden im Shop?
+Qui sont mes meilleurs clients ?
+¿Quiénes son mis mejores clientes?
+Quem são os meus melhores clientes?
+Chi sono i miei migliori clienti?

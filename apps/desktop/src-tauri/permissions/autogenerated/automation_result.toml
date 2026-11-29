@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-automation-result"
+description = "Enables the automation_result command without any pre-configured scope."
+commands.allow = ["automation_result"]
+
+[[permission]]
+identifier = "deny-automation-result"
+description = "Denies the automation_result command without any pre-configured scope."
+commands.deny = ["automation_result"]

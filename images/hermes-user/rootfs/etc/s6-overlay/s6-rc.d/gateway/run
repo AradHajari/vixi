@@ -1,0 +1,36 @@
+#!/command/with-contenv sh
+# shellcheck shell=sh
+# The Hermes gateway (API server on loopback) as one plain s6 longrun. Mirrors upstream's rendered
+# gateway-default slot (hermes_cli/service_manager.py) without the reconcile step that wrote it per boot.
+set -e
+export HOME=/opt/data
+# Fewer glibc malloc arenas: ~20-30 threads each grew their own (perf 2026-11-15, ~8 MB less per instance).
+export MALLOC_ARENA_MAX=2
+# Send now ends the turn (no autonomous background turn: owner incident 2026-11-22). Images built before patch p58 default the
+# retired detach ON; this keeps it off on the overlay. 1 = tests of images/hermes-user/patches/vixi_detach.py only.
+export VIXI_SEND_NOW_DETACH=0
+cd /opt/data
+# Coding toolchain env (PATH with /opt/devtools + writable npm/pip/uv prefixes); the terminal and execute_code inherit it.
+[ -r /usr/local/bin/vixi-devtools-env.sh ] && . /usr/local/bin/vixi-devtools-env.sh
+export HERMES_S6_SUPERVISED_CHILD=1 HERMES_SUPERVISED_CHILD=1
+# Limits for everything the agent runs (helpers' terminal commands, background processes, builds), docs/perf/user-limits.md:
+# at most 1024 processes+threads for the hermes uid (gVisor enforces RLIMIT_NPROC; the host pids limit never sees guest
+# processes, and ~2000 of them ended the whole sandbox), and at most 3 automations firing at once (upstream's default is
+# unbounded, so a cron storm ran every due job in parallel). The sidecar's memguard.py kills a runaway group before either.
+# HERMES_NPROC_LIMIT (control's INSTANCE_NPROC_LIMIT, local dev only) overrides the 1024; 0 leaves the limit as inherited:
+# under runc the kernel counts this uid's processes in EVERY container on the host against it, so the container's pids
+# limit (4096) bounds the instance there instead. Unset (prod, staging) or not a number: 1024. Same line in hermes-cloud-agent/run.
+case "${HERMES_NPROC_LIMIT:-1024}" in 0) ;; *[!0-9]*) ulimit -p 1024 2>/dev/null || true ;; *) ulimit -p "${HERMES_NPROC_LIMIT:-1024}" 2>/dev/null || true ;; esac
+export HERMES_CRON_MAX_PARALLEL="${HERMES_CRON_MAX_PARALLEL:-3}"
+[ "$(id -u)" = 0 ] || exec /opt/hermes/.venv/bin/hermes gateway run --replace
+# The API server key is root-only (010-vixi): the gateway gets it on an inherited fd, read by the launcher after it
+# made itself non-dumpable, so it is in no file or /proc/<pid>/environ the model's terminal can read. The launcher's
+# own name is `hermes` so upstream still recognises the process as `hermes gateway run`.
+KEY=/run/hermes-cloud/secrets/HERMES_CLOUD_API_SERVER_KEY
+if [ -f "$KEY" ] && [ -f /opt/hermes-cloud/hermes ]; then
+    exec 3<"$KEY"
+    export VIXI_GATEWAY_KEY_FD=3
+    export PYTHONPATH=/opt/hermes   # as the /opt/hermes/.venv/bin/hermes shim does
+    exec s6-setuidgid hermes /opt/hermes/.venv/bin/python -P /opt/hermes-cloud/hermes gateway run --replace
+fi
+exec s6-setuidgid hermes /opt/hermes/.venv/bin/hermes gateway run --replace

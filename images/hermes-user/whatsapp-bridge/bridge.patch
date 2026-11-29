@@ -1,0 +1,100 @@
+--- a/bridge.js
++++ b/bridge.js
+@@ -33,6 +33,7 @@
+ import { matchesAllowedSender, matchesAllowedUser, matchesInboundWhatsAppGroup, parseAllowedUsers } from './allowlist.js';
+ import { createOutboundIdTracker } from './outbound_ids.js';
+ import { classifyOwnerMessageGate } from './owner_message_gate.js';
++import { createInbox, inboxPath } from './hermes_cloud_store.js';
+ import {
+   addMentions,
+   buildPollPayload,
+@@ -271,6 +272,14 @@
+ // uncaptioned photo/video/document/voice note can still surface the original
+ // file — see createQuotedMediaCache's doc comment in bridge_helpers.js.
+ const quotedMediaCache = createQuotedMediaCache(512);
++
++// Hermes Cloud: local inbox of the owner's other chats. Messages are RECORDED only (for the whatsapp_* read
++// tools); what reaches the gateway is still decided by the self-chat filter below, unchanged.
++let inbox = { enabled: false, record: () => false, contacts: () => {}, chats: () => {}, groups: () => {}, history: () => 0 };
++createInbox({
++  dbPath: inboxPath(SESSION_DIR), getContent: getMessageContent, lidToPhone: () => lidToPhone,
++  selfIds: () => [sock?.user?.id, sock?.user?.lid],
++}).then((i) => { inbox = i; }).catch(() => {});
+ 
+ function normalizePollUpdateOptions(aggregation, pollUpdateMessage, meId) {
+   const selected = [];
+@@ -410,6 +419,13 @@
+   });
+ 
+   sock.ev.on('creds.update', () => { saveCreds(); lidToPhone = buildLidMap(); });
++  // Hermes Cloud inbox: recent history the phone shares at link time, contacts and group names.
++  sock.ev.on('messaging-history.set', (h) => { try { inbox.history(h); } catch {} });
++  sock.ev.on('contacts.upsert', (c) => inbox.contacts(c));
++  sock.ev.on('contacts.update', (c) => inbox.contacts(c));
++  sock.ev.on('chats.upsert', (c) => inbox.chats(c));
++  sock.ev.on('groups.upsert', (g) => inbox.groups(g));
++  sock.ev.on('groups.update', (g) => inbox.groups(g));
+ 
+   sock.ev.on('connection.update', (update) => {
+     const { connection, lastDisconnect, qr } = update;
+@@ -456,6 +472,7 @@
+           }
+         : null;
+       emitPairEvent({ event: 'connected', user: connectedUser });
++      if (!PAIR_ONLY) sock.groupFetchAllParticipating().then((g) => inbox.groups(Object.values(g || {}))).catch(() => {});
+       if (!PAIR_JSON) {
+         console.log('✅ WhatsApp connected!');
+       }
+@@ -532,6 +549,7 @@
+ 
+     for (const msg of messages) {
+       if (!msg.message) continue;
++      inbox.record(msg); // Hermes Cloud: record only; forwarding below is unchanged
+ 
+       const chatId = msg.key.remoteJid;
+       const senderId = msg.key.participant || chatId;
+@@ -877,6 +895,35 @@
+   }
+ });
+ 
++// Hermes Cloud: send AS THE OWNER to another chat (the whatsapp_send tool, after the owner's explicit OK).
++// Plain text (no Hermes reply prefix), one recipient per call; the sent message is recorded in the inbox.
++app.post('/hc/send', async (req, res) => {
++  if (!sock || connectionState !== 'connected') {
++    return res.status(503).json({ error: 'Not connected to WhatsApp' });
++  }
++  const { chatId, message } = req.body || {};
++  if (typeof chatId !== 'string' || !/^[\w.-]+@(s\.whatsapp\.net|g\.us|lid)$/.test(chatId)
++      || typeof message !== 'string' || !message.trim()) {
++    return res.status(400).json({ error: 'chatId (a WhatsApp JID) and message are required' });
++  }
++  try {
++    if (chatId.endsWith('@s.whatsapp.net')) {
++      const [found] = await sock.onWhatsApp(chatId.replace(/@.*/, ''));
++      if (!found?.exists) return res.status(404).json({ error: 'That number is not on WhatsApp' });
++    }
++    const messageIds = [];
++    for (const chunk of splitLongMessage(message)) {
++      const sent = await sendWithTimeout(chatId, { text: chunk }, {});
++      trackSentMessageId(sent);
++      inbox.record(sent);
++      if (sent?.key?.id) messageIds.push(sent.key.id);
++    }
++    res.json({ success: true, messageIds });
++  } catch (err) {
++    res.status(500).json({ error: err.message });
++  }
++});
++
+ // Edit a previously sent message
+ app.post('/edit', async (req, res) => {
+   if (!sock || connectionState !== 'connected') {
+@@ -1134,7 +1181,7 @@
+     sendReadReceipts: SEND_READ_RECEIPTS,
+     // path.resolve, not realpath: the adapter compares against os.path.abspath, which keeps symlinks.
+     session: path.resolve(SESSION_DIR),
+-    capabilities: { outboundMentions: true },
++    capabilities: { outboundMentions: true, hermesCloudInbox: inbox.enabled },
+   });
+ });
+ 

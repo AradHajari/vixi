@@ -1,0 +1,60 @@
+add a new product to my shop
+change the price of the red hoodie to 49.99
+change the sku on this item
+add a size variant to the t-shirt
+hide the product until it's restocked
+add tags to the candle products
+duplicate the mug listing so I can make a new colour
+update the product description for the leather wallet
+create a listing for handmade soap, 8 dollars
+set the status of that item to draft
+sync my products from the supplier
+rename the product and fix its title
+add a new itme to my shopp
+chnage the price of the hoodie
+product varients for shoes
+Añade un producto nuevo a mi tienda con precio 25 euros
+Modifie la description du produit « sac en cuir »
+Ändere den Preis des Produkts und setze es auf Entwurf
+新しい商品を登録して、サイズのバリエーションも追加して
+Создай новый товар в магазине с ценой 1200 рублей
+make the blue tee out of stock status inactive
+rename the product to Classic Mug
+add a medium and large option to the hoodie
+what's the price on the candle set rn
+put the sneakers back to active
+change the compare at price to 80
+set the sku for the small size to TS-SM
+list all my draft products
+the title on my wallet listing is wrong, fix it
+create a gift card product pls
+can u add a new tote bag, $25, in black and natural
+remove the xl variant from the jacket
+change the weight of the ceramic vase to 1.2 kg
+archive the old holiday products
+add vendor name to the linen shirt
+make a copy of the scented candle but in lavender
+set up the product as a draft so i can finish it later
+the sale price on the denim jacket needs to go back to normal
+adde a new product to my shop
+chnage the price of the scarf to 35
+hide the green sweater, its sold out
+update the sku on the blak tote
+새 상품을 내 쇼핑몰에 등록해줘
+Voeg een nieuw product toe aan mijn winkel
+Dodaj nowy produkt do mojego sklepu
+Lägg till en ny produkt i min butik
+Tolong tambahkan produk baru ke toko saya
+Thêm một sản phẩm mới vào cửa hàng của mình
+मेरी दुकान में एक नया प्रोडक्ट जोड़ो
+新しい商品をショップに追加してください
+帮我在店铺里上架一个新商品
+أضف منتجا جديدا إلى متجري
+یک محصول جدید به فروشگاهم اضافه کن
+Добавь новый товар в мой магазин
+Mağazama yeni bir ürün ekle
+Lege ein neues Produkt in meinem Shop an
+Ajoute un nouveau produit à ma boutique
+Añade un producto nuevo a mi tienda
+Adicione um novo produto na minha loja
+Aggiungi un nuovo prodotto al mio negozio

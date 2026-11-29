@@ -1,0 +1,12 @@
+this file is 8000 lines, find the part that handles payments
+where is the function handleSubmit defined in the repo
+find every place we call the old api
+the log file is 2gb, what errors are in it
+this json response is huge, what keys does it have
+read the minified bundle and find where the api url is set
+search the whole codebase for TODO comments
+what does the giant utils.py file contain
+the csv has a million rows, look at it
+find which file defines the User class
+grep the project for the env variable name
+the generated client is enormous, which method creates an order

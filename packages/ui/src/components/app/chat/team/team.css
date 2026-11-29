@@ -1,0 +1,257 @@
+/* Helper tree (team-tree.tsx, team-row.tsx, team-summary.tsx; docs/handoffs/subagent-tree/ui.md §7.1-§7.3, §8).
+   Tokens and system classes only (styles/system.css): .sw-dot, .badge, .ct-chev, .vx-collapse, .vx-edge, .vx-sheen.
+   Lane U2 owns this file; other lanes append in a section marked with their lane name at the end. */
+
+.tm {
+  --tm-h: 32px;     /* row height: the chip height */
+  --tm-pad: 8px;    /* row inline padding */
+  --tm-chev: 0px;  /* chevron column (fixed, so names line up with or without children) */
+}
+@media (pointer: coarse) { .tm { --tm-h: 44px; --tm-pad: 12px; } }
+.tm[data-variant="inline"] { --tm-chev: 14px; }
+@media (pointer: coarse) { .tm[data-variant="inline"] { --tm-chev: 24px; } }
+/* Sheet rows hold two lines (name, then what it does), so they get 4 px of air above and below each line pair. */
+.tm[data-variant="sheet"] { --tm-h: 52px; margin-inline: calc(-1 * var(--tm-pad)); }
+
+/* ---------- dock: under the composer card, same column ---------- */
+.tm-dock { width: 100%; max-width: var(--col); margin-inline: auto; }
+.tm-dock-in { padding-top: 6px; }
+/* The cap hides rows (team-tree.tsx capRows); the whole list ("{n} more" opened) scrolls inside past a third of the
+   height, so the thread above (an open question's buttons) keeps most of the screen. */
+.tm[data-capped] .tm-scroll { max-height: 32dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.tm-tree, .tm-tree ul { margin: 0; padding: 0; list-style: none; }
+/* The row draws the focus ring (the item also holds its subtree). */
+.tm-item { outline: none; }
+.tm-item:focus-visible { outline: none; }
+.tm-item:focus-visible > .tm-row { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* ---------- a row ---------- */
+.tm-row {
+  position: relative; display: flex; align-items: center; gap: 8px; height: var(--tm-h); min-width: 0;
+  padding-inline: calc(var(--tm-pad) + var(--tm-indent, 0) * 16px) var(--tm-pad);
+  border-radius: var(--r-sm); font-size: var(--fs-13); line-height: 18px; color: var(--muted);
+  cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--t-2) ease;
+}
+/* Two tinted rows in a row keep a 2 px gap (a clear border, the fill clipped inside it); the height stays the same. */
+.tm-row:not([data-root]) { border-block: 1px solid transparent; background-clip: padding-box; }
+@media (hover: hover) { .tm-row:hover { background: var(--hover); } }
+.tm-row:active { background: var(--pressed); }
+.tm-row[data-current] { background: var(--hover); }
+.tm-row[data-needs] { background: var(--warn-soft); }
+/* A grey hover wash over amber reads muddy (tan in light, brown in dark): the open chat's asker, and an asker under the
+   pointer, get a stronger amber instead, in both themes. */
+.tm-row[data-needs][data-current] { background: linear-gradient(var(--warn-soft), var(--warn-soft)), var(--warn-soft); }
+@media (hover: hover) { .tm-row[data-needs]:hover { background: linear-gradient(var(--warn-soft), var(--warn-soft)), var(--warn-soft); } }
+/* The root row stays pinned while helpers scroll under it (an opaque page background behind its tint). */
+.tm[data-variant="dock"] .tm-row[data-root] { position: sticky; top: 0; z-index: 1; background: var(--bg); }
+.tm[data-variant="dock"] .tm-row[data-root][data-current] { background: linear-gradient(var(--hover), var(--hover)), var(--bg); }
+@media (hover: hover) { .tm[data-variant="dock"] .tm-row[data-root]:hover { background: linear-gradient(var(--hover), var(--hover)), var(--bg); } }
+.tm[data-variant="dock"] .tm-row[data-root][data-needs] { background: linear-gradient(var(--warn-soft), var(--warn-soft)), var(--bg); }
+.tm[data-variant="dock"] .tm-row[data-root][data-scrolled="true"] { box-shadow: 0 1px 0 var(--border); border-end-start-radius: 0; border-end-end-radius: 0; }
+.tm[data-variant="dock"] .tm-row[data-root] { transition: background-color var(--t-2) ease, box-shadow var(--t-2) ease; }
+
+/* Indent guide: an elbow from the parent's chevron down to this row (like the run card, swarm.css). */
+.tm-row[data-indent]::before {
+  content: ""; position: absolute; top: 0; height: 50%; width: 7px; pointer-events: none;
+  inset-inline-start: calc(var(--tm-pad) + (var(--tm-indent) - 1) * 16px + var(--tm-chev) / 2);
+  border-inline-start: 1px solid var(--border-strong); border-bottom: 1px solid var(--border-strong); border-end-start-radius: var(--r-xs);
+}
+.tm-row[data-indent][data-leaf]::before { width: calc(7px + var(--tm-chev) / 2); }
+
+/* Chevron: fixed column; its hit area runs from the row's edge to the dot and over the row's full height (32 x 32 with a
+   mouse, 44 x 44 or more on touch), without making the row taller. */
+.tm-chev { position: relative; flex: none; display: grid; place-items: center; align-self: stretch; width: var(--tm-chev); }
+.tm-chev[data-tm-chev]::before { content: ""; position: absolute; inset-block: -1px; inset-inline-start: calc(-1 * var(--tm-pad)); inset-inline-end: -10px; }
+.tm-chev[data-open="true"] > .ct-chev, [dir="rtl"] .tm-chev[data-open="true"] > .ct-chev { transform: rotate(90deg); }
+@media (hover: hover) { .tm-chev[data-tm-chev]:hover > .ct-chev { color: var(--text); } }
+
+/* Status dot: the run card's, centred in the row; colour changes fade. */
+.tm-dot { margin-top: 0; transition: background-color var(--t-2) ease, box-shadow var(--t-2) ease; }
+
+.tm-text { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 8px; }
+/* The name is who it is: it never shrinks (not even by the sub-pixel a weighted shrink would take, which cuts the last
+   letter); it takes the room it needs up to all but the step's short floor, and the step gives way first. So a name is
+   cut only when it alone would not fit. Both boxes hug their text, so the step always sits right after the name,
+   whatever the direction of either text. */
+.tm { --tm-act-min: min(25%, 8em); }
+.tm-name { flex: 0 0 auto; min-width: 0; max-width: calc(100% - var(--tm-act-min) - 8px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; color: var(--text); }
+.tm-name:last-child { max-width: 100%; }
+.tm-act { flex: 0 1 auto; min-width: var(--tm-act-min); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+/* Names and steps carry dir="auto" (team-row.tsx): an Arabic goal in an English UI and the reverse are cut at their own end.
+   Their boxes hug their text, so they sit at the page's start whatever the text's own direction. */
+.tm-row[data-s="failed"] .tm-act { color: var(--danger-text); }
+.tm-row[data-kind="earlier"] .tm-name { font-weight: 400; color: var(--muted); }
+.tm-badge { flex: none; }
+
+/* Device: a fixed column on helper rows only (Vixi and the fold row have none, so their badge ends the row). The icon,
+   or from 900 px, when helpers run on paired computers, a chip on every helper row ("Vixi cloud" too). */
+.tm-dev { flex: none; display: inline-flex; align-items: center; justify-content: flex-end; width: 14px; color: var(--faint-text); }
+.tm-dev-chip { display: none; }
+@media (min-width: 900px) {
+  .tm[data-variant="dock"][data-devices] .tm-dev { width: 160px; } /* the run card chip's width (.sw-chip) */
+  .tm[data-variant="dock"][data-devices] .tm-dev-chip { display: inline-flex; }
+  .tm[data-variant="dock"][data-devices] .tm-dev-icon { display: none; }
+}
+
+/* ---------- sheet (and the inline card on phones): two-line rows ---------- */
+.tm[data-variant="sheet"] .tm-text { flex-direction: column; align-items: stretch; gap: 0; }
+.tm[data-variant="sheet"] .tm-name { max-width: 100%; font-size: var(--fs-14); line-height: 20px; }
+.tm[data-variant="sheet"] .tm-act { min-width: 0; line-height: 18px; }
+.tm[data-variant="sheet"] :is(.tm-name, .tm-act) { width: fit-content; max-width: 100%; }
+@media (max-width: 640px) {
+  .tm[data-variant="inline"] { --tm-h: 52px; }
+  .tm[data-variant="inline"] .tm-text { flex-direction: column; align-items: stretch; gap: 0; }
+  .tm[data-variant="inline"] .tm-name { font-size: var(--fs-14); line-height: 20px; }
+  .tm[data-variant="inline"] .tm-act { min-width: 0; line-height: 18px; }
+  .tm[data-variant="inline"] :is(.tm-name, .tm-act) { width: fit-content; max-width: 100%; }
+}
+
+/* ---------- inline: a helper's own helpers inside its chat ---------- */
+.tm[data-variant="inline"] { padding: 4px; border-radius: var(--r-lg); border: 1px solid var(--border); background: var(--surface); }
+/* Its helpers start at the card's edge: no chevron column when none of them can open, a tighter inset on phones. */
+.tm[data-variant="inline"][data-flat] .tm-chev { display: none; }
+@media (max-width: 640px) { .tm[data-variant="inline"] { --tm-pad: 8px; } }
+
+/* ---------- expand / collapse ---------- */
+/* Height glides (the system's .vx-collapse; leaving is shorter and eases in); the rows spring into place, staggered. */
+.tm-group.vx-collapse:not([data-open="true"]) { transition-duration: var(--t-2); transition-timing-function: var(--ease-in); }
+.tm-group > ul > .tm-item {
+  transition: opacity var(--t-3) var(--ease-out), transform var(--t-3) var(--ease-spring);
+  transition-delay: calc(min(var(--vx-i, 0), 8) * 40ms);
+}
+.tm-group:not([data-open="true"]) > ul > .tm-item {
+  opacity: 0; transform: translateY(-4px) scale(0.98);
+  transition: opacity var(--t-2) var(--ease-in), transform var(--t-2) var(--ease-in); transition-delay: 0s;
+}
+/* A closed group is gone once it has folded: no hit target, no accessible rows, nothing under its parent's row
+   (visibility flips after the fold, so the closing animation still shows; opening shows it at once). */
+.tm-group > ul { visibility: visible; transition: visibility 0s linear 0s; }
+.tm-group:not([data-open="true"]) > ul { visibility: hidden; transition: visibility 0s linear var(--t-2); }
+
+/* "Show all {count}" / "Show less": a quiet row aligned with the names. */
+.tm-more {
+  display: flex; align-items: center; width: 100%; height: var(--tm-h); border-radius: var(--r-sm);
+  padding-inline: calc(var(--tm-pad) + var(--tm-chev) + 24px) var(--tm-pad); font-size: var(--fs-13); color: var(--muted); text-align: start;
+  box-shadow: 0 -1px 0 transparent; -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--t-1) ease, color var(--t-1) ease, box-shadow var(--t-2) ease;
+}
+@media (hover: hover) { .tm-more:hover { background: var(--hover); color: var(--text); } }
+.tm-more[data-edge="true"] { box-shadow: 0 -1px 0 var(--border); border-start-start-radius: 0; border-start-end-radius: 0; }
+
+/* ---------- phone summary row ---------- */
+.tm-summary {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: var(--h-lg); padding: 0 12px; border-radius: var(--r-md);
+  font-size: var(--fs-13); line-height: 18px; color: var(--muted); text-align: start; -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--t-2) ease;
+  /* Its own paint layer: the row repaints whole inside the dock's opening clip (Android WebView drew half of it). */
+  isolation: isolate; contain: paint;
+}
+/* Its focus ring sits inside it, like the tree rows' (.tm-item): the dock's opening clip (.vx-collapse) ends flush with
+   the row, so the global ring (2 px outside) lost its bottom edge, e.g. once Escape closed the sheet and focus came back
+   here. Keyboard focus only (:focus-visible); a tap that closes the sheet brings focus back with no ring. */
+.tm-summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.tm-summary:active { background: var(--pressed); }
+.tm-summary[data-needs] { background: var(--warn-soft); }
+.tm-summary[data-needs]:active { background: linear-gradient(var(--pressed), var(--pressed)), var(--warn-soft); }
+.tm-summary-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+.tm-up { flex: none; width: 14px; height: 14px; color: var(--faint-text); transform: rotate(-90deg); }
+
+/* ---------- the helper tray (dock-detail.tsx; owner's brief 2026-11-25): one calm line per helper ---------- */
+/* code.css also has a global `.tm` (a timer chip, inline-flex): the tree is a block, so it takes its column's width and
+   its rows can shrink (in the sheet it sized itself to its widest row and ran off the screen). */
+.tm[data-variant] { display: block; }
+
+/* One mark per helper in a fixed 16 px box (spinner, check, cross, amber dot, ring), so every title lines up. */
+.tm-mark { flex: none; display: grid; place-items: center; width: 16px; height: 16px; color: var(--muted); }
+.tm-mark[data-s="running"] { color: var(--accent); }
+.tm-mark[data-s="done"] { color: var(--success); }
+.tm-mark[data-s="failed"] { color: var(--danger); }
+.tm-mark > .tm-dot { margin: 0; }
+
+/* Title and phrase are one line of text sharing the width: the ellipsis falls once, at the end. */
+.tm-text { display: block; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tm-name { display: inline; max-width: none; overflow: visible; }
+.tm-act { display: inline; min-width: 0; overflow: visible; text-overflow: clip; }
+.tm-act::before { content: "\00b7"; margin-inline: 6px; color: var(--faint-text); }
+/* The sheet and the phone put the phrase under the title: two lines, each cut at its own end. */
+.tm[data-variant="sheet"] .tm-text { overflow: visible; }
+.tm[data-variant="sheet"] :is(.tm-name, .tm-act) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tm[data-variant="sheet"] .tm-act::before { content: none; }
+@media (max-width: 640px) {
+  .tm[data-variant="inline"] .tm-text { overflow: visible; }
+  .tm[data-variant="inline"] :is(.tm-name, .tm-act) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tm[data-variant="inline"] .tm-act::before { content: none; }
+}
+
+/* The row's quiet end: cost (the only helper's), time from 10 s, Stop, details. */
+.tm-meta { flex: none; display: inline-flex; align-items: center; gap: 4px; }
+.tm-stats { display: inline-flex; align-items: center; gap: 8px; margin-inline-end: 4px; font-size: var(--fs-12); color: var(--faint-text); white-space: nowrap; }
+.tm-stats > span + span::before { content: "\00b7"; margin-inline-end: 8px; }
+.tm-stop { width: 28px; height: 28px; }
+.tm-detail-btn {
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-xs); color: var(--faint-text);
+  -webkit-tap-highlight-color: transparent; transition: color var(--t-1) ease, background-color var(--t-1) ease;
+}
+.tm-detail-btn > .ct-chev { transform: rotate(90deg); transition: transform var(--t-2) var(--ease-spring); }
+.tm-detail-btn[aria-expanded="true"] > .ct-chev { transform: rotate(-90deg); }
+@media (hover: hover) { .tm-detail-btn:hover { color: var(--text); background: var(--pressed); } }
+/* 44 px targets on touch (the row is 44 tall, so the buttons add no height). */
+@media (pointer: coarse) { .tm-stop, .tm-detail-btn { width: 44px; height: 44px; } .tm-meta { margin-inline-end: -8px; } }
+/* Stop shows when the pointer is on the row or focus is in it (a mouse), always on touch. */
+@media (hover: hover) and (min-width: 561px) {
+  .tm-stop { opacity: 0; transition: opacity var(--t-2) ease; }
+  .tm-row:hover .tm-stop, .tm-item:focus-within .tm-stop, .tm-stop:focus-visible, .tm-stop:disabled { opacity: 1; }
+}
+@media (max-width: 640px) { .tm-stats { display: none; } }
+@media (prefers-reduced-motion: reduce) { .tm-detail-btn > .ct-chev { transition: none; } }
+
+/* The tray's header (with more than one helper): "3 helpers · $0.12" and Stop all, quiet. */
+.tm-head { display: flex; align-items: center; gap: 8px; min-height: 28px; padding-inline: var(--tm-pad); font-size: var(--fs-12); color: var(--muted); }
+.tm-head-t { font-weight: 500; }
+.tm-head-s { color: var(--faint-text); }
+.tm-head-s::before { content: "\00b7"; margin-inline-end: 8px; }
+.tm-stopall-fold { margin-inline-start: auto; display: grid; }
+.tm-stopall-fold > span { overflow: hidden; display: block; }
+.tm-stopall-fold:not([data-open="true"]) { visibility: hidden; transition-duration: var(--t-2); }
+.tm-stopall { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; padding-inline: 8px; border-radius: var(--r-xs); font-size: var(--fs-12); font-weight: 500; color: var(--muted); transition: color var(--t-1) ease, background-color var(--t-1) ease; }
+@media (hover: hover) { .tm-stopall:hover:not(:disabled) { color: var(--text); background: var(--hover); } }
+@media (pointer: coarse) { .tm-head { min-height: 44px; } .tm-stopall { min-height: 44px; padding-inline: 12px; } }
+.tm[data-variant="sheet"] .tm-head { padding-inline: var(--tm-pad); }
+.tm-resume { padding: 4px var(--tm-pad) 0; }
+
+/* Details: in place under the row, the height glides (.vx-collapse); the text lines up with the title. */
+.tm-detail { min-width: 0; }
+.tm-detail-in { padding: 2px var(--tm-pad) 12px calc(var(--tm-pad) + var(--tm-chev) + 32px); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.tm-result { font-size: var(--fs-13); line-height: 20px; color: var(--text); overflow-wrap: anywhere; min-width: 0; }
+.tm .tm-result :is(p, li, td, th, blockquote) { font-size: var(--fs-13); line-height: 20px; }
+.tm .tm-result > :first-child { margin-top: 0; }
+.tm .tm-result :is(p, ul, ol, pre, blockquote) { margin-block: 0 8px; }
+.tm .tm-result > :last-child { margin-bottom: 0; }
+.tm .tm-result :is(ul, ol) { padding-inline-start: 18px; }
+.tm .tm-result :is(h1, h2, h3, h4) { margin: 0 0 6px; font-size: var(--fs-13); line-height: 20px; font-weight: 600; }
+.tm .tm-result :is(pre, code) { font-size: var(--fs-12); }
+.tm .tm-result pre { max-width: 100%; overflow-x: auto; }
+.tm-kicker { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 0 0 6px; font-size: var(--fs-12); font-weight: 500; color: var(--muted); }
+.tm-kicker-n { font-weight: 400; color: var(--faint-text); }
+.tm-add { color: var(--success-text, var(--success)); }
+.tm-del { color: var(--danger-text); }
+.tm-files { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.tm-files .sw-ref { max-width: 100%; }
+.tm-steps-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; margin-inline-start: -2px; font-size: var(--fs-12); font-weight: 500; color: var(--muted); -webkit-tap-highlight-color: transparent; }
+.tm-steps-btn > .ct-chev { transition: transform var(--t-2) var(--ease-spring); }
+.tm-steps-btn[aria-expanded="true"] > .ct-chev { transform: rotate(90deg); }
+[dir="rtl"] .tm-steps-btn > .ct-chev { transform: scaleX(-1); }
+[dir="rtl"] .tm-steps-btn[aria-expanded="true"] > .ct-chev { transform: scaleX(-1) rotate(90deg); }
+@media (hover: hover) { .tm-steps-btn:hover { color: var(--text); } }
+@media (pointer: coarse) { .tm-steps-btn { min-height: 44px; } }
+.tm-steps .sw-steps { padding-block: 4px 2px; }
+.tm-none { margin: 0; font-size: var(--fs-13); color: var(--muted); }
+.tm-detail-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (pointer: coarse) { .tm-detail-acts .btn { min-height: 44px; } }
+.tm[data-detail] .tm-scroll { max-height: 46dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+
+/* The chat on screen is the selected row: an accent bar and the name in ink. */
+.tm-row[data-current]::after { content: ""; position: absolute; inset-block: 6px; inset-inline-start: 0; width: 2px; border-radius: 2px; background: var(--accent); }
+.tm-row[data-current] .tm-name { color: var(--text); font-weight: 600; }
+.tm-row[data-root] .tm-name { font-weight: 600; color: var(--text); }

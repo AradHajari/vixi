@@ -1,0 +1,311 @@
+{
+"alternate_locations": {
+"servers": [
+{
+"server": "dn720500.ca.archive.org",
+"dir": "/0/items/Nosferatu_most_complete_version_93_mins."
+}
+],
+"workable": [
+{
+"server": "dn720500.ca.archive.org",
+"dir": "/0/items/Nosferatu_most_complete_version_93_mins."
+}
+]
+},
+"created": 1792761137,
+"d1": "dn800304.us.archive.org",
+"dir": "/0/items/Nosferatu_most_complete_version_93_mins.",
+"files": [
+{
+"name": "Nosferatu_1922_Symphony_of_Horror.avi",
+"source": "original",
+"format": "DivX",
+"title": "Nosferatu, A Symphony or Horror",
+"md5": "7b7fd778cf7ae3de3f4233f4ad334899",
+"mtime": "1176196390",
+"size": "916378678",
+"crc32": "f5d2e851",
+"sha1": "4970c679391a0512dee1cf4caa411e68bc3375f8",
+"length": "5601.82",
+"height": "480",
+"width": "640"
+},
+{
+"name": "Nosferatu_1922_Symphony_of_Horror.gif",
+"source": "derivative",
+"format": "Animated GIF",
+"original": "Nosferatu_1922_Symphony_of_Horror.avi",
+"md5": "acd38d6d8628228dfc14351d37fe0d24",
+"mtime": "1227858391",
+"size": "416550",
+"crc32": "45da9b10",
+"sha1": "9b3c63a14d0be307922914559de60f7464cda958"
+},
+{
+"name": "Nosferatu_1922_Symphony_of_Horror.ogv",
+"source": "derivative",
+"format": "Ogg Video",
+"original": "Nosferatu_1922_Symphony_of_Horror.avi",
+"md5": "eed26adac8107b3a0ec38bb9b9328826",
+"mtime": "1227872781",
+"size": "401195646",
+"crc32": "97d960d0",
+"sha1": "66ae5c477daeb7ec90d55bf0f249918e1f10df70",
+"length": "5601.8",
+"height": "304",
+"width": "400"
+},
+{
+"name": "Nosferatu_1922_Symphony_of_Horror_512kb.mp4",
+"source": "derivative",
+"format": "512Kb MPEG4",
+"original": "Nosferatu_1922_Symphony_of_Horror.avi",
+"md5": "a4431610b833b79ff673681f47e0cc06",
+"mtime": "1227868408",
+"size": "395416378",
+"crc32": "72cc33b6",
+"sha1": "6eead48dc8e9a0a23c7e39d8dcdb043d0e9eb14a",
+"length": "5601.8",
+"height": "240",
+"width": "320"
+},
+{
+"name": "Nosferatu_most_complete_version_93_mins._archive.torrent",
+"source": "metadata",
+"btih": "0ccc3269d04dc06f16a17237c61e535123c1503d",
+"mtime": "1789380374",
+"size": "35116",
+"md5": "9e4c79185ca0b2971e952cff11fc1f80",
+"crc32": "761b8709",
+"sha1": "96d71f40351bf851c597c39c7a7a97f06e8496e6",
+"format": "Archive BitTorrent"
+},
+{
+"name": "Nosferatu_most_complete_version_93_mins._files.xml",
+"source": "metadata",
+"format": "Metadata",
+"md5": "7c6002270821661134aa9efd438efa7b",
+"summation": "md5"
+},
+{
+"name": "Nosferatu_most_complete_version_93_mins._meta.xml",
+"source": "metadata",
+"format": "Metadata",
+"mtime": "1789380355",
+"size": "4299",
+"md5": "577e5c7428688406a238e00f4441efc7",
+"crc32": "2114866b",
+"sha1": "1375efe76e3583389225df61981f91a5082ae521"
+},
+{
+"name": "Nosferatu_most_complete_version_93_mins._reviews.xml",
+"source": "metadata",
+"format": "Metadata",
+"mtime": "1789380355",
+"size": "8868",
+"md5": "1c5001ceded4f084d39157c12f937377",
+"crc32": "c5276cf4",
+"sha1": "879876dd74ca1c0e4c33766d3958cb47415e7639"
+},
+{
+"name": "__ia_thumb.jpg",
+"source": "original",
+"mtime": "1789380356",
+"size": "5478",
+"md5": "a1eb166e74363896b47524a1397c5b20",
+"crc32": "0fd2179e",
+"sha1": "35cd70338c455e66615140b6d275c57a8a8f4448",
+"format": "Item Tile",
+"rotation": "0"
+}
+],
+"files_count": 103,
+"item_last_updated": 1789380374,
+"item_size": 1714073183,
+"metadata": {
+"identifier": "Nosferatu_most_complete_version_93_mins.",
+"title": "Nosferatu, eine Symphonie des Grauens (A Symphony of Horror)",
+"creator": "Enrico Dieckmann & Albin Grau",
+"mediatype": "movies",
+"description": "This is the most complete version available (just over 93 minutes) as this movie was demanded by Bram Stokers widow to be destroyed after winning 2 lawsuits in the mid & late 1920's. Tinted scenes and beautiful quality.  I have seen the current version here at archive.org and decided to post this one as it is of much better video quality, although the music is a nit hokey.  Enjoy this classic horror with the very creepy Max Schrek as the (IMHO) best vampire ever to waltz across the silver screen.\n\n\n(IMDB.COM Description)\nAn unauthorized production of Bram Stoker's work (The legal heirs didn't give their permission), so the names had to be changed. But this wasn't enough: The widow of Bram Stoker won two lawsuits (1924 and 1929) in which she demanded the destruction of all copies of the movie, however happily copies of it were already too widespread to destroy them all. Later, Universal studios could break her resistance against this movie. Count Orlok's move to Wisburg (Obviously the real \"Wismar\") brings the plague traceable to his dealings with the Realtor Thomas Hutter, and the Count's obsession with Hutter's wife, Ellen the only one with the power to end the evil.\n\nDVD Empire Description\n\nA Symphony Of Horror\n\nA long time ago in middle Europe, a decrepit, forbidding castle stood... Casting an ominous shadow over the townspeople who dare not look upon it, the unholy dwelling is home to one Count Orlok (Max Schreck) , an undead night creature with a taste for human blood.\n\nInto this picture steps Hutter, an unwary traveler who visits the Count. He carries with him the deed for a property Orlock wishes to buy in Hutter's home town of Wisborg.\n\nThat night, in preparation for the long sea voyage ahead, the vampire hastily loads his coffin aboard ship and waits...\n\nOnce at sea, Orlock bares his fangs and upon arrival in Wisborg, leaves behind a floating morgue. Now, preparing to feast on the citizens, the cadaveous Count, prowls the darkness as the eerie Nosferatu.",
+"date": "1922",
+"year": "1922",
+"subject": "bram; stoker; dracula; orlek; Fantasy; Horror; Thriller; Nosferatu",
+"publicdate": "2007-04-10 12:10:56",
+"addeddate": "2007-04-10 12:10:12",
+"uploader": "someone@example.com",
+"updater": [
+"thebeaf",
+"thebeaf"
+],
+"updatedate": [
+"2007-04-10 12:38:26",
+"2007-04-10 17:29:12"
+],
+"director": "F.W. Murnau",
+"publisher": "Universal Studios (?)",
+"sound": "Silent (Soundtrack)",
+"color": "Black & White (Tinted)",
+"runtime": "1:33.13",
+"segments": "Act 1:\nOpening Titles\nAn Unholy Assignment\nAn Eager Traveler\nApproaching Castle Orlok\n\nAct 2:\nRepast with the Count\nUnfinished Business\nHutter Bears Witness\n\nAct 3:\nEvil Encroacheth\nA Man of Silence\nA Wife's Hope\nThe Death Ship\n\nAct 4:\nThe Master is Near\nFate of Empusa\nThe Coming Plague\n\nAct 5:\nEllen Undaunted\nThe Scapegoat\nInvitation to a Vampire",
+"credits": "Max Schreck...Graf Orlok\nGustav von Wangenheim...Hutter (as Gustav v. Wangenheim)\nGreta Schr\u00f6der...Ellen Hutter, seine Frau (as Greta Schroeder)\nAlexander Granach...Knock, ein H\u00e4usermakler\nGeorg H. Schnell...Westenra, Harkers Freund (as G.H. Schnell)\nRuth Landshoff...Lucy, Westenras Frau\nJohn Gottowt...Professor Bulwer, ein Paracelsianer\nGustav Botz...Professor Sievers, der Stadtartzt\nMax Nemetz...K\u00e4pit\u00e4n der Demeter\nWolfgang Heinz...Matrose 1\nAlbert Venohr...Matrose 2\nEric van Viele...Sailor\nKarl Etlinger...(uncredited)\nGuido Herzfeld...Wirt (uncredited)\nFanny Schreck...Krankenschwester im Hospital (uncredited)\nHardy von Francois...Artzt im Hospital (uncredited)\nHeinrich Witte...(uncredited)",
+"language": "English Titles (silent)",
+"collection": [
+"silent_films",
+"SciFi_Horror",
+"feature_films",
+"moviesandfilms"
+],
+"backup_location": "ia903600_33"
+},
+"reviews": [
+{
+"reviewbody": "I have not watched this version before. \u00bfCan be uploaded to other hosts as Google Video?",
+"reviewtitle": "Nosferatu",
+"reviewer": "Dioneo",
+"reviewdate": "2007-06-11 12:04:31",
+"createdate": "2007-06-11 12:04:31",
+"stars": "4"
+},
+{
+"reviewbody": "I loved this movie. Creepy dark and the makeup was great. The facial expressions and body language by Hutter and his wife and Hutter's boss were almost as creepy as Nosferatu himself. I am so glad that this film wasn't destroyed. It's a classic and I give it  a 5. Thank you for it.",
+"reviewtitle": "Nosferatu",
+"reviewer": "Gregoreuo",
+"reviewdate": "2007-07-03 08:55:18",
+"createdate": "2007-07-03 08:55:18",
+"stars": "5"
+},
+{
+"reviewbody": "I have always wanted to see \"Nosferatu\".  Fragmented versions of it circulated in the 60's during the Underground Film era.  I watched this version which seems complete with fascination.  Bram Soker's original vampire character, Dracula, was a deal more complex than either the Max Schreck or Bela Lugosi versions.  Read the book.\n\nWillem Dafoe does a crdible job of recreating the Schreck version in an otherwise forgettable movie,\"Shadow of the Vampire\" which was made around 2000.",
+"reviewtitle": "Nosferatu-Dracula",
+"reviewer": "Johann38",
+"reviewdate": "2007-11-23 16:34:48",
+"createdate": "2007-11-23 16:34:48",
+"stars": "5"
+},
+{
+"reviewbody": "Kino DVD rip. Still under copyright :( You can see copyright notice at the end of the movie. I think it's about restoration and new music score. I know this film is brilliant, a true masterpiece, but a copyrighted version shouldn't be avalible on IA. There are other versions of Nosferatu here, and they are Public Domain. Maybe not so complete and true to the orginal, but free for all. And for film itself 5 stars!",
+"reviewtitle": "Nosferatu",
+"reviewer": "Pykman",
+"reviewdate": "2008-06-10 16:05:03",
+"createdate": "2008-06-10 16:05:03",
+"stars": "0"
+},
+{
+"reviewbody": "this is under copyright and should be removed they already removed metropolis and this is way past due",
+"reviewtitle": "under copyright",
+"reviewer": "dracula lugosi",
+"reviewdate": "2008-10-23 01:09:15",
+"createdate": "2008-10-23 01:09:15",
+"stars": "5"
+},
+{
+"reviewbody": "Besides being under copyright, this is the worst version of Nosferatu my eyes have had the misfortune of seeing. This is far from a \"restoration\" and is actually a \"redo.\" A bad one at that!\n\nThe intertitles are bright green and in cursive. I can understand including intertitles which were previously missing or lost, but they have added words or changed sentences entirely from the original intertitles. \n\nTinting which is normally subtle to convey time of day, the difference between inside and outside, or emotion is completely over done. It is not pleasant viewing. I describe the tinting as Crayola Yellow instead of Sepia, Deep Cinnamon Red instead of soft pink. Dennim blue like when you mix 1/8 cup Mrs.Stewart's Bluing to one gallon of water instead of a nice soft blue.\n\nA period soundtrack would have been nice. Having a woman moan on the soundtrack while Nina sits up from a frightening dream was just pathetic.  \n\nI give 1 star for the \"restoration\" as it completely ruined the movie, otherwise it is an excellent move. I want to thank the person who uploaded it though, I now know I will never buy a film from Kino. There are far better and cleaner public domain versions. I think this one is the best http://www.archive.org/details/nosferatu",
+"reviewtitle": "Just Awful!",
+"reviewer": "bryanf37",
+"reviewdate": "2009-01-16 06:16:28",
+"createdate": "2009-01-16 06:16:28",
+"stars": "1"
+},
+{
+"reviewbody": "The way the film itself looks is pretty close to the original German version...\n\nI do agree with you on the music, Awful! Glad I've got the \"(The Ultimate Two-Disc Edition)\", that includes the original score.\n\n-\none star- Under Copyright.",
+"reviewtitle": "To bryanf37-",
+"reviewer": "Justmakeacopy",
+"reviewdate": "2009-01-16 23:19:34",
+"createdate": "2009-01-16 23:19:34",
+"stars": "1"
+},
+{
+"reviewbody": "The production company is actually Prana Films and no Universal Studios,because it's a German film,  you can find that in Wikipedia.( I finally saw the moment that Ellen says \"why you killed those flowers?\" I couldn't see it in other versions, thank you!!)",
+"reviewtitle": "production company",
+"reviewer": "sunnefo",
+"reviewdate": "2009-06-14 16:34:29",
+"createdate": "2009-06-14 16:34:29",
+"stars": "0"
+},
+{
+"reviewbody": "NO MORE VAMPIRE MOVIES!!!!!!!!!",
+"reviewtitle": "It's Evil",
+"reviewer": "someone@example.com",
+"reviewdate": "2009-12-01 23:54:05",
+"createdate": "2009-12-01 23:54:05",
+"stars": "5"
+},
+{
+"reviewbody": "NO VAMPIRE MOVIES!!!!",
+"reviewtitle": "Yeah It's To Evil",
+"reviewer": "someone@example.com",
+"reviewdate": "2009-12-01 23:55:46",
+"createdate": "2009-12-01 23:55:46",
+"stars": "5"
+},
+{
+"reviewbody": "I downloaded this film in hope to get a copy of Nosferatu, colored or should I say tinted, but I hate the titles. I can not read them. And I liked the wording of the titles in the black in white version, but I hate seeing day as night. The blue does look good. The moaning in the music was ... unexpected. But the singer's singing during the credits gave it eerie feel to the opening titles. But if only someone can take the tint from this download and add the titles from the other version. This is Matt from mattshotspot. (http://www.youtube.com/user/mattshotspot)",
+"reviewtitle": "Matt's Hot Spot presents: Nosferatu rant",
+"reviewer": "mattshotspot",
+"reviewdate": "2009-12-15 22:42:14",
+"createdate": "2009-12-15 22:42:14",
+"stars": "2"
+},
+{
+"reviewbody": "i've seen different versions of this, but not this version! LOVE the extra scenes! title cards 2. \n\n\nwith that said: ditto to what every1 said about the music! ive heard way better then this! & yeah ellens \"voice\" where she cries out with the doc by her side should not of been there! that was awful even laughable.\n\n\nbut again love this longer version!",
+"reviewtitle": "I LOVE NOSFERATU!",
+"reviewer": "babe917",
+"reviewdate": "2009-12-28 10:16:20",
+"createdate": "2009-12-28 10:16:20",
+"stars": "5"
+},
+{
+"reviewbody": "Unfortunately, the picture quality is way too choppy.",
+"reviewtitle": "Poor picture quality.",
+"reviewer": "fleabag2",
+"reviewdate": "2011-11-30 00:54:44",
+"createdate": "2011-11-30 00:54:44",
+"stars": "1"
+},
+{
+"reviewbody": "First time I have seen this film. It was good, quality was ok. But what do we expect from a 91 year old movie. Great",
+"reviewtitle": "Good movie",
+"reviewer": "someone@example.com",
+"reviewdate": "2013-09-18 23:34:26",
+"createdate": "2013-09-18 23:34:26",
+"stars": "5"
+},
+{
+"reviewbody": "the new music is lousy--can't believe they changed the original--what a mistake",
+"reviewtitle": "music",
+"reviewer": "pepe la moka",
+"reviewer_itemname": "@pepe_la_moka",
+"reviewdate": "2020-04-24 17:21:16",
+"createdate": "2020-04-24 17:21:16",
+"stars": "1"
+},
+{
+"reviewtitle": "The devil in my blues",
+"reviewbody": "\ud83d\udda4\ud83d\udda4\ud83d\udda4\ud83c\udf7b",
+"stars": "5",
+"reviewer": "-The devil in my blues- Fra demoni e fantasmi il mio blues di predisposizione punk. ",
+"reviewdate": "2026-09-14 10:05:43",
+"createdate": "2026-09-14 10:05:43",
+"reviewer_itemname": "@the_devil_in_my_blues_"
+}
+],
+"server": "dn800304.us.archive.org",
+"simplelists": {
+"solo_manifest": {
+"solo_manifest_dn800304": {
+"sys_changed_by": {
+"source": "task",
+"task_id": "5426040506"
+},
+"sys_last_changed": "2026-06-09 01:58:29.901354"
+}
+}
+},
+"solo": true,
+"uniq": 452137264,
+"workable_servers": [
+"dn800304.us.archive.org"
+]
+}

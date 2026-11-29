@@ -1,0 +1,8 @@
+# Added by install.sh (COMPOSE_FILE in .env) when you give it a domain: Caddy gets ports 80 and 443 on every interface and
+# a certificate for VIXI_SITE_ADDRESS. Nothing else is ever published.
+services:
+  caddy:
+    ports: !override
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"

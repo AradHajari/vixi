@@ -1,0 +1,261 @@
+/*
+  Vixi design system: the one set of scales and primitives every screen uses (web, desktop, phones, extension).
+  Spec and usage rules: docs/design/SYSTEM.md. Colours live in globals.css; this file owns shape, size, depth, motion
+  and the shared controls. Area stylesheets (chat.css, app.css, live.css...) lay things out; they do not define new
+  radii, shadows, durations, button looks or popover looks.
+*/
+@layer properties, theme, base, components, utilities;
+
+:root {
+  /* Shape: five radii. Controls 10, menu rows 8, cards 16, large surfaces 20, sheets 28. */
+  --r-xs: 6px; --r-sm: 8px; --r-md: 10px; --r-lg: 16px; --r-xl: 20px; --r-2xl: 28px; --r-full: 999px;
+  /* Control heights. 28 = chips inside a surface, 36 = default, 44 = main actions and every touch target. */
+  --h-sm: 28px; --h-md: 36px; --h-lg: 44px;
+  /* Column widths. --col: chat thread and composer (always the same). --page: settings-like pages. --page-wide: grids. */
+  --col: 760px; --page: 760px; --page-wide: 1080px;
+  /* Motion. One curve to arrive, one to leave, one soft spring for small things that pop (send button, checks, toggles). */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --t-1: 120ms; --t-2: 200ms; --t-3: 320ms; --t-4: 480ms;
+  /* Depth: three levels. 1 = resting card, 2 = popover and floating controls, 3 = modal sheets. */
+  --e-1: 0 0 0 1px var(--hairline), 0 1px 2px rgb(11 11 16 / 0.04);
+  --e-2: 0 0 0 1px var(--hairline), 0 2px 6px -2px rgb(11 11 16 / 0.08), 0 12px 32px -8px rgb(11 11 16 / 0.18);
+  --e-3: 0 0 0 1px var(--hairline), 0 8px 20px -6px rgb(11 11 16 / 0.12), 0 32px 80px -16px rgb(11 11 16 / 0.32);
+  --hairline: rgb(11 11 16 / 0.08);
+  --hover: rgb(11 11 16 / 0.05);
+  --pressed: rgb(11 11 16 / 0.09);
+  --scrim: rgb(11 11 16 / 0.28);
+  /* Floating surfaces (menus, popovers, toasts): paper in light, a raised neutral in dark. */
+  --float: #ffffff;
+  --focus-ring: 0 0 0 3px color-mix(in oklab, var(--accent) 28%, transparent);
+}
+[data-theme="dark"] {
+  --e-1: 0 0 0 1px var(--hairline);
+  --e-2: 0 0 0 1px var(--hairline), 0 12px 32px -8px rgb(0 0 0 / 0.7);
+  --e-3: 0 0 0 1px var(--hairline), 0 32px 80px -16px rgb(0 0 0 / 0.85);
+  --hairline: rgb(255 255 255 / 0.1);
+  --hover: rgb(255 255 255 / 0.07);
+  --pressed: rgb(255 255 255 / 0.12);
+  --scrim: rgb(0 0 0 / 0.6);
+  --float: #1c1c23;
+}
+
+@layer components {
+  /* ── Buttons ───────────────────────────────────────────────────────────────
+     One family. Primary = ink (one per view). Secondary = soft fill. Ghost = text until hovered. Danger = red.
+     Green is never a button colour: it only marks things that are done. */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--h-md); padding: 0 14px;
+    border-radius: var(--r-md); font-size: var(--fs-14); font-weight: 550; letter-spacing: -0.006em; line-height: 1; white-space: nowrap;
+    user-select: none; -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--t-1) ease, color var(--t-1) ease, box-shadow var(--t-2) var(--ease-out), transform var(--t-1) var(--ease-out), opacity var(--t-1) ease;
+  }
+  .btn:active:not(:disabled) { transform: scale(0.97); }
+  .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--fill); color: var(--fill-fg); }
+  .btn-primary:hover:not(:disabled) { background: color-mix(in oklab, var(--fill) 86%, var(--bg)); }
+  .btn-secondary { background: var(--hover); color: var(--text); }
+  .btn-secondary:hover:not(:disabled) { background: var(--pressed); }
+  .btn-ghost { background: transparent; color: var(--muted); }
+  .btn-ghost:hover:not(:disabled) { background: var(--hover); color: var(--text); }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-danger:hover:not(:disabled) { background: color-mix(in oklab, var(--danger) 88%, black); }
+  .btn-danger-outline { background: transparent; color: var(--danger-text); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--danger) 40%, transparent); }
+  .btn-danger-outline:hover:not(:disabled) { background: var(--danger-soft); }
+  .btn-sm { min-height: var(--h-sm); padding: 0 10px; gap: 6px; border-radius: var(--r-sm); font-size: var(--fs-13); }
+  .btn-lg { min-height: var(--h-lg); padding: 0 20px; border-radius: 12px; font-size: var(--fs-15); }
+  .btn-block { width: 100%; }
+  @media (pointer: coarse) { .btn:not(.btn-sm) { min-height: var(--h-lg); } }
+
+  /* Icon button: a square ghost control. 32 by default, 28 inside dense rows, 36 in headers; the tap target is 44 (.hit). */
+  .icon-btn {
+    position: relative; display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--r-sm); color: var(--muted);
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--t-1) ease, color var(--t-1) ease, transform var(--t-1) var(--ease-out);
+  }
+  .icon-btn::before { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+  .icon-btn:hover:not(:disabled), .icon-btn[aria-expanded="true"], .icon-btn[aria-pressed="true"] { background: var(--hover); color: var(--text); }
+  .icon-btn:active:not(:disabled) { transform: scale(0.92); }
+  .icon-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .icon-btn-sm { width: 28px; height: 28px; border-radius: var(--r-xs); }
+  .icon-btn-lg { width: 36px; height: 36px; border-radius: var(--r-md); }
+  .icon-btn > svg { width: 18px; height: 18px; }
+  .icon-btn-sm > svg { width: 16px; height: 16px; }
+
+  /* Chip: a quiet labelled control that opens a menu or toggles (composer options, filters). Text, optional 16 px icon. */
+  .chip {
+    position: relative; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: var(--r-sm); flex: none; max-width: 100%;
+    font-size: var(--fs-13); font-weight: 500; letter-spacing: -0.003em; color: var(--muted); white-space: nowrap; -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--t-1) ease, color var(--t-1) ease, transform var(--t-1) var(--ease-out);
+  }
+  .chip::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, 44px); transform: translateY(-50%); }
+  .chip:hover:not(:disabled), .chip[aria-expanded="true"] { background: var(--hover); color: var(--text); }
+  .chip:active:not(:disabled) { transform: scale(0.97); }
+  .chip[aria-pressed="true"], .chip[data-on="true"] { background: var(--accent-soft); color: var(--accent-strong); }
+  .chip > svg { width: 16px; height: 16px; flex: none; }
+  .chip-caret { width: 10px !important; height: 10px !important; opacity: 0.6; margin-inline-start: -1px; transition: transform var(--t-2) var(--ease-out); }
+  .chip[aria-expanded="true"] .chip-caret { transform: rotate(180deg); }
+  /* Filter chips in a row (Files, Connections, Activity): outlined at rest, ink when picked. */
+  .chip-filter { box-shadow: inset 0 0 0 1px var(--border); border-radius: var(--r-full); padding: 0 12px; }
+  .chip-filter[aria-pressed="true"], .chip-filter[aria-selected="true"], .chip-filter[aria-checked="true"] { background: var(--fill); color: var(--fill-fg); box-shadow: none; }
+
+  /* ── Menus and popovers ────────────────────────────────────────────────────
+     Every floating list looks like this: paper surface, hairline, level-2 depth, 14 px corners, 36 px rows. */
+  .menu {
+    z-index: var(--z-popover); min-width: 200px; max-width: min(360px, calc(100vw - 16px)); padding: 6px; border-radius: 14px;
+    background: var(--float); box-shadow: var(--e-2); color: var(--text);
+  }
+  .menu-item {
+    display: flex; width: 100%; align-items: center; gap: 10px; min-height: var(--h-md); padding: 7px 10px; border-radius: var(--r-sm);
+    font-size: var(--fs-14); line-height: 20px; color: var(--text); text-align: start; outline: none; -webkit-tap-highlight-color: transparent;
+    transition: background-color 80ms ease;
+  }
+  .menu-item:hover, .menu-item:focus-visible, .menu-item[data-active="true"] { background: var(--hover); }
+  .menu-item:active { background: var(--pressed); }
+  .menu-item:disabled, .menu-item[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
+  .menu-item > svg, .menu-icon { width: 18px; height: 18px; flex: none; color: var(--muted); display: inline-grid; place-items: center; }
+  .menu-item-danger, .menu-item-danger > svg, .menu-item-danger .menu-icon { color: var(--danger-text); }
+  .menu-hint { display: block; margin-top: 1px; font-size: var(--fs-12); line-height: 16px; color: var(--muted); font-weight: 400; }
+  .menu-kbd { margin-inline-start: auto; font-size: var(--fs-12); color: var(--faint-text); font-variant-numeric: tabular-nums; }
+  .menu-check { margin-inline-start: auto; width: 16px; height: 16px; flex: none; color: var(--text); }
+  .menu-sep { height: 1px; margin: 6px 10px; background: var(--border); }
+  .menu-label { padding: 8px 10px 4px; font-size: var(--fs-12); font-weight: 500; color: var(--faint-text); }
+  .menu-note { padding: 6px 10px 6px; font-size: var(--fs-12); line-height: 16px; color: var(--faint-text); }
+  @media (pointer: coarse) { .menu-item { min-height: var(--h-lg); } }
+  /* Motion for anything that pops from a trigger: data-state="open|closed", transform-origin set by the placement. */
+  .pop { transition: opacity var(--t-1) ease, transform var(--t-2) var(--ease-out); }
+  .pop[data-state="closed"] { opacity: 0; transform: translateY(4px) scale(0.97); pointer-events: none; transition-duration: var(--t-1); transition-timing-function: var(--ease-in); }
+
+  /* ── Segmented control ─────────────────────────────────────────────────────
+     .seg holds equal options and one .seg-thumb; set --n (count) and --i (picked index) on .seg. */
+  .seg { position: relative; display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); padding: 2px; border-radius: var(--r-md); background: var(--hover); }
+  .seg-thumb {
+    position: absolute; inset-block: 2px; inset-inline-start: 2px; width: calc((100% - 4px) / var(--n, 2)); border-radius: var(--r-sm);
+    background: var(--float); box-shadow: 0 0 0 0.5px var(--hairline), 0 1px 3px rgb(11 11 16 / 0.12);
+    transform: translateX(calc(var(--i, 0) * 100%)); transition: transform var(--t-3) var(--ease-out);
+  }
+  [dir="rtl"] .seg-thumb { transform: translateX(calc(var(--i, 0) * -100%)); }
+  [data-theme="dark"] .seg-thumb { background: #3a3a44; box-shadow: none; }
+  .seg-opt {
+    position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px; padding: 0 12px; border-radius: var(--r-sm);
+    font-size: var(--fs-13); font-weight: 500; color: var(--muted); white-space: nowrap; transition: color var(--t-2) ease;
+  }
+  .seg-opt[aria-checked="true"], .seg-opt[aria-selected="true"], .seg-opt[aria-pressed="true"] { color: var(--text); }
+  .seg-opt > svg { width: 15px; height: 15px; }
+  /* Dynamic Type (lib/dynamic-type.ts): a labelled option keeps its words, not its icon, and never spills over its neighbour. */
+  :root[data-type-scaled] .seg-opt:has(> .seg-label) { min-width: 0; }
+  :root[data-type-scaled] .seg-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  :root[data-type-scaled] .seg-opt:has(> .seg-label) { padding-inline: 2px; font-size: calc(var(--fs-13) * 0.8); }
+  :root[data-type-scaled] .seg-opt:has(> .seg-label) > svg { display: none; }
+  @media (pointer: coarse) { .seg-opt { min-height: 40px; } }
+
+  /* ── Surfaces ──────────────────────────────────────────────────────────────*/
+  .card { border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--border); }
+  .card-raised { border-radius: var(--r-lg); background: var(--float); box-shadow: var(--e-1); border: 0; }
+  /* Grouped list (Settings on iOS): rows in one card, hairlines between that start after the icon. */
+  .group { border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--border); overflow: hidden; }
+  .group-row { position: relative; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 16px; font-size: var(--fs-14); }
+  .group-row + .group-row::before { content: ""; position: absolute; top: 0; inset-inline: 16px 0; height: 1px; background: var(--border); }
+  a.group-row, button.group-row { width: 100%; text-align: start; transition: background-color var(--t-1) ease; }
+  a.group-row:hover, button.group-row:hover { background: var(--hover); }
+  .group-title { font-weight: 500; color: var(--text); line-height: 20px; }
+  .group-detail { font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
+  .group-value { margin-inline-start: auto; flex: none; font-size: var(--fs-14); color: var(--muted); }
+  /* Icon tile: the small rounded square that carries a glyph in rows, cards and tool steps. */
+  .tile { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--r-sm); background: var(--hover); color: var(--text); }
+  .tile > svg { width: 18px; height: 18px; }
+  .tile-sm { width: 24px; height: 24px; border-radius: var(--r-xs); }
+  .tile-sm > svg { width: 14px; height: 14px; }
+  .tile-lg { width: 44px; height: 44px; border-radius: 12px; }
+  .tile-lg > svg { width: 22px; height: 22px; }
+
+  /* ── Fields ────────────────────────────────────────────────────────────────*/
+  .input, .select, .textarea {
+    width: 100%; min-height: var(--h-lg); padding: 10px 14px; border-radius: 12px; background: var(--surface); color: var(--text);
+    border: 1px solid var(--border-strong); font-size: var(--fs-15); line-height: 22px; outline: none;
+    transition: border-color var(--t-2) var(--ease-out), box-shadow var(--t-2) var(--ease-out), background-color var(--t-2) ease;
+  }
+  .input::placeholder, .textarea::placeholder { color: var(--faint); }
+  .input:hover, .select:hover, .textarea:hover { border-color: color-mix(in oklab, var(--text) 30%, var(--border-strong)); }
+  .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); box-shadow: var(--focus-ring); }
+  .input[aria-invalid="true"], .textarea[aria-invalid="true"] { border-color: var(--danger); }
+  .input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px var(--danger-soft); }
+  .input-sm { min-height: var(--h-md); padding: 6px 12px; font-size: var(--fs-14); border-radius: var(--r-md); }
+  .select {
+    appearance: none; -webkit-appearance: none; padding-inline-end: 36px; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2386868b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-size: 16px; background-position: right 12px center;
+  }
+  [dir="rtl"] .select { background-position: left 12px center; }
+  .label { display: block; margin-bottom: 6px; font-size: var(--fs-13); font-weight: 500; color: var(--text); }
+  .field-help { margin-top: 6px; font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
+  /* Search field: soft fill, no border, icon inside. */
+  .search { display: flex; align-items: center; gap: 8px; min-height: var(--h-md); padding: 0 12px; border-radius: var(--r-md); background: var(--hover); color: var(--muted); transition: box-shadow var(--t-2) var(--ease-out), background-color var(--t-2) ease; }
+  .search:focus-within { background: var(--surface); box-shadow: inset 0 0 0 1px var(--accent), var(--focus-ring); }
+  .search > input { flex: 1; min-width: 0; background: transparent; outline: none; font-size: var(--fs-14); color: var(--text); }
+  .search > input::placeholder { color: var(--faint-text); }
+  .search > svg { width: 16px; height: 16px; flex: none; }
+
+  /* ── Small parts ───────────────────────────────────────────────────────────*/
+  .badge { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: var(--r-full); font-size: var(--fs-12); font-weight: 550; white-space: nowrap; background: var(--hover); color: var(--muted); }
+  .badge-accent { background: var(--accent-soft); color: var(--accent-strong); }
+  .badge-success { background: var(--success-soft); color: var(--success-text); }
+  .badge-warn { background: var(--warn-soft); color: color-mix(in oklab, var(--warn) 45%, var(--text)); } /* QA-143: AA on warn-soft */
+  .badge-danger { background: var(--danger-soft); color: var(--danger-text); }
+  .kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 5px; background: var(--hover); font: 500 11px/1 var(--font-sans); color: var(--muted); }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+  .divider { height: 1px; background: var(--border); border: 0; }
+  .link { color: var(--accent); text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 35%, transparent); text-underline-offset: 3px; transition: text-decoration-color var(--t-1) ease; }
+  .link:hover { text-decoration-color: currentColor; }
+
+  /* Page frame for every non-chat screen: same top padding, same width, same title block. */
+  .page { width: 100%; max-width: calc(var(--page) + 2 * var(--gutter)); margin-inline: auto; padding: 40px var(--gutter) 96px; }
+  .page-wide { max-width: calc(var(--page-wide) + 2 * var(--gutter)); }
+  .page-title { font-family: var(--font-display); font-size: var(--fs-28); line-height: 34px; font-weight: 650; letter-spacing: -0.022em; }
+  .page-lead { margin-top: 6px; max-width: 56ch; font-size: var(--fs-15); line-height: 22px; color: var(--muted); text-wrap: pretty; }
+  .section-title { font-size: var(--fs-13); font-weight: 600; color: var(--muted); letter-spacing: -0.003em; margin: 32px 0 8px; padding-inline: 4px; }
+  @media (max-width: 767.98px) { .page { padding-top: 20px; } .page-title { font-size: var(--fs-24); line-height: 30px; } }
+}
+
+/* ── Motion library ──────────────────────────────────────────────────────────
+   Entrances are opacity + a small transform, never layout. Use these names; do not write new keyframes for the same idea. */
+@keyframes vx-fade { from { opacity: 0; } }
+@keyframes vx-rise { from { opacity: 0; transform: translate3d(0, 8px, 0); } }
+@keyframes vx-pop { from { opacity: 0; transform: scale(0.94); } }
+@keyframes vx-slide-up { from { transform: translate3d(0, 100%, 0); } }
+@keyframes vx-spin { to { transform: rotate(360deg); } }
+@keyframes vx-sheen { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes vx-breathe { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+.vx-fade { animation: vx-fade var(--t-3) var(--ease-out) both; }
+.vx-rise { animation: vx-rise var(--t-3) var(--ease-out) both; }
+.vx-pop { animation: vx-pop var(--t-2) var(--ease-spring) both; }
+/* Children arrive one after another (lists, card grids, starter tiles): 40 ms apart, capped. */
+.vx-stagger > * { animation: vx-rise var(--t-3) var(--ease-out) both; animation-delay: calc(min(var(--vx-i, 0), 8) * 40ms); }
+.vx-stagger > :nth-child(2) { --vx-i: 1; } .vx-stagger > :nth-child(3) { --vx-i: 2; } .vx-stagger > :nth-child(4) { --vx-i: 3; }
+.vx-stagger > :nth-child(5) { --vx-i: 4; } .vx-stagger > :nth-child(6) { --vx-i: 5; } .vx-stagger > :nth-child(7) { --vx-i: 6; }
+.vx-stagger > :nth-child(n + 8) { --vx-i: 7; }
+/* Working text: a soft light passes over muted words (status lines while Vixi works). */
+.vx-sheen {
+  background: linear-gradient(90deg, var(--muted) 0%, var(--muted) 40%, var(--text) 50%, var(--muted) 60%, var(--muted) 100%);
+  background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: vx-sheen 2s linear infinite;
+}
+/* Height that opens and closes: wrap content in .vx-collapse > div. */
+.vx-collapse { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--t-3) var(--ease-out); }
+.vx-collapse[data-open="true"] { grid-template-rows: 1fr; }
+.vx-collapse > * { min-height: 0; overflow: hidden; }
+/* Route changes: the page content crossfades with a 6 px rise (the shell sets .vx-route on the routed element). */
+.vx-route { animation: vx-rise var(--t-3) var(--ease-out) both; }
+/* Scroll edges: a hairline appears under a sticky header once content scrolls beneath it (set data-scrolled). */
+.vx-edge { box-shadow: 0 1px 0 transparent; transition: box-shadow var(--t-2) ease, background-color var(--t-2) ease; }
+.vx-edge[data-scrolled="true"] { box-shadow: 0 1px 0 var(--border); }
+
+@media (prefers-reduced-motion: reduce) {
+  .vx-fade, .vx-rise, .vx-pop, .vx-stagger > *, .vx-route { animation: none; }
+  .vx-sheen { animation: none; color: var(--muted); background: none; }
+  .btn:active, .icon-btn:active, .chip:active { transform: none !important; }
+}
+
+/* Fields that draw their own focus (the wrapper shows the ring): the inner input keeps the global outline off. */
+.search > input:focus-visible { outline: none; }
+.search > input::-webkit-search-cancel-button, .search > input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }

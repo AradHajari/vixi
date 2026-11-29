@@ -1,0 +1,102 @@
+/* Workspaces (project folders for chats): layout for the sidebar section, the header chip, the suggestion banner, the
+   dialog pickers and the workspace page. Looks come from the system primitives (styles/system.css, ../../ui.css):
+   .side-row / .side-label (app.css), .chip, .menu, .banner, .card, .group-row, .badge, .tile. Tokens only. */
+@layer properties, theme, base, components, utilities;
+
+@layer components {
+  /* ---------- mark: the workspace's emoji on a tint of its colour (a tile), or a colour dot ---------- */
+  .wks-mark { --ws-c: var(--accent); background: color-mix(in oklab, var(--ws-c) 14%, var(--hover)); font-size: var(--fs-13); line-height: 1; }
+  .wks-mark.tile-lg { font-size: var(--fs-24); }
+  /* Inline (chips, menu rows, list headings): just the glyph. */
+  .wks-glyph { display: inline-grid; place-items: center; flex: none; width: 16px; height: 16px; font-size: var(--fs-13); line-height: 1; }
+  .wks-dot { --ws-c: var(--accent); display: inline-block; flex: none; width: 8px; height: 8px; margin: 4px; border-radius: 50%; background: var(--ws-c); }
+
+  /* ---------- sidebar section: a .side-label heading that folds, "+" on the right, .side-row rows ---------- */
+  .wks-sec-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-top: 12px; padding-inline-end: 4px; }
+  .wks-sec-head > .side-label { margin-top: 0; }
+  .wks-sec-toggle { display: inline-flex; align-items: center; gap: 4px; min-width: 0; text-align: start; transition: color var(--t-1) ease; }
+  .wks-sec-toggle:hover { color: var(--text); }
+  .wks-sec-toggle > svg { flex: none; opacity: 0.7; transition: transform var(--t-2) var(--ease-out); }
+  .wks-sec-toggle[aria-expanded="false"] > svg { transform: rotate(-90deg); }
+  [dir="rtl"] .wks-sec-toggle[aria-expanded="false"] > svg { transform: rotate(90deg); }
+  .wks-li { position: relative; }
+  .wks-li > .side-row { display: flex; align-items: center; gap: 8px; width: 100%; text-align: start; }
+  .wks-li > .side-row[data-drop] { background: var(--accent-soft); color: var(--text); }
+  .wks-row-name { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .wks-row-meta { flex: none; font-size: var(--fs-12); color: var(--faint-text); font-variant-numeric: tabular-nums; transition: opacity var(--t-1) ease; }
+  .wks-row-add { position: absolute; inset-block: 0; inset-inline-end: 4px; margin-block: auto; opacity: 0; }
+  .wks-li:hover .wks-row-add, .wks-row-add:focus-visible { opacity: 1; }
+  .wks-li:hover .wks-row-meta, .wks-li:focus-within .wks-row-meta { opacity: 0; }
+  @media (pointer: coarse) { .wks-row-add { opacity: 1; } .wks-row-meta { display: none; } }
+
+  /* ---------- header chip ---------- */
+  .chip.wks-chip { max-width: 12rem; }
+  .wks-chip > span:not(.wks-glyph):not(.wks-dot) { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  /* phones: the header keeps room for the title ("Add to workspace" waits for wider screens; an assigned chip shrinks).
+     Two classes: .chip (system.css) sets display and can load after this file in the website's CSS chunks. */
+  @media (max-width: 520px) { .chip.wks-chip-add { display: none; } .chip.wks-chip { flex: 0 1 auto; min-width: 0; max-width: 7.5rem; } }
+
+  /* ---------- in-chat suggestion ---------- */
+  .wks-banner { width: 100%; max-width: var(--col); margin: 0 auto 8px; }
+  .wks-banner b { font-weight: 600; }
+
+  /* ---------- workspace page ---------- */
+  .wks-hero { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; margin-bottom: 32px; }
+  .wks-hero-text { min-width: 0; flex: 1 1 280px; }
+  .wks-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 8px; font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
+  .wks-hero-acts { display: flex; align-items: center; gap: 8px; flex: none; }
+  .wks-grid { display: grid; min-width: 0; max-width: 100%; gap: 12px; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; }
+  .wks-col { display: grid; min-width: 0; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  @media (max-width: 900px) { .wks-grid { grid-template-columns: minmax(0, 1fr); } }
+  .wks-card-head { display: flex; align-items: center; gap: 4px; min-height: 52px; padding: 0 8px 0 16px; }
+  .wks-card-head h2 { flex: 1; min-width: 0; font-size: var(--fs-15); line-height: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  .wks-card-count { padding-inline-end: 8px; font-size: var(--fs-12); color: var(--faint-text); font-variant-numeric: tabular-nums; }
+  .wks-card-body { padding: 0 16px 16px; }
+  .wks-sub { margin: 16px 0 6px; font-size: var(--fs-13); font-weight: 600; color: var(--muted); }
+  .wks-list { display: grid; gap: 6px; font-size: var(--fs-14); line-height: 21px; }
+  .wks-list li { display: flex; gap: 8px; }
+  .wks-list li::before { content: ""; flex: none; width: 4px; height: 4px; margin: 9px 2px 0; border-radius: 50%; background: var(--faint-text); }
+  .wks-list[data-done] li::before { width: 8px; height: 5px; margin: 6px 0 0; border-radius: 0; background: none; border: solid var(--success); border-width: 0 0 1.5px 1.5px; transform: rotate(-45deg); }
+  .wks-summary { font-size: var(--fs-15); line-height: 23px; color: var(--text); white-space: pre-wrap; }
+  .wks-muted { font-size: var(--fs-14); line-height: 21px; color: var(--muted); }
+  .wks-todo { display: flex; align-items: flex-start; gap: 10px; margin-inline: -8px; padding: 8px; border-radius: var(--r-sm); font-size: var(--fs-14); line-height: 20px; transition: background-color var(--t-1) ease; }
+  .wks-todo:hover { background: var(--hover); }
+  .wks-check {
+    position: relative; flex: none; display: grid; place-items: center; width: 18px; height: 18px; margin-top: 1px; border-radius: var(--r-xs); box-shadow: inset 0 0 0 1.5px var(--border-strong); color: transparent;
+    transition: background-color var(--t-1) ease, box-shadow var(--t-1) ease, transform var(--t-1) var(--ease-out);
+  }
+  .wks-check::before { content: ""; position: absolute; inset: -13px; }
+  .wks-check:active { transform: scale(0.9); }
+  .wks-check[aria-checked="true"] { background: var(--accent); box-shadow: none; color: var(--accent-fg); }
+  .wks-todo[data-done] > span { color: var(--faint-text); text-decoration: line-through; }
+  .wks-who { margin-inline-start: auto; }
+  .wks-chat { flex-direction: column; align-items: stretch; gap: 2px; }
+  .wks-chat-title { display: flex; align-items: baseline; gap: 8px; }
+  .wks-chat-title > span:first-child { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .wks-chat-time { flex: none; font-size: var(--fs-12); font-weight: 400; color: var(--faint-text); }
+  .wks-chat-sum { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .wks-ta { min-height: 88px; resize: vertical; }
+  .wks-fresh { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 40px 24px; }
+  .wks-fresh h2 { margin-top: 16px; font-size: var(--fs-15); line-height: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  .wks-fresh p { margin-top: 4px; max-width: 40ch; font-size: var(--fs-14); line-height: 21px; color: var(--muted); text-wrap: pretty; }
+  .wks-chev { transition: transform var(--t-2) var(--ease-out); }
+  [aria-expanded="true"] > .wks-chev { transform: rotate(90deg); }
+
+  /* ---------- dialog pickers ---------- */
+  .wks-kinds { display: flex; flex-wrap: wrap; gap: 8px; }
+  .wks-emojis { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
+  .wks-emojis button { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--r-sm); font-size: var(--fs-18); line-height: 1; transition: background-color var(--t-1) ease, transform var(--t-1) var(--ease-out); }
+  .wks-emojis button:hover { background: var(--hover); }
+  .wks-emojis button:active { transform: scale(0.92); }
+  .wks-emojis button[aria-checked="true"] { background: var(--accent-soft); }
+  .wks-swatches { display: flex; flex-wrap: wrap; gap: 12px; padding: 2px; }
+  .wks-swatches button { position: relative; width: 24px; height: 24px; border-radius: 50%; background: var(--ws-c); box-shadow: 0 0 0 2px var(--float), 0 0 0 4px transparent; transition: box-shadow var(--t-2) var(--ease-out), transform var(--t-1) var(--ease-out); }
+  .wks-swatches button::before { content: ""; position: absolute; inset: -10px; }
+  .wks-swatches button:active { transform: scale(0.92); }
+  .wks-swatches button[aria-checked="true"] { box-shadow: 0 0 0 2px var(--float), 0 0 0 4px var(--ws-c); }
+  @media (max-width: 420px) { .wks-emojis { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wks-sec-toggle > svg, .wks-chev, .wks-check, .wks-emojis button, .wks-swatches button { transition: none; }
+}

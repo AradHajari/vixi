@@ -1,0 +1,9 @@
+{
+  "bundle": {
+    "externalBin": [],
+    "resources": {
+      "node-win/": "node/",
+      "cua-driver-win/": "cua-driver/"
+    }
+  }
+}

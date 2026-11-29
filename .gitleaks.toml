@@ -1,0 +1,6 @@
+# gitleaks rules for the public tree: all of the default rules, with no allow-list (known fake test values are
+# checked one by one, by exact value, before each release).
+title = "Vixi public tree"
+
+[extend]
+useDefault = true

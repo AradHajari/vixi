@@ -1,0 +1,8 @@
+/target
+/gen
+/binaries/*
+!/binaries/.gitkeep
+/resources
+/node-win
+/cua-driver-win
+/cua-driver-linux

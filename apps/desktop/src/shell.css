@@ -1,0 +1,81 @@
+/* The same base as the web host (globals, fonts, Tailwind): apps/shell/src/shell.css. */
+@import "../../shell/src/shell.css";
+
+/* The shell's own surfaces (notices, offline screen, Quick Ask, approval window). Shape, depth and motion come from
+   @vixi/ui styles/system.css; this file only lays them out. */
+
+/* Notices: floating pills docked under the title bar, stacked, never over the header. Enter = .vx-rise, exit = .pop. */
+.notice-region { position: fixed; inset-inline: 0; top: 64px; z-index: var(--z-drawer); display: flex; flex-direction: column; align-items: center; gap: 8px; padding-inline: 16px; pointer-events: none; }
+.notice { pointer-events: auto; max-width: min(100%, 720px); border-radius: var(--r-2xl); background: var(--float); color: var(--text); box-shadow: var(--e-2); font-size: 14px; line-height: 20px; }
+.notice[data-shape="card"] { border-radius: var(--r-xl); }
+.notice-row { display: flex; align-items: center; gap: 8px; min-height: 44px; padding-block: 6px; padding-inline: 16px 6px; }
+.notice-text { flex: 1 1 auto; min-width: 0; padding-block: 4px; text-wrap: pretty; }
+.notice-err { display: block; font-size: 13px; line-height: 18px; color: var(--danger-text); }
+.notice-note { display: block; font-size: 13px; line-height: 18px; color: var(--muted); }
+.notice-actions { display: flex; flex: none; align-items: center; gap: 6px; }
+/* Controls inside the pill follow its curve. */
+.notice-row .btn, .notice-row .icon-btn { border-radius: var(--r-full); }
+
+/* Pairing code card (a notice with data-shape="card"). */
+.pair-card { display: flex; flex-direction: column; align-items: center; gap: 12px; width: min(300px, calc(100vw - 32px)); padding: 16px; text-align: center; }
+.pair-title { font-size: 15px; line-height: 20px; font-weight: 600; }
+.pair-code { width: 100%; padding: 12px 0; border-radius: 12px; background: var(--hover); font-family: var(--font-mono, ui-monospace, monospace); font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: 0.18em; user-select: all; }
+.pair-qr { border-radius: 12px; box-shadow: var(--e-1); }
+.pair-hint { font-size: 13px; line-height: 18px; color: var(--muted); text-wrap: pretty; }
+.pair-actions { display: flex; gap: 8px; }
+
+/* Full-window states (offline, could not start, nothing waiting): one centred group. */
+.gate { display: flex; min-height: 100dvh; flex-direction: column; align-items: center; justify-content: center; padding: 24px; background: var(--bg); color: var(--text); text-align: center; }
+.gate-title { margin-top: 16px; font-family: var(--font-display); font-size: 24px; line-height: 30px; font-weight: 650; letter-spacing: -0.022em; }
+.gate-lead { margin-top: 8px; max-width: 44ch; font-size: 15px; line-height: 22px; color: var(--muted); text-wrap: pretty; }
+.gate-action { margin-top: 24px; transition: opacity var(--t-2) var(--ease-in); }
+.gate-lead { transition: opacity var(--t-2) var(--ease-in); }
+/* Back online: the line and the button fade in place (their room is kept) while Vixi hops. */
+.gate[data-phase="back"] .gate-lead, .gate[data-phase="back"] .gate-action { opacity: 0; pointer-events: none; }
+
+/* Quick Ask: the 640 x 64 window is the card itself (the composer's paper, one line). */
+html[data-view="quickask"], html[data-view="quickask"] body { background: var(--float); overflow: hidden; }
+.qa { display: flex; height: 100dvh; align-items: center; gap: 12px; padding-inline: 20px 16px; background: var(--float); box-shadow: inset 0 0 0 1px var(--hairline); }
+[data-theme="dark"][data-view="quickask"], [data-theme="dark"][data-view="quickask"] body, [data-theme="dark"] .qa { background: var(--surface-2); }
+.qa-input { flex: 1 1 auto; min-width: 0; height: 100%; background: transparent; color: var(--text); font-size: 16px; line-height: 24px; text-align: start; outline: none; }
+.qa-input::placeholder { color: var(--faint-text); }
+.qa-hints { display: flex; flex: none; align-items: center; gap: 12px; font-size: 12px; color: var(--faint-text); user-select: none; }
+.qa-hint { display: inline-flex; align-items: center; gap: 6px; transition: opacity var(--t-2) ease; }
+.qa-hint[data-on="false"] { opacity: 0; }
+
+/* Approval window (460 x 420): what is asked scrolls, the answer stays at the bottom. */
+.ap { display: flex; height: 100dvh; flex-direction: column; background: var(--bg); color: var(--text); }
+.ap-body { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 16px 20px 8px; }
+.ap-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 15px; line-height: 20px; font-weight: 600; }
+.ap .group-row { min-height: 44px; padding-block: 8px; align-items: baseline; }
+.ap-key { flex: none; width: 72px; font-size: 13px; color: var(--muted); }
+.ap-val { min-width: 0; overflow-wrap: anywhere; }
+.ap-raw { font-family: var(--font-mono, ui-monospace, monospace); font-size: 12px; line-height: 18px; color: var(--muted); overflow-wrap: anywhere; text-align: start; }
+.ap-details { position: relative; }
+.ap-details::before { content: ""; position: absolute; top: 0; inset-inline: 16px 0; height: 1px; background: var(--border); }
+.ap-details > summary { display: flex; align-items: center; gap: 6px; min-height: 40px; padding-inline: 16px; font-size: 13px; color: var(--muted); cursor: pointer; list-style: none; transition: color var(--t-1) ease; }
+.ap-details > summary::-webkit-details-marker { display: none; }
+.ap-details > summary:hover { color: var(--text); }
+.ap-details > summary > svg { width: 10px; height: 10px; opacity: 0.6; transition: transform var(--t-2) var(--ease-out); }
+.ap-details[open] > summary > svg { transform: rotate(180deg); }
+.ap-details > .ap-raw { padding: 0 16px 12px; }
+.ap-alert { margin-top: 12px; font-size: 13px; line-height: 18px; color: var(--danger-text); }
+.ap-foot { flex: none; display: flex; flex-direction: column; gap: 8px; padding: 8px 20px 16px; }
+.ap-note { font-size: 12px; line-height: 16px; color: var(--muted); text-wrap: pretty; }
+.ap-answer { display: flex; gap: 8px; }
+.ap-answer > .btn-primary { flex: 1 1 auto; }
+
+/* PROPOSED FOR system.css: the round send button (today .cmp-send in chat/composer.css), so the composer, Quick Ask and
+   any other one-line ask share it. Same values as .cmp-send. */
+.send-circle {
+  position: relative; display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--hover); color: var(--faint); -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--t-2) ease, color var(--t-2) ease, transform var(--t-2) var(--ease-spring);
+}
+.send-circle::before { content: ""; position: absolute; inset: -6px; }
+.send-circle[data-ready="true"] { background: var(--fill); color: var(--fill-fg); }
+.send-circle[data-ready="true"]:hover { transform: scale(1.06); }
+.send-circle[data-ready="true"]:active { transform: scale(0.9); transition-duration: 80ms; }
+.send-circle:disabled { cursor: default; }
+.send-circle > svg { width: 16px; height: 16px; }
+@media (prefers-reduced-motion: reduce) { .send-circle { transition: none; } }

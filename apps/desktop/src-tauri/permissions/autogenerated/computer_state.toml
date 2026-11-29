@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-computer-state"
+description = "Enables the computer_state command without any pre-configured scope."
+commands.allow = ["computer_state"]
+
+[[permission]]
+identifier = "deny-computer-state"
+description = "Denies the computer_state command without any pre-configured scope."
+commands.deny = ["computer_state"]

@@ -1,0 +1,299 @@
+@layer properties, theme, base, components, utilities;
+
+@layer components {
+  /* ---------- Marketing (Vixi AI) ---------- */
+  .container-wide { width: 100%; max-width: calc(1200px + 2 * var(--gutter, 16px)); margin-inline: auto; padding-inline: var(--gutter, 16px); }
+  .container-text { width: 100%; max-width: calc(980px + 2 * var(--gutter, 16px)); margin-inline: auto; padding-inline: var(--gutter, 16px); }
+  .section { padding-block: clamp(80px, 10vw, 152px); }
+  .section-tight { padding-block: clamp(56px, 7vw, 96px); }
+
+  .eyebrow { font-size: 15px; line-height: 1.3; font-weight: 600; letter-spacing: -0.005em; color: var(--iris); }
+  .display-1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(46px, 7.2vw, 96px); line-height: 1.03; letter-spacing: -0.036em; text-wrap: balance; }
+  .display-2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(36px, 5vw, 64px); line-height: 1.06; letter-spacing: -0.032em; text-wrap: balance; }
+  .display-3 { font-family: var(--font-display); font-weight: 600; font-size: clamp(22px, 2.1vw, 28px); line-height: 1.15; letter-spacing: -0.022em; text-wrap: balance; }
+  /* Hero only: "Vixi" in a slow aurora of the prism spectrum (deeper stops on light for contrast). */
+  .aurora-text {
+    --aurora: linear-gradient(100deg, #4f46e5 0%, #7c5cf6 30%, #3b9cf0 55%, #6d5df5 80%, #4f46e5 100%);
+    font-weight: 700; letter-spacing: -0.02em; padding-inline-end: 0.04em;
+    background: var(--aurora); background-size: 300% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+    animation: aurora-shift 14s ease-in-out infinite alternate;
+  }
+  [data-theme="dark"] .aurora-text { --aurora: linear-gradient(100deg, #a99dff 0%, #c4b5fd 30%, #7cc8ff 55%, #9d90ff 80%, #a99dff 100%); }
+  @media (prefers-reduced-motion: reduce) { .aurora-text { animation: none; background-position: 30% 50%; } }
+  .lead { font-size: clamp(19px, 1.75vw, 24px); line-height: 1.42; letter-spacing: -0.012em; color: var(--muted); text-wrap: pretty; }
+  .body-lg { font-size: clamp(17px, 1.3vw, 19px); line-height: 1.5; letter-spacing: -0.008em; }
+
+  .btn-pill {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.35em; white-space: nowrap; user-select: none;
+    min-height: 44px; max-width: 100%; padding: 0 22px; border-radius: 999px; font-size: 17px; font-weight: 500; letter-spacing: -0.01em;
+    transition: background-color 0.2s var(--ease-tavix), color 0.2s var(--ease-tavix), transform 0.2s var(--ease-tavix), box-shadow 0.2s var(--ease-tavix);
+  }
+  .btn-pill:active { transform: scale(0.97); transition-duration: 0.08s; }
+  .btn-pill-primary { background: var(--fill); color: var(--ink-fg); }
+  .btn-pill-primary:hover { background: color-mix(in oklab, var(--ink) 84%, var(--paper)); }
+  .btn-pill-secondary { background: var(--mist); color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--line) 60%, transparent); }
+  .btn-pill-secondary:hover { background: color-mix(in oklab, var(--mist) 88%, var(--ink)); }
+  .btn-pill-ghost { background: transparent; color: var(--ink); }
+  .btn-pill-ghost:hover { background: var(--mist); }
+  .btn-pill-sm { min-height: 36px; padding: 0 14px; font-size: 14px; }
+  .btn-pill-lg { min-height: 52px; padding: 0 28px; font-size: 18px; }
+  /* Long translated labels (fr, de, ru) wrap inside the pill on phones instead of pushing the page sideways. */
+  @media (max-width: 480px) {
+    .btn-pill { white-space: normal; text-align: center; text-wrap: balance; line-height: 1.25; padding-block: 8px; }
+  }
+
+  /* Padded by 8px top and bottom, with matching negative margins: a 40px+ tap target with no change to the layout. */
+  .link-more { display: inline-flex; align-items: center; gap: 0.2em; color: var(--iris); font-weight: 500; letter-spacing: -0.01em; min-height: 44px; padding-block: 9px; margin-block: -9px; }
+  .link-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .link-more .chev { display: inline-block; transition: transform 0.2s var(--ease-tavix); }
+  .link-more:hover .chev, .btn-pill:hover .chev { transform: translateX(2px); }
+
+  .media-card { border-radius: clamp(24px, 2.6vw, 34px); background: var(--mist); overflow: hidden; }
+}
+
+/* Edge fade for scroll strips (apps/website components/pages/scroll-strip.tsx): the strip reports which physical sides have
+   more to scroll in --fl / --fr, and the mask eases between 0 and 28px over 200 ms. */
+@property --fl { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fr { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.scroll-fade {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent);
+  transition: --fl 0.2s ease-out, --fr 0.2s ease-out;
+}
+@media (prefers-reduced-motion: reduce) { .scroll-fade { transition: none; } }
+
+/* Prism signature: light, never a big fill, never on text. Headline words stay solid ink (white in dark);
+   .prism-text is kept as a no-op hook so older markup reads the same as its heading. */
+.prism-text { color: inherit; }
+.prism-line { display: block; height: var(--prism-line-h, 1px); border: 0; background: var(--prism); }
+.prism-line-2 { --prism-line-h: 2px; }
+/* A calm halo behind the mascot: one soft iris-tinted haze, no rainbow blobs. */
+.prism-glow {
+  pointer-events: none; border-radius: 9999px; opacity: var(--glow-opacity); filter: blur(var(--glow-blur, 64px));
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--iris) 22%, var(--mist)), transparent);
+}
+
+/* Icons. .icon-tile: a glyph on a small tile (AppGlyph, UseCaseIcon, feature tiles). .icon-glyph: a bare line icon.
+   Both ease (240 ms) when they, or the card / link / button they sit in, are hovered or focused: the tile's hairline
+   moves to an iris tint, the glyph to iris, and the tile lifts 1 px. */
+.icon-tile {
+  --tile-ring: var(--line);
+  box-shadow: inset 0 0 0 1px var(--tile-ring);
+  transition: box-shadow 0.24s ease, color 0.24s ease, background-color 0.24s ease, transform 0.24s var(--ease-tavix);
+}
+.icon-tile-soft { --tile-ring: color-mix(in oklab, var(--line) 0%, transparent); }
+.icon-glyph { transition: color 0.24s ease, transform 0.24s var(--ease-tavix); }
+@media (hover: hover) {
+  .icon-tile:hover, :where(a, button, summary, label, .icon-host):hover .icon-tile {
+    --tile-ring: color-mix(in oklab, var(--iris) 42%, var(--line)); color: var(--iris); transform: translate3d(0, -1px, 0);
+  }
+  .icon-glyph:hover, :where(a, button, summary, label, .icon-host):hover .icon-glyph { color: var(--iris); }
+}
+.icon-tile:focus-visible, :where(a, button, summary, label):focus-visible .icon-tile { --tile-ring: color-mix(in oklab, var(--iris) 42%, var(--line)); color: var(--iris); }
+:where(a, button, summary, label):focus-visible .icon-glyph { color: var(--iris); }
+
+/* One mascot at the bottom of a page: the footer's peeking Vixi steps aside when the page ends on one. */
+body:has([data-cta-mascot]) .footer-peek { display: none; }
+
+/* Idle float for the mascot (3–4 px, 6 s). */
+@keyframes tavix-float { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -4px, 0); } }
+.float { animation: tavix-float 6s ease-in-out infinite; will-change: transform; }
+
+/* Header: text, mark and pills ease between light and dark tokens when the bar crosses a dark band. */
+.site-bar a, .site-bar button { transition-property: color, background-color, opacity, transform; transition-duration: 200ms; transition-timing-function: ease-out; }
+
+/* Motion system. One curve (--ease-tavix), short durations, small distances, opacity + transform only (no layout
+   shift). Scroll reveal: 8 px rise + fade, 450 ms, triggered a little before the element enters, so content is
+   already arriving as it scrolls in (never an empty gap). Opacity eases a touch faster than the rise, which reads
+   as softer. Hidden only when JS is on (html.js), so no-JS shows content. .reveal-inner keeps the box (background,
+   ring) painted and reveals its children, staggered 50 ms. */
+@keyframes tavix-rise { from { opacity: 0.4; transform: translate3d(0, 8px, 0); } to { opacity: 1; transform: none; } }
+@keyframes tavix-fade { from { opacity: 0.4; } to { opacity: 1; } }
+.animate-rise { animation: tavix-rise 0.5s var(--ease-tavix) both; }
+.animate-fade { animation: tavix-fade 0.5s var(--ease-tavix) both; }
+.js .reveal, .js .reveal-inner > * {
+  opacity: 0; transform: translate3d(0, 8px, 0);
+  transition: opacity 0.4s cubic-bezier(0.25, 0.6, 0.3, 1), transform 0.45s var(--ease-tavix);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js .reveal.is-in, .js .reveal-inner.is-in > * { opacity: 1; transform: none; }
+.js .reveal-inner.is-in > :nth-child(2) { transition-delay: calc(var(--reveal-delay, 0ms) + 50ms); }
+.js .reveal-inner.is-in > :nth-child(3) { transition-delay: calc(var(--reveal-delay, 0ms) + 100ms); }
+.js .reveal-inner.is-in > :nth-child(4) { transition-delay: calc(var(--reveal-delay, 0ms) + 150ms); }
+.js .reveal-inner.is-in > :nth-child(n + 5) { transition-delay: calc(var(--reveal-delay, 0ms) + 200ms); }
+
+/* FAQ rows (native <details>) ease open and closed instead of snapping, where the browser can animate to auto. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) {
+    details { interpolate-size: allow-keywords; }
+    details::details-content { height: 0; overflow: clip; opacity: 0; transition: height 0.34s var(--ease-tavix), opacity 0.28s ease-out, content-visibility 0.34s allow-discrete; }
+    details[open]::details-content { height: auto; opacity: 1; }
+  }
+}
+
+/* Cards that are links: a 2 px lift and a soft shadow on hover, 180 ms. */
+.card-lift { transition: transform 0.18s var(--ease-tavix), box-shadow 0.18s var(--ease-tavix), background-color 0.18s var(--ease-tavix); }
+@media (hover: hover) {
+  .card-lift:hover { transform: translate3d(0, -2px, 0); box-shadow: 0 10px 30px -12px rgb(11 11 16 / 0.18), 0 2px 6px -2px rgb(11 11 16 / 0.06); }
+  [data-theme="dark"] .card-lift:hover { box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.7), inset 0 0 0 1px color-mix(in oklab, var(--iris) 22%, transparent); }
+}
+.card-lift:active { transform: translate3d(0, 0, 0) scale(0.995); transition-duration: 0.08s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .float, .animate-rise, .animate-fade { animation: none; }
+  .js .reveal, .js .reveal-inner > * { opacity: 1; transform: none; transition: none; }
+  .btn-pill, .link-more .chev, .card-lift, .icon-tile, .icon-glyph { transition: none; }
+  .icon-tile { transform: none !important; }
+  .card-lift:hover, .card-lift:active, .btn-pill:active { transform: none; }
+}
+
+/* Hit areas (PK2). Every small control keeps its compact look; an invisible ::before extends the tap target to 44x44
+   without touching layout. `.hit` is the utility for one-off controls (header links, toggles, icon buttons). Shared
+   here, not in app.css, so the marketing site gets it too. */
+.btn, .btn-pill, .hit { position: relative; }
+.btn::before, .btn-pill::before, .hit::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%);
+}
+/* Text links that stand alone (footer, nav): 44px tall target through padding that is cancelled by a negative margin. */
+.hit-y { position: relative; }
+.hit-y::before { content: ""; position: absolute; inset-inline: -4px; top: 50%; height: max(100%, 44px); transform: translateY(-50%); }
+
+/* Markdown (chat answers + docs) */
+.prose-hermes { line-height: 1.7; font-size: 0.95rem; overflow-wrap: anywhere; }
+.prose-hermes > :first-child { margin-top: 0; }
+.prose-hermes > :last-child { margin-bottom: 0; }
+.prose-hermes p, .prose-hermes ul, .prose-hermes ol, .prose-hermes pre, .prose-hermes table, .prose-hermes blockquote { margin: 0.85em 0; }
+.prose-hermes ul { list-style: disc; padding-left: 1.5em; }
+.prose-hermes ol { list-style: decimal; padding-left: 1.5em; }
+.prose-hermes li { margin: 0.35em 0; padding-left: 0.2em; }
+.prose-hermes li::marker { color: var(--faint); }
+.prose-hermes li > ul, .prose-hermes li > ol, .prose-hermes li > p { margin: 0.3em 0; }
+.prose-hermes h1, .prose-hermes h2, .prose-hermes h3, .prose-hermes h4 { font-weight: 650; margin: 1.6em 0 0.5em; line-height: 1.3; letter-spacing: -0.01em; }
+.prose-hermes h1 { font-size: 1.4em; }
+.prose-hermes h2 { font-size: 1.2em; padding-bottom: 0.3em; border-bottom: 1px solid var(--border); }
+.prose-hermes h3 { font-size: 1.05em; }
+.prose-hermes h4 { font-size: 0.95em; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.prose-hermes .katex-display { margin: 1em 0; overflow-x: auto; overflow-y: hidden; padding: 0.25em 0; }
+.prose-hermes .katex { font-size: 1.05em; }
+.prose-hermes a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.prose-hermes strong { font-weight: 650; }
+.prose-hermes blockquote { border-left: 3px solid var(--border-strong); padding-left: 0.9em; color: var(--muted); }
+.prose-hermes :not(pre) > code { font-family: var(--font-mono); font-size: 0.86em; background: var(--surface-3); border-radius: 6px; padding: 0.12em 0.4em; }
+.prose-hermes pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 12px; padding: 0.9em 1em; overflow-x: auto; font-size: 0.84em; line-height: 1.55; }
+.prose-hermes pre code { font-family: var(--font-mono); background: none; padding: 0; }
+.prose-hermes table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; font-size: 0.9em; }
+.prose-hermes th, .prose-hermes td { border: 1px solid var(--border); padding: 0.5em 0.8em; text-align: left; vertical-align: top; }
+.prose-hermes th { background: var(--surface-2); font-weight: 600; }
+.prose-hermes tbody tr:nth-child(even) td { background: var(--surface-2); }
+.prose-hermes hr { border-color: var(--border); margin: 1.6em 0; }
+
+/* highlight.js tokens (theme-aware) */
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in, .hljs-literal { color: #c792ea; }
+.hljs-string, .hljs-attr-value, .hljs-template-string { color: #9ece6a; }
+.hljs-number, .hljs-symbol { color: #f78c6c; }
+.hljs-comment, .hljs-quote { color: var(--faint); font-style: italic; }
+.hljs-title, .hljs-title.function_, .hljs-section { color: #82aaff; }
+.hljs-attr, .hljs-variable, .hljs-property, .hljs-params { color: #ffcb6b; }
+.hljs-type, .hljs-class .hljs-title { color: #7fdbca; }
+.hljs-meta { color: #89ddff; }
+:root[data-theme="light"] .hljs-keyword, :root[data-theme="light"] .hljs-built_in, :root[data-theme="light"] .hljs-literal { color: #7c3aed; }
+:root[data-theme="light"] .hljs-string { color: #15803d; }
+:root[data-theme="light"] .hljs-number { color: #c2410c; }
+:root[data-theme="light"] .hljs-title, :root[data-theme="light"] .hljs-title.function_ { color: #1d4ed8; }
+:root[data-theme="light"] .hljs-attr, :root[data-theme="light"] .hljs-variable, :root[data-theme="light"] .hljs-params { color: #a16207; }
+:root[data-theme="light"] .hljs-type { color: #0f766e; }
+
+@keyframes hermes-pulse { 0%, 100% { opacity: 0.35; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1); } }
+.animate-orb { animation: hermes-pulse 2.4s ease-in-out infinite; }
+@keyframes caret-blink { 50% { opacity: 0; } }
+.streaming > .prose-hermes > :last-child::after { content: ""; display: inline-block; width: 0.5em; height: 1em; margin-left: 2px; vertical-align: -0.15em; background: var(--accent); animation: caret-blink 1s steps(1) infinite; border-radius: 2px; }
+@media (prefers-reduced-motion: reduce) { .animate-orb, .streaming > .prose-hermes > :last-child::after { animation: none; } }
+
+/* Math (KaTeX) in chat and study views */
+.prose-hermes .katex { font-size: 1.06em; }
+.prose-hermes .katex-display { margin: 0.9em 0; overflow-x: auto; overflow-y: hidden; padding: 0.15em 0; }
+.prose-hermes .katex-error { color: var(--danger); font-family: var(--font-mono); font-size: 0.86em; }
+
+/* Learn: flashcard flip + reveal */
+.flip-scene { perspective: 1600px; }
+.flip-card { transform-style: preserve-3d; transition: transform 340ms cubic-bezier(.32,.72,0,1); }
+.flip-card[data-flipped="true"] { transform: rotateY(180deg); }
+.flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back { transform: rotateY(180deg); }
+/* Learn: list items rising in, the active grading pin pulsing (classes, assignments, grading). */
+@keyframes learn-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.learn-rise { animation: learn-rise 280ms cubic-bezier(.32,.72,0,1) both; }
+@keyframes learn-pin-pulse { 0%, 100% { box-shadow: 0 0 0 0 var(--tool-grade-tint); } 50% { box-shadow: 0 0 0 6px var(--tool-grade-tint); } }
+.learn-pin-active { animation: learn-pin-pulse 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .flip-card { transition: none; }
+  .reveal { transition: none; }
+  .learn-rise, .learn-pin-active { animation: none; }
+}
+
+/* Print views (/app/learn/print/*, chat export): paper colours whatever the theme. */
+@media print {
+  :root, :root[data-theme="light"], :root[data-theme="dark"] {
+    --bg: #fff; --surface: #fff; --surface-2: #f4f4f6; --surface-3: #ececf0; --border: #d9dbe3; --border-strong: #b9bdca;
+    --text: #111; --muted: #444; --faint: #666; --code-bg: #f6f6f8; color-scheme: light;
+  }
+  html, body { background: #fff !important; color: #111 !important; }
+  .no-print { display: none !important; }
+  .print-avoid-break { break-inside: avoid; page-break-inside: avoid; }
+  .print-page-break { break-before: page; page-break-before: always; }
+  @page { margin: 16mm 14mm; }
+}
+
+/* ---------- App primitives (components/ui.tsx: Modal, Skeleton, Toggle, Spinner). Shared by the app and auth pages. ---------- */
+/* Skeleton: a soft light sweep across a mist block (no pulse), so loading reads as calm. */
+@keyframes ui-shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+.ui-skeleton {
+  background-color: var(--surface-2);
+  background-image: linear-gradient(90deg, transparent 0%, color-mix(in oklab, var(--paper) 55%, transparent) 50%, transparent 100%);
+  background-size: 200% 100%; background-repeat: no-repeat;
+  animation: ui-shimmer 1.6s ease-in-out infinite;
+}
+[data-theme="dark"] .ui-skeleton { background-image: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / 0.05) 50%, transparent 100%); }
+
+/* Modal: a centred sheet that fades and scales in (0.97 → 1), a bottom sheet on phones that slides up.
+   Exit is a short fade (allow-discrete keeps <dialog> in the top layer while it plays). */
+.ui-sheet {
+  opacity: 1; transform: none;
+  transition: opacity 200ms ease-out, transform 200ms ease-out, overlay 200ms allow-discrete, display 200ms allow-discrete;
+}
+.ui-sheet:not([open]) {
+  opacity: 0; transform: scale(0.98);
+  transition: opacity 150ms ease-in, transform 150ms ease-in, overlay 150ms allow-discrete, display 150ms allow-discrete;
+}
+@starting-style { .ui-sheet[open] { opacity: 0; transform: scale(0.98); } }
+.ui-sheet::backdrop {
+  background: rgb(11 11 16 / 0.32); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  opacity: 1; transition: opacity 200ms ease-out, overlay 200ms allow-discrete, display 200ms allow-discrete;
+}
+[data-theme="dark"] .ui-sheet::backdrop { background: rgb(0 0 0 / 0.6); }
+.ui-sheet:not([open])::backdrop { opacity: 0; transition-duration: 150ms; }
+@starting-style { .ui-sheet[open]::backdrop { opacity: 0; } }
+@media (max-width: 639.98px) {
+  .ui-sheet { margin: auto 0 0 0; width: 100%; max-width: 100%; border-radius: 22px 22px 0 0; border-bottom: 0; padding-bottom: env(safe-area-inset-bottom); }
+  .ui-sheet { transition-duration: 300ms; transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .ui-sheet:not([open]) { transform: translate3d(0, 100%, 0); opacity: 1; transition-duration: 150ms; transition-timing-function: ease-in; }
+  @starting-style { .ui-sheet[open] { transform: translate3d(0, 100%, 0); opacity: 1; } }
+  .ui-sheet-grip { display: block; }
+}
+.ui-sheet-grip { display: none; }
+
+/* Toggle: knob glides with a slight overshoot-free ease. */
+.ui-toggle, .ui-toggle > span { transition: background-color 0.18s var(--ease-tavix), transform 0.18s var(--ease-tavix), box-shadow 0.18s var(--ease-tavix); }
+.ui-toggle:active:not(:disabled) > span { transform: translateX(var(--knob-x)) scaleX(1.12); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-skeleton { animation: none; }
+  .ui-sheet, .ui-sheet::backdrop, .ui-toggle, .ui-toggle > span { transition: none; }
+}
+@keyframes aurora-shift { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+
+/* Mascot art per theme: light hands and feet on dark pages (components/brand/responsive.tsx). */
+[data-theme="dark"] .mc-l { display: none !important; }
+:root:not([data-theme="dark"]) .mc-d { display: none !important; }
+

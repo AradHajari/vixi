@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>CFBundleName</key><string>Vixi AI</string>
+  <key>CFBundleDisplayName</key><string>Vixi AI</string>
+  <key>CFBundleIdentifier</key><string>dev.tavix.mac.computeruse</string>
+  <key>CFBundleExecutable</key><string>VixiHelper</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>0.6.0</string>
+  <key>CFBundleVersion</key><string>2</string>
+  <key>CFBundleIconFile</key><string>AppIcon</string>
+  <key>LSMinimumSystemVersion</key><string>14.0</string>
+  <key>LSUIElement</key><true/>
+  <key>NSAccessibilityUsageDescription</key><string>Vixi AI uses Accessibility to see and use the apps you allowed on this Mac.</string>
+  <key>NSScreenCaptureUsageDescription</key><string>Vixi AI looks at the screen of the apps you allowed so it can do what you asked.</string>
+  <key>NSHumanReadableCopyright</key><string>Vixi AI. Lets Vixi AI see and use the apps you allow on this Mac.</string>
+  <key>NSAppleEventsUsageDescription</key><string>Vixi AI uses Automation only when an action you approved needs another app.</string>
+</dict></plist>

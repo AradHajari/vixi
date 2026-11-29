@@ -1,0 +1,129 @@
+/** The one-line prompts the shell adds above the app about this computer: connect it, turn on Touch ID, grant macOS access. */
+import { useEffect, useRef, useState } from "react";
+import type { HermesClient } from "@hermes/client";
+import { qrMatrix } from "@hermes/client/qr";
+import type { ComputerState } from "./computer-state";
+import type { AppInfo, Ipc } from "./ipc";
+
+export type NodeNeed = { kind: "connect" } | { kind: "enroll" } | { kind: "mismatch" } | { kind: "access"; pane: "accessibility" | "screen" } | null;
+
+/** What to ask the person next, in order. Nothing when everything is set up (or this build has no node). */
+export function nextNodeNeed(info: Pick<AppInfo, "nodeBundled" | "os">, s: ComputerState | null, serverLinked?: boolean | null): NodeNeed {
+  if (!info.nodeBundled || !s) return null;
+  // Paired on this Mac but the account says Computers is not connected (revoked, other account): offer to link it again.
+  if (!s.paired || serverLinked === false) return { kind: "connect" };
+  if (!s.reachable) return null;
+  if (s.approver === "needs_enrolment") return { kind: "enroll" };
+  if (s.approver === "mismatch") return { kind: "mismatch" };
+  if (info.os === "macos" && !s.accessibility) return { kind: "access", pane: "accessibility" };
+  if (info.os === "macos" && !s.screenRecording) return { kind: "access", pane: "screen" };
+  return null;
+}
+
+const COPY: Record<NonNullable<NodeNeed>["kind"], { text: string; action: string }> = {
+  connect: { text: "Let Vixi work on this computer.", action: "Connect this computer" },
+  enroll: { text: "Ask for your fingerprint or password before Vixi acts on this computer.", action: "Turn on" },
+  mismatch: { text: "This computer trusts a different approval key. Remove approver.json from the helper folder and open Vixi AI again.", action: "" },
+  access: { text: "Vixi AI Computer Use needs access to control this computer.", action: "Open settings" },
+};
+
+/** The pairing code to copy, and the same as a QR a phone camera opens on the website (which asks before approving). */
+function PairCodeCard({ code, webUrl, onCancel }: { code: string; webUrl: string; onCancel: () => void }) {
+  const [copied, setCopied] = useState(false);
+  const url = `${webUrl.replace(/\/$/, "")}/app/connections?pair=${encodeURIComponent(code)}`;
+  const q = qrMatrix(url);
+  return (
+    <div className="fixed right-3 top-14 z-50 w-[300px] rounded-2xl border border-line bg-paper p-4 text-center text-[13px] text-ink shadow-lg" role="dialog" aria-label="Pairing code" data-testid="pair-code-card">
+      <p className="font-medium">Connect this computer with a code</p>
+      <p className="mt-2 select-all rounded-xl bg-mist py-3 font-mono text-2xl font-semibold tracking-[0.18em]" data-testid="pair-code">{code}</p>
+      <button type="button" className="btn-pill btn-pill-sm mt-2" onClick={() => { void navigator.clipboard?.writeText(code).then(() => setCopied(true)).catch(() => undefined); }}>{copied ? "Copied" : "Copy code"}</button>
+      <svg viewBox={`0 0 ${q.viewBox} ${q.viewBox}`} width={156} height={156} role="img" aria-label="QR code" className="mx-auto mt-3 rounded-xl border border-line" shapeRendering="crispEdges" data-testid="pair-qr" data-qr={url}>
+        <rect width={q.viewBox} height={q.viewBox} fill="#fff" /><path d={q.path} fill="#000" />
+      </svg>
+      <p className="mt-3 text-muted">On the website open Connections, Computers, and enter the code, or scan the QR with your phone camera.</p>
+      <button type="button" className="mt-2 text-muted underline" onClick={onCancel}>Cancel</button>
+    </div>
+  );
+}
+
+/** Floating pill at the bottom of the window; renders only while signed in and something is needed. */
+export function NodeBanner({ ipc, info, getClient }: { ipc: Ipc; info: AppInfo; getClient: () => Promise<HermesClient> }) {
+  const [state, setState] = useState<ComputerState | null>(null);
+  const [signedIn, setSignedIn] = useState(false);
+  const [linked, setLinked] = useState<boolean | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const [hidden, setHidden] = useState(false);
+  const [code, setCode] = useState<string | null>(null); // "use a code instead": shown to copy / scan, approved from the website or a phone
+  const manual = useRef(false);
+  const alive = useRef(true);
+  const refresh = () => ipc.invoke<ComputerState>("computer_state").then((s) => alive.current && setState(s)).catch(() => undefined);
+  useEffect(() => {
+    alive.current = true;
+    let client: HermesClient | null = null;
+    void getClient().then((c) => { client = c; }).catch(() => undefined);
+    const tick = () => {
+      setSignedIn(!!client?.signedIn);
+      if (!client?.signedIn) return;
+      void refresh();
+      void client.connections().then((l) => alive.current && setLinked(l.find((c) => c.id === "computers")?.state === "connected")).catch(() => undefined);
+    };
+    tick();
+    const t = setInterval(tick, 5000);
+    const offs = [
+      ipc.listen<{ state: string; code?: string; message?: string }>("pairing", (p) => {
+        if (p.state === "code" && p.code) {
+          if (manual.current) { setCode(p.code); return; }
+          client?.approveNode(p.code).catch((e) => { setErr(e instanceof Error ? e.message : "Couldn’t approve this computer."); setBusy(false); void ipc.invoke("pair_cancel").catch(() => undefined); });
+        }
+        if (p.state === "failed") { setErr(p.message ?? "Pairing did not finish."); setBusy(false); manual.current = false; setCode(null); }
+        if (p.state === "done" || p.state === "cancelled") { setBusy(false); manual.current = false; setCode(null); void refresh(); }
+      }),
+    ];
+    return () => { alive.current = false; clearInterval(t); offs.forEach((o) => void o.then((u) => u())); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ipc, getClient]);
+  const need = signedIn && !hidden ? nextNodeNeed(info, state, linked) : null;
+  const shell = "fixed right-3 top-2 z-50 flex max-w-[min(92vw,520px)] items-center gap-3 rounded-full border border-line bg-paper py-1.5 pl-4 pr-2 text-[13px] text-ink shadow-lg";
+  // Default: signed in here means this computer is yours to work on, so connect it without asking (apps and approvals are still gated per app / Touch ID). Tried once per launch; the pill stays as the retry.
+  const autoTried = useRef(false);
+  useEffect(() => {
+    if (!need || need.kind !== "connect" || autoTried.current || busy || manual.current || linked === null) return;
+    autoTried.current = true;
+    void act();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [need?.kind, linked, busy]);
+  const codeCard = code ? <PairCodeCard code={code} webUrl={info.webUrl} onCancel={() => { manual.current = false; setCode(null); setBusy(false); void ipc.invoke("pair_cancel").catch(() => undefined); }} /> : null;
+  if (!need) return <>{codeCard}{err && signedIn ? <div className={shell} role="alert">{err}</div> : null}</>;
+  const c = COPY[need.kind];
+  const showCode = async () => {
+    manual.current = true; setBusy(true); setErr(null);
+    try { await ipc.invoke("pair_start"); }
+    catch (e) { manual.current = false; const m = typeof e === "string" ? e : e instanceof Error ? e.message : ""; setErr(m || null); setBusy(false); }
+  };
+  const showCodeRef = useRef(showCode);
+  showCodeRef.current = showCode;
+  useEffect(() => {
+    const on = () => void showCodeRef.current();
+    window.addEventListener("vixi:show-pair-code", on);
+    return () => window.removeEventListener("vixi:show-pair-code", on);
+  }, []);
+  const act = async () => {
+    manual.current = false; setBusy(true); setErr(null);
+    try {
+      if (need.kind === "connect") await ipc.invoke("pair_start");
+      else if (need.kind === "enroll") { await ipc.invoke("approver_enroll"); setBusy(false); void refresh(); }
+      else if (need.kind === "access") { await ipc.invoke("computer_request_access", { pane: need.pane }); setBusy(false); }
+    } catch (e) { const m = typeof e === "string" ? e : e instanceof Error ? e.message : ""; setErr(m && m !== "cancelled" ? m : null); setBusy(false); }
+  };
+  return (<>
+    {codeCard}
+    <div className={shell} role="status" data-testid="node-banner">
+      <span>{c.text}</span>
+      {c.action && <button type="button" className="btn-pill btn-pill-primary btn-pill-sm" disabled={busy} onClick={() => void act()}>{c.action}</button>}
+      {need.kind === "connect" && <button type="button" className="btn-pill btn-pill-sm" disabled={busy} onClick={() => void showCode()} data-testid="show-pair-code">Show a code</button>}
+      {err && <span role="alert" className="text-danger-text">{err}</span>}
+      <button type="button" aria-label="Not now" className="grid size-7 place-items-center rounded-full text-muted hover:bg-mist" onClick={() => setHidden(true)}>×</button>
+    </div>
+  </>);
+}

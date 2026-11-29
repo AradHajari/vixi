@@ -1,0 +1,60 @@
+is my gmail connected
+which accounts do you have access to
+can you access my slack
+how do I connect my calendar to you
+what apps can I link up with you
+it says not connected, what do I do
+I want to reconnect my google account
+do you support Asana or Jira
+what services are linked to my account right now
+how do the integrations work, can you see my stuff
+can you get into my dropbox, or do I need to set something up first
+my spotify stopped working, do I have to sign in again
+wich apps are conected
+how to conect my acount
+can u acces my outlook
+¿Qué aplicaciones tengo conectadas a Vixi?
+Comment connecter mon compte Google ?
+Kannst du auf mein Slack zugreifen oder muss ich es erst verbinden?
+どのアプリが連携されていますか
+Какие аккаунты у тебя подключены?
+what accounts can u see
+which apps have I given you permission to use
+can you get into my dropbox or just gmail
+disconnect my spotify please
+why cant you see my calendar, I thought I connected it
+what apps do you work with
+where do i go to add a new connection
+is hubspot supported or not
+do I need to reauthorize anything for you to read my email
+can you log in to apps for me
+which tool do you use to read my slack
+how do I give you access to my files
+what happens if I haven't connected the app you need
+connet my gmial pls
+wich acounts are linked rn
+it says the intergration expired
+how do i reconect my calender
+can u acess my notoin
+do you suport github conection
+내 계정 중에 연결된 게 뭐가 있어?
+구글 계정 연동은 어떻게 해?
+Welke apps heb ik gekoppeld aan jou?
+Hoe verbind ik mijn agenda met je?
+Które konta mam połączone z Vixi?
+Jak podłączyć moje konto Google?
+Vilka appar har jag kopplat till dig?
+Bagaimana cara menghubungkan akun Google saya?
+Mình đã kết nối những tài khoản nào rồi?
+मेरे कौन से अकाउंट तुमसे जुड़े हुए हैं?
+連携しているアカウントを教えて
+我已经绑定了哪些账号？
+ما هي الحسابات المرتبطة حاليا؟
+چطور حساب گوگلم را به تو وصل کنم؟
+Hangi hesaplarım bağlı, bana söyler misin?
+Какие приложения у меня подключены к тебе?
+Welche Konten sind mit dir verbunden?
+Comment je relie mon compte Microsoft à toi ?
+¿Qué cuentas tengo conectadas contigo?
+Quais contas estão conectadas ao Vixi?
+Come collego il mio account Google a te?

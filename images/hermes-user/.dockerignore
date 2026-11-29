@@ -1,0 +1,5 @@
+**/__pycache__
+**/*.pyc
+**/*.pyo
+patches/--help
+.DS_Store

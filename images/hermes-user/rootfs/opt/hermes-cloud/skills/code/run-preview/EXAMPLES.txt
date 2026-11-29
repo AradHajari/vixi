@@ -1,0 +1,12 @@
+run this code and show me the output
+start the app and tell me when it's up
+npm install keeps failing
+run the test suite
+the port 3000 is already in use
+build the project and tell me if it passes
+keep the server running in the background
+stop all the servers you started
+is the build done yet
+run the linter and type check like ci does
+install the dependencies for this repo
+quick, what's the sum of squares from 1 to 500, just run it

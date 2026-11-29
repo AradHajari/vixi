@@ -1,0 +1,138 @@
+/* Run card (docs/SWARM.md §8). A thread card (.vc in chat.css): this file lays out what is inside it. Tokens only. */
+.sw-card { max-width: none; }
+.sw-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Goals, steps and titles carry dir="auto" (cut at their own end). Each box hugs its text, so it still sits at the page's
+   start whatever the text's own direction (a full-width box would line up by the text's direction instead). */
+.sw-title, .sw-goal, .sw-step { width: fit-content; max-width: 100%; }
+.sw-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; }
+.sw-live { animation: vx-breathe 1.4s ease-in-out infinite; }
+
+.sw-spend { display: flex; align-items: center; gap: 12px; padding: 0 16px 12px; font-size: var(--fs-13); color: var(--muted); }
+.sw-spend-text { flex: none; }
+.sw-bar { flex: 1; }
+.sw-bar[data-warn] > span { background: var(--warn); }
+
+.sw-screens { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 12px; }
+.sw-tabs { padding: 0 16px 8px; }
+.sw-tab-n { font-size: var(--fs-12); font-weight: 500; color: var(--faint-text); font-variant-numeric: tabular-nums; }
+.sw-panel { padding: 0 16px 8px; }
+
+/* helpers */
+.sw-member { border-top: 1px solid var(--border); }
+.sw-member:first-child { border-top: 0; }
+/* One step per level (run-card.tsx MAX_INDENT), so the card nests like the tree under the composer. */
+.sw-member[data-indent] { margin-inline-start: calc(var(--sw-indent, 1) * 24px); }
+.sw-member[data-indent] .sw-row-main::before { content: ""; position: absolute; inset-inline-start: -14px; top: 8px; width: 8px; height: 12px; border-inline-start: 1px solid var(--border-strong); border-bottom: 1px solid var(--border-strong); border-end-start-radius: var(--r-xs); }
+.sw-row { display: flex; align-items: center; gap: 8px; min-height: 56px; }
+.sw-row-main { position: relative; flex: 1; min-width: 0; display: flex; align-items: flex-start; gap: 12px; padding: 8px 0; text-align: start; }
+.sw-row-text { min-width: 0; display: flex; flex-direction: column; }
+.sw-goal { font-size: var(--fs-14); line-height: 20px; font-weight: 500; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sw-step { font-size: var(--fs-13); line-height: 18px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sw-member[data-status="failed"] .sw-step { color: var(--danger-text); }
+.sw-row-side { flex: none; display: flex; align-items: center; gap: 8px; }
+.sw-cost { display: inline-flex; gap: 6px; font-size: var(--fs-12); color: var(--faint-text); }
+.sw-acts { display: inline-flex; align-items: center; }
+/* Stop: the composer's stop square (composer.css .cmp-send-stop), a little smaller for a 28 px icon button. */
+.sw-stop-sq { display: block; width: 9px; height: 9px; border-radius: 2px; background: currentColor; }
+
+/* Status changes fade (the global reduced-motion switch makes this instant). */
+.sw-dot { flex: none; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: var(--border-strong); transition: background-color var(--t-2) ease, box-shadow var(--t-2) ease; }
+/* Queued: the dots' grey (--faint), so it still shows on a dark page (--border-strong all but vanished there). */
+.sw-dot[data-s="queued"] { background: var(--faint); }
+.sw-dot[data-s="running"] { background: var(--accent); animation: vx-breathe 1.4s ease-in-out infinite; }
+.sw-dot[data-s="waiting"] { background: var(--warn); }
+.sw-dot[data-s="done"] { background: var(--success); }
+.sw-dot[data-s="failed"] { background: var(--danger); }
+.sw-dot[data-s="stopped"], .sw-dot[data-s="interrupted"] { background: transparent; box-shadow: inset 0 0 0 1.5px var(--faint); }
+
+.sw-chip { max-width: 160px; }
+.sw-chip > span { overflow: hidden; text-overflow: ellipsis; }
+
+.sw-detail { padding: 0 0 12px 20px; }
+.sw-steps { display: flex; flex-direction: column; gap: 4px; }
+.sw-step-row { display: flex; align-items: center; gap: 8px; font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
+.sw-step-row[data-live] { color: var(--text); }
+.sw-step-mark { flex: none; display: grid; place-items: center; width: 16px; color: var(--faint-text); }
+.sw-step-target { color: var(--faint-text); }
+.sw-result { margin-top: 8px; }
+.sw-kicker { display: flex; align-items: center; gap: 6px; margin: 8px 0 4px; font-size: var(--fs-13); font-weight: 500; color: var(--muted); }
+.sw-bullets { margin: 0; padding-inline-start: 16px; font-size: var(--fs-13); line-height: 20px; color: var(--text); list-style: disc; }
+.sw-link { margin-top: 8px; }
+.sw-empty { margin: 0; padding: 12px 0; font-size: var(--fs-14); color: var(--muted); }
+.sw-steer { display: flex; align-items: center; gap: 8px; padding: 0 0 12px 20px; }
+.sw-steer > .input { flex: 1; min-width: 0; }
+
+/* board */
+.sw-board { display: flex; flex-direction: column; gap: 4px; padding: 4px 0 8px; }
+.sw-board-pip { width: 8px; height: 8px; border-radius: 50%; background: var(--border-strong); }
+.sw-board-pip[data-s="doing"], .sw-board-pip[data-s="claimed"] { background: var(--accent); }
+.sw-board-pip[data-s="blocked"] { background: var(--warn); }
+.sw-board-pip[data-s="done"] { background: var(--success); }
+.sw-board-pip[data-s="failed"] { background: var(--danger); }
+.sw-board-items { display: flex; flex-direction: column; gap: 8px; }
+.sw-item { padding: 12px; border-radius: 12px; background: var(--hover); }
+.sw-item[data-s="done"] .sw-item-title { color: var(--muted); }
+.sw-item-id { flex: none; margin-top: 2px; padding: 0 6px; border-radius: var(--r-xs); background: var(--hover); font: 500 12px/18px var(--font-mono, ui-monospace, monospace); color: var(--muted); }
+.sw-item-title { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: 500; color: var(--text); }
+.sw-item-detail { margin: 2px 0 0; font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
+.sw-item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 8px; font-size: var(--fs-12); }
+.sw-dep { color: var(--muted); }
+.sw-item-out { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 8px 0 0; font-size: var(--fs-13); color: var(--text); }
+.sw-item-out-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.sw-ref { font: 12px var(--font-mono, ui-monospace, monospace); padding: 1px 6px; border-radius: var(--r-xs); background: var(--hover); color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.sw-who { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 220px; font-size: var(--fs-12); color: var(--muted); }
+.sw-avatar { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--hover); color: var(--text); font-size: var(--fs-12); font-weight: 600; }
+.sw-avatar[data-kind="root"] { background: var(--fill); color: var(--fill-fg); }
+.sw-avatar[data-kind="you"] { background: var(--accent-soft); color: var(--accent-strong); }
+
+/* mail */
+.sw-mail { display: flex; flex-direction: column; gap: 8px; padding: 4px 0 8px; }
+.sw-mail-row { padding: 12px; border-radius: 12px; background: var(--hover); }
+.sw-mail-row[data-kind="steer"] { background: var(--accent-soft); }
+.sw-mail-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sw-mail-body { margin: 4px 0 0; font-size: var(--fs-13); line-height: 20px; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+.sw-tag { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: var(--r-full); font-size: var(--fs-12); font-weight: 550; background: var(--accent-soft); color: var(--accent-strong); }
+
+.sw-notices { display: flex; flex-direction: column; gap: 8px; padding: 0 16px 16px; }
+/* A stopped run's note: icon + sentence (card text, 13 px), then Resume at the end; on a narrow card Resume wraps under
+   the sentence, end-aligned. The icon stays with the first line. */
+.sw-resume { flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.sw-resume-text { flex: 1 1 240px; min-width: 0; display: flex; align-items: flex-start; gap: 8px; margin: 0; }
+.sw-resume-text > svg { flex: none; width: 16px; height: 16px; margin-top: 1px; color: var(--warn); }
+.sw-resume > .btn { flex: none; margin-inline-start: auto; }
+.sw-transcript { min-height: 120px; }
+
+/* Stop all (run-card.tsx canStopAll): folds away once no helper is left to stop (the height glides, the button fades;
+   leaving is shorter and eases in), then leaves the tab order (visibility flips after the fold, like team.css .tm-group).
+   The fold clips, so its box starts 4 px above the footer (and gives the 4 px back): the button's focus ring fits. */
+.sw-foot > div { margin-top: -4px; padding-top: 4px; }
+.sw-foot > div > .vc-foot { transition: opacity var(--t-3) var(--ease-out), visibility 0s linear 0s; }
+.sw-foot:not([data-open="true"]) { transition-duration: var(--t-2); transition-timing-function: var(--ease-in); }
+.sw-foot:not([data-open="true"]) > div > .vc-foot {
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity var(--t-2) var(--ease-in), visibility 0s linear var(--t-2);
+}
+
+@media (max-width: 560px) {
+  .sw-title { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .sw-row { flex-wrap: wrap; gap: 0 8px; min-height: 0; padding-bottom: 8px; }
+  .sw-row-main { flex-basis: 100%; padding-bottom: 4px; }
+  .sw-row-side { width: 100%; padding-inline-start: 20px; }
+  .sw-row-side > :last-child { margin-inline-start: auto; }
+  .sw-member[data-indent] { margin-inline-start: calc(var(--sw-indent, 1) * 16px); }
+}
+@media (hover: hover) and (min-width: 561px) {
+  .sw-acts { opacity: 0; transition: opacity var(--t-2) ease; }
+  .sw-member:hover .sw-acts, .sw-member:focus-within .sw-acts { opacity: 1; }
+}
+
+/* ---- one place per thing (round 13): answered asks are one line; who asks is words, not a breadcrumb ---- */
+.ask-done .ct-line { padding-block: 2px; }
+.ask-done-fold { margin-block: 2px; }
+.ask-from { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.ask-from:empty { display: none; }
+.ask-from-btn { font-size: var(--fs-13); color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-radius: var(--r-xs); }
+@media (hover: hover) { .ask-from-btn:hover { color: var(--text); } }
+.vc-cmd-more { display: block; margin-top: 6px; font-size: var(--fs-12); color: var(--faint-text); }
+@media (hover: hover) { .vc-cmd-more:hover { color: var(--text); } }

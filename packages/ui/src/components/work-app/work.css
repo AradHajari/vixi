@@ -1,0 +1,232 @@
+/*
+  Vixi for teams (/app/work). Buttons, cards, rows, fields, badges, tiles, segmented controls, empty/loading/error
+  states and the page frame all come from the design system (styles/system.css, components/ui.css, the app page kit).
+  This file only holds what the system has no primitive for: the area's tab row, avatars, stats, charts, the workflow
+  graph, the run timeline and the ask thread. Every value is a system token (radius, depth, motion, colour).
+*/
+/* Pin Tailwind v4's full layer order (see app.css): this file must never be the first to open a layer. */
+@layer properties, theme, base, components, utilities;
+
+.wk { height: 100%; display: flex; flex-direction: column; min-height: 0; font-size: var(--fs-14); line-height: 20px; }
+/* The composer field keeps the card as its focus mark (SYSTEM.md rule 4), like the main composer. */
+.wk-composer textarea:focus, .wk-composer textarea:focus-visible { outline: none; box-shadow: none; }
+
+@layer components {
+/* ---------- Shell: one bar (team name + area tabs) above the page ---------- */
+.wk-top { flex: none; display: flex; align-items: center; gap: 4px 16px; min-height: 52px; padding: 8px var(--gutter); background: var(--bg); border-bottom: 1px solid var(--border); }
+.wk-org { display: flex; align-items: center; gap: 8px; min-width: 0; flex: none; max-width: 40%; }
+.wk-org-mark { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: var(--r-xs); background: var(--fill); color: var(--fill-fg); font-size: var(--fs-12); font-weight: 650; }
+.wk-org-name { font-size: var(--fs-14); font-weight: 600; letter-spacing: -0.01em; }
+@media (max-width: 767.98px) {
+  .wk-top { flex-direction: column; align-items: stretch; padding-bottom: 0; }
+  .wk-org { max-width: none; min-height: 32px; }
+  .wk-top > .wk-tabs { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); padding-bottom: 8px; scroll-padding-inline: var(--gutter); }
+}
+.wk-main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.wk-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+
+/* PROPOSED FOR system.css: `.tabs` > `.tab`, a row of page links for the sections of one area (teams areas, admin
+   sections). A tab is a chip that is a link; the current one is neutral-filled (ink text), never accent. */
+.wk-tabs { display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.wk-tabs::-webkit-scrollbar { display: none; }
+.wk-tabs > .chip[aria-current="page"] { background: var(--hover); color: var(--text); }
+.wk-count { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--r-full); background: var(--fill); color: var(--fill-fg); font-size: var(--fs-11); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Admin: section list beside the page on wide screens, a tab row above it below 1024. */
+.wk-admin { display: grid; gap: 24px; }
+.wk-admin-nav { display: none; }
+@media (min-width: 1024px) {
+  .wk-admin { grid-template-columns: 200px minmax(0, 1fr); gap: 40px; align-items: start; }
+  .wk-admin-nav { display: flex; flex-direction: column; gap: 2px; position: sticky; top: 0; margin-inline-start: -10px; }
+  .wk-admin-tabs { display: none; }
+}
+.wk-admin-nav > .menu-item[aria-current="page"] { background: var(--hover); font-weight: 500; }
+.wk-admin-nav > .menu-item { color: var(--muted); }
+.wk-admin-nav > .menu-item:hover, .wk-admin-nav > .menu-item[aria-current="page"] { color: var(--text); }
+
+/* ---------- Small parts the system has no class for ---------- */
+/* PROPOSED FOR system.css: `.banner-success` (a done / saved notice beside .banner-warn and .banner-danger). */
+.wk-banner-ok { background: var(--success-soft); }
+.wk-banner-ok > svg { color: var(--success); }
+.wk-badge-ink { background: var(--fill); color: var(--fill-fg); }
+.wk-dot-live { position: relative; }
+.wk-dot-live::after { content: ""; position: absolute; inset: -3px; border-radius: inherit; background: currentColor; opacity: 0.25; animation: vx-breathe 2s ease-in-out infinite; }
+/* PROPOSED FOR system.css: the hairline between rows also when each row sits in its own <li> (`.group > li > .group-row`). */
+.wk .group > li + li > .group-row::before { content: ""; position: absolute; top: 0; inset-inline: 16px 0; height: 1px; background: var(--border); }
+/* A card that is one link: it only deepens its shadow. */
+.wk-card-link { transition: box-shadow var(--t-2) var(--ease-out), transform var(--t-1) var(--ease-out); }
+@media (hover: hover) { .wk-card-link:hover { box-shadow: var(--e-2); } }
+.wk-card-link:active { transform: scale(0.99); }
+.wk-field + .wk-field { margin-top: 16px; }
+/* A select that sits in a list row is the compact field size and only as wide as its value. */
+.wk .group-row .select, .wk .divide-y > li .select { width: auto; min-height: var(--h-md); padding-block: 6px; padding-inline-start: 12px; font-size: var(--fs-14); border-radius: var(--r-md); }
+/* A section that follows other content keeps the 32 px rhythm even when it is the first <section>. */
+.wk-section:not(:first-child) { margin-top: 32px; }
+.wk-seg-scroll { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.wk-seg-scroll::-webkit-scrollbar { display: none; }
+
+/* Risk: three bars inside a .badge (level 2 = warn, 3 = danger come from the badge variants). */
+.wk-risk-bars { display: inline-flex; gap: 2px; }
+.wk-risk-bars i { width: 3px; height: 9px; border-radius: 2px; background: color-mix(in oklab, currentColor 28%, transparent); }
+.wk-risk[data-level="1"] .wk-risk-bars i:nth-child(-n + 1),
+.wk-risk[data-level="2"] .wk-risk-bars i:nth-child(-n + 2),
+.wk-risk[data-level="3"] .wk-risk-bars i:nth-child(-n + 3) { background: currentColor; }
+
+/* Avatars: people are neutral circles; teammates (agents) are rounded squares with a soft identity tint. */
+.wk-avatar { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--r-full); font-size: var(--fs-12); font-weight: 600; background: var(--hover); color: var(--text); text-transform: uppercase; }
+.wk-avatar-sm { width: 24px; height: 24px; font-size: 10px; }
+.wk-avatar-lg { width: 44px; height: 44px; font-size: var(--fs-16); }
+.wk-avatar-agent { border-radius: var(--r-sm); --tint: var(--accent); background: color-mix(in oklab, var(--tint) 14%, transparent); color: color-mix(in oklab, var(--tint) 70%, var(--text)); }
+.wk-avatar-agent.wk-avatar-lg { border-radius: 12px; }
+.wk-avatar-agent[data-tone="sky"] { --tint: #1f9ad6; }
+.wk-avatar-agent[data-tone="mint"] { --tint: #14a974; }
+.wk-avatar-agent[data-tone="peach"] { --tint: #e8783f; }
+
+/* Stats + meters */
+.wk-stat { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.wk-stat-v { font-family: var(--font-display); font-size: var(--fs-24); line-height: 30px; font-weight: 650; letter-spacing: -0.022em; font-variant-numeric: tabular-nums; }
+.wk-stat-l { font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
+.wk-meter { position: relative; height: 6px; border-radius: var(--r-full); background: var(--hover); overflow: hidden; }
+.wk-meter > i { position: absolute; inset: 0; border-radius: inherit; background: var(--accent); transform-origin: left center; transition: transform var(--t-4) var(--ease-out); }
+[dir="rtl"] .wk-meter > i { transform-origin: right center; }
+.wk-meter[data-tone="warn"] > i { background: var(--warn); }
+.wk-meter[data-tone="ok"] > i { background: var(--success); }
+
+/* Choice cards (pick one / several): a card that shows an ink check when picked; the border never recolours. */
+.wk-choice { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: start; padding: 16px; border-radius: var(--r-lg); border: 1px solid var(--border); background: var(--surface); transition: background-color var(--t-1) ease, box-shadow var(--t-2) var(--ease-out), transform var(--t-1) var(--ease-out); }
+.wk-choice:hover:not(:disabled) { background: var(--hover); }
+.wk-choice:active:not(:disabled) { transform: scale(0.99); }
+.wk-choice[aria-checked="true"], .wk-choice[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--fill); border-color: var(--fill); }
+.wk-choice:disabled { opacity: 0.45; cursor: not-allowed; }
+.wk-check { position: absolute; inset-inline-end: 12px; top: 12px; width: 20px; height: 20px; border-radius: var(--r-full); box-shadow: inset 0 0 0 1.5px var(--border-strong); display: grid; place-items: center; color: var(--fill-fg); transition: box-shadow var(--t-2) var(--ease-out); }
+.wk-check svg { width: 12px; height: 12px; opacity: 0; transform: scale(0.6); transition: opacity var(--t-1) ease, transform var(--t-2) var(--ease-spring); }
+.wk-choice[aria-checked="true"] .wk-check, .wk-choice[aria-pressed="true"] .wk-check { box-shadow: inset 0 0 0 10px var(--fill); }
+.wk-choice[aria-checked="true"] .wk-check svg, .wk-choice[aria-pressed="true"] .wk-check svg { opacity: 1; transform: none; }
+
+/* Side sheet on <dialog>: the modal's surface and depth, entering from the edge (from the bottom on phones). */
+.wk-drawer { margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; width: min(520px, 100vw); max-width: 100vw; border: 0; padding: 0; background: var(--float); color: var(--text); box-shadow: var(--e-3); }
+[dir="rtl"] .wk-drawer { margin: 0 auto 0 0; }
+.wk-drawer::backdrop { background: var(--scrim); }
+.wk-drawer[open] { animation: wk-drawer-in var(--t-3) var(--ease-out) both; }
+.wk-drawer[open]::backdrop { animation: vx-fade var(--t-3) var(--ease-out) both; }
+@keyframes wk-drawer-in { from { transform: translate3d(32px, 0, 0); opacity: 0; } }
+.wk-drawer-foot { display: flex; flex: none; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 12px 20px calc(16px + env(safe-area-inset-bottom)); box-shadow: 0 -1px 0 var(--border); }
+@media (max-width: 639.98px) {
+  .wk-drawer { margin: auto 0 0; width: 100vw; height: auto; max-height: 92dvh; border-radius: var(--r-2xl) var(--r-2xl) 0 0; }
+  .wk-drawer > div { max-height: 92dvh; }
+  .wk-drawer[open] { animation-name: vx-slide-up; }
+  .wk-drawer-foot { flex-direction: column-reverse; }
+  .wk-drawer-foot > * { width: 100%; }
+}
+
+/* Code + secrets */
+.wk-code { font-family: var(--font-mono); font-size: var(--fs-12); line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; padding: 10px 12px; border-radius: var(--r-md); background: var(--hover); color: var(--text); }
+.wk-secret { display: flex; align-items: center; gap: 8px; min-height: var(--h-lg); padding: 6px 6px 6px 14px; border-radius: 12px; background: var(--hover); font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; }
+
+/* Disclosure (teammate instructions) */
+.wk-disclosure > summary { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; list-style: none; font-size: var(--fs-13); font-weight: 500; color: var(--accent); border-radius: var(--r-xs); }
+.wk-disclosure > summary::-webkit-details-marker { display: none; }
+.wk-disclosure-icon { transition: transform var(--t-2) var(--ease-out); }
+.wk-disclosure[open] .wk-disclosure-icon { transform: rotate(90deg); }
+.wk-disclosure-body { margin-top: 8px; max-height: 360px; overflow: auto; white-space: pre-wrap; word-break: break-word; padding: 12px 14px; border-radius: 12px; background: var(--hover); font-family: var(--font-mono); font-size: var(--fs-13); line-height: 1.55; color: var(--muted); }
+
+/* Upload drop well (Spaces › Add source › Uploads). */
+.wk-drop { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 28px 16px; border-radius: var(--r-lg); border: 1px dashed var(--border-strong); text-align: center; transition: background-color var(--t-1) ease; }
+.wk-drop:hover { background: var(--hover); }
+
+/* ---------- Ask: the same thread as chat (ink bubble, plain answer) and the composer card ---------- */
+.wk-cite { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; margin: 0 1px; border-radius: var(--r-xs); vertical-align: 2px; font-size: var(--fs-11); font-weight: 600; background: var(--accent-soft); color: var(--accent-strong); transition: background-color var(--t-1) ease, color var(--t-1) ease; font-variant-numeric: tabular-nums; }
+.wk-cite:hover, .wk-cite[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
+.wk-answer { font-size: var(--fs-15); line-height: 1.6; }
+.wk-answer p + p, .wk-answer p + ul, .wk-answer ul + p { margin-top: 0.7em; }
+.wk-answer ul { list-style: disc; padding-inline-start: 1.3em; margin-top: 0.5em; }
+.wk-answer li + li { margin-top: 0.25em; }
+.wk-answer strong { font-weight: 650; }
+.wk-answer code { font-family: var(--font-mono); font-size: 0.86em; background: var(--hover); border-radius: var(--r-xs); padding: 0.1em 0.35em; }
+.wk-source { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); transition: box-shadow var(--t-2) var(--ease-out), background-color var(--t-1) ease; min-width: 0; }
+.wk-source[data-active="true"] { box-shadow: var(--focus-ring); border-color: var(--accent); }
+.wk-bubble { align-self: flex-end; max-width: min(560px, 88%); padding: 10px 16px; border-radius: var(--r-xl) var(--r-xl) var(--r-xs) var(--r-xl); background: var(--bubble); color: var(--bubble-fg); font-size: var(--fs-15); line-height: 1.5; overflow-wrap: anywhere; }
+.wk-composer { position: relative; display: flex; align-items: flex-end; gap: 8px; padding: 10px 10px 10px 18px; border-radius: 24px; background: var(--float); box-shadow: var(--e-1); transition: box-shadow var(--t-2) var(--ease-out); }
+.wk-composer:focus-within { box-shadow: var(--e-2); }
+.wk-composer textarea { flex: 1; resize: none; border: 0; outline: none; background: transparent; color: var(--text); font-size: var(--fs-15); line-height: 22px; padding: 5px 0; max-height: 160px; min-height: 22px; }
+.wk-composer textarea::placeholder { color: var(--faint); }
+@media (pointer: coarse) { .wk-composer textarea { font-size: var(--fs-16); } }
+.wk-send { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--r-full); background: var(--fill); color: var(--fill-fg); transition: opacity var(--t-1) ease, transform var(--t-1) var(--ease-out); }
+.wk-send:active:not(:disabled) { transform: scale(0.9); }
+.wk-send:disabled { opacity: 0.3; cursor: not-allowed; }
+.wk-send > svg { width: 16px; height: 16px; }
+.wk-thinking { color: var(--muted); animation: vx-breathe 1.6s ease-in-out infinite; }
+
+/* ---------- Stage stepper ---------- */
+.wk-stepper { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.wk-step { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 12px; border-radius: 12px; background: var(--hover); text-align: start; min-width: 0; }
+.wk-step-bar { height: 3px; border-radius: 3px; background: var(--pressed); margin-bottom: 8px; }
+.wk-step[data-state="done"] .wk-step-bar { background: var(--fill); }
+.wk-step[data-state="current"] { background: var(--surface); box-shadow: var(--e-1); }
+.wk-step[data-state="current"] .wk-step-bar { background: var(--accent); }
+.wk-step-name { font-size: var(--fs-14); font-weight: 600; letter-spacing: -0.01em; }
+.wk-step-desc { font-size: var(--fs-13); color: var(--muted); line-height: 18px; }
+
+/* ---------- Workflow graph ---------- */
+.wk-graph-wrap { position: relative; overflow-x: auto; border-radius: var(--r-lg); border: 1px solid var(--border); background:
+  radial-gradient(circle at 1px 1px, var(--pressed) 1px, transparent 0) 0 0 / 20px 20px, var(--surface); }
+.wk-graph { position: relative; margin: 0 auto; }
+.wk-graph > svg { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.wk-node { position: absolute; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--float); box-shadow: var(--e-1); text-align: start; transition: box-shadow var(--t-2) var(--ease-out), transform var(--t-1) var(--ease-out); }
+.wk-node:hover { box-shadow: var(--e-2); }
+.wk-node:active { transform: scale(0.98); }
+.wk-node[aria-pressed="true"] { box-shadow: var(--e-2), 0 0 0 2px var(--accent); }
+.wk-node-icon { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-sm); flex: none; background: var(--hover); color: var(--text); }
+.wk-node-icon svg { width: 16px; height: 16px; }
+.wk-node[data-status="succeeded"] .wk-node-icon { background: var(--success-soft); color: var(--success-text); }
+.wk-node[data-status="failed"] .wk-node-icon { background: var(--danger-soft); color: var(--danger-text); }
+.wk-node[data-status="waiting"] .wk-node-icon { background: var(--warn-soft); color: var(--warn); }
+.wk-node-type { font-size: var(--fs-11); font-weight: 500; color: var(--faint-text); }
+.wk-node-label { font-size: var(--fs-13); font-weight: 500; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.wk-edge { fill: none; stroke: var(--border-strong); stroke-width: 1.5; }
+.wk-edge-alt { stroke-dasharray: 4 4; }
+.wk-edge-label { font-size: var(--fs-11); fill: var(--muted); }
+/* A step that runs a team of helpers reads as a small stack. */
+.wk-node[data-type="swarm"] { box-shadow: var(--e-1), 4px 4px 0 -1px var(--float), 4px 4px 0 0 var(--border-strong), 8px 8px 0 -1px var(--float), 8px 8px 0 0 var(--border); }
+
+/* ---------- Timeline (run steps) ---------- */
+.wk-timeline { position: relative; }
+.wk-tl-item { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; padding-bottom: 16px; }
+.wk-tl-item:not(:last-child)::before { content: ""; position: absolute; inset-inline-start: 11.5px; top: 28px; bottom: 4px; width: 1px; background: var(--border); }
+.wk-tl-dot { display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--r-full); background: var(--hover); color: var(--muted); }
+.wk-tl-dot svg { width: 14px; height: 14px; }
+.wk-tl-item[data-status="succeeded"] .wk-tl-dot { background: var(--success-soft); color: var(--success-text); }
+.wk-tl-item[data-status="failed"] .wk-tl-dot { background: var(--danger-soft); color: var(--danger-text); }
+.wk-tl-item[data-status="waiting"] .wk-tl-dot { background: var(--warn-soft); color: var(--warn); }
+
+/* ---------- Charts: ink for the main series, accent for the second, neutrals for the rest ---------- */
+.wk-chart { width: 100%; height: auto; display: block; overflow: visible; }
+.wk-chart .grid { stroke: var(--border); stroke-width: 1; }
+.wk-chart .axis { fill: var(--faint-text); font-size: var(--fs-11); }
+.wk-chart .line { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.wk-chart .line-2 { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.wk-chart .area { fill: color-mix(in oklab, var(--text) 6%, transparent); }
+.wk-chart .bar { fill: var(--text); }
+.wk-chart .bar-2 { fill: var(--pressed); }
+.wk-hbar { display: grid; grid-template-columns: minmax(84px, 120px) minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: var(--fs-13); }
+.wk-hbar + .wk-hbar { margin-top: 10px; }
+.wk-hbar-track { height: 6px; border-radius: var(--r-full); background: var(--hover); overflow: hidden; }
+.wk-hbar-track i { display: block; height: 100%; border-radius: inherit; background: var(--text); transition: width var(--t-4) var(--ease-out); }
+.wk-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: var(--fs-13); color: var(--muted); }
+.wk-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.wk-legend i { width: 10px; height: 3px; border-radius: 2px; background: var(--text); }
+
+/* ---------- Tables: hairline rows inside a .card ---------- */
+.wk-table { width: 100%; border-collapse: collapse; font-size: var(--fs-14); }
+.wk-table th { text-align: start; font-weight: 500; font-size: var(--fs-12); color: var(--faint-text); padding: 10px 16px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.wk-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.wk-table tr:last-child td { border-bottom: 0; }
+.wk-table tbody tr { transition: background-color var(--t-1) ease; }
+.wk-table tbody tr[data-clickable="true"]:hover { background: var(--hover); cursor: pointer; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wk-drawer[open], .wk-drawer[open]::backdrop, .wk-thinking { animation: none; }
+  .wk-dot-live::after { display: none; }
+  .wk-choice, .wk-node, .wk-meter > i, .wk-hbar-track i, .wk-check, .wk-check svg, .wk-card-link, .wk-disclosure-icon { transition: none; }
+}

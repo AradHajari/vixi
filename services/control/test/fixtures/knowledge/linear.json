@@ -1,0 +1,168 @@
+{
+ "teams": {
+  "nodes": [
+   {
+    "id": "t-eng",
+    "key": "ENG"
+   },
+   {
+    "id": "t-ops",
+    "key": "OPS"
+   },
+   {
+    "id": "t-mkt",
+    "key": "MKT"
+   }
+  ]
+ },
+ "issues": [
+  {
+   "nodes": [
+    {
+     "id": "iss-1",
+     "identifier": "ENG-1",
+     "title": "Flaky deploys",
+     "url": "https://linear.app/acme/issue/ENG-1",
+     "updatedAt": "2026-10-12T09:00:00.000Z",
+     "archivedAt": null,
+     "trashed": null,
+     "team": {
+      "id": "t-eng"
+     },
+     "creator": {
+      "email": "Ana@acme.test"
+     },
+     "assignee": {
+      "email": "ben@acme.test"
+     }
+    }
+   ],
+   "pageInfo": {
+    "hasNextPage": true,
+    "endCursor": "c1"
+   }
+  },
+  {
+   "nodes": [
+    {
+     "id": "iss-2",
+     "identifier": "OPS-4",
+     "title": "Old ticket",
+     "url": "https://linear.app/acme/issue/OPS-4",
+     "updatedAt": "2026-10-13T09:00:00.000Z",
+     "archivedAt": "2026-10-13T09:00:00.000Z",
+     "trashed": null,
+     "team": {
+      "id": "t-ops"
+     },
+     "creator": null,
+     "assignee": null
+    }
+   ],
+   "pageInfo": {
+    "hasNextPage": false,
+    "endCursor": null
+   }
+  }
+ ],
+ "documents": {
+  "nodes": [
+   {
+    "id": "doc-1",
+    "title": "Q4 roadmap",
+    "url": "https://linear.app/acme/document/q4",
+    "updatedAt": "2026-10-14T09:00:00.000Z",
+    "archivedAt": null,
+    "trashed": null,
+    "creator": {
+     "email": "mia@acme.test"
+    },
+    "project": {
+     "id": "p1",
+     "teams": {
+      "nodes": [
+       {
+        "id": "t-eng"
+       },
+       {
+        "id": "t-mkt"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "pageInfo": {
+   "hasNextPage": false,
+   "endCursor": null
+  }
+ },
+ "members": {
+  "t-eng": [
+   {
+    "email": "ana@acme.test",
+    "active": true
+   },
+   {
+    "email": "zed@acme.test",
+    "active": false
+   }
+  ],
+  "t-ops": [
+   {
+    "email": "ben@acme.test",
+    "active": true
+   }
+  ],
+  "t-mkt": [
+   {
+    "email": "Mia@acme.test",
+    "active": true
+   }
+  ]
+ },
+ "issue": {
+  "iss-1": {
+   "identifier": "ENG-1",
+   "title": "Flaky deploys",
+   "description": "Deploys fail one in ten.",
+   "state": {
+    "name": "In Progress"
+   },
+   "assignee": {
+    "name": "Ben Ode"
+   },
+   "comments": {
+    "nodes": [
+     {
+      "body": "Seen again today.",
+      "user": {
+       "name": "Ana Lima"
+      }
+     }
+    ]
+   },
+   "team": {
+    "id": "t-eng"
+   }
+  }
+ },
+ "document": {
+  "doc-1": {
+   "title": "Q4 roadmap",
+   "content": "## Goals\n\nShip SSO.",
+   "project": {
+    "teams": {
+     "nodes": [
+      {
+       "id": "t-eng"
+      },
+      {
+       "id": "t-mkt"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

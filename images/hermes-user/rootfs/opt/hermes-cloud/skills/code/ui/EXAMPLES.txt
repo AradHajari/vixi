@@ -1,0 +1,19 @@
+buid a small webpage with a button
+make a calculater app in html
+can u make a tiny website with a contact form
+build a landing page for my bakery
+make a react dashboard with charts
+the navbar overlaps the content on my phone
+make the buttons blue and rounded
+show me a screenshot of the app you built
+add a dark mode toggle to the site
+create a portfolio website for me
+make a vite app with a login form
+center this div
+the page looks broken, fix the css
+build a pomodoro timer web app
+Hazme una página web para mi restaurante
+Crée un site web simple avec un formulaire de contact
+Erstelle mir eine Landingpage mit React
+做一个个人主页网站
+ウェブサイトのボタンの色を変えて

@@ -1,0 +1,5 @@
+name: hermes-cloud
+version: "0.1.0"
+description: "Vixi AI: secure credential requests (request_credential) and keep-awake holds. Talks to hermes-cloud-agent over /run/hermes-cloud/agent.sock."
+# The gateway warm-up writes /run/hermes-cloud/gateway-warm.json (warmup.py); the sidecar waits for it only when set.
+warmup: 1

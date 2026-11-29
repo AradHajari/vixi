@@ -1,0 +1,126 @@
+/*
+  Money pages (Payments, Plan & billing, Usage): layout only, on system.css + pages.css. Tokens only.
+*/
+@layer properties, theme, base, components, utilities;
+@layer components {
+  /* ── Plans: equal cards, one carries the ink border ─────────────────────── */
+  .mn-plans { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+  @media (max-width: 899.98px) { .mn-plans { grid-template-columns: minmax(0, 1fr); } }
+  .mn-plan { display: flex; flex-direction: column; padding: 20px; transition: box-shadow var(--t-2) var(--ease-out), border-color var(--t-2) ease; }
+  .mn-plan[data-on="true"] { border-color: var(--text); box-shadow: 0 0 0 1px var(--text); }
+  .mn-plan-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 22px; }
+  .mn-plan-name { font-size: var(--fs-15); font-weight: 600; letter-spacing: -0.01em; }
+  .mn-plan-tag { margin-top: 4px; min-height: 36px; font-size: var(--fs-13); line-height: 18px; color: var(--muted); text-wrap: pretty; }
+  .mn-price { margin-top: 16px; display: flex; align-items: baseline; gap: 6px; }
+  .mn-price-num { font-family: var(--font-display); font-size: var(--fs-28); line-height: 34px; font-weight: 650; letter-spacing: -0.022em; font-variant-numeric: tabular-nums; }
+  .mn-price-per { font-size: var(--fs-13); color: var(--muted); }
+  .mn-price-note { margin-top: 2px; min-height: 18px; font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
+  .mn-plan-level { display: flex; align-items: center; gap: 6px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); font-size: var(--fs-13); font-weight: 550; }
+  .mn-plan-level > svg { width: 16px; height: 16px; flex: none; color: var(--muted); }
+  .mn-feats { display: grid; gap: 8px; margin-top: 12px; margin-bottom: 20px; font-size: var(--fs-14); line-height: 20px; }
+  .mn-feats > li { display: flex; gap: 8px; }
+  .mn-feats svg { width: 16px; height: 16px; flex: none; margin-top: 2px; color: var(--muted); }
+  .mn-plan-foot { margin-top: auto; }
+  /* The price crossfades when the period flips (no layout change: the lines keep their height). */
+  .mn-swap { animation: vx-fade var(--t-2) var(--ease-out) both; }
+
+  /* ── Current plan and summaries ─────────────────────────────────────────── */
+  .mn-plan-now { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: var(--fs-16); font-weight: 600; letter-spacing: -0.012em; line-height: 22px; }
+  .mn-lines { display: grid; gap: 4px; margin-top: 4px; font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
+  .mn-lines strong { font-weight: 550; color: var(--text); }
+  .mn-lines .is-danger { color: var(--danger-text); }
+  /* A section head whose action is wide (the period switch): it drops under the title on phones. */
+  .mn-head-wrap { flex-wrap: wrap; align-items: center; }
+  .mn-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+  /* Two or more figures side by side in one card, hairlines between (checkout summary, usage totals). */
+  .mn-stats { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--border); overflow: hidden; }
+  .mn-stat { position: relative; padding: 12px 16px; min-width: 0; }
+  .mn-stat + .mn-stat::before { content: ""; position: absolute; inset-block: 12px; inset-inline-start: 0; width: 1px; background: var(--border); }
+  .mn-stat dt, .mn-stat-label { font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
+  .mn-stat dd, .mn-stat-value { margin-top: 2px; font-size: var(--fs-20); line-height: 26px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .mn-stat dd.mn-stat-sub, .mn-stat-sub { margin-top: 2px; font-size: var(--fs-12); line-height: 16px; color: var(--muted); font-weight: 400; letter-spacing: 0; }
+  @media (max-width: 639.98px) {
+    .mn-stats[data-stack="true"] { grid-template-columns: minmax(0, 1fr); }
+    .mn-stats[data-stack="true"] .mn-stat + .mn-stat::before { inset-block: 0 auto; inset-inline: 16px 0; width: auto; height: 1px; }
+    .mn-stats[data-wrap="true"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mn-stats[data-wrap="true"] .mn-stat:nth-child(odd)::before { display: none; }
+    .mn-stats[data-wrap="true"] .mn-stat:nth-child(n + 3) { border-top: 1px solid var(--border); }
+  }
+
+  /* ── Card chooser (checkout, change card): rows that are radios; the picked one shows a check ── */
+  .mn-pick-check { width: 18px; height: 18px; flex: none; color: var(--text); opacity: 0; transform: scale(0.8); transition: opacity var(--t-1) ease, transform var(--t-2) var(--ease-spring); }
+  [aria-checked="true"] > .mn-pick-check { opacity: 1; transform: none; }
+  .mn-add { display: grid; gap: 8px; padding: 16px; }
+  .mn-add .btn { justify-content: flex-start; }
+
+  /* ── Payment rows (waiting, history): tile, text, amount; actions on a second line under the text ── */
+  .group-row.mn-pay { display: block; padding-block: 12px; scroll-margin-top: 96px; transition: background-color var(--t-4) ease; }
+  .mn-pay:target { background: var(--accent-soft); }
+  .mn-pay-top { display: flex; align-items: flex-start; gap: 12px; }
+  .mn-pay-title { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+  .mn-pay-meta { display: block; margin-top: 2px; font-size: var(--fs-12); line-height: 16px; color: var(--faint-text); overflow-wrap: anywhere; }
+  .mn-pay-amount { flex: none; text-align: end; font-size: var(--fs-14); line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .mn-pay-amount[data-void="true"] { color: var(--muted); font-weight: 500; text-decoration: line-through; text-decoration-thickness: 1px; }
+  .mn-pay-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding-inline-start: 44px; }
+  .mn-pay-actions[data-end="true"] { justify-content: flex-end; }
+
+  /* Method / passkey rows: on phones the actions drop under the text, aligned with it. */
+  @media (max-width: 639.98px) {
+    .group-row.mn-method { flex-wrap: wrap; }
+    .mn-method > .pg-row-text { flex-basis: calc(100% - 44px); }
+    .mn-method > .pg-row-end { margin-inline-start: 44px; }
+  }
+  /* A quiet ghost action that turns red on hover (remove, cancel plan). */
+  .mn-quiet-danger:hover:not(:disabled) { color: var(--danger-text); background: var(--danger-soft); }
+
+  /* ── Usage ──────────────────────────────────────────────────────────────── */
+  .mn-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .mn-controls .select { width: auto; }
+  @media (max-width: 639.98px) { .mn-controls .select { flex: 1 1 160px; } }
+  .mn-pad { padding: 16px; }
+  .mn-card-title { font-size: var(--fs-14); line-height: 20px; font-weight: 550; }
+  .mn-two { display: grid; gap: 12px; }
+  @media (min-width: 700px) { .mn-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .mn-allow-num { font-family: var(--font-display); font-size: var(--fs-28); line-height: 34px; font-weight: 650; letter-spacing: -0.022em; font-variant-numeric: tabular-nums; }
+  .mn-bars { display: grid; gap: 12px; margin-top: 12px; }
+  .mn-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 6px 12px; font-size: var(--fs-14); line-height: 20px; }
+  .mn-bar > .meter { grid-column: 1 / -1; height: 4px; }
+  .mn-bar-num { font-variant-numeric: tabular-nums; }
+  .mn-bar-pct { margin-inline-start: 6px; font-size: var(--fs-12); color: var(--muted); }
+  .mn-top { display: grid; gap: 8px; margin-top: 8px; font-size: var(--fs-14); line-height: 20px; }
+  .mn-top > li { display: flex; align-items: baseline; gap: 12px; }
+  .mn-loading { transition: opacity var(--t-2) ease; }
+  .mn-loading[aria-busy="true"] { opacity: 0.55; }
+  /* Daily chart: one series, thin bars, quiet axis. The plot keeps its height while data changes. */
+  .mn-chart { position: relative; margin-top: 12px; }
+  .mn-chart svg { display: block; width: 100%; height: 132px; overflow: visible; }
+  .mn-chart-bar { fill: var(--accent); transition: opacity var(--t-1) ease; }
+  .mn-chart[data-hover="true"] .mn-chart-bar:not([data-on="true"]) { opacity: 0.35; }
+  .mn-chart-top { position: absolute; inset-inline-start: 0; top: -2px; font-size: var(--fs-12); line-height: 16px; color: var(--faint-text); font-variant-numeric: tabular-nums; pointer-events: none; }
+  .mn-chart-axis { display: flex; justify-content: space-between; margin-top: 6px; font-size: var(--fs-12); line-height: 16px; color: var(--faint-text); }
+  /* Collapsible detail: the header is a full-width row, the chevron turns. */
+  .mn-fold { display: flex; width: 100%; align-items: center; gap: 12px; min-height: 52px; padding: 10px 16px; text-align: start; transition: background-color var(--t-1) ease; }
+  .mn-fold:hover { background: var(--hover); }
+  .mn-fold > svg:last-child { width: 16px; height: 16px; flex: none; color: var(--faint-text); transition: transform var(--t-2) var(--ease-out); }
+  .mn-fold[aria-expanded="true"] > svg:last-child { transform: rotate(180deg); }
+  .mn-fold-body { border-top: 1px solid var(--border); overflow-x: auto; }
+  .mn-fold-body .table { min-width: 480px; font-size: var(--fs-13); }
+  .mn-fold-body .table th, .mn-fold-body .table td { padding-inline: 6px; }
+  .mn-fold-body .table th:first-child, .mn-fold-body .table td:first-child { padding-inline-start: 16px; }
+  .mn-fold-body .table th:last-child, .mn-fold-body .table td:last-child { padding-inline-end: 16px; }
+  .mn-fold-body .table tr:first-child th { padding-top: 12px; }
+  .mn-cell-clip { max-width: 104px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* Invoices: the number column goes on phones so the table fits 390 px without scrolling sideways. */
+  @media (max-width: 639.98px) {
+    .mn-hide-sm { display: none; }
+    .mn-invoices th, .mn-invoices td { padding-inline: 12px; }
+  }
+  .mn-invoices td:last-child, .mn-invoices th:last-child { text-align: end; white-space: nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mn-swap { animation: none; }
+  .mn-pick-check, .mn-loading, .mn-pay, .mn-plan { transition: none; }
+}

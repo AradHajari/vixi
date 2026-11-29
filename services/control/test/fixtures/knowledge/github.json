@@ -1,0 +1,201 @@
+{
+ "repos": {
+  "acme/handbook": {
+   "full_name": "acme/handbook",
+   "private": false,
+   "default_branch": "main",
+   "owner": {
+    "login": "acme",
+    "type": "Organization"
+   },
+   "html_url": "https://github.com/acme/handbook"
+  },
+  "acme/infra": {
+   "full_name": "acme/infra",
+   "private": true,
+   "default_branch": "trunk",
+   "owner": {
+    "login": "acme",
+    "type": "Organization"
+   },
+   "html_url": "https://github.com/acme/infra"
+  }
+ },
+ "orgRepos": {
+  "acme": [
+   "acme/handbook",
+   "acme/infra"
+  ]
+ },
+ "trees": {
+  "acme/handbook@1": {
+   "sha": "t1",
+   "tree": [
+    {
+     "path": "README.md",
+     "type": "blob",
+     "sha": "b1",
+     "size": 120
+    },
+    {
+     "path": "docs",
+     "type": "tree",
+     "sha": "d0"
+    },
+    {
+     "path": "docs/guide/setup.md",
+     "type": "blob",
+     "sha": "b2",
+     "size": 80
+    },
+    {
+     "path": "docs/logo.png",
+     "type": "blob",
+     "sha": "b3",
+     "size": 900
+    },
+    {
+     "path": "src/index.ts",
+     "type": "blob",
+     "sha": "b4",
+     "size": 10
+    },
+    {
+     "path": "docs/huge.md",
+     "type": "blob",
+     "sha": "b5",
+     "size": 2000000
+    }
+   ]
+  },
+  "acme/handbook@2": {
+   "sha": "t2",
+   "tree": [
+    {
+     "path": "README.md",
+     "type": "blob",
+     "sha": "b1",
+     "size": 120
+    },
+    {
+     "path": "docs/faq.md",
+     "type": "blob",
+     "sha": "b6",
+     "size": 40
+    }
+   ]
+  },
+  "acme/infra@1": {
+   "sha": "i1",
+   "tree": [
+    {
+     "path": "README.md",
+     "type": "blob",
+     "sha": "c1",
+     "size": 60
+    },
+    {
+     "path": "docs/runbook.md",
+     "type": "blob",
+     "sha": "c2",
+     "size": 60
+    }
+   ]
+  }
+ },
+ "raw": {
+  "acme/handbook/README.md@main": "# Handbook\n\nWelcome to Acme.",
+  "acme/handbook/docs/faq.md@main": "# FAQ\n\nAsk away.",
+  "acme/infra/docs/runbook.md@trunk": "# Runbook\n\nRotate keys monthly."
+ },
+ "issues": {
+  "acme/infra": [
+   {
+    "number": 7,
+    "title": "Pager is noisy",
+    "body": "Too many alerts.",
+    "state": "open",
+    "html_url": "https://github.com/acme/infra/issues/7",
+    "updated_at": "2026-10-10T10:00:00Z",
+    "user": {
+     "login": "ana"
+    }
+   },
+   {
+    "number": 8,
+    "title": "Add retries",
+    "body": "Adds retries to the deploy script.",
+    "state": "closed",
+    "html_url": "https://github.com/acme/infra/pull/8",
+    "updated_at": "2026-10-11T10:00:00Z",
+    "user": {
+     "login": "ben"
+    },
+    "pull_request": {
+     "url": "x"
+    }
+   }
+  ]
+ },
+ "comments": {
+  "acme/infra/7": [
+   {
+    "body": "Muted the disk alert.",
+    "user": {
+     "login": "ben"
+    }
+   }
+  ]
+ },
+ "collaborators": {
+  "acme/infra": [
+   {
+    "login": "ana"
+   },
+   {
+    "login": "Ben"
+   },
+   {
+    "login": "outsider"
+   }
+  ]
+ },
+ "members": {
+  "acme": [
+   {
+    "login": "ana"
+   },
+   {
+    "login": "ben"
+   },
+   {
+    "login": "cy"
+   }
+  ]
+ },
+ "users": {
+  "ana": {
+   "login": "ana",
+   "email": "Ana@acme.test"
+  },
+  "ben": {
+   "login": "ben",
+   "email": null
+  },
+  "outsider": {
+   "login": "outsider",
+   "email": "out@else.test"
+  }
+ },
+ "teams": {
+  "acme/infra": [
+   {
+    "slug": "Platform"
+   }
+  ]
+ },
+ "wiki": {
+  "acme/handbook/Home": "Welcome. See [[Onboarding]], [[The style|Style-Guide]] and [GitHub](https://github.com).",
+  "acme/handbook/Onboarding": "# Onboarding\n\nDay one: laptop."
+ }
+}

@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./system.css";
+@import "./shared-primitives.css";
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-faint-text: var(--faint-text);
+  --color-success-text: var(--success-text);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-text: var(--danger-text);
+  --color-danger-soft: var(--danger-soft);
+  --color-tool-notes: var(--tool-notes); --color-tool-notes-soft: var(--tool-notes-soft); --color-tool-notes-tint: var(--tool-notes-tint);
+  --color-tool-cards: var(--tool-cards); --color-tool-cards-soft: var(--tool-cards-soft); --color-tool-cards-tint: var(--tool-cards-tint);
+  --color-tool-quiz: var(--tool-quiz); --color-tool-quiz-soft: var(--tool-quiz-soft); --color-tool-quiz-tint: var(--tool-quiz-tint);
+  --color-tool-tutor: var(--tool-tutor); --color-tool-tutor-soft: var(--tool-tutor-soft); --color-tool-tutor-tint: var(--tool-tutor-tint);
+  --color-tool-grade: var(--tool-grade); --color-tool-grade-soft: var(--tool-grade-soft); --color-tool-grade-tint: var(--tool-grade-tint);
+  --color-tool-capture: var(--tool-capture); --color-tool-capture-soft: var(--tool-capture-soft); --color-tool-capture-tint: var(--tool-capture-tint);
+  --color-tool-plan: var(--tool-plan); --color-tool-plan-soft: var(--tool-plan-soft); --color-tool-plan-tint: var(--tool-plan-tint);
+  --color-correct: var(--correct); --color-correct-soft: var(--correct-soft); --color-wrong: var(--wrong); --color-wrong-soft: var(--wrong-soft);
+  /* brand */
+  --color-paper: var(--paper);
+  --color-mist: var(--mist);
+  --color-cloud: var(--cloud);
+  --color-ink: var(--ink);
+  --color-ink-fg: var(--ink-fg);
+  --color-fill: var(--fill);
+  --color-fill-fg: var(--fill-fg);
+  --color-bubble: var(--bubble);
+  --color-bubble-fg: var(--bubble-fg);
+  --color-doc-paper: var(--doc-paper);
+  --color-line: var(--line);
+  --color-iris: var(--iris);
+  --color-violet: var(--p-violet);
+  --color-sky: var(--p-sky);
+  --color-mint: var(--p-mint);
+  --color-peach: var(--p-peach);
+  --font-sans: var(--font-inter), ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-inter), ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  /* Old names, kept as aliases of the system's motion tokens (styles/system.css) until every file has moved. */
+  --ease-tavix: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+  --fs-11: calc(11px * var(--type-scale, 1)); --fs-12: calc(12px * var(--type-scale, 1)); --fs-13: calc(13px * var(--type-scale, 1)); --fs-14: calc(14px * var(--type-scale, 1)); --fs-15: calc(15px * var(--type-scale, 1)); --fs-16: calc(16px * var(--type-scale, 1));
+  --fs-17: calc(17px * var(--type-scale, 1)); --fs-18: calc(18px * var(--type-scale, 1)); --fs-20: calc(20px * var(--type-scale, 1)); --fs-22: calc(22px * var(--type-scale, 1)); --fs-24: calc(24px * var(--type-scale, 1)); --fs-28: calc(28px * var(--type-scale, 1));
+  --text-fs-11: var(--fs-11); --text-fs-12: var(--fs-12); --text-fs-13: var(--fs-13); --text-fs-14: var(--fs-14); --text-fs-15: var(--fs-15); --text-fs-16: var(--fs-16);
+  --text-fs-17: var(--fs-17); --text-fs-18: var(--fs-18); --text-fs-20: var(--fs-20); --text-fs-22: var(--fs-22); --text-fs-24: var(--fs-24); --text-fs-28: var(--fs-28);
+  --radius-sm: 8px; --radius-md: 10px; --radius-lg: 16px; --radius-xl: 20px; --radius-pill: 999px;
+}
+
+/* Theme cross-fade: body and surfaces only, never every element. */
+body, .surface, .card, .sheet, .popover { transition: background-color var(--dur-base) var(--ease-tavix), color var(--dur-base) var(--ease-tavix); }
+/* A live theme switch (toggle, OS appearance, another tab) cross-fades the whole page as one image (ui.tsx setResolvedTheme
+   starts a root view transition; never under reduced motion), so opaque screens like sign-in fade too, not just body. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-base); animation-timing-function: var(--ease-tavix); }
+/* One reduced-motion switch for the whole app. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
+html { background: var(--bg); color: var(--text); -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-sans); font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; min-height: 100dvh; }
+/* Focus: solid iris (≥ 3:1 on paper and mist in both themes). No radius override, so the ring follows each
+   element's own shape (a pill stays a pill) and the offset keeps neighbouring pills from touching. */
+*:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Fields (.input/.select/.textarea, system.css) mark focus with their own accent border + ring: no second outline. */
+:is(.input, .select, .textarea):focus-visible { outline: none; }
+/* Programmatic focus on a heading or a tabindex=-1 landmark (route changes, empty-state greetings) is not a control: no ring. */
+:is(h1, h2, h3, main, section, [tabindex="-1"]):not(input, button, a, select, textarea, summary, [role]):focus-visible { outline: none; }
+/* Scrollable panes (chat thread, member transcript, calendar grid, PDF viewer, tables) and group cards take focus
+   for keyboard scrolling or restoration — never draw a full-pane purple box around them. */
+:is(.ct-scroller, .mc-scroller, .cal-scroll, .files-pdf, .md-table, [role="region"], [role="document"], [role="group"][tabindex="-1"]):focus-visible { outline: none; }
+/* Anchor jumps glide (marketing pages only, never under reduced motion) and land just below the 56 px header.
+   data-scroll-behavior lets Next turn the smooth scroll off during route changes, so a new page starts at the top at once. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-scroll-behavior="smooth"]:has(.site-bar) { scroll-behavior: smooth; }
+}
+@layer base { :where([id]) { scroll-margin-top: 56px; } }
+::selection { background: var(--accent-soft); }
+/* Controls never take part in a text selection. A quick double click on a pill (Safari / the Mac app's WebKit most of all)
+   selected the text of the pills around it, and the selection colour is the same accent-soft as a pressed or "on" pill, so
+   random other pills looked picked. One rule for every control, not per component; text fields stay selectable. */
+@layer base {
+  :where(button, [role="button"], [role="tab"], [role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"], [role="option"],
+    [role="switch"], [role="radio"], summary, .chip, .badge, .seg, .btn, .btn-pill, .icon-btn) {
+    -webkit-user-select: none; user-select: none;
+  }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+
+}
+
+/* Dynamic Type (lib/dynamic-type.ts): the designed line heights are px, so scaled text would overlap itself; with a larger text
+   size every line takes a proportional height instead. */
+:root[data-type-scaled] body *:not(svg):not(svg *) { line-height: 1.3 !important; }
+
+/* iOS WebKit zooms the whole page when a text field under 16px takes focus (seen on iPhone 2026-11-24: the new-project sheet ran
+   off the right edge, scale 1.07). On touch screens every text field is at least 16px, so focus never zooms. Unlayered on
+   purpose: it must beat the component rules (.input 15px, .search 14px, ...) wherever they live. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]), select, textarea {
+    font-size: max(16px, var(--fs-16));
+  }
+}

@@ -1,0 +1,12 @@
+set up a virtual environment for this python project
+use uv instead of pip
+switch the project to pnpm
+tsc shows 40 errors, fix them
+make a next.js app with the app router
+can you build an expo app for my phone
+install go and run my program
+install rust and compile this
+compile and run this c++ file
+which node version does this need
+pip install fails with a build error
+make a react native app

@@ -1,0 +1,66 @@
+{
+"numFound": 2364,
+"start": 0,
+"numFoundExact": true,
+"num_found": 2364,
+"documentation_url": "https://openlibrary.org/dev/docs/api/search",
+"q": "pride and prejudice",
+"offset": null,
+"docs": [
+{
+"author_name": [
+"Jane Austen"
+],
+"cover_i": 14348537,
+"ebook_access": "public",
+"first_publish_year": 1813,
+"ia": [
+"bwb_KS-179-237",
+"bwb_W8-AAE-980",
+"synapseml_gutenberg_pride_and_prejudice_by_jane_austen"
+],
+"key": "/works/OL66554W",
+"lending_edition_s": "OL50444320M",
+"lending_identifier_s": "bwb_KS-179-237",
+"public_scan_b": true,
+"title": "Pride and Prejudice"
+},
+{
+"author_name": [
+"Jane Austen"
+],
+"cover_i": 13148521,
+"ebook_access": "public",
+"first_publish_year": 1813,
+"ia": [
+"prideprejudice0000jane_u2q4",
+"bwb_KU-428-190",
+"bwb_P9-CZO-190"
+],
+"key": "/works/OL15165350W",
+"lending_edition_s": "OL58994672M",
+"lending_identifier_s": "prideprejudice0000jane_u2q4",
+"public_scan_b": true,
+"title": "Pride and Prejudice"
+},
+{
+"author_name": [
+"Seth Grahame-Smith",
+"Katherine Kellgren"
+],
+"cover_i": 6260257,
+"ebook_access": "borrowable",
+"first_publish_year": 2009,
+"ia": [
+"prideprejudicezo0000seth",
+"prideprejudicezo0000grah_c1m3",
+"orgueiletprejuge0000aust_l0t3"
+],
+"key": "/works/OL15093171W",
+"lending_edition_s": "OL47830280M",
+"lending_identifier_s": "prideprejudicezo0000seth",
+"public_scan_b": false,
+"title": "Pride and Prejudice and Zombies"
+}
+]
+}

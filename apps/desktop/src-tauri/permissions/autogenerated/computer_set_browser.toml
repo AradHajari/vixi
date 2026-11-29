@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-computer-set-browser"
+description = "Enables the computer_set_browser command without any pre-configured scope."
+commands.allow = ["computer_set_browser"]
+
+[[permission]]
+identifier = "deny-computer-set-browser"
+description = "Denies the computer_set_browser command without any pre-configured scope."
+commands.deny = ["computer_set_browser"]

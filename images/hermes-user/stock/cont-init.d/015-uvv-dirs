@@ -1,0 +1,6 @@
+#!/command/with-contenv sh
+# Benchmark glue (upstream-vs-vixi): the harness's 020-vixi-bench links its egress plugin into $HERMES_HOME/plugins, a
+# directory Vixi's 010-vixi creates and upstream's stage2 hook does not. Only used for --egress block runs.
+set -eu
+mkdir -p "${HERMES_HOME:-/opt/data}/plugins"
+chown hermes:hermes "${HERMES_HOME:-/opt/data}/plugins"

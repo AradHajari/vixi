@@ -1,0 +1,288 @@
+{
+  "common": {
+    "language": {
+      "label": "Ngôn ngữ",
+      "button": "Đổi ngôn ngữ. Ngôn ngữ hiện tại: {language}"
+    },
+    "theme": {
+      "toDark": "Chuyển sang chế độ tối",
+      "toLight": "Chuyển sang chế độ sáng"
+    },
+    "status": {
+      "soon": "Sắp có",
+      "soonSr": ": sắp ra mắt",
+      "comingSoon": "Sắp ra mắt",
+      "beta": "Beta",
+      "available": "Đã có",
+      "live": "Đang chạy",
+      "pending": "Đang chờ thiết lập",
+      "preview": "Xem trước"
+    },
+    "skipToContent": "Chuyển đến nội dung",
+    "loading": "Đang tải",
+    "close": "Đóng",
+    "tryAgain": "Thử lại",
+    "more": "{label}: xem thêm",
+    "media": {
+      "pause": "Tạm dừng hoạt ảnh",
+      "play": "Phát hoạt ảnh"
+    }
+  },
+  "brandMark": {
+    "mascot": {
+      "wave": "Vixi vẫy tay chào",
+      "hello2": "Vixi nói xin chào",
+      "code": "Vixi viết code trên laptop",
+      "calendar": "Vixi cầm cuốn lịch",
+      "mail": "Vixi phân loại chồng thư",
+      "chat": "Vixi trò chuyện trong bong bóng tin nhắn",
+      "travel": "Vixi với vali và thẻ lên máy bay",
+      "pay": "Vixi cầm thẻ thanh toán",
+      "devices": "Vixi kết nối với điện thoại, laptop và đồng hồ",
+      "memory": "Vixi nghĩ về những thứ bạn thích",
+      "sleep": "Vixi ngủ dưới ánh trăng",
+      "celebrate": "Vixi ăn mừng",
+      "branch": "Vixi cầm một nhánh code",
+      "shop": "Vixi với túi mua sắm",
+      "voice": "Vixi nói chuyện điện thoại",
+      "idea": "Vixi với một ý tưởng sáng giá",
+      "shield": "Vixi với tấm khiên bảo mật",
+      "read": "Vixi đọc sách",
+      "build": "Vixi đội mũ bảo hộ cầm bản vẽ",
+      "music": "Vixi nghe nhạc bằng tai nghe",
+      "morning": "Vixi với ly cà phê sáng dưới nắng",
+      "heart": "Vixi ôm một trái tim lớn",
+      "peek": "Vixi ló đầu nhìn qua mép",
+      "point": "Vixi chỉ tay",
+      "approve": "Vixi với dấu tích xanh"
+    }
+  },
+  "auth": {
+    "layout": {
+      "body": "Vixi làm việc trên các ứng dụng của bạn và làm việc thay bạn. Vixi hỏi trước khi gửi thay bạn hoặc thanh toán.",
+      "privacy": "Quyền riêng tư",
+      "terms": "Điều khoản",
+      "status": "Trạng thái"
+    },
+    "signin": {
+      "meta": {
+        "title": "Đăng nhập",
+        "description": "Đăng nhập Vixi AI và tiếp tục với Vixi từ chỗ bạn dừng lại."
+      },
+      "og": {
+        "eyebrow": "Đăng nhập",
+        "title": "Chào mừng bạn trở lại.",
+        "subtitle": "Tiếp tục với Vixi từ chỗ bạn dừng lại."
+      },
+      "title": "Chào mừng bạn trở lại",
+      "sub": "Đăng nhập để quay lại các cuộc chat, kết nối và bộ nhớ của bạn.",
+      "submit": "Đăng nhập",
+      "switch": "Mới dùng Vixi? <link>Tạo tài khoản</link>"
+    },
+    "signup": {
+      "meta": {
+        "title": "Tạo Vixi của bạn",
+        "description": "Tạo tài khoản Vixi AI và làm quen với Vixi, trợ lý AI cá nhân của bạn. Bắt đầu miễn phí, không cần thẻ."
+      },
+      "title": "Tạo Vixi của bạn",
+      "sub": "Chúng tôi sẽ thiết lập một Vixi riêng cho bạn. Chỉ mất khoảng 30 giây.",
+      "submit": "Tạo Vixi của tôi",
+      "switch": "Đã có Vixi? <link>Đăng nhập</link>",
+      "agree": "Khi tiếp tục, bạn đồng ý với <terms>Điều khoản</terms> và <privacy>Chính sách quyền riêng tư</privacy>.",
+      "og": {
+        "eyebrow": "Dùng Vixi",
+        "title": "Tạo Vixi của bạn.",
+        "subtitle": "Bắt đầu miễn phí. Không cần thẻ."
+      },
+      "subPlans": "Chúng tôi sẽ chuẩn bị Vixi riêng cho bạn. Mất khoảng 30 giây."
+    },
+    "form": {
+      "unreachable": "Hiện không kết nối được với Vixi. Hãy kiểm tra kết nối và thử lại.",
+      "retry": "Thử lại",
+      "apple": "Tiếp tục với Apple",
+      "google": "Tiếp tục với Google",
+      "or": "hoặc",
+      "method": "Cách đăng nhập",
+      "password": "Mật khẩu",
+      "emailCode": "Mã qua email",
+      "name": "Tên",
+      "namePlaceholder": "Alex Morgan",
+      "email": "Email",
+      "emailPlaceholder": "ban@example.com",
+      "forgot": "Quên mật khẩu?",
+      "passwordNew": "Ít nhất 8 ký tự",
+      "passwordCurrent": "Mật khẩu của bạn",
+      "codeSent": "Chúng tôi đã gửi mã 6 chữ số tới <strong>{email}</strong>.",
+      "codeResent": "Chúng tôi đã gửi mã mới tới <strong>{email}</strong>. Các mã trước đó không còn dùng được.",
+      "code": "Mã",
+      "devCode": "Chỉ trên staging — mã của bạn là <mono>{value}</mono>",
+      "otherEmail": "Dùng email khác",
+      "resend": "Gửi mã mới",
+      "sendCode": "Gửi mã cho tôi qua email",
+      "plan": "Gói",
+      "planFree": "Trí tuệ: {level}. Miễn phí, không cần thẻ.",
+      "planTrial": "Trí tuệ: {level}. Dùng thử miễn phí 1 tháng, sau đó {price}{period}. Bước tiếp theo bạn sẽ thêm thẻ; huỷ bất cứ lúc nào trước khi hết thời gian dùng thử thì bạn sẽ không bị tính phí.",
+      "continueTrial": "Tiếp tục dùng thử miễn phí",
+      "invite": "Bạn được mời vào nhóm của một công ty trên Vixi AI. Hãy đăng nhập hoặc tạo tài khoản bằng email đã nhận lời mời.",
+      "sso": {
+        "button": "Đăng nhập bằng SSO",
+        "help": "Nhập email công việc. Chúng tôi sẽ chuyển bạn đến trang đăng nhập của công ty.",
+        "submit": "Tiếp tục với SSO",
+        "none": "{domain} không dùng đăng nhập một lần với Vixi AI. Hãy đăng nhập bằng mật khẩu hoặc mã gửi qua email.",
+        "required": "Công ty của bạn dùng đăng nhập một lần. Hãy tiếp tục với SSO.",
+        "back": "Cách đăng nhập khác"
+      },
+      "startTrial": "Tiếp tục dùng thử miễn phí",
+      "passkey": "Đăng nhập bằng passkey",
+      "passkeyFailed": "Không dùng được passkey của bạn. Hãy thử lại hoặc đăng nhập cách khác.",
+      "signedOut": "Bạn đã bị đăng xuất trên thiết bị này. Hãy đăng nhập lại để tiếp tục.",
+      "accountDeleted": "Tài khoản của bạn và dữ liệu của tài khoản đã bị xóa.",
+      "resetLink": "Đặt lại mật khẩu",
+      "reset": {
+        "title": "Đặt lại mật khẩu",
+        "sub": "Chúng tôi sẽ gửi mã qua email. Nhập mã cùng mật khẩu mới là bạn đăng nhập được ngay.",
+        "newPassword": "Mật khẩu mới",
+        "submit": "Đặt mật khẩu và đăng nhập",
+        "back": "Quay lại đăng nhập"
+      },
+      "errors": {
+        "emailInvalid": "Nhập địa chỉ email đầy đủ, ví dụ name@example.com.",
+        "passwordShort": "Mật khẩu cần có ít nhất 8 ký tự.",
+        "wrongPassword": "Email và mật khẩu không khớp. Hãy thử lại hoặc dùng mã qua email.",
+        "codeFormat": "Nhập mã 6 chữ số trong email.",
+        "codeWrong": "Mã không đúng. Hãy xem email mới nhất từ Vixi AI.",
+        "codeExpired": "Mã đã hết hạn. Hãy gửi mã mới.",
+        "codeAttempts": "Bạn đã thử quá nhiều lần. Hãy gửi mã mới.",
+        "emailTaken": "Email này đã có tài khoản. Hãy đăng nhập.",
+        "nameInvalid": "Nhập tên tối đa 80 ký tự.",
+        "tooMany": "Bạn đã thử quá nhiều lần. Hãy đợi một phút rồi thử lại.",
+        "checkFields": "Hãy kiểm tra thông tin đã nhập rồi thử lại."
+      }
+    },
+    "callback": {
+      "meta": {
+        "title": "Đang đăng nhập"
+      },
+      "signingIn": "Đang đăng nhập cho bạn…",
+      "failed": "Đăng nhập chưa hoàn tất",
+      "missingCode": "Link đăng nhập này bị thiếu mã. Hãy thử đăng nhập lại.",
+      "back": "Quay lại đăng nhập"
+    },
+    "work": {
+      "eyebrow": "Vixi AI for Work · gói {plan}",
+      "plans": {
+        "team": "Team",
+        "business": "Business"
+      },
+      "signupTitle": "Tạo tài khoản",
+      "signinTitle": "Đăng nhập để tiếp tục",
+      "sub": "Bắt đầu với tài khoản của bạn. Sau đó bạn sẽ tạo nhóm công ty và mời đồng nghiệp."
+    },
+    "edu": {
+      "choice": "Tôi là…",
+      "role": {
+        "student": "Học sinh",
+        "teacher": "Giáo viên"
+      },
+      "title": {
+        "student": "Bắt đầu học cùng Vixi",
+        "teacher": "Chấm bài và soạn bài cùng Vixi"
+      },
+      "sub": {
+        "student": "Biến ghi chú, slide và ảnh của bạn thành flashcard, bài kiểm tra và kế hoạch học. Miễn phí cho học sinh.",
+        "teacher": "Đính kèm một xấp bài viết tay và Vixi chấm nháp theo rubric của bạn để bạn kiểm tra. Có cả bài kiểm tra và phiếu bài tập ngay trong chat."
+      }
+    }
+  },
+  "copy": {
+    "copy": "Sao chép",
+    "copied": "Đã sao chép"
+  },
+  "plans": {
+    "aria": "Gói {name}",
+    "interval": {
+      "aria": "Kỳ thanh toán",
+      "month": "Theo tháng",
+      "year": "Theo năm",
+      "yearSave": "Miễn phí 2 tháng"
+    },
+    "freePrice": "Miễn phí",
+    "freeNote": "mãi mãi",
+    "perMonth": "/tháng",
+    "perYear": "/năm",
+    "yearlyNote": "Chỉ {monthly}/tháng · tiết kiệm {saving}",
+    "monthlyNote": "hoặc {yearly}/năm (miễn phí 2 tháng)",
+    "intelligence": "Trí tuệ: {level}",
+    "popular": "Phổ biến nhất",
+    "ctaFree": "Bắt đầu",
+    "ctaFreeNote": "Không cần thẻ",
+    "ctaTrial": "Dùng thử miễn phí 1 tháng",
+    "ctaTrialNote": "Cần thẻ · huỷ bất cứ lúc nào",
+    "items": {
+      "free": {
+        "tagline": "Vixi của riêng bạn, mỗi ngày.",
+        "intelligence": "Hằng ngày",
+        "features": [
+          "Vixi riêng của bạn trên cloud",
+          "Ứng dụng web và ứng dụng Android (iPhone sắp ra mắt)",
+          "Mọi kết nối",
+          "Thanh toán trong chat, luôn cần bạn duyệt"
+        ]
+      },
+      "plus": {
+        "tagline": "Trợ giúp thông minh hơn, suốt cả ngày.",
+        "intelligence": "Thông minh hơn",
+        "features": [
+          "Mọi thứ trong Free",
+          "Đánh thức ưu tiên"
+        ]
+      },
+      "pro": {
+        "tagline": "Vixi mạnh nhất.",
+        "intelligence": "Mạnh nhất",
+        "features": [
+          "Mọi thứ trong Plus",
+          "Tuỳ chọn luôn bật (giữ thức)",
+          "Chọn bản code tốt hơn trong hai",
+          "Nhiều máy tính",
+          "Dùng sớm tính năng mới và hỗ trợ ưu tiên"
+        ]
+      }
+    }
+  },
+  "browserSetup": {
+    "chromeDownloadTitle": "Tải Vixi AI for Chrome.",
+    "chromeDownload": "Tải tiện ích (.zip)",
+    "chromeAddTitle": "Thêm vào Chrome.",
+    "chromeAdd": "Giải nén tệp. Mở <code>chrome://extensions</code>, bật <b>Chế độ dành cho nhà phát triển</b> (góc trên bên phải), bấm <b>Tải tiện ích đã giải nén</b> và chọn thư mục vừa giải nén.",
+    "chromeCopy": "Sao chép chrome://extensions",
+    "chromeConnectTitle": "Kết nối.",
+    "chromeConnect": "Bấm biểu tượng tiện ích trên thanh công cụ (ghim nó từ menu hình mảnh ghép) → <b>Connect</b>, rồi bấm <b>Allow</b> trong tab vừa mở.",
+    "safariInstallTitle": "Tải Vixi AI cho Mac.",
+    "safariInstall": "Mở ứng dụng và đăng nhập bằng tài khoản này. Ứng dụng sẽ tự kết nối.",
+    "safariDownload": "Tải xuống cho Mac",
+    "safariEnableTitle": "Bật Safari trong ứng dụng Vixi AI.",
+    "safariEnable": "Trong ứng dụng, mở <b>Kết nối → Safari</b> và bật <b>Cho Vixi dùng Safari</b>.",
+    "safariAllowTitle": "Cho phép trong Safari.",
+    "safariAllow": "Safari → <b>Settings → Advanced</b> → bật <b>“Show features for web developers”</b>. Sau đó trong tab <b>Developer</b>, bật <b>“Allow JavaScript from Apple Events”</b>.",
+    "safariFirst": "Lần đầu Vixi dùng Safari, macOS sẽ hỏi <b>Vixi AI Computer Use</b> có được điều khiển Safari không: bấm <b>OK</b>.",
+    "safariSettings": "Nếu bạn bỏ lỡ: <b>Cài đặt hệ thống → Quyền riêng tư & Bảo mật → Tự động hóa → Vixi AI Computer Use</b> → bật <b>Safari</b>.",
+    "safariOpenSettings": "Mở cài đặt Tự động hóa",
+    "safariSwitch": "Cho Vixi dùng Safari",
+    "safariHelperOff": "Bạn có thể bật mục này khi Vixi AI đã kết nối xong máy Mac này.",
+    "vixiChromeTitle": "Không có tiện ích? Dùng cửa sổ Vixi Chrome.",
+    "vixiChromeBody": "Vixi mở một cửa sổ Chrome riêng trên máy tính này và làm việc trong đó. Đăng nhập vào các trang một lần trong cửa sổ đó là được ghi nhớ. Chrome thường ngày của bạn, mật khẩu và các thẻ của nó không bị động đến.",
+    "vixiChromeSwitch": "Cho phép Vixi mở cửa sổ Chrome riêng",
+    "vixiChromeHelperOff": "Bạn có thể bật mục này khi Vixi AI kết nối xong máy tính này.",
+    "chromeStoreTitle": "Thêm Vixi AI từ Cửa hàng Chrome trực tuyến.",
+    "chromeStoreButton": "Mở Cửa hàng Chrome trực tuyến",
+    "chromeBrowsers": "Hoạt động y hệt trên Edge, Brave và Arc.",
+    "chromeManual": "Hoặc cài đặt thủ công"
+  },
+  "brand": {
+    "tagline": "Gặp Vixi, AI giải quyết việc cho bạn.",
+    "oneLiner": "Vixi là trợ lý AI của Vixi AI. Vixi làm việc trên các ứng dụng và thiết bị của bạn, nhớ những gì bạn thích và làm việc thay bạn: chạy công cụ lập trình AI, thanh toán khi bạn duyệt, đặt vé máy bay, xếp lịch họp và trả lời email.",
+    "boilerplate": "Vixi AI tạo ra Vixi, một trợ lý AI làm việc trên các ứng dụng và thiết bị của bạn. Vixi kết nối với GitHub, Slack, Gmail, Lịch Google, WhatsApp, Telegram, Signal, Spotify và máy tính của bạn, rồi làm việc trong đó thay bạn. Với lập trình, Vixi chạy Claude Code hoặc Codex của chính bạn: viết prompt, xem lại kết quả và gửi bạn pull request. Vixi nhớ những người quen và sở thích của bạn trong mọi cuộc chat, trên mọi thiết bị, và bạn có thể xem, sửa, xoá từng thông tin đã nhớ. Vixi thanh toán khi bạn duyệt, đặt vé máy bay, xếp lịch họp và soạn email. Dùng thử miễn phí, trên web và Android.",
+    "beta": "Vixi đang trong giai đoạn beta công khai"
+  }
+}

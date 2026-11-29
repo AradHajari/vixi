@@ -1,0 +1,10 @@
+change line 42 to use the new function
+rename the variable total to subtotal in this file
+replace the api url in the config file
+the edit didn't apply, try again
+insert a helper function above main
+update the port in the settings file to 8080
+change the import in all three files
+fix the typo in the function name without touching anything else
+delete the unused function from the file
+edit only the header component, leave the rest

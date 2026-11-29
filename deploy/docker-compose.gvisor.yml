@@ -1,0 +1,23 @@
+# gVisor sandboxes (Linux only; see docs/GVISOR.md beside this file, deploy/docs/GVISOR.md in the repository). runsc has its own network stack, so Docker's embedded DNS (used on every
+# network except the default bridge) does not answer inside it. Sandboxes therefore go on the default bridge, and the
+# gateway is published on that bridge's own address only, which no other machine can reach.
+services:
+  control:
+    environment:
+      INSTANCE_NETWORK: bridge
+      INSTANCE_NPROC_LIMIT: !reset null
+      INSTANCE_EXTRA_HOSTS: "${DOCKER0_ADDRESS:-172.17.0.1} vixi-gateway"
+  docker-proxy:
+    environment:
+      ALLOW_NPROC_LIMIT: "0"
+      SANDBOX_GATEWAY_ADDR: ${DOCKER0_ADDRESS:-172.17.0.1}
+      INSTANCE_NETWORK: bridge
+  canary:
+    network_mode: bridge
+    networks: !reset null
+  gateway:
+    ports:
+      - "${DOCKER0_ADDRESS:-172.17.0.1}:8080:8080"
+      - "${DOCKER0_ADDRESS:-172.17.0.1}:8081:8081"
+      - "${DOCKER0_ADDRESS:-172.17.0.1}:4000:4000"
+      - "${DOCKER0_ADDRESS:-172.17.0.1}:8700:8700"

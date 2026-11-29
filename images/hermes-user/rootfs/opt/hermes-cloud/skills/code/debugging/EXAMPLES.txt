@@ -1,0 +1,18 @@
+fix this bug, the function returns undefined
+why is my code failing with a type error
+my script throws an indexerror, here's the code
+my for loop never ends, whats wrong
+fix my pyhton code its throwing indentaton error
+fix the syntax eror in my code
+debug my js code its returning undefined
+the tests fail after my last change
+TypeError: cannot read properties of undefined (reading 'map')
+ModuleNotFoundError: No module named requests
+the build broke this morning, it worked yesterday
+segmentation fault in my c program
+my api returns 500 and I don't know why
+the app crashes on startup with a stack trace
+このコードのバグを直して実行してください
+Mi código da un error de índice, ayúdame
+Mein Python-Skript stürzt mit einem KeyError ab
+我的代码报错了，帮我看看

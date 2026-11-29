@@ -1,0 +1,288 @@
+{
+  "common": {
+    "language": {
+      "label": "Språk",
+      "button": "Byt språk. Nuvarande språk: {language}"
+    },
+    "theme": {
+      "toDark": "Byt till mörkt läge",
+      "toLight": "Byt till ljust läge"
+    },
+    "status": {
+      "soon": "Snart",
+      "soonSr": ": kommer snart",
+      "comingSoon": "Kommer snart",
+      "beta": "Beta",
+      "available": "Tillgänglig",
+      "live": "Live",
+      "pending": "Konfigureras",
+      "preview": "Förhandsversion"
+    },
+    "skipToContent": "Hoppa till innehållet",
+    "loading": "Läser in",
+    "close": "Stäng",
+    "tryAgain": "Försök igen",
+    "more": "{label}: mer",
+    "media": {
+      "pause": "Pausa animationen",
+      "play": "Spela animationen"
+    }
+  },
+  "brandMark": {
+    "mascot": {
+      "wave": "Vixi vinkar hej",
+      "hello2": "Vixi säger hej",
+      "code": "Vixi kodar på en laptop",
+      "calendar": "Vixi håller en kalender",
+      "mail": "Vixi sorterar en hög med post",
+      "chat": "Vixi chattar i pratbubblor",
+      "travel": "Vixi med en resväska och ett boardingkort",
+      "pay": "Vixi håller ett betalkort",
+      "devices": "Vixi ansluten till en telefon, en laptop och en klocka",
+      "memory": "Vixi tänker på dina favoritsaker",
+      "sleep": "Vixi sover under månen",
+      "celebrate": "Vixi firar",
+      "branch": "Vixi håller en kodbranch",
+      "shop": "Vixi med en shoppingkasse",
+      "voice": "Vixi pratar i telefon",
+      "idea": "Vixi får en ljus idé",
+      "shield": "Vixi med en säkerhetssköld",
+      "read": "Vixi läser en bok",
+      "build": "Vixi med bygghjälm och ritningar",
+      "music": "Vixi lyssnar på musik i hörlurar",
+      "morning": "Vixi med morgonkaffe i solen",
+      "heart": "Vixi kramar ett stort hjärta",
+      "peek": "Vixi tittar fram över kanten",
+      "point": "Vixi pekar",
+      "approve": "Vixi med en grön bock"
+    }
+  },
+  "auth": {
+    "layout": {
+      "body": "Vixi jobbar i dina appar och gör uppgifter åt dig. Den frågar innan den skickar i ditt namn eller betalar.",
+      "privacy": "Integritet",
+      "terms": "Villkor",
+      "status": "Status"
+    },
+    "signin": {
+      "meta": {
+        "title": "Logga in",
+        "description": "Logga in på Vixi AI och fortsätt där du slutade med Vixi."
+      },
+      "og": {
+        "eyebrow": "Logga in",
+        "title": "Välkommen tillbaka.",
+        "subtitle": "Fortsätt där du slutade med Vixi."
+      },
+      "title": "Välkommen tillbaka",
+      "sub": "Logga in för att komma tillbaka till dina chattar, kopplingar och ditt minne.",
+      "submit": "Logga in",
+      "switch": "Ny på Vixi? <link>Skapa ett konto</link>"
+    },
+    "signup": {
+      "meta": {
+        "title": "Skapa din Vixi",
+        "description": "Skapa ditt Vixi AI-konto och möt Vixi, din personliga AI-agent. Börja gratis, inget kort behövs."
+      },
+      "title": "Skapa din Vixi",
+      "sub": "Vi gör i ordning din egen privata Vixi. Det tar ungefär 30 sekunder.",
+      "submit": "Skapa min Vixi",
+      "switch": "Har du redan Vixi? <link>Logga in</link>",
+      "agree": "Genom att fortsätta godkänner du <terms>villkoren</terms> och <privacy>integritetspolicyn</privacy>.",
+      "og": {
+        "eyebrow": "Skaffa Vixi",
+        "title": "Skapa din Vixi.",
+        "subtitle": "Börja gratis. Inget kort behövs."
+      },
+      "subPlans": "Vi gör i ordning din egen privata Vixi. Det tar ungefär 30 sekunder."
+    },
+    "form": {
+      "unreachable": "Det går inte att nå Vixi just nu. Kontrollera din anslutning och försök igen.",
+      "retry": "Försök igen",
+      "apple": "Fortsätt med Apple",
+      "google": "Fortsätt med Google",
+      "or": "eller",
+      "method": "Inloggningsmetod",
+      "password": "Lösenord",
+      "emailCode": "Kod via mejl",
+      "name": "Namn",
+      "namePlaceholder": "Alex Morgan",
+      "email": "Mejl",
+      "emailPlaceholder": "du@exempel.se",
+      "forgot": "Glömt lösenordet?",
+      "passwordNew": "Minst 8 tecken",
+      "passwordCurrent": "Ditt lösenord",
+      "codeSent": "Vi har skickat en sexsiffrig kod till <strong>{email}</strong>.",
+      "codeResent": "Vi har skickat en ny kod till <strong>{email}</strong>. Tidigare koder fungerar inte längre.",
+      "code": "Kod",
+      "devCode": "Bara i staging: din kod är <mono>{value}</mono>",
+      "otherEmail": "Använd en annan e-postadress",
+      "resend": "Skicka en ny kod",
+      "sendCode": "Mejla mig en kod",
+      "plan": "Plan",
+      "planFree": "Intelligens: {level}. Gratis, inget kort behövs.",
+      "planTrial": "Intelligens: {level}. 1 månads gratis provperiod, sedan {price}{period}. Du lägger till ett kort i nästa steg; avsluta när som helst innan provperioden tar slut så debiteras du inget.",
+      "continueTrial": "Fortsätt till gratis provperiod",
+      "invite": "Du har bjudits in till ett företags team på Vixi AI. Logga in eller skapa ett konto med e-postadressen som inbjudan skickades till.",
+      "sso": {
+        "button": "Logga in med SSO",
+        "help": "Ange din jobbmejl. Vi skickar dig till företagets inloggningssida.",
+        "submit": "Fortsätt med SSO",
+        "none": "{domain} använder inte enkel inloggning med Vixi AI. Logga in med ditt lösenord eller en kod via mejl.",
+        "required": "Ditt företag loggar in dig med enkel inloggning. Fortsätt med SSO.",
+        "back": "Andra sätt att logga in"
+      },
+      "startTrial": "Fortsätt till gratis provperiod",
+      "passkey": "Logga in med en passkey",
+      "passkeyFailed": "Det gick inte att använda din passkey. Försök igen eller logga in på ett annat sätt.",
+      "signedOut": "Du har loggats ut på den här enheten. Logga in igen för att fortsätta.",
+      "accountDeleted": "Ditt konto och dess data har raderats.",
+      "resetLink": "Återställ lösenordet",
+      "reset": {
+        "title": "Återställ ditt lösenord",
+        "sub": "Vi mejlar dig en kod. Ange den med ett nytt lösenord så är du inloggad.",
+        "newPassword": "Nytt lösenord",
+        "submit": "Spara lösenord och logga in",
+        "back": "Tillbaka till inloggningen"
+      },
+      "errors": {
+        "emailInvalid": "Ange en fullständig e-postadress, till exempel name@example.com.",
+        "passwordShort": "Använd minst 8 tecken i ditt lösenord.",
+        "wrongPassword": "E-postadressen och lösenordet stämmer inte. Försök igen eller använd en kod via mejl.",
+        "codeFormat": "Ange den sexsiffriga koden från mejlet.",
+        "codeWrong": "Koden stämmer inte. Titta i det senaste mejlet från Vixi AI.",
+        "codeExpired": "Koden har gått ut. Skicka en ny kod.",
+        "codeAttempts": "För många försök. Skicka en ny kod.",
+        "emailTaken": "Det finns redan ett konto med den e-postadressen. Logga in i stället.",
+        "nameInvalid": "Ange ett namn på högst 80 tecken.",
+        "tooMany": "För många försök. Vänta en minut och försök igen.",
+        "checkFields": "Kontrollera det du har angett och försök igen."
+      }
+    },
+    "callback": {
+      "meta": {
+        "title": "Loggar in"
+      },
+      "signingIn": "Loggar in dig…",
+      "failed": "Inloggningen slutfördes inte",
+      "missingCode": "Koden saknas i den här inloggningslänken. Försök logga in igen.",
+      "back": "Tillbaka till inloggningen"
+    },
+    "work": {
+      "eyebrow": "Vixi AI for Work · {plan}-planen",
+      "plans": {
+        "team": "Team",
+        "business": "Business"
+      },
+      "signupTitle": "Skapa ditt konto",
+      "signinTitle": "Logga in för att fortsätta",
+      "sub": "Börja med ditt eget konto. Sedan skapar du företagets team och bjuder in dina kollegor."
+    },
+    "edu": {
+      "choice": "Jag är …",
+      "role": {
+        "student": "Elev/student",
+        "teacher": "Lärare"
+      },
+      "title": {
+        "student": "Börja plugga med Vixi",
+        "teacher": "Rätta och planera med Vixi"
+      },
+      "sub": {
+        "student": "Gör om dina anteckningar, bilder och foton till flashcards, quiz och en studieplan. Gratis för elever och studenter.",
+        "teacher": "Bifoga en bunt handskrivna arbeten så föreslår Vixi resultat enligt din matris, som du sedan granskar. Quiz och arbetsblad fixar du också i chatten."
+      }
+    }
+  },
+  "copy": {
+    "copy": "Kopiera",
+    "copied": "Kopierat"
+  },
+  "plans": {
+    "aria": "Planen {name}",
+    "interval": {
+      "aria": "Faktureringsperiod",
+      "month": "Månadsvis",
+      "year": "Årsvis",
+      "yearSave": "2 månader gratis"
+    },
+    "freePrice": "Gratis",
+    "freeNote": "för alltid",
+    "perMonth": "/mån",
+    "perYear": "/år",
+    "yearlyNote": "Bara {monthly}/mån · spara {saving}",
+    "monthlyNote": "eller {yearly}/år (2 månader gratis)",
+    "intelligence": "Intelligens: {level}",
+    "popular": "Populärast",
+    "ctaFree": "Kom igång",
+    "ctaFreeNote": "Inget kort behövs",
+    "ctaTrial": "Starta 1 månads gratis provperiod",
+    "ctaTrialNote": "Kort krävs · avsluta när du vill",
+    "items": {
+      "free": {
+        "tagline": "Din egen Vixi, varje dag.",
+        "intelligence": "Vardaglig",
+        "features": [
+          "Din egen privata Vixi i molnet",
+          "Webbapp och Android-app (iPhone kommer snart)",
+          "Alla kopplingar",
+          "Betalningar i chatten, alltid med ditt godkännande"
+        ]
+      },
+      "plus": {
+        "tagline": "Smartare hjälp för mer av din dag.",
+        "intelligence": "Smartare",
+        "features": [
+          "Allt i Free",
+          "Prioriterad väckning"
+        ]
+      },
+      "pro": {
+        "tagline": "Den mest kapabla Vixi.",
+        "intelligence": "Mest kapabel",
+        "features": [
+          "Allt i Plus",
+          "Alltid igång (håll vaken)",
+          "Kodning: bäst av två",
+          "Flera datorer",
+          "Tidiga funktioner och prioriterad support"
+        ]
+      }
+    }
+  },
+  "browserSetup": {
+    "chromeDownloadTitle": "Ladda ner Vixi AI for Chrome.",
+    "chromeDownload": "Ladda ner tillägget (.zip)",
+    "chromeAddTitle": "Lägg till det i Chrome.",
+    "chromeAdd": "Packa upp filen. Öppna <code>chrome://extensions</code>, slå på <b>Utvecklarläge</b> (uppe till höger), klicka på <b>Läs in okomprimerat tillägg</b> och välj den uppackade mappen.",
+    "chromeCopy": "Kopiera chrome://extensions",
+    "chromeConnectTitle": "Koppla.",
+    "chromeConnect": "Klicka på tilläggets ikon i verktygsfältet (fäst den via pusselbitsmenyn) → <b>Connect</b>, och sedan <b>Allow</b> i fliken som öppnas.",
+    "safariInstallTitle": "Hämta Vixi AI för Mac.",
+    "safariInstall": "Öppna den och logga in med det här kontot. Den ansluter av sig själv.",
+    "safariDownload": "Ladda ned för Mac",
+    "safariEnableTitle": "Slå på Safari i Vixi AI-appen.",
+    "safariEnable": "Öppna <b>Kopplingar → Safari</b> i appen och slå på <b>Låt Vixi använda Safari</b>.",
+    "safariAllowTitle": "Tillåt det i Safari.",
+    "safariAllow": "Safari → <b>Settings → Advanced</b> → slå på <b>”Show features for web developers”</b>. Slå sedan på <b>”Allow JavaScript from Apple Events”</b> på fliken <b>Developer</b>.",
+    "safariFirst": "Första gången Vixi använder Safari frågar macOS om <b>Vixi AI Computer Use</b> får styra Safari: klicka på <b>OK</b>.",
+    "safariSettings": "Om du missade det: <b>Systeminställningar → Integritet och säkerhet → Automatisering → Vixi AI Computer Use</b> → slå på <b>Safari</b>.",
+    "safariOpenSettings": "Öppna automatiseringsinställningar",
+    "safariSwitch": "Låt Vixi använda Safari",
+    "safariHelperOff": "Du kan slå på det när Vixi AI har kopplat den här Macen.",
+    "vixiChromeTitle": "Inget tillägg? Använd ett Vixi Chrome-fönster.",
+    "vixiChromeBody": "Vixi öppnar ett eget Chrome-fönster på den här datorn och arbetar där. Logga in på webbplatser en gång i det fönstret så förblir du inloggad. Din vanliga Chrome, dess lösenord och flikar rörs inte.",
+    "vixiChromeSwitch": "Låt Vixi öppna ett eget Chrome-fönster",
+    "vixiChromeHelperOff": "Du kan slå på det när Vixi AI har anslutit den här datorn.",
+    "chromeStoreTitle": "Lägg till Vixi AI från Chrome Web Store.",
+    "chromeStoreButton": "Öppna Chrome Web Store",
+    "chromeBrowsers": "Fungerar likadant i Edge, Brave och Arc.",
+    "chromeManual": "Eller installera det manuellt"
+  },
+  "brand": {
+    "tagline": "Möt Vixi, AI:n som får saker gjorda.",
+    "oneLiner": "Vixi är en AI-assistent från Vixi AI. Den jobbar i dina appar och på dina enheter, kommer ihåg vad du gillar och gör uppgifter åt dig: kör dina kodagenter, betalar när du godkänner, bokar flyg, planerar möten och svarar på mejl.",
+    "boilerplate": "Vixi AI gör Vixi, en AI-assistent som jobbar i dina appar och på dina enheter. Vixi kopplar upp sig mot GitHub, Slack, Gmail, Google Kalender, WhatsApp, Telegram, Signal, Spotify och din dator, och gör uppgifter i dem åt dig. För kod kör den din egen Claude Code eller Codex: den skriver prompten, granskar arbetet och skickar dig pull requesten. Den kommer ihåg dina personer och önskemål i varje chatt och på varje enhet, och du kan se, ändra och radera varje minne. Den betalar när du godkänner, bokar flyg, planerar möten och skriver utkast till mejl. Det är gratis att börja, på webben och Android.",
+    "beta": "Vixi är i öppen beta"
+  }
+}

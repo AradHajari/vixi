@@ -1,0 +1,6 @@
+#!/command/with-contenv sh
+# shellcheck shell=sh
+# $1 = run exit code. 78 (EX_CONFIG, fatal config) and a clean 0 (intentional stop) must not restart:
+# exit 125 tells s6-supervise to stop; any other code lets s6 restart the gateway.
+if [ "${1:-0}" = 78 ] || [ "${1:-0}" = 0 ]; then exit 125; fi
+exit 0

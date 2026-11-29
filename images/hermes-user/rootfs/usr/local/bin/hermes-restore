@@ -1,0 +1,47 @@
+#!/bin/sh
+# hermes-restore: restore a hermes-backup snapshot into an EMPTY HERMES_HOME (W2.5).
+#
+#   hermes-restore [snapshot-id|latest] [target-dir]     (defaults: latest, $HERMES_HOME)
+#
+# Run it with Hermes stopped, e.g. a one-shot container on the new worker before the user's
+# instance starts:  docker run --rm -v <vol>:/opt/data -e RESTIC_... --entrypoint hermes-restore hermes-user
+# Same env as hermes-backup. Refuses a non-empty target unless HERMES_RESTORE_FORCE=1.
+set -eu
+
+HERMES_HOME="${HERMES_HOME:-/opt/data}"
+SNAP="${1:-latest}"
+TARGET="${2:-$HERMES_HOME}"
+: "${RESTIC_REPOSITORY:?RESTIC_REPOSITORY is required}"
+export RESTIC_CACHE_DIR="${RESTIC_CACHE_DIR:-/tmp/restic-cache}"
+HOST_TAG="${HERMES_INSTANCE_ID:-}"
+
+mkdir -p "$TARGET"
+# A fresh Docker named volume is pre-seeded with the image's /opt/data (the hermes user's /etc/skel
+# dotfiles); those do not count as content.
+if [ -n "$(ls -A "$TARGET" 2>/dev/null | grep -v -x -E '\.bashrc|\.profile|\.bash_logout|lost\+found')" ] && \
+   [ "${HERMES_RESTORE_FORCE:-0}" != 1 ]; then
+    echo "hermes-restore: $TARGET is not empty (set HERMES_RESTORE_FORCE=1 to overwrite)" >&2
+    exit 3
+fi
+
+host_args=""
+[ -n "$HOST_TAG" ] && [ "$SNAP" = latest ] && host_args="--host $HOST_TAG"
+# shellcheck disable=SC2086
+restic restore "$SNAP:$HERMES_HOME" --target "$TARGET" $host_args
+
+# Put the consistent DB copies back where Hermes expects them.
+STAGE="$TARGET/.hermes-cloud/dbsnap"
+if [ -d "$STAGE" ]; then
+    (cd "$STAGE" && find . -type f \( -name '*.db' -o -name '*.sqlite' -o -name '*.sqlite3' \)) | while IFS= read -r rel; do
+        rel="${rel#./}"
+        mkdir -p "$TARGET/$(dirname "$rel")"
+        rm -f "$TARGET/$rel-wal" "$TARGET/$rel-shm"
+        mv -f "$STAGE/$rel" "$TARGET/$rel"
+    done
+    rm -rf "$STAGE"
+fi
+
+if [ "$(id -u)" = 0 ] && id hermes >/dev/null 2>&1; then
+    chown -R hermes:hermes "$TARGET"
+fi
+echo "hermes-restore: restored $SNAP into $TARGET"

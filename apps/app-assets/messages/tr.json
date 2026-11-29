@@ -1,0 +1,288 @@
+{
+  "common": {
+    "language": {
+      "label": "Dil",
+      "button": "Dili değiştir. Geçerli dil: {language}"
+    },
+    "theme": {
+      "toDark": "Koyu moda geç",
+      "toLight": "Açık moda geç"
+    },
+    "status": {
+      "soon": "Yakında",
+      "soonSr": ": çok yakında",
+      "comingSoon": "Çok yakında",
+      "beta": "Beta",
+      "available": "Kullanılabilir",
+      "live": "Yayında",
+      "pending": "Kurulum bekleniyor",
+      "preview": "Önizleme"
+    },
+    "skipToContent": "İçeriğe geç",
+    "loading": "Yükleniyor",
+    "close": "Kapat",
+    "tryAgain": "Tekrar dene",
+    "more": "{label}: daha fazla",
+    "media": {
+      "pause": "Animasyonu duraklat",
+      "play": "Animasyonu oynat"
+    }
+  },
+  "brandMark": {
+    "mascot": {
+      "wave": "El sallayan Vixi",
+      "hello2": "Merhaba diyen Vixi",
+      "code": "Dizüstü bilgisayarda kod yazan Vixi",
+      "calendar": "Takvim tutan Vixi",
+      "mail": "Bir yığın postayı ayıklayan Vixi",
+      "chat": "Mesaj balonlarıyla sohbet eden Vixi",
+      "travel": "Bavulu ve biniş kartıyla Vixi",
+      "pay": "Ödeme kartı tutan Vixi",
+      "devices": "Telefona, dizüstü bilgisayara ve saate bağlı Vixi",
+      "memory": "En sevdiğiniz şeyleri düşünen Vixi",
+      "sleep": "Ayın altında uyuyan Vixi",
+      "celebrate": "Kutlama yapan Vixi",
+      "branch": "Bir kod dalı tutan Vixi",
+      "shop": "Alışveriş çantasıyla Vixi",
+      "voice": "Telefonla konuşan Vixi",
+      "idea": "Parlak bir fikirle Vixi",
+      "shield": "Güvenlik kalkanıyla Vixi",
+      "read": "Kitap okuyan Vixi",
+      "build": "Baret takmış, planlarla Vixi",
+      "music": "Kulaklıkla müzik dinleyen Vixi",
+      "morning": "Güneşte sabah kahvesiyle Vixi",
+      "heart": "Kocaman bir kalbe sarılan Vixi",
+      "peek": "Kenardan bakan Vixi",
+      "point": "İşaret eden Vixi",
+      "approve": "Yeşil onay işaretiyle Vixi"
+    }
+  },
+  "auth": {
+    "layout": {
+      "body": "Vixi uygulamalarınızda çalışır ve işleri sizin için yapar. Sizin adınıza göndermeden veya ödemeden önce sorar.",
+      "privacy": "Gizlilik",
+      "terms": "Koşullar",
+      "status": "Durum"
+    },
+    "signin": {
+      "meta": {
+        "title": "Giriş yap",
+        "description": "Vixi AI’e giriş yapın ve Vixi ile kaldığınız yerden devam edin."
+      },
+      "og": {
+        "eyebrow": "Giriş yap",
+        "title": "Tekrar hoş geldiniz.",
+        "subtitle": "Vixi ile kaldığınız yerden devam edin."
+      },
+      "title": "Tekrar hoş geldiniz",
+      "sub": "Sohbetlerinize, bağlantılarınıza ve belleğinize dönmek için giriş yapın.",
+      "submit": "Giriş yap",
+      "switch": "Vixi’de yeni misiniz? <link>Hesap oluşturun</link>"
+    },
+    "signup": {
+      "meta": {
+        "title": "Vixi’nizi oluşturun",
+        "description": "Vixi AI hesabınızı oluşturun ve kişisel yapay zekâ asistanınız Vixi ile tanışın. Ücretsiz başlayın, kart gerekmez."
+      },
+      "title": "Vixi’nizi oluşturun",
+      "sub": "Size özel Vixi’nizi kuracağız. Yaklaşık 30 saniye sürer.",
+      "submit": "Vixi’mi oluştur",
+      "switch": "Zaten Vixi’niz var mı? <link>Giriş yapın</link>",
+      "agree": "Devam ederek <terms>Koşullar</terms>’ı ve <privacy>Gizlilik politikası</privacy>’nı kabul etmiş olursunuz.",
+      "og": {
+        "eyebrow": "Vixi’yi edinin",
+        "title": "Vixi’nizi oluşturun.",
+        "subtitle": "Ücretsiz başlayın. Kart gerekmez."
+      },
+      "subPlans": "Sana özel Vixi’ni hazırlıyoruz. Yaklaşık 30 saniye sürer."
+    },
+    "form": {
+      "unreachable": "Şu anda Vixi’ye ulaşılamıyor. Bağlantınızı kontrol edip tekrar deneyin.",
+      "retry": "Tekrar dene",
+      "apple": "Apple ile devam et",
+      "google": "Google ile devam et",
+      "or": "veya",
+      "method": "Giriş yöntemi",
+      "password": "Parola",
+      "emailCode": "E-posta kodu",
+      "name": "Ad",
+      "namePlaceholder": "Ayşe Yılmaz",
+      "email": "E-posta",
+      "emailPlaceholder": "siz@ornek.com",
+      "forgot": "Parolanızı mı unuttunuz?",
+      "passwordNew": "En az 8 karakter",
+      "passwordCurrent": "Parolanız",
+      "codeSent": "<strong>{email}</strong> adresine 6 haneli bir kod gönderdik.",
+      "codeResent": "<strong>{email}</strong> adresine yeni bir kod gönderdik. Önceki kodlar artık çalışmıyor.",
+      "code": "Kod",
+      "devCode": "Yalnızca test ortamı: kodunuz <mono>{value}</mono>",
+      "otherEmail": "Başka bir e-posta kullan",
+      "resend": "Yeni kod gönder",
+      "sendCode": "Bana kod gönder",
+      "plan": "Plan",
+      "planFree": "Zekâ: {level}. Ücretsiz, kart gerekmez.",
+      "planTrial": "Zekâ: {level}. 1 aylık ücretsiz deneme, ardından {price}{period}. Bir sonraki adımda kart ekleyeceksiniz; deneme bitmeden istediğiniz zaman iptal ederseniz ücret alınmaz.",
+      "continueTrial": "Ücretsiz denemeye devam et",
+      "invite": "Vixi AI’te bir şirketin ekibine davet edildin. Davetin gönderildiği e-posta adresiyle giriş yap ya da hesap oluştur.",
+      "sso": {
+        "button": "SSO ile giriş yap",
+        "help": "İş e-postanı yaz. Seni şirketinin giriş sayfasına yönlendiririz.",
+        "submit": "SSO ile devam et",
+        "none": "{domain}, Vixi AI ile çoklu oturum açma kullanmıyor. Şifrenle ya da e-postayla gelen kodla giriş yap.",
+        "required": "Şirketin girişini çoklu oturum açma ile yapıyor. SSO ile devam et.",
+        "back": "Diğer giriş yolları"
+      },
+      "startTrial": "Ücretsiz denemeye devam et",
+      "passkey": "Geçiş anahtarıyla giriş yap",
+      "passkeyFailed": "Geçiş anahtarınız kullanılamadı. Tekrar deneyin veya başka bir yolla giriş yapın.",
+      "signedOut": "Bu cihazda oturumunuz kapatıldı. Devam etmek için tekrar giriş yapın.",
+      "accountDeleted": "Hesabınız ve verileri silindi.",
+      "resetLink": "Parolayı sıfırla",
+      "reset": {
+        "title": "Parolanızı sıfırlayın",
+        "sub": "Size e-postayla bir kod göndereceğiz. Yeni bir parolayla birlikte girin, oturumunuz açılsın.",
+        "newPassword": "Yeni parola",
+        "submit": "Parolayı kaydet ve giriş yap",
+        "back": "Girişe dön"
+      },
+      "errors": {
+        "emailInvalid": "name@example.com gibi tam bir e-posta adresi gir.",
+        "passwordShort": "Şifren en az 8 karakter olmalı.",
+        "wrongPassword": "E-posta ve şifre eşleşmiyor. Tekrar dene ya da e-postayla gelen kodu kullan.",
+        "codeFormat": "E-postadaki 6 haneli kodu gir.",
+        "codeWrong": "Bu kod doğru değil. Vixi AI’dan gelen en son e-postaya bak.",
+        "codeExpired": "Bu kodun süresi doldu. Yeni kod gönder.",
+        "codeAttempts": "Çok fazla deneme yapıldı. Yeni kod gönder.",
+        "emailTaken": "Bu e-postayla zaten bir hesap var. Bunun yerine giriş yap.",
+        "nameInvalid": "En fazla 80 karakterlik bir ad gir.",
+        "tooMany": "Çok fazla deneme yapıldı. Bir dakika bekleyip tekrar dene.",
+        "checkFields": "Girdiklerini kontrol edip tekrar dene."
+      }
+    },
+    "callback": {
+      "meta": {
+        "title": "Giriş yapılıyor"
+      },
+      "signingIn": "Giriş yapılıyor…",
+      "failed": "Giriş tamamlanamadı",
+      "missingCode": "Bu giriş bağlantısında kod eksik. Tekrar giriş yapmayı deneyin.",
+      "back": "Girişe dön"
+    },
+    "work": {
+      "eyebrow": "Vixi AI for Work · {plan} planı",
+      "plans": {
+        "team": "Team",
+        "business": "Business"
+      },
+      "signupTitle": "Hesabını oluştur",
+      "signinTitle": "Devam etmek için giriş yap",
+      "sub": "Önce kendi hesabını aç. Sonra şirket ekibini oluşturup iş arkadaşlarını davet edeceksin."
+    },
+    "edu": {
+      "choice": "Ben…",
+      "role": {
+        "student": "Öğrenciyim",
+        "teacher": "Öğretmenim"
+      },
+      "title": {
+        "student": "Vixi ile çalışmaya başlayın",
+        "teacher": "Vixi ile puanlayın ve planlayın"
+      },
+      "sub": {
+        "student": "Notlarınızı, slaytlarınızı ve fotoğraflarınızı bilgi kartlarına, testlere ve bir çalışma planına dönüştürün. Öğrenciler için ücretsiz.",
+        "teacher": "El yazısı çalışmalardan oluşan bir desteyi ekleyin, Vixi notların taslağını ölçütlerinize göre hazırlasın, siz kontrol edin. Testler ve çalışma kâğıtları da sohbette."
+      }
+    }
+  },
+  "copy": {
+    "copy": "Kopyala",
+    "copied": "Kopyalandı"
+  },
+  "plans": {
+    "aria": "{name} planı",
+    "interval": {
+      "aria": "Faturalandırma dönemi",
+      "month": "Aylık",
+      "year": "Yıllık",
+      "yearSave": "2 ay ücretsiz"
+    },
+    "freePrice": "Ücretsiz",
+    "freeNote": "süresiz",
+    "perMonth": "/ay",
+    "perYear": "/yıl",
+    "yearlyNote": "Yalnızca {monthly}/ay · {saving} tasarruf",
+    "monthlyNote": "veya {yearly}/yıl (2 ay ücretsiz)",
+    "intelligence": "Zekâ: {level}",
+    "popular": "En popüler",
+    "ctaFree": "Başlayın",
+    "ctaFreeNote": "Kart gerekmez",
+    "ctaTrial": "1 aylık ücretsiz denemeyi başlat",
+    "ctaTrialNote": "Kart gerekir · istediğiniz zaman iptal",
+    "items": {
+      "free": {
+        "tagline": "Size özel Vixi, her gün.",
+        "intelligence": "Günlük",
+        "features": [
+          "Bulutta size özel Vixi",
+          "Web uygulaması ve Android uygulaması (iPhone yakında)",
+          "Tüm bağlantılar",
+          "Sohbet içi ödemeler, her zaman onayınızla"
+        ]
+      },
+      "plus": {
+        "tagline": "Gününüzün daha fazlası için daha akıllı yardım.",
+        "intelligence": "Daha akıllı",
+        "features": [
+          "Free’deki her şey",
+          "Öncelikli uyanma"
+        ]
+      },
+      "pro": {
+        "tagline": "En yetenekli Vixi.",
+        "intelligence": "En yetenekli",
+        "features": [
+          "Plus’taki her şey",
+          "Sürekli açık seçeneği (uyanık tut)",
+          "İkisinin en iyisi kodlama",
+          "Birden çok bilgisayar",
+          "Erken özellikler ve öncelikli destek"
+        ]
+      }
+    }
+  },
+  "browserSetup": {
+    "chromeDownloadTitle": "Vixi AI for Chrome’u indirin.",
+    "chromeDownload": "Uzantıyı indir (.zip)",
+    "chromeAddTitle": "Chrome’a ekleyin.",
+    "chromeAdd": "Dosyayı zipten çıkarın. <code>chrome://extensions</code> adresini açın, <b>Geliştirici modu</b>nu açın (sağ üstte), <b>Paketlenmemiş öğe yükle</b>’ye tıklayın ve çıkarılan klasörü seçin.",
+    "chromeCopy": "chrome://extensions adresini kopyala",
+    "chromeConnectTitle": "Bağlanın.",
+    "chromeConnect": "Araç çubuğundaki uzantı simgesine tıklayın (yapboz parçası menüsünden sabitleyin) → <b>Connect</b>, ardından açılan sekmede <b>Allow</b>.",
+    "safariInstallTitle": "Mac için Vixi AI'ı edinin.",
+    "safariInstall": "Uygulamayı açın ve bu hesapla oturum açın. Kendiliğinden bağlanır.",
+    "safariDownload": "Mac için indir",
+    "safariEnableTitle": "Vixi AI uygulamasında Safari'yi açın.",
+    "safariEnable": "Uygulamada <b>Bağlantılar → Safari</b> bölümünü açın ve <b>Vixi Safari'yi kullanabilsin</b> anahtarını açın.",
+    "safariAllowTitle": "Safari’de izin verin.",
+    "safariAllow": "Safari → <b>Settings → Advanced</b> → <b>“Show features for web developers”</b> seçeneğini açın. Ardından <b>Developer</b> sekmesinde <b>“Allow JavaScript from Apple Events”</b> seçeneğini açın.",
+    "safariFirst": "Vixi, Safari'yi ilk kez kullandığında macOS, <b>Vixi AI Computer Use</b> uygulamasının Safari'yi denetleyip denetleyemeyeceğini sorar: <b>OK</b>'e tıklayın.",
+    "safariSettings": "Kaçırdıysanız: <b>Sistem Ayarları → Gizlilik ve Güvenlik → Otomasyon → Vixi AI Computer Use</b> → <b>Safari</b>’yi açın.",
+    "safariOpenSettings": "Otomasyon ayarlarını aç",
+    "safariSwitch": "Vixi Safari'yi kullanabilsin",
+    "safariHelperOff": "Vixi AI bu Mac'i bağlamayı bitirdiğinde bunu açabilirsiniz.",
+    "vixiChromeTitle": "Eklenti yok mu? Bir Vixi Chrome penceresi kullanın.",
+    "vixiChromeBody": "Vixi bu bilgisayarda kendi Chrome penceresini açar ve orada çalışır. O pencerede sitelere bir kez giriş yapın, oturumunuz açık kalır. Her gün kullandığınız Chrome, şifreleri ve sekmeleri değişmez.",
+    "vixiChromeSwitch": "Vixi kendi Chrome penceresini açabilsin",
+    "vixiChromeHelperOff": "Vixi AI bu bilgisayarı bağlamayı bitirince bunu açabilirsiniz.",
+    "chromeStoreTitle": "Vixi AI’yi Chrome Web Store’dan ekleyin.",
+    "chromeStoreButton": "Chrome Web Store’u açın",
+    "chromeBrowsers": "Edge, Brave ve Arc’ta da aynı şekilde çalışır.",
+    "chromeManual": "Ya da elle kurun"
+  },
+  "brand": {
+    "tagline": "İşleri halleden yapay zekâ Vixi ile tanışın.",
+    "oneLiner": "Vixi, Vixi AI’in yapay zekâ asistanıdır. Uygulamalarınızda ve cihazlarınızda çalışır, sevdiklerinizi hatırlar ve işleri sizin için yapar: kodlama ajanlarınızı çalıştırır, onayınızla ödeme yapar, uçuş ayırtır, toplantı planlar ve e-postaları yanıtlar.",
+    "boilerplate": "Vixi AI, uygulamalarınızda ve cihazlarınızda çalışan yapay zekâ asistanı Vixi’yi geliştirir. Vixi; GitHub, Slack, Gmail, Google Takvim, WhatsApp, Telegram, Signal, Spotify ve bilgisayarınıza bağlanır ve bunlarda işleri sizin için yapar. Kodlamada kendi Claude Code veya Codex’inizi çalıştırır: istemi yazar, işi inceler ve pull request’i size gönderir. Kişilerinizi ve tercihlerinizi her sohbette ve her cihazda hatırlar; her anıyı görebilir, düzenleyebilir ve silebilirsiniz. Onayınızla ödeme yapar, uçuş ayırtır, toplantı planlar ve e-posta taslağı hazırlar. Başlamak ücretsizdir; web’de ve Android’de.",
+    "beta": "Vixi herkese açık betada"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "search": { "object": "list", "has_more": false, "next_cursor": null, "type": "page_or_database", "results": [
+    { "object": "page", "id": "11111111-1111-4111-8111-111111111111", "url": "https://www.notion.so/Wiki-11111111111141118111111111111111", "created_time": "2026-09-01T10:00:00.000Z", "last_edited_time": "2026-10-10T10:00:00.000Z", "archived": false, "in_trash": false,
+      "created_by": { "object": "user", "id": "u-ana" }, "parent": { "type": "workspace", "workspace": true },
+      "properties": { "title": { "id": "title", "type": "title", "title": [{ "type": "text", "plain_text": "Wiki" }] } } },
+    { "object": "page", "id": "22222222-2222-4222-8222-222222222222", "url": "https://www.notion.so/Oncall-22222222222242228222222222222222", "created_time": "2026-09-02T10:00:00.000Z", "last_edited_time": "2026-10-12T09:00:00.000Z", "archived": false, "in_trash": false,
+      "created_by": { "object": "user", "id": "u-ben" }, "parent": { "type": "page_id", "page_id": "11111111-1111-4111-8111-111111111111" },
+      "properties": { "Name": { "id": "title", "type": "title", "title": [{ "type": "text", "plain_text": "Oncall " }, { "type": "text", "plain_text": "guide" }] } } },
+    { "object": "page", "id": "33333333-3333-4333-8333-333333333333", "url": "https://www.notion.so/Escalation-33333333333343338333333333333333", "created_time": "2026-09-03T10:00:00.000Z", "last_edited_time": "2026-10-11T09:00:00.000Z", "archived": false, "in_trash": false,
+      "created_by": { "object": "user", "id": "u-ana" }, "parent": { "type": "page_id", "page_id": "22222222-2222-4222-8222-222222222222" },
+      "properties": { "title": { "id": "title", "type": "title", "title": [{ "type": "text", "plain_text": "Escalation" }] } } },
+    { "object": "page", "id": "44444444-4444-4444-8444-444444444444", "url": "https://www.notion.so/Old-44444444444444448444444444444444", "created_time": "2026-09-04T10:00:00.000Z", "last_edited_time": "2026-10-09T09:00:00.000Z", "archived": true, "in_trash": true,
+      "created_by": { "object": "user", "id": "u-ana" }, "parent": { "type": "page_id", "page_id": "11111111-1111-4111-8111-111111111111" },
+      "properties": { "title": { "id": "title", "type": "title", "title": [{ "type": "text", "plain_text": "Old page" }] } } },
+    { "object": "page", "id": "55555555-5555-4555-8555-555555555555", "url": "https://www.notion.so/Private-55555555555545558555555555555555", "created_time": "2026-09-05T10:00:00.000Z", "last_edited_time": "2026-10-08T09:00:00.000Z", "archived": false, "in_trash": false,
+      "created_by": { "object": "user", "id": "u-ben" }, "parent": { "type": "workspace", "workspace": true },
+      "properties": { "title": { "id": "title", "type": "title", "title": [{ "type": "text", "plain_text": "Ben's private page" }] } } }
+  ] },
+  "users": { "object": "list", "has_more": false, "next_cursor": null, "results": [
+    { "object": "user", "id": "u-ana", "type": "person", "name": "Ana Lima", "person": { "email": "Ana@acme.test" } },
+    { "object": "user", "id": "u-ben", "type": "person", "name": "Ben Ode", "person": { "email": "ben@acme.test" } },
+    { "object": "user", "id": "u-bot", "type": "bot", "name": "Vixi AI", "bot": {} }
+  ] },
+  "blocks": {
+    "22222222222242228222222222222222": { "object": "list", "has_more": false, "next_cursor": null, "results": [
+      { "object": "block", "id": "b1", "type": "heading_1", "has_children": false, "heading_1": { "rich_text": [{ "plain_text": "Paging" }] } },
+      { "object": "block", "id": "b2", "type": "paragraph", "has_children": false, "paragraph": { "rich_text": [{ "plain_text": "Page the primary first, then the " }, { "plain_text": "secondary after 10 minutes." }] } },
+      { "object": "block", "id": "b3", "type": "bulleted_list_item", "has_children": true, "bulleted_list_item": { "rich_text": [{ "plain_text": "Sev 1" }] } },
+      { "object": "block", "id": "b4", "type": "to_do", "has_children": false, "to_do": { "rich_text": [{ "plain_text": "Update the status page" }], "checked": true } },
+      { "object": "block", "id": "b5", "type": "child_page", "has_children": true, "child_page": { "title": "Escalation" } }
+    ] },
+    "b3": { "object": "list", "has_more": false, "next_cursor": null, "results": [
+      { "object": "block", "id": "b31", "type": "paragraph", "has_children": false, "paragraph": { "rich_text": [{ "plain_text": "Call the incident commander." }] } }
+    ] }
+  },
+  "pages": {
+    "22222222222242228222222222222222": { "object": "page", "id": "22222222-2222-4222-8222-222222222222", "last_edited_time": "2026-10-12T09:00:00.000Z", "archived": false, "in_trash": false },
+    "44444444444444448444444444444444": { "object": "page", "id": "44444444-4444-4444-8444-444444444444", "last_edited_time": "2026-10-09T09:00:00.000Z", "archived": true, "in_trash": true }
+  }
+}

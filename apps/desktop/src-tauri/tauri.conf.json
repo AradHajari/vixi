@@ -1,0 +1,105 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Vixi AI",
+  "mainBinaryName": "vixi-ai",
+  "identifier": "dev.tavix.desktop",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://127.0.0.1:5190",
+    "beforeDevCommand": "pnpm dev",
+    "beforeBuildCommand": "pnpm build"
+  },
+  "app": {
+    "windows": [],
+    "withGlobalTauri": false,
+    "macOSPrivateApi": false,
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.stripe.com https://tavix.dev https://*.tavix.dev; media-src 'self' blob: https:; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost https://*.tavix.dev https://tavix.dev wss://*.tavix.dev https://api.stripe.com https://*.stripe.com ws://127.0.0.1:* ws://localhost:* http://127.0.0.1:* http://localhost:*; frame-src https://js.stripe.com https://*.stripe.com https://hooks.stripe.com https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'",
+      "capabilities": [
+        "main",
+        "quickask",
+        "approval"
+      ]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "app",
+      "dmg",
+      "nsis",
+      "deb",
+      "appimage",
+      "rpm"
+    ],
+    "category": "Productivity",
+    "shortDescription": "Vixi AI for your computer",
+    "longDescription": "Vixi AI on your computer: the Vixi AI app, Quick Ask from anywhere, and a helper that lets Vixi work on this computer only where you allow it.",
+    "publisher": "Vixi AI",
+    "copyright": "Vixi AI",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "externalBin": [
+      "binaries/vixi-node"
+    ],
+    "macOS": {
+      "minimumSystemVersion": "14.0",
+      "hardenedRuntime": true
+    },
+    "windows": {
+      "webviewInstallMode": {
+        "type": "embedBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "displayLanguageSelector": false,
+        "startMenuFolder": "Vixi AI",
+        "installerHooks": "windows/hooks.nsh"
+      }
+    },
+    "linux": {
+      "deb": {
+        "depends": [
+          "libc6 (>= 2.39)"
+        ],
+        "recommends": [
+          "policykit-1",
+          "python3-gi",
+          "gir1.2-atspi-2.0",
+          "at-spi2-core",
+          "xdotool",
+          "imagemagick",
+          "libglib2.0-bin",
+          "libx11-6",
+          "libxi6",
+          "libxkbcommon0"
+        ]
+      },
+      "rpm": {
+        "epoch": 0,
+        "release": "1"
+      }
+    }
+  },
+  "plugins": {
+    "deep-link": {
+      "desktop": {
+        "schemes": [
+          "tavix",
+          "vixi"
+        ]
+      }
+    },
+    "updater": {
+      "pubkey": "",
+      "endpoints": [],
+      "requireSignedVersion": true
+    }
+  }
+}

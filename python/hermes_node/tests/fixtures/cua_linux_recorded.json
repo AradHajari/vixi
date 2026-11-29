@@ -1,0 +1,1540 @@
+{
+ "_source": "cua-driver 0.38.0 linux-x86_64 (sha256 a305cbd5...), bare mcp, bounded manifest via CUA_DRIVER_* env, Ubuntu 24.04 + Xvfb + AT-SPI + Mousepad, recorded 2026-11-04 by lane C (scratch probe). Long strings were cut to '<N chars>'; screenshots were image parts (not kept).",
+ "tool_names": [
+  "bring_to_front",
+  "browser_click",
+  "browser_dialog",
+  "browser_download",
+  "browser_navigate",
+  "browser_pointer",
+  "browser_prepare",
+  "browser_select",
+  "browser_set_input_files",
+  "browser_type",
+  "check_for_update",
+  "check_permissions",
+  "click",
+  "clipboard_read",
+  "clipboard_write",
+  "double_click",
+  "drag",
+  "end_session",
+  "escalate_session",
+  "get_accessibility_tree",
+  "get_agent_cursor_state",
+  "get_browser_state",
+  "get_config",
+  "get_cursor_position",
+  "get_desktop_state",
+  "get_guide",
+  "get_recording_state",
+  "get_screen_size",
+  "get_session",
+  "get_session_state",
+  "get_window_state",
+  "health_report",
+  "hotkey",
+  "install_extension",
+  "install_ffmpeg",
+  "invoke_menu",
+  "kill_app",
+  "launch_app",
+  "list_apps",
+  "list_sessions",
+  "list_windows",
+  "mouse_button_down",
+  "mouse_button_up",
+  "mouse_drag",
+  "move_cursor",
+  "page",
+  "parallel_mouse_drag",
+  "parse_visual_regions",
+  "press_key",
+  "replay_trajectory",
+  "right_click",
+  "run_script",
+  "run_steps",
+  "scroll",
+  "set_agent_cursor_enabled",
+  "set_agent_cursor_motion",
+  "set_agent_cursor_theme",
+  "set_config",
+  "set_value",
+  "set_window_frame",
+  "start_recording",
+  "start_session",
+  "stop_recording",
+  "type_text",
+  "verify_state",
+  "zoom"
+ ],
+ "calls": [
+  {
+   "tool": "health_report",
+   "args": {},
+   "isError": false,
+   "structuredContent": {
+    "build": {
+     "exe_sha256": "bf57b2f3778a0a7daa9388e241f20ce948b32a7a2f4dd102e497f34e54137934",
+     "git_sha": "",
+     "version": "0.38.0"
+    },
+    "checks": [
+     {
+      "message": "cua-driver 0.38.0",
+      "name": "binary_version",
+      "status": "pass"
+     },
+     {
+      "data": {
+       "architecture": "x86_64",
+       "os_version": "Ubuntu 24.04.5 LTS"
+      },
+      "message": "Ubuntu 24.04.5 LTS (x86_64)",
+      "name": "platform_supported",
+      "status": "pass"
+     },
+     {
+      "message": "MCP session is active.",
+      "name": "session_active",
+      "status": "pass"
+     },
+     {
+      "message": "not applicable on Linux",
+      "name": "bundle_identity",
+      "status": "skip"
+     },
+     {
+      "message": "not applicable on Linux",
+      "name": "tcc_accessibility",
+      "status": "skip"
+     },
+     {
+      "message": "not applicable on Linux",
+      "name": "tcc_screen_recording",
+      "status": "skip"
+     },
+     {
+      "message": "X11 reachable and org.a11y.Bus is on the session bus; AT-SPI inspection + XSendEvent input will work.",
+      "name": "ax_capability",
+      "status": "pass"
+     },
+     {
+      "message": "X11 reachable; screen capture path is functional.",
+      "name": "screen_capture_capability",
+      "status": "pass"
+     },
+     {
+      "message": "No WAYLAND_DISPLAY in the environment \u2014 not a Wayland session.",
+      "name": "wayland_backend",
+      "status": "skip"
+     }
+    ],
+    "driver_version": "0.38.0",
+    "overall": "ok",
+    "platform": "linux",
+    "schema_version": "1"
+   },
+   "text": "\u2705 cua-driver 0.38.0 on linux \u2014 ok\n  \u2705 binary_version: cua-driver 0.38.0\n  \u2705 platform_supported: Ubuntu 24.04.5 LTS (x86_64)\n  \u2705 session_active: MCP session is active.\n  \u23ed bundle_identity: not applicable on Linux\n  \u23ed tcc_accessibility: not applicable on Linux\n  \u23ed tcc_screen_recording: not applicable on Linux\n  \u2705 ax_capability: X11 reachable and org.a11y.Bus is on the session bus; AT-SPI inspection + XSendEvent input will work.\n  \u2705 screen_capture_capability: X11 reachable; screen capture path is functional.\n  \u23ed wayland_backend: No WAYLAND_DISPLAY in the environment \u2014 not a Wayland session."
+  },
+  {
+   "tool": "start_session",
+   "args": {
+    "session": "probe"
+   },
+   "isError": false,
+   "structuredContent": {
+    "active": true,
+    "capture_scope": "auto",
+    "desktop_capture_authorized": false,
+    "desktop_unlocked": false,
+    "effective_scope": "window",
+    "escalation_detail": null,
+    "escalation_reason": null,
+    "revived": false,
+    "session": "probe"
+   },
+   "text": "\u2705 Session 'probe' is active."
+  },
+  {
+   "tool": "check_permissions",
+   "args": {
+    "session": "probe"
+   },
+   "isError": false,
+   "structuredContent": {
+    "atspi": true,
+    "dbus_session_bus_address": "unix:path=/tmp/dbus-SfzAlVkIZJ,guid=7649f7374f80e8e15863e5736aeae6a5",
+    "wayland": false,
+    "wayland_enabled": false,
+    "x11": true,
+    "xsend_event": true
+   },
+   "text": "X11 display: \u2705 connected\nWayland: \u274c not a Wayland session\nAT-SPI (D-Bus): \u2705 org.a11y.Bus reachable (DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-SfzAlVkIZJ,guid=7649f7374f80e8e15863e5736aeae6a5)\nXSendEvent injection: \u2705 available"
+  },
+  {
+   "tool": "list_apps",
+   "args": {
+    "session": "probe"
+   },
+   "isError": false,
+   "structuredContent": {
+    "apps": [
+     {
+      "active": false,
+      "bundle_id": null,
+      "kind": null,
+      "last_used": null,
+      "launch_path": null,
+      "name": "sh",
+      "pid": 1,
+      "running": true,
+      "windows": []
+     },
+     {
+      "active": false,
+      "bundle_id": null,
+      "kind": null,
+      "last_used": null,
+      "launch_path": null,
+      "name": "sh",
+      "pid": 2,
+      "running": true,
+      "windows": []
+     },
+     {
+      "active": false,
+      "bundle_id": null,
+      "kind": null,
+      "last_used": null,
+      "launch_path": null,
+      "name": "Xvfb",
+      "pid": 4,
+      "running": true,
+      "windows": []
+     },
+     {
+      "active": false,
+      "bundle_id": null,
+      "kind": null,
+      "last_used": null,
+      "launch_path": null,
+      "name": "dbus-daemon",
+      "pid": 12,
+      "running": true,
+      "windows": []
+     },
+     {
+      "active": false,
+      "bundle_id": null,
+      "kind": null,
+      "last_used": null,
+      "launch_path": null,
+      "name": "at-spi-bus-laun",
+      "pid": 13,
+      "running": true,
+      "windows": []
+     },
+     {
+      "active": false,
+      "bundle_id": null,
+      "kind": null,
+      "last_used": null,
+      "launch_path": null,
+      "name": "dbus-daemon",
+      "pid": 22,
+      "running": true,
+      "windows": []
+     },
+     {
+      "active": false,
+      "bundle_id": "org.xfce.mousepad",
+      "kind": "desktop",
+      "last_used": "2024-03-31T08:06:20Z",
+      "launch_path": "mousepad",
+      "name": "Mousepad",
+      "pid": 25,
+      "running": true,
+      "windows": [
+       {
+        "app_name": "Mousepad",
+        "bounds": {
+         "height": 480,
+         "width": 640,
+         "x": 0,
+         "y": 0
+        },
+        "height": 480,
+        "is_on_screen": true,
+        "pid": 25,
+        "title": "Untitled 1 - Mousepad",
+        "width": 640,
+        "window_id": 2097155,
+        "x": 0,
+        "y": 0,
+        "z_index": 0
+       }
+      ]
+     },
+     {
+      "active": false,
+      "bundle_id": null,
+      "kind": null,
+      "last_used": null,
+      "launch_path": null,
+      "name": "dconf-service",
+      "pid": 33,
+      "running": true,
+      "windows": []
+     },
+     {
+      "active": false,
+      "bundle_id": null,
+      "kind": null,
+      "last_used": null,
+      "launch_path": null,
+      "name": "at-spi2-registr",
+      "pid": 39,
+      "running": true,
+      "windows": []
+     },
+     {
+      "active": false,
+      "bundle_id": null,
+      "kind": null,
+      "last_used": null,
+      "launch_path": null,
+      "name": "timeout",
+      "pid": 52,
+      "running": true,
+      "windows": []
+     },
+     {
+      "active": false,
+      "bundle_id": null,
+      "kind": null,
+      "last_used": null,
+      "launch_path": null,
+      "name": "tail",
+      "pid": 53,
+      "running": true,
+      "windows": []
+     },
+     {
+      "active": false,
+      "bundle_id": null,
+      "kind": null,
+      "last_used": null,
+      "launch_path": null,
+      "name": "python3",
+      "pid": 54,
+      "running": true,
+      "windows": []
+     },
+     {
+      "active": false,
+      "bundle_id": null,
+      "kind": null,
+      "last_used": null,
+      "launch_path": null,
+      "name": "cua-driver",
+      "pid": 55,
+      "running": true,
+      "windows": []
+     },
+     {
+      "active": false,
+      "bundle_id": "org.xfce.mousepad-settings",
+      "kind": "desktop",
+      "last_used": "2024-03-31T08:06:20Z",
+      "launch_path": "mousepad --preferences",
+      "name": "Text Editor Settings",
+      "pid": 25,
+      "running": true,
+      "windows": [
+       {
+        "app_name": "Mousepad",
+        "bounds": {
+         "height": 480,
+         "width": 640,
+         "x": 0,
+         "y": 0
+        },
+        "height": 480,
+        "is_on_screen": true,
+        "pid": 25,
+        "title": "Untitled 1 - Mousepad",
+        "width": 640,
+        "window_id": 2097155,
+        "x": 0,
+        "y": 0,
+        "z_index": 0
+       }
+      ]
+     }
+    ],
+    "processes": [
+     {
+      "name": "sh",
+      "pid": 1
+     },
+     {
+      "name": "sh",
+      "pid": 2
+     },
+     {
+      "name": "Xvfb",
+      "pid": 4
+     },
+     {
+      "name": "dbus-daemon",
+      "pid": 12
+     },
+     {
+      "name": "at-spi-bus-laun",
+      "pid": 13
+     },
+     {
+      "name": "dbus-daemon",
+      "pid": 22
+     },
+     {
+      "name": "Mousepad",
+      "pid": 25
+     },
+     {
+      "name": "dconf-service",
+      "pid": 33
+     },
+     {
+      "name": "at-spi2-registr",
+      "pid": 39
+     },
+     {
+      "name": "timeout",
+      "pid": 52
+     },
+     {
+      "name": "tail",
+      "pid": 53
+     },
+     {
+      "name": "python3",
+      "pid": 54
+     },
+     {
+      "name": "cua-driver",
+      "pid": 55
+     },
+     {
+      "name": "Text Editor Settings",
+      "pid": 25
+     }
+    ]
+   },
+   "text": "\u2705 Found 14 app(s): 14 running, 0 installed-not-running.\n- sh (pid 1)\n- sh (pid 2)\n- Xvfb (pid 4)\n- dbus-daemon (pid 12)\n- at-spi-bus-laun (pid 13)\n- dbus-daemon (pid 22)\n- Mousepad (pid 25)\n- dconf-service (pid 33)\n- at-spi2-registr (pid 39)\n- timeout (pid 52)\n- tail (pid 53)\n- python3 (pid 54)\n- cua-driver (pid 55)\n- Text Editor Settings (pid 25)"
+  },
+  {
+   "tool": "launch_app",
+   "args": {
+    "session": "probe",
+    "name": "mousepad"
+   },
+   "isError": true,
+   "structuredContent": {
+    "code": "launch_handoff_timeout",
+    "effect": "refused",
+    "handoff": "dbus_activation",
+    "launcher_pid": 68,
+    "name": "mousepad",
+    "pid": null,
+    "running": null,
+    "waited_secs": 8
+   },
+   "text": "'mousepad' was handed off for D-Bus activation but no new window appeared within 8s; the launch could not be confirmed. Call list_windows to check whether it started anyway, or retry."
+  },
+  {
+   "tool": "list_windows",
+   "args": {
+    "session": "probe"
+   },
+   "isError": false,
+   "structuredContent": {
+    "windows": [
+     {
+      "app_name": "Mousepad",
+      "bounds": {
+       "height": 480,
+       "width": 640,
+       "x": 0,
+       "y": 0
+      },
+      "height": 480,
+      "is_on_screen": true,
+      "pid": 25,
+      "title": "Untitled 2 - Mousepad",
+      "width": 640,
+      "window_id": 2097155,
+      "x": 0,
+      "y": 0,
+      "z_index": 0
+     }
+    ]
+   },
+   "text": "Found 1 windows:\n  window_id=2097155 pid=25 \"Untitled 2 - Mousepad\" 640x480+0+0 app=Mousepad"
+  },
+  {
+   "tool": "get_window_state",
+   "args": {
+    "session": "probe",
+    "pid": 25,
+    "window_id": 2097155,
+    "full_output": true
+   },
+   "isError": false,
+   "structuredContent": {
+    "_note": "Prefer `elements` \u2014 `tree_markdown` will continue to work but new fields will only be added to the structured side. Use `max_elements` / `max_depth` to bound the AT-SPI walk on apps with very large trees.",
+    "app_name": "Mousepad",
+    "bounds_complete": true,
+    "capture_id": "capture_ab632ef526504b10b5ddd1575f23a568_0000000000000000",
+    "coordinate_frame": "window",
+    "element_count": 24,
+    "elements": [
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 4,
+      "description": "File menu; closed menu with 19 items; not expanded: click it to open",
+      "element_index": 0,
+      "element_token": "s00000001:0",
+      "enabled": true,
+      "frame": {
+       "h": 25,
+       "w": 39,
+       "x": 0,
+       "y": 0
+      },
+      "label": "File",
+      "role": "menu",
+      "screenshot_frame": {
+       "h": 25,
+       "w": 39,
+       "x": 0,
+       "y": 0
+      }
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 4,
+      "description": "Edit menu; closed menu with 19 items; not expanded: click it to open",
+      "element_index": 1,
+      "element_token": "s00000001:1",
+      "enabled": true,
+      "frame": {
+       "h": 25,
+       "w": 41,
+       "x": 39,
+       "y": 0
+      },
+      "label": "Edit",
+      "role": "menu",
+      "screenshot_frame": {
+       "h": 25,
+       "w": 41,
+       "x": 39,
+       "y": 0
+      }
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 4,
+      "description": "Search menu; closed menu with 9 items; not expanded: click it to open",
+      "element_index": 2,
+      "element_token": "s00000001:2",
+      "enabled": true,
+      "frame": {
+       "h": 25,
+       "w": 60,
+       "x": 80,
+       "y": 0
+      },
+      "label": "Search",
+      "role": "menu",
+      "screenshot_frame": {
+       "h": 25,
+       "w": 60,
+       "x": 80,
+       "y": 0
+      }
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 4,
+      "description": "View menu; closed menu with 10 items; not expanded: click it to open",
+      "element_index": 3,
+      "element_token": "s00000001:3",
+      "enabled": true,
+      "frame": {
+       "h": 25,
+       "w": 48,
+       "x": 140,
+       "y": 0
+      },
+      "label": "View",
+      "role": "menu",
+      "screenshot_frame": {
+       "h": 25,
+       "w": 48,
+       "x": 140,
+       "y": 0
+      }
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 4,
+      "description": "Document menu; closed menu with 12 items; not expanded: click it to open",
+      "element_index": 4,
+      "element_token": "s00000001:4",
+      "enabled": true,
+      "frame": {
+       "h": 25,
+       "w": 83,
+       "x": 188,
+       "y": 0
+      },
+      "label": "Document",
+      "role": "menu",
+      "screenshot_frame": {
+       "h": 25,
+       "w": 83,
+       "x": 188,
+       "y": 0
+      }
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 4,
+      "description": "Help menu; closed menu with 2 items; not expanded: click it to open",
+      "element_index": 5,
+      "element_token": "s00000001:5",
+      "enabled": true,
+      "frame": {
+       "h": 25,
+       "w": 46,
+       "x": 271,
+       "y": 0
+      },
+      "label": "Help",
+      "role": "menu",
+      "screenshot_frame": {
+       "h": 25,
+       "w": 46,
+       "x": 271,
+       "y": 0
+      }
+     },
+     {
+      "depth": 3,
+      "element_index": 16,
+      "element_token": "s00000001:16",
+      "enabled": true,
+      "frame": {
+       "h": 26,
+       "w": 256,
+       "x": 23,
+       "y": 56
+      },
+      "label": "Untitled 1",
+      "role": "page tab",
+      "screenshot_frame": {
+       "h": 26,
+       "w": 256,
+       "x": 23,
+       "y": 56
+      },
+      "selected": false
+     },
+     {
+      "depth": 3,
+      "element_index": 20,
+      "element_token": "s00000001:20",
+      "enabled": true,
+      "frame": {
+       "h": 26,
+       "w": 256,
+       "x": 339,
+       "y": 56
+      },
+      "label": "Untitled 2",
+      "role": "page tab",
+      "screenshot_frame": {
+       "h": 26,
+       "w": 256,
+       "x": 339,
+       "y": 56
+      },
+      "selected": true
+     },
+     {
+      "depth": 5,
+      "description": "unlabelled text; 2nd of 2 texts in this window",
+      "element_index": 21,
+      "element_token": "s00000001:21",
+      "enabled": true,
+      "frame": {
+       "h": 388,
+       "w": 638,
+       "x": 1,
+       "y": 89
+      },
+      "parent_index": 20,
+      "role": "text",
+      "screenshot_frame": {
+       "h": 388,
+       "w": 638,
+       "x": 1,
+       "y": 89
+      },
+      "unlabelled": true
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 5,
+      "description": "Create a new document; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 6,
+      "element_token": "s00000001:6",
+      "enabled": true,
+      "label": "New",
+      "role": "push button"
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 5,
+      "description": "Open a file; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 7,
+      "element_token": "s00000001:7",
+      "enabled": true,
+      "label": "Open...",
+      "role": "push button"
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 5,
+      "description": "Save the current document; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 8,
+      "element_token": "s00000001:8",
+      "enabled": true,
+      "label": "Save",
+      "role": "push button"
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 5,
+      "description": "Save current document as another file; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 9,
+      "element_token": "s00000001:9",
+      "enabled": true,
+      "label": "Save As...",
+      "role": "push button"
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 5,
+      "description": "Close the current document; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 10,
+      "element_token": "s00000001:10",
+      "enabled": true,
+      "label": "Close Tab",
+      "role": "push button"
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 5,
+      "description": "Paste the clipboard; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 11,
+      "element_token": "s00000001:11",
+      "enabled": true,
+      "label": "Paste",
+      "role": "push button"
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 5,
+      "description": "Search for text; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 12,
+      "element_token": "s00000001:12",
+      "enabled": true,
+      "label": "Find",
+      "role": "push button"
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 5,
+      "description": "Search for and replace text; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 13,
+      "element_token": "s00000001:13",
+      "enabled": true,
+      "label": "Find and Replace...",
+      "role": "push button"
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 5,
+      "description": "Go to a specific location in the document; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 14,
+      "element_token": "s00000001:14",
+      "enabled": true,
+      "label": "Go to...",
+      "role": "push button"
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 5,
+      "description": "Make the window fullscreen; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 15,
+      "element_token": "s00000001:15",
+      "enabled": true,
+      "label": "Fullscreen",
+      "role": "push button"
+     },
+     {
+      "depth": 5,
+      "description": "unlabelled text; 1st of 2 texts in this window; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 17,
+      "element_token": "s00000001:17",
+      "enabled": true,
+      "parent_index": 16,
+      "role": "text",
+      "unlabelled": true
+     },
+     {
+      "depth": 5,
+      "description": "unlabelled scroll bar; 1st of 4 scroll bars in this window; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 18,
+      "element_token": "s00000001:18",
+      "enabled": true,
+      "parent_index": 16,
+      "role": "scroll bar",
+      "unlabelled": true,
+      "value": "0.0"
+     },
+     {
+      "depth": 5,
+      "description": "unlabelled scroll bar; 2nd of 4 scroll bars in this window; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 19,
+      "element_token": "s00000001:19",
+      "enabled": true,
+      "parent_index": 16,
+      "role": "scroll bar",
+      "unlabelled": true,
+      "value": "0.0"
+     },
+     {
+      "depth": 5,
+      "description": "unlabelled scroll bar; 3rd of 4 scroll bars in this window; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 22,
+      "element_token": "s00000001:22",
+      "enabled": true,
+      "parent_index": 20,
+      "role": "scroll bar",
+      "unlabelled": true,
+      "value": "0.0"
+     },
+     {
+      "depth": 5,
+      "description": "unlabelled scroll bar; 4th of 4 scroll bars in this window; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 23,
+      "element_token": "s00000001:23",
+      "enabled": true,
+      "parent_index": 20,
+      "role": "scroll bar",
+      "unlabelled": true,
+      "value": "0.0"
+     }
+    ],
+    "elements_complete": true,
+    "frame_note": "<452 chars>",
+    "nodes_pending": 0,
+    "nodes_visited": 24,
+    "pid": 25,
+    "returned_element_count": 24,
+    "screenshot_frame_valid": true,
+    "screenshot_height": 480,
+    "screenshot_mime_type": "image/png",
+    "screenshot_width": 640,
+    "snapshot_id": "s00000001",
+    "timeout_ms": 2000,
+    "total_element_count": 24,
+    "tree_markdown": "<2753 chars>",
+    "truncated": false,
+    "walk_elapsed_ms": 590,
+    "window_bounds": {
+     "height": 480,
+     "width": 640,
+     "x": 0,
+     "y": 0
+    },
+    "window_id": 2097155,
+    "window_title": "Untitled 2 - Mousepad"
+   },
+   "text": "window_id=2097155 pid=25 elements=24 walk_ms=590\n\n- frame = \"Untitled 2 - Mousepad\"\n        - [0] menu \"File\" (description \"File menu\") [actions=[click]] (closed menu, 19 items; click it to open)\n        - [1] menu \"Edit\" (description \"Edit menu\") [actions=[click]] (closed menu, 19 items; click it to open)\n        - [2] menu \"Search\" (description \"Search menu\") [actions=[click]] (closed menu, 9 items; click it to open)\n        - [3] menu \"View\" (description \"View menu\") [actions=[click]] (closed menu, 10 items; click it to open)\n        - [4] menu \"Document\" (description \"Document menu\") [actions=[click]] (closed menu, 12 items; click it to open)\n        - [5] menu \"Help\" (description \"Help menu\") [actions=[click]] (closed menu, 2 items; click it to open)\n          - [6] push button \"New\" (description \"Create a new document\") [actions=[click]]\n          - [7] push button \"Open...\" (description \"Open a file\") [actions=[click]]\n          - [8] push button \"Save\" (description \"Save the current document\") [actions=[click]]\n          - [9] push button \"Save As...\" (description \"Save current document as another file\") [actions=[click]]\n          - push button = \"Reload\" (disabled)\n          - [10] push button \"Close Tab\" (description \"Close the current document\") [actions=[click]]\n          - push button = \"Undo\" (disabled)\n          - push button = \"Redo\" (disabled)\n          - push button = \"Cut\" (disabled)\n          - push button = \"Copy\" (disabled)\n          - [11] push button \"Paste\" (description \"Paste the clipboard\") [actions=[click]]\n          - [12] push button \"Find\" (description \"Search for text\") [actions=[click]]\n          - [13] push button \"Find and Replace...\" (description \"Search for and replace text\") [actions=[click]]\n          - [14] push button \"Go to...\" (description \"Go to a specific location in the document\") [actions=[click]]\n          - [15] push button \"Fullscreen\" (description \"Make the window fullscreen\") [actions=[click]]\n      - label = \"Warning: you are using the root account. You may harm your system.\"\n      - [16] page tab \"Untitled 1\" [actions=[]]\n          - [17] text \"\" [actions=[]] (unlabelled text; 1st of 2 texts in this window)\n          - [18] scroll bar \"\" value=\"0.0\" [actions=[]] (unlabelled scroll bar; 1st of 4 scroll bars in this window)\n          - [19] scroll bar \"\" value=\"0.0\" [actions=[]] (unlabelled scroll bar; 2nd of 4 scroll bars in this window)\n      - [20] page tab \"Untitled 2\" [actions=[]]\n          - [21] text \"\" [actions=[]] (unlabelled text; 2nd of 2 texts in this window)\n          - [22] scroll bar \"\" value=\"0.0\" [actions=[]] (unlabelled scroll bar; 3rd of 4 scroll bars in this window)\n          - [23] scroll bar \"\" value=\"0.0\" [actions=[]] (unlabelled scroll bar; 4th of 4 scroll bars in this window)\n"
+  },
+  {
+   "tool": "type_text",
+   "args": {
+    "session": "probe",
+    "pid": 25,
+    "window_id": 2097155,
+    "text": "hello"
+   },
+   "isError": false,
+   "structuredContent": {
+    "delivery": {
+     "mode": "background"
+    },
+    "effect": "unverifiable",
+    "hint": "The text was delivered but not read back. Read the field before typing again, or it may be duplicated.",
+    "next_call": {
+     "arguments": {
+      "pid": 25,
+      "session": "probe",
+      "since": "latest",
+      "window_id": 2097155
+     },
+     "tool": "get_window_state"
+    },
+    "route": "accessibility",
+    "summary": "Typed 5 character(s) (via AT-SPI)."
+   },
+   "text": "Typed 5 character(s) (via AT-SPI)."
+  },
+  {
+   "tool": "hotkey",
+   "args": {
+    "session": "probe",
+    "pid": 25,
+    "window_id": 2097155,
+    "keys": [
+     "ctrl",
+     "a"
+    ]
+   },
+   "isError": true,
+   "structuredContent": {
+    "code": "background_unavailable",
+    "detail": "the requested target has no focus-free input backend; the remaining input route can only deliver to the globally focused widget",
+    "escalation": {
+     "reason": "background input is unavailable on this surface; retry this action with delivery_mode:\"foreground\".",
+     "recommended": "foreground"
+    },
+    "hint": "Background keyboard delivery on X11 needs a virtual master keyboard fed by a uinput device. Grant this process access to /dev/uinput (modprobe uinput; chmod 0666 /dev/uinput, or add the driver's user to the 'input' group and restart it) and retry. Xvfb/Xtigervnc cannot hot-add input devices, so the route is unavailable there.",
+    "next_call": {
+     "arguments": {
+      "pid": 25,
+      "session": "probe",
+      "window_id": 2097155
+     },
+     "tool": "get_window_state"
+    },
+    "suggestion": "Retry this action with delivery_mode:\"foreground\"."
+   },
+   "text": "Background delivery is not available: the requested target has no focus-free input backend; the remaining input route can only deliver to the globally focused widget. Retry this action with delivery_mode:\"foreground\"; Cua Driver will activate the target window, confirm it holds the input focus, and deliver real input to it."
+  },
+  {
+   "tool": "get_window_state",
+   "args": {
+    "session": "probe",
+    "pid": 25,
+    "window_id": 2097155,
+    "full_output": true
+   },
+   "isError": false,
+   "structuredContent": {
+    "_note": "Prefer `elements` \u2014 `tree_markdown` will continue to work but new fields will only be added to the structured side. Use `max_elements` / `max_depth` to bound the AT-SPI walk on apps with very large trees.",
+    "app_name": "Mousepad",
+    "bounds_complete": true,
+    "capture_id": "capture_ab632ef526504b10b5ddd1575f23a568_0000000000000001",
+    "coordinate_frame": "window",
+    "element_count": 25,
+    "elements": [
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 4,
+      "description": "File menu; closed menu with 19 items; not expanded: click it to open",
+      "element_index": 0,
+      "element_token": "s00000002:0",
+      "enabled": true,
+      "frame": {
+       "h": 25,
+       "w": 39,
+       "x": 0,
+       "y": 0
+      },
+      "label": "File",
+      "role": "menu",
+      "screenshot_frame": {
+       "h": 25,
+       "w": 39,
+       "x": 0,
+       "y": 0
+      }
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 4,
+      "description": "Edit menu; closed menu with 19 items; not expanded: click it to open",
+      "element_index": 1,
+      "element_token": "s00000002:1",
+      "enabled": true,
+      "frame": {
+       "h": 25,
+       "w": 41,
+       "x": 39,
+       "y": 0
+      },
+      "label": "Edit",
+      "role": "menu",
+      "screenshot_frame": {
+       "h": 25,
+       "w": 41,
+       "x": 39,
+       "y": 0
+      }
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 4,
+      "description": "Search menu; closed menu with 9 items; not expanded: click it to open",
+      "element_index": 2,
+      "element_token": "s00000002:2",
+      "enabled": true,
+      "frame": {
+       "h": 25,
+       "w": 60,
+       "x": 80,
+       "y": 0
+      },
+      "label": "Search",
+      "role": "menu",
+      "screenshot_frame": {
+       "h": 25,
+       "w": 60,
+       "x": 80,
+       "y": 0
+      }
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 4,
+      "description": "View menu; closed menu with 10 items; not expanded: click it to open",
+      "element_index": 3,
+      "element_token": "s00000002:3",
+      "enabled": true,
+      "frame": {
+       "h": 25,
+       "w": 48,
+       "x": 140,
+       "y": 0
+      },
+      "label": "View",
+      "role": "menu",
+      "screenshot_frame": {
+       "h": 25,
+       "w": 48,
+       "x": 140,
+       "y": 0
+      }
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 4,
+      "description": "Document menu; closed menu with 12 items; not expanded: click it to open",
+      "element_index": 4,
+      "element_token": "s00000002:4",
+      "enabled": true,
+      "frame": {
+       "h": 25,
+       "w": 83,
+       "x": 188,
+       "y": 0
+      },
+      "label": "Document",
+      "role": "menu",
+      "screenshot_frame": {
+       "h": 25,
+       "w": 83,
+       "x": 188,
+       "y": 0
+      }
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 4,
+      "description": "Help menu; closed menu with 2 items; not expanded: click it to open",
+      "element_index": 5,
+      "element_token": "s00000002:5",
+      "enabled": true,
+      "frame": {
+       "h": 25,
+       "w": 46,
+       "x": 271,
+       "y": 0
+      },
+      "label": "Help",
+      "role": "menu",
+      "screenshot_frame": {
+       "h": 25,
+       "w": 46,
+       "x": 271,
+       "y": 0
+      }
+     },
+     {
+      "depth": 3,
+      "element_index": 17,
+      "element_token": "s00000002:17",
+      "enabled": true,
+      "frame": {
+       "h": 26,
+       "w": 256,
+       "x": 23,
+       "y": 56
+      },
+      "label": "Untitled 1",
+      "role": "page tab",
+      "screenshot_frame": {
+       "h": 26,
+       "w": 256,
+       "x": 23,
+       "y": 56
+      },
+      "selected": false
+     },
+     {
+      "depth": 3,
+      "element_index": 21,
+      "element_token": "s00000002:21",
+      "enabled": true,
+      "frame": {
+       "h": 26,
+       "w": 256,
+       "x": 339,
+       "y": 56
+      },
+      "label": "Untitled 2",
+      "role": "page tab",
+      "screenshot_frame": {
+       "h": 26,
+       "w": 256,
+       "x": 339,
+       "y": 56
+      },
+      "selected": true
+     },
+     {
+      "depth": 5,
+      "element_index": 22,
+      "element_token": "s00000002:22",
+      "enabled": true,
+      "frame": {
+       "h": 388,
+       "w": 638,
+       "x": 1,
+       "y": 89
+      },
+      "label": "hello",
+      "parent_index": 21,
+      "role": "text",
+      "screenshot_frame": {
+       "h": 388,
+       "w": 638,
+       "x": 1,
+       "y": 89
+      },
+      "value": "hello"
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 5,
+      "description": "Create a new document; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 6,
+      "element_token": "s00000002:6",
+      "enabled": true,
+      "label": "New",
+      "role": "push button"
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 5,
+      "description": "Open a file; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 7,
+      "element_token": "s00000002:7",
+      "enabled": true,
+      "label": "Open...",
+      "role": "push button"
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 5,
+      "description": "Save the current document; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 8,
+      "element_token": "s00000002:8",
+      "enabled": true,
+      "label": "Save",
+      "role": "push button"
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 5,
+      "description": "Save current document as another file; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 9,
+      "element_token": "s00000002:9",
+      "enabled": true,
+      "label": "Save As...",
+      "role": "push button"
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 5,
+      "description": "Close the current document; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 10,
+      "element_token": "s00000002:10",
+      "enabled": true,
+      "label": "Close Tab",
+      "role": "push button"
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 5,
+      "description": "Undo the last action; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 11,
+      "element_token": "s00000002:11",
+      "enabled": true,
+      "label": "Undo",
+      "role": "push button"
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 5,
+      "description": "Paste the clipboard; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 12,
+      "element_token": "s00000002:12",
+      "enabled": true,
+      "label": "Paste",
+      "role": "push button"
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 5,
+      "description": "Search for text; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 13,
+      "element_token": "s00000002:13",
+      "enabled": true,
+      "label": "Find",
+      "role": "push button"
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 5,
+      "description": "Search for and replace text; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 14,
+      "element_token": "s00000002:14",
+      "enabled": true,
+      "label": "Find and Replace...",
+      "role": "push button"
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 5,
+      "description": "Go to a specific location in the document; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 15,
+      "element_token": "s00000002:15",
+      "enabled": true,
+      "label": "Go to...",
+      "role": "push button"
+     },
+     {
+      "actions": [
+       "click"
+      ],
+      "depth": 5,
+      "description": "Make the window fullscreen; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 16,
+      "element_token": "s00000002:16",
+      "enabled": true,
+      "label": "Fullscreen",
+      "role": "push button"
+     },
+     {
+      "depth": 5,
+      "description": "unlabelled text; 1st of 2 texts in this window; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 18,
+      "element_token": "s00000002:18",
+      "enabled": true,
+      "parent_index": 17,
+      "role": "text",
+      "unlabelled": true
+     },
+     {
+      "depth": 5,
+      "description": "unlabelled scroll bar; 1st of 4 scroll bars in this window; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 19,
+      "element_token": "s00000002:19",
+      "enabled": true,
+      "parent_index": 17,
+      "role": "scroll bar",
+      "unlabelled": true,
+      "value": "0.0"
+     },
+     {
+      "depth": 5,
+      "description": "unlabelled scroll bar; 2nd of 4 scroll bars in this window; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 20,
+      "element_token": "s00000002:20",
+      "enabled": true,
+      "parent_index": 17,
+      "role": "scroll bar",
+      "unlabelled": true,
+      "value": "0.0"
+     },
+     {
+      "depth": 5,
+      "description": "unlabelled scroll bar; 3rd of 4 scroll bars in this window; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 23,
+      "element_token": "s00000002:23",
+      "enabled": true,
+      "parent_index": 21,
+      "role": "scroll bar",
+      "unlabelled": true,
+      "value": "0.0"
+     },
+     {
+      "depth": 5,
+      "description": "unlabelled scroll bar; 4th of 4 scroll bars in this window; off-screen: scroll it into view before a pixel action; element actions still reach it",
+      "element_index": 24,
+      "element_token": "s00000002:24",
+      "enabled": true,
+      "parent_index": 21,
+      "role": "scroll bar",
+      "unlabelled": true,
+      "value": "0.0"
+     }
+    ],
+    "elements_complete": true,
+    "frame_note": "<452 chars>",
+    "invalidated_snapshot_ids": [
+     "s00000001"
+    ],
+    "nodes_pending": 0,
+    "nodes_visited": 25,
+    "pid": 25,
+    "returned_element_count": 25,
+    "screenshot_frame_valid": true,
+    "screenshot_height": 480,
+    "screenshot_mime_type": "image/png",
+    "screenshot_width": 640,
+    "snapshot_id": "s00000002",
+    "timeout_ms": 1000,
+    "total_element_count": 25,
+    "tree_markdown": "<2771 chars>",
+    "truncated": false,
+    "walk_elapsed_ms": 905,
+    "window_bounds": {
+     "height": 480,
+     "width": 640,
+     "x": 0,
+     "y": 0
+    },
+    "window_id": 2097155,
+    "window_title": "*Untitled 2 - Mousepad"
+   },
+   "text": "window_id=2097155 pid=25 elements=25 walk_ms=905\n\n- frame = \"*Untitled 2 - Mousepad\"\n        - [0] menu \"File\" (description \"File menu\") [actions=[click]] (closed menu, 19 items; click it to open)\n        - [1] menu \"Edit\" (description \"Edit menu\") [actions=[click]] (closed menu, 19 items; click it to open)\n        - [2] menu \"Search\" (description \"Search menu\") [actions=[click]] (closed menu, 9 items; click it to open)\n        - [3] menu \"View\" (description \"View menu\") [actions=[click]] (closed menu, 10 items; click it to open)\n        - [4] menu \"Document\" (description \"Document menu\") [actions=[click]] (closed menu, 12 items; click it to open)\n        - [5] menu \"Help\" (description \"Help menu\") [actions=[click]] (closed menu, 2 items; click it to open)\n          - [6] push button \"New\" (description \"Create a new document\") [actions=[click]]\n          - [7] push button \"Open...\" (description \"Open a file\") [actions=[click]]\n          - [8] push button \"Save\" (description \"Save the current document\") [actions=[click]]\n          - [9] push button \"Save As...\" (description \"Save current document as another file\") [actions=[click]]\n          - push button = \"Revert\" (disabled)\n          - [10] push button \"Close Tab\" (description \"Close the current document\") [actions=[click]]\n          - [11] push button \"Undo\" (description \"Undo the last action\") [actions=[click]]\n          - push button = \"Redo\" (disabled)\n          - push button = \"Cut\" (disabled)\n          - push button = \"Copy\" (disabled)\n          - [12] push button \"Paste\" (description \"Paste the clipboard\") [actions=[click]]\n          - [13] push button \"Find\" (description \"Search for text\") [actions=[click]]\n          - [14] push button \"Find and Replace...\" (description \"Search for and replace text\") [actions=[click]]\n          - [15] push button \"Go to...\" (description \"Go to a specific location in the document\") [actions=[click]]\n          - [16] push button \"Fullscreen\" (description \"Make the window fullscreen\") [actions=[click]]\n      - label = \"Warning: you are using the root account. You may harm your system.\"\n      - [17] page tab \"Untitled 1\" [actions=[]]\n          - [18] text \"\" [actions=[]] (unlabelled text; 1st of 2 texts in this window)\n          - [19] scroll bar \"\" value=\"0.0\" [actions=[]] (unlabelled scroll bar; 1st of 4 scroll bars in this window)\n          - [20] scroll bar \"\" value=\"0.0\" [actions=[]] (unlabelled scroll bar; 2nd of 4 scroll bars in this window)\n      - [21] page tab \"Untitled 2\" [actions=[]]\n          - [22] text \"hello\" value=\"hello\" [actions=[]]\n          - [23] scroll bar \"\" value=\"0.0\" [actions=[]] (unlabelled scroll bar; 3rd of 4 scroll bars in this window)\n          - [24] scroll bar \"\" value=\"0.0\" [actions=[]] (unlabelled scroll bar; 4th of 4 scroll bars in this window)\n"
+  },
+  {
+   "tool": "set_value",
+   "args": {
+    "session": "probe",
+    "pid": 25,
+    "window_id": 2097155,
+    "element_token": "s00000002:18",
+    "value": "set by probe"
+   },
+   "isError": false,
+   "structuredContent": {
+    "delivery": {
+     "mode": "background"
+    },
+    "effect": "confirmed",
+    "evidence": [
+     {
+      "kind": "value_readback"
+     }
+    ],
+    "route": "accessibility",
+    "summary": "Set value of element [18] to 'set by probe' (path=ax); read back 'set by probe'."
+   },
+   "text": "Set value of element [18] to 'set by probe' (path=ax); read back 'set by probe'."
+  },
+  {
+   "tool": "press_key",
+   "args": {
+    "session": "probe",
+    "pid": 25,
+    "window_id": 2097155,
+    "key": "end"
+   },
+   "isError": true,
+   "structuredContent": {
+    "code": "background_unavailable",
+    "detail": "the requested target has no focus-free input backend; the remaining input route can only deliver to the globally focused widget",
+    "escalation": {
+     "reason": "background input is unavailable on this surface; retry this action with delivery_mode:\"foreground\".",
+     "recommended": "foreground"
+    },
+    "hint": "Background keyboard delivery on X11 needs a virtual master keyboard fed by a uinput device. Grant this process access to /dev/uinput (modprobe uinput; chmod 0666 /dev/uinput, or add the driver's user to the 'input' group and restart it) and retry. Xvfb/Xtigervnc cannot hot-add input devices, so the route is unavailable there.",
+    "next_call": {
+     "arguments": {
+      "pid": 25,
+      "session": "probe",
+      "window_id": 2097155
+     },
+     "tool": "get_window_state"
+    },
+    "suggestion": "Retry this action with delivery_mode:\"foreground\"."
+   },
+   "text": "Background delivery is not available: the requested target has no focus-free input backend; the remaining input route can only deliver to the globally focused widget. Retry this action with delivery_mode:\"foreground\"; Cua Driver will activate the target window, confirm it holds the input focus, and deliver real input to it."
+  },
+  {
+   "tool": "run_steps",
+   "args": {
+    "session": "probe",
+    "steps": [
+     {
+      "tool": "press_key",
+      "args": {
+       "pid": 25,
+       "window_id": 2097155,
+       "key": "home"
+      }
+     }
+    ]
+   },
+   "isError": true,
+   "structuredContent": {
+    "code": "tool_invocation_failed",
+    "executed": 1,
+    "failed_step": 0,
+    "ok": false,
+    "steps": [
+     {
+      "code": "background_unavailable",
+      "hint": "Background keyboard delivery on X11 needs a virtual master keyboard fed by a uinput device. Grant this process access to /dev/uinput (modprobe uinput; chmod 0666 /dev/uinput, or add the driver's user to the 'input' group and restart it) and retry. Xvfb/Xtigervnc cannot hot-add input devices, so the route is unavailable there.",
+      "index": 0,
+      "message": "<494 chars>",
+      "next_call": {
+       "arguments": {
+        "pid": 25,
+        "session": "probe",
+        "window_id": 2097155
+       },
+       "tool": "get_window_state"
+      },
+      "ok": false,
+      "phase": "action",
+      "tool": "press_key"
+     }
+    ],
+    "total": 1
+   },
+   "text": "run_steps: step 1 of 1 failed; 0 step(s) ran before it, 0 not run\n1. press_key ERROR (action): Background delivery is not available: the requested target has no focus-free input backend; the remaining input route can only deliver to the globally focused widget. Retry this action with delivery_mode:\"foreground\"; Cua Driver will activate the target window, confirm it holds the input focus, and ... To run it, send the batch again from step 1 with \"delivery_mode\":\"foreground\" on this step, or set \"foreground_fallback\":true on run_steps (the window is activated and the pointer may move)."
+  },
+  {
+   "tool": "end_session",
+   "args": {
+    "session": "probe"
+   },
+   "isError": false,
+   "structuredContent": {
+    "active": false,
+    "session": "probe"
+   },
+   "text": "\u2705 Session 'probe' ended."
+  }
+ ],
+ "outside_manifest": {
+  "tool": "get_window_state",
+  "isError": true,
+  "structuredContent": {
+   "hint": "This session's permission rules, or the user, refused the call. Do not retry it or work around it. Tell the user what was refused and ask them to allow it if the task needs it.",
+   "refusal": {
+    "code": "bounded_resource_outside_manifest",
+    "message": "protected resource is outside the capability manifest: desktop pid 25 window 2097155 is outside the capability manifest"
+   },
+   "status": "refused"
+  },
+  "text": "protected resource is outside the capability manifest: desktop pid 25 window 2097155 is outside the capability manifest"
+ }
+}

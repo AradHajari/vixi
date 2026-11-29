@@ -1,0 +1,53 @@
+#!/bin/sh
+# zcc cc|c++ ARGS: zig as a gcc-compatible C/C++ compiler for node-gyp, pip sdists, make. Rewrites the few gcc/GNU ld
+# arguments zig rejects; everything else goes to `zig cc` / `zig c++` unchanged.
+mode=$1; shift
+wl() { # filter one -Wl,a,b,... argument; prints nothing when every item is dropped
+    out=; skip=0; old=$IFS; IFS=,; set -f
+    for p in ${1#-Wl,}; do
+        if [ "$skip" = 1 ]; then skip=0; continue; fi
+        case $p in
+            --exclude-libs) skip=1; continue ;;
+            --exclude-libs=*|--warn-common|-Bsymbolic-functions|--icf=*) continue ;;
+        esac
+        out="$out,$p"
+    done
+    IFS=$old; set +f
+    [ -n "$out" ] && printf '%s' "-Wl$out"
+}
+for a do
+    shift
+    case $a in
+        -Wl,*) a=$(wl "$a"); [ -n "$a" ] || continue ;;
+        -march=x86-64*) a=-march=$(printf '%s' "${a#-march=}" | tr - _) ;;   # gcc spells x86-64-v2, zig x86_64_v2
+        -mtune=*|-flto|-flto=*|-ffat-lto-objects) continue ;;   # tuning only / zig rejects -flto=auto
+        -dumpmachine|-print-multiarch) [ $# -eq 0 ] && { echo "$(uname -m)-linux-gnu"; exit 0; } ;;
+    esac
+    set -- "$@" "$a"
+done
+# C++ link steps: zig would rebuild libc++/libc++abi/libunwind into the user's cache (~2 min under gVisor, its cache
+# entries do not survive a sandbox change). Instead link with `zig cc` (no libc++ of its own) plus the archives the
+# volume build made with this zig (lib/cxx), and give the sources compiled in the same call libc++'s headers and
+# zig's _LIBCPP_* defines (lib/cxx/flags, taken from `zig c++ -###`). -I, not -isystem: zig's libc dirs are -isystem
+# and libc++ must come first; the headers mark themselves as system headers. Compile-only calls, other targets and
+# custom stdlib setups keep plain `zig c++`.
+X=/opt/devtools/lib/cxx
+if [ "$mode" = c++ ] && [ $# -gt 0 ] && [ -r "$X/flags" ]; then
+    link=1
+    for a do
+        case $a in
+            -c|-S|-E|-M|-MM|-fsyntax-only|-\#\#\#|--version|-print-*|--print-*|-dump*|-target|--target=*|-nostdlib|\
+            -nostdlib++|-nodefaultlibs|-nostdinc|-nostdinc++|-stdlib=*|-fmodules*) link=0; break ;;
+        esac
+    done
+    if [ $link = 1 ]; then
+        for a do
+            shift
+            case $a in -lstdc++|-lc++|-lc++abi|-lsupc++|-static-libstdc++) continue ;; esac
+            set -- "$@" "$a"
+        done
+        # shellcheck disable=SC2046
+        exec /opt/devtools/bin/zig cc "$@" $(cat "$X/flags") -x none "$X/libc++.a" "$X/libc++abi.a" "$X/libunwind.a"
+    fi
+fi
+exec /opt/devtools/bin/zig "$mode" "$@"

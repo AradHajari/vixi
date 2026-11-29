@@ -1,0 +1,60 @@
+what's the stock level for the blue hoodie
+what's out of stock
+adjust inventory for the mug, add 20
+show low stock items
+inventory by location
+reorder list for what's running low
+how many do I have left of the tote bag
+how many are left in stock for size M
+restock the candles, we got 50 in
+what is running low in the warehouse
+move 10 units from the shop to the warehouse
+set the count of that item to zero
+stok level for hoodies
+whats runing low
+how many units lft
+¿Cuánto stock me queda del bolso azul?
+Quels produits sont presque en rupture de stock ?
+Wie viele Stück habe ich noch im Lager?
+残り5個以下の商品だけ見せて
+Сколько единиц товара осталось на складе?
+how many left of the black tee
+am i about to run out of anything
+set the candle stock to 0 til next week
+we just got a delivery, add 50 to each size of the sneaker
+what's my stock at the warehouse vs the shop
+stop selling the mug when it hits zero
+which products have fewer than 5 units
+ugh a customer bought something i dont have, fix the count
+can u do a stock take with me, i'll read out the numbers
+move 30 units from the warehouse to the pop-up location
+what should i reorder this month
+turn off inventory tracking for my digital downloads
+how much stock is tied up in unsold items
+how mnay hoodies do i have left
+stok of the blue scarf is wrong
+show me low stok items
+restock the mugs, we got 40 more
+adjst inventory for the poster down by 3
+whats out of stok rn
+ive got broken ones, remove 4 from the vase count
+재고가 얼마나 남았는지 알려줘
+이 쇼핑몰 품절 상품 보여줘
+Hoeveel voorraad heb ik nog van de blauwe trui?
+Pas de voorraad van de mok aan naar 25 stuks
+Ile zostało sztuk tego produktu w magazynie?
+Visa produkter som snart är slut i lager
+Tolong cek stok barang yang hampir habis
+Còn bao nhiêu sản phẩm trong kho vậy?
+मेरे स्टोर में कौन सा सामान खत्म होने वाला है
+在庫が少なくなっている商品を教えてください
+帮我把这款T恤的库存改成100件
+كم قطعة متبقية من هذا المنتج في المخزون؟
+موجودی انبار این محصول را به ۴۰ تغییر بده
+Stoğu azalan ürünler hangileri?
+Сколько товара осталось на складе?
+Wie viel Bestand habe ich noch von den Kerzen?
+Mets à jour le stock : j'ai reçu 60 pièces de plus
+¿Cuántas unidades me quedan de la camiseta negra?
+Quantas unidades eu tenho em estoque de cada tamanho?
+Quanti pezzi mi restano in magazzino per la borsa?

@@ -1,0 +1,60 @@
+I have an api key for a weather service, can you hook it up
+connect our internal api, here's the base url and token
+there's no connector for my crm but I have an api, can you use it
+call this endpoint with my bearer token and show me the json
+add a custom integration for our inventory system
+save this api key so you can call https://api.example.com for me
+set up my own REST API with an x-api-key header
+test whether my api token works
+I want you to talk to our company's backend, I can give you credentials
+use my Notion-like tool's api, it has no official app here
+how do I add an api that isn't in your list
+can you query our warehouse service if I paste the key
+i have an api kee for a service, how do i add it
+conect my own api please
+custom api setup with token
+Tengo una clave de API de un servicio que no está en tu lista, ¿puedes usarla?
+J'ai un jeton d'API pour notre outil interne, tu peux t'y connecter ?
+Ich habe einen API-Schlüssel für unseren eigenen Dienst, kannst du den einbinden?
+自社のAPIキーがあるので、それを使えるように設定して
+У меня есть API-ключ от сервиса, которого нет в списке, подключи его
+can u use my own api key to pull data from our inventory service
+here is the base url and an x-api-key, save it pls
+add a custom api, the auth goes in an Authorization header
+I got a token from my gym's software, can you read my bookings with it
+test if the api key I gave you still works
+remove the custom api I added earlier
+my api wants the key as a query param not a header, is that ok
+hit https://api.example.com/v1/orders with my token and summarize
+whats the difference between a custom api and a normal connection
+the shipping company gave me api docs, wanna connect it
+ugh the endpoint returned 401, check my saved key
+update the secret for my weather api, I rotated it
+can you call my zapier webhook with a post
+list the custom apis you have saved
+connect my homegrown crm, it has a rest api
+use this basic auth login to fetch my reports from the portal
+i have an apikey for a stock prices servise, set it up
+add custom api with bearr token
+call my endpoint and show me the jsn
+does this api key hve write access, test it
+save new api conection called warehouse
+the api keeps returnin 403 whats wrong
+내가 가진 API 키로 우리 회사 서비스에 연결해줘
+Ik heb een API-sleutel voor mijn eigen systeem, kun je die koppelen?
+Mam klucz API do mojej aplikacji, możesz go podłączyć?
+Jag har en API-nyckel till en tjänst som du inte har, kan du lägga till den?
+Aku punya kunci API untuk layanan toko online ku, tolong simpan
+Mình có API key của dịch vụ riêng, kết nối giúp mình nhé
+मेरे पास अपनी सर्विस की API की है, इसे जोड़ दो
+自分のサービスのAPIキーがあるので、カスタムAPIとして登録して
+我有一个自己公司系统的API密钥，帮我接上
+عندي مفتاح API لخدمة خاصة بي، ممكن تربطها
+من یک کلید API برای سرویس خودم دارم، می‌توانی وصلش کنی
+Kendi sistemimin API anahtarı var, bunu bağlayabilir misin
+У меня есть API-ключ от внутреннего сервиса, подключи его
+Ich habe einen API-Schlüssel für unser internes Tool, kannst du das verbinden?
+J'ai une clé API pour mon propre service, tu peux l'enregistrer ?
+Tengo una clave de API de mi sistema, ¿puedes conectarla?
+Tenho uma chave de API de um serviço próprio, consegue configurar?
+Ho una chiave API del mio gestionale, la puoi collegare?

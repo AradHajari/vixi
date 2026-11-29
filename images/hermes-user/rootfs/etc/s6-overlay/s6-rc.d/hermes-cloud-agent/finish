@@ -1,0 +1,9 @@
+#!/command/with-contenv sh
+# shellcheck shell=sh
+# $1 = run exit code, $2 = signal. Mirror gateway/finish: 78 (EX_CONFIG, fatal config) and a clean 0
+# (intentional stop) must not restart (exit 125 tells s6-supervise to stop); any other code lets s6 restart it.
+if [ "${1:-0}" = 78 ] || [ "${1:-0}" = 0 ]; then exit 125; fi
+if [ "${1:-0}" != 256 ]; then
+    echo "[hermes-cloud-agent] exited with code ${1:-?} signal ${2:-?}; s6 will restart it" >&2
+fi
+exit 0

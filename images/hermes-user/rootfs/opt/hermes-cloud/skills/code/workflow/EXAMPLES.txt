@@ -1,0 +1,38 @@
+build me a small app that tracks my expenses
+add a feature to my project for dark mode
+write a function that checks if a string is a palindrome
+write a regex that matches phone numbers
+convert this javascript to typescript
+turn this python code into javascript
+make a python bot that checks a website every hour
+make me a discord bot that replies to hello
+set up a flask api with one endpoint
+create a cron script that backs up my folder
+write unit tests for my parser
+explain what this function does line by line
+can you write a sql query to get the top 10 customers
+optimize this sql query, it takes forever
+write a bash one-liner to count lines in all .py files
+code a telegram bot that sends me the weather
+implement login with email and password in my app
+add pagination to the api endpoint
+buid a small program that sorts names
+wirte a function to validate emails
+make me a todo app with a backend
+write a cli tool in python that converts units
+Escribe un programa en Python que calcule el interés compuesto
+Écris-moi une fonction JavaScript qui trie un tableau d'objets
+Schreib ein Programm, das alle Dateien in einem Ordner zählt
+Faça um aplicativo simples de lista de tarefas
+Scrivi una funzione che controlla se un numero è primo
+Skriv ett litet program som sorterar en lista med namn
+Viết giúp mình một đoạn code JavaScript kiểm tra email hợp lệ
+帮我写一个计算房贷的Python程序
+用JavaScript写一个待办事项应用
+Pythonで簡単なTodoアプリを作って
+간단한 할 일 앱 코드 짜줘
+Напиши программу на Python для учёта расходов
+एक पाइथन प्रोग्राम लिखो जो ब्याज की गणना करे
+اكتب لي برنامج بايثون يحسب الفائدة
+Bir hesap makinesi uygulaması kodlar mısın?
+Buatkan aplikasi to-do list sederhana

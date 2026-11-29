@@ -1,0 +1,164 @@
+/* PROPOSED FOR system.css
+   The looks of the shared React widgets in ui.tsx (Modal, Toggle, Skeleton, Empty, ErrorBox, Spinner, ThemeToggle) and of the
+   phone form of a menu (ContextMenu in app/modals.tsx). Built from the system's tokens only; move into system.css as they are.
+   Replaces .ui-sheet*, .ui-toggle and .ui-skeleton in globals.css. */
+
+/* This file can be the first stylesheet a page loads: pin Tailwind's layer order (see the note in app/app.css). */
+@layer properties, theme, base, components, utilities;
+
+@layer components {
+  /* ── Modal ─────────────────────────────────────────────────────────────────
+     The native <dialog>. Desktop: a centred sheet (radius 20, depth 3) that fades in with a small scale. Phones: a bottom
+     sheet (radius 28 on top, grip, safe-area padding) that slides up. `allow-discrete` keeps the dialog in the top layer
+     while it leaves. */
+  .modal {
+    margin: auto; padding: 0; border: 0; overflow: hidden; width: calc(100% - 32px); max-width: 480px;
+    border-radius: var(--r-xl); background: var(--float); color: var(--text); box-shadow: var(--e-3);
+    opacity: 1; transform: none;
+    transition: opacity var(--t-2) var(--ease-out), transform var(--t-2) var(--ease-out), overlay var(--t-2) allow-discrete, display var(--t-2) allow-discrete;
+  }
+  .modal-sm { max-width: 400px; }
+  .modal-lg { max-width: 672px; }
+  .modal-xl { max-width: 1024px; }
+  .modal:not([open]) {
+    opacity: 0; transform: scale(0.97);
+    transition: opacity var(--t-1) var(--ease-in), transform var(--t-1) var(--ease-in), overlay var(--t-1) allow-discrete, display var(--t-1) allow-discrete;
+  }
+  @starting-style { .modal[open] { opacity: 0; transform: scale(0.97); } }
+  .modal::backdrop {
+    background: var(--scrim, rgb(11 11 16 / 0.28)); opacity: 1;
+    transition: opacity var(--t-2, 200ms) ease, overlay var(--t-2, 200ms) allow-discrete, display var(--t-2, 200ms) allow-discrete;
+  }
+  .modal:not([open])::backdrop { opacity: 0; }
+  @starting-style { .modal[open]::backdrop { opacity: 0; } }
+
+  .modal-bare { overflow: hidden; }
+  .modal-box { display: flex; flex-direction: column; max-height: min(85dvh, 760px); }
+  .modal-grip { display: none; flex: none; width: 36px; height: 4px; margin: 8px auto 0; border-radius: var(--r-full); background: var(--border-strong); }
+  .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex: none; padding: 24px 24px 0; }
+  .modal-head:last-child { padding-bottom: 24px; }
+  .modal-title { font-family: var(--font-display); font-size: var(--fs-20); line-height: 26px; font-weight: 650; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .modal-desc { margin-top: 6px; font-size: var(--fs-14); line-height: 21px; color: var(--muted); text-wrap: pretty; }
+  .modal-close { margin: -3px -6px 0 0; }
+  [dir="rtl"] .modal-close { margin: -3px 0 0 -6px; }
+  /* The body scrolls; a hairline shows above it and above the footer only while content is hidden behind them. */
+  .modal-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 20px 24px 24px; box-shadow: inset 0 1px 0 transparent; transition: box-shadow var(--t-2) ease; }
+  .modal-body:not(:last-child) { padding-bottom: 8px; }
+  .modal-body[data-scrolled="true"] { box-shadow: inset 0 1px 0 var(--border); }
+  .modal-foot { display: flex; flex: none; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 16px 24px 24px; box-shadow: 0 -1px 0 transparent; transition: box-shadow var(--t-2) ease; }
+  .modal-foot[data-edge="true"] { box-shadow: 0 -1px 0 var(--border); }
+  .modal-head + .modal-foot { padding-top: 24px; }
+
+  @media (max-width: 639.98px) {
+    .modal, .modal-sm, .modal-lg, .modal-xl {
+      margin: auto 0 0; width: 100%; max-width: 100%; border-radius: var(--r-2xl) var(--r-2xl) 0 0; padding-bottom: env(safe-area-inset-bottom);
+      transition: transform var(--t-3) var(--ease-out), overlay var(--t-3) allow-discrete, display var(--t-3) allow-discrete;
+    }
+    .modal:not([open]) {
+      opacity: 1; transform: translate3d(0, 100%, 0);
+      transition: transform var(--t-2) var(--ease-in), overlay var(--t-2) allow-discrete, display var(--t-2) allow-discrete;
+    }
+    @starting-style { .modal[open] { opacity: 1; transform: translate3d(0, 100%, 0); } }
+    .modal-box { max-height: min(90dvh, 760px); }
+    .modal-grip { display: block; }
+    .modal-head { padding: 12px 16px 0; }
+    .modal-head:last-child { padding-bottom: 16px; }
+    .modal-body { padding: 16px 16px 16px; }
+    /* Stacked, full width, the primary (last in the markup) on top. */
+    .modal-foot { flex-direction: column-reverse; flex-wrap: nowrap; padding: 16px; }
+    .modal-foot > * { width: 100%; }
+    .modal-head + .modal-foot { padding-top: 20px; }
+  }
+
+  /* ── Menu as a bottom sheet (phones) ───────────────────────────────────────
+     A pointer-anchored menu under a thumb is poor: on a narrow touch screen the same .menu rows sit in a sheet. */
+  /* .menu (system.css) sets z-index 60: doubled selectors keep the sheet above its scrim whatever the CSS order. */
+  .menu.menu-ctx { position: fixed; z-index: var(--z-modal); }
+  .menu-scrim { position: fixed; inset: 0; z-index: calc(var(--z-modal) - 1); background: var(--scrim); transition: opacity var(--t-2) ease; }
+  .menu-scrim[data-state="closed"] { opacity: 0; pointer-events: none; }
+  .menu.menu-sheet {
+    position: fixed; inset: auto 0 0 0; z-index: var(--z-modal); max-width: none; max-height: 80dvh; overflow-y: auto; overscroll-behavior: contain;
+    padding: 0 8px calc(8px + env(safe-area-inset-bottom)); border-radius: var(--r-2xl) var(--r-2xl) 0 0; box-shadow: var(--e-3);
+    transition: transform var(--t-3) var(--ease-out);
+  }
+  .menu-sheet[data-state="closed"] { transform: translate3d(0, 100%, 0); pointer-events: none; transition: transform var(--t-2) var(--ease-in); }
+  .menu-sheet > .modal-grip { display: block; margin-bottom: 8px; }
+  .menu-sheet .menu-item { min-height: 48px; padding-inline: 12px; font-size: var(--fs-16); gap: 12px; border-radius: var(--r-md); }
+
+  /* ── Toggle (switch) ───────────────────────────────────────────────────────
+     44 x 26, accent when on. The knob glides with the soft spring and squashes a little while pressed. */
+  .toggle {
+    position: relative; display: inline-flex; align-items: center; flex: none; width: 44px; height: 26px; padding: 3px; border-radius: var(--r-full);
+    background: var(--pressed); box-shadow: inset 0 0 0 1px var(--hairline); -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--t-2) ease, box-shadow var(--t-2) ease, opacity var(--t-1) ease;
+  }
+  .toggle::before { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+  .toggle[aria-checked="true"] { background: var(--accent); box-shadow: none; }
+  .toggle:disabled { opacity: 0.45; cursor: not-allowed; }
+  .toggle-knob {
+    display: block; width: 20px; height: 20px; border-radius: 50%; background: #fff; transform-origin: 0 50%;
+    box-shadow: 0 0 0 0.5px rgb(11 11 16 / 0.06), 0 1px 3px rgb(11 11 16 / 0.2);
+    transition: transform var(--t-2) var(--ease-spring), scale var(--t-1) var(--ease-out);
+  }
+  .toggle[aria-checked="true"] .toggle-knob { transform: translateX(18px); transform-origin: 100% 50%; }
+  [dir="rtl"] .toggle[aria-checked="true"] .toggle-knob { transform: translateX(-18px); }
+  .toggle:active:not(:disabled) .toggle-knob { scale: 1.15 1; }
+
+  /* ── Skeleton ──────────────────────────────────────────────────────────────
+     A resting block the shape of what is loading; a soft light passes over it. */
+  .skel {
+    display: block; border-radius: var(--r-sm); background-color: var(--hover);
+    background-image: linear-gradient(90deg, transparent 0%, transparent 35%, var(--hover) 50%, transparent 65%, transparent 100%);
+    background-size: 200% 100%; animation: vx-sheen 2.4s linear infinite;
+  }
+  .skel-text { display: grid; gap: 10px; }
+  .skel-text > .skel { height: 14px; border-radius: var(--r-xs); }
+  .skel-text > .skel:last-child:not(:first-child) { width: 60%; }
+  /* The loading twin of a .group-row: 32 px tile + two bars, 52 px high. */
+  .skel-row { display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 16px; }
+  .skel-row > .skel:first-child { width: 32px; height: 32px; flex: none; }
+  .skel-row-lines { display: grid; gap: 8px; flex: 1; min-width: 0; }
+  .skel-row-lines > .skel { height: 12px; border-radius: var(--r-xs); width: min(160px, 60%); }
+  .skel-row-lines > .skel + .skel { height: 10px; width: min(240px, 85%); }
+
+  /* ── Empty state ───────────────────────────────────────────────────────────
+     Icon tile, a 15/600 title, one muted line, one action. */
+  .empty { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 24px; text-align: center; }
+  .empty > .tile { margin-bottom: 12px; color: var(--muted); }
+  .empty-title { font-size: var(--fs-15); line-height: 22px; font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
+  .empty-text { margin-top: 4px; max-width: 40ch; font-size: var(--fs-14); line-height: 21px; color: var(--muted); text-wrap: pretty; }
+  .empty-action { margin-top: 16px; }
+
+  /* ── Error box ─────────────────────────────────────────────────────────────*/
+  .error-box { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 12px; background: var(--danger-soft); font-size: var(--fs-14); line-height: 20px; color: var(--text); }
+  .error-box > svg { width: 18px; height: 18px; flex: none; margin-top: 1px; color: var(--danger); }
+  .error-box > .btn { margin: -4px -6px -4px 0; color: var(--text); }
+
+  /* ── Banner ────────────────────────────────────────────────────────────────
+     One quiet inline bar for notices (plan, updates, waking): icon or dot, one line, one small action, optional dismiss. */
+  .banner { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 8px 6px 14px; border-radius: var(--r-md); background: var(--hover); font-size: var(--fs-14); line-height: 20px; color: var(--text); }
+  .banner > svg { width: 16px; height: 16px; flex: none; color: var(--muted); }
+  .banner-text { flex: 1; min-width: 0; padding-block: 4px; text-wrap: pretty; }
+  .banner-warn { background: var(--warn-soft); }
+  .banner-warn > svg, .banner-warn > .dot { color: var(--warn); }
+  .banner-danger { background: var(--danger-soft); }
+  .banner-danger > svg, .banner-danger > .dot { color: var(--danger); }
+  @media (max-width: 639.98px) { .banner { flex-wrap: wrap; font-size: var(--fs-13); line-height: 18px; } .banner-text { flex-basis: 60%; } }
+
+  /* ── Spinner ───────────────────────────────────────────────────────────────*/
+  .spinner {
+    display: inline-block; flex: none; width: 16px; height: 16px; border-radius: 50%;
+    border: 1.75px solid color-mix(in oklab, currentColor 22%, transparent); border-top-color: currentColor; animation: vx-spin 0.7s linear infinite; will-change: transform; backface-visibility: hidden;
+  }
+
+  /* ── Theme toggle: sun and moon trade places with a quarter turn ───────────*/
+  .theme-toggle > svg { grid-area: 1 / 1; transition: opacity var(--t-2) ease, transform var(--t-2) var(--ease-out); }
+  .theme-toggle > svg[data-on="false"] { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal, .modal:not([open]), .modal::backdrop, .menu-sheet, .menu-scrim, .toggle, .toggle-knob, .theme-toggle > svg, .modal-body, .modal-foot { transition: none; }
+  .skel { animation: none; background-image: none; }
+  .spinner { animation-duration: 2.4s; }
+  .toggle:active:not(:disabled) .toggle-knob { scale: none; }
+}

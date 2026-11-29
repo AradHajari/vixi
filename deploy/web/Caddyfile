@@ -1,0 +1,43 @@
+{
+	admin off
+	auto_https off
+}
+
+:8080 {
+	root * /srv
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Content-Security-Policy "frame-ancestors 'self'; object-src 'none'; base-uri 'self'"
+		-Server
+	}
+
+	# Written by start.sh from PUBLIC_URL when the container starts.
+	handle /config.json {
+		root * /run/vixi
+		header Cache-Control no-store
+		file_server
+	}
+
+	# Hashed file names: safe to keep forever, but only when the file is there (a 404 must not be kept).
+	handle /assets/* {
+		@found file
+		header @found Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+
+	# Anything else with a file extension is a file: missing means 404, never the app page with a 200.
+	@file path_regexp \.[A-Za-z0-9]{1,8}$
+	handle @file {
+		header Cache-Control no-cache
+		file_server
+	}
+
+	# App routes.
+	handle {
+		header Cache-Control no-cache
+		try_files {path} /index.html
+		file_server
+	}
+}

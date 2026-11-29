@@ -1,0 +1,70 @@
+{
+"books": [
+{
+"id": "253",
+"title": "Pride and Prejudice",
+"description": "<em>Pride and Prejudice</em> is the most famous of Jane Austen\u2019s novels, and its opening is one of the most famous lines in English literature - \u201cIt is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.\u201d Its manuscript was first written be",
+"url_text_source": "https://www.gutenberg.org/etext/1342",
+"language": "English",
+"copyright_year": "1813",
+"num_sections": "37",
+"url_rss": "https://librivox.org/rss/253",
+"url_zip_file": "https://archive.org/compress/pride_and_prejudice_librivox/formats=64KBPS MP3&file=/pride_and_prejudice_librivox.zip",
+"url_project": "https://en.wikipedia.org/wiki/Pride_and_Prejudice",
+"url_librivox": "https://librivox.org/pride-and-prejudice-by-jane-austen/",
+"url_other": "",
+"totaltime": "13:06:44",
+"totaltimesecs": 47204,
+"authors": [
+{
+"id": "155",
+"first_name": "Jane",
+"last_name": "Austen",
+"dob": "1775",
+"dod": "1817"
+}
+],
+"url_iarchive": "https://www.archive.org/details/pride_and_prejudice_librivox",
+"genres": [
+{
+"id": "27",
+"name": "Romance"
+}
+],
+"translators": []
+},
+{
+"id": "254",
+"title": "Pride and Prejudice (version 2)",
+"description": "Jane Austen\u2019s classic novel chronicles the events in the lives of the Bennet family.  Take a family with five unmarried daughters and a lack of wealth, throw in a new wealthy neighbor or two, plus a whole regiment of soldiers in town, and add a heaping spoonful of pride and a pinch of prejudice.  Mi",
+"url_text_source": "https://www.gutenberg.org/etext/1342",
+"language": "English",
+"copyright_year": "1813",
+"num_sections": "35",
+"url_rss": "https://librivox.org/rss/254",
+"url_zip_file": "https://archive.org/compress/solo_pride_librivox/formats=64KBPS MP3&file=/solo_pride_librivox.zip",
+"url_project": "https://en.wikipedia.org/wiki/Pride_and_Prejudice",
+"url_librivox": "https://librivox.org/pride-and-prejudice-by-jane-austen-solo-project/",
+"url_other": "",
+"totaltime": "13:25:01",
+"totaltimesecs": 48301,
+"authors": [
+{
+"id": "155",
+"first_name": "Jane",
+"last_name": "Austen",
+"dob": "1775",
+"dod": "1817"
+}
+],
+"url_iarchive": "https://www.archive.org/details/solo_pride_librivox",
+"genres": [
+{
+"id": "27",
+"name": "Romance"
+}
+],
+"translators": []
+}
+]
+}

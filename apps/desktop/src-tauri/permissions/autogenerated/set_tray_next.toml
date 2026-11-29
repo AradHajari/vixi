@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-set-tray-next"
+description = "Enables the set_tray_next command without any pre-configured scope."
+commands.allow = ["set_tray_next"]
+
+[[permission]]
+identifier = "deny-set-tray-next"
+description = "Denies the set_tray_next command without any pre-configured scope."
+commands.deny = ["set_tray_next"]

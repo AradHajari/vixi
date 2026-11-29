@@ -1,0 +1,143 @@
+/*
+  Education (study cards in chat, the study overlays, grading, the school console). Buttons, chips, cards, rows,
+  fields, badges, tiles and states come from the design system; this file only holds what it has no primitive for:
+  the overlay sheet, the flashcard flip, the progress bar, answer choices and the grading page marks.
+  Every value is a system token. Replaces `.flip-*`, `.learn-rise` and `.learn-pin-*` in styles/globals.css.
+*/
+/* Pin Tailwind v4's full layer order (see app.css): this file must never be the first to open a layer. */
+@layer properties, theme, base, components, utilities;
+
+@layer components {
+/* ---------- Page inside an overlay: the system frame with a tighter top ---------- */
+.lr-page { padding-top: 24px; padding-bottom: 48px; }
+/* PROPOSED FOR system.css: the hairline between rows also when each row sits in its own <li> (`.group > li > .group-row`). */
+.lr-page .group > li + li > .group-row::before { content: ""; position: absolute; top: 0; inset-inline: 16px 0; height: 1px; background: var(--border); }
+/* A section that follows other content keeps the 32 px rhythm even when it is the first <section>. */
+.lr-section:not(:first-child) { margin-top: 32px; }
+.lr-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding: 2px var(--gutter); }
+.lr-tabs::-webkit-scrollbar { display: none; }
+/* PROPOSED FOR system.css (bug): `.chip:hover` beats the picked `.chip-filter`, so a picked chip turns grey under the pointer. */
+.lr-tabs > .chip-filter[aria-selected="true"]:hover { background: var(--fill); color: var(--fill-fg); }
+.lr-card-link { transition: box-shadow var(--t-2) var(--ease-out), transform var(--t-1) var(--ease-out); }
+@media (hover: hover) { .lr-card-link:hover { box-shadow: var(--e-2); } }
+.lr-card-link:active { transform: scale(0.99); }
+
+/* ---------- Study card in the chat thread: the "cards made by Vixi" pattern ---------- */
+.lr-chat-card { margin-block: 12px; overflow: hidden; }
+.lr-chat-card-head { display: flex; align-items: center; gap: 12px; padding: 16px 16px 0; }
+.lr-chat-card-title { font-size: var(--fs-15); line-height: 20px; font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
+.lr-chat-card-meta { font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
+.lr-chat-card-body { padding: 12px 16px 0; }
+.lr-chat-card-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 16px 16px; }
+.lr-chat-card-head:last-child, .lr-chat-card-body:last-child { padding-bottom: 16px; }
+.lr-chat-card-foot > .btn-primary { margin-inline-start: auto; order: 9; }
+
+/* ---------- Overlay: a focused sheet over the chat (full screen on phones) ---------- */
+.lr-overlay { position: fixed; inset: 0; z-index: var(--z-drawer); display: flex; justify-content: center; }
+.lr-overlay-scrim { position: absolute; inset: 0; background: var(--scrim); cursor: default; animation: vx-fade var(--t-3) var(--ease-out) both; }
+.lr-sheet { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; overflow: hidden; background: var(--bg); outline: none; animation: vx-slide-up var(--t-3) var(--ease-out) both; }
+.lr-sheet-head { display: flex; flex: none; align-items: center; gap: 10px; min-height: 52px; padding: env(safe-area-inset-top) 8px 0 16px; }
+.lr-sheet-title { flex: 1; min-width: 0; font-size: var(--fs-14); font-weight: 600; letter-spacing: -0.01em; }
+.lr-sheet-body { flex: 1; min-height: 0; padding-bottom: env(safe-area-inset-bottom); }
+@media (min-width: 768px) {
+  .lr-overlay { padding: 24px; }
+  .lr-sheet { max-width: 960px; border-radius: var(--r-2xl); box-shadow: var(--e-3); animation-name: vx-rise; }
+  .lr-sheet[data-wide="true"] { max-width: 1200px; }
+  .lr-sheet-head { padding-inline: 20px 12px; }
+}
+
+/* A session inside the sheet: header strip (title + gliding progress), content that fills, action bar pinned at the bottom. */
+.lr-session { display: flex; flex-direction: column; height: 100%; }
+.lr-session-top { flex: none; width: 100%; max-width: calc(var(--page) + 2 * var(--gutter)); margin-inline: auto; padding: 4px var(--gutter) 12px; }
+.lr-session-main { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.lr-session-main > div { width: 100%; max-width: calc(var(--page) + 2 * var(--gutter)); min-height: 100%; margin-inline: auto; padding: 12px var(--gutter) 24px; display: flex; flex-direction: column; }
+.lr-session-bar { flex: none; width: 100%; max-width: calc(var(--page) + 2 * var(--gutter)); margin-inline: auto; padding: 12px var(--gutter) max(16px, env(safe-area-inset-bottom)); }
+.lr-session-bar-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--h-lg); }
+@media (max-width: 767.98px) { .lr-session-bar-row > .btn-primary:only-child, .lr-session-bar-row > .btn-primary.lr-grow { flex: 1; } }
+
+/* Progress bar: accent fill that glides (transform only). */
+.lr-bar { position: relative; height: 4px; width: 100%; overflow: hidden; border-radius: var(--r-full); background: var(--hover); }
+.lr-bar > i { position: absolute; inset: 0; border-radius: inherit; background: var(--accent); transform-origin: left center; transition: transform var(--t-3) var(--ease-out); }
+[dir="rtl"] .lr-bar > i { transform-origin: right center; }
+.lr-ring-arc { transition: stroke-dashoffset var(--t-4) var(--ease-out); }
+
+/* ---------- Flashcard: flips in 320 ms with the system ease ---------- */
+.lr-flip { perspective: 1400px; }
+.lr-flip-card { position: relative; display: block; width: 100%; border-radius: var(--r-xl); text-align: start; transform-style: preserve-3d; transition: transform var(--t-3) var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.lr-flip-card[data-flipped="true"] { transform: rotateY(180deg); }
+.lr-flip-card:active { transition-duration: var(--t-1); }
+.lr-flip-face { position: absolute; inset: 0; display: flex; flex-direction: column; border-radius: inherit; background: var(--float); box-shadow: var(--e-1); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.lr-flip-back { transform: rotateY(180deg); }
+.lr-flip-label { padding: 16px 20px 0; font-size: var(--fs-12); font-weight: 500; color: var(--faint-text); }
+.lr-flip[data-size="sm"] .lr-flip-card { border-radius: 12px; }
+.lr-flip[data-size="sm"] .lr-flip-label { padding: 12px 14px 0; }
+/* The next card arrives from the side the last one left to. */
+.lr-card-in { animation: lr-card-in var(--t-3) var(--ease-out) both; }
+@keyframes lr-card-in { from { opacity: 0; transform: translate3d(24px, 0, 0) scale(0.98); } }
+[dir="rtl"] .lr-card-in { animation-name: lr-card-in-rtl; }
+@keyframes lr-card-in-rtl { from { opacity: 0; transform: translate3d(-24px, 0, 0) scale(0.98); } }
+
+/* Rating row (Again · Hard · Good · Easy): four neutral buttons, the interval under the word. */
+.lr-rate { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.lr-rate > button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 52px; border-radius: 12px; background: var(--hover); font-size: var(--fs-14); font-weight: 550; color: var(--text); transition: background-color var(--t-1) ease, transform var(--t-1) var(--ease-out); }
+.lr-rate > button:hover:not(:disabled) { background: var(--pressed); }
+.lr-rate > button:active:not(:disabled) { transform: scale(0.97); }
+.lr-rate > button:disabled { opacity: 0.45; }
+.lr-rate > button > span:last-child { font-size: var(--fs-12); font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lr-rate > button[data-rating="1"] > span:first-child { color: var(--danger-text); }
+.lr-rate > button[data-rating="3"] > span:first-child, .lr-rate > button[data-rating="4"] > span:first-child { color: var(--success-text); }
+
+/* ---------- Quiz: answer choices ---------- */
+.lr-choice { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); font-size: var(--fs-15); line-height: 22px; text-align: start; transition: background-color var(--t-1) ease, border-color var(--t-2) ease, transform var(--t-1) var(--ease-out); }
+.lr-choice[data-state="idle"]:not(:disabled):hover { background: var(--hover); }
+.lr-choice:not(:disabled):active { transform: scale(0.99); }
+.lr-choice:disabled { cursor: default; }
+.lr-choice[data-state="idle"]:disabled { opacity: 0.55; }
+.lr-choice[data-state="selected"] { border-color: var(--fill); box-shadow: inset 0 0 0 1px var(--fill); }
+.lr-choice[data-state="correct"] { border-color: transparent; background: var(--success-soft); }
+.lr-choice[data-state="wrong"] { border-color: transparent; background: var(--danger-soft); }
+.lr-choice[data-state="missed"] { border-style: dashed; border-color: color-mix(in oklab, var(--success) 50%, transparent); }
+.lr-choice-mark { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: var(--r-full); background: var(--hover); font-size: var(--fs-12); font-weight: 600; color: var(--muted); transition: background-color var(--t-2) ease, color var(--t-2) ease; }
+.lr-choice-mark[data-multi="true"] { border-radius: var(--r-xs); }
+.lr-choice-mark > svg { width: 14px; height: 14px; }
+.lr-choice[data-state="selected"] .lr-choice-mark { background: var(--fill); color: var(--fill-fg); }
+.lr-choice[data-state="correct"] .lr-choice-mark { background: var(--success); color: #fff; animation: vx-pop var(--t-2) var(--ease-spring) both; }
+.lr-choice[data-state="wrong"] .lr-choice-mark { background: var(--danger); color: #fff; animation: vx-pop var(--t-2) var(--ease-spring) both; }
+.lr-choice[data-state="missed"] .lr-choice-mark { background: var(--success-soft); color: var(--success-text); }
+/* Feedback under a checked question: a soft success / danger / warn wash, no border. */
+.lr-feedback { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: var(--danger-soft); font-size: var(--fs-14); line-height: 21px; }
+.lr-feedback[data-tone="correct"] { background: var(--success-soft); }
+.lr-feedback[data-tone="partial"] { background: var(--warn-soft); }
+.lr-feedback-title { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--danger-text); }
+.lr-feedback[data-tone="correct"] .lr-feedback-title { color: var(--success-text); }
+.lr-feedback[data-tone="partial"] .lr-feedback-title { color: color-mix(in oklab, var(--warn) 55%, var(--text)); }
+/* Test: numbered question strip. */
+.lr-qnav { display: flex; flex-wrap: wrap; gap: 6px; }
+.lr-qnav > button { position: relative; display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-sm); font-size: var(--fs-12); font-weight: 500; font-variant-numeric: tabular-nums; color: var(--muted); box-shadow: inset 0 0 0 1px var(--border); transition: background-color var(--t-1) ease, color var(--t-1) ease; }
+.lr-qnav > button:hover { background: var(--hover); color: var(--text); }
+.lr-qnav > button[data-answered="true"] { background: var(--hover); box-shadow: none; color: var(--text); }
+.lr-qnav > button[aria-current="step"] { background: var(--fill); color: var(--fill-fg); box-shadow: none; }
+.lr-qnav-flag { position: absolute; inset-inline-end: -3px; top: -3px; width: 9px; height: 9px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 0 2px var(--bg); }
+
+/* ---------- Result screen: the mascot hops once, the text rises after it ---------- */
+.lr-result { display: flex; flex-direction: column; align-items: center; text-align: center; padding-block: 24px 8px; }
+.lr-result > * { animation: vx-rise var(--t-3) var(--ease-out) both; }
+.lr-result > :nth-child(2) { animation-delay: 60ms; } .lr-result > :nth-child(3) { animation-delay: 100ms; } .lr-result > :nth-child(n + 4) { animation-delay: 140ms; }
+.lr-result-title { margin-top: 16px; font-family: var(--font-display); font-size: var(--fs-24); line-height: 30px; font-weight: 650; letter-spacing: -0.022em; }
+.lr-result-text { margin-top: 6px; max-width: 40ch; font-size: var(--fs-15); line-height: 22px; color: var(--muted); text-wrap: pretty; }
+.lr-result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 24px; }
+.lr-mascot { width: 88px; height: 88px; object-fit: contain; animation: lr-hop var(--t-4) var(--ease-spring) both; }
+@keyframes lr-hop { 0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.9); } 55% { opacity: 1; transform: translate3d(0, -10px, 0) scale(1.02); } 100% { transform: none; } }
+@media (max-width: 767.98px) { .lr-result-actions { flex-direction: column-reverse; align-self: stretch; } }
+
+/* ---------- Grading: a mark on the scanned page that is being looked at ---------- */
+.lr-pin-active { animation: vx-breathe 1.4s ease-in-out infinite; }
+}
+
+/* The sheet takes focus when it opens (for keyboard users); it is a container, so it shows no ring (SYSTEM.md rule 4). */
+.lr-sheet:focus, .lr-sheet:focus-visible { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lr-flip-card, .lr-bar > i, .lr-ring-arc, .lr-choice, .lr-choice-mark, .lr-rate > button, .lr-card-link { transition: none; }
+  .lr-sheet, .lr-overlay-scrim, .lr-card-in, .lr-result > *, .lr-mascot, .lr-pin-active, .lr-choice-mark { animation: none !important; }
+}

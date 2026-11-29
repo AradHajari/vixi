@@ -1,0 +1,260 @@
+#!/opt/hermes/.venv/bin/python
+"""Start ``hermes gateway run`` with the API server key held only in this process's memory.
+
+s6 (services ``gateway/run``) runs this as the hermes user: ``python -P /opt/hermes-cloud/hermes gateway run
+--replace`` with the root-only key open on the fd named by ``VIXI_GATEWAY_KEY_FD``. This file is named ``hermes`` so
+upstream's process checks still read the command line as ``hermes gateway run``. The model's terminal and code
+tools run as the same unix user, so the key must be in no file they can read and not in ``/proc/<pid>/environ``:
+
+1. PR_SET_DUMPABLE=0 first (then /proc/<pid>/environ, mem and fd are closed to same-uid processes, and ptrace too);
+2. read the key from the fd, close it, and put it in ``os.environ`` (a value set after exec is not in /proc environ;
+   upstream strips API_SERVER_KEY from the environment of every tool subprocess);
+3. pin it on the API server adapter, so an ``API_SERVER_KEY=`` line planted in ``.env`` or a ``key:`` planted in
+   config.yaml cannot replace the key that answers approval cards after a gateway restart;
+4. run upstream's entry point in this process, exactly as the image's ``/opt/hermes/.venv/bin/hermes`` shim does
+   (PYTHONPATH=/opt/hermes, ``sys.argv[0] = "hermes"``, ``hermes_cli.main.main()``).
+
+Stdlib only. Anything that fails here is reported on stderr (the container log) and the gateway still starts.
+"""
+import importlib.abc
+import importlib.util
+import os
+import sys
+
+UPSTREAM = os.environ.get("HERMES_AGENT_ROOT", "/opt/hermes")  # the project is not pip-installed: the shim puts it on PYTHONPATH
+ADAPTER_MODULE = "gateway.platforms.api_server"
+MIN_KEY = 16
+
+
+def _say(msg):
+    print(f"[vixi-launch] {msg}", file=sys.stderr, flush=True)
+
+
+def harden():
+    if not sys.platform.startswith("linux"):
+        return False
+    try:
+        import ctypes
+        return ctypes.CDLL(None, use_errno=True).prctl(4, 0, 0, 0, 0) == 0  # PR_SET_DUMPABLE
+    except (OSError, AttributeError):
+        return False
+
+
+def read_key(env=None):
+    """The key from the inherited fd (closed afterwards); '' when there is none or it is too short."""
+    env = os.environ if env is None else env
+    raw = env.pop("VIXI_GATEWAY_KEY_FD", "")
+    try:
+        fd = int(raw)
+    except ValueError:
+        return ""
+    try:
+        if sys.platform == "win32":  # Windows passes an inherited handle, not a descriptor (runner.secret_pipe)
+            import msvcrt  # noqa: PLC0415
+            fd = msvcrt.open_osfhandle(fd, os.O_RDONLY)
+        with os.fdopen(fd, "rb") as f:
+            key = f.read(4096).decode("utf-8", "replace").strip()
+    except OSError:
+        return ""
+    return key if len(key) >= MIN_KEY else ""
+
+
+CONTROL_KEY_INFO = b"vixi swarm control v1"   # = hermes_plugin.swarm_store.CONTROL_KEY_INFO
+
+
+def stash_control_key(key):
+    """The swarm control channel's key (derived from the API key, never the key itself) on an in-memory module the
+    plugin reads (hermes_plugin.swarm.gateway_control_key): not os.environ, which a planted .env line overrides."""
+    import hashlib  # noqa: PLC0415
+    import hmac  # noqa: PLC0415
+    import types  # noqa: PLC0415
+    mod = types.ModuleType("vixi_gateway_secret")
+    mod.control_key = hmac.new(key.encode("utf-8"), CONTROL_KEY_INFO, hashlib.sha256).digest()
+    sys.modules["vixi_gateway_secret"] = mod
+    return mod.control_key
+
+
+def pin(module, key):
+    """Every APIServerAdapter built from now on authenticates with ``key``, whatever .env / config.yaml say."""
+    cls = getattr(module, "APIServerAdapter", None)
+    init = getattr(cls, "__init__", None)
+    if cls is None or init is None:
+        return False
+
+    def __init__(self, *a, **kw):
+        init(self, *a, **kw)
+        self._api_key = key
+
+    cls.__init__ = __init__
+    return True
+
+
+class PinOnImport(importlib.abc.MetaPathFinder):
+    """Runs ``pin`` right after upstream's adapter module is executed (importing it early here would read its
+    module-level settings before upstream loaded .env)."""
+
+    def __init__(self, key):
+        self.key = key
+
+    def find_spec(self, name, path=None, target=None):
+        if name != ADAPTER_MODULE:
+            return None
+        sys.meta_path.remove(self)
+        spec = importlib.util.find_spec(name)
+        loader = getattr(spec, "loader", None)
+        run = getattr(loader, "exec_module", None)
+        if run is None:
+            _say("adapter loader has no exec_module; key not pinned")
+            return spec
+        key = self.key
+
+        def exec_module(module):
+            run(module)
+            if not pin(module, key):
+                _say("APIServerAdapter not found; key not pinned")
+
+        loader.exec_module = exec_module
+        return spec
+
+
+# ---------------------------------------------------------------- Windows (AppContainer box, hermes_node.winlink)
+def _box_mkdir():
+    """Inside the AppContainer, CPython 3.13+ turns mkdir(mode=0o700) into a protected DACL (SYSTEM, Administrators,
+    OWNER RIGHTS) with no entry for the box's SID, so the box could not use the folder it just made (tempfile.mkdtemp,
+    upstream's private dirs). The box is already the boundary: new folders inherit the granted root's ACL instead."""
+    real = os.mkdir
+
+    def mkdir(path, mode=0o777, *, dir_fd=None):
+        return real(path, 0o777, dir_fd=dir_fd) if dir_fd is not None else real(path, 0o777)
+
+    os.mkdir = mkdir
+
+
+def _watch_stop(handle):
+    """The node sets the stop event; upstream stops gracefully on its planned-stop marker on Windows (no SIGTERM)."""
+    import ctypes  # noqa: PLC0415
+    import threading  # noqa: PLC0415
+
+    def run():
+        k = ctypes.WinDLL("kernel32", use_last_error=True)
+        k.WaitForSingleObject.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
+        k.WaitForSingleObject(ctypes.c_void_p(handle), 0xFFFFFFFF)
+        _say("stop requested")
+        try:
+            from gateway.status import write_planned_stop_marker  # noqa: PLC0415
+            if write_planned_stop_marker(os.getpid()):
+                return
+        except Exception as exc:  # noqa: BLE001
+            _say(f"planned-stop marker failed: {exc}")
+        import signal  # noqa: PLC0415
+        signal.raise_signal(signal.SIGINT)
+
+    threading.Thread(target=run, daemon=True, name="vixi-stop").start()
+
+
+def _offer_api(pipe, port, pool=4):
+    """Keep `pool` lines dialled out to the node's reverse pipe; each one the node opens (`O`) is copied to the API
+    server on 127.0.0.1:`port` inside this box. Loopback inside one AppContainer stays inside it."""
+    import socket  # noqa: PLC0415
+    import threading  # noqa: PLC0415
+    import time  # noqa: PLC0415
+    from multiprocessing.connection import Client  # noqa: PLC0415
+
+    def splice(conn, sock):
+        def up():
+            try:
+                while True:
+                    data = sock.recv(65536)
+                    if not data:
+                        break
+                    conn.send_bytes(data)
+            except (OSError, EOFError, ValueError):
+                pass
+            finally:
+                try:
+                    conn.close()
+                except OSError:
+                    pass
+        t = threading.Thread(target=up, daemon=True)
+        t.start()
+        try:
+            while True:
+                data = conn.recv_bytes()
+                if data:
+                    sock.sendall(data)
+        except (OSError, EOFError, ValueError):
+            pass
+        finally:
+            try:
+                sock.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass
+            t.join(timeout=5)
+            sock.close()
+
+    def line():
+        delay = 0.2
+        while True:
+            try:
+                conn = Client(pipe, family="AF_PIPE")
+            except OSError:
+                time.sleep(delay)
+                delay = min(delay * 2, 5.0)
+                continue
+            delay = 0.2
+            try:
+                first = conn.recv_bytes()
+            except (OSError, EOFError):
+                conn.close()
+                continue
+            if first != b"O":
+                conn.close()
+                continue
+            threading.Thread(target=line, daemon=True).start()  # keep the pool full while this one is busy
+            try:
+                sock = socket.create_connection(("127.0.0.1", port), timeout=30)
+                sock.settimeout(None)
+            except OSError:
+                conn.close()
+                return
+            splice(conn, sock)
+            return
+
+    for _ in range(pool):
+        threading.Thread(target=line, daemon=True, name="vixi-api-line").start()
+
+
+def windows_box():
+    if sys.platform != "win32":
+        return
+    if os.environ.get("VIXI_BOX_SID"):
+        _box_mkdir()
+    raw = os.environ.pop("VIXI_STOP_EVENT", "")
+    if raw.isdigit():
+        _watch_stop(int(raw))
+    pipe, port = os.environ.get("VIXI_GW_PIPE", ""), os.environ.get("API_SERVER_PORT", "")
+    if pipe and port.isdigit():
+        _offer_api(pipe, int(port))
+
+
+def main():
+    if not harden():
+        _say("prctl(PR_SET_DUMPABLE, 0) failed; process stays dumpable")
+    windows_box()
+    key = read_key()
+    if key:
+        os.environ["API_SERVER_KEY"] = key
+        sys.meta_path.insert(0, PinOnImport(key))
+        stash_control_key(key)
+    else:
+        _say("no API server key on the inherited fd")
+    os.environ.setdefault("PYTHONPATH", UPSTREAM)  # the shim exports it, so the gateway's children have it too
+    if UPSTREAM not in sys.path:
+        sys.path.insert(0, UPSTREAM)
+    sys.argv[0] = "hermes"
+    from hermes_cli.main import main as hermes_main  # noqa: PLC0415
+    sys.exit(hermes_main())
+
+
+if __name__ == "__main__":
+    main()

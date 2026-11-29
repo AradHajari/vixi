@@ -1,0 +1,30 @@
+{
+ "robots": {
+  "www.acme.test": "# Acme\nUser-agent: *\nDisallow: /\n\nUser-agent: Googlebot\nUser-agent: VixiBot\nDisallow: /private\nAllow: /private/press\nCrawl-delay: 2\n"
+ },
+ "sitemaps": {
+  "https://www.acme.test/sitemap.xml": "<?xml version=\"1.0\"?><sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><sitemap><loc>https://www.acme.test/sitemap-pages.xml</loc></sitemap></sitemapindex>",
+  "https://www.acme.test/sitemap-pages.xml": "<?xml version=\"1.0\"?><urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><url><loc>https://www.acme.test/</loc><lastmod>2026-10-01</lastmod></url><url><loc>https://www.acme.test/about/</loc></url><url><loc>https://www.acme.test/private/team</loc></url><url><loc>https://www.acme.test/private/press</loc></url><url><loc>https://evil.test/phish</loc></url><url><loc>https://www.acme.test/gone</loc></url></urlset>"
+ },
+ "pages": {
+  "https://www.acme.test/": {
+   "etag": "\"home-v1\"",
+   "body": "<html><head><title>Acme Robotics</title></head><body><h1>Robots for warehouses</h1><p>We build pickers.</p></body></html>"
+  },
+  "https://www.acme.test/about": {
+   "body": "<html><head><title>About &amp; team</title></head><body><h2>About</h2><p>Founded 2019.</p></body></html>"
+  },
+  "https://www.acme.test/private/press": {
+   "body": "<html><head><title>Press</title></head><body><p>Press kit.</p></body></html>"
+  },
+  "https://www.acme.test/private/team": {
+   "body": "<html><body>SECRET roster</body></html>"
+  },
+  "https://www.acme.test/gone": {
+   "body": "<html><head><title>Old</title></head><body>Old page</body></html>"
+  },
+  "https://docs.acme.test/start": {
+   "body": "<html><head><title>Start</title></head><body><p>Getting started.</p></body></html>"
+  }
+ }
+}

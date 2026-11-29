@@ -1,0 +1,12 @@
+how do I undo my last git commit
+clone github.com/vercel/next.js and look at the router
+clone my private repo and fix the readme
+commit what you did with a good message
+push my branch to github
+create a new repo on my github for this project
+start a new python project for my budget tool
+zip the project so I can download it
+show me the git log of the project
+make a new branch for the experiment
+add a gitignore so node_modules isn't committed
+put this project on github as private

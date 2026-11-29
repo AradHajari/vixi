@@ -1,0 +1,60 @@
+what's in my downloads folder
+run the tests on my mac
+find files on my computer bigger than 1GB
+clean up my downloads, there's a lot of junk
+rename all the photos in a folder on my pc by date
+run claude code on my laptop to fix the bug in my project
+edit the config file in my project folder
+delete the old zip files on my laptop
+open the file on my mac and tell me what's inside
+run this command in my terminal
+use codex on my machine to refactor the module
+list the largest folders on my disk
+what is in my downlods folder
+run npm instal on my laptop
+fnd all pdfs on my computer
+¿Qué archivos grandes tengo en mi ordenador?
+Lance les tests dans mon dossier de projet sur mon Mac
+Räum meinen Downloads-Ordner auf, auf meinem Rechner
+パソコンのデスクトップにあるファイルを一覧表示して
+Найди на моём компьютере все большие файлы и покажи список
+list everything in my Documents folder
+show me the biggest files on my mac
+read the notes.txt in my project folder
+make a new folder on my laptop called taxes
+what's the git status in my repo on the laptop
+run npm install in my project on my computer
+move all the pdfs from downloads into a folder called papers
+check how much disk space is left on my pc
+tell codex on my machine to add a login page
+append a line to my todo.txt on the mac
+how many files are in my desktop folder
+grep for TODO in my code on my laptop
+zip up my project folder on my computer
+pls delete the screenshots older than a month on my mac
+ask claude code on my mac to write unit tests
+show me the last 50 lines of the log file on my machine
+whats in my dowloads folder
+fnd the big videos on my laptop
+runn the build on my computer and tell me if it passes
+rname these files on my mac to lowercase
+creat a text file on my desktop with my meeting notes
+sort my downloads by file type on my pc
+내 컴퓨터 다운로드 폴더에 있는 큰 파일을 찾아줘
+Verplaats de pdf's in mijn downloadmap naar een nieuwe map op mijn computer
+Pokaż, co jest w folderze Dokumenty na moim komputerze
+Lista filerna i min nedladdningsmapp på datorn
+Cek isi folder Unduhan di laptop aku, ada file besar nggak
+Liệt kê các tệp trong thư mục Tải xuống trên máy tính của mình
+मेरे लैपटॉप के डाउनलोड फोल्डर में कौन सी फाइलें हैं, दिखाओ
+パソコンのダウンロードフォルダにある古いファイルを整理して
+看看我电脑下载文件夹里有哪些大文件，帮我清理一下
+اعرض لي الملفات الموجودة في مجلد التنزيلات على حاسوبي
+فایل‌های پوشه دانلود لپ‌تاپ من را نشان بده
+Bilgisayarımdaki indirilenler klasöründe neler var, listele
+Покажи, какие файлы лежат в папке «Загрузки» на моём компьютере
+Zeig mir die größten Dateien in meinem Downloads-Ordner auf dem Rechner
+Liste les fichiers du dossier Téléchargements sur mon ordinateur
+Muéstrame los archivos más pesados de mi carpeta de descargas en la laptop
+Lista os arquivos da pasta Downloads no meu computador
+Mostrami i file più grandi nella cartella Download del mio computer

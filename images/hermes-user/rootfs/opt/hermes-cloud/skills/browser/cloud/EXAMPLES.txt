@@ -1,0 +1,60 @@
+go to this website and tell me what the pricing page says
+fill out the contact form on their site with my details
+find the price of the blue jacket on their store
+take a screenshot of the homepage
+scrape all the product names and prices from this page
+download the pdf brochure from that site
+check if the website is up right now
+open this url and click the sign up button
+book a table through the restaurant's website for friday
+go through the first 5 pages of results and collect the links
+see what the page looks like on that link
+grab the list of job openings from their careers page
+tak a screenshoot of google.com
+go to the site and fil the form
+check the webiste for opening hours
+Ve a esta página web y dime cuánto cuesta el plan premium
+Va sur ce site et remplis le formulaire de contact
+Öffne die Webseite und mach einen Screenshot
+このサイトを開いて商品の価格を全部抜き出して
+Зайди на сайт и скачай оттуда PDF
+open example.com and read me the headline
+go to the airline site and check the baggage fees
+fill in the signup form on this site with a throwaway email
+list every job posting on their careers page
+download the csv from that public data page
+check if the shop still has the sneakers in size 10
+grab the menu from the restaurant's website
+scroll to the bottom of this page and tell me what the footer says
+visit that url and tell me if the page loads
+extract the table of prices from this page into a list
+click through to page 2 of results and give me those too
+what's the phone number on their contact page
+open the site and screenshot the mobile view
+go too this websit and find the prise
+scrap the product titels from this page
+take a screnshot of the homepge
+chek if the webiste is working
+downlaod the pdf form from that site
+fil out the contact form on there page
+이 사이트에 들어가서 가격표를 알려줘
+이 쇼핑몰 페이지 스크린샷 찍어줘
+Ga naar deze website en vertel me wat er op de homepage staat
+Check of de webshop nog op voorraad heeft
+Wejdź na tę stronę i sprawdź cennik
+Zrób zrzut ekranu strony sklepu
+Gå till den här webbplatsen och hämta öppettiderna
+Buka situs ini dan ambil daftar harga produknya
+Vào trang web này và chụp màn hình giúp mình
+इस वेबसाइट पर जाकर कीमत देखो और बताओ
+このサイトを開いて問い合わせフォームに入力して
+打开这个网页，把商品列表整理出来
+ادخل إلى هذا الموقع وأخبرني بالأسعار
+برو به این سایت و عکس صفحه اصلی را بگیر
+Bu siteye gir ve iade koşullarını oku
+Зайди на этот сайт и скачай pdf с прайс-листом
+Öffne die Webseite und prüfe, ob der Artikel noch verfügbar ist
+Va sur ce site et dis-moi les horaires d'ouverture
+Entra en esta página web y rellena el formulario de contacto
+Acesse este site e tire uma captura de tela
+Vai su questo sito e scarica il modulo in PDF

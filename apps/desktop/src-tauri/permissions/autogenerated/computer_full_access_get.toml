@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-computer-full-access-get"
+description = "Enables the computer_full_access_get command without any pre-configured scope."
+commands.allow = ["computer_full_access_get"]
+
+[[permission]]
+identifier = "deny-computer-full-access-get"
+description = "Denies the computer_full_access_get command without any pre-configured scope."
+commands.deny = ["computer_full_access_get"]

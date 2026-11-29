@@ -1,0 +1,3 @@
+name: vixi-memory
+version: "2.0.0"
+description: "Vixi AI memory: a tree of facts about the user in $HERMES_HOME/memories (stable ids, tiers, sensitivity, dated facts, ongoing projects, an archive instead of deletion), an outline in the prompt, per-turn recall in any language, a post-turn writer. Activated by memory.provider: vixi-memory. Design: docs/MEMORY.md."

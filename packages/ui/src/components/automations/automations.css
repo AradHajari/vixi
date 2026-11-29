@@ -1,0 +1,125 @@
+/* Automations (list, one automation, the form and its trigger editor). Layout only: every control, radius, depth and
+   duration comes from styles/system.css. */
+
+/* List */
+.auto-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-bottom: 16px; }
+.auto-tabs { flex: 0 1 380px; }
+.auto-status { display: flex; gap: 6px; }
+.auto-count { font-weight: 400; font-variant-numeric: tabular-nums; opacity: 0.6; }
+@media (max-width: 639.98px) {
+  .auto-tabs { flex-basis: 100%; }
+}
+.auto-row { transition: background-color var(--t-1) ease; }
+.auto-row:hover { background: var(--hover); }
+.auto-row[data-state="paused"] .auto-row-name, .auto-row[data-state="done"] .auto-row-name { color: var(--muted); }
+/* The link is the whole row (its ::after covers it); the switch sits above it. */
+.auto-row-main { display: grid; flex: 1; min-width: 0; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "tile name badge" "tile sub badge"; align-items: center; column-gap: 12px; color: inherit; }
+.auto-row-main::after { content: ""; position: absolute; inset: 0; }
+.auto-row-main > .tile { grid-area: tile; }
+.auto-row-name { grid-area: name; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.auto-row-sub { grid-area: sub; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.auto-row-badge { grid-area: badge; display: inline-flex; }
+.auto-row > .ui-toggle { z-index: 1; }
+@media (max-width: 639.98px) {
+  .auto-row-main { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "tile name" "tile sub" ". badge"; }
+  .auto-row-main > .tile { align-self: start; margin-top: 2px; }
+  .auto-row-sub { white-space: normal; }
+  .auto-row-badge { margin-top: 6px; }
+}
+.auto-skel { min-height: 61px; }
+.auto-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.auto-chips[data-even] { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.auto-chips[data-even] > .chip { justify-content: center; padding-inline: 0; }
+.auto-live { animation: vx-breathe 1.4s ease-in-out infinite; }
+
+/* One automation */
+.auto-back { margin-inline-start: -10px; }
+.auto-menu { top: 100%; bottom: auto; margin: 6px 0 0; transform-origin: top right; }
+[dir="rtl"] .auto-menu { transform-origin: top left; }
+.auto-title-note { margin-inline-start: 8px; font-weight: 400; color: var(--faint-text); }
+.auto-fact { align-items: baseline; min-height: 44px; }
+.auto-fact-k { flex: none; width: 132px; font-size: var(--fs-13); color: var(--muted); }
+.auto-fact-v { min-width: 0; flex: 1; line-height: 20px; color: var(--text); overflow-wrap: anywhere; }
+@media (max-width: 639.98px) {
+  .auto-fact { flex-direction: column; align-items: stretch; gap: 2px; }
+  .auto-fact-k { width: auto; }
+}
+.auto-code { display: block; font-family: var(--font-mono, ui-monospace, monospace); font-size: var(--fs-13); line-height: 20px; color: var(--text); word-break: break-all; user-select: all; }
+.auto-inline { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Run history: a hairline down the dots. */
+.auto-tl { padding: 4px 0; overflow: hidden; }
+.auto-run { position: relative; }
+.auto-run::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 23.5px; width: 1px; background: var(--border); }
+.auto-run:first-child::before { top: 22px; }
+.auto-run:last-child::before { bottom: auto; height: 22px; }
+.auto-run:only-child::before { display: none; }
+.auto-run-head { position: relative; display: flex; width: 100%; align-items: flex-start; gap: 12px; min-height: 44px; padding: 12px 16px 12px 20px; text-align: start; transition: background-color var(--t-1) ease; }
+.auto-run-head:hover { background: var(--hover); }
+.auto-run-dot { position: relative; flex: none; width: 8px; height: 8px; margin-top: 6px; border-radius: var(--r-full); outline: 3px solid var(--surface); }
+.auto-run-main { min-width: 0; flex: 1; }
+.auto-run-line { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.auto-run-status { font-size: var(--fs-14); font-weight: 500; line-height: 20px; color: var(--text); }
+.auto-run-time { flex: none; font-size: var(--fs-13); color: var(--muted); font-variant-numeric: tabular-nums; }
+.auto-run-sub { display: block; margin-top: 1px; font-size: var(--fs-13); line-height: 18px; color: var(--muted); overflow-wrap: anywhere; }
+.auto-chev-down { margin-top: 2px; transition: transform var(--t-2) var(--ease-out); }
+.auto-run-head[aria-expanded="true"] .auto-chev-down { transform: rotate(180deg); }
+.auto-run-more { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 0 16px 14px 40px; }
+.auto-run-facts { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.auto-run-facts dt { font-size: var(--fs-12); line-height: 16px; color: var(--faint-text); }
+.auto-run-facts dd { font-size: var(--fs-13); line-height: 18px; color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* The form (New page: one card per group; Edit sheet: flat) */
+.auto-form { display: flex; flex-direction: column; }
+.auto-form > .section-title:first-child { margin-top: 0; }
+.auto-fields { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.auto-pad { padding: 16px; }
+.auto-field { display: flex; flex-direction: column; min-width: 0; }
+.auto-flush { margin-top: 0; }
+.auto-row2, .auto-row3 { display: grid; gap: 16px 12px; }
+.auto-row2:empty { display: none; }
+@media (min-width: 560px) { .auto-row2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .auto-row3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.auto-num { position: relative; display: block; }
+.auto-num[data-suffix] > .input { padding-inline-end: 48px; }
+.auto-num-suffix { position: absolute; inset-inline-end: 14px; top: 50%; transform: translateY(-50%); font-size: var(--fs-13); color: var(--faint-text); pointer-events: none; }
+.auto-sub { display: flex; flex-direction: column; gap: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.auto-sub-title { font-size: var(--fs-13); font-weight: 600; color: var(--muted); }
+.auto-note { font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
+.auto-icons { display: flex; flex-wrap: wrap; gap: 4px; }
+.auto-switches { display: flex; flex-direction: column; }
+.auto-switch { display: flex; align-items: center; gap: 16px; min-height: 52px; padding-block: 8px; }
+.auto-switch + .auto-switch { border-top: 1px solid var(--border); }
+.auto-preview { padding: 12px 14px; border-radius: var(--r-md); background: var(--hover); }
+.auto-preview-title { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: var(--fs-13); font-weight: 500; color: var(--muted); }
+.auto-preview-note { font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
+.auto-runs-preview { display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-13); line-height: 20px; font-variant-numeric: tabular-nums; }
+.auto-runs-preview li { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.auto-tick { color: var(--accent); }
+.auto-more { align-self: flex-start; margin: 16px 0 0 -6px; }
+.auto-chev { transition: transform var(--t-2) var(--ease-out); }
+[dir="rtl"] .auto-chev { transform: scaleX(-1); }
+.auto-more[aria-expanded="true"] .auto-chev { transform: rotate(90deg); }
+.auto-more-box { margin-top: 8px; }
+.auto-problem { flex: 1; min-width: 160px; margin-top: 16px; font-size: var(--fs-13); line-height: 18px; color: var(--danger-text); }
+.auto-form-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 24px; }
+.auto-form-foot > .auto-problem { margin-top: 0; }
+
+/* PROPOSED FOR system.css: a picked filter chip keeps its ink while hovered (today `.chip:hover` out-ranks the picked
+   state, so the chip under the pointer turns grey right after it is clicked). */
+.chip-filter:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"]):hover:not(:disabled) { background: color-mix(in oklab, var(--fill) 86%, var(--bg)); color: var(--fill-fg); }
+
+/* Calendar settings section (components/calendar/settings-section.tsx still reads these from here; that lane is moving
+   them into its own stylesheet, delete this block once it has). */
+.cs-days { display: grid; grid-template-columns: repeat(7, minmax(0, 40px)); gap: 4px; }
+.cs-day { width: 100%; aspect-ratio: 1; min-width: 32px; border-radius: var(--radius-pill); font-size: var(--fs-13); font-weight: 500; color: var(--muted); background: var(--surface-2); transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease; }
+.cs-day[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-strong); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.cs-day:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--accent); }
+@media (pointer: coarse) { .cs-days { grid-template-columns: repeat(7, minmax(0, 44px)); } }
+.cs-hours { display: flex; align-items: center; gap: 8px; }
+.cs-hours .input { width: 128px; }
+.cs-select { width: 100%; }
+@media (min-width: 640px) { .cs-select { width: 240px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .auto-live { animation: none; }
+}

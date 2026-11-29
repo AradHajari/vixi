@@ -1,0 +1,60 @@
+what deals are open in my hubspot pipeline
+show the salesforce opportunities closing this month
+who booked a call with me on calendly this week
+pull the latest responses from my typeform survey
+has the client signed the docusign contract yet
+add a new contact to pipedrive for Maria at Acme
+what's in my airtable base for the product launch
+update the deal stage to won in our crm
+find the lead from yesterday's webinar in hubspot
+how many people filled out the signup form
+which calendly meetings do I have tomorrow
+status of that signature request I sent
+whats in my airtabel base
+show my pipedrive dealz
+docusign envelope still pending?
+¿Qué oportunidades tengo abiertas en Salesforce?
+Quelles réservations Calendly ai-je cette semaine ?
+Zeig mir die Antworten auf mein Typeform-Formular
+HubSpotで私の商談一覧を見せて
+Покажи мои сделки в Pipedrive
+add a new contact to hubspot, Maria from Acme
+did the client sign the docusign contract yet
+whos on my calendly tomorrow
+move the Acme deal to closed won in pipedrive
+anything new in my airtable base
+send the nda for signature via docusign
+how many leads came in from salesforce this week
+pls update that deal amount to 12k in hubspot
+ugh calendly says no events but I know someone booked
+what did people answer in my typeform feedback form
+add a row to my airtable inventory table
+cancel the calendly meeting with tom
+list my pipedrive deals stuck in negotiation
+which docusign envelopes are still waiting on a signature
+create a salesforce lead for John at Initech
+show contacts in hubspot I havent talked to in a month
+hubspot deals closing this mnth
+new typefrom responses pls
+did the contract get signd in docusign
+who booked a meeing on calendly
+add a note to the pipedrive deal for Globex
+airtabel records where status is pending
+내 허브스팟에 새로운 고객 추가해줘
+Wie heeft er een afspraak geboekt via Calendly?
+Pokaż otwarte szanse sprzedaży w Salesforce
+Visa nya svar på mitt Typeform-formulär
+Tolong tambahkan kontak baru di HubSpot
+Có ai vừa đặt lịch qua Calendly không
+Pipedrive में मेरी सारी ओपन डील दिखाओ
+DocuSignで署名待ちの契約書はある？
+帮我在Salesforce里新建一个销售线索
+هل وقّع العميل العقد على دوكيوساين
+آیا مشتری قرارداد را در DocuSign امضا کرده
+Airtable tablomdaki yeni kayıtları göster
+Какие сделки сейчас в работе в Pipedrive
+Zeig mir die neuen Antworten aus meinem Typeform
+Quels rendez-vous ont été réservés sur Calendly cette semaine
+¿Qué negocios tengo abiertos en HubSpot?
+Mostra os contatos novos no Salesforce desta semana
+Chi ha prenotato una chiamata su Calendly oggi

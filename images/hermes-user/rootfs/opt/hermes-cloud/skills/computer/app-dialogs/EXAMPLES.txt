@@ -1,0 +1,4 @@
+save it as report.txt on the desktop in textedit
+a save dialog popped up, finish it
+the click didn't do anything in the app
+it says needs_own_desktop

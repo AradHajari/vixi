@@ -1,0 +1,15 @@
+when I get an email from my bank summarise it
+brief me 15 minutes before every meeting with clients
+tell me when someone invites me to a meeting
+let me know when this jacket drops below 100 dollars
+watch this page and tell me when it says in stock
+when I arrive at the office remind me to call Sam
+when I leave work text me the traffic
+if my flight is delayed tell me
+whenever a new github issue is opened in my repo triage it
+when a todo is overdue nudge me
+give me a webhook that makes you summarise what I send
+every time my calendar changes tomorrow tell me
+run my research team every monday morning
+quand je reçois un email de mon comptable préviens-moi
+avísame cuando baje el precio del vuelo

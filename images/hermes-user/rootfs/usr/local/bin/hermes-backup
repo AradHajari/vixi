@@ -1,0 +1,110 @@
+#!/bin/sh
+# hermes-backup: restic snapshot of one user's HERMES_HOME (/opt/data) to an S3 repo (W2.5).
+#
+#   hermes-backup [backup]     snapshot now (default). Called by hermes-cloud-agent on SIGTERM/flush
+#                              and nightly; can also run in a one-shot sidecar against the volume.
+#   hermes-backup snapshots    list snapshots
+#   hermes-backup check        restic check
+#
+# Env: RESTIC_REPOSITORY=s3:<R2 endpoint>/hermes-cloud-backups/users/<instanceId>
+#      RESTIC_PASSWORD (or RESTIC_PASSWORD_FILE), AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY
+#      optional: HERMES_INSTANCE_ID, HERMES_BACKUP_REASON, HERMES_BACKUP_KEEP_* , RESTIC_CACHE_DIR
+#
+# SQLite: the live Hermes DBs are excluded; consistent copies made with the SQLite online-backup
+# API are staged under .hermes-cloud/dbsnap/ and snapshotted instead (hermes-restore moves them
+# back). Caches and logs are excluded.
+#
+# Inside a running instance the agent does these same steps itself (python/hermes_cloud backup.py) with per-run R2
+# temporary credentials limited to the instance's own prefix (control: GET /internal/instance/backup-credentials);
+# keep the two in step.
+set -eu
+
+HERMES_HOME="${HERMES_HOME:-/opt/data}"
+: "${RESTIC_REPOSITORY:?RESTIC_REPOSITORY is required}"
+if [ -z "${RESTIC_PASSWORD:-}" ] && [ -z "${RESTIC_PASSWORD_FILE:-}" ]; then
+    echo "hermes-backup: RESTIC_PASSWORD or RESTIC_PASSWORD_FILE is required" >&2
+    exit 2
+fi
+export RESTIC_CACHE_DIR="${RESTIC_CACHE_DIR:-/tmp/restic-cache}"
+export RESTIC_PROGRESS_FPS="${RESTIC_PROGRESS_FPS:-0.016}"
+HOST_TAG="${HERMES_INSTANCE_ID:-hermes-user}"
+REASON="${HERMES_BACKUP_REASON:-manual}"
+STAGE="$HERMES_HOME/.hermes-cloud/dbsnap"
+cmd="${1:-backup}"
+
+MARKER="$HERMES_HOME/.hermes-cloud/restic-repo"
+ensure_repo() {
+    # restic retries a missing bucket/repo for many minutes instead of failing, so probe with a
+    # bound; `init` creates the bucket and fails safely ("already initialized") on a live repo.
+    if [ -f "$MARKER" ] && [ "$(cat "$MARKER" 2>/dev/null)" = "$RESTIC_REPOSITORY" ]; then
+        return 0
+    fi
+    if ! timeout "${HERMES_BACKUP_PROBE_TIMEOUT:-30}" restic cat config >/dev/null 2>&1; then
+        echo "hermes-backup: initialising repository"
+        restic init || timeout 60 restic cat config >/dev/null
+    fi
+    mkdir -p "$(dirname "$MARKER")" && printf '%s' "$RESTIC_REPOSITORY" > "$MARKER" 2>/dev/null || true
+}
+
+case "$cmd" in
+backup)
+    ensure_repo
+    rm -rf "$STAGE"
+    excludes="$(mktemp)"
+    trap 'rm -f "$excludes"; rm -rf "$STAGE"' EXIT
+    # Consistent copies of every Hermes SQLite DB; exclude exactly the live files that were copied
+    # (a DB whose copy failed is kept as a plain file rather than lost).
+    snap_json="$(hermes-cloud-agent db-snapshot "$STAGE" || true)"
+    printf '%s' "$snap_json" | /opt/hermes-cloud/venv/bin/python -c '
+import json, sys
+home = sys.argv[1]
+try:
+    res = json.loads(sys.stdin.read() or "{}")
+except ValueError:
+    res = {}
+for rel, st in res.items():
+    if st == "ok":
+        for suf in ("", "-wal", "-shm", "-journal"):
+            print(f"{home}/{rel}{suf}")
+bad = [r for r, st in res.items() if st != "ok"]
+if bad:
+    print("hermes-backup: db copy failed, keeping live file:", bad, file=sys.stderr)
+' "$HERMES_HOME" > "$excludes"
+    cat >> "$excludes" <<EOF
+$HERMES_HOME/cache
+$HERMES_HOME/image_cache
+$HERMES_HOME/audio_cache
+$HERMES_HOME/logs
+$HERMES_HOME/.cache
+$HERMES_HOME/home/.cache
+$HERMES_HOME/.npm
+$HERMES_HOME/**/Cache
+$HERMES_HOME/**/Code Cache
+$HERMES_HOME/**/GPUCache
+$HERMES_HOME/**/node_modules/.cache
+$HERMES_HOME/*.lock
+$HERMES_HOME/*.pid
+$HERMES_HOME/*.sock
+$HERMES_HOME/.vixi-root
+EOF
+    restic backup "$HERMES_HOME" --host "$HOST_TAG" --tag hermes-cloud --tag "$REASON" \
+        --exclude-file "$excludes" --exclude-caches --one-file-system --no-scan --json \
+        | tail -n 1
+    if [ "$REASON" = "nightly" ]; then
+        restic forget --host "$HOST_TAG" \
+            --keep-last "${HERMES_BACKUP_KEEP_LAST:-10}" --keep-daily "${HERMES_BACKUP_KEEP_DAILY:-14}" \
+            --keep-weekly "${HERMES_BACKUP_KEEP_WEEKLY:-8}" --keep-monthly "${HERMES_BACKUP_KEEP_MONTHLY:-6}" \
+            $( [ "$(date -u +%u)" = 7 ] && echo --prune )
+    fi
+    ;;
+snapshots)
+    restic snapshots --host "$HOST_TAG"
+    ;;
+check)
+    restic check
+    ;;
+*)
+    echo "usage: hermes-backup [backup|snapshots|check]" >&2
+    exit 2
+    ;;
+esac
