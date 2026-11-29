@@ -324,6 +324,21 @@ describe("hibernate and restore", () => {
     expect(ctr(HOLDER).body.Labels["hermes.spec"]).toBe(specFingerprint(d.holderBody(spec())));
   });
 
+  it("a holder whose network was removed (compose down) is made again; any other restart error fails the wake and keeps it", async () => {
+    const d = mk();
+    await hibernated(d);
+    const old = ctr(HOLDER).Id;
+    engine.failRestart = { id: old, message: "Cannot restart container: driver failed programming external connectivity" };
+    await expect(d.start(NAME, { HERMES_INSTANCE_TOKEN: T2 }, IMG, { cold: true })).rejects.toThrow("external connectivity");
+    expect(ctr(HOLDER).Id).toBe(old);
+    await d.create(spec()).catch(() => undefined); // still failing: nothing was started
+    expect(engine.containers.has(NAME)).toBe(false);
+    engine.failRestart.message = "Cannot restart container: failed to set up container networking: Could not attach to network e01c: rpc error: code = NotFound desc = network e01c not found";
+    await d.create(spec({ HERMES_INSTANCE_TOKEN: T2 }));
+    expect(ctr(HOLDER).Id).not.toBe(old);
+    expect([ctr(HOLDER).State.Running, ctr(NAME).State.Running]).toEqual([true, true]);
+  });
+
   it("a failed restore (engine 500 on start?checkpoint) deletes the snapshot and boots cold", async () => {
     const d = mk();
     const ck = await hibernated(d);

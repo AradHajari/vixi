@@ -41,6 +41,8 @@ export class FakeEngine {
   execOutput: Record<string, string> = {};
   /** `start?checkpoint=` answers 500 (a restore that runsc refuses). */
   failCheckpointStart = false;
+  /** A container id whose restart fails, and dockerd's answer. */
+  failRestart: { id: string; message: string } | null = null;
   /** `POST /containers/{id}/checkpoints` answers 500. */
   failCheckpointCreate = false;
   /** `GET /containers/json` ignores the filters (to test the proxy's own filtering). */
@@ -97,7 +99,7 @@ export class FakeEngine {
   reset() {
     this.containers.clear(); this.services.clear(); this.volumes.clear(); this.volumeBusy = 0; this.noSwarm = null; this.execs.clear(); this.calls.length = 0;
     this.missingImages.clear(); this.pullError = null; this.execExit = {}; this.execOutput = {};
-    this.failCheckpointStart = false; this.failCheckpointCreate = false; this.ignoreFilters = false;
+    this.failRestart = null; this.failCheckpointStart = false; this.failCheckpointCreate = false; this.ignoreFilters = false;
     this.memUsage = 300 * 2 ** 20; this.tasks = []; this.networks = []; this.compose = []; this.helper = null; this.release();
     this.info = { Name: "box-1", MemTotal: 64 * 2 ** 30, NCPU: 8, ServerVersion: "27.3.1", ExperimentalBuild: true, DefaultRuntime: "vixi",
       Runtimes: { runc: { path: "runc" }, vixi: { path: "/usr/local/bin/vixi-runtime" } }, Swarm: { NodeID: "n1", Cluster: { Spec: { CAConfig: { SigningCAKey: "secret" } } } }, RegistryConfig: { Mirrors: [] } };
@@ -312,6 +314,7 @@ export class FakeEngine {
         return [204, null];
       }
       // Like dockerd: a restart of a stopped container starts it.
+      if (method === "POST" && sub === "/restart" && this.failRestart?.id === c.Id) return [500, { message: this.failRestart.message }];
       if (method === "POST" && sub === "/restart") { this.setRunning(c); return [204, null]; }
       if (method === "POST" && sub === "/wait" && this.helper && c.name.startsWith("hermes-f-")) {
         const r = this.helper(c.body, c.name);

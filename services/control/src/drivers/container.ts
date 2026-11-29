@@ -409,7 +409,13 @@ export class ContainerDriver implements InstanceDriver {
     this.setSnaps(spec.serviceName, null); // its snapshots went with it
     const body = this.userBody(spec);
     await Promise.all([this.ensureImage(spec.image, true), this.ensureHolder(spec)]);
-    await this.restartHolder(spec.serviceName);
+    await this.restartHolder(spec.serviceName).catch(async (err: unknown) => {
+      // `docker compose down` removed the holder's network, and Docker keeps its id: the same name later is another network.
+      if (!/network \S+ not found/i.test(String(err))) throw err;
+      await this.call("DELETE", `/containers/${holderName(spec.serviceName)}?force=1`).catch((e) => { if (!(e instanceof DriverNotFound)) throw e; });
+      await this.ensureHolder(spec);
+      await this.restartHolder(spec.serviceName);
+    });
     await this.call("POST", `/containers/create?name=${spec.serviceName}`, { ...body, Labels: { ...body.Labels, "hermes.spec": specFingerprint(body) } });
     await this.call("POST", `/containers/${spec.serviceName}/start`);
     this.stats.wakes.cold++;
