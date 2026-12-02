@@ -24,8 +24,8 @@
      neutrals so no large area glares (packages/ui/src/styles/tokens.test.ts holds the ceiling and the contrast). */
   --fill: var(--ink);
   --fill-fg: var(--ink-fg);
-  --bubble: var(--ink);
-  --bubble-fg: var(--ink-fg);
+  --bubble: #5b4ff5; /* the user's bubble is iris: the one place the accent fills an area */
+  --bubble-fg: #ffffff;
   --doc-paper: #ffffff; /* page previews of files */
   --logo-ink: #0b0b10; /* logo letters + symbol squares (ink); the star is always --logo-star */
   --logo-star: #ef4036;
@@ -41,6 +41,9 @@
 
   /* app semantics */
   --bg: var(--paper);
+  /* The window: the soft grey that the navigation and settings-like pages sit on. Paper surfaces (the chat panel, cards,
+     groups) float on it. Dark: black, with raised neutrals on top. */
+  --canvas: #f2f2f5;
   --surface: #ffffff;
   --surface-0: var(--paper);
   --surface-1: var(--mist);
@@ -88,7 +91,7 @@
   --ink-fg: #000000;
   --fill: #d9d9de; /* 86% lightness: the brightest fill on a dark screen */
   --fill-fg: #0b0b10;
-  --bubble: #2a2a32; /* user bubble: an elevated neutral, a few steps above the black chat */
+  --bubble: #28205e; /* user bubble: a deep iris, a few steps above the chat panel; never a light card */
   --bubble-fg: #e8e8ea;
   --doc-paper: #d9d9de;
   --logo-ink: #ffffff;
@@ -98,6 +101,7 @@
   --glow-opacity: 0.32;
 
   --bg: var(--paper);
+  --canvas: #000000;
   --surface: var(--mist);
   --surface-0: #000000;
   --surface-1: #0b0b0f;

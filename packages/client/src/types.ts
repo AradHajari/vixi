@@ -124,6 +124,8 @@ export interface Session {
   devices?: SessionDeviceInfo[];
   /** The workspace this chat belongs to (control's index, workspaces contract C); null = none, absent = unknown. */
   workspace?: SessionWorkspace | null;
+  /** An agent's (or a background task's) own run: it lives under Agents / Tasks and is left out of the chat list. */
+  background?: boolean;
   [k: string]: unknown;
 }
 // ---------- Session devices (docs/handoffs/devices-live-contract.md A-C) ----------
@@ -313,6 +315,8 @@ export interface SessionActivity {
   devices?: SessionDeviceInfo[];
   /** The chat's workspace; null = none, absent = older control build. */
   workspace?: SessionWorkspace | null;
+  /** An agent's (or a background task's) own run (see Session.background). */
+  background?: boolean;
 }
 export const SESSION_ACTIVITY = "session.activity";
 /** WS frame `ch:"events", kind:"session.deleted"`: the instance no longer has this chat (deleted, archived or hidden). */
@@ -377,6 +381,7 @@ export function applySessionActivity(list: Session[], a: SessionActivity, now = 
   if (a.origin) patch.origin = a.origin;
   if (Array.isArray(a.devices)) patch.devices = a.devices;
   if (a.workspace !== undefined) patch.workspace = a.workspace ?? null;
+  if (a.background) patch.background = true;
   const i = list.findIndex((s) => s.id === a.sessionId);
   const reported = typeof a.lastActive === "number" && a.lastActive > 0 ? epochS(a.lastActive) : 0;
   if (isRunActive(a.runState)) patch.last_active = now / 1000;
@@ -411,6 +416,7 @@ export function fromControlRow(r: Record<string, unknown>): Session {
   if (typeof r.runState === "string") out.run_state = r.runState;
   if (r.runId !== undefined) out.run_id = (r.runId as string | null) ?? null;
   if (typeof r.lastSeq === "number") out.last_seq = r.lastSeq;
+  if (r.background === true) out.background = true;
   if (typeof la === "number") out.last_active = la / 1000;
   else if (typeof la === "string" && la) { const t = Date.parse(la); if (!Number.isNaN(t)) out.last_active = t / 1000; }
   return out;

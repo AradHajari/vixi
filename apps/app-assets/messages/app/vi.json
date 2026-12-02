@@ -3514,7 +3514,25 @@
         "askingCodex": "Đang nhờ Codex",
         "askedCodex": "Đã nhờ Codex",
         "askingCodingAgent": "Đang nhờ một trợ lý lập trình",
-        "askedCodingAgent": "Đã nhờ một trợ lý lập trình"
+        "askedCodingAgent": "Đã nhờ một trợ lý lập trình",
+        "deletingATodo": "Đang xóa việc cần làm",
+        "deletedATodo": "Đã xóa việc cần làm",
+        "suggestingTodoChanges": "Đang gợi ý thay đổi việc cần làm",
+        "suggestedTodoChanges": "Đã gợi ý thay đổi việc cần làm",
+        "creatingAnAgent": "Đang tạo tác nhân",
+        "createdAnAgent": "Đã tạo tác nhân",
+        "updatingAnAgent": "Đang cập nhật tác nhân",
+        "updatedAnAgent": "Đã cập nhật tác nhân",
+        "pausingAnAgent": "Đang tạm dừng tác nhân",
+        "pausedAnAgent": "Đã tạm dừng tác nhân",
+        "resumingAnAgent": "Đang tiếp tục tác nhân",
+        "resumedAnAgent": "Đã tiếp tục tác nhân",
+        "deletingAnAgent": "Đang xóa tác nhân",
+        "deletedAnAgent": "Đã xóa tác nhân",
+        "wakingAnAgent": "Đang đánh thức tác nhân",
+        "wokeAnAgent": "Đã đánh thức tác nhân",
+        "checkingYourAgents": "Đang xem tác nhân của bạn",
+        "checkedYourAgents": "Đã xem tác nhân của bạn"
       },
       "chatUi": {
         "workedFor": "Đã làm việc {duration}",
@@ -4286,7 +4304,9 @@
         "knows": "Những gì Vixi biết",
         "activity": "Hoạt động hôm nay",
         "calendar": "Lịch",
-        "automations": "Tự động hóa"
+        "automations": "Tự động hóa",
+        "tasks": "Nhiệm vụ",
+        "agents": "Tác nhân"
       },
       "account": {
         "label": "Tài khoản: {email}",
@@ -9319,6 +9339,461 @@
         "owner": "Chủ sở hữu",
         "member": "Thành viên",
         "saved": "Đã lưu"
+      }
+    },
+    "agents": {
+      "title": "Tác nhân",
+      "description": "Tác nhân làm việc cho bạn ở chế độ nền. Mỗi tác nhân có một nhiệm vụ riêng, tự kiểm tra định kỳ và báo cho bạn khi cần bạn.",
+      "new": "Tác nhân mới",
+      "listLabel": "Tác nhân",
+      "yours": "Tác nhân của bạn",
+      "loading": "Đang tải tác nhân",
+      "loadError": "Không thể tải tác nhân của bạn",
+      "loadOneError": "Không thể tải tác nhân này",
+      "retry": "Thử lại",
+      "emptyTitle": "Chưa có tác nhân nào",
+      "emptyBody": "Tác nhân là trợ lý với một nhiệm vụ, chẳng hạn theo dõi hộp thư của bạn. Nó tự thức dậy, làm việc và báo cho bạn khi cần bạn.",
+      "startFrom": "Bắt đầu từ",
+      "needsYou": "Cần bạn",
+      "needsYouNoQuestion": "Đang chờ câu trả lời của bạn.",
+      "open": "Mở",
+      "openChat": "Mở trò chuyện",
+      "openChatFor": "Mở trò chuyện của {what}",
+      "openRoutine": "Mở thói quen",
+      "noRole": "Chưa có vai trò",
+      "seePlans": "Xem các gói",
+      "notNow": "Để sau",
+      "planFull": "{count, plural, one {Gói của bạn có # tác nhân.} other {Gói của bạn có # tác nhân.}} Nâng cấp để thêm.",
+      "chipTitle": "Thói quen của {name}. Mở {name}.",
+      "status": {
+        "working": "Đang làm việc",
+        "needs_you": "Cần bạn",
+        "idle": "Rảnh",
+        "paused": "Tạm dừng"
+      },
+      "next": {
+        "paused": "Tạm dừng",
+        "capped": "Ngày mai",
+        "now": "Bây giờ",
+        "off": "Tắt"
+      },
+      "fact": {
+        "next": "Lần kiểm tra tiếp theo",
+        "checkin": "Kiểm tra định kỳ",
+        "tasks": "Nhiệm vụ",
+        "today": "Hôm nay"
+      },
+      "tasksOpen": "{count, plural, =0 {Không có} other {# đang mở}}",
+      "runsOf": "{used}/{limit}",
+      "runsOfLong": "{used}/{limit} lượt chạy",
+      "runsMeter": "{name}: số lượt chạy hôm nay so với giới hạn hằng ngày",
+      "workingOn": "Đang làm: {what}",
+      "started": "bắt đầu {when}",
+      "lastActive": "Hoạt động {when}",
+      "lastActiveNever": "Chưa hoạt động",
+      "neverTitle": "Chưa có gì",
+      "neverBody": "{name} chưa thức dậy lần nào.",
+      "cardPaused": "Đã tạm dừng. Không có gì chạy.",
+      "cardCapped": "Đã đạt giới hạn hằng ngày",
+      "pause": "Tạm dừng",
+      "resume": "Tiếp tục",
+      "pauseName": "Tạm dừng {name}",
+      "resumeName": "Tiếp tục {name}",
+      "pauseTitle": "Tạm dừng {name}?",
+      "pauseBody": "Tạm dừng sẽ dừng mọi việc nó đang làm: “{what}” dừng ngay. Kiểm tra định kỳ và thói quen sẽ chờ, còn nhiệm vụ của nó vẫn xếp hàng cho đến khi bạn cho tiếp tục.",
+      "paused": "{name} đang tạm dừng. Không có gì chạy cho đến khi bạn cho tiếp tục.",
+      "resumed": "{name} đã hoạt động trở lại",
+      "wake": "Đánh thức ngay",
+      "wakeHint": "Đánh thức để kiểm tra ngay bây giờ",
+      "woken": "{name} đang thức dậy",
+      "stop": "Dừng",
+      "stopHint": "Dừng việc đang làm ngay bây giờ. Tác nhân vẫn bật.",
+      "stopRun": "Dừng “{what}”",
+      "stopped": "Đã dừng. {name} vẫn bật.",
+      "nothingToStop": "Không có gì đang chạy",
+      "alreadyDone": "Đã hoàn thành trước đó",
+      "more": "Thêm",
+      "delete": "Xóa",
+      "deleteAgent": "Xóa tác nhân",
+      "deleteTitle": "Xóa {name}?",
+      "deleteBody": "{routines, plural, =0 {} one {Thói quen của nó sẽ bị xóa. } other {# thói quen của nó sẽ bị xóa. }}{tasks, plural, =0 {} one {Nhiệm vụ đang mở của nó sẽ trở lại với bạn. } other {# nhiệm vụ đang mở của nó sẽ trở lại với bạn. }}Ghi chú và lịch sử của nó cũng bị xóa. Bạn không thể hoàn tác.",
+      "deleted": "Đã xóa {name}",
+      "goneTitle": "Tác nhân này không còn nữa",
+      "goneBody": "Tác nhân đã bị xóa, hoặc liên kết đã cũ.",
+      "goneAction": "Tất cả tác nhân",
+      "pausedNote": "{name} đang tạm dừng. Kiểm tra định kỳ và thói quen sẽ chờ, còn nhiệm vụ của nó vẫn xếp hàng cho đến khi bạn cho tiếp tục.",
+      "needsNote": "{name} cần bạn:",
+      "capNote": "{name} đã đạt giới hạn hôm nay là {limit} lượt chạy. Ngày mai nó sẽ chạy lại, còn nhiệm vụ vẫn xếp hàng.",
+      "capAction": "Đổi giới hạn",
+      "kind": {
+        "checkin": "Kiểm tra định kỳ",
+        "task": "Nhiệm vụ",
+        "message": "Tin nhắn",
+        "routine": "Thói quen",
+        "manual": "Bạn đánh thức"
+      },
+      "tabsLabel": "Các mục",
+      "tab": {
+        "activity": "Hoạt động",
+        "tasks": "Nhiệm vụ",
+        "routines": "Thói quen",
+        "memory": "Bộ nhớ",
+        "settings": "Cài đặt"
+      },
+      "composerPlaceholder": "Giao việc cho {name}",
+      "composerHint": "Việc này sẽ thành nhiệm vụ {name} xử lý.",
+      "composerHintPaused": "{name} đang tạm dừng. Nó sẽ bắt đầu khi bạn cho tiếp tục.",
+      "composerHintCapped": "Giới hạn hôm nay đã hết. {name} sẽ bắt đầu vào ngày mai.",
+      "addTask": "Thêm nhiệm vụ",
+      "tell": "Chỉ cần nói",
+      "tellHint": "Gửi dưới dạng tin nhắn. {name} thức dậy ngay và trả lời trong cuộc trò chuyện.",
+      "tellPaused": "Hãy tiếp tục {name} để gửi tin nhắn",
+      "taskAdded": "Đã thêm vào nhiệm vụ của {name}",
+      "taskAddedPaused": "Đã thêm. {name} sẽ bắt đầu khi bạn cho tiếp tục.",
+      "seeTasks": "Xem nhiệm vụ",
+      "told": "Đã gửi. {name} đang xử lý.",
+      "activityEmpty": "Chưa có hoạt động",
+      "activityEmptyBody": "Mỗi lần {name} thức dậy, nó sẽ hiện ở đây cùng việc đã làm.",
+      "showMore": "Hiện thêm {count}",
+      "addRoutine": "Thêm thói quen",
+      "routinesEmpty": "Chưa có thói quen nào",
+      "routinesEmptyBody": "Thói quen đánh thức {name} theo lịch hoặc khi có việc xảy ra, như mỗi sáng hoặc khi có hóa đơn đến.",
+      "routinesLead": "Thói quen đánh thức {name} theo lịch hoặc khi có việc xảy ra.",
+      "routinesLeadPaused": "{name} đang tạm dừng nên các thói quen của nó chờ.",
+      "memoryLead": "{name} đọc các ghi chú này mỗi lần thức dậy và bổ sung khi học thêm. Bạn có thể sửa bất cứ điều gì.",
+      "memoryLabel": "Ghi chú của {name}",
+      "memoryPlaceholder": "Chưa có gì. Hãy viết điều {name} cần luôn ghi nhớ.",
+      "memorySaved": "Đã lưu ghi chú",
+      "memoryNewer": "{name} đã bổ sung ghi chú trong lúc bạn sửa. Lưu sẽ thay chúng bằng bản của bạn.",
+      "memoryLoad": "Tải bản mới nhất",
+      "memoryByAgent": "Viết lần cuối bởi {name} · {when}",
+      "memoryByYou": "Viết lần cuối bởi bạn · {when}",
+      "memoryNever": "Chưa có ghi chú",
+      "memoryCount": "{count}/{max} ký tự",
+      "save": "Lưu",
+      "saved": "Đã lưu",
+      "revert": "Hoàn nguyên",
+      "cancel": "Hủy",
+      "create": "Tạo tác nhân",
+      "created": "{name} đã sẵn sàng",
+      "newTitle": "Tác nhân mới",
+      "newDescription": "Chọn điểm xuất phát rồi biến nó thành của bạn. Bạn có thể đổi mọi thứ sau.",
+      "fallbackName": "Tác nhân của bạn",
+      "proOnly": "Pro",
+      "section": {
+        "who": "Nó là ai",
+        "what": "Nó làm gì",
+        "when": "Khi nào thức dậy",
+        "mode": "Việc nó được tự làm",
+        "where": "Kết quả gửi đến đâu"
+      },
+      "field": {
+        "name": "Tên",
+        "namePlaceholder": "Scout",
+        "emoji": "Emoji",
+        "emojiPick": "Dùng {emoji}",
+        "emojiOwn": "Hoặc tự nhập",
+        "role": "Vai trò",
+        "roleHint": "Một dòng nói nó dùng để làm gì.",
+        "rolePlaceholder": "Theo dõi hộp thư và đánh dấu những gì cần tôi",
+        "instructions": "Hướng dẫn",
+        "instructionsHint": "{name} đọc phần này mỗi lần thức dậy.",
+        "instructionsPlaceholder": "Nó nên làm gì, để ý điều gì và không bao giờ được làm gì khi chưa hỏi?",
+        "checkin": "Kiểm tra định kỳ",
+        "checkinHint": "Chỉ ban ngày, từ 7 giờ sáng đến 11 giờ đêm. Nó cũng thức dậy khi có nhiệm vụ, thói quen và tin nhắn.",
+        "dailyRuns": "Giới hạn hằng ngày",
+        "dailyRunsUnit": "lượt chạy mỗi ngày",
+        "dailyRunsHint": "Mỗi lần thức dậy đều được tính. Khi đạt giới hạn, {name} dừng đến ngày mai và báo bạn một lần. Tối đa {max}.",
+        "budget": "Giới hạn chi phí hằng ngày (không bắt buộc)",
+        "budgetHint": "Nó cũng dừng trong ngày khi các lượt chạy tốn chừng này.",
+        "noLimit": "Không giới hạn",
+        "deliver": "Gửi kết quả đến đâu",
+        "deliverHint": "Nơi {name} báo cho bạn việc đã làm."
+      },
+      "checkin": {
+        "off": "Tắt",
+        "m30": "Mỗi 30 phút",
+        "h1": "Mỗi giờ",
+        "h4": "Mỗi 4 giờ",
+        "d1": "Mỗi ngày một lần",
+        "custom": "Tùy chỉnh"
+      },
+      "mode": {
+        "manual": {
+          "label": "Luôn hỏi trước",
+          "hint": "Hỏi bạn trước mọi việc có thay đổi gì."
+        },
+        "smart": {
+          "label": "Thông minh",
+          "hint": "Tự làm những việc an toàn và hỏi trước những việc rủi ro."
+        },
+        "auto": {
+          "label": "Tự động",
+          "hint": "Tự làm mọi thứ và chỉ dừng khi bắt buộc."
+        },
+        "recommended": "Đề xuất",
+        "payments": "Thanh toán luôn cần bạn duyệt, ở mọi mức."
+      },
+      "problem": {
+        "name": "Hãy đặt tên cho nó.",
+        "emoji": "Dùng một emoji.",
+        "dailyRuns": "Giới hạn hằng ngày là một số từ 1 đến 200.",
+        "dailyRunsPlan": "Gói của bạn cho phép tối đa {max} lượt chạy mỗi ngày.",
+        "budget": "Giới hạn chi phí nằm trong khoảng $0,10 đến $1.000."
+      },
+      "tpl": {
+        "inbox": {
+          "name": "Trợ lý hộp thư",
+          "sub": "Đánh dấu việc cần bạn và soạn sẵn thư trả lời.",
+          "role": "Theo dõi hộp thư và đánh dấu những gì cần tôi",
+          "instructions": "Khi thức dậy, hãy kiểm tra hộp thư của tôi. Cho tôi biết những email cần tôi trả lời, soạn thư trả lời ngắn cho các câu hỏi đơn giản và lưu trữ bản tin tôi không bao giờ mở. Không gửi bất cứ thứ gì khi chưa hỏi tôi."
+        },
+        "brief": {
+          "name": "Tóm tắt buổi sáng",
+          "sub": "Một ngày của bạn trong một phút, mỗi sáng.",
+          "role": "Gửi tôi bản tóm tắt ngắn mỗi sáng",
+          "instructions": "Mỗi sáng, hãy cho tôi biết ngày của tôi thế nào: cuộc họp, nhiệm vụ đến hạn hôm nay, email cần tôi và thời tiết. Giữ ngắn gọn để đọc trong một phút."
+        },
+        "bills": {
+          "name": "Hóa đơn & gói đăng ký",
+          "sub": "Nhắc bạn trước khi có gì đến hạn.",
+          "role": "Giữ hóa đơn và gói đăng ký của tôi gọn gàng",
+          "instructions": "Giữ danh sách hóa đơn và gói đăng ký của tôi. Báo tôi một tuần trước khi có gì đến hạn hoặc gia hạn, và chỉ ra những gói tôi không dùng nữa. Không thanh toán hay hủy gì khi chưa hỏi tôi."
+        },
+        "research": {
+          "name": "Trợ lý nghiên cứu",
+          "sub": "Theo dõi chủ đề của bạn và báo điều mới.",
+          "role": "Theo dõi các chủ đề tôi quan tâm",
+          "instructions": "Theo dõi giúp tôi các chủ đề này: (viết chủ đề của bạn ở đây). Khi thấy điều mới đáng để tâm, hãy báo tôi vài dòng kèm liên kết. Im lặng nếu không có gì mới."
+        },
+        "travel": {
+          "name": "Trợ lý du lịch",
+          "sub": "So sánh lựa chọn và theo dõi giá.",
+          "role": "Lên kế hoạch chuyến đi và theo dõi giá cho tôi",
+          "instructions": "Giúp tôi lên kế hoạch các chuyến đi. So sánh chuyến bay và chỗ ở, chuẩn bị sẵn các lựa chọn tốt nhất và theo dõi giá các chuyến tôi đã lưu. Hỏi tôi trước khi đặt bất cứ thứ gì."
+        },
+        "blank": {
+          "name": "Trống",
+          "sub": "Bắt đầu từ con số không."
+        }
+      },
+      "routine": {
+        "newTitle": "Thói quen mới",
+        "newDescription": "{name} chạy nó với vai trò, hướng dẫn và ghi chú của mình.",
+        "agent": "Tác nhân",
+        "runsAs": "{name} chạy nó với vai trò, hướng dẫn và ghi chú của mình."
+      },
+      "card": {
+        "open": "Mở",
+        "openAgents": "Mở Tác nhân",
+        "seeAll": "Xem cả {count}",
+        "gone": "Tác nhân này đã bị xóa"
+      }
+    },
+    "tasks": {
+      "title": "Nhiệm vụ",
+      "lead": {
+        "open": "{count, plural, =0 {Không có gì đang mở} one {# nhiệm vụ đang mở} other {# nhiệm vụ đang mở}}",
+        "withAi": "{count, plural, one {# nhiệm vụ đang mở} other {# nhiệm vụ đang mở}} · {ai, plural, one {# do Vixi hoặc tác nhân xử lý} other {# do Vixi và các tác nhân của bạn xử lý}}"
+      },
+      "openTasks": "Nhiệm vụ đang mở",
+      "loading": "Đang tải nhiệm vụ của bạn",
+      "loadError": "Không thể tải nhiệm vụ của bạn.",
+      "retry": "Thử lại",
+      "cancel": "Hủy",
+      "save": "Lưu",
+      "allDone": "Hôm nay đã xong hết",
+      "views": {
+        "label": "Chế độ xem",
+        "today": "Hôm nay",
+        "upcoming": "Sắp tới",
+        "all": "Tất cả",
+        "done": "Đã xong"
+      },
+      "lists": {
+        "label": "Danh sách",
+        "all": "Tất cả danh sách",
+        "options": "Tùy chọn danh sách",
+        "new": "Danh sách mới",
+        "newTitle": "Danh sách mới",
+        "create": "Tạo danh sách",
+        "rename": "Đổi tên “{name}”",
+        "renameTitle": "Đổi tên danh sách",
+        "name": "Tên danh sách",
+        "namePlaceholder": "Ví dụ: Nhà",
+        "taken": "Bạn đã có danh sách với tên này.",
+        "makeDefault": "Đặt làm mặc định",
+        "defaultHint": "Nhiệm vụ mới sẽ vào đây trừ khi bạn chọn danh sách khác.",
+        "isDefault": "Danh sách mặc định"
+      },
+      "add": {
+        "label": "Thêm nhiệm vụ",
+        "today": "Thêm nhiệm vụ cho hôm nay",
+        "upcoming": "Thêm nhiệm vụ cho ngày mai, hoặc nêu một ngày",
+        "all": "Thêm nhiệm vụ"
+      },
+      "sections": {
+        "overdue": "Quá hạn",
+        "today": "Hôm nay",
+        "vixi": "Cùng Vixi và tác nhân",
+        "upcoming": "Sắp tới",
+        "anytime": "Bất cứ lúc nào",
+        "doneToday": "Xong hôm nay",
+        "doneYesterday": "Xong hôm qua",
+        "doneEarlier": "Trước đó"
+      },
+      "empty": {
+        "today": {
+          "title": "Hôm nay không có gì",
+          "body": "Thêm nhiệm vụ ở trên, hoặc nhờ Vixi lên kế hoạch cho ngày của bạn."
+        },
+        "upcoming": {
+          "title": "Chưa có gì sắp tới",
+          "body": "Nhiệm vụ có ngày sau hôm nay sẽ hiện ở đây."
+        },
+        "all": {
+          "title": "Không có nhiệm vụ đang mở",
+          "body": "Thêm ở trên, hoặc cứ nói với Vixi việc cần làm."
+        },
+        "done": {
+          "title": "Chưa có gì xong",
+          "body": "Nhiệm vụ bạn hoàn thành sẽ hiện ở đây."
+        },
+        "cleared": {
+          "title": "Hôm nay đã xong hết",
+          "body": "{count, plural, one {Hôm nay đã xong # nhiệm vụ.} other {Hôm nay đã xong # nhiệm vụ.}}"
+        },
+        "inList": "Không có gì trong “{list}”."
+      },
+      "day": {
+        "today": "Hôm nay",
+        "tomorrow": "Ngày mai",
+        "yesterday": "Hôm qua",
+        "nextWeek": "Tuần sau",
+        "pick": "Chọn ngày…",
+        "none": "Không có ngày"
+      },
+      "priority": {
+        "0": "Không ưu tiên",
+        "1": "Thấp",
+        "2": "Trung bình",
+        "3": "Cao"
+      },
+      "repeat": {
+        "none": "Không lặp lại",
+        "daily": "Mỗi ngày",
+        "weekdays": "Mỗi ngày trong tuần",
+        "weekly": "Mỗi tuần",
+        "monthly": "Mỗi tháng",
+        "yearly": "Mỗi năm",
+        "custom": "Lặp lại tùy chỉnh"
+      },
+      "owner": {
+        "label": "Người phụ trách",
+        "me": "Tôi",
+        "vixi": "Vixi",
+        "vixiHint": "Vixi sẽ làm và báo lại kết quả cho bạn.",
+        "agent": "một tác nhân",
+        "paused": "Tạm dừng",
+        "newAgent": "Tạo tác nhân"
+      },
+      "status": {
+        "queued": "Đang chờ",
+        "running": "Đang làm việc",
+        "needs_input": "Cần bạn",
+        "failed": "Thất bại",
+        "done": "Đã xong",
+        "paused": "Tác nhân đã tạm dừng",
+        "capped": "Chờ đến ngày mai",
+        "starts": "Bắt đầu {day}"
+      },
+      "ai": {
+        "openChat": "Mở trò chuyện",
+        "retry": "Thử lại",
+        "takeBack": "Nhận lại",
+        "markDone": "Đánh dấu xong"
+      },
+      "check": "Đánh dấu “{title}” đã xong",
+      "uncheck": "Đánh dấu “{title}” chưa xong",
+      "carriedOver": "Chuyển từ trước",
+      "notSaved": "Chưa lưu",
+      "steps": "{done}/{total}",
+      "schedule": "Lên lịch “{title}”",
+      "scheduleShort": "Lên lịch",
+      "delete": "Xóa “{title}”",
+      "edit": {
+        "open": "Sửa “{title}”",
+        "close": "Đóng",
+        "title": "Tiêu đề",
+        "notes": "Ghi chú",
+        "notesPlaceholder": "Thêm ghi chú",
+        "details": "Chi tiết",
+        "day": "Ngày",
+        "noDay": "Không có ngày",
+        "priority": "Mức ưu tiên",
+        "repeat": "Lặp lại",
+        "list": "Danh sách",
+        "owner": "Người phụ trách",
+        "subtasks": "Các bước",
+        "subtaskTitle": "Bước",
+        "addSubtask": "Thêm bước",
+        "remove": "Xóa",
+        "removeSubtask": "Xóa “{title}”",
+        "delete": "Xóa"
+      },
+      "suggest": {
+        "title": "Vixi gợi ý",
+        "accept": "Chấp nhận",
+        "dismiss": "Bỏ qua",
+        "acceptAll": "Chấp nhận tất cả",
+        "acceptThis": "Chấp nhận: {what}",
+        "dismissThis": "Bỏ qua: {what}",
+        "showAll": "Hiện cả {count}",
+        "showFewer": "Hiện ít hơn",
+        "what": {
+          "add": "Thêm “{title}”",
+          "update": "Đổi “{title}”",
+          "complete": "Đánh dấu “{title}” đã xong",
+          "delete": "Xóa “{title}”"
+        },
+        "applied": {
+          "add": "Đã thêm “{title}”",
+          "update": "Đã đổi “{title}”",
+          "complete": "Đã đánh dấu “{title}” xong",
+          "delete": "Đã xóa “{title}”"
+        },
+        "appliedAll": "{count, plural, one {Đã áp dụng # gợi ý} other {Đã áp dụng # gợi ý}}",
+        "fact": {
+          "rename": "Đổi tên thành “{title}”",
+          "due": "Hạn {day}",
+          "planned": "{day}",
+          "noDay": "Không có ngày",
+          "priority": {
+            "0": "Không ưu tiên",
+            "1": "Ưu tiên thấp",
+            "2": "Ưu tiên trung bình",
+            "3": "Ưu tiên cao"
+          },
+          "owner": "Giao cho {name}",
+          "ownerMe": "Trả lại cho bạn",
+          "list": "Chuyển sang {name}",
+          "notes": "Thêm ghi chú"
+        }
+      },
+      "agent": {
+        "add": "Thêm nhiệm vụ cho {name}",
+        "open": "Mở",
+        "recent": "Vừa xong gần đây",
+        "empty": "{name} chưa có nhiệm vụ nào. Thêm ở trên."
+      },
+      "card": {
+        "deleted": "Đã xóa",
+        "undo": "Hoàn tác",
+        "undone": "Đã khôi phục",
+        "suggestions": "{count, plural, one {# gợi ý cho nhiệm vụ của bạn} other {# gợi ý cho nhiệm vụ của bạn}}",
+        "suggestionsSub": "Sẽ không có gì thay đổi cho đến khi bạn chấp nhận.",
+        "handled": "Xong hết rồi. Không còn gì để xem lại.",
+        "openTasks": "Nhiệm vụ đang mở"
       }
     }
   }

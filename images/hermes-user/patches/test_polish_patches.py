@@ -57,7 +57,7 @@ def patched(tmp_path_factory):
 
 
 def _upstream():
-    if not (REPO / "agent/tool_progress_relay.py").exists():
+    if not (REPO / "tools/context.py").exists():
         pytest.skip("upstream working tree not available")
     if str(REPO) not in sys.path:
         sys.path.insert(1, str(REPO))
@@ -81,7 +81,7 @@ def test_all_patches_apply_and_compile_at_the_pinned_sha(patched):
     # the legacy thinking echo stays dropped
     assert 'event_type == "reasoning.available"' not in branch
     assert api.index('"/api/sessions/search"') < api.index('"/api/sessions/{session_id}", self._handle_get_session')
-    assert '**({"cost": cost} if cost else {})' in (patched / "tools/approval_prompt.py").read_text()
+    assert '**({"cost": cost} if cost else {})' in (patched / "approval/prompt.py").read_text()
 
 
 # ------------------------------------------------------------------ p01: tool.progress (real relay)
@@ -89,7 +89,7 @@ def test_all_patches_apply_and_compile_at_the_pinned_sha(patched):
 def test_relay_progress_projects_onto_the_session_stream_shape():
     _upstream()
     import vixi_events
-    from agent.tool_progress_relay import bound_tool_progress, current_tool_progress
+    from tools.context import bound_tool_progress, current_tool_progress
 
     seen: list[dict] = []
 
@@ -126,10 +126,11 @@ def test_progress_without_total_has_no_percent_and_secrets_are_redacted():
 
 def test_spend_limit_prompt_carries_the_cost_on_the_gateway_approval(patched, monkeypatch):
     _upstream()
-    import tools.approval_context  # noqa: F401 - real package first, patched modules in its place below
-    prompt = _load("tools.approval_prompt", patched / "tools/approval_prompt.py")
-    handlers = _load("tools.mcp_tool_handlers", patched / "tools/mcp_tool_handlers.py")
-    from tools import mcp_tool_costs as costs
+    import approval.context  # noqa: F401 - real package first, patched modules in its place below
+    import tools.mcp  # noqa: F401
+    prompt = _load("approval.prompt", patched / "approval/prompt.py")
+    handlers = _load("tools.mcp.handlers", patched / "tools/mcp/handlers.py")
+    from tools.mcp import costs
 
     captured: list[dict] = []
     monkeypatch.setattr(prompt._ctx, "get_current_session_key", lambda *a, **k: "run_1")
@@ -158,14 +159,16 @@ def test_spend_limit_prompt_carries_the_cost_on_the_gateway_approval(patched, mo
     assert "cost" not in captured[0]                      # no cost declared: the approval is exactly upstream's
 
 
-# ------------------------------------------------------------------ p11: FTS search route (real SessionDB)
+# ------------------------------------------------------------------ p11: FTS search route (real store)
 
 def test_session_search_finds_chats_by_message_text_with_upstream_fts(tmp_path):
     _upstream()
     import vixi_session_search as vss
     from hermes_state import SessionDB
+    from vixi_events import legacy_db
 
-    db = SessionDB(db_path=tmp_path / "state.db")
+    facade = SessionDB(db_path=tmp_path / "state.db")
+    db = legacy_db(facade._store)
     try:
         db.create_session("s_trip", "api_server")
         db.set_session_title("s_trip", "Weekend plans")
@@ -191,4 +194,4 @@ def test_session_search_finds_chats_by_message_text_with_upstream_fts(tmp_path):
         assert vss.search(db, "   ") == [] and vss.search(db, "zebra") == []
         assert vss.prefix_query('"exact phrase" deploy* nimb') == '"exact phrase" deploy* nimb*'
     finally:
-        db.close()
+        facade.close()

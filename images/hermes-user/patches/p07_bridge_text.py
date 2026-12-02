@@ -14,8 +14,9 @@ from pathlib import Path
 
 from install import edit, must_contain
 
-SEARCH = "tools/tool_search.py"
-VALIDATION = "tools/tool_search_validation.py"
+# tools/tool_search.py and tools/tool_search_validation.py were merged into tools/deferral.py (old names are shims).
+SEARCH = "tools/deferral.py"
+VALIDATION = "tools/deferral.py"
 
 SEARCH_OLD = ('        + "Send one keyword query per capability you need; returns matching tool names "\n'
               '        f"and descriptions. Then `{TOOL_DESCRIBE_NAME}` loads schemas and `{TOOL_CALL_NAME}` "\n'

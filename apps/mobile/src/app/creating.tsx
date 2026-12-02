@@ -10,7 +10,7 @@ import { hermes } from "@/lib/hermes";
 import { queueLine } from "@/lib/instance";
 import { askPushWhileQueued } from "@/lib/push";
 import { refreshAll, refreshMe, setState, useStore } from "@/lib/store";
-import { borderW, colors, radius, space, type, themed } from "@/theme";
+import { colors, depth, radius, space, themed, type } from "@/theme";
 import { DURATION, easeOut, motion, REDUCED_MOTION } from "@/lib/motion";
 import { CONTINUE_AFTER_MS } from "@/lib/onboarding";
 
@@ -117,7 +117,7 @@ export default function Creating() {
 const styles = themed(() => StyleSheet.create({
   wrap: { flex: 1, backgroundColor: colors.bg, alignItems: "center", justifyContent: "center", padding: space(6) },
   col: { width: "100%", maxWidth: 400 },
-  card: { marginTop: space(8), backgroundColor: colors.surface, borderRadius: radius.lg, borderWidth: borderW, borderColor: colors.border, paddingHorizontal: space(4), paddingVertical: space(3) },
+  card: { marginTop: space(8), backgroundColor: colors.surface, borderRadius: radius.lg, ...(depth.e1 as object), paddingHorizontal: space(4), paddingVertical: space(3) },
   track: { height: 3, borderRadius: radius.full, backgroundColor: colors.hover, overflow: "hidden", marginTop: space(1), marginBottom: space(2) },
   bar: { height: 3, width: "100%", borderRadius: radius.full, backgroundColor: colors.accent, transformOrigin: "left" },
   step: { flexDirection: "row", alignItems: "center", gap: space(3), minHeight: 44 },

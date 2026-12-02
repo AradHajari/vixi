@@ -226,6 +226,8 @@ export function describeTool(name: string, args?: Record<string, unknown> | null
     case "todo_add": return { category: "todo", icon: "list", ...v("Adding a todo", "Added a todo", clip(str(a.title))) };
     case "todo_update": return { category: "todo", icon: "list", ...v("Updating a todo", "Updated a todo", clip(str(a.title))) };
     case "todo_complete": return { category: "todo", icon: "list", ...v("Checking off a todo", "Checked off a todo", clip(str(a.title))) };
+    case "todo_delete": return { category: "todo", icon: "list", ...v("Deleting a todo", "Deleted a todo", clip(str(a.title))) };
+    case "todo_suggest": return { category: "todo", icon: "list", ...v("Suggesting todo changes", "Suggested todo changes") };
     case "todo_plan_day": return { category: "todo", icon: "calendar", ...v("Planning your day", "Planned your day") };
     case "automation_create": return { category: "automation", icon: "clock", ...v("Setting up an automation", "Set up an automation", clip(str(a.name))) };
     case "automation_list": return { category: "automation", icon: "clock", ...v("Checking your automations", "Checked your automations") };
@@ -237,6 +239,20 @@ export function describeTool(name: string, args?: Record<string, unknown> | null
     case "automation_cancel": return { category: "automation", icon: "clock", ...v("Stopping an automation run", "Stopped an automation run", clip(str(a.name))) };
     case "automation_test": return { category: "automation", icon: "clock", ...v("Testing a trigger", "Tested a trigger") };
     case "todo_view": return { category: "todo", icon: "list", ...v("Checking your todos", "Checked your todos") };
+    // Personal agents (docs/AGENTS.md §5): one tool, the wording follows its action.
+    case "agent_manage": {
+      const who = clip(str(a.agent) ?? str(a.name));
+      switch (str(a.action)) {
+        case "create": return { category: "agent", icon: "sparkle", ...v("Creating an agent", "Created an agent", clip(str(a.name))) };
+        case "update": return { category: "agent", icon: "sparkle", ...v("Updating an agent", "Updated an agent", who) };
+        case "pause": return { category: "agent", icon: "sparkle", ...v("Pausing an agent", "Paused an agent", who) };
+        case "resume": return { category: "agent", icon: "sparkle", ...v("Resuming an agent", "Resumed an agent", who) };
+        case "delete": return { category: "agent", icon: "sparkle", ...v("Deleting an agent", "Deleted an agent", who) };
+        case "run": return { category: "agent", icon: "sparkle", ...v("Waking an agent", "Woke an agent", who) };
+        case "remember": return { category: "memory", icon: "brain", ...v("Saving to memory", "Saved to memory") };
+        default: return { category: "agent", icon: "sparkle", ...v("Checking your agents", "Checked your agents", who) };
+      }
+    }
     // Workspaces (docs/handoffs/workspaces-contract.md B): groups of chats about one ongoing task.
     case "workspace_view": return { category: "memory", icon: "list", ...v("Checking the workspace", "Checked the workspace") };
     case "workspace_update": return { category: "memory", icon: "brain", ...v("Updating the workspace notes", "Updated the workspace notes") };

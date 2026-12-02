@@ -1,8 +1,9 @@
-/* Drop overlay (DropZone): a dimmed card while files hover over the area. */
-.drop-overlay { transition: opacity 0.18s ease; }
+/* Drop overlay (DropZone): an accent-tinted glass card over the dimmed area while files hover. */
+.drop-overlay { transition: opacity var(--t-2) ease; }
 .drop-overlay[data-on="false"] { opacity: 0; pointer-events: none; }
-.drop-overlay-card { transition: transform 0.24s var(--ease-tavix); }
+.drop-overlay-card { background: linear-gradient(var(--accent-soft), var(--accent-soft)) var(--float); box-shadow: var(--e-3); transition: transform var(--t-3) var(--ease-spring); }
 .drop-overlay[data-on="false"] .drop-overlay-card { transform: scale(0.97); }
+.drop-overlay-card > .tile { background: var(--float); box-shadow: var(--e-1); }
 
 @media (prefers-reduced-motion: reduce) {
   .drop-overlay, .drop-overlay-card { transition: none; }

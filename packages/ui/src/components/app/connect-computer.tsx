@@ -80,8 +80,11 @@ const WAIT_LIMITED_MS = 30_000;
 
 /** One click: the desktop app pairs itself; from the web the Vixi app is opened (tavix://) and does it. The card turns connected on its own. */
 /** `onStart` runs first on each click (Devices snapshots the computers online then); `isConnected` is polled until true. */
-export function ConnectThisComputer({ isConnected, onConnected, onStart, hints }: { isConnected: () => Promise<boolean>; onConnected: () => void; onStart?: () => Promise<void>; hints?: ConnectHints }) {
+/** `row`: one quiet group row (Devices): "This computer", the app link under it, a small Connect at the end. */
+export function ConnectThisComputer({ isConnected, onConnected, onStart, hints, row = false }: { isConnected: () => Promise<boolean>; onConnected: () => void; onStart?: () => Promise<void>; hints?: ConnectHints; row?: boolean }) {
   const t = useT("app.connections.computer");
+  const tc = useT("app.connections");
+  const tl = useT("app.settings.localRunner");
   const host = getHost();
   const [waiting, setWaiting] = useState(false);
   const [missing, setMissing] = useState(false);
@@ -148,21 +151,48 @@ export function ConnectThisComputer({ isConnected, onConnected, onStart, hints }
       if (need !== null) setUpgrade(need); else setErr(errorMessage(e));
     }
   }
+  const getApp = !host.connectThisComputer && !missing && !waiting && <a className="link" href="/downloads" target="_blank" rel="noopener noreferrer">{t("getApp")}</a>;
+  const waitingText = waiting && (host.connectThisComputer ? t("waitingApp") : t("waitingWeb"));
+  const alreadyNote = already && (
+    <p className="field-help !mt-0 text-center !text-text" role="status" data-testid="connect-already" data-sure={already.sure || undefined}>
+      {already.sure
+        ? tf(t, "alreadyConnected", "This computer is already connected as {name}.", { name: already.name })
+        : tf(t, "maybeConnected", "If this computer is {name}, it is already connected. Nothing more to do.", { name: already.name })}
+    </p>
+  );
+  const upgradeNote = upgrade !== null && (hintsRef.current?.renderUpgrade?.(upgrade) ?? <ErrorBox>{upgrade || tf(t, "limit", "Your plan includes one computer. Upgrade to add another.")}</ErrorBox>);
+  if (row) {
+    return (
+      <div data-testid="connect-this-computer">
+        <div className="group-row">
+          <span aria-hidden className="tile dev-tile-ink"><Icon name="laptop" className="" /></span>
+          <span className="pg-row-text">
+            <span className="group-title">{tl("title")}</span>
+            {waitingText ? <span className="group-detail" role="status">{waitingText}</span> : getApp && <span className="group-detail">{getApp}</span>}
+          </span>
+          {/* The words on the button are short; its name stays the full "Connect this computer". */}
+          <span className="pg-row-end"><button type="button" className="btn btn-secondary btn-sm" aria-label={t("button")} title={t("button")} disabled={waiting} onClick={go}>{waiting && <Spinner />}{tc("connect")}</button></span>
+        </div>
+        {(already || upgrade !== null || missing || err) && (
+          <div className="cn-flow dev-connect-notes">
+            {alreadyNote}
+            {upgradeNote}
+            {missing && <InstallGuide />}
+            {err && <ErrorBox>{err}</ErrorBox>}
+          </div>
+        )}
+      </div>
+    );
+  }
   return (
     <div className="cn-flow" data-testid="connect-this-computer">
       {/* Once the install guide shows, its Download is the one primary action. */}
       <button type="button" className={cx("btn btn-lg btn-block", missing ? "btn-secondary" : "btn-primary")} disabled={waiting} onClick={go}>{waiting ? <Spinner /> : <Icon name="laptop" className="size-4" />}{t("button")}</button>
-      {waiting && <p className="field-help !mt-0 text-center" role="status">{host.connectThisComputer ? t("waitingApp") : t("waitingWeb")}</p>}
-      {already && (
-        <p className="field-help !mt-0 text-center !text-text" role="status" data-testid="connect-already" data-sure={already.sure || undefined}>
-          {already.sure
-            ? tf(t, "alreadyConnected", "This computer is already connected as {name}.", { name: already.name })
-            : tf(t, "maybeConnected", "If this computer is {name}, it is already connected. Nothing more to do.", { name: already.name })}
-        </p>
-      )}
-      {upgrade !== null && (hintsRef.current?.renderUpgrade?.(upgrade) ?? <ErrorBox>{upgrade || tf(t, "limit", "Your plan includes one computer. Upgrade to add another.")}</ErrorBox>)}
+      {waitingText && <p className="field-help !mt-0 text-center" role="status">{waitingText}</p>}
+      {alreadyNote}
+      {upgradeNote}
       {missing && <InstallGuide />}
-      {!host.connectThisComputer && !missing && !waiting && <p className="field-help !mt-0 text-center"><a className="link" href="/downloads" target="_blank" rel="noopener noreferrer">{t("getApp")}</a></p>}
+      {getApp && <p className="field-help !mt-0 text-center">{getApp}</p>}
       {err && <ErrorBox>{err}</ErrorBox>}
     </div>
   );

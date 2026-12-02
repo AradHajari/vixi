@@ -102,7 +102,7 @@ export function HoldToApprove({ label = "Hold to approve", prompt, biometric = t
 }
 
 const styles = themed(() => StyleSheet.create({
-  wrap: { minHeight: height.lg, borderRadius: radius.field, backgroundColor: colors.fill, overflow: "hidden", justifyContent: "center" },
+  wrap: { minHeight: height.lg, borderRadius: radius.full, backgroundColor: colors.fill, overflow: "hidden", justifyContent: "center" },
   compact: { minHeight: height.md, borderRadius: radius.md },
   // The sweep: a lighter veil over ink in light, a darker one over the soft fill in dark.
   fill: { position: "absolute", left: 0, top: 0, bottom: 0, backgroundColor: isDark ? "rgba(0,0,0,0.14)" : "rgba(255,255,255,0.22)" },

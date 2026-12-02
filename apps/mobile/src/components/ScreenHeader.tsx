@@ -11,10 +11,10 @@ import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-na
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { DURATION, REDUCED_MOTION } from "@/lib/motion";
 import { openDrawer } from "@/lib/drawer";
-import { colors, font, height, size, space, themed, weight } from "@/theme";
+import { colors, font, height, radius, size, space, themed, weight } from "@/theme";
 import { CHROME_MAX_SCALE, IconButton, Press, hitSlopFor } from "./ui";
 
-function Bar({ left, title, titleNode, right, scrolled = true, showTitle = true, testID }: { left: ReactNode; title?: string; titleNode?: ReactNode; right?: ReactNode; scrolled?: boolean; showTitle?: boolean; testID?: string }) {
+function Bar({ left, title, titleNode, right, scrolled = true, showTitle = true, testID, surface }: { left: ReactNode; title?: string; titleNode?: ReactNode; right?: ReactNode; scrolled?: boolean; showTitle?: boolean; testID?: string; surface?: string }) {
   const insets = useSafeAreaInsets();
   const line = useSharedValue(scrolled ? 1 : 0);
   const shown = useSharedValue(showTitle ? 1 : 0);
@@ -23,7 +23,7 @@ function Bar({ left, title, titleNode, right, scrolled = true, showTitle = true,
   const lineStyle = useAnimatedStyle(() => ({ opacity: line.value }));
   const titleStyle = useAnimatedStyle(() => ({ opacity: shown.value, transform: [{ translateY: (1 - shown.value) * 4 }] }));
   return (
-    <View style={[styles.header, { paddingTop: insets.top }]} testID={testID}>
+    <View style={[styles.header, { paddingTop: insets.top }, surface ? { backgroundColor: surface } : null]} testID={testID}>
       <View style={styles.bar}>
         <View style={styles.side}>{left}</View>
         <Animated.View style={[styles.mid, titleStyle]} accessibilityElementsHidden={!showTitle} importantForAccessibility={showTitle ? "auto" : "no-hide-descendants"}>
@@ -55,23 +55,24 @@ export function NewChatButton({ testID = "new-session" }: { testID?: string }) {
 }
 
 /** Header of a top-level screen: drawer button, title (shown once `scrolled`, or always when no large title is used), actions. */
-export function TabHeader({ title, titleNode, right, scrolled, largeTitle = true }: {
+export function TabHeader({ title, titleNode, right, scrolled, largeTitle = true, surface }: {
   title?: string; /** A custom centre (the chat title with its badges). */ titleNode?: ReactNode;
   /** Right-side actions; defaults to New chat. Pass `null` for none. */ right?: ReactNode;
   /** From `useScrolled()`: shows the hairline, and the small title when the page has a large one. */ scrolled?: boolean;
   /** The page shows a large `PageTitle` in its content (the small title waits until it scrolls away). */ largeTitle?: boolean;
+  /** The bar's colour when the screen is not on the canvas (the chat is paper). */ surface?: string;
 }) {
-  return <Bar left={<DrawerButton />} title={title} titleNode={titleNode} right={right === undefined ? <NewChatButton /> : right} scrolled={!!scrolled} showTitle={!largeTitle || !!scrolled} testID="tab-header" />;
+  return <Bar left={<DrawerButton />} title={title} titleNode={titleNode} right={right === undefined ? <NewChatButton /> : right} scrolled={!!scrolled} showTitle={!largeTitle || !!scrolled} testID="tab-header" surface={surface} />;
 }
 
 /** Back chevron + a centred title for pushed (non-tab) screens, like an iOS navigation bar. */
-export function ScreenHeader({ title, right, fallback = "/settings", scrolled = true, largeTitle = false, backTestID = "screen-back" }: {
+export function ScreenHeader({ title, right, fallback = "/settings", scrolled = true, largeTitle = false, backTestID = "screen-back", surface }: {
   title: string; right?: ReactNode; fallback?: "/settings" | "/inbox" | "/sessions" | "/"; scrolled?: boolean;
-  /** The page shows a large `PageTitle` in its content: the small title fades in once that has scrolled away. */ largeTitle?: boolean; backTestID?: string;
+  /** The page shows a large `PageTitle` in its content: the small title fades in once that has scrolled away. */ largeTitle?: boolean; backTestID?: string; surface?: string;
 }) {
   const router = useRouter();
   return (
-    <Bar scrolled={scrolled} showTitle={!largeTitle || scrolled} title={title} right={right}
+    <Bar scrolled={scrolled} showTitle={!largeTitle || scrolled} title={title} right={right} surface={surface}
       left={(
         <Press onPress={() => (router.canGoBack() ? router.back() : router.replace(fallback))} hitSlop={hitSlopFor(36)} testID={backTestID} accessibilityLabel="Back" scale={0.92} style={styles.iconBtn}>
           <Ionicons name="chevron-back" size={24} color={colors.text} style={I18nManager.isRTL ? { transform: [{ scaleX: -1 }] } : undefined} />
@@ -86,6 +87,6 @@ const styles = themed(() => StyleSheet.create({
   side: { minWidth: 76, flexDirection: "row", alignItems: "center", gap: space(1) },
   mid: { flex: 1, minWidth: 0, alignItems: "center", justifyContent: "center" },
   title: { fontSize: size.input, fontWeight: weight.semibold, letterSpacing: -0.2, color: colors.text, fontFamily: font.text, textAlign: "center" },
-  iconBtn: { width: 36, height: 36, borderRadius: 10, alignItems: "center", justifyContent: "center" },
+  iconBtn: { width: 36, height: 36, borderRadius: radius.full, alignItems: "center", justifyContent: "center" },
   line: { height: StyleSheet.hairlineWidth, backgroundColor: colors.border },
 }));

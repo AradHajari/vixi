@@ -10,7 +10,7 @@ import { errorMessage, getHermes, needsUpdate, type Hermes } from "../lib/hermes
 import { authErrorField, authErrorKey, countdown, isFullEmail, retryAfterSec, type AuthErrorKey, type AuthField } from "../lib/auth-errors";
 import { authNext, isInviteNext, personalPlan, switchQuery, workIntent } from "../lib/work-intent";
 import { ServerControl } from "./server-picker";
-import { VixiMark } from "./brand/logo";
+import { Vixi } from "./brand/vixi";
 import { useLocalizedHref, useT } from "./i18n/provider";
 import { OAUTH_EDU_ROLE_KEY, PICKABLE_ROLES, finishAuth, forRedirect, roleFromParams, type PickableRole } from "../lib/edu-signup";
 import { usePlanCopy } from "./plan-cards";
@@ -367,8 +367,9 @@ export function AuthForm({ mode }: { mode: "signin" | "signup" }) {
 
   return (
     <div className="au">
+      <div className="au-card">
       <header className="au-head">
-        <VixiMark size={40} />
+        <Vixi state="wave" size={88} priority />
         {work && <p className="au-eyebrow" data-testid="work-intent">{t("work.eyebrow", { plan: t(`work.plans.${work.tier}`) })}</p>}
         <h1 className="au-title">{method === "reset" ? f("reset.title") : title}</h1>
         <p className="au-sub" key={method === "reset" ? "reset" : method === "sso" ? "sso" : "main"} data-testid={method === "reset" ? "reset-password" : method === "sso" ? "sso-help" : undefined}>
@@ -499,10 +500,11 @@ export function AuthForm({ mode }: { mode: "signin" | "signup" }) {
       )}
       {mode === "signin" && method !== "reset" && method !== "sso" && (
         <div className="au-links">
-          {passkeysOn && <button type="button" className="btn btn-ghost btn-sm" data-testid="passkey-signin" disabled={busy || !h} onClick={() => void passkey()}>{f("passkey")}</button>}
-          {!selfHosted && <button type="button" className="btn btn-ghost btn-sm" data-testid="sso-start" onClick={() => setMode("sso")}>{f("sso.button")}</button>}
+          {passkeysOn && <button type="button" className="btn btn-secondary" data-testid="passkey-signin" disabled={busy || !h} onClick={() => void passkey()}>{f("passkey")}</button>}
+          {!selfHosted && <button type="button" className="btn btn-secondary" data-testid="sso-start" onClick={() => setMode("sso")}>{f("sso.button")}</button>}
         </div>
       )}
+      </div>
       {!(closed && mode === "signin") && <p className="au-foot">
         {mode === "signup"
           ? t.rich("signup.switch", { link: (c) => <Link className="link" href={`/signin${switchQuery(params)}`}>{c}</Link> })

@@ -97,6 +97,6 @@ const styles = themed(() => StyleSheet.create({
   removedLineWide: { flex: 1 },
   removedIcon: { marginTop: 1 },
   chooseStacked: { alignSelf: "flex-start", marginLeft: 16 + space(2) },
-  choose: { paddingHorizontal: space(3), minHeight: 32, borderRadius: radius.full, alignItems: "center", justifyContent: "center", backgroundColor: colors.bg },
+  choose: { paddingHorizontal: space(3), minHeight: 32, borderRadius: radius.full, alignItems: "center", justifyContent: "center", backgroundColor: colors.surface },
   chooseText: { fontSize: size.label, fontWeight: weight.semibold, color: colors.text, fontFamily: font.text },
 }));

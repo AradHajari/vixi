@@ -49,7 +49,7 @@ export function PageImage({ uri, w, h, pins = [], label, testID }: { uri: string
 }
 
 const s = themed(() => StyleSheet.create({
-  page: { borderRadius: radius.md, overflow: "hidden", backgroundColor: "#F6F6F4", borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border },
+  page: { borderRadius: radius.md, overflow: "hidden", backgroundColor: "#F6F6F4", borderWidth: StyleSheet.hairlineWidth, borderColor: colors.hairline },
   missing: { alignItems: "center", justifyContent: "center", backgroundColor: colors.hover },
   loading: { alignItems: "center", justifyContent: "center" },
   box: { position: "absolute", borderWidth: 1.5, borderColor: colors.danger, borderRadius: 6 },

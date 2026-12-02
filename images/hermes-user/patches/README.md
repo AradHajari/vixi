@@ -1,6 +1,6 @@
 # `images/hermes-user/patches/` — Upstream `hermes-agent` Patch Layer
 
-Guarded source patches applied to the pinned upstream `hermes-agent` checkout during `images/hermes-user/Dockerfile` builds (and on-device runtime pack builds in `scripts/runtime-pack/`).
+Guarded source patches applied to the pinned upstream `hermes-agent` checkout (v0.23.6, `a6d60eda`) during `images/hermes-user/Dockerfile` builds (and on-device runtime pack builds in `scripts/runtime-pack/`).
 
 ## How Patch Layering Works
 
@@ -13,10 +13,10 @@ Guarded source patches applied to the pinned upstream `hermes-agent` checkout du
 
 ## File Categories
 
-- `install.py` — Patch harness, `MODULES` mapping (22 copied runtime modules), and `PATCHED` target list.
-- `p[0-9][0-9]_*.py` (57 files) — Guarded upstream patches applied in sorted filename order.
-- `vixi_*.py` (22 runtime modules + `vixi_context_drive.py` test harness) — Companion Vixi modules copied into `hermes-agent` by `install.MODULES`.
-- `test_*.py` / `cases_*.py` (33 files) — Patch-level unit and upstream-integration tests (run against a pinned `hermes-agent` checkout via `HERMES_AGENT_REPO=...`).
+- `install.py` — Patch harness, `MODULES` mapping (21 copied runtime modules), and `PATCHED` target list.
+- `p[0-9][0-9]_*.py` (58 files) — Guarded upstream patches applied in sorted filename order.
+- `vixi_*.py` (21 runtime modules + `vixi_context_drive.py` test harness) — Companion Vixi modules copied into `hermes-agent` by `install.MODULES`.
+- `test_*.py` / `cases_*.py` (34 files) — Patch-level unit and upstream-integration tests (run against a pinned `hermes-agent` checkout via `HERMES_AGENT_REPO=...`).
 
 ## Numbering Rules & Known Legacy Prefix Collisions
 
@@ -26,7 +26,7 @@ Guarded source patches applied to the pinned upstream `hermes-agent` checkout du
   - `p06_*`: `p06_memory_fence.py`, `p06_tz_live.py` (independent seams; deterministic alphabetical order).
 - Gaps in numbering (`p40..p41`, `p43..p49`) are intentional from branch integration renumbering (`p51..p54`).
 
-## Patch Index (57 patches)
+## Patch Index (58 patches)
 
 ### Stream, Session & API Plumbing (`p01`–`p14`)
 - `p01_tool_events.py` — Typed tool-call identity, result previews, and subagent/plan events on the session stream.
@@ -53,7 +53,6 @@ Guarded source patches applied to the pinned upstream `hermes-agent` checkout du
 - `p17_history_lineage.py` — Keep chat history isolated from helper transcripts.
 - `p18_model_lock_provider.py` — Preserve confirmed model locks on named custom providers.
 - `p19_send_now_detach.py` — Move running turns to the background on Send-now (`vixi_detach.py`).
-- `p20_runtime_lock_runner.py` — Settle confirmed model locks on the session-runner path (`vixi_runtime_lock.py`).
 - `p21_interrupted_memory_sync.py` — Persist user input from stopped / Send-now turns to memory (`vixi_memory_turn.py`).
 - `p22_spend_tags.py` — Attach LiteLLM spend-log metadata tags to model calls.
 - `p23_followup_history.py` — Follow-up turns inside an admission chain read chat history.
@@ -71,7 +70,6 @@ Guarded source patches applied to the pinned upstream `hermes-agent` checkout du
 - `p33_bg_turn_rows.py` — Close restart-killed background turn rows cleanly on gateway start.
 - `p34_fresh_session_history.py` — Queued turns read history at execution time rather than admission time.
 - `p35_compaction_status.py` — Surface context compaction status to clients.
-- `p36_resume_note.py` — Ensure resume turns continue interrupted work instead of skipping it.
 - `p37_async_result_delivery.py` — Deliver background helper results at safe turn boundaries (`vixi_async_delivery.py`).
 - `p38_narration_hold.py` — Suppress short narration beside tool calls (`vixi_narration.py`).
 - `p39_mcp_deferral.py` — Keep small user MCP servers eager and defer large sets (`vixi_tool_deferral.py`).

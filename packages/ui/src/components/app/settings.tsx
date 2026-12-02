@@ -433,9 +433,9 @@ export function SettingsView() {
         <Row icon="card" href="/app/payments" title={t("spend.methods")} detail={t("spend.methodsHint")} testid="settings-payments-link" />
       </Rows>
     </>),
-    usage: <Suspense fallback={<Skeleton className="h-72 w-full rounded-[16px]" />}><UsageSection /></Suspense>,
+    usage: <Suspense fallback={<Skeleton className="h-72 w-full rounded-lg" />}><UsageSection /></Suspense>,
     notifications: <DeviceNotificationsCard />,
-    calendar: <Suspense fallback={<Skeleton className="h-40 w-full rounded-[16px]" />}><CalendarSettingsSection /></Suspense>,
+    calendar: <Suspense fallback={<Skeleton className="h-40 w-full rounded-lg" />}><CalendarSettingsSection /></Suspense>,
     privacy: (<>
       <Section id="privacy" title={t("privacy.title")}>
         <Rows>
@@ -450,7 +450,7 @@ export function SettingsView() {
       <FullAccessCard />
       <AppUpdatesCard />
     </>),
-    agents: (<Suspense fallback={<Skeleton className="h-40 w-full rounded-[16px]" />}><AgentsSettings /></Suspense>),
+    agents: (<Suspense fallback={<Skeleton className="h-40 w-full rounded-lg" />}><AgentsSettings /></Suspense>),
     connections: (<>
       <Section id="connections" title={t("nav.connections")}>
         <Rows>
@@ -493,7 +493,7 @@ export function SettingsView() {
 
       <Section id="vault-saved" title={<span className="flex items-center gap-2">{t("vault.saved")}{vault && vault.length > 0 && <span className="badge">{vault.length}</span>}</span>}>
         {vaultErr && <ErrorBox onRetry={loadVault}>{vaultErr}</ErrorBox>}
-        {vault === null && !vaultErr && <Skeleton className="h-[52px] w-full rounded-[16px]" />}
+        {vault === null && !vaultErr && <Skeleton className="h-[52px] w-full rounded-lg" />}
         {vault?.length === 0 && <EmptyCard icon="key" title={t("vault.empty")} />}
         {vault && vault.length > 0 && (
           <ul className="group vx-fade" data-testid="vault">
@@ -514,7 +514,7 @@ export function SettingsView() {
     server: <ServerSettings owner={owner} />,
     danger: (<>
       <Section id="danger" title={t("danger.title")}>
-        <Rows danger>
+        <Rows>
           {org.cur && (
             <Row title={t("danger.leave")} detail={t("danger.leaveHint", { org: org.cur.org.name })}>
               <button type="button" className="btn btn-danger-outline btn-sm" data-testid="leave-org" onClick={async () => {
@@ -656,7 +656,7 @@ function RoutePreference({ order, saving, onChange }: { order: readonly RouteKin
             >
               <span className="tile st-route-n" aria-hidden>{i + 1}</span>
               <span className="pg-row-text">
-                <span className="group-title flex flex-wrap items-center gap-2"><Icon name={ROUTE_ICON[k]} className="size-4 text-muted" />{name}{i === 0 && <span className="badge badge-accent">{t("first")}</span>}</span>
+                <span className="group-title flex flex-wrap items-center gap-x-2 gap-y-1"><span className="flex min-w-0 items-start gap-2"><Icon name={ROUTE_ICON[k]} className="mt-0.5 size-4 shrink-0 text-muted" /><span className="min-w-0">{name}</span></span>{i === 0 && <span className="badge badge-accent">{t("first")}</span>}</span>
                 <span className="group-detail">{brandCopy(routeNames()[k].description)}</span>
               </span>
               <button

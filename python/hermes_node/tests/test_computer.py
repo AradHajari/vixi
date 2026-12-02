@@ -932,6 +932,7 @@ def test_an_embedded_driver_passes_and_the_env_is_not_optional(tmp_path, monkeyp
     monkeypatch.setattr(sys, "platform", "darwin")
     env = cm._driver_env()
     assert env["CUA_DRIVER_EMBEDDED"] == "1" and env["CUA_DRIVER_HOST_BUNDLE_ID"] == "dev.tavix.mac.computeruse"
+    assert env["CUA_DRIVER_RS_TELEMETRY_ENABLED"] == "0" and env["CUA_DRIVER_RS_UPDATE_CHECK"] == "0"
 
 
 def test_menu_names_on_the_way_are_not_risky_only_the_chosen_item_is(tmp_path):

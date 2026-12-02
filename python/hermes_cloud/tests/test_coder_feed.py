@@ -180,7 +180,8 @@ def test_drive_auto_answers_from_project_rule_and_remembers(tmp_path, monkeypatc
     def ask(cmd, desc, **kw):
         asked.append(cmd)
         return "session" if cmd == "pnpm lint" else "deny"
-    monkeypatch.setattr(pa, "remember", lambda tc, pid, agent, ev: stored.append((pid, agent, ev["detail"])) or True)
+    ask.answer = lambda: {"requestId": "rq-lint", "choice": "session", "proof": "v1.1.x"}
+    monkeypatch.setattr(pa, "remember", lambda tc, pid, agent, ev, answer=None: stored.append((pid, agent, ev["detail"], answer["requestId"])) or True)
     monkeypatch.setattr(cf, "_TC", lambda: object())
     done = threading.Event()
     out = cf.drive(lambda: (done.wait(3), {"ok": True})[1], feed_id="f", run_id="run1", mid="c", goal="g", root_session="root",
@@ -191,9 +192,23 @@ def test_drive_auto_answers_from_project_rule_and_remembers(tmp_path, monkeypatc
     assert approves["p1"] == "allow_once"          # matched the stored rule: no card
     assert "pnpm test" not in asked and "rm -rf dist" in asked and "pnpm lint" in asked   # destructive and unknown still ask
     assert approves["p2"] == "decline" and approves["p3"] == "allow_session"
-    assert stored == [("P1", "claude-code", "pnpm lint")]
+    assert stored == [("P1", "claude-code", "pnpm lint", "rq-lint")]   # with the person's signed answer
     txt = json.dumps(tr.read("run1", "c", home=tmp_path)) if hasattr(tr, "read") else ""
     assert "Allowed by project rule: pnpm test" in txt
+
+
+def test_remember_sends_the_signed_answer_and_never_stores_without_one():
+    sent = []
+
+    class TC:
+        def call(self, method, path, body=None, **kw):
+            sent.append((method, path, body))
+            return 200, {}
+    signed = {"requestId": "rq1", "choice": "session", "proof": "v1.1.x"}
+    assert pa.remember(TC(), "P1", "claude-code", _ev("command", "pnpm test")) is False   # a timer / Auto allow: nothing stored
+    assert sent == []
+    assert pa.remember(TC(), "P1", "claude-code", _ev("command", "pnpm test"), signed) is True
+    assert sent == [("POST", "/projects/P1/approvals", {"agent": "claude-code", "kind": "command", "pattern": "pnpm test", "answer": signed})]
 
 
 def test_partial_text_is_live_before_the_next_event(tmp_path):

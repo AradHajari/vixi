@@ -29,6 +29,7 @@ import { answerDto, draftGap, listAnswers, listConflicts, listGaps, saveAnswer, 
 import { kdeps } from "../services/knowledge/deps";
 import { guessMime, MAX_EXTRACT_BYTES, SUPPORTED_UPLOAD_EXTENSIONS } from "../services/knowledge/extract";
 import { deleteSource, markDeleted } from "../services/knowledge/ingest";
+import { confirmNotionToken, notionWebhookState } from "../services/knowledge/webhooks";
 import { deleteMemory, listMemories, recall, remember } from "../services/knowledge/memories";
 import { search, visibleDocuments } from "../services/knowledge/search";
 
@@ -301,6 +302,23 @@ export function knowledgeRoutes(app: FastifyInstance, ctx: Ctx, hooks: AuthHooks
     await kdeps(ctx).queue.add(src.provider === "upload" ? { name: "space-acl", spaceId: src.spaceId } : { name: "sync", sourceId: src.id });
     const [fresh] = await ctx.db.select().from(sources).where(eq(sources.id, src.id));
     return reply.status(202).send(sourceDto(fresh!));
+  });
+  // Notion webhook setup: Notion's handshake delivers a verification token here as a candidate; the admin pastes it into
+  // Notion and confirms the one Notion accepted. Only that token then signs events (services/knowledge/webhooks.ts).
+  app.get<{ Params: { id: string } }>("/v1/sources/:id/webhook/notion", ask, async (req, reply) => {
+    const src = await managedSource(await P(req), req.params.id);
+    if (src.provider !== "notion") throw notFound("Not a Notion source");
+    reply.header("cache-control", "no-store");
+    return notionWebhookState(ctx, src);
+  });
+  app.post<{ Params: { id: string } }>("/v1/sources/:id/webhook/notion", ask, async (req) => {
+    const p = await P(req);
+    const src = await managedSource(p, req.params.id);
+    if (src.provider !== "notion") throw notFound("Not a Notion source");
+    const b = parse(z.object({ verificationToken: z.string().min(1).max(300) }), req.body);
+    if (!(await confirmNotionToken(ctx, src, b.verificationToken))) throw invalid("That token didn't come from Notion's verification request for this source.");
+    await writeAudit(ctx.db, { userId: p.userId, orgId: p.orgId, actor: actorOf(req), action: "knowledge.source.webhook_verify", target: src.id, meta: { provider: "notion" } });
+    return { verified: true };
   });
   app.delete<{ Params: { id: string } }>("/v1/sources/:id", ask, async (req, reply) => {
     const p = await P(req);

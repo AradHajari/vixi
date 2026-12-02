@@ -89,7 +89,7 @@ export function PageView({ page, index, pins = [], region, activePin, onPin, onP
     onPlace([round(clamp(x - w / 2, 0, 1 - w)), round(clamp(y - h / 2, 0, 1 - h)), w, h]);
   };
   return (
-    <div className={cx("relative overflow-hidden rounded-2xl border border-border transition-colors duration-[var(--t-2)]", shown ? "bg-doc-paper" : "bg-[var(--hover)]", fit && "mx-auto w-full", onPlace && "cursor-crosshair", className)}
+    <div className={cx("relative overflow-hidden rounded-2xl shadow-[var(--e-1)] transition-colors duration-[var(--t-2)]", shown ? "bg-doc-paper" : "bg-[var(--hover)]", fit && "mx-auto w-full", onPlace && "cursor-crosshair", className)}
       style={{ aspectRatio: ratio, ...(fit ? { maxWidth: `min(100%, calc((100dvh - 190px) * ${page.w && page.h ? page.w / page.h : 8.5 / 11}))` } : {}) }}
       role={onPlace ? "button" : undefined} tabIndex={onPlace ? 0 : undefined} onKeyDown={onPlace ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPlace([0.39, 0.47, 0.22, 0.06]); } } : undefined}
       onClick={place} data-testid="page-view" aria-busy={!shown && !error}>
@@ -135,7 +135,7 @@ export function PageThumb({ page, index, className }: { page: SubmissionPage; in
   const t = useT("app.learn.teach.page");
   const { url } = usePageUrl(page);
   return (
-    <div className={cx("relative overflow-hidden rounded-lg border border-border bg-doc-paper", className)} style={{ aspectRatio: page.w && page.h ? `${page.w} / ${page.h}` : "8.5 / 11" }}>
+    <div className={cx("relative overflow-hidden rounded-lg bg-doc-paper shadow-[var(--e-1)]", className)} style={{ aspectRatio: page.w && page.h ? `${page.w} / ${page.h}` : "8.5 / 11" }}>
       {isPdfPage(page) ? <div className="absolute inset-0 flex items-center justify-center bg-[var(--hover)] text-xs font-medium text-muted">{t("pdf")}</div>
         : url ? <img src={url} alt={t("pageN", { n: index + 1 })} className="absolute inset-0 size-full object-cover" draggable={false} /> : <Skeleton className="absolute inset-0 rounded-none" />}
     </div>

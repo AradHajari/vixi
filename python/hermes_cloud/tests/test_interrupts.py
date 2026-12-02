@@ -155,8 +155,8 @@ def route(monkeypatch):
     authority_runs.store_error_response = lambda *a, **k: None
     api_server = types.ModuleType("gateway.platforms.api_server")
     api_server._openai_error = lambda *a, **k: {}
-    hsr = types.ModuleType("hermes_state_runtime")
-    hsr.RuntimeStoreError = RuntimeError
+    perr = types.ModuleType("persistence.core.errors")
+    perr.AuthorityRefusal = RuntimeError
     plugins = types.ModuleType("hermes_cli.plugins")
     fired = threading.Event()
 
@@ -166,7 +166,8 @@ def route(monkeypatch):
     plugins.invoke_hook = invoke_hook
     for name, mod in (("gateway", types.ModuleType("gateway")), ("gateway.platforms", types.ModuleType("gateway.platforms")),
                       ("gateway.platforms.api_server_runs", runs), ("gateway.platforms.api_server", api_server),
-                      ("gateway.platforms.api_server_authority_runs", authority_runs), ("hermes_state_runtime", hsr),
+                      ("gateway.platforms.api_server_authority_runs", authority_runs), ("persistence", types.ModuleType("persistence")), ("persistence.core", types.ModuleType("persistence.core")),
+                      ("persistence.core.errors", perr),
                       ("hermes_cli", types.ModuleType("hermes_cli")), ("hermes_cli.plugins", plugins)):
         monkeypatch.setitem(sys.modules, name, mod)
     sys.modules["gateway.platforms"].api_server_runs = runs

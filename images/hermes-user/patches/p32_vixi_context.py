@@ -31,14 +31,14 @@ Seams:
   point, not right after the last compaction (CTX-10: a pass that early summarised only what the last one kept).
 - ``_augment_summary_lean`` (again): every background helper's result ('[ASYNC DELEGATION ...]' rows) is carried
   verbatim in its own cumulative section, so no later summary loses a helper's values (CTX-11).
-- ``SessionDB._archive_and_compact_on_conn``: a carried dict without the display kind its row got after the flush
+- ``_store/messages._archive_and_compact_on_conn``: a carried dict without the display kind its row got after the flush
   (async helper results) takes it from the row, so the in-place copy keeps it (CTX-12).
 - ``ContextCompressor.should_compress_info``: over the trigger, a compaction waits one model call while the latest tool
   round holds sources read since the chat last wrote anything (bound ``unrecorded_reads``), so they are recorded before
   the compaction drops them, below DEFER_MAX x trigger and the window's share (CTX-13).
 - ``COMPRESSION_CONTINUATION_USER_CONTENT``: the row after a mid-turn compaction says it is not a new message and to
   carry on until done (Haiku answered the old wording with a status and ended the turn); the old text stays scaffolding.
-- ``hermes_state_coverage._index_held_dicts``: a held dict whose ``_row_id`` went stale (a carried row re-sequenced by
+- ``persistence/sqlite/conversation/_store/coverage._index_held_dicts``: a held dict whose ``_row_id`` went stale (a carried row re-sequenced by
   an earlier in-place compaction) still claims the live row with its ``message_uid``, so the commit does not clone it
   a second time (CTX-9; eval device2: the phone's message live twice).
 """
@@ -51,10 +51,10 @@ WIN = "agent/context_compressor_window.py"
 CONV = "agent/conversation_compression.py"
 RUN = "run_agent.py"
 INIT = "agent/agent_init.py"
-COV = "hermes_state_coverage.py"
+COV = "persistence/sqlite/conversation/_store/coverage.py"  # was hermes_state_coverage.py
 TAIL = "agent/context_compressor_tail.py"
 PREP = "agent/prepared_compaction.py"
-MSGS = "hermes_state_messages.py"
+MSGS = "persistence/sqlite/conversation/_store/messages.py"  # was hermes_state_messages.py
 
 IMPORT_OLD = "from tools.todo_tool import TODO_INJECTION_HEADER\n"
 IMPORT_NEW = IMPORT_OLD + "from agent import vixi_context as _vixi_context  # Vixi p32 (agent/vixi_context.py)\n"
@@ -70,10 +70,10 @@ CAP_NEW = ('    def _effective_threshold_cap(self, context_length: int, model: s
 DERIVE_OLD = "        cap = self._effective_threshold_cap(context_length)\n"
 DERIVE_NEW = "        cap = self._effective_threshold_cap(context_length, model)  # Vixi p32: per model family\n"
 
-STUB_OLD = ('    return (s := without_skill_safety_rule(content)).startswith("[") and " chars)" in s and len(s) < 400 '
-            'or is_demoted_stub(s)\n')
-STUB_NEW = ('    return ((s := without_skill_safety_rule(content)).startswith("[") and " chars)" in s and len(s) < 400 '
-            'or is_demoted_stub(s)\n'
+STUB_OLD = ('    return (s := without_skill_safety_rule(content)).startswith("[") and (" chars)" in s or " chars result)" in s) '
+            'and len(s) < 400 or is_demoted_stub(s)\n')
+STUB_NEW = ('    return ((s := without_skill_safety_rule(content)).startswith("[") and (" chars)" in s or " chars result)" in s) '
+            'and len(s) < 400 or is_demoted_stub(s)\n'
             '            or _vixi_context.is_vixi_stub(s))  # Vixi p32: head-preserving prune stubs (CTX-6) stay stubs\n')
 DEMOTE_OLD = '        result[idx] = {**msg, "content": _summarize_tool_result(tool_name, tool_args, content)}\n'
 DEMOTE_NEW = ('        result[idx] = {**msg, "content": _vixi_context.prune_stub(  # Vixi p32: head + how to recover (CTX-6)\n'
@@ -121,7 +121,7 @@ PREV_OLD = "            _bounded_previous_summary = self._bound_summary_input(se
 PREV_NEW = ("            # Vixi p32: without its quotes / anchors / recovery sections (merged back after generation).\n"
             "            _bounded_previous_summary = self._bound_summary_input(_vixi_context.prompt_previous_summary(self))\n")
 FOCUS_OLD = "        # Focus guidance goes last so it takes precedence.\n        if focus_topic:\n"
-FOCUS_NEW = ("        prompt += _vixi_context.summary_rules(focus_topic, summary_budget)  # Vixi p32: latest value, length\n"
+FOCUS_NEW = ("        instructions += _vixi_context.summary_rules(focus_topic, summary_budget)  # Vixi p32: latest value, length\n"
              "        if _vixi_context.is_auto_focus(focus_topic):\n"
              "            focus_topic = None  # Vixi p32: the automatic focus got soft wording above, not the 'omit' rule\n"
              + FOCUS_OLD)
@@ -163,10 +163,10 @@ PREP_OLD = ("        from agent.prepared_compaction import PreparedCompaction\n"
 PREP_NEW = ("        from agent.prepared_compaction import PreparedCompaction\n"
             "        from agent import vixi_context as _vixi_context  # Vixi p32: one prepared state per chat (CTX-7)\n"
             "        _cc.prepared_compaction = _vixi_context.shared_prepared(getattr(_cc, \"_session_id\", \"\"), PreparedCompaction)\n")
-BIND_OLD = ('        self._session_db = session_db\n'
+BIND_OLD = ('        self._session_db, self._persistence = session_db, persistence\n'
             '        self._session_id = session_id or ""\n'
             '        self._summary_failure_cooldown_until = 0.0\n')
-BIND_NEW = ('        self._session_db = session_db\n'
+BIND_NEW = ('        self._session_db, self._persistence = session_db, persistence\n'
             '        self._session_id = session_id or ""\n'
             '        if self.prepared_compaction is not None:  # Vixi p32: the new session\'s shared prepared state (CTX-7)\n'
             '            self.prepared_compaction = _vixi_context.shared_prepared(self._session_id, type(self.prepared_compaction))\n'
@@ -189,24 +189,24 @@ REAL_OLD = "            self.last_real_prompt_tokens = self.last_prompt_tokens\n
 REAL_NEW = REAL_OLD + ("            _vixi_context.note_real_prompt(  # Vixi p32: per-chat real size and post-compaction floor (CTX-8)\n"
                        "                self, self.last_prompt_tokens, bool(getattr(self, \"_verify_compaction_cleared_threshold\", False)))\n")
 
-UID_OLD = ("                by_row.setdefault(row_id, (index, identity, uid))\n"
-           "            elif uid is not None:\n"
-           "                by_uid.setdefault(uid, []).append((index, identity))\n")
-UID_NEW = ("                by_row.setdefault(row_id, (index, identity, uid))\n"
-           "            if uid is not None:  # Vixi p32: a stale _row_id still claims the live copy of its uid (CTX-9)\n"
-           "                by_uid.setdefault(uid, []).append((index, identity))\n")
+UID_OLD = ("            by_row.setdefault(row_id, (index, identity, uid))\n"
+           "        elif uid is not None:\n"
+           "            by_uid.setdefault(uid, []).append((index, identity))\n")
+UID_NEW = ("            by_row.setdefault(row_id, (index, identity, uid))\n"
+           "        if uid is not None:  # Vixi p32: a stale _row_id still claims the live copy of its uid (CTX-9)\n"
+           "            by_uid.setdefault(uid, []).append((index, identity))\n")
 
 BAND_OLD = "        band_floor = int(compressor.threshold_tokens * (1 - PREPARE_BAND_RATIO))\n"
 BAND_NEW = ("        from agent import vixi_context as _vixi_context  # Vixi p32: the band follows a held breaker (CTX-10)\n"
             "        band_floor = _vixi_context.prepare_band_floor(\n"
             "            compressor, int(compressor.threshold_tokens * (1 - PREPARE_BAND_RATIO)), PREPARE_BAND_RATIO)\n")
 
-DISP_OLD = "        proved = self._proved_coverage(conn, session_id, covered_ids, unresolved_held, watermark)\n"
-DISP_NEW = ("        try:  # Vixi p32: carried rows keep a display kind stamped after their flush (CTX-12)\n"
-            "            from agent import vixi_context as _vixi_context\n"
-            "            _vixi_context.carry_display_columns(self, conn, session_id, compacted_messages)\n"
-            "        except ImportError:\n"
-            "            pass\n" + DISP_OLD)
+DISP_OLD = "    proved = _proved_coverage(holder, conn, session_id, covered_ids, unresolved_held, watermark)\n"
+DISP_NEW = ("    try:  # Vixi p32: carried rows keep a display kind stamped after their flush (CTX-12)\n"
+            "        from agent import vixi_context as _vixi_context\n"
+            "        _vixi_context.carry_display_columns(holder, conn, session_id, compacted_messages)\n"
+            "    except ImportError:\n"
+            "        pass\n" + DISP_OLD)
 
 SPARE_OLD = "        spared = self._spared_pending_tool_round(result)\n"
 SPARE_NEW = ("        spared = _vixi_context.spare_pending(self, result)  # Vixi p32: an oversized unread round keeps its "
@@ -263,7 +263,7 @@ def verify(root: Path) -> None:
                  "_vixi_context.fallback_previous_summary(", "len(previous_summary_note))  # Vixi p32",
                  "_vixi_context.augment_lean(", "turns_to_summarize = _vixi_context.canonical_turns(self, turns_to_summarize)\n"
                  "        memory_context = _vixi_context.with_digest(", "_vixi_context.prompt_previous_summary(self)",
-                 "_vixi_context.summary_rules(focus_topic, summary_budget)", "_vixi_context.is_machine_row(msg)",
+                 "instructions += _vixi_context.summary_rules(focus_topic, summary_budget)", "_vixi_context.is_machine_row(msg)",
                  "self.prepared_compaction = _vixi_context.shared_prepared(self._session_id,",
                  "not _vixi_context.breaker_reopens(self)", "self._vixi_pressure = tokens", "_vixi_context.defer_for_unrecorded(self, tokens)", "_vixi_context.note_real_prompt(",
                  "_VIXI_UPSTREAM_CONTINUATION,", "This is not a new message: carry on")
@@ -273,5 +273,5 @@ def verify(root: Path) -> None:
     must_contain(root / INIT, "_vixi_context.shared_prepared(getattr(_cc, \"_session_id\", \"\"), PreparedCompaction)")
     must_contain(root / COV, "Vixi p32: a stale _row_id still claims the live copy of its uid")
     must_contain(root / PREP, "band_floor = _vixi_context.prepare_band_floor(")
-    must_contain(root / MSGS, "_vixi_context.carry_display_columns(self, conn, session_id, compacted_messages)")
+    must_contain(root / MSGS, "_vixi_context.carry_display_columns(holder, conn, session_id, compacted_messages)")
     must_contain(root / TAIL, "_LEAN_TAIL_KEEP_TOOL_ROUNDS = 4")

@@ -7,7 +7,7 @@ import { Vixi } from "@/components/brand";
 import { type GlyphName } from "@/components/Glyph";
 import { IconTile, Press, Stagger, TITLE_MAX_SCALE } from "@/components/ui";
 import { STARTER_GLYPH, starterSubtitle } from "@/lib/starters";
-import { borderW, colors, font, radius, size, space, themed, type, weight } from "@/theme";
+import { colors, depth, font, radius, size, space, themed, type, weight } from "@/theme";
 
 /** Vixi greeting: the wave pose for a moment, then the idle pose with its slow float. One mascot per view. */
 export function WavingVixi({ size: sz = 96 }: { size?: number }) {
@@ -61,7 +61,7 @@ const styles = themed(() => StyleSheet.create({
   lead: { fontSize: size.read, lineHeight: 22, color: colors.textDim, fontFamily: font.text, textAlign: "center", marginTop: space(1), maxWidth: 320 },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: space(3), alignSelf: "stretch", marginTop: space(6) },
   cell: { flexBasis: "45%", flexGrow: 1, minWidth: 0 },
-  tile: { minHeight: 96, padding: space(3), borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: borderW, borderColor: colors.border, justifyContent: "space-between", gap: space(3) },
+  tile: { minHeight: 96, padding: space(3), borderRadius: radius.lg, backgroundColor: colors.surface, ...(depth.e1 as object), justifyContent: "space-between", gap: space(3) },
   tileTop: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   label: { fontSize: size.read, lineHeight: 20, fontWeight: weight.medium, letterSpacing: -0.1, color: colors.text, fontFamily: font.text },
 }));

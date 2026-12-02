@@ -961,8 +961,10 @@ class Agent(AgentPaymentsMixin, AgentHibernateMixin, AgentHandsMixin, AgentSessi
         helper = (rec["card"] or {}).get("swarm")
         if not isinstance(helper, dict):
             return None
+        from .tunnel import APPROVAL_PROOF, REQUEST_HEADERS
         status, payload = await self.swarm.approve(str(helper.get("run_id") or ""), {
-            "request_id": rid, "choice": d.get("choice"), **({"reason": d["reason"]} if isinstance(d.get("reason"), str) else {})})
+            "request_id": rid, "choice": d.get("choice"), **({"reason": d["reason"]} if isinstance(d.get("reason"), str) else {})},
+            proof=REQUEST_HEADERS.get().get(APPROVAL_PROOF))
         if status == 404:   # not waiting any more: say why when the journal knows (answered meanwhile), else it ended
             rec = await asyncio.to_thread(events_journal.card_outcome, self.s.hermes_home, session, rid)
             return _settled_card(rec) or _settled_card({**rec, "expired": {"reason": "ended"}})

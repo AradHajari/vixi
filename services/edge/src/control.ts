@@ -18,6 +18,8 @@ export interface Control {
   seen(userId: string, deviceId: string, foreground: boolean, viewing?: string | null): Promise<void>;
   instance(userId: string): Promise<InstanceState>;
   tunnel(userId: string, instanceId: string, connected: boolean): Promise<InstanceState | null>;
+  /** The token hashes (of those given) control still accepts for a tunnel. */
+  tunnelCheck(tunnels: Array<{ userId: string; tokenHash: string }>): Promise<{ valid: string[] }>;
   /** 404/410 throw a ControlError whose body carries `error.code` and `error.details.pageUrl`. */
   fileLink(token: string, count: boolean): Promise<FileLinkTarget>;
 }
@@ -45,6 +47,7 @@ export function makeControl(baseUrl: string, secret: string, timeoutMs: number):
     seen: (userId, deviceId, foreground, viewing) => call("POST", "/internal/edge/seen", { userId, deviceId, foreground, ...(viewing !== undefined ? { viewing } : {}) }),
     instance: (userId) => call("GET", `/internal/edge/instance/${encodeURIComponent(userId)}`),
     tunnel: (userId, instanceId, connected) => call("POST", "/internal/edge/tunnel", { userId, instanceId, connected }),
+    tunnelCheck: (tunnels) => call("POST", "/internal/edge/tunnel-check", { tunnels }),
     fileLink: (token, count) => call("POST", "/internal/edge/file-link", { token, count }),
   };
 }

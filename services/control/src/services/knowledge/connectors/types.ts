@@ -47,6 +47,8 @@ export interface Connector {
    * pastes the URL + secret, or polling stays the only path).
    */
   watch?(o: { url: string; secret: string }): Promise<Record<string, unknown> | null>;
+  /** True when the item is gone from the source (asked before a webhook's delete is applied). */
+  gone?(externalId: string): Promise<boolean>;
 }
 
 export interface ConnectorEnv {

@@ -11,7 +11,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
 import { DURATION, easeIn, easeOut, REDUCED_MOTION, SPRING, staggerDelay } from "@/lib/motion";
 import { dismissOrClose, sheetLayout, useKeyboardInset } from "@/lib/useKeyboardInset";
-import { borderW, colors, depth, font, height, motionScale, radius, size, space, type, themed, weight } from "@/theme";
+import { colors, depth, font, height, isDark, motionScale, radius, size, space, type, themed, weight } from "@/theme";
 import { Glyph, type GlyphName, tint } from "./Glyph";
 import { useScreenFocused } from "@/lib/screenFocus";
 
@@ -41,7 +41,7 @@ export const TITLE_MAX_SCALE = 1.3;
 /** Join label parts for a screen reader ("Title. Subtitle"). */
 export const speak = (...parts: Array<string | null | undefined | false>) => parts.filter(Boolean).join(". ");
 
-/** Pressable with the system press: scale 0.97 (0.92 for round icon controls), 120 ms in, a soft spring back. */
+/** Pressable with the system press: scale 0.96 (0.9 for round icon controls), 120 ms in, a soft spring back. */
 const ACTIVATE = [{ name: "activate" as const }];
 const ACTIVATE_LONG = [{ name: "activate" as const }, { name: "longpress" as const }];
 
@@ -92,7 +92,7 @@ function splitLayout(style: StyleProp<ViewStyle>): { outer: ViewStyle; inner: Vi
 }
 
 /**
- * Button. Primary = ink (one per view), secondary = soft fill, ghost = text until pressed, danger = red.
+ * Button: a capsule. Primary = ink (one per view), secondary = soft fill, ghost = accent text, danger = soft red.
  * Green is never a button: the older `go` kind draws the ink primary.
  * Sizes: `lg` 44 (main actions, the default), `md` 36 (inside cards and rows), `sm` 32 (dense rows; the hit area stays 44).
  */
@@ -104,8 +104,8 @@ export function Button({ title, onPress, kind = "primary", icon, leading, busy, 
 }) {
   const z: ButtonSize = sz ?? (small ? "md" : "lg");
   const filled = kind === "primary" || kind === "go";
-  const bg = filled ? colors.fill : kind === "danger" ? colors.dangerStrong : kind === "secondary" ? colors.hover : "transparent";
-  const fg = filled ? colors.fillFg : kind === "danger" ? "#FFFFFF" : kind === "ghost" ? colors.textDim : colors.text;
+  const bg = filled ? colors.fill : kind === "danger" ? colors.dangerSoft : kind === "secondary" ? colors.hover : "transparent";
+  const fg = filled ? colors.fillFg : kind === "danger" ? colors.dangerText : kind === "ghost" ? colors.accentStrong : colors.text;
   const h = z === "lg" ? height.lg : z === "md" ? height.md : height.chip;
   return (
     <Press onPress={onPress} disabled={disabled || busy} busy={busy} testID={testID} accessibilityLabel={title} accessibilityHint={hint} dim={!busy} hitSlop={hitSlopFor(h)}
@@ -121,23 +121,23 @@ export function Button({ title, onPress, kind = "primary", icon, leading, busy, 
   );
 }
 
-/** Icon button: a quiet square control (32 by default, 28 dense, 36 in headers) with a 44 px hit area. Pass `bg` for a filled round one. */
-export function IconButton({ icon, glyph, onPress, label, testID, size: sz = 36, color = colors.textDim, bg = "transparent", disabled, iconSize, hint, round, active }: {
+/** Icon button: a quiet round control (36 by default, 28 dense) with a 44 px hit area. Pass `bg` for a filled one. */
+export function IconButton({ icon, glyph, onPress, label, testID, size: sz = 36, color = colors.textDim, bg = "transparent", disabled, iconSize, hint, active }: {
   icon?: IconName; /** A line glyph instead of an Ionicon. */ glyph?: GlyphName; onPress?: () => void; label: string; testID?: string; size?: number; color?: string; bg?: string; disabled?: boolean; iconSize?: number; hint?: string;
-  /** A circle instead of the rounded square. */ round?: boolean; /** Lit (open or on). */ active?: boolean;
+  /** Older prop: every icon button is round. */ round?: boolean; /** Lit (open or on). */ active?: boolean;
 }) {
   const is = iconSize ?? (sz <= 28 ? 16 : sz >= 36 ? 20 : 18);
   const c = active ? colors.text : color;
   return (
     <Press onPress={onPress} testID={testID} accessibilityLabel={label} accessibilityHint={hint} disabled={disabled} hitSlop={hitSlopFor(sz)} scale={motionScale.pressScaleRound} expanded={active}
-      style={{ width: sz, height: sz, borderRadius: round ? sz / 2 : sz <= 28 ? radius.xs : sz >= 36 ? radius.md : radius.sm, backgroundColor: active && bg === "transparent" ? colors.hover : bg, alignItems: "center", justifyContent: "center" }}>
+      style={{ width: sz, height: sz, borderRadius: sz / 2, backgroundColor: active && bg === "transparent" ? colors.hover : bg, alignItems: "center", justifyContent: "center" }}>
       {glyph ? <Glyph name={glyph} size={is} color={c} /> : <Ionicons name={icon ?? "ellipse-outline"} size={is} color={c} accessible={false} />}
     </Press>
   );
 }
 
 /**
- * Chip: a quiet labelled control that opens a sheet or toggles (composer options). 32 high, 8 px corners, 13 px text,
+ * Chip: a quiet labelled capsule that opens a sheet or toggles (composer options). 32 high, 13 px text,
  * an optional 16 px icon and a caret when it opens something. `on` lights it in the accent tint; `tone="warn"` in amber.
  */
 export function Chip({ label, icon, leading, onPress, on, caret, busy, tone, testID, textTestID, accessibilityLabel, maxWidth, disabled, open }: {
@@ -156,12 +156,12 @@ export function Chip({ label, icon, leading, onPress, on, caret, busy, tone, tes
   );
 }
 
-/** Filter chip in a row (Files, Connections, Activity): outlined at rest, ink when picked. */
+/** Filter chip in a row (Files, Connections, Activity): a soft fill at rest, the accent tint when picked. */
 export function FilterChip({ label, selected, onPress, testID, icon, count }: { label: string; selected?: boolean; onPress?: () => void; testID?: string; icon?: IconName; count?: number }) {
-  const fg = selected ? colors.fillFg : colors.textDim;
+  const fg = selected ? colors.accentStrong : colors.text;
   return (
     <Press onPress={onPress} testID={testID} accessibilityLabel={label} selected={!!selected} hitSlop={hitSlopFor(height.chip)}
-      style={[styles.filterChip, selected ? { backgroundColor: colors.fill, borderColor: colors.fill } : null]}>
+      style={[styles.filterChip, selected ? { backgroundColor: colors.accentSoft } : null]}>
       {icon ? <Ionicons name={icon} size={14} color={fg} accessible={false} /> : null}
       <Text style={[styles.chipText, { color: fg }]} numberOfLines={1} maxFontSizeMultiplier={CHROME_MAX_SCALE}>{label}</Text>
       {count ? <Text style={[styles.chipText, { color: fg, opacity: 0.7, fontVariant: ["tabular-nums"] }]}>{count}</Text> : null}
@@ -175,8 +175,9 @@ export function FilterRow({ children, style }: { children: ReactNode; style?: St
 }
 
 /**
- * Card: one surface, 16 px corners, a hairline border, 16 px padding. With only `Row`s inside it is a grouped list
- * (iOS Settings): 52 px rows and an inset hairline between them that starts after the icon. `raised` floats it (level 1).
+ * Card: paper on the canvas, 20 px corners, level-1 depth instead of a border, 16 px padding. With only `Row`s inside it
+ * is a grouped list (iOS Settings): 52 px rows and an inset hairline between them that starts after the icon.
+ * `raised` uses the floating surface.
  */
 export function Card({ children, style, testID, raised }: { children: ReactNode; style?: StyleProp<ViewStyle>; testID?: string; raised?: boolean }) {
   const items: Array<{ key: string; node: ReactNode; row: boolean; icon: boolean }> = [];
@@ -190,7 +191,7 @@ export function Card({ children, style, testID, raised }: { children: ReactNode;
   walk(children, "");
   const grouped = items.length > 0 && items.every((it) => it.row);
   return (
-    <View testID={testID} style={[styles.card, grouped && styles.cardGroup, raised && { backgroundColor: colors.float, ...(depth.e1 as object) }, style]}>
+    <View testID={testID} style={[styles.card, grouped && styles.cardGroup, raised && { backgroundColor: colors.float }, style]}>
       {items.map((it, i) => (
         <Fragment key={it.key}>
           {it.row && items[i - 1]?.row ? <View style={[styles.rowSep, !it.icon && { marginLeft: 0 }]} /> : null}
@@ -204,15 +205,17 @@ export function Card({ children, style, testID, raised }: { children: ReactNode;
 export const Group = Card;
 
 /**
- * Icon tile: the small rounded square that carries a glyph in rows, cards and steps. 32 (8 px corners) by default,
- * 24 (6) small, 44 (12) large. Neutral unless a colour is passed (danger rows).
+ * Icon tile: the small rounded square that carries a glyph in rows, cards and steps. 32 (10 px corners) by default,
+ * 24 (8) small, 44 (14) large. Accent-tinted; muted for empty states, its own tint when a colour is passed (danger rows).
  */
 export function IconTile({ icon, glyph, size: sz = 32, color = colors.text, iconSize, style }: { icon?: IconName; glyph?: GlyphName; size?: number; color?: string; iconSize?: number; style?: StyleProp<ViewStyle> }) {
   const is = iconSize ?? (sz <= 24 ? 14 : sz >= 44 ? 22 : 18);
+  const fg = color === colors.text ? colors.accentStrong : color;
+  const bg = color === colors.text ? colors.accentSoft : color === colors.textDim ? colors.hover : tint(color, 0.1);
   return (
     <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
-      style={[{ width: sz, height: sz, borderRadius: sz <= 24 ? radius.xs : sz >= 44 ? radius.field : radius.sm, alignItems: "center", justifyContent: "center", backgroundColor: color === colors.text || color === colors.textDim ? colors.hover : tint(color, 0.1) }, style]}>
-      {glyph ? <Glyph name={glyph} size={is} color={color} /> : <Ionicons name={icon ?? "ellipse-outline"} size={is} color={color} accessible={false} />}
+      style={[{ width: sz, height: sz, borderRadius: sz <= 24 ? radius.xs : sz >= 44 ? radius.field : radius.sm, alignItems: "center", justifyContent: "center", backgroundColor: bg }, style]}>
+      {glyph ? <Glyph name={glyph} size={is} color={fg} /> : <Ionicons name={icon ?? "ellipse-outline"} size={is} color={fg} accessible={false} />}
     </View>
   );
 }
@@ -240,12 +243,12 @@ export function Tile({ glyph, title, subtitle, onPress, testID, done, dot, right
   return onPress ? <Press onPress={onPress} disabled={disabled} busy={busy} testID={testID} accessibilityLabel={speak(title, subtitle)}>{body}</Press> : <View testID={testID} accessible accessibilityLabel={speak(title, subtitle)}>{body}</View>;
 }
 
-/** Section label above a group or a card grid (13 px, muted; 32 above, 8 below). */
+/** Section label above a group or a card grid (13 px, muted; 32 above, 8 below), in line with the rows under it. */
 export function SectionTitle({ children, right }: { children: string; right?: ReactNode }) {
   return (
     // Dynamic Type (iOS QA r2): a section header never outgrows the page title (same cap), and the row wraps instead of
     // pushing its right-hand link off screen.
-    <View style={[styles.row, { justifyContent: "space-between", flexWrap: "wrap", columnGap: space(3), marginTop: space(8), marginBottom: space(2), paddingHorizontal: 4, minHeight: 20 }]}>
+    <View style={[styles.row, { justifyContent: "space-between", flexWrap: "wrap", columnGap: space(3), marginTop: space(8), marginBottom: space(2), paddingHorizontal: space(4), minHeight: 20 }]}>
       <Text style={[styles.section, { flexShrink: 1 }]} accessibilityRole="header" maxFontSizeMultiplier={TITLE_MAX_SCALE}>{children}</Text>
       {right}
     </View>
@@ -265,7 +268,7 @@ export function PageTitle({ title, lead, right, testID }: { title: string; lead?
   );
 }
 
-/** Text field: 44 high, 12 px corners, a strong hairline that turns accent (with a soft ring) on focus. 16 px text so iOS never zooms. */
+/** Text field: 44 high, 14 px corners, a soft fill that turns to paper with an accent edge and a soft ring on focus. 16 px text so iOS never zooms. */
 export function Field(props: TextInputProps & { label?: string; testID?: string; help?: string | null; error?: string | null }) {
   const { label, style, help, error, ...rest } = props;
   const [focus, setFocus] = useState(false);
@@ -282,7 +285,7 @@ export function Field(props: TextInputProps & { label?: string; testID?: string;
           {...rest}
           onFocus={(e) => { setFocus(true); rest.onFocus?.(e); }}
           onBlur={(e) => { setFocus(false); rest.onBlur?.(e); }}
-          style={[styles.input, focus && { borderColor: colors.accent }, error ? { borderColor: colors.danger } : null, rest.multiline ? { minHeight: 96, paddingTop: 10, textAlignVertical: "top" } : null, style]}
+          style={[styles.input, focus && { backgroundColor: colors.surface, borderColor: colors.accent }, error ? { borderColor: colors.danger } : null, rest.multiline ? { minHeight: 96, paddingTop: 10, textAlignVertical: "top" } : null, style]}
         />
       </View>
       {error ? <Text style={[styles.help, { color: colors.dangerText }]} accessibilityLiveRegion="polite">{error}</Text> : help ? <Text style={styles.help}>{help}</Text> : null}
@@ -292,7 +295,7 @@ export function Field(props: TextInputProps & { label?: string; testID?: string;
 /** A bare input with the field look (no label, no margin). */
 export const Input = Field;
 
-/** Search field: soft fill, no border, the icon inside. */
+/** Search field: a soft-filled capsule, the icon inside. */
 export function SearchField({ value, onChangeText, placeholder = "Search", testID, autoFocus, onSubmitEditing, style }: { value: string; onChangeText: (t: string) => void; placeholder?: string; testID?: string; autoFocus?: boolean; onSubmitEditing?: () => void; style?: StyleProp<ViewStyle> }) {
   return (
     <View style={[styles.search, style]}>
@@ -403,7 +406,7 @@ export function Segmented<T extends string>({ value, options, onChange, testID, 
   const idx = options.findIndex((o) => o.value === value);
   const x = useSharedValue(Math.max(0, idx));
   useEffect(() => { if (idx >= 0) x.value = REDUCED_MOTION ? idx : withTiming(idx, { duration: DURATION.slow, easing: easeOut }); }, [idx, x]);
-  const seg = w ? (w - 4) / options.length : 0;
+  const seg = w ? (w - 6) / options.length : 0;
   const thumb = useAnimatedStyle(() => ({ width: seg, transform: [{ translateX: x.value * seg }] }));
   const warn = idx >= 0 && options[idx]?.tone === "warn";
   return (
@@ -534,7 +537,7 @@ function SheetPanel({ p, onClose, children, title, testID, maxHeight, padded, sc
   );
 }
 
-/** One row in a sheet or a menu: icon, label + hint, a check when selected. 44 px, 8 px corners; `tone="danger"` for destructive rows. */
+/** One row in a sheet or a menu: icon, label + hint, a check when selected. 44 px, 12 px corners; `tone="danger"` for destructive rows. */
 export function SheetOption({ icon, glyph, label, description, selected, onPress, testID, tone, right, disabled }: {
   icon?: IconName; glyph?: GlyphName; label: string; description?: string; selected?: boolean; onPress: () => void; testID?: string; tone?: "warn" | "danger"; right?: ReactNode; disabled?: boolean;
 }) {
@@ -602,7 +605,7 @@ export function Select<T extends string>({ label, value, options, onChange, plac
 export function Toggle({ value, onValueChange, label, hint, testID, disabled }: { value: boolean; onValueChange: (v: boolean) => void; label: string; hint?: string; testID?: string; disabled?: boolean }) {
   const p = useSharedValue(value ? 1 : 0);
   useEffect(() => { p.value = REDUCED_MOTION ? (value ? 1 : 0) : withSpring(value ? 1 : 0, SPRING.pop); }, [value, p]);
-  const off = colors.borderStrong, on = colors.accent;
+  const off = colors.pressed, on = colors.accent;
   const track = useAnimatedStyle(() => ({ backgroundColor: interpolateColor(Math.max(0, Math.min(1, p.value)), [0, 1], [off, on]) }));
   const knob = useAnimatedStyle(() => ({ transform: [{ translateX: p.value * 20 }] }));
   return (
@@ -655,28 +658,28 @@ export function Stepper({ label, valueText, onStep, testID }: { label: string; v
 
 const text = (o: TextStyle): TextStyle => ({ fontFamily: font.text, ...o });
 export const styles = themed(() => StyleSheet.create({
-  stepBtn: { width: MIN_HIT, height: MIN_HIT, borderRadius: radius.field, backgroundColor: colors.hover, alignItems: "center", justifyContent: "center" },
+  stepBtn: { width: MIN_HIT, height: MIN_HIT, borderRadius: radius.full, backgroundColor: colors.hover, alignItems: "center", justifyContent: "center" },
   row: { flexDirection: "row", alignItems: "center" },
   // Button
-  btn: { minHeight: height.lg, borderRadius: radius.field, alignItems: "center", justifyContent: "center", paddingHorizontal: space(5) },
-  btnMd: { minHeight: height.md, borderRadius: radius.md, paddingHorizontal: 14 },
-  btnSm: { minHeight: height.chip, borderRadius: radius.sm, paddingHorizontal: 12 },
-  btnSmall: { minHeight: height.md, borderRadius: radius.md, paddingHorizontal: 14 },
-  btnText: text({ fontSize: size.read, fontWeight: weight.semibold, letterSpacing: -0.1, textAlign: "center" }),
+  btn: { minHeight: height.lg, borderRadius: radius.full, alignItems: "center", justifyContent: "center", paddingHorizontal: 22 },
+  btnMd: { minHeight: height.md, borderRadius: radius.full, paddingHorizontal: space(4) },
+  btnSm: { minHeight: height.chip, borderRadius: radius.full, paddingHorizontal: 12 },
+  btnSmall: { minHeight: height.md, borderRadius: radius.full, paddingHorizontal: space(4) },
+  btnText: text({ fontSize: size.read, fontWeight: weight.medium, letterSpacing: -0.1, textAlign: "center" }),
   // Chips
-  chip: { flexDirection: "row", alignItems: "center", gap: 6, height: height.chip, paddingHorizontal: 10, borderRadius: radius.sm, flexShrink: 1 },
+  chip: { flexDirection: "row", alignItems: "center", gap: 6, height: height.chip, paddingHorizontal: 12, borderRadius: radius.full, flexShrink: 1 },
   chipText: text({ fontSize: size.label, fontWeight: weight.medium, letterSpacing: -0.05, flexShrink: 1 }),
-  filterChip: { flexDirection: "row", alignItems: "center", gap: 6, height: height.chip, paddingHorizontal: 12, borderRadius: radius.full, borderWidth: 1, borderColor: colors.border },
+  filterChip: { flexDirection: "row", alignItems: "center", gap: 6, height: height.chip, paddingHorizontal: 14, borderRadius: radius.full, backgroundColor: colors.hover },
   // Surfaces
-  card: { backgroundColor: colors.surface, borderRadius: radius.lg, padding: space(4), borderWidth: borderW, borderColor: colors.border },
+  card: { backgroundColor: colors.surface, borderRadius: radius.lg, padding: space(4), ...(depth.e1 as object) },
   cardGroup: { paddingVertical: 0 },
   rowSep: { height: StyleSheet.hairlineWidth, backgroundColor: colors.border, marginLeft: 44 },
   rowItem: { flexDirection: "row", alignItems: "center", paddingVertical: 10, gap: space(3), minHeight: height.row },
   rowTitle: text({ fontSize: size.read, lineHeight: 20, fontWeight: weight.medium, letterSpacing: -0.1, color: colors.text }),
   rowDetail: text({ fontSize: size.label, lineHeight: 18, color: colors.textDim, marginTop: 1 }),
   rowValue: text({ fontSize: size.ui, color: colors.textDim, maxWidth: 160, flexShrink: 0 }),
-  section: text({ fontSize: size.label, fontWeight: weight.semibold, letterSpacing: -0.05, color: colors.textDim }),
-  tile: { flexDirection: "row", alignItems: "center", gap: space(3), minHeight: 60, paddingHorizontal: space(3), paddingVertical: 10, borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: borderW, borderColor: colors.border },
+  section: text({ fontSize: size.label, fontWeight: weight.medium, letterSpacing: -0.05, color: colors.textDim }),
+  tile: { flexDirection: "row", alignItems: "center", gap: space(3), minHeight: 60, paddingHorizontal: space(3), paddingVertical: 10, borderRadius: radius.lg, backgroundColor: colors.surface, ...(depth.e1 as object) },
   tileIcon: { width: 32, height: 32, borderRadius: radius.sm, alignItems: "center", justifyContent: "center", backgroundColor: colors.hover },
   tileTitle: text({ fontSize: size.read, lineHeight: 20, fontWeight: weight.medium, color: colors.text, letterSpacing: -0.1 }),
   tileSub: text({ fontSize: size.label, lineHeight: 18, color: colors.textDim, marginTop: 1 }),
@@ -686,10 +689,10 @@ export const styles = themed(() => StyleSheet.create({
   help: text({ fontSize: size.label, lineHeight: 18, color: colors.textDim, marginTop: 6 }),
   inputRing: { borderRadius: radius.field + 3, borderWidth: 3, borderColor: "transparent", margin: -3 },
   input: {
-    backgroundColor: colors.surface, borderRadius: radius.field, paddingHorizontal: 14, minHeight: height.lg, color: colors.text, fontSize: size.input, fontFamily: font.text,
-    borderWidth: 1, borderColor: colors.borderStrong, ...(Platform.OS === "web" ? ({ outlineStyle: "none" } as object) : null),
+    backgroundColor: colors.hover, borderRadius: radius.field, paddingHorizontal: 14, minHeight: height.lg, color: colors.text, fontSize: size.input, fontFamily: font.text,
+    borderWidth: 1, borderColor: "transparent", ...(Platform.OS === "web" ? ({ outlineStyle: "none" } as object) : null),
   },
-  search: { flexDirection: "row", alignItems: "center", gap: space(2), minHeight: height.md, paddingHorizontal: 12, borderRadius: radius.md, backgroundColor: colors.hover },
+  search: { flexDirection: "row", alignItems: "center", gap: space(2), minHeight: height.md, paddingHorizontal: 14, borderRadius: radius.full, backgroundColor: colors.hover },
   searchInput: { flex: 1, minWidth: 0, color: colors.text, fontSize: size.input, fontFamily: font.text, paddingVertical: 6 },
   // Small parts
   pill: { flexDirection: "row", alignItems: "center", paddingHorizontal: 8, minHeight: 22, borderRadius: radius.full, alignSelf: "flex-start" },
@@ -698,16 +701,16 @@ export const styles = themed(() => StyleSheet.create({
   badgeText: { color: "#fff", fontSize: size.caption, fontWeight: weight.bold, fontFamily: font.text },
   emptyIcon: { width: 44, height: 44, borderRadius: radius.field, backgroundColor: colors.hover, alignItems: "center", justifyContent: "center" },
   // Segmented
-  seg: { flexDirection: "row", backgroundColor: colors.hover, borderRadius: radius.md, padding: 2 },
-  segItem: { flex: 1, minHeight: 40, alignItems: "center", justifyContent: "center", borderRadius: radius.sm, paddingHorizontal: 4 },
-  segThumb: { position: "absolute", left: 2, top: 2, bottom: 2, borderRadius: radius.sm, backgroundColor: colors.bg === "#000000" ? "#3A3A44" : colors.float, ...(Platform.select({ web: { boxShadow: colors.bg === "#000000" ? "none" : "0 0 0 0.5px rgba(11,11,16,0.08), 0 1px 3px rgba(11,11,16,0.12)" } as object, default: { shadowColor: "#0B0B10", shadowOpacity: colors.bg === "#000000" ? 0 : 0.12, shadowRadius: 3, shadowOffset: { width: 0, height: 1 }, elevation: colors.bg === "#000000" ? 0 : 1 } }) as object) },
+  seg: { flexDirection: "row", backgroundColor: colors.hover, borderRadius: radius.full, padding: 3 },
+  segItem: { flex: 1, minHeight: 40, alignItems: "center", justifyContent: "center", borderRadius: radius.full, paddingHorizontal: 4 },
+  segThumb: { position: "absolute", left: 3, top: 3, bottom: 3, borderRadius: radius.full, backgroundColor: isDark ? "#3A3A44" : colors.float, ...(Platform.select({ web: { boxShadow: isDark ? "none" : "0 0 0 0.5px rgba(11,11,16,0.08), 0 1px 3px rgba(11,11,16,0.12)" } as object, default: { shadowColor: "#0B0B10", shadowOpacity: isDark ? 0 : 0.12, shadowRadius: 3, shadowOffset: { width: 0, height: 1 }, elevation: isDark ? 0 : 1 } }) as object) },
   segOn: {},
   // Sheet and menu
   sheet: { backgroundColor: colors.float, borderTopLeftRadius: radius.sheet, borderTopRightRadius: radius.sheet, paddingTop: 0, width: "100%", maxWidth: 640, alignSelf: "center", ...(depth.e3 as object), borderBottomWidth: 0 },
   handleHit: { alignSelf: "center", paddingTop: 8, paddingBottom: 12, paddingHorizontal: 40 },
   handle: { width: 36, height: 5, borderRadius: 3, backgroundColor: colors.pressed },
   sheetTitle: { ...type.title3, paddingHorizontal: space(5), paddingBottom: space(3) },
-  option: { flexDirection: "row", alignItems: "center", gap: space(3), paddingVertical: 10, paddingHorizontal: 12, borderRadius: radius.sm, minHeight: height.lg },
+  option: { flexDirection: "row", alignItems: "center", gap: space(3), paddingVertical: 10, paddingHorizontal: 12, borderRadius: radius.md, minHeight: height.lg },
   optionIcon: { width: 24, height: 24, alignItems: "center", justifyContent: "center" },
   optionLabel: text({ fontSize: size.input, lineHeight: 22, color: colors.text }),
   optionHint: text({ fontSize: size.label, lineHeight: 18, color: colors.textDim, marginTop: 1 }),
@@ -715,6 +718,6 @@ export const styles = themed(() => StyleSheet.create({
   menuNote: text({ fontSize: size.caption, lineHeight: 16, color: colors.textFaint, paddingHorizontal: 12, paddingVertical: 8 }),
   menuSep: { height: StyleSheet.hairlineWidth, backgroundColor: colors.border, marginVertical: 6, marginHorizontal: 12 },
   // Toggle
-  toggle: { width: 46, height: 26, borderRadius: 13, padding: 2, justifyContent: "center" },
+  toggle: { width: 48, height: 28, borderRadius: 14, padding: 3, justifyContent: "center" },
   toggleKnob: { width: 22, height: 22, borderRadius: 11, backgroundColor: "#FFFFFF", ...(Platform.select({ web: { boxShadow: "0 1px 3px rgba(11,11,16,0.25)" } as object, default: { shadowColor: "#0B0B10", shadowOpacity: 0.25, shadowRadius: 2, shadowOffset: { width: 0, height: 1 }, elevation: 2 } }) as object) },
 }));

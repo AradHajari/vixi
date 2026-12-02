@@ -127,7 +127,7 @@ function FileRow({ api, rec, f }: { api: ChangesApi; rec: ChangeRecord; f: Chang
     api.client.changeDiff(sid, rec.id, f.path).then(setDiff, () => setDiff("error"));
   };
   return (
-    <li data-testid="changes-file" data-status={f.status} className="relative [&+li]:border-t [&+li]:border-border">
+    <li data-testid="changes-file" data-status={f.status} className="relative [&+li]:before:absolute [&+li]:before:inset-x-3 [&+li]:before:top-0 [&+li]:before:h-px [&+li]:before:bg-border [&+li]:before:content-['']">
       <button type="button" aria-expanded={open} onClick={toggle} title={f.path} className="vc-row">
         <span aria-label={t(f.status)} title={t(f.status)} className={cx("badge !h-5 !w-5 justify-center !px-0 font-mono", f.status === "added" ? "badge-success" : f.status === "deleted" ? "badge-danger" : "")}>{STATUS_GLYPH[f.status]}</span>
         <span className="vc-row-text font-mono text-fs-13" dir="ltr">
@@ -155,7 +155,7 @@ function DiffView({ d }: { d: ChangeDiff | "error" | null }) {
   if (d === "error") return <p className="px-3 pb-3 text-fs-13 text-danger-text">{t("diffFailed")}</p>;
   if (d.binary || !lines.length) return <p className="px-3 pb-3 text-fs-13 text-muted">{d.binary ? t("binary") : t("noDiff")}</p>;
   return (
-    <div className="card vx-fade mx-2 mb-2 overflow-hidden !rounded-[10px]" data-testid="changes-diff">
+    <div className="card vx-fade mx-2 mb-2 overflow-hidden !rounded-[var(--r-md)]" data-testid="changes-diff">
       <div className="max-h-[340px] overflow-auto" dir="ltr">
         <pre className="min-w-max py-2 font-mono text-fs-13 leading-5">
           {lines.map((l, i) => (

@@ -202,7 +202,7 @@ export function FileChip({ name, mime, size, thumbUrl, progress: acked, inFlight
           {errText && onRetry && <> · <button type="button" onClick={onRetry} className="cmp-ctl relative z-[1] rounded font-medium underline underline-offset-2">{t("retry")}</button></>}
         </span>
       </span>
-      {openable && <button type="button" onClick={onOpen} aria-label={ta("open", { name })} title={ta("open", { name })} className="cmp-ctl absolute inset-0 rounded-[12px]" />}
+      {openable && <button type="button" onClick={onOpen} aria-label={ta("open", { name })} title={ta("open", { name })} className="cmp-ctl absolute inset-0 rounded-[14px]" />}
       {srWarning}
       {onRemove && <RemoveButton name={name} onRemove={onRemove} />}
     </div>

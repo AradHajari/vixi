@@ -1097,8 +1097,10 @@ def handle_request(s: swarm_store.Store, req: dict[str, Any]) -> dict[str, Any]:
         if refused:
             return {"ok": False, "resolved": 0, "refused": str(refused)}
         after = body.get("after_s")
+        signed = body.get("answer") if isinstance(body.get("answer"), dict) and not via else None
         n = delegation_ext.resolve_approval(rid, choice, body.get("reason"), via=via,
-                                            after_s=after if isinstance(after, int) and not isinstance(after, bool) else None)
+                                            after_s=after if isinstance(after, int) and not isinstance(after, bool) else None,
+                                            **({"answer": signed} if signed else {}))
         knows = getattr(delegation_ext, "knows_approval", None)
         return {"ok": bool(n), "resolved": int(n or 0),
                 **({"known": bool(knows(rid))} if not n and knows is not None else {})}

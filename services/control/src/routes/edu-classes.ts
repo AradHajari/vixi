@@ -138,22 +138,46 @@ export function eduClassRoutes(app: FastifyInstance, ctx: Ctx, hooks: AuthHooks)
     const [cls] = await ctx.db.select().from(classes).where(eq(classes.joinCode, code));
     if (!cls || !cls.joinEnabled || cls.archivedAt) throw notFound("No class with that code");
     if (!canJoinClass({ envOn: envOn(), cls })) throw schoolsOnly();
-    const t = now();
     const [m] = await ctx.db.select().from(classMembers).where(and(eq(classMembers.classId, cls.id), eq(classMembers.userId, uid(req))));
     const [orgM] = cls.orgId ? await ctx.db.select({ u: memberships.userId }).from(memberships).where(and(eq(memberships.orgId, cls.orgId), eq(memberships.userId, uid(req)), eq(memberships.status, "active"))) : [];
     if (!canJoinWithCode({ cls, isOrgMember: !!orgM, memberStatus: m?.status })) throw new HttpError(403, "school_invite_only", SCHOOL_INVITE_ONLY_MESSAGE);
     const school = await classSchoolPolicy(ctx.db, cls);
     if (m?.status === "active") return classDto(cls, m.role, undefined, school);
+    await enroll(req, cls, m, "join_code");
+    return classDto(cls, m?.role ?? "student", undefined, school);
+  });
+
+  /** The person joins (a join code, or accepting a teacher's invite): active, plus a "missing" row per published assignment. */
+  async function enroll(req: FastifyRequest, cls: typeof classes.$inferSelect, m: typeof classMembers.$inferSelect | undefined, via: string) {
+    const t = now();
     if (m) await ctx.db.update(classMembers).set({ status: "active", role: m.role === "teacher" ? "teacher" : m.role, joinedAt: t }).where(and(eq(classMembers.classId, cls.id), eq(classMembers.userId, uid(req))));
     else await ctx.db.insert(classMembers).values({ classId: cls.id, userId: uid(req), role: "student", status: "active", joinedAt: t, createdAt: t });
-    // Published assignments get a "missing" row for the new student.
     const open = await ctx.db.select({ id: assignments.id }).from(assignments).where(and(eq(assignments.classId, cls.id), eq(assignments.status, "published")));
     for (const a of open) {
       const [have] = await ctx.db.select({ id: submissions.id }).from(submissions).where(and(eq(submissions.assignmentId, a.id), eq(submissions.studentId, uid(req))));
       if (!have) await ctx.db.insert(submissions).values({ assignmentId: a.id, studentId: uid(req), studentName: userAuth(req).user.name, status: "missing", createdAt: t });
     }
-    await rosterChanged(ctx, cls, { action: "edu.roster.add", userIds: [uid(req)], by: uid(req), actor: actorOf(req), via: "join_code" });
-    return classDto(cls, m?.role ?? "student", undefined, school);
+    await rosterChanged(ctx, cls, { action: "edu.roster.add", userIds: [uid(req)], by: uid(req), actor: actorOf(req), via });
+  }
+
+  /** Classes a teacher invited this person to: they join only when they accept (POST .../invite/accept). */
+  app.get("/v1/edu/invites", auth, async (req) => {
+    const rows = await ctx.db.select({ c: classes, role: classMembers.role }).from(classMembers).innerJoin(classes, eq(classes.id, classMembers.classId))
+      .where(and(eq(classMembers.userId, uid(req)), eq(classMembers.status, "invited"), isNull(classes.archivedAt))).orderBy(desc(classMembers.createdAt));
+    return rows.map((r) => ({ classId: r.c.id, name: r.c.name, role: r.role }));
+  });
+  app.post<{ Params: { id: string; answer: string } }>("/v1/edu/classes/:id/invite/:answer", auth, async (req, reply) => {
+    const answer = parse(z.enum(["accept", "decline"]), req.params.answer);
+    await assertNotGuardianOnly(ctx.db, uid(req));
+    const [row] = await ctx.db.select({ c: classes, m: classMembers }).from(classMembers).innerJoin(classes, eq(classes.id, classMembers.classId))
+      .where(and(eq(classMembers.classId, id(req.params.id)), eq(classMembers.userId, uid(req)), eq(classMembers.status, "invited")));
+    if (!row || row.c.archivedAt) throw notFound("No invite to this class");
+    if (answer === "decline") {
+      await ctx.db.update(classMembers).set({ status: "removed" }).where(and(eq(classMembers.classId, row.c.id), eq(classMembers.userId, uid(req)), eq(classMembers.status, "invited")));
+      return reply.status(204).send();
+    }
+    await enroll(req, row.c, row.m, "invite");
+    return classDto(row.c, row.m.role, undefined, await classSchoolPolicy(ctx.db, row.c));
   });
 
   app.get<{ Params: { id: string } }>("/v1/edu/classes/:id/members", auth, async (req) => {
@@ -163,24 +187,25 @@ export function eduClassRoutes(app: FastifyInstance, ctx: Ctx, hooks: AuthHooks)
     return rows.filter((r) => r.m.status !== "removed").map((r) => ({ userId: r.m.userId, name: r.name, email: r.email, role: r.m.role, status: r.m.status, joinedAt: r.m.joinedAt?.toISOString() ?? null }));
   });
 
-  /** Existing accounts are added right away; other addresses are returned as `pending` (they join with the code). */
+  /** Existing accounts are invited (they see it in GET /v1/edu/invites and join when they accept); other addresses are
+   *  returned as `pending` (they join with the code). Nobody is enrolled without their own yes. */
   app.post<{ Params: { id: string } }>("/v1/edu/classes/:id/invites", auth, async (req) => {
     const { cls } = await requireClass(ctx.db, id(req.params.id), uid(req), { teacher: true });
     if (!canJoinClass({ envOn: envOn(), cls })) throw schoolsOnly();
     const b = parse(z.object({ emails: z.array(z.string().trim().toLowerCase().email()).min(1).max(200), role: z.enum(["student", "ta"]).default("student") }), req.body);
     const found = await ctx.db.select({ id: users.id, email: users.email }).from(users).where(inArray(users.email, b.emails));
     const t = now();
-    const added: string[] = [];
+    const invited: string[] = [];
     for (const u of found) {
       const [m] = await ctx.db.select().from(classMembers).where(and(eq(classMembers.classId, cls.id), eq(classMembers.userId, u.id)));
-      if (m?.role === "teacher") continue;
-      if (m) await ctx.db.update(classMembers).set({ role: b.role, status: "active", joinedAt: t }).where(and(eq(classMembers.classId, cls.id), eq(classMembers.userId, u.id)));
-      else await ctx.db.insert(classMembers).values({ classId: cls.id, userId: u.id, role: b.role, status: "active", joinedAt: t, createdAt: t });
-      added.push(u.id);
+      if (m?.role === "teacher" || m?.status === "active") continue;
+      if (m) await ctx.db.update(classMembers).set({ role: b.role, status: "invited", createdAt: t }).where(and(eq(classMembers.classId, cls.id), eq(classMembers.userId, u.id)));
+      else await ctx.db.insert(classMembers).values({ classId: cls.id, userId: u.id, role: b.role, status: "invited", createdAt: t });
+      invited.push(u.id);
     }
-    await rosterChanged(ctx, cls, { action: "edu.roster.add", userIds: added, by: uid(req), actor: actorOf(req), via: "invite" });
+    if (invited.length) await writeAudit(ctx.db, { userId: uid(req), orgId: cls.orgId, actor: actorOf(req), action: "edu.roster.invite", target: cls.id, meta: { userIds: invited } });
     const have = new Set(found.map((u) => u.email.toLowerCase()));
-    return { added, pending: b.emails.filter((e) => !have.has(e)), joinCode: cls.joinCode };
+    return { invited, pending: b.emails.filter((e) => !have.has(e)), joinCode: cls.joinCode };
   });
 
   app.delete<{ Params: { id: string; userId: string } }>("/v1/edu/classes/:id/members/:userId", auth, async (req, reply) => {

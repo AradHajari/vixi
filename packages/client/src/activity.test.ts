@@ -415,6 +415,16 @@ describe("describeTool: calendar, todos and automations", () => {
     expect(describeTool("automation_create", { name: "Morning brief" })).toMatchObject({ category: "automation", done: "Set up an automation", target: "Morning brief" });
     expect(describeTool("todo_plan_day", { date: "2026-11-04" }).category).toBe("todo");
   });
+  it("names the task and personal agent tools (docs/AGENTS.md §5)", () => {
+    expect(describeTool("todo_delete", { id: "t1" })).toMatchObject({ category: "todo", running: "Deleting a todo", done: "Deleted a todo" });
+    expect(describeTool("todo_suggest", { suggestions: [] })).toMatchObject({ category: "todo", done: "Suggested todo changes" });
+    expect(describeTool("agent_manage", { action: "create", name: "Scout" })).toMatchObject({ category: "agent", done: "Created an agent", target: "Scout" });
+    expect(describeTool("agent_manage", { action: "run", agent: "Scout", message: "check the inbox" })).toMatchObject({ running: "Waking an agent", target: "Scout" });
+    expect(describeTool("agent_manage", { action: "delete", agent: "Scout" })).toMatchObject({ done: "Deleted an agent", target: "Scout" });
+    expect(describeTool("agent_manage", { action: "remember", note: "x" })).toMatchObject({ category: "memory", done: "Saved to memory" });
+    expect(describeTool("agent_manage", { action: "list" })).toMatchObject({ done: "Checked your agents" });
+    expect(describeTool("agent_manage", { action: "activity", agent: "Scout" })).toMatchObject({ done: "Checked your agents", target: "Scout" });
+  });
   it("keeps the upstream plan tool quiet", () => {
     expect(describeTool("todo", { todos: [] })).toMatchObject({ category: "plan", quiet: true });
     expect(describeTool("todo_list", { todos: [] })).toMatchObject({ category: "plan", quiet: true });

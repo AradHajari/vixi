@@ -3,10 +3,10 @@
 /* The card: paper on the page, a hairline and a soft lift. Focus deepens the lift and draws the ring token at full
    strength (QA-137: a focus indicator of >= 3:1; a 22% hairline was not one). */
 .cmp-card {
-  border-radius: 24px; background: var(--float); box-shadow: var(--e-1), 0 8px 24px -16px rgb(11 11 16 / 0.18); cursor: text;
+  border-radius: var(--r-2xl); background: var(--float); box-shadow: 0 0 0 0.5px rgb(11 11 16 / 0.1), 0 2px 4px rgb(11 11 16 / 0.04), 0 16px 40px -18px rgb(11 11 16 / 0.22); cursor: text;
   transition: box-shadow var(--t-3) var(--ease-out);
 }
-.cmp-card:focus-within { box-shadow: 0 0 0 1px var(--ring), 0 2px 6px -2px rgb(11 11 16 / 0.08), 0 16px 40px -18px rgb(11 11 16 / 0.28); }
+.cmp-card:focus-within { box-shadow: 0 0 0 1px var(--ring), 0 2px 6px -2px rgb(11 11 16 / 0.06), 0 20px 48px -18px rgb(11 11 16 / 0.3); }
 [data-theme="dark"] .cmp-card { background: var(--surface-2); }
 [data-theme="dark"] .cmp-card:focus-within { box-shadow: 0 0 0 1px var(--ring); }
 .cmp-card textarea:focus-visible, .cmp-card textarea:focus { outline: none; }
@@ -15,11 +15,11 @@
 .cmp-ta-has-tab { padding-inline-end: 3.5rem; }
 .cmp-tab-hint {
   position: absolute; top: 13px; inset-inline-end: 12px; display: inline-flex; align-items: center;
-  height: 24px; padding: 0 7px; border-radius: var(--r-xs); border: 1px solid var(--border);
-  background: var(--surface); color: var(--faint-text); font-size: var(--fs-11, 11px); font-weight: 500;
+  height: 24px; padding: 0 8px; border-radius: var(--r-full);
+  background: var(--hover); color: var(--faint-text); font-size: var(--fs-11, 11px); font-weight: 500;
   line-height: 1; cursor: pointer; opacity: 0.85; transition: opacity var(--t-1) ease, color var(--t-1) ease, border-color var(--t-1) ease;
 }
-.cmp-tab-hint:hover { opacity: 1; color: var(--text); border-color: var(--border-strong); }
+.cmp-tab-hint:hover { opacity: 1; color: var(--text); background: var(--pressed); }
 .cmp-tab-hint kbd { font: inherit; }
 
 .cmp-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px 8px; cursor: default; }
@@ -33,12 +33,12 @@
 /* Send: a 32 px ink circle that never moves. Soft and grey until there is something to send; it springs in when
    ready, presses down on tap, and its arrow turns into the stop square while Vixi works. */
 .cmp-send {
-  position: relative; display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%;
+  position: relative; display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%;
   background: var(--hover); color: var(--faint); -webkit-tap-highlight-color: transparent;
   transition: background-color var(--t-2) ease, color var(--t-2) ease, transform var(--t-2) var(--ease-spring);
 }
-.cmp-send::before { content: ""; position: absolute; inset: -6px; } /* 44 px target */
-.cmp-send[data-ready="true"] { background: var(--fill); color: var(--fill-fg); }
+.cmp-send::before { content: ""; position: absolute; inset: -5px; } /* 44 px target */
+.cmp-send[data-ready="true"] { background: var(--accent); color: var(--accent-fg); }
 .cmp-send[data-ready="true"]:hover { transform: scale(1.06); }
 .cmp-send[data-ready="true"]:active { transform: scale(0.9); transition-duration: 80ms; }
 .cmp-send:disabled { cursor: default; }
@@ -73,6 +73,18 @@
 /* Warn-tinted text with enough contrast on both themes (the raw --warn is a fill colour). */
 .cmp-warn-text { color: color-mix(in oklab, var(--warn) 58%, var(--text)); }
 
+/* Icon first (docs/design/SYSTEM.md): at rest each option is its icon (the shield keeps its mode's colour, the dot marks
+   a per-chat pick). The names and carets slide open while the pointer is anywhere in the options, a key reaches them, or
+   one of their menus is open. Touch screens keep the icons; the menu a tap opens carries the names. */
+@media (hover: hover) and (pointer: fine) {
+  .cmp-opts .chip { gap: 0; padding-inline: 8px; }
+  .cmp-opts .chip > :not(:first-child) {
+    max-width: 0; margin-inline-start: 0; opacity: 0; overflow: hidden;
+    transition: max-width var(--t-3) var(--ease-out), margin var(--t-3) var(--ease-out), opacity var(--t-2) ease;
+  }
+  .cmp-opts:is(:hover, :has(:focus-visible), :has([aria-expanded="true"])) .chip > :not(:first-child) { max-width: 13rem; margin-inline-start: 6px; opacity: 1; }
+  .cmp-opts:is(:hover, :has(:focus-visible), :has([aria-expanded="true"])) .chip > .chip-caret { margin-inline-start: 5px; opacity: 0.6; }
+}
 /* Option chips (approvals, model, device): system .chip. The approval shield alone carries the mode's colour. */
 .cmp-mode-icon { position: relative; display: inline-flex; }
 .chip[data-mode="smart"] .cmp-mode-icon { color: var(--accent); }
@@ -84,7 +96,7 @@
 .cmp-switch-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .cmp-ta, .cmp-chip, .cmp-send, .cmp-send > *, .cmp-ring-arc, .cmp-plus > svg { transition: none; }
+  .cmp-ta, .cmp-chip, .cmp-send, .cmp-send > *, .cmp-ring-arc, .cmp-plus > svg, .cmp-opts .chip > * { transition: none; }
   .cmp-chip-in, .cmp-mic.is-rec { animation: none; }
   .cmp-ring-spin { animation-duration: 2.4s; }
 }
@@ -158,7 +170,7 @@
 .cmp-ctx-limit-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: var(--fs-12); color: var(--muted); }
 .cmp-ctx-limit-cur { font-size: var(--fs-11); color: var(--faint-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cmp-ctx-chips { display: flex; flex-wrap: wrap; gap: 4px; }
-.cmp-ctx-chip { flex: 1 0 auto; min-width: 0; padding: 3px 7px; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--muted); font-size: var(--fs-11); line-height: 16px; font-variant-numeric: tabular-nums; cursor: pointer; transition: background var(--t-1), color var(--t-1), border-color var(--t-1); }
-.cmp-ctx-chip:hover:not(:disabled) { background: var(--hover); color: var(--text); }
-.cmp-ctx-chip.on { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 500; }
+.cmp-ctx-chip { flex: 1 0 auto; min-width: 0; padding: 4px 8px; border: 0; border-radius: 999px; background: var(--hover); color: var(--muted); font-size: var(--fs-11); line-height: 16px; font-variant-numeric: tabular-nums; cursor: pointer; transition: background var(--t-1), color var(--t-1), border-color var(--t-1); }
+.cmp-ctx-chip:hover:not(:disabled) { background: var(--pressed); color: var(--text); }
+.cmp-ctx-chip.on { background: var(--accent-soft); color: var(--accent-strong); font-weight: 500; }
 .cmp-ctx-chip:disabled { opacity: 0.55; cursor: default; }

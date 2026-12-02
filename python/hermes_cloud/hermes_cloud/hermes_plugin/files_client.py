@@ -117,10 +117,10 @@ def _reachable(base: str) -> str | None:
 
 
 def _running_call_progress():
-    """The running tool call's progress reporter (upstream v0.23 ``agent.tool_progress_relay``): the app's tool row
-    shows the step. None outside the gateway or on an older one."""
+    """The running tool call's progress reporter (upstream ``tools.context``): the app's tool row shows the step.
+    None outside the gateway or on an older one."""
     try:
-        from agent.tool_progress_relay import current_tool_progress
+        from tools.context import current_tool_progress
         return current_tool_progress()
     except Exception:  # noqa: BLE001 - no relay: no progress, the call itself is unchanged
         return None

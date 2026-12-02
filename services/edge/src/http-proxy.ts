@@ -8,6 +8,7 @@ import { compressedHeaders, compressor, pickEncoding } from "./compress.ts";
 import { ControlError, type Control } from "./control.ts";
 import { applyCors, preflight } from "./cors.ts";
 import { MEDIA_URL_PATH, MEDIA_URL_TTL_S, signMediaUrl, verifyMediaUrl } from "./media-url.ts";
+import { approvalProof, approvalProofKey } from "./approval-proof.ts";
 import { ApprovalAnnotator } from "./sse-approval.ts";
 import { clientIp, deviceScopeAllows, sendErr, type EdgeState } from "./state.ts";
 
@@ -60,6 +61,7 @@ export function createHttpProxy(state: EdgeState) {
     takeInflight,
     waitForTunnel,
   } = state;
+  const proofKey = approvalProofKey(config.edgeSharedSecret);
 
   let bodyBytesHeld = 0;
   const bodyBytesByUser = new Map<string, number>();
@@ -158,6 +160,12 @@ export function createHttpProxy(state: EdgeState) {
     }
     headers["x-hermes-user"] = p.userId;
     headers["x-hermes-device"] = p.deviceId;
+    // A full app session's card answer only (not a paired computer, a browser extension, a media or public link).
+    if (!opts.headers && !p.scope && body.length) {
+      const pathname = path.split("?", 1)[0]!;
+      const proof = approvalProof(proofKey, p.userId, (opts.method ?? req.method ?? "GET").toUpperCase(), pathname, body);
+      if (proof) headers["x-hermes-approval-proof"] = proof;
+    }
     if (body.length) headers["content-length"] = String(body.length);
 
     const method = (opts.method ?? req.method ?? "GET").toUpperCase();

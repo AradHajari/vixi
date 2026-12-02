@@ -21,6 +21,7 @@ function stubControl(wake: (n: number) => Promise<InstanceState>): Control & { w
     instance: async () => state("asleep"),
     tunnel: async () => state("asleep"),
     fileLink: async () => { throw new ControlError(404, "no"); },
+    tunnelCheck: async () => ({ valid: [] }),
   };
   return c;
 }

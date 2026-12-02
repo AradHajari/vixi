@@ -216,7 +216,7 @@ const styles = themed(() => StyleSheet.create({
   optionIcon: { width: 32, height: 32, borderRadius: radius.sm, backgroundColor: colors.hover, alignItems: "center", justifyContent: "center" },
   optionLabel: { fontSize: size.read, lineHeight: 20, fontWeight: weight.medium, letterSpacing: -0.1, color: colors.text, fontFamily: font.text },
   chip: { marginTop: 4, maxWidth: 220, paddingHorizontal: space(2), minHeight: 22, justifyContent: "center", borderRadius: radius.full, backgroundColor: colors.hover },
-  chipGhost: { backgroundColor: "transparent", borderWidth: StyleSheet.hairlineWidth * 2, borderColor: colors.border },
+  chipGhost: { backgroundColor: "transparent", borderWidth: StyleSheet.hairlineWidth * 2, borderColor: colors.hairline },
   chipText: { fontSize: size.caption, fontWeight: weight.medium, color: colors.textDim, fontFamily: font.text },
   notice: { flexDirection: "row", alignItems: "center", gap: space(3), marginHorizontal: space(3), marginTop: space(2), paddingHorizontal: space(3), paddingVertical: space(2), minHeight: height.lg, borderRadius: radius.field, backgroundColor: colors.accentSoft },
   link: { color: colors.accentStrong, fontWeight: weight.semibold, fontSize: size.label, fontFamily: font.text },

@@ -1,0 +1,16 @@
+create an agent that watches my inbox and tells me what matters
+make me an agent called Scout that tracks job postings
+set up an agent to check my store's reviews every morning
+what are my agents doing
+what did Scout do today
+pause Scout until monday
+resume my inbox agent
+wake Scout and ask it to check the landlord thread
+change Scout's instructions so it also watches my calendar
+what does Scout remember about my landlord
+delete the agent I made yesterday
+make Scout check in every hour
+limit my agent to 10 runs a day
+give Scout a weekly routine to summarise my spending
+how many agents can I have
+crée un agent qui surveille ma boîte mail

@@ -1,8 +1,9 @@
-"""Gateway-only socket proxy for Calendar / Todos / Automations (docs/TIME.md §5.3, §6 "Internal") and Workspaces
-(docs/handoffs/workspaces-contract.md A "Internal routes"; PUT carries a JSON body like POST/PATCH).
+"""Gateway-only socket proxy for Calendar / Todos / Automations (docs/TIME.md §5.3, §6 "Internal"), personal agents
+(docs/AGENTS.md §3 "Internal") and Workspaces (docs/handoffs/workspaces-contract.md A "Internal routes"; PUT carries a JSON
+body like POST/PATCH).
 
-The plugin tools (``hermes_plugin/{calendar,todos,automations}.py``) call ``/calendar/*``, ``/todos*`` and
-``/automations*`` on the agent socket; this forwards an allowlisted set to control's ``/internal/instance/...`` with the
+The plugin tools (``hermes_plugin/{calendar,todos,automations,agents}.py``) call ``/calendar/*``, ``/todos*``,
+``/automations*`` and ``/user-agents*`` on the agent socket; this forwards an allowlisted set to control's ``/internal/instance/...`` with the
 instance token (which never enters the gateway). The attribution query parameters ``vixi_session`` / ``vixi_member`` /
 ``vixi_swarm_run`` (time_common.attribution) are removed from the query and sent as headers ``x-vixi-session`` /
 ``x-vixi-member`` / ``x-vixi-swarm-run``; control records actor = agent with that session.
@@ -19,6 +20,9 @@ import httpx
 log = logging.getLogger("hermes_cloud.time")
 
 _ID = r"[A-Za-z0-9_.~:@%+-]{1,200}"
+# A personal agent by id or by its URL-encoded name (40 characters, each up to 12 when percent-encoded); "self" = the
+# agent the calling session's run belongs to.
+_AGENT = r"[A-Za-z0-9_.~:@%+-]{1,500}"
 # (method, socket path regex). The control path is "/internal/instance" + the socket path.
 ROUTES: tuple[tuple[str, re.Pattern[str]], ...] = tuple((m, re.compile(p)) for m, p in (
     ("GET", r"^/calendar/(calendars|status)$"),
@@ -33,6 +37,9 @@ ROUTES: tuple[tuple[str, re.Pattern[str]], ...] = tuple((m, re.compile(p)) for m
     ("POST", r"^/todos$"),
     ("GET", r"^/todos/lists$"),
     ("POST", r"^/todos/plan-day$"),
+    ("POST", r"^/todos/reorder$"),
+    ("GET", r"^/todos/suggestions$"),
+    ("POST", r"^/todos/suggestions$"),
     ("PATCH", rf"^/todos/{_ID}$"),
     ("DELETE", rf"^/todos/{_ID}$"),
     ("GET", r"^/automations$"),
@@ -44,6 +51,14 @@ ROUTES: tuple[tuple[str, re.Pattern[str]], ...] = tuple((m, re.compile(p)) for m
     ("DELETE", rf"^/automations/{_ID}$"),
     ("POST", rf"^/automations/{_ID}/(pause|resume|run|test|cancel)$"),
     ("POST", rf"^/automations/{_ID}/runs/{_ID}/cancel$"),
+    # Personal agents (docs/AGENTS.md §3, hermes_plugin/agents.py)
+    ("GET", r"^/user-agents$"),
+    ("POST", r"^/user-agents$"),
+    ("GET", rf"^/user-agents/{_AGENT}$"),
+    ("PATCH", rf"^/user-agents/{_AGENT}$"),
+    ("DELETE", rf"^/user-agents/{_AGENT}$"),
+    ("POST", rf"^/user-agents/{_AGENT}/(pause|resume|run|remember)$"),
+    ("GET", rf"^/user-agents/{_AGENT}/activity$"),
     # Workspaces (docs/handoffs/workspaces-contract.md A, internal routes)
     ("GET", r"^/workspaces$"),
     ("POST", r"^/workspaces$"),
@@ -62,8 +77,8 @@ ROUTES: tuple[tuple[str, re.Pattern[str]], ...] = tuple((m, re.compile(p)) for m
 # socket path -> control path where lane B's route differs from the socket's /<area>/... shape
 ALIASES = {"/todos/lists": "/todo-lists"}
 ATTR = {"vixi_session": "x-vixi-session", "vixi_member": "x-vixi-member", "vixi_swarm_run": "x-vixi-swarm-run"}
-PREFIXES = ("/calendar/", "/todos/", "/automations/", "/workspaces/", "/projects/")
-EXACT = ("/todos", "/automations", "/workspaces", "/workspace-suggestions", "/geo/fetch")
+PREFIXES = ("/calendar/", "/todos/", "/automations/", "/user-agents/", "/workspaces/", "/projects/")
+EXACT = ("/todos", "/automations", "/user-agents", "/workspaces", "/workspace-suggestions", "/geo/fetch")
 _SESSION_WORKSPACE = re.compile(rf"^/sessions/{_ID}/workspace$")
 BODY_METHODS = ("POST", "PATCH", "PUT")
 
@@ -73,6 +88,9 @@ def handles(path: str) -> bool:
 
 
 def allowed(method: str, path: str) -> bool:
+    # "." / ".." as an id would be resolved by the HTTP client into another control path (/x/../y -> /y): never an id.
+    if any(seg in (".", "..") for seg in path.split("/")):
+        return False
     return any(m == method and rx.match(path) for m, rx in ROUTES)
 
 

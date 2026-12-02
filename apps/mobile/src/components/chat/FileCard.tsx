@@ -6,7 +6,7 @@ import { ActivityIndicator, Alert, Image, Modal, Pressable, StyleSheet, Text, Vi
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { shareFile } from "@/lib/fileCache";
 import { openFile, useFileImage } from "@/lib/fileSource";
-import { borderW, colors, font, height, radius, size, space, type, themed, weight } from "@/theme";
+import { colors, depth, font, height, radius, size, space, themed, type, weight } from "@/theme";
 import { useFileShareMenu } from "../FileLinks";
 import { IconButton, IconTile, Press, type IconName } from "../ui";
 
@@ -121,13 +121,13 @@ export function AttachmentThumb({ id, name, mime, local, size = 64 }: { id?: str
 }
 
 const styles = themed(() => StyleSheet.create({
-  card: { flexDirection: "row", alignItems: "center", gap: space(3), minHeight: 56, paddingVertical: space(3), paddingLeft: space(3), paddingRight: space(4), borderRadius: radius.lg, borderWidth: borderW, borderColor: colors.border, backgroundColor: colors.surface, marginVertical: space(1) },
+  card: { flexDirection: "row", alignItems: "center", gap: space(3), minHeight: 56, paddingVertical: space(3), paddingLeft: space(3), paddingRight: space(4), borderRadius: radius.lg, ...(depth.e1 as object), backgroundColor: colors.surface, marginVertical: space(1) },
   shareBusy: { width: 32, height: 32, alignItems: "center", justifyContent: "center" },
   icon: { width: 32, height: 32, borderRadius: radius.sm, backgroundColor: colors.hover, alignItems: "center", justifyContent: "center", overflow: "hidden" },
   name: { ...type.ui, fontWeight: weight.medium },
-  inlineImg: { width: "100%", aspectRatio: 4 / 3, borderRadius: radius.lg, overflow: "hidden", backgroundColor: colors.hover, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border, alignItems: "center", justifyContent: "center", marginVertical: space(2) },
+  inlineImg: { width: "100%", aspectRatio: 4 / 3, borderRadius: radius.lg, overflow: "hidden", backgroundColor: colors.hover, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.hairline, alignItems: "center", justifyContent: "center", marginVertical: space(2) },
   viewer: { flex: 1, backgroundColor: "rgba(0,0,0,0.92)", alignItems: "center", justifyContent: "center" },
-  thumb: { borderRadius: radius.field, overflow: "hidden", backgroundColor: colors.hover, alignItems: "center", justifyContent: "center", borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border },
+  thumb: { borderRadius: radius.field, overflow: "hidden", backgroundColor: colors.hover, alignItems: "center", justifyContent: "center", borderWidth: StyleSheet.hairlineWidth, borderColor: colors.hairline },
   chip: { flexDirection: "row", alignItems: "center", gap: 6, height: height.chip, maxWidth: 220, paddingHorizontal: 10, borderRadius: radius.sm, backgroundColor: colors.hover },
   fileChip: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: height.chip, alignSelf: "flex-start", maxWidth: "100%", paddingHorizontal: 10, marginVertical: space(1), borderRadius: radius.sm, backgroundColor: colors.hover },
   chipText: { fontSize: size.label, color: colors.text, fontWeight: weight.medium, flexShrink: 1, fontFamily: font.text },

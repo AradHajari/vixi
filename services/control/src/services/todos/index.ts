@@ -4,7 +4,7 @@
 import type { PlanDayProposal, TodoDto, TodoInput, TodoListDto, TodoPatch } from "@hermes/protocol";
 import { and, asc, desc, eq, gte, inArray, isNotNull, isNull, lt, lte, ne, or, sql, type SQL } from "drizzle-orm";
 import type { Ctx } from "../../context";
-import { changes, todoLists, todos } from "../../db/schema";
+import { changes, todoLists, todos, userAgents } from "../../db/schema";
 import { invalid, notFound } from "../../lib/errors";
 import { isUuid } from "../../lib/validate";
 import { rruleBetween } from "../automations/schedule";
@@ -32,6 +32,32 @@ async function emit(ctx: Ctx, userId: string, e: TodoEvent) {
   for (const l of listeners) await l(ctx, userId, e).catch((err) => ctx.log.warn({ err: String(err) }, "todo listener failed"));
 }
 
+/**
+ * AI-owned tasks (docs/AGENTS.md §2): the user-agents service starts and stops the background work on a todo handed to
+ * Vixi or to an agent. Registered at runtime (no import cycle).
+ */
+export interface TaskRunner {
+  /** The todo was just handed over (`runStatus: "queued"`): start its run, or leave it waiting (later day, paused agent, limit). */
+  start: (ctx: Ctx, row: TodoRow, o: { causedBy?: string | null }) => Promise<unknown>;
+  /** The todo is taken back, reassigned, ticked by the person or deleted: stop its live run. */
+  cancel: (ctx: Ctx, row: TodoRow) => Promise<unknown>;
+}
+let taskRunner: TaskRunner | null = null;
+export function setTaskRunner(r: TaskRunner | null) { taskRunner = r; }
+const LIVE_TASK = ["queued", "running", "needs_input"];
+async function stopTask(ctx: Ctx, row: TodoRow) {
+  if (taskRunner && row.assignee === "vixi" && LIVE_TASK.includes(row.runStatus ?? "")) await taskRunner.cancel(ctx, row).catch((err) => ctx.log.warn({ err: String(err), todoId: row.id }, "task run cancel failed"));
+}
+async function startTask(ctx: Ctx, row: TodoRow, a: { causedBy?: string | null }) {
+  if (taskRunner) await taskRunner.start(ctx, row, { causedBy: a.causedBy }).catch((err) => ctx.log.warn({ err: String(err), todoId: row.id }, "task run start failed"));
+}
+/** The agent a task is handed to (the user's own, not deleted). */
+async function taskAgent(ctx: Ctx, userId: string, agentId: string) {
+  const [g] = isUuid(agentId) ? await ctx.db.select({ id: userAgents.id }).from(userAgents).where(and(eq(userAgents.id, agentId), eq(userAgents.userId, userId), isNull(userAgents.deletedAt))) : [];
+  if (!g) throw notFound("No such agent");
+  return g.id;
+}
+
 /** Provider write-through for synced lists (providers/sync.ts registers it). */
 export type ProviderPush = (ctx: Ctx, list: TodoListRow, op: "create" | "update" | "delete", row: TodoRow) => Promise<Partial<TodoRow> | null>;
 let providerPush: ProviderPush | null = null;
@@ -48,7 +74,7 @@ export function todoDto(t: TodoRow, provider: TodoListRow["provider"] = "vixi"):
     id: t.id, listId: t.listId, title: t.title, notes: t.notes, dueDate: dstr(t.dueDate), dueAt: t.dueAt?.toISOString() ?? null, plannedFor: dstr(t.plannedFor),
     scheduledEventId: t.scheduledEventId, priority: Math.max(0, Math.min(3, t.priority)) as TodoDto["priority"], doneAt: t.doneAt?.toISOString() ?? null,
     sortKey: t.sortKey, parentId: t.parentId, recurrence: t.recurrence, assignee: t.assignee, sessionId: t.sessionId, automationId: t.automationId,
-    runStatus: rs ?? null, createdBy: t.createdBy, carriedOver: t.carriedOver, syncState: t.syncState, provider, updatedAt: t.updatedAt.toISOString(),
+    runStatus: rs ?? null, agentId: t.agentId, runSummary: t.runSummary, createdBy: t.createdBy, carriedOver: t.carriedOver, syncState: t.syncState, provider, updatedAt: t.updatedAt.toISOString(),
   };
 }
 
@@ -129,7 +155,7 @@ export async function listTodos(ctx: Ctx, userId: string, q: ViewQuery): Promise
     case "today":
       where = and(...base, or(
         and(isNull(todos.doneAt), or(lte(todos.plannedFor, today), lte(todos.dueDate, today), lt(todos.dueAt, dayEnd))),
-        and(eq(todos.assignee, "vixi"), inArray(todos.runStatus, ["running", "needs_input"])),
+        and(eq(todos.assignee, "vixi"), isNull(todos.doneAt), inArray(todos.runStatus, ["running", "needs_input", "failed"])),
         and(isNotNull(todos.doneAt), gte(todos.doneAt, dayStart), lt(todos.doneAt, dayEnd)),
       ))!;
       break;
@@ -196,10 +222,15 @@ export interface CreateOpts extends Actor { automationId?: string | null; caused
 export async function createTodo(ctx: Ctx, userId: string, b: TodoInput, a: CreateOpts): Promise<TodoDto> {
   const list = b.listId ? await getList(ctx, userId, b.listId) : await ensureDefaultList(ctx, userId);
   if (b.parentId) await getTodo(ctx, userId, b.parentId);
+  // An agent's task is AI-owned; without a chat already working on it (`sessionId`) it is handed over: queued, then started.
+  const agentId = b.agentId ? await taskAgent(ctx, userId, b.agentId) : null;
+  const assignee = agentId ? "vixi" : b.assignee ?? "me";
+  const sessionId = agentId ? null : b.sessionId ?? null;
+  const handed = assignee === "vixi" && !sessionId;
   const [row] = await ctx.db.insert(todos).values({
     userId, listId: list.id, title: b.title, notes: b.notes ?? null, dueDate: b.dueDate ?? null, dueAt: b.dueAt ? new Date(b.dueAt) : null,
     plannedFor: b.plannedFor ?? null, priority: b.priority ?? 0, parentId: b.parentId ?? null, recurrence: b.recurrence ?? null,
-    assignee: b.assignee ?? "me", sessionId: b.sessionId ?? null, runStatus: b.assignee === "vixi" && b.sessionId ? "running" : null,
+    assignee, agentId, sessionId, runStatus: assignee === "vixi" ? (sessionId ? "running" : "queued") : null,
     automationId: a.automationId ?? null, sourceSessionId: a.sourceSessionId ?? a.sessionId ?? null, memberId: a.memberId ?? null,
     createdBy: a.actor === "user" ? "user" : "agent", sortKey: keyBetween(await lastKey(ctx, list.id), null), ...a.fields,
   }).returning();
@@ -208,6 +239,7 @@ export async function createTodo(ctx: Ctx, userId: string, b: TodoInput, a: Crea
   const changeId = await logChange(ctx, userId, a, "create", stored.id, null, dto, `Added “${b.title}”`);
   await publish(ctx, userId, [stored.id], a, changeId);
   await emit(ctx, userId, { kind: "added", todo: dto, causedBy: a.causedBy });
+  if (handed) await startTask(ctx, stored, a);
   return changeId ? { ...dto, changeId } : dto;
 }
 
@@ -257,10 +289,21 @@ export async function updateTodo(ctx: Ctx, userId: string, id: string, b: TodoPa
   if (b.priority !== undefined) set.priority = b.priority;
   if (b.parentId !== undefined) set.parentId = b.parentId;
   if (b.recurrence !== undefined) set.recurrence = b.recurrence;
-  if (b.assignee !== undefined) set.assignee = b.assignee;
   if (b.sessionId !== undefined) set.sessionId = b.sessionId;
   if (b.sortKey !== undefined) set.sortKey = b.sortKey;
   const completing = b.done === true && !before.doneAt;
+  // Owner: me, Vixi (`agentId` null) or an agent. An agent implies AI-owned; "me" clears the agent and the run state.
+  const agentId = b.assignee === "me" ? null : b.agentId !== undefined ? (b.agentId ? await taskAgent(ctx, userId, b.agentId) : null) : before.agentId;
+  const assignee = agentId ? "vixi" : b.assignee ?? before.assignee;
+  const ownerChanged = assignee !== before.assignee || agentId !== before.agentId;
+  let handed = false;
+  if (ownerChanged) {
+    await stopTask(ctx, before); // the old owner's run, if one is live
+    set.assignee = assignee; set.agentId = agentId; set.runSummary = null;
+    if (assignee === "me") { set.sessionId = null; set.runStatus = null; }
+    else if (agentId === null && b.sessionId) set.runStatus = "running"; // Vixi takes it on in that chat
+    else { set.sessionId = null; set.runStatus = "queued"; handed = !completing && !before.doneAt; }
+  } else if (completing && a.actor === "user") await stopTask(ctx, before); // ticked by the person while the AI works on it
   if (b.done === true && !before.doneAt) set.doneAt = now(ctx);
   if (b.done === false) set.doneAt = null;
   if (completing && before.assignee === "vixi" && before.runStatus) set.runStatus = "done";
@@ -289,17 +332,21 @@ export async function updateTodo(ctx: Ctx, userId: string, id: string, b: TodoPa
         title: stored.title, notes: stored.notes, listId: stored.listId, dueDate: shift(dstr(stored.dueDate)), plannedFor: shift(dstr(stored.plannedFor)),
         dueAt: stored.dueAt ? new Date(stored.dueAt.getTime() + deltaMs).toISOString() : null, priority: stored.priority as 0 | 1 | 2 | 3,
         recurrence: stored.recurrence, parentId: stored.parentId,
+        // A repeating task the AI owns stays with its owner: the next one starts on its day.
+        ...(stored.assignee === "vixi" && !stored.automationId && (stored.agentId || !before.sessionId || before.sessionId.startsWith("vixiauto_")) ? { assignee: "vixi" as const, agentId: stored.agentId } : {}),
       }, { ...a, fields: { createdBy: stored.createdBy } });
       ids.push(nd.id);
     }
   }
   await publish(ctx, userId, ids, a, changeId);
   await emit(ctx, userId, { kind: completing ? "completed" : "updated", todo: dto, causedBy: a.causedBy });
+  if (handed) await startTask(ctx, stored, a);
   return changeId ? { ...dto, changeId } : dto;
 }
 
 export async function deleteTodo(ctx: Ctx, userId: string, id: string, a: CreateOpts): Promise<string | null> {
   const before = await getTodo(ctx, userId, id);
+  await stopTask(ctx, before);
   const at = now(ctx); // one instant for the whole branch: undo restores exactly the todos deleted with it
   const [row] = await ctx.db.update(todos).set({ deletedAt: at, updatedAt: at }).where(eq(todos.id, id)).returning();
   // Subtasks of every depth go with their parent.
@@ -319,6 +366,10 @@ export async function undoTodoChange(ctx: Ctx, userId: string, c: { op: string; 
   if (c.op === "create") { await deleteTodo(ctx, userId, c.entityId, a).catch(() => undefined); return; }
   const b = c.before as unknown as TodoDto | null;
   if (!b) return;
+  if (c.op !== "delete" && b.assignee !== "vixi") {
+    const [cur] = await ctx.db.select().from(todos).where(and(eq(todos.id, c.entityId), eq(todos.userId, userId)));
+    if (cur) await stopTask(ctx, cur);
+  }
   if (c.op === "delete") {
     const [gone] = await ctx.db.select({ at: todos.deletedAt }).from(todos).where(and(eq(todos.id, c.entityId), eq(todos.userId, userId)));
     const subs = gone?.at ? await descendantIds(ctx, userId, c.entityId, gone.at) : [];
@@ -330,6 +381,8 @@ export async function undoTodoChange(ctx: Ctx, userId: string, c: { op: string; 
   await ctx.db.update(todos).set({
     title: b.title, notes: b.notes, listId: b.listId, dueDate: b.dueDate, dueAt: b.dueAt ? new Date(b.dueAt) : null, plannedFor: b.plannedFor,
     priority: b.priority, doneAt: b.doneAt ? new Date(b.doneAt) : null, sortKey: b.sortKey, recurrence: b.recurrence, assignee: b.assignee, carriedOver: b.carriedOver, updatedAt: now(ctx),
+    // Undoing a hand-over takes the task back (its run stops); undoing a take-back does not restart the work.
+    ...(b.assignee !== "vixi" ? { agentId: null, sessionId: null, runStatus: null, runSummary: null } : {}),
   }).where(and(eq(todos.id, c.entityId), eq(todos.userId, userId)));
   await publish(ctx, userId, [c.entityId], a);
 }
@@ -420,7 +473,7 @@ export async function planDay(ctx: Ctx, userId: string, b: { date: string; todoI
   return { date: b.date, blocks, unplaced };
 }
 
-/** Marks agent-owned todos linked to a session as finished (the automation/agent run reported). */
+/** Marks agent-owned todos linked to a session as finished (the automation/agent run reported). A task run's own todo is settled before this, with its result line (user-agents/tasks.ts). */
 export async function settleSessionTodos(ctx: Ctx, userId: string, sessionId: string, status: "done" | "failed" | "needs_input" | "running") {
   const set: Partial<typeof todos.$inferInsert> = { runStatus: status, updatedAt: now(ctx) };
   if (status === "done") set.doneAt = now(ctx);

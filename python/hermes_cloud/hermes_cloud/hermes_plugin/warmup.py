@@ -101,7 +101,7 @@ def _env_probe_enabled() -> bool:
 
 
 def _env_probe() -> None:
-    from tools.env_probe import get_environment_probe_line
+    from agent.environment_probe import get_environment_probe_line  # was tools.env_probe (upstream v0.23.6)
 
     get_environment_probe_line()
 

@@ -11,7 +11,10 @@ import {
   arg, automationOf, automationsOf, cardOf, changeIdOf, moreOf, deletedOf, eventOf, eventsOf, isErrorResult, isTimeTool, proposalOf, resultOf, slotsOf, todoOf, todosOf, toolName,
   type CardHint,
 } from "./parse";
+import { deletedTodoTitle, suggestionIdsOf } from "./parse";
+import { TodoDeletedLine, TodoSuggestionsCard } from "./todo-cards";
 import { useTime } from "../../../calendar/use-time";
+import { agentCardFor } from "./agent-card";
 import "./time-cards.css";
 
 export { isTimeTool } from "./parse";
@@ -25,7 +28,8 @@ function kindOf(n: string, hint: CardHint | null): CardHint["kind"] | null {
   if (/^calendar_(create|update|delete)_event$|^calendar_respond$/.test(n)) return "event";
   if (n === "calendar_events") return "events";
   if (n === "calendar_find_time") return "find_time";
-  if (/^todo_(add|update|complete)$/.test(n)) return "todo";
+  if (/^todo_(add|update|complete|delete)$/.test(n)) return "todo";
+  if (n === "todo_suggest") return "todo_suggestions";
   if (n === "todo_view") return "todos";
   if (n === "todo_plan_day") return "plan_day";
   if (n === "automation_list") return "automations";
@@ -38,6 +42,8 @@ function cardFor(c: ToolCall, t: T): Entry | null {
   const n = toolName(c);
   const r = resultOf(c);
   if (isErrorResult(r)) return null;
+  const agent = agentCardFor(c.id, r); // `{kind: "agent" | "agents"}` (agent_manage): agent-card.tsx
+  if (agent) return agent;
   const hint = cardOf(r);
   const ch = changeIdOf(r);
   switch (kindOf(n, hint)) {
@@ -62,14 +68,19 @@ function cardFor(c: ToolCall, t: T): Entry | null {
     }
     case "events": return { key: `evs:${c.id}`, node: <EventsListCard events={eventsOf(r)} more={moreOf(r)} /> };
     case "find_time": return { key: `ft:${c.id}`, node: <FindTimeCard call={c} slots={slotsOf(r)} /> };
+    case "todo_suggestions": {
+      const ids = suggestionIdsOf(r);
+      return ids.length ? { key: `sug:${c.id}`, node: <TodoSuggestionsCard ids={ids} /> } : null;
+    }
     case "todo": {
+      const h = hint?.kind === "todo" ? hint : null;
+      if (h?.deleted || n === "todo_delete") return { key: `todo:${h?.id ?? c.id}`, node: <TodoDeletedLine title={deletedTodoTitle(c, r)} call={c} changeId={ch} /> };
       const many = todosOf(r);
       const one = todoOf(r);
       const list = many.length ? many : one ? [one] : [];
       const verb = n === "todo_add" ? "added" : n === "todo_complete" ? "completed" : "updated";
       if (list.length) return { key: `todo:${list.map((x) => x.id).join(",")}`, node: <TodoCard todos={list} call={c} changeId={ch} verb={verb} /> };
-      const id = hint?.kind === "todo" ? hint.id : null;
-      return id ? { key: `todo:${id}`, node: <StoredTodo id={id} call={c} changeId={ch} verb={verb} /> } : null;
+      return h?.id ? { key: `todo:${h.id}`, node: <StoredTodo id={h.id} call={c} changeId={ch} verb={verb} /> } : null;
     }
     case "todos": return { key: `todos:${c.id}`, node: <TodoCard todos={todosOf(r)} call={c} changeId={null} verb="list" more={moreOf(r)} /> };
     case "plan_day": {

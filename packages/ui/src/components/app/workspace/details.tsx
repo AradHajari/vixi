@@ -210,7 +210,7 @@ export function ResultImages({ call }: { call: ToolCall }) {
     <div className="grid grid-cols-2 gap-2">
       {imgs.map((src) => shotSrc(src)).filter((s): s is string => !!s).slice(-4).map((src, i) => (
         // eslint-disable-next-line @next/next/no-img-element
-        <img key={i} src={src} alt="" className="aspect-[16/10] w-full rounded-[12px] border border-border object-cover object-top" />
+        <img key={i} src={src} alt="" className="aspect-[16/10] w-full rounded-md object-cover object-top shadow-[var(--e-1)]" />
       ))}
     </div>
   );

@@ -41,7 +41,7 @@ import { useOpenSession } from "@/lib/push";
 import { SteerQueue } from "@/components/chat/SteerQueue";
 import { StudyBar } from "@/components/learn/StudyModeChip";
 import { useStudyMode } from "@/lib/learn/useStudyMode";
-import { borderW, colors, depth, font, isDark, radius, size, space, themed, type, weight } from "@/theme";
+import { colors, depth, font, isDark, radius, size, space, themed, type, weight } from "@/theme";
 import { DURATION, motion } from "@/lib/motion";
 import { useHasScanDraft } from "@/lib/scanDraft";
 import { useScreenReader } from "@/lib/a11y";
@@ -217,8 +217,8 @@ export default function Home() {
   }, []);
   const openTyping = () => { tap(); speakRef.current?.stop(); setTyping(true); };
   return (
-    <KeyboardAvoid style={{ flex: 1, backgroundColor: colors.bg }}>
-      <TabHeader largeTitle={false} scrolled={scrolled} titleNode={<TavixLogo size={15} />} right={<Pill label={iv.label} tone={iv.tone} testID="instance-pill" />} />
+    <KeyboardAvoid style={{ flex: 1, backgroundColor: colors.paper }}>
+      <TabHeader surface={colors.paper} largeTitle={false} scrolled={scrolled} titleNode={<TavixLogo size={15} />} right={<Pill label={iv.label} tone={iv.tone} testID="instance-pill" />} />
       <ScrollView {...scrollProps} style={{ flex: 1 }} contentContainerStyle={{ paddingTop: space(2), paddingHorizontal: space(4), paddingBottom: space(6), flexGrow: 1 }} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
         <View style={[{ alignItems: "center" }, !answering && fresh ? { marginTop: space(4) } : null]}>
           <Pressable
@@ -318,7 +318,7 @@ export default function Home() {
                 hitSlop={8} testID="home-mic" accessibilityRole="button" accessibilityLabel={screenReader ? (listening ? "Stop talking" : "Talk to Vixi") : "Hold to talk"}
                 accessibilityHint={screenReader ? undefined : "Press and hold, speak, then let go to send."} accessibilityState={{ selected: listening }}
                 style={({ pressed }) => [styles.mic, (pressed || listening) && { transform: [{ scale: 0.92 }] }]}>
-                <Glyph name="mic" size={18} color={colors.fillFg} stroke={2} />
+                <Glyph name="mic" size={18} color={colors.accentText} stroke={2} />
               </Pressable>
             </View>
           </Animated.View>
@@ -354,13 +354,13 @@ const styles = themed(() => StyleSheet.create({
   // The ask bar is the composer at rest: the same paper card (24 px corners, hairline + soft shadow).
   ask: { flexDirection: "row", alignItems: "center", minHeight: 56, borderRadius: radius.composer, backgroundColor: isDark ? colors.surface2 : colors.float, paddingLeft: space(4), paddingRight: space(3), gap: space(1), ...(depth.e1 as object) },
   askText: { flex: 1, alignSelf: "stretch", justifyContent: "center" },
-  mic: { width: 32, height: 32, borderRadius: 16, backgroundColor: colors.fill, alignItems: "center", justifyContent: "center", marginLeft: space(1) },
+  mic: { width: 32, height: 32, borderRadius: 16, backgroundColor: colors.accent, alignItems: "center", justifyContent: "center", marginLeft: space(1) },
   karaoke: { fontSize: size.h3, lineHeight: 30, color: colors.textFaint, fontFamily: font.text },
   wordOn: { color: colors.text, backgroundColor: colors.accentSoft, borderRadius: 4 },
   wordPast: { color: colors.textDim },
-  answer: { marginTop: space(4), padding: space(4), borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: borderW, borderColor: colors.border },
+  answer: { marginTop: space(4), padding: space(4), borderRadius: radius.lg, backgroundColor: colors.surface, ...(depth.e1 as object) },
   answerHead: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space(3), minHeight: 32, marginBottom: space(1) },
   openRow: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 32 },
   openText: { color: colors.accentStrong, fontWeight: weight.semibold, fontSize: size.label, fontFamily: font.text },
-  inject: { flex: 1, height: 40, borderRadius: radius.md, backgroundColor: colors.surface, color: colors.text, paddingHorizontal: 12, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border },
+  inject: { flex: 1, height: 40, borderRadius: radius.md, backgroundColor: colors.surface, color: colors.text, paddingHorizontal: 12, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.hairline },
 }));

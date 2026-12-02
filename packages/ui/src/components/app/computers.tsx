@@ -87,7 +87,7 @@ export function Computers({ names, onRename }: {
 
   const machines = nodes?.filter((n) => n.computer !== false || isMac(n)) ?? null;
   return (
-    <Section id="computers" title={t("title")} description={t("description")}>
+    <Section id="computers" title={t("title")} info={t("description")}>
       {inLine && (
         <p role="status" aria-live="polite" data-testid="computers-in-line" className="dv-banner">
           {queued && <><span className="font-medium">{gate("queuedTitle")}{position != null ? ` · ${gate("position", { ahead: Math.max(0, position - 1) })}` : ""}</span>{" "}</>}

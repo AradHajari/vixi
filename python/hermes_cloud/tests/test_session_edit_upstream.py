@@ -68,7 +68,8 @@ TURNS = [("user", "hi"), ("assistant", "hello"), ("user", "plan paris"), ("assis
 async def _seed(c, ad, sid="s1", title="Trip plan"):
     r = await c.post("/api/sessions", json={"id": sid, "title": title}, headers=H)
     assert r.status == 201
-    db = await ad._ensure_session_db_async()
+    from gateway.platforms.vixi_events import adapter_db   # the patched tree's old-verb view of the adapter's store
+    db = await adapter_db(ad)
     for role, text in TURNS:
         db.append_message(sid, role, text)
     return db

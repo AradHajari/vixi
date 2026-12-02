@@ -18,12 +18,19 @@ from pathlib import Path
 
 from install import edit, must_contain
 
-WRAP_FILE = "tools/environments/base_session_env.py"
+WRAP_FILE = "terminal_backends/environment_session_env.py"  # was tools/environments/base_session_env.py
 WRAP_EDITS = (
-    ('''        f"builtin cd -- {quoted_cwd} 2>/dev/null || true\\n"''',
-     '''        f"command cd -- {quoted_cwd} 2>/dev/null || true\\n"  # Vixi p29: POSIX (busybox has no builtin)'''),
-    ('''        f"builtin cd -- {quoted_cwd} || exit 126",''',
-     '''        f"command cd -- {quoted_cwd} || exit 126",  # Vixi p29: POSIX (busybox has no builtin)'''),
+    ("""        f"builtin cd -- {quoted_cwd} 2>/dev/null || true\\n\"""",
+     """        f"command cd -- {quoted_cwd} 2>/dev/null || true\\n"  # Vixi p29: POSIX (busybox has no builtin)"""),
+    ("""        return f"builtin cd -- {quoted_cwd} || exit 126\"""",
+     """        return f"command cd -- {quoted_cwd} || exit 126"  # Vixi p29: POSIX (busybox has no builtin)"""),
+    # the cwd walk-up fallback (#62169): every cd in it, same reason
+    ("""        f"builtin cd -- {quoted_cwd} 2>/dev/null || {{ __hermes_d={quoted_cwd}\\n"
+        'while [ -n "$__hermes_d" ] && ! builtin cd -- "$__hermes_d" 2>/dev/null; do\\n'""",
+     """        f"command cd -- {quoted_cwd} 2>/dev/null || {{ __hermes_d={quoted_cwd}\\n"  # Vixi p29
+        'while [ -n "$__hermes_d" ] && ! command cd -- "$__hermes_d" 2>/dev/null; do\\n'"""),
+    ("""        '[ -n "$__hermes_d" ] || builtin cd -- "$HOME" 2>/dev/null || builtin cd / || exit 126\\n'""",
+     """        '[ -n "$__hermes_d" ] || command cd -- "$HOME" 2>/dev/null || command cd / || exit 126\\n'"""),
     ('''    return "<<" not in command and not command.endswith("\\\\")''',
      '''    if os.environ.get("HERMES_SHELL_FLAVOR") == "busybox":  # Vixi p29: no bash arrays in ash
         return False
@@ -31,7 +38,7 @@ WRAP_EDITS = (
     ("import re\nimport shlex\n", "import os  # Vixi p29\nimport re\nimport shlex\n"),
 )
 
-PATH_FILE = "tools/environments/local.py"
+PATH_FILE = "terminal_backends/local.py"  # was tools/environments/local.py
 PATH_OLD = '''    tail = (m.group(2) or "").replace('\\\\', '/').lstrip('/')
     return f"/{m.group(1).lower()}/{tail}"'''
 PATH_NEW = '''    tail = (m.group(2) or "").replace('\\\\', '/').lstrip('/')
@@ -52,5 +59,8 @@ def apply(root: Path) -> list[Path]:
 def verify(root: Path) -> None:
     must_contain(root / WRAP_FILE, "Vixi p29", "command cd -- {quoted_cwd} || exit 126", "no bash arrays in ash",
                  "import os  # Vixi p29")
+    if "builtin cd" in (root / WRAP_FILE).read_text(encoding="utf-8"):
+        from install import Drift
+        raise Drift(f"{WRAP_FILE}: a builtin cd is left")
     must_contain(root / PATH_FILE, "Vixi p29", 'HERMES_SHELL_FLAVOR")')
     must_contain(root / WRITE_FILE, '[ -d "$d" ] || mkdir -p "$d"; ')

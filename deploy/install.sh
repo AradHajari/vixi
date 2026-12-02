@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Vixi self-host installer (Linux and macOS).
-#   curl -fsSL https://raw.githubusercontent.com/AradHajari/vixi/v0.2.0/deploy/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/AradHajari/vixi/v0.2.1/deploy/install.sh | bash
 #   ./install.sh --non-interactive --domain vixi.example.com
 #
 # Safe to run again: an existing .env and everything in it is kept. Nothing here installs Docker or changes the firewall.
@@ -14,7 +14,7 @@ Usage: install.sh [options]
   --port PORT          local port when there is no domain (default 8080)
   --profiles LIST      optional parts: files,browser,ollama (default: files,browser; "none" = core only)
   --gvisor             run sandboxes on the gVisor network layout (Linux, see docs/GVISOR.md)
-  --version TAG        release to install (default v0.2.0)
+  --version TAG        release to install (default v0.2.1)
   --non-interactive    never ask; provider keys come from OPENAI_API_KEY, ANTHROPIC_API_KEY, GEMINI_API_KEY,
                        OPENROUTER_API_KEY, or OLLAMA_BASE_URL with OLLAMA_MODEL, or are added later in the setup wizard
   --env-only           write .env and stop (for Coolify, Dokploy and similar); pulls only the control image
@@ -218,7 +218,7 @@ choose_settings() {
 main() {
   set -euo pipefail
   umask 077
-  VERSION=${VIXI_VERSION:-v0.2.0}; REGISTRY=${VIXI_REGISTRY:-ghcr.io/aradhajari}; PROJECT=${VIXI_PROJECT:-vixi}
+  VERSION=${VIXI_VERSION:-v0.2.1}; REGISTRY=${VIXI_REGISTRY:-ghcr.io/aradhajari}; PROJECT=${VIXI_PROJECT:-vixi}
   DIR=""; DOMAIN=""; PUBLIC_URL=""; PORT=8080; PROFILES=files,browser; GVISOR=0; INTERACTIVE=1; ENV_ONLY=0; START=1; PULL=1
   while [ $# -gt 0 ]; do
     case "$1" in

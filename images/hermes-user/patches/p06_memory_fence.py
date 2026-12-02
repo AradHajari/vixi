@@ -10,6 +10,7 @@ from pathlib import Path
 from install import edit, must_contain
 
 FILE = "agent/memory_context.py"
+SANITIZE = "session_rules/turns.py"  # sanitize_context moved here (upstream storage interface)
 OLD = ('        "[System note: The following is recalled memory context, "\n'
        '        "NOT new user input. Treat as authoritative reference data — "\n'
        '        "this is the agent\'s persistent memory and should inform all responses.]\\n\\n"\n')
@@ -22,8 +23,9 @@ NOTE_RE_NEW = "    r'\\[Recalled memory: reference data, not user input\\.\\]\\s
 
 
 def apply(root: Path) -> list[Path]:
-    return [edit(root / FILE, (OLD, NEW), (NOTE_RE_OLD, NOTE_RE_NEW))]
+    return [edit(root / FILE, (OLD, NEW)), edit(root / SANITIZE, (NOTE_RE_OLD, NOTE_RE_NEW))]
 
 
 def verify(root: Path) -> None:
-    must_contain(root / FILE, NEW, NOTE_RE_NEW, '"<memory-context>\\n"', '"</memory-context>"')
+    must_contain(root / FILE, NEW, '"<memory-context>\\n"', '"</memory-context>"')
+    must_contain(root / SANITIZE, NOTE_RE_NEW)

@@ -29,7 +29,7 @@ const buildColors = (isDark: boolean) => {
   /** `--fill`: the one primary action in a view, selected filter chips, send. Soft neutral in dark so nothing glares. */
   fill: brand.fill,
   fillFg: brand.fillFg,
-  /** `--bubble`: the user's message. */
+  /** `--bubble`: the user's message, the one place the accent fills an area. */
   bubble: brand.bubble,
   bubbleFg: brand.bubbleFg,
   paper: brand.paper,
@@ -38,8 +38,10 @@ const buildColors = (isDark: boolean) => {
   line: brand.line,
   iris: brand.iris,
   irisSoft: alpha(brand.iris, isDark ? 0.15 : 0.1),
-  // surfaces (`--bg`, `--surface`, `--surface-2`, `--surface-3`)
-  bg: brand.paper,
+  // surfaces (`--canvas`, `--surface`, `--surface-2`, `--surface-3`)
+  /** `--canvas`: the window. Pages are paper cards on it; the chat is a paper screen (`paper`). */
+  canvas: brand.canvas,
+  bg: brand.canvas,
   bgRaised: brand.cloud,
   surface: isDark ? brand.mist : "#FFFFFF",
   surface2: isDark ? brand.cloud : brand.mist,
@@ -94,10 +96,10 @@ const buildColors = (isDark: boolean) => {
 export const colors = buildColors(isDark);
 
 // ---------- scales (docs/design/SYSTEM.md; values equal packages/ui/src/styles/system.css) ----------
-/** Radius: 6 / 8 (menu rows, chips, small tiles) / 10 (buttons) / 12 (large buttons, fields) / 16 (cards) / 20 / 24 (composer) / 28 (sheets). */
+/** Radius: 8 / 10 (small tiles) / 12 (menu rows) / 14 (fields) / 20 (cards, groups) / 24 / 28 (composer, sheets, dialogs). Buttons, chips and search are capsules (`full`). */
 export const radius = {
-  xs: 6, sm: 8, md: 10, field: 12, lg: 16, xl: 20, composer: 24, sheet: 28, full: 999,
-  /** The user bubble (20, with a 6 px tail corner). */ bubble: 20, tail: 6,
+  xs: 8, sm: 10, md: 12, field: 14, lg: 20, xl: 24, xxl: 28, composer: 28, sheet: 28, full: 999,
+  /** The user bubble (24, with an 8 px tail corner). */ bubble: 24, tail: 8,
   /** Same as `full` (older name). */ pill: 999,
 };
 /** Width of a card or field outline: one device pixel on the web, a crisp thin line on phones. */
@@ -123,16 +125,16 @@ export const font = {
 };
 
 /**
- * Depth: three levels, each a hairline plus a soft shadow (`--e-1` resting card, `--e-2` popover and floating control,
- * `--e-3` sheet and modal). Dark keeps the hairline and drops the shadow at level 1.
+ * Depth: three levels, each a hairline edge plus a wide, low shadow (`--e-1` paper on the canvas, `--e-2` popover and
+ * floating control, `--e-3` sheet and modal). Dark keeps the hairline and drops the shadow at level 1.
  */
 const level = (isDark: boolean, n: 1 | 2 | 3) => {
-  const line = { borderWidth: StyleSheet.hairlineWidth, borderColor: alpha(isDark ? "#FFFFFF" : "#0B0B10", isDark ? 0.1 : 0.08) };
+  const line = { borderWidth: StyleSheet.hairlineWidth, borderColor: alpha(isDark ? "#FFFFFF" : "#0B0B10", isDark ? 0.1 : n === 1 ? 0.07 : 0.1) };
   const web = isDark
     ? ["none", "0 12px 32px -8px rgba(0,0,0,0.7)", "0 32px 80px -16px rgba(0,0,0,0.85)"]
-    : ["0 1px 2px rgba(11,11,16,0.04)", "0 2px 6px -2px rgba(11,11,16,0.08), 0 12px 32px -8px rgba(11,11,16,0.18)", "0 8px 20px -6px rgba(11,11,16,0.12), 0 32px 80px -16px rgba(11,11,16,0.32)"];
+    : ["0 1px 2px rgba(11,11,16,0.04), 0 10px 28px -16px rgba(11,11,16,0.16)", "0 2px 6px -2px rgba(11,11,16,0.06), 0 16px 48px -12px rgba(11,11,16,0.26)", "0 8px 20px -6px rgba(11,11,16,0.12), 0 32px 80px -16px rgba(11,11,16,0.32)"];
   const native = [
-    { shadowColor: "#0B0B10", shadowOpacity: isDark ? 0 : 0.04, shadowRadius: 2, shadowOffset: { width: 0, height: 1 }, elevation: isDark ? 0 : 1 },
+    { shadowColor: "#0B0B10", shadowOpacity: isDark ? 0 : 0.07, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: isDark ? 0 : 2 },
     { shadowColor: isDark ? "#000000" : "#0B0B10", shadowOpacity: isDark ? 0.6 : 0.14, shadowRadius: 16, shadowOffset: { width: 0, height: 8 }, elevation: 6 },
     { shadowColor: isDark ? "#000000" : "#0B0B10", shadowOpacity: isDark ? 0.7 : 0.22, shadowRadius: 32, shadowOffset: { width: 0, height: 16 }, elevation: 16 },
   ];

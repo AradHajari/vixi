@@ -1,4 +1,5 @@
 // Instance/runner WebSocket tunnel lifecycle, fencing, hands relay, and tunnel event fan-out.
+import { createHash } from "node:crypto";
 import type { IncomingMessage } from "node:http";
 import type { Duplex } from "node:stream";
 import { WebSocketServer } from "ws";
@@ -146,6 +147,7 @@ export function createTunnelWs(state: EdgeState) {
       }, { pingMs: config.tunnelPingMs, deadMs: config.tunnelDeadMs });
       if (typeof who.deviceId === "string") t.deviceId = who.deviceId;
       if (typeof who.gen === "number") t.gen = who.gen;
+      t.tokenHash = createHash("sha256").update(m[1]!.trim()).digest("hex");
       if (t.deviceId && isRevoked(t.deviceId)) { t.close(4003, "revoked"); return; }
       if (t.instanceId.startsWith(RUNNER_PREFIX) && t.gen !== undefined) {
         const fence = runnerFence.get(t.userId);

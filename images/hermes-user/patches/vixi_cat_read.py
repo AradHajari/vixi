@@ -57,7 +57,7 @@ def note_full_cat(command: str, returncode: int, output: str, task_id: str | Non
                 return False
             path = os.path.join(str(cwd), path)
         from tools import file_state
-        from tools.file_tools_paths import _resolve_path_for_task
+        from terminal_backends.workspace_paths import _resolve_path_for_task
         from tools.file_tools_read_tracking import (
             _has_full_write_baseline, _mark_full_write_baseline, _update_read_timestamp)
         tid = task_id or "default"

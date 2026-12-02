@@ -85,14 +85,14 @@ export function WebPanel({ panel }: { panel: PanelSpec }) {
               key={`${url}#${nonce}`} src={url} title={panel.title || hostLabel(url)}
               sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerPolicy="no-referrer"
               onLoad={() => setState((s) => (s === "blocked" ? s : "loaded"))}
-              className={cx("absolute inset-0 size-full border-0 border-t border-border bg-white transition-opacity duration-200", state === "loaded" ? "opacity-100" : "opacity-0")}
+              className={cx("absolute inset-x-2 top-0 bottom-2 h-[calc(100%-8px)] w-[calc(100%-16px)] rounded-md border-0 bg-white shadow-[var(--e-1)] transition-opacity duration-200", state === "loaded" ? "opacity-100" : "opacity-0")}
             />
             {state === "loading" && <div className="absolute inset-0 space-y-3 p-5" aria-hidden><Skeleton className="h-4 w-1/2" /><Skeleton className="h-3 w-3/4" /><Skeleton className="h-40 !rounded-[12px]" /><Skeleton className="h-3 w-2/3" /><Skeleton className="h-3 w-1/2" /></div>}
           </>
         )}
       </div>
       {url && state === "loaded" && (
-        <p className="border-t border-border px-4 py-2 text-fs-12 text-faint-text">
+        <p className="px-4 pb-3 pt-1 text-fs-12 text-faint-text">
           {t.rich("blank", { link: (c) => <a href={url} target="_blank" rel="noopener noreferrer" className="link">{c}</a> })}
         </p>
       )}

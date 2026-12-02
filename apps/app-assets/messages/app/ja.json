@@ -3514,7 +3514,25 @@
         "askingCodex": "Codex に依頼中",
         "askedCodex": "Codex に依頼しました",
         "askingCodingAgent": "コーディングエージェント に依頼中",
-        "askedCodingAgent": "コーディングエージェント に依頼しました"
+        "askedCodingAgent": "コーディングエージェント に依頼しました",
+        "deletingATodo": "やることを削除中",
+        "deletedATodo": "やることを削除しました",
+        "suggestingTodoChanges": "やることの変更を提案中",
+        "suggestedTodoChanges": "やることの変更を提案しました",
+        "creatingAnAgent": "エージェントを作成中",
+        "createdAnAgent": "エージェントを作成しました",
+        "updatingAnAgent": "エージェントを更新中",
+        "updatedAnAgent": "エージェントを更新しました",
+        "pausingAnAgent": "エージェントを一時停止中",
+        "pausedAnAgent": "エージェントを一時停止しました",
+        "resumingAnAgent": "エージェントを再開中",
+        "resumedAnAgent": "エージェントを再開しました",
+        "deletingAnAgent": "エージェントを削除中",
+        "deletedAnAgent": "エージェントを削除しました",
+        "wakingAnAgent": "エージェントを起動中",
+        "wokeAnAgent": "エージェントを起動しました",
+        "checkingYourAgents": "エージェントを確認中",
+        "checkedYourAgents": "エージェントを確認しました"
       },
       "chatUi": {
         "workedFor": "{duration}作業しました",
@@ -4286,7 +4304,9 @@
         "knows": "Vixiが知っていること",
         "activity": "今日のアクティビティ",
         "calendar": "カレンダー",
-        "automations": "オートメーション"
+        "automations": "オートメーション",
+        "tasks": "タスク",
+        "agents": "エージェント"
       },
       "account": {
         "label": "アカウント：{email}",
@@ -9319,6 +9339,461 @@
         "owner": "所有者",
         "member": "メンバー",
         "saved": "保存しました"
+      }
+    },
+    "agents": {
+      "title": "エージェント",
+      "description": "エージェントはバックグラウンドであなたのために働きます。それぞれ役割があり、自分でチェックインして、必要なときに知らせてくれます。",
+      "new": "新しいエージェント",
+      "listLabel": "エージェント",
+      "yours": "あなたのエージェント",
+      "loading": "エージェントを読み込み中",
+      "loadError": "エージェントを読み込めませんでした",
+      "loadOneError": "このエージェントを読み込めませんでした",
+      "retry": "再試行",
+      "emptyTitle": "エージェントはまだありません",
+      "emptyBody": "エージェントは、受信トレイの見守りなど、ひとつの仕事を任せられるアシスタントです。自分で起動して作業し、必要なときに知らせてくれます。",
+      "startFrom": "テンプレートから始める",
+      "needsYou": "確認待ち",
+      "needsYouNoQuestion": "あなたの返事を待っています。",
+      "open": "開く",
+      "openChat": "チャットを開く",
+      "openChatFor": "{what}のチャットを開く",
+      "openRoutine": "ルーティンを開く",
+      "noRole": "役割は未設定です",
+      "seePlans": "プランを見る",
+      "notNow": "あとで",
+      "planFull": "{count, plural, one {ご利用のプランでは#個のエージェントを使えます。} other {ご利用のプランでは#個のエージェントを使えます。}}追加するにはアップグレードしてください。",
+      "chipTitle": "{name}のルーティン。{name}を開く。",
+      "status": {
+        "working": "作業中",
+        "needs_you": "確認待ち",
+        "idle": "待機中",
+        "paused": "一時停止中"
+      },
+      "next": {
+        "paused": "一時停止中",
+        "capped": "明日",
+        "now": "今",
+        "off": "オフ"
+      },
+      "fact": {
+        "next": "次のチェックイン",
+        "checkin": "チェックイン",
+        "tasks": "タスク",
+        "today": "今日"
+      },
+      "tasksOpen": "{count, plural, =0 {なし} other {未完了#件}}",
+      "runsOf": "{used} / {limit}",
+      "runsOfLong": "{used} / {limit}回",
+      "runsMeter": "{name}：1日の上限に対する今日の実行回数",
+      "workingOn": "作業中：{what}",
+      "started": "{when}に開始",
+      "lastActive": "{when}に稼働",
+      "lastActiveNever": "まだ稼働していません",
+      "neverTitle": "まだ何もありません",
+      "neverBody": "{name}はまだ起動していません。",
+      "cardPaused": "一時停止中。何も実行されません。",
+      "cardCapped": "1日の上限に達しました",
+      "pause": "一時停止",
+      "resume": "再開",
+      "pauseName": "{name}を一時停止",
+      "resumeName": "{name}を再開",
+      "pauseTitle": "{name}を一時停止しますか？",
+      "pauseBody": "一時停止すると、実行中の作業はすべて止まります。「{what}」もすぐに停止します。チェックインとルーティンは待機し、タスクは再開するまで順番待ちになります。",
+      "paused": "{name}は一時停止中です。再開するまで何も実行されません。",
+      "resumed": "{name}を再開しました",
+      "wake": "今すぐ起動",
+      "wakeHint": "今すぐ起動してチェックインさせます",
+      "woken": "{name}を起動しています",
+      "stop": "停止",
+      "stopHint": "実行中の作業を今すぐ止めます。エージェントはオンのままです。",
+      "stopRun": "「{what}」を停止",
+      "stopped": "停止しました。{name}はオンのままです。",
+      "nothingToStop": "実行中の作業はありませんでした",
+      "alreadyDone": "すでに完了していました",
+      "more": "その他",
+      "delete": "削除",
+      "deleteAgent": "エージェントを削除",
+      "deleteTitle": "{name}を削除しますか？",
+      "deleteBody": "{routines, plural, =0 {} one {ルーティン#件も削除されます。} other {ルーティン#件も削除されます。}}{tasks, plural, =0 {} one {未完了のタスク#件はあなたに戻ります。} other {未完了のタスク#件はあなたに戻ります。}}メモと履歴も削除されます。この操作は取り消せません。",
+      "deleted": "{name}を削除しました",
+      "goneTitle": "このエージェントは存在しません",
+      "goneBody": "削除されたか、リンクが古くなっています。",
+      "goneAction": "すべてのエージェント",
+      "pausedNote": "{name}は一時停止中です。チェックインとルーティンは待機し、タスクは再開するまで順番待ちになります。",
+      "needsNote": "{name}が確認を待っています：",
+      "capNote": "{name}は今日の上限（{limit}回）に達しました。明日また動き出し、タスクは順番待ちになります。",
+      "capAction": "上限を変更",
+      "kind": {
+        "checkin": "チェックイン",
+        "task": "タスク",
+        "message": "メッセージ",
+        "routine": "ルーティン",
+        "manual": "手動で起動"
+      },
+      "tabsLabel": "セクション",
+      "tab": {
+        "activity": "アクティビティ",
+        "tasks": "タスク",
+        "routines": "ルーティン",
+        "memory": "メモリ",
+        "settings": "設定"
+      },
+      "composerPlaceholder": "{name}にやることを伝える",
+      "composerHint": "{name}が取り組むタスクになります。",
+      "composerHintPaused": "{name}は一時停止中です。再開すると始めます。",
+      "composerHintCapped": "今日の上限に達しました。{name}は明日始めます。",
+      "addTask": "タスクを追加",
+      "tell": "メッセージで伝える",
+      "tellHint": "メッセージとして送ります。{name}がすぐに起動して、チャットで答えます。",
+      "tellPaused": "メッセージを送るには{name}を再開してください",
+      "taskAdded": "{name}のタスクに追加しました",
+      "taskAddedPaused": "追加しました。{name}は再開すると始めます。",
+      "seeTasks": "タスクを見る",
+      "told": "送信しました。{name}が対応します。",
+      "activityEmpty": "アクティビティはまだありません",
+      "activityEmptyBody": "{name}が起動するたびに、行った内容がここに表示されます。",
+      "showMore": "さらに{count}件を表示",
+      "addRoutine": "ルーティンを追加",
+      "routinesEmpty": "ルーティンはまだありません",
+      "routinesEmptyBody": "ルーティンは、毎朝や請求書が届いたときなど、スケジュールや出来事に合わせて{name}を起動します。",
+      "routinesLead": "ルーティンは、スケジュールや出来事に合わせて{name}を起動します。",
+      "routinesLeadPaused": "{name}は一時停止中のため、ルーティンも待機しています。",
+      "memoryLead": "{name}は起動するたびにこのメモを読み、学んだことを書き足します。内容は自由に変更できます。",
+      "memoryLabel": "{name}のメモ",
+      "memoryPlaceholder": "まだ何もありません。{name}にいつも覚えておいてほしいことを書いてください。",
+      "memorySaved": "メモを保存しました",
+      "memoryNewer": "編集中に{name}がメモを書き足しました。保存すると、あなたの内容で置き換わります。",
+      "memoryLoad": "最新を読み込む",
+      "memoryByAgent": "最終更新：{name} · {when}",
+      "memoryByYou": "最終更新：あなた · {when}",
+      "memoryNever": "メモはまだありません",
+      "memoryCount": "{count} / {max}文字",
+      "save": "保存",
+      "saved": "保存しました",
+      "revert": "元に戻す",
+      "cancel": "キャンセル",
+      "create": "エージェントを作成",
+      "created": "{name}の準備ができました",
+      "newTitle": "新しいエージェント",
+      "newDescription": "ひな形を選んで、自分好みに仕上げましょう。あとからすべて変更できます。",
+      "fallbackName": "あなたのエージェント",
+      "proOnly": "Pro",
+      "section": {
+        "who": "どんなエージェント？",
+        "what": "やること",
+        "when": "起動するタイミング",
+        "mode": "自分で判断してよいこと",
+        "where": "結果の届け先"
+      },
+      "field": {
+        "name": "名前",
+        "namePlaceholder": "スカウト",
+        "emoji": "絵文字",
+        "emojiPick": "{emoji}を使う",
+        "emojiOwn": "または自分で入力",
+        "role": "役割",
+        "roleHint": "何のためのエージェントかを一行で。",
+        "rolePlaceholder": "受信トレイを見守り、返信が必要なメールを知らせる",
+        "instructions": "指示",
+        "instructionsHint": "{name}は起動するたびにこれを読みます。",
+        "instructionsPlaceholder": "何をして、何に注意して、確認なしでは絶対にしてはいけないことは何ですか？",
+        "checkin": "チェックイン",
+        "checkinHint": "日中のみ（午前7時～午後11時）。タスク、ルーティン、メッセージでも起動します。",
+        "dailyRuns": "1日の上限",
+        "dailyRunsUnit": "回/日",
+        "dailyRunsHint": "起動するたびに1回と数えます。上限に達すると、{name}は明日まで停止し、一度だけお知らせします。最大{max}回。",
+        "budget": "1日の利用金額の上限（任意）",
+        "budgetHint": "実行にかかった費用がこの金額に達した場合も、その日は停止します。",
+        "noLimit": "上限なし",
+        "deliver": "結果の届け先",
+        "deliverHint": "{name}が行ったことを知らせる場所です。"
+      },
+      "checkin": {
+        "off": "オフ",
+        "m30": "30分ごと",
+        "h1": "1時間ごと",
+        "h4": "4時間ごと",
+        "d1": "1日1回",
+        "custom": "カスタム"
+      },
+      "mode": {
+        "manual": {
+          "label": "毎回確認",
+          "hint": "何かを変更する前に、毎回確認します。"
+        },
+        "smart": {
+          "label": "スマート",
+          "hint": "安全なことは自分で行い、リスクのあることは確認します。"
+        },
+        "auto": {
+          "label": "自動",
+          "hint": "すべて自分で行い、必要なときだけ止まります。"
+        },
+        "recommended": "おすすめ",
+        "payments": "支払いは、どのレベルでも必ずあなたの承認が必要です。"
+      },
+      "problem": {
+        "name": "名前を付けてください。",
+        "emoji": "絵文字は1つにしてください。",
+        "dailyRuns": "1日の上限は1～200の数字で指定してください。",
+        "dailyRunsPlan": "ご利用のプランでは1日最大{max}回までです。",
+        "budget": "金額の上限は$0.10～$1,000の間で指定してください。"
+      },
+      "tpl": {
+        "inbox": {
+          "name": "受信トレイの見守り",
+          "sub": "返信が必要なメールを知らせ、下書きも作ります。",
+          "role": "受信トレイを見守り、返信が必要なメールを知らせる",
+          "instructions": "起動したら受信トレイを確認してください。返信が必要なメールは知らせて、簡単な質問には短い返信の下書きを作り、開いていないニュースレターはアーカイブしてください。確認なしでは何も送信しないでください。"
+        },
+        "brief": {
+          "name": "朝のブリーフ",
+          "sub": "毎朝、1分で今日の予定がわかります。",
+          "role": "毎朝、短いブリーフを送る",
+          "instructions": "毎朝、今日の予定を教えてください。会議、今日が期限のタスク、返信が必要なメール、天気を含めて、1分で読める長さにまとめてください。"
+        },
+        "bills": {
+          "name": "請求書とサブスク",
+          "sub": "期限の前にお知らせします。",
+          "role": "請求書とサブスクを整理する",
+          "instructions": "請求書とサブスクの一覧を管理してください。支払い期限や更新日の1週間前に知らせて、使っていないサブスクがあれば教えてください。確認なしでは支払いも解約もしないでください。"
+        },
+        "research": {
+          "name": "リサーチ担当",
+          "sub": "気になるテーマを追い、新しい情報を報告します。",
+          "role": "気になるテーマを追いかける",
+          "instructions": "次のテーマを追ってください：（ここにテーマを書いてください）。新しくて読む価値のある情報を見つけたら、リンクを添えて数行で知らせてください。新しい情報がないときは何も送らないでください。"
+        },
+        "travel": {
+          "name": "旅行プランナー",
+          "sub": "選択肢を比べて、価格を見守ります。",
+          "role": "旅行を計画し、価格を見守る",
+          "instructions": "旅行の計画を手伝ってください。航空券や宿泊先を比べて、おすすめの候補を用意し、保存した旅行の価格を見守ってください。予約する前には必ず確認してください。"
+        },
+        "blank": {
+          "name": "白紙",
+          "sub": "ゼロから始めます。"
+        }
+      },
+      "routine": {
+        "newTitle": "新しいルーティン",
+        "newDescription": "{name}が、自分の役割、指示、メモをもとに実行します。",
+        "agent": "エージェント",
+        "runsAs": "{name}が、自分の役割、指示、メモをもとに実行します。"
+      },
+      "card": {
+        "open": "開く",
+        "openAgents": "エージェントを開く",
+        "seeAll": "すべての{count}件を見る",
+        "gone": "このエージェントは削除されました"
+      }
+    },
+    "tasks": {
+      "title": "タスク",
+      "lead": {
+        "open": "{count, plural, =0 {未完了はありません} one {未完了のタスク#件} other {未完了のタスク#件}}",
+        "withAi": "{count, plural, one {未完了のタスク#件} other {未完了のタスク#件}} · {ai, plural, one {Vixiまたはエージェントが#件} other {Vixiとエージェントが#件}}"
+      },
+      "openTasks": "未完了のタスク",
+      "loading": "タスクを読み込み中",
+      "loadError": "タスクを読み込めませんでした。",
+      "retry": "再試行",
+      "cancel": "キャンセル",
+      "save": "保存",
+      "allDone": "今日の分はすべて完了",
+      "views": {
+        "label": "表示",
+        "today": "今日",
+        "upcoming": "今後",
+        "all": "すべて",
+        "done": "完了"
+      },
+      "lists": {
+        "label": "リスト",
+        "all": "すべてのリスト",
+        "options": "リストのオプション",
+        "new": "新しいリスト",
+        "newTitle": "新しいリスト",
+        "create": "リストを作成",
+        "rename": "「{name}」の名前を変更",
+        "renameTitle": "リスト名の変更",
+        "name": "リスト名",
+        "namePlaceholder": "例：自宅",
+        "taken": "その名前のリストはすでにあります。",
+        "makeDefault": "デフォルトにする",
+        "defaultHint": "リストを選ばない場合、新しいタスクはここに入ります。",
+        "isDefault": "デフォルトのリスト"
+      },
+      "add": {
+        "label": "タスクを追加",
+        "today": "今日のタスクを追加",
+        "upcoming": "明日のタスクを追加、または日付を指定",
+        "all": "タスクを追加"
+      },
+      "sections": {
+        "overdue": "期限超過",
+        "today": "今日",
+        "vixi": "Vixiとエージェント",
+        "upcoming": "今後",
+        "anytime": "いつでも",
+        "doneToday": "今日完了",
+        "doneYesterday": "昨日完了",
+        "doneEarlier": "それ以前"
+      },
+      "empty": {
+        "today": {
+          "title": "今日の予定はありません",
+          "body": "上でタスクを追加するか、Vixiに1日の計画を頼みましょう。"
+        },
+        "upcoming": {
+          "title": "今後の予定はありません",
+          "body": "明日以降の日付のタスクがここに表示されます。"
+        },
+        "all": {
+          "title": "未完了のタスクはありません",
+          "body": "上で追加するか、やるべきことをVixiに伝えてください。"
+        },
+        "done": {
+          "title": "完了したタスクはまだありません",
+          "body": "完了したタスクがここに表示されます。"
+        },
+        "cleared": {
+          "title": "今日の分はすべて完了",
+          "body": "{count, plural, one {今日は#件のタスクを完了しました。} other {今日は#件のタスクを完了しました。}}"
+        },
+        "inList": "「{list}」には何もありません。"
+      },
+      "day": {
+        "today": "今日",
+        "tomorrow": "明日",
+        "yesterday": "昨日",
+        "nextWeek": "来週",
+        "pick": "日付を選択…",
+        "none": "日付なし"
+      },
+      "priority": {
+        "0": "優先度なし",
+        "1": "低",
+        "2": "中",
+        "3": "高"
+      },
+      "repeat": {
+        "none": "繰り返さない",
+        "daily": "毎日",
+        "weekdays": "平日",
+        "weekly": "毎週",
+        "monthly": "毎月",
+        "yearly": "毎年",
+        "custom": "カスタムの繰り返し"
+      },
+      "owner": {
+        "label": "担当",
+        "me": "自分",
+        "vixi": "Vixi",
+        "vixiHint": "Vixiが実行して、結果を知らせます。",
+        "agent": "エージェント",
+        "paused": "一時停止中",
+        "newAgent": "エージェントを作成"
+      },
+      "status": {
+        "queued": "待機中",
+        "running": "作業中",
+        "needs_input": "確認待ち",
+        "failed": "失敗",
+        "done": "完了",
+        "paused": "エージェント一時停止中",
+        "capped": "明日まで待機中",
+        "starts": "{day}に開始"
+      },
+      "ai": {
+        "openChat": "チャットを開く",
+        "retry": "再試行",
+        "takeBack": "自分に戻す",
+        "markDone": "完了にする"
+      },
+      "check": "「{title}」を完了にする",
+      "uncheck": "「{title}」を未完了に戻す",
+      "carriedOver": "持ち越し",
+      "notSaved": "未保存",
+      "steps": "{done}/{total}",
+      "schedule": "「{title}」の日付を設定",
+      "scheduleShort": "日付を設定",
+      "delete": "「{title}」を削除",
+      "edit": {
+        "open": "「{title}」を編集",
+        "close": "閉じる",
+        "title": "タイトル",
+        "notes": "メモ",
+        "notesPlaceholder": "メモを追加",
+        "details": "詳細",
+        "day": "日付",
+        "noDay": "日付なし",
+        "priority": "優先度",
+        "repeat": "繰り返し",
+        "list": "リスト",
+        "owner": "担当",
+        "subtasks": "ステップ",
+        "subtaskTitle": "ステップ",
+        "addSubtask": "ステップを追加",
+        "remove": "削除",
+        "removeSubtask": "「{title}」を削除",
+        "delete": "削除"
+      },
+      "suggest": {
+        "title": "Vixiからの提案",
+        "accept": "承認",
+        "dismiss": "却下",
+        "acceptAll": "すべて承認",
+        "acceptThis": "承認：{what}",
+        "dismissThis": "却下：{what}",
+        "showAll": "{count}件をすべて表示",
+        "showFewer": "表示を減らす",
+        "what": {
+          "add": "「{title}」を追加",
+          "update": "「{title}」を変更",
+          "complete": "「{title}」を完了にする",
+          "delete": "「{title}」を削除"
+        },
+        "applied": {
+          "add": "「{title}」を追加しました",
+          "update": "「{title}」を変更しました",
+          "complete": "「{title}」を完了にしました",
+          "delete": "「{title}」を削除しました"
+        },
+        "appliedAll": "{count, plural, one {#件の提案を適用しました} other {#件の提案を適用しました}}",
+        "fact": {
+          "rename": "「{title}」に名前を変更",
+          "due": "期限：{day}",
+          "planned": "{day}",
+          "noDay": "日付なし",
+          "priority": {
+            "0": "優先度なし",
+            "1": "優先度：低",
+            "2": "優先度：中",
+            "3": "優先度：高"
+          },
+          "owner": "{name}に任せる",
+          "ownerMe": "あなたに戻す",
+          "list": "{name}に移動",
+          "notes": "メモを追加"
+        }
+      },
+      "agent": {
+        "add": "{name}のタスクを追加",
+        "open": "未完了",
+        "recent": "最近完了",
+        "empty": "{name}のタスクはまだありません。上で追加してください。"
+      },
+      "card": {
+        "deleted": "削除しました",
+        "undo": "取り消す",
+        "undone": "元に戻しました",
+        "suggestions": "{count, plural, one {タスクへの提案が#件} other {タスクへの提案が#件}}",
+        "suggestionsSub": "承認するまで何も変わりません。",
+        "handled": "すべて対応済みです。確認するものはありません。",
+        "openTasks": "未完了のタスク"
       }
     }
   }

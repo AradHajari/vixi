@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
-import type { EventDto, TodoDto } from "@hermes/protocol";
-import { covered, EMPTY_TIME, hydrate, mergeWindow, reduce, snapshot, todaySections, visibleEvents, type TimeState } from "./time-store";
+import type { EventDto, TodoDto, TodoSuggestionDto } from "@hermes/protocol";
+import {
+  applyTodoPatch, covered, dayPatch, EMPTY_TIME, hydrate, isAiActive, mergeWindow, reduce, snapshot, subtasksByParent, taskDay, taskGroups, todaySections, visibleEvents,
+  type TimeState,
+} from "./time-store";
 
 const ev = (id: string, start: string, end: string, extra: Partial<EventDto> = {}): EventDto => ({
   id, calendarId: "c1", provider: "vixi", providerEventId: null, htmlLink: null, title: id, notes: null, location: null, conferenceUrl: null,
@@ -9,7 +12,7 @@ const ev = (id: string, start: string, end: string, extra: Partial<EventDto> = {
 });
 const todo = (id: string, extra: Partial<TodoDto> = {}): TodoDto => ({
   id, listId: "l1", title: id, notes: null, dueDate: null, dueAt: null, plannedFor: null, scheduledEventId: null, priority: 0, doneAt: null,
-  sortKey: id, parentId: null, recurrence: null, assignee: "me", sessionId: null, automationId: null, createdBy: "user", carriedOver: false,
+  sortKey: id, parentId: null, recurrence: null, assignee: "me", sessionId: null, automationId: null, agentId: null, createdBy: "user", carriedOver: false,
   syncState: "synced", provider: "vixi", updatedAt: "2026-11-04T00:00:00Z", ...extra,
 });
 const T = (iso: string) => Date.parse(iso);
@@ -105,6 +108,86 @@ describe("todos", () => {
     expect(sec.vixi.map((t) => t.id)).toEqual(["vixi"]);
     expect(sec.anytime.map((t) => t.id)).toEqual(["any"]);
     expect(sec.done.map((t) => t.id)).toEqual(["done"]);
+  });
+});
+
+describe("tasks page", () => {
+  const today = "2026-11-04";
+  const at = (d: number, h = 10) => new Date(2026, 10, d, h).toISOString();
+  const all = [
+    todo("over", { dueDate: "2026-11-01" }), todo("tod", { dueDate: today }), todo("plan", { plannedFor: today, listId: "l2" }),
+    todo("ai", { assignee: "vixi", agentId: "ag1", runStatus: "queued" }), todo("any"),
+    todo("fri", { dueDate: "2026-11-06" }), todo("thu", { plannedFor: "2026-11-05" }), todo("thu2", { plannedFor: "2026-11-05", dueDate: "2026-11-20" }),
+    todo("doneNow", { doneAt: at(4, 9) }), todo("doneNow2", { doneAt: at(4, 11) }), todo("doneYest", { doneAt: at(3) }), todo("doneOld", { doneAt: at(1) }),
+    todo("sub1", { parentId: "plan", sortKey: "b" }), todo("sub0", { parentId: "plan", sortKey: "a", doneAt: at(4) }),
+  ];
+  const keys = (view: Parameters<typeof taskGroups>[1], listId?: string) => taskGroups(all, view, today, listId).map((g) => `${g.key}:${g.items.map((t) => t.id).join(",")}`);
+
+  it("groups each view, without subtasks and without empty groups", () => {
+    expect(keys("today")).toEqual(["overdue:over", "today:plan,tod", "vixi:ai"]);
+    expect(keys("upcoming")).toEqual(["day:2026-11-05:thu,thu2", "day:2026-11-06:fri"]);
+    expect(keys("all")).toEqual(["overdue:over", "today:plan,tod", "vixi:ai", "upcoming:thu,thu2,fri", "anytime:any"]);
+    expect(keys("done")).toEqual(["doneToday:doneNow2,doneNow", "doneYesterday:doneYest", "doneEarlier:doneOld"]);
+  });
+  it("filters by list", () => {
+    expect(keys("all", "l2")).toEqual(["today:plan"]);
+    expect(keys("done", "l2")).toEqual([]);
+  });
+  it("nests subtasks under their parent in order", () => {
+    const m = subtasksByParent(all);
+    expect([...m.keys()]).toEqual(["plan"]);
+    expect(m.get("plan")!.map((t) => t.id)).toEqual(["sub0", "sub1"]);
+  });
+  it("sets the day without turning a due date into a plan", () => {
+    expect(dayPatch(todo("a"), "2026-11-07")).toEqual({ plannedFor: "2026-11-07" });
+    expect(dayPatch(todo("a", { dueDate: "2026-11-05", plannedFor: "2026-11-04" }), "2026-11-07")).toEqual({ dueDate: "2026-11-07", plannedFor: null });
+    const timed = dayPatch(todo("a", { dueDate: "2026-11-05", dueAt: new Date(2026, 10, 5, 16, 30).toISOString() }), "2026-11-07");
+    expect(new Date(timed.dueAt!).getHours()).toBe(16);
+    expect(new Date(timed.dueAt!).getDate()).toBe(7);
+    expect(dayPatch(todo("a", { dueDate: "2026-11-05" }), null)).toEqual({ plannedFor: null, dueDate: null, dueAt: null });
+    expect(taskDay(todo("a", { plannedFor: "2026-11-04", dueDate: "2026-11-06" }))).toBe("2026-11-06");
+    expect(taskDay(todo("a", { plannedFor: "2026-11-04" }))).toBe("2026-11-04");
+  });
+});
+
+describe("owner patches", () => {
+  const now = "2026-11-04T12:00:00.000Z";
+  it("hands a task over: queued at once, old run forgotten", () => {
+    const mine = todo("a");
+    const toVixi = applyTodoPatch(mine, { assignee: "vixi", agentId: null }, now);
+    expect(toVixi).toMatchObject({ assignee: "vixi", agentId: null, runStatus: "queued", runSummary: null, sessionId: null });
+    expect(isAiActive(toVixi)).toBe(true);
+    // Naming an agent is enough: it becomes AI-owned.
+    expect(applyTodoPatch(mine, { agentId: "ag1" }, now)).toMatchObject({ assignee: "vixi", agentId: "ag1", runStatus: "queued" });
+    // Moving it from one agent to another starts over.
+    const failed = todo("b", { assignee: "vixi", agentId: "ag1", runStatus: "failed", runSummary: "no", sessionId: "s1" });
+    expect(applyTodoPatch(failed, { assignee: "vixi", agentId: "ag2" }, now)).toMatchObject({ agentId: "ag2", runStatus: "queued", runSummary: null, sessionId: null });
+  });
+  it("takes a task back: no owner, no run", () => {
+    const working = todo("a", { assignee: "vixi", agentId: "ag1", runStatus: "running", runSummary: "half way", sessionId: "s1" });
+    expect(applyTodoPatch(working, { assignee: "me" }, now)).toMatchObject({ assignee: "me", agentId: null, runStatus: null, runSummary: null, sessionId: null });
+  });
+  it("leaves the run alone on other edits and stamps done", () => {
+    const working = todo("a", { assignee: "vixi", agentId: "ag1", runStatus: "running", runSummary: "half way", sessionId: "s1" });
+    expect(applyTodoPatch(working, { title: "new", priority: 3 }, now)).toMatchObject({ title: "new", priority: 3, runStatus: "running", runSummary: "half way", sessionId: "s1" });
+    expect(applyTodoPatch(working, { done: true }, now).doneAt).toBe(now);
+    expect(applyTodoPatch({ ...working, doneAt: now }, { done: false }, now).doneAt).toBeNull();
+  });
+});
+
+describe("suggestions", () => {
+  const sug = (id: string, createdAt: string): TodoSuggestionDto => ({ id, kind: "add", todoId: null, title: id, fields: { title: id }, reason: "", agentId: null, sessionId: null, createdAt });
+  it("loads, removes on accept and restores in order when that fails", () => {
+    const a = sug("a", "2026-11-04T08:00:00Z"), b = sug("b", "2026-11-04T09:00:00Z"), c = sug("c", "2026-11-04T10:00:00Z");
+    let s = reduce(EMPTY_TIME, { t: "suggestions", suggestions: [a, b, c] });
+    expect(s.suggestionsLoaded).toBe(true);
+    s = reduce(s, { t: "suggestion.remove", id: "b" });
+    expect(s.suggestions.map((x) => x.id)).toEqual(["a", "c"]);
+    expect(reduce(s, { t: "suggestion.remove", id: "gone" })).toBe(s);
+    s = reduce(s, { t: "suggestion.restore", suggestion: b });
+    expect(s.suggestions.map((x) => x.id)).toEqual(["a", "b", "c"]);
+    expect(reduce(s, { t: "suggestion.restore", suggestion: b })).toBe(s);
+    expect(hydrate(JSON.parse(JSON.stringify(snapshot(s)))).suggestions.map((x) => x.id)).toEqual(["a", "b", "c"]);
   });
 });
 

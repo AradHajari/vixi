@@ -1,4 +1,4 @@
-"""Model per chat and per helper against REAL upstream hermes-agent v0.23.0 (patched image tree). Runs only where upstream
+"""Model per chat and per helper against REAL upstream hermes-agent (pinned) (patched image tree). Runs only where upstream
 is importable (the image, or PYTHONPATH=<patched hermes-agent tree>:<this package>); skipped elsewhere.
 
 - The `vixi` delegation backend (hermes_plugin/model_tiers.py) registers through real plugin discovery, its `tier`
@@ -19,6 +19,7 @@ import pytest
 
 pytest.importorskip("gateway.platforms.api_server")
 pytest.importorskip("agent.delegation_provider")
+import hermes_bootstrap  # noqa: E402,F401  the gateway's first import: maps moved modules (tools.delegate_tool) to their new homes
 
 import hermes_yaml as yaml  # noqa: E402
 
@@ -95,6 +96,7 @@ def test_vixi_backend_registers_adds_tier_and_routes_the_childs_model(vixi_home,
     from tools.delegate_tool import delegate_task
     from tools.delegate_tool_config import _load_config
     from tools.registry import registry
+    import tools.delegate_task_tool  # noqa: F401  registers delegate_task (v0.23.6 split it out of delegate_tool)
 
     assert get_active_provider(_load_config()).name == "vixi"
     definition = registry.get_definitions({"delegate_task"})[0]["function"]
@@ -180,9 +182,9 @@ def adapter(tmp_path, monkeypatch):
     from gateway.config import PlatformConfig
     from gateway.platforms.api_server import APIServerAdapter
     from hermes_state import SessionDB
-    db = SessionDB(tmp_path / "state.db")
+    db = SessionDB()
     a = APIServerAdapter(PlatformConfig(enabled=True))
-    a._session_db = db
+    a._session_db = db._store   # v0.23.6: the adapter's store is the storage-interface handle the SessionDB stand-in wraps
     monkeypatch.setattr(APIServerAdapter, "_handle_session_model_lock", _patched_lock_handler())
     yield a, db
     getattr(db, "close", lambda: None)()

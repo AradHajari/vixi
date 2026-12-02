@@ -196,7 +196,7 @@ export function AnswerTimerSetting({ client, sessionId }: { client: HermesClient
     catch { setS(s); }
   };
   return (
-    <label className="mt-2 flex cursor-pointer items-start gap-2.5 rounded-xl px-1.5 py-1.5 text-fs-13 leading-snug hover:bg-surface-2" data-testid="answer-timer-setting">
+    <label className="mt-2 flex cursor-pointer items-start gap-2.5 rounded-[14px] px-1.5 py-1.5 text-fs-13 leading-snug hover:bg-[var(--hover)]" data-testid="answer-timer-setting">
       <input type="checkbox" className="mt-0.5 size-4 shrink-0 accent-[var(--accent,currentColor)]" checked={s.enabled} onChange={() => void toggle()} />
       <span className="min-w-0">
         <span className="block font-medium text-text">{t("settingTitle", { seconds: s.seconds })}</span>

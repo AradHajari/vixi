@@ -13,6 +13,7 @@ bodies base64:
 from __future__ import annotations
 
 import asyncio
+import contextvars
 import re
 import base64
 import json
@@ -27,6 +28,10 @@ from websockets.asyncio.client import connect as ws_connect
 
 from . import turn_timing
 from .activity import is_machine_request
+
+# The headers of the edge request this task handles: the approval routes read the edge-signed card answer from them.
+REQUEST_HEADERS: contextvars.ContextVar[dict[str, Any]] = contextvars.ContextVar("tunnel_request_headers", default={})
+APPROVAL_PROOF = "x-hermes-approval-proof"
 
 log = logging.getLogger("hermes_cloud.tunnel")
 
@@ -485,6 +490,7 @@ class TunnelClient:
         if not path.startswith("/"):
             path = "/" + path
         headers_in = frame.get("headers") or {}
+        REQUEST_HEADERS.set(headers_in if isinstance(headers_in, dict) else {})
         try:
             body = base64.b64decode(frame["body"]) if frame.get("body") else b""
         except (ValueError, TypeError):

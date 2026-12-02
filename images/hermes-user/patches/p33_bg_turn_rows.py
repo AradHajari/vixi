@@ -19,7 +19,7 @@ SERVER = "gateway/platforms/api_server.py"
 OLD = "            _vixi_events.reset_stale_runs()  # Vixi p04: runs of an earlier process are over\n"
 NEW = OLD + (
     "            import contextvars as _vixi_cv  # Vixi p33: close the background turns the earlier process left running\n"
-    "            threading.Thread(target=_vixi_cv.copy_context().run, args=(_vixi_detach.reconcile_dead, self._ensure_session_db),\n"
+    "            threading.Thread(target=_vixi_cv.copy_context().run, args=(_vixi_detach.reconcile_dead, self._ensure_store),\n"
     "                             name=\"vixi-bg-reconcile\", daemon=True).start()\n")
 
 
@@ -28,4 +28,4 @@ def apply(root: Path) -> list[Path]:
 
 
 def verify(root: Path) -> None:
-    must_contain(root / SERVER, "args=(_vixi_detach.reconcile_dead, self._ensure_session_db)")
+    must_contain(root / SERVER, "args=(_vixi_detach.reconcile_dead, self._ensure_store)")

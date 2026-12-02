@@ -169,7 +169,7 @@ const s = themed(() => StyleSheet.create({
   legendItem: { flexDirection: "row", alignItems: "center", gap: 6, maxWidth: "60%" },
   legendDot: { width: 8, height: 8, borderRadius: 4 },
   legendText: { fontSize: size.label, fontWeight: weight.medium, color: colors.text, fontFamily: font.text },
-  hunk: { gap: space(2), padding: space(3), borderRadius: radius.field, backgroundColor: colors.codeBg, borderWidth: borderW, borderColor: colors.border },
+  hunk: { gap: space(2), padding: space(3), borderRadius: radius.field, backgroundColor: colors.codeBg, borderWidth: borderW, borderColor: colors.hairline },
   sideLabel: { fontSize: size.caption, lineHeight: 16, fontWeight: weight.semibold, color: colors.textDim, fontFamily: font.text },
   lines: { borderRadius: radius.xs, overflow: "hidden" },
   line: { borderLeftWidth: 3, paddingHorizontal: space(2), paddingVertical: 1 },

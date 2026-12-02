@@ -168,7 +168,7 @@ export function BankDialog({ bank, onDone }: { bank: { p: Payment } | null; onDo
       </>}
     >
       {p && (
-        <div className="rounded-2xl bg-surface-2 p-5 text-sm" data-testid="bank-dialog">
+        <div className="rounded-lg bg-[var(--hover)] p-5 text-sm" data-testid="bank-dialog">
           <p className="text-muted">{t("confirmOf")}</p>
           <p className="mt-1 font-display text-fs-28 font-semibold tracking-[-0.03em] tabular-nums">{money(p.amountMinor, p.currency)}</p>
           <p className="mt-1">{p.method ? t("toWith", { merchant: p.merchant.name, method: methodText(p.method) }) : t("to", { merchant: p.merchant.name })}</p>

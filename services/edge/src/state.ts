@@ -132,7 +132,7 @@ export class Metrics {
   publicLinkRequests = 0; publicLinkRejected = 0;
   requests = 0; requestsHeld = 0; requestsTimedOut = 0; requests4xx = 0; requests5xx = 0; requestsReplayed = 0; cancels = 0;
   wakes = 0; wakeFailures = 0; wakesQueued = 0; wakeLatencyMs: number[] = [];
-  tunnelsOpened = 0; tunnelsReplaced = 0; tunnelsDead = 0;
+  tunnelsOpened = 0; tunnelsReplaced = 0; tunnelsDead = 0; tunnelsRevoked = 0;
   /** Client socket closes by WebSocket close code. */
   socketsClosed = new Map<number, number>();
   streamsStalled = 0;
@@ -206,6 +206,28 @@ export function createEdgeState(deps: EdgeDeps) {
     if (!f || f.gen <= gen) runnerFence.set(userId, { gen, exp: Date.now() + config.revokedTtlMs });
     const t = tunnels.get(userId);
     if (t && !t.closed && t.instanceId.startsWith(RUNNER_PREFIX) && (t.gen ?? -1) < gen) closeRunner(t, "superseded");
+  }
+
+  /**
+   * Asks control whether these tunnels' instance tokens still count (rotated, revoked, account gone) and closes the ones
+   * that don't. A control error keeps them: an outage must not cut every sandbox.
+   */
+  async function recheckTunnels(userIds?: Iterable<string>) {
+    const list = userIds ? [...new Set(userIds)].map((u) => tunnels.get(u)).filter((t): t is Tunnel => !!t) : [...tunnels.values()];
+    const live = list.filter((t) => !t.closed && t.tokenHash);
+    for (let i = 0; i < live.length; i += 500) {
+      const chunk = live.slice(i, i + 500);
+      let valid: Set<string>;
+      try {
+        valid = new Set((await control.tunnelCheck(chunk.map((t) => ({ userId: t.userId, tokenHash: t.tokenHash! })))).valid);
+      } catch (e) { log("warn", "tunnel_recheck_failed", { err: (e as Error).message }); return; }
+      for (const t of chunk) {
+        if (t.closed || valid.has(t.tokenHash!)) continue;
+        metrics.tunnelsRevoked++;
+        if (t.instanceId.startsWith(RUNNER_PREFIX)) closeRunner(t, "superseded");
+        else { log("info", "tunnel_revoked", { userId: t.userId, instanceId: t.instanceId }); t.close(4003, "revoked"); }
+      }
+    }
   }
 
   async function syncRevoked() {
@@ -358,6 +380,7 @@ export function createEdgeState(deps: EdgeDeps) {
     revoke,
     runnerGen,
     syncRevoked,
+    recheckTunnels,
     sendTo,
     broadcast,
     broadcastRaw,
@@ -438,6 +461,7 @@ export function createEdgeState(deps: EdgeDeps) {
         ["edge_tunnels_opened_total", "counter", metrics.tunnelsOpened],
         ["edge_tunnels_replaced_total", "counter", metrics.tunnelsReplaced],
         ["edge_tunnels_dead_total", "counter", metrics.tunnelsDead],
+        ["edge_tunnels_revoked_total", "counter", metrics.tunnelsRevoked],
         ["edge_sockets_opened_total", "counter", metrics.socketsOpened],
         ["edge_revocations_total", "counter", metrics.revocations],
         ["edge_hands_to_instance_total", "counter", metrics.handsToInstance],

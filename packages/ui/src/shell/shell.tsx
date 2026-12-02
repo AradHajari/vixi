@@ -56,11 +56,11 @@ export function AuthFrame({ children }: { children: ReactNode }) {
   const b = useT("brand");
   const a = useT("auth.layout");
   return (
-    <div className="grid min-h-dvh bg-paper lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    <div className="min-h-dvh bg-canvas">
       <main id="main" className="flex min-h-dvh flex-col items-center px-[var(--gutter)] pb-10 pt-[max(24px,env(safe-area-inset-top))] lg:justify-center lg:pt-10">
         {children}
+        <AuthBrandPanel tagline={b("tagline")} body={a("body")} />
       </main>
-      <AuthBrandPanel tagline={b("tagline")} body={a("body")} />
     </div>
   );
 }

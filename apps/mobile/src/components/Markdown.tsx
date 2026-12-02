@@ -224,7 +224,7 @@ function MdTable({ tb, k, ctx }: { tb: Tokens.Table; k: string; ctx: Ctx }) {
           ))}
         </View>
       </ScrollView>
-      {more ? <LinearGradient pointerEvents="none" colors={[colors.bg + "00", colors.bg]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={s.tableFade} /> : null}
+      {more ? <LinearGradient pointerEvents="none" colors={[colors.paper + "00", colors.paper]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={s.tableFade} /> : null}
     </View>
   );
 }
@@ -396,10 +396,10 @@ const s = themed(() => StyleSheet.create({
   image: { width: "100%", aspectRatio: 16 / 10, borderRadius: radius.field, backgroundColor: colors.hover, marginBottom: space(3) },
   cardSkeleton: { height: 120, borderRadius: radius.lg, backgroundColor: colors.hover, marginBottom: space(3) },
   // Code card
-  code: { backgroundColor: colors.codeBg, borderRadius: radius.field, marginBottom: space(3), borderWidth: borderW, borderColor: colors.border, overflow: "hidden" },
+  code: { backgroundColor: colors.codeBg, borderRadius: radius.field, marginBottom: space(3), borderWidth: borderW, borderColor: colors.hairline, overflow: "hidden" },
   codeHead: { flexDirection: "row", alignItems: "center", gap: space(1), paddingLeft: space(3), paddingRight: space(1), minHeight: height.md },
   codeLang: { flex: 1, fontSize: fs.caption, lineHeight: 16, color: colors.textDim, fontFamily: font.text },
-  codeBtn: { width: height.sm, height: height.sm, borderRadius: radius.xs, alignItems: "center", justifyContent: "center" },
+  codeBtn: { width: height.sm, height: height.sm, borderRadius: radius.full, alignItems: "center", justifyContent: "center" },
   codePad: { paddingHorizontal: space(3), paddingBottom: space(3), paddingTop: space(1) },
   codeText: { fontFamily: font.mono, fontSize: fs.label, lineHeight: 20, color: colors.text },
   // Math
@@ -417,7 +417,7 @@ const s = themed(() => StyleSheet.create({
   footnoteNum: { color: colors.accentStrong, fontWeight: weight.semibold },
   // Quote and callout
   quote: { borderLeftWidth: 3, borderLeftColor: colors.borderStrong, paddingLeft: space(3), marginBottom: space(3) },
-  callout: { borderRadius: radius.field, padding: space(3), marginBottom: space(3), backgroundColor: colors.surface2, borderWidth: borderW, borderColor: colors.border },
+  callout: { borderRadius: radius.field, padding: space(3), marginBottom: space(3), backgroundColor: colors.surface2, borderWidth: borderW, borderColor: colors.hairline },
   calloutHead: { flexDirection: "row", alignItems: "center", gap: space(2), marginBottom: space(1) },
   calloutTitle: { fontSize: fs.label, lineHeight: 18, fontWeight: weight.semibold, color: colors.text, fontFamily: font.text },
   // Lists
@@ -429,13 +429,13 @@ const s = themed(() => StyleSheet.create({
   taskBoxOn: { backgroundColor: colors.fill, borderColor: colors.fill },
   hr: { height: hair, backgroundColor: colors.border, marginVertical: space(5) },
   // Table: a radius-12 hairline frame, a muted header on surface-2, hairlines between rows only.
-  table: { borderWidth: borderW, borderColor: colors.border, borderRadius: radius.field, overflow: "hidden" },
+  table: { borderWidth: borderW, borderColor: colors.hairline, borderRadius: radius.field, overflow: "hidden" },
   tr: { flexDirection: "row", borderBottomWidth: hair, borderBottomColor: colors.border },
   trHead: { backgroundColor: colors.surface2 },
   td: { color: colors.text, fontSize: fs.ui, lineHeight: 20, paddingHorizontal: space(3), paddingVertical: 10, fontFamily: font.text },
   th: { fontWeight: weight.semibold, fontSize: fs.label, color: colors.textDim },
   tableFade: { position: "absolute", right: 0, top: 0, bottom: 0, width: 28, borderTopRightRadius: radius.field, borderBottomRightRadius: radius.field },
-  stack: { borderWidth: borderW, borderColor: colors.border, borderRadius: radius.field, overflow: "hidden", marginBottom: space(3) },
+  stack: { borderWidth: borderW, borderColor: colors.hairline, borderRadius: radius.field, overflow: "hidden", marginBottom: space(3) },
   stackRow: { paddingHorizontal: space(3), paddingVertical: 10, borderBottomWidth: hair, borderBottomColor: colors.border },
   stackLine: { color: colors.text, fontSize: fs.ui, lineHeight: 20, fontFamily: font.text },
   stackKey: { color: colors.textDim, fontSize: fs.label, fontWeight: weight.semibold },

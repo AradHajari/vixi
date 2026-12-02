@@ -26,6 +26,7 @@ import { createComputers } from "./computers";
 import { createScreensMock } from "./screens";
 import { createWorkspacesMock } from "./workspaces";
 import { createTimeMock } from "./time";
+import { createUserAgentsMock } from "./user-agents";
 import { createMemoryMock } from "./memory";
 import { SWARM_TRIGGER, createSwarmMock } from "./swarm";
 import { createChangesMock } from "./changes";
@@ -384,6 +385,8 @@ export function createMockServer(opts: MockOptions = {}) {
   });
   /** Calendar, Todos and Automations (docs/TIME.md §6): see time.ts. */
   const time = createTimeMock({ json, err, push, body });
+  /** Personal always-on agents (docs/AGENTS.md §3): see user-agents.ts. */
+  const userAgents = createUserAgentsMock({ json, err, push, body, timeStore: (uid) => time.store(uid), paid: (uid) => billing.plan(uid) !== "free" });
   /** "What Vixi knows": memory and skills trees (see memory.ts). */
   const memory = createMemoryMock({ json, err, body });
   /** Workspaces (docs/handoffs/workspaces-contract.md A): see workspaces.ts. */
@@ -468,7 +471,14 @@ export function createMockServer(opts: MockOptions = {}) {
     } catch { return null; }
   };
 
-  async function body(req: http.IncomingMessage): Promise<Record<string, unknown>> {
+  /** Read once per request: a second reader (user-agents.ts peeks at a body time.ts then handles) gets the same object. */
+  const bodies = new WeakMap<http.IncomingMessage, Promise<Record<string, unknown>>>();
+  function body(req: http.IncomingMessage): Promise<Record<string, unknown>> {
+    let b = bodies.get(req);
+    if (!b) bodies.set(req, (b = readBody(req)));
+    return b;
+  }
+  async function readBody(req: http.IncomingMessage): Promise<Record<string, unknown>> {
     const chunks: Buffer[] = [];
     for await (const c of req) chunks.push(c as Buffer);
     if (!chunks.length) return {};
@@ -945,6 +955,7 @@ export function createMockServer(opts: MockOptions = {}) {
         throw e;
       }
     }
+    if (await userAgents.handle(req, res, url, user.id)) return;
     if (await time.handle(req, res, url, user.id)) return;
     if (await workspaces.handle(req, res, url, user.id)) return;
     if (route("GET", /^\/v1\/me$/)) return json(res, 200, { user: publicUser(user), instance: st.instance, settings: st.settings });
@@ -1550,6 +1561,14 @@ export function createMockServer(opts: MockOptions = {}) {
       if (p === "/__mock/memory/fail") { memory.hooks.fail(id, b.on !== false); return json(res, 204); }
       if (p === "/__mock/memory/reset") { memory.hooks.reset(id); return json(res, 204); }
     }
+    if (p.startsWith("/__mock/agents/") && req.method === "POST") {
+      const { id, b } = await userFrom();
+      if (!id) return err(res, 404, "not_found", "No user.");
+      const agent = typeof b.id === "string" ? b.id : undefined;
+      if (p === "/__mock/agents/reset") { userAgents.hooks.reset(id, b.empty === true); return json(res, 204); }
+      if (p === "/__mock/agents/cap") return json(res, 200, userAgents.hooks.cap(id, agent, b.on !== false));
+      if (p === "/__mock/agents/wake") return json(res, 200, userAgents.hooks.wake(id, agent, b as Parameters<typeof userAgents.hooks.wake>[2]));
+    }
     if (p.startsWith("/__mock/time/") && req.method === "POST") {
       const { id, b } = await userFrom();
       if (!id) return err(res, 404, "not_found", "No user.");
@@ -1960,7 +1979,7 @@ export function createMockServer(opts: MockOptions = {}) {
   function reset() {
     for (const s of state.values()) s.timers.forEach(clearTimeout);
     for (const set of sockets.values()) for (const s of set) s.ws.close();
-    noAiGrading.clear(); memory.reset();
+    noAiGrading.clear(); memory.reset(); userAgents.reset();
     users.clear(); byEmail.clear(); devices.clear(); access.clear(); magic.clear(); state.clear(); sockets.clear(); pairCodes.clear(); computers.reset(); workspaces.reset(); payments.reset(); billing.reset(); work.reset(); files.reset(); lms.reset(); edu.reset(); workTimers.splice(0).forEach(clearTimeout);
     users.clear(); byEmail.clear(); devices.clear(); access.clear(); magic.clear(); state.clear(); sockets.clear(); pairCodes.clear(); payments.reset(); billing.reset(); work.reset(); files.reset(); lms.reset(); browser.reset(); screens.reset(); workTimers.splice(0).forEach(clearTimeout);; edu.reset(); workTimers.splice(0).forEach(clearTimeout);
     journals.clear();

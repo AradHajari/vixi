@@ -389,6 +389,7 @@ function Toolbar({ q, setQ, searchRef, searching, quick, setQuick, sort, setSort
 }) {
   const t = useT("app.filesPage");
   const labels: Record<QuickFilter, string> = { all: t("all"), images: t("type.image"), documents: t("type.document"), vixi: t("madeByVixi"), uploaded: t("uploaded") };
+  const icons: Record<QuickFilter, string> = { all: "apps", images: "image", documents: "file-text", vixi: "sparkle", uploaded: "upload" };
   const [sortOpen, setSortOpen] = useState(false);
   const sortWrap = useRef<HTMLDivElement>(null);
   const sortBtn = useRef<HTMLButtonElement>(null);
@@ -416,18 +417,20 @@ function Toolbar({ q, setQ, searchRef, searching, quick, setQuick, sort, setSort
             : <kbd className="kbd" title={t("searchShortcut")}>/</kbd>}
         </span>
       </label>
-      <div className="fp-filters" role="group" aria-label={t("which")}>
+      <div className="fp-filters chip-reveal-group" role="group" aria-label={t("which")}>
         {QUICK_FILTERS.map((k) => (
-          <button key={k} type="button" className="chip chip-filter" aria-pressed={quick === k} onClick={() => setQuick(k)} data-testid={`files-filter-${k}`}>{labels[k]}</button>
+          <button key={k} type="button" className="chip chip-filter chip-reveal" aria-pressed={quick === k} data-open={quick === k} title={labels[k]} onClick={() => setQuick(k)} data-testid={`files-filter-${k}`}>
+            <Icon name={icons[k]} className="size-4" /><span className="chip-label"><span>{labels[k]}</span></span>
+          </button>
         ))}
       </div>
       <div className="fp-tools">
         <div ref={sortWrap} className="fp-anchor">
           <button
-            ref={sortBtn} type="button" className="chip" aria-haspopup="menu" aria-expanded={sortOpen} aria-label={`${t("sort.label")}: ${t(`sort.${sort}`)}`}
+            ref={sortBtn} type="button" className="chip chip-reveal" aria-haspopup="menu" aria-expanded={sortOpen} aria-label={`${t("sort.label")}: ${t(`sort.${sort}`)}`} title={`${t("sort.label")}: ${t(`sort.${sort}`)}`}
             onClick={() => setSortOpen((v) => !v)} data-testid="files-sort"
           >
-            <SortGlyph /><span className="fp-sort-label">{t(`sort.${sort}`)}</span><Caret />
+            <SortGlyph /><span className="chip-label"><span className="fp-sort-label">{t(`sort.${sort}`)}</span></span><Caret />
           </button>
           <MenuPopover open={sortOpen} onClose={closeSort} anchor={sortWrap} label={t("sort.label")} align="end" className="fp-pop">
             {FILE_SORTS.map((s) => <MenuItem key={s} radio checked={sort === s} onSelect={() => { setSort(s); closeSort({ refocus: true }); }} testid={`files-sort-${s}`}>{t(`sort.${s}`)}</MenuItem>)}

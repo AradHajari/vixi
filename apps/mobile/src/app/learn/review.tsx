@@ -15,7 +15,7 @@ import { TITLE_MAX_SCALE, Button, CheckMark } from "@/components/ui";
 import { edu, errorText, exportPdf } from "@/lib/learn/api";
 import { afterRating, clozeFaces, deckItems, intervalLabels, progress, RATINGS, startSession, summary, toItems, type ReviewItem, type Session } from "@/lib/learn/review";
 import { DURATION, easeIn, easeOut, REDUCED_MOTION, SPRING } from "@/lib/motion";
-import { borderW, colors, font, radius, size, space, type, themed, weight } from "@/theme";
+import { colors, depth, font, radius, size, space, themed, type, weight } from "@/theme";
 
 const haptic = (r: Rating) => {
   if (Platform.OS === "web") return;
@@ -194,7 +194,7 @@ function Done({ session, onClose, onPractice }: { session: Session; onClose: () 
 const s = themed(() => StyleSheet.create({
   count: { fontSize: size.label, color: colors.textDim, fontFamily: font.text, fontVariant: ["tabular-nums"], marginRight: space(1) },
   cardWrap: { flex: 1, minHeight: 280 },
-  card: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0, backfaceVisibility: "hidden", borderRadius: radius.xl, backgroundColor: colors.surface, borderWidth: borderW, borderColor: colors.border, padding: space(6) },
+  card: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0, backfaceVisibility: "hidden", borderRadius: radius.xl, backgroundColor: colors.surface, ...(depth.e1 as object), padding: space(6) },
   back: {},
   faceLabel: { ...type.caption, color: colors.textDim, fontWeight: weight.medium },
   faceBody: { flex: 1, justifyContent: "center", alignItems: "stretch" },

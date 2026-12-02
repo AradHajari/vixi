@@ -41,7 +41,7 @@ def _err(status: int, code: str, message: str) -> web.Response:
 def _turn_ordinal(db: Any, session_id: str, message_id: int) -> tuple[int, dict[str, Any], int] | None:
     """(user-turn ordinal, stored row, number of user turns) of an active user row, on the same projection ``rewind_user_turn`` addresses
     (repaired alternation: a stored ``user;user`` pair is one turn that keeps the first row's identity), else None."""
-    from agent.context_compressor import user_originated_turn_view
+    from session_rules.turns import user_originated_turn_view
     row = next((m for m in db.get_messages(session_id) if m.get("id") == message_id), None)
     if row is None or row.get("role") != "user":
         return None
@@ -65,7 +65,8 @@ async def _target(adapter: Any, request: web.Request) -> tuple[Any, str, dict[st
     message_id = body.get("message_id")
     if type(message_id) is not int or message_id <= 0:
         return _err(400, "invalid", "message_id must be the stored id of one of your messages")
-    db = await adapter._ensure_session_db_async()
+    from gateway.platforms.vixi_events import adapter_db
+    db = await adapter_db(adapter)
     if db is None:
         return adapter._session_db_unavailable()
     hit = await asyncio.to_thread(_turn_ordinal, db, session_id, message_id)
@@ -75,7 +76,7 @@ async def _target(adapter: Any, request: web.Request) -> tuple[Any, str, dict[st
 
 
 def _text(content: Any) -> str:
-    from agent.message_content import flatten_message_text
+    from session_rules.turns import flatten_message_text
     return flatten_message_text(content) if not isinstance(content, str) else content
 
 
@@ -87,10 +88,10 @@ async def handle_rewind(adapter: Any, request: web.Request) -> web.Response:
     from gateway.platforms import vixi_events
     if vixi_events.active_run(adapter, session_id) is not None:
         return _err(409, "run_active", "Vixi is still working in this chat; stop it before changing an earlier message.")
-    from hermes_state_rewind import RewindTargetUnavailableError
+    from persistence.conversation.messages import RewindTargetUnavailable
     try:
         out = await asyncio.to_thread(db.rewind_user_turn, session_id, ordinal)
-    except RewindTargetUnavailableError:
+    except RewindTargetUnavailable:
         return _err(409, "not_rewindable", "That message can no longer be changed in this chat.")
     except Exception as exc:  # noqa: BLE001 - upstream's turn lease ("live turn") or a history race: retry later
         return _err(409, "run_active", f"The chat changed while rewinding ({type(exc).__name__}). Try again.")

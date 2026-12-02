@@ -6,7 +6,7 @@
 .tvx-md {
   --md-gap: 14px;
   --md-hair: var(--border);
-  --md-code-bg: var(--surface);
+  --md-code-bg: var(--surface-2);   /* opaque soft fill: the sticky gutter and the scroll fades cover code with it */
   font-size: var(--fs-15); line-height: 1.65; letter-spacing: -0.006em; color: var(--text); overflow-wrap: break-word; word-break: normal; min-width: 0;
 }
 
@@ -62,7 +62,8 @@
 .tvx-md li.task-list-item:has(> .md-check[data-checked]) { color: var(--muted); }
 
 /* ---------- quotes + callouts */
-.tvx-md blockquote { margin: var(--md-gap) 0; padding-inline-start: 16px; border-inline-start: 2px solid var(--border-strong); color: var(--muted); }
+/* A quote is a soft block, the same shape as a callout (no bar, no outline). */
+.tvx-md blockquote { margin: var(--md-gap) 0; padding: 12px 16px; border-radius: var(--r-lg); background: var(--hover); color: var(--muted); }
 .tvx-md blockquote > :first-child { margin-top: 0; }
 .tvx-md blockquote > :last-child { margin-bottom: 0; }
 
@@ -87,12 +88,13 @@
 
 /* ---------- small buttons (code header, math): the system icon button at 28 px */
 .tvx-md .md-btn {
-  position: relative; display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: var(--r-xs); color: var(--muted);
-  transition: background-color var(--t-1) ease, color var(--t-1) ease, transform var(--t-1) var(--ease-out), opacity var(--t-2) ease;
+  position: relative; display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; color: var(--muted);
+  transition: background-color var(--t-1) ease, color var(--t-1) ease, transform var(--t-2) var(--ease-spring), opacity var(--t-2) ease;
 }
 .tvx-md .md-btn::before { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
-.tvx-md .md-btn:hover, .tvx-md .md-btn[aria-pressed="true"] { background: var(--hover); color: var(--text); }
-.tvx-md .md-btn:active { transform: scale(0.92); }
+.tvx-md .md-btn:hover { background: var(--hover); color: var(--text); }
+.tvx-md .md-btn[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-strong); }
+.tvx-md .md-btn:active { transform: scale(0.9); transition-duration: 80ms; }
 .tvx-md .md-btn-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 .tvx-md .md-i { width: 16px; height: 16px; flex: none; }
 .tvx-md .md-swap { display: inline-grid; place-items: center; }
@@ -101,14 +103,20 @@
 .tvx-md .md-btn[data-done] .md-i-copy { opacity: 0; transform: scale(0.5); }
 .tvx-md .md-btn[data-done] .md-i-check { opacity: 1; transform: none; }
 
-/* ---------- code blocks: a card with a header row (language, wrap, copy) */
+/* ---------- code blocks: one soft block with a header row (language, wrap, copy); no outline, no lines inside */
 .tvx-md .md-code {
   --md-lh: 20px;
-  margin: var(--md-gap) 0; border-radius: var(--r-lg); background: var(--md-code-bg); border: 1px solid var(--md-hair); overflow: hidden; position: relative; isolation: isolate;
+  margin: var(--md-gap) 0; border-radius: var(--r-lg); background: var(--md-code-bg); overflow: hidden; position: relative; isolation: isolate;
 }
-.tvx-md .md-code-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 40px; padding: 0 6px 0 16px; border-bottom: 1px solid var(--md-hair); }
+.tvx-md .md-code-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 40px; padding: 0; padding-inline: 16px 6px; }
 .tvx-md .md-code-lang { font-family: var(--font-sans); font-size: var(--fs-13); font-weight: 500; color: var(--muted); }
 .tvx-md .md-code-actions { display: flex; align-items: center; gap: 2px; }
+/* Icon first: Copy always shows; the wrap toggle waits for the pointer or the keyboard to be in the block. Touch always
+   shows it, and so does a block that is wrapped. */
+@media (hover: hover) {
+  .tvx-md .md-code-actions > .md-btn[aria-pressed="false"] { opacity: 0; }
+  .tvx-md .md-code:is(:hover, :focus-within) .md-code-actions > .md-btn { opacity: 1; }
+}
 .tvx-md .md-pre {
   margin: 0; padding: 12px 0; overflow-x: auto; overflow-y: hidden; background: transparent; font-family: var(--font-mono); font-size: var(--fs-13); line-height: var(--md-lh); tab-size: 4; color: var(--text);
   scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--muted) 35%, transparent) transparent;
@@ -124,7 +132,7 @@
 }
 .tvx-md .md-code[data-wrap] .md-pre > code { min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .tvx-md .md-code[data-collapsed] .md-pre { max-height: 572px; }
-.tvx-md .md-code-foot { display: flex; border-top: 1px solid var(--md-hair); }
+.tvx-md .md-code-foot { display: flex; }
 .tvx-md .md-code-foot[data-collapsed] { position: relative; }
 .tvx-md .md-code-foot[data-collapsed]::before { content: ""; position: absolute; inset: auto 0 100% 0; height: 48px; background: linear-gradient(to bottom, transparent, var(--md-code-bg)); pointer-events: none; }
 .tvx-md .md-more { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 36px; font-size: var(--fs-13); font-weight: 500; color: var(--muted); transition: color var(--t-1) ease, background-color var(--t-1) ease; }
@@ -161,15 +169,16 @@
 .tvx-md .md-math-scroll { overflow-x: auto; overflow-y: hidden; padding: 8px 4px; scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--muted) 30%, transparent) transparent; }
 .tvx-md .md-math .katex-display { margin: 0; }
 .tvx-md .md-math .katex-display > .katex { font-size: 1.14em; }
-.tvx-md .md-math-copy { position: absolute; top: 0; inset-inline-end: 0; opacity: 0; background: var(--float); box-shadow: var(--e-1); }
+.tvx-md .md-math-copy { position: absolute; top: 0; inset-inline-end: 0; opacity: 0; background: var(--float); box-shadow: var(--e-2); }
 .tvx-md .md-math-copy:hover { background: var(--float); }
 .tvx-md .md-math:hover .md-math-copy, .tvx-md .md-math-copy:focus-visible, .tvx-md .md-math-copy[data-done] { opacity: 1; }
 @media (hover: none) { .tvx-md .md-math-copy { opacity: 1; } }
 
-/* ---------- tables: hairline rows, no zebra; scrolls sideways inside its frame, header stays put */
+/* ---------- tables: no frame. The header is a soft band, hairlines sit between rows only; it scrolls sideways inside
+   itself and the header stays put. */
 .tvx-md .md-tablebox { position: relative; margin: var(--md-gap) 0; }
 .tvx-md .md-table {
-  margin: 0; overflow: auto; max-width: 100%; max-height: 480px; border-radius: var(--r-lg); border: 1px solid var(--md-hair); background: var(--surface);
+  margin: 0; overflow: auto; max-width: 100%; max-height: 480px; border-radius: var(--r-md);
   scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--muted) 30%, transparent) transparent;
 }
 .tvx-md .md-table:focus-visible { outline-offset: 2px; }
@@ -177,7 +186,12 @@
 .tvx-md th, .tvx-md td { padding: 10px 16px; text-align: start; vertical-align: top; border-bottom: 1px solid var(--md-hair); }
 .tvx-md td { font-variant-numeric: tabular-nums; overflow-wrap: break-word; }  /* text wraps to fit the card; only unbreakable content makes the table scroll */
 .tvx-md th, .tvx-md td { word-break: normal; }
-.tvx-md th { position: sticky; top: 0; z-index: 1; font-size: var(--fs-13); font-weight: 600; color: var(--muted); white-space: nowrap; background: var(--surface); }
+.tvx-md th { position: sticky; top: 0; z-index: 1; border-bottom: 0; font-size: var(--fs-13); font-weight: 600; color: var(--muted); white-space: nowrap; background: var(--bg); }
+/* The band is drawn over the cell's own page-coloured background, so rows that scroll under the header never show
+   through it or past its rounded ends. */
+.tvx-md th::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--hover); }
+.tvx-md th:first-child::before { border-start-start-radius: var(--r-md); border-end-start-radius: var(--r-md); }
+.tvx-md th:last-child::before { border-start-end-radius: var(--r-md); border-end-end-radius: var(--r-md); }
 /* Inline code inside a cell keeps its token whole: `overflow-wrap: anywhere` (above) makes the column's minimum width ONE character, so a
    file name in the first column was squeezed into a vertical stack of letters (seen 2026-11-25). A long token scrolls the table instead. */
 .tvx-md td :not(pre) > code, .tvx-md th :not(pre) > code { overflow-wrap: break-word; word-break: normal; }
@@ -188,7 +202,7 @@
 /* ---------- images */
 .tvx-md .md-img {
   display: inline-block; position: relative; max-width: 100%; margin: 4px 0; padding: 0; vertical-align: top; overflow: hidden;
-  border-radius: 12px; background: var(--surface-2); box-shadow: 0 0 0 1px var(--hairline); cursor: zoom-in; line-height: 0;
+  border-radius: 14px; background: var(--surface-2); box-shadow: 0 0 0 1px var(--hairline); cursor: zoom-in; line-height: 0;
 }
 .tvx-md .md-img:not([data-loaded]):not([data-sized]) { width: min(100%, 360px); aspect-ratio: 4 / 3; }
 .tvx-md .md-img:not([data-loaded])::after {
@@ -236,24 +250,26 @@
   .tvx-md .md-anim *, .tvx-md .md-img::after, .tvx-md .md-flash { animation: none !important; }
   .tvx-md .md-caret { animation: none; opacity: 0.6; }
   .tvx-md .md-swap > svg, .tvx-md .md-img-el, .tvx-md .md-more-chev { transition: none; }
+  .tvx-md .md-btn:active, .file-chip:active, .files-card:active, .files-card-dl:active, .files-viewer-nav:active, .files-viewer-btn:active, .files-preview-dl:active { transform: none; }
 }
 
 /* ================================================================ files-ui */
 /* One look for a file everywhere in chat: a 44 px quiet row, 32 px thumb or type tile, name 14/500, one 12 px line.
    .file-chip = your attachment (composer, sent message); .files-card = a file Vixi gives back (opens, downloads). */
-.files-thumb { position: relative; display: inline-grid; place-items: center; flex: none; overflow: hidden; border-radius: var(--r-sm); background: var(--surface); box-shadow: inset 0 0 0 1px var(--hairline); }
+.files-thumb { position: relative; display: inline-grid; place-items: center; flex: none; overflow: hidden; border-radius: var(--r-sm); background: var(--surface); box-shadow: var(--e-1); }
 .files-thumb > img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--t-3) var(--ease-out); }
 .files-thumb > img[data-loaded] { opacity: 1; }
 .files-thumb-shimmer { display: block; width: 100%; height: 100%; min-width: 16px; min-height: 16px; background: linear-gradient(100deg, var(--surface-2) 30%, var(--surface-3) 50%, var(--surface-2) 70%); background-size: 200% 100%; animation: vx-sheen 1.6s linear infinite; }
 
 .file-chip, .files-card {
-  position: relative; display: inline-flex; align-items: center; gap: 10px; min-width: 0; max-width: 100%; min-height: 44px; padding: 6px 8px 6px 6px; border-radius: 12px;
-  background: var(--hover); vertical-align: middle; transition: background-color var(--t-1) ease;
+  position: relative; display: inline-flex; align-items: center; gap: 10px; min-width: 0; max-width: 100%; min-height: 44px; padding: 6px; padding-inline-end: 8px; border-radius: 14px;
+  background: var(--hover); vertical-align: middle; transition: background-color var(--t-1) ease, transform var(--t-2) var(--ease-spring);
 }
 .file-chip { width: 232px; flex: none; }
 .file-chip[data-state="error"] { background: var(--danger-soft); }
 @media (hover: hover) { .file-chip[data-openable]:hover, .files-card:hover { background: var(--pressed); } }
-.file-chip-thumb { position: relative; display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--r-sm); background: var(--surface); box-shadow: inset 0 0 0 1px var(--hairline); }
+.file-chip[data-openable]:active, .files-card:active { transform: scale(0.97); transition-duration: 80ms; }
+.file-chip-thumb { position: relative; display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--r-sm); background: var(--surface); box-shadow: var(--e-1); }
 .file-chip-thumb > img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; transition: opacity var(--t-3) ease; }
 .file-chip-thumb > svg { width: 18px; height: 18px; }
 .file-chip[data-state="uploading"] .file-chip-thumb > img, .file-chip[data-state="finishing"] .file-chip-thumb > img { opacity: 0.45; }
@@ -265,10 +281,10 @@
 .files-card-text { display: flex; flex-direction: column; min-width: 0; }
 .files-card-name { max-width: 220px; font-size: var(--fs-14); font-weight: 500; line-height: 18px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .files-card-meta { font-size: var(--fs-12); line-height: 16px; color: var(--faint-text); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.files-card-dl { position: relative; display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: var(--r-xs); color: var(--muted); transition: background-color var(--t-1) ease, color var(--t-1) ease, transform var(--t-1) var(--ease-out); }
+.files-card-dl { position: relative; display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; color: var(--muted); transition: background-color var(--t-1) ease, color var(--t-1) ease, transform var(--t-2) var(--ease-spring); }
 .files-card-dl::before { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
 .files-card-dl:hover { background: var(--hover); color: var(--text); }
-.files-card-dl:active { transform: scale(0.92); }
+.files-card-dl:active { transform: scale(0.9); transition-duration: 80ms; }
 .files-card-dl[data-busy] { opacity: 0.5; }
 .files-card.is-loading .files-thumb { width: 32px; height: 32px; }
 .files-card.is-loading { padding-inline-end: 16px; }
@@ -276,12 +292,12 @@
 
 /* A file named inside a sentence: a small inline pill. */
 .files-chip { display: inline-flex; vertical-align: middle; max-width: 100%; margin: 0 2px; }
-.files-chip-main { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; height: 1.7em; padding: 0 8px 0 3px; border-radius: var(--r-xs); font-size: 0.9em; font-weight: 500; color: var(--text); background: var(--hover); transition: background-color var(--t-1) ease; }
+.files-chip-main { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; height: 1.7em; padding: 0; padding-inline: 3px 9px; border-radius: var(--r-full); font-size: 0.9em; font-weight: 500; color: var(--text); background: var(--hover); transition: background-color var(--t-1) ease; }
 .files-chip-main:hover { background: var(--pressed); }
-.files-chip-thumb { width: 1.3em; height: 1.3em; border-radius: 4px; }
+.files-chip-thumb { width: 1.3em; height: 1.3em; border-radius: 50%; }
 .files-chip-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.files-chip.is-loading { align-items: center; gap: 6px; height: 1.7em; padding: 0 8px 0 3px; border-radius: var(--r-xs); background: var(--hover); }
-.files-chip.is-loading .files-thumb { width: 1.3em; height: 1.3em; border-radius: 4px; }
+.files-chip.is-loading { align-items: center; gap: 6px; height: 1.7em; padding: 0; padding-inline: 3px 9px; border-radius: var(--r-full); background: var(--hover); }
+.files-chip.is-loading .files-thumb { width: 1.3em; height: 1.3em; border-radius: 50%; }
 .files-chip.is-loading .files-card-name { font-size: 0.9em; }
 
 /* lightbox */
@@ -311,8 +327,8 @@
 .files-viewer-count { margin-inline-start: 12px; font-size: var(--fs-13); font-weight: 400; color: rgb(255 255 255 / 0.6); font-variant-numeric: tabular-nums; }
 /* Toolbar buttons: the system icon button, on the dark stage. */
 .files-viewer-btn, .files-viewer-nav {
-  position: relative; display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: var(--r-md); color: rgb(255 255 255 / 0.72);
-  transition: background-color var(--t-1) ease, color var(--t-1) ease, transform var(--t-1) var(--ease-out);
+  position: relative; display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; color: rgb(255 255 255 / 0.72);
+  transition: background-color var(--t-1) ease, color var(--t-1) ease, transform var(--t-2) var(--ease-spring);
 }
 .files-viewer-btn::before, .files-viewer-nav::before { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
 .files-viewer-btn:hover, .files-viewer-nav:hover { background: rgb(255 255 255 / 0.12); color: #fff; }
@@ -320,7 +336,7 @@
 .files-viewer-nav { position: absolute; top: 50%; margin-top: -18px; border-radius: var(--r-full); background: rgb(255 255 255 / 0.1); }
 .files-viewer-nav[data-side="left"] { left: 16px; }
 .files-viewer-nav[data-side="right"] { right: 16px; }
-.files-viewer-nav:active, .files-viewer-btn:active { transform: scale(0.92); }
+.files-viewer-nav:active, .files-viewer-btn:active { transform: scale(0.9); transition-duration: 80ms; }
 
 @media (prefers-reduced-motion: reduce) {
   .files-viewer, .files-viewer-img, .files-thumb > img { transition: none; }
@@ -341,9 +357,9 @@
 .files-preview .files-viewer-bar { z-index: 2; background: linear-gradient(rgb(6 6 10 / 0.7), rgb(6 6 10 / 0)); }
 .files-preview .files-viewer-btn:disabled { opacity: 0.35; }
 .files-preview-zoom { display: inline-flex; align-items: center; gap: 2px; margin-inline-end: 8px; }
-.files-preview-fit { min-width: 52px; height: 36px; padding: 0 8px; border-radius: var(--r-md); font-size: var(--fs-13); color: rgb(255 255 255 / 0.72); font-variant-numeric: tabular-nums; transition: background-color var(--t-1) ease, color var(--t-1) ease; }
+.files-preview-fit { min-width: 52px; height: 36px; padding: 0 10px; border-radius: var(--r-full); font-size: var(--fs-13); color: rgb(255 255 255 / 0.72); font-variant-numeric: tabular-nums; transition: background-color var(--t-1) ease, color var(--t-1) ease; }
 .files-preview-fit:hover { background: rgb(255 255 255 / 0.12); color: #fff; }
-.files-preview-chat { height: 36px; padding: 0 14px; margin-inline-end: 4px; border-radius: var(--r-md); font-size: var(--fs-14); font-weight: 550; color: #fff; background: rgb(255 255 255 / 0.12); transition: background-color var(--t-1) ease; }
+.files-preview-chat { height: 36px; padding: 0 16px; margin-inline-end: 4px; border-radius: var(--r-full); font-size: var(--fs-14); font-weight: 550; color: #fff; background: rgb(255 255 255 / 0.12); transition: background-color var(--t-1) ease; }
 .files-preview-chat:hover { background: rgb(255 255 255 / 0.2); }
 .files-preview-center { display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: min(92vw, 440px); color: #fff; text-align: center; animation: vx-pop var(--t-3) var(--ease-out) both; }
 .files-preview-bigthumb.files-thumb { width: min(60vw, 280px); height: auto; aspect-ratio: 3 / 4; border-radius: var(--r-lg); color: #c8c8d0; background: rgb(255 255 255 / 0.06); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1); }
@@ -351,9 +367,9 @@
 .files-preview-name { margin-top: 8px; font-size: var(--fs-16); font-weight: 600; letter-spacing: -0.01em; overflow-wrap: anywhere; }
 .files-preview-meta { font-size: var(--fs-13); color: rgb(255 255 255 / 0.6); }
 .files-preview-note { font-size: var(--fs-14); color: rgb(255 255 255 / 0.8); }
-.files-preview-dl { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 8px; padding: 0 20px; border-radius: 12px; font-size: var(--fs-15); font-weight: 550; color: #0b0b10; background: #fff; transition: background-color var(--t-1) ease, transform var(--t-1) var(--ease-out); }
+.files-preview-dl { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 8px; padding: 0 22px; border-radius: var(--r-full); font-size: var(--fs-15); font-weight: 550; color: #0b0b10; background: #fff; transition: background-color var(--t-1) ease, transform var(--t-2) var(--ease-spring); }
 .files-preview-dl:hover { background: rgb(255 255 255 / 0.86); }
-.files-preview-dl:active { transform: scale(0.97); }
+.files-preview-dl:active { transform: scale(0.96); transition-duration: 80ms; }
 .files-preview-text {
   width: min(100%, 900px); max-height: calc(100dvh - 96px); overflow: auto; border-radius: var(--r-lg); background: var(--surface); color: var(--text);
   box-shadow: 0 32px 80px -16px rgb(0 0 0 / 0.85); animation: vx-pop var(--t-3) var(--ease-out) both;
@@ -365,7 +381,7 @@
 .files-preview-videobox { position: relative; display: grid; place-items: center; width: min(100%, 1100px); aspect-ratio: 16 / 9; max-height: calc(100dvh - 120px); border-radius: 12px; overflow: hidden; background: var(--black); }
 .files-preview-videobox > * { grid-area: 1 / 1; }
 .files-preview-poster { width: 100%; height: 100%; object-fit: contain; }
-.files-preview-play { z-index: 1; height: 44px; padding: 0 20px; border-radius: 12px; font-size: var(--fs-15); font-weight: 550; background: #fff; color: #0b0b10; }
+.files-preview-play { z-index: 1; height: 44px; padding: 0 22px; border-radius: var(--r-full); font-size: var(--fs-15); font-weight: 550; background: #fff; color: #0b0b10; }
 .files-preview-videostate { z-index: 1; align-self: end; margin-bottom: 16px; padding: 4px 12px; border-radius: var(--r-full); font-size: var(--fs-13); color: #fff; background: rgb(0 0 0 / 0.6); }
 .files-preview-grid { font: 13px/24px var(--font-mono, ui-monospace, Menlo, monospace); padding: 8px 0 16px; overflow-x: auto; }
 .files-preview-row { display: grid; padding: 0 24px; white-space: nowrap; }
@@ -382,7 +398,7 @@
 .files-pdf-slot { position: absolute; inset: 0; }
 .files-pdf-slot > canvas { display: block; width: 100%; height: 100%; }
 .files-pdf-skeleton { position: absolute; inset: 0; display: block; opacity: 0.12; }
-.files-pdf-retry { position: absolute; inset: 0; margin: auto; width: max-content; height: 36px; padding: 0 16px; border-radius: var(--r-md); background: #0b0b10; color: #fff; font-size: var(--fs-14); font-weight: 550; z-index: 2; }
+.files-pdf-retry { position: absolute; inset: 0; margin: auto; width: max-content; height: 36px; padding: 0 16px; border-radius: var(--r-full); background: #0b0b10; color: #fff; font-size: var(--fs-14); font-weight: 550; z-index: 2; }
 .files-pdf-page .textLayer {
   position: absolute; inset: 0; overflow: clip; opacity: 1; line-height: 1; text-align: initial; transform-origin: 0 0; z-index: 0;
   --scale-round-x: 1px; --scale-round-y: 1px; --min-font-size: 1; --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
@@ -404,8 +420,8 @@
 /* Wide tables and code scroll sideways; a soft edge shows only on the side that has more (no JS, no fade when it fits). */
 .tvx-md .md-table {
   background:
-    linear-gradient(to right, var(--surface) 30%, transparent) left center / 28px 100% no-repeat local,
-    linear-gradient(to left, var(--surface) 30%, transparent) right center / 28px 100% no-repeat local,
+    linear-gradient(to right, var(--bg) 30%, transparent) left center / 28px 100% no-repeat local,
+    linear-gradient(to left, var(--bg) 30%, transparent) right center / 28px 100% no-repeat local,
     linear-gradient(to right, color-mix(in oklab, var(--text) 14%, transparent), transparent) left center / 12px 100% no-repeat scroll,
     linear-gradient(to left, color-mix(in oklab, var(--text) 14%, transparent), transparent) right center / 12px 100% no-repeat scroll;
 }
@@ -420,12 +436,12 @@
 /* EPUB reader (viewer/epub-viewer.tsx) inside the file preview overlay. */
 .epub-reader { display: flex; flex-direction: column; width: min(100%, 900px); height: calc(100dvh - 120px); border-radius: 12px; overflow: hidden; background: var(--surface); }
 .epub-bar { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-bottom: 1px solid var(--hairline); }
-.epub-toc { flex: 1; min-width: 0; height: 32px; padding: 0 8px; border-radius: var(--r-sm); background: var(--hover); color: var(--text); font-size: var(--fs-13); }
+.epub-toc { flex: 1; min-width: 0; height: 32px; padding: 0 12px; border-radius: var(--r-full); background: var(--hover); color: var(--text); font-size: var(--fs-13); }
 .epub-size { display: inline-flex; gap: 2px; }
 .epub-page { flex: 1; width: 100%; border: 0; background: Canvas; }
 
 /* ---------- chat surface: table tools + sort, code title + diff + highlight, folding callouts, captions, definition lists, mermaid */
-.tvx-md .md-table-tools { position: absolute; top: 4px; inset-inline-end: 4px; z-index: 2; display: flex; gap: 2px; padding: 2px; border-radius: var(--r-md); background: var(--float); box-shadow: var(--e-1); opacity: 0; transition: opacity var(--t-2) var(--ease-out); }
+.tvx-md .md-table-tools { position: absolute; top: 4px; inset-inline-end: 4px; z-index: 2; display: flex; gap: 2px; padding: 2px; border-radius: var(--r-full); background: var(--float); box-shadow: var(--e-2); opacity: 0; transition: opacity var(--t-2) var(--ease-out); }
 .tvx-md .md-tablebox:hover .md-table-tools, .tvx-md .md-table-tools:focus-within { opacity: 1; }
 /* Touch: the tools always show, so they get their own row above the table instead of covering the last header cell. */
 @media (hover: none) { .tvx-md .md-tablebox:has(> .md-table-tools) { padding-top: 34px; } .tvx-md .md-table-tools { opacity: 0.92; top: 0; inset-inline-end: 0; } }
@@ -446,7 +462,7 @@
 .tvx-md .md-l-add { background: var(--success-soft); }
 .tvx-md .md-l-del { background: var(--danger-soft); }
 .tvx-md .md-l-hunk, .tvx-md .md-l-meta { color: var(--muted); }
-.tvx-md .md-l-hunk { background: var(--hover); }
+.tvx-md .md-l-hunk { background: var(--pressed); }
 
 .tvx-md details.md-fold { padding: 0; }
 .tvx-md details.md-fold > summary { list-style: none; cursor: pointer; margin: 0; padding: 12px 16px; border-radius: var(--r-lg); }
@@ -455,8 +471,7 @@
 .tvx-md details.md-fold .md-fold-chev { width: 16px; height: 16px; margin-inline-start: auto; transition: transform var(--t-2) var(--ease-out); }
 .tvx-md details.md-fold[open] .md-fold-chev { transform: rotate(180deg); }
 .tvx-md details.md-fold > .md-callout-body { padding: 0 16px 12px; animation: vx-fade var(--t-3) var(--ease-out) both; }
-.tvx-md details.md-fold[data-kind="details"] { --c-soft: transparent; border: 1px solid var(--md-hair); }
-.tvx-md details.md-fold[data-kind="details"] { --c-text: var(--text); }
+.tvx-md details.md-fold[data-kind="details"] { --c-soft: var(--hover); --c-text: var(--text); }
 
 .tvx-md .md-figure { display: inline-flex; flex-direction: column; align-items: flex-start; max-width: 100%; gap: 6px; vertical-align: top; }
 .tvx-md .md-caption { font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
@@ -466,7 +481,6 @@
 .tvx-md dd { margin: 2px 0 0; padding-inline-start: 16px; color: var(--muted); }
 
 .md-mermaid { position: relative; overflow-x: auto; overflow-y: hidden; min-height: 120px; padding: 16px; display: grid; align-items: center; touch-action: pan-x pan-y; outline: none; }
-.md-mermaid:focus-visible { box-shadow: inset var(--focus-ring); }
 .md-mermaid:focus-visible { box-shadow: inset var(--focus-ring); }
 .md-mermaid[data-full] { touch-action: none; }
 .md-mermaid-stage { max-width: 100%; transform-origin: center; transition: transform var(--t-2) var(--ease-out); }
@@ -482,7 +496,7 @@
 .md-mermaid .mindmap-node.section-root .label text { text-anchor: middle; }
 .md-mermaid .edgeLabel .label rect.background { fill: var(--bg); fill-opacity: .85; stroke: none; }
 .md-mermaid .edgeLabel .label text, .md-mermaid .edgeLabel .label tspan { fill: var(--text); }
-.md-mermaid-src { margin: 0; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--code-bg, var(--surface)); font: 12px/1.6 var(--font-mono); white-space: pre; }
+.md-mermaid-src { margin: 0; padding: 12px 14px; border-radius: 14px; background: var(--hover); font: 12px/1.6 var(--font-mono); white-space: pre; }
 @media (prefers-reduced-motion: reduce) { .md-mermaid-stage, .tvx-md details.md-fold .md-fold-chev, .tvx-md th[data-sortable]::after { transition: none; } .tvx-md details.md-fold > .md-callout-body { animation: none; } }
 .tvx-md .md-link-btn { padding: 0; border: 0; background: none; font: inherit; color: var(--text); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; cursor: pointer; }
 /* A long block that is still streaming follows its newest lines by itself: no second scrollbar next to the thread's. */
@@ -494,10 +508,10 @@
    off-screen. The first cell is the card's title; every other cell is labelled with its column. */
 .tvx-md .md-tablebox { container-type: inline-size; }
 @container (max-width: 540px) {
-  .tvx-md .md-table[data-many] { overflow: visible; max-height: none; border: 0; border-radius: 0; background: none; }
+  .tvx-md .md-table[data-many] { overflow: visible; max-height: none; border-radius: 0; background: none; }
   .tvx-md .md-table[data-many] table, .tvx-md .md-table[data-many] tbody, .tvx-md .md-table[data-many] tr, .tvx-md .md-table[data-many] td { display: block; width: 100%; min-width: 0; }
   .tvx-md .md-table[data-many] thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
-  .tvx-md .md-table[data-many] tr { margin-bottom: 8px; padding: 6px 0; border: 1px solid var(--md-hair); border-radius: var(--r-lg); background: var(--surface); }
+  .tvx-md .md-table[data-many] tr { margin-bottom: 8px; padding: 6px 0; border-radius: 14px; background: var(--hover); }
   .tvx-md .md-table[data-many] tbody tr:last-child { margin-bottom: 0; }
   .tvx-md .md-table[data-many] td { max-width: none; padding: 5px 16px; border: 0; text-align: start; }
   .tvx-md .md-table[data-many] td { text-align: start !important; }
@@ -508,7 +522,7 @@
 
 /* ---------- images in dark mode: a neutral light frame, so a white-background plot (matplotlib) sits in a dark frame, slightly dimmed, instead of glaring */
 [data-theme="dark"] .tvx-md .md-img[data-loaded] { padding: 6px; background: var(--surface-2); }
-[data-theme="dark"] .tvx-md .md-img[data-loaded] .md-img-el { border-radius: 7px; filter: brightness(0.9); }
+[data-theme="dark"] .tvx-md .md-img[data-loaded] .md-img-el { border-radius: var(--r-xs); filter: brightness(0.9); }
 /* ---- more previews: html (sandboxed), zip listing, RTL, phone sheet */
 .files-preview-html { width: min(100%, 980px); height: calc(100dvh - 120px); border: 0; border-radius: 12px; background: #fff; }
 .files-preview-zip ul { margin: 0; padding: 0; list-style: none; }

@@ -20,9 +20,9 @@ from pathlib import Path
 from install import edit, must_contain
 
 RUNNER = "gateway/run_turn_runner.py"
-HIST_OLD = "        if api is not None and api['history'] is not None:\n            from gateway.run import _collect_history_media_paths\n"
+HIST_OLD = "        if api is not None and api['history'] is not None:\n            history = api['history']\n"
 HIST_NEW = ("        if api is not None and api['history'] is not None and not getattr(ctx, '_interrupt_depth', 0):  # Vixi p23: first turn only\n"
-            "            from gateway.run import _collect_history_media_paths\n")
+            "            history = api['history']\n")
 IMG_OLD = "        if api is not None and isinstance(api.get('content'), list):\n            return api['content']\n"
 IMG_NEW = ("        if api is not None and isinstance(api.get('content'), list) and not getattr(ctx, '_interrupt_depth', 0):  # Vixi p23\n"
            "            return api['content']\n")

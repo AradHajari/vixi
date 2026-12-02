@@ -3514,7 +3514,25 @@
         "askingCodex": "Codex'a soruluyor",
         "askedCodex": "Codex'a soruldu",
         "askingCodingAgent": "bir kodlama aracı'a soruluyor",
-        "askedCodingAgent": "bir kodlama aracı'a soruldu"
+        "askedCodingAgent": "bir kodlama aracı'a soruldu",
+        "deletingATodo": "Yapılacak siliniyor",
+        "deletedATodo": "Yapılacak silindi",
+        "suggestingTodoChanges": "Yapılacak için değişiklik öneriliyor",
+        "suggestedTodoChanges": "Yapılacak için değişiklik önerildi",
+        "creatingAnAgent": "Ajan oluşturuluyor",
+        "createdAnAgent": "Ajan oluşturuldu",
+        "updatingAnAgent": "Ajan güncelleniyor",
+        "updatedAnAgent": "Ajan güncellendi",
+        "pausingAnAgent": "Ajan duraklatılıyor",
+        "pausedAnAgent": "Ajan duraklatıldı",
+        "resumingAnAgent": "Ajan devam ettiriliyor",
+        "resumedAnAgent": "Ajan devam ettirildi",
+        "deletingAnAgent": "Ajan siliniyor",
+        "deletedAnAgent": "Ajan silindi",
+        "wakingAnAgent": "Ajan uyandırılıyor",
+        "wokeAnAgent": "Ajan uyandırıldı",
+        "checkingYourAgents": "Ajanlarınız kontrol ediliyor",
+        "checkedYourAgents": "Ajanlarınız kontrol edildi"
       },
       "chatUi": {
         "workedFor": "{duration} çalıştı",
@@ -4286,7 +4304,9 @@
         "knows": "Vixi’nin bildikleri",
         "activity": "Bugünkü etkinlik",
         "calendar": "Takvim",
-        "automations": "Otomasyonlar"
+        "automations": "Otomasyonlar",
+        "tasks": "Görevler",
+        "agents": "Ajanlar"
       },
       "account": {
         "label": "Hesap: {email}",
@@ -9319,6 +9339,461 @@
         "owner": "Sahip",
         "member": "Üye",
         "saved": "Kaydedildi"
+      }
+    },
+    "agents": {
+      "title": "Ajanlar",
+      "description": "Ajanlar sizin için arka planda çalışır. Her birinin bir işi vardır, kendi kendine kontrol eder ve size ihtiyaç duyduğunda haber verir.",
+      "new": "Yeni ajan",
+      "listLabel": "Ajanlar",
+      "yours": "Ajanlarınız",
+      "loading": "Ajanlar yükleniyor",
+      "loadError": "Ajanlarınız yüklenemedi",
+      "loadOneError": "Bu ajan yüklenemedi",
+      "retry": "Tekrar dene",
+      "emptyTitle": "Henüz ajan yok",
+      "emptyBody": "Ajan, tek bir işi olan bir yardımcıdır; örneğin gelen kutunuzu izlemek. Kendi kendine uyanır, işini yapar ve size ihtiyaç duyduğunda haber verir.",
+      "startFrom": "Şununla başla",
+      "needsYou": "Sizi bekliyor",
+      "needsYouNoQuestion": "Yanıtınızı bekliyor.",
+      "open": "Aç",
+      "openChat": "Sohbeti aç",
+      "openChatFor": "{what} sohbetini aç",
+      "openRoutine": "Rutini aç",
+      "noRole": "Henüz rol yok",
+      "seePlans": "Planları gör",
+      "notNow": "Şimdi değil",
+      "planFull": "{count, plural, one {Planınızda # ajan var.} other {Planınızda # ajan var.}} Daha fazlası için planınızı yükseltin.",
+      "chipTitle": "{name} ajanının bir rutini. {name} ajanını aç.",
+      "status": {
+        "working": "Çalışıyor",
+        "needs_you": "Sizi bekliyor",
+        "idle": "Boşta",
+        "paused": "Duraklatıldı"
+      },
+      "next": {
+        "paused": "Duraklatıldı",
+        "capped": "Yarın",
+        "now": "Şimdi",
+        "off": "Kapalı"
+      },
+      "fact": {
+        "next": "Sonraki kontrol",
+        "checkin": "Kontroller",
+        "tasks": "Görevler",
+        "today": "Bugün"
+      },
+      "tasksOpen": "{count, plural, =0 {Yok} other {# açık}}",
+      "runsOf": "{used} / {limit}",
+      "runsOfLong": "{used} / {limit} çalıştırma",
+      "runsMeter": "{name}: bugünkü çalıştırmalar ve günlük sınır",
+      "workingOn": "Üzerinde çalışıyor: {what}",
+      "started": "başladı: {when}",
+      "lastActive": "Son etkinlik: {when}",
+      "lastActiveNever": "Henüz etkin olmadı",
+      "neverTitle": "Henüz bir şey yok",
+      "neverBody": "{name} henüz uyanmadı.",
+      "cardPaused": "Duraklatıldı. Hiçbir şey çalışmıyor.",
+      "cardCapped": "Günlük sınıra ulaşıldı",
+      "pause": "Duraklat",
+      "resume": "Devam ettir",
+      "pauseName": "{name} ajanını duraklat",
+      "resumeName": "{name} ajanını devam ettir",
+      "pauseTitle": "{name} duraklatılsın mı?",
+      "pauseBody": "Duraklatma, yaptığı her şeyi durdurur: “{what}” hemen durur. Kontroller ve rutinler bekler, görevleri siz devam ettirene kadar sırada kalır.",
+      "paused": "{name} duraklatıldı. Siz devam ettirene kadar hiçbir şey çalışmaz.",
+      "resumed": "{name} yeniden açık",
+      "wake": "Şimdi uyandır",
+      "wakeHint": "Şimdi bir kontrol için uyandır",
+      "woken": "{name} uyanıyor",
+      "stop": "Durdur",
+      "stopHint": "Şu anki işi durdur. Ajan açık kalır.",
+      "stopRun": "“{what}” işini durdur",
+      "stopped": "Durduruldu. {name} açık kalıyor.",
+      "nothingToStop": "Çalışan bir şey yoktu",
+      "alreadyDone": "Zaten tamamlanmıştı",
+      "more": "Diğer",
+      "delete": "Sil",
+      "deleteAgent": "Ajanı sil",
+      "deleteTitle": "{name} silinsin mi?",
+      "deleteBody": "{routines, plural, =0 {} one {Rutini silinir. } other {# rutini silinir. }}{tasks, plural, =0 {} one {Açık görevi size geri döner. } other {# açık görevi size geri döner. }}Notları ve geçmişi de silinir. Bu işlem geri alınamaz.",
+      "deleted": "{name} silindi",
+      "goneTitle": "Bu ajan artık yok",
+      "goneBody": "Silinmiş olabilir ya da bağlantı eski.",
+      "goneAction": "Tüm ajanlar",
+      "pausedNote": "{name} duraklatıldı. Kontroller ve rutinler bekler, görevleri siz devam ettirene kadar sırada kalır.",
+      "needsNote": "{name} sizi bekliyor:",
+      "capNote": "{name} bugünkü {limit} çalıştırma sınırına ulaştı. Yarın yeniden başlar, görevleri sırada kalır.",
+      "capAction": "Sınırı değiştir",
+      "kind": {
+        "checkin": "Kontrol",
+        "task": "Görev",
+        "message": "Mesaj",
+        "routine": "Rutin",
+        "manual": "Sizin uyandırdığınız"
+      },
+      "tabsLabel": "Bölümler",
+      "tab": {
+        "activity": "Etkinlik",
+        "tasks": "Görevler",
+        "routines": "Rutinler",
+        "memory": "Bellek",
+        "settings": "Ayarlar"
+      },
+      "composerPlaceholder": "{name} için bir iş yazın",
+      "composerHint": "{name} üzerinde çalışacağı bir görev olur.",
+      "composerHintPaused": "{name} duraklatıldı. Devam ettirdiğinizde bunu başlatır.",
+      "composerHintCapped": "Bugünkü sınır doldu. {name} bunu yarın başlatır.",
+      "addTask": "Görev ekle",
+      "tell": "Sadece söyle",
+      "tellHint": "Mesaj olarak gönderin. {name} şimdi uyanır ve bir sohbette yanıtlar.",
+      "tellPaused": "Mesaj göndermek için {name} ajanını devam ettirin",
+      "taskAdded": "{name} görevlerine eklendi",
+      "taskAddedPaused": "Eklendi. Devam ettirdiğinizde {name} bunu başlatır.",
+      "seeTasks": "Görevleri gör",
+      "told": "Gönderildi. {name} üzerinde çalışıyor.",
+      "activityEmpty": "Henüz etkinlik yok",
+      "activityEmptyBody": "{name} her uyandığında, ne yaptığıyla birlikte burada görünür.",
+      "showMore": "{count} tane daha göster",
+      "addRoutine": "Rutin ekle",
+      "routinesEmpty": "Henüz rutin yok",
+      "routinesEmptyBody": "Rutin, {name} ajanını bir zamanlamaya göre ya da bir şey olduğunda uyandırır; örneğin her sabah veya bir fatura geldiğinde.",
+      "routinesLead": "Rutinler, {name} ajanını bir zamanlamaya göre ya da bir şey olduğunda uyandırır.",
+      "routinesLeadPaused": "{name} duraklatıldı, bu yüzden rutinleri bekliyor.",
+      "memoryLead": "{name} her uyandığında bu notları okur, öğrendikçe de ekler. Her şeyi değiştirebilirsiniz.",
+      "memoryLabel": "{name} notları",
+      "memoryPlaceholder": "Henüz boş. {name} ajanının her zaman hatırlaması gerekenleri yazın.",
+      "memorySaved": "Notlar kaydedildi",
+      "memoryNewer": "Siz düzenlerken {name} notlarına ekleme yaptı. Kaydederseniz bunların yerine sizin notlarınız geçer.",
+      "memoryLoad": "En günceli yükle",
+      "memoryByAgent": "Son yazan: {name} · {when}",
+      "memoryByYou": "Son yazan: siz · {when}",
+      "memoryNever": "Henüz not yok",
+      "memoryCount": "{count} / {max} karakter",
+      "save": "Kaydet",
+      "saved": "Kaydedildi",
+      "revert": "Geri al",
+      "cancel": "Vazgeç",
+      "create": "Ajan oluştur",
+      "created": "{name} hazır",
+      "newTitle": "Yeni ajan",
+      "newDescription": "Bir başlangıç noktası seçin, sonra kendinize göre düzenleyin. Her şeyi sonra değiştirebilirsiniz.",
+      "fallbackName": "Ajanınız",
+      "proOnly": "Pro",
+      "section": {
+        "who": "Kim olduğu",
+        "what": "Ne yaptığı",
+        "when": "Ne zaman uyandığı",
+        "mode": "Kendi başına neler yapabileceği",
+        "where": "Sonuçların gittiği yer"
+      },
+      "field": {
+        "name": "Ad",
+        "namePlaceholder": "Keşifçi",
+        "emoji": "Emoji",
+        "emojiPick": "{emoji} kullan",
+        "emojiOwn": "Ya da kendiniz yazın",
+        "role": "Rol",
+        "roleHint": "Ne işe yaradığını anlatan tek satır.",
+        "rolePlaceholder": "Gelen kutumu izler, bana gereken her şeyi işaretler",
+        "instructions": "Talimatlar",
+        "instructionsHint": "{name} bunları her uyandığında okur.",
+        "instructionsPlaceholder": "Ne yapmalı, nelere dikkat etmeli ve sormadan asla neyi yapmamalı?",
+        "checkin": "Kontrol",
+        "checkinHint": "Yalnızca gündüz, 07:00 ile 23:00 arası. Görevler, rutinler ve mesajlar için de uyanır.",
+        "dailyRuns": "Günlük sınır",
+        "dailyRunsUnit": "çalıştırma / gün",
+        "dailyRunsHint": "Her uyanma sayılır. Sınıra gelince {name} yarına kadar durur ve size bir kez haber verir. En fazla {max}.",
+        "budget": "Günlük harcama sınırı (isteğe bağlı)",
+        "budgetHint": "Çalıştırmaları bu kadar tutarda maliyete ulaşınca o gün için durur.",
+        "noLimit": "Sınır yok",
+        "deliver": "Sonuçların gideceği yer",
+        "deliverHint": "{name} ne yaptığını size nereden bildirsin."
+      },
+      "checkin": {
+        "off": "Kapalı",
+        "m30": "30 dakikada bir",
+        "h1": "Saatte bir",
+        "h4": "4 saatte bir",
+        "d1": "Günde bir kez",
+        "custom": "Özel"
+      },
+      "mode": {
+        "manual": {
+          "label": "Her seferinde sor",
+          "hint": "Bir şeyi değiştiren her işlemden önce size sorar."
+        },
+        "smart": {
+          "label": "Akıllı",
+          "hint": "Güvenli işleri kendisi yapar, riskli olanlardan önce sorar."
+        },
+        "auto": {
+          "label": "Otomatik",
+          "hint": "Her şeyi kendisi yapar, yalnızca zorunlu olduğunda durur."
+        },
+        "recommended": "Önerilen",
+        "payments": "Ödemeler her seviyede her zaman onayınızı gerektirir."
+      },
+      "problem": {
+        "name": "Bir ad verin.",
+        "emoji": "Tek bir emoji kullanın.",
+        "dailyRuns": "Günlük sınır 1 ile 200 arasında bir sayı olmalı.",
+        "dailyRunsPlan": "Planınız günde en fazla {max} çalıştırmaya izin veriyor.",
+        "budget": "Harcama sınırı $0,10 ile $1.000 arasında olmalı."
+      },
+      "tpl": {
+        "inbox": {
+          "name": "Gelen kutusu bekçisi",
+          "sub": "Size gerekenleri işaretler, yanıt taslakları hazırlar.",
+          "role": "Gelen kutumu izler, bana gereken her şeyi işaretler",
+          "instructions": "Uyandığında gelen kutumu kontrol et. Yanıt vermem gereken e-postaları bana bildir, basit sorulara kısa yanıt taslakları hazırla ve hiç açmadığım bültenleri arşivle. Bana sormadan hiçbir şey gönderme."
+        },
+        "brief": {
+          "name": "Sabah özeti",
+          "sub": "Her sabah bir dakikada gününüz.",
+          "role": "Her sabah bana kısa bir özet gönderir",
+          "instructions": "Her sabah günümün nasıl göründüğünü anlat: toplantılar, bugün bitmesi gereken görevler, bana gereken e-postalar ve hava durumu. Bir dakikada okunacak kadar kısa tut."
+        },
+        "bills": {
+          "name": "Faturalar ve abonelikler",
+          "sub": "Vadesi gelmeden önce hatırlatır.",
+          "role": "Faturalarımı ve aboneliklerimi düzenli tutar",
+          "instructions": "Faturalarımın ve aboneliklerimin listesini tut. Bir şeyin ödeme ya da yenileme tarihinden bir hafta önce bana haber ver ve artık kullanmadığım abonelikleri göster. Bana sormadan hiçbir şeyi ödeme ya da iptal etme."
+        },
+        "research": {
+          "name": "Araştırma keşfi",
+          "sub": "Konularınızı takip eder, yenilikleri bildirir.",
+          "role": "Önemsediğim konuları takip eder",
+          "instructions": "Benim için şu konuları takip et: (konularınızı buraya yazın). Yeni ve zamanıma değer bir şey bulursan bunu bağlantısıyla birlikte birkaç satırda anlat. Yeni bir şey yoksa sessiz kal."
+        },
+        "travel": {
+          "name": "Seyahat planlayıcı",
+          "sub": "Seçenekleri karşılaştırır, fiyatları izler.",
+          "role": "Seyahatlerimi planlar, fiyatları izler",
+          "instructions": "Seyahatlerimi planlamama yardım et. Uçuşları ve konaklama yerlerini karşılaştır, en iyi seçenekleri hazır tut ve kaydettiğim seyahatlerin fiyatlarını izle. Bir şey ayırtmadan önce bana sor."
+        },
+        "blank": {
+          "name": "Boş",
+          "sub": "Sıfırdan başla."
+        }
+      },
+      "routine": {
+        "newTitle": "Yeni rutin",
+        "newDescription": "{name} bunu rolü, talimatları ve notlarıyla çalıştırır.",
+        "agent": "Ajan",
+        "runsAs": "{name} bunu rolü, talimatları ve notlarıyla çalıştırır."
+      },
+      "card": {
+        "open": "Aç",
+        "openAgents": "Ajanları aç",
+        "seeAll": "Tümünü gör ({count})",
+        "gone": "Bu ajan silindi"
+      }
+    },
+    "tasks": {
+      "title": "Görevler",
+      "lead": {
+        "open": "{count, plural, =0 {Açık görev yok} one {# açık görev} other {# açık görev}}",
+        "withAi": "{count, plural, one {# açık görev} other {# açık görev}} · {ai, plural, one {# tanesi Vixi’de veya bir ajanda} other {# tanesi Vixi’de ve ajanlarınızda}}"
+      },
+      "openTasks": "Görevleri aç",
+      "loading": "Görevleriniz yükleniyor",
+      "loadError": "Görevleriniz yüklenemedi.",
+      "retry": "Tekrar dene",
+      "cancel": "Vazgeç",
+      "save": "Kaydet",
+      "allDone": "Bugün için her şey tamam",
+      "views": {
+        "label": "Görünüm",
+        "today": "Bugün",
+        "upcoming": "Yaklaşan",
+        "all": "Tümü",
+        "done": "Bitenler"
+      },
+      "lists": {
+        "label": "Listeler",
+        "all": "Tüm listeler",
+        "options": "Liste seçenekleri",
+        "new": "Yeni liste",
+        "newTitle": "Yeni liste",
+        "create": "Liste oluştur",
+        "rename": "“{name}” listesini yeniden adlandır",
+        "renameTitle": "Listeyi yeniden adlandır",
+        "name": "Liste adı",
+        "namePlaceholder": "Örneğin, Ev",
+        "taken": "Bu adda bir listeniz zaten var.",
+        "makeDefault": "Varsayılan yap",
+        "defaultHint": "Liste seçmezseniz yeni görevler buraya eklenir.",
+        "isDefault": "Varsayılan liste"
+      },
+      "add": {
+        "label": "Görev ekle",
+        "today": "Bugün için görev ekle",
+        "upcoming": "Yarın için görev ekle ya da bir gün yaz",
+        "all": "Görev ekle"
+      },
+      "sections": {
+        "overdue": "Gecikmiş",
+        "today": "Bugün",
+        "vixi": "Vixi ve ajanlarda",
+        "upcoming": "Yaklaşan",
+        "anytime": "Zamansız",
+        "doneToday": "Bugün bitenler",
+        "doneYesterday": "Dün bitenler",
+        "doneEarlier": "Daha önce"
+      },
+      "empty": {
+        "today": {
+          "title": "Bugün için bir şey yok",
+          "body": "Yukarıdan görev ekleyin ya da Vixi’den gününüzü planlamasını isteyin."
+        },
+        "upcoming": {
+          "title": "Yaklaşan bir şey yok",
+          "body": "Bugünden sonraki bir güne ayarlı görevler burada görünür."
+        },
+        "all": {
+          "title": "Açık görev yok",
+          "body": "Yukarıdan bir tane ekleyin ya da Vixi’ye ne yapılması gerektiğini söyleyin."
+        },
+        "done": {
+          "title": "Henüz biten yok",
+          "body": "Tamamladığınız görevler burada görünür."
+        },
+        "cleared": {
+          "title": "Bugün için her şey tamam",
+          "body": "{count, plural, one {Bugün # görev tamamlandı.} other {Bugün # görev tamamlandı.}}"
+        },
+        "inList": "“{list}” listesinde bir şey yok."
+      },
+      "day": {
+        "today": "Bugün",
+        "tomorrow": "Yarın",
+        "yesterday": "Dün",
+        "nextWeek": "Gelecek hafta",
+        "pick": "Tarih seç…",
+        "none": "Gün yok"
+      },
+      "priority": {
+        "0": "Öncelik yok",
+        "1": "Düşük",
+        "2": "Orta",
+        "3": "Yüksek"
+      },
+      "repeat": {
+        "none": "Tekrarlanmaz",
+        "daily": "Her gün",
+        "weekdays": "Hafta içi her gün",
+        "weekly": "Her hafta",
+        "monthly": "Her ay",
+        "yearly": "Her yıl",
+        "custom": "Özel tekrar"
+      },
+      "owner": {
+        "label": "Sorumlu",
+        "me": "Ben",
+        "vixi": "Vixi",
+        "vixiHint": "Vixi yapar ve nasıl geçtiğini size söyler.",
+        "agent": "bir ajan",
+        "paused": "Duraklatıldı",
+        "newAgent": "Ajan oluştur"
+      },
+      "status": {
+        "queued": "Sırada",
+        "running": "Çalışıyor",
+        "needs_input": "Sizi bekliyor",
+        "failed": "Başarısız",
+        "done": "Bitti",
+        "paused": "Ajan duraklatıldı",
+        "capped": "Yarını bekliyor",
+        "starts": "Başlangıç: {day}"
+      },
+      "ai": {
+        "openChat": "Sohbeti aç",
+        "retry": "Tekrar dene",
+        "takeBack": "Geri al",
+        "markDone": "Bitti olarak işaretle"
+      },
+      "check": "“{title}” görevini bitti olarak işaretle",
+      "uncheck": "“{title}” görevini bitmedi olarak işaretle",
+      "carriedOver": "Devredildi",
+      "notSaved": "Kaydedilmedi",
+      "steps": "{done}/{total}",
+      "schedule": "“{title}” görevini zamanla",
+      "scheduleShort": "Zamanla",
+      "delete": "“{title}” görevini sil",
+      "edit": {
+        "open": "“{title}” görevini düzenle",
+        "close": "Kapat",
+        "title": "Başlık",
+        "notes": "Notlar",
+        "notesPlaceholder": "Not ekle",
+        "details": "Ayrıntılar",
+        "day": "Gün",
+        "noDay": "Gün yok",
+        "priority": "Öncelik",
+        "repeat": "Tekrar",
+        "list": "Liste",
+        "owner": "Sorumlu",
+        "subtasks": "Adımlar",
+        "subtaskTitle": "Adım",
+        "addSubtask": "Adım ekle",
+        "remove": "Kaldır",
+        "removeSubtask": "“{title}” adımını kaldır",
+        "delete": "Sil"
+      },
+      "suggest": {
+        "title": "Vixi’nin önerileri",
+        "accept": "Kabul et",
+        "dismiss": "Reddet",
+        "acceptAll": "Tümünü kabul et",
+        "acceptThis": "Kabul et: {what}",
+        "dismissThis": "Reddet: {what}",
+        "showAll": "Tümünü göster ({count})",
+        "showFewer": "Daha az göster",
+        "what": {
+          "add": "“{title}” ekle",
+          "update": "“{title}” görevini değiştir",
+          "complete": "“{title}” görevini bitti olarak işaretle",
+          "delete": "“{title}” görevini sil"
+        },
+        "applied": {
+          "add": "“{title}” eklendi",
+          "update": "“{title}” değiştirildi",
+          "complete": "“{title}” bitti olarak işaretlendi",
+          "delete": "“{title}” silindi"
+        },
+        "appliedAll": "{count, plural, one {# öneri uygulandı} other {# öneri uygulandı}}",
+        "fact": {
+          "rename": "Adını “{title}” yap",
+          "due": "Son tarih: {day}",
+          "planned": "{day}",
+          "noDay": "Gün yok",
+          "priority": {
+            "0": "Öncelik yok",
+            "1": "Düşük öncelik",
+            "2": "Orta öncelik",
+            "3": "Yüksek öncelik"
+          },
+          "owner": "{name} üstlensin",
+          "ownerMe": "Size geri ver",
+          "list": "{name} listesine taşı",
+          "notes": "Not ekler"
+        }
+      },
+      "agent": {
+        "add": "{name} için görev ekle",
+        "open": "Aç",
+        "recent": "Yakınlarda biten",
+        "empty": "{name} ajanının henüz görevi yok. Yukarıdan bir tane ekleyin."
+      },
+      "card": {
+        "deleted": "Silindi",
+        "undo": "Geri al",
+        "undone": "Geri konuldu",
+        "suggestions": "{count, plural, one {Görevleriniz için # öneri} other {Görevleriniz için # öneri}}",
+        "suggestionsSub": "Siz kabul edene kadar hiçbir şey değişmez.",
+        "handled": "Hepsi tamam. Burada incelenecek bir şey kalmadı.",
+        "openTasks": "Görevleri aç"
       }
     }
   }

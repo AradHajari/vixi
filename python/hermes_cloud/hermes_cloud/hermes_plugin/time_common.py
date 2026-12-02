@@ -1,6 +1,6 @@
-"""Shared plumbing of the Calendar / Todos / Automations tools (docs/TIME.md §5.3-5.4, lane D).
+"""Shared plumbing of the Calendar / Todos / Automations / Agents tools (docs/TIME.md §5.3-5.4, docs/AGENTS.md §5, lane D).
 
-The tools call the agent socket (``/calendar/*``, ``/todos/*``, ``/automations/*``); the sidecar's ``time_proxy`` forwards
+The tools call the agent socket (``/calendar/*``, ``/todos/*``, ``/automations/*``, ``/user-agents*``); the sidecar's ``time_proxy`` forwards
 an allowlist to control's ``/internal/instance/...`` with the instance token. Attribution travels as query parameters the
 proxy turns into headers (the socket client sends no custom headers):
 
@@ -10,7 +10,8 @@ proxy turns into headers (the socket client sends no custom headers):
 
 Lineage comes from lane A1's ``swarm_store.member_for_session`` (``hermes_cloud.swarm.store`` alias), imported lazily;
 when it is missing the session is its own root. Results are compact (≤ ~2 KB) and carry a ``card`` hint the chat UI
-renders (event / events / todo / todos / automation / automations / find_time / plan_day). Stdlib only.
+renders (event / events / todo / todos / todo_suggestions / automation / automations / agent / agents / find_time /
+plan_day). Stdlib only.
 """
 from __future__ import annotations
 
@@ -168,7 +169,8 @@ def dumps(res: dict[str, Any], limit: int = MAX_RESULT) -> str:
     text = json.dumps(res, ensure_ascii=False, separators=(",", ":"))
     if len(text) <= limit:
         return text
-    for key in ("events", "todos", "automations", "slots", "blocks", "runs", "calendars", "nextRuns", "matches"):
+    for key in ("events", "todos", "automations", "agents", "activity", "slots", "blocks", "runs", "calendars", "nextRuns",
+                "matches"):
         lst = res.get(key)
         while isinstance(lst, list) and len(lst) > 1 and len(text) > limit:
             lst.pop()
@@ -271,14 +273,20 @@ def event_brief(e: Any) -> dict[str, Any]:
     return drop_none(out)
 
 
-def todo_brief(t: Any) -> dict[str, Any]:
+def todo_brief(t: Any, agents: dict[str, str] | None = None) -> dict[str, Any]:
+    """``agents``: id -> name (GET /todos returns the list). An AI-owned todo says who has it (``agent``: the personal
+    agent's name, else its id; ``assignee: vixi`` = the main Vixi), how the work stands (``status``) and its one-line
+    ``result`` (docs/AGENTS.md §2)."""
     if not isinstance(t, dict):
         return {}
+    aid = str(t.get("agentId") or "")
     return drop_none({
         "id": t.get("id"), "title": _clip(t.get("title"), 160), "listId": t.get("listId"),
         "due": t.get("dueAt") or t.get("dueDate"), "plannedFor": t.get("plannedFor"),
         "priority": t.get("priority") or None, "done": bool(t.get("doneAt")) or None,
-        "assignee": t.get("assignee") if t.get("assignee") == "vixi" else None,
+        "assignee": "vixi" if t.get("assignee") == "vixi" and not aid else None,
+        "agent": ((agents or {}).get(aid) or aid) if aid else None,
+        "status": t.get("runStatus") or None, "result": _clip(t.get("runSummary"), 160) or None,
         "recurring": bool(t.get("recurrence")) or None, "carriedOver": t.get("carriedOver") or None,
     })
 
@@ -292,6 +300,7 @@ def automation_brief(a: Any) -> dict[str, Any]:
         "lastRunAt": a.get("lastRunAt"), "runCount": a.get("runCount") or None,
         "showOnCalendar": a.get("showOnCalendar") or None, "deliver": (a.get("action") or {}).get("deliver")
         if isinstance(a.get("action"), dict) and (a.get("action") or {}).get("deliver") not in (None, "app") else None,
+        "agent": a.get("agentId") or None,   # a routine of this personal agent (its id)
     })
 
 
@@ -559,8 +568,8 @@ def now_section(fetch=None):
 
 # ----------------------------------------------------------------------------------------------- registration
 def all_names() -> tuple[str, ...]:
-    from . import automations, calendar, todos  # noqa: PLC0415
-    return calendar.NAMES + todos.NAMES + automations.NAMES
+    from . import agents, automations, calendar, todos  # noqa: PLC0415
+    return calendar.NAMES + todos.NAMES + automations.NAMES + agents.NAMES
 
 
 LEGACY_CRON_DESCRIPTION = ("Legacy scheduler, replaced by automation_create / automation_list / automation_update / "
@@ -586,8 +595,8 @@ def _hide_cronjob() -> None:
 
 def register_all(ctx) -> None:
     """Everything lane D adds to the plugin; called once from hermes_plugin.register after eager.apply_named()."""
-    from . import automations, calendar, eager, time_approvals, todos  # noqa: PLC0415
-    for mod in (calendar, todos, automations):
+    from . import agents, automations, calendar, eager, time_approvals, todos  # noqa: PLC0415
+    for mod in (calendar, todos, automations, agents):
         try:
             mod.register(ctx)
         except Exception as _exc:  # noqa: BLE001

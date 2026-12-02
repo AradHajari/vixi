@@ -84,7 +84,7 @@
 /* The chat's context (UX-1): a compaction is a step like any other (CompactionBlock, message.tsx): the compact glyph, its
    title, running or done; it opens in place to what Vixi kept: a note, then the summary as a quiet aside. */
 .ct-context { display: flex; flex-direction: column; min-width: 0; }
-.ct-context-body { display: flex; flex-direction: column; gap: 8px; padding: 4px 0 8px; padding-inline-start: 24px; min-width: 0; }
+.ct-context-body { display: flex; flex-direction: column; gap: 8px; padding: 6px 0 8px; padding-inline-start: 34px; min-width: 0; }
 .ct-context-note { font-size: var(--fs-13); line-height: 18px; color: var(--faint-text); }
 .ct-compaction .ct-line-lead { color: var(--muted); }
 .ct-context-summary {
@@ -111,14 +111,16 @@
 .ct-text[data-streaming="true"] > .tvx-md:last-child > :last-child, .ct-text[data-streaming="true"] > [data-testid="reply-parts"]:last-child > :last-child > :last-child { animation: vx-fade var(--t-3) var(--ease-out) both; }
 
 /* Message actions (copy, retry, edit, branch): a row of .icon-btn-sm that fades in on hover or focus; always there on touch. */
-.ct-acts { display: flex; align-items: center; gap: 2px; flex: none; opacity: 0; transition: opacity var(--t-2) ease; }
+.ct-acts { display: flex; align-items: center; gap: 6px; flex: none; opacity: 0; transition: opacity var(--t-2) ease; }
+.ct-acts .icon-btn { background: var(--hover); }
+.ct-acts .icon-btn:hover:not(:disabled) { background: var(--pressed); }
 .ct-user:hover .ct-acts, .ct-user:focus-within .ct-acts, .ct-turn:hover .ct-acts, .ct-turn:focus-within .ct-acts, .ct-acts[data-pinned="true"], .ct-thread > li:last-child .ct-acts { opacity: 1; }
 @media (hover: none) { .ct-acts { opacity: 1; } }
 .ct-acts-note { margin-inline-start: 6px; font-size: var(--fs-13); color: var(--faint-text); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* The slot under a reply: "Thinking…" while Vixi works, the actions once it is done. Same 28 px either way, so nothing moves. */
-.ct-tail { min-height: 28px; margin-top: -4px; }
+.ct-tail { min-height: 28px; margin-top: 0; }
 .ct-turn + li { margin-top: -12px; }
-.ct-tail > .ct-acts { margin-inline-start: -6px; }
+.ct-tail > .ct-acts { margin-inline-start: 0; }
 /* The live row's spinner turns on its own compositor layer for the whole turn: the row only fades in and out. */
 .ct-tail > .ct-line-row { min-height: 28px; }
 /* Copy → check morph inside an icon button. */
@@ -130,7 +132,7 @@
 
 /* Jump to latest: a 32 px round floating button that pops in and out. */
 .ct-jump {
-  position: relative; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-full); background: var(--float); color: var(--text); box-shadow: var(--e-2), 0 0 0 1px var(--border);
+  position: relative; display: grid; place-items: center; width: 34px; height: 34px; border-radius: var(--r-full); background: var(--float); color: var(--text); box-shadow: var(--e-2);
   pointer-events: auto; transition: opacity var(--t-2) ease, transform var(--t-2) var(--ease-spring), background-color var(--t-1) ease;
 }
 .ct-jump::before { content: ""; position: absolute; inset: -6px; }
@@ -147,9 +149,11 @@
 .ct-line-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .ct-line-row > button.ct-line { flex: 0 1 auto; min-width: 0; }
 .ct-line-row > .btn { flex: none; }
-button.ct-line { position: relative; max-width: 100%; text-align: start; border-radius: var(--r-xs); transition: color var(--t-1) ease; -webkit-tap-highlight-color: transparent; }
+/* A line that opens is a soft capsule; what it opens lines up with its words. */
+button.ct-line { position: relative; max-width: 100%; text-align: start; border-radius: var(--r-full); padding-inline: 10px 8px; background: var(--hover); transition: color var(--t-1) ease, background-color var(--t-1) ease; -webkit-tap-highlight-color: transparent; }
 button.ct-line::before { content: ""; position: absolute; inset-inline: -6px; top: 50%; height: max(100%, 44px); transform: translateY(-50%); }
-@media (hover: hover) { button.ct-line:hover, button.ct-line:hover .ct-chev { color: var(--text); } }
+@media (hover: hover) { button.ct-line:hover, button.ct-line:hover .ct-chev { color: var(--text); } button.ct-line:hover { background: var(--pressed); } }
+button.ct-line[aria-expanded="true"] { color: var(--text); }
 .ct-line-lead { display: inline-grid; place-items: center; flex: none; width: 16px; height: 16px; color: var(--faint-text); }
 .ct-line-text, .ct-line-dur, .ct-line-bad, .ct-row-target, .ct-row-dur { unicode-bidi: isolate; }   /* English tool words inside an RTL line keep their order */
 .ct-line-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -161,7 +165,7 @@ button.ct-line::before { content: ""; position: absolute; inset-inline: -6px; to
 .ct-line[data-status="failed"], .ct-line[data-status="failed"] .ct-line-lead, .ct-line-bad { color: var(--muted); }
 .ct-line[data-status="failed"][data-stopped], .ct-line[data-status="failed"][data-stopped] .ct-line-lead { color: var(--muted); }
 
-.ct-rows { display: flex; flex-direction: column; padding-block: 2px 4px; }
+.ct-rows { display: flex; flex-direction: column; padding-block: 4px; padding-inline-start: 10px; }
 .ct-row { min-width: 0; }
 .ct-row-btn {
   position: relative; display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; min-height: 32px; text-align: start; font-size: var(--fs-14); line-height: 20px; color: var(--text);
@@ -188,11 +192,12 @@ button.ct-line::before { content: ""; position: absolute; inset-inline: -6px; to
 .ct-row-thumb-sq { width: 20px; }
 @media (pointer: coarse) { .ct-row-btn { min-height: 44px; } }
 /* What a step or a line opens: indented under its words. */
-.ct-detail { display: flex; flex-direction: column; gap: 8px; padding: 4px 0 12px; padding-inline-start: 24px; min-width: 0; }
+.ct-detail { display: flex; flex-direction: column; gap: 8px; padding: 6px 0 12px; padding-inline-start: 24px; min-width: 0; }
+.ct-steps > .ct-collapse > .ct-collapse-inner > .ct-detail { padding-inline-start: 34px; }
 .ct-detail-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-inline-start: -10px; }
 .ct-detail-note { display: inline-flex; align-items: center; gap: 6px; padding-inline: 8px; font-size: var(--fs-12); line-height: 16px; color: var(--faint-text); }
 .ct-setup-steps .ct-rows { padding-inline-start: 0; }
-.ct-setup { padding-inline-start: 24px; font-size: var(--fs-13); line-height: 18px; color: var(--faint-text); }
+.ct-setup { padding-inline-start: 34px; font-size: var(--fs-13); line-height: 18px; color: var(--faint-text); }
 .ct-thought-body {
   margin-inline-start: 7px; padding: 2px 0 2px 16px; border-inline-start: 2px solid var(--border); white-space: pre-wrap; overflow-wrap: anywhere;
   font-size: var(--fs-14); line-height: 22px; color: var(--muted); max-height: 220px; overflow-y: auto; overscroll-behavior: contain;
@@ -204,7 +209,7 @@ button.ct-line::before { content: ""; position: absolute; inset-inline: -6px; to
 .ct-thought-body[data-md] :is(p, ul, ol) { margin: 0 0 6px; }
 .ct-thought-body[data-md] > :last-child { margin-bottom: 0; }
 /* Live progress under a running step (tool.progress): message + percent, then a thin bar. */
-.ct-progress { padding: 0 0 8px; padding-inline-start: 24px; }
+.ct-progress { padding: 6px 0 8px; padding-inline-start: 34px; }
 .ct-progress-text { display: flex; align-items: baseline; gap: 8px; font-size: var(--fs-13); color: var(--muted); }
 .ct-progress-bar { height: 4px; margin-top: 4px; border-radius: var(--r-full); background: var(--hover); overflow: hidden; }
 .ct-progress-bar > span { display: block; height: 100%; width: 100%; transform-origin: left; background: var(--accent); border-radius: var(--r-full); transition: transform var(--t-4) var(--ease-out); }
@@ -236,16 +241,16 @@ button.ct-line::before { content: ""; position: absolute; inset-inline: -6px; to
 .vc-result[data-tone="ok"] > svg { color: var(--success); }
 .vc-result[data-tone="bad"] { color: var(--danger-text); }
 /* Rows inside a card (files, steps, slots): 44 high, hairlines between. */
-.vc-rows { display: flex; flex-direction: column; border-radius: 12px; background: var(--hover); overflow: hidden; }
+.vc-rows { display: flex; flex-direction: column; border-radius: 14px; background: var(--hover); overflow: hidden; }
 .vc-row { position: relative; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; min-width: 0; font-size: var(--fs-14); line-height: 20px; text-align: start; }
-.vc-row + .vc-row::before { content: ""; position: absolute; top: 0; inset-inline: 12px 0; height: 1px; background: var(--border); }
+.vc-row + .vc-row::before { content: ""; position: absolute; top: 0; inset-inline: 12px; height: 1px; background: var(--border); }
 button.vc-row, a.vc-row { width: 100%; transition: background-color var(--t-1) ease; }
 button.vc-row:hover, a.vc-row:hover { background: var(--hover); }
 .vc-row-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vc-row-meta { flex: none; font-size: var(--fs-13); color: var(--muted); font-variant-numeric: tabular-nums; }
 /* A quiet "always allow"-style option under the body: a checkbox row, not a button. */
 .vc-check { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 28px; font-size: var(--fs-13); line-height: 18px; color: var(--muted); cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.vc-check input { appearance: none; -webkit-appearance: none; flex: none; width: 18px; height: 18px; border-radius: var(--r-xs); box-shadow: inset 0 0 0 1.5px var(--border-strong); background: transparent center / 12px no-repeat; transition: background-color var(--t-1) ease, box-shadow var(--t-1) ease; cursor: pointer; }
+.vc-check input { appearance: none; -webkit-appearance: none; flex: none; width: 18px; height: 18px; border-radius: 6px; box-shadow: inset 0 0 0 1.5px var(--border-strong); background: transparent center / 12px no-repeat; transition: background-color var(--t-1) ease, box-shadow var(--t-1) ease; cursor: pointer; }
 .vc-check input:checked { background-color: var(--accent); box-shadow: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5'/%3E%3C/svg%3E"); }
 .vc-check input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .vc-check:hover { color: var(--text); }
@@ -259,7 +264,7 @@ button.vc-row:hover, a.vc-row:hover { background: var(--hover); }
 .vc-bar > span { display: block; height: 100%; width: 100%; transform-origin: left; background: var(--accent); border-radius: var(--r-full); transition: transform var(--t-4) var(--ease-out); }
 [dir="rtl"] .vc-bar > span { transform-origin: right; }
 /* Inline code / command inside a card: the terminal stage at small size. */
-.vc-cmd { display: flex; gap: 8px; max-height: 160px; overflow: auto; padding: 10px 12px; border-radius: 12px; background: var(--ct-term); color: var(--ct-term-text); box-shadow: inset 0 0 0 1px var(--ct-term-line); font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: var(--fs-13); line-height: 20px; }
+.vc-cmd { display: flex; gap: 8px; max-height: 160px; overflow: auto; padding: 10px 14px; border-radius: 14px; background: var(--ct-term); color: var(--ct-term-text); box-shadow: inset 0 0 0 1px var(--ct-term-line); font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: var(--fs-13); line-height: 20px; }
 .vc-cmd > span { color: var(--ct-term-muted); user-select: none; }
 /* A command wraps between its words; only a word longer than the line breaks inside it. */
 .vc-cmd > pre { flex: 1; min-width: 0; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
@@ -268,7 +273,7 @@ button.vc-row:hover, a.vc-row:hover { background: var(--hover); }
 /* A small note line with a 16 px glyph (why this is safe, what a limit means). `data-tone="warn"`: a soft amber block. */
 .vc-note { display: flex; align-items: flex-start; gap: 8px; font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
 .vc-note > svg { flex: none; width: 16px; height: 16px; margin-top: 1px; }
-.vc-note[data-tone="warn"] { padding: 10px 12px; border-radius: 12px; background: var(--warn-soft); color: var(--text); }
+.vc-note[data-tone="warn"] { padding: 10px 14px; border-radius: 14px; background: var(--warn-soft); color: var(--text); }
 .vc-note[data-tone="warn"] > svg { color: var(--warn); }
 /* A pick-one list inside a card (how to pay, which card, which slot): .vc-rows of label.vc-opt rows around a hidden radio;
    the picked row shows a check at the end. No coloured borders. */
@@ -279,7 +284,7 @@ button.vc-row:hover, a.vc-row:hover { background: var(--hover); }
 .vc-opt > svg:first-of-type { flex: none; width: 18px; height: 18px; color: var(--muted); }
 .vc-opt-check { flex: none; width: 16px; height: 16px; color: var(--text); opacity: 0; transform: scale(0.6); transition: opacity var(--t-1) ease, transform var(--t-2) var(--ease-spring); }
 .vc-opt:has(input:checked) .vc-opt-check { opacity: 1; transform: none; }
-.vc-opt:has(input:focus-visible) { box-shadow: inset 0 0 0 2px var(--accent); border-radius: 12px; }
+.vc-opt:has(input:focus-visible) { box-shadow: inset 0 0 0 2px var(--accent); border-radius: 14px; }
 .vc-opt:has(input:disabled) { cursor: not-allowed; opacity: 0.6; }
 @container (max-width: 380px) { .vc-foot > .btn { flex: 1 1 auto; } .vc-foot > .vc-foot-note { flex-basis: 100%; } }
 /* ---------- end of the proposed block ---------- */
@@ -307,7 +312,7 @@ button.vc-row:hover, a.vc-row:hover { background: var(--hover); }
 .ct-plan-step { display: flex; gap: 12px; align-items: flex-start; padding: 6px 0; font-size: var(--fs-14); line-height: 20px; color: var(--muted); transition: color var(--t-3) ease; }
 .ct-plan-mark { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font-size: var(--fs-12); font-weight: 600; font-variant-numeric: tabular-nums; background: var(--hover); color: var(--muted); transition: background-color var(--t-3) ease, color var(--t-3) ease; }
 .ct-plan-step[data-status="in_progress"] { color: var(--text); font-weight: 500; }
-.ct-plan-step[data-status="in_progress"] .ct-plan-mark { background: var(--fill); color: var(--fill-fg); }
+.ct-plan-step[data-status="in_progress"] .ct-plan-mark { background: var(--accent); color: var(--accent-fg); }
 .ct-plan-step[data-status="completed"] .ct-plan-mark { background: var(--success-soft); color: var(--success-text); animation: vx-pop var(--t-2) var(--ease-spring) both; }
 .ct-plan-step[data-status="cancelled"] { opacity: 0.55; text-decoration: line-through; }
 
@@ -356,7 +361,7 @@ button.vc-row:hover, a.vc-row:hover { background: var(--hover); }
 .ct-frame-cap-text b { font-weight: 500; color: var(--text); }
 .ct-frame-skel { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 10px; padding: 16px; }
 .ct-thumbs { display: flex; flex-wrap: wrap; gap: 8px; }
-.ct-thumb { display: block; overflow: hidden; height: 112px; border-radius: 12px; background: var(--surface-2); box-shadow: 0 0 0 1px var(--hairline); cursor: zoom-in; }
+.ct-thumb { display: block; overflow: hidden; height: 112px; border-radius: 14px; background: var(--surface-2); box-shadow: 0 0 0 1px var(--hairline); cursor: zoom-in; }
 .ct-thumb img { display: block; height: 100%; width: auto; max-width: 240px; object-fit: cover; transition: transform var(--t-3) var(--ease-out); }
 @media (hover: hover) { .ct-thumb:hover img { transform: scale(1.03); } }
 /* Raw input / result. */
@@ -368,24 +373,24 @@ button.vc-row:hover, a.vc-row:hover { background: var(--hover); }
 .ct-json-more { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 36px; border-top: 1px solid var(--border); font-size: var(--fs-13); font-weight: 500; color: var(--muted); transition: color var(--t-1) ease, background-color var(--t-1) ease; }
 .ct-json-more:hover { color: var(--text); background: var(--hover); }
 .ct-fav { display: inline-grid; place-items: center; flex: none; border-radius: var(--r-xs); background: var(--hover); font-weight: 600; text-transform: uppercase; color: var(--muted); }
-.ct-fail-note { display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--danger-soft); font-size: var(--fs-13); line-height: 18px; color: var(--danger-text); }
+.ct-fail-note { display: flex; align-items: flex-start; gap: 8px; padding: 10px 14px; border-radius: 14px; background: var(--danger-soft); font-size: var(--fs-13); line-height: 18px; color: var(--danger-text); }
 .ct-fail-note > svg { flex: none; width: 16px; height: 16px; margin-top: 1px; }
 
 /* ---------- above the composer: queued messages, background work, hints. One quiet row look. ---------- */
 .ct-rail { display: flex; flex-direction: column; gap: 4px; width: 100%; max-width: var(--col); margin: 0 auto 8px; min-width: 0; }
-.ct-rail-row { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 36px; padding: 2px 4px 2px 12px; border-radius: var(--r-md); background: var(--hover); font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
+.ct-rail-row { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 36px; padding: 2px 4px 2px 14px; border-radius: 18px; background: var(--hover); font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
 button.ct-rail-row { width: 100%; text-align: start; padding-inline-end: 12px; transition: background-color var(--t-1) ease, color var(--t-1) ease; }
 button.ct-rail-row:hover { background: var(--pressed); color: var(--text); }
 .ct-rail-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
 /* a rail that explains something (a removed computer): its words wrap instead of being cut */
 .ct-rail-text.ct-rail-wrap { white-space: normal; overflow: visible; overflow-wrap: anywhere; padding-block: 6px; }
 .ct-rail-meta { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
-.ct-rail-row.ct-rail-edit { align-items: flex-end; padding: 4px; gap: 6px; background: var(--hover); box-shadow: inset 0 0 0 1px var(--border); }
+.ct-rail-row.ct-rail-edit { align-items: flex-end; padding: 4px; gap: 6px; background: var(--hover); }
 .ct-rail-input { flex: 1; min-width: 0; resize: none; background: transparent; color: var(--text); font: inherit; font-size: var(--fs-14); line-height: 20px; padding: 6px 8px; border-radius: var(--r-sm); outline: none; max-height: 96px; }
 .ct-rail-input:focus-visible { box-shadow: var(--focus-ring); }
 .ct-rail-row .dot[data-live] { color: var(--accent); animation: vx-breathe 1.4s ease-in-out infinite; }
 /* A long list scrolls inside itself (same cap as the helper dock, team.css .tm-scroll), never past the composer. */
-.ct-rail-list { border-radius: var(--r-md); background: var(--hover); padding: 4px 4px 4px 12px; max-height: 32dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.ct-rail-list { border-radius: 18px; background: var(--hover); padding: 4px 4px 4px 14px; max-height: 32dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .ct-rail-list > li { display: flex; align-items: center; gap: 8px; min-height: 32px; min-width: 0; font-size: var(--fs-13); }
 @media (pointer: coarse) { .ct-rail-row { min-height: 44px; } }
 /* A one-line hint in the thread in place of a button ("Blocked by your browser…"). */
@@ -409,7 +414,7 @@ button.ct-rail-row:hover { background: var(--pressed); color: var(--text); }
 /* Phones: the title keeps a fair share; the workspace chip (and its name) gives way first. */
 @media (max-width: 520px) { .ct-head-title { min-width: min(45%, 160px); } }
 .ct-head-name {
-  display: block; min-width: 0; max-width: 100%; padding: 6px 8px; border-radius: var(--r-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  display: block; min-width: 0; max-width: 100%; padding: 6px 10px; border-radius: var(--r-full); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   font-size: var(--fs-14); font-weight: 550; line-height: 20px; letter-spacing: -0.006em; text-align: start; color: var(--text);
   transition: background-color var(--t-1) ease;
 }
@@ -430,12 +435,14 @@ button.ct-rail-row:hover { background: var(--pressed); color: var(--text); }
 /* While you type your own request the starters step back (they stay in place, so nothing moves). */
 .ct-center:has(.cmp-card[data-filled]) .ct-starters { opacity: 0; pointer-events: none; }
 .ct-starter {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; padding: 12px; border-radius: 12px; text-align: start;
-  box-shadow: inset 0 0 0 1px var(--border); -webkit-tap-highlight-color: transparent;
-  transition: background-color var(--t-1) ease, transform var(--t-1) var(--ease-out);
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; padding: 14px; border-radius: var(--r-lg); text-align: start;
+  background: var(--hover); -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--t-1) ease, transform var(--t-2) var(--ease-spring);
 }
-button.ct-starter:hover { background: var(--hover); }
-button.ct-starter:active { transform: scale(0.97); }
+/* The glyph sits on a paper tile inside the soft block. */
+.ct-starter > .tile { background: var(--surface); color: var(--text); box-shadow: var(--e-1); }
+button.ct-starter:hover { background: var(--pressed); }
+button.ct-starter:active { transform: scale(0.97); transition-duration: 80ms; }
 /* Dynamic Type (lib/dynamic-type.ts): four cards across a tablet no longer fit their words, so two; long words break rather than spill into the next card. */
 :root[data-type-scaled] .ct-starters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 :root[data-type-scaled] .ct-starter-label, :root[data-type-scaled] .ct-starter-text { overflow-wrap: anywhere; }
@@ -456,13 +463,13 @@ button.ct-starter:active { transform: scale(0.97); }
 .ct-onb[data-modal] .ct-onb-sub { margin-top: 0; }
 .ct-interests { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; margin-top: 24px; }
 .ct-interest {
-  display: flex; align-items: center; gap: 8px; min-width: 0; min-height: var(--h-lg); padding: 0 12px; border-radius: 12px;
-  font-size: var(--fs-14); font-weight: 500; text-align: start; color: var(--text); box-shadow: inset 0 0 0 1px var(--border); -webkit-tap-highlight-color: transparent;
-  transition: background-color var(--t-1) ease, box-shadow var(--t-2) var(--ease-out), color var(--t-1) ease, transform var(--t-1) var(--ease-out);
+  display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 48px; padding: 0 14px; border-radius: 16px;
+  font-size: var(--fs-14); font-weight: 500; text-align: start; color: var(--text); background: var(--hover); -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--t-1) ease, box-shadow var(--t-2) var(--ease-out), color var(--t-1) ease, transform var(--t-2) var(--ease-spring);
 }
-.ct-interest:hover { background: var(--hover); }
-.ct-interest:active { transform: scale(0.97); }
-.ct-interest[aria-checked="true"] { background: var(--accent-soft); color: var(--accent-strong); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 45%, transparent); }
+.ct-interest:hover { background: var(--pressed); }
+.ct-interest:active { transform: scale(0.97); transition-duration: 80ms; }
+.ct-interest[aria-checked="true"] { background: var(--accent-soft); color: var(--accent-strong); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--accent) 55%, transparent); }
 /* The glyph turns into a check when picked: both sit in one cell and crossfade. */
 .ct-interest-icon { display: inline-grid; flex: none; color: var(--muted); }
 .ct-interest-icon > svg { grid-area: 1 / 1; transition: opacity var(--t-2) ease, transform var(--t-2) var(--ease-spring); }

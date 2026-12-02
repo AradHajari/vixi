@@ -81,7 +81,7 @@ def yield_for_steer(agent) -> None:
     try:
         import threading
         import time
-        from tools.interrupt import consume_yield, request_yield
+        from tools.context import consume_yield, request_yield
         tracker = getattr(agent, "_tool_worker_threads", None)
         lock = getattr(agent, "_tool_worker_threads_lock", None)
         if tracker is None or lock is None:

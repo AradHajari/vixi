@@ -750,6 +750,39 @@
       "action": "delete",
       "reach": "self"
     },
+    "todo_delete": {
+      "action": "write-internal",
+      "reach": "self"
+    },
+    "todo_suggest": {
+      "action": "draft",
+      "reach": "self"
+    },
+    "agent_manage": {
+      "action": "write-internal",
+      "reach": "self",
+      "rules": [
+        {
+          "when": {
+            "action": [
+              "list",
+              "activity"
+            ]
+          },
+          "action": "read",
+          "reach": "self"
+        },
+        {
+          "when": {
+            "action": [
+              "delete"
+            ]
+          },
+          "action": "delete",
+          "reach": "self"
+        }
+      ]
+    },
     "board_read": {
       "action": "read",
       "reach": "self"

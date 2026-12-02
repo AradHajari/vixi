@@ -9,21 +9,19 @@ const messages = { brand: { tagline: "Your computer. Done." }, auth: { layout: {
 const html = renderToStaticMarkup(createElement(I18nProvider, { locale: "en", messages, children: createElement(AuthFrame, null, createElement("form", { id: "f" }, "form")) }));
 
 describe("AuthFrame", () => {
-  it("renders the form beside the mascot brand panel in a two-column grid on wide windows", () => {
-    expect(html).toContain("lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]");
-    expect(html).toMatch(/<main id="main"[^>]*>.*<form id="f">form<\/form><\/main>/);
-    // Hidden below 1024 px, shown beside the form above it (auth.css .au-panel); decorative, so out of the a11y tree.
-    expect(html).toMatch(/<aside aria-hidden="true" class="au-panel"/);
+  it("renders the form on the canvas with the brand line under it, in one column at every width", () => {
+    expect(html).toContain("bg-canvas");
+    expect(html).not.toContain("grid-cols");
+    // The brand line follows the form inside <main>; decorative, so out of the a11y tree.
+    expect(html).toMatch(/<main id="main"[^>]*>.*<form id="f">form<\/form><aside aria-hidden="true" class="au-panel"/);
   });
-  it("shows the brand panel only on wide windows", () => {
+  it("shows the brand line at every width (the card and the line share one column)", () => {
     const css = readFileSync(new URL("../components/auth.css", import.meta.url), "utf8");
-    expect(css).toMatch(/\.au-panel \{[^}]*display: none/);
-    expect(css).toMatch(/@media \(min-width: 1024px\) \{ \.au-panel \{ display: block; \} \}/);
+    expect(css).toMatch(/\.au-card \{[^}]*border-radius: var\(--r-2xl\)[^}]*box-shadow: var\(--e-1\)/);
+    expect(css).not.toMatch(/\.au-panel \{[^}]*display: none/);
   });
-  it("passes the localized tagline (split per sentence) and body to the panel", () => {
-    expect(html).toContain("Your computer.");
-    expect(html).toContain("Done.");
+  it("passes the localized tagline and body to the brand line", () => {
+    expect(html).toContain("Your computer. Done.");
     expect(html).toContain("Sign in to continue.");
-    expect(html).toContain("<img");   // the mascot
   });
 });

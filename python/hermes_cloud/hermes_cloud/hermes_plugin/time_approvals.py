@@ -1,10 +1,12 @@
-"""Approval gate of the Calendar / Todos / Automations tools (docs/TIME.md §5.5, AUTO-MODE.md). A ``pre_tool_call`` hook.
+"""Approval gate of the Calendar / Todos / Automations / Agents tools (docs/TIME.md §5.5, AGENTS.md §5, AUTO-MODE.md). A
+``pre_tool_call`` hook.
 
 | Call | Auto key |
 |---|---|
 | create/update an event with attendees, or ``notify_guests`` on an event that has guests; ``calendar_respond`` | ``send_as_you`` |
 | delete an event with guests, delete ``following`` / ``all`` of a series, delete an automation that has run | ``destructive`` |
-| everything else (own events, todos, automation create/pause/...) | none: runs, logged in changes with Undo |
+| ``agent_manage`` action ``delete`` (a personal agent: its notes and routines go, there is no undo) | ``destructive`` |
+| everything else (own events, todos incl. ``todo_delete``, automation create/pause/..., the other agent actions) | none: runs, logged in changes with Undo where it exists |
 
 A key the chat allows (``approvals.auto_allowed``, which resolves a swarm child to its root chat) runs silently. Any
 other gets the normal approval card through ``approvals._ask`` (Auto chats: "Not allowed in Auto yet"; Ask / Smart
@@ -20,7 +22,7 @@ from typing import Any
 log = logging.getLogger("hermes_cloud.plugin.time_approvals")
 
 GATED = frozenset({"calendar_create_event", "calendar_update_event", "calendar_delete_event", "calendar_respond",
-                   "automation_delete"})
+                   "automation_delete", "agent_manage"})
 
 
 def _others(attendees: Any) -> list[str]:
@@ -92,6 +94,19 @@ def keys_for(tool_name: str, args: Any, session_id: Any = None, *, lookup=None) 
         if au and (int(au.get("runCount") or 0) > 0 or au.get("lastRunAt")):
             return {"destructive": f"Delete the automation “{str(au.get('name') or '')[:80]}” and its run history"}
         return {}
+    if tool_name == "agent_manage":
+        if str(a.get("action") or "").strip().lower() != "delete":
+            return {}
+        ref = str(a.get("agent") or "").strip()
+        if not ref:   # agents._delete refuses a delete without an agent before any request
+            return {}
+        if lookup:
+            ag = lookup("agent", ref)
+        else:
+            from . import agents  # noqa: PLC0415
+            ag = agents.get_agent(ref, session_id)
+        name = str((ag or {}).get("name") or ref)[:80]
+        return {"destructive": f"Delete the agent “{name}” with its notes and routines (its open tasks come back to you)"}
     return {}
 
 

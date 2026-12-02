@@ -7,8 +7,9 @@
 @layer properties, theme, base, components, utilities;
 
 :root {
-  /* Shape: five radii. Controls 10, menu rows 8, cards 16, large surfaces 20, sheets 28. */
-  --r-xs: 6px; --r-sm: 8px; --r-md: 10px; --r-lg: 16px; --r-xl: 20px; --r-2xl: 28px; --r-full: 999px;
+  /* Shape: soft. Buttons, chips and switchers are capsules (--r-full). Small tiles 8, rows 10, menu rows 12,
+     cards and groups 20, large surfaces 24, sheets and the composer 28. */
+  --r-xs: 8px; --r-sm: 10px; --r-md: 12px; --r-lg: 20px; --r-xl: 24px; --r-2xl: 28px; --r-full: 999px;
   /* Control heights. 28 = chips inside a surface, 36 = default, 44 = main actions and every touch target. */
   --h-sm: 28px; --h-md: 36px; --h-lg: 44px;
   /* Column widths. --col: chat thread and composer (always the same). --page: settings-like pages. --page-wide: grids. */
@@ -18,10 +19,14 @@
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
   --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
   --t-1: 120ms; --t-2: 200ms; --t-3: 320ms; --t-4: 480ms;
-  /* Depth: three levels. 1 = resting card, 2 = popover and floating controls, 3 = modal sheets. */
-  --e-1: 0 0 0 1px var(--hairline), 0 1px 2px rgb(11 11 16 / 0.04);
-  --e-2: 0 0 0 1px var(--hairline), 0 2px 6px -2px rgb(11 11 16 / 0.08), 0 12px 32px -8px rgb(11 11 16 / 0.18);
-  --e-3: 0 0 0 1px var(--hairline), 0 8px 20px -6px rgb(11 11 16 / 0.12), 0 32px 80px -16px rgb(11 11 16 / 0.32);
+  /* Depth: three levels, all soft: a half-pixel edge and a wide, low shadow. 1 = a card or the chat panel resting on the
+     window, 2 = popovers and floating controls, 3 = modal sheets. */
+  --e-1: 0 0 0 0.5px rgb(11 11 16 / 0.07), 0 1px 2px rgb(11 11 16 / 0.04), 0 10px 28px -16px rgb(11 11 16 / 0.16);
+  --e-2: 0 0 0 0.5px rgb(11 11 16 / 0.1), 0 2px 6px -2px rgb(11 11 16 / 0.06), 0 16px 48px -12px rgb(11 11 16 / 0.26);
+  --e-3: 0 0 0 0.5px rgb(11 11 16 / 0.1), 0 8px 20px -6px rgb(11 11 16 / 0.1), 0 32px 80px -16px rgb(11 11 16 / 0.34);
+  /* Floating lists are glass: the float colour at this strength over a blur of what is behind. */
+  --glass: color-mix(in oklab, var(--float) 86%, transparent);
+  --glass-blur: blur(24px) saturate(1.6);
   --hairline: rgb(11 11 16 / 0.08);
   --hover: rgb(11 11 16 / 0.05);
   --pressed: rgb(11 11 16 / 0.09);
@@ -46,68 +51,88 @@
      One family. Primary = ink (one per view). Secondary = soft fill. Ghost = text until hovered. Danger = red.
      Green is never a button colour: it only marks things that are done. */
   .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--h-md); padding: 0 14px;
-    border-radius: var(--r-md); font-size: var(--fs-14); font-weight: 550; letter-spacing: -0.006em; line-height: 1; white-space: nowrap;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--h-md); padding: 0 16px;
+    border-radius: var(--r-full); font-size: var(--fs-14); font-weight: 500; letter-spacing: -0.01em; line-height: 1; white-space: nowrap;
     user-select: none; -webkit-tap-highlight-color: transparent;
-    transition: background-color var(--t-1) ease, color var(--t-1) ease, box-shadow var(--t-2) var(--ease-out), transform var(--t-1) var(--ease-out), opacity var(--t-1) ease;
+    transition: background-color var(--t-1) ease, color var(--t-1) ease, box-shadow var(--t-2) var(--ease-out), transform var(--t-2) var(--ease-spring), opacity var(--t-1) ease;
   }
-  .btn:active:not(:disabled) { transform: scale(0.97); }
+  .btn:active:not(:disabled) { transform: scale(0.96); transition-duration: 80ms; }
   .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
   .btn-primary { background: var(--fill); color: var(--fill-fg); }
   .btn-primary:hover:not(:disabled) { background: color-mix(in oklab, var(--fill) 86%, var(--bg)); }
   .btn-secondary { background: var(--hover); color: var(--text); }
   .btn-secondary:hover:not(:disabled) { background: var(--pressed); }
-  .btn-ghost { background: transparent; color: var(--muted); }
-  .btn-ghost:hover:not(:disabled) { background: var(--hover); color: var(--text); }
-  .btn-danger { background: var(--danger); color: #fff; }
-  .btn-danger:hover:not(:disabled) { background: color-mix(in oklab, var(--danger) 88%, black); }
-  .btn-danger-outline { background: transparent; color: var(--danger-text); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--danger) 40%, transparent); }
-  .btn-danger-outline:hover:not(:disabled) { background: var(--danger-soft); }
-  .btn-sm { min-height: var(--h-sm); padding: 0 10px; gap: 6px; border-radius: var(--r-sm); font-size: var(--fs-13); }
-  .btn-lg { min-height: var(--h-lg); padding: 0 20px; border-radius: 12px; font-size: var(--fs-15); }
+  /* Ghost: the accent as text, like a link that is a button. Filled only while hovered. */
+  .btn-ghost { background: transparent; color: var(--accent-strong); }
+  .btn-ghost:hover:not(:disabled) { background: var(--accent-soft); }
+  /* Destructive: soft red, never a loud block. It sits apart from the other actions. */
+  .btn-danger, .btn-danger-outline { background: var(--danger-soft); color: var(--danger-text); }
+  .btn-danger:hover:not(:disabled), .btn-danger-outline:hover:not(:disabled) { background: color-mix(in oklab, var(--danger) 18%, transparent); }
+  .btn-sm { min-height: var(--h-sm); padding: 0 12px; gap: 6px; font-size: var(--fs-13); }
+  .btn-lg { min-height: var(--h-lg); padding: 0 22px; font-size: var(--fs-15); }
   .btn-block { width: 100%; }
   @media (pointer: coarse) { .btn:not(.btn-sm) { min-height: var(--h-lg); } }
 
-  /* Icon button: a square ghost control. 32 by default, 28 inside dense rows, 36 in headers; the tap target is 44 (.hit). */
+  /* Icon button: a round ghost control. 32 by default, 28 inside dense rows, 36 in headers; the tap target is 44 (.hit). */
   .icon-btn {
-    position: relative; display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--r-sm); color: var(--muted);
+    position: relative; display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; color: var(--muted);
     -webkit-tap-highlight-color: transparent;
-    transition: background-color var(--t-1) ease, color var(--t-1) ease, transform var(--t-1) var(--ease-out);
+    transition: background-color var(--t-1) ease, color var(--t-1) ease, transform var(--t-2) var(--ease-spring);
   }
   .icon-btn::before { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
   .icon-btn:hover:not(:disabled), .icon-btn[aria-expanded="true"], .icon-btn[aria-pressed="true"] { background: var(--hover); color: var(--text); }
-  .icon-btn:active:not(:disabled) { transform: scale(0.92); }
+  .icon-btn:active:not(:disabled) { transform: scale(0.9); transition-duration: 80ms; }
   .icon-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .icon-btn-sm { width: 28px; height: 28px; border-radius: var(--r-xs); }
-  .icon-btn-lg { width: 36px; height: 36px; border-radius: var(--r-md); }
+  .icon-btn-sm { width: 28px; height: 28px; }
+  .icon-btn-lg { width: 36px; height: 36px; }
   .icon-btn > svg { width: 18px; height: 18px; }
   .icon-btn-sm > svg { width: 16px; height: 16px; }
 
   /* Chip: a quiet labelled control that opens a menu or toggles (composer options, filters). Text, optional 16 px icon. */
   .chip {
-    position: relative; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: var(--r-sm); flex: none; max-width: 100%;
+    position: relative; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: var(--r-full); flex: none; max-width: 100%;
     font-size: var(--fs-13); font-weight: 500; letter-spacing: -0.003em; color: var(--muted); white-space: nowrap; -webkit-tap-highlight-color: transparent;
-    transition: background-color var(--t-1) ease, color var(--t-1) ease, transform var(--t-1) var(--ease-out);
+    transition: background-color var(--t-1) ease, color var(--t-1) ease, transform var(--t-2) var(--ease-spring);
   }
   .chip::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, 44px); transform: translateY(-50%); }
   .chip:hover:not(:disabled), .chip[aria-expanded="true"] { background: var(--hover); color: var(--text); }
-  .chip:active:not(:disabled) { transform: scale(0.97); }
-  .chip[aria-pressed="true"], .chip[data-on="true"] { background: var(--accent-soft); color: var(--accent-strong); }
+  .chip:active:not(:disabled) { transform: scale(0.96); transition-duration: 80ms; }
+  .chip[aria-pressed="true"], .chip[data-on="true"], .chip[aria-pressed="true"]:hover:not(:disabled), .chip[data-on="true"]:hover:not(:disabled) { background: var(--accent-soft); color: var(--accent-strong); }
   .chip > svg { width: 16px; height: 16px; flex: none; }
   .chip-caret { width: 10px !important; height: 10px !important; opacity: 0.6; margin-inline-start: -1px; transition: transform var(--t-2) var(--ease-out); }
   .chip[aria-expanded="true"] .chip-caret { transform: rotate(180deg); }
-  /* Filter chips in a row (Files, Connections, Activity): outlined at rest, ink when picked. */
-  .chip-filter { box-shadow: inset 0 0 0 1px var(--border); border-radius: var(--r-full); padding: 0 12px; }
-  .chip-filter[aria-pressed="true"], .chip-filter[aria-selected="true"], .chip-filter[aria-checked="true"] { background: var(--fill); color: var(--fill-fg); box-shadow: none; }
+  /* Icon-first chip (docs/design/SYSTEM.md "Icon first"): the icon alone at rest; its .chip-label slides open on hover,
+     keyboard focus, while its menu is open, or while the pointer is anywhere in a .chip-reveal-group. Touch: the tap
+     opens the menu, which carries the same words. The full name is always the title and aria-label. */
+  .chip-reveal { gap: 0; padding: 0 8px; }
+  .chip-reveal > .chip-label {
+    display: inline-grid; grid-template-columns: 0fr; margin-inline-start: 0; opacity: 0;
+    transition: grid-template-columns var(--t-3) var(--ease-out), margin var(--t-3) var(--ease-out), opacity var(--t-2) ease;
+  }
+  .chip-reveal > .chip-label > * { min-width: 0; overflow: hidden; white-space: nowrap; }
+  .chip-reveal > .chip-caret { width: 0 !important; opacity: 0; margin: 0; transition: width var(--t-3) var(--ease-out), opacity var(--t-2) ease, transform var(--t-2) var(--ease-out); }
+  .chip-reveal:is(:hover, :focus-visible, [aria-expanded="true"], [data-open="true"]) > .chip-label,
+  .chip-reveal-group:is(:hover, :focus-within) .chip-reveal > .chip-label { grid-template-columns: 1fr; margin-inline-start: 6px; opacity: 1; }
+  .chip-reveal:is(:hover, :focus-visible, [aria-expanded="true"], [data-open="true"]) > .chip-caret,
+  .chip-reveal-group:is(:hover, :focus-within) .chip-reveal > .chip-caret { width: 10px !important; opacity: 0.6; margin-inline-start: 5px; }
+  @media (hover: none) {
+    .chip-reveal:not([aria-expanded="true"], [data-open="true"]) > .chip-label { grid-template-columns: 0fr !important; margin-inline-start: 0 !important; opacity: 0 !important; }
+    .chip-reveal:not([aria-expanded="true"], [data-open="true"]) > .chip-caret { width: 0 !important; opacity: 0 !important; margin: 0 !important; }
+  }
+  /* Filter chips in a row (Files, Connections, Activity): a soft fill at rest, the accent tint when picked. */
+  .chip-filter { background: var(--hover); color: var(--text); padding: 0 14px; }
+  .chip-filter:hover:not(:disabled) { background: var(--pressed); }
+  .chip-filter:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"]), .chip-filter:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"]):hover:not(:disabled) { background: var(--accent-soft); color: var(--accent-strong); }
 
   /* ── Menus and popovers ────────────────────────────────────────────────────
-     Every floating list looks like this: paper surface, hairline, level-2 depth, 14 px corners, 36 px rows. */
+     Every floating list looks like this: glass, level-2 depth, 18 px corners, 12 px rows inside a 6 px inset. */
   .menu {
-    z-index: var(--z-popover); min-width: 200px; max-width: min(360px, calc(100vw - 16px)); padding: 6px; border-radius: 14px;
-    background: var(--float); box-shadow: var(--e-2); color: var(--text);
+    z-index: var(--z-popover); min-width: 200px; max-width: min(360px, calc(100vw - 16px)); padding: 6px; border-radius: 18px;
+    background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--e-2); color: var(--text);
   }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .menu { background: var(--float); } }
   .menu-item {
-    display: flex; width: 100%; align-items: center; gap: 10px; min-height: var(--h-md); padding: 7px 10px; border-radius: var(--r-sm);
+    display: flex; width: 100%; align-items: center; gap: 10px; min-height: var(--h-md); padding: 7px 10px; border-radius: var(--r-md);
     font-size: var(--fs-14); line-height: 20px; color: var(--text); text-align: start; outline: none; -webkit-tap-highlight-color: transparent;
     transition: background-color 80ms ease;
   }
@@ -129,16 +154,16 @@
 
   /* ── Segmented control ─────────────────────────────────────────────────────
      .seg holds equal options and one .seg-thumb; set --n (count) and --i (picked index) on .seg. */
-  .seg { position: relative; display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); padding: 2px; border-radius: var(--r-md); background: var(--hover); }
+  .seg { position: relative; display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); padding: 3px; border-radius: var(--r-full); background: var(--hover); }
   .seg-thumb {
-    position: absolute; inset-block: 2px; inset-inline-start: 2px; width: calc((100% - 4px) / var(--n, 2)); border-radius: var(--r-sm);
+    position: absolute; inset-block: 3px; inset-inline-start: 3px; width: calc((100% - 6px) / var(--n, 2)); border-radius: var(--r-full);
     background: var(--float); box-shadow: 0 0 0 0.5px var(--hairline), 0 1px 3px rgb(11 11 16 / 0.12);
-    transform: translateX(calc(var(--i, 0) * 100%)); transition: transform var(--t-3) var(--ease-out);
+    transform: translateX(calc(var(--i, 0) * 100%)); transition: transform var(--t-3) var(--ease-spring);
   }
   [dir="rtl"] .seg-thumb { transform: translateX(calc(var(--i, 0) * -100%)); }
   [data-theme="dark"] .seg-thumb { background: #3a3a44; box-shadow: none; }
   .seg-opt {
-    position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px; padding: 0 12px; border-radius: var(--r-sm);
+    position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px; padding: 0 14px; border-radius: var(--r-full);
     font-size: var(--fs-13); font-weight: 500; color: var(--muted); white-space: nowrap; transition: color var(--t-2) ease;
   }
   .seg-opt[aria-checked="true"], .seg-opt[aria-selected="true"], .seg-opt[aria-pressed="true"] { color: var(--text); }
@@ -151,34 +176,37 @@
   @media (pointer: coarse) { .seg-opt { min-height: 40px; } }
 
   /* ── Surfaces ──────────────────────────────────────────────────────────────*/
-  .card { border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--border); }
+  /* Paper that floats: no border, the level-1 edge and shadow. On the window it reads as a white card; on the chat panel
+     it lifts off the page. */
+  .card { border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--e-1); }
   .card-raised { border-radius: var(--r-lg); background: var(--float); box-shadow: var(--e-1); border: 0; }
-  /* Grouped list (Settings on iOS): rows in one card, hairlines between that start after the icon. */
-  .group { border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--border); overflow: hidden; }
-  .group-row { position: relative; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 16px; font-size: var(--fs-14); }
-  .group-row + .group-row::before { content: ""; position: absolute; top: 0; inset-inline: 16px 0; height: 1px; background: var(--border); }
+  /* Grouped list (Settings on iOS): rows in one card, inset hairlines between. */
+  .group { border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--e-1); overflow: hidden; }
+  .group-row { position: relative; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 18px; font-size: var(--fs-14); }
+  .group-row + .group-row::before { content: ""; position: absolute; top: 0; inset-inline: 18px; height: 1px; background: var(--border); }
   a.group-row, button.group-row { width: 100%; text-align: start; transition: background-color var(--t-1) ease; }
   a.group-row:hover, button.group-row:hover { background: var(--hover); }
   .group-title { font-weight: 500; color: var(--text); line-height: 20px; }
   .group-detail { font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
   .group-value { margin-inline-start: auto; flex: none; font-size: var(--fs-14); color: var(--muted); }
   /* Icon tile: the small rounded square that carries a glyph in rows, cards and tool steps. */
-  .tile { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--r-sm); background: var(--hover); color: var(--text); }
+  .tile { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--r-sm); background: var(--accent-soft); color: var(--accent-strong); }
   .tile > svg { width: 18px; height: 18px; }
   .tile-sm { width: 24px; height: 24px; border-radius: var(--r-xs); }
   .tile-sm > svg { width: 14px; height: 14px; }
-  .tile-lg { width: 44px; height: 44px; border-radius: 12px; }
+  .tile-lg { width: 44px; height: 44px; border-radius: 14px; }
   .tile-lg > svg { width: 22px; height: 22px; }
 
   /* ── Fields ────────────────────────────────────────────────────────────────*/
   .input, .select, .textarea {
-    width: 100%; min-height: var(--h-lg); padding: 10px 14px; border-radius: 12px; background: var(--surface); color: var(--text);
-    border: 1px solid var(--border-strong); font-size: var(--fs-15); line-height: 22px; outline: none;
+    width: 100%; min-height: var(--h-lg); padding: 10px 16px; border-radius: 14px; background: var(--hover); color: var(--text);
+    border: 1px solid transparent; font-size: var(--fs-15); line-height: 22px; outline: none;
     transition: border-color var(--t-2) var(--ease-out), box-shadow var(--t-2) var(--ease-out), background-color var(--t-2) ease;
   }
-  .input::placeholder, .textarea::placeholder { color: var(--faint); }
-  .input:hover, .select:hover, .textarea:hover { border-color: color-mix(in oklab, var(--text) 30%, var(--border-strong)); }
-  .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); box-shadow: var(--focus-ring); }
+  /* A filled field with no line around it: the fill is the edge. It turns to paper with the accent ring on focus. */
+  .input::placeholder, .textarea::placeholder { color: var(--muted); }
+  .input:hover, .select:hover, .textarea:hover { background-color: var(--pressed); }
+  .input:focus, .select:focus, .textarea:focus { background-color: var(--surface); border-color: var(--accent); box-shadow: var(--focus-ring); }
   .input[aria-invalid="true"], .textarea[aria-invalid="true"] { border-color: var(--danger); }
   .input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px var(--danger-soft); }
   .input-sm { min-height: var(--h-md); padding: 6px 12px; font-size: var(--fs-14); border-radius: var(--r-md); }
@@ -191,14 +219,14 @@
   .label { display: block; margin-bottom: 6px; font-size: var(--fs-13); font-weight: 500; color: var(--text); }
   .field-help { margin-top: 6px; font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
   /* Search field: soft fill, no border, icon inside. */
-  .search { display: flex; align-items: center; gap: 8px; min-height: var(--h-md); padding: 0 12px; border-radius: var(--r-md); background: var(--hover); color: var(--muted); transition: box-shadow var(--t-2) var(--ease-out), background-color var(--t-2) ease; }
+  .search { display: flex; align-items: center; gap: 8px; min-height: var(--h-md); padding: 0 14px; border-radius: var(--r-full); background: var(--hover); color: var(--muted); transition: box-shadow var(--t-2) var(--ease-out), background-color var(--t-2) ease; }
   .search:focus-within { background: var(--surface); box-shadow: inset 0 0 0 1px var(--accent), var(--focus-ring); }
   .search > input { flex: 1; min-width: 0; background: transparent; outline: none; font-size: var(--fs-14); color: var(--text); }
   .search > input::placeholder { color: var(--faint-text); }
   .search > svg { width: 16px; height: 16px; flex: none; }
 
   /* ── Small parts ───────────────────────────────────────────────────────────*/
-  .badge { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: var(--r-full); font-size: var(--fs-12); font-weight: 550; white-space: nowrap; background: var(--hover); color: var(--muted); }
+  .badge { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: var(--r-full); font-size: var(--fs-12); font-weight: 500; white-space: nowrap; background: var(--hover); color: var(--muted); }
   .badge-accent { background: var(--accent-soft); color: var(--accent-strong); }
   .badge-success { background: var(--success-soft); color: var(--success-text); }
   .badge-warn { background: var(--warn-soft); color: color-mix(in oklab, var(--warn) 45%, var(--text)); } /* QA-143: AA on warn-soft */
@@ -206,15 +234,15 @@
   .kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 5px; background: var(--hover); font: 500 11px/1 var(--font-sans); color: var(--muted); }
   .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
   .divider { height: 1px; background: var(--border); border: 0; }
-  .link { color: var(--accent); text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 35%, transparent); text-underline-offset: 3px; transition: text-decoration-color var(--t-1) ease; }
-  .link:hover { text-decoration-color: currentColor; }
+  .link { color: var(--accent-strong); font-weight: 500; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color var(--t-1) ease; }
+  .link:hover { text-decoration-color: color-mix(in oklab, currentColor 55%, transparent); }
 
   /* Page frame for every non-chat screen: same top padding, same width, same title block. */
   .page { width: 100%; max-width: calc(var(--page) + 2 * var(--gutter)); margin-inline: auto; padding: 40px var(--gutter) 96px; }
   .page-wide { max-width: calc(var(--page-wide) + 2 * var(--gutter)); }
-  .page-title { font-family: var(--font-display); font-size: var(--fs-28); line-height: 34px; font-weight: 650; letter-spacing: -0.022em; }
+  .page-title { font-family: var(--font-display); font-size: var(--fs-28); line-height: 34px; font-weight: 650; letter-spacing: -0.024em; }
   .page-lead { margin-top: 6px; max-width: 56ch; font-size: var(--fs-15); line-height: 22px; color: var(--muted); text-wrap: pretty; }
-  .section-title { font-size: var(--fs-13); font-weight: 600; color: var(--muted); letter-spacing: -0.003em; margin: 32px 0 8px; padding-inline: 4px; }
+  .section-title { font-size: var(--fs-13); font-weight: 500; color: var(--muted); letter-spacing: -0.003em; margin: 32px 0 8px; padding-inline: 18px; }
   @media (max-width: 767.98px) { .page { padding-top: 20px; } .page-title { font-size: var(--fs-24); line-height: 30px; } }
 }
 
@@ -245,7 +273,9 @@
 .vx-collapse[data-open="true"] { grid-template-rows: 1fr; }
 .vx-collapse > * { min-height: 0; overflow: hidden; }
 /* Route changes: the page content crossfades with a 6 px rise (the shell sets .vx-route on the routed element). */
-.vx-route { animation: vx-rise var(--t-3) var(--ease-out) both; }
+/* It paints the panel colour itself: the held animation makes it the backdrop root, and glass (menus) inside it would
+   otherwise blur against nothing and show the text behind them sharp. */
+.vx-route { animation: vx-rise var(--t-3) var(--ease-out) both; background: var(--bg); }
 /* Scroll edges: a hairline appears under a sticky header once content scrolls beneath it (set data-scrolled). */
 .vx-edge { box-shadow: 0 1px 0 transparent; transition: box-shadow var(--t-2) ease, background-color var(--t-2) ease; }
 .vx-edge[data-scrolled="true"] { box-shadow: 0 1px 0 var(--border); }
@@ -254,6 +284,7 @@
   .vx-fade, .vx-rise, .vx-pop, .vx-stagger > *, .vx-route { animation: none; }
   .vx-sheen { animation: none; color: var(--muted); background: none; }
   .btn:active, .icon-btn:active, .chip:active { transform: none !important; }
+  .chip-reveal > .chip-label, .chip-reveal > .chip-caret { transition: none; }
 }
 
 /* Fields that draw their own focus (the wrapper shows the ring): the inner input keeps the global outline off. */

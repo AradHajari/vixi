@@ -311,7 +311,8 @@ class SwarmHTTP:
                     return _err(400, "invalid", "text is required")
                 return 200, {"ok": True, "message": await self._t(self.store.answer, rid, mid, text)}
             if n == 3 and parts[2] == "approvals" and method == "POST":
-                return await self.approve(rid, d)
+                proof = next((v for k, v in (headers or {}).items() if str(k).lower() == "x-hermes-approval-proof"), None)
+                return await self.approve(rid, d, proof=proof if isinstance(proof, str) else None)
             if n == 3 and parts[2] == "messages" and method == "POST":
                 sent = await self._t(self.store.send, rid, "user", str(d.get("to") or "root"), str(d.get("text") or ""))
                 return 200, {"ok": True, "messages": sent}
@@ -428,7 +429,8 @@ class SwarmHTTP:
         return [{**a, **({"stale": True} if a["session_id"] in stale and a.get("kind") == "approval" else {})}
                 for a in self.asks.asks()]
 
-    async def approve(self, run_id: str, d: dict, *, via: str | None = None, after_s: int | None = None) -> tuple[int, Any]:
+    async def approve(self, run_id: str, d: dict, *, via: str | None = None, after_s: int | None = None,
+                      proof: str | None = None) -> tuple[int, Any]:
         """Answer a helper's approval card (its only answer route: the gateway resolves it on the helper's own queue and
         journals ``approval.responded``). ``via``/``after_s``: who answered when nobody tapped (the answer timer); never
         taken from a request body."""
@@ -438,6 +440,8 @@ class SwarmHTTP:
         if not rid or choice not in ("once", "session", "deny"):
             return _err(400, "invalid", "request_id and choice (once|session|deny) are required")
         body: dict[str, Any] = {"request_id": rid, "choice": choice, "reason": d.get("reason")}
+        if proof and not via:   # the edge-signed answer (as the person sent it): control stores an "Allow for project" rule only with it
+            body["answer"] = {"requestId": rid, "choice": str(d.get("choice") or ""), "proof": proof}
         if via:
             body.update({"via": via, **({"after_s": int(after_s)} if after_s is not None else {})})
         req = await self._t(self.store.control_request, "approval", run_id=run_id, body=body)

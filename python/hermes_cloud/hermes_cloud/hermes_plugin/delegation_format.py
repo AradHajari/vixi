@@ -48,7 +48,7 @@ def offload(run_id: str, member_id: str, text: str, home: Path | None = None) ->
 
 def _parse_json(text: str) -> Any:
     try:
-        from tools.delegation_output_schema import extract_json_candidate
+        from agent.subagents.output_schema import extract_json_candidate
         text = extract_json_candidate(text)
     except Exception:  # noqa: BLE001
         text = text.strip()

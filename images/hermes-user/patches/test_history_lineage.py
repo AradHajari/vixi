@@ -2,9 +2,8 @@
 
     HERMES_AGENT_REPO=<pinned hermes-agent tree> <python with its core deps> -m pytest images/hermes-user/patches/test_history_lineage.py
 
-The patched ``hermes_state_messages.py`` / ``hermes_state_worker_lifecycle.py`` / ``gateway/platforms/api_server.py`` are
-written to a temp dir that shadows the clone on ``sys.path``; everything else is the pinned upstream. ``HISTORY_UNPATCHED=1``
-runs the same tests on the unpatched files (they fail: that is the bug).
+The pinned tree's Python files are copied to a temp dir with p17 / p18 applied (``HISTORY_UNPATCHED=1``: without them,
+the same tests fail: that is the bug) and imported from there; the store is upstream's real SQLite backend.
 """
 from __future__ import annotations
 
@@ -13,7 +12,6 @@ import json
 import os
 import re
 import shutil
-import subprocess
 import sys
 import tempfile
 import types
@@ -23,32 +21,17 @@ import pytest
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import install  # noqa: E402
+import install  # noqa: E402,F401 - the patches import it
 
 REPO = Path(os.environ.get("HERMES_AGENT_REPO") or Path.home() / "dev/hermes-agent-prs")
-FILES = ("hermes_state_messages.py", "hermes_state_worker_lifecycle.py", "hermes_state_compression.py", "gateway/platforms/api_server.py")
-
-
-def _pinned() -> str:
-    return re.search(r"^ARG HERMES_SHA=([0-9a-f]{40})", (HERE.parent / "Dockerfile").read_text(), re.M).group(1)
-
-
-def _source(rel: str) -> str | None:
-    try:
-        return subprocess.run(["git", "-C", str(REPO), "show", f"{_pinned()}:{rel}"], capture_output=True, text=True,
-                              check=True).stdout
-    except (OSError, subprocess.CalledProcessError):
-        return (REPO / rel).read_text(encoding="utf-8") if (REPO / rel).is_file() else None
+LIFECYCLE = "persistence/sqlite/conversation/_store/worker_lifecycle.py"
 
 
 def _shadow_tree() -> Path:
     root = Path(tempfile.mkdtemp(prefix="vixi-p17-"))
-    for rel in FILES:
-        src = _source(rel)
-        if src is None:
-            pytest.skip("hermes-agent tree at the pinned sha not available", allow_module_level=True)
-        (root / rel).parent.mkdir(parents=True, exist_ok=True)
-        (root / rel).write_text(src, encoding="utf-8")
+    shutil.copytree(REPO, root, dirs_exist_ok=True, ignore=lambda d, names: [
+        n for n in names if n in (".git", "node_modules", "tests", "website", "apps", "web", "ui-tui")
+        or (not n.endswith(".py") and not (Path(d) / n).is_dir())])
     if os.environ.get("HISTORY_UNPATCHED") != "1":
         for name in ("p17_history_lineage", "p18_model_lock_provider"):
             spec = importlib.util.spec_from_file_location(name, HERE / f"{name}.py")
@@ -59,18 +42,14 @@ def _shadow_tree() -> Path:
     return root
 
 
-if not (REPO / "hermes_state.py").is_file():
-    pytest.skip("hermes-agent tree not available (HERMES_AGENT_REPO)", allow_module_level=True)
+if not (REPO / LIFECYCLE).is_file():
+    pytest.skip("hermes-agent tree at the pinned sha not available (HERMES_AGENT_REPO)", allow_module_level=True)
 SHADOW = _shadow_tree()
-sys.path[:0] = [str(SHADOW), str(REPO)]
-# gateway/ and gateway/platforms/ are packages in the clone: the shadow api_server.py must win inside them too.
+sys.path.insert(0, str(SHADOW))
 (SHADOW / "home").mkdir()
 os.environ.setdefault("HERMES_HOME", str(SHADOW / "home"))
 hermes_state = pytest.importorskip("hermes_state")
-assert hermes_state.__file__.startswith(str(REPO)), hermes_state.__file__
-import hermes_state_messages  # noqa: E402
-
-assert hermes_state_messages.__file__.startswith(str(SHADOW)), hermes_state_messages.__file__
+assert hermes_state.__file__.startswith(str(SHADOW)), hermes_state.__file__
 
 ROOT = "api_1794217889_94b2e0c7"
 FINAL = "All three files are ready: the Excel data pack, a 25-page PDF report and a 28-slide deck."
@@ -78,11 +57,31 @@ FILES_SHARED = (("f_xlsx", "Canada_Economy_Data_Pack.xlsx", "spreadsheet"), ("f_
                 ("f_pptx", "Canada_Growth_Compact_Slides.pptx", "presentation"))
 
 
+class _DB:
+    """The old ``SessionDB`` verbs these tests speak, over upstream's facade and its store handle."""
+
+    def __init__(self, path: Path) -> None:
+        self.facade = hermes_state.SessionDB(db_path=path)
+        self.store = self.facade._store
+
+    def __getattr__(self, name):
+        return getattr(self.facade, name)
+
+    def resolve_resume_session_id(self, sid: str) -> str:
+        return self.store.lineage.resolve_resume_target(sid)
+
+    def get_compression_tip(self, sid: str) -> str:
+        return self.store.lineage.tip(sid)
+
+    def patch_session_model_config(self, sid: str, patch: dict) -> None:
+        self.store.sessions.patch_model_config(sid, patch)
+
+
 @pytest.fixture()
 def db(tmp_path):
-    d = hermes_state.SessionDB(db_path=tmp_path / "state.db")
+    d = _DB(tmp_path / "state.db")
     yield d
-    d.close()
+    d.facade.close()
 
 
 def _history(db, sid: str) -> dict:
@@ -154,7 +153,7 @@ def test_compression_continuation_is_still_followed(db):
 
 def test_compressed_chat_with_a_running_unmarked_helper_resolves_to_the_continuation(db):
     """The chat compressed while a helper of the ended row (marker lost) was still running and busier than the tip:
-    the compression chain prefers a live child, so without seam 3 it picked the helper."""
+    the compression chain prefers a live child; upstream's ``created_source`` guard (was our seam 3) skips the helper."""
     db.create_session(ROOT, "api_server")
     db.append_message(ROOT, "user", "hello")
     db.create_session("helper_live", "subagent", parent_session_id=ROOT)
@@ -215,9 +214,6 @@ def test_constructor_upsert_still_keeps_existing_config_for_other_rows(db):
 
 def _runtime_check():
     try:
-        import gateway.platforms as platforms
-        # gateway/ is a regular package in the clone: point its platforms package at the shadow copy first.
-        platforms.__path__.insert(0, str(SHADOW / "gateway/platforms"))
         from gateway.platforms import api_server
     except Exception as exc:  # noqa: BLE001 - the gateway needs aiohttp and friends
         pytest.skip(f"gateway.platforms.api_server not importable here: {exc}")

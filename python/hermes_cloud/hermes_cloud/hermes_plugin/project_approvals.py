@@ -101,12 +101,14 @@ def load(tc: Any, session_id: str) -> tuple[str | None, list[dict[str, Any]]]:
     return (proj.get("id") if isinstance(proj, dict) else None), rules_of(payload)
 
 
-def remember(tc: Any, project_id: str, agent: str, ev: dict[str, Any]) -> bool:
+def remember(tc: Any, project_id: str, agent: str, ev: dict[str, Any], answer: dict[str, Any] | None = None) -> bool:
+    """Stores the rule; control needs ``answer``, the person's card answer as the edge signed it (a timer or Auto allow has
+    none, and then nothing is stored)."""
     c = classify(ev)
-    if c is None or not project_id:
+    if c is None or not project_id or not answer:
         return False
     try:
-        status, _ = tc.call("POST", f"/projects/{project_id}/approvals", {"agent": agent, **c})
+        status, _ = tc.call("POST", f"/projects/{project_id}/approvals", {"agent": agent, **c, "answer": answer})
         return 200 <= status < 300
     except Exception:  # noqa: BLE001 - the node still gets allow_session for this run
         log.warning("project approval not stored", exc_info=True)

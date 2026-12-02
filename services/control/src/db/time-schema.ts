@@ -3,7 +3,7 @@
 // Additive only: control runs migrate() at boot next to older user images.
 import { sql } from "drizzle-orm";
 import { bigserial, boolean, date, index, integer, jsonb, pgTable, primaryKey, smallint, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
-import type { Attendee, AutomationAction, CalendarSettings, Trigger } from "@hermes/protocol";
+import type { Attendee, AutomationAction, CalendarSettings, TodoSuggestionDto, Trigger } from "@hermes/protocol";
 import { users } from "./schema";
 
 const ts = (name: string) => timestamp(name, { withTimezone: true, mode: "date" });
@@ -202,6 +202,10 @@ export const todos = pgTable("todos", {
   automationId: uuid("automation_id"),
   sessionId: text("session_id"),
   runStatus: text("run_status"),
+  /** The personal agent that owns it (0099); null = the main Vixi (assignee vixi) or the person. No FK: user_agents is declared below. */
+  agentId: uuid("agent_id"),
+  /** One line from the run that worked on it (0099). */
+  runSummary: text("run_summary"),
   sourceSessionId: text("source_session_id"),
   memberId: text("member_id"),
   carriedOver: boolean("carried_over").notNull().default(false),
@@ -217,7 +221,53 @@ export const todos = pgTable("todos", {
   index("todos_list_idx").on(t.listId, t.sortKey),
   index("todos_planned_idx").on(t.userId, t.plannedFor),
   uniqueIndex("todos_list_provider_uq").on(t.listId, t.providerTaskId),
+  index("todos_ai_open_idx").on(t.userId).where(sql`${t.assignee} = 'vixi' and ${t.doneAt} is null and ${t.deletedAt} is null`),
 ]);
+
+/** Changes to the list the AI proposes on its own (0099, docs/AGENTS.md §2). Open until the person accepts or dismisses. */
+export const todoSuggestions = pgTable("todo_suggestions", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: owner(),
+  kind: text("kind", { enum: ["add", "update", "complete", "delete"] }).notNull(),
+  todoId: uuid("todo_id"),
+  title: text("title").notNull().default(""),
+  fields: jsonb("fields").$type<TodoSuggestionDto["fields"]>().notNull().default({}),
+  reason: text("reason").notNull().default(""),
+  agentId: uuid("agent_id"),
+  sessionId: text("session_id"),
+  status: text("status", { enum: ["open", "accepted", "dismissed"] }).notNull().default("open"),
+  decidedAt: ts("decided_at"),
+  createdAt: createdAt(),
+}, (t) => [index("todo_suggestions_user_idx").on(t.userId, t.status, t.createdAt)]);
+
+// ── Personal agents (0099, docs/AGENTS.md; services/user-agents) ──────────────
+
+export const userAgents = pgTable("user_agents", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: owner(),
+  name: text("name").notNull(),
+  emoji: text("emoji").notNull().default("🤖"),
+  color: text("color"),
+  role: text("role").notNull().default(""),
+  instructions: text("instructions").notNull().default(""),
+  state: text("state", { enum: ["active", "paused"] }).notNull().default("active"),
+  mode: text("mode", { enum: ["manual", "smart", "auto"] }).notNull().default("smart"),
+  checkinMin: integer("checkin_min"),
+  dailyRuns: integer("daily_runs").notNull().default(24),
+  dailyBudgetCents: integer("daily_budget_cents"),
+  node: text("node"),
+  deliver: text("deliver", { enum: ["app", "telegram", "whatsapp", "email"] }).notNull().default("app"),
+  memory: text("memory").notNull().default(""),
+  memoryUpdatedAt: ts("memory_updated_at"),
+  memoryBy: text("memory_by", { enum: ["user", "agent"] }),
+  /** Local day (YYYY-MM-DD) the "daily limit reached" push last went out: one per day. */
+  capNotifiedOn: date("cap_notified_on"),
+  createdBy: text("created_by", { enum: ["user", "agent"] }).notNull().default("user"),
+  sourceSessionId: text("source_session_id"),
+  deletedAt: ts("deleted_at"),
+  createdAt: createdAt(),
+  updatedAt: updatedAt(),
+}, (t) => [index("user_agents_user_idx").on(t.userId)]);
 
 // ── Automations (lane B services) ─────────────────────────────────────────────
 
@@ -251,10 +301,22 @@ export const automations = pgTable("automations", {
   legacyJobId: text("legacy_job_id"),
   secretHash: text("secret_hash"),
   error: text("error"),
+  /** The personal agent this routine (or carrier) belongs to (0099). */
+  agentId: uuid("agent_id"),
+  /**
+   * A carrier row no list shows (0099): `agent` = one per agent (its check-ins, task and message runs), `tasks` = one per
+   * person (todos handed to the main Vixi). Never counted against the plan's automation limit.
+   */
+  system: text("system", { enum: ["agent", "tasks"] }),
+  /** Paused because its agent was paused (0099): resuming the agent resumes it. */
+  heldByAgent: boolean("held_by_agent").notNull().default(false),
   deletedAt: ts("deleted_at"),
   createdAt: createdAt(),
   updatedAt: updatedAt(),
-}, (t) => [index("automations_user_idx").on(t.userId, t.state), index("automations_next_idx").on(t.nextRunAt), uniqueIndex("automations_legacy_uq").on(t.userId, t.legacyJobId)]);
+}, (t) => [index("automations_user_idx").on(t.userId, t.state), index("automations_next_idx").on(t.nextRunAt), uniqueIndex("automations_legacy_uq").on(t.userId, t.legacyJobId), index("automations_agent_idx").on(t.agentId),
+  // One carrier per agent and one tasks carrier per person (docs/AGENTS.md §0).
+  uniqueIndex("automations_agent_carrier_uq").on(t.agentId).where(sql`${t.system} = 'agent' and ${t.deletedAt} is null`),
+  uniqueIndex("automations_tasks_carrier_uq").on(t.userId).where(sql`${t.system} = 'tasks' and ${t.deletedAt} is null`)]);
 
 export const automationRuns = pgTable("automation_runs", {
   id: uuid("id").primaryKey().defaultRandom(),

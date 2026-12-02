@@ -152,7 +152,8 @@ def test_every_upstream_context_full_copy_maps_to_context_full():
 @needs_tree
 def test_upstream_summary_shape_matches():
     src = (REPO / "agent/context_compressor.py").read_text(encoding="utf-8")
-    assert f'_SUMMARY_END_MARKER = "{END}"' in src
+    turns = (REPO / "session_rules/turns.py").read_text(encoding="utf-8")   # the marker moved here in v0.23.x
+    assert f'_SUMMARY_END_MARKER = "{END}"' in turns
     assert "avoid repeating it:" in src and '"## Historical Task Snapshot"' in src
     assert "## User Messages (verbatim" in src and "## Context Recovery" in src
     assert "Recovered from a deterministic fallback" in src

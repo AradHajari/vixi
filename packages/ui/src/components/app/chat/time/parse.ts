@@ -5,8 +5,8 @@
 import type { Attendee, AutomationDto, EventDto, FindTimeSlot, PlanDayProposal, TodoDto, ToolCall } from "@hermes/client";
 import { unwrapUntrusted } from "@hermes/client";
 
-export const TIME_TOOL_RE = /^(calendar|todo|automation)_[a-z_]+$/;
-/** A Calendar / Todos / Automations agent tool. `todo_list` (and bare `todo`) is upstream's plan tool, never ours; reads are `todo_view`. */
+export const TIME_TOOL_RE = /^(calendar|todo|automation|agent)_[a-z_]+$/;
+/** A Calendar / Todos / Automations / Agents (`agent_manage`) agent tool. `todo_list` (and bare `todo`) is upstream's plan tool, never ours; reads are `todo_view`. */
 export function isTimeTool(name: string): boolean {
   const n = name.replace(/^mcp_[a-z0-9]+_/, "");
   return n !== "todo_list" && TIME_TOOL_RE.test(n);
@@ -66,12 +66,19 @@ export function asTodo(v: unknown): TodoDto | null {
     // A brief only says `done`; the time is unknown, "now" keeps the checkbox ticked.
     doneAt: str(o.doneAt) ?? (o.done === true ? new Date().toISOString() : null),
     sortKey: str(o.sortKey) ?? "", parentId: str(o.parentId), recurrence: str(o.recurrence),
-    assignee: o.assignee === "vixi" ? "vixi" : "me", sessionId: str(o.sessionId), automationId: str(o.automationId),
+    // Who owns it and how its work is going (docs/AGENTS.md §5): briefs say `status` and `result`, and name the agent in `agent`.
+    assignee: o.assignee === "vixi" || !!str(o.agentId) || !!str(o.agent) ? "vixi" : "me", agentId: str(o.agentId),
+    runStatus: runStatusOf(o.runStatus ?? o.status), runSummary: str(o.runSummary) ?? str(o.result),
+    sessionId: str(o.sessionId), automationId: str(o.automationId),
     createdBy: o.createdBy === "user" ? "user" : "agent", carriedOver: o.carriedOver === true,
     syncState: (str(o.syncState) ?? "synced") as TodoDto["syncState"], provider: (o.provider as TodoDto["provider"] | undefined) ?? "vixi",
     updatedAt: str(o.updatedAt) ?? "",
   };
 }
+const RUN_STATUSES = ["queued", "running", "needs_input", "done", "failed"] as const;
+const runStatusOf = (v: unknown): TodoDto["runStatus"] => ((RUN_STATUSES as readonly unknown[]).includes(v) ? (v as TodoDto["runStatus"]) : null);
+/** The agent's name a todo brief carries (`agent`), for when the card has no id to look the agent up by. */
+export const briefAgentName = (t: TodoDto): string | null => str((t as unknown as { agent?: unknown }).agent);
 // Automation briefs carry no trigger/action, so they fail this and the card loads the stored automation instead.
 const asAuto = (v: unknown): AutomationDto | null => { const o = obj(v); return o && typeof o.id === "string" && typeof o.name === "string" && obj(o.trigger) && obj(o.action) ? (o as unknown as AutomationDto) : null; };
 
@@ -88,7 +95,8 @@ export type CardHint =
   | { kind: "event"; id: string; changeId?: string; deleted?: boolean }
   | { kind: "events"; from?: string; to?: string }
   | { kind: "find_time"; durationMin?: number; attendees?: string[] }
-  | { kind: "todo"; id: string; changeId?: string }
+  | { kind: "todo"; id: string; changeId?: string; deleted?: boolean }
+  | { kind: "todo_suggestions"; ids: string[] }
   | { kind: "todos"; view?: string; listId?: string }
   | { kind: "plan_day"; date?: string }
   | { kind: "automation"; id: string; changeId?: string; deleted?: boolean }
@@ -136,6 +144,19 @@ export function deletedOf(c: ToolCall, r: unknown): { id: string; title: string;
   const title = (d?.title ?? a.title) as string | undefined;
   if (!id && !title) return null;
   return { id: id ?? "", title: title ?? "", start: (d?.start as string | undefined) ?? undefined, end: (d?.end as string | undefined) ?? undefined };
+}
+
+/** The title of the todo a todo_delete result names ({deleted: {...}} or {todo}), else what the args said. */
+export function deletedTodoTitle(c: ToolCall, r: unknown): string {
+  const o = obj(r);
+  const d = obj(o?.deleted) ?? obj(o?.todo);
+  return str(d?.title) ?? str(c.args?.title) ?? "";
+}
+/** The suggestion ids a todo_suggest result carries (`card.ids`, else `ids` or `suggestions[].id`). */
+export function suggestionIdsOf(r: unknown): string[] {
+  const o = obj(r);
+  const raw = obj(o?.card)?.ids ?? o?.ids ?? (Array.isArray(o?.suggestions) ? (o.suggestions as unknown[]).map((s) => obj(s)?.id) : []);
+  return Array.isArray(raw) ? raw.filter((x): x is string => typeof x === "string" && !!x) : [];
 }
 
 /** Undo is offered for a day after the call (the server keeps changes 30 days; the chat promise is 24 h). */

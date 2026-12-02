@@ -1,18 +1,18 @@
 /* Media finder cards (media-cards.tsx): live download card, inline players, where-to-watch card. Spans laid out as
-   blocks so they may sit inside a markdown paragraph. */
+   blocks so they may sit inside a markdown paragraph. Soft fills in the thread's paper, capsule actions, no lines. */
 .mc-card, .mc-done, .mc-title-card { display: flex; flex-direction: column; gap: 8px; width: min(100%, 560px); margin: 4px 0; }
-.mc-card { padding: 12px 14px; border-radius: 14px; background: var(--hover); line-height: 1.35; }
-.mc-card[data-state="failed"], .mc-card[data-state="cancelled"] { background: var(--surface-2); }
-.mc-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.mc-card { padding: 14px 16px; border-radius: var(--r-lg); background: var(--hover); line-height: 1.35; }
+/* Scoped to the card: the helper chat's header strip (chat/team/member.css) is also called .mc-head. */
+.mc-card > .mc-head { position: static; display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 0; padding: 0; background: none; }
 .mc-title { flex: 1; min-width: 0; font-size: var(--fs-14); font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mc-meta { font-size: var(--fs-12); color: var(--faint-text); font-variant-numeric: tabular-nums; }
 .mc-error { color: var(--danger-text); white-space: normal; }
 .mc-hint { font-size: var(--fs-12); color: var(--muted); }
-.mc-cancel { flex: none; height: 28px; padding: 0 10px; border-radius: var(--r-xs); font-size: var(--fs-13); color: var(--muted); }
+.mc-cancel { flex: none; height: 28px; padding: 0 12px; border-radius: var(--r-full); font-size: var(--fs-13); font-weight: 500; color: var(--muted); transition: background-color var(--t-1) ease, color var(--t-1) ease; }
 .mc-cancel:hover { background: var(--pressed); color: var(--text); }
 .mc-cancel:disabled { opacity: 0.5; }
 
-.mc-bar { position: relative; display: block; height: 6px; border-radius: var(--r-full); background: var(--surface-3); overflow: hidden; }
+.mc-bar { position: relative; display: block; height: 6px; border-radius: var(--r-full); background: var(--pressed); overflow: hidden; }
 .mc-bar-fill { position: absolute; inset-block: 0; inset-inline-start: 0; display: block; border-radius: inherit; background: var(--accent); transition: width var(--t-3) var(--ease-out); }
 .mc-bar[data-indeterminate] .mc-bar-fill { width: 30%; animation: mc-slide 1.4s ease-in-out infinite; }
 @keyframes mc-slide { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
@@ -20,21 +20,22 @@
 
 .mc-play-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .mc-play { display: inline-flex; align-items: center; justify-content: center; align-self: flex-start; height: 32px; padding: 0 14px; border-radius: var(--r-full);
-  background: var(--accent); color: var(--on-accent, #fff); font-size: var(--fs-13); font-weight: 600; text-decoration: none; }
-.mc-play:hover { filter: brightness(1.08); }
+  background: var(--accent); color: var(--accent-fg); font-size: var(--fs-13); font-weight: 600; text-decoration: none; transition: background-color var(--t-1) ease, transform var(--t-2) var(--ease-spring); }
+.mc-play:hover { background: var(--accent-strong); }
+.mc-play:active { transform: scale(0.96); }
 .mc-link-btn { margin-inline-start: 6px; font-size: var(--fs-12); color: var(--accent-strong, var(--accent)); text-decoration: underline; text-underline-offset: 2px; }
 .mc-credits { font-size: var(--fs-12); color: var(--faint-text); }
 .mc-credits a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
-.mc-video { display: block; width: 100%; max-height: min(70dvh, 520px); border-radius: 12px; background: #000; }
+.mc-video { display: block; width: 100%; max-height: min(70dvh, 520px); border-radius: var(--r-md); background: var(--stage-bg); }
 .mc-audio { display: block; width: 100%; }
-.mc-player-wait { display: grid; place-items: center; min-height: 40px; font-size: var(--fs-12); color: var(--muted); border-radius: 12px; background: var(--surface-2); }
+.mc-player-wait { display: grid; place-items: center; min-height: 40px; font-size: var(--fs-12); color: var(--muted); border-radius: var(--r-md); background: var(--hover); }
 .mc-player-wait.is-video { aspect-ratio: 16 / 9; }
 .mc-player-error { font-size: var(--fs-12); color: var(--danger-text); }
 .mc-done .md-files { display: flex; flex-wrap: wrap; gap: 8px; }
 
-.mc-title-card { flex-direction: row; align-items: flex-start; gap: 14px; padding: 12px; border-radius: 16px; background: var(--hover); }
-.mc-cover { flex: none; display: grid; place-items: center; width: 104px; aspect-ratio: 2 / 3; border-radius: 10px; overflow: hidden; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--hairline); }
+.mc-title-card { flex-direction: row; align-items: flex-start; gap: 14px; padding: 12px; border-radius: var(--r-lg); background: var(--hover); }
+.mc-cover { flex: none; display: grid; place-items: center; width: 104px; aspect-ratio: 2 / 3; border-radius: var(--r-md); overflow: hidden; background: var(--surface); box-shadow: var(--e-1); }
 .mc-cover[data-kind="music"] { aspect-ratio: 1; }
 .mc-cover img { width: 100%; height: 100%; object-fit: cover; }
 .mc-cover-empty { font-size: 32px; font-weight: 700; color: var(--faint-text); }
@@ -45,10 +46,11 @@
 .mc-where { margin-top: 4px; font-size: var(--fs-12); font-weight: 600; color: var(--text); }
 .mc-providers { display: flex; flex-wrap: wrap; gap: 6px; }
 .mc-provider { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: var(--r-full); font-size: var(--fs-12); color: var(--text);
-  background: var(--surface); box-shadow: inset 0 0 0 1px var(--hairline); text-decoration: none; }
-.mc-provider:hover { background: var(--pressed); }
+  background: var(--surface); box-shadow: var(--e-1); text-decoration: none; transition: box-shadow var(--t-2) var(--ease-out), transform var(--t-2) var(--ease-spring); }
+.mc-provider:hover { box-shadow: var(--e-2); }
+.mc-provider:active { transform: scale(0.96); }
 .mc-trailer { display: flex; flex-direction: column; gap: 4px; }
-.mc-trailer iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; background: #000; }
+.mc-trailer iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--r-md); background: var(--stage-bg); }
 @media (max-width: 480px) {
   .mc-title-card { flex-direction: column; }
   .mc-cover { width: 96px; }

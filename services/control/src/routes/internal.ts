@@ -400,6 +400,11 @@ export function internalRoutes(app: FastifyInstance, ctx: Ctx, hooks: AuthHooks)
     return r;
   });
 
+  app.post("/internal/edge/tunnel-check", edge, async (req) => {
+    const b = parse(z.object({ tunnels: z.array(z.object({ userId: z.string().min(1).max(100), tokenHash: z.string().regex(/^[0-9a-f]{64}$/) })).max(1000) }), req.body);
+    return { valid: await ctx.orchestrator.tunnelCheck(b.tunnels) };
+  });
+
   app.post("/internal/edge/wake", edge, async (req) => {
     const b = parse(z.object({ userId: z.string().uuid() }), req.body);
     return ctx.orchestrator.wake(b.userId, "edge");

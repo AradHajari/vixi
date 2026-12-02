@@ -28,9 +28,9 @@ import { isTimeTool } from "./time/parse";
 import { INTEGRATION_TOOLS } from "../../integrations/parse";
 import { StatusMark, ToolGlyph, UiGlyph } from "./tool-icons";
 // Split out of the first load (sf3-bundle): only some tool groups show these cards.
-const DelegationCard = lazyPart(async () => (await import("../code/cards")).DelegationCard, <Skeleton className="h-16 w-full rounded-[12px]" />);
-const TimeCards = lazyPart(async () => (await import("./time")).TimeCards, <Skeleton className="h-24 w-full rounded-[12px]" />);
-const IntegrationCards = lazyPart(async () => (await import("../../integrations")).IntegrationCards, <Skeleton className="h-24 w-full rounded-[12px]" />);
+const DelegationCard = lazyPart(async () => (await import("../code/cards")).DelegationCard, <Skeleton className="h-16 w-full rounded-[var(--r-lg)]" />);
+const TimeCards = lazyPart(async () => (await import("./time")).TimeCards, <Skeleton className="h-24 w-full rounded-[var(--r-lg)]" />);
+const IntegrationCards = lazyPart(async () => (await import("../../integrations")).IntegrationCards, <Skeleton className="h-24 w-full rounded-[var(--r-lg)]" />);
 installSharedClock();   // one page clock for every endless working animation (lib/shared-clock.ts)
 
 /** The tool card's Watch / View. A running cloud-browser step opens the live pane first, so the sheet shows the live

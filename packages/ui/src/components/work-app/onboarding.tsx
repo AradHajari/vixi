@@ -39,7 +39,7 @@ export function Onboarding() {
       <div className="page vx-route">
         <p className="text-xs font-medium text-faint-text text-balance !leading-snug" data-testid="onboarding-plan">{t("progress", { plan: planName, step: at + 1, total: STEPS.length })}</p>
         <div className="mt-3 grid grid-cols-5 gap-1.5" aria-hidden>
-          {STEPS.map((x, i) => <span key={x} className={cx("h-1 rounded-full transition-colors", i < at ? "bg-[var(--fill)]" : i === at ? "bg-accent" : "bg-[var(--pressed)]")} />)}
+          {STEPS.map((x, i) => <span key={x} className={cx("h-1 rounded-full transition-colors", i < at ? "bg-accent" : i === at ? "bg-accent/50" : "bg-[var(--pressed)]")} />)}
         </div>
         <ol className="sr-only">{STEPS.map((x, i) => <li key={x} aria-current={i === at ? "step" : undefined}>{t(`steps.${x}`)}</li>)}</ol>
         <div className="mt-8" data-testid={`onboarding-step-${at + 1}`}>

@@ -344,12 +344,12 @@ function History({ a }: { a: AutomationDto }) {
   );
 }
 
-/** One choice of a radio group, drawn as the system's filter chip (outlined at rest, ink when picked). */
+/** One choice of a radio group, drawn as the system's filter chip (a soft fill at rest, the accent tint when picked). */
 function Chip({ label, on, onPress }: { label: string; on: boolean; onPress: () => void }) {
   return (
     <Press onPress={onPress} role="radio" selected={on} checked={on} accessibilityLabel={label} hitSlop={hitSlopFor(height.chip)}
-      style={[ui.filterChip, on && { backgroundColor: colors.fill, borderColor: colors.fill }]}>
-      <Text style={[ui.chipText, { color: on ? colors.fillFg : colors.textDim }]} numberOfLines={1} maxFontSizeMultiplier={CHROME_MAX_SCALE}>{label}</Text>
+      style={[ui.filterChip, on && { backgroundColor: colors.accentSoft }]}>
+      <Text style={[ui.chipText, { color: on ? colors.accentStrong : colors.text }]} numberOfLines={1} maxFontSizeMultiplier={CHROME_MAX_SCALE}>{label}</Text>
     </Press>
   );
 }

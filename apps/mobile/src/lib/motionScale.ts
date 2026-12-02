@@ -11,8 +11,8 @@ export const motionScale = {
   spring: { damping: 14, stiffness: 260, mass: 0.8 },
   sheet: { damping: 28, stiffness: 300, mass: 0.9 },
   press: { damping: 20, stiffness: 400 },
-  /** Press scale: 0.97 for buttons and rows, 0.92 for round icon controls. */
-  pressScale: 0.97, pressScaleRound: 0.92,
+  /** Press scale: 0.96 for buttons and chips, 0.9 for round icon controls. */
+  pressScale: 0.96, pressScaleRound: 0.9,
   /** List items arrive 40 ms apart, capped at 8. */
   stagger: 40,
 } as const;

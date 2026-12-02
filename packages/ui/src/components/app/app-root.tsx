@@ -568,8 +568,10 @@ export function AppRoot({ children }: { children: ReactNode }) {
           } else if (f.kind === "automation.run") {
             // A finished automation run (TIME.md §6): a toast with Open while the app is in front; silent runs say nothing.
             const r = f.body as { status?: string; name?: string; summary?: string | null; sessionId?: string | null } | null;
+            // A toast is a glance: one short line of the result, the rest is behind Open (agents report often, docs/AGENTS.md).
+            const brief = (x: string) => { const one = x.replace(/\s+/g, " ").trim(); return one.length > 140 ? `${one.slice(0, 139).trimEnd()}…` : one; };
             if (r && (r.status === "ok" || r.status === "needs_input" || r.status === "failed") && document.visibilityState === "visible") {
-              const text = r.status === "needs_input" ? trRef.current("automationNeedsYou", { name: r.name ?? "Vixi" }) : r.status === "failed" ? trRef.current("automationFailed", { name: r.name ?? "Vixi" }) : r.summary ? `${r.name ?? "Vixi"}: ${r.summary}` : trRef.current("automationDone", { name: r.name ?? "Vixi" });
+              const text = r.status === "needs_input" ? trRef.current("automationNeedsYou", { name: r.name ?? "Vixi" }) : r.status === "failed" ? trRef.current("automationFailed", { name: r.name ?? "Vixi" }) : r.summary ? `${r.name ?? "Vixi"}: ${brief(r.summary)}` : trRef.current("automationDone", { name: r.name ?? "Vixi" });
               toast(text, r.status === "failed" ? "error" : "success", r.sessionId ? { key: "automation-run", action: { label: trRef.current("open"), onClick: () => routerRef.current.push(`/app?s=${encodeURIComponent(r.sessionId!)}`) } } : { key: "automation-run" });
             }
           } else if (f.kind === "billing" && !isSelfHosted()) {

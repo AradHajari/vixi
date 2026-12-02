@@ -44,8 +44,8 @@ from typing import Any, Optional
 log = logging.getLogger("agent.vixi_async_delivery")
 
 KINDS = ("async_delegation_complete", "hidden")
-CLAIM_LEASE_S = 300.0                 # tools.async_delegation._CLAIM_LEASE_S
-MAX_AGE_S = 48 * 3600.0               # tools.async_delegation._MAX_COMPLETION_REPLAY_AGE_S: older rows are the gateway's to drop
+CLAIM_LEASE_S = 300.0                 # agent.subagents.background._CLAIM_LEASE_S
+MAX_AGE_S = 48 * 3600.0               # agent.subagents.background._MAX_COMPLETION_REPLAY_AGE_S: older rows are the gateway's to drop
 MAX_PER_POINT = 8                     # results taken at one safe point (the rest wait for the next one)
 
 _LINEAGE_SQL = """WITH RECURSIVE lineage(id) AS (SELECT ? UNION
@@ -74,10 +74,11 @@ def held_for_turn(evt: Any, session_id: str, exc: BaseException) -> bool:
     if not enabled() or not isinstance(evt, dict) or evt.get("type") != "async_delegation":
         return False
     try:
-        from hermes_state_errors import SessionTurnLeaseLostError
+        from persistence.core.errors import TurnLeaseLost
+        from persistence.sqlite._state.errors import SessionTurnLeaseLostError
     except Exception:  # noqa: BLE001
         return False
-    if not isinstance(exc, SessionTurnLeaseLostError):
+    if not isinstance(exc, (TurnLeaseLost, SessionTurnLeaseLostError)):
         return False
     log.info("Async delegation %s for session %s held for the running turn (it takes it at its next safe point)",
              evt.get("delegation_id") or "?", session_id)
@@ -95,7 +96,7 @@ def at_turn_start(agent: Any, lease: Any, history: Optional[list]) -> Optional[l
         if not new:
             return history
         have = {_delegation_of(m) for m in history if isinstance(m, dict)}
-        fresh = agent._session_db.get_messages_as_conversation(agent.session_id)
+        fresh = _conversation(agent._session_db, str(agent.session_id))
         tail = [m for m in fresh if isinstance(m, dict) and m.get("role") == "user" and m.get("display_kind") in KINDS
                 and _delegation_of(m) in new and _delegation_of(m) not in have]
         return list(history) + tail
@@ -144,14 +145,24 @@ def _owns(agent: Any, lease: Any) -> bool:
 def _db_path(agent: Any) -> Optional[Path]:
     """The ledger's state.db, only when it is the chat's own store (one profile scope)."""
     try:
-        from tools.async_delegation import _db_path as ledger_path
-        ledger = Path(ledger_path())
-        own = getattr(agent._session_db, "db_path", None)
-        if own is not None and Path(own).resolve() != ledger.resolve():
+        from persistence_assembly import profile_scope, store_location
+        ledger = store_location(profile_scope())
+        own_scope = getattr(agent._session_db, "scope", None)
+        own = store_location(own_scope) if own_scope is not None else getattr(agent._session_db, "db_path", None)
+        if ledger is None or (own is not None and Path(own).resolve() != Path(ledger).resolve()):
             return None
-        return ledger if ledger.exists() else None
+        return Path(ledger) if Path(ledger).exists() else None
     except Exception:  # noqa: BLE001
         return None
+
+
+def _conversation(db: Any, session_id: str) -> list:
+    """The chat's stored conversation as replay dicts (the storage interface, or a legacy SessionDB)."""
+    messages = getattr(db, "messages", None)
+    if messages is not None and hasattr(messages, "read_conversation"):
+        from persistence.conversation.messages import ConversationRequest
+        return [m.as_openai_message() for m in messages.read_conversation(session_id, ConversationRequest())]
+    return db.get_messages_as_conversation(session_id)
 
 
 def _read(path: Path) -> sqlite3.Connection:
@@ -214,8 +225,8 @@ def _already_in_chat(path: Path, lineage: list[str], delegation_id: str) -> bool
 
 def _row(evt: dict) -> Optional[tuple[str, dict]]:
     """``(text, display metadata)`` exactly as the gateway's api_server delivery writes them."""
-    from tools.delegation_redaction import redact_completion_event
-    from tools.process_registry_notifications import format_process_notification, should_surface_notification
+    from agent.subagents.redaction import redact_completion_event
+    from agent.completion_notices.rendering import format_process_notification, should_surface_notification
     evt = redact_completion_event(evt)
     if not should_surface_notification(evt):
         return None     # the gateway settles suppressed noise itself
@@ -231,7 +242,7 @@ def _deliver(agent: Any, where: str, write) -> set[str]:
     pending, lineage, path = _pending(agent)
     if not pending or path is None:
         return set()
-    from tools import async_delegation as ad
+    from agent.subagents import background as ad
     written: set[str] = set()
     for delegation_id, evt in pending:
         claim_id = f"vixi-turn:{os.getpid()}:{uuid.uuid4().hex}"
@@ -268,12 +279,14 @@ def _deliver(agent: Any, where: str, write) -> set[str]:
 def _write(agent: Any, lease: Any, session_id: str, text: str, meta: dict) -> bool:
     """Append the delivery row under the turn's own lease (the writer's lineage dedupe runs in the same txn)."""
     db = agent._session_db
+    lineage = getattr(db, "lineage", None)
     try:
-        resolved = db.resolve_resume_session_id(session_id)
+        resolved = lineage.resolve_resume_target(session_id) if lineage is not None else db.resolve_resume_session_id(session_id)
         session_id = str(resolved or session_id)
     except Exception:  # noqa: BLE001
         pass
-    db.append_delegation_delivery(session_id, text, meta, turn_lease_holder=lease.holder)
+    from persistence.conversation.messages import DelegationDelivery
+    db.messages.append_delegation_delivery(session_id, DelegationDelivery(text, meta), turn_lease_holder=lease.holder)
     return True
 
 

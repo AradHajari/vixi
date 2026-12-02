@@ -187,7 +187,7 @@ export async function addTodo(input: TodoInput): Promise<TodoDto | null> {
     id, listId: list?.id ?? input.listId ?? "", title: input.title, notes: input.notes ?? null, dueDate: input.dueDate ?? null, dueAt: input.dueAt ?? null,
     plannedFor: input.plannedFor ?? null, scheduledEventId: null, priority: input.priority ?? 0, doneAt: null,
     sortKey: first ? keyBetween(null, first.sortKey) : keyBetween(null, null), parentId: null, recurrence: null, assignee: input.assignee ?? "me",
-    sessionId: null, automationId: null, createdBy: "user", carriedOver: false, syncState: "pending", provider: list?.provider ?? "vixi", updatedAt: new Date().toISOString(),
+    sessionId: null, automationId: null, agentId: input.agentId ?? null, createdBy: "user", carriedOver: false, syncState: "pending", provider: list?.provider ?? "vixi", updatedAt: new Date().toISOString(),
   };
   dispatch({ t: "todo.optimistic", id, after: draft });
   try {

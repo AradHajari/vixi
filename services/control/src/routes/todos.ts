@@ -8,7 +8,10 @@ import { userAuth } from "../lib/auth";
 import { parse } from "../lib/validate";
 import * as todos from "../services/todos";
 import { syncUser } from "../services/todos/sync";
+import * as suggestions from "../services/todos/suggestions";
 import { wireAutomations } from "../services/automations";
+import { runTodoNow } from "../services/user-agents/tasks";
+import { wireUserAgents } from "../services/user-agents/wire";
 
 export const TimeBlockBody = z.object({
   start: z.string().datetime({ offset: true }), end: z.string().datetime({ offset: true }).optional(),
@@ -18,6 +21,7 @@ const USER = { actor: "user" as const };
 
 export function todoRoutes(app: FastifyInstance, ctx: Ctx, hooks: AuthHooks) {
   wireAutomations(); // todo triggers, undo handlers, calendar hooks (runtime, not at import)
+  wireUserAgents(); // tasks handed to Vixi or an agent start their background run (docs/AGENTS.md §2)
   const pre = { preHandler: hooks.requireUser };
   const uid = (req: { auth: { user: { id: string } } | null }) => userAuth(req).user.id;
 
@@ -29,6 +33,11 @@ export function todoRoutes(app: FastifyInstance, ctx: Ctx, hooks: AuthHooks) {
   app.post("/v1/todos/reorder", pre, async (req) => todos.reorderTodo(ctx, uid(req), parse(ReorderBody, req.body), USER));
   app.post<{ Params: { id: string } }>("/v1/todos/:id/schedule", pre, async (req, reply) => reply.status(201).send(await todos.timeBlock(ctx, uid(req), req.params.id, parse(TimeBlockBody, req.body), USER)));
   app.post("/v1/todos/plan-day", pre, async (req) => todos.planDay(ctx, uid(req), parse(PlanDayBody, req.body)));
+  // AI-owned tasks: start / retry the work, and the changes the AI proposed on its own (docs/AGENTS.md §2).
+  app.post<{ Params: { id: string } }>("/v1/todos/:id/run", pre, async (req) => runTodoNow(ctx, uid(req), req.params.id));
+  app.get("/v1/todos/suggestions", pre, async (req) => ({ suggestions: await suggestions.listSuggestions(ctx, uid(req)) }));
+  app.post<{ Params: { id: string } }>("/v1/todos/suggestions/:id/accept", pre, async (req) => suggestions.acceptSuggestion(ctx, uid(req), req.params.id));
+  app.post<{ Params: { id: string } }>("/v1/todos/suggestions/:id/dismiss", pre, async (req) => suggestions.dismissSuggestion(ctx, uid(req), req.params.id));
 
   app.get("/v1/todo-lists", pre, async (req) => ({ lists: await todos.listLists(ctx, uid(req)) }));
   app.post("/v1/todo-lists", pre, async (req, reply) => reply.status(201).send(await todos.createList(ctx, uid(req), parse(TodoListInput, req.body))));

@@ -60,7 +60,7 @@ export function JsonView({ value, label }: { value: unknown; label?: string }) {
   const [all, setAll] = useState(false);
   const long = lines > 14;
   return (
-    <div className="card min-w-0 overflow-hidden">
+    <div className="min-w-0 overflow-hidden rounded-[14px] bg-surface-2">
       {label && (
         <div className="ct-json-head">
           <span>{label}</span>
@@ -69,7 +69,7 @@ export function JsonView({ value, label }: { value: unknown; label?: string }) {
       )}
       <div className={cx("relative", long && !all && "max-h-[280px] overflow-hidden")}>
         <pre className="ct-json">{typeof value === "string" ? text : highlight(text)}</pre>
-        {long && !all && <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-surface to-transparent" />}
+        {long && !all && <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-surface-2 to-transparent" />}
       </div>
       {long && (
         <button type="button" className="ct-json-more" onClick={() => setAll((v) => !v)} aria-expanded={all}>
@@ -246,7 +246,7 @@ export function MemoryLines({ call }: { call: ToolCall }) {
   const lines = raw.map((x) => (typeof x === "string" ? x : str(obj(x)?.content) ?? str(obj(x)?.text) ?? "")).filter(Boolean);
   if (!added && !lines.length) return call.status === "running" ? <Empty>{t("checkingMemory")}</Empty> : <JsonFallback call={call} />;
   return (
-    <div className="card flex flex-col gap-2 p-4">
+    <div className="flex flex-col gap-2 rounded-[14px] bg-[var(--hover)] p-4">
       <p className="text-fs-13 font-medium text-muted">{added ? t("savedMemory") : t("remembers")}</p>
       <ul className="flex flex-col gap-1">
         {(added ? [added] : lines).map((l, i) => (
@@ -461,8 +461,9 @@ export function ToolDetail({ call, turnCalls, live, onOpenBrowser }: { call: Too
   }
   // The browser and computer views draw their own picture; don't show it twice.
   const images = d.category === "browser" || (computer && call.result?.screenshotFile) ? [] : call.result?.images ?? [];
+  // 1 px at the end: the step's fold clips what overflows it, and a card draws its edge outside its own box.
   return (
-    <div className="flex min-w-0 flex-col gap-2">
+    <div className="flex min-w-0 flex-col gap-2 pe-px">
       {body}
       <ResultImages images={images} />
       {call.error && (

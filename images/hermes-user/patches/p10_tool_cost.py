@@ -16,8 +16,8 @@ from pathlib import Path
 
 from install import edit, must_contain
 
-PROMPT = "tools/approval_prompt.py"
-HANDLERS = "tools/mcp_tool_handlers.py"
+PROMPT = "approval/prompt.py"
+HANDLERS = "tools/mcp/handlers.py"
 
 SIG_OLD = "                                remember_key: str | None = None) -> str:\n"
 SIG_NEW = "                                remember_key: str | None = None, cost: dict | None = None) -> str:\n"

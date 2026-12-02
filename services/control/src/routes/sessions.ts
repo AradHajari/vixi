@@ -5,7 +5,7 @@ import type { Ctx } from "../context";
 import type { AuthHooks } from "../lib/auth";
 import { userAuth } from "../lib/auth";
 import { parse } from "../lib/validate";
-import { listSessions } from "../services/sessions";
+import { listSessions, recentBackgroundSessionIds } from "../services/sessions";
 
 export function sessionRoutes(app: FastifyInstance, ctx: Ctx, hooks: AuthHooks) {
   app.get("/v1/sessions", { preHandler: hooks.requireUser }, async (req, reply) => {
@@ -15,6 +15,9 @@ export function sessionRoutes(app: FastifyInstance, ctx: Ctx, hooks: AuthHooks) 
       workspace: z.union([z.literal("none"), z.string().uuid()]).optional(), // workspaces contract A: filter by workspace
     }), req.query ?? {});
     reply.header("cache-control", "no-store");
-    return { sessions: await listSessions(ctx, userAuth(req).user.id, q.limit, q.device, q.workspace) };
+    const uid = userAuth(req).user.id;
+    // `background`: the run chats of the person's agents (docs/AGENTS.md); clients leave them out of the chat list.
+    const background = await recentBackgroundSessionIds(ctx, uid);
+    return { sessions: await listSessions(ctx, uid, q.limit, q.device, q.workspace), ...(background.length ? { background } : {}) };
   });
 }

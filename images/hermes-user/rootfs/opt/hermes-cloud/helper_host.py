@@ -531,11 +531,11 @@ def main() -> int:
 
     @contextlib.contextmanager
     def human_wait() -> Any:
-        """Upstream's tool deadlines exclude time a person decides (tools.approval_human_wait); its bookkeeping failing
+        """Upstream's tool deadlines exclude time a person decides (approval.human_wait); its bookkeeping failing
         never turns an answer into a block."""
         cm = None
         try:
-            from tools.approval_human_wait import human_wait_window
+            from approval.human_wait import human_wait_window  # tools.approval_human_wait before v0.23.6
             cm = human_wait_window()
             cm.__enter__()
         except Exception:  # noqa: BLE001 - an upstream without it

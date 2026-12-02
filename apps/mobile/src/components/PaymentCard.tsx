@@ -398,7 +398,7 @@ function MethodPicker({ methods, value, onChange, onAdd, loading }: {
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: space(2) }} testID="payment-methods">
       {methods.map((m) => {
         const on = m.id === value;
-        const fg = on ? colors.fillFg : colors.textDim;
+        const fg = on ? colors.accentStrong : colors.text;
         return (
           <Pressable key={m.id} onPress={() => onChange(m.id)} style={[styles.chip, on && styles.chipOn]} testID={`payment-method-${m.last4}`} hitSlop={{ top: 6, bottom: 6 }}
             accessibilityRole="radio" accessibilityState={{ selected: on }} accessibilityLabel={methodLabel(m)}>
@@ -408,8 +408,8 @@ function MethodPicker({ methods, value, onChange, onAdd, loading }: {
         );
       })}
       <Pressable onPress={onAdd} style={styles.chip} testID="payment-add-card" accessibilityRole="button" accessibilityLabel="Add card" hitSlop={{ top: 6, bottom: 6 }}>
-        <Ionicons name="add" size={14} color={colors.textDim} />
-        <Text style={[styles.chipText, { color: colors.textDim }]} maxFontSizeMultiplier={CHROME_MAX_SCALE}>Add card</Text>
+        <Ionicons name="add" size={14} color={colors.text} />
+        <Text style={[styles.chipText, { color: colors.text }]} maxFontSizeMultiplier={CHROME_MAX_SCALE}>Add card</Text>
       </Pressable>
     </ScrollView>
   );
@@ -456,8 +456,8 @@ const styles = themed(() => StyleSheet.create({
   after: { paddingBottom: space(3) },
   receipt: { minHeight: 22, justifyContent: "center" },
   receiptText: { color: colors.accentStrong, fontWeight: weight.medium, fontSize: size.label, fontFamily: font.text, textDecorationLine: "underline" },
-  chip: { flexDirection: "row", alignItems: "center", gap: 6, height: height.chip, paddingHorizontal: 12, borderRadius: radius.full, borderWidth: 1, borderColor: colors.border },
-  chipOn: { backgroundColor: colors.fill, borderColor: colors.fill },
+  chip: { flexDirection: "row", alignItems: "center", gap: 6, height: height.chip, paddingHorizontal: 14, borderRadius: radius.full, backgroundColor: colors.hover },
+  chipOn: { backgroundColor: colors.accentSoft },
   chipText: { fontSize: size.label, fontWeight: weight.medium, fontFamily: font.text },
   defaultTag: { color: colors.textDim, fontSize: size.caption, fontWeight: weight.medium, fontFamily: font.text },
   warning: { color: colors.warnText, fontSize: size.label, lineHeight: 18, marginTop: space(3), fontFamily: font.text },

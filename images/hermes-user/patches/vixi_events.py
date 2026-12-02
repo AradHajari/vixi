@@ -757,17 +757,59 @@ def plan_state(result: Any) -> dict[str, Any] | None:
     return {"todos": todos, "revision": revision}
 
 
+_LEGACY_VIEW: Any = None
+
+
+def legacy_db(store: Any) -> Any:
+    """The old ``SessionDB`` verbs (and row shapes) over a storage-interface handle. v0.23.6 moved the store behind
+    ``persistence``; ``hermes_state._SessionDB`` still maps those verbs onto it, so this binds it to the adapter's
+    handle (without opening or closing anything) and adds the verbs we use that it dropped."""
+    global _LEGACY_VIEW
+    if store is None:
+        return None
+    if _LEGACY_VIEW is None:
+        import hermes_state
+
+        class _View(hermes_state._SessionDB):
+            def __init__(self, handle: Any) -> None:  # noqa: D107 - borrowed handle: never opened or closed here
+                self._store, self._stack, self._reference, self._identity = handle, None, None, None
+                self._lock, self._calls, self._closed, self.read_only = threading.Lock(), 0, False, False
+
+            def get_compression_tip(self, session_id: str) -> str:
+                return self._store.lineage.tip(session_id)
+
+            def update_session_model(self, session_id: str, model: str) -> None:
+                self._store.sessions.update_model(session_id, model)
+
+            def rewind_user_turn(self, session_id: str, ordinal: int) -> Any:
+                return self._store.messages.rewind_user_turn(session_id, ordinal)
+
+            def rewrite_pruned_rows(self, session_id: str, pairs: list) -> Any:
+                from agent.conversation_compression_archive import held_message
+                from persistence.conversation.messages import NewMessage, PrunedRowChange
+                return self._store.messages.rewrite_pruned_rows(session_id, [
+                    PrunedRowChange(held_message(old), NewMessage.from_live(new), NewMessage.from_live(old))
+                    for old, new in pairs])
+        _LEGACY_VIEW = _View
+    return _LEGACY_VIEW(store)
+
+
+async def adapter_db(adapter: Any) -> Any:
+    """``legacy_db`` over the API server adapter's store for this request's profile (None when it has none)."""
+    return legacy_db(adapter._store_beside(await adapter._ensure_store_async()))
+
+
 #: Longest progress message the stream carries (an MCP server's free text; the row shows one line).
 PROGRESS_MESSAGE_MAX = 200
 
 
 def tool_progress(tool_name: Any, message: Any, kwargs: dict[str, Any]) -> dict[str, Any]:
-    """The ``tool.progress`` payload of a running call (upstream v0.23 ``agent/tool_progress_relay.py``: an MCP
+    """The ``tool.progress`` payload of a running call (upstream ``tools/context.py``: an MCP
     server's ``notifications/progress`` or a tool reporting through ``current_tool_progress()``). Built by upstream's
     own ``tool_progress_payload`` and renamed onto this stream's keys (``tool_call_id`` pairs it with the row
     ``tool.started`` opened); the message is server text, so it is redacted and capped like a result preview."""
     from agent.redact import redact_sensitive_text
-    from agent.tool_progress_relay import tool_progress_payload
+    from tools.context import tool_progress_payload
 
     p = tool_progress_payload(tool_name, message, kwargs)
     text = p.get("message")
@@ -796,14 +838,17 @@ def compaction_status(kind: Any, message: Any) -> dict[str, Any] | None:
     """``context.compacting`` payload for an agent status line: ``{"phase": "start"}`` for upstream's in-progress
     compaction lines (``agent.conversation_compression.is_compaction_progress_status``: "Compacting context", the
     preflight / retry lines), ``{"phase": "done"}`` for its ``compacted`` edge, else None (every other status)."""
-    if str(kind or "") == "compacted":
+    kind = str(kind or "")
+    if kind == "compacted":
         return {"phase": "done"}
-    text = message if isinstance(message, str) else str(kind or "")
+    text = message if isinstance(message, str) else kind
     try:
         from agent.conversation_compression import is_compaction_progress_status
         started = bool(is_compaction_progress_status(text))
-    except Exception:  # noqa: BLE001 - outside the tree (tests) or a renamed helper: the marker upstream documents
-        started = "Compacting context" in text
+    except Exception:  # noqa: BLE001 - outside the tree (tests) or a renamed helper
+        started = False
+    # v0.23.6 marks progress lines by type (CompactionProgressText), lost on any str copy; keep the documented wording too
+    started = started or kind == "compacting" or (kind == "lifecycle" and "Compacting context" in text)
     return {"phase": "start"} if started else None
 
 

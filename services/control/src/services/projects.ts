@@ -5,7 +5,10 @@ import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import { z } from "zod";
 import type { Ctx } from "../context";
 import { AGENT_IDS, type AgentPolicy, chatSessions, DEFAULT_POLICY, projectApprovals, projectChats, projectMemoryVersions, projectRepos, projects } from "../db/schema";
-import { HttpError, invalid, notFound } from "../lib/errors";
+import { createHmac } from "node:crypto";
+import { HttpError, forbidden, invalid, notFound } from "../lib/errors";
+import { safeEqual } from "../lib/crypto";
+import { CHANNEL_PREFIX } from "../lib/events";
 import { APPROVAL_KINDS } from "../db/project-schema";
 
 export const MAX_PROJECTS = 200;
@@ -314,7 +317,30 @@ const SHELL_META = /[;&|`$<>\n\r(){}]/;
 export const ApprovalBody = z.object({
   agent: Agent, kind: z.enum(APPROVAL_KINDS), pattern: z.string().trim().min(1).max(300),
   pathScope: z.string().trim().min(1).max(500).nullable().optional(), createdBy: z.enum(["user", "agent"]).optional(),
+  /** The instance's route only: the person's card answer as the edge signed it (x-hermes-approval-proof). */
+  answer: z.object({ requestId: z.string().min(1).max(200), choice: z.string().min(1).max(20), proof: z.string().max(200) }).optional(),
 });
+const PROOF_TTL_MS = 15 * 60_000;
+
+/**
+ * An instance stores a standing rule only on a fresh, unused `session` answer the person gave on a card through the edge
+ * (services/edge/src/approval-proof.ts signs it with a key derived from EDGE_SHARED_SECRET, which the instance never has).
+ */
+async function verifyAnswer(ctx: Ctx, userId: string, a: z.infer<typeof ApprovalBody>["answer"]) {
+  const no = (why: string) => forbidden(`Allow for project needs your own answer on the card (${why})`);
+  if (!a) throw no("missing");
+  const m = /^v1\.(\d{1,16})\.([A-Za-z0-9_-]{43})$/.exec(a.proof);
+  if (!m) throw no("malformed");
+  if (a.choice !== "session" && a.choice !== "always") throw no("not an allow-for-project answer");
+  const ts = Number(m[1]);
+  const now = ctx.clock.now();
+  if (ts > now + 60_000 || now - ts > PROOF_TTL_MS) throw no("expired");
+  const key = createHmac("sha256", ctx.env.EDGE_SHARED_SECRET).update("vixi-approval-proof-v1").digest();
+  const want = createHmac("sha256", key).update(`${userId}\n${ts}\n${a.requestId}\n${a.choice}`).digest("base64url");
+  if (!safeEqual(want, m[2]!)) throw no("invalid");
+  const fresh = await ctx.redis.set(`${CHANNEL_PREFIX}:approval-proof:${m[2]}`, "1", "PX", PROOF_TTL_MS, "NX");
+  if (fresh !== "OK") throw no("already used");
+}
 const approvalOut = (a: typeof projectApprovals.$inferSelect) => ({ id: a.id, projectId: a.projectId, agent: a.agent, kind: a.kind, pattern: a.pattern, pathScope: a.pathScope, createdBy: a.createdBy, createdAt: a.createdAt.toISOString() });
 export type ApprovalOut = ReturnType<typeof approvalOut>;
 export async function listApprovals(ctx: Ctx, userId: string, projectId: string): Promise<ApprovalOut[]> {
@@ -323,6 +349,7 @@ export async function listApprovals(ctx: Ctx, userId: string, projectId: string)
 }
 export async function addApproval(ctx: Ctx, userId: string, projectId: string, b: z.infer<typeof ApprovalBody>, by: "user" | "agent"): Promise<ApprovalOut> {
   await getRow(ctx, userId, projectId);
+  if (by === "agent") await verifyAnswer(ctx, userId, b.answer);
   if (NEVER.test(b.pattern) || (b.kind === "command" && SHELL_META.test(b.pattern))) throw invalid("this kind of action always asks: it can delete, send data out, push or spend money");
   const cur = await ctx.db.select().from(projectApprovals).where(eq(projectApprovals.projectId, projectId));
   const dup = cur.find((a) => a.agent === b.agent && a.kind === b.kind && a.pattern === b.pattern && (a.pathScope ?? null) === (b.pathScope ?? null));

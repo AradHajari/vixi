@@ -3514,7 +3514,25 @@
         "askingCodex": "正在请求 Codex",
         "askedCodex": "已请求 Codex",
         "askingCodingAgent": "正在请求 编码助手",
-        "askedCodingAgent": "已请求 编码助手"
+        "askedCodingAgent": "已请求 编码助手",
+        "deletingATodo": "正在删除待办事项",
+        "deletedATodo": "已删除待办事项",
+        "suggestingTodoChanges": "正在建议待办事项的更改",
+        "suggestedTodoChanges": "已建议待办事项的更改",
+        "creatingAnAgent": "正在创建智能体",
+        "createdAnAgent": "已创建智能体",
+        "updatingAnAgent": "正在更新智能体",
+        "updatedAnAgent": "已更新智能体",
+        "pausingAnAgent": "正在暂停智能体",
+        "pausedAnAgent": "已暂停智能体",
+        "resumingAnAgent": "正在恢复智能体",
+        "resumedAnAgent": "已恢复智能体",
+        "deletingAnAgent": "正在删除智能体",
+        "deletedAnAgent": "已删除智能体",
+        "wakingAnAgent": "正在唤醒智能体",
+        "wokeAnAgent": "已唤醒智能体",
+        "checkingYourAgents": "正在查看你的智能体",
+        "checkedYourAgents": "已查看你的智能体"
       },
       "chatUi": {
         "workedFor": "已工作 {duration}",
@@ -4286,7 +4304,9 @@
         "knows": "Vixi 知道什么",
         "activity": "今日活动",
         "calendar": "日历",
-        "automations": "自动化"
+        "automations": "自动化",
+        "tasks": "任务",
+        "agents": "智能体"
       },
       "account": {
         "label": "账户：{email}",
@@ -9319,6 +9339,461 @@
         "owner": "所有者",
         "member": "成员",
         "saved": "已保存"
+      }
+    },
+    "agents": {
+      "title": "智能体",
+      "description": "智能体在后台为你工作。每个智能体都有自己的任务，会自行检查，需要你时会通知你。",
+      "new": "新建智能体",
+      "listLabel": "智能体",
+      "yours": "你的智能体",
+      "loading": "正在加载智能体",
+      "loadError": "无法加载你的智能体",
+      "loadOneError": "无法加载此智能体",
+      "retry": "重试",
+      "emptyTitle": "还没有智能体",
+      "emptyBody": "智能体是专注做一件事的助手，比如盯着你的收件箱。它会自行唤醒、完成工作，并在需要你时通知你。",
+      "startFrom": "从模板开始",
+      "needsYou": "等你处理",
+      "needsYouNoQuestion": "它正在等你的回复。",
+      "open": "打开",
+      "openChat": "打开聊天",
+      "openChatFor": "打开{what}的聊天",
+      "openRoutine": "打开例行任务",
+      "noRole": "尚未设置角色",
+      "seePlans": "查看套餐",
+      "notNow": "暂不",
+      "planFull": "{count, plural, one {你的套餐包含 # 个智能体。} other {你的套餐包含 # 个智能体。}}升级即可添加更多。",
+      "chipTitle": "{name}的例行任务。打开{name}。",
+      "status": {
+        "working": "工作中",
+        "needs_you": "等你处理",
+        "idle": "空闲",
+        "paused": "已暂停"
+      },
+      "next": {
+        "paused": "已暂停",
+        "capped": "明天",
+        "now": "现在",
+        "off": "关闭"
+      },
+      "fact": {
+        "next": "下次检查",
+        "checkin": "定时检查",
+        "tasks": "任务",
+        "today": "今天"
+      },
+      "tasksOpen": "{count, plural, =0 {无} other {# 个进行中}}",
+      "runsOf": "{used}/{limit}",
+      "runsOfLong": "{used}/{limit} 次运行",
+      "runsMeter": "{name}：今日运行次数与每日上限",
+      "workingOn": "正在处理：{what}",
+      "started": "{when}开始",
+      "lastActive": "{when}活跃",
+      "lastActiveNever": "尚未活跃",
+      "neverTitle": "暂无内容",
+      "neverBody": "{name}还没有被唤醒过。",
+      "cardPaused": "已暂停，不会运行任何内容。",
+      "cardCapped": "已达每日上限",
+      "pause": "暂停",
+      "resume": "恢复",
+      "pauseName": "暂停{name}",
+      "resumeName": "恢复{name}",
+      "pauseTitle": "暂停{name}？",
+      "pauseBody": "暂停会停止它正在做的所有事情：“{what}”会立即停止。定时检查和例行任务将等待，任务会保持排队，直到你恢复它。",
+      "paused": "{name}已暂停。恢复之前不会运行任何内容。",
+      "resumed": "{name}已恢复",
+      "wake": "立即唤醒",
+      "wakeHint": "立即唤醒它进行一次检查",
+      "woken": "正在唤醒{name}",
+      "stop": "停止",
+      "stopHint": "立即停止它正在做的事。它仍保持开启。",
+      "stopRun": "停止“{what}”",
+      "stopped": "已停止。{name}仍保持开启。",
+      "nothingToStop": "没有正在运行的内容",
+      "alreadyDone": "它已经完成了",
+      "more": "更多",
+      "delete": "删除",
+      "deleteAgent": "删除智能体",
+      "deleteTitle": "删除{name}？",
+      "deleteBody": "{routines, plural, =0 {} one {它的 # 个例行任务会被删除。} other {它的 # 个例行任务会被删除。}}{tasks, plural, =0 {} one {它进行中的 # 个任务会交还给你。} other {它进行中的 # 个任务会交还给你。}}它的记忆和历史记录也会被删除。此操作无法撤销。",
+      "deleted": "已删除{name}",
+      "goneTitle": "此智能体已不存在",
+      "goneBody": "它已被删除，或链接已过期。",
+      "goneAction": "所有智能体",
+      "pausedNote": "{name}已暂停。定时检查和例行任务将等待，任务会保持排队，直到你恢复它。",
+      "needsNote": "{name}需要你：",
+      "capNote": "{name}已达到今日 {limit} 次运行的上限。明天会重新开始，任务会保持排队。",
+      "capAction": "更改上限",
+      "kind": {
+        "checkin": "定时检查",
+        "task": "任务",
+        "message": "消息",
+        "routine": "例行任务",
+        "manual": "由你唤醒"
+      },
+      "tabsLabel": "分区",
+      "tab": {
+        "activity": "动态",
+        "tasks": "任务",
+        "routines": "例行任务",
+        "memory": "记忆",
+        "settings": "设置"
+      },
+      "composerPlaceholder": "交给{name}一件事",
+      "composerHint": "它会成为{name}要处理的任务。",
+      "composerHintPaused": "{name}已暂停。恢复后它会开始处理。",
+      "composerHintCapped": "今日上限已用完。{name}明天开始处理。",
+      "addTask": "添加任务",
+      "tell": "直接告诉它",
+      "tellHint": "以消息的形式发送。{name}会立即醒来，并在聊天中回复。",
+      "tellPaused": "恢复{name}后才能给它发消息",
+      "taskAdded": "已添加到{name}的任务",
+      "taskAddedPaused": "已添加。恢复{name}后它会开始处理。",
+      "seeTasks": "查看任务",
+      "told": "已发送。{name}正在处理。",
+      "activityEmpty": "暂无动态",
+      "activityEmptyBody": "{name}每次醒来，都会在这里显示它做了什么。",
+      "showMore": "再显示 {count} 条",
+      "addRoutine": "添加例行任务",
+      "routinesEmpty": "还没有例行任务",
+      "routinesEmptyBody": "例行任务会按计划或在某件事发生时唤醒{name}，比如每天早上，或收到发票时。",
+      "routinesLead": "例行任务会按计划或在某件事发生时唤醒{name}。",
+      "routinesLeadPaused": "{name}已暂停，因此它的例行任务也会等待。",
+      "memoryLead": "{name}每次醒来都会读取这些记忆，并在学到新东西时补充。你可以随意修改。",
+      "memoryLabel": "{name}的记忆",
+      "memoryPlaceholder": "暂无内容。写下{name}应该始终记住的事。",
+      "memorySaved": "记忆已保存",
+      "memoryNewer": "你编辑时，{name}更新了它的记忆。保存会用你的内容覆盖。",
+      "memoryLoad": "载入最新内容",
+      "memoryByAgent": "最后编辑：{name} · {when}",
+      "memoryByYou": "最后编辑：你 · {when}",
+      "memoryNever": "暂无记忆",
+      "memoryCount": "{count}/{max} 个字符",
+      "save": "保存",
+      "saved": "已保存",
+      "revert": "还原",
+      "cancel": "取消",
+      "create": "创建智能体",
+      "created": "{name}已就绪",
+      "newTitle": "新建智能体",
+      "newDescription": "选一个起点，再按你的想法调整。之后随时可以修改。",
+      "fallbackName": "你的智能体",
+      "proOnly": "Pro",
+      "section": {
+        "who": "它是谁",
+        "what": "它做什么",
+        "when": "何时唤醒",
+        "mode": "它可以自行决定的事",
+        "where": "结果发到哪里"
+      },
+      "field": {
+        "name": "名称",
+        "namePlaceholder": "小侦探",
+        "emoji": "表情符号",
+        "emojiPick": "使用{emoji}",
+        "emojiOwn": "或自己输入",
+        "role": "角色",
+        "roleHint": "用一句话说明它的用途。",
+        "rolePlaceholder": "盯着我的收件箱，标出需要我处理的邮件",
+        "instructions": "指令",
+        "instructionsHint": "{name}每次醒来都会读取这些内容。",
+        "instructionsPlaceholder": "它该做什么、该留意什么，以及哪些事未经询问绝不能做？",
+        "checkin": "定时检查",
+        "checkinHint": "仅限白天，早上 7 点到晚上 11 点。有任务、例行任务和消息时也会醒来。",
+        "dailyRuns": "每日上限",
+        "dailyRunsUnit": "次/天",
+        "dailyRunsHint": "每次醒来都算一次。达到上限后，{name}会停到明天，并通知你一次。最多 {max} 次。",
+        "budget": "每日花费上限（可选）",
+        "budgetHint": "当运行花费达到这个金额时，它当天也会停止。",
+        "noLimit": "无上限",
+        "deliver": "结果发送到",
+        "deliverHint": "{name}会在这里告诉你它做了什么。"
+      },
+      "checkin": {
+        "off": "关闭",
+        "m30": "每 30 分钟",
+        "h1": "每小时",
+        "h4": "每 4 小时",
+        "d1": "每天一次",
+        "custom": "自定义"
+      },
+      "mode": {
+        "manual": {
+          "label": "每次都询问",
+          "hint": "做任何会产生改动的事之前都会先问你。"
+        },
+        "smart": {
+          "label": "智能",
+          "hint": "安全的事自己做，有风险的事先问你。"
+        },
+        "auto": {
+          "label": "自动",
+          "hint": "所有事都自己做，只在必要时才停下。"
+        },
+        "recommended": "推荐",
+        "payments": "无论哪个级别，付款始终需要你的批准。"
+      },
+      "problem": {
+        "name": "请为它起个名字。",
+        "emoji": "请只使用一个表情符号。",
+        "dailyRuns": "每日上限是 1 到 200 之间的数字。",
+        "dailyRunsPlan": "你的套餐每天最多允许运行 {max} 次。",
+        "budget": "花费上限须在 $0.10 到 $1,000 之间。"
+      },
+      "tpl": {
+        "inbox": {
+          "name": "收件箱守望者",
+          "sub": "标出需要你处理的邮件，并起草回复。",
+          "role": "盯着我的收件箱，标出需要我处理的邮件",
+          "instructions": "醒来后查看我的收件箱。告诉我哪些邮件需要我回复，为简单的问题起草简短的回复，并归档我从不打开的新闻邮件。未经我同意，不要发送任何内容。"
+        },
+        "brief": {
+          "name": "晨间简报",
+          "sub": "每天早上，一分钟了解你的一天。",
+          "role": "每天早上给我发一份简短的简报",
+          "instructions": "每天早上告诉我今天的安排：会议、今天到期的任务、需要我处理的邮件和天气。内容要简短，一分钟内能读完。"
+        },
+        "bills": {
+          "name": "账单与订阅",
+          "sub": "在到期前提醒你。",
+          "role": "帮我管好账单和订阅",
+          "instructions": "维护我的账单和订阅清单。在任何账单到期或订阅续费前一周告诉我，并指出我不再使用的订阅。未经我同意，不要支付或取消任何内容。"
+        },
+        "research": {
+          "name": "研究侦察员",
+          "sub": "关注你的话题，汇报最新动态。",
+          "role": "关注我感兴趣的话题",
+          "instructions": "请帮我关注这些话题：（在这里写下你的话题）。发现值得我花时间的新内容时，用几行文字加上链接告诉我。没有新内容时保持安静。"
+        },
+        "travel": {
+          "name": "旅行规划师",
+          "sub": "比较各种选择，并关注价格。",
+          "role": "规划我的行程并关注价格",
+          "instructions": "帮我规划行程。比较航班和住处，备好最优选择，并关注我已收藏行程的价格。预订任何内容之前先问我。"
+        },
+        "blank": {
+          "name": "空白",
+          "sub": "从零开始。"
+        }
+      },
+      "routine": {
+        "newTitle": "新建例行任务",
+        "newDescription": "{name}会根据自己的角色、指令和记忆来运行它。",
+        "agent": "智能体",
+        "runsAs": "{name}会根据自己的角色、指令和记忆来运行它。"
+      },
+      "card": {
+        "open": "打开",
+        "openAgents": "打开智能体",
+        "seeAll": "查看全部 {count} 个",
+        "gone": "此智能体已被删除"
+      }
+    },
+    "tasks": {
+      "title": "任务",
+      "lead": {
+        "open": "{count, plural, =0 {没有待办} one {# 个进行中的任务} other {# 个进行中的任务}}",
+        "withAi": "{count, plural, one {# 个进行中的任务} other {# 个进行中的任务}} · {ai, plural, one {# 个由 Vixi 或智能体处理} other {# 个由 Vixi 和智能体处理}}"
+      },
+      "openTasks": "进行中的任务",
+      "loading": "正在加载你的任务",
+      "loadError": "无法加载你的任务。",
+      "retry": "重试",
+      "cancel": "取消",
+      "save": "保存",
+      "allDone": "今天的都做完了",
+      "views": {
+        "label": "视图",
+        "today": "今天",
+        "upcoming": "即将到来",
+        "all": "全部",
+        "done": "已完成"
+      },
+      "lists": {
+        "label": "列表",
+        "all": "所有列表",
+        "options": "列表选项",
+        "new": "新建列表",
+        "newTitle": "新建列表",
+        "create": "创建列表",
+        "rename": "重命名“{name}”",
+        "renameTitle": "重命名列表",
+        "name": "列表名称",
+        "namePlaceholder": "例如：家",
+        "taken": "你已有同名的列表。",
+        "makeDefault": "设为默认",
+        "defaultHint": "未选择列表时，新任务会放在这里。",
+        "isDefault": "默认列表"
+      },
+      "add": {
+        "label": "添加任务",
+        "today": "添加今天的任务",
+        "upcoming": "添加明天的任务，或指定某一天",
+        "all": "添加任务"
+      },
+      "sections": {
+        "overdue": "已逾期",
+        "today": "今天",
+        "vixi": "Vixi 和智能体",
+        "upcoming": "即将到来",
+        "anytime": "随时",
+        "doneToday": "今天完成",
+        "doneYesterday": "昨天完成",
+        "doneEarlier": "更早"
+      },
+      "empty": {
+        "today": {
+          "title": "今天没有安排",
+          "body": "在上方添加任务，或让 Vixi 帮你规划一天。"
+        },
+        "upcoming": {
+          "title": "没有即将到来的任务",
+          "body": "日期在今天之后的任务会显示在这里。"
+        },
+        "all": {
+          "title": "没有进行中的任务",
+          "body": "在上方添加一个，或直接告诉 Vixi 要做什么。"
+        },
+        "done": {
+          "title": "还没有完成的任务",
+          "body": "你完成的任务会显示在这里。"
+        },
+        "cleared": {
+          "title": "今天的都做完了",
+          "body": "{count, plural, one {今天完成了 # 个任务。} other {今天完成了 # 个任务。}}"
+        },
+        "inList": "“{list}”中没有内容。"
+      },
+      "day": {
+        "today": "今天",
+        "tomorrow": "明天",
+        "yesterday": "昨天",
+        "nextWeek": "下周",
+        "pick": "选择日期…",
+        "none": "无日期"
+      },
+      "priority": {
+        "0": "无优先级",
+        "1": "低",
+        "2": "中",
+        "3": "高"
+      },
+      "repeat": {
+        "none": "不重复",
+        "daily": "每天",
+        "weekdays": "每个工作日",
+        "weekly": "每周",
+        "monthly": "每月",
+        "yearly": "每年",
+        "custom": "自定义重复"
+      },
+      "owner": {
+        "label": "负责人",
+        "me": "我",
+        "vixi": "Vixi",
+        "vixiHint": "Vixi 来完成，并告诉你结果。",
+        "agent": "智能体",
+        "paused": "已暂停",
+        "newAgent": "创建智能体"
+      },
+      "status": {
+        "queued": "排队中",
+        "running": "处理中",
+        "needs_input": "等你处理",
+        "failed": "失败",
+        "done": "已完成",
+        "paused": "智能体已暂停",
+        "capped": "等待明天",
+        "starts": "{day}开始"
+      },
+      "ai": {
+        "openChat": "打开聊天",
+        "retry": "重试",
+        "takeBack": "收回",
+        "markDone": "标记为完成"
+      },
+      "check": "将“{title}”标记为完成",
+      "uncheck": "将“{title}”标记为未完成",
+      "carriedOver": "顺延",
+      "notSaved": "未保存",
+      "steps": "{done}/{total}",
+      "schedule": "安排“{title}”",
+      "scheduleShort": "安排",
+      "delete": "删除“{title}”",
+      "edit": {
+        "open": "编辑“{title}”",
+        "close": "关闭",
+        "title": "标题",
+        "notes": "备注",
+        "notesPlaceholder": "添加备注",
+        "details": "详情",
+        "day": "日期",
+        "noDay": "无日期",
+        "priority": "优先级",
+        "repeat": "重复",
+        "list": "列表",
+        "owner": "负责人",
+        "subtasks": "步骤",
+        "subtaskTitle": "步骤",
+        "addSubtask": "添加步骤",
+        "remove": "移除",
+        "removeSubtask": "移除“{title}”",
+        "delete": "删除"
+      },
+      "suggest": {
+        "title": "Vixi 的建议",
+        "accept": "接受",
+        "dismiss": "忽略",
+        "acceptAll": "全部接受",
+        "acceptThis": "接受：{what}",
+        "dismissThis": "忽略：{what}",
+        "showAll": "显示全部 {count} 条",
+        "showFewer": "收起",
+        "what": {
+          "add": "添加“{title}”",
+          "update": "修改“{title}”",
+          "complete": "将“{title}”标记为完成",
+          "delete": "删除“{title}”"
+        },
+        "applied": {
+          "add": "已添加“{title}”",
+          "update": "已修改“{title}”",
+          "complete": "已将“{title}”标记为完成",
+          "delete": "已删除“{title}”"
+        },
+        "appliedAll": "{count, plural, one {已应用 # 条建议} other {已应用 # 条建议}}",
+        "fact": {
+          "rename": "重命名为“{title}”",
+          "due": "截止{day}",
+          "planned": "{day}",
+          "noDay": "无日期",
+          "priority": {
+            "0": "无优先级",
+            "1": "低优先级",
+            "2": "中优先级",
+            "3": "高优先级"
+          },
+          "owner": "交给{name}",
+          "ownerMe": "交还给你",
+          "list": "移到{name}",
+          "notes": "添加备注"
+        }
+      },
+      "agent": {
+        "add": "为{name}添加任务",
+        "open": "进行中",
+        "recent": "最近完成",
+        "empty": "{name}还没有任务。在上方添加一个。"
+      },
+      "card": {
+        "deleted": "已删除",
+        "undo": "撤销",
+        "undone": "已恢复",
+        "suggestions": "{count, plural, one {# 条任务建议} other {# 条任务建议}}",
+        "suggestionsSub": "接受之前不会有任何改动。",
+        "handled": "全部处理好了。这里没有需要查看的内容。",
+        "openTasks": "进行中的任务"
       }
     }
   }

@@ -1,6 +1,6 @@
 {
   "name": "@hermes/browser-extension",
-  "version": "0.9.8",
+  "version": "0.9.9",
   "private": true,
   "type": "module",
   "description": "Vixi AI for Chrome: lets Vixi AI see and use your Chrome tabs, with your logins.",

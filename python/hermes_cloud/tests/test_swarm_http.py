@@ -761,3 +761,32 @@ async def test_a_coding_agent_without_its_first_row_has_an_empty_transcript_not_
     status, body = await req(api, "GET", f"members/coder:claude-code-1/transcript?run={run}")
     assert status == 200 and body["messages"] == []
     assert (await req(api, "GET", f"members/sa_x/transcript?run={run}"))[0] == 404
+
+
+async def test_the_edge_signed_answer_reaches_the_gateway_only_from_the_persons_request(env, monkeypatch):
+    """``x-hermes-approval-proof`` (the edge signs a person's card answer) goes to the gateway as ``answer`` so an
+    "Allow for project" rule can be stored in control; a timer answer never carries one."""
+    import sys
+    import types
+    import hermes_cloud.hermes_plugin as pkg
+    api, host, store, events = env
+    got = []
+    fake = types.ModuleType("hermes_cloud.hermes_plugin.delegation_ext")
+    fake.resolve_approval = lambda rid, choice, reason=None, via=None, after_s=None, answer=None: got.append((rid, via, answer)) or 1
+    fake.unattended_refusal = lambda rid, via: None
+    fake.pending_approvals = lambda root: [{"request_id": "req1"}, {"request_id": "req2"}]
+    fake.knows_approval = lambda rid: True
+    monkeypatch.setitem(sys.modules, "hermes_cloud.hermes_plugin.delegation_ext", fake)
+    monkeypatch.setattr(pkg, "delegation_ext", fake, raising=False)
+    run = store.ensure_run("chat")["id"]
+    for seq, rid in enumerate(("req1", "req2"), 1):
+        journal_card(host.jdb, "chat", seq, rid, run, "sa_a")
+    await api.asks.step()
+    with GatewayThread(store, Registry(set())):
+        await asyncio.sleep(0.1)
+        status, _, _ = await api.handle_public("POST", f"/hermes-cloud/swarm/runs/{run}/approvals",
+                                               {"x-hermes-approval-proof": "v1.1.sig"},
+                                               json.dumps({"request_id": "req1", "choice": "always"}).encode())
+        assert status == 200
+        assert (await api.approve(run, {"request_id": "req2", "choice": "session"}, via="timer", after_s=20))[0] == 200
+    assert got == [("req1", None, {"requestId": "req1", "choice": "always", "proof": "v1.1.sig"}), ("req2", "timer", None)]

@@ -114,13 +114,6 @@ def is_remote(child: Any) -> bool:
 
 
 # ---- p27: the output-schema retry turn (upstream _validate_child_output_schema). Pure: no plugin needed.
-def retry_history(result: Any) -> Optional[list]:
-    """The child's transcript for its one schema-retry turn. Upstream ran the retry with no history, so the child saw
-    only the validation errors and answered ``blocked: No task was given`` (QA r3 #51)."""
-    msgs = result.get("messages") if isinstance(result, dict) else None
-    return list(msgs) if isinstance(msgs, list) and msgs else None
-
-
 def _envelope_status(text: str) -> Optional[str]:
     import json
     t = text.strip()
@@ -140,11 +133,3 @@ def retry_unusable(retry: Any) -> bool:
         return True
     text = str(retry.get("final_response") or "")
     return not text.strip() or _envelope_status(text) == "blocked"
-
-
-def merge_retry_messages(first: list, retry: list) -> list:
-    """With the history passed in, the retry's ``messages`` already start with the first transcript: keep one copy."""
-    n = len(first)
-    if len(retry) >= n and retry[:n] == first:
-        return list(retry)
-    return first + retry

@@ -90,7 +90,7 @@ def test_named_tools_tier_is_small_static_and_deferred():
     # name the image does not ship, ~200 tokens at most (cached in the tools block, the same for every user).
     names = eager.named_names()
     assert len(names) == len(set(names)) and not set(names) & set(eager.EAGER_TOOLS)
-    assert len(names) == 55  # +marketplace_search (dec02). PRM-04: +skill_edit, complete_payment, payment_status, cancel_payment, workspace_assign (weather/shop_rank/file_changes/file_links stay eager per QA e2e)
+    assert len(names) == 57  # +marketplace_search (dec02), +todo_suggest, agent_manage (docs/AGENTS.md §5). PRM-04: +skill_edit, complete_payment, payment_status, cancel_payment, workspace_assign (weather/shop_rank/file_changes/file_links stay eager per QA e2e)
     for n, d in eager.NAMED_TOOLS:
         assert 3 <= len(d.split()) <= 9, (n, d)
     text = eager.named_listing()

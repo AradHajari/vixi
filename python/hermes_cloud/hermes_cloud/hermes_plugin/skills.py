@@ -1206,8 +1206,11 @@ def _upstream_locked_dirs(root: Path) -> list[tuple[str, str]] | None:
     except Exception:  # noqa: BLE001 - ImportError outside the gateway
         return None
     try:
-        return skill_lock.locked_skill_dirs()
-    except Exception:  # noqa: BLE001 - upstream's own rule for normal turns: a corrupt record does not freeze edits
+        if hasattr(skill_lock, "locked_skill_dirs"):   # <= v0.23.5
+            return skill_lock.locked_skill_dirs()
+        locked, error = skill_lock._guard_state()
+        return skill_lock._skill_dirs(None) if error else locked   # v0.23.6 fails closed on an unreadable record
+    except Exception:  # noqa: BLE001
         return []
 
 

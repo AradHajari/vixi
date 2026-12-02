@@ -6,10 +6,11 @@
 // debounced. Todo checks made offline wait in a small outbox and go out when the device is back online.
 import { useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import type {
-  AutomationDto, AutomationPatchInput, CalendarDto, CalendarSettings, EventDto, EventInput, HermesClient, RecurScope, TodoDto, TodoInput, TodoPatchInput,
+  AutomationDto, AutomationPatchInput, CalendarDto, CalendarSettings, EventDto, EventInput, HermesClient, RecurScope, TodoDto, TodoInput, TodoListDto, TodoPatchInput,
+  TodoSuggestionDto,
 } from "@hermes/client";
 import { HermesApiError } from "@hermes/client";
-import { EMPTY_TIME, covered, hydrate, reduce, snapshot, type Ghost, type TimeAction, type TimeState } from "../../lib/time-store";
+import { EMPTY_TIME, applyTodoPatch, covered, hydrate, reduce, snapshot, type Ghost, type TimeAction, type TimeState } from "../../lib/time-store";
 import { errorMessage } from "../../lib/hermes";
 import { useApp } from "../app/app-root";
 import { useRouter } from "../../platform/router";
@@ -25,7 +26,11 @@ const kv = (): Storage | null => { try { return localStorage; } catch { return n
 
 const TIME_KEYS = new Set(["start", "end", "durationMin", "allDay", "startDate", "endDate", "timeZone", "calendarId"]);
 
-export interface TimeNotice { text: string; kind: "error" | "success" | "info"; retry?: () => void; discard?: () => void; allow?: { connection: string; access: string }; undo?: () => void; verb?: "deleted" | "moved" }
+export interface TimeNotice {
+  text: string; kind: "error" | "success" | "info"; retry?: () => void; discard?: () => void; allow?: { connection: string; access: string }; undo?: () => void; verb?: "deleted" | "moved";
+  /** With `undo`: `text` is the whole line as it should read ("Added “Call Sam”"), not a title to wrap in a verb. */
+  plain?: boolean;
+}
 
 /** A queued offline todo change. */
 interface Parked { id: string; patch: TodoPatchInput; at: number }
@@ -94,17 +99,34 @@ export class TimeStore {
     if (this.state.todosLoaded && !force) { void this.once("todos-bg", () => this.fetchTodos()); return Promise.resolve(); }
     return this.once("todos", () => this.fetchTodos());
   }
+  /** Set once the Done view was opened: from then on every refetch brings the finished todos too. */
+  private wantDone = false;
   private async fetchTodos() {
     // "all" is every open todo; "today" adds the ones finished today, so "Done today" survives a reload.
-    const [open, today, lists] = await Promise.all([
+    const [open, today, lists, done] = await Promise.all([
       this.client.time.todos({ view: "all" }),
       this.client.time.todos({ view: "today" }).catch(() => []),
       this.client.time.todoLists().catch(() => this.state.lists),
+      this.wantDone ? this.client.time.todos({ view: "done" }).catch(() => Object.values(this.state.todos).filter((t) => t.doneAt)) : Promise.resolve([]),
     ]);
     const byId = new Map(open.map((t) => [t.id, t]));
-    for (const t of today) if (t.doneAt && !byId.has(t.id)) byId.set(t.id, t);
+    for (const t of [...today, ...done]) if (t.doneAt && !byId.has(t.id)) byId.set(t.id, t);
     this.dispatch({ t: "lists", lists });
     this.dispatch({ t: "todos", todos: [...byId.values()], replace: true });
+  }
+  /** The finished todos (the Tasks page's Done view). Loaded on first use, then kept with every refetch. */
+  doneLoaded = false;
+  loadDone(): Promise<void> {
+    this.wantDone = true;
+    return this.once("todos-done", async () => {
+      const done = await this.client.time.todos({ view: "done" });
+      this.doneLoaded = true;
+      this.dispatch({ t: "todos", todos: done });
+    });
+  }
+  /** Open suggestions (docs/AGENTS.md §2). Cached ones show at once and are revalidated. */
+  loadSuggestions(): Promise<void> {
+    return this.once("suggestions", async () => this.dispatch({ t: "suggestions", suggestions: await this.client.time.todoSuggestions() }));
   }
   loadAutomations() {
     return this.once("autos", async () => this.dispatch({ t: "automations", automations: await this.client.time.automations() }));
@@ -122,7 +144,12 @@ export class TimeStore {
       if (this.view) { const v = this.view; later("events", () => this.loadRange(+addDays(v.from, -7), +addDays(v.to, 7), true)); }
       // Other windows are stale now: they refetch when shown again.
       this.state = { ...this.state, loaded: this.view ? this.state.loaded.filter(([a, b]) => a >= +addDays(this.view!.from, -7) && b <= +addDays(this.view!.to, 7)) : [] };
-    } else if (kind === "todo.changed") later("todos", () => this.fetchTodos());
+    } else if (kind === "todo.changed") {
+      const b = body as { ids?: string[]; suggestions?: boolean; lists?: string[] } | null;
+      if (b?.suggestions) later("suggestions", () => this.loadSuggestions(), 200);
+      // A frame that only says "the suggestions changed" (ids: []) leaves the todos alone.
+      if (!b?.suggestions || b.ids?.length || b.lists?.length) later("todos", () => this.fetchTodos());
+    }
     else if (kind === "automation.changed") {
       const b = body as { id?: string; deleted?: boolean } | null;
       if (b?.deleted && b.id) this.dispatch({ t: "automation.remove", id: b.id });
@@ -278,19 +305,29 @@ export class TimeStore {
     const tid = tmpId("todo");
     const all = Object.values(this.state.todos);
     const first = all.filter((t) => !t.doneAt).sort((a, b) => (a.sortKey < b.sortKey ? -1 : 1))[0];
+    // A task appears on top; a step goes under the steps its parent already has.
+    const lastStep = input.parentId ? all.filter((t) => t.parentId === input.parentId).sort((a, b) => (a.sortKey < b.sortKey ? 1 : -1))[0] : undefined;
+    let sortKey: string;
+    try { sortKey = input.parentId ? keyBetween(lastStep?.sortKey ?? null, null) : keyBetween(null, first?.sortKey ?? null); } catch { sortKey = keyBetween(null, null); }
     const list = this.state.lists.find((l) => l.id === input.listId) ?? this.state.lists.find((l) => l.isDefault);
     const draft: TodoDto = {
       id: tid, listId: list?.id ?? input.listId ?? "", title: input.title, notes: input.notes ?? null, dueDate: input.dueDate ?? null, dueAt: input.dueAt ?? null,
       plannedFor: input.plannedFor ?? null, scheduledEventId: null, priority: input.priority ?? 0, doneAt: null,
-      sortKey: first ? keyBetween(null, first.sortKey) : keyBetween(null, null), parentId: input.parentId ?? null, recurrence: input.recurrence ?? null,
-      assignee: input.assignee ?? "me", sessionId: null, automationId: null, createdBy: "user", carriedOver: false, syncState: "pending",
+      sortKey, parentId: input.parentId ?? null, recurrence: input.recurrence ?? null,
+      assignee: input.agentId ? "vixi" : input.assignee ?? "me", sessionId: null, automationId: null, agentId: input.agentId ?? null, createdBy: "user", carriedOver: false, syncState: "pending",
+      // Handed to the AI at birth: its work is about to start (docs/AGENTS.md §2).
+      ...(input.agentId || input.assignee === "vixi" ? { runStatus: "queued" as const, runSummary: null } : {}),
       provider: list?.provider ?? "vixi", updatedAt: new Date().toISOString(), ...extra,
     };
     this.dispatch({ t: "todo.optimistic", id: tid, after: draft });
     const run = async (): Promise<TodoDto | null> => {
       try {
         const saved = await this.client.time.createTodo({ ...input, ...(input.listId ? {} : list ? { listId: list.id } : {}) });
-        this.dispatch({ t: "todo.confirm", id: tid, todo: saved });
+        // The server files a new todo at the end of its list. A step belongs there; a task stays on top, where it
+        // appeared, so the row does not jump once it is saved.
+        const top = !input.parentId && saved.sortKey !== draft.sortKey;
+        this.dispatch({ t: "todo.confirm", id: tid, todo: top ? { ...saved, sortKey: draft.sortKey } : saved });
+        if (top) this.pinNew(saved, draft.sortKey);
         return saved;
       } catch (e) {
         this.fail(tid, e, input.title, () => { this.dispatch({ t: "todo.optimistic", id: tid, after: draft }); void run(); }, "todo");
@@ -299,10 +336,20 @@ export class TimeStore {
     };
     return run();
   }
+  /** Saves the place a new task appeared at. Held as a pending change, so a refresh in between cannot move the row. */
+  private pinNew(saved: TodoDto, sortKey: string) {
+    this.dispatch({ t: "todo.optimistic", id: saved.id, after: { ...saved, sortKey } });
+    const mine = this.state.pendingTodos[saved.id];
+    const settle = (x?: TodoDto) => {
+      // Something else changed the row meanwhile: that save settles it.
+      if (this.state.pendingTodos[saved.id] !== mine) return;
+      this.dispatch({ t: "todo.confirm", id: saved.id, todo: { ...(x ?? saved), sortKey } });
+    };
+    void this.client.time.updateTodo(saved.id, { sortKey }).then((x) => settle(x), () => settle());
+  }
   updateTodo(t: TodoDto, patch: TodoPatchInput): Promise<void> {
     const before = this.state.todos[t.id] ?? t;
-    const after: TodoDto = { ...before, ...(patch as Partial<TodoDto>), ...("done" in patch ? { doneAt: patch.done ? new Date().toISOString() : null } : {}) };
-    delete (after as unknown as Record<string, unknown>).done;
+    const after = applyTodoPatch(before, patch as Partial<TodoDto> & { done?: boolean });
     this.dispatch({ t: "todo.optimistic", id: t.id, after });
     const run = async () => {
       try { this.dispatch({ t: "todo.confirm", id: t.id, todo: (await this.client.time.updateTodo(t.id, patch)) ?? after }); }
@@ -314,15 +361,98 @@ export class TimeStore {
     };
     return run();
   }
-  deleteTodo(t: TodoDto): Promise<void> {
+  /** Deletes a todo (its subtasks go with it). `quiet`: no undo toast (a subtask removed inside the editor). */
+  deleteTodo(t: TodoDto, opts: { quiet?: boolean } = {}): Promise<void> {
     this.dispatch({ t: "todo.optimistic", id: t.id, after: null });
     return this.client.time.deleteTodo(t.id).then(
-      () => {
+      (res) => {
         this.dispatch({ t: "todo.confirm", id: t.id, todo: null });
-        this.notify({ text: t.title, kind: "info", undo: () => { void this.addTodo(inputOfTodo(t)); } });
+        if (opts.quiet) return;
+        // Control answers {ok, changeId}: undoing that change brings back the same todo with its subtasks, owner and place.
+        // Without it (an older server) the todo is added again.
+        const changeId = (res as unknown as { changeId?: string | null } | undefined)?.changeId;
+        this.notify({ text: t.title, kind: "info", undo: changeId ? () => { void this.undoTodoChange(changeId); } : () => { void this.addTodo(inputOfTodo(t)); } });
       },
-      (e) => this.fail(t.id, e, t.title, () => void this.deleteTodo(t), "todo"),
+      (e) => this.fail(t.id, e, t.title, () => void this.deleteTodo(t, opts), "todo"),
     );
+  }
+  /** Undoes a todo change from the server's log, then shows what the server has. */
+  async undoTodoChange(changeId: string): Promise<void> {
+    try { await this.client.time.undo(changeId); }
+    catch (e) { this.notify({ text: errorMessage(e), kind: "error" }); }
+    await this.fetchTodos().catch(() => undefined);
+  }
+  /** Starts (or retries) the AI's work on a todo it owns. */
+  runTodo(t: TodoDto): Promise<void> {
+    const before = this.state.todos[t.id] ?? t;
+    this.dispatch({ t: "todo.optimistic", id: t.id, after: { ...before, runStatus: "queued", runSummary: null } });
+    return this.client.time.runTodo(t.id).then(
+      (saved) => this.dispatch({ t: "todo.confirm", id: t.id, todo: saved ?? { ...before, runStatus: "queued", runSummary: null } }),
+      (e) => { this.dispatch({ t: "todo.rollback", id: t.id }); this.notify({ text: errorMessage(e), kind: "error" }); },
+    );
+  }
+
+  // ---------- todo lists ----------
+  async createList(name: string): Promise<TodoListDto | null> {
+    try {
+      const l = await this.client.time.createTodoList({ name });
+      this.dispatch({ t: "lists", lists: [...this.state.lists.filter((x) => x.id !== l.id), l] });
+      return l;
+    } catch (e) { this.notify({ text: errorMessage(e), kind: "error" }); return null; }
+  }
+  /** Rename a list, or make it the default (new todos land there). Optimistic; put back when the server refuses. */
+  async updateList(l: TodoListDto, patch: { name?: string; isDefault?: true }): Promise<void> {
+    const prev = this.state.lists;
+    this.dispatch({ t: "lists", lists: prev.map((x) => (x.id === l.id ? { ...x, ...patch } : patch.isDefault ? { ...x, isDefault: false } : x)) });
+    try {
+      const saved = await this.client.time.updateTodoList(l.id, patch);
+      this.dispatch({ t: "lists", lists: this.state.lists.map((x) => (x.id === saved.id ? saved : saved.isDefault ? { ...x, isDefault: false } : x)) });
+    } catch (e) { this.dispatch({ t: "lists", lists: prev }); this.notify({ text: errorMessage(e), kind: "error" }); }
+  }
+
+  // ---------- suggestions ----------
+  /**
+   * Applies a suggestion: its card goes at once, the todo it made or changed is put in place, and an Undo toast (`label`
+   * is its whole line) is offered when the server logged a change. Answers false when the server refused (the card is back).
+   */
+  async acceptSuggestion(s: TodoSuggestionDto, label?: string): Promise<{ ok: boolean; changeId: string | null }> {
+    this.dispatch({ t: "suggestion.remove", id: s.id });
+    try {
+      const r = await this.client.time.acceptTodoSuggestion(s.id);
+      if (r.todo) this.dispatch({ t: "todo.confirm", id: r.todo.id, todo: r.todo });
+      else if (s.kind === "delete" && s.todoId) this.dispatch({ t: "todo.confirm", id: s.todoId, todo: null });
+      const changeId = r.changeId ?? r.todo?.changeId ?? null;
+      if (label && changeId) this.notify({ text: label, kind: "info", plain: true, undo: () => { void this.undoTodoChange(changeId); } });
+      return { ok: true, changeId };
+    } catch (e) {
+      this.dispatch({ t: "suggestion.restore", suggestion: s });
+      this.notify({ text: errorMessage(e), kind: "error" });
+      return { ok: false, changeId: null };
+    }
+  }
+  /** Accepts several, oldest first, with one Undo toast for all of them. Answers how many were applied. */
+  async acceptSuggestions(list: TodoSuggestionDto[], label: (n: number) => string): Promise<number> {
+    const changes: string[] = [];
+    let n = 0;
+    for (const s of list) {
+      const r = await this.acceptSuggestion(s);
+      if (!r.ok) break;
+      n++;
+      if (r.changeId) changes.push(r.changeId);
+    }
+    if (n && changes.length) {
+      this.notify({ text: label(n), kind: "info", plain: true, undo: () => { void (async () => {
+        // Newest first, so a later change to the same todo is undone before the one it built on.
+        for (const id of [...changes].reverse()) { try { await this.client.time.undo(id); } catch { /* already undone */ } }
+        await this.fetchTodos().catch(() => undefined);
+      })(); } });
+    } else if (n) this.notify({ text: label(n), kind: "success" });
+    return n;
+  }
+  async dismissSuggestion(s: TodoSuggestionDto): Promise<boolean> {
+    this.dispatch({ t: "suggestion.remove", id: s.id });
+    try { await this.client.time.dismissTodoSuggestion(s.id); return true; }
+    catch (e) { this.dispatch({ t: "suggestion.restore", suggestion: s }); this.notify({ text: errorMessage(e), kind: "error" }); return false; }
   }
   /** Moves `t` between `before` and `after` (ids in the visible order) with a fractional key, then tells the server. */
   reorderTodo(t: TodoDto, prev: TodoDto | null, next: TodoDto | null): Promise<void> {
@@ -389,7 +519,10 @@ export function inputOf(e: EventDto): EventInput {
   };
 }
 export function inputOfTodo(t: TodoDto): TodoInput {
-  return { title: t.title, notes: t.notes, listId: t.listId, dueDate: t.dueDate, dueAt: t.dueAt, plannedFor: t.plannedFor, priority: t.priority, parentId: t.parentId, assignee: t.assignee };
+  return {
+    title: t.title, notes: t.notes, listId: t.listId, dueDate: t.dueDate, dueAt: t.dueAt, plannedFor: t.plannedFor, priority: t.priority, parentId: t.parentId, assignee: t.assignee,
+    ...(t.recurrence ? { recurrence: t.recurrence } : {}), ...(t.agentId ? { agentId: t.agentId } : {}),
+  };
 }
 
 let current: TimeStore | null = null;
@@ -416,7 +549,7 @@ export function useTime(): { store: TimeStore; state: TimeState } {
     if (n.allow) {
       toast(t("needsAccess"), "error", { ms: 8000, key: "time-access", action: { label: t("allow"), onClick: () => routerRef.current.push(`/app/connections?connect=${encodeURIComponent(n.allow!.connection)}&access=${encodeURIComponent(n.allow!.access)}`) } });
     } else if (n.undo) {
-      toast(t(n.verb === "moved" ? "moved" : "deleted", { title: n.text }), "info", { ms: 6000, key: "time-undo", action: { label: t("undo"), onClick: n.undo } });
+      toast(n.plain ? n.text : t(n.verb === "moved" ? "moved" : "deleted", { title: n.text }), "info", { ms: 6000, key: "time-undo", action: { label: t("undo"), onClick: n.undo } });
     } else if (n.retry) {
       const id = toast(t("couldNotSave", { title: n.text }), "error", { ms: 10_000, key: "time-retry", action: { label: t("retry"), onClick: n.retry } });
       void id;

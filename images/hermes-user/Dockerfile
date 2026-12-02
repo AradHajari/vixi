@@ -20,10 +20,10 @@
 #   docker buildx build --builder vixi-local --platform linux/amd64 --load -t hermes-user:<test-tag> \
 #     --build-context pkg=python/hermes_cloud -f images/hermes-user/Dockerfile images/hermes-user
 ARG PY_IMAGE=python:3.14-slim-trixie@sha256:0514bc76712d64f8bb48adcb95b1ab0d88c69fee95d62fe4c18ee948bee9b1e1
-# nousresearch/hermes-agent v0.23.0 (tag commit, "The Hearth Release", 2026-11-05). Upgrades = bump this, rebuild, run the smoke test; every
+# nousresearch/hermes-agent v0.23.6 (tag commit, 2026-12-01). Upgrades = bump this, rebuild, run the smoke test; every
 # patch in patches/ asserts its exact seam and fails the build on drift.
-ARG HERMES_SHA=2bd378ed1b8d6bf2192cb26e0a55ff3091e6bd19
-ARG HERMES_VERSION=0.23.0
+ARG HERMES_SHA=a6d60eda2aa6d0bf59189a79647ca8e35600a141
+ARG HERMES_VERSION=0.23.6
 # Where the hermes-agent source comes from. github (default): the pinned commit's tarball from codeload.github.com.
 # registry: <HERMES_SRC_REGISTRY>/hermes-agent-src:<HERMES_SHA>, a FROM scratch image of the extracted commit tree, for
 # builders with a faster mirror (--build-arg HERMES_SRC=registry --build-arg HERMES_SRC_REGISTRY=<host>). The default
@@ -162,11 +162,11 @@ RUN set -eu; \
     /opt/hermes/.venv/bin/python /tmp/patches/install.py /opt/hermes; \
     rm -rf /tmp/patches; \
     # Bytecode for upstream's own `tools` package too (/opt/hermes/tools is both that package and the pm store dir): the old
-    # exclusion regex had `tools` in it, so ~285 modules (107k lines) were compiled from source at every gateway start
+    # exclusion regex had `tools` in it, so its modules (~195 since v0.23.6 moved many out) were compiled at every gateway start
     # (PYTHONDONTWRITEBYTECODE=1 means nothing is ever written back): ~1.5 s of the first-reply wake path.
     /opt/hermes/.venv/bin/python -m compileall -q -j 0 --invalidation-mode unchecked-hash \
         -x '/(\.venv|node_modules)/' /opt/hermes >/dev/null; \
-    test "$(ls /opt/hermes/tools/__pycache__/*.pyc | wc -l)" -gt 200; \
+    test "$(ls /opt/hermes/tools/__pycache__/*.pyc | wc -l)" -gt 150; \
     chmod 0644 /opt/hermes/tools/facts.json 2>/dev/null || true
 
 # ---------------------------------------------------------------------------------------------- nodepkgs

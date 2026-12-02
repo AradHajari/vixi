@@ -105,6 +105,18 @@ export class Events {
   }
 
   /**
+   * `tunnels:<userId>`: the edge holding this person's tunnel asks control whether its instance token still counts
+   * (POST /internal/edge/tunnel-check) and drops it if not. Repeated like a revocation; the edge also re-checks every tunnel
+   * every few minutes.
+   */
+  async tunnelRecheck(userId: string) {
+    const msg = `tunnels:${userId}`;
+    const n = await this.pub(REVOCATIONS_CHANNEL, msg);
+    for (const ms of [2000, 10_000]) setTimeout(() => { void this.pub(REVOCATIONS_CHANNEL, msg); }, ms).unref();
+    return n;
+  }
+
+  /**
    * Tell a running instance to re-read its org context (`work`) or plan (`settings`) now. Published again after 2 s and
    * 10 s like a revocation; repeats are no-ops for the instance.
    */

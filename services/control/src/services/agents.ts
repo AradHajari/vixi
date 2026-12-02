@@ -258,6 +258,7 @@ export async function cutOff(ctx: Ctx, agentId: string, actor: string, reason: s
   const [inst] = await ctx.db.select().from(instances).where(eq(instances.userId, agentId));
   if (inst) {
     await ctx.db.update(instances).set({ tokenHash: null }).where(eq(instances.id, inst.id));
+    await ctx.events.tunnelRecheck(agentId);
     if (inst.status !== "asleep") await ctx.orchestrator.sleep(agentId, { force: true, actor, reason }).catch((err) => ctx.log.warn({ err: String(err) }, "agent sleep failed"));
   }
   await ctx.db.update(agentTasks).set({ status: "cancelled", finishedAt: now(ctx), result: sql`coalesce(${agentTasks.result}, '{}'::jsonb) || ${JSON.stringify({ cancelledBy: reason })}::jsonb` })

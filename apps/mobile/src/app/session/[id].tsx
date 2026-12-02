@@ -178,9 +178,9 @@ export default function SessionView() {
   }, [prompt]);
 
   return (
-    <KeyboardAvoid style={{ flex: 1, backgroundColor: colors.bg }}>
+    <KeyboardAvoid style={{ flex: 1, backgroundColor: colors.paper }}>
       {/* Header: drawer, the chat's title (with where it runs and its workspace), then the browser view and New chat. */}
-      <TabHeader largeTitle={false} scrolled
+      <TabHeader surface={colors.paper} largeTitle={false} scrolled
         titleNode={(
           <Animated.View entering={motion(FadeIn.duration(DURATION.base))} style={styles.titleRow}>
             <Text style={styles.title} numberOfLines={1} testID="session-title" accessibilityRole="header" maxFontSizeMultiplier={CHROME_MAX_SCALE}>{session?.title || (initial ? "Chat" : "New chat")}</Text>
@@ -294,7 +294,7 @@ function EmptyChat({ starters, connecting, onStarter, onPick }: {
 const styles = themed(() => StyleSheet.create({
   titleRow: { alignItems: "center", minWidth: 0, maxWidth: "100%" },
   title: { fontSize: size.input, fontWeight: weight.semibold, color: colors.text, fontFamily: font.text, letterSpacing: -0.2, textAlign: "center" },
-  liveDot: { position: "absolute", top: 6, right: 6, width: 8, height: 8, borderRadius: 4, backgroundColor: colors.success, borderWidth: 1.5, borderColor: colors.bg },
+  liveDot: { position: "absolute", top: 6, right: 6, width: 8, height: 8, borderRadius: 4, backgroundColor: colors.success, borderWidth: 1.5, borderColor: colors.paper },
   banner: { flexDirection: "row", alignItems: "center", gap: space(2), marginHorizontal: space(4), marginTop: space(2), paddingHorizontal: space(3), minHeight: 44, borderRadius: radius.field, backgroundColor: colors.warnSoft },
   bannerLink: { color: colors.accentStrong, fontWeight: weight.semibold, fontSize: size.label, fontFamily: font.text },
   empty: { flex: 1, justifyContent: "center", paddingVertical: space(8) },

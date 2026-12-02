@@ -452,7 +452,7 @@ export function BrowserMini({ frame, onOpen }: { frame: BrowserFrame; onOpen?: (
 
 export function PageSkeleton() {
   return (
-    <View style={{ flex: 1, padding: space(4), gap: space(2), backgroundColor: colors.bg }}>
+    <View style={{ flex: 1, padding: space(4), gap: space(2), backgroundColor: colors.paper }}>
       <View style={[styles.skel, { width: "38%", height: 10 }]} />
       <View style={[styles.skel, { width: "80%" }]} />
       <View style={[styles.skel, { width: "64%" }]} />
@@ -464,7 +464,7 @@ export function PageSkeleton() {
 }
 
 const hair = StyleSheet.hairlineWidth;
-const well = () => ({ marginBottom: space(1), padding: space(3), borderRadius: radius.field, backgroundColor: colors.surface2, borderWidth: borderW, borderColor: colors.border });
+const well = () => ({ marginBottom: space(1), padding: space(3), borderRadius: radius.field, backgroundColor: colors.surface2, borderWidth: borderW, borderColor: colors.hairline });
 const styles = themed(() => StyleSheet.create({
   group: { marginBottom: space(3), alignSelf: "stretch", gap: space(1) },
   // Rows: 36 high, a 24 px neutral tile, muted 14 px words. No hairlines.
@@ -521,12 +521,12 @@ const styles = themed(() => StyleSheet.create({
   memText: { flex: 1, fontSize: size.ui, color: colors.text, lineHeight: 20, fontFamily: font.text },
   msgBubble: { marginTop: space(2), padding: space(3), borderRadius: radius.field, borderBottomLeftRadius: radius.xs, backgroundColor: colors.hover },
   // The small browser / computer frame
-  mini: { marginBottom: space(1), borderRadius: radius.field, overflow: "hidden", borderWidth: borderW, borderColor: colors.border, backgroundColor: colors.surface },
+  mini: { marginBottom: space(1), borderRadius: radius.field, overflow: "hidden", borderWidth: borderW, borderColor: colors.hairline, backgroundColor: colors.surface },
   miniBar: { flexDirection: "row", alignItems: "center", gap: 6, height: height.md, paddingHorizontal: space(3), backgroundColor: colors.surface2 },
   miniLabel: { fontSize: size.caption, color: colors.textDim, fontWeight: weight.medium, fontFamily: font.text },
   miniUrl: { flex: 1, flexDirection: "row", alignItems: "center", gap: space(1), height: 24, borderRadius: radius.xs, paddingHorizontal: space(2), backgroundColor: colors.hover, marginLeft: space(1) },
   miniUrlText: { flex: 1, fontSize: size.caption, color: colors.text, fontFamily: font.text },
-  stepShot: { width: 32, height: 20, borderRadius: radius.xs, borderWidth: hair, borderColor: colors.border, backgroundColor: colors.hover },
+  stepShot: { width: 32, height: 20, borderRadius: radius.xs, borderWidth: hair, borderColor: colors.hairline, backgroundColor: colors.hover },
   miniView: { width: "100%", aspectRatio: 16 / 10, backgroundColor: colors.bg, overflow: "hidden" },
   miniFoot: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: space(3), height: height.md, borderTopWidth: hair, borderTopColor: colors.border },
   miniOpen: { fontSize: size.label, color: colors.text, fontWeight: weight.medium, fontFamily: font.text },

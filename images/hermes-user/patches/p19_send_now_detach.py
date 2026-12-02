@@ -44,8 +44,9 @@ CLOSE_NEW = ("                if _vixi_detach.detached_run(run_id) is None:  # V
              "                    events.journal.close()  # Vixi p04: one connection per stream\n")
 LEASE_OLD = "    agent._active_session_turn_lease_ttl_seconds = LEASE_TTL_SECONDS\n"
 LEASE_NEW = LEASE_OLD + "    agent._vixi_turn_lease = lease  # Vixi p19: Send now hands it back when the turn moves to the background\n"
-ROWS_OLD = '            "data": [self._message_response(m) for m in messages],\n'
-ROWS_NEW = ('            "data": _vixi_detach.response_rows(self._message_response, resolved_id, messages),'
+ROWS_OLD = '            "data": [self._message_response(m.as_wire_row()) for m in messages],\n'
+ROWS_NEW = ('            "data": _vixi_detach.response_rows(self._message_response, resolved_id,\n'
+            '                                               [m.as_wire_row() for m in messages]),'
             '  # Vixi p19: background turns in place\n')
 
 

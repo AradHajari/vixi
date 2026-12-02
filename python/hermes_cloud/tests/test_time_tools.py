@@ -1,4 +1,5 @@
-"""Calendar / Todos / Automations plugin tools (docs/TIME.md §5.4): argument mapping, attribution, errors, shim."""
+"""Calendar / Todos / Automations / Agents plugin tools (docs/TIME.md §5.4, docs/AGENTS.md §5): argument mapping,
+attribution, errors, shim."""
 from __future__ import annotations
 
 import json
@@ -8,7 +9,7 @@ from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
-from hermes_cloud.hermes_plugin import automations, calendar, schedule, time_common, todos
+from hermes_cloud.hermes_plugin import agents, automations, calendar, schedule, time_common, todos
 
 
 class Fake:
@@ -38,15 +39,17 @@ def fake(monkeypatch):
 
 
 def run(name, params, session_id="s1"):
-    mod = calendar if name.startswith("calendar_") else todos if name.startswith("todo_") else automations
+    mod = (calendar if name.startswith("calendar_") else todos if name.startswith("todo_")
+           else agents if name == "agent_manage" else automations)
     return json.loads(mod.handler(name)(params, session_id=session_id))
 
 
 def test_all_tools_have_schemas_and_no_upstream_name_clash():
     names = time_common.all_names()
-    assert len(names) == len(set(names)) == 21
+    assert len(names) == len(set(names)) == 24            # +todo_delete, todo_suggest, agent_manage (docs/AGENTS.md §5)
     assert "todo_list" not in names                      # upstream's plan tool owns that name
-    for mod in (calendar, todos, automations):
+    assert [n for n in names if n.startswith("agent")] == ["agent_manage"]   # the agents surface is ONE tool
+    for mod in (calendar, todos, automations, agents):
         for n, s in mod.SCHEMAS.items():
             assert s["name"] == n and s["parameters"]["type"] == "object" and len(s["description"]) > 30
 
@@ -167,7 +170,306 @@ def test_todo_update_null_clears_date(fake):
     assert fake.calls[-1][2] == {"title": "New", "dueDate": None}
 
 
+# ------------------------------------------------------------------ todos: owners, lists, order, delete, suggestions
+def test_todo_view_reports_owner_status_result_and_open_suggestions(fake):
+    fake.answers[("GET", "/todos")] = (200, {
+        "todos": [{"id": "t1", "title": "Renew passport", "assignee": "vixi", "agentId": "ag_1", "runStatus": "needs_input",
+                   "runSummary": "Which office do you prefer?"},
+                  {"id": "t2", "title": "Compare flights", "assignee": "vixi", "agentId": None, "runStatus": "running"},
+                  {"id": "t3", "title": "Orphan", "assignee": "vixi", "agentId": "ag_gone", "runSummary": "x" * 400},
+                  {"id": "t4", "title": "Mine", "assignee": "me", "agentId": None, "runStatus": None, "runSummary": None}],
+        "agents": [{"id": "ag_1", "name": "Scout", "emoji": "🔭"}], "suggestionsOpen": 2})
+    res = run("todo_view", {"view": "all"})
+    assert res["todos"][0] == {"id": "t1", "title": "Renew passport", "agent": "Scout", "status": "needs_input",
+                               "result": "Which office do you prefer?"}
+    assert res["todos"][1] == {"id": "t2", "title": "Compare flights", "assignee": "vixi", "status": "running"}
+    assert res["todos"][2]["agent"] == "ag_gone" and len(res["todos"][2]["result"]) == 161   # unknown name: the id; clipped
+    assert res["todos"][3] == {"id": "t4", "title": "Mine"} and res["suggestions_open"] == 2
+    fake.answers[("GET", "/todos")] = (200, [{"id": "t9", "title": "Old shape", "agentId": "ag_1"}])   # bare list, no agents
+    old = run("todo_view", {})
+    assert old["todos"] == [{"id": "t9", "title": "Old shape", "agent": "ag_1"}] and "suggestions_open" not in old
+
+
+def test_todo_add_owner_and_list_by_name(fake):
+    fake.answers[("POST", "/todos")] = (201, {"id": "t5", "title": "Find a venue", "assignee": "vixi", "agentId": "ag_1",
+                                              "runStatus": "queued", "changeId": "ch5"})
+    res = run("todo_add", {"title": "Find a venue", "agent": " Scout ", "assignee": "me", "list_name": "Wedding"})
+    assert fake.calls[-1][2] == {"title": "Find a venue", "listName": "Wedding", "agent": "Scout"}   # no session: control starts it
+    assert res["todo"]["agent"] == "ag_1" and res["todo"]["status"] == "queued" and "note" not in res
+    assert res["card"] == {"kind": "todo", "id": "t5", "changeId": "ch5"}
+    fake.answers[("POST", "/todos")] = (201, {"id": "t6", "title": "Find a venue", "assignee": "me", "agentId": None})
+    res = run("todo_add", {"title": "Find a venue", "agent": "Scout"})        # saved, but control set no owner
+    assert res["ok"] and "NOT handed to Scout" in res["note"]
+    fake.answers[("PATCH", "/todos/t6")] = (200, {"id": "t6", "title": "Find a venue", "agentId": None})
+    assert "NOT handed to Scout" in run("todo_update", {"id": "t6", "agent": "Scout"})["note"]
+    fake.answers[("POST", "/todos")] = (201, {"id": "t5", "title": "x", "assignee": "vixi", "agentId": None})
+    run("todo_add", {"title": "Research", "agent": "Vixi"})                 # the main Vixi, in the background
+    assert fake.calls[-1][2] == {"title": "Research", "assignee": "vixi"}
+    run("todo_add", {"title": "Doing it now", "assignee": "vixi"})          # this chat's Vixi: linked, nothing starts
+    assert fake.calls[-1][2] == {"title": "Doing it now", "assignee": "vixi", "sessionId": "s1"}
+    run("todo_add", {"title": "x", "list_id": "l1", "list_name": "ignored", "agent": ""})
+    assert fake.calls[-1][2] == {"title": "x", "listId": "l1"}
+
+
+def test_todo_update_owner(fake):
+    run("todo_update", {"id": "t1", "agent": None})                         # back to the user
+    assert fake.calls[-1][:1] == ("PATCH",) and fake.calls[-1][2] == {"agent": None, "assignee": "me"}
+    run("todo_update", {"id": "t1", "agent": ""})
+    assert fake.calls[-1][2] == {"agent": None, "assignee": "me"}
+    run("todo_update", {"id": "t1", "agent": "ag_2"})
+    assert fake.calls[-1][2] == {"agent": "ag_2"}
+    run("todo_update", {"id": "t1", "agent": "vixi"})                       # from an agent to the main Vixi's background
+    assert fake.calls[-1][2] == {"assignee": "vixi", "agent": None}
+    run("todo_update", {"id": "t1", "assignee": "vixi"})                    # "I'll take this one" in this chat
+    assert fake.calls[-1][2] == {"assignee": "vixi", "sessionId": "s1"}
+    run("todo_update", {"id": "t1", "list_name": "Errands"})
+    assert fake.calls[-1][2] == {"listName": "Errands"}
+
+
+def test_todo_update_reorders_next_to_another_todo(fake):
+    fake.answers[("POST", "/todos/reorder")] = (200, {"id": "t1", "title": "Milk", "listId": "l2"})
+    res = run("todo_update", {"id": "t1", "after": "t7"})
+    assert len(fake.calls) == 1 and fake.calls[0][0] == "POST" and urlsplit(fake.calls[0][1]).path == "/todos/reorder"
+    assert fake.calls[0][2] == {"id": "t1", "after": "t7"} and fake.query()["vixi_session"] == "s1"
+    assert res["ok"] and res["moved"] and res["todo"]["listId"] == "l2" and res["card"] == {"kind": "todo", "id": "t1"}
+    fake.answers[("PATCH", "/todos/t1")] = (200, {"id": "t1", "title": "Oat milk", "changeId": "ch1"})
+    res = run("todo_update", {"id": "t1", "title": "Oat milk", "before": "t2", "after": "t7"})
+    assert [c[0] for c in fake.calls[-2:]] == ["PATCH", "POST"] and fake.calls[-2][2] == {"title": "Oat milk"}
+    assert fake.calls[-1][2] == {"id": "t1", "after": "t7", "before": "t2"}
+    assert res["card"] == {"kind": "todo", "id": "t1", "changeId": "ch1"}   # Undo covers the rename
+    fake.answers[("POST", "/todos/reorder")] = (400, {"error": {"code": "invalid", "message": "after must come before before"}})
+    res = run("todo_update", {"id": "t1", "title": "Oat milk", "before": "t7", "after": "t2"})
+    assert res["ok"] is False and "after must come before" in res["error"]["message"] and "were saved" in res["note"]
+    for field in ("after", "before"):                                       # the schema says which side each one is
+        assert field in todos.SCHEMAS["todo_update"]["parameters"]["properties"]
+    props = todos.SCHEMAS["todo_update"]["parameters"]["properties"]
+    assert "below" in props["after"]["description"] and "above" in props["before"]["description"]
+    assert "after" not in todos.SCHEMAS["todo_add"]["parameters"]["properties"]
+
+
+def test_todo_delete_returns_the_undo_card(fake):
+    fake.answers[("DELETE", "/todos/t1")] = (200, {"ok": True, "changeId": "ch9"})
+    res = run("todo_delete", {"id": "t1"})
+    assert fake.calls[-1][0] == "DELETE" and urlsplit(fake.calls[-1][1]).path == "/todos/t1" and fake.calls[-1][2] is None
+    assert res == {"ok": True, "deleted": True, "id": "t1", "card": {"kind": "todo", "id": "t1", "changeId": "ch9", "deleted": True}}
+    assert run("todo_delete", {})["error"]["code"] == "invalid"
+    fake.answers[("DELETE", "/todos/gone")] = (404, {"error": {"code": "not_found", "message": "todo not found"}})
+    assert run("todo_delete", {"id": "gone"})["error"]["code"] == "not_found"
+
+
+def test_todo_suggest_maps_to_the_contract_and_changes_nothing(fake):
+    fake.answers[("POST", "/todos/suggestions")] = (200, {"suggestions": [{"id": "sg1", "kind": "add"}, {"id": "sg2", "kind": "update"}],
+                                                          "dropped": 2})
+    res = run("todo_suggest", {"suggestions": [
+        {"kind": "add", "title": "Book the dentist", "due_date": "2026-12-10", "priority": 2, "agent": "Scout", "reason": "The reminder email came today"},
+        {"kind": "update", "id": "t3", "planned_for": None, "notes": "moved", "reason": "You are away that day"},
+        {"kind": "complete", "id": "t4", "title": "ignored", "reason": "The receipt is in your inbox"},
+        {"kind": "delete", "id": "t5", "reason": "Duplicate of t3"},
+        {"kind": "update", "id": "t6", "agent": "Scout", "reason": "Scout already tracks this"}]})
+    method, path, body = fake.calls[-1]
+    assert method == "POST" and urlsplit(path).path == "/todos/suggestions" and fake.query()["vixi_session"] == "s1"
+    assert body == {"suggestions": [
+        {"kind": "add", "fields": {"title": "Book the dentist", "dueDate": "2026-12-10", "priority": 2}, "agent": "Scout",
+         "reason": "The reminder email came today"},
+        {"kind": "update", "todoId": "t3", "fields": {"notes": "moved", "plannedFor": None}, "reason": "You are away that day"},
+        {"kind": "complete", "todoId": "t4", "reason": "The receipt is in your inbox"},
+        {"kind": "delete", "todoId": "t5", "reason": "Duplicate of t3"},
+        {"kind": "update", "todoId": "t6", "agent": "Scout", "reason": "Scout already tracks this"}]}
+    assert res["ok"] and res["suggested"] == 2 and res["dropped"] == 2 and res["card"] == {"kind": "todo_suggestions", "ids": ["sg1", "sg2"]}
+    assert "Nothing changed" in res["note"]
+    fake.answers[("POST", "/todos/suggestions")] = (200, {"suggestions": [], "dropped": 1})
+    res = run("todo_suggest", {"suggestions": [{"kind": "delete", "id": "t5", "reason": "Duplicate"}]})
+    assert res["suggested"] == 0 and "card" not in res and "Nothing new" in res["note"]
+
+
+@pytest.mark.parametrize("suggestions,needle", [
+    ([], "1 to 20"),
+    ([{"kind": "add", "title": "x", "reason": "r"}] * 21, "1 to 20"),
+    ([{"kind": "add", "reason": "r"}], "needs title"),
+    ([{"kind": "complete", "reason": "r"}], "needs id"),
+    ([{"kind": "update", "id": "t1", "reason": "r"}], "what changes"),
+    ([{"kind": "add", "title": "x"}], "reason is required"),
+    ([{"kind": "archive", "id": "t1", "reason": "r"}], "kind must be one of"),
+    ([{"kind": "add", "title": "x", "due_date": "friday", "reason": "r"}], "YYYY-MM-DD"),
+    (["buy milk"], "must be an object"),
+])
+def test_todo_suggest_validation(fake, suggestions, needle):
+    res = run("todo_suggest", {"suggestions": suggestions})
+    assert res["error"]["code"] == "invalid" and needle in res["error"]["message"] and not fake.calls
+
+
+def test_todo_tools_say_when_to_suggest_and_when_to_act():
+    d = todos.SCHEMAS["todo_suggest"]["description"]
+    assert "YOUR OWN ideas" in d and "todo_add / todo_update / todo_complete / todo_delete" in d and "without making them" in d
+    assert "todo_suggest" in todos.SCHEMAS["todo_delete"]["description"]
+    item = todos.SCHEMAS["todo_suggest"]["parameters"]["properties"]["suggestions"]
+    assert item["minItems"] == 1 and item["maxItems"] == 20 and item["items"]["required"] == ["kind", "reason"]
+
+
+# ------------------------------------------------------------------ personal agents (agent_manage)
+AGENT = {"id": "ag_1", "name": "Scout", "emoji": "🔭", "role": "Watches my inbox", "instructions": "Read new mail. " * 200,
+         "state": "active", "mode": "smart", "checkinMin": 240, "dailyRuns": 24, "dailyBudgetCents": None, "node": None,
+         "deliver": "app", "memory": "2026-12-01 The landlord is Ms Ito.\n" * 80, "memoryBy": "agent", "status": "needs_you",
+         "liveRun": None, "needsYou": {"runId": "r1", "question": "Reply to the landlord?", "at": "2026-12-02T10:00:00Z"},
+         "nextWakeAt": "2026-12-02T16:07:00Z", "lastSummary": "3 new emails, 1 needs you", "openTasks": 2, "routines": 1,
+         "runsToday": 3, "costTodayCents": 12, "capReached": False}
+
+
+def test_agent_manage_list_is_compact(fake):
+    fake.answers[("GET", "/user-agents")] = (200, {"agents": [AGENT, {**AGENT, "id": "ag_2", "name": "Clerk", "checkinMin": None,
+                                                                         "needsYou": None, "status": "paused", "state": "paused",
+                                                                         "capReached": True}]})
+    res = run("agent_manage", {"action": "list"})
+    assert fake.calls[-1][0] == "GET" and urlsplit(fake.calls[-1][1]).path == "/user-agents" and fake.query()["vixi_session"] == "s1"
+    assert res["agents"][0] == {"id": "ag_1", "name": "Scout", "emoji": "🔭", "role": "Watches my inbox", "status": "needs_you",
+                                "state": "active", "mode": "smart", "checkin_min": 240, "open_tasks": 2, "routines": 1,
+                                "runs_today": "3/24", "next_wake": "2026-12-02T16:07:00Z",
+                                "last_summary": "3 new emails, 1 needs you", "needs_you": "Reply to the landlord?"}
+    assert res["agents"][1]["checkin_min"] == 0 and res["agents"][1]["cap_reached"] is True and "needs_you" not in res["agents"][1]
+    assert res["card"] == {"kind": "agents"}
+    fake.answers[("GET", "/user-agents")] = (200, {"agents": [{**AGENT, "id": f"ag_{i}", "lastSummary": "s" * 300} for i in range(10)]})
+    out = agents.handler("agent_manage")({"action": "list"}, session_id="s1")
+    assert len(out) <= time_common.MAX_RESULT and json.loads(out)["more"] > 0          # ten long ones still parse
+    fake.answers[("GET", "/user-agents")] = (200, {"agents": []})
+    assert run("agent_manage", {"action": "list"})["note"] == "No agents yet."
+
+
+def test_agent_manage_list_one_shows_instructions_and_newest_notes(fake):
+    fake.answers[("GET", "/user-agents/Scout")] = (200, AGENT)
+    out = agents.handler("agent_manage")({"action": "list", "agent": "Scout"}, session_id="s1")
+    res = json.loads(out)
+    assert len(out) < time_common.MAX_RESULT * 2 and res["agent"]["name"] == "Scout" and res["card"] == {"kind": "agent", "id": "ag_1"}
+    assert res["agent"]["instructions"].startswith("Read new mail.") and len(res["agent"]["instructions"]) == agents.TEXT_SHOWN + 1
+    assert res["agent"]["notes"].startswith("…") and res["agent"]["notes"].endswith("Ms Ito.") and res["agent"]["notes_by"] == "agent"
+
+
+def test_agent_manage_create_maps_to_the_contract(fake):
+    fake.answers[("POST", "/user-agents")] = (201, AGENT)
+    res = run("agent_manage", {"action": "create", "name": "Scout", "emoji": "🔭", "role": "Watches my inbox",
+                               "instructions": "Read new mail.", "mode": "manual", "checkin_min": 0, "daily_runs": 12,
+                               "daily_budget_usd": 1.5, "node": "macbook", "deliver": "telegram", "memory": "not on create"})
+    assert fake.calls[-1][0] == "POST" and fake.calls[-1][2] == {
+        "name": "Scout", "emoji": "🔭", "role": "Watches my inbox", "instructions": "Read new mail.", "mode": "manual",
+        "deliver": "telegram", "node": "macbook", "checkinMin": None, "dailyRuns": 12, "dailyBudgetCents": 150}
+    assert res["ok"] and res["created"] and res["agent"]["id"] == "ag_1" and res["card"] == {"kind": "agent", "id": "ag_1"}
+    run("agent_manage", {"action": "create", "name": "Clerk", "checkin_min": 60})
+    assert fake.calls[-1][2] == {"name": "Clerk", "checkinMin": 60}
+
+
+@pytest.mark.parametrize("params,needle", [
+    ({}, "action is required"),
+    ({"action": "hire"}, "action must be one of"),
+    ({"action": "create"}, "name is required"),
+    ({"action": "create", "name": "x", "checkin_min": 45}, "30, 60, 240, 1440 or 0"),
+    ({"action": "create", "name": "x", "daily_runs": 0}, "1..200"),
+    ({"action": "create", "name": "x", "daily_budget_usd": 0.01}, "0.10"),
+    ({"action": "create", "name": "x", "mode": "yolo"}, "mode must be one of"),
+    ({"action": "update", "name": "x"}, "agent is required"),
+    ({"action": "update", "agent": "Scout"}, "nothing to change"),
+    ({"action": "pause"}, "agent is required"),
+    ({"action": "delete", "agent": " "}, "agent is required"),
+    ({"action": "activity"}, "agent is required"),
+    ({"action": "remember", "agent": "Scout"}, "note is required"),
+])
+def test_agent_manage_validation(fake, params, needle):
+    res = run("agent_manage", params)
+    assert res["error"]["code"] == "invalid" and needle in res["error"]["message"] and not fake.calls
+
+
+def test_agent_manage_update_by_name_and_the_verbs(fake):
+    fake.answers[("PATCH", "/user-agents/My%20Scout")] = (200, {**AGENT, "name": "My Scout"})
+    res = run("agent_manage", {"action": "update", "agent": "My Scout", "role": "Inbox and calendar", "daily_budget_usd": 0,
+                               "node": None, "memory": ""})
+    assert fake.calls[-1][0] == "PATCH" and urlsplit(fake.calls[-1][1]).path == "/user-agents/My%20Scout"   # the name, URL-encoded
+    assert fake.calls[-1][2] == {"role": "Inbox and calendar", "dailyBudgetCents": None, "memory": "", "node": None}
+    assert res["updated"] and res["card"] == {"kind": "agent", "id": "ag_1"}
+    for action, verb in (("pause", "paused"), ("resume", "resumed")):
+        fake.answers[("POST", f"/user-agents/ag_1/{action}")] = (200, AGENT)
+        res = run("agent_manage", {"action": action, "agent": "ag_1"})
+        assert fake.calls[-1][0] == "POST" and urlsplit(fake.calls[-1][1]).path == f"/user-agents/ag_1/{action}" and res[verb]
+    fake.answers[("DELETE", "/user-agents/Scout")] = (200, {"ok": True})
+    res = run("agent_manage", {"action": "delete", "agent": "Scout"})
+    assert fake.calls[-1][0] == "DELETE" and res["deleted"] and res["agent"] == "Scout" and "card" not in res
+
+
+def test_agent_manage_run_remember_and_activity(fake):
+    run_dto = {"id": "r7", "automationId": "au_c", "status": "queued", "firedAt": "2026-12-02T12:00:00Z", "kind": "message",
+               "title": "Check the landlord thread", "routineId": None, "todoId": None, "summary": None}
+    fake.answers[("POST", "/user-agents/Scout/run")] = (202, run_dto)
+    res = run("agent_manage", {"action": "run", "agent": "Scout", "message": "Check the landlord thread"})
+    assert fake.calls[-1][2] == {"message": "Check the landlord thread"} and res["started"]
+    assert res["run"] == {"id": "r7", "kind": "message", "title": "Check the landlord thread", "status": "queued",
+                          "startedAt": "2026-12-02T12:00:00Z"}
+    run("agent_manage", {"action": "run", "agent": "Scout"})                 # no message: a check-in
+    assert fake.calls[-1][2] == {}
+    fake.answers[("POST", "/user-agents/self/remember")] = (200, {"ok": True, "memoryChars": 812})
+    res = run("agent_manage", {"action": "remember", "note": "The landlord answers on Mondays"}, session_id="vixiauto_r7")
+    assert urlsplit(fake.calls[-1][1]).path == "/user-agents/self/remember" and fake.query()["vixi_session"] == "vixiauto_r7"
+    assert fake.calls[-1][2] == {"append": "The landlord answers on Mondays"} and res == {"ok": True, "remembered": True, "memory_chars": 812}
+    run("agent_manage", {"action": "remember", "agent": "Scout", "note": "n"})
+    assert urlsplit(fake.calls[-1][1]).path == "/user-agents/Scout/remember"
+    fake.answers[("GET", "/user-agents/Scout/activity")] = (200, {"activity": [
+        {**run_dto, "status": "ok", "summary": "Nothing new"}, {**run_dto, "id": "r6", "kind": "checkin", "title": "Check-in",
+                                                               "status": "failed", "summary": None, "error": "timed out"}]})
+    res = run("agent_manage", {"action": "activity", "agent": "Scout"})
+    assert fake.query()["limit"] == "20" and res["activity"][0]["summary"] == "Nothing new"
+    assert res["activity"][1] == {"kind": "checkin", "title": "Check-in", "status": "failed", "summary": "timed out",
+                                  "startedAt": "2026-12-02T12:00:00Z"}
+
+
+def test_agent_manage_errors_reach_the_model(fake):
+    fake.answers[("POST", "/user-agents/self/remember")] = (404, {"error": {"code": "not_an_agent_run", "message": "this session is not an agent's run"}})
+    res = run("agent_manage", {"action": "remember", "note": "n"})
+    assert res["error"]["code"] == "not_an_agent_run" and "pass agent" in res["error"]["hint"]
+    fake.answers[("POST", "/user-agents/Scot/pause")] = (404, {"error": {"code": "not_found", "message": "No agent named “Scot”. Your agents: Scout, Clerk."}})
+    res = run("agent_manage", {"action": "pause", "agent": "Scot"})
+    assert res["error"]["code"] == "not_found" and "Your agents: Scout, Clerk." in res["error"]["message"]
+    fake.answers[("POST", "/todos")] = (404, {"error": {"code": "not_found", "message": "No agent named “Scot”. Your agents: Scout, Clerk."}})
+    assert "Scout, Clerk" in run("todo_add", {"title": "x", "agent": "Scot"})["error"]["message"]
+    fake.answers[("POST", "/user-agents")] = (403, {"error": {"code": "upgrade_required", "message": "Your plan allows 1 agent"}})
+    res = run("agent_manage", {"action": "create", "name": "Second"})
+    assert res["error"]["code"] == "upgrade_required" and "plan" in res["error"]["hint"]
+    fake.answers[("POST", "/user-agents")] = (409, {"error": {"code": "conflict", "message": "An agent named Scout exists"}})
+    assert "hint" not in run("agent_manage", {"action": "create", "name": "Scout"})["error"]
+
+
+def test_agent_manage_auto_mode_only_from_an_auto_chat(fake, monkeypatch):
+    """A chat never makes an agent that may do more unasked than the chat itself (as an automation's runs take the chat's
+    mode, QA-015): mode auto is accepted from an Auto chat only; the user sets it on the agent's page otherwise."""
+    from hermes_cloud.hermes_plugin import approvals
+    monkeypatch.setattr(approvals, "is_auto", lambda sid: sid == "auto_chat")
+    for params in ({"action": "create", "name": "Scout", "mode": "auto"}, {"action": "update", "agent": "Scout", "mode": "auto"}):
+        res = run("agent_manage", params)
+        assert res["error"]["code"] == "invalid" and "on Auto" in res["error"]["message"] and "Settings" in res["error"]["hint"]
+    assert not fake.calls
+    run("agent_manage", {"action": "create", "name": "Scout", "mode": "auto"}, session_id="auto_chat")
+    assert fake.calls[-1][2] == {"name": "Scout", "mode": "auto"}
+    run("agent_manage", {"action": "update", "agent": "Scout", "mode": "smart"})          # lowering is always fine
+    assert fake.calls[-1][2] == {"mode": "smart"}
+
+
+def test_agent_manage_description_names_how_to_give_work_and_to_propose_first():
+    d = agents.SCHEMA["description"]
+    assert "todo_add + agent" in d and "automation_create + agent" in d and "propose it in one line first" in d
+    assert agents.SCHEMA["parameters"]["required"] == ["action"]
+    assert agents.SCHEMA["parameters"]["properties"]["checkin_min"]["enum"] == [30, 60, 240, 1440, 0]
+
+
 # ------------------------------------------------------------------ automations
+def test_automation_agent_makes_it_a_routine(fake):
+    fake.answers[("POST", "/automations")] = (201, {"automation": {"id": "a1", "name": "Inbox", "kind": "agent", "state": "active",
+                                                                   "agentId": "ag_1"}})
+    res = run("automation_create", {"name": "Inbox", "kind": "agent", "prompt": "Summarise my inbox", "agent": "Scout",
+                                    "trigger": {"type": "cron", "cron": "0 8 * * 1-5"}})
+    assert fake.calls[-1][2]["agent"] == "Scout" and res["automation"]["agent"] == "ag_1"
+    run("automation_update", {"id": "a1", "agent": None})                    # detach
+    assert fake.calls[-1][2] == {"agent": None}
+    run("automation_update", {"id": "a1", "agent": "Clerk"})
+    assert fake.calls[-1][2] == {"agent": "Clerk"}
+    run("automation_create", {"name": "x", "kind": "reminder", "text": "t", "trigger": {"type": "every", "minutes": 60}, "agent": None})
+    assert "agent" not in fake.calls[-1][2]
+
+
 def test_automation_create_reminder_and_agent(fake, monkeypatch):
     monkeypatch.setattr(time_common, "tz_name", lambda: "America/Toronto")
     fake.answers[("POST", "/automations")] = (201, {"automation": {"id": "a1", "name": "Mom", "kind": "reminder",
@@ -321,7 +623,7 @@ def _model_text() -> dict[str, str]:
     """Every text the model reads about time: the time tools' and wake_me's schemas, the iso() hint, the Now section's
     rule, SOUL.md and every rootfs skill leaf."""
     from hermes_cloud.hermes_plugin import swarm_wake
-    out = {f"tool:{n}": json.dumps(s) for mod in (calendar, todos, automations) for n, s in mod.SCHEMAS.items()}
+    out = {f"tool:{n}": json.dumps(s) for mod in (calendar, todos, automations, agents) for n, s in mod.SCHEMAS.items()}
     out["tool:wake_me"] = json.dumps(swarm_wake.SCHEMA)
     try:
         time_common.iso("tomorrow 3pm", "start")

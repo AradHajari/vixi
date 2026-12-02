@@ -1,7 +1,7 @@
 "use client";
 // Automations (docs/TIME.md §7.3): scheduled and "when something happens" AI tasks. List at /app/automations; one
 // automation at /app/automations/:id (what it does, on/off, run history; Edit opens the form in a sheet); the New form at
-// /app/automations/new (optional ?template=<key>).
+// /app/automations/new (optional ?template=<key>; ?agent=<id> makes it that agent's routine, docs/AGENTS.md).
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { AutomationDto, AutomationRunDto, AutomationTestResult, ComputerNode, Trigger as TriggerT } from "@hermes/client";
 import { describeTrigger, nextTriggerRuns } from "@hermes/client";
@@ -20,6 +20,8 @@ import { fmtDateTime, relativeFromNow } from "../calendar/dates";
 import { blankDraft, catchUpApplies, draftOf, instructionOf, isScheduled, statusTone, TEMPLATES, templatesFor, type Draft, type Template } from "./model";
 import { Choice, Field, Seg, SwitchRow, TriggerEditor } from "./trigger-editor";
 import { fmtDateTimeIn, otherZone } from "./zone";
+import { AgentChip } from "../agents/agent-parts";
+import { useAgents } from "../agents/use-agents";
 import "./automations.css";
 
 type Tab = "scheduled" | "events";
@@ -39,7 +41,7 @@ export function StatusBadge({ status }: { status: AutomationDto["lastStatus"] })
   );
 }
 
-function NextRun({ a }: { a: Pick<AutomationDto, "nextRunAt" | "state" | "trigger"> }) {
+export function NextRun({ a }: { a: Pick<AutomationDto, "nextRunAt" | "state" | "trigger"> }) {
   const t = useT("app.time.automations");
   const locale = useLocale();
   if (a.state !== "active") return <>{t(a.state === "paused" ? "pausedShort" : "finishedShort")}</>;
@@ -118,6 +120,8 @@ export function AutomationsPage() {
 function AutomationRow({ a }: { a: AutomationDto }) {
   const t = useT("app.time.automations");
   const { store } = useTime();
+  const { byId } = useAgents();
+  const agent = byId(a.agentId);   // a routine wears its agent's chip
   const finished = a.state === "done" || a.state === "error";
   return (
     <li className="group-row auto-row" data-testid="automation-card" data-state={a.state}>
@@ -130,6 +134,7 @@ function AutomationRow({ a }: { a: AutomationDto }) {
         </span>
         {a.lastStatus && <span className="auto-row-badge"><StatusBadge status={a.lastStatus} /></span>}
       </Link>
+      {agent && <AgentChip agent={agent} className="auto-row-agent" />}
       {!finished && <Toggle label={a.state === "active" ? t("pause") : t("resume")} checked={a.state === "active"} onChange={(v) => void store.patchAutomation(a, { state: v ? "active" : "paused" }).catch(() => undefined)} />}
     </li>
   );
@@ -141,7 +146,7 @@ function Examples({ tab, rows }: { tab: Tab; rows?: boolean }) {
   const href = (tp: Template) => `/app/automations/new?template=${tp.key}`;
   if (rows) {
     return (
-      <ul className="group vx-stagger" aria-label={t("templates")} data-testid="automation-templates">
+      <ul className="group auto-tpls vx-stagger" aria-label={t("templates")} data-testid="automation-templates">
         {templatesFor(tab, 3).map((tp) => (
           <li key={tp.key}>
             <Link href={href(tp)} className="group-row" data-testid="automation-template">
@@ -226,26 +231,34 @@ function NewAutomation() {
   const tpl = TEMPLATES.find((x) => x.key === sp.get("template"));
   const f = useDraft(() => (tpl ? tpl.draft() : blankDraft()));
   const [busy, setBusy] = useState(false);
+  // ?agent=<id>: the new automation is that agent's routine (it runs with the agent's role, instructions and notes).
+  const ta = useT("app.agents");
+  const agents = useAgents();
+  const agentId = sp.get("agent");
+  const agent = agents.byId(agentId);
+  const home = agent ? `/app/agents/${encodeURIComponent(agent.id)}?tab=routines` : "/app/automations";
   const save = async () => {
     f.markTried();
     if (!f.valid.success) { toast(f.problem ?? t("invalid"), "error"); return; }
     setBusy(true);
     try {
-      const a = await client.time.createAutomation(f.valid.data);
+      const a = await client.time.createAutomation(agent ? { ...f.valid.data, agentId: agent.id } : f.valid.data);
       if (a.webhookUrl) webhookReveal.set(a.id, a.webhookUrl);
       store.dispatch({ t: "automation.upsert", automation: a });
+      if (agent) agents.store.refreshSoon(150);
       toast(t("created", { name: a.name }), "success");
       router.replace(`/app/automations/${encodeURIComponent(a.id)}`);
     } catch (e) { toast(errorMessage(e), "error"); setBusy(false); }
   };
   return (
     <Page>
-      <PageHeader back={<BackLink />} title={t("newTitle")} description={t("newDescription")} />
+      <PageHeader back={<BackLink href={agent ? home : undefined} label={agent?.name} />} title={agent ? ta("routine.newTitle") : t("newTitle")}
+        description={agent ? <span className="auto-for" data-testid="automation-for-agent"><AgentChip agent={agent} />{ta("routine.newDescription", { name: agent.name })}</span> : t("newDescription")} />
       <form className="auto-form" onSubmit={(e) => { e.preventDefault(); void save(); }} noValidate>
         <FormFields f={f} cards autoFocus={!tpl} />
         <div className="auto-form-foot">
           {f.tried && f.problem && <p className="auto-problem" role="status">{f.problem}</p>}
-          <Link href="/app/automations" className="btn btn-ghost">{t("cancel")}</Link>
+          <Link href={home} className="btn btn-ghost">{t("cancel")}</Link>
           <button type="submit" className="btn btn-primary" disabled={busy} data-testid="automation-save">{busy && <Spinner />}{t("create")}</button>
         </div>
       </form>
@@ -259,6 +272,8 @@ function SavedAutomation({ id }: { id: string }) {
   const { client, toast, onEvent } = useApp();
   const { store, state } = useTime();
   const saved = state.automations[id] ?? null;
+  const { byId: byAgent } = useAgents();
+  const ta = useT("app.agents");
   const [loadErr, setLoadErr] = useState<string | null>(null);
   const [busy, setBusy] = useState<null | "run" | "dup" | "delete" | "rotate">(null);
   const [editing, setEditing] = useState(false);
@@ -279,6 +294,7 @@ function SavedAutomation({ id }: { id: string }) {
   }
 
   const finished = saved.state === "done" || saved.state === "error";
+  const agent = byAgent(saved.agentId);
   const hook = webhookReveal.get(saved.id) ?? null;
   const what = instructionFull(saved);
   const runNow = async () => {
@@ -349,6 +365,7 @@ function SavedAutomation({ id }: { id: string }) {
             </span>
           )}
         </div>
+        {agent && <div className="group-row auto-fact" data-testid="automation-agent"><span className="auto-fact-k">{ta("routine.agent")}</span><span className="auto-fact-v auto-fact-agent"><AgentChip agent={agent} />{ta("routine.runsAs", { name: agent.name })}</span></div>}
         {what && <div className="group-row auto-fact"><span className="auto-fact-k">{t(saved.kind === "reminder" ? "reminderText" : "what")}</span><span className="auto-fact-v">{what}</span></div>}
         <div className="group-row auto-fact"><span className="auto-fact-k">{t("deliver")}</span><span className="auto-fact-v">{t(`deliverTo.${saved.action.deliver ?? "app"}`)}</span></div>
       </div>
@@ -529,9 +546,9 @@ function problemText(path: ReadonlyArray<PropertyKey>, t: (k: string) => string)
 const toLocal = (iso: string | null | undefined) => { if (!iso) return ""; const d = new Date(iso); const p = (n: number) => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; };
 const describeSafe = (tr: TriggerT) => { try { return Trigger.safeParse(tr).success ? describeTrigger(tr) : undefined; } catch { return undefined; } };
 
-function BackLink() {
+function BackLink({ href, label }: { href?: string; label?: string }) {
   const t = useT("app.time.automations");
-  return <Link href="/app/automations" className="btn btn-ghost btn-sm auto-back"><Icon name="chevron-left" className="size-4 rtl:-scale-x-100" />{t("title")}</Link>;
+  return <Link href={href ?? "/app/automations"} className="btn btn-ghost btn-sm auto-back"><Icon name="chevron-left" className="size-4 rtl:-scale-x-100" />{label ?? t("title")}</Link>;
 }
 
 function MoreMenu({ onDuplicate, onDelete, disabled }: { onDuplicate: () => void; onDelete: () => void; disabled?: boolean }) {
@@ -610,7 +627,7 @@ function Preview({ id, trigger }: { id: string; trigger: TriggerT }) {
   );
 }
 
-function ComputerPicker({ id, value, onChange }: { id: string; value: string | undefined; onChange: (v: string | undefined) => void }) {
+export function ComputerPicker({ id, value, onChange }: { id: string; value: string | undefined; onChange: (v: string | undefined) => void }) {
   const t = useT("app.time.automations");
   const { client } = useApp();
   const [nodes, setNodes] = useState<ComputerNode[] | null>(null);

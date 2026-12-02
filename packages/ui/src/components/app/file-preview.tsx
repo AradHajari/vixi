@@ -22,6 +22,7 @@ import { VideoViewer } from "./viewer/video-viewer";
 import { EpubViewer } from "./viewer/epub-viewer";
 import { PagedText } from "./viewer/paged-text";
 import "./markdown.css";
+import "./viewer/reader.css"; // the viewer's Soft overrides
 
 // Markdown imports the file cards, which open this overlay: load it lazily to keep the module graph acyclic.
 const Markdown = lazy(async () => ({ default: (await import("./markdown")).Markdown }));

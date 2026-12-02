@@ -8,7 +8,7 @@ Each ``p??_*.py`` module exposes ``apply(root) -> list[Path]`` (the files it rew
 (or the new text already be present, so a re-run is a no-op). Audit K1 §13 maps every patch to its upstream PR.
 
 ``MODULES`` are new files copied verbatim into the tree before the patches run (the patches import them):
-``vixi_events.py`` for the session stream, ``vixi_cron_wake.py`` for the cron ticker (p05), ``vixi_swarm_events.py`` for swarm events on a live run (p09), ``vixi_bridge.py`` for direct calls to deferred tools (p05) and compact schemas in argument errors (p07), ``vixi_swarm.py`` for the delegate_task swarm seams (p08), ``vixi_session_search.py`` for full-text chat search (p11), ``vixi_session_edit.py`` for rewind / branch from a message (p12), ``vixi_model_lock.py`` for resetting a chat's model lock (p13), ``vixi_bg.py`` for background-process notices in Vixi chats (p15), ``vixi_interrupt.py`` for Send now (p16), ``vixi_detach.py`` for Send now's background turns (p19), ``vixi_runtime_lock.py`` for model-locked chats on the session-runner path (p20), ``vixi_memory_turn.py`` for memory sync of interrupted turns (p21), ``vixi_browser_*.py`` for the browser lifecycle ported from the
+``vixi_events.py`` for the session stream, ``vixi_cron_wake.py`` for the cron ticker (p05), ``vixi_swarm_events.py`` for swarm events on a live run (p09), ``vixi_bridge.py`` for direct calls to deferred tools (p05) and compact schemas in argument errors (p07), ``vixi_swarm.py`` for the delegate_task swarm seams (p08), ``vixi_session_search.py`` for full-text chat search (p11), ``vixi_session_edit.py`` for rewind / branch from a message (p12), ``vixi_model_lock.py`` for resetting a chat's model lock (p13), ``vixi_bg.py`` for background-process notices in Vixi chats (p15), ``vixi_interrupt.py`` for Send now (p16), ``vixi_detach.py`` for Send now's background turns (p19), ``vixi_memory_turn.py`` for memory sync of interrupted turns (p21), ``vixi_browser_*.py`` for the browser lifecycle ported from the
 page-builder runtime (images/hermes-user/patches/p07..p13).
 """
 from __future__ import annotations
@@ -38,7 +38,6 @@ MODULES = {"vixi_events.py": "gateway/platforms/vixi_events.py", "vixi_cron_wake
            "vixi_bg.py": "tools/vixi_bg.py",
            "vixi_interrupt.py": "gateway/platforms/vixi_interrupt.py",
            "vixi_detach.py": "gateway/platforms/vixi_detach.py",
-           "vixi_runtime_lock.py": "gateway/vixi_runtime_lock.py",
            "vixi_memory_turn.py": "agent/vixi_memory_turn.py",
            "vixi_lease_reclaim.py": "vixi_lease_reclaim.py",
            "vixi_context.py": "agent/vixi_context.py",
@@ -50,32 +49,33 @@ MODULES = {"vixi_events.py": "gateway/platforms/vixi_events.py", "vixi_cron_wake
            "vixi_vision_grounding.py": "tools/vixi_vision_grounding.py",  # p54 (flag, default off)
            "vixi_session_args.py": "tools/vixi_session_args.py"}  # p42
 # files the patches edit (copied into the scratch tree for --check)
-PATCHED = ("gateway/platforms/api_server.py", "agent/turn_facade_lease.py", "agent/tool_executor.py", "agent/turn_tool_validation.py", "agent/file_safety.py",
-           "gateway/session_settlement_recovery.py", "gateway/platforms/api_server_runs.py", "cron/scheduler_provider.py", "hermes_time.py",
-           "gateway/run.py", "agent/memory_context.py", "tools/tool_search.py", "tools/tool_search_validation.py", "tools/file_tools_write_guards.py", "tools/skill_lock.py",
-           "tools/delegate_tool.py", "tools/delegate_tool_child_run.py", "tools/delegate_tool_config.py", "tools/delegate_tool_progress.py", "run_agent.py",
-           "agent/inline_tool_executors.py", "agent/delegation_provider.py", "tools/approval_prompt.py", "tools/mcp_tool_handlers.py", "gateway/response_filters.py",
-           "tools/terminal_tool_background.py", "tools/environments/base.py", "tools/terminal_tool.py",
-           "tools/process_registry_wait_policy.py", "tools/process_registry.py", "tools/process_registry_notifications.py", "gateway/run_turn_runner.py",
-           "hermes_state_messages.py", "hermes_state_worker_lifecycle.py", "hermes_state_compression.py", "gateway/session_api_turn.py",
-           "agent/chat_completion_helpers.py", "hermes_state.py", "hermes_state_pidns.py", "agent/auxiliary_client.py",
-           "gateway/control_socket.py", "gateway/runtime_bootstrap_windows.py", "tools/environments/base_session_env.py",
-           "tools/environments/local.py", "tools/file_operations.py", "agent/prompt_caching.py",
-           "agent/context_compressor.py", "agent/context_compressor_window.py", "agent/conversation_compression.py",
-           "agent/agent_init.py", "hermes_state_coverage.py", "agent/prepared_compaction.py",
-           "gateway/run_notifications.py", "hermes_state_detached_results.py", "agent/turn_facade.py", "agent/turn_iteration_prep.py",  # p37
-           "tools/environments/docker.py", "hermes_cli/config.py", "gateway/run_turn.py",  # p50, p39
-           "tools/file_tools.py",  # p53
-           "tools/vision_tools.py",  # p54
-           "tools/session_search_tool.py", "model_tools.py",  # p42
-           "agent/turn_stop_gates.py",  # p55
-           "tools/browser_use_cli.py",  # p56
-           "tools/terminal_tool_result.py",  # p57
-           "agent/prompt_builder.py",  # p58
-           "agent/anthropic_message_convert.py",  # p59, p60, p64
-           "agent/transports/anthropic.py",  # p64
-           "agent/agent_runtime_helpers.py",  # p66
-           "agent/turn_finalizer.py", "gateway/run_busy.py")  # p63
+PATCHED = ("agent/agent_init.py", "agent/anthropic_message_convert.py", "agent/auxiliary_client.py",
+           "agent/chat_completion_helpers.py", "agent/completion_notices/rendering.py", "agent/context_compressor.py",
+           "agent/context_compressor_tail.py", "agent/context_compressor_window.py",
+           "agent/conversation_compression.py", "agent/delegation_provider.py", "agent/file_safety.py",
+           "agent/inline_tool_executors.py", "agent/interrupt_control.py", "agent/memory_context.py",
+           "agent/prepared_compaction.py", "agent/prompt_builder.py", "agent/prompt_caching.py",
+           "agent/subagents/child_run.py", "agent/subagents/config.py", "agent/subagents/progress.py",
+           "agent/subagents/spawn.py", "agent/tool_executor.py", "agent/transports/anthropic.py",
+           "agent/turn_facade.py", "agent/turn_facade_lease.py", "agent/turn_finalizer.py",
+           "agent/turn_iteration_prep.py", "agent/turn_stop_gates.py", "agent/turn_tool_validation.py",
+           "approval/prompt.py", "cron/scheduler_provider.py", "gateway/control_socket.py",
+           "gateway/platforms/api_server.py", "gateway/platforms/api_server_runs.py", "gateway/response_filters.py",
+           "gateway/run.py", "gateway/run_busy.py", "gateway/run_notifications.py", "gateway/run_turn.py",
+           "gateway/run_turn_runner.py", "gateway/runtime_bootstrap_windows.py", "gateway/session_api_turn.py",
+           "gateway/session_settlement_recovery.py", "hermes_cli/config.py", "hermes_time.py",
+           "persistence/sqlite/conversation/_store/coverage.py",
+           "persistence/sqlite/conversation/_store/detached_results.py",
+           "persistence/sqlite/conversation/_store/messages.py",
+           "persistence/sqlite/conversation/_store/worker_lifecycle.py", "persistence/sqlite/conversation/messages.py",
+           "process_identity.py", "run_agent.py", "session_rules/turns.py", "terminal_backends/docker.py",
+           "terminal_backends/environment.py", "terminal_backends/environment_session_env.py",
+           "terminal_backends/local.py", "tools/browser_use_cli.py", "tools/deferral.py",
+           "tools/delegate_task_tool.py", "tools/file_operations.py", "tools/file_tools.py",
+           "tools/file_tools_write_guards.py", "tools/mcp/handlers.py", "tools/process_manage_tool.py",
+           "tools/process_registry_wait_policy.py", "tools/schemas.py", "tools/session_search_tool.py",
+           "tools/skill_lock.py", "tools/terminal_tool.py", "tools/terminal_tool_background.py",
+           "tools/terminal_tool_result.py", "tools/vision_tools.py")
 
 
 def replace(source: str, old: str, new: str, *, count: int = 1) -> str:

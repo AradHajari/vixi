@@ -112,7 +112,7 @@ done
 #     :base, patches the 4 touched files under /opt/hermes and recompiles their checked-hash .pyc files (~80 ms once).
 if [ -d "$MANAGED/patches" ] && ! { grep -q "Vixi p64" /opt/hermes/agent/transports/anthropic.py 2>/dev/null \
     && grep -q "Vixi p65" /opt/hermes/agent/conversation_compression.py 2>/dev/null \
-    && grep -q "Vixi p66" /opt/hermes/agent/agent_runtime_helpers.py 2>/dev/null; }; then
+    && grep -q "Vixi p66" /opt/hermes/session_rules/turns.py 2>/dev/null; }; then
     /opt/hermes/.venv/bin/python - <<'PYEOF' || echo "[vixi] overlay patch apply failed; continuing on base" >&2
 import importlib.util, py_compile, sys
 from pathlib import Path

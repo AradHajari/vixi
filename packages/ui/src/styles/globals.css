@@ -5,6 +5,7 @@
 
 @theme inline {
   --color-bg: var(--bg);
+  --color-canvas: var(--canvas);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-surface-3: var(--surface-3);
@@ -63,7 +64,7 @@
   --fs-17: calc(17px * var(--type-scale, 1)); --fs-18: calc(18px * var(--type-scale, 1)); --fs-20: calc(20px * var(--type-scale, 1)); --fs-22: calc(22px * var(--type-scale, 1)); --fs-24: calc(24px * var(--type-scale, 1)); --fs-28: calc(28px * var(--type-scale, 1));
   --text-fs-11: var(--fs-11); --text-fs-12: var(--fs-12); --text-fs-13: var(--fs-13); --text-fs-14: var(--fs-14); --text-fs-15: var(--fs-15); --text-fs-16: var(--fs-16);
   --text-fs-17: var(--fs-17); --text-fs-18: var(--fs-18); --text-fs-20: var(--fs-20); --text-fs-22: var(--fs-22); --text-fs-24: var(--fs-24); --text-fs-28: var(--fs-28);
-  --radius-sm: 8px; --radius-md: 10px; --radius-lg: 16px; --radius-xl: 20px; --radius-pill: 999px;
+  --radius-sm: 10px; --radius-md: 12px; --radius-lg: 20px; --radius-xl: 24px; --radius-2xl: 20px; --radius-pill: 999px;
 }
 
 /* Theme cross-fade: body and surfaces only, never every element. */

@@ -8,7 +8,10 @@ Tools exposed to the model (toolset hermes_cloud):
 - ``hermes_cloud_hold_awake(minutes, reason)`` -> keeps the instance awake (B4 ``pinnedAwakeUntil``)
 - ``connected_api(connection, method, path, query, body)`` -> calls a connected account's API (token stays in-process)
 - Calendar / Todos / Automations (docs/TIME.md; calendar.py, todos.py, automations.py, time_approvals.py, time_common.py):
-  ``calendar_*``, ``todo_view`` / ``todo_add`` / ``todo_update`` / ``todo_complete`` / ``todo_plan_day``, ``automation_*``
+  ``calendar_*``, ``todo_view`` / ``todo_add`` / ``todo_update`` / ``todo_complete`` / ``todo_delete`` / ``todo_suggest`` /
+  ``todo_plan_day``, ``automation_*``
+- Personal agents (docs/AGENTS.md §5; agents.py): ``agent_manage`` (one tool: list, create, update, pause, resume, delete,
+  run, remember, activity); work for an agent is ``todo_add`` + ``agent``, a routine ``automation_create`` + ``agent``
 - toolset hermes_cloud_nodes (B8 ``node:<id>`` targets): ``nodes_list``, ``node_run``, ``node_read_file``,
   ``node_write_file``, ``node_list_files`` (computers only: browser-only nodes are left out), ``computer_use``
   (only while a node advertises the cap)

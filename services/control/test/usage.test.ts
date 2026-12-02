@@ -116,6 +116,14 @@ describe("usage", () => {
     const oi = (await t.app.inject({ method: "GET", url: `/v1/orgs/current/usage/items?range=30d&member=${m}`, headers: owner.headers })).json();
     expect(oi.items).toEqual([expect.objectContaining({ userId: m, cost: 2.25 })]);
 
+    // A suspended (former) member is no longer in the org's views: their personal use after leaving is theirs.
+    await t.ctx.db.update(memberships).set({ status: "suspended" }).where(eq(memberships.userId, m));
+    const gone = (await t.app.inject({ method: "GET", url: "/v1/orgs/current/usage?range=30d", headers: owner.headers })).json();
+    expect(gone.members.map((p: { userId: string }) => p.userId)).toEqual([o]);
+    expect((await t.app.inject({ method: "GET", url: `/v1/orgs/current/usage/members/${m}`, headers: owner.headers })).statusCode).toBe(404);
+    expect((await t.app.inject({ method: "GET", url: `/v1/orgs/current/usage/items?member=${m}`, headers: owner.headers })).statusCode).toBe(404);
+    await t.ctx.db.update(memberships).set({ status: "active" }).where(eq(memberships.userId, m));
+
     // last_month is empty; deleting the chat keeps its cost (untitled).
     expect((await t.app.inject({ method: "GET", url: "/v1/usage?range=last_month", headers: owner.headers })).json().totals.cost).toBe(0);
     await t.ctx.db.delete(chatSessions).where(eq(chatSessions.id, "s1"));

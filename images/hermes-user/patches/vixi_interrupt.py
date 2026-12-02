@@ -13,7 +13,7 @@ running turn at once. Nothing it started goes on as an autonomous background tur
 2. **(Owner 2026-11-25, reverting the 2026-11-23 kill rule) A running command is NEVER killed by Send now or by a steer.**
    The app's Send now is a steer now (``vixi_steer.deliver``: upstream ``redirect``, the run goes on); this route stays for
    older clients and is the same graceful path, ending only the model call/steps:
-   **Yield a running command.** ``AIAgent.redirect()``'s own mechanism (``tools.interrupt.request_yield``): a foreground
+   **Yield a running command.** ``AIAgent.redirect()``'s own mechanism (``tools.context.request_yield``): a foreground
    ``terminal`` command or the plugin's ``node_run`` hands its live process to the process registry and returns
    ("yielded_to_background" + id), visible in the background list with its own Stop. That is a command the person can see and
    stop, not an agent that keeps deciding what to do.
@@ -66,9 +66,13 @@ def yield_running_steps(agent: Any, *, take_s: float = TAKE_S, settle_s: float =
     if agent is None:
         return 0
     try:
-        from tools.interrupt import consume_yield, is_thread_yield_requested, request_yield
+        from tools.context import _lock as _yield_lock, _yield_threads, consume_yield, request_yield
     except Exception:  # noqa: BLE001 - an upstream without yield: the turn just ends
         return 0
+
+    def is_thread_yield_requested(tid: int) -> bool:  # v0.23.6 dropped the public reader
+        with _yield_lock:
+            return tid in _yield_threads
     tracker, lock, tids = _worker_tids(agent)
     if not tids:
         return 0
@@ -154,7 +158,7 @@ async def handle_interrupt(adapter: Any, request: web.Request) -> web.Response:
     if (getattr(adapter.gateway_runner, "session_authority", None) is not None
             and not (_task is not None and (status or {}).get("delivery_id"))):
         from gateway.platforms.api_server_authority_runs import run_admission, stop_run, store_error_response
-        from hermes_state_runtime import RuntimeStoreError
+        from persistence.core.errors import AuthorityRefusal as RuntimeStoreError
         owned = run_admission(adapter, run_id)
         if owned is not None and owned[1].get("status") == "terminal":
             # QA-099: the admission is over (Stop, a finished answer, a failure). stop_run would hand back its outcome

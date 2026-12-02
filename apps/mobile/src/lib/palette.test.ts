@@ -5,7 +5,7 @@ const AA = 4.5;
 describe.each(["light", "dark"] as Scheme[])("%s palette meets WCAG AA for text", (scheme) => {
   const c = PALETTE[scheme];
   const dark = scheme === "dark";
-  const surfaces = { paper: c.paper, cloud: c.cloud, mist: c.mist };
+  const surfaces = { canvas: c.canvas, paper: c.paper, cloud: c.cloud, mist: c.mist };
   it.each(Object.entries(surfaces))("body, dim and faint text on %s", (_n, bg) => {
     expect(contrast(c.ink, bg)).toBeGreaterThanOrEqual(AA);
     expect(contrast(c.muted, bg)).toBeGreaterThanOrEqual(AA);
@@ -32,10 +32,12 @@ describe.each(["light", "dark"] as Scheme[])("%s palette meets WCAG AA for text"
 
 // QA-021: nothing large glares on the dark theme (the user bubble and filled controls); same ceiling as packages/ui tokens.test.ts.
 describe("dark palette brightness ceiling", () => {
-  const top = (hex: string) => Math.max(...[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))) / 255;
-  it("keeps fills under 90% and the bubble an elevated neutral with soft text", () => {
+  const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const top = (hex: string) => Math.max(...rgb(hex));
+  const lightness = (hex: string) => (Math.max(...rgb(hex)) + Math.min(...rgb(hex))) / 2;
+  it("keeps fills under 90% and the bubble a deep iris with soft text", () => {
     expect(top(PALETTE.dark.fill)).toBeLessThanOrEqual(0.9);
-    expect(top(PALETTE.dark.bubble)).toBeLessThanOrEqual(0.25);
+    expect(lightness(PALETTE.dark.bubble)).toBeLessThanOrEqual(0.25);
     expect(top(PALETTE.dark.bubbleFg)).toBeLessThanOrEqual(0xea / 255 + 0.001);
   });
 });

@@ -15,7 +15,7 @@ import { Button, tap } from "@/components/ui";
 import { edu, errorText, exportGradesCsv, exportPdf, isUpgradeRequired, useEdu } from "@/lib/learn/api";
 import { approvalStatus, blankGrade, gradingQueue, isApproved, nextToReview, pagesFor, pinsForPage, reviewedCount, scoreWith, signed, toggle, withGrade } from "@/lib/learn/grading";
 import { pts } from "@/lib/learn/quiz";
-import { colors, radius, space, type, themed } from "@/theme";
+import { colors, depth, radius, space, themed, type } from "@/theme";
 
 interface Data { a: Assignment; subs: Submission[]; rubric: RubricItem[] }
 
@@ -197,10 +197,10 @@ export default function Grade() {
 const s = themed(() => StyleSheet.create({
   nav: { flexDirection: "row", alignItems: "center", paddingHorizontal: space(4), paddingVertical: space(3) },
   navBtn: { width: 36, height: 36, borderRadius: 999, alignItems: "center", justifyContent: "center", backgroundColor: colors.surface },
-  prompt: { padding: space(3), borderRadius: radius.md, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border },
+  prompt: { padding: space(3), borderRadius: radius.md, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.hairline },
   scoreRow: { flexDirection: "row", alignItems: "center", gap: space(4), marginTop: space(4) },
   label: { ...type.tiny, marginTop: space(5), marginBottom: space(2) },
-  rubric: { borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border, paddingHorizontal: space(3) },
+  rubric: { borderRadius: radius.lg, backgroundColor: colors.surface, ...(depth.e1 as object), paddingHorizontal: space(3) },
   rItem: { flexDirection: "row", alignItems: "center", gap: space(3), paddingVertical: space(3), minHeight: 52 },
   rDivider: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
   rTop: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },

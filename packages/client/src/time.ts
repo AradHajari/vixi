@@ -4,7 +4,7 @@
 import type {
   AiOccurrenceDto, AutomationDto, AutomationInput, AutomationRunDto, AutomationTestResult, CalendarDto, CalendarSettings,
   CalendarStatusDto, ChangeDto, EventDto, EventInput, FindTimeSlot, PlanDayProposal, QuickParseResult, RecurScope, TodoDto, TodoInput,
-  TodoListDto, Trigger, AutomationAction,
+  TodoListDto, Trigger, AutomationAction, TodoSuggestionDto,
 } from "@hermes/protocol";
 
 export type {
@@ -12,6 +12,7 @@ export type {
   CalendarStatusDto, ChangeDto, EventDto, EventInput, FindTimeSlot, PlanDayProposal, QuickParseResult, RecurScope, TodoDto, TodoInput,
   TodoListDto, Trigger, AutomationAction, AutomationKind, AutomationRunStatus, AutomationState, TriggerType, Rsvp, SyncState,
   CalendarChangedBody, TodoChangedBody, AutomationChangedBody, AutomationRunBody, TimeEventKind,
+  TodoSuggestionDto, TodoSuggestionKind, TodoRunStatus,
 } from "@hermes/protocol";
 export { TIME_EVENT_KINDS, describeTrigger, describeCron, isTimeTrigger, DEFAULT_CALENDAR_SETTINGS, defaultCatchUp, isLiveRun, LIVE_RUN_STATUSES } from "@hermes/protocol";
 
@@ -85,11 +86,19 @@ export class TimeApi {
   async todoLists() { return list<TodoListDto>(await this.req("/v1/todo-lists"), "lists"); }
   createTodoList(input: TodoListInputBody) { return this.req<TodoListDto>("/v1/todo-lists", { method: "POST", json: input }); }
   updateTodoList(id: string, patch: Partial<TodoListInputBody>) { return this.req<TodoListDto>(`/v1/todo-lists/${enc(id)}`, { method: "PATCH", json: patch }); }
+  /** Starts (or retries) the AI's work on a todo it owns: the main Vixi, or the todo's agent. Answers the todo, `runStatus: "queued"`. */
+  runTodo(id: string) { return this.req<TodoDto>(`/v1/todos/${enc(id)}/run`, { method: "POST", json: {} }); }
+  /** Changes the AI proposed on its own, oldest first. Nothing has changed until one is accepted. */
+  async todoSuggestions() { return list<TodoSuggestionDto>(await this.req("/v1/todos/suggestions"), "suggestions"); }
+  /** Applies a suggestion (the todo it made or changed comes back, with `changeId` for undo; none for a delete). */
+  acceptTodoSuggestion(id: string) { return this.req<{ ok: true; todo?: TodoDto | null; changeId?: string | null }>(`/v1/todos/suggestions/${enc(id)}/accept`, { method: "POST", json: {} }); }
+  dismissTodoSuggestion(id: string) { return this.req<{ ok: true }>(`/v1/todos/suggestions/${enc(id)}/dismiss`, { method: "POST", json: {} }); }
   /** Proposes time blocks for open todos (PlanDayBody → PlanDayProposal). Nothing is created until the blocks are accepted. */
   planDay(date: string, todoIds?: string[]) { return this.req<PlanDayProposal>("/v1/todos/plan-day", { method: "POST", json: { date, todoIds } }); }
 
   // ---------- automations ----------
-  async automations() { return list<AutomationDto>(await this.req("/v1/automations"), "automations"); }
+  /** Every automation the person sees (an agent's routines included, `agentId` set); `agentId` narrows to one agent's routines. */
+  async automations(q: { agentId?: string } = {}) { return list<AutomationDto>(await this.req(`/v1/automations${qs({ agentId: q.agentId })}`), "automations"); }
   automation(id: string) { return this.req<AutomationDto>(`/v1/automations/${enc(id)}`); }
   createAutomation(input: AutomationInput) { return this.req<AutomationDto>("/v1/automations", { method: "POST", json: input }); }
   updateAutomation(id: string, patch: AutomationPatchInput) { return this.req<AutomationDto>(`/v1/automations/${enc(id)}`, { method: "PATCH", json: patch }); }

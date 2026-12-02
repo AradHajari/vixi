@@ -68,6 +68,7 @@ export function createEdge(deps: EdgeDeps) {
     tunnelEventLimiter,
     tunnelEventBytes,
     syncRevoked,
+    recheckTunnels,
     failHeld,
     sampleRedis,
     countSockets,
@@ -167,6 +168,9 @@ export function createEdge(deps: EdgeDeps) {
   }, 30_000);
   keepalive.unref();
 
+  const tunnelRecheck = setInterval(() => { void recheckTunnels(); }, config.tunnelRecheckMs);
+  tunnelRecheck.unref();
+
   const seenTimers = new Set<NodeJS.Timeout>();
   const seenBeat = setInterval(() => {
     const devices = [...clientsByDevice.values()].map((s) => [...s].pop()).filter((c): c is ClientConn => !!c);
@@ -181,12 +185,13 @@ export function createEdge(deps: EdgeDeps) {
     /** Introspection for tests and the bench. */
     state: { tunnels, clientsByUser, clientsByDevice, held, presence, revoked, inflight, streams: counter.streams, devicePresence },
     syncRevoked,
+    recheckTunnels,
     async listen(port = config.port, host = config.host): Promise<number> {
       await syncRevoked();
       return new Promise((resolve) => server.listen(port, host, () => resolve((server.address() as { port: number }).port)));
     },
     async close(drainMs = 0) {
-      clearInterval(keepalive); clearInterval(seenBeat);
+      clearInterval(keepalive); clearInterval(seenBeat); clearInterval(tunnelRecheck);
       for (const t of seenTimers) clearTimeout(t);
       seenTimers.clear();
       state.draining = true;

@@ -1,7 +1,7 @@
 // E1.2 knowledge webhooks: per-source secrets, each provider's signature scheme (valid → incremental sync queued,
 // forged/stale → 401 and nothing queued), Notion's verification handshake, Jira deletes, the Slack app hook, and
 // registering/renewing a Drive changes.watch channel. Polling stays the fallback.
-import { createHmac } from "node:crypto";
+import { createHash, createHmac } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { SignJWT } from "jose";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -10,7 +10,7 @@ import type { Connector } from "../src/services/knowledge/connectors/types";
 import { kdeps } from "../src/services/knowledge/deps";
 import { InlineQueue, type KnowledgeJob } from "../src/services/knowledge/queue";
 import {
-  registerWebhook, renewWebhooks, slackKnowledgeEvent, verifyAtlassianJwt, verifyGithub, verifyLinear, verifyNotion, webhookSecret, webhookUrl,
+  atlassianQsh, registerWebhook, renewWebhooks, slackKnowledgeEvent, verifyAtlassianJwt, verifyGithub, verifyLinear, verifyNotion, webhookSecret, webhookUrl,
 } from "../src/services/knowledge/webhooks";
 import { FakeDrive } from "./fake-drive";
 import { MutableClock, type TestApp } from "./helpers";
@@ -97,34 +97,54 @@ describe("webhook endpoint", () => {
     expect((await post(url, stale, { "linear-signature": hmac(k, stale) })).statusCode).toBe(401);
   });
 
-  it("Notion: the setup handshake keeps the verification token once, then events must be signed with it", async () => {
+  it("Notion: a handshake token is only a candidate; the admin confirms the one Notion accepted, and only it signs events", async () => {
     const url = `/v1/hooks/knowledge/notion/${src.notion}`;
-    const hello = JSON.stringify({ verification_token: "secret_AbCdEf0123456789" });
-    expect((await post(url, hello, {})).json()).toEqual({ ok: true, verified: true });
+    const ev = JSON.stringify({ type: "page.content_updated", entity: { id: "p1" } });
+    // An attacker's "handshake" arrives first: it is not trusted, and events signed with it are refused.
+    expect((await post(url, JSON.stringify({ verification_token: "secret_attacker000000" }), {})).json()).toEqual({ ok: true, pending: true });
+    expect((await post(url, ev, { "x-notion-signature": `sha256=${hmac("secret_attacker000000", ev)}` })).statusCode).toBe(401);
+    expect((await post(url, JSON.stringify({ verification_token: "secret_AbCdEf0123456789" }), {})).statusCode).toBe(200);
+    expect((await post(url, ev, { "x-notion-signature": `sha256=${hmac("secret_AbCdEf0123456789", ev)}` })).statusCode).toBe(401);
+    const st = (await call(t, olivia, "GET", `/v1/sources/${src.notion}/webhook/notion`)).json();
+    expect(st).toMatchObject({ verified: false, url: webhookUrl(t.ctx, "notion", src.notion!) });
+    expect(st.pending.map((p: { token: string }) => p.token)).toEqual(["secret_attacker000000", "secret_AbCdEf0123456789"]);
+    // Only a token that came in a handshake can be confirmed.
+    expect((await call(t, olivia, "POST", `/v1/sources/${src.notion}/webhook/notion`, { verificationToken: "secret_madeUp00000000" })).statusCode).toBe(400);
+    expect((await call(t, olivia, "POST", `/v1/sources/${src.notion}/webhook/notion`, { verificationToken: "secret_AbCdEf0123456789" })).json()).toEqual({ verified: true });
     const [s] = await t.ctx.db.select().from(sources).where(eq(sources.id, src.notion!));
     expect(s!.webhook).toMatchObject({ notionToken: "secret_AbCdEf0123456789" });
-    // A second "handshake" can't replace it.
-    expect((await post(url, JSON.stringify({ verification_token: "secret_attacker000000" }), {})).statusCode).toBe(401);
-    const ev = JSON.stringify({ type: "page.content_updated", entity: { id: "p1" } });
+    expect(s!.webhook!.notionPending).toBeUndefined();
+    // After that, no handshake replaces it.
+    expect((await post(url, JSON.stringify({ verification_token: "secret_attacker111111" }), {})).statusCode).toBe(401);
     expect((await post(url, ev, { "x-notion-signature": `sha256=${hmac("secret_AbCdEf0123456789", ev)}` })).statusCode).toBe(202);
     expect((await post(url, ev, { "x-notion-signature": `sha256=${hmac("secret_attacker000000", ev)}` })).statusCode).toBe(401);
-    // The token never leaks through the sources API.
+    // The confirmed token never leaks through the sources API.
     expect((await call(t, olivia, "GET", `/v1/spaces/${space}/sources`)).body).not.toContain("secret_AbCdEf");
   });
 
-  it("Jira: app JWT or admin-webhook HMAC; issue_deleted drops the document", async () => {
+  it("Jira: app JWT bound to this endpoint (qsh) and deletes confirmed with the connected site; or admin-webhook HMAC", async () => {
     const url = `/v1/hooks/knowledge/jira/${src.jira}`;
-    await t.ctx.db.insert(documents).values({ orgId, sourceId: src.jira!, spaceId: space, externalId: "issue:OPS-7", title: "OPS-7: Broken pager" });
-    const body = JSON.stringify({ webhookEvent: "jira:issue_deleted", issue: { key: "OPS-7" } });
-    const jwt = await new SignJWT({}).setProtectedHeader({ alg: "HS256" }).setIssuedAt(clock.now() / 1000).setExpirationTime(clock.now() / 1000 + 300).sign(new TextEncoder().encode(JIRA_SECRET));
-    expect((await post(url, body, { authorization: "JWT forged.token.here" })).statusCode).toBe(401);
-    const [before] = await t.ctx.db.select().from(documents).where(eq(documents.externalId, "issue:OPS-7"));
-    expect(before!.deletedAt).toBeNull();
-    expect((await post(url, body, { authorization: `JWT ${jwt}` })).statusCode).toBe(202);
-    const [after] = await t.ctx.db.select().from(documents).where(eq(documents.externalId, "issue:OPS-7"));
-    expect(after!.deletedAt).not.toBeNull();
-    const upd = JSON.stringify({ webhookEvent: "jira:issue_updated", issue: { key: "OPS-8" } });
-    expect((await post(url, upd, { "x-hub-signature": `sha256=${hmac(webhookSecret(t.ctx, src.jira!), upd)}` })).statusCode).toBe(202);
+    const gone = new Set<string>();
+    kdeps(t.ctx).connectors!.jira = () => ({ ...noop("jira")(), gone: async (id: string) => gone.has(id) });
+    for (const k of ["OPS-7", "OPS-9"]) await t.ctx.db.insert(documents).values({ orgId, sourceId: src.jira!, spaceId: space, externalId: `issue:${k}`, title: k });
+    const del = (key: string) => JSON.stringify({ webhookEvent: "jira:issue_deleted", issue: { key } });
+    const jwt = (qsh?: string) => new SignJWT(qsh ? { qsh } : {}).setProtectedHeader({ alg: "HS256" }).setIssuedAt(clock.now() / 1000).setExpirationTime(clock.now() / 1000 + 300).sign(new TextEncoder().encode(JIRA_SECRET));
+    const mine = atlassianQsh("POST", url);
+    expect((await post(url, del("OPS-7"), { authorization: "JWT forged.token.here" })).statusCode).toBe(401);
+    expect((await post(url, del("OPS-7"), { authorization: `JWT ${await jwt()}` })).statusCode).toBe(401);                 // no qsh
+    expect((await post(url, del("OPS-7"), { authorization: `JWT ${await jwt("context-qsh")}` })).statusCode).toBe(401);    // context token
+    expect((await post(url, del("OPS-7"), { authorization: `JWT ${await jwt(atlassianQsh("POST", `/v1/hooks/knowledge/jira/${src.notion}`))}` })).statusCode).toBe(401); // another endpoint
+    const deleted = async (k: string) => (await t.ctx.db.select().from(documents).where(eq(documents.externalId, `issue:${k}`)))[0]!.deletedAt !== null;
+    // Signed for this endpoint, but the connected site still has the issue (an app webhook of another site): kept.
+    expect((await post(url, del("OPS-7"), { authorization: `JWT ${await jwt(mine)}` })).statusCode).toBe(202);
+    expect(await deleted("OPS-7")).toBe(false);
+    gone.add("issue:OPS-7");
+    expect((await post(url, del("OPS-7"), { authorization: `JWT ${await jwt(mine)}` })).statusCode).toBe(202);
+    expect(await deleted("OPS-7")).toBe(true);
+    // The admin webhook carries this source's own secret: applied as it is.
+    expect((await post(url, del("OPS-9"), { "x-hub-signature": `sha256=${hmac(webhookSecret(t.ctx, src.jira!), del("OPS-9"))}` })).statusCode).toBe(202);
+    expect(await deleted("OPS-9")).toBe(true);
+    expect(atlassianQsh("GET", "/a/b/?z=1&jwt=x&a=b%20c&a=a")).toBe(createHash("sha256").update("GET&/a/b&a=a,b%20c&z=1").digest("hex"));
   });
 
   it("Confluence: admin/Automation webhook with the source secret", async () => {

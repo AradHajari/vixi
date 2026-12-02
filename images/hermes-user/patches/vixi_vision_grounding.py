@@ -126,7 +126,7 @@ def _workspace_roots(task_id: Optional[str]) -> list[str]:
     """Anchors for a relative path: the session's recorded terminal cwd / workspace root, then $TERMINAL_CWD."""
     roots: list[str] = []
     try:
-        from tools.file_tools_paths import _authoritative_workspace_root
+        from terminal_backends.workspace_paths import _authoritative_workspace_root
         r = _authoritative_workspace_root(task_id or "default")
         if r:
             roots.append(str(r))

@@ -60,7 +60,7 @@ def test_gateway_start_closes_dead_background_turns_right_after_the_stale_runs()
                 assert isinstance(imp, ast.Import) and imp.names[0].name == "contextvars"
                 code = ast.get_source_segment(src, start)
                 assert code.startswith("threading.Thread(target=_vixi_cv.copy_context().run")
-                assert "args=(_vixi_detach.reconcile_dead, self._ensure_session_db)" in code and code.endswith(".start()")
+                assert "args=(_vixi_detach.reconcile_dead, self._ensure_store)" in code and code.endswith(".start()")
                 assert "daemon=True" in code
                 return
     raise AssertionError("reset_stale_runs seam not found")
@@ -106,12 +106,17 @@ def vd(tmp_path, monkeypatch):
 @pytest.fixture()
 def db(tmp_path):
     hs, forget = _import_state()
-    d = hs.SessionDB(tmp_path / "state.db")
+    facade = hs.SessionDB(tmp_path / "state.db")
+    spec = importlib.util.spec_from_file_location("vixi_events_real", HERE / "vixi_events.py")
+    ve = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ve)
+    d = ve.legacy_db(facade._store)   # what vixi_detach gets in the gateway: the store with its old verbs
+    d.db_path = tmp_path / "state.db"
     d.create_session(CHAT, "api_server")
     try:
         yield d
     finally:
-        d.close()
+        facade.close()
         forget()
 
 

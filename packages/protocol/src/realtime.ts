@@ -110,7 +110,7 @@ export const ACCOUNT_EVENT_KINDS = [
   "credential_request", "payment", "payment_method", "approval", "run_done", "connection", "billing", "edu", "capture",
   "node_approval", "reminder_done", "session.activity", "session.deleted", "session.approval_mode", "session.steered",
   "shopify_approval", "shopify_store", "shopify_agent", "shopify_coding_task", "shopify_change", "account_export",
-  "calendar.changed", "todo.changed", "automation.changed", "automation.run",
+  "calendar.changed", "todo.changed", "automation.changed", "automation.run", "agent.changed",
   "workspace.updated", "workspace.deleted", "session.workspace", "workspace.suggestion",
   "device.presence",
   "swarm.ask", "swarm.ask.done", "swarm.event",
@@ -131,6 +131,8 @@ export const SessionActivityEvent = z.object({
   devices: z.array(SessionDeviceInfo),
   /** Workspaces contract A (shape owned by the workspaces module). */
   workspace: z.unknown().nullable().optional(),
+  /** The chat is an agent's (or a background task's) own run (docs/AGENTS.md): shown under Agents / Tasks, not in the chat list. */
+  background: z.boolean().optional(),
 });
 export type SessionActivityEvent = z.infer<typeof SessionActivityEvent>;
 export const SessionDeletedEvent = z.object({ sessionId: z.string() });

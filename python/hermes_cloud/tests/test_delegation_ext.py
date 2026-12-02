@@ -920,6 +920,32 @@ def test_remote_helper_asks_through_the_same_path(env, monkeypatch):
     assert req["swarm"]["node"] == "PC" and req["swarm"]["path"][-1]["member_id"] == "sa-0-abcd"
     assert next(e[2] for e in env.events if e[1] == "approval.responded")["swarm"]["member_id"] == "sa-0-abcd"
 
+def test_the_persons_signed_answer_reaches_the_ask_and_a_timer_answer_has_none(env, monkeypatch):
+    """"Allow for project" is stored in control only with the edge-signed card answer: resolve_approval keeps it for the
+    ask that waited on that request id (ask.answer()); an answer for another card, or none, gives nothing."""
+    f = _fake_upstream(monkeypatch)
+    monkeypatch.setattr(dx, "_live_run", lambda session: "run_live")
+    parent, (c0,) = _spawn([{"goal": "Code it", "node": "PC"}])
+    dx.child_started(c0, parent, "Code it")
+    m = dx.member_for(c0.session_id)
+    signed = {"requestId": "rq8", "choice": "session", "proof": "v1.1.x"}
+    answers = {"rq8": signed, "rq9": {**signed, "requestId": "other"}, "rq10": None}
+
+    def await_decision(key, cb, data):
+        rid = f"rq{8 + len(seen)}"
+        f.ask(key, {**data, "request_id": rid})
+        dx.resolve_approval(rid, "session", answer=answers[rid])
+        seen.append(rid)
+        return {"resolved": True, "choice": "session"}
+    seen: list[str] = []
+    f.up._await_gateway_decision = await_decision
+    f.up._gateway_notify_cbs["swarm:sa-0-abcd"] = lambda d: dx.notify_root(m, d)
+    ask = dx.approval_callback(m)
+    assert ask("pnpm test", "run tests") == "session" and ask.answer() == signed
+    assert ask("pnpm lint", "lint") == "session" and ask.answer() is None     # signed for another request id
+    assert ask("pnpm build", "build") == "session" and ask.answer() is None    # no signed answer (timer, Auto)
+
+
 # ---------------------------------------------------------------- §14.4 / §14.3 (lane comms)
 def test_a_steer_that_did_not_land_never_reaches_the_parent_model(env):
     """Upstream puts a steer the helper never saw (it finished first) into the PARENT's result. It is taken out and the

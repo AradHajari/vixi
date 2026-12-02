@@ -182,7 +182,10 @@ async function syncOrgModels(ctx: Ctx, plan: OrgPlanId, members: Array<{ id: str
   }
 }
 
+/** Call inside the transaction that changes an owner: it locks the org row, so two owners demoting or removing each
+ *  other at once are serialized and the second one sees the first one's change. */
 export async function activeOwners(db: Q, orgId: string) {
+  await db.execute(sql`select 1 from orgs where id = ${orgId} for update`);
   const [r] = await db.select({ n: sql<number>`count(*)::int` }).from(memberships)
     .where(and(eq(memberships.orgId, orgId), eq(memberships.role, "owner"), eq(memberships.status, "active")));
   return r?.n ?? 0;

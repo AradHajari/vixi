@@ -40,6 +40,8 @@ REPLY = {"text": None, "fail": False}
 
 
 def fake_llm(self, prompt, started):
+    if isinstance(prompt, list):   # v0.23.6: the [system, user] pair from _build_summary_prompt
+        prompt = "\n\n".join(str(m.get("content") or "") for m in prompt)
     PROMPTS.append(prompt)
     if REPLY["fail"]:
         raise RuntimeError("summariser unavailable (test)")
@@ -324,6 +326,7 @@ def unseen_stubs():
     """A pending round too big for the tail (22 parallel reads, none answered yet): upstream stubs it anyway. Those
     stubs must not tell the model it read them; the earlier, answered read keeps the 'you read it' wording."""
     from agent.context_compressor import _is_summary_stub
+    _vc_is_stub = __import__("agent.vixi_context", fromlist=["is_stub"]).is_stub if PATCHED else None
     c = comp()
     msgs = [{"role": "system", "content": "s"}, {"role": "user", "content": "read them all"},
             {"role": "assistant", "content": "", "tool_calls": [{"id": "c0", "type": "function", "function": {
@@ -345,17 +348,57 @@ def unseen_stubs():
                       and str(m.get("tool_call_id")).startswith("r") and len(m["content"]) >= 3000)
     return {"pruned": n, "pending_stubbed": len(stubbed), "newest_kept": len(full),
             "kept_are_newest": full == list(range(22 - len(full), 22)), "kept_within_share": kept_tokens <= share,
-            "unseen_wording": all("before you read it" in t and "you read all of it" not in t for t in stubbed),
-            "unseen_recognised": all(bool(_is_summary_stub(t)) for t in stubbed),
+            # Vixi's unseen wording, or upstream's own unread head/tail excerpt (v0.23.6, #137105)
+            "unseen_wording": all(("before you read it" in t or "demoted unread" in t) and "you read all of it" not in t
+                                  for t in stubbed),
+            "unseen_recognised": all(bool(_is_summary_stub(t)) or (PATCHED and _vc_is_stub(t)) for t in stubbed),
             "first_stubbed": len(first) < 3000, "first_seen_wording": "you read all of it" in first}
+
+
+class _Store:
+    """A profile store for the storage scenarios (upstream v0.23.6: SessionDB is a facade over the storage interface
+    and opens only <profile>/state.db). ``handle`` is the agent-side Persistence; the two write verbs the facade no
+    longer carries go through the store holder."""
+
+    def __init__(self, name: str):
+        from hermes_state import SessionDB
+        home = HOME / name
+        home.mkdir(parents=True, exist_ok=True)
+        self.path = home / "state.db"
+        self.db = SessionDB(db_path=self.path)
+        self.handle = self.db._store
+
+    def __getattr__(self, name):
+        return getattr(self.db, name)
+
+    def _holder(self):
+        return self.handle.messages._store.holder()
+
+    def archive_and_compact(self, sid, msgs, **kw):
+        from persistence.sqlite.conversation import messages as repo
+        return repo.archive_and_compact(self._holder(), sid, msgs, **kw)
+
+    def set_latest_matching_message_display_kind(self, sid, **kw):
+        return self.handle.messages.set_latest_matching_message_display_kind(sid, **kw)
+
+    def get_latest_todo_result(self, sid):
+        from tools.todo_tool import MAX_TODO_RESULT_CHARS
+        return self.handle.messages.latest_todo_result(sid, max_chars=MAX_TODO_RESULT_CHARS)
+
+    def execute(self, sql, args=()):
+        con = sqlite3.connect(str(self.path))
+        try:
+            con.execute(sql, args)
+            con.commit()
+        finally:
+            con.close()
 
 
 def todo_hydration():
     """A todo result archived by an in-place compaction (active=0, compacted=1); a fresh agent's history no longer has it."""
     import run_agent
-    from hermes_state import SessionDB
     from tools.todo_tool import TodoStore
-    db = SessionDB(db_path=HOME / "todo-state.db")
+    db = _Store("todo")
     sid = "sess-todo"
     db.create_session(sid, "api_server")
     todos = [{"id": str(i), "content": f"step {i}", "status": "completed" if i < 3 else "pending"} for i in range(1, 9)]
@@ -363,9 +406,9 @@ def todo_hydration():
     db.append_message(sid, "assistant", "", tool_calls=[{"id": "t1", "type": "function", "function": {
         "name": "todo_list", "arguments": json.dumps({"todos": todos})}}])
     db.append_message(sid, "tool", json.dumps({"todos": todos, "revision": 4}), tool_name="todo_list", tool_call_id="t1")
-    db._write_rowcount("UPDATE messages SET active = 0, compacted = 1 WHERE session_id = ?", (sid,))
+    db.execute("UPDATE messages SET active = 0, compacted = 1 WHERE session_id = ?", (sid,))
     history = [{"role": "user", "content": "[CONTEXT COMPACTION] summary..."}, {"role": "user", "content": "continue"}]
-    fake = types.SimpleNamespace(_todo_store=TodoStore(), _session_db=db, session_id=sid, quiet_mode=True,
+    fake = types.SimpleNamespace(_todo_store=TodoStore(), _session_db=db.handle, session_id=sid, quiet_mode=True,
                                  _vprint=lambda *a, **k: None, log_prefix="")
     fake._latest_todo_response = types.MethodType(run_agent.AIAgent._latest_todo_response, fake)
     run_agent.AIAgent._hydrate_todo_store(fake, history)
@@ -499,9 +542,8 @@ def quotes_fair_share():
 def uid_claims_live_copy():
     """A message carried by one in-place compaction (re-sequenced: new row, same message_uid) is held by the next
     compaction under its OLD row id. Does the commit clone the live copy anyway (two live copies)?"""
-    from hermes_state import SessionDB
-    path = HOME / "dup.db"
-    db = SessionDB(db_path=path)
+    db = _Store("dup")
+    path = db.path
     sid, uid, text = "sess-dup", "uid-phone", "PHONE: Halden Freight, driver Tomasz, Thursday 2-4pm"
     db.create_session(sid, "api_server")
     head = [db.append_message(sid, r, c) for r, c in (("user", "h1"), ("assistant", "h2"), ("user", "h3"), ("assistant", "h4"))]
@@ -579,9 +621,8 @@ def helper_values_survive():
 def display_kind_carried():
     """An async helper result row gets display_kind after its flush (the live dict has none). An in-place compaction
     carries it in the tail: does the new live copy keep display_kind and display_metadata?"""
-    from hermes_state import SessionDB
-    path = HOME / "disp.db"
-    db = SessionDB(db_path=path)
+    db = _Store("disp")
+    path = db.path
     sid, text = "sess-disp", "[ASYNC DELEGATION BATCH COMPLETE \u2014 deleg_7]\nresults"
     db.create_session(sid, "api_server")
     head = [db.append_message(sid, r, c) for r, c in (("user", "h1"), ("assistant", "h2"), ("user", "h3"), ("assistant", "h4"))]
@@ -606,7 +647,7 @@ def display_kind_carried():
 
 
 def compaction_events():
-    """Each compaction path p32 touches, run by a real AIAgent over a real SessionDB: inline, prepared (same agent),
+    """Each compaction path p32 touches, run by a real AIAgent over a real store (open_persistence): inline, prepared (same agent),
     prepared by one request and spliced by the next (CTX-7), the deterministic fallback, and a retry after an aborted
     commit. Per committed compaction: exactly one post_compaction hook (context.compacted) and one started/done
     status pair (context.compacting, p35's mapping); the live carrier's vixi_summary (p35 display_marks) is p32's
@@ -614,7 +655,7 @@ def compaction_events():
     import importlib.util
     import hermes_cli.lifecycle as lc
     from agent.prepared_compaction import maybe_prepare
-    from hermes_state import SessionDB
+    from persistence.sqlite.conversation import messages as repo
     from run_agent import AIAgent
 
     spec = importlib.util.spec_from_file_location("vixi_events_drive", Path(__file__).resolve().parent / "vixi_events.py")
@@ -629,23 +670,24 @@ def compaction_events():
         if ctx is not None:
             events.append(("compacting", ctx["phase"]))
 
-    db = SessionDB(db_path=HOME / "events.db")
+    store = _Store("events")
+    db = store.handle   # what the gateway hands an AIAgent (open_persistence)
     out: dict = {}
 
     def agent(sid):
         return AIAgent(base_url=PROXY, api_key="x", provider="custom", api_mode="anthropic_messages",
-                       model="gemini-3.8-flash", quiet_mode=True, session_id=sid, session_db=db, platform="api_server",
+                       model="gemini-3.8-flash", quiet_mode=True, session_id=sid, session_db=db, persistence=db, platform="api_server",
                        status_callback=status, skip_context_files=True, skip_memory=True, skip_background_review=True)
 
     def chat(sid, n=30):
-        db.create_session(sid, "api_server")
+        store.create_session(sid, "api_server")
         for k in range(n):
-            db.append_message(sid, "user", f"Question {k} with code QX-{k:03d}: " + "words " * 600)
-            db.append_message(sid, "assistant", "ok " * 2500)
-        return db.get_messages_as_conversation(sid, include_row_ids=True)
+            store.append_message(sid, "user", f"Question {k} with code QX-{k:03d}: " + "words " * 600)
+            store.append_message(sid, "assistant", "ok " * 2500)
+        return store.get_messages_as_conversation(sid, include_row_ids=True)
 
     def carrier(sid):
-        con = sqlite3.connect(str(HOME / "events.db"))
+        con = sqlite3.connect(str(store.path))
         try:
             rows = con.execute("select role, content, active, _compressed_summary from messages where session_id=? "
                                "and active=1 order by id", (sid,)).fetchall()
@@ -696,7 +738,7 @@ def compaction_events():
         if t is not None:
             t.join(60)
         b = agent(sid)
-        res, _ = b._compress_context(db.get_messages_as_conversation(sid, include_row_ids=True), "You are Vixi.",
+        res, _ = b._compress_context(store.get_messages_as_conversation(sid, include_row_ids=True), "You are Vixi.",
                                      approx_tokens=120000, trigger="preflight")
         out.setdefault("_prepared_started", []).append(t is not None)
         return len(res) < len(msgs)
@@ -712,25 +754,25 @@ def compaction_events():
 
     def retry_after_abort(sid):
         a, msgs = agent(sid), chat(sid)
-        real, calls = SessionDB.archive_and_compact, {"n": 0}
+        real, calls = repo.archive_and_compact, {"n": 0}
 
-        def flaky(self, *args, **kw):
+        def flaky(*args, **kw):
             calls["n"] += 1
             if calls["n"] == 1:
                 raise sqlite3.OperationalError("database is locked (test)")
-            return real(self, *args, **kw)
+            return real(*args, **kw)
 
-        SessionDB.archive_and_compact = flaky
+        repo.archive_and_compact = flaky
         try:
             first, _ = a._compress_context(msgs, "You are Vixi.", approx_tokens=120000, trigger="preflight")
             hooks_after_abort = sum(1 for e in events if e[0] == "hook")
             guard = a.context_compressor.get_active_compression_failure_cooldown(refresh=True)
             a.context_compressor._clear_compression_failure_cooldown()   # upstream's 60 s split-failure backoff lapsed
-            again = db.get_messages_as_conversation(sid, include_row_ids=True)
+            again = store.get_messages_as_conversation(sid, include_row_ids=True)
             b = agent(sid)
             res, _ = b._compress_context(again, "You are Vixi.", approx_tokens=120000, trigger="preflight")
         finally:
-            SessionDB.archive_and_compact = real
+            repo.archive_and_compact = real
         out["_abort"] = {"first_compacted": len(first) < len(msgs), "hooks_after_abort": hooks_after_abort,
                          "commit_calls": calls["n"], "guard_armed": guard is not None}
         return len(res) < len(again)

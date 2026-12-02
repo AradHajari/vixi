@@ -1,5 +1,5 @@
 """p27 on upstream's ``_validate_child_output_schema`` (QA r3 #51): the one schema-retry turn of a local helper continues
-its own transcript, and a retry that comes back blocked keeps the first answer.
+its own transcript (upstream does that itself since v0.23.6), and a retry that comes back blocked keeps the first answer.
 
     python -m pytest images/hermes-user/patches/test_schema_retry.py
 
@@ -37,7 +37,7 @@ def _upstream_source() -> str | None:
         pass
     for root in sorted(glob.glob(PACKS), reverse=True):
         f = Path(root) / p27.FILE
-        if f.is_file() and p27.HISTORY_OLD in f.read_text(encoding="utf-8"):
+        if f.is_file() and p27.KEEP_OLD in f.read_text(encoding="utf-8"):
             return f.read_text(encoding="utf-8")
     return None
 
@@ -46,7 +46,7 @@ def _upstream_source() -> str | None:
 def validate(tmp_path, monkeypatch):
     src = _upstream_source()
     if src is None:
-        pytest.skip("no upstream delegate_tool_child_run.py (hermes-agent clone or desktop runtime pack)")
+        pytest.skip("no upstream agent/subagents/child_run.py (hermes-agent clone or desktop runtime pack)")
     f = tmp_path / p27.FILE
     f.parent.mkdir(parents=True)
     f.write_text(src, encoding="utf-8")
@@ -62,7 +62,7 @@ def validate(tmp_path, monkeypatch):
     spec.loader.exec_module(vs)
     tools = types.ModuleType("tools")
     tools.vixi_swarm = vs
-    schema_mod = types.ModuleType("tools.delegation_output_schema")
+    schema_mod = types.ModuleType("agent.subagents.output_schema")
 
     def validate_output(text, schema):
         try:
@@ -72,13 +72,14 @@ def validate(tmp_path, monkeypatch):
         return (True, []) if isinstance(d, dict) and d.get("status") == "done" else (False, ["status must be done"])
     schema_mod.validate_output = validate_output
     schema_mod.build_retry_message = lambda errors: "Your answer did not match the schema: " + "; ".join(errors)
+    schema_mod.append_output_contract = lambda message, schema: message
     ctx_mod = types.ModuleType("agent.delegation_context")
     ctx_mod.delegated_child_context = lambda sid: contextlib.nullcontext()
-    routes = types.ModuleType("tools.delegate_tool_routes")
+    routes = types.ModuleType("agent.subagents.routes")
     routes.child_profile_scope = lambda child: contextlib.nullcontext()
-    for name, mod in (("tools", tools), ("tools.vixi_swarm", vs), ("tools.delegation_output_schema", schema_mod),
-                      ("agent", types.ModuleType("agent")), ("agent.delegation_context", ctx_mod),
-                      ("tools.delegate_tool_routes", routes)):
+    for name, mod in (("tools", tools), ("tools.vixi_swarm", vs), ("agent.subagents.output_schema", schema_mod),
+                      ("agent", types.ModuleType("agent")), ("agent.subagents", types.ModuleType("agent.subagents")),
+                      ("agent.delegation_context", ctx_mod), ("agent.subagents.routes", routes)):
         monkeypatch.setitem(sys.modules, name, mod)
     import logging
     from dataclasses import dataclass
@@ -128,8 +129,5 @@ def test_helpers_without_upstream():
     spec = importlib.util.spec_from_file_location("vs", HERE / "vixi_swarm.py")
     vs = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(vs)
-    assert vs.retry_history({"messages": []}) is None and vs.retry_history({"messages": FIRST}) == FIRST
     assert vs.retry_unusable({"final_response": "```json\n{\"status\": \"blocked\"}\n```"})
     assert vs.retry_unusable({"final_response": "  "}) and not vs.retry_unusable({"final_response": "{\"status\": \"done\"}"})
-    assert vs.merge_retry_messages(FIRST, FIRST + [{"role": "user"}]) == FIRST + [{"role": "user"}]
-    assert vs.merge_retry_messages(FIRST, [{"role": "user"}]) == FIRST + [{"role": "user"}]

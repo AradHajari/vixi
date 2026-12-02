@@ -11,7 +11,7 @@ export function knowledgeHookRoutes(app: FastifyInstance, ctx: Ctx) {
     s.addContentTypeParser("*", { parseAs: "string", bodyLimit: 1024 * 1024 }, (_req, body, done) => done(null, String(body ?? "")));
     const limit = { config: { rateLimit: { max: 600, timeWindow: "1 minute" } } };
     s.post<{ Params: { provider: string; sourceId: string } }>("/v1/hooks/knowledge/:provider/:sourceId", limit, async (req, reply) => {
-      const r = await handleKnowledgeWebhook(ctx, req.params.provider, req.params.sourceId, req.headers, typeof req.body === "string" ? req.body : "");
+      const r = await handleKnowledgeWebhook(ctx, req.params.provider, req.params.sourceId, req.headers, typeof req.body === "string" ? req.body : "", req.url);
       return reply.status(r.status).send(r.body);
     });
   });

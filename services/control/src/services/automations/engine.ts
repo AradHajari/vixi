@@ -10,7 +10,7 @@ import { Queue, Worker, type Job } from "bullmq";
 import { and, desc, eq, gte, inArray, isNull, lt, lte, ne, sql } from "drizzle-orm";
 import { Redis } from "ioredis";
 import type { Ctx } from "../../context";
-import { automationRuns, automations, changes, conditionState } from "../../db/schema";
+import { automationRuns, automations, changes, conditionState, userAgents } from "../../db/schema";
 import { randomToken, sha256 } from "../../lib/crypto";
 import { CHANNEL_PREFIX } from "../../lib/events";
 import { forbidden, HttpError, invalid, notFound } from "../../lib/errors";
@@ -22,6 +22,24 @@ import { userTime } from "./user-time";
 export type AutomationRow = typeof automations.$inferSelect;
 export type RunRow = typeof automationRuns.$inferSelect;
 export interface AutoActor { actor: ChangeActor; sessionId?: string | null; memberId?: string | null }
+
+// ───────────── run events + hooks (personal agents, docs/AGENTS.md) ─────────────
+
+/** What a run's `automation.run` frame carries besides the automation's id, name and agent. */
+export interface RunEvent { runId: string; status: AutomationRunStatus; sessionId?: string | null; summary?: string | null }
+/**
+ * Called after every status change of a run whose automation belongs to an agent or is a carrier (`system`): the
+ * user-agents service settles the task the run was for and tells the clients the agent changed. Registered at runtime
+ * (no import cycle).
+ */
+export type RunHook = (ctx: Ctx, a: AutomationRow, e: RunEvent) => Promise<unknown>;
+let runHook: RunHook | null = null;
+export function setRunHook(f: RunHook | null) { runHook = f; }
+/** Every `automation.run` frame goes out here: the body gains `agentId`, and agent / carrier runs reach the run hook. */
+export async function emitRun(ctx: Ctx, a: AutomationRow, e: RunEvent) {
+  await ctx.events.event(a.userId, "automation.run", { id: a.id, name: a.name, agentId: a.agentId ?? null, ...e });
+  if (runHook && (a.agentId || a.system)) await runHook(ctx, a, e).catch((err) => ctx.log.warn({ err: String(err), runId: e.runId }, "agent run hook failed"));
+}
 
 export const AUTOMATION_QUEUE = "automations";
 const now = (ctx: Pick<Ctx, "clock">) => new Date(ctx.clock.now());
@@ -39,7 +57,7 @@ export function automationDto(a: AutomationRow, extra: { webhookUrl?: string | n
     showOnCalendar: a.showOnCalendar, color: a.color, nextRunAt: a.nextRunAt?.toISOString() ?? null, lastRunAt: a.lastRunAt?.toISOString() ?? null,
     lastStatus: (a.lastStatus as AutomationRunStatus | null) ?? null, lastSummary: a.lastSummary, runCount: a.runCount, maxRuns: a.maxRuns,
     endsAt: a.endsAt?.toISOString() ?? null, cooldownMin: a.cooldownMin, dailyCap: a.dailyCap, catchUp: a.catchUp, createdBy: a.createdBy, sourceSessionId: a.sourceSessionId,
-    memberId: a.memberId, ...(extra.webhookUrl !== undefined ? { webhookUrl: extra.webhookUrl } : {}), error: a.error, createdAt: a.createdAt.toISOString(), updatedAt: a.updatedAt.toISOString(),
+    memberId: a.memberId, agentId: a.agentId, ...(extra.webhookUrl !== undefined ? { webhookUrl: extra.webhookUrl } : {}), error: a.error, createdAt: a.createdAt.toISOString(), updatedAt: a.updatedAt.toISOString(),
   };
 }
 function safeDescribe(t: Trigger): string { try { return describeTrigger(t); } catch { return t.type; } }
@@ -145,7 +163,7 @@ async function checkLimits(ctx: Ctx, userId: string, a: { kind: string; trigger:
   const L = await limitsFor(ctx, userId);
   if (a.active) {
     const [{ n }] = await ctx.db.select({ n: sql<number>`count(*)::int` }).from(automations)
-      .where(and(eq(automations.userId, userId), eq(automations.state, "active"), isNull(automations.deletedAt), ...(excludeId ? [ne(automations.id, excludeId)] : []))) as [{ n: number }];
+      .where(and(eq(automations.userId, userId), eq(automations.state, "active"), isNull(automations.deletedAt), isNull(automations.system), ...(excludeId ? [ne(automations.id, excludeId)] : []))) as [{ n: number }];
     if (n >= L.active) throw limitErr(`Your plan allows ${L.active} active automations. Pause one or upgrade.`, { limit: L.active });
   }
   const t = a.trigger;
@@ -182,10 +200,27 @@ export async function getAutomation(ctx: Ctx, userId: string, id: string): Promi
   if (!a) throw notFound("No such automation");
   return a;
 }
-export async function listAutomations(ctx: Ctx, userId: string, q: { state?: string } = {}): Promise<AutomationDto[]> {
-  const rows = await ctx.db.select().from(automations).where(and(eq(automations.userId, userId), isNull(automations.deletedAt), ...(q.state ? [eq(automations.state, q.state as AutomationRow["state"])] : [])))
+/** For the routes a person or the agent edits an automation through: a carrier (`system`) is not one of theirs. */
+export async function getVisibleAutomation(ctx: Ctx, userId: string, id: string): Promise<AutomationRow> {
+  const a = await getAutomation(ctx, userId, id);
+  if (a.system) throw notFound("No such automation");
+  return a;
+}
+/** The automations a person sees: carriers (`system`) are left out; `agentId` narrows to one agent's routines. */
+export async function listAutomations(ctx: Ctx, userId: string, q: { state?: string; agentId?: string } = {}): Promise<AutomationDto[]> {
+  if (q.agentId && !isUuid(q.agentId)) return [];
+  const rows = await ctx.db.select().from(automations).where(and(eq(automations.userId, userId), isNull(automations.deletedAt), isNull(automations.system),
+    ...(q.state ? [eq(automations.state, q.state as AutomationRow["state"])] : []), ...(q.agentId ? [eq(automations.agentId, q.agentId)] : [])))
     .orderBy(desc(automations.createdAt)).limit(500);
   return rows.map((r) => automationDto(r));
+}
+
+/** The agent a routine is attached to (must be the user's and not deleted). */
+async function routineAgent(ctx: Ctx, userId: string, agentId: string | null | undefined) {
+  if (!agentId) return null;
+  const [g] = isUuid(agentId) ? await ctx.db.select({ id: userAgents.id, state: userAgents.state }).from(userAgents).where(and(eq(userAgents.id, agentId), eq(userAgents.userId, userId), isNull(userAgents.deletedAt))) : [];
+  if (!g) throw notFound("No such agent");
+  return g;
 }
 
 async function logChange(ctx: Ctx, userId: string, a: AutoActor, op: string, id: string, before: AutomationDto | null, after: AutomationDto | null, summary: string) {
@@ -215,7 +250,10 @@ export async function createAutomation(ctx: Ctx, userId: string, raw: unknown, a
   const b = p.data;
   checkTrigger(b.trigger);
   const { tz } = await userTime(ctx, userId);
-  const state = a.state ?? (b.paused ? "paused" : "active");
+  const owner = await routineAgent(ctx, userId, b.agentId);
+  // A paused agent's new routine waits with it (resume starts it).
+  const held = owner?.state === "paused" && !b.paused && !a.state;
+  const state = a.state ?? (b.paused || held ? "paused" : "active");
   await assertMonitorUrl(b.trigger);
   await checkLimits(ctx, userId, { kind: b.kind, trigger: b.trigger, active: state === "active", createdAt: ctx.clock.now(), tz });
   const secret = b.trigger.type === "webhook" ? randomToken(24) : null;
@@ -224,6 +262,7 @@ export async function createAutomation(ctx: Ctx, userId: string, raw: unknown, a
     showOnCalendar: b.showOnCalendar ?? isTimeTrigger(b.trigger.type), color: b.color ?? null, maxRuns: b.maxRuns ?? null, endsAt: b.endsAt ? new Date(b.endsAt) : null,
     cooldownMin: b.cooldownMin ?? 0, dailyCap: b.dailyCap ?? null, catchUp: b.catchUp ?? defaultCatchUp(b.trigger.type), createdBy: a.actor === "user" ? "user" : "agent",
     sourceSessionId: a.sourceSessionId ?? a.sessionId ?? null, memberId: a.memberId ?? null, legacyJobId: a.legacyJobId ?? null, secretHash: secret ? sha256(secret) : null,
+    agentId: owner?.id ?? null, heldByAgent: held,
     createdAt: now(ctx), updatedAt: now(ctx), // `every` is anchored on createdAt: same clock as the scheduler
   }).returning();
   const scheduled = await schedule(ctx, row!);
@@ -234,10 +273,10 @@ export async function createAutomation(ctx: Ctx, userId: string, raw: unknown, a
 }
 
 export async function updateAutomation(ctx: Ctx, userId: string, id: string, patch: Record<string, unknown>, a: AutoActor): Promise<AutomationDto> {
-  const before = await getAutomation(ctx, userId, id);
+  const before = await getVisibleAutomation(ctx, userId, id);
   const merged = {
     name: before.name, icon: before.icon, kind: before.kind, trigger: before.trigger, action: before.action, showOnCalendar: before.showOnCalendar, color: before.color,
-    maxRuns: before.maxRuns, endsAt: before.endsAt?.toISOString() ?? null, cooldownMin: before.cooldownMin, dailyCap: before.dailyCap ?? undefined,
+    maxRuns: before.maxRuns, endsAt: before.endsAt?.toISOString() ?? null, cooldownMin: before.cooldownMin, dailyCap: before.dailyCap ?? undefined, agentId: before.agentId,
     ...patch, ...(patch.action ? { action: { ...before.action, ...(patch.action as Partial<AutomationAction>) } } : {}),
   };
   const p = AutomationInput.safeParse(merged);
@@ -245,6 +284,7 @@ export async function updateAutomation(ctx: Ctx, userId: string, id: string, pat
   const b = p.data;
   checkTrigger(b.trigger);
   const { tz } = await userTime(ctx, userId);
+  const owner = (b.agentId ?? null) !== before.agentId ? await routineAgent(ctx, userId, b.agentId) : null;
   if (patch.trigger) await assertMonitorUrl(b.trigger);
   const triggerChanged = JSON.stringify(b.trigger) !== JSON.stringify(before.trigger);
   // Changing the trigger of a finished / failed automation turns it active again: that counts against the plan's active limit.
@@ -259,6 +299,8 @@ export async function updateAutomation(ctx: Ctx, userId: string, id: string, pat
     name: b.name, icon: b.icon ?? null, trigger: b.trigger, action: b.action, showOnCalendar: b.showOnCalendar ?? before.showOnCalendar, color: b.color ?? null,
     maxRuns: b.maxRuns ?? null, endsAt: b.endsAt ? new Date(b.endsAt) : null, cooldownMin: b.cooldownMin ?? 0, dailyCap: b.dailyCap ?? null, catchUp, secretHash,
     tz: b.trigger.tz ?? before.tz ?? tz, updatedAt: now(ctx), ...(triggerChanged ? { error: null, ...(reactivates ? { state: "active" as const } : {}) } : {}),
+    // Moved to another agent (or detached): it follows the new owner; a hold by the old one no longer applies.
+    ...((b.agentId ?? null) !== before.agentId ? { agentId: owner?.id ?? null, heldByAgent: false } : {}),
   }).where(eq(automations.id, id)).returning();
   if (triggerChanged) await ctx.db.delete(conditionState).where(eq(conditionState.automationId, id));
   const scheduled = await schedule(ctx, row!);
@@ -270,7 +312,7 @@ export async function updateAutomation(ctx: Ctx, userId: string, id: string, pat
 
 /** Issues a new webhook address (the old one stops working at once). The URL is returned once, like on create. */
 export async function rotateWebhook(ctx: Ctx, userId: string, id: string): Promise<AutomationDto> {
-  const before = await getAutomation(ctx, userId, id);
+  const before = await getVisibleAutomation(ctx, userId, id);
   if (before.trigger.type !== "webhook") throw invalid("Only a webhook automation has a webhook address.");
   const secret = randomToken(24);
   const [row] = await ctx.db.update(automations).set({ secretHash: sha256(secret), updatedAt: now(ctx) }).where(eq(automations.id, id)).returning();
@@ -279,12 +321,12 @@ export async function rotateWebhook(ctx: Ctx, userId: string, id: string): Promi
 }
 
 export async function setPaused(ctx: Ctx, userId: string, id: string, paused: boolean, a: AutoActor, reason?: string): Promise<AutomationDto> {
-  const before = await getAutomation(ctx, userId, id);
+  const before = await getVisibleAutomation(ctx, userId, id);
   if (!paused) {
     const { tz } = await userTime(ctx, userId);
     await checkLimits(ctx, userId, { kind: before.kind, trigger: before.trigger, active: true, createdAt: before.createdAt.getTime(), tz }, id);
   }
-  const [row] = await ctx.db.update(automations).set({ state: paused ? "paused" : "active", error: paused ? (reason ?? null) : null, updatedAt: now(ctx) }).where(eq(automations.id, id)).returning();
+  const [row] = await ctx.db.update(automations).set({ state: paused ? "paused" : "active", error: paused ? (reason ?? null) : null, heldByAgent: false, updatedAt: now(ctx) }).where(eq(automations.id, id)).returning();
   if (!paused) await ctx.db.update(conditionState).set({ failures: 0, nextCheckAt: now(ctx) }).where(eq(conditionState.automationId, id));
   let scheduled = row!;
   // A one-time automation whose time passed while it was paused: run it once now (within its catch-up window) or leave a
@@ -302,7 +344,7 @@ export async function setPaused(ctx: Ctx, userId: string, id: string, paused: bo
 }
 
 export async function deleteAutomation(ctx: Ctx, userId: string, id: string, a: AutoActor): Promise<string> {
-  const before = await getAutomation(ctx, userId, id);
+  const before = await getVisibleAutomation(ctx, userId, id);
   await ctx.db.update(automations).set({ deletedAt: now(ctx), state: "paused", nextRunAt: null, updatedAt: now(ctx) }).where(eq(automations.id, id));
   await removeScheduled(ctx, before);
   await cancelRuns(ctx, before, null); // deleting an automation stops its live run (upstream: delete cancels the run)
@@ -402,7 +444,7 @@ export async function createRun(ctx: Ctx, a: AutomationRow, o: { scheduledFor?: 
     await ctx.db.update(automations).set({ ...(o.manual ? {} : { runCount: sql`${automations.runCount} + 1` }), lastRunAt: now(ctx), lastStatus: "queued" }).where(eq(automations.id, a.id));
   } else {
     await ctx.db.update(automations).set({ lastStatus: r.status }).where(eq(automations.id, a.id));
-    await ctx.events.event(a.userId, "automation.run", { id: a.id, runId: r.id, status: r.status, name: a.name });
+    await emitRun(ctx, a, { runId: r.id, status: r.status });
   }
   return r;
 }
@@ -450,7 +492,7 @@ export async function fireScheduled(ctx: Ctx, automationId: string, scheduledFor
   if (run?.status === "queued") {
     const old = await ctx.db.update(automationRuns).set({ status: "missed", finishedAt: now(ctx), nextAttemptAt: null, error: "Vixi's computer could not be reached in time; the next run replaced this one." })
       .where(and(eq(automationRuns.automationId, a.id), eq(automationRuns.status, "queued"), sql`${automationRuns.attempts} > 0`, eq(automationRuns.turnAttempts, 0), ne(automationRuns.id, run.id))).returning({ id: automationRuns.id });
-    for (const o of old) await ctx.events.event(a.userId, "automation.run", { id: a.id, runId: o.id, status: "missed", name: a.name });
+    for (const o of old) await emitRun(ctx, a, { runId: o.id, status: "missed" });
   }
   const [fresh] = await ctx.db.select().from(automations).where(eq(automations.id, automationId));
   if (fresh) await schedule(ctx, fresh, Math.max(scheduledFor, nowMs)); // a long outage leaves one missed run, not a burst
@@ -472,7 +514,7 @@ export async function listRuns(ctx: Ctx, userId: string, automationId: string, l
 
 /** Run now (manual): a run outside the schedule. */
 export async function runNow(ctx: Ctx, userId: string, id: string, a: AutoActor): Promise<AutomationRunDto> {
-  const row = await getAutomation(ctx, userId, id);
+  const row = await getVisibleAutomation(ctx, userId, id);
   if (row.state === "error") throw forbidden("Fix this automation before running it");
   const r = await createRun(ctx, row, { reason: { source: "manual", actor: a.actor }, dedupeKey: `${id}:manual:${ctx.clock.now()}:${randomToken(4)}`, manual: true });
   await kickRun(ctx, r!.id);
@@ -496,7 +538,7 @@ export async function cancelRuns(ctx: Ctx, a: AutomationRow, runIds: string[] | 
   await ctx.db.update(automations).set({ lastStatus: "cancelled", updatedAt: now(ctx) }).where(eq(automations.id, a.id));
   await settleAutomation(ctx, a.id);
   for (const r of rows) {
-    await ctx.events.event(a.userId, "automation.run", { id: a.id, runId: r.id, status: "cancelled", sessionId: r.sessionId, name: a.name });
+    await emitRun(ctx, a, { runId: r.id, status: "cancelled", sessionId: r.sessionId });
     if (r.sessionId && handlers?.stopWork) await handlers.stopWork(ctx, a, r).catch((err) => ctx.log.warn({ err: String(err), runId: r.id }, "automation run stop failed"));
   }
   return rows;

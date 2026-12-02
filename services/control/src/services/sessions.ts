@@ -2,11 +2,11 @@
 // The instance sidecar reports rows and deletes (POST /internal/instance/sessions); every device lists them (GET /v1/sessions).
 // The index is a cache only the instance writes: the instance decides which chats exist and what they are called.
 import { stripProtocolMarkers } from "@hermes/client";
-import { and, desc, eq, inArray, isNull, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, isNotNull, isNull, or, sql } from "drizzle-orm";
 import { type ApprovalWhat, approvalWhatText, isInternalSessionTitle, notifyEventOf, SessionOrigin, SessionRunState, type SessionActivityEvent, type SessionDeviceInfo, type SwarmAskAccountEvent, type SwarmAskDoneAccountEvent, VIEWING_TTL_S } from "@hermes/protocol";
 import { z } from "zod";
 import type { Ctx } from "../context";
-import { type ChatSessionDevice, chatSessions, devices } from "../db/schema";
+import { automationRuns, automations, type ChatSessionDevice, chatSessions, devices } from "../db/schema";
 import { CHANNEL_PREFIX } from "../lib/events";
 import { devicesOnline, NODE_ONLINE_WINDOW_MS, sessionViewed } from "./device-presence";
 import { sendPushDetailed } from "./push";
@@ -139,8 +139,10 @@ export async function applySessionReport(ctx: Ctx, userId: string, body: Session
   // Workspaces contract A: the chat's workspace rides on the activity event; its workspace's last_active follows the chat.
   const wsOf = applied.length ? await workspacesForSessions(ctx, userId, applied.map((r) => r.id)) : new Map();
   if (wsOf.size) await bumpWorkspacesForSessions(ctx, userId, [...wsOf.keys()]);
+  // An agent's own runs: marked on the event (the chat list leaves them out) and told through the run's own notice.
+  const bg = applied.length ? await backgroundSessions(ctx, userId, applied.map((r) => r.id)).catch(() => new Map<string, BackgroundRun>()) : new Map<string, BackgroundRun>();
   const batchEvents = [
-    ...applied.map((r) => ({ kind: "session.activity" as const, body: activityBody(r, facts, wsOf.get(r.id)) })),
+    ...applied.map((r) => ({ kind: "session.activity" as const, body: activityBody(r, facts, wsOf.get(r.id), bg.has(r.id)) })),
     ...removed.map((r) => ({ kind: "session.deleted" as const, body: { sessionId: r.id } })),
   ];
   if (batchEvents.length) sockets = await ctx.events.eventBatch(userId, batchEvents);
@@ -148,14 +150,17 @@ export async function applySessionReport(ctx: Ctx, userId: string, body: Session
   // notices below look at them.
   await forgetSettledAsks(ctx, userId, applied.filter((r) => r.runState !== "waiting_for_approval" || (!!r.runId && !!before.get(r.id) && before.get(r.id)!.runId !== r.runId)).map((r) => r.id));
   // Push never blocks or fails the instance report.
-  const notices = applied.map((r) => sessionNotice(before.get(r.id)?.runState, r)).filter((n): n is SessionNotice => !!n);
+  // "A chat is done" is not sent for an agent's own run: the run tells the person itself (or stays quiet when it has
+  // nothing to say). A turn the person sends in that chat later (the run long over) is told like any chat.
+  const ownRun = (id: string) => { const b = bg.get(id); return !!b && (b.active || (!!b.finishedAt && ctx.clock.now() - b.finishedAt.getTime() < BACKGROUND_QUIET_MS)); };
+  const notices = applied.map((r) => sessionNotice(before.get(r.id)?.runState, r)).filter((n): n is SessionNotice => !!n && !(n.kind === "session_done" && ownRun(n.sessionId)));
   if (notices.length) void notifySessions(ctx, userId, notices).catch((err) => ctx.log.warn({ err: String(err) }, "session push failed"));
   return { applied: applied.length, deleted: removed.length, sockets };
 }
 
 /** The `session.activity` body of one stored row. */
-function activityBody(r: Row, facts: Map<string, DeviceFacts>, workspace: unknown): SessionActivityEvent {
-  return { sessionId: r.id, runId: r.runId, runState: r.runState as SessionActivityEvent["runState"], lastSeq: r.lastSeq, title: r.title, origin: originOf(r), lastActive: r.lastActive.getTime(), devices: devicesOf(r, facts), workspace: workspace ?? null };
+function activityBody(r: Row, facts: Map<string, DeviceFacts>, workspace: unknown, background = false): SessionActivityEvent {
+  return { ...(background ? { background: true } : {}), sessionId: r.id, runId: r.runId, runState: r.runState as SessionActivityEvent["runState"], lastSeq: r.lastSeq, title: r.title, origin: originOf(r), lastActive: r.lastActive.getTime(), devices: devicesOf(r, facts), workspace: workspace ?? null };
 }
 
 /** Of the reported device ids, the ones that are active devices of this user (unknown and removed ones are never stored). */
@@ -186,6 +191,32 @@ export async function indexForInstance(ctx: Ctx, userId: string, limit = 500) {
   const rows = await ctx.db.select({ id: chatSessions.id, title: chatSessions.title, lastActive: chatSessions.lastActive }).from(chatSessions)
     .where(and(eq(chatSessions.userId, userId), notInternalSession)).orderBy(desc(chatSessions.lastActive)).limit(limit);
   return rows.map((r) => ({ id: r.id, title: r.title, lastActive: r.lastActive.getTime() }));
+}
+
+// ---------- background runs (docs/AGENTS.md): an agent's own runs and tasks handed to Vixi ----------
+const RUN_SESSION = /^vixiauto_([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i;
+const BACKGROUND_QUIET_MS = 120_000;
+export interface BackgroundRun { active: boolean; finishedAt: Date | null }
+const ownedByAgent = or(isNotNull(automations.agentId), isNotNull(automations.system));
+/**
+ * Of these chat ids, the ones that are the run chat (`vixiauto_<runId>`) of an agent, of one of its routines, or of a task
+ * handed to Vixi. They are shown under Agents / Tasks (Activity, "Open chat"), not in the chat list.
+ */
+export async function backgroundSessions(ctx: Pick<Ctx, "db">, userId: string, ids: string[]): Promise<Map<string, BackgroundRun>> {
+  const out = new Map<string, BackgroundRun>();
+  const byRun = new Map(ids.flatMap((id) => { const m = RUN_SESSION.exec(id); return m ? [[m[1]!.toLowerCase(), id] as const] : []; }));
+  if (!byRun.size) return out;
+  const rows = await ctx.db.select({ id: automationRuns.id, status: automationRuns.status, finishedAt: automationRuns.finishedAt })
+    .from(automationRuns).innerJoin(automations, eq(automations.id, automationRuns.automationId))
+    .where(and(eq(automationRuns.userId, userId), inArray(automationRuns.id, [...byRun.keys()]), ownedByAgent));
+  for (const r of rows) out.set(byRun.get(r.id.toLowerCase())!, { active: ["queued", "waking", "running", "needs_input"].includes(r.status), finishedAt: r.finishedAt });
+  return out;
+}
+/** The newest background run chats of the person (see backgroundSessions), for clients that also list the instance's chats. */
+export async function recentBackgroundSessionIds(ctx: Pick<Ctx, "db">, userId: string, limit = 300): Promise<string[]> {
+  const rows = await ctx.db.select({ sessionId: automationRuns.sessionId }).from(automationRuns).innerJoin(automations, eq(automations.id, automationRuns.automationId))
+    .where(and(eq(automationRuns.userId, userId), isNotNull(automationRuns.sessionId), ownedByAgent)).orderBy(desc(automationRuns.createdAt)).limit(limit);
+  return rows.map((r) => r.sessionId!).filter(Boolean);
 }
 
 export type SessionNoticeKind = "session_input" | "session_done";
@@ -400,7 +431,9 @@ export async function listSessions(ctx: Ctx, userId: string, limit: number, devi
     .orderBy(desc(chatSessions.lastActive)).limit(limit);
   const facts = await deviceFacts(ctx, userId, rows);
   const wsOf = await workspacesForSessions(ctx, userId, rows.map((r) => r.id));
+  const bg = await backgroundSessions(ctx, userId, rows.map((r) => r.id));
   return rows.map((r) => ({
+    ...(bg.has(r.id) ? { background: true } : {}),
     id: r.id, title: r.title,
     origin: { ...originOf(r), online: r.originKind === "cloud" ? true : !!(r.originDeviceId && facts.get(r.originDeviceId)?.online) },
     runState: r.runState, runId: r.runId, lastSeq: r.lastSeq, lastActive: r.lastActive.getTime(),

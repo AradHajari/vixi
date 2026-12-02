@@ -4118,7 +4118,25 @@
         "askingCodex": "Asking Codex",
         "askedCodex": "Asked Codex",
         "askingCodingAgent": "Asking a coding agent",
-        "askedCodingAgent": "Asked a coding agent"
+        "askedCodingAgent": "Asked a coding agent",
+        "deletingATodo": "Deleting a todo",
+        "deletedATodo": "Deleted a todo",
+        "suggestingTodoChanges": "Suggesting todo changes",
+        "suggestedTodoChanges": "Suggested todo changes",
+        "creatingAnAgent": "Creating an agent",
+        "createdAnAgent": "Created an agent",
+        "updatingAnAgent": "Updating an agent",
+        "updatedAnAgent": "Updated an agent",
+        "pausingAnAgent": "Pausing an agent",
+        "pausedAnAgent": "Paused an agent",
+        "resumingAnAgent": "Resuming an agent",
+        "resumedAnAgent": "Resumed an agent",
+        "deletingAnAgent": "Deleting an agent",
+        "deletedAnAgent": "Deleted an agent",
+        "wakingAnAgent": "Waking an agent",
+        "wokeAnAgent": "Woke an agent",
+        "checkingYourAgents": "Checking your agents",
+        "checkedYourAgents": "Checked your agents"
       },
       "runFailed": {
         "node_offline": "Your computer went offline.",
@@ -4293,7 +4311,9 @@
         "knows": "What Vixi knows",
         "activity": "Activity",
         "calendar": "Calendar",
-        "automations": "Automations"
+        "automations": "Automations",
+        "tasks": "Tasks",
+        "agents": "Agents"
       },
       "account": {
         "label": "Account: {email}",
@@ -9319,6 +9339,461 @@
         "owner": "Owner",
         "member": "Member",
         "saved": "Saved"
+      }
+    },
+    "agents": {
+      "title": "Agents",
+      "description": "Agents work for you in the background. Each one has a job, checks in on its own and tells you when it needs you.",
+      "new": "New agent",
+      "listLabel": "Agents",
+      "yours": "Your agents",
+      "loading": "Loading agents",
+      "loadError": "Couldn’t load your agents",
+      "loadOneError": "Couldn’t load this agent",
+      "retry": "Try again",
+      "emptyTitle": "No agents yet",
+      "emptyBody": "An agent is a helper with one job, like watching your inbox. It wakes up on its own, does the work and tells you when it needs you.",
+      "startFrom": "Start from",
+      "needsYou": "Needs you",
+      "needsYouNoQuestion": "It is waiting for your answer.",
+      "open": "Open",
+      "openChat": "Open chat",
+      "openChatFor": "Open the chat for {what}",
+      "openRoutine": "Open routine",
+      "noRole": "No role yet",
+      "seePlans": "See plans",
+      "notNow": "Not now",
+      "planFull": "{count, plural, one {Your plan includes # agent.} other {Your plan includes # agents.}} Upgrade to add more.",
+      "chipTitle": "A routine of {name}. Open {name}.",
+      "status": {
+        "working": "Working",
+        "needs_you": "Needs you",
+        "idle": "Idle",
+        "paused": "Paused"
+      },
+      "next": {
+        "paused": "Paused",
+        "capped": "Tomorrow",
+        "now": "Now",
+        "off": "Off"
+      },
+      "fact": {
+        "next": "Next check-in",
+        "checkin": "Check-ins",
+        "tasks": "Tasks",
+        "today": "Today"
+      },
+      "tasksOpen": "{count, plural, =0 {None} other {# open}}",
+      "runsOf": "{used} of {limit}",
+      "runsOfLong": "{used} of {limit} runs",
+      "runsMeter": "{name}: runs today against the daily limit",
+      "workingOn": "Working on: {what}",
+      "started": "started {when}",
+      "lastActive": "Active {when}",
+      "lastActiveNever": "Not active yet",
+      "neverTitle": "Nothing yet",
+      "neverBody": "{name} has not woken up yet.",
+      "cardPaused": "Paused. Nothing runs.",
+      "cardCapped": "Daily limit reached",
+      "pause": "Pause",
+      "resume": "Resume",
+      "pauseName": "Pause {name}",
+      "resumeName": "Resume {name}",
+      "pauseTitle": "Pause {name}?",
+      "pauseBody": "Pause stops everything it is doing: “{what}” stops now. Check-ins and routines wait, and its tasks stay in line until you resume it.",
+      "paused": "{name} is paused. Nothing runs until you resume it.",
+      "resumed": "{name} is back on",
+      "wake": "Wake now",
+      "wakeHint": "Wake it for a check-in now",
+      "woken": "{name} is waking up",
+      "stop": "Stop",
+      "stopHint": "Stop what it is doing now. It stays on.",
+      "stopRun": "Stop “{what}”",
+      "stopped": "Stopped. {name} stays on.",
+      "nothingToStop": "Nothing was running",
+      "alreadyDone": "It had already finished",
+      "more": "More",
+      "delete": "Delete",
+      "deleteAgent": "Delete agent",
+      "deleteTitle": "Delete {name}?",
+      "deleteBody": "{routines, plural, =0 {} one {Its routine is deleted. } other {Its # routines are deleted. }}{tasks, plural, =0 {} one {Its open task comes back to you. } other {Its # open tasks come back to you. }}Its notes and history are deleted too. You can’t undo this.",
+      "deleted": "{name} is deleted",
+      "goneTitle": "This agent is gone",
+      "goneBody": "It was deleted, or the link is old.",
+      "goneAction": "All agents",
+      "pausedNote": "{name} is paused. Check-ins and routines wait, and its tasks stay in line until you resume it.",
+      "needsNote": "{name} needs you:",
+      "capNote": "{name} reached today’s limit of {limit} runs. It starts again tomorrow, and its tasks stay in line.",
+      "capAction": "Change limit",
+      "kind": {
+        "checkin": "Check-in",
+        "task": "Task",
+        "message": "Message",
+        "routine": "Routine",
+        "manual": "Woken by you"
+      },
+      "tabsLabel": "Sections",
+      "tab": {
+        "activity": "Activity",
+        "tasks": "Tasks",
+        "routines": "Routines",
+        "memory": "Memory",
+        "settings": "Settings"
+      },
+      "composerPlaceholder": "Give {name} something to do",
+      "composerHint": "It becomes a task {name} works on.",
+      "composerHintPaused": "{name} is paused. It starts this when you resume it.",
+      "composerHintCapped": "Today’s limit is used up. {name} starts this tomorrow.",
+      "addTask": "Add task",
+      "tell": "Just tell it",
+      "tellHint": "Send it as a message. {name} wakes up now and answers in a chat.",
+      "tellPaused": "Resume {name} to send it a message",
+      "taskAdded": "Added to {name}’s tasks",
+      "taskAddedPaused": "Added. {name} starts it when you resume it.",
+      "seeTasks": "See tasks",
+      "told": "Sent. {name} is on it.",
+      "activityEmpty": "No activity yet",
+      "activityEmptyBody": "Every time {name} wakes up, it shows here with what it did.",
+      "showMore": "Show {count} more",
+      "addRoutine": "Add routine",
+      "routinesEmpty": "No routines yet",
+      "routinesEmptyBody": "A routine wakes {name} on a schedule or when something happens, like every morning or when an invoice arrives.",
+      "routinesLead": "Routines wake {name} on a schedule or when something happens.",
+      "routinesLeadPaused": "{name} is paused, so its routines wait.",
+      "memoryLead": "{name} reads these notes every time it wakes up, and adds to them as it learns. You can change anything.",
+      "memoryLabel": "{name}’s notes",
+      "memoryPlaceholder": "Nothing yet. Write what {name} should always remember.",
+      "memorySaved": "Notes saved",
+      "memoryNewer": "{name} added to its notes while you were editing. Saving replaces them with yours.",
+      "memoryLoad": "Load latest",
+      "memoryByAgent": "Last written by {name} · {when}",
+      "memoryByYou": "Last written by you · {when}",
+      "memoryNever": "No notes yet",
+      "memoryCount": "{count} of {max} characters",
+      "save": "Save",
+      "saved": "Saved",
+      "revert": "Revert",
+      "cancel": "Cancel",
+      "create": "Create agent",
+      "created": "{name} is ready",
+      "newTitle": "New agent",
+      "newDescription": "Pick a starting point, then make it yours. You can change everything later.",
+      "fallbackName": "Your agent",
+      "proOnly": "Pro",
+      "section": {
+        "who": "Who it is",
+        "what": "What it does",
+        "when": "When it wakes up",
+        "mode": "What it may do on its own",
+        "where": "Where things go"
+      },
+      "field": {
+        "name": "Name",
+        "namePlaceholder": "Scout",
+        "emoji": "Emoji",
+        "emojiPick": "Use {emoji}",
+        "emojiOwn": "Or type one",
+        "role": "Role",
+        "roleHint": "One line that says what it is for.",
+        "rolePlaceholder": "Watches my inbox and flags what needs me",
+        "instructions": "Instructions",
+        "instructionsHint": "{name} reads these every time it wakes up.",
+        "instructionsPlaceholder": "What should it do, what should it look out for, and what should it never do without asking?",
+        "checkin": "Check-in",
+        "checkinHint": "Daytime only, 7 am to 11 pm. It also wakes up for tasks, routines and messages.",
+        "dailyRuns": "Daily limit",
+        "dailyRunsUnit": "runs a day",
+        "dailyRunsHint": "Every wake-up counts. At the limit {name} stops until tomorrow and tells you once. Up to {max}.",
+        "budget": "Daily spend limit (optional)",
+        "budgetHint": "It also stops for the day when its runs have cost this much.",
+        "noLimit": "No limit",
+        "deliver": "Where results go",
+        "deliverHint": "Where {name} tells you what it did."
+      },
+      "checkin": {
+        "off": "Off",
+        "m30": "Every 30 minutes",
+        "h1": "Every hour",
+        "h4": "Every 4 hours",
+        "d1": "Once a day",
+        "custom": "Custom"
+      },
+      "mode": {
+        "manual": {
+          "label": "Ask every time",
+          "hint": "Asks you before anything that changes something."
+        },
+        "smart": {
+          "label": "Smart",
+          "hint": "Does the safe things on its own and asks before risky ones."
+        },
+        "auto": {
+          "label": "Auto",
+          "hint": "Does everything on its own and only stops when it has to."
+        },
+        "recommended": "Recommended",
+        "payments": "Payments always need your approval, at every level."
+      },
+      "problem": {
+        "name": "Give it a name.",
+        "emoji": "Use one emoji.",
+        "dailyRuns": "The daily limit is a number from 1 to 200.",
+        "dailyRunsPlan": "Your plan allows up to {max} runs a day.",
+        "budget": "The spend limit is between $0.10 and $1,000."
+      },
+      "tpl": {
+        "inbox": {
+          "name": "Inbox watcher",
+          "sub": "Flags what needs you and drafts replies.",
+          "role": "Watches my inbox and flags what needs me",
+          "instructions": "Check my inbox when you wake up. Tell me about emails that need an answer from me, draft short replies to simple questions, and archive newsletters I never open. Never send anything without asking me."
+        },
+        "brief": {
+          "name": "Morning brief",
+          "sub": "Your day in a minute, every morning.",
+          "role": "Sends me a short brief every morning",
+          "instructions": "Every morning, tell me what my day looks like: meetings, the tasks due today, emails that need me and the weather. Keep it short enough to read in a minute."
+        },
+        "bills": {
+          "name": "Bills & subscriptions",
+          "sub": "Reminds you before anything is due.",
+          "role": "Keeps my bills and subscriptions in order",
+          "instructions": "Keep a list of my bills and subscriptions. Tell me a week before anything is due or renews, and point out subscriptions I no longer use. Never pay or cancel anything without asking me."
+        },
+        "research": {
+          "name": "Research scout",
+          "sub": "Follows your topics and reports what is new.",
+          "role": "Follows the topics I care about",
+          "instructions": "Follow these topics for me: (write your topics here). When you find something new and worth my time, tell me in a few lines with the link. Stay quiet when there is nothing new."
+        },
+        "travel": {
+          "name": "Travel planner",
+          "sub": "Compares options and watches prices.",
+          "role": "Plans my trips and watches prices",
+          "instructions": "Help me plan my trips. Compare flights and places to stay, keep the best options ready, and watch prices for the trips I have saved. Ask me before you book anything."
+        },
+        "blank": {
+          "name": "Blank",
+          "sub": "Start from nothing."
+        }
+      },
+      "routine": {
+        "newTitle": "New routine",
+        "newDescription": "{name} runs it with its role, instructions and notes.",
+        "agent": "Agent",
+        "runsAs": "{name} runs it with its role, instructions and notes."
+      },
+      "card": {
+        "open": "Open",
+        "openAgents": "Open Agents",
+        "seeAll": "See all {count}",
+        "gone": "This agent was deleted"
+      }
+    },
+    "tasks": {
+      "title": "Tasks",
+      "lead": {
+        "open": "{count, plural, =0 {Nothing open} one {# open task} other {# open tasks}}",
+        "withAi": "{count, plural, one {# open task} other {# open tasks}} · {ai, plural, one {# with Vixi or an agent} other {# with Vixi and your agents}}"
+      },
+      "openTasks": "Open Tasks",
+      "loading": "Loading your tasks",
+      "loadError": "Couldn’t load your tasks.",
+      "retry": "Try again",
+      "cancel": "Cancel",
+      "save": "Save",
+      "allDone": "All done for today",
+      "views": {
+        "label": "View",
+        "today": "Today",
+        "upcoming": "Upcoming",
+        "all": "All",
+        "done": "Done"
+      },
+      "lists": {
+        "label": "Lists",
+        "all": "All lists",
+        "options": "List options",
+        "new": "New list",
+        "newTitle": "New list",
+        "create": "Create list",
+        "rename": "Rename “{name}”",
+        "renameTitle": "Rename list",
+        "name": "List name",
+        "namePlaceholder": "For example, Home",
+        "taken": "You already have a list with that name.",
+        "makeDefault": "Make it the default",
+        "defaultHint": "New tasks go here unless you pick a list.",
+        "isDefault": "Default list"
+      },
+      "add": {
+        "label": "Add a task",
+        "today": "Add a task for today",
+        "upcoming": "Add a task for tomorrow, or name a day",
+        "all": "Add a task"
+      },
+      "sections": {
+        "overdue": "Overdue",
+        "today": "Today",
+        "vixi": "With Vixi and agents",
+        "upcoming": "Upcoming",
+        "anytime": "Anytime",
+        "doneToday": "Done today",
+        "doneYesterday": "Done yesterday",
+        "doneEarlier": "Earlier"
+      },
+      "empty": {
+        "today": {
+          "title": "Nothing for today",
+          "body": "Add a task above, or ask Vixi to plan your day."
+        },
+        "upcoming": {
+          "title": "Nothing coming up",
+          "body": "Tasks with a day after today show here."
+        },
+        "all": {
+          "title": "No open tasks",
+          "body": "Add one above, or just tell Vixi what needs doing."
+        },
+        "done": {
+          "title": "Nothing done yet",
+          "body": "Tasks you finish show here."
+        },
+        "cleared": {
+          "title": "All done for today",
+          "body": "{count, plural, one {# task finished today.} other {# tasks finished today.}}"
+        },
+        "inList": "Nothing here in “{list}”."
+      },
+      "day": {
+        "today": "Today",
+        "tomorrow": "Tomorrow",
+        "yesterday": "Yesterday",
+        "nextWeek": "Next week",
+        "pick": "Pick a date…",
+        "none": "No day"
+      },
+      "priority": {
+        "0": "No priority",
+        "1": "Low",
+        "2": "Medium",
+        "3": "High"
+      },
+      "repeat": {
+        "none": "Doesn’t repeat",
+        "daily": "Every day",
+        "weekdays": "Every weekday",
+        "weekly": "Every week",
+        "monthly": "Every month",
+        "yearly": "Every year",
+        "custom": "Custom repeat"
+      },
+      "owner": {
+        "label": "Owner",
+        "me": "Me",
+        "vixi": "Vixi",
+        "vixiHint": "Vixi does it and tells you how it went.",
+        "agent": "an agent",
+        "paused": "Paused",
+        "newAgent": "Create an agent"
+      },
+      "status": {
+        "queued": "Queued",
+        "running": "Working",
+        "needs_input": "Needs you",
+        "failed": "Failed",
+        "done": "Done",
+        "paused": "Agent paused",
+        "capped": "Waiting for tomorrow",
+        "starts": "Starts {day}"
+      },
+      "ai": {
+        "openChat": "Open chat",
+        "retry": "Try again",
+        "takeBack": "Take it back",
+        "markDone": "Mark done"
+      },
+      "check": "Mark “{title}” done",
+      "uncheck": "Mark “{title}” not done",
+      "carriedOver": "Carried over",
+      "notSaved": "Not saved",
+      "steps": "{done}/{total}",
+      "schedule": "Schedule “{title}”",
+      "scheduleShort": "Schedule",
+      "delete": "Delete “{title}”",
+      "edit": {
+        "open": "Edit “{title}”",
+        "close": "Close",
+        "title": "Title",
+        "notes": "Notes",
+        "notesPlaceholder": "Add notes",
+        "details": "Details",
+        "day": "Day",
+        "noDay": "No day",
+        "priority": "Priority",
+        "repeat": "Repeat",
+        "list": "List",
+        "owner": "Owner",
+        "subtasks": "Steps",
+        "subtaskTitle": "Step",
+        "addSubtask": "Add a step",
+        "remove": "Remove",
+        "removeSubtask": "Remove “{title}”",
+        "delete": "Delete"
+      },
+      "suggest": {
+        "title": "Suggested by Vixi",
+        "accept": "Accept",
+        "dismiss": "Dismiss",
+        "acceptAll": "Accept all",
+        "acceptThis": "Accept: {what}",
+        "dismissThis": "Dismiss: {what}",
+        "showAll": "Show all {count}",
+        "showFewer": "Show fewer",
+        "what": {
+          "add": "Add “{title}”",
+          "update": "Change “{title}”",
+          "complete": "Mark “{title}” done",
+          "delete": "Delete “{title}”"
+        },
+        "applied": {
+          "add": "Added “{title}”",
+          "update": "Changed “{title}”",
+          "complete": "Marked “{title}” done",
+          "delete": "Deleted “{title}”"
+        },
+        "appliedAll": "{count, plural, one {# suggestion applied} other {# suggestions applied}}",
+        "fact": {
+          "rename": "Rename to “{title}”",
+          "due": "Due {day}",
+          "planned": "{day}",
+          "noDay": "No day",
+          "priority": {
+            "0": "No priority",
+            "1": "Low priority",
+            "2": "Medium priority",
+            "3": "High priority"
+          },
+          "owner": "Give it to {name}",
+          "ownerMe": "Give it back to you",
+          "list": "Move to {name}",
+          "notes": "Adds notes"
+        }
+      },
+      "agent": {
+        "add": "Add a task for {name}",
+        "open": "Open",
+        "recent": "Finished lately",
+        "empty": "{name} has no tasks yet. Add one above."
+      },
+      "card": {
+        "deleted": "Deleted",
+        "undo": "Undo",
+        "undone": "Put back",
+        "suggestions": "{count, plural, one {# suggestion for your tasks} other {# suggestions for your tasks}}",
+        "suggestionsSub": "Nothing changes until you accept.",
+        "handled": "All sorted. Nothing left to review here.",
+        "openTasks": "Open Tasks"
       }
     }
   }

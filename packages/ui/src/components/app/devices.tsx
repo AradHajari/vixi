@@ -6,7 +6,6 @@ import { hasFeature, replacedBy as computeReplacedBy } from "@hermes/protocol";
 import { tf } from "../../lib/i18n/fallback";
 import { localNodeReader } from "../../lib/origin";
 import { useDevices } from "./use-devices";
-import { OnlineDot } from "./live/os-glyph";
 import { browserDeviceLabel, relativeTime } from "../../lib/format";
 import { hasHiddenChars } from "../../lib/activity-log";
 import { errorMessage } from "../../lib/hermes";
@@ -18,14 +17,13 @@ import { ErrorBox, Modal, Spinner, cx } from "../ui";
 import { useApp } from "./app-root";
 import { UpgradePrompt } from "./billing";
 import { Icon } from "./icons";
-import { EmptyCard, PageFrame, PageHead, Rows, RowsSkeleton, Section } from "./pages-ui";
+import { EmptyCard, PageFrame, PageHead, RowsSkeleton, Section, Status } from "./pages-ui";
 import { Computers } from "./computers";
 import { ConnectThisComputer, detectOs } from "./connect-computer";
 import { connectCheck, maybeAlreadyConnected, newlyOnline, onlineIds, pairCardView, showPhoneQr } from "./connect-computer-logic";
 import { InlineName } from "./inline-name";
 // The QR encoder loads only where the phone QR shows (QA #99).
 const PhoneQr = lazy(async () => ({ default: (await import("./phone-qr")).PhoneQr }));
-import "./live/live.css";
 
 const PLATFORM: Record<string, { icon: string }> = {
   web: { icon: "globe" }, ios: { icon: "phone" }, android: { icon: "android" }, desktop: { icon: "desktop" }, node: { icon: "terminal" },
@@ -38,6 +36,8 @@ const platformOf = (d: Device, t: (key: string) => string) => d.platform === "br
 export function Devices() {
   const t = useT("app.devices");
   const common = useT("app.common");
+  const chat = useT("app.chat.devices");
+  const ui = useT("app.ui");
   const { client, toast, bumpConnections, devices: store, billing } = useApp();
   const router = useRouter();
   // The list, who is online and when each was last seen all come from the one device store: a device.presence event, a
@@ -147,26 +147,49 @@ export function Devices() {
     return { top, folded };
   }, [sorted, store, dev]);
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
+  const [phoneOpen, setPhoneOpen] = useState(false);
+  const [phoneSeen, setPhoneSeen] = useState(false);
   const toggle = (id: string) => setOpen((o) => { const n = new Set(o); if (n.has(id)) n.delete(id); else n.add(id); return n; });
 
-  const renderRow = (d: Device, replacedBy?: string) => {
+  // A device is one card: tile, name, one short status. The full line (type, added, last active) takes the status's place
+  // under the pointer or keyboard focus, and is always there on touch. An older connection inside a fold is one row.
+  const renderDevice = (d: Device, replacedBy?: string) => {
     const p = platformOf(d, t);
     // This device is the one in use; the others: the store's word (live), unknown = no dot rather than a guess.
     const online = d.current ? true : store.online(d.id);
     const seen = store.lastSeen(d.id);
-    return (
-      <div role="listitem" className={cx("group-row", replacedBy && "dv-replaced")} data-testid="device-row" data-device-id={d.id} data-platform={d.platform} data-replaced={replacedBy ? "true" : undefined}>
-        <span aria-hidden className="tile"><Icon name={p.icon} /></span>
-        <div className="pg-row-text">
-          <p className="group-title dv-name">
-            {online !== undefined && <OnlineDot online={online} className="!static" />}
-            <InlineName name={d.name} label={t("renameLabel", { name: d.name })} onSave={(n) => rename(d, n)} />
-            {online !== undefined && <span className="sr-only" data-testid="device-online" data-online={online}>{online ? tf(t, "online", "Online") : tf(t, "offline", "Offline")}</span>}
-            {d.current && <span className="badge badge-accent">{t("thisDevice")}</span>}
-          </p>
-          <p className="group-detail">{replacedBy ? `${t("replaced.by", { name: replacedBy })} · ` : ""}{t("rowMeta", { platform: p.label, added: relativeTime(d.createdAt), active: online ? tf(t, "activeNow", "now") : relativeTime(seen ?? d.lastSeenAt) })}{d.location ? ` · ${d.location}` : ""}</p>
+    const meta = `${replacedBy ? `${t("replaced.by", { name: replacedBy })} · ` : ""}${t("rowMeta", { platform: p.label, added: relativeTime(d.createdAt), active: online ? tf(t, "activeNow", "now") : relativeTime(seen ?? d.lastSeenAt) })}${d.location ? ` · ${d.location}` : ""}`;
+    const name = (
+      <p className="group-title dev-name">
+        <InlineName name={d.name} label={t("renameLabel", { name: d.name })} onSave={(n) => rename(d, n)} />
+        {online !== undefined && <span className="sr-only" data-testid="device-online" data-online={online}>{online ? tf(t, "online", "Online") : tf(t, "offline", "Offline")}</span>}
+        {d.current && <span className="badge badge-accent">{t("thisDevice")}</span>}
+      </p>
+    );
+    const action = <button type="button" className="btn btn-secondary btn-sm" onClick={() => setRevoking(d)}>{d.current ? t("signOut") : t("revoke")}</button>;
+    const hooks = { role: "listitem", "data-testid": "device-row", "data-device-id": d.id, "data-platform": d.platform, "data-replaced": replacedBy ? "true" : undefined } as const;
+    if (replacedBy) {
+      return (
+        <div {...hooks} className="group-row dev-old">
+          <span aria-hidden className="tile"><Icon name={p.icon} /></span>
+          <div className="pg-row-text">{name}<p className="group-detail">{meta}</p></div>
+          <span className="pg-row-end">{action}</span>
         </div>
-        <span className="pg-row-end"><button type="button" className="btn btn-ghost btn-sm" onClick={() => setRevoking(d)}>{d.current ? t("signOut") : t("revoke")}</button></span>
+      );
+    }
+    return (
+      <div {...hooks} className="card dev-card">
+        <div className="dev-card-top">
+          <span aria-hidden className="tile tile-lg"><Icon name={p.icon} /></span>
+          <div className="pg-row-text">
+            {name}
+            <p className="group-detail dev-status">
+              <span aria-hidden className="dev-status-short">{online ? <Status tone="on">{chat("online")}</Status> : relativeTime(seen ?? d.lastSeenAt)}</span>
+              <span className="dev-status-full">{meta}</span>
+            </p>
+          </div>
+        </div>
+        <div className="dev-card-foot">{action}</div>
       </div>
     );
   };
@@ -175,77 +198,98 @@ export function Devices() {
 
   return (
     <PageFrame>
-      <PageHead title={t("title")} lead={t("description")} />
+      <PageHead title={t("title")} info={t("description")} />
       {error && <div className="mt-6"><ErrorBox onRetry={load}>{error}</ErrorBox></div>}
 
       <Computers names={names} onRename={rename} />
 
-      <Section id="pair" title={t("pair.title")} description={t("pair.description")}>
-        <div className="card dv-add">
+      <Section id="pair" title={t("pair.title")} info={<>{t("pair.description")}<span className="note mt-1"><Icon name="shield" />{t("pair.note")}</span></>}>
+        <div className="group">
           {/* The desktop shell already offers "Connect this computer" in Computers above: only the code fallback here. */}
           {view.connect && (
-            <ConnectThisComputer onStart={snapshot} isConnected={checkComputers} hints={connectHints} onConnected={() => { toast(t("added", { name: added.current }), "success"); bumpConnections(); void load(); }} />
+            <ConnectThisComputer row onStart={snapshot} isConnected={checkComputers} hints={connectHints} onConnected={() => { toast(t("added", { name: added.current }), "success"); bumpConnections(); void load(); }} />
           )}
-          <div data-testid="pair-code-fallback" data-open={codeOpen}>
-            <button type="button" className="dv-code-toggle" aria-expanded={codeOpen} aria-controls="pair-code-panel" onClick={() => setCodeOpen(!codeOpen)}>
-              <Icon name="chevron-right" />{t("pair.haveCode")}
+          <div className="dev-code" data-testid="pair-code-fallback" data-open={codeOpen}>
+            <button type="button" className="group-row dev-code-toggle" aria-expanded={codeOpen} aria-controls="pair-code-panel" onClick={() => setCodeOpen(!codeOpen)}>
+              <span className="pg-row-text">{t("pair.haveCode")}</span><Icon name="chevron-down" className="st-caret" />
             </button>
             <div id="pair-code-panel" className="vx-collapse" data-open={codeOpen} inert={!codeOpen}>
               <div>
-                <form onSubmit={pair} className="dv-code-form">
-                  <label htmlFor="node-code" className="sr-only">{t("pair.codeLabel")}</label>
-                  <input id="node-code" className="input" placeholder={t("pair.placeholder")} value={code} onChange={(e) => setCode(e.target.value)} autoComplete="off" autoCapitalize="characters" spellCheck={false} />
-                  <button type="submit" className={cx("btn", view.connect || getHost().connectThisComputer ? "btn-secondary" : "btn-primary")} disabled={!code.trim() || pairBusy}>{pairBusy && <Spinner />}{t("pair.approve")}</button>
-                </form>
-                {pairErr && <div className="mt-3"><ErrorBox>{pairErr}</ErrorBox></div>}
-                {pairUpgrade !== null && <UpgradePrompt feature="multipleComputers" message={pairUpgrade} className="mt-3" />}
+                <div className="dev-code-panel">
+                  <form onSubmit={pair} className="dev-code-form">
+                    <label htmlFor="node-code" className="sr-only">{t("pair.codeLabel")}</label>
+                    <input id="node-code" className="input" placeholder={t("pair.placeholder")} value={code} onChange={(e) => setCode(e.target.value)} autoComplete="off" autoCapitalize="characters" spellCheck={false} />
+                    <button type="submit" className={cx("btn", view.connect || getHost().connectThisComputer ? "btn-secondary" : "btn-primary")} disabled={!code.trim() || pairBusy}>{pairBusy && <Spinner />}{t("pair.approve")}</button>
+                  </form>
+                  {pairErr && <div className="mt-3"><ErrorBox>{pairErr}</ErrorBox></div>}
+                  {pairUpgrade !== null && <UpgradePrompt feature="multipleComputers" message={pairUpgrade} className="mt-3" />}
+                </div>
               </div>
             </div>
           </div>
-          <p className="note"><Icon name="shield" />{t("pair.note")}</p>
         </div>
       </Section>
 
-      <Section id="signed-in" title={t("signedIn.title")} description={sorted ? t("signedIn.count", { count: sorted.length }) : undefined}>
+      <Section id="signed-in" title={t("signedIn.title")} action={sorted ? <span className="pg-section-count">{t("signedIn.count", { count: sorted.length })}</span> : undefined}>
         {sorted === null && !error && <RowsSkeleton rows={2} label={common("loading")} />}
         {sorted?.length === 0 && <EmptyCard icon="devices" title={t("empty.title")}>{t("empty.body")}</EmptyCard>}
         {sorted && sorted.length > 0 && (
-          <Rows className="vx-fade" data-testid="devices" role="list" aria-label={t("signedIn.label")}>
+          <div className="dev-grid vx-fade" data-testid="devices" role="list" aria-label={t("signedIn.label")}>
             {top.map((d) => {
               const kids = folded.get(d.id) ?? [];
               const isOpen = open.has(d.id);
               return (
                 <Fragment key={d.id}>
-                  {renderRow(d)}
+                  {renderDevice(d)}
                   {kids.length > 0 && (
-                    <>
-                      <button type="button" className="group-row dv-fold-toggle" aria-expanded={isOpen} aria-controls={`dv-fold-${d.id}`} data-testid="replaced-toggle" onClick={() => toggle(d.id)}>
-                        <Icon name="chevron-right" />{t("replaced.toggle", { count: kids.length })}
+                    <div className="group dev-fold">
+                      <button type="button" className="group-row" aria-expanded={isOpen} aria-controls={`dv-fold-${d.id}`} data-testid="replaced-toggle" onClick={() => toggle(d.id)}>
+                        <span aria-hidden className="tile"><Icon name="clock" /></span>
+                        <span className="pg-row-text">
+                          <span className="group-title">{t("replaced.toggle", { count: kids.length })}</span>
+                          <span className="group-detail">{t("replaced.by", { name: d.name })}</span>
+                        </span>
+                        <Icon name="chevron-down" className="st-caret" />
                       </button>
-                      <div id={`dv-fold-${d.id}`} className="vx-collapse dv-fold" data-open={isOpen} inert={!isOpen}>
-                        <div>{kids.map((k) => <Fragment key={k.id}>{renderRow(k, d.name)}</Fragment>)}</div>
+                      <div id={`dv-fold-${d.id}`} className="vx-collapse" data-open={isOpen} inert={!isOpen}>
+                        <div>{kids.map((k) => <Fragment key={k.id}>{renderDevice(k, d.name)}</Fragment>)}</div>
                       </div>
-                    </>
+                    </div>
                   )}
                 </Fragment>
               );
             })}
-          </Rows>
+          </div>
         )}
       </Section>
 
-      {/* "Open Vixi on your phone": pointless inside the phone app itself. */}
+      {/* "Open Vixi on your phone": pointless inside the phone app itself. One row; the code opens in place. */}
       {showPhoneQr(getHost()) && (
-        <Section id="phone" title={t("phone.title")} description={t("phone.description")}>
-          <div className="card dv-phone">
-            <Suspense fallback={<div style={{ width: 148, height: 148 }} aria-hidden />}><PhoneQr size={148} /></Suspense>
-            <p className="note"><Icon name="shield" />{t("phone.note")}</p>
+        <section id="phone" aria-labelledby="phone-h" className="pg-section dev-phone">
+          <div className="group">
+            <div className="group-row">
+              <span aria-hidden className="tile dev-tile-ink"><Icon name="phone" /></span>
+              <span className="pg-row-text"><h2 id="phone-h" className="group-title">{t("phone.title")}</h2></span>
+              <span className="pg-row-end"><button type="button" className="btn btn-secondary btn-sm" aria-expanded={phoneOpen} aria-controls="phone-panel" data-testid="phone-toggle" onClick={() => { setPhoneOpen(!phoneOpen); setPhoneSeen(true); }}>{phoneOpen ? ui("hide") : ui("show")}</button></span>
+            </div>
+            <div id="phone-panel" className="vx-collapse" data-open={phoneOpen} inert={!phoneOpen}>
+              <div>
+                <div className="dev-phone-panel">
+                  {/* The QR encoder loads the first time the row is opened (QA #99). */}
+                  {phoneSeen && <Suspense fallback={<div style={{ width: 148, height: 148 }} aria-hidden />}><PhoneQr size={148} /></Suspense>}
+                  <div className="dev-phone-text">
+                    <p className="group-detail">{t("phone.description")}</p>
+                    <p className="note"><Icon name="shield" />{t("phone.note")}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-        </Section>
+        </section>
       )}
 
       {sorted && sorted.length > 1 && (
-        <div className="mt-8"><button type="button" className="btn btn-danger-outline" disabled={busy} data-testid="sign-out-everywhere" onClick={async () => { if (await askConfirm({ title: t("everywhereConfirm"), confirmLabel: t("everywhere"), danger: true })) void signOutEverywhere(); }}>{t("everywhere")}</button></div>
+        <div className="dev-everywhere"><button type="button" className="btn btn-danger-outline" disabled={busy} data-testid="sign-out-everywhere" onClick={async () => { if (await askConfirm({ title: t("everywhereConfirm"), confirmLabel: t("everywhere"), danger: true })) void signOutEverywhere(); }}>{t("everywhere")}</button></div>
       )}
 
       <Modal

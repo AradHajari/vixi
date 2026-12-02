@@ -4,7 +4,7 @@
 // allowance and where the person stands: GET /v1/usage/plan (the app) and GET /internal/instance/usage (the instance
 // stops runs and refuses turns at the limit, and tells the assistant the plan and the rules).
 import { USAGE_RANGES, USAGE_READ, type OrgUsageSummary, type PlanUsage, type UsageRange } from "@hermes/protocol";
-import { and, eq, ne } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { Ctx } from "../context";
@@ -45,11 +45,12 @@ export function usageRoutes(app: FastifyInstance, ctx: Ctx, hooks: AuthHooks) {
     if (b.interval === "year") d.setUTCFullYear(d.getUTCFullYear() - 1); else d.setUTCMonth(d.getUTCMonth() - 1);
     return d;
   };
-  /** Everyone whose usage the org view shows: members (not invited) and the org's AI teammates. */
+  /** Everyone whose usage the org view shows: active members and the org's AI teammates. A suspended (former) member's
+   *  usage rows carry no org, so after they leave their personal use is theirs alone. */
   const people = async (orgId: string) => {
     const ms = await ctx.db.select({ userId: users.id, name: users.name, email: users.email, kind: users.kind, role: memberships.role })
       .from(memberships).innerJoin(users, eq(users.id, memberships.userId))
-      .where(and(eq(memberships.orgId, orgId), ne(memberships.status, "invited")));
+      .where(and(eq(memberships.orgId, orgId), eq(memberships.status, "active")));
     const ag = await ctx.db.select({ userId: agents.userId, name: agents.name }).from(agents).where(eq(agents.orgId, orgId));
     const teammates = new Map(ag.map((a) => [a.userId, a.name]));
     // People, then AI teammates; the org's system agent (an agent user that is no teammate) holds vault items, not usage.

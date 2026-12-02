@@ -17,7 +17,7 @@ describe("live theme", () => {
     const t = await import("./theme");
     expect(t.isDark).toBe(false);
     const ref = t.colors;
-    expect(t.colors.bg).toBe("#FFFFFF");
+    expect(t.colors.bg).toBe("#F2F2F5");
     expect(t.applyScheme(false)).toBe(false);
     expect(t.applyScheme(true)).toBe(true);
     expect(t.isDark).toBe(true);
@@ -31,7 +31,7 @@ describe("live theme", () => {
     const t = await import("./theme");
     let builds = 0;
     const styles = t.themed(() => { builds++; return { box: { backgroundColor: t.colors.bg } }; });
-    expect(styles.box.backgroundColor).toBe("#FFFFFF");
+    expect(styles.box.backgroundColor).toBe("#F2F2F5");
     expect(styles.box).toBe(styles.box);
     expect(builds).toBe(1);
     t.applyScheme(true);
@@ -49,7 +49,9 @@ describe("live theme", () => {
 
   it("mirrors the design system scales (packages/ui/src/styles/system.css)", async () => {
     const t = await import("./theme");
-    expect([t.radius.xs, t.radius.sm, t.radius.md, t.radius.field, t.radius.lg, t.radius.xl, t.radius.composer, t.radius.sheet, t.radius.full]).toEqual([6, 8, 10, 12, 16, 20, 24, 28, 999]);
+    expect([t.radius.xs, t.radius.sm, t.radius.md, t.radius.field, t.radius.lg, t.radius.xl, t.radius.composer, t.radius.sheet, t.radius.full]).toEqual([8, 10, 12, 14, 20, 24, 28, 28, 999]);
+    expect([t.radius.xxl, t.radius.bubble, t.radius.tail]).toEqual([28, 24, 8]);
+    expect([t.motionScale.pressScale, t.motionScale.pressScaleRound]).toEqual([0.96, 0.9]);
     expect([t.height.sm, t.height.chip, t.height.md, t.height.lg]).toEqual([28, 32, 36, 44]);
     expect(Object.values(t.size)).toEqual([12, 13, 14, 15, 16, 20, 24, 28]);
     expect([t.motionScale.t1, t.motionScale.t2, t.motionScale.t3, t.motionScale.t4]).toEqual([120, 200, 320, 480]);
@@ -64,12 +66,12 @@ describe("live theme", () => {
   it("mirrors the web colours in both themes (packages/ui/src/styles/globals.css)", async () => {
     const t = await import("./theme");
     expect([t.colors.bg, t.colors.surface, t.colors.text, t.colors.textDim, t.colors.fill, t.colors.accent, t.colors.border, t.colors.float])
-      .toEqual(["#FFFFFF", "#FFFFFF", "#0B0B10", "#6E6E73", "#0B0B10", "#5B4FF5", "#E6E6EB", "#FFFFFF"]);
-    expect([t.colors.success, t.colors.warning, t.colors.danger]).toEqual(["#1DB46F", "#F5A524", "#E5484D"]);
+      .toEqual(["#F2F2F5", "#FFFFFF", "#0B0B10", "#6E6E73", "#0B0B10", "#5B4FF5", "#E6E6EB", "#FFFFFF"]);
+    expect([t.colors.success, t.colors.warning, t.colors.danger, t.colors.bubble, t.colors.paper]).toEqual(["#1DB46F", "#F5A524", "#E5484D", "#5B4FF5", "#FFFFFF"]);
     t.applyScheme(true);
     expect([t.colors.bg, t.colors.surface, t.colors.text, t.colors.textDim, t.colors.fill, t.colors.accent, t.colors.border, t.colors.float])
       .toEqual(["#000000", "#0B0B0F", "#F5F5F7", "#A1A1AA", "#D9D9DE", "#9D90FF", "#33333E", "#1C1C23"]);
-    expect([t.colors.success, t.colors.warning, t.colors.danger, t.colors.bubble]).toEqual(["#3DD68C", "#F5B84A", "#FF6369", "#2A2A32"]);
+    expect([t.colors.success, t.colors.warning, t.colors.danger, t.colors.bubble]).toEqual(["#3DD68C", "#F5B84A", "#FF6369", "#28205E"]);
     // depth: light has a soft shadow at level 1, dark only the hairline
     expect(t.depth.e1.shadowOpacity).toBe(0);
     expect(t.depth.e2.borderColor).toBe("#FFFFFF1a");

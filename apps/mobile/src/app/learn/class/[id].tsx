@@ -6,7 +6,7 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { Badge, dueLabel, EmptyNote, ErrorState, Group, k, LearnHeader, ListRow, Loading, PillButton, Section, ToolTile } from "@/components/learn/kit";
 import { Press, tap } from "@/components/ui";
 import { edu, useEdu } from "@/lib/learn/api";
-import { colors, radius, space, type, themed } from "@/theme";
+import { colors, depth, radius, space, themed, type } from "@/theme";
 
 export default function ClassScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -73,8 +73,8 @@ function Stat({ n, label, tone }: { n: number; label: string; tone?: string }) {
 
 const s = themed(() => StyleSheet.create({
   stats: { flexDirection: "row", gap: space(2), marginTop: space(4) },
-  stat: { flex: 1, padding: space(3), borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border },
+  stat: { flex: 1, padding: space(3), borderRadius: radius.lg, backgroundColor: colors.surface, ...(depth.e1 as object) },
   statN: { color: colors.text, fontSize: 24, fontWeight: "600" },
-  code: { flexDirection: "row", alignItems: "center", marginTop: space(3), padding: space(4), borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border },
+  code: { flexDirection: "row", alignItems: "center", marginTop: space(3), padding: space(4), borderRadius: radius.lg, backgroundColor: colors.surface, ...(depth.e1 as object) },
   codeText: { color: colors.text, fontSize: 24, fontWeight: "600", letterSpacing: 3, marginTop: 2, fontVariant: ["tabular-nums"] },
 }));

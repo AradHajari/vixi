@@ -494,7 +494,7 @@ function CheckoutDialog({ open, plan, interval, billing, onClose, onStart, busy,
       </>}>
       <div className="grid gap-4" data-testid="checkout">
         <div>
-          <dl className="mn-stats" data-stack="true">
+          <dl className="mn-stats mn-stats-inset" data-stack="true">
             <div className="mn-stat"><dt>{t("dueToday")}</dt><dd data-testid="checkout-due-today">{trial ? formatPlanPrice(0) : price}</dd></div>
             <div className="mn-stat"><dt>{trial ? t("thenFrom", { date: formatDay(firstCharge) }) : t("renews")}</dt><dd>{t("pricePer", { price, interval: per(interval) })}</dd></div>
           </dl>
@@ -598,7 +598,7 @@ function PlanGrid({ interval, current, highlightCurrent, plans, action }: {
               <h3 className="mn-plan-name">{p.name}</h3>
               {isCurrent
                 ? <span className="badge" data-testid={a?.current && !a.onClick ? a.testId : undefined} aria-current="true">{bt("current")}</span>
-                : p.id === on ? <span className="badge">{t("popular")}</span> : null}
+                : p.id === on ? <span className="badge badge-accent">{t("popular")}</span> : null}
             </div>
             <p className="mn-plan-tag">{c.tagline}</p>
             <div key={interval} className="mn-swap">

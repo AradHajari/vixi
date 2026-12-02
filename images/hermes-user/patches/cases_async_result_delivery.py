@@ -5,9 +5,9 @@ sys.modules, as other patch tests do at import), or directly:
 
     HERMES_AGENT_REPO=<pinned hermes-agent tree> <python with its core deps> -m pytest images/hermes-user/patches/cases_async_result_delivery.py
 
-The four files p37 edits are patched into a temp dir that shadows the pinned tree (``agent`` and ``gateway`` package
-paths too), plus ``agent/vixi_async_delivery.py``; everything else (SessionDB, the turn lease, the async-delegation
-ledger, the turn's own flush, the notification formatter) is the pinned upstream, on a real state.db per test.
+The pinned tree is mirrored into a temp dir (symlinks) with the files p37 edits patched in as real copies, plus
+``agent/vixi_async_delivery.py``; everything else (the store, the turn lease, the async-delegation ledger, the turn's
+own flush, the notification formatter) is the pinned upstream, on a real state.db per test.
 """
 from __future__ import annotations
 
@@ -29,17 +29,27 @@ sys.path.insert(0, str(HERE))
 import install  # noqa: E402,F401  (p37 imports it)
 
 REPO = Path(os.environ.get("HERMES_AGENT_REPO") or Path.home() / "dev/hermes-agent-prs")
-FILES = ("gateway/run_notifications.py", "hermes_state_detached_results.py", "agent/turn_facade.py",
-         "agent/turn_iteration_prep.py")
-if not all((REPO / rel).is_file() for rel in (*FILES, "hermes_state.py", "tools/async_delegation.py")):
+FILES = ("gateway/run_notifications.py", "persistence/sqlite/conversation/_store/detached_results.py",
+         "persistence/sqlite/conversation/messages.py", "agent/turn_facade.py", "agent/turn_iteration_prep.py")
+if not all((REPO / rel).is_file() for rel in (*FILES, "hermes_state.py", "agent/subagents/background.py")):
     pytest.skip("hermes-agent tree not available (HERMES_AGENT_REPO)", allow_module_level=True)
 
 
 
+_SKIP = {".git", "node_modules", "tests", "tests-js", "website", "web", "apps", "ui-tui", "docs", "optional-skills",
+         "plugin-catalog", "evals", "skills", ".venv"}
+
+
 def _shadow_tree() -> Path:
     root = Path(tempfile.mkdtemp(prefix="vixi-p37-"))
+    for dirpath, dirnames, filenames in os.walk(REPO):
+        dirnames[:] = [d for d in dirnames if d not in _SKIP and d != "__pycache__"]
+        rel = Path(dirpath).relative_to(REPO)
+        (root / rel).mkdir(parents=True, exist_ok=True)
+        for name in filenames:
+            (root / rel / name).symlink_to(Path(dirpath) / name)
     for rel in FILES:
-        (root / rel).parent.mkdir(parents=True, exist_ok=True)
+        (root / rel).unlink()
         shutil.copy(REPO / rel, root / rel)
     shutil.copy(HERE / "vixi_async_delivery.py", root / "agent/vixi_async_delivery.py")
     spec = importlib.util.spec_from_file_location("p37", HERE / "p37_async_result_delivery.py")
@@ -52,23 +62,22 @@ def _shadow_tree() -> Path:
 
 
 SHADOW = _shadow_tree()
-sys.path[:0] = [str(SHADOW), str(REPO)]
+sys.path[:0] = [str(SHADOW)]
 (SHADOW / "home").mkdir()
 os.environ["HERMES_HOME"] = str(SHADOW / "home")
-import agent  # noqa: E402
-import gateway  # noqa: E402
-
-agent.__path__.insert(0, str(SHADOW / "agent"))
-gateway.__path__.insert(0, str(SHADOW / "gateway"))
 import hermes_state  # noqa: E402
-import hermes_state_detached_results  # noqa: E402
 from agent import vixi_async_delivery as vad  # noqa: E402
 from agent.context_compressor import _DB_PERSISTED_MARKER  # noqa: E402
 from agent.session_persistence import SessionPersistenceMixin  # noqa: E402
-from hermes_state_errors import SessionTurnLeaseLostError  # noqa: E402
-from tools import async_delegation as ad  # noqa: E402
+from agent.subagents import background as ad  # noqa: E402
+from persistence.conversation.messages import DelegationDelivery  # noqa: E402
+from persistence.core.errors import TurnLeaseLost  # noqa: E402
+from persistence.sqlite._state.errors import SessionTurnLeaseLostError  # noqa: E402
+from persistence.sqlite.conversation._store import detached_results  # noqa: E402
+from persistence_assembly import open_persistence, profile_scope  # noqa: E402
 
-assert hermes_state_detached_results.__file__.startswith(str(SHADOW))
+LEASE_LOST = (TurnLeaseLost, SessionTurnLeaseLostError)
+assert detached_results.__file__.startswith(str(SHADOW))
 assert vad.__file__.startswith(str(SHADOW))
 
 CHAT = "api_1794990000_b4nn3r00"
@@ -87,9 +96,27 @@ def home(tmp_path, monkeypatch):
     ad._reset_for_tests()
 
 
+class DB:
+    """The legacy ``SessionDB`` facade for setup and reads, plus the storage-interface handle the agent holds."""
+
+    def __init__(self, home: Path) -> None:
+        self.legacy = hermes_state.SessionDB(db_path=home / "state.db")
+        self.store = open_persistence(profile_scope())
+
+    def __getattr__(self, name):
+        return getattr(self.legacy, name)
+
+    def resolve_resume_session_id(self, sid: str) -> str:
+        return str(self.store.lineage.resolve_resume_target(sid) or sid)
+
+    def close(self) -> None:
+        self.store.close()
+        self.legacy.close()
+
+
 @pytest.fixture()
 def db(home):
-    d = hermes_state.SessionDB(db_path=home / "state.db")
+    d = DB(home)
     d.create_session(CHAT, "api_server")
     d.append_message(CHAT, "user", "Have two helpers read the dossiers in the background.")
     d.append_message(CHAT, "assistant", "Started two helpers; carry on.", finish_reason="stop")
@@ -112,8 +139,13 @@ def _finish(delegation_id: str = "deleg_b4nn3r01", chat: str = CHAT, completed_a
     return evt
 
 
+def _sql(path: Path):
+    import sqlite3
+    return sqlite3.connect(path, timeout=10)
+
+
 def _ledger(delegation_id: str = "deleg_b4nn3r01") -> dict:
-    with ad._transaction() as conn:
+    with _sql(Path(os.environ["HERMES_HOME"]) / "state.db") as conn:
         row = conn.execute("SELECT delivery_state, delivery_attempts, delivery_claim FROM async_delegations "
                            "WHERE delegation_id=?", (delegation_id,)).fetchone()
     return {"state": row[0], "attempts": row[1], "claim": row[2]}
@@ -130,10 +162,11 @@ class Turn:
 
     def __init__(self, db, device: str, sid: str = CHAT) -> None:
         self.holder = f"pid={os.getpid()}:turn={sid}:{device}:platform=api_server"
-        assert db.acquire_session_turn_lease(sid, self.holder, ttl_seconds=300, wait_seconds=0)
+        assert db.store.coordination.try_acquire_turn_lease(session_id=sid, holder=self.holder, ttl_seconds=300)
         self.db = db
         a = object.__new__(SessionPersistenceMixin)   # the turn's real flush (object.__new__ stubs are supported)
-        a.platform, a.session_id, a._session_db, a._persist_disabled = "api_server", sid, db, False
+        a.platform, a.session_id, a._session_db, a._persist_disabled = "api_server", sid, db.store, False
+        a.persistence = db.store
         a._session_db_created = True
         a._active_session_turn_lease_holder, a._active_session_turn_lease_ttl_seconds = self.holder, 300.0
         a._flushed_db_message_ids, a._last_flushed_db_idx, a._db_flush_scan_prefix = set(), 0, None
@@ -141,20 +174,29 @@ class Turn:
         self.agent = a
 
     def release(self) -> None:
-        self.db.release_session_turn_lease(self.agent.session_id, self.holder)
+        self.db.store.coordination.release_turn_lease(session_id=self.agent.session_id, holder=self.holder)
         self.agent._active_session_turn_lease_holder = None
 
 
 def _gateway_persist(db, evt: dict) -> None:
     """The gateway's own api_server delivery (``gateway.wake.persist_delegation_delivery``)."""
+    from agent.completion_notices.rendering import format_process_notification
     from gateway.wake import persist_delegation_delivery
-    from tools.process_registry_notifications import format_process_notification
 
-    class Adapter:
-        def _ensure_session_db(self):
-            return db
+    asyncio.run(persist_delegation_delivery(Adapter(db), text=format_process_notification(evt), session_id=CHAT, evt=evt))
 
-    asyncio.run(persist_delegation_delivery(Adapter(), text=format_process_notification(evt), session_id=CHAT, evt=evt))
+
+class Adapter:
+    """The api_server adapter surface ``persist_delegation_delivery`` reads (``_ensure_store`` / ``_store_beside``)."""
+
+    def __init__(self, db) -> None:
+        self.db = db
+
+    def _ensure_store(self):
+        return self.db.store if self.db is not None else None
+
+    def _store_beside(self, store):
+        return store
 
 
 # ------------------------------------------------------------------------------------------------ gateway side
@@ -164,15 +206,11 @@ def test_a_refusal_by_the_busy_turn_is_refunded_never_spent(db):
     from gateway.wake import PERMANENT_REFUSAL_REASONS, WakeNotAccepted
     evt = _finish()
     turn = Turn(db, "laptop")
-    with pytest.raises(SessionTurnLeaseLostError):
+    with pytest.raises(LEASE_LOST):
         _gateway_persist(db, evt)
 
-    class Adapter:
-        def _ensure_session_db(self):
-            return db
-
     with pytest.raises(WakeNotAccepted) as refused:
-        asyncio.run(GatewayNotificationsMixin._self_post_api_server(object(), Adapter(), "text", CHAT, evt))
+        asyncio.run(GatewayNotificationsMixin._self_post_api_server(object(), Adapter(db), "text", CHAT, evt))
     assert refused.value.permanent is False and refused.value.reason not in PERMANENT_REFUSAL_REASONS
     # The gateway settles such a refusal with ``defer``: 20 refused retries leave the row pending, attempts unspent.
     for i in range(20):
@@ -188,12 +226,10 @@ def test_other_failures_keep_upstreams_handling(db):
     from gateway.run_notifications import GatewayNotificationsMixin
     evt = _finish()
 
-    class Broken:
-        def _ensure_session_db(self):
-            return None   # store unavailable: a plain retryable failure, as upstream
-
-    assert asyncio.run(GatewayNotificationsMixin._self_post_api_server(object(), Broken(), "t", CHAT, evt)) is False
+    # store unavailable: a plain retryable failure, as upstream
+    assert asyncio.run(GatewayNotificationsMixin._self_post_api_server(object(), Adapter(None), "t", CHAT, evt)) is False
     assert vad.held_for_turn({"type": "completion"}, CHAT, SessionTurnLeaseLostError("x")) is False
+    assert vad.held_for_turn(evt, CHAT, SessionTurnLeaseLostError("x")) is True
     assert vad.held_for_turn(evt, CHAT, RuntimeError("x")) is False
 
 
@@ -322,11 +358,12 @@ def test_after_compaction_rotation_the_tip_gets_it(db):
 def test_after_a_restart_the_written_but_unacknowledged_row_is_not_written_twice(db):
     evt = _finish()
     turn = Turn(db, "laptop")
-    db.append_delegation_delivery(CHAT, "[ASYNC DELEGATION BATCH COMPLETE — deleg_b4nn3r01] ...",
-                                  {"delegation_id": evt["delegation_id"], "task_count": 2},
-                                  turn_lease_holder=turn.holder)
+    db.store.messages.append_delegation_delivery(
+        CHAT, DelegationDelivery("[ASYNC DELEGATION BATCH COMPLETE — deleg_b4nn3r01] ...",
+                                 {"delegation_id": evt["delegation_id"], "task_count": 2}),
+        turn_lease_holder=turn.holder)
     # the process died between the write and the acknowledgement: its claim is left behind, then expires
-    with ad._transaction() as conn:
+    with _sql(Path(os.environ["HERMES_HOME"]) / "state.db") as conn:
         conn.execute("UPDATE async_delegations SET delivery_claim='vixi-turn:dead', delivery_claimed_at=? "
                      "WHERE delegation_id=?", (time.time() - 400, evt["delegation_id"]))
     turn.release()
@@ -362,7 +399,7 @@ def test_two_devices_and_the_gateway_race_exactly_one_row(db):
             try:
                 _gateway_persist(db, evt)
                 return
-            except SessionTurnLeaseLostError:
+            except LEASE_LOST:
                 time.sleep(0.005)
             except BaseException as exc:  # noqa: BLE001
                 errors.append(exc)

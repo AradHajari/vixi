@@ -78,7 +78,7 @@ export function ServerSettings({ owner }: { owner: ReturnType<typeof useOwnerSet
       </Section>
       <Section id="server-people" title={t("people")}>
         {usersError ? <ErrorBox onRetry={() => void loadUsers()}>{usersError}</ErrorBox>
-          : !users ? <Skeleton className="h-[52px] w-full rounded-[16px]" />
+          : !users ? <Skeleton className="h-[52px] w-full rounded-lg" />
           : (
             <Rows className="vx-fade" data-testid="server-people">
               {users.map((u) => (

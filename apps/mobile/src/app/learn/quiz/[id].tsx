@@ -14,7 +14,7 @@ import { Markdown } from "@/components/Markdown";
 import { TITLE_MAX_SCALE, Button } from "@/components/ui";
 import { edu, errorText, exportPdf, useEdu } from "@/lib/learn/api";
 import { canSubmit, formatClock, headline, initialResponse, pts, secondsLeft, TOPIC_LABEL, topicRows, toWire } from "@/lib/learn/quiz";
-import { borderW, colors, font, radius, size, space, themed, type, weight } from "@/theme";
+import { colors, depth, font, radius, size, space, themed, type, weight } from "@/theme";
 
 type Phase = "intro" | "play" | "results";
 
@@ -214,5 +214,5 @@ const s = themed(() => StyleSheet.create({
   pct: { ...type.title, fontVariant: ["tabular-nums"] },
   topic: { flexDirection: "row", alignItems: "center", gap: space(3), paddingVertical: 10, minHeight: 52 },
   divider: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
-  reviewItem: { padding: space(4), borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: borderW, borderColor: colors.border, marginBottom: space(3), gap: space(1) },
+  reviewItem: { padding: space(4), borderRadius: radius.lg, backgroundColor: colors.surface, ...(depth.e1 as object), marginBottom: space(3), gap: space(1) },
 }));

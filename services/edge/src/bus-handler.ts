@@ -9,7 +9,7 @@ import {
 } from "./state.ts";
 
 export function attachBusHandlers(state: EdgeState) {
-  const { bus, log, tunnels, held, revoke, runnerGen, setPresence, failHeld, broadcastRaw } = state;
+  const { bus, log, tunnels, held, revoke, runnerGen, recheckTunnels, setPresence, failHeld, broadcastRaw } = state;
 
   bus.onMessage((channel, message) => {
     if (channel === REVOCATIONS_CHANNEL) {
@@ -17,6 +17,8 @@ export function attachBusHandlers(state: EdgeState) {
       if (m) revoke(m[1]!);
       const r = /^runner:([^:]+):(\d+)$/.exec(message.trim());
       if (r) runnerGen(r[1]!, Number(r[2]));
+      const k = /^tunnels:(.+)$/.exec(message.trim());
+      if (k && tunnels.has(k[1]!)) void recheckTunnels([k[1]!]);
       return;
     }
     if (channel === INSTANCE_REFRESH_CHANNEL) {

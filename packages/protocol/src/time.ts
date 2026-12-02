@@ -185,16 +185,26 @@ export interface TodoDto {
   id: string; listId: string; title: string; notes: string | null;
   dueDate: string | null; dueAt: string | null; plannedFor: string | null; scheduledEventId: string | null;
   priority: 0 | 1 | 2 | 3; doneAt: string | null; sortKey: string; parentId: string | null; recurrence: string | null;
-  assignee: "me" | "vixi"; sessionId: string | null; automationId: string | null; runStatus?: "running" | "needs_input" | "done" | "failed" | null;
+  /** `vixi` = the AI does it: the main Vixi, or the agent in `agentId` (docs/AGENTS.md). */
+  assignee: "me" | "vixi"; sessionId: string | null; automationId: string | null; runStatus?: TodoRunStatus | null;
+  /** The personal agent that owns it (assignee is `vixi` then); null = the main Vixi, or the person. */
+  agentId: string | null;
+  /** One line from the run that worked on it (its result, its question when it needs you, or why it failed). */
+  runSummary?: string | null;
   createdBy: "user" | "agent"; carriedOver: boolean; syncState: SyncState; provider: TodoProvider; updatedAt: string;
   /** Set on write responses only (undo). */
   changeId?: string | null;
 }
+/** An AI-owned todo's work: queued (about to start), running, needs_input (waiting for the person), done, failed. */
+export const TODO_RUN_STATUSES = ["queued", "running", "needs_input", "done", "failed"] as const;
+export type TodoRunStatus = (typeof TODO_RUN_STATUSES)[number];
 export const TodoInput = z.object({
   title: z.string().trim().min(1).max(500), notes: z.string().max(10_000).nullable().optional(),
   listId: Id.optional(), dueDate: DateOnly.nullable().optional(), dueAt: Iso.nullable().optional(), plannedFor: DateOnly.nullable().optional(),
   priority: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]).optional(), parentId: Id.nullable().optional(),
   recurrence: z.string().max(500).refine(isValidRrule, "not a valid RRULE (e.g. FREQ=WEEKLY)").nullable().optional(), assignee: z.enum(["me", "vixi"]).optional(), sessionId: z.string().max(120).nullable().optional(),
+  /** Give it to a personal agent (implies assignee `vixi`); null takes it back from the agent. */
+  agentId: Id.nullable().optional(),
 });
 export type TodoInput = z.infer<typeof TodoInput>;
 export const TodoPatch = partialPatch(TodoInput).extend({ done: z.boolean().optional(), sortKey: z.string().max(64).optional() });
@@ -204,6 +214,34 @@ export const ReorderBody = z.object({ id: Id, before: Id.nullable().optional(), 
 export const TodoListInput = z.object({ name: z.string().trim().min(1).max(120), color: Color.nullable().optional(), isDefault: z.boolean().optional(), visible: z.boolean().optional() });
 export const PlanDayBody = z.object({ date: DateOnly, todoIds: z.array(Id).max(50).optional() });
 export interface PlanDayProposal { date: string; blocks: Array<{ todoId: string; title: string; start: string; end: string }>; unplaced: string[] }
+
+// Suggestions: changes to the list the AI proposes on its own; nothing changes until the person accepts (docs/AGENTS.md §2).
+export const TODO_SUGGESTION_KINDS = ["add", "update", "complete", "delete"] as const;
+export type TodoSuggestionKind = (typeof TODO_SUGGESTION_KINDS)[number];
+const SuggestionFields = TodoInput.omit({ sessionId: true }).partial();
+export interface TodoSuggestionDto {
+  id: string; kind: TodoSuggestionKind;
+  /** The todo it is about (update / complete / delete); null for add. */
+  todoId: string | null;
+  /** That todo's title when the suggestion was made (shown even if it changed since); the new title for add. */
+  title: string;
+  /** add: the new todo's fields. update: only what changes. */
+  fields: z.infer<typeof SuggestionFields>;
+  /** One short line: why. */
+  reason: string;
+  agentId: string | null; sessionId: string | null; createdAt: string;
+}
+export const TodoSuggestionInput = z.object({
+  kind: z.enum(TODO_SUGGESTION_KINDS), todoId: Id.optional(), fields: SuggestionFields.optional(), reason: z.string().trim().max(300).default(""),
+}).superRefine((v, ctx) => {
+  if (v.kind === "add" && !v.fields?.title) ctx.addIssue({ code: "custom", path: ["fields", "title"], message: "an add suggestion needs fields.title" });
+  if (v.kind !== "add" && !v.todoId) ctx.addIssue({ code: "custom", path: ["todoId"], message: `a ${v.kind} suggestion needs todoId` });
+  if (v.kind === "update" && !Object.keys(v.fields ?? {}).length) ctx.addIssue({ code: "custom", path: ["fields"], message: "an update suggestion needs the fields to change" });
+});
+export type TodoSuggestionInput = z.infer<typeof TodoSuggestionInput>;
+export const TodoSuggestBody = z.object({ suggestions: z.array(TodoSuggestionInput).min(1).max(20) });
+/** At most this many open suggestions per person; the oldest are dropped. */
+export const TODO_SUGGESTIONS_MAX = 20;
 
 // ───────────────────────────── Automations ─────────────────────────────
 
@@ -282,6 +320,8 @@ export const AutomationInput = z.object({
   /** Missed runs: true = run once when back (catch up), false = skip them. Omitted = defaultCatchUp(trigger.type). */
   catchUp: z.boolean().optional(),
   paused: z.boolean().optional(),
+  /** A routine of this personal agent: its runs carry the agent's role, instructions and memory (docs/AGENTS.md). */
+  agentId: Id.nullable().optional(),
 }).superRefine((v, ctx) => {
   if (v.kind === "reminder" && !v.action.text) ctx.addIssue({ code: "custom", path: ["action", "text"], message: "a reminder needs action.text" });
   if (v.kind === "agent" && !v.action.prompt) ctx.addIssue({ code: "custom", path: ["action", "prompt"], message: "an agent automation needs action.prompt" });
@@ -294,6 +334,7 @@ export const AutomationPatch = z.object({
   maxRuns: z.number().int().min(1).max(100_000).nullable().optional(), endsAt: Iso.nullable().optional(),
   cooldownMin: z.number().int().min(0).max(10080).optional(), dailyCap: z.number().int().min(1).max(1000).optional(),
   catchUp: z.boolean().optional(),
+  agentId: Id.nullable().optional(),
 });
 /** Body lane D / run_save_workflow posts for personal users (SWARM.md §10, agreed with the swarm integrator). */
 export const AutomationFromRunBody = z.object({ name: z.string().trim().min(1).max(120), schedule: z.string().max(100).refine(isValidCron), tz: Tz.optional(), runSpec: RunSpec, sourceSessionId: z.string().max(120).optional() });
@@ -307,6 +348,8 @@ export interface AutomationDto {
   /** Missed-run policy: true = run once when back, false = skip missed runs. */
   catchUp: boolean;
   createdBy: "user" | "agent"; sourceSessionId: string | null; memberId: string | null;
+  /** The personal agent this routine belongs to; null = a plain automation. */
+  agentId: string | null;
   /** Inbound webhook URL (trigger.type webhook), shown once at create and on reveal. */
   webhookUrl?: string | null; error?: string | null; createdAt: string; updatedAt: string;
   /** Set on write responses only (undo). */
@@ -329,9 +372,9 @@ export interface ChangeDto { id: string; entity: "event" | "todo" | "automation"
 export const TIME_EVENT_KINDS = ["calendar.changed", "todo.changed", "automation.changed", "automation.run"] as const;
 export type TimeEventKind = (typeof TIME_EVENT_KINDS)[number];
 export interface CalendarChangedBody { from?: string; to?: string; calendarIds?: string[]; eventIds?: string[]; actor?: ChangeActor; changeId?: string }
-export interface TodoChangedBody { ids: string[]; actor?: ChangeActor; changeId?: string }
+export interface TodoChangedBody { ids: string[]; actor?: ChangeActor; changeId?: string; lists?: string[]; /** The open suggestions changed: refetch them. */ suggestions?: boolean }
 export interface AutomationChangedBody { id: string; deleted?: boolean }
-export interface AutomationRunBody { id: string; runId: string; status: AutomationRunStatus; summary?: string | null; sessionId?: string | null; name?: string }
+export interface AutomationRunBody { id: string; runId: string; status: AutomationRunStatus; summary?: string | null; sessionId?: string | null; name?: string; /** Set when the run is a personal agent's wake-up. */ agentId?: string | null }
 
 // ───────────────────────────── Human text ─────────────────────────────
 

@@ -8,17 +8,22 @@
 //   github      X-Hub-Signature-256: sha256=HMAC(secret, body) (repo hooks registered by watch()).
 //   linear      Linear-Signature: hex HMAC(secret, body) + body.webhookTimestamp within 60 s (registered by watch()).
 //   notion      X-Notion-Signature: sha256=HMAC(verification_token, body). The admin pastes the URL into the
-//               integration's webhook settings; Notion's first call carries `verification_token`, kept once (TOFU).
-//   jira        OAuth dynamic webhooks (watch()): Authorization JWT, HS256 with the OAuth app's client secret; or an
-//               admin webhook with a secret: X-Hub-Signature: sha256=HMAC(secret, body).
+//               integration's webhook settings; Notion's handshake call carries a `verification_token`, which is only
+//               a candidate (anyone can post one): the admin confirms the one Notion accepted
+//               (POST /v1/sources/:id/webhook/notion) and only that token signs events.
+//   jira        OAuth dynamic webhooks (watch()): Authorization JWT, HS256 with the OAuth app's client secret, whose
+//               `qsh` must be this endpoint's (Atlassian's query string hash), and a delete is applied only once the
+//               connected site says the issue is gone (another site's app webhook could point here); or an admin
+//               webhook with the source's own secret: X-Hub-Signature: sha256=HMAC(secret, body).
 //   confluence  admin/Automation webhook with a secret: X-Hub-Signature: sha256=HMAC(secret, body).
 //   slack       app-level Events API, not per source: the Vixi AI Slack app's events endpoint
 //               (integrations/slack, signature-checked and deduplicated there) calls slackKnowledgeEvent() per event.
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
 import { jwtVerify } from "jose";
 import type { Ctx } from "../../context";
 import { sources } from "../../db/schema";
+type SourceRow = typeof sources.$inferSelect;
 import { isUuid } from "./acl";
 import { connectorFor } from "./connectors";
 import { kdeps } from "./deps";
@@ -52,12 +57,22 @@ export function verifyLinear(secret: string, body: string, header: string | unde
   } catch { return false; }
 }
 export const verifyNotion = (token: string, body: string, header: string | undefined) => !!header && same(header, `sha256=${hmac(token, body)}`);
-export async function verifyAtlassianJwt(secret: string, authorization: string | undefined, nowMs: number) {
+/** Atlassian's query string hash: sha256 of `METHOD&path&sorted query` (the `jwt` parameter left out). */
+export function atlassianQsh(method: string, url: string) {
+  const u = new URL(url, "http://h");
+  const path = u.pathname.replace(/\/+$/, "") || "/";
+  const enc = (s: string) => encodeURIComponent(s).replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
+  const keys = [...new Set([...u.searchParams.keys()])].filter((k) => k !== "jwt").sort();
+  const query = keys.map((k) => `${enc(k)}=${u.searchParams.getAll(k).map(enc).sort().join(",")}`).join("&");
+  return createHash("sha256").update(`${method.toUpperCase()}&${path}&${query}`).digest("hex");
+}
+/** With `qsh`, the token must carry that query string hash (a token minted for another URL or a context token fails). */
+export async function verifyAtlassianJwt(secret: string, authorization: string | undefined, nowMs: number, qsh?: string) {
   const m = /^(?:JWT|Bearer)\s+(\S+)$/i.exec(authorization ?? "");
   if (!m) return false;
   try {
-    await jwtVerify(m[1]!, new TextEncoder().encode(secret), { algorithms: ["HS256"], currentDate: new Date(nowMs), clockTolerance: 120 });
-    return true;
+    const { payload } = await jwtVerify(m[1]!, new TextEncoder().encode(secret), { algorithms: ["HS256"], currentDate: new Date(nowMs), clockTolerance: 120 });
+    return qsh === undefined || (typeof payload.qsh === "string" && same(payload.qsh, qsh));
   } catch { return false; }
 }
 
@@ -67,7 +82,7 @@ const h = (headers: Headers, k: string) => { const v = headers[k.toLowerCase()];
 export interface HookResult { status: number; body: Record<string, unknown> }
 
 /** Verifies one provider call for one source and enqueues an incremental sync. */
-export async function handleKnowledgeWebhook(ctx: Ctx, provider: string, sourceId: string, headers: Headers, body: string): Promise<HookResult> {
+export async function handleKnowledgeWebhook(ctx: Ctx, provider: string, sourceId: string, headers: Headers, body: string, url = ""): Promise<HookResult> {
   if (!(WEBHOOK_PROVIDERS as readonly string[]).includes(provider) || !isUuid(sourceId)) return { status: 404, body: { error: { code: "not_found", message: "Unknown webhook" } } };
   const secret = webhookSecret(ctx, sourceId);
   const now = ctx.clock.now();
@@ -75,6 +90,7 @@ export async function handleKnowledgeWebhook(ctx: Ctx, provider: string, sourceI
   const [src] = await ctx.db.select().from(sources).where(and(eq(sources.id, sourceId), eq(sources.provider, provider)));
   let ok = false;
   let relevant = true;
+  let confirmDeletes = false;
   switch (provider) {
     case "drive": {
       ok = same(h(headers, "x-goog-channel-token") ?? "", secret);
@@ -90,8 +106,13 @@ export async function handleKnowledgeWebhook(ctx: Ctx, provider: string, sourceI
     case "linear": ok = verifyLinear(secret, body, h(headers, "linear-signature"), now); break;
     case "confluence": ok = verifyHubSignature(secret, body, h(headers, "x-hub-signature")); break;
     case "jira": {
-      ok = verifyHubSignature(secret, body, h(headers, "x-hub-signature"))
-        || (!!ctx.env.KNOWLEDGE_JIRA_JWT_SECRET && await verifyAtlassianJwt(ctx.env.KNOWLEDGE_JIRA_JWT_SECRET, h(headers, "authorization"), now));
+      ok = verifyHubSignature(secret, body, h(headers, "x-hub-signature"));
+      if (!ok && ctx.env.KNOWLEDGE_JIRA_JWT_SECRET) {
+        // Atlassian hashes the URL it was given (watch()): our public path, with the query this call came with.
+        const q = url.includes("?") ? url.slice(url.indexOf("?")) : "";
+        ok = await verifyAtlassianJwt(ctx.env.KNOWLEDGE_JIRA_JWT_SECRET, h(headers, "authorization"), now, atlassianQsh("POST", new URL(webhookUrl(ctx, provider, sourceId)).pathname + q));
+        confirmDeletes = ok;
+      }
       break;
     }
     case "notion": {
@@ -99,10 +120,11 @@ export async function handleKnowledgeWebhook(ctx: Ctx, provider: string, sourceI
       try { parsed = JSON.parse(body); } catch { /* signed bodies are JSON; fall through to the signature check */ }
       const stored = typeof src?.webhook?.notionToken === "string" ? src.webhook.notionToken : null;
       if (!stored && typeof parsed.verification_token === "string" && src && /^secret_[A-Za-z0-9]{10,200}$/.test(parsed.verification_token)) {
-        // Setup handshake: keep the token (first one wins; later ones need a valid signature to replace it).
-        await ctx.db.update(sources).set({ webhook: { ...(src.webhook ?? {}), provider: "notion", notionToken: parsed.verification_token, at: new Date(now).toISOString() } })
+        // Setup handshake: a candidate only (the admin confirms the one Notion accepted). The last few are kept.
+        const pending = [...notionWebhookState(ctx, src).pending.filter((p) => p.token !== parsed.verification_token), { token: parsed.verification_token, at: new Date(now).toISOString() }].slice(-NOTION_PENDING);
+        await ctx.db.update(sources).set({ webhook: { ...(src.webhook ?? {}), provider: "notion", notionPending: pending } })
           .where(and(eq(sources.id, src.id), sql`coalesce(${sources.webhook} ->> 'notionToken', '') = ''`));
-        return { status: 200, body: { ok: true, verified: true } };
+        return { status: 200, body: { ok: true, pending: true } };
       }
       ok = !!stored && verifyNotion(stored, body, h(headers, "x-notion-signature"));
       break;
@@ -115,13 +137,38 @@ export async function handleKnowledgeWebhook(ctx: Ctx, provider: string, sourceI
     try {
       const ev = JSON.parse(body) as { webhookEvent?: string; issue?: { key?: string } };
       if (ev.webhookEvent === "jira:issue_deleted" && ev.issue?.key && /^[A-Z][A-Z0-9_]*-\d+$/.test(ev.issue.key)) {
-        await markDeleted(ctx, { sourceId: src.id, externalId: `issue:${ev.issue.key}` }, new Date(now));
+        const externalId = `issue:${ev.issue.key}`;
+        if (!confirmDeletes || await siteSaysGone(ctx, src, externalId)) await markDeleted(ctx, { sourceId: src.id, externalId }, new Date(now));
       }
     } catch { /* not JSON: just sync */ }
   }
   if (relevant) await kdeps(ctx).queue.add({ name: "sync", sourceId: src.id });
   if (relevant) await import("../automations/connection-events").then((m) => m.knowledgeConnectionEvent(ctx, src, headers, body)).catch((err) => ctx.log.warn({ err: String(err) }, "connection_event emit failed")); // docs/TIME.md lane B2
   return { status: 202, body: { ok: true, queued: relevant } };
+}
+
+/** The connected site's own answer; an error keeps the document (the next sync or reconcile settles it). */
+async function siteSaysGone(ctx: Ctx, src: SourceRow, externalId: string) {
+  try { return !!(await (await connectorFor(ctx, src)).gone?.(externalId)); } catch (err) {
+    ctx.log.warn({ err: String(err), sourceId: src.id }, "jira delete check failed");
+    return false;
+  }
+}
+
+const NOTION_PENDING = 5;
+export interface NotionWebhookState { url: string; verified: boolean; pending: Array<{ token: string; at: string }> }
+export function notionWebhookState(ctx: Ctx, src: SourceRow): NotionWebhookState {
+  const w = src.webhook ?? {};
+  const pending = Array.isArray(w.notionPending) ? (w.notionPending as Array<{ token: string; at: string }>) : [];
+  return { url: webhookUrl(ctx, "notion", src.id), verified: typeof w.notionToken === "string" && !!w.notionToken, pending: w.notionToken ? [] : pending };
+}
+/** The admin's setup step: the token they pasted into Notion (one of the candidates Notion's handshake delivered). */
+export async function confirmNotionToken(ctx: Ctx, src: SourceRow, token: string): Promise<boolean> {
+  const pending = notionWebhookState(ctx, src).pending;
+  if (!pending.some((p) => same(p.token, token))) return false;
+  const { notionPending: _drop, ...rest } = src.webhook ?? {};
+  await ctx.db.update(sources).set({ webhook: { ...rest, provider: "notion", notionToken: token, at: new Date(ctx.clock.now()).toISOString() } }).where(eq(sources.id, src.id));
+  return true;
 }
 
 /**

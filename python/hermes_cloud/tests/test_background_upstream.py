@@ -1,4 +1,4 @@
-"""Background processes in Vixi chats against the REAL upstream v0.23.0 tree patched with p15 (docs/BACKGROUND.md).
+"""Background processes in Vixi chats against the REAL upstream tree (v0.23.6) patched with p15 (docs/BACKGROUND.md).
 
 Runs only with the patched upstream importable (PYTHONPATH=<patched hermes-agent tree>:<this package>); skipped
 otherwise. Real processes (sleep/echo), upstream's own terminal tool, process registry, gateway drain
@@ -35,7 +35,7 @@ def clear_session_vars(tokens):
     for tok in reversed(tokens):
         tok.var.reset(tok)
 from tools import vixi_bg  # noqa: E402
-from tools.process_registry import _handle_process, process_registry  # noqa: E402
+from tools.process_manage_tool import _handle_process, process_registry  # noqa: E402
 from tools.terminal_tool import terminal_tool  # noqa: E402
 
 from hermes_cloud.hermes_plugin import background as bg  # noqa: E402
@@ -362,14 +362,15 @@ def test_send_now_with_no_tool_running_is_instant(chat):
 
 
 def test_send_now_leaves_a_step_that_cannot_yield_alone_and_withdraws_the_request(chat):
-    from tools import interrupt as interrupt_mod
+    from tools import context as interrupt_mod   # tools.interrupt before v0.23.6
     vi = _send_now_module()
     agent, out = _TurnAgent(), {}
     t = _in_worker(agent, lambda: time.sleep(1.8) or "quick tool", out)
     time.sleep(0.1)
     tid = next(iter(agent._tool_worker_threads))
     assert vi.yield_running_steps(agent, take_s=0.3) == 0
-    assert not interrupt_mod.is_thread_yield_requested(tid)
+    with interrupt_mod._lock:
+        assert tid not in interrupt_mod._yield_threads
     t.join(timeout=5)
     assert out["result"] == "quick tool"
 

@@ -8,6 +8,11 @@ Anthropic accepts mixed TTLs when the longer ones come first, which tools -> sys
 
 ``VIXI_CACHE_ROLLING_TTL=1h`` restores one TTL for every breakpoint (rollback without an image rebuild). A 5m session
 (cron, helpers, one-shots) is unchanged.
+
+Since v0.23.x upstream counts the ``api_server`` platform as machine-paced (``auto`` -> 5m), but every Vixi app chat is
+an api_server session a person types into: ``auto_cache_ttl_for_source`` resolves api_server to 1h again (upstream's
+adaptive start, 5m until the first expiry, still applies). ``MACHINE_PACED_SOURCES`` itself is untouched, so upstream's
+idle keep-alive warmer (real model calls) stays off for app chats. Helpers (``subagent``) and cron stay 5m.
 """
 from pathlib import Path
 
@@ -33,12 +38,15 @@ APPLY_OLD = ("        _apply_cache_marker(messages[idx], marker, native_anthropi
              "tool_part_markers=tool_part_markers)\n")
 APPLY_NEW = ("        _apply_cache_marker(messages[idx], _vixi_rolling_marker(cache_ttl, marker), native_anthropic=native_anthropic,"
              "\n                            tool_part_markers=tool_part_markers)  # Vixi p30\n")
+PACED_OLD = '    return "5m" if (source or "").strip().lower() in MACHINE_PACED_SOURCES else "1h"\n'
+PACED_NEW = ('    src = (source or "").strip().lower()\n'
+             '    return "5m" if src in MACHINE_PACED_SOURCES and src != "api_server" else "1h"  # Vixi p30: app chats are person-paced\n')
 
 
 def apply(root: Path) -> list[Path]:
-    return [edit(root / FILE, (HELPER_OLD, HELPER_NEW), (PLAN_OLD, PLAN_NEW), (APPLY_OLD, APPLY_NEW))]
+    return [edit(root / FILE, (HELPER_OLD, HELPER_NEW), (PLAN_OLD, PLAN_NEW), (APPLY_OLD, APPLY_NEW), (PACED_OLD, PACED_NEW))]
 
 
 def verify(root: Path) -> None:
     must_contain(root / FILE, "def _vixi_rolling_marker(", "_vixi_rolling_marker(cache_ttl, marker), native_anthropic=True)",
-                 "_vixi_rolling_marker(cache_ttl, marker), native_anthropic=native_anthropic,")
+                 "_vixi_rolling_marker(cache_ttl, marker), native_anthropic=native_anthropic,", PACED_NEW)

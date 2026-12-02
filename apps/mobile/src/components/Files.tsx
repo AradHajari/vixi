@@ -10,7 +10,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { cachedFile, fileMeta, openFile, resolveMedia, shareFile } from "@/lib/fileCache";
 import { THUMB_KINDS, pickedName, uploadPct, type Attachment, type FileRef } from "@/lib/files";
 import type { PickedFile } from "@/lib/useAttachments";
-import { colors, font, radius, size, space, type, themed, weight } from "@/theme";
+import { colors, depth, font, radius, size, space, themed, type, weight } from "@/theme";
 import { useFileShareMenu } from "./FileLinks";
 import { tap, type IconName } from "./ui";
 
@@ -240,10 +240,10 @@ const st = themed(() => StyleSheet.create({
   thumb: { borderRadius: radius.sm, overflow: "hidden", backgroundColor: colors.hover, alignItems: "center", justifyContent: "center" },
   attName: { color: colors.text, fontSize: size.label, lineHeight: 18, fontWeight: weight.medium, fontFamily: font.text },
   attMeta: { color: colors.textDim, fontSize: size.caption, lineHeight: 16, fontFamily: font.text },
-  chip: { flexDirection: "row", alignItems: "center", maxWidth: 240, padding: 6, paddingRight: space(3), borderRadius: radius.field, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border },
-  card: { flexDirection: "row", alignItems: "center", padding: space(3), marginVertical: space(1), borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth * 2, borderColor: colors.border, maxWidth: 440, minHeight: 68 },
+  chip: { flexDirection: "row", alignItems: "center", maxWidth: 240, padding: 6, paddingRight: space(3), borderRadius: radius.field, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.hairline },
+  card: { flexDirection: "row", alignItems: "center", padding: space(3), marginVertical: space(1), borderRadius: radius.lg, backgroundColor: colors.surface, ...(depth.e1 as object), maxWidth: 440, minHeight: 68 },
   cardName: { color: colors.text, fontSize: size.read, lineHeight: 20, fontWeight: weight.medium, letterSpacing: -0.1, fontFamily: font.text },
-  cardBtn: { width: 36, height: 36, borderRadius: radius.md, alignItems: "center", justifyContent: "center", marginLeft: space(2) },
+  cardBtn: { width: 36, height: 36, borderRadius: radius.full, alignItems: "center", justifyContent: "center", marginLeft: space(2) },
   img: { width: "100%", maxWidth: 440, maxHeight: 360, borderRadius: radius.lg, backgroundColor: colors.hover, marginVertical: space(1) },
   imgLoading: { width: 240, height: 160, borderRadius: radius.lg, backgroundColor: colors.hover, alignItems: "center", justifyContent: "center", marginVertical: space(1) },
   // The full-screen viewer stays black in both themes (it shows a picture, not the app).

@@ -229,6 +229,7 @@ _CARDS: dict[str, tuple[str, str]] = {}   # approval request_id -> (root chat, t
 _ASKS: dict[str, dict[str, str]] = {}   # approval request_id -> {run_id (swarm), member_id} of the asker (§14.1 settle events)
 _CHOICES: dict[str, str] = {}   # approval request_id -> the choice another surface resolved it with (_record_choices)
 _RESPONDED: set[str] = set()   # request ids resolve_approval journals itself
+_ANSWERS: dict[str, dict[str, Any]] = {}   # approval key -> the person's edge-signed answer to its last ask (project_approvals)
 _CALLS: dict[str, dict[str, Any]] = {}   # root session -> {call_id, budget_usd} of its delegate_task call (pre_tool_call)
 _CAPPED: dict[str, int] = {}   # calling session -> helpers its last delegate_task asked stronger than the chat (result note)
 _HOLDS: dict[str, tuple[Any, str]] = {}   # "<session>:<tool call id>" -> (Smart-team choice, hold key) until the call returns
@@ -250,7 +251,7 @@ def _bound_set(s: set) -> None:
 def reset() -> None:
     """Tests: forget every run and member."""
     with _LOCK:
-        for d in (_MEMBERS, _BY_SESSION, _TURN_RUNS, _ROOTS, _APPROVALS, _CARDS, _CALLS, _ASKS, _CHOICES, _HOLDS):
+        for d in (_MEMBERS, _BY_SESSION, _TURN_RUNS, _ROOTS, _APPROVALS, _CARDS, _CALLS, _ASKS, _CHOICES, _HOLDS, _ANSWERS):
             d.clear()
         _RESPONDED.clear()
         _NODES_CACHE[:] = [0.0, None]
@@ -1953,6 +1954,7 @@ def approval_callback(member: "Member | None" = None):
 
     def ask(command: str, description: str, **kw: Any) -> str:
         seen.reason = ""
+        seen.answer = None
         if not m.approval_key.startswith("swarm:"):
             return "deny"
         try:
@@ -1960,14 +1962,19 @@ def approval_callback(member: "Member | None" = None):
             data = {"command": command, "description": description, "pattern_key": kw.get("pattern_key") or "",
                     "pattern_keys": list(kw.get("pattern_keys") or [kw.get("pattern_key") or ""]),
                     "allow_permanent": False, "allow_session": kw.get("allow_session") is not False}  # once/deny only when upstream says
+            with _LOCK:
+                _ANSWERS.pop(m.approval_key, None)
             d = up._await_gateway_decision(m.approval_key, lambda dd: notify_root(m, dd), data)
             choice = d.get("choice") if isinstance(d, dict) and d.get("resolved") else None
             if isinstance(d, dict) and isinstance(d.get("reason"), str):
                 seen.reason = d["reason"][:2000]
+            with _LOCK:
+                seen.answer = _ANSWERS.pop(m.approval_key, None) if choice == "session" else None
             return choice if choice in ("once", "session", "always") else "deny"
         except Exception:  # noqa: BLE001 - fail closed
             return "deny"
     ask.feedback = lambda: getattr(seen, "reason", "") or ""  # type: ignore[attr-defined]
+    ask.answer = lambda: getattr(seen, "answer", None)  # type: ignore[attr-defined]
     return ask
 
 
@@ -2053,7 +2060,7 @@ def root_refusal(session_id: str, entry: dict[str, Any] | None, via: str | None)
 
 
 def resolve_approval(request_id: str, choice: str, reason: str | None = None, *, via: str | None = None,
-                     after_s: int | None = None) -> int:
+                     after_s: int | None = None, answer: dict[str, Any] | None = None) -> int:
     """Answer a helper's ask by request id (lane A1's control channel, ``POST /hermes-cloud/swarm/runs/<id>/approvals``,
     which the sidecar also uses for a chat card's ``POST /v1/runs/<id>/approval``). The answer is journaled on the root
     chat as ``approval.responded`` (``via``: ``timer`` / ``auto`` when nobody tapped), so every device's card shows it.
@@ -2070,6 +2077,11 @@ def resolve_approval(request_id: str, choice: str, reason: str | None = None, *,
     with _LOCK:
         _RESPONDED.add(rid)   # this path journals the answer itself; the settle observer must not repeat it
         _bound_set(_RESPONDED)
+        if answer and answer.get("requestId") == rid:
+            _ANSWERS[key] = answer   # the person's signed answer: read back by ask.answer() (project_approvals.remember)
+            _bound(_ANSWERS)
+        else:
+            _ANSWERS.pop(key, None)
     try:
         from tools import approval as up
         n = int(up.resolve_gateway_approval(key, choice, reason=reason, request_id=rid) or 0)
@@ -2078,6 +2090,7 @@ def resolve_approval(request_id: str, choice: str, reason: str | None = None, *,
     if not n:
         with _LOCK:
             _RESPONDED.discard(rid)
+            _ANSWERS.pop(key, None)
         return 0
     _note_answer(_MEMBERS.get(str((_ASKS.get(rid) or {}).get("member_id") or "")), rid, choice, via)
     card = _CARDS.get(rid)

@@ -14,7 +14,7 @@ import { DURATION, easeOut, REDUCED_MOTION } from "@/lib/motion";
 import { hermes } from "@/lib/hermes";
 import type { Turn } from "@/lib/turns";
 import { tr, trn } from "@/i18n";
-import { borderW, colors, font, height, radius, size, space, themed, type, weight } from "@/theme";
+import { colors, depth, font, height, radius, size, space, themed, type, weight } from "@/theme";
 import { Button, IconTile, Pill, tap } from "../ui";
 import { fade } from "./anim";
 
@@ -170,7 +170,7 @@ function DiffView({ d }: { d: ChangeDiff | "error" | null }) {
 
 const text = { fontFamily: font.text } as const;
 const styles = themed(() => StyleSheet.create({
-  card: { marginTop: space(3), borderRadius: radius.lg, borderWidth: borderW, borderColor: colors.border, backgroundColor: colors.surface, overflow: "hidden" },
+  card: { marginTop: space(3), borderRadius: radius.lg, ...(depth.e1 as object), backgroundColor: colors.surface, overflow: "hidden" },
   head: { flexDirection: "row", alignItems: "center", gap: space(2), paddingLeft: space(3), paddingRight: space(3), minHeight: height.lg },
   summary: { flex: 1, flexDirection: "row", alignItems: "center", gap: space(2), minHeight: height.lg },
   sumText: { ...text, flexShrink: 1, fontSize: size.ui, lineHeight: 20, fontWeight: weight.medium, color: colors.text },
@@ -187,7 +187,7 @@ const styles = themed(() => StyleSheet.create({
   path: { flex: 1, fontSize: size.label, fontFamily: font.mono, color: colors.text },
   dim: { ...text, fontSize: size.caption, color: colors.textDim },
   diffNote: { flexDirection: "row", alignItems: "center", gap: space(2), paddingHorizontal: space(4), paddingVertical: space(2) },
-  diff: { marginHorizontal: space(3), marginBottom: space(2), borderRadius: radius.md, backgroundColor: colors.codeBg, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border, overflow: "hidden" },
+  diff: { marginHorizontal: space(3), marginBottom: space(2), borderRadius: radius.md, backgroundColor: colors.codeBg, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.hairline, overflow: "hidden" },
   diffFoot: { paddingTop: space(2), paddingBottom: space(2), borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
   line: { fontFamily: font.mono, fontSize: size.caption, lineHeight: 18, paddingHorizontal: space(3), color: colors.text },
   lAdd: { backgroundColor: colors.successSoft, color: colors.successText },

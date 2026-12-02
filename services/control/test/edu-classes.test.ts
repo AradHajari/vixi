@@ -56,11 +56,26 @@ describe("classes, join codes, members, materials", () => {
     expect(list.body[0].counts).toMatchObject({ students: 2 });
   });
 
-  it("members: teacher-only list; invites add existing accounts; removals", async () => {
+  it("members: teacher-only list; an invite is enrolled only once the person accepts; removals", async () => {
     expect((await call(t, "GET", `/v1/edu/classes/${classId}/members`, ava)).status).toBe(403);
     expect((await call(t, "GET", `/v1/edu/classes/${classId}/members`, outsider)).status).toBe(404);
     const inv = await call(t, "POST", `/v1/edu/classes/${classId}/invites`, teacher, { emails: [outsider.email.toUpperCase(), "nobody@example.com"], role: "student" });
-    expect(inv.body).toMatchObject({ added: [outsider.auth.user.id], pending: ["nobody@example.com"] });
+    expect(inv.body).toMatchObject({ invited: [outsider.auth.user.id], pending: ["nobody@example.com"] });
+    // Not in the class yet: no access, not counted; the invite waits for them.
+    expect((await call(t, "GET", `/v1/edu/classes/${classId}`, outsider)).status).toBe(404);
+    expect((await call(t, "GET", "/v1/edu/classes", outsider)).body).toEqual([]);
+    expect((await call(t, "GET", "/v1/edu/invites", outsider)).body).toEqual([{ classId, name: expect.any(String), role: "student" }]);
+    expect((await call(t, "POST", `/v1/edu/classes/${classId}/invite/accept`, ben)).status).toBe(404);   // not invited (already a member)
+    expect((await call(t, "POST", `/v1/edu/classes/${classId}/invite/accept`, outsider)).body.role).toBe("student");
+    expect((await call(t, "GET", `/v1/edu/classes/${classId}`, outsider)).status).toBe(200);
+    expect((await call(t, "GET", "/v1/edu/invites", outsider)).body).toEqual([]);
+    // An active member is not demoted back to an invite.
+    expect((await call(t, "POST", `/v1/edu/classes/${classId}/invites`, teacher, { emails: [outsider.email] })).body.invited).toEqual([]);
+    const dee = await signup(t);
+    await call(t, "POST", `/v1/edu/classes/${classId}/invites`, teacher, { emails: [dee.email] });
+    expect((await call(t, "POST", `/v1/edu/classes/${classId}/invite/decline`, dee)).status).toBe(204);
+    expect((await call(t, "POST", `/v1/edu/classes/${classId}/invite/accept`, dee)).status).toBe(404);
+    expect((await call(t, "GET", `/v1/edu/classes/${classId}`, dee)).status).toBe(404);
     expect((await call(t, "POST", `/v1/edu/classes/${classId}/invites`, ava, { emails: ["x@example.com"] })).status).toBe(403);
     expect((await call(t, "DELETE", `/v1/edu/classes/${classId}/members/${ben.auth.user.id}`, ava)).status).toBe(403);
     expect((await call(t, "DELETE", `/v1/edu/classes/${classId}/members/${teacher.auth.user.id}`, teacher)).status).toBe(409);
@@ -368,6 +383,8 @@ describe("insights", () => {
     await call(t, "POST", `/v1/edu/assignments/${late.body.id}/publish`, teacher, {});
     // Ava's worksheet total was 1.5/5 before the bulk confirm replaced it; restore a graded total for the signal.
     await t.ctx.db.execute(sql`update submissions set total = 1.5, status = 'released' where assignment_id = ${asgId} and student_id = ${ava.auth.user.id}`);
+    // Ava's own study outside the class (class_id null) is hers: never in the teacher's view.
+    await t.ctx.db.execute(sql`insert into mastery (user_id, topic_key, class_id, score, evidence) values (${ava.auth.user.id}, 'personal-anxiety-notes', null, 0.05, 3)`);
     const i = await call(t, "GET", `/v1/edu/classes/${classId}/insights`, teacher);
     expect(i.status).toBe(200);
     expect(i.body.byQuestion.length).toBeGreaterThan(0);

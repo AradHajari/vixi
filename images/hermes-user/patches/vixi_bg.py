@@ -167,7 +167,7 @@ def wait(registry: Any, session_id: str, args: dict) -> dict:
     session = registry.get(session_id)
     if session is None:
         return registry.wait(session_id, timeout=1)   # upstream's not_found shape
-    from tools.interrupt import is_interrupted
+    from tools.context import is_interrupted
     deadline = time.monotonic() + effective
     while True:
         text = getattr(session, "output_buffer", "") or ""

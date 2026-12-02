@@ -1,10 +1,10 @@
-"""p31_subagent_relay (+ p01's subagent projection in vixi_events) on upstream's delegate_tool_progress.py at the pin.
+"""p31_subagent_relay (+ p01's subagent projection in vixi_events) on upstream's agent/subagents/progress.py at the pin.
 
     HERMES_AGENT_REPO=<hermes-agent clone or a plain tree of the pinned release> \
         python -m pytest images/hermes-user/patches/test_subagent_relay.py
 
-The relay tests load the patched ``tools/delegate_tool_progress.py`` with its one top-level upstream import
-(``tools.delegate_tool_registry``) stubbed, and chain real ``_ChildProgressRelay`` objects root <- child <- grandchild
+The relay tests load the patched ``agent/subagents/progress.py`` with its one top-level upstream import
+(``agent.subagents.registry``) stubbed, and chain real ``_ChildProgressRelay`` objects root <- child <- grandchild
 <- great-grandchild the way ``_build_child_progress_callback`` does (each relay's ``parent_cb`` is its parent's relay).
 The projection tests run ``vixi_events.subagent_event`` with upstream's real ``agent.redact`` (REPO on sys.path).
 """
@@ -69,13 +69,22 @@ def _patched(root: Path) -> Path:
 
 
 def _load_relay(path: Path):
-    reg = types.ModuleType("tools.delegate_tool_registry")
+    reg = types.ModuleType("agent.subagents.registry")
     reg._active_subagents, reg._active_subagents_lock = {}, threading.Lock()
-    sys.modules.setdefault("tools", types.ModuleType("tools"))
-    sys.modules["tools.delegate_tool_registry"] = reg
-    spec = importlib.util.spec_from_file_location(f"relay_{abs(hash(str(path)))}", path)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)  # type: ignore[union-attr]
+    stubs = {"agent": types.ModuleType("agent"), "agent.subagents": types.ModuleType("agent.subagents"),
+             "agent.subagents.registry": reg}
+    saved = {name: sys.modules.get(name) for name in stubs}
+    sys.modules.update(stubs)
+    try:
+        spec = importlib.util.spec_from_file_location(f"relay_{abs(hash(str(path)))}", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)  # type: ignore[union-attr]
+    finally:  # later tests import upstream's real ``agent`` package
+        for name, old in saved.items():
+            if old is None:
+                sys.modules.pop(name, None)
+            else:
+                sys.modules[name] = old
     return mod
 
 
@@ -306,12 +315,13 @@ def _validate_fn(root: Path, monkeypatch, calls: list):
     spec = importlib.util.spec_from_file_location("tools.vixi_swarm", HERE / "vixi_swarm.py")
     vs = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(vs)  # type: ignore[union-attr]
-    schema_mod = types.ModuleType("tools.delegation_output_schema")
+    schema_mod = types.ModuleType("agent.subagents.output_schema")
     schema_mod.validate_output = lambda t, schema: (t.startswith("{"), [] if t.startswith("{") else ["not JSON"])
     schema_mod.build_retry_message = lambda errors: "Fix: " + "; ".join(errors)
+    schema_mod.append_output_contract = lambda message, schema: message
     ctx = types.ModuleType("agent.delegation_context")
     ctx.delegated_child_context = lambda sid: __import__("contextlib").nullcontext()
-    routes = types.ModuleType("tools.delegate_tool_routes")
+    routes = types.ModuleType("agent.subagents.routes")
     routes.child_profile_scope = lambda child: __import__("contextlib").nullcontext()
     ve = types.ModuleType("gateway.platforms.vixi_events")
     ve.new_turn = lambda mid: calls.append(("new_turn", mid))
@@ -320,9 +330,10 @@ def _validate_fn(root: Path, monkeypatch, calls: list):
     gw.platforms, plat.vixi_events = plat, ve
     tools = types.ModuleType("tools")
     tools.vixi_swarm = vs
-    for name, mod in (("tools", tools), ("tools.vixi_swarm", vs), ("tools.delegation_output_schema", schema_mod),
-                      ("agent", types.ModuleType("agent")), ("agent.delegation_context", ctx),
-                      ("tools.delegate_tool_routes", routes), ("gateway", gw), ("gateway.platforms", plat),
+    for name, mod in (("tools", tools), ("tools.vixi_swarm", vs), ("agent.subagents.output_schema", schema_mod),
+                      ("agent", types.ModuleType("agent")), ("agent.subagents", types.ModuleType("agent.subagents")),
+                      ("agent.delegation_context", ctx),
+                      ("agent.subagents.routes", routes), ("gateway", gw), ("gateway.platforms", plat),
                       ("gateway.platforms.vixi_events", ve)):
         monkeypatch.setitem(sys.modules, name, mod)
     import logging

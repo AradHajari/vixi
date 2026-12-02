@@ -129,13 +129,15 @@ def stubs(monkeypatch):
     sat = types.ModuleType("gateway.session_api_turn")
     sat.api_execution = api_execution
     run = types.ModuleType("gateway.run")
-    run._collect_history_media_paths = lambda history: []
+    media = types.ModuleType("gateway.run_media_append")
+    media._collect_history_media_paths = lambda history: []
     run._message_timestamps_enabled = lambda cfg: False
     run._select_cached_agent_history = lambda built, live: built
     run._build_gateway_agent_history = lambda history, **kw: (list(history or []), "")
     gw = types.ModuleType("gateway")
     gw.__path__ = []
-    for name, mod in (("gateway", gw), ("gateway.session_api_turn", sat), ("gateway.run", run)):
+    for name, mod in (("gateway", gw), ("gateway.session_api_turn", sat), ("gateway.run", run),
+                      ("gateway.run_media_append", media)):
         monkeypatch.setitem(sys.modules, name, mod)
 
 

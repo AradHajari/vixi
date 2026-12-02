@@ -15,7 +15,7 @@ import { AUTOMATION_WAKE_ACTOR } from "../orchestrator";
 import { sendPush } from "../push";
 import type { PushMessage } from "../notify";
 import { createTodo, settleSessionTodos } from "../todos";
-import { type AutomationRow, catchUpUntil, enqueueRun, limitsFor, monthlyAgentRuns, publishChanged, type RunRow, setEngineHandlers, setFinishHook, settleAutomation } from "./engine";
+import { type AutomationRow, catchUpUntil, emitRun, enqueueRun, limitsFor, monthlyAgentRuns, publishChanged, type RunRow, setEngineHandlers, setFinishHook, settleAutomation } from "./engine";
 import { digestOf, dueHeldUsers, heldCount, holdPush, postponeRelease, quietUntil, takeHeld } from "./quiet";
 import { localDate, pad, tzParts, ymd } from "./tz";
 import { userTime } from "./user-time";
@@ -41,8 +41,11 @@ export async function pushRaw(ctx: Ctx, m: PushMessage) { await push(ctx, m).cat
 export function setAutomationPush(f: ((ctx: Ctx, m: PushMessage) => Promise<unknown>) | null) { push = f ?? sendPush; }
 
 async function notify(ctx: Ctx, a: AutomationRow, run: RunRow, body: string, kind: string, urgent = false) {
-  const url = run.sessionId ? `/app?s=${encodeURIComponent(run.sessionId)}` : `/app/automations?id=${a.id}`;
-  const m: PushMessage = { userId: a.userId, title: a.name, body: body.slice(0, 180) || "Done", url, kind, data: { automationId: a.id, runId: run.id, ...(run.sessionId ? { sessionId: run.sessionId } : {}) } };
+  // A carrier's run opens its chat, else the agent (or the task list): a carrier has no page under Automations.
+  const url = run.sessionId ? `/app?s=${encodeURIComponent(run.sessionId)}` : a.system ? (a.agentId ? `/app/agents/${a.agentId}` : "/app/tasks") : `/app/automations?id=${a.id}`;
+  // A task's push says which task: "Scout" / "Book the dentist: done" (the main Vixi's carrier is named Vixi).
+  const task = a.system && run.reason?.source === "task" && typeof run.reason.title === "string" ? run.reason.title.slice(0, 60) : null;
+  const m: PushMessage = { userId: a.userId, title: a.name, body: (task ? `${task}: ${body}` : body).slice(0, 180) || "Done", url, kind, data: { automationId: a.id, runId: run.id, ...(a.agentId ? { agentId: a.agentId } : {}), ...(run.sessionId ? { sessionId: run.sessionId } : {}) } };
   // Quiet hours (CalendarSettings.quietHours): result pushes are held and released at the window's end (quiet.ts);
   // reminders the user timed themselves and "needs you" / failed pushes are urgent and go out now.
   if (a.quiet && !urgent) {
@@ -86,6 +89,15 @@ export interface FinishBody {
 const ASK_MARKER = /\[\[vixi-ask:\w*\]\]\s*/g;
 export const stripAskMarker = (text: string | null | undefined): string | null | undefined => (typeof text === "string" ? text.replace(ASK_MARKER, "").trim() : text);
 
+/**
+ * A run's summary is shown as plain text (task rows, agent cards, toasts, push notifications), so the model's Markdown
+ * marks are taken out: **bold** / __bold__, `code`, a leading "# " and "Summary:" label. Arithmetic like "17 * 23" stays.
+ */
+export const plainSummary = (text: string | null | undefined): string | null | undefined =>
+  typeof text !== "string" ? text : text
+    .replace(/\*\*([^*\n]+?)\*\*/g, "$1").replace(/(^|[\s(])__([^_\n]+?)__(?=[\s).,;:!?]|$)/g, "$1$2")
+    .replace(/`([^`\n]+?)`/g, "$1").replace(/^\s{0,3}#{1,6}\s+/gm, "").trim();
+
 const TERMINAL: RunRow["status"][] = ["ok", "silent", "failed", "missed", "skipped", "cancelled"];
 
 /** Ends a run once (terminal statuses stick, so a report after a cancel is ignored). Pushes on ok (unless silent), needs_input and failed. */
@@ -105,7 +117,7 @@ export async function finishRun(ctx: Ctx, runId: string, b: FinishBody): Promise
     }
   }
   const [r] = await ctx.db.update(automationRuns).set({
-    status: b.status, nextAttemptAt: null, ...(b.status === "ok" || b.status === "silent" ? { error: null } : {}), ...(b.summary !== undefined ? { summary: stripAskMarker(b.summary)?.slice(0, 4000) || null } : {}), ...(b.sessionId ? { sessionId: b.sessionId } : {}),
+    status: b.status, nextAttemptAt: null, ...(b.status === "ok" || b.status === "silent" ? { error: null } : {}), ...(b.summary !== undefined ? { summary: plainSummary(stripAskMarker(b.summary))?.slice(0, 4000) || null } : {}), ...(b.sessionId ? { sessionId: b.sessionId } : {}),
     ...(b.swarmRunId ? { swarmRunId: b.swarmRunId } : {}), ...(b.error !== undefined ? { error: b.error?.slice(0, 2000) ?? null } : {}),
     ...(b.costCents !== undefined && b.costCents !== null ? { costCents: Math.round(b.costCents) } : {}), ...(terminal ? { finishedAt: now(ctx) } : {}),
   }).where(and(eq(automationRuns.id, runId), notInArray(automationRuns.status, TERMINAL))).returning();
@@ -114,13 +126,13 @@ export async function finishRun(ctx: Ctx, runId: string, b: FinishBody): Promise
   if (!a) return r;
   const summary = r.summary ?? (b.status === "failed" ? r.error : null);
   await ctx.db.update(automations).set({ lastStatus: r.status, lastSummary: summary ?? a.lastSummary, updatedAt: now(ctx) }).where(eq(automations.id, a.id));
-  await ctx.events.event(a.userId, "automation.run", { id: a.id, runId: r.id, status: r.status, summary, sessionId: r.sessionId, name: a.name });
+  await emitRun(ctx, a, { runId: r.id, status: r.status, summary, sessionId: r.sessionId }); // an agent's task is settled here (run hook), before the session's other todos
   await settleAutomation(ctx, a.id); // a one-shot held open for this run is Done now
   if (r.sessionId) await settleSessionTodos(ctx, a.userId, r.sessionId, r.status === "ok" || r.status === "silent" ? "done" : r.status === "needs_input" ? "needs_input" : r.status === "failed" ? "failed" : "running");
   const silentOk = a.action.silentOk !== false;
   if (r.status === "ok") await notify(ctx, a, r, summary ?? "Done", "automation_done");
   else if (r.status === "silent" && !silentOk) await notify(ctx, a, r, summary ?? "Nothing new", "automation_done");
-  else if (r.status === "needs_input") await notify(ctx, a, r, summary ? `Vixi needs you: ${summary}` : "Vixi needs you to continue", "automation_needs_input", true);
+  else if (r.status === "needs_input") await notify(ctx, a, r, a.agentId ? (summary ? `Needs you: ${summary}` : "Needs you to continue") : summary ? `Vixi needs you: ${summary}` : "Vixi needs you to continue", "automation_needs_input", true);
   // A failure is reported after the engine's own retries; it is not a question, so quiet hours hold it.
   else if (r.status === "failed") await notify(ctx, a, r, `Couldn't finish: ${(r.error ?? summary ?? "something went wrong").slice(0, 140)}`, "automation_failed");
   return r;
@@ -280,12 +292,30 @@ async function retryStuck(ctx: Ctx, runId: string, why: string) {
   await retryOrFail(ctx, a, r, new Transient(why));
 }
 
+/**
+ * Personal agents (docs/AGENTS.md; the user-agents service registers these at runtime, no import cycle).
+ * `guard`: why a run of an agent's automation must not start now (paused, today's limit reached, busy), or null.
+ * `prompt`: the run's message, chat title and approval mode when the automation is an agent's or a carrier; null = the
+ * plain automation prompt.
+ */
+export interface AgentRunHooks {
+  guard: (ctx: Ctx, a: AutomationRow, r: RunRow) => Promise<string | null>;
+  prompt: (ctx: Ctx, a: AutomationRow, r: RunRow, base: { previous: string | null; times: Parameters<typeof runTimeText>[0] }) => Promise<{ prompt: string; title: string; mode?: AutomationRow["action"]["mode"] } | null>;
+}
+let agentHooks: AgentRunHooks | null = null;
+export function setAgentRunHooks(h: AgentRunHooks | null) { agentHooks = h; }
+
 /** One run; idempotent on status (only `queued` runs start). */
 export async function executeRun(ctx: Ctx, runId: string): Promise<RunRow | null> {
   const [claimed] = await ctx.db.update(automationRuns).set({ status: "waking", firedAt: now(ctx) }).where(and(eq(automationRuns.id, runId), eq(automationRuns.status, "queued"))).returning();
   if (!claimed) return null;
   const [a] = await ctx.db.select().from(automations).where(eq(automations.id, claimed.automationId));
   if (!a || a.deletedAt) return finishRun(ctx, runId, { status: "skipped", error: "automation deleted" });
+  // A turn being continued after a failure already started: only a fresh start is held back.
+  if (agentHooks && (a.agentId || a.system) && !claimed.sessionId) {
+    const why = await agentHooks.guard(ctx, a, claimed).catch((err) => { ctx.log.warn({ err: String(err), runId }, "agent run guard failed"); return null; });
+    if (why) return finishRun(ctx, runId, { status: "skipped", error: why });
+  }
   try {
     if (a.kind === "reminder") return await runReminder(ctx, a, claimed);
     return await runAgent(ctx, a, claimed);
@@ -319,7 +349,7 @@ async function finishRunQuiet(ctx: Ctx, runId: string, summary: string) {
   if (a) {
     await ctx.db.update(automations).set({ lastStatus: "ok", lastSummary: summary, updatedAt: now(ctx) }).where(eq(automations.id, a.id));
     await settleAutomation(ctx, a.id);
-    await ctx.events.event(a.userId, "automation.run", { id: a.id, runId, status: "ok", summary, name: a.name });
+    await emitRun(ctx, a, { runId, status: "ok", summary });
   }
   return r;
 }
@@ -337,7 +367,7 @@ async function applyChatMode(ctx: Ctx, edge: string, h: Record<string, string>, 
 async function runAgent(ctx: Ctx, a: AutomationRow, r: RunRow): Promise<RunRow | null> {
   const L = await limitsFor(ctx, a.userId);
   if ((await monthlyAgentRuns(ctx, a.userId)) > L.monthlyAgentRuns) return finishRun(ctx, r.id, { status: "skipped", error: `monthly limit of ${L.monthlyAgentRuns} automation runs reached` });
-  await ctx.events.event(a.userId, "automation.run", { id: a.id, runId: r.id, status: "waking", name: a.name });
+  await emitRun(ctx, a, { runId: r.id, status: "waking" });
   try { await ctx.orchestrator.wake(a.userId, AUTOMATION_WAKE_ACTOR); }
   catch (err) { throw isCapacity(err) ? err : new Transient(`wake: ${err instanceof Error ? err.message : String(err)}`); }
   const h = { authorization: `Bearer ${await automationToken(ctx, a.userId)}`, "content-type": "application/json" };
@@ -348,8 +378,11 @@ async function runAgent(ctx: Ctx, a: AutomationRow, r: RunRow): Promise<RunRow |
   let sessionId = r.sessionId;
   // A start retry whose earlier attempt already got the turn going must not send it twice (no double side effects).
   let send = !sessionId || r.turnAttempts > 0 || !(await turnStarted(ctx, edge, h, sessionId));
+  const times = { firedAt: (r.firedAt ?? now(ctx)).getTime(), scheduledFor: r.scheduledFor?.getTime() ?? null, tz: a.tz ?? "UTC", manual: r.reason?.source === "manual" };
+  // An agent's run (or a task handed to Vixi) has its own banner, chat title and approval mode.
+  const own = agentHooks && (a.agentId || a.system) ? await agentHooks.prompt(ctx, a, r, { previous: a.action.continuity ? await previousSummary(ctx, a, r.id) : null, times }) : null;
   if (!sessionId) {
-    const title = `${a.name} · ${localDate(ctx.clock.now(), a.tz ?? "UTC")} · ${r.id.slice(0, 6)}`.slice(0, 100);
+    const title = (own?.title ?? `${a.name} · ${localDate(ctx.clock.now(), a.tz ?? "UTC")} · ${r.id.slice(0, 6)}`).slice(0, 100);
     let s = await ctx.fetch(`${edge}/u/api/sessions`, { method: "POST", headers: h, body: JSON.stringify({ id: `vixiauto_${r.id}`, title, ...meta, metadata: meta }) });
     if (s.status === 400) s = await ctx.fetch(`${edge}/u/api/sessions`, { method: "POST", headers: h, body: JSON.stringify({ id: `vixiauto_${r.id}`, ...meta, metadata: meta }) });
     if (s.status === 409) {
@@ -368,11 +401,9 @@ async function runAgent(ctx: Ctx, a: AutomationRow, r: RunRow): Promise<RunRow |
   if (!(await stillWaking(ctx, r.id))) return currentRun(ctx, r.id);
   let res: Response | null = null;
   if (send) {
-    await applyChatMode(ctx, edge, h, sessionId, a.action.mode);
-    const reasonOf = r.reason ?? {};
-    const times = { firedAt: (r.firedAt ?? now(ctx)).getTime(), scheduledFor: r.scheduledFor?.getTime() ?? null, tz: a.tz ?? "UTC", manual: reasonOf.source === "manual" };
+    await applyChatMode(ctx, edge, h, sessionId, own?.mode ?? a.action.mode);
     const prompt = r.turnAttempts > 0 ? retryPrompt(r.turnAttempts, r.error)
-      : automationPrompt(a, r.reason, a.action.continuity ? await previousSummary(ctx, a, r.id) : null, r.id, times);
+      : own ? own.prompt : automationPrompt(a, r.reason, a.action.continuity ? await previousSummary(ctx, a, r.id) : null, r.id, times);
     res = await ctx.fetch(`${edge}/u/api/sessions/${encodeURIComponent(sessionId)}/chat/stream`, {
       method: "POST", headers: { ...h, accept: "text/event-stream" }, body: JSON.stringify({ message: prompt, metadata: meta }),
     });
@@ -387,7 +418,7 @@ async function runAgent(ctx: Ctx, a: AutomationRow, r: RunRow): Promise<RunRow |
     if (cur?.status === "cancelled") await stopWork(ctx, a, cur, { tries: 5 }).catch((err) => ctx.log.warn({ err: String(err), runId: r.id }, "automation run stop failed"));
     return cur ?? null;
   }
-  await ctx.events.event(a.userId, "automation.run", { id: a.id, runId: r.id, status: "running", sessionId, name: a.name });
+  await emitRun(ctx, a, { runId: r.id, status: "running", sessionId });
   // The stream is drained in the background; the watcher's report closes the run. Older images without the watcher:
   // when the turn ends with no report for 2 minutes the run closes ok (agent) — run_spec waits for its swarm report.
   if (!res) return running; // nothing sent now: the watcher reports the turn that is already there

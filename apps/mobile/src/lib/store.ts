@@ -209,7 +209,7 @@ export async function refreshMe() {
 export async function refreshSessions() {
   try {
     const s = await hermes.sessions(50);
-    setState({ sessions: sortSessions(s) });
+    setState({ sessions: sortSessions(s.filter((x) => !x.background)) });   // an agent's own runs live under Agents / Tasks
   } catch (e) { handleErr(e, true); }
 }
 export async function refreshInbox() {

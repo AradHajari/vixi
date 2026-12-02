@@ -152,8 +152,15 @@ export async function acceptInvite(ctx: Ctx, user: UserRow, where: { tokenHash: 
   if (mine && mine.org.id !== inv.o.id) throw conflict("You're already in another organization");
   if (mine) throw conflict("You're already a member");
   await ctx.db.transaction(async (tx) => {
+    // Two accepts at once (invites from two orgs, a double tap) or the org going away meanwhile: the person's row is
+    // locked and everything checked again, so they end up in one org at most and never in a deleted one.
+    await tx.execute(sql`select 1 from users where id = ${user.id} for update`);
+    const [org] = await tx.execute<{ deleted_at: string | null }>(sql`select deleted_at from orgs where id = ${inv.o.id} for share`);
+    if (!org || org.deleted_at) throw notFound("This invite has expired or was already used");
+    const again = await activeMembership(tx, user.id);
+    if (again) throw conflict(again.org.id !== inv.o.id ? "You're already in another organization" : "You're already a member");
     // The invite already holds its seat; mark it used first so the seat check doesn't count it twice.
-    const [used] = await tx.update(invites).set({ acceptedAt: t }).where(and(eq(invites.id, inv.i.id), isNull(invites.acceptedAt))).returning();
+    const [used] = await tx.update(invites).set({ acceptedAt: t }).where(and(eq(invites.id, inv.i.id), isNull(invites.acceptedAt), gt(invites.expiresAt, t))).returning();
     if (!used) throw notFound("This invite has expired or was already used");
     const role = inv.i.role as Role;
     if (usesSeat(role)) await reserveSeats(tx, inv.o.id, 1, t);

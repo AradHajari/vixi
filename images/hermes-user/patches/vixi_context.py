@@ -188,17 +188,24 @@ _DUPLICATE_PREFIX = "[Duplicate tool output"
 _CLEARED = "[Old tool output cleared to save context space]"
 
 
+_UNREAD_EXCERPT = " — the full output was demoted unread; "
+
+
 def is_stub(content: Any) -> bool:
     """A tool result the prune / demotion / dedupe passes already replaced (its full text is elsewhere)."""
     if not isinstance(content, str):
         return False
     if content == _CLEARED or content.startswith(_DUPLICATE_PREFIX) or content.startswith("[screenshot removed"):
         return True
+    if content.startswith("[") and _UNREAD_EXCERPT in content[:600]:   # upstream's unread head/tail excerpt (#137105)
+        return True
     try:
         from agent.context_compressor import _is_summary_stub
-        return bool(_is_summary_stub(content))
+        if _is_summary_stub(content):
+            return True
     except Exception:  # noqa: BLE001
-        return is_vixi_stub(content)
+        pass
+    return is_vixi_stub(content)
 
 
 def _flat(content: Any) -> Any:
@@ -222,6 +229,17 @@ def _flat(content: Any) -> Any:
     return "\n".join(out)
 
 
+def _read_holder(db: Any) -> Any:
+    """Something with ``_read_ctx()`` for raw state.db reads: an old SessionDB, or the store holder behind the agent's
+    storage-interface handle (``open_persistence``: ``persistence.messages._store.holder()``). None when neither."""
+    if hasattr(db, "_read_ctx"):
+        return db
+    try:
+        return db.messages._store.holder()
+    except Exception:  # noqa: BLE001 - another backend: no raw reads
+        return None
+
+
 def _archived_twins(db: Any, session_id: str, call_ids: list[str]) -> dict[str, str]:
     """call id -> the longest full (non-stub) copy of that tool result in this session's lineage.
 
@@ -231,8 +249,15 @@ def _archived_twins(db: Any, session_id: str, call_ids: list[str]) -> dict[str, 
     every carried read as a 600-char head and wrote that the assistant had read only the start of those files."""
     if db is None or not session_id or not call_ids:
         return {}
+    db = _read_holder(db)
+    if db is None:
+        return {}
     try:
-        sids = db._resume_lineage_ids(session_id) if hasattr(db, "_resume_lineage_ids") else [session_id]
+        if hasattr(db, "_resume_lineage_ids"):
+            sids = db._resume_lineage_ids(session_id)
+        else:  # the storage-interface holder: a module-level helper
+            from persistence.sqlite.conversation._store.messages import _resume_lineage_ids
+            sids = _resume_lineage_ids(db, session_id)
     except Exception:  # noqa: BLE001
         sids = [session_id]
     out: dict[str, str] = {}
@@ -967,6 +992,10 @@ def carry_display_columns(db: Any, conn: Any, session_id: str, messages: list[di
     summary row). Returns how many dicts got them. Never raises."""
     n = 0
     try:
+        decode, decode_meta = getattr(db, "_decode_content", None), getattr(db, "_decode_display_metadata", None)
+        if decode is None or decode_meta is None:  # the storage-interface holder: module-level helpers
+            from persistence.sqlite.conversation._store import messages as _store
+            decode, decode_meta = _store._decode_content, _store._decode_display_metadata
         for m in messages or []:
             if not isinstance(m, dict) or m.get("display_kind") or m.get("_compressed_summary"):
                 continue
@@ -983,11 +1012,11 @@ def carry_display_columns(db: Any, conn: Any, session_id: str, messages: list[di
                                    "message_uid = ? ORDER BY id DESC LIMIT 1", (session_id, uid)).fetchone()
             if row is None or not row[1]:
                 continue
-            if db._decode_content(row[0]) != content:
+            if decode(row[0]) != content:
                 continue
             m["display_kind"] = row[1]
             if row[2] is not None and m.get("display_metadata") is None:
-                meta = db._decode_display_metadata(row[2])
+                meta = decode_meta(row[2])
                 if meta is not None:
                     m["display_metadata"] = meta
             n += 1
@@ -1068,8 +1097,8 @@ STUB_NOTE = ("[Shortened later to save room. This result came back in full ({tot
              "at the time; what you concluded, said or wrote from it then stands, even where the lines behind it are "
              "cut here. Its opening:]")
 STUB_RECOVER_WHEN = " Only for a detail you never recorded."
-#: A result no model call has followed yet (the pending round, when it alone is too big for the tail and upstream
-#: stubs it anyway): the model never read it, so it must not be told it did.
+#: A result no model call has followed yet. Since v0.23.x upstream's own ``_demote_unread_at`` stubs the pending round
+#: with a head/tail excerpt that says it was unread; this wording stays for an unread row reached by the ordinary pass.
 STUB_UNSEEN_NOTE = ("[Shortened to save room before you read it: you have seen only the opening below of this "
                     "{total:,}-char result. Get the rest before you use it. Its opening:]")
 
@@ -1323,10 +1352,14 @@ def todo_from_db(agent: Any) -> Optional[tuple[list, Any]]:
     """(todos, revision) of the newest valid todo result in state.db (archived compaction rows included), or None."""
     db = getattr(agent, "_session_db", None)
     sid = getattr(agent, "session_id", "") or ""
-    if db is None or not sid or not hasattr(db, "get_latest_todo_result"):
+    if db is None or not sid:
         return None
     try:
-        raw = db.get_latest_todo_result(sid)
+        if hasattr(db, "get_latest_todo_result"):
+            raw = db.get_latest_todo_result(sid)
+        else:  # the storage-interface handle
+            from tools.todo_tool import MAX_TODO_RESULT_CHARS
+            raw = db.messages.latest_todo_result(sid, max_chars=MAX_TODO_RESULT_CHARS)
         if not raw:
             return None
         data = json.loads(raw)

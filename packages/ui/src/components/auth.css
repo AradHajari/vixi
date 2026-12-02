@@ -1,11 +1,15 @@
 /*
-  Sign in, sign up, reset, email code (auth-form.tsx) and the brand panel beside it (brand/auth-panel.tsx).
-  Layout only, built on system.css: one calm column, 380 px wide.
+  Sign in, sign up, reset, email code (auth-form.tsx) and the brand line under it (brand/auth-panel.tsx).
+  Layout only, built on system.css: one paper card on the canvas, Vixi on top, 420 px wide.
 */
 @layer properties, theme, base, components, utilities;
 @layer components {
-  .au { width: 100%; max-width: 380px; }
-  .au-head { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 28px; }
+  .au { width: 100%; max-width: 420px; }
+  /* --bg follows the card, so the sticky sign-up action (pages.css) matches the paper it sits on. */
+  /* The auth screens sit on the canvas; the root matches it so overscroll never shows paper. */
+html:has(.au-card), html:has(.au-card) body { background: var(--canvas); }
+.au-card { --bg: var(--surface); padding: 28px 36px 32px; border-radius: var(--r-2xl); background: var(--surface); box-shadow: var(--e-1); }
+  .au-head { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 24px; }
   .au-eyebrow { margin-top: 16px; font-size: var(--fs-13); font-weight: 500; color: var(--muted); }
   .au-title { margin-top: 16px; font-family: var(--font-display); font-size: var(--fs-28); line-height: 34px; font-weight: 650; letter-spacing: -0.022em; text-wrap: balance; }
   .au-eyebrow + .au-title { margin-top: 4px; }
@@ -39,24 +43,25 @@
   /* Plan / role: a compact choice under the fields with one line that says what it means. */
   .au-choice-line { margin-top: 8px; font-size: var(--fs-13); line-height: 18px; color: var(--muted); text-wrap: pretty; }
 
-  .au-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 12px; }
-  .au-foot { margin-top: 28px; text-align: center; font-size: var(--fs-14); line-height: 20px; color: var(--muted); }
+  .au-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+  /* The other ways in (passkey, SSO): soft capsules that share the row under the primary button. */
+  .au-card .au-links > .btn-secondary { flex: 1 1 auto; }
+  .au-foot { margin-top: 20px; text-align: center; font-size: var(--fs-14); line-height: 20px; color: var(--muted); }
   .au-foot + .au-foot { margin-top: 8px; font-size: var(--fs-13); line-height: 18px; color: var(--faint-text); }
   .au-foot + .au-foot a { text-decoration: underline; text-underline-offset: 3px; }
 
   /* Phones: 16 px fields (no zoom on focus) and the primary action stays in reach on the long sign-up form. */
   @media (max-width: 639.98px) {
     .au .input { font-size: var(--fs-16); }
-    .au-head { margin-bottom: 24px; }
+    .au-card { padding: 20px 20px 24px; }
+    .au-card .pg-sticky-action { margin-inline: -20px; padding-inline: 20px; }
+    .au-head { margin-bottom: 20px; }
   }
 
-  /* Brand panel (wide screens only): Vixi, alive, on a quiet tinted card. */
-  .au-panel { position: relative; display: none; padding: 12px; }
-  @media (min-width: 1024px) { .au-panel { display: block; } }
-  .au-panel-card { position: sticky; top: 12px; display: flex; height: calc(100dvh - 24px); flex-direction: column; align-items: center; justify-content: center; overflow: hidden; padding: 0 40px; border-radius: var(--r-2xl); background: var(--surface-2); text-align: center; }
-  .au-panel-tagline { position: relative; margin-top: 32px; max-width: 440px; font-family: var(--font-display); font-size: var(--fs-28); line-height: 34px; font-weight: 650; letter-spacing: -0.022em; color: var(--text); }
-  .au-panel-tagline > span { display: block; }
-  .au-panel-body { position: relative; margin-top: 12px; max-width: 380px; font-size: var(--fs-15); line-height: 22px; color: var(--muted); text-wrap: pretty; }
+  /* The brand line under the card: what Vixi is, in two quiet lines (Vixi itself waves from the card). */
+  .au-panel { width: 100%; max-width: 420px; margin-top: 28px; text-align: center; }
+  .au-panel-tagline { font-size: var(--fs-14); line-height: 20px; font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
+  .au-panel-body { margin-top: 2px; font-size: var(--fs-13); line-height: 18px; color: var(--muted); text-wrap: pretty; }
 }
 
 @media (prefers-reduced-motion: reduce) {

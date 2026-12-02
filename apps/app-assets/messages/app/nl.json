@@ -3514,7 +3514,25 @@
         "askingCodex": "Codex aan het vragen",
         "askedCodex": "Codex gevraagd",
         "askingCodingAgent": "een codeeragent aan het vragen",
-        "askedCodingAgent": "een codeeragent gevraagd"
+        "askedCodingAgent": "een codeeragent gevraagd",
+        "deletingATodo": "Een to-do verwijderen",
+        "deletedATodo": "Een to-do verwijderd",
+        "suggestingTodoChanges": "Wijzigingen in to-do’s voorstellen",
+        "suggestedTodoChanges": "Wijzigingen in to-do’s voorgesteld",
+        "creatingAnAgent": "Een agent maken",
+        "createdAnAgent": "Een agent gemaakt",
+        "updatingAnAgent": "Een agent bijwerken",
+        "updatedAnAgent": "Een agent bijgewerkt",
+        "pausingAnAgent": "Een agent pauzeren",
+        "pausedAnAgent": "Een agent gepauzeerd",
+        "resumingAnAgent": "Een agent hervatten",
+        "resumedAnAgent": "Een agent hervat",
+        "deletingAnAgent": "Een agent verwijderen",
+        "deletedAnAgent": "Een agent verwijderd",
+        "wakingAnAgent": "Een agent wekken",
+        "wokeAnAgent": "Een agent gewekt",
+        "checkingYourAgents": "Je agents controleren",
+        "checkedYourAgents": "Je agents gecontroleerd"
       },
       "chatUi": {
         "workedFor": "{duration} aan het werk geweest",
@@ -4286,7 +4304,9 @@
         "knows": "Wat Vixi weet",
         "activity": "Activiteit vandaag",
         "calendar": "Agenda",
-        "automations": "Automatiseringen"
+        "automations": "Automatiseringen",
+        "tasks": "Taken",
+        "agents": "Agents"
       },
       "account": {
         "label": "Account: {email}",
@@ -9319,6 +9339,461 @@
         "owner": "Eigenaar",
         "member": "Lid",
         "saved": "Opgeslagen"
+      }
+    },
+    "agents": {
+      "title": "Agents",
+      "description": "Agents werken op de achtergrond voor je. Elk heeft een eigen taak, checkt zelf in en laat het weten als het je nodig heeft.",
+      "new": "Nieuwe agent",
+      "listLabel": "Agents",
+      "yours": "Je agents",
+      "loading": "Agents laden",
+      "loadError": "Je agents konden niet worden geladen",
+      "loadOneError": "Deze agent kon niet worden geladen",
+      "retry": "Opnieuw proberen",
+      "emptyTitle": "Nog geen agents",
+      "emptyBody": "Een agent is een helper met één taak, zoals je inbox in de gaten houden. Hij wordt zelf wakker, doet het werk en laat het weten als hij je nodig heeft.",
+      "startFrom": "Begin met",
+      "needsYou": "Heeft je nodig",
+      "needsYouNoQuestion": "Hij wacht op je antwoord.",
+      "open": "Openen",
+      "openChat": "Chat openen",
+      "openChatFor": "Chat van {what} openen",
+      "openRoutine": "Routine openen",
+      "noRole": "Nog geen rol",
+      "seePlans": "Bekijk abonnementen",
+      "notNow": "Niet nu",
+      "planFull": "{count, plural, one {Je abonnement bevat # agent.} other {Je abonnement bevat # agents.}} Upgrade om meer toe te voegen.",
+      "chipTitle": "Een routine van {name}. Open {name}.",
+      "status": {
+        "working": "Aan het werk",
+        "needs_you": "Heeft je nodig",
+        "idle": "Inactief",
+        "paused": "Gepauzeerd"
+      },
+      "next": {
+        "paused": "Gepauzeerd",
+        "capped": "Morgen",
+        "now": "Nu",
+        "off": "Uit"
+      },
+      "fact": {
+        "next": "Volgende check-in",
+        "checkin": "Check-ins",
+        "tasks": "Taken",
+        "today": "Vandaag"
+      },
+      "tasksOpen": "{count, plural, =0 {Geen} other {# open}}",
+      "runsOf": "{used} van {limit}",
+      "runsOfLong": "{used} van {limit} runs",
+      "runsMeter": "{name}: runs vandaag ten opzichte van de daglimiet",
+      "workingOn": "Bezig met: {what}",
+      "started": "gestart {when}",
+      "lastActive": "Actief {when}",
+      "lastActiveNever": "Nog niet actief",
+      "neverTitle": "Nog niets",
+      "neverBody": "{name} is nog niet wakker geworden.",
+      "cardPaused": "Gepauzeerd. Er draait niets.",
+      "cardCapped": "Daglimiet bereikt",
+      "pause": "Pauzeren",
+      "resume": "Hervatten",
+      "pauseName": "{name} pauzeren",
+      "resumeName": "{name} hervatten",
+      "pauseTitle": "{name} pauzeren?",
+      "pauseBody": "Pauzeren stopt alles wat hij doet: “{what}” stopt meteen. Check-ins en routines wachten, en zijn taken blijven in de rij staan tot je hem hervat.",
+      "paused": "{name} is gepauzeerd. Er draait niets tot je hem hervat.",
+      "resumed": "{name} staat weer aan",
+      "wake": "Nu wekken",
+      "wakeHint": "Nu wekken voor een check-in",
+      "woken": "{name} wordt wakker",
+      "stop": "Stoppen",
+      "stopHint": "Stop wat hij nu doet. Hij blijft aan.",
+      "stopRun": "“{what}” stoppen",
+      "stopped": "Gestopt. {name} blijft aan.",
+      "nothingToStop": "Er draaide niets",
+      "alreadyDone": "Was al klaar",
+      "more": "Meer",
+      "delete": "Verwijderen",
+      "deleteAgent": "Agent verwijderen",
+      "deleteTitle": "{name} verwijderen?",
+      "deleteBody": "{routines, plural, =0 {} one {Zijn routine wordt verwijderd. } other {Zijn # routines worden verwijderd. }}{tasks, plural, =0 {} one {Zijn open taak komt terug naar jou. } other {Zijn # open taken komen terug naar jou. }}Ook zijn notities en geschiedenis worden verwijderd. Dit kun je niet ongedaan maken.",
+      "deleted": "{name} is verwijderd",
+      "goneTitle": "Deze agent bestaat niet meer",
+      "goneBody": "Hij is verwijderd, of de link is oud.",
+      "goneAction": "Alle agents",
+      "pausedNote": "{name} is gepauzeerd. Check-ins en routines wachten, en zijn taken blijven in de rij staan tot je hem hervat.",
+      "needsNote": "{name} heeft je nodig:",
+      "capNote": "{name} heeft de limiet van {limit} runs voor vandaag bereikt. Morgen gaat hij weer verder, en zijn taken blijven in de rij staan.",
+      "capAction": "Limiet wijzigen",
+      "kind": {
+        "checkin": "Check-in",
+        "task": "Taak",
+        "message": "Bericht",
+        "routine": "Routine",
+        "manual": "Door jou gewekt"
+      },
+      "tabsLabel": "Onderdelen",
+      "tab": {
+        "activity": "Activiteit",
+        "tasks": "Taken",
+        "routines": "Routines",
+        "memory": "Geheugen",
+        "settings": "Instellingen"
+      },
+      "composerPlaceholder": "Geef {name} iets te doen",
+      "composerHint": "Het wordt een taak waar {name} mee aan de slag gaat.",
+      "composerHintPaused": "{name} is gepauzeerd. Hij begint hieraan zodra je hem hervat.",
+      "composerHintCapped": "De limiet van vandaag is op. {name} begint hier morgen mee.",
+      "addTask": "Taak toevoegen",
+      "tell": "Zeg het gewoon",
+      "tellHint": "Stuur het als bericht. {name} wordt nu wakker en antwoordt in een chat.",
+      "tellPaused": "Hervat {name} om een bericht te sturen",
+      "taskAdded": "Toegevoegd aan de taken van {name}",
+      "taskAddedPaused": "Toegevoegd. {name} begint eraan zodra je hem hervat.",
+      "seeTasks": "Bekijk taken",
+      "told": "Verstuurd. {name} is ermee bezig.",
+      "activityEmpty": "Nog geen activiteit",
+      "activityEmptyBody": "Elke keer dat {name} wakker wordt, verschijnt het hier met wat er gedaan is.",
+      "showMore": "Toon nog {count}",
+      "addRoutine": "Routine toevoegen",
+      "routinesEmpty": "Nog geen routines",
+      "routinesEmptyBody": "Een routine wekt {name} op een vast tijdstip of wanneer er iets gebeurt, zoals elke ochtend of als er een factuur binnenkomt.",
+      "routinesLead": "Routines wekken {name} op een vast tijdstip of wanneer er iets gebeurt.",
+      "routinesLeadPaused": "{name} is gepauzeerd, dus de routines wachten.",
+      "memoryLead": "{name} leest deze notities elke keer als hij wakker wordt en vult ze aan terwijl hij leert. Je kunt alles aanpassen.",
+      "memoryLabel": "Notities van {name}",
+      "memoryPlaceholder": "Nog niets. Schrijf op wat {name} altijd moet onthouden.",
+      "memorySaved": "Notities opgeslagen",
+      "memoryNewer": "{name} heeft de notities aangevuld terwijl je bezig was. Als je opslaat, worden ze vervangen door die van jou.",
+      "memoryLoad": "Nieuwste laden",
+      "memoryByAgent": "Laatst geschreven door {name} · {when}",
+      "memoryByYou": "Laatst door jou geschreven · {when}",
+      "memoryNever": "Nog geen notities",
+      "memoryCount": "{count} van {max} tekens",
+      "save": "Opslaan",
+      "saved": "Opgeslagen",
+      "revert": "Terugzetten",
+      "cancel": "Annuleren",
+      "create": "Agent maken",
+      "created": "{name} is klaar",
+      "newTitle": "Nieuwe agent",
+      "newDescription": "Kies een beginpunt en maak het van jou. Je kunt later alles wijzigen.",
+      "fallbackName": "Je agent",
+      "proOnly": "Pro",
+      "section": {
+        "who": "Wie hij is",
+        "what": "Wat hij doet",
+        "when": "Wanneer hij wakker wordt",
+        "mode": "Wat hij zelf mag doen",
+        "where": "Waar resultaten heen gaan"
+      },
+      "field": {
+        "name": "Naam",
+        "namePlaceholder": "Scout",
+        "emoji": "Emoji",
+        "emojiPick": "Gebruik {emoji}",
+        "emojiOwn": "Of typ er zelf een",
+        "role": "Rol",
+        "roleHint": "Eén regel die zegt waar hij voor is.",
+        "rolePlaceholder": "Houdt mijn inbox in de gaten en meldt wat mij nodig heeft",
+        "instructions": "Instructies",
+        "instructionsHint": "{name} leest deze elke keer als hij wakker wordt.",
+        "instructionsPlaceholder": "Wat moet hij doen, waarop moet hij letten en wat moet hij nooit doen zonder te vragen?",
+        "checkin": "Check-in",
+        "checkinHint": "Alleen overdag, van 7 tot 23 uur. Hij wordt ook wakker voor taken, routines en berichten.",
+        "dailyRuns": "Daglimiet",
+        "dailyRunsUnit": "runs per dag",
+        "dailyRunsHint": "Elke keer wakker worden telt mee. Bij de limiet stopt {name} tot morgen en laat het je één keer weten. Maximaal {max}.",
+        "budget": "Daglimiet voor uitgaven (optioneel)",
+        "budgetHint": "Hij stopt ook voor de dag als zijn runs zoveel hebben gekost.",
+        "noLimit": "Geen limiet",
+        "deliver": "Waar resultaten heen gaan",
+        "deliverHint": "Waar {name} je laat weten wat hij gedaan heeft."
+      },
+      "checkin": {
+        "off": "Uit",
+        "m30": "Elke 30 minuten",
+        "h1": "Elk uur",
+        "h4": "Elke 4 uur",
+        "d1": "Eén keer per dag",
+        "custom": "Aangepast"
+      },
+      "mode": {
+        "manual": {
+          "label": "Altijd vragen",
+          "hint": "Vraagt het je voordat hij iets wijzigt."
+        },
+        "smart": {
+          "label": "Slim",
+          "hint": "Doet veilige dingen zelf en vraagt het bij riskante dingen."
+        },
+        "auto": {
+          "label": "Automatisch",
+          "hint": "Doet alles zelf en stopt alleen als het echt moet."
+        },
+        "recommended": "Aanbevolen",
+        "payments": "Betalingen hebben altijd jouw goedkeuring nodig, op elk niveau."
+      },
+      "problem": {
+        "name": "Geef hem een naam.",
+        "emoji": "Gebruik één emoji.",
+        "dailyRuns": "De daglimiet is een getal van 1 tot 200.",
+        "dailyRunsPlan": "Je abonnement staat maximaal {max} runs per dag toe.",
+        "budget": "De uitgavenlimiet ligt tussen $0,10 en $1.000."
+      },
+      "tpl": {
+        "inbox": {
+          "name": "Inboxwachter",
+          "sub": "Meldt wat je nodig heeft en schrijft conceptantwoorden.",
+          "role": "Houdt mijn inbox in de gaten en meldt wat mij nodig heeft",
+          "instructions": "Check mijn inbox als je wakker wordt. Vertel me over e-mails waar ik op moet antwoorden, schrijf korte conceptantwoorden op eenvoudige vragen en archiveer nieuwsbrieven die ik nooit open. Verstuur nooit iets zonder het mij te vragen."
+        },
+        "brief": {
+          "name": "Ochtendbriefing",
+          "sub": "Je dag in één minuut, elke ochtend.",
+          "role": "Stuurt me elke ochtend een korte briefing",
+          "instructions": "Vertel me elke ochtend hoe mijn dag eruitziet: afspraken, taken die vandaag af moeten, e-mails die mij nodig hebben en het weer. Houd het kort genoeg om in een minuut te lezen."
+        },
+        "bills": {
+          "name": "Rekeningen & abonnementen",
+          "sub": "Herinnert je eraan voordat iets verloopt.",
+          "role": "Houdt mijn rekeningen en abonnementen op orde",
+          "instructions": "Houd een lijst bij van mijn rekeningen en abonnementen. Laat het me een week van tevoren weten als iets betaald moet worden of verlengd wordt, en wijs me op abonnementen die ik niet meer gebruik. Betaal of zeg nooit iets op zonder het mij te vragen."
+        },
+        "research": {
+          "name": "Onderzoeksspeurder",
+          "sub": "Volgt jouw onderwerpen en meldt wat er nieuw is.",
+          "role": "Volgt de onderwerpen waar ik om geef",
+          "instructions": "Volg deze onderwerpen voor me: (schrijf hier je onderwerpen). Als je iets nieuws vindt dat mijn tijd waard is, laat het me weten in een paar regels met de link. Wees stil als er niets nieuws is."
+        },
+        "travel": {
+          "name": "Reisplanner",
+          "sub": "Vergelijkt opties en volgt prijzen.",
+          "role": "Plant mijn reizen en volgt prijzen",
+          "instructions": "Help me mijn reizen te plannen. Vergelijk vluchten en verblijven, houd de beste opties klaar en volg de prijzen van de reizen die ik heb bewaard. Vraag het me voordat je iets boekt."
+        },
+        "blank": {
+          "name": "Leeg",
+          "sub": "Begin met niets."
+        }
+      },
+      "routine": {
+        "newTitle": "Nieuwe routine",
+        "newDescription": "{name} voert hem uit met zijn rol, instructies en notities.",
+        "agent": "Agent",
+        "runsAs": "{name} voert hem uit met zijn rol, instructies en notities."
+      },
+      "card": {
+        "open": "Openen",
+        "openAgents": "Agents openen",
+        "seeAll": "Bekijk alle {count}",
+        "gone": "Deze agent is verwijderd"
+      }
+    },
+    "tasks": {
+      "title": "Taken",
+      "lead": {
+        "open": "{count, plural, =0 {Niets open} one {# open taak} other {# open taken}}",
+        "withAi": "{count, plural, one {# open taak} other {# open taken}} · {ai, plural, one {# bij Vixi of een agent} other {# bij Vixi en je agents}}"
+      },
+      "openTasks": "Open taken",
+      "loading": "Je taken laden",
+      "loadError": "Je taken konden niet worden geladen.",
+      "retry": "Opnieuw proberen",
+      "cancel": "Annuleren",
+      "save": "Opslaan",
+      "allDone": "Alles klaar voor vandaag",
+      "views": {
+        "label": "Weergave",
+        "today": "Vandaag",
+        "upcoming": "Binnenkort",
+        "all": "Alles",
+        "done": "Klaar"
+      },
+      "lists": {
+        "label": "Lijsten",
+        "all": "Alle lijsten",
+        "options": "Lijstopties",
+        "new": "Nieuwe lijst",
+        "newTitle": "Nieuwe lijst",
+        "create": "Lijst maken",
+        "rename": "“{name}” hernoemen",
+        "renameTitle": "Lijst hernoemen",
+        "name": "Naam van de lijst",
+        "namePlaceholder": "Bijvoorbeeld Thuis",
+        "taken": "Je hebt al een lijst met die naam.",
+        "makeDefault": "Als standaard instellen",
+        "defaultHint": "Nieuwe taken komen hier terecht, tenzij je een lijst kiest.",
+        "isDefault": "Standaardlijst"
+      },
+      "add": {
+        "label": "Taak toevoegen",
+        "today": "Taak voor vandaag toevoegen",
+        "upcoming": "Taak voor morgen toevoegen, of noem een dag",
+        "all": "Taak toevoegen"
+      },
+      "sections": {
+        "overdue": "Te laat",
+        "today": "Vandaag",
+        "vixi": "Bij Vixi en agents",
+        "upcoming": "Binnenkort",
+        "anytime": "Wanneer dan ook",
+        "doneToday": "Vandaag klaar",
+        "doneYesterday": "Gisteren klaar",
+        "doneEarlier": "Eerder"
+      },
+      "empty": {
+        "today": {
+          "title": "Niets voor vandaag",
+          "body": "Voeg hierboven een taak toe, of vraag Vixi je dag te plannen."
+        },
+        "upcoming": {
+          "title": "Niets op de planning",
+          "body": "Taken met een dag na vandaag verschijnen hier."
+        },
+        "all": {
+          "title": "Geen open taken",
+          "body": "Voeg er hierboven een toe, of vertel Vixi gewoon wat er moet gebeuren."
+        },
+        "done": {
+          "title": "Nog niets klaar",
+          "body": "Taken die je afrondt verschijnen hier."
+        },
+        "cleared": {
+          "title": "Alles klaar voor vandaag",
+          "body": "{count, plural, one {# taak vandaag afgerond.} other {# taken vandaag afgerond.}}"
+        },
+        "inList": "Niets hier in “{list}”."
+      },
+      "day": {
+        "today": "Vandaag",
+        "tomorrow": "Morgen",
+        "yesterday": "Gisteren",
+        "nextWeek": "Volgende week",
+        "pick": "Kies een datum…",
+        "none": "Geen dag"
+      },
+      "priority": {
+        "0": "Geen prioriteit",
+        "1": "Laag",
+        "2": "Gemiddeld",
+        "3": "Hoog"
+      },
+      "repeat": {
+        "none": "Herhaalt niet",
+        "daily": "Elke dag",
+        "weekdays": "Elke werkdag",
+        "weekly": "Elke week",
+        "monthly": "Elke maand",
+        "yearly": "Elk jaar",
+        "custom": "Aangepaste herhaling"
+      },
+      "owner": {
+        "label": "Eigenaar",
+        "me": "Ik",
+        "vixi": "Vixi",
+        "vixiHint": "Vixi doet het en laat je weten hoe het ging.",
+        "agent": "een agent",
+        "paused": "Gepauzeerd",
+        "newAgent": "Agent maken"
+      },
+      "status": {
+        "queued": "In de wachtrij",
+        "running": "Aan het werk",
+        "needs_input": "Heeft je nodig",
+        "failed": "Mislukt",
+        "done": "Klaar",
+        "paused": "Agent gepauzeerd",
+        "capped": "Wacht tot morgen",
+        "starts": "Begint {day}"
+      },
+      "ai": {
+        "openChat": "Chat openen",
+        "retry": "Opnieuw proberen",
+        "takeBack": "Terugnemen",
+        "markDone": "Als klaar markeren"
+      },
+      "check": "“{title}” als klaar markeren",
+      "uncheck": "“{title}” als niet klaar markeren",
+      "carriedOver": "Overgenomen",
+      "notSaved": "Niet opgeslagen",
+      "steps": "{done}/{total}",
+      "schedule": "“{title}” plannen",
+      "scheduleShort": "Plannen",
+      "delete": "“{title}” verwijderen",
+      "edit": {
+        "open": "“{title}” bewerken",
+        "close": "Sluiten",
+        "title": "Titel",
+        "notes": "Notities",
+        "notesPlaceholder": "Notities toevoegen",
+        "details": "Details",
+        "day": "Dag",
+        "noDay": "Geen dag",
+        "priority": "Prioriteit",
+        "repeat": "Herhalen",
+        "list": "Lijst",
+        "owner": "Eigenaar",
+        "subtasks": "Stappen",
+        "subtaskTitle": "Stap",
+        "addSubtask": "Stap toevoegen",
+        "remove": "Verwijderen",
+        "removeSubtask": "“{title}” verwijderen",
+        "delete": "Verwijderen"
+      },
+      "suggest": {
+        "title": "Voorgesteld door Vixi",
+        "accept": "Accepteren",
+        "dismiss": "Negeren",
+        "acceptAll": "Alles accepteren",
+        "acceptThis": "Accepteren: {what}",
+        "dismissThis": "Negeren: {what}",
+        "showAll": "Toon alle {count}",
+        "showFewer": "Toon minder",
+        "what": {
+          "add": "“{title}” toevoegen",
+          "update": "“{title}” wijzigen",
+          "complete": "“{title}” als klaar markeren",
+          "delete": "“{title}” verwijderen"
+        },
+        "applied": {
+          "add": "“{title}” toegevoegd",
+          "update": "“{title}” gewijzigd",
+          "complete": "“{title}” als klaar gemarkeerd",
+          "delete": "“{title}” verwijderd"
+        },
+        "appliedAll": "{count, plural, one {# suggestie toegepast} other {# suggesties toegepast}}",
+        "fact": {
+          "rename": "Hernoemen naar “{title}”",
+          "due": "Uiterlijk {day}",
+          "planned": "{day}",
+          "noDay": "Geen dag",
+          "priority": {
+            "0": "Geen prioriteit",
+            "1": "Lage prioriteit",
+            "2": "Gemiddelde prioriteit",
+            "3": "Hoge prioriteit"
+          },
+          "owner": "Geef het aan {name}",
+          "ownerMe": "Geef het terug aan jou",
+          "list": "Verplaats naar {name}",
+          "notes": "Voegt notities toe"
+        }
+      },
+      "agent": {
+        "add": "Taak voor {name} toevoegen",
+        "open": "Openen",
+        "recent": "Onlangs afgerond",
+        "empty": "{name} heeft nog geen taken. Voeg er hierboven een toe."
+      },
+      "card": {
+        "deleted": "Verwijderd",
+        "undo": "Ongedaan maken",
+        "undone": "Teruggezet",
+        "suggestions": "{count, plural, one {# suggestie voor je taken} other {# suggesties voor je taken}}",
+        "suggestionsSub": "Er verandert niets tot je accepteert.",
+        "handled": "Alles geregeld. Hier valt niets meer na te kijken.",
+        "openTasks": "Open taken"
       }
     }
   }

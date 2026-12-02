@@ -29,6 +29,7 @@ import { expireConnectionFlows } from "./connections";
 import { purgeFileLinks } from "./file-links";
 import { sweepAvailableRequests } from "../routes/connector-requests";
 import { automationDaily, automationMinutely, startAutomationJobs } from "./automations"; // docs/TIME.md lane B
+import { userAgentsMinutely, wireUserAgents } from "./user-agents/wire"; // docs/AGENTS.md: personal agents, AI-owned tasks
 import { rolloverOnce } from "./todos"; // docs/TIME.md lane B
 import { syncAllTodos } from "./todos/sync"; // docs/TIME.md lane B
 
@@ -335,6 +336,7 @@ export function startJobs(ctx: Ctx) {
   const exportsWorker = startAuditExportWorker(ctx);
   // Workflows: BullMQ worker on `workflows` (runs + schedules); the minutely sweep re-enqueues orphaned runs.
   const workflowWorker = startWorkflowWorker(ctx);
+  wireUserAgents(); // before the worker takes its first run: agent run guard + prompt, task runs
   const automationWorker = startAutomationJobs(ctx); // docs/TIME.md lane B: BullMQ `automations`
   const timers = [
     every(ctx, "reaper", ctx.env.REAPER_INTERVAL_MS, () => reapOnce(ctx)),
@@ -382,6 +384,7 @@ export function startJobs(ctx: Ctx) {
     every(ctx, "calendar-poll", 10 * 60_000, () => pollFallback(ctx)),
     every(ctx, "calendar-channels", 3_600_000, async () => { await renewChannels(ctx); await purgeChanges(ctx); }),
     every(ctx, "automations-minutely", 60_000, () => automationMinutely(ctx)), // lane B: lost fires, timeouts, condition polls, todo due
+    every(ctx, "agent-tasks-minutely", 60_000, () => userAgentsMinutely(ctx)), // docs/AGENTS.md: tasks handed to Vixi / an agent that waited
     every(ctx, "todos-rollover", 15 * 60_000, () => rolloverOnce(ctx)), // lane B: user-local midnight carry-over
     every(ctx, "todos-sync", 10 * 60_000, () => syncAllTodos(ctx)), // lane B: Todoist / Google Tasks / To Do pull
     every(ctx, "automations-daily", 86_400_000, () => automationDaily(ctx)), // lane B: Gmail watch renewal

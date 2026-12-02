@@ -297,7 +297,8 @@ def main() -> int:
             agent_cfg["disabled_toolsets"].append(ts)
     # Prompt cache tier: upstream's "auto" is 1h for sessions a person paces and 5m for machine-paced
     # ones (cron, webhook, delegated subagents, one-shots; agent/prompt_caching.MACHINE_PACED_SOURCES). Vixi app chats run
-    # as platform "api_server", which upstream counts as person-paced, so they get 1h: a return after a >5-minute pause
+    # as platform "api_server", which upstream counts as machine-paced since v0.23.x; patch p30 resolves it to 1h again
+    # (upstream's adaptive start: 5m until the first expiry), so a return after a >5-minute pause
     # reads the ~14k-token prefix (0.1x) instead of writing it again (1.25x); the first write costs 2x instead of 1.25x,
     # repaid by one such return. Not managed: a value already in config.yaml (e.g. "5m" as a rollback) is kept.
     # Patch p30 keeps 1h only on that prefix (tools + system); the rolling conversation breakpoints, rewritten on every
@@ -397,6 +398,9 @@ def main() -> int:
     plugins_cfg["disabled"] = dis
     plugins_cfg["auto_update_check_hours"] = 0
     plugins_cfg["load_timeout_seconds"] = PLUGIN_LOAD_TIMEOUT_S
+    # v0.23.6 fetches "default" plugins (qqbot, weixin) from GitHub at boot and re-discovers plugins after each
+    # install, re-importing ours mid-turn (a new swarm BOOT: running helpers were marked interrupted). Nothing at runtime.
+    ensure_map(cfg, "security")["allow_lazy_installs"] = False
     ensure_map(cfg, "updates")["check"] = False
     ensure_map(cfg, "model_catalog")["enabled"] = False
     ensure_map(cfg, "curator")["enabled"] = False

@@ -22,15 +22,15 @@ export function IntervalToggle({ value, onChange, variant = "app" }: { value: Bi
   const { t } = usePlanCopy();
   const site = variant === "site";
   return (
-    <div role="radiogroup" aria-label={t("interval.aria")} className={cx("gap-1 p-1", site ? "grid w-full max-w-[340px] grid-cols-[minmax(0,1fr)_auto] rounded-full bg-mist" : "inline-grid grid-cols-2 rounded-xl bg-surface-2")}>
+    <div role="radiogroup" aria-label={t("interval.aria")} className={cx("gap-1 p-1", site ? "grid w-full max-w-[340px] grid-cols-[minmax(0,1fr)_auto] rounded-full bg-mist" : "inline-grid grid-cols-2 rounded-full bg-[var(--hover)]")}>
       {(["month", "year"] as const).map((i) => (
         <button
           key={i} type="button" role="radio" aria-checked={value === i} onClick={() => onChange(i)} data-testid={`interval-${i}`}
           className={cx(
             "px-4 py-1.5 text-sm font-medium transition-[background-color,color,box-shadow] duration-200 ease-out",
             // Site: same 44 px segment, 340 px width and selected look as the Personal / For teams tabs above (pricing/tabs.tsx), so the two read as one pair.
-            site ? "inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full px-4 text-center" : "min-h-11 rounded-lg",
-            value === i ? (site ? "bg-paper text-ink shadow-sm" : "bg-surface text-text shadow-sm") : (site ? "text-muted hover:text-ink" : "text-muted hover:text-text"),
+            site ? "inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full px-4 text-center" : "min-h-11 rounded-full",
+            value === i ? (site ? "bg-paper text-ink shadow-sm" : "bg-[var(--float)] text-text shadow-[var(--e-1)]") : (site ? "text-muted hover:text-ink" : "text-muted hover:text-text"),
           )}
         >
           {i === "month" ? t("interval.month") : <>{t("interval.year")} <span className={cx("ms-1 text-fs-13", site ? "text-success-text" : "text-success")}>{t("interval.yearSave")}</span></>}
@@ -90,18 +90,18 @@ export function PlanCards({ interval, current, action, plans = PUBLIC_PLANS, var
           <section key={p.id} aria-label={t("aria", { name: p.name })} data-testid={`plan-${p.id}`}
             className={site
               ? cx("relative flex flex-col rounded-[32px] bg-paper p-8 ring-1 sm:p-9", featured ? "ring-2 ring-iris shadow-[var(--shadow)]" : "ring-line")
-              : cx("card relative flex flex-col p-6", (featured || isCurrent) && "border-accent/60 ring-1 ring-accent/30")}>
+              : cx("card relative flex flex-col p-6", (featured || isCurrent) && "ring-1 ring-accent/30")}>
             <div className="flex items-center justify-between gap-2">
               <h2 className={site ? "font-display text-fs-24 font-semibold tracking-[-0.022em] text-ink" : "text-lg font-semibold"}>{p.name}</h2>
               {isCurrent ? (
                 <span className="app-current" data-testid={a?.current && !a.onClick ? a.testId : undefined} aria-current="true">
                   <svg viewBox="0 0 20 20" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m5 10.4 3.2 3 6.8-7" /></svg>{currentLabel}
                 </span>
-              ) : featured ? <span className={site ? "rounded-full bg-fill px-3 py-1 text-fs-13 font-semibold text-paper" : "badge border border-accent/40 bg-accent-soft text-accent"}>{t("popular")}</span> : null}
+              ) : featured ? <span className={site ? "rounded-full bg-fill px-3 py-1 text-fs-13 font-semibold text-paper" : "badge badge-accent"}>{t("popular")}</span> : null}
             </div>
             <p className={cx("mt-1 text-muted", site ? "text-fs-15" : "text-sm")}>{c.tagline}</p>
             <PlanPrice plan={p} interval={interval} variant={variant} />
-            <p className={cx("mt-4 inline-flex w-fit items-center gap-1.5 px-2.5 py-1 text-fs-13 font-medium", site ? "rounded-full bg-mist text-ink" : "rounded-lg bg-surface-2")} data-testid={`intelligence-${p.id}`}>
+            <p className={cx("mt-4 inline-flex w-fit items-center gap-1.5 px-2.5 py-1 text-fs-13 font-medium", site ? "rounded-full bg-mist text-ink" : "rounded-full bg-[var(--hover)]")} data-testid={`intelligence-${p.id}`}>
               <span aria-hidden className={site ? "text-iris" : "text-accent"}>✦</span>{t("intelligence", { level: c.intelligence })}
             </p>
             <ul className={cx("mt-5 flex-1 text-sm", site ? "space-y-3 text-fs-15" : "space-y-2.5")}>

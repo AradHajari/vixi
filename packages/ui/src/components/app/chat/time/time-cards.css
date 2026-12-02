@@ -17,7 +17,9 @@
 .tm-time-wide { min-width: 124px; }
 .tm-slot-day { font-weight: 500; }
 .tm-why { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
-.vc-row[data-on] { background: var(--hover); }
+/* The picked slot: the accent tint, like a picked filter chip. */
+.vc-row[data-on], button.vc-row[data-on]:hover { background: var(--accent-soft); color: var(--accent-strong); }
+.vc-row[data-on] .tm-time { color: inherit; }
 .vc-row[data-off] { color: var(--muted); }
 button.vc-row:disabled:not([data-on]) { opacity: 0.45; cursor: default; }
 /* Round "done" checkbox of a todo row: same look as the kit checkbox. */
@@ -31,6 +33,10 @@ button.vc-row:disabled:not([data-on]) { opacity: 0.45; cursor: default; }
 .tm-check:active { transform: scale(0.9); }
 .tm-todo[data-done] .vc-row-text { color: var(--muted); text-decoration: line-through; }
 .tm-late { color: var(--danger-text); }
+/* Who owns a todo and how its work is going (todo-owner.tsx): the chips of the Tasks rows. On a narrow card the owner
+   keeps its emoji and gives up its name, so the title still has room. */
+.tm-owner { display: inline-flex; flex: none; align-items: center; gap: 6px; }
+@container (max-width: 420px) { .tm-owner .tk-owner-name { display: none; } .tm-owner .tk-owner { padding: 0 6px; } }
 /* Plan my day: a thin timeline of the proposed blocks. */
 .tm-track { position: relative; height: 4px; border-radius: var(--r-full); background: var(--hover); overflow: hidden; }
 .tm-track > span { position: absolute; top: 0; bottom: 0; border-radius: var(--r-full); background: color-mix(in oklab, var(--accent) 45%, transparent); transition: background-color var(--t-3) ease; }

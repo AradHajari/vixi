@@ -14,7 +14,7 @@ import { batchView } from "@/lib/learn/grading";
 import { eduRoute } from "@/lib/learn/links";
 import { deckDueCount } from "@/lib/learn/review";
 import { canSubmit, initialResponse, toWire } from "@/lib/learn/quiz";
-import { borderW, colors, font, radius, size, space, type, themed, weight } from "@/theme";
+import { colors, depth, font, radius, size, space, themed, type, weight } from "@/theme";
 import { Markdown } from "../Markdown";
 import { Button, IconButton, Skeleton, tap } from "../ui";
 import { Badge, dueLabel, ProgressBar, shortDate, ToolTile, UpgradeCard, type Tool } from "./kit";
@@ -379,7 +379,7 @@ function SummaryCard({ kind, id, label }: { kind: Exclude<EduLinkKind, "quiz" | 
 
 // The card family: surface, 16 px corners, hairline, 16 px padding; header = tool tile + title; one ink primary on the right of the footer.
 const c = themed(() => StyleSheet.create({
-  card: { marginBottom: space(3), padding: space(4), borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: borderW, borderColor: colors.border },
+  card: { marginBottom: space(3), padding: space(4), borderRadius: radius.lg, backgroundColor: colors.surface, ...(depth.e1 as object) },
   head: { flexDirection: "row", alignItems: "center", gap: space(3) },
   title: { ...type.heading },
   foot: { flexDirection: "row", alignItems: "center", justifyContent: "flex-end", gap: space(2), marginTop: space(4) },

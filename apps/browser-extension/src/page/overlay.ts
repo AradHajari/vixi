@@ -74,13 +74,15 @@ const STAR =
 // The Vixi design tokens this indicator needs (docs/design/SYSTEM.md), inlined because a shadow root in someone else's
 // page cannot load the extension stylesheet. Same names and values as packages/ui/src/styles. The bar is an always-dark
 // "stage" surface (--stage-bg / --stage-fg), so the neutral states are the dark-theme values in both colour schemes.
+// Soft: the bar is a glass capsule (like the app's toast), its buttons are capsules, Stop is soft red.
 const CSS = `
 :host { all: initial;
-  --stage-bg: #0b0b10; --stage-fg: #f5f5f7; --muted: #a1a1aa; --logo-star: #ef4036; --danger: #e5484d;
+  --stage-bg: #0b0b10; --stage-fg: #f5f5f7; --muted: #a1a1aa; --logo-star: #ef4036; --danger: #ff6369; --danger-soft: rgb(255 99 105 / 0.16);
   --hairline: rgb(255 255 255 / 0.1); --hover: rgb(255 255 255 / 0.07); --pressed: rgb(255 255 255 / 0.12);
-  --r-sm: 8px; --r-lg: 16px; --h-sm: 28px;
+  --r-full: 999px; --h-sm: 28px;
   --e-2: 0 0 0 1px var(--hairline), 0 12px 32px -8px rgb(0 0 0 / 0.7);
-  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1); --t-1: 120ms; --t-2: 200ms; --t-3: 320ms; }
+  --glass: color-mix(in oklab, var(--stage-bg) 84%, transparent); --glass-blur: blur(24px) saturate(1.6);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1); --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1); --t-1: 120ms; --t-2: 200ms; --t-3: 320ms; }
 * { box-sizing: border-box; }
 /* The red edge: a steady line, plus a soft glow layer that breathes (opacity only) while Vixi is acting. */
 .frame, .frame::after { position: fixed; inset: 0; pointer-events: none; }
@@ -94,28 +96,30 @@ const CSS = `
 @keyframes vx-fade { from { opacity: 0; } }
 .dock { position: fixed; inset-inline: 0; bottom: 16px; display: flex; justify-content: center; z-index: 2147483647; pointer-events: none;
   font: 500 13px/18px "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif; }
-.bar { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 8px 8px 12px; max-width: min(92vw, 560px); white-space: nowrap;
-  background: var(--stage-bg); color: var(--stage-fg); border-radius: var(--r-lg); box-shadow: var(--e-2); }
-[dir=rtl] .bar { padding: 8px 12px 8px 8px; }
+.bar { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 8px 8px 16px; max-width: min(92vw, 560px); white-space: nowrap;
+  background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  color: var(--stage-fg); border-radius: var(--r-full); box-shadow: var(--e-2); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .bar { background: var(--stage-bg); } }
+[dir=rtl] .bar { padding: 8px 16px 8px 8px; }
 .logo { width: 20px; height: 20px; flex: none; display: block; }
 .text { display: flex; flex-direction: column; min-width: 0; }
 .title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
 .note { font-size: 12px; line-height: 16px; font-weight: 400; color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
 .btns { display: flex; gap: 4px; }
 button { all: unset; box-sizing: border-box; cursor: pointer; pointer-events: auto; display: inline-flex; align-items: center; min-height: var(--h-sm);
-  padding: 0 10px; border-radius: var(--r-sm); font-weight: 550; background: var(--hover); color: var(--stage-fg);
-  transition: background-color var(--t-1) ease, transform var(--t-1) var(--ease-out); }
+  padding: 0 12px; border-radius: var(--r-full); font-weight: 500; background: var(--hover); color: var(--stage-fg);
+  transition: background-color var(--t-1) ease, transform var(--t-2) var(--ease-spring); }
 button:hover, button:focus-visible { background: var(--pressed); }
-button:active { transform: scale(0.97); }
+button:active { transform: scale(0.96); transition-duration: 80ms; }
 button:focus-visible { outline: 2px solid var(--stage-fg); outline-offset: 1px; }
-button.danger { background: var(--danger); color: #fff; }
-button.danger:hover, button.danger:focus-visible { background: color-mix(in oklab, var(--danger) 88%, black); }
+button.danger { background: var(--danger-soft); color: var(--danger); }
+button.danger:hover, button.danger:focus-visible { background: color-mix(in oklab, var(--danger) 28%, transparent); }
 .locked button { pointer-events: none; }
 /* After a few quiet seconds the bar shrinks to the logo; hover or focus brings the words and buttons back. */
 .dock.compact .bar { padding: 12px; gap: 0; pointer-events: auto; }
 .dock.compact .text, .dock.compact .btns { display: none; }
-.dock.compact:hover .bar, .dock.compact:focus-within .bar { padding: 8px 8px 8px 12px; gap: 12px; }
-[dir=rtl].dock.compact:hover .bar, [dir=rtl].dock.compact:focus-within .bar { padding: 8px 12px 8px 8px; }
+.dock.compact:hover .bar, .dock.compact:focus-within .bar { padding: 8px 8px 8px 16px; gap: 12px; }
+[dir=rtl].dock.compact:hover .bar, [dir=rtl].dock.compact:focus-within .bar { padding: 8px 16px 8px 8px; }
 .dock.compact:hover .text, .dock.compact:hover .btns, .dock.compact:focus-within .text, .dock.compact:focus-within .btns { display: flex; }
 .dock.hidden, .frame.hidden { display: none; }
 @media (prefers-reduced-motion: no-preference) {

@@ -22,12 +22,12 @@ sys.path.insert(0, str(HERE))
 
 def _fake_interrupt(monkeypatch):
     pending: set[int] = set()
-    mod = types.ModuleType("tools.interrupt")
+    mod = types.ModuleType("tools.context")  # upstream's yield registry (tools.interrupt before v0.23.6)
+    mod._lock, mod._yield_threads = threading.Lock(), pending
     mod.request_yield = pending.add
     mod.consume_yield = lambda t: (t in pending) and (pending.discard(t) or True)
-    mod.is_thread_yield_requested = lambda t: t in pending
     monkeypatch.setitem(sys.modules, "tools", types.ModuleType("tools"))
-    monkeypatch.setitem(sys.modules, "tools.interrupt", mod)
+    monkeypatch.setitem(sys.modules, "tools.context", mod)
     return pending
 
 
@@ -77,7 +77,7 @@ def test_send_now_route_yields_a_running_command_never_kills_it():
 
 
 def test_a_long_foreground_command_survives_send_now(monkeypatch):
-    """Real subprocess, the wait loop's contract (tools/environments/base.py): the interrupt flag is checked BEFORE the yield
+    """Real subprocess, the wait loop's contract (terminal_backends/environment.py): the interrupt flag is checked BEFORE the yield
     request, so the route must yield first. After yield_running_steps the `sleep` is alive and handed over, not killed."""
     import subprocess
     import vixi_interrupt as vi

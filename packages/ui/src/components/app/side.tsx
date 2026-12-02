@@ -58,7 +58,9 @@ type RailItem = { id: string; href: string; label: string; icon: string };
 const RAIL_MAIN: RailItem[] = [
   { id: "chats", href: "/app", label: "rail.chats", icon: "chat" },
   { id: "code", href: "/app/code", label: "rail.code", icon: "code" },
+  { id: "tasks", href: "/app/tasks", label: "items.tasks", icon: "check-circle" },
   { id: "calendar", href: "/app/calendar", label: "items.calendar", icon: "calendar" },
+  { id: "agents", href: "/app/agents", label: "items.agents", icon: "agent" },
   { id: "automations", href: "/app/automations", label: "items.automations", icon: "bolt" },
   { id: "files", href: "/app/files", label: "items.files", icon: "folder" },
   { id: "connections", href: "/app/connections", label: "items.connections", icon: "apps" },

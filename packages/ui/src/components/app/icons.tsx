@@ -62,6 +62,7 @@ const P: Record<string, React.ReactNode> = {
   apps: <><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" /></>,
   bubble: <path d="M12 4c4.7 0 8.5 3.2 8.5 7.2s-3.8 7.2-8.5 7.2c-.9 0-1.8-.1-2.6-.3L5 20l1-3.6c-1.6-1.3-2.5-3.1-2.5-5.2C3.5 7.2 7.3 4 12 4z" />,
   bolt: <path d="M13 3 5 13.5h6L10 21l8-10.5h-6z" />,
+  agent: <><rect x="4.5" y="8" width="15" height="11" rx="3.5" /><path d="M12 8V5.2M2.5 12.5v3M21.5 12.5v3" /><circle cx="12" cy="4" r="1.2" /><circle cx="9.3" cy="13.5" r="1.1" fill="currentColor" stroke="none" /><circle cx="14.7" cy="13.5" r="1.1" fill="currentColor" stroke="none" /></>,
   chrome: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3.5" /><path d="M12 8.5h8.2M8.97 13.75L4.9 6.7M15.03 13.75L10.9 20.9" /></>,
   safari: <><circle cx="12" cy="12" r="9" /><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3z" /><path d="M12 3v1.8M12 19.2V21M3 12h1.8M19.2 12H21" /></>,
   browser: <><rect x="3" y="4.5" width="18" height="15" rx="2" /><path d="M3 9h18M6.5 6.8h.01M9 6.8h.01" /></>,

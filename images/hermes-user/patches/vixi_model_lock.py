@@ -23,7 +23,8 @@ async def reset_session_model(adapter: Any, session_id: str) -> Any:
     from aiohttp import web
     from gateway.run import _resolve_gateway_model
 
-    db = await adapter._ensure_session_db_async()
+    from gateway.platforms.vixi_events import adapter_db
+    db = await adapter_db(adapter)
     if db is None:
         return adapter._session_db_unavailable()
     try:

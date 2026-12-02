@@ -20,7 +20,7 @@ function Cmd({ text, label }: { text: string; label: string }) {
   return (
     <div className="mt-2 flex items-stretch gap-2">
       {/* The chip wraps (break-all) at 320 px and scrolls if it still cannot; Copy stays pinned at its own width, 44 px tall on touch. */}
-      <pre dir="ltr" className="flex min-h-11 min-w-0 flex-1 items-center overflow-x-auto whitespace-pre-wrap break-all rounded-xl border border-border bg-[var(--code-bg)] px-3 py-2 font-mono text-xs text-text"><code>{text}</code></pre>
+      <pre dir="ltr" className="flex min-h-11 min-w-0 flex-1 items-center overflow-x-auto whitespace-pre-wrap break-all rounded-md bg-[var(--code-bg)] px-3 py-2 font-mono text-xs text-text"><code>{text}</code></pre>
       <CopyButton text={text} label={label} className="btn btn-secondary btn-sm shrink-0 max-sm:min-h-11 max-sm:px-4" />
     </div>
   );
@@ -146,7 +146,7 @@ function BrowserSwitch({ host, label, offText, testId }: {
   }
   return (
     <div className="mt-2 space-y-1" data-testid={testId}>
-      <label className="flex items-center justify-between gap-3 rounded-xl border border-border bg-surface-2 px-3 py-2.5">
+      <label className="flex items-center justify-between gap-3 rounded-md bg-[var(--hover)] px-3 py-2.5">
         <span className="text-text">{label}</span>
         <Toggle checked={!!on} onChange={(v) => void flip(v)} label={label} disabled={busy || on === null} />
       </label>

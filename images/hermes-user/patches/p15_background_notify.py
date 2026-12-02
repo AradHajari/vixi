@@ -8,14 +8,15 @@ in by install.py; without the hermes-cloud plugin every call returns upstream's 
 
 - ``terminal_tool_background._apply_async_support`` / ``_stamp_routing_if_gateway``: a process started from a Vixi chat
   is claimed (``vixi_bg.claim``): notify / watch flags kept, the plugin delivers its events;
-- ``yield_to_background_handler`` marks the handler ``vixi_on_timeout`` and ``environments/base._wait_for_process``
+- ``yield_to_background_handler`` marks the handler ``vixi_on_timeout`` and ``terminal_backends/environment._wait_for_process``
   hands a command still running at its deadline to that handler (the registry adopts the live process) instead of
-  killing it; ``terminal_tool._run_foreground`` returns Vixi's note for it;
+  killing it; ``terminal_tool._run_foreground`` returns Vixi's note for it; ``terminal_backends/local`` does not wait
+  up to 2 s on the secret hand-off reader of a command that is still running (handed over, by timeout or Send now);
 - ``gateway/run._drain_gateway_watch_events``: claimed events (completion, watch_match, heartbeat) go to the plugin
   (``vixi_bg.take``) instead of the platform injector, which would self-post them as a user prompt to a run id;
 - ``process_registry_wait_policy``: the repeated-wait/poll promotion to notify engages in a Vixi chat (claim, no
   platform watcher);
-- ``process_manage``: ``wait`` takes ``pattern`` (block until a line containing it appears), new ``watch`` action;
+- ``process_manage`` (``tools/process_manage_tool.py``): ``wait`` takes ``pattern`` (block until a line containing it appears), new ``watch`` action;
 - ``response_filters.display_kind_for_event``: the notice turn (text opening with ``vixi_bg.BANNER``) is stored as an
   ``internal_notification`` row, not as the user's own message (p14 would otherwise make it one).
 Upstream PR: "api_server: deliver background-process completions to the owning session" (the delivery itself is Vixi's
@@ -26,25 +27,23 @@ from pathlib import Path
 from install import edit, must_contain
 
 BG = "tools/terminal_tool_background.py"
-BASE = "tools/environments/base.py"
+BASE = "terminal_backends/environment.py"
 TT = "tools/terminal_tool.py"
 RUN = "gateway/run.py"
 POLICY = "tools/process_registry_wait_policy.py"
-PR = "tools/process_registry.py"
+PR = "tools/process_manage_tool.py"
 FILTERS = "gateway/response_filters.py"
 
 APPLY_OLD = '''    from gateway.session_context import async_delivery_supported, get_session_env
+    from terminal_backends.hosted_scope import hosted_scope
 
-    if async_delivery_supported():
-        _stamp_gateway_routing(proc_session, get_session_env)
 '''
 APPLY_NEW = '''    from gateway.session_context import async_delivery_supported, get_session_env
+    from terminal_backends.hosted_scope import hosted_scope
 
     from tools import vixi_bg  # Vixi p15: a Vixi chat receives the notice through the hermes-cloud plugin
     if vixi_bg.claim(proc_session):
         return notify_on_complete, watch_patterns
-    if async_delivery_supported():
-        _stamp_gateway_routing(proc_session, get_session_env)
 '''
 STAMP_OLD = '''    from gateway.session_context import async_delivery_supported, get_session_env
     if not async_delivery_supported():
@@ -77,7 +76,7 @@ DEADLINE_NEW = '''                if time.monotonic() > deadline and getattr(yie
                     drain_stop.set()
                     drain_thread.join(timeout=1)
                     try:
-                        handed = yield_handler(proc, output.render())
+                        handed = yield_handler(proc, output.render(final=False), output.held_back())
                     except Exception:
                         logger.warning("timeout-to-background handoff failed; killing as upstream", exc_info=True)
                         handed = None
@@ -99,7 +98,7 @@ NOTE_NEW = '''            "pid": result.get("pid"), "notify_on_complete": True,
 DRAIN_OLD = '''        except Exception:
             break
         evt_type = evt.get("type", "completion")
-        if evt_type in {
+        if not event_visible(evt) or evt_type == "async_delegation":
 '''
 DRAIN_NEW = '''        except Exception:
             break
@@ -107,7 +106,7 @@ DRAIN_NEW = '''        except Exception:
         if vixi_bg.take(evt):
             continue
         evt_type = evt.get("type", "completion")
-        if evt_type in {
+        if not event_visible(evt) or evt_type == "async_delegation":
 '''
 CAN_OLD = '''    if not async_delivery_supported() or is_delegated_child_context():
         return False
@@ -156,6 +155,14 @@ ENUM_NEW = '''                "enum": ["list", "poll", "log", "wait", "kill", "w
                 "description": "wait: return as soon as a line containing this text is printed (already printed counts). watch: notify you when a new line contains it."
             },
 '''
+LOCAL = "terminal_backends/local.py"
+READER_OLD = '''            if (reader := getattr(proc, "_hermes_secret_reader", None)) is not None:
+                reader.join(timeout=2)
+'''
+READER_NEW = '''            # Vixi p15: a command handed to the background keeps the pipe open; joining would hold the tool up to 2 s.
+            if (reader := getattr(proc, "_hermes_secret_reader", None)) is not None and proc.poll() is not None:
+                reader.join(timeout=2)
+'''
 FILTER_OLD = '''    from gateway.session_api_turn import api_execution  # Vixi p14: an admitted API turn is the user's typed message
 '''
 FILTER_NEW = '''    from tools.vixi_bg import is_notice  # Vixi p15: a background notice turn is machinery, not the user's words
@@ -169,6 +176,7 @@ def apply(root: Path) -> list[Path]:
     return [
         edit(root / BG, (APPLY_OLD, APPLY_NEW), (STAMP_OLD, STAMP_NEW), (HANDLER_OLD, HANDLER_NEW)),
         edit(root / BASE, (DEADLINE_OLD, DEADLINE_NEW)),
+        edit(root / LOCAL, (READER_OLD, READER_NEW)),
         edit(root / TT, (NOTE_OLD, NOTE_NEW)),
         edit(root / RUN, (DRAIN_OLD, DRAIN_NEW)),
         edit(root / POLICY, (CAN_OLD, CAN_NEW), (PROMOTE_OLD, PROMOTE_NEW)),
@@ -180,6 +188,7 @@ def apply(root: Path) -> list[Path]:
 def verify(root: Path) -> None:
     must_contain(root / BG, APPLY_NEW, STAMP_NEW, HANDLER_NEW)
     must_contain(root / BASE, DEADLINE_NEW)
+    must_contain(root / LOCAL, READER_NEW)
     must_contain(root / TT, NOTE_NEW)
     must_contain(root / RUN, DRAIN_NEW)
     must_contain(root / POLICY, CAN_NEW, PROMOTE_NEW)

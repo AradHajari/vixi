@@ -58,10 +58,12 @@ def _defs(path: Path, names: set[str]) -> list[ast.AST]:
 def _interrupt_control():
     """Upstream's real steer buffer (``InterruptControlMixin``), with its two package imports stubbed."""
     src = (REPO / "agent/interrupt_control.py").read_text(encoding="utf-8")
-    stubs = {"agent.interrupt_compat": types.ModuleType("agent.interrupt_compat"), "tools.interrupt": types.ModuleType("tools.interrupt")}
+    stubs = {"agent.interrupt_compat": types.ModuleType("agent.interrupt_compat"), "tools": types.ModuleType("tools"),
+             "tools.interrupt": types.ModuleType("tools.interrupt"), "tools.context": types.ModuleType("tools.context")}
     stubs["agent.interrupt_compat"].request_hard_interrupt = lambda *a, **k: None
-    stubs["tools.interrupt"].request_yield = lambda *a, **k: None
-    stubs["tools.interrupt"].set_interrupt = lambda *a, **k: None
+    for name in ("tools.interrupt", "tools.context"):  # tools.interrupt folded into tools.context in v0.23.6
+        stubs[name].request_yield = lambda *a, **k: None
+        stubs[name].set_interrupt = lambda *a, **k: None
     saved = {k: sys.modules.get(k) for k in stubs}
     for k, v in stubs.items():
         sys.modules[k] = v
@@ -306,6 +308,9 @@ def _compression_fns(tree, pb_ns):
     cc: dict = {"STEER_DISPLAY_KIND": pb_ns["STEER_DISPLAY_KIND"], "Any": Any, "Optional": Optional}
     exec(compile(ast.Module(body=_defs(REPO / "agent/context_compressor.py", {"_pending_tool_round"}), type_ignores=[]), "cc", "exec"), cc)
     cv: dict = {"Any": Any, "Optional": Optional}
+    scaffolding = REPO / "agent/conversation_compression_scaffolding.py"   # _message_text lives here since v0.23.6
+    if scaffolding.is_file():
+        exec(compile(ast.Module(body=_defs(scaffolding, {"_message_text"}), type_ignores=[]), "cvs", "exec"), cv)
     exec(compile(ast.Module(body=_defs(REPO / "agent/conversation_compression.py",
                                        {"_message_text", "_STEER_FALLBACK_OPEN", "_STEER_FALLBACK_CLOSE", "_steer_markers", "_extract_steer_text_from_message"}),
                             type_ignores=[]), "cv", "exec"), cv)

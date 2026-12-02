@@ -45,9 +45,9 @@ from pathlib import Path
 
 from install import edit, must_contain
 
-PROG = "tools/delegate_tool_progress.py"
+PROG = "agent/subagents/progress.py"
 API = "gateway/platforms/api_server.py"
-CHILD_RUN = "tools/delegate_tool_child_run.py"
+CHILD_RUN = "agent/subagents/child_run.py"
 
 NESTED_OLD = ('_LIFECYCLE_EVENTS = frozenset({"subagent.spawn_requested", "subagent.start", "subagent.complete", '
               '"subagent.text"})\n')

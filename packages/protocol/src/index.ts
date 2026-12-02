@@ -23,6 +23,7 @@ export * from "./approval-view.ts";
 export * from "./kits.ts";
 export * from "./cron.ts";
 export * from "./time.ts";
+export * from "./user-agents.ts";
 export * from "./work.ts";
 export * from "./workflows.ts";
 export * from "./dlp.ts";

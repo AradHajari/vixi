@@ -1,5 +1,6 @@
 /* Devices + Live pane (devices-live contract §E). Built on system.css: tokens only, light and dark follow data-theme.
-   Unlayered on purpose: these layout rules sit above the primitives they extend (.chip, .icon-btn, .seg). */
+   Unlayered on purpose: these layout rules sit above the primitives they extend (.chip, .icon-btn, .seg).
+   Soft: screens are paper cards in the dock's well, the picture stays on its dark stage, no lines around anything. */
 
 /* ---------- dots ---------- */
 .lv-dot { display: inline-block; width: 7px; height: 7px; border-radius: var(--r-full); flex: none; box-shadow: 0 0 0 1.5px var(--bg); }
@@ -17,23 +18,23 @@
 .lv-pill-os .lv-dot { position: absolute; inset-inline-end: -2px; bottom: -2px; width: 6px; height: 6px; }
 
 /* ---------- device menu ---------- */
-.lv-dev-row { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 10px; border-radius: 12px; transition: background-color 140ms; }
-.lv-dev-row:hover { background: var(--surface-2); }
-.lv-dev-tile { position: relative; display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 10px; background: var(--surface-2); color: var(--text); }
-.lv-dev-row:hover .lv-dev-tile { background: var(--surface); }
+.lv-dev-row { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 10px; border-radius: var(--r-md); transition: background-color var(--t-1) ease; }
+.lv-dev-row:hover { background: var(--hover); }
+.lv-dev-tile { position: relative; display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: var(--r-sm); background: var(--accent-soft); color: var(--accent-strong); }
 .lv-dev-tile .lv-dot { position: absolute; inset-inline-end: -1px; bottom: -1px; }
 .lv-dev-acts { display: flex; align-items: center; gap: 2px; }
 .lv-mini-btn {
-  display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 8px; border-radius: 999px; font-size: var(--fs-12); font-weight: 500;
-  color: var(--muted); transition: background-color 140ms, color 140ms;
+  display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 9px; border-radius: var(--r-full); font-size: var(--fs-12); font-weight: 500;
+  color: var(--muted); transition: background-color var(--t-1) ease, color var(--t-1) ease;
 }
-.lv-mini-btn:hover, .lv-mini-btn:focus-visible { background: var(--surface); color: var(--text); outline: none; box-shadow: 0 0 0 1px var(--border); }
-.lv-default { font-size: var(--fs-11); font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 1px 6px; border-radius: 999px; }
+.lv-mini-btn:hover { background: var(--pressed); color: var(--text); }
+.lv-mini-btn:focus-visible { background: var(--pressed); color: var(--text); outline: 2px solid var(--ring); outline-offset: 1px; }
+.lv-default { font-size: var(--fs-11); font-weight: 600; color: var(--accent-strong); background: var(--accent-soft); padding: 1px 7px; border-radius: var(--r-full); }
 
-/* switch */
-.lv-switch { position: relative; width: 34px; height: 20px; flex: none; border-radius: 999px; background: var(--border-strong); transition: background-color 180ms; }
-.lv-switch > span { position: absolute; top: 2px; inset-inline-start: 2px; width: 16px; height: 16px; border-radius: 999px; background: var(--white); box-shadow: 0 1px 2px rgb(0 0 0 / .25); transition: transform 200ms cubic-bezier(.2, .8, .2, 1); }
-.lv-switch[aria-checked="true"] { background: var(--accent); }
+/* switch: the system .toggle at menu-row size */
+.lv-switch { position: relative; width: 34px; height: 20px; flex: none; border-radius: var(--r-full); background: var(--pressed); box-shadow: inset 0 0 0 1px var(--hairline); transition: background-color var(--t-2) ease, box-shadow var(--t-2) ease; }
+.lv-switch > span { position: absolute; top: 2px; inset-inline-start: 2px; width: 16px; height: 16px; border-radius: var(--r-full); background: var(--white); box-shadow: var(--e-1); transition: transform var(--t-2) var(--ease-spring); }
+.lv-switch[aria-checked="true"] { background: var(--accent); box-shadow: none; }
 .lv-switch[aria-checked="true"] > span { transform: translateX(14px); }
 [dir="rtl"] .lv-switch[aria-checked="true"] > span { transform: translateX(-14px); }
 .lv-switch:focus-visible { outline: 2px solid var(--ring, var(--accent)); outline-offset: 2px; }
@@ -47,7 +48,7 @@
 
 /* ---------- live pane ---------- */
 .lv-pane { display: flex; flex-direction: column; min-height: 100%; }
-.lv-bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 4px; height: var(--h-lg); padding: 0 8px 0 16px; background: color-mix(in oklab, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--border); }
+.lv-bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 4px; height: var(--h-lg); padding: 0 8px 0 16px; background: color-mix(in oklab, var(--bg) 84%, transparent); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
 .lv-bar-title { display: flex; min-width: 0; flex: 1; align-items: baseline; gap: 8px; font-size: var(--fs-14); font-weight: 600; letter-spacing: -0.006em; }
 .lv-bar-title > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lv-bar-count { font-size: var(--fs-12); font-weight: 400; color: var(--faint-text); white-space: nowrap; }
@@ -132,7 +133,7 @@
 
 /* What Vixi is doing, over the bottom edge of the picture. */
 .lv-activity { position: absolute; z-index: 4; inset-inline: 8px; bottom: 8px; display: flex; align-items: center; gap: 6px; max-width: calc(100% - 16px); width: fit-content;
-  padding: 5px 10px 5px 8px; border-radius: var(--r-sm); font-size: var(--fs-12); font-weight: 500; color: var(--stage-fg); background: color-mix(in oklab, var(--stage-bg) 72%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  padding: 5px 12px 5px 9px; border-radius: var(--r-full); font-size: var(--fs-12); font-weight: 500; color: var(--stage-fg); background: color-mix(in oklab, var(--stage-bg) 72%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   pointer-events: none; animation: vx-rise var(--t-2) var(--ease-out) both; }
 .lv-activity > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -170,12 +171,12 @@
 
 /* Full screen (CSS overlay, so it also works in WKWebView / iOS where element fullscreen is missing). Always dark. */
 .lv-full { position: fixed; inset: 0; z-index: var(--z-modal); display: flex; flex-direction: column; background: var(--stage-bg); color: var(--stage-fg); animation: vx-fade var(--t-2) var(--ease-out) both; }
-.lv-full .lv-bar { height: calc(48px + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); padding-inline: max(16px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right)); background: color-mix(in oklab, var(--stage-bg) 80%, transparent); color: var(--stage-fg); box-shadow: 0 1px 0 color-mix(in oklab, var(--stage-fg) 12%, transparent); }
+.lv-full .lv-bar { height: calc(48px + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); padding-inline: max(16px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right)); background: color-mix(in oklab, var(--stage-bg) 80%, transparent); color: var(--stage-fg); }
 .lv-full .icon-btn, .lv-full .chip { color: color-mix(in oklab, var(--stage-fg) 72%, transparent); }
 .lv-full .icon-btn:hover, .lv-full .chip:hover { background: color-mix(in oklab, var(--stage-fg) 12%, transparent); color: var(--stage-fg); }
 .lv-full-others { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
 .lv-full-stage { flex: 1; min-height: 0; display: grid; place-items: center; padding: 12px; padding-bottom: max(12px, env(safe-area-inset-bottom)); padding-inline: max(12px, env(safe-area-inset-left), env(safe-area-inset-right)); }
-.lv-full-stage .lv-tile { width: min(100%, calc((100dvh - 110px) * 1.6)); background: color-mix(in oklab, var(--stage-fg) 6%, var(--stage-bg)); color: var(--stage-fg); box-shadow: 0 0 0 1px color-mix(in oklab, var(--stage-fg) 12%, transparent); animation: lv-open var(--t-3) var(--ease-out) both; }
+.lv-full-stage .lv-tile { width: min(100%, calc((100dvh - 110px) * 1.6)); background: color-mix(in oklab, var(--stage-fg) 6%, var(--stage-bg)); color: var(--stage-fg); box-shadow: none; animation: lv-open var(--t-3) var(--ease-out) both; }
 .lv-full-stage .lv-tile-bar, .lv-full-stage .lv-badge.is-live { color: var(--stage-fg); }
 .lv-full-stage .lv-badge { color: color-mix(in oklab, var(--stage-fg) 62%, transparent); }
 
@@ -187,8 +188,8 @@
 .lv-pager::-webkit-scrollbar, .lv-full-others::-webkit-scrollbar { display: none; }
 .lv-pager > div { flex: 0 0 100%; scroll-snap-align: center; padding: 12px; min-width: 0; }
 .lv-dots { display: flex; justify-content: center; gap: 6px; padding-bottom: 12px; }
-.lv-dots > span { width: 16px; height: 6px; border-radius: var(--r-full); background: var(--border-strong); transform: scaleX(0.375); transition: transform var(--t-2) var(--ease-out), background-color var(--t-2) ease; }
-.lv-dots > span[data-on] { transform: none; background: var(--text); }
+.lv-dots > span { width: 16px; height: 6px; border-radius: var(--r-full); background: var(--pressed); transform: scaleX(0.375); transition: transform var(--t-2) var(--ease-out), background-color var(--t-2) ease; }
+.lv-dots > span[data-on] { transform: none; background: var(--accent); }
 
 /* Nothing to watch yet. */
 .lv-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 24px; min-height: 340px; animation: vx-fade var(--t-3) var(--ease-out) both; }
@@ -234,20 +235,21 @@
 
 /* The blocks below style markup of the Thread and Shell lanes (terminal card, computer step card, sidebar device filter). */
 /* ---------- terminal card ---------- */
-.tc { overflow: hidden; width: 100%; min-width: 0; box-sizing: border-box; contain: inline-size; border-radius: 14px; background: var(--ct-term); color: var(--ct-term-text); border: 1px solid var(--ct-term-line); margin: 4px 0 6px; }
-.tc-head { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 6px 0 12px; font-size: var(--fs-12); border-bottom: 1px solid var(--ct-term-line); }
+/* Always dark: a stage with soft corners, no line around it; hairlines only between its parts. */
+.tc { overflow: hidden; width: 100%; min-width: 0; box-sizing: border-box; contain: inline-size; border-radius: var(--r-lg); background: var(--ct-term); color: var(--ct-term-text); margin: 4px 0 6px; }
+.tc-head { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 8px 0 14px; font-size: var(--fs-12); }
 .tc-where { min-width: 0; flex: 1 1 auto; display: flex; align-items: center; gap: 6px; color: color-mix(in oklab, var(--ct-term-text) 85%, transparent); }
 .tc-where > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tc-cmd { display: flex; gap: 8px; padding: 10px 14px; font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: var(--fs-13); line-height: 1.55; }
 .tc-cmd code { min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--white); }
 .tc-prompt { color: #9d90ff; user-select: none; }
-.tc-out { position: relative; border-top: 1px dashed var(--ct-term-line); }
+.tc-out { position: relative; border-top: 1px solid var(--ct-term-line); }
 .tc-out pre { margin: 0; padding: 10px 14px 12px; font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: var(--fs-13); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 22rem; overflow: auto; color: #d5d5de; }
 .tc-out[data-collapsed] pre { max-height: 5.2em; overflow: hidden; }
 .tc-out[data-collapsed]::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 2.6em; background: linear-gradient(to bottom, transparent, var(--ct-term)); pointer-events: none; }
-.tc-toggle { display: flex; align-items: center; gap: 6px; width: 100%; height: 30px; padding: 0 14px; font-size: var(--fs-12); color: var(--ct-term-muted); border-top: 1px solid var(--ct-term-line); transition: color 140ms, background-color 140ms; }
+.tc-toggle { display: flex; align-items: center; gap: 6px; width: 100%; height: 30px; padding: 0 14px; font-size: var(--fs-12); color: var(--ct-term-muted); border-top: 1px solid var(--ct-term-line); transition: color var(--t-1) ease, background-color var(--t-1) ease; }
 .tc-toggle:hover, .tc-toggle:focus-visible { color: var(--white); background: rgb(255 255 255 / .04); outline: none; }
-.tc-badge { display: inline-flex; align-items: center; gap: 4px; height: 19px; padding: 0 7px; border-radius: 999px; font-family: var(--font-mono, ui-monospace, monospace); font-size: var(--fs-11); flex: none; }
+.tc-badge { display: inline-flex; align-items: center; gap: 4px; height: 19px; padding: 0 7px; border-radius: var(--r-full); font-family: var(--font-mono, ui-monospace, monospace); font-size: var(--fs-11); flex: none; }
 .tc-badge.ok { background: rgb(61 214 140 / .14); color: #3dd68c; }
 .tc-badge.bad { background: rgb(255 99 105 / .16); color: #ff8d91; }
 .tc-badge.run { background: rgb(157 144 255 / .16); color: #b8aeff; }
@@ -256,22 +258,24 @@
 .tc-copy:hover { background: rgb(255 255 255 / .08) !important; color: var(--white) !important; }
 
 /* computer step card (thread) */
-.cc { display: flex; align-items: center; gap: 10px; margin: 4px 0 6px; padding: 8px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); max-width: 520px; }
-.cc-thumb { position: relative; width: 84px; flex: none; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); }
+/* In the thread (paper): a soft fill. */
+.cc { display: flex; align-items: center; gap: 10px; margin: 4px 0 6px; padding: 8px; border-radius: var(--r-lg); background: var(--hover); max-width: 520px; }
+.cc-thumb { position: relative; width: 84px; flex: none; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--r-md); background: var(--stage-bg); }
 .cc-thumb > img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- sidebar device filter ---------- */
-.lv-filter-btn { display: inline-flex; align-items: center; gap: 6px; height: 30px; max-width: 100%; padding: 0 10px; border-radius: 999px; font-size: var(--fs-13); font-weight: 500; color: var(--muted); transition: background-color 140ms, color 140ms; }
-.lv-filter-btn:hover, .lv-filter-btn[aria-expanded="true"] { background: var(--ct-hover, var(--surface-2)); color: var(--text); }
-.lv-filter-btn[data-active] { color: var(--text); background: var(--accent-soft); }
-.lv-seg-sm { display: inline-flex; padding: 2px; border-radius: 999px; background: var(--ct-hover, var(--surface-2)); }
-.lv-seg-sm button { height: 24px; padding: 0 9px; border-radius: 999px; font-size: var(--fs-12); font-weight: 500; color: var(--muted); }
-.lv-seg-sm button[aria-pressed="true"] { background: var(--bg); color: var(--text); box-shadow: 0 1px 2px rgb(0 0 0 / .1), 0 0 0 1px var(--border); }
+.lv-filter-btn { display: inline-flex; align-items: center; gap: 6px; height: 30px; max-width: 100%; padding: 0 12px; border-radius: var(--r-full); font-size: var(--fs-13); font-weight: 500; color: var(--muted); transition: background-color var(--t-1) ease, color var(--t-1) ease; }
+.lv-filter-btn:hover, .lv-filter-btn[aria-expanded="true"] { background: var(--hover); color: var(--text); }
+.lv-filter-btn[data-active] { color: var(--accent-strong); background: var(--accent-soft); }
+.lv-seg-sm { display: inline-flex; padding: 2px; border-radius: var(--r-full); background: var(--hover); }
+.lv-seg-sm button { height: 24px; padding: 0 10px; border-radius: var(--r-full); font-size: var(--fs-12); font-weight: 500; color: var(--muted); transition: background-color var(--t-1) ease, color var(--t-1) ease; }
+.lv-seg-sm button[aria-pressed="true"] { background: var(--float); color: var(--text); box-shadow: var(--e-1); }
 .lv-row-devs { display: inline-flex; align-items: center; gap: 2px; color: var(--faint-text); flex: none; }
-.lv-pop { position: absolute; z-index: var(--z-overlay); top: calc(100% + 6px); inset-inline-start: 0; width: 248px; max-height: 60vh; overflow-y: auto; padding: 6px; border-radius: 16px; border: 1px solid var(--line, var(--border)); background: var(--surface-3); box-shadow: var(--shadow); animation: lv-pop 160ms cubic-bezier(.2, .8, .2, 1) both; }
+.lv-pop { position: absolute; z-index: var(--z-overlay); top: calc(100% + 6px); inset-inline-start: 0; width: 248px; max-height: 60vh; overflow-y: auto; padding: 6px; border-radius: 18px; background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--e-2); animation: lv-pop var(--t-2) var(--ease-out) both; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .lv-pop { background: var(--float); } }
 @keyframes lv-pop { from { opacity: 0; transform: translateY(-4px) scale(.98); } to { opacity: 1; transform: none; } }
-.lv-opt { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 36px; padding: 0 10px; border-radius: 10px; font-size: var(--fs-14); text-align: start; color: var(--text); }
-.lv-opt:hover, .lv-opt:focus-visible { background: var(--surface-2); outline: none; }
+.lv-opt { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 36px; padding: 0 10px; border-radius: var(--r-md); font-size: var(--fs-14); text-align: start; color: var(--text); transition: background-color var(--t-1) ease; }
+.lv-opt:hover, .lv-opt:focus-visible { background: var(--hover); outline: none; }
 .lv-opt[aria-checked="true"] { font-weight: 600; }
 .lv-count { margin-inline-start: auto; font-size: var(--fs-12); color: var(--faint-text); font-variant-numeric: tabular-nums; }
 @media (pointer: coarse) { .lv-opt { min-height: 44px; } .lv-filter-btn { height: 36px; } }
@@ -288,7 +292,7 @@
 /* "It is yours": an accent ring over the picture (an outline would sit under the image). */
 .lv-frame[data-steer]::after { content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; box-shadow: inset 0 0 0 2px var(--accent); animation: vx-fade var(--t-2) var(--ease-out) both; }
 .lv-frame[data-steer]:focus-visible::after { box-shadow: inset 0 0 0 3px var(--accent); }
-.lv-steer { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; scroll-margin-bottom: 16px; border-top: 1px solid var(--border); background: var(--surface); color: var(--text); }
+.lv-steer { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; scroll-margin-bottom: 16px; background: var(--surface); color: var(--text); }
 .lv-steer:not(.is-on) { flex-direction: row; align-items: center; justify-content: space-between; }
 .lv-steer-acts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; min-width: 0; }
 .lv-steer-computer { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
@@ -301,7 +305,7 @@
 .lv-steer-hint.is-err { color: var(--danger); }
 .lv-steer .input::placeholder { color: var(--faint-text); }   /* the placeholder is the field's visible label: AA, not the hairline grey */
 .lv-steer-you { font-size: var(--fs-13); font-weight: 600; letter-spacing: -0.005em; }
-.lv-full-stage .lv-steer { background: color-mix(in oklab, var(--stage-fg) 8%, var(--stage-bg)); color: var(--stage-fg); border-top-color: color-mix(in oklab, var(--stage-fg) 14%, transparent); }
+.lv-full-stage .lv-steer { background: color-mix(in oklab, var(--stage-fg) 8%, var(--stage-bg)); color: var(--stage-fg); }
 .lv-full-stage .lv-steer-hint { color: color-mix(in oklab, var(--stage-fg) 62%, transparent); }
 @media (max-width: 480px) {
   .lv-steer:not(.is-on), .lv-steer-computer { flex-direction: column; align-items: stretch; }
@@ -311,7 +315,7 @@
 /* Touch: every control in the bar is 44 px (hit areas no longer overlap), and fields are 16 px so iOS does not zoom the page on focus. */
 @media (pointer: coarse) {
   .lv-steer .btn-sm, .lv-row .btn-sm { min-height: var(--h-lg); padding-inline: 14px; font-size: var(--fs-14); }
-  .lv-steer .icon-btn-sm { width: var(--h-lg); height: var(--h-lg); border-radius: var(--r-md); }
+  .lv-steer .icon-btn-sm { width: var(--h-lg); height: var(--h-lg); }
   .lv-steer .icon-btn-sm > svg { width: 18px; height: 18px; }
   .lv-steer .input-sm { min-height: var(--h-lg); font-size: var(--fs-16); }
   .lv-steer-row { gap: 4px; }

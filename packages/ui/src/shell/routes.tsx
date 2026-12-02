@@ -35,6 +35,9 @@ const Activity = L(page(() => import("../components/app/activity"), "Activity"))
 const CalendarPage = L(page(() => import("../components/calendar/calendar-page"), "CalendarPage"));
 const AutomationsPage = L(page(() => import("../components/automations/automations-page"), "AutomationsPage"));
 const AutomationDetailPage = L(page(() => import("../components/automations/automations-page"), "AutomationDetailPage"));
+const TasksPage = L(page(() => import("../components/tasks/tasks-page"), "TasksPage"));
+const AgentsPage = L(page(() => import("../components/agents/agents-page"), "AgentsPage"));
+const AgentDetailPage = L(page(() => import("../components/agents/agents-page"), "AgentDetailPage"));
 const BillingPage = L(page(() => import("../components/app/billing"), "BillingPage"));
 const CodeWorkbench = L(page(() => import("../components/app/code/workbench"), "CodePage"));
 const Connections = L(page(() => import("../components/app/connections"), "Connections"));
@@ -73,6 +76,8 @@ export interface AppRoute extends RouteDef<ReactNode> { work?: boolean }
 export const APP_ROUTES: AppRoute[] = [
   { path: "/app", element: <Chat /> },
   { path: "/app/activity", element: <Activity /> },
+  { path: "/app/agents", element: <AgentsPage /> },
+  { path: "/app/agents/:id", element: <AgentDetailPage /> },
   { path: "/app/automations", element: <AutomationsPage /> },
   { path: "/app/automations/:id", element: <AutomationDetailPage /> },
   { path: "/app/billing", element: <BillingPage /> },
@@ -87,6 +92,7 @@ export const APP_ROUTES: AppRoute[] = [
   { path: "/app/payments", element: <PaymentsPage /> },
   { path: "/app/settings", element: <SettingsView /> },
   { path: "/app/settings/school", element: <SchoolConsole /> },
+  { path: "/app/tasks", element: <TasksPage /> },
   { path: "/app/learn", element: <Redirect to="/app" /> },
   { path: "/app/learn/print/chat/:id", element: <ChatPrint /> },
   { path: "/app/learn/print/:kind/:id", element: <PrintRoute /> },

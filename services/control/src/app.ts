@@ -90,6 +90,7 @@ import { eduStudyRoutes } from "./routes/edu-study";
 import { calendarRoutes } from "./routes/calendar"; // TIME lane A: /v1/calendar/*, /v1/changes
 import { timeHookRoutes } from "./routes/hooks-time"; // TIME lane A: /v1/hooks/calendar/*
 import { todoRoutes } from "./routes/todos"; // docs/TIME.md lane B
+import { userAgentRoutes } from "./routes/user-agents"; // docs/AGENTS.md: personal always-on agents
 import { automationRoutes } from "./routes/automations"; // docs/TIME.md lane B (+ /v1/hooks/a|gmail|todoist)
 import { backfillMorningBriefs } from "./services/calendar/morning-brief";
 import { internalGeoRoutes } from "./routes/internal-geo";
@@ -472,6 +473,7 @@ export async function buildApp(o: BuildOptions): Promise<{ app: FastifyInstance;
   calendarRoutes(app, ctx, hooks); // TIME lane A
   timeHookRoutes(app, ctx); // TIME lane A
   todoRoutes(app, ctx, hooks);
+  userAgentRoutes(app, ctx, hooks);
   automationRoutes(app, ctx, hooks);
   internalTimeRoutes(app, ctx, hooks);
   internalGeoRoutes(app, ctx, hooks, (o.fetch ?? fetch) as unknown as Fetcher);

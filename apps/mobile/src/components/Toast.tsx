@@ -6,7 +6,7 @@ import { StyleSheet, Text, View } from "react-native";
 import Animated, { FadeOut, Keyframe } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { DURATION, easeIn, easeOut, motion } from "@/lib/motion";
-import { colors, font, radius, shadow, size, space, themed, weight } from "@/theme";
+import { colors, depth, font, radius, size, space, themed, weight } from "@/theme";
 import { announce, type IconName } from "./ui";
 
 type Item = { id: number; text: string; icon: IconName };
@@ -50,7 +50,7 @@ export function ToastHost() {
       testID="toast"
     >
       <View style={s.pill}>
-        <Ionicons name={item.icon} size={16} color={colors.fillFg} />
+        <Ionicons name={item.icon} size={16} color={colors.accentStrong} />
         <Text style={s.text} numberOfLines={2}>{item.text}</Text>
       </View>
     </Animated.View>
@@ -59,6 +59,6 @@ export function ToastHost() {
 
 const s = themed(() => StyleSheet.create({
   wrap: { position: "absolute", left: space(4), right: space(4), alignItems: "center" },
-  pill: { flexDirection: "row", alignItems: "center", gap: space(2), maxWidth: 420, minHeight: 40, paddingVertical: 10, paddingHorizontal: space(4), borderRadius: radius.full, backgroundColor: colors.fill, ...(shadow.float as object) },
-  text: { flexShrink: 1, fontSize: size.ui, lineHeight: 20, fontWeight: weight.medium, color: colors.fillFg, fontFamily: font.text },
+  pill: { flexDirection: "row", alignItems: "center", gap: space(2), maxWidth: 420, minHeight: 40, paddingVertical: 10, paddingHorizontal: space(4), borderRadius: radius.full, backgroundColor: colors.float, ...(depth.e2 as object) },
+  text: { flexShrink: 1, fontSize: size.ui, lineHeight: 20, fontWeight: weight.medium, color: colors.text, fontFamily: font.text },
 }));

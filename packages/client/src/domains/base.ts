@@ -15,6 +15,7 @@ import { resilientSse, type KickSource, type StreamConn } from "../resilient-str
 import { WorkApi } from "../work";
 import { FactoryApi } from "../factory";
 import { TimeApi } from "../time";
+import { UserAgentsApi } from "../user-agents";
 import { ShopifyApi } from "../shopify";
 import { uploadFile, type UploadOptions, type UploadSource } from "../files";
 import { mediaJobPath, type MediaJob, type TitleCard } from "../media";
@@ -57,6 +58,8 @@ export class ClientBase {
   shopify = new ShopifyApi((path, init) => this.request("api", path, init ?? {}));
   /** Calendar, Todos and Automations (docs/TIME.md §6). */
   time = new TimeApi((path, init) => this.request("api", path, init ?? {}));
+  /** Personal always-on agents (docs/AGENTS.md). */
+  agents = new UserAgentsApi((path, init) => this.request("api", path, init ?? {}));
   /** Swarm runs, boards and mail (docs/SWARM.md §7), plus the §14 live routes (asks, watch, full transcript, no-wake reads). */
   // Lazy events getter: `events` is initialised after this field. watchLoop pauses on an asleep instance and resumes on
   // the account socket's `open` / `instance: running` signals.

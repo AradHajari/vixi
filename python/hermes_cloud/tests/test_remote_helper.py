@@ -434,14 +434,14 @@ def test_a_remote_childs_output_schema_retry_never_runs_here(tmp_path, monkeypat
     spec = importlib.util.spec_from_file_location("p27_under_test", patches / "p27_remote_helper.py")
     p27 = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(p27)
-    # The shape of upstream's tools/delegate_tool_child_run.py around both seams (pinned text from p27 itself).
+    # The shape of upstream's agent/subagents/child_run.py around both seams (pinned text from p27 itself).
     src = textwrap.dedent('''
         def child_profile_scope(c):
             import contextlib; return contextlib.nullcontext()
         delegated_child_context = child_profile_scope
         def _SchemaOutcome(*a):
             return a
-        def first(self, child, user_message):
+        def first(self, child, user_message, resume):
             if True:
         {run}
         build_retry_message = lambda e: "fix it"
@@ -453,19 +453,19 @@ def test_a_remote_childs_output_schema_retry_never_runs_here(tmp_path, monkeypat
             if True:
                 if True:
                     _retry_result = child.run_conversation(
-        {history}
+                        user_message=build_retry_message(_schema_errors), task_id=child_task_id,
+                        stream_callback=relay_child_text,
+                    )
             if isinstance(_retry_result, dict):
         {keep}
                     result["final_response"] = _retry_text
                 _retry_messages = []
-                if True:
-        {merge}
                 return "retried"
             return "no retry"
-    ''').format(run=p27.RUN_OLD, retry=p27.RETRY_OLD, history=p27.HISTORY_OLD, keep=p27.KEEP_OLD, merge=p27.MERGE_OLD)
+    ''').format(run=p27.RUN_OLD, retry=p27.RETRY_OLD, keep=p27.KEEP_OLD)
     root = tmp_path / "root"
-    (root / "tools").mkdir(parents=True)
-    (root / "tools" / "delegate_tool_child_run.py").write_text(src)
+    (root / "agent" / "subagents").mkdir(parents=True)
+    (root / p27.FILE).write_text(src)
     p27.apply(root)
     p27.verify(root)
     ns: dict = {}
@@ -475,12 +475,11 @@ def test_a_remote_childs_output_schema_retry_never_runs_here(tmp_path, monkeypat
     real = importlib.util.spec_from_file_location("vixi_swarm_real", patches / "vixi_swarm.py")
     real_mod = importlib.util.module_from_spec(real)
     real.loader.exec_module(real_mod)
-    for name in ("retry_history", "retry_unusable", "merge_retry_messages"):
-        setattr(vixi_swarm, name, getattr(real_mod, name))
+    vixi_swarm.retry_unusable = real_mod.retry_unusable
     monkeypatch.setitem(sys.modules, "tools", types.ModuleType("tools"))
     monkeypatch.setitem(sys.modules, "tools.vixi_swarm", vixi_swarm)
     sys.modules["tools"].vixi_swarm = vixi_swarm
-    exec(compile((root / "tools" / "delegate_tool_child_run.py").read_text(), "p27", "exec"), ns)
+    exec(compile((root / p27.FILE).read_text(), "p27", "exec"), ns)
 
     calls: list = []
     run = delegation_ext.Run(root_session="s1")
@@ -492,7 +491,7 @@ def test_a_remote_childs_output_schema_retry_never_runs_here(tmp_path, monkeypat
                             run_conversation=lambda **k: calls.append(k) or {"final_response": "{}", "messages": []})
     first = [{"role": "user", "content": "the task"}]
     assert ns["_validate_child_output_schema"](local, {"final_response": "x", "messages": first}) == "retried"
-    assert len(calls) == 1 and calls[0]["conversation_history"] == first    # QA r3 #51: the retry sees the task
+    assert len(calls) == 1
 
 
 async def _broker(world, clock, calls):

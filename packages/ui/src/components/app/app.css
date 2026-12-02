@@ -16,19 +16,31 @@
 /* ---------- Shell: the rail, the list panel and the page (app-root.tsx Shell, side.tsx) ----------
    From 768 px the rail is always there and the panel next to it slides away to nothing; below that both are one drawer
    over the page. */
-:root { --app-chrome: var(--mist); --side-w: 264px; --rail-w: 56px; }
+:root { --app-chrome: var(--canvas); --side-w: 264px; --rail-w: 56px; --panel-gap: 8px; --panel-r: 18px; }
 /* `clip` (not hidden): nothing that overflows sideways at phone width can make the page scroll sideways. */
-.app-shell { display: flex; height: 100dvh; max-width: 100vw; overflow-x: clip; background: var(--bg); }
-.app-main { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
-.app-skip { position: fixed; inset-inline-start: 16px; top: 16px; z-index: var(--z-skip); padding: 8px 14px; border-radius: var(--r-md); background: var(--float); box-shadow: var(--e-2); font-size: var(--fs-14); transform: translateY(-200%); }
-.app-skip:focus { transform: none; }
+.app-shell { display: flex; height: 100dvh; max-width: 100vw; overflow-x: clip; background: var(--canvas); }
+/* The page area. A chat (and any full-bleed tool: files, code, calendar) is a paper panel that floats on the window.
+   A settings-like page (.page) drops the panel: its cards float on the window themselves. `--bg` follows, so sticky
+   headers and fades inside always match what is behind them. */
+.app-main {
+  position: relative; display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0;
+  margin: var(--panel-gap); margin-inline-start: 0; border-radius: var(--panel-r); overflow: clip;
+  --bg: var(--surface); background: var(--bg); box-shadow: var(--e-1);
+  transition: background-color var(--t-3) var(--ease-out), box-shadow var(--t-3) var(--ease-out);
+}
+.app-main:has(.page) { --bg: var(--canvas); box-shadow: none; }
+@media (max-width: 767.98px) { .app-main { margin: 0; border-radius: 0; box-shadow: none; } }
+.app-skip { position: fixed; inset-inline-start: 16px; top: 16px; z-index: var(--z-skip); padding: 8px 14px; border-radius: var(--r-full); background: var(--float); font-size: var(--fs-14); transform: translateY(-200%); }
+/* The shadow comes with focus: parked above the window it would leak a grey smudge onto the top edge. */
+.app-skip:focus { transform: none; box-shadow: var(--e-2); }
 
 .app-nav { display: flex; flex: none; background: var(--app-chrome); }
 
 /* The rail: one icon per section; the name is the tooltip and the accessible label. */
-.app-rail { display: flex; flex: none; flex-direction: column; align-items: center; width: var(--rail-w); border-inline-end: 1px solid var(--border); }
+.app-rail { display: flex; flex: none; flex-direction: column; align-items: center; width: var(--rail-w); }
 .app-rail-head { display: grid; flex: none; place-items: center; height: 52px; }
-.app-rail-brand { display: grid; place-items: center; width: var(--h-md); height: var(--h-md); border-radius: var(--r-md); transition: background-color var(--t-1) ease; }
+.app-rail-brand { display: grid; place-items: center; width: var(--h-md); height: var(--h-md); border-radius: var(--r-md); transition: background-color var(--t-1) ease, transform var(--t-2) var(--ease-spring); }
+.app-rail-brand:active { transform: scale(0.92); }
 .app-rail-brand:hover { background: var(--hover); }
 .app-rail-list {
   display: flex; flex: 1; flex-direction: column; align-items: center; gap: 4px; width: 100%; min-height: 0; padding-block: 4px;
@@ -39,11 +51,13 @@
 .rail-item {
   position: relative; display: grid; flex: none; place-items: center; width: var(--h-md); height: var(--h-md); border-radius: var(--r-md);
   color: var(--muted); -webkit-tap-highlight-color: transparent;
-  transition: background-color var(--t-1) ease, color var(--t-1) ease, transform var(--t-1) var(--ease-out);
+  transition: background-color var(--t-1) ease, color var(--t-1) ease, box-shadow var(--t-2) ease, transform var(--t-2) var(--ease-spring);
 }
 .rail-item:hover { background: var(--hover); color: var(--text); }
-.rail-item:active { background: var(--pressed); transform: scale(0.92); }
-.rail-item[aria-current], .rail-item[aria-expanded="true"] { background: var(--pressed); color: var(--text); }
+.rail-item:active { transform: scale(0.9); transition-duration: 80ms; }
+/* Where you are: a paper tile lifted off the window, the icon in the accent. */
+.rail-item[aria-current] { background: var(--surface); color: var(--accent-strong); box-shadow: var(--e-1); }
+.rail-item[aria-expanded="true"] { background: var(--pressed); color: var(--text); }
 .rail-icon { width: 20px; height: 20px; }
 .rail-sep { flex: none; width: 20px; height: 1px; margin-block: 4px; background: var(--border); }
 .rail-dot { position: absolute; top: 2px; inset-inline-end: 2px; }
@@ -52,7 +66,7 @@
 /* The panel: the list of the open section. */
 .app-side { flex: none; width: var(--side-w); overflow: hidden; transition: width var(--t-3) var(--ease-out); }
 .app-side-in {
-  display: flex; flex-direction: column; width: var(--side-w); height: 100%; border-inline-end: 1px solid var(--border);
+  display: flex; flex-direction: column; width: var(--side-w); height: 100%;
   transition: transform var(--t-3) var(--ease-out), opacity var(--t-2) ease;
 }
 .app-side[data-open="false"] { width: 0; transition-duration: var(--t-2); transition-timing-function: var(--ease-in); }
@@ -75,10 +89,10 @@
 
 .app-side-head { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 8px; height: 52px; padding-inline: 18px 10px; }
 .app-side-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-display); font-size: var(--fs-17); font-weight: 650; letter-spacing: -0.022em; color: var(--text); }
-.app-side-nav { display: flex; flex: none; flex-direction: column; gap: 2px; padding: 0 8px 4px; }
+.app-side-nav { display: flex; flex: none; flex-direction: column; gap: 4px; padding: 2px 8px 4px; }
 .app-side-search { padding-block: 6px; }
 .app-side-search:empty { display: none; }
-.app-side-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 8px 16px; scrollbar-width: thin; scrollbar-color: var(--pressed) transparent; }
+.app-side-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 2px 8px 16px; scrollbar-width: thin; scrollbar-color: var(--pressed) transparent; }
 .app-side[data-panel="code"] .app-side-scroll { padding-inline: 0; }
 
 /* A row in the sidebar: destinations, chats, workspaces and the account button all share it. */
@@ -89,9 +103,15 @@
 }
 .side-row:hover { background: var(--hover); }
 .side-row:active { background: var(--pressed); }
-.side-row[aria-current], .side-row[aria-expanded="true"] { background: var(--pressed); }
-.side-row[aria-current] { font-weight: 500; }
+.side-row[aria-expanded="true"] { background: var(--pressed); }
+/* The open chat: a paper row lifted off the window. */
+.side-row[aria-current] { background: var(--surface); box-shadow: var(--e-1); font-weight: 500; }
 .side-icon { width: 18px; height: 18px; flex: none; color: var(--muted); }
+/* New chat: the one action of the list, a paper capsule on the window. */
+.app-side-nav > .side-row { min-height: 38px; padding-inline: 14px 12px; border-radius: var(--r-full); background: var(--surface); box-shadow: var(--e-1); font-weight: 500; transition: background-color var(--t-1) ease, transform var(--t-2) var(--ease-spring); }
+.app-side-nav > .side-row:hover { background: var(--surface); }
+.app-side-nav > .side-row:active { background: var(--surface); transform: scale(0.98); transition-duration: 80ms; }
+.app-side-nav > .side-row .side-icon { color: var(--text); }
 .kbd.side-kbd { flex: none; background: transparent; color: var(--faint-text); letter-spacing: 0.06em; padding: 0; }
 .side-label { display: flex; align-items: center; gap: 6px; min-height: 28px; margin-top: 12px; padding: 0 10px; font-size: var(--fs-12); font-weight: 500; color: var(--faint-text); }
 .side-label-btn { width: 100%; border-radius: var(--r-sm); text-align: start; transition: color var(--t-1) ease; }
@@ -162,6 +182,7 @@
 /* Calm top banner (verify email, payments waiting). */
 .app-banner {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; min-height: var(--h-md); padding: 6px 16px;
+  margin: 8px 8px 0; border-radius: var(--r-lg);
   font-size: var(--fs-13); line-height: 18px; color: var(--muted); background: var(--hover); animation: vx-fade var(--t-3) var(--ease-out) both;
 }
 /* Big text (Dynamic Type): the words take their own row, the actions wrap under them, instead of a 5-line sliver beside the buttons. */
@@ -185,8 +206,8 @@
 }
 @media (min-width: 768px) { .app-toasts { inset-inline: auto 24px; bottom: 24px; align-items: flex-end; padding: 0; } }
 .app-toast {
-  pointer-events: auto; display: flex; align-items: center; gap: 10px; min-height: var(--h-lg); max-width: min(420px, 100%); padding: 6px 8px 6px 12px; border-radius: 14px;
-  background: var(--float); box-shadow: var(--e-2); color: var(--text); font-size: var(--fs-14); line-height: 20px; animation: vx-rise var(--t-3) var(--ease-out) both;
+  pointer-events: auto; display: flex; align-items: center; gap: 10px; min-height: var(--h-lg); max-width: min(420px, 100%); padding: 6px 8px 6px 16px; border-radius: 22px;
+  background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--e-2); color: var(--text); font-size: var(--fs-14); line-height: 20px; animation: vx-pop var(--t-3) var(--ease-spring) both;
 }
 .app-toast > span:last-child { padding-inline-end: 6px; }
 .app-toast[data-leaving="true"] { animation: app-toast-out var(--t-2) var(--ease-in) both; }
@@ -198,8 +219,8 @@
 
 /* ---------- Old names still used by other pages (today panel, automations, calendar): mapped onto the system until
    their lanes move to .menu / .vx-*; remove each when its last user is gone. ---------- */
-.app-menu { position: absolute; z-index: var(--z-popover); min-width: 220px; padding: 6px; border-radius: 14px; background: var(--float); box-shadow: var(--e-2); transform-origin: var(--origin, top right); animation: vx-pop var(--t-2) var(--ease-out) both; }
-.app-menu-item { display: flex; width: 100%; align-items: center; gap: 10px; min-height: var(--h-md); padding: 7px 10px; border-radius: var(--r-sm); font-size: var(--fs-14); line-height: 20px; color: var(--text); text-align: start; transition: background-color var(--t-1) ease; }
+.app-menu { position: absolute; z-index: var(--z-popover); min-width: 220px; padding: 6px; border-radius: 18px; background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--e-2); transform-origin: var(--origin, top right); animation: vx-pop var(--t-2) var(--ease-out) both; }
+.app-menu-item { display: flex; width: 100%; align-items: center; gap: 10px; min-height: var(--h-md); padding: 7px 10px; border-radius: var(--r-md); font-size: var(--fs-14); line-height: 20px; color: var(--text); text-align: start; transition: background-color var(--t-1) ease; }
 .app-menu-item:hover, .app-menu-item:focus-visible { background: var(--hover); outline: none; }
 .app-menu-item svg { color: var(--muted); }
 @keyframes app-page-in { from { opacity: 0; transform: translate3d(0, 8px, 0); } }
@@ -220,7 +241,7 @@
 .page-section:first-of-type { margin-top: 0; }
 .page-section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 12px; padding-bottom: 8px; }
 .page-section-head .section-title { margin: 0; }
-.page-section-head p { margin-top: 2px; padding-inline: 4px; max-width: 60ch; font-size: var(--fs-13); line-height: 18px; color: var(--muted); text-wrap: pretty; }
+.page-section-head p { margin-top: 2px; padding-inline: 18px; max-width: 60ch; font-size: var(--fs-13); line-height: 18px; color: var(--muted); text-wrap: pretty; }
 /* Segmented (page-kit.tsx): as wide as its options, or 40 px options for a main switch. */
 .seg-hug { display: inline-grid; width: max-content; max-width: 100%; }
 .seg-lg .seg-opt { min-height: 40px; padding-inline: 16px; font-size: var(--fs-14); }
@@ -240,7 +261,7 @@
 @keyframes app-fade { from { opacity: 0; } to { opacity: 1; } }
 
 .app-group-title { font-size: var(--fs-13); font-weight: 600; letter-spacing: -0.003em; color: var(--muted); padding: 0 0 8px; }
-.app-card { border-radius: var(--r-lg); border: 1px solid var(--border); background: var(--surface); }
+.app-card { border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--e-1); }
 /* Rows in a card: .group-row draws its own inset hairline. */
 .app-rows > * + *:not(.group-row) { border-top: 1px solid var(--border); }
 .app-row { display: flex; align-items: center; gap: 14px; padding: 14px 18px; min-height: 68px; }
@@ -248,8 +269,8 @@
 .app-row-title { font-size: var(--fs-15); font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; }
 .app-row-sub { margin-top: 2px; font-size: var(--fs-13); line-height: 1.4; color: var(--muted); }
 .app-tile {
-  display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 11px;
-  background: var(--mist); color: var(--ink);
+  display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: var(--r-md);
+  background: var(--accent-soft); color: var(--accent-strong);
 }
 .app-tile svg { width: 21px; height: 21px; }
 .app-note { display: flex; align-items: flex-start; gap: 8px; font-size: var(--fs-13); line-height: 1.5; color: var(--muted); }
@@ -274,12 +295,11 @@
 
 /* Connection tiles */
 .app-conn {
-  display: flex; flex-direction: column; border-radius: 18px; border: 1px solid var(--border); background: var(--surface); padding: 18px; box-shadow: 0 1px 2px rgba(15, 15, 30, 0.03);
-  transition: border-color var(--dur-base) var(--ease-tavix), box-shadow var(--dur-base) var(--ease-tavix), transform var(--dur-base) var(--ease-tavix);
+  display: flex; flex-direction: column; border-radius: var(--r-lg); background: var(--surface); padding: 18px; box-shadow: var(--e-1);
+  transition: box-shadow var(--t-2) var(--ease-out), transform var(--t-2) var(--ease-spring);
 }
 @media (hover: hover) {
-  .app-conn:hover { border-color: var(--border-strong); box-shadow: 0 10px 30px -14px rgb(11 11 16 / 0.16); }
-  [data-theme="dark"] .app-conn:hover { box-shadow: 0 10px 30px -14px rgb(0 0 0 / 0.7); }
+  .app-conn:hover { box-shadow: var(--e-2); transform: translate3d(0, -1px, 0); }
 }
 .app-conn[data-unconfigured="true"] { background: transparent; }
 .app-conn[data-unconfigured="true"] .icon-tile { opacity: 0.55; }
@@ -363,7 +383,7 @@
 .app-settings .app-row-sub { font-size: var(--fs-12); line-height: 1.4; }
 
 /* Nav: a grouped list on phones, a sticky rail from 900 px. */
-.app-set-nav-list { display: grid; border-radius: 18px; border: 1px solid var(--border); background: var(--surface); overflow: hidden; }
+.app-set-nav-list { display: grid; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--e-1); overflow: hidden; }
 .app-set-nav-list > li + li { border-top: 1px solid var(--border); }
 .app-set-nav-item { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 8px 16px; font-size: var(--fs-15); font-weight: 500; letter-spacing: -0.01em; color: var(--text); text-decoration: none; transition: background-color var(--dur-fast) ease-out; }
 .app-set-nav-item:hover { background: color-mix(in oklab, var(--ink) 5%, transparent); }
@@ -372,10 +392,10 @@
 .app-set-back { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: -8px 0 4px -10px; padding: 0 10px; border-radius: var(--radius-md); font-size: var(--fs-15); color: var(--accent); }
 .app-set-back:active { background: color-mix(in oklab, var(--ink) 7%, transparent); }
 @media (min-width: 900px) {
-  .app-set-nav-list { border: 0; background: transparent; border-radius: 0; gap: 2px; overflow: visible; }
+  .app-set-nav-list { box-shadow: none; background: transparent; border-radius: 0; gap: 2px; overflow: visible; }
   .app-set-nav-list > li + li { border-top: 0; }
   .app-set-nav-item { min-height: 44px; padding: 6px 10px; border-radius: var(--radius-md); font-size: var(--fs-14); }
-  .app-set-nav-item[data-active="true"] { background: color-mix(in oklab, var(--ink) 8%, transparent); }
+  .app-set-nav-item[data-active="true"] { background: var(--surface); box-shadow: var(--e-1); }
 }
 /* Section change: 200 ms fade + slight slide (phone drill-in and rail clicks alike). */
 @keyframes app-set-in { from { opacity: 0; transform: translate3d(12px, 0, 0); } to { opacity: 1; transform: none; } }
@@ -386,3 +406,7 @@
 
 @media (min-width: 900px) { .app-set-back { display: none; } }
 @media (max-width: 899px) { .app-set-pane > .page-section:first-child > .page-section-head h2 { display: none; } .app-set-pane > .page-section:first-child > .page-section-head:not(:has(p)) { display: none; } }
+
+/* The website's icon tile (shared-primitives.css) carries a hairline; the app's tile (.tile) is the tint alone,
+   in a page or in a dialog. */
+.tile.icon-tile { box-shadow: none; }

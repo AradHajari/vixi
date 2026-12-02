@@ -86,7 +86,8 @@ def handler(adapter: Any):
         auth_err = adapter._check_auth(request)
         if auth_err:
             return auth_err
-        db = await adapter._ensure_session_db_async()
+        from gateway.platforms.vixi_events import adapter_db
+        db = await adapter_db(adapter)
         if db is None:
             return adapter._session_db_unavailable()
         q = (request.query.get("q") or "")[:200]

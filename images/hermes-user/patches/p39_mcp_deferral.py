@@ -22,7 +22,7 @@ from pathlib import Path
 
 from install import edit, must_contain
 
-SEARCH = "tools/tool_search.py"
+SEARCH = "tools/deferral.py"  # tools/tool_search.py is a shim to it now
 RUN_TURN = "gateway/run_turn.py"
 
 HELPERS_OLD = "def is_deferrable_tool_name(name: str, defer_tools: Optional[frozenset] = None) -> bool:\n"

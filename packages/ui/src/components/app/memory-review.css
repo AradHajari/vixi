@@ -2,7 +2,7 @@
    badge / btn system only; motion comes from vx-rise / vx-fade / vx-stagger (off under reduced motion, globals.css). */
 
 .mr-offer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; padding: 14px 16px; margin-bottom: 16px; }
-.mr-offer-icon { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: var(--r-full); background: var(--accent-soft); color: var(--accent-strong); }
+.mr-offer-icon { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: var(--r-sm); background: var(--accent-soft); color: var(--accent-strong); }
 .mr-offer-icon > svg { width: 18px; height: 18px; }
 .mr-offer-text { flex: 1 1 240px; min-width: 0; }
 .mr-offer-title { font-size: var(--fs-14); font-weight: 600; line-height: 20px; color: var(--text); }

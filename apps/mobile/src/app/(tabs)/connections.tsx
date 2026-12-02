@@ -11,7 +11,7 @@ import { browserOffline, type Card as ConnCard, cardView, mergeConnections } fro
 import { hermes } from "@/lib/hermes";
 import { refreshConnections, refreshEngine, useStore } from "@/lib/store";
 import { AccessPanel, ICONS, useConnect } from "@/lib/useConnect";
-import { borderW, colors, depth, font, radius, size, space, type, themed, weight } from "@/theme";
+import { colors, depth, font, radius, size, space, type, themed, weight } from "@/theme";
 import { DURATION, motion } from "@/lib/motion";
 
 /** A card-shaped placeholder while the list loads: tile, two lines, a button. */
@@ -174,6 +174,6 @@ const styles = themed(() => StyleSheet.create({
   // A Connect link landed here: the card lifts (no coloured border).
   focused: { backgroundColor: colors.float, borderColor: colors.borderStrong, ...(depth.e2 as object) },
   row: { flexDirection: "row", alignItems: "flex-start", gap: space(3) }, // trailing button top-aligned with the name
-  skel: { minHeight: 76, borderRadius: radius.lg, padding: space(4), marginBottom: space(3), backgroundColor: colors.surface, borderWidth: borderW, borderColor: colors.border },
+  skel: { minHeight: 76, borderRadius: radius.lg, padding: space(4), marginBottom: space(3), backgroundColor: colors.surface, ...(depth.e1 as object) },
   name: { fontSize: size.read, lineHeight: 20, fontWeight: weight.medium, letterSpacing: -0.1, color: colors.text, fontFamily: font.text },
 }));

@@ -17,7 +17,7 @@
 .sw-tab-n { font-size: var(--fs-12); font-weight: 500; color: var(--faint-text); font-variant-numeric: tabular-nums; }
 .sw-panel { padding: 0 16px 8px; }
 
-/* helpers */
+/* helpers: hairlines between the rows only */
 .sw-member { border-top: 1px solid var(--border); }
 .sw-member:first-child { border-top: 0; }
 /* One step per level (run-card.tsx MAX_INDENT), so the card nests like the tree under the composer. */
@@ -70,16 +70,16 @@
 .sw-board-pip[data-s="done"] { background: var(--success); }
 .sw-board-pip[data-s="failed"] { background: var(--danger); }
 .sw-board-items { display: flex; flex-direction: column; gap: 8px; }
-.sw-item { padding: 12px; border-radius: 12px; background: var(--hover); }
+.sw-item { padding: 12px; border-radius: 14px; background: var(--hover); }
 .sw-item[data-s="done"] .sw-item-title { color: var(--muted); }
-.sw-item-id { flex: none; margin-top: 2px; padding: 0 6px; border-radius: var(--r-xs); background: var(--hover); font: 500 12px/18px var(--font-mono, ui-monospace, monospace); color: var(--muted); }
+.sw-item-id { flex: none; margin-top: 2px; padding: 0 8px; border-radius: var(--r-full); background: var(--hover); font: 500 12px/18px var(--font-mono, ui-monospace, monospace); color: var(--muted); }
 .sw-item-title { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: 500; color: var(--text); }
 .sw-item-detail { margin: 2px 0 0; font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
 .sw-item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 8px; font-size: var(--fs-12); }
 .sw-dep { color: var(--muted); }
 .sw-item-out { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 8px 0 0; font-size: var(--fs-13); color: var(--text); }
 .sw-item-out-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-.sw-ref { font: 12px var(--font-mono, ui-monospace, monospace); padding: 1px 6px; border-radius: var(--r-xs); background: var(--hover); color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sw-ref { font: 12px var(--font-mono, ui-monospace, monospace); padding: 1px 8px; border-radius: var(--r-full); background: var(--hover); color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .sw-who { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 220px; font-size: var(--fs-12); color: var(--muted); }
 .sw-avatar { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--hover); color: var(--text); font-size: var(--fs-12); font-weight: 600; }
@@ -88,7 +88,7 @@
 
 /* mail */
 .sw-mail { display: flex; flex-direction: column; gap: 8px; padding: 4px 0 8px; }
-.sw-mail-row { padding: 12px; border-radius: 12px; background: var(--hover); }
+.sw-mail-row { padding: 12px; border-radius: 14px; background: var(--hover); }
 .sw-mail-row[data-kind="steer"] { background: var(--accent-soft); }
 .sw-mail-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .sw-mail-body { margin: 4px 0 0; font-size: var(--fs-13); line-height: 20px; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }

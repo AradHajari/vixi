@@ -239,6 +239,7 @@ beforeAll(async () => {
   await ok(call(t, "POST", "/v1/edu/join", U.studentA, { code: a.joinCode }), 200);
   await ok(call(t, "POST", "/v1/edu/join", U.studentB, { code: b.joinCode }), 200);
   await ok(call(t, "POST", `/v1/edu/classes/${F.classA}/invites`, U.teacher, { emails: [U.ta.email], role: "ta" }), 200);
+  await ok(call(t, "POST", `/v1/edu/classes/${F.classA}/invite/accept`, U.ta), 200);
 
   // Study objects in class A (teacher-made) and personal ones.
   F.classSet = (await ok(call(t, "POST", "/v1/edu/sets", U.teacher, { title: "Biology A set", classId: F.classA }))).id;
@@ -405,6 +406,7 @@ describe("what each actor sees", () => {
     expect((await call(t, "GET", `/v1/edu/classes/${F.classB}`, U.studentB)).status).toBe(404);
     const c = (await call(t, "POST", "/v1/edu/classes", U.teacher, { name: "Throwaway" })).body;
     await call(t, "POST", `/v1/edu/classes/${c.id}/invites`, U.teacher, { emails: [U.ta.email], role: "ta" });
+    await call(t, "POST", `/v1/edu/classes/${c.id}/invite/accept`, U.ta);
     expect((await call(t, "DELETE", `/v1/edu/classes/${c.id}`, U.ta)).status).toBe(403);
     expect((await call(t, "DELETE", `/v1/edu/classes/${c.id}`, U.schoolAdmin)).status).toBe(404);
     expect((await call(t, "DELETE", `/v1/edu/classes/${c.id}`, U.teacher)).status).toBe(204);

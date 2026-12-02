@@ -36,6 +36,8 @@ export interface EdgeConfig {
   /** Max client WS frames per second per socket. */
   socketMsgPerSec: number;
   tunnelPingMs: number;
+  /** Every live tunnel's token is re-checked with control this often (a revocation whose pub/sub message was missed). */
+  tunnelRecheckMs: number;
   /** A tunnel with no traffic for this long is considered dead. */
   tunnelDeadMs: number;
   /** Close a response stream when the client is this far behind (bytes). */
@@ -117,6 +119,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): EdgeConfig {
     socketMsgPerSec: num(env, "SOCKET_MSG_PER_SEC", EDGE_SOCKET_MSG_PER_SEC),
     tunnelPingMs: num(env, "TUNNEL_PING_MS", 15_000),
     tunnelDeadMs: num(env, "TUNNEL_DEAD_MS", 45_000),
+    tunnelRecheckMs: num(env, "TUNNEL_RECHECK_MS", 5 * 60_000),
     streamBufferLimit: num(env, "STREAM_BUFFER_LIMIT", 16 * 1024 * 1024),
     revokedTtlMs: num(env, "REVOKED_TTL_MS", 60 * 60_000),
     maxSocketsPerUser: num(env, "MAX_SOCKETS_PER_USER", 50),

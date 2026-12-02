@@ -10,7 +10,7 @@ import { Gesture, GestureDetector, GestureHandlerRootView } from "react-native-g
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Circle, G, Path, Rect, Text as SvgText } from "react-native-svg";
 import { deviceLocale, lt } from "@/lib/learn/strings";
-import { borderW, colors, radius, space, themed, type } from "@/theme";
+import { colors, depth, radius, space, themed, type } from "@/theme";
 import { tap } from "../ui";
 
 // countName: a histogram's count column and tooltip row. plain: scatter x values never take the unit.
@@ -208,10 +208,10 @@ function DataTable({ spec, kit }: { spec: ChartSpec; kit: ChartKit }) {
 }
 
 const c = themed(() => StyleSheet.create({
-  card: { marginBottom: space(3), padding: space(2), borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: borderW, borderColor: colors.border },
+  card: { marginBottom: space(3), padding: space(2), borderRadius: radius.lg, backgroundColor: colors.surface, ...(depth.e1 as object) },
   bar: { flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: space(1), paddingBottom: space(2) },
-  barBtn: { width: 32, height: 32, borderRadius: radius.sm, alignItems: "center", justifyContent: "center" },
-  tip: { position: "absolute", minWidth: 110, maxWidth: 240, paddingHorizontal: 10, paddingVertical: 8, borderRadius: 10, backgroundColor: colors.bg, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border, gap: 2 },
+  barBtn: { width: 32, height: 32, borderRadius: radius.full, alignItems: "center", justifyContent: "center" },
+  tip: { position: "absolute", minWidth: 110, maxWidth: 240, paddingHorizontal: 10, paddingVertical: 8, borderRadius: radius.sm, backgroundColor: colors.float, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.hairline, gap: 2 },
   tipTitle: { color: colors.text, fontSize: 12, fontWeight: "600", marginBottom: 2 },
   tipRow: { flexDirection: "row", alignItems: "center", gap: 6 },
   tipTotal: { marginTop: 2, paddingTop: 3, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },

@@ -21,9 +21,11 @@ QUEUE_OLD = '''        events = _SessionEventQueue(session_id, run_id)
 QUEUE_NEW = QUEUE_OLD + '''        from gateway.platforms.vixi_narration import NarrationHold as _VixiNarrationHold  # Vixi p38: narration is not the answer
         events = _VixiNarrationHold(events)
 '''
-ROWS_OLD = '            "data": _vixi_detach.response_rows(self._message_response, resolved_id, messages),'
+ROWS_OLD = ('            "data": _vixi_detach.response_rows(self._message_response, resolved_id,\n'
+            '                                               [m.as_wire_row() for m in messages]),')
 ROWS_NEW = ('            "data": __import__("gateway.platforms.vixi_narration", fromlist=["x"]).display_rows(  # Vixi p38\n'
-            '                _vixi_detach.response_rows(self._message_response, resolved_id, messages)),')
+            '                _vixi_detach.response_rows(self._message_response, resolved_id,\n'
+            '                                           [m.as_wire_row() for m in messages])),')
 
 # p04 rewrote upstream's error line (its ERROR_NEW); patches apply in order, so p38 sees p04's text.
 ERROR_OLD = "                _vixi_plain = _vixi_events.raw_failure(exc)  # Vixi p04: the plan's allowance, in plain words\n"

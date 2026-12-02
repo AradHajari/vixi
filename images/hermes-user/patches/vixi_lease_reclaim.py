@@ -1,8 +1,8 @@
 """A lease held by a previous container generation is dead (image patch p25; copied to ``vixi_lease_reclaim.py`` in the tree).
 
-``hermes_state._compression_lock_holder_process_is_dead`` decides whether a ``session_turn_leases`` / ``compression_locks``
+``process_identity.holder_process_is_dead`` decides whether a ``session_turn_leases`` / ``compression_locks``
 holder (``pid=<n>:pidns=<inode>:turn=...``) can be reclaimed before its TTL. A holder stamped with a PID namespace other
-than this process's is never probed (``hermes_state_pidns``: two containers on one volume must not steal each other's
+than this process's is never probed (``process_identity``: two containers on one volume must not steal each other's
 live turn), so it waits for the row's expiry: 300 s. Every container kill+restart gets a new PID namespace, so the
 resumed run of a killed chat sat on "Another Hermes process is using this session" for ~5 minutes and the user's new
 messages were refused (QA-095).
@@ -40,7 +40,7 @@ def foreign_generation(holder: str) -> bool:
     if os.environ.get("VIXI_LEASE_RECLAIM_FOREIGN_PIDNS", "1") in ("0", "false", "no"):
         return False
     try:
-        from hermes_state_pidns import _local_pid_namespace, _recorded_namespace
+        from process_identity import _local_pid_namespace, _recorded_namespace
         local = _local_pid_namespace()
         recorded = _recorded_namespace(holder)
     except Exception:  # noqa: BLE001 - never turn a lease probe into a crash

@@ -1,4 +1,4 @@
-import { generateKeyPairSync, type KeyObject } from "node:crypto";
+import { createHash, generateKeyPairSync, type KeyObject } from "node:crypto";
 import http from "node:http";
 import { SignJWT } from "jose";
 import WebSocket from "ws";
@@ -52,6 +52,10 @@ export async function fakeControl() {
       const who = tokens.get(body.token);
       return who ? json(200, who) : json(401, { error: { code: "unauthorized" } });
     }
+    if (req.url === "/internal/edge/tunnel-check") {
+      const live = new Set([...tokens.keys()].map((t) => createHash("sha256").update(t).digest("hex")));
+      return json(200, { valid: (body.tunnels as Array<{ tokenHash: string }>).map((t) => t.tokenHash).filter((h) => live.has(h)) });
+    }
     if (req.url === "/internal/edge/wake") {
       if (wakeStatus !== 200) {
         if (wakeRetryAfter) res.setHeader("retry-after", wakeRetryAfter);
@@ -92,7 +96,7 @@ export function testConfig(controlUrl: string, over: Partial<EdgeConfig> = {}): 
     port: 0, host: "127.0.0.1", jwtPublicKeys: [JWT_PUBLIC], controlUrl, edgeSharedSecret: EDGE_SECRET, redisUrl: null,
     corsOrigins: ["https://*.203-0-113-10.example.net", "http://localhost:*"], wakeHoldMs: 5_000, deviceWakeHoldMs: 90_000, responseTimeoutMs: 10_000,
     bodyLimitBytes: 10 * 1024 * 1024, bodyBudgetBytes: 160 * 1024 * 1024, bodyUserBudgetBytes: 20 * 1024 * 1024, bodyIdleMs: 20_000, bodyDeadlineMs: 300_000, drainMs: 0, userMaxInflight: 64, userMaxStreams: 32, streamStallMs: 10_000, presenceDebounceMs: 5_000, userRatePerSec: 1000, userRateBurst: 1000, socketMsgPerSec: 1000,
-    tunnelPingMs: 15_000, tunnelDeadMs: 45_000, streamBufferLimit: 16 * 1024 * 1024, revokedTtlMs: 20 * 60_000, controlTimeoutMs: 2_000,
+    tunnelPingMs: 15_000, tunnelDeadMs: 45_000, tunnelRecheckMs: 5 * 60_000, streamBufferLimit: 16 * 1024 * 1024, revokedTtlMs: 20 * 60_000, controlTimeoutMs: 2_000,
     publicRatePerMin: 1000, publicLinkRatePerHour: 100_000, maxSocketsPerUser: 50, maxSocketsPerDevice: 20, authFailPerMin: 1000,
     tunnelEventMaxBytes: 32 * 1024, tunnelEventRatePerSec: 1000, tunnelEventBurst: 1000, tunnelEventBytesPerSec: 16 * 1024 * 1024,
     ...over,

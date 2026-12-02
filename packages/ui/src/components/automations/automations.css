@@ -3,7 +3,7 @@
 
 /* List */
 .auto-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-bottom: 16px; }
-.auto-tabs { flex: 0 1 380px; }
+.auto-tabs { flex: 0 1 460px; }
 .auto-status { display: flex; gap: 6px; }
 .auto-count { font-weight: 400; font-variant-numeric: tabular-nums; opacity: 0.6; }
 @media (max-width: 639.98px) {
@@ -20,12 +20,20 @@
 .auto-row-sub { grid-area: sub; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .auto-row-badge { grid-area: badge; display: inline-flex; }
 .auto-row > .ui-toggle { z-index: 1; }
+/* A routine's agent (components/agents AgentChip): after the name on wide rows, the emoji alone on phones. */
+.auto-row-agent { flex: none; max-width: 160px; }
+.auto-fact-agent { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: var(--muted); }
+.auto-for { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 @media (max-width: 639.98px) {
   .auto-row-main { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "tile name" "tile sub" ". badge"; }
   .auto-row-main > .tile { align-self: start; margin-top: 2px; }
   .auto-row-sub { white-space: normal; }
   .auto-row-badge { margin-top: 6px; }
+  .auto-row-agent { padding-inline: 6px; }
+  .auto-row-agent > .ag-chip-name { display: none; }
 }
+/* Example rows are links inside list items, so the hairline between them hangs on the item. */
+.auto-tpls > li + li > .group-row::before { content: ""; position: absolute; top: 0; inset-inline: 18px; height: 1px; background: var(--border); }
 .auto-skel { min-height: 61px; }
 .auto-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .auto-chips[data-even] { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
@@ -104,16 +112,16 @@
 .auto-form-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 24px; }
 .auto-form-foot > .auto-problem { margin-top: 0; }
 
-/* PROPOSED FOR system.css: a picked filter chip keeps its ink while hovered (today `.chip:hover` out-ranks the picked
-   state, so the chip under the pointer turns grey right after it is clicked). */
-.chip-filter:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"]):hover:not(:disabled) { background: color-mix(in oklab, var(--fill) 86%, var(--bg)); color: var(--fill-fg); }
+/* PROPOSED FOR system.css: a picked filter chip keeps its accent tint while hovered (today `.chip-filter:hover` out-ranks
+   the picked state, so the chip under the pointer turns grey right after it is clicked). */
+.chip-filter:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"]):hover:not(:disabled) { background: var(--accent-soft); color: var(--accent-strong); }
 
 /* Calendar settings section (components/calendar/settings-section.tsx still reads these from here; that lane is moving
    them into its own stylesheet, delete this block once it has). */
 .cs-days { display: grid; grid-template-columns: repeat(7, minmax(0, 40px)); gap: 4px; }
-.cs-day { width: 100%; aspect-ratio: 1; min-width: 32px; border-radius: var(--radius-pill); font-size: var(--fs-13); font-weight: 500; color: var(--muted); background: var(--surface-2); transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease; }
-.cs-day[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-strong); box-shadow: inset 0 0 0 1.5px var(--accent); }
-.cs-day:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--accent); }
+.cs-day { width: 100%; aspect-ratio: 1; min-width: 32px; border-radius: var(--r-full); font-size: var(--fs-13); font-weight: 500; color: var(--muted); background: var(--hover); transition: background-color var(--t-1) ease, color var(--t-1) ease; }
+.cs-day[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-strong); }
+.cs-day:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 @media (pointer: coarse) { .cs-days { grid-template-columns: repeat(7, minmax(0, 44px)); } }
 .cs-hours { display: flex; align-items: center; gap: 8px; }
 .cs-hours .input { width: 128px; }

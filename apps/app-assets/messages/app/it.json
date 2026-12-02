@@ -3514,7 +3514,25 @@
         "askingCodex": "Chiedo a Codex",
         "askedCodex": "Ha chiesto a Codex",
         "askingCodingAgent": "Chiedo a un agente di codice",
-        "askedCodingAgent": "Ha chiesto a un agente di codice"
+        "askedCodingAgent": "Ha chiesto a un agente di codice",
+        "deletingATodo": "Eliminazione di un’attività",
+        "deletedATodo": "Attività eliminata",
+        "suggestingTodoChanges": "Suggerimento di modifiche alle attività",
+        "suggestedTodoChanges": "Modifiche alle attività suggerite",
+        "creatingAnAgent": "Creazione di un agente",
+        "createdAnAgent": "Agente creato",
+        "updatingAnAgent": "Aggiornamento di un agente",
+        "updatedAnAgent": "Agente aggiornato",
+        "pausingAnAgent": "Messa in pausa di un agente",
+        "pausedAnAgent": "Agente messo in pausa",
+        "resumingAnAgent": "Ripresa di un agente",
+        "resumedAnAgent": "Agente ripreso",
+        "deletingAnAgent": "Eliminazione di un agente",
+        "deletedAnAgent": "Agente eliminato",
+        "wakingAnAgent": "Risveglio di un agente",
+        "wokeAnAgent": "Agente svegliato",
+        "checkingYourAgents": "Controllo degli agenti",
+        "checkedYourAgents": "Agenti controllati"
       },
       "chatUi": {
         "workedFor": "Ha lavorato per {duration}",
@@ -4286,7 +4304,9 @@
         "knows": "Cosa sa Vixi",
         "activity": "Attività di oggi",
         "calendar": "Calendario",
-        "automations": "Automazioni"
+        "automations": "Automazioni",
+        "tasks": "Attività",
+        "agents": "Agenti"
       },
       "account": {
         "label": "Account: {email}",
@@ -9319,6 +9339,461 @@
         "owner": "Proprietario",
         "member": "Membro",
         "saved": "Salvato"
+      }
+    },
+    "agents": {
+      "title": "Agenti",
+      "description": "Gli agenti lavorano per te in background. Ognuno ha un compito, controlla le cose da solo e ti avvisa quando ha bisogno di te.",
+      "new": "Nuovo agente",
+      "listLabel": "Agenti",
+      "yours": "I tuoi agenti",
+      "loading": "Caricamento degli agenti",
+      "loadError": "Impossibile caricare i tuoi agenti",
+      "loadOneError": "Impossibile caricare questo agente",
+      "retry": "Riprova",
+      "emptyTitle": "Ancora nessun agente",
+      "emptyBody": "Un agente è un assistente con un solo compito, come tenere d’occhio la tua posta in arrivo. Si sveglia da solo, fa il lavoro e ti avvisa quando ha bisogno di te.",
+      "startFrom": "Parti da",
+      "needsYou": "Serve il tuo intervento",
+      "needsYouNoQuestion": "Sta aspettando la tua risposta.",
+      "open": "Apri",
+      "openChat": "Apri la chat",
+      "openChatFor": "Apri la chat di {what}",
+      "openRoutine": "Apri la routine",
+      "noRole": "Ancora nessun ruolo",
+      "seePlans": "Vedi i piani",
+      "notNow": "Non ora",
+      "planFull": "{count, plural, one {Il tuo piano include # agente.} other {Il tuo piano include # agenti.}} Passa a un piano superiore per aggiungerne altri.",
+      "chipTitle": "Una routine di {name}. Apri {name}.",
+      "status": {
+        "working": "Al lavoro",
+        "needs_you": "Serve il tuo intervento",
+        "idle": "In attesa",
+        "paused": "In pausa"
+      },
+      "next": {
+        "paused": "In pausa",
+        "capped": "Domani",
+        "now": "Adesso",
+        "off": "Disattivato"
+      },
+      "fact": {
+        "next": "Prossimo controllo",
+        "checkin": "Controlli",
+        "tasks": "Attività",
+        "today": "Oggi"
+      },
+      "tasksOpen": "{count, plural, =0 {Nessuna} one {# aperta} other {# aperte}}",
+      "runsOf": "{used} su {limit}",
+      "runsOfLong": "{used} su {limit} esecuzioni",
+      "runsMeter": "{name}: esecuzioni di oggi rispetto al limite giornaliero",
+      "workingOn": "Sta lavorando a: {what}",
+      "started": "iniziata {when}",
+      "lastActive": "Attivo {when}",
+      "lastActiveNever": "Ancora mai attivo",
+      "neverTitle": "Ancora niente",
+      "neverBody": "{name} non si è ancora svegliato.",
+      "cardPaused": "In pausa. Non viene eseguito nulla.",
+      "cardCapped": "Limite giornaliero raggiunto",
+      "pause": "Metti in pausa",
+      "resume": "Riprendi",
+      "pauseName": "Metti in pausa {name}",
+      "resumeName": "Riprendi {name}",
+      "pauseTitle": "Mettere in pausa {name}?",
+      "pauseBody": "La pausa ferma tutto quello che sta facendo: “{what}” si interrompe subito. I controlli e le routine aspettano e le sue attività restano in coda finché non lo riprendi.",
+      "paused": "{name} è in pausa. Non viene eseguito nulla finché non lo riprendi.",
+      "resumed": "{name} è di nuovo attivo",
+      "wake": "Sveglia ora",
+      "wakeHint": "Svegliarlo subito per un controllo",
+      "woken": "{name} si sta svegliando",
+      "stop": "Ferma",
+      "stopHint": "Ferma subito quello che sta facendo. Resta attivo.",
+      "stopRun": "Ferma “{what}”",
+      "stopped": "Fermato. {name} resta attivo.",
+      "nothingToStop": "Non era in corso nulla",
+      "alreadyDone": "Aveva già finito",
+      "more": "Altro",
+      "delete": "Elimina",
+      "deleteAgent": "Elimina agente",
+      "deleteTitle": "Eliminare {name}?",
+      "deleteBody": "{routines, plural, =0 {} one {La sua routine viene eliminata. } other {Le sue # routine vengono eliminate. }}{tasks, plural, =0 {} one {La sua attività aperta torna a te. } other {Le sue # attività aperte tornano a te. }}Vengono eliminati anche le sue note e la sua cronologia. Non puoi annullare.",
+      "deleted": "{name} è stato eliminato",
+      "goneTitle": "Questo agente non c’è più",
+      "goneBody": "È stato eliminato oppure il link è vecchio.",
+      "goneAction": "Tutti gli agenti",
+      "pausedNote": "{name} è in pausa. I controlli e le routine aspettano e le sue attività restano in coda finché non lo riprendi.",
+      "needsNote": "{name} ha bisogno di te:",
+      "capNote": "{name} ha raggiunto il limite di oggi di {limit} esecuzioni. Riparte domani e le sue attività restano in coda.",
+      "capAction": "Cambia limite",
+      "kind": {
+        "checkin": "Controllo",
+        "task": "Attività",
+        "message": "Messaggio",
+        "routine": "Routine",
+        "manual": "Svegliato da te"
+      },
+      "tabsLabel": "Sezioni",
+      "tab": {
+        "activity": "Attività recenti",
+        "tasks": "Attività",
+        "routines": "Routine",
+        "memory": "Memoria",
+        "settings": "Impostazioni"
+      },
+      "composerPlaceholder": "Dai qualcosa da fare a {name}",
+      "composerHint": "Diventa un’attività su cui lavora {name}.",
+      "composerHintPaused": "{name} è in pausa. La inizia quando lo riprendi.",
+      "composerHintCapped": "Il limite di oggi è esaurito. {name} la inizia domani.",
+      "addTask": "Aggiungi attività",
+      "tell": "Diglielo e basta",
+      "tellHint": "Mandalo come messaggio. {name} si sveglia subito e risponde in una chat.",
+      "tellPaused": "Riprendi {name} per mandargli un messaggio",
+      "taskAdded": "Aggiunta alle attività di {name}",
+      "taskAddedPaused": "Aggiunta. {name} la inizia quando lo riprendi.",
+      "seeTasks": "Vedi le attività",
+      "told": "Inviato. {name} se ne occupa.",
+      "activityEmpty": "Ancora nessuna attività",
+      "activityEmptyBody": "Ogni volta che {name} si sveglia, compare qui con quello che ha fatto.",
+      "showMore": "Mostra altri {count}",
+      "addRoutine": "Aggiungi routine",
+      "routinesEmpty": "Ancora nessuna routine",
+      "routinesEmptyBody": "Una routine sveglia {name} a un orario stabilito o quando succede qualcosa, come ogni mattina o quando arriva una fattura.",
+      "routinesLead": "Le routine svegliano {name} a un orario stabilito o quando succede qualcosa.",
+      "routinesLeadPaused": "{name} è in pausa, quindi le sue routine aspettano.",
+      "memoryLead": "{name} legge queste note ogni volta che si sveglia e ne aggiunge man mano che impara. Puoi modificare tutto.",
+      "memoryLabel": "Note di {name}",
+      "memoryPlaceholder": "Ancora niente. Scrivi cosa {name} deve ricordare sempre.",
+      "memorySaved": "Note salvate",
+      "memoryNewer": "{name} ha aggiunto qualcosa alle sue note mentre modificavi. Se salvi, vengono sostituite con le tue.",
+      "memoryLoad": "Carica le ultime",
+      "memoryByAgent": "Ultima modifica di {name} · {when}",
+      "memoryByYou": "Ultima modifica tua · {when}",
+      "memoryNever": "Ancora nessuna nota",
+      "memoryCount": "{count} di {max} caratteri",
+      "save": "Salva",
+      "saved": "Salvato",
+      "revert": "Ripristina",
+      "cancel": "Annulla",
+      "create": "Crea agente",
+      "created": "{name} è pronto",
+      "newTitle": "Nuovo agente",
+      "newDescription": "Scegli un punto di partenza, poi rendilo tuo. Puoi cambiare tutto più tardi.",
+      "fallbackName": "Il tuo agente",
+      "proOnly": "Pro",
+      "section": {
+        "who": "Chi è",
+        "what": "Cosa fa",
+        "when": "Quando si sveglia",
+        "mode": "Cosa può fare da solo",
+        "where": "Dove vanno le cose"
+      },
+      "field": {
+        "name": "Nome",
+        "namePlaceholder": "Scout",
+        "emoji": "Emoji",
+        "emojiPick": "Usa {emoji}",
+        "emojiOwn": "Oppure scrivine una",
+        "role": "Ruolo",
+        "roleHint": "Una riga che dice a cosa serve.",
+        "rolePlaceholder": "Tiene d’occhio la mia posta e segnala cosa richiede me",
+        "instructions": "Istruzioni",
+        "instructionsHint": "{name} le legge ogni volta che si sveglia.",
+        "instructionsPlaceholder": "Cosa deve fare, a cosa deve stare attento e cosa non deve mai fare senza chiedere?",
+        "checkin": "Controllo",
+        "checkinHint": "Solo di giorno, dalle 7:00 alle 23:00. Si sveglia anche per attività, routine e messaggi.",
+        "dailyRuns": "Limite giornaliero",
+        "dailyRunsUnit": "esecuzioni al giorno",
+        "dailyRunsHint": "Ogni risveglio conta. Al limite {name} si ferma fino a domani e te lo dice una volta. Fino a {max}.",
+        "budget": "Limite di spesa giornaliero (facoltativo)",
+        "budgetHint": "Si ferma per la giornata anche quando le sue esecuzioni sono costate questa cifra.",
+        "noLimit": "Nessun limite",
+        "deliver": "Dove vanno i risultati",
+        "deliverHint": "Dove {name} ti racconta cosa ha fatto."
+      },
+      "checkin": {
+        "off": "Disattivato",
+        "m30": "Ogni 30 minuti",
+        "h1": "Ogni ora",
+        "h4": "Ogni 4 ore",
+        "d1": "Una volta al giorno",
+        "custom": "Personalizzato"
+      },
+      "mode": {
+        "manual": {
+          "label": "Chiedi sempre",
+          "hint": "Ti chiede prima di fare qualsiasi cosa che cambi qualcosa."
+        },
+        "smart": {
+          "label": "Intelligente",
+          "hint": "Fa da solo le cose sicure e chiede prima di quelle rischiose."
+        },
+        "auto": {
+          "label": "Automatico",
+          "hint": "Fa tutto da solo e si ferma solo quando è necessario."
+        },
+        "recommended": "Consigliato",
+        "payments": "I pagamenti richiedono sempre la tua approvazione, a ogni livello."
+      },
+      "problem": {
+        "name": "Dagli un nome.",
+        "emoji": "Usa una sola emoji.",
+        "dailyRuns": "Il limite giornaliero è un numero da 1 a 200.",
+        "dailyRunsPlan": "Il tuo piano consente fino a {max} esecuzioni al giorno.",
+        "budget": "Il limite di spesa è tra 0,10 $ e 1.000 $."
+      },
+      "tpl": {
+        "inbox": {
+          "name": "Guardiano della posta",
+          "sub": "Segnala cosa richiede te e prepara le risposte.",
+          "role": "Tiene d’occhio la mia posta e segnala cosa richiede me",
+          "instructions": "Controlla la mia posta quando ti svegli. Avvisami delle email che richiedono una mia risposta, prepara risposte brevi alle domande semplici e archivia le newsletter che non apro mai. Non inviare mai nulla senza chiedermelo."
+        },
+        "brief": {
+          "name": "Riepilogo del mattino",
+          "sub": "La tua giornata in un minuto, ogni mattina.",
+          "role": "Mi manda un breve riepilogo ogni mattina",
+          "instructions": "Ogni mattina dimmi com’è la mia giornata: riunioni, attività in scadenza oggi, email che richiedono me e il meteo. Fallo abbastanza breve da leggerlo in un minuto."
+        },
+        "bills": {
+          "name": "Bollette e abbonamenti",
+          "sub": "Ti avvisa prima di ogni scadenza.",
+          "role": "Tiene in ordine le mie bollette e i miei abbonamenti",
+          "instructions": "Tieni una lista delle mie bollette e dei miei abbonamenti. Avvisami una settimana prima di ogni scadenza o rinnovo e segnalami gli abbonamenti che non uso più. Non pagare né disdire mai nulla senza chiedermelo."
+        },
+        "research": {
+          "name": "Esploratore di temi",
+          "sub": "Segue i tuoi temi e ti racconta le novità.",
+          "role": "Segue i temi che mi interessano",
+          "instructions": "Segui questi temi per me: (scrivi qui i tuoi temi). Quando trovi qualcosa di nuovo che vale il mio tempo, dimmelo in poche righe con il link. Se non ci sono novità, resta in silenzio."
+        },
+        "travel": {
+          "name": "Pianificatore di viaggi",
+          "sub": "Confronta le opzioni e tiene d’occhio i prezzi.",
+          "role": "Pianifica i miei viaggi e tiene d’occhio i prezzi",
+          "instructions": "Aiutami a pianificare i miei viaggi. Confronta voli e alloggi, tieni pronte le opzioni migliori e controlla i prezzi dei viaggi che ho salvato. Chiedimi prima di prenotare qualsiasi cosa."
+        },
+        "blank": {
+          "name": "Vuoto",
+          "sub": "Parti da zero."
+        }
+      },
+      "routine": {
+        "newTitle": "Nuova routine",
+        "newDescription": "{name} la esegue con il suo ruolo, le sue istruzioni e le sue note.",
+        "agent": "Agente",
+        "runsAs": "{name} la esegue con il suo ruolo, le sue istruzioni e le sue note."
+      },
+      "card": {
+        "open": "Apri",
+        "openAgents": "Apri Agenti",
+        "seeAll": "Vedi tutti e {count}",
+        "gone": "Questo agente è stato eliminato"
+      }
+    },
+    "tasks": {
+      "title": "Attività",
+      "lead": {
+        "open": "{count, plural, =0 {Niente in sospeso} one {# attività aperta} other {# attività aperte}}",
+        "withAi": "{count, plural, one {# attività aperta} other {# attività aperte}} · {ai, plural, one {# con Vixi o un agente} other {# con Vixi e i tuoi agenti}}"
+      },
+      "openTasks": "Apri Attività",
+      "loading": "Caricamento delle attività",
+      "loadError": "Impossibile caricare le tue attività.",
+      "retry": "Riprova",
+      "cancel": "Annulla",
+      "save": "Salva",
+      "allDone": "Tutto fatto per oggi",
+      "views": {
+        "label": "Vista",
+        "today": "Oggi",
+        "upcoming": "In arrivo",
+        "all": "Tutte",
+        "done": "Completate"
+      },
+      "lists": {
+        "label": "Liste",
+        "all": "Tutte le liste",
+        "options": "Opzioni della lista",
+        "new": "Nuova lista",
+        "newTitle": "Nuova lista",
+        "create": "Crea lista",
+        "rename": "Rinomina “{name}”",
+        "renameTitle": "Rinomina lista",
+        "name": "Nome della lista",
+        "namePlaceholder": "Ad esempio, Casa",
+        "taken": "Hai già una lista con questo nome.",
+        "makeDefault": "Rendila predefinita",
+        "defaultHint": "Le nuove attività vanno qui, a meno che tu non scelga un’altra lista.",
+        "isDefault": "Lista predefinita"
+      },
+      "add": {
+        "label": "Aggiungi un’attività",
+        "today": "Aggiungi un’attività per oggi",
+        "upcoming": "Aggiungi un’attività per domani o indica un giorno",
+        "all": "Aggiungi un’attività"
+      },
+      "sections": {
+        "overdue": "In ritardo",
+        "today": "Oggi",
+        "vixi": "Con Vixi e gli agenti",
+        "upcoming": "In arrivo",
+        "anytime": "Senza data",
+        "doneToday": "Completate oggi",
+        "doneYesterday": "Completate ieri",
+        "doneEarlier": "Prima"
+      },
+      "empty": {
+        "today": {
+          "title": "Niente per oggi",
+          "body": "Aggiungi un’attività qui sopra o chiedi a Vixi di organizzare la tua giornata."
+        },
+        "upcoming": {
+          "title": "Niente in arrivo",
+          "body": "Qui compaiono le attività con un giorno successivo a oggi."
+        },
+        "all": {
+          "title": "Nessuna attività aperta",
+          "body": "Aggiungine una qui sopra o dì a Vixi cosa c’è da fare."
+        },
+        "done": {
+          "title": "Ancora niente di completato",
+          "body": "Qui compaiono le attività che finisci."
+        },
+        "cleared": {
+          "title": "Tutto fatto per oggi",
+          "body": "{count, plural, one {# attività completata oggi.} other {# attività completate oggi.}}"
+        },
+        "inList": "Niente qui in “{list}”."
+      },
+      "day": {
+        "today": "Oggi",
+        "tomorrow": "Domani",
+        "yesterday": "Ieri",
+        "nextWeek": "Settimana prossima",
+        "pick": "Scegli una data…",
+        "none": "Nessun giorno"
+      },
+      "priority": {
+        "0": "Nessuna priorità",
+        "1": "Bassa",
+        "2": "Media",
+        "3": "Alta"
+      },
+      "repeat": {
+        "none": "Non si ripete",
+        "daily": "Ogni giorno",
+        "weekdays": "Ogni giorno feriale",
+        "weekly": "Ogni settimana",
+        "monthly": "Ogni mese",
+        "yearly": "Ogni anno",
+        "custom": "Ripetizione personalizzata"
+      },
+      "owner": {
+        "label": "Responsabile",
+        "me": "Io",
+        "vixi": "Vixi",
+        "vixiHint": "Vixi se ne occupa e ti dice com’è andata.",
+        "agent": "un agente",
+        "paused": "In pausa",
+        "newAgent": "Crea un agente"
+      },
+      "status": {
+        "queued": "In coda",
+        "running": "Al lavoro",
+        "needs_input": "Serve il tuo intervento",
+        "failed": "Non riuscita",
+        "done": "Completata",
+        "paused": "Agente in pausa",
+        "capped": "In attesa di domani",
+        "starts": "Inizia {day}"
+      },
+      "ai": {
+        "openChat": "Apri la chat",
+        "retry": "Riprova",
+        "takeBack": "Riprendila tu",
+        "markDone": "Segna come completata"
+      },
+      "check": "Segna “{title}” come completata",
+      "uncheck": "Segna “{title}” come non completata",
+      "carriedOver": "Dal giorno prima",
+      "notSaved": "Non salvata",
+      "steps": "{done}/{total}",
+      "schedule": "Pianifica “{title}”",
+      "scheduleShort": "Pianifica",
+      "delete": "Elimina “{title}”",
+      "edit": {
+        "open": "Modifica “{title}”",
+        "close": "Chiudi",
+        "title": "Titolo",
+        "notes": "Note",
+        "notesPlaceholder": "Aggiungi note",
+        "details": "Dettagli",
+        "day": "Giorno",
+        "noDay": "Nessun giorno",
+        "priority": "Priorità",
+        "repeat": "Ripeti",
+        "list": "Lista",
+        "owner": "Responsabile",
+        "subtasks": "Passaggi",
+        "subtaskTitle": "Passaggio",
+        "addSubtask": "Aggiungi un passaggio",
+        "remove": "Rimuovi",
+        "removeSubtask": "Rimuovi “{title}”",
+        "delete": "Elimina"
+      },
+      "suggest": {
+        "title": "Suggerito da Vixi",
+        "accept": "Accetta",
+        "dismiss": "Ignora",
+        "acceptAll": "Accetta tutto",
+        "acceptThis": "Accetta: {what}",
+        "dismissThis": "Ignora: {what}",
+        "showAll": "Mostra tutti e {count}",
+        "showFewer": "Mostra meno",
+        "what": {
+          "add": "Aggiungi “{title}”",
+          "update": "Modifica “{title}”",
+          "complete": "Segna “{title}” come completata",
+          "delete": "Elimina “{title}”"
+        },
+        "applied": {
+          "add": "“{title}” aggiunta",
+          "update": "“{title}” modificata",
+          "complete": "“{title}” segnata come completata",
+          "delete": "“{title}” eliminata"
+        },
+        "appliedAll": "{count, plural, one {# suggerimento applicato} other {# suggerimenti applicati}}",
+        "fact": {
+          "rename": "Rinomina in “{title}”",
+          "due": "Scade {day}",
+          "planned": "{day}",
+          "noDay": "Nessun giorno",
+          "priority": {
+            "0": "Nessuna priorità",
+            "1": "Priorità bassa",
+            "2": "Priorità media",
+            "3": "Priorità alta"
+          },
+          "owner": "Affidala a {name}",
+          "ownerMe": "Restituiscila a te",
+          "list": "Sposta in {name}",
+          "notes": "Aggiunge note"
+        }
+      },
+      "agent": {
+        "add": "Aggiungi un’attività per {name}",
+        "open": "Aperte",
+        "recent": "Completate di recente",
+        "empty": "{name} non ha ancora attività. Aggiungine una qui sopra."
+      },
+      "card": {
+        "deleted": "Eliminata",
+        "undo": "Annulla",
+        "undone": "Ripristinata",
+        "suggestions": "{count, plural, one {# suggerimento per le tue attività} other {# suggerimenti per le tue attività}}",
+        "suggestionsSub": "Non cambia niente finché non accetti.",
+        "handled": "Tutto a posto. Non c’è più niente da rivedere qui.",
+        "openTasks": "Apri Attività"
       }
     }
   }

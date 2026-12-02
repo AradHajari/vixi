@@ -515,11 +515,11 @@ function GradePanel({ grade, q, items, rubricAll, sub, busy, activePin, setActiv
             const hasPin = grade.anchors?.some((x) => x.itemId === it.id);
             if (editing === it.id) return <li key={it.id} className="px-2 py-1"><ItemEditor item={it} onCancel={() => setEditing(null)} onSave={(p) => onEditItem(it, p)} /></li>;
             return (
-              <li key={it.id} className={cx("flex items-center gap-0.5 rounded-xl pe-1 transition-colors duration-[var(--t-1)]", activePin === pinKey ? "bg-[var(--pressed)]" : on ? "bg-[var(--hover)]" : "hover:bg-[var(--hover)]")}>
+              <li key={it.id} className={cx("flex items-center gap-0.5 rounded-xl pe-1 transition-colors duration-[var(--t-1)]", activePin === pinKey ? "bg-[var(--pressed)]" : on ? "bg-accent-soft" : "hover:bg-[var(--hover)]")}>
                 <button type="button" aria-pressed={on} disabled={pending} onClick={() => onToggle(it.id)} onMouseEnter={() => hasPin && setActivePin(pinKey)}
                   data-testid="rubric-item" data-on={on}
                   className="flex min-h-11 min-w-0 flex-1 items-center gap-2.5 rounded-xl px-2 py-2 text-start text-sm transition-transform duration-[var(--t-1)] active:scale-[0.99] disabled:opacity-50">
-                  <kbd className={cx("grid size-6 shrink-0 place-items-center rounded-md font-sans text-xs font-semibold transition-colors duration-[var(--t-2)]", on ? "bg-fill text-fill-fg" : "bg-[var(--hover)] text-muted")}>{k + 1}</kbd>
+                  <kbd className={cx("grid size-6 shrink-0 place-items-center rounded-md font-sans text-xs font-semibold transition-colors duration-[var(--t-2)]", on ? "bg-accent text-accent-fg" : "bg-[var(--hover)] text-muted")}>{k + 1}</kbd>
                   <span className={cx("min-w-0 flex-1", !on && "text-muted")}>{it.label}</span>
                   <span className={cx("shrink-0 tabular-nums font-medium", !on ? "text-faint-text" : it.kind === "deduction" ? "text-danger-text" : "text-success-text")}>{fmtPoints(it.points)}</span>
                 </button>

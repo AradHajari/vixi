@@ -10,7 +10,7 @@ import { ScreenHeader } from "@/components/ScreenHeader";
 import { Button, Card, PageTitle, Pill, SectionTitle, SkeletonRows, TITLE_MAX_SCALE, useScrolled } from "@/components/ui";
 import { hermes } from "@/lib/hermes";
 import { countTiles, policyRows, schoolErrorText } from "@/lib/school";
-import { borderW, colors, radius, space, themed, type } from "@/theme";
+import { colors, depth, radius, space, themed, type } from "@/theme";
 
 const edu = eduApi(hermes);
 
@@ -89,7 +89,7 @@ function Overview({ o }: { o: SchoolOverview }) {
 const styles = themed(() => StyleSheet.create({
   line: { flexDirection: "row", alignItems: "center", gap: space(3) },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: space(3) },
-  tile: { flexBasis: "47%", flexGrow: 1, backgroundColor: colors.surface, borderRadius: radius.lg, borderWidth: borderW, borderColor: colors.border, padding: space(4), gap: 2 },
+  tile: { flexBasis: "47%", flexGrow: 1, backgroundColor: colors.surface, borderRadius: radius.lg, ...(depth.e1 as object), padding: space(4), gap: 2 },
   policy: { flexDirection: "row", alignItems: "center", gap: space(3), paddingVertical: 10, minHeight: 52 },
   divider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
 }));

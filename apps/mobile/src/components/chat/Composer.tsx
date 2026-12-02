@@ -262,7 +262,7 @@ function SendButton({ testID, mode, enabled, streaming, onSend, onStop }: { test
       onPress={stop ? onStop : onSend}>
       <Animated.View style={[styles.send, circle]}>
         <Animated.View style={[StyleSheet.absoluteFill, styles.sendFill, fill]} />
-        <Animated.View style={[StyleSheet.absoluteFill, styles.center, arrow]}><Ionicons name="arrow-up" size={18} color={active ? colors.fillFg : colors.textFaint} /></Animated.View>
+        <Animated.View style={[StyleSheet.absoluteFill, styles.center, arrow]}><Ionicons name="arrow-up" size={18} color={active ? colors.accentText : colors.textFaint} /></Animated.View>
         <Animated.View style={[StyleSheet.absoluteFill, styles.center, square]}><View style={styles.stopSquare} /></Animated.View>
       </Animated.View>
     </Pressable>
@@ -337,11 +337,11 @@ const styles = themed(() => StyleSheet.create({
   input: { ...(Platform.OS === "ios" ? { alignSelf: "stretch" as const } : { flex: 1 }), color: colors.text, fontSize: size.input, lineHeight: 22, maxHeight: 22 * 6 + 16, minHeight: 44, paddingHorizontal: space(2), paddingTop: Platform.OS === "ios" ? 10 : 9, paddingBottom: 8, fontFamily: font.text, ...(Platform.OS === "web" ? { outlineStyle: "none" } as object : {}) },
   bar: { flexDirection: "row", alignItems: "center", gap: space(1), minHeight: 36 },
   options: { flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", gap: 2 },
-  mic: { width: 32, height: 32, borderRadius: radius.sm, alignItems: "center", justifyContent: "center", marginRight: space(1) },
+  mic: { width: 32, height: 32, borderRadius: radius.full, alignItems: "center", justifyContent: "center", marginRight: space(1) },
   send: { width: 32, height: 32, borderRadius: 16, backgroundColor: colors.hover, overflow: "hidden" },
-  sendFill: { backgroundColor: colors.fill, borderRadius: 16 },
+  sendFill: { backgroundColor: colors.accent, borderRadius: 16 },
   center: { alignItems: "center", justifyContent: "center" },
-  stopSquare: { width: 11, height: 11, borderRadius: 3, backgroundColor: colors.fillFg },
+  stopSquare: { width: 11, height: 11, borderRadius: 3, backgroundColor: colors.accentText },
   // Attachment chips above the text
   chip: { flexDirection: "row", alignItems: "center", gap: space(2), height: 52, paddingLeft: space(2), paddingRight: 30, borderRadius: radius.field, backgroundColor: colors.hover, overflow: "hidden" },
   chipImg: { width: 52, paddingLeft: 0, paddingRight: 0 },

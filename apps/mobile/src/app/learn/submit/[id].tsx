@@ -14,7 +14,7 @@ import { k, LearnHeader, Loading, ProgressBar } from "@/components/learn/kit";
 import { Button, tap } from "@/components/ui";
 import { edu, errorText } from "@/lib/learn/api";
 import { addShot, defaultAssignment, mimeOf, removeShot, retakeShot, toggleQuestion, unassigned, type Shot } from "@/lib/learn/pages";
-import { colors, radius, space, type, themed } from "@/theme";
+import { colors, depth, radius, space, themed, type } from "@/theme";
 
 async function bytesOf(uri: string): Promise<ArrayBuffer> {
   if (Platform.OS === "web") return (await fetch(uri)).arrayBuffer();
@@ -119,11 +119,11 @@ const s = themed(() => StyleSheet.create({
   top: { flexDirection: "row", alignItems: "center", paddingHorizontal: space(4), paddingVertical: space(2) },
   topTitle: { color: "#fff", fontSize: 16, fontWeight: "600" },
   topSub: { color: "rgba(255,255,255,0.75)", fontSize: 13 },
-  page: { flexDirection: "row", gap: space(4), marginTop: space(4), padding: space(3), borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border },
+  page: { flexDirection: "row", gap: space(4), marginTop: space(4), padding: space(3), borderRadius: radius.lg, backgroundColor: colors.surface, ...(depth.e1 as object) },
   thumb: { width: 72, height: 96, borderRadius: radius.sm, backgroundColor: colors.hover },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: space(2) },
-  chip: { minWidth: 48, height: 36, paddingHorizontal: space(3), borderRadius: radius.full, borderWidth: 1, borderColor: colors.border, alignItems: "center", justifyContent: "center", backgroundColor: colors.bg },
-  chipOn: { backgroundColor: colors.accent, borderColor: colors.accent },
+  chip: { minWidth: 48, height: 36, paddingHorizontal: space(3), borderRadius: radius.full, alignItems: "center", justifyContent: "center", backgroundColor: colors.hover },
+  chipOn: { backgroundColor: colors.accent },
   chipText: { color: colors.text, fontWeight: "600" },
   footer: { paddingHorizontal: space(5), paddingTop: space(3), borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border, backgroundColor: colors.bg },
 }));

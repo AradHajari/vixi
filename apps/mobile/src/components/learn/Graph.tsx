@@ -12,7 +12,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Circle, G, Line, Path, Rect, Text as SvgText } from "react-native-svg";
 import { gestureView, sliderFraction, sliderLabel, sliderValue } from "@/lib/learn/graphUi";
 import { lt } from "@/lib/learn/strings";
-import { borderW, colors, radius, space, themed, type } from "@/theme";
+import { colors, depth, radius, space, themed, type } from "@/theme";
 import { tap } from "../ui";
 import { Chart } from "./Chart";
 
@@ -246,15 +246,15 @@ export function Slider({ name, min, max, step, value, onChange }: { name: string
 }
 
 const g = themed(() => StyleSheet.create({
-  card: { marginBottom: space(3), padding: space(2), borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: borderW, borderColor: colors.border },
+  card: { marginBottom: space(3), padding: space(2), borderRadius: radius.lg, backgroundColor: colors.surface, ...(depth.e1 as object) },
   bar: { flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: space(1), paddingBottom: space(2) },
-  barBtn: { width: 32, height: 32, borderRadius: radius.sm, alignItems: "center", justifyContent: "center" },
-  skeleton: { height: 160, borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: borderW, borderColor: colors.border, alignItems: "center", justifyContent: "center", gap: 6, marginBottom: space(3) },
-  code: { backgroundColor: colors.term, borderRadius: radius.sm, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border },
+  barBtn: { width: 32, height: 32, borderRadius: radius.full, alignItems: "center", justifyContent: "center" },
+  skeleton: { height: 160, borderRadius: radius.lg, backgroundColor: colors.surface, ...(depth.e1 as object), alignItems: "center", justifyContent: "center", gap: 6, marginBottom: space(3) },
+  code: { backgroundColor: colors.term, borderRadius: radius.sm, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.hairline },
   codeText: { fontFamily: mono, fontSize: 12, lineHeight: 18, color: colors.termText },
   errText: { ...type.small, color: colors.dangerText, marginTop: space(1), marginBottom: space(3) },
   itemErr: { position: "absolute", top: 6, left: 8, right: 8, fontSize: 12, color: colors.dangerText },
-  coords: { position: "absolute", left: 8, bottom: 8, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8, backgroundColor: colors.hover, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border },
+  coords: { position: "absolute", left: 8, bottom: 8, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8, backgroundColor: colors.hover, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.hairline },
   coordsText: { color: colors.text, fontSize: 12, fontFamily: mono },
   legend: { position: "absolute", right: 8, top: 6, gap: 2, alignItems: "flex-end", maxWidth: "60%" },
   slider: { flexDirection: "row", alignItems: "center", gap: space(3), paddingHorizontal: space(1), height: 40 },
@@ -262,7 +262,7 @@ const g = themed(() => StyleSheet.create({
   track: { flex: 1, height: 40, justifyContent: "center" },
   rail: { height: 4, borderRadius: 2, backgroundColor: colors.hover },
   fill: { position: "absolute", left: 0, height: 4, borderRadius: 2, backgroundColor: colors.accent },
-  thumb: { position: "absolute", width: 22, height: 22, borderRadius: radius.full, backgroundColor: colors.bg, borderWidth: 2, borderColor: colors.accent },
+  thumb: { position: "absolute", width: 22, height: 22, borderRadius: radius.full, backgroundColor: colors.surface, borderWidth: 2, borderColor: colors.accent },
   sliderValue: { color: colors.textDim, fontSize: 13, fontFamily: mono, minWidth: 40, textAlign: "right" },
   full: { flex: 1, backgroundColor: colors.bg },
   fullBar: { flexDirection: "row", alignItems: "center", paddingHorizontal: space(3), paddingBottom: space(3) },

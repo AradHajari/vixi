@@ -9,7 +9,7 @@ import { parse } from "../lib/validate";
 import * as auto from "../services/automations";
 import { handleTodoistHook } from "../services/todos/sync";
 
-const ListQuery = z.object({ state: z.enum(["active", "paused", "done", "error"]).optional() });
+const ListQuery = z.object({ state: z.enum(["active", "paused", "done", "error"]).optional(), agentId: z.string().max(80).optional() });
 const RangeQuery = z.object({ from: z.string().datetime({ offset: true }), to: z.string().datetime({ offset: true }) });
 const RunsQuery = z.object({ limit: z.coerce.number().int().min(1).max(200).optional() });
 const TestBody = z.object({ trigger: z.unknown() });
@@ -34,7 +34,7 @@ export function automationRoutes(app: FastifyInstance, ctx: Ctx, hooks: AuthHook
   // Unsaved automation preview (the clients' editor calls /draft/test): same as /test, `trigger` in the body.
   app.post("/v1/automations/draft/test", pre, async (req) => auto.testTrigger(ctx, uid(req), parse(TestBody, req.body).trigger));
   app.post("/v1/automations/signal", pre, async (req) => auto.handleSignal(ctx, uid(req), req.body));
-  app.get<{ Params: { id: string } }>("/v1/automations/:id", pre, async (req) => auto.automationDto(await auto.getAutomation(ctx, uid(req), req.params.id)));
+  app.get<{ Params: { id: string } }>("/v1/automations/:id", pre, async (req) => auto.automationDto(await auto.getVisibleAutomation(ctx, uid(req), req.params.id)));
   app.patch<{ Params: { id: string } }>("/v1/automations/:id", pre, async (req) => {
     const dto = await auto.updateAutomation(ctx, uid(req), req.params.id, parse(AutomationPatch, req.body), USER);
     await auto.afterSave(ctx, uid(req), dto);
@@ -46,7 +46,7 @@ export function automationRoutes(app: FastifyInstance, ctx: Ctx, hooks: AuthHook
   app.post<{ Params: { id: string } }>("/v1/automations/:id/resume", pre, async (req) => auto.setPaused(ctx, uid(req), req.params.id, false, USER));
   app.post<{ Params: { id: string } }>("/v1/automations/:id/run", pre, async (req, reply) => reply.status(202).send(await auto.runNow(ctx, uid(req), req.params.id, USER)));
   app.post<{ Params: { id: string } }>("/v1/automations/:id/test", pre, async (req) => {
-    const a = await auto.getAutomation(ctx, uid(req), req.params.id);
+    const a = await auto.getVisibleAutomation(ctx, uid(req), req.params.id);
     const body = (req.body ?? {}) as { trigger?: unknown };
     return auto.testTrigger(ctx, uid(req), body.trigger ?? a.trigger);
   });

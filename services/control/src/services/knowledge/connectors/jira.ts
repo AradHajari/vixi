@@ -175,6 +175,10 @@ export function jiraConnector(env: ConnectorEnv): Connector {
       return { publicInOrg: acl.publicInOrg, users: [...new Set(acl.users)].sort(), groups: [...new Set(acl.groups)].sort() };
     },
     async recheck() { return null; },
+    async gone(externalId) {
+      const key = /^issue:([A-Z][A-Z0-9_]*-\d+)$/.exec(externalId)?.[1];
+      return !!key && jiraIssueGone(env, key);
+    },
     async watch({ url }) {
       if (!keys.length) return null;
       const r = await getJson<{ webhookRegistrationResult?: Array<{ createdWebhookId?: number; errors?: string[] }> }>(env, `${jiraApi(await cid())}/webhook`, {

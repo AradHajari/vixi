@@ -176,7 +176,7 @@ function Viewport({ tab, frame, view, streaming, now, onDone }: { tab: DockTab; 
 }
 
 const styles = themed(() => StyleSheet.create({
-  dock: { maxHeight: "55%", borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border, backgroundColor: colors.bg, paddingHorizontal: space(3), paddingTop: space(2), paddingBottom: space(2) },
+  dock: { maxHeight: "55%", borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border, backgroundColor: colors.paper, paddingHorizontal: space(3), paddingTop: space(2), paddingBottom: space(2) },
   strip: { flexDirection: "row", alignItems: "center", gap: space(1), height: h.md },
   // A tab: the Chip look (32 high, 8 px corners), soft fill when it is the front tab.
   chip: { flexDirection: "row", alignItems: "center", height: h.chip, maxWidth: 180, borderRadius: radius.sm, paddingLeft: 10, paddingRight: space(1) },
@@ -186,9 +186,9 @@ const styles = themed(() => StyleSheet.create({
   dotSlot: { width: 16, height: 16, alignItems: "center", justifyContent: "center" },
   urlRow: { flexDirection: "row", alignItems: "center", gap: space(2), marginTop: space(1), paddingLeft: 10, paddingRight: space(1), minHeight: h.md, borderRadius: radius.md, backgroundColor: colors.hover },
   url: { flex: 1, color: colors.textDim, fontSize: size.label, fontFamily: font.text },
-  handoff: { flexDirection: "row", alignItems: "center", gap: space(3), marginTop: space(2), padding: space(3), borderRadius: radius.field, backgroundColor: colors.surface, borderWidth: borderW, borderColor: colors.border },
+  handoff: { flexDirection: "row", alignItems: "center", gap: space(3), marginTop: space(2), padding: space(3), borderRadius: radius.field, backgroundColor: colors.surface, borderWidth: borderW, borderColor: colors.hairline },
   stage: { flex: 1, marginTop: space(2), alignItems: "center", justifyContent: "center", minHeight: 0 },
-  frame: { borderRadius: radius.field, borderWidth: borderW, borderColor: colors.border, backgroundColor: colors.surface2, overflow: "hidden" },
+  frame: { borderRadius: radius.field, borderWidth: borderW, borderColor: colors.hairline, backgroundColor: colors.surface2, overflow: "hidden" },
   // The page is waiting for the user: the one place the frame is outlined in amber.
   frameHandoff: { borderColor: colors.warning, borderWidth: 2 },
   waiting: { ...StyleSheet.absoluteFill, alignItems: "center", justifyContent: "center" },

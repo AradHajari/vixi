@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 import { ActivityIndicator, I18nManager, Platform, StyleSheet, Text, View, type StyleProp, type ViewStyle } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Circle } from "react-native-svg";
-import { borderW, colors, font, height as heights, isDark, radius, size as sizes, space, type, themed, weight } from "@/theme";
+import { colors, depth, font, height as heights, isDark, radius, size as sizes, space, themed, type, weight } from "@/theme";
 import { canSellPlansInApp } from "@/lib/policy";
 import { Glyph } from "../Glyph";
 import { UpgradeNote } from "../UpgradeNote";
@@ -232,10 +232,10 @@ export const k = themed(() => StyleSheet.create({
   mid: { flex: 1, minWidth: 0, alignItems: "center", justifyContent: "center" },
   title: { fontSize: sizes.input, fontWeight: weight.semibold, letterSpacing: -0.2, color: colors.text, fontFamily: font.text, textAlign: "center" },
   subtitle: { fontSize: sizes.caption, lineHeight: 16, color: colors.textDim, fontFamily: font.text, textAlign: "center" },
-  iconBtn: { width: 36, height: 36, borderRadius: radius.md, alignItems: "center", justifyContent: "center" },
-  toolCard: { width: 112, padding: space(3), borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: borderW, borderColor: colors.border, gap: 4 },
+  iconBtn: { width: 36, height: 36, borderRadius: radius.full, alignItems: "center", justifyContent: "center" },
+  toolCard: { width: 112, padding: space(3), borderRadius: radius.lg, backgroundColor: colors.surface, ...(depth.e1 as object), gap: 4 },
   toolLabel: { color: colors.text, fontSize: sizes.ui, lineHeight: 20, fontWeight: weight.medium, fontFamily: font.text, marginTop: space(2) },
-  group: { backgroundColor: colors.surface, borderRadius: radius.lg, borderWidth: borderW, borderColor: colors.border, paddingHorizontal: space(4) },
+  group: { backgroundColor: colors.surface, borderRadius: radius.lg, ...(depth.e1 as object), paddingHorizontal: space(4) },
   row: { flexDirection: "row", alignItems: "center", gap: space(3), paddingVertical: 10, minHeight: heights.row },
   rowTitle: { fontSize: sizes.read, lineHeight: 20, fontWeight: weight.medium, letterSpacing: -0.1, color: colors.text, fontFamily: font.text },
   rowDivider: { height: StyleSheet.hairlineWidth, backgroundColor: colors.border },

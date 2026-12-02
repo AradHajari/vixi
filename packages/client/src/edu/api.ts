@@ -101,7 +101,10 @@ export function eduApi(client: Client) {
     rotateJoinCode: (id: string) => send<{ joinCode: string }>("POST", `/edu/classes/${enc(id)}/join-code/rotate`),
     join: (code: string) => send<EduClass>("POST", "/edu/join", { code }),
     members: (classId: string) => get<ClassMember[]>(`/edu/classes/${enc(classId)}/members`),
-    invite: (classId: string, emails: string[], role: ClassRole = "student") => send<ClassMember[]>("POST", `/edu/classes/${enc(classId)}/invites`, { emails, role }),
+    /** Existing accounts are invited (`invited`) and join only when they accept; `pending` addresses join with the code. */
+    invite: (classId: string, emails: string[], role: ClassRole = "student") => send<{ invited: string[]; pending: string[]; joinCode: string | null }>("POST", `/edu/classes/${enc(classId)}/invites`, { emails, role }),
+    invites: () => get<Array<{ classId: string; name: string; role: ClassRole }>>("/edu/invites"),
+    answerInvite: (classId: string, answer: "accept" | "decline") => send<EduClass | void>("POST", `/edu/classes/${enc(classId)}/invite/${answer}`),
     removeMember: (classId: string, userId: string) => send<void>("DELETE", `/edu/classes/${enc(classId)}/members/${enc(userId)}`),
 
     materials: (classId: string) => get<ClassMaterial[]>(`/edu/classes/${enc(classId)}/materials`),

@@ -11,6 +11,7 @@ export * from "./media";
 export * from "./work";
 export * from "./factory";
 export * from "./time";
+export * from "./user-agents";
 export * from "./shopify";
 export * from "./browser";
 export * from "./activity";

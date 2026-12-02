@@ -533,6 +533,13 @@
       "when": 1795320000000,
       "tag": "0098_self_hosted",
       "breakpoints": true
+    },
+    {
+      "idx": 76,
+      "version": "7",
+      "when": 1795406400000,
+      "tag": "0099_user_agents",
+      "breakpoints": true
     }
   ]
 }

@@ -7,7 +7,7 @@ import { Button, IconTile, type IconName } from "@/components/ui";
 import { sanitizeServerCopy } from "@/lib/policy";
 import { isSelfHosted } from "@/lib/server";
 import { useStore } from "@/lib/store";
-import { borderW, colors, radius, space, type, themed } from "@/theme";
+import { colors, depth, radius, space, themed, type } from "@/theme";
 
 export function UpgradeNote({ message, title, icon = "lock-closed-outline", cta, start = "pro", onClose, onOpen, testID = "upgrade-note" }: {
   message: string; title?: string; icon?: IconName;
@@ -42,5 +42,5 @@ export function UpgradeNote({ message, title, icon = "lock-closed-outline", cta,
 }
 
 const styles = themed(() => StyleSheet.create({
-  card: { padding: space(4), borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: borderW, borderColor: colors.border, marginBottom: space(3) },
+  card: { padding: space(4), borderRadius: radius.lg, backgroundColor: colors.surface, ...(depth.e1 as object), marginBottom: space(3) },
 }));

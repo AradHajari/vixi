@@ -25,8 +25,8 @@ export function PrintView({ title, subtitle, children, toolbar, autoPrint = fals
   }, [autoPrint]);
   useEffect(() => { const prev = document.title; document.title = title; return () => { document.title = prev; }; }, [title]);
   return (
-    <div className="min-h-dvh bg-surface-2 print:bg-white" data-testid={testid}>
-      <div className="no-print sticky top-0 z-10 border-b border-border bg-surface/90 backdrop-blur">
+    <div className="min-h-dvh bg-canvas print:bg-white" data-testid={testid}>
+      <div className="no-print sticky top-0 z-10 bg-canvas/85 backdrop-blur">
         <div className="mx-auto flex max-w-[860px] flex-wrap items-center gap-2 px-4 py-2.5">
           {backHref ? (
             <a href={backHref} className={pill("ghost", "sm")}><LearnGlyph name="back" className="size-4" />{t("back")}</a>
@@ -40,7 +40,7 @@ export function PrintView({ title, subtitle, children, toolbar, autoPrint = fals
           </button>
         </div>
       </div>
-      <article className="mx-auto my-6 max-w-[860px] rounded-2xl border border-border bg-surface px-6 py-8 shadow-sm sm:px-12 sm:py-12 print:m-0 print:max-w-none print:rounded-none print:border-0 print:p-0 print:shadow-none">
+      <article className="mx-auto my-6 max-w-[860px] rounded-2xl bg-surface px-6 py-8 shadow-[var(--e-1)] sm:px-12 sm:py-12 print:m-0 print:max-w-none print:rounded-none print:p-0 print:shadow-none">
         <header className="mb-8 border-b border-border pb-5">
           <p className="text-xs font-medium uppercase tracking-wide text-faint-text">Vixi AI</p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight" data-testid="print-title">{title}</h1>

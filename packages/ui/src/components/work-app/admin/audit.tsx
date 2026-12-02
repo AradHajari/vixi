@@ -127,7 +127,7 @@ function EventDrawer({ event, onClose }: { event: AuditEvent | null; onClose: ()
           {event.evidenceRef && img?.text === undefined && (
             <div>
               <p className="label">{t("drawer.screenshot")}</p>
-              <div className="overflow-hidden rounded-2xl border border-border bg-[var(--hover)]" style={{ aspectRatio: "16 / 10" }}>
+              <div className="overflow-hidden rounded-2xl bg-[var(--hover)]" style={{ aspectRatio: "16 / 10" }}>
                 {img?.url ? <img src={img.url} alt={t("drawer.screenshotAlt")} className="size-full object-cover object-top" />
                   : img?.error ? <p className="grid size-full place-items-center p-4 text-center text-sm text-muted">{img.error}</p>
                   : <div className="skel size-full !rounded-none" aria-label={t("drawer.loadingScreenshot")} />}

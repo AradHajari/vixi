@@ -248,7 +248,7 @@ function Screenshot({ refId, label }: { refId: string; label: string }) {
   return (
     <figure>
       <figcaption className="mb-1 text-xs text-muted">{label}</figcaption>
-      <div className="relative overflow-hidden rounded-xl border border-border bg-[var(--hover)]" style={{ aspectRatio: "8 / 5" }}>
+      <div className="relative overflow-hidden rounded-xl bg-[var(--hover)]" style={{ aspectRatio: "8 / 5" }}>
         {url ? <img src={url} alt={tr("screenshotAlt")} className="absolute inset-0 size-full object-cover" /> : failed ? <p className="absolute inset-0 grid place-items-center text-xs text-muted">{tr("evidenceMissing")}</p> : <div className="skel absolute inset-0 !rounded-none" />}
       </div>
     </figure>

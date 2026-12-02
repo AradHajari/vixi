@@ -153,22 +153,24 @@ export function renderStatus(root: HTMLElement, s: Status, opts: { compact?: boo
           h("span", { class: "group-detail" }, s.paused ? "Vixi cannot use this browser until you resume." : "Stops Vixi from using this browser.")),
         h("label", { class: "switch" }, toggle, h("span", {})))));
     if (v.next) nodes.push(h("p", { class: v.state === "offline" ? "notice" : "caption", id: "next-step" }, v.next));
-    const disc = h("button", { class: "btn btn-danger-outline", id: "disconnect", type: "button" }, "Disconnect");
+    // The popup: the one primary action takes its own line, the rest are small capsules under it (Disconnect apart, at the end).
+    const sm = opts.compact ? "" : " btn-sm";
+    const disc = h("button", { class: `btn btn-danger-outline${sm}`, id: "disconnect", type: "button" }, "Disconnect");
     disc.addEventListener("click", busy(disc, async () => {
       if (confirm("Disconnect this browser from Vixi AI? You can connect it again any time.")) await send({ type: "disconnect" });
     }));
     // Offline: retries run by themselves with a growing pause; "Reconnect" tries right now.
-    const again = s.phase === "offline" ? h("button", { class: "btn btn-secondary", id: "reconnect", type: "button" }, "Reconnect") : null;
+    const again = s.phase === "offline" ? h("button", { class: `btn btn-secondary${sm}`, id: "reconnect", type: "button" }, "Reconnect") : null;
     again?.addEventListener("click", busy(again, () => send({ type: "reconnect" })));
     const appUrl = s.appUrl;
     const open = appUrl && !opts.compact ? h("button", { class: "btn btn-primary grow", id: "open-app", type: "button" }, "Open Vixi AI") : null;
     open?.addEventListener("click", () => void chrome.tabs.create({ url: appUrl! }));
     // "Test connection": is the line to Vixi alive right now? (it reconnects first when it is not)
-    const test = !opts.compact && !s.paused ? h("button", { class: "btn btn-secondary", id: "test", type: "button" }, "Test connection") : null;
+    const test = !opts.compact && !s.paused ? h("button", { class: "btn btn-secondary btn-sm", id: "test", type: "button" }, "Test connection") : null;
     // The result comes back in the status (every render starts from it), shown for 15 s.
     if (test && s.lastTest && Date.now() - s.lastTest.at < 15_000) test.textContent = s.lastTest.ok ? STRINGS.testOk : STRINGS.testFailed;
     test?.addEventListener("click", busy(test, () => send({ type: "testConnection" })));
-    nodes.push(h("div", { class: "row" }, open ?? null, again, test, disc));
+    nodes.push(h("div", { class: "row actions" }, open ?? null, again, test, disc));
   }
   root.replaceChildren(...nodes);
 }

@@ -45,6 +45,8 @@ import {
 import { AccountDomain } from "./account";
 
 export class SessionsDomain extends AccountDomain {
+  /** Chats that are an agent's (or a background task's) own runs, as control's last `/v1/sessions` answer listed them. */
+  private backgroundIds = new Set<string>();
   // ---------- Hermes (through the edge) ----------
   /**
    * The account's chats: the union of the instance's list and control's index by id, newest first. Where both have a row the
@@ -68,6 +70,8 @@ export class SessionsDomain extends AccountDomain {
     // Control-only rows stay: a just-woken or partial instance list must not hide chats the index knows (control drops
     // deleted ids itself when the instance reports them). Newest first; ties keep the instance's order.
     for (const c of ctl.value) if (!seen.has(c.id)) merged.push(cleanSession(c));
+    // An agent's own runs (control knows them before the chat index does): marked, so lists can leave them out.
+    for (let i = 0; i < merged.length; i++) if (!merged[i]!.background && this.backgroundIds.has(merged[i]!.id)) merged[i] = { ...merged[i]!, background: true };
     return merged.map((s, i) => [s, i] as const).sort((a, b) => (epochS(b[0].last_active) - epochS(a[0].last_active)) || a[1] - b[1]).map(([s]) => s);
   }
   /** The instance's own list (`/u/api/sessions`): titles, previews, message counts. */
@@ -81,7 +85,8 @@ export class SessionsDomain extends AccountDomain {
   async controlSessions(limit = 50, device?: string, workspace?: string): Promise<Session[]> {
     const q = `limit=${Math.min(500, Math.max(1, limit))}` + (device ? `&device=${encodeURIComponent(device)}` : "")
       + (workspace ? `&workspace=${encodeURIComponent(workspace)}` : "");
-    const r = await this.request<{ sessions?: Array<Record<string, unknown>> }>("api", `/v1/sessions?${q}`);
+    const r = await this.request<{ sessions?: Array<Record<string, unknown>>; background?: string[] }>("api", `/v1/sessions?${q}`);
+    this.backgroundIds = new Set(Array.isArray(r?.background) ? r.background.filter((x) => typeof x === "string") : []);
     return Array.isArray(r?.sessions) ? r.sessions.filter((x) => x && typeof x.id === "string").map(fromControlRow) : [];
   }
   /** Full-text search over every message of past chats (the instance's index). Best match first, one hit per chat. */

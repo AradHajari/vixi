@@ -639,7 +639,7 @@ const s = themed(() => StyleSheet.create({
   liNum: { minWidth: 16, fontSize: size.ui, lineHeight: 20, color: colors.textDim, fontFamily: font.text, fontVariant: ["tabular-nums"] },
   liText: { flex: 1, fontSize: size.ui, lineHeight: 20, color: colors.text, fontFamily: font.text },
   // Table: radius-12 hairline frame, muted header on surface-2, hairlines between rows only.
-  table: { borderRadius: radius.field, borderWidth: borderW, borderColor: colors.border, overflow: "hidden" },
+  table: { borderRadius: radius.field, borderWidth: borderW, borderColor: colors.hairline, overflow: "hidden" },
   tr: { flexDirection: "row" },
   th: { backgroundColor: colors.surface2 },
   thText: { fontWeight: weight.semibold, color: colors.textDim, fontSize: size.label },
@@ -663,12 +663,12 @@ const s = themed(() => StyleSheet.create({
   tlDot: { width: 8, height: 8, borderRadius: 4, marginTop: 6, backgroundColor: colors.borderStrong },
   tlLine: { flex: 1, width: borderW, backgroundColor: colors.border, marginTop: 2 },
   // Choice rows: a hairline group, 44 px rows, a drawn check on the picked one.
-  group: { borderRadius: radius.field, borderWidth: borderW, borderColor: colors.border, overflow: "hidden" },
+  group: { borderRadius: radius.field, borderWidth: borderW, borderColor: colors.hairline, overflow: "hidden" },
   opt: { flexDirection: "row", alignItems: "center", gap: space(3), minHeight: height.lg, paddingHorizontal: space(3), paddingVertical: space(2) },
   box: { width: 20, height: 20, borderRadius: radius.xs, borderWidth: 1.5, borderColor: colors.borderStrong, alignItems: "center", justifyContent: "center" },
   boxOn: { backgroundColor: colors.fill, borderColor: colors.fill },
   // Compare options: the picked one sits on the soft fill with a check (never a coloured border).
-  cmp: { padding: space(3), borderRadius: radius.field, borderWidth: borderW, borderColor: colors.border },
+  cmp: { padding: space(3), borderRadius: radius.field, borderWidth: borderW, borderColor: colors.hairline },
   cmpOn: { backgroundColor: colors.hover, borderColor: colors.borderStrong },
   cmpHead: { flexDirection: "row", alignItems: "flex-start", gap: space(3) },
   cmpImg: { width: 44, height: 44, borderRadius: radius.sm, backgroundColor: colors.hover },
@@ -691,7 +691,7 @@ const s = themed(() => StyleSheet.create({
   meterHead: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space(3) },
   priceAmt: { fontSize: size.ui, lineHeight: 20, color: colors.text, fontFamily: font.text, fontVariant: ["tabular-nums"] },
   priceTotal: { fontSize: size.read, lineHeight: 22, fontWeight: weight.semibold, color: colors.text, fontFamily: font.text, fontVariant: ["tabular-nums"] },
-  gridItem: { flexGrow: 1, flexBasis: "45%", padding: space(3), borderRadius: radius.field, borderWidth: borderW, borderColor: colors.border, gap: space(1) },
+  gridItem: { flexGrow: 1, flexBasis: "45%", padding: space(3), borderRadius: radius.field, borderWidth: borderW, borderColor: colors.hairline, gap: space(1) },
   callout: { padding: space(3), borderRadius: radius.field, gap: space(1) },
   quote: { borderLeftWidth: 2, borderLeftColor: colors.borderStrong, paddingLeft: space(3), gap: space(1) },
   quoteText: { fontSize: size.ui, lineHeight: 22, color: colors.text, fontFamily: font.text, fontStyle: "italic" },

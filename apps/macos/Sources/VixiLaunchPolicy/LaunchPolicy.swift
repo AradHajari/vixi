@@ -23,7 +23,7 @@ import CryptoKit
 /// and the launcher drops DYLD_* and PyInstaller's bootloader variables from the child's environment
 /// (`childEnvironment`), so a signed but non-hardened connector cannot be made to load other code through them.
 public enum LaunchPolicy {
-    /// Team id of the vendor's Developer ID that signs the bundled cua-driver (scripts/pins/cua-driver-mac.env, RESIGN_VENDOR=0).
+    /// Team id of the vendor's Developer ID that signs the bundled cua-driver (apps/desktop/scripts/cua-driver.env CUA_DRIVER_DARWIN_TEAM).
     public static let driverVendorTeam = "YCK386LBJ7"
 
     public struct Context {

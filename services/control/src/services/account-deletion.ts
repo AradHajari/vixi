@@ -378,6 +378,7 @@ async function deleteAccountLocked(ctx: Ctx, user: UserRow, actor: string, o: { 
   // a sign-in or refresh created after the rows went (it raced the tombstone check) is revoked here too.
   for (const d of await ctx.db.select({ id: devices.id }).from(devices).where(and(eq(devices.userId, userId), isNull(devices.revokedAt)))) devs.add(d.id);
   for (const id of devs) await revokeDevice(ctx, id, "account_deleted");
+  await ctx.events.tunnelRecheck(userId);
 
   const summary: DeletionSummary = { devices: devs.size, subscriptionsCanceled: canceled, instance: !!inst, volumeRemoved, backupsRemoved, blobs: files.length };
   await writeAudit(ctx.db, { userId, actor, action: "account.delete", target: userId, meta: { ...summary, ...(o.background ? { volumeDeferred: !volumeRemoved } : {}) } });

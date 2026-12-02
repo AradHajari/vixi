@@ -2,7 +2,7 @@
 
 When a background delegation batch finishes between turns, ``gateway/wake.py`` persists the completion banner as a
 ``role="user"`` row with ``display_kind="async_delegation_complete"``. When the next turn starts (either
-``DelegationWatcher._continue`` or the user's message), ``agent/agent_runtime_helpers._merge_consecutive_users``
+``DelegationWatcher._continue`` or the user's message), ``session_rules/turns._merge_consecutive_users``
 mutated that persisted row in place: merging the two strings, dropping its ``api_content`` sidecar, stripping
 ``display_kind``, and invalidating the DB flush scan cursor. That rewrote the history row in-place on turn start
 (and caused ``Repaired 1 message-alternation violations`` + prefix drift on the wire).
@@ -16,7 +16,7 @@ from pathlib import Path
 
 from install import edit, must_contain
 
-FILE = "agent/agent_runtime_helpers.py"
+FILE = "session_rules/turns.py"  # v0.23.6 moved _merge_consecutive_users here
 
 OLD = '''            # A /steer row that ended the previous run is already persisted; merging the next
             # prompt into it would rewrite it in place and re-break replay parity.

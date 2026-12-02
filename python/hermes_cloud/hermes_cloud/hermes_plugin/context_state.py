@@ -221,6 +221,15 @@ def plan_from_store(session_id: str) -> dict[str, Any] | None:
     result whose newest copy an edit removed (upstream SessionDB.get_latest_todo_result)."""
     if not session_id:
         return None
+    try:   # v0.23.6: the storage interface (the SessionDB stand-in no longer has this read)
+        from persistence_assembly import open_persistence, profile_scope
+        from tools.todo_tool import MAX_TODO_RESULT_CHARS
+        with open_persistence(profile_scope()) as persistence:
+            return parse_plan(persistence.messages.latest_todo_result(str(session_id), max_chars=MAX_TODO_RESULT_CHARS))
+    except ImportError:
+        pass
+    except Exception:  # noqa: BLE001
+        return None
     db, shared = None, False
     try:
         db, shared = _session_db()

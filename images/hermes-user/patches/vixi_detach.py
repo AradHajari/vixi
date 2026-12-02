@@ -810,17 +810,17 @@ def result_pairs(bt: str, chat: str, status: str, placeholders: list, rows: list
 
 
 def write_history(db: Any, session_id: str, pairs: list[tuple[dict, dict]]) -> bool:
-    """Rewrite the placeholder rows in place in state.db (upstream ``SessionDB.rewrite_pruned_rows``: the row keeps its id,
+    """Rewrite the placeholder rows in place in state.db (upstream ``rewrite_pruned_rows``: the row keeps its id,
     role, call id and slot; an archived twin keeps the placeholder; FTS and display order stay consistent; a row another
     writer changed, or one a compaction or an edit took out of the live transcript, is refused before anything is written).
     False when nothing was written (the agent then hears the result as a notice only)."""
     if db is None or not pairs or not session_id:
         return False
-    fn = getattr(db, "rewrite_pruned_rows", None)
-    if not callable(fn):
-        return False
     try:
-        fn(session_id, [(dict(old), dict(new)) for old, new in pairs])
+        if not callable(getattr(db, "rewrite_pruned_rows", None)):   # a storage handle (v0.23.6): its old-verb view
+            from gateway.platforms.vixi_events import legacy_db
+            db = legacy_db(db)
+        db.rewrite_pruned_rows(session_id, [(dict(old), dict(new)) for old, new in pairs])
         return True
     except Exception as exc:  # noqa: BLE001 - the background turn's end must never fail on this
         log.info("vixi_detach: placeholders of chat %s not rewritten (%s: %s)", session_id, type(exc).__name__, exc)

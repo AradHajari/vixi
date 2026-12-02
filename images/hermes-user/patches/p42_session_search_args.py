@@ -5,10 +5,10 @@ errors for malformed arguments (tools/vixi_session_args.py), and session_search 
    discovery answer) and the registry handler routes ``calls`` / malformed arguments.
 2. ``agent/inline_tool_executors.py``: the inline executor (the path a normal call takes) routes the raw arguments
    before upstream's argument mapping drops ``calls``.
-3. ``tools/tool_search.py``: ``VIXI_KEEP_DIRECT`` (set by the hermes-cloud plugin, recall.keep_direct) names deferred
+3. ``tools/deferral.py`` (was tools/tool_search.py): ``VIXI_KEEP_DIRECT`` (set by the hermes-cloud plugin, recall.keep_direct) names deferred
    tools to keep in the request this assembly; ``is_deferrable_tool_name`` honours it. The plugin keeps session_search
    direct once the account has past chats (a lookup without tool_search; ~8 tool_search calls of ~4 s in one task).
-4. ``model_tools.py``: the tool-definition memo key carries that set, so the change takes effect without a restart.
+4. ``tools/schemas.py`` (was model_tools.py): the tool-definition memo key carries that set, so the change takes effect without a restart.
 """
 from pathlib import Path
 
@@ -37,7 +37,7 @@ ITE_NEW = '''def _session_search(agent, args: dict, ctx: InlineToolContext) -> A
     session_db = agent._get_session_db_for_recall()
 '''
 
-TS = "tools/tool_search.py"
+TS = "tools/deferral.py"  # tools/tool_search.py is a shim to it now
 TS_DEF_OLD = 'VIXI_NAMED_TOOLS = ""\n'
 TS_DEF_NEW = TS_DEF_OLD + '''# Vixi p42: a callable -> names in the deferral list kept direct right now (hermes_plugin/recall.keep_direct).
 VIXI_KEEP_DIRECT = None
@@ -56,12 +56,14 @@ TS_DEFER_NEW = '''    if defer_tools is not None and name in defer_tools and nam
         return True
 '''
 
-MT = "model_tools.py"
+MT = "tools/schemas.py"  # model_tools.py is a compat module now
 MT_OLD = '''        _is_delegated_child_context(), _is_dispatcher_owned_worker(), profile_scope, check_fn_cache_epoch(),
+        hosted_scope() is not None,
     )
 '''
 MT_NEW = '''        _is_delegated_child_context(), _is_dispatcher_owned_worker(), profile_scope, check_fn_cache_epoch(),
-        __import__("tools.tool_search", fromlist=["vixi_keep_direct"]).vixi_keep_direct(),  # Vixi p42
+        hosted_scope() is not None,
+        __import__("tools.deferral", fromlist=["vixi_keep_direct"]).vixi_keep_direct(),  # Vixi p42
     )
 '''
 

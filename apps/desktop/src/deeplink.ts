@@ -6,7 +6,7 @@ const WS_ID = /^[A-Za-z0-9_-]{1,128}$/;
 const ROUTES: Record<string, string> = {
   open: "/app", chat: "/app", connections: "/app/connections", devices: "/app/devices", computer: "/app/devices", payments: "/app/payments",
   billing: "/app/billing", settings: "/app/settings", memory: "/app/settings", activity: "/app/activity",
-  calendar: "/app/calendar", today: "/app/calendar", automations: "/app/automations",
+  calendar: "/app/calendar", today: "/app/tasks", tasks: "/app/tasks", agents: "/app/agents", automations: "/app/automations",
 };
 
 export function parseDeepLink(raw: string): DeepLink | null {

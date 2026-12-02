@@ -3,6 +3,8 @@
   fields, badges, tiles and states come from the design system; this file only holds what it has no primitive for:
   the overlay sheet, the flashcard flip, the progress bar, answer choices and the grading page marks.
   Every value is a system token. Replaces `.flip-*`, `.learn-rise` and `.learn-pin-*` in styles/globals.css.
+  Soft: the overlay sheet is the window's grey, what sits on it is paper that lifts; in the chat's paper a card is a
+  soft fill. A pick is the accent tint, never ink; no lines around anything.
 */
 /* Pin Tailwind v4's full layer order (see app.css): this file must never be the first to open a layer. */
 @layer properties, theme, base, components, utilities;
@@ -17,13 +19,13 @@
 .lr-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding: 2px var(--gutter); }
 .lr-tabs::-webkit-scrollbar { display: none; }
 /* PROPOSED FOR system.css (bug): `.chip:hover` beats the picked `.chip-filter`, so a picked chip turns grey under the pointer. */
-.lr-tabs > .chip-filter[aria-selected="true"]:hover { background: var(--fill); color: var(--fill-fg); }
+.lr-tabs > .chip-filter[aria-selected="true"]:hover { background: var(--accent-soft); color: var(--accent-strong); }
 .lr-card-link { transition: box-shadow var(--t-2) var(--ease-out), transform var(--t-1) var(--ease-out); }
 @media (hover: hover) { .lr-card-link:hover { box-shadow: var(--e-2); } }
 .lr-card-link:active { transform: scale(0.99); }
 
 /* ---------- Study card in the chat thread: the "cards made by Vixi" pattern ---------- */
-.lr-chat-card { margin-block: 12px; overflow: hidden; }
+.card.lr-chat-card { margin-block: 12px; overflow: hidden; background: var(--hover); box-shadow: none; }
 .lr-chat-card-head { display: flex; align-items: center; gap: 12px; padding: 16px 16px 0; }
 .lr-chat-card-title { font-size: var(--fs-15); line-height: 20px; font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
 .lr-chat-card-meta { font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
@@ -35,7 +37,7 @@
 /* ---------- Overlay: a focused sheet over the chat (full screen on phones) ---------- */
 .lr-overlay { position: fixed; inset: 0; z-index: var(--z-drawer); display: flex; justify-content: center; }
 .lr-overlay-scrim { position: absolute; inset: 0; background: var(--scrim); cursor: default; animation: vx-fade var(--t-3) var(--ease-out) both; }
-.lr-sheet { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; overflow: hidden; background: var(--bg); outline: none; animation: vx-slide-up var(--t-3) var(--ease-out) both; }
+.lr-sheet { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; overflow: hidden; --bg: var(--canvas); background: var(--bg); outline: none; animation: vx-slide-up var(--t-3) var(--ease-out) both; }
 .lr-sheet-head { display: flex; flex: none; align-items: center; gap: 10px; min-height: 52px; padding: env(safe-area-inset-top) 8px 0 16px; }
 .lr-sheet-title { flex: 1; min-width: 0; font-size: var(--fs-14); font-weight: 600; letter-spacing: -0.01em; }
 .lr-sheet-body { flex: 1; min-height: 0; padding-bottom: env(safe-area-inset-bottom); }
@@ -69,7 +71,7 @@
 .lr-flip-face { position: absolute; inset: 0; display: flex; flex-direction: column; border-radius: inherit; background: var(--float); box-shadow: var(--e-1); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .lr-flip-back { transform: rotateY(180deg); }
 .lr-flip-label { padding: 16px 20px 0; font-size: var(--fs-12); font-weight: 500; color: var(--faint-text); }
-.lr-flip[data-size="sm"] .lr-flip-card { border-radius: 12px; }
+.lr-flip[data-size="sm"] .lr-flip-card { border-radius: var(--r-md); }
 .lr-flip[data-size="sm"] .lr-flip-label { padding: 12px 14px 0; }
 /* The next card arrives from the side the last one left to. */
 .lr-card-in { animation: lr-card-in var(--t-3) var(--ease-out) both; }
@@ -79,33 +81,34 @@
 
 /* Rating row (Again · Hard · Good · Easy): four neutral buttons, the interval under the word. */
 .lr-rate { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.lr-rate > button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 52px; border-radius: 12px; background: var(--hover); font-size: var(--fs-14); font-weight: 550; color: var(--text); transition: background-color var(--t-1) ease, transform var(--t-1) var(--ease-out); }
+.lr-rate > button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 52px; border-radius: var(--r-lg); background: var(--hover); font-size: var(--fs-14); font-weight: 550; color: var(--text); transition: background-color var(--t-1) ease, transform var(--t-2) var(--ease-spring); }
 .lr-rate > button:hover:not(:disabled) { background: var(--pressed); }
-.lr-rate > button:active:not(:disabled) { transform: scale(0.97); }
+.lr-rate > button:active:not(:disabled) { transform: scale(0.96); transition-duration: 80ms; }
 .lr-rate > button:disabled { opacity: 0.45; }
 .lr-rate > button > span:last-child { font-size: var(--fs-12); font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
 .lr-rate > button[data-rating="1"] > span:first-child { color: var(--danger-text); }
 .lr-rate > button[data-rating="3"] > span:first-child, .lr-rate > button[data-rating="4"] > span:first-child { color: var(--success-text); }
 
 /* ---------- Quiz: answer choices ---------- */
-.lr-choice { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); font-size: var(--fs-15); line-height: 22px; text-align: start; transition: background-color var(--t-1) ease, border-color var(--t-2) ease, transform var(--t-1) var(--ease-out); }
-.lr-choice[data-state="idle"]:not(:disabled):hover { background: var(--hover); }
+/* A paper row that lifts; picked is the accent tint, checked is a soft success / danger wash. */
+.lr-choice { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 12px 14px; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--e-1); font-size: var(--fs-15); line-height: 22px; text-align: start; transition: background-color var(--t-1) ease, box-shadow var(--t-2) var(--ease-out), transform var(--t-1) var(--ease-out); }
+.lr-choice[data-state="idle"]:not(:disabled):hover { box-shadow: var(--e-2); }
 .lr-choice:not(:disabled):active { transform: scale(0.99); }
 .lr-choice:disabled { cursor: default; }
 .lr-choice[data-state="idle"]:disabled { opacity: 0.55; }
-.lr-choice[data-state="selected"] { border-color: var(--fill); box-shadow: inset 0 0 0 1px var(--fill); }
-.lr-choice[data-state="correct"] { border-color: transparent; background: var(--success-soft); }
-.lr-choice[data-state="wrong"] { border-color: transparent; background: var(--danger-soft); }
-.lr-choice[data-state="missed"] { border-style: dashed; border-color: color-mix(in oklab, var(--success) 50%, transparent); }
+.lr-choice[data-state="selected"] { background: linear-gradient(var(--accent-soft), var(--accent-soft)) var(--surface); color: var(--accent-strong); }
+.lr-choice[data-state="correct"] { background: linear-gradient(var(--success-soft), var(--success-soft)) var(--surface); box-shadow: none; }
+.lr-choice[data-state="wrong"] { background: linear-gradient(var(--danger-soft), var(--danger-soft)) var(--surface); box-shadow: none; }
+.lr-choice[data-state="missed"] { box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--success) 50%, transparent); }
 .lr-choice-mark { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: var(--r-full); background: var(--hover); font-size: var(--fs-12); font-weight: 600; color: var(--muted); transition: background-color var(--t-2) ease, color var(--t-2) ease; }
 .lr-choice-mark[data-multi="true"] { border-radius: var(--r-xs); }
 .lr-choice-mark > svg { width: 14px; height: 14px; }
-.lr-choice[data-state="selected"] .lr-choice-mark { background: var(--fill); color: var(--fill-fg); }
+.lr-choice[data-state="selected"] .lr-choice-mark { background: var(--accent); color: var(--accent-fg); }
 .lr-choice[data-state="correct"] .lr-choice-mark { background: var(--success); color: #fff; animation: vx-pop var(--t-2) var(--ease-spring) both; }
 .lr-choice[data-state="wrong"] .lr-choice-mark { background: var(--danger); color: #fff; animation: vx-pop var(--t-2) var(--ease-spring) both; }
 .lr-choice[data-state="missed"] .lr-choice-mark { background: var(--success-soft); color: var(--success-text); }
 /* Feedback under a checked question: a soft success / danger / warn wash, no border. */
-.lr-feedback { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: var(--danger-soft); font-size: var(--fs-14); line-height: 21px; }
+.lr-feedback { margin-top: 16px; padding: 14px 16px; border-radius: var(--r-lg); background: var(--danger-soft); font-size: var(--fs-14); line-height: 21px; }
 .lr-feedback[data-tone="correct"] { background: var(--success-soft); }
 .lr-feedback[data-tone="partial"] { background: var(--warn-soft); }
 .lr-feedback-title { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--danger-text); }
@@ -113,10 +116,10 @@
 .lr-feedback[data-tone="partial"] .lr-feedback-title { color: color-mix(in oklab, var(--warn) 55%, var(--text)); }
 /* Test: numbered question strip. */
 .lr-qnav { display: flex; flex-wrap: wrap; gap: 6px; }
-.lr-qnav > button { position: relative; display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-sm); font-size: var(--fs-12); font-weight: 500; font-variant-numeric: tabular-nums; color: var(--muted); box-shadow: inset 0 0 0 1px var(--border); transition: background-color var(--t-1) ease, color var(--t-1) ease; }
-.lr-qnav > button:hover { background: var(--hover); color: var(--text); }
-.lr-qnav > button[data-answered="true"] { background: var(--hover); box-shadow: none; color: var(--text); }
-.lr-qnav > button[aria-current="step"] { background: var(--fill); color: var(--fill-fg); box-shadow: none; }
+.lr-qnav > button { position: relative; display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; font-size: var(--fs-12); font-weight: 500; font-variant-numeric: tabular-nums; color: var(--muted); background: var(--surface); box-shadow: var(--e-1); transition: background-color var(--t-1) ease, color var(--t-1) ease, box-shadow var(--t-1) ease; }
+.lr-qnav > button:hover { color: var(--text); box-shadow: var(--e-2); }
+.lr-qnav > button[data-answered="true"] { background: var(--pressed); box-shadow: none; color: var(--text); }
+.lr-qnav > button[aria-current="step"] { background: var(--accent); color: var(--accent-fg); box-shadow: none; }
 .lr-qnav-flag { position: absolute; inset-inline-end: -3px; top: -3px; width: 9px; height: 9px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 0 2px var(--bg); }
 
 /* ---------- Result screen: the mascot hops once, the text rises after it ---------- */

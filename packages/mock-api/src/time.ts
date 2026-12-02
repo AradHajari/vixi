@@ -3,14 +3,19 @@
 // six automations with run history). Mutations push the realtime kinds (calendar.changed, todo.changed, automation.*).
 // Test hooks (control port): POST /__mock/time/reset {email}, /__mock/time/needs-write {email, on}, /__mock/time/run {email, id, status}.
 // Titles containing "fail" are refused with 502 (to see the error toast + Retry); MOCK_TIME_LATENCY (ms, default 220) delays writes.
+// Tasks and agents (docs/AGENTS.md §2): seeded todos cover every owner and run status, with subtasks and three open
+// suggestions. A todo handed to the AI (assignee vixi / agentId, no session) is "worked on": queued, running after
+// MOCK_TODO_START_MS (1500), settled after MOCK_TODO_WORK_MS (6000): done with a result line, or failed when its title
+// contains "fail", or waiting for the person when it contains "ask". An AI-owned title with "fail" is not refused.
 import type http from "node:http";
 import { randomUUID } from "node:crypto";
 import type {
   AiOccurrenceDto, AutomationDto, AutomationRunDto, CalAccountDto, CalendarDto, CalendarSettings, ChangeDto, EventDto, FindTimeSlot,
-  PlanDayProposal, QuickParseResult, TodoDto, TodoListDto, Trigger,
+  PlanDayProposal, QuickParseResult, TodoDto, TodoListDto, TodoSuggestionDto, Trigger,
 } from "../../protocol/src/index.ts";
 import { DEFAULT_CALENDAR_SETTINGS, defaultCatchUp, describeTrigger, isLiveRun } from "../../protocol/src/index.ts";
 import { nextTriggerRuns } from "../../client/src/time.ts";
+import { MOCK_AGENTS } from "./agents-fixture.ts";
 
 interface Deps {
   json: (res: http.ServerResponse, status: number, body?: unknown) => void;
@@ -23,6 +28,10 @@ interface UserTime {
   accounts: CalAccountDto[]; calendars: CalendarDto[]; settings: CalendarSettings; events: Map<string, EventDto>;
   todos: Map<string, TodoDto>; lists: TodoListDto[]; automations: Map<string, AutomationDto>; runs: AutomationRunDto[]; changes: ChangeDto[];
   before: Map<string, unknown>;
+  /** Open suggestions, oldest first. */
+  suggestions: TodoSuggestionDto[];
+  /** Pending steps of the simulated AI work, by todo id. */
+  work: Map<string, NodeJS.Timeout[]>;
 }
 
 const MIN = 60_000;
@@ -106,7 +115,7 @@ function seed(): UserTime {
   const td = (title: string, extra: Partial<TodoDto> = {}) => {
     const t: TodoDto = {
       id: id("todo"), listId: "list_inbox", title, notes: null, dueDate: null, dueAt: null, plannedFor: null, scheduledEventId: null, priority: 0, doneAt: null,
-      sortKey: `a${(k++).toString(36)}`, parentId: null, recurrence: null, assignee: "me", sessionId: null, automationId: null, createdBy: "user", carriedOver: false,
+      sortKey: `a${(k++).toString(36)}`, parentId: null, recurrence: null, assignee: "me", sessionId: null, automationId: null, agentId: null, createdBy: "user", carriedOver: false,
       syncState: "synced", provider: "vixi", updatedAt: ts, ...extra,
     };
     todos.set(t.id, t);
@@ -118,11 +127,33 @@ function seed(): UserTime {
   td("Review Maya’s design doc", { plannedFor: tk, listId: "list_work", provider: "todoist", priority: 1 });
   td("Book Lisbon dinner", { plannedFor: dayKey(at(today, -1, 0)), carriedOver: true });
   td("Pick up dry cleaning", { plannedFor: tk, listId: "list_home", provider: "todoist" });
-  td("Compare e-bike prices", { assignee: "vixi", sessionId: "sess_mock_ebike", runStatus: "running", createdBy: "agent" });
+  // A task with steps (subtasks are todos with parentId).
+  const trip = td("Plan the Lisbon trip", { plannedFor: tk, notes: "Flights are booked for the 6th. Keep the hotel near Alfama." });
+  td("Book flights", { parentId: trip.id, doneAt: iso(at(today, -1, 18)) });
+  td("Reserve the hotel", { parentId: trip.id });
+  td("Sort out the airport transfer", { parentId: trip.id });
+  // AI-owned: the main Vixi and each agent, one per run status.
+  td("Compare e-bike prices", { assignee: "vixi", sessionId: "sess_mock_ebike", runStatus: "running", createdBy: "agent", runSummary: "Three models are under $1,500. Checking delivery times now." });
+  td("Find the cheapest Lisbon airport transfer", { assignee: "vixi", agentId: MOCK_AGENTS.atlas.id, runStatus: "queued", plannedFor: tk });
+  td("Chase the Northwind invoice", { assignee: "vixi", agentId: MOCK_AGENTS.ledger.id, sessionId: "sess_mock_ledger_ask", runStatus: "needs_input", listId: "list_work", provider: "todoist", priority: 2, runSummary: "Should the reminder go from your work address or the billing one?" });
+  td("Cancel the unused Figma seat", { assignee: "vixi", agentId: MOCK_AGENTS.ledger.id, sessionId: "sess_mock_ledger_fail", runStatus: "failed", runSummary: "Couldn’t sign in to Figma: it asked for a code from your phone." });
+  td("Summarise this week’s customer emails", { assignee: "vixi", agentId: MOCK_AGENTS.scout.id, sessionId: "sess_mock_scout_done", runStatus: "done", doneAt: iso(at(today, 0, 9, 5)), plannedFor: tk, listId: "list_work", provider: "todoist", runSummary: "12 emails, 3 need a reply today. The summary is in the chat." });
   td("Renew passport", {});
-  td("Ideas for Q1 offsite", { listId: "list_work", provider: "todoist" });
-  td("Water the plants", { doneAt: iso(at(today, 0, 8, 10)), plannedFor: tk, listId: "list_home", provider: "todoist" });
-  td("Pay electricity bill", { dueDate: dayKey(at(today, 3, 0)) });
+  const offsite = td("Ideas for Q1 offsite", { listId: "list_work", provider: "todoist" });
+  td("Water the plants", { doneAt: iso(at(today, 0, 8, 10)), plannedFor: tk, listId: "list_home", provider: "todoist", recurrence: "FREQ=WEEKLY" });
+  td("Send a birthday card to Mum", { plannedFor: dayKey(at(today, 1, 0)), listId: "list_home", provider: "todoist" });
+  td("Pay electricity bill", { dueDate: dayKey(at(today, 3, 0)), recurrence: "FREQ=MONTHLY" });
+  td("Renew car insurance", { dueDate: dayKey(at(today, 9, 0)), priority: 3 });
+  td("Submit the expense report", { doneAt: iso(at(today, -1, 17, 40)), listId: "list_work", provider: "todoist" });
+  td("Book the dentist", { doneAt: iso(at(today, -4, 11)) });
+  const invoice = [...todos.values()].find((t) => t.title === "Send invoice to Northwind")!;
+  const sg = (kind: TodoSuggestionDto["kind"], minsAgo: number, x: Pick<TodoSuggestionDto, "title" | "reason"> & Partial<TodoSuggestionDto>): TodoSuggestionDto =>
+    ({ id: `sug_seed_${kind}`, kind, todoId: null, fields: {}, agentId: null, sessionId: null, createdAt: iso(+now - minsAgo * MIN), ...x });
+  const suggestions: TodoSuggestionDto[] = [
+    sg("add", 50, { title: "Book a table for Friday’s team dinner", fields: { title: "Book a table for Friday’s team dinner", plannedFor: dayKey(at(today, 1, 0)), agentId: MOCK_AGENTS.atlas.id }, reason: "Eight people said yes in the thread and nothing is reserved yet.", agentId: MOCK_AGENTS.atlas.id }),
+    sg("update", 35, { todoId: invoice.id, title: invoice.title, fields: { dueDate: dayKey(at(today, 1, 0)), priority: 3 }, reason: "It is two days late and Northwind closes its books on Friday.", agentId: MOCK_AGENTS.ledger.id }),
+    sg("delete", 20, { todoId: offsite.id, title: offsite.title, reason: "The offsite plan moved to the team doc last week, so this one is a duplicate." }),
+  ];
 
   const automations = new Map<string, AutomationDto>();
   const runs: AutomationRunDto[] = [];
@@ -131,7 +162,7 @@ function seed(): UserTime {
     const a: AutomationDto = {
       id: id("auto"), name, icon, kind, trigger, action, state: "active", triggerText: describeTrigger(trigger), showOnCalendar: false, color: null,
       nextRunAt: next ? iso(next) : null, lastRunAt: null, lastStatus: null, lastSummary: null, runCount: 0, maxRuns: null, endsAt: null, cooldownMin: 0, dailyCap: null,
-      catchUp: defaultCatchUp(trigger.type), createdBy: "user", sourceSessionId: null, memberId: null, createdAt: iso(at(today, -20, 9)), updatedAt: ts, ...extra,
+      catchUp: defaultCatchUp(trigger.type), createdBy: "user", sourceSessionId: null, memberId: null, agentId: null, createdAt: iso(at(today, -20, 9)), updatedAt: ts, ...extra,
     };
     automations.set(a.id, a);
     return a;
@@ -157,8 +188,11 @@ function seed(): UserTime {
   const price = au("Price drop: e-bike", "bolt", "agent", { type: "web_change", url: "https://shop.example.com/ebike-pro", priceBelow: 1500, everyMin: 60 }, { prompt: "Tell me when the e-bike drops below $1,500.", deliver: "telegram", silentOk: true }, { maxRuns: 1 });
   mkRuns(price, ["silent", "silent", "silent", "silent"], 0.04);
   au("Pay rent", "card", "reminder", { type: "cron", cron: "0 9 1 * *" }, { text: "Pay rent today.", deliver: "app", silentOk: true }, { state: "paused" });
+  // A routine: an automation that belongs to an agent (GET /v1/automations?agentId=).
+  const watch = au("Inbox watch", "inbox", "agent", { type: "cron", cron: "0 * * * *" }, { prompt: "Check my inbox and flag anything that needs me today.", deliver: "app", silentOk: true }, { agentId: MOCK_AGENTS.scout.id });
+  mkRuns(watch, ["silent", "ok", "silent"], 0.04);
   runs.sort((a, b) => (b.scheduledFor ?? "").localeCompare(a.scheduledFor ?? ""));
-  return { accounts, calendars, settings: { ...DEFAULT_CALENDAR_SETTINGS }, events, todos, lists, automations, runs, changes: [], before: new Map() };
+  return { accounts, calendars, settings: { ...DEFAULT_CALENDAR_SETTINGS }, events, todos, lists, automations, runs, changes: [], before: new Map(), suggestions, work: new Map() };
 }
 
 // ---------- quick-add parsing (a small chrono-like parser; control uses chrono-node + Haiku) ----------
@@ -216,7 +250,62 @@ export function createTimeMock(d: Deps) {
     return c;
   };
   const calChanged = (uid: string, ids: string[]) => d.push(uid, { ch: "events", kind: "calendar.changed", body: { eventIds: ids, actor: "user" } });
-  const todoChanged = (uid: string, ids: string[]) => d.push(uid, { ch: "events", kind: "todo.changed", body: { ids, actor: "user" } });
+  const todoChanged = (uid: string, ids: string[], extra: { suggestions?: boolean; actor?: "user" | "agent" } = {}) => d.push(uid, { ch: "events", kind: "todo.changed", body: { ids, actor: "user", ...extra } });
+
+  // ----- todos: the AI's work on a todo it owns, simulated -----
+  const START_MS = () => Number(process.env.MOCK_TODO_START_MS ?? 1500), WORK_MS = () => Number(process.env.MOCK_TODO_WORK_MS ?? 6000);
+  const stopWork = (u: UserTime, tid: string) => { for (const x of u.work.get(tid) ?? []) clearTimeout(x); u.work.delete(tid); };
+  /** queued → running (a chat to open) → done with a result line / failed ("fail" in the title) / needs you ("ask"). */
+  function startWork(uid: string, u: UserTime, t: TodoDto) {
+    stopWork(u, t.id);
+    Object.assign(t, { runStatus: "queued", runSummary: null, updatedAt: iso(Date.now()) });
+    const who = Object.values(MOCK_AGENTS).find((a) => a.id === t.agentId)?.name ?? "Vixi";
+    const step = (ms: number, fn: () => void) => { const x = setTimeout(() => { if (u.todos.get(t.id) !== t || t.assignee !== "vixi") return; fn(); t.updatedAt = iso(Date.now()); todoChanged(uid, [t.id], { actor: "agent" }); }, ms); x.unref?.(); return x; };
+    u.work.set(t.id, [
+      step(START_MS(), () => Object.assign(t, { runStatus: "running", sessionId: `sess_todo_${t.id}` })),
+      step(START_MS() + WORK_MS(), () => {
+        if (/fail/i.test(t.title)) Object.assign(t, { runStatus: "failed", runSummary: `${who} hit an error: the site didn’t answer. Try again.` });
+        else if (/\bask/i.test(t.title)) Object.assign(t, { runStatus: "needs_input", runSummary: "Which one should I pick: the cheapest, or the fastest?" });
+        else Object.assign(t, { runStatus: "done", doneAt: iso(Date.now()), runSummary: "Done. The details are in the chat." });
+        u.work.delete(t.id);
+      }),
+    ]);
+  }
+  /** Is this create / patch a hand-off to the AI (docs/AGENTS.md §2)? */
+  const aiOwned = (x: Record<string, unknown>) => x.assignee === "vixi" || (typeof x.agentId === "string" && !!x.agentId);
+  function createTodo(uid: string, u: UserTime, x: Record<string, unknown>): TodoDto {
+    const listId = typeof x.listId === "string" && x.listId.startsWith("#") ? u.lists.find((l) => l.name.toLowerCase() === String(x.listId).slice(1).toLowerCase())?.id : x.listId as string | undefined;
+    const list = u.lists.find((l) => l.id === listId) ?? u.lists.find((l) => l.isDefault)!;
+    const agentId = typeof x.agentId === "string" && x.agentId ? x.agentId : null;
+    const t: TodoDto = {
+      id: id("todo"), listId: list.id, title: String(x.title ?? "").trim() || "Untitled", notes: (x.notes as string) ?? null, dueDate: (x.dueDate as string) ?? null, dueAt: (x.dueAt as string) ?? null,
+      plannedFor: (x.plannedFor as string) ?? null, scheduledEventId: null, priority: (x.priority as TodoDto["priority"]) ?? 0, doneAt: null,
+      // Like control: a new todo is filed at the end of its list (the app moves a new task to where it showed it).
+      sortKey: String(x.sortKey ?? `z${Date.now().toString(36)}`), parentId: (x.parentId as string) ?? null, recurrence: (x.recurrence as string) ?? null,
+      assignee: agentId ? "vixi" : (x.assignee as TodoDto["assignee"]) ?? "me", sessionId: (x.sessionId as string) ?? null, automationId: null, agentId,
+      createdBy: "user", carriedOver: false, syncState: "synced", provider: list.provider, updatedAt: iso(Date.now()),
+    };
+    u.todos.set(t.id, t);
+    if (t.assignee === "vixi" && !t.sessionId) startWork(uid, u, t);
+    return t;
+  }
+  function patchTodo(uid: string, u: UserTime, t: TodoDto, x: Record<string, unknown>) {
+    const wasAi = t.assignee === "vixi", oldAgent = t.agentId;
+    for (const k of ["title", "notes", "listId", "dueDate", "dueAt", "plannedFor", "priority", "parentId", "recurrence", "assignee", "sortKey", "sessionId"] as const) if (k in x) (t as unknown as Record<string, unknown>)[k] = x[k];
+    if ("agentId" in x) { t.agentId = typeof x.agentId === "string" && x.agentId ? x.agentId : null; if (t.agentId) t.assignee = "vixi"; }
+    if ("done" in x) { t.doneAt = x.done ? iso(Date.now()) : null; if (x.done) stopWork(u, t.id); }
+    if (x.assignee === "me" && !(typeof x.agentId === "string" && x.agentId)) { stopWork(u, t.id); Object.assign(t, { agentId: null, sessionId: null, runStatus: null, runSummary: null }); } // taken back
+    else if (t.assignee === "vixi" && !t.doneAt && !x.sessionId && (!wasAi || ("agentId" in x && t.agentId !== oldAgent))) { t.sessionId = null; startWork(uid, u, t); } // handed over
+    t.updatedAt = iso(Date.now());
+  }
+  /** A todo and its subtasks, removed. Answers what was removed (the undo log keeps it). */
+  function removeTodo(u: UserTime, t: TodoDto): TodoDto[] {
+    const gone = [t, ...[...u.todos.values()].filter((x) => x.parentId === t.id)];
+    for (const x of gone) { stopWork(u, x.id); u.todos.delete(x.id); }
+    return gone.map((x) => ({ ...x }));
+  }
+  /** Open suggestions; one whose todo is gone is dropped at read. */
+  const openSuggestions = (u: UserTime) => (u.suggestions = u.suggestions.filter((s) => !s.todoId || u.todos.has(s.todoId)));
   const autoChanged = (uid: string, aid: string, deleted = false) => d.push(uid, { ch: "events", kind: "automation.changed", body: { id: aid, ...(deleted ? { deleted } : {}) } });
   const refreshNext = (a: AutomationDto) => { const n = nextTriggerRuns(a.trigger, new Date(), 1)[0]; a.nextRunAt = a.state === "active" && n ? iso(n) : a.state === "active" ? a.nextRunAt : null; a.triggerText = describeTrigger(a.trigger); };
 
@@ -304,7 +393,7 @@ export function createTimeMock(d: Deps) {
     /** The user's todo store (lists + todos), for the workspaces mock's next-up lists. */
     store: (uid: string) => of(uid),
     hooks: {
-      reset: (uid: string) => { users.delete(uid); needsWrite.delete(uid); },
+      reset: (uid: string) => { const u = users.get(uid); if (u) for (const tid of [...u.work.keys()]) stopWork(u, tid); users.delete(uid); needsWrite.delete(uid); },
       needsWrite: (uid: string, on: boolean) => { if (on) needsWrite.add(uid); else needsWrite.delete(uid); const u = of(uid); for (const a of u.accounts) if (a.provider === "google") { a.canWrite = !on; a.status = on ? "needs_write" : "ok"; } },
       run: (uid: string, aid: string, status: AutomationRunDto["status"]) => {
         const u = of(uid); const a = u.automations.get(aid) ?? [...u.automations.values()][0]!;
@@ -412,36 +501,61 @@ export function createTimeMock(d: Deps) {
         todoChanged(uid, [t.id]);
         return json(200, t);
       }
+      // Suggestions (before /v1/todos/:id, which would read "suggestions" as an id).
+      if (m === "GET" && p === "/v1/todos/suggestions") return json(200, { suggestions: openSuggestions(u) });
+      if (m === "POST" && (mm = /^\/v1\/todos\/suggestions\/([^/]+)\/(accept|dismiss)$/.exec(p))) {
+        const s = openSuggestions(u).find((x) => x.id === decodeURIComponent(mm![1]!));
+        if (!s) { d.err(res, 404, "not_found", "That suggestion is gone."); return true; }
+        u.suggestions = u.suggestions.filter((x) => x !== s);
+        if (mm[2] === "dismiss") { todoChanged(uid, [], { suggestions: true }); return json(200, { ok: true }); }
+        // Accept applies it as the person, so it is in the undo log.
+        const t = s.todoId ? u.todos.get(s.todoId) : undefined;
+        let out: { ok: true; todo?: TodoDto | null; changeId?: string | null };
+        if (s.kind === "add") {
+          const made = createTodo(uid, u, { ...s.fields, title: s.fields.title ?? s.title });
+          out = { ok: true, todo: made, changeId: change(uid, u, "todo", made.id, `Added “${made.title}”`, null).id };
+        } else if (!t) { d.err(res, 404, "not_found", "That todo is gone."); return true; }
+        else if (s.kind === "delete") {
+          out = { ok: true, changeId: change(uid, u, "todo", t.id, `Deleted “${t.title}”`, removeTodo(u, t)).id };
+        } else {
+          const c = change(uid, u, "todo", t.id, s.kind === "complete" ? `Completed “${t.title}”` : `Changed “${t.title}”`, { ...t });
+          patchTodo(uid, u, t, s.kind === "complete" ? { done: true } : s.fields);
+          out = { ok: true, todo: t, changeId: c.id };
+        }
+        todoChanged(uid, [out.todo?.id ?? s.todoId ?? ""].filter(Boolean), { suggestions: true });
+        return json(200, { ...out, ...(out.todo ? { todo: { ...out.todo, changeId: out.changeId } } : {}) });
+      }
+      if (m === "POST" && (mm = /^\/v1\/todos\/([^/]+)\/run$/.exec(p))) {
+        const t = u.todos.get(decodeURIComponent(mm[1]!));
+        if (!t) { d.err(res, 404, "not_found", "That todo is gone."); return true; }
+        if (t.assignee !== "vixi") { d.err(res, 400, "invalid", "Only a task that Vixi or an agent owns can be started."); return true; }
+        if (t.runStatus === "queued" || t.runStatus === "running") { d.err(res, 409, "already_running", "It is already being worked on."); return true; }
+        t.doneAt = null;
+        startWork(uid, u, t);
+        todoChanged(uid, [t.id]);
+        return json(200, t);
+      }
       if (m === "POST" && p === "/v1/todos") {
         const x = b as Record<string, unknown>;
-        if (/\bfail\b/i.test(String(x.title ?? ""))) { d.err(res, 502, "provider_error", "Todoist didn’t answer. Try again."); return true; }
-        const listId = typeof x.listId === "string" && x.listId.startsWith("#") ? u.lists.find((l) => l.name.toLowerCase() === String(x.listId).slice(1).toLowerCase())?.id : x.listId as string | undefined;
-        const list = u.lists.find((l) => l.id === listId) ?? u.lists.find((l) => l.isDefault)!;
-        const t: TodoDto = {
-          id: id("todo"), listId: list.id, title: String(x.title ?? "").trim() || "Untitled", notes: (x.notes as string) ?? null, dueDate: (x.dueDate as string) ?? null, dueAt: (x.dueAt as string) ?? null,
-          plannedFor: (x.plannedFor as string) ?? null, scheduledEventId: null, priority: (x.priority as TodoDto["priority"]) ?? 0, doneAt: null,
-          sortKey: String(x.sortKey ?? `0${Date.now().toString(36)}`), parentId: (x.parentId as string) ?? null, recurrence: null, assignee: (x.assignee as TodoDto["assignee"]) ?? "me", sessionId: null, automationId: null,
-          createdBy: "user", carriedOver: false, syncState: "synced", provider: list.provider, updatedAt: iso(Date.now()),
-        };
-        u.todos.set(t.id, t);
-        change(uid, u, "todo", t.id, `Added “${t.title}”`, null);
+        if (!aiOwned(x) && /\bfail\b/i.test(String(x.title ?? ""))) { d.err(res, 502, "provider_error", "Todoist didn’t answer. Try again."); return true; }
+        const t = createTodo(uid, u, x);
+        const c = change(uid, u, "todo", t.id, `Added “${t.title}”`, null);
         todoChanged(uid, [t.id]);
-        return json(201, t);
+        return json(201, { ...t, changeId: c.id });
       }
       if ((mm = /^\/v1\/todos\/([^/]+)$/.exec(p))) {
         const t = u.todos.get(decodeURIComponent(mm[1]!));
         if (!t) { d.err(res, 404, "not_found", "That todo is gone."); return true; }
         if (m === "PATCH") {
           const x = b as Record<string, unknown>;
-          if (/\bfail\b/i.test(t.title) && "done" in x) { d.err(res, 502, "provider_error", "Todoist didn’t answer. Try again."); return true; }
-          change(uid, u, "todo", t.id, `Changed “${t.title}”`, { ...t });
-          for (const k of ["title", "notes", "listId", "dueDate", "dueAt", "plannedFor", "priority", "parentId", "recurrence", "assignee", "sortKey"] as const) if (k in x) (t as unknown as Record<string, unknown>)[k] = x[k];
-          if ("done" in x) t.doneAt = x.done ? iso(Date.now()) : null;
-          t.updatedAt = iso(Date.now());
+          if (t.assignee !== "vixi" && /\bfail\b/i.test(t.title) && "done" in x) { d.err(res, 502, "provider_error", "Todoist didn’t answer. Try again."); return true; }
+          const c = change(uid, u, "todo", t.id, `Changed “${t.title}”`, { ...t });
+          patchTodo(uid, u, t, x);
           todoChanged(uid, [t.id]);
-          return json(200, t);
+          return json(200, { ...t, changeId: c.id });
         }
-        if (m === "DELETE") { change(uid, u, "todo", t.id, `Deleted “${t.title}”`, { ...t }); u.todos.delete(t.id); todoChanged(uid, [t.id]); return json(204); }
+        // Like control: {ok, changeId}; undoing the change brings the todo back with its subtasks.
+        if (m === "DELETE") { const c = change(uid, u, "todo", t.id, `Deleted “${t.title}”`, removeTodo(u, t)); todoChanged(uid, [t.id]); return json(200, { ok: true, changeId: c.id }); }
       }
       if (m === "GET" && p === "/v1/todo-lists") return json(200, u.lists);
       if (m === "POST" && p === "/v1/todo-lists") { const l: TodoListDto = { id: id("list"), name: String((b as { name?: string }).name ?? "List"), color: null, provider: "vixi", isDefault: false, visible: true, syncState: "synced" }; u.lists.push(l); return json(201, l); }
@@ -449,7 +563,7 @@ export function createTimeMock(d: Deps) {
 
       // ----- automations -----
       if (m === "GET" && p === "/v1/automations/occurrences") return json(200, occurrences(u, Date.parse(q.get("from") ?? ""), Date.parse(q.get("to") ?? "")));
-      if (m === "GET" && p === "/v1/automations") return json(200, [...u.automations.values()].sort((a, c) => a.createdAt.localeCompare(c.createdAt)));
+      if (m === "GET" && p === "/v1/automations") return json(200, [...u.automations.values()].filter((a) => !q.get("agentId") || a.agentId === q.get("agentId")).sort((a, c) => a.createdAt.localeCompare(c.createdAt)));
       if (m === "POST" && p === "/v1/automations") {
         const x = b as Record<string, unknown>;
         if (!x.name || !x.trigger || !x.kind) { d.err(res, 400, "invalid", "Name, kind and trigger are required."); return true; }
@@ -457,7 +571,7 @@ export function createTimeMock(d: Deps) {
           id: id("auto"), name: String(x.name), icon: (x.icon as string) ?? null, kind: x.kind as AutomationDto["kind"], trigger: x.trigger as Trigger, action: (x.action as AutomationDto["action"]) ?? { deliver: "app", silentOk: true },
           state: x.paused ? "paused" : "active", triggerText: "", showOnCalendar: !!x.showOnCalendar, color: (x.color as string) ?? null, nextRunAt: null, lastRunAt: null, lastStatus: null,
           lastSummary: null, runCount: 0, maxRuns: (x.maxRuns as number) ?? null, endsAt: (x.endsAt as string) ?? null, cooldownMin: (x.cooldownMin as number) ?? 0, dailyCap: (x.dailyCap as number) ?? null,
-          catchUp: typeof x.catchUp === "boolean" ? x.catchUp : defaultCatchUp((x.trigger as Trigger).type), createdBy: "user", sourceSessionId: null, memberId: null, webhookUrl: (x.trigger as Trigger).type === "webhook" ? `http://127.0.0.1:4710/v1/hooks/a/mock/${randomUUID().slice(0, 12)}` : null,
+          catchUp: typeof x.catchUp === "boolean" ? x.catchUp : defaultCatchUp((x.trigger as Trigger).type), createdBy: "user", sourceSessionId: null, memberId: null, agentId: typeof x.agentId === "string" && x.agentId ? x.agentId : null, webhookUrl: (x.trigger as Trigger).type === "webhook" ? `http://127.0.0.1:4710/v1/hooks/a/mock/${randomUUID().slice(0, 12)}` : null,
           createdAt: iso(Date.now()), updatedAt: iso(Date.now()),
         };
         refreshNext(a);
@@ -514,7 +628,7 @@ export function createTimeMock(d: Deps) {
         if (m === "PATCH" && !verb) {
           const x = b as Record<string, unknown>;
           change(uid, u, "automation", a.id, `Changed “${a.name}”`, { ...a });
-          for (const k of ["name", "icon", "trigger", "showOnCalendar", "color", "maxRuns", "endsAt", "cooldownMin", "dailyCap", "catchUp"] as const) if (k in x) (a as unknown as Record<string, unknown>)[k] = x[k];
+          for (const k of ["name", "icon", "trigger", "showOnCalendar", "color", "maxRuns", "endsAt", "cooldownMin", "dailyCap", "catchUp", "agentId"] as const) if (k in x) (a as unknown as Record<string, unknown>)[k] = x[k];
           if (x.action) a.action = { ...a.action, ...(x.action as object) };
           refreshNext(a); a.updatedAt = iso(Date.now());
           autoChanged(uid, a.id);
@@ -535,7 +649,10 @@ export function createTimeMock(d: Deps) {
           else for (const e of before as EventDto[]) u.events.set(e.id, e);
           calChanged(uid, [c.entityId]);
         } else if (c.entity === "todo") {
-          if (before === null) u.todos.delete(c.entityId); else u.todos.set(c.entityId, before as TodoDto);
+          // null = it was added (remove it); a list = a delete (the todo and its subtasks come back); else the todo before the change.
+          const cur = u.todos.get(c.entityId);
+          if (before === null) { if (cur) removeTodo(u, cur); }
+          else for (const t of Array.isArray(before) ? before as TodoDto[] : [before as TodoDto]) { stopWork(u, t.id); u.todos.set(t.id, { ...t }); }
           todoChanged(uid, [c.entityId]);
         } else {
           if (before === null) u.automations.delete(c.entityId); else u.automations.set(c.entityId, before as AutomationDto);

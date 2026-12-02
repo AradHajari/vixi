@@ -59,8 +59,8 @@ export function DropZone({ onFiles, children, className, title, hint, disabled }
     >
       {children}
       <div className="drop-overlay pointer-events-none absolute inset-0 z-50 flex items-center justify-center bg-bg/70 p-6 backdrop-blur-[2px]" data-on={over} aria-hidden={!over}>
-        <div className="drop-overlay-card flex w-full max-w-md flex-col items-center gap-3 rounded-[28px] border-[1.5px] border-dashed border-iris/45 bg-surface px-8 py-10 text-center shadow-[var(--shadow)]">
-          <span className="flex size-12 items-center justify-center rounded-2xl bg-accent-soft text-accent">
+        <div className="drop-overlay-card flex w-full max-w-md flex-col items-center gap-3 rounded-[var(--r-2xl)] px-8 py-10 text-center">
+          <span className="tile tile-lg">
             <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M4.5 14.5v3A2.5 2.5 0 0 0 7 20h10a2.5 2.5 0 0 0 2.5-2.5v-3" />
             </svg>

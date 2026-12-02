@@ -77,6 +77,21 @@ async def test_already_migrated_jobs_are_not_resent(home):
     ("POST", "/automations/a1/cancel", True), ("POST", "/automations/a1/runs/r1/cancel", True),
     ("GET", "/automations/a1/runs/r1/cancel", False), ("POST", "/automations/a1/runs/r1/evil", False),
     ("POST", "/automations/a1/evil", False),
+    # tasks and personal agents (docs/AGENTS.md §2, §3)
+    ("POST", "/todos/reorder", True), ("GET", "/todos/suggestions", True), ("POST", "/todos/suggestions", True),
+    ("DELETE", "/todos/t1", True), ("GET", "/todos/t1", False), ("POST", "/todos/suggestions/sg1/accept", False),
+    ("GET", "/user-agents", True), ("POST", "/user-agents", True), ("GET", "/user-agents/ag_1", True),
+    ("PATCH", "/user-agents/My%20Scout", True), ("DELETE", "/user-agents/ag_1", True), ("GET", "/user-agents/self", True),
+    ("POST", "/user-agents/ag_1/pause", True), ("POST", "/user-agents/ag_1/resume", True), ("POST", "/user-agents/Scout/run", True),
+    ("POST", "/user-agents/self/remember", True), ("GET", "/user-agents/Scout/activity", True),
+    ("PATCH", "/user-agents/" + "%E3%82%B9" * 40, True),                 # a 40-character name, percent-encoded
+    ("POST", "/user-agents/ag_1/stop", False), ("POST", "/user-agents/ag_1/activity", False), ("PUT", "/user-agents/ag_1", False),
+    ("GET", "/user-agents/ag_1/memory", False), ("GET", "/user-agents/a/b/activity", False), ("GET", "/user-agents/../vault/x", False),
+    ("DELETE", "/user-agents", False), ("GET", "/needs-you", False),
+    # a dot segment as an id never passes: the HTTP client would resolve it into another control path
+    ("PATCH", "/user-agents/..", False), ("DELETE", "/user-agents/.", False), ("POST", "/user-agents/../run", False),
+    ("PATCH", "/todos/..", False), ("DELETE", "/automations/..", False), ("POST", "/automations/../runs/../cancel", False),
+    ("PATCH", "/todos/a.b", True), ("GET", "/user-agents/Dr.%20Watson", True),
 ])
 def test_proxy_allowlist(method, path, ok):
     assert time_proxy.allowed(method, path) is ok
@@ -99,3 +114,10 @@ async def test_proxy_forwards_with_attribution_headers():
     await p.handle("GET", "/todos/lists?vixi_session=s1", None)
     assert sent[-1][1] == "/internal/instance/todo-lists"
     assert time_proxy.handles("/todos") and time_proxy.handles("/automations/x") and not time_proxy.handles("/work/x")
+    assert time_proxy.handles("/user-agents") and time_proxy.handles("/user-agents/Scout/run") and not time_proxy.handles("/user-agentsx")
+    st, _ = await p.handle("POST", "/user-agents/self/remember?vixi_session=vixiauto_r7", {"append": "n"})
+    assert st == 201 and sent[-1] == ("POST", "/internal/instance/user-agents/self/remember", {"append": "n"}, {"x-vixi-session": "vixiauto_r7"})
+    await p.handle("GET", "/user-agents/My%20Scout/activity?limit=20&vixi_session=s1", None)
+    assert sent[-1][1] == "/internal/instance/user-agents/My%20Scout/activity?limit=20"
+    await p.handle("POST", "/todos/reorder?vixi_session=s1", {"id": "t1", "after": "t7"})
+    assert sent[-1][:3] == ("POST", "/internal/instance/todos/reorder", {"id": "t1", "after": "t7"})

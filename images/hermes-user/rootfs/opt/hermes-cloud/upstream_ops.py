@@ -12,7 +12,7 @@ Hermes' venv with ``HERMES_HOME`` set, like tz_config.py). One JSON line on stdo
   the agent's write_file / patch / terminal writes into that leaf (tools/skill_lock.py), and the plugin's skill_edit
   refuses too (hermes_plugin/skills.py ``lock_refusal``). The name must resolve to a skill in this profile, so a typo
   never forges a record (upstream's own check in ``hermes curator lock``).
-* Refresh: ``SessionDB.request_prompt_refresh()`` records a refresh epoch in ``state.db``; every continuing session
+* Refresh: ``persistence.sessions.request_prompt_refresh()`` records a refresh epoch in ``state.db``; every continuing session
   rebuilds its system prompt once on its next turn (one prompt-cache miss each), history kept. Without a state.db there
   is no session to refresh and nothing is created.
 
@@ -55,15 +55,10 @@ def refresh_prompts() -> int:
     home = Path(os.environ["HERMES_HOME"])
     if not (home / "state.db").is_file():
         return _out(0, ok=True, epoch=0, sessions=0)
-    from hermes_state import SessionDB
-    db = SessionDB()
-    try:
-        count = db.count_sessions_with_stored_prompt()
-        epoch = db.request_prompt_refresh()
-    finally:
-        close = getattr(db, "close", None)
-        if close:
-            close()
+    from persistence_assembly import open_persistence, profile_scope
+    with open_persistence(profile_scope()) as persistence:   # what `hermes sessions refresh-prompts` does
+        count = persistence.sessions.count_with_stored_prompt()
+        epoch = persistence.sessions.request_prompt_refresh()
     return _out(0, ok=True, epoch=epoch, sessions=count)
 
 

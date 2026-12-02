@@ -41,7 +41,7 @@ export async function classInsights(ctx: Ctx, classId: string) {
     select m.topic_key, avg(m.score)::float8 as avg, count(distinct m.user_id)::int as students,
       (count(*) filter (where m.score < ${RETEACH_BELOW}))::int as below
     from mastery m join class_members cm on cm.user_id = m.user_id and cm.class_id = ${classId} and cm.role = 'student' and cm.status = 'active'
-    where m.class_id = ${classId} or m.class_id is null group by m.topic_key`);
+    where m.class_id = ${classId} group by m.topic_key`); // personal study (class_id null) stays the student's own
   const reteach = mRows.map((r) => ({ topicKey: r.topic_key, avg: Math.round(r.avg * 1000) / 1000, students: r.students, below: r.below, weight: Math.round((1 - r.avg) * r.students * 1000) / 1000 }))
     .filter((r) => r.avg < 0.8).sort((a, b) => b.weight - a.weight).slice(0, 10);
 

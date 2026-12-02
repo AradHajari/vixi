@@ -167,6 +167,15 @@ def bridge_url() -> str:
     return f"http://127.0.0.1:{port}"
 
 
+def bridge_headers() -> dict[str, str]:
+    """The bridge refuses calls without the per-spawn token the gateway writes beside the session (upstream v0.23.6)."""
+    try:
+        token = (_home() / "platforms" / "whatsapp" / "session" / ".bridge-token").read_text(encoding="utf-8-sig").strip()
+    except OSError:
+        token = ""
+    return {"Authorization": f"Bearer {token}"} if token else {}
+
+
 def _db() -> sqlite3.Connection | None:
     p = inbox_path()
     if not p.exists():
@@ -305,7 +314,8 @@ def whatsapp_send(to: str, text: str, opener=None) -> dict[str, Any]:
     if not re.fullmatch(r"[\w.-]+@(s\.whatsapp\.net|g\.us|lid)", jid):
         return _err("invalid", "to must be a chat id from whatsapp_find_contact or a phone number with country code")
     req = urllib.request.Request(bridge_url() + "/hc/send", data=json.dumps({"chatId": jid, "message": text}).encode(),
-                                 method="POST", headers={"Content-Type": "application/json", "Host": "127.0.0.1"})
+                                 method="POST", headers={"Content-Type": "application/json", "Host": "127.0.0.1",
+                                                          **bridge_headers()})
     try:
         with opener(req, timeout=70) as resp:
             body = json.loads(resp.read() or b"{}")

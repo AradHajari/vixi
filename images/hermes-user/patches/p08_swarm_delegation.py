@@ -23,16 +23,19 @@ from pathlib import Path
 
 from install import edit, must_contain
 
-DT = "tools/delegate_tool.py"
-CFG = "tools/delegate_tool_config.py"
-PROG = "tools/delegate_tool_progress.py"
+DT = "agent/subagents/spawn.py"
+TOOL = "tools/delegate_task_tool.py"  # v0.23.6: the schema, description and registration left spawn.py
+CFG = "agent/subagents/config.py"
+PROG = "agent/subagents/progress.py"
 AGENT = "run_agent.py"
 INLINE = "agent/inline_tool_executors.py"
 PROV = "agent/delegation_provider.py"
-NOTIFY = "tools/process_registry_notifications.py"
+NOTIFY = "agent/completion_notices/rendering.py"
 
 IMPORT_OLD = "from utils import is_truthy_value\n"
 IMPORT_NEW = IMPORT_OLD + "from tools import vixi_swarm as _vixi_swarm  # Vixi p08 (docs/SWARM.md §4)\n"
+TOOL_IMPORT_OLD = "from tools.registry import registry\n"
+TOOL_IMPORT_NEW = TOOL_IMPORT_OLD + "from tools import vixi_swarm as _vixi_swarm  # Vixi p08 (docs/SWARM.md §4)\n"
 SIG_OLD = "    credentials_cfg: Optional[dict[str, Any]] = None,\n) -> str:\n"
 SIG_NEW = "    credentials_cfg: Optional[dict[str, Any]] = None,\n    run_title: Optional[str] = None,\n) -> str:\n"
 PREP_OLD = "    task_list, err = _normalize_task_list(goal, context, tasks, output_schema, top_role, max_children)\n"
@@ -42,8 +45,9 @@ BUILT_OLD = "                child._delegate_output_schema = _task_schema\n"
 BUILT_NEW = BUILT_OLD + "        _vixi_swarm.child_built(parent_agent, child, t)  # Vixi p08\n"
 START_OLD = "    run = _ChildRun(child, parent_agent, task_index, goal, _subagent_id, child_progress_cb, heartbeat=heartbeat)\n"
 START_NEW = START_OLD + "    run.goal = _vixi_swarm.child_started(child, parent_agent, run.goal)  # Vixi p08: lineage, approvals, context pack\n"
-FAIL_OLD = "        if failure_entry is not None:\n            return failure_entry\n"
-FAIL_NEW = "        if failure_entry is not None:\n            _vixi_swarm.child_finished(child, failure_entry)  # Vixi p08\n            return failure_entry\n"
+FAIL_OLD = "        if failure_entry is not None:\n            return run.settle(failure_entry)\n"
+FAIL_NEW = ("        if failure_entry is not None:\n            _vixi_swarm.child_finished(child, failure_entry)  # Vixi p08\n"
+            "            return run.settle(failure_entry)\n")
 DONE_OLD = "        entry = _build_result_entry(child, result, task_index, duration, schema)\n"
 DONE_NEW = DONE_OLD + "        _vixi_swarm.child_finished(child, entry)  # Vixi p08: offload, lineage, spend\n"
 END_OLD = ("        run.cleanup(heartbeat=heartbeat, child_pool=child_pool, leased_cred_id=leased_cred_id, "
@@ -80,7 +84,7 @@ INLINE_OLD = '    "delegate_task": lambda agent, args, ctx: agent._dispatch_dele
 INLINE_NEW = ('    "delegate_task": lambda agent, args, ctx: (setattr(agent, "_vixi_delegate_call", {  # Vixi p08\n'
               '        "call_id": ctx.tool_call_id, "budget_usd": args.get("budget_usd")}), agent._dispatch_delegate_task(args))[1],\n')
 
-# v0.23: tools/delegate_tool_routes.py refuses a task key that the session's delegation backend did not declare and that is
+# v0.23: agent/subagents/routes.py refuses a task key that the session's delegation backend did not declare and that is
 # not core-owned (RESERVED_TASK_PARAMETERS). Our per-task swarm fields are core-owned on Vixi (p08 adds them to the schema
 # for every backend), so they join the reserved set: they pass the gate under any backend and no plugin can redefine them.
 RES_OLD = '    "acp_command", "acp_args", "provider", "model", "base_url", "api_key", "api_mode",\n})\n'
@@ -107,23 +111,23 @@ BATCH_NEW = ('        + ("below. It is this delegate_task call\'s one report: al
 
 def apply(root: Path) -> list[Path]:
     dt = edit(root / DT, (IMPORT_OLD, IMPORT_NEW), (SIG_OLD, SIG_NEW), (PREP_OLD, PREP_NEW), (BUILT_OLD, BUILT_NEW),
-              (START_OLD, START_NEW), (FAIL_OLD, FAIL_NEW), (DONE_OLD, DONE_NEW), (END_OLD, END_NEW),
-              (TASKS_OLD, TASKS_NEW), (TOP_OLD, TOP_NEW), (TAIL_OLD, TAIL_NEW), (ASK_OLD, ASK_NEW), (REG_OLD, REG_NEW),
-              (DEPTH_OLD, DEPTH_NEW))
-    return [dt, edit(root / CFG, (CB_OLD, CB_NEW)), edit(root / PROG, (PROG_OLD, PROG_NEW)),
+              (START_OLD, START_NEW), (FAIL_OLD, FAIL_NEW), (DONE_OLD, DONE_NEW), (END_OLD, END_NEW), (DEPTH_OLD, DEPTH_NEW))
+    tool = edit(root / TOOL, (TOOL_IMPORT_OLD, TOOL_IMPORT_NEW), (TASKS_OLD, TASKS_NEW), (TOP_OLD, TOP_NEW), (TAIL_OLD, TAIL_NEW),
+                (ASK_OLD, ASK_NEW), (REG_OLD, REG_NEW))
+    return [dt, tool, edit(root / CFG, (CB_OLD, CB_NEW)), edit(root / PROG, (PROG_OLD, PROG_NEW)),
             edit(root / AGENT, (AGENT_OLD, AGENT_NEW)), edit(root / INLINE, (INLINE_OLD, INLINE_NEW)),
             edit(root / PROV, (RES_OLD, RES_NEW)), edit(root / NOTIFY, (BATCH_OLD, BATCH_NEW))]
 
 
 def verify(root: Path) -> None:
-    must_contain(root / DT, IMPORT_NEW, SIG_NEW, PREP_NEW, BUILT_NEW, START_NEW, FAIL_NEW, DONE_NEW, END_NEW, TASKS_NEW,
-                 TOP_NEW, TAIL_NEW, ASK_NEW, REG_NEW, DEPTH_NEW)
+    must_contain(root / DT, IMPORT_NEW, SIG_NEW, PREP_NEW, BUILT_NEW, START_NEW, FAIL_NEW, DONE_NEW, END_NEW, DEPTH_NEW)
+    must_contain(root / TOOL, TOOL_IMPORT_NEW, TASKS_NEW, TOP_NEW, TAIL_NEW, ASK_NEW, REG_NEW)
     must_contain(root / CFG, CB_NEW)
     must_contain(root / PROG, PROG_NEW)
     must_contain(root / AGENT, AGENT_NEW)
     must_contain(root / INLINE, INLINE_NEW)
     must_contain(root / PROV, RES_NEW)
     must_contain(root / NOTIFY, BATCH_NEW)
-    if "subagents cannot ask questions" in (root / DT).read_text(encoding="utf-8"):
+    if "subagents cannot ask questions" in (root / TOOL).read_text(encoding="utf-8"):
         from install import Drift
         raise Drift("delegate_task description still says children cannot ask questions")

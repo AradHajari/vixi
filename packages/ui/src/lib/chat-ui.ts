@@ -19,10 +19,13 @@ export async function loadSidebarSessions<S>(src: { controlSessions(limit: numbe
   return src.controlSessions(limit);
 }
 
-export interface SessionLike { id: string; title?: string | null; preview?: string; started_at?: number | string; last_active?: number | string }
+export interface SessionLike { id: string; title?: string | null; preview?: string; started_at?: number | string; last_active?: number | string; background?: boolean }
 
-/** The chats a user owns: internal subagent / swarm-child sessions (QA-022) are never listed or searched. */
-export const userSessions = <S extends SessionLike>(list: S[]): S[] => list.filter((s) => !isInternalSessionTitle(s.title));
+/**
+ * The chats a user owns: internal subagent / swarm-child sessions (QA-022) are never listed or searched, and neither are
+ * the run chats of the person's agents (`background`, docs/AGENTS.md): those open from Agents and Tasks.
+ */
+export const userSessions = <S extends SessionLike>(list: S[]): S[] => list.filter((s) => !isInternalSessionTitle(s.title) && !s.background);
 
 /** A session's last activity in ms (seconds, ms or ISO string in; unknown → 0). */
 export function sessionTime(s: Pick<SessionLike, "started_at" | "last_active">): number {

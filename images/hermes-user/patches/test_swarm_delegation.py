@@ -18,7 +18,7 @@ sys.path.insert(0, str(HERE))
 import p08_swarm_delegation as p08  # noqa: E402
 
 REPO = Path(os.environ.get("HERMES_AGENT_REPO") or Path.home() / "dev/hermes-agent-prs")
-FILES = (p08.DT, p08.CFG, p08.PROG, p08.AGENT, p08.INLINE, p08.PROV, p08.NOTIFY)
+FILES = (p08.DT, p08.TOOL, p08.CFG, p08.PROG, p08.AGENT, p08.INLINE, p08.PROV, p08.NOTIFY)
 
 
 def _pinned() -> str:
@@ -52,12 +52,17 @@ def test_applies_at_the_pinned_sha(upstream):
     p08.verify(upstream)
     for path in touched:
         py_compile.compile(str(path), doraise=True)
-    dt = (upstream / p08.DT).read_text(encoding="utf-8")
+    dt = (upstream / p08.DT).read_text(encoding="utf-8") + (upstream / p08.TOOL).read_text(encoding="utf-8")
     assert dt.count("_vixi_swarm.") >= 9 and "subagents cannot ask questions" not in dt
 
 
-def test_a_whole_call_reports_back_once(upstream):
+def test_a_whole_call_reports_back_once(upstream, monkeypatch):
     p08.apply(upstream)
+    import types
+    pkg = types.ModuleType("agent.subagents")
+    pkg.config = types.ModuleType("agent.subagents.config")
+    monkeypatch.setitem(sys.modules, "agent", types.ModuleType("agent"))
+    monkeypatch.setitem(sys.modules, "agent.subagents", pkg)
     spec = importlib.util.spec_from_file_location("prn", upstream / p08.NOTIFY)
     prn = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(prn)
@@ -73,18 +78,19 @@ def test_patched_schema_and_description_render(upstream):
     spec = importlib.util.spec_from_file_location("vixi_swarm", upstream / "tools/vixi_swarm.py")
     vs = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(vs)
-    dt = (upstream / p08.DT).read_text(encoding="utf-8")
-    ns: dict = {"_vixi_swarm": vs}
-    exec(_between(dt, "_DESCRIPTION_DELIVERY = (", "\ndef _build_tasks_param_description"), ns)
+    dt = (upstream / p08.TOOL).read_text(encoding="utf-8")
+    ns: dict = {"_vixi_swarm": vs, "_MAX_TASK_IMAGES": 4}
+    exec(_between(dt, "_DESCRIPTION_DELIVERY = (", "\ndef _build_dynamic_schema_overrides"), ns)
     head = ns["_DESCRIPTION_HEAD"].format(delivery="one message per call")
     assert vs.QUESTIONS_NEW in head and ns["_DESCRIPTION_TAIL"].endswith(vs.DESCRIPTION_ADDENDUM)
     exec("def _p(type_, description, **extra):\n    return {'type': type_, **extra, 'description': description}\n"
-         + _between(dt, "DELEGATE_TASK_SCHEMA = {", "\n\n# --- Registry"), ns)
+         + _between(dt, "DELEGATE_TASK_SCHEMA = {", "\n}\n") + "\n}\n", ns)
     schema = ns["DELEGATE_TASK_SCHEMA"]["parameters"]["properties"]
     assert {"node", "board_item", "budget_usd", "timeout_s", "goal", "context"} <= set(schema["tasks"]["items"]["properties"])
     assert schema["run_title"]["type"] == "string" and schema["tasks"]["items"]["required"] == ["goal"]
     # both dispatch paths forward run_title; delegate_task accepts it
-    assert 'run_title=args.get("run_title")' in dt and "    run_title: Optional[str] = None,\n) -> str:" in dt
+    assert 'run_title=args.get("run_title")' in dt
+    assert "    run_title: Optional[str] = None,\n) -> str:" in (upstream / p08.DT).read_text(encoding="utf-8")
     assert 'run_title=function_args.get("run_title")' in (upstream / p08.AGENT).read_text(encoding="utf-8")
     # the relay carries the swarm identity; the approval callback falls back to upstream's deny without the plugin
     prog = (upstream / p08.PROG).read_text(encoding="utf-8")
@@ -100,7 +106,7 @@ def test_install_registers_the_module_and_files():
     assert set(FILES) <= set(install.PATCHED)
 
 
-def test_swarm_task_fields_pass_upstreams_route_gate(upstream):
+def test_swarm_task_fields_pass_upstreams_route_gate(upstream, monkeypatch):
     """v0.23 refuses a task key its delegation backend did not declare unless core owns it; p08 makes the swarm fields
     core-owned, so a task carrying them routes on the default backend instead of failing as an invented parameter."""
     p08.apply(upstream)
@@ -108,6 +114,8 @@ def test_swarm_task_fields_pass_upstreams_route_gate(upstream):
     spec = importlib.util.spec_from_file_location("vixi_swarm", upstream / "tools/vixi_swarm.py")
     vs = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(vs)
+    import types
+    monkeypatch.setitem(sys.modules, "tools", types.SimpleNamespace(vixi_swarm=vs))
     ns: dict = {}
     exec(_between(prov, "RESERVED_TASK_PARAMETERS = frozenset(", "\n\n#: Keys a route may carry"),
          {"__builtins__": __builtins__, "tools": type("T", (), {"vixi_swarm": vs})}, ns)

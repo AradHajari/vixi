@@ -15,6 +15,7 @@ import { Icon } from "../../icons";
 import { useTime, tmpId, type TimeStore } from "../../../calendar/use-time";
 import { dayKey, fmtShortDay, fmtTime, fmtTimeRange, relativeFromNow } from "../../../calendar/dates";
 import { arg, undoOpen } from "./parse";
+import { TodoOwner } from "./todo-owner";
 
 const ACCENT = "var(--accent)";
 const initials = (s: string) => s.split(/[\s@.]+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("");
@@ -73,7 +74,7 @@ export function UndoChip({ changeId, call, onUndone, undone }: { changeId: strin
   );
 }
 
-function Shell({ color, children, undone, testid, label }: { color?: string | null; children: ReactNode; undone?: boolean; testid: string; label: string; className?: string }) {
+export function Shell({ color, children, undone, testid, label }: { color?: string | null; children: ReactNode; undone?: boolean; testid: string; label: string; className?: string }) {
   return (
     <section className="card vc vx-rise" data-testid={testid} aria-label={label} data-undone={undone || undefined} style={{ ["--tm-color" as string]: color ?? ACCENT } as CSSProperties}>
       {children}
@@ -81,7 +82,7 @@ function Shell({ color, children, undone, testid, label }: { color?: string | nu
   );
 }
 /** The head every time card shares: tile + title + one muted line + what sits at the end (badge, switch). */
-function Head({ icon, title, sub, end, struck }: { icon: string; title: ReactNode; sub?: ReactNode; end?: ReactNode; struck?: boolean }) {
+export function Head({ icon, title, sub, end, struck }: { icon: string; title: ReactNode; sub?: ReactNode; end?: ReactNode; struck?: boolean }) {
   return (
     <div className="vc-head">
       <span className="tile" aria-hidden><Icon name={icon} /></span>
@@ -263,6 +264,7 @@ export function TodoCard({ todos, call, changeId, verb, more = 0 }: { todos: Tod
                 <li key={x.id} className="vc-row tm-todo" data-done={!!x.doneAt || undefined}>
                   <Check done={!!x.doneAt} label={x.title} onToggle={() => void store.updateTodo(x, { done: !x.doneAt })} />
                   <span className="vc-row-text">{x.title}</span>
+                  {x.assignee === "vixi" && <TodoOwner todo={x} today={today} />}
                   {x.priority >= 2 && <span className="badge badge-warn" aria-label={t("priority")}>!</span>}
                   {due && <span className={cx("vc-row-meta", overdue && "tm-late")}>{x.dueAt ? `${fmtShortDay(due, locale)} ${fmtTime(due, locale)}` : x.dueDate === today ? t("today") : fmtShortDay(due, locale)}</span>}
                 </li>

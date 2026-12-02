@@ -3,10 +3,10 @@
 Replaces upstream ``cronjob_manage`` for the model (schedule.py keeps a shim for legacy calls). Socket routes (sidecar
 ``time_proxy`` → ``/internal/instance/automations/*``):
 
-    POST   /automations                  automation_create   (AutomationInput)
+    POST   /automations                  automation_create   (AutomationInput + agent: a personal agent's name or id)
     GET    /automations?state&kind       automation_list
     GET    /automations/:id              (time_approvals: run history before a delete)
-    PATCH  /automations/:id              automation_update   (AutomationPatch)
+    PATCH  /automations/:id              automation_update   (AutomationPatch + agent; null detaches)
     POST   /automations/:id/pause|resume automation_pause / automation_resume
     DELETE /automations/:id              automation_delete
     POST   /automations/:id/run          automation_run_now
@@ -77,6 +77,9 @@ _FIELDS: dict[str, Any] = {
         "Runs missed while Vixi was unavailable: true = run once when back, false = skip them. Omit for the default "
         "(run once when back; a one-time run up to 12 h late, a before-meeting run only until the meeting starts).")},
     "icon": {"type": "string", "description": "One emoji."},
+    "agent": {"type": "string", "description": (
+        "Make it a routine of this personal agent (name or id, agent_manage list): its runs use the agent's role, "
+        "instructions and notes.")},
 }
 
 SCHEMAS: dict[str, dict[str, Any]] = {
@@ -104,7 +107,8 @@ SCHEMAS: dict[str, dict[str, Any]] = {
     },
     "automation_update": {
         "name": "automation_update",
-        "description": "Change an automation (name, trigger, instructions, delivery, limits). Pass only what changes.",
+        "description": ("Change an automation (name, trigger, instructions, delivery, limits, its agent). Pass only what "
+                        "changes; agent null (or \"\") takes it away from its agent."),
         "parameters": {"type": "object", "properties": {"id": {"type": "string"}, **{
             k: (_TRIGGER_REF if k == "trigger" else {kk: vv for kk, vv in v.items() if kk != "description"} if k not in ("prompt", "text") else v)
             for k, v in _FIELDS.items() if k != "kind"}}, "required": ["id"]},
@@ -262,7 +266,14 @@ def automation_body(p: dict[str, Any], *, partial: bool) -> dict[str, Any]:
     act = action(p, kind, partial=partial)
     if act or not partial:
         body["action"] = act
-    return tc.drop_none(body)
+    out = tc.drop_none(body)
+    if "agent" in p:   # a routine of that personal agent (control resolves the name or id); null on an update detaches
+        ref = p["agent"].strip()[:80] if isinstance(p["agent"], str) else ""
+        if ref:
+            out["agent"] = ref
+        elif partial:
+            out["agent"] = None
+    return out
 
 
 def _result(payload: Any, verb: str) -> dict[str, Any]:

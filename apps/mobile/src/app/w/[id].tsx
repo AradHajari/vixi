@@ -73,8 +73,8 @@ export default function WorkspaceScreen() {
   const setStatus = (status: WorkspaceStatus) => { setMenu(false); patch({ status }, status === "active" ? tr("Resumed") : status === "done" ? tr("Marked done") : tr("Paused")); };
 
   return (
-    <View style={{ flex: 1, backgroundColor: colors.bg }}>
-      <ScreenHeader title={title} fallback="/settings" scrolled={scrolled} right={w ? <IconButton icon="ellipsis-horizontal" label="Workspace options" onPress={() => setMenu(true)} testID="ws-menu" /> : undefined} />
+    <View style={{ flex: 1, backgroundColor: colors.paper }}>
+      <ScreenHeader surface={colors.paper} title={title} fallback="/settings" scrolled={scrolled} right={w ? <IconButton icon="ellipsis-horizontal" label="Workspace options" onPress={() => setMenu(true)} testID="ws-menu" /> : undefined} />
       {!w ? (
         loadErr ? <Empty icon="alert-circle-outline" title="Couldn't load this workspace" body={loadErr} action={<Button title="Try again" kind="secondary" onPress={() => id && loadWorkspace(id).then(() => setLoadErr(null), (e) => setLoadErr(errText(e)))} />} />
           : (

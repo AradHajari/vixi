@@ -1,17 +1,22 @@
-/* Files page (components/app/files-page.tsx). Layout only: every control, surface, radius, shadow and duration comes
-   from styles/system.css. Three small parts the system does not have yet sit at the end, marked as proposals. */
+/* Files page (components/app/files-page.tsx). It uses the .page frame, so it sits on the window: cards and the list are
+   paper with --e-1. Layout only: every control, surface, radius, shadow and duration comes from styles/system.css.
+   Three small parts the system does not have yet sit at the end, marked as proposals. */
+/* Pin Tailwind v4's full layer order (see app.css): this file must never be the first to open a layer. */
+@layer properties, theme, base, components, utilities;
 
 .fp-frame { position: relative; height: 100%; }
 
 /* ── Toolbar: search · filter chips · sort + grid/list. One line on desktop; on phones the chips get their own
-   line that scrolls sideways to the screen edge. */
+   line that scrolls sideways to the screen edge. Icon first: a filter shows its icon, the picked one also its name;
+   every name opens while the pointer or keyboard focus is in the row. */
 .fp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 24px; }
 .fp-search { flex: 0 1 260px; min-width: 180px; }
 .fp-search > input::-webkit-search-cancel-button { display: none; }
 .fp-search > input:focus-visible { outline: none; } /* the field itself shows focus */
 .fp-search-end { display: grid; place-items: center; flex: none; width: 24px; height: 24px; }
-.fp-filters { display: flex; flex: 1 1 auto; gap: 8px; min-width: 0; padding-block: 6px; margin-block: -6px; overflow-x: auto; scrollbar-width: none; }
+.fp-filters { display: flex; flex: 1 1 auto; gap: 6px; min-width: 0; padding-block: 6px; margin-block: -6px; overflow-x: auto; scrollbar-width: none; }
 .fp-filters::-webkit-scrollbar { display: none; }
+.fp-filters > .chip-reveal { padding-inline: 10px; }
 .fp-tools { display: flex; flex: none; align-items: center; gap: 8px; margin-inline-start: auto; }
 .fp-anchor { position: relative; }
 /* Menus on this page open under their trigger. */
@@ -21,7 +26,6 @@
   .fp-search { flex: 1 1 0; min-width: 0; }
   .fp-search > input { font-size: var(--fs-16); }
   .fp-filters { order: 3; flex-basis: 100%; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
-  .fp-sort-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 @media (pointer: coarse) { .fp-search { min-height: var(--h-lg); } }
 
@@ -33,13 +37,16 @@
 /* ── Grid of cards */
 .fp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; }
 @media (max-width: 479.98px) { .fp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.fp-card { position: relative; min-width: 0; padding: 6px; transition: transform var(--t-2) var(--ease-out), opacity var(--t-2) var(--ease-in), border-color var(--t-1) ease, box-shadow var(--t-1) ease; }
-@media (hover: hover) { .fp-card:hover { transform: translate3d(0, -2px, 0); } }
+.fp-card { position: relative; min-width: 0; padding: 6px; transition: transform var(--t-2) var(--ease-out), opacity var(--t-2) var(--ease-in), background-color var(--t-1) ease, box-shadow var(--t-2) var(--ease-out); }
+@media (hover: hover) { .fp-card:hover { transform: translate3d(0, -2px, 0); box-shadow: var(--e-2); } }
 .fp-card[data-menu], .fp-row[data-menu] { z-index: 5; }
-.fp-card[data-selected] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+/* Picked: the accent tint over the paper, never a ring. */
+.fp-card[data-selected] { background: linear-gradient(var(--accent-soft), var(--accent-soft)) var(--surface); }
 .fp-card[data-leaving] { opacity: 0; transform: scale(0.96); pointer-events: none; }
-.fp-open { display: block; width: 100%; min-width: 0; border-radius: var(--r-md); color: inherit; text-align: start; }
-.fp-card .fp-thumb { display: grid; width: 100%; aspect-ratio: 4 / 3; border-radius: var(--r-md); }
+.fp-open { display: block; width: 100%; min-width: 0; border-radius: 14px; color: inherit; text-align: start; }
+/* The thumbnail is a soft well inside the paper card (no line around it); its corners follow the card's. */
+.fp-card .fp-thumb { display: grid; width: 100%; aspect-ratio: 4 / 3; border-radius: 14px; }
+.fp-thumb.files-thumb { background: var(--hover); box-shadow: none; }
 .fp-text { display: flex; flex-direction: column; min-width: 0; }
 .fp-card .fp-text { padding: 8px 36px 2px 6px; }
 [dir="rtl"] .fp-card .fp-text { padding: 8px 6px 2px 36px; }
@@ -76,6 +83,7 @@
 .fp-row[data-leaving] { opacity: 0; pointer-events: none; }
 .fp-row .fp-open { display: flex; flex: 1; align-items: center; gap: 12px; padding-block: 10px; order: 1; }
 .fp-row .fp-thumb { width: 40px; height: 40px; border-radius: var(--r-sm); }
+.fp-row[data-selected] .fp-thumb.files-thumb { background: var(--surface); }
 .fp-row .fp-text { flex: 1; }
 .fp-row .fp-check { position: relative; order: 0; }
 .fp-row .fp-actions { position: relative; order: 2; }
@@ -89,7 +97,7 @@
 
 /* ── Skeletons take the exact boxes of the real parts */
 .fp-skel-title { width: 72px; height: 12px; margin-block: 3px; }
-.fp-skel-thumb.ui-skeleton { border-radius: var(--r-md); }
+.fp-skel-thumb.ui-skeleton { border-radius: 14px; }
 .fp-row .fp-skel-thumb.ui-skeleton { border-radius: var(--r-sm); margin-inline-start: 36px; }
 .fp-skel-line { width: 72%; max-width: 220px; height: 12px; margin-block: 4px; }
 .fp-skel-short { width: 44%; max-width: 120px; height: 10px; margin-block: 3px; }
@@ -98,8 +106,15 @@
    1. Round selection check (.check): a 24 px circle that fills with the accent and pops its tick.
    2. Floating action bar (.action-bar): bulk actions that slide up from the bottom edge of a view.
    3. Drop overlay (.drop-overlay): the full-view "drop files" state.
-   4. Fix: a picked .chip-filter loses its ink fill while hovered (.chip:hover outranks it). */
-.fp-filters > .chip-filter[aria-pressed="true"]:hover { background: var(--fill); color: var(--fill-fg); }
+   4. Fix: a picked .chip-filter loses its accent tint while hovered (.chip:hover outranks it).
+   5. Icon-first chips with no menu behind them (filter rows) need their names on touch: system.css closes every
+      .chip-label there with !important inside @layer components, which only an earlier layer can outrank. */
+.fp-filters > .chip-filter[aria-pressed="true"]:hover { background: var(--accent-soft); color: var(--accent-strong); }
+@layer base {
+  @media (hover: none) {
+    .fp-filters > .chip-reveal > .chip-label { grid-template-columns: 1fr !important; margin-inline-start: 6px !important; opacity: 1 !important; }
+  }
+}
 .fp-check {
   position: absolute; display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: var(--r-full);
   background: color-mix(in oklab, var(--float) 78%, transparent); color: transparent; box-shadow: inset 0 0 0 1.5px var(--border-strong); -webkit-tap-highlight-color: transparent;
@@ -108,12 +123,12 @@
 .fp-check::before { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
 .fp-check:active { transform: scale(0.9); }
 .fp-check > svg { width: 14px; height: 14px; transform: scale(0.4); transition: transform var(--t-2) var(--ease-spring); }
-.fp-check[aria-checked="true"] { background: var(--accent); color: #fff; box-shadow: none; }
+.fp-check[aria-checked="true"] { background: var(--accent); color: var(--accent-fg); box-shadow: none; }
 .fp-check[aria-checked="true"] > svg { transform: none; }
 
 .fp-bulk {
   position: absolute; z-index: var(--z-dropdown); left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 8px;
-  max-width: calc(100% - 2 * var(--gutter)); padding: 8px; border-radius: var(--r-lg); background: var(--float); box-shadow: var(--e-2);
+  max-width: calc(100% - 2 * var(--gutter)); padding: 8px; border-radius: var(--r-2xl); background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--e-2);
   transform: translate3d(-50%, 0, 0); transition: opacity var(--t-2) ease, transform var(--t-3) var(--ease-out), visibility 0s;
 }
 .fp-bulk[data-state="closed"] {
@@ -136,10 +151,11 @@
 .fp-dropzone[data-state="open"] { opacity: 1; transition: opacity var(--t-2) var(--ease-out); }
 .fp-dropzone-box {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 100%; height: 100%; padding: 24px; text-align: center;
-  border-radius: var(--r-xl); border: 2px dashed color-mix(in oklab, var(--accent) 50%, transparent); background: var(--accent-soft);
+  border-radius: var(--r-xl); background: linear-gradient(var(--accent-soft), var(--accent-soft)) var(--float); box-shadow: var(--e-2);
   transform: scale(0.985); transition: transform var(--t-3) var(--ease-out);
 }
 .fp-dropzone[data-state="open"] .fp-dropzone-box { transform: none; }
 .fp-dropzone-box > .tile { margin-bottom: 12px; background: var(--float); box-shadow: var(--e-1); color: var(--accent-strong); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .fp-bulk { background: var(--float); } }
 .fp-dropzone-title { font-family: var(--font-display); font-size: var(--fs-20); line-height: 26px; font-weight: 650; letter-spacing: -0.015em; color: var(--text); }
 .fp-dropzone-body { max-width: 40ch; font-size: var(--fs-14); line-height: 20px; color: var(--muted); }

@@ -195,12 +195,12 @@ export function EventSheet({ target, onClose }: { target: SheetTarget; onClose: 
   );
 }
 
-/** One choice of a radio group, drawn as the system's filter chip (outlined at rest, ink when picked). */
+/** One choice of a radio group, drawn as the system's filter chip (a soft fill at rest, the accent tint when picked). */
 function Chip({ on, label, onPress }: { on: boolean; label: string; onPress: () => void }) {
   return (
     <Press onPress={onPress} selected={on} accessibilityLabel={label} role="radio" hitSlop={hitSlopFor(height.chip)}
-      style={[ui.filterChip, on && { backgroundColor: colors.fill, borderColor: colors.fill }]}>
-      <Text style={[ui.chipText, { color: on ? colors.fillFg : colors.textDim }]} numberOfLines={1} maxFontSizeMultiplier={CHROME_MAX_SCALE}>{label}</Text>
+      style={[ui.filterChip, on && { backgroundColor: colors.accentSoft }]}>
+      <Text style={[ui.chipText, { color: on ? colors.accentStrong : colors.text }]} numberOfLines={1} maxFontSizeMultiplier={CHROME_MAX_SCALE}>{label}</Text>
     </Press>
   );
 }

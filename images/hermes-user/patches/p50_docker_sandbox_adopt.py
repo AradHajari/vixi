@@ -6,7 +6,7 @@ replaced the real one), and the next tool call retried under a fresh ``hermes-<u
 edits spread over them, and after a failed recovery every later call died on ``assert self._container_id, "Container
 not started"``. Each failure also showed the user (and the model) the whole ~8 KB ``docker run`` argv.
 
-Seams (``tools/environments/docker.py``, ``hermes_cli/config.py``):
+Seams (``terminal_backends/docker.py``, ``hermes_cli/config.py``):
 - ``terminal.docker_container_name`` (env ``TERMINAL_DOCKER_CONTAINER_NAME``): when set, the environment adopts the
   existing container of that name (``docker start`` if stopped) instead of creating one; when it does not exist, the
   environment creates it under that exact name. Recovery re-adopts the same name. Lets an owner (an IDE, a benchmark
@@ -26,7 +26,7 @@ from pathlib import Path
 
 from install import edit, must_contain
 
-DOCKER = "tools/environments/docker.py"
+DOCKER = "terminal_backends/docker.py"  # was tools/environments/docker.py
 CONFIG = "hermes_cli/config.py"
 
 HELPERS_OLD = "def _docker_unavailable(log_msg: str, *log_args, error: str, hint: str, exc_info: bool = False):\n"
@@ -34,7 +34,7 @@ HELPERS_NEW = '''def _vixi_pinned_container_name() -> str:
     """Vixi p50: ``terminal.docker_container_name`` (scope-aware env, then the config file); "" when unset."""
     name = ""
     try:
-        from tools.terminal_scope import terminal_env
+        from terminal_backends.terminal_scope import terminal_env
         name = terminal_env("TERMINAL_DOCKER_CONTAINER_NAME", "")
     except Exception:
         name = os.environ.get("TERMINAL_DOCKER_CONTAINER_NAME", "")

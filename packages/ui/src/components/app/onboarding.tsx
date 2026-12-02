@@ -21,6 +21,7 @@ import { connectRowsFor, roleChange, type WelcomeRole } from "./onboarding-logic
 import { Segmented, SettingRow } from "./page-kit";
 import { WakeStatus } from "./wake-status";
 import "./chat/chat.css";
+import "./pages.css";
 
 const RETRY_KEY = (userId: string) => `vixi:onboarding-retry:${userId}`;
 
@@ -172,8 +173,8 @@ export function FirstRun({ initial, onFinish, onChange, modal = false }: {
             </div>
           </div>
           {foot(<>
+            <button type="button" className="btn btn-primary btn-lg" onClick={next} data-testid="first-run-continue">{t("continue")}</button>
             <button type="button" className="btn btn-ghost" onClick={finish} data-testid="first-run-skip">{t("skip")}</button>
-            <button type="button" className="btn btn-primary" onClick={next} data-testid="first-run-continue">{t("continue")}</button>
           </>)}
         </>
       ) : (
@@ -186,8 +187,8 @@ export function FirstRun({ initial, onFinish, onChange, modal = false }: {
             })}
           </ul>
           {foot(<>
+            <button type="button" className="btn btn-primary btn-lg" onClick={finish} data-testid="first-run-done">{t("done")}</button>
             <button type="button" className="btn btn-ghost" onClick={finish} data-testid="first-run-later">{t("later")}</button>
-            <button type="button" className="btn btn-primary" onClick={finish} data-testid="first-run-done">{t("done")}</button>
           </>)}
           {flow.dialogs}
         </>

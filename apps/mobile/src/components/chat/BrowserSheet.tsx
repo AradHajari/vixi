@@ -195,7 +195,7 @@ const styles = themed(() => StyleSheet.create({
   headSub: { flex: 1, fontSize: size.label, lineHeight: 18, color: colors.textDim, fontFamily: font.text },
   closedNote: { marginHorizontal: space(5), paddingVertical: space(3), fontSize: size.ui, lineHeight: 20, color: colors.textDim, fontFamily: font.text },
   // The page: a radius-12 hairline frame, a quiet address row, the picture.
-  frame: { marginHorizontal: space(4), borderRadius: radius.field, overflow: "hidden", borderWidth: borderW, borderColor: colors.border, backgroundColor: colors.surface2 },
+  frame: { marginHorizontal: space(4), borderRadius: radius.field, overflow: "hidden", borderWidth: borderW, borderColor: colors.hairline, backgroundColor: colors.surface2 },
   urlRow: { flexDirection: "row", alignItems: "center", minHeight: height.lg, paddingHorizontal: space(2) },
   url: { flex: 1, flexDirection: "row", alignItems: "center", gap: 6, height: height.sm, borderRadius: radius.sm, paddingHorizontal: 10, backgroundColor: colors.hover },
   urlText: { flex: 1, fontSize: size.label, color: colors.text, fontFamily: font.text },

@@ -12,7 +12,7 @@ import { Button } from "@/components/ui";
 import { edu, errorText, exportPdf, useEdu } from "@/lib/learn/api";
 import { gradingQueue, pinsForPage, reviewedCount } from "@/lib/learn/grading";
 import { pts } from "@/lib/learn/quiz";
-import { colors, radius, space, type, themed } from "@/theme";
+import { colors, depth, radius, space, themed, type } from "@/theme";
 
 interface Data { a: Assignment; c: EduClass; subs: Submission[]; rubric: RubricItem[] }
 
@@ -221,11 +221,11 @@ function Stat({ n, of, label }: { n: number; of: number; label: string }) {
 }
 
 const s = themed(() => StyleSheet.create({
-  scoreCard: { padding: space(5), borderRadius: radius.xl, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border },
+  scoreCard: { padding: space(5), borderRadius: radius.xl, backgroundColor: colors.surface, ...(depth.e1 as object) },
   score: { color: colors.text, fontSize: 28, fontWeight: "600", letterSpacing: -1, marginTop: 2 },
   scoreMax: { color: colors.textDim, fontSize: 20, fontWeight: "600" },
-  statusCard: { flexDirection: "row", alignItems: "center", gap: space(3), padding: space(4), borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border },
-  q: { padding: space(4), borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border, marginBottom: space(3) },
+  statusCard: { flexDirection: "row", alignItems: "center", gap: space(3), padding: space(4), borderRadius: radius.lg, backgroundColor: colors.surface, ...(depth.e1 as object) },
+  q: { padding: space(4), borderRadius: radius.lg, backgroundColor: colors.surface, ...(depth.e1 as object), marginBottom: space(3) },
   qHead: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: space(2) },
   qLabel: { ...type.tiny, color: colors.textDim },
   fb: { marginTop: space(3), padding: space(3), borderRadius: radius.md, backgroundColor: colors.hover },
@@ -234,7 +234,7 @@ const s = themed(() => StyleSheet.create({
   sheet: { position: "absolute", left: 0, right: 0, bottom: 0, padding: space(5), gap: space(3), borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, backgroundColor: colors.surface },
   note: { minHeight: 110, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, color: colors.text, padding: space(3), fontSize: 16, textAlignVertical: "top" },
   stats: { flexDirection: "row", gap: space(2) },
-  stat: { flex: 1, padding: space(3), borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border },
+  stat: { flex: 1, padding: space(3), borderRadius: radius.lg, backgroundColor: colors.surface, ...(depth.e1 as object) },
   statN: { color: colors.text, fontSize: 20, fontWeight: "600" },
   statOf: { color: colors.textFaint, fontSize: 14, fontWeight: "600" },
   job: { marginTop: space(4), padding: space(4), borderRadius: radius.lg, backgroundColor: colors.accentSoft },

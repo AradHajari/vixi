@@ -111,6 +111,7 @@ export class Orchestrator {
     if (patch.status) patch.statusChangedAt = this.now();
     const [row] = await this.ctx.db.update(instances).set(patch).where(eq(instances.id, id)).returning();
     if (patch.status || "queuedAt" in patch) await this.ctx.events.presence(row!.userId, row!.queuedAt ? await this.stateOf(row!) : instanceState(row));
+    if ("tokenHash" in patch) void this.ctx.events.tunnelRecheck(row!.userId);
     return row!;
   }
 
@@ -847,6 +848,7 @@ export class Orchestrator {
     const [row] = await this.ctx.db.update(instances).set(patch)
       .where(and(eq(instances.id, id), eq(instances.tokenHash, tokenHash), inArray(instances.status, from))).returning();
     if (row && patch.status) await this.ctx.events.presence(row.userId, instanceState(row));
+    if (row && "tokenHash" in patch) void this.ctx.events.tunnelRecheck(row.userId);
     return row ?? null;
   }
 
@@ -1166,6 +1168,19 @@ export class Orchestrator {
     if (mode && readyMs != null) this.sampleReady(mode, readyMs);
     if (mode === "restore") void this.ctx.redis.del(restoreMarker(before.id)).catch(() => undefined);
     this.ctx.log.info({ userId: before.userId, instanceId: before.id, from: before.status, readyMs, ...(mode ? { mode } : {}) }, "instance.ready.timing");
+  }
+
+  /** Of the tunnels an edge holds, the token hashes that still count (the same rules as tunnelAuth, minus its side effects). */
+  async tunnelCheck(tunnels: Array<{ userId: string; tokenHash: string }>): Promise<string[]> {
+    const hs = [...new Set(tunnels.map((t) => t.tokenHash))];
+    if (!hs.length) return [];
+    const rows = await this.ctx.db.select({ userId: instances.userId, tokenHash: instances.tokenHash, runnerTokenHash: instances.runnerTokenHash, runnerKind: instances.runnerKind })
+      .from(instances).where(or(inArray(instances.tokenHash, hs), inArray(instances.runnerTokenHash, hs)));
+    const ok = new Map<string, string>();
+    for (const r of rows) {
+      if (r.runnerKind === "device") { if (r.runnerTokenHash) ok.set(r.runnerTokenHash, r.userId); } else if (r.tokenHash) ok.set(r.tokenHash, r.userId);
+    }
+    return tunnels.filter((t) => ok.get(t.tokenHash) === t.userId).map((t) => t.tokenHash);
   }
 
   /** The instance a token speaks for: the container's own token, or the token of the computer running it now. */

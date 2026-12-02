@@ -29,7 +29,7 @@
 .tm-row {
   position: relative; display: flex; align-items: center; gap: 8px; height: var(--tm-h); min-width: 0;
   padding-inline: calc(var(--tm-pad) + var(--tm-indent, 0) * 16px) var(--tm-pad);
-  border-radius: var(--r-sm); font-size: var(--fs-13); line-height: 18px; color: var(--muted);
+  border-radius: var(--r-full); font-size: var(--fs-13); line-height: 18px; color: var(--muted);
   cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
   transition: background-color var(--t-2) ease;
 }
@@ -37,7 +37,7 @@
 .tm-row:not([data-root]) { border-block: 1px solid transparent; background-clip: padding-box; }
 @media (hover: hover) { .tm-row:hover { background: var(--hover); } }
 .tm-row:active { background: var(--pressed); }
-.tm-row[data-current] { background: var(--hover); }
+.tm-row[data-current] { background: var(--accent-soft); }
 .tm-row[data-needs] { background: var(--warn-soft); }
 /* A grey hover wash over amber reads muddy (tan in light, brown in dark): the open chat's asker, and an asker under the
    pointer, get a stronger amber instead, in both themes. */
@@ -45,7 +45,7 @@
 @media (hover: hover) { .tm-row[data-needs]:hover { background: linear-gradient(var(--warn-soft), var(--warn-soft)), var(--warn-soft); } }
 /* The root row stays pinned while helpers scroll under it (an opaque page background behind its tint). */
 .tm[data-variant="dock"] .tm-row[data-root] { position: sticky; top: 0; z-index: 1; background: var(--bg); }
-.tm[data-variant="dock"] .tm-row[data-root][data-current] { background: linear-gradient(var(--hover), var(--hover)), var(--bg); }
+.tm[data-variant="dock"] .tm-row[data-root][data-current] { background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--bg); }
 @media (hover: hover) { .tm[data-variant="dock"] .tm-row[data-root]:hover { background: linear-gradient(var(--hover), var(--hover)), var(--bg); } }
 .tm[data-variant="dock"] .tm-row[data-root][data-needs] { background: linear-gradient(var(--warn-soft), var(--warn-soft)), var(--bg); }
 .tm[data-variant="dock"] .tm-row[data-root][data-scrolled="true"] { box-shadow: 0 1px 0 var(--border); border-end-start-radius: 0; border-end-end-radius: 0; }
@@ -95,12 +95,14 @@
 }
 
 /* ---------- sheet (and the inline card on phones): two-line rows ---------- */
+.tm[data-variant="sheet"] .tm-row { border-radius: 14px; }
 .tm[data-variant="sheet"] .tm-text { flex-direction: column; align-items: stretch; gap: 0; }
 .tm[data-variant="sheet"] .tm-name { max-width: 100%; font-size: var(--fs-14); line-height: 20px; }
 .tm[data-variant="sheet"] .tm-act { min-width: 0; line-height: 18px; }
 .tm[data-variant="sheet"] :is(.tm-name, .tm-act) { width: fit-content; max-width: 100%; }
 @media (max-width: 640px) {
   .tm[data-variant="inline"] { --tm-h: 52px; }
+  .tm[data-variant="inline"] .tm-row { border-radius: 14px; }
   .tm[data-variant="inline"] .tm-text { flex-direction: column; align-items: stretch; gap: 0; }
   .tm[data-variant="inline"] .tm-name { font-size: var(--fs-14); line-height: 20px; }
   .tm[data-variant="inline"] .tm-act { min-width: 0; line-height: 18px; }
@@ -108,7 +110,7 @@
 }
 
 /* ---------- inline: a helper's own helpers inside its chat ---------- */
-.tm[data-variant="inline"] { padding: 4px; border-radius: var(--r-lg); border: 1px solid var(--border); background: var(--surface); }
+.tm[data-variant="inline"] { padding: 4px; border-radius: var(--r-lg); background: var(--hover); }
 /* Its helpers start at the card's edge: no chevron column when none of them can open, a tighter inset on phones. */
 .tm[data-variant="inline"][data-flat] .tm-chev { display: none; }
 @media (max-width: 640px) { .tm[data-variant="inline"] { --tm-pad: 8px; } }
@@ -131,7 +133,7 @@
 
 /* "Show all {count}" / "Show less": a quiet row aligned with the names. */
 .tm-more {
-  display: flex; align-items: center; width: 100%; height: var(--tm-h); border-radius: var(--r-sm);
+  display: flex; align-items: center; width: 100%; height: var(--tm-h); border-radius: var(--r-full);
   padding-inline: calc(var(--tm-pad) + var(--tm-chev) + 24px) var(--tm-pad); font-size: var(--fs-13); color: var(--muted); text-align: start;
   box-shadow: 0 -1px 0 transparent; -webkit-tap-highlight-color: transparent;
   transition: background-color var(--t-1) ease, color var(--t-1) ease, box-shadow var(--t-2) ease;
@@ -141,7 +143,7 @@
 
 /* ---------- phone summary row ---------- */
 .tm-summary {
-  display: flex; align-items: center; gap: 8px; width: 100%; min-height: var(--h-lg); padding: 0 12px; border-radius: var(--r-md);
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: var(--h-lg); padding: 0 14px; border-radius: var(--r-full); background: var(--hover);
   font-size: var(--fs-13); line-height: 18px; color: var(--muted); text-align: start; -webkit-tap-highlight-color: transparent;
   transition: background-color var(--t-2) ease;
   /* Its own paint layer: the row repaints whole inside the dock's opening clip (Android WebView drew half of it). */
@@ -190,9 +192,11 @@
 .tm-stats > span + span::before { content: "\00b7"; margin-inline-end: 8px; }
 .tm-stop { width: 28px; height: 28px; }
 .tm-detail-btn {
-  display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-xs); color: var(--faint-text);
-  -webkit-tap-highlight-color: transparent; transition: color var(--t-1) ease, background-color var(--t-1) ease;
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: var(--faint-text);
+  -webkit-tap-highlight-color: transparent; transition: color var(--t-1) ease, background-color var(--t-1) ease, transform var(--t-2) var(--ease-spring);
 }
+.tm-detail-btn:active { transform: scale(0.9); transition-duration: 80ms; }
+.tm-detail-btn[aria-expanded="true"] { color: var(--text); background: var(--pressed); }
 .tm-detail-btn > .ct-chev { transform: rotate(90deg); transition: transform var(--t-2) var(--ease-spring); }
 .tm-detail-btn[aria-expanded="true"] > .ct-chev { transform: rotate(-90deg); }
 @media (hover: hover) { .tm-detail-btn:hover { color: var(--text); background: var(--pressed); } }
@@ -204,7 +208,7 @@
   .tm-row:hover .tm-stop, .tm-item:focus-within .tm-stop, .tm-stop:focus-visible, .tm-stop:disabled { opacity: 1; }
 }
 @media (max-width: 640px) { .tm-stats { display: none; } }
-@media (prefers-reduced-motion: reduce) { .tm-detail-btn > .ct-chev { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .tm-detail-btn, .tm-detail-btn > .ct-chev, .tm-stopall { transition: none; } .tm-detail-btn:active, .tm-stopall:active { transform: none; } }
 
 /* The tray's header (with more than one helper): "3 helpers · $0.12" and Stop all, quiet. */
 .tm-head { display: flex; align-items: center; gap: 8px; min-height: 28px; padding-inline: var(--tm-pad); font-size: var(--fs-12); color: var(--muted); }
@@ -214,7 +218,8 @@
 .tm-stopall-fold { margin-inline-start: auto; display: grid; }
 .tm-stopall-fold > span { overflow: hidden; display: block; }
 .tm-stopall-fold:not([data-open="true"]) { visibility: hidden; transition-duration: var(--t-2); }
-.tm-stopall { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; padding-inline: 8px; border-radius: var(--r-xs); font-size: var(--fs-12); font-weight: 500; color: var(--muted); transition: color var(--t-1) ease, background-color var(--t-1) ease; }
+.tm-stopall { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; padding-inline: 10px; border-radius: var(--r-full); font-size: var(--fs-12); font-weight: 500; color: var(--muted); transition: color var(--t-1) ease, background-color var(--t-1) ease, transform var(--t-2) var(--ease-spring); }
+.tm-stopall:active:not(:disabled) { transform: scale(0.96); transition-duration: 80ms; }
 @media (hover: hover) { .tm-stopall:hover:not(:disabled) { color: var(--text); background: var(--hover); } }
 @media (pointer: coarse) { .tm-head { min-height: 44px; } .tm-stopall { min-height: 44px; padding-inline: 12px; } }
 .tm[data-variant="sheet"] .tm-head { padding-inline: var(--tm-pad); }
@@ -251,7 +256,8 @@
 @media (pointer: coarse) { .tm-detail-acts .btn { min-height: 44px; } }
 .tm[data-detail] .tm-scroll { max-height: 46dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 
-/* The chat on screen is the selected row: an accent bar and the name in ink. */
-.tm-row[data-current]::after { content: ""; position: absolute; inset-block: 6px; inset-inline-start: 0; width: 2px; border-radius: 2px; background: var(--accent); }
-.tm-row[data-current] .tm-name { color: var(--text); font-weight: 600; }
+/* The chat on screen is the selected row: the accent tint (above) and the name in the accent. A row that needs you
+   keeps its amber and its ink. */
 .tm-row[data-root] .tm-name { font-weight: 600; color: var(--text); }
+.tm-row[data-current] .tm-name { color: var(--accent-strong); font-weight: 600; }
+.tm-row[data-current][data-needs] .tm-name { color: var(--text); }

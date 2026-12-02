@@ -8,6 +8,7 @@ import { parseUiAction, type UiCard } from "@hermes/protocol";
 // Live card fixtures live with the web renderers (pure data); the mock agent shows them and answers their clicks.
 import { compareCard, draftEmailCard, formCard, mergeCard, progressCard } from "../../ui/src/components/app/chat/live/fixtures.ts";
 import { liveGalleryScenario } from "./live-gallery.ts";
+import { agentsChatSegs } from "./user-agents.ts";
 
 export type Seg =
   | { text: string }
@@ -254,7 +255,9 @@ export function scenarioFor(message: string): Scenario | null {
       { text: "The invitation is drafted. The **loft on Saint-Laurent** fits 20 people and is free on the 14th." },
     ] };
   }
+  if (/task cards|suggest (some )?(tasks|changes)/.test(m)) return taskCardsScenario();
   if (/plan my (day|week)|schedule lunch|every (weekday|morning)|time cards/.test(m)) return timeScenario();
+  if (/\bmy agents\b|agent cards/.test(m)) return { segs: agentsChatSegs() };
   if (/\b(math|latex|equation|integral|formatting)\b/.test(m)) return { segs: [{ text: MATH }] };
 
   if (/my (chrome|browser)|on my laptop|in my browser/.test(m)) {
@@ -339,6 +342,38 @@ export function scenarioFor(message: string): Scenario | null {
 }
 
 /** Calendar / Todos / Automations tools (docs/TIME.md §5.4) with control-shaped results, for the chat cards (chat/time). */
+/**
+ * "task cards": the todo cards that came with agents (docs/AGENTS.md §5). A list with owners and run status, a deleted
+ * todo with Undo, and `todo_suggest` pointing at the three suggestions time.ts seeds (sug_seed_*), so Accept really works.
+ */
+function taskCardsScenario(): Scenario {
+  const ts = new Date().toISOString();
+  const d = new Date();
+  const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const todo = (id: string, title: string, extra: Record<string, unknown> = {}) => ({
+    id, listId: "list_inbox", title, notes: null, dueDate: null, dueAt: null, plannedFor: today, scheduledEventId: null, priority: 0, doneAt: null, sortKey: id,
+    parentId: null, recurrence: null, assignee: "me", agentId: null, sessionId: null, automationId: null, runStatus: null, runSummary: null, createdBy: "user",
+    carriedOver: false, syncState: "synced", provider: "vixi", updatedAt: ts, ...extra,
+  });
+  return {
+    segs: [
+      { text: "Here is where your list stands.\n\n" },
+      { tool: "todo_view", args: { view: "today" }, ms: 500,
+        result: { todos: [
+          todo("todo_card_bank", "Call the bank about the card", { dueDate: today }),
+          todo("todo_card_ebike", "Compare e-bike prices", { assignee: "vixi", runStatus: "running" }),
+          todo("todo_card_invoice", "Chase the Northwind invoice", { assignee: "vixi", agentId: "agent_ledger", agent: "Ledger", runStatus: "needs_input", priority: 2 }),
+          todo("todo_card_transfer", "Find the cheapest Lisbon airport transfer", { assignee: "vixi", agentId: "agent_atlas", agent: "Atlas", runStatus: "queued" }),
+        ], suggestions_open: 3, card: { kind: "todos", view: "today" } } },
+      { tool: "todo_delete", args: { id: "todo_card_old" }, ms: 400,
+        result: { ok: true, deleted: { id: "todo_card_old", title: "Old gym membership notes" }, card: { kind: "todo", id: "todo_card_old", changeId: "chg_card_deleted", deleted: true } } },
+      { tool: "todo_suggest", args: { suggestions: [{ kind: "add", title: "Book a table for Friday’s team dinner", reason: "Nothing is reserved yet." }] }, ms: 600,
+        result: { ok: true, ids: ["sug_seed_add", "sug_seed_update", "sug_seed_delete"], card: { kind: "todo_suggestions", ids: ["sug_seed_add", "sug_seed_update", "sug_seed_delete"] } } },
+      { text: "I removed the old gym note (you can undo that) and I have **three suggestions** for your list. Nothing changes until you accept them." },
+    ],
+  };
+}
+
 function timeScenario(): Scenario {
   const now = new Date();
   const at = (days: number, h: number, mi = 0) => { const d = new Date(now); d.setDate(d.getDate() + days); d.setHours(h, mi, 0, 0); return d.toISOString(); };

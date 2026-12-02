@@ -13,7 +13,7 @@ import { tr, trf } from "@/i18n";
 import { isScheduled, needsAttention, runTone } from "@/lib/time/core";
 import { loadAutomations, patchAutomation, useTime } from "@/lib/time/store";
 import { templates } from "@/lib/time/templates";
-import { borderW, colors, font, radius, size, space, themed, type, weight } from "@/theme";
+import { borderW, colors, depth, font, radius, size, space, themed, type, weight } from "@/theme";
 
 type Tab = "scheduled" | "events";
 type Filter = "active" | "paused" | "done";
@@ -97,9 +97,9 @@ function AutomationRow({ a, onOpen }: { a: AutomationDto; onOpen: () => void }) 
 }
 
 const styles = themed(() => StyleSheet.create({
-  template: { width: 132, minHeight: 76, padding: space(3), gap: space(2), borderRadius: radius.field, backgroundColor: colors.surface, borderWidth: borderW, borderColor: colors.border },
+  template: { width: 132, minHeight: 76, padding: space(3), gap: space(2), borderRadius: radius.field, backgroundColor: colors.surface, borderWidth: borderW, borderColor: colors.hairline },
   templateText: { fontSize: size.label, lineHeight: 18, fontWeight: weight.medium, color: colors.text, fontFamily: font.text },
-  card: { marginTop: space(3), padding: space(4), borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: borderW, borderColor: colors.border, gap: space(3) },
+  card: { marginTop: space(3), padding: space(4), borderRadius: radius.lg, backgroundColor: colors.surface, ...(depth.e1 as object), gap: space(3) },
   cardTop: { flexDirection: "row", alignItems: "center", gap: space(3) },
   name: { fontSize: size.read, lineHeight: 20, fontWeight: weight.medium, letterSpacing: -0.1, color: colors.text, fontFamily: font.text },
   cardBottom: { flexDirection: "row", alignItems: "center", gap: space(2), minHeight: 32 },

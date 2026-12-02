@@ -83,7 +83,7 @@ const styles = themed(() => StyleSheet.create({
   rowAlone: { marginBottom: space(2) },
   text: { fontSize: size.ui, lineHeight: 20, color: colors.text, fontFamily: font.text },
   state: { fontSize: size.caption, lineHeight: 16, color: colors.textDim, fontFamily: font.text },
-  editRow: { flexDirection: "column", alignItems: "stretch", paddingLeft: space(2), borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border },
+  editRow: { flexDirection: "column", alignItems: "stretch", paddingLeft: space(2), borderWidth: StyleSheet.hairlineWidth, borderColor: colors.hairline },
   input: { fontSize: size.ui, lineHeight: 20, color: colors.text, fontFamily: font.text, maxHeight: 100, paddingHorizontal: space(1), paddingVertical: space(1) },
   editActions: { flexDirection: "row", justifyContent: "flex-end", gap: space(1) },
 }));

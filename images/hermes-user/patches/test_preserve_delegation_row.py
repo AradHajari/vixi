@@ -11,7 +11,7 @@ if str(PATCHES) not in sys.path:
     sys.path.insert(0, str(PATCHES))
 
 try:
-    from agent import agent_runtime_helpers as arh
+    from session_rules import turns as arh
 except ImportError:
     pytest.skip("requires hermes-agent checkout on PYTHONPATH", allow_module_level=True)
 

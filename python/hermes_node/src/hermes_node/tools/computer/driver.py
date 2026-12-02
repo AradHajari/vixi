@@ -153,6 +153,7 @@ def _driver_env() -> dict[str, str]:
     if sys.platform == "darwin":
         env["CUA_DRIVER_EMBEDDED"] = "1"
         env["CUA_DRIVER_HOST_BUNDLE_ID"] = HOST_BUNDLE_ID
+        env.update({"CUA_DRIVER_RS_TELEMETRY_ENABLED": "0", "CUA_DRIVER_RS_UPDATE_CHECK": "0"})    # as xplat.driver_env
     return env
 
 

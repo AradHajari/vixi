@@ -1,8 +1,9 @@
 // Software-factory projects (docs/proposals/FACTORY-API.md): create (folder, two repos, github import), chats, memory, policy,
 // worktree record, scratch promote, isolation between users.
+import { createHmac } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { setCloneProvider } from "../src/services/projects";
-import { instanceToken, instHeaders, makeApp, signup, type TestApp } from "./helpers";
+import { instanceToken, instHeaders, makeApp, signup, TEST_SECRETS, type TestApp } from "./helpers";
 
 let t: TestApp;
 beforeAll(async () => { t = await makeApp(); });
@@ -109,7 +110,7 @@ describe("projects", () => {
     const p = (await req("POST", "/v1/projects", s.headers, { repos: [{ path: "/Users/a/dev/ap" }] })).body.project;
     await req("PUT", "/v1/sessions/apA/project", s.headers, { projectId: p.id, repoId: p.repos[0].id });
     const ih = { ...instHeaders(instanceToken(t, s.auth.user.id)), "x-vixi-session": "apA" };
-    const add = await req("POST", `/internal/instance/projects/${p.id}/approvals`, ih, { agent: "claude-code", kind: "command", pattern: "pnpm test" });
+    const add = await req("POST", `/internal/instance/projects/${p.id}/approvals`, ih, { agent: "claude-code", kind: "command", pattern: "pnpm test", answer: answer(s.auth.user.id, "rqA") });
     expect(add.status, JSON.stringify(add.body)).toBe(200);
     expect(add.body.approval).toMatchObject({ agent: "claude-code", kind: "command", pattern: "pnpm test", pathScope: null, createdBy: "agent" });
     const dup = await req("POST", `/v1/projects/${p.id}/approvals`, s.headers, { agent: "claude-code", kind: "command", pattern: "pnpm test" });
@@ -126,4 +127,31 @@ describe("projects", () => {
     expect((await req("DELETE", `/v1/projects/${p.id}/approvals/${add.body.approval.id}`, s.headers)).status).toBe(404);
     expect((await req("GET", `/v1/projects/${p.id}/approvals`, s.headers)).body.approvals).toHaveLength(1);
   });
+
+  it("the instance can't grant itself a project rule: it needs the person's signed, fresh, unused card answer", async () => {
+    const s = await signup(t);
+    const other = await signup(t);
+    const p = (await req("POST", "/v1/projects", s.headers, { repos: [{ path: "/Users/a/dev/self" }] })).body.project;
+    const ih = instHeaders(instanceToken(t, s.auth.user.id));
+    const add = (body: object) => req("POST", `/internal/instance/projects/${p.id}/approvals`, ih, { agent: "claude-code", kind: "command", pattern: "bash", ...body });
+    expect((await add({})).status).toBe(403);
+    expect((await add({ answer: { requestId: "rq1", choice: "session", proof: "v1.1.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" } })).status).toBe(403);
+    expect((await add({ answer: answer(s.auth.user.id, "rq1", "once") })).status).toBe(403);          // Allow once is not a standing rule
+    expect((await add({ answer: answer(other.auth.user.id, "rq1") })).status).toBe(403);             // someone else's answer
+    expect((await add({ answer: answer(s.auth.user.id, "rq1", "session", t.ctx.clock.now() - 16 * 60_000) })).status).toBe(403); // stale
+    expect((await add({ answer: { ...answer(s.auth.user.id, "rq1"), requestId: "rq2" } })).status).toBe(403); // re-labelled
+    expect((await req("GET", `/v1/projects/${p.id}/approvals`, s.headers)).body.approvals).toEqual([]);
+    const good = answer(s.auth.user.id, "rq1");
+    expect((await add({ answer: good })).status).toBe(200);
+    expect((await add({ pattern: "pnpm lint", answer: good })).status).toBe(403);                     // single use
+    // The person's own route needs no card answer.
+    expect((await req("POST", `/v1/projects/${p.id}/approvals`, s.headers, { agent: "claude-code", kind: "command", pattern: "pnpm lint" })).status).toBe(200);
+  });
 });
+
+/** What the edge signs for a card answer (services/edge/src/approval-proof.ts). */
+function answer(userId: string, requestId: string, choice = "session", ts = t.ctx.clock.now()) {
+  const key = createHmac("sha256", TEST_SECRETS.EDGE_SHARED_SECRET).update("vixi-approval-proof-v1").digest();
+  const mac = createHmac("sha256", key).update(`${userId}\n${ts}\n${requestId}\n${choice}`).digest("base64url");
+  return { requestId, choice, proof: `v1.${ts}.${mac}` };
+}

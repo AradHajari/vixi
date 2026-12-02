@@ -276,7 +276,8 @@ def drive(call: Callable[[], dict[str, Any]], *, feed_id: str, run_id: str, mid:
             except Exception:  # noqa: BLE001
                 choice = "deny"
         dec = DECISION.get(choice if choice in DECISION else "deny", "decline")
-        if dec == "allow_session" and pa and proj_id and pa.remember(_TC(), proj_id, agent, ev):
+        signed = getattr(ask, "answer", lambda: None)() if ask is not None else None
+        if dec == "allow_session" and pa and proj_id and pa.remember(_TC(), proj_id, agent, ev, signed):
             rules.append({"agent": agent, **(pa.classify(ev) or {})})   # later asks in this run match at once
         try:
             sock("POST", "/factory/coder/approve", {"feed_id": feed_id, "run_id": run_node_id, "id": rid, "decision": dec,

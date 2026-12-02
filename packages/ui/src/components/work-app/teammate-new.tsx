@@ -143,7 +143,7 @@ export function NewTeammate() {
         {STEPS.map((s, i) => (
           <li key={s} className="min-w-0 flex-1">
             <button type="button" className="block w-full text-start" onClick={() => { if (i < step || validate(step)) setStep(i); }} aria-current={i === step ? "step" : undefined}>
-              <span className={cx("block h-[3px] rounded-full transition-colors", i < step ? "bg-[var(--fill)]" : i === step ? "bg-accent" : "bg-[var(--pressed)]")} />
+              <span className={cx("block h-[3px] rounded-full transition-colors", i < step ? "bg-accent" : i === step ? "bg-accent/50" : "bg-[var(--pressed)]")} />
               <span className={cx("mt-2 hidden truncate text-xs sm:block", i === step ? "font-medium text-text" : "text-muted")}>{t(`steps.${s}`)}</span>
             </button>
           </li>

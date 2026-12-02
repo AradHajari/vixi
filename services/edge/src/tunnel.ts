@@ -29,6 +29,8 @@ export class Tunnel {
   /** A computer's runner tunnel (`runner:` instanceId): the device holding it and its claim generation (control's runnerGen). */
   deviceId?: string;
   gen?: number;
+  /** sha256 (hex) of the instance token it connected with: control re-checks it (state.ts recheckTunnels). */
+  tokenHash?: string;
 
   constructor(
     readonly ws: WebSocket,

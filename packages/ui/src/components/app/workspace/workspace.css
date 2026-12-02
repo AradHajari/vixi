@@ -1,6 +1,8 @@
 /* Side panel (the workspace dock beside the chat) and its panes. Layout only: every control is a system primitive
    (styles/system.css). What is left here is what the system has no primitive for: the dock/sheet frame, the replay
-   viewport overlays, the JSON and terminal viewers. Tokens only: --r-*, --e-*, --t-*, --ease-*. */
+   viewport overlays, the JSON and terminal viewers. Tokens only: --r-*, --e-*, --t-*, --ease-*.
+   Soft: the dock is a well in the chat's paper panel (the window's grey, soft corners, no line); what sits in it is
+   paper that lifts. The terminal stays dark in both themes. */
 
 @keyframes ws-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.82); } }
 @keyframes ws-blink { 50% { opacity: 0; } }
@@ -13,7 +15,7 @@
    1. Tab chips: a .chip used as role="tab" is neutral when selected (accent stays for toggles that are "on").
    2. Slider: one slim accent track with a round thumb (set --pct to the filled part).
    3. Row: a tidy 44 px list row with a .tile-sm (step lists, activity rows). */
-.ws-tab[data-on] { background: var(--hover); }
+.ws-tab[data-on] { background: var(--surface); box-shadow: var(--e-1); }
 .ws-tab[data-on] > .chip, .ws-tabs .chip[aria-selected="true"] { color: var(--text); }
 
 .ws-range { appearance: none; -webkit-appearance: none; height: 20px; background: transparent; cursor: pointer; border-radius: var(--r-full); }
@@ -29,11 +31,12 @@
 .ws-range:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 
 .ws-row {
-  display: flex; width: 100%; min-height: var(--h-lg); align-items: center; gap: 12px; padding: 6px 8px; border-radius: var(--r-sm);
+  display: flex; width: 100%; min-height: var(--h-lg); align-items: center; gap: 12px; padding: 6px 8px; border-radius: var(--r-md);
   font-size: var(--fs-14); line-height: 20px; color: var(--text); text-align: start; outline: none;
   transition: background-color var(--t-1) ease, opacity var(--t-2) ease;
 }
-.ws-row:hover, .ws-row[aria-current], .ws-row[aria-expanded="true"] { background: var(--hover); }
+.ws-row:hover, .ws-row[aria-expanded="true"] { background: var(--hover); }
+.ws-row[aria-current] { background: var(--surface); box-shadow: var(--e-1); }
 .ws-row:active { background: var(--pressed); }
 .ws-row:focus-visible { box-shadow: var(--focus-ring); }
 .ws-row[data-future] { opacity: 0.55; }
@@ -44,8 +47,9 @@
 /* ── Dock (desktop): the wrapper's width slides, the fixed-width panel inside glides in, so nothing squishes. ── */
 .ws-dock { width: 0; contain: layout paint; transition: width var(--t-2) var(--ease-in); }
 .ws-dock[data-open] { width: var(--ws-w); transition: width var(--t-3) var(--ease-out); }
+/* --bg is the well's ground: the panes' sticky bars (bg-bg) paint it too. */
 .ws-dock-inner {
-  width: var(--ws-w); background: var(--bg); border-inline-start: 1px solid var(--border);
+  --bg: var(--canvas); inset-block: 8px; inset-inline-end: 8px; width: calc(var(--ws-w) - 8px); overflow: hidden; border-radius: var(--r-lg); background: var(--bg);
   opacity: 0; transform: translate3d(24px, 0, 0); transition: opacity var(--t-1) ease, transform var(--t-2) var(--ease-in);
 }
 [dir="rtl"] .ws-dock-inner { transform: translate3d(-24px, 0, 0); }
@@ -66,7 +70,7 @@
 .ws-sheet-root[data-shown] .ws-scrim { opacity: 1; transition: opacity var(--t-3) var(--ease-out); }
 .ws-sheet {
   height: calc(100dvh - 24px - env(safe-area-inset-top)); padding-bottom: env(safe-area-inset-bottom);
-  border-radius: var(--r-2xl) var(--r-2xl) 0 0; background: var(--bg); box-shadow: var(--e-3);
+  --bg: var(--canvas); border-radius: var(--r-2xl) var(--r-2xl) 0 0; background: var(--bg); box-shadow: var(--e-3);
   transform: translate3d(0, 100%, 0); transition: transform var(--t-2) var(--ease-in);
 }
 .ws-sheet-root[data-shown] .ws-sheet { transform: none; transition: transform var(--t-3) var(--ease-out); }
@@ -77,7 +81,7 @@
 .ws-tabs { scrollbar-width: none; mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent); }
 [dir="rtl"] .ws-tabs { mask-image: linear-gradient(to left, #000 calc(100% - 16px), transparent); }
 .ws-tabs::-webkit-scrollbar { display: none; }
-.ws-tab { display: flex; flex: none; align-items: center; height: 32px; border-radius: var(--r-sm); transition: background-color var(--t-1) ease; }
+.ws-tab { display: flex; flex: none; align-items: center; height: 32px; border-radius: var(--r-full); transition: background-color var(--t-1) ease, box-shadow var(--t-1) ease; }
 .ws-tab > .chip { max-width: 184px; }
 .ws-tab[data-on] > .chip { background: transparent; }
 .ws-tab-acts { display: flex; align-items: center; padding-inline-end: 2px; }
@@ -92,8 +96,7 @@
 .ws-address > input { font-size: var(--fs-13); }
 @media (pointer: coarse) { .ws-address > input { font-size: var(--fs-16); } }
 .ws-address > input:focus, .ws-address > input:focus-visible { outline: none; box-shadow: none; }
-.ws-frame { position: relative; overflow: hidden; border-radius: 12px; background: var(--surface-2); }
-.ws-frame::after { content: ""; position: absolute; inset: 0; z-index: 9; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--border); pointer-events: none; }
+.ws-frame { position: relative; overflow: hidden; border-radius: var(--r-md); background: var(--surface); box-shadow: var(--e-1); }
 .ws-vp { container-type: size; isolation: isolate; }
 .ws-shot { transition: opacity var(--t-3) var(--ease-out); user-select: none; }
 
@@ -117,9 +120,11 @@
 .ws-ripple::after { animation-delay: calc(var(--t-4) + 80ms); border-width: 1.5px; }
 @keyframes ws-ripple { 0% { opacity: 0.9; transform: scale(0.3); } 100% { opacity: 0; transform: scale(1.5); } }
 .ws-target, .ws-typing, .ws-caption {
-  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: var(--r-sm);
-  font-size: var(--fs-12); font-weight: 500; color: var(--text); white-space: nowrap; background: var(--float); box-shadow: var(--e-2);
+  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: var(--r-full);
+  font-size: var(--fs-12); font-weight: 500; color: var(--text); white-space: nowrap;
+  background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--e-2);
 }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .ws-target, .ws-typing, .ws-caption { background: var(--float); } }
 .ws-target { z-index: 6; max-width: 72cqw; transform: translate(-50%, calc(-100% - 12px)); animation: ws-target-in var(--t-3) var(--ease-out) both; }
 @keyframes ws-target-in { from { opacity: 0; transform: translate(-50%, calc(-100% - 6px)) scale(0.96); } }
 .ws-typing { z-index: 8; max-width: 70cqw; margin-top: 22px; transform: translateX(-50%); animation: ws-below-in var(--t-3) var(--ease-out) var(--t-3) both; }
@@ -136,31 +141,31 @@
 @keyframes ws-scroll-fade { 0% { opacity: 0; } 12% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
 
 /* ── JSON and terminal viewers ── */
-.ws-json { border-radius: 12px; background: var(--code-bg); border: 1px solid var(--border); padding: 10px 12px; overflow-x: auto; }
-.ws-json .ws-json { border: 0; padding: 0; background: none; }
+.ws-json { border-radius: var(--r-md); background: var(--surface); box-shadow: var(--e-1); padding: 10px 12px; overflow-x: auto; }
+.ws-json .ws-json { padding: 0; background: none; box-shadow: none; }
 .ws-j-row { display: flex; align-items: baseline; gap: 2px; min-width: 0; white-space: pre-wrap; word-break: break-word; text-align: start; }
 .ws-j-toggle { width: 100%; border-radius: var(--r-xs); transition: background-color var(--t-1) ease; }
 .ws-j-toggle:hover { background: var(--hover); }
 .ws-j-chev { flex-shrink: 0; align-self: center; margin-inline-end: 2px; color: var(--faint); transition: transform var(--t-1) var(--ease-out); }
-.ws-j-children { padding-inline-start: 14px; border-inline-start: 1px solid var(--border); margin-inline-start: 4px; }
+.ws-j-children { padding-inline-start: 14px; border-inline-start: 1px solid var(--hairline); margin-inline-start: 4px; }
 .ws-j-str { color: var(--success-text); }
 .ws-j-num { color: var(--accent); }
 .ws-j-lit { color: var(--warn); }
 .ws-eyebrow { font-size: var(--fs-12); font-weight: 500; color: var(--faint-text); }
 /* The terminal is always dark, in both themes. */
-.ws-term { border-radius: 12px; background: var(--stage-bg); color: rgb(255 255 255 / 0.88); }
-[data-theme="dark"] .ws-term { background: var(--code-bg); box-shadow: inset 0 0 0 1px var(--border); }
+.ws-term { border-radius: var(--r-md); background: var(--stage-bg); color: rgb(255 255 255 / 0.88); }
+[data-theme="dark"] .ws-term { box-shadow: var(--e-1); }
 .ws-term-pre { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.2) transparent; }
 .ws-term .btn-ghost { color: rgb(255 255 255 / 0.6); }
 .ws-term .btn-ghost:hover:not(:disabled) { background: rgb(255 255 255 / 0.1); color: #fff; }
 
 /* ── Files and notes ── */
-.ws-file-tile { border-radius: 12px; outline: none; }
+.ws-file-tile { border-radius: var(--r-md); outline: none; }
 .ws-file-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ws-file-tile:focus-visible { box-shadow: var(--focus-ring); }
 .ws-file-thumb.files-thumb, .ws-file-thumb {
   display: flex; width: 100%; height: auto; aspect-ratio: 4 / 3; align-items: center; justify-content: center; overflow: hidden;
-  border-radius: 12px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border);
+  border-radius: var(--r-md); background: var(--surface); box-shadow: var(--e-1);
 }
 .ws-file-thumb img { width: 100%; height: 100%; object-fit: cover; }
 /* Small actions that float over a thumbnail. */

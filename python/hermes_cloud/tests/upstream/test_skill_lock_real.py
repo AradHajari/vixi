@@ -106,12 +106,12 @@ def test_lock_on_our_tree_is_enforced_by_upstream_and_skill_edit(home):
 REFRESH_PROBE = """
 import json
 from types import SimpleNamespace
-from hermes_state import SessionDB
+from persistence_assembly import open_persistence, profile_scope
 from agent.prompt_refresh import stored_prompt_refresh_epoch
-db = SessionDB()
-agent = SimpleNamespace(_session_db=db, session_id="s1")
+db = open_persistence(profile_scope())
+agent = SimpleNamespace(persistence=db, _session_db=db, session_id="s1")
 row = {"model_config": None}
-print(json.dumps({"epoch": db.prompt_refresh_epoch("s1"), "rebuild_at": stored_prompt_refresh_epoch(agent, row),
+print(json.dumps({"epoch": db.sessions.prompt_refresh_epoch("s1"), "rebuild_at": stored_prompt_refresh_epoch(agent, row),
                   "current": stored_prompt_refresh_epoch(agent, {"model_config": json.dumps({"prompt_refresh_epoch": 99})})}))
 """
 

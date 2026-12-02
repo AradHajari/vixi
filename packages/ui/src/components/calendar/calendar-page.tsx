@@ -378,7 +378,7 @@ export function CalendarPage() {
           <button type="button" className="icon-btn cal-bar-panel" aria-pressed={todayOn} onClick={toggleToday} aria-label={todayOn ? t("hideToday") : t("showToday")} title={todayOn ? t("hideToday") : t("showToday")} data-testid="today-toggle">
             <Icon name={todayAsSheet ? "check-circle" : "sidebar"} className={cx("size-[18px]", !todayAsSheet && "-scale-x-100")} />
           </button>
-          <button type="button" className="btn btn-primary cal-new" onClick={newNow} aria-keyshortcuts="n" data-testid="new-event"><Icon name="plus" className="size-4" /><span className="cal-new-label">{t("new")}</span></button>
+          <button type="button" className="btn btn-primary chip-reveal cal-new" onClick={newNow} aria-keyshortcuts="n" title={t("new")} data-testid="new-event"><Icon name="plus" className="size-4" /><span className="chip-label cal-new-label"><span>{t("new")}</span></span></button>
         </div>
       </header>
 

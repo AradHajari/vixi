@@ -190,7 +190,7 @@ const s = themed(() => StyleSheet.create({
   permBox: { flex: 1, alignItems: "center", justifyContent: "center", paddingHorizontal: space(8) },
   permIcon: { width: 44, height: 44, borderRadius: radius.field, backgroundColor: "rgba(255,255,255,0.14)", alignItems: "center", justifyContent: "center" },
   center: { color: WHITE, textAlign: "center" },
-  stageBtn: { minHeight: 44, borderRadius: radius.field, alignItems: "center", justifyContent: "center", paddingHorizontal: space(5), alignSelf: "stretch", marginTop: space(2) },
+  stageBtn: { minHeight: 44, borderRadius: radius.full, alignItems: "center", justifyContent: "center", paddingHorizontal: space(5), alignSelf: "stretch", marginTop: space(2) },
   stageBtnText: { fontSize: size.read, fontWeight: weight.semibold, fontFamily: font.text },
   bottom: { alignItems: "center" },
   row: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", alignSelf: "stretch", paddingHorizontal: space(6) },

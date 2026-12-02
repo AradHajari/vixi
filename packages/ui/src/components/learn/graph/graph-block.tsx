@@ -92,7 +92,7 @@ export function GraphError({ body, error, kind = "graph" }: { body: string; erro
       <p role="alert" dir="auto" className="flex items-start gap-1.5 px-1 text-fs-13 text-danger-text"><LearnGlyph name="info" className="mt-0.5 size-3.5 shrink-0" />{kind === "chart" ? t("drawChartError", { error: msg }) : t("drawError", { error: msg })}</p>
       <details className="group mt-2">
         <summary className="cursor-pointer select-none px-1 text-xs text-muted marker:text-faint-text hover:text-text">{t("more.showSpec")}</summary>
-        <pre className="mt-2 max-h-64 overflow-auto rounded-xl border border-border bg-[var(--code-bg)] px-3.5 py-3 font-mono text-xs leading-relaxed" dir="ltr"><code>{body}</code></pre>
+        <pre className="mt-2 max-h-64 overflow-auto rounded-xl bg-[var(--code-bg)] px-3.5 py-3 font-mono text-xs leading-relaxed" dir="ltr"><code>{body}</code></pre>
       </details>
     </div>
   );

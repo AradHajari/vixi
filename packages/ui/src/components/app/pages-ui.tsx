@@ -1,11 +1,24 @@
 "use client";
 // Pages lane kit: thin React wrappers over the system classes (.page, .section-title, .group, .seg ...) so every page
 // in this lane is framed and rowed the same way. Layout CSS: pages.css. No looks are defined here.
-import type { CSSProperties, ReactNode } from "react";
+import { useId, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "../../platform/router";
+import { useT } from "../i18n/provider";
 import { cx } from "../ui";
 import { Icon } from "./icons";
 import "./pages.css";
+
+/** The "i" after a title: an explanation stays one tap (or click, or Enter) away instead of sitting on the page. `of` is
+ *  the title's id, so the button reads "More, Devices"; hovering shows a plain-text explanation as the tooltip. */
+function InfoButton({ of, panel, open, onToggle, hint }: { of: string; panel: string; open: boolean; onToggle: () => void; hint?: string }) {
+  const common = useT("app.common");
+  return (
+    <button type="button" id={`${of}-i`} className="icon-btn icon-btn-sm pg-info" aria-expanded={open} aria-controls={panel} aria-label={common("more")} aria-labelledby={`${of}-i ${of}`} title={hint ?? common("more")} onClick={onToggle}>
+      <Icon name="info" className="" />
+    </button>
+  );
+}
+const hintOf = (info: ReactNode) => (typeof info === "string" ? info : undefined);
 
 /** The scrolling page body in the system frame: 760 px column, centred (`wide` = 1080 for card grids). */
 export function PageFrame({ children, wide = false, className }: { children: ReactNode; wide?: boolean; className?: string }) {
@@ -16,14 +29,21 @@ export function PageFrame({ children, wide = false, className }: { children: Rea
   );
 }
 
-/** The one title block: optional back link, title, one-line lead, optional actions on the right. */
-export function PageHead({ title, lead, actions, back, titleTestid }: { title: ReactNode; lead?: ReactNode; actions?: ReactNode; back?: ReactNode; titleTestid?: string }) {
+/** The one title block: optional back link, title, one-line lead, optional actions on the right. `info` is a lead that
+ *  waits behind the "i" next to the title (a page whose rows already say what it is). */
+export function PageHead({ title, lead, info, actions, back, titleTestid }: { title: ReactNode; lead?: ReactNode; info?: ReactNode; actions?: ReactNode; back?: ReactNode; titleTestid?: string }) {
+  const id = useId();
+  const [open, setOpen] = useState(false);
   return (
     <header className="pg-head">
       <div className="pg-head-text">
         {back}
-        <h1 className="page-title" data-testid={titleTestid}>{title}</h1>
+        <div className="pg-title-row">
+          <h1 id={id} className="page-title" data-testid={titleTestid}>{title}</h1>
+          {info && <InfoButton of={id} panel={`${id}-info`} open={open} onToggle={() => setOpen(!open)} hint={hintOf(info)} />}
+        </div>
         {lead && <div className="page-lead">{lead}</div>}
+        {info && <div id={`${id}-info`} className="vx-collapse" data-open={open} inert={!open}><div><div className="page-lead">{info}</div></div></div>}
       </div>
       {actions && <div className="pg-head-actions">{actions}</div>}
     </header>
@@ -38,16 +58,22 @@ export function BackLink({ href, onClick, children, testid }: { href?: string; o
     : <button type="button" className="pg-back" onClick={onClick} data-testid={testid}>{inner}</button>;
 }
 
-/** A titled section: `.section-title`, optional muted line under it, optional action on the right. */
-export function Section({ id, title, description, action, children, className, testid }: {
-  id: string; title: ReactNode; description?: ReactNode; action?: ReactNode; children: ReactNode; className?: string; testid?: string;
+/** A titled section: `.section-title`, optional muted line under it, optional action on the right. `info` is an
+ *  explanation that waits behind the "i" next to the title. */
+export function Section({ id, title, description, info, action, children, className, testid }: {
+  id: string; title: ReactNode; description?: ReactNode; info?: ReactNode; action?: ReactNode; children: ReactNode; className?: string; testid?: string;
 }) {
+  const [open, setOpen] = useState(false);
   return (
     <section id={id} aria-labelledby={`${id}-h`} className={cx("pg-section", className)} data-testid={testid}>
       <div className="pg-section-head">
         <div className="min-w-0">
-          <h2 id={`${id}-h`} className="section-title">{title}</h2>
+          <div className="pg-title-row">
+            <h2 id={`${id}-h`} className="section-title">{title}</h2>
+            {info && <InfoButton of={`${id}-h`} panel={`${id}-info`} open={open} onToggle={() => setOpen(!open)} hint={hintOf(info)} />}
+          </div>
           {description && <p className="pg-section-lead">{description}</p>}
+          {info && <div id={`${id}-info`} className="vx-collapse" data-open={open} inert={!open}><div><div className="pg-section-lead pg-info-text">{info}</div></div></div>}
         </div>
         {action && <div className="flex-none">{action}</div>}
       </div>
@@ -57,8 +83,8 @@ export function Section({ id, title, description, action, children, className, t
 }
 
 /** A grouped list card (`.group`). */
-export function Rows({ children, className, danger, ...rest }: { children: ReactNode; className?: string; danger?: boolean } & React.HTMLAttributes<HTMLDivElement> & Record<`data-${string}`, string | undefined>) {
-  return <div className={cx("group", danger && "pg-group-danger", className)} {...rest}>{children}</div>;
+export function Rows({ children, className, ...rest }: { children: ReactNode; className?: string } & React.HTMLAttributes<HTMLDivElement> & Record<`data-${string}`, string | undefined>) {
+  return <div className={cx("group", className)} {...rest}>{children}</div>;
 }
 
 /**
