@@ -1115,16 +1115,17 @@
         "steerFiles": "파일은 Vixi가 끝난 뒤에 보낼 수 있어요. 지금은 텍스트만 보내거나 기다려 주세요.",
         "steerPlaceholder": "Vixi가 작업하는 동안 덧붙이기…",
         "sendNowTitle": "지금 보냅니다. Vixi는 진행 중인 단계 후에 멈추고 더 이상 실행하지 않으며 바로 답합니다.",
-        "steerHint": "Enter: 현재 단계 후에 Vixi가 읽어요 · Esc로 중지",
         "steerInterrupting": "이것을 보내기 위해 현재 턴을 중지하는 중…",
         "steerNext": "다음으로 보냄",
-        "nextStep": "다음 단계에서",
-        "nextStepTitle": "현재 단계 후에 Vixi가 읽게 하기",
         "sendNowLater": "Vixi가 아직 시작하지 않았어요. 가능해지면 바로 보낼게요.",
         "steerHeld": "보내지 않았어요. Vixi를 중지했어요.",
         "heldSendTitle": "새 메시지로 지금 Vixi에게 보내기",
         "discard": "버리기",
-        "steerWaitingOk": "먼저 승인을 기다리는 중"
+        "steerWaitingOk": "먼저 승인을 기다리는 중",
+        "queueHint": "Enter: Vixi가 끝나면 보내기 · {now}: 지금 보내기 · Esc: 중지",
+        "queueTitle": "대기열에 추가합니다. Vixi가 끝나면 전송됩니다.",
+        "save": "저장",
+        "editQueued": "대기 중인 메시지 편집"
       },
       "model": {
         "label": "모델",
@@ -1396,6 +1397,62 @@
         "limitDefault": "기본값 ({at})",
         "limitThisChat": "이 채팅 ({at})",
         "limitFailed": "요약 기준을 업데이트하지 못했습니다."
+      },
+      "world": {
+        "googleMaps": "Google 지도",
+        "appleMaps": "Apple 지도",
+        "transitTitle": "{duration} · {depart}–{arrive}",
+        "transfers": "{count, plural, =0 {환승 없음} other {환승 #회}}",
+        "walkMin": "도보 {m}분",
+        "minutes": "{m}분",
+        "toward": "{place} 방면",
+        "stops": "{count, plural, other {#개 정류장}}",
+        "schedules": "{source} 시간표 기준이며 실시간 지연은 다를 수 있습니다",
+        "legs": "이동 구간",
+        "open": "영업 중",
+        "closed": "영업 종료",
+        "listingsTitle": "{count, plural, other {매물 #개}}",
+        "median": "중앙값 {price}",
+        "queryNear": "{place} 근처 {query}",
+        "kmApprox": "약 {km}km",
+        "underNew": "새 제품보다 {pct}% 저렴",
+        "newPrice": "새 제품: {price}",
+        "newAt": "{store} 새 제품: {price}",
+        "moreFlags": "+{count}개 더",
+        "noListings": "일치하는 매물이 없습니다.",
+        "shipping": "배송비 +{price}",
+        "sourcesLabel": "Vixi가 찾아본 곳",
+        "legMode": {
+          "bus": "버스",
+          "subway": "지하철",
+          "tram": "트램",
+          "rail": "기차",
+          "ferry": "페리",
+          "cable": "케이블카",
+          "transit": "대중교통",
+          "walk": "도보"
+        },
+        "status": {
+          "no_browser": "내 브라우저 필요",
+          "browser_offline": "브라우저 오프라인",
+          "login_required": "로그인 필요",
+          "blocked": "차단됨",
+          "error": "불러오지 못함",
+          "skipped": "건너뜀"
+        },
+        "cond": {
+          "new": "새 제품",
+          "open_box": "개봉 제품",
+          "like_new": "새것 같음",
+          "refurbished": "리퍼",
+          "excellent": "최상",
+          "very_good": "매우 좋음",
+          "good": "좋음",
+          "used": "중고",
+          "fair": "보통",
+          "poor": "나쁨",
+          "for_parts": "부품용"
+        }
       }
     },
     "computers": {
@@ -4268,6 +4325,10 @@
         "close": "닫기",
         "newChat": "새 채팅",
         "recent": "최근"
+      },
+      "rail": {
+        "chats": "채팅",
+        "code": "코드"
       }
     },
     "payments": {

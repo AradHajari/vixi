@@ -1,4 +1,5 @@
 // Connections registry (W3.6) built from packages/protocol/connections.json.
+import { randomUUID } from "node:crypto";
 import { accessState, CONNECTIONS, type Connection, type ConnectionDef, type ConnectionState, isChromiumOs, isLimited, normScope, requestScopes, shopifyMissingScopes } from "@hermes/protocol";
 import { and, desc, eq, inArray, isNotNull, isNull, lt, ne, notInArray, or } from "drizzle-orm";
 import type { Ctx } from "../context";
@@ -506,7 +507,8 @@ export async function freshOAuthValues(ctx: Ctx, userId: string, itemId: string,
   // Some providers (Spotify, Xero, Notion...) rotate single-use refresh tokens: two concurrent refreshes would burn the
   // grant. One refresher per vault item; the others wait for its result.
   const lockKey = `${CHANNEL_PREFIX}:oauth-refresh:${itemId}`;
-  const got = await ctx.redis.set(lockKey, "1", "PX", 20_000, "NX").catch(() => "OK");
+  const holder = randomUUID();
+  const got = await ctx.redis.set(lockKey, holder, "PX", 20_000, "NX").catch(() => "OK");
   if (got !== "OK") {
     for (let i = 0; i < 40; i++) {
       await new Promise((r) => setTimeout(r, 250));
@@ -520,7 +522,8 @@ export async function freshOAuthValues(ctx: Ctx, userId: string, itemId: string,
     // Another request may have refreshed between our read and taking the lock.
     const latest = (await ctx.vault.get(userId, itemId).catch(() => null))?.values;
     if (latest && latest.obtained_at !== v.obtained_at) return latest;
-    const res = await ctx.fetch(provider.refreshUrl ?? provider.tokenUrl, tokenRequest(provider, creds, { ...(provider.refreshUrl ? {} : { grant_type: "refresh_token" }), refresh_token: v.refresh_token })).catch(() => null);
+    // Ends well inside the lock's 20 s, so no second refresher can start while this one may still use the token.
+    const res = await ctx.fetch(provider.refreshUrl ?? provider.tokenUrl, { ...tokenRequest(provider, creds, { ...(provider.refreshUrl ? {} : { grant_type: "refresh_token" }), refresh_token: v.refresh_token }), signal: AbortSignal.timeout(15_000) }).catch(() => null);
     if (!res) return v;
     const t = (await res.json().catch(() => ({}))) as Record<string, unknown>;
     if (!res.ok || typeof t.access_token !== "string") {
@@ -539,8 +542,10 @@ export async function freshOAuthValues(ctx: Ctx, userId: string, itemId: string,
     }
     await ctx.vault.replace(userId, itemId, next);
     return next;
-  } finally { await ctx.redis.del(lockKey).catch(() => undefined); }
+  } finally { await ctx.redis.eval(RELEASE_LOCK, 1, lockKey, holder).catch(() => undefined); }
 }
+/** Deletes the lock only while this holder still owns it. */
+const RELEASE_LOCK = `if redis.call("get", KEYS[1]) == ARGV[1] then return redis.call("del", KEYS[1]) else return 0 end`;
 
 /** Connection ids on the same OAuth client as this one (google → google, google_classroom, youtube): one grant at the provider. */
 export const oauthFamily = (connectionId: string) => {

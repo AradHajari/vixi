@@ -239,6 +239,7 @@ class LocalApi:
         # Called with True after an op that changes what this computer advertises (folders, apps, approval): the runtime re-registers.
         self.on_change: Callable[[bool], None] | None = None
         self.runner: Any = None   # runner.DeviceRunner when this computer may run the agent
+        self.dispatcher: Any = None   # hnp.Dispatcher: `browser.invoke` uses its browser (Safari or the Vixi Chrome window)
 
     async def start(self) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -460,6 +461,18 @@ class LocalApi:
                 args["approval_mode"] = req["approval_mode"]
             t = req.get("timeout_s")
             return await c.invoke(action, args, timeout_s=float(t) if isinstance(t, (int, float)) and not isinstance(t, bool) and t > 0 else 60.0)
+        if op == "browser.invoke":      # a coding agent's vixi_browser tool (coders/mcp_server.py): the same browser the cloud's calls use
+            action, args, d = req.get("action"), req.get("args"), self.dispatcher
+            if not isinstance(action, str) or not isinstance(args, dict):
+                raise ToolError("invalid_args", "browser.invoke needs action (string) and args (object)")
+            if d is None or not (d.safari_on() or d.vixi_chrome_on()):
+                raise ToolError("browser_off", "browser control is off on this computer: turn it on in Vixi AI > Settings")
+            if getattr(c.state, "stopped", False):
+                raise ToolError("stopped", "The person stopped Vixi on this computer.")
+            t = req.get("timeout_s")
+            t = min(float(t), 120.0) if isinstance(t, (int, float)) and not isinstance(t, bool) and t > 0 else 60.0
+            args = dict(args)
+            return await d.browser_for(args).invoke(action, args, t)
         raise ToolError("unknown_op", f"unknown op {op!r}")
 
 

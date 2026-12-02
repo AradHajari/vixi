@@ -13,6 +13,7 @@ from .events import classify_limit, clip, make_usage, tool_kind, unified_diff
 class AntigravityAdapter(CoderAdapter):
     agent = "antigravity"
     binary = "agy"
+    mcp_ok = False      # MCP servers only from its own config files (~/.cursor, ~/.gemini): Vixi does not edit those
 
     def argv(self, spec: RunSpec) -> list[str]:
         mode = {"accept_edits": "accept-edits", "plan": "plan", "auto": "auto"}.get(spec.mode)

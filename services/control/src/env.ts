@@ -77,6 +77,9 @@ export const EnvSchema = z.object({
   CORS_ORIGINS: list,
   CORS_ORIGIN_SUFFIXES: list,
   ADMIN_EMAILS: list,
+  /** AI access gate (services/plan.ts aiGate): when set, only these addresses (plus @example.com accounts with a live QA comp)
+   *  get model access; every other key is blocked at the proxy. Read from process.env by plan.ts; listed here for validation. */
+  AI_ALLOWED_EMAILS: list,
   /** Refuse new accounts that do not send `ageConfirmed: true` (turn on once every client has the checkbox). */
   REQUIRE_AGE_CONFIRMED: bool.default(false),
   /** Test hook, refused with NODE_ENV=production. Outside development and test it also needs MAGIC_DEV_ECHO_KEY. */
@@ -507,6 +510,9 @@ export const EnvSchema = z.object({
 }).refine((e) => !(e.EDU_DEV_MODEL_KEY && e.NODE_ENV === "production"), { message: "EDU_DEV_MODEL_KEY is for dev/eval runs only (NODE_ENV=production)", path: ["EDU_DEV_MODEL_KEY"] })
   .refine((e) => !(e.MAGIC_DEV_ECHO && e.NODE_ENV === "production"), { message: "must be off with NODE_ENV=production (it returns sign-in codes in the API response)", path: ["MAGIC_DEV_ECHO"] })
   .refine((e) => !(e.PAYMENTS_PROCESSOR === "fake" && e.NODE_ENV === "production"), { message: "fake is for development and tests only (NODE_ENV=production)", path: ["PAYMENTS_PROCESSOR"] })
+  .refine((e) => !(e.INSTANCE_DRIVER === "fake" && e.NODE_ENV === "production"), { message: "fake is for tests only (NODE_ENV=production)", path: ["INSTANCE_DRIVER"] })
+  .refine((e) => !(e.LMS_MOCK_URL && e.NODE_ENV === "production"), { message: "is for development only (NODE_ENV=production)", path: ["LMS_MOCK_URL"] })
+  .refine((e) => !(e.SSO_ALLOW_INSECURE_ISSUER && e.NODE_ENV === "production"), { message: "is for tests only (NODE_ENV=production)", path: ["SSO_ALLOW_INSECURE_ISSUER"] })
   .refine((e) => !!e.JWT_PRIVATE_KEY || e.JWT_ACCEPT_HS256, { message: "required (Ed25519), or control would refuse the tokens it signs; JWT_ACCEPT_HS256=1 allows legacy HS256", path: ["JWT_PRIVATE_KEY"] })
   .refine((e) => !e.EDITION || (e.EDITION === "self-hosted") === e.SELF_HOSTED, { message: "EDITION contradicts SELF_HOSTED", path: ["EDITION"] })
   .refine((e) => !e.EDU_DEV_MODEL_KEY === !e.EDU_DEV_MODEL_PROXY_URL, { message: "set both EDU_DEV_MODEL_KEY and EDU_DEV_MODEL_PROXY_URL", path: ["EDU_DEV_MODEL_KEY"] })
@@ -528,6 +534,11 @@ export function deriveEnv(src: Record<string, string | undefined>): Record<strin
   const raw = src.PUBLIC_URL?.trim() || (domain ? (domain === "localhost" ? "http://localhost:8080" : `https://${domain}`) : selfHosted ? "http://localhost:8080" : "");
   const out = { ...src };
   const set = (k: string, v: string) => { if (!out[k]) out[k] = v; };
+  // The QA address patterns (example.com, .test, qa-...) are real people on someone's own server: never purge them.
+  if (selfHosted) {
+    out.TEST_ACCOUNT_EMAIL_RE ??= "(?!)";
+    out.TEST_ACCOUNT_PURGE_AFTER_MS ??= "0";
+  }
   let u: URL | null = null;
   try { u = new URL(raw); } catch { /* unset, or invalid (the schema reports PUBLIC_URL) */ }
   if (!u) {

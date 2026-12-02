@@ -177,6 +177,13 @@ export function orgRoutes(app: FastifyInstance, ctx: Ctx, hooks: AuthHooks) {
     if (!roleWithin(callerRole, cur) || !roleWithin(callerRole, role)) throw forbidden("You can't manage this role");
     if (!roleAllowedFor(role, org.kind)) throw invalid(`The ${role} role is only for school organizations`);
     if (u.kind === "agent" && role === "owner") throw invalid("Agents can't be owners");
+    // A person joins by accepting an invite; an admin can't pull them (back) in, least of all from another organization.
+    if (u.kind === "person" && status === "active" && m.status !== "active") {
+      if (m.status === "invited") throw forbidden("They join when they accept the invite");
+      const [other] = await ctx.db.select({ orgId: memberships.orgId }).from(memberships)
+        .where(and(eq(memberships.userId, u.id), eq(memberships.status, "active"), ne(memberships.orgId, org.id))).limit(1);
+      if (other) throw conflict("They belong to another organization now");
+    }
     // Suspending is offboarding: group memberships, delegations, the org model key and every session go too (the same as
     // DELETE), instead of only flipping a flag and leaving their access running.
     if (status === "suspended" && m.status !== "suspended") {

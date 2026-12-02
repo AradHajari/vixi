@@ -1,11 +1,11 @@
 // Applies the plan a person is entitled to (plan.ts) to their settings and model key. In every build, billing or not.
 import { hasFeature } from "@hermes/protocol";
-import { and, eq, isNull, ne, notLike, or } from "drizzle-orm";
+import { and, eq, isNotNull, isNull, ne, notLike, or } from "drizzle-orm";
 import type { Ctx } from "../context";
 import { planState, users } from "../db/schema";
 import { writeAudit } from "./audit";
 import { syncModelKey } from "./litellm";
-import { entitlement } from "./plan";
+import { AI_OFF_GRANT, aiAllowedEmails, entitlement, isGateGrantId } from "./plan";
 import { getSettings, patchSettings } from "./settings";
 
 /**
@@ -44,10 +44,35 @@ export async function applyPendingEntitlements(ctx: Ctx, limit = 25): Promise<nu
     .where(and(
       // Deleted accounts (tombstones) have no plan to apply. AI teammates stay: a failed key update of theirs is retried here.
       notLike(users.email, "%@deleted.invalid"), // lib/auth.ts DELETED_DOMAIN
-      or(isNull(planState.userId), isNull(planState.keyPlan), and(ne(planState.keyPlan, planState.plan), notLike(planState.keyPlan, "org:%"))),
+      // Gate grants (plan.ts aiGate: "ai-off", "<plan>+sonnet", "<plan>+haiku") never equal the plan; they are settled.
+      or(isNull(planState.userId), isNull(planState.keyPlan), and(ne(planState.keyPlan, planState.plan), notLike(planState.keyPlan, "org:%"),
+        ne(planState.keyPlan, AI_OFF_GRANT), notLike(planState.keyPlan, "%+sonnet"), notLike(planState.keyPlan, "%+haiku"))),
     )).limit(limit);
   for (const u of pending) {
     try { await applyEntitlements(ctx, u.id, "system:reconcile"); applied++; } catch (err) { ctx.log.warn({ err: String(err), userId: u.id }, "apply plan failed"); }
   }
+  if (!gateSwept) applied += await sweepAiGate(ctx);
   return applied;
+}
+
+/**
+ * Once per process, after a deploy: brings every recorded model key to the AI gate (plan.ts aiGate) in force now, so
+ * closing AI (or reopening it: AI_ALLOWED_EMAILS removed) reaches keys whose plan didn't change. syncModelKey only
+ * writes to LiteLLM when the grant differs from plan_state.key_plan. Keys of instances that are asleep are covered too;
+ * each instance also re-reads its grant within a minute (routes/internal.ts settings).
+ */
+let gateSwept = false;
+export async function sweepAiGate(ctx: Ctx): Promise<number> {
+  gateSwept = true;
+  const gated = aiAllowedEmails() !== null;
+  const rows = await ctx.db.select({ userId: planState.userId, keyPlan: planState.keyPlan }).from(planState).innerJoin(users, eq(users.id, planState.userId))
+    .where(and(notLike(users.email, "%@deleted.invalid"), isNotNull(planState.keyPlan)));
+  // Ungated and nobody carries a gate grant: nothing to do (the usual boot).
+  const todo = gated ? rows : rows.filter((r) => isGateGrantId(r.keyPlan));
+  let n = 0;
+  for (const r of todo) {
+    try { if ((await syncModelKey(ctx, r.userId)) !== r.keyPlan) n++; } catch (err) { ctx.log.warn({ err: String(err), userId: r.userId }, "ai gate sweep failed"); }
+  }
+  if (todo.length) ctx.log.info({ gated, checked: todo.length, changed: n }, "ai gate sweep");
+  return n;
 }

@@ -41,16 +41,8 @@ class Bridge:
 
     def _detect(self) -> dict[str, Any]:
         from hermes_node import coding_sync
-        from hermes_node.coders import registry
-        from hermes_node.tools import coder as coder_mod
 
-        async def go() -> dict[str, Any]:
-            found = await coder_mod.detect(self.coder_env)
-            more = await registry.detect_all(self.coder_env)
-            found.update({k: v for k, v in more.items() if k not in found})
-            return found
-
-        found = asyncio.run_coroutine_threadsafe(go(), self.loop).result(30)
+        found = asyncio.run_coroutine_threadsafe(coding_sync.detect_all(self.coder_env), self.loop).result(30)
         return {"agents": coding_sync.build_report(found, "")["agents"]}
 
     def op(self, req: dict[str, Any]) -> Any:
@@ -210,10 +202,8 @@ def serve(roots: list[str], origins: list[str], port: int = 0, token: str | None
     srv = ThreadingHTTPServer(("127.0.0.1", port), make_handler(b))
     srv.daemon_threads = True
     h = home or default_home()
-    h.mkdir(parents=True, exist_ok=True)
-    f = h / "factory-bridge.json"
-    f.write_text(json.dumps({"host": "127.0.0.1", "port": srv.server_address[1], "token": token}))
-    os.chmod(f, 0o600)
+    from hermes_node.store import write_private
+    write_private(h / "factory-bridge.json", json.dumps({"host": "127.0.0.1", "port": srv.server_address[1], "token": token}))   # 0600 from the start
     return srv, token
 
 

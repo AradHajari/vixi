@@ -150,7 +150,7 @@ def test_tools_are_registered():
             assert schema["name"] == name and callable(handler)
 
     shopping.register(Ctx())
-    assert names == ["maps", "shop_rank", "deals", "shop_check"]
+    assert names == ["maps", "shop_rank", "deals", "shop_check", "marketplace_search"]
 
 
 def test_store_accounts_route_to_the_browser_and_shopping_leaves():

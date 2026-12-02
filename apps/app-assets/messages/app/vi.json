@@ -1118,13 +1118,14 @@
         "steerFiles": "Có thể gửi tệp khi Vixi xong. Gửi chỉ phần chữ bây giờ hoặc đợi.",
         "steerPlaceholder": "Thêm điều gì đó khi Vixi đang làm việc…",
         "sendNowTitle": "Gửi ngay. Vixi dừng sau bước đang làm, không chạy thêm gì và trả lời bạn ngay.",
-        "steerHint": "Enter: Vixi đọc sau bước hiện tại · Esc để dừng",
         "steerInterrupting": "Đang dừng lượt hiện tại để gửi tin này…",
         "steerNext": "Gửi tiếp theo",
-        "nextStep": "Ở bước tiếp theo",
-        "nextStepTitle": "Để Vixi đọc sau bước hiện tại",
         "sendNowLater": "Vixi chưa bắt đầu. Tin này sẽ được gửi ngay khi có thể.",
-        "steerWaitingOk": "Đang chờ bạn đồng ý trước"
+        "steerWaitingOk": "Đang chờ bạn đồng ý trước",
+        "queueHint": "Enter: gửi khi Vixi xong · {now}: gửi ngay · Esc: dừng",
+        "queueTitle": "Thêm vào hàng chờ. Sẽ gửi khi Vixi xong.",
+        "save": "Lưu",
+        "editQueued": "Sửa tin nhắn đang chờ"
       },
       "model": {
         "label": "Mô hình",
@@ -1396,6 +1397,62 @@
         "limitDefault": "Mặc định ({at})",
         "limitThisChat": "Đoạn chat này ({at})",
         "limitFailed": "Không thể cập nhật giới hạn tóm tắt."
+      },
+      "world": {
+        "googleMaps": "Google Maps",
+        "appleMaps": "Bản đồ Apple",
+        "transitTitle": "{duration} · {depart}–{arrive}",
+        "transfers": "{count, plural, =0 {Không chuyển tuyến} other {# lần chuyển}}",
+        "walkMin": "Đi bộ {m} phút",
+        "minutes": "{m} phút",
+        "toward": "hướng {place}",
+        "stops": "{count, plural, other {# trạm}}",
+        "schedules": "Lịch trình từ {source}; độ trễ thực tế có thể khác",
+        "legs": "Các chặng",
+        "open": "Đang mở",
+        "closed": "Đã đóng",
+        "listingsTitle": "{count, plural, other {# tin rao}}",
+        "median": "trung vị {price}",
+        "queryNear": "{query} gần {place}",
+        "kmApprox": "~{km} km",
+        "underNew": "rẻ hơn hàng mới {pct}%",
+        "newPrice": "Mới: {price}",
+        "newAt": "Mới tại {store}: {price}",
+        "moreFlags": "+{count} nữa",
+        "noListings": "Không có tin rao phù hợp.",
+        "shipping": "+{price} phí ship",
+        "sourcesLabel": "Nơi Vixi đã tìm",
+        "legMode": {
+          "bus": "Xe buýt",
+          "subway": "Tàu điện ngầm",
+          "tram": "Xe điện",
+          "rail": "Tàu hỏa",
+          "ferry": "Phà",
+          "cable": "Cáp treo",
+          "transit": "Giao thông công cộng",
+          "walk": "Đi bộ"
+        },
+        "status": {
+          "no_browser": "cần trình duyệt của bạn",
+          "browser_offline": "trình duyệt ngoại tuyến",
+          "login_required": "cần đăng nhập",
+          "blocked": "bị chặn",
+          "error": "không tải được",
+          "skipped": "đã bỏ qua"
+        },
+        "cond": {
+          "new": "Mới",
+          "open_box": "Đã mở hộp",
+          "like_new": "Như mới",
+          "refurbished": "Tân trang",
+          "excellent": "Xuất sắc",
+          "very_good": "Rất tốt",
+          "good": "Tốt",
+          "used": "Đã qua sử dụng",
+          "fair": "Khá",
+          "poor": "Kém",
+          "for_parts": "Lấy linh kiện"
+        }
       }
     },
     "computers": {
@@ -4268,6 +4325,10 @@
         "close": "Đóng",
         "newChat": "Cuộc trò chuyện mới",
         "recent": "Gần đây"
+      },
+      "rail": {
+        "chats": "Trò chuyện",
+        "code": "Mã"
       }
     },
     "payments": {

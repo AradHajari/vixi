@@ -37,6 +37,18 @@ model_list:
   - model_name: gemini-4-hydrogen
     litellm_params: { model: gemini/gemini-3.8-flash, api_key: os.environ/GEMINI_API_KEY, stream_timeout: 150, timeout: 300 }
     model_info: { input_cost_per_token: 0.00000075, output_cost_per_token: 0.00000375, cache_read_input_token_cost: 0.000000075 }
+  # Claude (owner 2026-12-02): the owner's chat default is claude-sonnet-5-5, test accounts default to claude-haiku-5-5
+  # (control AI_ALLOWED_EMAILS / plan.ts aiGate). Anthropic API key in env ANTHROPIC_API_KEY (Keychain ANTHROPIC_API_KEY_VIXI),
+  # billed to the owner's Console org (Claude plan API credits). Prompt caching works here: provider_safe.py keeps cache_control
+  # for claude-* and rewrites fields these models reject (sampling, disabled thinking / budgets, forced tool_choice).
+  # Anthropic list prices (USD per 1M, read 2026-12-02): Sonnet 5.5 in 2 / out 10 / cache write (5m) 2.5 / cache read 0.10;
+  # Haiku 5.5 in 0.10 / out 0.50 / cache write 0.125 / cache read 0.01 (prompts up to 100K; 0.50 / 2.50 beyond, control's table).
+  - model_name: claude-sonnet-5-5
+    litellm_params: { model: anthropic/claude-sonnet-5-5, api_key: os.environ/ANTHROPIC_API_KEY, stream_timeout: 150, timeout: 600 }
+    model_info: { input_cost_per_token: 0.000002, output_cost_per_token: 0.00001, cache_creation_input_token_cost: 0.0000025, cache_read_input_token_cost: 0.0000001 }
+  - model_name: claude-haiku-5-5
+    litellm_params: { model: anthropic/claude-haiku-5-5, api_key: os.environ/ANTHROPIC_API_KEY, stream_timeout: 150, timeout: 600 }
+    model_info: { input_cost_per_token: 0.0000001, output_cost_per_token: 0.0000005, cache_creation_input_token_cost: 0.000000125, cache_read_input_token_cost: 0.00000001 }
   # Knowledge embeddings (control KNOWLEDGE_EMBED_MODEL=embed): gemini-embedding-2, 1024 dims via outputDimensionality
   # (litellm `dimensions`). Vectors differ from Titan's: existing rows must be re-embedded (docs/proposals/FACTORY-DECISIONS.md).
   - model_name: embed

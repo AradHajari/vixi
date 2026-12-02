@@ -17,11 +17,13 @@ from typing import Any, Callable
 
 from hermes_node.tools import coder as coder_mod
 
-HINTS = {"claude-code": "npm i -g @anthropic-ai/claude-code", "codex": "npm i -g @openai/codex", "opencode": "npm i -g opencode-ai"}
+HINTS = {"claude-code": "npm i -g @anthropic-ai/claude-code", "codex": "npm i -g @openai/codex", "opencode": "npm i -g opencode-ai",
+         "gemini": "npm i -g @google/gemini-cli"}
 # Tiny test turn: one short answer, no tools, no files. argv per agent.
 CHECK_ARGV = {
     "claude-code": ["{bin}", "-p", "Reply with the single word OK.", "--max-turns", "1", "--output-format", "text"],
     "codex": ["{bin}", "exec", "--skip-git-repo-check", "Reply with the single word OK."],
+    "gemini": ["{bin}", "-p", "Reply with the single word OK.", "--output-format", "text"],
 }
 CHECK_TIMEOUT_S = 40.0
 
@@ -42,7 +44,7 @@ def build_report(detected: dict[str, Any], computer_name: str, meters: dict[str,
         agents[aid] = {
             "installed": installed, "version": d.get("version"), "loggedIn": logged_in, "auth": auth,
             "plan": d.get("subscription") if isinstance(d.get("subscription"), str) else None,
-            "connect": connect if aid not in ("claude-code", "codex", "antigravity") else ["cli_login", "api_key"],
+            "connect": connect if aid not in ("claude-code", "codex", "antigravity", "gemini") else ["cli_login", "api_key"],
             "keySet": bool(d.get("key_set") or d.get("has_key")), "installHint": None if installed else HINTS.get(aid),
         }
     body: dict[str, Any] = {"computerName": computer_name[:120], "agents": agents}
@@ -54,7 +56,7 @@ def build_report(detected: dict[str, Any], computer_name: str, meters: dict[str,
 async def run_check(agent: str, env: dict[str, str] | None = None) -> dict[str, Any]:
     """One tiny real turn through the tool's own CLI. {ok, ms, message}: the message says what to do next."""
     env = dict(env if env is not None else os.environ)
-    name = {"claude-code": "Claude Code", "codex": "Codex", "opencode": "OpenCode"}.get(agent, agent)
+    name = {"claude-code": "Claude Code", "codex": "Codex", "opencode": "OpenCode", "gemini": "Gemini CLI"}.get(agent, agent)
     exe = shutil.which("claude" if agent == "claude-code" else agent, path=env.get("PATH"))
     argv = CHECK_ARGV.get(agent)
     if not argv:
@@ -109,10 +111,21 @@ def _meters() -> dict[str, Any] | None:
         return None
 
 
+async def detect_all(env: dict[str, str] | None = None) -> dict[str, Any]:
+    """Every coding agent this computer can run: Claude Code and Codex from their own probes, then OpenCode, Cursor, Antigravity and
+    Gemini CLI (coders/registry.py). The report must carry them all: control offers Vixi only the agents it lists as ready, so a
+    report with just the first two left the others "not connected" however they were signed in (prod 2026-12-02)."""
+    from hermes_node.coders import registry
+    found = await coder_mod.detect(env)
+    more = await registry.detect_all(env)
+    found.update({k: v for k, v in more.items() if k not in found})
+    return found
+
+
 async def sync_once(http: Http, computer_name: str, env: dict[str, str] | None = None, connect: Callable[[str], Any] | None = None, report: bool = True) -> dict[str, Any]:
     """Report (unless `report` is False), then answer every queued request once. `connect(agent)` starts the tool's own login
     (browser); None = not offered here. `detect` starts a few CLI processes, so the loop reports every few minutes, not every poll."""
-    detected = await coder_mod.detect(env) if report else {}
+    detected = await detect_all(env) if report else {}
     if report:
         await asyncio.to_thread(http, "PUT", "/v1/coding/report", build_report(detected, computer_name, _meters()))
     handled = []

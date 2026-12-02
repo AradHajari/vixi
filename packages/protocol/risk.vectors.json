@@ -109,5 +109,9 @@
   {"name": "money text: euro with both separators", "tool": "quickbooks.create_bill", "args": {"vendor": "V", "amount": "€1.234,56"}, "ctx": {"userMode": "auto"}, "risk": [1, 3, 2, 0, 1, 3], "decision": "approve"},
   {"name": "money text: lone dot then 3 digits reads as thousands", "tool": "quickbooks.create_bill", "args": {"vendor": "V", "amount": "50.000"}, "ctx": {"userMode": "auto"}, "risk": [1, 3, 2, 0, 1, 3], "decision": "approve"},
   {"name": "starting helpers never asks, even in manual (their own calls are evaluated)", "tool": "delegate_task", "args": {"run_title": "QA", "tasks": [{"goal": "a"}, {"goal": "b"}]}, "ctx": {"userMode": "manual"}, "risk": [0, 0, 0, 0, 1, 0], "decision": "allow"},
-  {"name": "a supervised teammate coordinates its helpers without approvals", "tool": "send_to", "args": {"to": "root", "text": "build ready"}, "ctx": {"userMode": "auto", "stage": "supervised"}, "risk": [0, 0, 0, 0, 1, 0], "decision": "allow"}
+  {"name": "a supervised teammate coordinates its helpers without approvals", "tool": "send_to", "args": {"to": "root", "text": "build ready"}, "ctx": {"userMode": "auto", "stage": "supervised"}, "risk": [0, 0, 0, 0, 1, 0], "decision": "allow"},
+  {"name": "a public file link needs approval like any outward-facing action", "tool": "share_file", "args": {"path": "report.pdf", "public": true},
+   "ctx": {}, "risk": [2, 0, 3, 0, 1, 3], "decision": "approve"},
+  {"name": "sharing a file into the chat only is within policy", "tool": "share_file", "args": {"path": "report.pdf"},
+   "ctx": {}, "risk": [1, 0, 0, 0, 1, 1], "decision": "allow"}
 ]

@@ -234,7 +234,7 @@ export default function SessionView() {
       <BackgroundChip sessionId={chat.sessionId ?? null} />
       <OfflineBar online={chat.online} waiting={chat.queued.filter((e) => e.state !== "failed").length} />
       <View style={{ paddingHorizontal: space(3), paddingBottom: composerFocused && Platform.OS === "ios" ? space(2) : Math.max(insets.bottom, space(2)) + space(1), paddingTop: space(1) }}>
-        <SteerQueue items={chat.steers.filter((x) => x.state !== "delivered")} streaming={chat.streaming} onEdit={chat.editSteer} onRemove={chat.removeSteer} onSendNow={chat.steerNow} />
+        <SteerQueue items={chat.steers.filter((x) => x.state !== "delivered")} streaming={chat.streaming} editing={chat.editingSteer} onEdit={chat.editSteer} onSave={chat.saveSteer} onCancelEdit={chat.cancelEditSteer} onRemove={chat.removeSteer} onSendNow={chat.steerNow} />
         {editing && !chat.streaming ? <EditingBar onCancel={() => { setEditing(null); setDraft({ text: "", n: Date.now(), attach: false }); }} /> : null}
         <Composer key={draft?.n ?? 0} initialText={draft?.text} openAttach={draft?.attach} draftKey={chat.sessionId} onSend={send} accessory={<StudyBar state={study.state} onChange={study.setMode} context={study.context} />} onStop={chat.stop} streaming={chat.streaming} sessionId={chat.sessionId}
           placeholder={chat.turns.length ? "Reply to Vixi" : "Ask Vixi anything"} autoFocus={!initial && !draft?.attach} onFocusChange={setComposerFocused}

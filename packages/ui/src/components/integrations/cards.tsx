@@ -7,7 +7,10 @@ import { useLocale, useT } from "../i18n/provider";
 import { Spinner, cx } from "../ui";
 import { useLiveActions } from "../app/chat/live/context";
 import { MapGlyph, WxGlyph } from "./glyphs";
-import { coarse, hourOf, pathD, projector, weekdayOf, type LocationPurpose, type MapCard as MapData, type StepParts, type Weather } from "./parse";
+import {
+  coarse, hourOf, money, pathD, projector, weekdayOf, type Listing, type ListingSource, type Listings, type LocationPurpose, type MapCard as MapData, type MapPlace,
+  type SourceStatus, type StepParts, type TransitLeg, type Weather,
+} from "./parse";
 import "../app/chat/chat.css"; // the thread-card kit (.vc) these cards are built from
 import "./integrations.css";
 
@@ -95,6 +98,7 @@ const W = 640, H = 260;
 
 export const MapCard = memo(function MapCard({ m }: { m: MapData }) {
   const t = useT("app.chat.integrations");
+  const tw = useT("app.chat.world");
   const [open, setOpen] = useState(false);
   const pts = useMemo<Array<[number, number]>>(() => [...m.line, ...m.markers.map((x) => [x.lat, x.lon] as [number, number])], [m]);
   const proj = useMemo(() => projector(pts, W, H), [pts]);
@@ -105,12 +109,15 @@ export const MapCard = memo(function MapCard({ m }: { m: MapData }) {
   const mode = m.mode && ["driving", "walking", "cycling", "transit"].includes(m.mode) ? t(`mode.${m.mode}`) : null;
   const dur = s.duration_min === undefined ? s.duration
     : s.duration_min >= 60 ? t("durHm", { h: Math.floor(s.duration_min / 60), m: String(s.duration_min % 60).padStart(2, "0") }) : t("durM", { m: s.duration_min });
+  const transit = m.legs.length > 0;
   const title = m.view === "route"
-    ? dur && s.distance_km !== undefined ? t("routeTitle", { duration: dur, km: s.distance_km })
+    ? transit && dur && s.depart && s.arrive ? tw("transitTitle", { duration: dur, depart: s.depart, arrive: s.arrive })
+    : dur && s.distance_km !== undefined ? t("routeTitle", { duration: dur, km: s.distance_km })
       : s.straight_line_km !== undefined ? t("straightLine", { km: s.straight_line_km }) : t("route")
     : t("placesTitle", { count: m.places.length || m.markers.filter((x) => x.role === "place").length });
-  const sub = m.view === "route" ? [mode, from && to ? `${short(from.label)} → ${short(to.label)}` : null].filter(Boolean).join(" · ")
-    : from ? t("near", { place: short(from.label) }) : m.title ?? "";
+  const sub = m.view === "route" ? [mode, transit && s.transfers !== undefined ? tw("transfers", { count: s.transfers }) : null,
+    from && to ? `${short(from.label)} → ${short(to.label)}` : null].filter(Boolean).join(" · ")
+    : from && !LATLON.test(from.label) ? t("near", { place: short(from.label) }) : m.title ?? "";
   return (
     <section className="card vc vx-rise ig-card" data-testid="map-card" aria-label={title}>
       <div className="vc-head">
@@ -136,15 +143,10 @@ export const MapCard = memo(function MapCard({ m }: { m: MapData }) {
             return <g key={i} className="ig-place" transform={`translate(${cx2} ${cy2})`}><circle r={14} /><text dy="0.35em">{x.n ?? i + 1}</text></g>;
           })}
         </svg>
+        {transit && <Legs legs={m.legs} />}
         {m.places.length > 0 && (
           <ol className="vc-rows">
-            {m.places.map((p) => (
-              <li key={p.n} className="vc-row">
-                <span className="ig-n tabular-nums" aria-hidden>{p.n}</span>
-                {p.link ? <a className="vc-row-text ig-link" href={p.link} target="_blank" rel="noopener noreferrer">{p.name}</a> : <span className="vc-row-text">{p.name}</span>}
-                {p.distance_km !== undefined && <span className="vc-row-meta">{t("km", { km: p.distance_km })}</span>}
-              </li>
-            ))}
+            {m.places.map((p) => <PlaceRow key={p.n} p={p} />)}
           </ol>
         )}
         {m.steps.length > 0 && (
@@ -165,12 +167,143 @@ export const MapCard = memo(function MapCard({ m }: { m: MapData }) {
         )}
       </div>
       <div className="vc-foot">
-        <span className="vc-foot-note">{m.view === "route" && s.duration ? `${t("noTraffic")} · ` : ""}{t("osm")}</span>
-        {m.link && <a className="btn btn-secondary" href={m.link} target="_blank" rel="noopener noreferrer"><MapGlyph name="external" className="size-4" />{t("openInMaps")}</a>}
+        <span className="vc-foot-note">
+          {transit ? tw("schedules", { source: m.source ?? "Transitous" }) : <>{m.view === "route" && s.duration ? `${t("noTraffic")} · ` : ""}{t("osm")}</>}
+        </span>
+        {m.link && m.appleLink ? (
+          <span className="vc-btns ig-links">
+            <a className="btn btn-secondary" href={m.link} target="_blank" rel="noopener noreferrer"><MapGlyph name="external" className="size-4" />{tw("googleMaps")}</a>
+            <a className="btn btn-secondary" href={m.appleLink} target="_blank" rel="noopener noreferrer"><MapGlyph name="external" className="size-4" />{tw("appleMaps")}</a>
+          </span>
+        ) : m.link && <a className="btn btn-secondary" href={m.link} target="_blank" rel="noopener noreferrer"><MapGlyph name="external" className="size-4" />{t("openInMaps")}</a>}
       </div>
     </section>
   );
 });
+
+function PlaceRow({ p }: { p: MapPlace }) {
+  const t = useT("app.chat.integrations");
+  const tw = useT("app.chat.world");
+  const hasHours = p.open_now !== undefined || !!p.hours_today;
+  return (
+    <li className="vc-row ig-place-row">
+      <span className="ig-n tabular-nums" aria-hidden>{p.n}</span>
+      <span className="ig-listing-main">
+        {p.link ? <a className="ig-link ig-listing-title" href={p.link} target="_blank" rel="noopener noreferrer">{p.name}</a> : <span className="ig-listing-title">{p.name}</span>}
+        {hasHours && (
+          <span className="ig-listing-meta ig-hours-line">
+            {p.open_now !== undefined && <span className={cx("badge ig-open", p.open_now && "badge-success")}>{tw(p.open_now ? "open" : "closed")}</span>}
+            {p.hours_today && <span className="tabular-nums">{p.hours_today}</span>}
+          </span>
+        )}
+      </span>
+      {p.distance_km !== undefined && <span className="vc-row-meta">{t("km", { km: p.distance_km })}</span>}
+    </li>
+  );
+}
+
+/** Transit legs as a short timeline: walks muted, rides with their line's own colour (the agency's GTFS colour). */
+function Legs({ legs }: { legs: TransitLeg[] }) {
+  const tw = useT("app.chat.world");
+  return (
+    <ol className="ig-legs" aria-label={tw("legs")}>
+      {legs.map((l, i) => l.mode === "walk" ? (
+        <li key={i} className="ig-leg ig-leg-walk">
+          <span className="ig-leg-icon" aria-hidden><MapGlyph name="walk" className="size-4" /></span>
+          <span className="ig-leg-main">{tw("walkMin", { m: l.duration_min })}{l.to ? ` · ${l.to}` : ""}</span>
+          {l.depart && <span className="ig-leg-time tabular-nums">{l.depart}</span>}
+        </li>
+      ) : (
+        <li key={i} className="ig-leg">
+          <span className="ig-route tabular-nums" style={l.color ? { background: l.color, color: l.text_color ?? "#fff" } : undefined}>
+            {l.route ?? tw(`legMode.${l.mode}`)}
+          </span>
+          <span className="ig-leg-main">
+            <span className="ig-leg-title">{tw(`legMode.${l.mode}`)}{l.headsign ? ` · ${tw("toward", { place: l.headsign })}` : ""}</span>
+            <span className="ig-leg-sub">{[l.from && l.to ? `${l.from} → ${l.to}` : null, l.stops ? tw("stops", { count: l.stops }) : null, tw("minutes", { m: l.duration_min })].filter(Boolean).join(" · ")}</span>
+          </span>
+          {l.depart && <span className="ig-leg-time tabular-nums">{l.depart}</span>}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------------------- listings
+const SOURCE_NAME: Record<ListingSource, string> = { facebook: "Facebook Marketplace", kijiji: "Kijiji", craigslist: "Craigslist", ebay: "eBay" };
+const STATUS_TONE: Record<SourceStatus, string | undefined> = {
+  ok: "badge-success", no_browser: "badge-warn", browser_offline: "badge-warn", login_required: "badge-warn", blocked: undefined, error: undefined, skipped: undefined,
+};
+
+/** Used listings from marketplace_search: ranked rows with price, place, condition and flags; no remote images (CSP, privacy). */
+export const ListingsCard = memo(function ListingsCard({ l }: { l: Listings }) {
+  const tw = useT("app.chat.world");
+  const locale = useLocale();
+  const cur = l.market.currency;
+  const title = [tw("listingsTitle", { count: l.listings.length }), l.market.median !== undefined ? tw("median", { price: money(l.market.median, cur, locale) }) : null]
+    .filter(Boolean).join(" · ");
+  const sub = l.near ? tw("queryNear", { query: l.query, place: short(l.near) }) : l.query;
+  const newLine = l.market.new_price !== undefined
+    ? l.market.new_source ? tw("newAt", { store: l.market.new_source, price: money(l.market.new_price, cur, locale) }) : tw("newPrice", { price: money(l.market.new_price, cur, locale) })
+    : null;
+  return (
+    <section className="card vc vx-rise ig-card" data-testid="listings-card" aria-label={[title, sub].join(", ")}>
+      <div className="vc-head">
+        <span className="tile" aria-hidden><MapGlyph name="tag" /></span>
+        <div className="vc-head-text">
+          <h3 className="vc-title tabular-nums">{title}</h3>
+          <p className="vc-sub">{sub}</p>
+        </div>
+      </div>
+      <div className="vc-body">
+        {newLine && <p className="ig-facts">{l.market.new_url ? <a className="ig-link" href={l.market.new_url} target="_blank" rel="noopener noreferrer">{newLine}</a> : newLine}</p>}
+        {l.listings.length > 0 ? (
+          <ol className="vc-rows">
+            {l.listings.map((x) => <ListingRow key={`${x.source}:${x.rank}`} x={x} fallbackCur={cur} />)}
+          </ol>
+        ) : <p className="vc-sub">{tw("noListings")}</p>}
+      </div>
+      {l.sources.length > 0 && (
+        <div className="vc-foot ig-sources" aria-label={tw("sourcesLabel")}>
+          {l.sources.map((s) => (
+            <span key={s.id} className={cx("badge", STATUS_TONE[s.status])} data-status={s.status}>
+              {SOURCE_NAME[s.id]} · {s.status === "ok" ? (s.read ?? 0) : tw(`status.${s.status}`)}
+            </span>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+});
+
+function ListingRow({ x, fallbackCur }: { x: Listing; fallbackCur?: string }) {
+  const t = useT("app.chat.integrations");
+  const tw = useT("app.chat.world");
+  const locale = useLocale();
+  const cur = x.currency ?? fallbackCur;
+  const km = x.distance_km === undefined ? null : x.distance_approx ? tw("kmApprox", { km: x.distance_km }) : t("km", { km: x.distance_km });
+  const meta = [SOURCE_NAME[x.source], x.location && !km ? x.location : null, km, x.condition ? tw(`cond.${x.condition}`) : null,
+    x.vs_new_pct !== undefined && x.vs_new_pct > 0 ? tw("underNew", { pct: x.vs_new_pct }) : null].filter(Boolean).join(" · ");
+  return (
+    <li className="vc-row ig-listing">
+      <span className="ig-n tabular-nums" aria-hidden>{x.rank}</span>
+      <span className="ig-listing-main">
+        {x.url ? <a className="ig-link ig-listing-title" href={x.url} target="_blank" rel="noopener noreferrer">{x.title}</a> : <span className="ig-listing-title">{x.title}</span>}
+        <span className="ig-listing-meta">{meta}</span>
+        {x.flags.length > 0 && (
+          <span className="ig-listing-flag" title={x.flags.join("\n")}>
+            <MapGlyph name="warn" className="size-3.5" />
+            <span>{x.flags[0]}{x.flags.length > 1 ? ` ${tw("moreFlags", { count: x.flags.length - 1 })}` : ""}</span>
+          </span>
+        )}
+      </span>
+      <span className="ig-price tabular-nums">
+        {money(x.price, cur, locale)}
+        {x.shipping ? <span className="ig-ship">{tw("shipping", { price: money(x.shipping, cur, locale) })}</span> : null}
+      </span>
+    </li>
+  );
+}
 
 /** A route step in the user's language (structured parts from maps.py), else the router's English text. */
 function stepText(t: T, st: { text: string; m?: StepParts }): string {
@@ -180,6 +313,8 @@ function stepText(t: T, st: { text: string; m?: StepParts }): string {
 }
 
 const short = (s: string) => s.split(",")[0]!.trim();
+/** A shared device position is a label like "45.523,-73.581": not a place name to show. */
+const LATLON = /^\s*-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?\s*$/;
 
 // ---------------------------------------------------------------------------------------------------- location consent
 type GeoState = "idle" | "locating" | "denied" | "unavailable" | "sent" | "busy";

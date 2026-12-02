@@ -8,11 +8,12 @@ import { z } from "zod";
 import type { Ctx } from "../context";
 import type { AuthHooks } from "../lib/auth";
 import { userAuth, orgAuth } from "../lib/auth";
-import { HttpError, notFound } from "../lib/errors";
+import { conflict, HttpError, notFound } from "../lib/errors";
 import { writeAudit } from "../services/audit";
 import { requirePrincipal } from "../services/knowledge/acl";
 import { answer } from "../services/knowledge/answer";
 import { search } from "../services/knowledge/search";
+import { orgKilled } from "../services/policy";
 
 export const MCP_PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const SpaceIds = z.array(z.string().uuid()).max(50).optional();
@@ -107,6 +108,7 @@ export function mcpRoutes(app: FastifyInstance, ctx: Ctx, hooks: AuthHooks) {
               return ok({ content: [{ type: "text", text }], structuredContent: r, isError: false });
             }
             const a = parsed.data as z.infer<typeof AnswerArgs>;
+            if (orgKilled(orgAuth(req).org.settings)) throw conflict("Vixi AI is paused for this organization right now");
             const r = await answer(ctx, { principals: [p], question: a.question, spaceIds: a.spaceIds, channel: "mcp", actor, orgName: orgAuth(req).org.name });
             const cites = r.citations.map((c) => `[${c.n}] ${c.title}${c.url ? ` — ${c.url}` : ""}`).join("\n");
             const hints = r.restrictedHints.map((h) => `A relevant document is owned by ${h.ownerName ?? "someone"} (id ${h.documentId}); request access in Vixi AI.`).join("\n");

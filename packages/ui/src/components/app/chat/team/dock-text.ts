@@ -7,11 +7,11 @@
 
 const AGENTS: Record<string, string> = {
   "claude-code": "Claude Code", claude_code: "Claude Code", claudecode: "Claude Code", claude: "Claude Code",
-  codex: "Codex", opencode: "OpenCode", cursor: "Cursor", antigravity: "Antigravity",
+  codex: "Codex", opencode: "OpenCode", cursor: "Cursor", antigravity: "Antigravity", gemini: "Gemini CLI",
 };
-const AGENT_PREFIX = /^(claude[\s_-]?code|codex|opencode|cursor|antigravity)\s*[:·\-–—]\s*/i;
+const AGENT_PREFIX = /^(claude[\s_-]?code|codex|opencode|cursor|antigravity|gemini(?:[\s_-]?cli)?)\s*[:·\-–—]\s*/i;
 const USER_LEAD = /^(?:(?:the\s+)?user\s+(?:has\s+)?(?:requested|wants|asked|would\s+like|needs|said)(?:\s+(?:me|you|us))?(?:\s+to)?\s*[:,]?\s*|(?:please|kindly)\s+|(?:i\s+(?:will|'ll|am\s+going\s+to)|let['’]?s)\s+)/i;
-const USE_AGENT = /^(?:(?:use|using|have|ask|get|let|run|delegate\s+(?:this\s+)?to)\s+)?(?:claude[\s_-]?code|codex|opencode|cursor|antigravity)\s*(?:to\s+|for\s+|:\s*)?/i;
+const USE_AGENT = /^(?:(?:use|using|have|ask|get|let|run|delegate\s+(?:this\s+)?to)\s+)?(?:claude[\s_-]?code|codex|opencode|cursor|antigravity|gemini(?:[\s_-]?cli)?)\s*(?:to\s+|for\s+|:\s*)?/i;
 export const TITLE_TASK_MAX = 48;
 
 /** The agent's display name for a stored prefix ("claude-code" -> "Claude Code"); null when it names none. */

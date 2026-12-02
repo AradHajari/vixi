@@ -56,7 +56,7 @@ export function wireAutomations() {
     let causedBy: string | null = null;
     if (e.changeId && e.actor !== "provider") {
       const [c] = await ctx.db.select({ sessionId: changes.sessionId }).from(changes).where(eq(changes.id, e.changeId));
-      causedBy = await runForSession(ctx, c?.sessionId);
+      causedBy = await runForSession(ctx, e.userId, c?.sessionId);
     }
     await emitPersonal(ctx, e.userId, { source: "calendar", kind: e.kind, data: { event: e.event, id: e.eventId, calendarId: e.calendarId }, causedBy });
   });

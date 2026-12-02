@@ -1,20 +1,29 @@
 ---
 name: code-claude-code-codex
-description: "Only when the user explicitly asks for their own Claude Code or Codex: run it on their paired computer with node_run. Otherwise code yourself."
-triggers: ["use claude code for this", "run codex on my repo", "ask claude code to fix it", "use my claude code", "codex exec", "let claude code do it on my laptop"]
-tools: [nodes_list, node_run, node_write_file, node_read_file]
-related: [computer-files-shell, code-workflow, computer-setup]
-version: 1.0.2
+description: "The user's own coding agents (Claude Code, Codex, Gemini CLI, OpenCode, Cursor, Antigravity) on their computer: start with code_delegate, follow with code_run."
+triggers: ["use claude code for this", "run codex on my repo", "ask claude code to fix it", "use my claude code", "use gemini cli", "let claude code do it on my laptop", "hand it to claude code", "use my subscription"]
+tools: [code_delegate, code_run, nodes_list]
+related: [code-orchestrate, code-workflow, computer-setup]
+version: 2.0.0
 ---
-# The user's Claude Code or Codex (opt-in)
+# The user's coding agents (their own subscription)
 
-Prefer `code_delegate` (`code/orchestrate`), which enforces project agent switches and renders a card; launching disabled agents via shell is refused. Use this fallback only when explicitly asked for their local Claude Code/Codex (otherwise code yourself in `code/workflow`).
+Always `code_delegate`, never `claude`/`codex`/`gemini` through `node_run` or the terminal (refused: no login, no card, no approvals).
 
-## Steps
-1. `nodes_list`: find an online computer with `claude`/`codex` and the project in its workspaces. If offline/missing, say so in 1 line (`computer/setup`) and offer to code in the cloud.
-2. Save long briefs (goal, files, constraints, check, "report what you changed") via `node_write_file` to `.vixi-task.md`.
-3. `node_run {command, cwd: "<project>", timeout_s: 1800}` (max 3600):
-   - Claude Code: `claude -p "$(cat .vixi-task.md)" --permission-mode acceptEdits`
-   - Codex: `codex exec --full-auto "$(cat .vixi-task.md)"`
-   Short prompts fit inline in escaped single quotes. Timeout auto-backgrounds and notifies on exit—never re-run.
-4. Verify via `node_run` (`git status --short && git diff --stat`, tests) + `node_read_file` on key files; remove `.vixi-task.md`. Other local ops: `computer/files-shell`.
+## Launch
+- Say "handing it to Claude Code" only in a reply that makes the `code_delegate` call. The call returns in seconds; the agent then works in the background on the user's computer for as long as it needs (hours are fine: no timeout, it survives the app closing and Vixi restarting).
+- `task` = the whole brief: goal, input files (absolute paths on that computer), output file(s), constraints, the check to run, "finish with a short report". `why` = a 3-8 word title.
+- One big job → one run. Don't split for speed unless the parts are truly independent; then one call per part on disjoint files (`worktree: true` in a git repo), and merge after.
+- After the call: tell the user in one line that it started and what it will deliver, then end your turn (or keep doing other parts). Don't poll.
+
+## While it runs
+- You're woken with a `[VIXI WAKE]` when it finishes (a compact report: outcome, time, cost on their plan, files changed) or when it asks you something.
+- Its question: answer with `code_run(action="answer", id, text)`. If only the user can decide, ask them first.
+- Steer it mid-run: `code_run(action="send", id, text)`. Progress: `code_run(action="status")`. Stop: `code_run(action="stop")`.
+- The user asks "how long / is it running?": `code_run(action="status")`, then answer from it.
+
+## After
+- Verify before claiming success: read the diff or output file, run the check. Report what changed, where, and what was verified.
+- Need detail beyond the report: `code_run(action="log", id)` (paged). Follow-up work on the same files: `code_run(action="send")` continues the same session.
+
+Not connected or switched off: the refusal says what to tell the user (Connections > AI subscriptions). Then do the work yourself.

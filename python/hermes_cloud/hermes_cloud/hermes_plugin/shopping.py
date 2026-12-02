@@ -124,11 +124,48 @@ def geocode(query: str, *, limit: int = 1, country: str | None = None, near: tup
     if near:  # prefer results around a point (about 30 km box), not strictly bounded
         lat, lon = near
         q["viewbox"] = f"{lon - 0.4},{lat + 0.3},{lon + 0.4},{lat - 0.3}"
-    rows = _get_json(f"{NOMINATIM}/search?{urllib.parse.urlencode(q)}", nominatim=True)
-    out = [_place_brief(r) for r in rows or []]
-    if near:  # a namesake far away is worse than nothing (the user's listings are local)
-        out = [p for p in out if haversine_km(near, (p["lat"], p["lon"])) <= NEAR_MAX_KM]
+    out: list[dict[str, Any]] = []
+    for text in [query, *_variants(query)][:4]:   # the exact words first; looser spellings only when nothing matched
+        q["q"] = text
+        rows = _get_json(f"{NOMINATIM}/search?{urllib.parse.urlencode(q)}", nominatim=True)
+        out = [_place_brief(r) for r in rows or []]
+        if near:  # a namesake far away is worse than nothing (the user's listings are local)
+            out = [p for p in out if haversine_km(near, (p["lat"], p["lon"])) <= NEAR_MAX_KM]
+        if out:
+            break
     return out
+
+
+_GENERIC = re.compile(r"\b(?:lookout|viewpoint|belvedere|belvédère|scenic|summit|entrance|main entrance|parking|the)\b", re.I)
+_DIRS_FR = {"O": "Ouest", "E": "Est", "N": "Nord", "S": "Sud"}
+_DIRS_EN = {"W": "West", "E": "East", "N": "North", "S": "South"}
+
+
+def _variants(query: str) -> list[str]:
+    """Spellings Nominatim may know when the user's did not match (live audit 2026-12-02: "Mount Royal Lookout
+    (Kondiaronk), Montreal" and "175 Rue Sainte-Catherine O, Montréal, QC H2X 1Z8" found nothing)."""
+    s = " ".join(str(query or "").split())
+    city = s.split(",", 1)[1].strip() if "," in s else ""
+    out: list[str] = []
+    for inner in re.findall(r"\(([^)]+)\)", s):   # the name in brackets is often the map's own name
+        out.append(f"{inner}, {city}" if city else inner)
+    t = re.sub(r"\([^)]*\)", "", s)
+    t = _CA_POSTCODE.sub("", t)
+    t = re.sub(r"\b\d{5}(?:-\d{4})?\b", "", t)                       # US ZIP
+    t = re.sub(r",\s*(?:QC|ON|BC|AB|MB|SK|NS|NB|NL|PE|YT|NT|NU|[A-Z]{2})\s*(?=,|$)", "", t)
+    french = bool(re.search(r"\b(?:rue|boul(?:evard)?|avenue|chemin|place|côte)\b", t, re.I))
+    dirs = _DIRS_FR if french else _DIRS_EN
+    t = re.sub(r"\b([OENSW])\b(?=\s*,|$)", lambda m: dirs.get(m.group(1), m.group(1)), t)
+    t = re.sub(r"\s+,", ",", re.sub(r",\s*,", ",", t)).strip(" ,")
+    out.append(t)
+    g = re.sub(r"\s+", " ", _GENERIC.sub("", t)).replace(" ,", ",").strip(" ,")
+    out.append(g)
+    seen, res = {s.lower()}, []
+    for v in out:
+        if v and v.lower() not in seen and len(v) > 2:
+            seen.add(v.lower())
+            res.append(v)
+    return res
 
 
 def _point(spec: Any, *, near: tuple[float, float] | None = None) -> dict[str, Any]:
@@ -214,13 +251,43 @@ _KIND_TAGS = {  # common words → OpenStreetMap tags (Overpass); anything else 
     "police": '["amenity"="police"]', "school": '["amenity"="school"]', "park": '["leisure"="park"]',
     "transit": '["public_transport"="station"]', "hospital": '["amenity"="hospital"]', "gym": '["leisure"="fitness_centre"]',
     "post_office": '["amenity"="post_office"]', "clothes": '["shop"="clothes"]', "bookstore": '["shop"="books"]',
+    "bar": '["amenity"~"bar|pub"]', "bakery": '["shop"="bakery"]', "atm": '["amenity"="atm"]',
+    "ev_charging": '["amenity"="charging_station"]', "parking": '["amenity"="parking"]', "library": '["amenity"="library"]',
+    "dentist": '["amenity"="dentist"]', "doctor": '["amenity"~"doctors|clinic"]', "vet": '["amenity"="veterinary"]',
+    "hotel": '["tourism"~"hotel|motel|hostel"]', "cinema": '["amenity"="cinema"]', "convenience": '["shop"="convenience"]',
+    "ice_cream": '["amenity"="ice_cream"]', "fast_food": '["amenity"="fast_food"]', "laundry": '["shop"~"laundry|dry_cleaning"]',
 }
+# What people say -> a _KIND_TAGS key ("coffee shops near me" must not become a keyword search for "coffee shops").
+_KIND_ALIASES = {
+    "coffee": "cafe", "coffee_shop": "cafe", "coffeeshop": "cafe", "café": "cafe", "espresso": "cafe", "tea": "cafe",
+    "restaurants": "restaurant", "food": "restaurant", "place_to_eat": "restaurant", "dinner": "restaurant", "lunch": "restaurant",
+    "gas_station": "gas", "petrol": "gas", "fuel": "gas", "pharmacies": "pharmacy", "drugstore": "pharmacy", "chemist": "pharmacy",
+    "groceries": "grocery", "grocery_store": "grocery", "supermarkets": "supermarket", "pubs": "bar", "pub": "bar",
+    "bars": "bar", "cash_machine": "atm", "charger": "ev_charging", "ev_charger": "ev_charging", "charging_station": "ev_charging", "ev": "ev_charging",
+    "clinic": "doctor", "doctors": "doctor", "hospitals": "hospital", "er": "hospital", "emergency": "hospital",
+    "veterinary": "vet", "veterinarian": "vet", "hotels": "hotel", "movie_theater": "cinema", "movies": "cinema",
+    "bus_stop": "transit", "subway": "transit", "metro": "transit", "train_station": "transit", "station": "transit",
+    "gym_": "gym", "fitness": "gym", "parks": "park", "banks": "bank", "books": "bookstore", "post": "post_office",
+    "corner_store": "convenience", "dep": "convenience", "depanneur": "convenience", "laundromat": "laundry",
+}
+
+
+def kind_key(kind: str) -> str:
+    """'Coffee shops' -> 'cafe': lower case, plural and the words people use mapped onto a tag key; else unchanged."""
+    k = re.sub(r"\s+", "_", (kind or "").strip().lower())
+    k = re.sub(r"_(near_me|nearby|around_here|close_by)$", "", k)
+    for cand in (k, k[:-1] if k.endswith("s") else k, k[:-2] if k.endswith("es") else k):
+        if cand in _KIND_TAGS:
+            return cand
+        if cand in _KIND_ALIASES:
+            return _KIND_ALIASES[cand]
+    return k
 
 
 def nearby(center: dict[str, Any], kind: str, radius_m: int = 3000, limit: int = 10) -> list[dict[str, Any]]:
     radius_m = max(100, min(int(radius_m or 3000), 25000))
     limit = max(1, min(int(limit or 10), 25))
-    tag = _KIND_TAGS.get(kind.strip().lower().replace(" ", "_"))
+    tag = _KIND_TAGS.get(kind_key(kind))
     rows: list[dict[str, Any]] = []
     if tag:
         q = (f'[out:json][timeout:10];(node(around:{radius_m},{center["lat"]},{center["lon"]}){tag};'
@@ -235,6 +302,7 @@ def nearby(center: dict[str, Any], kind: str, radius_m: int = 3000, limit: int =
                     continue
                 street = " ".join(x for x in (t.get("addr:housenumber"), t.get("addr:street")) if x)
                 rows.append({"name": t["name"], "address": street or None, "lat": lat, "lon": lon,
+                             "cuisine": t.get("cuisine"),
                              "opening_hours": t.get("opening_hours"), "website": t.get("website") or t.get("contact:website"),
                              "phone": t.get("phone") or t.get("contact:phone")})
         except Exception:  # noqa: BLE001 - Overpass is busy often; fall through to the keyword search
@@ -242,9 +310,12 @@ def nearby(center: dict[str, Any], kind: str, radius_m: int = 3000, limit: int =
     if not rows:
         lat, lon = center["lat"], center["lon"]
         d = radius_m / 111_000
-        q2 = {"q": kind.replace("_", " "), "format": "jsonv2", "limit": limit, "bounded": 1, "addressdetails": 1,
+        word = kind_key(kind) if tag else kind   # Nominatim knows "cafe" (a special phrase), not "coffee shops"
+        q2 = {"q": word.replace("_", " "), "format": "jsonv2", "limit": limit, "bounded": 1, "addressdetails": 1, "extratags": 1,
               "viewbox": f"{lon - d * 1.4},{lat + d},{lon + d * 1.4},{lat - d}"}
-        rows = [_place_brief(r) for r in _get_json(f"{NOMINATIM}/search?{urllib.parse.urlencode(q2)}", nominatim=True) or []]
+        found = _get_json(f"{NOMINATIM}/search?{urllib.parse.urlencode(q2)}", nominatim=True) or []
+        rows = [{**_place_brief(r), "opening_hours": (r.get("extratags") or {}).get("opening_hours"),
+                 "website": (r.get("extratags") or {}).get("website")} for r in found]
     for r in rows:
         r["distance_km"] = round(haversine_km((center["lat"], center["lon"]), (r["lat"], r["lon"])), 2)
         r["link"] = gmaps_link({"lat": r["lat"], "lon": r["lon"]})
@@ -846,6 +917,8 @@ NAMES = tuple(SCHEMAS)
 def register(ctx) -> None:
     for name, schema in SCHEMAS.items():
         ctx.register_tool(name=name, toolset=TOOLSET, schema=schema, handler=HANDLERS[name])
+    from . import marketplace
+    marketplace.register(ctx)
 
 
 # ------------------------------------------------------------------------------------------------ Facebook guard

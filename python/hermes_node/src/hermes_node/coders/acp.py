@@ -10,8 +10,8 @@ import shutil
 import time
 from typing import Any
 
-from .base import CoderAdapter, RunSpec
-from .events import classify_auth, classify_limit, clip, tool_kind
+from .base import CoderAdapter, RunSpec, with_instructions
+from .events import classify_auth, classify_limit, clip, make_usage, tool_kind
 from .rpc import RpcPeer
 
 ACP_KIND = {"execute": "command", "read": "read", "edit": "edit", "delete": "edit", "move": "edit", "search": "search", "fetch": "web", "think": "other"}
@@ -46,12 +46,26 @@ class AcpAdapter(CoderAdapter):
         self.peer = RpcPeer(self.proc, self.on_notify, self.on_request)  # type: ignore[arg-type]
         init = await self.peer.call("initialize", {"protocolVersion": 1, "clientCapabilities": {"fs": {"readTextFile": False, "writeTextFile": False}, "terminal": False}}, 30)
         self.auth_methods = [m.get("name") for m in (init or {}).get("authMethods") or [] if isinstance(m, dict)]
-        r = await self.peer.call("session/new", {"cwd": spec.cwd, "mcpServers": []}, 60)
-        self.session_id = (r or {}).get("sessionId")
+        caps = (init or {}).get("agentCapabilities") or {}
+        mcp = [{"name": "vixi", "command": spec.mcp["command"], "args": list(spec.mcp.get("args") or []), "env": []}] if spec.mcp else []
+        r: dict[str, Any] | None = None
+        if spec.session_id and (caps.get("sessionCapabilities") or {}).get("resume") is not None:
+            r = await self.peer.call("session/resume", {"sessionId": spec.session_id, "cwd": spec.cwd, "mcpServers": mcp}, 60)
+            self.session_id = spec.session_id
+        elif spec.session_id and caps.get("loadSession"):
+            self._loading = True          # session/load replays the history as updates: not this turn's events
+            try:
+                r = await self.peer.call("session/load", {"sessionId": spec.session_id, "cwd": spec.cwd, "mcpServers": mcp}, 120)
+            finally:
+                self._loading = False
+            self.session_id = spec.session_id
+        else:
+            r = await self.peer.call("session/new", {"cwd": spec.cwd, "mcpServers": mcp}, 60)
+            self.session_id = (r or {}).get("sessionId")
         await self._select_model(r or {}, spec.model)
         await self.emit("run.started", model=self.model, cwd=spec.cwd, session_id=self.session_id, version=None, mode=spec.mode)
         self._activity = time.monotonic()
-        prompt = asyncio.ensure_future(self.peer.call("session/prompt", {"sessionId": self.session_id, "prompt": [{"type": "text", "text": spec.prompt}]}, spec.timeout_s))
+        prompt = asyncio.ensure_future(self.peer.call("session/prompt", {"sessionId": self.session_id, "prompt": [{"type": "text", "text": with_instructions(spec)}]}, spec.timeout_s))
         try:
             while not prompt.done():
                 await asyncio.wait({prompt}, timeout=5)
@@ -83,8 +97,11 @@ class AcpAdapter(CoderAdapter):
             await self.emit("error", code="other", message=f"The agent stopped: {sr}.", retryable=False)
         if self._text:
             await self.emit("message", text="".join(self._text), final=True)     # the delegation card's summary: chunks alone never set it
-        from .events import make_usage
-        await self.emit("usage", **make_usage(scope="turn", model=self.model))      # ACP reports no token counts: explicit "not reported", never zeros
+        u = (res or {}).get("usage") if isinstance((res or {}).get("usage"), dict) else {}
+        # ACP's optional PromptResponse.usage (Gemini CLI sends it); without it: explicit "not reported", never zeros
+        await self.emit("usage", **make_usage(scope="turn", input_tokens=u.get("inputTokens"), output_tokens=u.get("outputTokens"),
+                                              cache_read_tokens=u.get("cachedReadTokens"), cache_write_tokens=u.get("cachedWriteTokens"),
+                                              reasoning_tokens=u.get("thoughtTokens"), model=self.model))
         self._finished = True
         self.peer.stop()
 
@@ -120,7 +137,14 @@ class AcpAdapter(CoderAdapter):
             tc = p.get("toolCall") or {}
             opts = p.get("options") or []
             kind = ACP_KIND.get(tc.get("kind", ""), "permission")
-            d = await self.ask({"command": "command", "edit": "file_change"}.get(kind, "permission"), tc.get("kind") or "tool", clip(tc.get("title") or "Permission needed", 160)[0], "")
+            raw = tc.get("rawInput") if isinstance(tc.get("rawInput"), dict) else {}
+            cmd = raw.get("command")
+            cmd = " ".join(map(str, cmd)) if isinstance(cmd, list) else cmd if isinstance(cmd, str) else None
+            paths = [str(x.get("path")) for x in tc.get("locations") or [] if isinstance(x, dict) and x.get("path")] or \
+                [str(raw[k]) for k in ("file_path", "path", "filePath", "absolute_path") if isinstance(raw.get(k), str)] or None
+            tool = {"command": "shell", "edit": "edit", "read": "read", "search": "search"}.get(kind, tc.get("kind") or "tool")
+            d = await self.ask({"command": "command", "edit": "file_change"}.get(kind, "permission"), tool, clip(tc.get("title") or "Permission needed", 160)[0],
+                               clip(cmd or (paths or [""])[0], 300)[0], command=cmd, paths=paths)
             want = {"allow_once": ("allow_once",), "allow_session": ("allow_always", "allow_once"), "decline": ("reject_once", "reject_always")}[d]
             for w in want:
                 for o in opts:
@@ -130,7 +154,7 @@ class AcpAdapter(CoderAdapter):
         raise RuntimeError(f"unsupported request {method}")
 
     async def on_notify(self, method: str, p: dict[str, Any]) -> None:
-        if method != "session/update":
+        if method != "session/update" or getattr(self, "_loading", False):
             return
         u = p.get("update") or {}
         k = u.get("sessionUpdate")

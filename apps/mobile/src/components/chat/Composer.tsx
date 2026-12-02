@@ -28,7 +28,7 @@ import { fileIcon } from "./FileCard";
 import { sendMode, useStopHold } from "./stopHold";
 
 export function Composer({ onSend, onStop, streaming, placeholder = "Ask Vixi anything", autoFocus, testID = "composer", sessionId = null, attach = true, left, accessory, extras, initialText, openAttach, draftKey: draftFor, onFocusChange }: {
-  /** While `streaming`, a send is text for the running turn (the chat steers it or queues it); files wait until Vixi is done. */
+  /** While `streaming`, a send is queued for when Vixi is done (Send now on the row steers it in); files wait until Vixi is done. */
   onSend: (text: string, files?: SentFile[]) => void; onStop: () => void; streaming: boolean; placeholder?: string; autoFocus?: boolean; testID?: string;
   sessionId?: string | null; attach?: boolean;
   /** Keep what you type here until you send it (per chat; null = the new-chat screen). Leave undefined to not keep drafts. */

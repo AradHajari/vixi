@@ -35,7 +35,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   // SSO return (tavix://auth/callback); `vixi` (vixi://chat?q=…) is claimed from the next native build.
   scheme: ["hermes", "tavix", "vixi"],
   // Release version (store "version"); bump buildNumber / versionCode on every store upload.
-  version: "0.6.1",
+  version: "0.6.2",
   orientation: "portrait",
   icon: "./assets/icon.png",
   userInterfaceStyle: "automatic",
@@ -72,7 +72,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     package: BUNDLE_ID,
     // Chat push (lib/push.ts) needs Firebase: HERMES_GOOGLE_SERVICES_FILE=./google-services.json (native rebuild).
     ...(process.env.HERMES_GOOGLE_SERVICES_FILE ? { googleServicesFile: process.env.HERMES_GOOGLE_SERVICES_FILE } : {}),
-    versionCode: 3,
+    versionCode: 4,
     adaptiveIcon: {
       backgroundColor: "#0B0B10",
       foregroundImage: "./assets/android-icon-foreground.png",

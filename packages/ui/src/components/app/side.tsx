@@ -1,8 +1,9 @@
 "use client";
-// The app's one sidebar (docs/design/SYSTEM.md): logo, New chat, search, the daily destinations, workspaces and chats,
-// the account button. A column from 768 px that slides away to nothing; below that a drawer over the page.
-// The chat page fills the search and list slots with its own live list (chat/sidebar.tsx ChatsSidebar); every other
-// page gets the same list read-only (SidebarChats), so the sidebar looks the same wherever you are.
+// The app's navigation (docs/design/SYSTEM.md): a narrow rail with every section, settings and the account, always shown
+// from 768 px; next to it the panel with the list of the open section (chats, or Code's projects), which slides away to
+// nothing. Below 768 px both are one drawer over the page.
+// The chat page fills the panel's search and list slots with its own live list (chat/sidebar.tsx ChatsSidebar); every
+// other page gets the same list read-only (SidebarChats).
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import Link, { usePathname, useRouter } from "../../platform/router";
 import { useBackClose } from "../../lib/back-stack";
@@ -52,22 +53,36 @@ export function useSidebar(): SidebarApi {
   return c;
 }
 
-/** Destinations people open every day. Everything else lives in the account menu (ACCOUNT_NAV). */
-const NAV: Array<{ href: string; label: string; icon: string }> = [
-  { href: "/app/calendar", label: "calendar", icon: "calendar" },
-  { href: "/app/automations", label: "automations", icon: "bolt" },
-  { href: "/app/files", label: "files", icon: "folder" },
-  { href: "/app/connections", label: "connections", icon: "apps" },
+/** The rail (AppRail): every section, always visible. Chats and Code also own the panel next to it. */
+type RailItem = { id: string; href: string; label: string; icon: string };
+const RAIL_MAIN: RailItem[] = [
+  { id: "chats", href: "/app", label: "rail.chats", icon: "chat" },
+  { id: "code", href: "/app/code", label: "rail.code", icon: "code" },
+  { id: "calendar", href: "/app/calendar", label: "items.calendar", icon: "calendar" },
+  { id: "automations", href: "/app/automations", label: "items.automations", icon: "bolt" },
+  { id: "files", href: "/app/files", label: "items.files", icon: "folder" },
+  { id: "connections", href: "/app/connections", label: "items.connections", icon: "apps" },
 ];
 /** Vixi AI for Work: shown only to people in an organization (GET /orgs/current). */
-const WORK_NAV = { href: "/app/work", label: "work", icon: "briefcase" };
-const ACCOUNT_NAV: Array<{ href: string; label: string; icon: string }> = [
-  { href: "/app/settings", label: "settings", icon: "sliders" },
-  { href: "/app/memory", label: "knows", icon: "memory" },
-  { href: "/app/devices", label: "devices", icon: "devices" },
-  { href: "/app/payments", label: "payments", icon: "card" },
-  { href: "/app/activity", label: "activity", icon: "clock" },
+const WORK_ITEM: RailItem = { id: "work", href: "/app/work", label: "items.work", icon: "briefcase" };
+const RAIL_MORE: RailItem[] = [
+  { id: "memory", href: "/app/memory", label: "items.knows", icon: "memory" },
+  { id: "devices", href: "/app/devices", label: "items.devices", icon: "devices" },
+  { id: "activity", href: "/app/activity", label: "items.activity", icon: "clock" },
+  { id: "payments", href: "/app/payments", label: "items.payments", icon: "card" },
 ];
+const SETTINGS_ITEM: RailItem = { id: "settings", href: "/app/settings", label: "items.settings", icon: "sliders" };
+const ALL_ITEMS = [...RAIL_MAIN, WORK_ITEM, ...RAIL_MORE, SETTINGS_ITEM];
+
+/** The section a page belongs to. The chat page has none of its own: it shows under whichever list panel is open. */
+function sectionOf(pathname: string): string | null {
+  if (pathname === "/app") return null;
+  if (pathname.startsWith("/app/w/")) return "chats";
+  if (pathname.startsWith("/app/connect/")) return "connections";   // the pairing page belongs to Connections
+  if (pathname.startsWith("/app/billing")) return "settings";
+  return ALL_ITEMS.find((n) => n.href !== "/app" && pathname.startsWith(n.href))?.id ?? null;
+}
+type Panel = "chats" | "code";
 
 export function SidebarProvider({ children }: { children: ReactNode }) {
   const desktop = useDesktop();
@@ -132,54 +147,100 @@ function AppSidebar({ setSearchSlot, setListSlot, ownList, onNew }: {
   const router = useRouter();
   const pathname = usePathname() || "/app";
   const hasOrg = useHasOrg();
-  const nav = hasOrg ? [WORK_NAV, ...NAV] : NAV;
   // ⌘ on Apple keyboards, Ctrl elsewhere (chat.tsx takes either); Mac until mounted, as the server renders it.
   const [mac, setMac] = useState(true);
   useEffect(() => { setMac(isApplePlatform()); }, []);
-  // The pairing page (/app/connect/browser) belongs to Connections.
-  const activeIndex = nav.findIndex((n) => pathname.startsWith(n.href) || (n.href === "/app/connections" && pathname.startsWith("/app/connect/")));
+  const section = sectionOf(pathname);
+  // The chat page keeps the list it was opened from, so a project chat opened from Code stays under Code.
+  const [panel, setPanel] = useState<Panel>(section === "code" ? "code" : "chats");
+  useEffect(() => { if (section) setPanel(section === "code" ? "code" : "chats"); }, [section]);
+  const active = section ?? panel;
   const modal = !side.desktop && side.open;
   const newChat = () => {
     if (onNew.current) onNew.current(); else router.push("/app");
     if (!side.desktop) side.setOpen(false);
   };
+  const pick = (n: RailItem) => {
+    if (n.id !== "chats" && n.id !== "code") return;
+    if (active === n.id && side.desktop && !side.open) side.setOpen(true);
+    setPanel(n.id);
+  };
+  // ⌘O / Ctrl+O adds a project from anywhere; outside Code the Code panel (which owns the dialog) opens with it.
+  useEffect(() => {
+    if (panel === "code") return;
+    const h = (e: KeyboardEvent) => {
+      if (!(e.metaKey || e.ctrlKey) || e.shiftKey || e.altKey || e.key.toLowerCase() !== "o") return;
+      const el = e.target as HTMLElement | null;
+      if (el && (el.tagName === "TEXTAREA" || el.isContentEditable)) return;
+      e.preventDefault();
+      router.push("/app/code?add=1");
+    };
+    window.addEventListener("keydown", h);
+    return () => window.removeEventListener("keydown", h);
+  }, [panel, router]);
+  const title = panel === "code" ? t("rail.code") : t("rail.chats");
   return (
     <>
       <div aria-hidden className="app-scrim" data-open={modal} onClick={() => side.setOpen(false)} />
-      <aside className="app-side" data-open={side.open} inert={!side.open || undefined} aria-label={t("appLabel")} role={modal ? "dialog" : undefined} aria-modal={modal || undefined} data-testid="app-sidebar">
-        <div className="app-side-in">
-          <div className="app-side-head">
-            <Link href="/app" aria-label="Vixi AI" className="app-side-brand"><VixiMark size={22} /><span>Vixi</span></Link>
-            <button type="button" className="icon-btn" aria-label={side.desktop ? t("sidebar.hide") : t("sidebar.close")} title={side.desktop ? t("sidebar.hide") : t("sidebar.close")} onClick={() => side.setOpen(false)} data-testid="sidebar-hide">
-              <UiGlyph name={side.desktop ? "sidebar" : "x"} />
-            </button>
-          </div>
-          <nav aria-label={t("appLabel")} className="app-side-nav">
-            <button type="button" className="side-row" onClick={newChat} data-testid="new-chat">
-              <UiGlyph name="compose" className="side-icon" />
-              <span className="min-w-0 flex-1 truncate">{t("sidebar.newChat")}</span>
-              <kbd className="kbd side-kbd" aria-hidden>{shortcutLabel("o", { shift: true, mac })}</kbd>
-            </button>
-            <div ref={setSearchSlot} className="app-side-search" />
-            <div className="side-nav" style={{ ["--i" as string]: Math.max(0, activeIndex) }}>
-              <span aria-hidden className="side-nav-ind" data-on={activeIndex >= 0} />
-              {nav.map((n, i) => (
-                <Link key={n.href} href={n.href} aria-current={i === activeIndex ? "page" : undefined} className="side-row">
-                  {n === WORK_NAV ? <Glyph name="briefcase" className="side-icon" /> : <Icon name={n.icon} className="side-icon" />}
-                  <span className="min-w-0 flex-1 truncate">{t(`items.${n.label}`)}</span>
-                </Link>
-              ))}
+      <div className="app-nav" data-open={side.open} inert={(!side.desktop && !side.open) || undefined} role={modal ? "dialog" : undefined} aria-modal={modal || undefined} aria-label={modal ? t("appLabel") : undefined}>
+        <AppRail active={active} hasOrg={hasOrg} onPick={pick} />
+        <aside className="app-side" data-open={side.open || !side.desktop} inert={(side.desktop && !side.open) || undefined} aria-label={title} data-testid="app-sidebar" data-panel={panel}>
+          <div className="app-side-in">
+            <div className="app-side-head">
+              <h2 className="app-side-title">{title}</h2>
+              <button type="button" className="icon-btn" aria-label={side.desktop ? t("sidebar.hide") : t("sidebar.close")} title={side.desktop ? t("sidebar.hide") : t("sidebar.close")} onClick={() => side.setOpen(false)} data-testid="sidebar-hide">
+                <UiGlyph name={side.desktop ? "sidebar" : "x"} />
+              </button>
             </div>
-          </nav>
-          <div className="app-side-scroll" data-testid="sessions">
-            <ProjectsSidebar />
-            <div ref={setListSlot} />
-            {ownList && <SidebarChatsLive />}
+            {panel === "chats" ? (
+              <>
+                <div className="app-side-nav">
+                  <button type="button" className="side-row" onClick={newChat} data-testid="new-chat">
+                    <UiGlyph name="compose" className="side-icon" />
+                    <span className="min-w-0 flex-1 truncate">{t("sidebar.newChat")}</span>
+                    <kbd className="kbd side-kbd" aria-hidden>{shortcutLabel("o", { shift: true, mac })}</kbd>
+                  </button>
+                  <div ref={setSearchSlot} className="app-side-search" />
+                </div>
+                <div className="app-side-scroll" data-testid="sessions">
+                  <div ref={setListSlot} />
+                  {ownList && <SidebarChatsLive />}
+                </div>
+              </>
+            ) : (
+              <div className="app-side-scroll"><ProjectsSidebar /></div>
+            )}
           </div>
-          <div className="app-side-foot"><AccountMenu showTeams={hasOrg === false} /></div>
-        </div>
-      </aside>
+        </aside>
+      </div>
     </>
+  );
+}
+
+/** The always-visible column of sections (icons, names in tooltips); settings and the account at the bottom. */
+function AppRail({ active, hasOrg, onPick }: { active: string; hasOrg: boolean | null; onPick: (n: RailItem) => void }) {
+  const t = useT("app.nav");
+  const main = hasOrg ? [RAIL_MAIN[0], RAIL_MAIN[1], WORK_ITEM, ...RAIL_MAIN.slice(2)] : RAIL_MAIN;
+  const item = (n: RailItem) => (
+    <Link key={n.id} href={n.href} className="rail-item" aria-current={active === n.id ? "page" : undefined} aria-label={t(n.label)} title={t(n.label)} onClick={() => onPick(n)} data-testid={`rail-${n.id}`}>
+      {n === WORK_ITEM ? <Glyph name="briefcase" className="rail-icon" /> : <Icon name={n.icon} className="rail-icon" />}
+    </Link>
+  );
+  return (
+    <nav className="app-rail" aria-label={t("appLabel")}>
+      <div className="app-rail-head">
+        <Link href="/app" aria-label="Vixi AI" title="Vixi AI" className="app-rail-brand" onClick={() => onPick(RAIL_MAIN[0])}><VixiMark size={22} /></Link>
+      </div>
+      <div className="app-rail-list">
+        {main.map(item)}
+        <span aria-hidden className="rail-sep" />
+        {RAIL_MORE.map(item)}
+      </div>
+      <div className="app-rail-foot">
+        {item(SETTINGS_ITEM)}
+        <AccountMenu showTeams={hasOrg === false} />
+      </div>
+    </nav>
   );
 }
 
@@ -187,7 +248,7 @@ const THEMES: Array<{ value: Theme; icon: string }> = [
   { value: "light", icon: "sun" }, { value: "dark", icon: "moon" }, { value: "system", icon: "monitor" },
 ];
 
-/** The account row at the bottom of the sidebar: who you are, theme, the pages you rarely need, sign out. */
+/** The account button at the bottom of the rail: who you are, theme, usage, sign out. */
 function AccountMenu({ showTeams }: { showTeams: boolean }) {
   const t = useT("app.nav");
   const tm = useT("app.nav.account");
@@ -244,12 +305,6 @@ function AccountMenu({ showTeams }: { showTeams: boolean }) {
         </div>
         <AccountUsage open={open} onGo={go} />
         <div className="menu-sep" />
-        {ACCOUNT_NAV.map((n) => (
-          <button key={n.href} type="button" role="menuitem" className="menu-item" aria-current={pathname.startsWith(n.href) ? "page" : undefined} onClick={() => go(n.href)}>
-            <Icon name={n.icon} />{t(`items.${n.label}`)}
-            {pathname.startsWith(n.href) && <Icon name="check" className="menu-check" strokeWidth={2} />}
-          </button>
-        ))}
         {noOrg && (
           <button type="button" role="menuitem" className="menu-item" data-testid="work-cta-rail" onClick={() => go(invited ? "/app/work" : "/app/work/onboarding")}>
             <Glyph name="briefcase" className="size-[18px] shrink-0 text-muted" />{invited ? t("invitesWaiting") : t("forTeams")}
@@ -261,15 +316,13 @@ function AccountMenu({ showTeams }: { showTeams: boolean }) {
           <Icon name="logout" />{tm("signOut")}
         </button>
       </div>
-      <button ref={btn} type="button" className="side-row app-account" aria-haspopup="menu" aria-expanded={open}
-        aria-label={tm("label", { email: user.email })} onClick={() => setOpen((o) => !o)} data-testid="account-button">
+      <button ref={btn} type="button" className="rail-item rail-account" aria-haspopup="menu" aria-expanded={open}
+        aria-label={tm("label", { email: user.email })} title={user.name || user.email} onClick={() => setOpen((o) => !o)} data-testid="account-button">
         <span className="app-avatar" aria-hidden>
           {initial}
           <span className="app-avatar-dot" data-live={ws === "open"} />
         </span>
-        <span className="min-w-0 flex-1 truncate text-start">{user.name || user.email}</span>
-        {invited && <span aria-hidden className="dot text-accent" />}
-        <svg viewBox="0 0 16 16" className="size-4 shrink-0 text-faint-text" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 6.5 8 3.5l3 3M5 9.5l3 3 3-3" /></svg>
+        {invited && <span aria-hidden className="dot rail-dot text-accent" />}
         <span className="sr-only">{ws === "open" ? tm("connected") : tm("reconnecting")}</span>
       </button>
     </div>

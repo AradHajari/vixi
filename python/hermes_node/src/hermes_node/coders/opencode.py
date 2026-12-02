@@ -7,7 +7,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from .base import CoderAdapter, RunSpec
+from .base import CoderAdapter, RunSpec, with_instructions
 from .events import classify_auth, classify_limit, clip, make_usage, tool_kind
 
 
@@ -52,19 +52,27 @@ class OpenCodeAdapter(CoderAdapter):
         env = super().env_for(spec)
         if cfg := provider_config(env):
             env["OPENCODE_CONFIG_CONTENT"] = cfg
+        if spec.mcp:     # OpenCode layers this over the user's own config files: their servers stay, nothing is written to disk
+            try:
+                cur = json.loads(env.get("OPENCODE_CONFIG_CONTENT") or "{}")
+            except ValueError:
+                cur = {}
+            cur = cur if isinstance(cur, dict) else {}
+            mine = {"mcp": {"vixi": {"type": "local", "command": [spec.mcp["command"], *(spec.mcp.get("args") or [])], "enabled": True}}}
+            env["OPENCODE_CONFIG_CONTENT"] = json.dumps(_deep_merge(cur, mine), separators=(",", ":"))
         return env
 
     def argv(self, spec: RunSpec) -> list[str]:
         a = [self.path or "opencode", "run", "--format", "json"]
-        if spec.env_extra:
-            a += ["--standalone"]     # the shared background service ignores this run's env: a BYOK key would be dropped (or a stale one reused)
+        if spec.env_extra or spec.mcp:
+            a += ["--standalone"]     # the shared background service ignores this run's env: a BYOK key or the Vixi MCP config would be dropped
         if spec.mode in ("accept_edits", "auto"):
             a += ["--auto"]
         if spec.model:
             a += ["--model", spec.model]
         if spec.session_id:
             a += ["--session", spec.session_id]
-        return a + [spec.prompt]
+        return a + [with_instructions(spec)]
 
     async def on_line(self, o: dict[str, Any]) -> None:
         t = o.get("type", "")

@@ -3,7 +3,7 @@
 import { strToU8, zipSync } from "fflate";
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { audit, chunks, conflicts, documents, memories, sources } from "../src/db/schema";
+import { audit, chunks, conflicts, documents, memories, orgs, sources } from "../src/db/schema";
 import { conflictNote, type SourceRef } from "../src/services/knowledge/answer";
 import { FakeEmbedder, FakeLlm } from "../src/services/knowledge";
 import { kdeps } from "../src/services/knowledge/deps";
@@ -476,6 +476,10 @@ describe("internal endpoints (python client shapes)", () => {
     expect(a.statusCode, a.body).toBe(200);
     expect(a.json()).toHaveProperty("answer_md");
     expect(a.json()).toHaveProperty("restrictedHints");
+    const [o] = await t.ctx.db.select().from(orgs).where(eq(orgs.id, orgId));
+    await t.ctx.db.update(orgs).set({ settings: { ...o!.settings, killedAt: new Date().toISOString() } }).where(eq(orgs.id, orgId));
+    try { expect((await icall(t, tok, "POST", "/internal/knowledge/answer", { question: "Who approves discounts?", channel: "agent" })).statusCode).toBe(409); } // kill switch
+    finally { await t.ctx.db.update(orgs).set({ settings: o!.settings }).where(eq(orgs.id, orgId)); }
     const m = await icall(t, tok, "POST", "/internal/knowledge/remember", { text: "Dana prefers Slack", scope: "agent", runRef: { sessionId: "s1", taskId: null } });
     expect(m.statusCode, m.body).toBe(201);
     expect(Object.keys(m.json())).toEqual(["id"]);

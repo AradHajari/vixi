@@ -45,6 +45,7 @@
 .ag[data-agent="opencode"] { background: #3b82f6; }
 .ag[data-agent="cursor"] { background: #52525b; }
 .ag[data-agent="antigravity"] { background: #7c5cff; }
+.ag[data-agent="gemini"] { background: #4285f4; }
 .ag[data-agent="acp"] { background: var(--faint); }
 .pp-more { margin: 2px 6px 0 30px; font-size: var(--fs-12); color: var(--muted); }
 .pp-empty { padding: 12px 16px; text-align: center; color: var(--muted); display: grid; gap: 12px; justify-items: center; }

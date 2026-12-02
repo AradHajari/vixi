@@ -35,7 +35,36 @@ def world(monkeypatch, tmp_path):
             return {"ok": True, "result": {"exit_code": 0, "stdout": "/repo\n M a.py\n", "stderr": ""}}
         return {"ok": True, "result": {"run_id": "r1", "outcome": "completed", "session_id": "s"}}
     monkeypatch.setattr(client, "node_action", node_action)
+    from hermes_cloud.hermes_plugin import coder_bg
+    monkeypatch.setattr(coder_bg, "POLL_WAIT_S", 0.01)
+
+    def durable(action, body, timeout=60.0):
+        args = body.get("args") or {}
+        w.calls.append((action, dict(args, **{k: body[k] for k in ("node", "session_id", "node_id") if body.get(k)})))
+        if action == "coder-start":
+            return {"ok": True, "node_id": "dev1", "node": "Mac", "result": {"run_id": "nr1", "state": "running", "cwd": args.get("cwd")}}
+        if action == "coder-events":
+            return {"ok": True, "result": {"events": [
+                {"type": "run.started", "run_id": "nr1", "seq": 1},
+                {"type": "usage", "cost_usd": 0.05, "input_tokens": 1000, "output_tokens": 200, "seq": 2},
+                {"type": "message", "text": "did it", "final": True, "seq": 3},
+                {"type": "run.finished", "outcome": "completed", "seq": 4}], "cursor": 4, "state": "finished",
+                "result": {"outcome": "completed", "summary": "did it", "cost_usd": 0.05, "usage": {"input_tokens": 1000, "output_tokens": 200}}}}
+        return {"ok": True, "result": {}}
+    monkeypatch.setattr(coder_bg, "node", durable)
     return w
+
+
+def settled(r, timeout=5.0):
+    """The final card of a background delegation (the follower thread settles it)."""
+    from hermes_cloud.hermes_plugin import coder_bg
+    end = time.time() + timeout
+    while time.time() < end:
+        h = coder_bg.load(r["id"])
+        if h and h.get("finished"):
+            return h["card"]
+        time.sleep(0.02)
+    raise AssertionError("the run did not settle")
 
 
 def test_decide_matrix():
@@ -82,9 +111,11 @@ def test_unreadable_policy_fails_closed(world):
 def test_allowed_agent_runs_and_returns_card(world):
     world.policy = ctx(["codex", "claude-code"], "codex", "gpt-x")
     r = factory.delegate({"agent": "codex", "task": "add tests", "why": "fast patch", "cwd": "/repo"}, "chat1")
-    assert r["ok"] and r["card"]["outcome"] == "completed" and r["card"]["cost_note"] == "not reported" and "a.py" in r["card"]["result"]
-    kind, body = next(c for c in world.calls if c[0] == "coder")
-    assert body["agent"] == "codex" and body["model"] == "gpt-x" and body["prompt"] == "add tests" and body["session_id"] == "chat1"
+    assert r["ok"] and r["status"] == "running" and r["card"]["outcome"] == "running"      # returns at once; runs in the background
+    card = settled(r)
+    assert card["outcome"] == "completed" and card["cost_usd"] == 0.05 and "did it" in card["result"] and "a.py" in card["result"]
+    kind, body = next(c for c in world.calls if c[0] == "coder-start")
+    assert body["agent"] == "codex" and body["model"] == "gpt-x" and body["prompt"].endswith("\n\nadd tests") and "Your working folder is" in body["prompt"] and body["session_id"] == "chat1"
 
 
 def noproj(ready=("claude-code", "codex"), computer=True, off=()):
@@ -106,8 +137,9 @@ def test_plain_chat_runs_in_a_scratch_folder(world, monkeypatch):
         return {"ok": True, "result": {"run_id": "r1", "outcome": "completed"}}
     monkeypatch.setattr(client, "node_action", node_action)
     r = factory.delegate({"agent": "codex", "task": "write fib and test it", "why": "asked", "cwd": "/Users/x/secret", "worktree": True}, "chat1")
-    assert r["ok"] and r["card"]["scratch"] is True and r["card"]["folder"] == "/h/Vixi/scratch/chat1" and "fib.py" in r["card"]["result"]
-    _, run = next(c for c in world.calls if c[0] == "coder")
+    assert r["ok"] and r["card"]["scratch"] is True and r["card"]["folder"] == "/h/Vixi/scratch/chat1"
+    assert "fib.py" in settled(r)["result"]
+    _, run = next(c for c in world.calls if c[0] == "coder-start")
     assert run["cwd"] == "/h/Vixi/scratch/chat1"                      # the model's cwd is ignored outside a project
     assert not any("worktree add" in str(c[1].get("command")) for c in world.calls)
 
@@ -141,7 +173,8 @@ def test_tool_is_always_registered_and_named():
     from hermes_cloud.hermes_plugin import eager
     reg = []
     factory.register(SimpleNamespace(register_tool=lambda **kw: reg.append(kw)))
-    assert reg and "check_fn" not in reg[0] and "code_delegate" in eager.named_names()
+    assert reg and "check_fn" not in reg[0] and {r["name"] for r in reg} == {"code_delegate", "code_run"}
+    assert "code_delegate" in eager.EAGER_TOOLS and "code_run" in eager.named_names()
 
 
 def test_catalog_check_follows_connected_agents(world, monkeypatch):
@@ -167,7 +200,7 @@ def test_two_parts_get_separate_worktrees(world):
     world.policy = ctx(["codex", "claude-code"])
     for agent, name in (("claude-code", "api"), ("codex", "ui")):
         assert factory.delegate({"agent": agent, "task": "t", "why": "w", "cwd": "/repo", "worktree": True, "name": name}, "c")["ok"]
-    runs = [b for k, b in world.calls if k == "coder"]
+    runs = [b for k, b in world.calls if k == "coder-start"]
     assert runs[0]["cwd"] != runs[1]["cwd"] and all("/.vixi-worktrees/" in r["cwd"] for r in runs)
     adds = [b["command"] for k, b in world.calls if k == "run" and "worktree add" in b["command"]]
     assert len(adds) == 2 and adds[0] != adds[1]
@@ -175,7 +208,7 @@ def test_two_parts_get_separate_worktrees(world):
 
 def test_tool_is_gated_like_node_run():
     assert "code_delegate" in approvals.NODE_ACTING and "code_delegate" in approvals.RISKY_TOOLS
-    assert len(json.dumps(factory.SCHEMA)) < 2200
+    assert len(json.dumps(factory.SCHEMA)) < 2200      # eager: it rides in every request's tools block
 
 
 async def test_gateway_refuses_agent_off_for_coder_and_shell(monkeypatch):
@@ -205,6 +238,7 @@ def test_delegation_is_a_node_of_the_subagent_tree(world, monkeypatch, tmp_path)
     monkeypatch.setattr(swarm_store, "default", lambda: st)
     out = factory.delegate({"agent": "codex", "task": "fix it", "why": "small fix"}, "chat-1")
     assert out["ok"]
+    settled(out)
     run = st.ensure_run("chat-1")
     ms = st.members(run["id"])
     kids = [m for m in ms if m["id"].startswith("coder:codex-")]
@@ -243,13 +277,17 @@ def test_scratch_fallback_needs_no_workspace_and_failure_is_plain_and_not_retrie
     assert "workspace" not in r2["error"]["message"].lower()
 
 
-def test_second_request_while_one_runs_is_refused(world):
+def test_same_brief_twice_is_the_same_run_and_other_briefs_run_in_parallel(world, monkeypatch):
+    from hermes_cloud.hermes_plugin import coder_bg
     world.policy = noproj()
     factory._FAILED.clear(); factory._INFLIGHT.clear()
-    factory._INFLIGHT["dup1|claude-code"] = time.time()
-    r = factory.delegate({"agent": "claude-code", "task": "again", "why": "y"}, "dup1")
-    assert r["error"]["code"] == "already_running"
-    assert not any(c[0] == "coder" for c in world.calls)
+    monkeypatch.setattr(coder_bg, "_spawn", lambda h: None)          # keep them running (no follower)
+    a = factory.delegate({"agent": "claude-code", "task": "build part A", "why": "y"}, "dup1")
+    b = factory.delegate({"agent": "claude-code", "task": "build  part A ", "why": "y"}, "dup1")
+    c = factory.delegate({"agent": "claude-code", "task": "build part B", "why": "y"}, "dup1")
+    assert a["status"] == "running" and b["status"] == "already_running" and b["id"] == a["id"]
+    assert c["status"] == "running" and c["id"] != a["id"]
+    assert sum(1 for k, _ in world.calls if k == "coder-start") == 2
 
 
 @pytest.mark.parametrize("agent,why,want", [
@@ -263,3 +301,14 @@ def test_clean_title(agent, why, want):
     got = factory.clean_title(why, agent) if not want.startswith(("Claude Code", "Codex", "Cursor")) else factory.coder_goal(agent, {"why": why})
     assert got == want
     assert len(factory.clean_title(why * 5, agent)) <= 49
+
+
+@pytest.mark.parametrize("auto,want", [(False, "accept_edits"), (True, "auto")])
+def test_model_cannot_pick_auto_mode_outside_an_auto_chat(world, monkeypatch, auto, want):
+    world.policy = ctx(["codex"], "codex")
+    monkeypatch.setattr(approvals, "is_auto", lambda sid: auto)
+    monkeypatch.setattr(approvals, "auto_allow_list", lambda sid: [])
+    r = factory.delegate({"agent": "codex", "task": "t", "why": "w", "cwd": "/repo", "mode": "auto"}, "chat-mode")
+    settled(r)
+    _, body = next(c for c in world.calls if c[0] == "coder-start")
+    assert body["mode"] == want

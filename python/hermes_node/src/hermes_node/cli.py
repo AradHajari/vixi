@@ -475,6 +475,7 @@ async def _run(cfg: Config, expect_api: str | None = None) -> int:
         return 2
     rt = NodeRuntime(cfg.edge_url, tokens, Dispatcher(cfg, notify=None, computer=computer, approvals=approvals), on_event=event)  # type: ignore[arg-type]
     approvals.remote = rt  # computer approvals also go to the user's phone (first answer wins)
+    api.dispatcher = rt.dispatcher
     api.on_change = lambda refresh: rt.request_register(refresh_computer=refresh)
     loop = asyncio.get_running_loop()
     runner = None
@@ -1124,6 +1125,10 @@ def build_parser() -> argparse.ArgumentParser:
     cosub = co.add_subparsers(dest="ccmd", required=True)
     cosub.add_parser("resume", help="turn computer control back on after an Emergency stop (asks y/N; with an approval key: use the app)")
 
+    hs = sub.add_parser("coder-host", help="(internal) run one durable coding-agent run from its run folder")
+    hs.add_argument("dir")
+    mc = sub.add_parser("mcp-coder", help="(internal) the Vixi MCP server a coding agent starts (stdio)")
+    mc.add_argument("--run", required=True, help="the run folder")
     sub.add_parser("refresh", help="force a device-signed token refresh (diagnostic)")
     sub.add_parser("logout", help="revoke this computer and forget its tokens")
     return p
@@ -1169,6 +1174,10 @@ def setup_logging(verbose: bool, log_file: str | None, cmd: str) -> str | None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    a = sys.argv[1:] if argv is None else argv
+    if a[:1] in (["coder-host"], ["mcp-coder"]):      # also reached first in hermes_node/__main__ and the frozen entry (fast start)
+        from hermes_node.coders.entry import run
+        return run(a)
     from hermes_node.tools.computer.driver import TCC_PROBE_ARG
     if (sys.argv[1:] if argv is None else argv) == [TCC_PROBE_ARG]:
         # hidden: the frozen app's fresh permission probe (driver._tcc_fresh); not in --help

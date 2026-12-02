@@ -9,7 +9,7 @@
 // Questions and approvals stay their own cards (RunQuestions, the pinned asks): nothing here answers for them.
 import { useEffect, useId, useMemo, useState, type MouseEvent } from "react";
 import {
-  effectiveRunStatus, formatDuration, isMemberActive, isSwarmRunActive, memberKey, reportText, runSpend, usd,
+  compactTokens, effectiveRunStatus, formatDuration, isMemberActive, isSwarmRunActive, memberKey, reportText, runSpend, usd,
   type SwarmRunStatus, type TreeNode, type TreeStatus, type UiSwarmMember, type UiSwarmRun,
 } from "@hermes/client";
 import { contextBus } from "../../../../lib/context-bus";
@@ -124,6 +124,7 @@ export function useRowPhrase(node: TreeNode): string {
  *  Stop and the chevron are pointer targets (the tree's keys own the row: Enter opens the conversation, "d" the details). */
 export function DockMeta({ node }: { node: TreeNode }) {
   const t = useT("app.chat.swarm");
+  const tsub = useT("app.connections.ai");
   const { actions } = useSwarm();
   const ctx = useMember(node);
   const [stopping, setStopping] = useState(false);
@@ -138,8 +139,18 @@ export function DockMeta({ node }: { node: TreeNode }) {
     setStopping(true);
     if (!(await actions.stopMember(run.id, m.id))) setStopping(false);
   };
+  // An external coding agent (code_delegate, member `coder:*`) runs on the user's own subscription: its usage shows on its
+  // own row, never in Vixi's total (runSpend leaves it out).
+  const coder = m.id.startsWith("coder:");
+  const toks = (m.inputTokens ?? 0) + (m.outputTokens ?? 0);
   return (
     <span className="tm-meta">
+      {coder && ((m.costUsd ?? 0) > 0 || toks > 0) && (
+        <span className="tm-stats tabular-nums" data-testid="coder-usage"
+          title={[tsub("viaSubscription"), toks > 0 ? t("tokens", { tokens: compactTokens(toks) }) : ""].filter(Boolean).join(" · ")}>
+          {(m.costUsd ?? 0) > 0 ? usd(m.costUsd ?? 0) : compactTokens(toks)}
+        </span>
+      )}
       {live && actions && (
         <button type="button" className="icon-btn icon-btn-sm tm-stop" aria-label={t("stopHelper", { goal })} title={t("stop")} disabled={stopping} onClick={stop} tabIndex={-1} data-testid="member-stop">
           {stopping ? <Spinner className="size-3.5" /> : <span className="sw-stop-sq" aria-hidden />}

@@ -27,6 +27,7 @@ import { MenuItem, MenuPopover, PermissionMenu, usePermission } from "./permissi
 import { ModelMenu, useModelChoice } from "./model-menu";
 import { ContextRing } from "./context-ring";
 import { AnswerTimerSetting } from "./answer-timer";
+import { isApplePlatform } from "../../../lib/shortcut-label";
 import { createStopHold, showStopButton, STOP_HOLD_MS, type StopHold } from "./stop-hold";
 import { HelpersGlyph } from "./swarm/device-chip";
 import "./composer.css";
@@ -36,9 +37,13 @@ export interface ComposerHandle { focus(): void; setText(t: string): void; getTe
   park(text: string, state: "queued" | "waking", sessionId?: string | null): void }
 export interface OutgoingAttachment { id: string; name: string; mime: string; size: number; local?: string }
 /** Picks made before the chat existed, applied by the chat right after it creates the session (before the first message). */
-export interface SendOptions { approvalMode?: SessionApprovalMode; modelTier?: SessionModelTier }
+export interface SendOptions {
+  approvalMode?: SessionApprovalMode; modelTier?: SessionModelTier;
+  /** ⌘/Ctrl+Enter while Vixi works: Send now (steered into the turn) instead of the queue. */
+  now?: boolean;
+}
 export interface ComposerProps {
-  /** A turn is running: Send goes to it (the page steers it or queues the text; text only), Stop shows while the input is empty. */
+  /** A turn is running: Send queues the text for when it is done (text only), Stop shows while the input is empty. */
   streaming: boolean; sessionId: string | null;
   onSend: (text: string, attachments: OutgoingAttachment[], opts: SendOptions) => void;
   onStop: () => void;
@@ -293,7 +298,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
     return () => document.removeEventListener("keydown", on);
   }, []);
 
-  // While Vixi works, what you type goes to the running turn (text only: files wait until it is done).
+  // While Vixi works, what you type is queued for when it is done (text only: files wait until it is done).
   const steering = streaming && text.trim() !== "";
   // A helper takes text only, and nothing once it is done.
   const ready = helper ? text.trim() !== "" && !target!.finished : canSend(text, att.visible) && !(streaming && att.visible.length > 0);
@@ -308,7 +313,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
   const uploading = att.visible.some((x) => x.status === "uploading");
   const failed = att.visible.some((x) => x.status === "error");
 
-  const submit = (e?: FormEvent) => {
+  const submit = (e?: FormEvent, now = false) => {
     e?.preventDefault();
     if (helper) {
       if (att.visible.length) toast(ts("team.filesToVixi"), "info");
@@ -334,7 +339,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
     const files: OutgoingAttachment[] = att.visible.map((x) => ({ id: x.id!, name: x.name, mime: x.mime, size: x.size, ...(x.thumb ? { local: x.thumb } : {}) }));
     const approvalMode = perm.takePending();
     const modelTier = model.takePending();
-    onSend(text.trim(), files, { ...(approvalMode !== undefined ? { approvalMode } : {}), ...(modelTier !== undefined ? { modelTier } : {}) });
+    onSend(text.trim(), files, { ...(approvalMode !== undefined ? { approvalMode } : {}), ...(modelTier !== undefined ? { modelTier } : {}), ...(now && streaming ? { now: true } : {}) });
     draft.clear();
     holdStop(); // a new turn turns the button into Stop just the same
   };
@@ -356,7 +361,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
       acceptFollowUp();
     } else if (e.key === "Enter" && !e.shiftKey && !composing) {
       e.preventDefault();
-      submit();
+      submit(undefined, e.metaKey || e.ctrlKey);
     } else if (e.key === "Escape" && helper && !text && !composing) { e.preventDefault(); onBack?.(); }   // never stops a helper
     else if (e.key === "Escape" && streaming && !composing) { e.preventDefault(); onStop(); }
     else if (e.key === "ArrowDown" && !text && onArrowDown && !composing && !e.shiftKey && !e.metaKey && !e.altKey && !e.ctrlKey) {
@@ -583,7 +588,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
             {/* One button, always in the same place: the arrow sends (or adds to the running turn), the square stops. */}
             <button
               type={showStop ? "button" : "submit"} data-testid="send" data-mode={showStop ? "stop" : "send"} data-ready={showStop || ready}
-              aria-label={showStop ? t("stop") : t("send")} title={showStop ? (helper ? ts("team.stopTitle") : t("stopTitle")) : hint ?? (streaming ? te("sendNowTitle") : t("sendTitle"))}
+              aria-label={showStop ? t("stop") : t("send")} title={showStop ? (helper ? ts("team.stopTitle") : t("stopTitle")) : hint ?? (streaming ? te("queueTitle") : t("sendTitle"))}
               disabled={!showStop && !ready} onClick={showStop ? (e) => { e.preventDefault(); onStop(); } : undefined}
               className="cmp-send"
             >
@@ -596,7 +601,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
       {below && <div className="cmp-below">{below}</div>}
       <p className="cmp-hint mx-auto max-w-[var(--col)] text-center text-fs-12 text-faint-text" data-on={hint !== null || (streaming && !touch) || (helper && !touch) || undefined} aria-live="polite">
         {/* Only what is happening now (uploading, how to stop, who you're talking to). No permanent keyboard cheat sheet. */}
-        {hint ?? (streaming && !touch ? te("steerHint") : helper && !touch && !shut ? <NameIn text={ts("team.hint", { name: NAME_MARK })} name={targetFull} /> : null)}
+        {hint ?? (streaming && !touch ? te("queueHint", { now: isApplePlatform() ? "⌘↩" : "Ctrl+Enter" }) : helper && !touch && !shut ? <NameIn text={ts("team.hint", { name: NAME_MARK })} name={targetFull} /> : null)}
       </p>
 
       <input ref={fileInput} type="file" multiple hidden onChange={onPicked} data-testid="composer-file-input" tabIndex={-1} />

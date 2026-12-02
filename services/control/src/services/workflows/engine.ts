@@ -917,7 +917,7 @@ export async function executeRun(ctx: Ctx, runId: string, ex: ExecOptions = DEFA
     if (!fresh || fresh.status === "cancelled") return null;
     const [cur] = await ctx.db.select({ status: workflows.status }).from(workflows).where(eq(workflows.id, w.id));
     const [o] = await ctx.db.select({ settings: orgs.settings }).from(orgs).where(eq(orgs.id, w.orgId));
-    if (!dry && (cur?.status === "paused" || orgKilled(o?.settings))) {
+    if ((!dry && cur?.status === "paused") || orgKilled(o?.settings)) {
       return finish(ctx, run, "cancelled", { error: orgKilled(o?.settings) ? "Cancelled: the organization's kill switch is on" : "Cancelled: the workflow was paused", billed: false, ex });
     }
     if (ctx.clock.now() - run.createdAt.getTime() > MAX_RUN_AGE_MS) return finish(ctx, run, "failed", { error: "The run took longer than 7 days", billed: false, ex });

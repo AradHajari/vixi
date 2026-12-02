@@ -186,8 +186,58 @@ export async function orgPaid(db: Db, org: { id: string; plan: string; kind: str
   return orgIsPaid(org, b?.status);
 }
 
+/**
+ * AI access gate (owner 2026-12-02: AI closed to everyone but the owner while it runs on the owner's own API credits).
+ * Set AI_ALLOWED_EMAILS (comma separated, exact addresses) to turn it on; unset = everyone keeps their plan's models.
+ * Allowed: the listed addresses (owner: chat on Claude Sonnet 5.5), and @example.com test accounts that hold a live
+ * complimentary QA plan (granted only by the admin ops CLI `comp-test-plan`, qa-comp.ts; chat on Claude Haiku 5.5). A
+ * domain alone is never enough: a password sign-up doesn't prove its address. Everyone else gets AI_OFF_GRANT: the
+ * free plan's models on paper, but the LiteLLM key is `blocked` (litellm.ts keyEntitlements), so every model call
+ * (chat, helpers, automations, images, embeddings) is refused at the proxy. Self-hosted servers are never gated.
+ */
+export const AI_OFF_GRANT = "ai-off";
+export const OWNER_CHAT_MODEL = "claude-sonnet-5-5";
+export const TEST_CHAT_MODEL = "claude-haiku-5-5";
+const GRANT_SUFFIX = { sonnet: "+sonnet", haiku: "+haiku" } as const;
+const AI_TEST_DOMAIN = "@example.com"; // account-deletion.ts TEST_ACCOUNT_DOMAIN (not imported: import cycle)
+
+export function aiAllowedEmails(): string[] | null {
+  if (selfHosted) return null;
+  const raw = process.env.AI_ALLOWED_EMAILS?.trim();
+  if (!raw) return null;
+  return raw.split(",").map((e) => e.trim().toLowerCase()).filter(Boolean);
+}
+
+/** The plan grant id under a gate grant ("pro+sonnet" → "pro", "org:team+haiku" → "org:team"); AI_OFF_GRANT → "free". */
+export function baseGrantId(id: string): string {
+  if (id === AI_OFF_GRANT) return "free";
+  for (const s of Object.values(GRANT_SUFFIX)) if (id.endsWith(s)) return id.slice(0, -s.length);
+  return id;
+}
+
+/** Grant ids the gate writes: never equal to plan_state.plan, so the reconcile sweep must not treat them as pending. */
+export const isGateGrantId = (id: string | null | undefined) => !!id && (id === AI_OFF_GRANT || Object.values(GRANT_SUFFIX).some((s) => id.endsWith(s)));
+
+function withChatModel(models: ModelGrant["models"], chat: string, extra: string[] = []): ModelGrant["models"] {
+  return { default: chat, allowed: [...new Set([chat, ...extra, ...models.allowed])] };
+}
+
+async function aiGate(db: Pick<Db, "select">, userId: string, g: ModelGrant, now: number): Promise<ModelGrant> {
+  const allowed = aiAllowedEmails();
+  if (!allowed) return g;
+  const [u] = await db.select({ email: users.email, kind: users.kind }).from(users).where(eq(users.id, userId));
+  const email = u?.email?.trim().toLowerCase() ?? "";
+  if (email && allowed.includes(email)) return { ...g, id: g.id + GRANT_SUFFIX.sonnet, models: withChatModel(g.models, OWNER_CHAT_MODEL, [TEST_CHAT_MODEL]) };
+  if (u?.kind === "person" && email.endsWith(AI_TEST_DOMAIN)) {
+    const rows = await db.select().from(subscriptionSources).where(and(eq(subscriptionSources.userId, userId), eq(subscriptionSources.provider, QA_COMP_PROVIDER)));
+    if (entitledComp(rows, now)) return { ...g, id: g.id + GRANT_SUFFIX.haiku, models: withChatModel(g.models, TEST_CHAT_MODEL) };
+  }
+  return { id: AI_OFF_GRANT, orgId: null, models: planModels("free") };
+}
+
 export async function modelGrant(db: Pick<Db, "select">, userId: string, now = Date.now()): Promise<ModelGrant> {
-  const g = await modelGrantOfPlan(db, userId, now);
+  const g = await aiGate(db, userId, await modelGrantOfPlan(db, userId, now), now);
+  if (g.id === AI_OFF_GRANT) return g;
   // Bake-off / eval knob (local stack only, never set in prod): the chat model of every instance, whatever the plan's default.
   const extra = Object.values(devExtraTiers());
   if (extra.length) return { ...g, models: { ...g.models, allowed: [...new Set([...g.models.allowed, ...extra])] } };
@@ -211,6 +261,12 @@ async function modelGrantOfPlan(db: Pick<Db, "select">, userId: string, now = Da
 /** The models of a recorded grant id (plan_state.key_plan: "free" | "plus" | "pro" | "org:<plan>"); null when unknown. */
 export function grantModels(id: string | null): ModelGrant["models"] | null {
   if (!id) return null;
+  if (id === AI_OFF_GRANT) return planModels("free");
+  if (id.endsWith(GRANT_SUFFIX.sonnet) || id.endsWith(GRANT_SUFFIX.haiku)) {
+    const base = grantModels(baseGrantId(id));
+    if (!base) return null;
+    return id.endsWith(GRANT_SUFFIX.sonnet) ? withChatModel(base, OWNER_CHAT_MODEL, [TEST_CHAT_MODEL]) : withChatModel(base, TEST_CHAT_MODEL);
+  }
   if (id.startsWith("org:")) {
     const p = id.slice(4);
     return (ORG_PLAN_IDS as readonly string[]).includes(p) ? orgModels(p as OrgPlanId) : null;

@@ -244,6 +244,16 @@ describe("dry run", () => {
     expect(b.wouldDo[0].wouldDo).toMatchObject({ tool: "connected_api", args: { deals: [{ id: 1 }, { id: 2 }] } });
     expect(b.wouldDo[1].wouldDo.email).toMatchObject({ to: [member.auth.user.email.toLowerCase()], text: "Done: 2 deals" });
   });
+
+  it("only the owner or an admin may dry-run or replay: the reads use the workflow's credentials", async () => {
+    const w = await create(admin, { name: "Not yours", graph: manualGraph([{ id: "deals", type: "fetch", config: { source: "hubspot", stage: "open" }, next: [] }]) });
+    const before = gateway.fetches.length;
+    expect((await api(member, "POST", `/v1/workflows/${w.id}/runs`, { mode: "dry" })).statusCode).toBe(403);
+    expect(gateway.fetches.length).toBe(before);
+    const own = await api(admin, "POST", `/v1/workflows/${w.id}/runs`, { mode: "dry" });
+    expect(own.statusCode).toBe(200);
+    expect((await api(member, "POST", `/v1/runs/${own.json().run.id}/replay`, { mode: "dry" })).statusCode).toBe(403);
+  });
 });
 
 describe("data flows by name: references are checked, nothing falls back silently", () => {

@@ -31,9 +31,12 @@ export function createSseParser(onEvent: (e: SseEvent) => void) {
         }
       }
     },
+    /** The stream ended: an event without its closing blank line was cut off (SSE drops it; its id must not count). */
     end() {
-      if (buf) this.push("\n");
-      dispatch();
+      buf = "";
+      event = "message";
+      data = [];
+      id = undefined;
     },
   };
 }

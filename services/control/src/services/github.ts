@@ -9,7 +9,7 @@ import { connections } from "../db/schema";
 import { HttpError, invalid, upstream } from "../lib/errors";
 
 const API = process.env.GITHUB_API_URL || "https://api.github.com"; // GITHUB_API_URL: a mock GitHub for local QA only
-const NAME = /^[\w.-]{1,100}$/;
+const NAME = /^(?!\.\.?$)[\w.-]{1,100}$/; // "." and ".." would walk to another API path
 
 export async function githubToken(ctx: Ctx, userId: string): Promise<string> {
   const [row] = await ctx.db.select({ v: connections.vaultItemId, s: connections.state }).from(connections)
@@ -69,6 +69,7 @@ export const listBranches = async (token: string, o: string, r: string) =>
 
 /** Branch on GitHub from another branch's tip (the computer's own `git branch` is the usual route; this serves the web-only case). */
 export async function createBranch(token: string, o: string, r: string, name: string, from: string) {
+  if (from.split("/").some((p) => p === "." || p === "..")) throw invalid("Not a valid branch name");
   const base = await gh<{ object: { sha: string } }>(token, "GET", `${repoRef(o, r)}/git/ref/heads/${from.split("/").map(encodeURIComponent).join("/")}`);
   await gh(token, "POST", `${repoRef(o, r)}/git/refs`, { ref: `refs/heads/${name}`, sha: base.object.sha });
   return { name, sha: base.object.sha };

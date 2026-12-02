@@ -13,7 +13,7 @@ import traceback
 from pathlib import Path
 from typing import Any
 
-from .util import ToolError, check_jail, jail_root
+from .util import TMP_ROOT, ToolError, check_jail, jail_root
 
 DEFAULT_TIMEOUT = 300
 
@@ -229,7 +229,7 @@ def _on_alarm(signum, frame):
 
 def main(argv: list[str] | None = None) -> int:
     os.environ.setdefault("MPLBACKEND", "Agg")
-    os.environ.setdefault("MPLCONFIGDIR", "/tmp/hermes-files/mpl")
+    os.environ.setdefault("MPLCONFIGDIR", str(TMP_ROOT / "mpl"))  # per job in the service: a shared one could be planted
     # Libraries (and native code) sometimes print; keep fd 1 for our single JSON object.
     sys.stdout.flush()
     saved_fd = os.dup(1)

@@ -1,3 +1,6 @@
-from hermes_node.cli import main
+from hermes_node.coders.entry import fast
 
-raise SystemExit(main())
+if (code := fast()) is None:
+    from hermes_node.cli import main
+    code = main()
+raise SystemExit(code)

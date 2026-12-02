@@ -6,6 +6,7 @@
 import { createHash } from "node:crypto";
 import { globMatch } from "../../../lib/glob";
 import { webUrl } from "../../../lib/server-identity";
+import { publicOnlyDispatcher } from "../../../lib/ssrf";
 import { decodeEntities, htmlToText } from "../extract";
 import { type Connector, ConnectorError, type ConnectorEnv, type SourceItem, strList } from "./types";
 
@@ -90,7 +91,8 @@ export function webConnector(env: ConnectorEnv, o: { sleep?: (ms: number) => Pro
         const wait = Math.min(MAX_DELAY_MS, delayMs) - (env.now() - prev);
         if (wait > 0) await sleep(wait);
       }
-      try { return await env.fetch(url, { headers: { "user-agent": botUa(), ...headers }, redirect: "manual" }); }
+      // A verified domain can still point a name at an internal address.
+      try { return await env.fetch(url, { headers: { "user-agent": botUa(), ...headers }, redirect: "manual", dispatcher: publicOnlyDispatcher() } as RequestInit); }
       finally { lastAt.set(host, env.now()); }
     };
     const p = chain.then(run, run);

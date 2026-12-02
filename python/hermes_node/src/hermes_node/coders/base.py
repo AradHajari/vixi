@@ -32,6 +32,27 @@ class RunSpec:
     session_id: str | None = None       # resume
     env_extra: dict[str, str] = field(default_factory=dict)   # BYOK key etc., injected into the child only
     timeout_s: float = 1800.0
+    policy: dict[str, Any] = field(default_factory=dict)     # {auto: bool, allow: [str]}: coders/policy.py
+    mcp: dict[str, Any] | None = None   # the Vixi MCP server for this run: {"command": exe, "args": [...]} (coders/mcp_server.py)
+    instructions: str | None = None     # Vixi's helper instructions (system prompt where the agent takes one, else before the prompt)
+
+    def __post_init__(self) -> None:
+        # both go into argv after a flag (`--model X`): a value like "--yolo" would be parsed as a flag of its own
+        for k in ("model", "session_id"):
+            v = getattr(self, k)
+            if v is not None and (not isinstance(v, str) or v.startswith("-")):
+                raise ValueError(f"invalid {k}")
+
+
+HELPER = ("You are working for Vixi, the user's assistant, on the task below. Work autonomously to completion. If you are blocked on a "
+          "decision only the user can make, call the vixi ask_parent tool (don't stop to ask in text); use tell_parent only for milestones. "
+          "For web pages or desktop apps, use your own browser or computer tools if you have them, else vixi_browser or vixi_computer. "
+          "Finish with a short report: what you changed (files), how you verified it, anything left open.")
+
+
+def with_instructions(spec: RunSpec) -> str:
+    """The prompt with Vixi's instructions in front, for agents without a system-prompt flag."""
+    return f"{spec.instructions}\n\n---\n\n{spec.prompt}" if spec.instructions else spec.prompt
 
 
 class KeepAwake:
@@ -88,6 +109,7 @@ class CoderAdapter:
         self.tool_seen: dict[str, dict[str, Any]] = {}
         self.cost_usd: float | None = None   # sum of reported `usage` costs; None = the tool reports none
         self.summary = ""                    # the last whole assistant message (what the delegation card shows)
+        self.session_allow: set[tuple[str, str]] = set()   # (tool, first word) the user allowed for the rest of this run
 
     # ---- events
     async def emit(self, type_: str, **kw: Any) -> None:
@@ -101,29 +123,49 @@ class CoderAdapter:
         if type_ == "usage" and isinstance(kw.get("cost_usd"), (int, float)):
             self.cost_usd = (self.cost_usd or 0.0) + float(kw["cost_usd"])
         elif type_ == "message" and isinstance(kw.get("text"), str) and kw["text"].strip():
-            self.summary = kw["text"].strip()[:2000]
+            self.summary = kw["text"].strip()[:4000]
         if self._emit is not None:
             r = self._emit(ev)
             if asyncio.iscoroutine(r):
                 await r
 
+    mcp_ok = True      # takes the Vixi MCP server for a run (RunSpec.mcp)
+    live = False       # True: send_live() puts a message into the running process (Claude Code stream-json)
+
+    async def send_live(self, text: str) -> bool:
+        """Deliver a user message into the running turn. False: this agent cannot (the caller cancels and resumes instead)."""
+        return False
+
+    def _local(self, kind: str, tool: str, command: str | None, paths: list[str] | None) -> tuple[str, str]:
+        from .policy import decide
+        spec = self.spec or RunSpec(prompt="", cwd=".")
+        key = (tool, (command or "").split(None, 1)[0] if command else "")
+        d, rule = decide(tool, kind=kind, command=command, paths=paths, cwd=spec.cwd, mode=spec.mode, policy=spec.policy)
+        if d == "ask" and key in self.session_allow and not rule.startswith("danger"):
+            return "allow", "allowed for this run"
+        return d, rule
+
     async def ask(self, kind: str, tool: str, title: str, detail: str = "", options: tuple[str, ...] = ("allow_once", "allow_session", "decline"),
-                  policy: str | None = None) -> str:
-        """Emit an approval.request and wait for `resolve()`. Returns the decision. Mode `auto` resolves by policy."""
-        aid = uuid.uuid4().hex[:10]
-        if self.spec and self.spec.mode == "auto":
-            await self.emit("approval.request", id=aid, kind=kind, tool=tool, title=title, detail=detail, options=list(options))
-            await self.emit("approval.resolved", id=aid, decision="allow_once", by="policy")
+                  policy: str | None = None, command: str | None = None, paths: list[str] | None = None) -> str:
+        """Decide locally when the policy can (coders/policy.py; recorded as `approval.auto`), else emit an approval.request and
+        wait for `resolve()`. The danger list always asks, in every mode."""
+        d, rule = self._local(kind, tool, command, paths)
+        if d == "allow":
+            await self.emit("approval.auto", tool=tool, title=clip(title, 160)[0], decision="allow", rule=rule,
+                            **({"detail": clip(detail, 300)[0]} if detail else {}))
             return "allow_once"
+        aid = uuid.uuid4().hex[:10]
         fut: asyncio.Future[str] = asyncio.get_running_loop().create_future()
         self.pending[aid] = fut
         await self.emit("status", state="waiting_approval")
-        await self.emit("approval.request", id=aid, kind=kind, tool=tool, title=title, detail=detail, options=list(options))
+        await self.emit("approval.request", id=aid, kind=kind, tool=tool, title=title, detail=detail, options=list(options), rule=rule)
         try:
             decision = await fut
         finally:
             self.pending.pop(aid, None)
             self.last_message = self.decline_message.pop(aid, "")
+        if decision == "allow_session":
+            self.session_allow.add((tool, (command or "").split(None, 1)[0] if command else ""))
         await self.emit("approval.resolved", id=aid, decision=decision, by="user")
         await self.emit("status", state="running")
         return decision

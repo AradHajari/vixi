@@ -718,6 +718,18 @@ describe("public link", () => {
     expect(html.headers.get("content-disposition")).toMatch(/^attachment/);
   });
 
+  it("never renders what the sandbox sends without a disposition (its own HTML on our origin)", async () => {
+    await edge();
+    live("text/html");
+    await instance("inst-tok-u1", (f, i) => i.reply(f.id, 200, { "content-type": "text/html" }, "<script>alert(1)</script>"));
+    for (const q of ["", "?inline=1"]) {
+      const r = await fetch(`${E.http}/s/${TOK}${q}`);
+      expect(r.headers.get("content-disposition")).toBe("attachment");
+      expect(r.headers.get("content-security-policy")).toBe("sandbox; default-src 'none'");
+      await r.arrayBuffer();
+    }
+  });
+
   it("sends browsers to the page when the link expired or stopped, JSON otherwise", async () => {
     await edge();
     control.links.set(TOK, [410, { error: { code: "expired", message: "This link has expired.", details: { pageUrl: `https://www.test/s/${TOK}` } } }]);
@@ -801,6 +813,23 @@ describe("signed media url", () => {
     expect(req.headers.cookie).toBeUndefined();
     expect(req.headers["x-hermes-user"]).toBe("u1");
     expect((await fetch(E.http + url, { method: "POST" })).status).toBe(405);
+  });
+
+  it("plays media inline but never renders HTML from the sandbox", async () => {
+    await edge();
+    let type = "video/mp4";
+    await instance("inst-tok-u1", (f, i) => i.reply(f.id, 200, { "content-type": type, "content-disposition": "inline" }, "x"));
+    const { url } = await (await mint(`/hermes-cloud/files/${FID}`)).json() as { url: string };
+    const video = await fetch(E.http + url);
+    expect(video.headers.get("content-disposition")).toBe("inline");
+    expect(video.headers.get("content-security-policy")).toBe("sandbox; default-src 'none'");
+    await video.arrayBuffer();
+    for (type of ["text/html", "image/svg+xml", "application/xhtml+xml"]) {
+      const r = await fetch(E.http + url);
+      expect(r.headers.get("content-disposition")).toBe("attachment");
+      expect(r.headers.get("content-security-policy")).toBe("sandbox; default-src 'none'");
+      await r.arrayBuffer();
+    }
   });
 
   it("signs only file bytes and download streams, and rejects tampered or foreign tokens", async () => {

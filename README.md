@@ -16,7 +16,7 @@ your own model keys or Ollama, or use [Vixi Cloud](https://tavix.dev).
 You need Docker with Compose 2.24 or newer (on Windows, use WSL 2) and about 15 GB of free disk space.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/AradHajari/vixi/v0.1.0/deploy/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/AradHajari/vixi/v0.2.0/deploy/install.sh | bash
 ```
 
 The installer asks for a domain and a model key (both optional), creates unique secrets, starts Vixi and prints a one-time
@@ -24,7 +24,7 @@ link to create the owner account. Setting it up takes about a minute; the first 
 domain, Vixi is available only on that computer, at http://localhost:8080. To read the script before you run it:
 
 ```sh
-git clone --branch v0.1.0 --depth 1 https://github.com/AradHajari/vixi && cd vixi/deploy && less install.sh && ./install.sh
+git clone --branch v0.2.0 --depth 1 https://github.com/AradHajari/vixi && cd vixi/deploy && less install.sh && ./install.sh
 ```
 
 Then use `./vixi-ctl.sh status`, `logs`, `backup`, `upgrade` and `doctor` (which also probes live sandbox isolation).

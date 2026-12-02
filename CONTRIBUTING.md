@@ -12,6 +12,24 @@ pnpm --filter "./services/*" typecheck
 pnpm --filter "./services/*" test
 ```
 
+The Python packages (`python/hermes_cloud`, `python/hermes_files`, `python/hermes_node`) each run with
+`pip install -e ".[test]" && pytest`.
+
+To run your own build of the server, build the images from the repository root under one local name and tag, then install
+with `--no-pull` so the installer uses them instead of the published ones:
+
+```sh
+R=vixi-local T=dev
+docker build -f services/control/Dockerfile -t $R/vixi-control:$T .
+docker build -f services/edge/Dockerfile -t $R/vixi-edge:$T .
+docker build -f deploy/web/Dockerfile -t $R/vixi-web:$T .
+docker build -f images/hermes-user/Dockerfile --build-context pkg=python/hermes_cloud -t $R/vixi-user:$T images/hermes-user
+docker build -f images/hermes-files/Dockerfile -t $R/vixi-files:$T python/hermes_files
+docker build -f images/hermes-browser/Dockerfile -t $R/vixi-browser:$T images/hermes-browser
+docker build -f images/hermes-devtools/Dockerfile -t $R/vixi-devtools:$T images/hermes-devtools
+VIXI_REGISTRY=$R deploy/install.sh --dir ~/vixi-dev --version $T --no-pull --non-interactive
+```
+
 Keep pull requests small, add a test for a changed behavior, and never commit secrets or personal data.
 
 ## Sign your commits (DCO)

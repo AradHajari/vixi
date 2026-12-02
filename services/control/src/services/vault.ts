@@ -1,6 +1,6 @@
 // Vault (W3.5): AES-256-GCM envelope. VAULT_MASTER_KEY wraps a random per-user data key; the data key seals items.
 // Values never leave this module except to the user's own instance (internal endpoint) and are never logged.
-import { randomBytes } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
 import { and, desc, eq } from "drizzle-orm";
 import type { Db } from "../db";
 import { vaultItems, vaultKeys } from "../db/schema";
@@ -35,11 +35,12 @@ export class Vault {
 
   async put(userId: string, item: { service: string; name: string; origin?: string | null; kind?: "user" | "system"; values: VaultValues }): Promise<string> {
     const key = await this.dataKey(userId);
-    const [row] = await this.db.insert(vaultItems).values({
-      userId, service: item.service, name: item.name, origin: item.origin ?? null, kind: item.kind ?? "user", ciphertext: "pending",
-    }).returning({ id: vaultItems.id });
-    const id = row!.id;
-    await this.db.update(vaultItems).set({ ciphertext: seal(key, Buffer.from(JSON.stringify(item.values)), `item:${userId}:${id}`) }).where(eq(vaultItems.id, id));
+    // The id is in the seal's associated data, so it is chosen here and the row is written whole.
+    const id = randomUUID();
+    await this.db.insert(vaultItems).values({
+      id, userId, service: item.service, name: item.name, origin: item.origin ?? null, kind: item.kind ?? "user",
+      ciphertext: seal(key, Buffer.from(JSON.stringify(item.values)), `item:${userId}:${id}`),
+    });
     return id;
   }
 

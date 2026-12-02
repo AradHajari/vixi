@@ -290,6 +290,10 @@ TABLE = json.loads(r'''{
    "reach": "self",
    "egress": true
   },
+  "code_run": {
+   "action": "write-internal",
+   "reach": "self"
+  },
   "whatsapp_chats": {
    "action": "read",
    "reach": "self"
@@ -606,6 +610,10 @@ TABLE = json.loads(r'''{
    "action": "read",
    "reach": "self"
   },
+  "marketplace_search": {
+   "action": "read",
+   "reach": "self"
+  },
   "todo_view": {
    "action": "read",
    "reach": "self"
@@ -633,6 +641,21 @@ TABLE = json.loads(r'''{
   "automation_test": {
    "action": "read",
    "reach": "self"
+  },
+  "share_file": {
+   "action": "write-internal",
+   "reach": "self",
+   "rules": [
+    {
+     "when": {
+      "public": [
+       "true"
+      ]
+     },
+     "action": "post",
+     "reach": "external"
+    }
+   ]
   },
   "calendar_create_event": {
    "action": "write-internal",

@@ -107,10 +107,11 @@ export function workflowRoutes(app: FastifyInstance, ctx: Ctx, hooks: AuthHooks)
   });
 
   // ---- runs
-  app.post<P>("/v1/workflows/:id/runs", member, async (req, reply) => {
+  // Dry runs too: their reads are real and run with the workflow's credentials.
+  app.post<P>("/v1/workflows/:id/runs", read, async (req, reply) => {
     const w = await getWorkflow(ctx, orgAuth(req).org.id, pathId(req.params.id, "Workflow"));
     const b = parse(RunBody, req.body);
-    if (b.mode === "live") assertManageWorkflow(callerOf(req), w);
+    assertManageWorkflow(callerOf(req), w);
     const res = await startRun(ctx, w, { payload: b.payload, mode: b.mode, manual: true, triggeredBy: userAuth(req).user.id, actor: `device:${userAuth(req).deviceId}` });
     return startResponse(res, b.mode, reply);
   });
@@ -125,12 +126,12 @@ export function workflowRoutes(app: FastifyInstance, ctx: Ctx, hooks: AuthHooks)
     return r;
   };
   app.get<P>("/v1/runs/:id", read, async (req) => runDto(await loadRun(orgAuth(req).org.id, req.params.id)));
-  app.post<P>("/v1/runs/:id/replay", member, async (req, reply) => {
+  app.post<P>("/v1/runs/:id/replay", read, async (req, reply) => {
     const r = await loadRun(orgAuth(req).org.id, req.params.id);
     const w = await getWorkflow(ctx, r.orgId, r.workflowId);
     const b = parse(ReplayBody, req.body);
     const mode = b.mode ?? r.mode;
-    if (mode === "live") assertManageWorkflow(callerOf(req), w);
+    assertManageWorkflow(callerOf(req), w);
     const res = await startRun(ctx, w, { payload: (r.triggerPayload as Record<string, unknown>) ?? {}, mode, version: r.version, replayOf: r.id, tainted: r.tainted, manual: true, triggeredBy: userAuth(req).user.id, actor: `device:${userAuth(req).deviceId}` });
     return startResponse(res, mode, reply);
   });

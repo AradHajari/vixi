@@ -15,6 +15,7 @@ KIND = {"shellToolCall": ("shell", "command"), "readToolCall": ("read", "read"),
 class CursorAdapter(CoderAdapter):
     agent = "cursor"
     binary = "cursor-agent"
+    mcp_ok = False      # MCP servers only from its own config files (~/.cursor, ~/.gemini): Vixi does not edit those
 
     def argv(self, spec: RunSpec) -> list[str]:
         a = [self.path or "cursor-agent", "-p", "--output-format", "stream-json", "--stream-partial-output"]

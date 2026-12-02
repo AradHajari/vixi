@@ -37,6 +37,8 @@ export interface ProjectsPanelProps {
   collapsedInit?: string[];
   /** No block when there are no projects yet (the sidebar): just the header with its add button. */
   quietEmpty?: boolean;
+  /** Open the Add a project dialog (⌘O pressed outside Code: side.tsx sends /app/code?add=1). */
+  openAdd?: boolean;
 }
 
 export function ProjectsPanel(p: ProjectsPanelProps) {
@@ -62,6 +64,7 @@ export function ProjectsPanel(p: ProjectsPanelProps) {
     };
     window.addEventListener("keydown", h); return () => window.removeEventListener("keydown", h);
   }, []);
+  useEffect(() => { if (p.openAdd) { setDropPath(null); setAdding(true); } }, [p.openAdd]);
   const toggle = (id: string) => setCollapsed((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
 
   const onDrag = (e: DragEvent) => { if (Array.from(e.dataTransfer.types).some((x) => x === "Files" || x === "text/uri-list" || x === "text/plain")) { e.preventDefault(); setDragging(true); } };

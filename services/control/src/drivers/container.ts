@@ -268,7 +268,7 @@ export class ContainerDriver implements InstanceDriver {
         SecurityOpt: ["no-new-privileges"],
         // Never restarted by Docker (see the top of this file): a crashed instance stays exited and wakes cold.
         RestartPolicy: { Name: "no" },
-        // No Runtime: the box's default (vixi-runtime) runs it under gVisor, exactly like a swarm task.
+        // No Runtime: the host's default, like a swarm task (gVisor where the host sets it, deploy/docs/GVISOR.md).
       },
     };
   }

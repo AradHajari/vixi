@@ -10,7 +10,7 @@ import { parse } from "../lib/validate";
 import * as cal from "../services/calendar";
 import { listChanges, undoChange } from "../services/changes";
 
-const CaldavBody = z.object({ serverUrl: z.string().url().max(500).optional(), username: z.string().trim().min(1).max(300), password: z.string().min(1).max(300), label: z.string().max(100).optional() });
+const CaldavBody = z.object({ serverUrl: z.string().url().max(500).refine((u) => u.startsWith("https://"), "The calendar server address must start with https://").optional(), username: z.string().trim().min(1).max(300), password: z.string().min(1).max(300), label: z.string().max(100).optional() });
 const SyncBody = z.object({ calendarIds: z.array(z.string().max(80)).max(100).optional(), force: z.boolean().optional() });
 const ChangesQuery = z.object({ entity: z.enum(["event", "todo", "automation"]).optional(), entityId: z.string().max(200).optional(), sessionId: z.string().max(200).optional(), actor: z.enum(["user", "agent", "automation"]).optional(), limit: z.coerce.number().int().min(1).max(200).optional() });
 

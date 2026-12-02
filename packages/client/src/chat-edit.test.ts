@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  canSendNow, editRefusal, holdSteers, releaseHeld, markSendNow, messagesBefore, nextQueued, queuedSteers, removeSteer, setSteerState, steerItem, steersAfterTurn, storedUserId, withEdited,
+  canSendNow, editRefusal, holdSteers, releaseHeld, markSendNow, messagesBefore, nextQueued, queuedSteers, removeSteer, setSteerState, steerItem, steersAfterTurn, storedUserId, editSteer, steersToKeep, restoreSteers,
 } from "./chat-edit";
 
 const u = (id: string, content: string) => ({ id, role: "user" as const, content });
@@ -85,8 +85,18 @@ describe("steer queue", () => {
     expect(nextQueued(list, "s1")).toBe(q1);
     expect(nextQueued(removeSteer(list, q1.id), "s1")).toBe(q2);
     expect(nextQueued(list, null)).toBeNull();
-    expect(withEdited("", "one")).toBe("one");
-    expect(withEdited("typing  ", "one")).toBe("typing\none");
+  });
+  it("edit in place keeps the item's place in line; emptied, it leaves; the queue waits while one is being edited", () => {
+    const q1 = steerItem("s1", "one", "queued"), q2 = steerItem("s1", "two", "queued"), q3 = steerItem("s1", "three", "queued");
+    let list = editSteer([q1, q2, q3], q2.id, "  two, but shorter ");
+    expect(list.map((x) => x.text)).toEqual(["one", "two, but shorter", "three"]);
+    expect(nextQueued(list, "s1", q2.id)).toBeNull();          // editing: nothing goes until Save or Cancel
+    expect(nextQueued(list, "s1", "other")!.text).toBe("one");
+    expect(nextQueued(list, "s1", steerItem("s2", "x", "queued").id)!.text).toBe("one");
+    list = editSteer(list, q1.id, "   ");
+    expect(list.map((x) => x.text)).toEqual(["two, but shorter", "three"]);
+    const d = steerItem("s1", "with the turn", "delivered");
+    expect(editSteer([d], d.id, "changed")[0]!.text).toBe("with the turn");   // the turn has it: not editable
   });
   it("Send now: the item goes first once the interrupted turn ends, whether it comes back as pending or was already read", () => {
     const q = steerItem("s1", "queued one", "queued"), d = steerItem("s1", "look at the logs", "delivered");
@@ -124,5 +134,17 @@ describe("queuedSteers: an accepted steer leaves the queue", () => {
     const d = steerItem("s2", "other", "queued");
     expect(queuedSteers([a, b, c, d], "s1").map((x) => x.text)).toEqual(["two", "three"]);
     expect(queuedSteers([a, b], null)).toEqual([]);
+  });
+});
+
+describe("the queue survives a reload", () => {
+  it("keeps queued and held items, drops what is with the turn, and reads back only well-formed items", () => {
+    const q = steerItem("s1", "next", "queued"), h = { ...steerItem("s1", "held one", "queued"), state: "held" as const };
+    const kept = steersToKeep([q, h, steerItem("s1", "sending"), steerItem("s1", "d", "delivered"), steerItem("s1", "i", "interrupting")]);
+    expect(kept.map((x) => x.text)).toEqual(["next", "held one"]);
+    const back = restoreSteers(JSON.parse(JSON.stringify(kept)));
+    expect(back).toEqual(kept);
+    expect(restoreSteers(null)).toEqual([]);
+    expect(restoreSteers([{ id: "a", sessionId: "s", text: "x", state: "sending" }, { id: 1, sessionId: "s", text: "x", state: "queued" }, { id: "b", sessionId: "s", text: " ", state: "queued" }])).toEqual([]);
   });
 });

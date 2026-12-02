@@ -96,12 +96,17 @@ async def test_codex_approval_maps_decisions():
     assert await t == {"decision": "decline"}
 
 
-async def test_auto_mode_resolves_by_policy():
+async def test_auto_mode_resolves_by_policy_but_danger_asks():
     ad = CodexAdapter(path="/bin/true")
     evs, emit = collector()
     ad._emit, ad.spec = emit, RunSpec(prompt="x", cwd="/w", mode="auto")
-    assert await ad.ask("command", "shell", "t") == "allow_once"
-    assert evs[-1]["by"] == "policy" and not ad.pending
+    assert await ad.ask("command", "shell", "t", command="npm test") == "allow_once"
+    assert evs[-1]["type"] == "approval.auto" and evs[-1]["rule"] == "auto mode" and not ad.pending
+    t = asyncio.ensure_future(ad.ask("command", "shell", "t", command="git push origin main"))
+    await asyncio.sleep(0.05)
+    assert evs[-1]["type"] == "approval.request" and evs[-1]["rule"] == "danger: git push" and ad.pending
+    ad.resolve(evs[-1]["id"], "decline")
+    assert await t == "decline"
 
 
 async def test_cursor_and_agy_and_opencode():

@@ -20,6 +20,7 @@ POLICY = {"ask": ("on-request", "workspace-write"), "accept_edits": ("on-request
 class CodexAdapter(CoderAdapter):
     agent = "codex"
     binary = "codex"
+    live = True          # `turn/steer` adds a message to the running turn; after the turn it is refused, and the host resumes
 
     def argv(self, spec: RunSpec) -> list[str]:
         return [self.path or "codex", "app-server"]
@@ -34,6 +35,10 @@ class CodexAdapter(CoderAdapter):
         await self.peer.notify("initialized")
         pol, sandbox = POLICY.get(spec.mode, POLICY["accept_edits"])
         params: dict[str, Any] = {"cwd": spec.cwd, "approvalPolicy": pol, "sandbox": sandbox}
+        if spec.mcp:     # the same override `-c mcp_servers.vixi.command=...` makes, without touching ~/.codex/config.toml
+            params["config"] = {"mcp_servers": {"vixi": {"command": spec.mcp["command"], "args": list(spec.mcp.get("args") or [])}}}
+        if spec.instructions:
+            params["developerInstructions"] = spec.instructions
         if spec.model:
             params["model"] = spec.model
         if spec.session_id:
@@ -45,7 +50,8 @@ class CodexAdapter(CoderAdapter):
         self.session_id = self.thread_id
         self.model = (r or {}).get("model") or spec.model
         await self.emit("run.started", model=self.model, cwd=spec.cwd, session_id=self.session_id, version=None, mode=spec.mode)
-        await self.peer.call("turn/start", {"threadId": self.thread_id, "input": [{"type": "text", "text": spec.prompt}]}, 60)
+        t = await self.peer.call("turn/start", {"threadId": self.thread_id, "input": [{"type": "text", "text": spec.prompt}]}, 60)
+        self.turn_id = ((t or {}).get("turn") or {}).get("id")
         waiters = [asyncio.ensure_future(self.done.wait()), asyncio.ensure_future(self.peer.closed.wait())]
         await asyncio.wait(waiters, return_when=asyncio.FIRST_COMPLETED)
         for w in waiters:
@@ -55,6 +61,15 @@ class CodexAdapter(CoderAdapter):
             self.outcome = "failed"
             await self.emit("error", code="crash", message=clip(err.strip().splitlines()[-1] if err.strip() else "codex app-server ended", 300)[0], retryable=True)
         self.peer.stop()
+
+    async def send_live(self, text: str) -> bool:
+        if not getattr(self, "turn_id", None) or self.done.is_set() or self.peer.closed.is_set():
+            return False
+        try:
+            await self.peer.call("turn/steer", {"threadId": self.thread_id, "expectedTurnId": self.turn_id, "input": [{"type": "text", "text": text}]}, 15)
+            return True
+        except (RuntimeError, asyncio.TimeoutError):      # the turn just ended (-32600): the host resumes instead
+            return False
 
     async def cancel(self) -> None:
         try:
@@ -68,13 +83,21 @@ class CodexAdapter(CoderAdapter):
     async def on_request(self, method: str, p: dict[str, Any], _id: Any) -> Any:
         if method == "item/commandExecution/requestApproval":
             cmd = p.get("command") or ""
-            d = await self.ask("command", "shell", "Run a command", cmd if isinstance(cmd, str) else " ".join(cmd))
+            cmd = cmd if isinstance(cmd, str) else " ".join(cmd)
+            d = await self.ask("command", "shell", "Run a command", cmd, command=cmd)
             return {"decision": {"allow_once": "accept", "allow_session": "acceptForSession"}.get(d, "decline")}
         if method == "item/fileChange/requestApproval":
-            d = await self.ask("file_change", "apply_patch", "Change files", clip(p.get("reason") or "", 300)[0])
+            paths = (self.tool_seen.get(p.get("itemId", "")) or {}).get("paths")
+            if p.get("grantRoot"):
+                paths = [p["grantRoot"]]         # write access to a whole folder: judged by that folder
+            d = await self.ask("file_change", "apply_patch", "Change files", clip(p.get("reason") or "", 300)[0], paths=paths)
             return {"decision": {"allow_once": "accept", "allow_session": "acceptForSession"}.get(d, "decline")}
         if method in ("applyPatchApproval", "execCommandApproval"):
-            d = await self.ask("command" if method[0] == "e" else "file_change", method, "Approve", "")
+            cmd = p.get("command")
+            cmd = " ".join(cmd) if isinstance(cmd, list) else cmd if isinstance(cmd, str) else None
+            paths = list((p.get("fileChanges") or {}).keys()) or None
+            d = await self.ask("command" if method[0] == "e" else "file_change", "shell" if method[0] == "e" else "apply_patch", "Approve", cmd or "",
+                               command=cmd, paths=paths)
             return {"decision": {"allow_once": "approved", "allow_session": "approved_for_session"}.get(d, "denied")}
         if method == "item/permissions/requestApproval":
             d = await self.ask("permission", "permissions", "More access requested", clip(str(p.get("reason") or ""), 300)[0])
@@ -82,6 +105,12 @@ class CodexAdapter(CoderAdapter):
         if method == "item/tool/requestUserInput":
             return {"answers": {}}
         if method == "mcpServer/elicitation/request":
+            meta = p.get("_meta") if isinstance(p.get("_meta"), dict) else {}
+            if meta.get("codex_approval_kind") == "mcp_tool_call":     # "may this MCP tool run?": the same policy as any tool
+                name = str(meta.get("tool_name") or meta.get("toolName") or p.get("message") or "")
+                tool = f"mcp__{p.get('serverName') or 'mcp'}__{name}"
+                d = await self.ask("permission", tool, clip(p.get("message") or "Use an MCP tool", 160)[0])
+                return {"action": "accept", "content": {}} if d != "decline" else {"action": "decline"}
             return {"action": "decline"}
         raise RuntimeError(f"unsupported request {method}")
 
@@ -148,6 +177,7 @@ class CodexAdapter(CoderAdapter):
                 await self.emit("tool.finished", id=iid, ok=ok, output=it.get("aggregatedOutput") or "", exit_code=it.get("exitCode"))
         elif t == "fileChange":
             if started:
+                self.tool_seen[iid] = {"paths": [c.get("path", "") for c in it.get("changes") or [] if isinstance(c, dict)]}
                 await self.emit("tool.started", id=iid, name="apply_patch", kind="edit", title="Edit files", input={})
             else:
                 for c in it.get("changes") or []:

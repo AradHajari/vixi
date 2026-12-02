@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Vixi self-host installer (Linux and macOS).
-#   curl -fsSL https://raw.githubusercontent.com/AradHajari/vixi/v0.1.0/deploy/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/AradHajari/vixi/v0.2.0/deploy/install.sh | bash
 #   ./install.sh --non-interactive --domain vixi.example.com
 #
 # Safe to run again: an existing .env and everything in it is kept. Nothing here installs Docker or changes the firewall.
@@ -14,11 +14,12 @@ Usage: install.sh [options]
   --port PORT          local port when there is no domain (default 8080)
   --profiles LIST      optional parts: files,browser,ollama (default: files,browser; "none" = core only)
   --gvisor             run sandboxes on the gVisor network layout (Linux, see docs/GVISOR.md)
-  --version TAG        release to install (default v0.1.0)
+  --version TAG        release to install (default v0.2.0)
   --non-interactive    never ask; provider keys come from OPENAI_API_KEY, ANTHROPIC_API_KEY, GEMINI_API_KEY,
                        OPENROUTER_API_KEY, or OLLAMA_BASE_URL with OLLAMA_MODEL, or are added later in the setup wizard
   --env-only           write .env and stop (for Coolify, Dokploy and similar); pulls only the control image
   --no-start           write .env and pull the images, but do not start anything
+  --no-pull            use images already on this machine (VIXI_REGISTRY and --version name your own local build)
 USAGE
 }
 
@@ -69,6 +70,11 @@ check_docker() {
   v=${v#v}; major=${v%%.*}; minor=${v#*.}; minor=${minor%%.*}
   [[ "$major" =~ ^[0-9]+$ && "$minor" =~ ^[0-9]+$ ]] || die "cannot read the Docker Compose version: $v"
   if [ "$major" -lt 2 ] || { [ "$major" -eq 2 ] && [ "$minor" -lt 24 ]; }; then die "Docker Compose 2.24 or newer is required (found $v)"; fi
+}
+
+get_image() { # image: pull it, or with --no-pull require a local copy
+  if [ "$PULL" = 1 ]; then docker pull -q "$1" >/dev/null || die "could not pull $1"
+  else docker image inspect "$1" >/dev/null 2>&1 || die "$1 is not on this machine (--no-pull)"; fi
 }
 
 # The kit's files for this release, when the script was piped from curl.
@@ -212,8 +218,8 @@ choose_settings() {
 main() {
   set -euo pipefail
   umask 077
-  VERSION=${VIXI_VERSION:-v0.1.0}; REGISTRY=${VIXI_REGISTRY:-ghcr.io/aradhajari}; PROJECT=${VIXI_PROJECT:-vixi}
-  DIR=""; DOMAIN=""; PUBLIC_URL=""; PORT=8080; PROFILES=files,browser; GVISOR=0; INTERACTIVE=1; ENV_ONLY=0; START=1
+  VERSION=${VIXI_VERSION:-v0.2.0}; REGISTRY=${VIXI_REGISTRY:-ghcr.io/aradhajari}; PROJECT=${VIXI_PROJECT:-vixi}
+  DIR=""; DOMAIN=""; PUBLIC_URL=""; PORT=8080; PROFILES=files,browser; GVISOR=0; INTERACTIVE=1; ENV_ONLY=0; START=1; PULL=1
   while [ $# -gt 0 ]; do
     case "$1" in
       --dir|--domain|--public-url|--port|--profiles|--version)
@@ -227,6 +233,7 @@ main() {
       --non-interactive) INTERACTIVE=0; shift ;;
       --env-only) ENV_ONLY=1; shift ;;
       --no-start) START=0; shift ;;
+      --no-pull) PULL=0; shift ;;
       -h|--help) usage; exit 0 ;;
       *) usage >&2; die "unknown option: $1" ;;
     esac
@@ -255,14 +262,14 @@ main() {
     chmod 600 "$ENV_FILE"
     VERSION=$(env_get VIXI_VERSION); REGISTRY=$(env_get VIXI_REGISTRY); PUBLIC_URL=$(env_get PUBLIC_URL)
     CONTROL_IMAGE="$REGISTRY/vixi-control:$VERSION"
-    docker pull -q "$CONTROL_IMAGE" >/dev/null || die "could not pull $CONTROL_IMAGE"
+    get_image "$CONTROL_IMAGE"
     keys_match "$(env_get JWT_PRIVATE_KEY)" "$(env_get JWT_PUBLIC_KEYS)" ||
       die "JWT_PRIVATE_KEY and JWT_PUBLIC_KEYS in .env are missing or do not match. Restore .env from a backup; nothing was changed."
   else
     choose_settings
     CONTROL_IMAGE="$REGISTRY/vixi-control:$VERSION"
-    say "Pulling $CONTROL_IMAGE ..."
-    docker pull -q "$CONTROL_IMAGE" >/dev/null || die "could not pull $CONTROL_IMAGE"
+    say "Getting $CONTROL_IMAGE ..."
+    get_image "$CONTROL_IMAGE"
     write_env
     say "Wrote $ENV_FILE (only you can read it). Keep a copy somewhere safe."
   fi
@@ -270,9 +277,11 @@ main() {
 
   cd "$DIR"
   docker compose config -q || die "the compose configuration is not valid"
-  say "Pulling images (several GB the first time) ..."
-  docker compose pull -q
-  docker pull -q "$REGISTRY/vixi-user:$VERSION" >/dev/null || die "could not pull the sandbox image"
+  if [ "$PULL" = 1 ]; then
+    say "Pulling images (several GB the first time) ..."
+    docker compose pull -q
+  fi
+  get_image "$REGISTRY/vixi-user:$VERSION"
   if [ "$START" = 0 ]; then say "Ready. Start it with: cd $DIR && ./vixi-ctl.sh up"; exit 0; fi
 
   say "Starting Vixi ..."

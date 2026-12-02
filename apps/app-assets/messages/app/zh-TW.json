@@ -1115,16 +1115,17 @@
         "steerFiles": "檔案需在 Vixi 完成後傳送。現在只傳送文字，或稍候。",
         "steerPlaceholder": "在 Vixi 工作時補充內容…",
         "sendNowTitle": "立即傳送。Vixi 會在目前步驟後停止，不再執行任何操作，並立刻回覆你。",
-        "steerHint": "Enter：Vixi 會在目前步驟後讀取 · Esc 停止",
         "steerInterrupting": "正在停止目前回合以傳送此訊息…",
         "steerNext": "下一則傳送",
-        "nextStep": "下一步時",
-        "nextStepTitle": "讓 Vixi 在目前步驟後讀取",
         "sendNowLater": "Vixi 還沒開始，會盡快傳送。",
         "steerHeld": "未傳送。你停止了 Vixi。",
         "heldSendTitle": "作為新訊息立即傳送給 Vixi",
         "discard": "捨棄",
-        "steerWaitingOk": "正在等待你先核准"
+        "steerWaitingOk": "正在等待你先核准",
+        "queueHint": "Enter：Vixi 完成後傳送 · {now}：立即傳送 · Esc：停止",
+        "queueTitle": "加入佇列。Vixi 完成後傳送。",
+        "save": "儲存",
+        "editQueued": "編輯佇列中的訊息"
       },
       "model": {
         "label": "模型",
@@ -1396,6 +1397,62 @@
         "limitDefault": "預設 ({at})",
         "limitThisChat": "目前對話 ({at})",
         "limitFailed": "無法更新摘要門檻。"
+      },
+      "world": {
+        "googleMaps": "Google 地圖",
+        "appleMaps": "Apple 地圖",
+        "transitTitle": "{duration} · {depart}–{arrive}",
+        "transfers": "{count, plural, =0 {不需轉乘} other {轉乘 # 次}}",
+        "walkMin": "步行 {m} 分鐘",
+        "minutes": "{m} 分鐘",
+        "toward": "往 {place}",
+        "stops": "{count, plural, other {# 站}}",
+        "schedules": "時刻表來自 {source}，即時誤點可能不同",
+        "legs": "行程分段",
+        "open": "營業中",
+        "closed": "已打烊",
+        "listingsTitle": "{count, plural, other {# 則刊登}}",
+        "median": "中位價 {price}",
+        "queryNear": "{place}附近的{query}",
+        "kmApprox": "約 {km} 公里",
+        "underNew": "比新品便宜 {pct}%",
+        "newPrice": "新品：{price}",
+        "newAt": "{store} 新品：{price}",
+        "moreFlags": "另有 {count} 則",
+        "noListings": "沒有符合的刊登。",
+        "shipping": "運費 +{price}",
+        "sourcesLabel": "Vixi 搜尋的地方",
+        "legMode": {
+          "bus": "公車",
+          "subway": "捷運",
+          "tram": "輕軌",
+          "rail": "火車",
+          "ferry": "渡輪",
+          "cable": "纜車",
+          "transit": "大眾運輸",
+          "walk": "步行"
+        },
+        "status": {
+          "no_browser": "需要你的瀏覽器",
+          "browser_offline": "瀏覽器離線",
+          "login_required": "需要登入",
+          "blocked": "被封鎖",
+          "error": "未載入",
+          "skipped": "已略過"
+        },
+        "cond": {
+          "new": "全新",
+          "open_box": "開箱品",
+          "like_new": "近全新",
+          "refurbished": "整新",
+          "excellent": "極佳",
+          "very_good": "很好",
+          "good": "良好",
+          "used": "二手",
+          "fair": "普通",
+          "poor": "較差",
+          "for_parts": "僅供零件"
+        }
       }
     },
     "computers": {
@@ -4268,6 +4325,10 @@
         "close": "關閉",
         "newChat": "新聊天",
         "recent": "最近"
+      },
+      "rail": {
+        "chats": "聊天",
+        "code": "程式碼"
       }
     },
     "payments": {

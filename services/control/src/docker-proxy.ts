@@ -52,7 +52,8 @@ const USER_SVC = /^hermes-u-[0-9a-f]{12}$/;
 const USER_VOL = /^hermes-user-[a-z0-9]{6,64}$/;
 const JOB_SVC = /^(?:purge-hermes-user-[a-z0-9]{6,64}-w?\d{1,3}|hermes-(?:volumes|du)-[a-z0-9]{1,16})$/;
 /** Instance env that only a local runc stack may set: VIXI_RUNTIME picks the runtime, HERMES_NPROC_LIMIT drops the image's
- *  1024-process ceiling (docs/perf/user-limits.md #2). Behind this proxy every instance runs under gVisor, with that ceiling. */
+ *  1024-process ceiling (docs/perf/user-limits.md #2). Behind this proxy an instance runs under the host's default runtime
+ *  (gVisor on the hosted service and with deploy/docker-compose.gvisor.yml; plain runc otherwise), with that ceiling. */
 const DENIED_ENV = ["VIXI_RUNTIME", "HERMES_NPROC_LIMIT"];
 const SHARED_VOLS: Record<string, RegExp> = { "/opt/browser": /^hermes-browser-[A-Za-z0-9._-]{1,64}$/, "/opt/devtools": /^hermes-devtools-[A-Za-z0-9._-]{1,64}$/ };
 const deniedEnv = (o: ProxyOptions) => DENIED_ENV.filter((n) => !(n === "HERMES_NPROC_LIMIT" && o.allowNprocLimit));
@@ -151,7 +152,7 @@ export function checkUserContainer(body: J, name: string, o: ProxyOptions) {
   if (body.StopTimeout !== undefined && !(Number.isInteger(body.StopTimeout) && body.StopTimeout >= 0 && body.StopTimeout <= 75)) throw new Denied("StopTimeout must be 0-75");
   const h = body.HostConfig;
   if (!isObj(h)) throw new Denied("HostConfig missing");
-  // No Runtime (the box's default selector runs it under gVisor), no Privileged, Binds, Devices, PortBindings, ExtraHosts, ...
+  // No Runtime (the host's default: gVisor where it is set up), no Privileged, Binds, Devices, PortBindings, ExtraHosts, ...
   onlyKeys(h, ["NetworkMode", "Mounts", "Memory", "MemoryReservation", "NanoCpus", "PidsLimit", "CapDrop", "CapAdd", "SecurityOpt", "RestartPolicy"], "HostConfig");
   if (h.NetworkMode !== `container:hermes-n-${name.slice("hermes-u-".length)}`) throw new Denied("NetworkMode must be the container's own holder");
   checkMounts(h.Mounts, name);

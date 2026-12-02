@@ -15,7 +15,7 @@ def _env(monkeypatch):
 @pytest.mark.parametrize("url", [
     "https://app.tavix.dev/settings", "app-staging.vixi.example/app", "HTTPS://API.TAVIX.DEV/v1/me", "https://edge.tavix.dev./x",
     "wss://edge-staging.vixi.example/v1/tunnel", "https://user:pw@app.tavix.dev:443/", "https://api.example-vixi.test/v1",
-    "https://work.tavix.dev/", "https://admin-staging.vixi.example/"])
+    "https://work.tavix.dev/", "https://admin-staging.vixi.example/", "https://app%2etavix%2Edev/settings"])
 def test_own_urls_are_refused_for_open_and_navigate(url):
     for tool in ("user_browser_open", "user_browser_navigate"):
         msg = own_origin.refusal(tool, {"url": url})
@@ -60,3 +60,7 @@ def test_the_tool_never_reaches_the_browser_and_a_result_from_an_app_tab_is_with
 def test_refusal_says_not_to_retry_and_where_public_pages_can_be_tested():
     msg = own_origin.refusal("user_browser_open", {"url": "https://app.tavix.dev/"})
     assert "do not retry" in msg.lower() and "computer_use" in msg and 'browser: "vixi-chrome"' in msg
+
+
+def test_percent_encoded_host_in_a_script_is_refused():
+    assert own_origin.refusal("browser_exec", {"code": "page.goto('https://app%2etavix%2edev/settings')"})

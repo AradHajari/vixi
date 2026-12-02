@@ -713,6 +713,23 @@ class Store:
             if run:
                 self.emit_run(run, member=self.get_member(m["run_id"], member_id))
 
+    def member_usage(self, member_id: str, *, run_id: str | None = None, cost_usd: float | None = None,
+                     input_tokens: int | None = None, output_tokens: int | None = None) -> None:
+        """Live totals of an external coding agent (its own subscription): shown on its row, never added to the run's
+        Vixi spend (``add_spend``), so a long Claude Code run cannot trip the run budget or inflate Vixi's cost."""
+        m = self.get_member(run_id, member_id) if run_id else self.find_member(member_id)
+        if m is None:
+            return
+        sets, args = ["updated_at=?"], [_now()]
+        for col, v in (("cost_usd", cost_usd), ("input_tokens", input_tokens), ("output_tokens", output_tokens)):
+            if v is not None:
+                sets.append(f"{col}=?"); args.append(v)
+        with self.tx() as c:
+            c.execute(f"UPDATE members SET {', '.join(sets)} WHERE run_id=? AND id=?", (*args, m["run_id"], member_id))
+        run = self.get_run(m["run_id"])
+        if run:
+            self.emit_run(run, member=self.get_member(m["run_id"], member_id))
+
     @staticmethod
     def waiting_value(waiting_on: Any) -> dict[str, Any] | None:
         """``{kind, detail?, until?}`` (§14.3 ``waiting_on``) checked and bounded; None for None / empty."""
@@ -1644,8 +1661,12 @@ class Store:
         left with interrupted members and nothing active get ``interrupted`` and a notice. Returns the run ids."""
         now = _now()
         with self.tx() as c:
+            # A durable coding run (coder_bg: kv coder_run:<id>, "durable": true) runs on the user's computer, not in the
+            # gateway: it outlives the restart, and the new gateway follows it again (coder_bg.reattach_all).
             rows = c.execute("SELECT run_id, id FROM members WHERE kind='child' AND status IN "
-                             "('queued','running','waiting') AND COALESCE(gw_boot,'')!=?", (current_boot,)).fetchall()
+                             "('queued','running','waiting') AND COALESCE(gw_boot,'')!=? AND NOT (id LIKE 'coder:%' AND "
+                             "EXISTS (SELECT 1 FROM kv WHERE kv.key='coder_run:' || members.id AND "
+                             "json_extract(kv.value, '$.durable') IN (1, 'true')))", (current_boot,)).fetchall()
             runs = sorted({r[0] for r in rows})
             for r in rows:
                 c.execute("UPDATE members SET status=CASE WHEN stop_requested THEN 'stopped' ELSE 'interrupted' END, "

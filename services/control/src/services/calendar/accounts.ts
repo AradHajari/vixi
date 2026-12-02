@@ -6,6 +6,7 @@ import type { Ctx } from "../../context";
 import { calAccounts, calCalendars, connections } from "../../db/schema";
 import { CHANNEL_PREFIX } from "../../lib/events";
 import { HttpError } from "../../lib/errors";
+import { assertPublicUrl, publicOnlyDispatcher } from "../../lib/ssrf";
 import { isUuid } from "../../lib/validate";
 import { findDef, freshOAuthValues } from "../connections";
 import { CaldavCalendar, type CaldavCreds } from "./providers/caldav";
@@ -52,6 +53,15 @@ export function tokenFn(ctx: Ctx, userId: string, connectionId: string): TokenFn
   };
 }
 
+/** CalDAV servers are user-supplied: every request (discovery hops and the hrefs servers answer with included) must go
+ *  to a public https address, checked again at connect time. Redirects come back to tsdav, which follows them through here. */
+export function caldavFetch(ctx: Ctx): typeof fetch {
+  return (async (input: Parameters<typeof fetch>[0], init?: RequestInit) => {
+    await assertPublicUrl(ctx, String(input instanceof Request ? input.url : input), "The calendar server address");
+    return ctx.fetch(input, { ...init, redirect: "manual", dispatcher: publicOnlyDispatcher() } as RequestInit);
+  }) as typeof fetch;
+}
+
 /** The adapter for a calendar's account. */
 export async function adapterFor(ctx: Ctx, a: AccountRow, c: CalendarRow): Promise<ProviderAdapter> {
   switch (a.provider) {
@@ -63,7 +73,7 @@ export async function adapterFor(ctx: Ctx, a: AccountRow, c: CalendarRow): Promi
       const item = itemId ? await ctx.vault.get(a.userId, itemId, { kinds: ["user"] }).catch(() => null) : null;
       if (!item) throw new ProviderAuthError("CalDAV login missing", "needs_auth");
       const creds: CaldavCreds = { serverUrl: item.values.server_url ?? "", username: item.values.username ?? "", password: item.values.password ?? "" };
-      return new CaldavCalendar(ctx.fetch, creds, () => new Date(ctx.clock.now()));
+      return new CaldavCalendar(caldavFetch(ctx), creds, () => new Date(ctx.clock.now()));
     }
     default: throw new HttpError(400, "invalid", `${a.provider} calendars are read-only here`);
   }
@@ -195,7 +205,7 @@ export async function markAccountError(ctx: Ctx, accountId: string, e: unknown) 
 /** Adds a CalDAV account (iCloud preset when serverUrl is omitted); stores the login in the vault. */
 export async function addCaldavAccount(ctx: Ctx, userId: string, b: { serverUrl?: string; username: string; password: string; label?: string }) {
   const serverUrl = (b.serverUrl ?? "https://caldav.icloud.com").replace(/\/$/, "");
-  const adapter = new CaldavCalendar(ctx.fetch, { serverUrl, username: b.username, password: b.password }, () => new Date(ctx.clock.now()));
+  const adapter = new CaldavCalendar(caldavFetch(ctx), { serverUrl, username: b.username, password: b.password }, () => new Date(ctx.clock.now()));
   await adapter.listCalendars().catch((e) => { throw new HttpError(400, "invalid", e instanceof ProviderAuthError ? "That Apple ID or app-specific password didn't work." : "Couldn't reach that calendar server."); });
   const vaultItemId = await ctx.vault.put(userId, { service: "caldav", name: b.label ?? b.username, values: { server_url: serverUrl, username: b.username, password: b.password } });
   const key = `${serverUrl}|${b.username.toLowerCase()}`;

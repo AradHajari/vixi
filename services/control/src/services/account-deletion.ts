@@ -27,7 +27,7 @@ import { findDef, revokeCredential } from "./connections";
 import { LITELLM_SERVICE } from "./litellm";
 import { writeAudit, raiseAlert } from "./audit";
 import { DELETED_DOMAIN } from "../lib/auth";
-import { assertOwnerMayLeave } from "./self-hosted";
+import { assertOwnerMayLeave, lockSetup } from "./self-hosted";
 import { upsertSubscription } from "@closed";
 import { deleteExports } from "./account-export";
 import { purgeUserBackups } from "./backup-purge";
@@ -336,6 +336,8 @@ async function deleteAccountLocked(ctx: Ctx, user: UserRow, actor: string, o: { 
 
   const targets = await cascadeTargets(ctx);
   await ctx.db.transaction(async (tx) => {
+    // Again under the lock sign-ups take: one that landed since the first check keeps the owner.
+    if (ctx.env.SELF_HOSTED) { await lockSetup(tx); await assertOwnerMayLeave(ctx, userId, tx); }
     for (const d of await tx.select({ id: devices.id }).from(devices).where(eq(devices.userId, userId))) devs.add(d.id);
     // Tables can reference each other without cascade, so retry failed deletes after the others have gone.
     let pending = targets;

@@ -1118,13 +1118,14 @@
         "steerFiles": "फ़ाइलें Vixi के पूरा करने के बाद भेजी जा सकती हैं। अभी सिर्फ़ टेक्स्ट भेजें या रुकें।",
         "steerPlaceholder": "Vixi के काम करते समय कुछ जोड़ें…",
         "sendNowTitle": "अभी भेजें। Vixi मौजूदा चरण के बाद रुक जाएगा, आगे कुछ नहीं चलाएगा और तुरंत जवाब देगा।",
-        "steerHint": "Enter: Vixi इसे मौजूदा चरण के बाद पढ़ेगा · रोकने के लिए Esc",
         "steerInterrupting": "इसे भेजने के लिए मौजूदा टर्न रोका जा रहा है…",
         "steerNext": "अगला भेजा जाएगा",
-        "nextStep": "अगले चरण पर",
-        "nextStepTitle": "Vixi को इसे मौजूदा चरण के बाद पढ़ने दें",
         "sendNowLater": "Vixi ने अभी शुरू नहीं किया है। यह जितनी जल्दी हो सके भेजा जाएगा।",
-        "steerWaitingOk": "पहले आपकी मंज़ूरी का इंतज़ार है"
+        "steerWaitingOk": "पहले आपकी मंज़ूरी का इंतज़ार है",
+        "queueHint": "Enter: Vixi के पूरा करने पर भेजें · {now}: अभी भेजें · Esc: रोकें",
+        "queueTitle": "कतार में जोड़ें। Vixi के पूरा करने पर भेजा जाएगा।",
+        "save": "सहेजें",
+        "editQueued": "कतार में रखा संदेश संपादित करें"
       },
       "model": {
         "label": "मॉडल",
@@ -1396,6 +1397,62 @@
         "limitDefault": "डिफ़ॉल्ट ({at})",
         "limitThisChat": "यह चैट ({at})",
         "limitFailed": "सारांश सीमा अपडेट नहीं की जा सकी।"
+      },
+      "world": {
+        "googleMaps": "Google मैप्स",
+        "appleMaps": "Apple मैप्स",
+        "transitTitle": "{duration} · {depart}–{arrive}",
+        "transfers": "{count, plural, =0 {कोई बदलाव नहीं} one {# बदलाव} other {# बदलाव}}",
+        "walkMin": "{m} मिनट पैदल",
+        "minutes": "{m} मिनट",
+        "toward": "{place} की ओर",
+        "stops": "{count, plural, one {# स्टॉप} other {# स्टॉप}}",
+        "schedules": "{source} की समय-सारिणी; लाइव देरी अलग हो सकती है",
+        "legs": "यात्रा के हिस्से",
+        "open": "खुला",
+        "closed": "बंद",
+        "listingsTitle": "{count, plural, one {# लिस्टिंग} other {# लिस्टिंग}}",
+        "median": "माध्यिका {price}",
+        "queryNear": "{place} के पास {query}",
+        "kmApprox": "~{km} किमी",
+        "underNew": "नए से {pct}% सस्ता",
+        "newPrice": "नया: {price}",
+        "newAt": "{store} पर नया: {price}",
+        "moreFlags": "+{count} और",
+        "noListings": "कोई मिलती लिस्टिंग नहीं।",
+        "shipping": "+{price} शिपिंग",
+        "sourcesLabel": "Vixi ने कहाँ देखा",
+        "legMode": {
+          "bus": "बस",
+          "subway": "मेट्रो",
+          "tram": "ट्राम",
+          "rail": "ट्रेन",
+          "ferry": "फ़ेरी",
+          "cable": "केबल कार",
+          "transit": "सार्वजनिक परिवहन",
+          "walk": "पैदल"
+        },
+        "status": {
+          "no_browser": "आपका ब्राउज़र चाहिए",
+          "browser_offline": "ब्राउज़र ऑफ़लाइन",
+          "login_required": "साइन इन ज़रूरी",
+          "blocked": "ब्लॉक",
+          "error": "लोड नहीं हुआ",
+          "skipped": "छोड़ा गया"
+        },
+        "cond": {
+          "new": "नया",
+          "open_box": "खुला बॉक्स",
+          "like_new": "नए जैसा",
+          "refurbished": "रीफ़र्बिश्ड",
+          "excellent": "उत्कृष्ट",
+          "very_good": "बहुत अच्छा",
+          "good": "अच्छा",
+          "used": "पुराना",
+          "fair": "ठीक-ठाक",
+          "poor": "खराब",
+          "for_parts": "पुर्ज़ों के लिए"
+        }
       }
     },
     "computers": {
@@ -4268,6 +4325,10 @@
         "close": "बंद करें",
         "newChat": "नई चैट",
         "recent": "हाल की"
+      },
+      "rail": {
+        "chats": "चैट",
+        "code": "कोड"
       }
     },
     "payments": {

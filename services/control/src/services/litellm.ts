@@ -10,7 +10,7 @@ import { planState, users } from "../db/schema";
 import postgres from "postgres";
 import { upstream } from "../lib/errors";
 import { selfHosted } from "../lib/server-identity";
-import { modelGrant, type ModelGrant } from "./plan";
+import { AI_OFF_GRANT, baseGrantId, modelGrant, type ModelGrant } from "./plan";
 import type { Vault } from "./vault";
 
 export const LITELLM_SERVICE = "litellm";
@@ -29,7 +29,8 @@ export function planLimitUsd(ctx: Pick<Base, "env">, plan: PlanId): number | nul
 /** The key budget a grant carries: the personal plan's daily allowance; null for an org grant (the org team budget). */
 export function grantBudgetUsd(ctx: Pick<Base, "env">, g: ModelGrant): number | null {
   if (g.orgId) return null;
-  return planLimitUsd(ctx, (PLAN_IDS as readonly string[]).includes(g.id) ? (g.id as PlanId) : "free");
+  const id = baseGrantId(g.id);
+  return planLimitUsd(ctx, (PLAN_IDS as readonly string[]).includes(id) ? (id as PlanId) : "free");
 }
 
 /**
@@ -47,7 +48,8 @@ export function grantBudgetUsd(ctx: Pick<Base, "env">, g: ModelGrant): number | 
 export const PLAN_MAX_PARALLEL_REQUESTS: Record<PlanId, number> = { free: 16, plus: 28, pro: 32 };
 export function grantMaxParallel(g: ModelGrant): number | null {
   if (g.orgId || selfHosted) return null;
-  return PLAN_MAX_PARALLEL_REQUESTS[(PLAN_IDS as readonly string[]).includes(g.id) ? (g.id as PlanId) : "free"];
+  const id = baseGrantId(g.id);
+  return PLAN_MAX_PARALLEL_REQUESTS[(PLAN_IDS as readonly string[]).includes(id) ? (id as PlanId) : "free"];
 }
 
 /**
@@ -59,7 +61,9 @@ export function grantMaxParallel(g: ModelGrant): number | null {
 export function keyEntitlements(userId: string, g: ModelGrant, budgetUsd: number | null, routes: string[] = KEY_ROUTES) {
   const metadata = { userId, plan: g.id, defaultModel: g.models.default, ...(g.orgId ? { orgId: g.orgId } : {}) };
   const budget = g.orgId ? {} : { max_budget: budgetUsd, budget_duration: budgetUsd === null ? null : PLAN_USAGE_WINDOW_DURATION };
-  return { models: [...g.models.allowed, ...IMAGE_MODELS, ...UTILITY_MODELS], ...budget, max_parallel_requests: grantMaxParallel(g), metadata, ...(routes.length ? { allowed_routes: routes } : {}) };
+  // AI_OFF_GRANT (plan.ts aiGate): `blocked` makes LiteLLM refuse every call on the key. Never an empty `models` list
+  // instead: LiteLLM reads an empty list as "all models". Every other grant sends blocked: false, so reopening AI unblocks.
+  return { models: [...g.models.allowed, ...IMAGE_MODELS, ...UTILITY_MODELS], ...budget, max_parallel_requests: grantMaxParallel(g), metadata, blocked: g.id === AI_OFF_GRANT, ...(routes.length ? { allowed_routes: routes } : {}) };
 }
 
 /**

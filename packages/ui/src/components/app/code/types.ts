@@ -2,8 +2,8 @@
 // Project, ProjectRepo, ProjectChat and AgentPolicy mirror the contract (qa-archive/software-factory/FACTORY-API.md v1).
 // Git, usage and token shapes are what the sidecar ops `projects.git.*` (docs/proposals/FACTORY-DECISIONS.md) and Lanes G/H return.
 
-export type AgentId = "hermes" | "claude-code" | "codex" | "opencode" | "cursor" | "antigravity" | "acp";
-export const AGENT_IDS: AgentId[] = ["hermes", "claude-code", "codex", "opencode", "cursor", "antigravity", "acp"];
+export type AgentId = "hermes" | "claude-code" | "codex" | "opencode" | "cursor" | "antigravity" | "gemini" | "acp";
+export const AGENT_IDS: AgentId[] = ["hermes", "claude-code", "codex", "opencode", "cursor", "antigravity", "gemini", "acp"];
 
 export interface AgentPolicy { allow: AgentId[] | null; defaultAgent: AgentId; defaultModel: string | null }
 export interface ProjectRepo {

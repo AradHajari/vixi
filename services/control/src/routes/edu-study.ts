@@ -288,6 +288,8 @@ export function eduStudyRoutes(app: FastifyInstance, ctx: Ctx, hooks: AuthHooks)
     if (!(await canWriteObject(ctx.db, q, uid(req)))) throw notFound("Quiz not found");
     const b = parse(partialPatch(QuizInput), req.body);
     if (b.questions) validateQuestions(b.questions);
+    if (b.setId && b.setId !== q.setId) await loadSet(b.setId, uid(req), true);
+    if (b.classId !== undefined && b.classId !== q.classId) await assertClassStaff(b.classId, uid(req));
     const [row] = await ctx.db.update(quizzes).set({ ...b, updatedAt: now() }).where(eq(quizzes.id, q.id)).returning();
     return quizDto(row!, true);
   });

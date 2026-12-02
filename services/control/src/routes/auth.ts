@@ -17,7 +17,7 @@ import { recoversRotatedToken } from "../lib/refresh-reuse";
 import { writeAudit } from "../services/audit";
 import { applyEntitlements } from "../services/entitlements";
 import { AGENT_EMAIL_DOMAIN, autoJoin } from "../lib/org";
-import { assertMayRegister } from "../services/self-hosted";
+import { assertMayRegister, isServerOwner, lockSetup } from "../services/self-hosted";
 import { assertSsoNotEnforced } from "@closed";
 import { bumpCounter, finishGoogleReauth, GOOGLE_OAUTH, googleClaims, REAUTH_GOOGLE, reauthPage } from "../services/reauth";
 import { notifySecurity } from "../services/email";
@@ -102,10 +102,13 @@ export function assertUsableEmail(email: string) {
 async function createUser(ctx: Ctx, email: string, name: string, passwordHash: string | null, age?: boolean): Promise<UserRow> {
   checkAge(ctx, age);
   assertUsableEmail(email);
-  await assertMayRegister(ctx, email, passwordHash === null);
   const role = ctx.env.ADMIN_EMAILS.map((e) => e.toLowerCase()).includes(email) ? "admin" : "user";
   const at = new Date(ctx.clock.now());
-  const [u] = await ctx.db.insert(users).values({ email, name, passwordHash, role, emailVerifiedAt: passwordHash ? null : at, createdAt: at }).onConflictDoNothing().returning();
+  const [u] = await ctx.db.transaction(async (tx) => {
+    if (ctx.env.SELF_HOSTED) await lockSetup(tx);
+    await assertMayRegister(ctx, email, passwordHash === null, tx);
+    return tx.insert(users).values({ email, name, passwordHash, role, emailVerifiedAt: passwordHash ? null : at, createdAt: at }).onConflictDoNothing().returning();
+  });
   if (!u) throw conflict("An account with this email already exists");
   await writeAudit(ctx.db, { userId: u.id, actor: "user", action: "user.signup", meta: { ageConfirmed: age ?? null } });
   ctx.orchestrator.provisionInBackground(u.id);
@@ -118,15 +121,13 @@ async function ensureInstance(ctx: Ctx, userId: string) {
 }
 
 /**
- * The person just proved they own the address. If the account was only ever created with a password nobody verified,
- * whoever set that password may be an attacker who pre-registered the victim's email: drop the password, any passkey added
- * from such a session and every existing session before this sign-in continues. `clearedPassword` tells the caller to say so
- * (AuthResult.notice) and offer a new password; the owner who set the password themselves avoids this by confirming the
- * address from their own session first (POST /v1/auth/email/verify).
+ * The person just proved they own the address. A password nobody verified may be an attacker's who pre-registered it:
+ * drop it, its passkeys and every session. `clearedPassword` makes the caller say so (AuthResult.notice).
  */
 export async function markEmailVerified(ctx: Ctx, user: UserRow, o: { notify?: boolean } = {}): Promise<{ user: UserRow; clearedPassword: boolean }> {
   if (user.emailVerifiedAt) return { user, clearedPassword: false };
-  const takeover = !!user.passwordHash;
+  // The owner's password was set with SETUP_TOKEN, which nobody could have pre-registered.
+  const takeover = !!user.passwordHash && !(await isServerOwner(ctx, user.id));
   if (takeover) {
     const old = await ctx.db.select({ id: devices.id }).from(devices).where(and(eq(devices.userId, user.id), isNull(devices.revokedAt)));
     await revokeDevices(ctx, old.map((d) => d.id), "email_verified_takeover");
@@ -158,11 +159,8 @@ function magicLocked(retryAfterSec: number) {
   return new HttpError(429, "rate_limited", `Too many attempts with wrong codes for this address. Sign in another way, or try a code again in about ${Math.ceil(retryAfterSec / 3600)} h.`, { retryAfterSec });
 }
 
-/**
- * Claims one attempt at the emailed codes for `email` and consumes them when one matches. Every still-valid code works (a
- * resend does not kill the one already in the inbox); a match uses up all of them. Shared by every route that accepts a
- * sign-in code (sign-in, password reset, confirm-from-session) so there is one place to audit.
- */
+/** One attempt at `email`'s live codes (a resend keeps the one in the inbox valid); a match uses them all up. Every route
+ *  that takes a code goes through here. */
 export async function claimEmailCode(ctx: Ctx, email: string, code: string): Promise<void> {
   const now = ctx.clock.now();
   const live = await ctx.db.select().from(magicCodes)
@@ -178,7 +176,11 @@ export async function claimEmailCode(ctx: Ctx, email: string, code: string): Pro
   if (!claimed) throw unauthorized("Too many attempts; request a new code");
   const hash = hmac(ctx.env.JWT_SECRET, `${email}:${code}`);
   const row = live.find((r) => safeEqual(hash, r.codeHash));
-  if (!row) throw unauthorized("Wrong code");
+  if (!row) {
+    // A guess was tried against every live code: it counts once per code toward the address's lock.
+    if (live.length > 1) await ctx.db.update(magicCodes).set({ attempts: sql`${magicCodes.attempts} + ${live.length - 1}` }).where(eq(magicCodes.id, newest.id));
+    throw unauthorized("Wrong code");
+  }
   // Single use even under a race: only the request that flips usedAt wins.
   const [used] = await ctx.db.update(magicCodes).set({ usedAt: new Date(now) }).where(and(eq(magicCodes.id, row.id), isNull(magicCodes.usedAt))).returning({ id: magicCodes.id });
   if (!used) throw unauthorized("Code expired; request a new one");
@@ -274,10 +276,8 @@ export function authRoutes(app: FastifyInstance, ctx: Ctx, hooks: AuthHooks, lim
   // matched by prefix in packages/ui/src/lib/auth-errors.ts and apps/mobile/src/lib/signInError.ts: keep them in step.
   app.post("/v1/auth/login", { config: limit }, async (req) => {
     const b = parse(z.object({ email: Email, password: z.string().min(1).max(200), device: SignInDevice }), req.body);
-    // Per-account throttle on top of the per-IP limiter: distributed guessing at one address stops after LOGIN_FAIL_MAX misses.
-    // Unknown addresses count the same, so the response never reveals whether an account exists.
-    // Atomic: every attempt takes its number BEFORE the password is checked, so parallel guesses cannot all pass a stale
-    // count. Fails closed when Redis is down (so does the route limiter in front of this): no count, no password check.
+    // Per-address throttle (unknown addresses count too, so nothing reveals an account). The number is taken before the
+    // password check so parallel guesses can't share a stale count; no Redis = no check (fails closed).
     const failKey = redisKey("login-fail", b.email);
     const attempt = await bumpCounter(ctx.redis, failKey, ctx.env.LOGIN_FAIL_WINDOW_SEC);
     if (attempt > ctx.env.LOGIN_FAIL_MAX) {
@@ -296,6 +296,8 @@ export function authRoutes(app: FastifyInstance, ctx: Ctx, hooks: AuthHooks, lim
     const b = parse(z.object({ email: Email }), req.body);
     const [known] = await ctx.db.select({ id: users.id }).from(users).where(eq(users.email, b.email));
     await assertSsoNotEnforced(ctx, b.email, known?.id ?? null, "magic_link");
+    // A closed server sends no mail to addresses that could not become an account.
+    if (!known) await assertMayRegister(ctx, b.email, true);
     const code = await sendEmailCode(ctx, b.email, req.ip);
     // Staging-only test hook. With MAGIC_DEV_ECHO_KEY set, the code is echoed only to callers presenting it,
     // so a public staging URL can't be used to sign in as other people.
@@ -423,7 +425,7 @@ export function authRoutes(app: FastifyInstance, ctx: Ctx, hooks: AuthHooks, lim
     if (error) throw invalid(`Google stopped the sign-in (${error})`);
     if (!code) throw invalid("Missing code or state");
     const claims = await googleClaims(ctx, code, data.verifier);
-    if (!claims.email || claims.email_verified === false) throw unauthorized("Google account has no verified email");
+    if (!claims.email || claims.email_verified !== true) throw unauthorized("Google account has no verified email");
     const email = claims.email.toLowerCase();
     let [user] = await ctx.db.select().from(users).where(eq(users.email, email));
     await assertSsoNotEnforced(ctx, email, user?.id ?? null, "google");

@@ -35,6 +35,10 @@ const M = {
   locate: <><circle cx="12" cy="12" r="6.5" /><circle cx="12" cy="12" r="2" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3" /></>,
   external: <path d="M14 4.5h5.5V10M19.5 4.5l-8.5 8.5M17.5 14v4a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V8A1.5 1.5 0 0 1 6 6.5h4" />,
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  tag: <><path d="M3.5 12.6V4.9a1.4 1.4 0 0 1 1.4-1.4h7.7l8 8a1.4 1.4 0 0 1 0 2l-7.7 7.7a1.4 1.4 0 0 1-2 0z" /><circle cx="8.2" cy="8.2" r="1.6" /></>,
+  walk: <><circle cx="13" cy="4.5" r="1.8" /><path d="M10 21l2.2-6.2L15 17v4M8 12.5l2-4.5 3.5.5 2 3.5 2.5 1M12.2 14.8l1.3-6.3" /></>,
+  transit: <><rect x="5.5" y="3.5" width="13" height="14" rx="3" /><path d="M5.5 11h13M9 21l1.5-3.5M15 21l-1.5-3.5" /><circle cx="9" cy="14.3" r=".6" /><circle cx="15" cy="14.3" r=".6" /></>,
+  warn: <><path d="M12 4.2 21 19.5H3z" /><path d="M12 10v4.2M12 17h.01" /></>,
 };
 
 export function MapGlyph({ name, className = "size-5", ...rest }: { name: keyof typeof M } & SVGProps<SVGSVGElement>) {

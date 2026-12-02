@@ -24,16 +24,19 @@ from .base import CoderAdapter, RunSpec
 from .claude import ClaudeAdapter
 from .codex import CodexAdapter
 from .cursor import CursorAdapter
+from .gemini import GeminiAdapter, signed_in as gemini_signed_in
 from .opencode import OpenCodeAdapter
 from hermes_node.userpath import extend_path
 
 extend_path()   # a launch agent's short PATH must still find the person's own `claude`, `opencode`, `cursor-agent`
 
 ADAPTERS: dict[str, type[CoderAdapter]] = {"claude_code": ClaudeAdapter, "codex": CodexAdapter, "opencode": OpenCodeAdapter,
-                                           "cursor": CursorAdapter, "antigravity": AntigravityAdapter}
-BINARY = {"claude_code": "claude", "codex": "codex", "opencode": "opencode", "cursor": "cursor-agent", "antigravity": "agy"}
-LOGIN_ARGV = {"claude_code": ["auth", "login"], "codex": ["login"], "opencode": ["auth", "login"], "cursor": ["login"], "antigravity": []}   # agy has no login command: its first screen signs in
-KEY_ENV = {"claude_code": "ANTHROPIC_API_KEY", "codex": "OPENAI_API_KEY", "opencode": "OPENROUTER_API_KEY", "cursor": "CURSOR_API_KEY", "antigravity": "GEMINI_API_KEY"}
+                                           "cursor": CursorAdapter, "antigravity": AntigravityAdapter, "gemini": GeminiAdapter}
+BINARY = {"claude_code": "claude", "codex": "codex", "opencode": "opencode", "cursor": "cursor-agent", "antigravity": "agy", "gemini": "gemini"}
+# agy and gemini have no login command: their first screen signs in (run in Terminal)
+LOGIN_ARGV = {"claude_code": ["auth", "login"], "codex": ["login"], "opencode": ["auth", "login"], "cursor": ["login"], "antigravity": [], "gemini": []}
+KEY_ENV = {"claude_code": "ANTHROPIC_API_KEY", "codex": "OPENAI_API_KEY", "opencode": "OPENROUTER_API_KEY", "cursor": "CURSOR_API_KEY", "antigravity": "GEMINI_API_KEY",
+           "gemini": "GEMINI_API_KEY"}
 ACP_ARGV = {"cursor": ["cursor-agent", "acp"], "opencode": ["opencode", "acp"]}
 _VER = re.compile(r"\d+\.\d+(?:\.\d+)?(?:[-+.][0-9A-Za-z.]+)?")
 PROBE_S = 15.0
@@ -120,6 +123,9 @@ async def detect_all(env: dict[str, str] | None = None) -> dict[str, dict[str, A
             rows = [l for l in out.splitlines() if l.strip() and "credentials" not in l.lower()]
             info["logged_in"] = bool(rows)
             info["auth_method"] = "environment" if any("environment" in r for r in rows) else "stored" if rows else None
+        elif agent == "gemini":
+            info["logged_in"] = gemini_signed_in(env)
+            info["auth_method"] = "gemini" if info["logged_in"] else None
         elif agent == "antigravity":
             info["logged_in"] = _agy_signed_in()    # `agy` has no status command: its token is the Keychain item "gemini"/"antigravity"
         if info["has_key"] and not info["logged_in"]:
@@ -240,7 +246,7 @@ def has_key(agent: str) -> bool:
 
 
 # Logins that ask questions (OpenCode: which provider) need a terminal: they fail without a tty ("Pass an integration ID...").
-TERMINAL_LOGIN = {"opencode", "antigravity"}
+TERMINAL_LOGIN = {"opencode", "antigravity", "gemini"}
 
 
 async def open_terminal_login(exe: str, argv: list[str], env: dict[str, str] | None = None) -> None:
@@ -308,7 +314,18 @@ async def connect(agent: str, env: dict[str, str] | None = None) -> dict[str, An
     return {"started": True, "method": "browser", "url": url, "command": cmd, "message": "Finish signing in in the browser window that opened."}
 
 
-# ---- Run manager (what the node tools use)
+def key_for(agent: str) -> tuple[dict[str, str], str | None]:
+    """The saved BYOK key as {env name: value} for one child's environment, and its usage label. ({}, None) when none."""
+    if agent not in KEY_ENV or not (k := get_key(agent)):
+        return {}, None
+    env_name = key_env_name(agent)
+    extra = {env_name: k}
+    if env_name == "GOOGLE_GENERATIVE_AI_API_KEY":   # the AI SDK google provider; GEMINI_API_KEY is what other tools read
+        extra.setdefault("GEMINI_API_KEY", k)
+    return extra, f"{agent}-{env_name.split('_')[0].lower()}"
+
+
+# ---- Run manager (in-memory runs: coder.steer and runs started before coder.durable; new runs use coders/durable.py)
 class CoderRuns:
     def __init__(self, env: dict[str, str] | None = None):
         self.env = env
@@ -318,14 +335,7 @@ class CoderRuns:
     async def run(self, args: dict[str, Any], emit) -> dict[str, Any]:
         agent = str(args.get("agent") or "")
         ad = adapter_for(agent, self.env)
-        extra: dict[str, str] = {}
-        key_label = None
-        if args.get("use_key") and agent in KEY_ENV and (k := get_key(agent)):
-            env_name = key_env_name(agent)
-            extra[env_name] = k
-            if env_name == "GOOGLE_GENERATIVE_AI_API_KEY":   # the AI SDK google provider; GEMINI_API_KEY is what other tools read
-                extra.setdefault("GEMINI_API_KEY", k)
-            key_label = f"{agent}-{env_name.split('_')[0].lower()}"
+        extra, key_label = key_for(agent) if args.get("use_key") else ({}, None)
         real_emit = emit
 
         async def emit(ev: dict[str, Any]) -> None:       # noqa: F811 - BYOK runs are counted by Vixi (the tool's own meter does not see them)

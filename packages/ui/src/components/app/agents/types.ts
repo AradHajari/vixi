@@ -3,11 +3,11 @@
 // relayed by control as GET /v1/coding/agents (contract: qa-archive/software-factory/SETTINGS-AGENTS-API.md); usage shapes
 // are what control returns from GET /v1/coding/usage. Nothing here ever carries a token, key or account id.
 
-export type AgentKey = "hermes" | "claude-code" | "codex" | "opencode" | "cursor" | "antigravity";
-export const AGENT_KEYS: AgentKey[] = ["hermes", "claude-code", "codex", "opencode", "cursor", "antigravity"];
+export type AgentKey = "hermes" | "claude-code" | "codex" | "opencode" | "cursor" | "antigravity" | "gemini";
+export const AGENT_KEYS: AgentKey[] = ["hermes", "claude-code", "codex", "opencode", "cursor", "antigravity", "gemini"];
 /** Name to show; brand names are not translated. */
-export const AGENT_NAME: Record<AgentKey, string> = { hermes: "Vixi", "claude-code": "Claude Code", codex: "Codex", opencode: "OpenCode", cursor: "Cursor", antigravity: "Antigravity" };
-export const AGENT_ICON: Record<AgentKey, string> = { hermes: "sparkle", "claude-code": "code", codex: "code", opencode: "code", cursor: "code", antigravity: "code" };
+export const AGENT_NAME: Record<AgentKey, string> = { hermes: "Vixi", "claude-code": "Claude Code", codex: "Codex", opencode: "OpenCode", cursor: "Cursor", antigravity: "Antigravity", gemini: "Gemini CLI" };
+export const AGENT_ICON: Record<AgentKey, string> = { hermes: "sparkle", "claude-code": "code", codex: "code", opencode: "code", cursor: "code", antigravity: "code", gemini: "code" };
 
 export type ConnectKind = "cli_login" | "api_key" | "none";
 export type CheckState = "never" | "ok" | "failed";

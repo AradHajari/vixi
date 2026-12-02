@@ -58,8 +58,8 @@ export function hermesTitleId(url: string | null | undefined): string | null {
 
 export const mediaJobPath = (id: string) => `${FILES_EDGE_PATH}/media/${encodeURIComponent(id)}`;
 /** The instance path a signed URL plays: a stored file's bytes or a running download's stream. */
-export const fileMediaPath = (fileId: string) => `/hermes-cloud/files/${fileId}`;
-export const jobStreamPath = (jobId: string) => `/hermes-cloud/files/media/${jobId}/stream`;
+export const fileMediaPath = (fileId: string) => `/hermes-cloud/files/${encodeURIComponent(fileId)}`;
+export const jobStreamPath = (jobId: string) => `/hermes-cloud/files/media/${encodeURIComponent(jobId)}/stream`;
 
 /** "42% · 3.1 MB/s · 2m10s left · 12 peers" for the card (sizes in the caller's formatter). */
 export function downloadPercent(job: Pick<MediaJob, "state" | "progress">): number | null {

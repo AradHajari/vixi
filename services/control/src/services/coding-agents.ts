@@ -24,7 +24,7 @@ export const ReportBody = z.object({
 });
 export const DoneBody = z.object({ ok: z.boolean(), ms: z.number().int().min(0).max(600_000).nullish(), message: z.string().max(500).nullish(), loggedIn: z.boolean().optional() });
 
-const NAMES: Record<CodingAgent, string> = { hermes: "Vixi", "claude-code": "Claude Code", codex: "Codex", opencode: "OpenCode", cursor: "Cursor", antigravity: "Antigravity" };
+const NAMES: Record<CodingAgent, string> = { hermes: "Vixi", "claude-code": "Claude Code", codex: "Codex", opencode: "OpenCode", cursor: "Cursor", antigravity: "Antigravity", gemini: "Gemini CLI" };
 const iso = (d: Date | null) => d?.toISOString() ?? null;
 
 export async function listAgents(ctx: Ctx, userId: string) {

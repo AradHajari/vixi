@@ -325,7 +325,7 @@ export default function Home() {
         ) : (
           <Animated.View entering={motion(FadeIn.duration(DURATION.base))}>
             <OfflineBar online={chat.online} waiting={chat.queued.filter((e) => e.state !== "failed").length} />
-            <SteerQueue items={chat.steers} streaming={chat.streaming} onEdit={chat.editSteer} onRemove={chat.removeSteer} onSendNow={chat.steerNow} />
+            <SteerQueue items={chat.steers.filter((x) => x.state !== "delivered")} streaming={chat.streaming} editing={chat.editingSteer} onEdit={chat.editSteer} onSave={chat.saveSteer} onCancelEdit={chat.cancelEditSteer} onRemove={chat.removeSteer} onSendNow={chat.steerNow} />
             <Composer draftKey={chat.sessionId} key={draft?.n ?? 0} initialText={draft?.text} openAttach={draft?.attach} accessory={<StudyBar state={study.state} onChange={study.setMode} />} extras={scanExtras} autoFocus={typing && !chat.streaming && !draft?.attach} streaming={chat.streaming} onStop={chat.stop} testID="home-composer"
               onSend={(t, f) => { voiceTurn.current = false; setHint(null); void chat.send(t, f, study.metadata); }} />
           </Animated.View>

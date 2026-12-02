@@ -1115,16 +1115,17 @@
         "steerFiles": "ファイルは Vixi の作業が終わってから送れます。今はテキストだけ送るか、お待ちください。",
         "steerPlaceholder": "Vixi の作業中に追加する…",
         "sendNowTitle": "今すぐ送信します。Vixiは今のステップの後で止まり、それ以上は実行せず、すぐに返信します。",
-        "steerHint": "Enter: 現在のステップの後に Vixi が読みます · Esc で停止",
         "steerInterrupting": "これを送るために現在のターンを停止しています…",
         "steerNext": "次に送信",
-        "nextStep": "次のステップで",
-        "nextStepTitle": "現在のステップの後に Vixi に読ませる",
         "sendNowLater": "Vixi はまだ始まっていません。できしだい送信します。",
         "steerHeld": "未送信です。Vixi を停止しました。",
         "heldSendTitle": "新しいメッセージとして今すぐ Vixi に送信",
         "discard": "破棄",
-        "steerWaitingOk": "先にあなたの承認を待っています"
+        "steerWaitingOk": "先にあなたの承認を待っています",
+        "queueHint": "Enter: Vixiの完了後に送信 · {now}: 今すぐ送信 · Esc: 停止",
+        "queueTitle": "キューに追加します。Vixiの完了後に送信されます。",
+        "save": "保存",
+        "editQueued": "キュー内のメッセージを編集"
       },
       "model": {
         "label": "モデル",
@@ -1396,6 +1397,62 @@
         "limitDefault": "既定 ({at})",
         "limitThisChat": "このチャット ({at})",
         "limitFailed": "要約の上限を更新できませんでした。"
+      },
+      "world": {
+        "googleMaps": "Google マップ",
+        "appleMaps": "Apple マップ",
+        "transitTitle": "{duration} · {depart}–{arrive}",
+        "transfers": "{count, plural, =0 {乗り換えなし} other {乗り換え#回}}",
+        "walkMin": "徒歩{m}分",
+        "minutes": "{m}分",
+        "toward": "{place}方面",
+        "stops": "{count, plural, other {#駅}}",
+        "schedules": "{source}の時刻表。リアルタイムの遅れは異なる場合があります",
+        "legs": "経路の区間",
+        "open": "営業中",
+        "closed": "営業時間外",
+        "listingsTitle": "{count, plural, other {#件の出品}}",
+        "median": "中央値 {price}",
+        "queryNear": "{place}付近の{query}",
+        "kmApprox": "約{km} km",
+        "underNew": "新品より{pct}%安い",
+        "newPrice": "新品: {price}",
+        "newAt": "{store}の新品: {price}",
+        "moreFlags": "ほか{count}件",
+        "noListings": "一致する出品はありません。",
+        "shipping": "送料 +{price}",
+        "sourcesLabel": "Vixiが探した場所",
+        "legMode": {
+          "bus": "バス",
+          "subway": "地下鉄",
+          "tram": "路面電車",
+          "rail": "電車",
+          "ferry": "フェリー",
+          "cable": "ロープウェイ",
+          "transit": "公共交通",
+          "walk": "徒歩"
+        },
+        "status": {
+          "no_browser": "ブラウザが必要",
+          "browser_offline": "ブラウザがオフライン",
+          "login_required": "ログインが必要",
+          "blocked": "ブロック",
+          "error": "読み込めず",
+          "skipped": "スキップ"
+        },
+        "cond": {
+          "new": "新品",
+          "open_box": "開封済み",
+          "like_new": "新品同様",
+          "refurbished": "整備済み",
+          "excellent": "極美品",
+          "very_good": "非常に良い",
+          "good": "良い",
+          "used": "中古",
+          "fair": "可",
+          "poor": "難あり",
+          "for_parts": "ジャンク"
+        }
       }
     },
     "computers": {
@@ -4268,6 +4325,10 @@
         "close": "閉じる",
         "newChat": "新しいチャット",
         "recent": "最近"
+      },
+      "rail": {
+        "chats": "チャット",
+        "code": "コード"
       }
     },
     "payments": {

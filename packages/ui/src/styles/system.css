@@ -142,7 +142,7 @@
     font-size: var(--fs-13); font-weight: 500; color: var(--muted); white-space: nowrap; transition: color var(--t-2) ease;
   }
   .seg-opt[aria-checked="true"], .seg-opt[aria-selected="true"], .seg-opt[aria-pressed="true"] { color: var(--text); }
-  .seg-opt > svg { width: 15px; height: 15px; }
+  .seg-opt > svg { flex: none; width: 15px; height: 15px; }
   /* Dynamic Type (lib/dynamic-type.ts): a labelled option keeps its words, not its icon, and never spills over its neighbour. */
   :root[data-type-scaled] .seg-opt:has(> .seg-label) { min-width: 0; }
   :root[data-type-scaled] .seg-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }

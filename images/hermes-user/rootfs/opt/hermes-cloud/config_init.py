@@ -211,7 +211,7 @@ def main() -> int:
             "context_length": CONTEXT_LENGTH,
             # supports_vision: every Gemini model reads images (chat attachments, file_inspect renders,
             # screenshots) natively instead of via an auxiliary vision model (docs/FILES.md).
-            "models": {m: {"prompt_caching": False, "supports_vision": True,
+            "models": {m: {"prompt_caching": model_config.prompt_caching(m), "supports_vision": True,
                            **({"context_length": MODEL_CONTEXT_LENGTHS[m]} if m in MODEL_CONTEXT_LENGTHS else {})}
                        for m in allowed_models},
         }

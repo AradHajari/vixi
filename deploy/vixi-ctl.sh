@@ -42,8 +42,7 @@ cmd_backup() {
   project=$(env_get COMPOSE_PROJECT_NAME); db=$(env_get POSTGRES_DB)
   say "Backing up to $out (Vixi stops for a moment, so the copies agree with each other) ..."
   # Whatever happens below, control and the edge come back (unless upgrade asks for them to stay stopped).
-  # shellcheck disable=SC2064
-  trap "cd '$DIR' && docker compose up -d --no-recreate control edge >/dev/null 2>&1" EXIT
+  trap 'cd "$DIR" && docker compose up -d --no-recreate control edge >/dev/null 2>&1' EXIT
   docker compose up -d --no-recreate --wait postgres >/dev/null
   docker compose stop -t 30 edge control >/dev/null
   stop_sandboxes

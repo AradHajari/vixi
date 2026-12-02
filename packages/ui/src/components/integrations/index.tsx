@@ -3,8 +3,8 @@
 // The last card per kind and place wins; a location ask is dropped once a later call in the group got an answer.
 import { memo, useMemo, type ReactNode } from "react";
 import type { ToolCall } from "@hermes/client";
-import { LocationAskCard, MapCard, WeatherCard } from "./cards";
-import { cardKind, INTEGRATION_TOOLS, locationPurposeOf, mapOf, weatherOf } from "./parse";
+import { ListingsCard, LocationAskCard, MapCard, WeatherCard } from "./cards";
+import { cardKind, INTEGRATION_TOOLS, listingsOf, locationPurposeOf, mapOf, weatherOf } from "./parse";
 
 export { INTEGRATION_TOOLS } from "./parse";
 
@@ -30,6 +30,9 @@ export const IntegrationCards = memo(function IntegrationCards({ calls }: { call
       } else if (kind === "map") {
         const m = mapOf(r);
         if (m) { byKey.set(`map:${c.id}`, <MapCard m={m} />); answered = true; }
+      } else if (kind === "listings") {
+        const l = listingsOf(r);
+        if (l) { byKey.set(`ls:${c.id}`, <ListingsCard l={l} />); answered = true; }
       } else if (kind === "location_ask" && !answered && !byKey.has("ask")) {
         byKey.set("ask", <LocationAskCard purpose={locationPurposeOf(r) ?? "weather"} />);
       }

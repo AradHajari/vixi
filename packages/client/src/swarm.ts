@@ -426,6 +426,8 @@ export function applySwarmEvent(s: SwarmState, type: string, raw: unknown, now =
           ...(num(m.depth) !== null ? { depth: Math.max(0, num(m.depth)! - 1) } : {}),
           status: nextMemberStatus(cur.status, memberStatusOf(m.status, cur.status)),
           costUsd: Math.max(cur.costUsd, num(m.cost_usd) ?? 0),
+          inputTokens: Math.max(cur.inputTokens, num(m.input_tokens) ?? 0),
+          outputTokens: Math.max(cur.outputTokens, num(m.output_tokens) ?? 0),
           startedAt: cur.startedAt ?? now,
           // §14.3: present (an object or null) = the current truth; absent = unchanged.
           ...("waiting_on" in m ? { waitingOn: waitingOf(m.waiting_on) } : {}),
@@ -897,7 +899,8 @@ export function currentStep(m: UiSwarmMember): SwarmStep | null {
 
 /** Spend: the run's own figure, else the members' costs added up. */
 export function runSpend(run: UiSwarmRun): number {
-  const sum = Object.values(run.members).reduce((a, m) => a + (m.costUsd || 0), 0);
+  // A coding agent (member `coder:*`) bills the user's own subscription, not Vixi: its row shows it, the total leaves it out.
+  const sum = Object.values(run.members).reduce((a, m) => a + (m.id.startsWith("coder:") ? 0 : m.costUsd || 0), 0);
   return Math.max(run.spentUsd || 0, sum);
 }
 /** The run's elapsed ms (to now while it runs). */

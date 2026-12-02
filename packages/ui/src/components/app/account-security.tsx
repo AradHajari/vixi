@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { HermesApiError, SESSION_ACTIVITY, type DataExport, type SessionActivity } from "@hermes/client";
 import { firstChatDone, isCompletedChat, markFirstChatDone } from "../../lib/first-chat";
 import Link from "../../platform/router";
+import { serverSendsMail } from "../../lib/edition";
 import { errorMessage } from "../../lib/hermes";
 import { dispositionName, saveBlob } from "../../lib/save-blob";
 import { useLocale, useT } from "../i18n/provider";
@@ -184,7 +185,7 @@ export function VerifyEmailBanner() {
     if (chatted) return;
     return onEvent(SESSION_ACTIVITY, (b) => { if (isCompletedChat(b as SessionActivity)) { markFirstChatDone(user.id); setChatted(true); } });
   }, [chatted, onEvent, user.id]);
-  if (hidden || !chatted || user.emailVerified !== false || !user.hasPassword) return null;
+  if (hidden || !chatted || user.emailVerified !== false || !user.hasPassword || !serverSendsMail()) return null;
 
   async function send() {
     setErr(null); setCode(""); setOpen(true);

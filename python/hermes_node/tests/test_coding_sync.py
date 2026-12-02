@@ -105,3 +105,22 @@ def test_loop_keeps_trying_after_repeated_403_and_recovers(monkeypatch):
     asyncio.run(cs.sync_loop("http://x", tok, "Mac", stop=stop))
     assert len(calls) == cs.GIVE_UP_AFTER + 3 and calls[-1] is True
     assert waits[:4] == [15.0, 30.0, 60.0, 120.0] and all(w >= cs.DENIED_RETRY_S for w in waits[4:6])
+
+
+def test_sync_once_reports_every_installed_agent(tmp_path, monkeypatch):
+    """Control offers Vixi only agents the report lists: OpenCode/Antigravity/... must be in it, not just Claude Code and Codex."""
+    from hermes_node.coders import registry
+    monkeypatch.setattr(registry, "has_key", lambda agent: False)
+    _bin(tmp_path, "opencode", 'case "$1" in --version) echo 2.3.2;; auth) echo "Anthropic oauth";; *) echo OK;; esac\n')
+    _bin(tmp_path, "agy", 'echo 1.5.12\n')
+    monkeypatch.setattr(registry, "_agy_signed_in", lambda: True)
+    calls = []
+
+    def http(m, p, b):
+        calls.append((m, p, b))
+        return {"requests": []} if p == "/v1/coding/requests" else {}
+    asyncio.run(cs.sync_once(http, "Mac", {"PATH": f"{tmp_path}:/usr/bin:/bin"}))
+    agents = calls[0][2]["agents"]
+    assert {"claude-code", "codex", "opencode", "antigravity", "cursor", "gemini"} <= set(agents)
+    assert agents["opencode"]["installed"] and agents["antigravity"]["installed"] and agents["antigravity"]["loggedIn"]
+    assert not agents["cursor"]["installed"]

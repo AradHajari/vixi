@@ -6,7 +6,7 @@ Every user gets a sandbox: a container where the agent runs commands. Treat code
 
 | Network | Who is on it | Purpose |
 |---|---|---|
-| `front` | caddy, web, control, edge | Public traffic. Only Caddy publishes ports (on 127.0.0.1 unless you set a domain). |
+| `front` | caddy, web, control, edge, gateway | Public traffic. Only Caddy publishes ports (on 127.0.0.1 unless you set a domain). |
 | `data` | postgres, redis, control, edge, model-proxy | Internal, no internet. |
 | `docker` | control, docker-proxy | Internal. Control never mounts the Docker socket. |
 | `files` | files, gateway | Internal, no internet. |
@@ -91,3 +91,6 @@ Without a domain, Vixi listens on 127.0.0.1 only. Do not open the port to a netw
 would travel unencrypted. Use `--domain`, or `--public-url` behind your own HTTPS proxy. Behind your own proxy, set
 `VIXI_TRUSTED_PROXIES` in `.env` to the address Caddy sees it connect from (often the Docker network's gateway), so that
 rate limits and login records use the visitor's address.
+
+Besides the app, Caddy serves `/llm/`: the model routes of the gateway (port 4000 above), for computers that run the agent
+with `vixi-node`. Every call needs a user's own model key; LiteLLM's admin API is not reachable there.

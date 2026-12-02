@@ -219,3 +219,28 @@ describe("Send now is a steer (owner 2026-11-25)", () => {
     expect(chat).toMatch(/function stopRemote\(runId: string, ac: AbortController\)/);
   });
 });
+
+describe("a message sent while Vixi works waits in the queue (owner 2026-12-02)", () => {
+  const chat = readFileSync(new URL("../components/app/chat.tsx", import.meta.url), "utf8");
+  const queue = readFileSync(new URL("../components/app/chat/steer-queue.tsx", import.meta.url), "utf8");
+  const composer = readFileSync(new URL("../components/app/chat/composer.tsx", import.meta.url), "utf8");
+  it("Enter queues it (nothing goes to the running turn by itself); only Send now or ⌘/Ctrl+Enter steers it in", () => {
+    expect(chat).toContain(`steerItem(sid, text, now ? "sending" : "queued")`);
+    expect(chat).toContain("if (now) void deliver(");
+    expect(chat).toContain("steer(msg, opts.now)");
+    expect(composer).toContain("submit(undefined, e.metaKey || e.ctrlKey)");
+  });
+  it("each queued row has Send now, Edit (in place, the queue waits) and Remove; no separate 'At next step'", () => {
+    for (const id of ["steer-send-now", "steer-edit", "steer-remove", "steer-edit-input", "steer-edit-save"]) expect(queue).toContain(id);
+    expect(queue).not.toContain("steer-next-step");
+    expect(chat).toContain("nextQueued(steers, active, editingSteer)");
+  });
+  it("the queue is kept per tab across a reload", () => {
+    expect(chat).toMatch(/sessionStorage\.setItem\(STEER_KEY, JSON\.stringify\(steersToKeep\(steers\)\)\)/);
+    expect(chat).toContain("restoreSteers(JSON.parse(sessionStorage.getItem(STEER_KEY)");
+  });
+  it("after a reload the kept queue waits until the instance says the turn is over (live slot-4 run: it went out into a 409 and was lost)", () => {
+    expect(chat).toContain("if (restoredSteers.current.has(q.id))");
+    expect(chat).toMatch(/if \(runId\) \{ void followRef\.current\(sid\); return; \}/);
+  });
+});

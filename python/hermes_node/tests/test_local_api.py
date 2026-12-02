@@ -142,6 +142,7 @@ def test_factory_bridge_ensure_is_stable_and_follows_folders(tmp_path):
     r2 = fb.ensure([str(a), str(b)], ["http://localhost:3000"], tmp_path)
     assert r2["token"] == r1["token"] and r2["url"] == r1["url"]
     assert json.load(urllib.request.urlopen(r2["url"] + "/ping"))["bridge"] == 1
+    assert (tmp_path / "factory-bridge.json").stat().st_mode & 0o777 == 0o600     # holds the bearer token
     fb._RUNNING["srv"].shutdown()
 
 

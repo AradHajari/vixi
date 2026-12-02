@@ -1148,6 +1148,13 @@ def _loop() -> None:
         s.heartbeat(_live_ids())
     except Exception:  # noqa: BLE001
         log.warning("swarm: boot reconcile failed", exc_info=True)
+    try:   # coding runs on the user's computers kept going while this gateway restarted: follow them again
+        from . import coder_bg
+        n = coder_bg.reattach_all()
+        if n:
+            log.info("swarm: following %d coding run(s) again after the restart", n)
+    except Exception:  # noqa: BLE001
+        log.warning("swarm: coding runs not re-attached", exc_info=True)
     last_hb, last_warn = time.monotonic(), 0.0
     # Idle cost (perf 2026-11-15): control requests arrive as swarm.db commits by the sidecar, so the 0.25 s take only
     # queries when the file changed (or every CONTROL_QUIET_S); open runs are re-read on the same signal.

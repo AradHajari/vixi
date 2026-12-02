@@ -377,6 +377,19 @@ def antigravity(now: float | None = None) -> dict[str, Any]:
     return m
 
 
+def gemini(now: float | None = None) -> dict[str, Any]:
+    m = _meter("gemini", "Gemini CLI")
+    exe = _which("gemini")
+    m["installed"] = bool(exe)
+    if not exe:
+        return m
+    from hermes_node.coders.gemini import signed_in
+    m["connected"] = signed_in()
+    m["source"] = "counted by Vixi from the Gemini CLI runs it started (the CLI keeps no usage history)"
+    m["notReported"] = ["plan", "limit windows", "runs started outside Vixi"]
+    return m
+
+
 # ---------------------------------------------------------------- Vixi's own counted tokens (BYOK and anything not reported)
 
 def _ledger() -> Path:
@@ -430,7 +443,7 @@ def byok(now: float | None = None, ledger: Path | None = None) -> list[dict[str,
 
 def meters(probe: bool = False, now: float | None = None) -> dict[str, Any]:
     """All agents on this computer. The Vixi plan meter comes from control (`GET /v1/usage/meters`) and is merged by the app."""
-    items = [claude_code(probe, now), codex(probe, now), opencode(now), cursor(now), antigravity(now)] + byok(now)
+    items = [claude_code(probe, now), codex(probe, now), opencode(now), cursor(now), antigravity(now), gemini(now)] + byok(now)
     c = counted(now)
     for m in items:
         if not m["tokens"] and m["agent"] in c:   # "not reported" -> Vixi's own count, labelled as such

@@ -383,6 +383,23 @@ describe("what each actor sees", () => {
     expect((await call(t, "GET", `/v1/edu/classes/${F.classA}/assignments`, U.schoolAdmin)).status).toBe(404);
   });
 
+  it("an assignment can't point at someone else's quiz, and a refused one leaves no row behind", async () => {
+    const mine = (await call(t, "POST", "/v1/edu/classes", U.solo, { name: "My own class" })).body;
+    const r = await call(t, "POST", `/v1/edu/classes/${mine.id}/assignments`, U.solo, { title: "Peek", kind: "quiz", quizId: F.draftQuiz });
+    expect(r.status).toBe(404);
+    expect((await call(t, "GET", `/v1/edu/classes/${mine.id}/assignments`, U.solo)).body).toEqual([]);
+  });
+
+  it("owning a quiz or set doesn't let you put it into someone else's class or set", async () => {
+    const quiz = (await call(t, "POST", "/v1/edu/quizzes", U.solo, { title: "Spam", questions: [q1] })).body;
+    expect(quiz.id).toBeTruthy();
+    expect([403, 404]).toContain((await call(t, "PATCH", `/v1/edu/quizzes/${quiz.id}`, U.solo, { classId: F.classA })).status);
+    expect([403, 404]).toContain((await call(t, "PATCH", `/v1/edu/quizzes/${quiz.id}`, U.solo, { setId: F.classSet })).status);
+    const inst = instHeaders(instanceToken(t, uid("solo")));
+    expect([403, 404]).toContain((await call(t, "POST", "/internal/edu/sets", inst, { id: F.soloSet, classId: F.classA })).status);
+    expect([403, 404]).toContain((await call(t, "POST", "/internal/edu/quizzes", inst, { id: quiz.id, setId: F.classSet })).status);
+  });
+
   it("removing members: a student may leave; only the owner deletes a class", async () => {
     expect((await call(t, "DELETE", `/v1/edu/classes/${F.classB}/members/${uid("studentB")}`, U.studentB)).status).toBe(204);
     expect((await call(t, "GET", `/v1/edu/classes/${F.classB}`, U.studentB)).status).toBe(404);

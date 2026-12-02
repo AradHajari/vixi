@@ -54,7 +54,7 @@ describe("org creation", () => {
     expect(sm).toEqual(expect.arrayContaining([expect.objectContaining({ principalType: "org", principalId: org.org.id, role: "reader" })]));
     expect(sp.find((s) => s.kind === "personal")).toMatchObject({ ownerId: owner.auth.user.id, discoverable: false });
     const [agent] = await t.ctx.db.select().from(users).where(and(eq(users.orgId, org.org.id), eq(users.kind, "agent")));
-    expect(agent!.email).toBe("acme-inc-system.acme-inc@work.vixi.example");
+    expect(agent!.email).toBe(`acme-inc-system.acme-inc@${t.ctx.env.AGENT_EMAIL_DOMAIN}`);
     const [a] = await t.ctx.db.select().from(audit).where(and(eq(audit.action, "org.create"), eq(audit.orgId, org.org.id)));
     expect(a).toBeTruthy();
   });
@@ -324,6 +324,21 @@ describe("TST-sw0-w-007: suspending a member offboards them", () => {
     expect(a!.meta).toMatchObject({ via: "suspend" });
     // suspending the last owner is still refused
     expect((await inject("PATCH", `/v1/orgs/current/members/${owner.auth.user.id}`, owner, { status: "suspended" })).statusCode).toBe(409);
+  });
+
+  it("an admin can bring back a suspended member only while they belong to no other organization", async () => {
+    await setSeats(100);
+    const m = await join(`back-${Date.now()}@contractor.test`);
+    const patch = (status: string) => inject("PATCH", `/v1/orgs/current/members/${m.auth.user.id}`, owner, { status });
+    expect((await patch("suspended")).statusCode).toBe(200);
+    expect((await patch("active")).statusCode).toBe(200);
+    expect((await patch("suspended")).statusCode).toBe(200);
+    const [other] = await t.ctx.db.insert(orgs).values({ name: "Elsewhere", slug: `elsewhere-${Date.now()}`, kind: "company", plan: "team" } as any).returning();
+    await t.ctx.db.insert(memberships).values({ orgId: other!.id, userId: m.auth.user.id, role: "member", status: "active" } as any);
+    const r = await patch("active");
+    expect(r.statusCode).toBe(409);
+    const [still] = await t.ctx.db.select().from(memberships).where(and(eq(memberships.orgId, org.org.id), eq(memberships.userId, m.auth.user.id)));
+    expect(still!.status).toBe("suspended");
   });
 });
 

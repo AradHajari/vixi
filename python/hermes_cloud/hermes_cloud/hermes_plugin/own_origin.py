@@ -15,7 +15,7 @@ from __future__ import annotations
 import os
 import re
 from typing import Any
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 _STATIC = frozenset(f"{name}{env}.tavix.dev" for name in ("app", "api", "edge", "work", "admin") for env in ("", "-staging"))
 _ENV = ("HERMES_API_URL", "HERMES_EDGE_URL", "HERMES_APP_URL", "HERMES_WEB_APP_URL")
@@ -41,7 +41,7 @@ def _host(url: str) -> str:
         h = urlsplit(u if "//" in u.split("?", 1)[0] else "//" + u).hostname
     except ValueError:
         return ""
-    return (h or "").rstrip(".").lower()
+    return unquote(h or "").rstrip(".").lower()   # browsers decode %2e in a host: app%2etavix.dev is app.tavix.dev
 
 
 def hosts() -> frozenset[str]:
@@ -61,9 +61,11 @@ def own_host(url: Any) -> str | None:
 
 def mentioned(text: Any) -> str | None:
     """An own host named anywhere in ``text`` (a script, a CDP parameter), or None."""
-    if not isinstance(text, str) or "." not in text:
+    if not isinstance(text, str):
         return None
-    low = text.lower()
+    low = unquote(text).lower()
+    if "." not in low:
+        return None
     for h in sorted(hosts()):
         if h in low and re.search(rf"(?<![a-z0-9.-]){re.escape(h)}(?![a-z0-9-]|\.[a-z0-9])", low):
             return h

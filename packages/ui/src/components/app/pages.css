@@ -34,6 +34,9 @@
   a.group-row:hover .pg-row-chev, button.group-row:hover .pg-row-chev { transform: translateX(2px); }
   [dir="rtl"] .pg-row-chev { transform: scaleX(-1); }
   .group-row.pg-row-block { display: block; padding-block: 14px; }
+  /* A narrow pane (rail and list panel open on a small laptop): the wide control drops under the text before the text gets cramped. */
+  .pg-row-wrap { flex-wrap: wrap; }
+  .pg-row-wrap > .pg-row-text { min-width: min(100%, 180px); }
   @media (max-width: 639.98px) {
     .pg-row-wrap { flex-wrap: wrap; }
     .pg-row-wrap > .pg-row-text { flex-basis: 60%; }

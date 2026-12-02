@@ -478,7 +478,8 @@ export function knowledgeRoutes(app: FastifyInstance, ctx: Ctx, hooks: AuthHooks
     const principals = requester === actor ? [actor] : [actor, requester];
     if (/_private$/.test(b.channel ?? "") && !b.audience?.length) throw invalid("Private channel answers need the channel's members in audience");
     const extra = /_private$/.test(b.channel ?? "") ? (await audiencePrincipals(actor.orgId, b.audience)).filter((x) => !principals.some((p) => p.userId === x.userId)) : [];
-    const [o] = await ctx.db.select({ name: orgs.name }).from(orgs).where(eq(orgs.id, actor.orgId));
+    const [o] = await ctx.db.select({ name: orgs.name, settings: orgs.settings }).from(orgs).where(eq(orgs.id, actor.orgId));
+    if (orgKilled(o!.settings)) throw conflict("Vixi AI is paused for this organization right now");
     return answer(ctx, { principals: [...principals, ...extra], question: b.question, spaceIds: b.spaceIds, channel: b.channel ?? "agent", actor: instActor(req),
       onBehalfOf: requester === actor ? null : requester.userId, orgName: o!.name });
   });

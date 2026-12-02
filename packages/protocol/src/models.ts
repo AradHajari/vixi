@@ -26,8 +26,10 @@ export const MODEL_THINKING_LEVEL: Readonly<Record<string, ThinkingLevel>> = { [
  *  default model, neon thinking medium (owner 2026-11-27: Default = medium, Fast = low, Best = highest). The other plans have no
  *  Best and Fast = gemini-3.8-flash. Server side only: never shown to people. */
 export const MODEL_TIER_CANDIDATES: Readonly<Record<ModelTier, readonly string[]>> = {
-  smart: [NEON_HIGH],
-  fast: [NEON_LOW, "gemini-3.8-flash"],
+  // Claude first (owner 2026-12-02, control plan.ts aiGate): only the owner's grant carries Sonnet 5.5 (Best and Default) and
+  // Haiku 5.5 (Fast); test accounts carry Haiku 5.5. Every other grant has neither, so their tiers are unchanged.
+  smart: ["claude-sonnet-5-5", NEON_HIGH],
+  fast: ["claude-haiku-5-5", NEON_LOW, "gemini-3.8-flash"],
 };
 /** The thinking effort each pick runs at, for every model and plan (the instance sets it per turn: agent.thinking_body).
  *  `default` = no pick (the plan's default model). The neon level aliases pin the same level at the proxy. */

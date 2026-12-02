@@ -17,8 +17,28 @@ export function isPrivateAddress(ip: string): boolean {
     return a === 0 || a === 10 || a === 127 || a >= 224 || (a === 100 && b >= 64 && b <= 127) || (a === 169 && b === 254) ||
       (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 192 && b === 0) || (a === 198 && (b === 18 || b === 19));
   }
-  if (isIP(v) === 6) return v === "::" || v === "::1" || /^f[cd]/.test(v) || /^fe[89ab]/.test(v) || /^ff/.test(v) || v.startsWith("64:ff9b:") || v.startsWith("2001:db8");
+  if (isIP(v) === 6) {
+    const g = ipv6Groups(v);
+    const v4 = (hi: number, lo: number) => `${hi >> 8}.${hi & 255}.${lo >> 8}.${lo & 255}`;
+    // IPv4 inside IPv6: compatible (::a.b.c.d), SIIT (::ffff:0:a.b.c.d) and 6to4 (2002:aabb:ccdd::).
+    if (g.slice(0, 6).every((x) => x === 0) && (g[6] || g[7] > 1)) return isPrivateAddress(v4(g[6]!, g[7]!));
+    if (g.slice(0, 4).every((x) => x === 0) && g[4] === 0xffff && g[5] === 0) return isPrivateAddress(v4(g[6]!, g[7]!));
+    if (g[0] === 0x2002) return isPrivateAddress(v4(g[1]!, g[2]!));
+    return v === "::" || v === "::1" || /^f[cd]/.test(v) || /^fe[89abcdef]/.test(v) || /^ff/.test(v) || v.startsWith("64:ff9b:") || v.startsWith("2001:db8")
+      || (g[0] === 0x2001 && g[1] === 0) /* Teredo */ || (g[0] === 0x100 && g[1] === 0 && g[2] === 0 && g[3] === 0) /* discard */;
+  }
   return true; // not an IP literal: treat as unsafe
+}
+
+/** The eight 16-bit groups of a valid IPv6 literal (a trailing dotted IPv4 counts as two). */
+function ipv6Groups(v: string): number[] {
+  const tail = /(\d+)\.(\d+)\.(\d+)\.(\d+)$/.exec(v);
+  const s = tail ? v.slice(0, tail.index) + (((+tail[1]! << 8) | +tail[2]!).toString(16)) + ":" + (((+tail[3]! << 8) | +tail[4]!).toString(16)) : v;
+  const [head, rest] = s.split("::") as [string, string | undefined];
+  const a = head ? head.split(":") : [];
+  const b = rest ? rest.split(":") : [];
+  const groups = rest === undefined ? a : [...a, ...Array(8 - a.length - b.length).fill("0"), ...b];
+  return groups.map((x) => parseInt(x, 16));
 }
 
 /** The connect-time half of the guard: the address check above runs before fetch, which then resolves the name again

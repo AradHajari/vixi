@@ -1118,13 +1118,14 @@
         "steerFiles": "Dosyalar Vixi bitince gönderilebilir. Şimdi yalnızca metni gönder ya da bekle.",
         "steerPlaceholder": "Vixi çalışırken bir şey ekle…",
         "sendNowTitle": "Şimdi gönder. Vixi bulunduğu adımdan sonra durur, başka bir şey çalıştırmaz ve hemen yanıt verir.",
-        "steerHint": "Enter: Vixi bunu mevcut adımdan sonra okur · Durdurmak için Esc",
         "steerInterrupting": "Bunu göndermek için mevcut tur durduruluyor…",
         "steerNext": "Sıradaki olarak gider",
-        "nextStep": "Sonraki adımda",
-        "nextStepTitle": "Vixi bunu mevcut adımdan sonra okusun",
         "sendNowLater": "Vixi henüz başlamadı. Mümkün olur olmaz gönderilecek.",
-        "steerWaitingOk": "Önce onayını bekliyor"
+        "steerWaitingOk": "Önce onayını bekliyor",
+        "queueHint": "Enter: Vixi bitince gönder · {now}: şimdi gönder · Esc: durdur",
+        "queueTitle": "Sıraya ekle. Vixi bitince gönderilir.",
+        "save": "Kaydet",
+        "editQueued": "Sıradaki mesajı düzenle"
       },
       "model": {
         "label": "Model",
@@ -1396,6 +1397,62 @@
         "limitDefault": "Varsayılan ({at})",
         "limitThisChat": "Bu sohbet ({at})",
         "limitFailed": "Özetleme sınırı güncellenemedi."
+      },
+      "world": {
+        "googleMaps": "Google Haritalar",
+        "appleMaps": "Apple Haritalar",
+        "transitTitle": "{duration} · {depart}–{arrive}",
+        "transfers": "{count, plural, =0 {Aktarmasız} one {# aktarma} other {# aktarma}}",
+        "walkMin": "{m} dk yürüyüş",
+        "minutes": "{m} dk",
+        "toward": "{place} yönüne",
+        "stops": "{count, plural, one {# durak} other {# durak}}",
+        "schedules": "{source} tarifeleri; canlı gecikmeler farklı olabilir",
+        "legs": "Yolculuk bölümleri",
+        "open": "Açık",
+        "closed": "Kapalı",
+        "listingsTitle": "{count, plural, one {# ilan} other {# ilan}}",
+        "median": "medyan {price}",
+        "queryNear": "{place} yakınında {query}",
+        "kmApprox": "~{km} km",
+        "underNew": "yeniden %{pct} ucuz",
+        "newPrice": "Yeni: {price}",
+        "newAt": "{store} yeni: {price}",
+        "moreFlags": "+{count} daha",
+        "noListings": "Eşleşen ilan yok.",
+        "shipping": "+{price} kargo",
+        "sourcesLabel": "Vixi'nin baktığı yerler",
+        "legMode": {
+          "bus": "Otobüs",
+          "subway": "Metro",
+          "tram": "Tramvay",
+          "rail": "Tren",
+          "ferry": "Feribot",
+          "cable": "Teleferik",
+          "transit": "Toplu taşıma",
+          "walk": "Yürüyüş"
+        },
+        "status": {
+          "no_browser": "tarayıcınız gerekli",
+          "browser_offline": "tarayıcı çevrimdışı",
+          "login_required": "giriş gerekli",
+          "blocked": "engellendi",
+          "error": "yüklenmedi",
+          "skipped": "atlandı"
+        },
+        "cond": {
+          "new": "Yeni",
+          "open_box": "Açık kutu",
+          "like_new": "Yeni gibi",
+          "refurbished": "Yenilenmiş",
+          "excellent": "Mükemmel",
+          "very_good": "Çok iyi",
+          "good": "İyi",
+          "used": "İkinci el",
+          "fair": "Orta",
+          "poor": "Kötü",
+          "for_parts": "Parça için"
+        }
       }
     },
     "computers": {
@@ -4268,6 +4325,10 @@
         "close": "Kapat",
         "newChat": "Yeni sohbet",
         "recent": "Son"
+      },
+      "rail": {
+        "chats": "Sohbetler",
+        "code": "Kod"
       }
     },
     "payments": {

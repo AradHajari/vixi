@@ -1,7 +1,7 @@
 // Edit an earlier message, branch from it, and talk to Vixi while it works (unit tested in chat-edit.test.ts). Shared by
 // the web app (packages/ui) and the phone app. The instance does the transcript work (rewind / branch, upstream's /rewind);
-// this is the app's side: which stored message a bubble is, and the small queue of messages typed while a turn runs
-// (steered into it, or sent when it is done).
+// this is the app's side: which stored message a bubble is, and the queue of messages typed while a turn runs (each waits
+// there, editable, and goes when the turn is done; Send now steers one into the running turn).
 
 /** The fields of a chat bubble these helpers read (web UiMessage, phone Turn). */
 export interface EditableMessage { id: string; role: string; content: string }
@@ -37,10 +37,10 @@ export function editRefusal(code: string | undefined): "busy" | "helpersBusy" | 
 /* ---------------- messages typed while Vixi works ---------------- */
 
 /**
- * `sending`: going to the running turn now. `delivered`: the turn took it: Vixi reads it before its next action (the call
- * already running finishes, nothing planned after it starts), and it can no longer be changed. `queued`: the turn could not
- * take it (not started yet, waiting on your OK, or over): it goes as the next message when Vixi is done, and can be edited,
- * removed or sent now until then. `interrupting`: you picked "Send now": the turn ends at once (no planned step runs; there
+ * `queued`: typed while Vixi works: it goes as the next message when Vixi is done, and can be edited, removed or sent now
+ * until then. `sending`: Send now, going to the running turn. `delivered`: the turn took it: Vixi reads it before its next
+ * action (the call already running finishes, nothing planned after it starts), and it can no longer be changed (a turn that
+ * could not take it, e.g. waiting on your OK, leaves it queued). `interrupting`: you picked "Send now": the turn ends at once (no planned step runs; there
  * is no background turn), and this goes next, first.
  */
 export type SteerState = "sending" | "delivered" | "queued" | "interrupting";
@@ -154,16 +154,37 @@ export function queuedSteers<I extends AnyItem>(list: I[], sessionId: string | n
   return sessionId ? list.filter((x) => x.sessionId === sessionId && x.state !== "delivered") : [];
 }
 
-/** The next message to send once the chat is idle: a "Send now" item first, else its oldest queued item. */
-export function nextQueued<I extends AnyItem>(list: I[], sessionId: string | null): I | null {
+/** The next message to send once the chat is idle: a "Send now" item first, else its oldest queued item. Nothing while
+ *  you edit one of this chat's queued messages (`editing`: its id), so the line keeps its order. */
+export function nextQueued<I extends AnyItem>(list: I[], sessionId: string | null, editing?: string | null): I | null {
   if (!sessionId) return null;
   const mine = list.filter((x) => x.sessionId === sessionId && x.state === "queued");
+  if (editing && mine.some((x) => x.id === editing)) return null;
   return mine.find((x) => x.now) ?? mine[0] ?? null;
 }
 
-/** Composer text after taking a queued message back to edit: it goes after whatever is being typed. */
-export function withEdited(current: string, text: string): string {
-  return current.trim() ? `${current.replace(/\s+$/, "")}\n${text}` : text;
+/** A queued message edited in place: it keeps its place in line; emptied, it leaves the queue. */
+export function editSteer<I extends AnyItem>(list: I[], id: string, text: string): I[] {
+  const t = text.trim();
+  if (!t) return removeSteer(list, id);
+  return list.map((x) => (x.id === id && (x.state === "queued" || x.state === "held") ? { ...x, text: t } : x));
+}
+
+/** What a reload keeps: the messages still waiting (queued, or held after a Stop). One on its way to the turn is not
+ *  kept: the turn has it, or gives it back as `pending_steer`. */
+export function steersToKeep(list: AnyItem[]): AnyItem[] {
+  return list.filter((x) => x.state === "queued" || x.state === "held");
+}
+
+/** The kept queue read back (from storage: anything malformed is dropped). */
+export function restoreSteers(raw: unknown): SteerItem<HeldSteerState>[] {
+  if (!Array.isArray(raw)) return [];
+  return raw.flatMap((x) => {
+    const o = x as Partial<SteerItem<HeldSteerState>> | null;
+    if (!o || typeof o.id !== "string" || typeof o.sessionId !== "string" || typeof o.text !== "string" || !o.text.trim()) return [];
+    if (o.state !== "queued" && o.state !== "held") return [];
+    return [{ id: o.id, sessionId: o.sessionId, text: o.text, state: o.state, ...(typeof o.sentAt === "number" ? { sentAt: o.sentAt } : {}), ...(o.now ? { now: true } : {}), ...(o.taken ? { taken: true } : {}) }];
+  });
 }
 
 /**

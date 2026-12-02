@@ -1118,13 +1118,14 @@
         "steerFiles": "ส่งไฟล์ได้เมื่อ Vixi ทำเสร็จ ส่งเฉพาะข้อความตอนนี้หรือรอก่อน",
         "steerPlaceholder": "เพิ่มอะไรสักอย่างขณะที่ Vixi ทำงาน…",
         "sendNowTitle": "ส่งเลย Vixi จะหยุดหลังขั้นตอนที่ทำอยู่ ไม่ทำอะไรเพิ่ม และตอบคุณทันที",
-        "steerHint": "Enter: Vixi จะอ่านหลังขั้นตอนปัจจุบัน · Esc เพื่อหยุด",
         "steerInterrupting": "กำลังหยุดรอบปัจจุบันเพื่อส่งข้อความนี้…",
         "steerNext": "ส่งเป็นรายการถัดไป",
-        "nextStep": "ในขั้นตอนถัดไป",
-        "nextStepTitle": "ให้ Vixi อ่านหลังขั้นตอนปัจจุบัน",
         "sendNowLater": "Vixi ยังไม่เริ่ม ข้อความนี้จะถูกส่งทันทีที่ทำได้",
-        "steerWaitingOk": "กำลังรอการอนุมัติจากคุณก่อน"
+        "steerWaitingOk": "กำลังรอการอนุมัติจากคุณก่อน",
+        "queueHint": "Enter: ส่งเมื่อ Vixi ทำเสร็จ · {now}: ส่งตอนนี้ · Esc: หยุด",
+        "queueTitle": "เพิ่มลงในคิว จะส่งเมื่อ Vixi ทำเสร็จ",
+        "save": "บันทึก",
+        "editQueued": "แก้ไขข้อความในคิว"
       },
       "model": {
         "label": "โมเดล",
@@ -1396,6 +1397,62 @@
         "limitDefault": "ค่าเริ่มต้น ({at})",
         "limitThisChat": "แชตนี้ ({at})",
         "limitFailed": "ไม่สามารถอัปเดตขีดจำกัดการสรุปได้"
+      },
+      "world": {
+        "googleMaps": "แผนที่ Google",
+        "appleMaps": "แผนที่ Apple",
+        "transitTitle": "{duration} · {depart}–{arrive}",
+        "transfers": "{count, plural, =0 {ไม่ต้องต่อรถ} other {ต่อรถ # ครั้ง}}",
+        "walkMin": "เดิน {m} นาที",
+        "minutes": "{m} นาที",
+        "toward": "มุ่งหน้า {place}",
+        "stops": "{count, plural, other {# ป้าย}}",
+        "schedules": "ตารางเวลาจาก {source} ความล่าช้าจริงอาจต่างไป",
+        "legs": "ช่วงการเดินทาง",
+        "open": "เปิด",
+        "closed": "ปิด",
+        "listingsTitle": "{count, plural, other {# ประกาศ}}",
+        "median": "มัธยฐาน {price}",
+        "queryNear": "{query} ใกล้ {place}",
+        "kmApprox": "~{km} กม.",
+        "underNew": "ถูกกว่าของใหม่ {pct}%",
+        "newPrice": "ของใหม่: {price}",
+        "newAt": "ของใหม่ที่ {store}: {price}",
+        "moreFlags": "+อีก {count}",
+        "noListings": "ไม่มีประกาศที่ตรงกัน",
+        "shipping": "+ค่าส่ง {price}",
+        "sourcesLabel": "ที่ที่ Vixi ค้นหา",
+        "legMode": {
+          "bus": "รถบัส",
+          "subway": "รถไฟใต้ดิน",
+          "tram": "รถราง",
+          "rail": "รถไฟ",
+          "ferry": "เรือข้ามฟาก",
+          "cable": "กระเช้า",
+          "transit": "ขนส่งสาธารณะ",
+          "walk": "เดิน"
+        },
+        "status": {
+          "no_browser": "ต้องใช้เบราว์เซอร์ของคุณ",
+          "browser_offline": "เบราว์เซอร์ออฟไลน์",
+          "login_required": "ต้องลงชื่อเข้าใช้",
+          "blocked": "ถูกบล็อก",
+          "error": "โหลดไม่ได้",
+          "skipped": "ข้ามไป"
+        },
+        "cond": {
+          "new": "ใหม่",
+          "open_box": "เปิดกล่อง",
+          "like_new": "เหมือนใหม่",
+          "refurbished": "ปรับสภาพ",
+          "excellent": "ดีเยี่ยม",
+          "very_good": "ดีมาก",
+          "good": "ดี",
+          "used": "มือสอง",
+          "fair": "พอใช้",
+          "poor": "แย่",
+          "for_parts": "สำหรับอะไหล่"
+        }
       }
     },
     "computers": {
@@ -4268,6 +4325,10 @@
         "close": "ปิด",
         "newChat": "แชทใหม่",
         "recent": "ล่าสุด"
+      },
+      "rail": {
+        "chats": "แชท",
+        "code": "โค้ด"
       }
     },
     "payments": {

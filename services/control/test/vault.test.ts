@@ -9,7 +9,7 @@ import { instanceToken, instHeaders, listen, makeApp, signup, type TestApp } fro
 const SECRET = "hunter2-SUPER-SECRET-VALUE-9f8e7d";
 const SECRET2 = "sk-live-ANOTHER-SECRET-123abc";
 let t: TestApp;
-beforeAll(async () => { t = await makeApp(); });
+beforeAll(async () => { t = await makeApp({ env: { VAULT_BULK_SITE_LOGINS: "1" } }); }); // the hosted service's setting
 afterAll(async () => { await t?.close(); });
 
 describe("envelope encryption", () => {

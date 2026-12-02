@@ -10,7 +10,8 @@
 import { usePathname as useNextPathname } from "../../platform/router";
 import { createContext, useContext, useMemo, type ReactNode } from "react";
 import { DEFAULT_LOCALE, localizePath, stripLocale, type Locale } from "../../lib/i18n/config";
-import { createTranslator, type Messages, type Translator } from "../../lib/i18n/format";
+import { isSelfHosted } from "../../lib/edition";
+import { createTranslator, type Messages, type Translator, type Vars } from "../../lib/i18n/format";
 
 type Ctx = { locale: Locale; messages: Messages; setLocale?: (l: Locale) => void };
 const I18nContext = createContext<Ctx>({ locale: DEFAULT_LOCALE, messages: {} });
@@ -37,9 +38,18 @@ export function useLocale(): Locale {
   return useContext(I18nContext).locale;
 }
 
+/** Where these say "Vixi cloud" for where a chat runs, a self-hosted server says "Server". */
+const SERVER_NAMED = new Set(["app.chat.devices", "app.chat.origin"]);
+
 export function useT(namespace = ""): Translator {
   const { locale, messages } = useContext(I18nContext);
-  return useMemo(() => createTranslator(locale, messages, namespace), [locale, messages, namespace]);
+  const server = SERVER_NAMED.has(namespace) && isSelfHosted();
+  return useMemo(() => {
+    const t = createTranslator(locale, messages, namespace);
+    if (!server) return t;
+    const name = createTranslator(locale, messages, "app.selfHosted.server")("label");
+    return Object.assign((key: string, vars?: Vars) => (key === "cloud" ? name : t(key, vars)), t);
+  }, [locale, messages, namespace, server]);
 }
 
 /** The current pathname without its locale prefix (what nav highlighting and path checks compare against). */

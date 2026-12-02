@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { isSelfHosted, setEdition } from "./edition";
+import { isSelfHosted, serverSendsMail, setEdition } from "./edition";
 import { captureSetupToken, clearSetupToken, parseSetupToken, setupToken } from "./setup-token";
 import { chooseServer, switchAccountStorage } from "./server-switch";
 
@@ -20,6 +20,11 @@ describe("edition", () => {
     for (const c of [null, {}, { edition: "cloud" as const }]) { setEdition(c); expect(isSelfHosted()).toBe(false); }
     setEdition({ edition: "self-hosted" }); expect(isSelfHosted()).toBe(true);
     setEdition(null);
+  });
+  it("knows when the server can't send mail (older servers are assumed to)", () => {
+    setEdition({ edition: "self-hosted", features: { magicLinkEmail: false } }); expect(serverSendsMail()).toBe(false);
+    setEdition({ edition: "self-hosted" }); expect(serverSendsMail()).toBe(true);
+    setEdition(null); expect(serverSendsMail()).toBe(true);
   });
 });
 

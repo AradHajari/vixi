@@ -198,8 +198,8 @@ async function userDomain(ctx: Ctx, userId: string): Promise<string | null> {
 }
 
 /** The automation run a session belongs to (loop guard for changes made from automation sessions). */
-export async function runForSession(ctx: Ctx, sessionId: string | null | undefined): Promise<string | null> {
+export async function runForSession(ctx: Ctx, userId: string, sessionId: string | null | undefined): Promise<string | null> {
   if (!sessionId) return null;
-  const [r] = await ctx.db.select({ id: automationRuns.id }).from(automationRuns).where(eq(automationRuns.sessionId, sessionId)).limit(1);
+  const [r] = await ctx.db.select({ id: automationRuns.id }).from(automationRuns).where(and(eq(automationRuns.userId, userId), eq(automationRuns.sessionId, sessionId))).limit(1);
   return r?.id ?? null;
 }

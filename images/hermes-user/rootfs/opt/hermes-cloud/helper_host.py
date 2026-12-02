@@ -382,7 +382,7 @@ def _seed_helper_config(spec: dict[str, Any]) -> None:
         thresholds = {}
         ctx_lengths = {}
     model = str(spec.get("model") or "")
-    if model and model not in thresholds and "gemini" in model.lower():
+    if model and model not in thresholds and ("gemini" in model.lower() or model.startswith("claude-")):
         thresholds[model] = 250_000
         ctx_lengths.setdefault(model, 1_048_576)
     cfg: dict[str, Any] = {
@@ -399,7 +399,7 @@ def _seed_helper_config(spec: dict[str, Any]) -> None:
             "vixi_model_threshold_tokens": thresholds,
         },
         # Remote helpers run as platform="subagent" (machine-paced -> 5m tier under auto). Gemini uses implicit
-        # caching and rejects Anthropic cache_control headers (stripped by model-proxy too).
+        # caching and rejects Anthropic cache_control headers (stripped by model-proxy too); Claude models cache with them.
         "prompt_caching": {"cache_ttl": "auto"},
     }
     if model and ctx_lengths.get(model):
@@ -408,7 +408,7 @@ def _seed_helper_config(spec: dict[str, Any]) -> None:
                 "base_url": spec.get("base_url") or "",
                 "context_length": 200_000,
                 "models": {
-                    m: {"prompt_caching": False, "supports_vision": True, "context_length": cl}
+                    m: {"prompt_caching": m.startswith("claude-"), "supports_vision": True, "context_length": cl}
                     for m, cl in ctx_lengths.items()
                 },
             }

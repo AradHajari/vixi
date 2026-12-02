@@ -325,6 +325,29 @@ def apply_to_messages(messages: list[dict[str, Any]], acts: dict[str, str], syst
     return out, system, found
 
 
+def apply_to_input(value: Any, acts: dict[str, str], role: str = "user") -> tuple[Any, list[str]]:
+    """``input`` / ``prompt`` of the Responses, embeddings and completions APIs. Strings and role items are what the
+    caller sent (they may block); other items (tool outputs) are redacted only, like tool results in messages."""
+    found: list[str] = []
+
+    def as_msg(text: str, role: str) -> str:
+        msgs, f = apply_to_messages([{"role": role, "content": text}], acts)
+        found.extend(f)
+        return msgs[0]["content"]
+
+    def item(v: Any) -> Any:
+        if isinstance(v, str):
+            return as_msg(v, role)
+        if isinstance(v, dict) and "role" in v:
+            msgs, f = apply_to_messages([v], acts)
+            found.extend(f)
+            return msgs[0]
+        return walk_strings(v, lambda t: as_msg(t, "tool"))
+
+    out = [item(v) for v in value] if isinstance(value, list) else item(value)
+    return out, found
+
+
 def _dlp_config(user_api_key_dict: Any) -> dict[str, Any] | None:
     for attr in ("metadata", "team_metadata"):
         md = getattr(user_api_key_dict, attr, None) or {}
@@ -661,13 +684,20 @@ class TavixDlp(CustomGuardrail):  # type: ignore[misc,valid-type]
 
     async def async_pre_call_hook(self, user_api_key_dict: Any, cache: Any, data: dict, call_type: str):  # noqa: D401
         acts = actions_for(_dlp_config(user_api_key_dict))
-        if not acts or not isinstance(data.get("messages"), list):
+        if not acts:
             return data
         try:
-            if data.get("system") is not None:
-                data["messages"], data["system"], found = apply_to_messages(data["messages"], acts, data["system"])
-            else:
-                data["messages"], found = apply_to_messages(data["messages"], acts)
+            found: list[str] = []
+            if isinstance(data.get("messages"), list):
+                if data.get("system") is not None:
+                    data["messages"], data["system"], found = apply_to_messages(data["messages"], acts, data["system"])
+                else:
+                    data["messages"], found = apply_to_messages(data["messages"], acts)
+            # Instructions are a system prompt: redacted, never blocked (as `system` above).
+            for key, role in (("input", "user"), ("prompt", "user"), ("instructions", "system")):
+                if data.get(key) is not None:
+                    data[key], more = apply_to_input(data[key], acts, role)
+                    found += more
         except DlpBlocked as exc:
             msg = f"Blocked by data loss prevention: the request contains {exc.args[0]} data your organization doesn't allow to be sent to the model."
             if HTTPException is not None:

@@ -78,3 +78,4 @@ benchmarks/results/hle*/**
 # gated per-task outputs of combined research runs and raw run dumps
 benchmarks/results/research/**/gaia*
 qa-archive/**/gaia*/
+*.egg-info/

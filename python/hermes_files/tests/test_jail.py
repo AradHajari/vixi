@@ -248,3 +248,11 @@ def test_libreoffice_profile_blocks_linked_files(tmp_path):
         red = [1 for i in d[0].get_images() if pymupdf.Pixmap(d, i[0]).pixel(1, 1)[:3] == (255, 0, 0)]
     assert red == []
 
+
+
+def test_matplotlib_config_is_per_job(jail, monkeypatch):
+    j, _other, env = jail
+    monkeypatch.delenv("MPLCONFIGDIR", raising=False)
+    spec = _spec(j, type="bar", labels=["a", "b"], series=[{"name": "s", "values": [1, 2]}])
+    hf("create-chart", "--spec", spec, "--out", j / "out" / "c.png", env=env)
+    assert (j / "tmp" / "mpl").is_dir()  # not a shared /tmp/hermes-files/mpl another job could plant a matplotlibrc in

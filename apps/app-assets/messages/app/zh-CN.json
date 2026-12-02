@@ -1115,16 +1115,17 @@
         "steerFiles": "文件需在 Vixi 完成后发送。现在只发送文字，或稍等。",
         "steerPlaceholder": "在 Vixi 工作时补充内容…",
         "sendNowTitle": "立即发送。Vixi 会在当前步骤后停止，不再执行任何操作，并立刻回复你。",
-        "steerHint": "Enter：Vixi 会在当前步骤后读取 · Esc 停止",
         "steerInterrupting": "正在停止当前回合以发送此消息…",
         "steerNext": "下一条发送",
-        "nextStep": "下一步时",
-        "nextStepTitle": "让 Vixi 在当前步骤后读取",
         "sendNowLater": "Vixi 还没开始，会尽快发送。",
         "steerHeld": "未发送。你停止了 Vixi。",
         "heldSendTitle": "作为新消息立即发送给 Vixi",
         "discard": "丢弃",
-        "steerWaitingOk": "正在等待你先批准"
+        "steerWaitingOk": "正在等待你先批准",
+        "queueHint": "Enter：Vixi 完成后发送 · {now}：立即发送 · Esc：停止",
+        "queueTitle": "加入队列。Vixi 完成后发送。",
+        "save": "保存",
+        "editQueued": "编辑排队中的消息"
       },
       "model": {
         "label": "模型",
@@ -1396,6 +1397,62 @@
         "limitDefault": "默认 ({at})",
         "limitThisChat": "当前对话 ({at})",
         "limitFailed": "无法更新摘要阈值。"
+      },
+      "world": {
+        "googleMaps": "Google 地图",
+        "appleMaps": "Apple 地图",
+        "transitTitle": "{duration} · {depart}–{arrive}",
+        "transfers": "{count, plural, =0 {无需换乘} other {换乘 # 次}}",
+        "walkMin": "步行 {m} 分钟",
+        "minutes": "{m} 分钟",
+        "toward": "开往 {place}",
+        "stops": "{count, plural, other {# 站}}",
+        "schedules": "时刻表来自 {source}，实时延误可能不同",
+        "legs": "行程分段",
+        "open": "营业中",
+        "closed": "已打烊",
+        "listingsTitle": "{count, plural, other {# 条信息}}",
+        "median": "中位价 {price}",
+        "queryNear": "{place}附近的{query}",
+        "kmApprox": "约 {km} 公里",
+        "underNew": "比新品便宜 {pct}%",
+        "newPrice": "新品：{price}",
+        "newAt": "{store} 新品：{price}",
+        "moreFlags": "另有 {count} 条",
+        "noListings": "没有匹配的信息。",
+        "shipping": "运费 +{price}",
+        "sourcesLabel": "Vixi 查找的地方",
+        "legMode": {
+          "bus": "公交",
+          "subway": "地铁",
+          "tram": "有轨电车",
+          "rail": "火车",
+          "ferry": "轮渡",
+          "cable": "缆车",
+          "transit": "公共交通",
+          "walk": "步行"
+        },
+        "status": {
+          "no_browser": "需要你的浏览器",
+          "browser_offline": "浏览器离线",
+          "login_required": "需要登录",
+          "blocked": "被拦截",
+          "error": "未加载",
+          "skipped": "已跳过"
+        },
+        "cond": {
+          "new": "全新",
+          "open_box": "开箱",
+          "like_new": "几乎全新",
+          "refurbished": "翻新",
+          "excellent": "极好",
+          "very_good": "很好",
+          "good": "良好",
+          "used": "二手",
+          "fair": "一般",
+          "poor": "较差",
+          "for_parts": "仅作配件"
+        }
       }
     },
     "computers": {
@@ -4268,6 +4325,10 @@
         "close": "关闭",
         "newChat": "新聊天",
         "recent": "最近"
+      },
+      "rail": {
+        "chats": "聊天",
+        "code": "代码"
       }
     },
     "payments": {

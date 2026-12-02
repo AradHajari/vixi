@@ -44,13 +44,13 @@ export function endpoints(env: Ctx["env"]) {
  * Google; SSO and SCIM are not served self-hosted). Only the first-run setup skips it. `proven` = the person just proved
  * they own the address.
  */
-export async function assertMayRegister(ctx: Ctx, email: string, proven: boolean): Promise<void> {
+export async function assertMayRegister(ctx: Ctx, email: string, proven: boolean, db: Read = ctx.db): Promise<void> {
   if (!ctx.env.SELF_HOSTED) return;
-  const row = await serverRow(ctx.db);
+  const row = await serverRow(db);
   if (row?.registrationMode === "open") return;
   if (row?.registrationMode !== "invite-only") throw new HttpError(403, "registration_closed", "This server isn't accepting new accounts.");
   // Only the server owner's invites count: any member can create an organization and invite people to it.
-  const [invite] = await ctx.db.select({ id: invites.id }).from(invites).where(and(
+  const [invite] = await db.select({ id: invites.id }).from(invites).where(and(
     sql`lower(${invites.email}) = ${email}`, eq(invites.invitedBy, row.ownerId), isNull(invites.acceptedAt), gt(invites.expiresAt, new Date(ctx.clock.now())),
   )).limit(1);
   if (!invite) throw new HttpError(403, "registration_closed", "You need an invite from the owner of this server to create an account.");
@@ -58,6 +58,9 @@ export async function assertMayRegister(ctx: Ctx, email: string, proven: boolean
   // delivery no proof is possible, and the address alone decides.
   if (!proven && ctx.email.name !== "log") throw new HttpError(403, "registration_closed", "Use an emailed code to accept your invite. You can set a password after that.");
 }
+
+/** Setup, sign-ups and the owner's departure take turns: none of them may act on what another is about to change. */
+export const lockSetup = (tx: Pick<Db, "execute">) => tx.execute(sql`select pg_advisory_xact_lock(hashtextextended('vixi-self-hosted-setup', 0))`);
 
 /** Constant time whatever the lengths (both sides are hashed). False when the server has no SETUP_TOKEN. */
 export const setupTokenOk = (env: Ctx["env"], given: string) => !!env.SETUP_TOKEN && safeEqual(sha256(given), sha256(env.SETUP_TOKEN));
@@ -70,13 +73,17 @@ export async function createOwner(ctx: Ctx, o: { email: string; name: string; pa
   const at = new Date(ctx.clock.now());
   const llm = o.llm ? mergeLlm(ctx, { providers: {}, chatProvider: null }, o.llm) : { providers: {}, chatProvider: null };
   return ctx.db.transaction(async (tx) => {
-    await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended('vixi-self-hosted-setup', 0))`);
+    await lockSetup(tx);
     if ((await serverRow(tx)) || (await anyPerson(tx))) throw new HttpError(409, "setup_complete", "This server is already set up. Sign in instead.");
     const [u] = await tx.insert(users).values({ email: o.email, name: o.name, passwordHash: o.passwordHash, role: "user", createdAt: at }).returning();
     await tx.insert(selfHostedServer).values({ ownerId: u!.id, registrationMode: o.registrationMode, llm: llm.providers, chatProvider: llm.chatProvider, updatedAt: at });
     await writeAudit(tx, { userId: u!.id, actor: "user", action: "server.setup", meta: { registrationMode: o.registrationMode, provider: o.llm?.provider ?? null } });
     return u!;
   });
+}
+
+export async function isServerOwner(ctx: Ctx, userId: string): Promise<boolean> {
+  return ctx.env.SELF_HOSTED && (await serverRow(ctx.db))?.ownerId === userId;
 }
 
 export async function requireOwner(ctx: Ctx, userId: string): Promise<ServerRow> {
@@ -135,10 +142,10 @@ export async function serverUsers(ctx: Ctx, ownerId: string): Promise<SelfHosted
 
 /** The owner can't leave while other people have accounts: nobody could manage the server. As the last person they can;
  *  the row goes with the account and setup opens again (it still needs SETUP_TOKEN). */
-export async function assertOwnerMayLeave(ctx: Ctx, userId: string): Promise<void> {
+export async function assertOwnerMayLeave(ctx: Ctx, userId: string, db: Read = ctx.db): Promise<void> {
   if (!ctx.env.SELF_HOSTED) return;
-  const row = await serverRow(ctx.db);
+  const row = await serverRow(db);
   if (row?.ownerId !== userId) return;
-  const [other] = await ctx.db.select({ id: users.id }).from(users).where(and(livePerson, sql`${users.id} <> ${userId}`)).limit(1);
+  const [other] = await db.select({ id: users.id }).from(users).where(and(livePerson, sql`${users.id} <> ${userId}`)).limit(1);
   if (other) throw new HttpError(409, "conflict", "You own this server and other people have accounts on it. They need to delete theirs first.");
 }

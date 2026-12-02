@@ -192,7 +192,7 @@ export class AccountDomain extends ClientBase {
   sendVerifyEmailCode() { return this.verifyEmailStart(); }
   /** The account's devices. `includeRevoked`: removed ones too (`revokedAt` set), so old messages can still name them. */
   devices(opts: { includeRevoked?: boolean } = {}) { return this.request<Device[]>("api", opts.includeRevoked ? "/v1/devices?include=revoked" : "/v1/devices"); }
-  revokeDevice(id: string) { return this.request<void>("api", `/v1/devices/${id}`, { method: "DELETE" }); }
+  revokeDevice(id: string) { return this.request<void>("api", `/v1/devices/${encodeURIComponent(id)}`, { method: "DELETE" }); }
   /** VAPID public key for browser web push; null when the deployment has no web push (404). */
   async vapidPublicKey(): Promise<string | null> {
     try { return (await this.request<{ publicKey: string }>("api", "/v1/push/vapid", { auth: false })).publicKey; }
@@ -203,13 +203,13 @@ export class AccountDomain extends ClientBase {
   setPushToken(token: string, provider: "expo" | "apns" | "fcm" | "webpush", opts: { localEventReminders?: boolean } = {}) {
     const id = this.deviceId;
     if (!id) throw new Error("Not signed in");
-    return this.request<void>("api", `/v1/devices/${id}/push-token`, { method: "POST", json: { token, provider, ...(opts.localEventReminders !== undefined ? { localEventReminders: opts.localEventReminders } : {}) } });
+    return this.request<void>("api", `/v1/devices/${encodeURIComponent(id)}/push-token`, { method: "POST", json: { token, provider, ...(opts.localEventReminders !== undefined ? { localEventReminders: opts.localEventReminders } : {}) } });
   }
   /** Drops this device's push token (notifications off for this device). */
   clearPushToken() {
     const id = this.deviceId;
     if (!id) return Promise.resolve();
-    return this.request<void>("api", `/v1/devices/${id}/push-token`, { method: "DELETE" });
+    return this.request<void>("api", `/v1/devices/${encodeURIComponent(id)}/push-token`, { method: "DELETE" });
   }
   instance() { return this.request<InstanceState>("api", "/v1/instance"); }
   wake() { return this.request<InstanceState>("api", "/v1/instance/wake", { method: "POST", json: {} }); }
@@ -239,15 +239,15 @@ export class AccountDomain extends ClientBase {
   /** `access`: a capability id to allow on a connected account (least privilege: write access is asked for when needed). */
   // credentials: the API sets an HttpOnly cookie that binds the OAuth callback to this browser (a web connect then needs no
   // "Connect X to account …?" confirmation; the installed apps' system browser gets that page instead).
-  startConnection(id: string, body: { access?: string } = {}) { return this.request<ConnectionStart>("api", `/v1/connections/${id}/start`, { method: "POST", json: body, credentials: "include" }); }
+  startConnection(id: string, body: { access?: string } = {}) { return this.request<ConnectionStart>("api", `/v1/connections/${encodeURIComponent(id)}/start`, { method: "POST", json: body, credentials: "include" }); }
   /** Telegram own-bot flow: the token from @BotFather (checked live); returns the link that sends Start to the bot. */
   telegramOwnToken(flowId: string, token: string) { return this.request<{ bot: string; startLink: string }>("api", "/v1/connections/telegram/token", { method: "POST", json: { flowId, token } }); }
   /** Ends an in-progress connect flow (closed popup/dialog) so a late provider callback can't connect; returns the card's state. */
-  cancelConnection(id: string, flowId: string) { return this.request<{ state: Connection["state"] }>("api", `/v1/connections/${id}/cancel`, { method: "POST", json: { flowId } }); }
+  cancelConnection(id: string, flowId: string) { return this.request<{ state: Connection["state"] }>("api", `/v1/connections/${encodeURIComponent(id)}/cancel`, { method: "POST", json: { flowId } }); }
   /** The flow's own outcome: connecting (pending), connected, or not_connected with `error` (denied, failed, cancelled, expired). Telegram adds its step. */
-  pollConnection(id: string, flowId: string) { return this.request<{ state: Connection["state"]; account?: string; error?: string; step?: "token" | "start"; bot?: string }>("api", `/v1/connections/${id}/poll`, { method: "POST", json: { flowId } }); }
-  completeConnection(id: string, body: { flowId?: string; token?: string; values?: Record<string, string> }) { return this.request<Connection>("api", `/v1/connections/${id}/complete`, { method: "POST", json: body }); }
-  disconnect(id: string) { return this.request<void>("api", `/v1/connections/${id}`, { method: "DELETE" }); }
+  pollConnection(id: string, flowId: string) { return this.request<{ state: Connection["state"]; account?: string; error?: string; step?: "token" | "start"; bot?: string }>("api", `/v1/connections/${encodeURIComponent(id)}/poll`, { method: "POST", json: { flowId } }); }
+  completeConnection(id: string, body: { flowId?: string; token?: string; values?: Record<string, string> }) { return this.request<Connection>("api", `/v1/connections/${encodeURIComponent(id)}/complete`, { method: "POST", json: body }); }
+  disconnect(id: string) { return this.request<void>("api", `/v1/connections/${encodeURIComponent(id)}`, { method: "DELETE" }); }
   /** Connector request hub (I3): ask for an app Vixi does not offer yet. One row per person and service, so asking twice is harmless. */
   requestConnector(body: { service: string; reason: string; url?: string }) { return this.request<ConnectorRequest>("api", "/v1/connector-requests", { method: "POST", json: body }); }
   connectorRequests() { return this.request<ConnectorRequest[]>("api", "/v1/connector-requests"); }
@@ -263,15 +263,15 @@ export class AccountDomain extends ClientBase {
   telegramLinkPassword(password: string) { return this.request<TelegramLink>("edge", `${TELEGRAM_LINK_PATH}/password`, { method: "POST", json: { password } }); }
   telegramUnlink() { return this.request<TelegramLink>("edge", TELEGRAM_LINK_PATH, { method: "DELETE" }); }
   credentialRequests(status = "pending") { return this.request<CredentialRequest[]>("api", `/v1/credential-requests?status=${status}`); }
-  fulfilCredential(id: string, values: Record<string, string>) { return this.request<{ secretRef: string }>("api", `/v1/credential-requests/${id}/fulfil`, { method: "POST", json: { values } }); }
+  fulfilCredential(id: string, values: Record<string, string>) { return this.request<{ secretRef: string }>("api", `/v1/credential-requests/${encodeURIComponent(id)}/fulfil`, { method: "POST", json: { values } }); }
   /** "Continue with Google / Apple" on a website login: nothing is saved; the user signs in on the site in the browser view (QA-160). */
-  socialCredential(id: string, provider: SocialProvider, site?: string) { return this.request<void>("api", `/v1/credential-requests/${id}/social`, { method: "POST", json: site ? { provider, site } : { provider } }); }
+  socialCredential(id: string, provider: SocialProvider, site?: string) { return this.request<void>("api", `/v1/credential-requests/${encodeURIComponent(id)}/social`, { method: "POST", json: site ? { provider, site } : { provider } }); }
   /** Saved site logins with how each signs in (password or a social account); no secrets. */
   siteLogins() { return this.request<SiteLoginRow[]>("api", "/v1/site-logins"); }
-  removeSiteLogin(id: string) { return this.request<void>("api", `/v1/site-logins/${id}`, { method: "DELETE" }); }
-  declineCredential(id: string) { return this.request<void>("api", `/v1/credential-requests/${id}/decline`, { method: "POST", json: {} }); }
+  removeSiteLogin(id: string) { return this.request<void>("api", `/v1/site-logins/${encodeURIComponent(id)}`, { method: "DELETE" }); }
+  declineCredential(id: string) { return this.request<void>("api", `/v1/credential-requests/${encodeURIComponent(id)}/decline`, { method: "POST", json: {} }); }
   vault() { return this.request<Array<{ id: string; service: string; name: string; createdAt: string; lastUsedAt: string | null }>>("api", "/v1/vault"); }
-  deleteVaultItem(id: string) { return this.request<void>("api", `/v1/vault/${id}`, { method: "DELETE" }); }
+  deleteVaultItem(id: string) { return this.request<void>("api", `/v1/vault/${encodeURIComponent(id)}`, { method: "DELETE" }); }
   // ---------- payments v2 (docs/PAYMENTS.md) ----------
   paymentMethods() { return this.request<PaymentMethod[]>("api", "/v1/payment-methods"); }
   /** `usage: "off_session"` when the card is for a plan (renewals charge it without the user present). */
@@ -408,11 +408,11 @@ export class AccountDomain extends ClientBase {
     /** Newest first; `q` filters by email/name on the server, `limit`/`offset` page (default 1000 users). */
     users: (o: { q?: string; limit?: number; offset?: number } = {}) => this.request<unknown[]>("api", `/v1/admin/users${qs(o)}`),
     instances: () => this.request<unknown[]>("api", "/v1/admin/instances"),
-    action: (userId: string, action: "wake" | "sleep" | "restart") => this.request<unknown>("api", `/v1/admin/instances/${userId}/${action}`, { method: "POST", json: {} }),
-    logs: (userId: string, tail = 200) => this.request<{ lines: string[] }>("api", `/v1/admin/instances/${userId}/logs?tail=${tail}`),
+    action: (userId: string, action: "wake" | "sleep" | "restart") => this.request<unknown>("api", `/v1/admin/instances/${encodeURIComponent(userId)}/${action}`, { method: "POST", json: {} }),
+    logs: (userId: string, tail = 200) => this.request<{ lines: string[] }>("api", `/v1/admin/instances/${encodeURIComponent(userId)}/logs?tail=${tail}`),
     stats: () => this.request<Record<string, unknown>>("api", "/v1/admin/stats"),
     /** Env of an instance's swarm service as name -> value length (never values): why did it boot without its model key? */
-    instanceEnv: (userId: string) => this.request<{ env: { lengths: Record<string, number>; duplicates: string[] } | null }>("api", `/v1/admin/instances/${userId}/env`),
+    instanceEnv: (userId: string) => this.request<{ env: { lengths: Record<string, number>; duplicates: string[] } | null }>("api", `/v1/admin/instances/${encodeURIComponent(userId)}/env`),
     alerts: (o: { limit?: number; offset?: number } = {}) => this.request<unknown[]>("api", `/v1/admin/alerts${qs(o)}`),
     usage: (days = 30) => this.request<Record<string, unknown>>("api", `/v1/admin/usage?days=${days}`),
     /** Deletes a QA/eval throwaway account (@example.com only) by user id or email; idempotent (`alreadyGone`). */

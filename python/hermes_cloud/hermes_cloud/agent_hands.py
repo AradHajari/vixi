@@ -24,6 +24,9 @@ log = logging.getLogger("hermes_cloud.agent")
 
 DEVICE_REACHED_CODES = frozenset({"node_timeout", "node_dropped", "rpc_error"})
 DEVICE_USED_AFTER_S = 2.0
+# sidecar action -> node tool of a durable coding run (node cap ``coder.durable``)
+CODER_DURABLE = {"coder-start": "coder.start", "coder-events": "coder.events", "coder-send": "coder.send",
+                 "coder-approve": "coder.approve", "coder-cancel": "coder.cancel", "coder-list": "coder.list"}
 
 
 def _bad_method() -> tuple[int, Any]:
@@ -171,6 +174,8 @@ class AgentHandsMixin:
         if action == "screen-release":   # a swarm member finished: its screen leases go now (docs/SWARM.md §5)
             holder = d.get("holder")
             return 200, {"ok": True, "released": self.hands.release_screen(str(holder)) if holder else []}
+        if action in CODER_DURABLE:
+            return await self.coder_durable(action, d)
         node = d.get("node") or None
         try:
             timeout_s = max(1.0, min(float(d.get("timeout_s") or 120), 3600.0))
@@ -274,6 +279,55 @@ class AgentHandsMixin:
             shot = await self._store_computer_shot(res["result"], d.get("session_id"))
             if shot:
                 res["result"]["screenshot_file"] = f"hermes-file:{shot['id']}"
+        return 200, res
+
+    async def coder_durable(self, action: str, d: dict[str, Any]) -> tuple[int, Any]:
+        """Durable coding runs (node cap ``coder.durable``; docs/CODING.md "Delegating to coding agents"): ``coder-start``
+        spawns the agent under a detached run host on the computer and answers at once; every later call is short
+        (``coder-events`` long-polls at most 25 s), so no deploy, edge restart or tool deadline can cut a run: the caller
+        just polls again from its cursor. Start goes through device_call (device choice, the disconnect refusal, the
+        chat's "used this computer"); the rest go straight to the device the run is on (no live-screens activity per poll).
+        Answers ``{ok, result}`` or a HandsError dict; a node without the cap answers ``{ok: false, error: {code:
+        "no_durable"}}`` so the plugin falls back to the old blocking ``coder.run``."""
+        tool = CODER_DURABLE[action]
+        args = {k: v for k, v in (d.get("args") or {}).items() if v is not None} if isinstance(d.get("args"), dict) else {}
+        if action == "coder-start":
+            agent = str(args.get("agent") or "")
+            if not agent or not str(args.get("prompt") or "").strip():
+                return 400, {"error": {"code": "invalid", "message": "agent and prompt are required"}}
+            refusal = await self.agent_refusal(str(d.get("policy_session") or d.get("session_id") or ""),
+                                               factory_policy.policy_id(agent), need_ready=True)
+            if refusal:
+                return 200, {"ok": False, "blocked": True, "error": {"code": "agent_off", "message": refusal}}
+            sid = str(d["session_id"]) if d.get("session_id") else None
+            try:
+                n = await self.pick_device(sid, d.get("node") or None, CAP_COMPUTER)
+            except HandsError as e:
+                return 200, e.to_dict()
+            if not n.has_cap("coder.durable"):
+                return 200, {"ok": False, "error": {"code": "no_durable", "message": "this computer's Vixi is too old for durable runs"}}
+            try:
+                res = await self.device_call(session_id=sid, ref=n.device_id, tool=tool, args=args, cap=None,
+                                             cwd=args.get("cwd"), timeout_s=90)
+            except HandsError as e:
+                return 200, e.to_dict()
+            if isinstance(res, dict):
+                res["node_id"], res["node"] = n.device_id, n.label
+            return 200, res
+        dev = str(d.get("node_id") or d.get("node") or "")
+        if not dev:
+            return 400, {"error": {"code": "invalid", "message": "node_id is required"}}
+        wait = 0.0
+        if action == "coder-events":
+            try:
+                wait = max(0.0, min(float(args.get("wait_s") or 0), 25.0))
+            except (TypeError, ValueError):
+                wait = 0.0
+            args["wait_s"] = wait
+        try:
+            res = await self.hands.invoke(dev, tool, args, cap=None, timeout_s=wait + 30, grace_s=5.0)
+        except HandsError as e:
+            return 200, e.to_dict()
         return 200, res
 
     def coder_feed_open(self, feed_id: str, node: Any) -> dict[str, Any]:

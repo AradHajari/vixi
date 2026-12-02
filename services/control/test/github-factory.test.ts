@@ -18,3 +18,10 @@ describe("software factory GitHub", () => {
     expect(r.checks).toHaveLength(2);
   });
 });
+
+describe("repoRef", () => {
+  it("refuses . and .. as owner or repository (they would walk to another API path)", () => {
+    expect(repoRef("octo", "hello.world")).toBe("/repos/octo/hello.world");
+    for (const [o, r] of [["..", "x"], ["octo", ".."], ["octo", "."]]) expect(() => repoRef(o!, r!)).toThrow(/valid repository/);
+  });
+});

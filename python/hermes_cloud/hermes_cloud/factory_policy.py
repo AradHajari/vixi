@@ -13,12 +13,13 @@ from typing import Any
 # policy ids (control's AgentId) <-> the node adapters' ids (ADAPTER-EVENTS.md)
 _ALIASES = {"claude_code": "claude-code", "claudecode": "claude-code", "claude": "claude-code", "claude-code": "claude-code",
             "codex": "codex", "opencode": "opencode", "cursor": "cursor", "cursor-agent": "cursor", "cursor_agent": "cursor",
-            "antigravity": "antigravity", "agy": "antigravity", "hermes": "hermes"}
+            "antigravity": "antigravity", "agy": "antigravity", "gemini": "gemini", "gemini-cli": "gemini",
+            "gemini_cli": "gemini", "hermes": "hermes"}
 # CLI binaries that start an external coding agent (a node_run command beginning with one of them is a delegation)
 _CLI = re.compile(r"(?:^|[;&|(]\s*|&&\s*|\|\|\s*|\bsudo\s+|\benv\s+(?:\w+=\S+\s+)*|\b\w+=\S+\s+)"
-                  r"(?:\S*/)?(claude|codex|opencode|cursor-agent|agy)(?=\s|$)")
+                  r"(?:\S*/)?(claude|codex|opencode|cursor-agent|agy|gemini)(?=\s|$)")
 CLI_PROBE = re.compile(r"(?:--version|--help|\s-v\b|\s-h\b|\b(?:login|logout|auth|status|doctor)\b)")
-CLI_AGENT = {"claude": "claude-code", "codex": "codex", "opencode": "opencode", "cursor-agent": "cursor", "agy": "antigravity"}
+CLI_AGENT = {"claude": "claude-code", "codex": "codex", "opencode": "opencode", "cursor-agent": "cursor", "agy": "antigravity", "gemini": "gemini"}
 
 
 def policy_id(agent: Any) -> str:
@@ -42,7 +43,8 @@ def shell_steer(pid: str) -> str:
             "Connections > AI subscriptions.")
 
 
-NAME = {"claude-code": "Claude Code", "codex": "Codex", "opencode": "OpenCode", "cursor": "Cursor", "antigravity": "Antigravity"}
+NAME = {"claude-code": "Claude Code", "codex": "Codex", "opencode": "OpenCode", "cursor": "Cursor", "antigravity": "Antigravity",
+        "gemini": "Gemini CLI"}
 
 
 def not_ready_reason(pid: str, ready: dict[str, Any]) -> str:

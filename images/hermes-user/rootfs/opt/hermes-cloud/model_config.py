@@ -46,6 +46,14 @@ FREE_MODELS = {"gemini-3.8-flash", "gemini-4-hydrogen"}
 MODEL_CONTEXT_LENGTHS = {m: GEMINI_CONTEXT_LENGTH for m in (
     "gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.1-pro-preview", "gemini-4-hydrogen")}
 MODEL_CONTEXT_LENGTHS.update({m: GEMINI_CONTEXT_LENGTH for m in ("gemini-4-carbon", "gemini-4-neon", "gemini-4-neon-low", "gemini-4-neon-medium", "gemini-4-neon-high", "gemini-4-future")})
+# Claude (owner 2026-12-02; services/model-proxy/config.yaml): Sonnet 5.5 and Haiku 5.5 have a 1M window.
+MODEL_CONTEXT_LENGTHS.update({m: 1_000_000 for m in ("claude-sonnet-5-5", "claude-haiku-5-5")})
+
+
+def prompt_caching(model: str) -> bool:
+    """Anthropic prompt caching (cache_control markers) for Claude models only: Gemini answers 400 on cache_control
+    (the model proxy strips them for Gemini anyway, and keeps them for claude-*: provider_safe.py)."""
+    return model.startswith("claude-")
 
 def _yaml():
     sys.path.insert(0, os.environ.get("HERMES_AGENT_ROOT", "/opt/hermes"))
@@ -85,7 +93,7 @@ def apply(cfg: dict, default: str, allowed: list[str], tiers: str | dict | None 
         provider["default_model"] = default
         current = provider.get("models") if isinstance(provider.get("models"), dict) else {}
         # supports_vision: every Gemini model reads images natively (chat attachments, file_inspect; docs/FILES.md).
-        provider["models"] = {m: {"prompt_caching": False, **(current.get(m) if isinstance(current.get(m), dict) else {}),
+        provider["models"] = {m: {"prompt_caching": prompt_caching(m), **(current.get(m) if isinstance(current.get(m), dict) else {}),
                                   "supports_vision": True,
                                   **({"context_length": MODEL_CONTEXT_LENGTHS[m]} if m in MODEL_CONTEXT_LENGTHS else {})}
                               for m in allowed}

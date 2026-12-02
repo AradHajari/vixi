@@ -38,7 +38,11 @@ const setup = (t: TestApp, o: Record<string, unknown> = {}) =>
   call(t, "POST", "/v1/setup/init", { setupToken: TOKEN, email: "owner@x.io", password: "correct horse", registrationMode: "single-user", device: deviceInfo(newKey()), ...o });
 const passwordSignup = (t: TestApp, email: string) => call(t, "POST", "/v1/auth/signup", { email, password: "correct horse", name: "P", device: deviceInfo(newKey()) });
 async function codeSignup(t: TestApp, email: string) {
-  await call(t, "POST", "/v1/auth/magic/start", { email });
+  const start = await call(t, "POST", "/v1/auth/magic/start", { email });
+  if (start.statusCode !== 200) {
+    expect(t.email.sent.has(email)).toBe(false); // a closed server mails nothing to an address that can't sign up
+    return start;
+  }
   return call(t, "POST", "/v1/auth/magic/verify", { email, code: t.email.sent.get(email), device: deviceInfo(newKey()) });
 }
 async function googleSignup(env: Record<string, string>, email: string, mode: string) {
@@ -107,6 +111,18 @@ describe("registration", () => {
     const g = await googleSignup({}, "g@x.io", "single-user");
     expect(g.r.statusCode).toBe(403);
     expect(await g.t.ctx.db.select().from(users)).toHaveLength(1);
+  });
+
+  it("the owner's first code sign-in keeps the password set at setup (no takeover to undo)", async () => {
+    const t = await selfHosted();
+    const owner = (await setup(t)).json();
+    const code = await codeSignup(t, "owner@x.io");
+    expect(code.statusCode).toBe(200);
+    expect(code.json().notice).toBeUndefined();
+    const [u] = await t.ctx.db.select().from(users).where(eq(users.email, "owner@x.io"));
+    expect(u!.passwordHash).toBeTruthy();
+    expect(u!.emailVerifiedAt).toBeTruthy();
+    expect((await call(t, "GET", "/v1/self-hosted/settings", undefined, owner.accessToken)).statusCode).toBe(200); // still signed in
   });
 
   it("open: anyone, by password, code or Google", async () => {
@@ -205,8 +221,17 @@ describe("env", () => {
   it("refuses development settings in production, tokens it couldn't verify, and a contradicting edition", () => {
     expect(() => loadEnv({ ...base, NODE_ENV: "production", MAGIC_DEV_ECHO: "1" })).toThrow(/MAGIC_DEV_ECHO/);
     expect(() => loadEnv({ ...base, NODE_ENV: "production", PAYMENTS_PROCESSOR: "fake" })).toThrow(/PAYMENTS_PROCESSOR/);
+    expect(() => loadEnv({ ...base, NODE_ENV: "production" })).toThrow(/INSTANCE_DRIVER/);
+    expect(() => loadEnv({ ...base, INSTANCE_DRIVER: "container", NODE_ENV: "production", LMS_MOCK_URL: "http://127.0.0.1:4010/lms" })).toThrow(/LMS_MOCK_URL/);
+    expect(() => loadEnv({ ...base, INSTANCE_DRIVER: "container", NODE_ENV: "production", SSO_ALLOW_INSECURE_ISSUER: "1" })).toThrow(/SSO_ALLOW_INSECURE_ISSUER/);
     expect(() => loadEnv({ ...base, JWT_PRIVATE_KEY: "" })).toThrow(/JWT_PRIVATE_KEY/);
     expect(() => loadEnv({ ...base, EDITION: "self-hosted" })).toThrow(/EDITION/);
+  });
+  it("self-hosted never treats anyone as a QA account to purge", () => {
+    expect(loadEnv(base)).toMatchObject({ TEST_ACCOUNT_PURGE_AFTER_MS: 3 * 86_400_000 });
+    const e = loadEnv({ ...base, SELF_HOSTED: "true" });
+    expect(e.TEST_ACCOUNT_PURGE_AFTER_MS).toBe(0);
+    for (const email of ["qa-lead@corp.example", "alice@home.test", "bob@example.com"]) expect(new RegExp(e.TEST_ACCOUNT_EMAIL_RE, "i").test(email)).toBe(false);
   });
   it("derives the addresses from PUBLIC_URL or VIXI_DOMAIN; an explicit value wins", () => {
     expect(loadEnv({ ...base, VIXI_DOMAIN: "vixi.example.com", HERMES_EDGE_URL: "https://edge.example.com" })).toMatchObject({

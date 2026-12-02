@@ -1118,13 +1118,14 @@
         "steerFiles": "يمكن إرسال الملفات بعد أن ينتهي Vixi. أرسل النص وحده الآن أو انتظر.",
         "steerPlaceholder": "أضف شيئًا بينما يعمل Vixi…",
         "sendNowTitle": "أرسل الآن. يتوقف Vixi بعد الخطوة الحالية ولا ينفذ شيئًا آخر ويرد عليك فورًا.",
-        "steerHint": "‏Enter: يقرأه Vixi بعد خطوته الحالية · ‏Esc للإيقاف",
         "steerInterrupting": "جارٍ إيقاف الدور الحالي لإرسال هذا…",
         "steerNext": "يُرسل تاليًا",
-        "nextStep": "في الخطوة التالية",
-        "nextStepTitle": "دع Vixi يقرأه بعد خطوته الحالية",
         "sendNowLater": "لم يبدأ Vixi بعد. سيُرسل هذا في أقرب وقت.",
-        "steerWaitingOk": "بانتظار موافقتك أولاً"
+        "steerWaitingOk": "بانتظار موافقتك أولاً",
+        "queueHint": "Enter: الإرسال عندما ينتهي Vixi · {now}: الإرسال الآن · Esc: الإيقاف",
+        "queueTitle": "أضِفها إلى قائمة الانتظار. تُرسَل عندما ينتهي Vixi.",
+        "save": "حفظ",
+        "editQueued": "تعديل الرسالة المنتظرة"
       },
       "model": {
         "label": "النموذج",
@@ -1396,6 +1397,62 @@
         "limitDefault": "افتراضي ({at})",
         "limitThisChat": "هذه المحادثة ({at})",
         "limitFailed": "تعذّر تحديث حد التلخيص."
+      },
+      "world": {
+        "googleMaps": "خرائط Google",
+        "appleMaps": "خرائط Apple",
+        "transitTitle": "{duration} · {depart}–{arrive}",
+        "transfers": "{count, plural, =0 {بدون تبديل} one {تبديل واحد} two {تبديلان} few {# تبديلات} many {# تبديلًا} other {# تبديل}}",
+        "walkMin": "مشي {m} د",
+        "minutes": "{m} د",
+        "toward": "باتجاه {place}",
+        "stops": "{count, plural, one {محطة واحدة} two {محطتان} few {# محطات} many {# محطة} other {# محطة}}",
+        "schedules": "المواعيد من {source}؛ قد يختلف التأخير الفعلي",
+        "legs": "مراحل الرحلة",
+        "open": "مفتوح",
+        "closed": "مغلق",
+        "listingsTitle": "{count, plural, zero {لا إعلانات} one {إعلان واحد} two {إعلانان} few {# إعلانات} many {# إعلانًا} other {# إعلان}}",
+        "median": "الوسيط {price}",
+        "queryNear": "{query} قرب {place}",
+        "kmApprox": "~{km} كم",
+        "underNew": "أقل من الجديد بـ {pct}%",
+        "newPrice": "جديد: {price}",
+        "newAt": "جديد لدى {store}: {price}",
+        "moreFlags": "+{count} أخرى",
+        "noListings": "لا توجد إعلانات مطابقة.",
+        "shipping": "+{price} شحن",
+        "sourcesLabel": "أين بحثت Vixi",
+        "legMode": {
+          "bus": "حافلة",
+          "subway": "مترو",
+          "tram": "ترام",
+          "rail": "قطار",
+          "ferry": "عبّارة",
+          "cable": "تلفريك",
+          "transit": "نقل عام",
+          "walk": "مشي"
+        },
+        "status": {
+          "no_browser": "يحتاج متصفحك",
+          "browser_offline": "المتصفح غير متصل",
+          "login_required": "يلزم تسجيل الدخول",
+          "blocked": "محظور",
+          "error": "لم يُحمَّل",
+          "skipped": "تم التخطي"
+        },
+        "cond": {
+          "new": "جديد",
+          "open_box": "علبة مفتوحة",
+          "like_new": "كالجديد",
+          "refurbished": "مُجدَّد",
+          "excellent": "ممتاز",
+          "very_good": "جيد جدًا",
+          "good": "جيد",
+          "used": "مستعمل",
+          "fair": "مقبول",
+          "poor": "سيئ",
+          "for_parts": "لقطع الغيار"
+        }
       }
     },
     "computers": {
@@ -4268,6 +4325,10 @@
         "close": "إغلاق",
         "newChat": "محادثة جديدة",
         "recent": "الأخيرة"
+      },
+      "rail": {
+        "chats": "المحادثات",
+        "code": "البرمجة"
       }
     },
     "payments": {

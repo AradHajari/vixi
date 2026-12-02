@@ -17,6 +17,8 @@ Requests from the instance:
   node.stop{} / node.status{} -> the phone's emergency stop and a status refresh for computer control (cap
       `control.remote`); stop denies every pending approval and ends the computer-use session. There is deliberately no
       remote resume: turning control back on is done on the Mac (Vixi AI app), never by the instance.
+Coding agents (cap coder.durable): coder.start/events/send/approve/cancel/list run each agent in a detached run host that survives
+a node restart (coders/durable.py); coder.run (legacy) is start + tail, streaming tool.stream{stream:"coder.event"}.
 Tools: terminal, file.read, file.write, file.list, file.put (chunked binary upload), coder.detect (aliases fs.read/fs.write/fs.list/fs.put); with Safari control
 on (macOS, `vixi-node browser enable safari`) also browser.* (docs/BROWSER.md, tools/safari.py) and the caps
 `browser`, `browser.safari`. With the Vixi AI Mac app's computer-use driver installed, permissions granted and at least
@@ -181,6 +183,8 @@ class Dispatcher:
 
     # ------------------------------------------------------------ registration
     async def detect_coders(self) -> dict[str, Any]:
+        from hermes_node.coders import durable as _durable, runtime as _runtime
+        _runtime.warm(_durable.root(self.cfg.home).parent)    # the fast-start copy for coding runs, unpacked once per app version
         self.coders = await coder_mod.detect(self.coder_env)
         from hermes_node.coders import registry
         more = await registry.detect_all(self.coder_env)      # OpenCode, Cursor, Antigravity (Claude and Codex keep their own probes above)
@@ -207,9 +211,9 @@ class Dispatcher:
             caps.append("approval.local")
         if self.coders:
             caps += coder_mod.coder_caps(self.coders)
-            caps += [f"coder.{k}" for k in ("opencode", "cursor", "antigravity") if (self.coders.get(k) or {}).get("installed") and (self.coders.get(k) or {}).get("logged_in") is not False]
+            caps += [f"coder.{k}" for k in ("opencode", "cursor", "antigravity", "gemini") if (self.coders.get(k) or {}).get("installed") and (self.coders.get(k) or {}).get("logged_in") is not False]
             if any(c.startswith("coder.") for c in caps):
-                caps.append("coder.run")
+                caps += ["coder.run", "coder.durable"]     # coder.start/events/send/approve/cancel/list (coders/durable.py)
         if self.safari_on():
             caps += ["browser", "browser.safari"]
         if self.vixi_chrome_on():
@@ -454,44 +458,67 @@ class Dispatcher:
             d = await self.detect_coders()
             return {**d, "caps": coder_mod.coder_caps(d)}, False
         if tool.startswith("coder."):
-            return await _coder_tool_impl(self, call_id, tool, args, ws, cwd_arg), False
+            return await _coder_tool_impl(self, call_id, tool, args, ws, cwd_arg, cancel), False
         raise ToolError("unknown_tool", f"this node does not provide tool {tool!r}")
 
 
-async def _coder_tool_impl(self: "Dispatcher", call_id: str, tool: str, args: dict[str, Any], ws: Any, cwd_arg: Any) -> Any:
-    """coder.* tools (docs: qa-archive/software-factory/ADAPTER-EVENTS.md). Events stream as tool.stream{stream:"coder.event", event}."""
+def _coder_cwd(args: dict[str, Any], ws: Any, cwd_arg: Any) -> str:
+    """~/Vixi/scratch/<chat> needs no workspace; anything else must be inside a folder the user allowed."""
+    from hermes_node.coders import scratch as scratch_mod
+    want = cwd_arg if cwd_arg is not None else args.get("cwd")
+    if want and scratch_mod.inside_scratch(str(want)) and os.path.isdir(os.path.expanduser(str(want))):
+        return os.path.realpath(os.path.expanduser(str(want)))
+    return str(ws.resolve_dir(want))
+
+
+def _vixi_tools(self: "Dispatcher") -> dict[str, Any]:
+    """What the run's Vixi MCP server may offer: the browser when one is on, the computer when computer use is ready."""
+    return {"home": str(self.cfg.home), "browser": bool(self.safari_on() or self.vixi_chrome_on()), "computer": bool(self.computer_ready)}
+
+
+async def _coder_tool_impl(self: "Dispatcher", call_id: str, tool: str, args: dict[str, Any], ws: Any, cwd_arg: Any,
+                           cancel: asyncio.Event | None = None) -> Any:
+    """coder.* tools (docs: qa-archive/software-factory/ADAPTER-EVENTS.md). Durable runs (coder.start ...) live in a detached run host
+    and survive a node restart; coder.run is start + tail for older clouds, streaming tool.stream{stream:"coder.event", event}."""
     from hermes_node.coders import registry as reg
+    from hermes_node.coders.durable import DurableRuns
     if self.coder_runs is None:
         self.coder_runs = reg.CoderRuns(self.coder_env)
+    durable = DurableRuns(self.cfg.home, self.coder_env)
     if tool == "coder.agents":
         return await reg.detect_all(self.coder_env)
-    if tool == "coder.run":
+    if tool in ("coder.start", "coder.run"):
         if args.get("agent") not in reg.ADAPTERS and not str(args.get("agent", "")).startswith("acp:"):
             raise ToolError("bad_agent", "unknown coding agent")
-        want = cwd_arg if cwd_arg is not None else args.get("cwd")
-        from hermes_node.coders import scratch as scratch_mod
-        if want and scratch_mod.inside_scratch(str(want)) and os.path.isdir(os.path.expanduser(str(want))):
-            run_args = {**args, "cwd": os.path.realpath(os.path.expanduser(str(want)))}   # ~/Vixi/scratch/<chat>: no workspace needed
-        else:
-            run_args = {**args, "cwd": str(ws.resolve_dir(want))}
-
-        async def send(ev: dict[str, Any]) -> None:
-            await self.notify("tool.stream", {"call_id": call_id, "stream": "coder.event", "event": ev})
-        from hermes_node.coders.events import DeltaCoalescer
-        co = DeltaCoalescer(send)
-        try:
-            return await self.coder_runs.run(run_args, co.push)
-        finally:
-            await co.close()
+        run_args = {**args, "cwd": _coder_cwd(args, ws, cwd_arg)}
+        started = await asyncio.to_thread(durable.start, run_args, vixi=_vixi_tools(self))
+        if tool == "coder.start":
+            return started
+        return await _coder_tail(self, call_id, durable, started["run_id"], cancel)
+    if tool == "coder.events":
+        return await durable.events(str(args.get("run_id")), int(args.get("after") or 0), float(args.get("wait_s") or 0), int(args.get("limit") or 500))
+    if tool == "coder.send":
+        return await durable.send(str(args.get("run_id")), str(args.get("text") or ""), args.get("question_id") or None)
+    if tool == "coder.list":
+        return await asyncio.to_thread(durable.list, bool(args.get("active_only")))
     if tool == "coder.scratch":
         from hermes_node.coders import scratch as scratch_mod
         return await asyncio.to_thread(scratch_mod.make, str(args.get("chat") or ""), status=bool(args.get("status")))
+    rid = str(args.get("run_id") or "")
     if tool == "coder.approve":
-        return {"resolved": self.coder_runs.approve(str(args.get("run_id")), str(args.get("id")), str(args.get("decision")), str(args.get("message") or "")[:2000])}
+        if self.coder_runs.approve(rid, str(args.get("id")), str(args.get("decision")), str(args.get("message") or "")[:2000]):
+            return {"resolved": True}        # a run still in this process's memory
+        if rid in self.coder_runs.runs:
+            return {"resolved": False}
+        return await durable.approve(rid, str(args.get("id")), str(args.get("decision")), str(args.get("message") or ""))
     if tool == "coder.steer":
-        return {"steered": await self.coder_runs.steer(str(args.get("run_id")), str(args.get("text") or ""))}
+        if rid in self.coder_runs.runs:
+            return {"steered": await self.coder_runs.steer(rid, str(args.get("text") or ""))}
+        return {"steered": (await durable.send(rid, str(args.get("text") or "")))["delivered"]}
     if tool == "coder.cancel":
-        return {"cancelled": await self.coder_runs.cancel(str(args.get("run_id")))}
+        if rid in self.coder_runs.runs:
+            return {"cancelled": await self.coder_runs.cancel(rid)}
+        return {"cancelled": (await durable.cancel(rid))["cancelled"]}
     if tool == "coder.connect":
         return await reg.connect(str(args.get("agent")), self.coder_env)
     if tool == "coder.set_key":
@@ -503,6 +530,32 @@ async def _coder_tool_impl(self: "Dispatcher", call_id: str, tool: str, args: di
         kind = "commit" if args.get("kind") == "commit" else "title"
         return await reg.cheap_text(kind, str(args.get("text") or args.get("diff") or ""), env=self.coder_env)
     raise ToolError("unknown_tool", f"this node does not provide tool {tool!r}")
+
+
+async def _coder_tail(self: "Dispatcher", call_id: str, durable: Any, run_id: str, cancel: asyncio.Event | None) -> dict[str, Any]:
+    """Legacy coder.run: follow a durable run to its end, streaming every event; tool.cancel cancels the run."""
+    after, stop = 0, asyncio.ensure_future(cancel.wait()) if cancel else None
+    try:
+        while True:
+            poll = asyncio.ensure_future(durable.events(run_id, after, 10.0, 500))
+            done, _ = await asyncio.wait({poll, *([stop] if stop else [])}, return_when=asyncio.FIRST_COMPLETED)
+            if poll not in done:
+                poll.cancel()
+                await durable.cancel(run_id)
+                stop = None
+                continue
+            r = poll.result()
+            for ev in r["events"]:
+                await self.notify("tool.stream", {"call_id": call_id, "stream": "coder.event", "event": ev})
+            after = r["cursor"]
+            if r["state"] == "finished" and "result" in r:
+                res = r["result"]
+                return {"run_id": run_id, **{k: res.get(k) for k in ("outcome", "session_id", "cost_usd", "summary", "files_changed")}}
+            if r["state"] == "lost":
+                return {"run_id": run_id, "outcome": "failed", "session_id": None, "cost_usd": None, "summary": "", "files_changed": 0}
+    finally:
+        if stop:
+            stop.cancel()
 
 
 def _error_code(res: dict[str, Any]) -> str | None:

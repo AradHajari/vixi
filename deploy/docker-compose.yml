@@ -5,7 +5,7 @@
 # proxy gets provider keys only from control (through its admin API, stored encrypted with LITELLM_SALT_KEY).
 #
 # Networks (explained in docs/SECURITY-MODEL.md beside this file; deploy/docs/SECURITY-MODEL.md in the repository):
-#   front    caddy, web, control, edge            the only published ports are caddy's
+#   front    caddy, web, control, edge, gateway   the only published ports are caddy's
 #   app      control, edge, model-proxy, gateway  services talking to each other, outbound internet
 #   data     postgres, redis and their clients    internal: no internet, no published ports
 #   docker   docker-proxy and control             internal: the only way to the Docker API, and it is policy-checked
@@ -43,7 +43,7 @@ services:
 
   web:
     <<: *hardened
-    image: ${VIXI_REGISTRY:-ghcr.io/aradhajari}/vixi-web:${VIXI_VERSION:-v0.1.0}
+    image: ${VIXI_REGISTRY:-ghcr.io/aradhajari}/vixi-web:${VIXI_VERSION:-v0.2.0}
     environment:
       PUBLIC_URL: ${PUBLIC_URL:?run ./install.sh first}
     read_only: true
@@ -53,12 +53,12 @@ services:
 
   control:
     <<: *hardened
-    image: ${VIXI_REGISTRY:-ghcr.io/aradhajari}/vixi-control:${VIXI_VERSION:-v0.1.0}
+    image: ${VIXI_REGISTRY:-ghcr.io/aradhajari}/vixi-control:${VIXI_VERSION:-v0.2.0}
     environment:
       NODE_ENV: production
       SELF_HOSTED: "true"
       EDITION: self-hosted
-      VERSION: ${VIXI_VERSION:-v0.1.0}
+      VERSION: ${VIXI_VERSION:-v0.2.0}
       PORT: "8080"
       PUBLIC_URL: ${PUBLIC_URL:?run ./install.sh first}
       VIXI_DOMAIN: ${VIXI_DOMAIN:-}
@@ -104,8 +104,9 @@ services:
       SPOTIFY_CLIENT_SECRET: ${SPOTIFY_CLIENT_SECRET:-}
       DROPBOX_CLIENT_ID: ${DROPBOX_CLIENT_ID:-}
       DROPBOX_CLIENT_SECRET: ${DROPBOX_CLIENT_SECRET:-}
-      # Models
+      # Models. Computers that run the agent (vixi-node) use the public /llm route; sandboxes use the gateway.
       MODEL_PROXY_URL: http://model-proxy:4000
+      HERMES_MODEL_PROXY_URL: ${PUBLIC_URL}/llm
       LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?run ./install.sh first}
       # Optional: the owner's settings in the app can set these too. Ollama needs both its URL and a model.
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
@@ -123,7 +124,7 @@ services:
       DOCKER_SOCKET: http://:${DOCKER_PROXY_TOKEN:?run ./install.sh first}@docker-proxy:2375
       WORKER_CONSTRAINT: ""
       DISK_GUARD_INTERVAL_MS: "0"
-      HERMES_USER_IMAGE: ${VIXI_REGISTRY:-ghcr.io/aradhajari}/vixi-user:${VIXI_VERSION:-v0.1.0}
+      HERMES_USER_IMAGE: ${VIXI_REGISTRY:-ghcr.io/aradhajari}/vixi-user:${VIXI_VERSION:-v0.2.0}
       HERMES_BROWSER_VOLUME: ${HERMES_BROWSER_VOLUME:-}
       HERMES_DEVTOOLS_VOLUME: ${HERMES_DEVTOOLS_VOLUME:-}
       INSTANCE_NETWORK: ${INSTANCE_NETWORK:-${COMPOSE_PROJECT_NAME}_sandbox}
@@ -166,7 +167,7 @@ services:
 
   edge:
     <<: *hardened
-    image: ${VIXI_REGISTRY:-ghcr.io/aradhajari}/vixi-edge:${VIXI_VERSION:-v0.1.0}
+    image: ${VIXI_REGISTRY:-ghcr.io/aradhajari}/vixi-edge:${VIXI_VERSION:-v0.2.0}
     environment:
       NODE_ENV: production
       PORT: "8080"
@@ -188,7 +189,7 @@ services:
   # install's own hermes-u-* / hermes-n-* containers, and refuses everything else. Control must present a token.
   docker-proxy:
     <<: *hardened
-    image: ${VIXI_REGISTRY:-ghcr.io/aradhajari}/vixi-control:${VIXI_VERSION:-v0.1.0}
+    image: ${VIXI_REGISTRY:-ghcr.io/aradhajari}/vixi-control:${VIXI_VERSION:-v0.2.0}
     command: ["node", "dist/docker-proxy.mjs"]
     user: "0:0"
     environment:
@@ -219,7 +220,7 @@ services:
   # A neighbour no sandbox may reach: before every start, docker-proxy checks that this answers it but not the sandbox.
   canary:
     <<: *hardened
-    image: ${VIXI_REGISTRY:-ghcr.io/aradhajari}/vixi-control:${VIXI_VERSION:-v0.1.0}
+    image: ${VIXI_REGISTRY:-ghcr.io/aradhajari}/vixi-control:${VIXI_VERSION:-v0.2.0}
     command: ["node", "dist/sandbox-canary.mjs"]
     read_only: true
     cap_drop: [ALL]
@@ -245,6 +246,7 @@ services:
     cap_drop: [ALL]
     cap_add: [NET_BIND_SERVICE] # the caddy binary carries this file capability and will not start without it
     networks:
+      front: {} # caddy's /llm route for computers that run the agent
       app: { aliases: [vixi-gateway] }
       files: {}
       sandbox: { aliases: [vixi-gateway] }
@@ -326,7 +328,7 @@ services:
   # --- optional: document and media tools (about 4 GB of image) ---
   files:
     <<: *hardened
-    image: ${VIXI_REGISTRY:-ghcr.io/aradhajari}/vixi-files:${VIXI_VERSION:-v0.1.0}
+    image: ${VIXI_REGISTRY:-ghcr.io/aradhajari}/vixi-files:${VIXI_VERSION:-v0.2.0}
     profiles: [files]
     # Root inside the container only to give every job its own throwaway uid; no other capability.
     user: "0:0"
@@ -351,7 +353,7 @@ services:
   # --- optional: the browser and coding tools every sandbox mounts read-only ---
   # One-shot: each copies its tools into a volume named after the version, once (the marker file is written last).
   browser-init:
-    image: ${VIXI_REGISTRY:-ghcr.io/aradhajari}/vixi-browser:${VIXI_VERSION:-v0.1.0}
+    image: ${VIXI_REGISTRY:-ghcr.io/aradhajari}/vixi-browser:${VIXI_VERSION:-v0.2.0}
     profiles: [browser]
     command: ["sh", "-c", "set -e; cmp -s /opt/browser/VERSION /vol/.vixi-complete && exit 0; rm -rf /vol/*; cp -a /opt/browser/. /vol/; cp /opt/browser/VERSION /vol/.vixi-complete"]
     network_mode: none
@@ -359,7 +361,7 @@ services:
     restart: "no"
 
   devtools-init:
-    image: ${VIXI_REGISTRY:-ghcr.io/aradhajari}/vixi-devtools:${VIXI_VERSION:-v0.1.0}
+    image: ${VIXI_REGISTRY:-ghcr.io/aradhajari}/vixi-devtools:${VIXI_VERSION:-v0.2.0}
     profiles: [browser]
     command: ["sh", "-c", "set -e; cmp -s /src/devtools/VERSION /opt/devtools/.vixi-complete && exit 0; rm -f /opt/devtools/.vixi-complete; /fill.sh; cp /src/devtools/VERSION /opt/devtools/.vixi-complete"]
     network_mode: none

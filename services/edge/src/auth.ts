@@ -39,7 +39,7 @@ export function makeVerifier(keys: VerifierKeys) {
       if (h.alg !== "EdDSA") return null;
       const pub = (await pubs).find((p) => p.kid === h.kid)?.pub;
       if (!pub) return null;
-      const { payload }: { payload: JWTPayload } = await jwtVerify(token, pub, { algorithms: ["EdDSA"] });
+      const { payload }: { payload: JWTPayload } = await jwtVerify(token, pub, { algorithms: ["EdDSA"], requiredClaims: ["exp"] });
       if (payload.typ !== "access") return null;
       if (typeof payload.sub !== "string" || !payload.sub) return null;
       if (typeof payload.did !== "string" || !payload.did) return null;

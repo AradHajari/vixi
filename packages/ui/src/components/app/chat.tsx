@@ -20,7 +20,7 @@ import { promptBefore } from "../../lib/chat-ui";
 import { contextBus } from "../../lib/context-bus";
 import { afterHistoryRead, cachedTranscript, forgetTranscript, transcriptKey } from "../../lib/transcript-cache";
 import {
-  canSendNow, editRefusal, steerAnswered, holdSteers, releaseHeld, messagesBefore, nextQueued, queuedSteers, removeSteer, setSteerState, steerItem, steersAfterTurn, storedUserId, withEdited,
+  canSendNow, editRefusal, steerAnswered, holdSteers, releaseHeld, messagesBefore, nextQueued, queuedSteers, removeSteer, setSteerState, steerItem, steersAfterTurn, storedUserId, editSteer, restoreSteers, steersToKeep,
   TRANSCRIPT_POLL_LIMIT, TRANSCRIPT_POLL_MS, documentAppState, nextPollLimit, transcriptPollDue,
   type HeldSteerState, type SteerItem,
 } from "@hermes/client";
@@ -114,6 +114,7 @@ const PinnedAsks = lazyPart(async () => (await import("./chat/team/pinned-asks")
 const FirstRun = lazyPart(async () => (await import("./onboarding")).FirstRun, <div className="min-h-[420px]" aria-hidden />);
 
 const NO_CHANGES: ChangeRecord[] = [];
+const STEER_KEY = "vixi.steerQueue.v1";
 
 export function Chat() {
   // Once the chat is up, fetch the split-out parts (panes, cards, dialogs) on idle so opening one is instant.
@@ -207,10 +208,18 @@ function ChatPage() {
   useEffect(() => { if (msgState !== "loading") setWaking(false); }, [msgState]);
   const tgate = useT("app.nav.gate");
   const [streaming, setStreaming] = useState(false);
-  /** Messages sent while a turn ran (@hermes/client chat-edit.ts): steered into it, or queued as the next message. */
-  const [steers, setSteers] = useState<SteerItem<HeldSteerState>[]>([]);
+  /** Messages sent while a turn ran (@hermes/client chat-edit.ts): queued as the next message, or steered in by Send now.
+   *  Kept per tab across a reload (sessionStorage: one tab's queue must never be sent by another tab too). */
+  const [steers, setSteers] = useState<SteerItem<HeldSteerState>[]>(() => { try { return restoreSteers(JSON.parse(sessionStorage.getItem(STEER_KEY) ?? "[]")); } catch { return []; } });
   const steersRef = useRef(steers);
   steersRef.current = steers;
+  useEffect(() => { try { sessionStorage.setItem(STEER_KEY, JSON.stringify(steersToKeep(steers))); } catch { /* private mode */ } }, [steers]);
+  /** Items read back after a reload: the chat's turn may still run (this tab just does not follow it yet), so the
+   *  instance is asked before the first of them goes. */
+  const restoredSteers = useRef(new Set(steers.map((x) => x.id)));
+  const checkingRun = useRef<string | null>(null);
+  /** The queued message being edited in place: the queue waits for it (Save or Cancel). */
+  const [editingSteer, setEditingSteer] = useState<string | null>(null);
   /** Chats whose turn took a steer: its stored transcript (with your steer as its own message) replaces the live view at the end. */
   const reloadAfterTurn = useRef(new Set<string>());
   /** The open chat shows remembered rows because its read failed (Vixi asleep or waking): read it again once Vixi runs. */
@@ -903,30 +912,29 @@ function ChatPage() {
   useEffect(() => {
     if (!active || !earlySteers.current.length) return;
     for (const text of earlySteers.current.splice(0)) {
-      const item = steerItem(active, text);
-      setSteers((l) => [...l, item]);
-      void deliverRef.current(item.id, active, item.text);
+      setSteers((l) => [...l, steerItem(active, text, "queued")]);
     }
   }, [active]);
-  /** A message typed while the turn runs: steer it into the turn now, else queue it as the next message. */
-  function steer(text: string) {
+  /** A message typed while the turn runs: queued as the next message (edit, remove or Send now until then); `now`
+   *  (⌘/Ctrl+Enter) steers it into the turn at once. */
+  function steer(text: string, now = false) {
     const sid = activeRef.current;
     // A brand-new chat has no id for its first moments (the session is created as the first message goes out): the text is kept and
-    // becomes a steer the moment the id exists (it used to be dropped here after the composer was already cleared, seen 2026-11-24).
+    // queued the moment the id exists (it used to be dropped here after the composer was already cleared, seen 2026-11-24).
     if (!sid) { earlySteers.current.push(text); return; }
-    const item = steerItem(sid, text);
+    const item = steerItem(sid, text, now ? "sending" : "queued");
     setSteers((l) => [...l, item]);
-    void deliver(item.id, sid, item.text);
+    if (now) void deliver(item.id, sid, item.text);
   }
-  /** Upstream steer (`POST /v1/runs/:id/steer`): Vixi reads it after its current step. A run that can't take it now
-   *  (no run id yet, waiting on your OK, already over) leaves it queued. */
+  /** Send now = upstream steer (`POST /v1/runs/:id/steer`): Vixi reads it after its current step. A run that can't take it
+   *  now (no run id yet, waiting on your OK, already over) leaves it queued, first in line. */
   async function deliver(id: string, sid: string, text: string) {
     const runId = runRef.current?.runId;
     let ok = false;
     if (runId && abortRef.current && activeRef.current === sid) {
       try { ok = await client.steerRun(runId, text); } catch (e) { if (!wakeState(e)) toast(errorMessage(e), "error"); } // Vixi not reachable yet: it stays queued and goes with the turn
     }
-    setSteers((l) => l.map((x) => (x.id === id && x.state === "sending" ? { ...x, state: ok ? "delivered" : "queued" } : x)));
+    setSteers((l) => l.map((x) => (x.id === id && x.state === "sending" ? (ok ? { ...x, state: "delivered" } : { ...x, state: "queued", now: true }) : x)));
     // Accepted: it leaves the queue (delivered items are not listed) and shows at once as the person's message in the
     // transcript. The stored transcript has it where the turn really read it, so the chat reloads once the turn ends; a steer
     // the turn never read comes back from `pending_steer` and is queued (and sent) again.
@@ -943,8 +951,8 @@ function ChatPage() {
   async function send(text: string, attachments: OutgoingAttachment[] = [], opts: SendOptions = {}, extra: { idemKey?: string; title?: string } = {}) {
     const msg = text.trim();
     if (!msg && !attachments.length) return;
-    // Vixi is working in this chat: the text goes to the running turn (or waits for it to end). Files wait for the turn.
-    if (abortRef.current) { if (msg && !attachments.length) void steer(msg); return; }
+    // Vixi is working in this chat: the text waits in the queue for the turn to end (Send now steers it in). Files wait for the turn.
+    if (abortRef.current) { if (msg && !attachments.length) steer(msg, opts.now); return; }
     if (active) stoppedBy.current.delete(active);   // a new turn: its queue sends again by itself
     // Sending from the composer while the welcome shows counts as Skip, with the interests picked so far.
     if (welcomeRef.current) void finishOnboarding(picks.current, pickedRole.current);
@@ -1407,28 +1415,29 @@ function ChatPage() {
       void client.messages(sid).then((h) => requeue(taken.filter((t) => steerAnswered(h, t)))).catch(() => requeue([]));
       return;
     }
-    const q = nextQueued(steers, active);
+    const q = nextQueued(steers, active, editingSteer);
     if (!q) return;
+    if (restoredSteers.current.has(q.id)) {
+      if (checkingRun.current === active) return;
+      const sid = active;
+      checkingRun.current = sid;
+      void client.sessionState(sid).then((st) => st.activeRunId ?? null, () => null).then((runId) => {
+        checkingRun.current = null;
+        if (runId) { void followRef.current(sid); return; }   // still running: the queue goes when it ends
+        for (const x of steersRef.current) if (x.sessionId === sid) restoredSteers.current.delete(x.id);
+        setSteers((l) => [...l]);
+      });
+      return;
+    }
     setSteers((l) => removeSteer(l, q.id));
     // A steer the turn had read before Send now (`taken`) may have been answered already (the instance runs a leftover
     // steer as the turn's own follow-up): then sending it again shows the message and its answer twice.
     if (q.taken) { const sid = active; void client.messages(sid).then((h) => steerAnswered(h, q.text) ? undefined : sendRef.current(q.text)).catch(() => sendRef.current(q.text)); return; }
     void sendRef.current(q.text);
-  }, [streaming, active, steers, loadMessages]);
-  const steerEdit = useCallback((id: string) => {
-    const x = steersRef.current.find((s) => s.id === id);
-    if (!x) return;
-    setSteers((l) => removeSteer(l, id));
-    composer.current?.setText(withEdited(composer.current.getText(), x.text));
-  }, []);
-  const steerRemove = useCallback((id: string) => setSteers((l) => removeSteer(l, id)), []);
-  /** "At next step" on a queued item: try the running turn again (upstream steer). */
-  const steerNext = useCallback((id: string) => {
-    const x = steersRef.current.find((s) => s.id === id);
-    if (!x) return;
-    setSteers((l) => setSteerState(l, id, "sending"));
-    void deliverRef.current(id, x.sessionId, x.text);
-  }, []);
+  }, [streaming, active, steers, loadMessages, editingSteer]);
+  const steerSave = useCallback((id: string, text: string) => { setSteers((l) => editSteer(l, id, text)); setEditingSteer(null); }, []);
+  const steerCancelEdit = useCallback(() => setEditingSteer(null), []);
+  const steerRemove = useCallback((id: string) => { setSteers((l) => removeSteer(l, id)); setEditingSteer((e) => (e === id ? null : e)); }, []);
   /** "Send now": the message goes to the running turn at once, the same graceful path as any steer. The instance cancels only the
    *  model call that is waiting (upstream redirect) or hands the running command to the background list; the run is never ended,
    *  no process is stopped and nothing reads as an error. One the turn already holds (`delivered`) needs nothing more. */
@@ -1443,6 +1452,7 @@ function ChatPage() {
       return;
     }
     if (x.state === "queued") {
+      setEditingSteer((e) => (e === id ? null : e));
       setSteers((l) => setSteerState(l, id, "sending"));
       void deliverRef.current(id, x.sessionId, x.text);
     }
@@ -1853,7 +1863,7 @@ function ChatPage() {
                 </div>
               )}
               <BackgroundChip tasks={background} />
-              <SteerQueue items={queuedSteers(steers, active)} streaming={streaming} waitingOk={rootWaits} onEdit={steerEdit} onRemove={steerRemove} onSendNow={steerNow} onNextStep={steerNext} />
+              <SteerQueue items={queuedSteers(steers, active)} streaming={streaming} waitingOk={rootWaits} editing={editingSteer} onEdit={setEditingSteer} onSave={steerSave} onCancelEdit={steerCancelEdit} onRemove={steerRemove} onSendNow={steerNow} />
               <DueChip refresh={study} />
               <PinnedAsks exclude={teamFocus.focus} />
             </>} action={composerAction} prefill={prefill}

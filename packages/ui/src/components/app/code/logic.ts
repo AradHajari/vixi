@@ -124,8 +124,8 @@ export function fileCounts(files: GitFile[]): { staged: number; unstaged: number
   return { staged: files.filter((f) => f.staged).length, unstaged: files.filter((f) => f.unstaged).length };
 }
 
-export const AGENT_LABEL: Record<AgentId, string> = { hermes: "Vixi", "claude-code": "Claude Code", codex: "Codex", opencode: "OpenCode", cursor: "Cursor", antigravity: "Antigravity", acp: "ACP agent" };
-export const AGENT_MARK: Record<AgentId, string> = { hermes: "V", "claude-code": "C", codex: "X", opencode: "O", cursor: "Cu", antigravity: "A", acp: "·" };
+export const AGENT_LABEL: Record<AgentId, string> = { hermes: "Vixi", "claude-code": "Claude Code", codex: "Codex", opencode: "OpenCode", cursor: "Cursor", antigravity: "Antigravity", gemini: "Gemini CLI", acp: "ACP agent" };
+export const AGENT_MARK: Record<AgentId, string> = { hermes: "V", "claude-code": "C", codex: "X", opencode: "O", cursor: "Cu", antigravity: "A", gemini: "G", acp: "·" };
 
 /** The picker's current choice: the stored model of the agent, else the account default for that agent (Fast for Vixi; Smart is opt-in), else its first option. */
 export function currentChoiceId(choices: ModelChoice[], agent: AgentId, model: string | null | undefined): string | null {

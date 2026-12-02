@@ -49,6 +49,37 @@
 .ig-steps-body { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--t-3) var(--ease-out), opacity var(--t-2) ease; }
 .ig-steps-body[data-open] { grid-template-rows: 1fr; opacity: 1; }
 .ig-steps-body > ol { min-height: 0; overflow: hidden; }
+/* Transit legs: a quiet timeline; a ride shows its line in the agency's colour. */
+.ig-legs { display: flex; flex-direction: column; gap: 2px; }
+.ig-leg { position: relative; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 0; min-width: 0; }
+.ig-leg + .ig-leg::before { content: ""; position: absolute; top: -8px; inset-inline-start: 17px; height: 12px; border-inline-start: 2px dotted var(--border-strong); }
+.ig-leg-icon { flex: none; display: grid; place-items: center; width: 36px; color: var(--muted); }
+.ig-route { flex: none; display: inline-grid; place-items: center; min-width: 36px; height: 24px; padding: 0 7px; border-radius: 7px; background: var(--accent); color: #fff; font-size: var(--fs-13); font-weight: 650; }
+.ig-leg-main { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: var(--fs-14); line-height: 20px; }
+.ig-leg-walk .ig-leg-main { color: var(--muted); font-size: var(--fs-13); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+.ig-leg-title { font-weight: 500; overflow-wrap: anywhere; }
+.ig-leg-sub { font-size: var(--fs-13); line-height: 18px; color: var(--muted); overflow-wrap: anywhere; }
+.ig-leg-time { flex: none; font-size: var(--fs-13); color: var(--muted); }
+.ig-links { flex-wrap: wrap; }
+/* Listings: two-line rows (title, then where / condition), the price on the end. */
+.ig-listing { align-items: flex-start; padding-block: 10px; }
+.ig-listing > .ig-n { margin-top: 1px; }
+.ig-listing-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ig-listing-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.ig-listing-meta { font-size: var(--fs-13); line-height: 18px; color: var(--muted); overflow-wrap: anywhere; }
+.ig-listing-flag { display: flex; align-items: flex-start; gap: 6px; margin-top: 2px; font-size: var(--fs-12); line-height: 16px; color: color-mix(in oklab, var(--warn) 45%, var(--text)); }
+.ig-listing-flag > svg { flex: none; margin-top: 1px; color: var(--warn); }
+.ig-listing-flag > span { min-width: 0; overflow-wrap: anywhere; }
+.ig-price { flex: none; display: flex; flex-direction: column; align-items: flex-end; font-weight: 600; }
+.ig-ship { font-size: var(--fs-12); font-weight: 400; color: var(--muted); }
+.ig-place-row { align-items: flex-start; }
+.ig-place-row > .ig-n { margin-top: 1px; }
+.ig-place-row > .vc-row-meta { line-height: 20px; }
+.ig-place-row .ig-listing-title { font-weight: 400; }
+.ig-hours-line { display: flex; align-items: center; gap: 6px; }
+.ig-open { height: 18px; padding: 0 6px; font-size: var(--fs-11); }
+.ig-sources { justify-content: flex-start; gap: 6px; }
+@container (max-width: 380px) { .ig-listing-title { white-space: normal; overflow-wrap: anywhere; } .ig-links > .btn { flex: 1 1 auto; } }
 /* Location consent. */
 .ig-loc { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; }
 .ig-ask-foot { justify-content: space-between; }

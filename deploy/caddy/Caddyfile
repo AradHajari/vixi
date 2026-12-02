@@ -26,6 +26,14 @@
 		}
 	}
 
+	# Model calls from computers that run the agent (vixi-node), with the user's own model key. The gateway allows only
+	# the LLM routes, never LiteLLM's admin API.
+	handle_path /llm/* {
+		reverse_proxy gateway:4000 {
+			flush_interval -1
+		}
+	}
+
 	@control path /v1/* /.well-known/vixi.json /hooks/* /mcp/* /version /healthz
 	handle @control {
 		reverse_proxy control:8080 {

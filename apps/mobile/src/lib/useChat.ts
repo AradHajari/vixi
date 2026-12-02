@@ -3,8 +3,8 @@
 // followed with client.attach and the same reducer; Stop always calls stopRun(runId) because closing a stream no longer ends a run.
 import { friendly } from "./chatErrors";
 import {
-  HermesApiError, continuedFrom, editRefusal, followCursor, nextQueued, pendingSteerOf, removeSteer, setSteerState, steerItem, steersAfterTurn, storedUserId,
-  type ApprovalChoice, type ApprovalRequest, type ChangeRecord, type ChatEvent, type FileInfo, type Session, type SteerItem,
+  HermesApiError, continuedFrom, editRefusal, followCursor, editSteer as editSteerText, holdSteers, nextQueued, pendingSteerOf, releaseHeld, removeSteer, restoreSteers, setSteerState, steerItem, steersAfterTurn, steersToKeep, storedUserId,
+  type ApprovalChoice, type ApprovalRequest, type ChangeRecord, type ChatEvent, type FileInfo, type HeldSteerState, type Session, type SteerItem,
 } from "@hermes/client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AppState } from "react-native";
@@ -31,6 +31,7 @@ export type SentFile = FileInfo & { local?: string };
 
 const NO_CHANGES: ChangeRecord[] = [];
 const msgKey = (id: string) => `hermes.msgs2.${id}`;
+const steerKey = (id: string) => `hermes.steers.${id}`;
 
 /** A queued message shown in the thread like a sent one, with a delivery caption. */
 export function queuedTurn(e: OutboxEntry, blocked = false): Turn {
@@ -81,10 +82,35 @@ export function useChat(initialSessionId: string | null, opts: {
   const attachRef = useRef<AbortController | null>(null);
   /** "MacBook Pro" / "Vixi cloud" while an attached run is live (the screen shows "Running on <name>"). */
   const [runningOn, setRunningOn] = useState<string | null>(null);
-  /** Messages sent while a turn ran (@hermes/client chat-edit.ts): steered into it, or queued as the next message. */
-  const [steers, setSteers] = useState<SteerItem[]>([]);
+  /** Messages sent while a turn ran (@hermes/client chat-edit.ts): queued as the next message, or steered in by Send now. */
+  const [steers, setSteers] = useState<SteerItem<HeldSteerState>[]>([]);
   const steersRef = useRef(steers);
   steersRef.current = steers;
+  /** The queued message being edited in place: the queue waits for it (Save or Cancel). */
+  const [editingSteer, setEditingSteer] = useState<string | null>(null);
+  /** Items read back from the phone: the chat's turn may still run (not followed here yet), so the instance is asked
+   *  before the first of them goes. */
+  const restoredSteers = useRef(new Set<string>());
+  const checkingRun = useRef<string | null>(null);
+  /** The chat whose kept queue has been read back: only then is it written (an empty list must not wipe it first). */
+  const [steersLoaded, setSteersLoaded] = useState<string | null>(null);
+  // Each chat's queue is kept on the phone, so leaving the chat or the app closing does not lose what you typed.
+  useEffect(() => {
+    if (!sessionId) return;
+    let alive = true;
+    void cacheStore.get<unknown>(steerKey(sessionId)).then((raw) => {
+      if (!alive) return;
+      const kept = restoreSteers(raw).filter((x) => x.sessionId === sessionId);
+      for (const k of kept) restoredSteers.current.add(k.id);
+      setSteers((l) => [...l, ...kept.filter((k) => !l.some((x) => x.id === k.id))]);
+      setSteersLoaded(sessionId);
+    });
+    return () => { alive = false; };
+  }, [sessionId]);
+  useEffect(() => {
+    if (!sessionId || steersLoaded !== sessionId) return;
+    void cacheStore.set(steerKey(sessionId), steersToKeep(steers.filter((x) => x.sessionId === sessionId)));
+  }, [steers, sessionId, steersLoaded]);
   /** Chats whose turn took a steer: the stored transcript (your steer as its own message) replaces the view at the end. */
   const reloadAfter = useRef(new Set<string>());
   /** A turn of `sid` ended: what it read is in its transcript; text it took but never read is queued as the next message. */
@@ -527,23 +553,22 @@ export function useChat(initialSessionId: string | null, opts: {
     } catch { /* keep what is shown */ }
   }, []);
 
-  /** A message typed while the turn runs: steer it into the turn now (upstream steer), else queue it as the next message. */
+  /** A message typed while the turn runs: queued as the next message (edit, remove or Send now until then). */
   const steerRef = useRef((_text: string) => {});
   steerRef.current = (text: string) => {
     const sid = sidRef.current;
     if (!sid) return;
-    const item = steerItem(sid, text);
-    setSteers((l) => [...l, item]);
-    void deliver(item.id, sid, item.text);
+    setSteers((l) => [...l, steerItem(sid, text, "queued")]);
   };
-  /** Vixi reads it after its current step. A run that can't take it now (no run id yet, waiting on your OK, over) leaves it queued. */
+  /** Send now = upstream steer: Vixi reads it after its current step. A run that can't take it now (no run id yet, waiting
+   *  on your OK, over) leaves it queued, first in line. */
   async function deliver(id: string, sid: string, text: string) {
     const runId = runRef.current?.runId;
     let ok = false;
     if (runId && liveRef.current && sidRef.current === sid) {
       try { ok = await hermes.steerRun(runId, text); } catch (e) { setError(friendly(e)); }
     }
-    setSteers((l) => l.map((x) => (x.id === id && x.state === "sending" ? { ...x, state: ok ? "delivered" : "queued" } : x)));
+    setSteers((l) => l.map((x) => (x.id === id && x.state === "sending" ? (ok ? { ...x, state: "delivered" } : { ...x, state: "queued", now: true }) : x)));
     // Accepted: it leaves the queue (delivered items are not listed) and shows now as the person's message; the stored
     // transcript replaces the view after the turn, with the steer where the turn really read it.
     if (ok && runId && sidRef.current === sid) {
@@ -552,17 +577,17 @@ export function useChat(initialSessionId: string | null, opts: {
       setTurns((cur) => (cur.some((t) => t.id === bid) ? cur : [...cur, { ...userTurn(text.trim()), id: bid }]));
     }
   }
-  /** A queued message back into the composer to change it (it leaves the queue). */
-  const editSteer = useCallback((id: string) => {
-    const x = steersRef.current.find((s) => s.id === id);
-    if (!x) return;
-    setSteers((l) => removeSteer(l, id));
-    setPrefill(x.sessionId, { text: x.text, files: [] });
-  }, []);
-  const removeSteerItem = useCallback((id: string) => setSteers((l) => removeSteer(l, id)), []);
+  /** A queued message edited in place keeps its place in line (emptied, it leaves). */
+  const saveSteer = useCallback((id: string, text: string) => { setSteers((l) => editSteerText(l, id, text)); setEditingSteer(null); }, []);
+  const removeSteerItem = useCallback((id: string) => { setSteers((l) => removeSteer(l, id)); setEditingSteer((e) => (e === id ? null : e)); }, []);
   const steerNow = useCallback((id: string) => {
     const x = steersRef.current.find((s) => s.id === id);
     if (!x) return;
+    setEditingSteer((e) => (e === id ? null : e));
+    // Held after a Stop, or the turn is already over: it goes next, first in line.
+    if (x.state === "held") { setSteers((l) => releaseHeld(l, id)); return; }
+    if (x.state !== "queued") return;
+    if (!liveRef.current || sidRef.current !== x.sessionId) { setSteers((l) => l.map((s) => (s.id === id ? { ...s, now: true } : s))); return; }
     setSteers((l) => setSteerState(l, id, "sending"));
     void deliverRef.current(id, x.sessionId, x.text);
   }, []);
@@ -572,11 +597,23 @@ export function useChat(initialSessionId: string | null, opts: {
   useEffect(() => {
     if (streamingNow || liveRef.current || !sessionId) return;
     if (reloadAfter.current.delete(sessionId)) void reloadHistory(sessionId);
-    const q = nextQueued(steers, sessionId);
+    const q = nextQueued(steers, sessionId, editingSteer);
     if (!q) return;
+    if (restoredSteers.current.has(q.id)) {
+      if (checkingRun.current === sessionId) return;
+      const sid = sessionId;
+      checkingRun.current = sid;
+      void hermes.sessionState(sid).then((st) => (isActiveState(st.runState) ? st.activeRunId ?? null : null), () => null).then((runId) => {
+        checkingRun.current = null;
+        if (runId) { void attachLive.current(sid, runId); return; }   // still running: the queue goes when it ends
+        for (const x of steersRef.current) if (x.sessionId === sid) restoredSteers.current.delete(x.id);
+        setSteers((l) => [...l]);
+      });
+      return;
+    }
     setSteers((l) => removeSteer(l, q.id));
     void send(q.text);
-  }, [streamingNow, steers, sessionId, reloadHistory, send]);
+  }, [streamingNow, steers, sessionId, reloadHistory, send, editingSteer]);
 
   /** A bubble's stored message id (a bubble sent on this phone is matched to the stored history), or null. */
   const storedId = useCallback(async (sid: string, turnId: string): Promise<number | null> => {
@@ -650,6 +687,9 @@ export function useChat(initialSessionId: string | null, opts: {
   const stop = useCallback(() => {
     const r = runRef.current;
     const ac = abortRef.current;
+    // Nothing you queued goes out by itself after a Stop: it waits as "Not sent" (Send now / Discard).
+    const sid = sidRef.current;
+    if (sid) setSteers((l) => holdSteers(l, sid) as SteerItem<HeldSteerState>[]);
     if (!r) { ac?.abort(); return; }
     if (r.runId) { void stopRemote(r.runId, ac); return; }
     // The run has not said its id yet: stop it as soon as it does.
@@ -754,7 +794,7 @@ export function useChat(initialSessionId: string | null, opts: {
   return {
     sendContinued,
     sessionId, turns: shown, loading, error, loadError, reload, streaming, send, stop, reset, answer, retry, resume, online, queued: entries, retryQueued, discardQueued, editQueued, runningOn,
-    steers: mySteers, editSteer, removeSteer: removeSteerItem, steerNow, editMessage, branchFrom, changes: chatChanges, refreshChanges,
+    steers: mySteers, editingSteer, editSteer: setEditingSteer, saveSteer, cancelEditSteer: () => setEditingSteer(null), removeSteer: removeSteerItem, steerNow, editMessage, branchFrom, changes: chatChanges, refreshChanges,
   };
 }
 

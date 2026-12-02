@@ -64,15 +64,109 @@ def strip(node: Any) -> int:
     return n
 
 
+def is_claude(data: dict) -> bool:
+    """Claude aliases (claude-sonnet-5-5, claude-haiku-5-5; config.yaml) go to Anthropic, which honors cache_control."""
+    model = data.get("model")
+    return isinstance(model, str) and model.startswith("claude-")
+
+
+SAMPLING_FIELDS = ("temperature", "top_p", "top_k")
+
+
+def claude_safe(data: dict) -> list[str]:
+    """Rewrites request fields Claude Sonnet 5.5 / Haiku 5.5 answer 400 on (2026-12-02, owner moved chat to Claude). Returns what changed.
+
+    - sampling (temperature/top_p/top_k): non-default values are rejected on both models; dropped.
+    - thinking {type: disabled} or {type: enabled, budget_tokens}: both 400 on Sonnet 5.5 (budgets 400 on Haiku 5.5 too); the
+      field is dropped, so the model runs its default adaptive thinking. {type: adaptive} and between_tools pass through.
+    - tool_choice {type: any|tool}: forced tool use 400s on Sonnet 5.5; becomes {type: auto} (the prompt still names the tool).
+    cache_control is kept: prompt caching works on Claude (the instance sets prompt_caching for claude-* models).
+    """
+    changed = []
+    for f in SAMPLING_FIELDS:
+        if f in data:
+            del data[f]
+            changed.append(f)
+    t = data.get("thinking")
+    effort = None
+    if isinstance(t, dict) and t.get("type") in ("disabled", "enabled"):
+        del data["thinking"]
+        changed.append("thinking")
+        b = t.get("budget_tokens")
+        if t.get("type") == "disabled":
+            effort = "low"
+        elif isinstance(b, int) and not isinstance(b, bool):
+            effort = "low" if b <= 2048 else "medium" if b <= 8192 else "high"
+    # OpenAI-style reasoning_effort (LiteLLM would map it to a thinking budget, which these models reject).
+    re_ = data.pop("reasoning_effort", None)
+    if isinstance(re_, str):
+        changed.append("reasoning_effort")
+        effort = {"minimal": "low", "none": "low"}.get(re_, re_)
+    if effort in ("low", "medium", "high", "xhigh", "max"):
+        oc = data.get("output_config") if isinstance(data.get("output_config"), dict) else {}
+        if "effort" not in oc:
+            data["output_config"] = {**oc, "effort": effort}
+            changed.append("effort")
+    tc = data.get("tool_choice")
+    if isinstance(tc, dict) and tc.get("type") in ("any", "tool"):
+        data["tool_choice"] = {"type": "auto", **({"disable_parallel_tool_use": tc["disable_parallel_tool_use"]} if "disable_parallel_tool_use" in tc else {})}
+        changed.append("tool_choice")
+    elif tc in ("required", "any") or (isinstance(tc, dict) and tc.get("type") == "function"):  # OpenAI-shaped callers (/v1/chat/completions)
+        data["tool_choice"] = "auto"
+        changed.append("tool_choice")
+    return changed
+
+
+_caps: dict[str, int | None] = {}
+
+
+def model_output_cap(model: str) -> int | None:
+    """LiteLLM's max output tokens for a provider model (``anthropic/claude-haiku-4-5`` -> 64000); None when unknown."""
+    if model not in _caps:
+        try:
+            import litellm  # noqa: PLC0415
+            _caps[model] = int(litellm.get_model_info(model)["max_output_tokens"])
+        except Exception:  # noqa: BLE001
+            _caps[model] = None
+    return _caps[model]
+
+
+def alias_output_cap(alias: str) -> int | None:
+    """The smallest max output of the deployments behind a chat name. A self-hosted server puts any provider's model behind
+    the names the instance knows (claude-sonnet-5-5, ...), and the agent sizes max_tokens by the name: 128k fails on a model
+    that allows 64k. None (no change) when the router or any deployment's model is unknown."""
+    try:
+        from litellm.proxy.proxy_server import llm_router  # noqa: PLC0415
+    except Exception:  # noqa: BLE001
+        return None
+    caps = [model_output_cap(str((d.get("litellm_params") or {}).get("model") or "")) for d in (llm_router.get_model_list(model_name=alias) or [])] if llm_router else []
+    return None if not caps or None in caps else min(caps)  # type: ignore[type-var]
+
+
+def clamp_output(data: dict, cap: int | None) -> bool:
+    changed = False
+    for f in TOKEN_FIELDS:
+        v = data.get(f)
+        if cap and isinstance(v, int) and not isinstance(v, bool) and v > cap:
+            data[f] = cap
+            changed = True
+    return changed
+
+
 class StripCacheControl(CustomGuardrail):  # type: ignore[misc,valid-type]
     def __init__(self, **kwargs: Any) -> None:
         if CustomGuardrail is not object:
             super().__init__(**kwargs)
 
     async def async_pre_call_hook(self, user_api_key_dict: Any, cache: Any, data: dict, call_type: str):  # noqa: D401
-        for field in ("system", "messages", "tools"):
-            if field in data:
-                strip(data[field])
-        pin_thinking_level(data)
+        if is_claude(data):
+            claude_safe(data)
+        else:
+            for field in ("system", "messages", "tools"):
+                if field in data:
+                    strip(data[field])
+            pin_thinking_level(data)
+        if isinstance(data.get("model"), str):
+            clamp_output(data, alias_output_cap(data["model"]))
         add_headroom(data)
         return data

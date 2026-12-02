@@ -33,13 +33,39 @@ export interface Weather {
   source?: { name?: string; license?: string; url?: string };
   focusDate?: string; askLocation: boolean;
 }
+/** A public transit leg (maps.py transit_route; Transitous schedules). */
+export type LegMode = "walk" | "bus" | "subway" | "tram" | "rail" | "ferry" | "cable" | "transit";
+export const LEG_MODES: readonly LegMode[] = ["walk", "bus", "subway", "tram", "rail", "ferry", "cable", "transit"];
+export interface TransitLeg {
+  mode: LegMode; duration_min: number; from?: string; to?: string; depart?: string; arrive?: string; distance_m?: number;
+  route?: string; name?: string; headsign?: string; agency?: string; color?: string; text_color?: string; stops?: number;
+}
+export interface MapPlace { name: string; distance_km?: number; link?: string; appleLink?: string; address?: string; n: number; open_now?: boolean; hours_today?: string }
 export interface MapMarker { lat: number; lon: number; role: "origin" | "destination" | "place"; label: string; n?: number }
 export interface MapCard {
   view: "route" | "places"; mode?: string; title?: string;
   markers: MapMarker[]; line: Array<[number, number]>; bbox?: [number, number, number, number];
-  summary?: { distance_km?: number; duration_min?: number; duration?: string; straight_line_km?: number };
-  steps: Array<{ text: string; distance_m: number; m?: StepParts }>; link?: string;
-  places: Array<{ name: string; distance_km?: number; link?: string; address?: string; n: number }>;
+  summary?: { distance_km?: number; duration_min?: number; duration?: string; straight_line_km?: number; depart?: string; arrive?: string; transfers?: number };
+  steps: Array<{ text: string; distance_m: number; m?: StepParts }>; link?: string; appleLink?: string;
+  places: MapPlace[]; legs: TransitLeg[]; source?: string;
+}
+
+export type ListingSource = "facebook" | "kijiji" | "craigslist" | "ebay";
+export const LISTING_SOURCES: readonly ListingSource[] = ["facebook", "kijiji", "craigslist", "ebay"];
+export type SourceStatus = "ok" | "no_browser" | "browser_offline" | "login_required" | "blocked" | "error" | "skipped";
+export const SOURCE_STATUSES: readonly SourceStatus[] = ["ok", "no_browser", "browser_offline", "login_required", "blocked", "error", "skipped"];
+export const CONDITIONS = ["new", "open_box", "like_new", "refurbished", "excellent", "very_good", "good", "used", "fair", "poor", "for_parts"] as const;
+export type Condition = (typeof CONDITIONS)[number];
+export interface Listing {
+  rank: number; source: ListingSource; title: string; price: number; currency?: string; shipping?: number; location?: string;
+  distance_km?: number; distance_approx: boolean; condition?: Condition; seller?: string; posted?: string; url?: string;
+  deal?: string; vs_new_pct?: number; flags: string[];
+}
+export interface Listings {
+  query: string; near?: string;
+  market: { count: number; median?: number; low?: number; high?: number; currency?: string; new_price?: number; new_source?: string; new_url?: string };
+  listings: Listing[];
+  sources: Array<{ id: ListingSource; status: SourceStatus; url?: string; read?: number }>;
 }
 export type LocationPurpose = "weather" | "maps";
 
@@ -49,11 +75,16 @@ const num = (v: unknown): number | undefined => (typeof v === "number" && Number
 const str = (v: unknown): string | undefined => (typeof v === "string" && v ? v : undefined);
 const icon = (v: unknown): WxIcon => (WX_ICONS.includes(v as WxIcon) ? (v as WxIcon) : "cloudy");
 
-export const INTEGRATION_TOOLS = new Set(["weather", "maps"]);
+const HEX = /^#[0-9a-fA-F]{6}$/;
+const color = (v: unknown): string | undefined => (typeof v === "string" && HEX.test(v) ? v : undefined);
+/** Only http(s) links reach an href. */
+const href = (v: unknown): string | undefined => (typeof v === "string" && /^https?:\/\//i.test(v) ? v : undefined);
 
-export function cardKind(r: unknown): "weather" | "map" | "location_ask" | null {
+export const INTEGRATION_TOOLS = new Set(["weather", "maps", "marketplace_search"]);
+
+export function cardKind(r: unknown): "weather" | "map" | "location_ask" | "listings" | null {
   const k = obj(obj(r)?.card)?.kind;
-  return k === "weather" || k === "map" || k === "location_ask" ? k : null;
+  return k === "weather" || k === "map" || k === "location_ask" || k === "listings" ? k : null;
 }
 
 export function weatherOf(r: unknown): Weather | null {
@@ -93,13 +124,56 @@ export function mapOf(r: unknown): MapCard | null {
   }
   const rows = Array.isArray(o.places) ? o.places : Array.isArray(o.results) ? o.results : [];
   const places = rows.map(obj).filter((p): p is O => !!p).slice(0, 12)
-    .map((p, i) => ({ name: str(p.name) ?? str(p.query) ?? str(p.to) ?? str(p.address)?.split(",")[0] ?? "", distance_km: num(p.distance_km) ?? num(p.straight_line_km), link: str(p.link), address: str(p.address), n: i + 1 }));
+    .map((p, i) => ({
+      name: str(p.name) ?? str(p.query) ?? str(p.to) ?? str(p.address)?.split(",")[0] ?? "", distance_km: num(p.distance_km) ?? num(p.straight_line_km),
+      link: href(p.link), appleLink: href(p.apple_link), address: str(p.address), n: i + 1,
+      open_now: typeof p.open_now === "boolean" ? p.open_now : undefined, hours_today: str(p.hours_today),
+    }));
+  const legs = (Array.isArray(c.legs) ? c.legs : []).map(obj).filter((l): l is O => !!l && LEG_MODES.includes(l.mode as LegMode))
+    .map((l) => ({
+      mode: l.mode as LegMode, duration_min: num(l.duration_min) ?? 0, from: str(l.from), to: str(l.to), depart: str(l.depart), arrive: str(l.arrive),
+      distance_m: num(l.distance_m), route: str(l.route), name: str(l.name), headsign: str(l.headsign), agency: str(l.agency),
+      color: color(l.color), text_color: color(l.text_color), stops: num(l.stops),
+    }));
   const bbox = Array.isArray(c.bbox) && c.bbox.length === 4 && c.bbox.every((x) => num(x) !== undefined) ? (c.bbox as [number, number, number, number]) : undefined;
   const steps = (Array.isArray(c.steps) ? c.steps : []).map(obj).filter((s): s is O => !!s && typeof s.text === "string").map((s) => ({ text: s.text as string, distance_m: num(s.distance_m) ?? 0, m: stepParts(s.m) }));
   return {
     view: c.view === "route" ? "route" : "places", mode: str(c.mode), title: str(c.title), markers, line, bbox,
-    summary: obj(c.summary) as MapCard["summary"] ?? undefined, steps, link: str(c.link) ?? str(o.link), places: c.view === "route" ? [] : places,
+    summary: obj(c.summary) as MapCard["summary"] ?? undefined, steps, link: href(c.link) ?? href(o.link), appleLink: href(c.apple_link) ?? href(o.apple_link),
+    places: c.view === "route" ? [] : places, legs: c.view === "route" ? legs : [], source: str(c.source),
   };
+}
+
+export function listingsOf(r: unknown): Listings | null {
+  const o = obj(r);
+  const c = obj(o?.card);
+  if (!o || o.ok === false || !c || c.kind !== "listings") return null;
+  const mk = obj(c.market) ?? {};
+  const listings = (Array.isArray(c.listings) ? c.listings : []).map(obj)
+    .filter((x): x is O => !!x && LISTING_SOURCES.includes(x.source as ListingSource) && typeof x.title === "string" && num(x.price) !== undefined)
+    .map((x, i) => ({
+      rank: num(x.rank) ?? i + 1, source: x.source as ListingSource, title: x.title as string, price: x.price as number, currency: str(x.currency),
+      shipping: num(x.shipping), location: str(x.location), distance_km: num(x.distance_km), distance_approx: x.distance_approx === true,
+      condition: CONDITIONS.includes(x.condition as Condition) ? (x.condition as Condition) : undefined, seller: str(x.seller), posted: str(x.posted),
+      url: href(x.url), deal: str(x.deal), vs_new_pct: num(x.vs_new_pct),
+      flags: (Array.isArray(x.flags) ? x.flags : []).filter((f): f is string => typeof f === "string" && !!f),
+    }));
+  const sources = (Array.isArray(c.sources) ? c.sources : []).map(obj)
+    .filter((x): x is O => !!x && LISTING_SOURCES.includes(x.id as ListingSource))
+    .map((x) => ({ id: x.id as ListingSource, status: (SOURCE_STATUSES.includes(x.status as SourceStatus) ? x.status : "error") as SourceStatus, url: href(x.url), read: num(x.read) }));
+  return {
+    query: str(c.query) ?? "", near: str(c.near), listings, sources,
+    market: { count: num(mk.count) ?? listings.length, median: num(mk.median), low: num(mk.low), high: num(mk.high), currency: str(mk.currency),
+      new_price: num(mk.new_price), new_source: str(mk.new_source), new_url: href(mk.new_url) },
+  };
+}
+
+/** A price in the listing's currency ("CA$450" for CAD in en-CA), no decimals for whole amounts. */
+export function money(v: number, currency: string | undefined, locale: string): string {
+  const whole = Number.isInteger(v);
+  try {
+    return new Intl.NumberFormat(locale, currency ? { style: "currency", currency, maximumFractionDigits: whole ? 0 : 2, minimumFractionDigits: whole ? 0 : 2 } : { maximumFractionDigits: 2 }).format(v);
+  } catch { return String(v); }
 }
 
 export const locationPurposeOf = (r: unknown): LocationPurpose | null => {

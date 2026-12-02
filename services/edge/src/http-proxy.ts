@@ -1,7 +1,7 @@
 // HTTP passthrough (/u/*), signed media URLs (/m/*), public file links (/s/*), and tunnel request forwarding.
 import { createHash } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { edgePathAllowed, FILE_ID_RE, fileLinkPreviewable } from "@hermes/protocol";
+import { edgePathAllowed, FILE_ID_RE, FILE_LINK_PREVIEWABLE_RE } from "@hermes/protocol";
 import { bearer, type Principal } from "./auth.ts";
 import { StreamPressure } from "./backpressure.ts";
 import { compressedHeaders, compressor, pickEncoding } from "./compress.ts";
@@ -26,6 +26,19 @@ interface ForwardOpts {
   rewriteRes?: (status: number, headers: Record<string, string>) => { status: number; headers: Record<string, string> } | null;
   fail?: (status: number, code: string, message: string, extra?: Record<string, string>) => void;
   noWake?: boolean;
+}
+
+/** /m and /s serve bytes a user's sandbox chose, on the app's own origin: only media types may render, never HTML or SVG. */
+const MEDIA_INLINE_RE = /^(image\/(png|jpeg|gif|webp|avif)|video\/[a-z0-9.+-]+|audio\/[a-z0-9.+-]+|application\/pdf)$/;
+function confine(out: Record<string, string>, inline: RegExp | null) {
+  const type = (out["content-type"] ?? "").split(";")[0]!.trim().toLowerCase();
+  const show = !!inline && inline.test(type);
+  if (!show) out["content-disposition"] = (out["content-disposition"] ?? "attachment").replace(/^\s*inline/i, "attachment");
+  // Browser PDF viewers don't load under a CSP sandbox.
+  const csp = (out["content-security-policy"] ?? "").split(";").map((d) => d.trim()).filter((d) => d && !/^sandbox\b/i.test(d));
+  const policy = show && type === "application/pdf" ? csp : ["sandbox", ...(csp.length ? csp : ["default-src 'none'"])];
+  if (policy.length) out["content-security-policy"] = policy.join("; ");
+  else delete out["content-security-policy"];
 }
 
 export function createHttpProxy(state: EdgeState) {
@@ -355,6 +368,7 @@ export function createHttpProxy(state: EdgeState) {
         const out: Record<string, string> = {};
         for (const [k, v] of Object.entries(h)) if (!k.startsWith("x-hermes-") && k !== "set-cookie") out[k] = v;
         Object.assign(out, hdrs, { "cross-origin-resource-policy": "cross-origin", "x-content-type-options": "nosniff", "x-robots-tag": "noindex, nofollow" });
+        confine(out, MEDIA_INLINE_RE);
         return { status, headers: out };
       },
     });
@@ -420,13 +434,7 @@ export function createHttpProxy(state: EdgeState) {
         out["x-robots-tag"] = "noindex, nofollow";
         out["cross-origin-resource-policy"] = "cross-origin";
         out["x-content-type-options"] = "nosniff";
-        const type = (out["content-type"] ?? "").split(";")[0]!.trim().toLowerCase();
-        const showInline = inline && fileLinkPreviewable(type);
-        const disp = out["content-disposition"];
-        if (disp && !showInline) out["content-disposition"] = disp.replace(/^\s*inline/i, "attachment");
-        if (showInline && type === "application/pdf" && out["content-security-policy"]) {
-          out["content-security-policy"] = out["content-security-policy"].split(";").map((d) => d.trim()).filter((d) => d && !/^sandbox\b/i.test(d)).join("; ");
-        }
+        confine(out, inline ? FILE_LINK_PREVIEWABLE_RE : null);
         if (count && status >= 200 && status < 300) {
           res.once("finish", () => { control.fileLink(token, true).catch((e) => log("warn", "file_link_count_failed", { err: (e as Error).message })); });
         }

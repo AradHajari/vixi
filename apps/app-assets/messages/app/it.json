@@ -1118,13 +1118,14 @@
         "steerFiles": "I file si possono inviare quando Vixi ha finito. Invia ora solo il testo o aspetta.",
         "steerPlaceholder": "Aggiungi qualcosa mentre Vixi lavora…",
         "sendNowTitle": "Invia ora. Vixi si ferma dopo il passaggio in corso, non esegue altro e ti risponde subito.",
-        "steerHint": "Invio: Vixi lo legge dopo il passo in corso · Esc per fermare",
         "steerInterrupting": "Interruzione del turno corrente per inviare questo…",
         "steerNext": "Inviato subito dopo",
-        "nextStep": "Al prossimo passo",
-        "nextStepTitle": "Fai leggere a Vixi dopo il passo in corso",
         "sendNowLater": "Vixi non ha ancora iniziato. Verrà inviato appena possibile.",
-        "steerWaitingOk": "In attesa prima del tuo OK"
+        "steerWaitingOk": "In attesa prima del tuo OK",
+        "queueHint": "Invio: invia quando Vixi ha finito · {now}: invia ora · Esc: interrompi",
+        "queueTitle": "Aggiungi alla coda. Viene inviato quando Vixi ha finito.",
+        "save": "Salva",
+        "editQueued": "Modifica messaggio in coda"
       },
       "model": {
         "label": "Modello",
@@ -1396,6 +1397,62 @@
         "limitDefault": "Predefinito ({at})",
         "limitThisChat": "Questa chat ({at})",
         "limitFailed": "Impossibile aggiornare il limite di riassunto."
+      },
+      "world": {
+        "googleMaps": "Google Maps",
+        "appleMaps": "Mappe di Apple",
+        "transitTitle": "{duration} · {depart}–{arrive}",
+        "transfers": "{count, plural, =0 {Nessun cambio} one {# cambio} other {# cambi}}",
+        "walkMin": "A piedi {m} min",
+        "minutes": "{m} min",
+        "toward": "direzione {place}",
+        "stops": "{count, plural, one {# fermata} other {# fermate}}",
+        "schedules": "Orari da {source}; i ritardi in tempo reale possono variare",
+        "legs": "Tratte del viaggio",
+        "open": "Aperto",
+        "closed": "Chiuso",
+        "listingsTitle": "{count, plural, one {# annuncio} other {# annunci}}",
+        "median": "mediana {price}",
+        "queryNear": "{query} vicino a {place}",
+        "kmApprox": "~{km} km",
+        "underNew": "{pct}% sotto il nuovo",
+        "newPrice": "Nuovo: {price}",
+        "newAt": "Nuovo da {store}: {price}",
+        "moreFlags": "+{count} altri",
+        "noListings": "Nessun annuncio corrisponde.",
+        "shipping": "+{price} di spedizione",
+        "sourcesLabel": "Dove ha cercato Vixi",
+        "legMode": {
+          "bus": "Autobus",
+          "subway": "Metro",
+          "tram": "Tram",
+          "rail": "Treno",
+          "ferry": "Traghetto",
+          "cable": "Funivia",
+          "transit": "Trasporto pubblico",
+          "walk": "A piedi"
+        },
+        "status": {
+          "no_browser": "serve il tuo browser",
+          "browser_offline": "browser offline",
+          "login_required": "accesso richiesto",
+          "blocked": "bloccato",
+          "error": "non caricato",
+          "skipped": "saltato"
+        },
+        "cond": {
+          "new": "Nuovo",
+          "open_box": "Confezione aperta",
+          "like_new": "Come nuovo",
+          "refurbished": "Ricondizionato",
+          "excellent": "Eccellente",
+          "very_good": "Molto buono",
+          "good": "Buono",
+          "used": "Usato",
+          "fair": "Discreto",
+          "poor": "Scarso",
+          "for_parts": "Per ricambi"
+        }
       }
     },
     "computers": {
@@ -4268,6 +4325,10 @@
         "close": "Chiudi",
         "newChat": "Nuova chat",
         "recent": "Recenti"
+      },
+      "rail": {
+        "chats": "Chat",
+        "code": "Codice"
       }
     },
     "payments": {

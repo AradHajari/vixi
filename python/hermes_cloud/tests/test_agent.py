@@ -149,11 +149,11 @@ async def test_plugin_registers_tools_and_handles_errors(stack, monkeypatch):
                               "telegram_chats", "telegram_read", "telegram_find_contact", "telegram_send",
                               "request_payment", "payment_status", "complete_payment", "cancel_payment", "file_inspect", "file_convert", "skill_edit", "skill_tool",
                               "media_search", "media_get", "media_status", "media_cancel", "media_list",
-                              "document_create", "spreadsheet_create", "office_edit", "archive", "file_changes", "github_git", "code_outline", "code_delegate", "repo_map", "file_digest", "pin_fact", "speech_create", "share_file", "file_links", "chart_create",
+                              "document_create", "spreadsheet_create", "office_edit", "archive", "file_changes", "github_git", "code_outline", "code_delegate", "code_run", "repo_map", "file_digest", "pin_fact", "speech_create", "share_file", "file_links", "chart_create",
                               "study_set_create", "study_search", "make_notes", "make_flashcards", "make_quiz",
                               "study_plan", "graph", "plot", "solve_math", "export_pdf", "class_list", "class_insights",
                               "assignment_create", "grade_submissions", "lms_grade", "teacher_doc", "audio_recap", "skill_find", "connectors", "ui_show", "ui_update",
-                              "maps", "weather", "shop_rank", "deals", "shop_check", "wake_me"} | {f"user_browser_{t}" for t in (
+                              "maps", "weather", "shop_rank", "deals", "shop_check", "marketplace_search", "wake_me"} | {f"user_browser_{t}" for t in (
                                   "tabs", "open", "close", "activate", "navigate", "snapshot", "text", "click", "type",
                                   "press", "select", "scroll", "screenshot", "evaluate", "wait", "hover", "dom", "find", "storage",
                                   "console", "errors", "network", "dialog", "drag", "upload", "emulate", "pdf", "downloads",

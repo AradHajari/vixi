@@ -1118,13 +1118,14 @@
         "steerFiles": "Filer kan skickas när Vixi är klar. Skicka bara texten nu, eller vänta.",
         "steerPlaceholder": "Lägg till något medan Vixi arbetar…",
         "sendNowTitle": "Skicka nu. Vixi stannar efter steget det är på, kör inget mer och svarar direkt.",
-        "steerHint": "Enter: Vixi läser det efter nuvarande steg · Esc för att stoppa",
         "steerInterrupting": "Stoppar den pågående omgången för att skicka detta…",
         "steerNext": "Skickas härnäst",
-        "nextStep": "Vid nästa steg",
-        "nextStepTitle": "Låt Vixi läsa detta efter nuvarande steg",
         "sendNowLater": "Vixi har inte börjat än. Det skickas så snart det går.",
-        "steerWaitingOk": "Väntar på ditt OK först"
+        "steerWaitingOk": "Väntar på ditt OK först",
+        "queueHint": "Enter: skicka när Vixi är klar · {now}: skicka nu · Esc: stoppa",
+        "queueTitle": "Lägg i kön. Skickas när Vixi är klar.",
+        "save": "Spara",
+        "editQueued": "Redigera meddelande i kön"
       },
       "model": {
         "label": "Modell",
@@ -1396,6 +1397,62 @@
         "limitDefault": "Standard ({at})",
         "limitThisChat": "Denna chatt ({at})",
         "limitFailed": "Det gick inte att uppdatera sammanfattningsgränsen."
+      },
+      "world": {
+        "googleMaps": "Google Maps",
+        "appleMaps": "Apple Kartor",
+        "transitTitle": "{duration} · {depart}–{arrive}",
+        "transfers": "{count, plural, =0 {Inga byten} one {# byte} other {# byten}}",
+        "walkMin": "Gå {m} min",
+        "minutes": "{m} min",
+        "toward": "mot {place}",
+        "stops": "{count, plural, one {# hållplats} other {# hållplatser}}",
+        "schedules": "Tidtabeller från {source}; förseningar i realtid kan skilja sig",
+        "legs": "Resans delar",
+        "open": "Öppet",
+        "closed": "Stängt",
+        "listingsTitle": "{count, plural, one {# annons} other {# annonser}}",
+        "median": "median {price}",
+        "queryNear": "{query} nära {place}",
+        "kmApprox": "~{km} km",
+        "underNew": "{pct} % under nypris",
+        "newPrice": "Ny: {price}",
+        "newAt": "Ny hos {store}: {price}",
+        "moreFlags": "+{count} till",
+        "noListings": "Inga annonser matchade.",
+        "shipping": "+{price} frakt",
+        "sourcesLabel": "Där Vixi letade",
+        "legMode": {
+          "bus": "Buss",
+          "subway": "Tunnelbana",
+          "tram": "Spårvagn",
+          "rail": "Tåg",
+          "ferry": "Färja",
+          "cable": "Linbana",
+          "transit": "Kollektivtrafik",
+          "walk": "Gå"
+        },
+        "status": {
+          "no_browser": "behöver din webbläsare",
+          "browser_offline": "webbläsaren offline",
+          "login_required": "inloggning krävs",
+          "blocked": "blockerad",
+          "error": "laddades inte",
+          "skipped": "hoppades över"
+        },
+        "cond": {
+          "new": "Ny",
+          "open_box": "Öppnad förpackning",
+          "like_new": "Som ny",
+          "refurbished": "Renoverad",
+          "excellent": "Utmärkt",
+          "very_good": "Mycket bra",
+          "good": "Bra",
+          "used": "Begagnad",
+          "fair": "Godkänd",
+          "poor": "Dålig",
+          "for_parts": "För delar"
+        }
       }
     },
     "computers": {
@@ -4268,6 +4325,10 @@
         "close": "Stäng",
         "newChat": "Ny chatt",
         "recent": "Senaste"
+      },
+      "rail": {
+        "chats": "Chattar",
+        "code": "Kod"
       }
     },
     "payments": {

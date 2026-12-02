@@ -29,6 +29,7 @@ const list = (name: string, ok: (s: unknown) => boolean) => {
 };
 const firewallOn = env.SANDBOX_FIREWALL === "1";
 if (!firewallOn && env.SANDBOX_FIREWALL && env.SANDBOX_FIREWALL !== "0") { console.error("docker-proxy: SANDBOX_FIREWALL must be 1 or 0"); process.exit(1); }
+if (firewallOn && !env.PROXY_TOKEN) { console.error("docker-proxy: SANDBOX_FIREWALL is for real installs, which need PROXY_TOKEN"); process.exit(1); }
 if (firewallOn && (!network || env.WORKER_CONSTRAINT !== "")) { console.error("docker-proxy: SANDBOX_FIREWALL needs INSTANCE_NETWORK and an empty WORKER_CONSTRAINT"); process.exit(1); }
 const gatewayAddr = list("SANDBOX_GATEWAY_ADDR", isIp4)[0];
 const server = createDockerProxy({

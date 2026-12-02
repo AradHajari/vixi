@@ -999,8 +999,8 @@ function QueueNotify() {
 }
 
 /**
- * The frame of the app: one sidebar (side.tsx) and the page. The sidebar holds every destination, so phones have no
- * tab bar: the drawer is the one way around, and the composer keeps the bottom of the screen.
+ * The frame of the app: the rail and list panel (side.tsx) and the page. The rail holds every section, so phones have no
+ * tab bar: on phones rail and panel are one drawer, and the composer keeps the bottom of the screen.
  */
 function Shell({ children, bar = false }: { children: ReactNode; /** The page has no header of its own (the instance gate in place of the chat). */ bar?: boolean }) {
   const t = useT("app.nav");

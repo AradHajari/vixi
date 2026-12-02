@@ -95,7 +95,7 @@ export async function finishGoogleReauth(ctx: Ctx, flow: typeof connectionFlows.
   if (q.error || !q.code) throw new HttpError(400, "invalid", "Google stopped the confirmation. Try again from Vixi AI.");
   const data = flow.data as { verifier: string; deviceId: string };
   const claims = await googleClaims(ctx, q.code, data.verifier);
-  if (!claims.email || claims.email_verified === false || claims.email.toLowerCase() !== email.toLowerCase()) {
+  if (!claims.email || claims.email_verified !== true || claims.email.toLowerCase() !== email.toLowerCase()) {
     throw forbidden(`That Google account isn't the one you use for Vixi AI. Choose ${email} and try again.`);
   }
   await recordStepUp(ctx, flow.userId!, data.deviceId, "google");

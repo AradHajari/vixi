@@ -38,7 +38,7 @@ export function internalTimeRoutes(app: FastifyInstance, ctx: Ctx, hooks: AuthHo
   };
   const agent = async (req: FastifyRequest) => {
     const w = who(req);
-    return { actor: "agent" as const, sessionId: w.sessionId, memberId: w.memberId, causedBy: await auto.runForSession(ctx, w.sessionId) };
+    return { actor: "agent" as const, sessionId: w.sessionId, memberId: w.memberId, causedBy: await auto.runForSession(ctx, uid(req), w.sessionId) };
   };
   const calActor = (req: FastifyRequest): cal.Actor => ({ kind: "agent", sessionId: who(req).sessionId });
 

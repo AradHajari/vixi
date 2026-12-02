@@ -380,6 +380,9 @@ button.ct-rail-row:hover { background: var(--pressed); color: var(--text); }
 /* a rail that explains something (a removed computer): its words wrap instead of being cut */
 .ct-rail-text.ct-rail-wrap { white-space: normal; overflow: visible; overflow-wrap: anywhere; padding-block: 6px; }
 .ct-rail-meta { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ct-rail-row.ct-rail-edit { align-items: flex-end; padding: 4px; gap: 6px; background: var(--hover); box-shadow: inset 0 0 0 1px var(--border); }
+.ct-rail-input { flex: 1; min-width: 0; resize: none; background: transparent; color: var(--text); font: inherit; font-size: var(--fs-14); line-height: 20px; padding: 6px 8px; border-radius: var(--r-sm); outline: none; max-height: 96px; }
+.ct-rail-input:focus-visible { box-shadow: var(--focus-ring); }
 .ct-rail-row .dot[data-live] { color: var(--accent); animation: vx-breathe 1.4s ease-in-out infinite; }
 /* A long list scrolls inside itself (same cap as the helper dock, team.css .tm-scroll), never past the composer. */
 .ct-rail-list { border-radius: var(--r-md); background: var(--hover); padding: 4px 4px 4px 12px; max-height: 32dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }

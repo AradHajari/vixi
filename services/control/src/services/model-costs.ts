@@ -12,6 +12,9 @@ interface ModelPrice { base: Rate; changes?: { from: string; rate: Rate }[]; lon
 // (UTC): costUsd() picks the rate by the request's own time, so no deploy is needed on the day (test: model-costs.test.ts).
 // services/model-proxy/config.yaml (LiteLLM, flat price, only a fallback when a model is unknown here) carries the current rate.
 export const MODEL_PRICES_USD_PER_MTOK: Record<string, ModelPrice> = {
+  // Anthropic list prices (read 2026-12-02; cacheWrite = 5-minute cache write, published). Haiku 5.5: prompts over 100K cost more.
+  "claude-sonnet-5-5": { base: { input: 2.0, output: 10.0, cacheWrite: 2.5, cacheRead: 0.1 } },
+  "claude-haiku-5-5": { base: { input: 0.1, output: 0.5, cacheWrite: 0.125, cacheRead: 0.01 }, longPrompt: { over: 100_000, rate: { input: 0.5, output: 2.5, cacheWrite: 0.625, cacheRead: 0.05 } } },
   "gemini-4-neon": { base: { input: 3.0, output: 15.0, cacheWrite: 3.0 /* = input, unpublished */, cacheRead: 0.15 } },
   "gemini-4-carbon": {
     base: { input: 2.0, output: 10.0, cacheWrite: 2.0 /* = input, unpublished */, cacheRead: 0.1 },

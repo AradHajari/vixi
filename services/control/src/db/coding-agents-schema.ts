@@ -3,7 +3,7 @@ import { boolean, index, integer, jsonb, pgTable, primaryKey, text, timestamp, u
 import { users } from "./schema";
 
 const ts = (name: string) => timestamp(name, { withTimezone: true, mode: "date" });
-export const CODING_AGENTS = ["hermes", "claude-code", "codex", "opencode", "cursor", "antigravity"] as const;
+export const CODING_AGENTS = ["hermes", "claude-code", "codex", "opencode", "cursor", "antigravity", "gemini"] as const;
 export type CodingAgent = (typeof CODING_AGENTS)[number];
 
 export const codingAgentPrefs = pgTable("coding_agent_prefs", {

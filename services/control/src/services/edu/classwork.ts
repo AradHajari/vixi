@@ -116,10 +116,16 @@ export async function rotateJoinCode(ctx: Ctx, classId: string): Promise<string>
   throw conflict("Could not allocate a join code");
 }
 
+/** The caller's own quiz, or one already in this class. */
+async function usableQuiz(ctx: Ctx, classId: string | null, quizId: string, userId: string) {
+  const [q] = await ctx.db.select().from(quizzes).where(eq(quizzes.id, quizId));
+  if (!q || (q.ownerId !== userId && (!classId || q.classId !== classId))) throw notFound("Quiz not found");
+  return q;
+}
+
 async function attachQuiz(ctx: Ctx, a: AssignmentRow, quizId: string | null | undefined, userId: string) {
   if (!quizId) return;
-  const [q] = await ctx.db.select().from(quizzes).where(eq(quizzes.id, quizId));
-  if (!q || (q.ownerId !== userId && (!a.classId || q.classId !== a.classId))) throw notFound("Quiz not found");
+  const q = await usableQuiz(ctx, a.classId, quizId, userId);
   await ctx.db.update(quizzes).set({ classId: a.classId, assignmentId: a.id }).where(eq(quizzes.id, q.id));
 }
 
@@ -128,6 +134,8 @@ export async function createAssignment(ctx: Ctx, classId: string | null, userId:
   if (b.kind === "quiz" && !b.quizId) throw invalid("A quiz assignment needs quizId");
   const ids = new Set<string>();
   for (const q of b.questions) { if (ids.has(q.id)) throw invalid(`Duplicate question id ${q.id}`); ids.add(q.id); }
+  // Checked before the row exists: an assignment pointing at someone else's quiz would show its answer key.
+  if (b.quizId) await usableQuiz(ctx, classId, b.quizId, userId);
   const t = new Date(ctx.clock.now());
   const [a] = await ctx.db.insert(assignments).values({
     classId, createdBy: userId, title: b.title, instructionsMd: b.instructionsMd, kind: b.kind, dueAt: b.dueAt ? new Date(b.dueAt) : null,

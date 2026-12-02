@@ -7,7 +7,7 @@ import { useT } from "../../i18n/provider";
 import { useApp } from "../app-root";
 import { SidebarToggle } from "../side";
 import { Icon } from "../icons";
-import { Spinner } from "../../ui";
+import { Empty, Spinner } from "../../ui";
 import { ProjectAgentSwitches } from "../agents/project-switches";
 import { useAgentsApi, useAgents } from "../agents/use-agents";
 import { useAgentController } from "../agents/controller";
@@ -42,13 +42,32 @@ export function CodePage() {
   const sp = useSearchParams();
   const pid = sp.get("project");
   const project = f.projects?.find((p) => p.id === pid) ?? null;
-  if (f.projects === null) return <div className="grid h-full place-items-center"><Spinner /></div>;
+  const router = useRouter();
+  // The rail's Code opens /app/code: go on to the first project (keeping ?add=1, the ⌘O request).
+  const first = !pid ? f.projects?.[0]?.id : undefined;
+  useEffect(() => { if (first) router.replace(`/app/code?project=${first}${sp.get("add") === "1" ? "&add=1" : ""}`); }, [first]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (f.projects === null || first) return <div className="grid h-full place-items-center"><Spinner /></div>;
+  if (!pid) return <NoProjects />;
   if (!project) return (
     <div className="grid h-full place-items-center p-6 text-center">
       <div><SidebarToggle /><p className="text-muted">{t("projectError")}</p><Link href="/app" className="btn btn-secondary btn-sm mt-3">{t("startChat")}</Link></div>
     </div>
   );
   return <Workbench key={project.id} project={project} />;
+}
+
+/** Code before the first project: one line and the Add a project flow. */
+function NoProjects() {
+  const t = useT("app.code.projects");
+  const { api, dialogs } = useAddApi();
+  const [adding, setAdding] = useState(false);
+  return (
+    <div className="grid h-full place-items-center p-6">
+      <Empty icon={<Icon name="folder" />} title={t("emptyTitle")} action={<button type="button" className="btn btn-primary" data-testid="code-add-first" onClick={() => setAdding(true)}>{t("addTitle")}</button>}>{t("addLead")}</Empty>
+      <AddProjectDialog open={adding} onClose={() => setAdding(false)} api={api} />
+      {dialogs}
+    </div>
+  );
 }
 
 function Workbench({ project }: { project: Project }) {

@@ -32,6 +32,8 @@ EAGER_TOOLS: tuple[str, ...] = (
     "delegate_task",
     # coding (docs/CODING.md): map a big file before reading ranges; undo last change ("undo that" misses when deferred)
     "code_outline", "file_changes",
+    # coding agents on the user's computer: deferred, the model announced "handing it to Claude Code now" without the call (prod 2026-12-02)
+    "code_delegate",
     # undo of share_file(public): "stop sharing my links" in a new chat carries no tool word
     "file_links",
     # shopping (docs/SHOPPING.md): "which should I buy?" ranked in prose when deferred (staging eval 2026-11-09)
@@ -60,8 +62,8 @@ NAMED_TOOLS: tuple[tuple[tuple[str, ...], str], ...] = (
      "user's own browser tabs and logins"),
     (("connectors", "telegram_bot_pair"), "connect app accounts; pair Telegram bot"),
     (("maps",), "places, directions, drive times"),
-    (("repo_map", "file_digest", "code_delegate"), "repo map, file digest, Claude/Codex/Cursor"),
-    (("deals", "shop_check"), "marketplace deal tracker; check shop links/prices"),
+    (("repo_map", "file_digest", "code_run"), "repo map, file digest, follow a coding agent run"),
+    (("marketplace_search", "deals", "shop_check"), "used listings near user; deal tracker; check shop links/prices"),
     (("media_search", "media_get"), "find or play media legally"),
     (("skill_edit",), "create, edit or delete skills"),
     (("payment_status", "complete_payment", "cancel_payment"), "check, finish or cancel payment"),

@@ -92,6 +92,7 @@ export function eduInternalRoutes(app: FastifyInstance, ctx: Ctx, hooks: AuthHoo
     if (b.id) {
       const s = await writableSet(b.id, uid(req));
       const { id: _i, ...rest } = b;
+      if (rest.classId !== undefined && rest.classId !== s.classId) await staffOf(rest.classId, uid(req));
       const [row] = await ctx.db.update(studySets).set({ ...rest, updatedAt: t }).where(eq(studySets.id, s.id)).returning();
       return card("set", row!.id, row!.title);
     }
@@ -125,6 +126,7 @@ export function eduInternalRoutes(app: FastifyInstance, ctx: Ctx, hooks: AuthHoo
       const [d] = await ctx.db.select().from(decks).where(eq(decks.id, b.id));
       if (!d || !(await canWriteObject(ctx.db, d, uid(req)))) throw notFound("Deck not found");
       const { id: _i, cards: list, classId: _c, ...rest } = b;
+      if (rest.setId && rest.setId !== d.setId) await writableSet(rest.setId, uid(req));
       const [row] = await ctx.db.update(decks).set({ ...rest, updatedAt: now() }).where(eq(decks.id, d.id)).returning();
       if (list) await replaceCards(ctx, d.id, list);
       return card("deck", row!.id, row!.title);
@@ -144,6 +146,7 @@ export function eduInternalRoutes(app: FastifyInstance, ctx: Ctx, hooks: AuthHoo
       if (!q || !(await canWriteObject(ctx.db, q, uid(req)))) throw notFound("Quiz not found");
       if (b.questions) validateQuestions(b.questions);
       const { id: _i, classId: _c, ...rest } = b;
+      if (rest.setId && rest.setId !== q.setId) await writableSet(rest.setId, uid(req));
       const [row] = await ctx.db.update(quizzes).set({ ...rest, updatedAt: t }).where(eq(quizzes.id, q.id)).returning();
       return card(row!.mode === "test" ? "test" : "quiz", row!.id, row!.title);
     }

@@ -369,3 +369,42 @@ def test_tenant_over_its_share_waits_for_its_own_job(service, authed, src, monke
     threading.Timer(0.5, server._give_tenant, args=("inst-1",)).start()  # its running job finishes
     monkeypatch.setenv("HERMES_FILES_TOKEN", server.token_for(ROOT_A, "inst-1"))
     assert files_client.run(["info", src], url=service)["ok"] is True
+
+
+def test_non_ascii_token_is_refused_not_crashed(authed):
+    authed("required")
+    for tok in ("v1.inst-1." + "é" * 64, "v1.inst-1." + "A" * 64):
+        assert server.authenticate("Bearer " + tok) == (None, "malformed files token")
+
+
+def test_job_scratch_stays_root_owned(tmp_path, monkeypatch):
+    for d in ("in/1", "out/2", "tmp", "home"):
+        (tmp_path / d).mkdir(parents=True)
+    (tmp_path / "in/1/x").write_bytes(b"x")
+    (tmp_path / "argv.json").write_text("[]")
+    chowned: dict[str, tuple[int, int]] = {}
+    monkeypatch.setattr(server.os, "chown", lambda p, u, g: chowned.__setitem__(str(p), (u, g)))
+    monkeypatch.setattr(server.os, "lchown", lambda p, u, g: chowned.__setitem__(str(p), (u, g)))
+    server._chown_tree(str(tmp_path), 20001)  # noqa: SLF001
+    # The job cannot rename its scratch (or out/) away: the top stays root's, only the job's group may enter.
+    assert chowned[str(tmp_path)] == (0, 20001) and (tmp_path.stat().st_mode & 0o777) == 0o710
+    assert str(tmp_path / "argv.json") not in chowned
+    for d in ("in", "out", "tmp", "home"):
+        assert chowned[str(tmp_path / d)] == (20001, 20001) and ((tmp_path / d).stat().st_mode & 0o777) == 0o700
+    assert chowned[str(tmp_path / "in/1/x")] == (20001, 20001)
+
+
+def test_sweep_removes_only_the_jobs_leftovers(tmp_path):
+    (tmp_path / "left").mkdir()
+    (tmp_path / "left" / "f").write_bytes(b"x")
+    (tmp_path / "file").write_bytes(b"x")
+    (tmp_path / "link").symlink_to("/etc")
+    server._sweep(os.getuid() + 1, (str(tmp_path),))  # noqa: SLF001
+    assert len(list(tmp_path.iterdir())) == 3
+    server._sweep(os.getuid(), (str(tmp_path),))  # noqa: SLF001
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_slow_upload_is_cut_off(service, monkeypatch):
+    monkeypatch.setattr(server, "UPLOAD_TIMEOUT", 0.0)
+    assert _post(service, [("argv.json", json.dumps(["info", "in/1/x"]).encode()), ("in/1/x", b"x")]) == 400

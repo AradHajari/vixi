@@ -53,10 +53,12 @@ MAX_OUT_FILES = 60_000
 MAX_SCRATCH = int(os.environ.get("HERMES_FILES_MAX_SCRATCH", str(3 * 1024 * 1024 * 1024)))  # one job's disk use
 MAX_STDOUT = 256 * 1024 * 1024
 SOCKET_TIMEOUT = 120.0  # per read/write on the connection: a stalled upload cannot hold a thread for ever
+UPLOAD_TIMEOUT = 600.0  # the whole body: a trickled upload holds a job slot, so it must not take for ever
 CONCURRENCY = int(os.environ.get("HERMES_FILES_CONCURRENCY", "4"))
 SLOTS = threading.BoundedSemaphore(CONCURRENCY)
 TENANT_SLOTS = int(os.environ.get("HERMES_FILES_TENANT_SLOTS", str(max(1, CONCURRENCY // 2))))
 _TENANT_RE = re.compile(r"[A-Za-z0-9_-]{1,64}")
+_HEX_RE = re.compile(r"[0-9a-f]{64}")
 _busy: dict[str, int] = {}
 _busy_cv = threading.Condition()
 TENANT_WAIT = float(os.environ.get("HERMES_FILES_TENANT_WAIT", "120"))
@@ -104,7 +106,8 @@ def authenticate(header: str | None) -> tuple[str | None, str | None]:
         return None, ("missing files token" if mode == "required" else None)
     scheme, _, tok = header.partition(" ")
     parts = tok.strip().split(".")
-    if scheme.lower() != "bearer" or len(parts) != 3 or parts[0] != "v1" or not _TENANT_RE.fullmatch(parts[1]):
+    if (scheme.lower() != "bearer" or len(parts) != 3 or parts[0] != "v1" or not _TENANT_RE.fullmatch(parts[1])
+            or not _HEX_RE.fullmatch(parts[2])):  # compare_digest raises on non-ASCII str
         return None, "malformed files token"
     msg = f"files:{parts[1]}".encode()
     for root in AUTH["roots"]:
@@ -142,10 +145,38 @@ def _job_uids() -> bool:
 
 
 def _chown_tree(path: str, uid: int) -> None:
-    for root, dirs, files in os.walk(path):
-        for n in dirs + files:
-            os.lchown(os.path.join(root, n), uid, uid)
-    os.lchown(path, uid, uid)
+    """Hand the job its subdirectories. The scratch itself stays root's (group = the job, 0710): owning it in the
+    sticky /tmp would let the job rename it or out/ away and leave a symlink for the root server to read through."""
+    os.chown(path, 0, uid)
+    os.chmod(path, 0o710)
+    for entry in os.scandir(path):
+        if not entry.is_dir(follow_symlinks=False):
+            continue  # argv.json stays the server's
+        for root, dirs, files in os.walk(entry.path):
+            for n in dirs + files:
+                os.lchown(os.path.join(root, n), uid, uid)
+        os.lchown(entry.path, uid, uid)
+        os.chmod(entry.path, 0o700)
+
+
+def _sweep(uid: int, dirs: tuple[str, ...] = (tempfile.gettempdir(), "/dev/shm")) -> None:
+    """Delete what the job left in the shared world-writable dirs: it would outlive the scratch-disk cap and be visible
+    to the next job that gets the same uid."""
+    for d in dirs:
+        try:
+            entries = list(os.scandir(d))
+        except OSError:
+            continue
+        for e in entries:
+            try:
+                if e.stat(follow_symlinks=False).st_uid != uid:
+                    continue
+                if e.is_dir(follow_symlinks=False):
+                    shutil.rmtree(e.path, ignore_errors=True)
+                else:
+                    os.unlink(e.path)
+            except OSError:
+                pass
 
 
 def _reap(uid: int) -> None:
@@ -397,6 +428,8 @@ class Handler(BaseHTTPRequestHandler):
                     chunk = self.rfile.read(min(remaining, 1 << 20))
                     if not chunk:
                         raise BadRequest("short body")
+                    if time.monotonic() - started > UPLOAD_TIMEOUT:
+                        raise BadRequest("upload too slow")
                     fh.write(chunk)
                     remaining -= len(chunk)
             try:
@@ -410,6 +443,7 @@ class Handler(BaseHTTPRequestHandler):
             finally:
                 if uid is not None:
                     _reap(uid)  # nothing of the job may still run while its outputs are read
+                    _sweep(uid)
             log.info("run tenant=%s %s ok=%s %.1fs", key, argv[:3], result.get("ok"), time.monotonic() - started)
             self._send(200, _reply_tar(result, scratch), "application/x-tar")
         except BadRequest as exc:

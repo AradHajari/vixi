@@ -5,7 +5,7 @@ import { users } from "./schema";
 const ts = (name: string) => timestamp(name, { withTimezone: true, mode: "date" });
 const owner = () => uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" });
 
-export const AGENT_IDS = ["hermes", "claude-code", "codex", "opencode", "cursor", "antigravity", "acp"] as const;
+export const AGENT_IDS = ["hermes", "claude-code", "codex", "opencode", "cursor", "antigravity", "gemini", "acp"] as const;
 export type AgentId = (typeof AGENT_IDS)[number];
 export interface AgentPolicy { allow: AgentId[] | null; defaultAgent: AgentId; defaultModel: string | null }
 export const DEFAULT_POLICY: AgentPolicy = { allow: null, defaultAgent: "hermes", defaultModel: null };

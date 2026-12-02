@@ -1,10 +1,11 @@
 import { generateKeyPairSync } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { protocolToken, bearer, makeVerifier } from "../src/auth.ts";
+import { SignJWT } from "jose";
+import { protocolToken, bearer, keyId, makeVerifier } from "../src/auth.ts";
 import { makeOriginMatcher } from "../src/cors.ts";
 import { DEFAULT_CORS, loadConfig } from "../src/config.ts";
 import { RateLimiter } from "../src/ratelimit.ts";
-import { JWT_PUBLIC, SECRET, token } from "./helpers.ts";
+import { JWT_KEYS, JWT_PUBLIC, SECRET, token } from "./helpers.ts";
 
 describe("units", () => {
   it("parses bearer and websocket protocol tokens", () => {
@@ -60,6 +61,8 @@ describe("units", () => {
     expect(await edOnly(await token("u1", "d1", { key: other.privateKey }))).toBeNull(); // right kid, wrong key
     expect(await edOnly(await token("u1", "d1", { key: other.privateKey, kid: "nope" }))).toBeNull();
     expect(await edOnly(await token("u1", "d1", { typ: "refresh" }))).toBeNull();
+    const noExp = await new SignJWT({ did: "d1", typ: "access" }).setSubject("u1").setProtectedHeader({ alg: "EdDSA", kid: await keyId(JWT_KEYS.publicKey) }).sign(JWT_KEYS.privateKey);
+    expect(await edOnly(noExp)).toBeNull(); // a token that never expires is not one control issues
     const cfg = loadConfig({ JWT_SECRET: SECRET, JWT_PUBLIC_KEYS: JWT_PUBLIC, CONTROL_URL: "http://c", EDGE_SHARED_SECRET: "y" });
     const v = makeVerifier({ publicKeys: cfg.jwtPublicKeys });
     expect(await v(await token("u1", "d1", { alg: "HS256" }))).toBeNull();

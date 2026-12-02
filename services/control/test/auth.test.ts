@@ -9,7 +9,7 @@ import { LogTransport } from "../src/services/email";
 import { deviceInfo, instanceToken, instHeaders, listen, makeApp, newKey, signup, type TestApp } from "./helpers";
 
 let t: TestApp;
-beforeAll(async () => { t = await makeApp({ env: { ADMIN_EMAILS: "boss@example.com", MAGIC_DEV_ECHO: "1" } }); });
+beforeAll(async () => { t = await makeApp({ env: { ADMIN_EMAILS: "boss@example.com", MAGIC_DEV_ECHO: "1", CORS_ORIGINS: "https://vixi.example", CORS_ORIGIN_SUFFIXES: ".vixi.example" } }); });
 afterAll(async () => { await t?.close(); });
 
 const refreshBody = (deviceId: string, refreshToken: string, key: ReturnType<typeof newKey>, ts = Math.floor(t.clock.now() / 1000)) =>
@@ -329,8 +329,8 @@ describe("magic devCode echo key", () => {
 });
 
 describe("authz fixes", () => {
-  it("TST-api-p2-213: keyless MAGIC_DEV_ECHO never echoes in production", async () => {
-    const t2 = await makeApp({ env: { MAGIC_DEV_ECHO: "1", NODE_ENV: "production" } });
+  it("TST-api-p2-213: keyless MAGIC_DEV_ECHO never echoes outside development and tests (production refuses it at boot)", async () => {
+    const t2 = await makeApp({ env: { MAGIC_DEV_ECHO: "1", NODE_ENV: "staging" } });
     try {
       const r = await t2.app.inject({ method: "POST", url: "/v1/auth/magic/start", payload: { email: "victim@hermes.test" } });
       expect(r.json()).toEqual({ sent: true });

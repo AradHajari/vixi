@@ -1118,13 +1118,14 @@
         "steerFiles": "Файли можна буде надіслати, коли Vixi закінчить. Надішліть зараз лише текст або зачекайте.",
         "steerPlaceholder": "Додайте щось, поки Vixi працює…",
         "sendNowTitle": "Надіслати зараз. Vixi зупиниться після поточного кроку, нічого більше не виконає і одразу відповість.",
-        "steerHint": "Enter: Vixi прочитає після поточного кроку · Esc — зупинити",
         "steerInterrupting": "Зупиняю поточний хід, щоб надіслати це…",
         "steerNext": "Піде наступним",
-        "nextStep": "На наступному кроці",
-        "nextStepTitle": "Хай Vixi прочитає після поточного кроку",
         "sendNowLater": "Vixi ще не почав. Надішлю, щойно зможу.",
-        "steerWaitingOk": "Спершу чекає на ваш дозвіл"
+        "steerWaitingOk": "Спершу чекає на ваш дозвіл",
+        "queueHint": "Enter: надіслати, коли Vixi закінчить · {now}: надіслати зараз · Esc: зупинити",
+        "queueTitle": "Додати до черги. Надішлеться, коли Vixi закінчить.",
+        "save": "Зберегти",
+        "editQueued": "Редагувати повідомлення в черзі"
       },
       "model": {
         "label": "Модель",
@@ -1396,6 +1397,62 @@
         "limitDefault": "Стандартно ({at})",
         "limitThisChat": "Цей чат ({at})",
         "limitFailed": "Не вдалося оновити ліміт підсумку."
+      },
+      "world": {
+        "googleMaps": "Google Карти",
+        "appleMaps": "Apple Карти",
+        "transitTitle": "{duration} · {depart}–{arrive}",
+        "transfers": "{count, plural, =0 {Без пересадок} one {# пересадка} few {# пересадки} many {# пересадок} other {# пересадки}}",
+        "walkMin": "Пішки {m} хв",
+        "minutes": "{m} хв",
+        "toward": "у напрямку {place}",
+        "stops": "{count, plural, one {# зупинка} few {# зупинки} many {# зупинок} other {# зупинки}}",
+        "schedules": "Розклад від {source}; реальні затримки можуть відрізнятися",
+        "legs": "Ділянки маршруту",
+        "open": "Відчинено",
+        "closed": "Зачинено",
+        "listingsTitle": "{count, plural, one {# оголошення} few {# оголошення} many {# оголошень} other {# оголошення}}",
+        "median": "медіана {price}",
+        "queryNear": "{query} поблизу {place}",
+        "kmApprox": "~{km} км",
+        "underNew": "на {pct}% дешевше за новий",
+        "newPrice": "Новий: {price}",
+        "newAt": "Новий у {store}: {price}",
+        "moreFlags": "ще {count}",
+        "noListings": "Немає відповідних оголошень.",
+        "shipping": "+{price} доставка",
+        "sourcesLabel": "Де шукала Vixi",
+        "legMode": {
+          "bus": "Автобус",
+          "subway": "Метро",
+          "tram": "Трамвай",
+          "rail": "Поїзд",
+          "ferry": "Пором",
+          "cable": "Канатна дорога",
+          "transit": "Транспорт",
+          "walk": "Пішки"
+        },
+        "status": {
+          "no_browser": "потрібен ваш браузер",
+          "browser_offline": "браузер офлайн",
+          "login_required": "потрібно увійти",
+          "blocked": "заблоковано",
+          "error": "не завантажилось",
+          "skipped": "пропущено"
+        },
+        "cond": {
+          "new": "Новий",
+          "open_box": "Відкрита упаковка",
+          "like_new": "Як новий",
+          "refurbished": "Відновлений",
+          "excellent": "Відмінний",
+          "very_good": "Дуже добрий",
+          "good": "Добрий",
+          "used": "Вживаний",
+          "fair": "Задовільний",
+          "poor": "Поганий",
+          "for_parts": "На запчастини"
+        }
       }
     },
     "computers": {
@@ -4268,6 +4325,10 @@
         "close": "Закрити",
         "newChat": "Новий чат",
         "recent": "Нещодавні"
+      },
+      "rail": {
+        "chats": "Чати",
+        "code": "Код"
       }
     },
     "payments": {

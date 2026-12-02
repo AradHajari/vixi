@@ -48,6 +48,25 @@ def test_block_rejects_the_request():
     assert "data loss prevention" in str(e.value.detail if hasattr(e.value, "detail") else e.value)
 
 
+@pytest.mark.parametrize("data", [
+    {"model": "m", "input": "deploy with AKIAIOSFODNN7EXAMPLE please"},
+    {"model": "m", "input": [{"role": "user", "content": [{"type": "input_text", "text": "key AKIAIOSFODNN7EXAMPLE"}]}]},
+    {"model": "embed", "input": ["fine", "key AKIAIOSFODNN7EXAMPLE"]},
+    {"model": "m", "prompt": "key AKIAIOSFODNN7EXAMPLE"},
+])
+def test_responses_embeddings_and_completions_are_checked_too(data):
+    with pytest.raises(Exception) as e:
+        run(d.TavixDlp().async_pre_call_hook(Key({"tavix_dlp": {"enabled": True}}), None, data, "completion"))
+    assert "data loss prevention" in str(e.value.detail if hasattr(e.value, "detail") else e.value)
+
+
+def test_tool_output_in_responses_input_is_redacted_not_blocked():
+    cfg = {"tavix_dlp": {"enabled": True}}
+    data = {"model": "m", "input": [{"type": "function_call_output", "call_id": "c1", "output": "found AKIAIOSFODNN7EXAMPLE"}]}
+    out = run(d.TavixDlp().async_pre_call_hook(Key(cfg), None, data, "completion"))
+    assert "AKIA" not in out["input"][0]["output"] and out["input"][0]["call_id"] == "c1"
+
+
 def test_redact_and_approve_kinds_are_redacted_in_prompts():
     cfg = {"tavix_dlp": {"actions": {"secret": "redact"}}}
     data = {"messages": [{"role": "user", "content": [{"type": "text", "text": "SSN 123-45-6789 key AKIAIOSFODNN7EXAMPLE mail ann@acme.com"}]}]}

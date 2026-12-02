@@ -153,6 +153,16 @@ describe("emailed sign-in codes", () => {
   const start = (email: string, ip = "198.51.100.1") => inject("POST", "/v1/auth/magic/start", { "x-forwarded-for": ip }, { email });
   const verify = (email: string, code: string) => inject("POST", "/v1/auth/magic/verify", undefined, { email, code, device: deviceInfo(newKey()) });
 
+  it("a wrong guess counts once per live code it was checked against", async () => {
+    const email = "many-codes@example.com";
+    const codes = new Set<string>();
+    for (let i = 0; i < 4; i++) codes.add((await start(email, `198.51.100.${30 + i}`)).json().devCode as string);
+    const bad = ["000000", "000001", "000002", "000003", "000004"].find((c) => !codes.has(c))!;
+    expect((await verify(email, bad)).statusCode).toBe(401);
+    const rows = await t.ctx.db.select({ attempts: magicCodes.attempts }).from(magicCodes).where(eq(magicCodes.email, email));
+    expect(rows.reduce((n, r) => n + r.attempts, 0)).toBe(4);
+  });
+
   it("a resend keeps the earlier code valid, and using one uses up all of them", async () => {
     const email = "resend@example.com";
     const first = (await start(email)).json().devCode as string;
