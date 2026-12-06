@@ -61,10 +61,13 @@ describe('shared rule file', () => {
     for (const group of ruleSet.groups) assert.ok(['all', 'renderer', 'tui', 'python'].includes(group.scope), group.name)
   })
 
-  it("points Python's docs links where the renderer's go", () => {
-    const docs = VIXI_URL_REWRITES.find(([from]) => from === 'https://hermes-agent.nousresearch.com/docs')
-    const python = ruleSet.groups.find(group => group.name === 'links').rules
-    assert.equal(python.find(([pattern]) => pattern.includes('/docs'))?.[1], docs?.[1])
+  it("points Python's links where the renderer's go", () => {
+    const python = ruleSet.groups.find(group => group.name === 'links').rules.map(([p, to]) => [new RegExp(p, 'g'), to])
+    for (const [from, to] of VIXI_URL_REWRITES) {
+      const url = from.replace(/\$$/, '')
+      const out = python.reduce((text, [pattern, target]) => text.replace(pattern, target), url)
+      assert.equal(out, to, from)
+    }
   })
 })
 
@@ -78,6 +81,14 @@ describe('URL rules', () => {
     assert.equal(rebrandText('https://hermes-agent.nousresearch.com/docs/user-guide/desktop'), 'https://tavix.dev/docs/desktop')
     assert.equal(rebrandText('https://portal.nousresearch.com/terms'), 'https://tavix.dev/terms')
     assert.equal(rebrandText('https://portal.nousresearch.com/privacy'), 'https://tavix.dev/privacy')
+    assert.equal(rebrandText('irm https://hermes-agent.nousresearch.com/install.ps1 | iex'), 'irm https://tavix.dev/install.ps1 | iex')
+  })
+
+  it("repoints upstream's repository links to Vixi's", () => {
+    assert.equal(rebrandText('https://github.com/NousResearch/hermes-agent/issues'), 'https://github.com/AradHajari/vixi/issues')
+    assert.equal(rebrandText('https://github.com/NousResearch/hermes-agent/releases/latest'), 'https://github.com/AradHajari/vixi/releases/latest')
+    assert.equal(rebrandText('git clone https://github.com/NousResearch/hermes-agent.git'), 'git clone https://github.com/AradHajari/vixi.git')
+    assert.equal(rebrandText('https://github.com/NousResearch/hermes-agent-labs'), 'https://github.com/NousResearch/hermes-agent-labs')
   })
 
   it('keeps provider endpoints and partial matches', () => {

@@ -34,7 +34,7 @@ DESKTOP_SCHEME = "vixi"
 # JavaScript's \w and \b are ASCII; re.ASCII makes Python agree with the renderer.
 _FLAGS = re.ASCII
 # Fast path: text with none of these is never changed (lowercase "hermes" for command examples).
-_QUICK = re.compile("Hermes|Nous Research|nousresearch|hermes")
+_QUICK = re.compile("Hermes|Nous Research|nousresearch|NousResearch|hermes")
 # One row of a box drawn with "│" borders (setup banners): a shorter name must not pull the border in.
 _BOX_ROW = re.compile(r"^(\s*│)(.*?)(\s*│\s*)$")
 # Keyword arguments of print/prompt helpers that carry prose (never ``default=``: that is a value).
