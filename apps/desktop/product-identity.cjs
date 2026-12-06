@@ -8,19 +8,9 @@
 /// <reference types="node" />
 'use strict'
 
-const variants = {
-  '': { display: 'Hermes', kebab: 'hermes', pascal: 'Hermes' },
-  light: {
-    display: 'Hermes Light',
-    kebab: 'hermes-light',
-    pascal: 'HermesLight'
-  },
-  bundled: {
-    display: 'Hermes Agent',
-    kebab: 'hermes-bundled',
-    pascal: 'HermesBundled'
-  }
-}
+// Vixi: names and vendor come from vixi/desktop/identity.cjs (vixi/UPSTREAM-EDITS.md).
+const vixi = require('../../vixi/desktop/identity.cjs')
+const variants = vixi.variants
 
 const variant = process.env.HERMES_DESKTOP_VARIANT || ''
 if (!['', 'light', 'bundled', 'store'].includes(variant)) {
@@ -73,14 +63,14 @@ const identity = {
   store,
   light,
   displayName,
-  appId: `com.nousresearch.${name.kebab}${kebabSuffix}`,
+  appId: `${vixi.vendorId}.${name.kebab}${kebabSuffix}`,
   // Store and commit builds do not publish a release feed.
   channel: store || buildCommit ? null : light ? (canary ? 'light-canary' : 'light') : (canary ? 'canary' : 'latest'),
   appNamePascal: `${name.pascal}${pascalSuffix}`,
   artifactNamePascal: name.pascal,
   windowsExecutableName: kebabSuffix ? cliName : displayName,
   cliName,
-  msixAppIdWithOrg: `NousResearch.${name.pascal}${pascalSuffix}`,
+  msixAppIdWithOrg: `${vixi.orgPascal}.${name.pascal}${pascalSuffix}`,
   ...(store
     ? {
         storeMsix: {
