@@ -1,7 +1,9 @@
 // The brand rules for text the app downloads while it runs: the plugin and skill galleries (Capabilities
 // → Plugins / Skills) read published catalog snapshots, which the build-time transform never sees, so
 // their "Hermes" prose would otherwise reach the screen. Same rule set as the build
-// (vixi/brand/copy-rules.json, groups scoped 'all' and 'renderer', in file order).
+// (vixi/brand/copy-rules.json, groups scoped 'all' and 'renderer', in file order), plus 'command-lines':
+// the build skips it because a source literal starting 'hermes …' may be a command the app runs, but a
+// catalog description is prose, and its 'hermes fish speak' is an example for the user (the vixi CLI).
 //
 // Only the prose people read is branded: name, description, overview and the author line ("Hermes Agent +
 // Teknium" is the product's own skills). Ids, install identifiers, repos and links stay verbatim, so
@@ -9,7 +11,7 @@
 import ruleSet from '../../../../vixi/brand/copy-rules.json'
 
 const RULES = ruleSet.groups
-  .filter(group => group.scope === 'all' || group.scope === 'renderer')
+  .filter(group => group.scope === 'all' || group.scope === 'renderer' || group.name === 'command-lines')
   .flatMap(group => group.rules.map(([pattern, replacement]) => [new RegExp(pattern, 'g'), replacement] as const))
 
 const KEPT = new Set<string>(ruleSet.kept_literals.values)

@@ -7,7 +7,8 @@
     "'all' (renderer, terminal UI and Python), 'renderer' (desktop app, webapp and terminal UI), 'tui' (terminal UI",
     "only), or 'python'. Before the groups the renderer applies its URL",
     "rewrites (vixi/desktop/services.ts VIXI_URL_REWRITES); the Python 'links' group repoints the same docs.",
-    "Kept on purpose: 'Hermes' + digit or '-<digit>' (the Hermes 4 model family), identifiers ('HermesDesktop'),",
+    "Kept on purpose: 'Hermes' + digit or '-<digit>' (the Hermes 4 model family; a three-part release number,",
+    "'Hermes 0.22.5', is the product's version and becomes Vixi), identifiers ('HermesDesktop'),",
     "paths and handles ('@x/Hermes', 'a.Hermes'), header names ('X-Hermes-Session-Token'), lowercase 'hermes'",
     "(the CLI binary, packages, env vars; only command examples in prose become 'vixi'), and a string that is exactly a kept literal (kept_literals)."
   ],
@@ -195,6 +196,10 @@
         [
           "\\bHermes'(?!s)",
           "Vixi's"
+        ],
+        [
+          "\\bHermes(?= v?\\d+\\.\\d+\\.\\d+)",
+          "Vixi"
         ],
         [
           "(?<![@/.])(?<!(?<!\\\\)\\w)(?<!\\bX-)Hermes(?!\\w|\\s?-?\\d)",
