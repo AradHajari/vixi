@@ -21,6 +21,12 @@ function Get-VixiEntry {
         Where-Object { $_.PSObject.Properties['DisplayName'] -and $_.DisplayName -match 'Vixi|Hermes|Nous' })
 }
 
+# StrictMode refuses a missing registry value; read optional ones as $null.
+function Get-Value($Object, [string]$Name) {
+    $property = $Object.PSObject.Properties[$Name]
+    if ($property) { $property.Value }
+}
+
 function Assert-Branded([string]$Label, [string]$Value) {
     if ($Value -match 'Hermes|Nous') { throw "$Label names upstream: '$Value'" }
 }
@@ -37,6 +43,10 @@ $home_ = Join-Path ([IO.Path]::GetTempPath()) 'vixi-smoke-home'
 $installRoot = $null
 $failed = $false
 try {
+    $setup = (Get-Item -LiteralPath $evidence.installer).VersionInfo
+    $evidence.installerResource = [ordered]@{ ProductName = $setup.ProductName; FileDescription = $setup.FileDescription
+        CompanyName = $setup.CompanyName; ProductVersion = $setup.ProductVersion; LegalCopyright = $setup.LegalCopyright }
+    foreach ($field in $evidence.installerResource.GetEnumerator()) { Assert-Branded "Installer $($field.Key)" ([string]$field.Value) }
     $sw = [Diagnostics.Stopwatch]::StartNew()
     $p = Start-Process -FilePath $evidence.installer -ArgumentList '/S' -Wait -PassThru
     if ($p.ExitCode -ne 0) { throw "Installer exited $($p.ExitCode)" }
@@ -45,13 +55,15 @@ try {
     $entries = @(Get-VixiEntry)
     if ($entries.Count -ne 1) { throw "Expected one uninstall entry, found $($entries.Count)" }
     $entry = $entries[0]
-    $installRoot = $entry.InstallLocation
-    $evidence.uninstallEntry = [ordered]@{ DisplayName = $entry.DisplayName; DisplayVersion = $entry.DisplayVersion
-        Publisher = $entry.Publisher; InstallLocation = $installRoot; UninstallString = $entry.UninstallString }
+    # electron-builder's NSIS entry has no InstallLocation; the uninstaller sits in the install root.
+    if ($entry.UninstallString -notmatch '^"([^"]+)"') { throw "Unexpected UninstallString: $($entry.UninstallString)" }
+    $installRoot = Split-Path -Parent $Matches[1]
+    $evidence.uninstallEntry = [ordered]@{ DisplayName = $entry.DisplayName; DisplayVersion = (Get-Value $entry 'DisplayVersion')
+        Publisher = (Get-Value $entry 'Publisher'); InstallRoot = $installRoot; UninstallString = $entry.UninstallString
+        URLInfoAbout = (Get-Value $entry 'URLInfoAbout'); HelpLink = (Get-Value $entry 'HelpLink') }
     if ($entry.DisplayName -cne 'Vixi') { throw "DisplayName is '$($entry.DisplayName)'" }
-    if ($entry.DisplayVersion -cne $Version) { throw "DisplayVersion is '$($entry.DisplayVersion)'" }
-    Assert-Branded 'Publisher' $entry.Publisher
-    Assert-Branded 'InstallLocation' $installRoot
+    if ((Get-Value $entry 'DisplayVersion') -cne $Version) { throw "DisplayVersion is '$((Get-Value $entry 'DisplayVersion'))'" }
+    foreach ($field in $evidence.uninstallEntry.GetEnumerator()) { Assert-Branded $field.Key ([string]$field.Value) }
 
     $exe = Join-Path $installRoot 'Vixi.exe'
     if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw "No Vixi.exe in $installRoot" }
@@ -101,7 +113,7 @@ try {
         $entries = @(Get-VixiEntry)
         if ($entries.Count) {
             # The NSIS uninstaller copies itself to %TEMP% and returns at once; wait for the entry to go.
-            $command = $entries[0].QuietUninstallString
+            $command = (Get-Value $entries[0] 'QuietUninstallString')
             if (-not $command) { $command = "$($entries[0].UninstallString) /S" }
             $evidence.uninstallCommand = $command
             Start-Process -FilePath cmd.exe -ArgumentList '/c', $command -Wait
