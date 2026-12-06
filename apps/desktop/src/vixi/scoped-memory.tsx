@@ -15,6 +15,7 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Textarea } from '@/components/ui/textarea'
+import { Tip } from '@/components/ui/tooltip'
 import { type ProfileScope, profileScopeKey } from '@/hermes'
 import { registerPluginLocales, usePluginI18n } from '@/i18n'
 import { downloadTextFile } from '@/lib/download-text'
@@ -344,45 +345,44 @@ function FactRow({ fact, run, scope }: { fact: ScopedFact; run: Runner; scope: P
       action={
         <>
           {live && (
+            <Tip label={fact.pinned ? t('unpin') : t('pin')}>
+              <Button
+                aria-label={fact.pinned ? t('unpin') : t('pin')}
+                aria-pressed={fact.pinned}
+                onClick={() => run(() => updateScopedFact(scope, fact.id, { pinned: !fact.pinned }))}
+                size="xs"
+                type="button"
+                variant="ghost"
+              >
+                <Pin />
+              </Button>
+            </Tip>
+          )}
+          <Tip label={t('edit')}>
+            <Button aria-label={t('edit')} onClick={() => setEditing(true)} size="xs" type="button" variant="ghost">
+              <Pencil />
+            </Button>
+          </Tip>
+          <Tip label={live ? t('archive') : t('restore')}>
             <Button
-              aria-label={fact.pinned ? t('unpin') : t('pin')}
-              aria-pressed={fact.pinned}
-              onClick={() => run(() => updateScopedFact(scope, fact.id, { pinned: !fact.pinned }))}
+              aria-label={live ? t('archive') : t('restore')}
+              onClick={() =>
+                run(() =>
+                  updateScopedFact(scope, fact.id, live ? { status: 'archived' } : { status: 'active', until: null })
+                )
+              }
               size="xs"
-              title={fact.pinned ? t('unpin') : t('pin')}
               type="button"
               variant="ghost"
             >
-              <Pin />
+              {live ? <Archive /> : <ArchiveOff />}
             </Button>
-          )}
-          <Button
-            aria-label={t('edit')}
-            onClick={() => setEditing(true)}
-            size="xs"
-            title={t('edit')}
-            type="button"
-            variant="ghost"
-          >
-            <Pencil />
-          </Button>
-          <Button
-            aria-label={live ? t('archive') : t('restore')}
-            onClick={() =>
-              run(() =>
-                updateScopedFact(scope, fact.id, live ? { status: 'archived' } : { status: 'active', until: null })
-              )
-            }
-            size="xs"
-            title={live ? t('archive') : t('restore')}
-            type="button"
-            variant="ghost"
-          >
-            {live ? <Archive /> : <ArchiveOff />}
-          </Button>
-          <Button aria-label={t('delete')} onClick={remove} size="xs" title={t('delete')} type="button" variant="ghost">
-            <Trash2 />
-          </Button>
+          </Tip>
+          <Tip label={t('delete')}>
+            <Button aria-label={t('delete')} onClick={remove} size="xs" type="button" variant="ghost">
+              <Trash2 />
+            </Button>
+          </Tip>
         </>
       }
       description={factMeta(fact, t)}

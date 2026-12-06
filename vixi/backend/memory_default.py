@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 from pathlib import Path
 from typing import Any
 
@@ -20,8 +21,14 @@ logger = logging.getLogger(__name__)
 
 DEFAULT_PROVIDER = "vixi_scoped"
 MARKER = Path("vixi") / "memory-default.json"
-#: Upstream's tests run with upstream's default (tests/conftest.py ``_upstream_nous_defaults`` sets this False).
+#: Upstream's tests run with upstream's default (tests/conftest.py ``_upstream_nous_defaults`` sets this False,
+#: and :data:`ENABLED_ENV` to ``0`` for the processes those tests start).
 ENABLED = True
+ENABLED_ENV = "VIXI_SCOPED_MEMORY_DEFAULT"
+
+
+def enabled() -> bool:
+    return ENABLED and os.environ.get(ENABLED_ENV, "1") != "0"
 # Signs a home was used before its default was first decided (the home skeleton creates the empty folders).
 _PRIOR_USE = ("state.db", "memories/MEMORY.md", "memories/USER.md")
 
@@ -58,7 +65,7 @@ def home_default(home: Path) -> str:
 
 def with_home_default(defaults: dict[str, Any], home: Path) -> dict[str, Any]:
     """*defaults* with ``memory.provider`` set to this home's default (a shallow copy; *defaults* is untouched)."""
-    if not ENABLED:
+    if not enabled():
         return defaults
     memory = defaults.get("memory")
     if not isinstance(memory, dict):

@@ -2,7 +2,7 @@
  "counts": {
   "http": {
    "keep-host-wide": 1,
-   "undecided": 362
+   "undecided": 371
   },
   "rpc": {
    "authority": 117,
@@ -44,6 +44,7 @@
   {"current_path": "hermes_cli.web_routers.oauth:disconnect_oauth_provider", "decision": "undecided", "handler": "DELETE /api/providers/oauth/{provider_id}", "kind": "http", "ref": ""},
   {"current_path": "hermes_cli.web_routers.sessions:delete_empty_sessions_endpoint", "decision": "undecided", "handler": "DELETE /api/sessions/empty", "kind": "http", "ref": ""},
   {"current_path": "hermes_cli.web_routers.sessions:delete_session_endpoint", "decision": "undecided", "handler": "DELETE /api/sessions/{session_id}", "kind": "http", "ref": ""},
+  {"current_path": "plugins.model_providers.vixi.routes:build_router.<locals>.revoke_share", "decision": "undecided", "handler": "DELETE /api/vixi/shares/{share_id}", "kind": "http", "ref": ""},
   {"current_path": "hermes_cli.web_routers.ops:delete_webhook", "decision": "undecided", "handler": "DELETE /api/webhooks/{name}", "kind": "http", "ref": ""},
   {"current_path": "hermes_cli.web_server_dashboard:_PluginApiHotMount", "decision": "undecided", "handler": "DELETE GET HEAD OPTIONS PATCH POST PUT /api/plugins/{name}/{path:path}", "kind": "http", "ref": ""},
   {"current_path": "hermes_cli.web_routers.webapp_relay_proxy:relay_http", "decision": "undecided", "handler": "DELETE GET HEAD OPTIONS PATCH POST PUT /api/relay/{connection_id}/{path:path}", "kind": "http", "ref": ""},
@@ -194,6 +195,9 @@
   {"current_path": "hermes_cli.web_routers.ui_preferences:get_ui_preferences; surface: ui_preferences", "decision": "undecided", "handler": "GET /api/ui-preferences", "kind": "http", "ref": ""},
   {"current_path": "plugins.model_providers.vixi.routes:build_router.<locals>.get_account", "decision": "undecided", "handler": "GET /api/vixi/account", "kind": "http", "ref": ""},
   {"current_path": "plugins.model_providers.vixi.routes:build_router.<locals>.get_agent", "decision": "undecided", "handler": "GET /api/vixi/agent", "kind": "http", "ref": ""},
+  {"current_path": "plugins.model_providers.vixi.routes:build_router.<locals>.get_phone_approvals", "decision": "undecided", "handler": "GET /api/vixi/phone-approvals", "kind": "http", "ref": ""},
+  {"current_path": "plugins.model_providers.vixi.routes:build_router.<locals>.relay_status", "decision": "undecided", "handler": "GET /api/vixi/relay", "kind": "http", "ref": ""},
+  {"current_path": "plugins.model_providers.vixi.routes:build_router.<locals>.get_shares", "decision": "undecided", "handler": "GET /api/vixi/shares", "kind": "http", "ref": ""},
   {"current_path": "hermes_cli.web_routers.webapp_access:webapp_access_status; surface: web_access", "decision": "undecided", "handler": "GET /api/webapp-access/status", "kind": "http", "ref": ""},
   {"current_path": "hermes_cli.web_routers.ops:list_webhooks", "decision": "undecided", "handler": "GET /api/webhooks", "kind": "http", "ref": ""},
   {"current_path": "hermes_cli.dashboard_auth.routes:auth_callback", "decision": "undecided", "handler": "GET /auth/callback", "kind": "http", "ref": ""},
@@ -340,6 +344,11 @@
   {"current_path": "plugins.model_providers.vixi.routes:build_router.<locals>.refresh_account", "decision": "undecided", "handler": "POST /api/vixi/account/refresh", "kind": "http", "ref": ""},
   {"current_path": "plugins.model_providers.vixi.routes:build_router.<locals>.wake_agent", "decision": "undecided", "handler": "POST /api/vixi/agent/wake", "kind": "http", "ref": ""},
   {"current_path": "plugins.model_providers.vixi.routes:build_router.<locals>.rotate_model_key", "decision": "undecided", "handler": "POST /api/vixi/model-access/rotate", "kind": "http", "ref": ""},
+  {"current_path": "plugins.model_providers.vixi.routes:build_router.<locals>.set_phone_approvals", "decision": "undecided", "handler": "POST /api/vixi/phone-approvals", "kind": "http", "ref": ""},
+  {"current_path": "plugins.model_providers.vixi.routes:build_router.<locals>.relay_start", "decision": "undecided", "handler": "POST /api/vixi/relay/start", "kind": "http", "ref": ""},
+  {"current_path": "plugins.model_providers.vixi.routes:build_router.<locals>.relay_stop", "decision": "undecided", "handler": "POST /api/vixi/relay/stop", "kind": "http", "ref": ""},
+  {"current_path": "plugins.model_providers.vixi.routes:build_router.<locals>.share_chat", "decision": "undecided", "handler": "POST /api/vixi/shares/chat", "kind": "http", "ref": ""},
+  {"current_path": "plugins.model_providers.vixi.routes:build_router.<locals>.share_file", "decision": "undecided", "handler": "POST /api/vixi/shares/file", "kind": "http", "ref": ""},
   {"current_path": "hermes_cli.web_routers.webapp_access:restart_webapp_access; surface: web_access", "decision": "undecided", "handler": "POST /api/webapp-access/restart", "kind": "http", "ref": ""},
   {"current_path": "hermes_cli.web_routers.webapp_access:start_webapp_access; surface: web_access", "decision": "undecided", "handler": "POST /api/webapp-access/start", "kind": "http", "ref": ""},
   {"current_path": "hermes_cli.web_routers.webapp_access:stop_webapp_access; surface: web_access", "decision": "undecided", "handler": "POST /api/webapp-access/stop", "kind": "http", "ref": ""},

@@ -35,6 +35,26 @@ def test_the_hook_is_registered(pytestconfig):
         getattr(p, "__name__", "") == known_failures.__name__ for p in pytestconfig.pluginmanager.get_plugins())
 
 
+def test_vixi_tests_keep_vixi_defaults():
+    import os
+
+    from vixi.backend import bundled_plugins, memory_default
+
+    assert os.environ.get(bundled_plugins.DEFAULT_ON_ENV) is None
+    assert os.environ.get(memory_default.ENABLED_ENV) is None
+    assert bundled_plugins.default_on_names() == bundled_plugins.DEFAULT_ON
+    assert memory_default.enabled()
+
+
+def test_the_override_replaces_the_default_on_set(monkeypatch):
+    from vixi.backend import bundled_plugins
+
+    monkeypatch.setenv(bundled_plugins.DEFAULT_ON_ENV, "")
+    assert bundled_plugins.default_on_names() == frozenset()
+    monkeypatch.setenv(bundled_plugins.DEFAULT_ON_ENV, " a, b ,")
+    assert bundled_plugins.default_on_names() == frozenset({"a", "b"})
+
+
 def test_matching_is_by_node_id_prefix(monkeypatch):
     monkeypatch.setattr(known_failures, "KNOWN_UPSTREAM_FAILURES", {"tests/a/test_b.py::test_c": ("skip", "x" * 20)})
     assert known_failures._entry_for("tests/a/test_b.py::test_c")

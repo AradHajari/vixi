@@ -231,7 +231,13 @@ def _source_files() -> list[Path]:
             if fname.endswith(".py"):
                 files.append(Path(dirpath) / fname)
     # A moved exempt tree (plugins/) is exempt where it lives now.
-    return [f for f in files if original_path(f.relative_to(REPO_ROOT).as_posix()).split("/", 1)[0] not in _EXEMPT_DIRS]
+    return [f for f in files if original_path(f.relative_to(REPO_ROOT).as_posix()).split("/", 1)[0] not in _EXEMPT_DIRS
+            and not _vixi_exempt(f.relative_to(REPO_ROOT).parts)]
+
+
+def _vixi_exempt(parts: tuple[str, ...]) -> bool:
+    """Vixi (vixi/UPSTREAM-EDITS.md): the vendored site (vixi/website) and Vixi's own test folders, as above."""
+    return parts[:1] == ("vixi",) and (parts[1:2] == ("website",) or any(p in _EXEMPT_DIRS for p in parts[1:-1]))
 
 
 @functools.cache

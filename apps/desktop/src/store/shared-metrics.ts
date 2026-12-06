@@ -86,7 +86,7 @@ export function closeSharedMetricsDetails(): void {
 
 /** The first-run offer is still unanswered for the focused profile. */
 export function sharedMetricsOfferPending(consent: SharedMetricsConsent | null): boolean {
-  // Vixi: usage stats go to Nous's endpoint, so the question is never asked (vixi/UPSTREAM-EDITS.md).
+  // Vixi: asked only while the switch is on; usage stats then go to Vixi's ingest (vixi/UPSTREAM-EDITS.md).
   return VIXI_SWITCHES.nousTelemetry && consent?.decided === false
 }
 

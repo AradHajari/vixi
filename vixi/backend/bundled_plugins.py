@@ -15,11 +15,23 @@ it (tests that point upstream at a temporary tree), has none.
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 
 #: Manifest names active without a ``plugins.enabled`` entry. Everything else is off by default.
 DEFAULT_ON: frozenset[str] = frozenset({"vixi-planner"})
+#: Replaces :data:`DEFAULT_ON` when set: comma-separated manifest names, empty for none. Upstream's own
+#: tests run with it empty (``_upstream_nous_defaults`` in tests/conftest.py), and the processes they start inherit it.
+DEFAULT_ON_ENV = "VIXI_DEFAULT_ON_PLUGINS"
+
+
+def default_on_names() -> frozenset[str]:
+    """The manifest names on by default in this process (:data:`DEFAULT_ON`, or :data:`DEFAULT_ON_ENV`)."""
+    raw = os.environ.get(DEFAULT_ON_ENV)
+    if raw is None:
+        return DEFAULT_ON
+    return frozenset(name.strip() for name in raw.split(",") if name.strip())
 
 
 def bundled_root() -> Path:
@@ -65,7 +77,7 @@ def default_on(path: str | Path | None, name: str | None = None) -> bool:
         return False
     if name is None:
         name = _manifest_name(Path(path))  # type: ignore[arg-type]
-    return name in DEFAULT_ON
+    return name in default_on_names()
 
 
 def _manifest_name(path: Path) -> str:
