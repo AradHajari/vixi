@@ -1,5 +1,6 @@
 import { sql } from "drizzle-orm";
 import {
+  bigint,
   boolean,
   index,
   integer,
@@ -190,4 +191,96 @@ export const webSessionCode = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index("web_session_code_expires_idx").on(t.expiresAt)],
+);
+
+/**
+ * Telegram "Create with QR" pairings (src/lib/telegram-pairing.ts). A pairing lives ten minutes. The
+ * new bot's token is never stored: the poll that first sees the bot created fetches it from Telegram
+ * and hands it to the caller (the user's own agent), once. Rows are deleted a day after they end.
+ */
+export const telegramPairing = pgTable(
+  "telegram_pairing",
+  {
+    /** Public pairing id (also inside the suggested bot username). */
+    id: text("id").primaryKey(),
+    /** SHA-256 (base64url) of the poll token, the bearer credential of the client that started it. */
+    pollTokenHash: text("poll_token_hash").notNull(),
+    /** Lowercase; Telegram's managed-bot update is matched on it. */
+    suggestedUsername: text("suggested_username").notNull().unique(),
+    botName: text("bot_name").notNull(),
+    /** waiting → created (Telegram reported the bot) → claimed (token handed over). */
+    status: text("status").notNull().default("waiting"),
+    /** The managed bot's Telegram user id, needed for getManagedBotToken. */
+    botUserId: text("bot_user_id"),
+    botUsername: text("bot_username"),
+    /** Telegram user id of the person who created the bot (the agent's allowed user). */
+    ownerTelegramId: text("owner_telegram_id"),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    claimedAt: timestamp("claimed_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("telegram_pairing_expires_idx").on(t.expiresAt)],
+);
+
+/**
+ * Diagnostics bundles users send from the app or `vixi debug share --vixi` (src/lib/diagnostics.ts).
+ * The bundle is in object storage under `objectKey`; only Vixi staff read it (admin console). Kept
+ * 30 days, then the row and the object are deleted.
+ */
+export const diagnosticReport = pgTable(
+  "diagnostic_report",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    /** "agent" (a cloud agent, instance token) or "app" (a signed-in desktop or CLI, OAuth token). */
+    source: text("source").notNull(),
+    instanceId: uuid("instance_id"),
+    /** pending (upload URL issued) → uploaded. */
+    status: text("status").notNull().default("pending"),
+    objectKey: text("object_key").notNull(),
+    contentType: text("content_type").notNull(),
+    /** The size the client announced; the upload must match it. */
+    sizeBytes: integer("size_bytes").notNull(),
+    /** SHA-256 (base64url) of the one-time upload token in the upload URL; cleared once used. */
+    uploadTokenHash: text("upload_token_hash"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    uploadedAt: timestamp("uploaded_at", { withTimezone: true }),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    index("diagnostic_report_created_idx").on(t.createdAt),
+    index("diagnostic_report_user_idx").on(t.userId, t.createdAt),
+  ],
+);
+
+/**
+ * Opt-in usage stats (`POST /v1/telemetry`, upstream's shared-metrics contract), stored only as daily
+ * totals per metric and dimension set: no install id, account or address is kept.
+ */
+export const telemetryDaily = pgTable(
+  "telemetry_daily",
+  {
+    /** UTC day of the package's period end, YYYY-MM-DD. */
+    day: text("day").notNull(),
+    metric: text("metric").notNull(),
+    /** Canonical JSON of the dimensions (sorted keys): the row's identity. */
+    dimensionsKey: text("dimensions_key").notNull(),
+    dimensions: jsonb("dimensions").$type<Record<string, string>>().notNull(),
+    total: bigint("total", { mode: "number" }).notNull().default(0),
+    /** How many packages contributed. */
+    packages: integer("packages").notNull().default(0),
+  },
+  (t) => [uniqueIndex("telemetry_daily_uq").on(t.day, t.metric, t.dimensionsKey)],
+);
+
+/** Package ids seen in the last 30 days, so a resent package is not counted twice. */
+export const telemetryPackage = pgTable(
+  "telemetry_package",
+  {
+    packageId: uuid("package_id").primaryKey(),
+    receivedAt: timestamp("received_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("telemetry_package_received_idx").on(t.receivedAt)],
 );
