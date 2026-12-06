@@ -1,0 +1,120 @@
+{
+  "scope": {
+    "label": "Whose usage",
+    "me": "Me",
+    "org": "Organization"
+  },
+  "range": {
+    "label": "Time range",
+    "period": "This billing period",
+    "7d": "Last 7 days",
+    "30d": "Last 30 days",
+    "90d": "Last 90 days",
+    "this_month": "This month",
+    "last_month": "Last month"
+  },
+  "kpi": {
+    "total": "Total cost",
+    "requests": "Requests",
+    "tokens": "Tokens",
+    "images": "Images",
+    "up": "Up {pct}% on the previous period",
+    "down": "Down {pct}% on the previous period",
+    "same": "Same as the previous period",
+    "noPrev": "Nothing to compare with yet"
+  },
+  "daily": {
+    "title": "Cost per day",
+    "chartLabel": "Cost per day over {days} days, {total} in total",
+    "hover": "{date}: {cost} · {requests} requests",
+    "peak": "Highest day {cost}",
+    "today": "Today",
+    "none": "No usage in this range yet."
+  },
+  "allowance": {
+    "title": "Today's allowance",
+    "left": "{pct}% left",
+    "reached": "Used up for today",
+    "amountLeft": "{left} of {limit} left",
+    "reachedAmount": "All {limit} used for today",
+    "usedToday": "{pct}% left · {used} used today",
+    "resetsAt": "Resets at {time} ({relative})",
+    "counts": "Counts every AI request: chats, helpers and teams, automations, images, and search and memory.",
+    "notCounted": "Browser use and voice don't count.",
+    "resetsDaily": "Resets every day at 00:00 UTC",
+    "upgrade": "Get a bigger allowance"
+  },
+  "period": "{from} to {to}",
+  "byType": {
+    "title": "By kind of work",
+    "notMetered": "Not metered yet"
+  },
+  "category": {
+    "chat": "Chats",
+    "helpers": "Helpers and teams",
+    "automations": "Automations",
+    "browser": "Browser",
+    "tools": "Paid tools and connectors",
+    "files": "Files, search and memory",
+    "voice": "Voice",
+    "images": "Images",
+    "other": "Other"
+  },
+  "byTier": {
+    "title": "By intelligence level",
+    "none": "Nothing used in this range."
+  },
+  "tier": {
+    "smart": "Best",
+    "fast": "Fast",
+    "image": "Image generation",
+    "embed": "Search and memory indexing",
+    "other": "Other"
+  },
+  "top": {
+    "chats": "Top chats",
+    "automations": "Top automations",
+    "untitled": "Untitled or deleted chat",
+    "untitledAutomation": "Automation",
+    "requests": "{count, plural, one {# request} other {# requests}}",
+    "none": "Nothing yet."
+  },
+  "members": {
+    "title": "People",
+    "description": "Everyone in your organization, most expensive first. Open someone to see their breakdown.",
+    "teammate": "AI teammate",
+    "back": "Everyone",
+    "viewing": "Usage of {name}",
+    "share": "{pct}% of the total"
+  },
+  "detail": {
+    "col": {
+      "date": "Date",
+      "member": "Person",
+      "type": "Kind of work",
+      "item": "Chat or automation",
+      "tier": "Model",
+      "requests": "Requests",
+      "inputTokens": "Input tokens",
+      "outputTokens": "Output tokens",
+      "cacheRead": "Cached tokens read",
+      "cacheWrite": "Cached tokens written",
+      "units": "Images",
+      "cost": "Cost"
+    },
+    "title": "Details",
+    "description": "One line per day, kind of work, model and chat.",
+    "more": "Show more",
+    "export": "Export CSV",
+    "empty": "No lines in this range.",
+    "helpers": "Helpers in {title}",
+    "helpersUntitled": "Helpers",
+    "noItem": "—"
+  },
+  "title": "Usage",
+  "description": "What your Vixi cost, by kind of work, day and chat. Costs are estimated from exact usage at list prices.",
+  "updated": "Updated {when}.",
+  "notMeteredNote": "Browser, paid tools and voice aren't metered yet, so they show no cost.",
+  "error": "We couldn't load your usage.",
+  "retry": "Try again"
+}

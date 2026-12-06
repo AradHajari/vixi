@@ -1,0 +1,12 @@
+{
+  "all": "Powiadomienia z czatów",
+  "allHint": "Dla czatów, na każdym urządzeniu z włączonymi powiadomieniami. Przestrzeń, projekt lub pojedynczy czat może to zmienić w swoim menu.",
+  "allHintOverrides": "Niektóre przestrzenie, projekty lub czaty mają własne ustawienie, które ma pierwszeństwo.",
+  "done": "Gotowe",
+  "doneHint": "Czat się zakończył lub zatrzymał z błędem.",
+  "question": "Pytania",
+  "questionHint": "Czat ma do Ciebie pytanie.",
+  "approval": "Czeka na Twoją zgodę",
+  "approvalHint": "Czat czeka na Twoje pozwolenie, aby kontynuować.",
+  "saveFailed": "Nie udało się zapisać. Sprawdź połączenie i spróbuj ponownie."
+}

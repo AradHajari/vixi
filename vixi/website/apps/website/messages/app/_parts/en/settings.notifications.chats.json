@@ -1,0 +1,12 @@
+{
+  "all": "Chat notifications",
+  "allHint": "For chats, on every device where notifications are on. A workspace, project or single chat can change this in its menu.",
+  "allHintOverrides": "Some workspaces, projects or chats have their own setting, which wins over this one.",
+  "done": "Done",
+  "doneHint": "A chat finished or stopped with an error.",
+  "question": "Questions",
+  "questionHint": "A chat has a question for you.",
+  "approval": "Needs your OK",
+  "approvalHint": "A chat waits for your permission to go on.",
+  "saveFailed": "Couldn't save. Check your connection and try again."
+}

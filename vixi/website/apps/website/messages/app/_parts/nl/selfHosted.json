@@ -1,0 +1,86 @@
+{
+  "server": {
+    "label": "Server",
+    "title": "Kies een server",
+    "lead": "Je wachtwoord, berichten en bestanden gaan naar de server die je kiest.",
+    "cloudHint": "De dienst van Vixi AI. Dit is de standaardkeuze.",
+    "own": "Zelf gehoste server",
+    "ownHint": "Een Vixi-server die jij of je team beheert.",
+    "address": "Serveradres",
+    "localNote": "Gebruik https. Gewone http werkt alleen voor dit apparaat en privénetwerkadressen, zoals 192.168.1.20.",
+    "separate": "Elke server houdt zijn eigen aanmelding. Wisselen verwijdert niets.",
+    "continue": "Doorgaan",
+    "back": "Terug",
+    "confirmTitle": "Deze server vertrouwen?",
+    "confirmBody": "Je wachtwoord, berichten en bestanden gaan naar deze server. Ga alleen door als je weet wie hem beheert.",
+    "otherHosts": "Deze server gebruikt ook deze adressen:",
+    "otherConfirm": "Ik vertrouw deze adressen ook",
+    "insecureNote": "Deze verbinding is niet versleuteld. Iedereen op hetzelfde netwerk kan meelezen. Gebruik dit alleen op een netwerk dat je vertrouwt.",
+    "needsSetup": "Deze server is nog niet ingesteld. Je maakt hierna het eigenaarsaccount aan.",
+    "connect": "Verbinden",
+    "errors": {
+      "empty": "Vul een serveradres in.",
+      "invalid": "Dat is geen serveradres. Vul iets in als vixi.example.com.",
+      "insecure": "Dit adres heeft https nodig. Gewone http werkt alleen voor dit apparaat en privénetwerkadressen.",
+      "official": "Dat adres is van Vixi Cloud. Kies in plaats daarvan Vixi Cloud.",
+      "unreachable": "Die server is niet bereikbaar. Controleer het adres en of de server draait.",
+      "redirected": "Dat adres stuurt door naar een ander adres. Vul het uiteindelijke adres in.",
+      "notVixi": "Er is geen Vixi-server op dat adres.",
+      "badEndpoints": "De adressen van die server zijn niet veilig. Vraag de beheerder om de instellingen te controleren.",
+      "failed": "De server kon niet worden gewijzigd. Probeer het opnieuw."
+    }
+  },
+  "join": {
+    "title": "Wie mag meedoen?",
+    "sub": "Je kunt dit later wijzigen in Instellingen.",
+    "single-user": {
+      "title": "Alleen ik",
+      "hint": "Niemand anders kan een account maken."
+    },
+    "invite-only": {
+      "title": "Mensen die ik uitnodig",
+      "hint": "Alleen mensen met een uitnodiging kunnen een account maken."
+    },
+    "open": {
+      "title": "Iedereen",
+      "hint": "Iedereen die deze server kan openen, kan een account maken."
+    },
+    "closedNote": "Deze server accepteert geen nieuwe accounts. Log in met een bestaand account.",
+    "inviteNote": "Deze server is alleen op uitnodiging. Gebruik het uitgenodigde e-mailadres."
+  },
+  "setup": {
+    "step": "Stap {n} van {total}",
+    "tokenTitle": "Stel je server in",
+    "tokenSub": "Vul de installatiecode in die het installatieprogramma liet zien, of plak de hele installatielink.",
+    "token": "Installatiecode",
+    "accountTitle": "Maak het eigenaarsaccount aan",
+    "accountSub": "De eigenaar beheert de instellingen en mensen van deze server.",
+    "modelTitle": "Verbind een AI-model",
+    "modelSub": "Vixi heeft een model nodig om te antwoorden. Je server bewaart de sleutel versleuteld.",
+    "provider": "Aanbieder",
+    "apiKey": "API-sleutel",
+    "baseUrl": "Ollama-adres",
+    "model": "Model (optioneel)",
+    "finish": "Installatie afronden",
+    "skip": "Nu overslaan",
+    "errors": {
+      "badToken": "Die installatiecode klopt niet. Controleer wat het installatieprogramma liet zien en probeer het opnieuw.",
+      "complete": "Deze server is al ingesteld. Log in met je account.",
+      "needKey": "Vul een API-sleutel in.",
+      "needUrl": "Vul het Ollama-adres in, zoals http://ollama:11434."
+    }
+  },
+  "settings": {
+    "description": "Deze instellingen gelden voor iedereen op deze server. Alleen de eigenaar kan ze zien.",
+    "models": "AI-modellen",
+    "ready": "Klaar",
+    "notSet": "Niet ingesteld",
+    "fromEnv": "Ingesteld in de serverconfiguratie",
+    "change": "Wijzigen",
+    "add": "Toevoegen",
+    "people": "Mensen",
+    "owner": "Eigenaar",
+    "member": "Lid",
+    "saved": "Opgeslagen"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "agent": "Cet assistant",
+  "runCommand": "{agent} veut exécuter une commande",
+  "editFile": "{agent} veut modifier un fichier",
+  "useTool": "{agent} a besoin de votre accord pour continuer"
+}

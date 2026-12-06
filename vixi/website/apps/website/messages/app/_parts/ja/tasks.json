@@ -1,0 +1,208 @@
+{
+  "title": "タスク",
+  "lead": {
+    "open": "{count, plural, =0 {未完了はありません} one {未完了のタスク#件} other {未完了のタスク#件}}",
+    "withAi": "{count, plural, one {未完了のタスク#件} other {未完了のタスク#件}} · {ai, plural, one {Vixiまたはエージェントが#件} other {Vixiとエージェントが#件}}"
+  },
+  "openTasks": "未完了のタスク",
+  "loading": "タスクを読み込み中",
+  "loadError": "タスクを読み込めませんでした。",
+  "retry": "再試行",
+  "cancel": "キャンセル",
+  "save": "保存",
+  "allDone": "今日の分はすべて完了",
+  "views": {
+    "label": "表示",
+    "today": "今日",
+    "upcoming": "今後",
+    "all": "すべて",
+    "done": "完了"
+  },
+  "lists": {
+    "label": "リスト",
+    "all": "すべてのリスト",
+    "options": "リストのオプション",
+    "new": "新しいリスト",
+    "newTitle": "新しいリスト",
+    "create": "リストを作成",
+    "rename": "「{name}」の名前を変更",
+    "renameTitle": "リスト名の変更",
+    "name": "リスト名",
+    "namePlaceholder": "例：自宅",
+    "taken": "その名前のリストはすでにあります。",
+    "makeDefault": "デフォルトにする",
+    "defaultHint": "リストを選ばない場合、新しいタスクはここに入ります。",
+    "isDefault": "デフォルトのリスト"
+  },
+  "add": {
+    "label": "タスクを追加",
+    "today": "今日のタスクを追加",
+    "upcoming": "明日のタスクを追加、または日付を指定",
+    "all": "タスクを追加",
+    "elsewhere": "「{name}」に追加しました"
+  },
+  "sections": {
+    "overdue": "期限超過",
+    "today": "今日",
+    "vixi": "Vixiとエージェント",
+    "upcoming": "今後",
+    "anytime": "いつでも",
+    "doneToday": "今日完了",
+    "doneYesterday": "昨日完了",
+    "doneEarlier": "それ以前"
+  },
+  "empty": {
+    "today": {
+      "title": "今日の予定はありません",
+      "body": "上でタスクを追加するか、Vixiに1日の計画を頼みましょう。"
+    },
+    "upcoming": {
+      "title": "今後の予定はありません",
+      "body": "明日以降の日付のタスクがここに表示されます。"
+    },
+    "all": {
+      "title": "未完了のタスクはありません",
+      "body": "上で追加するか、やるべきことをVixiに伝えてください。"
+    },
+    "done": {
+      "title": "完了したタスクはまだありません",
+      "body": "完了したタスクがここに表示されます。"
+    },
+    "cleared": {
+      "title": "今日の分はすべて完了",
+      "body": "{count, plural, one {今日は#件のタスクを完了しました。} other {今日は#件のタスクを完了しました。}}"
+    },
+    "inList": "「{list}」には何もありません。"
+  },
+  "day": {
+    "today": "今日",
+    "tomorrow": "明日",
+    "yesterday": "昨日",
+    "nextWeek": "来週",
+    "pick": "日付を選択…",
+    "none": "日付なし"
+  },
+  "priority": {
+    "0": "優先度なし",
+    "1": "低",
+    "2": "中",
+    "3": "高"
+  },
+  "repeat": {
+    "none": "繰り返さない",
+    "daily": "毎日",
+    "weekdays": "平日",
+    "weekly": "毎週",
+    "monthly": "毎月",
+    "yearly": "毎年",
+    "custom": "カスタムの繰り返し"
+  },
+  "owner": {
+    "label": "担当",
+    "me": "自分",
+    "vixi": "Vixi",
+    "vixiHint": "Vixiが実行して、結果を知らせます。",
+    "agent": "エージェント",
+    "paused": "一時停止中",
+    "newAgent": "エージェントを作成"
+  },
+  "status": {
+    "queued": "待機中",
+    "running": "作業中",
+    "needs_input": "確認待ち",
+    "failed": "失敗",
+    "done": "完了",
+    "paused": "エージェント一時停止中",
+    "capped": "明日まで待機中",
+    "starts": "{day}に開始"
+  },
+  "ai": {
+    "openChat": "チャットを開く",
+    "retry": "再試行",
+    "takeBack": "自分に戻す",
+    "markDone": "完了にする"
+  },
+  "check": "「{title}」を完了にする",
+  "uncheck": "「{title}」を未完了に戻す",
+  "carriedOver": "持ち越し",
+  "notSaved": "未保存",
+  "completed": "「{title}」を完了しました",
+  "steps": "{done}/{total}",
+  "schedule": "「{title}」の日付を設定",
+  "scheduleShort": "日付を設定",
+  "delete": "「{title}」を削除",
+  "edit": {
+    "open": "「{title}」を編集",
+    "close": "閉じる",
+    "title": "タイトル",
+    "notes": "メモ",
+    "notesPlaceholder": "メモを追加",
+    "details": "詳細",
+    "day": "日付",
+    "noDay": "日付なし",
+    "priority": "優先度",
+    "repeat": "繰り返し",
+    "list": "リスト",
+    "owner": "担当",
+    "subtasks": "ステップ",
+    "subtaskTitle": "ステップ",
+    "addSubtask": "ステップを追加",
+    "remove": "削除",
+    "removeSubtask": "「{title}」を削除",
+    "delete": "削除"
+  },
+  "suggest": {
+    "title": "Vixiからの提案",
+    "accept": "承認",
+    "dismiss": "却下",
+    "acceptAll": "すべて承認",
+    "acceptThis": "承認：{what}",
+    "dismissThis": "却下：{what}",
+    "showAll": "{count}件をすべて表示",
+    "showFewer": "表示を減らす",
+    "what": {
+      "add": "「{title}」を追加",
+      "update": "「{title}」を変更",
+      "complete": "「{title}」を完了にする",
+      "delete": "「{title}」を削除"
+    },
+    "applied": {
+      "add": "「{title}」を追加しました",
+      "update": "「{title}」を変更しました",
+      "complete": "「{title}」を完了にしました",
+      "delete": "「{title}」を削除しました"
+    },
+    "appliedAll": "{count, plural, one {#件の提案を適用しました} other {#件の提案を適用しました}}",
+    "fact": {
+      "rename": "「{title}」に名前を変更",
+      "due": "期限：{day}",
+      "planned": "{day}",
+      "noDay": "日付なし",
+      "priority": {
+        "0": "優先度なし",
+        "1": "優先度：低",
+        "2": "優先度：中",
+        "3": "優先度：高"
+      },
+      "owner": "{name}に任せる",
+      "ownerMe": "あなたに戻す",
+      "list": "{name}に移動",
+      "notes": "メモを追加"
+    }
+  },
+  "agent": {
+    "add": "{name}のタスクを追加",
+    "open": "未完了",
+    "recent": "最近完了",
+    "empty": "{name}のタスクはまだありません。上で追加してください。"
+  },
+  "card": {
+    "deleted": "削除しました",
+    "undo": "取り消す",
+    "undone": "元に戻しました",
+    "suggestions": "{count, plural, one {タスクへの提案が#件} other {タスクへの提案が#件}}",
+    "suggestionsSub": "承認するまで何も変わりません。",
+    "handled": "すべて対応済みです。確認するものはありません。",
+    "openTasks": "未完了のタスク"
+  }
+}

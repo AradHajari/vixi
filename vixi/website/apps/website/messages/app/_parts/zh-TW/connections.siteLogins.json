@@ -1,0 +1,16 @@
+{
+  "manage": "管理網站",
+  "title": "已儲存的網站登入",
+  "description": "Vixi 可以替你登入的網站，以及你登入每個網站的方式。",
+  "close": "關閉",
+  "add": "新增網站",
+  "empty": "還沒有網站。新增一個，或在需要時由 Vixi 提議儲存登入。",
+  "methodPassword": "密碼",
+  "methodSocial": "已透過 {provider} 登入",
+  "methodBrowser": "已在瀏覽器中登入",
+  "signInAgain": "重新登入",
+  "signInAgainPrompt": "請在瀏覽器中開啟 {site} 並把頁面交給我，讓我自己登入。",
+  "remove": "移除",
+  "removeLabel": "移除 {site}",
+  "removed": "已移除 {site}"
+}

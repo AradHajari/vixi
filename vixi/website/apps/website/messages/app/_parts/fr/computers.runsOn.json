@@ -1,0 +1,20 @@
+{
+  "line": "Vixi s'exécute sur : {where}",
+  "cloud": "Cloud",
+  "aComputer": "un ordinateur",
+  "prefer": "Préférer cet ordinateur",
+  "preferDone": "Vixi privilégiera cet ordinateur",
+  "reason": {
+    "best": "le meilleur de vos ordinateurs allumés",
+    "keep": "il y tourne déjà",
+    "hysteresis": "il y tourne déjà",
+    "legacy_holder": "il y tourne déjà",
+    "busy": "une tâche y est en cours ; il bougera ensuite",
+    "preferred": "vous préférez cet ordinateur",
+    "on_ac": "il est branché",
+    "holder_ineligible": "l'ordinateur précédent ne peut plus l'exécuter",
+    "no_eligible": "aucun de vos ordinateurs ne peut l'exécuter pour l'instant",
+    "handoff": "passage vers un meilleur ordinateur",
+    "other": "choisi automatiquement"
+  }
+}

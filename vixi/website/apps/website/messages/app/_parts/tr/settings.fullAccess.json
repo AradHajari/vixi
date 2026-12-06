@@ -1,0 +1,6 @@
+{
+  "title": "Tam erişim",
+  "label": "Bu bilgisayara tam erişim",
+  "hint": "Vixi yalnızca izin verdiğin klasörlerde çalışır. Açarsan Vixi, anahtar zinciri ve SSH anahtarların dahil, erişebildiğin her dosyaya erişip her komutu çalıştırabilir.",
+  "onHint": "Açık. Vixi bu bilgisayarda her komutu çalıştırabilir ve her dosyaya erişebilir. İzin verilen klasörlerle sınırlamak için kapat."
+}

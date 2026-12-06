@@ -1,0 +1,5 @@
+{
+  "progress": "Enviando {done} de {total}",
+  "done": "{count} arquivos enviados",
+  "failed": "{count} arquivos não foram enviados."
+}

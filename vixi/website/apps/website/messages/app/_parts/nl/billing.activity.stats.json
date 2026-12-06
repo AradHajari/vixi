@@ -1,0 +1,8 @@
+{
+  "requests": "Verzoeken",
+  "inputTokens": "Invoertokens",
+  "inputTokensAll": "Invoertokens (incl. cache)",
+  "outputTokens": "Uitvoertokens",
+  "cacheRead": "Uit cache gelezen",
+  "cacheWrite": "In cache geschreven"
+}

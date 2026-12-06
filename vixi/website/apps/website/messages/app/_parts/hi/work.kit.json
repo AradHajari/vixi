@@ -1,0 +1,234 @@
+{
+  "loading": "लोड हो रहा है",
+  "working": "काम कर रहा है",
+  "copyLabel": "{label} कॉपी करें",
+  "time": {
+    "never": "कभी नहीं",
+    "justNow": "अभी-अभी",
+    "minAgo": "{n, plural, one {# मिनट पहले} other {# मिनट पहले}}",
+    "hoursAgo": "{n, plural, one {# घंटा पहले} other {# घंटे पहले}}",
+    "yesterday": "कल",
+    "daysAgo": "{n, plural, one {# दिन पहले} other {# दिन पहले}}",
+    "now": "अभी",
+    "inMin": "{n, plural, one {# मिनट में} other {# मिनट में}}",
+    "inHours": "{n, plural, one {# घंटे में} other {# घंटे में}}",
+    "tomorrow": "कल",
+    "inDays": "{n, plural, one {# दिन में} other {# दिन में}}"
+  },
+  "role": {
+    "owner": "मालिक",
+    "admin": "एडमिन",
+    "security_admin": "सिक्योरिटी एडमिन",
+    "billing_admin": "बिलिंग एडमिन",
+    "member": "सदस्य",
+    "guest": "मेहमान",
+    "viewer": "दर्शक",
+    "school_admin": "स्कूल एडमिन",
+    "teacher": "शिक्षक",
+    "student": "छात्र",
+    "guardian": "अभिभावक"
+  },
+  "provider": {
+    "upload": "अपलोड",
+    "web": "वेब पेज",
+    "meeting": "मीटिंग नोट्स"
+  },
+  "classification": {
+    "public": "सार्वजनिक",
+    "internal": "आंतरिक",
+    "confidential": "गोपनीय",
+    "restricted": "प्रतिबंधित"
+  },
+  "risk": {
+    "title": "जोखिम",
+    "chipTitle": "{label}: {word}",
+    "chipLabel": "{label}:",
+    "reversibility": {
+      "label": "पलटना",
+      "words": [
+        "सिर्फ़ पढ़ना",
+        "आसानी से पलटा जा सकता है",
+        "पलटना मुश्किल",
+        "पलटा नहीं जा सकता"
+      ]
+    },
+    "money": {
+      "label": "पैसा",
+      "words": [
+        "पैसा नहीं",
+        "$50 से कम",
+        "$500 से कम",
+        "$500 या ज़्यादा"
+      ]
+    },
+    "reach": {
+      "label": "पहुँच",
+      "words": [
+        "सिर्फ़ आप",
+        "आपकी टीम",
+        "पूरी कंपनी",
+        "कंपनी से बाहर"
+      ]
+    },
+    "sensitivity": {
+      "label": "संवेदनशीलता",
+      "words": [
+        "सार्वजनिक",
+        "आंतरिक",
+        "गोपनीय",
+        "प्रतिबंधित"
+      ]
+    }
+  },
+  "data": {
+    "screenshot": "स्क्रीनशॉट",
+    "run": {
+      "queued": "कतार में",
+      "running": "चल रहा है",
+      "waiting": "इंतज़ार में",
+      "succeeded": "सफल",
+      "failed": "फ़ेल",
+      "cancelled": "रद्द",
+      "refused": "मना किया गया"
+    },
+    "trigger": {
+      "manual": "जब आप शुरू करें",
+      "schedule": "शेड्यूल पर ({cron})",
+      "email": "जब ईमेल आए",
+      "slack": "Slack {event} पर",
+      "slackDefaultEvent": "संदेश",
+      "webhook": "जब वेबहुक कॉल हो",
+      "event": "जब {source} {event} भेजे",
+      "file": "जब फ़ाइल जोड़ी जाए"
+    },
+    "flow": {
+      "get": "{source} लें",
+      "approves": "{approver} मंज़ूर करता है",
+      "if": "अगर {cond}",
+      "notify": "{channel} को सूचित करें"
+    },
+    "source": {
+      "uploaded": "अपलोड की गई फ़ाइलें",
+      "folders": "{provider}: {count, plural, one {# फ़ोल्डर} other {# फ़ोल्डर}}",
+      "files": "{provider}: {count, plural, one {# फ़ाइल} other {# फ़ाइलें}}",
+      "channels": "{provider}: {count, plural, one {# चैनल} other {# चैनल}}"
+    },
+    "verb": {
+      "send": "भेजना",
+      "post": "पोस्ट करना",
+      "reply": "जवाब देना",
+      "pay_bill": "भुगतान",
+      "pay": "भुगतान",
+      "submit_form": "फ़ॉर्म जमा करना",
+      "create_bill": "बिल बनाना",
+      "fill": "फ़ॉर्म भरना",
+      "update_deal": "डील अपडेट करना",
+      "delete": "मिटाना",
+      "share_public": "सार्वजनिक रूप से साझा करना",
+      "continue": "वर्कफ़्लो जारी रखना"
+    },
+    "toolWithApp": "{verb} ({app})",
+    "thePayee": "पाने वाला",
+    "payTitle": "{payee} को {amount} का भुगतान",
+    "toolTarget": "{verb} → {target}",
+    "runLabel": {
+      "workflow": "वर्कफ़्लो रन",
+      "task": "टास्क",
+      "chat": "चैट",
+      "request": "अनुरोध"
+    },
+    "action": {
+      "org_create": "संगठन बनाया",
+      "org_update": "संगठन की सेटिंग्स बदलीं",
+      "org_invite": "लोगों को बुलाया",
+      "org_invite_accept": "शामिल हुए",
+      "org_invite_revoke": "इनवाइट रद्द किया",
+      "org_member_update": "सदस्य को बदला",
+      "org_member_offboard": "सदस्य को ऑफ़बोर्ड किया",
+      "org_group_create": "ग्रुप बनाया",
+      "org_group_update": "ग्रुप का नाम बदला",
+      "org_group_delete": "ग्रुप मिटाया",
+      "org_group_members": "ग्रुप के सदस्य बदले",
+      "org_domain_add": "डोमेन जोड़ा",
+      "org_domain_verify": "डोमेन सत्यापित किया",
+      "org_sso_update": "सिंगल साइन-ऑन बदला",
+      "org_sso_delete": "सिंगल साइन-ऑन बंद किया",
+      "org_scim_token_rotate": "SCIM टोकन बदला",
+      "org_scim_token_revoke": "SCIM टोकन रद्द किया",
+      "org_billing_seats": "सीटें बदलीं",
+      "space_create": "स्पेस बनाया",
+      "space_update": "स्पेस बदला",
+      "space_members": "स्पेस देखने वाले बदले",
+      "knowledge_source_create": "सोर्स जोड़ा",
+      "knowledge_source_delete": "सोर्स हटाया",
+      "knowledge_upload": "फ़ाइल अपलोड की",
+      "knowledge_document_delete": "फ़ाइल मिटाई",
+      "knowledge_search": "कंपनी की जानकारी में खोजा",
+      "knowledge_answer": "सवाल पूछा",
+      "knowledge_access_request": "दस्तावेज़ की पहुँच माँगी",
+      "knowledge_access_approve": "दस्तावेज़ साझा किया",
+      "knowledge_access_deny": "पहुँच का अनुरोध ठुकराया",
+      "knowledge_answer_verify": "जवाब सत्यापित किया",
+      "knowledge_memory_delete": "मेमोरी मिटाई",
+      "agent_create": "टीममेट बनाया",
+      "agent_update": "टीममेट बदला",
+      "agent_stage": "टीममेट का चरण बदला",
+      "agent_stage_override": "टीममेट को प्रमोट किया (ओवरराइड)",
+      "agent_retire": "टीममेट को रिटायर किया",
+      "agent_propose": "एक कार्रवाई प्रस्तावित की",
+      "agent_proposal_accept": "प्रस्ताव स्वीकार किया",
+      "agent_proposal_reject": "प्रस्ताव ठुकराया",
+      "agent_report": "अपने मालिक को रिपोर्ट किया",
+      "agent_escalation": "अपने मालिक को आगे बढ़ाया",
+      "agent_budget_paused": "बजट पर रोका गया",
+      "delegation_grant": "टूल सौंपे",
+      "delegation_revoke": "सौंपना रद्द किया",
+      "policy_update": "नीति बदली",
+      "policy_deny": "नीति से ब्लॉक हुआ",
+      "policy_approve": "मंज़ूरी चाहिए थी",
+      "policy_propose": "प्रस्तावित (शैडो मोड)",
+      "approval_request": "मंज़ूरी माँगी",
+      "approval_approve": "अनुरोध मंज़ूर किया",
+      "approval_deny": "अनुरोध ठुकराया",
+      "approval_expire": "मंज़ूरी एक्सपायर हो गई",
+      "approval_passkey_failed": "पासकी जाँच में फ़ेल हुआ",
+      "audit_export_create": "ऑडिट एक्सपोर्ट जोड़ा",
+      "audit_export_delete": "ऑडिट एक्सपोर्ट हटाया",
+      "run_tainted": "बाहरी कंटेंट पढ़ा (बाहर भेजने के लिए मंज़ूरी चाहिए)",
+      "slack_install": "Slack ऐप इंस्टॉल किया",
+      "slack_uninstall": "Slack ऐप हटाया",
+      "exposure_fix": "एक्सपोज़र ठीक किया",
+      "exposure_ignore": "एक्सपोज़र अनदेखा किया",
+      "exposure_scan": "एक्सपोज़र स्कैन चलाया"
+    },
+    "audit": {
+      "aTeammate": "एक टीममेट",
+      "someone": "किसी ने",
+      "killSwitch": "किल स्विच इस्तेमाल किया ({what})",
+      "ran": "{what} चलाया",
+      "line": "{actor} ने {action}",
+      "lineDetail": "{actor} ने {action}: {detail}",
+      "lineFor": "{actor} ने {name} के लिए {action}",
+      "lineDetailFor": "{actor} ने {name} के लिए {action}: {detail}"
+    }
+  },
+  "graph": {
+    "type": {
+      "trigger": "ट्रिगर",
+      "fetch": "फ़ेच",
+      "agent": "Vixi",
+      "tool": "एक्शन",
+      "approval": "मंज़ूरी",
+      "condition": "शर्त",
+      "transform": "ट्रांसफ़ॉर्म",
+      "notify": "सूचना",
+      "swarm": "सहायकों की टीम"
+    }
+  },
+  "inviteResult": {
+    "emailSent": "ईमेल भेजा गया",
+    "sendYourself": "यह लिंक खुद भेजें",
+    "note": "{count, plural, one {हम यह आमंत्रण ईमेल नहीं कर सके, इसलिए लिंक ख़ुद भेजें। यह सिर्फ़ उसी पते के लिए काम करता है।} other {हम ये आमंत्रण ईमेल नहीं कर सके, इसलिए लिंक ख़ुद भेजें। हर लिंक सिर्फ़ अपने पते के लिए काम करता है।}}",
+    "copyLabel": "{email} के लिए इनवाइट लिंक"
+  }
+}

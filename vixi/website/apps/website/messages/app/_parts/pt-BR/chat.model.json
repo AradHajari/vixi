@@ -1,0 +1,21 @@
+{
+  "label": "Modelo",
+  "triggerTitle": "Modelo: qual inteligência responde nesta conversa",
+  "pillLabel": "Modelo nesta conversa: {tier}",
+  "thisChat": "Esta conversa",
+  "default": "Padrão",
+  "defaultHint": "Pensa em nível médio: respostas cuidadosas e equilibradas.",
+  "tier": {
+    "smart": "Melhor",
+    "fast": "Rápido"
+  },
+  "desc": {
+    "smart": "Pensa ao máximo: as respostas mais profundas para escrita, código e perguntas difíceis.",
+    "fast": "Pensa um pouco: as respostas mais rápidas."
+  },
+  "locked": "Incluído nos planos pagos. Ver planos",
+  "keepsHistory": "Trocar de modelo mantém o histórico desta conversa.",
+  "saving": "Salvando",
+  "changeFailed": "Não foi possível trocar o modelo: {error}",
+  "helperTier": "Este ajudante usa o modelo {tier}"
+}

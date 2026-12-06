@@ -1,0 +1,17 @@
+{
+  "titleScreen": "Bu ekranda bir sorun oluştu",
+  "titleApp": "Bir sorun oluştu",
+  "bodyScreen": "Vixi AI'ın geri kalanı çalışmaya devam ediyor. Tekrar dene veya düzeltebilmemiz için bildir.",
+  "bodyApp": "Vixi AI bir sorunla karşılaştı. Tekrar dene veya düzeltebilmemiz için bildir.",
+  "retry": "Tekrar dene",
+  "reload": "Vixi AI'ı yeniden yükle",
+  "retryFailed": "Bu işe yaramadı. Vixi AI'ı yeniden yüklemek genelde çözer.",
+  "report": "Bildir",
+  "sending": "Gönderiliyor…",
+  "sent": "Teşekkürler. Bildirimi aldık.",
+  "sendFailed": "Bildirim gönderilemedi. Ayrıntıları kopyala veya bize e-postayla gönder.",
+  "copy": "Ayrıntıları kopyala",
+  "copied": "Kopyalandı",
+  "email": "E-postayla gönder",
+  "details": "Hata ayrıntıları"
+}

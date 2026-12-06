@@ -1,0 +1,86 @@
+{
+  "server": {
+    "label": "Server",
+    "title": "Choose a server",
+    "lead": "Your password, messages and files go to the server you choose.",
+    "cloudHint": "The Vixi AI service. This is the default.",
+    "own": "Self-hosted server",
+    "ownHint": "A Vixi server that you or your team runs.",
+    "address": "Server address",
+    "localNote": "Use https. Plain http works only for this device and private network addresses, like 192.168.1.20.",
+    "separate": "Each server keeps its own sign-in. Switching deletes nothing.",
+    "continue": "Continue",
+    "back": "Back",
+    "confirmTitle": "Trust this server?",
+    "confirmBody": "Your password, messages and files will go to this server. Continue only if you know who runs it.",
+    "otherHosts": "This server also uses these addresses:",
+    "otherConfirm": "I trust these addresses too",
+    "insecureNote": "This connection isn’t encrypted. Anyone on the same network could read it. Use it only on a network you trust.",
+    "needsSetup": "This server isn’t set up yet. You’ll create its owner account next.",
+    "connect": "Connect",
+    "errors": {
+      "empty": "Enter a server address.",
+      "invalid": "That isn’t a server address. Enter something like vixi.example.com.",
+      "insecure": "This address needs https. Plain http works only for this device and private network addresses.",
+      "official": "That address belongs to Vixi Cloud. Choose Vixi Cloud instead.",
+      "unreachable": "Can’t reach that server. Check the address and that the server is running.",
+      "redirected": "That address forwards to another one. Enter the final address instead.",
+      "notVixi": "There’s no Vixi server at that address.",
+      "badEndpoints": "That server’s addresses aren’t safe to use. Ask the person who runs it to check its settings.",
+      "failed": "Couldn’t change the server. Try again."
+    }
+  },
+  "join": {
+    "title": "Who can join?",
+    "sub": "You can change this later in Settings.",
+    "single-user": {
+      "title": "Only me",
+      "hint": "Nobody else can create an account."
+    },
+    "invite-only": {
+      "title": "People I invite",
+      "hint": "Only people with an invite can create an account."
+    },
+    "open": {
+      "title": "Anyone",
+      "hint": "Anyone who can open this server can create an account."
+    },
+    "closedNote": "This server doesn’t accept new accounts. Sign in instead.",
+    "inviteNote": "This server is invite-only. Use the email address that was invited."
+  },
+  "setup": {
+    "step": "Step {n} of {total}",
+    "tokenTitle": "Set up your server",
+    "tokenSub": "Enter the setup code the installer showed you, or paste the whole setup link.",
+    "token": "Setup code",
+    "accountTitle": "Create the owner account",
+    "accountSub": "The owner manages this server’s settings and people.",
+    "modelTitle": "Connect an AI model",
+    "modelSub": "Vixi needs a model to answer. Your server stores the key encrypted.",
+    "provider": "Provider",
+    "apiKey": "API key",
+    "baseUrl": "Ollama address",
+    "model": "Model (optional)",
+    "finish": "Finish setup",
+    "skip": "Skip for now",
+    "errors": {
+      "badToken": "That setup code isn’t right. Check what the installer showed and try again.",
+      "complete": "This server is already set up. Sign in instead.",
+      "needKey": "Enter an API key.",
+      "needUrl": "Enter the Ollama address, like http://ollama:11434."
+    }
+  },
+  "settings": {
+    "description": "These settings are for everyone on this server. Only the owner can see them.",
+    "models": "AI models",
+    "ready": "Ready",
+    "notSet": "Not set up",
+    "fromEnv": "Set in the server’s configuration",
+    "change": "Change",
+    "add": "Add",
+    "people": "People",
+    "owner": "Owner",
+    "member": "Member",
+    "saved": "Saved"
+  }
+}

@@ -80,15 +80,17 @@ function isNotFound(error: unknown): boolean {
 async function call<T>(
   path: string,
   scope: ProfileScope,
-  method: 'GET' | 'POST' = 'GET',
-  body: Record<string, unknown> = {}
+  method: 'DELETE' | 'GET' | 'POST' = 'GET',
+  body: object = {},
+  timeoutMs?: number
 ): Promise<VixiResult<T>> {
   try {
     return await hermesApi<VixiResult<T>>({
       ...capabilityScoped(scope),
       path: `/api/vixi${path}`,
       method,
-      ...(method === 'POST' ? { body } : {})
+      ...(method === 'POST' ? { body } : {}),
+      ...(timeoutMs ? { timeoutMs } : {})
     })
   } catch (error) {
     if (isNotFound(error)) {
@@ -189,6 +191,82 @@ export function startRelay(choice: RelayChoice): Promise<VixiResult<{ relay: Rel
 /** The kill switch. */
 export function stopRelay(): Promise<VixiResult<{ relay: RelayStatus }>> {
   return call<{ relay: RelayStatus }>('/relay/stop', THIS_COMPUTER, 'POST')
+}
+
+/** A public share link (`https://app.tavix.dev/s/<token>`, vixi/CONTRACT.md "Share links"). */
+export interface VixiShare {
+  createdAt: string
+  expiresAt: null | string
+  id: string
+  kind: 'chat' | 'file'
+  lastOpenedAt: null | string
+  mime: string
+  opens: number
+  revokedAt: null | string
+  sessionId: null | string
+  size: number
+  source: string
+  state: 'active' | 'expired' | 'revoked'
+  title: string
+  url: string
+}
+
+/** An upload carries up to 25 MB to Vixi through the backend: give it longer than a read. */
+const SHARE_UPLOAD_TIMEOUT_MS = 120_000
+
+/** Days until a link stops working; null keeps it until it is revoked. */
+export type VixiShareExpiry = 1 | 7 | 30 | null
+
+/** The account's links (`sessionId`: one chat's), and the account page that lists them all. */
+export function listVixiShares(
+  scope: ProfileScope,
+  sessionId?: string
+): Promise<VixiResult<{ manage_url: string; shares: VixiShare[] }>> {
+  const query = sessionId ? `?session_id=${encodeURIComponent(sessionId)}` : ''
+
+  return call<{ manage_url: string; shares: VixiShare[] }>(`/shares${query}`, scope)
+}
+
+/** Snapshot a chat as it is now (the backend reads and redacts it) and publish it as a link. */
+export function shareVixiChat(
+  scope: ProfileScope,
+  params: { expiresInDays: VixiShareExpiry; sessionId: string; title?: string }
+): Promise<VixiResult<{ share: VixiShare }>> {
+  return call<{ share: VixiShare }>(
+    '/shares/chat',
+    scope,
+    'POST',
+    {
+      expires_in_days: params.expiresInDays,
+      session_id: params.sessionId,
+      ...(params.title ? { title: params.title } : {})
+    },
+    SHARE_UPLOAD_TIMEOUT_MS
+  )
+}
+
+/** Publish one file, read beforehand through the owning gateway's file routes, as a link. */
+export function shareVixiFile(
+  scope: ProfileScope,
+  params: { dataUrl: string; expiresInDays: VixiShareExpiry; name: string; sessionId?: string }
+): Promise<VixiResult<{ share: VixiShare }>> {
+  return call<{ share: VixiShare }>(
+    '/shares/file',
+    scope,
+    'POST',
+    {
+      data_url: params.dataUrl,
+      expires_in_days: params.expiresInDays,
+      name: params.name,
+      ...(params.sessionId ? { session_id: params.sessionId } : {})
+    },
+    SHARE_UPLOAD_TIMEOUT_MS
+  )
+}
+
+/** Stop sharing: the link stops working at once. */
+export function revokeVixiShare(scope: ProfileScope, id: string): Promise<VixiResult<{ revoked: string }>> {
+  return call<{ revoked: string }>(`/shares/${encodeURIComponent(id)}`, scope, 'DELETE')
 }
 
 /** A Vixi refusal carried as an exception (query functions throw; callers read `code`). */

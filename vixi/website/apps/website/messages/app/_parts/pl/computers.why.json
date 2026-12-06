@@ -1,0 +1,12 @@
+{
+  "needs_app": "Nie może uruchomić Vixi: potrzebna jest aplikacja Vixi AI.",
+  "no_sandbox": "Nie może uruchomić Vixi: na tym komputerze nie ma piaskownicy.",
+  "disabled": "Nie może uruchomić Vixi: wyłączone w jego ustawieniach.",
+  "stale": "Teraz nie może uruchomić Vixi: jego dane są nieaktualne.",
+  "low_battery": "Teraz nie może uruchomić Vixi: bateria jest słaba.",
+  "thermal": "Teraz nie może uruchomić Vixi: jest zbyt gorący.",
+  "crash_loop": "Teraz nie może uruchomić Vixi: ciągle się zatrzymywał. Wkrótce spróbuje ponownie.",
+  "other": "Teraz nie może uruchomić Vixi.",
+  "empty": "Vixi działa w chmurze. Połącz komputer, aby uruchomić je na nim.",
+  "allOffline": "Vixi działa w chmurze, dopóki Twoje komputery są offline."
+}

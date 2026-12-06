@@ -1,0 +1,16 @@
+{
+  "running": "{count, plural, one {# körs i bakgrunden} other {# körs i bakgrunden}}",
+  "listLabel": "Körs i bakgrunden",
+  "unnamed": "En bakgrundsuppgift",
+  "stop": "Stoppa",
+  "stopTitle": "Stoppa den här uppgiften",
+  "stopping": "Stoppar…",
+  "stopFailed": "Det gick inte att stoppa. Försök igen.",
+  "finished": "{count, plural, one {# klar i bakgrunden} other {# klara i bakgrunden}}",
+  "ok": "Klar",
+  "failed": "Misslyckades (slutkod {code})",
+  "stopped": "Stoppad",
+  "stoppedByYou": "Stoppad av dig",
+  "stoppedByVixi": "Stoppad av Vixi",
+  "onComputer": "på din dator"
+}

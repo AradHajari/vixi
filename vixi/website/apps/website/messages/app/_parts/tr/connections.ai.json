@@ -1,0 +1,20 @@
+{
+  "title": "Yapay zeka abonelikleri",
+  "lead": "Claude, Codex, Cursor, OpenCode ve Antigravity planlarını herhangi bir sohbetten kullan",
+  "connectedCount": "{connected} / {total} bağlı",
+  "needsComputer": "Bilgisayar gerekli",
+  "pairComputer": "Bilgisayar eşle",
+  "notInstalled": "Kurulu değil",
+  "howInstall": "Nasıl kurulur",
+  "signInNeeded": "Kuruldu, giriş yap",
+  "connect": "Bağla",
+  "reconnect": "Yeniden bağla",
+  "failed": "Deneme başarısız",
+  "off": "Kapalı",
+  "connectedVia": "Bağlı · {how}",
+  "signedInUntested": "Giriş yapıldı · {how} · denenmedi",
+  "viaPlan": "{plan} planı",
+  "viaKey": "API anahtarı",
+  "viaSubscription": "Aboneliğin",
+  "inConnections": "Bağlantılar'da aç"
+}

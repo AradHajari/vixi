@@ -1,0 +1,12 @@
+{
+  "offline": "{name} is asleep or not connected. Wake it or open the Vixi AI app on it.",
+  "online": "{name} is connected. Update the Vixi AI app on it to control it from here.",
+  "stopped": "Control is stopped. Turn it back on in the Vixi AI app on the Mac.",
+  "not_set_up": "Open the Vixi AI app on the Mac and finish setting up Computer control.",
+  "needs_permission": "macOS still needs: {missing}. Open Vixi AI > Computer on the Mac.",
+  "no_apps": "Choose which apps Vixi may use in Vixi AI > Computer on the Mac.",
+  "files_only": "This {platform} can run files and commands; screen control is not available on {system} yet.",
+  "ready_asks": "Vixi asks before each action. You can approve from any of your devices.",
+  "ready_auto": "Approvals are off on this Mac: Vixi acts without asking.",
+  "files_only_app": "This Mac can run files and commands. Screen control needs the Vixi AI app."
+}

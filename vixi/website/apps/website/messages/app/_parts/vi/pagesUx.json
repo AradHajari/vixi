@@ -1,0 +1,14 @@
+{
+  "mode": {
+    "manual": "Hỏi trước mọi thao tác rủi ro.",
+    "smart": "Chỉ hỏi khi thật sự rủi ro.",
+    "auto": "Không bao giờ hỏi. Bạn chọn các ngoại lệ bên dưới."
+  },
+  "autoAll": "Mọi thao tác dưới đây mà không hỏi, kể cả những thao tác thêm sau. Thanh toán luôn cần bạn duyệt.",
+  "undo": "Hoàn tác",
+  "restored": "Đã khôi phục",
+  "searchSettings": "Tìm trong cài đặt",
+  "searchActivity": "Tìm trong hoạt động",
+  "planGift": "Không có gì phải trả hay quản lý.",
+  "planIncluded": "Bao gồm những gì"
+}

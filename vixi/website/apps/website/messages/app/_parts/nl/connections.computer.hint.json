@@ -1,0 +1,5 @@
+{
+  "alreadyConnected": "Deze computer is al verbonden als {name}.",
+  "maybeConnected": "Als deze computer {name} is, is hij al verbonden. Je hoeft niets meer te doen.",
+  "limit": "Je abonnement omvat één computer. Upgrade om er nog een toe te voegen."
+}

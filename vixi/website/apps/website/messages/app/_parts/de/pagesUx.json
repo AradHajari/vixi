@@ -1,0 +1,14 @@
+{
+  "mode": {
+    "manual": "Fragt vor jeder riskanten Aktion.",
+    "smart": "Fragt nur, wenn etwas wirklich riskant ist.",
+    "auto": "Fragt nie. Die Ausnahmen legst du unten fest."
+  },
+  "autoAll": "Alle Aktionen unten ohne Rückfrage, auch später hinzugekommene. Zahlungen bestätigst immer du.",
+  "undo": "Rückgängig",
+  "restored": "Wiederhergestellt",
+  "searchSettings": "Einstellungen durchsuchen",
+  "searchActivity": "Aktivität durchsuchen",
+  "planGift": "Nichts zu zahlen oder zu verwalten.",
+  "planIncluded": "Das ist enthalten"
+}

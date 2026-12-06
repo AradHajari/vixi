@@ -1,0 +1,13 @@
+{
+  "passkey": "Xác nhận bằng khóa truy cập",
+  "password": "Hoặc mật khẩu tài khoản",
+  "passwordFirst": "Mật khẩu tài khoản",
+  "withPassword": "Xác nhận bằng mật khẩu",
+  "google": "Xác nhận bằng Google",
+  "googleWaiting": "Hoàn tất trong cửa sổ Google. Phần còn lại sẽ tự tiếp tục.",
+  "sendCode": "Gửi mã cho tôi qua email",
+  "codeSent": "Chúng tôi đã gửi mã 6 chữ số qua email cho bạn.",
+  "code": "Mã",
+  "withCode": "Xác nhận bằng mã",
+  "notConfirmed": "Chưa xác nhận được đó là bạn. Hãy thử lại."
+}

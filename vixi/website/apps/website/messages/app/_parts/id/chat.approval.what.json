@@ -1,0 +1,18 @@
+{
+  "deleteAt": "Hapus {target}",
+  "delete": "Hapus file",
+  "discardChanges": "Buang perubahan yang belum disimpan",
+  "forcePush": "Timpa riwayat remote (force push)",
+  "deleteBranch": "Hapus branch git",
+  "dropData": "Hapus data database",
+  "eraseDisk": "Hapus isi disk",
+  "install": "Instal {target}",
+  "uninstall": "Copot pemasangan software",
+  "upload": "Unggah ke {target}",
+  "runRemoteScript": "Jalankan skrip dari internet",
+  "stopProcess": "Hentikan program atau layanan yang berjalan",
+  "changePermissions": "Ubah izin file",
+  "changeSystemFile": "Ubah file sistem atau file masuk",
+  "sendAsYou": "Kirim pesan atas namamu",
+  "changeInstructions": "Ubah {target}"
+}

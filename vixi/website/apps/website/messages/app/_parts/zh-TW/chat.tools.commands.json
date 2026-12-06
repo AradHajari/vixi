@@ -1,0 +1,6 @@
+{
+  "line": "{count, plural, other {# 個指令}}",
+  "show": "顯示指令",
+  "hide": "隱藏指令",
+  "ran": "{count, plural, other {執行了 # 個指令}}"
+}

@@ -1,0 +1,12 @@
+{
+  "all": "Sohbet bildirimleri",
+  "allHint": "Sohbetler için, bildirimlerin açık olduğu her cihazda. Bir çalışma alanı, proje veya tek bir sohbet bunu kendi menüsünden değiştirebilir.",
+  "allHintOverrides": "Bazı çalışma alanları, projeler veya sohbetlerin kendi ayarı var ve bu ayarın önüne geçer.",
+  "done": "Bitti",
+  "doneHint": "Bir sohbet bitti veya bir hatayla durdu.",
+  "question": "Sorular",
+  "questionHint": "Bir sohbetin sana bir sorusu var.",
+  "approval": "Onayın gerekiyor",
+  "approvalHint": "Bir sohbet devam etmek için iznini bekliyor.",
+  "saveFailed": "Kaydedilemedi. Bağlantını kontrol edip tekrar dene."
+}

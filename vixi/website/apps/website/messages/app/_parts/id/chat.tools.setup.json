@@ -1,0 +1,5 @@
+{
+  "steps": "{count, plural, other {# langkah penyiapan}}",
+  "show": "Tampilkan langkah penyiapan",
+  "hide": "Sembunyikan langkah penyiapan"
+}

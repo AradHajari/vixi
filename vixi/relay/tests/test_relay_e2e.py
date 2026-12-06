@@ -8,7 +8,8 @@ relay makes (``GET /api/me``), served over TLS from a throwaway CA the agent tru
 The page the agent opens is served on this machine's loopback, which the container cannot reach itself:
 its title coming back proves the agent drove this machine's Chrome.
 
-Opt in (it starts a container): ``VIXI_RELAY_E2E=1 scripts/run_tests.sh vixi/relay/tests/test_relay_e2e.py``.
+Opt in (it starts a container): ``HERMES_RUN_E2E=1 scripts/run_tests.sh vixi/relay/tests/test_relay_e2e.py``
+(``VIXI_RELAY_E2E=1`` when running pytest directly).
 ``VIXI_RELAY_E2E_IMAGE`` picks the image (default ``vixi/agent:relay-e2e``; build it with
 ``docker build -f vixi/cloud/images/agent/Dockerfile -t vixi/agent:relay-e2e .``), ``VIXI_RELAY_E2E_CHROME``
 the Chromium binary (default: the one upstream's package manager installed).
@@ -22,14 +23,16 @@ import secrets
 import shutil
 import subprocess
 import tempfile
-import time
 import urllib.request
 from pathlib import Path
 
 import pytest
 
-pytestmark = pytest.mark.skipif(not os.environ.get("VIXI_RELAY_E2E") or shutil.which("docker") is None,
-                                reason="set VIXI_RELAY_E2E=1 (needs Docker and the agent image)")
+from tests.waiting import wait_until
+
+_OPTED_IN = os.environ.get("HERMES_RUN_E2E") == "1" or bool(os.environ.get("VIXI_RELAY_E2E"))
+pytestmark = pytest.mark.skipif(not _OPTED_IN or shutil.which("docker") is None,
+                                reason="set HERMES_RUN_E2E=1 (needs Docker and the agent image)")
 
 IMAGE = os.environ.get("VIXI_RELAY_E2E_IMAGE", "vixi/agent:relay-e2e")
 OWNER = "usr_relay_owner"
@@ -107,10 +110,7 @@ def chrome():
         "--use-mock-keychain", "--password-store=basic", "about:blank",  # never the macOS keychain
     ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     port_file = Path(profile) / "DevToolsActivePort"
-    deadline = time.time() + 30
-    while time.time() < deadline and not port_file.exists():
-        time.sleep(0.2)
-    assert port_file.exists(), "Chromium did not open a DevTools port"
+    wait_until(port_file.exists, timeout=30, what="Chromium's DevTools port")
     port = int(port_file.read_text().splitlines()[0])
     yield f"http://127.0.0.1:{port}"
     proc.terminate()
@@ -162,24 +162,21 @@ def stack(tmp_path_factory):
     try:
         port = int(_docker("port", name, "9120/tcp").strip().rsplit(":", 1)[1])
         agent_url = f"http://127.0.0.1:{port}"
-        deadline = time.time() + 240
-        while True:
+        def healthy() -> bool:
             try:
                 with urllib.request.urlopen(agent_url + "/api/health", timeout=3) as resp:
-                    if json.load(resp).get("ok"):
-                        break
-            except Exception:
-                pass
-            if time.time() > deadline:
-                raise RuntimeError("agent never became healthy:\n" + _docker("logs", "--tail", "80", name, check=False))
-            time.sleep(2)
+                    return bool(json.load(resp).get("ok"))
+            except OSError:
+                return False
+
+        try:
+            wait_until(healthy, timeout=240, interval=2, what="the agent's webapp")
+        except AssertionError:
+            raise RuntimeError("agent never became healthy:\n" + _docker("logs", "--tail", "80", name, check=False))
         # The API server listens on the gateway's own loopback; wait for it too.
-        deadline = time.time() + 120
-        while _docker("exec", name, "curl", "-s", "-o", "/dev/null", "-w", "%{http_code}",
-                      "http://127.0.0.1:8642/health", check=False).strip() not in ("200", "401"):
-            if time.time() > deadline:
-                raise RuntimeError("API server never came up")
-            time.sleep(2)
+        wait_until(lambda: _docker("exec", name, "curl", "-s", "-o", "/dev/null", "-w", "%{http_code}",
+                                   "http://127.0.0.1:8642/health", check=False).strip() in ("200", "401"),
+                   timeout=120, interval=2, what="the agent's API server")
         yield {"name": name, "agent_url": agent_url, "model": model, "accounts": accounts, "page": page,
                "title": title}
     finally:
@@ -210,13 +207,11 @@ def _client(stack, *, token: str = TOKEN, browser: bool = False, cdp: str = "", 
 
 
 def _wait(client, states: set[str], timeout: float = 30) -> dict:
-    deadline = time.time() + timeout
-    while time.time() < deadline:
+    def reached() -> dict | None:
         status = client.status()
-        if status["state"] in states:
-            return status
-        time.sleep(0.2)
-    raise AssertionError(f"relay stayed {client.status()}")
+        return status if status["state"] in states else None
+
+    return wait_until(reached, timeout=timeout, what=f"the relay to reach {sorted(states)}")
 
 
 def _agent_audit(stack) -> list[dict]:
@@ -270,11 +265,8 @@ def test_agent_opens_a_page_in_the_owners_chrome_and_reads_its_title(stack, chro
         client.stop()
         client.join(10)
     # Stopping withdraws the owner's Chrome at once.
-    deadline = time.time() + 20
-    while time.time() < deadline:
-        if any(e["event"] == "relay.disconnected" for e in _agent_audit(stack)):
-            break
-        time.sleep(0.5)
+    wait_until(lambda: any(e["event"] == "relay.disconnected" for e in _agent_audit(stack)), timeout=20,
+               interval=0.5, what="the agent to drop the relay")
     tools = json.loads(_chat(stack, "RELAY-E2E tools")["content"].split("TOOLS=", 1)[1])
     assert "browser_cdp" not in tools
 
@@ -313,13 +305,11 @@ def test_stop_cuts_the_agent_off_immediately(stack):
     client = _client(stack, computer=True)
     _wait(client, {"connected"})
     client.stop()
-    deadline = time.time() + 20
-    while time.time() < deadline:
+    def dropped() -> list[dict] | None:
         events = _agent_audit(stack)
-        if events and events[-1]["event"] == "relay.disconnected":
-            break
-        time.sleep(0.5)
-    events = _agent_audit(stack)
+        return events if events and events[-1]["event"] == "relay.disconnected" else None
+
+    events = wait_until(dropped, timeout=20, interval=0.5, what="the agent to drop the relay")
     assert any(e["event"] == "relay.stopped" for e in events)
     reply = _chat(stack, "RELAY-E2E computer-capture")
     assert "Dry run" not in reply["content"]

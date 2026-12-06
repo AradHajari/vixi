@@ -101,6 +101,10 @@ services:
       EMAIL_FROM: ${EMAIL_FROM:-Vixi <vixi@${VIXI_DOMAIN}>}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      # Share links (/s/<token>) are stored on this volume.
+      VIXI_SHARES_DIR: /data/shares
+    volumes:
+      - shares:/data/shares
     networks: [edge, db]
     depends_on:
       migrate: { condition: service_completed_successfully }
@@ -376,3 +380,4 @@ volumes:
   traefik-acme: { name: vixi-traefik-acme }
   traefik-plugins: { name: vixi-traefik-plugins }
   sablier: { name: vixi-sablier }
+  shares: { name: vixi-shares }

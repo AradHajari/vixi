@@ -1,0 +1,19 @@
+{
+  "title": "Deze computer",
+  "runHere": "Vixi op deze computer uitvoeren",
+  "hint": "Zolang deze computer aanstaat, werkt Vixi hier in plaats van in de cloud. Gaat hij slapen, dan gaat de cloud verder waar hij was gebleven.",
+  "state": {
+    "off": "Uit. Vixi draait in de cloud.",
+    "preparing": "Voorbereiden…",
+    "claiming": "Vixi wordt naar deze computer verplaatst…",
+    "starting": "Vixi wordt naar deze computer verplaatst…",
+    "running": "Draait op deze computer.",
+    "waiting": "Vixi rondt iets af in de cloud. Daarna komt het hierheen.",
+    "stopping": "Vixi wordt terug naar de cloud verplaatst…",
+    "error": "Voorlopig in de cloud ({detail}).",
+    "unavailable": "Start de Vixi AI-helper op deze computer om dit te gebruiken.",
+    "standby": "Een andere computer van je draait Vixi. Deze helpt door helpers uit te voeren."
+  },
+  "prefer": "Deze computer voorkeur geven",
+  "preferHint": "Als meerdere computers van je aanstaan, draait Vixi op deze."
+}

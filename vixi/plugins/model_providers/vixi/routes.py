@@ -1,4 +1,4 @@
-"""``/api/vixi/*``: the desktop's Vixi Account page and Vixi Cloud card.
+"""``/api/vixi/*``: the desktop's Vixi Account page, Vixi Cloud card and public share links (``share.py``).
 
 The OIDC grant stays in the backend; the renderer only ever sees display data (the model key as a
 four-character preview). Mounted by ``hermes_cli/web_server.py`` (one line, ``vixi/UPSTREAM-EDITS.md``),
@@ -14,15 +14,33 @@ from __future__ import annotations
 
 import logging
 from importlib import import_module
-from typing import Any, Callable, Optional
+from typing import Any, Callable, Literal, Optional
 
 from fastapi import APIRouter
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 # By full name, like account.py (a safe worker must not read the top-level ``plugins`` package).
 account = import_module(f"{__package__}.account")
+share = import_module(f"{__package__}.share")
 
 logger = logging.getLogger(__name__)
+
+ExpiryDays = Optional[Literal[1, 7, 30]]
+
+
+class ShareChatBody(BaseModel):
+    session_id: str = Field(min_length=1, max_length=200)
+    title: Optional[str] = Field(default=None, max_length=200)
+    expires_in_days: ExpiryDays = None
+
+
+class ShareFileBody(BaseModel):
+    name: str = Field(min_length=1, max_length=255)
+    # A data: URL of up to 25 MB (base64 grows it by a third).
+    data_url: str = Field(min_length=6, max_length=36 * 1024 * 1024)
+    session_id: Optional[str] = Field(default=None, max_length=200)
+    title: Optional[str] = Field(default=None, max_length=200)
+    expires_in_days: ExpiryDays = None
 
 
 def _failure(exc: account.VixiAccountError) -> dict[str, Any]:
@@ -129,5 +147,28 @@ def build_router() -> APIRouter:
         """Stop sharing now (the kill switch)."""
         from vixi.relay.desktop import RELAY
         return {"ok": True, "relay": RELAY.stop("stopped_by_owner")}
+
+    @router.get("/shares")
+    async def get_shares(profile: Optional[str] = None, session_id: Optional[str] = None) -> dict[str, Any]:
+        """The account's public links, newest first (``session_id``: one chat's)."""
+        return await _run(profile, lambda: share.list_shares(session_id))
+
+    @router.post("/shares/chat")
+    async def share_chat(body: ShareChatBody, profile: Optional[str] = None) -> dict[str, Any]:
+        """Snapshot a chat now, redacted, and publish it as a read-only link."""
+        return await _run(profile, lambda: {"share": share.share_chat(
+            profile, body.session_id, title=body.title, expires_in_days=body.expires_in_days)})
+
+    @router.post("/shares/file")
+    async def share_file(body: ShareFileBody, profile: Optional[str] = None) -> dict[str, Any]:
+        """Publish one file (read by the renderer through the gateway's file routes) as a link."""
+        return await _run(profile, lambda: {"share": share.share_file(
+            body.name, body.data_url, session_id=body.session_id, title=body.title,
+            expires_in_days=body.expires_in_days)})
+
+    @router.delete("/shares/{share_id}")
+    async def revoke_share(share_id: str, profile: Optional[str] = None) -> dict[str, Any]:
+        """Stop sharing: the link stops working and the stored copy is deleted."""
+        return await _run(profile, lambda: share.revoke_share(share_id))
 
     return router

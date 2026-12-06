@@ -36,6 +36,7 @@ import { $settingsRequestProfile } from '@/store/settings-scope'
 import { usePortalShell } from '@/store/shell-variant'
 import { $autoSpeakReplies, setAutoSpeakReplies } from '@/store/voice-prefs'
 import type { ConfigFieldSchema, HermesConfigRecord } from '@/types/hermes'
+import { ScopedMemorySlot } from '@/vixi/scoped-memory'
 
 import { useAgentSettingsEditorCopy } from '../agent-settings/settings-copy'
 import { useAgentSettingsLayoutCopy } from '../agent-settings/settings-layout-copy'
@@ -787,6 +788,12 @@ function ConfigSettingsInner({
         </SettingsCard>
       ) : null}
       {showEmptyState ? <EmptyState description={c.emptyDesc} title={c.emptyTitle} /> : renderFields(trailingFields)}
+      <ScopedMemorySlot
+        profile={scopeProfile ?? undefined}
+        provider={asText(getNested(config, 'memory.provider'))}
+        sectionId={activeSectionId}
+        subpage={subpage}
+      />
     </>
   )
 

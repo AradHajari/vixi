@@ -1,0 +1,20 @@
+{
+  "title": "מנויי AI",
+  "lead": "השתמשו בחבילות Claude, Codex, Cursor, OpenCode ו-Antigravity שלכם מכל צ'אט",
+  "connectedCount": "{connected} מתוך {total} מחוברים",
+  "needsComputer": "דורש מחשב",
+  "pairComputer": "צימוד מחשב",
+  "notInstalled": "לא מותקן",
+  "howInstall": "איך להתקין",
+  "signInNeeded": "מותקן, יש להתחבר",
+  "connect": "חיבור",
+  "reconnect": "חיבור מחדש",
+  "failed": "הבדיקה נכשלה",
+  "off": "כבוי",
+  "connectedVia": "מחובר · {how}",
+  "signedInUntested": "מחובר לחשבון · {how} · טרם נבדק",
+  "viaPlan": "חבילת {plan}",
+  "viaKey": "מפתח API",
+  "viaSubscription": "המנוי שלכם",
+  "inConnections": "פתיחה בחיבורים"
+}

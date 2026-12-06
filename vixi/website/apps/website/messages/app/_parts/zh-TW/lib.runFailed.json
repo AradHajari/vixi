@@ -1,0 +1,11 @@
+{
+  "node_offline": "你的電腦已離線。",
+  "instance_restarted": "Vixi 在工作時重新啟動了。按一下「繼續」，從中斷的地方接著做。",
+  "interrupted": "Vixi 在完成之前被中斷了。按一下「繼續」，從中斷的地方接著做。",
+  "signed_out": "你已登出，所以 Vixi 停止了。沒有任何內容遺失。按一下「繼續」，從中斷的地方接著做。",
+  "app_quit": "Vixi AI 在工作時被關閉了。沒有任何內容遺失。按一下「繼續」，從中斷的地方接著做。",
+  "app_restarted": "Vixi AI 在工作時更新並重新啟動了。按一下「繼續」，從中斷的地方接著做。",
+  "run_lost": "Vixi 跟丟了這次執行。請再試一次。",
+  "connection_lost": "Vixi 沒有回覆。連線在收到回覆之前就關閉了。",
+  "agent_error": "發生了一些問題。"
+}

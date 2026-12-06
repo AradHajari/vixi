@@ -1,0 +1,4 @@
+{
+  "toggle": "{count, plural, other {置き換えられた接続 #件}}",
+  "by": "{name} に置き換え済み"
+}

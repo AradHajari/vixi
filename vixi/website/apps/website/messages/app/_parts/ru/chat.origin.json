@@ -1,0 +1,19 @@
+{
+  "cloud": "Облако Vixi",
+  "computer": "Компьютер",
+  "runsOn": "Работает на {name}",
+  "online": "В сети",
+  "offline": "Не в сети",
+  "running": "Выполняется",
+  "runningOn": "Выполняется на {name}",
+  "stop": "Остановить",
+  "busyElsewhere": "Этот чат уже выполняется на {name}. Следим за ним здесь.",
+  "fromDevice": "С устройства {name}",
+  "fromThisDevice": "С этого устройства",
+  "fromRemovedDevice": "С удалённого устройства",
+  "fromRemovedNamed": "С устройства {name} (удалено)",
+  "removedName": "{name} (удалено)",
+  "removedHint": "Выполнялось на устройстве {name}, которое удалено из ваших устройств",
+  "removedNotice": "Устройство {name} удалено из ваших устройств, поэтому Vixi больше не может использовать его в этом чате.",
+  "chooseComputer": "Выбрать компьютер"
+}

@@ -1,0 +1,208 @@
+{
+  "title": "Taken",
+  "lead": {
+    "open": "{count, plural, =0 {Niets open} one {# open taak} other {# open taken}}",
+    "withAi": "{count, plural, one {# open taak} other {# open taken}} · {ai, plural, one {# bij Vixi of een agent} other {# bij Vixi en je agents}}"
+  },
+  "openTasks": "Open taken",
+  "loading": "Je taken laden",
+  "loadError": "Je taken konden niet worden geladen.",
+  "retry": "Opnieuw proberen",
+  "cancel": "Annuleren",
+  "save": "Opslaan",
+  "allDone": "Alles klaar voor vandaag",
+  "views": {
+    "label": "Weergave",
+    "today": "Vandaag",
+    "upcoming": "Binnenkort",
+    "all": "Alles",
+    "done": "Klaar"
+  },
+  "lists": {
+    "label": "Lijsten",
+    "all": "Alle lijsten",
+    "options": "Lijstopties",
+    "new": "Nieuwe lijst",
+    "newTitle": "Nieuwe lijst",
+    "create": "Lijst maken",
+    "rename": "“{name}” hernoemen",
+    "renameTitle": "Lijst hernoemen",
+    "name": "Naam van de lijst",
+    "namePlaceholder": "Bijvoorbeeld Thuis",
+    "taken": "Je hebt al een lijst met die naam.",
+    "makeDefault": "Als standaard instellen",
+    "defaultHint": "Nieuwe taken komen hier terecht, tenzij je een lijst kiest.",
+    "isDefault": "Standaardlijst"
+  },
+  "add": {
+    "label": "Taak toevoegen",
+    "today": "Taak voor vandaag toevoegen",
+    "upcoming": "Taak voor morgen toevoegen, of noem een dag",
+    "all": "Taak toevoegen",
+    "elsewhere": "Toegevoegd aan {name}"
+  },
+  "sections": {
+    "overdue": "Te laat",
+    "today": "Vandaag",
+    "vixi": "Bij Vixi en agents",
+    "upcoming": "Binnenkort",
+    "anytime": "Wanneer dan ook",
+    "doneToday": "Vandaag klaar",
+    "doneYesterday": "Gisteren klaar",
+    "doneEarlier": "Eerder"
+  },
+  "empty": {
+    "today": {
+      "title": "Niets voor vandaag",
+      "body": "Voeg hierboven een taak toe, of vraag Vixi je dag te plannen."
+    },
+    "upcoming": {
+      "title": "Niets op de planning",
+      "body": "Taken met een dag na vandaag verschijnen hier."
+    },
+    "all": {
+      "title": "Geen open taken",
+      "body": "Voeg er hierboven een toe, of vertel Vixi gewoon wat er moet gebeuren."
+    },
+    "done": {
+      "title": "Nog niets klaar",
+      "body": "Taken die je afrondt verschijnen hier."
+    },
+    "cleared": {
+      "title": "Alles klaar voor vandaag",
+      "body": "{count, plural, one {# taak vandaag afgerond.} other {# taken vandaag afgerond.}}"
+    },
+    "inList": "Niets hier in “{list}”."
+  },
+  "day": {
+    "today": "Vandaag",
+    "tomorrow": "Morgen",
+    "yesterday": "Gisteren",
+    "nextWeek": "Volgende week",
+    "pick": "Kies een datum…",
+    "none": "Geen dag"
+  },
+  "priority": {
+    "0": "Geen prioriteit",
+    "1": "Laag",
+    "2": "Gemiddeld",
+    "3": "Hoog"
+  },
+  "repeat": {
+    "none": "Herhaalt niet",
+    "daily": "Elke dag",
+    "weekdays": "Elke werkdag",
+    "weekly": "Elke week",
+    "monthly": "Elke maand",
+    "yearly": "Elk jaar",
+    "custom": "Aangepaste herhaling"
+  },
+  "owner": {
+    "label": "Eigenaar",
+    "me": "Ik",
+    "vixi": "Vixi",
+    "vixiHint": "Vixi doet het en laat je weten hoe het ging.",
+    "agent": "een agent",
+    "paused": "Gepauzeerd",
+    "newAgent": "Agent maken"
+  },
+  "status": {
+    "queued": "In de wachtrij",
+    "running": "Aan het werk",
+    "needs_input": "Heeft je nodig",
+    "failed": "Mislukt",
+    "done": "Klaar",
+    "paused": "Agent gepauzeerd",
+    "capped": "Wacht tot morgen",
+    "starts": "Begint {day}"
+  },
+  "ai": {
+    "openChat": "Chat openen",
+    "retry": "Opnieuw proberen",
+    "takeBack": "Terugnemen",
+    "markDone": "Als klaar markeren"
+  },
+  "check": "“{title}” als klaar markeren",
+  "uncheck": "“{title}” als niet klaar markeren",
+  "carriedOver": "Overgenomen",
+  "notSaved": "Niet opgeslagen",
+  "completed": "“{title}” afgerond",
+  "steps": "{done}/{total}",
+  "schedule": "“{title}” plannen",
+  "scheduleShort": "Plannen",
+  "delete": "“{title}” verwijderen",
+  "edit": {
+    "open": "“{title}” bewerken",
+    "close": "Sluiten",
+    "title": "Titel",
+    "notes": "Notities",
+    "notesPlaceholder": "Notities toevoegen",
+    "details": "Details",
+    "day": "Dag",
+    "noDay": "Geen dag",
+    "priority": "Prioriteit",
+    "repeat": "Herhalen",
+    "list": "Lijst",
+    "owner": "Eigenaar",
+    "subtasks": "Stappen",
+    "subtaskTitle": "Stap",
+    "addSubtask": "Stap toevoegen",
+    "remove": "Verwijderen",
+    "removeSubtask": "“{title}” verwijderen",
+    "delete": "Verwijderen"
+  },
+  "suggest": {
+    "title": "Voorgesteld door Vixi",
+    "accept": "Accepteren",
+    "dismiss": "Negeren",
+    "acceptAll": "Alles accepteren",
+    "acceptThis": "Accepteren: {what}",
+    "dismissThis": "Negeren: {what}",
+    "showAll": "Toon alle {count}",
+    "showFewer": "Toon minder",
+    "what": {
+      "add": "“{title}” toevoegen",
+      "update": "“{title}” wijzigen",
+      "complete": "“{title}” als klaar markeren",
+      "delete": "“{title}” verwijderen"
+    },
+    "applied": {
+      "add": "“{title}” toegevoegd",
+      "update": "“{title}” gewijzigd",
+      "complete": "“{title}” als klaar gemarkeerd",
+      "delete": "“{title}” verwijderd"
+    },
+    "appliedAll": "{count, plural, one {# suggestie toegepast} other {# suggesties toegepast}}",
+    "fact": {
+      "rename": "Hernoemen naar “{title}”",
+      "due": "Uiterlijk {day}",
+      "planned": "{day}",
+      "noDay": "Geen dag",
+      "priority": {
+        "0": "Geen prioriteit",
+        "1": "Lage prioriteit",
+        "2": "Gemiddelde prioriteit",
+        "3": "Hoge prioriteit"
+      },
+      "owner": "Geef het aan {name}",
+      "ownerMe": "Geef het terug aan jou",
+      "list": "Verplaats naar {name}",
+      "notes": "Voegt notities toe"
+    }
+  },
+  "agent": {
+    "add": "Taak voor {name} toevoegen",
+    "open": "Openen",
+    "recent": "Onlangs afgerond",
+    "empty": "{name} heeft nog geen taken. Voeg er hierboven een toe."
+  },
+  "card": {
+    "deleted": "Verwijderd",
+    "undo": "Ongedaan maken",
+    "undone": "Teruggezet",
+    "suggestions": "{count, plural, one {# suggestie voor je taken} other {# suggesties voor je taken}}",
+    "suggestionsSub": "Er verandert niets tot je accepteert.",
+    "handled": "Alles geregeld. Hier valt niets meer na te kijken.",
+    "openTasks": "Open taken"
+  }
+}

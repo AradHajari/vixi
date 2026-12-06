@@ -1,0 +1,20 @@
+{
+  "line": "Vixi draait op: {where}",
+  "cloud": "Cloud",
+  "aComputer": "een computer",
+  "prefer": "Deze computer voorkeur geven",
+  "preferDone": "Vixi geeft nu de voorkeur aan deze computer",
+  "reason": {
+    "best": "de beste van je computers die aan staan",
+    "keep": "het draait daar al",
+    "hysteresis": "het draait daar al",
+    "legacy_holder": "het draait daar al",
+    "busy": "daar loopt een taak; het verhuist zodra die klaar is",
+    "preferred": "je geeft de voorkeur aan deze computer",
+    "on_ac": "hij zit aan de stroom",
+    "holder_ineligible": "de vorige computer kan het niet meer draaien",
+    "no_eligible": "geen van je computers kan het nu draaien",
+    "handoff": "verhuist naar een betere computer",
+    "other": "automatisch gekozen"
+  }
+}

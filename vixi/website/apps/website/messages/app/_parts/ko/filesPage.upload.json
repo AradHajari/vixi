@@ -1,0 +1,5 @@
+{
+  "progress": "{total}개 중 {done}번째 업로드 중",
+  "done": "파일 {count}개를 업로드했어요",
+  "failed": "파일 {count}개를 업로드하지 못했어요."
+}

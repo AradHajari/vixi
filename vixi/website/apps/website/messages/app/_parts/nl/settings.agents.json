@@ -1,0 +1,82 @@
+{
+  "nav": "Codeeragenten",
+  "title": "Codeeragenten en abonnementen",
+  "lead": "Kies welke codeeragenten Vixi mag gebruiken en met welk abonnement. Vixi ziet nooit je wachtwoorden of inlogtokens.",
+  "loadError": "Je codeeragenten konden niet worden opgezocht. Controleer of je computer aanstaat en verbonden is en probeer het opnieuw.",
+  "empty": {
+    "title": "Geen computer verbonden",
+    "body": "Verbind een computer zodat Vixi de geïnstalleerde codeeragenten kan vinden.",
+    "action": "Computer verbinden"
+  },
+  "state": {
+    "working": "Werkt",
+    "unverified": "Nog niet getest",
+    "checking": "Testen…",
+    "failed": "Test mislukt",
+    "needs_login": "Niet verbonden",
+    "missing": "Niet geïnstalleerd",
+    "off": "Uit"
+  },
+  "via": {
+    "apiKey": "API-sleutel",
+    "plan": "{plan}-abonnement",
+    "subscription": "Je abonnement"
+  },
+  "foundOn": "op {computer}",
+  "missing": "Niet gevonden op je computer. Installeer het en open dit scherm opnieuw.",
+  "missingHint": "Niet gevonden op je computer. Zo installeer je het: {hint}",
+  "testOk": "Test geslaagd in {s} s",
+  "allow": "Vixi {agent} laten gebruiken",
+  "connect": "Verbinden",
+  "connecting": "Wachten tot je inlogt…",
+  "connectHint": "Opent de eigen inlog van {agent} in je browser. Vixi ziet nooit je wachtwoord of token.",
+  "connectingHint": "Rond het inloggen bij {agent} af in je browser. Dit scherm wordt vanzelf bijgewerkt.",
+  "connectHintTerminal": "Opent een Terminal-venster op je computer zodat je kunt inloggen bij {agent}. Vixi ziet nooit je wachtwoord of token.",
+  "connectingHintTerminal": "Rond het inloggen bij {agent} af in het Terminal-venster. Dit scherm wordt vanzelf bijgewerkt.",
+  "connectTimeout": "Inloggen bij {agent} is niet afgerond. Tik op Verbinden om het opnieuw te proberen.",
+  "connectFailed": "Inloggen bij {agent} kon niet starten. Open {agent} één keer in een terminal, log daar in, kom terug en tik op Testen.",
+  "useKey": "Gebruik in plaats daarvan een API-sleutel",
+  "key": {
+    "label": "API-sleutel",
+    "placeholder": "Plak je sleutel",
+    "save": "Controleren en opslaan",
+    "bad": "Die sleutel werkte niet. Controleer hem en plak hem opnieuw.",
+    "hint": "Bewaard in de Keychain van je computer en alleen gebruikt voor {agent}.",
+    "remove": "Sleutel verwijderen",
+    "saving": "Opslaan…",
+    "verifying": "Je sleutel wordt gecontroleerd…",
+    "desktopOnly": "API-sleutels worden op je computer bewaard, niet in de browser. Open de Vixi-desktopapp, ga naar Instellingen > Codeeragenten en voeg daar je {agent}-sleutel toe.",
+    "openDesktop": "Vixi-desktopapp openen",
+    "noDesktop": "De desktopapp ging niet open.",
+    "download": "Downloaden"
+  },
+  "cancel": "Annuleren",
+  "test": "Testen",
+  "testAgain": "Opnieuw testen",
+  "testing": "Een heel klein testbericht versturen…",
+  "testFailed": "Het testbericht kreeg geen antwoord. Controleer het inloggen en tik opnieuw op Testen.",
+  "usage": {
+    "title": "Gebruik",
+    "window5h": "Limiet van 5 uur",
+    "window7d": "Weeklimiet",
+    "windowOther": "Gebruikslimiet",
+    "used": "{pct}% gebruikt",
+    "resets": "wordt {when} opnieuw ingesteld",
+    "tokens": "{n} tokens",
+    "notReported": "{agent} meldt zijn gebruik niet.",
+    "notReportedShort": "Niet gemeld",
+    "counted": "Vixi heeft deze maand {n} tokens geteld.",
+    "session": "Vandaag",
+    "week": "Deze week",
+    "month": "Deze maand",
+    "byProject": "Per project",
+    "synced": "Bijgewerkt {when}"
+  },
+  "project": {
+    "allow": "{agent} toestaan in dit project",
+    "offInSettings": "Uit in Instellingen",
+    "notConnected": "Nog niet verbonden",
+    "hint": "Een agent die uit staat, wordt in dit project nooit gebruikt.",
+    "manage": "Agenten instellen"
+  }
+}

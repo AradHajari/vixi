@@ -1,0 +1,9 @@
+{
+  "money": "Gastar dinheiro sempre espera sua resposta.",
+  "org": "Regras da sua organização: só você pode responder isto.",
+  "guardian": "A verificação de segurança sinalizou isto, então espera por você.",
+  "password": "Digitar uma senha sempre espera sua resposta.",
+  "delete": "Apagar para sempre sempre espera sua resposta.",
+  "other": "Isto precisa da sua aprovação, então espera por você.",
+  "instructions": "Altera as instruções do Vixi, então precisa da sua resposta."
+}

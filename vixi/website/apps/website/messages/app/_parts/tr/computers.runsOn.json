@@ -1,0 +1,20 @@
+{
+  "line": "Vixi şurada çalışıyor: {where}",
+  "cloud": "Bulut",
+  "aComputer": "bir bilgisayar",
+  "prefer": "Bu bilgisayarı tercih et",
+  "preferDone": "Vixi artık bu bilgisayarı tercih edecek",
+  "reason": {
+    "best": "açık bilgisayarlarınızın en iyisi",
+    "keep": "zaten orada çalışıyor",
+    "hysteresis": "zaten orada çalışıyor",
+    "legacy_holder": "zaten orada çalışıyor",
+    "busy": "orada bir görev çalışıyor; bitince taşınacak",
+    "preferred": "bu bilgisayarı tercih ediyorsunuz",
+    "on_ac": "prize takılı",
+    "holder_ineligible": "önceki bilgisayar artık çalıştıramıyor",
+    "no_eligible": "bilgisayarlarınızın hiçbiri şu an çalıştıramıyor",
+    "handoff": "daha iyi bir bilgisayara taşınıyor",
+    "other": "otomatik seçildi"
+  }
+}

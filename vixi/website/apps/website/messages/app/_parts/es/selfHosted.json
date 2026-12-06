@@ -1,0 +1,86 @@
+{
+  "server": {
+    "label": "Servidor",
+    "title": "Elige un servidor",
+    "lead": "Tu contraseña, tus mensajes y tus archivos van al servidor que elijas.",
+    "cloudHint": "El servicio de Vixi AI. Es la opción predeterminada.",
+    "own": "Servidor propio",
+    "ownHint": "Un servidor de Vixi que administras tú o tu equipo.",
+    "address": "Dirección del servidor",
+    "localNote": "Usa https. El http sin cifrar solo funciona en este dispositivo y en direcciones de red privada, como 192.168.1.20.",
+    "separate": "Cada servidor mantiene su propio inicio de sesión. Cambiar de servidor no borra nada.",
+    "continue": "Continuar",
+    "back": "Atrás",
+    "confirmTitle": "¿Confiar en este servidor?",
+    "confirmBody": "Tu contraseña, tus mensajes y tus archivos irán a este servidor. Continúa solo si sabes quién lo administra.",
+    "otherHosts": "Este servidor también usa estas direcciones:",
+    "otherConfirm": "También confío en estas direcciones",
+    "insecureNote": "Esta conexión no está cifrada. Cualquiera en la misma red podría leerla. Úsala solo en una red de confianza.",
+    "needsSetup": "Este servidor aún no está configurado. A continuación crearás la cuenta del propietario.",
+    "connect": "Conectar",
+    "errors": {
+      "empty": "Escribe la dirección de un servidor.",
+      "invalid": "Eso no es una dirección de servidor. Escribe algo como vixi.example.com.",
+      "insecure": "Esta dirección necesita https. El http sin cifrar solo funciona en este dispositivo y en direcciones de red privada.",
+      "official": "Esa dirección es de Vixi Cloud. Elige Vixi Cloud.",
+      "unreachable": "No se puede acceder a ese servidor. Comprueba la dirección y que el servidor esté en marcha.",
+      "redirected": "Esa dirección redirige a otra. Escribe la dirección final.",
+      "notVixi": "No hay ningún servidor de Vixi en esa dirección.",
+      "badEndpoints": "Las direcciones de ese servidor no son seguras. Pide a quien lo administra que revise la configuración.",
+      "failed": "No se pudo cambiar el servidor. Inténtalo de nuevo."
+    }
+  },
+  "join": {
+    "title": "¿Quién puede unirse?",
+    "sub": "Puedes cambiarlo más adelante en Ajustes.",
+    "single-user": {
+      "title": "Solo yo",
+      "hint": "Nadie más puede crear una cuenta."
+    },
+    "invite-only": {
+      "title": "Las personas que invite",
+      "hint": "Solo las personas invitadas pueden crear una cuenta."
+    },
+    "open": {
+      "title": "Cualquiera",
+      "hint": "Cualquiera que pueda abrir este servidor puede crear una cuenta."
+    },
+    "closedNote": "Este servidor no acepta cuentas nuevas. Inicia sesión.",
+    "inviteNote": "A este servidor solo se accede con invitación. Usa el correo al que se envió."
+  },
+  "setup": {
+    "step": "Paso {n} de {total}",
+    "tokenTitle": "Configura tu servidor",
+    "tokenSub": "Escribe el código de configuración que mostró el instalador o pega el enlace completo.",
+    "token": "Código de configuración",
+    "accountTitle": "Crea la cuenta del propietario",
+    "accountSub": "El propietario gestiona los ajustes y las personas de este servidor.",
+    "modelTitle": "Conecta un modelo de IA",
+    "modelSub": "Vixi necesita un modelo para responder. Tu servidor guarda la clave cifrada.",
+    "provider": "Proveedor",
+    "apiKey": "Clave de API",
+    "baseUrl": "Dirección de Ollama",
+    "model": "Modelo (opcional)",
+    "finish": "Terminar configuración",
+    "skip": "Omitir por ahora",
+    "errors": {
+      "badToken": "Ese código de configuración no es correcto. Revisa lo que mostró el instalador e inténtalo de nuevo.",
+      "complete": "Este servidor ya está configurado. Inicia sesión.",
+      "needKey": "Escribe una clave de API.",
+      "needUrl": "Escribe la dirección de Ollama, por ejemplo http://ollama:11434."
+    }
+  },
+  "settings": {
+    "description": "Estos ajustes se aplican a todas las personas de este servidor. Solo el propietario puede verlos.",
+    "models": "Modelos de IA",
+    "ready": "Listo",
+    "notSet": "Sin configurar",
+    "fromEnv": "Definido en la configuración del servidor",
+    "change": "Cambiar",
+    "add": "Añadir",
+    "people": "Personas",
+    "owner": "Propietario",
+    "member": "Miembro",
+    "saved": "Guardado"
+  }
+}

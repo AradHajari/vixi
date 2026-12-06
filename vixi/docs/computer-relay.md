@@ -88,7 +88,7 @@ page: `vixi/site/messages/en/docs.json` → Vixi Cloud → "Let it use your comp
 - Renderer: from `apps/desktop`, `pnpm exec vitest run src/vixi/computer-relay.test.tsx src/vixi/cloud-panel.test.tsx`
 - End to end (Docker, a headless Chromium; about 40 s):
   `docker build -f vixi/cloud/images/agent/Dockerfile -t vixi/agent:relay-e2e .`, then
-  `VIXI_RELAY_E2E=1 scripts/run_tests.sh vixi/relay/tests/test_relay_e2e.py`.
+  `HERMES_RUN_E2E=1 scripts/run_tests.sh vixi/relay/tests/test_relay_e2e.py`.
   It starts the real agent image, with stand-ins only for the model and `GET /api/me`, and checks:
   - a rejected token and another account are refused;
   - the agent opens a page that only this machine's loopback serves, in this machine's Chrome, and gets

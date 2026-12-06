@@ -1,0 +1,16 @@
+{
+  "manage": "Kelola situs",
+  "title": "Login situs tersimpan",
+  "description": "Situs yang bisa dimasuki Vixi untuk Anda, dan cara Anda masuk ke masing-masing.",
+  "close": "Tutup",
+  "add": "Tambah situs",
+  "empty": "Belum ada situs. Tambahkan satu, atau Vixi akan menawarkan menyimpan login saat dibutuhkan.",
+  "methodPassword": "Kata sandi",
+  "methodSocial": "Masuk dengan {provider}",
+  "methodBrowser": "Masuk di browser",
+  "signInAgain": "Masuk lagi",
+  "signInAgainPrompt": "Buka {site} di browser dan serahkan halamannya kepada saya agar saya masuk sendiri.",
+  "remove": "Hapus",
+  "removeLabel": "Hapus {site}",
+  "removed": "{site} dihapus"
+}

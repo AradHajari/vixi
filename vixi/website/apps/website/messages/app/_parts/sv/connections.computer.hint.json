@@ -1,0 +1,5 @@
+{
+  "alreadyConnected": "Den här datorn är redan ansluten som {name}.",
+  "maybeConnected": "Om den här datorn är {name} är den redan ansluten. Inget mer att göra.",
+  "limit": "Din plan omfattar en dator. Uppgradera för att lägga till en till."
+}

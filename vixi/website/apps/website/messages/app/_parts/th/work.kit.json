@@ -1,0 +1,234 @@
+{
+  "loading": "กำลังโหลด",
+  "working": "กำลังทำงาน",
+  "copyLabel": "คัดลอก {label}",
+  "time": {
+    "never": "ไม่เคย",
+    "justNow": "เมื่อสักครู่",
+    "minAgo": "{n, plural, other {# นาทีที่แล้ว}}",
+    "hoursAgo": "{n, plural, other {# ชม.ที่แล้ว}}",
+    "yesterday": "เมื่อวาน",
+    "daysAgo": "{n, plural, other {# วันที่แล้ว}}",
+    "now": "ตอนนี้",
+    "inMin": "{n, plural, other {ในอีก # นาที}}",
+    "inHours": "{n, plural, other {ในอีก # ชม.}}",
+    "tomorrow": "พรุ่งนี้",
+    "inDays": "{n, plural, other {ในอีก # วัน}}"
+  },
+  "role": {
+    "owner": "เจ้าของ",
+    "admin": "ผู้ดูแล",
+    "security_admin": "ผู้ดูแลความปลอดภัย",
+    "billing_admin": "ผู้ดูแลการเรียกเก็บเงิน",
+    "member": "สมาชิก",
+    "guest": "ผู้เยี่ยมชม",
+    "viewer": "ผู้ดู",
+    "school_admin": "ผู้ดูแลโรงเรียน",
+    "teacher": "ครู",
+    "student": "นักเรียน",
+    "guardian": "ผู้ปกครอง"
+  },
+  "provider": {
+    "upload": "ไฟล์อัปโหลด",
+    "web": "หน้าเว็บ",
+    "meeting": "โน้ตการประชุม"
+  },
+  "classification": {
+    "public": "สาธารณะ",
+    "internal": "ภายใน",
+    "confidential": "ลับ",
+    "restricted": "จำกัดสิทธิ์"
+  },
+  "risk": {
+    "title": "ความเสี่ยง",
+    "chipTitle": "{label}: {word}",
+    "chipLabel": "{label}:",
+    "reversibility": {
+      "label": "การย้อนกลับ",
+      "words": [
+        "อ่านอย่างเดียว",
+        "ย้อนกลับง่าย",
+        "ย้อนกลับยาก",
+        "ย้อนกลับไม่ได้"
+      ]
+    },
+    "money": {
+      "label": "เงิน",
+      "words": [
+        "ไม่เกี่ยวกับเงิน",
+        "ต่ำกว่า $50",
+        "ต่ำกว่า $500",
+        "$500 ขึ้นไป"
+      ]
+    },
+    "reach": {
+      "label": "ขอบเขต",
+      "words": [
+        "เฉพาะคุณ",
+        "ทีมของคุณ",
+        "ทั้งบริษัท",
+        "นอกบริษัท"
+      ]
+    },
+    "sensitivity": {
+      "label": "ความอ่อนไหว",
+      "words": [
+        "สาธารณะ",
+        "ภายใน",
+        "ลับ",
+        "จำกัดสิทธิ์"
+      ]
+    }
+  },
+  "data": {
+    "screenshot": "ภาพหน้าจอ",
+    "run": {
+      "queued": "อยู่ในคิว",
+      "running": "กำลังรัน",
+      "waiting": "รออยู่",
+      "succeeded": "สำเร็จ",
+      "failed": "ล้มเหลว",
+      "cancelled": "ยกเลิกแล้ว",
+      "refused": "ถูกปฏิเสธ"
+    },
+    "trigger": {
+      "manual": "เมื่อคุณเริ่ม",
+      "schedule": "ตามกำหนดเวลา ({cron})",
+      "email": "เมื่อมีอีเมลเข้า",
+      "slack": "เมื่อมี {event} ใน Slack",
+      "slackDefaultEvent": "ข้อความ",
+      "webhook": "เมื่อมีการเรียกเว็บฮุก",
+      "event": "เมื่อ {source} ส่ง {event}",
+      "file": "เมื่อมีการเพิ่มไฟล์"
+    },
+    "flow": {
+      "get": "ดึง {source}",
+      "approves": "{approver} อนุมัติ",
+      "if": "ถ้า {cond}",
+      "notify": "แจ้ง {channel}"
+    },
+    "source": {
+      "uploaded": "ไฟล์ที่อัปโหลด",
+      "folders": "{provider}: {count, plural, other {# โฟลเดอร์}}",
+      "files": "{provider}: {count, plural, other {# ไฟล์}}",
+      "channels": "{provider}: {count, plural, other {# ช่อง}}"
+    },
+    "verb": {
+      "send": "ส่ง",
+      "post": "โพสต์",
+      "reply": "ตอบกลับ",
+      "pay_bill": "จ่าย",
+      "pay": "จ่าย",
+      "submit_form": "ส่งแบบฟอร์ม",
+      "create_bill": "สร้างบิล",
+      "fill": "กรอกแบบฟอร์ม",
+      "update_deal": "อัปเดตดีล",
+      "delete": "ลบ",
+      "share_public": "แชร์สาธารณะ",
+      "continue": "ดำเนินเวิร์กโฟลว์ต่อ"
+    },
+    "toolWithApp": "{verb} ({app})",
+    "thePayee": "ผู้รับเงิน",
+    "payTitle": "จ่าย {payee} {amount}",
+    "toolTarget": "{verb} → {target}",
+    "runLabel": {
+      "workflow": "การรันเวิร์กโฟลว์",
+      "task": "งาน",
+      "chat": "แชท",
+      "request": "คำขอ"
+    },
+    "action": {
+      "org_create": "สร้างองค์กร",
+      "org_update": "เปลี่ยนการตั้งค่าองค์กร",
+      "org_invite": "เชิญผู้คน",
+      "org_invite_accept": "เข้าร่วม",
+      "org_invite_revoke": "เพิกถอนคำเชิญ",
+      "org_member_update": "เปลี่ยนสมาชิก",
+      "org_member_offboard": "ถอดสมาชิกออก",
+      "org_group_create": "สร้างกลุ่ม",
+      "org_group_update": "เปลี่ยนชื่อกลุ่ม",
+      "org_group_delete": "ลบกลุ่ม",
+      "org_group_members": "เปลี่ยนสมาชิกกลุ่ม",
+      "org_domain_add": "เพิ่มโดเมน",
+      "org_domain_verify": "ยืนยันโดเมน",
+      "org_sso_update": "เปลี่ยนการลงชื่อเข้าใช้ครั้งเดียว",
+      "org_sso_delete": "ปิดการลงชื่อเข้าใช้ครั้งเดียว",
+      "org_scim_token_rotate": "หมุนเวียนโทเคน SCIM",
+      "org_scim_token_revoke": "เพิกถอนโทเคน SCIM",
+      "org_billing_seats": "เปลี่ยนที่นั่ง",
+      "space_create": "สร้างพื้นที่",
+      "space_update": "เปลี่ยนพื้นที่",
+      "space_members": "เปลี่ยนผู้ที่เห็นพื้นที่",
+      "knowledge_source_create": "เชื่อมต่อแหล่งข้อมูล",
+      "knowledge_source_delete": "นำแหล่งข้อมูลออก",
+      "knowledge_upload": "อัปโหลดไฟล์",
+      "knowledge_document_delete": "ลบไฟล์",
+      "knowledge_search": "ค้นหาความรู้ของบริษัท",
+      "knowledge_answer": "ถามคำถาม",
+      "knowledge_access_request": "ขอสิทธิ์เข้าถึงเอกสาร",
+      "knowledge_access_approve": "แชร์เอกสาร",
+      "knowledge_access_deny": "ปฏิเสธคำขอเข้าถึง",
+      "knowledge_answer_verify": "ยืนยันคำตอบ",
+      "knowledge_memory_delete": "ลบความจำ",
+      "agent_create": "สร้างเพื่อนร่วมทีม",
+      "agent_update": "เปลี่ยนเพื่อนร่วมทีม",
+      "agent_stage": "เปลี่ยนระดับของเพื่อนร่วมทีม",
+      "agent_stage_override": "เลื่อนระดับเพื่อนร่วมทีม (ข้ามขั้นตอน)",
+      "agent_retire": "เลิกใช้เพื่อนร่วมทีม",
+      "agent_propose": "เสนอการดำเนินการ",
+      "agent_proposal_accept": "ยอมรับข้อเสนอ",
+      "agent_proposal_reject": "ปฏิเสธข้อเสนอ",
+      "agent_report": "รายงานต่อเจ้าของ",
+      "agent_escalation": "ส่งต่อให้เจ้าของ",
+      "agent_budget_paused": "ถูกหยุดชั่วคราวเมื่อถึงงบประมาณ",
+      "delegation_grant": "มอบสิทธิ์เครื่องมือ",
+      "delegation_revoke": "เพิกถอนการมอบสิทธิ์",
+      "policy_update": "เปลี่ยนนโยบาย",
+      "policy_deny": "ถูกนโยบายบล็อก",
+      "policy_approve": "ต้องได้รับการอนุมัติ",
+      "policy_propose": "เสนอ (โหมดเงา)",
+      "approval_request": "ขอการอนุมัติ",
+      "approval_approve": "อนุมัติคำขอ",
+      "approval_deny": "ปฏิเสธคำขอ",
+      "approval_expire": "การอนุมัติหมดอายุ",
+      "approval_passkey_failed": "ไม่ผ่านการตรวจสอบ passkey",
+      "audit_export_create": "เพิ่มการส่งออกบันทึกการตรวจสอบ",
+      "audit_export_delete": "นำการส่งออกบันทึกการตรวจสอบออก",
+      "run_tainted": "อ่านเนื้อหาจากภายนอก (การส่งออกต้องได้รับอนุมัติ)",
+      "slack_install": "ติดตั้งแอป Slack",
+      "slack_uninstall": "นำแอป Slack ออก",
+      "exposure_fix": "แก้ไขการเปิดเผยข้อมูล",
+      "exposure_ignore": "เพิกเฉยการเปิดเผยข้อมูล",
+      "exposure_scan": "สแกนการเปิดเผยข้อมูล"
+    },
+    "audit": {
+      "aTeammate": "เพื่อนร่วมทีม",
+      "someone": "ใครบางคน",
+      "killSwitch": "ใช้สวิตช์ฉุกเฉิน ({what})",
+      "ran": "รัน {what}",
+      "line": "{actor} {action}",
+      "lineDetail": "{actor} {action}: {detail}",
+      "lineFor": "{actor} {action} ให้ {name}",
+      "lineDetailFor": "{actor} {action}: {detail} ให้ {name}"
+    }
+  },
+  "graph": {
+    "type": {
+      "trigger": "ทริกเกอร์",
+      "fetch": "ดึงข้อมูล",
+      "agent": "Vixi",
+      "tool": "การดำเนินการ",
+      "approval": "การอนุมัติ",
+      "condition": "เงื่อนไข",
+      "transform": "แปลงข้อมูล",
+      "notify": "แจ้งเตือน",
+      "swarm": "ทีมผู้ช่วย"
+    }
+  },
+  "inviteResult": {
+    "emailSent": "ส่งอีเมลแล้ว",
+    "sendYourself": "ส่งลิงก์นี้ด้วยตัวเอง",
+    "note": "{count, plural, other {เราส่งคำเชิญทางอีเมลไม่ได้ โปรดส่งลิงก์ด้วยตัวเอง แต่ละลิงก์ใช้ได้กับที่อยู่ของตัวเองเท่านั้น}}",
+    "copyLabel": "ลิงก์เชิญสำหรับ {email}"
+  }
+}

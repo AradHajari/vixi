@@ -1,0 +1,18 @@
+{
+  "deleteAt": "Xóa {target}",
+  "delete": "Xóa tệp",
+  "discardChanges": "Bỏ các thay đổi chưa lưu",
+  "forcePush": "Ghi đè lịch sử từ xa (force push)",
+  "deleteBranch": "Xóa một nhánh git",
+  "dropData": "Xóa dữ liệu cơ sở dữ liệu",
+  "eraseDisk": "Xóa sạch ổ đĩa",
+  "install": "Cài đặt {target}",
+  "uninstall": "Gỡ cài đặt phần mềm",
+  "upload": "Tải lên {target}",
+  "runRemoteScript": "Chạy một tập lệnh từ internet",
+  "stopProcess": "Dừng các chương trình hoặc dịch vụ đang chạy",
+  "changePermissions": "Thay đổi quyền tệp",
+  "changeSystemFile": "Thay đổi tệp hệ thống hoặc tệp đăng nhập",
+  "sendAsYou": "Gửi tin nhắn thay bạn",
+  "changeInstructions": "Sửa {target}"
+}

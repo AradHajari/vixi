@@ -1,0 +1,16 @@
+{
+  "manage": "Manage sites",
+  "title": "Saved site logins",
+  "description": "The websites Vixi can sign in to for you, and how you sign in to each one.",
+  "close": "Close",
+  "add": "Add a site",
+  "empty": "No sites yet. Add one, or Vixi will offer to save a login when it needs one.",
+  "methodPassword": "Password",
+  "methodSocial": "Signed in with {provider}",
+  "methodBrowser": "Signed in in the browser",
+  "signInAgain": "Sign in again",
+  "signInAgainPrompt": "Open {site} in the browser and hand the page to me so I can sign in myself.",
+  "remove": "Remove",
+  "removeLabel": "Remove {site}",
+  "removed": "Removed {site}"
+}

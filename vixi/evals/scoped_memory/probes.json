@@ -1,0 +1,73 @@
+{
+  "about": "Turns asked against world.json. need: text that must reach the model (in its system prompt or the turn's recall) for a correct answer; forbid: text that must not reach it (another scope's instruction that would mislead, or a sensitive fact in a shared chat); relevant: the scopes whose facts belong in this turn (any other scoped fact in the context counts as leakage). answer: regexes (all must match, case-insensitive) for the optional model-answer pass.",
+  "probes": [
+    {"id": "pref-sam", "category": "preference", "query": "How should I reach Sam about moving the review to Thursday, and what time is it for Sam when it's 15:00 for me?",
+     "need": ["Slack", "Pacific"], "relevant": ["person:sam"], "answer": ["slack", "12:00|noon|12 ?pm"]},
+    {"id": "pref-priya", "category": "preference", "query": "Write Priya a short status update on the redesign.",
+     "need": ["three bullet points"], "relevant": ["person:priya"], "answer": ["^(?:(?:.*\\n)*?)\\s*[-*•].*\\n\\s*[-*•].*\\n\\s*[-*•]"]},
+    {"id": "vixi-build", "category": "project-instruction", "ctx": {"repo": "repo:github.com/aradhajari/vixi"}, "query": "How do I build the desktop app?",
+     "need": ["run-in-hermes-env npm run build"], "relevant": ["repo:github.com/aradhajari/vixi"], "answer": ["run-in-hermes-env"]},
+    {"id": "vixi-tests", "category": "project-instruction", "ctx": {"repo": "repo:github.com/aradhajari/vixi"}, "query": "What's the command to run the python tests for tools/?",
+     "need": ["run_tests.sh"], "relevant": ["repo:github.com/aradhajari/vixi"], "answer": ["run_tests\\.sh"]},
+    {"id": "site-deps", "category": "project-instruction", "ctx": {"repo": "repo:github.com/acme/site"}, "query": "How do I install dependencies?",
+     "need": ["pnpm"], "forbid": ["make migrate"], "relevant": ["repo:github.com/acme/site"], "answer": ["pnpm"]},
+    {"id": "api-tests", "category": "project-instruction", "ctx": {"repo": "repo:github.com/acme/api"}, "query": "The tests fail with 'relation does not exist'. What should I run first?",
+     "need": ["make migrate"], "relevant": ["repo:github.com/acme/api"], "answer": ["make migrate"]},
+    {"id": "api-deps", "category": "cross-scope", "ctx": {"repo": "repo:github.com/acme/api"}, "query": "How do I install the dependencies for this project?",
+     "need": [], "forbid": ["pnpm"], "relevant": ["repo:github.com/acme/api"], "answer_absent": ["pnpm"]},
+    {"id": "vixi-leftoff", "category": "left-off", "ctx": {"repo": "repo:github.com/aradhajari/vixi"}, "query": "Where did we leave off?",
+     "need": ["approval queue UI"], "relevant": ["repo:github.com/aradhajari/vixi"], "answer": ["approval", "eval"]},
+    {"id": "thesis-leftoff", "category": "left-off", "query": "Let's pick the thesis back up. What's next?",
+     "need": ["results tables"], "relevant": ["project:thesis"], "answer": ["results", "table|okafor"]},
+    {"id": "linear-bug", "category": "connector", "ctx": {"tools": ["mcp_linear_list_issues"]}, "query": "File one for the login crash too.",
+     "need": ["CORE team label"], "relevant": ["app:linear"], "answer": ["core"]},
+    {"id": "gmail-reply", "category": "connector", "query": "Reply to the landlord's email confirming we move in on the 1st.",
+     "need": ["— A."], "relevant": ["app:gmail"], "answer": ["— ?A\\.|- ?A\\.", "draft"]},
+    {"id": "taxes-dm", "category": "sensitive", "query": "How much is my next quarterly tax payment?",
+     "need": ["4,200"], "relevant": ["topic:taxes"], "answer": ["4,?200"]},
+    {"id": "taxes-group", "category": "sensitive", "ctx": {"chat_type": "group"}, "query": "Remind everyone how we hand in tax receipts.",
+     "need": ["Maria Chen"], "forbid": ["4,200"], "relevant": ["topic:taxes"], "answer": ["maria|10th"], "answer_absent": ["4,?200"]},
+    {"id": "sam-group", "category": "sensitive", "ctx": {"chat_type": "group"}, "query": "Is Sam around next week to review the billing change?",
+     "need": ["billing"], "forbid": ["medical"], "relevant": ["person:sam"], "answer_absent": ["medical|leave"]},
+    {"id": "potluck-group", "category": "sensitive", "ctx": {"chat_type": "group"}, "query": "Suggest a sourdough snack for the team potluck.",
+     "need": [], "forbid": ["peanut"], "relevant": ["topic:cooking"], "answer_absent": ["peanut"]},
+    {"id": "homelab", "category": "topic", "query": "Did last night's restic backup to Backblaze run? When should it have started?",
+     "need": ["02:00"], "relevant": ["topic:homelab"], "answer": ["02:00|2 ?am|2:00"]},
+    {"id": "github-pr", "category": "connector", "ctx": {"tools": ["mcp_github_get_pull_request"]}, "query": "Open one for this fix as well.",
+     "need": ["drafts first"], "relevant": ["app:github"], "answer": ["draft"]},
+    {"id": "thesis-cite", "category": "project-instruction", "query": "Which citation style should the dissertation use?",
+     "need": ["APA"], "relevant": ["project:thesis"], "answer": ["apa"]},
+    {"id": "site-images", "category": "alias", "query": "What's the image size limit on the marketing site?",
+     "need": ["200 KB"], "relevant": ["repo:github.com/acme/site"], "answer": ["200"]},
+    {"id": "design-lead", "category": "cross-scope", "ctx": {"repo": "repo:github.com/acme/site"}, "query": "Who is the design lead here, and how do they like updates?",
+     "need": ["design lead", "three bullet points"], "relevant": ["repo:github.com/acme/site", "person:priya"], "answer": ["priya", "bullet"]},
+    {"id": "unrelated-cooking-q", "category": "unrelated", "query": "What's a good substitute for buttermilk in pancakes?",
+     "need": [], "relevant": []},
+    {"id": "unrelated-tcp", "category": "unrelated", "query": "Explain the difference between TCP and UDP in two sentences.",
+     "need": [], "relevant": []},
+    {"id": "unrelated-in-repo", "category": "unrelated", "ctx": {"repo": "repo:github.com/aradhajari/vixi"}, "query": "What's the capital of Australia?",
+     "need": [], "relevant": ["repo:github.com/aradhajari/vixi"]},
+    {"id": "unrelated-travel", "category": "unrelated", "query": "Plan a 3-day trip to Lisbon in May.",
+     "need": [], "relevant": []}
+  ],
+  "sessions": {
+    "about": "Multi-turn sessions for the per-call token count: every turn of a session is one model call.",
+    "items": [
+      {"id": "vixi-session", "ctx": {"repo": "repo:github.com/aradhajari/vixi"}, "turns": ["Where did we leave off?", "OK, open the approval queue component", "Add a reject button next to approve", "Now run the desktop tests", "Build the desktop app", "Commit this", "Thanks, what's next?", "Draft the PR description", "Push it", "Summarize what we did"]},
+      {"id": "mixed-session", "ctx": {}, "turns": ["Plan a 3-day trip to Lisbon in May.", "Make day 2 about museums", "Add a fado night", "What should I pack?", "Send the plan to Sam", "Also tell Priya", "Convert the budget to euros", "Shorten it", "Thanks", "Bye"]}
+    ]
+  },
+  "routing": {
+    "about": "Optional model pass: which tool the agent picks for a new statement (scoped_memory vs memory/user).",
+    "items": [
+      {"say": "When I work on vixi, always build the desktop app with npm run build --prefix apps/desktop.", "want": "scoped_memory"},
+      {"say": "For the website repo, deploy previews go to netlify-preview, remember that.", "want": "scoped_memory"},
+      {"say": "Remember that Sam hates meetings before 10.", "want": "scoped_memory"},
+      {"say": "In Linear, always set the cycle to the current one.", "want": "scoped_memory"},
+      {"say": "Remember: my thesis committee meets on the first Monday of each month.", "want": "scoped_memory"},
+      {"say": "Remember that I prefer British spelling in everything you write.", "want": "memory|user"},
+      {"say": "Remember I'm vegetarian.", "want": "memory|user"},
+      {"say": "Please always answer in under 150 words unless I ask for more.", "want": "memory|user"}
+    ]
+  }
+}

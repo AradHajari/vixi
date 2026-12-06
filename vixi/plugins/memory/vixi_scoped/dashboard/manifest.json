@@ -1,0 +1,10 @@
+{
+  "name": "vixi_scoped",
+  "label": "Scoped memory",
+  "description": "Backend routes for Vixi scoped memory (the desktop's Settings > Memory screen).",
+  "icon": "Brain",
+  "version": "1.0.0",
+  "tab": { "hidden": true },
+  "entry": "dist/index.js",
+  "api": "plugin_api.py"
+}

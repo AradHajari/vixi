@@ -1,0 +1,82 @@
+{
+  "nav": "Coding-Agenten",
+  "title": "Coding-Agenten und Abos",
+  "lead": "Lege fest, welche Coding-Agenten Vixi nutzen darf und mit welchem Abo. Vixi sieht nie deine Passwörter oder Anmelde-Tokens.",
+  "loadError": "Deine Coding-Agenten konnten nicht gesucht werden. Prüfe, ob dein Computer an und verbunden ist, und versuche es dann erneut.",
+  "empty": {
+    "title": "Kein Computer verbunden",
+    "body": "Verbinde einen Computer, damit Vixi die darauf installierten Coding-Agenten finden kann.",
+    "action": "Computer verbinden"
+  },
+  "state": {
+    "working": "Funktioniert",
+    "unverified": "Noch nicht getestet",
+    "checking": "Wird getestet…",
+    "failed": "Test fehlgeschlagen",
+    "needs_login": "Nicht verbunden",
+    "missing": "Nicht installiert",
+    "off": "Aus"
+  },
+  "via": {
+    "apiKey": "API-Schlüssel",
+    "plan": "{plan}-Abo",
+    "subscription": "Dein Abo"
+  },
+  "foundOn": "auf {computer}",
+  "missing": "Auf deinem Computer nicht gefunden. Installiere es und öffne diesen Bildschirm dann erneut.",
+  "missingHint": "Auf deinem Computer nicht gefunden. So installierst du es: {hint}",
+  "testOk": "Test bestanden in {s} s",
+  "allow": "Vixi darf {agent} nutzen",
+  "connect": "Verbinden",
+  "connecting": "Warte auf deine Anmeldung…",
+  "connectHint": "Öffnet die eigene Anmeldung von {agent} in deinem Browser. Vixi sieht nie dein Passwort oder Token.",
+  "connectingHint": "Schließe die Anmeldung bei {agent} in deinem Browser ab. Dieser Bildschirm aktualisiert sich von selbst.",
+  "connectHintTerminal": "Öffnet ein Terminal-Fenster auf deinem Computer, damit du dich bei {agent} anmelden kannst. Vixi sieht nie dein Passwort oder Token.",
+  "connectingHintTerminal": "Schließe die Anmeldung bei {agent} im Terminal-Fenster ab. Dieser Bildschirm aktualisiert sich von selbst.",
+  "connectTimeout": "Die Anmeldung bei {agent} wurde nicht abgeschlossen. Tippe auf Verbinden, um es erneut zu versuchen.",
+  "connectFailed": "Die Anmeldung bei {agent} konnte nicht gestartet werden. Öffne {agent} einmal in einem Terminal, melde dich dort an, komm dann zurück und tippe auf Testen.",
+  "useKey": "Stattdessen einen API-Schlüssel verwenden",
+  "key": {
+    "label": "API-Schlüssel",
+    "placeholder": "Schlüssel einfügen",
+    "save": "Prüfen und speichern",
+    "bad": "Dieser Schlüssel hat nicht funktioniert. Prüfe ihn und füge ihn erneut ein.",
+    "hint": "Wird im Schlüsselbund (Keychain) deines Computers gespeichert und nur für {agent} verwendet.",
+    "remove": "Schlüssel entfernen",
+    "saving": "Wird gespeichert …",
+    "verifying": "Schlüssel wird geprüft …",
+    "desktopOnly": "API-Schlüssel werden auf deinem Computer gespeichert, nicht im Browser. Öffne die Vixi-Desktop-App, gehe zu Einstellungen > Coding-Agenten und füge dort deinen {agent}-Schlüssel hinzu.",
+    "openDesktop": "Vixi-Desktop-App öffnen",
+    "noDesktop": "Die Desktop-App hat sich nicht geöffnet.",
+    "download": "Herunterladen"
+  },
+  "cancel": "Abbrechen",
+  "test": "Testen",
+  "testAgain": "Erneut testen",
+  "testing": "Eine winzige Testnachricht wird gesendet…",
+  "testFailed": "Die Testnachricht wurde nicht beantwortet. Prüfe die Anmeldung und tippe dann erneut auf Testen.",
+  "usage": {
+    "title": "Nutzung",
+    "window5h": "5-Stunden-Limit",
+    "window7d": "Wochenlimit",
+    "windowOther": "Nutzungslimit",
+    "used": "{pct} % verbraucht",
+    "resets": "wird {when} zurückgesetzt",
+    "tokens": "{n} Tokens",
+    "notReported": "{agent} meldet seine Nutzung nicht.",
+    "notReportedShort": "Nicht gemeldet",
+    "counted": "Vixi hat diesen Monat {n} Tokens gezählt.",
+    "session": "Heute",
+    "week": "Diese Woche",
+    "month": "Dieser Monat",
+    "byProject": "Nach Projekt",
+    "synced": "Aktualisiert {when}"
+  },
+  "project": {
+    "allow": "{agent} in diesem Projekt erlauben",
+    "offInSettings": "In den Einstellungen aus",
+    "notConnected": "Noch nicht verbunden",
+    "hint": "Ein ausgeschalteter Agent wird in diesem Projekt nie verwendet.",
+    "manage": "Agenten einrichten"
+  }
+}

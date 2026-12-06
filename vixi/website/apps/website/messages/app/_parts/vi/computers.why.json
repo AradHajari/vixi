@@ -1,0 +1,12 @@
+{
+  "needs_app": "Không thể chạy Vixi: cần ứng dụng Vixi AI.",
+  "no_sandbox": "Không thể chạy Vixi: máy tính này không có sandbox.",
+  "disabled": "Không thể chạy Vixi: đã tắt trong cài đặt của máy.",
+  "stale": "Hiện không thể chạy Vixi: thông tin của máy đã cũ.",
+  "low_battery": "Hiện không thể chạy Vixi: pin yếu.",
+  "thermal": "Hiện không thể chạy Vixi: máy quá nóng.",
+  "crash_loop": "Hiện không thể chạy Vixi: máy liên tục dừng. Sẽ thử lại sớm.",
+  "other": "Hiện không thể chạy Vixi.",
+  "empty": "Vixi chạy trên đám mây. Hãy kết nối một máy tính để chạy Vixi trên đó.",
+  "allOffline": "Vixi chạy trên đám mây khi các máy tính của bạn ngoại tuyến."
+}

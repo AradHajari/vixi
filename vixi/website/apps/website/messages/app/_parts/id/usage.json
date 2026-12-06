@@ -1,0 +1,120 @@
+{
+  "title": "Penggunaan",
+  "description": "Biaya Vixi Anda, menurut jenis pekerjaan, hari, dan chat. Biaya diperkirakan dari penggunaan yang tepat dengan harga resmi.",
+  "scope": {
+    "label": "Penggunaan siapa",
+    "me": "Saya",
+    "org": "Organisasi"
+  },
+  "range": {
+    "label": "Rentang waktu",
+    "period": "Periode tagihan ini",
+    "7d": "7 hari terakhir",
+    "30d": "30 hari terakhir",
+    "90d": "90 hari terakhir",
+    "this_month": "Bulan ini",
+    "last_month": "Bulan lalu"
+  },
+  "kpi": {
+    "total": "Total biaya",
+    "requests": "Permintaan",
+    "tokens": "Token",
+    "images": "Gambar",
+    "up": "Naik {pct}% dari periode sebelumnya",
+    "down": "Turun {pct}% dari periode sebelumnya",
+    "same": "Sama dengan periode sebelumnya",
+    "noPrev": "Belum ada yang bisa dibandingkan"
+  },
+  "daily": {
+    "title": "Biaya per hari",
+    "chartLabel": "Biaya per hari selama {days} hari, total {total}",
+    "hover": "{date}: {cost} · {requests} permintaan",
+    "peak": "Hari tertinggi {cost}",
+    "today": "Hari ini",
+    "none": "Belum ada penggunaan di rentang ini."
+  },
+  "byType": {
+    "title": "Menurut jenis pekerjaan",
+    "notMetered": "Belum diukur"
+  },
+  "category": {
+    "chat": "Chat",
+    "helpers": "Asisten dan tim",
+    "automations": "Otomatisasi",
+    "browser": "Browser",
+    "tools": "Alat berbayar dan konektor",
+    "files": "File, pencarian, dan memori",
+    "voice": "Suara",
+    "images": "Gambar",
+    "other": "Lainnya"
+  },
+  "byTier": {
+    "title": "Menurut tingkat kecerdasan",
+    "none": "Tidak ada yang dipakai di rentang ini."
+  },
+  "tier": {
+    "smart": "Terbaik",
+    "fast": "Cepat",
+    "image": "Pembuatan gambar",
+    "embed": "Pengindeksan pencarian dan memori",
+    "other": "Lainnya"
+  },
+  "top": {
+    "chats": "Chat teratas",
+    "automations": "Otomatisasi teratas",
+    "untitled": "Chat tanpa judul atau sudah dihapus",
+    "untitledAutomation": "Otomatisasi",
+    "requests": "{count, plural, one {# permintaan} other {# permintaan}}",
+    "none": "Belum ada."
+  },
+  "members": {
+    "title": "Orang",
+    "description": "Semua orang di organisasi Anda, dari yang paling mahal. Buka seseorang untuk melihat rinciannya.",
+    "teammate": "Rekan tim AI",
+    "back": "Semua orang",
+    "viewing": "Penggunaan {name}",
+    "share": "{pct}% dari total"
+  },
+  "detail": {
+    "title": "Detail",
+    "description": "Satu baris per hari, jenis pekerjaan, model, dan chat.",
+    "more": "Tampilkan lagi",
+    "export": "Ekspor CSV",
+    "empty": "Tidak ada baris di rentang ini.",
+    "helpers": "Asisten di {title}",
+    "helpersUntitled": "Asisten",
+    "noItem": "—",
+    "col": {
+      "date": "Tanggal",
+      "member": "Orang",
+      "type": "Jenis pekerjaan",
+      "item": "Chat atau otomatisasi",
+      "tier": "Model",
+      "requests": "Permintaan",
+      "inputTokens": "Token input",
+      "outputTokens": "Token output",
+      "cacheRead": "Token cache dibaca",
+      "cacheWrite": "Token cache ditulis",
+      "units": "Gambar",
+      "cost": "Biaya"
+    }
+  },
+  "updated": "Diperbarui {when}.",
+  "notMeteredNote": "Browser, alat berbayar, dan suara belum diukur, jadi tidak menampilkan biaya.",
+  "error": "Kami tidak dapat memuat penggunaan Anda.",
+  "retry": "Coba lagi",
+  "allowance": {
+    "title": "Jatah hari ini",
+    "left": "Sisa {pct}%",
+    "reached": "Habis untuk hari ini",
+    "amountLeft": "Sisa {left} dari {limit}",
+    "reachedAmount": "Seluruh {limit} hari ini sudah terpakai",
+    "usedToday": "Sisa {pct}% · {used} terpakai hari ini",
+    "resetsAt": "Direset pukul {time} ({relative})",
+    "counts": "Setiap permintaan AI dihitung: chat, pembantu dan tim, otomatisasi, gambar, serta pencarian dan memori.",
+    "notCounted": "Penggunaan browser dan suara tidak dihitung.",
+    "resetsDaily": "Diatur ulang setiap hari pukul 00.00 UTC",
+    "upgrade": "Dapatkan jatah lebih besar"
+  },
+  "period": "{from} sampai {to}"
+}

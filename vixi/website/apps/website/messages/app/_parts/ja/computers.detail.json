@@ -1,0 +1,12 @@
+{
+  "offline": "{name} はスリープ中か未接続です。起こすか、そのコンピュータで Vixi AI アプリを開いてください。",
+  "online": "{name} は接続されています。ここから操作するには、そのコンピュータの Vixi AI アプリを更新してください。",
+  "stopped": "操作は停止中です。Mac の Vixi AI アプリでもう一度オンにしてください。",
+  "not_set_up": "Mac で Vixi AI アプリを開き、コンピュータ操作の設定を完了してください。",
+  "needs_permission": "macOS にはまだ次が必要です: {missing}。Mac で Vixi AI > Computer を開いてください。",
+  "no_apps": "Mac の Vixi AI > Computer で、Vixi が使えるアプリを選んでください。",
+  "files_only": "この {platform} はファイルとコマンドを実行できます。{system} での画面操作はまだ使えません。",
+  "ready_asks": "Vixi は操作のたびに確認します。どのデバイスからでも承認できます。",
+  "ready_auto": "この Mac では承認がオフです: Vixi は確認せずに操作します。",
+  "files_only_app": "この Mac はファイルとコマンドを実行できます。画面操作には Vixi AI アプリが必要です。"
+}

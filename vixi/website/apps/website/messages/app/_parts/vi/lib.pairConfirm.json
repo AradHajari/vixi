@@ -1,0 +1,9 @@
+{
+  "browser": "Cho phép trình duyệt “{name}” ({os}) dùng Vixi AI của bạn?\n\nChỉ tiếp tục nếu bạn vừa tự bắt đầu việc này trên trình duyệt của mình.",
+  "computer": "Cho phép máy tính “{name}” ({os}) dùng Vixi AI của bạn?\n\nChỉ tiếp tục nếu bạn vừa tự bắt đầu việc này trên máy tính của mình.",
+  "allow": "Cho phép",
+  "requester": "Yêu cầu từ {from}.",
+  "app": "Ứng dụng Vixi AI",
+  "cli": "Dòng lệnh Vixi",
+  "codeInvalid": "Mã đó không dùng được. Hãy kiểm tra và thử lại."
+}

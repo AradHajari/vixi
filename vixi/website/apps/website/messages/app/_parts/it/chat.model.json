@@ -1,0 +1,21 @@
+{
+  "label": "Modello",
+  "triggerTitle": "Modello: quale intelligenza risponde in questa chat",
+  "pillLabel": "Modello in questa chat: {tier}",
+  "thisChat": "Questa chat",
+  "default": "Predefinito",
+  "defaultHint": "Ragiona a livello medio: risposte accurate ed equilibrate.",
+  "tier": {
+    "smart": "Migliore",
+    "fast": "Veloce"
+  },
+  "desc": {
+    "smart": "Ragiona al massimo: le risposte più approfondite per scrittura, codice e domande difficili.",
+    "fast": "Ragiona poco: le risposte più rapide."
+  },
+  "locked": "Incluso nei piani a pagamento. Vedi i piani",
+  "keepsHistory": "Cambiare modello mantiene la cronologia di questa chat.",
+  "saving": "Salvataggio",
+  "changeFailed": "Impossibile cambiare modello: {error}",
+  "helperTier": "Questo assistente usa il modello {tier}"
+}

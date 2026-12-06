@@ -1,0 +1,5 @@
+{
+  "steps": "{count, plural, one {# kurulum adımı} other {# kurulum adımı}}",
+  "show": "Kurulum adımlarını göster",
+  "hide": "Kurulum adımlarını gizle"
+}

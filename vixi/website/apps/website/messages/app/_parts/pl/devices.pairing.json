@@ -1,0 +1,12 @@
+{
+  "remove": "Usuń",
+  "removeTitle": "Usunąć {name}?",
+  "removeBody": "Zatrzyma się od razu. Sparuj go ponownie, aby go używać.",
+  "removed": "Usunięto {name}",
+  "replaceIntro": "Albo zastąp komputer, którego już nie używasz:",
+  "replace": "Zastąp {name}",
+  "replaceTitle": "Zastąpić {name}?",
+  "replaceBody": "{name} zatrzyma się od razu. Sparuj go ponownie, aby go używać.",
+  "replaced": "Usunięto {old}. {name} jest połączony.",
+  "limitWho": "{name} chce się połączyć. Twój plan ma miejsce na {count, plural, one {# komputer} few {# komputery} many {# komputerów} other {# komputera}}."
+}

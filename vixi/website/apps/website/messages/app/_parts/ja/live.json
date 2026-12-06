@@ -1,0 +1,73 @@
+{
+  "title": "ライブ",
+  "paneLabel": "ライブ画面",
+  "live": "ライブ",
+  "idle": "待機中",
+  "offline": "オフライン",
+  "count": "{count, plural, other {# 画面}}",
+  "fullscreen": "全画面",
+  "exitFullscreen": "全画面を終了",
+  "allScreens": "すべての画面",
+  "focus": "{name} を大きく表示",
+  "pick": "{name} を表示",
+  "agent": "Vixi",
+  "connecting": "{name} に接続中…",
+  "waiting": "Vixi を待っています",
+  "cloudBrowser": "クラウドブラウザ",
+  "browserFallback": "ブラウザのタブ",
+  "screenOf": "{name} の画面",
+  "state": {
+    "offlineTitle": "{name} はオフラインです",
+    "offlineBody": "オンラインに戻るとすぐに画面が表示されます。",
+    "unsupportedTitle": "{name} ではライブビューを利用できません",
+    "unsupportedBody": "ここで見るには、そのコンピューターの Vixi をアップデートし、画面収録を許可してください。",
+    "offTitle": "{name} のライブビューはオフです",
+    "offBody": "ここで見るには、そのコンピューターの Vixi 設定でライブビューをオンにしてください。",
+    "failedTitle": "{name} の画面をまだ表示できません",
+    "failedBody": "そのコンピューターで Vixi に画面収録の許可が必要です（Vixi AI > コンピューター > 権限）。再試行しています…",
+    "recordingTitle": "Vixi AIの画面収録がオフです",
+    "recordingBody": "システム設定 > プライバシーとセキュリティで、Vixi AIの画面収録を許可してください。"
+  },
+  "empty": {
+    "title": "Vixi の作業を見る",
+    "body": "メッセージ欄の下にあるデバイスメニューから、このチャットにコンピューターを接続しましょう。Vixi が使うたびに、その画面がここにライブで表示されます。",
+    "cta": "コンピューターを接続",
+    "idleTitle": "今は見るものがありません",
+    "idleBody": "Vixiが作業している間、ページや画面がここに表示されます。Vixiが開いたページは開いたまま残ります。"
+  },
+  "steer": {
+    "hint": "引き継ぐと、このブラウザーで自分でクリックや入力ができます。",
+    "takeOver": "操作を引き継ぐ",
+    "you": "あなたが操作中です",
+    "handBack": "Vixi に操作を戻す",
+    "back": "戻る",
+    "forward": "進む",
+    "reload": "再読み込み",
+    "address": "アドレス",
+    "type": "ページに入力",
+    "send": "入力",
+    "enter": "リターン",
+    "failed": "うまくいきませんでした。もう一度お試しください。",
+    "leftOpen": "Vixiがこのページを開いたままにしました。",
+    "openPage": "ページを開く",
+    "computerHint": "引き継ぐと Vixi を一時停止して、このコンピューターを自分で使えます。",
+    "showApp": "アプリを表示",
+    "showAppNamed": "{app} を表示"
+  },
+  "stale": {
+    "reconnecting": "再接続中…",
+    "lastSeenSeconds": "最終確認: {n} 秒前",
+    "lastSeen": "最終確認: {when}"
+  },
+  "paused": {
+    "background": "Safari で Vixi のタブはバックグラウンドにあります。最後の表示を見せています。"
+  },
+  "kind": {
+    "browser": "ブラウザー",
+    "computer": "コンピューター"
+  },
+  "cursor": {
+    "still": "まだ作業中…",
+    "working": "作業中…"
+  }
+}

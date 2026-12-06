@@ -1,0 +1,16 @@
+{
+  "manage": "Sites beheren",
+  "title": "Opgeslagen aanmeldingen",
+  "description": "De websites waar Vixi voor jou kan aanmelden en hoe je bij elk ervan aanmeldt.",
+  "close": "Sluiten",
+  "add": "Site toevoegen",
+  "empty": "Nog geen sites. Voeg er een toe, of Vixi biedt aan een aanmelding op te slaan wanneer het die nodig heeft.",
+  "methodPassword": "Wachtwoord",
+  "methodSocial": "Aangemeld met {provider}",
+  "methodBrowser": "Aangemeld in de browser",
+  "signInAgain": "Opnieuw aanmelden",
+  "signInAgainPrompt": "Open {site} in de browser en geef me de pagina zodat ik zelf kan aanmelden.",
+  "remove": "Verwijderen",
+  "removeLabel": "{site} verwijderen",
+  "removed": "{site} verwijderd"
+}

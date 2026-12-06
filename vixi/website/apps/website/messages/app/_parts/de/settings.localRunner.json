@@ -1,0 +1,19 @@
+{
+  "title": "Dieser Computer",
+  "runHere": "Vixi auf diesem Computer ausführen",
+  "hint": "Solange dieser Computer an ist, arbeitet Vixi hier statt in der Cloud. Wenn er schläft, macht die Cloud dort weiter, wo er aufgehört hat.",
+  "state": {
+    "off": "Aus. Vixi läuft in der Cloud.",
+    "preparing": "Wird vorbereitet…",
+    "claiming": "Vixi wird auf diesen Computer verschoben…",
+    "starting": "Vixi wird auf diesen Computer verschoben…",
+    "running": "Läuft auf diesem Computer.",
+    "waiting": "Vixi beendet gerade etwas in der Cloud. Danach wechselt es hierher.",
+    "stopping": "Vixi wird zurück in die Cloud verschoben…",
+    "error": "Vorerst in der Cloud ({detail}).",
+    "unavailable": "Starte den Vixi AI Helfer auf diesem Computer, um das zu nutzen.",
+    "standby": "Ein anderer deiner Computer führt Vixi aus. Dieser hilft mit, indem er Helfer ausführt."
+  },
+  "prefer": "Diesen Computer bevorzugen",
+  "preferHint": "Wenn mehrere deiner Computer an sind, läuft Vixi auf diesem."
+}

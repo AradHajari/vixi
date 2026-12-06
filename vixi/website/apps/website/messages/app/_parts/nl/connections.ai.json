@@ -1,0 +1,20 @@
+{
+  "title": "AI-abonnementen",
+  "lead": "Gebruik je Claude-, Codex-, Cursor-, OpenCode- en Antigravity-abonnementen vanuit elke chat",
+  "connectedCount": "{connected} van {total} verbonden",
+  "needsComputer": "Vereist een computer",
+  "pairComputer": "Computer koppelen",
+  "notInstalled": "Niet geïnstalleerd",
+  "howInstall": "Hoe te installeren",
+  "signInNeeded": "Geïnstalleerd, inloggen",
+  "connect": "Verbinden",
+  "reconnect": "Opnieuw verbinden",
+  "failed": "Test mislukt",
+  "off": "Uit",
+  "connectedVia": "Verbonden · {how}",
+  "signedInUntested": "Ingelogd · {how} · nog niet getest",
+  "viaPlan": "{plan}-abonnement",
+  "viaKey": "API-sleutel",
+  "viaSubscription": "Je abonnement",
+  "inConnections": "Openen in Verbindingen"
+}

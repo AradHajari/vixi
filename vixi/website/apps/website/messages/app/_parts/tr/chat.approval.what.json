@@ -1,0 +1,18 @@
+{
+  "deleteAt": "{target} öğesini sil",
+  "delete": "Dosyaları sil",
+  "discardChanges": "Kaydedilmemiş değişiklikleri at",
+  "forcePush": "Uzak geçmişin üzerine yaz (force push)",
+  "deleteBranch": "Bir git dalını sil",
+  "dropData": "Veritabanı verilerini sil",
+  "eraseDisk": "Bir diski sil",
+  "install": "{target} yükle",
+  "uninstall": "Yazılımı kaldır",
+  "upload": "{target} adresine yükle",
+  "runRemoteScript": "İnternetten bir betik çalıştır",
+  "stopProcess": "Çalışan programları veya hizmetleri durdur",
+  "changePermissions": "Dosya izinlerini değiştir",
+  "changeSystemFile": "Bir sistem veya oturum açma dosyasını değiştir",
+  "sendAsYou": "Senin adına mesaj gönder",
+  "changeInstructions": "{target} düzenle"
+}

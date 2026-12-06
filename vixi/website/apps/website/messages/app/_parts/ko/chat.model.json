@@ -1,0 +1,21 @@
+{
+  "label": "모델",
+  "triggerTitle": "모델: 이 채팅에서 답하는 지능",
+  "pillLabel": "이 채팅의 모델: {tier}",
+  "thisChat": "이 채팅",
+  "default": "기본값",
+  "defaultHint": "적당히 생각해요: 신중하고 균형 잡힌 답변.",
+  "tier": {
+    "smart": "최상",
+    "fast": "빠름"
+  },
+  "desc": {
+    "smart": "가장 깊이 생각해요: 글쓰기, 코드, 어려운 질문을 위한 가장 깊은 답변.",
+    "fast": "조금 생각해요: 가장 빠른 답변."
+  },
+  "locked": "유료 요금제에 포함됩니다. 요금제 보기",
+  "keepsHistory": "바꿔도 이 채팅의 기록은 유지됩니다.",
+  "saving": "저장 중",
+  "changeFailed": "모델을 변경하지 못했습니다: {error}",
+  "helperTier": "이 도우미는 {tier} 모델을 사용합니다"
+}

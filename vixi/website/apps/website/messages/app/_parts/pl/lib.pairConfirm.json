@@ -1,0 +1,9 @@
+{
+  "browser": "Zezwolić przeglądarce „{name}” ({os}) na używanie twojego Vixi AI?\n\nKontynuuj tylko wtedy, gdy właśnie uruchomiono to w swojej przeglądarce.",
+  "computer": "Zezwolić komputerowi „{name}” ({os}) na używanie twojego Vixi AI?\n\nKontynuuj tylko wtedy, gdy właśnie uruchomiono to na swoim komputerze.",
+  "allow": "Zezwól",
+  "requester": "Prośba z {from}.",
+  "app": "Aplikacja Vixi AI",
+  "cli": "Wiersz poleceń Vixi",
+  "codeInvalid": "Ten kod nie zadziałał. Sprawdź go i spróbuj ponownie."
+}

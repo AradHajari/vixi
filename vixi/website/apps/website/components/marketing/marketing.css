@@ -1,0 +1,267 @@
+/*
+  The marketing layer: what the public site adds on top of the design system (packages/ui/src/styles/system.css).
+  One type scale, one section rhythm, one card, the system buttons, and the site's motion (reveal on enter, the
+  pinned story, scroll-linked accents, the living mascot). Shapes, depth and timing come from the system tokens:
+  radii --r-*, depth --e-*, times --t-*, curves --ease-*. Nothing here invents a new one.
+
+  Motion rules: transform and opacity only, nothing that blocks or hijacks scrolling, space is always reserved, and
+  everything is off under prefers-reduced-motion (the final state shows at once).
+*/
+
+/* Pin Tailwind's full layer order: this sheet can load before globals.css (see packages/ui/src/styles/layer-order.test.ts). */
+@layer properties, theme, base, components, utilities;
+
+/* ── 1. Type scale and rhythm ──────────────────────────────────────────────────────────────────────────────────
+   Four display sizes, one lead, one body. Every page uses these classes; a page never sets its own heading size. */
+@layer components {
+  .display-1 { font-family: var(--font-display); font-weight: 650; font-size: clamp(40px, 6.2vw, 80px); line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
+  .display-2 { font-family: var(--font-display); font-weight: 650; font-size: clamp(30px, 4.2vw, 56px); line-height: 1.07; letter-spacing: -0.03em; text-wrap: balance; }
+  .display-3 { font-family: var(--font-display); font-weight: 650; font-size: clamp(20px, 2vw, 28px); line-height: 1.18; letter-spacing: -0.022em; text-wrap: balance; }
+  .lead { font-size: clamp(17px, 1.55vw, 21px); line-height: 1.45; letter-spacing: -0.011em; color: var(--muted); text-wrap: pretty; }
+  .body-lg { font-size: 17px; line-height: 1.55; letter-spacing: -0.008em; }
+  /* The small line above a title. Quiet on purpose: iris is for links and focus. */
+  .eyebrow { font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -0.003em; color: var(--muted); }
+
+  /* Page widths: wide 1200 (most sections), text 980 (reading pages, FAQ). */
+  .container-wide { width: 100%; max-width: calc(1200px + 2 * var(--gutter, 16px)); margin-inline: auto; padding-inline: var(--gutter, 16px); }
+  .container-text { width: 100%; max-width: calc(980px + 2 * var(--gutter, 16px)); margin-inline: auto; padding-inline: var(--gutter, 16px); }
+  .section { padding-block: clamp(72px, 9vw, 136px); }
+  .section-tight { padding-block: clamp(48px, 6vw, 88px); }
+
+  /* The one marketing card: a large calm surface. On paper it is mist; on mist it is paper with a hairline. */
+  .m-card, .lp-card, .lp-card-mist, .media-card { border-radius: var(--r-2xl); }
+  .m-card { background: var(--mist); }
+  .m-card-paper { background: var(--paper); box-shadow: inset 0 0 0 1px var(--hairline); }
+  [data-theme="dark"] .m-card-paper { background: var(--mist); }
+  .lp-card { box-shadow: inset 0 0 0 1px var(--hairline); }
+
+  /* Marketing CTAs are the system buttons (.btn .btn-primary/.btn-secondary .btn-lg). Long translated labels may wrap
+     on phones instead of pushing the page sideways. */
+  @media (max-width: 480px) {
+    main .btn-lg { white-space: normal; text-align: center; text-wrap: balance; line-height: 1.25; padding-block: 10px; max-width: 100%; }
+  }
+  .btn .chev { transition: transform var(--t-2) var(--ease-out); }
+  .btn:hover .chev { transform: translateX(2px); }
+  [dir="rtl"] .btn:hover .chev { transform: translateX(-2px); }
+
+  /* "Learn more ›": a text link in the accent colour with a 44 px target (padding cancelled by the margin). */
+  .link-more { display: inline-flex; align-items: center; gap: 0.2em; min-height: 44px; padding-block: 9px; margin-block: -9px; color: var(--accent); font-weight: 500; letter-spacing: -0.01em; }
+  .link-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .link-more .chev { display: inline-block; transition: transform var(--t-2) var(--ease-out); }
+  .link-more:hover .chev { transform: translateX(2px); }
+  [dir="rtl"] .link-more:hover .chev { transform: translateX(-2px); }
+
+  /* Drawn check for feature lists: the stroke draws once when the list is revealed. */
+  .m-check { flex: none; width: 18px; height: 18px; color: var(--text); }
+  .m-check path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+
+/* Plan cards (personal, work, school): one look. Equal height in a row; the recommended plan has an ink outline. */
+@layer components {
+  .plan { position: relative; display: flex; flex-direction: column; height: 100%; padding: 28px; border-radius: var(--r-2xl); background: var(--paper); box-shadow: inset 0 0 0 1px var(--hairline); }
+  [data-theme="dark"] .plan { background: var(--mist); }
+  .plan[data-featured] { box-shadow: inset 0 0 0 2px var(--text); }
+  .plan[data-quiet] { background: var(--mist); box-shadow: none; }
+  @media (min-width: 640px) { .plan { padding: 32px; } }
+  .plan-name { font-family: var(--font-display); font-size: 24px; line-height: 28px; font-weight: 650; letter-spacing: -0.022em; color: var(--text); }
+  .plan-line { margin-top: 6px; min-height: 44px; font-size: 15px; line-height: 22px; color: var(--muted); text-wrap: pretty; }
+  .plan-price-box { margin-block: 20px 24px; min-height: 76px; }
+  .plan-price { font-family: var(--font-display); font-size: 44px; line-height: 48px; font-weight: 650; letter-spacing: -0.04em; color: var(--text); font-variant-numeric: tabular-nums; }
+  .plan-unit { font-size: 14px; color: var(--muted); }
+  .plan-note { margin-top: 4px; font-size: 13px; line-height: 18px; color: var(--muted); }
+  .plan-sub { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text); }
+  .plan-list { display: grid; gap: 12px; margin-top: 16px; font-size: 15px; line-height: 22px; color: var(--text); }
+  .plan-list > li { display: flex; gap: 10px; }
+  .plan .seg-opt > span, .seg-opt > .text-success-text { margin-inline-start: 2px; }
+}
+
+/* ── 2. Header ─────────────────────────────────────────────────────────────────────────────────────────────────
+   Clear over the top of the page; after a few pixels of scroll it gains blurred paper and a hairline. Height never
+   changes, so nothing below it moves. */
+.site-bar { background: transparent; box-shadow: 0 1px 0 transparent; transition: background-color var(--t-2) ease, box-shadow var(--t-2) ease; }
+.site-bar[data-scrolled="true"] {
+  background: var(--header-bg); box-shadow: 0 1px 0 var(--hairline);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5);
+}
+.site-bar[data-solid="true"] { background: var(--paper); box-shadow: 0 1px 0 transparent; }
+.site-bar[data-flyout="true"] { background: var(--mm-bg); box-shadow: 0 1px 0 transparent; }
+.site-bar[data-tone="dark"][data-scrolled="true"] { background: rgb(11 11 16 / 0.72); }
+.site-burger path { transform-origin: center; transform-box: fill-box; transition: transform var(--t-3) var(--ease-out); }
+.site-burger[aria-expanded="true"] path:first-child { transform: translateY(3.5px) rotate(45deg); }
+.site-burger[aria-expanded="true"] path:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+
+/* Footer */
+.site-foot-link { display: flex; align-items: center; min-height: 44px; color: var(--muted); transition: color var(--t-1) ease; }
+.site-foot-link:hover { color: var(--text); }
+
+/* Language list: a system .menu in two columns. */
+.lang-menu { position: absolute; width: min(360px, calc(100vw - 32px)); }
+.lang-menu[data-place="header"] { inset-inline-end: 0; top: calc(100% + 8px); transform-origin: top right; }
+.lang-menu[data-place="footer"] { inset-inline-start: 0; bottom: calc(100% + 8px); transform-origin: bottom left; }
+@media (min-width: 640px) { .lang-menu[data-place="footer"] { inset-inline: auto 0; transform-origin: bottom right; } [dir="rtl"] .lang-menu[data-place="footer"] { transform-origin: bottom left; } }
+[dir="rtl"] .lang-menu[data-place="header"] { transform-origin: top left; }
+[dir="rtl"] .lang-menu[data-place="footer"] { transform-origin: bottom right; }
+@media (max-width: 639.98px) {
+  .lang-menu[data-place="header"] { position: fixed; inset-inline: 16px; top: 60px; width: auto; }
+}
+.lang-menu[data-state="open"] { visibility: visible; }
+.lang-menu[data-state="closed"] { visibility: hidden; transition: opacity var(--t-1) var(--ease-in), transform var(--t-1) var(--ease-in), visibility 0s linear var(--t-1); }
+
+/* ── 3. Reveal on enter ────────────────────────────────────────────────────────────────────────────────────────
+   Rise 12 px and fade, once, a little before the element enters. .reveal-inner keeps its own box painted and brings
+   its children in one after another (60 ms apart). Hidden only when JS runs (html.js). */
+.js .reveal, .js .reveal-inner > * {
+  opacity: 0; transform: translate3d(0, 12px, 0);
+  transition: opacity var(--t-4) var(--ease-out), transform var(--t-4) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js .reveal.is-in, .js .reveal-inner.is-in > * { opacity: 1; transform: none; }
+.js .reveal-inner.is-in > :nth-child(2) { transition-delay: calc(var(--reveal-delay, 0ms) + 60ms); }
+.js .reveal-inner.is-in > :nth-child(3) { transition-delay: calc(var(--reveal-delay, 0ms) + 120ms); }
+.js .reveal-inner.is-in > :nth-child(4) { transition-delay: calc(var(--reveal-delay, 0ms) + 180ms); }
+.js .reveal-inner.is-in > :nth-child(5) { transition-delay: calc(var(--reveal-delay, 0ms) + 240ms); }
+.js .reveal-inner.is-in > :nth-child(n + 6) { transition-delay: calc(var(--reveal-delay, 0ms) + 300ms); }
+/* Checks inside a revealed block draw after it has arrived. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal:not(.is-in) .m-check path, .js .reveal-inner:not(.is-in) .m-check path { stroke-dashoffset: 1; }
+  .m-check path { transition: stroke-dashoffset var(--t-4) var(--ease-out) calc(240ms + var(--i, 0) * 60ms); }
+}
+
+/* One-shot entrances for a single element above the fold (page titles on sub pages): the system keyframes. */
+.animate-rise { animation: vx-rise var(--t-4) var(--ease-out) both; }
+.animate-fade { animation: vx-fade var(--t-4) var(--ease-out) both; }
+
+/* Page-load entrance for the first screen (hero text): children rise in order. No JS needed. */
+@keyframes m-enter { from { opacity: 0; transform: translate3d(0, 12px, 0); } }
+.m-enter > * { animation: m-enter var(--t-4) var(--ease-out) both; animation-delay: calc(var(--i, 0) * 70ms + 60ms); }
+.m-enter > :nth-child(2) { --i: 1; } .m-enter > :nth-child(3) { --i: 2; } .m-enter > :nth-child(4) { --i: 3; } .m-enter > :nth-child(5) { --i: 4; } .m-enter > :nth-child(n + 6) { --i: 5; }
+/* The headline is the largest paint on the page: it never starts hidden. */
+.m-enter > .m-enter-skip { animation: none; }
+
+/* FAQ rows (native <details>): the plus turns into a cross; the answer eases open where the browser can size to auto. */
+.m-faq summary { list-style: none; }
+.m-faq summary::-webkit-details-marker { display: none; }
+.m-faq-plus { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--r-full); background: var(--hover); color: var(--text); transition: transform var(--t-3) var(--ease-out), background-color var(--t-1) ease; }
+.m-faq summary:hover .m-faq-plus { background: var(--pressed); }
+.m-faq details[open] .m-faq-plus { transform: rotate(45deg); }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) {
+    .m-faq details { interpolate-size: allow-keywords; }
+    .m-faq details::details-content { height: 0; overflow: clip; opacity: 0; transition: height var(--t-3) var(--ease-out), opacity var(--t-2) ease, content-visibility var(--t-3) allow-discrete; }
+    .m-faq details[open]::details-content { height: auto; opacity: 1; }
+  }
+}
+
+/* Cards that are links: a 2 px lift and level-2 depth. */
+.card-lift { transition: transform var(--t-2) var(--ease-out), box-shadow var(--t-2) var(--ease-out), background-color var(--t-2) ease; }
+@media (hover: hover) {
+  .card-lift:hover { transform: translate3d(0, -2px, 0); box-shadow: var(--e-2); }
+  [data-theme="dark"] .card-lift:hover { box-shadow: var(--e-2); }
+}
+.card-lift:active { transform: scale(0.99); transition-duration: var(--t-1); }
+
+/* ── 4. Scroll-linked accents (progressive: only where scroll timelines exist, never under reduced motion) ─────
+   These follow the scroll position itself, so they cost no JavaScript and never fight the scroll. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Decorative layers drift a few pixels against the scroll. */
+    @keyframes m-drift { from { transform: translate3d(0, var(--drift, 14px), 0); } to { transform: translate3d(0, calc(var(--drift, 14px) * -1), 0); } }
+    .m-drift { animation: m-drift linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+    /* The first screen settles back as you leave it. */
+    @keyframes m-leave { to { opacity: 0.25; transform: translate3d(0, -24px, 0) scale(0.98); } }
+    .m-leave { animation: m-leave linear both; animation-timeline: view(); animation-range: exit 10% exit 90%; }
+    /* A band (the dark section) grows the last few percent to full width as it arrives. */
+    @keyframes m-band { from { transform: scale(0.96); } to { transform: none; } }
+    .m-band { animation: m-band linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; transform-origin: 50% 0; }
+    /* A thin line that fills with the page (under the header). */
+    @keyframes m-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .story-rail-fill { animation: m-progress linear both; animation-timeline: --story; animation-range: contain 0% contain 100%; }
+    .story { view-timeline: --story block; }
+  }
+}
+
+/* ── 5. The pinned story ("How Vixi works") ────────────────────────────────────────────────────────────────────
+   A tall block: the product window stays pinned (position: sticky, no scroll-jacking) while four short steps scroll
+   past; the step nearest the middle of the screen drives the window (data-step on .story, set by one
+   IntersectionObserver). Phones: the window pins under the header and the steps pass below it. */
+.story-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+.story-stage { position: sticky; top: 64px; z-index: 1; padding-block: 12px 16px; background: linear-gradient(var(--story-bg, var(--paper)) 92%, transparent); }
+.story-steps { position: relative; }
+.story-step { display: flex; flex-direction: column; justify-content: center; min-height: 46svh; padding-block: 24px; opacity: 0.3; transition: opacity var(--t-3) var(--ease-out); }
+.story-step[data-on="true"] { opacity: 1; }
+.story-num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-full); background: var(--hover); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); transition: background-color var(--t-2) ease, color var(--t-2) ease; }
+.story-step[data-on="true"] .story-num { background: var(--fill); color: var(--fill-fg); }
+.story-rail { height: 2px; border-radius: var(--r-full); background: var(--hover); overflow: hidden; }
+.story-rail-fill { display: block; height: 100%; background: var(--text); transform-origin: left; transform: scaleX(calc((var(--step, 0) + 1) / 4)); transition: transform var(--t-3) var(--ease-out); }
+[dir="rtl"] .story-rail-fill { transform-origin: right; }
+@media (min-width: 1024px) {
+  .story-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 520px); column-gap: 80px; }
+  .story-stage { grid-column: 2; grid-row: 1; align-self: start; top: max(136px, calc(50vh - 250px)); padding: 0; background: none; }
+  .story-steps { grid-column: 1; grid-row: 1; }
+  .story-step { min-height: 78vh; }
+  .story-step:first-child { min-height: 60vh; justify-content: flex-start; padding-top: 120px; }
+}
+
+/* The product window in the story: the app's own look (paper window, ink bubble, quiet steps, radius-16 card with one
+   ink button, the composer card). Fixed height, so the page never moves while its content changes. */
+.sw { position: relative; display: flex; flex-direction: column; height: 468px; border-radius: var(--r-xl); background: var(--float); box-shadow: var(--e-2); overflow: hidden; }
+[data-theme="dark"] .sw { background: var(--surface-1); }
+@media (min-width: 1024px) { .sw { height: 500px; } }
+.sw-thread { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-start; padding: 4px 16px 12px; overflow: hidden; }
+/* A thread item takes no room until it is shown, so the thread grows like a real chat (the window itself is fixed). */
+.sw-fold { display: grid; grid-template-rows: 1fr; grid-template-columns: minmax(0, 1fr); transition: grid-template-rows var(--t-3) var(--ease-out), opacity var(--t-3) var(--ease-out), transform var(--t-3) var(--ease-out); }
+.sw-fold[data-show="false"] { grid-template-rows: 0fr; opacity: 0; transform: translate3d(0, 10px, 0); }
+.sw-fold > * { min-height: 0; overflow: hidden; }
+.sw-hello { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; padding: 16px; text-align: center; transition: opacity var(--t-3) var(--ease-out), transform var(--t-3) var(--ease-out); }
+.sw-hello[data-show="false"] { opacity: 0; transform: scale(0.96); }
+.sw-bubble { max-width: 86%; padding: 9px 14px; border-radius: var(--r-xl); border-end-end-radius: var(--r-xs); background: var(--bubble); color: var(--bubble-fg); font-size: 15px; line-height: 22px; }
+.sw-steps { display: grid; gap: 2px; }
+.sw-step { display: flex; align-items: center; gap: 8px; min-height: 28px; font-size: 13px; color: var(--muted); transition: opacity var(--t-3) var(--ease-out), transform var(--t-3) var(--ease-out); transition-delay: calc(var(--i, 0) * 420ms + 200ms); }
+.sw-step svg { width: 16px; height: 16px; flex: none; }
+[data-show="false"] .sw-step { opacity: 0; transform: translate3d(0, 6px, 0); transition-delay: 0ms; }
+.sw-step-check path { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset var(--t-3) var(--ease-out) calc(var(--i, 0) * 420ms + 520ms); }
+[data-show="false"] .sw-step-check path { stroke-dashoffset: 1; transition-delay: 0ms; }
+.sw-answer { font-size: 15px; line-height: 23px; color: var(--text); }
+.sw-card { border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--border); overflow: hidden; }
+.sw-card-head { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+.sw-badges { display: grid; flex: none; justify-items: end; }
+.sw-badges > * { grid-area: 1 / 1; transition: opacity var(--t-2) ease, transform var(--t-2) var(--ease-spring); }
+.sw-badges > [data-show="false"] { opacity: 0; transform: scale(0.9); }
+.sw-card-row { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; padding: 0 16px; font-size: 14px; }
+.sw-card-row::before { content: ""; position: absolute; top: 0; inset-inline: 16px 0; height: 1px; background: var(--border); }
+.sw-card-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--border); }
+/* Composer: the same card as the app (paper, radius 24, +, option chip, 32 px send circle). */
+.sw-composer { margin: 0 12px 12px; border-radius: 24px; background: var(--float); box-shadow: var(--e-1), 0 8px 24px -16px rgb(11 11 16 / 0.18); }
+[data-theme="dark"] .sw-composer { background: var(--surface-2); }
+.sw-composer-text { min-height: 44px; padding: 12px 16px 0; font-size: 15px; line-height: 22px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sw-composer-bar { display: flex; align-items: center; gap: 2px; padding: 4px 8px 8px; }
+.sw-send { display: grid; place-items: center; flex: none; width: 32px; height: 32px; margin-inline-start: auto; border-radius: 50%; background: var(--hover); color: var(--faint); transition: background-color var(--t-2) ease, color var(--t-2) ease, transform var(--t-2) var(--ease-spring); }
+.sw-send[data-ready="true"] { background: var(--fill); color: var(--fill-fg); }
+.sw-send svg { width: 16px; height: 16px; }
+.sw-caret { display: inline-block; width: 1.5px; height: 1.1em; margin-inline-start: 1px; vertical-align: -0.18em; background: var(--accent); animation: caret-blink 1s steps(1) infinite; }
+/* The mascot sits on the window's top edge and changes with the step. */
+.sw-vixi { position: absolute; inset-inline-end: 24px; top: 0; transform: translateY(-80%); z-index: 2; pointer-events: none; }
+@media (max-width: 1023.98px) { .sw-vixi { display: none; } }
+
+/* ── 6. Vixi, alive on the site ────────────────────────────────────────────────────────────────────────────────
+   The figure and its states come from @vixi/ui (components/brand/vixi.tsx). The site adds: a look toward the
+   pointer (a few px, on the wrapper, so it composes with the state motion), a peek from a section edge, and a hop
+   when the closing call to action arrives. */
+.vixi-live { display: inline-block; transform: translate3d(calc(var(--look-x, 0) * 6px), calc(var(--look-y, 0) * 4px), 0) rotate(calc(var(--look-x, 0) * 3deg)); transition: transform var(--t-4) var(--ease-out); will-change: transform; }
+.vixi-peek { position: absolute; z-index: 1; pointer-events: none; transform: translate3d(0, 100%, 0); transition: transform var(--t-4) var(--ease-spring); }
+.vixi-peek[data-in="true"] { transform: translate3d(0, 34%, 0); }
+.vixi-peek-clip { position: absolute; inset-inline: 0; bottom: 100%; height: 120px; overflow: hidden; pointer-events: none; }
+
+/* ── 7. Count-up numbers: digits never change width while they run. */
+.m-count { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal, .js .reveal-inner > * { opacity: 1; transform: none; transition: none; }
+  .m-enter > *, .animate-rise, .animate-fade { animation: none; }
+  .link-more .chev, .btn .chev { transition: none; }
+  .vixi-live { transform: none; transition: none; }
+  .vixi-peek { transition: none; }
+  .story-step { opacity: 1; }
+  .sw-caret { animation: none; }
+  .card-lift:hover, .card-lift:active { transform: none; }
+}

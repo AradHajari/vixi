@@ -1,0 +1,11 @@
+{
+  "previews": "Masquer le texte sur l'écran verrouillé",
+  "previewsHint": "Les notifications disent seulement qu'une discussion est terminée ou a besoin de vous, pas son contenu.",
+  "mute": "Mettre cet appareil en sourdine",
+  "muteHint": "Cet appareil ne reçoit aucune notification. Vos autres appareils, si.",
+  "quiet": "Heures calmes",
+  "quietHint": "Pas de son pendant ces heures. Les validations, questions et alertes de sécurité sonnent quand même.",
+  "from": "De",
+  "to": "À",
+  "saveFailed": "Échec de l'enregistrement. Vérifiez votre connexion et réessayez."
+}

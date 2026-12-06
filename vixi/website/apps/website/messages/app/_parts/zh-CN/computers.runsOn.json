@@ -1,0 +1,20 @@
+{
+  "line": "Vixi 运行在：{where}",
+  "cloud": "云端",
+  "aComputer": "一台电脑",
+  "prefer": "优先使用这台电脑",
+  "preferDone": "Vixi 将优先使用这台电脑",
+  "reason": {
+    "best": "你开着的电脑中最合适的一台",
+    "keep": "已经在那里运行",
+    "hysteresis": "已经在那里运行",
+    "legacy_holder": "已经在那里运行",
+    "busy": "那里有任务在运行，结束后再迁移",
+    "preferred": "你设置了优先使用这台电脑",
+    "on_ac": "正在接通电源",
+    "holder_ineligible": "上一台电脑已无法运行",
+    "no_eligible": "你的电脑现在都无法运行",
+    "handoff": "正在迁移到更合适的电脑",
+    "other": "自动选择"
+  }
+}

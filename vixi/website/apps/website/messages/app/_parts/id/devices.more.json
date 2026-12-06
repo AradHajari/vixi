@@ -1,0 +1,11 @@
+{
+  "activeNow": "sekarang",
+  "online": "Online",
+  "offline": "Offline",
+  "offlineSeen": "Offline · terakhir terlihat {when}",
+  "renameTaken": "Perangkat Anda yang lain sudah bernama {name}. Pilih nama lain.",
+  "everywhereConfirm": "Keluar dari Vixi AI di semua perangkat, termasuk yang ini? Komputer dan ekstensi browser Anda juga berhenti dan harus dipasangkan lagi.",
+  "rowMetaNew": "{platform} · ditambahkan {added}",
+  "loadFailed": "Perangkat Anda tidak dapat dimuat saat ini.",
+  "tryAgain": "Coba lagi"
+}

@@ -1,0 +1,19 @@
+{
+  "cloud": "Đám mây Vixi",
+  "computer": "Máy tính",
+  "runsOn": "Chạy trên {name}",
+  "online": "Trực tuyến",
+  "offline": "Ngoại tuyến",
+  "running": "Đang chạy",
+  "runningOn": "Đang chạy trên {name}",
+  "stop": "Dừng",
+  "busyElsewhere": "Cuộc trò chuyện này đang chạy trên {name}. Đang theo dõi tại đây.",
+  "fromDevice": "Từ {name}",
+  "fromThisDevice": "Từ thiết bị này",
+  "fromRemovedDevice": "Từ một thiết bị đã gỡ",
+  "fromRemovedNamed": "Từ {name} (đã gỡ)",
+  "removedName": "{name} (đã gỡ)",
+  "removedHint": "Đã chạy trên {name}, thiết bị này đã bị gỡ khỏi các thiết bị của bạn",
+  "removedNotice": "{name} đã bị gỡ khỏi các thiết bị của bạn, nên Vixi không thể dùng nó trong cuộc trò chuyện này nữa.",
+  "chooseComputer": "Chọn một máy tính"
+}

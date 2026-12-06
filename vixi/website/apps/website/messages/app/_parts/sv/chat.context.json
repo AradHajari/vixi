@@ -1,0 +1,15 @@
+{
+  "summarized": "Tidigare meddelanden sammanfattade",
+  "continued": "Fortsättning på en tidigare chatt",
+  "showSummary": "Visa vad Vixi behöll från de tidigare meddelandena",
+  "hideSummary": "Dölj sammanfattningen",
+  "note": "Vixi utgår nu från den här sammanfattningen. Meddelandena ovan finns kvar här för dig.",
+  "continuedNote": "Den här chatten började med den här sammanfattningen av den förra.",
+  "fallback": "Den är kortare än vanligt den här gången.",
+  "summarizing": "Sammanfattar tidigare meddelanden…",
+  "full": "Den här chatten är för lång för att Vixi ska kunna fortsätta, även efter en sammanfattning. Fortsätt i en ny chatt: den börjar med en sammanfattning av den här, och den här chatten förblir som den är.",
+  "continueNew": "Fortsätt i ny chatt",
+  "continuedTitle": "{title} (fortsättning)",
+  "compacted": "Konversationen komprimerad",
+  "compacting": "Komprimerar konversationen…"
+}

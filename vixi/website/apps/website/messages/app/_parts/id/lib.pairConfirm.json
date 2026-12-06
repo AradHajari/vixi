@@ -1,0 +1,9 @@
+{
+  "browser": "Izinkan browser “{name}” ({os}) memakai Vixi AI-mu?\n\nLanjutkan hanya jika kamu baru memulai ini di browsermu sendiri.",
+  "computer": "Izinkan komputer “{name}” ({os}) memakai Vixi AI-mu?\n\nLanjutkan hanya jika kamu baru memulai ini di komputermu sendiri.",
+  "allow": "Izinkan",
+  "requester": "Diminta dari {from}.",
+  "app": "Aplikasi Vixi AI",
+  "cli": "Baris perintah Vixi",
+  "codeInvalid": "Kode itu tidak berhasil. Periksa dan coba lagi."
+}

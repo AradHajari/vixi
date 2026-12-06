@@ -1,0 +1,120 @@
+{
+  "title": "Nutzung",
+  "description": "Was dein Vixi gekostet hat, nach Art der Arbeit, Tag und Chat. Die Kosten werden aus der genauen Nutzung zu Listenpreisen geschätzt.",
+  "scope": {
+    "label": "Wessen Nutzung",
+    "me": "Ich",
+    "org": "Organisation"
+  },
+  "range": {
+    "label": "Zeitraum",
+    "period": "Dieser Abrechnungszeitraum",
+    "7d": "Letzte 7 Tage",
+    "30d": "Letzte 30 Tage",
+    "90d": "Letzte 90 Tage",
+    "this_month": "Dieser Monat",
+    "last_month": "Letzter Monat"
+  },
+  "kpi": {
+    "total": "Gesamtkosten",
+    "requests": "Anfragen",
+    "tokens": "Tokens",
+    "images": "Bilder",
+    "up": "{pct} % mehr als im Vorzeitraum",
+    "down": "{pct} % weniger als im Vorzeitraum",
+    "same": "Wie im Vorzeitraum",
+    "noPrev": "Noch nichts zum Vergleichen"
+  },
+  "daily": {
+    "title": "Kosten pro Tag",
+    "chartLabel": "Kosten pro Tag über {days} Tage, insgesamt {total}",
+    "hover": "{date}: {cost} · {requests} Anfragen",
+    "peak": "Höchster Tag {cost}",
+    "today": "Heute",
+    "none": "In diesem Zeitraum noch keine Nutzung."
+  },
+  "byType": {
+    "title": "Nach Art der Arbeit",
+    "notMetered": "Noch nicht erfasst"
+  },
+  "category": {
+    "chat": "Chats",
+    "helpers": "Helfer und Teams",
+    "automations": "Automatisierungen",
+    "browser": "Browser",
+    "tools": "Kostenpflichtige Tools und Konnektoren",
+    "files": "Dateien, Suche und Gedächtnis",
+    "voice": "Sprache",
+    "images": "Bilder",
+    "other": "Sonstige"
+  },
+  "byTier": {
+    "title": "Nach Intelligenzstufe",
+    "none": "In diesem Zeitraum wurde nichts genutzt."
+  },
+  "tier": {
+    "smart": "Beste",
+    "fast": "Schnell",
+    "image": "Bilderzeugung",
+    "embed": "Such- und Gedächtnis-Indizierung",
+    "other": "Sonstige"
+  },
+  "top": {
+    "chats": "Top-Chats",
+    "automations": "Top-Automatisierungen",
+    "untitled": "Chat ohne Titel oder gelöscht",
+    "untitledAutomation": "Automatisierung",
+    "requests": "{count, plural, one {# Anfrage} other {# Anfragen}}",
+    "none": "Noch nichts."
+  },
+  "members": {
+    "title": "Personen",
+    "description": "Alle in deiner Organisation, die teuersten zuerst. Öffne eine Person, um die Aufschlüsselung zu sehen.",
+    "teammate": "KI-Teammitglied",
+    "back": "Alle",
+    "viewing": "Nutzung von {name}",
+    "share": "{pct} % der Gesamtsumme"
+  },
+  "detail": {
+    "title": "Details",
+    "description": "Eine Zeile pro Tag, Art der Arbeit, Modell und Chat.",
+    "more": "Mehr anzeigen",
+    "export": "CSV exportieren",
+    "empty": "Keine Zeilen in diesem Zeitraum.",
+    "helpers": "Helfer in {title}",
+    "helpersUntitled": "Helfer",
+    "noItem": "—",
+    "col": {
+      "date": "Datum",
+      "member": "Person",
+      "type": "Art der Arbeit",
+      "item": "Chat oder Automatisierung",
+      "tier": "Modell",
+      "requests": "Anfragen",
+      "inputTokens": "Eingabe-Tokens",
+      "outputTokens": "Ausgabe-Tokens",
+      "cacheRead": "Gelesene Cache-Tokens",
+      "cacheWrite": "Geschriebene Cache-Tokens",
+      "units": "Bilder",
+      "cost": "Kosten"
+    }
+  },
+  "updated": "Aktualisiert {when}.",
+  "notMeteredNote": "Browser, kostenpflichtige Tools und Sprache werden noch nicht erfasst und zeigen deshalb keine Kosten.",
+  "error": "Wir konnten deine Nutzung nicht laden.",
+  "retry": "Erneut versuchen",
+  "allowance": {
+    "title": "Kontingent für heute",
+    "left": "Noch {pct} %",
+    "reached": "Für heute aufgebraucht",
+    "amountLeft": "{left} von {limit} übrig",
+    "reachedAmount": "Alle {limit} für heute aufgebraucht",
+    "usedToday": "{pct} % übrig · heute {used} verbraucht",
+    "resetsAt": "Wird um {time} zurückgesetzt ({relative})",
+    "counts": "Jede KI-Anfrage zählt: Chats, Helfer und Teams, Automationen, Bilder sowie Suche und Gedächtnis.",
+    "notCounted": "Browsernutzung und Sprache zählen nicht.",
+    "resetsDaily": "Wird jeden Tag um 00:00 UTC zurückgesetzt",
+    "upgrade": "Größeres Kontingent holen"
+  },
+  "period": "{from} bis {to}"
+}

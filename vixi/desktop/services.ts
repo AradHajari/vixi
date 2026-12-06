@@ -70,7 +70,10 @@ export const VIXI_SWITCHES = Object.freeze({
   nousCloud: false,
   /** Nous's free tier, its terms bar and its sign-in nudges. */
   nousFreeTier: false,
-  /** Nous-hosted connectors (managed OAuth apps) in Capabilities → Connectors. */
+  /**
+   * Nous-hosted connectors (managed OAuth apps) in Capabilities → Connectors. Off: the same page and agent
+   * tools run against Vixi's own broker on the account host (vixi/backend/connectors.py).
+   */
   nousConnectors: false,
   /** "Send diagnostics to Nous" upload (local save and copy stay), and `hermes debug share --nous`. */
   nousDiagnosticsUpload: false,

@@ -1,0 +1,11 @@
+{
+  "activeNow": "now",
+  "online": "Online",
+  "offline": "Offline",
+  "offlineSeen": "Offline · last seen {when}",
+  "renameTaken": "Another of your devices is already called {name}. Pick a different name.",
+  "everywhereConfirm": "Sign out of Vixi AI on every device, including this one? Your computers and browser extensions stop too and must be paired again.",
+  "rowMetaNew": "{platform} · added {added}",
+  "loadFailed": "Can't load your devices right now.",
+  "tryAgain": "Try again"
+}

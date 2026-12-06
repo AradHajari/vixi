@@ -1,0 +1,12 @@
+{
+  "offline": "{name} sedang tidur atau tidak terhubung. Bangunkan atau buka aplikasi Vixi AI di sana.",
+  "online": "{name} terhubung. Perbarui aplikasi Vixi AI di sana untuk mengendalikannya dari sini.",
+  "stopped": "Kontrol dihentikan. Nyalakan lagi di aplikasi Vixi AI di Mac.",
+  "not_set_up": "Buka aplikasi Vixi AI di Mac dan selesaikan penyiapan kontrol komputer.",
+  "needs_permission": "macOS masih memerlukan: {missing}. Buka Vixi AI > Computer di Mac.",
+  "no_apps": "Pilih aplikasi yang boleh digunakan Vixi di Vixi AI > Computer di Mac.",
+  "files_only": "{platform} ini dapat menjalankan file dan perintah; kontrol layar belum tersedia di {system}.",
+  "ready_asks": "Vixi bertanya sebelum setiap tindakan. Anda bisa menyetujui dari perangkat mana pun.",
+  "ready_auto": "Persetujuan nonaktif di Mac ini: Vixi bertindak tanpa bertanya.",
+  "files_only_app": "Mac ini bisa menjalankan file dan perintah. Kontrol layar memerlukan aplikasi Vixi AI."
+}

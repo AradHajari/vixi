@@ -1,0 +1,17 @@
+{
+  "title": "Passkey",
+  "description": "ใช้ passkey เพื่อเข้าสู่ระบบและอนุมัติการชำระเงินทุกครั้ง: ลายนิ้วมือ ใบหน้า หรือการล็อกหน้าจอ",
+  "add": "เพิ่ม passkey",
+  "added": "เพิ่ม passkey แล้ว",
+  "removed": "นำ passkey ออกแล้ว",
+  "emptyTitle": "ยังไม่มี passkey",
+  "emptyBody": "ระบบจะให้คุณสร้างเมื่ออนุมัติการชำระเงินครั้งแรก",
+  "listLabel": "passkey ของคุณ",
+  "rowSub": "เพิ่มเมื่อ {added} · ใช้ล่าสุด {used}",
+  "removeLabel": "นำ passkey {name} ออก",
+  "removeTitle": "นำ passkey นี้ออกไหม",
+  "removeDescription": "คุณจะอนุมัติการชำระเงินด้วย passkey นี้ไม่ได้ ควรนำออกจากเบราว์เซอร์หรือตัวจัดการรหัสผ่านของคุณด้วย",
+  "confirmRemoveTitle": "ยืนยันว่าเป็นคุณ",
+  "confirmRemoveDescription": "เพื่อความปลอดภัย การลบ passkey ต้องตรวจสอบสั้น ๆ ว่าเป็นคุณ ยืนยันด้านล่าง คุณจะยังคงลงชื่อเข้าใช้อยู่",
+  "confirmRemoveSignIn": "เพื่อความปลอดภัย การลบ passkey ต้องลงชื่อเข้าใช้ล่าสุด ลงชื่อเข้าใช้อีกครั้งแล้วจึงลบ"
+}

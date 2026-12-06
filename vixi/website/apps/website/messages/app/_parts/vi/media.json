@@ -1,0 +1,47 @@
+{
+  "download": {
+    "aria": "Tải xuống: {title}",
+    "starting": "Đang bắt đầu…",
+    "peers": "Đang tìm nguồn ({peers} máy chia sẻ)…",
+    "progress": "{pct}% của {total}",
+    "speed": "{speed}/s",
+    "eta": "còn {eta}",
+    "peerCount": "{n} máy chia sẻ",
+    "converting": "Đang chuyển đổi để phát được trên mọi thiết bị… {pct}%",
+    "convertingNoPct": "Đang chuyển đổi để phát được trên mọi thiết bị…",
+    "sharing": "Sắp xong…",
+    "cancel": "Hủy",
+    "cancelTitle": "Dừng tải xuống và xóa phần đã tải",
+    "cancelled": "Đã hủy tải xuống",
+    "failed": "Tải xuống thất bại",
+    "playNow": "Phát ngay",
+    "playWhileDownloading": "Bắt đầu phát trong khi phần còn lại đang tải",
+    "buffering": "Đang tải đệm… {pct}%",
+    "playsWhenDone": "Định dạng này phát được khi tải xong",
+    "playerFailed": "Chưa phát được. Thử lại sau giây lát.",
+    "retry": "Thử lại",
+    "fromSource": "Từ {source}",
+    "credit": "Nguồn: {text}",
+    "licence": "Giấy phép: {name}",
+    "viaTorrent": "qua BitTorrent (Internet Archive)",
+    "switchedToDirect": "đã chuyển sang tải trực tiếp",
+    "unavailable": "Bản tải xuống này không còn nữa"
+  },
+  "title": {
+    "aria": "{title}: {verb, select, watch {xem ở đâu} listen {nghe ở đâu} other {đọc ở đâu}}",
+    "watch": "Xem ở đâu",
+    "listen": "Nghe ở đâu",
+    "read": "Đọc ở đâu",
+    "trailer": "Phát đoạn giới thiệu",
+    "trailerOnYoutube": "Đoạn giới thiệu trên YouTube",
+    "more": "Thêm",
+    "less": "Bớt",
+    "copyrighted": "Có bản quyền: Vixi không tải xuống, nhưng đây là nơi bạn có thể có nó hợp pháp.",
+    "unavailable": "Thẻ này không còn nữa",
+    "openOn": "Mở {name}"
+  },
+  "player": {
+    "loading": "Đang tải trình phát…",
+    "failed": "Không thể phát trực tuyến tệp này"
+  }
+}

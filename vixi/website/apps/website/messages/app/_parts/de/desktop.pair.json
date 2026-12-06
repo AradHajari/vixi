@@ -1,0 +1,8 @@
+{
+  "label": "Kopplungscode",
+  "title": "Diesen Computer mit einem Code verbinden",
+  "copy": "Code kopieren",
+  "qr": "QR-Code",
+  "hint": "Öffne auf deinem Handy oder auf der Website Geräte › Computer hinzufügen und gib den Code ein, oder scanne den QR-Code mit der Kamera deines Handys.",
+  "expiresIn": "Läuft ab in {time}"
+}

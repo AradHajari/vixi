@@ -1,0 +1,6 @@
+{
+  "ran": "Befehl ausgeführt",
+  "failed": "Befehl fehlgeschlagen",
+  "denied": "Befehl abgelehnt",
+  "stopped": "Befehl gestoppt"
+}

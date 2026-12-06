@@ -1,0 +1,234 @@
+{
+  "loading": "Laddar",
+  "working": "Arbetar",
+  "copyLabel": "Kopiera {label}",
+  "time": {
+    "never": "aldrig",
+    "justNow": "nyss",
+    "minAgo": "{n, plural, one {# min sedan} other {# min sedan}}",
+    "hoursAgo": "{n, plural, one {# tim sedan} other {# tim sedan}}",
+    "yesterday": "igår",
+    "daysAgo": "{n, plural, one {# dag sedan} other {# dagar sedan}}",
+    "now": "nu",
+    "inMin": "{n, plural, one {om # min} other {om # min}}",
+    "inHours": "{n, plural, one {om # tim} other {om # tim}}",
+    "tomorrow": "imorgon",
+    "inDays": "{n, plural, one {om # dag} other {om # dagar}}"
+  },
+  "role": {
+    "owner": "Ägare",
+    "admin": "Administratör",
+    "security_admin": "Säkerhetsadministratör",
+    "billing_admin": "Faktureringsadministratör",
+    "member": "Medlem",
+    "guest": "Gäst",
+    "viewer": "Läsare",
+    "school_admin": "Skoladministratör",
+    "teacher": "Lärare",
+    "student": "Elev",
+    "guardian": "Vårdnadshavare"
+  },
+  "provider": {
+    "upload": "Uppladdningar",
+    "web": "Webbsidor",
+    "meeting": "Mötesanteckningar"
+  },
+  "classification": {
+    "public": "Offentlig",
+    "internal": "Intern",
+    "confidential": "Konfidentiell",
+    "restricted": "Begränsad"
+  },
+  "risk": {
+    "title": "Risk",
+    "chipTitle": "{label}: {word}",
+    "chipLabel": "{label}:",
+    "reversibility": {
+      "label": "Ångringsmöjlighet",
+      "words": [
+        "Endast läsning",
+        "Lätt att ångra",
+        "Svårt att ångra",
+        "Går inte att ångra"
+      ]
+    },
+    "money": {
+      "label": "Pengar",
+      "words": [
+        "Inga pengar",
+        "Under 50 USD",
+        "Under 500 USD",
+        "500 USD eller mer"
+      ]
+    },
+    "reach": {
+      "label": "Räckvidd",
+      "words": [
+        "Bara du",
+        "Ditt team",
+        "Hela företaget",
+        "Utanför företaget"
+      ]
+    },
+    "sensitivity": {
+      "label": "Känslighet",
+      "words": [
+        "Offentlig",
+        "Intern",
+        "Konfidentiell",
+        "Begränsad"
+      ]
+    }
+  },
+  "data": {
+    "screenshot": "Skärmbild",
+    "run": {
+      "queued": "I kö",
+      "running": "Körs",
+      "waiting": "Väntar",
+      "succeeded": "Lyckades",
+      "failed": "Misslyckades",
+      "cancelled": "Avbruten",
+      "refused": "Nekad"
+    },
+    "trigger": {
+      "manual": "När du startar det",
+      "schedule": "Enligt schema ({cron})",
+      "email": "När ett e-postmeddelande kommer",
+      "slack": "Vid {event} i Slack",
+      "slackDefaultEvent": "meddelande",
+      "webhook": "När webhooken anropas",
+      "event": "När {source} skickar {event}",
+      "file": "När en fil läggs till"
+    },
+    "flow": {
+      "get": "Hämta {source}",
+      "approves": "{approver} godkänner",
+      "if": "Om {cond}",
+      "notify": "Meddela {channel}"
+    },
+    "source": {
+      "uploaded": "Uppladdade filer",
+      "folders": "{provider}: {count, plural, one {# mapp} other {# mappar}}",
+      "files": "{provider}: {count, plural, one {# fil} other {# filer}}",
+      "channels": "{provider}: {count, plural, one {# kanal} other {# kanaler}}"
+    },
+    "verb": {
+      "send": "Skicka",
+      "post": "Publicera",
+      "reply": "Svara",
+      "pay_bill": "Betala",
+      "pay": "Betala",
+      "submit_form": "Skicka in ett formulär",
+      "create_bill": "Skapa en faktura",
+      "fill": "Fylla i ett formulär",
+      "update_deal": "Uppdatera en affär",
+      "delete": "Radera",
+      "share_public": "Dela offentligt",
+      "continue": "Fortsätta arbetsflödet"
+    },
+    "toolWithApp": "{verb} ({app})",
+    "thePayee": "mottagaren",
+    "payTitle": "Betala {payee} {amount}",
+    "toolTarget": "{verb} → {target}",
+    "runLabel": {
+      "workflow": "Arbetsflödeskörning",
+      "task": "Uppgift",
+      "chat": "Chatt",
+      "request": "Begäran"
+    },
+    "action": {
+      "org_create": "skapade organisationen",
+      "org_update": "ändrade organisationens inställningar",
+      "org_invite": "bjöd in personer",
+      "org_invite_accept": "gick med",
+      "org_invite_revoke": "återkallade en inbjudan",
+      "org_member_update": "ändrade en medlem",
+      "org_member_offboard": "avslutade en medlem",
+      "org_group_create": "skapade en grupp",
+      "org_group_update": "bytte namn på en grupp",
+      "org_group_delete": "raderade en grupp",
+      "org_group_members": "ändrade gruppmedlemmar",
+      "org_domain_add": "lade till en domän",
+      "org_domain_verify": "verifierade en domän",
+      "org_sso_update": "ändrade enkel inloggning (SSO)",
+      "org_sso_delete": "stängde av enkel inloggning (SSO)",
+      "org_scim_token_rotate": "roterade SCIM-token",
+      "org_scim_token_revoke": "återkallade SCIM-token",
+      "org_billing_seats": "ändrade platser",
+      "space_create": "skapade ett utrymme",
+      "space_update": "ändrade ett utrymme",
+      "space_members": "ändrade vem som ser ett utrymme",
+      "knowledge_source_create": "anslöt en källa",
+      "knowledge_source_delete": "tog bort en källa",
+      "knowledge_upload": "laddade upp en fil",
+      "knowledge_document_delete": "raderade en fil",
+      "knowledge_search": "sökte i företagets kunskap",
+      "knowledge_answer": "ställde en fråga",
+      "knowledge_access_request": "begärde åtkomst till ett dokument",
+      "knowledge_access_approve": "delade ett dokument",
+      "knowledge_access_deny": "avslog en åtkomstbegäran",
+      "knowledge_answer_verify": "verifierade ett svar",
+      "knowledge_memory_delete": "raderade ett minne",
+      "agent_create": "skapade en lagkamrat",
+      "agent_update": "ändrade en lagkamrat",
+      "agent_stage": "ändrade en lagkamrats nivå",
+      "agent_stage_override": "befordrade en lagkamrat (åsidosatt)",
+      "agent_retire": "pensionerade en lagkamrat",
+      "agent_propose": "föreslog en åtgärd",
+      "agent_proposal_accept": "godtog ett förslag",
+      "agent_proposal_reject": "avvisade ett förslag",
+      "agent_report": "rapporterade till sin ägare",
+      "agent_escalation": "eskalerade till sin ägare",
+      "agent_budget_paused": "pausades vid sin budget",
+      "delegation_grant": "delegerade verktyg",
+      "delegation_revoke": "återkallade en delegering",
+      "policy_update": "ändrade en policy",
+      "policy_deny": "blockerades av en policy",
+      "policy_approve": "behövde godkännande",
+      "policy_propose": "föreslog (skuggläge)",
+      "approval_request": "bad om godkännande",
+      "approval_approve": "godkände en begäran",
+      "approval_deny": "nekade en begäran",
+      "approval_expire": "godkännandet gick ut",
+      "approval_passkey_failed": "misslyckades med en passkey-kontroll",
+      "audit_export_create": "lade till en granskningsexport",
+      "audit_export_delete": "tog bort en granskningsexport",
+      "run_tainted": "läste externt innehåll (utgående kräver godkännande)",
+      "slack_install": "installerade Slack-appen",
+      "slack_uninstall": "tog bort Slack-appen",
+      "exposure_fix": "åtgärdade en exponering",
+      "exposure_ignore": "ignorerade en exponering",
+      "exposure_scan": "körde en exponeringsskanning"
+    },
+    "audit": {
+      "aTeammate": "En lagkamrat",
+      "someone": "Någon",
+      "killSwitch": "använde nödstoppet ({what})",
+      "ran": "körde {what}",
+      "line": "{actor} {action}",
+      "lineDetail": "{actor} {action}: {detail}",
+      "lineFor": "{actor} {action} för {name}",
+      "lineDetailFor": "{actor} {action}: {detail} för {name}"
+    }
+  },
+  "graph": {
+    "type": {
+      "trigger": "Utlösare",
+      "fetch": "Hämta",
+      "agent": "Vixi",
+      "tool": "Åtgärd",
+      "approval": "Godkännande",
+      "condition": "Villkor",
+      "transform": "Omvandla",
+      "notify": "Meddela",
+      "swarm": "Team av hjälpare"
+    }
+  },
+  "inviteResult": {
+    "emailSent": "E-post skickad",
+    "sendYourself": "Skicka länken själv",
+    "note": "{count, plural, one {Vi kunde inte mejla den här inbjudan, så skicka länken själv. Den fungerar bara för den adressen.} other {Vi kunde inte mejla de här inbjudningarna, så skicka länkarna själv. Varje länk fungerar bara för sin adress.}}",
+    "copyLabel": "inbjudningslänk för {email}"
+  }
+}

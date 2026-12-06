@@ -1,0 +1,15 @@
+{
+  "summarized": "Eerdere berichten samengevat",
+  "continued": "Vervolg op een eerdere chat",
+  "showSummary": "Tonen wat Vixi uit de eerdere berichten heeft bewaard",
+  "hideSummary": "Samenvatting verbergen",
+  "note": "Vixi werkt nu verder vanuit deze samenvatting. De berichten hierboven blijven hier voor je staan.",
+  "continuedNote": "Deze chat begon met deze samenvatting van de vorige.",
+  "fallback": "Deze keer is ze korter dan normaal.",
+  "summarizing": "Vat eerdere berichten samen…",
+  "full": "Deze chat is te lang voor Vixi om verder te gaan, zelfs na het samenvatten. Ga verder in een nieuwe chat: die begint met een samenvatting van deze, en deze chat blijft zoals hij is.",
+  "continueNew": "Doorgaan in nieuwe chat",
+  "continuedTitle": "{title} (vervolg)",
+  "compacted": "Gesprek samengevat",
+  "compacting": "Gesprek wordt samengevat…"
+}

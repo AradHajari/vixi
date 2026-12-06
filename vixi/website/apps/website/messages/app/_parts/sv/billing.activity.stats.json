@@ -1,0 +1,8 @@
+{
+  "requests": "Förfrågningar",
+  "inputTokens": "Indatatokens",
+  "inputTokensAll": "Indatatokens (inkl. cachade)",
+  "outputTokens": "Utdatatokens",
+  "cacheRead": "Lästa från cache",
+  "cacheWrite": "Skrivna till cache"
+}

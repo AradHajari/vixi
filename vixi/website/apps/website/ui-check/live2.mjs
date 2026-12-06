@@ -1,0 +1,15 @@
+import { open, signUp, send, sampleCarets, OUT } from "./lib.mjs";
+const { browser, page, errors } = await open({ w: 1280, h: 800 });
+await signUp(page);
+await page.waitForTimeout(1200);
+await page.screenshot({ path: OUT + "staging-new-chat-desktop.png" });
+const before = await page.getByLabel("Message Vixi").evaluate((e) => e.getBoundingClientRect().top);
+await send(page, "Open example.com in your browser and tell me its title in one sentence.");
+await page.waitForTimeout(700);
+const mid = await page.getByLabel("Message Vixi").evaluate((e) => e.getBoundingClientRect().top);
+const r = await sampleCarets(page, 80);
+await page.waitForTimeout(800);
+const after = await page.getByLabel("Message Vixi").evaluate((e) => e.getBoundingClientRect().top);
+await page.screenshot({ path: OUT + "staging-chat-desktop.png" });
+console.log(JSON.stringify({ composerTop: { empty: Math.round(before), afterSend: Math.round(mid), settled: Math.round(after) }, carets: r, errors }));
+await browser.close();

@@ -1,0 +1,11 @@
+{
+  "activeNow": "bây giờ",
+  "online": "Trực tuyến",
+  "offline": "Ngoại tuyến",
+  "offlineSeen": "Ngoại tuyến · lần cuối {when}",
+  "renameTaken": "Một thiết bị khác của bạn đã có tên {name}. Hãy chọn tên khác.",
+  "everywhereConfirm": "Đăng xuất Vixi AI trên mọi thiết bị, kể cả thiết bị này? Máy tính và tiện ích trình duyệt của bạn cũng dừng và phải ghép nối lại.",
+  "rowMetaNew": "{platform} · thêm {added}",
+  "loadFailed": "Hiện không thể tải các thiết bị của bạn.",
+  "tryAgain": "Thử lại"
+}

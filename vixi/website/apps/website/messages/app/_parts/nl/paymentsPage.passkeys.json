@@ -1,0 +1,17 @@
+{
+  "title": "Passkeys",
+  "description": "Met een passkey log je in en keur je elke betaling goed: met je vingerafdruk, gezicht of schermvergrendeling.",
+  "add": "Een passkey toevoegen",
+  "added": "Passkey toegevoegd",
+  "removed": "Passkey verwijderd",
+  "emptyTitle": "Nog geen passkeys",
+  "emptyBody": "Je wordt gevraagd er een te maken wanneer je voor het eerst een betaling goedkeurt.",
+  "listLabel": "Je passkeys",
+  "rowSub": "Toegevoegd {added} · laatst gebruikt {used}",
+  "removeLabel": "Passkey {name} verwijderen",
+  "removeTitle": "Deze passkey verwijderen?",
+  "removeDescription": "Je kunt er geen betalingen meer mee goedkeuren. Verwijder hem ook uit je browser of wachtwoordbeheerder.",
+  "confirmRemoveTitle": "Bevestig dat jij het bent",
+  "confirmRemoveDescription": "Voor je veiligheid moet je even bevestigen dat jij het bent om een passkey te verwijderen. Bevestig hieronder; je blijft ingelogd.",
+  "confirmRemoveSignIn": "Voor je veiligheid moet je recent zijn ingelogd om een passkey te verwijderen. Log opnieuw in en verwijder hem daarna."
+}

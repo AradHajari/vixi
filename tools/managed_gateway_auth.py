@@ -73,3 +73,11 @@ def managed_gateway_auth_headers(
     from tools.managed_gateway_identity import user_agent
 
     return {"Authorization": f"Bearer {token.strip()}", "User-Agent": user_agent()}
+
+
+# Vixi: connectors use Vixi's broker and the Vixi credential (vixi/backend/connectors.py).
+from vixi.backend.connectors import gateway_auth_hooks as _vixi_gateway_auth_hooks
+
+connector_gateway_origin, is_managed_nous_gateway_url, managed_gateway_auth_headers = _vixi_gateway_auth_hooks(
+    connector_gateway_origin, is_managed_nous_gateway_url, managed_gateway_auth_headers
+)

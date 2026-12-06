@@ -33,6 +33,10 @@ export async function onUserDeleted(userId: string): Promise<void> {
   await db.update(instance).set({ status: "deleting" }).where(eq(instance.userId, userId));
   // Revoke model access now (also covers desktop-only accounts with no instance to tear down).
   await revokeModelKey(db, getModelKeyAdmin(), userId);
+  // Shared chats and files leave object storage now; their rows go with the user. Imported here:
+  // shares.ts reaches auth.ts (through api.ts), which imports this module.
+  const { deleteSharesForUser } = await import("./shares");
+  await deleteSharesForUser(userId, db);
   await db.insert(auditEvent).values({ userId, action: "account.deleted", data: { subscriptionsCancelled: live.length } });
   await requestSync(userId, "account-deleted");
   logger.info({ userId, subscriptionsCancelled: live.length }, "account deletion: teardown queued");

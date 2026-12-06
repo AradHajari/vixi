@@ -1,0 +1,17 @@
+{
+  "title": "Clés d’accès",
+  "description": "Utilisez une clé d’accès pour vous connecter et approuver chaque paiement : votre empreinte, votre visage ou le verrouillage de l’écran.",
+  "add": "Ajouter une clé d’accès",
+  "added": "Clé d’accès ajoutée",
+  "removed": "Clé d’accès retirée",
+  "emptyTitle": "Aucune clé d’accès pour l’instant",
+  "emptyBody": "Il vous sera proposé d’en créer une lors de votre premier paiement à approuver.",
+  "listLabel": "Vos clés d’accès",
+  "rowSub": "Ajoutée {added} · utilisée {used}",
+  "removeLabel": "Retirer la clé d’accès {name}",
+  "removeTitle": "Retirer cette clé d’accès ?",
+  "removeDescription": "Vous ne pourrez plus approuver de paiements avec elle. Retirez-la aussi de votre navigateur ou gestionnaire de mots de passe.",
+  "confirmRemoveTitle": "Confirmez que c’est vous",
+  "confirmRemoveDescription": "Pour votre sécurité, supprimer une clé d’accès demande une vérification rapide que c’est bien vous. Confirmez ci-dessous ; vous restez connecté.",
+  "confirmRemoveSignIn": "Pour votre sécurité, supprimer une clé d’accès nécessite une connexion récente. Reconnectez-vous, puis supprimez-la."
+}

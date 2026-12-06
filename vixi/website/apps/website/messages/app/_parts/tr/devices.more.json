@@ -1,0 +1,11 @@
+{
+  "activeNow": "şimdi",
+  "online": "Çevrimiçi",
+  "offline": "Çevrimdışı",
+  "offlineSeen": "Çevrimdışı · son görülme {when}",
+  "renameTaken": "Cihazlarınızdan biri zaten {name} adını taşıyor. Farklı bir ad seçin.",
+  "everywhereConfirm": "Bu cihaz dahil tüm cihazlarda Vixi AI oturumu kapatılsın mı? Bilgisayarlarınız ve tarayıcı uzantılarınız da durur ve yeniden eşlenmeleri gerekir.",
+  "rowMetaNew": "{platform} · eklenme {added}",
+  "loadFailed": "Cihazlarınız şu anda yüklenemiyor.",
+  "tryAgain": "Tekrar dene"
+}

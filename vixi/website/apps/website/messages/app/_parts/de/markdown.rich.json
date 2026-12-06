@@ -1,0 +1,22 @@
+{
+  "sortBy": "Nach {column} sortieren",
+  "sortedAsc": "Sortiert nach {column}, aufsteigend",
+  "sortedDesc": "Sortiert nach {column}, absteigend",
+  "copyTable": "Tabelle kopieren",
+  "downloadCsv": "CSV herunterladen",
+  "diagram": "Diagramm",
+  "diagramAria": "Diagramm. Mit Plus und Minus zoomen.",
+  "drawingDiagram": "Diagramm wird gezeichnet",
+  "diagramError": "Dieses Diagramm konnte nicht gezeichnet werden, daher wird der Quelltext gezeigt.",
+  "zoomIn": "Vergrößern",
+  "zoomOut": "Verkleinern",
+  "resetZoom": "Zoom zurücksetzen",
+  "downloadSvg": "SVG herunterladen",
+  "downloadPng": "PNG herunterladen",
+  "showSource": "Quelltext anzeigen",
+  "hideSource": "Quelltext ausblenden",
+  "imageCopied": "Bild kopiert",
+  "imageDownloaded": "Bild gespeichert",
+  "imageFailed": "Das Bild konnte nicht erstellt werden",
+  "loadImage": "Bild laden"
+}

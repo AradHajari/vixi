@@ -1,0 +1,18 @@
+{
+  "deleteAt": "{target} を削除",
+  "delete": "ファイルを削除",
+  "discardChanges": "保存していない変更を破棄",
+  "forcePush": "リモートの履歴を上書き（force push）",
+  "deleteBranch": "git ブランチを削除",
+  "dropData": "データベースのデータを削除",
+  "eraseDisk": "ディスクを消去",
+  "install": "{target} をインストール",
+  "uninstall": "ソフトウェアをアンインストール",
+  "upload": "{target} にアップロード",
+  "runRemoteScript": "インターネット上のスクリプトを実行",
+  "stopProcess": "実行中のプログラムやサービスを停止",
+  "changePermissions": "ファイルのアクセス権を変更",
+  "changeSystemFile": "システムファイルまたはサインインファイルを変更",
+  "sendAsYou": "あなたとしてメッセージを送信",
+  "changeInstructions": "{target} を編集"
+}

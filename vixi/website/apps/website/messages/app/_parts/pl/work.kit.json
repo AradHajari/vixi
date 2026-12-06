@@ -1,0 +1,234 @@
+{
+  "loading": "Ładowanie",
+  "working": "W toku",
+  "copyLabel": "Kopiuj: {label}",
+  "time": {
+    "never": "nigdy",
+    "justNow": "przed chwilą",
+    "minAgo": "{n, plural, one {# min temu} few {# min temu} many {# min temu} other {# min temu}}",
+    "hoursAgo": "{n, plural, one {# godz. temu} few {# godz. temu} many {# godz. temu} other {# godz. temu}}",
+    "yesterday": "wczoraj",
+    "daysAgo": "{n, plural, one {# dzień temu} few {# dni temu} many {# dni temu} other {# dnia temu}}",
+    "now": "teraz",
+    "inMin": "{n, plural, one {za # min} few {za # min} many {za # min} other {za # min}}",
+    "inHours": "{n, plural, one {za # godz.} few {za # godz.} many {za # godz.} other {za # godz.}}",
+    "tomorrow": "jutro",
+    "inDays": "{n, plural, one {za # dzień} few {za # dni} many {za # dni} other {za # dnia}}"
+  },
+  "role": {
+    "owner": "Właściciel",
+    "admin": "Administrator",
+    "security_admin": "Administrator bezpieczeństwa",
+    "billing_admin": "Administrator rozliczeń",
+    "member": "Członek",
+    "guest": "Gość",
+    "viewer": "Przeglądający",
+    "school_admin": "Administrator szkoły",
+    "teacher": "Nauczyciel",
+    "student": "Uczeń",
+    "guardian": "Opiekun"
+  },
+  "provider": {
+    "upload": "Przesłane pliki",
+    "web": "Strony internetowe",
+    "meeting": "Notatki ze spotkań"
+  },
+  "classification": {
+    "public": "Publiczne",
+    "internal": "Wewnętrzne",
+    "confidential": "Poufne",
+    "restricted": "Ograniczone"
+  },
+  "risk": {
+    "title": "Ryzyko",
+    "chipTitle": "{label}: {word}",
+    "chipLabel": "{label}:",
+    "reversibility": {
+      "label": "Odwracalność",
+      "words": [
+        "Tylko odczyt",
+        "Łatwo cofnąć",
+        "Trudno cofnąć",
+        "Nie do cofnięcia"
+      ]
+    },
+    "money": {
+      "label": "Pieniądze",
+      "words": [
+        "Bez pieniędzy",
+        "Poniżej $50",
+        "Poniżej $500",
+        "$500 lub więcej"
+      ]
+    },
+    "reach": {
+      "label": "Zasięg",
+      "words": [
+        "Tylko ty",
+        "Twój zespół",
+        "Cała firma",
+        "Poza firmą"
+      ]
+    },
+    "sensitivity": {
+      "label": "Poufność",
+      "words": [
+        "Publiczne",
+        "Wewnętrzne",
+        "Poufne",
+        "Ograniczone"
+      ]
+    }
+  },
+  "data": {
+    "screenshot": "Zrzut ekranu",
+    "run": {
+      "queued": "W kolejce",
+      "running": "W toku",
+      "waiting": "Oczekuje",
+      "succeeded": "Udane",
+      "failed": "Nieudane",
+      "cancelled": "Anulowane",
+      "refused": "Odrzucone"
+    },
+    "trigger": {
+      "manual": "Po uruchomieniu przez ciebie",
+      "schedule": "Według harmonogramu ({cron})",
+      "email": "Gdy przyjdzie e-mail",
+      "slack": "Przy zdarzeniu Slack: {event}",
+      "slackDefaultEvent": "wiadomość",
+      "webhook": "Gdy zostanie wywołany webhook",
+      "event": "Gdy {source} wyśle: {event}",
+      "file": "Gdy zostanie dodany plik"
+    },
+    "flow": {
+      "get": "Pobierz: {source}",
+      "approves": "{approver} zatwierdza",
+      "if": "Jeśli {cond}",
+      "notify": "Powiadom: {channel}"
+    },
+    "source": {
+      "uploaded": "Przesłane pliki",
+      "folders": "{provider}: {count, plural, one {# folder} few {# foldery} many {# folderów} other {# folderu}}",
+      "files": "{provider}: {count, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}}",
+      "channels": "{provider}: {count, plural, one {# kanał} few {# kanały} many {# kanałów} other {# kanału}}"
+    },
+    "verb": {
+      "send": "Wyślij",
+      "post": "Opublikuj",
+      "reply": "Odpowiedz",
+      "pay_bill": "Zapłać",
+      "pay": "Zapłać",
+      "submit_form": "Wyślij formularz",
+      "create_bill": "Utwórz rachunek",
+      "fill": "Wypełnij formularz",
+      "update_deal": "Zaktualizuj transakcję",
+      "delete": "Usuń",
+      "share_public": "Udostępnij publicznie",
+      "continue": "Kontynuuj przepływ pracy"
+    },
+    "toolWithApp": "{verb} ({app})",
+    "thePayee": "odbiorca płatności",
+    "payTitle": "Zapłać {payee} kwotę {amount}",
+    "toolTarget": "{verb} → {target}",
+    "runLabel": {
+      "workflow": "Uruchomienie przepływu pracy",
+      "task": "Zadanie",
+      "chat": "Czat",
+      "request": "Prośba"
+    },
+    "action": {
+      "org_create": "utworzono organizację",
+      "org_update": "zmieniono ustawienia organizacji",
+      "org_invite": "zaproszono osoby",
+      "org_invite_accept": "dołączono",
+      "org_invite_revoke": "cofnięto zaproszenie",
+      "org_member_update": "zmieniono członka",
+      "org_member_offboard": "wypisano członka",
+      "org_group_create": "utworzono grupę",
+      "org_group_update": "zmieniono nazwę grupy",
+      "org_group_delete": "usunięto grupę",
+      "org_group_members": "zmieniono członków grupy",
+      "org_domain_add": "dodano domenę",
+      "org_domain_verify": "zweryfikowano domenę",
+      "org_sso_update": "zmieniono logowanie jednokrotne",
+      "org_sso_delete": "wyłączono logowanie jednokrotne",
+      "org_scim_token_rotate": "zmieniono token SCIM",
+      "org_scim_token_revoke": "cofnięto token SCIM",
+      "org_billing_seats": "zmieniono miejsca",
+      "space_create": "utworzono przestrzeń",
+      "space_update": "zmieniono przestrzeń",
+      "space_members": "zmieniono, kto widzi przestrzeń",
+      "knowledge_source_create": "połączono źródło",
+      "knowledge_source_delete": "usunięto źródło",
+      "knowledge_upload": "przesłano plik",
+      "knowledge_document_delete": "usunięto plik",
+      "knowledge_search": "przeszukano wiedzę firmy",
+      "knowledge_answer": "zadano pytanie",
+      "knowledge_access_request": "poproszono o dostęp do dokumentu",
+      "knowledge_access_approve": "udostępniono dokument",
+      "knowledge_access_deny": "odrzucono prośbę o dostęp",
+      "knowledge_answer_verify": "zweryfikowano odpowiedź",
+      "knowledge_memory_delete": "usunięto wspomnienie",
+      "agent_create": "utworzono współpracownika",
+      "agent_update": "zmieniono współpracownika",
+      "agent_stage": "zmieniono etap współpracownika",
+      "agent_stage_override": "awansowano współpracownika (wyjątek)",
+      "agent_retire": "wycofano współpracownika",
+      "agent_propose": "zaproponowano działanie",
+      "agent_proposal_accept": "zaakceptowano propozycję",
+      "agent_proposal_reject": "odrzucono propozycję",
+      "agent_report": "zgłoszono właścicielowi",
+      "agent_escalation": "przekazano właścicielowi",
+      "agent_budget_paused": "wstrzymano po wyczerpaniu budżetu",
+      "delegation_grant": "przekazano narzędzia",
+      "delegation_revoke": "cofnięto przekazanie",
+      "policy_update": "zmieniono zasadę",
+      "policy_deny": "zablokowano zasadą",
+      "policy_approve": "wymagane zatwierdzenie",
+      "policy_propose": "zaproponowano (tryb cienia)",
+      "approval_request": "poproszono o zatwierdzenie",
+      "approval_approve": "zatwierdzono prośbę",
+      "approval_deny": "odrzucono prośbę",
+      "approval_expire": "zatwierdzenie wygasło",
+      "approval_passkey_failed": "nie przeszło kontroli klucza dostępu",
+      "audit_export_create": "dodano eksport audytu",
+      "audit_export_delete": "usunięto eksport audytu",
+      "run_tainted": "odczytano treści z zewnątrz (wysyłanie wymaga zatwierdzenia)",
+      "slack_install": "zainstalowano aplikację Slack",
+      "slack_uninstall": "usunięto aplikację Slack",
+      "exposure_fix": "naprawiono ekspozycję",
+      "exposure_ignore": "zignorowano ekspozycję",
+      "exposure_scan": "uruchomiono skan ekspozycji"
+    },
+    "audit": {
+      "aTeammate": "Współpracownik",
+      "someone": "Ktoś",
+      "killSwitch": "użyto wyłącznika awaryjnego ({what})",
+      "ran": "uruchomiono: {what}",
+      "line": "{actor}: {action}",
+      "lineDetail": "{actor}: {action}, {detail}",
+      "lineFor": "{actor}: {action}, {name}",
+      "lineDetailFor": "{actor}: {action}, {detail}, {name}"
+    }
+  },
+  "graph": {
+    "type": {
+      "trigger": "Wyzwalacz",
+      "fetch": "Pobranie",
+      "agent": "Vixi",
+      "tool": "Działanie",
+      "approval": "Zatwierdzenie",
+      "condition": "Warunek",
+      "transform": "Przekształcenie",
+      "notify": "Powiadomienie",
+      "swarm": "Zespół pomocników"
+    }
+  },
+  "inviteResult": {
+    "emailSent": "E-mail wysłany",
+    "sendYourself": "Wyślij ten link sam",
+    "note": "{count, plural, one {Nie udało się wysłać tego zaproszenia e-mailem, więc wyślij link samodzielnie. Działa tylko dla tego adresu.} few {Nie udało się wysłać tych zaproszeń e-mailem, więc wyślij linki samodzielnie. Każdy działa tylko dla swojego adresu.} many {Nie udało się wysłać tych zaproszeń e-mailem, więc wyślij linki samodzielnie. Każdy działa tylko dla swojego adresu.} other {Nie udało się wysłać tych zaproszeń e-mailem, więc wyślij linki samodzielnie. Każdy działa tylko dla swojego adresu.}}",
+    "copyLabel": "link zaproszenia dla {email}"
+  }
+}

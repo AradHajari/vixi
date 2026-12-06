@@ -1,0 +1,9 @@
+{
+  "money": "Geld uitgeven wacht altijd op jouw antwoord.",
+  "org": "Regels van je organisatie: alleen jij kunt dit beantwoorden.",
+  "guardian": "De veiligheidscontrole heeft dit gemarkeerd, dus het wacht op jou.",
+  "password": "Een wachtwoord typen wacht altijd op jouw antwoord.",
+  "delete": "Definitief verwijderen wacht altijd op jouw antwoord.",
+  "other": "Dit heeft jouw akkoord nodig, dus het wacht op jou.",
+  "instructions": "Wijzigt de instructies van Vixi, dus het heeft jouw antwoord nodig."
+}

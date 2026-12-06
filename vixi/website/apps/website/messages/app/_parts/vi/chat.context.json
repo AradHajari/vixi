@@ -1,0 +1,15 @@
+{
+  "summarized": "Đã tóm tắt các tin nhắn trước",
+  "continued": "Tiếp nối từ cuộc trò chuyện trước",
+  "showSummary": "Xem những gì Vixi giữ lại từ các tin nhắn trước",
+  "hideSummary": "Ẩn bản tóm tắt",
+  "note": "Giờ Vixi làm việc dựa trên bản tóm tắt này. Các tin nhắn phía trên vẫn ở đây cho bạn.",
+  "continuedNote": "Cuộc trò chuyện này bắt đầu bằng bản tóm tắt này của cuộc trò chuyện trước.",
+  "fallback": "Lần này bản tóm tắt ngắn hơn thường lệ.",
+  "summarizing": "Đang tóm tắt các tin nhắn trước…",
+  "full": "Cuộc trò chuyện này quá dài để Vixi tiếp tục, kể cả sau khi đã tóm tắt. Hãy tiếp tục ở cuộc trò chuyện mới: nó bắt đầu bằng bản tóm tắt của cuộc này, và cuộc trò chuyện này vẫn giữ nguyên.",
+  "continueNew": "Tiếp tục ở cuộc trò chuyện mới",
+  "continuedTitle": "{title} (tiếp theo)",
+  "compacted": "Đã nén cuộc trò chuyện",
+  "compacting": "Đang nén cuộc trò chuyện…"
+}

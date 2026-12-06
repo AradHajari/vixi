@@ -1,0 +1,20 @@
+{
+  "line": "Vixi körs på: {where}",
+  "cloud": "Moln",
+  "aComputer": "en dator",
+  "prefer": "Föredra den här datorn",
+  "preferDone": "Vixi föredrar nu den här datorn",
+  "reason": {
+    "best": "den bästa av dina påslagna datorer",
+    "keep": "den körs redan där",
+    "hysteresis": "den körs redan där",
+    "legacy_holder": "den körs redan där",
+    "busy": "en uppgift körs där; den flyttar när den är klar",
+    "preferred": "du föredrar den här datorn",
+    "on_ac": "den är ansluten till ström",
+    "holder_ineligible": "den förra datorn kan inte längre köra den",
+    "no_eligible": "ingen av dina datorer kan köra den just nu",
+    "handoff": "flyttar till en bättre dator",
+    "other": "valt automatiskt"
+  }
+}

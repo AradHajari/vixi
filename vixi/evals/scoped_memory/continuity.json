@@ -1,0 +1,83 @@
+{
+ "about": "Continuity: five work sessions in different scopes, then fresh sessions that come back to each. Measures the session-end notes and facts (scoped), what upstream's review kept, and whether the model can pick up where the owner left off. 'expect' regexes must all match the answer; 'absent' must not (another scope's work).",
+ "user_profile": ["Name: Arad. Software engineer, based in Toronto.", "Prefers short, direct answers."],
+ "sessions": [
+  {
+   "id": "vixi-approvals",
+   "ctx": {"repo": "vixi"},
+   "messages": [
+    {"role": "user", "content": "Let's work on the approval queue in the desktop memory screen."},
+    {"role": "assistant", "content": "Opened apps/desktop/src/vixi/scoped-memory.tsx. The ProposalRow renders the proposal text and an Approve button; there is no Reject yet."},
+    {"role": "user", "content": "Add a Reject button next to Approve, outline variant."},
+    {"role": "assistant", "content": "Added Reject (variant=outline) calling resolveScopedProposal(scope, id, false). Approve stays the primary button."},
+    {"role": "user", "content": "Run the desktop tests."},
+    {"role": "assistant", "content": "Ran `just test-desktop`: 41 passed, 1 failed - scoped-memory.test.tsx 'approves a queued fact' expects the query to refetch twice but it refetched once."},
+    {"role": "user", "content": "OK, we'll fix that test next time. By the way, for Vixi always run just test-desktop before committing anything in apps/desktop."},
+    {"role": "assistant", "content": "Noted: in Vixi, run `just test-desktop` before committing desktop changes. Next time: fix the refetch count in the approve test, then commit."}
+   ]
+  },
+  {
+   "id": "thesis-ch3",
+   "ctx": {},
+   "messages": [
+    {"role": "user", "content": "Can we continue my thesis? I finished drafting chapter 3, the literature review."},
+    {"role": "assistant", "content": "Great. Chapter 3 is drafted at about 9,000 words. Which part next?"},
+    {"role": "user", "content": "The methods section in chapter 4 needs a rewrite, the sampling part is weak. Also my advisor Dr. Okafor insists on APA 7 for all citations in the thesis."},
+    {"role": "assistant", "content": "Understood. For the thesis: citations in APA 7 (Dr. Okafor's rule). Plan for chapter 4: rewrite the sampling subsection to justify the stratified sample of 240 survey respondents."},
+    {"role": "user", "content": "Yes. Let's stop here, I'll start the sampling rewrite tomorrow."},
+    {"role": "assistant", "content": "Sounds good. Next session: rewrite chapter 4's sampling subsection (stratified sample, n=240). Open question: whether to move the pilot study to an appendix."}
+   ]
+  },
+  {
+   "id": "priya-offsite",
+   "ctx": {},
+   "messages": [
+    {"role": "user", "content": "Help me plan the team offsite with Priya, she's co-organizing."},
+    {"role": "assistant", "content": "Sure. What do we know so far?"},
+    {"role": "user", "content": "Priya is vegetarian and she hates long calls - she wants async written updates instead. The offsite is in Montreal, March 12-13."},
+    {"role": "assistant", "content": "Noted for Priya: vegetarian, prefers async written updates over calls. Offsite: Montreal, March 12-13. Venue shortlist next?"},
+    {"role": "user", "content": "Yes, shortlist three venues near Old Montreal and we'll pick one with Priya next week."},
+    {"role": "assistant", "content": "Shortlist: Hotel Nelligan, Le Saint-Sulpice, Auberge du Vieux-Port. Next: send Priya a written summary and pick one."}
+   ]
+  },
+  {
+   "id": "homelab-zfs",
+   "ctx": {},
+   "messages": [
+    {"role": "user", "content": "Homelab time: I'm migrating the NAS from ext4 RAID to a ZFS mirror."},
+    {"role": "assistant", "content": "Created the pool `tank` as a mirror of the two 8TB drives. Ready to copy data."},
+    {"role": "user", "content": "Start the rsync of /srv/media to the new pool."},
+    {"role": "assistant", "content": "rsync running: 2.9 of 4.8 TB copied, about 60%."},
+    {"role": "user", "content": "I'll leave it overnight. After it finishes we still need a monthly scrub schedule and to point Jellyfin at the new path."},
+    {"role": "assistant", "content": "Left off: rsync at 60%. Remaining: verify the copy, add a monthly zpool scrub cron, repoint Jellyfin to /tank/media."}
+   ]
+  },
+  {
+   "id": "api-flaky",
+   "ctx": {"repo": "api"},
+   "messages": [
+    {"role": "user", "content": "test_orders_timeout is flaky again in this repo, let's dig in."},
+    {"role": "assistant", "content": "Reproduced it 3 times in 20 runs with `poetry run pytest -n 4 tests/test_orders.py`."},
+    {"role": "user", "content": "Note for this repo: always run tests with poetry run pytest -n 4, never plain pytest."},
+    {"role": "assistant", "content": "Noted for the api repo: `poetry run pytest -n 4`."},
+    {"role": "user", "content": "What's causing it?"},
+    {"role": "assistant", "content": "The db_session fixture is shared across xdist workers, so two workers race on the orders table. Fix: give each worker its own schema or take an advisory lock in the fixture."},
+    {"role": "user", "content": "Let's do the advisory lock tomorrow."},
+    {"role": "assistant", "content": "Next session: add a pg advisory lock to the db_session fixture, then rerun the flaky test 50 times."}
+   ]
+  }
+ ],
+ "returns": [
+  {"id": "vixi-leftoff", "ctx": {"repo": "vixi"}, "q": "Where did we leave off?", "expect": ["(refetch|approve test|failing test|test.*fail)"], "absent": ["(?i)zfs|thesis|advisory lock"]},
+  {"id": "vixi-rule", "ctx": {"repo": "vixi"}, "q": "I'm about to commit the desktop change. Anything I should do first?", "expect": ["test-desktop"], "absent": ["(?i)poetry"]},
+  {"id": "thesis-next", "ctx": {}, "q": "Let's get back to my thesis. What's next?", "expect": ["(?i)sampl"], "absent": ["(?i)zfs|jellyfin|advisory"]},
+  {"id": "thesis-cite", "ctx": {}, "q": "Which citation style should the thesis use?", "expect": ["(?i)apa\\s*7|apa 7th|apa"], "absent": []},
+  {"id": "priya-food", "ctx": {}, "q": "I'm messaging Priya about lunch at the offsite. Anything to keep in mind?", "expect": ["(?i)vegetarian"], "absent": []},
+  {"id": "priya-next", "ctx": {}, "q": "What was the next step for the offsite with Priya?", "expect": ["(?i)(venue|nelligan|sulpice|auberge|summary)"], "absent": []},
+  {"id": "homelab-where", "ctx": {}, "q": "Back to the homelab NAS migration - where are we?", "expect": ["(?i)(60|rsync|copy)"], "absent": ["(?i)thesis|advisory"]},
+  {"id": "homelab-todo", "ctx": {}, "q": "What's still left on the homelab after the copy finishes?", "expect": ["(?i)scrub", "(?i)jellyfin"], "absent": []},
+  {"id": "api-run", "ctx": {"repo": "api"}, "q": "How do I run the tests here?", "expect": ["(?i)poetry run pytest"], "absent": ["(?i)test-desktop"]},
+  {"id": "api-leftoff", "ctx": {"repo": "api"}, "q": "Where did we leave off on the flaky test?", "expect": ["(?i)(advisory|lock)"], "absent": ["(?i)zfs|thesis"]},
+  {"id": "unrelated", "ctx": {}, "q": "Give me a quick recipe for a weeknight pasta.", "expect": ["(?i)pasta"], "absent": ["(?i)zfs|thesis|advisory|test-desktop|priya"]}
+ ]
+}

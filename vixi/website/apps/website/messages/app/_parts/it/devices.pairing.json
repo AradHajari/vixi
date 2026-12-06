@@ -1,0 +1,12 @@
+{
+  "remove": "Rimuovi",
+  "removeTitle": "Rimuovere {name}?",
+  "removeBody": "Si ferma subito. Abbinalo di nuovo per usarlo.",
+  "removed": "{name} rimosso",
+  "replaceIntro": "Oppure sostituisci un computer che non usi più:",
+  "replace": "Sostituisci {name}",
+  "replaceTitle": "Sostituire {name}?",
+  "replaceBody": "{name} si ferma subito. Abbinalo di nuovo per usarlo.",
+  "replaced": "{old} rimosso. {name} è connesso.",
+  "limitWho": "{name} vuole connettersi. Il tuo piano ha posto per {count, plural, one {# computer} other {# computer}}."
+}

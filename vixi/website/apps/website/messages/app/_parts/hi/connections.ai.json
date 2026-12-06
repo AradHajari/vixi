@@ -1,0 +1,20 @@
+{
+  "title": "AI सब्सक्रिप्शन",
+  "lead": "किसी भी चैट से अपने Claude, Codex, Cursor, OpenCode और Antigravity प्लान इस्तेमाल करें",
+  "connectedCount": "{total} में से {connected} कनेक्टेड",
+  "needsComputer": "कंप्यूटर की ज़रूरत है",
+  "pairComputer": "कंप्यूटर पेयर करें",
+  "notInstalled": "इंस्टॉल नहीं है",
+  "howInstall": "इंस्टॉल कैसे करें",
+  "signInNeeded": "इंस्टॉल है, साइन इन करें",
+  "connect": "कनेक्ट करें",
+  "reconnect": "फिर से कनेक्ट करें",
+  "failed": "टेस्ट विफल रहा",
+  "off": "बंद",
+  "connectedVia": "कनेक्टेड · {how}",
+  "signedInUntested": "साइन इन है · {how} · टेस्ट नहीं हुआ",
+  "viaPlan": "{plan} प्लान",
+  "viaKey": "API कुंजी",
+  "viaSubscription": "आपका सब्सक्रिप्शन",
+  "inConnections": "Connections में खोलें"
+}

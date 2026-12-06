@@ -1,0 +1,82 @@
+{
+  "nav": "Agenci do kodowania",
+  "title": "Agenci do kodowania i subskrypcje",
+  "lead": "Wybierz, których agentów do kodowania może używać Vixi i w ramach jakiej subskrypcji. Vixi nigdy nie widzi Twoich haseł ani tokenów logowania.",
+  "loadError": "Nie udało się wyszukać Twoich agentów do kodowania. Upewnij się, że komputer jest włączony i połączony z internetem, a potem spróbuj ponownie.",
+  "empty": {
+    "title": "Brak połączonego komputera",
+    "body": "Połącz komputer, aby Vixi mógł znaleźć zainstalowanych na nim agentów do kodowania.",
+    "action": "Połącz komputer"
+  },
+  "state": {
+    "working": "Działa",
+    "unverified": "Jeszcze nie przetestowano",
+    "checking": "Testowanie…",
+    "failed": "Test nie powiódł się",
+    "needs_login": "Niepołączony",
+    "missing": "Niezainstalowany",
+    "off": "Wyłączony"
+  },
+  "via": {
+    "apiKey": "Klucz API",
+    "plan": "Plan {plan}",
+    "subscription": "Twoja subskrypcja"
+  },
+  "foundOn": "na komputerze {computer}",
+  "missing": "Nie znaleziono na Twoim komputerze. Zainstaluj go i otwórz ten ekran ponownie.",
+  "missingHint": "Nie znaleziono na Twoim komputerze. Jak zainstalować: {hint}",
+  "testOk": "Test zaliczony w {s} s",
+  "allow": "Pozwól Vixi używać: {agent}",
+  "connect": "Połącz",
+  "connecting": "Czekam na Twoje zalogowanie…",
+  "connectHint": "Otwiera w przeglądarce własne logowanie {agent}. Vixi nigdy nie widzi Twojego hasła ani tokena.",
+  "connectingHint": "Dokończ logowanie do {agent} w przeglądarce. Ten ekran odświeży się sam.",
+  "connectHintTerminal": "Otwiera okno Terminala na Twoim komputerze, aby zalogować się do {agent}. Vixi nigdy nie widzi Twojego hasła ani tokenu.",
+  "connectingHintTerminal": "Dokończ logowanie do {agent} w oknie Terminala. Ten ekran odświeża się sam.",
+  "connectTimeout": "Logowanie do {agent} nie zostało dokończone. Naciśnij Połącz, aby spróbować ponownie.",
+  "connectFailed": "Nie udało się rozpocząć logowania do {agent}. Otwórz {agent} raz w terminalu, zaloguj się tam, wróć tutaj i naciśnij Testuj.",
+  "useKey": "Użyj zamiast tego klucza API",
+  "key": {
+    "label": "Klucz API",
+    "placeholder": "Wklej swój klucz",
+    "save": "Zweryfikuj i zapisz",
+    "bad": "Ten klucz nie zadziałał. Sprawdź go i wklej ponownie.",
+    "hint": "Przechowywany w Keychain Twojego komputera i używany tylko dla: {agent}.",
+    "remove": "Usuń klucz",
+    "saving": "Zapisywanie…",
+    "verifying": "Sprawdzanie klucza…",
+    "desktopOnly": "Klucze API są zapisywane na Twoim komputerze, nie w przeglądarce. Otwórz aplikację Vixi na komputer, przejdź do Ustawienia > Agenci kodowania i dodaj tam klucz {agent}.",
+    "openDesktop": "Otwórz aplikację Vixi na komputer",
+    "noDesktop": "Aplikacja nie otworzyła się.",
+    "download": "Pobierz"
+  },
+  "cancel": "Anuluj",
+  "test": "Testuj",
+  "testAgain": "Testuj ponownie",
+  "testing": "Wysyłam malutką wiadomość testową…",
+  "testFailed": "Wiadomość testowa nie dostała odpowiedzi. Sprawdź logowanie i naciśnij Testuj ponownie.",
+  "usage": {
+    "title": "Zużycie",
+    "window5h": "Limit 5-godzinny",
+    "window7d": "Limit tygodniowy",
+    "windowOther": "Limit zużycia",
+    "used": "Zużyto {pct}%",
+    "resets": "zerowanie: {when}",
+    "tokens": "Tokeny: {n}",
+    "notReported": "{agent} nie podaje swojego zużycia.",
+    "notReportedShort": "Brak danych",
+    "counted": "Vixi naliczył w tym miesiącu tokeny: {n}.",
+    "session": "Dzisiaj",
+    "week": "Ten tydzień",
+    "month": "Ten miesiąc",
+    "byProject": "Według projektu",
+    "synced": "Zaktualizowano {when}"
+  },
+  "project": {
+    "allow": "Zezwól na {agent} w tym projekcie",
+    "offInSettings": "Wyłączony w Ustawieniach",
+    "notConnected": "Jeszcze niepołączony",
+    "hint": "Wyłączony agent nigdy nie jest używany w tym projekcie.",
+    "manage": "Skonfiguruj agentów"
+  }
+}

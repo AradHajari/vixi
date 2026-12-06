@@ -1,0 +1,86 @@
+{
+  "server": {
+    "label": "Server",
+    "title": "Server auswählen",
+    "lead": "Dein Passwort, deine Nachrichten und Dateien gehen an den Server, den du auswählst.",
+    "cloudHint": "Der Dienst von Vixi AI. Das ist die Standardauswahl.",
+    "own": "Selbst gehosteter Server",
+    "ownHint": "Ein Vixi-Server, den du oder dein Team betreibt.",
+    "address": "Serveradresse",
+    "localNote": "Verwende https. Einfaches http funktioniert nur für dieses Gerät und private Netzwerkadressen wie 192.168.1.20.",
+    "separate": "Jeder Server behält seine eigene Anmeldung. Beim Wechsel wird nichts gelöscht.",
+    "continue": "Weiter",
+    "back": "Zurück",
+    "confirmTitle": "Diesem Server vertrauen?",
+    "confirmBody": "Dein Passwort, deine Nachrichten und Dateien gehen an diesen Server. Fahre nur fort, wenn du weißt, wer ihn betreibt.",
+    "otherHosts": "Dieser Server verwendet auch diese Adressen:",
+    "otherConfirm": "Ich vertraue auch diesen Adressen",
+    "insecureNote": "Diese Verbindung ist nicht verschlüsselt. Jeder im selben Netzwerk könnte mitlesen. Nutze sie nur in einem Netzwerk, dem du vertraust.",
+    "needsSetup": "Dieser Server ist noch nicht eingerichtet. Als Nächstes erstellst du das Inhaberkonto.",
+    "connect": "Verbinden",
+    "errors": {
+      "empty": "Gib eine Serveradresse ein.",
+      "invalid": "Das ist keine Serveradresse. Gib zum Beispiel vixi.example.com ein.",
+      "insecure": "Diese Adresse braucht https. Einfaches http funktioniert nur für dieses Gerät und private Netzwerkadressen.",
+      "official": "Diese Adresse gehört zu Vixi Cloud. Wähle stattdessen Vixi Cloud aus.",
+      "unreachable": "Der Server ist nicht erreichbar. Prüfe die Adresse und ob der Server läuft.",
+      "redirected": "Diese Adresse leitet auf eine andere weiter. Gib stattdessen die endgültige Adresse ein.",
+      "notVixi": "Unter dieser Adresse gibt es keinen Vixi-Server.",
+      "badEndpoints": "Die Adressen dieses Servers sind nicht sicher. Bitte die Person, die ihn betreibt, die Einstellungen zu prüfen.",
+      "failed": "Der Server konnte nicht gewechselt werden. Versuch es noch einmal."
+    }
+  },
+  "join": {
+    "title": "Wer darf beitreten?",
+    "sub": "Du kannst das später in den Einstellungen ändern.",
+    "single-user": {
+      "title": "Nur ich",
+      "hint": "Niemand sonst kann ein Konto erstellen."
+    },
+    "invite-only": {
+      "title": "Von mir eingeladene Personen",
+      "hint": "Nur eingeladene Personen können ein Konto erstellen."
+    },
+    "open": {
+      "title": "Alle",
+      "hint": "Alle, die diesen Server öffnen können, können ein Konto erstellen."
+    },
+    "closedNote": "Dieser Server nimmt keine neuen Konten an. Melde dich stattdessen an.",
+    "inviteNote": "Für diesen Server brauchst du eine Einladung. Verwende die eingeladene E-Mail-Adresse."
+  },
+  "setup": {
+    "step": "Schritt {n} von {total}",
+    "tokenTitle": "Richte deinen Server ein",
+    "tokenSub": "Gib den Einrichtungscode aus dem Installationsprogramm ein oder füge den ganzen Einrichtungslink ein.",
+    "token": "Einrichtungscode",
+    "accountTitle": "Inhaberkonto erstellen",
+    "accountSub": "Der Inhaber verwaltet die Einstellungen und Personen dieses Servers.",
+    "modelTitle": "KI-Modell verbinden",
+    "modelSub": "Vixi braucht ein Modell, um zu antworten. Dein Server speichert den Schlüssel verschlüsselt.",
+    "provider": "Anbieter",
+    "apiKey": "API-Schlüssel",
+    "baseUrl": "Ollama-Adresse",
+    "model": "Modell (optional)",
+    "finish": "Einrichtung abschließen",
+    "skip": "Vorerst überspringen",
+    "errors": {
+      "badToken": "Dieser Einrichtungscode stimmt nicht. Prüfe die Anzeige des Installationsprogramms und versuch es noch einmal.",
+      "complete": "Dieser Server ist bereits eingerichtet. Melde dich stattdessen an.",
+      "needKey": "Gib einen API-Schlüssel ein.",
+      "needUrl": "Gib die Ollama-Adresse ein, z. B. http://ollama:11434."
+    }
+  },
+  "settings": {
+    "description": "Diese Einstellungen gelten für alle auf diesem Server. Nur der Inhaber kann sie sehen.",
+    "models": "KI-Modelle",
+    "ready": "Bereit",
+    "notSet": "Nicht eingerichtet",
+    "fromEnv": "In der Serverkonfiguration festgelegt",
+    "change": "Ändern",
+    "add": "Hinzufügen",
+    "people": "Personen",
+    "owner": "Inhaber",
+    "member": "Mitglied",
+    "saved": "Gespeichert"
+  }
+}

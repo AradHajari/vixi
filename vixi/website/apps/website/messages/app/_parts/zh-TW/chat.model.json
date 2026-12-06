@@ -1,0 +1,21 @@
+{
+  "label": "模型",
+  "triggerTitle": "模型：在此對話中回答的智慧",
+  "pillLabel": "此對話的模型：{tier}",
+  "thisChat": "此對話",
+  "default": "預設",
+  "defaultHint": "適度思考:細緻、均衡的回答。",
+  "tier": {
+    "smart": "最佳",
+    "fast": "快速"
+  },
+  "desc": {
+    "smart": "深度思考:為寫作、程式碼和難題提供最深入的回答。",
+    "fast": "簡單思考:最快的回答。"
+  },
+  "locked": "付費方案包含此項。查看方案",
+  "keepsHistory": "切換後此對話的紀錄會保留。",
+  "saving": "正在儲存",
+  "changeFailed": "無法變更模型：{error}",
+  "helperTier": "此助手使用{tier}模型"
+}

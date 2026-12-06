@@ -1,0 +1,10 @@
+import { open, signUp, send, OUT } from "./lib.mjs";
+const { browser, page, errors } = await open({ w: 1280, h: 800 });
+await signUp(page); await send(page, "what is a haiku");
+await page.waitForFunction(() => document.querySelector('[data-role=assistant][data-status=done]'), null, { timeout: 40000 });
+await page.waitForTimeout(1200);
+const turn = page.locator('[data-role=assistant]').last(); await turn.hover();
+await page.screenshot({ path: OUT + "foot-idle.png", clip: { x: 340, y: 200, width: 900, height: 330 } });
+await turn.getByRole("button", { name: "Copy" }).hover(); await page.waitForTimeout(450);
+await page.screenshot({ path: OUT + "foot-hover.png", clip: { x: 340, y: 200, width: 900, height: 330 } });
+console.log(errors.slice(0,2)); await browser.close();

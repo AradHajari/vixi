@@ -1,0 +1,20 @@
+{
+  "title": "Подписки на ИИ",
+  "lead": "Используйте тарифы Claude, Codex, Cursor, OpenCode и Antigravity в любом чате",
+  "connectedCount": "Подключено {connected} из {total}",
+  "needsComputer": "Нужен компьютер",
+  "pairComputer": "Привязать компьютер",
+  "notInstalled": "Не установлен",
+  "howInstall": "Как установить",
+  "signInNeeded": "Установлен, войдите",
+  "connect": "Подключить",
+  "reconnect": "Переподключить",
+  "failed": "Проверка не удалась",
+  "off": "Выключен",
+  "connectedVia": "Подключено · {how}",
+  "signedInUntested": "Вход выполнен · {how} · не проверен",
+  "viaPlan": "Тариф {plan}",
+  "viaKey": "Ключ API",
+  "viaSubscription": "Ваша подписка",
+  "inConnections": "Открыть в Подключениях"
+}

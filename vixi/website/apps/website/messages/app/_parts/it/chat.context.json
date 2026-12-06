@@ -1,0 +1,15 @@
+{
+  "summarized": "Messaggi precedenti riassunti",
+  "continued": "Seguito di una chat precedente",
+  "showSummary": "Mostra cosa ha conservato Vixi dei messaggi precedenti",
+  "hideSummary": "Nascondi il riepilogo",
+  "note": "Ora Vixi lavora a partire da questo riepilogo. I messaggi qui sopra restano qui per te.",
+  "continuedNote": "Questa chat è iniziata con questo riepilogo della precedente.",
+  "fallback": "Questa volta è più breve del solito.",
+  "summarizing": "Sto riassumendo i messaggi precedenti…",
+  "full": "Questa chat è troppo lunga perché Vixi possa andare avanti, anche dopo averla riassunta. Continua in una nuova chat: inizia con un riepilogo di questa, e questa chat resta com’è.",
+  "continueNew": "Continua in una nuova chat",
+  "continuedTitle": "{title} (seguito)",
+  "compacted": "Conversazione compattata",
+  "compacting": "Compattazione della conversazione…"
+}

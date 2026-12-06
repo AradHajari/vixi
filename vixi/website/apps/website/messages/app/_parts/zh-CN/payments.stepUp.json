@@ -1,0 +1,13 @@
+{
+  "passkey": "用通行密钥确认",
+  "password": "或使用账号密码",
+  "passwordFirst": "账号密码",
+  "withPassword": "用密码确认",
+  "google": "用 Google 确认",
+  "googleWaiting": "请在 Google 窗口中完成，之后会自动继续。",
+  "sendCode": "给我发送邮件验证码",
+  "codeSent": "我们已向你的邮箱发送了 6 位验证码。",
+  "code": "验证码",
+  "withCode": "用验证码确认",
+  "notConfirmed": "未能确认是你本人，请重试。"
+}

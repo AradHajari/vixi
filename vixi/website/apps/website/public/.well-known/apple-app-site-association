@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["ABVCA2Y52F.dev.tavix.app"],
+        "components": [
+          { "/": "/c/*", "comment": "Phone capture links open in the app." }
+        ]
+      }
+    ]
+  }
+}

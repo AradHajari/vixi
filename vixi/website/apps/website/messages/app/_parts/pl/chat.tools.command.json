@@ -1,0 +1,6 @@
+{
+  "ran": "Uruchomiono polecenie",
+  "failed": "Polecenie nie powiodło się",
+  "denied": "Polecenie odrzucone",
+  "stopped": "Polecenie zatrzymane"
+}

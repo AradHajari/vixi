@@ -1,0 +1,19 @@
+{
+  "title": "Máy tính này",
+  "runHere": "Chạy Vixi trên máy tính này",
+  "hint": "Khi máy tính này bật, Vixi làm việc tại đây thay vì trên đám mây. Khi máy ngủ, đám mây tiếp tục từ chỗ đã dừng.",
+  "state": {
+    "off": "Tắt. Vixi chạy trên đám mây.",
+    "preparing": "Đang chuẩn bị…",
+    "claiming": "Đang chuyển Vixi sang máy tính này…",
+    "starting": "Đang chuyển Vixi sang máy tính này…",
+    "running": "Đang chạy trên máy tính này.",
+    "waiting": "Vixi đang hoàn tất một việc trên đám mây. Sau đó sẽ chuyển sang đây.",
+    "stopping": "Đang chuyển Vixi về đám mây…",
+    "error": "Tạm thời chạy trên đám mây ({detail}).",
+    "unavailable": "Hãy mở trình trợ giúp Vixi AI trên máy tính này để dùng tính năng này.",
+    "standby": "Vixi đang chạy trên một máy tính khác của bạn. Máy này hỗ trợ bằng cách chạy các trợ lý."
+  },
+  "prefer": "Ưu tiên máy tính này",
+  "preferHint": "Khi nhiều máy tính của bạn đang bật, Vixi chạy trên máy này."
+}

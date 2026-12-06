@@ -1,0 +1,13 @@
+{
+  "passkey": "Confirmar con una llave de acceso",
+  "password": "O la contraseña de tu cuenta",
+  "passwordFirst": "La contraseña de tu cuenta",
+  "withPassword": "Confirmar con contraseña",
+  "google": "Confirmar con Google",
+  "googleWaiting": "Termina en la ventana de Google. Esto continúa solo.",
+  "sendCode": "Envíame un código por correo",
+  "codeSent": "Te enviamos un código de 6 dígitos por correo.",
+  "code": "Código",
+  "withCode": "Confirmar con código",
+  "notConfirmed": "Eso no confirmó que seas tú. Inténtalo de nuevo."
+}

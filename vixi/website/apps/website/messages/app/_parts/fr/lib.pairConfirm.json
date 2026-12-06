@@ -1,0 +1,9 @@
+{
+  "browser": "Autoriser le navigateur « {name} » ({os}) à utiliser votre Vixi AI ?\n\nNe continuez que si vous venez de lancer cette opération depuis votre propre navigateur.",
+  "computer": "Autoriser l’ordinateur « {name} » ({os}) à utiliser votre Vixi AI ?\n\nNe continuez que si vous venez de lancer cette opération depuis votre propre ordinateur.",
+  "allow": "Autoriser",
+  "requester": "Demandé depuis {from}.",
+  "app": "App Vixi AI",
+  "cli": "Ligne de commande Vixi",
+  "codeInvalid": "Ce code n’a pas fonctionné. Vérifiez-le et réessayez."
+}
