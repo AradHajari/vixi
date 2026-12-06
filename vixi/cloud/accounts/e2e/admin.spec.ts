@@ -6,7 +6,7 @@ import { agentContainer, firstUrl, modelReply, waitFor, waitForMail } from "./st
 /**
  * The admin console and the allowance meter on the local stack. Needs the dev .env's
  * VIXI_ADMIN_EMAILS to include ADMIN.email (vixi/cloud/deploy/README.md "Admin console"), and the
- * diagnostics bucket (compose.dev.yaml's MinIO) for the diagnostics step.
+ * diagnostics bucket (compose.dev.yaml's dev-s3) for the diagnostics step.
  */
 
 test.describe.configure({ mode: "serial" });

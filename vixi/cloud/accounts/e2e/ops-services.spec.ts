@@ -33,9 +33,17 @@ function sql(query: string): string {
   return docker(["exec", "vixi-postgres-1", "psql", "-U", "vixi", "-d", "vixi", "-tAc", query]).trim();
 }
 
-/** Python in the agent, as the user that owns its home (the gateway's own user), from /opt/hermes. */
+/**
+ * A command in the agent as the gateway runs: its user (the owner of its home), from /opt/hermes, with the s6
+ * container environment (which, in dev, points Python at the trust store holding the dev CA).
+ */
+function inAgent(args: string[], input?: string): string {
+  const withContainerEnv = 'for f in /run/s6/container_environment/*; do export "${f##*/}=$(cat "$f")"; done; exec "$@"';
+  return docker(["exec", ...(input === undefined ? [] : ["-i"]), "-u", user, "-w", "/opt/hermes", agent, "sh", "-c", withContainerEnv, "sh", ...args], input);
+}
+
 function agentPython(code: string): string {
-  return docker(["exec", "-i", "-u", user, "-w", "/opt/hermes", agent, PY, "-"], code);
+  return inAgent([PY, "-"], code);
 }
 
 async function signUp(page: Page): Promise<void> {
@@ -55,6 +63,8 @@ test.beforeAll(async ({ browser }) => {
   const slug = new URL(info.url).hostname.split(".")[0] ?? "";
   const c = await waitFor("agent running", () => (agentContainer(slug)?.state === "running" ? agentContainer(slug) : null), 240_000);
   agent = c.name;
+  // Healthy means the gateway is up, so the Vixi Cloud init step (dev CA trust, config) has run.
+  await waitFor("agent healthy", () => docker(["inspect", "-f", "{{.State.Health.Status}}", agent]).trim() === "healthy", 240_000);
   user = docker(["exec", agent, "sh", "-c", 'stat -c %u:%g "$HERMES_HOME"']).trim();
 });
 
@@ -104,7 +114,7 @@ print(json.dumps(r and dataclasses.asdict(r)))
 });
 
 test("Diagnostics: `vixi debug share --vixi` in the agent uploads its bundle privately to Vixi", async ({ request }) => {
-  const out = docker(["exec", "-u", user, "-w", "/opt/hermes", agent, PY, "-m", "hermes_cli.main", "debug", "share", "--vixi", "--yes", "--lines", "50"]);
+  const out = inAgent([PY, "-m", "hermes_cli.main", "debug", "share", "--vixi", "--yes", "--lines", "50"]);
   expect(out).toContain("Debug bundle sent to Vixi (private)");
   expect(out).toContain("viewable only by Vixi staff");
   expect(out).not.toMatch(/Nous/);
