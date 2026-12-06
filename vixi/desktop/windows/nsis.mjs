@@ -44,6 +44,10 @@ const result = spawnSync(process.execPath, [path.join(builder, bin),
   '--prepackaged', unpacked, '--win', 'nsis', `--${arch}`,
   '--config', 'electron-builder.config.cjs', '--publish', 'never',
   `-c.extraMetadata.version=${version}`,
+  // electron-builder 27's default NSIS bundle runs makensis through a .cmd wrapper that garbles
+  // the quoted VIAddVersionKey arguments ("unterminated string parsing line"); the legacy
+  // toolset runs makensis.exe directly.
+  '-c.toolsets.nsis=0.0.0',
   // The uninstall entry's help/info links default to package.json's repository (upstream's).
   '-c.extraMetadata.homepage=https://tavix.dev',
   ...positionals], { cwd: app, stdio: 'inherit', env })

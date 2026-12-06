@@ -15,6 +15,7 @@ New-Item -ItemType Directory -Force -Path $Out | Out-Null
 $evidence = [ordered]@{ installer = (Resolve-Path -LiteralPath $Installer).Path }
 $uninstallKeys = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*'
 
+# Callers wrap this in @(): PowerShell unrolls a one-element result into the bare entry.
 function Get-VixiEntry {
     @(Get-ItemProperty $uninstallKeys -ErrorAction SilentlyContinue |
         Where-Object { $_.PSObject.Properties['DisplayName'] -and $_.DisplayName -match 'Vixi|Hermes|Nous' })
@@ -41,7 +42,7 @@ try {
     if ($p.ExitCode -ne 0) { throw "Installer exited $($p.ExitCode)" }
     $evidence.installSeconds = [int]$sw.Elapsed.TotalSeconds
 
-    $entries = Get-VixiEntry
+    $entries = @(Get-VixiEntry)
     if ($entries.Count -ne 1) { throw "Expected one uninstall entry, found $($entries.Count)" }
     $entry = $entries[0]
     $installRoot = $entry.InstallLocation
@@ -97,7 +98,7 @@ try {
         Copy-Item -Recurse -Force (Join-Path $home_ 'logs') (Join-Path $Out 'logs')
     }
     try {
-        $entries = Get-VixiEntry
+        $entries = @(Get-VixiEntry)
         if ($entries.Count) {
             # The NSIS uninstaller copies itself to %TEMP% and returns at once; wait for the entry to go.
             $command = $entries[0].QuietUninstallString
@@ -105,8 +106,8 @@ try {
             $evidence.uninstallCommand = $command
             Start-Process -FilePath cmd.exe -ArgumentList '/c', $command -Wait
             $deadline = (Get-Date).AddMinutes(5)
-            while ((Get-VixiEntry).Count -and (Get-Date) -lt $deadline) { Start-Sleep -Seconds 2 }
-            if ((Get-VixiEntry).Count) { throw 'Uninstall entry still present after 5 minutes' }
+            while (@(Get-VixiEntry).Count -and (Get-Date) -lt $deadline) { Start-Sleep -Seconds 2 }
+            if (@(Get-VixiEntry).Count) { throw 'Uninstall entry still present after 5 minutes' }
             if ($installRoot -and (Test-Path -LiteralPath (Join-Path $installRoot 'Vixi.exe'))) { throw 'Vixi.exe still present after uninstall' }
             $evidence.uninstalled = $true
         }

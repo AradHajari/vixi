@@ -191,19 +191,8 @@ jobs:
           cp /c/Windows/System32/notepad.exe apps/desktop/release/win-unpacked/Vixi.exe
 
       - name: Wrap it in an NSIS installer
-        id: nsis-default
-        continue-on-error: true
         shell: bash
-        env:
-          DEBUG: electron-builder
         run: node vixi/desktop/windows/nsis.mjs --version 0.23.6 --arch x64
-
-      - name: Wrap it with the legacy NSIS toolset
-        if: steps.nsis-default.outcome == 'failure'
-        shell: bash
-        env:
-          DEBUG: electron-builder
-        run: node vixi/desktop/windows/nsis.mjs --version 0.23.6 --arch x64 -- -c.toolsets.nsis=0.0.0
 
       - name: Install and uninstall it
         shell: powershell
