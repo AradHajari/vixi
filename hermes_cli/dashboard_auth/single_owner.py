@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from hermes_cli.dashboard_auth.registry import list_session_providers
 
-DOCS_URL = "https://hermes-agent.nousresearch.com/docs/user-guide/features/web-dashboard#one-owner-per-hermes"
+DOCS_URL = "https://tavix.dev/docs/user-guide/features/web-dashboard#one-owner-per-hermes"
 
 
 def multi_account_providers() -> list[str]:
