@@ -8,6 +8,7 @@ import { classifyUrl } from '../core/allowlist'
 import { parseDeepLink, resolveRouteUrl, routeFromPush, type Route } from '../core/deeplink'
 import { VixiShell } from '../native/vixi-shell'
 import { LOCK_GRACE_MS, verifyUser } from '../services/lock'
+import { addReminder, scanIntoNewChat } from '../services/routes'
 import { loadSettings } from '../services/settings'
 import { putInComposer } from './composer'
 import { showLock } from './lock-overlay'
@@ -30,6 +31,8 @@ declare global {
       haptic(kind?: 'light' | 'medium' | 'success' | 'warning' | 'error'): void
       confirm(reason: string): Promise<boolean>
       openSettings(): void
+      /** Scan a document with the camera and attach it to a new chat. */
+      scanDocument(): void
     }
   }
 }
@@ -54,6 +57,18 @@ async function openRoute(route: Route | null): Promise<void> {
   }
   if (route.kind === 'share') {
     await VixiShell.setPendingShare({ share: route.share })
+    return
+  }
+  if (route.kind === 'scan') {
+    await scanIntoNewChat()
+    return
+  }
+  if (route.kind === 'remind') {
+    // The same reminder can arrive twice: shown in the foreground, then its banner tapped.
+    const key = `vixi.reminder.${JSON.stringify(route.reminder)}`
+    if (sessionStorage.getItem(key)) return
+    sessionStorage.setItem(key, '1')
+    await addReminder(route.reminder)
     return
   }
   const settings = await loadSettings()
@@ -171,6 +186,7 @@ function exposeApi(): void {
     },
     confirm: (reason) => verifyUser(reason),
     openSettings: () => void openRoute({ kind: 'settings' }),
+    scanDocument: () => void openRoute({ kind: 'scan' }),
   }
 }
 
@@ -191,9 +207,12 @@ function main(): void {
   void PushNotifications.addListener('pushNotificationActionPerformed', (action) =>
     void openRoute(routeFromPush(action.notification.data, ENV)),
   )
-  void PushNotifications.addListener('pushNotificationReceived', () =>
-    void Haptics.notification({ type: NotificationType.Success }).catch(() => undefined),
-  )
+  void PushNotifications.addListener('pushNotificationReceived', (notification) => {
+    void Haptics.notification({ type: NotificationType.Success }).catch(() => undefined)
+    // A reminder the agent just set up while the owner is in the app: ask now, not after a tap.
+    const route = routeFromPush(notification.data, ENV)
+    if (route?.kind === 'remind') void openRoute(route)
+  })
   void VixiShell.addListener('share', () => void takeShare())
   setupLock()
   exposeApi()

@@ -1,6 +1,7 @@
 import { appOrigin, type VixiEnv } from '../config/env'
 import { isAllowedInApp, normaliseAgentUrl } from '../core/allowlist'
 import { parseAgentInfo, parseRetryAfter, type AgentInfo } from '../core/agent-state'
+import { parseStoreState, type StorePurchase, type StoreState } from '../core/store'
 import { SessionExpired, type Auth } from './auth'
 import { HttpError, request, type Request, type Response } from './http'
 
@@ -87,5 +88,30 @@ export class VixiApi {
 
   async unregisterPush(id: string): Promise<void> {
     await this.call({ method: 'DELETE', path: `/api/push/register/${encodeURIComponent(id)}`, timeoutMs: 5000 })
+  }
+
+  /** GET /api/me/store; null when the server has no in-app purchases (404). */
+  async store(): Promise<StoreState | null> {
+    try {
+      const res = await this.call({ method: 'GET', path: '/api/me/store' })
+      return parseStoreState(res.data)
+    } catch (e) {
+      if (e instanceof HttpError && (e.status === 404 || e.status === 405)) return null
+      throw e
+    }
+  }
+
+  /** Hand a store purchase to the server, which verifies it with the store and applies the plan. */
+  async confirmPurchase(purchase: StorePurchase): Promise<{ plan: string }> {
+    const res =
+      purchase.store === 'apple'
+        ? await this.call({ method: 'POST', path: '/api/billing/apple/transactions', data: { signedTransaction: purchase.signedTransaction } })
+        : await this.call({
+            method: 'POST',
+            path: '/api/billing/google/purchases',
+            data: { productId: purchase.productId, purchaseToken: purchase.purchaseToken },
+          })
+    const plan = (res.data as Record<string, unknown> | null)?.plan
+    return { plan: typeof plan === 'string' ? plan : 'free' }
   }
 }

@@ -179,9 +179,10 @@ class TestRegister:
         monkeypatch.setenv("VIXI_INSTANCE_TOKEN", TOKEN)
         ctx = MagicMock()
         plugin.register(ctx)
-        kwargs = ctx.register_tool.call_args.kwargs
-        assert kwargs["name"] == "vixi_notify" and kwargs["toolset"] == "vixi"
-        assert kwargs["schema"] is plugin.NOTIFY_SCHEMA
+        tools = {c.kwargs["name"]: c.kwargs for c in ctx.register_tool.call_args_list}
+        assert set(tools) == {"vixi_notify", "vixi_location_reminder"}
+        assert all(t["toolset"] == "vixi" for t in tools.values())
+        assert tools["vixi_notify"]["schema"] is plugin.NOTIFY_SCHEMA
         hooks = {c.args[0] for c in ctx.register_hook.call_args_list}
         assert hooks == {"on_human_input_request", "on_session_end"}
 
@@ -197,7 +198,7 @@ class TestRegister:
         assert manifest is not None
         assert manifest.name == "vixi-cloud"
         assert manifest.kind in ("", "standalone")  # a general plugin: opt-in via plugins.enabled
-        assert manifest.provides_tools == ["vixi_notify"]
+        assert manifest.provides_tools == ["vixi_notify", "vixi_location_reminder"]
         assert set(manifest.provides_hooks) == {"on_human_input_request", "on_session_end"}
 
 

@@ -1,0 +1,163 @@
+{
+  "identifier" : "6E1B6C2A",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+
+  ],
+  "settings" : {
+    "_applicationInternalID" : "6E1B6C2B",
+    "_developerTeamID" : "",
+    "_failTransactionsEnabled" : false,
+    "_lastSynchronizedDate" : 0,
+    "_locale" : "en_CA",
+    "_storefront" : "CAN",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "6E1B6C30",
+      "localizations" : [
+
+      ],
+      "name" : "Vixi",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "14.99",
+          "familyShareable" : false,
+          "groupNumber" : 2,
+          "internalID" : "6E1B6C31",
+          "introductoryOffer" : {
+            "internalID" : "6E1B6C41",
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1M"
+          },
+          "localizations" : [
+            {
+              "description" : "A smarter model and a bigger daily allowance.",
+              "displayName" : "Vixi Plus",
+              "locale" : "en_CA"
+            }
+          ],
+          "productID" : "vixi_plus_monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Plus monthly",
+          "subscriptionGroupID" : "6E1B6C30",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "149.90",
+          "familyShareable" : false,
+          "groupNumber" : 2,
+          "internalID" : "6E1B6C32",
+          "introductoryOffer" : {
+            "internalID" : "6E1B6C42",
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1M"
+          },
+          "localizations" : [
+            {
+              "description" : "A smarter model and a bigger daily allowance.",
+              "displayName" : "Vixi Plus",
+              "locale" : "en_CA"
+            }
+          ],
+          "productID" : "vixi_plus_yearly",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Plus yearly",
+          "subscriptionGroupID" : "6E1B6C30",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "29.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6E1B6C33",
+          "introductoryOffer" : {
+            "internalID" : "6E1B6C43",
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1M"
+          },
+          "localizations" : [
+            {
+              "description" : "The most capable setup, and Vixi can stay awake around the clock.",
+              "displayName" : "Vixi Pro",
+              "locale" : "en_CA"
+            }
+          ],
+          "productID" : "vixi_pro_monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Pro monthly",
+          "subscriptionGroupID" : "6E1B6C30",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "299.90",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6E1B6C34",
+          "introductoryOffer" : {
+            "internalID" : "6E1B6C44",
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1M"
+          },
+          "localizations" : [
+            {
+              "description" : "The most capable setup, and Vixi can stay awake around the clock.",
+              "displayName" : "Vixi Pro",
+              "locale" : "en_CA"
+            }
+          ],
+          "productID" : "vixi_pro_yearly",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Pro yearly",
+          "subscriptionGroupID" : "6E1B6C30",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

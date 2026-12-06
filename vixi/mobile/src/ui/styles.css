@@ -253,6 +253,28 @@ button:focus-visible {
   transform: translateX(20px);
 }
 
+.chip {
+  min-height: 36px;
+  padding: 0 16px;
+  font-size: 15px;
+  background: var(--paper);
+  color: var(--ink);
+  flex: none;
+}
+
+.inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.fine {
+  font-size: 12px;
+  margin-top: 10px;
+}
+
 .section-title {
   font-size: 13px;
   color: var(--muted);

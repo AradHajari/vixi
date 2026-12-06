@@ -6,7 +6,13 @@ A Capacitor 9 native shell around the Vixi web app that every user's agent serve
 - native sign-in
 - push notifications
 - an app lock
-- share into Vixi
+- share into Vixi from any app (iOS share extension, Android share sheet), text, links, images
+  and files
+- "Ask Vixi" with Siri, Spotlight and the Shortcuts app; home-screen quick actions and Android
+  app shortcuts
+- document scanning into a new chat
+- reminders that go off when you arrive at or leave a place, set by your agent, kept on the phone
+- Vixi plans bought in the app (App Store / Google Play), off until the products exist
 - deep links and universal links
 - the camera and microphone for the web app
 - haptics
@@ -76,8 +82,9 @@ Screenshots from the Simulator and the emulator, both against the local mock, ar
 | `src/ui/` | Bootstrap screens, theme from `vixi/brand/tokens.json` |
 | `src/shell/` | Script injected into the agent page |
 | `src/native/` | TypeScript side of the VixiShell plugin |
-| `ios/App/App/` | `VixiBridgeViewController.swift`, `VixiShellPlugin.swift`, `ShellChrome.swift`, SwiftUI `App.swift` |
-| `android/app/src/main/java/dev/tavix/vixi/` | `MainActivity.kt`, `VixiShellPlugin.kt` |
+| `ios/App/App/` | `VixiBridgeViewController.swift`, `VixiShellPlugin.swift`, `ShellChrome.swift`, SwiftUI `App.swift`; `ShareInbox.swift`, `VixiIntents.swift`, `DocumentScanner.swift`, `LocationReminders.swift`, `StoreKitBridge.swift` |
+| `ios/App/ShareExtension/` | The share extension (`dev.tavix.vixi.share`) |
+| `android/app/src/main/java/dev/tavix/vixi/` | `MainActivity.kt`, `VixiShellPlugin.kt`, `LocationReminders.kt`, `PlayBilling.kt` |
 | `dev/mock-server/` | Local mock of the Vixi cloud contract |
 | `scripts/` | Asset generation, Simulator/emulator runs, release builds |
 
@@ -128,7 +135,8 @@ provides:
 - the Vixi API, including wake, push registration and web-session
 - a placeholder agent page behind its own OIDC round trip
 
-The placeholder page reports whether the native shell connected.
+The placeholder page reports whether the native shell connected, the hash route (`#/` is a new
+chat), and the files dropped into its composer; Enter sends, like the web app.
 
 ```sh
 npm run mock                              # http://app.localhost:8787
@@ -147,6 +155,9 @@ Mock settings come from environment variables:
 | `MOCK_TOKEN_TTL` | `3600` | Access token lifetime in seconds |
 | `MOCK_WAKE_SECONDS` | `4` | How long a sleeping agent takes to wake |
 | `MOCK_PROVISION_SECONDS` | `8` | How long provisioning takes |
+| `MOCK_PLAN` | `free` | The signed-in user's plan |
+| `MOCK_IAP` | `on` | `off` makes `GET /api/me/store` report that neither store sells |
+| `MOCK_KEEP_SESSIONS` | `0` | `1` accepts refresh tokens from an earlier mock run, so a signed-in device stays signed in |
 
 Any email signs in.
 
@@ -155,6 +166,8 @@ Any email signs in.
 ```sh
 VIXI_ENV=dev scripts/ios-sim.sh               # optional device name, default "iPhone 18 Pro"
 xcrun simctl openurl booted 'vixi://share?text=Hello'
+xcrun simctl openurl booted 'vixi://ask?text=What%27s%20on%20today%3F'   # new chat, sent
+xcrun simctl openurl booted 'vixi://remind?title=Buy%20milk&place=Safeway&lat=37.3349&lon=-122.00902'
 xcrun simctl push booted dev.tavix.vixi push.json   # {"aps":{"alert":{"title":"…","body":"…"}},"url":"/sessions/42"}
 ```
 
@@ -171,6 +184,98 @@ adb shell am start -a android.intent.action.VIEW -d 'vixi://settings' dev.tavix.
 ```
 
 `npm run ios` and `npm run android` sync and open the projects in Xcode or Android Studio.
+
+## Share, Siri, scanning, place reminders and plans
+
+**Share into Vixi.**
+
+- iOS: the share extension (`ios/App/ShareExtension/`) accepts text, one web link, and up to 10
+  images or files, 15 MB in all. It copies them into the App Group `group.dev.tavix.vixi`
+  (`ShareInbox.swift`: files first, `item.json` last) and opens `vixi://share?inbox=<id>`. The app
+  takes the newest share when it opens or becomes active and empties the inbox. Shares older
+  than an hour are dropped. If iOS will not open the app, the extension says "Saved. Open Vixi to
+  continue."
+- Android: `ACTION_SEND` / `ACTION_SEND_MULTIPLE` for text, images, PDFs and other files.
+- Either way the shell opens a **new chat** (`#/`) and puts the content in the composer; files
+  arrive as a drop. Nothing is sent until you press send.
+
+**Ask Vixi.** `vixi://ask?text=` opens a new chat and sends the text. `vixi://new` opens an
+empty one and `vixi://scan` starts a scan.
+
+- iOS App Intents (`VixiIntents.swift`): "Ask Vixi" (asks for the question), "New chat" and
+  "Scan a document". They are App Shortcuts, so they work in Siri ("Ask Vixi"), Spotlight, the
+  Shortcuts app and the Action button, with no setup.
+- Quick actions (long press on the icon): iOS has New chat, Scan a document and App settings
+  (`Info.plist` `UIApplicationShortcutItems`); Android has the same three in
+  `res/xml/shortcuts.xml`.
+
+**Scan a document.** VisionKit's document camera (iOS) or the ML Kit document scanner (Android,
+through Google Play services, no camera permission) makes one PDF, "Scan 2026-12-06 14.05.pdf",
+attached to a new chat. The Simulator has no camera and says so.
+
+**Place reminders.** The agent's `vixi_location_reminder` tool (`vixi/plugins/vixi_cloud/`) sends
+a push whose tap opens `vixi://remind?title=&body=&place=&lat=&lon=&radius=&when=arrive|leave`.
+
+- The phone asks you to confirm each one in a system dialog. Opening such a link never sets a
+  reminder silently.
+- It looks the place up on the phone if it has no coordinates, then asks for notifications and
+  location: iOS "While Using" (`UNLocationNotificationTrigger`); Android "Allow all the time" for
+  geofencing, which the dialog explains before Android's screen.
+- The phone keeps the reminder and shows a local notification when you get there. Your location
+  never leaves the phone, and the agent never learns whether the reminder went off. Each one goes
+  off once. App settings list them, with Remove. Android re-registers them after a reboot.
+- Limits: 20 on iOS, 50 on Android, radius 100–5000 m (200 by default).
+
+**Plans in the app.** See [`../CONTRACT.md`](../CONTRACT.md) "In-app purchases".
+
+- App settings show the plan. When the server's `GET /api/me/store` says this platform's store
+  sells and the store returns the products, it also offers Plus and Pro, monthly or yearly, with
+  the store's localised prices, the subscription terms, Restore purchases, Terms and Privacy.
+- iOS uses StoreKit 2 with `appAccountToken` = the account's token; Android uses Play Billing 8
+  with `obfuscatedAccountId`. The app sends the signed transaction or purchase token to
+  `/api/billing/apple/transactions` or `/api/billing/google/purchases`, and finishes the
+  transaction only after the server has verified it and changed the plan. Purchases that were
+  not confirmed (no network, app killed) are retried on the next launch. Renewals, refunds and
+  cancellations reach the server through App Store Server Notifications v2 and Play Real-time
+  developer notifications.
+- Store rules: inside the app (`VixiApp` user agent, or `?client=vixi-app`) the accounts pages
+  offer no Stripe checkout or portal. A plan bought on the web is managed on the web, and the app
+  says so without a link. A store plan is managed in the store (Manage subscription).
+- **Off until the owner sets it up**: the accounts server answers `apple: false, google: false`
+  until `VIXI_IAP_APPLE` / `VIXI_IAP_GOOGLE` are set (`../cloud/deploy/README.md`). With them off, the app
+  shows the plan only.
+
+Owner setup (App Store Connect products and Server Notifications, Play Console products, service
+account and Real-time developer notifications, then `VIXI_IAP_APPLE=true` / `VIXI_IAP_GOOGLE=true`)
+is in [`../cloud/deploy/README.md`](../cloud/deploy/README.md) "In-app purchases".
+
+To try StoreKit locally, `ios/App/App/Vixi.storekit` has the four products: in Xcode, Edit
+Scheme > Run > Options > StoreKit Configuration > `Vixi.storekit`, run from Xcode, and set
+`VIXI_IAP_APPLE` on a local accounts server (or use the mock, which sells by default and trusts
+any transaction). `simctl launch` does not load a StoreKit configuration, so the plan section
+shows no offers there.
+
+### How to verify
+
+Automated: `npm run lint && npm run typecheck && npm test` (deep links, reminder parsing, plan
+logic, purchase confirmation and retries, composer insertion); `scripts/run_tests.sh
+vixi/plugins/vixi_cloud/tests` for the reminder tool; the accounts tests for receipt
+verification and notifications.
+
+By hand, against the mock (`MOCK_KEEP_SESSIONS=1 npm run mock`, `VIXI_ENV=dev scripts/ios-sim.sh`):
+
+| Check | How | Expect |
+|---|---|---|
+| Ask Vixi | `xcrun simctl openurl booted 'vixi://ask?text=Hi'` | A new chat, "Hi" sent |
+| Share extension | Photos or Files > Share > Vixi | Vixi opens a new chat with the image attached |
+| Share (no UI) | Write a share into the App Group's `ShareInbox/<id>/` (`item.json` with `createdAt` in seconds since 2001) and open `vixi://share?inbox=<id>` | Same, also when Vixi is already open |
+| Siri / Spotlight | Search "Ask Vixi" in Spotlight, or the Shortcuts app | The three Vixi actions |
+| Quick actions | Long press the Vixi icon | New chat, Scan a document, App settings |
+| Scan | A device: quick action > Scan a document | The PDF attached to a new chat |
+| Reminder | Open the `vixi://remind` link above > Remind me > allow | Listed in App settings; on a device, a notification on arrival |
+| Plans | Xcode run with `Vixi.storekit` > App settings > Plus | Store sheet; after buying, the plan reads Vixi Plus (mock) |
+| Android share | Files > a picture > Share > Vixi | New chat with the picture |
+| Android reminder | `adb shell am start -a android.intent.action.VIEW -d '<remind link>' dev.tavix.vixi` | Confirm, location "While using", the "all the time" explainer, Android's screen, notifications; listed in App settings |
 
 ## Icons and splash screens
 
@@ -217,8 +322,11 @@ VIXI_IOS_TEAM_ID=ABCDE12345 VIXI_BUILD_NUMBER=7 npm run release:ios
 ```
 
 - Signing is automatic through the Apple account signed in to Xcode.
-- For CI, set `VIXI_IOS_SIGNING=manual` and `VIXI_IOS_PROFILE=<profile name>`, with the
-  distribution certificate in the keychain.
+- For CI, set `VIXI_IOS_SIGNING=manual`, `VIXI_IOS_PROFILE=<app profile name>` and
+  `VIXI_IOS_SHARE_PROFILE=<share extension profile name>`, with the distribution certificate in
+  the keychain.
+- Both App IDs (`dev.tavix.vixi`, `dev.tavix.vixi.share`) need the App Group
+  `group.dev.tavix.vixi`. Automatic signing registers them when the Xcode account may.
 - `VIXI_IOS_EXPORT_METHOD` is `app-store-connect` (default), `release-testing` or `debugging`.
 - `ExportOptions.plist` is generated per run under `build/`, so the team id stays out of git.
 - Before shipping universal links, `app.tavix.dev` must serve `apple-app-site-association` for
@@ -250,8 +358,18 @@ Gradle. Build numbers come from `VIXI_BUILD_NUMBER`.
 
 ## Notes and limits
 
-- **Share on iOS** goes through the `vixi://share?text=&url=&title=` scheme, for example from a
-  Shortcut. A share-sheet extension needs an App Group and is not built yet.
+- **Share text by link.** `vixi://share?text=&url=&title=` still works, for example from a
+  Shortcut. Files only come through the share extension or Android's share sheet.
+- **Not built, on purpose:**
+  - Android Assistant App Actions: Google is retiring them in favour of Gemini, and the app
+    shortcuts plus `vixi://ask` cover the same ground.
+  - A scan-to-text (OCR) step: the agent reads PDFs and images itself, so the phone sends the
+    scan as it is.
+  - Reminders by time: the agent already has scheduled tasks and push notifications.
+- **Geofences on the Android emulator** register (`dumpsys activity service
+  com.google.android.gms/com.google.android.location.internal.GoogleLocationManagerService`
+  lists them) but the emulator's location rarely reaches the geofencer, so check arrival on a
+  device. Android needs Google Location Accuracy on for geofences; the app says so if it is off.
 - **Biometric approvals.** `window.VixiNative.confirm(reason)` exists, but the web app does not
   call it yet. Gating approvals behind Face ID belongs in a web-app plugin.
 - **App settings** have no entry in the web app's own UI yet. They are reached in two ways:

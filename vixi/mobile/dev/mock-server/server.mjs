@@ -17,7 +17,8 @@
 //   POST /__mock/reset                    forget sessions and devices
 //
 // Env: PORT (8787), MOCK_BASE (localhost), MOCK_AGENT (running), MOCK_SLUG (demo),
-//      MOCK_TOKEN_TTL seconds (3600), MOCK_WAKE_SECONDS (4), MOCK_PROVISION_SECONDS (8)
+//      MOCK_TOKEN_TTL seconds (3600), MOCK_WAKE_SECONDS (4), MOCK_PROVISION_SECONDS (8),
+//      MOCK_KEEP_SESSIONS (0; 1 accepts refresh tokens from an earlier run), MOCK_PLAN (free), MOCK_IAP (on: both stores sell; off: GET /api/me/store says neither does)
 
 import { createHash, randomBytes } from 'node:crypto'
 import { createServer } from 'node:http'
@@ -34,7 +35,14 @@ const APP_HOST = `app.${BASE}`
 const AGENT_HOST = `${SLUG}.agents.${BASE}`
 const APP = `http://${APP_HOST}${portSuffix}`
 const AGENT = `http://${AGENT_HOST}${portSuffix}`
-const USER = { id: 'user_mock_1', email: 'arad@example.com', name: 'Arad', plan: 'pro', createdAt: '2026-12-01T00:00:00Z' }
+const USER = { id: 'user_mock_1', email: 'arad@example.com', name: 'Arad', plan: process.env.MOCK_PLAN ?? 'free', createdAt: '2026-12-01T00:00:00Z' }
+const IAP = (process.env.MOCK_IAP ?? 'on') !== 'off'
+const STORE_PRODUCTS = ['plus', 'pro'].flatMap((plan) => [
+  { id: `vixi_${plan}_monthly`, plan, interval: 'month' },
+  { id: `vixi_${plan}_yearly`, plan, interval: 'year' },
+])
+// In-app purchases the mock "verified" (it trusts any signed transaction or purchase token).
+const store = { billedBy: 'none', purchases: [] }
 
 const state = {
   agent: process.env.MOCK_AGENT ?? 'running', // running | sleeping | provisioning | none
@@ -226,7 +234,10 @@ async function accounts(req, res, url) {
         return send(res, 400, { error: 'invalid_grant', error_description: 'PKCE verification failed' })
       }
     } else if (body.grant_type === 'refresh_token') {
-      if (!state.refreshTokens.delete(body.refresh_token)) return send(res, 400, { error: 'invalid_grant' })
+      // MOCK_KEEP_SESSIONS=1 accepts refresh tokens from an earlier mock run, so a signed-in
+      // Simulator or emulator stays signed in across mock restarts (scripted checks).
+      const known = state.refreshTokens.delete(body.refresh_token)
+      if (!known && !(process.env.MOCK_KEEP_SESSIONS === '1' && body.refresh_token)) return send(res, 400, { error: 'invalid_grant' })
     } else {
       return send(res, 400, { error: 'unsupported_grant_type' })
     }
@@ -261,6 +272,34 @@ async function accounts(req, res, url) {
     if (!bearer(req)) return send(res, 401, { error: 'unauthorized' })
 
     if (p === '/api/me' && req.method === 'GET') return send(res, 200, USER)
+
+    // In-app purchases (vixi/CONTRACT.md "In-app purchases"). The real server verifies with Apple
+    // or Google; the mock takes the product from the request (Google) or the JWS payload (Apple).
+    if (p === '/api/me/store' && req.method === 'GET') {
+      return send(res, 200, {
+        apple: IAP, google: IAP, accountToken: '6f1c2b1e-8a5d-4c3e-9b7a-0d2e4f6a8c10', products: STORE_PRODUCTS,
+        plan: USER.plan, billedBy: USER.plan === 'free' ? 'none' : store.billedBy === 'none' ? 'stripe' : store.billedBy,
+        status: USER.plan === 'free' ? null : 'active', renews: USER.plan === 'free' ? null : '2027-01-06T00:00:00Z',
+      })
+    }
+    if ((p === '/api/billing/apple/transactions' || p === '/api/billing/google/purchases') && req.method === 'POST') {
+      if (!IAP) return send(res, 503, { error: 'store_disabled', message: 'In-app purchases are off.' })
+      const body = await readBody(req)
+      let productId = body.productId
+      if (p.includes('apple')) {
+        try {
+          productId = JSON.parse(Buffer.from(String(body.signedTransaction).split('.')[1], 'base64url').toString()).productId
+        } catch {
+          return send(res, 400, { error: 'invalid_transaction', message: 'Not a signed transaction.' })
+        }
+      }
+      const product = STORE_PRODUCTS.find((x) => x.id === productId)
+      if (!product) return send(res, 400, { error: 'unknown_product', message: 'Not a Vixi plan.' })
+      USER.plan = product.plan
+      store.billedBy = p.includes('apple') ? 'apple' : 'google'
+      store.purchases.push({ store: store.billedBy, productId, at: new Date().toISOString() })
+      return send(res, 200, { plan: USER.plan })
+    }
 
     if (p === '/api/me/agent' && req.method === 'GET') {
       const status = agentStatus()
@@ -323,13 +362,16 @@ function agentPage(url) {
         <div class="muted" style="font-size:13px;margin-top:8px">This placeholder stands in for the upstream web app.</div>
         <dl style="font-size:13px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0 0">
           <dt class="muted">Page</dt><dd id="path" style="margin:0">${path}</dd>
+          <dt class="muted">Route</dt><dd id="route" style="margin:0">#/</dd>
+          <dt class="muted">Attached</dt><dd id="files" style="margin:0">none</dd>
           <dt class="muted">Native shell</dt><dd id="native" style="margin:0">checking…</dd>
         </dl>
         <p style="font-size:14px;margin:4px 0 0"><a href="/sessions/42">Open a chat</a> · <a href="https://example.com/">External link</a></p>
+        <div id="sent" style="display:flex;flex-direction:column;gap:8px"></div>
       </section>
       <div style="border:1px solid var(--line);border-radius:22px;padding:6px 6px 6px 14px;display:flex;gap:8px;align-items:flex-end">
         <textarea data-slot="composer-rich-input" rows="1" placeholder="Ask Vixi" style="flex:1;border:0;resize:none;background:transparent;color:var(--ink);padding:8px 0;outline:none"></textarea>
-        <button style="width:auto;padding:10px 16px">Send</button>
+        <button id="send" style="width:auto;padding:10px 16px">Send</button>
       </div>
     </main>
     <script src="/__agent.js"></script>`,
@@ -342,6 +384,35 @@ const AGENT_JS = `
     var n = window.VixiNative;
     el.textContent = n ? 'connected (' + n.platform + ')' : (window.Capacitor ? 'bridge only' : 'not detected');
   }, 300);
+  // Like the web app: a hash route (#/ is a new chat), Enter sends, dropped files attach.
+  var route = document.getElementById('route');
+  var showRoute = function () { route.textContent = location.hash || '#/'; };
+  window.addEventListener('hashchange', showRoute);
+  showRoute();
+  var box = document.querySelector('[data-slot="composer-rich-input"]');
+  var files = document.getElementById('files');
+  var attached = [];
+  var sendNow = function () {
+    if (!box.value.trim() && !attached.length) return;
+    var bubble = document.createElement('div');
+    bubble.className = 'sent';
+    bubble.style.cssText = 'align-self:flex-end;background:var(--mist);border-radius:18px;padding:10px 14px;max-width:80%';
+    bubble.textContent = box.value + (attached.length ? ' [' + attached.join(', ') + ']' : '');
+    document.getElementById('sent').appendChild(bubble);
+    box.value = '';
+    attached = [];
+    files.textContent = 'none';
+  };
+  box.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendNow(); }
+  });
+  document.getElementById('send').addEventListener('click', sendNow);
+  box.addEventListener('drop', function (e) {
+    e.preventDefault();
+    var list = (e.dataTransfer && e.dataTransfer.files) || [];
+    for (var i = 0; i < list.length; i++) attached.push(list[i].name + ' (' + Math.round(list[i].size / 1024) + ' KB)');
+    files.textContent = attached.join(', ') || 'none';
+  });
 `
 
 function agent(req, res, url) {
@@ -383,6 +454,8 @@ const server = createServer(async (req, res) => {
         agent: agentStatus(),
         devices: [...state.devices].map(([id, d]) => ({ id, ...d })),
         appSessions: state.appSessions.size,
+        plan: USER.plan,
+        store,
         agentSessions: state.agentSessions.size,
         log: state.log.slice(-40),
       })
@@ -396,6 +469,8 @@ const server = createServer(async (req, res) => {
     if (url.pathname === '/__mock/reset' && req.method === 'POST') {
       for (const key of ['codes', 'accessTokens', 'webSessionTokens', 'devices']) state[key].clear()
       for (const key of ['refreshTokens', 'appSessions', 'agentSessions']) state[key].clear()
+      USER.plan = process.env.MOCK_PLAN ?? 'free'
+      Object.assign(store, { billedBy: 'none', purchases: [] })
       return send(res, 200, { ok: true })
     }
     if (host === APP_HOST) return await accounts(req, res, url)

@@ -17,18 +17,38 @@ public class VixiShellPlugin: CAPPlugin, CAPBridgedPlugin, ASWebAuthenticationPr
         CAPPluginMethod(name: "setPendingShare", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "setChrome", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "setPrivacyScreen", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "pushSupported", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "pushSupported", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "scanDocument", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "addLocationReminder", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "listLocationReminders", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "removeLocationReminder", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "storeAvailable", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "storeProducts", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "storePurchase", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "storePending", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "storeRestore", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "storeFinish", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "storeManage", returnType: CAPPluginReturnPromise)
     ]
 
     private var authSession: ASWebAuthenticationSession?
     private var pendingShare: JSObject?
     private var privacyEnabled = false
     private var privacyCover: UIView?
+    private let scanner = DocumentScanner()
 
     override public func load() {
         let center = NotificationCenter.default
         center.addObserver(self, selector: #selector(willResignActive), name: UIApplication.willResignActiveNotification, object: nil)
         center.addObserver(self, selector: #selector(didBecomeActive), name: UIApplication.didBecomeActiveNotification, object: nil)
+        center.addObserver(self, selector: #selector(shareArrived), name: ShareInbox.arrived, object: nil)
+        DispatchQueue.main.async {
+            self.takeInboxShare()
+            // The plugin lives as long as the bridge, so holding it here is fine.
+            StoreKitBridge.shared.start {
+                self.notifyListeners("storePurchase", data: [:], retainUntilConsumed: true)
+            }
+        }
     }
 
     // MARK: Sign-in session
@@ -199,6 +219,189 @@ public class VixiShellPlugin: CAPPlugin, CAPBridgedPlugin, ASWebAuthenticationPr
     @objc private func didBecomeActive() {
         privacyCover?.removeFromSuperview()
         privacyCover = nil
+        takeInboxShare()
+    }
+
+    @objc private func shareArrived() {
+        DispatchQueue.main.async { self.takeInboxShare() }
+    }
+
+    /// Content from the share extension (ShareInbox) becomes the pending share for a new chat.
+    private func takeInboxShare() {
+        guard let (item, files) = ShareInbox.drain() else { return }
+        var share = JSObject()
+        if let text = item.text { share["text"] = text }
+        if let url = item.url { share["url"] = url }
+        if let title = item.title { share["title"] = title }
+        if !files.isEmpty {
+            share["files"] = files.map { file, data -> JSObject in
+                ["name": file.name, "mimeType": file.mimeType, "data": data.base64EncodedString()]
+            }
+        }
+        pendingShare = share
+        notifyListeners("share", data: [:], retainUntilConsumed: true)
+    }
+
+    private var presenter: UIViewController? {
+        var top = bridge?.viewController
+        while let next = top?.presentedViewController { top = next }
+        return top
+    }
+
+    // MARK: Document scanner
+
+    @objc func scanDocument(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            guard let presenter = self.presenter else { return call.reject("No window to show the scanner in") }
+            guard DocumentScanner.isSupported else {
+                LocationReminders.inform(on: presenter, title: "Scanning is not available", message: "This device has no camera Vixi can scan with.")
+                return call.reject("Document scanning is not available on this device", "UNAVAILABLE")
+            }
+            guard !self.scanner.isScanning else { return call.reject("A scan is already open", "BUSY") }
+            self.scanner.present(from: presenter) { outcome in
+                switch outcome {
+                case .scanned(let name, let pdf):
+                    call.resolve(["file": ["name": name, "mimeType": "application/pdf", "data": pdf.base64EncodedString()]])
+                case .cancelled:
+                    call.resolve(["file": NSNull()])
+                case .failed(let message):
+                    if let presenter = self.presenter {
+                        LocationReminders.inform(on: presenter, title: "The scan did not work", message: message)
+                    }
+                    call.reject(message, "FAILED")
+                }
+            }
+        }
+    }
+
+    // MARK: Location reminders
+
+    @objc func addLocationReminder(_ call: CAPPluginCall) {
+        guard let raw = call.getObject("reminder"), let title = raw["title"] as? String, !title.isEmpty else {
+            return call.reject("reminder.title required")
+        }
+        let latitude = (raw["latitude"] as? NSNumber)?.doubleValue
+        let longitude = (raw["longitude"] as? NSNumber)?.doubleValue
+        let place = (raw["place"] as? String).flatMap { $0.isEmpty ? nil : $0 }
+        guard place != nil || (latitude != nil && longitude != nil) else { return call.reject("reminder.place or coordinates required") }
+        let radius = min(5000, max(100, (raw["radius"] as? NSNumber)?.doubleValue ?? 200))
+        let request = LocationReminders.Request(
+            title: String(title.prefix(120)),
+            body: (raw["body"] as? String).map { String($0.prefix(500)) },
+            place: place.map { String($0.prefix(300)) },
+            latitude: latitude,
+            longitude: longitude,
+            radius: radius,
+            leave: (raw["when"] as? String) == "leave"
+        )
+        Task { @MainActor in
+            guard let presenter = self.presenter else { return call.reject("No window to ask in") }
+            do {
+                let stored = try await LocationReminders.shared.add(request, presenter: presenter)
+                call.resolve(["reminder": stored.map { $0.json } ?? NSNull()])
+            } catch LocationReminders.Failure.notFound(let query) {
+                LocationReminders.inform(on: presenter, title: "Place not found", message: "Vixi could not find “\(query)”. Ask Vixi again with a full address.")
+                call.reject("Place not found", "NOT_FOUND")
+            } catch LocationReminders.Failure.limit {
+                LocationReminders.inform(on: presenter, title: "Too many reminders", message: "This iPhone keeps up to \(LocationReminders.limit) location reminders. Remove one in Vixi's app settings first.")
+                call.reject("Too many location reminders", "LIMIT")
+            } catch LocationReminders.Failure.permission(let what) {
+                call.reject("No \(what) permission", "PERMISSION_DENIED")
+            } catch {
+                call.reject(error.localizedDescription)
+            }
+        }
+    }
+
+    @objc func listLocationReminders(_ call: CAPPluginCall) {
+        Task { @MainActor in
+            let reminders = (try? await LocationReminders.shared.all()) ?? []
+            call.resolve(["reminders": reminders.map { $0.json }])
+        }
+    }
+
+    @objc func removeLocationReminder(_ call: CAPPluginCall) {
+        guard let id = call.getString("id") else { return call.reject("id required") }
+        Task { @MainActor in
+            LocationReminders.shared.remove(id: id)
+            call.resolve()
+        }
+    }
+
+    // MARK: In-app purchases (bootstrap page only)
+
+    @objc func storeAvailable(_ call: CAPPluginCall) {
+        fromBootstrap(call) { call.resolve(["store": "apple"]) }
+    }
+
+    @objc func storeProducts(_ call: CAPPluginCall) {
+        let ids = call.getArray("ids", String.self) ?? []
+        fromBootstrap(call) {
+            Task { @MainActor in
+                do {
+                    call.resolve(["products": try await StoreKitBridge.shared.products(ids: ids)])
+                } catch {
+                    call.reject(error.localizedDescription, "UNAVAILABLE")
+                }
+            }
+        }
+    }
+
+    @objc func storePurchase(_ call: CAPPluginCall) {
+        guard let productId = call.getString("productId"), let token = call.getString("accountToken") else {
+            return call.reject("productId and accountToken required")
+        }
+        fromBootstrap(call) {
+            Task { @MainActor in
+                do {
+                    let purchase = try await StoreKitBridge.shared.purchase(productId: productId, accountToken: token)
+                    call.resolve(["purchase": purchase ?? NSNull()])
+                } catch is CancellationError {
+                    call.reject("cancelled", "CANCELLED")
+                } catch StoreKitBridge.Failure.unknownProduct {
+                    call.reject("This plan is not available in the App Store right now.", "UNAVAILABLE")
+                } catch {
+                    call.reject(error.localizedDescription, "FAILED")
+                }
+            }
+        }
+    }
+
+    @objc func storePending(_ call: CAPPluginCall) {
+        fromBootstrap(call) {
+            Task { @MainActor in call.resolve(["purchases": await StoreKitBridge.shared.pending()]) }
+        }
+    }
+
+    @objc func storeRestore(_ call: CAPPluginCall) {
+        fromBootstrap(call) {
+            Task { @MainActor in
+                do {
+                    call.resolve(["purchases": try await StoreKitBridge.shared.restore()])
+                } catch {
+                    call.reject(error.localizedDescription, "FAILED")
+                }
+            }
+        }
+    }
+
+    @objc func storeFinish(_ call: CAPPluginCall) {
+        guard let id = call.getString("id") else { return call.reject("id required") }
+        fromBootstrap(call) {
+            Task { @MainActor in
+                await StoreKitBridge.shared.finish(id: id)
+                call.resolve()
+            }
+        }
+    }
+
+    @objc func storeManage(_ call: CAPPluginCall) {
+        fromBootstrap(call) {
+            Task { @MainActor in
+                await StoreKitBridge.shared.manage(in: self.bridge?.viewController?.view.window?.windowScene)
+                call.resolve()
+            }
+        }
     }
 }
 

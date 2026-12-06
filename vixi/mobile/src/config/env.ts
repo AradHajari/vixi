@@ -35,6 +35,8 @@ export const URL_SCHEME = 'vixi'
 export const OIDC_CLIENT_ID = 'vixi-mobile'
 export const REDIRECT_URI = `${URL_SCHEME}://auth/callback`
 const PROD_DOMAIN = 'tavix.dev'
+/** The marketing site: terms, privacy, docs (vixi/CONTRACT.md "Paths the products link to"). */
+export const SITE_ORIGIN = `https://${PROD_DOMAIN}`
 
 export interface EnvInput {
   env?: string | undefined

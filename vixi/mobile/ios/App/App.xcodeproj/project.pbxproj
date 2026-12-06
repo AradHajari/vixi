@@ -20,7 +20,39 @@
 		A1C0DE0000000000000011 /* VixiBridgeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000001 /* VixiBridgeViewController.swift */; };
 		A1C0DE0000000000000012 /* VixiShellPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000002 /* VixiShellPlugin.swift */; };
 		A1C0DE0000000000000013 /* ShellChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000003 /* ShellChrome.swift */; };
+		A1C0DE0000000000000031 /* ShareInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000021 /* ShareInbox.swift */; };
+		A1C0DE0000000000000032 /* DocumentScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000022 /* DocumentScanner.swift */; };
+		A1C0DE0000000000000033 /* LocationReminders.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000023 /* LocationReminders.swift */; };
+		A1C0DE0000000000000034 /* StoreKitBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000024 /* StoreKitBridge.swift */; };
+		A1C0DE0000000000000035 /* VixiIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000025 /* VixiIntents.swift */; };
+		A1C0DE0000000000000051 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000041 /* ShareViewController.swift */; };
+		A1C0DE0000000000000052 /* ShareInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000021 /* ShareInbox.swift */; };
+		A1C0DE0000000000000053 /* ShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000044 /* ShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A1C0DE0000000000000074 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A1C0DE0000000000000070;
+			remoteInfo = ShareExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A1C0DE0000000000000064 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A1C0DE0000000000000053 /* ShareExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
@@ -38,6 +70,16 @@
 		A1C0DE0000000000000002 /* VixiShellPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VixiShellPlugin.swift; sourceTree = "<group>"; };
 		A1C0DE0000000000000003 /* ShellChrome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShellChrome.swift; sourceTree = "<group>"; };
 		A1C0DE0000000000000004 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
+		A1C0DE0000000000000021 /* ShareInbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareInbox.swift; sourceTree = "<group>"; };
+		A1C0DE0000000000000022 /* DocumentScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentScanner.swift; sourceTree = "<group>"; };
+		A1C0DE0000000000000023 /* LocationReminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationReminders.swift; sourceTree = "<group>"; };
+		A1C0DE0000000000000024 /* StoreKitBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreKitBridge.swift; sourceTree = "<group>"; };
+		A1C0DE0000000000000025 /* VixiIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VixiIntents.swift; sourceTree = "<group>"; };
+		A1C0DE0000000000000026 /* Vixi.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Vixi.storekit; sourceTree = "<group>"; };
+		A1C0DE0000000000000041 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		A1C0DE0000000000000042 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A1C0DE0000000000000043 /* ShareExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShareExtension.entitlements; sourceTree = "<group>"; };
+		A1C0DE0000000000000044 /* ShareExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -49,6 +91,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A1C0DE0000000000000062 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -56,6 +105,7 @@
 			isa = PBXGroup;
 			children = (
 				504EC3061FED79650016851F /* App */,
+				A1C0DE0000000000000040 /* ShareExtension */,
 				504EC3051FED79650016851F /* Products */,
 			);
 			sourceTree = "<group>";
@@ -64,6 +114,7 @@
 			isa = PBXGroup;
 			children = (
 				504EC3041FED79650016851F /* App.app */,
+				A1C0DE0000000000000044 /* ShareExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -79,6 +130,12 @@
 				A1C0DE0000000000000001 /* VixiBridgeViewController.swift */,
 				A1C0DE0000000000000002 /* VixiShellPlugin.swift */,
 				A1C0DE0000000000000003 /* ShellChrome.swift */,
+				A1C0DE0000000000000021 /* ShareInbox.swift */,
+				A1C0DE0000000000000022 /* DocumentScanner.swift */,
+				A1C0DE0000000000000023 /* LocationReminders.swift */,
+				A1C0DE0000000000000024 /* StoreKitBridge.swift */,
+				A1C0DE0000000000000025 /* VixiIntents.swift */,
+				A1C0DE0000000000000026 /* Vixi.storekit */,
 				A1C0DE0000000000000004 /* App.entitlements */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
 				504EC3101FED79650016851F /* LaunchScreen.storyboard */,
@@ -87,6 +144,16 @@
 				50B271D01FEDC1A000F3C39B /* public */,
 			);
 			path = App;
+			sourceTree = "<group>";
+		};
+		A1C0DE0000000000000040 /* ShareExtension */ = {
+			isa = PBXGroup;
+			children = (
+				A1C0DE0000000000000041 /* ShareViewController.swift */,
+				A1C0DE0000000000000042 /* Info.plist */,
+				A1C0DE0000000000000043 /* ShareExtension.entitlements */,
+			);
+			path = ShareExtension;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -99,10 +166,12 @@
 				504EC3001FED79650016851F /* Sources */,
 				504EC3011FED79650016851F /* Frameworks */,
 				504EC3021FED79650016851F /* Resources */,
+				A1C0DE0000000000000064 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				A1C0DE0000000000000075 /* PBXTargetDependency */,
 			);
 			name = App;
 			packageProductDependencies = (
@@ -111,6 +180,23 @@
 			productName = App;
 			productReference = 504EC3041FED79650016851F /* App.app */;
 			productType = "com.apple.product-type.application";
+		};
+		A1C0DE0000000000000070 /* ShareExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1C0DE0000000000000071 /* Build configuration list for PBXNativeTarget "ShareExtension" */;
+			buildPhases = (
+				A1C0DE0000000000000061 /* Sources */,
+				A1C0DE0000000000000062 /* Frameworks */,
+				A1C0DE0000000000000063 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ShareExtension;
+			productName = ShareExtension;
+			productReference = A1C0DE0000000000000044 /* ShareExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -124,6 +210,10 @@
 					504EC3031FED79650016851F = {
 						CreatedOnToolsVersion = 9.2;
 						LastSwiftMigration = 1100;
+						ProvisioningStyle = Automatic;
+					};
+					A1C0DE0000000000000070 = {
+						CreatedOnToolsVersion = 26.0;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -145,6 +235,7 @@
 			projectRoot = "";
 			targets = (
 				504EC3031FED79650016851F /* App */,
+				A1C0DE0000000000000070 /* ShareExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -162,6 +253,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A1C0DE0000000000000063 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -176,10 +274,32 @@
 				A1C0DE0000000000000011 /* VixiBridgeViewController.swift in Sources */,
 				A1C0DE0000000000000012 /* VixiShellPlugin.swift in Sources */,
 				A1C0DE0000000000000013 /* ShellChrome.swift in Sources */,
+				A1C0DE0000000000000031 /* ShareInbox.swift in Sources */,
+				A1C0DE0000000000000032 /* DocumentScanner.swift in Sources */,
+				A1C0DE0000000000000033 /* LocationReminders.swift in Sources */,
+				A1C0DE0000000000000034 /* StoreKitBridge.swift in Sources */,
+				A1C0DE0000000000000035 /* VixiIntents.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1C0DE0000000000000061 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1C0DE0000000000000051 /* ShareViewController.swift in Sources */,
+				A1C0DE0000000000000052 /* ShareInbox.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A1C0DE0000000000000075 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A1C0DE0000000000000070 /* ShareExtension */;
+			targetProxy = A1C0DE0000000000000074 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		504EC3101FED79650016851F /* LaunchScreen.storyboard */ = {
@@ -318,6 +438,7 @@
 				OTHER_SWIFT_FLAGS = "$(inherited) \"-D\" \"COCOAPODS\" \"-DDEBUG\"";
 				PRODUCT_BUNDLE_IDENTIFIER = dev.tavix.vixi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "$(VIXI_APP_PROFILE)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -340,6 +461,57 @@
 				MARKETING_VERSION = 0.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.tavix.vixi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "$(VIXI_APP_PROFILE)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A1C0DE0000000000000072 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = ShareExtension/ShareExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = ShareExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.tavix.vixi.share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "$(VIXI_SHARE_PROFILE)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A1C0DE0000000000000073 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = ShareExtension/ShareExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = ShareExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.tavix.vixi.share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "$(VIXI_SHARE_PROFILE)";
+				SKIP_INSTALL = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -363,6 +535,15 @@
 			buildConfigurations = (
 				504EC3171FED79650016851F /* Debug */,
 				504EC3181FED79650016851F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1C0DE0000000000000071 /* Build configuration list for PBXNativeTarget "ShareExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1C0DE0000000000000072 /* Debug */,
+				A1C0DE0000000000000073 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

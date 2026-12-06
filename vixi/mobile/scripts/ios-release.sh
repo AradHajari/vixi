@@ -2,8 +2,9 @@
 # Archive and export a signed iOS build into build/ios-release/. Nothing is uploaded.
 #
 # Required: VIXI_IOS_TEAM_ID (Apple Developer team id). Signing is automatic through Xcode's
-# signed-in account, or set VIXI_IOS_SIGNING=manual with VIXI_IOS_PROFILE (provisioning profile
-# name) and a distribution certificate in the keychain.
+# signed-in account, or set VIXI_IOS_SIGNING=manual with VIXI_IOS_PROFILE (the app's provisioning
+# profile name), VIXI_IOS_SHARE_PROFILE (the share extension's, bundle id dev.tavix.vixi.share) and
+# a distribution certificate in the keychain. Both App IDs need the App Group group.dev.tavix.vixi.
 # Optional: VIXI_ENV (production), VIXI_BUILD_NUMBER (1), VIXI_IOS_EXPORT_METHOD
 # (app-store-connect | release-testing | debugging).
 set -euo pipefail
@@ -24,7 +25,12 @@ mkdir -p "$out"
 sign_args=(DEVELOPMENT_TEAM="$VIXI_IOS_TEAM_ID" CURRENT_PROJECT_VERSION="$build_number")
 if [ "$signing" = manual ]; then
   : "${VIXI_IOS_PROFILE:?Set VIXI_IOS_PROFILE for manual signing}"
-  sign_args+=(CODE_SIGN_STYLE=Manual PROVISIONING_PROFILE_SPECIFIER="$VIXI_IOS_PROFILE" CODE_SIGN_IDENTITY="Apple Distribution")
+  : "${VIXI_IOS_SHARE_PROFILE:?Set VIXI_IOS_SHARE_PROFILE to the share extension profile for manual signing}"
+  # Each target reads its own profile (project.pbxproj: PROVISIONING_PROFILE_SPECIFIER =
+  # $(VIXI_APP_PROFILE) / $(VIXI_SHARE_PROFILE)); one PROVISIONING_PROFILE_SPECIFIER here would
+  # put the app's profile on the extension too.
+  sign_args+=(CODE_SIGN_STYLE=Manual VIXI_APP_PROFILE="$VIXI_IOS_PROFILE" VIXI_SHARE_PROFILE="$VIXI_IOS_SHARE_PROFILE"
+    CODE_SIGN_IDENTITY="Apple Distribution")
 else
   sign_args+=(CODE_SIGN_STYLE=Automatic)
 fi
@@ -50,7 +56,10 @@ EOF
 if [ "$signing" = manual ]; then
   cat >> "$plist" <<EOF
   <key>provisioningProfiles</key>
-  <dict><key>dev.tavix.vixi</key><string>$VIXI_IOS_PROFILE</string></dict>
+  <dict>
+    <key>dev.tavix.vixi</key><string>$VIXI_IOS_PROFILE</string>
+    <key>dev.tavix.vixi.share</key><string>$VIXI_IOS_SHARE_PROFILE</string>
+  </dict>
 EOF
 fi
 echo '</dict></plist>' >> "$plist"

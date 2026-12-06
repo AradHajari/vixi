@@ -3,6 +3,8 @@ import markLight from '../../../brand/logo/vixi-mark-color.svg'
 import wordmarkDark from '../../../brand/logo/vixi-wordmark-color-dark.svg'
 import wordmarkLight from '../../../brand/logo/vixi-wordmark-color.svg'
 import tokens from '../../../brand/tokens.json'
+import { describeReminder, type StoredReminder } from '../core/reminder'
+import { planName, type PlanView } from '../core/store'
 import { h, img } from './dom'
 import { isDark } from './theme'
 
@@ -30,6 +32,14 @@ export interface SettingsView {
   lockLabel: string
   version: string
   envLabel: string | null
+  /** Null until loaded, or when the server has no plan information for the app. */
+  plan: PlanView | null
+  /** Which store this device buys through, for the wording of the terms. */
+  store: 'apple' | 'google' | null
+  /** The plan section is working (a purchase or restore in progress). */
+  planBusy: boolean
+  planMessage: { kind: 'info' | 'error'; text: string } | null
+  reminders: StoredReminder[]
 }
 
 export interface Actions {
@@ -45,6 +55,12 @@ export interface Actions {
   togglePush: (on: boolean) => void
   toggleLock: (on: boolean) => void
   closeSettings: () => void
+  openPlans: () => void
+  buyPlan: (productId: string) => void
+  restorePurchases: () => void
+  manageSubscription: () => void
+  openLegal: (page: 'terms' | 'privacy') => void
+  removeReminder: (id: string) => void
 }
 
 const mark = (pulse = false) =>
@@ -81,6 +97,92 @@ function toggle(label: string, hint: string | null, on: boolean, disabled: boole
     h('div', { class: 'row__label' }, h('span', {}, label), hint ? h('span', { class: 'row__hint' }, hint) : null),
     sw,
   )
+}
+
+const chip = (label: string, onClick: () => void, disabled = false, aria?: string) =>
+  h('button', { class: 'chip', type: 'button', onclick: onClick, disabled, 'aria-label': aria }, label)
+
+function row(label: string, hint: string | null, action: Node | null = null): HTMLElement {
+  return h(
+    'div',
+    { class: 'row' },
+    h('div', { class: 'row__label' }, h('span', {}, label), hint ? h('span', { class: 'row__hint' }, hint) : null),
+    action,
+  )
+}
+
+function shortDate(iso: string): string {
+  const d = new Date(iso)
+  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })
+}
+
+/** The plan section. Never links to or mentions buying anywhere but this device's store. */
+function planSection(s: SettingsView, a: Actions): Item[] {
+  const p = s.plan
+  if (!p) return []
+  const rows: HTMLElement[] = []
+  const busy = s.planBusy
+  if (p.kind === 'plan') {
+    rows.push(row(`Vixi ${planName(p.plan)}`, p.note))
+  } else if (p.kind === 'managed') {
+    const hint =
+      p.status === 'past_due'
+        ? 'Your last payment did not go through. Update it in your subscriptions.'
+        : p.renews
+          ? `Renews ${shortDate(p.renews)}`
+          : null
+    rows.push(row(`Vixi ${planName(p.plan)}`, hint, chip('Manage', a.manageSubscription, busy)))
+  } else {
+    rows.push(row(`Vixi ${planName(p.plan)}`, 'Your current plan'))
+    for (const o of p.offers) {
+      rows.push(
+        row(
+          `${planName(o.plan)} · ${o.interval === 'month' ? 'monthly' : 'yearly'}`,
+          `${o.price} per ${o.interval}`,
+          chip('Subscribe', () => a.buyPlan(o.productId), busy, `Subscribe to ${planName(o.plan)}, ${o.price} per ${o.interval}`),
+        ),
+      )
+    }
+  }
+  const items: Item[] = [h('div', { class: 'section-title' }, 'Plan'), h('div', { class: 'list' }, ...rows)]
+  if (s.planMessage) {
+    items.push(h('p', { class: s.planMessage.kind === 'error' ? 'error-text' : 'small', role: 'status' }, s.planMessage.text))
+  }
+  if (p.kind !== 'plan') {
+    const account = s.store === 'google' ? 'Google account' : 'Apple Account'
+    items.push(
+      p.kind === 'offer'
+        ? h(
+            'p',
+            { class: 'small fine' },
+            `Payment is charged to your ${account}. A subscription renews automatically at the same price unless you cancel it at least 24 hours before the period ends. Manage or cancel it in your ${account} subscriptions.`,
+          )
+        : null,
+      h(
+        'div',
+        { class: 'inline-actions' },
+        button(busy ? 'Working…' : 'Restore purchases', 'link', a.restorePurchases, busy),
+        button('Terms', 'link', () => a.openLegal('terms')),
+        button('Privacy', 'link', () => a.openLegal('privacy')),
+      ),
+    )
+  }
+  return items
+}
+
+function reminderSection(s: SettingsView, a: Actions): Item[] {
+  if (!s.reminders.length) return []
+  return [
+    h('div', { class: 'section-title' }, 'Location reminders'),
+    h(
+      'div',
+      { class: 'list' },
+      ...s.reminders.map((r) =>
+        row(r.title, describeReminder(r), chip('Remove', () => a.removeReminder(r.id), false, `Remove the reminder ${r.title}`)),
+      ),
+    ),
+    h('p', { class: 'small' }, 'Kept on this phone only. Each one goes off once.'),
+  ]
 }
 
 export function render(view: View, a: Actions): HTMLElement {
@@ -124,11 +226,12 @@ export function render(view: View, a: Actions): HTMLElement {
           h(
             'p',
             { class: 'lead' },
-            'Your account does not have a Vixi yet. Pick a plan on your account page. Vixi is set up right after, and this screen moves on by itself.',
+            'Your account does not have a Vixi yet. As soon as your plan includes one, Vixi is set up and this screen moves on by itself.',
           ),
         ],
         [
-          button('Open my account', 'primary', a.openAccount),
+          button('Plans', 'primary', a.openPlans),
+          button('Open my account', 'secondary', a.openAccount),
           button('Check again', 'secondary', a.retry),
           button('Sign out', 'link', a.signOut),
         ],
@@ -223,6 +326,8 @@ export function render(view: View, a: Actions): HTMLElement {
               a.toggleLock,
             ),
           ),
+          ...planSection(s, a),
+          ...reminderSection(s, a),
           h('p', { class: 'small' }, `Vixi ${s.version}${s.envLabel ? ` · ${s.envLabel}` : ''}`),
         ],
         [button('Back to Vixi', 'primary', a.closeSettings), button('Sign out', 'link', a.signOut)],

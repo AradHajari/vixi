@@ -59,6 +59,10 @@ dependencies {
     implementation "androidx.core:core-ktx:$rootProject.ext.androidxCoreVersion"
     implementation "androidx.webkit:webkit:$rootProject.ext.androidxWebkitVersion"
     implementation "androidx.browser:browser:1.10.0"
+    // Location reminders (geofences), document scanning, in-app purchases.
+    implementation "com.google.android.gms:play-services-location:21.3.0"
+    implementation "com.google.android.gms:play-services-mlkit-document-scanner:16.0.0"
+    implementation "com.android.billingclient:billing:8.0.0"
     implementation project(':capacitor-android')
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"

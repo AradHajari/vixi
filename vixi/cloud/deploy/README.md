@@ -92,6 +92,54 @@ creates the Plus and Pro products with CAD monthly and yearly prices (lookup key
 `vixi_<plan>_<interval>`). Add a webhook endpoint for `https://app.<domain>/api/stripe/webhook`
 with the events printed by the script, and put its signing secret in `STRIPE_WEBHOOK_SECRET`.
 
+### In-app purchases
+
+The iOS and Android apps sell the same plans through the App Store and Google Play
+(CONTRACT.md "In-app purchases"). Each store stays off (`/api/me/store` reports it `false`, its
+endpoints answer 503) until its products exist and its switch is `true`. Product ids, in both
+stores: `vixi_plus_monthly`, `vixi_plus_yearly`, `vixi_pro_monthly`, `vixi_pro_yearly`.
+
+App Store (App Store Connect, app `dev.tavix.vixi`):
+
+1. Subscriptions → create the subscription group **Vixi** and the four auto-renewable
+   subscriptions with the ids above (Plus below Pro in the group's level order; a 1-month free
+   trial as the introductory offer if wanted), with prices and review screenshots.
+2. App Information → App Store Server Notifications: **Version 2**, Production URL and Sandbox URL
+   both `https://app.<domain>/api/billing/apple/notifications`. "Request a Test Notification"
+   should then log `apple: test notification received`.
+3. Set `VIXI_IAP_APPLE=true` (and `APPLE_BUNDLE_ID` if it is not `dev.tavix.vixi`), then
+   `docker compose up -d accounts-web`.
+
+Payloads are verified against Apple Root CA - G3 (pinned); no App Store Connect API key is needed.
+Sandbox and TestFlight purchases are accepted and stored with `environment = 'Sandbox'` (App
+Review buys in the sandbox against production); sandbox subscriptions renew in minutes and stop
+after a few renewals, so they expire on their own.
+
+Google Play (Play Console, app `dev.tavix.vixi`):
+
+1. Monetize → Subscriptions → create the four subscriptions with the ids above, each with one
+   auto-renewing base plan (and a free-trial offer if wanted), and activate them.
+2. Google Cloud (the project linked to Play Console): create a service account and a JSON key;
+   enable the Google Play Android Developer API. Play Console → Users and permissions → invite the
+   service account's email with **View financial data, orders and cancellation survey responses**
+   and **Manage orders and subscriptions**. Put the key (one line) in
+   `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON`.
+3. Pub/Sub: create a topic (e.g. `vixi-play-rtdn`), grant
+   `google-play-developer-notifications@system.gserviceaccount.com` the Pub/Sub Publisher role on
+   it, and create a **push** subscription to `https://app.<domain>/api/billing/google/rtdn` with
+   **authentication enabled** (a service account of your choice) and an **audience** you choose,
+   e.g. `https://app.<domain>/api/billing/google/rtdn`; put the same value in
+   `GOOGLE_PLAY_RTDN_AUDIENCE`. Play Console → Monetization setup → Real-time developer
+   notifications: the topic `projects/<project>/topics/vixi-play-rtdn`; "Send test notification"
+   should then log `google: test notification received`.
+4. Set `VIXI_IAP_GOOGLE=true` (and `GOOGLE_PLAY_PACKAGE_NAME` if it is not `dev.tavix.vixi`), then
+   `docker compose up -d accounts-web`. The service refuses to start if the key or audience is
+   missing while the switch is on.
+
+Purchases by license testers are stored with `environment = 'Sandbox'`. A purchase that names no
+Vixi account is not acknowledged, so Google refunds it after three days. Deleting a Vixi account
+does not cancel a store subscription (only the store can); the account page says so.
+
 ## Environment
 
 Everything is in `.env` (git-ignored); `.env.example` documents each variable. Required:
