@@ -297,7 +297,7 @@ export const arBoot = {
     chooseLater: 'سأختار مزوّدا لاحقا',
     recommended: 'موصى به',
     connected: 'متصل',
-    featuredPitch: 'سجّل الدخول بحساب Vixi لاستخدام نماذج Vixi',
+    featuredPitch: 'حسابك في Vixi: خطة مجانية متاحة، والخطط المدفوعة تفتح نماذج أكثر',
     fireworksPitch: 'نماذج مفتوحة سريعة مع استضافة Fireworks.',
     openRouterPitch: 'مفتاح واحد لمئات النماذج — خيار افتراضي جيد',
     apiKeyOptions: {

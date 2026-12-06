@@ -1,4 +1,4 @@
-import { VIXI_SWITCHES } from '@vixi/services'
+import { VIXI_PROVIDER_ID, VIXI_SWITCHES } from '@vixi/services'
 
 import { RowButton } from '@/components/ui/row-button'
 import { useI18n } from '@/i18n'
@@ -22,6 +22,10 @@ const PROVIDER_ORDER: Record<string, number> = {
 }
 
 export const providerTitle = (p: OAuthProvider) => PROVIDER_DISPLAY_NAMES[p.id] ?? p.name
+
+// Vixi: the Vixi account's line is the localized featured pitch; the backend's card subtitle is English only.
+export const providerSubtitle = (p: OAuthProvider, t: ReturnType<typeof useI18n>['t']) =>
+  (p.id === VIXI_PROVIDER_ID ? t.onboarding.featuredPitch : p.subtitle) || t.onboarding.flowSubtitles[p.flow]
 const orderOf = (p: OAuthProvider) => PROVIDER_ORDER[p.id] ?? 99
 
 // Vixi: the Nous Portal is not offered; a home already signed in to it still sees (and can disconnect) its row.
@@ -175,9 +179,7 @@ export function ProviderRow({
           {freeTier ? <FreeTierTag /> : loggedIn ? <ConnectedTag /> : null}
         </div>
         {loggedIn && email ? <p className="mt-0.5 truncate text-xs font-medium text-foreground/85">{email}</p> : null}
-        <p className="mt-1 text-xs leading-5 text-muted-foreground">
-          {provider.subtitle || t.onboarding.flowSubtitles[provider.flow]}
-        </p>
+        <p className="mt-1 text-xs leading-5 text-muted-foreground">{providerSubtitle(provider, t)}</p>
       </div>
       <Trail className="size-4 text-muted-foreground transition group-hover:text-foreground" />
     </RowButton>
