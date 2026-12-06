@@ -15,6 +15,17 @@ Nothing here is automated yet; this is the intended shape for the first producti
   Hetzner Volume if the server is a cloud instance that may be resized. Watch free space: every
   user has a volume even while their agent sleeps.
 - **gVisor (recommended):** install `runsc`, register it with Docker, set `VIXI_AGENT_RUNTIME=runsc`.
+- **Bridge filtering (required, for agent isolation):** keep Docker's default iptables firewall
+  backend (not the experimental nftables one), and make bridge traffic pass through iptables:
+
+  ```sh
+  echo br_netfilter | sudo tee /etc/modules-load.d/br_netfilter.conf
+  echo 'net.bridge.bridge-nf-call-iptables = 1' | sudo tee /etc/sysctl.d/99-vixi-bridge.conf
+  sudo modprobe br_netfilter && sudo sysctl --system
+  ```
+
+  `agent-firewall` checks both and refuses to start otherwise. Do not run tools that flush
+  `DOCKER-USER` (it re-applies its rules within 15 s, but there would be a gap).
 
 ## Network and firewall
 

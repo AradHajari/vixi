@@ -87,3 +87,37 @@ export async function waitFor<T>(what: string, fn: () => T | null | undefined | 
     await new Promise((r) => setTimeout(r, everyMs));
   }
 }
+
+/** An agent's address on the vixi-agents network. */
+export function agentIp(name: string): string {
+  return docker(["inspect", "-f", '{{(index .NetworkSettings.Networks "vixi-agents").IPAddress}}', name]).trim();
+}
+
+const PY = "/opt/hermes/.venv/bin/python3";
+
+/** Whether a TCP connection from inside `container` to host:port succeeds within 3 s. */
+export function tcpOpen(container: string, host: string, port: number): boolean {
+  const code = `import socket; socket.create_connection((${JSON.stringify(host)}, ${port}), timeout=3).close()`;
+  return execIn(container, [PY, "-c", code]).ok;
+}
+
+/** Whether the edge (the Traefik container) can open an HTTP connection to ip:port. */
+export function edgeCanReach(ip: string, port: number): boolean {
+  const r = execIn(`${COMPOSE_PROJECT}-traefik-1`, ["sh", "-c", `wget -q -T 3 -O /dev/null http://${ip}:${port}/ 2>&1; echo rc=$?`]);
+  // Any HTTP answer (even 401/404) proves the connection; only a timeout or refusal fails.
+  return r.ok && !/timed out|refused|unreachable|rc=4\b/i.test(r.out);
+}
+
+/** A chat completion from inside an agent, with its own virtual key and default model. */
+export function modelReply(container: string): string {
+  const code = [
+    "import os, json, urllib.request",
+    "r = urllib.request.Request(os.environ['VIXI_MODEL_BASE_URL'] + '/chat/completions',",
+    "  data=json.dumps({'model': os.environ['VIXI_DEFAULT_MODEL'], 'messages': [{'role': 'user', 'content': 'hi'}]}).encode(),",
+    "  headers={'Authorization': 'Bearer ' + os.environ['VIXI_MODEL_API_KEY'], 'Content-Type': 'application/json'})",
+    "print(json.load(urllib.request.urlopen(r, timeout=30))['choices'][0]['message']['content'])",
+  ].join("\n");
+  const r = execIn(container, [PY, "-c", code]);
+  if (!r.ok) throw new Error(`model call failed: ${r.out}`);
+  return r.out.trim();
+}

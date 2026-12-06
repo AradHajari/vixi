@@ -20,13 +20,43 @@ One Docker host runs everything: the accounts service (`app.<domain>`), the prov
 | `litellm` | `ghcr.io/berriai/litellm-database:v1.110.4` | Only `/v1/(chat/completions|completions|models|embeddings|responses|messages)` is public |
 | `traefik` | `traefik:v3.8.0` | Sablier plugin `v1.6.0`; wildcard TLS via Cloudflare DNS |
 | `sablier` | `sablierapp/sablier:1.22.1` | Stops idle agents, wakes them on the next request, `vixi` theme |
+| `agent-firewall` | `vixi/agent-firewall` (alpine 3.22 + iptables) | Agents cannot reach each other (below) |
 | agents | `vixi/agent` | Built from upstream's Dockerfile plus `vixi/cloud/images/agent` |
 
 Networks: `vixi-edge` (Traefik, Sablier, web, provisioner), `vixi-db` (internal: Postgres and the
-services that own data), `vixi-agents` (Traefik at `172.30.0.2`, LiteLLM, agents). Agents cannot
-reach Postgres, the accounts service, Sablier or the Docker socket. They reach the internet, LiteLLM
-and the public edge. Agents can also reach each other on that bridge; every agent requires its
-owner's OIDC sign-in, so that exposes nothing, but see "Known gaps".
+services that own data), `vixi-agents` (bridge interface `vixi-agents0`: Traefik at `172.30.0.2`,
+LiteLLM at `172.30.0.3`, agents). Agents cannot reach Postgres, the accounts service, Sablier or
+the Docker socket, and they cannot reach each other. They reach the internet, LiteLLM and the edge.
+
+### Agents cannot reach each other
+
+`agent-firewall` (a small host-network container with `NET_ADMIN`) keeps one jump first in
+Docker's `DOCKER-USER` chain for traffic that stays on `vixi-agents0`, into a `VIXI-AGENTS` chain:
+
+| On the agents bridge | |
+|---|---|
+| replies (established, related) | allowed |
+| from or to Traefik `172.30.0.2` | allowed (routing in, OIDC calls out) |
+| to LiteLLM `172.30.0.3:4000` | allowed |
+| anything else, i.e. agent to agent | dropped |
+
+Traffic that leaves the bridge (DNS, the internet) is not touched. The provisioner waits for the
+firewall to be healthy before it starts. Why this design:
+
+- Docker's `enable_icc=false` is all-or-nothing on a bridge: it would also cut Traefik and LiteLLM
+  off from the agents, which would then need host-network Traefik and a published model port.
+- One network per user would need Traefik and LiteLLM to join thousands of networks, and it still
+  relies on Docker's iptables isolation rules between bridges.
+- `DOCKER-USER` is the chain Docker reserves for operators: it is evaluated before Docker's own
+  rules and never flushed by Docker. The rules sit in their own chain, are replaced atomically, and
+  are re-applied every 15 s, so a firewall reload, a Docker restart or a reboot heals itself. If the
+  container stops, the rules stay in the kernel.
+
+Requirements: Docker's iptables firewall backend (the default; `iptables-nft` or legacy are both
+detected) and `net.bridge.bridge-nf-call-iptables=1` (see INFRA.md). The firewall refuses to start,
+and so does the provisioner, if either is missing. Checked in the e2e test: agent A cannot open
+B:9120 and B cannot open A:9120, while Traefik reaches both, and agents still reach the edge,
+LiteLLM (with their key) and the internet.
 
 ## Install (production)
 
@@ -143,9 +173,11 @@ or remove `vixi-agent-<slug>` containers and volumes by name.
 
 ## Known gaps
 
-- Agents share one bridge network and can reach each other's port 9120. Every agent requires its
-  owner's OIDC session, so nothing is exposed without credentials; per-agent networks would remove
-  it at the cost of Traefik joining thousands of networks.
+- An agent can still open another agent's public URL through the edge, like anyone on the
+  internet; that agent then requires its own owner's sign-in.
+- Agents can reach ports the host itself listens on through the bridge gateway (`172.30.0.1`).
+  Nothing of Vixi's listens there except Traefik's 80/443; keep host services bound to loopback or
+  firewalled (sshd is key-only, see INFRA.md).
 - `VIXI_INSTANCE_TOKEN` and the model key are in the agent's environment, so the owner can read them
   from the agent's terminal. Both are scoped to that owner (their own push and usage; their own
   model budget), so this is by design, not a leak across users.

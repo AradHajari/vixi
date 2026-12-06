@@ -1,5 +1,5 @@
 import { expect, test, type Browser, type Page } from "@playwright/test";
-import { agentContainer, execIn, firstUrl, inspectAgent, waitFor, waitForMail } from "./stack";
+import { agentContainer, agentIp, edgeCanReach, execIn, firstUrl, inspectAgent, modelReply, tcpOpen, waitFor, waitForMail } from "./stack";
 
 /**
  * The whole P1 path on the local stack, in order: sign up, verify by email (console mailer),
@@ -115,6 +115,43 @@ test("a second user is refused by the first user's agent", async ({ browser }) =
   const res = await page.request.get(`${agentUrl}/api/sessions`, { maxRedirects: 0 });
   expect([401, 302, 303, 307, 403]).toContain(res.status());
   await page.context().close();
+});
+
+/** Wake a user's agent through the Vixi API and return its slug once the container answers. */
+async function awakeAgent(browser: Browser, who: { email: string }): Promise<string> {
+  const page = await newPage(browser);
+  await signIn(page, who);
+  const info = (await (await page.request.get("/api/me/agent")).json()) as { url: string };
+  const s = new URL(info.url).hostname.split(".")[0] ?? "";
+  await expect
+    .poll(async () => (await page.request.post("/api/me/agent/wake", { timeout: 120_000 })).status(), { timeout: 240_000, intervals: [2000] })
+    .toBe(200);
+  await page.context().close();
+  const c = agentContainer(s);
+  if (!c) throw new Error(`no container for ${s}`);
+  await waitFor(`${s} listening`, () => edgeCanReach(agentIp(c.name), 9120), 180_000, 3000);
+  return s;
+}
+
+test("agents cannot reach each other, only the edge and the model proxy", async ({ browser }) => {
+  const a = agentContainer(await awakeAgent(browser, owner));
+  const b = agentContainer(await awakeAgent(browser, intruder));
+  if (!a || !b) throw new Error("both agents must exist");
+  const ipA = agentIp(a.name);
+  const ipB = agentIp(b.name);
+  expect(ipA).not.toBe(ipB);
+  // Positive control: the edge (Traefik) reaches both agents' web apps.
+  expect(edgeCanReach(ipA, 9120)).toBe(true);
+  expect(edgeCanReach(ipB, 9120)).toBe(true);
+  // Agent to agent, both ways, by address: refused.
+  expect(tcpOpen(a.name, ipB, 9120)).toBe(false);
+  expect(tcpOpen(b.name, ipA, 9120)).toBe(false);
+  // Still allowed: the edge (the issuer for OIDC) and the model proxy, with the agent's own key.
+  expect(tcpOpen(a.name, "172.30.0.2", 8443)).toBe(true);
+  expect(tcpOpen(a.name, "litellm", 4000)).toBe(true);
+  expect(modelReply(a.name)).toMatch(/Vixi/);
+  // And the internet (DNS and egress), as before.
+  expect(tcpOpen(a.name, "one.one.one.one", 443)).toBe(true);
 });
 
 test("the agent sleeps when idle and wakes on the next request", async ({ browser }) => {

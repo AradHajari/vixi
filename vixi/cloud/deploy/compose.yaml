@@ -8,8 +8,10 @@
 #   vixi-edge    Traefik, Sablier, accounts web and provisioner (wake calls, Sablier API)
 #   vixi-db      Postgres and the services that own data: accounts web, provisioner, migrate, LiteLLM
 #   vixi-agents  Traefik, LiteLLM and every agent container. Not internal: agents need the internet.
-#                No Postgres, no accounts service, no Docker socket on it. Traefik has a fixed
-#                address so agents trust X-Forwarded-* from it alone.
+#                No Postgres, no accounts service, no Docker socket on it. Traefik (172.30.0.2)
+#                and LiteLLM (172.30.0.3) have fixed addresses: agents trust X-Forwarded-* from
+#                Traefik alone, and agent-firewall lets agents reach only those two on the bridge,
+#                never each other.
 
 name: vixi
 
@@ -130,6 +132,8 @@ services:
     depends_on:
       migrate: { condition: service_completed_successfully }
       litellm: { condition: service_started }
+      # No agent starts before agents are fenced off from each other.
+      agent-firewall: { condition: service_healthy }
     security_opt: ["no-new-privileges:true"]
 
   # OpenAI-compatible model proxy. Agents (internal) and desktop agents (models.<domain>/v1) use
@@ -150,7 +154,10 @@ services:
       LITELLM_TELEMETRY: "False"
     volumes:
       - ${VIXI_LITELLM_CONFIG:-./litellm/config.yaml}:/etc/litellm/config.yaml:ro
-    networks: [db, agents]
+    networks:
+      db: {}
+      agents:
+        ipv4_address: 172.30.0.3
     depends_on:
       postgres: { condition: service_healthy }
     labels:
@@ -235,6 +242,30 @@ services:
     networks: [edge]
     security_opt: ["no-new-privileges:true"]
 
+  # Agents share the vixi-agents bridge but must not reach each other. Docker's icc switch is
+  # all-or-nothing (off, it would also cut Traefik and LiteLLM off), so this keeps a small rule set
+  # first in DOCKER-USER: on that bridge, agents may talk to Traefik and LiteLLM only. Host network
+  # and NET_ADMIN to manage the host's iptables; it re-applies the rules every 15 s.
+  agent-firewall:
+    image: vixi/agent-firewall:${VIXI_IMAGE_TAG:-dev}
+    build: { context: ./agent-firewall }
+    restart: unless-stopped
+    network_mode: host
+    cap_drop: [ALL]
+    cap_add: [NET_ADMIN, NET_RAW]
+    environment:
+      VIXI_AGENTS_BRIDGE: vixi-agents0
+      VIXI_EDGE_IP: 172.30.0.2
+      VIXI_LITELLM_IP: 172.30.0.3
+      VIXI_LITELLM_PORT: "4000"
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/vixi-agent-firewall", "--check"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    security_opt: ["no-new-privileges:true"]
+
   # ---- images (docker compose --profile build build) ----
   hermes-base:
     profiles: [build]
@@ -254,9 +285,12 @@ networks:
   db: { name: vixi-db, internal: true }
   agents:
     name: vixi-agents
+    driver_opts:
+      # A fixed interface name, so agent-firewall can match traffic on this bridge.
+      com.docker.network.bridge.name: vixi-agents0
     ipam:
       config:
-        # Traefik is 172.30.0.2; everything else (LiteLLM, agents) is allocated from ip_range.
+        # Traefik is 172.30.0.2 and LiteLLM 172.30.0.3; agents are allocated from ip_range.
         - subnet: 172.30.0.0/16
           ip_range: 172.30.16.0/20
           gateway: 172.30.0.1
