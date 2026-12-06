@@ -144,3 +144,51 @@ def without_nous_help(build_debug_parser: Callable[..., None]) -> Callable[..., 
                                .replace("logs sent with --nous or printed", "logs printed"))
 
     return wrapper
+
+
+# The messaging gateway's /debug replies (bundled locale catalogs, every language) and the notice it sends:
+# while the switch is off they name the local report, in English, instead of `--nous` (a translated
+# "run --nous" would point at a command that only explains it is unavailable). Applied where the catalogs
+# load (vixi/backend/brand.py ``rebrand_catalog``).
+_CATALOG_OVERRIDES = {
+    "gateway.debug.full_logs_hint": (
+        "This summary has no log lines. If support needs full logs, run `vixi debug share --local > vixi-debug.txt` "
+        "on the machine running Vixi and attach the file (nothing is uploaded)."),
+    "gateway.debug.nous_refused": (
+        "Nothing was uploaded. Uploads to Nous diagnostics storage aren't available in Vixi: run "
+        "`vixi debug share --local > vixi-debug.txt` in a terminal and attach the file, or send `/debug upload` "
+        "to upload the summary to a public paste."),
+}
+
+_GATEWAY_NOTICE_NOUS = ("full logs go only to private storage via "
+                        "`hermes debug share --nous` from the CLI.")
+_GATEWAY_NOTICE_LOCAL = ("for full logs, run `vixi debug share --local > vixi-debug.txt` on the machine "
+                         "running Vixi and attach the file.")
+_BANNER_NOUS = "Full redacted logs go only to private storage: hermes debug share --nous]"
+_BANNER_LOCAL = "Full redacted logs stay on the machine: vixi debug share --local]"
+
+
+def catalog_overrides(catalog: dict) -> dict:
+    """``catalog`` with the gateway's ``--nous`` hints replaced while the switch is off (keys it lacks stay absent)."""
+    if upload_on():
+        return catalog
+    return {**catalog, **{k: v for k, v in _CATALOG_OVERRIDES.items() if k in catalog}}
+
+
+def gateway_notice(text: str) -> str:
+    """The gateway's /debug privacy notice (read when ``hermes_cli.debug`` loads)."""
+    return text if upload_on() else text.replace(_GATEWAY_NOTICE_NOUS, _GATEWAY_NOTICE_LOCAL)
+
+
+def with_vixi_banner(collect_public_summary: Callable[..., str], module: dict) -> Callable[..., str]:
+    """Wrap ``collect_public_summary``: the banner atop the public paste (``PUBLIC_SUMMARY_BANNER``) names the
+    local report while the switch is off; set on each call from ``_UPSTREAM_PUBLIC_SUMMARY_BANNER``."""
+
+    @wraps(collect_public_summary)
+    def wrapper(*args: Any, **kwargs: Any) -> str:
+        upstream = module["_UPSTREAM_PUBLIC_SUMMARY_BANNER"]
+        module["PUBLIC_SUMMARY_BANNER"] = upstream if upload_on() else upstream.replace(_BANNER_NOUS, _BANNER_LOCAL)
+        return collect_public_summary(*args, **kwargs)
+
+    return wrapper
+

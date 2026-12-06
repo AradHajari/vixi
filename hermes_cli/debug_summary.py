@@ -268,3 +268,10 @@ def collect_public_summary(*, log_lines: int = 200) -> str:
         "--- end summary ---",
     ]
     return PUBLIC_SUMMARY_BANNER + "\n".join(lines) + "\n"
+
+
+# Vixi: the public paste's banner names the local report, not `--nous` (vixi/backend/diagnostics.py).
+from vixi.backend.diagnostics import with_vixi_banner as _vixi_with_vixi_banner
+
+_UPSTREAM_PUBLIC_SUMMARY_BANNER = PUBLIC_SUMMARY_BANNER
+collect_public_summary = _vixi_with_vixi_banner(collect_public_summary, globals())

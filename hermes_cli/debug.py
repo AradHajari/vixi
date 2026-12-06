@@ -560,12 +560,12 @@ def run_debug_share(args):
         print(f"⚠️  {len(dpaste_urls)} of {len(result.urls)} upload(s) fell back to "
               f"dpaste.com: those pastes stay public for {expiry} day(s) and CANNOT be "
               "deleted with `hermes debug delete`.\n"
-              "\nShare these links with the Hermes team for support.")
+              "\nShare these links when you ask for help.")
         print(_FULL_LOGS_HINT)
     else:
         print(f"\n⏱  Pastes will auto-delete in {result.auto_delete_seconds // 3600} hours.\n"
               "To delete now:  hermes debug delete <url>\n"
-              "\nShare these links with the Hermes team for support.")
+              "\nShare these links when you ask for help.")
         print(_FULL_LOGS_HINT)
 
 
@@ -712,3 +712,4 @@ _UPSTREAM_FULL_LOGS_HINT, _UPSTREAM_DEBUG_USAGE, _UPSTREAM_PRIVACY_NOTICE = _FUL
 run_debug_share = _vixi_diagnostics.without_nous_upload(run_debug_share, globals())
 run_debug_slash = _vixi_diagnostics.without_nous_slash(run_debug_slash, globals())
 run_debug = _vixi_diagnostics.with_vixi_usage(run_debug, globals())
+_GATEWAY_PRIVACY_NOTICE = _vixi_diagnostics.gateway_notice(_GATEWAY_PRIVACY_NOTICE)

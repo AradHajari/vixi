@@ -140,7 +140,9 @@ def rebrand_catalog(catalog: Mapping[str, str]) -> dict[str, str]:
     Keys listed in ``catalog_dropped_keys`` (the terminal UI's translated Hermes taglines) are left out,
     so the terminal UI shows its own branded English for them."""
     dropped = _dropped_catalog_keys()
-    return {key: rebrand_text(value) for key, value in catalog.items() if key not in dropped}
+    from vixi.backend.diagnostics import catalog_overrides  # the gateway's /debug hints without `--nous`
+
+    return catalog_overrides({key: rebrand_text(value) for key, value in catalog.items() if key not in dropped})
 
 
 def rebrand_value(value: Any) -> Any:
