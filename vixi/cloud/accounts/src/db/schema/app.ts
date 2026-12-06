@@ -1,0 +1,171 @@
+import { sql } from "drizzle-orm";
+import {
+  boolean,
+  index,
+  integer,
+  jsonb,
+  pgEnum,
+  pgTable,
+  text,
+  timestamp,
+  uniqueIndex,
+  uuid,
+} from "drizzle-orm/pg-core";
+import { user } from "./auth";
+
+export const instanceStatus = pgEnum("instance_status", [
+  "provisioning",
+  "running",
+  "sleeping",
+  "error",
+  "deleting",
+]);
+
+/**
+ * One agent container per user. The row outlives the user during deletion (no FK) so the
+ * provisioner can still find the container, volume and model key it must remove.
+ */
+export const instance = pgTable(
+  "instance",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: text("user_id").notNull(),
+    slug: text("slug").notNull(),
+    status: instanceStatus("status").notNull().default("provisioning"),
+    plan: text("plan").notNull().default("free"),
+    keepAwake: boolean("keep_awake").notNull().default(false),
+    containerName: text("container_name").notNull(),
+    volumeName: text("volume_name").notNull(),
+    /** SHA-256 (hex) of the instance token the agent uses to call the Vixi API. */
+    instanceTokenHash: text("instance_token_hash"),
+    /** The same token, encrypted, so a recreated container gets the token it already had. */
+    instanceTokenEncrypted: text("instance_token_encrypted"),
+    image: text("image"),
+    lastError: text("last_error"),
+    lastBackupAt: timestamp("last_backup_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (t) => [
+    uniqueIndex("instance_user_id_uq").on(t.userId),
+    uniqueIndex("instance_slug_uq").on(t.slug),
+    uniqueIndex("instance_token_hash_uq").on(t.instanceTokenHash),
+  ],
+);
+
+/**
+ * One LiteLLM virtual key per user, shared by their cloud agent and a local desktop agent
+ * (`/api/me/model-access`). Budget and models follow the plan. No FK: account deletion revokes the
+ * key at LiteLLM first (the provisioner's teardown), then removes the row.
+ */
+export const modelKey = pgTable("model_key", {
+  userId: text("user_id").primaryKey(),
+  alias: text("alias").notNull().unique(),
+  /** The key, AES-256-GCM sealed with VIXI_ENCRYPTION_KEY (AAD: user id). */
+  keyEncrypted: text("key_encrypted").notNull(),
+  /** The plan, allowance and models the key was last configured for (see keySignature). */
+  signature: text("signature").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  rotatedAt: timestamp("rotated_at", { withTimezone: true }),
+});
+
+export const billingCustomer = pgTable("billing_customer", {
+  userId: text("user_id")
+    .primaryKey()
+    .references(() => user.id, { onDelete: "cascade" }),
+  stripeCustomerId: text("stripe_customer_id").notNull().unique(),
+  /** Set once the account has started a trial; one trial per account. */
+  trialUsedAt: timestamp("trial_used_at", { withTimezone: true }),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** One row per Stripe subscription, kept after it ends. Written only from Stripe's own state. */
+export const subscription = pgTable(
+  "subscription",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    stripeCustomerId: text("stripe_customer_id").notNull(),
+    plan: text("plan").notNull(),
+    interval: text("interval").notNull(),
+    status: text("status").notNull(),
+    priceId: text("price_id").notNull(),
+    currentPeriodEnd: timestamp("current_period_end", { withTimezone: true }),
+    cancelAtPeriodEnd: boolean("cancel_at_period_end").notNull().default(false),
+    trialEnd: timestamp("trial_end", { withTimezone: true }),
+    /** Stripe's `created` of the event we last applied; older snapshots are ignored. */
+    stripeEventCreated: integer("stripe_event_created").notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (t) => [index("subscription_user_idx").on(t.userId)],
+);
+
+/** Webhook dedupe: an event id is processed at most once. */
+export const stripeEvent = pgTable("stripe_event", {
+  id: text("id").primaryKey(),
+  type: text("type").notNull(),
+  receivedAt: timestamp("received_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const pushPlatform = pgEnum("push_platform", ["ios", "android", "web"]);
+
+export const pushDevice = pgTable(
+  "push_device",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    platform: pushPlatform("platform").notNull(),
+    token: text("token").notNull(),
+    deviceName: text("device_name").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    lastSeenAt: timestamp("last_seen_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("push_device_user_token_uq").on(t.userId, t.token)],
+);
+
+/** Outbox of notifications for the owner's devices; a sender drains it. */
+export const pushMessage = pgTable(
+  "push_message",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    title: text("title").notNull(),
+    body: text("body").notNull(),
+    url: text("url"),
+    category: text("category"),
+    status: text("status").notNull().default("pending"),
+    attempts: integer("attempts").notNull().default(0),
+    lastError: text("last_error"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    deliveredAt: timestamp("delivered_at", { withTimezone: true }),
+  },
+  (t) => [index("push_message_pending_idx").on(t.status, t.createdAt)],
+);
+
+export const auditEvent = pgTable(
+  "audit_event",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: text("user_id"),
+    action: text("action").notNull(),
+    data: jsonb("data")
+      .$type<Record<string, unknown>>()
+      .notNull()
+      .default(sql`'{}'::jsonb`),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("audit_event_user_idx").on(t.userId, t.createdAt)],
+);
