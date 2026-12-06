@@ -1,0 +1,17 @@
+name: vixi-cloud
+version: 1.0.0
+description: "Vixi Cloud integration for a hosted Vixi agent. Registers the 'vixi' dashboard sign-in provider: upstream self-hosted OpenID Connect (authorization code + PKCE) against the Vixi AI accounts service, admitting only the instance owner (ID token sub must equal VIXI_OWNER_SUB). Also sends push notifications to the owner's devices through the Vixi API: a vixi_notify tool, and hooks for 'Vixi needs you' (approval/clarify prompts) and 'Vixi finished' when nobody is watching."
+author: Vixi AI
+requires_env:
+  - VIXI_OIDC_ISSUER
+  - VIXI_OIDC_CLIENT_ID
+  - VIXI_OWNER_SUB
+optional_env:
+  - VIXI_API_URL
+  - VIXI_INSTANCE_TOKEN
+  - VIXI_PUBLIC_URL
+provides_tools:
+  - vixi_notify
+provides_hooks:
+  - on_human_input_request
+  - on_session_end

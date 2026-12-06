@@ -1,0 +1,34 @@
+#!/command/with-contenv sh
+# shellcheck shell=sh
+# Vixi Cloud setup, after upstream's 01-hermes-setup (volume chowned, home seeded) and
+# 02-reconcile-profiles, before s6-rc starts the gateway. Runs as root on every start.
+set -eu
+
+HOME_DIR="${HERMES_HOME:-/opt/data}"
+CA=/etc/vixi/ca.pem
+
+# 1. A private CA (dev only: the edge's https certificate on *.localhost). Added to the system
+#    trust store, and Python/Node pointed at that store, so OIDC discovery and the Vixi API verify.
+if [ -s "$CA" ]; then
+    cp "$CA" /usr/local/share/ca-certificates/vixi-dev-ca.crt
+    update-ca-certificates >/dev/null 2>&1
+    for var in SSL_CERT_FILE REQUESTS_CA_BUNDLE; do
+        printf '%s' /etc/ssl/certs/ca-certificates.crt > "/run/s6/container_environment/$var"
+    done
+    echo "[vixi-cloud] trusting the dev CA at $CA"
+fi
+
+# 2. The plugin, refreshed from the image on every start so an image upgrade upgrades it.
+dest="$HOME_DIR/plugins/vixi-cloud"
+if [ -L "$HOME_DIR/plugins" ] || [ -L "$dest" ]; then
+    echo "[vixi-cloud] refusing symlinked plugin path" >&2
+    exit 1
+fi
+mkdir -p "$HOME_DIR/plugins"
+chown hermes:hermes "$HOME_DIR/plugins"
+rm -rf "$dest"
+cp -R /opt/vixi/plugins/vixi-cloud "$dest"
+chown -R hermes:hermes "$dest"
+
+# 3. config.yaml and SOUL.md, as the hermes user.
+exec s6-setuidgid hermes /opt/hermes/.venv/bin/python3 /opt/vixi/configure.py

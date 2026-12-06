@@ -1,0 +1,178 @@
+import { oauthProvider } from "@better-auth/oauth-provider";
+import { passkey } from "@better-auth/passkey";
+import { betterAuth } from "better-auth";
+import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { nextCookies } from "better-auth/next-js";
+import { emailOTP, jwt } from "better-auth/plugins";
+import { getDb, schema } from "@/db";
+import { slugFromAgentCallback, parseAgentsOrigin, agentRedirectPattern } from "./agent-url";
+import { emails, sendInBackground } from "./email";
+import { logger } from "./logger";
+import { onUserDeleted } from "./account-deletion";
+import { slugExists } from "./instances";
+import { hashOAuthToken } from "./oauth-tokens";
+import { vixiWebSession } from "./web-session-plugin";
+
+export const AGENT_CLIENT_ID = "vixi-agent";
+export const DESKTOP_CLIENT_ID = "vixi-desktop";
+export const MOBILE_CLIENT_ID = "vixi-mobile";
+export const AUTH_BASE_PATH = "/api/auth";
+
+function required(name: string): string {
+  const value = process.env[name]?.trim();
+  if (!value) throw new Error(`${name} is not set`);
+  return value;
+}
+
+function socialProviders() {
+  const providers: Parameters<typeof betterAuth>[0]["socialProviders"] = {};
+  const g = { id: process.env.GOOGLE_CLIENT_ID?.trim(), secret: process.env.GOOGLE_CLIENT_SECRET?.trim() };
+  if (g.id && g.secret) providers.google = { clientId: g.id, clientSecret: g.secret, prompt: "select_account" };
+  const a = { id: process.env.APPLE_CLIENT_ID?.trim(), secret: process.env.APPLE_CLIENT_SECRET?.trim() };
+  if (a.id && a.secret) {
+    providers.apple = {
+      clientId: a.id,
+      clientSecret: a.secret,
+      ...(process.env.APPLE_APP_BUNDLE_IDENTIFIER ? { appBundleIdentifier: process.env.APPLE_APP_BUNDLE_IDENTIFIER } : {}),
+    };
+  }
+  return providers;
+}
+
+export function enabledSocialProviders(): { google: boolean; apple: boolean } {
+  const p = socialProviders() ?? {};
+  return { google: Boolean(p.google), apple: Boolean(p.apple) };
+}
+
+function createAuth() {
+  const baseURL = required("VIXI_BASE_URL");
+  const base = new URL(baseURL);
+  const agentsOrigin = parseAgentsOrigin(required("VIXI_AGENTS_ORIGIN"));
+  const pattern = agentRedirectPattern(agentsOrigin);
+  const production = process.env.NODE_ENV === "production";
+  const requireVerification = production || process.env.VIXI_REQUIRE_EMAIL_VERIFICATION !== "false";
+  if (production && !process.env.RESEND_API_KEY) {
+    logger.warn("RESEND_API_KEY is not set: sign-in emails are written to the log instead of sent");
+  }
+
+  return betterAuth({
+    appName: "Vixi AI",
+    baseURL,
+    basePath: AUTH_BASE_PATH,
+    secret: required("BETTER_AUTH_SECRET"),
+    trustedOrigins: [base.origin],
+    database: drizzleAdapter(getDb(), { provider: "pg", schema }),
+    // The OAuth provider's ID tokens come from the JWT plugin; its own /token route is not needed.
+    disabledPaths: ["/token"],
+    session: {
+      storeSessionInDatabase: true,
+      expiresIn: 60 * 60 * 24 * 30,
+      updateAge: 60 * 60 * 24,
+      freshAge: 60 * 15,
+    },
+    rateLimit: { enabled: true, storage: "database", window: 60, max: 100 },
+    advanced: {
+      cookiePrefix: "vixi",
+      useSecureCookies: base.protocol === "https:",
+      ipAddress: { ipAddressHeaders: ["x-forwarded-for"] },
+    },
+    emailAndPassword: {
+      enabled: true,
+      minPasswordLength: 10,
+      maxPasswordLength: 256,
+      requireEmailVerification: requireVerification,
+      autoSignIn: !requireVerification,
+      resetPasswordTokenExpiresIn: 60 * 60,
+      revokeSessionsOnPasswordReset: true,
+      sendResetPassword: async ({ user, url }) => {
+        sendInBackground(emails.resetPassword(user.email, url));
+      },
+    },
+    emailVerification: {
+      sendOnSignUp: true,
+      sendOnSignIn: true,
+      autoSignInAfterVerification: true,
+      expiresIn: 60 * 60 * 24,
+      sendVerificationEmail: async ({ user, url }) => {
+        sendInBackground(emails.verify(user.email, url));
+      },
+    },
+    socialProviders: socialProviders(),
+    account: { accountLinking: { enabled: true, trustedProviders: ["google", "apple"] } },
+    user: {
+      deleteUser: {
+        enabled: true,
+        sendDeleteAccountVerification: async ({ user, url }) => {
+          sendInBackground(emails.deleteAccount(user.email, url));
+        },
+        beforeDelete: async (user) => {
+          await onUserDeleted(user.id);
+        },
+      },
+    },
+    plugins: [
+      // ES256: upstream's self-hosted OIDC verifier (which agents use) accepts RS*/ES* only, not EdDSA.
+      jwt({ disableSettingJwtHeader: true, jwks: { keyPairConfig: { alg: "ES256" } } }),
+      oauthProvider({
+        loginPage: "/sign-in",
+        consentPage: "/consent",
+        scopes: ["openid", "profile", "email", "offline_access"],
+        cachedTrustedClients: new Set([AGENT_CLIENT_ID, DESKTOP_CLIENT_ID, MOBILE_CLIENT_ID]),
+        // prompt=create (the mobile app's "Create account") opens the sign-up page.
+        signup: { page: "/sign-up" },
+        // Opaque tokens are stored with our own (identical to the default) hash, so the Vixi API can
+        // verify mobile access tokens itself (src/lib/oauth-tokens.ts).
+        storeTokens: { hash: (token) => hashOAuthToken(token) },
+        // Refresh tokens rotate on every use; reusing an old one revokes the whole family.
+        refreshTokenReuseInterval: 0,
+        allowDynamicClientRegistration: false,
+        // Access tokens for the Vixi API (desktop model access) are JWTs with this audience.
+        resources: [{ identifier: `${base.origin}/api`, name: "Vixi API" }],
+        // Agents live at https://<slug>.agents.<domain>/auth/callback. The `vixi-agent` client registers
+        // the wildcard pattern; a callback is accepted only for an exact agent URL whose slug is a
+        // live instance. Every other client keeps exact matching.
+        validateRedirectUri: async (uri, registeredUris, defaultResult) => {
+          if (defaultResult) return true;
+          if (!registeredUris.includes(pattern)) return false;
+          const slug = slugFromAgentCallback(uri, agentsOrigin);
+          return slug !== null && (await slugExists(slug));
+        },
+        // http is accepted only for native clients on loopback (vixi-desktop, RFC 8252), which the
+        // plugin allows by itself; every other http redirect is refused. The mobile app's
+        // vixi://auth/callback is an exact, registered native redirect.
+        allowInsecureRedirectUri: () => false,
+      }),
+      passkey({
+        rpID: base.hostname,
+        rpName: "Vixi AI",
+        origin: base.origin,
+      }),
+      emailOTP({
+        otpLength: 6,
+        expiresIn: 300,
+        allowedAttempts: 5,
+        sendVerificationOnSignUp: false,
+        disableSignUp: false,
+        storeOTP: "hashed",
+        sendVerificationOTP: async ({ email, otp, type }) => {
+          sendInBackground(emails.otp(email, otp, type));
+        },
+      }),
+      vixiWebSession(),
+      nextCookies(),
+    ],
+  });
+}
+
+export type Auth = ReturnType<typeof createAuth>;
+let instance: Auth | undefined;
+
+/** The Better Auth instance, created on first use (so builds and tests need no env). */
+export function getAuth(): Auth {
+  instance ??= createAuth();
+  return instance;
+}
+
+export function resetAuthForTests(): void {
+  instance = undefined;
+}
