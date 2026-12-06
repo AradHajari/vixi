@@ -242,6 +242,8 @@ export default defineConfig(({ command }) => ({
       '@hermes/shared/billing': path.resolve(__dirname, '../shared/src/billing-types.ts'),
       '@hermes/shared/color': path.resolve(__dirname, '../shared/src/color.ts'),
       '@hermes/shared': path.resolve(__dirname, '../shared/src'),
+      // Vixi hosts and switches (vixi/desktop/services.ts; listed in vixi/UPSTREAM-EDITS.md).
+      '@vixi/services': path.resolve(__dirname, '../../vixi/desktop/services.ts'),
       // The tour tool's preview surface injects driver.js's prebuilt IIFE into
       // the pane's guest page as raw source; the package's exports map doesn't
       // expose that dist file (nor ./package.json), so resolve the main entry

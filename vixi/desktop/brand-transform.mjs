@@ -8,6 +8,8 @@
 // (esbuild plugin, same file). Tested by vixi/desktop/brand-transform.test.mjs.
 import { createRequire } from 'node:module'
 
+import { VIXI_URL_REWRITES } from './services.ts'
+
 const require = createRequire(import.meta.url)
 // Resolved lazily from the app that asks, so the transform uses the workspace's own TypeScript.
 let ts = null
@@ -16,9 +18,36 @@ function typescript(fromDir) {
   return ts
 }
 
+// Nous's account, portal, cloud and services become Vixi's in every locale: a Vixi user's account is a
+// Vixi account. Surfaces that only make sense for Nous (free tier, hosted connectors, diagnostics upload)
+// are also hidden in code; their copy is reworded anyway so no build ships the name. Ordered: localized
+// "portal" phrasings and "<product> and Nous" pairs first, the bare name last. The one exception is a
+// string literal that is exactly "Nous Portal": the third-party provider's display name, which stays
+// like "OpenRouter" (see KEPT_LITERALS). French "Nous avons …" is the pronoun, not the brand.
+const AND = '(?:and|und|et|y|e|и|و|と|및|与|和|與|ו)'
+export const NOUS_RULES = [
+  [new RegExp(`\\b(?:Hermes|Vixi)\\s*${AND}\\s*Nous\\b`, 'g'), 'Vixi'],
+  [new RegExp(`\\bNous\\s*${AND}\\s*(?:Hermes|Vixi)\\b`, 'g'), 'Vixi'],
+  [/\bNous Portal Support\b/g, 'Vixi support'],
+  [/\b(?:the|das|el|le|o) Nous[- ]Portal\b/g, 'Vixi'],
+  [/\bim Nous[- ]Portal\b/g, 'bei Vixi'],
+  [/\bau portail Nous\b/g, 'à Vixi'],
+  [/\b(?:le )?portail Nous\b/g, 'Vixi'],
+  [/\bPortal de Nous\b/g, 'Vixi'],
+  [/بوابة Nous/g, 'Vixi'],
+  [/Nous ?(?:门户|門戶|入口|ポータル)/g, 'Vixi'],
+  [/\bNous-Portal-/g, 'Vixi-'],
+  [/\bNous[- ]Portal\b/g, 'Vixi'],
+  [/\bNous Research\b/g, 'Vixi'],
+  [/(?<!(?<!\\)\w)Nous(?! (?:avons|n['’]avons)\b)(?![\w])/g, 'Vixi']
+]
+
+/** Whole string literals kept verbatim: the Nous Portal provider's display name (a third-party
+ *  provider, listed under "Other providers" like OpenRouter). */
+export const KEPT_LITERALS = new Set(['Nous Portal'])
+
 // Ordered: longer phrases first. "Hermes" followed by a digit or "-<digit>" is Nous's model family
-// (e.g. "Hermes 4 405B") and is kept. Nous Portal / Nous Research stay: they name a third-party
-// provider and the open-source project Vixi is built on.
+// (e.g. "Hermes 4 405B") and is kept.
 export const BRAND_RULES = [
   [/\bHermes Agent\b/g, 'Vixi'],
   [/\bHermes Desktop\b/g, 'Vixi'],
@@ -27,17 +56,30 @@ export const BRAND_RULES = [
   [/\bHermes Cloud\b/g, 'Vixi Cloud'],
   // Bare name, including compounds ("Hermes-Gateway", "Remote-Hermes-Backend"). Not: model ids
   // ("Hermes 4", "Hermes-4"), identifiers ("HermesDesktop"), paths/handles ("@x/Hermes", "a.Hermes"),
-  // or HTTP header names ("X-Hermes-Session-Token").
-  [/(?<![@/.\w])(?<!\bX-)Hermes(?!\w|\s?-?\d)/g, 'Vixi']
+  // or HTTP header names ("X-Hermes-Session-Token"). A letter after a backslash is an escape (`\nHermes`), not a word.
+  [/(?<![@/.])(?<!(?<!\\)\w)(?<!\bX-)Hermes(?!\w|\s?-?\d)/g, 'Vixi']
 ]
 
-const QUICK = /Hermes/
+// Upstream docs, legal and installer links become Vixi's (vixi/desktop/services.ts). A prefix only
+// matches at a path boundary, so `/docs` never rewrites `/docsearch`.
+const escapeRegExp = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+// A rewrite is a prefix (deep paths carry over) unless it ends in `$`: then only that exact URL.
+export const URL_RULES = VIXI_URL_REWRITES.map(([from, to]) =>
+  from.endsWith('$')
+    ? [new RegExp(`${escapeRegExp(from.slice(0, -1))}(?![\\w.\\-/#?])`, 'g'), to]
+    : [new RegExp(`${escapeRegExp(from)}(?![\\w.-])`, 'g'), to]
+)
+
+const QUICK = /Hermes|Nous|nousresearch\.com/
 
 /** Apply the brand rules to a piece of user-visible text. */
 export function rebrandText(text) {
   if (!QUICK.test(text)) return text
   let out = text
+  for (const [pattern, replacement] of URL_RULES) out = out.replace(pattern, replacement)
+  for (const [pattern, replacement] of NOUS_RULES.slice(0, 2)) out = out.replace(pattern, replacement)
   for (const [pattern, replacement] of BRAND_RULES) out = out.replace(pattern, replacement)
+  for (const [pattern, replacement] of NOUS_RULES.slice(2)) out = out.replace(pattern, replacement)
   return out
 }
 
@@ -94,6 +136,10 @@ export function rebrandSource(code, fileName, fromDir = process.cwd()) {
         break
       default:
         break
+    }
+    if (span && span[1] > span[0]) {
+      const raw = code.slice(span[0], span[1])
+      if (KEPT_LITERALS.has(raw)) span = null
     }
     if (span && span[1] > span[0]) {
       const raw = code.slice(span[0], span[1])

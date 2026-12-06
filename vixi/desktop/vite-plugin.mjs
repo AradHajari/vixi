@@ -64,6 +64,10 @@ export function vixiBrand({ appDir }) {
       if (/\/apps\/desktop\/src\/.*\.jsonl?$/.test(file) && !file.includes('/node_modules/')) {
         out = rebrandText(out)
       }
+      // Markdown the app shows as text (DESIGN.md on the design-system page, imported `?raw`).
+      if (id.endsWith('?raw') && /\/apps\/desktop\/[^/]+\.md$/.test(file)) {
+        out = rebrandText(out)
+      }
       if (isBrandedSource(file)) {
         const branded = rebrandSource(out, file, appDir)
         if (branded !== null) out = branded
