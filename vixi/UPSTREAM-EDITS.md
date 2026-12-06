@@ -102,6 +102,7 @@ Fresh Vixi code that has to sit where upstream tooling (Tailwind, oxlint, vitest
 Only tests asserting replaced Nous behaviour.
 
 - `tests/conftest.py` — autouse `_upstream_nous_defaults` (skips every `tests/vixi_*` directory): upstream tests run with upstream's `nous.guest: true` and shared-metrics endpoint (consent then also sends connector correlation ids, as `tests/tools/test_connector_wire_identity.py` expects); the `tests/vixi_*` directories keep Vixi's
+- `tests/tools/test_safe_worker_tools.py`, `tests/agent/test_safe_worker_policy.py` — the safe-worker probes also counts `vixi/plugins/model_providers/` as bundled, the second root `providers._bundled_plugin_dirs()` scans (user plugins stay refused: `tests/vixi_provider/test_safe_worker_trust.py`)
 - `tests/hermes_cli/serve_handler_ledger.json` — regenerated for the `/api/vixi/*` routes
 - `apps/desktop/src/components/onboarding/index.test.tsx` — Vixi featured, Nous Portal behind "Other providers"
 - `apps/desktop/src/app/agent-settings/viewed-agent-owner.test.tsx`, `app/capabilities/connectors/{data/queries-rules,hosted-notice}.test.tsx`, `app/discovery/usage-stats-offer.test.tsx`, `app/settings/{gateway-settings,toolset-config-panel}.test.tsx`, `app/updates-overlay.report.test.tsx`, `components/assistant-ui/connector-directory-card.test.tsx`, `components/shared-metrics/{consent-dialog,consent-strip}.test.tsx` — one `vi.mock('@vixi/services', …nousServicesOn(await real()))` line so they keep covering upstream's switched-off Nous surface

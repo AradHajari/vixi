@@ -132,11 +132,12 @@ def test_safe_worker_never_discovers_or_invokes_customizations(tmp_path, mode):
             _bind_safe_worker_policy(safe_mode=mode == "safe", ignore_user_config=True, config={"plugins": {"enabled": ["sentinel"]}})
         reads = []
         bundled_providers = Path.cwd() / "plugins" / "model-providers"
+        vixi_providers = Path.cwd() / "vixi" / "plugins" / "model_providers"  # bundled too: providers._bundled_plugin_dirs
         def audit(event, args):
             if event != "open" or args[1] == "w":
                 return
             path = Path(str(args[0]))
-            if "plugins" in path.parts and not path.is_relative_to(bundled_providers):
+            if "plugins" in path.parts and not any(path.is_relative_to(p) for p in (bundled_providers, vixi_providers)):
                 reads.append(str(args[0]))
         sys.addaudithook(audit)
         import providers

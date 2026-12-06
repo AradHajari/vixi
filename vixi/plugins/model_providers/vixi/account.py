@@ -21,10 +21,13 @@ import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
+from importlib import import_module
 from typing import Any, Mapping, Optional
 from urllib.parse import urlparse
 
-from . import services
+# By full name: ``from . import x`` would also import the top-level ``plugins`` package, which a safe
+# worker must not read (tests/tools/test_safe_worker_tools.py).
+services = import_module(f"{__package__}.services")
 
 logger = logging.getLogger(__name__)
 
