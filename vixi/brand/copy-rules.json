@@ -180,6 +180,7 @@
         ["\\bBuilt and maintained by Nous Research\\b", "Built and maintained by the open-source project Vixi is built on"],
         ["\\bverified by Nous\\b(?! Portal)", "verified by the open-source project Vixi is built on"],
         ["\\bVerified by Nous\\b(?! Portal)", "Verified by the open-source project Vixi is built on"],
+        ["\\bNous-reviewed\\b", "upstream-reviewed"],
         ["\\bReviewed by Nous\\.", "Reviewed by the open-source project Vixi is built on."],
         ["\\bVon Nous geprüft\\.", "Vom Open-Source-Projekt geprüft, auf dem Vixi aufbaut."],
         ["\\bRevisado por Nous\\.", "Revisado por el proyecto de código abierto en el que se basa Vixi."],
@@ -189,6 +190,129 @@
         ["已由 Nous 审核。", "已由 Vixi 所基于的开源项目审核。"],
         ["已由 Nous 審核。", "已由 Vixi 所基於的開源專案審核。"],
         ["راجعته Nous\\.", "راجعه المشروع مفتوح المصدر الذي بُني عليه Vixi."]
+      ]
+    },
+    {
+      "name": "metrics-endpoint",
+      "scope": "renderer",
+      "_comment": "Shared metrics: Vixi ships no endpoint, so the offer appears only once the user configures their own (vixi/backend/telemetry.py); the stats go there, not to Vixi or Nous. Exact phrases per locale, run before the Nous renames.",
+      "rules": [
+        [
+          "\\bShare usage stats with Nous\\b",
+          "Share usage stats with your configured endpoint"
+        ],
+        [
+          "\\bShare with Nous\\b",
+          "Share with your configured endpoint"
+        ],
+        [
+          "\\bsends stats to Nous once a day\\b",
+          "sends stats to your configured endpoint once a day"
+        ],
+        [
+          "\\bSharing sends them to Nous once a day\\b",
+          "Sharing sends them to your configured endpoint once a day"
+        ],
+        [
+          "\\bNutzungsstatistiken mit Nous teilen\\b",
+          "Nutzungsstatistiken mit Ihrem konfigurierten Endpunkt teilen"
+        ],
+        [
+          "\\bMit Nous teilen\\b",
+          "Mit Ihrem konfigurierten Endpunkt teilen"
+        ],
+        [
+          "(?<=zufälligen ID für dieses Profil )an Nous\\b",
+          "an Ihren konfigurierten Endpunkt"
+        ],
+        [
+          "(?<=zufälligen ID für diesen Agenten )an Nous\\b",
+          "an Ihren konfigurierten Endpunkt"
+        ],
+        [
+          "\\bCompartir estadísticas de uso con Nous\\b",
+          "Compartir estadísticas de uso con tu endpoint configurado"
+        ],
+        [
+          "\\bCompartir con Nous\\b",
+          "Compartir con tu endpoint configurado"
+        ],
+        [
+          "\\benvía las estadísticas a Nous\\b",
+          "envía las estadísticas a tu endpoint configurado"
+        ],
+        [
+          "\\bPartager les statistiques d’utilisation avec Nous\\b",
+          "Partager les statistiques d’utilisation avec votre point de terminaison configuré"
+        ],
+        [
+          "\\bPartager avec Nous\\b",
+          "Partager avec votre point de terminaison configuré"
+        ],
+        [
+          "\\benvoie les statistiques à Nous\\b",
+          "envoie les statistiques à votre point de terminaison configuré"
+        ],
+        [
+          "Делиться статистикой использования с Nous",
+          "Делиться статистикой использования с вашим настроенным адресом"
+        ],
+        [
+          "Делиться с Nous",
+          "Делиться с вашим настроенным адресом"
+        ],
+        [
+          "отправляет статистику в Nous",
+          "отправляет статистику на ваш настроенный адрес"
+        ],
+        [
+          "利用統計を Nous と共有する",
+          "利用統計を設定済みのエンドポイントと共有する"
+        ],
+        [
+          "Nous と共有する",
+          "設定済みのエンドポイントと共有する"
+        ],
+        [
+          "Nous と共有",
+          "設定済みのエンドポイントと共有"
+        ],
+        [
+          "1 日 1 回 Nous に統計を送信します",
+          "1 日 1 回、設定済みのエンドポイントに統計を送信します"
+        ],
+        [
+          "与 Nous 分享使用统计",
+          "与你配置的端点分享使用统计"
+        ],
+        [
+          "分享给 Nous",
+          "分享给你配置的端点"
+        ],
+        [
+          "每天向 Nous 发送一次统计数据",
+          "每天向你配置的端点发送一次统计数据"
+        ],
+        [
+          "與 Nous 分享",
+          "與你設定的端點分享"
+        ],
+        [
+          "每天傳送一次統計資料給 Nous",
+          "每天傳送一次統計資料給你設定的端點"
+        ],
+        [
+          "مشاركة إحصاءات الاستخدام مع Nous",
+          "مشاركة إحصاءات الاستخدام مع نقطة النهاية التي أعددتها"
+        ],
+        [
+          "المشاركة مع Nous",
+          "المشاركة مع نقطة النهاية التي أعددتها"
+        ],
+        [
+          "الإحصاءات إلى Nous",
+          "الإحصاءات إلى نقطة النهاية التي أعددتها"
+        ]
       ]
     },
     {
