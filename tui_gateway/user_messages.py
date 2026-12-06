@@ -12,6 +12,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from vixi.backend.brand import rebrand_names as _vixi_rebrand_names
+
 # Provider-layer failure codes → (title, hint). Codes are ``agent.error_classifier.FailoverReason``
 # values carried in ``error_surface.code``; anything unlisted falls back on the layer table.
 _TURN_ERROR_CODE_COPY: dict[str, tuple[str, str]] = {
@@ -149,3 +151,11 @@ AGENT_MISSING_FOR_TURN = (
 def resume_failed_message(exc: Any) -> str:
     return (f"Could not reopen that session (its transcript could not be read). Details: {exc}. "
             "Start a new session (/new), or pick another from /sessions.")
+
+
+# Vixi brand layer (vixi/UPSTREAM-EDITS.md): the product name and command examples in chat replies, including
+# the resolver's sentence an init failure quotes ("Run `hermes model`" reads "Run `vixi model`").
+_vixi_rebrand_names(globals(), (
+    "_TURN_ERROR_CODE_COPY", "_TURN_ERROR_LAYER_COPY", "_TURN_ERROR_NO_RETRY_HINT", "AGENT_STILL_STARTING",
+    "AGENT_MISSING_FOR_TURN", "turn_error_text", "busy_message", "agent_init_failed_message",
+    "resume_failed_message"))

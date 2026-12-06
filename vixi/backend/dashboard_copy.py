@@ -18,9 +18,10 @@ its ``nous.guest`` config field.
 from __future__ import annotations
 
 import json
+import re
 from typing import Any, Callable
 
-from vixi.backend.brand import rebrand_text
+from vixi.backend.brand import catalog_official, rebrand_text
 
 _SCOPES = ("all", "python", "dashboard")
 
@@ -41,35 +42,69 @@ HIDDEN_CONFIG_FIELDS = frozenset({"nous.guest"})
 COMMAND_KEYS = frozenset({"cli_command"})
 
 
-def dashboard_text(text: str) -> str:
-    return rebrand_text(text, scopes=_SCOPES)
+# Keys whose values name the record they sit in (a plugin's title, its maintainer). In a third-party record a
+# name that holds a brand word is a proper name: the record's own prose keeps it as published, so "The Hermes
+# Gazette" stays under a "Hermes Gazette" title while "your Hermes agent" in the same text still becomes "your
+# Vixi agent". The product's own entries (copy-rules.json ``catalog_official``) are branded whole, titles too.
+NAME_KEYS = ("title", "display_name", "name", "maintainer")
+TITLE_KEYS = frozenset({"title", "display_name"})
+_BRAND_WORD = re.compile(r"Hermes|Nous")
+
+
+def is_official(record: dict) -> bool:
+    """Whether a catalog record is the product's own: an official or bundled plugin, a built-in or optional
+    skill, or one the upstream project maintains."""
+    sources, maintainers = catalog_official()
+    return (any(record.get(k) in sources for k in ("tier", "source"))
+            or any(record.get(k) in maintainers for k in ("maintainer", "author")))
+
+
+def record_names(record: dict) -> tuple[str, ...]:
+    """The proper names a third-party record gives itself that carry a brand word, longest first; none for the
+    product's own entries."""
+    if is_official(record):
+        return ()
+    names = {v.strip() for k in NAME_KEYS if isinstance(v := record.get(k), str) and _BRAND_WORD.search(v)}
+    return tuple(sorted((n for n in names if n), key=len, reverse=True))
+
+
+def dashboard_text(text: str, keep: tuple[str, ...] = ()) -> str:
+    """Brand one piece of dashboard prose; each name in ``keep`` is left exactly as written."""
+    if not keep or not any(name in text for name in keep):
+        return rebrand_text(text, scopes=_SCOPES)
+    names = sorted(keep, key=len, reverse=True)  # "Hermes Gazette Pro" before "Hermes Gazette"
+    parts = re.split("(" + "|".join(map(re.escape, names)) + ")", text)
+    return "".join(part if i % 2 else rebrand_text(part, scopes=_SCOPES) for i, part in enumerate(parts))
 
 
 def vixi_command(command: str) -> str:
     return "vixi" + command[len("hermes"):] if command == "hermes" or command.startswith("hermes ") else command
 
 
-def brand_prose(value: Any, key: str = "", *, skip: tuple[str, ...] = ()) -> Any:
+def brand_prose(value: Any, key: str = "", *, skip: tuple[str, ...] = (), keep: tuple[str, ...] = ()) -> Any:
     """``value`` with every prose field branded (except keys in ``skip``), in place for containers; keys are
-    never touched."""
+    never touched, and a record's own proper names (``record_names``) are kept in its prose and below it. An
+    official record's title is branded as well."""
     if isinstance(value, dict):
+        keep = tuple(dict.fromkeys(record_names(value) + keep))
+        prose = PROSE_KEYS | TITLE_KEYS if is_official(value) else PROSE_KEYS
         for k, item in value.items():
             if k in skip:
                 continue
             if isinstance(item, str):
-                if k in PROSE_KEYS:
-                    value[k] = dashboard_text(item)
+                if k in prose:
+                    value[k] = dashboard_text(item, keep)
                 elif k in COMMAND_KEYS:
                     value[k] = vixi_command(item)
             else:
-                brand_prose(item, k, skip=skip)
+                brand_prose(item, k, skip=skip, keep=keep)
     elif isinstance(value, list):
         for i, item in enumerate(value):
             if isinstance(item, str):
                 if key in PROSE_KEYS:
-                    value[i] = dashboard_text(item)
+                    value[i] = dashboard_text(item, keep)
             else:
-                brand_prose(item, key, skip=skip)
+                brand_prose(item, key, skip=skip, keep=keep)
     return value
 
 
@@ -97,8 +132,9 @@ def _plugin_catalog(data: Any) -> Any:
         if not isinstance(summary, str):
             continue
         head = f"{entry.get('name')} ({entry.get('tier')}, maintained by {entry.get('maintainer')})"
-        entry["capability_summary"] = (head + dashboard_text(summary[len(head):]) if summary.startswith(head)
-                                       else dashboard_text(summary))
+        keep = record_names(entry)
+        entry["capability_summary"] = (head + dashboard_text(summary[len(head):], keep) if summary.startswith(head)
+                                       else dashboard_text(summary, keep))
     return brand_prose(data, skip=("capability_summary",))
 
 

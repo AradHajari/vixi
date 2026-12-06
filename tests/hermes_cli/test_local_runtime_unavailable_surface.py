@@ -11,6 +11,7 @@ import json
 import pytest
 
 from hermes_constants import get_hermes_home
+from vixi.backend.brand import rebrand_text
 
 
 @pytest.fixture
@@ -67,7 +68,7 @@ def test_turn_failure_is_an_endpoint_failure_not_a_rejected_key(llamacpp_home, e
 
     # Switched on but not serving yet is worth a retry; switched off is not.
     assert (reason, retryable) == ("local_runtime_unavailable", enabled)
-    assert str(exc) in text
+    assert rebrand_text(str(exc)) in text  # the reply quotes the error, branded
     surface = build_error_surface_from_result(
         {"failed": True, "error": str(exc), "failure_reason": reason, "failure_retryable": retryable},
         provider="llamacpp")
@@ -118,6 +119,6 @@ def test_chat_text_suggests_retry_only_while_the_server_can_come_up(llamacpp_hom
 
     assert ("/retry" in hint) is enabled
     if not enabled:
-        assert "hermes model" in hint and "/model" in hint
+        assert "vixi model" in hint and "/model" in hint
         # Surface-neutral: the backend sentence names the terminal path too, not only the Desktop app.
         assert "hermes model" in str(exc)

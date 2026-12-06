@@ -33,7 +33,18 @@
     ["Copyright © 2026 Nous Research", "Copyright © 2026 Vixi AI"],
     ["Hermes Teal", "Vixi"],
     ["Hermes Teal (Large)", "Vixi (Large)"],
-    ["Nous Blue", "Blue"]
+    ["Nous Blue", "Blue"],
+    ["Built and maintained by Nous Research.", "Built and maintained by the open-source project Vixi is built on."],
+    ["From the company behind the integration, verified by Nous.", "From the company behind the integration, verified by the open-source project Vixi is built on."],
+    ["Reviewed by Nous.", "Reviewed by the open-source project Vixi is built on."],
+    ["Von Nous geprüft.", "Vom Open-Source-Projekt geprüft, auf dem Vixi aufbaut."],
+    ["Revisado por Nous.", "Revisado por el proyecto de código abierto en el que se basa Vixi."],
+    ["Examiné par Nous.", "Examiné par le projet open source sur lequel repose Vixi."],
+    ["Nous がレビュー済み。", "Vixi の基盤となるオープンソースプロジェクトがレビュー済み。"],
+    ["Проверен Nous.", "Проверен open-source-проектом, на котором основан Vixi."],
+    ["已由 Nous 审核。", "已由 Vixi 所基于的开源项目审核。"],
+    ["已由 Nous 審核。", "已由 Vixi 所基於的開源專案審核。"],
+    ["راجعته Nous.", "راجعه المشروع مفتوح المصدر الذي بُني عليه Vixi."]
   ],
   "kept": [
     "Hermes 4 405B", "Hermes-4-70B", "Hermes4", "HermesDesktop", "@hermes/shared", "hermes", "hermes-agent",
@@ -49,7 +60,6 @@
       ["Share with Nous", "Share with Vixi"],
       ["Partager avec Nous", "Partager avec Vixi"],
       ["Mit Nous teilen", "Mit Vixi teilen"],
-      ["Von Nous geprüft.", "Von Vixi geprüft."],
       ["来自 Nous 和社区的插件", "来自 Vixi 和社区的插件"],
       ["One account for Hermes and Nous", "One account for Vixi"],
       ["Vixi 与 Nous 共用一个账户", "Vixi 共用一个账户"],
@@ -92,6 +102,94 @@
     ],
     "kept": ["Nous Portal", "Nous Research", "Sign in to Nous Portal first", "Nous Research Hermes 3 & 4 models",
              "the hermes_cli package", "s6-setuidgid hermes", "/opt/hermes/bin/hermes", "hermes"]
+  },
+  "catalog": {
+    "_comment": [
+      "Downloaded or served catalog entries (copy-rules.json catalog_official), checked by",
+      "tests/vixi_brand/test_dashboard_api_copy.py (dashboard API) and apps/desktop/src/vixi/catalog-copy.test.ts",
+      "(desktop galleries: title is the card name, maintainer its author line, tier its source).",
+      "[entry, expected title, expected description]."
+    ],
+    "entries": [
+      [
+        {
+          "title": "Hermes Memory Wiki",
+          "maintainer": "NousResearch",
+          "tier": "official",
+          "description": "The Hermes Memory Wiki keeps notes for your Hermes agent."
+        },
+        "Vixi Memory Wiki",
+        "The Vixi Memory Wiki keeps notes for your Vixi agent."
+      ],
+      [
+        {
+          "title": "Hermes Agent",
+          "maintainer": "Hermes Agent + Teknium",
+          "tier": "built-in",
+          "description": "Use, configure and extend Hermes Agent."
+        },
+        "Vixi",
+        "Use, configure and extend Vixi."
+      ],
+      [
+        {
+          "title": "Hermes Gazette",
+          "maintainer": "jdoe",
+          "tier": "community",
+          "description": "The Hermes Gazette — a daily newspaper for your Hermes agent."
+        },
+        "Hermes Gazette",
+        "The Hermes Gazette — a daily newspaper for your Vixi agent."
+      ],
+      [
+        {
+          "title": "Hermes Pilot",
+          "maintainer": "acme",
+          "tier": "verified",
+          "description": "Drive an autonomous Hermes from a phone. Hermes Pilot turns decisions into review sheets."
+        },
+        "Hermes Pilot",
+        "Drive an autonomous Vixi from a phone. Hermes Pilot turns decisions into review sheets."
+      ],
+      [
+        {
+          "title": "Agent Monitor",
+          "maintainer": "Hermes Monitor contributors",
+          "tier": "community",
+          "description": "Kept by Hermes Monitor contributors. Talk to Hermes from a dashboard."
+        },
+        "Agent Monitor",
+        "Kept by Hermes Monitor contributors. Talk to Vixi from a dashboard."
+      ]
+    ]
+  },
+  "dashboard": {
+    "_comment": [
+      "Backend prose the dashboard API serves (vixi/backend/dashboard_copy.py: groups all, python and dashboard),",
+      "checked by tests/vixi_brand/test_dashboard_api_copy.py. 'kept_names': [the record's own names, text, expected]:",
+      "a plugin's title or maintainer that holds a brand word is a proper name and its own prose keeps it."
+    ],
+    "renamed": [
+      ["Talk to Hermes from a Nintendo 3DS.", "Talk to Vixi from a Nintendo 3DS."],
+      ["Exact Firecrawl tool-gateway origin override for Nous Subscribers only (optional)",
+       "Exact Firecrawl tool-gateway origin override for Nous Portal subscribers only (optional)"],
+      ["Supports direct API keys and the managed Nous tool gateway.",
+       "Supports direct API keys and the managed Nous Portal tool gateway."],
+      ["It is not affiliated with or endorsed by Microsoft or Nous Research.",
+       "It is not affiliated with or endorsed by Microsoft or Vixi AI."],
+      ["A Hermes Labs plugin: built by Nous Research, not supported.",
+       "An upstream Labs plugin, not built or supported by Vixi AI."],
+      ["Hermes Index", "Skills Index"]
+    ],
+    "kept": ["Nous Portal", "default Nous-Girl VRM", "the Nous Atelier theme"],
+    "kept_names": [
+      [["Hermes Gazette"], "The Hermes Gazette — a daily newspaper for your Hermes agent.",
+       "The Hermes Gazette — a daily newspaper for your Vixi agent."],
+      [["Hermes Agentic SOC"], "Hermes Agentic SOC turns Hermes into a security analyst.",
+       "Hermes Agentic SOC turns Vixi into a security analyst."],
+      [["Hermes Monitor contributors (independent of Nous Research)", "Hermes Monitor"],
+       "Hermes Monitor shows Hermes worker health.", "Hermes Monitor shows Vixi worker health."]
+    ]
   },
   "logs": {
     "_comment": "Log lines people read: the product, the line tag. Logger names, paths, env vars and config values stay.",

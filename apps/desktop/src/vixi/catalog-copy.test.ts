@@ -2,7 +2,16 @@ import { describe, expect, it } from 'vitest'
 
 import { catalogLabel, parseCatalog } from '@/app/capabilities/catalog/catalog-data'
 
+import copyCases from '../../../../vixi/brand/copy-cases.json'
+
 import { rebrandRuntimeText } from './catalog-copy'
+
+interface CaseEntry {
+  title: string
+  maintainer: string
+  tier: string
+  description: string
+}
 
 // Rows shaped like the published snapshots (skills.json / plugins.json) the galleries download.
 const PLUGIN_ROW = {
@@ -64,4 +73,17 @@ describe('downloaded catalog prose', () => {
     expect(rebrandRuntimeText('Nous Portal')).toBe('Nous Portal')
     expect(rebrandRuntimeText('Plain text')).toBe('Plain text')
   })
+})
+
+// Shared with the dashboard API (tests/vixi_brand/test_dashboard_api_copy.py): the product's own entries are
+// branded whole; a third-party entry keeps its name, author and the proper names they give it.
+describe('official and third-party catalog entries', () => {
+  for (const [entry, title, description] of copyCases.catalog.entries as [CaseEntry, string, string][]) {
+    it(`${entry.tier}: ${entry.title}`, () => {
+      const row = { name: entry.title, description: entry.description, maintainer: entry.maintainer, tier: entry.tier, identifier: 'case' }
+      const [parsed] = parseCatalog('plugins', [row])
+
+      expect([parsed.name, parsed.description]).toEqual([title, description])
+    })
+  }
 })

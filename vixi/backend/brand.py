@@ -64,6 +64,13 @@ def _rules(scopes: tuple[str, ...] = PYTHON_SCOPES) -> tuple[tuple[re.Pattern[st
 
 
 @lru_cache(maxsize=1)
+def catalog_official() -> tuple[frozenset[str], frozenset[str]]:
+    """(sources, maintainers) that mark a catalog entry as the product's own (copy-rules.json ``catalog_official``)."""
+    spec = _rule_set()["catalog_official"]
+    return frozenset(spec["sources"]), frozenset(spec["maintainers"])
+
+
+@lru_cache(maxsize=1)
 def _kept_literals() -> frozenset[str]:
     return frozenset(_rule_set()["kept_literals"]["values"])
 
