@@ -8,6 +8,10 @@ in vixi/UPSTREAM-EDITS.md under "Replaced assets".
 Run from the repo root with upstream's environment (resvg-py + Pillow):
     scripts/run-in-hermes-env python vixi/brand/tools/build_icons.py          # write
     scripts/run-in-hermes-env python vixi/brand/tools/build_icons.py --check  # verify sizes only
+    ... build_icons.py --out DIR   # write the same tree under DIR (packaging staging)
+
+Upstream's scripts/generate_icons.py calls write_icons() after its own pass, so every build path
+(bundle staging, `--out`, developer builds) ends with Vixi art: see vixi/UPSTREAM-EDITS.md.
 
 Brand rules (vixi/brand/source/BRAND.md): the app icon is the white-squares/red-star mark on the black
 (#0B0B10) rounded square, at ~40% of the tile. The star is always #EF4036. Unplated (transparent)
@@ -91,8 +95,12 @@ def save_png(img: Image.Image, path: Path) -> None:
     img.save(path, format="PNG", optimize=True)
 
 
-def save_ico(make, path: Path) -> None:
-    sizes = [16, 20, 24, 32, 40, 48, 64, 128, 256]
+# Frame sets upstream's `generate_icons.py --check` expects.
+DESKTOP_ICO = (16, 24, 32, 48, 64, 128, 256)
+FAVICON_ICO = (16, 32, 48)
+
+
+def save_ico(make, path: Path, sizes: tuple[int, ...] = DESKTOP_ICO) -> None:
     images = [make(s) for s in sizes]
     images[-1].save(path, format="ICO", sizes=[(s, s) for s in sizes], append_images=images[:-1])
 
@@ -112,6 +120,7 @@ def save_icns(make, path: Path) -> None:
 
 
 def appx_targets() -> list[tuple[Path, Image.Image]]:
+    """MSIX tiles, one per upstream tile file (sizes and variants read from upstream's names)."""
     out: list[tuple[Path, Image.Image]] = []
     appx = DESKTOP / "assets" / "appx"
     for src in sorted(appx.glob("*.png")):
@@ -170,7 +179,8 @@ def icon_composer_layers() -> list[tuple[Path, Image.Image]]:
     return [(base / "art-light.png", light), (base / "art-dark.png", light), (base / "mono.png", mono)]
 
 
-def main(check: bool) -> int:
+def png_targets() -> list[tuple[Path, Image.Image]]:
+    """Every PNG target as (source-tree path, image)."""
     targets: list[tuple[Path, Image.Image]] = []
     targets.append((DESKTOP / "assets" / "icon.png", app_icon(1024)))
     targets.append((DESKTOP / "assets" / "icon-dark.png", app_icon(1024)))
@@ -183,20 +193,28 @@ def main(check: bool) -> int:
                     render(svg_tile(1024, tile=DARK_TILE, squares="#FFFFFF"), 256)))
     targets += appx_targets()
     targets += icon_composer_layers()
+    return targets
 
-    if check:
-        bad = [p for p, img in targets if not p.exists() or Image.open(p).size != img.size]
-        for p in bad:
-            print(f"size mismatch or missing: {p.relative_to(ROOT)}")
-        return 1 if bad else 0
 
+def write_icons(out: Path = ROOT) -> int:
+    """Write every Vixi icon under `out` (the repo root, or a staging root that mirrors it)."""
+    out = out.resolve()
+
+    def dest(path: Path) -> Path:
+        target = out / path.relative_to(ROOT)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        return target
+
+    targets = png_targets()
     for path, img in targets:
-        save_png(img, path)
+        save_png(img, dest(path))
     for name in ("icon.ico", "icon-dark.ico"):
-        save_ico(app_icon, DESKTOP / "assets" / name)
+        save_ico(app_icon, dest(DESKTOP / "assets" / name))
     for name in ("icon.icns", "icon-dark.icns"):
-        save_icns(mac_icon, DESKTOP / "assets" / name)
-    save_icns(mac_icon, DESKTOP / "packaging" / "dmg-volume.icns")
+        save_icns(mac_icon, dest(DESKTOP / "assets" / name))
+    save_icns(mac_icon, dest(DESKTOP / "packaging" / "dmg-volume.icns"))
+    # The legacy web dashboard's favicon (web/index.html).
+    save_ico(app_icon, dest(ROOT / "web" / "public" / "favicon.ico"), FAVICON_ICO)
 
     composer = DESKTOP / "assets" / "icon.icon" / "icon.json"
     spec = json.loads(composer.read_text())
@@ -204,15 +222,28 @@ def main(check: bool) -> int:
     solid = "srgb:" + ",".join(f"{c:.5f}" for c in (*ink, 1.0))
     for spec_fill in spec["fill-specializations"]:
         spec_fill["value"]["solid"] = solid
-    composer.write_text(json.dumps(spec, indent=2) + "\n")
+    dest(composer).write_text(json.dumps(spec, indent=2) + "\n")
 
     frames = dmg_background()
-    frames[0].save(DESKTOP / "packaging" / "nous-dmg-2b.tiff", format="TIFF", compression="tiff_lzw",
+    frames[0].save(dest(DESKTOP / "packaging" / "nous-dmg-2b.tiff"), format="TIFF", compression="tiff_lzw",
                    save_all=True, append_images=frames[1:], dpi=(72, 72))
 
-    print(f"wrote {len(targets) + 6} icon files")
+    print(f"[vixi] wrote {len(targets) + 7} icon files under {out}")
     return 0
 
 
+def check_icons() -> int:
+    bad = [p for p, img in png_targets() if not p.exists() or Image.open(p).size != img.size]
+    for p in bad:
+        print(f"size mismatch or missing: {p.relative_to(ROOT)}")
+    return 1 if bad else 0
+
+
 if __name__ == "__main__":
-    sys.exit(main("--check" in sys.argv))
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Render Vixi's app icons over upstream's icon files.")
+    parser.add_argument("--check", action="store_true", help="verify the committed files' sizes only")
+    parser.add_argument("--out", type=Path, default=ROOT, help="output root mirroring the repo (default: repo)")
+    args = parser.parse_args()
+    sys.exit(check_icons() if args.check else write_icons(args.out))

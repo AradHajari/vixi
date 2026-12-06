@@ -912,7 +912,18 @@ def cmd_write(source: Path, out: Path) -> int:
             failures += 1
             print(f"  {rel}: VERIFY FAILED ({exc})")
 
+    failures += _vixi_icons(source, out)
     return int(failures > 0)
+
+
+def _vixi_icons(source: Path, out: Path) -> int:
+    """Vixi fork: render the Vixi app icons over the desktop and web targets just written."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("vixi_build_icons", source / "vixi/brand/tools/build_icons.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.write_icons(out)
 
 
 def cmd_check(source: Path, out: Path) -> int:
