@@ -4,7 +4,7 @@ import { getDb } from "@/db";
 import { billingCustomer, subscription } from "@/db/schema/app";
 import { ApiError, type ApiUser } from "../api";
 import { ENTITLED_STATUSES } from "../instances";
-import { PLANS, type BillingInterval, type PaidPlanId } from "../plans";
+import { PLANS, type BillingInterval, type PersonalPlanId } from "../plans";
 import { resolvePrice } from "./catalog";
 import { getStripe } from "./client";
 
@@ -44,7 +44,7 @@ export async function activeSubscription(userId: string) {
 }
 
 /** Stripe Checkout for a new paid plan. Plan changes and cancellation go through the portal. */
-export async function createCheckout(u: ApiUser, plan: PaidPlanId, interval: BillingInterval): Promise<string> {
+export async function createCheckout(u: ApiUser, plan: PersonalPlanId, interval: BillingInterval): Promise<string> {
   const stripe = stripeOrThrow();
   if (!u.emailVerified) throw new ApiError(403, "email_unverified", "Confirm your email before choosing a plan.");
   if (await activeSubscription(u.id)) {

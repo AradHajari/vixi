@@ -38,4 +38,8 @@ for plugin in vixi-cloud vixi-computer; do
 done
 
 # 3. config.yaml and SOUL.md, as the hermes user.
-exec s6-setuidgid hermes /opt/hermes/.venv/bin/python3 /opt/vixi/configure.py
+s6-setuidgid hermes /opt/hermes/.venv/bin/python3 /opt/vixi/configure.py
+
+# 4. The owner's organization policy, as root, into upstream's managed scope (/etc/hermes): the
+#    agent reads it over config.yaml and cannot change it.
+exec /opt/hermes/.venv/bin/python3 /opt/vixi/policy.py

@@ -3,7 +3,7 @@ import { sql } from "drizzle-orm";
 import { getDb } from "@/db";
 import { getAuth } from "@/lib/auth";
 import { setMailerForTests, type Mail, type Mailer } from "@/lib/email";
-import { setJobSenderForTests, type SyncJob } from "@/lib/jobs";
+import { setJobSenderForTests, type SyncJob, type TeamSkillsJob } from "@/lib/jobs";
 import type { KeySettings, ModelKeyAdmin } from "@/lib/litellm";
 import { setModelKeyAdminForTests } from "@/lib/model-keys";
 import type { ContainerRuntime, ManagedContainer, OneShot } from "@/provisioner/docker";
@@ -113,7 +113,9 @@ export class FakeRuntime implements ContainerRuntime {
   async listManaged() {
     return [...this.containers.values()].map((c) => ({ id: c.id, name: c.name, state: c.state, labels: c.labels }));
   }
-  async runOnce(_opts: OneShot) {
+  readonly oneShots: OneShot[] = [];
+  async runOnce(opts: OneShot) {
+    this.oneShots.push(opts);
     return { exitCode: 0, output: "" };
   }
   async exec(_name: string, _cmd: string[]) {
@@ -124,19 +126,26 @@ export class FakeRuntime implements ContainerRuntime {
 export interface Harness {
   mailer: CaptureMailer;
   jobs: SyncJob[];
+  teamSkillJobs: TeamSkillsJob[];
   keys: FakeKeys;
 }
 
 export function installFakes(): Harness {
   const mailer = new CaptureMailer();
   const jobs: SyncJob[] = [];
+  const teamSkillJobs: TeamSkillsJob[] = [];
   const keys = new FakeKeys();
   setMailerForTests(mailer);
-  setJobSenderForTests(async (j) => {
-    jobs.push(j);
-  });
+  setJobSenderForTests(
+    async (j) => {
+      jobs.push(j);
+    },
+    async (j) => {
+      teamSkillJobs.push(j);
+    },
+  );
   setModelKeyAdminForTests(keys);
-  return { mailer, jobs, keys };
+  return { mailer, jobs, teamSkillJobs, keys };
 }
 
 /** A tiny cookie jar for driving Better Auth through its HTTP handler. */

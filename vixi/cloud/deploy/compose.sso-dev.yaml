@@ -1,0 +1,31 @@
+# Dev only: a mock identity provider for single sign-on, layered on compose.yaml + compose.dev.yaml:
+#
+#   docker compose -f compose.yaml -f compose.dev.yaml -f compose.sso-dev.yaml up -d
+#
+# The mock (vixi/cloud/accounts/e2e/mock-idp/server.mjs) shares accounts-web's network namespace,
+# so http://localhost:9400 is the same issuer to the browser (published on 127.0.0.1) and to the
+# accounts server, and accounts-web asks its DNS server (port 5353) for SSO domain-verification
+# TXT records. Its client is vixi-test-client / vixi-test-secret. Never deploy this file.
+
+services:
+  accounts-web:
+    ports:
+      - "127.0.0.1:9400:9400"
+    environment:
+      VIXI_SSO_TRUSTED_ORIGINS: http://localhost:9400
+      VIXI_DNS_RESOLVER: 127.0.0.1:5353
+
+  mock-idp:
+    image: node:26-trixie-slim
+    network_mode: service:accounts-web
+    depends_on: [accounts-web]
+    restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    environment:
+      MOCK_IDP_PORT: "9400"
+      MOCK_IDP_DNS_PORT: "5353"
+      MOCK_IDP_ISSUER: http://localhost:9400
+    volumes:
+      - ../accounts/e2e/mock-idp:/idp:ro
+    command: ["node", "/idp/server.mjs"]

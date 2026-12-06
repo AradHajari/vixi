@@ -5,6 +5,7 @@ import { APIError } from "better-auth/api";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { emailOTP, jwt } from "better-auth/plugins";
+import { setTxtResolver } from "./dns-resolver";
 import { getDb, schema } from "@/db";
 import { slugFromAgentCallback, parseAgentsOrigin, agentRedirectPattern } from "./agent-url";
 import { emails, sendInBackground } from "./email";
@@ -12,6 +13,7 @@ import { logger } from "./logger";
 import { onUserDeleted } from "./account-deletion";
 import { slugExists } from "./instances";
 import { hashOAuthToken } from "./oauth-tokens";
+import { orgAuditHook, organizationPlugin, sessionCreated, ssoPlugin, ssoRegisterGuard } from "./org-auth";
 import { signUpAllowed } from "./signup";
 import { vixiWebSession } from "./web-session-plugin";
 
@@ -41,6 +43,15 @@ function socialProviders() {
   return providers;
 }
 
+/** `VIXI_SSO_TRUSTED_ORIGINS`: comma-separated origins of identity providers on private networks. */
+function ssoTrustedOrigins(): string[] {
+  return (process.env.VIXI_SSO_TRUSTED_ORIGINS ?? "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .map((s) => new URL(s).origin);
+}
+
 export function enabledSocialProviders(): { google: boolean; apple: boolean } {
   const p = socialProviders() ?? {};
   return { google: Boolean(p.google), apple: Boolean(p.apple) };
@@ -56,13 +67,17 @@ function createAuth() {
   if (production && !process.env.RESEND_API_KEY) {
     logger.warn("RESEND_API_KEY is not set: sign-in emails are written to the log instead of sent");
   }
+  // SSO domain verification looks up a DNS TXT record; a deployment (or the dev mock) may name the
+  // resolver to ask, "host:port".
+  setTxtResolver(process.env.VIXI_DNS_RESOLVER);
 
   return betterAuth({
     appName: "Vixi AI",
     baseURL,
     basePath: AUTH_BASE_PATH,
     secret: required("BETTER_AUTH_SECRET"),
-    trustedOrigins: [base.origin],
+    // Plus identity providers on private addresses that SSO may call (self-hosted IdPs, the dev mock).
+    trustedOrigins: [base.origin, ...ssoTrustedOrigins()],
     database: drizzleAdapter(getDb(), { provider: "pg", schema }),
     // The OAuth provider's ID tokens come from the JWT plugin; its own /token route is not needed.
     disabledPaths: ["/token"],
@@ -112,6 +127,17 @@ function createAuth() {
           },
         },
       },
+      session: {
+        create: {
+          after: async (session, ctx) => {
+            await sessionCreated(session, ctx?.path).catch((err: unknown) => logger.error({ err }, "audit: sign-in not recorded"));
+          },
+        },
+      },
+    },
+    hooks: {
+      before: ssoRegisterGuard,
+      after: orgAuditHook,
     },
     account: { accountLinking: { enabled: true, trustedProviders: ["google", "apple"] } },
     user: {
@@ -174,6 +200,8 @@ function createAuth() {
         },
       }),
       vixiWebSession(),
+      organizationPlugin(),
+      ssoPlugin(),
       nextCookies(),
     ],
   });

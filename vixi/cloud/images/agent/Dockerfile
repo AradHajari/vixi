@@ -27,7 +27,8 @@ COPY --chown=root:root vixi/relay/ /opt/hermes/vixi/relay/
 COPY --chown=root:root vixi/plugins/vixi_cloud/dashboard/ /opt/vixi/plugins/vixi-cloud/dashboard/
 COPY --chown=root:root vixi/plugins/vixi_computer/__init__.py vixi/plugins/vixi_computer/plugin.yaml \
      /opt/vixi/plugins/vixi-computer/
-COPY --chown=root:root vixi/cloud/images/agent/SOUL.md vixi/cloud/images/agent/configure.py /opt/vixi/
+COPY --chown=root:root vixi/cloud/images/agent/SOUL.md vixi/cloud/images/agent/configure.py \
+     vixi/cloud/images/agent/policy.py /opt/vixi/
 COPY --chown=root:root --chmod=0755 vixi/cloud/images/agent/03-vixi-cloud /etc/cont-init.d/03-vixi-cloud
 
 # Fail the build if the plugin does not import against this upstream version.
