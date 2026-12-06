@@ -79,7 +79,10 @@ try {
     foreach ($field in $evidence.versionResource.GetEnumerator()) { Assert-Branded $field.Key ([string]$field.Value) }
     if ($SkipLaunch) { return }
     if ($info.ProductName -cne 'Vixi') { throw "ProductName is '$($info.ProductName)'" }
-    if (-not ([string]$info.ProductVersion).StartsWith($Version)) { throw "ProductVersion is '$($info.ProductVersion)'" }
+    # A tagged build stamps the exe with the MSIX native quad (scripts/msix-shared.mjs nativeQuad, the
+    # release build time), not its semver; the installer and uninstall entry carry the semver.
+    if ([string]$info.ProductVersion -notmatch '^\d+\.\d+\.\d+\.\d+$') { throw "ProductVersion is '$($info.ProductVersion)'" }
+    if ($setup.ProductVersion -cne $Version) { throw "Installer ProductVersion is '$($setup.ProductVersion)'" }
 
     # A fresh home: the log the app writes there is the evidence, and nothing touches the runner's.
     New-Item -ItemType Directory -Force -Path $home_ | Out-Null

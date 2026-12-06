@@ -39,7 +39,7 @@ concurrency:
 jobs:
   build:
     name: bundled ${{ matrix.label }}
-    if: ${{ !contains(github.event.head_commit.message, '[nsis-probe]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[nsis-probe]') && !contains(github.event.head_commit.message, '[smoke-only]') }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 240
     strategy:
@@ -201,3 +201,56 @@ jobs:
             -Installer (Resolve-Path apps/desktop/release/Vixi-0.23.6-win-x64.exe).Path -Version 0.23.6 `
             -Out "$env:RUNNER_TEMP/smoke" -SkipLaunch
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+  # A push whose head commit says [smoke-only] skips the build and reruns the full smoke on the
+  # newest x64 installer this workflow uploaded (the install alone takes ~11 minutes).
+  smoke-only:
+    name: smoke the last x64 installer
+    if: contains(github.event.head_commit.message, '[smoke-only]')
+    runs-on: windows-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      actions: read
+    env:
+      VIXI_VERSION: 0.23.6
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Find the newest uploaded installer
+        id: source
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=vixi-$VIXI_VERSION-win32-x64&per_page=1" \
+            --jq '.artifacts[0].workflow_run.id')
+          test -n "$run" && test "$run" != null
+          echo "run-id=$run" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: vixi-${{ env.VIXI_VERSION }}-win32-x64
+          run-id: ${{ steps.source.outputs.run-id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/installers
+
+      - name: Install, launch and uninstall the NSIS installer
+        shell: powershell
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File vixi/desktop/windows/smoke-nsis.ps1 `
+            -Installer "$env:RUNNER_TEMP/installers/Vixi-$env:VIXI_VERSION-win-x64.exe" -Version $env:VIXI_VERSION `
+            -Out "$env:RUNNER_TEMP/smoke"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload smoke evidence
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: vixi-smoke-only-win32-x64
+          path: ${{ runner.temp }}/smoke
+          if-no-files-found: warn
+          retention-days: 14
