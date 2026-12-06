@@ -95,13 +95,13 @@ Fresh Vixi code that has to sit where upstream tooling (Tailwind, oxlint, vitest
 - `apps/desktop/src/vixi/` — Vixi Account page, Vixi Cloud panel, provider logo, `/api/vixi` client, copy, tests, `testing.ts`
 - `tests/vixi_provider/` — pytest for the `vixi` provider against a fake issuer and API (not `tests/vixi/`: a `tests/vixi` package shadows the `vixi` namespace package for upstream tests that put `tests/` first on `sys.path`)
 - `tests/vixi_brand/` — guards for the Python brand layer and the shared copy rules
+- `tests/vixi_nous_off/` — Vixi's shipped telemetry defaults: no endpoint, so consent alone sends nothing (no metrics, no connector correlation ids)
 
 ## Upstream tests changed
 
 Only tests asserting replaced Nous behaviour.
 
-- `tests/conftest.py` — autouse `_upstream_nous_guest_default` (skips every `tests/vixi_*` directory): upstream tests run with `nous.guest: true` (their default); `tests/vixi_provider/` and `tests/vixi_brand/` keep Vixi's
-- `tests/hermes_cli/test_shared_metrics_send_config.py` — no default endpoint; consent without an endpoint sends nothing
+- `tests/conftest.py` — autouse `_upstream_nous_defaults` (skips every `tests/vixi_*` directory): upstream tests run with upstream's `nous.guest: true` and shared-metrics endpoint (consent then also sends connector correlation ids, as `tests/tools/test_connector_wire_identity.py` expects); the `tests/vixi_*` directories keep Vixi's
 - `tests/hermes_cli/serve_handler_ledger.json` — regenerated for the `/api/vixi/*` routes
 - `apps/desktop/src/components/onboarding/index.test.tsx` — Vixi featured, Nous Portal behind "Other providers"
 - `apps/desktop/src/app/agent-settings/viewed-agent-owner.test.tsx`, `app/capabilities/connectors/{data/queries-rules,hosted-notice}.test.tsx`, `app/discovery/usage-stats-offer.test.tsx`, `app/settings/{gateway-settings,toolset-config-panel}.test.tsx`, `app/updates-overlay.report.test.tsx`, `components/assistant-ui/connector-directory-card.test.tsx`, `components/shared-metrics/{consent-dialog,consent-strip}.test.tsx` — one `vi.mock('@vixi/services', …nousServicesOn(await real()))` line so they keep covering upstream's switched-off Nous surface
