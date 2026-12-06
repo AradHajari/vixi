@@ -42,7 +42,7 @@ export default function Security() {
         <p>Before Vixi runs a command, it checks it against a list of known dangerous patterns, such as recursive deletes, writes to system folders, stopping services, or piping a download into a shell. What happens next depends on your <strong>approval mode</strong>:</p>
         <ul>
           <li><strong>Manual:</strong> Vixi stops and asks you before every flagged command.</li>
-          <li><strong>Smart:</strong> a separate model reviews the flagged command and is told to ignore any instructions hidden in it. Safe commands go ahead, dangerous ones are blocked, uncertain ones come to you.</li>
+          <li><strong>Smart:</strong> a separate model reviews the flagged command and is told to ignore any instructions hidden in it. Safe commands go ahead, dangerous ones are blocked, uncertain ones come to you. This is the default: Vixi asks only about risky actions.</li>
           <li><strong>Off:</strong> no prompts. Use it only for trusted, isolated setups.</li>
         </ul>
         <p>The checks are fixed rules, not only the model&apos;s judgment. They also flag commands that upload a secret, and hidden Unicode characters that would make the command you approve differ from the one that runs.</p>

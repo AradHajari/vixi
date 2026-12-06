@@ -47,7 +47,7 @@ export default function Payments() {
 
       <Sec page={P} id="limits">
         <p>There are no spending limits, because Vixi doesn&apos;t spend for you.</p>
-        <p>On Vixi Cloud, your plan includes a monthly allowance of model usage. You can see how much you&apos;ve used at app.tavix.dev.</p>
+        <p>On Vixi Cloud, your plan includes an allowance of model usage. You can see how much you&apos;ve used at app.tavix.dev.</p>
       </Sec>
 
       <Sec page={P} id="flights">

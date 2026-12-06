@@ -91,7 +91,7 @@ export default function WhatIsVixi() {
         <p>You can run Vixi in three places. The agent is the same.</p>
         <Table label="Vixi Cloud and self-hosted" head={["", "Vixi Cloud", "Your computer or server"]} min={620} rows={[
           ["Who runs it", "Vixi AI, in your own private instance", "You: the desktop app on your computer, or one compose file on a server"],
-          ["Models", "Included, up to your plan's monthly allowance", "Your own provider key (OpenRouter, OpenAI, Anthropic and many more) or a local model"],
+          ["Models", "Included, up to your plan's allowance", "Your own provider key (OpenRouter, OpenAI, Anthropic and many more) or a local model"],
           ["Cost", <>Plus and Pro plans. See <Link key="p" href="/pricing">Pricing</Link>.</>, "Free. You pay your model provider, and your server if you use one."],
           ["Updates and backups", "Handled by Vixi AI, with daily encrypted backups", "Handled by you"],
           ["Sign-in", <>Your Vixi account at <Link key="a" href="https://app.tavix.dev">app.tavix.dev</Link>. Only you can open your Vixi.</>, "No account on your computer. A server has its own accounts."],

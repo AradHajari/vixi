@@ -9458,6 +9458,7 @@
     "browser": {
       "title": "In your browser",
       "lead": "Vixi can drive a real browser for you: read a page, click, type. It can also use your own Chrome, Edge or Brave, where you’re already signed in.",
+      "ownChrome": "Use your own Chrome: connect it from the Vixi desktop app.",
       "chromeTitle": "Vixi AI for Chrome",
       "chromeDetail": "Chrome, Edge, Brave and Arc",
       "safariTitle": "Safari on your Mac",
@@ -11725,11 +11726,11 @@
       "title": "Three approval modes.",
       "manual": {
         "name": "Manual",
-        "body": "Vixi asks before every risky command or file action, like deleting, overwriting or installing. Reading and searching just happen. This is the default."
+        "body": "Vixi asks before every risky command or file action, like deleting, overwriting or installing. Reading and searching just happen."
       },
       "smart": {
         "name": "Smart",
-        "body": "An AI safety reviewer checks each risky action first. Clearly safe ones go ahead. Vixi asks you about the rest."
+        "body": "An AI safety reviewer checks each risky action first. Clearly safe ones go ahead. Vixi asks you about the rest. This is the default."
       },
       "auto": {
         "name": "Off",
@@ -11824,7 +11825,7 @@
     ],
     "cta": {
       "title": "Try Vixi with Manual approvals.",
-      "lead": "Manual is the default. Start free, no card needed.",
+      "lead": "Smart is the default: Vixi asks only about risky actions. Start free, no card needed.",
       "getTuti": "Get Vixi",
       "how": "How approvals work"
     },
@@ -12012,7 +12013,7 @@
         "intelligence": "Your model’s",
         "features": [
           "Apps for Mac, Windows, Linux, Android and the web (iPhone coming soon)",
-          "Your own model key, or your own server",
+          "A small daily allowance of Vixi models, or use your own key",
           "All connections",
           "Open source under the MIT license"
         ]

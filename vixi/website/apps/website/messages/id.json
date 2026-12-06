@@ -9458,6 +9458,7 @@
     "browser": {
       "title": "Di browsermu",
       "lead": "Vixi bisa mengendalikan browser sungguhan untukmu: membaca halaman, mengklik, mengetik. Vixi juga bisa memakai Chrome, Edge, atau Brave milikmu, tempat kamu sudah masuk.",
+      "ownChrome": "Pakai Chrome milikmu sendiri: hubungkan dari aplikasi desktop Vixi.",
       "chromeTitle": "Vixi AI for Chrome",
       "chromeDetail": "Chrome, Edge, Brave, dan Arc",
       "safariTitle": "Safari di Mac-mu",
@@ -11725,11 +11726,11 @@
       "title": "Tiga mode persetujuan.",
       "manual": {
         "name": "Manual",
-        "body": "Vixi bertanya sebelum setiap perintah atau tindakan file yang berisiko, seperti menghapus, menimpa, atau memasang. Membaca dan mencari langsung jalan. Ini default-nya."
+        "body": "Vixi bertanya sebelum setiap perintah atau tindakan file yang berisiko, seperti menghapus, menimpa, atau memasang. Membaca dan mencari langsung jalan."
       },
       "smart": {
         "name": "Pintar",
-        "body": "Peninjau keamanan AI memeriksa tiap tindakan berisiko lebih dulu. Yang jelas aman langsung jalan. Sisanya Vixi tanyakan kepadamu."
+        "body": "Peninjau keamanan AI memeriksa tiap tindakan berisiko lebih dulu. Yang jelas aman langsung jalan. Sisanya Vixi tanyakan kepadamu. Ini default-nya."
       },
       "auto": {
         "name": "Mati",
@@ -11824,7 +11825,7 @@
     ],
     "cta": {
       "title": "Coba Vixi dengan persetujuan Manual.",
-      "lead": "Manual adalah default. Mulai gratis, tanpa kartu.",
+      "lead": "Pintar adalah default: Vixi hanya bertanya soal tindakan berisiko. Mulai gratis, tanpa kartu.",
       "getTuti": "Dapatkan Vixi",
       "how": "Cara kerja persetujuan"
     },
@@ -12012,7 +12013,7 @@
         "intelligence": "sesuai modelmu",
         "features": [
           "Aplikasi untuk Mac, Windows, Linux, Android, dan web (iPhone segera hadir)",
-          "Kunci model milikmu sendiri, atau server milikmu sendiri",
+          "Jatah harian kecil model Vixi, atau pakai kuncimu sendiri",
           "Semua koneksi",
           "Open source dengan lisensi MIT"
         ]

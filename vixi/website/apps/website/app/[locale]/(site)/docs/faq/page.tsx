@@ -40,7 +40,7 @@ export default function Faq() {
       </Sec>
 
       <Sec page={P} id="plans">
-        <Q q="Is Vixi free?"><p>The apps and Vixi itself are free with your own model key or your own server: you pay your model provider directly. Vixi Cloud, your own private Vixi with model usage included, is on the Plus and Pro plans. See <Link href="/pricing">Pricing</Link>.</p></Q>
+        <Q q="Is Vixi free?"><p>Vixi is free: the Free plan includes a small daily allowance of Vixi models, or you can use your own model key or your own server and pay your model provider directly. Vixi Cloud, your own private Vixi with model usage included, is on the Plus and Pro plans. See <Link href="/pricing">Pricing</Link>.</p></Q>
         <Q q="Which AI model does it use?"><p>On Vixi Cloud, models are included and your plan sets which ones you can use. With your own key you choose the provider and model, such as OpenRouter, OpenAI, Anthropic or a local model. See <Link href="/docs/models">Models</Link>.</p></Q>
         <Q q="Can I use my own Claude Code or Codex subscription?"><p>Yes. Connect them and Vixi can hand coding work to them. That usage is billed by Anthropic or OpenAI. See <Link href="/docs/coding">Coding</Link>.</p></Q>
       </Sec>

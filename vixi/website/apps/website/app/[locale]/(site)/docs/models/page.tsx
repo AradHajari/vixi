@@ -29,7 +29,7 @@ export default function Models() {
       <Sec page={P} id="cloud">
         <p>On Vixi Cloud, models are included in your plan. You don&apos;t need a key.</p>
         <Table label="Model choices by plan on Vixi Cloud" head={["Plan", "Choices you can pick"]} rows={[
-          ["Free", "The apps with your own model key, or your own server. See Pricing for what else the free plan includes."],
+          ["Free", "A small daily allowance of Vixi models, or use your own model key or your own server."],
           ["Plus and Pro", "Best and Fast. Pro has the larger allowance."],
         ]} />
         <p>Each plan has a usage allowance. You can see how much you&apos;ve used at app.tavix.dev. When you reach it, wait for it to reset, move to a bigger plan, or add your own model key. See <Link href="/pricing">Pricing</Link> for the current plans. The <Link href="/privacy">privacy policy</Link> says which providers process your requests on Vixi Cloud.</p>

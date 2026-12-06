@@ -9458,6 +9458,7 @@
     "browser": {
       "title": "In deinem Browser",
       "lead": "Vixi kann für dich einen echten Browser steuern: eine Seite lesen, klicken, tippen. Es kann auch dein eigenes Chrome, Edge oder Brave nutzen, wo du schon angemeldet bist.",
+      "ownChrome": "Nutze dein eigenes Chrome: verbinde es in der Vixi-Desktop-App.",
       "chromeTitle": "Vixi AI for Chrome",
       "chromeDetail": "Chrome, Edge, Brave und Arc",
       "safariTitle": "Safari auf deinem Mac",
@@ -11725,11 +11726,11 @@
       "title": "Drei Freigabemodi.",
       "manual": {
         "name": "Manuell",
-        "body": "Vixi fragt vor jedem riskanten Befehl und jeder riskanten Dateiaktion, etwa Löschen, Überschreiben oder Installieren. Lesen und Suchen passieren einfach. Das ist der Standard."
+        "body": "Vixi fragt vor jedem riskanten Befehl und jeder riskanten Dateiaktion, etwa Löschen, Überschreiben oder Installieren. Lesen und Suchen passieren einfach."
       },
       "smart": {
         "name": "Smart",
-        "body": "Ein KI-Sicherheitsprüfer sieht sich jede riskante Aktion zuerst an. Eindeutig sichere gehen durch. Bei den übrigen fragt Vixi dich."
+        "body": "Ein KI-Sicherheitsprüfer sieht sich jede riskante Aktion zuerst an. Eindeutig sichere gehen durch. Bei den übrigen fragt Vixi dich. Das ist der Standard."
       },
       "auto": {
         "name": "Aus",
@@ -11824,7 +11825,7 @@
     ],
     "cta": {
       "title": "Probier Vixi mit manuellen Freigaben aus.",
-      "lead": "Manuell ist der Standard. Kostenlos starten, ohne Kreditkarte.",
+      "lead": "Smart ist der Standard: Vixi fragt nur bei riskanten Aktionen. Kostenlos starten, ohne Kreditkarte.",
       "getTuti": "Vixi holen",
       "how": "So funktionieren Freigaben"
     },
@@ -12012,7 +12013,7 @@
         "intelligence": "Die deines Modells",
         "features": [
           "Apps für Mac, Windows, Linux, Android und das Web (iPhone folgt bald)",
-          "Dein eigener Modell-Schlüssel oder dein eigener Server",
+          "Ein kleines tägliches Kontingent an Vixi-Modellen, oder dein eigener Schlüssel",
           "Alle Verbindungen",
           "Open Source unter der MIT-Lizenz"
         ]

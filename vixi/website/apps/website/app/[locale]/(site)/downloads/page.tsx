@@ -5,7 +5,6 @@ import { detectOs } from "@/lib/detect-os";
 import Link from "@vixi/ui/components/i18n/link";
 import type { ReactNode } from "react";
 import { Mascot } from "@vixi/ui/components/brand/mascot";
-import { ChromeSetupSteps, SafariSetupSteps } from "@vixi/ui/components/browser-setup";
 import { CopyButton } from "@vixi/ui/components/copy-button";
 import { WorkStrip } from "@/components/pages/work-strip";
 import { PrismGlow, Reveal } from "@/components/marketing";
@@ -117,18 +116,10 @@ export default async function Downloads() {
           </Group>
 
           <Group title={t("browser.title")} lead={t("browser.lead")}>
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-              <section id="chrome" aria-label={t("browser.chromeTitle")} data-testid="downloads-chrome" className="icon-host min-w-0 scroll-mt-24 rounded-[24px] bg-mist p-6 sm:p-7">
+            <div className="grid grid-cols-1 gap-4">
+              <section id="chrome" aria-label={t("browser.ownChrome")} data-testid="downloads-chrome" className="icon-host min-w-0 scroll-mt-24 rounded-[24px] bg-mist p-6 sm:p-7">
                 <svg viewBox="0 0 24 24" className="icon-glyph size-8 text-ink" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>{I.chrome}</svg>
-                <h3 className="mt-6 text-[19px] font-semibold tracking-[-0.014em] text-ink sm:mt-8">{t("browser.chromeTitle")}</h3>
-                <p className="mt-1 text-[14.5px] leading-snug text-muted">{t("browser.chromeDetail")}</p>
-                <div className="mt-6"><ChromeSetupSteps site /></div>
-              </section>
-              <section id="safari" aria-label={t("browser.safariTitle")} data-testid="downloads-safari" className="icon-host min-w-0 scroll-mt-24 rounded-[24px] bg-mist p-6 sm:p-7">
-                <svg viewBox="0 0 24 24" className="icon-glyph size-8 text-ink" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>{I.compass}</svg>
-                <h3 className="mt-6 text-[19px] font-semibold tracking-[-0.014em] text-ink sm:mt-8">{t("browser.safariTitle")}</h3>
-                <p className="mt-1 text-[14.5px] leading-snug text-muted">{t("browser.safariDetail")}</p>
-                <div className="mt-6"><SafariSetupSteps origin={origin} site /></div>
+                <p className="mt-6 text-[17px] leading-snug text-ink sm:mt-8">{t("browser.ownChrome")}</p>
               </section>
             </div>
           </Group>

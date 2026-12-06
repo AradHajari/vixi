@@ -9458,6 +9458,7 @@
     "browser": {
       "title": "En tu navegador",
       "lead": "Vixi puede manejar un navegador real por ti: leer una página, hacer clic, escribir. También puede usar tu propio Chrome, Edge o Brave, donde ya tienes la sesión iniciada.",
+      "ownChrome": "Usa tu propio Chrome: conéctalo desde la app de escritorio de Vixi.",
       "chromeTitle": "Vixi AI for Chrome",
       "chromeDetail": "Chrome, Edge, Brave y Arc",
       "safariTitle": "Safari en tu Mac",
@@ -11725,11 +11726,11 @@
       "title": "Tres modos de aprobación.",
       "manual": {
         "name": "Manual",
-        "body": "Vixi pregunta antes de cada comando o acción delicada con archivos, como borrar, sobrescribir o instalar. Leer y buscar se hacen sin más. Es el modo predeterminado."
+        "body": "Vixi pregunta antes de cada comando o acción delicada con archivos, como borrar, sobrescribir o instalar. Leer y buscar se hacen sin más."
       },
       "smart": {
         "name": "Inteligente",
-        "body": "Un revisor de seguridad de IA comprueba antes cada acción de riesgo. Las claramente seguras siguen adelante. Vixi te pregunta por el resto."
+        "body": "Un revisor de seguridad de IA comprueba antes cada acción de riesgo. Las claramente seguras siguen adelante. Vixi te pregunta por el resto. Es el modo predeterminado."
       },
       "auto": {
         "name": "Desactivado",
@@ -11824,7 +11825,7 @@
     ],
     "cta": {
       "title": "Prueba Vixi con aprobaciones en modo Manual.",
-      "lead": "Manual es el modo predeterminado. Empieza gratis, sin tarjeta.",
+      "lead": "Inteligente es el modo predeterminado: Vixi solo pregunta por las acciones arriesgadas. Empieza gratis, sin tarjeta.",
       "getTuti": "Consigue Vixi",
       "how": "Cómo funcionan las aprobaciones"
     },
@@ -12012,7 +12013,7 @@
         "intelligence": "de tu modelo",
         "features": [
           "Apps para Mac, Windows, Linux, Android y la web (iPhone próximamente)",
-          "Tu propia clave de modelo o tu propio servidor",
+          "Una pequeña cuota diaria de modelos de Vixi, o usa tu propia clave",
           "Todas las conexiones",
           "Código abierto con licencia MIT"
         ]

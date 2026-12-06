@@ -9458,6 +9458,7 @@
     "browser": {
       "title": "I din webbläsare",
       "lead": "Vixi kan styra en riktig webbläsare åt dig: läsa en sida, klicka, skriva. Den kan också använda din egen Chrome, Edge eller Brave, där du redan är inloggad.",
+      "ownChrome": "Använd din egen Chrome: anslut den från Vixis skrivbordsapp.",
       "chromeTitle": "Vixi AI for Chrome",
       "chromeDetail": "Chrome, Edge, Brave och Arc",
       "safariTitle": "Safari på din Mac",
@@ -11725,11 +11726,11 @@
       "title": "Tre godkännandelägen.",
       "manual": {
         "name": "Manuellt",
-        "body": "Vixi frågar före varje riskfyllt kommando eller filåtgärd, som att radera, skriva över eller installera. Att läsa och söka sker direkt. Det här är standard."
+        "body": "Vixi frågar före varje riskfyllt kommando eller filåtgärd, som att radera, skriva över eller installera. Att läsa och söka sker direkt."
       },
       "smart": {
         "name": "Smart",
-        "body": "En AI-granskare kollar varje riskfylld åtgärd först. De som är tydligt säkra går vidare. Vixi frågar dig om resten."
+        "body": "En AI-granskare kollar varje riskfylld åtgärd först. De som är tydligt säkra går vidare. Vixi frågar dig om resten. Det här är standard."
       },
       "auto": {
         "name": "Av",
@@ -11824,7 +11825,7 @@
     ],
     "cta": {
       "title": "Testa Vixi med manuella godkännanden.",
-      "lead": "Manuellt är standard. Börja gratis, inget kort behövs.",
+      "lead": "Smart är standard: Vixi frågar bara om riskfyllda åtgärder. Börja gratis, inget kort behövs.",
       "getTuti": "Skaffa Vixi",
       "how": "Så fungerar godkännanden"
     },
@@ -12012,7 +12013,7 @@
         "intelligence": "Din modells",
         "features": [
           "Appar för Mac, Windows, Linux, Android och webben (iPhone kommer snart)",
-          "Din egen modellnyckel, eller din egen server",
+          "En liten daglig kvot av Vixi-modeller, eller din egen nyckel",
           "Alla kopplingar",
           "Öppen källkod under MIT-licensen"
         ]

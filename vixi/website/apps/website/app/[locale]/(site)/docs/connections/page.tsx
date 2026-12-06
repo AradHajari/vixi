@@ -48,7 +48,7 @@ export default function Connections() {
         <Note title="Protect the computer that runs Vixi"><p>Anyone with full control of the computer or server that runs Vixi can read its keys, and with the default key file, decrypt the vault. A backup of Vixi&apos;s folder holds the key and the vault together, so keep backups safe. The vault doesn&apos;t protect secrets from the machine&apos;s administrator.</p></Note>
       </Sec>
       <Sec page={P} id="approval-modes">
-        <p>Before Vixi runs a command, it checks it against a list of dangerous patterns. Your approval mode decides what happens next. You set it in Settings, or with <code>approvals.mode</code> in <code>config.yaml</code>.</p>
+        <p>Before Vixi runs a command, it checks it against a list of dangerous patterns. Your approval mode decides what happens next. The default is Smart, which asks only about risky actions. You set it in Settings, or with <code>approvals.mode</code> in <code>config.yaml</code>.</p>
         <Table label="Approval modes" head={["Action", "Manual", "Smart", "Off"]} min={640} rows={[
           ["Reading, searching and safe commands", "Runs", "Runs", "Runs"],
           ["Command that matches a dangerous pattern", "Asks you", "A second model allows clearly safe commands, blocks dangerous ones and asks about the rest", "Runs"],

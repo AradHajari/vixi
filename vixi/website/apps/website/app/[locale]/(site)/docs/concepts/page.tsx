@@ -62,7 +62,7 @@ export default function Concepts() {
 
       <Sec page={P} id="control">
         <Term name="Approval prompt" href="/docs/connections#approval-modes">A prompt in the chat, or a notification on your phone, that asks you before a risky step, such as deleting files. It shows the exact command.</Term>
-        <Term name="Approval mode">How often Vixi asks: <strong>Manual</strong>, <strong>Smart</strong> or <strong>Off</strong>. Set it in Settings.</Term>
+        <Term name="Approval mode">How often Vixi asks: <strong>Manual</strong>, <strong>Smart</strong> or <strong>Off</strong>. Smart is the default. Set it in Settings.</Term>
         <Term name="Card approval" href="/docs/user-guide/features/credential-vault">Every time Vixi would fill in a card you saved, it asks you first, in every mode. Scheduled and unattended runs can&apos;t fill a card.</Term>
         <Term name="Steps">Every tool call Vixi makes shows in the chat as a step, so you can see what it did and why.</Term>
       </Sec>

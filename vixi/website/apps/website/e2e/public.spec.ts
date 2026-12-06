@@ -229,9 +229,7 @@ test.describe("public site", () => {
     await expect(cli.locator("pre")).toBeHidden();
     await cli.getByText("Servers without a screen (advanced)").click();
     await expect(cli.locator("pre")).toContainText("vixi-node login");
-    await expect(page.getByTestId("downloads-chrome").getByTestId("chrome-download")).toHaveAttribute("href", "/dl/vixi-ai-chrome.zip");
-    await expect(page.getByTestId("downloads-safari").getByTestId("safari-download")).toHaveAttribute("href", "/files/vixi-ai-mac.zip");
-    await expect(page.getByTestId("downloads-safari")).not.toContainText("vixi-node");
+    await expect(page.getByTestId("downloads-chrome")).toContainText("Use your own Chrome: connect it from the Vixi desktop app.");
     const script = await page.evaluate(async () => { const r = await fetch("/install/node.sh"); return { ok: r.ok, text: await r.text() }; });
     expect(script.ok).toBe(true);
     expect(script.text).toMatch(/^#!\/bin\/sh/);

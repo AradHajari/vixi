@@ -57,10 +57,21 @@ The logo, mark, favicon and mascot art were already identical, and so were the l
   Section ids, order and components are unchanged; diagrams keep their shapes with true labels. Pages about
   products that no longer exist (payments, shopify, teams, learn, media, benchmarks) say so.
 
+- Docs sidebar (`components/docs/nav.ts`): page titles, leads, descriptions, section titles and search keywords
+  match the rewritten pages (for example Helpers is now Subagents, and Research and the cloud browser is now
+  Research and the browser). Section ids are unchanged. Every page stays listed; nothing is hidden or redirected.
+- Downloads: the two old extension cards (Chrome, Safari) became one card in the same style with one line,
+  "Use your own Chrome: connect it from the Vixi desktop app." (`downloads.browser.ownChrome`, all 23 locales).
+- Free plan: "A small daily allowance of Vixi models, or use your own key" (`plans.items.free.features[1]`, all
+  locales); the models and FAQ docs say the same, and "monthly allowance" became "allowance" in What is Vixi and
+  Payments.
+- Default approval mode is Smart, which asks only about risky actions: `security.modes.*` moves "This is the
+  default" from Manual to Smart, `security.cta.lead` says Smart (all locales), and the security, quickstart,
+  connections and concepts docs say it.
+
 ## Known gaps
 
-- `components/docs/nav.ts` (docs page titles, leads, section titles, search keywords) is not updated yet, so some
-  docs titles still name old features. The change list was drafted but not applied.
 - `lib/plans-copy.test.ts` compares the plan copy with `@hermes/protocol` PLANS and fails after the plan copy
   update.
-- The Chrome/Safari setup cards on /downloads and `browserSetup` still describe the old extension.
+- `browserSetup` messages and the /dl/vixi-ai-chrome.zip route still exist for the old extension; nothing on
+  /downloads links to them now.

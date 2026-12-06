@@ -50,7 +50,7 @@ export default function Quickstart() {
         <p>Vixi checks every command before it runs it. Choose how often it asks you before a risky one in Settings:</p>
         <ul>
           <li><strong>Manual:</strong> Vixi asks before every flagged step.</li>
-          <li><strong>Smart:</strong> a second model reviews each flagged step. Clearly safe ones go ahead, clearly dangerous ones are blocked, and the rest come to you.</li>
+          <li><strong>Smart:</strong> a second model reviews each flagged step. Clearly safe ones go ahead, clearly dangerous ones are blocked, and the rest come to you. This is the default.</li>
           <li><strong>Off:</strong> no prompts. Use this only for a Vixi you trust in an isolated setup.</li>
         </ul>
         <p>Filling in a saved card always asks you first, whatever the mode. Read <Link href="/docs/connections#approval-modes">Approvals and secrets</Link> for the details.</p>

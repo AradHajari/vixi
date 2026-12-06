@@ -9458,6 +9458,7 @@
     "browser": {
       "title": "Dans votre navigateur",
       "lead": "Vixi peut piloter un vrai navigateur pour vous : lire une page, cliquer, taper. Il peut aussi utiliser votre propre Chrome, Edge ou Brave, où vous êtes déjà connecté.",
+      "ownChrome": "Utilisez votre propre Chrome : connectez-le depuis l’app de bureau Vixi.",
       "chromeTitle": "Vixi AI for Chrome",
       "chromeDetail": "Chrome, Edge, Brave et Arc",
       "safariTitle": "Safari sur votre Mac",
@@ -11725,11 +11726,11 @@
       "title": "Trois modes d’approbation.",
       "manual": {
         "name": "Manuel",
-        "body": "Vixi demande avant chaque commande ou action sur des fichiers à risque, comme supprimer, écraser ou installer. La lecture et la recherche se font sans demander. C’est le mode par défaut."
+        "body": "Vixi demande avant chaque commande ou action sur des fichiers à risque, comme supprimer, écraser ou installer. La lecture et la recherche se font sans demander."
       },
       "smart": {
         "name": "Intelligent",
-        "body": "Un relecteur de sécurité IA vérifie d’abord chaque action à risque. Celles qui sont clairement sûres passent. Vixi vous demande pour les autres."
+        "body": "Un relecteur de sécurité IA vérifie d’abord chaque action à risque. Celles qui sont clairement sûres passent. Vixi vous demande pour les autres. C’est le mode par défaut."
       },
       "auto": {
         "name": "Désactivé",
@@ -11824,7 +11825,7 @@
     ],
     "cta": {
       "title": "Essayez Vixi en mode d’approbation Manuel.",
-      "lead": "Manuel est le mode par défaut. Gratuit, sans carte bancaire.",
+      "lead": "Intelligent est le mode par défaut : Vixi ne demande que pour les actions risquées. Gratuit, sans carte bancaire.",
       "getTuti": "Obtenir Vixi",
       "how": "Comment fonctionnent les approbations"
     },
@@ -12012,7 +12013,7 @@
         "intelligence": "de votre modèle",
         "features": [
           "Applis pour Mac, Windows, Linux, Android et le web (iPhone bientôt disponible)",
-          "Votre propre clé de modèle, ou votre propre serveur",
+          "Un petit quota quotidien de modèles Vixi, ou votre propre clé",
           "Toutes les connexions",
           "Open source sous licence MIT"
         ]

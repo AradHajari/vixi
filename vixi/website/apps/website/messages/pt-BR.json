@@ -9458,6 +9458,7 @@
     "browser": {
       "title": "No seu navegador",
       "lead": "O Vixi pode controlar um navegador de verdade para você: ler uma página, clicar, digitar. Ele também pode usar o seu próprio Chrome, Edge ou Brave, onde você já está logado.",
+      "ownChrome": "Use seu próprio Chrome: conecte-o pelo app do Vixi para desktop.",
       "chromeTitle": "Vixi AI for Chrome",
       "chromeDetail": "Chrome, Edge, Brave e Arc",
       "safariTitle": "Safari no seu Mac",
@@ -11725,11 +11726,11 @@
       "title": "Três modos de aprovação.",
       "manual": {
         "name": "Manual",
-        "body": "O Vixi pergunta antes de qualquer comando ou ação de arquivo arriscada, como apagar, sobrescrever ou instalar. Ler e pesquisar acontecem direto. Este é o padrão."
+        "body": "O Vixi pergunta antes de qualquer comando ou ação de arquivo arriscada, como apagar, sobrescrever ou instalar. Ler e pesquisar acontecem direto."
       },
       "smart": {
         "name": "Inteligente",
-        "body": "Um revisor de segurança com IA verifica cada ação arriscada antes. As claramente seguras seguem. O Vixi pergunta a você sobre o resto."
+        "body": "Um revisor de segurança com IA verifica cada ação arriscada antes. As claramente seguras seguem. O Vixi pergunta a você sobre o resto. Este é o padrão."
       },
       "auto": {
         "name": "Desativado",
@@ -11824,7 +11825,7 @@
     ],
     "cta": {
       "title": "Experimente o Vixi com aprovações manuais.",
-      "lead": "Manual é o padrão. Comece grátis, sem cartão.",
+      "lead": "Inteligente é o padrão: o Vixi só pergunta sobre ações arriscadas. Comece grátis, sem cartão.",
       "getTuti": "Comece com o Vixi",
       "how": "Como as aprovações funcionam"
     },
@@ -12012,7 +12013,7 @@
         "intelligence": "do seu modelo",
         "features": [
           "Apps para Mac, Windows, Linux, Android e web (iPhone em breve)",
-          "A sua própria chave de modelo ou o seu próprio servidor",
+          "Uma pequena cota diária de modelos do Vixi, ou use sua própria chave",
           "Todas as conexões",
           "Código aberto sob a licença MIT"
         ]
