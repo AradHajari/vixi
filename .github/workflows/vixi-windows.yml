@@ -2,7 +2,8 @@
 #
 # Upstream's build-win32 legs (desktop-bundled-release.yml) need Blacksmith runners, R2 and Azure
 # Trusted Signing. This job runs the same build driver (scripts/bundles/desktop.py, prepare then
-# package) with none of them: no secrets, no signing, nothing published but the run's artifacts.
+# package) with none of them: no secrets and no signing. A manual run with publish uploads the NSIS
+# installers that passed the install smoke to this repository's release, with the run's own token.
 #
 # Outputs per arch: upstream's MSIX (installable only once signed) and an NSIS installer wrapped
 # around the same packaged tree (vixi/desktop/windows/nsis.mjs), which installs unsigned. The NSIS
@@ -24,6 +25,10 @@ on:
         type: string
       arm64:
         description: Also build and smoke win32-arm64 (windows-11-arm, slow)
+        default: false
+        type: boolean
+      publish:
+        description: Upload the smoked NSIS installers to this repository's v<version> GitHub release
         default: false
         type: boolean
   push:
@@ -254,3 +259,41 @@ jobs:
           path: ${{ runner.temp }}/smoke
           if-no-files-found: warn
           retention-days: 14
+
+  publish:
+    name: upload to the v${{ inputs.version }} release
+    needs: [build]
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.publish && needs.build.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      VIXI_VERSION: ${{ inputs.version }}
+    steps:
+      # The build job uploads its installers before the install smoke and fails if the smoke fails,
+      # so a successful build means every installer here installed, launched and uninstalled.
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          pattern: vixi-${{ inputs.version }}-win32-*
+          merge-multiple: true
+          path: dist
+
+      - name: Upload the NSIS installers to the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="v$VIXI_VERSION"
+          cd dist
+          # The MSIX is left out: unsigned, Windows refuses to install it.
+          sha256sum -- Vixi-*-win-*.exe | tee SHA256SUMS-windows.txt
+          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --draft --target "$GITHUB_SHA" \
+              --title "Vixi $VIXI_VERSION" --notes "Vixi $VIXI_VERSION" \
+              || gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null
+          fi
+          gh release upload "$tag" --repo "$GITHUB_REPOSITORY" --clobber -- Vixi-*-win-*.exe SHA256SUMS-windows.txt
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json url,isDraft,assets \
+            --jq '{url, isDraft, assets: [.assets[] | {name, size}]}'

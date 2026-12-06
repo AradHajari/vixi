@@ -368,7 +368,8 @@ jobs:
           sha256sum -- *.AppImage | tee SHA256SUMS-linux.txt
           if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
             gh release create "$tag" --repo "$GITHUB_REPOSITORY" --draft --target "$GITHUB_SHA" \
-              --title "Vixi $VIXI_VERSION" --notes "Vixi $VIXI_VERSION"
+              --title "Vixi $VIXI_VERSION" --notes "Vixi $VIXI_VERSION" \
+              || gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null
           fi
           gh release upload "$tag" --repo "$GITHUB_REPOSITORY" --clobber -- *.AppImage SHA256SUMS-linux.txt
           gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json url,isDraft,assets \
