@@ -2,12 +2,13 @@ import { and, eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import { pushDevice, pushMessage } from "@/db/schema/app";
 import { logger } from "./logger";
+import { DeviceGoneError, sendersFromEnv } from "./push-transports";
 
 /**
  * Push notifications for the owner's devices. Messages go to an outbox first (so nothing is lost
  * when a transport is down), then each registered device is tried through the sender for its
- * platform. Phase P1 ships the outbox, the device registry and a logging sender; the APNs and FCM
- * transports arrive with the mobile apps (P2), which define the token formats.
+ * platform: APNs for iOS and FCM for Android when their credentials are set (src/lib/push-transports.ts),
+ * the logging sender otherwise. A token the platform reports as gone is forgotten.
  */
 
 export type PushPlatform = "ios" | "android" | "web";
@@ -29,9 +30,13 @@ export class LogPushSender implements PushSender {
   }
 }
 
-let sender: PushSender = new LogPushSender();
+let sender: PushSender | undefined;
+function getSender(): PushSender {
+  sender ??= sendersFromEnv(process.env, new LogPushSender());
+  return sender;
+}
 export function setPushSenderForTests(s: PushSender | undefined): void {
-  sender = s ?? new LogPushSender();
+  sender = s;
 }
 
 export async function registerDevice(
@@ -77,9 +82,13 @@ export async function sendToOwner(userId: string, payload: PushPayload): Promise
   const errors: string[] = [];
   for (const d of devices) {
     try {
-      await sender.send({ platform: d.platform, token: d.token }, payload);
+      await getSender().send({ platform: d.platform, token: d.token }, payload);
       delivered++;
     } catch (err) {
+      if (err instanceof DeviceGoneError) {
+        await db.delete(pushDevice).where(eq(pushDevice.id, d.id));
+        logger.info({ device: d.id, platform: d.platform }, "push: device token gone, unregistered");
+      }
       errors.push(err instanceof Error ? err.message : String(err));
     }
   }
@@ -94,4 +103,22 @@ export async function sendToOwner(userId: string, payload: PushPayload): Promise
     })
     .where(eq(pushMessage.id, msg.id));
   return { id: msg.id, devices: devices.length, delivered };
+}
+
+/**
+ * What a notification may open (CONTRACT.md): the owner's agent URL, a path on it such as
+ * `/sessions/42`, or a `vixi://` link. Links to anywhere else are refused.
+ */
+export function isAllowedPushUrl(url: string, ownAgentUrl: string): boolean {
+  if (/[\s\\]/.test(url)) return false;
+  if (url.startsWith("/")) return !url.startsWith("//");
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return false;
+  }
+  if (parsed.username || parsed.password) return false;
+  if (parsed.protocol === "vixi:") return true;
+  return parsed.origin === new URL(ownAgentUrl).origin;
 }
