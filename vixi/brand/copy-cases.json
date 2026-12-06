@@ -83,7 +83,6 @@
       ["Nous Research · Messenger of the Digital Gods", "Vixi AI · Say it once. Vixi handles the rest."],
       ["Messenger of the Digital Gods", "Say it once. Vixi handles the rest."],
       ["Nous Research", "Vixi AI"],
-      ["By confirming, you allow Nous Research to charge your card.", "By confirming, you allow Vixi AI to charge your card."],
       ["Hermes Agent", "Vixi"],
       ["summoning hermes…", "summoning vixi…"],
       ["exit hermes", "exit vixi"],
@@ -102,6 +101,87 @@
     ],
     "kept": ["Nous Portal", "Nous Research", "Sign in to Nous Portal first", "Nous Research Hermes 3 & 4 models",
              "the hermes_cli package", "s6-setuidgid hermes", "/opt/hermes/bin/hermes", "hermes"]
+  },
+  "third_party": {
+    "_comment": [
+      "Copy under copy-rules.json third_party_copy keys: [key path, text, expected]. The party that charges a card or",
+      "holds an upload stays named as the Nous Portal; Hermes still becomes Vixi. Checked by",
+      "vixi/desktop/brand-transform.test.mjs through rebrandSource (renderer and terminal UI groups)."
+    ],
+    "renamed": [
+      [
+        "billing.confirm.authorization",
+        "By confirming, you allow Nous Research to charge your card.",
+        "By confirming, you allow Nous Portal to charge your card."
+      ],
+      [
+        "billing.autoReload.authorization",
+        "By confirming, you authorize Nous Research to charge the card whenever your balance falls below the threshold.",
+        "By confirming, you authorize Nous Portal to charge the card whenever your balance falls below the threshold."
+      ],
+      [
+        "billing.common.remoteSpendingOff",
+        "Remote spending is off for this org — a billing admin can turn it on from the portal's Hermes Agent page.",
+        "Remote spending is off for this org — a billing admin can turn it on from the Nous Portal."
+      ],
+      [
+        "libText.billingDialog.nousTitle",
+        "Out of Nous credits",
+        "Out of Nous Portal credits"
+      ],
+      [
+        "libText.billingDialog.nousDetail",
+        "Your Nous credit balance is exhausted — top up to keep going.",
+        "Your Nous Portal credit balance is exhausted — top up to keep going."
+      ],
+      [
+        "session.usage.nousBalanceTitle",
+        "Nous balance",
+        "Nous Portal balance"
+      ],
+      [
+        "subscription.notLoggedIn",
+        "Not logged into Nous Portal — run /portal to log in, then /billing upgrade.",
+        "Not logged into Nous Portal — run /portal to log in, then /billing upgrade."
+      ],
+      [
+        "subscription.overview.noPortalUrl",
+        "No portal URL available — manage your subscription on the Nous portal.",
+        "No portal URL available — manage your subscription on the Nous Portal."
+      ],
+      [
+        "sendDiagnostics.title",
+        "Send diagnostics to Nous",
+        "Send diagnostics to Nous Portal"
+      ],
+      [
+        "sendDiagnostics.privacyNotice",
+        "This uploads a debug bundle to Nous-internal storage (not a public paste). It includes full agent, Hermes service, and desktop logs. The bundle is viewable only by Nous staff.",
+        "This uploads a debug bundle to Nous Portal's internal storage (not a public paste). It includes full agent, Vixi service, and desktop logs. The bundle is viewable only by Nous Portal staff."
+      ],
+      [
+        "sendDiagnostics.privacyNotice",
+        "Damit laden Sie ein Debug-Paket in den internen Nous-Speicher hoch. Nur für Nous-Mitarbeitende.",
+        "Damit laden Sie ein Debug-Paket in den internen Nous-Portal-Speicher hoch. Nur für Nous-Portal-Mitarbeitende."
+      ],
+      [
+        "sendDiagnostics.privacyNotice",
+        "仅 Nous 员工可查看",
+        "仅 Nous Portal 员工可查看"
+      ]
+    ],
+    "outside": [
+      [
+        "sendDiagnostics.links.portal",
+        "Send diagnostics to Nous",
+        "Send diagnostics to Vixi"
+      ],
+      [
+        "confirm.authorization",
+        "By confirming, you allow Nous Research to charge your card.",
+        "By confirming, you allow Vixi to charge your card."
+      ]
+    ]
   },
   "catalog": {
     "_comment": [

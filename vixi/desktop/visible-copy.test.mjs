@@ -13,7 +13,7 @@ import path from 'node:path'
 import { describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
-import { isBrandedSource, rebrandSource, rebrandText } from './brand-transform.mjs'
+import { isBrandedSource, isThirdPartyCopy, rebrandSource, rebrandText } from './brand-transform.mjs'
 import { RAW_TEXT } from './vite-plugin.mjs'
 import { HERMES, NOUS } from './visible-names.mjs'
 
@@ -29,6 +29,8 @@ export const ALLOWED = new Map([
   // The third-party provider's display name, kept like "OpenRouter" (brand-transform.mjs KEPT_LITERALS).
   ['Nous Portal', 'provider display name']
 ])
+
+const THIRD_PARTY_NAME = /\bNous[- ]Portal\b/g
 
 function* walk(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -60,7 +62,7 @@ function literals(code, file) {
       ts.isTemplateMiddle(node) || ts.isTemplateTail(node) || node.kind === ts.SyntaxKind.JsxText
     if (isText && !isModuleSpecifier(node)) {
       const text = node.kind === ts.SyntaxKind.JsxText ? node.getText(sf) : node.text
-      out.push({ text, line: sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1 })
+      out.push({ text, line: sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1, thirdParty: isThirdPartyCopy(node, ts) })
     }
     ts.forEachChild(node, visit)
   }
@@ -83,8 +85,10 @@ export function findings() {
       if (!isBrandedSource(file)) continue
       const code = readFileSync(file, 'utf8')
       const branded = rebrandSource(code, file, appDir) ?? code
-      for (const { text, line } of literals(branded, file)) {
-        if (!(NOUS.test(text) || HERMES.test(text)) || ALLOWED.has(text.trim())) continue
+      for (const { text, line, thirdParty } of literals(branded, file)) {
+        // Copy about the Nous Portal's billing or uploads (copy-rules.json third_party_copy) names it as such.
+        const shown = thirdParty ? text.replace(THIRD_PARTY_NAME, '') : text
+        if (!(NOUS.test(shown) || HERMES.test(shown)) || ALLOWED.has(text.trim())) continue
         found.push(`${rel}:${line}: ${text.trim().replace(/\s+/g, ' ').slice(0, 160)}`)
       }
     }
