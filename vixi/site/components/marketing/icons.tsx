@@ -62,7 +62,7 @@ export type IconName = keyof typeof ICONS;
 
 export function Icon({ name, className, label }: { name: IconName; className?: string; label?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={cx("size-6 shrink-0", className)} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true} focusable="false">
+    <svg viewBox="0 0 24 24" className={cx(!/(^|\s)!?size-/.test(className ?? "") && "size-6", "shrink-0", className)} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true} focusable="false">
       {ICONS[name]}
     </svg>
   );

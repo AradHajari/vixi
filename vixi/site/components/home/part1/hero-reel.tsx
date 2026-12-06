@@ -56,7 +56,7 @@ function Result({ r, start }: { r: ReelResult; start: number }) {
           {r.agents.map((a, i) => (
             <div key={a.name} className={cx("reel-at rounded-[16px] p-2.5 text-[12.5px]", a.win ? "ring-2 ring-success/70" : "ring-1 ring-line")} style={at(start + i * 140)}>
               <p className="flex items-center gap-2 text-[13.5px] font-medium text-ink">
-                <span className="inline-grid size-6 place-items-center rounded-md bg-mist"><Icon name={i === 0 ? "asterisk" : "braces"} className="!size-3.5" /></span>
+                <span className="inline-grid size-6 place-items-center rounded-md bg-mist"><Icon name={i === 0 ? "asterisk" : "braces"} className="size-3.5" /></span>
                 {a.name}
               </p>
               <p className="mt-2 flex justify-between text-muted">{r.testsLabel}<span className="font-medium text-success-text">{a.tests}</span></p>
@@ -92,7 +92,7 @@ function Result({ r, start }: { r: ReelResult; start: number }) {
       <ul className="mt-2 grid gap-1.5">
         {r.items.map((it, i) => (
           <li key={it.text} className="reel-at flex items-center gap-2.5 text-[13px]" style={at(start + 150 + i * 120)}>
-            <span className="inline-grid size-7 shrink-0 place-items-center rounded-lg bg-mist text-ink"><Icon name={it.icon} className="!size-3.5" /></span>
+            <span className="inline-grid size-7 shrink-0 place-items-center rounded-lg bg-mist text-ink"><Icon name={it.icon} className="size-3.5" /></span>
             <span className="min-w-0 flex-1 truncate text-ink">{it.text}</span>
             {it.tag && <span className="shrink-0 rounded-full bg-mist px-2 py-0.5 text-[11.5px] font-medium text-muted">{it.tag}</span>}
           </li>
@@ -124,7 +124,7 @@ function Scene({ s, stepsLabel }: { s: ReelSlide; stepsLabel: string }) {
         </ul>
         {s.chip && (
           <span className="reel-at hidden items-center gap-1 rounded-full bg-accent-soft sm:inline-flex px-2.5 py-1 text-[12px] font-medium text-iris-ink dark:text-iris" style={at(resultAt - 150)}>
-            <Icon name="spark" className="!size-3" />{s.chip}
+            <Icon name="spark" className="size-3" />{s.chip}
           </span>
         )}
       </div>

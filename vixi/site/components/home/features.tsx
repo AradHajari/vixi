@@ -22,7 +22,7 @@ function Check() {
 function Row({ i, icon, children, end }: { i: number; icon: IconName; children: ReactNode; end?: ReactNode }) {
   return (
     <Step i={i} className="flex items-center gap-2.5 text-[13px]">
-      <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-mist text-ink"><Icon name={icon} className="!size-3.5" /></span>
+      <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-mist text-ink"><Icon name={icon} className="size-3.5" /></span>
       <span className="min-w-0 flex-1 truncate text-ink">{children}</span>
       {end}
     </Step>
@@ -44,7 +44,7 @@ const Code = ({ t }: { t: T }) => {
         </Step>
       ))}
       <Step i={2} className="flex items-center gap-2 px-1 pt-1 text-[13px] text-ink">
-        <Icon name="branch" className="!size-[15px]" />
+        <Icon name="branch" className="size-[15px]" />
         <span className="truncate">{t("code.pr")}</span>
       </Step>
     </div>
@@ -58,7 +58,7 @@ const Memory = ({ t }: { t: T }) => (
     <ul className="mt-2 space-y-2">
       {(t.raw("memory.facts") as string[]).map((f, i) => (
         <li key={f} className="ev-step flex items-center gap-2.5" style={{ "--i": i + 2 } as CSSProperties}>
-          <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-mist text-ink"><Icon name="spark" className="!size-3" /></span>
+          <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-mist text-ink"><Icon name="spark" className="size-3" /></span>
           <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-ink">{f}</span>
         </li>
       ))}
@@ -70,7 +70,7 @@ const Mac = ({ t }: { t: T }) => (
   <div className="space-y-2.5">
     <Step i={0} className="ms-auto w-fit max-w-[88%] truncate rounded-2xl rounded-ee-md bg-bubble px-3 py-1.5 text-[13px] text-bubble-fg">{t("mac.ask")}</Step>
     <Step i={1} className="ev-inset flex items-center gap-2.5 rounded-xl bg-mist px-3 py-2.5">
-      <Icon name="laptop" className="!size-[18px] text-ink" />
+      <Icon name="laptop" className="size-[18px] text-ink" />
       <span className="min-w-0">
         <span className="block truncate text-[13px] font-semibold text-ink">{t("mac.file")}</span>
         <span className="block truncate text-[12px] text-muted">{t("mac.found")}</span>
@@ -113,7 +113,7 @@ const Calendar = ({ t }: { t: T }) => {
 
 const Chats = ({ t }: { t: T }) => (
   <>
-    <Step i={0} className="flex items-center gap-2 text-[13px] font-semibold text-ink"><Icon name="hash" className="!size-4" />{t("chats.channel")}</Step>
+    <Step i={0} className="flex items-center gap-2 text-[13px] font-semibold text-ink"><Icon name="hash" className="size-4" />{t("chats.channel")}</Step>
     <ul className="mt-3 space-y-2 border-t border-line pt-3">
       {(t.raw("chats.points") as string[]).map((p, i) => (
         <li key={p} className="ev-step flex items-center gap-2 text-[13px] text-ink" style={{ "--i": i + 1 } as CSSProperties}>
@@ -168,7 +168,7 @@ export async function Features() {
       <Gallery label={f("galleryLabel")} previous={f("previous")} next={f("next")} className="mt-8 sm:mt-10">
         {ITEMS.map(({ key, icon, Result }) => (
           <EverydayCard key={key} labelledBy={`ev-${key}`} className="w-[82%] max-w-[372px] shrink-0 snap-start sm:w-[46%] lg:w-[31%]">
-            <span className="icon-tile size-9 rounded-[10px] bg-paper text-ink"><Icon name={icon} className="!size-[18px]" /></span>
+            <span className="icon-tile size-9 rounded-[10px] bg-paper text-ink"><Icon name={icon} className="size-[18px]" /></span>
             <h3 id={`ev-${key}`} className="mt-5 text-balance font-display text-[26px] font-semibold leading-[1.12] tracking-[-0.025em] text-ink sm:text-[28px]">{t(`${key}.name`)}</h3>
             <p className="mt-2 min-h-[44px] text-pretty text-[16px] leading-[22px] text-muted">{t(`${key}.line`)}</p>
             <div className="ev-surface mt-auto">

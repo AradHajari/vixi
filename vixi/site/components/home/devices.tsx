@@ -54,12 +54,12 @@ export async function Devices() {
             <div className="reveal-inner is-in flex flex-col gap-3 border-line p-4 sm:p-5 lg:border-e">
               <div className="flex flex-col items-end gap-1">
                 <p className="max-w-[88%] rounded-[20px] rounded-ee-[6px] bg-bubble px-4 py-2.5 text-[14px] leading-[20px] text-bubble-fg">{t("ask")}</p>
-                <p className="flex items-center gap-1 text-[11.5px] text-muted"><Icon name="send" className="!size-3" />{t("askFrom")}</p>
+                <p className="flex items-center gap-1 text-[11.5px] text-muted"><Icon name="send" className="size-3" />{t("askFrom")}</p>
               </div>
               <p className="flex items-center gap-1.5 text-[12.5px] text-success-text"><Check className="size-3" />{t("doneLine")}</p>
               <p className="flex items-center gap-2 text-[12.5px] text-success-text">
                 <span className="text-muted">›</span>
-                <span className="flex gap-1">{(["search", "file"] as const).map((n) => <span key={n} className="inline-grid size-5 place-items-center rounded-md bg-success-soft"><Icon name={n} className="!size-3" /></span>)}</span>
+                <span className="flex gap-1">{(["search", "file"] as const).map((n) => <span key={n} className="inline-grid size-5 place-items-center rounded-md bg-success-soft"><Icon name={n} className="size-3" /></span>)}</span>
                 {t("steps")}
               </p>
               <div className="flex items-center gap-3 rounded-[16px] px-3.5 py-3 ring-1 ring-line">
@@ -78,7 +78,7 @@ export async function Devices() {
               <p className="text-[14px] leading-[21px] text-ink">{t("answer")}</p>
               <div className="mt-1 flex items-center rounded-full bg-mist py-1.5 pe-1.5 ps-4 text-[14px] text-muted">
                 <span className="flex-1">{t("composer")}</span>
-                <Icon name="mic" className="me-2 !size-4" />
+                <Icon name="mic" className="me-2 size-4" />
                 <span className="inline-grid size-8 place-items-center rounded-full bg-paper text-muted ring-1 ring-line">↑</span>
               </div>
             </div>
@@ -93,7 +93,7 @@ export async function Devices() {
                     <div className="flex items-center gap-1.5"><Pdf size={24} /><span className="truncate text-[10.5px] font-medium text-ink">{t("file")}</span></div>
                     <p className="mt-1.5 flex items-center gap-1 text-[10px] font-medium text-success-text"><Check className="size-2.5" />{t("phone.sent")}</p>
                   </div>
-                  <div className="mt-auto flex items-center rounded-full bg-mist px-2.5 py-1.5 text-[10.5px] text-muted">{t("phone.input")}<Icon name="mic" className="ms-auto !size-3" /></div>
+                  <div className="mt-auto flex items-center rounded-full bg-mist px-2.5 py-1.5 text-[10.5px] text-muted">{t("phone.input")}<Icon name="mic" className="ms-auto size-3" /></div>
                 </div>
                 <figcaption className="text-[14px] text-muted">{t("phoneCaption")}</figcaption>
               </figure>
@@ -129,7 +129,7 @@ export async function Devices() {
           <ul className="mt-7 grid grid-cols-1 gap-x-6 gap-y-5 min-[360px]:grid-cols-2" aria-label={t("whereLabel")}>
             {PLATFORMS.map((p) => (
               <li key={p.key} className="flex items-start gap-3">
-                <Icon name={p.icon} className="mt-px !size-6 text-ink" />
+                <Icon name={p.icon} className="mt-px size-6 text-ink" />
                 <span className="flex min-w-0 flex-col items-start gap-1.5">
                   <span className="text-[16px] font-medium leading-tight text-ink">{t(`platforms.${p.key}`)}</span>
                   <span className={cx("inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[12px] font-medium", p.live ? "lp-chip text-ink ring-1 ring-line" : "bg-accent-soft text-iris-ink dark:text-iris")}>
@@ -147,7 +147,7 @@ export async function Devices() {
           <ul className="mt-7 flex flex-wrap gap-2.5" aria-label={t("appsLabel")}>
             {APPS.map((a) => (
               <li key={a.id} title={t(`apps.${a.id}`)} className="icon-tile size-10 rounded-[12px] bg-mist text-ink">
-                <Icon name={a.icon} label={t(`apps.${a.id}`)} className="!size-[18px]" />
+                <Icon name={a.icon} label={t(`apps.${a.id}`)} className="size-[18px]" />
               </li>
             ))}
           </ul>
