@@ -16,7 +16,7 @@ const vixi = { vendorId: 'dev.tavix', orgPascal: 'VixiAI' }
 const variants = {
   '': { display: 'Vixi Dev', kebab: 'vixi-dev', pascal: 'VixiDev' },
   light: { display: 'Vixi Light', kebab: 'vixi-light', pascal: 'VixiLight' },
-  bundled: { display: 'Vixi', kebab: 'vixi-bundled', pascal: 'VixiBundled' }
+  bundled: { display: 'Vixi', kebab: 'vixi', pascal: 'Vixi' }
 }
 
 const variant = process.env.HERMES_DESKTOP_VARIANT || ''
