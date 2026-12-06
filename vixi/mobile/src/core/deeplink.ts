@@ -1,5 +1,6 @@
 import { URL_SCHEME, type VixiEnv } from '../config/env'
 import { classifyUrl, isAllowedInApp } from './allowlist'
+import { approvalFromPush, isApprovalId } from './approvals'
 import { parseReminder, type ReminderRequest } from './reminder'
 
 /**
@@ -18,6 +19,8 @@ import { parseReminder, type ReminderRequest } from './reminder'
  *   vixi://scan                                   scan a document into a new chat
  *   vixi://remind?title=..&place=..|lat=..&lon=.. confirm a location reminder (from the agent)
  *   vixi://settings                               the app's own settings screen
+ *   vixi://approvals                              what is waiting for the user's answer
+ *   vixi://approvals/<id>                         review one request (approve, deny, reply)
  *   vixi://auth/callback?...                      OIDC redirect, consumed by the sign-in flow
  *   https://app.tavix.dev/open/<path>?<query>     open <path> on the user's agent
  *   https://app.tavix.dev/open?url=<url>          same as vixi://open
@@ -30,6 +33,7 @@ export type Route =
   | { kind: 'scan' }
   | { kind: 'remind'; reminder: ReminderRequest }
   | { kind: 'settings' }
+  | { kind: 'approvals'; id?: string }
   | { kind: 'authCallback'; url: string }
 
 /** Content for a new chat. Every share opens a new chat; an empty one just opens it. */
@@ -109,6 +113,9 @@ function schemeRoute(url: URL, env: VixiEnv): Route | null {
     }
     case 'settings':
       return { kind: 'settings' }
+    case 'approvals':
+      if (!sub) return { kind: 'approvals' }
+      return isApprovalId(sub) ? { kind: 'approvals', id: sub.toLowerCase() } : null
     case 'auth':
       return sub === 'callback' ? { kind: 'authCallback', url: url.toString() } : null
     default:
@@ -147,6 +154,8 @@ function appLinkRoute(url: URL, env: VixiEnv): Route | null {
  */
 export function routeFromPush(data: unknown, env: VixiEnv): Route | null {
   if (!data || typeof data !== 'object') return null
+  const approval = approvalFromPush(data)
+  if (approval) return { kind: 'approvals', id: approval.approvalId }
   const raw = (data as Record<string, unknown>).url
   if (typeof raw !== 'string' || !raw) return null
   if (raw.startsWith('/') && !raw.startsWith('//')) return { kind: 'agentPath', path: raw }

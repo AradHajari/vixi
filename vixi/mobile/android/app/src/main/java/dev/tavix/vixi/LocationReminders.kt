@@ -1,7 +1,6 @@
 package dev.tavix.vixi
 
 import android.Manifest
-import android.annotation.SuppressLint
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -117,13 +116,15 @@ object LocationReminders {
         return PendingIntent.getBroadcast(context, 0, intent, flags)
     }
 
-    @SuppressLint("MissingPermission")
     /** Why watching a place failed: no permission, the device's location service, or anything else. */
     enum class Failure { PERMISSION, LOCATION_SERVICE, OTHER }
 
     private fun register(context: Context, reminders: List<Reminder>, done: (Failure?) -> Unit) {
         if (reminders.isEmpty()) return done(null)
-        if (!hasPermissions(context)) return done(Failure.PERMISSION)
+        // Checked inline (not through hasPermissions) so lint sees the guard on addGeofences.
+        if (ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED ||
+            !hasPermissions(context)
+        ) return done(Failure.PERMISSION)
         val fences = reminders.map {
             Geofence.Builder()
                 .setRequestId(it.id)
@@ -134,7 +135,14 @@ object LocationReminders {
         }
         // No initial trigger: a reminder set while already there waits for the next arrival.
         val request = GeofencingRequest.Builder().setInitialTrigger(0).addGeofences(fences).build()
-        LocationServices.getGeofencingClient(context).addGeofences(request, pendingIntent(context))
+        val task = try {
+            LocationServices.getGeofencingClient(context).addGeofences(request, pendingIntent(context))
+        } catch (e: SecurityException) {
+            // Revoked between the check and the call (the owner can do that from Settings at any time).
+            Log.w(TAG, "Location permission revoked while adding geofences", e)
+            return done(Failure.PERMISSION)
+        }
+        task
             .addOnSuccessListener { done(null) }
             .addOnFailureListener {
                 Log.w(TAG, "Could not add geofences", it)
@@ -216,8 +224,14 @@ object LocationReminders {
             .setAutoCancel(true)
             .setContentIntent(open)
             .build()
-        if (Build.VERSION.SDK_INT < 33 || granted(context, Manifest.permission.POST_NOTIFICATIONS)) {
+        if (Build.VERSION.SDK_INT >= 33 &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) return
+        try {
             NotificationManagerCompat.from(context).notify(reminder.id.hashCode(), notification)
+        } catch (e: SecurityException) {
+            // Notifications turned off between the check and the call: the reminder is simply not shown.
+            Log.w(TAG, "Notification permission revoked", e)
         }
     }
 

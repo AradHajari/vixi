@@ -122,6 +122,42 @@ export async function requireUser(req: Request): Promise<ApiUser> {
   return { id: u.id, email: u.email, name: u.name, emailVerified: u.emailVerified, createdAt: u.createdAt, via: "session" };
 }
 
+/** A desktop agent names itself: a stable random id it keeps in its home, and a display label. */
+const AGENT_ID_RE = /^[A-Za-z0-9_-]{8,64}$/;
+
+export interface ApiAgent {
+  kind: "cloud" | "desktop";
+  /** Decisions go only to this agent: `inst:<instance id>` or `desktop:<agent id>`. */
+  ref: string;
+  label: string;
+  userId: string;
+  /** The cloud instance's slug (links in its notifications must point at it). */
+  slug?: string;
+}
+
+function agentLabel(raw: string | null): string {
+  const clean = (raw ?? "").replace(/[\p{Cc}\p{Cf}]/gu, "").replace(/\s+/g, " ").trim().slice(0, 60);
+  return clean || "Your computer";
+}
+
+/**
+ * An agent asking on its owner's behalf (phone approvals): the user's cloud instance with its
+ * `Bearer vxi_…` token, or a desktop-local agent with the user's own desktop access token plus
+ * `X-Vixi-Agent-Id` (and optionally `X-Vixi-Agent-Name`).
+ */
+export async function requireAgent(req: Request): Promise<ApiAgent> {
+  const token = bearer(req);
+  if (!token) throw new ApiError(401, "unauthorized", "Missing token.");
+  if (token.startsWith("vxi_")) {
+    const inst = await requireInstance(req);
+    return { kind: "cloud", ref: `inst:${inst.id}`, label: "Vixi Cloud", userId: inst.userId, slug: inst.slug };
+  }
+  const u = await requireUser(req);
+  const id = req.headers.get("x-vixi-agent-id") ?? "";
+  if (!AGENT_ID_RE.test(id)) throw new ApiError(400, "invalid_request", "X-Vixi-Agent-Id is required (8-64 of A-Z, a-z, 0-9, _ and -).");
+  return { kind: "desktop", ref: `desktop:${id}`, label: agentLabel(req.headers.get("x-vixi-agent-name")), userId: u.id };
+}
+
 /** The calling agent instance, from its `Bearer vxi_…` instance token; 401 otherwise. */
 export async function requireInstance(req: Request): Promise<Instance> {
   const token = bearer(req);

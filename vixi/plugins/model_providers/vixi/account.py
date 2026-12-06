@@ -400,6 +400,10 @@ def complete_sign_in(tokens: Mapping[str, Any]) -> dict[str, Any]:
         "updated_at": _now_iso(),
     }
     _write_state(state)
+    try:  # phone approvals are on by default for a signed-in account that never chose
+        import_module(f"{__package__}.phone_approvals").apply_default()
+    except Exception:
+        logger.debug("vixi: phone approvals default not applied", exc_info=True)
     email = (user or {}).get("email")
     return {"account_email": email} if email else {}
 

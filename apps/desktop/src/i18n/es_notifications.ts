@@ -52,6 +52,15 @@ export const esNotifications = {
       unsupported: 'Este navegador no puede mostrar notificaciones. El título de la pestaña sigue parpadeando.'
     }
   },
+  phoneApprovals: {
+    title: 'Aprobar desde el teléfono',
+    description: 'Cuando un chat de aquí necesite tu aprobación o tenga una pregunta, tu teléfono recibirá una notificación que puedes responder desde la pantalla de bloqueo.',
+    signedOut: 'Inicia sesión en tu cuenta de Vixi para aprobar desde el teléfono.',
+    unavailable: 'Este agente usa una versión sin aprobaciones desde el teléfono.',
+    appliedNow: 'Guardado. Se aplica ahora.',
+    appliedNextChat: 'Guardado. Se aplica en tu próximo chat.',
+    failed: 'No se pudieron cambiar las aprobaciones desde el teléfono.'
+  },
   phonePresence: {
     title: 'Este equipo para notificaciones del teléfono',
     description: 'Lo que esta ventana le dice a Hermes sobre si estás aquí. Un plugin de notificaciones del teléfono decide qué hacer con ello.',

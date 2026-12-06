@@ -133,6 +133,9 @@ provides:
 
 - an OIDC provider with PKCE and rotating refresh tokens
 - the Vixi API, including wake, push registration and web-session
+- the phone-approvals API (`dev/mock-server/approvals.mjs`): the agent routes, the phone's list,
+  review and resolve routes, and notification preferences, with the server's token, expiry and
+  confirmation rules
 - a placeholder agent page behind its own OIDC round trip
 
 The placeholder page reports whether the native shell connected, the hash route (`#/` is a new
@@ -141,8 +144,15 @@ chat), and the files dropped into its composer; Enter sends, like the web app.
 ```sh
 npm run mock                              # http://app.localhost:8787
 curl -X POST 'http://app.localhost:8787/__mock/scenario?agent=sleeping'   # running|sleeping|provisioning|none
-curl -X POST 'http://app.localhost:8787/__mock/reset'                     # forget sessions and devices
+curl -X POST 'http://app.localhost:8787/__mock/reset'                     # forget sessions, devices and approvals
+curl 'http://app.localhost:8787/__mock/approvals'                          # every request and how it ended
+curl 'http://app.localhost:8787/__mock/approvals/<id>/push' > push.json    # the APNs payload, with a fresh action token
+xcrun simctl push booted dev.tavix.vixi push.json                         # deliver it to the Simulator
 ```
+
+The mock has no APNs. An agent authenticates with any `Bearer vxi_…` token. The native action
+handlers accept plain `http` only for `localhost`, `*.localhost` and `127.0.0.1` (iOS), and
+`localhost`, `10.0.2.2` and `*.nip.io` (Android).
 
 Mock settings come from environment variables:
 
@@ -303,6 +313,53 @@ icon is `android/app/src/main/res/drawable/ic_stat_vixi.xml`, a vector copy of
   granted, and again only when the token changes.
 - A tap opens the payload's `url` key. That can be an agent URL, an agent path such as
   `/sessions/42`, or a `vixi://` link.
+
+### Phone approvals
+
+When an agent waits on the user (a dangerous command to approve, or a `clarify` question), the
+phone gets an actionable notification (`vixi/CONTRACT.md` "Phone approvals"):
+
+- **Categories.** `VIXI_APPROVAL`: Approve (needs the phone unlocked) and Deny.
+  `VIXI_APPROVAL_REVIEW` (a risky or cut-off command): Review (opens the app) and Deny.
+  `VIXI_QUESTION`: Reply with text (needs the phone unlocked) and Open.
+- **Answered natively, with no page loaded.** iOS: `ios/App/App/ApprovalNotifications.swift`
+  registers the categories and is the notification center's delegate from launch; it forwards
+  everything else to Capacitor's router. Android: `VixiMessagingService` replaces Capacitor's FCM
+  service, draws approvals (sent as data-only messages) on the `approvals` channel, and
+  `ApprovalActionReceiver` sends the answer. Both POST the push's single-use `actionToken` to
+  `plugins.VixiShell.apiOrigin` (set from the environment in `capacitor.config.ts`). A refused or
+  failed answer turns into a notice that opens the review screen.
+- **Android before 12** cannot require unlocking for an action, so Approve becomes Review and
+  Reply becomes Open there.
+- **Review screen** (`vixi://approvals/<id>`, or tapping the notification): the whole command,
+  Approve after a one-second hold and then Face ID / fingerprint (sent as `confirmed: true`).
+  A risky request cannot be approved on a phone without either; Deny always works.
+  `vixi://approvals` lists everything waiting. The agent page's shell script hands these links
+  to the bundled bootstrap, which holds the session.
+- **Badge.** Pushes carry the "needs you" count; a background push (`approval_closed`)
+  withdraws a request answered elsewhere and updates it, and the app sets it when it lists
+  requests.
+- **Quiet hours** are in App settings and stored on the account, so they apply to every device.
+- **Android FCM toggle.** FCM, and with it approvals on Android, is on exactly when
+  `android/app/google-services.json` exists (`BuildConfig.VIXI_FCM`). On the server,
+  `FCM_ACTIONABLE=0` sends Android approvals as plain notifications that open the app, for
+  builds without the approvals messaging service.
+
+#### End to end on the iOS Simulator
+
+`dev/e2e/run-ios.sh <udid> [port]` runs both halves against the mock:
+
+- `dev/e2e/phone_approvals_agent.py` (Hermes environment) blocks real upstream waits (the gateway
+  approval queue, a desktop clarify card) through the `vixi-cloud` plugin and `simctl push`es
+  each request the mock records.
+- `dev/e2e/ios` (an XCUITest bundle that drives the installed app) signs in, allows
+  notifications, approves the first request from its notification, answers a question with
+  Reply, opens a risky request, reviews it and denies it in the app, then shows App settings.
+
+It passes when upstream's waits return `once`, the typed answer and `deny`, and the plugin
+settled all three. Screenshots and both logs are in `build/e2e-shots`. Build the app for the
+mock's port first: `VIXI_ENV=dev VIXI_BASE_DOMAIN=localhost:<port> npm run build`, `npx cap sync
+ios`, then `scripts/ios-sim.sh` or the same `xcodebuild` into `build/ios-derived`.
 
 ## Release builds
 

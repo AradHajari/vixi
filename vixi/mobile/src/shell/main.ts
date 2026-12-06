@@ -71,6 +71,11 @@ async function openRoute(route: Route | null): Promise<void> {
     await addReminder(route.reminder)
     return
   }
+  if (route.kind === 'approvals') {
+    // Answering needs the session, which only the bundled bootstrap holds.
+    location.assign(bootstrapUrl(`?approvals=${encodeURIComponent(route.id ?? '1')}&next=${encodeURIComponent(location.href)}`))
+    return
+  }
   const settings = await loadSettings()
   const agentUrl = settings.agentUrl ?? (classifyUrl(location.href, ENV) === 'agent' ? location.origin : null)
   const url = agentUrl ? resolveRouteUrl(route, agentUrl) : route.kind === 'open' ? route.url : null

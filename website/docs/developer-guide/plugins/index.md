@@ -2311,15 +2311,17 @@ def register(ctx):
 
 ### Ask the user to approve one action (Vixi)
 
-A tool handler that is about to spend money or change something outside the machine can ask the session's user first with `ctx.request_consent(message, description="", title="Confirm this action?")`. It blocks until the user answers and returns `True` only on an explicit approve. The prompt goes wherever the session's dangerous-command approvals go (the CLI/TUI approval panel, the approval card in Desktop, the web app and the mobile app, a messaging platform's approve buttons), with surface `plugin-consent/<plugin>` for `pre_approval_request` observers.
+A tool handler that is about to spend money or change something outside the machine can ask the session's user first with `ctx.request_consent(message, description="", title="Confirm this action?", high_risk=False)`. It blocks until the user answers and returns `True` only on an explicit approve. The prompt goes wherever the session's dangerous-command approvals go (the CLI/TUI approval panel, the approval card in Desktop, the web app and the mobile app, a messaging platform's approve buttons), with surface `plugin-consent/<plugin>` for `pre_approval_request` observers.
 
-Unlike a `pre_tool_call` `{"action": "approve"}`, it offers only approve-once or deny: YOLO, `approvals.mode: off` and an "always" answer never answer it, and it returns `False` when nobody can answer (a cron job, `hermes chat -q`, a gateway session with no approval channel) or the prompt times out:
+Unlike a `pre_tool_call` `{"action": "approve"}`, it offers only approve-once or deny: YOLO, `approvals.mode: off` and an "always" answer never answer it, and it returns `False` when nobody can answer (a cron job, `hermes chat -q`, a gateway session with no approval channel) or the prompt times out. Pass `high_risk=True` for money, deletion or anything customer-facing: the
+queued gateway approval carries `high_risk: true`, so a remote approver can ask for more than a tap
+(Vixi's phone approvals want a hold, then Face ID):
 
 ```python
 def register(ctx):
     def refund(args, **_):
         if not ctx.request_consent(f"Refund order {args['order']}", "Sends the customer their money back.",
-                                   title="Approve this refund?"):
+                                   title="Approve this refund?", high_risk=True):
             return '{"error": "declined"}'
         ...
 ```

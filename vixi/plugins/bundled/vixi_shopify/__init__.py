@@ -130,7 +130,7 @@ SCHEMAS: dict[str, dict[str, Any]] = {
 def ask_owner(ctx: Any) -> Callable[[str, str], bool]:
     """The store-change approver: the plugin API's per-call consent prompt (``ctx.request_consent``)."""
     return lambda message, description: ctx.request_consent(message, description,
-                                                            title="Approve this store change?")
+                                                            title="Approve this store change?", high_risk=True)
 
 
 def _secret(name: str) -> str:

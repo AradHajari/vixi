@@ -125,6 +125,13 @@ def get_pending(clarify_id: str) -> Optional[_ClarifyEntry]:
         return entry if entry is not None and not entry.event.is_set() else None
 
 
+def list_pending() -> list[_ClarifyEntry]:
+    """Every entry still awaiting an answer, any session (read-only; answer with
+    ``resolve_gateway_clarify``): what an out-of-band answerer such as the owner's phone may offer."""
+    with _lock:
+        return [entry for entry in _entries.values() if not entry.event.is_set()]
+
+
 def get_pending_for_session(session_key: str, *, include_choice_prompts: bool = False) -> Optional[_ClarifyEntry]:
     """Oldest pending entry awaiting free text (open-ended, or after "Other");
     ``include_choice_prompts=True`` returns the oldest unresolved entry of any kind (user

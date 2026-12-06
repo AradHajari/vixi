@@ -306,7 +306,15 @@ class VixiShellPlugin : Plugin() {
     @PluginMethod
     fun pushSupported(call: PluginCall) {
         val id = context.resources.getIdentifier("google_app_id", "string", context.packageName)
-        call.resolve(JSObject().put("supported", id != 0))
+        val supported = BuildConfig.VIXI_FCM && id != 0
+        if (supported) ApprovalNotifications.ensureChannel(context)
+        call.resolve(JSObject().put("supported", supported))
+    }
+
+    /** Android draws badges from the notifications themselves (`setNumber`); nothing to set. */
+    @PluginMethod
+    fun setBadge(call: PluginCall) {
+        call.resolve()
     }
 
     // ---- Document scanner (ML Kit) -----------------------------------------------------------

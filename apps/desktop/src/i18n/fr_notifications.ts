@@ -52,6 +52,15 @@ export const frNotifications = {
       unsupported: "Ce navigateur ne peut pas afficher de notifications. Le titre de l'onglet clignote quand même."
     }
   },
+  phoneApprovals: {
+    title: 'Approuver depuis votre téléphone',
+    description: 'Quand une conversation ici a besoin de votre accord ou pose une question, votre téléphone reçoit une notification à laquelle vous pouvez répondre depuis l’écran verrouillé.',
+    signedOut: 'Connectez-vous à votre compte Vixi pour approuver depuis votre téléphone.',
+    unavailable: 'Cet agent utilise une version sans approbations par téléphone.',
+    appliedNow: 'Enregistré. S’applique maintenant.',
+    appliedNextChat: 'Enregistré. S’applique à votre prochaine conversation.',
+    failed: 'Impossible de modifier les approbations par téléphone.'
+  },
   phonePresence: {
     title: 'Cet ordinateur pour les notifications du téléphone',
     description: 'Ce que cette fenêtre indique à Hermes sur votre présence. Un plugin de notifications sur téléphone décide quoi en faire.',

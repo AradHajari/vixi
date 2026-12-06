@@ -29,6 +29,7 @@ import {
 import { notify } from '@/store/notifications'
 import { type PresenceInputAge, windowPresenceReporter } from '@/store/presence'
 import { usePortalShell } from '@/store/shell-variant'
+import { PhoneApprovalsRow } from '@/vixi/phone-approvals-row'
 
 import { CONTROL_TEXT } from './constants'
 import { ListRow, SectionHeading, SettingsContent, ToggleRow } from './primitives'
@@ -204,6 +205,7 @@ export function NotificationsSettings({ subpage }: NotificationsSettingsProps = 
 
       {!redesign && hostHas('browserNotifications') && <BrowserPermissionRow />}
       {(redesign ? primaryKinds : NATIVE_NOTIFICATION_KINDS).map(renderKind)}
+      <PhoneApprovalsRow />
     </SettingsCard>
   )
 

@@ -25,6 +25,11 @@ import type { StoreProduct, StorePurchase } from '../core/store'
  *   geofence on the device (iOS: a UNLocationNotificationTrigger; Android: a Play services
  *   geofence that posts a local notification).
  * - `store*`: StoreKit 2 / Google Play Billing. Only the bundled bootstrap page may call them.
+ * - `setBadge`: the app icon's "needs you" count (iOS; Android badges follow the notifications).
+ *
+ * Approval notifications are answered natively, without this page (ios/App/App/ApprovalNotifications.swift,
+ * android/.../ApprovalNotifications.kt): they POST the push's single-use action token to
+ * `plugins.VixiShell.apiOrigin` from capacitor.config.ts.
  */
 export interface VixiShellPlugin {
   authenticate(options: { url: string; callbackScheme: string }): Promise<{ url: string }>
@@ -61,6 +66,9 @@ export interface VixiShellPlugin {
   storeFinish(options: { id: string }): Promise<void>
   /** The system's subscription management screen. */
   storeManage(): Promise<void>
+
+  /** The app icon's "needs you" count (iOS; Android badges follow the notifications). */
+  setBadge(options: { count: number }): Promise<void>
 
   /** `share`: content is waiting (takePendingShare). `storePurchase`: a purchase arrived outside a
    * storePurchase call (a renewal, an Ask to Buy approval); see storePending. */

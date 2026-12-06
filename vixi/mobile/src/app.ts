@@ -9,13 +9,14 @@ import { StatusBar, Style } from '@capacitor/status-bar'
 import { BUILD, ENV } from './config/build'
 import { appOrigin, SITE_ORIGIN } from './config/env'
 import { INITIAL, effectFor, transition, type Event, type State } from './core/agent-state'
+import { approveRequirement, isApprovalId, outcomeMessage, type Approval, type Decision, type QuietHours } from './core/approvals'
 import { isAllowedInApp } from './core/allowlist'
 import { parseDeepLink, resolveRouteUrl, routeFromPush, type Route } from './core/deeplink'
 import { AuthError } from './core/oidc'
 import type { StoredReminder } from './core/reminder'
 import { planView, type StoreName, type StoreProduct, type StoreState } from './core/store'
 import { VixiShell } from './native/vixi-shell'
-import { VixiApi } from './services/api'
+import { ApprovalRefused, VixiApi } from './services/api'
 import { Auth, SessionExpired, SignInCancelled } from './services/auth'
 import { NetworkError } from './services/http'
 import { biometricInfo, verifyUser } from './services/lock'
@@ -23,10 +24,19 @@ import { pushPermission, requestPushPermission, syncPushRegistration, unregister
 import { addReminder, scanIntoNewChat } from './services/routes'
 import { buy, restore, syncPendingPurchases } from './services/store'
 import { loadSettings, resetAccountSettings, updateSettings } from './services/settings'
+import type { ApprovalReviewView, ApprovalsListView } from './ui/approvals'
 import { render, type Actions, type SettingsView, type View } from './ui/screens'
 import { isDark, paperColor } from './ui/theme'
 
-type Overlay = { kind: 'onboardPush' } | { kind: 'onboardLock'; label: string } | { kind: 'settings'; view: SettingsView }
+type Overlay =
+  | { kind: 'onboardPush' }
+  | { kind: 'onboardLock'; label: string }
+  | { kind: 'settings'; view: SettingsView }
+  | { kind: 'approvals'; list: ApprovalsListView }
+  | { kind: 'approval'; review: ApprovalReviewView }
+
+/** States in which the approvals screens may show: signed in and past the app lock. */
+const APPROVALS_STATES = new Set<State['name']>(['checking', 'waking', 'provisioning', 'ready', 'noAgent', 'offline', 'failed'])
 
 const LOAD_ERRORS_KEY = 'vixi.loadErrors'
 
@@ -42,6 +52,8 @@ export class Bootstrap {
   private state: State = INITIAL
   private overlay: Overlay | null = null
   private pendingRoute: Route | null = null
+  /** A vixi://approvals link or approval notification, shown once signed in and unlocked. */
+  private pendingApprovals: { id?: string } | null = null
   private deferredLoad: string | null = null
   private generation = 0
   private createAccount = false
@@ -82,6 +94,9 @@ export class Bootstrap {
     if (launch?.url) await this.handleRoute(parseDeepLink(launch.url, ENV))
     const next = params.get('next')
     if (next && isAllowedInApp(next, ENV)) this.pendingRoute = { kind: 'open', url: next }
+    // From the agent page's shell script: ?approvals=1 (the list) or ?approvals=<id>.
+    const approvals = params.get('approvals')
+    if (approvals) this.pendingApprovals = isApprovalId(approvals) ? { id: approvals } : {}
 
     const [signedIn, settings, bio] = await Promise.all([this.auth.load(), loadSettings(), biometricInfo()])
     if (bio.available) this.lockLabel = bio.label
@@ -110,6 +125,7 @@ export class Bootstrap {
     this.state = next
     this.render()
     this.runEffect()
+    this.maybeShowApprovals()
   }
 
   private runEffect(): void {
@@ -267,7 +283,128 @@ export class Bootstrap {
       if (this.overlay?.kind === 'settings') await this.refreshSettings()
       return
     }
+    if (route.kind === 'approvals') {
+      this.pendingApprovals = route.id ? { id: route.id } : {}
+      this.maybeShowApprovals()
+      return
+    }
     this.pendingRoute = route
+  }
+
+  // ---- phone approvals -----------------------------------------------------------------------
+
+  /** The overlay now (after an await, when it may have changed since it was set). */
+  private currentOverlay(): Overlay | null {
+    return this.overlay
+  }
+
+  private maybeShowApprovals(): void {
+    const target = this.pendingApprovals
+    if (!target || !this.auth.signedIn || !APPROVALS_STATES.has(this.state.name)) return
+    this.pendingApprovals = null
+    if (target.id) void this.showApproval(target.id)
+    else void this.showApprovals()
+  }
+
+  private async showApprovals(): Promise<void> {
+    this.overlay = { kind: 'approvals', list: { items: [], loading: true, error: null, now: Date.now() } }
+    this.render()
+    try {
+      const { approvals, needsYou } = await this.api.approvals()
+      void VixiShell.setBadge({ count: needsYou }).catch(() => undefined)
+      if (this.currentOverlay()?.kind !== 'approvals') return
+      this.overlay = { kind: 'approvals', list: { items: approvals, loading: false, error: null, now: Date.now() } }
+    } catch (e) {
+      if (e instanceof SessionExpired) return this.dispatch({ type: 'UNAUTHORIZED' })
+      if (this.currentOverlay()?.kind !== 'approvals') return
+      this.overlay = { kind: 'approvals', list: { items: [], loading: false, error: outcomeMessage('error'), now: Date.now() } }
+    }
+    this.render()
+  }
+
+  private async reviewFor(approval: Approval | null, patch: Partial<ApprovalReviewView> = {}): Promise<ApprovalReviewView> {
+    const bio = await biometricInfo()
+    return {
+      approval,
+      loading: false,
+      requirement: approveRequirement(approval?.risk ?? 'normal', bio.available),
+      verifyLabel: bio.available ? bio.label : this.lockLabel,
+      busy: false,
+      message: approval && approval.status !== 'pending' ? outcomeMessage(approval.status) : null,
+      error: null,
+      now: Date.now(),
+      ...patch,
+    }
+  }
+
+  private async showApproval(id: string): Promise<void> {
+    this.overlay = { kind: 'approval', review: await this.reviewFor(null, { loading: true }) }
+    this.render()
+    let review: ApprovalReviewView
+    try {
+      review = await this.reviewFor(await this.api.approval(id))
+    } catch (e) {
+      if (e instanceof SessionExpired) return this.dispatch({ type: 'UNAUTHORIZED' })
+      review = await this.reviewFor(null, { error: outcomeMessage('error') })
+    }
+    if (this.currentOverlay()?.kind !== 'approval') return
+    this.overlay = { kind: 'approval', review }
+    this.render()
+  }
+
+  private setReview(patch: Partial<ApprovalReviewView>): void {
+    if (this.overlay?.kind !== 'approval') return
+    this.overlay = { kind: 'approval', review: { ...this.overlay.review, ...patch, now: Date.now() } }
+    this.render()
+  }
+
+  /** Answer from the review screen. Approve has already been held; it is verified here when it can be. */
+  private async answer(id: string, decision: Decision, text?: string): Promise<void> {
+    if (this.overlay?.kind !== 'approval' || this.overlay.review.busy) return
+    let confirmed = false
+    if (decision === 'approve') {
+      const { requirement } = this.overlay.review
+      if (requirement === 'unavailable') return
+      if (requirement === 'holdAndVerify') {
+        confirmed = await verifyUser('Approve this request')
+        if (!confirmed) return this.setReview({ error: 'Not confirmed. Nothing was approved.' })
+      }
+    }
+    this.setReview({ busy: true, error: null })
+    try {
+      const view = await this.api.resolveApproval(id, { decision, ...(text ? { text } : {}), ...(confirmed ? { confirmed } : {}) })
+      this.setReview({ busy: false, approval: view, message: outcomeMessage(view.status) })
+    } catch (e) {
+      if (e instanceof SessionExpired) return this.dispatch({ type: 'UNAUTHORIZED' })
+      if (e instanceof ApprovalRefused) {
+        const closed = e.code === 'already_resolved' || e.code === 'expired'
+        const message = e.code === 'expired' ? outcomeMessage('expired_error') : e.code === 'already_resolved' ? outcomeMessage('already_resolved') : null
+        this.setReview({ busy: false, ...(closed ? { message } : { error: message ?? 'Vixi did not accept that answer.' }) })
+      } else {
+        this.setReview({ busy: false, error: outcomeMessage('error') })
+      }
+    }
+    // The icon badge; the server's background push also withdraws the notification.
+    void this.api
+      .approvals()
+      .then(({ needsYou }) => VixiShell.setBadge({ count: needsYou }))
+      .catch(() => undefined)
+  }
+
+  private async saveQuietHours(q: QuietHours): Promise<void> {
+    if (this.overlay?.kind !== 'settings') return
+    // Show the change right away; the saved value replaces it.
+    this.overlay = { kind: 'settings', view: { ...this.overlay.view, quietHours: q } }
+    this.render()
+    try {
+      const saved = await this.api.setQuietHours(q)
+      const current = this.currentOverlay()
+      if (current?.kind === 'settings') this.overlay = { kind: 'settings', view: { ...current.view, quietHours: saved } }
+    } catch {
+      await this.refreshSettings()
+      return
+    }
+    this.render()
   }
 
   // ---- onboarding and settings ---------------------------------------------------------------
@@ -284,15 +421,21 @@ export class Bootstrap {
   }
 
   private async settingsView(): Promise<SettingsView> {
-    const [settings, permission, bio, reminders] = await Promise.all([
+    const signedIn = this.auth.signedIn
+    const [settings, permission, bio, reminders, quietHours, waiting] = await Promise.all([
       loadSettings(),
       pushPermission(),
       biometricInfo(),
       VixiShell.listLocationReminders()
         .then((r) => r.reminders)
         .catch((): StoredReminder[] => []),
+      signedIn ? this.api.quietHours().catch(() => null) : Promise.resolve(null),
+      signedIn ? this.api.approvals().catch(() => null) : Promise.resolve(null),
     ])
+    if (waiting) void VixiShell.setBadge({ count: waiting.needsYou }).catch(() => undefined)
     return {
+      quietHours,
+      needsYou: waiting?.needsYou ?? null,
       email: settings.email,
       pushEnabled: permission === 'granted' && !!settings.pushDeviceId,
       pushBlocked: permission === 'denied' || permission === 'unavailable',
@@ -459,6 +602,16 @@ export class Bootstrap {
       this.overlay = null
       this.resumeLoad()
     },
+    openApprovals: () => void this.showApprovals(),
+    openApproval: (id) => void this.showApproval(id),
+    approve: (id) => void this.answer(id, 'approve'),
+    deny: (id) => void this.answer(id, 'deny'),
+    reply: (id, text) => void this.answer(id, 'reply', text),
+    closeApprovals: () => {
+      this.overlay = null
+      this.resumeLoad()
+    },
+    setQuietHours: (q) => void this.saveQuietHours(q),
   }
 
   private async signOut(): Promise<void> {
@@ -470,6 +623,8 @@ export class Bootstrap {
     this.overlay = null
     this.deferredLoad = null
     this.pendingRoute = null
+    this.pendingApprovals = null
+    await VixiShell.setBadge({ count: 0 }).catch(() => undefined)
     this.dispatch({ type: 'SIGN_OUT' })
     this.render()
   }
@@ -478,6 +633,8 @@ export class Bootstrap {
 
   private view(): View {
     if (this.overlay?.kind === 'settings') return { kind: 'settings', settings: this.overlay.view }
+    if (this.overlay?.kind === 'approvals') return { kind: 'approvals', list: this.overlay.list }
+    if (this.overlay?.kind === 'approval') return { kind: 'approval', review: this.overlay.review }
     if (this.overlay?.kind === 'onboardPush') return { kind: 'onboardPush' }
     if (this.overlay?.kind === 'onboardLock') return { kind: 'onboardLock', label: this.overlay.label }
     const s = this.state

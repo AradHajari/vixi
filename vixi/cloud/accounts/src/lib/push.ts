@@ -3,6 +3,8 @@ import { getDb } from "@/db";
 import { pushDevice, pushMessage } from "@/db/schema/app";
 import { logger } from "./logger";
 import { DeviceGoneError, sendersFromEnv } from "./push-transports";
+import { getQuietHours, needsYouCount } from "./notification-state";
+import { interruptionFor, type Interruption } from "./quiet-hours";
 
 /**
  * Push notifications for the owner's devices. Messages go to an outbox first (so nothing is lost
@@ -18,6 +20,21 @@ export interface PushPayload {
   body: string;
   url?: string | undefined;
   category?: string | undefined;
+  /** More string keys for the app: top-level keys in APNs, entries of the FCM `data` map. */
+  data?: Record<string, string> | undefined;
+  /** The "needs you" count for the app icon badge. */
+  badge?: number | undefined;
+  /** How loud: quiet hours make ordinary notifications `passive` (src/lib/quiet-hours.ts). */
+  interruption?: Interruption | undefined;
+  /** The app's notification category with buttons (`VIXI_APPROVAL`, …; CONTRACT.md "Phone approvals"). */
+  actionCategory?: string | undefined;
+  /** Replaces an earlier notification with the same id (APNs collapse id, FCM tag). */
+  collapseId?: string | undefined;
+  threadId?: string | undefined;
+  /** After this the platforms may drop the message instead of delivering it late. */
+  expiresAt?: Date | undefined;
+  /** A background push that only carries `data` and `badge` (an approval closed elsewhere). */
+  silent?: boolean | undefined;
 }
 
 export interface PushSender {
@@ -70,11 +87,32 @@ export interface PushResult {
   delivered: number;
 }
 
+export type PushDevice = typeof pushDevice.$inferSelect;
+
+/**
+ * An ordinary notification for the owner's devices (`/api/internal/push`): quiet hours make it
+ * silent, and it carries the current "needs you" badge.
+ */
 export async function sendToOwner(userId: string, payload: PushPayload): Promise<PushResult> {
+  const [quiet, badge] = await Promise.all([getQuietHours(userId), needsYouCount(userId)]);
+  const interruption = interruptionFor(false, new Date(), quiet);
+  return fanOut(userId, payload, () => ({ ...payload, interruption, badge }));
+}
+
+/**
+ * Record `outbox` and send one payload per registered device; `build` may tailor it per device (an
+ * approval carries a different single-use action token to each). Tokens the platform reports as
+ * gone are forgotten.
+ */
+export async function fanOut(
+  userId: string,
+  outbox: PushPayload,
+  build: (device: PushDevice) => PushPayload | Promise<PushPayload>,
+): Promise<PushResult> {
   const db = getDb();
   const [msg] = await db
     .insert(pushMessage)
-    .values({ userId, title: payload.title, body: payload.body, url: payload.url, category: payload.category })
+    .values({ userId, title: outbox.title, body: outbox.body, url: outbox.url, category: outbox.category })
     .returning({ id: pushMessage.id });
   if (!msg) throw new Error("outbox insert returned nothing");
   const devices = await db.select().from(pushDevice).where(eq(pushDevice.userId, userId));
@@ -82,7 +120,7 @@ export async function sendToOwner(userId: string, payload: PushPayload): Promise
   const errors: string[] = [];
   for (const d of devices) {
     try {
-      await getSender().send({ platform: d.platform, token: d.token }, payload);
+      await getSender().send({ platform: d.platform, token: d.token }, await build(d));
       delivered++;
     } catch (err) {
       if (err instanceof DeviceGoneError) {

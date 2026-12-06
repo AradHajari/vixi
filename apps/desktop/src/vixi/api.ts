@@ -287,3 +287,26 @@ function stripOk<T extends object>(result: { ok: true } & T): T {
 
   return rest as unknown as T
 }
+
+/** Phone approvals on this computer (`/api/vixi/phone-approvals`, vixi/CONTRACT.md "Phone approvals"). */
+export interface VixiPhoneApprovals {
+  /** How the last change was applied: `now` (plugins reloaded in place) or on the next chat. */
+  applied?: 'next_chat' | 'now'
+  available: boolean
+  /** `unset` until the person chooses; a signed-in account then defaults to on. */
+  choice: 'off' | 'on' | 'unset'
+  enabled: boolean
+  installed: boolean
+}
+
+/** Whether this computer's approval prompts and questions also go to the owner's phone. */
+export function getVixiPhoneApprovals(scope?: ProfileScope): Promise<VixiResult<{ phone_approvals: VixiPhoneApprovals }>> {
+  return call<{ phone_approvals: VixiPhoneApprovals }>('/phone-approvals', scope)
+}
+
+export function setVixiPhoneApprovals(
+  scope: ProfileScope | undefined,
+  enabled: boolean
+): Promise<VixiResult<{ phone_approvals: VixiPhoneApprovals }>> {
+  return call<{ phone_approvals: VixiPhoneApprovals }>('/phone-approvals', scope, 'POST', { enabled })
+}

@@ -327,7 +327,56 @@ def test_web_server_mounts_the_routes():
     from hermes_cli import web_server
 
     paths = {getattr(route, "path", "") for route in web_server.app.routes}
-    assert {"/api/vixi/account", "/api/vixi/agent", "/api/vixi/agent/wake"} <= paths
+    assert {"/api/vixi/account", "/api/vixi/agent", "/api/vixi/agent/wake", "/api/vixi/phone-approvals"} <= paths
+
+
+def test_phone_approvals_toggle_installs_and_enables_the_plugin(vixi_home, client, monkeypatch):
+    """The desktop's "approve from your phone" switch: vixi-cloud copied into this profile's plugins and
+    listed in plugins.enabled (general plugins are opt-in), then delisted when turned off."""
+    from hermes_cli.config import load_config, save_config
+    from hermes_cli.plugins_discovery import _get_enabled_plugins
+
+    def admit(enabled, disabled, **_kwargs):
+        # The selection commit without building a PM environment (as tests/hermes_cli/test_plugins_cmd_activation_keys.py).
+        cfg = load_config()
+        cfg["plugins"] = {"enabled": sorted(enabled), "disabled": sorted(disabled)}
+        save_config(cfg)
+
+    monkeypatch.setattr("hermes_cli.plugins_admission.admit_plugin_set_change", admit)
+
+    from hermes_cli.plugins import has_hook
+
+    # Signed out: nothing is turned on by default.
+    assert client.get("/api/vixi/phone-approvals").json()["phone_approvals"] == {
+        "enabled": False, "choice": "unset", "installed": False, "available": True}
+    on = client.post("/api/vixi/phone-approvals", json={"enabled": True}).json()
+    assert on["ok"] is True and on["phone_approvals"]["enabled"] is True
+    installed = vixi_home / "plugins" / "vixi-cloud"
+    assert (installed / "approvals.py").is_file() and not (installed / "tests").exists()
+    assert "vixi-cloud" in (_get_enabled_plugins() or set())
+    # Applied without a restart: this backend loaded the plugin and its hooks are live.
+    assert on["phone_approvals"]["applied"] == "now"
+    assert has_hook("on_human_input_request") and has_hook("on_human_input_resolved")
+    off = client.post("/api/vixi/phone-approvals", json={"enabled": False}).json()
+    assert off["phone_approvals"]["enabled"] is False and off["phone_approvals"]["choice"] == "off"
+    assert "vixi-cloud" not in (_get_enabled_plugins() or set())
+    assert not has_hook("on_human_input_request")
+
+
+def test_phone_approvals_are_on_by_default_once_signed_in(fake, client, monkeypatch):
+    """A signed-in account that never chose gets phone approvals; a choice to turn them off sticks."""
+    from hermes_cli.config import load_config, save_config
+
+    def admit(enabled, disabled, **_kwargs):
+        cfg = load_config()
+        cfg["plugins"] = {"enabled": sorted(enabled), "disabled": sorted(disabled)}
+        save_config(cfg)
+
+    monkeypatch.setattr("hermes_cli.plugins_admission.admit_plugin_set_change", admit)
+    sign_in(fake)  # sign-in applies the default
+    assert client.get("/api/vixi/phone-approvals").json()["phone_approvals"]["choice"] == "on"
+    client.post("/api/vixi/phone-approvals", json={"enabled": False})
+    assert client.get("/api/vixi/phone-approvals").json()["phone_approvals"]["choice"] == "off"
 
 
 def test_the_nous_free_tier_is_off_by_default():

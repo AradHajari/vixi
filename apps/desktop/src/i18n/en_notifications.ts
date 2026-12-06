@@ -51,6 +51,15 @@ export const enNotifications = {
       unsupported: 'This browser cannot show notifications. The tab title still flashes.'
     }
   },
+  phoneApprovals: {
+    title: 'Approve from your phone',
+    description: 'When a chat here needs your approval or has a question, your phone gets a notification you can answer from the lock screen.',
+    signedOut: 'Sign in to your Vixi account to approve from your phone.',
+    unavailable: 'This agent runs a version without phone approvals.',
+    appliedNow: 'Saved. It applies now.',
+    appliedNextChat: 'Saved. It takes effect in your next chat.',
+    failed: 'Could not change phone approvals.'
+  },
   phonePresence: {
     title: 'This computer for phone notifications',
     description: 'What this window tells Hermes about you being here. A phone notification plugin decides what to do with it.',

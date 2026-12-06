@@ -13,24 +13,88 @@ import { logger } from "./logger";
 
 export class DeviceGoneError extends Error {}
 
-/** The APNs JSON payload: alert, sound, category, and `url` beside (not inside) `aps`. */
+/**
+ * The APNs JSON payload: alert, sound, category, and `url` and the other `data` keys beside (not
+ * inside) `aps`. An `actionCategory` names the iOS notification category whose buttons the app
+ * registered (Approve / Deny / Reply); the grouping `category` then travels as a custom key. A
+ * `silent` payload is a background push that only updates the badge and tells the app what closed.
+ */
 export function apnsPayload(p: PushPayload): Record<string, unknown> {
-  const aps: Record<string, unknown> = { alert: { title: p.title, body: p.body }, sound: "default" };
-  if (p.category) aps.category = p.category;
-  return p.url ? { aps, url: p.url } : { aps };
+  const extra: Record<string, unknown> = { ...p.data };
+  if (p.url) extra.url = p.url;
+  if (p.silent) {
+    const aps: Record<string, unknown> = { "content-available": 1 };
+    if (p.badge !== undefined) aps.badge = p.badge;
+    return { aps, ...extra };
+  }
+  const passive = p.interruption === "passive";
+  const aps: Record<string, unknown> = { alert: { title: p.title, body: p.body } };
+  if (!passive) aps.sound = "default";
+  if (p.interruption) aps["interruption-level"] = p.interruption;
+  if (p.badge !== undefined) aps.badge = p.badge;
+  if (p.threadId) aps["thread-id"] = p.threadId;
+  if (p.actionCategory) {
+    aps.category = p.actionCategory;
+    if (p.category) extra.category = p.category;
+  } else if (p.category) {
+    aps.category = p.category;
+  }
+  return { aps, ...extra };
 }
 
-/** The FCM HTTP v1 message. `data` values must be strings. */
-export function fcmMessage(token: string, p: PushPayload): Record<string, unknown> {
-  const data: Record<string, string> = {};
+/** APNs request headers that depend on the payload (alert vs background, collapse id). */
+export function apnsHeaders(p: PushPayload): Record<string, string> {
+  const headers: Record<string, string> = p.silent
+    ? { "apns-push-type": "background", "apns-priority": "5" }
+    : { "apns-push-type": "alert", "apns-priority": p.interruption === "passive" ? "5" : "10" };
+  if (p.collapseId) headers["apns-collapse-id"] = p.collapseId;
+  if (p.expiresAt) headers["apns-expiration"] = String(Math.floor(p.expiresAt.getTime() / 1000));
+  return headers;
+}
+
+/**
+ * The FCM HTTP v1 message. `data` values must be strings.
+ *
+ * A notification message is shown by the system, which cannot add action buttons. A payload with
+ * `actionCategory` (or `silent`) therefore goes as a data-only message: the app's messaging service
+ * builds the notification itself, with Approve / Deny / Reply, on the `approvals` channel (or
+ * withdraws one that closed). `title`, `body` and the action category then travel in `data`.
+ * With `actionable: false` (`FCM_ACTIONABLE=0`: Android builds whose messaging service does not
+ * draw approvals) approvals go as ordinary notification messages that open the app, and silent
+ * pushes are not sent at all.
+ */
+export function fcmMessage(token: string, p: PushPayload, actionable = true): Record<string, unknown> | null {
+  if (!actionable && p.silent) return null;
+  const data: Record<string, string> = { ...p.data };
   if (p.url) data.url = p.url;
   if (p.category) data.category = p.category;
+  if (p.badge !== undefined) data.badge = String(p.badge);
+  const ttl = p.expiresAt ? { ttl: `${Math.max(0, Math.floor((p.expiresAt.getTime() - Date.now()) / 1000))}s` } : {};
+  if (p.actionCategory) data.actionCategory = p.actionCategory;
+  if (actionable && (p.silent || p.actionCategory)) {
+    if (!p.silent) {
+      data.title = p.title;
+      data.body = p.body;
+      if (p.interruption) data.interruption = p.interruption;
+      if (p.collapseId) data.collapseId = p.collapseId;
+    }
+    return { message: { token, data, android: { priority: "HIGH", ...ttl } } };
+  }
+  const tag = p.collapseId ?? p.category;
   return {
     message: {
       token,
       notification: { title: p.title, body: p.body },
       ...(Object.keys(data).length ? { data } : {}),
-      android: { priority: "HIGH", notification: { channel_id: "vixi", ...(p.category ? { tag: p.category } : {}) } },
+      android: {
+        priority: p.interruption === "passive" ? "NORMAL" : "HIGH",
+        ...ttl,
+        notification: {
+          channel_id: "vixi",
+          ...(tag ? { tag } : {}),
+          ...(p.interruption === "passive" ? { notification_priority: "PRIORITY_LOW" } : {}),
+        },
+      },
     },
   };
 }
@@ -109,8 +173,7 @@ export class ApnsSender implements PushSender {
         ":path": `/3/device/${device.token}`,
         authorization: `bearer ${await this.providerToken()}`,
         "apns-topic": this.cfg.bundleId,
-        "apns-push-type": "alert",
-        "apns-priority": "10",
+        ...apnsHeaders(payload),
         "content-type": "application/json",
       },
       JSON.stringify(apnsPayload(payload)),
@@ -147,6 +210,7 @@ export class FcmSender implements PushSender {
   constructor(
     private readonly account: FcmServiceAccount,
     private readonly fetchImpl: typeof fetch = fetch,
+    private readonly actionable = true,
   ) {}
 
   private async accessToken(): Promise<string> {
@@ -174,11 +238,13 @@ export class FcmSender implements PushSender {
   }
 
   async send(device: { platform: PushPlatform; token: string }, payload: PushPayload): Promise<void> {
+    const message = fcmMessage(device.token, payload, this.actionable);
+    if (!message) return;
     const url = `https://fcm.googleapis.com/v1/projects/${encodeURIComponent(this.account.project_id)}/messages:send`;
     const res = await this.fetchImpl(url, {
       method: "POST",
       headers: { authorization: `Bearer ${await this.accessToken()}`, "content-type": "application/json" },
-      body: JSON.stringify(fcmMessage(device.token, payload)),
+      body: JSON.stringify(message),
     });
     if (res.ok) return;
     const text = await res.text();
@@ -216,7 +282,8 @@ export function sendersFromEnv(env: NodeJS.ProcessEnv, fallback: PushSender): Pu
   }
   if (env.FCM_SERVICE_ACCOUNT_JSON) {
     try {
-      senders.android = new FcmSender(JSON.parse(env.FCM_SERVICE_ACCOUNT_JSON) as FcmServiceAccount);
+      const account = JSON.parse(env.FCM_SERVICE_ACCOUNT_JSON) as FcmServiceAccount;
+      senders.android = new FcmSender(account, fetch, env.FCM_ACTIONABLE !== "0");
     } catch {
       logger.error("FCM_SERVICE_ACCOUNT_JSON is not valid JSON; Android push stays off");
     }

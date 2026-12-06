@@ -14,7 +14,9 @@
 // Control endpoints for tests and screenshots (any host):
 //   GET  /__mock/state                    current scenario, devices, sessions
 //   POST /__mock/scenario?agent=<status>  running | sleeping | provisioning | none
-//   POST /__mock/reset                    forget sessions and devices
+//   POST /__mock/reset                    forget sessions, devices and approvals
+//   GET  /__mock/approvals                every approval request, with its decision and outcome
+//   GET  /__mock/approvals/<id>/push      the APNs payload for one (fresh action token), for simctl push
 //
 // Env: PORT (8787), MOCK_BASE (localhost), MOCK_AGENT (running), MOCK_SLUG (demo),
 //      MOCK_TOKEN_TTL seconds (3600), MOCK_WAKE_SECONDS (4), MOCK_PROVISION_SECONDS (8),
@@ -22,6 +24,7 @@
 
 import { createHash, randomBytes } from 'node:crypto'
 import { createServer } from 'node:http'
+import { approvalRoutes, mockApprovalControl, resetApprovals, userApprovalRoutes } from './approvals.mjs'
 
 const PORT = Number(process.env.PORT ?? 8787)
 const BASE = process.env.MOCK_BASE ?? 'localhost'
@@ -267,9 +270,14 @@ async function accounts(req, res, url) {
     return send(res, 200, page('Account', `<main><h1>Your account</h1><p class="muted">Plan: ${USER.plan}. (Mock page.)</p></main>`))
   }
 
+  // ---- Phone approvals: agent token and notification action token routes (approvals.mjs) ----
+  const helpers = { send, readBody, bearer }
+  if (await approvalRoutes(req, res, p, q, helpers)) return
+
   // ---- Vixi API (bearer) ----
   if (p.startsWith('/api/')) {
     if (!bearer(req)) return send(res, 401, { error: 'unauthorized' })
+    if (await userApprovalRoutes(req, res, p, helpers)) return
 
     if (p === '/api/me' && req.method === 'GET') return send(res, 200, USER)
 
@@ -466,7 +474,9 @@ const server = createServer(async (req, res) => {
       setScenario(agentParam)
       return send(res, 200, { agent: agentStatus() })
     }
+    if (mockApprovalControl(req, res, url.pathname, { send })) return
     if (url.pathname === '/__mock/reset' && req.method === 'POST') {
+      resetApprovals()
       for (const key of ['codes', 'accessTokens', 'webSessionTokens', 'devices']) state[key].clear()
       for (const key of ['refreshTokens', 'appSessions', 'agentSessions']) state[key].clear()
       USER.plan = process.env.MOCK_PLAN ?? 'free'

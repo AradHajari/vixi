@@ -220,3 +220,16 @@ class TestDuffel:
         client = mods.duffel.DuffelClient("bad", base_url=duffel_server.url)
         with pytest.raises(mods.duffel.DuffelError, match="refused the access token"):
             client.offer("off_0000AbCdEf")
+
+
+def test_purchases_ask_as_high_risk(plugin):
+    """A purchase is approved on the phone only with a hold and Face ID (``high_risk``)."""
+    asked = []
+
+    class Ctx:
+        def request_consent(self, message, description, **kwargs):
+            asked.append(kwargs)
+            return False
+
+    assert plugin.ask_user(Ctx())("Pay $42.00 at shop.test", "") is False
+    assert asked == [{"title": "Approve this purchase?", "high_risk": True}]

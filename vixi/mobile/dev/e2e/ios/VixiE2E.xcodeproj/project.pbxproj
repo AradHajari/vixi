@@ -1,0 +1,162 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		E2E0000000000000000000B1 /* PhoneApprovalsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2E0000000000000000000F1 /* PhoneApprovalsUITests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		E2E0000000000000000000F1 /* PhoneApprovalsUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneApprovalsUITests.swift; sourceTree = "<group>"; };
+		E2E0000000000000000000A1 /* VixiE2E.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = VixiE2E.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E2E0000000000000000000A2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		E2E0000000000000000000D0 = {
+			isa = PBXGroup;
+			children = (
+				E2E0000000000000000000D1 /* VixiE2E */,
+				E2E0000000000000000000D2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E2E0000000000000000000D1 /* VixiE2E */ = {
+			isa = PBXGroup;
+			children = (
+				E2E0000000000000000000F1 /* PhoneApprovalsUITests.swift */,
+			);
+			path = VixiE2E;
+			sourceTree = "<group>";
+		};
+		E2E0000000000000000000D2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E2E0000000000000000000A1 /* VixiE2E.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E2E0000000000000000000A3 /* VixiE2E */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E2E0000000000000000000A6 /* Build configuration list for PBXNativeTarget "VixiE2E" */;
+			buildPhases = (
+				E2E0000000000000000000A4 /* Sources */,
+				E2E0000000000000000000A2 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = VixiE2E;
+			productName = VixiE2E;
+			productReference = E2E0000000000000000000A1 /* VixiE2E.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E2E0000000000000000000A7 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+			};
+			buildConfigurationList = E2E0000000000000000000A5 /* Build configuration list for PBXProject "VixiE2E" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = E2E0000000000000000000D0;
+			productRefGroup = E2E0000000000000000000D2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E2E0000000000000000000A3 /* VixiE2E */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E2E0000000000000000000A4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E2E0000000000000000000B1 /* PhoneApprovalsUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		E2E0000000000000000000C1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				ONLY_ACTIVE_ARCH = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		E2E0000000000000000000C2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGNING_ALLOWED = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.tavix.vixi.e2e;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		E2E0000000000000000000A5 /* Build configuration list for PBXProject "VixiE2E" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E2E0000000000000000000C1 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E2E0000000000000000000A6 /* Build configuration list for PBXNativeTarget "VixiE2E" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E2E0000000000000000000C2 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E2E0000000000000000000A7 /* Project object */;
+}

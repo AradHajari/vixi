@@ -169,10 +169,13 @@ def notifier(plugin, push_mod, config, *, viewers=None, child=False, fork="", cl
 
 class TestRegister:
     def test_push_off_without_env(self, plugin):
+        """Without an instance token (a desktop-local agent) only the phone-approval hooks are installed:
+        no tool the agent could not use, and no "Vixi finished"."""
         ctx = MagicMock()
         plugin.register(ctx)
         ctx.register_tool.assert_not_called()
-        ctx.register_hook.assert_not_called()
+        hooks = {c.args[0] for c in ctx.register_hook.call_args_list}
+        assert hooks == {"on_human_input_request", "on_human_input_resolved"}
 
     def test_push_on_registers_tool_and_hooks(self, plugin, monkeypatch):
         monkeypatch.setenv("VIXI_API_URL", API)
@@ -184,11 +187,11 @@ class TestRegister:
         assert all(t["toolset"] == "vixi" for t in tools.values())
         assert tools["vixi_notify"]["schema"] is plugin.NOTIFY_SCHEMA
         hooks = {c.args[0] for c in ctx.register_hook.call_args_list}
-        assert hooks == {"on_human_input_request", "on_session_end"}
+        assert hooks == {"on_human_input_request", "on_human_input_resolved", "on_session_end"}
 
     def test_hook_names_are_valid_upstream_hooks(self, plugin):
         from hermes_cli.plugins import VALID_HOOKS
-        assert {"on_human_input_request", "on_session_end"} <= set(VALID_HOOKS)
+        assert {"on_human_input_request", "on_human_input_resolved", "on_session_end"} <= set(VALID_HOOKS)
 
     def test_manifest_matches_registration(self, plugin):
         from pathlib import Path
@@ -199,7 +202,7 @@ class TestRegister:
         assert manifest.name == "vixi-cloud"
         assert manifest.kind in ("", "standalone")  # a general plugin: opt-in via plugins.enabled
         assert manifest.provides_tools == ["vixi_notify", "vixi_location_reminder"]
-        assert set(manifest.provides_hooks) == {"on_human_input_request", "on_session_end"}
+        assert set(manifest.provides_hooks) == {"on_human_input_request", "on_human_input_resolved", "on_session_end"}
 
 
 class TestTool:
