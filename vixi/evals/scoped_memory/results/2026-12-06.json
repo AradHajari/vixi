@@ -1,5 +1,5 @@
 {
- "when": "2026-12-06T20:46:33+00:00",
+ "when": "2026-12-06T21:18:40+00:00",
  "probes": 24,
  "facts": 32,
  "tokens": "chars/4 approximation",
@@ -702,8 +702,8 @@
    "sensitive_exposure_rate_group": 0.0,
    "memory_tokens_per_call_mean": 352.3,
    "memory_tokens_unrelated_mean": 287.8,
-   "recall_latency_ms_p50": 0.193,
-   "recall_latency_ms_max": 0.947,
+   "recall_latency_ms_p50": 0.211,
+   "recall_latency_ms_max": 1.373,
    "refused_by_limit": 0,
    "by_category": {
     "alias": 1.0,
@@ -732,38 +732,34 @@
  "scale_latency": {
   "100": {
    "p50_ms": 0.05,
-   "max_ms": 0.5
+   "max_ms": 0.52
   },
   "1000": {
-   "p50_ms": 0.17,
-   "max_ms": 3.83
+   "p50_ms": 0.18,
+   "max_ms": 3.97
   },
   "5000": {
-   "p50_ms": 0.7,
-   "max_ms": 18.59
+   "p50_ms": 0.73,
+   "max_ms": 19.26
   }
  },
  "bench": {
   "longmemeval": {
    "n": 500,
-   "activation_rate": 0.028,
-   "recall_tokens_mean": 3.36,
-   "latency_ms_p50": 0.18,
+   "activation_rate": 0.016,
+   "recall_tokens_mean": 2.01,
+   "latency_ms_p50": 0.178,
    "by_scope_and_reason": {
-    "topic:cooking (mention)": 6,
-    "project:thesis (mention)": 3,
     "repo:github.com/acme/site (mention)": 3,
+    "project:thesis (mention)": 2,
     "topic:homelab (mention)": 1,
+    "topic:cooking (mention)": 1,
     "person:sam (related)": 1
    },
    "examples": [
     {
      "q": "How many projects have I been working on simultaneously, excluding my thesis?",
-     "recall": "ilot study.\n- Chapter 3 of the thesis is due January 15.\n- The thesis uses APA 7th edition citations.\n- Thesis figures are made with matplotlib using the 'paper' style.\n- Supervisor Dr. Okafor prefers PDFs over Word files.\n</memory-context>"
-    },
-    {
-     "q": "I was thinking of trying a new coffee creamer recipe. Any recommendations?",
-     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- The sourdough starter is fed at 09:00 with rye flour.\n- Partner is allergic to peanuts.\n</memory-context>"
+     "recall": "ilot study.\n- Chapter 3 of the thesis is due January 15.\n- Thesis figures are made with matplotlib using the 'paper' style.\n- The thesis uses APA 7th edition citations.\n- Supervisor Dr. Okafor prefers PDFs over Word files.\n</memory-context>"
     },
     {
      "q": "I'm trying to decide whether to buy a NAS device now or wait. What do you think?",
@@ -775,63 +771,58 @@
     },
     {
      "q": "I was going through our previous conversation about making a classic French omelette, and I wanted to confirm - how many eggs did you say we need for the recipe?",
-     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- The sourdough starter is fed at 09:00 with rye flour.\n- Partner is allergic to peanuts.\n</memory-context>"
+     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- Partner is allergic to peanuts.\n- The sourdough starter is fed at 09:00 with rye flour.\n</memory-context>"
     },
     {
      "q": "I'm going back to our previous conversation about music theory. You mentioned some online resources for learning music theory. Can you remind me of the website you recommended for free lessons and exercises?",
      "recall": "ithin the named scope only):\n[repo:github.com/acme/site · site — mention]\n- Site images must be WebP and under 200 KB.\n- Install dependencies with pnpm, never npm.\n- Deploys go out through Netlify when a PR merges to main.\n</memory-context>"
     },
     {
-     "q": "I'm looking back at our previous conversation about the Seco de Cordero recipe from Ancash. You mentioned using a light or medium-bodied beer, but I was wondering if you could remind me what type of beer you specifically recommended?",
-     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- The sourdough starter is fed at 09:00 with rye flour.\n- Partner is allergic to peanuts.\n</memory-context>"
+     "q": "What time do I stop checking work emails and messages?",
+     "recall": "s authoritative reference data — this is the agent's persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[person:sam — related]\n- Sam prefers Slack messages over email.\n</memory-context>"
     },
     {
-     "q": "What type of cocktail recipe did I try last weekend?",
-     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- The sourdough starter is fed at 09:00 with rye flour.\n- Partner is allergic to peanuts.\n</memory-context>"
+     "q": "How many days ago did I launch my website when I signed a contract with my first client?",
+     "recall": "ithin the named scope only):\n[repo:github.com/acme/site · site — mention]\n- Site images must be WebP and under 200 KB.\n- Install dependencies with pnpm, never npm.\n- Deploys go out through Netlify when a PR merges to main.\n</memory-context>"
+    },
+    {
+     "q": "At which university did I present a poster on my thesis research?",
+     "recall": "ilot study.\n- Chapter 3 of the thesis is due January 15.\n- Thesis figures are made with matplotlib using the 'paper' style.\n- The thesis uses APA 7th edition citations.\n- Supervisor Dr. Okafor prefers PDFs over Word files.\n</memory-context>"
     }
    ]
   },
   "locomo": {
    "n": 1986,
-   "activation_rate": 0.0584,
-   "recall_tokens_mean": 6.38,
+   "activation_rate": 0.003,
+   "recall_tokens_mean": 0.3,
    "latency_ms_p50": 0.176,
    "by_scope_and_reason": {
-    "person:sam (mention)": 98,
-    "topic:cooking (mention)": 19
+    "topic:cooking (mention)": 6
    },
    "examples": [
     {
-     "q": "When did Nate attend a cooking show?",
-     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- The sourdough starter is fed at 09:00 with rye flour.\n- Partner is allergic to peanuts.\n</memory-context>"
-    },
-    {
-     "q": "What are the main ingredients of the ice cream recipe shared by Nate?",
-     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- The sourdough starter is fed at 09:00 with rye flour.\n- Partner is allergic to peanuts.\n</memory-context>"
-    },
-    {
-     "q": "What recipe Nate offer to share with Joanna?",
-     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- The sourdough starter is fed at 09:00 with rye flour.\n- Partner is allergic to peanuts.\n</memory-context>"
-    },
-    {
      "q": "What did Joanna plan to do with the recipe Nate promised to share?",
-     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- The sourdough starter is fed at 09:00 with rye flour.\n- Partner is allergic to peanuts.\n</memory-context>"
+     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- Partner is allergic to peanuts.\n- The sourdough starter is fed at 09:00 with rye flour.\n</memory-context>"
     },
     {
      "q": "What is Nate's favorite dish from the cooking show he hosted?",
-     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- The sourdough starter is fed at 09:00 with rye flour.\n- Partner is allergic to peanuts.\n</memory-context>"
-    },
-    {
-     "q": "What are the main ingredients of the ice cream recipe shared by Joanna?",
-     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- The sourdough starter is fed at 09:00 with rye flour.\n- Partner is allergic to peanuts.\n</memory-context>"
+     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- Partner is allergic to peanuts.\n- The sourdough starter is fed at 09:00 with rye flour.\n</memory-context>"
     },
     {
      "q": "What is Joanna's favorite dish from the cooking show she hosted?",
-     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- The sourdough starter is fed at 09:00 with rye flour.\n- Partner is allergic to peanuts.\n</memory-context>"
+     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- Partner is allergic to peanuts.\n- The sourdough starter is fed at 09:00 with rye flour.\n</memory-context>"
     },
     {
-     "q": "How will John share the honey garlic chicken recipe with the other person?",
-     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- The sourdough starter is fed at 09:00 with rye flour.\n- Partner is allergic to peanuts.\n</memory-context>"
+     "q": "What did James learn to make in the cooking class besides omelette and meringue?",
+     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- Partner is allergic to peanuts.\n- The sourdough starter is fed at 09:00 with rye flour.\n</memory-context>"
+    },
+    {
+     "q": "What did James prepare for the first time in the cooking class?",
+     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- Partner is allergic to peanuts.\n- The sourdough starter is fed at 09:00 with rye flour.\n</memory-context>"
+    },
+    {
+     "q": "What did John prepare for the first time in the cooking class?",
+     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- Partner is allergic to peanuts.\n- The sourdough starter is fed at 09:00 with rye flour.\n</memory-context>"
     }
    ]
   }
