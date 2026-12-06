@@ -1,0 +1,3 @@
+# Root .gitignore patterns meant for upstream paths (images/, export*) must not hide Vixi sources.
+!images/
+!export*
