@@ -2279,8 +2279,8 @@ DEFAULT_CONFIG: dict[str, Any] = {
             "send": False,
             # Ingest endpoint (override for staging/local). Deliberately NOT env- overridable.
             # Non-HTTPS refused unless the host is localhost.
-            # Vixi: no default ingest (upstream sends to Nous); set one to send (vixi/UPSTREAM-EDITS.md).
-            "endpoint": "",
+            # Vixi: Vixi's own ingest, not Nous's (vixi/UPSTREAM-EDITS.md).
+            "endpoint": "https://app.tavix.dev/v1/telemetry",
         },
     },
 

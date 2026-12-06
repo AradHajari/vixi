@@ -25,6 +25,8 @@ const sharedSchema = z.object({
   /** Daily model allowance per plan in USD, e.g. "free=0.5,plus=5,pro=15". */
   VIXI_PLAN_DAILY_USD: optional,
   LOG_LEVEL: z.enum(["trace", "debug", "info", "warn", "error", "fatal"]).default("info"),
+  /** Private S3-compatible bucket for diagnostics bundles (R2; MinIO in dev). Off unless all four are set. */
+  R2_DIAGNOSTICS_BUCKET: optional,
 });
 
 const webSchema = sharedSchema.extend({
@@ -67,6 +69,14 @@ const webSchema = sharedSchema.extend({
   APNS_ENVIRONMENT: z.enum(["production", "sandbox"]).default("production"),
   /** FCM HTTP v1: the Firebase service account JSON. Off unless set. */
   FCM_SERVICE_ACCOUNT_JSON: optional,
+  /** Admin console (/admin): exact emails, comma-separated. Empty: nobody. */
+  VIXI_ADMIN_EMAILS: optional,
+  /** The provisioner's internal ops API (src/provisioner/ops-api.ts). */
+  VIXI_OPS_URL: z.string().url().default("http://provisioner:8090"),
+  /** Telegram "Create with QR": the manager bot (Bot Management Mode on in @BotFather). Off unless set. */
+  TELEGRAM_MANAGER_BOT_TOKEN: optional,
+  /** Bot API base (dev: the mock in compose.dev.yaml). */
+  TELEGRAM_API_URL: z.string().url().default("https://api.telegram.org"),
 });
 
 const provisionerSchema = sharedSchema.extend({
@@ -83,6 +93,8 @@ const provisionerSchema = sharedSchema.extend({
   VIXI_AGENT_CPUS: z.coerce.number().positive().default(1),
   VIXI_AGENT_PIDS_LIMIT: z.coerce.number().int().positive().default(512),
   VIXI_AGENT_PORT: z.coerce.number().int().positive().default(9120),
+  /** Port of the internal ops API the admin console calls (internal networks only). */
+  VIXI_OPS_PORT: z.coerce.number().int().positive().default(8090),
   /** Traefik settings for agent routers. */
   VIXI_TRAEFIK_ENTRYPOINT: z.string().default("websecure"),
   VIXI_TRAEFIK_CERTRESOLVER: optional,

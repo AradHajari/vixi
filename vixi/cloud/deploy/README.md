@@ -21,6 +21,7 @@ One Docker host runs everything: the accounts service (`app.<domain>`), the prov
 | `traefik` | `traefik:v3.8.0` | Sablier plugin `v1.6.0`; wildcard TLS via Cloudflare DNS |
 | `sablier` | `sablierapp/sablier:1.22.1` | Stops idle agents, wakes them on the next request, `vixi` theme |
 | `agent-firewall` | `vixi/agent-firewall` (alpine 3.22 + iptables) | Agents cannot reach each other (below) |
+| `monitor` | `vixi/monitor` (`vixi/cloud/monitor`, Node, no dependencies) | Uptime checks, history, alerts, `https://<domain>/status.json` ([Monitoring](#monitoring)) |
 | agents | `vixi/agent` | Built from upstream's Dockerfile plus `vixi/cloud/images/agent` |
 
 Networks: `vixi-edge` (Traefik, Sablier, web, provisioner), `vixi-db` (internal: Postgres and the
@@ -172,6 +173,135 @@ docker compose exec -T postgres pg_restore -U vixi -d vixi --clean --if-exists /
 file in a password manager: without `RESTIC_PASSWORD` the backups cannot be decrypted, and without
 `VIXI_ENCRYPTION_KEY` the model keys in a restored database cannot be read (they can be re-minted:
 the provisioner does that by itself when a key is unreadable).
+
+## Monitoring
+
+`monitor` (`vixi/cloud/monitor`) checks the service the way users reach it, keeps the history and
+alerts. Every `MONITOR_INTERVAL_S` (60 s):
+
+| Check | What | Up / degraded / down |
+|---|---|---|
+| `site` | `GET https://<domain>/` | 2xx; slower than 3 s is degraded |
+| `app` | `GET https://app.<domain>/api/health` (accounts web and its database) | same |
+| `models` | `GET https://models.<domain>/v1/models` without a key | LiteLLM's `401`: the public model route reaches the proxy. LiteLLM's own health routes are not public, and the monitor holds no model key |
+| `website-app`, `website-models` | `https://<domain>/healthz` and `/models/healthz`, the probes the original website's status page reads | only with `MONITOR_WEBSITE_HEALTH=true`, once that website and its routes are deployed |
+| `canary` | `GET <MONITOR_CANARY_URL>` every 45 min (`MONITOR_CANARY_INTERVAL_S`, longer than the 30 min idle timeout so the agent is asleep each time), through the real edge: a sleeping agent gets Sablier's waiting page until it is up | its JSON health answer within 60 s; slower is degraded; none within 120 s is down. Not checked while unset |
+| `cert-<host>` | TLS certificate of every https host above, hourly | more than 14 days left; less is degraded; expired is down |
+| `disk` | used space of `/data`, the monitor's named volume, which lives on Docker's data filesystem with the agent volumes and images (`MONITOR_DISK_PATHS` for more) | below 85 %, 85–95 % degraded, above down |
+| `memory` | host memory in use, `/proc/meminfo` (a container sees the host's) | below 90 %, 90–97 % degraded, above down |
+
+A check changes state after `MONITOR_FAIL_THRESHOLD` (2) failed rounds in a row, so one dropped
+request neither alerts nor shows on the status page. Then it alerts once, again if the severity
+changes or every `MONITOR_REALERT_HOURS` (6) while it stays bad, and sends an "ok again" on recovery.
+Results, incidents and alert state are in SQLite on the `vixi-monitor` volume, so a restart keeps
+them; results and closed incidents older than `MONITOR_RETENTION_DAYS` (30) are pruned.
+
+Alerts use the host's alert hook, the same file and messages as the Postgres backup alerts: in
+production `compose.hetzner.yaml` mounts `/etc/hermes/alerts.env` read-only (compose fails if it is
+missing) and the monitor reads it on each alert, so editing it needs no restart. Keys:
+`TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` (Telegram message `FAILED: <host> vixi <check> DOWN: <detail>`
+/ `OK: … ok again: …`) and/or `ALERT_WEBHOOK_URL` (+ `ALERT_WEBHOOK_TOKEN` as Bearer) receiving
+`{"probe":"uptime-<check>","kind":"down"|"recovered","detail":"…"}`. Without the file nothing is sent
+and the log says so.
+
+The public feed is `https://<domain>/status.json` (Traefik routes only that path on the apex, so it
+sits beside whatever serves the site; `Access-Control-Allow-Origin: *`, cached 30 s):
+
+```json
+{ "version": 1, "generatedAt": "…", "status": "up|degraded|down",
+  "checks": [{ "id": "app", "name": "Sign-in & account", "group": "service|infra", "status": "up",
+               "latencyMs": 42, "checkedAt": "…", "since": "…",
+               "uptime24h": 100, "uptime7d": 99.95, "uptime30d": 99.98, "detail": "HTTP 200" }],
+  "incidents": [{ "check": "app", "name": "…", "status": "down", "startedAt": "…", "endedAt": null }] }
+```
+
+`detail` and incidents are public for service checks only; certificates, disk and memory show their
+status alone, and the overall status counts a failing infrastructure check as degraded at most.
+`/status/full.json` (every detail) has no route: `docker compose exec monitor node -e
+"fetch('http://127.0.0.1:8080/status/full.json').then(r=>r.text()).then(console.log)"`. The website's
+existing `/healthz` and `/models/healthz` probes are untouched.
+
+Canary: create an ordinary account for it (for example `canary@tavix.dev`), open its agent once,
+then set `MONITOR_CANARY_URL=https://<its slug>.agents.<domain>/api/health` in `.env` and
+`docker compose up -d monitor`. Its agent sleeps between checks like any other, so each check is a
+real wake.
+
+Tests: `cd ../monitor && npm test` (rules, alerts, store, feed; no stack needed) and, on the local
+stack, `cd ../accounts && pnpm exec playwright test e2e/monitor.spec.ts`: the feed through the edge,
+a stopped target going down and back with webhook and Telegram alerts (to a test double, through
+`dev-monitor/alerts.env`), history across a monitor restart, the dev certificate's expiry, and the
+canary waking a stopped agent.
+
+## Admin console
+
+`https://app.<domain>/admin` is the operator console, in the accounts service:
+
+- **Health**: database, LiteLLM, Sablier and the provisioner (and Docker through it), job queue
+  depths, users per plan, agents per status.
+- **Users**: search by email, name, user id or agent slug; plan, verified, joined, agent and its
+  status, model spend today.
+- **Instances**: every agent; one agent's container state, CPU, memory, network, process count, the
+  last 100–1000 log lines, and **Wake**, **Sleep** and **Restart**.
+- **Plans**: the catalog as in effect (`VIXI_PLAN_DAILY_USD` and `VIXI_PLAN_MODELS` applied) with
+  users per plan.
+- **Model spend**: LiteLLM spend per user key, today (since the 00:00 UTC budget reset) and in
+  total.
+- **Diagnostics**: reports users sent, each at `/admin/diagnostics/<id>` (the `viewUrl` the
+  upload API returns) with the bundle's files rendered and a download link.
+- **Audit**: audit events, filtered by user (email or id) and action prefix.
+
+Access: set `VIXI_ADMIN_EMAILS` in `.env` to the exact account emails allowed in, comma-separated,
+then `docker compose up -d accounts-web`. The account must have a verified email. Anyone else,
+signed in, gets a 404 (pages and `/api/admin/*`); signed out, the sign-in page. Empty (the default)
+lets nobody in.
+
+Every wake, sleep and restart, and every diagnostics view or download, writes an `audit_event`
+(`admin.instance.*`, `admin.diagnostics.*`) against the user it touched, with the admin's id and
+email in `data`. Admin actions are `POST`s that must come from the console's own origin.
+
+Docker operations go through the provisioner's ops API (`src/provisioner/ops-api.ts`) on
+`provisioner:8090`: internal networks only (no published port, no Traefik labels), authorized by a
+bearer derived from `VIXI_ENCRYPTION_KEY` (nothing new to configure), and it acts only on containers
+labelled `vixi.managed=true` and named `vixi-agent-*`. The web service still has no Docker socket.
+**Wake** goes through Sablier exactly like a visit; **Sleep** stops the container, and Sablier leaves
+it stopped until the next visit or wake.
+
+Tests: `pnpm vitest run --project unit tests/unit/admin.test.ts tests/unit/ops-api.test.ts
+tests/unit/usage-meter.test.ts`, `TEST_DATABASE_URL=… pnpm vitest run --project integration
+tests/integration/admin.test.ts`, and on the local stack (with `VIXI_ADMIN_EMAILS=admin-e2e@example.com`
+in `.env`, and diagnostics storage configured for the last test) `pnpm exec playwright test
+e2e/admin.spec.ts`.
+
+The signed-in home page also shows each user their **allowance meter**: today's model spend against
+the plan's daily allowance, read from LiteLLM with the user's own key, and when it resets (00:00
+UTC). If LiteLLM is unreachable it says usage isn't available; the allowance still applies.
+
+## Services in place of Nous's
+
+Upstream's clients call three Nous services; in Vixi the same clients (unchanged UI and flows) call the accounts
+service instead (`VIXI_SWITCHES` `'vixi'` in `vixi/backend/switches.py` and `vixi/desktop/services.ts`; endpoints in
+vixi/CONTRACT.md "Vixi API").
+
+- **Telegram "Create with QR"** (`/v1/telegram/pairings`, `src/lib/telegram-pairing.ts`). The apps and `vixi
+  gateway setup` show a QR code for `t.me/newbot/<manager>/<suggested name>`; the person creates the bot in
+  Telegram, Telegram sends a `managed_bot` update to `/api/telegram/webhook`, and the install that started the
+  pairing polls and receives the new bot's token, fetched from Telegram (`getManagedBotToken`) at that moment.
+  Vixi stores no token; pairings are swept a day after they end. Set `TELEGRAM_MANAGER_BOT_TOKEN` to a bot with
+  **Bot Management Mode** on (@BotFather → the bot → Bot Settings); the webhook is registered on every start of
+  accounts-web. Unset, the apps fall back to the BotFather token form.
+- **Diagnostics** (`/api/diagnostics/*`, `src/lib/diagnostics.ts`). "Send diagnostics" in the desktop, `vixi
+  debug share --vixi` and `/debug vixi upload` send the client-redacted bundle, authenticated as the cloud agent
+  (instance token) or the signed-in account (OAuth bearer), to the private `R2_DIAGNOSTICS_BUCKET`. Staff read
+  it at `/admin/diagnostics/<id>`; the hourly `maintenance.sweep` job deletes reports and objects after 30 days,
+  and with the account. At most 20 a day per account, 32 MiB each.
+- **Usage stats** (`/v1/telemetry`, `src/lib/telemetry.ts`). Opt-in only ("Share with Vixi"); the apps send one
+  package a day. The service keeps daily totals per metric and dimension set (no install id) and package ids for
+  30 days to drop resends. Nothing to configure.
+
+Tests: `TEST_DATABASE_URL=… pnpm vitest run --project integration tests/integration/ops-services.test.ts`, and on
+the local stack (agent image built from this checkout) `pnpm exec playwright test e2e/ops-services.spec.ts`: an
+agent's own Python client pairs a bot through `telegram-mock`, uploads a diagnostics bundle to `dev-s3`, and sends
+a stats package (compose.dev.yaml runs both stand-ins).
 
 ## Upgrade
 

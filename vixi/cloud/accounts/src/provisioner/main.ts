@@ -4,8 +4,10 @@ import { createBoss, ensureQueues, QUEUES, type SyncJob, type TeamSkillsJob } fr
 import { logger as rootLogger } from "@/lib/logger";
 import { Backups } from "./backup";
 import { DockerRuntime } from "./docker";
+import { DockerAgentOps, startOpsApi } from "./ops-api";
 import { LiteLLMAdmin } from "@/lib/litellm";
 import { applyContainerEvent, reconcileAll } from "./reconcile";
+import { runSweep } from "./sweep";
 import { backupSettingsFromEnv, specSettingsFromEnv } from "./settings";
 import { syncUser, type SyncDeps } from "./sync";
 import { writeTeamSkills } from "./team-skills";
@@ -70,6 +72,11 @@ async function main(): Promise<void> {
   });
   await boss.schedule(QUEUES.reconcile, env.VIXI_RECONCILE_CRON);
 
+  await boss.work(QUEUES.sweep, async () => {
+    await runSweep({ db, log });
+  });
+  await boss.schedule(QUEUES.sweep, "7 * * * *");
+
   if (backups) {
     await boss.work(QUEUES.backup, async () => {
       await backups.runAll(db);
@@ -86,11 +93,14 @@ async function main(): Promise<void> {
   });
 
   await reconcileAll({ db, runtime, log, enqueue });
+  // Internal ops API for the admin console (logs, stats, restart, sleep).
+  const opsServer = startOpsApi(new DockerAgentOps(), env.VIXI_OPS_PORT, log);
   log.info("provisioner ready");
 
   const shutdown = async (signal: string) => {
     log.info({ signal }, "provisioner stopping");
     stopEvents();
+    opsServer.close();
     await boss.stop({ graceful: true, timeout: 30_000 });
     await closeDb();
     process.exit(0);

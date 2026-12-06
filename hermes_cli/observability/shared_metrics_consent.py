@@ -191,7 +191,8 @@ def offer_consent_before_chat(args: Any) -> None:
         logger.debug("shared-metrics offer skipped", exc_info=True)
 
 
-# Vixi (vixi/UPSTREAM-EDITS.md): no shared-metrics endpoint ships, so no surface offers to send.
-from vixi.backend.telemetry import offered_only_when_sendable as _vixi_offered_only_when_sendable
+# Vixi (vixi/UPSTREAM-EDITS.md): the stats go to Vixi's ingest; the offer says so, and shows only when they can be sent.
+from vixi.backend.telemetry import offered_only_when_sendable as _vixi_offered_only_when_sendable, vixi_offer_copy as _vixi_offer_copy
 
 consent_state = _vixi_offered_only_when_sendable(consent_state)
+_vixi_offer_copy(globals())

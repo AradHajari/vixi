@@ -27,6 +27,13 @@ x-accounts-env: &accounts-env
   LITELLM_URL: http://litellm:4000
   LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?set LITELLM_MASTER_KEY}
   VIXI_AGENT_SESSION_DURATION: ${VIXI_AGENT_SESSION_DURATION:-30m}
+  # Object storage (Cloudflare R2): share links and diagnostics bundles, each in its own bucket.
+  R2_ENDPOINT: ${R2_ENDPOINT:-}
+  R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:-}
+  R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:-}
+  # Diagnostics ("Send diagnostics", `vixi debug share --vixi`): a private bucket, read only through /admin,
+  # deleted after 30 days. Unset: uploads answer 503.
+  R2_DIAGNOSTICS_BUCKET: ${R2_DIAGNOSTICS_BUCKET:-}
 
 services:
   postgres:
@@ -108,11 +115,15 @@ services:
       APNS_PRIVATE_KEY: ${APNS_PRIVATE_KEY:-}
       APNS_ENVIRONMENT: ${APNS_ENVIRONMENT:-production}
       FCM_SERVICE_ACCOUNT_JSON: ${FCM_SERVICE_ACCOUNT_JSON:-}
+      # Admin console (/admin): exact emails; the provisioner's ops API is internal (no port, no labels).
+      VIXI_ADMIN_EMAILS: ${VIXI_ADMIN_EMAILS:-}
+      VIXI_OPS_URL: http://provisioner:8090
+      # Telegram "Create with QR": the manager bot (Bot Management Mode on in @BotFather). Unset: 503, and the
+      # apps fall back to the BotFather token form.
+      TELEGRAM_MANAGER_BOT_TOKEN: ${TELEGRAM_MANAGER_BOT_TOKEN:-}
+      TELEGRAM_API_URL: ${TELEGRAM_API_URL:-https://api.telegram.org}
       # Share links (/s/<token>): an R2 bucket in production, else the volume below.
-      R2_ENDPOINT: ${R2_ENDPOINT:-}
       R2_SHARES_BUCKET: ${R2_SHARES_BUCKET:-}
-      R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:-}
-      R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:-}
       VIXI_SHARES_DIR: ${VIXI_SHARES_DIR:-/data/shares}
     volumes:
       - shares:/data/shares
@@ -299,6 +310,47 @@ services:
       start_period: 5s
     security_opt: ["no-new-privileges:true"]
 
+  # Uptime monitor (README.md "Monitoring"): checks the public hosts as users reach them, a canary
+  # agent wake, certificate expiry, disk and memory; keeps 30 days of history; alerts through the
+  # host's alert hook file (ALERTS_ENV); serves the public feed at https://<domain>/status.json.
+  # Only the edge network: it needs the internet and Traefik, nothing else.
+  monitor:
+    image: vixi/monitor:${VIXI_IMAGE_TAG:-dev}
+    build: { context: ../monitor }
+    restart: unless-stopped
+    environment:
+      VIXI_DOMAIN: ${VIXI_DOMAIN}
+      MONITOR_CHECKS: ${MONITOR_CHECKS:-}
+      MONITOR_EXTRA_CHECKS: ${MONITOR_EXTRA_CHECKS:-}
+      MONITOR_WEBSITE_HEALTH: ${MONITOR_WEBSITE_HEALTH:-false}
+      MONITOR_CANARY_URL: ${MONITOR_CANARY_URL:-}
+      MONITOR_CANARY_INTERVAL_S: ${MONITOR_CANARY_INTERVAL_S:-2700}
+      MONITOR_INTERVAL_S: ${MONITOR_INTERVAL_S:-60}
+      MONITOR_FAIL_THRESHOLD: ${MONITOR_FAIL_THRESHOLD:-2}
+      MONITOR_REALERT_HOURS: ${MONITOR_REALERT_HOURS:-6}
+      MONITOR_RETENTION_DAYS: ${MONITOR_RETENTION_DAYS:-30}
+      ALERTS_ENV: ${MONITOR_ALERTS_ENV:-}
+      ALERT_HOST: ${ALERT_HOST:-}
+    volumes:
+      # Also what the disk check measures: named volumes live on Docker's data filesystem, where
+      # agent volumes and images fill up first.
+      - monitor:/data
+    networks: [edge]
+    read_only: true
+    tmpfs: ["/tmp"]
+    user: "0:0"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: vixi-edge
+      # Only the feed is public; /status/full.json (every detail) stays on the internal network.
+      traefik.http.routers.vixi-status.rule: Host(`${VIXI_DOMAIN}`) && Path(`/status.json`)
+      traefik.http.routers.vixi-status.priority: "300"
+      traefik.http.routers.vixi-status.entrypoints: websecure
+      traefik.http.routers.vixi-status.tls: "true"
+      traefik.http.services.vixi-status.loadbalancer.server.port: "8080"
+
   # ---- images (docker compose --profile build build) ----
   hermes-base:
     profiles: [build]
@@ -333,4 +385,5 @@ volumes:
   traefik-acme: { name: vixi-traefik-acme }
   traefik-plugins: { name: vixi-traefik-plugins }
   sablier: { name: vixi-sablier }
+  monitor: { name: vixi-monitor }
   shares: { name: vixi-shares }

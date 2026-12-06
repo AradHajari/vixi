@@ -66,7 +66,7 @@ Examples:
     debug_parser.set_defaults(func=cmd_debug)
 
 
-# Vixi: `--nous` (an upload to Nous diagnostics storage) is off and leaves --help (vixi/backend/diagnostics.py).
+# Vixi: `--vixi` (the private upload, to Vixi) replaces `--nous` in --help (vixi/backend/diagnostics.py).
 from vixi.backend.diagnostics import without_nous_help as _vixi_without_nous_help
 
 build_debug_parser = _vixi_without_nous_help(build_debug_parser)

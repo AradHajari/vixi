@@ -24,6 +24,23 @@ services:
   traefik: { runtime: runc }
   sablier: { runtime: runc }
   agent-firewall: { runtime: runc }
+  # Alerts go through the host's existing alert hook. The file is mounted, never copied: the monitor
+  # reads it on each alert, so an edit applies without a restart. `create_host_path: false` makes
+  # `up` fail if it is missing instead of Docker creating an empty directory in its place;
+  # DAC_READ_SEARCH lets the capability-less root read it whatever its owner and mode.
+  monitor:
+    runtime: runc
+    environment:
+      ALERTS_ENV: /run/vixi/alerts.env
+    volumes:
+      - type: bind
+        source: /etc/hermes/alerts.env
+        target: /run/vixi/alerts.env
+        read_only: true
+        bind: { create_host_path: false }
+    cap_add: [DAC_READ_SEARCH]
+    labels:
+      traefik.http.routers.vixi-status.tls.certresolver: cf
 
   # The newer site (vixi/site): static export behind nginx. On tavix.dev it serves only the paths the original
   # site (`website`, below) doesn't have and the products link to (vixi/CONTRACT.md, "Who serves tavix.dev"): the

@@ -59,11 +59,16 @@ export const VIXI_PROVIDER_ID = 'vixi'
 export const VIXI_PROVIDER_NAME = 'Vixi'
 
 /**
- * Upstream surfaces Vixi turns off. Each is checked where the surface renders; `true` restores upstream's
- * behaviour, so a switch can be reopened in one place. The backend reads the same names from
- * vixi/backend/switches.py (services.test.mjs keeps the two equal).
+ * Upstream Nous surfaces Vixi turns off or serves itself. Each is checked where the surface renders: `false`
+ * keeps it off, `'vixi'` shows upstream's surface backed by Vixi's own service (same client, Vixi's endpoint and
+ * copy), `true` restores upstream's Nous service, so a switch can be changed in one place. The backend reads the
+ * same names from vixi/backend/switches.py (services.test.mjs keeps the two equal).
  */
-export const VIXI_SWITCHES = Object.freeze({
+export type VixiSwitch = boolean | 'vixi'
+
+const switches = <K extends string>(values: Record<K, VixiSwitch>): Readonly<Record<K, VixiSwitch>> => Object.freeze(values)
+
+export const VIXI_SWITCHES = switches({
   /** Nous's billing page in Settings (replaced by the Vixi Account page). */
   nousBilling: false,
   /** Hermes Cloud discovery through Nous Portal cookies (replaced by Vixi Cloud). */
@@ -75,15 +80,18 @@ export const VIXI_SWITCHES = Object.freeze({
    * tools run against Vixi's own broker on the account host (vixi/backend/connectors.py).
    */
   nousConnectors: false,
-  /** "Send diagnostics to Nous" upload (local save and copy stay), and `hermes debug share --nous`. */
-  nousDiagnosticsUpload: false,
-  /** Shared-metrics consent strip and transmission to Nous's telemetry endpoint. */
-  nousTelemetry: false,
   /**
-   * Telegram "Create with QR": Nous's pairing service creates the bot and hands its token back through
-   * Nous. The manual BotFather token flow stays.
+   * "Send diagnostics" and `hermes debug share --nous`: the redacted bundle goes to Vixi's private diagnostics
+   * storage (staff-only, 30 days; vixi/backend/diagnostics.py), not Nous's.
    */
-  nousTelegramSetup: false,
+  nousDiagnosticsUpload: 'vixi',
+  /** Opt-in shared metrics: sent to Vixi's ingest (app.tavix.dev/v1/telemetry), not Nous's. */
+  nousTelemetry: 'vixi',
+  /**
+   * Telegram "Create with QR": Vixi's pairing service (vixi/cloud/accounts) creates the bot and hands its token
+   * only to the install that asked, storing none. The manual BotFather token flow stays.
+   */
+  nousTelegramSetup: 'vixi',
   /** "Solstice" Gemini account sign-in: Nous's portal brokers the Google token exchange. Gemini by API key stays. */
   nousGeminiAccount: false,
   /**

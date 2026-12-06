@@ -497,10 +497,13 @@ def _reset_foreground_exit_fence():
         fg._exit_fenced = False
 
 
+VIXI_TELEMETRY_ENDPOINT = "https://app.tavix.dev/v1/telemetry"
+
+
 @pytest.fixture(autouse=True)
 def _upstream_nous_defaults(request, monkeypatch):
-    """Vixi ships ``nous.guest: false`` (no Nous free tier) and no shared-metrics endpoint (so send
-    consent sends nothing, connector correlation ids included); upstream's tests are written against
+    """Vixi ships ``nous.guest: false`` (no Nous free tier) and Vixi's shared-metrics endpoint
+    (app.tavix.dev); upstream's tests are written against
     its defaults, so they run with them (the external network fence still applies). Every
     ``tests/vixi_*`` directory keeps the shipped defaults (vixi/UPSTREAM-EDITS.md)."""
     if "/tests/vixi_" in str(request.node.path).replace("\\", "/"):
@@ -511,7 +514,7 @@ def _upstream_nous_defaults(request, monkeypatch):
     monkeypatch.setitem(DEFAULT_CONFIG["nous"], "guest", True)
     monkeypatch.setitem(DEFAULT_CONFIG["telemetry"]["shared_metrics"], "endpoint", upstream_endpoint)
     monkeypatch.setattr(shared_metrics_send_config, "DEFAULT_ENDPOINT", upstream_endpoint)
-    if request.module is not None and vars(request.module).get("DEFAULT_ENDPOINT") == "":  # imported by name
+    if request.module is not None and vars(request.module).get("DEFAULT_ENDPOINT") == VIXI_TELEMETRY_ENDPOINT:  # imported by name
         monkeypatch.setattr(request.module, "DEFAULT_ENDPOINT", upstream_endpoint)
     # Nous surfaces Vixi switches off (vixi/backend/switches.py) and Remote Config's default plane.
     from vixi.backend import switches

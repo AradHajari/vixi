@@ -7,6 +7,9 @@
     "its 'python' part for Python log lines only (the renderer's Nous rules run first in Electron main)."
   ],
   "renamed": [
+    ["Shared metrics are bounded counters. Sharing sends them to Nous once a day.", "Shared metrics are bounded counters. Sharing sends them to Vixi once a day."],
+    ["files, paths, setting values or error text. Sharing sends them to Nous once a\nday.", "files, paths, setting values or error text. Sharing sends them to Vixi once a\nday."],
+    ["Shared metrics sent to Nous once a day. Change it any time with `hermes setup telemetry`.", "Shared metrics sent to Vixi once a day. Change it any time with `vixi setup telemetry`."],
     ["Welcome to Hermes", "Welcome to Vixi"],
     ["Hermes Agent is ready", "Vixi is ready"],
     ["Quit Hermes Desktop", "Quit Vixi"],
@@ -57,17 +60,26 @@
     "_comment": "Nous's account, portal and services are Vixi's in the renderer (main's P0b decision).",
     "renamed": [
       ["Sign in with a Nous account", "Sign in with a Vixi account"],
-      ["Share with Nous", "Share with your configured endpoint"],
-      ["If you share, Hermes sends stats to Nous once a day with a random ID for this profile.", "If you share, Vixi sends stats to your configured endpoint once a day with a random ID for this profile."],
-      ["Shared metrics are bounded counters. Sharing sends them to Nous once a day.", "Shared metrics are bounded counters. Sharing sends them to your configured endpoint once a day."],
-      ["Mit Nous teilen", "Mit Ihrem konfigurierten Endpunkt teilen"],
-      ["Partager avec Nous", "Partager avec votre point de terminaison configuré"],
-      ["Compartir con Nous", "Compartir con tu endpoint configurado"],
-      ["Nous と共有する", "設定済みのエンドポイントと共有する"],
-      ["分享给 Nous", "分享给你配置的端点"],
-      ["與 Nous 分享", "與你設定的端點分享"],
-      ["Делиться с Nous", "Делиться с вашим настроенным адресом"],
-      ["المشاركة مع Nous", "المشاركة مع نقطة النهاية التي أعددتها"],
+      ["Share with Nous", "Share with Vixi"],
+      ["Share usage stats with Nous", "Share usage stats with Vixi"],
+      ["If you share, Hermes sends stats to Nous once a day with a random ID for this profile.", "If you share, Vixi sends stats to the Vixi team once a day with a random ID for this profile."],
+      ["Mit Nous teilen", "Mit Vixi teilen"],
+      ["sendet Hermes Statistiken einmal täglich mit einer zufälligen ID für dieses Profil an Nous.", "sendet Vixi Statistiken einmal täglich mit einer zufälligen ID für dieses Profil an das Vixi-Team."],
+      ["Partager avec Nous", "Partager avec Vixi"],
+      ["Si vous partagez, Hermes envoie les statistiques à Nous une fois par jour", "Si vous partagez, Vixi envoie les statistiques à l’équipe Vixi une fois par jour"],
+      ["Compartir con Nous", "Compartir con Vixi"],
+      ["Nous と共有する", "Vixi と共有する"],
+      ["分享给 Nous", "分享给 Vixi"],
+      ["每天向 Nous 发送一次统计数据", "每天向 Vixi 团队发送一次统计数据"],
+      ["與 Nous 分享", "與 Vixi 分享"],
+      ["Делиться с Nous", "Делиться с Vixi"],
+      ["المشاركة مع Nous", "المشاركة مع Vixi"],
+      ["Send diagnostics to Nous", "Send diagnostics to Vixi"],
+      ["This uploads a debug bundle to Nous-internal storage (not a public paste). Secrets are redacted before upload. The bundle is viewable only by Nous staff and allowlisted Discord moderators, and auto-deletes after 14 days.", "This uploads a debug bundle to private Vixi storage (not a public paste). Secrets are redacted before upload. The bundle is viewable only by Vixi staff, and is deleted after 30 days."],
+      ["Damit laden Sie ein Debug-Paket in den internen Nous-Speicher hoch. Das Paket ist nur für Nous-Mitarbeitende und freigeschaltete Discord-Moderatoren einsehbar und wird nach 14 Tagen automatisch gelöscht.", "Damit laden Sie ein Debug-Paket in den internen Vixi-Speicher hoch. Das Paket ist nur für Vixi-Mitarbeitende einsehbar und wird nach 30 Tagen automatisch gelöscht."],
+      ["仅 Nous 员工与获准的 Discord 版主可查看，14 天后自动删除。", "仅 Vixi 员工可查看，30 天后自动删除。"],
+      ["閲覧できるのは Nous スタッフと許可された Discord モデレーターのみで、14 日後に自動削除されます。", "閲覧できるのは Vixi スタッフのみで、30 日後に自動削除されます。"],
+      ["You can also run `hermes debug share --nous` from a terminal, or `hermes debug share --local` to print the report without uploading.", "You can also run `vixi debug share --vixi` from a terminal, or `vixi debug share --local` to print the report without uploading."],
       ["Curated, Nous-reviewed plugins pinned to exact commits.", "Curated, upstream-reviewed plugins pinned to exact commits."],
       ["来自 Nous 和社区的插件", "来自 Vixi 和社区的插件"],
       ["One account for Hermes and Nous", "One account for Vixi"],
@@ -157,26 +169,6 @@
         "subscription.overview.noPortalUrl",
         "No portal URL available — manage your subscription on the Nous portal.",
         "No portal URL available — manage your subscription on the Nous Portal."
-      ],
-      [
-        "sendDiagnostics.title",
-        "Send diagnostics to Nous",
-        "Send diagnostics to Nous Portal"
-      ],
-      [
-        "sendDiagnostics.privacyNotice",
-        "This uploads a debug bundle to Nous-internal storage (not a public paste). It includes full agent, Hermes service, and desktop logs. The bundle is viewable only by Nous staff.",
-        "This uploads a debug bundle to Nous Portal's internal storage (not a public paste). It includes full agent, Vixi service, and desktop logs. The bundle is viewable only by Nous Portal staff."
-      ],
-      [
-        "sendDiagnostics.privacyNotice",
-        "Damit laden Sie ein Debug-Paket in den internen Nous-Speicher hoch. Nur für Nous-Mitarbeitende.",
-        "Damit laden Sie ein Debug-Paket in den internen Nous-Portal-Speicher hoch. Nur für Nous-Portal-Mitarbeitende."
-      ],
-      [
-        "sendDiagnostics.privacyNotice",
-        "仅 Nous 员工可查看",
-        "仅 Nous Portal 员工可查看"
       ]
     ],
     "outside": [

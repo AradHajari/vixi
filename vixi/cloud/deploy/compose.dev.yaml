@@ -9,6 +9,7 @@
 #   (mounted read-only) because the upstream OIDC provider refuses plain-http issuers.
 # - LiteLLM uses config.mock.yaml: canned replies, no provider keys.
 # - Mail goes to the accounts-web log (no RESEND_API_KEY).
+# - Diagnostics bundles go to a local S3 (dev-s3); Telegram "Create with QR" talks to telegram-mock.
 # - App connections offer a "Mock App" backed by mock-oauth (an OAuth provider and API in memory,
 #   ./mock-oauth/server.mjs); the browser reaches its consent page on http://127.0.0.1:9400.
 
@@ -35,6 +36,12 @@ services:
       CONNECTORS_MOCK_PUBLIC_URL: http://127.0.0.1:9400
       CONNECTORS_MOCK_CLIENT_ID: vixi-dev
       CONNECTORS_MOCK_CLIENT_SECRET: vixi-dev-secret
+      R2_ENDPOINT: http://dev-s3:4566
+      R2_ACCESS_KEY_ID: dev
+      R2_SECRET_ACCESS_KEY: dev-secret
+      R2_DIAGNOSTICS_BUCKET: vixi-diagnostics
+      TELEGRAM_MANAGER_BOT_TOKEN: 6000000001:dev-manager-token
+      TELEGRAM_API_URL: http://telegram-mock:8081
 
   traefik:
     command:
@@ -71,3 +78,49 @@ services:
   provisioner:
     environment:
       VIXI_AGENT_CA_BUNDLE_HOST_PATH: ${VIXI_AGENT_CA_BUNDLE_HOST_PATH:?run scripts/dev-ca.sh first}
+      # The hourly sweep deletes expired diagnostics bundles.
+      R2_ENDPOINT: http://dev-s3:4566
+      R2_ACCESS_KEY_ID: dev
+      R2_SECRET_ACCESS_KEY: dev-secret
+      R2_DIAGNOSTICS_BUCKET: vixi-diagnostics
+
+  # *.localhost names resolve to the container itself, so every check connects to Traefik on the edge
+  # network (keeping the name for TLS and routing) and trusts the dev CA. No site on localhost: the
+  # checks are the accounts app and the model proxy. Alerts: ./dev-monitor/alerts.env (git-ignored;
+  # the e2e test writes it), the same format as production's /etc/hermes/alerts.env.
+  monitor:
+    environment:
+      MONITOR_CHECKS: ${MONITOR_CHECKS:-app=https://app.localhost:8443/api/health,models=https://models.localhost:8443/v1/models=401}
+      MONITOR_INTERVAL_S: ${MONITOR_INTERVAL_S:-15}
+      MONITOR_CERT_INTERVAL_S: "60"
+      MONITOR_RESOLVE_VIA: traefik
+      NODE_EXTRA_CA_CERTS: /certs/ca.pem
+      ALERTS_ENV: /alerts/alerts.env
+    volumes:
+      - ./dev-ca/ca.pem:/certs/ca.pem:ro
+      - ./dev-monitor:/alerts:ro
+
+  # Diagnostics bundles go to a local S3 (production: a private R2 bucket). The bucket is made at start.
+  dev-s3:
+    image: localstack/localstack:3.8
+    restart: unless-stopped
+    environment:
+      SERVICES: s3
+    volumes:
+      - ./dev/s3-init.sh:/etc/localstack/init/ready.d/vixi-diagnostics.sh:ro
+    networks: [db]
+
+  # The Telegram Bot API for "Create with QR" (dev/telegram-mock.mjs): the manager bot's calls, and a control API
+  # on 127.0.0.1:18081 that plays the person creating the bot in Telegram (delivers the webhook through Traefik).
+  telegram-mock:
+    image: node:26-trixie-slim
+    restart: unless-stopped
+    command: ["node", "/mock/telegram-mock.mjs"]
+    environment:
+      NODE_EXTRA_CA_CERTS: /certs/ca.pem
+    volumes:
+      - ./dev/telegram-mock.mjs:/mock/telegram-mock.mjs:ro
+      - ./dev-ca/ca.pem:/certs/ca.pem:ro
+    ports:
+      - "127.0.0.1:18081:8081"
+    networks: [edge]
