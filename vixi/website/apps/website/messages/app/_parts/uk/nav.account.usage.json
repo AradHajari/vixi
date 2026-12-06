@@ -1,0 +1,12 @@
+{
+  "title": "Використання",
+  "window5h": "5 годин",
+  "window7d": "7 днів",
+  "window30d": "30 днів",
+  "windowDay": "сьогодні",
+  "windowOther": "ліміт",
+  "notReported": "Немає даних",
+  "used": "Використано {pct}% ліміту ({window})",
+  "resetsIn": "оновиться через {when}",
+  "resetsAt": "оновиться {when}"
+}

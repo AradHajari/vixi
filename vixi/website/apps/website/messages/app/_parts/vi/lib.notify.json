@@ -1,0 +1,9 @@
+{
+  "yourChat": "Cuộc trò chuyện của bạn",
+  "needsInput": "“{name}” cần bạn phản hồi",
+  "done": "“{name}” đã xong",
+  "failed": "“{name}” đã dừng do gặp lỗi",
+  "helperApproval": "Một trợ thủ cần bạn đồng ý để tiếp tục.",
+  "helperQuestion": "Một trợ thủ có câu hỏi cho bạn.",
+  "needsOk": "\"{name}\" cần bạn đồng ý để tiếp tục"
+}

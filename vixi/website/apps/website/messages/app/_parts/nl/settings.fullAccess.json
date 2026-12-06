@@ -1,0 +1,6 @@
+{
+  "title": "Volledige toegang",
+  "label": "Volledige toegang tot deze computer",
+  "hint": "Vixi werkt alleen in de mappen die je toestaat. Zet aan zodat Vixi elk commando kan uitvoeren en bij elk bestand kan waar jij bij kunt, inclusief je sleutelhanger en SSH-sleutels.",
+  "onHint": "Aan. Vixi kan elk commando uitvoeren en bij elk bestand op deze computer. Zet uit om het te beperken tot de toegestane mappen."
+}

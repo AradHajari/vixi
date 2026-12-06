@@ -1,0 +1,234 @@
+{
+  "loading": "読み込み中",
+  "working": "作業中",
+  "copyLabel": "{label}をコピー",
+  "time": {
+    "never": "なし",
+    "justNow": "たった今",
+    "minAgo": "{n, plural, other {#分前}}",
+    "hoursAgo": "{n, plural, other {#時間前}}",
+    "yesterday": "昨日",
+    "daysAgo": "{n, plural, other {#日前}}",
+    "now": "今",
+    "inMin": "{n, plural, other {#分後}}",
+    "inHours": "{n, plural, other {#時間後}}",
+    "tomorrow": "明日",
+    "inDays": "{n, plural, other {#日後}}"
+  },
+  "role": {
+    "owner": "オーナー",
+    "admin": "管理者",
+    "security_admin": "セキュリティ管理者",
+    "billing_admin": "課金管理者",
+    "member": "メンバー",
+    "guest": "ゲスト",
+    "viewer": "閲覧者",
+    "school_admin": "学校管理者",
+    "teacher": "教師",
+    "student": "生徒",
+    "guardian": "保護者"
+  },
+  "provider": {
+    "upload": "アップロード",
+    "web": "Webページ",
+    "meeting": "会議メモ"
+  },
+  "classification": {
+    "public": "公開",
+    "internal": "社内",
+    "confidential": "機密",
+    "restricted": "制限付き"
+  },
+  "risk": {
+    "title": "リスク",
+    "chipTitle": "{label}: {word}",
+    "chipLabel": "{label}:",
+    "reversibility": {
+      "label": "取り消しやすさ",
+      "words": [
+        "読み取りのみ",
+        "簡単に元に戻せる",
+        "元に戻しにくい",
+        "元に戻せない"
+      ]
+    },
+    "money": {
+      "label": "金額",
+      "words": [
+        "お金なし",
+        "$50未満",
+        "$500未満",
+        "$500以上"
+      ]
+    },
+    "reach": {
+      "label": "影響範囲",
+      "words": [
+        "自分だけ",
+        "チーム",
+        "会社全体",
+        "社外"
+      ]
+    },
+    "sensitivity": {
+      "label": "機密度",
+      "words": [
+        "公開",
+        "社内",
+        "機密",
+        "制限付き"
+      ]
+    }
+  },
+  "data": {
+    "screenshot": "スクリーンショット",
+    "run": {
+      "queued": "待機中",
+      "running": "実行中",
+      "waiting": "待機中",
+      "succeeded": "成功",
+      "failed": "失敗",
+      "cancelled": "キャンセル済み",
+      "refused": "拒否"
+    },
+    "trigger": {
+      "manual": "手動で開始したとき",
+      "schedule": "スケジュール({cron})",
+      "email": "メールが届いたとき",
+      "slack": "Slackの{event}があったとき",
+      "slackDefaultEvent": "メッセージ",
+      "webhook": "Webhookが呼ばれたとき",
+      "event": "{source}が{event}を送信したとき",
+      "file": "ファイルが追加されたとき"
+    },
+    "flow": {
+      "get": "{source}を取得",
+      "approves": "{approver}が承認",
+      "if": "{cond}の場合",
+      "notify": "{channel}に通知"
+    },
+    "source": {
+      "uploaded": "アップロードしたファイル",
+      "folders": "{provider}: {count, plural, other {#個のフォルダ}}",
+      "files": "{provider}: {count, plural, other {#個のファイル}}",
+      "channels": "{provider}: {count, plural, other {#個のチャンネル}}"
+    },
+    "verb": {
+      "send": "送信",
+      "post": "投稿",
+      "reply": "返信",
+      "pay_bill": "支払い",
+      "pay": "支払い",
+      "submit_form": "フォームを送信",
+      "create_bill": "請求書を作成",
+      "fill": "フォームに入力",
+      "update_deal": "取引を更新",
+      "delete": "削除",
+      "share_public": "公開で共有",
+      "continue": "ワークフローを続行"
+    },
+    "toolWithApp": "{verb}({app})",
+    "thePayee": "支払先",
+    "payTitle": "{payee}に{amount}を支払う",
+    "toolTarget": "{verb} → {target}",
+    "runLabel": {
+      "workflow": "ワークフローの実行",
+      "task": "タスク",
+      "chat": "チャット",
+      "request": "リクエスト"
+    },
+    "action": {
+      "org_create": "組織を作成しました",
+      "org_update": "組織の設定を変更しました",
+      "org_invite": "メンバーを招待しました",
+      "org_invite_accept": "参加しました",
+      "org_invite_revoke": "招待を取り消しました",
+      "org_member_update": "メンバーを変更しました",
+      "org_member_offboard": "メンバーを削除しました",
+      "org_group_create": "グループを作成しました",
+      "org_group_update": "グループの名前を変更しました",
+      "org_group_delete": "グループを削除しました",
+      "org_group_members": "グループのメンバーを変更しました",
+      "org_domain_add": "ドメインを追加しました",
+      "org_domain_verify": "ドメインを確認しました",
+      "org_sso_update": "シングルサインオンを変更しました",
+      "org_sso_delete": "シングルサインオンをオフにしました",
+      "org_scim_token_rotate": "SCIMトークンをローテーションしました",
+      "org_scim_token_revoke": "SCIMトークンを取り消しました",
+      "org_billing_seats": "席数を変更しました",
+      "space_create": "スペースを作成しました",
+      "space_update": "スペースを変更しました",
+      "space_members": "スペースを見られる人を変更しました",
+      "knowledge_source_create": "ソースを接続しました",
+      "knowledge_source_delete": "ソースを削除しました",
+      "knowledge_upload": "ファイルをアップロードしました",
+      "knowledge_document_delete": "ファイルを削除しました",
+      "knowledge_search": "社内ナレッジを検索しました",
+      "knowledge_answer": "質問しました",
+      "knowledge_access_request": "ドキュメントへのアクセスをリクエストしました",
+      "knowledge_access_approve": "ドキュメントを共有しました",
+      "knowledge_access_deny": "アクセスリクエストを断りました",
+      "knowledge_answer_verify": "回答を確認しました",
+      "knowledge_memory_delete": "メモリを削除しました",
+      "agent_create": "チームメイトを作成しました",
+      "agent_update": "チームメイトを変更しました",
+      "agent_stage": "チームメイトのステージを変更しました",
+      "agent_stage_override": "チームメイトを昇格しました(上書き)",
+      "agent_retire": "チームメイトを引退させました",
+      "agent_propose": "操作を提案しました",
+      "agent_proposal_accept": "提案を承認しました",
+      "agent_proposal_reject": "提案を却下しました",
+      "agent_report": "オーナーに報告しました",
+      "agent_escalation": "オーナーにエスカレーションしました",
+      "agent_budget_paused": "予算に達して一時停止しました",
+      "delegation_grant": "ツールを委任しました",
+      "delegation_revoke": "委任を取り消しました",
+      "policy_update": "ポリシーを変更しました",
+      "policy_deny": "ポリシーによりブロックされました",
+      "policy_approve": "承認が必要でした",
+      "policy_propose": "提案しました(シャドウモード)",
+      "approval_request": "承認をリクエストしました",
+      "approval_approve": "リクエストを承認しました",
+      "approval_deny": "リクエストを拒否しました",
+      "approval_expire": "承認の期限が切れました",
+      "approval_passkey_failed": "パスキーの確認に失敗しました",
+      "audit_export_create": "監査ログの送信先を追加しました",
+      "audit_export_delete": "監査ログの送信先を削除しました",
+      "run_tainted": "外部コンテンツを読み込みました(外部への送信には承認が必要)",
+      "slack_install": "Slackアプリをインストールしました",
+      "slack_uninstall": "Slackアプリを削除しました",
+      "exposure_fix": "過剰共有を修正しました",
+      "exposure_ignore": "過剰共有を無視しました",
+      "exposure_scan": "過剰共有のスキャンを実行しました"
+    },
+    "audit": {
+      "aTeammate": "チームメイト",
+      "someone": "誰か",
+      "killSwitch": "緊急停止を使用しました({what})",
+      "ran": "{what}を実行しました",
+      "line": "{actor}が{action}",
+      "lineDetail": "{actor}が{action}: {detail}",
+      "lineFor": "{actor}が{name}のために{action}",
+      "lineDetailFor": "{actor}が{name}のために{action}: {detail}"
+    }
+  },
+  "graph": {
+    "type": {
+      "trigger": "トリガー",
+      "fetch": "取得",
+      "agent": "Vixi",
+      "tool": "操作",
+      "approval": "承認",
+      "condition": "条件",
+      "transform": "変換",
+      "notify": "通知",
+      "swarm": "ヘルパーのチーム"
+    }
+  },
+  "inviteResult": {
+    "emailSent": "メール送信済み",
+    "sendYourself": "このリンクをご自身で送ってください",
+    "note": "{count, plural, other {招待をメールで送れなかったため、リンクはご自身で送ってください。各リンクは該当のアドレスでのみ使えます。}}",
+    "copyLabel": "{email}の招待リンク"
+  }
+}

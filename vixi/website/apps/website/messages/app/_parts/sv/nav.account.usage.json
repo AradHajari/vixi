@@ -1,0 +1,12 @@
+{
+  "title": "Användning",
+  "window5h": "5-timmars",
+  "window7d": "7-dagars",
+  "window30d": "30-dagars",
+  "windowDay": "idag",
+  "windowOther": "gräns",
+  "notReported": "Ej rapporterad",
+  "used": "{pct}% av {window}-gränsen använd",
+  "resetsIn": "återställs om {when}",
+  "resetsAt": "återställs {when}"
+}

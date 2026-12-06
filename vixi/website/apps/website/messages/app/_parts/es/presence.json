@@ -1,0 +1,6 @@
+{
+  "online": "En línea",
+  "working": "Trabajando",
+  "offline": "Sin conexión",
+  "offlineSince": "Sin conexión · visto {when}"
+}

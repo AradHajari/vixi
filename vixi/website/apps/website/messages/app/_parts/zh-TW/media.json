@@ -1,0 +1,47 @@
+{
+  "download": {
+    "aria": "下載：{title}",
+    "starting": "正在開始…",
+    "peers": "正在尋找來源（{peers} 個節點）…",
+    "progress": "{pct}%，共 {total}",
+    "speed": "{speed}/s",
+    "eta": "剩餘 {eta}",
+    "peerCount": "{n} 個節點",
+    "converting": "正在轉換以便在所有裝置上播放… {pct}%",
+    "convertingNoPct": "正在轉換以便在所有裝置上播放…",
+    "sharing": "即將就緒…",
+    "cancel": "取消",
+    "cancelTitle": "停止下載並刪除已取得的內容",
+    "cancelled": "已取消下載",
+    "failed": "下載失敗",
+    "playNow": "立即播放",
+    "playWhileDownloading": "邊下載邊播放",
+    "buffering": "正在緩衝… {pct}%",
+    "playsWhenDone": "此格式需下載完成後才能播放",
+    "playerFailed": "暫時無法播放，請稍後再試。",
+    "retry": "重試",
+    "fromSource": "來源：{source}",
+    "credit": "致謝：{text}",
+    "licence": "授權：{name}",
+    "viaTorrent": "透過 BitTorrent（Internet Archive）",
+    "switchedToDirect": "已切換為直接下載",
+    "unavailable": "此下載已無法使用"
+  },
+  "title": {
+    "aria": "{title}：{verb}",
+    "watch": "觀看管道",
+    "listen": "收聽管道",
+    "read": "閱讀管道",
+    "trailer": "播放預告片",
+    "trailerOnYoutube": "在 YouTube 上看預告片",
+    "more": "更多",
+    "less": "收合",
+    "copyrighted": "受著作權保護：Vixi 不會下載它，但你可以在這些地方合法取得。",
+    "unavailable": "此卡片已無法使用",
+    "openOn": "開啟 {name}"
+  },
+  "player": {
+    "loading": "正在載入播放器…",
+    "failed": "無法串流播放此檔案"
+  }
+}

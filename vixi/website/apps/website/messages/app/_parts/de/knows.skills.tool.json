@@ -1,0 +1,20 @@
+{
+  "title": "Gespeicherter Code",
+  "approved": "Geprüft",
+  "pending": "Wartet auf Prüfung",
+  "changed": "Außerhalb von Vixi geändert",
+  "rejected": "Abgelehnt",
+  "version": "Version {version}",
+  "approvedDetail": "Vixi hat diesen Code geschrieben, um ihn bei ähnlichen Aufgaben wiederzuverwenden. Eine Sicherheitsprüfung hat ihn am {date} freigegeben.",
+  "approvedDetailNoDate": "Vixi hat diesen Code geschrieben, um ihn bei ähnlichen Aufgaben wiederzuverwenden. Eine Sicherheitsprüfung hat ihn freigegeben.",
+  "pendingDetail": "Vixi hat diesen Code gespeichert, aber die Sicherheitsprüfung konnte noch nicht laufen. Er wird erst ausgeführt, wenn die Prüfung ihn freigibt.",
+  "changedDetail": "Der Code wurde außerhalb von Vixi geändert. Er wird erst wieder ausgeführt, wenn Vixi ihn neu speichert und prüft.",
+  "rejectedDetail": "Die Sicherheitsprüfung hat diesen Code abgelehnt. Er wird nicht ausgeführt.",
+  "reach": "Worauf er zugreifen kann",
+  "never": "Er kann keine anderen Programme starten und keine Passwörter lesen.",
+  "why": "Hinweise der Prüfung",
+  "showCode": "Code anzeigen",
+  "hideCode": "Code ausblenden",
+  "noCode": "Die Code-Datei fehlt.",
+  "revokeHint": "Lösche diesen Skill, um den Code endgültig zu entfernen. Sperre ihn, damit Vixi ihn nicht ändert."
+}

@@ -1,0 +1,86 @@
+{
+  "server": {
+    "label": "Servidor",
+    "title": "Escolha um servidor",
+    "lead": "Sua senha, suas mensagens e seus arquivos vão para o servidor que você escolher.",
+    "cloudHint": "O serviço da Vixi AI. É a opção padrão.",
+    "own": "Servidor próprio",
+    "ownHint": "Um servidor Vixi mantido por você ou pela sua equipe.",
+    "address": "Endereço do servidor",
+    "localNote": "Use https. O http simples só funciona neste dispositivo e em endereços de rede privada, como 192.168.1.20.",
+    "separate": "Cada servidor mantém seu próprio login. Trocar de servidor não apaga nada.",
+    "continue": "Continuar",
+    "back": "Voltar",
+    "confirmTitle": "Confiar neste servidor?",
+    "confirmBody": "Sua senha, suas mensagens e seus arquivos irão para este servidor. Continue só se souber quem o mantém.",
+    "otherHosts": "Este servidor também usa estes endereços:",
+    "otherConfirm": "Também confio nestes endereços",
+    "insecureNote": "Esta conexão não é criptografada. Qualquer pessoa na mesma rede poderia lê-la. Use só em uma rede confiável.",
+    "needsSetup": "Este servidor ainda não foi configurado. A seguir, você vai criar a conta do proprietário.",
+    "connect": "Conectar",
+    "errors": {
+      "empty": "Digite o endereço de um servidor.",
+      "invalid": "Isso não é um endereço de servidor. Digite algo como vixi.example.com.",
+      "insecure": "Este endereço precisa de https. O http simples só funciona neste dispositivo e em endereços de rede privada.",
+      "official": "Esse endereço é do Vixi Cloud. Escolha Vixi Cloud.",
+      "unreachable": "Não foi possível acessar esse servidor. Verifique o endereço e se o servidor está funcionando.",
+      "redirected": "Esse endereço redireciona para outro. Digite o endereço final.",
+      "notVixi": "Não há um servidor Vixi nesse endereço.",
+      "badEndpoints": "Os endereços desse servidor não são seguros. Peça a quem o mantém para verificar as configurações.",
+      "failed": "Não foi possível trocar de servidor. Tente de novo."
+    }
+  },
+  "join": {
+    "title": "Quem pode participar?",
+    "sub": "Você pode mudar isso depois nas configurações.",
+    "single-user": {
+      "title": "Só eu",
+      "hint": "Mais ninguém pode criar uma conta."
+    },
+    "invite-only": {
+      "title": "Pessoas que eu convidar",
+      "hint": "Só pessoas convidadas podem criar uma conta."
+    },
+    "open": {
+      "title": "Qualquer pessoa",
+      "hint": "Qualquer pessoa que possa abrir este servidor pode criar uma conta."
+    },
+    "closedNote": "Este servidor não aceita novas contas. Entre na sua conta.",
+    "inviteNote": "Este servidor só aceita convidados. Use o endereço de e-mail convidado."
+  },
+  "setup": {
+    "step": "Etapa {n} de {total}",
+    "tokenTitle": "Configure seu servidor",
+    "tokenSub": "Digite o código de configuração mostrado pelo instalador ou cole o link completo.",
+    "token": "Código de configuração",
+    "accountTitle": "Crie a conta do proprietário",
+    "accountSub": "O proprietário gerencia as configurações e as pessoas deste servidor.",
+    "modelTitle": "Conecte um modelo de IA",
+    "modelSub": "O Vixi precisa de um modelo para responder. Seu servidor guarda a chave criptografada.",
+    "provider": "Provedor",
+    "apiKey": "Chave de API",
+    "baseUrl": "Endereço do Ollama",
+    "model": "Modelo (opcional)",
+    "finish": "Concluir configuração",
+    "skip": "Pular por enquanto",
+    "errors": {
+      "badToken": "Esse código de configuração não está certo. Confira o que o instalador mostrou e tente de novo.",
+      "complete": "Este servidor já foi configurado. Entre na sua conta.",
+      "needKey": "Digite uma chave de API.",
+      "needUrl": "Digite o endereço do Ollama, como http://ollama:11434."
+    }
+  },
+  "settings": {
+    "description": "Estas configurações valem para todos neste servidor. Só o proprietário pode vê-las.",
+    "models": "Modelos de IA",
+    "ready": "Pronto",
+    "notSet": "Não configurado",
+    "fromEnv": "Definido na configuração do servidor",
+    "change": "Alterar",
+    "add": "Adicionar",
+    "people": "Pessoas",
+    "owner": "Proprietário",
+    "member": "Membro",
+    "saved": "Salvo"
+  }
+}

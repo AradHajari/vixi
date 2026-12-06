@@ -1,0 +1,11 @@
+{
+  "node_offline": "Bilgisayarınız çevrimdışı oldu.",
+  "instance_restarted": "Vixi çalışırken yeniden başlatıldı. Kaldığı yerden sürdürmek için «Devam et»e basın.",
+  "interrupted": "Vixi işini bitirmeden kesintiye uğradı. Kaldığı yerden sürdürmek için «Devam et»e basın.",
+  "signed_out": "Oturumu kapattığınız için Vixi durdu. Hiçbir şey kaybolmadı. Kaldığı yerden sürdürmek için «Devam et»e basın.",
+  "app_quit": "Vixi AI çalışırken kapatıldı. Hiçbir şey kaybolmadı. Kaldığı yerden sürdürmek için «Devam et»e basın.",
+  "app_restarted": "Vixi AI çalışırken güncellendi ve yeniden başlatıldı. Kaldığı yerden sürdürmek için «Devam et»e basın.",
+  "run_lost": "Vixi bu çalıştırmayı gözden kaçırdı. Tekrar deneyin.",
+  "connection_lost": "Vixi yanıt vermedi. Bağlantı, yanıt gelmeden kapandı.",
+  "agent_error": "Bir şeyler ters gitti."
+}

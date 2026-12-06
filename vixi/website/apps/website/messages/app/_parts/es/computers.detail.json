@@ -1,0 +1,12 @@
+{
+  "offline": "{name} está en reposo o sin conexión. Despiértalo o abre la app Vixi AI en él.",
+  "online": "{name} está conectado. Actualiza la app Vixi AI en él para controlarlo desde aquí.",
+  "stopped": "El control está detenido. Vuelve a activarlo en la app Vixi AI del Mac.",
+  "not_set_up": "Abre la app Vixi AI en el Mac y termina de configurar el control del ordenador.",
+  "needs_permission": "macOS aún necesita: {missing}. Abre Vixi AI > Computer en el Mac.",
+  "no_apps": "Elige qué apps puede usar Vixi en Vixi AI > Computer en el Mac.",
+  "files_only": "Este {platform} puede ejecutar archivos y comandos; el control de pantalla aún no está disponible en {system}.",
+  "ready_asks": "Vixi pregunta antes de cada acción. Puedes aprobar desde cualquiera de tus dispositivos.",
+  "ready_auto": "Las aprobaciones están desactivadas en este Mac: Vixi actúa sin preguntar.",
+  "files_only_app": "Este Mac puede ejecutar archivos y comandos. El control de pantalla necesita la app Vixi AI."
+}

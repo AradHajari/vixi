@@ -1,0 +1,16 @@
+{
+  "manage": "Gérer les sites",
+  "title": "Connexions enregistrées",
+  "description": "Les sites où Vixi peut se connecter pour vous, et la façon dont vous vous connectez à chacun.",
+  "close": "Fermer",
+  "add": "Ajouter un site",
+  "empty": "Aucun site pour l’instant. Ajoutez-en un, ou Vixi proposera d’enregistrer une connexion quand il en aura besoin.",
+  "methodPassword": "Mot de passe",
+  "methodSocial": "Connecté avec {provider}",
+  "methodBrowser": "Connecté dans le navigateur",
+  "signInAgain": "Se reconnecter",
+  "signInAgainPrompt": "Ouvre {site} dans le navigateur et passe-moi la page pour que je me connecte moi-même.",
+  "remove": "Retirer",
+  "removeLabel": "Retirer {site}",
+  "removed": "{site} retiré"
+}

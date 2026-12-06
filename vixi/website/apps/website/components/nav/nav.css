@@ -1,0 +1,87 @@
+/* Header navigation: desktop mega-menu (mm-*) and the mobile sheet (mob-*). Motion: --ease-tavix, short and small. */
+:root, [data-theme="light"] { --mm-bg: rgb(255 255 255 / 0.97); --mm-scrim: rgb(11 11 16 / 0.14); }
+[data-theme="dark"] { --mm-bg: rgb(14 14 18 / 0.97); --mm-scrim: rgb(0 0 0 / 0.5); }
+
+/* Top items */
+.mm-top {
+  position: relative; display: inline-flex; align-items: center; height: 40px; padding: 0 10px; border-radius: 999px; white-space: nowrap;
+  font-size: 13.5px; letter-spacing: -0.01em; color: color-mix(in oklab, var(--ink) 72%, transparent);
+  transition: color 0.18s ease-out;
+}
+@media (min-width: 1280px) { .mm-top { padding: 0 14px; } }
+.mm-top::before { content: ""; position: absolute; inset-inline: -2px; top: 50%; height: 44px; transform: translateY(-50%); }
+.mm-top:hover, .mm-top.is-current { color: var(--ink); }
+
+/* The sheet: one surface under the bar. Its height follows the active panel. */
+.mm-sheet {
+  position: absolute; inset-inline: 0; top: 56px; z-index: 5; height: 0; overflow: hidden;
+  background: var(--mm-bg); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5);
+  box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--line) 70%, transparent);
+  opacity: 0; visibility: hidden;
+  transition: height 0.28s var(--ease-tavix), opacity 0.2s ease-out 0.06s, visibility 0s linear 0.28s;
+}
+.mm-sheet[data-open] {
+  opacity: 1; visibility: visible;
+  transition: height 0.28s var(--ease-tavix), opacity 0.16s ease-out, visibility 0s;
+}
+
+/* Panels cross-fade in place: the old one leaves fast, the new one arrives a beat later. */
+.mm-panel { position: absolute; inset-inline: 0; top: 0; opacity: 0; visibility: hidden; transition: opacity 0.12s ease-out, visibility 0s linear 0.12s; }
+.mm-panel[data-active] { opacity: 1; visibility: visible; transition: opacity 0.22s var(--ease-tavix) 0.05s, visibility 0s; }
+.mm-sheet[data-open] .mm-panel[data-active] .mm-i { animation: mm-in 0.4s var(--ease-tavix) both; animation-delay: calc(50ms + var(--i, 0) * 22ms); }
+@keyframes mm-in { from { opacity: 0; transform: translate3d(0, -5px, 0); } to { opacity: 1; transform: none; } }
+
+.mm-link { transition: background-color 0.18s ease-out; }
+.mm-link:hover { background: color-mix(in oklab, var(--ink) 4.5%, transparent); }
+.mm-card { background: color-mix(in oklab, var(--ink) 4%, transparent); transition: background-color 0.18s ease-out, transform 0.18s var(--ease-tavix); }
+.mm-card:hover { background: color-mix(in oklab, var(--ink) 6.5%, transparent); transform: translate3d(0, -1px, 0); }
+.mm-card-art { transition: transform 0.4s var(--ease-tavix); }
+.mm-card:hover .mm-card-art { transform: translate3d(0, -3px, 0); }
+
+/* Follow-on chips under a menu link (Founders → Slack, GitHub, Teams). */
+.mm-chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 500; letter-spacing: -0.005em; color: color-mix(in oklab, var(--ink) 80%, transparent);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: box-shadow 0.24s ease, color 0.24s ease, background-color 0.24s ease;
+}
+.mm-chip:hover { color: var(--ink); background: color-mix(in oklab, var(--ink) 3%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--iris) 42%, var(--line)); }
+.mm-chip-soon { font-size: 11px; color: var(--iris); }
+@media (max-width: 1023px) { .mm-chip { height: 32px; padding: 0 13px; font-size: 13.5px; } }
+
+/* The page behind an open sheet dims and blurs a little. Clicking it closes the menu. */
+.mm-scrim {
+  position: fixed; inset: 0; z-index: -1; background: var(--mm-scrim);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity 0.28s var(--ease-tavix), visibility 0s linear 0.28s;
+}
+.mm-scrim[data-open] { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.28s var(--ease-tavix), visibility 0s; }
+
+/* Mobile: a full-screen sheet under the bar. */
+.mob-sheet {
+  position: fixed; inset: 56px 0 0 0; overflow-y: auto; overscroll-behavior: contain; background: var(--paper);
+  opacity: 0; visibility: hidden; transform: translate3d(0, -10px, 0);
+  transition: opacity 0.28s var(--ease-tavix), transform 0.36s var(--ease-tavix), visibility 0s linear 0.36s;
+}
+.mob-sheet[data-open] { opacity: 1; visibility: visible; transform: none; transition: opacity 0.28s var(--ease-tavix), transform 0.36s var(--ease-tavix), visibility 0s; }
+.mob-i { opacity: 0; transform: translate3d(0, -6px, 0); transition: opacity 0.2s ease-out, transform 0.2s ease-out; }
+.mob-sheet[data-open] .mob-i { opacity: 1; transform: none; transition: opacity 0.42s var(--ease-tavix), transform 0.42s var(--ease-tavix); transition-delay: calc(50ms + var(--i, 0) * 32ms); }
+.mob-row {
+  display: flex; align-items: center; gap: 12px; padding: 13px 0; text-align: start;
+  font-family: var(--font-display); font-size: 24px; font-weight: 600; line-height: 1.2; letter-spacing: -0.022em; color: var(--ink);
+}
+.mob-chev { transition: transform 0.32s var(--ease-tavix); }
+[aria-expanded="true"] > .mob-chev { transform: rotate(180deg); }
+.mob-acc { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.32s var(--ease-tavix), visibility 0s linear 0.32s; }
+.mob-acc[data-open] { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.32s var(--ease-tavix), visibility 0s; }
+.mob-acc > div > * { opacity: 0; transition: opacity 0.16s ease-out; }
+.mob-acc[data-open] > div > * { opacity: 1; transition: opacity 0.3s var(--ease-tavix) 0.08s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-sheet, .mm-sheet[data-open], .mm-panel, .mm-panel[data-active], .mm-scrim, .mm-scrim[data-open],
+  .mob-sheet, .mob-sheet[data-open], .mob-i, .mob-sheet[data-open] .mob-i, .mob-acc, .mob-acc[data-open], .mob-acc > div > *, .mob-chev,
+  .mm-card, .mm-card-art { transition: none; }
+  .mm-sheet[data-open] .mm-panel[data-active] .mm-i { animation: none; }
+  .mob-sheet, .mob-i, .mm-card:hover, .mm-card:hover .mm-card-art { transform: none; }
+}

@@ -1,0 +1,6 @@
+{
+  "agent": "Deze helper",
+  "runCommand": "{agent} wil een opdracht uitvoeren",
+  "editFile": "{agent} wil een bestand wijzigen",
+  "useTool": "{agent} heeft je akkoord nodig om door te gaan"
+}

@@ -1,0 +1,9 @@
+packages:
+  - "apps/*"
+  - "services/*"
+  - "packages/*"
+  - "evals"
+
+overrides:
+  # mathjax-full 3 → speech-rule-engine pins a deprecated xmldom; the patched 0.9 release is API-compatible
+  "speech-rule-engine>@xmldom/xmldom": "0.9.12"

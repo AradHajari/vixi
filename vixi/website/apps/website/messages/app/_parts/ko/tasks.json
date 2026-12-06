@@ -1,0 +1,208 @@
+{
+  "title": "작업",
+  "lead": {
+    "open": "{count, plural, =0 {진행 중인 작업 없음} one {진행 중인 작업 #개} other {진행 중인 작업 #개}}",
+    "withAi": "{count, plural, one {진행 중인 작업 #개} other {진행 중인 작업 #개}} · {ai, plural, one {Vixi 또는 에이전트가 #개} other {Vixi와 에이전트가 #개}}"
+  },
+  "openTasks": "진행 중인 작업",
+  "loading": "작업 불러오는 중",
+  "loadError": "작업을 불러오지 못했어요.",
+  "retry": "다시 시도",
+  "cancel": "취소",
+  "save": "저장",
+  "allDone": "오늘 할 일을 모두 끝냈어요",
+  "views": {
+    "label": "보기",
+    "today": "오늘",
+    "upcoming": "예정",
+    "all": "전체",
+    "done": "완료"
+  },
+  "lists": {
+    "label": "목록",
+    "all": "모든 목록",
+    "options": "목록 옵션",
+    "new": "새 목록",
+    "newTitle": "새 목록",
+    "create": "목록 만들기",
+    "rename": "“{name}” 이름 변경",
+    "renameTitle": "목록 이름 변경",
+    "name": "목록 이름",
+    "namePlaceholder": "예: 집",
+    "taken": "이미 같은 이름의 목록이 있어요.",
+    "makeDefault": "기본 목록으로 설정",
+    "defaultHint": "목록을 고르지 않으면 새 작업이 여기에 들어가요.",
+    "isDefault": "기본 목록"
+  },
+  "add": {
+    "label": "작업 추가",
+    "today": "오늘 작업 추가",
+    "upcoming": "내일 작업을 추가하거나 날짜를 말해 주세요",
+    "all": "작업 추가",
+    "elsewhere": "{name}에 추가했어요"
+  },
+  "sections": {
+    "overdue": "기한 지남",
+    "today": "오늘",
+    "vixi": "Vixi와 에이전트",
+    "upcoming": "예정",
+    "anytime": "언제든지",
+    "doneToday": "오늘 완료",
+    "doneYesterday": "어제 완료",
+    "doneEarlier": "이전"
+  },
+  "empty": {
+    "today": {
+      "title": "오늘은 할 일이 없어요",
+      "body": "위에서 작업을 추가하거나 Vixi에게 하루 계획을 부탁해 보세요."
+    },
+    "upcoming": {
+      "title": "예정된 작업이 없어요",
+      "body": "오늘 이후 날짜의 작업이 여기에 표시돼요."
+    },
+    "all": {
+      "title": "진행 중인 작업이 없어요",
+      "body": "위에서 추가하거나 해야 할 일을 Vixi에게 말해 보세요."
+    },
+    "done": {
+      "title": "아직 완료한 작업이 없어요",
+      "body": "끝낸 작업이 여기에 표시돼요."
+    },
+    "cleared": {
+      "title": "오늘 할 일을 모두 끝냈어요",
+      "body": "{count, plural, one {오늘 작업 #개를 끝냈어요.} other {오늘 작업 #개를 끝냈어요.}}"
+    },
+    "inList": "“{list}”에는 아무것도 없어요."
+  },
+  "day": {
+    "today": "오늘",
+    "tomorrow": "내일",
+    "yesterday": "어제",
+    "nextWeek": "다음 주",
+    "pick": "날짜 선택…",
+    "none": "날짜 없음"
+  },
+  "priority": {
+    "0": "우선순위 없음",
+    "1": "낮음",
+    "2": "보통",
+    "3": "높음"
+  },
+  "repeat": {
+    "none": "반복 안 함",
+    "daily": "매일",
+    "weekdays": "평일마다",
+    "weekly": "매주",
+    "monthly": "매월",
+    "yearly": "매년",
+    "custom": "사용자 지정 반복"
+  },
+  "owner": {
+    "label": "담당",
+    "me": "나",
+    "vixi": "Vixi",
+    "vixiHint": "Vixi가 처리하고 결과를 알려줘요.",
+    "agent": "에이전트",
+    "paused": "일시중지됨",
+    "newAgent": "에이전트 만들기"
+  },
+  "status": {
+    "queued": "대기 중",
+    "running": "작업 중",
+    "needs_input": "확인 필요",
+    "failed": "실패",
+    "done": "완료",
+    "paused": "에이전트 일시중지됨",
+    "capped": "내일까지 대기 중",
+    "starts": "{day} 시작"
+  },
+  "ai": {
+    "openChat": "채팅 열기",
+    "retry": "다시 시도",
+    "takeBack": "되가져오기",
+    "markDone": "완료로 표시"
+  },
+  "check": "“{title}” 완료로 표시",
+  "uncheck": "“{title}” 완료 취소",
+  "carriedOver": "이월됨",
+  "notSaved": "저장 안 됨",
+  "completed": "“{title}”을(를) 완료했어요",
+  "steps": "{done}/{total}",
+  "schedule": "“{title}” 날짜 지정",
+  "scheduleShort": "날짜 지정",
+  "delete": "“{title}” 삭제",
+  "edit": {
+    "open": "“{title}” 편집",
+    "close": "닫기",
+    "title": "제목",
+    "notes": "메모",
+    "notesPlaceholder": "메모 추가",
+    "details": "세부 정보",
+    "day": "날짜",
+    "noDay": "날짜 없음",
+    "priority": "우선순위",
+    "repeat": "반복",
+    "list": "목록",
+    "owner": "담당",
+    "subtasks": "단계",
+    "subtaskTitle": "단계",
+    "addSubtask": "단계 추가",
+    "remove": "제거",
+    "removeSubtask": "“{title}” 제거",
+    "delete": "삭제"
+  },
+  "suggest": {
+    "title": "Vixi의 제안",
+    "accept": "수락",
+    "dismiss": "무시",
+    "acceptAll": "모두 수락",
+    "acceptThis": "수락: {what}",
+    "dismissThis": "무시: {what}",
+    "showAll": "{count}개 모두 보기",
+    "showFewer": "간단히 보기",
+    "what": {
+      "add": "“{title}” 추가",
+      "update": "“{title}” 변경",
+      "complete": "“{title}” 완료로 표시",
+      "delete": "“{title}” 삭제"
+    },
+    "applied": {
+      "add": "“{title}”을(를) 추가했어요",
+      "update": "“{title}”을(를) 변경했어요",
+      "complete": "“{title}”을(를) 완료로 표시했어요",
+      "delete": "“{title}”을(를) 삭제했어요"
+    },
+    "appliedAll": "{count, plural, one {제안 #개를 적용했어요} other {제안 #개를 적용했어요}}",
+    "fact": {
+      "rename": "“{title}”(으)로 이름 변경",
+      "due": "기한 {day}",
+      "planned": "{day}",
+      "noDay": "날짜 없음",
+      "priority": {
+        "0": "우선순위 없음",
+        "1": "우선순위 낮음",
+        "2": "우선순위 보통",
+        "3": "우선순위 높음"
+      },
+      "owner": "{name}에게 맡기기",
+      "ownerMe": "나에게 돌려주기",
+      "list": "{name}(으)로 이동",
+      "notes": "메모 추가"
+    }
+  },
+  "agent": {
+    "add": "{name}의 작업 추가",
+    "open": "진행 중",
+    "recent": "최근 완료",
+    "empty": "{name}의 작업이 아직 없어요. 위에서 추가해 보세요."
+  },
+  "card": {
+    "deleted": "삭제했어요",
+    "undo": "실행 취소",
+    "undone": "되돌렸어요",
+    "suggestions": "{count, plural, one {내 작업에 대한 제안 #개} other {내 작업에 대한 제안 #개}}",
+    "suggestionsSub": "수락하기 전에는 아무것도 바뀌지 않아요.",
+    "handled": "모두 정리했어요. 더 검토할 내용이 없어요.",
+    "openTasks": "진행 중인 작업"
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "title": "Görevler",
+  "lead": {
+    "open": "{count, plural, =0 {Açık görev yok} one {# açık görev} other {# açık görev}}",
+    "withAi": "{count, plural, one {# açık görev} other {# açık görev}} · {ai, plural, one {# tanesi Vixi’de veya bir ajanda} other {# tanesi Vixi’de ve ajanlarınızda}}"
+  },
+  "openTasks": "Görevleri aç",
+  "loading": "Görevleriniz yükleniyor",
+  "loadError": "Görevleriniz yüklenemedi.",
+  "retry": "Tekrar dene",
+  "cancel": "Vazgeç",
+  "save": "Kaydet",
+  "allDone": "Bugün için her şey tamam",
+  "views": {
+    "label": "Görünüm",
+    "today": "Bugün",
+    "upcoming": "Yaklaşan",
+    "all": "Tümü",
+    "done": "Bitenler"
+  },
+  "lists": {
+    "label": "Listeler",
+    "all": "Tüm listeler",
+    "options": "Liste seçenekleri",
+    "new": "Yeni liste",
+    "newTitle": "Yeni liste",
+    "create": "Liste oluştur",
+    "rename": "“{name}” listesini yeniden adlandır",
+    "renameTitle": "Listeyi yeniden adlandır",
+    "name": "Liste adı",
+    "namePlaceholder": "Örneğin, Ev",
+    "taken": "Bu adda bir listeniz zaten var.",
+    "makeDefault": "Varsayılan yap",
+    "defaultHint": "Liste seçmezseniz yeni görevler buraya eklenir.",
+    "isDefault": "Varsayılan liste"
+  },
+  "add": {
+    "label": "Görev ekle",
+    "today": "Bugün için görev ekle",
+    "upcoming": "Yarın için görev ekle ya da bir gün yaz",
+    "all": "Görev ekle",
+    "elsewhere": "{name} bölümüne eklendi"
+  },
+  "sections": {
+    "overdue": "Gecikmiş",
+    "today": "Bugün",
+    "vixi": "Vixi ve ajanlarda",
+    "upcoming": "Yaklaşan",
+    "anytime": "Zamansız",
+    "doneToday": "Bugün bitenler",
+    "doneYesterday": "Dün bitenler",
+    "doneEarlier": "Daha önce"
+  },
+  "empty": {
+    "today": {
+      "title": "Bugün için bir şey yok",
+      "body": "Yukarıdan görev ekleyin ya da Vixi’den gününüzü planlamasını isteyin."
+    },
+    "upcoming": {
+      "title": "Yaklaşan bir şey yok",
+      "body": "Bugünden sonraki bir güne ayarlı görevler burada görünür."
+    },
+    "all": {
+      "title": "Açık görev yok",
+      "body": "Yukarıdan bir tane ekleyin ya da Vixi’ye ne yapılması gerektiğini söyleyin."
+    },
+    "done": {
+      "title": "Henüz biten yok",
+      "body": "Tamamladığınız görevler burada görünür."
+    },
+    "cleared": {
+      "title": "Bugün için her şey tamam",
+      "body": "{count, plural, one {Bugün # görev tamamlandı.} other {Bugün # görev tamamlandı.}}"
+    },
+    "inList": "“{list}” listesinde bir şey yok."
+  },
+  "day": {
+    "today": "Bugün",
+    "tomorrow": "Yarın",
+    "yesterday": "Dün",
+    "nextWeek": "Gelecek hafta",
+    "pick": "Tarih seç…",
+    "none": "Gün yok"
+  },
+  "priority": {
+    "0": "Öncelik yok",
+    "1": "Düşük",
+    "2": "Orta",
+    "3": "Yüksek"
+  },
+  "repeat": {
+    "none": "Tekrarlanmaz",
+    "daily": "Her gün",
+    "weekdays": "Hafta içi her gün",
+    "weekly": "Her hafta",
+    "monthly": "Her ay",
+    "yearly": "Her yıl",
+    "custom": "Özel tekrar"
+  },
+  "owner": {
+    "label": "Sorumlu",
+    "me": "Ben",
+    "vixi": "Vixi",
+    "vixiHint": "Vixi yapar ve nasıl geçtiğini size söyler.",
+    "agent": "bir ajan",
+    "paused": "Duraklatıldı",
+    "newAgent": "Ajan oluştur"
+  },
+  "status": {
+    "queued": "Sırada",
+    "running": "Çalışıyor",
+    "needs_input": "Sizi bekliyor",
+    "failed": "Başarısız",
+    "done": "Bitti",
+    "paused": "Ajan duraklatıldı",
+    "capped": "Yarını bekliyor",
+    "starts": "Başlangıç: {day}"
+  },
+  "ai": {
+    "openChat": "Sohbeti aç",
+    "retry": "Tekrar dene",
+    "takeBack": "Geri al",
+    "markDone": "Bitti olarak işaretle"
+  },
+  "check": "“{title}” görevini bitti olarak işaretle",
+  "uncheck": "“{title}” görevini bitmedi olarak işaretle",
+  "carriedOver": "Devredildi",
+  "notSaved": "Kaydedilmedi",
+  "completed": "“{title}” tamamlandı",
+  "steps": "{done}/{total}",
+  "schedule": "“{title}” görevini zamanla",
+  "scheduleShort": "Zamanla",
+  "delete": "“{title}” görevini sil",
+  "edit": {
+    "open": "“{title}” görevini düzenle",
+    "close": "Kapat",
+    "title": "Başlık",
+    "notes": "Notlar",
+    "notesPlaceholder": "Not ekle",
+    "details": "Ayrıntılar",
+    "day": "Gün",
+    "noDay": "Gün yok",
+    "priority": "Öncelik",
+    "repeat": "Tekrar",
+    "list": "Liste",
+    "owner": "Sorumlu",
+    "subtasks": "Adımlar",
+    "subtaskTitle": "Adım",
+    "addSubtask": "Adım ekle",
+    "remove": "Kaldır",
+    "removeSubtask": "“{title}” adımını kaldır",
+    "delete": "Sil"
+  },
+  "suggest": {
+    "title": "Vixi’nin önerileri",
+    "accept": "Kabul et",
+    "dismiss": "Reddet",
+    "acceptAll": "Tümünü kabul et",
+    "acceptThis": "Kabul et: {what}",
+    "dismissThis": "Reddet: {what}",
+    "showAll": "Tümünü göster ({count})",
+    "showFewer": "Daha az göster",
+    "what": {
+      "add": "“{title}” ekle",
+      "update": "“{title}” görevini değiştir",
+      "complete": "“{title}” görevini bitti olarak işaretle",
+      "delete": "“{title}” görevini sil"
+    },
+    "applied": {
+      "add": "“{title}” eklendi",
+      "update": "“{title}” değiştirildi",
+      "complete": "“{title}” bitti olarak işaretlendi",
+      "delete": "“{title}” silindi"
+    },
+    "appliedAll": "{count, plural, one {# öneri uygulandı} other {# öneri uygulandı}}",
+    "fact": {
+      "rename": "Adını “{title}” yap",
+      "due": "Son tarih: {day}",
+      "planned": "{day}",
+      "noDay": "Gün yok",
+      "priority": {
+        "0": "Öncelik yok",
+        "1": "Düşük öncelik",
+        "2": "Orta öncelik",
+        "3": "Yüksek öncelik"
+      },
+      "owner": "{name} üstlensin",
+      "ownerMe": "Size geri ver",
+      "list": "{name} listesine taşı",
+      "notes": "Not ekler"
+    }
+  },
+  "agent": {
+    "add": "{name} için görev ekle",
+    "open": "Aç",
+    "recent": "Yakınlarda biten",
+    "empty": "{name} ajanının henüz görevi yok. Yukarıdan bir tane ekleyin."
+  },
+  "card": {
+    "deleted": "Silindi",
+    "undo": "Geri al",
+    "undone": "Geri konuldu",
+    "suggestions": "{count, plural, one {Görevleriniz için # öneri} other {Görevleriniz için # öneri}}",
+    "suggestionsSub": "Siz kabul edene kadar hiçbir şey değişmez.",
+    "handled": "Hepsi tamam. Burada incelenecek bir şey kalmadı.",
+    "openTasks": "Görevleri aç"
+  }
+}

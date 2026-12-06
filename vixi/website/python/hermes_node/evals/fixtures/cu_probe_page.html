@@ -1,0 +1,28 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>cu-probe ready</title>
+<style>
+  html,body{margin:0;height:100%;font:16px system-ui}
+  #box{position:fixed;left:0;top:0;width:50vw;height:60vh;background:#cde;display:flex;align-items:center;justify-content:center}
+  #pad{position:fixed;left:0;top:60vh;width:100vw;height:40vh;background:#fed;touch-action:none}
+  #tall{height:300vh}
+</style></head>
+<body>
+<div id="tall"></div>
+<div id="box">target</div>
+<canvas id="pad"></canvas>
+<script>
+  // Every event the probe sends is written into the title (the probe reads the window title back).
+  const log = [];
+  const seen = new Set();      // every kind of event so far (a burst of wheel events must not push the right-click out of view)
+  const put = (s) => { log.push(s); seen.add(s.split(" ")[0]); document.title = "cu-probe [" + [...seen].join(",") + "] " + log[log.length - 1]; };
+  const box = document.getElementById("box"), pad = document.getElementById("pad");
+  box.addEventListener("contextmenu", (e) => { e.preventDefault(); put("contextmenu b" + e.button); });
+  box.addEventListener("mousedown", (e) => put("down b" + e.button));
+  box.addEventListener("click", (e) => put("click b" + e.button));
+  let drag = null;
+  pad.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, n: 0 }; });
+  pad.addEventListener("pointermove", (e) => { if (drag) drag.n++; });
+  pad.addEventListener("pointerup", (e) => { if (drag) put("drag dx" + Math.round(e.clientX - drag.x) + " moves" + drag.n); drag = null; });
+  window.addEventListener("wheel", (e) => put("wheel dy" + Math.round(e.deltaY)), { passive: true });
+</script>
+</body></html>

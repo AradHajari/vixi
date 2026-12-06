@@ -1,0 +1,73 @@
+{
+  "title": "라이브",
+  "paneLabel": "라이브 화면",
+  "live": "라이브",
+  "idle": "대기 중",
+  "offline": "오프라인",
+  "count": "{count, plural, other {화면 #개}}",
+  "fullscreen": "전체 화면",
+  "exitFullscreen": "전체 화면 종료",
+  "allScreens": "모든 화면",
+  "focus": "{name} 크게 보기",
+  "pick": "{name} 보기",
+  "agent": "Vixi",
+  "connecting": "{name}에 연결 중…",
+  "waiting": "Vixi를 기다리는 중",
+  "cloudBrowser": "클라우드 브라우저",
+  "browserFallback": "브라우저 탭",
+  "screenOf": "{name} 화면",
+  "state": {
+    "offlineTitle": "{name}이(가) 오프라인이에요",
+    "offlineBody": "다시 온라인이 되면 바로 화면이 보여요.",
+    "unsupportedTitle": "{name}에서는 라이브 보기를 사용할 수 없어요",
+    "unsupportedBody": "여기서 보려면 그 컴퓨터의 Vixi를 업데이트하고 화면 기록을 허용해 주세요.",
+    "offTitle": "{name}의 라이브 보기가 꺼져 있어요",
+    "offBody": "여기서 보려면 그 컴퓨터의 Vixi 설정에서 라이브 보기를 켜 주세요.",
+    "failedTitle": "아직 {name} 화면을 볼 수 없어요",
+    "failedBody": "그 컴퓨터에서 Vixi에 화면 기록 권한이 필요해요(Vixi AI > 컴퓨터 > 권한). 다시 시도하는 중…",
+    "recordingTitle": "Vixi AI의 화면 기록이 꺼져 있습니다",
+    "recordingBody": "시스템 설정 > 개인정보 보호 및 보안에서 Vixi AI의 화면 기록을 허용하세요."
+  },
+  "empty": {
+    "title": "Vixi가 일하는 모습 보기",
+    "body": "메시지 입력란 아래의 기기 메뉴에서 이 채팅에 컴퓨터를 연결하세요. Vixi가 사용할 때마다 그 화면이 여기에 실시간으로 표시돼요.",
+    "cta": "컴퓨터 연결",
+    "idleTitle": "지금은 볼 것이 없습니다",
+    "idleBody": "Vixi가 작업하는 동안 페이지와 화면이 여기에 표시됩니다. Vixi가 연 페이지는 열린 채로 남아 있습니다."
+  },
+  "steer": {
+    "hint": "직접 인계받아 이 브라우저에서 클릭하고 입력하세요.",
+    "takeOver": "직접 조작",
+    "you": "직접 조작 중이에요",
+    "handBack": "Vixi에게 돌려주기",
+    "back": "뒤로",
+    "forward": "앞으로",
+    "reload": "새로고침",
+    "address": "주소",
+    "type": "페이지에 입력",
+    "send": "입력",
+    "enter": "리턴",
+    "failed": "처리되지 않았어요. 다시 시도해 주세요.",
+    "leftOpen": "Vixi가 이 페이지를 열어 두었습니다.",
+    "openPage": "페이지 열기",
+    "computerHint": "직접 인계받으면 Vixi가 잠시 멈추고, 이 컴퓨터를 직접 사용할 수 있어요.",
+    "showApp": "앱 보기",
+    "showAppNamed": "{app} 보기"
+  },
+  "stale": {
+    "reconnecting": "다시 연결하는 중…",
+    "lastSeenSeconds": "마지막 확인 {n}초 전",
+    "lastSeen": "마지막 확인 {when}"
+  },
+  "paused": {
+    "background": "Safari에서 Vixi의 탭이 백그라운드에 있어요. 마지막 화면을 보여 주고 있어요."
+  },
+  "kind": {
+    "browser": "브라우저",
+    "computer": "컴퓨터"
+  },
+  "cursor": {
+    "still": "아직 작업 중…",
+    "working": "작업 중…"
+  }
+}

@@ -1,0 +1,16 @@
+import { open, signUp, OUT } from "./lib.mjs";
+const { browser, context, page, errors } = await open({ w: 1280, h: 800 });
+await context.addInitScript(() => { window.webkitSpeechRecognition = class { start(){} stop(){} abort(){} addEventListener(){} }; });
+await signUp(page);
+await page.getByTestId("toggle-thinking").click();
+await page.getByTestId("approval-mode").click(); await page.waitForTimeout(300);
+await page.getByRole("radio", { name: /auto/i }).click().catch(() => {}); await page.waitForTimeout(400);
+await page.keyboard.press("Escape"); await page.mouse.move(700, 300); await page.waitForTimeout(400);
+await page.screenshot({ path: OUT + "ap-composer.png", clip: { x: 330, y: 560, width: 940, height: 240 } });
+await page.getByRole("button", { name: /^Workspace/ }).click(); await page.waitForTimeout(600);
+const c = await page.evaluate(() => { const y = (e) => { const r = e?.getBoundingClientRect(); return r && Math.round((r.top + r.height / 2) * 10) / 10; };
+  const q = (s) => document.querySelector(s);
+  return { header: y(q('header.ct-head')), title: y(q('header.ct-head h1')), ws: y(q('button[aria-label^="Workspace"]')), dockHead: y(q('[aria-label="Live browser"], [data-testid=workspace-dock] > div')) }; });
+console.log(JSON.stringify(c));
+await page.screenshot({ path: OUT + "ap-header.png", clip: { x: 640, y: 0, width: 640, height: 140 } });
+console.log(errors.slice(0, 2)); await browser.close();

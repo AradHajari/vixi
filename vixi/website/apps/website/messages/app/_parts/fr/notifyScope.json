@@ -1,0 +1,20 @@
+{
+  "turnOn": "Activer les notifications",
+  "turnOff": "Désactiver les notifications",
+  "failed": "Impossible d’enregistrer. Vérifiez votre connexion et réessayez.",
+  "chat": {
+    "on": "Vous serez notifié pour cette conversation.",
+    "off": "Plus de notifications pour cette conversation."
+  },
+  "workspace": {
+    "on": "Vous serez notifié pour les conversations de cet espace.",
+    "off": "Plus de notifications pour cet espace."
+  },
+  "project": {
+    "on": "Vous serez notifié pour les conversations de ce projet.",
+    "off": "Plus de notifications pour ce projet."
+  },
+  "projectTitle": "Notifications",
+  "projectRow": "Me notifier",
+  "projectHint": "Quand une conversation de ce projet est terminée ou a besoin de vous."
+}

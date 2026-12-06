@@ -1,0 +1,13 @@
+{
+  "passkey": "Potwierdź kluczem dostępu",
+  "password": "Albo hasłem do konta",
+  "passwordFirst": "Hasło do konta",
+  "withPassword": "Potwierdź hasłem",
+  "google": "Potwierdź przez Google",
+  "googleWaiting": "Dokończ w oknie Google. Dalej pójdzie samo.",
+  "sendCode": "Wyślij mi kod e-mailem",
+  "codeSent": "Wysłaliśmy Ci e-mailem 6-cyfrowy kod.",
+  "code": "Kod",
+  "withCode": "Potwierdź kodem",
+  "notConfirmed": "To nie potwierdziło, że to Ty. Spróbuj ponownie."
+}

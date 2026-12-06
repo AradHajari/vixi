@@ -1,0 +1,20 @@
+{
+  "turnOn": "Ativar notificações",
+  "turnOff": "Desativar notificações",
+  "failed": "Não foi possível salvar. Verifique sua conexão e tente de novo.",
+  "chat": {
+    "on": "Você será notificado sobre este chat.",
+    "off": "Sem mais notificações deste chat."
+  },
+  "workspace": {
+    "on": "Você será notificado sobre os chats deste espaço.",
+    "off": "Sem mais notificações deste espaço."
+  },
+  "project": {
+    "on": "Você será notificado sobre os chats deste projeto.",
+    "off": "Sem mais notificações deste projeto."
+  },
+  "projectTitle": "Notificações",
+  "projectRow": "Me notificar",
+  "projectHint": "Quando um chat deste projeto terminar ou precisar de você."
+}

@@ -1,0 +1,86 @@
+{
+  "server": {
+    "label": "Máy chủ",
+    "title": "Chọn máy chủ",
+    "lead": "Mật khẩu, tin nhắn và tệp của bạn được gửi đến máy chủ bạn chọn.",
+    "cloudHint": "Dịch vụ Vixi AI. Đây là lựa chọn mặc định.",
+    "own": "Máy chủ tự vận hành",
+    "ownHint": "Máy chủ Vixi do bạn hoặc nhóm của bạn vận hành.",
+    "address": "Địa chỉ máy chủ",
+    "localNote": "Hãy dùng https. Http thường chỉ hoạt động với thiết bị này và địa chỉ mạng riêng, như 192.168.1.20.",
+    "separate": "Mỗi máy chủ giữ phiên đăng nhập riêng. Chuyển máy chủ không xóa gì cả.",
+    "continue": "Tiếp tục",
+    "back": "Quay lại",
+    "confirmTitle": "Tin cậy máy chủ này?",
+    "confirmBody": "Mật khẩu, tin nhắn và tệp của bạn sẽ được gửi đến máy chủ này. Chỉ tiếp tục nếu bạn biết ai vận hành máy chủ.",
+    "otherHosts": "Máy chủ này cũng dùng các địa chỉ sau:",
+    "otherConfirm": "Tôi cũng tin cậy các địa chỉ này",
+    "insecureNote": "Kết nối này không được mã hóa. Bất kỳ ai trên cùng mạng đều có thể đọc được. Chỉ dùng trên mạng bạn tin cậy.",
+    "needsSetup": "Máy chủ này chưa được thiết lập. Tiếp theo, bạn sẽ tạo tài khoản chủ sở hữu.",
+    "connect": "Kết nối",
+    "errors": {
+      "empty": "Nhập địa chỉ máy chủ.",
+      "invalid": "Đó không phải là địa chỉ máy chủ. Hãy nhập địa chỉ như vixi.example.com.",
+      "insecure": "Địa chỉ này cần https. Http thường chỉ hoạt động với thiết bị này và địa chỉ mạng riêng.",
+      "official": "Địa chỉ đó thuộc về Vixi Cloud. Hãy chọn Vixi Cloud.",
+      "unreachable": "Không thể kết nối với máy chủ đó. Hãy kiểm tra địa chỉ và xem máy chủ có đang chạy không.",
+      "redirected": "Địa chỉ đó chuyển hướng đến địa chỉ khác. Hãy nhập địa chỉ cuối cùng.",
+      "notVixi": "Không có máy chủ Vixi tại địa chỉ đó.",
+      "badEndpoints": "Các địa chỉ của máy chủ đó không an toàn. Hãy nhờ người vận hành kiểm tra cài đặt.",
+      "failed": "Không thể đổi máy chủ. Hãy thử lại."
+    }
+  },
+  "join": {
+    "title": "Ai có thể tham gia?",
+    "sub": "Bạn có thể thay đổi sau trong Cài đặt.",
+    "single-user": {
+      "title": "Chỉ mình tôi",
+      "hint": "Không ai khác có thể tạo tài khoản."
+    },
+    "invite-only": {
+      "title": "Những người tôi mời",
+      "hint": "Chỉ người được mời mới có thể tạo tài khoản."
+    },
+    "open": {
+      "title": "Bất kỳ ai",
+      "hint": "Bất kỳ ai mở được máy chủ này đều có thể tạo tài khoản."
+    },
+    "closedNote": "Máy chủ này không nhận tài khoản mới. Hãy đăng nhập.",
+    "inviteNote": "Máy chủ này chỉ dành cho người được mời. Hãy dùng địa chỉ email được mời."
+  },
+  "setup": {
+    "step": "Bước {n}/{total}",
+    "tokenTitle": "Thiết lập máy chủ của bạn",
+    "tokenSub": "Nhập mã thiết lập mà trình cài đặt hiển thị hoặc dán toàn bộ liên kết thiết lập.",
+    "token": "Mã thiết lập",
+    "accountTitle": "Tạo tài khoản chủ sở hữu",
+    "accountSub": "Chủ sở hữu quản lý cài đặt và người dùng của máy chủ này.",
+    "modelTitle": "Kết nối mô hình AI",
+    "modelSub": "Vixi cần một mô hình để trả lời. Máy chủ của bạn lưu khóa ở dạng mã hóa.",
+    "provider": "Nhà cung cấp",
+    "apiKey": "Khóa API",
+    "baseUrl": "Địa chỉ Ollama",
+    "model": "Mô hình (không bắt buộc)",
+    "finish": "Hoàn tất thiết lập",
+    "skip": "Bỏ qua lúc này",
+    "errors": {
+      "badToken": "Mã thiết lập không đúng. Hãy kiểm tra nội dung trình cài đặt hiển thị rồi thử lại.",
+      "complete": "Máy chủ này đã được thiết lập. Hãy đăng nhập.",
+      "needKey": "Nhập khóa API.",
+      "needUrl": "Nhập địa chỉ Ollama, ví dụ http://ollama:11434."
+    }
+  },
+  "settings": {
+    "description": "Các cài đặt này áp dụng cho mọi người trên máy chủ. Chỉ chủ sở hữu mới xem được.",
+    "models": "Mô hình AI",
+    "ready": "Sẵn sàng",
+    "notSet": "Chưa thiết lập",
+    "fromEnv": "Đã đặt trong cấu hình máy chủ",
+    "change": "Thay đổi",
+    "add": "Thêm",
+    "people": "Người dùng",
+    "owner": "Chủ sở hữu",
+    "member": "Thành viên",
+    "saved": "Đã lưu"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "cloud": "คลาวด์ Vixi",
+  "computer": "คอมพิวเตอร์",
+  "runsOn": "ทำงานบน {name}",
+  "online": "ออนไลน์",
+  "offline": "ออฟไลน์",
+  "running": "กำลังทำงาน",
+  "runningOn": "กำลังทำงานบน {name}",
+  "stop": "หยุด",
+  "busyElsewhere": "แชทนี้กำลังทำงานบน {name} อยู่แล้ว กำลังติดตามที่นี่",
+  "fromDevice": "จาก {name}",
+  "fromThisDevice": "จากอุปกรณ์นี้",
+  "fromRemovedDevice": "จากอุปกรณ์ที่ถูกนำออก",
+  "fromRemovedNamed": "จาก {name} (ถูกนำออกแล้ว)",
+  "removedName": "{name} (ถูกนำออกแล้ว)",
+  "removedHint": "ทำงานบน {name} ซึ่งถูกนำออกจากอุปกรณ์ของคุณแล้ว",
+  "removedNotice": "{name} ถูกนำออกจากอุปกรณ์ของคุณแล้ว Vixi จึงใช้อุปกรณ์นี้ในแชทนี้ไม่ได้อีก",
+  "chooseComputer": "เลือกคอมพิวเตอร์"
+}

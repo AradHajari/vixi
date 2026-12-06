@@ -1,0 +1,6 @@
+{
+  "browser": "Le navigateur n’a pas pu démarrer.",
+  "site": "Ce site est inaccessible.",
+  "timeout": "Cela a pris trop de temps.",
+  "tool": "Un outil nécessaire n’est pas installé."
+}

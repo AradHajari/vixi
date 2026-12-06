@@ -1,0 +1,12 @@
+{
+  "remove": "Gỡ",
+  "removeTitle": "Gỡ {name}?",
+  "removeBody": "Nó dừng ngay lập tức. Ghép nối lại để dùng.",
+  "removed": "Đã gỡ {name}",
+  "replaceIntro": "Hoặc thay một máy tính bạn không còn dùng:",
+  "replace": "Thay {name}",
+  "replaceTitle": "Thay {name}?",
+  "replaceBody": "{name} dừng ngay lập tức. Ghép nối lại để dùng.",
+  "replaced": "Đã gỡ {old}. {name} đã kết nối.",
+  "limitWho": "{name} muốn kết nối. Gói của bạn có chỗ cho {count, plural, other {# máy tính}}."
+}

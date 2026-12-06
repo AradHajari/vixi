@@ -1,0 +1,13 @@
+{
+  "passkey": "用通行密鑰確認",
+  "password": "或使用帳號密碼",
+  "passwordFirst": "帳號密碼",
+  "withPassword": "用密碼確認",
+  "google": "使用 Google 確認",
+  "googleWaiting": "請在 Google 視窗中完成，之後會自動繼續。",
+  "sendCode": "寄驗證碼給我",
+  "codeSent": "我們已寄送 6 位數驗證碼到你的電子郵件。",
+  "code": "驗證碼",
+  "withCode": "使用驗證碼確認",
+  "notConfirmed": "無法確認是你本人，請再試一次。"
+}

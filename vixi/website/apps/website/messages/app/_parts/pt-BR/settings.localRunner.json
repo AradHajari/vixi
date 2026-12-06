@@ -1,0 +1,19 @@
+{
+  "title": "Este computador",
+  "runHere": "Executar o Vixi neste computador",
+  "hint": "Enquanto este computador estiver ligado, o Vixi trabalha aqui em vez da nuvem. Quando ele entrar em repouso, a nuvem continua de onde parou.",
+  "state": {
+    "off": "Desativado. O Vixi roda na nuvem.",
+    "preparing": "Preparando…",
+    "claiming": "Movendo o Vixi para este computador…",
+    "starting": "Movendo o Vixi para este computador…",
+    "running": "Rodando neste computador.",
+    "waiting": "O Vixi está terminando algo na nuvem. Depois ele vem para cá.",
+    "stopping": "Levando o Vixi de volta para a nuvem…",
+    "error": "Na nuvem por enquanto ({detail}).",
+    "unavailable": "Abra o assistente do Vixi AI neste computador para usar isto.",
+    "standby": "Outro computador seu está executando o Vixi. Este ajuda executando assistentes."
+  },
+  "prefer": "Preferir este computador",
+  "preferHint": "Quando vários computadores seus estão ligados, o Vixi roda neste."
+}

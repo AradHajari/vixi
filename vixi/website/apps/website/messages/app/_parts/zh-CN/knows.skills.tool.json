@@ -1,0 +1,20 @@
+{
+  "title": "已保存的代码",
+  "approved": "已审核",
+  "pending": "等待审核",
+  "changed": "在 Vixi 之外被修改",
+  "rejected": "已拒绝",
+  "version": "版本 {version}",
+  "approvedDetail": "这是 Vixi 为在类似任务中重复使用而编写的代码。安全审核已于 {date} 批准。",
+  "approvedDetailNoDate": "这是 Vixi 为在类似任务中重复使用而编写的代码。安全审核已批准。",
+  "pendingDetail": "Vixi 已保存这段代码，但安全审核暂时无法进行。在审核批准之前它不会运行。",
+  "changedDetail": "代码在 Vixi 之外被修改，在 Vixi 重新保存并审核之前不会运行。",
+  "rejectedDetail": "安全审核拒绝了这段代码，因此它不会运行。",
+  "reach": "可以访问的内容",
+  "never": "它无法运行其他程序，也无法读取你的密码。",
+  "why": "审核说明",
+  "showCode": "显示代码",
+  "hideCode": "隐藏代码",
+  "noCode": "代码文件缺失。",
+  "revokeHint": "删除此技能即可永久移除代码。锁定它可防止 Vixi 更改。"
+}

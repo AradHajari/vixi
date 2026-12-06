@@ -1,0 +1,20 @@
+{
+  "turnOn": "Slå på aviseringar",
+  "turnOff": "Stäng av aviseringar",
+  "failed": "Kunde inte spara. Kontrollera anslutningen och försök igen.",
+  "chat": {
+    "on": "Du får aviseringar om den här chatten.",
+    "off": "Inga fler aviseringar för den här chatten."
+  },
+  "workspace": {
+    "on": "Du får aviseringar om chattar i den här arbetsytan.",
+    "off": "Inga fler aviseringar för den här arbetsytan."
+  },
+  "project": {
+    "on": "Du får aviseringar om chattar i det här projektet.",
+    "off": "Inga fler aviseringar för det här projektet."
+  },
+  "projectTitle": "Aviseringar",
+  "projectRow": "Meddela mig",
+  "projectHint": "När en chatt i projektet är klar eller behöver dig."
+}

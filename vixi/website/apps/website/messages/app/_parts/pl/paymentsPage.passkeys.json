@@ -1,0 +1,17 @@
+{
+  "title": "Klucze dostępu",
+  "description": "Kluczem dostępu logujesz się i zatwierdzasz każdą płatność: odciskiem palca, twarzą lub blokadą ekranu.",
+  "add": "Dodaj klucz dostępu",
+  "added": "Dodano klucz dostępu",
+  "removed": "Usunięto klucz dostępu",
+  "emptyTitle": "Brak kluczy dostępu",
+  "emptyBody": "Poprosimy o utworzenie klucza przy pierwszym zatwierdzaniu płatności.",
+  "listLabel": "Twoje klucze dostępu",
+  "rowSub": "Dodano {added} · ostatnio użyty {used}",
+  "removeLabel": "Usuń klucz dostępu {name}",
+  "removeTitle": "Usunąć ten klucz dostępu?",
+  "removeDescription": "Nie zatwierdzisz nim już płatności. Usuń go też z przeglądarki lub menedżera haseł.",
+  "confirmRemoveTitle": "Potwierdź, że to Ty",
+  "confirmRemoveDescription": "Dla twojego bezpieczeństwa usunięcie klucza dostępu wymaga szybkiego potwierdzenia, że to ty. Potwierdź poniżej; pozostaniesz zalogowany.",
+  "confirmRemoveSignIn": "Dla twojego bezpieczeństwa usunięcie klucza dostępu wymaga niedawnego logowania. Zaloguj się ponownie, a potem usuń klucz."
+}

@@ -1,0 +1,17 @@
+{
+  "titleScreen": "Terjadi masalah di layar ini",
+  "titleApp": "Terjadi masalah",
+  "bodyScreen": "Bagian lain Vixi AI tetap berfungsi. Coba lagi, atau laporkan agar kami bisa memperbaikinya.",
+  "bodyApp": "Vixi AI mengalami masalah. Coba lagi, atau laporkan agar kami bisa memperbaikinya.",
+  "retry": "Coba lagi",
+  "reload": "Muat ulang Vixi AI",
+  "retryFailed": "Belum berhasil. Memuat ulang Vixi AI biasanya bisa mengatasinya.",
+  "report": "Laporkan",
+  "sending": "Mengirim…",
+  "sent": "Terima kasih. Laporan sudah kami terima.",
+  "sendFailed": "Laporan tidak bisa dikirim. Salin detailnya atau kirimkan lewat email.",
+  "copy": "Salin detail",
+  "copied": "Disalin",
+  "email": "Kirim lewat email",
+  "details": "Detail kesalahan"
+}

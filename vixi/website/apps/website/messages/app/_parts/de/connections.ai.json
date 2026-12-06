@@ -1,0 +1,20 @@
+{
+  "title": "KI-Abos",
+  "lead": "Nutze deine Abos von Claude, Codex, Cursor, OpenCode und Antigravity in jedem Chat",
+  "connectedCount": "{connected} von {total} verbunden",
+  "needsComputer": "Benötigt einen Computer",
+  "pairComputer": "Computer koppeln",
+  "notInstalled": "Nicht installiert",
+  "howInstall": "Installationsanleitung",
+  "signInNeeded": "Installiert, anmelden",
+  "connect": "Verbinden",
+  "reconnect": "Erneut verbinden",
+  "failed": "Test fehlgeschlagen",
+  "off": "Aus",
+  "connectedVia": "Verbunden · {how}",
+  "signedInUntested": "Angemeldet · {how} · nicht getestet",
+  "viaPlan": "{plan}-Abo",
+  "viaKey": "API-Schlüssel",
+  "viaSubscription": "Dein Abo",
+  "inConnections": "In Verbindungen öffnen"
+}

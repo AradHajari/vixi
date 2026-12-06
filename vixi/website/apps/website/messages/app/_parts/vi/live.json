@@ -1,0 +1,73 @@
+{
+  "title": "Trực tiếp",
+  "paneLabel": "Màn hình trực tiếp",
+  "live": "Trực tiếp",
+  "idle": "Rảnh",
+  "offline": "Ngoại tuyến",
+  "count": "{count, plural, other {# màn hình}}",
+  "fullscreen": "Toàn màn hình",
+  "exitFullscreen": "Thoát toàn màn hình",
+  "allScreens": "Tất cả màn hình",
+  "focus": "Xem {name} cỡ lớn",
+  "pick": "Hiện {name}",
+  "agent": "Vixi",
+  "connecting": "Đang kết nối với {name}…",
+  "waiting": "Đang chờ Vixi",
+  "cloudBrowser": "Trình duyệt đám mây",
+  "browserFallback": "Thẻ trình duyệt",
+  "screenOf": "Màn hình của {name}",
+  "state": {
+    "offlineTitle": "{name} đang ngoại tuyến",
+    "offlineBody": "Bạn sẽ thấy lại màn hình ngay khi máy trực tuyến trở lại.",
+    "unsupportedTitle": "Không có chế độ xem trực tiếp trên {name}",
+    "unsupportedBody": "Hãy cập nhật Vixi trên máy tính đó và cho phép Ghi màn hình để xem tại đây.",
+    "offTitle": "Chế độ xem trực tiếp đang tắt trên {name}",
+    "offBody": "Bật Xem trực tiếp trong cài đặt Vixi trên máy tính đó để xem tại đây.",
+    "failedTitle": "Chưa thấy được màn hình của {name}",
+    "failedBody": "Vixi cần quyền Ghi màn hình trên máy tính đó (Vixi AI > Máy tính > Quyền). Đang thử lại…",
+    "recordingTitle": "Ghi màn hình đang tắt đối với Vixi AI",
+    "recordingBody": "Cho phép Vixi AI ghi màn hình trong Cài đặt hệ thống > Quyền riêng tư & Bảo mật."
+  },
+  "empty": {
+    "title": "Xem Vixi làm việc",
+    "body": "Kết nối một máy tính với cuộc trò chuyện này từ menu thiết bị bên dưới ô tin nhắn. Màn hình của máy hiện ở đây, trực tiếp, mỗi khi Vixi dùng nó.",
+    "cta": "Kết nối máy tính",
+    "idleTitle": "Hiện chưa có gì để xem",
+    "idleBody": "Trang và màn hình hiện ở đây khi Vixi làm việc. Các trang Vixi mở vẫn được giữ mở cho bạn."
+  },
+  "steer": {
+    "hint": "Tiếp quản để tự nhấp và nhập trong trình duyệt này.",
+    "takeOver": "Tiếp quản",
+    "you": "Bạn đang điều khiển",
+    "handBack": "Trả lại cho Vixi",
+    "back": "Quay lại",
+    "forward": "Tiến",
+    "reload": "Tải lại",
+    "address": "Địa chỉ",
+    "type": "Gõ vào trang",
+    "send": "Gõ",
+    "enter": "Enter",
+    "failed": "Chưa thực hiện được. Hãy thử lại.",
+    "leftOpen": "Vixi đã để trang này mở sẵn cho bạn.",
+    "openPage": "Mở trang",
+    "computerHint": "Tiếp quản để tạm dừng Vixi và tự dùng máy tính này.",
+    "showApp": "Hiện ứng dụng",
+    "showAppNamed": "Hiện {app}"
+  },
+  "stale": {
+    "reconnecting": "Đang kết nối lại…",
+    "lastSeenSeconds": "Thấy lần cuối {n} giây trước",
+    "lastSeen": "Thấy lần cuối {when}"
+  },
+  "paused": {
+    "background": "Tab của Vixi đang chạy nền trong Safari. Đang hiển thị lần xem gần nhất."
+  },
+  "kind": {
+    "browser": "Trình duyệt",
+    "computer": "Máy tính"
+  },
+  "cursor": {
+    "still": "Vẫn đang làm việc…",
+    "working": "Đang làm việc…"
+  }
+}

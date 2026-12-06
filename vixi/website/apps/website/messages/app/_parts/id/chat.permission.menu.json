@@ -1,0 +1,6 @@
+{
+  "manual": "Bertanya sebelum tindakan berisiko apa pun.",
+  "smart": "Bertanya hanya jika benar-benar berisiko.",
+  "auto": "Tidak pernah bertanya. <a>Pengecualian</a>",
+  "changeDefault": "Ubah default"
+}

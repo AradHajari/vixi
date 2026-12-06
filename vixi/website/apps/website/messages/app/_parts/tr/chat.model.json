@@ -1,0 +1,21 @@
+{
+  "label": "Model",
+  "triggerTitle": "Model: bu sohbette hangi zekânın yanıt verdiği",
+  "pillLabel": "Bu sohbetteki model: {tier}",
+  "thisChat": "Bu sohbet",
+  "default": "Varsayılan",
+  "defaultHint": "Orta düzeyde düşünür: özenli, dengeli yanıtlar.",
+  "tier": {
+    "smart": "En iyi",
+    "fast": "Hızlı"
+  },
+  "desc": {
+    "smart": "En çok düşünür: yazı, kod ve zor sorular için en derin yanıtlar.",
+    "fast": "Biraz düşünür: en hızlı yanıtlar."
+  },
+  "locked": "Ücretli planlara dahildir. Planları gör",
+  "keepsHistory": "Değiştirmek bu sohbetin geçmişini korur.",
+  "saving": "Kaydediliyor",
+  "changeFailed": "Model değiştirilemedi: {error}",
+  "helperTier": "Bu yardımcı {tier} modelini kullanıyor"
+}

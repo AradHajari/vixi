@@ -1,0 +1,20 @@
+{
+  "title": "AI 구독",
+  "lead": "어떤 채팅에서든 Claude, Codex, Cursor, OpenCode, Antigravity 요금제 사용",
+  "connectedCount": "{total}개 중 {connected}개 연결됨",
+  "needsComputer": "컴퓨터 필요",
+  "pairComputer": "컴퓨터 페어링",
+  "notInstalled": "설치 안 됨",
+  "howInstall": "설치 방법",
+  "signInNeeded": "설치됨, 로그인 필요",
+  "connect": "연결",
+  "reconnect": "다시 연결",
+  "failed": "테스트 실패",
+  "off": "꺼짐",
+  "connectedVia": "연결됨 · {how}",
+  "signedInUntested": "로그인됨 · {how} · 테스트 안 됨",
+  "viaPlan": "{plan} 요금제",
+  "viaKey": "API 키",
+  "viaSubscription": "내 구독",
+  "inConnections": "연결에서 열기"
+}

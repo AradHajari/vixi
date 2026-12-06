@@ -1,0 +1,6 @@
+{
+  "online": "온라인",
+  "working": "작업 중",
+  "offline": "오프라인",
+  "offlineSince": "오프라인 · 마지막 확인 {when}"
+}

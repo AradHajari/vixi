@@ -1,0 +1,9 @@
+{
+  "browser": "“{name}” ({os}) tarayıcısı Vixi AI’nızı kullanabilsin mi?\n\nYalnızca bunu az önce kendi tarayıcınızda başlattıysanız devam edin.",
+  "computer": "“{name}” ({os}) bilgisayarı Vixi AI’nızı kullanabilsin mi?\n\nYalnızca bunu az önce kendi bilgisayarınızda başlattıysanız devam edin.",
+  "allow": "İzin ver",
+  "requester": "İsteyen: {from}.",
+  "app": "Vixi AI uygulaması",
+  "cli": "Vixi komut satırı",
+  "codeInvalid": "Bu kod işe yaramadı. Kontrol edip tekrar deneyin."
+}

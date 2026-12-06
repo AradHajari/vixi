@@ -1,0 +1,234 @@
+{
+  "loading": "جارٍ التحميل",
+  "working": "قيد العمل",
+  "copyLabel": "نسخ {label}",
+  "time": {
+    "never": "أبدًا",
+    "justNow": "الآن",
+    "minAgo": "{n, plural, one {قبل # د} other {قبل # د}}",
+    "hoursAgo": "{n, plural, one {قبل # س} other {قبل # س}}",
+    "yesterday": "أمس",
+    "daysAgo": "{n, plural, one {قبل # يوم} two {قبل يومين} few {قبل # أيام} many {قبل # يومًا} other {قبل # يوم}}",
+    "now": "الآن",
+    "inMin": "{n, plural, one {بعد # د} other {بعد # د}}",
+    "inHours": "{n, plural, one {بعد # س} other {بعد # س}}",
+    "tomorrow": "غدًا",
+    "inDays": "{n, plural, one {بعد # يوم} two {بعد يومين} few {بعد # أيام} many {بعد # يومًا} other {بعد # يوم}}"
+  },
+  "role": {
+    "owner": "المالك",
+    "admin": "مشرف",
+    "security_admin": "مشرف الأمان",
+    "billing_admin": "مشرف الفوترة",
+    "member": "عضو",
+    "guest": "ضيف",
+    "viewer": "مشاهد",
+    "school_admin": "مشرف المدرسة",
+    "teacher": "معلّم",
+    "student": "طالب",
+    "guardian": "ولي أمر"
+  },
+  "provider": {
+    "upload": "الملفات المرفوعة",
+    "web": "صفحات الويب",
+    "meeting": "ملاحظات الاجتماعات"
+  },
+  "classification": {
+    "public": "عام",
+    "internal": "داخلي",
+    "confidential": "سري",
+    "restricted": "مقيّد"
+  },
+  "risk": {
+    "title": "المخاطر",
+    "chipTitle": "{label}: {word}",
+    "chipLabel": "{label}:",
+    "reversibility": {
+      "label": "قابلية التراجع",
+      "words": [
+        "للقراءة فقط",
+        "سهل التراجع عنه",
+        "صعب التراجع عنه",
+        "لا يمكن التراجع عنه"
+      ]
+    },
+    "money": {
+      "label": "المال",
+      "words": [
+        "بلا مال",
+        "أقل من 50 دولارًا",
+        "أقل من 500 دولار",
+        "500 دولار أو أكثر"
+      ]
+    },
+    "reach": {
+      "label": "النطاق",
+      "words": [
+        "أنت فقط",
+        "فريقك",
+        "الشركة كلها",
+        "خارج الشركة"
+      ]
+    },
+    "sensitivity": {
+      "label": "الحساسية",
+      "words": [
+        "عام",
+        "داخلي",
+        "سري",
+        "مقيّد"
+      ]
+    }
+  },
+  "data": {
+    "screenshot": "لقطة شاشة",
+    "run": {
+      "queued": "في قائمة الانتظار",
+      "running": "قيد التشغيل",
+      "waiting": "في الانتظار",
+      "succeeded": "نجح",
+      "failed": "فشل",
+      "cancelled": "ملغى",
+      "refused": "مرفوض"
+    },
+    "trigger": {
+      "manual": "عندما تبدؤه",
+      "schedule": "وفق جدول ({cron})",
+      "email": "عند وصول بريد",
+      "slack": "عند {event} في Slack",
+      "slackDefaultEvent": "رسالة",
+      "webhook": "عند استدعاء الـ webhook",
+      "event": "عندما يرسل {source} الحدث {event}",
+      "file": "عند إضافة ملف"
+    },
+    "flow": {
+      "get": "جلب {source}",
+      "approves": "يوافق {approver}",
+      "if": "إذا {cond}",
+      "notify": "إشعار {channel}"
+    },
+    "source": {
+      "uploaded": "الملفات المرفوعة",
+      "folders": "{provider}: {count, plural, one {مجلد واحد} two {مجلدان} few {# مجلدات} many {# مجلدًا} other {# مجلد}}",
+      "files": "{provider}: {count, plural, one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}}",
+      "channels": "{provider}: {count, plural, one {قناة واحدة} two {قناتان} few {# قنوات} many {# قناة} other {# قناة}}"
+    },
+    "verb": {
+      "send": "إرسال",
+      "post": "نشر",
+      "reply": "رد",
+      "pay_bill": "دفع",
+      "pay": "دفع",
+      "submit_form": "إرسال نموذج",
+      "create_bill": "إنشاء فاتورة",
+      "fill": "ملء نموذج",
+      "update_deal": "تحديث صفقة",
+      "delete": "حذف",
+      "share_public": "مشاركة علنية",
+      "continue": "متابعة سير العمل"
+    },
+    "toolWithApp": "{verb} ({app})",
+    "thePayee": "المستفيد",
+    "payTitle": "دفع {amount} إلى {payee}",
+    "toolTarget": "{verb} ← {target}",
+    "runLabel": {
+      "workflow": "تشغيل سير عمل",
+      "task": "مهمة",
+      "chat": "محادثة",
+      "request": "طلب"
+    },
+    "action": {
+      "org_create": "أنشأ المؤسسة",
+      "org_update": "غيّر إعدادات المؤسسة",
+      "org_invite": "دعا أشخاصًا",
+      "org_invite_accept": "انضم",
+      "org_invite_revoke": "ألغى دعوة",
+      "org_member_update": "غيّر عضوًا",
+      "org_member_offboard": "أنهى عضوية عضو",
+      "org_group_create": "أنشأ مجموعة",
+      "org_group_update": "أعاد تسمية مجموعة",
+      "org_group_delete": "حذف مجموعة",
+      "org_group_members": "غيّر أعضاء مجموعة",
+      "org_domain_add": "أضاف نطاقًا",
+      "org_domain_verify": "تحقق من نطاق",
+      "org_sso_update": "غيّر تسجيل الدخول الموحّد",
+      "org_sso_delete": "أوقف تسجيل الدخول الموحّد",
+      "org_scim_token_rotate": "بدّل رمز SCIM",
+      "org_scim_token_revoke": "ألغى رمز SCIM",
+      "org_billing_seats": "غيّر المقاعد",
+      "space_create": "أنشأ مساحة",
+      "space_update": "غيّر مساحة",
+      "space_members": "غيّر من يستطيع رؤية مساحة",
+      "knowledge_source_create": "ربط مصدرًا",
+      "knowledge_source_delete": "أزال مصدرًا",
+      "knowledge_upload": "رفع ملفًا",
+      "knowledge_document_delete": "حذف ملفًا",
+      "knowledge_search": "بحث في معرفة الشركة",
+      "knowledge_answer": "طرح سؤالًا",
+      "knowledge_access_request": "طلب الوصول إلى مستند",
+      "knowledge_access_approve": "شارك مستندًا",
+      "knowledge_access_deny": "رفض طلب وصول",
+      "knowledge_answer_verify": "وثّق إجابة",
+      "knowledge_memory_delete": "حذف ذكرى",
+      "agent_create": "أنشأ زميلًا",
+      "agent_update": "غيّر زميلًا",
+      "agent_stage": "غيّر مرحلة زميل",
+      "agent_stage_override": "رقّى زميلًا (تجاوز)",
+      "agent_retire": "أحال زميلًا إلى التقاعد",
+      "agent_propose": "اقترح إجراءً",
+      "agent_proposal_accept": "قبل اقتراحًا",
+      "agent_proposal_reject": "رفض اقتراحًا",
+      "agent_report": "رفع تقريرًا إلى مالكه",
+      "agent_escalation": "صعّد إلى مالكه",
+      "agent_budget_paused": "أُوقف عند بلوغ ميزانيته",
+      "delegation_grant": "فوّض أدوات",
+      "delegation_revoke": "ألغى تفويضًا",
+      "policy_update": "غيّر سياسة",
+      "policy_deny": "حُظر بسبب سياسة",
+      "policy_approve": "احتاج إلى موافقة",
+      "policy_propose": "اقترح (وضع الظل)",
+      "approval_request": "طلب موافقة",
+      "approval_approve": "وافق على طلب",
+      "approval_deny": "رفض طلبًا",
+      "approval_expire": "انتهت صلاحية الموافقة",
+      "approval_passkey_failed": "فشل في التحقق بمفتاح المرور",
+      "audit_export_create": "أضاف تصدير تدقيق",
+      "audit_export_delete": "أزال تصدير تدقيق",
+      "run_tainted": "قرأ محتوى خارجيًا (الإرسال إلى الخارج يحتاج إلى موافقة)",
+      "slack_install": "ثبّت تطبيق Slack",
+      "slack_uninstall": "أزال تطبيق Slack",
+      "exposure_fix": "أصلح حالة تعرّض",
+      "exposure_ignore": "تجاهل حالة تعرّض",
+      "exposure_scan": "أجرى فحص تعرّض"
+    },
+    "audit": {
+      "aTeammate": "زميل",
+      "someone": "شخص ما",
+      "killSwitch": "استخدم مفتاح الإيقاف ({what})",
+      "ran": "شغّل {what}",
+      "line": "{actor} {action}",
+      "lineDetail": "{actor} {action}: {detail}",
+      "lineFor": "{actor} {action} لـ {name}",
+      "lineDetailFor": "{actor} {action}: {detail} لـ {name}"
+    }
+  },
+  "graph": {
+    "type": {
+      "trigger": "المشغّل",
+      "fetch": "الجلب",
+      "agent": "Vixi",
+      "tool": "إجراء",
+      "approval": "موافقة",
+      "condition": "شرط",
+      "transform": "تحويل",
+      "notify": "إشعار",
+      "swarm": "فريق من المساعدين"
+    }
+  },
+  "inviteResult": {
+    "emailSent": "أُرسل البريد",
+    "sendYourself": "أرسل هذا الرابط بنفسك",
+    "note": "{count, plural, one {تعذّر إرسال هذه الدعوة بالبريد، فأرسل الرابط بنفسك. يعمل مع هذا العنوان فقط.} other {تعذّر إرسال هذه الدعوات بالبريد، فأرسل الروابط بنفسك. يعمل كل رابط مع عنوانه فقط.}}",
+    "copyLabel": "رابط الدعوة لـ {email}"
+  }
+}

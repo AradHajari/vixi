@@ -1,0 +1,86 @@
+{
+  "server": {
+    "label": "Server",
+    "title": "Pilih server",
+    "lead": "Kata sandi, pesan, dan filemu dikirim ke server yang kamu pilih.",
+    "cloudHint": "Layanan Vixi AI. Ini pilihan bawaan.",
+    "own": "Server mandiri",
+    "ownHint": "Server Vixi yang dijalankan olehmu atau timmu.",
+    "address": "Alamat server",
+    "localNote": "Gunakan https. Http biasa hanya berfungsi untuk perangkat ini dan alamat jaringan pribadi, seperti 192.168.1.20.",
+    "separate": "Setiap server menyimpan sesi masuknya sendiri. Berganti server tidak menghapus apa pun.",
+    "continue": "Lanjutkan",
+    "back": "Kembali",
+    "confirmTitle": "Percayai server ini?",
+    "confirmBody": "Kata sandi, pesan, dan filemu akan dikirim ke server ini. Lanjutkan hanya jika kamu tahu siapa yang menjalankannya.",
+    "otherHosts": "Server ini juga menggunakan alamat berikut:",
+    "otherConfirm": "Saya juga memercayai alamat ini",
+    "insecureNote": "Koneksi ini tidak dienkripsi. Siapa pun di jaringan yang sama bisa membacanya. Gunakan hanya di jaringan yang kamu percayai.",
+    "needsSetup": "Server ini belum disiapkan. Selanjutnya kamu akan membuat akun pemilik.",
+    "connect": "Hubungkan",
+    "errors": {
+      "empty": "Masukkan alamat server.",
+      "invalid": "Itu bukan alamat server. Masukkan alamat seperti vixi.example.com.",
+      "insecure": "Alamat ini memerlukan https. Http biasa hanya berfungsi untuk perangkat ini dan alamat jaringan pribadi.",
+      "official": "Alamat itu milik Vixi Cloud. Pilih Vixi Cloud saja.",
+      "unreachable": "Server itu tidak dapat dijangkau. Periksa alamatnya dan pastikan server berjalan.",
+      "redirected": "Alamat itu mengalihkan ke alamat lain. Masukkan alamat akhirnya.",
+      "notVixi": "Tidak ada server Vixi di alamat itu.",
+      "badEndpoints": "Alamat server itu tidak aman. Minta pengelolanya memeriksa pengaturannya.",
+      "failed": "Server tidak dapat diubah. Coba lagi."
+    }
+  },
+  "join": {
+    "title": "Siapa yang bisa bergabung?",
+    "sub": "Kamu bisa mengubahnya nanti di Pengaturan.",
+    "single-user": {
+      "title": "Hanya saya",
+      "hint": "Orang lain tidak bisa membuat akun."
+    },
+    "invite-only": {
+      "title": "Orang yang saya undang",
+      "hint": "Hanya orang yang diundang yang bisa membuat akun."
+    },
+    "open": {
+      "title": "Siapa saja",
+      "hint": "Siapa pun yang bisa membuka server ini bisa membuat akun."
+    },
+    "closedNote": "Server ini tidak menerima akun baru. Silakan masuk.",
+    "inviteNote": "Server ini hanya untuk yang diundang. Gunakan alamat email yang diundang."
+  },
+  "setup": {
+    "step": "Langkah {n} dari {total}",
+    "tokenTitle": "Siapkan servermu",
+    "tokenSub": "Masukkan kode penyiapan dari penginstal, atau tempelkan seluruh tautan penyiapan.",
+    "token": "Kode penyiapan",
+    "accountTitle": "Buat akun pemilik",
+    "accountSub": "Pemilik mengelola pengaturan dan pengguna server ini.",
+    "modelTitle": "Hubungkan model AI",
+    "modelSub": "Vixi memerlukan model untuk menjawab. Servermu menyimpan kunci dalam bentuk terenkripsi.",
+    "provider": "Penyedia",
+    "apiKey": "Kunci API",
+    "baseUrl": "Alamat Ollama",
+    "model": "Model (opsional)",
+    "finish": "Selesaikan penyiapan",
+    "skip": "Lewati dulu",
+    "errors": {
+      "badToken": "Kode penyiapan itu salah. Periksa yang ditampilkan penginstal lalu coba lagi.",
+      "complete": "Server ini sudah disiapkan. Silakan masuk.",
+      "needKey": "Masukkan kunci API.",
+      "needUrl": "Masukkan alamat Ollama, misalnya http://ollama:11434."
+    }
+  },
+  "settings": {
+    "description": "Pengaturan ini berlaku untuk semua orang di server ini. Hanya pemilik yang bisa melihatnya.",
+    "models": "Model AI",
+    "ready": "Siap",
+    "notSet": "Belum disiapkan",
+    "fromEnv": "Diatur dalam konfigurasi server",
+    "change": "Ubah",
+    "add": "Tambah",
+    "people": "Pengguna",
+    "owner": "Pemilik",
+    "member": "Anggota",
+    "saved": "Tersimpan"
+  }
+}

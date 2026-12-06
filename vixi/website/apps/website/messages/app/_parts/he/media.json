@@ -1,0 +1,47 @@
+{
+  "download": {
+    "aria": "הורדה: {title}",
+    "starting": "מתחיל…",
+    "peers": "מחפש מקורות ({peers} עמיתים)…",
+    "progress": "{pct}% מתוך {total}",
+    "speed": "{speed}/שנ׳",
+    "eta": "נותרו {eta}",
+    "peerCount": "{n} עמיתים",
+    "converting": "ממיר כדי שיתנגן בכל מכשיר… {pct}%",
+    "convertingNoPct": "ממיר כדי שיתנגן בכל מכשיר…",
+    "sharing": "כמעט מוכן…",
+    "cancel": "ביטול",
+    "cancelTitle": "לעצור את ההורדה ולמחוק את מה שהורד",
+    "cancelled": "ההורדה בוטלה",
+    "failed": "ההורדה נכשלה",
+    "playNow": "לנגן עכשיו",
+    "playWhileDownloading": "מתחיל לנגן בזמן ששאר הקובץ יורד",
+    "buffering": "טוען… {pct}%",
+    "playsWhenDone": "הפורמט הזה יתנגן כשההורדה תסתיים",
+    "playerFailed": "עדיין אי אפשר לנגן. נסו שוב בעוד רגע.",
+    "retry": "לנסות שוב",
+    "fromSource": "מ־{source}",
+    "credit": "קרדיט: {text}",
+    "licence": "רישיון: {name}",
+    "viaTorrent": "דרך BitTorrent (Internet Archive)",
+    "switchedToDirect": "עבר להורדה ישירה",
+    "unavailable": "ההורדה הזו כבר לא זמינה"
+  },
+  "title": {
+    "aria": "{title}: {verb, select, watch {איפה לצפות} listen {איפה להאזין} other {איפה לקרוא}}",
+    "watch": "איפה לצפות",
+    "listen": "איפה להאזין",
+    "read": "איפה לקרוא",
+    "trailer": "לנגן טריילר",
+    "trailerOnYoutube": "טריילר ב־YouTube",
+    "more": "עוד",
+    "less": "פחות",
+    "copyrighted": "מוגן בזכויות יוצרים: Vixi לא מוריד אותו, אבל כאן אפשר להשיג אותו באופן חוקי.",
+    "unavailable": "הכרטיס הזה כבר לא זמין",
+    "openOn": "לפתוח את {name}"
+  },
+  "player": {
+    "loading": "טוען נגן…",
+    "failed": "אי אפשר להזרים את הקובץ הזה"
+  }
+}

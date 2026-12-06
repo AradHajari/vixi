@@ -1,0 +1,73 @@
+{
+  "title": "Langsung",
+  "paneLabel": "Layar langsung",
+  "live": "Langsung",
+  "idle": "Diam",
+  "offline": "Offline",
+  "count": "{count, plural, other {# layar}}",
+  "fullscreen": "Layar penuh",
+  "exitFullscreen": "Keluar dari layar penuh",
+  "allScreens": "Semua layar",
+  "focus": "Tonton {name} dalam ukuran besar",
+  "pick": "Tampilkan {name}",
+  "agent": "Vixi",
+  "connecting": "Menghubungkan ke {name}…",
+  "waiting": "Menunggu Vixi",
+  "cloudBrowser": "Browser cloud",
+  "browserFallback": "Tab browser",
+  "screenOf": "Layar {name}",
+  "state": {
+    "offlineTitle": "{name} sedang offline",
+    "offlineBody": "Layarnya akan terlihat lagi begitu kembali online.",
+    "unsupportedTitle": "Tampilan langsung tidak tersedia di {name}",
+    "unsupportedBody": "Perbarui Vixi di komputer itu dan izinkan Perekaman Layar untuk menontonnya di sini.",
+    "offTitle": "Tampilan langsung nonaktif di {name}",
+    "offBody": "Aktifkan Tampilan langsung di pengaturan Vixi pada komputer itu untuk menontonnya di sini.",
+    "failedTitle": "Layar {name} belum terlihat",
+    "failedBody": "Vixi memerlukan Perekaman Layar di komputer itu (Vixi AI > Komputer > Izin). Mencoba lagi…",
+    "recordingTitle": "Perekaman Layar nonaktif untuk Vixi AI",
+    "recordingBody": "Izinkan Perekaman Layar untuk Vixi AI di Pengaturan Sistem > Privasi & Keamanan."
+  },
+  "empty": {
+    "title": "Lihat Vixi bekerja",
+    "body": "Hubungkan komputer ke chat ini dari menu perangkat di bawah kotak pesan. Layarnya tampil di sini, secara langsung, setiap kali Vixi menggunakannya.",
+    "cta": "Hubungkan komputer",
+    "idleTitle": "Belum ada yang bisa dilihat",
+    "idleBody": "Halaman dan layar muncul di sini saat Vixi bekerja. Halaman yang dibuka Vixi tetap terbuka untukmu."
+  },
+  "steer": {
+    "hint": "Ambil alih untuk mengeklik dan mengetik sendiri di browser ini.",
+    "takeOver": "Ambil alih",
+    "you": "Kamu yang memegang kendali",
+    "handBack": "Serahkan kembali ke Vixi",
+    "back": "Kembali",
+    "forward": "Maju",
+    "reload": "Muat ulang",
+    "address": "Alamat",
+    "type": "Ketik di halaman",
+    "send": "Ketik",
+    "enter": "Enter",
+    "failed": "Tidak berhasil. Coba lagi.",
+    "leftOpen": "Vixi membiarkan halaman ini tetap terbuka untukmu.",
+    "openPage": "Buka halaman",
+    "computerHint": "Ambil alih untuk menjeda Vixi dan memakai komputer ini sendiri.",
+    "showApp": "Tampilkan app",
+    "showAppNamed": "Tampilkan {app}"
+  },
+  "stale": {
+    "reconnecting": "Menyambungkan kembali…",
+    "lastSeenSeconds": "Terakhir terlihat {n} dtk lalu",
+    "lastSeen": "Terakhir terlihat {when}"
+  },
+  "paused": {
+    "background": "Tab Vixi berada di latar belakang di Safari. Menampilkan tampilan terakhir."
+  },
+  "kind": {
+    "browser": "Browser",
+    "computer": "Komputer"
+  },
+  "cursor": {
+    "still": "Masih bekerja…",
+    "working": "Bekerja…"
+  }
+}

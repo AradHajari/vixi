@@ -1,0 +1,82 @@
+{
+  "nav": "Tác nhân lập trình",
+  "title": "Tác nhân lập trình và gói đăng ký",
+  "lead": "Chọn tác nhân lập trình nào Vixi được dùng và dùng với gói đăng ký nào. Vixi không bao giờ thấy mật khẩu hay token đăng nhập của bạn.",
+  "loadError": "Không thể tìm các tác nhân lập trình của bạn. Hãy kiểm tra máy tính đang bật và có kết nối, rồi thử lại.",
+  "empty": {
+    "title": "Chưa kết nối máy tính nào",
+    "body": "Hãy kết nối một máy tính để Vixi tìm các tác nhân lập trình đã cài trên đó.",
+    "action": "Kết nối máy tính"
+  },
+  "state": {
+    "working": "Đang hoạt động",
+    "unverified": "Chưa kiểm tra",
+    "checking": "Đang kiểm tra…",
+    "failed": "Kiểm tra thất bại",
+    "needs_login": "Chưa kết nối",
+    "missing": "Chưa cài đặt",
+    "off": "Tắt"
+  },
+  "via": {
+    "apiKey": "Khóa API",
+    "plan": "Gói {plan}",
+    "subscription": "Gói đăng ký của bạn"
+  },
+  "foundOn": "trên {computer}",
+  "missing": "Không tìm thấy trên máy tính của bạn. Hãy cài đặt rồi mở lại màn hình này.",
+  "missingHint": "Không tìm thấy trên máy tính của bạn. Cách cài đặt: {hint}",
+  "testOk": "Kiểm tra thành công trong {s} giây",
+  "allow": "Cho phép Vixi dùng {agent}",
+  "connect": "Kết nối",
+  "connecting": "Đang chờ bạn đăng nhập…",
+  "connectHint": "Mở trang đăng nhập riêng của {agent} trong trình duyệt. Vixi không bao giờ thấy mật khẩu hay token của bạn.",
+  "connectingHint": "Hãy hoàn tất đăng nhập {agent} trong trình duyệt. Màn hình này tự cập nhật.",
+  "connectHintTerminal": "Mở cửa sổ Terminal trên máy tính của bạn để bạn đăng nhập vào {agent}. Vixi không bao giờ thấy mật khẩu hoặc token của bạn.",
+  "connectingHintTerminal": "Hoàn tất đăng nhập {agent} trong cửa sổ Terminal. Màn hình này tự cập nhật.",
+  "connectTimeout": "Chưa hoàn tất đăng nhập {agent}. Nhấn Kết nối để thử lại.",
+  "connectFailed": "Không thể bắt đầu đăng nhập {agent}. Hãy mở {agent} một lần trong terminal, đăng nhập ở đó, rồi quay lại đây và nhấn Kiểm tra.",
+  "useKey": "Dùng khóa API thay thế",
+  "key": {
+    "label": "Khóa API",
+    "placeholder": "Dán khóa của bạn",
+    "save": "Xác minh và lưu",
+    "bad": "Khóa đó không dùng được. Hãy kiểm tra và dán lại.",
+    "hint": "Được lưu trong Keychain của máy tính bạn và chỉ dùng cho {agent}.",
+    "remove": "Xóa khóa",
+    "saving": "Đang lưu…",
+    "verifying": "Đang xác minh khóa của bạn…",
+    "desktopOnly": "Khóa API được lưu trên máy tính của bạn, không phải trong trình duyệt. Hãy mở ứng dụng Vixi cho máy tính, vào Cài đặt > Tác nhân lập trình và thêm khóa {agent} của bạn ở đó.",
+    "openDesktop": "Mở ứng dụng Vixi cho máy tính",
+    "noDesktop": "Ứng dụng máy tính không mở.",
+    "download": "Tải xuống"
+  },
+  "cancel": "Hủy",
+  "test": "Kiểm tra",
+  "testAgain": "Kiểm tra lại",
+  "testing": "Đang gửi một tin nhắn kiểm tra rất ngắn…",
+  "testFailed": "Tin nhắn kiểm tra không nhận được phản hồi. Hãy kiểm tra đăng nhập rồi nhấn Kiểm tra lại.",
+  "usage": {
+    "title": "Mức sử dụng",
+    "window5h": "Giới hạn 5 giờ",
+    "window7d": "Giới hạn hằng tuần",
+    "windowOther": "Giới hạn sử dụng",
+    "used": "Đã dùng {pct}%",
+    "resets": "đặt lại {when}",
+    "tokens": "{n} token",
+    "notReported": "{agent} không báo cáo mức sử dụng.",
+    "notReportedShort": "Không có báo cáo",
+    "counted": "Vixi đã đếm {n} token trong tháng này.",
+    "session": "Hôm nay",
+    "week": "Tuần này",
+    "month": "Tháng này",
+    "byProject": "Theo dự án",
+    "synced": "Cập nhật {when}"
+  },
+  "project": {
+    "allow": "Cho phép {agent} trong dự án này",
+    "offInSettings": "Đang tắt trong Cài đặt",
+    "notConnected": "Chưa kết nối",
+    "hint": "Tác nhân đang tắt sẽ không bao giờ được dùng trong dự án này.",
+    "manage": "Thiết lập tác nhân"
+  }
+}

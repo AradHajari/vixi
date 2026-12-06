@@ -1,0 +1,5 @@
+{
+  "alreadyConnected": "Komputer ini sudah terhubung sebagai {name}.",
+  "maybeConnected": "Jika komputer ini adalah {name}, komputer ini sudah terhubung. Tidak ada lagi yang perlu dilakukan.",
+  "limit": "Paket Anda mencakup satu komputer. Upgrade untuk menambahkan yang lain."
+}

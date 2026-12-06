@@ -1,0 +1,17 @@
+{
+  "title": "Passkeys",
+  "description": "Use a passkey to sign in and to approve every payment: your fingerprint, face or screen lock.",
+  "add": "Add a passkey",
+  "added": "Passkey added",
+  "removed": "Passkey removed",
+  "emptyTitle": "No passkeys yet",
+  "emptyBody": "You’ll be asked to create one the first time you approve a payment.",
+  "listLabel": "Your passkeys",
+  "rowSub": "Added {added} · last used {used}",
+  "removeLabel": "Remove passkey {name}",
+  "removeTitle": "Remove this passkey?",
+  "removeDescription": "You won’t be able to approve payments with it. Remove it from your browser or password manager too.",
+  "confirmRemoveTitle": "Confirm it's you",
+  "confirmRemoveDescription": "For your security, removing a passkey needs a quick check that it’s you. Confirm below; you stay signed in.",
+  "confirmRemoveSignIn": "For your security, removing a passkey needs a recent sign-in. Sign in again, then remove it."
+}

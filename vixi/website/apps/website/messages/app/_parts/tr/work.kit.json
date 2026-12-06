@@ -1,0 +1,234 @@
+{
+  "loading": "Yükleniyor",
+  "working": "Çalışıyor",
+  "copyLabel": "{label} kopyala",
+  "time": {
+    "never": "hiç",
+    "justNow": "az önce",
+    "minAgo": "{n, plural, one {# dk önce} other {# dk önce}}",
+    "hoursAgo": "{n, plural, one {# sa önce} other {# sa önce}}",
+    "yesterday": "dün",
+    "daysAgo": "{n, plural, one {# gün önce} other {# gün önce}}",
+    "now": "şimdi",
+    "inMin": "{n, plural, one {# dk sonra} other {# dk sonra}}",
+    "inHours": "{n, plural, one {# sa sonra} other {# sa sonra}}",
+    "tomorrow": "yarın",
+    "inDays": "{n, plural, one {# gün sonra} other {# gün sonra}}"
+  },
+  "role": {
+    "owner": "Sahip",
+    "admin": "Yönetici",
+    "security_admin": "Güvenlik yöneticisi",
+    "billing_admin": "Faturalama yöneticisi",
+    "member": "Üye",
+    "guest": "Konuk",
+    "viewer": "Görüntüleyen",
+    "school_admin": "Okul yöneticisi",
+    "teacher": "Öğretmen",
+    "student": "Öğrenci",
+    "guardian": "Veli"
+  },
+  "provider": {
+    "upload": "Yüklemeler",
+    "web": "Web sayfaları",
+    "meeting": "Toplantı notları"
+  },
+  "classification": {
+    "public": "Herkese açık",
+    "internal": "Dahili",
+    "confidential": "Gizli",
+    "restricted": "Kısıtlı"
+  },
+  "risk": {
+    "title": "Risk",
+    "chipTitle": "{label}: {word}",
+    "chipLabel": "{label}:",
+    "reversibility": {
+      "label": "Geri alınabilirlik",
+      "words": [
+        "Salt okunur",
+        "Kolay geri alınır",
+        "Zor geri alınır",
+        "Geri alınamaz"
+      ]
+    },
+    "money": {
+      "label": "Para",
+      "words": [
+        "Para yok",
+        "$50 altı",
+        "$500 altı",
+        "$500 veya üzeri"
+      ]
+    },
+    "reach": {
+      "label": "Erişim",
+      "words": [
+        "Yalnızca siz",
+        "Ekibiniz",
+        "Tüm şirket",
+        "Şirket dışı"
+      ]
+    },
+    "sensitivity": {
+      "label": "Hassasiyet",
+      "words": [
+        "Herkese açık",
+        "Dahili",
+        "Gizli",
+        "Kısıtlı"
+      ]
+    }
+  },
+  "data": {
+    "screenshot": "Ekran görüntüsü",
+    "run": {
+      "queued": "Sırada",
+      "running": "Çalışıyor",
+      "waiting": "Bekliyor",
+      "succeeded": "Başarılı",
+      "failed": "Başarısız",
+      "cancelled": "İptal edildi",
+      "refused": "Reddedildi"
+    },
+    "trigger": {
+      "manual": "Siz başlattığınızda",
+      "schedule": "Zamanlanmış ({cron})",
+      "email": "E-posta geldiğinde",
+      "slack": "Slack’te {event} olduğunda",
+      "slackDefaultEvent": "mesaj",
+      "webhook": "Webhook çağrıldığında",
+      "event": "{source}, {event} gönderdiğinde",
+      "file": "Dosya eklendiğinde"
+    },
+    "flow": {
+      "get": "{source} al",
+      "approves": "{approver} onaylar",
+      "if": "{cond} ise",
+      "notify": "{channel} kanalını bilgilendir"
+    },
+    "source": {
+      "uploaded": "Yüklenen dosyalar",
+      "folders": "{provider}: {count, plural, one {# klasör} other {# klasör}}",
+      "files": "{provider}: {count, plural, one {# dosya} other {# dosya}}",
+      "channels": "{provider}: {count, plural, one {# kanal} other {# kanal}}"
+    },
+    "verb": {
+      "send": "Gönder",
+      "post": "Paylaş",
+      "reply": "Yanıtla",
+      "pay_bill": "Öde",
+      "pay": "Öde",
+      "submit_form": "Form gönder",
+      "create_bill": "Fatura oluştur",
+      "fill": "Form doldur",
+      "update_deal": "Anlaşmayı güncelle",
+      "delete": "Sil",
+      "share_public": "Herkese açık paylaş",
+      "continue": "İş akışına devam et"
+    },
+    "toolWithApp": "{verb} ({app})",
+    "thePayee": "alıcı",
+    "payTitle": "{payee} alıcısına {amount} öde",
+    "toolTarget": "{verb} → {target}",
+    "runLabel": {
+      "workflow": "İş akışı çalıştırması",
+      "task": "Görev",
+      "chat": "Sohbet",
+      "request": "İstek"
+    },
+    "action": {
+      "org_create": "kurumu oluşturdu",
+      "org_update": "kurum ayarlarını değiştirdi",
+      "org_invite": "kişileri davet etti",
+      "org_invite_accept": "katıldı",
+      "org_invite_revoke": "bir daveti iptal etti",
+      "org_member_update": "bir üyeyi değiştirdi",
+      "org_member_offboard": "bir üyeyi ayırdı",
+      "org_group_create": "bir grup oluşturdu",
+      "org_group_update": "bir grubu yeniden adlandırdı",
+      "org_group_delete": "bir grubu sildi",
+      "org_group_members": "grup üyelerini değiştirdi",
+      "org_domain_add": "bir alan adı ekledi",
+      "org_domain_verify": "bir alan adını doğruladı",
+      "org_sso_update": "çoklu oturum açmayı değiştirdi",
+      "org_sso_delete": "çoklu oturum açmayı kapattı",
+      "org_scim_token_rotate": "SCIM token’ını yeniledi",
+      "org_scim_token_revoke": "SCIM token’ını iptal etti",
+      "org_billing_seats": "koltukları değiştirdi",
+      "space_create": "bir alan oluşturdu",
+      "space_update": "bir alanı değiştirdi",
+      "space_members": "bir alanı kimlerin görebileceğini değiştirdi",
+      "knowledge_source_create": "bir kaynak bağladı",
+      "knowledge_source_delete": "bir kaynağı kaldırdı",
+      "knowledge_upload": "bir dosya yükledi",
+      "knowledge_document_delete": "bir dosyayı sildi",
+      "knowledge_search": "şirket bilgisinde arama yaptı",
+      "knowledge_answer": "bir soru sordu",
+      "knowledge_access_request": "bir belgeye erişim istedi",
+      "knowledge_access_approve": "bir belge paylaştı",
+      "knowledge_access_deny": "bir erişim isteğini reddetti",
+      "knowledge_answer_verify": "bir yanıtı doğruladı",
+      "knowledge_memory_delete": "bir anıyı sildi",
+      "agent_create": "bir ekip arkadaşı oluşturdu",
+      "agent_update": "bir ekip arkadaşını değiştirdi",
+      "agent_stage": "bir ekip arkadaşının aşamasını değiştirdi",
+      "agent_stage_override": "bir ekip arkadaşını terfi ettirdi (geçersiz kılma)",
+      "agent_retire": "bir ekip arkadaşını emekli etti",
+      "agent_propose": "bir eylem önerdi",
+      "agent_proposal_accept": "bir öneriyi kabul etti",
+      "agent_proposal_reject": "bir öneriyi reddetti",
+      "agent_report": "sahibine rapor verdi",
+      "agent_escalation": "sahibine yükseltti",
+      "agent_budget_paused": "bütçesinde duraklatıldı",
+      "delegation_grant": "araçları devretti",
+      "delegation_revoke": "bir devri iptal etti",
+      "policy_update": "bir politikayı değiştirdi",
+      "policy_deny": "politika tarafından engellendi",
+      "policy_approve": "onay gerekti",
+      "policy_propose": "önerdi (gölge modu)",
+      "approval_request": "onay istedi",
+      "approval_approve": "bir isteği onayladı",
+      "approval_deny": "bir isteği reddetti",
+      "approval_expire": "onayın süresi doldu",
+      "approval_passkey_failed": "geçiş anahtarı kontrolünde başarısız oldu",
+      "audit_export_create": "bir denetim dışa aktarması ekledi",
+      "audit_export_delete": "bir denetim dışa aktarmasını kaldırdı",
+      "run_tainted": "dışarıdan içerik okudu (dışa gönderim için onay gerekir)",
+      "slack_install": "Slack uygulamasını kurdu",
+      "slack_uninstall": "Slack uygulamasını kaldırdı",
+      "exposure_fix": "bir açığı düzeltti",
+      "exposure_ignore": "bir açığı yok saydı",
+      "exposure_scan": "açık taraması çalıştırdı"
+    },
+    "audit": {
+      "aTeammate": "Bir ekip arkadaşı",
+      "someone": "Biri",
+      "killSwitch": "acil durdurmayı kullandı ({what})",
+      "ran": "{what} çalıştırdı",
+      "line": "{actor} {action}",
+      "lineDetail": "{actor} {action}: {detail}",
+      "lineFor": "{actor}, {name} için {action}",
+      "lineDetailFor": "{actor}, {name} için {action}: {detail}"
+    }
+  },
+  "graph": {
+    "type": {
+      "trigger": "Tetikleyici",
+      "fetch": "Getir",
+      "agent": "Vixi",
+      "tool": "Eylem",
+      "approval": "Onay",
+      "condition": "Koşul",
+      "transform": "Dönüştür",
+      "notify": "Bildir",
+      "swarm": "Yardımcı ekibi"
+    }
+  },
+  "inviteResult": {
+    "emailSent": "E-posta gönderildi",
+    "sendYourself": "Bu bağlantıyı kendin gönder",
+    "note": "{count, plural, one {Bu daveti e-postayla gönderemedik, bağlantıyı kendin gönder. Yalnızca o adres için çalışır.} other {Bu davetleri e-postayla gönderemedik, bağlantıları kendin gönder. Her biri yalnızca kendi adresi için çalışır.}}",
+    "copyLabel": "{email} için davet bağlantısı"
+  }
+}

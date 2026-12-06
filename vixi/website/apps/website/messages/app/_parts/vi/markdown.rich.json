@@ -1,0 +1,22 @@
+{
+  "sortBy": "Sắp xếp theo {column}",
+  "sortedAsc": "Đã sắp xếp theo {column}, tăng dần",
+  "sortedDesc": "Đã sắp xếp theo {column}, giảm dần",
+  "copyTable": "Sao chép bảng",
+  "downloadCsv": "Tải CSV",
+  "diagram": "Sơ đồ",
+  "diagramAria": "Sơ đồ. Dùng dấu cộng và dấu trừ để thu phóng.",
+  "drawingDiagram": "Đang vẽ sơ đồ",
+  "diagramError": "Không thể vẽ sơ đồ này nên hiển thị mã nguồn của nó.",
+  "zoomIn": "Phóng to",
+  "zoomOut": "Thu nhỏ",
+  "resetZoom": "Đặt lại thu phóng",
+  "downloadSvg": "Tải SVG",
+  "downloadPng": "Tải PNG",
+  "showSource": "Hiện mã nguồn",
+  "hideSource": "Ẩn mã nguồn",
+  "imageCopied": "Đã sao chép hình ảnh",
+  "imageDownloaded": "Đã lưu hình ảnh",
+  "imageFailed": "Không thể tạo hình ảnh",
+  "loadImage": "Tải hình ảnh"
+}

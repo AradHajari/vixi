@@ -1,0 +1,11 @@
+{
+  "histogram": "ฮิสโตแกรม",
+  "count": "จำนวน",
+  "download": "ดาวน์โหลด",
+  "png": "ดาวน์โหลด PNG",
+  "svg": "ดาวน์โหลด SVG",
+  "csv": "ดาวน์โหลด CSV",
+  "downloaded": "ดาวน์โหลดแล้ว",
+  "showSpec": "แสดงข้อกำหนด",
+  "toggleSeries": "แสดงหรือซ่อน {name}"
+}

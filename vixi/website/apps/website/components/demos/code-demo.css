@@ -1,0 +1,15 @@
+/* The code demo's own motion (D2): the gliding segment thumb, the take crossfade, button press feedback. */
+.cd-thumb { transition: transform 420ms var(--d-ease), width 420ms var(--d-ease), opacity 200ms ease; will-change: transform; }
+.cd-segbtn { transition: color 220ms ease, transform 160ms var(--d-ease); }
+.cd-segbtn:active { transform: scale(0.96); }
+.cd-btn { transition: background-color 260ms ease, color 260ms ease, opacity 360ms var(--d-ease), transform 160ms var(--d-ease), filter 200ms ease, border-color 220ms ease; }
+.cd-btn:enabled:active { transform: scale(0.96); }
+@keyframes cd-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes cd-out { from { opacity: 1; } to { opacity: 0; } }
+.cd-in { animation: cd-in 420ms var(--d-ease) 60ms both; }
+.cd-out { animation: cd-out 280ms ease-in both; }
+@media (prefers-reduced-motion: reduce) {
+  .cd-thumb, .cd-segbtn, .cd-btn { transition: none; }
+  .cd-in, .cd-out { animation: none; }
+  .cd-out { display: none; }
+}

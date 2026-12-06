@@ -1,0 +1,20 @@
+{
+  "turnOn": "Benachrichtigungen einschalten",
+  "turnOff": "Benachrichtigungen ausschalten",
+  "failed": "Speichern fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.",
+  "chat": {
+    "on": "Du wirst zu diesem Chat benachrichtigt.",
+    "off": "Keine Benachrichtigungen mehr für diesen Chat."
+  },
+  "workspace": {
+    "on": "Du wirst zu Chats in diesem Workspace benachrichtigt.",
+    "off": "Keine Benachrichtigungen mehr für diesen Workspace."
+  },
+  "project": {
+    "on": "Du wirst zu Chats in diesem Projekt benachrichtigt.",
+    "off": "Keine Benachrichtigungen mehr für dieses Projekt."
+  },
+  "projectTitle": "Benachrichtigungen",
+  "projectRow": "Benachrichtige mich",
+  "projectHint": "Wenn ein Chat in diesem Projekt fertig ist oder dich braucht."
+}

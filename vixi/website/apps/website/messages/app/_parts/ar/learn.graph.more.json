@@ -1,0 +1,11 @@
+{
+  "histogram": "مخطط تكراري",
+  "count": "العدد",
+  "download": "تنزيل",
+  "png": "تنزيل PNG",
+  "svg": "تنزيل SVG",
+  "csv": "تنزيل CSV",
+  "downloaded": "تم التنزيل",
+  "showSpec": "إظهار المواصفات",
+  "toggleSeries": "إظهار {name} أو إخفاؤه"
+}

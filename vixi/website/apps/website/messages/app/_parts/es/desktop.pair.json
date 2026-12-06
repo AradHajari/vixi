@@ -1,0 +1,8 @@
+{
+  "label": "Código de vinculación",
+  "title": "Conectar este ordenador con un código",
+  "copy": "Copiar código",
+  "qr": "Código QR",
+  "hint": "En tu teléfono o en el sitio web, abre Dispositivos › Añadir un ordenador e introduce el código, o escanea el QR con la cámara de tu teléfono.",
+  "expiresIn": "Caduca en {time}"
+}

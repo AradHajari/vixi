@@ -1,0 +1,9 @@
+{
+  "browser": "De browser “{name}” ({os}) toestemming geven om je Vixi AI te gebruiken?\n\nGa alleen verder als je dit zojuist zelf in je eigen browser hebt gestart.",
+  "computer": "De computer “{name}” ({os}) toestemming geven om je Vixi AI te gebruiken?\n\nGa alleen verder als je dit zojuist zelf op je eigen computer hebt gestart.",
+  "allow": "Toestaan",
+  "requester": "Aangevraagd vanaf {from}.",
+  "app": "Vixi AI-app",
+  "cli": "Vixi-opdrachtregel",
+  "codeInvalid": "Die code werkte niet. Controleer hem en probeer het opnieuw."
+}

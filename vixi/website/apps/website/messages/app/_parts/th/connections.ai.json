@@ -1,0 +1,20 @@
+{
+  "title": "การสมัครสมาชิก AI",
+  "lead": "ใช้แพ็กเกจ Claude, Codex, Cursor, OpenCode และ Antigravity ของคุณจากทุกแชท",
+  "connectedCount": "เชื่อมต่อแล้ว {connected} จาก {total}",
+  "needsComputer": "ต้องใช้คอมพิวเตอร์",
+  "pairComputer": "จับคู่คอมพิวเตอร์",
+  "notInstalled": "ยังไม่ได้ติดตั้ง",
+  "howInstall": "วิธีติดตั้ง",
+  "signInNeeded": "ติดตั้งแล้ว เข้าสู่ระบบ",
+  "connect": "เชื่อมต่อ",
+  "reconnect": "เชื่อมต่อใหม่",
+  "failed": "ทดสอบไม่สำเร็จ",
+  "off": "ปิด",
+  "connectedVia": "เชื่อมต่อแล้ว · {how}",
+  "signedInUntested": "เข้าสู่ระบบแล้ว · {how} · ยังไม่ได้ทดสอบ",
+  "viaPlan": "แพ็กเกจ {plan}",
+  "viaKey": "คีย์ API",
+  "viaSubscription": "การสมัครสมาชิกของคุณ",
+  "inConnections": "เปิดในการเชื่อมต่อ"
+}

@@ -1,0 +1,4 @@
+{
+  "toggle": "{count, plural, one {# older sign-in} other {# older sign-ins}}",
+  "detail": "Not used in 30 days. Still signed in."
+}

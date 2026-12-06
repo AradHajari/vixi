@@ -1,0 +1,12 @@
+{
+  "remove": "Quitar",
+  "removeTitle": "¿Quitar {name}?",
+  "removeBody": "Se detiene al instante. Vincúlalo de nuevo para usarlo.",
+  "removed": "{name} quitado",
+  "replaceIntro": "O sustituye un ordenador que ya no uses:",
+  "replace": "Sustituir {name}",
+  "replaceTitle": "¿Sustituir {name}?",
+  "replaceBody": "{name} se detiene al instante. Vincúlalo de nuevo para usarlo.",
+  "replaced": "{old} quitado. {name} está conectado.",
+  "limitWho": "{name} quiere conectarse. Tu plan tiene espacio para {count, plural, one {# ordenador} other {# ordenadores}}."
+}

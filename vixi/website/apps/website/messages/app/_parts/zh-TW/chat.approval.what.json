@@ -1,0 +1,18 @@
+{
+  "deleteAt": "刪除 {target}",
+  "delete": "刪除檔案",
+  "discardChanges": "捨棄未儲存的變更",
+  "forcePush": "覆寫遠端歷史（force push）",
+  "deleteBranch": "刪除一個 git 分支",
+  "dropData": "刪除資料庫資料",
+  "eraseDisk": "清除磁碟",
+  "install": "安裝 {target}",
+  "uninstall": "解除安裝軟體",
+  "upload": "上傳到 {target}",
+  "runRemoteScript": "執行來自網際網路的指令碼",
+  "stopProcess": "停止正在執行的程式或服務",
+  "changePermissions": "變更檔案權限",
+  "changeSystemFile": "變更系統檔案或登入檔案",
+  "sendAsYou": "以你的名義傳送訊息",
+  "changeInstructions": "編輯 {target}"
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Den här datorn",
+  "runHere": "Kör Vixi på den här datorn",
+  "hint": "Medan den här datorn är på arbetar Vixi här i stället för i molnet. När den sover tar molnet vid där den slutade.",
+  "state": {
+    "off": "Av. Vixi körs i molnet.",
+    "preparing": "Förbereder…",
+    "claiming": "Flyttar Vixi till den här datorn…",
+    "starting": "Flyttar Vixi till den här datorn…",
+    "running": "Körs på den här datorn.",
+    "waiting": "Vixi gör klart något i molnet. Sedan flyttar det hit.",
+    "stopping": "Flyttar tillbaka Vixi till molnet…",
+    "error": "I molnet för tillfället ({detail}).",
+    "unavailable": "Starta Vixi AI-hjälparen på den här datorn för att använda detta.",
+    "standby": "En annan av dina datorer kör Vixi. Den här hjälper till genom att köra hjälpare."
+  },
+  "prefer": "Föredra den här datorn",
+  "preferHint": "När flera av dina datorer är på körs Vixi på den här."
+}

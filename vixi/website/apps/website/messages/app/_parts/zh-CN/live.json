@@ -1,0 +1,73 @@
+{
+  "title": "实时画面",
+  "paneLabel": "实时屏幕",
+  "live": "实时",
+  "idle": "空闲",
+  "offline": "离线",
+  "count": "{count, plural, other {# 个屏幕}}",
+  "fullscreen": "全屏",
+  "exitFullscreen": "退出全屏",
+  "allScreens": "所有屏幕",
+  "focus": "放大查看 {name}",
+  "pick": "显示 {name}",
+  "agent": "Vixi",
+  "connecting": "正在连接 {name}…",
+  "waiting": "正在等待 Vixi",
+  "cloudBrowser": "云端浏览器",
+  "browserFallback": "浏览器标签页",
+  "screenOf": "{name} 的屏幕",
+  "state": {
+    "offlineTitle": "{name} 已离线",
+    "offlineBody": "它重新上线后，你会立即再次看到它的屏幕。",
+    "unsupportedTitle": "{name} 不支持实时查看",
+    "unsupportedBody": "请在那台电脑上更新 Vixi 并允许屏幕录制，即可在这里观看。",
+    "offTitle": "{name} 已关闭实时查看",
+    "offBody": "请在那台电脑的 Vixi 设置中开启实时查看，即可在这里观看。",
+    "failedTitle": "暂时看不到 {name} 的屏幕",
+    "failedBody": "Vixi 需要那台电脑的屏幕录制权限（Vixi AI > 电脑 > 权限）。正在重试…",
+    "recordingTitle": "Vixi AI 的屏幕录制已关闭",
+    "recordingBody": "请在“系统设置 > 隐私与安全性”中允许 Vixi AI 进行屏幕录制。"
+  },
+  "empty": {
+    "title": "看 Vixi 工作",
+    "body": "通过消息框下方的设备菜单，把一台电脑连接到此对话。每当 Vixi 使用它时，它的屏幕都会在这里实时显示。",
+    "cta": "连接电脑",
+    "idleTitle": "暂时没有可看的内容",
+    "idleBody": "Vixi 工作时，页面和屏幕会显示在这里。Vixi 打开的页面会为你保持打开。"
+  },
+  "steer": {
+    "hint": "接管后即可在此浏览器中自行点击和输入。",
+    "takeOver": "接管",
+    "you": "由你操作中",
+    "handBack": "交还给 Vixi",
+    "back": "后退",
+    "forward": "前进",
+    "reload": "刷新",
+    "address": "地址",
+    "type": "在页面中输入",
+    "send": "输入",
+    "enter": "回车",
+    "failed": "没有成功，请重试。",
+    "leftOpen": "Vixi 已为你保持此页面打开。",
+    "openPage": "打开页面",
+    "computerHint": "接管后 Vixi 会暂停，你可以自己使用这台电脑。",
+    "showApp": "显示应用",
+    "showAppNamed": "显示{app}"
+  },
+  "stale": {
+    "reconnecting": "正在重新连接…",
+    "lastSeenSeconds": "上次看到：{n} 秒前",
+    "lastSeen": "上次看到：{when}"
+  },
+  "paused": {
+    "background": "Vixi 的标签页在 Safari 中处于后台，正在显示最后一次的画面。"
+  },
+  "kind": {
+    "browser": "浏览器",
+    "computer": "电脑"
+  },
+  "cursor": {
+    "still": "仍在处理…",
+    "working": "正在处理…"
+  }
+}

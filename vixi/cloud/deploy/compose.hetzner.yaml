@@ -25,7 +25,11 @@ services:
   sablier: { runtime: runc }
   agent-firewall: { runtime: runc }
 
-  # Marketing site (vixi/site): static export behind nginx, tavix.dev and www.tavix.dev (www -> apex).
+  # The newer site (vixi/site): static export behind nginx. On tavix.dev it serves only the paths the original
+  # site (`website`, below) doesn't have and the products link to (vixi/CONTRACT.md, "Who serves tavix.dev"): the
+  # CLI installers, /oauth/, /download/<platform>, its own /docs guides and the upstream reference under /docs/
+  # (every /docs/ path except the original's own pages), and /_next/static/ (its nginx hands a file it doesn't have
+  # to the website container: website/site-nginx.conf).
   site:
     image: vixi/site:${VIXI_IMAGE_TAG:-dev}
     build:
@@ -40,21 +44,158 @@ services:
     read_only: true
     tmpfs: ["/var/cache/nginx", "/var/run", "/tmp"]
     security_opt: ["no-new-privileges:true"]
+    volumes:
+      - ./website/site-nginx.conf:/etc/nginx/conf.d/default.conf:ro
     labels:
       traefik.enable: "true"
       traefik.docker.network: vixi-edge
-      traefik.http.routers.vixi-site.rule: Host(`${VIXI_DOMAIN}`)
+      traefik.http.routers.vixi-site.rule: >-
+        Host(`${VIXI_DOMAIN}`) && (
+        Path(`/install.sh`) || Path(`/install.ps1`) || Path(`/install.cmd`) ||
+        PathPrefix(`/oauth/`) || PathPrefix(`/download/`) || PathPrefix(`/_next/static/`) || PathPrefix(`/og/`) ||
+        (PathPrefix(`/docs/`) && !PathRegexp(`^/docs/(api|architecture|automations|benchmarks|calendar|chat|coding|compaction|computers|concepts|configuration|connections|contributing|delegation|downloads|faq|files|integrations|learn|maps-weather|media|memory|messaging|models|multi-device|operations|payments|privacy|quickstart|research|security|self-hosting|shopify|shopping|skills|teams|what-is-vixi|your-browser|opengraph-image)/?$$`) && !PathPrefix(`/docs/share/`)))
+      traefik.http.routers.vixi-site.priority: "100"
       traefik.http.routers.vixi-site.entrypoints: websecure
       traefik.http.routers.vixi-site.tls: "true"
       traefik.http.routers.vixi-site.tls.certresolver: cf
       traefik.http.routers.vixi-site.tls.domains[0].main: ${VIXI_DOMAIN}
       traefik.http.routers.vixi-site.tls.domains[0].sans: "*.${VIXI_DOMAIN}"
+      traefik.http.routers.vixi-site.service: vixi-site
+      traefik.http.services.vixi-site.loadbalancer.server.port: "8080"
+
+  # The original marketing site (vixi/website: hermes-cloud apps/website, live until 2026-12-06 at commit
+  # c5129990c), restored at the owner's request. It owns tavix.dev and www (-> apex); `site` above takes the paths
+  # it lacks. Hostnames come from runtime env. API and edge point at tavix.dev itself: the status page probes
+  # <api>/healthz and <edge>/healthz, which the routers below answer from the accounts app and the model proxy.
+  # The download buttons link to /files/<old name>, redirected below to this release's GitHub assets.
+  website:
+    image: vixi/website:${VIXI_WEBSITE_TAG:-prod}
+    build:
+      context: ../../website
+      dockerfile: apps/website/Dockerfile
+    runtime: runc
+    restart: unless-stopped
+    networks: [edge]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 640m
+    cpus: 1.5
+    environment:
+      PORT: "3000"
+      HOSTNAME: 0.0.0.0
+      NODE_OPTIONS: --max-old-space-size=448
+      NEXT_PUBLIC_HERMES_WEB_URL: https://${VIXI_DOMAIN}
+      NEXT_PUBLIC_HERMES_API_URL: https://${VIXI_DOMAIN}
+      NEXT_PUBLIC_HERMES_EDGE_URL: https://${VIXI_DOMAIN}/models
+      HERMES_SAME_ORIGIN_HOSTS: ${VIXI_DOMAIN},www.${VIXI_DOMAIN}
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: vixi-edge
+      traefik.http.routers.vixi-website.rule: Host(`${VIXI_DOMAIN}`)
+      traefik.http.routers.vixi-website.priority: "10"
+      traefik.http.routers.vixi-website.entrypoints: websecure
+      traefik.http.routers.vixi-website.tls: "true"
+      traefik.http.routers.vixi-website.tls.certresolver: cf
+      traefik.http.routers.vixi-website.service: vixi-website
+      traefik.http.services.vixi-website.loadbalancer.server.port: "3000"
       traefik.http.routers.vixi-www.rule: Host(`www.${VIXI_DOMAIN}`)
       traefik.http.routers.vixi-www.entrypoints: websecure
       traefik.http.routers.vixi-www.tls: "true"
       traefik.http.routers.vixi-www.tls.certresolver: cf
       traefik.http.routers.vixi-www.middlewares: vixi-www-to-apex
+      traefik.http.routers.vixi-www.service: vixi-website
       traefik.http.middlewares.vixi-www-to-apex.redirectregex.regex: ^https://www\.(.*)
       traefik.http.middlewares.vixi-www-to-apex.redirectregex.replacement: https://$${1}
       traefik.http.middlewares.vixi-www-to-apex.redirectregex.permanent: "true"
-      traefik.http.services.vixi-site.loadbalancer.server.port: "8080"
+      # Status page probes: "Sign-in & account" = the accounts app's health, "Chat & voice" = the model proxy's.
+      traefik.http.routers.vixi-website-health-app.rule: Host(`${VIXI_DOMAIN}`) && Path(`/healthz`)
+      traefik.http.routers.vixi-website-health-app.priority: "200"
+      traefik.http.routers.vixi-website-health-app.entrypoints: websecure
+      traefik.http.routers.vixi-website-health-app.tls: "true"
+      traefik.http.routers.vixi-website-health-app.tls.certresolver: cf
+      traefik.http.routers.vixi-website-health-app.middlewares: vixi-health-app-path
+      traefik.http.routers.vixi-website-health-app.service: vixi-app@docker
+      traefik.http.middlewares.vixi-health-app-path.replacepath.path: /api/health
+      traefik.http.routers.vixi-website-health-models.rule: Host(`${VIXI_DOMAIN}`) && Path(`/models/healthz`)
+      traefik.http.routers.vixi-website-health-models.priority: "200"
+      traefik.http.routers.vixi-website-health-models.entrypoints: websecure
+      traefik.http.routers.vixi-website-health-models.tls: "true"
+      traefik.http.routers.vixi-website-health-models.tls.certresolver: cf
+      traefik.http.routers.vixi-website-health-models.middlewares: vixi-health-models-path
+      traefik.http.routers.vixi-website-health-models.service: vixi-models@docker
+      traefik.http.middlewares.vixi-health-models-path.replacepath.path: /health/liveliness
+      # The original download buttons (packages/ui/src/lib/downloads.ts FILES) -> this release's GitHub assets
+      # (no .deb is published: that link opens the release page).
+      traefik.http.routers.vixi-dl-mac.rule: Host(`${VIXI_DOMAIN}`) && Path(`/files/vixi-ai-mac.zip`)
+      traefik.http.routers.vixi-dl-mac.priority: "200"
+      traefik.http.routers.vixi-dl-mac.entrypoints: websecure
+      traefik.http.routers.vixi-dl-mac.tls: "true"
+      traefik.http.routers.vixi-dl-mac.tls.certresolver: cf
+      traefik.http.routers.vixi-dl-mac.middlewares: vixi-dl-mac
+      traefik.http.routers.vixi-dl-mac.service: vixi-website
+      traefik.http.middlewares.vixi-dl-mac.redirectregex.regex: ^.*$$
+      traefik.http.middlewares.vixi-dl-mac.redirectregex.replacement: https://github.com/AradHajari/vixi/releases/latest/download/Vixi-${VIXI_DESKTOP_VERSION}-mac-arm64.dmg
+      traefik.http.routers.vixi-dl-windows.rule: Host(`${VIXI_DOMAIN}`) && Path(`/files/vixi-ai-windows-setup.exe`)
+      traefik.http.routers.vixi-dl-windows.priority: "200"
+      traefik.http.routers.vixi-dl-windows.entrypoints: websecure
+      traefik.http.routers.vixi-dl-windows.tls: "true"
+      traefik.http.routers.vixi-dl-windows.tls.certresolver: cf
+      traefik.http.routers.vixi-dl-windows.middlewares: vixi-dl-windows
+      traefik.http.routers.vixi-dl-windows.service: vixi-website
+      traefik.http.middlewares.vixi-dl-windows.redirectregex.regex: ^.*$$
+      traefik.http.middlewares.vixi-dl-windows.redirectregex.replacement: https://github.com/AradHajari/vixi/releases/latest/download/Vixi-${VIXI_DESKTOP_VERSION}-win-x64.exe
+      traefik.http.routers.vixi-dl-linux.rule: Host(`${VIXI_DOMAIN}`) && Path(`/files/vixi-ai-linux.AppImage`)
+      traefik.http.routers.vixi-dl-linux.priority: "200"
+      traefik.http.routers.vixi-dl-linux.entrypoints: websecure
+      traefik.http.routers.vixi-dl-linux.tls: "true"
+      traefik.http.routers.vixi-dl-linux.tls.certresolver: cf
+      traefik.http.routers.vixi-dl-linux.middlewares: vixi-dl-linux
+      traefik.http.routers.vixi-dl-linux.service: vixi-website
+      traefik.http.middlewares.vixi-dl-linux.redirectregex.regex: ^.*$$
+      traefik.http.middlewares.vixi-dl-linux.redirectregex.replacement: https://github.com/AradHajari/vixi/releases/latest/download/Vixi-${VIXI_DESKTOP_VERSION}-linux-x86_64.AppImage
+      traefik.http.routers.vixi-dl-android.rule: Host(`${VIXI_DOMAIN}`) && Path(`/files/vixi-ai.apk`)
+      traefik.http.routers.vixi-dl-android.priority: "200"
+      traefik.http.routers.vixi-dl-android.entrypoints: websecure
+      traefik.http.routers.vixi-dl-android.tls: "true"
+      traefik.http.routers.vixi-dl-android.tls.certresolver: cf
+      traefik.http.routers.vixi-dl-android.middlewares: vixi-dl-android
+      traefik.http.routers.vixi-dl-android.service: vixi-website
+      traefik.http.middlewares.vixi-dl-android.redirectregex.regex: ^.*$$
+      traefik.http.middlewares.vixi-dl-android.redirectregex.replacement: https://github.com/AradHajari/vixi/releases/latest/download/Vixi-android.apk
+      traefik.http.routers.vixi-dl-linux-deb.rule: Host(`${VIXI_DOMAIN}`) && Path(`/files/vixi-ai-linux.deb`)
+      traefik.http.routers.vixi-dl-linux-deb.priority: "200"
+      traefik.http.routers.vixi-dl-linux-deb.entrypoints: websecure
+      traefik.http.routers.vixi-dl-linux-deb.tls: "true"
+      traefik.http.routers.vixi-dl-linux-deb.tls.certresolver: cf
+      traefik.http.routers.vixi-dl-linux-deb.middlewares: vixi-dl-linux-deb
+      traefik.http.routers.vixi-dl-linux-deb.service: vixi-website
+      traefik.http.middlewares.vixi-dl-linux-deb.redirectregex.regex: ^.*$$
+      traefik.http.middlewares.vixi-dl-linux-deb.redirectregex.replacement: https://github.com/AradHajari/vixi/releases/latest
+      # The old site's web app and sign-in pages (/app/*, /signin, /signup, /login, in any locale) are gone: old
+      # bookmarks go to the accounts app. The original pages already link there directly.
+      traefik.http.routers.vixi-old-signin.rule: Host(`${VIXI_DOMAIN}`) && PathRegexp(`^(/[a-z]{2}(-[A-Za-z]{2})?)?/(signin|login)/?$$`)
+      traefik.http.routers.vixi-old-signin.priority: "200"
+      traefik.http.routers.vixi-old-signin.entrypoints: websecure
+      traefik.http.routers.vixi-old-signin.tls: "true"
+      traefik.http.routers.vixi-old-signin.tls.certresolver: cf
+      traefik.http.routers.vixi-old-signin.middlewares: vixi-old-signin
+      traefik.http.routers.vixi-old-signin.service: vixi-website
+      traefik.http.middlewares.vixi-old-signin.redirectregex.regex: ^.*$$
+      traefik.http.middlewares.vixi-old-signin.redirectregex.replacement: https://app.${VIXI_DOMAIN}/sign-in
+      traefik.http.routers.vixi-old-signup.rule: Host(`${VIXI_DOMAIN}`) && PathRegexp(`^(/[a-z]{2}(-[A-Za-z]{2})?)?/signup/?$$`)
+      traefik.http.routers.vixi-old-signup.priority: "200"
+      traefik.http.routers.vixi-old-signup.entrypoints: websecure
+      traefik.http.routers.vixi-old-signup.tls: "true"
+      traefik.http.routers.vixi-old-signup.tls.certresolver: cf
+      traefik.http.routers.vixi-old-signup.middlewares: vixi-old-signup
+      traefik.http.routers.vixi-old-signup.service: vixi-website
+      traefik.http.middlewares.vixi-old-signup.redirectregex.regex: ^.*$$
+      traefik.http.middlewares.vixi-old-signup.redirectregex.replacement: https://app.${VIXI_DOMAIN}/sign-up
+      traefik.http.routers.vixi-old-app.rule: Host(`${VIXI_DOMAIN}`) && PathRegexp(`^/app(/.*)?$$`)
+      traefik.http.routers.vixi-old-app.priority: "200"
+      traefik.http.routers.vixi-old-app.entrypoints: websecure
+      traefik.http.routers.vixi-old-app.tls: "true"
+      traefik.http.routers.vixi-old-app.tls.certresolver: cf
+      traefik.http.routers.vixi-old-app.middlewares: vixi-old-app
+      traefik.http.routers.vixi-old-app.service: vixi-website
+      traefik.http.middlewares.vixi-old-app.redirectregex.regex: ^.*$$
+      traefik.http.middlewares.vixi-old-app.redirectregex.replacement: https://app.${VIXI_DOMAIN}

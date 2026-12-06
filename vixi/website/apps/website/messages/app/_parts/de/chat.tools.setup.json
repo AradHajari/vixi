@@ -1,0 +1,5 @@
+{
+  "steps": "{count, plural, one {# Einrichtungsschritt} other {# Einrichtungsschritte}}",
+  "show": "Einrichtungsschritte anzeigen",
+  "hide": "Einrichtungsschritte ausblenden"
+}

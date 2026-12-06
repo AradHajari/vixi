@@ -1,0 +1,6 @@
+{
+  "line": "{count, plural, other {# دستور}}",
+  "show": "نمایش دستورها",
+  "hide": "پنهان کردن دستورها",
+  "ran": "{count, plural, one {# فرمان اجرا شد} other {# فرمان اجرا شد}}"
+}

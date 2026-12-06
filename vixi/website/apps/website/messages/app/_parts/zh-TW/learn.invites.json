@@ -1,0 +1,20 @@
+{
+  "one": "你受邀加入 {name}。",
+  "oneFrom": "{teacher} 邀請你加入 {name}。",
+  "many": "{count, plural, other {你有 # 個班級邀請。}}",
+  "review": "查看",
+  "title": "要加入 {name} 嗎？",
+  "descStudent": "你受邀以學生身分加入。",
+  "descTa": "你受邀以助教身分加入。",
+  "descStudentFrom": "{teacher} 邀請你以學生身分加入。",
+  "descTaFrom": "{teacher} 邀請你以助教身分加入。",
+  "seeWork": "你在這個班級繳交的作業，老師都看得到。",
+  "rules": "在這個班級中，Vixi 會遵循老師的學習設定。",
+  "private": "你自己的聊天和個人學習內容仍會保持私密。",
+  "declineHelp": "如果拒絕，你就不會加入。老師可以再次邀請你。",
+  "more": "{count, plural, other {還有 # 個邀請等你處理。}}",
+  "accept": "加入班級",
+  "decline": "拒絕",
+  "joined": "你已加入 {name}",
+  "declined": "你已拒絕加入 {name} 的邀請"
+}

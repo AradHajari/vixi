@@ -1,0 +1,5 @@
+{
+  "alreadyConnected": "Cet ordinateur est déjà connecté sous le nom {name}.",
+  "maybeConnected": "Si cet ordinateur est {name}, il est déjà connecté. Rien d’autre à faire.",
+  "limit": "Votre forfait inclut un ordinateur. Passez à l’offre supérieure pour en ajouter un autre."
+}

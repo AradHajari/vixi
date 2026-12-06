@@ -1,0 +1,8 @@
+{
+  "label": "Codice di abbinamento",
+  "title": "Collega questo computer con un codice",
+  "copy": "Copia il codice",
+  "qr": "Codice QR",
+  "hint": "Sul telefono o sul sito, apri Dispositivi › Aggiungi un computer e inserisci il codice, oppure scansiona il QR con la fotocamera del telefono.",
+  "expiresIn": "Scade tra {time}"
+}

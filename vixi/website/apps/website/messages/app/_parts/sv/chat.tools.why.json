@@ -1,0 +1,6 @@
+{
+  "browser": "Webbläsaren kunde inte startas.",
+  "site": "Den webbplatsen gick inte att nå.",
+  "timeout": "Det tog för lång tid.",
+  "tool": "Ett verktyg som behövdes är inte installerat."
+}

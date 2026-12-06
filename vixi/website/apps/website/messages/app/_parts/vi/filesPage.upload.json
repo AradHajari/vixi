@@ -1,0 +1,5 @@
+{
+  "progress": "Đang tải lên {done}/{total}",
+  "done": "Đã tải lên {count} tệp",
+  "failed": "Không tải lên được {count} tệp."
+}

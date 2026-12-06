@@ -1,0 +1,47 @@
+{
+  "download": {
+    "aria": "Download: {title}",
+    "starting": "Starten…",
+    "peers": "Bronnen zoeken ({peers} peers)…",
+    "progress": "{pct}% van {total}",
+    "speed": "{speed}/s",
+    "eta": "nog {eta}",
+    "peerCount": "{n} peers",
+    "converting": "Converteren zodat het op elk apparaat speelt… {pct}%",
+    "convertingNoPct": "Converteren zodat het op elk apparaat speelt…",
+    "sharing": "Bijna klaar…",
+    "cancel": "Annuleren",
+    "cancelTitle": "Stop de download en verwijder wat al binnen is",
+    "cancelled": "Download geannuleerd",
+    "failed": "De download is mislukt",
+    "playNow": "Nu afspelen",
+    "playWhileDownloading": "Begint al terwijl de rest downloadt",
+    "buffering": "Bufferen… {pct}%",
+    "playsWhenDone": "Dit formaat speelt af zodra de download klaar is",
+    "playerFailed": "Kan het nog niet afspelen. Probeer het zo opnieuw.",
+    "retry": "Opnieuw proberen",
+    "fromSource": "Van {source}",
+    "credit": "Met dank aan: {text}",
+    "licence": "Licentie: {name}",
+    "viaTorrent": "via BitTorrent (Internet Archive)",
+    "switchedToDirect": "overgeschakeld naar een directe download",
+    "unavailable": "Deze download is niet meer beschikbaar"
+  },
+  "title": {
+    "aria": "{title}: {verb, select, watch {waar kijken} listen {waar luisteren} other {waar lezen}}",
+    "watch": "Waar kijken",
+    "listen": "Waar luisteren",
+    "read": "Waar lezen",
+    "trailer": "Trailer afspelen",
+    "trailerOnYoutube": "Trailer op YouTube",
+    "more": "Meer",
+    "less": "Minder",
+    "copyrighted": "Auteursrechtelijk beschermd: Vixi downloadt het niet, maar hier kun je het legaal krijgen.",
+    "unavailable": "Deze kaart is niet meer beschikbaar",
+    "openOn": "{name} openen"
+  },
+  "player": {
+    "loading": "Speler laden…",
+    "failed": "Kan dit bestand niet streamen"
+  }
+}

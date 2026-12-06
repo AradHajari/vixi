@@ -1,0 +1,21 @@
+{
+  "reasonFirst": "Betalingen keur je goed met een passkey (je vingerafdruk, gezicht of schermvergrendeling). Stel er eenmalig een in voor deze browser.",
+  "reasonStale": "Voeg eerst een passkey toe om betalingen in deze browser goed te keuren.",
+  "unsupported": "Deze browser ondersteunt geen passkeys. Probeer een recente versie van Chrome, Safari, Edge of Firefox, of keur betalingen goed op je telefoon.",
+  "reauth": "Voor je veiligheid moet je even bevestigen dat jij het bent om een passkey toe te voegen. Bevestig hieronder; je blijft ingelogd.",
+  "reauthShort": "Voor je veiligheid moet je recent zijn ingelogd om een passkey toe te voegen. Log opnieuw in en voeg daarna je passkey toe.",
+  "added": "Passkey toegevoegd",
+  "ready": "Passkey klaar",
+  "setUp": "Een passkey instellen",
+  "nowConfirm": "Bevestig de betaling er nu mee.",
+  "defaultReason": "Keur betalingen goed met je vingerafdruk, gezicht of schermvergrendeling.",
+  "notNow": "Niet nu",
+  "create": "Passkey maken",
+  "addedForBrowser": "Passkey toegevoegd voor deze browser.",
+  "bullet1": "Je browser of wachtwoordbeheerder bewaart hem; Vixi ziet nooit je vingerafdruk of gezicht.",
+  "bullet2": "Elke goedkeuring is gekoppeld aan de exacte verkoper, het bedrag en de betaalwijze.",
+  "signInAgain": "Opnieuw inloggen",
+  "reauthSignIn": "Voor je veiligheid moet je recent zijn ingelogd om een passkey toe te voegen. Log opnieuw in (binnen de laatste 10 minuten) en voeg daarna je passkey toe.",
+  "confirmedNote": "Bevestigd. Maak nu je passkey aan.",
+  "signInAgainInstead": "Of log opnieuw in"
+}

@@ -1,0 +1,208 @@
+{
+  "title": "Tarefas",
+  "lead": {
+    "open": "{count, plural, =0 {Nada em aberto} one {# tarefa aberta} other {# tarefas abertas}}",
+    "withAi": "{count, plural, one {# tarefa aberta} other {# tarefas abertas}} · {ai, plural, one {# com a Vixi ou um agente} other {# com a Vixi e seus agentes}}"
+  },
+  "openTasks": "Abrir Tarefas",
+  "loading": "Carregando suas tarefas",
+  "loadError": "Não foi possível carregar suas tarefas.",
+  "retry": "Tentar de novo",
+  "cancel": "Cancelar",
+  "save": "Salvar",
+  "allDone": "Tudo pronto por hoje",
+  "views": {
+    "label": "Visualização",
+    "today": "Hoje",
+    "upcoming": "Próximas",
+    "all": "Todas",
+    "done": "Concluídas"
+  },
+  "lists": {
+    "label": "Listas",
+    "all": "Todas as listas",
+    "options": "Opções da lista",
+    "new": "Nova lista",
+    "newTitle": "Nova lista",
+    "create": "Criar lista",
+    "rename": "Renomear “{name}”",
+    "renameTitle": "Renomear lista",
+    "name": "Nome da lista",
+    "namePlaceholder": "Por exemplo, Casa",
+    "taken": "Você já tem uma lista com esse nome.",
+    "makeDefault": "Usar como padrão",
+    "defaultHint": "As novas tarefas vão para cá, a menos que você escolha outra lista.",
+    "isDefault": "Lista padrão"
+  },
+  "add": {
+    "label": "Adicionar uma tarefa",
+    "today": "Adicionar uma tarefa para hoje",
+    "upcoming": "Adicione uma tarefa para amanhã ou diga um dia",
+    "all": "Adicionar uma tarefa",
+    "elsewhere": "Adicionada a {name}"
+  },
+  "sections": {
+    "overdue": "Atrasadas",
+    "today": "Hoje",
+    "vixi": "Com a Vixi e agentes",
+    "upcoming": "Próximas",
+    "anytime": "Sem data",
+    "doneToday": "Concluídas hoje",
+    "doneYesterday": "Concluídas ontem",
+    "doneEarlier": "Antes"
+  },
+  "empty": {
+    "today": {
+      "title": "Nada para hoje",
+      "body": "Adicione uma tarefa acima ou peça à Vixi para planejar seu dia."
+    },
+    "upcoming": {
+      "title": "Nada à vista",
+      "body": "As tarefas com um dia depois de hoje aparecem aqui."
+    },
+    "all": {
+      "title": "Nenhuma tarefa aberta",
+      "body": "Adicione uma acima ou simplesmente diga à Vixi o que precisa ser feito."
+    },
+    "done": {
+      "title": "Nada concluído ainda",
+      "body": "As tarefas que você concluir aparecem aqui."
+    },
+    "cleared": {
+      "title": "Tudo pronto por hoje",
+      "body": "{count, plural, one {# tarefa concluída hoje.} other {# tarefas concluídas hoje.}}"
+    },
+    "inList": "Nada aqui em “{list}”."
+  },
+  "day": {
+    "today": "Hoje",
+    "tomorrow": "Amanhã",
+    "yesterday": "Ontem",
+    "nextWeek": "Semana que vem",
+    "pick": "Escolher uma data…",
+    "none": "Sem dia"
+  },
+  "priority": {
+    "0": "Sem prioridade",
+    "1": "Baixa",
+    "2": "Média",
+    "3": "Alta"
+  },
+  "repeat": {
+    "none": "Não se repete",
+    "daily": "Todos os dias",
+    "weekdays": "Todos os dias úteis",
+    "weekly": "Toda semana",
+    "monthly": "Todo mês",
+    "yearly": "Todo ano",
+    "custom": "Repetição personalizada"
+  },
+  "owner": {
+    "label": "Responsável",
+    "me": "Eu",
+    "vixi": "Vixi",
+    "vixiHint": "A Vixi faz e conta como foi.",
+    "agent": "um agente",
+    "paused": "Pausado",
+    "newAgent": "Criar um agente"
+  },
+  "status": {
+    "queued": "Na fila",
+    "running": "Trabalhando",
+    "needs_input": "Precisa de você",
+    "failed": "Falhou",
+    "done": "Concluída",
+    "paused": "Agente pausado",
+    "capped": "Esperando amanhã",
+    "starts": "Começa {day}"
+  },
+  "ai": {
+    "openChat": "Abrir chat",
+    "retry": "Tentar de novo",
+    "takeBack": "Assumir de volta",
+    "markDone": "Marcar como concluída"
+  },
+  "check": "Marcar “{title}” como concluída",
+  "uncheck": "Marcar “{title}” como não concluída",
+  "carriedOver": "Vinda de ontem",
+  "notSaved": "Não salva",
+  "completed": "“{title}” concluída",
+  "steps": "{done}/{total}",
+  "schedule": "Agendar “{title}”",
+  "scheduleShort": "Agendar",
+  "delete": "Excluir “{title}”",
+  "edit": {
+    "open": "Editar “{title}”",
+    "close": "Fechar",
+    "title": "Título",
+    "notes": "Notas",
+    "notesPlaceholder": "Adicionar notas",
+    "details": "Detalhes",
+    "day": "Dia",
+    "noDay": "Sem dia",
+    "priority": "Prioridade",
+    "repeat": "Repetir",
+    "list": "Lista",
+    "owner": "Responsável",
+    "subtasks": "Etapas",
+    "subtaskTitle": "Etapa",
+    "addSubtask": "Adicionar uma etapa",
+    "remove": "Remover",
+    "removeSubtask": "Remover “{title}”",
+    "delete": "Excluir"
+  },
+  "suggest": {
+    "title": "Sugerido pela Vixi",
+    "accept": "Aceitar",
+    "dismiss": "Dispensar",
+    "acceptAll": "Aceitar tudo",
+    "acceptThis": "Aceitar: {what}",
+    "dismissThis": "Dispensar: {what}",
+    "showAll": "Mostrar todas as {count}",
+    "showFewer": "Mostrar menos",
+    "what": {
+      "add": "Adicionar “{title}”",
+      "update": "Alterar “{title}”",
+      "complete": "Marcar “{title}” como concluída",
+      "delete": "Excluir “{title}”"
+    },
+    "applied": {
+      "add": "“{title}” adicionada",
+      "update": "“{title}” alterada",
+      "complete": "“{title}” marcada como concluída",
+      "delete": "“{title}” excluída"
+    },
+    "appliedAll": "{count, plural, one {# sugestão aplicada} other {# sugestões aplicadas}}",
+    "fact": {
+      "rename": "Renomear para “{title}”",
+      "due": "Vence {day}",
+      "planned": "{day}",
+      "noDay": "Sem dia",
+      "priority": {
+        "0": "Sem prioridade",
+        "1": "Prioridade baixa",
+        "2": "Prioridade média",
+        "3": "Prioridade alta"
+      },
+      "owner": "Passar para {name}",
+      "ownerMe": "Devolver para você",
+      "list": "Mover para {name}",
+      "notes": "Adiciona notas"
+    }
+  },
+  "agent": {
+    "add": "Adicionar uma tarefa para {name}",
+    "open": "Abertas",
+    "recent": "Concluídas recentemente",
+    "empty": "{name} ainda não tem tarefas. Adicione uma acima."
+  },
+  "card": {
+    "deleted": "Excluída",
+    "undo": "Desfazer",
+    "undone": "Restaurada",
+    "suggestions": "{count, plural, one {# sugestão para suas tarefas} other {# sugestões para suas tarefas}}",
+    "suggestionsSub": "Nada muda até você aceitar.",
+    "handled": "Tudo em ordem. Não há mais nada para revisar aqui.",
+    "openTasks": "Abrir Tarefas"
+  }
+}

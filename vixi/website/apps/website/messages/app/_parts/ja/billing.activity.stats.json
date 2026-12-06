@@ -1,0 +1,8 @@
+{
+  "requests": "リクエスト",
+  "inputTokens": "入力トークン",
+  "outputTokens": "出力トークン",
+  "cacheRead": "キャッシュから読み込み",
+  "cacheWrite": "キャッシュへ書き込み",
+  "inputTokensAll": "入力トークン（キャッシュ含む）"
+}

@@ -1,0 +1,20 @@
+{
+  "turnOn": "Bildirimleri aç",
+  "turnOff": "Bildirimleri kapat",
+  "failed": "Kaydedilemedi. Bağlantını kontrol edip tekrar dene.",
+  "chat": {
+    "on": "Bu sohbetle ilgili bildirim alacaksın.",
+    "off": "Bu sohbet için artık bildirim yok."
+  },
+  "workspace": {
+    "on": "Bu çalışma alanındaki sohbetlerle ilgili bildirim alacaksın.",
+    "off": "Bu çalışma alanı için artık bildirim yok."
+  },
+  "project": {
+    "on": "Bu projedeki sohbetlerle ilgili bildirim alacaksın.",
+    "off": "Bu proje için artık bildirim yok."
+  },
+  "projectTitle": "Bildirimler",
+  "projectRow": "Bana bildir",
+  "projectHint": "Bu projedeki bir sohbet bittiğinde veya sana ihtiyaç duyduğunda."
+}

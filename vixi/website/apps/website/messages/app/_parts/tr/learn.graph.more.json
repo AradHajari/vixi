@@ -1,0 +1,11 @@
+{
+  "histogram": "histogram",
+  "count": "Sayı",
+  "download": "İndir",
+  "png": "PNG indir",
+  "svg": "SVG indir",
+  "csv": "CSV indir",
+  "downloaded": "İndirildi",
+  "showSpec": "Belirtimi göster",
+  "toggleSeries": "{name} öğesini göster veya gizle"
+}

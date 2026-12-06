@@ -1,0 +1,10 @@
+{
+  "offline": "Çevrimdışı",
+  "online": "Çevrimiçi",
+  "stopped": "Durduruldu",
+  "not_set_up": "Kurulmadı",
+  "needs_permission": "İzin gerekiyor",
+  "no_apps": "İzin verilen uygulama yok",
+  "ready": "Hazır",
+  "files_only": "Dosyalar ve komutlar"
+}

@@ -1,0 +1,11 @@
+{
+  "node_offline": "Je computer is offline gegaan.",
+  "instance_restarted": "Vixi is tijdens het werk opnieuw gestart. Tik op «Doorgaan» om verder te gaan waar het gebleven was.",
+  "interrupted": "Vixi werd onderbroken voordat het klaar was. Tik op «Doorgaan» om verder te gaan waar het gebleven was.",
+  "signed_out": "Vixi is gestopt omdat je bent uitgelogd. Er is niets verloren gegaan. Tik op «Doorgaan» om verder te gaan waar het gebleven was.",
+  "app_quit": "Vixi AI werd tijdens het werk afgesloten. Er is niets verloren gegaan. Tik op «Doorgaan» om verder te gaan waar het gebleven was.",
+  "app_restarted": "Vixi AI is bijgewerkt en tijdens het werk opnieuw gestart. Tik op «Doorgaan» om verder te gaan waar het gebleven was.",
+  "run_lost": "Vixi is deze run kwijtgeraakt. Probeer het opnieuw.",
+  "connection_lost": "Vixi gaf geen antwoord. De verbinding werd verbroken voordat er een antwoord kwam.",
+  "agent_error": "Er is iets misgegaan."
+}

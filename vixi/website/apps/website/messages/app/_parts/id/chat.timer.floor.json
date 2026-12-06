@@ -1,0 +1,9 @@
+{
+  "money": "Mengeluarkan uang selalu menunggu jawabanmu.",
+  "org": "Aturan organisasimu: hanya kamu yang bisa menjawab ini.",
+  "guardian": "Pemeriksaan keamanan menandai ini, jadi ini menunggumu.",
+  "password": "Mengetik kata sandi selalu menunggu jawabanmu.",
+  "delete": "Menghapus permanen selalu menunggu jawabanmu.",
+  "other": "Ini perlu persetujuanmu, jadi ini menunggumu.",
+  "instructions": "Mengubah instruksi Vixi, jadi perlu jawabanmu."
+}

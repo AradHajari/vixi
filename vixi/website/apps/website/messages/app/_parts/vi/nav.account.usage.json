@@ -1,0 +1,12 @@
+{
+  "title": "Mức sử dụng",
+  "window5h": "5 giờ",
+  "window7d": "7 ngày",
+  "window30d": "30 ngày",
+  "windowDay": "hôm nay",
+  "windowOther": "hạn mức",
+  "notReported": "Chưa ghi nhận",
+  "used": "Đã dùng {pct}% hạn mức {window}",
+  "resetsIn": "đặt lại sau {when}",
+  "resetsAt": "đặt lại lúc {when}"
+}

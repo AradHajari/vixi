@@ -1,0 +1,47 @@
+{
+  "download": {
+    "aria": "تنزيل: {title}",
+    "starting": "جارٍ البدء…",
+    "peers": "جارٍ البحث عن مصادر ({peers} من الأقران)…",
+    "progress": "{pct}% من {total}",
+    "speed": "{speed}/ث",
+    "eta": "متبقٍّ {eta}",
+    "peerCount": "{n} من الأقران",
+    "converting": "جارٍ التحويل ليعمل على كل الأجهزة… {pct}%",
+    "convertingNoPct": "جارٍ التحويل ليعمل على كل الأجهزة…",
+    "sharing": "على وشك الجاهزية…",
+    "cancel": "إلغاء",
+    "cancelTitle": "أوقف التنزيل واحذف ما تم جلبه",
+    "cancelled": "أُلغي التنزيل",
+    "failed": "فشل التنزيل",
+    "playNow": "شغّل الآن",
+    "playWhileDownloading": "يبدأ التشغيل بينما يُنزَّل الباقي",
+    "buffering": "جارٍ التحميل المؤقت… {pct}%",
+    "playsWhenDone": "يعمل هذا التنسيق بعد اكتمال التنزيل",
+    "playerFailed": "تعذّر تشغيله بعد. حاول مجددًا بعد قليل.",
+    "retry": "حاول مجددًا",
+    "fromSource": "من {source}",
+    "credit": "المصدر: {text}",
+    "licence": "الترخيص: {name}",
+    "viaTorrent": "عبر BitTorrent (Internet Archive)",
+    "switchedToDirect": "تم التحويل إلى تنزيل مباشر",
+    "unavailable": "لم يعد هذا التنزيل متاحًا"
+  },
+  "title": {
+    "aria": "{title}: {verb, select, watch {أين تشاهده} listen {أين تستمع إليه} other {أين تقرؤه}}",
+    "watch": "أين تشاهده",
+    "listen": "أين تستمع إليه",
+    "read": "أين تقرؤه",
+    "trailer": "شغّل الإعلان",
+    "trailerOnYoutube": "الإعلان على YouTube",
+    "more": "المزيد",
+    "less": "أقل",
+    "copyrighted": "محمي بحقوق النشر: لا ينزّله Vixi، لكن إليك أين يمكنك الحصول عليه بشكل قانوني.",
+    "unavailable": "لم تعد هذه البطاقة متاحة",
+    "openOn": "افتح {name}"
+  },
+  "player": {
+    "loading": "جارٍ تحميل المشغّل…",
+    "failed": "تعذّر بثّ هذا الملف"
+  }
+}

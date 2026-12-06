@@ -1,0 +1,4 @@
+{
+  "offline": "{name} är inte ansluten just nu. Öppna {name} eller tryck på Anslut igen.",
+  "computer": "{name} är inte ansluten just nu. Kontrollera att den är på och att Vixi körs, eller tryck på Anslut igen."
+}

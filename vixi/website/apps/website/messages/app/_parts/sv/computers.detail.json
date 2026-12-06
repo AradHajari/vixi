@@ -1,0 +1,12 @@
+{
+  "offline": "{name} sover eller är inte ansluten. Väck den eller öppna Vixi AI-appen på den.",
+  "online": "{name} är ansluten. Uppdatera Vixi AI-appen på den för att styra den härifrån.",
+  "stopped": "Styrningen är stoppad. Slå på den igen i Vixi AI-appen på Macen.",
+  "not_set_up": "Öppna Vixi AI-appen på Macen och slutför inställningen av datorstyrning.",
+  "needs_permission": "macOS behöver fortfarande: {missing}. Öppna Vixi AI > Computer på Macen.",
+  "no_apps": "Välj vilka appar Vixi får använda i Vixi AI > Computer på Macen.",
+  "files_only": "Den här {platform} kan köra filer och kommandon; skärmstyrning finns inte på {system} än.",
+  "ready_asks": "Vixi frågar före varje åtgärd. Du kan godkänna från vilken av dina enheter som helst.",
+  "ready_auto": "Godkännanden är avstängda på den här Macen: Vixi agerar utan att fråga.",
+  "files_only_app": "Den här Macen kan köra filer och kommandon. Skärmstyrning kräver appen Vixi AI."
+}

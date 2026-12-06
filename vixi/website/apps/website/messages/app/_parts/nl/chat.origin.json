@@ -1,0 +1,19 @@
+{
+  "cloud": "Vixi-cloud",
+  "computer": "Computer",
+  "runsOn": "Draait op {name}",
+  "online": "Online",
+  "offline": "Offline",
+  "running": "Bezig",
+  "runningOn": "Bezig op {name}",
+  "stop": "Stoppen",
+  "busyElsewhere": "Deze chat draait al op {name}. Hier volgen.",
+  "fromDevice": "Van {name}",
+  "fromThisDevice": "Van dit apparaat",
+  "fromRemovedDevice": "Van een verwijderd apparaat",
+  "fromRemovedNamed": "Van {name} (verwijderd)",
+  "removedName": "{name} (verwijderd)",
+  "removedHint": "Liep op {name}, dat uit je apparaten is verwijderd",
+  "removedNotice": "{name} is uit je apparaten verwijderd, dus Vixi kan het in deze chat niet meer gebruiken.",
+  "chooseComputer": "Een computer kiezen"
+}

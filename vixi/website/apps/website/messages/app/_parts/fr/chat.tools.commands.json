@@ -1,0 +1,6 @@
+{
+  "line": "{count, plural, one {# commande} other {# commandes}}",
+  "show": "Afficher les commandes",
+  "hide": "Masquer les commandes",
+  "ran": "{count, plural, one {# commande exécutée} other {# commandes exécutées}}"
+}

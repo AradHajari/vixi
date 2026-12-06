@@ -1,0 +1,12 @@
+{
+  "remove": "제거",
+  "removeTitle": "{name}을(를) 제거할까요?",
+  "removeBody": "즉시 멈춥니다. 다시 사용하려면 다시 페어링하세요.",
+  "removed": "{name} 제거됨",
+  "replaceIntro": "또는 더 이상 쓰지 않는 컴퓨터를 교체하세요:",
+  "replace": "{name} 교체",
+  "replaceTitle": "{name}을(를) 교체할까요?",
+  "replaceBody": "{name}은(는) 즉시 멈춥니다. 다시 사용하려면 다시 페어링하세요.",
+  "replaced": "{old} 제거됨. {name} 연결됨.",
+  "limitWho": "{name}에서 연결하려고 합니다. 현재 요금제는 컴퓨터 {count, plural, other {#대}}까지 연결할 수 있습니다."
+}

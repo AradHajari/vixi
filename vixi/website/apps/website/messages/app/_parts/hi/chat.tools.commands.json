@@ -1,0 +1,6 @@
+{
+  "line": "{count, plural, other {# कमांड}}",
+  "show": "कमांड दिखाएँ",
+  "hide": "कमांड छिपाएँ",
+  "ran": "{count, plural, one {# कमांड चलाई} other {# कमांड चलाईं}}"
+}

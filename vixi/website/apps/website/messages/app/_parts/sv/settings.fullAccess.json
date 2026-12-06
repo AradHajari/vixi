@@ -1,0 +1,6 @@
+{
+  "title": "Full åtkomst",
+  "label": "Full åtkomst till den här datorn",
+  "hint": "Vixi arbetar bara i de mappar du tillåter. Slå på så att Vixi kan köra alla kommandon och nå alla filer du kan, inklusive nyckelring och SSH-nycklar.",
+  "onHint": "På. Vixi kan köra alla kommandon och nå alla filer på den här datorn. Slå av för att begränsa till tillåtna mappar."
+}

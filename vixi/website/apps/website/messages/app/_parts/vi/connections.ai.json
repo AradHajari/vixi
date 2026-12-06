@@ -1,0 +1,20 @@
+{
+  "title": "Gói đăng ký AI",
+  "lead": "Sử dụng các gói Claude, Codex, Cursor, OpenCode và Antigravity từ bất kỳ cuộc trò chuyện nào",
+  "connectedCount": "Đã kết nối {connected} trên {total}",
+  "needsComputer": "Cần máy tính",
+  "pairComputer": "Ghép đôi máy tính",
+  "notInstalled": "Chưa cài đặt",
+  "howInstall": "Cách cài đặt",
+  "signInNeeded": "Đã cài đặt, hãy đăng nhập",
+  "connect": "Kết nối",
+  "reconnect": "Kết nối lại",
+  "failed": "Kiểm tra thất bại",
+  "off": "Tắt",
+  "connectedVia": "Đã kết nối · {how}",
+  "signedInUntested": "Đã đăng nhập · {how} · chưa kiểm tra",
+  "viaPlan": "Gói {plan}",
+  "viaKey": "Khóa API",
+  "viaSubscription": "Gói đăng ký của bạn",
+  "inConnections": "Mở trong Kết nối"
+}

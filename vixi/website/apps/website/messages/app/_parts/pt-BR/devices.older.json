@@ -1,0 +1,4 @@
+{
+  "toggle": "{count, plural, one {# login antigo} other {# logins antigos}}",
+  "detail": "Sem uso há 30 dias. Ainda conectados."
+}

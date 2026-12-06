@@ -1,0 +1,120 @@
+{
+  "title": "用量",
+  "description": "你的 Vixi 花了多少錢，依工作類型、日期和聊天統計。費用是依精確用量按定價估算。",
+  "scope": {
+    "label": "誰的用量",
+    "me": "我",
+    "org": "組織"
+  },
+  "range": {
+    "label": "時間範圍",
+    "period": "本計費週期",
+    "7d": "最近 7 天",
+    "30d": "最近 30 天",
+    "90d": "最近 90 天",
+    "this_month": "本月",
+    "last_month": "上個月"
+  },
+  "kpi": {
+    "total": "總費用",
+    "requests": "請求",
+    "tokens": "權杖",
+    "images": "圖片",
+    "up": "比上一週期增加 {pct}%",
+    "down": "比上一週期減少 {pct}%",
+    "same": "與上一週期相同",
+    "noPrev": "目前沒有可比較的資料"
+  },
+  "daily": {
+    "title": "每日費用",
+    "chartLabel": "{days} 天的每日費用，共 {total}",
+    "hover": "{date}：{cost} · {requests} 次請求",
+    "peak": "最高的一天 {cost}",
+    "today": "今天",
+    "none": "此範圍內還沒有用量。"
+  },
+  "byType": {
+    "title": "依工作類型",
+    "notMetered": "尚未計量"
+  },
+  "category": {
+    "chat": "聊天",
+    "helpers": "幫手與團隊",
+    "automations": "自動化",
+    "browser": "瀏覽器",
+    "tools": "付費工具與連接器",
+    "files": "檔案、搜尋與記憶",
+    "voice": "語音",
+    "images": "圖片",
+    "other": "其他"
+  },
+  "byTier": {
+    "title": "依智慧等級",
+    "none": "此範圍內沒有使用紀錄。"
+  },
+  "tier": {
+    "smart": "最佳",
+    "fast": "快速",
+    "image": "圖片生成",
+    "embed": "搜尋與記憶索引",
+    "other": "其他"
+  },
+  "top": {
+    "chats": "熱門聊天",
+    "automations": "熱門自動化",
+    "untitled": "無標題或已刪除的聊天",
+    "untitledAutomation": "自動化",
+    "requests": "{count, plural, other {# 次請求}}",
+    "none": "目前沒有內容。"
+  },
+  "members": {
+    "title": "成員",
+    "description": "你組織中的所有人，依費用由高到低排列。開啟某位成員即可查看明細。",
+    "teammate": "AI 隊友",
+    "back": "所有人",
+    "viewing": "{name} 的用量",
+    "share": "佔總額的 {pct}%"
+  },
+  "detail": {
+    "title": "明細",
+    "description": "每天、每種工作類型、每個模型和每個聊天各一行。",
+    "more": "顯示更多",
+    "export": "匯出 CSV",
+    "empty": "此範圍內沒有紀錄。",
+    "helpers": "{title} 中的幫手",
+    "helpersUntitled": "幫手",
+    "noItem": "—",
+    "col": {
+      "date": "日期",
+      "member": "成員",
+      "type": "工作類型",
+      "item": "聊天或自動化",
+      "tier": "模型",
+      "requests": "請求",
+      "inputTokens": "輸入權杖",
+      "outputTokens": "輸出權杖",
+      "cacheRead": "已讀取的快取權杖",
+      "cacheWrite": "已寫入的快取權杖",
+      "units": "圖片",
+      "cost": "費用"
+    }
+  },
+  "updated": "更新於 {when}。",
+  "notMeteredNote": "瀏覽器、付費工具和語音尚未計量，因此不顯示費用。",
+  "error": "無法載入你的用量。",
+  "retry": "重試",
+  "allowance": {
+    "title": "今日額度",
+    "left": "剩餘 {pct}%",
+    "reached": "今日額度已用完",
+    "amountLeft": "剩餘 {left}（共 {limit}）",
+    "reachedAmount": "今天的 {limit} 已用完",
+    "usedToday": "剩餘 {pct}% · 今天已用 {used}",
+    "resetsAt": "{time} 重設（{relative}）",
+    "counts": "每次 AI 請求都會計入：聊天、助手和團隊、自動化、圖片，以及搜尋和記憶。",
+    "notCounted": "瀏覽器使用和語音不計入。",
+    "resetsDaily": "每天 UTC 00:00 重設",
+    "upgrade": "取得更大的額度"
+  },
+  "period": "{from} 至 {to}"
+}

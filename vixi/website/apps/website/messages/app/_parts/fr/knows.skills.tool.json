@@ -1,0 +1,20 @@
+{
+  "title": "Code enregistré",
+  "approved": "Vérifié",
+  "pending": "En attente de vérification",
+  "changed": "Modifié hors de Vixi",
+  "rejected": "Refusé",
+  "version": "Version {version}",
+  "approvedDetail": "Vixi a écrit ce code pour le réutiliser sur des tâches similaires. Une vérification de sécurité l’a approuvé le {date}.",
+  "approvedDetailNoDate": "Vixi a écrit ce code pour le réutiliser sur des tâches similaires. Une vérification de sécurité l’a approuvé.",
+  "pendingDetail": "Vixi a enregistré ce code, mais la vérification de sécurité n’a pas encore pu avoir lieu. Il ne s’exécutera pas avant d’être approuvé.",
+  "changedDetail": "Le code a été modifié hors de Vixi : il ne s’exécutera plus tant que Vixi ne l’aura pas enregistré et vérifié à nouveau.",
+  "rejectedDetail": "La vérification de sécurité a refusé ce code : il ne s’exécutera pas.",
+  "reach": "Ce à quoi il a accès",
+  "never": "Il ne peut pas lancer d’autres programmes ni lire vos mots de passe.",
+  "why": "Notes de vérification",
+  "showCode": "Afficher le code",
+  "hideCode": "Masquer le code",
+  "noCode": "Le fichier de code est introuvable.",
+  "revokeHint": "Supprimez cette compétence pour retirer le code définitivement. Verrouillez-la pour que Vixi ne la modifie pas."
+}

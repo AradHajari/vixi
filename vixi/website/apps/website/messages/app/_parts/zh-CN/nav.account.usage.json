@@ -1,0 +1,12 @@
+{
+  "title": "用量",
+  "window5h": "5小时",
+  "window7d": "7天",
+  "window30d": "30天",
+  "windowDay": "今日",
+  "windowOther": "额度",
+  "notReported": "未统计",
+  "used": "{window}已用 {pct}%",
+  "resetsIn": "{when}后重置",
+  "resetsAt": "{when}重置"
+}

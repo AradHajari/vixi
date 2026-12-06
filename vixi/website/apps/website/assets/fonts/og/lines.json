@@ -1,0 +1,30 @@
+{
+  "ar": {
+    "text": "تعرّف على Vixi، الذكاء الاصطناعي الذي ينجز المهام.",
+    "file": "line-ar.svg",
+    "width": 1270,
+    "height": 126.71875,
+    "sha": "ced150a187aa"
+  },
+  "fa": {
+    "text": "با Vixi آشنا شوید، هوش مصنوعی‌ای که کار را راه می‌اندازد.",
+    "file": "line-fa.svg",
+    "width": 1457,
+    "height": 126.71875,
+    "sha": "f504837d3094"
+  },
+  "he": {
+    "text": "הכירו את Vixi, ה-AI שעושה דברים.",
+    "file": "line-he.svg",
+    "width": 908,
+    "height": 81.59375,
+    "sha": "6da82dc1ae5c"
+  },
+  "hi": {
+    "text": "मिलिए Vixi से, वह AI जो काम पूरा करता है।",
+    "file": "line-hi.svg",
+    "width": 1016,
+    "height": 79.25,
+    "sha": "c95c69d4d8a6"
+  }
+}

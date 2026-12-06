@@ -1,0 +1,9 @@
+{
+  "money": "Geld ausgeben wartet immer auf deine Antwort.",
+  "org": "Regeln deiner Organisation: Nur du kannst das beantworten.",
+  "guardian": "Die Sicherheitsprüfung hat das markiert, daher wartet es auf dich.",
+  "password": "Ein Passwort eingeben wartet immer auf deine Antwort.",
+  "delete": "Endgültiges Löschen wartet immer auf deine Antwort.",
+  "other": "Das braucht dein OK, daher wartet es auf dich.",
+  "instructions": "Ändert die Anweisungen von Vixi, daher braucht es deine Antwort."
+}

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Osteria Lumen</title>
+<style>
+  :root { --ink: #2a211c; --muted: #7a6d64; --line: #eadfd6; --paper: #fffaf5; --accent: #9c3d24; --accent-soft: #f6e6dc; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--paper); }
+  header { height: 52px; display: flex; align-items: center; gap: 24px; padding: 0 28px; border-bottom: 1px solid var(--line); background: #fff; }
+  .brand { font: 600 21px/1 "Iowan Old Style", "Palatino", Georgia, serif; letter-spacing: .01em; margin-right: 12px; }
+  .brand span { color: var(--accent); }
+  nav { display: flex; gap: 18px; font-size: 14px; color: var(--muted); }
+  nav a { color: inherit; text-decoration: none; }
+  nav a.on { color: var(--ink); font-weight: 600; }
+  .me { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+  .avatar { width: 30px; height: 30px; border-radius: 50%; background: #e9d6c8; color: #6b3a24; display: grid; place-items: center; font-weight: 600; font-size: 12px; }
+  main { display: grid; grid-template-columns: 272px 1fr; gap: 22px; padding: 18px 28px; }
+  .hero { border-radius: 18px; min-height: 0; padding: 22px; color: #fff; display: flex; flex-direction: column; justify-content: flex-end;
+    background:
+      radial-gradient(120% 70% at 20% 10%, rgba(255, 196, 120, .55), transparent 60%),
+      radial-gradient(90% 60% at 90% 30%, rgba(255, 150, 90, .35), transparent 60%),
+      linear-gradient(160deg, #5a2a1a 0%, #3b1d14 45%, #22120d 100%); position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: auto -40px 120px -40px; height: 2px; background: rgba(255, 220, 180, .25); box-shadow: 0 40px 0 rgba(255, 220, 180, .14), 0 80px 0 rgba(255, 220, 180, .08); }
+  .lamps { position: absolute; top: 34px; left: 0; right: 0; display: flex; justify-content: space-around; }
+  .lamps i { width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle, #ffe2a8 0%, #ffb760 35%, rgba(255, 160, 80, 0) 70%); }
+  .hero h2 { margin: 0 0 6px; font: 600 26px/1.15 "Iowan Old Style", Palatino, Georgia, serif; position: relative; }
+  .hero p { margin: 0; color: rgba(255, 255, 255, .82); font-size: 14px; position: relative; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 22px; }
+  h1 { margin: 0 0 12px; font: 600 24px/1.2 "Iowan Old Style", Palatino, Georgia, serif; }
+  .sub { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+  .label { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .row { display: flex; gap: 7px; margin-bottom: 10px; }
+  .two { display: grid; grid-template-columns: 132px 1fr; gap: 16px; }
+  .chip { border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 4px 0; width: 58px; text-align: center; font: inherit; color: var(--ink); cursor: pointer; }
+  .chip small { display: block; font-size: 11px; color: var(--muted); }
+  .chip b { font-size: 16px; }
+  .chip.on { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+  .slot { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 12px; font: inherit; font-size: 14px; color: var(--ink); cursor: pointer; }
+  .slot[disabled] { color: #c5b8ae; text-decoration: line-through; cursor: default; }
+  .slot.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  select, input, textarea { font: inherit; color: var(--ink); width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; background: #fff; }
+  select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%; background-size: 5px 5px; background-repeat: no-repeat; }
+  textarea { height: 44px; resize: none; padding: 11px 12px; }
+  :focus { outline: none; }
+  input:focus, textarea:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(156, 61, 36, .16); }
+  .who { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 12px; font-size: 14px; }
+  .who .avatar { width: 26px; height: 26px; font-size: 11px; }
+  .who span { color: var(--muted); }
+  .foot { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+  .foot p { margin: 0; color: var(--muted); font-size: 13px; }
+  .cta { border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: inherit; font-weight: 600; padding: 10px 20px; cursor: pointer; }
+  #done { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Osteria <span>Lumen</span></div>
+  <nav aria-label="Main"><a href="#">Menu</a><a href="#">Wine</a><a class="on" href="#">Reservations</a><a href="#">Private dining</a><a href="#">Gift cards</a></nav>
+  <div class="me">Signed in <div class="avatar">SR</div></div>
+</header>
+<main>
+  <section class="hero" aria-label="About">
+    <div class="lamps" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h2>Seasonal Italian, by the harbor</h2>
+    <p>Dinner Tuesday to Sunday, 5:30 to 11 PM</p>
+  </section>
+  <form class="card" id="f" onsubmit="event.preventDefault(); document.getElementById('done').style.display='block'">
+    <h1>Reserve a table</h1>
+    <p class="label">Day</p>
+    <div class="row" role="group" aria-label="Day">
+      <button type="button" class="chip" aria-pressed="false"><small>Thu</small><b>20</b></button>
+      <button type="button" class="chip" aria-pressed="false" aria-label="Friday 21"><small>Fri</small><b>21</b></button>
+      <button type="button" class="chip" aria-pressed="false"><small>Sat</small><b>22</b></button>
+      <button type="button" class="chip" aria-pressed="false"><small>Sun</small><b>23</b></button>
+      <button type="button" class="chip" aria-pressed="false"><small>Tue</small><b>25</b></button>
+    </div>
+    <div class="two">
+      <div>
+        <p class="label"><label for="party">Guests</label></p>
+        <select id="party" name="party"><option>1 guest</option><option selected>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 guests</option><option>6 guests</option></select>
+      </div>
+      <div>
+        <p class="label">Time</p>
+        <div class="row" role="group" aria-label="Time">
+          <button type="button" class="slot" disabled>6:30</button>
+          <button type="button" class="slot">7:00</button>
+          <button type="button" class="slot" aria-label="7:30 PM">7:30</button>
+          <button type="button" class="slot">8:00</button>
+          <button type="button" class="slot" disabled>8:30</button>
+        </div>
+      </div>
+    </div>
+    <p class="label">Booking for</p>
+    <div class="who" style="margin-bottom:10px"><div class="avatar">SR</div>Sam Rivera <span>· sam.rivera@example.com</span></div>
+    <p class="label"><label for="notes">Requests</label></p>
+    <textarea id="notes" name="notes" placeholder="Allergies, occasions, seating"></textarea>
+    <div class="foot"><p>No deposit needed.</p><button class="cta" type="submit">Confirm reservation</button></div>
+    <p id="done">Booked. See you Friday!</p>
+  </form>
+</main>
+<script>
+  for (const group of document.querySelectorAll('[role="group"]')) {
+    group.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b || b.disabled) return;
+      for (const x of group.querySelectorAll('button')) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); }
+    });
+  }
+</script>
+</body>
+</html>

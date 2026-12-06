@@ -1,0 +1,234 @@
+{
+  "loading": "Đang tải",
+  "working": "Đang xử lý",
+  "copyLabel": "Sao chép {label}",
+  "time": {
+    "never": "chưa bao giờ",
+    "justNow": "vừa xong",
+    "minAgo": "{n, plural, other {# phút trước}}",
+    "hoursAgo": "{n, plural, other {# giờ trước}}",
+    "yesterday": "hôm qua",
+    "daysAgo": "{n, plural, other {# ngày trước}}",
+    "now": "bây giờ",
+    "inMin": "{n, plural, other {# phút nữa}}",
+    "inHours": "{n, plural, other {# giờ nữa}}",
+    "tomorrow": "ngày mai",
+    "inDays": "{n, plural, other {# ngày nữa}}"
+  },
+  "role": {
+    "owner": "Chủ sở hữu",
+    "admin": "Quản trị viên",
+    "security_admin": "Quản trị viên bảo mật",
+    "billing_admin": "Quản trị viên thanh toán",
+    "member": "Thành viên",
+    "guest": "Khách",
+    "viewer": "Người xem",
+    "school_admin": "Quản trị viên trường",
+    "teacher": "Giáo viên",
+    "student": "Học sinh",
+    "guardian": "Người giám hộ"
+  },
+  "provider": {
+    "upload": "Tệp tải lên",
+    "web": "Trang web",
+    "meeting": "Ghi chú cuộc họp"
+  },
+  "classification": {
+    "public": "Công khai",
+    "internal": "Nội bộ",
+    "confidential": "Bảo mật",
+    "restricted": "Hạn chế"
+  },
+  "risk": {
+    "title": "Rủi ro",
+    "chipTitle": "{label}: {word}",
+    "chipLabel": "{label}:",
+    "reversibility": {
+      "label": "Khả năng hoàn tác",
+      "words": [
+        "Chỉ đọc",
+        "Dễ hoàn tác",
+        "Khó hoàn tác",
+        "Không thể hoàn tác"
+      ]
+    },
+    "money": {
+      "label": "Tiền",
+      "words": [
+        "Không liên quan đến tiền",
+        "Dưới $50",
+        "Dưới $500",
+        "$500 trở lên"
+      ]
+    },
+    "reach": {
+      "label": "Phạm vi",
+      "words": [
+        "Chỉ mình bạn",
+        "Nhóm của bạn",
+        "Cả công ty",
+        "Ngoài công ty"
+      ]
+    },
+    "sensitivity": {
+      "label": "Độ nhạy cảm",
+      "words": [
+        "Công khai",
+        "Nội bộ",
+        "Bảo mật",
+        "Hạn chế"
+      ]
+    }
+  },
+  "data": {
+    "screenshot": "Ảnh chụp màn hình",
+    "run": {
+      "queued": "Trong hàng đợi",
+      "running": "Đang chạy",
+      "waiting": "Đang chờ",
+      "succeeded": "Thành công",
+      "failed": "Thất bại",
+      "cancelled": "Đã hủy",
+      "refused": "Bị từ chối"
+    },
+    "trigger": {
+      "manual": "Khi bạn khởi động",
+      "schedule": "Theo lịch ({cron})",
+      "email": "Khi có email đến",
+      "slack": "Khi Slack có {event}",
+      "slackDefaultEvent": "tin nhắn",
+      "webhook": "Khi webhook được gọi",
+      "event": "Khi {source} gửi {event}",
+      "file": "Khi có tệp được thêm"
+    },
+    "flow": {
+      "get": "Lấy {source}",
+      "approves": "{approver} duyệt",
+      "if": "Nếu {cond}",
+      "notify": "Thông báo cho {channel}"
+    },
+    "source": {
+      "uploaded": "Tệp đã tải lên",
+      "folders": "{provider}: {count, plural, other {# thư mục}}",
+      "files": "{provider}: {count, plural, other {# tệp}}",
+      "channels": "{provider}: {count, plural, other {# kênh}}"
+    },
+    "verb": {
+      "send": "Gửi",
+      "post": "Đăng",
+      "reply": "Trả lời",
+      "pay_bill": "Thanh toán",
+      "pay": "Trả tiền",
+      "submit_form": "Gửi biểu mẫu",
+      "create_bill": "Tạo hóa đơn",
+      "fill": "Điền biểu mẫu",
+      "update_deal": "Cập nhật giao dịch",
+      "delete": "Xóa",
+      "share_public": "Chia sẻ công khai",
+      "continue": "Tiếp tục quy trình"
+    },
+    "toolWithApp": "{verb} ({app})",
+    "thePayee": "người nhận tiền",
+    "payTitle": "Trả {payee} {amount}",
+    "toolTarget": "{verb} → {target}",
+    "runLabel": {
+      "workflow": "Lần chạy quy trình",
+      "task": "Tác vụ",
+      "chat": "Trò chuyện",
+      "request": "Yêu cầu"
+    },
+    "action": {
+      "org_create": "đã tạo tổ chức",
+      "org_update": "đã đổi cài đặt tổ chức",
+      "org_invite": "đã mời mọi người",
+      "org_invite_accept": "đã tham gia",
+      "org_invite_revoke": "đã thu hồi một lời mời",
+      "org_member_update": "đã đổi một thành viên",
+      "org_member_offboard": "đã cho một thành viên rời đi",
+      "org_group_create": "đã tạo một nhóm",
+      "org_group_update": "đã đổi tên một nhóm",
+      "org_group_delete": "đã xóa một nhóm",
+      "org_group_members": "đã đổi thành viên nhóm",
+      "org_domain_add": "đã thêm một miền",
+      "org_domain_verify": "đã xác minh một miền",
+      "org_sso_update": "đã đổi đăng nhập một lần",
+      "org_sso_delete": "đã tắt đăng nhập một lần",
+      "org_scim_token_rotate": "đã xoay vòng token SCIM",
+      "org_scim_token_revoke": "đã thu hồi token SCIM",
+      "org_billing_seats": "đã đổi số chỗ",
+      "space_create": "đã tạo một Không gian",
+      "space_update": "đã đổi một Không gian",
+      "space_members": "đã đổi người có thể xem một Không gian",
+      "knowledge_source_create": "đã kết nối một nguồn",
+      "knowledge_source_delete": "đã gỡ một nguồn",
+      "knowledge_upload": "đã tải lên một tệp",
+      "knowledge_document_delete": "đã xóa một tệp",
+      "knowledge_search": "đã tìm trong kiến thức công ty",
+      "knowledge_answer": "đã đặt một câu hỏi",
+      "knowledge_access_request": "đã xin quyền truy cập một tài liệu",
+      "knowledge_access_approve": "đã chia sẻ một tài liệu",
+      "knowledge_access_deny": "đã từ chối một yêu cầu truy cập",
+      "knowledge_answer_verify": "đã xác minh một câu trả lời",
+      "knowledge_memory_delete": "đã xóa một ký ức",
+      "agent_create": "đã tạo một đồng đội",
+      "agent_update": "đã đổi một đồng đội",
+      "agent_stage": "đã đổi giai đoạn của một đồng đội",
+      "agent_stage_override": "đã nâng cấp một đồng đội (ghi đè)",
+      "agent_retire": "đã cho một đồng đội ngừng hoạt động",
+      "agent_propose": "đã đề xuất một hành động",
+      "agent_proposal_accept": "đã chấp nhận một đề xuất",
+      "agent_proposal_reject": "đã từ chối một đề xuất",
+      "agent_report": "đã báo cáo cho chủ sở hữu",
+      "agent_escalation": "đã chuyển lên chủ sở hữu",
+      "agent_budget_paused": "đã bị tạm dừng do hết ngân sách",
+      "delegation_grant": "đã ủy quyền công cụ",
+      "delegation_revoke": "đã thu hồi một ủy quyền",
+      "policy_update": "đã đổi một chính sách",
+      "policy_deny": "đã bị chính sách chặn",
+      "policy_approve": "cần phê duyệt",
+      "policy_propose": "đã đề xuất (chế độ quan sát)",
+      "approval_request": "đã xin phê duyệt",
+      "approval_approve": "đã duyệt một yêu cầu",
+      "approval_deny": "đã từ chối một yêu cầu",
+      "approval_expire": "phê duyệt đã hết hạn",
+      "approval_passkey_failed": "không qua được bước kiểm tra passkey",
+      "audit_export_create": "đã thêm một bản xuất nhật ký kiểm tra",
+      "audit_export_delete": "đã gỡ một bản xuất nhật ký kiểm tra",
+      "run_tainted": "đã đọc nội dung bên ngoài (gửi ra ngoài cần phê duyệt)",
+      "slack_install": "đã cài ứng dụng Slack",
+      "slack_uninstall": "đã gỡ ứng dụng Slack",
+      "exposure_fix": "đã khắc phục một rủi ro lộ dữ liệu",
+      "exposure_ignore": "đã bỏ qua một rủi ro lộ dữ liệu",
+      "exposure_scan": "đã chạy quét rủi ro lộ dữ liệu"
+    },
+    "audit": {
+      "aTeammate": "Một đồng đội",
+      "someone": "Ai đó",
+      "killSwitch": "đã dùng công tắc ngắt khẩn cấp ({what})",
+      "ran": "đã chạy {what}",
+      "line": "{actor} {action}",
+      "lineDetail": "{actor} {action}: {detail}",
+      "lineFor": "{actor} {action} cho {name}",
+      "lineDetailFor": "{actor} {action}: {detail} cho {name}"
+    }
+  },
+  "graph": {
+    "type": {
+      "trigger": "Kích hoạt",
+      "fetch": "Lấy dữ liệu",
+      "agent": "Vixi",
+      "tool": "Hành động",
+      "approval": "Phê duyệt",
+      "condition": "Điều kiện",
+      "transform": "Biến đổi",
+      "notify": "Thông báo",
+      "swarm": "Nhóm trợ thủ"
+    }
+  },
+  "inviteResult": {
+    "emailSent": "Đã gửi email",
+    "sendYourself": "Hãy tự gửi liên kết này",
+    "note": "{count, plural, other {Chúng tôi không gửi được lời mời qua email, nên hãy tự gửi liên kết. Mỗi liên kết chỉ dùng được cho địa chỉ của nó.}}",
+    "copyLabel": "liên kết mời cho {email}"
+  }
+}

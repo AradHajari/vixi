@@ -1,0 +1,18 @@
+{
+  "deleteAt": "{target} verwijderen",
+  "delete": "Bestanden verwijderen",
+  "discardChanges": "Niet-opgeslagen wijzigingen weggooien",
+  "forcePush": "Externe geschiedenis overschrijven (force push)",
+  "deleteBranch": "Een git-branch verwijderen",
+  "dropData": "Databasegegevens verwijderen",
+  "eraseDisk": "Een schijf wissen",
+  "install": "{target} installeren",
+  "uninstall": "Software verwijderen",
+  "upload": "Uploaden naar {target}",
+  "runRemoteScript": "Een script van internet uitvoeren",
+  "stopProcess": "Lopende programma's of diensten stoppen",
+  "changePermissions": "Bestandsrechten wijzigen",
+  "changeSystemFile": "Een systeem- of inlogbestand wijzigen",
+  "sendAsYou": "Een bericht namens jou sturen",
+  "changeInstructions": "{target} bewerken"
+}

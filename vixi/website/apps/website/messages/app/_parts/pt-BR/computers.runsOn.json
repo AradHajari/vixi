@@ -1,0 +1,20 @@
+{
+  "line": "Vixi roda em: {where}",
+  "cloud": "Nuvem",
+  "aComputer": "um computador",
+  "prefer": "Preferir este computador",
+  "preferDone": "O Vixi vai preferir este computador",
+  "reason": {
+    "best": "o melhor dos seus computadores ligados",
+    "keep": "já está rodando lá",
+    "hysteresis": "já está rodando lá",
+    "legacy_holder": "já está rodando lá",
+    "busy": "há uma tarefa rodando lá; muda quando ela terminar",
+    "preferred": "você prefere este computador",
+    "on_ac": "está na tomada",
+    "holder_ineligible": "o computador anterior não consegue mais rodá-lo",
+    "no_eligible": "nenhum dos seus computadores consegue rodá-lo agora",
+    "handoff": "mudando para um computador melhor",
+    "other": "escolhido automaticamente"
+  }
+}

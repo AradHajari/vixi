@@ -1,0 +1,47 @@
+{
+  "download": {
+    "aria": "Nedladdning: {title}",
+    "starting": "Startar…",
+    "peers": "Söker källor ({peers} användare)…",
+    "progress": "{pct} % av {total}",
+    "speed": "{speed}/s",
+    "eta": "{eta} kvar",
+    "peerCount": "{n} användare",
+    "converting": "Konverterar så att den spelas på alla enheter… {pct} %",
+    "convertingNoPct": "Konverterar så att den spelas på alla enheter…",
+    "sharing": "Nästan klart…",
+    "cancel": "Avbryt",
+    "cancelTitle": "Stoppa nedladdningen och radera det som hämtats",
+    "cancelled": "Nedladdningen avbröts",
+    "failed": "Nedladdningen misslyckades",
+    "playNow": "Spela nu",
+    "playWhileDownloading": "Börjar spelas medan resten laddas ner",
+    "buffering": "Buffrar… {pct} %",
+    "playsWhenDone": "Det här formatet kan spelas när nedladdningen är klar",
+    "playerFailed": "Det går inte att spela ännu. Försök igen om en stund.",
+    "retry": "Försök igen",
+    "fromSource": "Från {source}",
+    "credit": "Upphov: {text}",
+    "licence": "Licens: {name}",
+    "viaTorrent": "via BitTorrent (Internet Archive)",
+    "switchedToDirect": "bytte till direkt nedladdning",
+    "unavailable": "Den här nedladdningen är inte längre tillgänglig"
+  },
+  "title": {
+    "aria": "{title}: {verb, select, watch {var du kan se} listen {var du kan lyssna} other {var du kan läsa}}",
+    "watch": "Var du kan se",
+    "listen": "Var du kan lyssna",
+    "read": "Var du kan läsa",
+    "trailer": "Spela trailer",
+    "trailerOnYoutube": "Trailer på YouTube",
+    "more": "Mer",
+    "less": "Mindre",
+    "copyrighted": "Upphovsrättsskyddat: Vixi laddar inte ner det, men här kan du skaffa det lagligt.",
+    "unavailable": "Det här kortet är inte längre tillgängligt",
+    "openOn": "Öppna {name}"
+  },
+  "player": {
+    "loading": "Laddar spelaren…",
+    "failed": "Det gick inte att strömma den här filen"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "line": "{count, plural, other {# perintah}}",
+  "show": "Tampilkan perintah",
+  "hide": "Sembunyikan perintah",
+  "ran": "{count, plural, other {Menjalankan # perintah}}"
+}

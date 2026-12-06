@@ -1,0 +1,20 @@
+{
+  "turnOn": "Turn on notifications",
+  "turnOff": "Turn off notifications",
+  "failed": "Couldn't save. Check your connection and try again.",
+  "chat": {
+    "on": "You'll be notified about this chat.",
+    "off": "No more notifications for this chat."
+  },
+  "workspace": {
+    "on": "You'll be notified about chats in this workspace.",
+    "off": "No more notifications for this workspace."
+  },
+  "project": {
+    "on": "You'll be notified about chats in this project.",
+    "off": "No more notifications for this project."
+  },
+  "projectTitle": "Notifications",
+  "projectRow": "Notify me",
+  "projectHint": "When a chat in this project is done or needs you."
+}

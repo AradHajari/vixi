@@ -1,0 +1,18 @@
+{
+  "deleteAt": "حذف {target}",
+  "delete": "حذف فایل‌ها",
+  "discardChanges": "کنار گذاشتن تغییرات ذخیره‌نشده",
+  "forcePush": "بازنویسی تاریخچهٔ راه دور (force push)",
+  "deleteBranch": "حذف یک شاخهٔ git",
+  "dropData": "حذف داده‌های پایگاه داده",
+  "eraseDisk": "پاک کردن یک دیسک",
+  "install": "نصب {target}",
+  "uninstall": "حذف نرم‌افزار",
+  "upload": "بارگذاری در {target}",
+  "runRemoteScript": "اجرای یک اسکریپت از اینترنت",
+  "stopProcess": "متوقف کردن برنامه‌ها یا سرویس‌های در حال اجرا",
+  "changePermissions": "تغییر مجوزهای فایل",
+  "changeSystemFile": "تغییر یک فایل سیستمی یا ورود",
+  "sendAsYou": "ارسال پیام از طرف شما",
+  "changeInstructions": "ویرایش {target}"
+}

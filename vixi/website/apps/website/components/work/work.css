@@ -1,0 +1,23 @@
+/* Vixi AI for Work page: the few helpers Tailwind and the demo tokens (demos.css) don't already cover. */
+
+/* The bot's avatar in the Slack-like thread: the Vixi AI symbol on ink (the app icon), never Vixi's face. */
+.wk-bot { background: var(--d-ink); color: var(--d-paper); }
+
+/* Workflow graph: the connector line draws itself as its step lands. */
+.wk-edge { stroke-dasharray: 60; stroke-dashoffset: 60; transition: stroke-dashoffset 500ms var(--d-ease); }
+.wk-edge.is-in { stroke-dashoffset: 0; }
+
+/* A progress bar that follows `--p` (0..1) without layout work. */
+.wk-bar { transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform 160ms linear; }
+[dir="rtl"] .wk-bar { transform-origin: right; }
+
+/* Audit replay screenshot: a quiet crossfade between stills. */
+.wk-shot { transition: opacity 320ms var(--d-ease); }
+
+/* Striking a fixed exposure row through, gently. */
+.wk-fixed { color: var(--d-muted); text-decoration: line-through; text-decoration-color: color-mix(in oklab, var(--d-muted) 55%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .wk-edge, .wk-bar, .wk-shot { transition: none; }
+  .wk-edge { stroke-dashoffset: 0; }
+}

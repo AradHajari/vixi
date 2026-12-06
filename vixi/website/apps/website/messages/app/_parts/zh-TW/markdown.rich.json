@@ -1,0 +1,22 @@
+{
+  "sortBy": "依{column}排序",
+  "sortedAsc": "已依{column}遞增排序",
+  "sortedDesc": "已依{column}遞減排序",
+  "copyTable": "複製表格",
+  "downloadCsv": "下載 CSV",
+  "diagram": "圖表",
+  "diagramAria": "圖表。使用加號與減號縮放。",
+  "drawingDiagram": "正在繪製圖表",
+  "diagramError": "無法繪製此圖表，已顯示其原始碼。",
+  "zoomIn": "放大",
+  "zoomOut": "縮小",
+  "resetZoom": "重設縮放",
+  "downloadSvg": "下載 SVG",
+  "downloadPng": "下載 PNG",
+  "showSource": "顯示原始碼",
+  "hideSource": "隱藏原始碼",
+  "imageCopied": "已複製圖片",
+  "imageDownloaded": "已儲存圖片",
+  "imageFailed": "無法產生圖片",
+  "loadImage": "載入圖片"
+}

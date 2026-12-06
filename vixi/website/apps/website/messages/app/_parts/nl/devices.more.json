@@ -1,0 +1,11 @@
+{
+  "activeNow": "nu",
+  "online": "Online",
+  "offline": "Offline",
+  "offlineSeen": "Offline · laatst gezien {when}",
+  "renameTaken": "Een ander apparaat van je heet al {name}. Kies een andere naam.",
+  "everywhereConfirm": "Op elk apparaat afmelden bij Vixi AI, ook op dit apparaat? Je computers en browserextensies stoppen ook en moeten opnieuw worden gekoppeld.",
+  "rowMetaNew": "{platform} · toegevoegd {added}",
+  "loadFailed": "Je apparaten kunnen nu niet worden geladen.",
+  "tryAgain": "Opnieuw proberen"
+}

@@ -1,0 +1,6 @@
+{
+  "ran": "Đã chạy một lệnh",
+  "failed": "Lệnh thất bại",
+  "denied": "Lệnh bị từ chối",
+  "stopped": "Lệnh đã dừng"
+}

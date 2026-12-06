@@ -1,0 +1,12 @@
+{
+  "needs_app": "無法執行 Vixi：需要 Vixi AI App。",
+  "no_sandbox": "無法執行 Vixi：這台電腦沒有沙盒。",
+  "disabled": "無法執行 Vixi：已在其設定中關閉。",
+  "stale": "目前無法執行 Vixi：它的資訊已過期。",
+  "low_battery": "目前無法執行 Vixi：電量不足。",
+  "thermal": "目前無法執行 Vixi：溫度過高。",
+  "crash_loop": "目前無法執行 Vixi：它一再停止。稍後會再試。",
+  "other": "目前無法執行 Vixi。",
+  "empty": "Vixi 在雲端執行。連接一台電腦即可在電腦上執行。",
+  "allOffline": "你的電腦離線時，Vixi 在雲端執行。"
+}

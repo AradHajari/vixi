@@ -1,0 +1,12 @@
+{
+  "title": "الاستخدام",
+  "window5h": "5 ساعات",
+  "window7d": "7 أيام",
+  "window30d": "30 يوماً",
+  "windowDay": "اليوم",
+  "windowOther": "الحد",
+  "notReported": "غير مسجّل",
+  "used": "تم استخدام {pct}% من حد {window}",
+  "resetsIn": "يتجدد خلال {when}",
+  "resetsAt": "يتجدد في {when}"
+}

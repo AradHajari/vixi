@@ -1,0 +1,20 @@
+{
+  "line": "Vixi đang chạy trên: {where}",
+  "cloud": "Đám mây",
+  "aComputer": "một máy tính",
+  "prefer": "Ưu tiên máy tính này",
+  "preferDone": "Vixi sẽ ưu tiên máy tính này",
+  "reason": {
+    "best": "máy tính tốt nhất đang bật của bạn",
+    "keep": "nó đã chạy ở đó",
+    "hysteresis": "nó đã chạy ở đó",
+    "legacy_holder": "nó đã chạy ở đó",
+    "busy": "có tác vụ đang chạy ở đó; sẽ chuyển khi xong",
+    "preferred": "bạn ưu tiên máy tính này",
+    "on_ac": "máy đang cắm sạc",
+    "holder_ineligible": "máy tính trước không thể chạy nữa",
+    "no_eligible": "hiện không máy tính nào của bạn chạy được",
+    "handoff": "đang chuyển sang máy tính tốt hơn",
+    "other": "được chọn tự động"
+  }
+}

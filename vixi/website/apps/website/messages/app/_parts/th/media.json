@@ -1,0 +1,47 @@
+{
+  "download": {
+    "aria": "ดาวน์โหลด: {title}",
+    "starting": "กำลังเริ่ม…",
+    "peers": "กำลังหาแหล่ง ({peers} เพียร์)…",
+    "progress": "{pct}% จาก {total}",
+    "speed": "{speed}/s",
+    "eta": "เหลืออีก {eta}",
+    "peerCount": "{n} เพียร์",
+    "converting": "กำลังแปลงให้เล่นได้ทุกอุปกรณ์… {pct}%",
+    "convertingNoPct": "กำลังแปลงให้เล่นได้ทุกอุปกรณ์…",
+    "sharing": "ใกล้เสร็จแล้ว…",
+    "cancel": "ยกเลิก",
+    "cancelTitle": "หยุดดาวน์โหลดและลบส่วนที่ดึงมาแล้ว",
+    "cancelled": "ยกเลิกการดาวน์โหลดแล้ว",
+    "failed": "ดาวน์โหลดไม่สำเร็จ",
+    "playNow": "เล่นเลย",
+    "playWhileDownloading": "เริ่มเล่นได้ระหว่างที่ส่วนที่เหลือกำลังดาวน์โหลด",
+    "buffering": "กำลังบัฟเฟอร์… {pct}%",
+    "playsWhenDone": "รูปแบบนี้จะเล่นได้เมื่อดาวน์โหลดเสร็จ",
+    "playerFailed": "ยังเล่นไม่ได้ ลองใหม่อีกสักครู่",
+    "retry": "ลองอีกครั้ง",
+    "fromSource": "จาก {source}",
+    "credit": "เครดิต: {text}",
+    "licence": "สัญญาอนุญาต: {name}",
+    "viaTorrent": "ผ่าน BitTorrent (Internet Archive)",
+    "switchedToDirect": "เปลี่ยนเป็นดาวน์โหลดโดยตรงแล้ว",
+    "unavailable": "ไม่มีไฟล์ดาวน์โหลดนี้แล้ว"
+  },
+  "title": {
+    "aria": "{title}: {verb, select, watch {ดูได้ที่ไหน} listen {ฟังได้ที่ไหน} other {อ่านได้ที่ไหน}}",
+    "watch": "ดูได้ที่ไหน",
+    "listen": "ฟังได้ที่ไหน",
+    "read": "อ่านได้ที่ไหน",
+    "trailer": "เล่นตัวอย่าง",
+    "trailerOnYoutube": "ตัวอย่างบน YouTube",
+    "more": "เพิ่มเติม",
+    "less": "น้อยลง",
+    "copyrighted": "มีลิขสิทธิ์: Vixi ไม่ดาวน์โหลดให้ แต่นี่คือที่ที่คุณหาได้อย่างถูกกฎหมาย",
+    "unavailable": "การ์ดนี้ไม่มีให้ใช้แล้ว",
+    "openOn": "เปิด {name}"
+  },
+  "player": {
+    "loading": "กำลังโหลดเครื่องเล่น…",
+    "failed": "สตรีมไฟล์นี้ไม่ได้"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Passkeys",
+  "description": "Mit einem Passkey meldest du dich an und gibst jede Zahlung frei: per Fingerabdruck, Gesicht oder Bildschirmsperre.",
+  "add": "Passkey hinzufügen",
+  "added": "Passkey hinzugefügt",
+  "removed": "Passkey entfernt",
+  "emptyTitle": "Noch keine Passkeys",
+  "emptyBody": "Du wirst gebeten, einen zu erstellen, wenn du das erste Mal eine Zahlung freigibst.",
+  "listLabel": "Deine Passkeys",
+  "rowSub": "Hinzugefügt {added} · zuletzt genutzt {used}",
+  "removeLabel": "Passkey {name} entfernen",
+  "removeTitle": "Diesen Passkey entfernen?",
+  "removeDescription": "Du kannst damit keine Zahlungen mehr freigeben. Entferne ihn auch aus deinem Browser oder Passwortmanager.",
+  "confirmRemoveTitle": "Bestätige, dass du es bist",
+  "confirmRemoveDescription": "Zu deiner Sicherheit braucht das Entfernen eines Passkeys eine kurze Bestätigung, dass du es bist. Bestätige unten; du bleibst angemeldet.",
+  "confirmRemoveSignIn": "Zu deiner Sicherheit braucht das Entfernen eines Passkeys eine aktuelle Anmeldung. Melde dich erneut an und entferne ihn dann."
+}

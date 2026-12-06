@@ -1,0 +1,234 @@
+{
+  "loading": "Завантаження",
+  "working": "Працює",
+  "copyLabel": "Копіювати: {label}",
+  "time": {
+    "never": "ніколи",
+    "justNow": "щойно",
+    "minAgo": "{n, plural, other {# хв тому}}",
+    "hoursAgo": "{n, plural, other {# год тому}}",
+    "yesterday": "учора",
+    "daysAgo": "{n, plural, one {# день тому} few {# дні тому} many {# днів тому} other {# дня тому}}",
+    "now": "зараз",
+    "inMin": "{n, plural, other {через # хв}}",
+    "inHours": "{n, plural, other {через # год}}",
+    "tomorrow": "завтра",
+    "inDays": "{n, plural, one {через # день} few {через # дні} many {через # днів} other {через # дня}}"
+  },
+  "role": {
+    "owner": "Власник",
+    "admin": "Адміністратор",
+    "security_admin": "Адміністратор безпеки",
+    "billing_admin": "Адміністратор оплати",
+    "member": "Учасник",
+    "guest": "Гість",
+    "viewer": "Глядач",
+    "school_admin": "Адміністратор школи",
+    "teacher": "Викладач",
+    "student": "Учень",
+    "guardian": "Опікун"
+  },
+  "provider": {
+    "upload": "Завантаження",
+    "web": "Вебсторінки",
+    "meeting": "Нотатки зустрічей"
+  },
+  "classification": {
+    "public": "Публічно",
+    "internal": "Внутрішньо",
+    "confidential": "Конфіденційно",
+    "restricted": "Обмежено"
+  },
+  "risk": {
+    "title": "Ризик",
+    "chipTitle": "{label}: {word}",
+    "chipLabel": "{label}:",
+    "reversibility": {
+      "label": "Оборотність",
+      "words": [
+        "Лише читання",
+        "Легко скасувати",
+        "Важко скасувати",
+        "Не скасувати"
+      ]
+    },
+    "money": {
+      "label": "Гроші",
+      "words": [
+        "Без грошей",
+        "До $50",
+        "До $500",
+        "$500 або більше"
+      ]
+    },
+    "reach": {
+      "label": "Охоплення",
+      "words": [
+        "Лише ви",
+        "Ваша команда",
+        "Уся компанія",
+        "За межами компанії"
+      ]
+    },
+    "sensitivity": {
+      "label": "Чутливість",
+      "words": [
+        "Публічно",
+        "Внутрішньо",
+        "Конфіденційно",
+        "Обмежено"
+      ]
+    }
+  },
+  "data": {
+    "screenshot": "Знімок екрана",
+    "run": {
+      "queued": "У черзі",
+      "running": "Виконується",
+      "waiting": "Очікує",
+      "succeeded": "Успішно",
+      "failed": "Збій",
+      "cancelled": "Скасовано",
+      "refused": "Відмовлено"
+    },
+    "trigger": {
+      "manual": "Коли ви його запустите",
+      "schedule": "За розкладом ({cron})",
+      "email": "Коли надходить лист",
+      "slack": "У Slack: {event}",
+      "slackDefaultEvent": "повідомлення",
+      "webhook": "Коли викликано вебхук",
+      "event": "Коли {source} надсилає {event}",
+      "file": "Коли додано файл"
+    },
+    "flow": {
+      "get": "Отримати: {source}",
+      "approves": "Підтверджує: {approver}",
+      "if": "Якщо {cond}",
+      "notify": "Сповістити: {channel}"
+    },
+    "source": {
+      "uploaded": "Завантажені файли",
+      "folders": "{provider}: {count, plural, one {# тека} few {# теки} many {# тек} other {# теки}}",
+      "files": "{provider}: {count, plural, one {# файл} few {# файли} many {# файлів} other {# файлу}}",
+      "channels": "{provider}: {count, plural, one {# канал} few {# канали} many {# каналів} other {# каналу}}"
+    },
+    "verb": {
+      "send": "Надіслати",
+      "post": "Опублікувати",
+      "reply": "Відповісти",
+      "pay_bill": "Сплатити",
+      "pay": "Сплатити",
+      "submit_form": "Надіслати форму",
+      "create_bill": "Створити рахунок",
+      "fill": "Заповнити форму",
+      "update_deal": "Оновити угоду",
+      "delete": "Видалити",
+      "share_public": "Поділитися публічно",
+      "continue": "Продовжити робочий процес"
+    },
+    "toolWithApp": "{verb} ({app})",
+    "thePayee": "отримувач",
+    "payTitle": "Сплатити {payee} {amount}",
+    "toolTarget": "{verb} → {target}",
+    "runLabel": {
+      "workflow": "Запуск робочого процесу",
+      "task": "Завдання",
+      "chat": "Чат",
+      "request": "Запит"
+    },
+    "action": {
+      "org_create": "створено організацію",
+      "org_update": "змінено налаштування організації",
+      "org_invite": "запрошено людей",
+      "org_invite_accept": "приєднання",
+      "org_invite_revoke": "відкликано запрошення",
+      "org_member_update": "змінено учасника",
+      "org_member_offboard": "вилучено учасника",
+      "org_group_create": "створено групу",
+      "org_group_update": "перейменовано групу",
+      "org_group_delete": "видалено групу",
+      "org_group_members": "змінено учасників групи",
+      "org_domain_add": "додано домен",
+      "org_domain_verify": "підтверджено домен",
+      "org_sso_update": "змінено єдиний вхід",
+      "org_sso_delete": "вимкнено єдиний вхід",
+      "org_scim_token_rotate": "замінено токен SCIM",
+      "org_scim_token_revoke": "відкликано токен SCIM",
+      "org_billing_seats": "змінено кількість місць",
+      "space_create": "створено простір",
+      "space_update": "змінено простір",
+      "space_members": "змінено, хто бачить простір",
+      "knowledge_source_create": "підключено джерело",
+      "knowledge_source_delete": "вилучено джерело",
+      "knowledge_upload": "завантажено файл",
+      "knowledge_document_delete": "видалено файл",
+      "knowledge_search": "пошук у знаннях компанії",
+      "knowledge_answer": "поставлено запитання",
+      "knowledge_access_request": "запитано доступ до документа",
+      "knowledge_access_approve": "надано доступ до документа",
+      "knowledge_access_deny": "відхилено запит на доступ",
+      "knowledge_answer_verify": "перевірено відповідь",
+      "knowledge_memory_delete": "видалено спогад",
+      "agent_create": "створено ШІ-колегу",
+      "agent_update": "змінено ШІ-колегу",
+      "agent_stage": "змінено етап ШІ-колеги",
+      "agent_stage_override": "підвищено ШІ-колегу (примусово)",
+      "agent_retire": "виведено ШІ-колегу з роботи",
+      "agent_propose": "запропоновано дію",
+      "agent_proposal_accept": "прийнято пропозицію",
+      "agent_proposal_reject": "відхилено пропозицію",
+      "agent_report": "звіт власнику",
+      "agent_escalation": "ескалація власнику",
+      "agent_budget_paused": "призупинено через вичерпаний бюджет",
+      "delegation_grant": "делеговано інструменти",
+      "delegation_revoke": "відкликано делегування",
+      "policy_update": "змінено правила",
+      "policy_deny": "заблоковано правилами",
+      "policy_approve": "потрібне підтвердження",
+      "policy_propose": "запропоновано (тіньовий режим)",
+      "approval_request": "запит на підтвердження",
+      "approval_approve": "підтверджено запит",
+      "approval_deny": "відхилено запит",
+      "approval_expire": "підтвердження прострочено",
+      "approval_passkey_failed": "не пройдено перевірку ключа доступу",
+      "audit_export_create": "додано експорт аудиту",
+      "audit_export_delete": "вилучено експорт аудиту",
+      "run_tainted": "прочитано сторонній вміст (вихідні дії потребують підтвердження)",
+      "slack_install": "встановлено застосунок Slack",
+      "slack_uninstall": "вилучено застосунок Slack",
+      "exposure_fix": "виправлено надмірний доступ",
+      "exposure_ignore": "проігноровано надмірний доступ",
+      "exposure_scan": "запущено сканування доступу"
+    },
+    "audit": {
+      "aTeammate": "ШІ-колега",
+      "someone": "Хтось",
+      "killSwitch": "використано аварійний вимикач ({what})",
+      "ran": "запуск {what}",
+      "line": "{actor} — {action}",
+      "lineDetail": "{actor} — {action}: {detail}",
+      "lineFor": "{actor} — {action} для {name}",
+      "lineDetailFor": "{actor} — {action}: {detail} для {name}"
+    }
+  },
+  "graph": {
+    "type": {
+      "trigger": "Тригер",
+      "fetch": "Отримання",
+      "agent": "Vixi",
+      "tool": "Дія",
+      "approval": "Підтвердження",
+      "condition": "Умова",
+      "transform": "Перетворення",
+      "notify": "Сповіщення",
+      "swarm": "Команда помічників"
+    }
+  },
+  "inviteResult": {
+    "emailSent": "Лист надіслано",
+    "sendYourself": "Надішліть це посилання самі",
+    "note": "{count, plural, one {Не вдалося надіслати це запрошення поштою, тож надішліть посилання самі. Воно працює лише для цієї адреси.} few {Не вдалося надіслати ці запрошення поштою, тож надішліть посилання самі. Кожне працює лише для своєї адреси.} many {Не вдалося надіслати ці запрошення поштою, тож надішліть посилання самі. Кожне працює лише для своєї адреси.} other {Не вдалося надіслати ці запрошення поштою, тож надішліть посилання самі. Кожне працює лише для своєї адреси.}}",
+    "copyLabel": "посилання-запрошення для {email}"
+  }
+}

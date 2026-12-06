@@ -1,0 +1,11 @@
+{
+  "node_offline": "Komputer Anda terputus.",
+  "instance_restarted": "Vixi dimulai ulang saat bekerja. Tekan «Lanjutkan» untuk meneruskan dari bagian yang terhenti.",
+  "interrupted": "Vixi terhenti sebelum selesai. Tekan «Lanjutkan» untuk meneruskan dari bagian yang terhenti.",
+  "signed_out": "Vixi berhenti karena Anda keluar dari akun. Tidak ada yang hilang. Tekan «Lanjutkan» untuk meneruskan dari bagian yang terhenti.",
+  "app_quit": "Vixi AI ditutup saat bekerja. Tidak ada yang hilang. Tekan «Lanjutkan» untuk meneruskan dari bagian yang terhenti.",
+  "app_restarted": "Vixi AI diperbarui dan dimulai ulang saat bekerja. Tekan «Lanjutkan» untuk meneruskan dari bagian yang terhenti.",
+  "run_lost": "Vixi kehilangan jejak proses ini. Coba lagi.",
+  "connection_lost": "Vixi tidak menjawab. Koneksi terputus sebelum balasan diterima.",
+  "agent_error": "Terjadi kesalahan."
+}

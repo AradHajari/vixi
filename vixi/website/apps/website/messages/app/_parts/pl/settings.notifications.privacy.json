@@ -1,0 +1,11 @@
+{
+  "previews": "Ukryj treść wiadomości na ekranie blokady",
+  "previewsHint": "Powiadomienia mówią tylko, że czat się zakończył lub cię potrzebuje, a nie co zawiera.",
+  "mute": "Wycisz to urządzenie",
+  "muteHint": "To urządzenie nie dostaje powiadomień. Twoje inne urządzenia tak.",
+  "quiet": "Godziny ciszy",
+  "quietHint": "Bez dźwięku w tych godzinach. Zgody, pytania i alerty bezpieczeństwa nadal dzwonią.",
+  "from": "Od",
+  "to": "Do",
+  "saveFailed": "Nie udało się zapisać. Sprawdź połączenie i spróbuj ponownie."
+}

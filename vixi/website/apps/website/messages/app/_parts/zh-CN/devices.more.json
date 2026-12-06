@@ -1,0 +1,11 @@
+{
+  "activeNow": "现在",
+  "online": "在线",
+  "offline": "离线",
+  "offlineSeen": "离线 · 上次在线 {when}",
+  "renameTaken": "你的另一台设备已叫 {name}。请换个名字。",
+  "everywhereConfirm": "要在所有设备（包括这台）上退出 Vixi AI 吗？你的电脑和浏览器扩展也会停止，需要重新配对。",
+  "rowMetaNew": "{platform} · 添加于 {added}",
+  "loadFailed": "现在无法加载你的设备。",
+  "tryAgain": "重试"
+}

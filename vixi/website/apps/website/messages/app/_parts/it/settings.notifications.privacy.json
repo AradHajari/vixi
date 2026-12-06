@@ -1,0 +1,11 @@
+{
+  "previews": "Nascondi il testo sulla schermata di blocco",
+  "previewsHint": "Le notifiche dicono solo che una chat è finita o ha bisogno di te, non cosa contiene.",
+  "mute": "Silenzia questo dispositivo",
+  "muteHint": "Questo dispositivo non riceve notifiche. Gli altri tuoi dispositivi sì.",
+  "quiet": "Ore di silenzio",
+  "quietHint": "Nessun suono in queste ore. Approvazioni, domande e avvisi di sicurezza suonano comunque.",
+  "from": "Dalle",
+  "to": "Alle",
+  "saveFailed": "Impossibile salvare. Controlla la connessione e riprova."
+}

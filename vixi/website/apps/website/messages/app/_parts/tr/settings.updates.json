@@ -1,0 +1,11 @@
+{
+  "title": "Vixi AI uygulaması",
+  "version": "Vixi AI {version}",
+  "hint": "Güncellemeler arka planda indirilir. Ne zaman yeniden başlatacağınızı siz seçersiniz.",
+  "check": "Güncellemeleri denetle",
+  "checking": "Güncellemeler denetleniyor…",
+  "latest": "En son sürümü kullanıyorsunuz.",
+  "ready": "{version} sürümü yüklenmeye hazır.",
+  "restart": "Güncellemek için yeniden başlat",
+  "failed": "Güncellemeler denetlenemedi: {error}"
+}
