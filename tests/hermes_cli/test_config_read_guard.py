@@ -54,6 +54,9 @@ ALLOWLIST = {
     # Vixi (vixi/UPSTREAM-EDITS.md): the Vixi Cloud image's provisioning step, run once before the agent
     # starts to write the container's config.yaml (a deploy script, like those under scripts/).
     "vixi/cloud/images/agent/configure.py",
+    # Vixi: the same image's organization-policy step (policy.py), run once at start before the agent; it reads
+    # the user's config.yaml only to write the managed overlay /etc/hermes/config.yaml.
+    "vixi/cloud/images/agent/policy.py",
 }
 
 # Directories that never count (tests may build fixture configs freely).

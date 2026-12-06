@@ -186,7 +186,7 @@ Fresh Vixi code that has to sit where upstream tooling (Tailwind, oxlint, vitest
 - `apps/desktop/scripts/native-quad.test.mjs` — expects the Vixi commit-build app id (`VixiAI.VixiCommit…`).
 - `tests/agent/test_i18n_tui_packs.py` — the served TUI catalog is compared without `catalog_dropped_keys` (the brand layer drops the translated taglines on purpose)
 - `tests/hermes_cli/test_cli_provider_resolution.py` — `test_cmd_model_forwards_nous_login_tls_options` picks the Nous Portal row by name (Vixi's own provider is listed first)
-- `tests/hermes_cli/test_config_read_guard.py` — allowlists `vixi/cloud/images/agent/configure.py`, the Vixi Cloud image's one-shot provisioning step that writes the container's config.yaml (deploy script, like `scripts/`)
+- `tests/hermes_cli/test_config_read_guard.py` — allowlists `vixi/cloud/images/agent/configure.py`, the Vixi Cloud image's one-shot provisioning step that writes the container's config.yaml (deploy script, like `scripts/`) and `vixi/cloud/images/agent/policy.py`, its organization-policy step that writes the managed overlay
 - `tests/fixtures/provider_wire_snapshot.json` — records the `vixi` provider's wire (regenerated with `HERMES_UPDATE_WIRE_SNAPSHOT=1`)
 
 Only tests asserting replaced Nous behaviour.
