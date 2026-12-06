@@ -1,1 +1,1213 @@
-{}
+{
+  "ui": {
+    "composer": "Ask Vixi anything",
+    "steps": "{n} steps",
+    "working": "Working",
+    "play": "Play demo",
+    "pause": "Pause demo",
+    "comingSoon": "Coming soon",
+    "label": "Demo: Vixi · {topic}. You ask: “{prompt}”",
+    "edit": "Edit",
+    "remove": "Delete",
+    "approve": "Approve",
+    "deny": "Not now"
+  },
+  "demos": {
+    "coding": {
+      "topic": "Claude Code",
+      "pose": "code",
+      "chat": {
+        "prompt": "Fix the login bug from #bugs with Claude Code.",
+        "steps": [
+          "Read the bug report in #bugs",
+          "Wrote the prompt for Claude Code",
+          "Claude Code ran the tests",
+          "Reviewed the diff"
+        ],
+        "doneLabel": "Done · PR #214 opened",
+        "card": {
+          "kind": "Pull request",
+          "question": "Open the PR and reply in #bugs?",
+          "rows": [
+            [
+              "Change",
+              "2 files · +9 −2"
+            ],
+            [
+              "Tests",
+              "49 passed"
+            ]
+          ],
+          "done": "Approved · PR #214 opened"
+        },
+        "answer": "PR #214 is open. All 49 tests pass, and I replied in the #bugs thread."
+      },
+      "panes": [
+        {
+          "kind": "terminal",
+          "icon": "asterisk",
+          "title": "Your Claude Code",
+          "sub": "~/dev/app · on your Mac",
+          "badge": "Driven by Vixi",
+          "follow": "Still failing. Check the password field too, not just the email.",
+          "lines": [
+            {
+              "k": "tool",
+              "text": "Read(src/LoginButton.tsx)"
+            },
+            {
+              "k": "tool",
+              "text": "Update(src/LoginButton.tsx)"
+            },
+            {
+              "k": "out",
+              "text": "Check both fields · 2 additions, 1 removal"
+            },
+            {
+              "k": "tool",
+              "text": "Bash(pnpm test)"
+            },
+            {
+              "k": "ok",
+              "text": "✓ 49 passed in 2.3s"
+            },
+            {
+              "k": "say",
+              "text": "Autofill works. 49 tests pass."
+            },
+            {
+              "k": "tool",
+              "text": "Bash(gh pr create --fill)"
+            },
+            {
+              "k": "link",
+              "text": "github.com/acme/app/pull/214"
+            }
+          ],
+          "pr": {
+            "title": "Fix login button with autofill",
+            "num": "#214",
+            "sub": "fix/login-button → main · 2 files · +9 −2",
+            "chips": [
+              "Checks passing",
+              "Ready for review"
+            ]
+          }
+        }
+      ]
+    },
+    "email": {
+      "topic": "Gmail",
+      "pose": "mail",
+      "chat": {
+        "prompt": "Catch me up after my week off.",
+        "steps": [
+          "Read 214 emails in your inbox",
+          "Archived newsletters",
+          "Drafted 2 replies"
+        ],
+        "doneLabel": "Done · 2 replies sent",
+        "card": {
+          "kind": "Send",
+          "question": "Send 2 replies and add 2 reminders?",
+          "quotes": [
+            [
+              "Priya (boss)",
+              "Thanks Priya, I’ll send it back Wednesday."
+            ],
+            [
+              "Mom",
+              "Yes, I’ll bring dessert."
+            ]
+          ],
+          "done": "Sent · 2 reminders set"
+        },
+        "answer": "Sent Priya and Mom their replies. Reminders are set for Wednesday and Sunday."
+      },
+      "panes": [
+        {
+          "kind": "rows",
+          "icon": "mail",
+          "title": "Inbox",
+          "sub": "28 unread",
+          "items": [
+            {
+              "notice": true,
+              "icon": "folder",
+              "title": "372 newsletters archived",
+              "action": "Undo"
+            },
+            {
+              "notice": true,
+              "icon": "bolt",
+              "title": "3 lists you never open",
+              "tag": "Unsubscribe",
+              "tagTone": "iris"
+            },
+            {
+              "avatar": "Priya",
+              "title": "Priya (boss)",
+              "sub": "Can you review this by Thursday?",
+              "right": "9:12",
+              "tag": "Sent",
+              "tagTone": "success",
+              "after": true
+            },
+            {
+              "avatar": "Mom",
+              "title": "Mom",
+              "sub": "Sunday still on?",
+              "right": "7:58",
+              "tag": "Sent",
+              "tagTone": "success",
+              "after": true
+            },
+            {
+              "avatar": "Dana",
+              "title": "Dana Lee",
+              "sub": "Slides for the offsite are in Drive",
+              "right": "Fri",
+              "tag": "Read later"
+            }
+          ]
+        }
+      ]
+    },
+    "calendar": {
+      "topic": "Calendar",
+      "pose": "calendar",
+      "chat": {
+        "prompt": "Find a time for me, Sam and Priya to meet this week.",
+        "steps": [
+          "Checked your calendar",
+          "Checked Sam’s and Priya’s free time",
+          "Used your no-meetings-before-10 rule"
+        ],
+        "doneLabel": "Done · invites sent",
+        "options": {
+          "label": "All three are free at:",
+          "items": [
+            "Wed 10:00",
+            "Thu 1:00",
+            "Tue 4:00"
+          ],
+          "picked": 0
+        },
+        "card": {
+          "kind": "Invite",
+          "question": "Send the invite for Wed 10:00?",
+          "rows": [
+            [
+              "Sam",
+              "10:00 – 11:00"
+            ],
+            [
+              "Priya",
+              "10:00 – 11:00"
+            ]
+          ],
+          "done": "Sent · on all three calendars"
+        },
+        "answer": "Wednesday 10 am is booked. Sam and Priya have the invite, and I set a reminder for Tuesday."
+      },
+      "panes": [
+        {
+          "kind": "calendar",
+          "icon": "calendar",
+          "title": "This week",
+          "sub": "Oct 19 – 23",
+          "days": [
+            "Mon 19",
+            "Tue 20",
+            "Wed 21",
+            "Thu 22",
+            "Fri 23"
+          ],
+          "hours": [
+            "9",
+            "10",
+            "11",
+            "12",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "events": [
+            {
+              "day": 0,
+              "start": 0,
+              "end": 1,
+              "title": "Standup"
+            },
+            {
+              "day": 1,
+              "start": 0,
+              "end": 2,
+              "title": "Focus"
+            },
+            {
+              "day": 1,
+              "start": 3,
+              "end": 4,
+              "title": "Call Mom"
+            },
+            {
+              "day": 4,
+              "start": 3,
+              "end": 4,
+              "title": "Lunch"
+            },
+            {
+              "day": 0,
+              "start": 4,
+              "end": 5,
+              "title": "Dentist"
+            },
+            {
+              "day": 1,
+              "start": 6,
+              "end": 7,
+              "title": "Gym"
+            },
+            {
+              "day": 2,
+              "start": 1,
+              "end": 2,
+              "title": "Sam, Priya and you",
+              "sub": "10:00 – 11:00",
+              "isNew": true
+            }
+          ]
+        }
+      ]
+    },
+    "slack": {
+      "topic": "Slack",
+      "pose": "chat",
+      "chat": {
+        "prompt": "Set up Thursday’s customer demo in #sales.",
+        "steps": [
+          "Read 5 new messages in #sales",
+          "Checked your calendar"
+        ],
+        "doneLabel": "Done · posted",
+        "card": {
+          "kind": "Post",
+          "question": "Post the plan in #sales?",
+          "quotes": [
+            [
+              "You",
+              "Thu 10 am, 30 min: intro, demo, Q&A."
+            ]
+          ],
+          "done": "Posted · on your calendar"
+        },
+        "answer": "Posted the plan in #sales and put the demo on your calendar for Thursday at 10."
+      },
+      "panes": [
+        {
+          "kind": "thread",
+          "icon": "hash",
+          "title": "# sales",
+          "sub": "5 new today",
+          "meta": "24 people",
+          "composer": "Message #sales",
+          "sentBy": "sent by Vixi",
+          "messages": [
+            {
+              "name": "Lena",
+              "time": "9:02",
+              "text": "I’m in for Thursday."
+            },
+            {
+              "name": "Omar",
+              "time": "9:20",
+              "text": "Me too. Keep it short."
+            },
+            {
+              "name": "Jules",
+              "time": "10:05",
+              "text": "@you can you set up the demo?"
+            },
+            {
+              "name": "Lena",
+              "time": "10:11",
+              "text": "The customer can do 10 or 11."
+            },
+            {
+              "name": "You",
+              "time": "11:42",
+              "text": "Thu 10 am, 30 min: intro, demo, Q&A.",
+              "you": true,
+              "after": true
+            }
+          ]
+        }
+      ]
+    },
+    "travel": {
+      "topic": "Travel",
+      "pose": "travel",
+      "chat": {
+        "prompt": "Find me a flight to Boston on the 14th, back Sunday. Aisle seat.",
+        "steps": [
+          "Searched flights Toronto → Boston",
+          "Checked your calendar",
+          "Used your aisle-seat preference"
+        ],
+        "doneLabel": "Done · trip planned",
+        "card": {
+          "kind": "Trip",
+          "question": "Add this trip to your calendar?",
+          "rows": [
+            [
+              "Out",
+              "Fri 14 · 9:05 → 10:40"
+            ],
+            [
+              "Back",
+              "Sun 16 · 6:30 → 8:05 pm"
+            ],
+            [
+              "Seat",
+              "Aisle"
+            ]
+          ],
+          "done": "Added · booking link sent"
+        },
+        "answer": "The 9:05 Air Canada flight fits your Friday best. The trip is on your calendar, and I sent you the booking link."
+      },
+      "panes": [
+        {
+          "kind": "rows",
+          "icon": "plane",
+          "title": "Flights",
+          "sub": "Toronto → Boston · Fri 14",
+          "items": [
+            {
+              "icon": "plane",
+              "title": "Air Canada · 9:05 → 10:40",
+              "sub": "Nonstop · aisle seats open",
+              "right": "$318",
+              "tag": "Best fit",
+              "tagTone": "success",
+              "picked": true
+            },
+            {
+              "icon": "plane",
+              "title": "Porter · 7:10 → 8:45",
+              "sub": "Nonstop · clashes with standup",
+              "right": "$289"
+            },
+            {
+              "icon": "plane",
+              "title": "United · 12:30 → 4:15",
+              "sub": "1 stop in Newark",
+              "right": "$264"
+            },
+            {
+              "icon": "plane",
+              "title": "Delta · 2:00 → 3:35",
+              "sub": "Nonstop · only middle seats",
+              "right": "$341"
+            }
+          ],
+          "footer": {
+            "label": "Booking in chat",
+            "note": "Coming soon"
+          }
+        }
+      ]
+    },
+    "payments": {
+      "topic": "Payments",
+      "pose": "pay",
+      "soon": true,
+      "chat": {
+        "prompt": "Pay the electricity bill when it arrives, up to $150.",
+        "steps": [
+          "Found the bill in Gmail",
+          "Checked it against last month",
+          "Checked your $150 limit"
+        ],
+        "doneLabel": "Done · paid",
+        "card": {
+          "kind": "Payment",
+          "question": "Pay Hydro One $112.40?",
+          "rows": [
+            [
+              "Card",
+              "Visa ·· 4242"
+            ],
+            [
+              "Limit",
+              "$150 a month"
+            ]
+          ],
+          "done": "Approved on your phone"
+        },
+        "answer": "Paid Hydro One $112.40, $38 under your limit. The receipt is in your Drive."
+      },
+      "panes": [
+        {
+          "kind": "rows",
+          "icon": "card",
+          "title": "Hydro One",
+          "sub": "October bill",
+          "items": [
+            {
+              "icon": "bolt",
+              "title": "Electricity",
+              "sub": "642 kWh",
+              "right": "$96.10"
+            },
+            {
+              "icon": "file",
+              "title": "Delivery",
+              "right": "$9.80"
+            },
+            {
+              "icon": "file",
+              "title": "Tax",
+              "right": "$6.50"
+            },
+            {
+              "icon": "check",
+              "title": "Paid with Visa ·· 4242",
+              "sub": "Approved on your phone",
+              "tag": "Paid",
+              "tagTone": "success",
+              "after": true
+            }
+          ],
+          "footer": {
+            "label": "Total",
+            "value": "$112.40",
+            "note": "$38 under your limit"
+          }
+        }
+      ]
+    },
+    "github": {
+      "topic": "GitHub",
+      "pose": "branch",
+      "chat": {
+        "prompt": "Triage the new issues and review Priya’s PR.",
+        "steps": [
+          "Read 6 new issues",
+          "Labeled and assigned them",
+          "Reviewed PR #88 and its checks"
+        ],
+        "doneLabel": "Done · review posted",
+        "card": {
+          "kind": "Review",
+          "question": "Post this review on PR #88?",
+          "quotes": [
+            [
+              "You",
+              "Looks good. One question about the retry limit in sync.ts."
+            ]
+          ],
+          "done": "Posted on PR #88"
+        },
+        "answer": "6 issues labeled, 2 assigned to Omar. Review posted on Priya’s PR; checks pass."
+      },
+      "panes": [
+        {
+          "kind": "rows",
+          "icon": "branch",
+          "title": "acme/app",
+          "sub": "6 new issues",
+          "items": [
+            {
+              "icon": "bolt",
+              "title": "Crash when the upload is empty",
+              "sub": "#412 · assigned to Omar",
+              "tag": "bug",
+              "tagTone": "warn"
+            },
+            {
+              "icon": "bolt",
+              "title": "Dark mode for settings",
+              "sub": "#411",
+              "tag": "feature",
+              "tagTone": "iris"
+            },
+            {
+              "icon": "bolt",
+              "title": "Sync retries forever offline",
+              "sub": "#410 · assigned to Omar",
+              "tag": "bug",
+              "tagTone": "warn"
+            },
+            {
+              "icon": "bolt",
+              "title": "Typo in the welcome email",
+              "sub": "#409",
+              "tag": "good first issue"
+            },
+            {
+              "icon": "branch",
+              "title": "Add retry limit to sync",
+              "sub": "PR #88 · Priya · checks passing",
+              "tag": "Reviewed",
+              "tagTone": "success",
+              "after": true
+            }
+          ]
+        }
+      ]
+    },
+    "memory": {
+      "topic": "Memory",
+      "pose": "memory",
+      "chat": {
+        "prompt": "Plan Mom’s birthday dinner.",
+        "steps": [
+          "Looked up what Vixi remembers",
+          "Found 3 restaurants with a table for 5"
+        ],
+        "doneLabel": "Done · invite sent",
+        "chips": [
+          "Mom · loves Italian",
+          "Mom · no shellfish",
+          "Budget $150",
+          "Last year: Rosa’s"
+        ],
+        "card": {
+          "kind": "Invite",
+          "question": "Send Linda and Pat the invite?",
+          "rows": [
+            [
+              "Where",
+              "Rosa’s Italian"
+            ],
+            [
+              "When",
+              "Sat 7:00 · table for 5"
+            ]
+          ],
+          "done": "Sent to Linda and Pat"
+        },
+        "answer": "Rosa’s has a table for 5 on Saturday at 7 and a no-shellfish menu. Linda and Pat have the invite."
+      },
+      "panes": [
+        {
+          "kind": "cards",
+          "icon": "brain",
+          "title": "What Vixi remembers",
+          "note": "You can see, edit or delete anything Vixi remembers.",
+          "items": [
+            {
+              "label": "Mom",
+              "value": "Loves Italian"
+            },
+            {
+              "label": "Mom’s allergy",
+              "value": "No shellfish"
+            },
+            {
+              "label": "Dinner budget",
+              "value": "$150"
+            },
+            {
+              "label": "Last year",
+              "value": "Rosa’s, she loved it"
+            }
+          ]
+        },
+        {
+          "kind": "rows",
+          "icon": "map",
+          "title": "Rosa’s Italian",
+          "sub": "Sat 7:00 · table for 5",
+          "items": [
+            {
+              "title": "Garlic bread",
+              "sub": "To share",
+              "right": "12.00"
+            },
+            {
+              "title": "Pasta, no shellfish",
+              "sub": "×3",
+              "right": "45.00",
+              "tag": "No shellfish",
+              "tagTone": "success"
+            },
+            {
+              "title": "Pizza to share",
+              "sub": "×2",
+              "right": "30.00"
+            },
+            {
+              "title": "Lemon cake",
+              "right": "28.00",
+              "tag": "Mom’s pick",
+              "tagTone": "success"
+            }
+          ],
+          "footer": {
+            "label": "Estimate",
+            "value": "$115",
+            "note": "$35 under budget"
+          }
+        }
+      ]
+    },
+    "devices": {
+      "topic": "Phone and laptop",
+      "pose": "devices",
+      "chat": {
+        "prompt": "Turn my notes from today into the weekly update. I’ll finish it on my laptop.",
+        "steps": [
+          "Read today’s notes in Drive",
+          "Wrote the weekly update",
+          "Matched last week’s format"
+        ],
+        "doneLabel": "Done · saved to Drive",
+        "card": {
+          "kind": "Save",
+          "question": "Save the draft to Drive?",
+          "rows": [
+            [
+              "File",
+              "Weekly update.docx"
+            ],
+            [
+              "Folder",
+              "Team / Updates"
+            ]
+          ],
+          "done": "Saved to Drive"
+        },
+        "answer": "The draft is in Drive. Open Vixi on your laptop and this chat is there too."
+      },
+      "panes": [
+        {
+          "kind": "devices",
+          "icon": "devices",
+          "title": "One Vixi",
+          "sub": "same chats on every device",
+          "phone": {
+            "label": "Your phone",
+            "you": "Turn my notes into the weekly update.",
+            "reply": "Saved to Drive. It’s on your laptop too."
+          },
+          "laptop": {
+            "label": "Your laptop",
+            "file": "Weekly update.docx",
+            "lines": [
+              "Weekly update · Oct 23",
+              "Shipped: login fix, faster sync",
+              "Next: dark mode, offsite slides",
+              "Blocked: waiting on legal review"
+            ],
+            "note": "Same chat, same draft"
+          }
+        }
+      ]
+    },
+    "shopping": {
+      "topic": "Shopping",
+      "pose": "shop",
+      "chat": {
+        "prompt": "Find the best price on Sony WH-1000XM6 headphones and tell me if it drops under $380.",
+        "steps": [
+          "Checked 6 stores",
+          "Added shipping and tax",
+          "Set up a daily price check"
+        ],
+        "doneLabel": "Done · price watch on",
+        "card": {
+          "kind": "Price watch",
+          "question": "Check daily and message you under $380?",
+          "rows": [
+            [
+              "Best today",
+              "$419 · Best Buy"
+            ],
+            [
+              "Alert",
+              "Under $380"
+            ]
+          ],
+          "done": "Watching · checks every morning"
+        },
+        "answer": "Best price today is $419 at Best Buy. I’ll check every morning and message you on Telegram if it drops under $380."
+      },
+      "panes": [
+        {
+          "kind": "rows",
+          "icon": "bag",
+          "title": "Sony WH-1000XM6",
+          "sub": "6 stores",
+          "items": [
+            {
+              "icon": "bag",
+              "title": "Best Buy",
+              "sub": "Free shipping · in stock",
+              "right": "$419",
+              "tag": "Best price",
+              "tagTone": "success",
+              "picked": true
+            },
+            {
+              "icon": "bag",
+              "title": "Amazon",
+              "sub": "Arrives Thu",
+              "right": "$429"
+            },
+            {
+              "icon": "bag",
+              "title": "Walmart",
+              "sub": "+ $12 shipping",
+              "right": "$424"
+            },
+            {
+              "icon": "bag",
+              "title": "Sony Store",
+              "sub": "In stock",
+              "right": "$449"
+            },
+            {
+              "icon": "clock",
+              "title": "Price watch",
+              "sub": "Every morning · under $380",
+              "tag": "On",
+              "tagTone": "iris",
+              "after": true
+            }
+          ],
+          "footer": {
+            "label": "Checkout in chat",
+            "note": "Coming soon"
+          }
+        }
+      ]
+    }
+  },
+  "demosSection": {
+    "title": "Watch Vixi work.",
+    "tabsLabel": "Demos",
+    "learnMore": "Learn more",
+    "soon": "Soon",
+    "tabs": {
+      "memory": "Memory",
+      "coding": "Code",
+      "slack": "Slack",
+      "email": "Email",
+      "calendar": "Calendar",
+      "github": "GitHub",
+      "devices": "Devices",
+      "travel": "Travel",
+      "shopping": "Shopping",
+      "payments": "Payments"
+    }
+  },
+  "coding": {
+    "label": "For builders",
+    "title": "Vixi runs your coding agent.",
+    "lead": "Vixi works with your Claude Code or Codex. You describe the change. Vixi writes the prompt for your coding agent, watches it work, reviews the diff and the test results, asks it for fixes when something is off, and sends you the finished pull request to approve.",
+    "points": [
+      "Your own Claude Code or Codex.",
+      "It checks the diff and the tests.",
+      "You approve the pull request."
+    ],
+    "learnMore": "Learn more",
+    "window": {
+      "label": "Demo: Vixi runs Claude Code and Codex on a bug, compares the work and opens the pull request.",
+      "tabsLabel": "Coding agent",
+      "tabs": [
+        "Claude Code",
+        "Codex",
+        "Compare"
+      ],
+      "approvals": {
+        "pr": {
+          "kind": "Pull request",
+          "question": "Open the PR and reply in Slack?",
+          "rows": [
+            [
+              "Change",
+              "2 files · +9 −2"
+            ],
+            [
+              "Tests",
+              "49 passed"
+            ]
+          ],
+          "done": "Approved"
+        },
+        "opened": "PR #214 opened",
+        "merge": {
+          "kind": "Merge",
+          "question": "Merge when checks pass?",
+          "rows": [
+            [
+              "Pull request",
+              "#214 → main"
+            ]
+          ],
+          "done": "Merging when checks pass"
+        },
+        "checks": "Checks passed",
+        "merged": "Squashed and merged",
+        "into": "Merged into main",
+        "answer": "49 tests pass. PR #214 is merged and I replied in the #bugs thread."
+      },
+      "agents": {
+        "claude": {
+          "title": "Your Claude Code",
+          "sub": "~/dev/app · on your Mac",
+          "lines": [
+            [
+              "tool",
+              "Update(src/LoginButton.tsx)"
+            ],
+            [
+              "out",
+              "Check both fields · 2 additions, 1 removal"
+            ],
+            [
+              "tool",
+              "Bash(pnpm test)"
+            ],
+            [
+              "ok",
+              "✓ 49 passed in 2.3s"
+            ],
+            [
+              "say",
+              "Autofill works. 49 tests pass."
+            ],
+            [
+              "tool",
+              "Bash(gh pr create --fill)"
+            ],
+            [
+              "link",
+              "github.com/acme/app/pull/214"
+            ],
+            [
+              "tool",
+              "Bash(gh pr merge 214 --squash --auto)"
+            ],
+            [
+              "out",
+              "Auto-merge on: merges when checks pass"
+            ],
+            [
+              "ok",
+              "✓ Squashed and merged into main"
+            ]
+          ]
+        },
+        "codex": {
+          "title": "Your Codex",
+          "sub": "~/dev/app · on your server",
+          "lines": [
+            [
+              "tool",
+              "exec  rg \"autofill\" src"
+            ],
+            [
+              "out",
+              "src/LoginButton.tsx: 3 matches"
+            ],
+            [
+              "tool",
+              "apply_patch  src/LoginButton.tsx"
+            ],
+            [
+              "out",
+              "+11 −3 · watch both inputs"
+            ],
+            [
+              "tool",
+              "exec  pnpm test"
+            ],
+            [
+              "ok",
+              "✓ 50 passed in 2.6s"
+            ],
+            [
+              "say",
+              "Fixed. Added a test for password autofill."
+            ]
+          ]
+        }
+      },
+      "driven": "Driven by Vixi",
+      "follow": {
+        "label": "Follow-up from Vixi",
+        "text": "Still failing. Check the password too, not just the email."
+      },
+      "compare": {
+        "title": "Vixi compared both",
+        "cols": [
+          {
+            "name": "Claude Code",
+            "tests": "49 passed",
+            "diff": "+9 −2",
+            "note": "Smaller diff",
+            "pick": true
+          },
+          {
+            "name": "Codex",
+            "tests": "50 passed",
+            "diff": "+11 −3",
+            "note": "Adds a test"
+          }
+        ],
+        "testsLabel": "Tests",
+        "diffLabel": "Diff",
+        "pick": "Vixi’s pick",
+        "why": "Both fixes pass. Vixi picked Claude Code’s smaller diff, as your rules ask, and opened it for you to approve."
+      },
+      "pr": {
+        "title": "Fix login button with autofill",
+        "num": "#214",
+        "sub": "fix/login-button → main · 2 files · +9 −2",
+        "chips": [
+          "Checks passing",
+          "Merged into main"
+        ]
+      },
+      "composer": "Ask Vixi anything"
+    }
+  },
+  "openSource": {
+    "title": "Open source. Host it yourself.",
+    "lead": "Run your own Vixi on your own server with Docker and your own model key.",
+    "command": "Install with one command",
+    "copy": "Copy",
+    "copied": "Copied",
+    "github": "View on GitHub",
+    "selfHost": "Self-host",
+    "docs": "Docs",
+    "download": "Download",
+    "licence": "Vixi is open source under the MIT license. It’s built on Hermes Agent by Nous Research."
+  },
+  "memory": {
+    "title": "Tell Vixi once. It remembers.",
+    "lead": "On every device, in every chat.",
+    "now": {
+      "label": "Today · Phone",
+      "you": "I’m allergic to nuts.",
+      "vixi": "Got it. I’ll remember that.",
+      "tag": "Saved to memory"
+    },
+    "later": {
+      "label": "Weeks later · Laptop",
+      "you": "Plan Friday with Priya and Dana.",
+      "vixi": "Here are 3 quiet, nut-free places.",
+      "tag": "Used what it remembers"
+    },
+    "panel": {
+      "title": "What Vixi remembers",
+      "items": [
+        "Allergic to nuts",
+        "Dana hates loud places",
+        "Tests on every PR"
+      ],
+      "edit": "Edit",
+      "delete": "Delete",
+      "note": "See, edit or delete anything, any time."
+    },
+    "learnMore": "Learn more"
+  },
+  "security": {
+    "title": "You approve what matters.",
+    "lead": "Vixi asks before it does anything risky, and you choose how often it asks.",
+    "button": "Security",
+    "pillars": {
+      "approval": "Asks before big steps.",
+      "steer": "Stop or steer any time.",
+      "vault": "Passwords stay hidden.",
+      "modes": "Choose how often it asks."
+    },
+    "sheet": {
+      "title": "Delete 212 files in Downloads?",
+      "waiting": "Waiting for you",
+      "deny": "Not now",
+      "approve": "Delete"
+    },
+    "steer": {
+      "task": "Cleaning up the Q3 report",
+      "status": "Step 3 of 5 · editing charts",
+      "message": "Keep the old revenue chart.",
+      "send": "Steer",
+      "stop": "Stop"
+    },
+    "vault": {
+      "items": [
+        "github.com",
+        "notion.so",
+        "airbnb.com",
+        "bank login"
+      ],
+      "note": "Saved logins are encrypted. Vixi fills them into websites for you, and the AI model never sees them."
+    },
+    "modes": {
+      "label": "Approvals",
+      "options": [
+        "Manual",
+        "Smart",
+        "Off"
+      ],
+      "selected": 1,
+      "descriptions": [
+        "Vixi asks before every risky command.",
+        "Vixi checks each risky step and asks you only when it looks unsafe.",
+        "Vixi doesn’t ask. Use this only on a machine you can wipe."
+      ],
+      "rows": [
+        [
+          "Read files and search the web",
+          "Allowed"
+        ],
+        [
+          "Run routine commands",
+          "Allowed"
+        ],
+        [
+          "Delete files",
+          "Asks first"
+        ],
+        [
+          "Force-push or change system settings",
+          "Asks first"
+        ]
+      ],
+      "allowed": "Allowed",
+      "asks": "Asks first"
+    }
+  },
+  "cloud": {
+    "label": "Vixi Cloud",
+    "eyebrow": "Vixi Cloud",
+    "title": "Your own Vixi, always on.",
+    "lead": "Vixi AI runs a private Vixi just for you, so it can work while your computer is off. Use it from the desktop, mobile and web apps.",
+    "features": [
+      {
+        "icon": "lock",
+        "title": "Only you can open it",
+        "body": "Your Vixi has its own private HTTPS address, and only your account can sign in to it."
+      },
+      {
+        "icon": "cloud",
+        "title": "Wakes when you need it",
+        "body": "It sleeps when nobody is using it and wakes up when you send a message."
+      },
+      {
+        "icon": "spark",
+        "title": "Models included",
+        "body": "Model use is included up to your plan’s monthly allowance. No API keys to set up."
+      },
+      {
+        "icon": "repeat",
+        "title": "Backed up",
+        "body": "Your chats, memory and files are backed up, so they’re safe if something goes wrong."
+      }
+    ],
+    "cta": "Get Vixi Cloud",
+    "cta2": "See pricing",
+    "card": {
+      "title": "Your Vixi",
+      "status": "Awake",
+      "rows": [
+        [
+          "Address",
+          "Your own HTTPS link"
+        ],
+        [
+          "Who can sign in",
+          "Only you"
+        ],
+        [
+          "Backups",
+          "On"
+        ],
+        [
+          "Models",
+          "Included in your plan"
+        ]
+      ],
+      "you": "Anything new in my inbox?",
+      "vixi": "Two emails need a reply: Priya’s review and the dentist.",
+      "wake": "Was asleep · woke up for your message",
+      "devices": "Desktop · Phone · Web"
+    }
+  },
+  "useCases": {
+    "label": "Use cases",
+    "title": "What Vixi can do.",
+    "all": "All use cases",
+    "soon": "Soon",
+    "names": {
+      "coding": "Coding",
+      "email": "Email",
+      "calendar": "Calendar",
+      "slack": "Slack",
+      "travel": "Travel",
+      "payments": "Payments",
+      "github": "GitHub",
+      "memory": "Memory",
+      "devices": "All your devices",
+      "shopping": "Shopping"
+    }
+  },
+  "pricingFaq": {
+    "pricingLabel": "Pricing",
+    "title": "Start free.",
+    "lead": "The apps are free with your own model key or your own server. A Vixi Cloud plan adds your own Vixi that stays on, with models included.",
+    "getVixi": "Get Vixi",
+    "seePricing": "See pricing",
+    "questionsLabel": "Questions",
+    "questionsTitle": "Questions.",
+    "faqs": [
+      {
+        "q": "Is it safe to connect my accounts?",
+        "a": "Vixi asks before risky steps, and you choose how often it asks. Saved logins are encrypted and the AI model never sees them.",
+        "link": "Security",
+        "href": "/security"
+      },
+      {
+        "q": "Does Vixi remember me?",
+        "a": "Yes. It remembers your people, preferences and projects in every chat and on every device. You can see, edit or delete what it knows.",
+        "link": "Memory",
+        "href": "/use-cases/memory"
+      },
+      {
+        "q": "What does it cost?",
+        "a": "The apps and self-hosting are free. Vixi Cloud, your own Vixi that stays on with models included, is a monthly plan.",
+        "link": "Pricing",
+        "href": "/pricing"
+      },
+      {
+        "q": "Which apps does it work with?",
+        "a": "Gmail, Google Calendar and Drive, Slack, GitHub, WhatsApp, Telegram, Discord, Signal, Microsoft Teams, Claude Code, Codex and any MCP server, among others.",
+        "link": "All integrations",
+        "href": "/integrations"
+      },
+      {
+        "q": "Can I use it on my phone and computer?",
+        "a": "Yes. There are apps for macOS, Windows, Linux, iPhone and Android, plus the web app. Your chats and memory follow you.",
+        "link": "Download",
+        "href": "/downloads"
+      },
+      {
+        "q": "Is it open source?",
+        "a": "Yes. Vixi is MIT-licensed and you can run it on your own server.",
+        "link": "Self-host",
+        "href": "/docs/self-host"
+      }
+    ]
+  },
+  "finalCta": {
+    "title": "Say hi to Vixi.",
+    "getVixi": "Get Vixi",
+    "download": "Download"
+  }
+}
