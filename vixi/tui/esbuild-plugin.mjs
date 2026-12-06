@@ -11,7 +11,7 @@
 // `hermes --tui --dev` runs the sources through tsx and is not branded; every shipped bundle is.
 // Guarded by vixi/tui/visible-copy.test.mjs.
 import { readFile } from 'node:fs/promises'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 import { rebrandSource, TUI_RULE_GROUPS } from '../desktop/brand-transform.mjs'
@@ -60,6 +60,9 @@ export function vixiTuiBrand({ root }) {
   return {
     name: 'vixi-tui-brand',
     setup(build) {
+      // A tree with upstream's banner must bundle it (else the art moved and Hermes art would ship);
+      // a fixture graph without one (tests/hermes_cli/test_update_finish.py) has no art to replace.
+      const bannerExpected = existsSync(`${root}/ui-tui/src/banner.ts`)
       let bannerSeen = false
       build.onStart(() => { bannerSeen = false })
       build.onLoad({ filter: /[\\/](ui-tui|apps[\\/]shared)[\\/].*\.[mc]?[jt]sx?$/ }, async args => {
@@ -71,7 +74,7 @@ export function vixiTuiBrand({ root }) {
         return { contents: branded, loader: LOADERS[args.path.split('.').pop()] }
       })
       build.onEnd(result => {
-        if (result.errors.length === 0 && !bannerSeen) {
+        if (result.errors.length === 0 && bannerExpected && !bannerSeen) {
           throw new Error('vixi-tui-brand: ui-tui/src/banner.ts was not bundled (upstream moved the art; update vixi/tui/esbuild-plugin.mjs)')
         }
       })
