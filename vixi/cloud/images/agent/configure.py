@@ -11,11 +11,14 @@ Managed:
 - model / providers.vixi: the Vixi model proxy (LiteLLM) with this owner's virtual key, read from
   the environment at request time (key_env), so the key is never written to disk.
 - SOUL.md: Vixi's identity, unless the owner has edited it.
+- skills.external_dirs: the owner's organization's team skills (VIXI_ORG_POLICY skillsDir), a
+  read-only mount; removed again when they leave. The policy itself is pinned by policy.py.
 """
 
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import sys
 import tempfile
@@ -27,6 +30,8 @@ import hermes_yaml as yaml  # upstream's YAML: the same dialect the agent reads
 
 PLUGIN = "vixi-cloud"
 PROVIDER = "vixi"
+# An organization's team skills volume (read-only); see src/provisioner/team-skills.ts.
+TEAM_MOUNT = "/opt/vixi/team"
 SOUL_SRC = Path("/opt/vixi/SOUL.md")
 UPSTREAM_SOUL = Path("/opt/hermes/docker/SOUL.md")
 
@@ -99,7 +104,24 @@ def apply(cfg: dict[str, Any]) -> dict[str, Any]:
     model.pop("model", None)
     for stale in ("base_url", "api_key"):
         model.pop(stale, None)
+
+    apply_team_skills(cfg)
     return cfg
+
+
+def apply_team_skills(cfg: dict[str, Any]) -> None:
+    """List the organization's team skills (a read-only mount) in skills.external_dirs, or drop it."""
+    raw = (os.environ.get("VIXI_ORG_POLICY") or "").strip()
+    policy = json.loads(raw) if raw else {}
+    team_dir = policy.get("skillsDir") if isinstance(policy, dict) else None
+    skills = cfg.get("skills") if isinstance(cfg.get("skills"), dict) else None
+    current = skills.get("external_dirs") if skills else None
+    dirs = [d for d in current if isinstance(d, str)] if isinstance(current, list) else []
+    kept = [d for d in dirs if not d.startswith(TEAM_MOUNT)]
+    wanted = kept + ([team_dir] if isinstance(team_dir, str) and team_dir else [])
+    if wanted == dirs:
+        return
+    section(cfg, "skills")["external_dirs"] = wanted
 
 
 def sha(path: Path) -> str | None:

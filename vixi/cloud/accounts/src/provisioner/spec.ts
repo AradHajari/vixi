@@ -1,6 +1,10 @@
 import { createHash } from "node:crypto";
 import { agentHost, agentUrl, type AgentsOrigin } from "@/lib/agent-url";
+import type { AgentPolicy } from "@/lib/org-policy";
 import type { EffectivePlan } from "@/lib/plans";
+
+/** Where an organization's team skills volume is mounted (read-only) in a member's agent. */
+export const TEAM_MOUNT = "/opt/vixi/team";
 
 /**
  * The container an instance should have, as plain data. Pure: given the same inputs it yields the
@@ -14,6 +18,8 @@ export const LABEL = {
   userId: "vixi.user-id",
   slug: "vixi.slug",
   configHash: "vixi.config-hash",
+  /** Hash of the organization policy the container was created with ("none" outside one). */
+  policyHash: "vixi.policy-hash",
 } as const;
 
 export const AGENT_DATA_DIR = "/opt/data";
@@ -54,6 +60,8 @@ export interface SpecInput {
   keepAwake: boolean;
   modelKey: string;
   instanceToken: string;
+  /** The member's organization: its policy (pinned in the agent's managed scope) and team skills. */
+  org?: { policy: AgentPolicy; skillsVolume: string } | undefined;
 }
 
 export interface ContainerSpec {
@@ -108,6 +116,13 @@ export function buildContainerSpec(input: SpecInput, s: SpecSettings): Container
     VIXI_TRUSTED_PROXY_CIDR: s.trustedProxyCidr,
   };
   const binds: string[] = [];
+  let policyHash = "none";
+  if (input.org) {
+    const policy = JSON.stringify(input.org.policy);
+    env.VIXI_ORG_POLICY = policy;
+    policyHash = createHash("sha256").update(policy).digest("hex").slice(0, 16);
+    binds.push(`${input.org.skillsVolume}:${TEAM_MOUNT}:ro`);
+  }
   if (s.caBundleHostPath) {
     binds.push(`${s.caBundleHostPath}:${AGENT_CA_PATH}:ro`);
     // Python (httpx, requests) and Node trust the dev CA as well as the system roots.
@@ -120,6 +135,7 @@ export function buildContainerSpec(input: SpecInput, s: SpecSettings): Container
     [LABEL.instanceId]: input.instanceId,
     [LABEL.userId]: input.userId,
     [LABEL.slug]: input.slug,
+    [LABEL.policyHash]: policyHash,
     "traefik.enable": "true",
     "traefik.docker.network": s.network,
     // Keep the route while the container is stopped, so a request can wake it.
