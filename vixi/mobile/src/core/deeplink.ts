@@ -1,0 +1,130 @@
+import { URL_SCHEME, type VixiEnv } from '../config/env'
+import { classifyUrl, isAllowedInApp } from './allowlist'
+
+/**
+ * Everything that can ask the app to go somewhere: custom-scheme links, universal / app links,
+ * push notification payloads. All of them become one `Route`; anything invalid becomes `null`
+ * and the app simply opens the agent home.
+ *
+ * Supported links (vixi/CONTRACT.md "Deep links"):
+ *   vixi://open?url=<https agent or app url>      open that page
+ *   vixi://share?text=..&url=..&title=..          start a chat with shared content (iOS Shortcuts,
+ *                                                 other apps; Android uses the share intent)
+ *   vixi://settings                               the app's own settings screen
+ *   vixi://auth/callback?...                      OIDC redirect, consumed by the sign-in flow
+ *   https://app.tavix.dev/open/<path>?<query>     open <path> on the user's agent
+ *   https://app.tavix.dev/open?url=<url>          same as vixi://open
+ */
+
+export type Route =
+  | { kind: 'open'; url: string }
+  | { kind: 'agentPath'; path: string }
+  | { kind: 'share'; share: SharePayload }
+  | { kind: 'settings' }
+  | { kind: 'authCallback'; url: string }
+
+export interface SharePayload {
+  text?: string
+  url?: string
+  title?: string
+  files?: SharedFile[]
+}
+
+export interface SharedFile {
+  name: string
+  mimeType: string
+  /** Base64 without a data: prefix. */
+  data: string
+}
+
+const MAX_SHARED_TEXT = 20_000
+
+function parseUrl(input: string): URL | null {
+  try {
+    return new URL(input)
+  } catch {
+    return null
+  }
+}
+
+function clean(value: string | null | undefined, max = MAX_SHARED_TEXT): string | undefined {
+  if (value == null) return undefined
+  const trimmed = value.trim()
+  return trimmed ? trimmed.slice(0, max) : undefined
+}
+
+/** A relative agent path from `/open/<rest>`; rejects anything that could change origin. */
+function agentPathFrom(rest: string, search: string): string | null {
+  const path = `/${rest.replace(/^\/+/, '')}`
+  if (path.startsWith('//') || path.includes('\\')) return null
+  return `${path}${search}`
+}
+
+function openTarget(target: string | null, env: VixiEnv): Route | null {
+  if (!target) return null
+  return isAllowedInApp(target, env) ? { kind: 'open', url: new URL(target).toString() } : null
+}
+
+export function parseDeepLink(input: string, env: VixiEnv): Route | null {
+  const url = parseUrl(input)
+  if (!url) return null
+
+  if (url.protocol === `${URL_SCHEME}:`) {
+    // vixi://open?url=… parses with host "open"; tolerate vixi:open?url=… and vixi:///open too.
+    const action = (url.host || url.pathname.replace(/^\/+/, '').split('/')[0] || '').toLowerCase()
+    const sub = url.host ? url.pathname.replace(/^\/+/, '') : url.pathname.replace(/^\/+/, '').split('/').slice(1).join('/')
+    switch (action) {
+      case 'open':
+        return openTarget(url.searchParams.get('url'), env)
+      case 'share': {
+        const share: SharePayload = {}
+        const text = clean(url.searchParams.get('text'))
+        const title = clean(url.searchParams.get('title'), 500)
+        const link = clean(url.searchParams.get('url'), 4000)
+        if (text) share.text = text
+        if (title) share.title = title
+        if (link && /^https?:\/\//i.test(link)) share.url = link
+        return share.text || share.url ? { kind: 'share', share } : null
+      }
+      case 'settings':
+        return { kind: 'settings' }
+      case 'auth':
+        return sub === 'callback' ? { kind: 'authCallback', url: url.toString() } : null
+      default:
+        return null
+    }
+  }
+
+  if (classifyUrl(url, env) === 'app') {
+    if (url.pathname === '/open' || url.pathname === '/open/') {
+      const target = url.searchParams.get('url')
+      return target ? openTarget(target, env) : { kind: 'agentPath', path: '/' }
+    }
+    if (url.pathname.startsWith('/open/')) {
+      const path = agentPathFrom(url.pathname.slice('/open/'.length), url.search)
+      return path ? { kind: 'agentPath', path } : null
+    }
+    return null
+  }
+
+  return null
+}
+
+/**
+ * The route for a tapped push notification. The cloud sends `{ title, body, url?, category? }`
+ * (`/api/internal/push`); `url` arrives as a custom APNs key or an FCM data field.
+ */
+export function routeFromPush(data: unknown, env: VixiEnv): Route | null {
+  if (!data || typeof data !== 'object') return null
+  const raw = (data as Record<string, unknown>).url
+  if (typeof raw !== 'string' || !raw) return null
+  if (raw.startsWith('/') && !raw.startsWith('//')) return { kind: 'agentPath', path: raw }
+  return parseDeepLink(raw, env) ?? openTarget(raw, env)
+}
+
+/** Turn a route into the URL to load, given the user's agent URL. */
+export function resolveRouteUrl(route: Route, agentUrl: string): string | null {
+  if (route.kind === 'open') return route.url
+  if (route.kind === 'agentPath') return new URL(route.path, agentUrl).toString()
+  return null
+}

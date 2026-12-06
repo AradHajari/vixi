@@ -29,6 +29,7 @@ Local dev uses `*.localhost`: `app.localhost`, `<slug>.agents.localhost`, with t
   | `VIXI_API_URL` | `https://app.tavix.dev` |
   | `OPENAI_BASE_URL`-style model config | Points at LiteLLM with the user's virtual key; exact keys are set by the image's config |
 
+- The mobile app (`vixi/mobile`) signs in with a second public client, `vixi-mobile`: authorization code + PKCE (S256), redirect URI `vixi://auth/callback`, scopes `openid profile email offline_access` (refresh tokens rotate). Sign-in runs in the system browser session (ASWebAuthenticationSession, Custom Tabs), never in the app's WebView; the app's WebView sends the accounts host's sign-in pages (`/sign-in`, `/sign-up`) back to native sign-in.
 - The desktop app adds a user's cloud agent as an upstream "remote gateway" connection, `https://<slug>.agents.tavix.dev`, using sign-in mode. It finds the URL with `GET https://app.tavix.dev/api/me/agent` (session or bearer). Response: `{ url, status: "running"|"sleeping"|"provisioning"|"none", plan }`.
 
 ## Vixi API (on `app.tavix.dev`)
@@ -42,9 +43,10 @@ Session cookie, or a `Bearer` OAuth access token from the issuer, unless marked 
 | POST | `/api/me/agent/wake` | Wake a sleeping instance; returns when it is ready, or 202 with `Retry-After` |
 | POST | `/api/me/model-access` | **Bearer OAuth access token** (public client `vixi-desktop`, PKCE, loopback redirect `http://127.0.0.1:<port>/callback`). Returns `{ baseUrl, apiKey, models: [{id, label, tier}], plan, allowance }`: the user's LiteLLM virtual key and the public, OpenAI-compatible proxy URL, so a *local* desktop agent can use Vixi models through the `vixi` model-provider plugin. Idempotent: returns the same key until it is rotated |
 | POST | `/api/me/model-access/rotate` | Bearer. Revokes the key and returns a new one |
+| POST | `/api/me/web-session` | **Bearer only.** `{ next }` (an `https://` URL on `app.tavix.dev` or the caller's agent host) → `{ url }`: a one-time, short-lived (≤ 60 s) URL on `app.tavix.dev` that sets the browser session cookie and redirects to `next`. The mobile app opens it in its WebView so the agent's OIDC sign-in completes silently. 404 means unsupported; the app then falls back to the agent's normal sign-in |
 | POST | `/api/push/register` | `{ platform: "ios"\|"android"\|"web", token, deviceName }` → `{ id }` |
 | DELETE | `/api/push/register/:id` | Unregister a device |
-| POST | `/api/internal/push` | **Instance token auth.** `{ title, body, url?, category? }`; sends to the owner's devices |
+| POST | `/api/internal/push` | **Instance token auth.** `{ title, body, url?, category? }`; sends to the owner's devices. `url` (an agent URL, an agent path such as `/sessions/42`, or a `vixi://` link) is delivered as a top-level custom key `url` in the APNs payload and in the FCM `data` map; the apps open it on tap |
 | GET | `/api/internal/usage` | **Instance token auth.** Plan allowance and spend for the owner |
 | POST | `/api/stripe/webhook` | Stripe signature auth |
 
@@ -52,7 +54,8 @@ Session cookie, or a `Bearer` OAuth access token from the issuer, unless marked 
 
 - URL scheme `vixi://`.
 - `vixi://open?url=<https agent url>` opens a page in the desktop or mobile app.
-- Universal / App Links on `app.tavix.dev`: `/open/*`.
+- Universal / App Links on `app.tavix.dev`: `/open/*`. `/open/<path>` opens `<path>` on the user's agent; `/open?url=<agent url>` is the same as `vixi://open`. `app.tavix.dev` serves `/.well-known/apple-app-site-association` (`applinks` for `<TEAM_ID>.dev.tavix.vixi`, path `/open/*`) and `/.well-known/assetlinks.json` (package `dev.tavix.vixi`, release signing certificate SHA-256).
+- Mobile only: `vixi://share?text=&url=&title=` starts a new chat with that content; `vixi://settings` opens the app settings; `vixi://auth/callback` is the OIDC redirect.
 
 ## Brand
 
