@@ -10,9 +10,6 @@ import { setPrimaryGateway, setPrimaryGatewayConnectionId } from '@/store/gatewa
 import { connectorsListQueryKey } from './keys'
 import { useHostedConnectors } from './queries'
 
-// Vixi: this exercises upstream's Nous surface, which Vixi builds switch off (vixi/UPSTREAM-EDITS.md).
-vi.mock('@vixi/services', async real => (await import('@/vixi/testing')).nousServicesOn(await real()))
-
 const row = { connected: false, connector: 'notion', enabled: true, gateway_disabled_tools: [] }
 
 function gateway(listed: object[]) {

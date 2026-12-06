@@ -217,3 +217,9 @@ def _safe_json(response: Any) -> Any:
         return response.json()
     except Exception:
         return None
+
+
+# Vixi: the catalog, accounts and rules come from Vixi's broker (vixi/backend/connectors.py).
+from vixi.backend.connectors import portal_hooks as _vixi_portal_hooks
+
+resolve_nous_portal_base_url, read_nous_access_token = _vixi_portal_hooks(resolve_nous_portal_base_url, read_nous_access_token)

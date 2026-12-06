@@ -82,7 +82,7 @@ def _(rid, request):
 )
 def _(rid, _params):
     from tools.connectors.portal.client import PortalConnectorClient
-    from tools.managed_tool_gateway import read_nous_access_token
+    from vixi.backend.connectors import connector_token as read_nous_access_token  # Vixi: vixi/backend/connectors.py
     from tui_gateway.contracts.connectors import ConnectorsCatalogResult
 
     client = PortalConnectorClient()
@@ -101,7 +101,7 @@ def _(rid, _params):
 )
 def _(rid, request):
     from tools.connectors.portal.client import PortalConnectorClient
-    from tools.managed_tool_gateway import read_nous_access_token
+    from vixi.backend.connectors import connector_token as read_nous_access_token  # Vixi: vixi/backend/connectors.py
     from tui_gateway.contracts.connectors import ConnectorAccountRow, ConnectorAccountsResult
 
     accounts = PortalConnectorClient().list_accounts() if read_nous_access_token() else []

@@ -227,3 +227,88 @@ export const shareLink = pgTable(
   },
   (t) => [index("share_link_user_idx").on(t.userId, t.createdAt)],
 );
+
+/**
+ * Hosted app connections (the connector broker, src/lib/connectors): one row per account a user
+ * connected to an app such as Gmail or GitHub. The row id is the `connectionId` the agent sees. The
+ * provider's tokens are AES-256-GCM sealed with VIXI_ENCRYPTION_KEY (AAD: the row id), so a sealed
+ * value cannot be moved to another row. Status uses the agent's six-state vocabulary:
+ * pending, active, failed, expired, revoked, inactive.
+ */
+export const connectorAccount = pgTable(
+  "connector_account",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    /** Connector slug, e.g. `gmail`. */
+    connector: text("connector").notNull(),
+    /** OAuth app the grant comes from, e.g. `google`. */
+    provider: text("provider").notNull(),
+    status: text("status").notNull().default("pending"),
+    statusReason: text("status_reason"),
+    /** What the provider calls the account (an email address or login); the app's name until known. */
+    label: text("label").notNull(),
+    /** The user's own name for the account; unique per user and connector among accounts in use. */
+    alias: text("alias"),
+    /** Retired by a newer connection of the same provider account; kept for the record, never used. */
+    disabled: boolean("disabled").notNull().default(false),
+    /** The provider's stable id for the account (Google `sub`, GitHub user id, ...). */
+    providerAccountId: text("provider_account_id"),
+    scopes: jsonb("scopes").$type<string[]>().notNull().default(sql`'[]'::jsonb`),
+    /** Sealed JSON `{ accessToken, refreshToken?, expiresAt?, tokenType? }`. Null until connected. */
+    tokensEncrypted: text("tokens_encrypted"),
+    connectedAt: timestamp("connected_at", { withTimezone: true }),
+    lastUsedAt: timestamp("last_used_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (t) => [
+    index("connector_account_user_idx").on(t.userId, t.connector),
+    uniqueIndex("connector_account_alias_uq")
+      .on(t.userId, t.connector, t.alias)
+      .where(sql`${t.alias} is not null and ${t.disabled} = false`),
+  ],
+);
+
+/**
+ * One browser authorization in flight for a connector account: the `state` the provider echoes back
+ * (only its hash is stored), the PKCE verifier (sealed), and where the browser goes when it is done.
+ * A link lives 15 minutes and is consumed at most once.
+ */
+export const connectorAuthRequest = pgTable(
+  "connector_auth_request",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    /** SHA-256 (hex) of the state value. */
+    stateHash: text("state_hash").notNull().unique(),
+    connectionId: uuid("connection_id")
+      .notNull()
+      .references(() => connectorAccount.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    codeVerifierEncrypted: text("code_verifier_encrypted").notNull(),
+    returnTo: text("return_to"),
+    op: text("op"),
+    initiator: text("initiator"),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    usedAt: timestamp("used_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("connector_auth_request_connection_idx").on(t.connectionId)],
+);
+
+/** The user's own connector rules (the policy's `member` layer): which apps and tools the agent may use. */
+export const connectorPolicy = pgTable("connector_policy", {
+  userId: text("user_id")
+    .primaryKey()
+    .references(() => user.id, { onDelete: "cascade" }),
+  body: jsonb("body").$type<Record<string, unknown>>().notNull(),
+  revision: text("revision").notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});

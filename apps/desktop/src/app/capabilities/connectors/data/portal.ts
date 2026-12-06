@@ -1,4 +1,5 @@
 import { openExternalLink } from '@/lib/external-link'
+import { VIXI_CONNECTIONS_URL, vixiConnectors } from '@/vixi/connectors'
 
 import { FALLBACK_PORTAL_URL } from '../../../settings/billing/use-billing-state'
 
@@ -13,6 +14,11 @@ const adminUrl = (base: string): string => {
 }
 
 export async function openConnectorsAdmin(): Promise<void> {
+  // Vixi: the connected apps live on the Vixi account page (vixi/UPSTREAM-EDITS.md).
+  if (vixiConnectors()) {
+    return openExternalLink(VIXI_CONNECTIONS_URL)
+  }
+
   let url = FALLBACK_CONNECTORS_ADMIN_URL
 
   try {
