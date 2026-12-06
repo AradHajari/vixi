@@ -11,7 +11,7 @@
 #                No Postgres, no accounts service, no Docker socket on it. Traefik (172.30.0.2)
 #                and LiteLLM (172.30.0.3) have fixed addresses: agents trust X-Forwarded-* from
 #                Traefik alone, and agent-firewall lets agents reach only those two on the bridge,
-#                never each other.
+#                never each other and never the host itself.
 
 name: vixi
 
@@ -119,7 +119,9 @@ services:
       VIXI_AGENT_CPUS: ${VIXI_AGENT_CPUS:-1}
       VIXI_AGENT_TRUSTED_PROXY_CIDR: 172.30.0.2/32
       VIXI_AGENT_CA_BUNDLE_HOST_PATH: ${VIXI_AGENT_CA_BUNDLE_HOST_PATH:-}
-      VIXI_AGENT_EXTRA_HOSTS: ${VIXI_AGENT_EXTRA_HOSTS:-}
+      # Agents reach the issuer and the public model URL at Traefik's bridge address, never through
+      # the host (agent-firewall drops agent-to-host traffic, including published ports).
+      VIXI_AGENT_EXTRA_HOSTS: app.${VIXI_DOMAIN}:172.30.0.2,models.${VIXI_DOMAIN}:172.30.0.2
       VIXI_TRAEFIK_ENTRYPOINT: websecure
       VIXI_SABLIER_URL_FOR_TRAEFIK: http://sablier:10000
       RESTIC_REPOSITORY: ${RESTIC_REPOSITORY:-}

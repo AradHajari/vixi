@@ -24,8 +24,11 @@ Nothing here is automated yet; this is the intended shape for the first producti
   sudo modprobe br_netfilter && sudo sysctl --system
   ```
 
-  `agent-firewall` checks both and refuses to start otherwise. Do not run tools that flush
-  `DOCKER-USER` (it re-applies its rules within 15 s, but there would be a gap).
+  `agent-firewall` checks both and refuses to start otherwise. It keeps one jump first in
+  `DOCKER-USER` (agent to agent) and one first in `INPUT` (agent to host). Host firewall tools that
+  rewrite `INPUT` (ufw, firewalld reloads, `iptables-restore` of a saved rule set) are fine: the
+  jumps come back within 15 s. Don't flush these chains by hand, because that leaves a gap of up to
+  15 s.
 
 ## Network and firewall
 

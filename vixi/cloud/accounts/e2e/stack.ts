@@ -121,3 +121,39 @@ export function modelReply(container: string): string {
   if (!r.ok) throw new Error(`model call failed: ${r.out}`);
   return r.out.trim();
 }
+
+const HOST_LISTENER = "vixi-e2e-host-listener";
+
+/** A TCP listener in the host's network namespace, on every address (0.0.0.0:port). */
+export function startHostListener(port: number): void {
+  stopHostListener();
+  docker(["run", "-d", "--rm", "--name", HOST_LISTENER, "--network", "host", "busybox:1.37", "httpd", "-f", "-p", String(port)]);
+}
+
+export function stopHostListener(): void {
+  try {
+    docker(["rm", "-f", HOST_LISTENER]);
+  } catch {
+    // not running
+  }
+}
+
+/** The gateway (the host's own address) of a Docker network. */
+export function networkGateway(network: string): string {
+  return docker(["network", "inspect", "-f", "{{(index .IPAM.Config 0).Gateway}}", network]).trim();
+}
+
+/** Whether a throwaway container on `network` can open ip:port (a control outside the agents bridge). */
+export function canConnectFrom(network: string, ip: string, port: number): boolean {
+  try {
+    docker(["run", "--rm", "--network", network, "busybox:1.37", "nc", "-z", "-w", "3", ip, String(port)]);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Whether a name resolves inside an agent (Docker's embedded DNS, then upstream). */
+export function resolves(container: string, name: string): boolean {
+  return execIn(container, [PY, "-c", `import socket; socket.getaddrinfo(${JSON.stringify(name)}, 443)`]).ok;
+}
