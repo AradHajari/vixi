@@ -3,9 +3,9 @@
     "prompt_tokens": {
       "context": 134,
       "stable": 1824,
-      "volatile": 1267
+      "volatile": 1338
     },
-    "tool_tokens": 9442,
+    "tool_tokens": 10077,
     "tools": [
       "browser_cdp",
       "browser_dialog",
@@ -16,6 +16,7 @@
       "memory",
       "patch",
       "read_file",
+      "scoped_memory",
       "search_files",
       "skill_manage",
       "skill_view",
@@ -34,9 +35,9 @@
     "prompt_tokens": {
       "context": 0,
       "stable": 1213,
-      "volatile": 1267
+      "volatile": 1338
     },
-    "tool_tokens": 9442,
+    "tool_tokens": 10077,
     "tools": [
       "browser_cdp",
       "browser_dialog",
@@ -47,6 +48,7 @@
       "memory",
       "patch",
       "read_file",
+      "scoped_memory",
       "search_files",
       "skill_manage",
       "skill_view",
@@ -65,9 +67,9 @@
     "prompt_tokens": {
       "context": 0,
       "stable": 1635,
-      "volatile": 1266
+      "volatile": 1337
     },
-    "tool_tokens": 9442,
+    "tool_tokens": 10077,
     "tools": [
       "browser_cdp",
       "browser_dialog",
@@ -78,6 +80,7 @@
       "memory",
       "patch",
       "read_file",
+      "scoped_memory",
       "search_files",
       "skill_manage",
       "skill_view",
@@ -96,9 +99,9 @@
     "prompt_tokens": {
       "context": 0,
       "stable": 2408,
-      "volatile": 1264
+      "volatile": 1334
     },
-    "tool_tokens": 9522,
+    "tool_tokens": 10158,
     "tools": [
       "browser_cdp",
       "browser_dialog",
@@ -109,6 +112,7 @@
       "memory",
       "patch",
       "read_file",
+      "scoped_memory",
       "search_files",
       "skill_manage",
       "skill_view",
@@ -127,9 +131,9 @@
     "prompt_tokens": {
       "context": 0,
       "stable": 1213,
-      "volatile": 1267
+      "volatile": 1338
     },
-    "tool_tokens": 9442,
+    "tool_tokens": 10077,
     "tools": [
       "browser_cdp",
       "browser_dialog",
@@ -140,6 +144,7 @@
       "memory",
       "patch",
       "read_file",
+      "scoped_memory",
       "search_files",
       "skill_manage",
       "skill_view",
@@ -158,9 +163,9 @@
     "prompt_tokens": {
       "context": 0,
       "stable": 1007,
-      "volatile": 1268
+      "volatile": 1338
     },
-    "tool_tokens": 9442,
+    "tool_tokens": 10077,
     "tools": [
       "browser_cdp",
       "browser_dialog",
@@ -171,6 +176,7 @@
       "memory",
       "patch",
       "read_file",
+      "scoped_memory",
       "search_files",
       "skill_manage",
       "skill_view",
@@ -189,9 +195,9 @@
     "prompt_tokens": {
       "context": 0,
       "stable": 1540,
-      "volatile": 1268
+      "volatile": 1339
     },
-    "tool_tokens": 10096,
+    "tool_tokens": 10731,
     "tools": [
       "browser_cdp",
       "browser_dialog",
@@ -203,6 +209,7 @@
       "patch",
       "react_to_message",
       "read_file",
+      "scoped_memory",
       "search_files",
       "skill_manage",
       "skill_view",
@@ -221,9 +228,9 @@
     "prompt_tokens": {
       "context": 0,
       "stable": 1232,
-      "volatile": 1268
+      "volatile": 1339
     },
-    "tool_tokens": 9442,
+    "tool_tokens": 10077,
     "tools": [
       "browser_cdp",
       "browser_dialog",
@@ -234,6 +241,7 @@
       "memory",
       "patch",
       "read_file",
+      "scoped_memory",
       "search_files",
       "skill_manage",
       "skill_view",
@@ -252,9 +260,9 @@
     "prompt_tokens": {
       "context": 0,
       "stable": 1319,
-      "volatile": 1269
+      "volatile": 1339
     },
-    "tool_tokens": 9442,
+    "tool_tokens": 10077,
     "tools": [
       "browser_cdp",
       "browser_dialog",
@@ -265,6 +273,7 @@
       "memory",
       "patch",
       "read_file",
+      "scoped_memory",
       "search_files",
       "skill_manage",
       "skill_view",

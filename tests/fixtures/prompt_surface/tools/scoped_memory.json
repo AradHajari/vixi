@@ -1,0 +1,45 @@
+{
+  "description": "Save, change or forget a fact that applies only within one scope (a repository, project, person, app/connector or topic). Scoped facts load automatically when the conversation turns to that scope and never into unrelated chats, so use this, not `memory`, for per-project instructions (build, test, deploy steps), one person's preferences, an app's quirks. 'list' shows scopes, or one scope's facts with their ids.",
+  "name": "scoped_memory",
+  "parameters": {
+    "properties": {
+      "action": {
+        "enum": [
+          "add",
+          "update",
+          "forget",
+          "list"
+        ],
+        "type": "string"
+      },
+      "id": {
+        "description": "Fact id from list (update, forget).",
+        "type": "string"
+      },
+      "pin": {
+        "description": "Always load first for this scope.",
+        "type": "boolean"
+      },
+      "scope": {
+        "description": "'current' (this repository or the scope in play), a known scope name, or kind:name with kind repo|project|person|app|topic.",
+        "type": "string"
+      },
+      "sensitive": {
+        "description": "Private detail: never shown in group chats.",
+        "type": "boolean"
+      },
+      "text": {
+        "description": "One self-contained fact (add, update).",
+        "type": "string"
+      },
+      "until": {
+        "description": "Expiry, e.g. 30d or 2027-01-31.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "action"
+    ],
+    "type": "object"
+  }
+}
