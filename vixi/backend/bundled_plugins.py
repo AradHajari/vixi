@@ -19,7 +19,7 @@ from pathlib import Path
 
 
 #: Manifest names active without a ``plugins.enabled`` entry. Everything else is off by default.
-DEFAULT_ON: frozenset[str] = frozenset()
+DEFAULT_ON: frozenset[str] = frozenset({"vixi-planner"})
 
 
 def bundled_root() -> Path:

@@ -302,6 +302,13 @@
       ]
     },
     {
+      "source": "vixi/UPSTREAM-EDITS.md (Vixi: the profile's time zone for plugins)",
+      "entries": [
+        "hermes_time:get_timezone",
+        "hermes_time:get_timezone_name"
+      ]
+    },
+    {
       "source": "plugins/index.md § Schedule a job once and read where cron delivers it",
       "entries": [
         "cron.plugin_api"

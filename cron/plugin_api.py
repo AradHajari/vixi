@@ -21,6 +21,10 @@ __all__ = [
     "CronSchedulerRegistrationError",
     "delivery_platforms",
     "ensure_named_job",
+    "find_named_job",
+    "pause_named_job",
+    "resume_named_job",
+    "update_named_job",
 ]
 
 
@@ -70,8 +74,15 @@ def ensure_named_job(
     deliver: _Optional[str] = None,
     enabled_toolsets: _Optional[list[str]] = None,
     home: _Optional[str | _Path] = None,
+    script: _Optional[str] = None,
+    no_agent: bool = False,
 ) -> dict[str, _Any]:
     """Return the stored job named exactly ``name``, creating it when none exists.
+
+    ``script`` names a file under ``<home>/scripts/`` run before each fire (its stdout is the
+    run's context, and a last line ``{"wakeAgent": false}`` skips the run); ``no_agent=True``
+    makes a job that runs only that script and delivers its stdout verbatim, with no model call
+    (``prompt`` may then be empty). Vixi addition (vixi/UPSTREAM-EDITS.md).
 
     Every job counts, disabled ones included. Two or more with that name raise
     ``AmbiguousJobReference`` and create nothing. An existing enabled job has its trigger registered
@@ -112,9 +123,94 @@ def ensure_named_job(
                 except Exception as exc:
                     raise CronSchedulerRegistrationError(job, exc) from exc
             return job
+        extra: dict[str, _Any] = {"script": script, "no_agent": True} if no_agent else (
+            {"script": script} if script else {})
         return create_job_with_scheduler_registration(
-            prompt=prompt, schedule=schedule, name=name, repeat=repeat, deliver=deliver,
-            enabled_toolsets=enabled_toolsets)
+            prompt=(prompt or None) if no_agent else prompt, schedule=schedule, name=name, repeat=repeat,
+            deliver=deliver, enabled_toolsets=enabled_toolsets, **extra)
+
+
+# Vixi additions (vixi/UPSTREAM-EDITS.md): read, change, pause and resume the job a plugin made with
+# ensure_named_job, by the same exact name, without reaching into cron.jobs.
+
+_UPDATABLE_FIELDS = frozenset({"prompt", "schedule", "deliver", "script", "no_agent", "enabled_toolsets", "repeat"})
+
+
+def _named(name: str) -> _Optional[dict[str, _Any]]:
+    from cron.jobs import _normalize_job_record, load_jobs
+    matches = [job for job in map(_normalize_job_record, load_jobs()) if job.get("name") == name]
+    if len(matches) > 1:
+        raise AmbiguousJobReference(name, matches)
+    return matches[0] if matches else None
+
+
+def _register(job: _Optional[dict[str, _Any]]) -> _Optional[dict[str, _Any]]:
+    if job is not None and job.get("enabled", True):
+        from cron.scheduler import CronSchedulerRegistrationError
+        from cron.scheduler_provider import resolve_cron_scheduler
+        try:
+            resolve_cron_scheduler().register_job(job)
+        except Exception as exc:
+            raise CronSchedulerRegistrationError(job, exc) from exc
+    return job
+
+
+def _existing_home(home: _Optional[str | _Path]) -> _Optional[_Path]:
+    home = _expanded(home)
+    if home is not None and not home.is_dir():
+        raise FileNotFoundError(f"Hermes home does not exist: {home}")
+    return home
+
+
+def find_named_job(name: str, *, home: _Optional[str | _Path] = None) -> _Optional[dict[str, _Any]]:
+    """The stored job named exactly ``name`` (disabled ones included), or ``None``. Two or more
+    raise ``AmbiguousJobReference``. ``home`` as in :func:`ensure_named_job`, but a home that does
+    not exist answers ``None``."""
+    home = _expanded(home)
+    if home is not None and not home.is_dir():
+        return None
+    with _home_scope(home):
+        return _named(name)
+
+
+def update_named_job(name: str, changes: dict[str, _Any], *,
+                     home: _Optional[str | _Path] = None) -> _Optional[dict[str, _Any]]:
+    """Change fields of the job named ``name`` and return it, or ``None`` when there is none.
+
+    Only ``prompt``, ``schedule``, ``deliver``, ``script``, ``no_agent``, ``enabled_toolsets`` and
+    ``repeat`` may change (anything else raises ``ValueError`` before anything is written), through
+    the scheduler's own update, which re-derives the schedule fields. An enabled job's trigger is
+    registered again with the active scheduler provider."""
+    bad = set(changes) - _UPDATABLE_FIELDS
+    if bad:
+        raise ValueError(f"cannot update job field(s): {', '.join(sorted(bad))}")
+    from cron.jobs import update_job
+    home = _existing_home(home)
+    with _home_scope(home):
+        job = _named(name)
+        if job is None:
+            return None
+        return _register(update_job(job["id"], dict(changes)) if changes else job)
+
+
+def pause_named_job(name: str, *, reason: _Optional[str] = None,
+                    home: _Optional[str | _Path] = None) -> _Optional[dict[str, _Any]]:
+    """Pause the job named ``name``; ``reason`` is kept as its ``paused_reason`` (shown where
+    routines are listed). ``None`` when there is no such job."""
+    from cron.jobs import pause_job
+    home = _existing_home(home)
+    with _home_scope(home):
+        job = _named(name)
+        return None if job is None else pause_job(job["id"], reason=reason)
+
+
+def resume_named_job(name: str, *, home: _Optional[str | _Path] = None) -> _Optional[dict[str, _Any]]:
+    """Resume the paused job named ``name`` and register its trigger; ``None`` when there is none."""
+    from cron.jobs import resume_job
+    home = _existing_home(home)
+    with _home_scope(home):
+        job = _named(name)
+        return None if job is None else _register(resume_job(job["id"]))
 
 
 def delivery_platforms(

@@ -212,6 +212,8 @@ with a name allows that one name only.
 | `hermes_cli.profiles_run_elsewhere` | `mark_profile_run_elsewhere` | user-guide/multi-profile-gateways.md § Profiles a plugin runs elsewhere |
 | `hermes_cli.profiles_run_elsewhere` | `clear_profile_run_elsewhere` | user-guide/multi-profile-gateways.md § Profiles a plugin runs elsewhere |
 | `hermes_cli.profiles_run_elsewhere` | `run_elsewhere` | user-guide/multi-profile-gateways.md § Profiles a plugin runs elsewhere |
+| `hermes_time` | `get_timezone` | vixi/UPSTREAM-EDITS.md (Vixi: the profile's time zone for plugins) |
+| `hermes_time` | `get_timezone_name` | vixi/UPSTREAM-EDITS.md (Vixi: the profile's time zone for plugins) |
 | `cron.plugin_api` | whole module | plugins/index.md § Schedule a job once and read where cron delivers it |
 | `agent.bounded_response` | `read_streaming_error_body` | model-provider-plugin.md § Public helpers for native Gemini reasoning |
 | `agent.gemini_model_family` | whole module | model-provider-plugin.md § Public helpers for native Gemini reasoning |

@@ -131,6 +131,14 @@ Upstream's connector client calls these with the same wire shapes it uses for No
 
 Provider tokens are sealed with `VIXI_ENCRYPTION_KEY` (AES-256-GCM, bound to the account id) and refreshed under a row lock. OAuth clients come from `CONNECTOR_<GOOGLE|MICROSOFT|GITHUB|NOTION|SLACK|LINEAR|DROPBOX|TODOIST|SPOTIFY>_CLIENT_ID` / `_CLIENT_SECRET` (Google falls back to `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`); an app without both is not offered. `CONNECTORS_MOCK_URL` (development) offers a Mock App backed by `vixi/cloud/deploy/mock-oauth`. `/connections` lists the connected apps on the account site.
 
+### Connector tokens: the agent side
+
+The planner's calendar, task and mail tools (`vixi/plugins/bundled/vixi_planner/connectors.py`) call `/api/internal/connectors/{service}/token` above with `Authorization: Bearer {VIXI_INSTANCE_TOKEN}` (`VIXI_API_URL`), for `google-calendar`, `google-tasks`, `gmail`, `microsoft-calendar`, `outlook-mail` and `todoist`, and cache the token until a minute before `expires_at`.
+
+- 404 or 409: the planner falls back to the user's own sign-in (`vixi auth add vixi-planner:google` / `vixi-planner:microsoft`) or its plugin settings (CalDAV, Todoist, Microsoft To Do through Graph). Any other status (403 `connector_disabled` included) counts as unavailable for a minute, and the next source is tried.
+- Tokens are sent only to `www.googleapis.com`, `gmail.googleapis.com`, `graph.microsoft.com`, `api.todoist.com` and the user's own CalDAV URL.
+- In-process alternative: agent code can put a credential source first with `connectors.register_source(...)` (same answer shape as `Credential`).
+
 ## Computer relay (desktop → cloud agent)
 
 Lets the owner's cloud agent use their Chrome and computer, from the Vixi desktop app, per sharing session (`vixi/docs/computer-relay.md`).
@@ -161,6 +169,7 @@ An account belongs to at most one organization (team), managed at `/org` on the 
 **Agent contract.** A member's cloud agent container gets `VIXI_ORG_POLICY` (JSON `{ org, approvalFloor, disabledToolsets, skillsDir }`) and the organization's team skills volume read-only at `/opt/vixi/team` (skills in `/opt/vixi/team/skills/<name>/SKILL.md`). At start, `configure.py` lists `skillsDir` in `skills.external_dirs` and `policy.py` (root) writes upstream's managed scope `/etc/hermes/config.yaml`: `approvals.mode` raised to the floor and `agent.disabled_toolsets` = the member's own list plus the organization's; the agent cannot change either. `allowedModels` narrows the plan's models in `VIXI_MODELS` and in the member's LiteLLM key. A changed policy recreates the container (a sleeping one stays asleep) and is logged as `agent.policy_applied`.
 
 **Team plan.** One Stripe subscription per organization at the `vixi_team_monthly`/`vixi_team_yearly` price, quantity = member count (prorated on every join and leave). While it is `active`, `trialing` or `past_due`, every member's plan is `team`.
+
 
 ## Deep links
 

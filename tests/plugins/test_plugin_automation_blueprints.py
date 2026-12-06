@@ -68,7 +68,12 @@ def homes(tmp_path, monkeypatch):
 
 
 def _plugin_keys(entries):
-    return {e["key"]: e for e in entries if e.get("source") == "plugin"}
+    # Vixi: its default-on bundled plugins (vixi/backend/bundled_plugins.py) contribute blueprints in
+    # every home; these tests count only the plugins they write (vixi/UPSTREAM-EDITS.md).
+    from vixi.backend.bundled_plugins import DEFAULT_ON
+
+    return {e["key"]: e for e in entries
+            if e.get("source") == "plugin" and e["key"].split(":", 1)[0] not in DEFAULT_ON}
 
 
 def test_plugin_blueprint_is_listed_by_slash_command_and_matches(homes):
