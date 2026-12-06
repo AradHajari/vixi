@@ -61,7 +61,8 @@ try {
     $evidence.uninstallEntry = [ordered]@{ DisplayName = $entry.DisplayName; DisplayVersion = (Get-Value $entry 'DisplayVersion')
         Publisher = (Get-Value $entry 'Publisher'); InstallRoot = $installRoot; UninstallString = $entry.UninstallString
         URLInfoAbout = (Get-Value $entry 'URLInfoAbout'); HelpLink = (Get-Value $entry 'HelpLink') }
-    if ($entry.DisplayName -cne 'Vixi') { throw "DisplayName is '$($entry.DisplayName)'" }
+    # electron-builder's default uninstallDisplayName is "<productName> <version>".
+    if ($entry.DisplayName -cne "Vixi $Version") { throw "DisplayName is '$($entry.DisplayName)'" }
     if ((Get-Value $entry 'DisplayVersion') -cne $Version) { throw "DisplayVersion is '$((Get-Value $entry 'DisplayVersion'))'" }
     foreach ($field in $evidence.uninstallEntry.GetEnumerator()) { Assert-Branded $field.Key ([string]$field.Value) }
 
