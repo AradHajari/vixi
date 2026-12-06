@@ -1,0 +1,5 @@
+{
+  "progress": "Laddar upp {done} av {total}",
+  "done": "{count} filer uppladdade",
+  "failed": "{count} filer laddades inte upp."
+}

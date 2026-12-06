@@ -1,0 +1,6 @@
+{
+  "title": "Acesso total",
+  "label": "Acesso total a este computador",
+  "hint": "O Vixi trabalha apenas nas pastas que você permite. Ative para o Vixi executar qualquer comando e acessar qualquer arquivo que você acessa, incluindo o chaveiro e as chaves SSH.",
+  "onHint": "Ativado. O Vixi pode executar qualquer comando e acessar qualquer arquivo deste computador. Desative para limitar às pastas permitidas."
+}

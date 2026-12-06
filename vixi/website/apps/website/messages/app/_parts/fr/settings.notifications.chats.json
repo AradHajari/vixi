@@ -1,0 +1,12 @@
+{
+  "all": "Notifications des conversations",
+  "allHint": "Pour les conversations, sur chaque appareil où les notifications sont activées. Un espace, un projet ou une conversation peut changer cela dans son menu.",
+  "allHintOverrides": "Certains espaces, projets ou conversations ont leur propre réglage, qui l’emporte sur celui-ci.",
+  "done": "Terminé",
+  "doneHint": "Une conversation est terminée ou s’est arrêtée à cause d’une erreur.",
+  "question": "Questions",
+  "questionHint": "Une conversation a une question pour vous.",
+  "approval": "Votre accord",
+  "approvalHint": "Une conversation attend votre permission pour continuer.",
+  "saveFailed": "Impossible d’enregistrer. Vérifiez votre connexion et réessayez."
+}

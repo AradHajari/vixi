@@ -1,0 +1,5 @@
+{
+  "alreadyConnected": "这台电脑已以 {name} 的名称连接。",
+  "maybeConnected": "如果这台电脑是 {name}，它已经连接，无需其他操作。",
+  "limit": "你的套餐包含一台电脑。升级即可添加更多。"
+}

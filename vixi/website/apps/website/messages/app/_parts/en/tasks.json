@@ -1,0 +1,188 @@
+{
+  "title": "Tasks",
+  "lead": {
+    "open": "{count, plural, =0 {Nothing open} one {# open task} other {# open tasks}}",
+    "withAi": "{count, plural, one {# open task} other {# open tasks}} · {ai, plural, one {# with Vixi or an agent} other {# with Vixi and your agents}}"
+  },
+  "openTasks": "Open Tasks",
+  "loading": "Loading your tasks",
+  "loadError": "Couldn’t load your tasks.",
+  "retry": "Try again",
+  "cancel": "Cancel",
+  "save": "Save",
+  "allDone": "All done for today",
+  "views": {
+    "label": "View",
+    "today": "Today",
+    "upcoming": "Upcoming",
+    "all": "All",
+    "done": "Done"
+  },
+  "lists": {
+    "label": "Lists",
+    "all": "All lists",
+    "options": "List options",
+    "new": "New list",
+    "newTitle": "New list",
+    "create": "Create list",
+    "rename": "Rename “{name}”",
+    "renameTitle": "Rename list",
+    "name": "List name",
+    "namePlaceholder": "For example, Home",
+    "taken": "You already have a list with that name.",
+    "makeDefault": "Make it the default",
+    "defaultHint": "New tasks go here unless you pick a list.",
+    "isDefault": "Default list"
+  },
+  "add": {
+    "label": "Add a task",
+    "today": "Add a task for today",
+    "upcoming": "Add a task for tomorrow, or name a day",
+    "all": "Add a task",
+    "elsewhere": "Added to {name}"
+  },
+  "sections": {
+    "overdue": "Overdue",
+    "today": "Today",
+    "vixi": "With Vixi and agents",
+    "upcoming": "Upcoming",
+    "anytime": "Anytime",
+    "doneToday": "Done today",
+    "doneYesterday": "Done yesterday",
+    "doneEarlier": "Earlier"
+  },
+  "empty": {
+    "today": { "title": "Nothing for today", "body": "Add a task above, or ask Vixi to plan your day." },
+    "upcoming": { "title": "Nothing coming up", "body": "Tasks with a day after today show here." },
+    "all": { "title": "No open tasks", "body": "Add one above, or just tell Vixi what needs doing." },
+    "done": { "title": "Nothing done yet", "body": "Tasks you finish show here." },
+    "cleared": { "title": "All done for today", "body": "{count, plural, one {# task finished today.} other {# tasks finished today.}}" },
+    "inList": "Nothing here in “{list}”."
+  },
+  "day": {
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "yesterday": "Yesterday",
+    "nextWeek": "Next week",
+    "pick": "Pick a date…",
+    "none": "No day"
+  },
+  "priority": {
+    "0": "No priority",
+    "1": "Low",
+    "2": "Medium",
+    "3": "High"
+  },
+  "repeat": {
+    "none": "Doesn’t repeat",
+    "daily": "Every day",
+    "weekdays": "Every weekday",
+    "weekly": "Every week",
+    "monthly": "Every month",
+    "yearly": "Every year",
+    "custom": "Custom repeat"
+  },
+  "owner": {
+    "label": "Owner",
+    "me": "Me",
+    "vixi": "Vixi",
+    "vixiHint": "Vixi does it and tells you how it went.",
+    "agent": "an agent",
+    "paused": "Paused",
+    "newAgent": "Create an agent"
+  },
+  "status": {
+    "queued": "Queued",
+    "running": "Working",
+    "needs_input": "Needs you",
+    "failed": "Failed",
+    "done": "Done",
+    "paused": "Agent paused",
+    "capped": "Waiting for tomorrow",
+    "starts": "Starts {day}"
+  },
+  "ai": {
+    "openChat": "Open chat",
+    "retry": "Try again",
+    "takeBack": "Take it back",
+    "markDone": "Mark done"
+  },
+  "check": "Mark “{title}” done",
+  "uncheck": "Mark “{title}” not done",
+  "carriedOver": "Carried over",
+  "notSaved": "Not saved",
+  "completed": "Completed “{title}”",
+  "steps": "{done}/{total}",
+  "schedule": "Schedule “{title}”",
+  "scheduleShort": "Schedule",
+  "delete": "Delete “{title}”",
+  "edit": {
+    "open": "Edit “{title}”",
+    "close": "Close",
+    "title": "Title",
+    "notes": "Notes",
+    "notesPlaceholder": "Add notes",
+    "details": "Details",
+    "day": "Day",
+    "noDay": "No day",
+    "priority": "Priority",
+    "repeat": "Repeat",
+    "list": "List",
+    "owner": "Owner",
+    "subtasks": "Steps",
+    "subtaskTitle": "Step",
+    "addSubtask": "Add a step",
+    "remove": "Remove",
+    "removeSubtask": "Remove “{title}”",
+    "delete": "Delete"
+  },
+  "suggest": {
+    "title": "Suggested by Vixi",
+    "accept": "Accept",
+    "dismiss": "Dismiss",
+    "acceptAll": "Accept all",
+    "acceptThis": "Accept: {what}",
+    "dismissThis": "Dismiss: {what}",
+    "showAll": "Show all {count}",
+    "showFewer": "Show fewer",
+    "what": {
+      "add": "Add “{title}”",
+      "update": "Change “{title}”",
+      "complete": "Mark “{title}” done",
+      "delete": "Delete “{title}”"
+    },
+    "applied": {
+      "add": "Added “{title}”",
+      "update": "Changed “{title}”",
+      "complete": "Marked “{title}” done",
+      "delete": "Deleted “{title}”"
+    },
+    "appliedAll": "{count, plural, one {# suggestion applied} other {# suggestions applied}}",
+    "fact": {
+      "rename": "Rename to “{title}”",
+      "due": "Due {day}",
+      "planned": "{day}",
+      "noDay": "No day",
+      "priority": { "0": "No priority", "1": "Low priority", "2": "Medium priority", "3": "High priority" },
+      "owner": "Give it to {name}",
+      "ownerMe": "Give it back to you",
+      "list": "Move to {name}",
+      "notes": "Adds notes"
+    }
+  },
+  "agent": {
+    "add": "Add a task for {name}",
+    "open": "Open",
+    "recent": "Finished lately",
+    "empty": "{name} has no tasks yet. Add one above."
+  },
+  "card": {
+    "deleted": "Deleted",
+    "undo": "Undo",
+    "undone": "Put back",
+    "suggestions": "{count, plural, one {# suggestion for your tasks} other {# suggestions for your tasks}}",
+    "suggestionsSub": "Nothing changes until you accept.",
+    "handled": "All sorted. Nothing left to review here.",
+    "openTasks": "Open Tasks"
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "title": "Nhiệm vụ",
+  "lead": {
+    "open": "{count, plural, =0 {Không có gì đang mở} one {# nhiệm vụ đang mở} other {# nhiệm vụ đang mở}}",
+    "withAi": "{count, plural, one {# nhiệm vụ đang mở} other {# nhiệm vụ đang mở}} · {ai, plural, one {# do Vixi hoặc tác nhân xử lý} other {# do Vixi và các tác nhân của bạn xử lý}}"
+  },
+  "openTasks": "Nhiệm vụ đang mở",
+  "loading": "Đang tải nhiệm vụ của bạn",
+  "loadError": "Không thể tải nhiệm vụ của bạn.",
+  "retry": "Thử lại",
+  "cancel": "Hủy",
+  "save": "Lưu",
+  "allDone": "Hôm nay đã xong hết",
+  "views": {
+    "label": "Chế độ xem",
+    "today": "Hôm nay",
+    "upcoming": "Sắp tới",
+    "all": "Tất cả",
+    "done": "Đã xong"
+  },
+  "lists": {
+    "label": "Danh sách",
+    "all": "Tất cả danh sách",
+    "options": "Tùy chọn danh sách",
+    "new": "Danh sách mới",
+    "newTitle": "Danh sách mới",
+    "create": "Tạo danh sách",
+    "rename": "Đổi tên “{name}”",
+    "renameTitle": "Đổi tên danh sách",
+    "name": "Tên danh sách",
+    "namePlaceholder": "Ví dụ: Nhà",
+    "taken": "Bạn đã có danh sách với tên này.",
+    "makeDefault": "Đặt làm mặc định",
+    "defaultHint": "Nhiệm vụ mới sẽ vào đây trừ khi bạn chọn danh sách khác.",
+    "isDefault": "Danh sách mặc định"
+  },
+  "add": {
+    "label": "Thêm nhiệm vụ",
+    "today": "Thêm nhiệm vụ cho hôm nay",
+    "upcoming": "Thêm nhiệm vụ cho ngày mai, hoặc nêu một ngày",
+    "all": "Thêm nhiệm vụ",
+    "elsewhere": "Đã thêm vào {name}"
+  },
+  "sections": {
+    "overdue": "Quá hạn",
+    "today": "Hôm nay",
+    "vixi": "Cùng Vixi và tác nhân",
+    "upcoming": "Sắp tới",
+    "anytime": "Bất cứ lúc nào",
+    "doneToday": "Xong hôm nay",
+    "doneYesterday": "Xong hôm qua",
+    "doneEarlier": "Trước đó"
+  },
+  "empty": {
+    "today": {
+      "title": "Hôm nay không có gì",
+      "body": "Thêm nhiệm vụ ở trên, hoặc nhờ Vixi lên kế hoạch cho ngày của bạn."
+    },
+    "upcoming": {
+      "title": "Chưa có gì sắp tới",
+      "body": "Nhiệm vụ có ngày sau hôm nay sẽ hiện ở đây."
+    },
+    "all": {
+      "title": "Không có nhiệm vụ đang mở",
+      "body": "Thêm ở trên, hoặc cứ nói với Vixi việc cần làm."
+    },
+    "done": {
+      "title": "Chưa có gì xong",
+      "body": "Nhiệm vụ bạn hoàn thành sẽ hiện ở đây."
+    },
+    "cleared": {
+      "title": "Hôm nay đã xong hết",
+      "body": "{count, plural, one {Hôm nay đã xong # nhiệm vụ.} other {Hôm nay đã xong # nhiệm vụ.}}"
+    },
+    "inList": "Không có gì trong “{list}”."
+  },
+  "day": {
+    "today": "Hôm nay",
+    "tomorrow": "Ngày mai",
+    "yesterday": "Hôm qua",
+    "nextWeek": "Tuần sau",
+    "pick": "Chọn ngày…",
+    "none": "Không có ngày"
+  },
+  "priority": {
+    "0": "Không ưu tiên",
+    "1": "Thấp",
+    "2": "Trung bình",
+    "3": "Cao"
+  },
+  "repeat": {
+    "none": "Không lặp lại",
+    "daily": "Mỗi ngày",
+    "weekdays": "Mỗi ngày trong tuần",
+    "weekly": "Mỗi tuần",
+    "monthly": "Mỗi tháng",
+    "yearly": "Mỗi năm",
+    "custom": "Lặp lại tùy chỉnh"
+  },
+  "owner": {
+    "label": "Người phụ trách",
+    "me": "Tôi",
+    "vixi": "Vixi",
+    "vixiHint": "Vixi sẽ làm và báo lại kết quả cho bạn.",
+    "agent": "một tác nhân",
+    "paused": "Tạm dừng",
+    "newAgent": "Tạo tác nhân"
+  },
+  "status": {
+    "queued": "Đang chờ",
+    "running": "Đang làm việc",
+    "needs_input": "Cần bạn",
+    "failed": "Thất bại",
+    "done": "Đã xong",
+    "paused": "Tác nhân đã tạm dừng",
+    "capped": "Chờ đến ngày mai",
+    "starts": "Bắt đầu {day}"
+  },
+  "ai": {
+    "openChat": "Mở trò chuyện",
+    "retry": "Thử lại",
+    "takeBack": "Nhận lại",
+    "markDone": "Đánh dấu xong"
+  },
+  "check": "Đánh dấu “{title}” đã xong",
+  "uncheck": "Đánh dấu “{title}” chưa xong",
+  "carriedOver": "Chuyển từ trước",
+  "notSaved": "Chưa lưu",
+  "completed": "Đã xong “{title}”",
+  "steps": "{done}/{total}",
+  "schedule": "Lên lịch “{title}”",
+  "scheduleShort": "Lên lịch",
+  "delete": "Xóa “{title}”",
+  "edit": {
+    "open": "Sửa “{title}”",
+    "close": "Đóng",
+    "title": "Tiêu đề",
+    "notes": "Ghi chú",
+    "notesPlaceholder": "Thêm ghi chú",
+    "details": "Chi tiết",
+    "day": "Ngày",
+    "noDay": "Không có ngày",
+    "priority": "Mức ưu tiên",
+    "repeat": "Lặp lại",
+    "list": "Danh sách",
+    "owner": "Người phụ trách",
+    "subtasks": "Các bước",
+    "subtaskTitle": "Bước",
+    "addSubtask": "Thêm bước",
+    "remove": "Xóa",
+    "removeSubtask": "Xóa “{title}”",
+    "delete": "Xóa"
+  },
+  "suggest": {
+    "title": "Vixi gợi ý",
+    "accept": "Chấp nhận",
+    "dismiss": "Bỏ qua",
+    "acceptAll": "Chấp nhận tất cả",
+    "acceptThis": "Chấp nhận: {what}",
+    "dismissThis": "Bỏ qua: {what}",
+    "showAll": "Hiện cả {count}",
+    "showFewer": "Hiện ít hơn",
+    "what": {
+      "add": "Thêm “{title}”",
+      "update": "Đổi “{title}”",
+      "complete": "Đánh dấu “{title}” đã xong",
+      "delete": "Xóa “{title}”"
+    },
+    "applied": {
+      "add": "Đã thêm “{title}”",
+      "update": "Đã đổi “{title}”",
+      "complete": "Đã đánh dấu “{title}” xong",
+      "delete": "Đã xóa “{title}”"
+    },
+    "appliedAll": "{count, plural, one {Đã áp dụng # gợi ý} other {Đã áp dụng # gợi ý}}",
+    "fact": {
+      "rename": "Đổi tên thành “{title}”",
+      "due": "Hạn {day}",
+      "planned": "{day}",
+      "noDay": "Không có ngày",
+      "priority": {
+        "0": "Không ưu tiên",
+        "1": "Ưu tiên thấp",
+        "2": "Ưu tiên trung bình",
+        "3": "Ưu tiên cao"
+      },
+      "owner": "Giao cho {name}",
+      "ownerMe": "Trả lại cho bạn",
+      "list": "Chuyển sang {name}",
+      "notes": "Thêm ghi chú"
+    }
+  },
+  "agent": {
+    "add": "Thêm nhiệm vụ cho {name}",
+    "open": "Mở",
+    "recent": "Vừa xong gần đây",
+    "empty": "{name} chưa có nhiệm vụ nào. Thêm ở trên."
+  },
+  "card": {
+    "deleted": "Đã xóa",
+    "undo": "Hoàn tác",
+    "undone": "Đã khôi phục",
+    "suggestions": "{count, plural, one {# gợi ý cho nhiệm vụ của bạn} other {# gợi ý cho nhiệm vụ của bạn}}",
+    "suggestionsSub": "Sẽ không có gì thay đổi cho đến khi bạn chấp nhận.",
+    "handled": "Xong hết rồi. Không còn gì để xem lại.",
+    "openTasks": "Nhiệm vụ đang mở"
+  }
+}

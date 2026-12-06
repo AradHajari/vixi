@@ -1,0 +1,11 @@
+{
+  "previews": "Ocultar el texto en la pantalla de bloqueo",
+  "previewsHint": "Los avisos solo dicen que un chat terminó o te necesita, no lo que dice.",
+  "mute": "Silenciar este dispositivo",
+  "muteHint": "Este dispositivo no recibe notificaciones. Tus otros dispositivos sí.",
+  "quiet": "Horas de silencio",
+  "quietHint": "Sin sonido en estas horas. Las aprobaciones, preguntas y alertas de seguridad siguen sonando.",
+  "from": "Desde",
+  "to": "Hasta",
+  "saveFailed": "No se pudo guardar. Revisa tu conexión e inténtalo de nuevo."
+}

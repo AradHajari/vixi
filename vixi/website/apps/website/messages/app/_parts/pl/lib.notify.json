@@ -1,0 +1,9 @@
+{
+  "yourChat": "Twój czat",
+  "needsInput": "„{name}” czeka na Twoją odpowiedź",
+  "done": "Gotowe: „{name}”",
+  "failed": "Zatrzymano z powodu błędu: „{name}”",
+  "helperApproval": "Pomocnik potrzebuje Twojej zgody, aby kontynuować.",
+  "helperQuestion": "Pomocnik ma do Ciebie pytanie.",
+  "needsOk": "„{name}” potrzebuje Twojej zgody, aby kontynuować"
+}

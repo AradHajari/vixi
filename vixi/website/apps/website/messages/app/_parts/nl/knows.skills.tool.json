@@ -1,0 +1,20 @@
+{
+  "title": "Opgeslagen code",
+  "approved": "Gecontroleerd",
+  "pending": "Wacht op controle",
+  "changed": "Buiten Vixi gewijzigd",
+  "rejected": "Afgewezen",
+  "version": "Versie {version}",
+  "approvedDetail": "Vixi heeft deze code geschreven om opnieuw te gebruiken bij vergelijkbare taken. Een beveiligingscontrole heeft hem goedgekeurd op {date}.",
+  "approvedDetailNoDate": "Vixi heeft deze code geschreven om opnieuw te gebruiken bij vergelijkbare taken. Een beveiligingscontrole heeft hem goedgekeurd.",
+  "pendingDetail": "Vixi heeft deze code opgeslagen, maar de beveiligingscontrole kon nog niet draaien. Hij wordt pas uitgevoerd als de controle hem goedkeurt.",
+  "changedDetail": "De code is buiten Vixi gewijzigd en wordt pas weer uitgevoerd als Vixi hem opnieuw opslaat en controleert.",
+  "rejectedDetail": "De beveiligingscontrole heeft deze code afgewezen, dus hij wordt niet uitgevoerd.",
+  "reach": "Waar hij bij kan",
+  "never": "Hij kan geen andere programma’s starten en je wachtwoorden niet lezen.",
+  "why": "Opmerkingen van de controle",
+  "showCode": "Code tonen",
+  "hideCode": "Code verbergen",
+  "noCode": "Het codebestand ontbreekt.",
+  "revokeHint": "Verwijder deze vaardigheid om de code definitief te verwijderen. Vergrendel hem zodat Vixi hem niet wijzigt."
+}

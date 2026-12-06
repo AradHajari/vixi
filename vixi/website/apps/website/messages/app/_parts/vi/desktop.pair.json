@@ -1,0 +1,8 @@
+{
+  "label": "Mã ghép nối",
+  "title": "Kết nối máy tính này bằng mã",
+  "copy": "Sao chép mã",
+  "qr": "Mã QR",
+  "hint": "Trên điện thoại hoặc trang web, mở Thiết bị › Thêm máy tính và nhập mã, hoặc quét QR bằng camera điện thoại.",
+  "expiresIn": "Hết hạn sau {time}"
+}

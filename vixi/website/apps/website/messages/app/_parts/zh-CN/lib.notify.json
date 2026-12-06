@@ -1,0 +1,9 @@
+{
+  "yourChat": "你的聊天",
+  "needsInput": "“{name}”需要你的回应",
+  "done": "“{name}”已完成",
+  "failed": "“{name}”因出错已停止",
+  "helperApproval": "有帮手需要你的同意才能继续。",
+  "helperQuestion": "有帮手想问你一个问题。",
+  "needsOk": "“{name}”需要你的同意才能继续"
+}

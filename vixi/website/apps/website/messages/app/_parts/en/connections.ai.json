@@ -1,0 +1,20 @@
+{
+  "title": "AI subscriptions",
+  "lead": "Use your Claude, Codex, Cursor, OpenCode and Antigravity plans from any chat",
+  "connectedCount": "{connected} of {total} connected",
+  "needsComputer": "Needs a computer",
+  "pairComputer": "Pair a computer",
+  "notInstalled": "Not installed",
+  "howInstall": "How to install",
+  "signInNeeded": "Installed, sign in",
+  "connect": "Connect",
+  "reconnect": "Reconnect",
+  "failed": "Test failed",
+  "off": "Off",
+  "connectedVia": "Connected · {how}",
+  "signedInUntested": "Signed in · {how} · not tested",
+  "viaPlan": "{plan} plan",
+  "viaKey": "API key",
+  "viaSubscription": "Your subscription",
+  "inConnections": "Open in Connections"
+}

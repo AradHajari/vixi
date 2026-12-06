@@ -1,0 +1,6 @@
+{
+  "online": "在线",
+  "working": "工作中",
+  "offline": "离线",
+  "offlineSince": "离线 · 上次在线 {when}"
+}

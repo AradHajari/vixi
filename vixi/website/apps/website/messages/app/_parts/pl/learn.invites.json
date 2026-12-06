@@ -1,0 +1,20 @@
+{
+  "one": "Masz zaproszenie do {name}.",
+  "oneFrom": "{teacher} zaprasza cię do {name}.",
+  "many": "{count, plural, one {Masz # zaproszenie do klasy.} few {Masz # zaproszenia do klas.} many {Masz # zaproszeń do klas.} other {Masz # zaproszenia do klas.}}",
+  "review": "Zobacz",
+  "title": "Dołączyć do {name}?",
+  "descStudent": "Zaproszenie jako uczeń.",
+  "descTa": "Zaproszenie jako asystent nauczyciela.",
+  "descStudentFrom": "{teacher} zaprasza cię jako ucznia.",
+  "descTaFrom": "{teacher} zaprasza cię jako asystenta nauczyciela.",
+  "seeWork": "Twój nauczyciel widzi prace, które oddajesz w tej klasie.",
+  "rules": "W tej klasie Vixi stosuje ustawienia nauki wybrane przez twojego nauczyciela.",
+  "private": "Twoje własne czaty i prywatna nauka pozostają prywatne.",
+  "declineHelp": "Jeśli odrzucisz, nie dołączysz. Nauczyciel może zaprosić cię ponownie.",
+  "more": "{count, plural, one {Czeka jeszcze # zaproszenie.} few {Czekają jeszcze # zaproszenia.} many {Czeka jeszcze # zaproszeń.} other {Czeka jeszcze # zaproszenia.}}",
+  "accept": "Dołącz do klasy",
+  "decline": "Odrzuć",
+  "joined": "Dołączono do {name}",
+  "declined": "Odrzucono zaproszenie do {name}"
+}

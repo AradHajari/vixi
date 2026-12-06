@@ -36,6 +36,7 @@ const NAV = [
   { href: "/billing", label: "Billing" },
   { href: "/connections", label: "Apps" },
   { href: "/devices", label: "Devices" },
+  { href: "/links", label: "Shared links" },
 ] as const;
 
 /** Signed-in layout: translucent header, the account sections, then the page. */

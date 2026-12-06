@@ -1,0 +1,16 @@
+{
+  "manage": "Quản lý trang web",
+  "title": "Đăng nhập đã lưu",
+  "description": "Các trang web Vixi có thể đăng nhập giúp bạn và cách bạn đăng nhập vào từng trang.",
+  "close": "Đóng",
+  "add": "Thêm trang web",
+  "empty": "Chưa có trang nào. Hãy thêm một trang, hoặc Vixi sẽ đề nghị lưu đăng nhập khi cần.",
+  "methodPassword": "Mật khẩu",
+  "methodSocial": "Đã đăng nhập bằng {provider}",
+  "methodBrowser": "Đã đăng nhập trong trình duyệt",
+  "signInAgain": "Đăng nhập lại",
+  "signInAgainPrompt": "Hãy mở {site} trong trình duyệt và chuyển trang cho tôi để tôi tự đăng nhập.",
+  "remove": "Xóa",
+  "removeLabel": "Xóa {site}",
+  "removed": "Đã xóa {site}"
+}

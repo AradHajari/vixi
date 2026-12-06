@@ -1,0 +1,4 @@
+{
+  "offline": "{name} n’est pas connecté pour le moment. Ouvrez {name} ou appuyez sur Reconnecter.",
+  "computer": "{name} n’est pas connecté pour le moment. Vérifiez qu’il est allumé et que Vixi est ouvert, ou appuyez sur Reconnecter."
+}

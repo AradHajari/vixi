@@ -1,0 +1,22 @@
+{
+  "sortBy": "מיון לפי {column}",
+  "sortedAsc": "ממוין לפי {column}, בסדר עולה",
+  "sortedDesc": "ממוין לפי {column}, בסדר יורד",
+  "copyTable": "העתקת הטבלה",
+  "downloadCsv": "הורדת CSV",
+  "diagram": "תרשים",
+  "diagramAria": "תרשים. אפשר להשתמש בפלוס ובמינוס כדי להתקרב ולהתרחק.",
+  "drawingDiagram": "מצייר את התרשים",
+  "diagramError": "לא ניתן היה לצייר את התרשים, לכן מוצג המקור שלו.",
+  "zoomIn": "התקרבות",
+  "zoomOut": "התרחקות",
+  "resetZoom": "איפוס הזום",
+  "downloadSvg": "הורדת SVG",
+  "downloadPng": "הורדת PNG",
+  "showSource": "הצגת המקור",
+  "hideSource": "הסתרת המקור",
+  "imageCopied": "התמונה הועתקה",
+  "imageDownloaded": "התמונה נשמרה",
+  "imageFailed": "לא ניתן היה ליצור את התמונה",
+  "loadImage": "טעינת התמונה"
+}

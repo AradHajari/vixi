@@ -1,0 +1,20 @@
+{
+  "title": "Subskrypcje AI",
+  "lead": "Korzystaj ze swoich planów Claude, Codex, Cursor, OpenCode i Antigravity w dowolnym czacie",
+  "connectedCount": "{connected} z {total} połączonych",
+  "needsComputer": "Wymaga komputera",
+  "pairComputer": "Sparuj komputer",
+  "notInstalled": "Niezainstalowany",
+  "howInstall": "Jak zainstalować",
+  "signInNeeded": "Zainstalowano, zaloguj się",
+  "connect": "Połącz",
+  "reconnect": "Połącz ponownie",
+  "failed": "Test nie powiódł się",
+  "off": "Wyłączony",
+  "connectedVia": "Połączono · {how}",
+  "signedInUntested": "Zalogowano · {how} · nie przetestowano",
+  "viaPlan": "Plan {plan}",
+  "viaKey": "Klucz API",
+  "viaSubscription": "Twoja subskrypcja",
+  "inConnections": "Otwórz w Połączeniach"
+}

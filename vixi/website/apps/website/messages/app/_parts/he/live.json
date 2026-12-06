@@ -1,0 +1,73 @@
+{
+  "title": "שידור חי",
+  "paneLabel": "מסכים בשידור חי",
+  "live": "חי",
+  "idle": "לא פעיל",
+  "offline": "לא מחובר",
+  "count": "{count, plural, one {מסך אחד} other {# מסכים}}",
+  "fullscreen": "מסך מלא",
+  "exitFullscreen": "יציאה ממסך מלא",
+  "allScreens": "כל המסכים",
+  "focus": "צפייה ב-{name} בגדול",
+  "pick": "הצגת {name}",
+  "agent": "Vixi",
+  "connecting": "מתחברים אל {name}…",
+  "waiting": "ממתינים ל-Vixi",
+  "cloudBrowser": "דפדפן בענן",
+  "browserFallback": "כרטיסיית דפדפן",
+  "screenOf": "המסך של {name}",
+  "state": {
+    "offlineTitle": "{name} לא מחובר",
+    "offlineBody": "המסך יופיע שוב ברגע שהמחשב יחזור לרשת.",
+    "unsupportedTitle": "תצוגה חיה לא זמינה ב-{name}",
+    "unsupportedBody": "כדי לצפות כאן, עדכנו את Vixi במחשב הזה ואשרו הקלטת מסך.",
+    "offTitle": "התצוגה החיה כבויה ב-{name}",
+    "offBody": "כדי לצפות כאן, הפעילו תצוגה חיה בהגדרות של Vixi במחשב הזה.",
+    "failedTitle": "עדיין לא רואים את המסך של {name}",
+    "failedBody": "Vixi צריך הרשאת הקלטת מסך במחשב הזה (Vixi AI > מחשב > הרשאות). מנסים שוב…",
+    "recordingTitle": "הקלטת מסך כבויה עבור Vixi AI",
+    "recordingBody": "אפשרו הקלטת מסך עבור Vixi AI בהגדרות המערכת > פרטיות ואבטחה."
+  },
+  "empty": {
+    "title": "צפו ב-Vixi בעבודה",
+    "body": "חברו מחשב לצ'אט הזה מתפריט המכשירים שמתחת לתיבת ההודעה. המסך שלו יוצג כאן בשידור חי בכל פעם ש-Vixi משתמש בו.",
+    "cta": "חיבור מחשב",
+    "idleTitle": "אין מה לראות כרגע",
+    "idleBody": "דפים ומסכים מופיעים כאן בזמן ש-Vixi עובד. דפים ש-Vixi פותח נשארים פתוחים בשבילך."
+  },
+  "steer": {
+    "hint": "קחו שליטה כדי ללחוץ ולהקליד בעצמכם בדפדפן הזה.",
+    "takeOver": "קחו שליטה",
+    "you": "השליטה בידיים שלכם",
+    "handBack": "החזירו ל-Vixi",
+    "back": "אחורה",
+    "forward": "קדימה",
+    "reload": "רענון",
+    "address": "כתובת",
+    "type": "הקלדה בדף",
+    "send": "הקלידו",
+    "enter": "אנטר",
+    "failed": "זה לא עבר. נסו שוב.",
+    "leftOpen": "Vixi השאיר את הדף הזה פתוח בשבילך.",
+    "openPage": "פתח את הדף",
+    "computerHint": "קחו שליטה כדי להשהות את Vixi ולהשתמש במחשב הזה בעצמכם.",
+    "showApp": "הצג את האפליקציה",
+    "showAppNamed": "הצג את {app}"
+  },
+  "stale": {
+    "reconnecting": "מתחבר מחדש…",
+    "lastSeenSeconds": "נראה לאחרונה לפני {n} שנ׳",
+    "lastSeen": "נראה לאחרונה {when}"
+  },
+  "paused": {
+    "background": "הלשונית של Vixi ב-Safari ברקע. מוצג המבט האחרון."
+  },
+  "kind": {
+    "browser": "דפדפן",
+    "computer": "מחשב"
+  },
+  "cursor": {
+    "still": "עדיין עובד…",
+    "working": "עובד…"
+  }
+}

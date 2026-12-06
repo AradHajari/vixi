@@ -1,0 +1,20 @@
+{
+  "title": "Saved code",
+  "approved": "Reviewed",
+  "pending": "Waiting for review",
+  "changed": "Changed outside Vixi",
+  "rejected": "Rejected",
+  "version": "Version {version}",
+  "approvedDetail": "Vixi wrote this code to reuse on tasks like this. A security review approved it on {date}.",
+  "approvedDetailNoDate": "Vixi wrote this code to reuse on tasks like this. A security review approved it.",
+  "pendingDetail": "Vixi saved this code, but the security review couldn't run yet. It won't run until the review approves it.",
+  "changedDetail": "The code changed outside Vixi, so it won't run until Vixi saves and reviews it again.",
+  "rejectedDetail": "The security review rejected this code, so it won't run.",
+  "reach": "What it can reach",
+  "never": "It can't run other programs or read your passwords.",
+  "why": "Review notes",
+  "showCode": "Show code",
+  "hideCode": "Hide code",
+  "noCode": "The code file is missing.",
+  "revokeHint": "Delete this skill to remove the code for good. Lock it to stop Vixi from changing it."
+}

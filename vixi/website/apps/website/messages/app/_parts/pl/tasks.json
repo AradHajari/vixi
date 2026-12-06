@@ -1,0 +1,208 @@
+{
+  "title": "Zadania",
+  "lead": {
+    "open": "{count, plural, =0 {Nic otwartego} one {# otwarte zadanie} few {# otwarte zadania} many {# otwartych zadań} other {# otwartego zadania}}",
+    "withAi": "{count, plural, one {# otwarte zadanie} few {# otwarte zadania} many {# otwartych zadań} other {# otwartego zadania}} · {ai, plural, one {# u Vixi lub agenta} few {# u Vixi i Twoich agentów} many {# u Vixi i Twoich agentów} other {# u Vixi i Twoich agentów}}"
+  },
+  "openTasks": "Otwarte zadania",
+  "loading": "Wczytywanie Twoich zadań",
+  "loadError": "Nie udało się wczytać Twoich zadań.",
+  "retry": "Spróbuj ponownie",
+  "cancel": "Anuluj",
+  "save": "Zapisz",
+  "allDone": "Na dziś wszystko gotowe",
+  "views": {
+    "label": "Widok",
+    "today": "Dziś",
+    "upcoming": "Nadchodzące",
+    "all": "Wszystkie",
+    "done": "Zrobione"
+  },
+  "lists": {
+    "label": "Listy",
+    "all": "Wszystkie listy",
+    "options": "Opcje listy",
+    "new": "Nowa lista",
+    "newTitle": "Nowa lista",
+    "create": "Utwórz listę",
+    "rename": "Zmień nazwę „{name}”",
+    "renameTitle": "Zmień nazwę listy",
+    "name": "Nazwa listy",
+    "namePlaceholder": "Na przykład Dom",
+    "taken": "Masz już listę o tej nazwie.",
+    "makeDefault": "Ustaw jako domyślną",
+    "defaultHint": "Nowe zadania trafiają tutaj, chyba że wybierzesz inną listę.",
+    "isDefault": "Lista domyślna"
+  },
+  "add": {
+    "label": "Dodaj zadanie",
+    "today": "Dodaj zadanie na dziś",
+    "upcoming": "Dodaj zadanie na jutro lub podaj dzień",
+    "all": "Dodaj zadanie",
+    "elsewhere": "Dodano do: {name}"
+  },
+  "sections": {
+    "overdue": "Zaległe",
+    "today": "Dziś",
+    "vixi": "U Vixi i agentów",
+    "upcoming": "Nadchodzące",
+    "anytime": "Kiedykolwiek",
+    "doneToday": "Zrobione dziś",
+    "doneYesterday": "Zrobione wczoraj",
+    "doneEarlier": "Wcześniej"
+  },
+  "empty": {
+    "today": {
+      "title": "Nic na dziś",
+      "body": "Dodaj zadanie powyżej lub poproś Vixi o zaplanowanie dnia."
+    },
+    "upcoming": {
+      "title": "Nic w planach",
+      "body": "Zadania z dniem po dzisiejszym pojawią się tutaj."
+    },
+    "all": {
+      "title": "Brak otwartych zadań",
+      "body": "Dodaj zadanie powyżej lub po prostu powiedz Vixi, co trzeba zrobić."
+    },
+    "done": {
+      "title": "Jeszcze nic nie zrobiono",
+      "body": "Ukończone zadania pojawią się tutaj."
+    },
+    "cleared": {
+      "title": "Na dziś wszystko gotowe",
+      "body": "{count, plural, one {Dziś ukończono # zadanie.} few {Dziś ukończono # zadania.} many {Dziś ukończono # zadań.} other {Dziś ukończono # zadania.}}"
+    },
+    "inList": "Nic tu nie ma w „{list}”."
+  },
+  "day": {
+    "today": "Dziś",
+    "tomorrow": "Jutro",
+    "yesterday": "Wczoraj",
+    "nextWeek": "Przyszły tydzień",
+    "pick": "Wybierz datę…",
+    "none": "Bez dnia"
+  },
+  "priority": {
+    "0": "Bez priorytetu",
+    "1": "Niski",
+    "2": "Średni",
+    "3": "Wysoki"
+  },
+  "repeat": {
+    "none": "Nie powtarza się",
+    "daily": "Codziennie",
+    "weekdays": "W dni robocze",
+    "weekly": "Co tydzień",
+    "monthly": "Co miesiąc",
+    "yearly": "Co rok",
+    "custom": "Własne powtarzanie"
+  },
+  "owner": {
+    "label": "Wykonawca",
+    "me": "Ja",
+    "vixi": "Vixi",
+    "vixiHint": "Vixi to zrobi i powie Ci, jak poszło.",
+    "agent": "agent",
+    "paused": "Wstrzymany",
+    "newAgent": "Utwórz agenta"
+  },
+  "status": {
+    "queued": "W kolejce",
+    "running": "W toku",
+    "needs_input": "Czeka na Ciebie",
+    "failed": "Nie udało się",
+    "done": "Zrobione",
+    "paused": "Agent wstrzymany",
+    "capped": "Czeka do jutra",
+    "starts": "Start: {day}"
+  },
+  "ai": {
+    "openChat": "Otwórz czat",
+    "retry": "Spróbuj ponownie",
+    "takeBack": "Weź z powrotem",
+    "markDone": "Oznacz jako zrobione"
+  },
+  "check": "Oznacz „{title}” jako zrobione",
+  "uncheck": "Oznacz „{title}” jako niezrobione",
+  "carriedOver": "Przeniesione",
+  "notSaved": "Nie zapisano",
+  "completed": "Ukończono „{title}”",
+  "steps": "{done}/{total}",
+  "schedule": "Zaplanuj „{title}”",
+  "scheduleShort": "Zaplanuj",
+  "delete": "Usuń „{title}”",
+  "edit": {
+    "open": "Edytuj „{title}”",
+    "close": "Zamknij",
+    "title": "Tytuł",
+    "notes": "Notatki",
+    "notesPlaceholder": "Dodaj notatki",
+    "details": "Szczegóły",
+    "day": "Dzień",
+    "noDay": "Bez dnia",
+    "priority": "Priorytet",
+    "repeat": "Powtarzanie",
+    "list": "Lista",
+    "owner": "Wykonawca",
+    "subtasks": "Kroki",
+    "subtaskTitle": "Krok",
+    "addSubtask": "Dodaj krok",
+    "remove": "Usuń",
+    "removeSubtask": "Usuń „{title}”",
+    "delete": "Usuń"
+  },
+  "suggest": {
+    "title": "Propozycje od Vixi",
+    "accept": "Zaakceptuj",
+    "dismiss": "Odrzuć",
+    "acceptAll": "Zaakceptuj wszystkie",
+    "acceptThis": "Zaakceptuj: {what}",
+    "dismissThis": "Odrzuć: {what}",
+    "showAll": "Pokaż wszystkie ({count})",
+    "showFewer": "Pokaż mniej",
+    "what": {
+      "add": "Dodaj „{title}”",
+      "update": "Zmień „{title}”",
+      "complete": "Oznacz „{title}” jako zrobione",
+      "delete": "Usuń „{title}”"
+    },
+    "applied": {
+      "add": "Dodano „{title}”",
+      "update": "Zmieniono „{title}”",
+      "complete": "Oznaczono „{title}” jako zrobione",
+      "delete": "Usunięto „{title}”"
+    },
+    "appliedAll": "{count, plural, one {Zastosowano # propozycję} few {Zastosowano # propozycje} many {Zastosowano # propozycji} other {Zastosowano # propozycji}}",
+    "fact": {
+      "rename": "Zmień nazwę na „{title}”",
+      "due": "Termin: {day}",
+      "planned": "{day}",
+      "noDay": "Bez dnia",
+      "priority": {
+        "0": "Bez priorytetu",
+        "1": "Niski priorytet",
+        "2": "Średni priorytet",
+        "3": "Wysoki priorytet"
+      },
+      "owner": "Przekaż: {name}",
+      "ownerMe": "Oddaj Tobie",
+      "list": "Przenieś do: {name}",
+      "notes": "Dodaje notatki"
+    }
+  },
+  "agent": {
+    "add": "Dodaj zadanie dla agenta {name}",
+    "open": "Otwórz",
+    "recent": "Ostatnio zakończone",
+    "empty": "Agent {name} nie ma jeszcze zadań. Dodaj je powyżej."
+  },
+  "card": {
+    "deleted": "Usunięto",
+    "undo": "Cofnij",
+    "undone": "Przywrócono",
+    "suggestions": "{count, plural, one {# propozycja dla Twoich zadań} few {# propozycje dla Twoich zadań} many {# propozycji dla Twoich zadań} other {# propozycji dla Twoich zadań}}",
+    "suggestionsSub": "Nic się nie zmieni, dopóki nie zaakceptujesz.",
+    "handled": "Wszystko załatwione. Nie ma tu już nic do przejrzenia.",
+    "openTasks": "Otwarte zadania"
+  }
+}

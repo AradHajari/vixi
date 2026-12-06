@@ -1,0 +1,10 @@
+{
+  "offline": "オフライン",
+  "online": "オンライン",
+  "stopped": "停止中",
+  "not_set_up": "未設定",
+  "needs_permission": "許可が必要",
+  "no_apps": "許可されたアプリなし",
+  "ready": "準備完了",
+  "files_only": "ファイルとコマンド"
+}

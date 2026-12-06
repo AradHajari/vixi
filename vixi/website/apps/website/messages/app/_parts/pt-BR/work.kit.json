@@ -1,0 +1,234 @@
+{
+  "loading": "Carregando",
+  "working": "Em andamento",
+  "copyLabel": "Copiar {label}",
+  "time": {
+    "never": "nunca",
+    "justNow": "agora mesmo",
+    "minAgo": "{n, plural, one {há # min} other {há # min}}",
+    "hoursAgo": "{n, plural, one {há # h} other {há # h}}",
+    "yesterday": "ontem",
+    "daysAgo": "{n, plural, one {há # dia} other {há # dias}}",
+    "now": "agora",
+    "inMin": "{n, plural, one {em # min} other {em # min}}",
+    "inHours": "{n, plural, one {em # h} other {em # h}}",
+    "tomorrow": "amanhã",
+    "inDays": "{n, plural, one {em # dia} other {em # dias}}"
+  },
+  "role": {
+    "owner": "Proprietário",
+    "admin": "Administrador",
+    "security_admin": "Administrador de segurança",
+    "billing_admin": "Administrador de cobrança",
+    "member": "Membro",
+    "guest": "Convidado",
+    "viewer": "Visualizador",
+    "school_admin": "Administrador da escola",
+    "teacher": "Professor",
+    "student": "Aluno",
+    "guardian": "Responsável"
+  },
+  "provider": {
+    "upload": "Uploads",
+    "web": "Páginas da web",
+    "meeting": "Anotações de reunião"
+  },
+  "classification": {
+    "public": "Público",
+    "internal": "Interno",
+    "confidential": "Confidencial",
+    "restricted": "Restrito"
+  },
+  "risk": {
+    "title": "Risco",
+    "chipTitle": "{label}: {word}",
+    "chipLabel": "{label}:",
+    "reversibility": {
+      "label": "Reversibilidade",
+      "words": [
+        "Somente leitura",
+        "Fácil de desfazer",
+        "Difícil de desfazer",
+        "Não dá para desfazer"
+      ]
+    },
+    "money": {
+      "label": "Dinheiro",
+      "words": [
+        "Sem dinheiro",
+        "Menos de US$ 50",
+        "Menos de US$ 500",
+        "US$ 500 ou mais"
+      ]
+    },
+    "reach": {
+      "label": "Alcance",
+      "words": [
+        "Só você",
+        "Sua equipe",
+        "Empresa toda",
+        "Fora da empresa"
+      ]
+    },
+    "sensitivity": {
+      "label": "Sensibilidade",
+      "words": [
+        "Público",
+        "Interno",
+        "Confidencial",
+        "Restrito"
+      ]
+    }
+  },
+  "data": {
+    "screenshot": "Captura de tela",
+    "run": {
+      "queued": "Na fila",
+      "running": "Em execução",
+      "waiting": "Aguardando",
+      "succeeded": "Concluída",
+      "failed": "Falhou",
+      "cancelled": "Cancelada",
+      "refused": "Recusada"
+    },
+    "trigger": {
+      "manual": "Quando você iniciar",
+      "schedule": "Em horário agendado ({cron})",
+      "email": "Quando chegar um e-mail",
+      "slack": "Em um {event} do Slack",
+      "slackDefaultEvent": "mensagem",
+      "webhook": "Quando o webhook for chamado",
+      "event": "Quando {source} enviar {event}",
+      "file": "Quando um arquivo for adicionado"
+    },
+    "flow": {
+      "get": "Buscar {source}",
+      "approves": "{approver} aprova",
+      "if": "Se {cond}",
+      "notify": "Notificar {channel}"
+    },
+    "source": {
+      "uploaded": "Arquivos enviados",
+      "folders": "{provider}: {count, plural, one {# pasta} other {# pastas}}",
+      "files": "{provider}: {count, plural, one {# arquivo} other {# arquivos}}",
+      "channels": "{provider}: {count, plural, one {# canal} other {# canais}}"
+    },
+    "verb": {
+      "send": "Enviar",
+      "post": "Postar",
+      "reply": "Responder",
+      "pay_bill": "Pagar",
+      "pay": "Pagar",
+      "submit_form": "Enviar um formulário",
+      "create_bill": "Criar uma cobrança",
+      "fill": "Preencher um formulário",
+      "update_deal": "Atualizar um negócio",
+      "delete": "Excluir",
+      "share_public": "Compartilhar publicamente",
+      "continue": "Continuar o fluxo de trabalho"
+    },
+    "toolWithApp": "{verb} ({app})",
+    "thePayee": "o beneficiário",
+    "payTitle": "Pagar {amount} a {payee}",
+    "toolTarget": "{verb} → {target}",
+    "runLabel": {
+      "workflow": "Execução do fluxo de trabalho",
+      "task": "Tarefa",
+      "chat": "Chat",
+      "request": "Pedido"
+    },
+    "action": {
+      "org_create": "criou a organização",
+      "org_update": "alterou as configurações da organização",
+      "org_invite": "convidou pessoas",
+      "org_invite_accept": "entrou",
+      "org_invite_revoke": "revogou um convite",
+      "org_member_update": "alterou um membro",
+      "org_member_offboard": "desligou um membro",
+      "org_group_create": "criou um grupo",
+      "org_group_update": "renomeou um grupo",
+      "org_group_delete": "excluiu um grupo",
+      "org_group_members": "alterou os membros de um grupo",
+      "org_domain_add": "adicionou um domínio",
+      "org_domain_verify": "verificou um domínio",
+      "org_sso_update": "alterou o login único",
+      "org_sso_delete": "desativou o login único",
+      "org_scim_token_rotate": "gerou um novo token SCIM",
+      "org_scim_token_revoke": "revogou o token SCIM",
+      "org_billing_seats": "alterou os assentos",
+      "space_create": "criou um Espaço",
+      "space_update": "alterou um Espaço",
+      "space_members": "alterou quem pode ver um Espaço",
+      "knowledge_source_create": "conectou uma fonte",
+      "knowledge_source_delete": "removeu uma fonte",
+      "knowledge_upload": "enviou um arquivo",
+      "knowledge_document_delete": "excluiu um arquivo",
+      "knowledge_search": "buscou no conhecimento da empresa",
+      "knowledge_answer": "fez uma pergunta",
+      "knowledge_access_request": "pediu acesso a um documento",
+      "knowledge_access_approve": "compartilhou um documento",
+      "knowledge_access_deny": "recusou um pedido de acesso",
+      "knowledge_answer_verify": "verificou uma resposta",
+      "knowledge_memory_delete": "excluiu uma memória",
+      "agent_create": "criou um colega",
+      "agent_update": "alterou um colega",
+      "agent_stage": "alterou o estágio de um colega",
+      "agent_stage_override": "promoveu um colega (exceção)",
+      "agent_retire": "aposentou um colega",
+      "agent_propose": "propôs uma ação",
+      "agent_proposal_accept": "aceitou uma proposta",
+      "agent_proposal_reject": "rejeitou uma proposta",
+      "agent_report": "informou o responsável",
+      "agent_escalation": "escalou para o responsável",
+      "agent_budget_paused": "foi pausado ao atingir o orçamento",
+      "delegation_grant": "delegou ferramentas",
+      "delegation_revoke": "revogou uma delegação",
+      "policy_update": "alterou uma política",
+      "policy_deny": "foi bloqueado por política",
+      "policy_approve": "precisou de aprovação",
+      "policy_propose": "propôs (modo sombra)",
+      "approval_request": "pediu aprovação",
+      "approval_approve": "aprovou um pedido",
+      "approval_deny": "negou um pedido",
+      "approval_expire": "a aprovação expirou",
+      "approval_passkey_failed": "falhou na verificação da passkey",
+      "audit_export_create": "adicionou uma exportação de auditoria",
+      "audit_export_delete": "removeu uma exportação de auditoria",
+      "run_tainted": "leu conteúdo externo (o envio para fora exige aprovação)",
+      "slack_install": "instalou o app do Slack",
+      "slack_uninstall": "removeu o app do Slack",
+      "exposure_fix": "corrigiu uma exposição",
+      "exposure_ignore": "ignorou uma exposição",
+      "exposure_scan": "executou uma varredura de exposição"
+    },
+    "audit": {
+      "aTeammate": "Um colega",
+      "someone": "Alguém",
+      "killSwitch": "usou o interruptor de emergência ({what})",
+      "ran": "executou {what}",
+      "line": "{actor} {action}",
+      "lineDetail": "{actor} {action}: {detail}",
+      "lineFor": "{actor} {action} para {name}",
+      "lineDetailFor": "{actor} {action}: {detail} para {name}"
+    }
+  },
+  "graph": {
+    "type": {
+      "trigger": "Gatilho",
+      "fetch": "Buscar",
+      "agent": "Vixi",
+      "tool": "Ação",
+      "approval": "Aprovação",
+      "condition": "Condição",
+      "transform": "Transformar",
+      "notify": "Notificar",
+      "swarm": "Equipe de ajudantes"
+    }
+  },
+  "inviteResult": {
+    "emailSent": "E-mail enviado",
+    "sendYourself": "Envie este link você mesmo",
+    "note": "{count, plural, one {Não conseguimos enviar este convite por e-mail, então envie o link você mesmo. Ele só funciona para esse endereço.} other {Não conseguimos enviar estes convites por e-mail, então envie os links você mesmo. Cada um só funciona para o seu endereço.}}",
+    "copyLabel": "link de convite para {email}"
+  }
+}

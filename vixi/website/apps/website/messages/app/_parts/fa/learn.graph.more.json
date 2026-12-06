@@ -1,0 +1,11 @@
+{
+  "histogram": "هیستوگرام",
+  "count": "تعداد",
+  "download": "دانلود",
+  "png": "دانلود PNG",
+  "svg": "دانلود SVG",
+  "csv": "دانلود CSV",
+  "downloaded": "دانلود شد",
+  "showSpec": "نمایش مشخصات",
+  "toggleSeries": "نمایش یا پنهان کردن {name}"
+}

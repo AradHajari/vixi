@@ -1,0 +1,9 @@
+{
+  "yourChat": "Your chat",
+  "needsInput": "\"{name}\" needs your input",
+  "done": "\"{name}\" is done",
+  "failed": "\"{name}\" stopped with an error",
+  "helperApproval": "A helper needs your OK to continue.",
+  "helperQuestion": "A helper has a question for you.",
+  "needsOk": "\"{name}\" needs your OK to continue"
+}

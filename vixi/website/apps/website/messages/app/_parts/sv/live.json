@@ -1,0 +1,73 @@
+{
+  "title": "Live",
+  "paneLabel": "Skärmar live",
+  "live": "Live",
+  "idle": "Inaktiv",
+  "offline": "Offline",
+  "count": "{count, plural, one {# skärm} other {# skärmar}}",
+  "fullscreen": "Helskärm",
+  "exitFullscreen": "Avsluta helskärm",
+  "allScreens": "Alla skärmar",
+  "focus": "Visa {name} stort",
+  "pick": "Visa {name}",
+  "agent": "Vixi",
+  "connecting": "Ansluter till {name}…",
+  "waiting": "Väntar på Vixi",
+  "cloudBrowser": "Molnwebbläsare",
+  "browserFallback": "Webbläsarflik",
+  "screenOf": "Skärmen på {name}",
+  "state": {
+    "offlineTitle": "{name} är offline",
+    "offlineBody": "Du ser skärmen igen så snart datorn är online.",
+    "unsupportedTitle": "Livevisning är inte tillgänglig på {name}",
+    "unsupportedBody": "Uppdatera Vixi på den datorn och tillåt skärminspelning för att se den här.",
+    "offTitle": "Livevisning är avstängd på {name}",
+    "offBody": "Slå på livevisning i Vixis inställningar på den datorn för att se den här.",
+    "failedTitle": "Kan inte se skärmen på {name} än",
+    "failedBody": "Vixi behöver skärminspelning på den datorn (Vixi AI > Dator > Behörigheter). Försöker igen…",
+    "recordingTitle": "Skärminspelning är avstängd för Vixi AI",
+    "recordingBody": "Tillåt skärminspelning för Vixi AI i Systeminställningar > Integritet och säkerhet."
+  },
+  "empty": {
+    "title": "Se Vixi arbeta",
+    "body": "Anslut en dator till den här chatten via enhetsmenyn under meddelanderutan. Skärmen visas här, live, när Vixi använder den.",
+    "cta": "Anslut en dator",
+    "idleTitle": "Inget att titta på just nu",
+    "idleBody": "Sidor och skärmar visas här medan Vixi arbetar. Sidor som Vixi öppnar förblir öppna åt dig."
+  },
+  "steer": {
+    "hint": "Ta över för att klicka och skriva själv i den här webbläsaren.",
+    "takeOver": "Ta över",
+    "you": "Du har kontrollen",
+    "handBack": "Lämna tillbaka till Vixi",
+    "back": "Bakåt",
+    "forward": "Framåt",
+    "reload": "Ladda om",
+    "address": "Adress",
+    "type": "Skriv på sidan",
+    "send": "Skriv",
+    "enter": "Retur",
+    "failed": "Det gick inte igenom. Försök igen.",
+    "leftOpen": "Vixi lämnade sidan öppen åt dig.",
+    "openPage": "Öppna sidan",
+    "computerHint": "Ta över för att pausa Vixi och använda datorn själv.",
+    "showApp": "Visa appen",
+    "showAppNamed": "Visa {app}"
+  },
+  "stale": {
+    "reconnecting": "Återansluter…",
+    "lastSeenSeconds": "Sågs senast för {n} s sedan",
+    "lastSeen": "Sågs senast {when}"
+  },
+  "paused": {
+    "background": "Vixis flik ligger i bakgrunden i Safari. Visar senaste vyn."
+  },
+  "kind": {
+    "browser": "Webbläsare",
+    "computer": "Dator"
+  },
+  "cursor": {
+    "still": "Arbetar fortfarande…",
+    "working": "Arbetar…"
+  }
+}

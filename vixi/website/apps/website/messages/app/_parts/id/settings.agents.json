@@ -1,0 +1,82 @@
+{
+  "nav": "Agen coding",
+  "title": "Agen coding dan langganan",
+  "lead": "Pilih agen coding mana yang boleh dipakai Vixi, dan dengan langganan yang mana. Vixi tidak pernah melihat kata sandi atau token masuk Anda.",
+  "loadError": "Agen coding Anda tidak bisa dicari. Pastikan komputer Anda menyala dan terhubung, lalu coba lagi.",
+  "empty": {
+    "title": "Belum ada komputer terhubung",
+    "body": "Hubungkan komputer agar Vixi bisa menemukan agen coding yang terpasang di dalamnya.",
+    "action": "Hubungkan komputer"
+  },
+  "state": {
+    "working": "Berfungsi",
+    "unverified": "Belum diuji",
+    "checking": "Menguji…",
+    "failed": "Pengujian gagal",
+    "needs_login": "Belum terhubung",
+    "missing": "Belum terpasang",
+    "off": "Nonaktif"
+  },
+  "via": {
+    "apiKey": "Kunci API",
+    "plan": "Paket {plan}",
+    "subscription": "Langganan Anda"
+  },
+  "foundOn": "di {computer}",
+  "missing": "Tidak ditemukan di komputer Anda. Pasang dulu, lalu buka layar ini lagi.",
+  "missingHint": "Tidak ditemukan di komputer Anda. Cara memasang: {hint}",
+  "testOk": "Pengujian berhasil dalam {s} dtk",
+  "allow": "Izinkan Vixi memakai {agent}",
+  "connect": "Hubungkan",
+  "connecting": "Menunggu Anda masuk…",
+  "connectHint": "Membuka halaman masuk milik {agent} di browser Anda. Vixi tidak pernah melihat kata sandi atau token Anda.",
+  "connectingHint": "Selesaikan proses masuk ke {agent} di browser Anda. Layar ini diperbarui sendiri.",
+  "connectHintTerminal": "Membuka jendela Terminal di komputer Anda agar Anda bisa masuk ke {agent}. Vixi tidak pernah melihat kata sandi atau token Anda.",
+  "connectingHintTerminal": "Selesaikan proses masuk ke {agent} di jendela Terminal. Layar ini diperbarui otomatis.",
+  "connectTimeout": "Proses masuk ke {agent} tidak selesai. Tekan Hubungkan untuk mencoba lagi.",
+  "connectFailed": "Proses masuk ke {agent} tidak bisa dimulai. Buka {agent} sekali di terminal, masuk di sana, lalu kembali ke sini dan tekan Uji.",
+  "useKey": "Pakai kunci API saja",
+  "key": {
+    "label": "Kunci API",
+    "placeholder": "Tempel kunci Anda",
+    "save": "Verifikasi dan simpan",
+    "bad": "Kunci itu tidak berfungsi. Periksa lalu tempel lagi.",
+    "hint": "Disimpan di Keychain komputer Anda dan hanya dipakai untuk {agent}.",
+    "remove": "Hapus kunci",
+    "saving": "Menyimpan…",
+    "verifying": "Memverifikasi kunci Anda…",
+    "desktopOnly": "Kunci API disimpan di komputer Anda, bukan di browser. Buka aplikasi desktop Vixi, masuk ke Pengaturan > Agen coding, lalu tambahkan kunci {agent} Anda di sana.",
+    "openDesktop": "Buka aplikasi desktop Vixi",
+    "noDesktop": "Aplikasi desktop tidak terbuka.",
+    "download": "Unduh"
+  },
+  "cancel": "Batal",
+  "test": "Uji",
+  "testAgain": "Uji lagi",
+  "testing": "Mengirim pesan uji yang sangat singkat…",
+  "testFailed": "Pesan uji tidak mendapat jawaban. Periksa proses masuk, lalu tekan Uji lagi.",
+  "usage": {
+    "title": "Pemakaian",
+    "window5h": "Batas 5 jam",
+    "window7d": "Batas mingguan",
+    "windowOther": "Batas pemakaian",
+    "used": "{pct}% terpakai",
+    "resets": "direset {when}",
+    "tokens": "{n} token",
+    "notReported": "{agent} tidak melaporkan pemakaiannya.",
+    "notReportedShort": "Tidak dilaporkan",
+    "counted": "Vixi menghitung {n} token bulan ini.",
+    "session": "Hari ini",
+    "week": "Minggu ini",
+    "month": "Bulan ini",
+    "byProject": "Per proyek",
+    "synced": "Diperbarui {when}"
+  },
+  "project": {
+    "allow": "Izinkan {agent} di proyek ini",
+    "offInSettings": "Nonaktif di Pengaturan",
+    "notConnected": "Belum terhubung",
+    "hint": "Agen yang nonaktif tidak pernah dipakai di proyek ini.",
+    "manage": "Atur agen"
+  }
+}

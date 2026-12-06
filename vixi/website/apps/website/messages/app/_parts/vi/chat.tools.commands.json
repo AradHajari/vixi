@@ -1,0 +1,6 @@
+{
+  "line": "{count, plural, other {# lệnh}}",
+  "show": "Hiện các lệnh",
+  "hide": "Ẩn các lệnh",
+  "ran": "{count, plural, other {Đã chạy # lệnh}}"
+}

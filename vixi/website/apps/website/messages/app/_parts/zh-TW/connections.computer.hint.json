@@ -1,0 +1,5 @@
+{
+  "alreadyConnected": "這台電腦已以 {name} 的名稱連線。",
+  "maybeConnected": "如果這台電腦是 {name}，它已經連線，不需其他操作。",
+  "limit": "你的方案包含一台電腦。升級即可新增更多。"
+}

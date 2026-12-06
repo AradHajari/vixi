@@ -1,0 +1,11 @@
+{
+  "histogram": "直方圖",
+  "count": "數量",
+  "download": "下載",
+  "png": "下載 PNG",
+  "svg": "下載 SVG",
+  "csv": "下載 CSV",
+  "downloaded": "已下載",
+  "showSpec": "顯示規格",
+  "toggleSeries": "顯示或隱藏{name}"
+}

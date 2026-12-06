@@ -1,0 +1,11 @@
+{
+  "previews": "Hide message text on the lock screen",
+  "previewsHint": "Notices say only that a chat is done or needs you, not what it says.",
+  "mute": "Mute this device",
+  "muteHint": "This device gets no notifications. Your other devices still do.",
+  "quiet": "Quiet hours",
+  "quietHint": "No sound during these hours. Approvals, questions and security alerts still ring.",
+  "from": "From",
+  "to": "To",
+  "saveFailed": "Couldn't save. Check your connection and try again."
+}

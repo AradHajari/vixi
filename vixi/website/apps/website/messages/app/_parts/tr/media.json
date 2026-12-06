@@ -1,0 +1,47 @@
+{
+  "download": {
+    "aria": "İndirme: {title}",
+    "starting": "Başlıyor…",
+    "peers": "Kaynaklar aranıyor ({peers} eş)…",
+    "progress": "%{pct} / {total}",
+    "speed": "{speed}/sn",
+    "eta": "{eta} kaldı",
+    "peerCount": "{n} eş",
+    "converting": "Her cihazda oynatılması için dönüştürülüyor… %{pct}",
+    "convertingNoPct": "Her cihazda oynatılması için dönüştürülüyor…",
+    "sharing": "Neredeyse hazır…",
+    "cancel": "İptal",
+    "cancelTitle": "İndirmeyi durdur ve indirileni sil",
+    "cancelled": "İndirme iptal edildi",
+    "failed": "İndirme başarısız oldu",
+    "playNow": "Şimdi oynat",
+    "playWhileDownloading": "Kalanı inerken oynatmaya başlar",
+    "buffering": "Arabelleğe alınıyor… %{pct}",
+    "playsWhenDone": "Bu biçim indirme bitince oynatılır",
+    "playerFailed": "Henüz oynatılamadı. Birazdan tekrar dene.",
+    "retry": "Tekrar dene",
+    "fromSource": "Kaynak: {source}",
+    "credit": "Emeği geçen: {text}",
+    "licence": "Lisans: {name}",
+    "viaTorrent": "BitTorrent üzerinden (Internet Archive)",
+    "switchedToDirect": "doğrudan indirmeye geçildi",
+    "unavailable": "Bu indirme artık mevcut değil"
+  },
+  "title": {
+    "aria": "{title}: {verb, select, listen {nerede dinlenir} read {nerede okunur} other {nerede izlenir}}",
+    "watch": "Nerede izlenir",
+    "listen": "Nerede dinlenir",
+    "read": "Nerede okunur",
+    "trailer": "Fragmanı oynat",
+    "trailerOnYoutube": "YouTube’da fragman",
+    "more": "Daha fazla",
+    "less": "Daha az",
+    "copyrighted": "Telif hakkıyla korunuyor: Vixi bunu indirmez, ama yasal olarak nereden edinebileceğin burada.",
+    "unavailable": "Bu kart artık mevcut değil",
+    "openOn": "Aç: {name}"
+  },
+  "player": {
+    "loading": "Oynatıcı yükleniyor…",
+    "failed": "Bu dosya oynatılamadı"
+  }
+}

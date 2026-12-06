@@ -1,0 +1,12 @@
+{
+  "remove": "Kaldır",
+  "removeTitle": "{name} kaldırılsın mı?",
+  "removeBody": "Hemen durur. Kullanmak için yeniden eşleyin.",
+  "removed": "{name} kaldırıldı",
+  "replaceIntro": "Ya da artık kullanmadığınız bir bilgisayarı değiştirin:",
+  "replace": "{name} yerine bunu kullan",
+  "replaceTitle": "{name} değiştirilsin mi?",
+  "replaceBody": "{name} hemen durur. Kullanmak için yeniden eşleyin.",
+  "replaced": "{old} kaldırıldı. {name} bağlandı.",
+  "limitWho": "{name} bağlanmak istiyor. Planınızda {count, plural, one {# bilgisayar} other {# bilgisayar}} için yer var."
+}

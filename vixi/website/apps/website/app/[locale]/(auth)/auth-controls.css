@@ -1,0 +1,102 @@
+/*
+  The sign-in/sign-up pages render @vixi/ui's auth form (auth-form.tsx, auth.css), which is built on system.css. This route
+  group only gets the marketing stylesheet (marketing-site.css), which carries the system's tokens, buttons and fields but
+  not the rest: without this file the Password/Email code and Free/Plus/Pro segmented controls were unstyled, the
+  Google/Apple buttons were not full width, and the "or" rule, field help/error text and links had no styles.
+  Importing all of system.css here would leak its .btn/.group/.link looks onto marketing pages after a client-side
+  navigation (stylesheets are never unloaded), so this carries only what the auth form needs. Keep in step with
+  packages/ui/src/styles/system.css and components/app/pages.css (guarded by app/auth-controls.test.ts).
+  --ease-out/--ease-in are left to Tailwind's theme on purpose (an unlayered override would change every ease-out utility).
+*/
+@layer properties, theme, base, components, utilities;
+
+@layer components {
+  .seg { position: relative; display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); padding: 3px; border-radius: var(--r-full); background: var(--hover); }
+  .seg-thumb {
+    position: absolute; inset-block: 3px; inset-inline-start: 3px; width: calc((100% - 6px) / var(--n, 2)); border-radius: var(--r-full);
+    background: var(--float); box-shadow: 0 0 0 0.5px var(--hairline), 0 1px 3px rgb(11 11 16 / 0.12);
+    transform: translateX(calc(var(--i, 0) * 100%)); transition: transform var(--t-3) var(--ease-spring);
+  }
+  [dir="rtl"] .seg-thumb { transform: translateX(calc(var(--i, 0) * -100%)); }
+  [data-theme="dark"] .seg-thumb { background: #3a3a44; box-shadow: none; }
+  .seg-opt {
+    position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px; padding: 0 14px; border-radius: var(--r-full);
+    font-size: var(--fs-13); font-weight: 500; color: color-mix(in oklab, var(--muted) 85%, var(--text)); white-space: nowrap; transition: color var(--t-2) ease;
+  }
+  .seg-opt[aria-checked="true"], .seg-opt[aria-selected="true"], .seg-opt[aria-pressed="true"] { color: var(--text); }
+  .seg-opt > svg { flex: none; width: 15px; height: 15px; }
+  /* Touch: 40 px to look at, the track's 3 px above and below taken in to press (46 px). */
+  @media (pointer: coarse) { .seg-opt { min-height: 40px; } .seg-opt::after { content: ""; position: absolute; inset: -3px 0; } }
+  /* system.css */
+  .btn-lg { min-height: var(--h-lg); padding: 0 22px; font-size: var(--fs-15); }
+  .btn-block { width: 100%; }
+  .field-help { margin-top: 6px; font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
+  .link { color: var(--accent-strong); font-weight: 500; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color var(--t-1) ease; }
+  .link:hover { text-decoration-color: color-mix(in oklab, currentColor 55%, transparent); }
+  /* components/app/pages.css */
+  .field-error { margin-top: 6px; font-size: var(--fs-13); line-height: 18px; color: var(--danger-text); animation: vx-fade var(--t-2) var(--ease-out) both; }
+  .rule-or { display: flex; align-items: center; gap: 12px; font-size: var(--fs-13); color: var(--muted); }
+  .rule-or::before, .rule-or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  @media (prefers-reduced-motion: reduce) { .field-error { animation: none; } }
+}
+@keyframes vx-fade { from { opacity: 0; } }
+
+/* The Soft system's shape, depth and motion tokens (packages/ui/src/styles/system.css) for the auth screens. The marketing
+   stylesheet keeps the site's own look and does not define them. Scoped to a page that holds the auth card: this sheet
+   stays loaded after a client-side navigation, and none of it may reach the site. */
+html:has(.au-card) {
+  --r-xs: 8px; --r-sm: 10px; --r-md: 12px; --r-lg: 20px; --r-xl: 24px; --r-2xl: 28px; --r-full: 999px;
+  --h-sm: 28px; --h-md: 36px; --h-lg: 44px;
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --t-1: 120ms; --t-2: 200ms; --t-3: 320ms; --t-4: 480ms;
+  --e-1: 0 0 0 0.5px rgb(11 11 16 / 0.07), 0 1px 2px rgb(11 11 16 / 0.04), 0 10px 28px -16px rgb(11 11 16 / 0.16);
+  --hairline: rgb(11 11 16 / 0.08);
+  --hover: rgb(11 11 16 / 0.05);
+  --pressed: rgb(11 11 16 / 0.09);
+  --float: #ffffff;
+  --focus-ring: 0 0 0 3px color-mix(in oklab, var(--accent) 28%, transparent);
+}
+html[data-theme="dark"]:has(.au-card) {
+  --hairline: rgb(255 255 255 / 0.1);
+  --hover: rgb(255 255 255 / 0.07);
+  --pressed: rgb(255 255 255 / 0.12);
+  --float: #1c1c23;
+  --e-1: 0 0 0 1px var(--hairline);
+}
+/* The auth screens sit on the grey canvas (the site has no canvas colour of its own). */
+html:has(.au-card), html:has(.au-card) body { background: var(--canvas); }
+@layer utilities { .bg-canvas { background-color: var(--canvas); } }
+
+@layer components {
+  /* Inside the auth card the buttons and fields follow the app (system.css), not the site: capsules with the spring
+     press, filled fields that turn to paper with the accent ring on focus. */
+  .au-card {
+    & .btn {
+      min-height: var(--h-md); padding: 0 16px; border-radius: var(--r-full); font-size: var(--fs-14); letter-spacing: -0.01em; line-height: 1;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color var(--t-1) ease, color var(--t-1) ease, box-shadow var(--t-2) var(--ease-tavix), transform var(--t-2) var(--ease-spring), opacity var(--t-1) ease;
+    }
+    & .btn:active:not(:disabled) { filter: none; transform: scale(0.96); transition-duration: 80ms; }
+    & .btn:disabled, & .btn[aria-disabled="true"] { opacity: 0.45; }
+    & .btn-lg { min-height: var(--h-lg); padding: 0 22px; font-size: var(--fs-15); }
+    & .btn-primary { color: var(--fill-fg); }
+    & .btn-primary:hover:not(:disabled) { background: color-mix(in oklab, var(--fill) 86%, var(--bg)); }
+    & .btn-secondary { background: var(--hover); box-shadow: none; }
+    & .btn-secondary:hover:not(:disabled) { background: var(--pressed); }
+    & .btn-ghost { color: var(--accent-strong); }
+    & .btn-ghost:hover:not(:disabled) { background: var(--accent-soft); color: var(--accent-strong); }
+    & .btn-sm { min-height: var(--h-sm); padding: 0 12px; gap: 6px; font-size: var(--fs-13); }
+    & .input {
+      min-height: var(--h-lg); padding: 10px 16px; border: 1px solid transparent; border-radius: 14px; background: var(--hover);
+      font-size: var(--fs-15); line-height: 22px;
+      transition: border-color var(--t-2) var(--ease-tavix), box-shadow var(--t-2) var(--ease-tavix), background-color var(--t-2) ease;
+    }
+    & .input::placeholder { color: var(--muted); }
+    & .input:hover { border-color: transparent; background-color: var(--pressed); }
+    & .input:focus { background-color: var(--surface); border-color: var(--accent); box-shadow: var(--focus-ring); }
+    & .input[aria-invalid="true"] { border-color: var(--danger); }
+    & .input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px var(--danger-soft); }
+    & .label { margin-bottom: 6px; font-size: var(--fs-13); line-height: inherit; }
+  }
+  @media (pointer: coarse) { .au-card .btn:not(.btn-sm) { min-height: var(--h-lg); } }
+}

@@ -74,7 +74,7 @@ def _require_secure(url: str) -> None:
 
 
 def _request(method: str, url: str, *, token: Optional[str] = None, form: Optional[Mapping[str, str]] = None,
-             timeout: float = _TIMEOUT_S) -> Response:
+             json_body: Any = None, timeout: float = _TIMEOUT_S) -> Response:
     """One JSON request. HTTP errors come back as a ``Response`` (the caller decides); a network failure
     raises ``VixiAccountError(code="unreachable")``. Redirects never carry the bearer to another origin."""
     from urllib.parse import urlencode
@@ -87,7 +87,10 @@ def _request(method: str, url: str, *, token: Optional[str] = None, form: Option
     if form is not None:
         data = urlencode(dict(form)).encode()
         headers["Content-Type"] = "application/x-www-form-urlencoded"
-    elif method != "GET":
+    elif json_body is not None:
+        data = json.dumps(json_body, ensure_ascii=False, separators=(",", ":")).encode()
+        headers["Content-Type"] = "application/json"
+    elif method in ("POST", "PUT", "PATCH"):
         data = b"{}"
         headers["Content-Type"] = "application/json"
     if token:
@@ -290,15 +293,16 @@ def access_token() -> str:
         return str(state["access_token"])
 
 
-def _authorized(method: str, path: str, what: str) -> Response:
+def _authorized(method: str, path: str, what: str, *, json_body: Any = None,
+                timeout: float = _TIMEOUT_S) -> Response:
     """Call the Vixi API with the stored grant; one retry after a refresh when the token was rejected."""
     url = f"{services.account_url()}{path}"
-    resp = _request(method, url, token=access_token())
+    resp = _request(method, url, token=access_token(), json_body=json_body, timeout=timeout)
     if resp.status == 401:
         state = load_state()
         if state is not None and state.get("refresh_token"):
             _write_state({**state, "expires_at_ms": 0})  # force the refresh path
-            resp = _request(method, url, token=access_token())
+            resp = _request(method, url, token=access_token(), json_body=json_body, timeout=timeout)
     if resp.status == 401:
         raise SignedOut("Your Vixi sign-in expired. Sign in again.")
     return resp

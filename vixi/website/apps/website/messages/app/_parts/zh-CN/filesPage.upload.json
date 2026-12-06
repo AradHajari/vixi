@@ -1,0 +1,5 @@
+{
+  "progress": "正在上传第 {done} 个，共 {total} 个",
+  "done": "已上传 {count} 个文件",
+  "failed": "{count} 个文件未能上传。"
+}

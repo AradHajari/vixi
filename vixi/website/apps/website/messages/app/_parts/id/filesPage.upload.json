@@ -1,0 +1,5 @@
+{
+  "progress": "Mengunggah {done} dari {total}",
+  "done": "{count} file diunggah",
+  "failed": "{count} file tidak terunggah."
+}

@@ -1,0 +1,83 @@
+/*
+  Sign in, sign up, reset, email code (auth-form.tsx) and the brand line under it (brand/auth-panel.tsx).
+  Layout only, built on system.css: one paper card on the canvas, Vixi on top, 420 px wide.
+*/
+@layer properties, theme, base, components, utilities;
+@layer components {
+  .au { width: 100%; max-width: 420px; }
+  /* --bg follows the card, so the sticky sign-up action (pages.css) matches the paper it sits on. */
+  /* The auth screens sit on the canvas; the root matches it so overscroll never shows paper. */
+html:has(.au-card), html:has(.au-card) body { background: var(--canvas); }
+.au-card { --bg: var(--surface); padding: 28px 36px 32px; border-radius: var(--r-2xl); background: var(--surface); box-shadow: var(--e-1); }
+  .au-head { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 24px; }
+  .au-eyebrow { margin-top: 16px; font-size: var(--fs-13); font-weight: 500; color: var(--muted); }
+  .au-title { margin-top: 16px; font-family: var(--font-display); font-size: var(--fs-28); line-height: 34px; font-weight: 650; letter-spacing: -0.022em; text-wrap: balance; }
+  .au-eyebrow + .au-title { margin-top: 4px; }
+  .au-sub { margin-top: 8px; max-width: 34ch; font-size: var(--fs-15); line-height: 22px; color: var(--muted); text-wrap: pretty; overflow-wrap: anywhere; }
+  .au-step { animation: vx-rise var(--t-3) var(--ease-out) both; }
+
+  .au-stack { display: grid; gap: 16px; }
+  .au-stack > * { min-width: 0; }
+  .au-oauth { display: grid; gap: 8px; }
+  .au-oauth .btn > svg { width: 18px; height: 18px; flex: none; }
+  .au-note { padding: 12px 16px; border-radius: var(--r-lg); background: var(--hover); font-size: var(--fs-14); line-height: 20px; color: var(--text); }
+  .au-subhead { font-size: var(--fs-14); line-height: 20px; color: var(--muted); text-wrap: pretty; }
+
+  /* Fields: the label (a quiet link at the far edge of its row), the field, then a rule or an error under it. */
+  .au-field { animation: vx-fade var(--t-3) var(--ease-out) both; }
+  .au-pw { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: baseline; }
+  .au-pw > * { grid-column: 1 / -1; }
+  .au-pw > .label { grid-area: 1 / 1; }
+  .au-pw > .au-forgot { grid-area: 1 / 2; }
+  .au-quiet { position: relative; font-size: var(--fs-13); color: var(--muted); transition: color var(--t-1) ease; }
+  .au-quiet::before { content: ""; position: absolute; inset: -14px -8px; }
+  .au-quiet:hover { color: var(--text); }
+  .au-quiet:disabled { opacity: 0.45; cursor: not-allowed; }
+  .au-code { text-align: center; font-family: var(--font-mono, ui-monospace, monospace); font-size: var(--fs-18); letter-spacing: 0.4em; }
+  .au-row { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; }
+  /* A password field with its eye: a 44 px target inside the field's own edge. */
+  .au-pass { position: relative; }
+  .au-card .au-pass > .input, .au .au-pass > .input { padding-inline-end: 48px; }
+  .au-eye { position: absolute; inset-block: 0; inset-inline-end: 0; display: grid; place-items: center; width: 44px; border-radius: var(--r-full); color: var(--muted); transition: color var(--t-1) ease; }
+  .au-eye:hover, .au-eye[aria-pressed="true"] { color: var(--text); }
+  .au-eye > svg { width: 18px; height: 18px; }
+  /* A password rule that ticks itself as you type. */
+  .au-rule { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: var(--fs-13); line-height: 18px; color: var(--muted); transition: color var(--t-2) ease; }
+  .au-rule > svg { width: 14px; height: 14px; flex: none; color: var(--faint); transition: color var(--t-2) ease, transform var(--t-2) var(--ease-spring); }
+  .au-rule > svg path { stroke-dasharray: 12; stroke-dashoffset: 12; transition: stroke-dashoffset var(--t-2) var(--ease-out); }
+  .au-rule[data-ok="true"] { color: var(--text); }
+  .au-rule[data-ok="true"] > svg { color: var(--success); transform: scale(1.1); }
+  .au-rule[data-ok="true"] > svg path { stroke-dashoffset: 0; }
+
+  /* Plan / role: a compact choice under the fields with one line that says what it means. */
+  .au-choice-line { margin-top: 8px; font-size: var(--fs-13); line-height: 18px; color: var(--muted); text-wrap: pretty; }
+
+  .au-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+  /* The other ways in (passkey, SSO): soft capsules that share the row under the primary button. */
+  .au-card .au-links > .btn-secondary { flex: 1 1 auto; }
+  .au-foot { margin-top: 20px; text-align: center; font-size: var(--fs-14); line-height: 20px; color: var(--muted); }
+  .au-foot + .au-foot { margin-top: 8px; font-size: var(--fs-13); line-height: 18px; color: var(--faint-text); }
+  .au-foot + .au-foot a { text-decoration: underline; text-underline-offset: 3px; }
+  /* The link under the card is a full-height tap target on touch (inline padding: nothing moves). It grows up into the
+     gap above; below it stops at the terms line. */
+  @media (pointer: coarse) { .au-card + .au-foot a { padding-block: 20px 8px; } }
+
+  /* Phones: 16 px fields (no zoom on focus) and the primary action stays in reach on the long sign-up form. */
+  @media (max-width: 639.98px) {
+    /* The second selector beats the card's own field size: under 16 px an iPhone zooms the page when a field takes focus. */
+    .au .input, .au .au-card .input { font-size: var(--fs-16); }
+    .au-card { padding: 20px 20px 24px; }
+    .au-card .pg-sticky-action { margin-inline: -20px; padding-inline: 20px; }
+    .au-head { margin-bottom: 20px; }
+  }
+
+  /* The brand line under the card: what Vixi is, in two quiet lines (Vixi itself waves from the card). */
+  .au-panel { width: 100%; max-width: 420px; margin-top: 28px; text-align: center; }
+  .au-panel-tagline { font-size: var(--fs-14); line-height: 20px; font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
+  .au-panel-body { margin-top: 2px; font-size: var(--fs-13); line-height: 18px; color: var(--muted); text-wrap: pretty; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .au-step, .au-field { animation: none; }
+  .au-rule, .au-rule > svg, .au-rule > svg path { transition: none; }
+}

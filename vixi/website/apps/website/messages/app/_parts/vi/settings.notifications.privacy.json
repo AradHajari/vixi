@@ -1,0 +1,11 @@
+{
+  "previews": "Ẩn nội dung tin nhắn trên màn hình khóa",
+  "previewsHint": "Thông báo chỉ cho biết cuộc trò chuyện đã xong hoặc cần bạn, không hiện nội dung.",
+  "mute": "Tắt tiếng thiết bị này",
+  "muteHint": "Thiết bị này không nhận thông báo. Các thiết bị khác của bạn vẫn nhận.",
+  "quiet": "Giờ yên lặng",
+  "quietHint": "Không có âm thanh trong những giờ này. Phê duyệt, câu hỏi và cảnh báo bảo mật vẫn đổ chuông.",
+  "from": "Từ",
+  "to": "Đến",
+  "saveFailed": "Không lưu được. Hãy kiểm tra kết nối và thử lại."
+}

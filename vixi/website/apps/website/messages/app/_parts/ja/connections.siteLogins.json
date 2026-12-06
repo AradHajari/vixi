@@ -1,0 +1,16 @@
+{
+  "manage": "サイトを管理",
+  "title": "保存済みのサイトログイン",
+  "description": "Vixi があなたの代わりにサインインできるサイトと、それぞれのサインイン方法です。",
+  "close": "閉じる",
+  "add": "サイトを追加",
+  "empty": "まだサイトがありません。追加するか、必要になったときに Vixi がログインの保存を提案します。",
+  "methodPassword": "パスワード",
+  "methodSocial": "{provider}でサインイン済み",
+  "methodBrowser": "ブラウザでサインイン済み",
+  "signInAgain": "もう一度サインイン",
+  "signInAgainPrompt": "{site} をブラウザで開いて、自分でサインインできるようにページを渡してください。",
+  "remove": "削除",
+  "removeLabel": "{site} を削除",
+  "removed": "{site} を削除しました"
+}

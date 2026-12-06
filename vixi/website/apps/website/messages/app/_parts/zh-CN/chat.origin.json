@@ -1,0 +1,19 @@
+{
+  "cloud": "Vixi 云端",
+  "computer": "电脑",
+  "runsOn": "在 {name} 上运行",
+  "online": "在线",
+  "offline": "离线",
+  "running": "运行中",
+  "runningOn": "正在 {name} 上运行",
+  "stop": "停止",
+  "busyElsewhere": "此对话已在 {name} 上运行，正在这里跟进。",
+  "fromDevice": "来自 {name}",
+  "fromThisDevice": "来自此设备",
+  "fromRemovedDevice": "来自已移除的设备",
+  "fromRemovedNamed": "来自 {name}（已移除）",
+  "removedName": "{name}（已移除）",
+  "removedHint": "曾在 {name} 上运行，该设备已从你的设备中移除",
+  "removedNotice": "{name} 已从你的设备中移除，Vixi 无法再在此聊天中使用它。",
+  "chooseComputer": "选择电脑"
+}

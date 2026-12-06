@@ -1,0 +1,12 @@
+{
+  "remove": "Remover",
+  "removeTitle": "Remover {name}?",
+  "removeBody": "Ele para na hora. Pareie de novo para usá-lo.",
+  "removed": "{name} removido",
+  "replaceIntro": "Ou substitua um computador que você não usa mais:",
+  "replace": "Substituir {name}",
+  "replaceTitle": "Substituir {name}?",
+  "replaceBody": "{name} para na hora. Pareie de novo para usá-lo.",
+  "replaced": "{old} removido. {name} está conectado.",
+  "limitWho": "{name} quer se conectar. Seu plano tem espaço para {count, plural, one {# computador} other {# computadores}}."
+}

@@ -1,0 +1,4 @@
+{
+  "toggle": "{count, plural, one {# äldre inloggning} other {# äldre inloggningar}}",
+  "detail": "Inte använda på 30 dagar. Fortfarande inloggade."
+}

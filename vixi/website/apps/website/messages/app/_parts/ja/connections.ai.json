@@ -1,0 +1,20 @@
+{
+  "title": "AI サブスクリプション",
+  "lead": "どのチャットからでも Claude、Codex、Cursor、OpenCode、Antigravity のプランを利用できます",
+  "connectedCount": "{total} 件中 {connected} 件接続済み",
+  "needsComputer": "コンピューターが必要",
+  "pairComputer": "コンピューターをペアリング",
+  "notInstalled": "未インストール",
+  "howInstall": "インストール方法",
+  "signInNeeded": "インストール済み、サインイン",
+  "connect": "接続",
+  "reconnect": "再接続",
+  "failed": "テスト失敗",
+  "off": "オフ",
+  "connectedVia": "接続済み · {how}",
+  "signedInUntested": "サインイン済み · {how} · 未テスト",
+  "viaPlan": "{plan} プラン",
+  "viaKey": "API キー",
+  "viaSubscription": "あなたのサブスクリプション",
+  "inConnections": "接続で開く"
+}

@@ -1,0 +1,73 @@
+{
+  "title": "Live",
+  "paneLabel": "Live screens",
+  "live": "Live",
+  "idle": "Idle",
+  "offline": "Offline",
+  "count": "{count, plural, one {# screen} other {# screens}}",
+  "fullscreen": "Full screen",
+  "exitFullscreen": "Exit full screen",
+  "allScreens": "All screens",
+  "focus": "Watch {name} large",
+  "pick": "Show {name}",
+  "agent": "Vixi",
+  "connecting": "Connecting to {name}…",
+  "waiting": "Waiting for Vixi",
+  "cloudBrowser": "Cloud browser",
+  "browserFallback": "Browser tab",
+  "screenOf": "Screen of {name}",
+  "state": {
+    "offlineTitle": "{name} is offline",
+    "offlineBody": "You’ll see its screen again as soon as it’s back online.",
+    "unsupportedTitle": "Live view isn’t available on {name}",
+    "unsupportedBody": "Update Vixi on that computer and allow Screen Recording to watch it here.",
+    "offTitle": "Live view is off on {name}",
+    "offBody": "Turn on Live view in Vixi’s settings on that computer to watch it here.",
+    "failedTitle": "Can’t see {name}’s screen yet",
+    "failedBody": "Vixi needs Screen Recording on that computer (Vixi AI > Computer > Permissions). Retrying…",
+    "recordingTitle": "Screen Recording is off for Vixi AI",
+    "recordingBody": "Allow Screen Recording for Vixi AI in System Settings > Privacy & Security."
+  },
+  "empty": {
+    "title": "Watch Vixi work",
+    "body": "Connect a computer to this chat from the device menu under the message box. Its screen shows here, live, whenever Vixi uses it.",
+    "cta": "Connect a computer",
+    "idleTitle": "Nothing to watch right now",
+    "idleBody": "Pages and screens show up here while Vixi works. Pages Vixi opens stay open for you."
+  },
+  "steer": {
+    "hint": "Take over to click and type in this browser yourself.",
+    "takeOver": "Take over",
+    "you": "You’re in control",
+    "handBack": "Hand back to Vixi",
+    "back": "Back",
+    "forward": "Forward",
+    "reload": "Reload",
+    "address": "Address",
+    "type": "Type into the page",
+    "send": "Type",
+    "enter": "Return",
+    "failed": "That didn’t go through. Try again.",
+    "leftOpen": "Vixi left this page open for you.",
+    "openPage": "Open page",
+    "computerHint": "Take over to pause Vixi and use this computer yourself.",
+    "showApp": "Show app",
+    "showAppNamed": "Show {app}"
+  },
+  "stale": {
+    "reconnecting": "Reconnecting…",
+    "lastSeenSeconds": "Last seen {n} s ago",
+    "lastSeen": "Last seen {when}"
+  },
+  "paused": {
+    "background": "Vixi’s tab is in the background in Safari. Showing the last view."
+  },
+  "kind": {
+    "browser": "Browser",
+    "computer": "Computer"
+  },
+  "cursor": {
+    "still": "Still working…",
+    "working": "Working…"
+  }
+}

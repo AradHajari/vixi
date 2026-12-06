@@ -26,6 +26,16 @@ Every link the apps, CLI, agent and installers ship to `tavix.dev` must be a sit
 | `/status`, `/privacy`, `/terms`, `/support` | Status, legal, support |
 | `/downloads`, `/download/{mac,windows,linux,ios,android}` | Downloads (direct asset links need the release version: `Vixi-<version>-mac-arm64.dmg`, `Vixi-<version>-linux-{x86_64,arm64}.AppImage`) |
 
+### Who serves `tavix.dev`
+
+Two containers share the host (`vixi/cloud/deploy/compose.hetzner.yaml`, Traefik path rules):
+
+- `website`, the original site (`vixi/website`, hermes-cloud `apps/website` as deployed until 2026-12-06), owns `tavix.dev` and `www.tavix.dev` (www redirects to the apex). Every path not listed below is its: the home page, `/pricing`, `/downloads`, `/docs` and its own guides (`/docs/<slug>` for each folder in `vixi/website/apps/website/app/[locale]/(site)/docs/`), `/status`, `/privacy`, `/terms`, `/support`, `/about`, the locale-prefixed pages, `/.well-known/*`.
+- `site` (`vixi/site`) serves only the paths the original site does not have: `/install.sh`, `/install.ps1`, `/install.cmd`, `/oauth/*`, `/download/*` (redirects to `/downloads`), `/og/*`, and every `/docs/` path that is not one of the original's own pages (the guides `getting-started`, `desktop`, `mobile`, `cloud`, `self-host`, `privacy-security`, the upstream reference such as `/docs/user-guide/messaging/telegram`, `/docs/llms.txt`). It also receives `/_next/static/*`; a file it doesn't have is fetched from `website` (`deploy/website/site-nginx.conf`).
+- Traefik itself answers: `/healthz` (the accounts app's `/api/health`) and `/models/healthz` (LiteLLM's liveliness) for the original status page; `/files/vixi-ai-{mac.zip,windows-setup.exe,linux.AppImage,linux.deb}` and `/files/vixi-ai.apk` (the original download buttons) with redirects to the release assets on GitHub (`VIXI_DESKTOP_VERSION`); `/signin`, `/signup`, `/login` and `/app/*` (the old web app) with redirects to `app.tavix.dev`.
+
+A new page in `vixi/website` whose path the `site` rule also matches (a new `/docs/<slug>`) needs its slug added to the rule's exception list.
+
 ### Releases
 
 Vixi's source and releases are `github.com/AradHajari/vixi` (issues, releases, `git clone`). Source updates (`hermes update`, `hermes_cli/source_releases.py`) resolve stable from that repository's latest GitHub release and `main` from its branch. There is no channel feed (upstream's R2 records) yet: other channels report that none is published.
@@ -68,6 +78,18 @@ Session cookie, or a `Bearer` OAuth access token from the issuer, unless marked 
 | POST | `/api/internal/push` | **Instance token auth.** `{ title, body, url?, category? }`; sends to the owner's devices. `url` (an agent URL, an agent path such as `/sessions/42`, or a `vixi://` link) is delivered as a top-level custom key `url` in the APNs payload and in the FCM `data` map; the apps open it on tap |
 | GET | `/api/internal/usage` | **Instance token auth.** Plan allowance and spend for the owner |
 | POST | `/api/stripe/webhook` | Stripe signature auth |
+| GET | `/api/shares` | Session, `Bearer` access token, **or instance token**. The owner's share links, newest first (`?sessionId=` narrows to one chat): `{ shares: Share[] }` |
+| POST | `/api/shares` | Same auth. `{ kind: "chat", chat: ChatSnapshot, title?, sessionId?, expiresInDays? }` or `{ kind: "file", file: { name, mime, data (base64, ≤ 25 MB) }, title?, sessionId?, expiresInDays? }` → 201 `Share`. `expiresInDays` is 1, 7, 30 or null (no expiry). 409 `too_many_shares` (500 active), 413 `too_large` (chat 5 MB), 503 `shares_unavailable` (no storage configured) |
+| DELETE | `/api/shares/:id` | Same auth. Revoke: the link stops working and the stored copy is deleted; idempotent, 204. Another user's id is a 404 |
+
+## Share links
+
+Public, read-only copies of a chat or a file at `https://app.tavix.dev/s/<token>`, rendered by the accounts service in the Vixi look (`/s/<token>/raw` serves a file's bytes: images, PDF and plain text inline, everything else as a download, never HTML or SVG). No account is needed to read one. The token is 43 base64url characters, `HMAC(secret, "share:" + id)` with the secret derived from `VIXI_ENCRYPTION_KEY`; only its SHA-256 is stored. The owner lists and revokes links at `/links` on the accounts host and in the apps' Share dialogs.
+
+- **Who uploads.** The agent that owns the chat or file: a cloud agent with its instance token, a local agent with its signed-in Vixi account's access token. The desktop, web app and mobile app ask their agent through `/api/vixi/shares` (`GET`, `POST /chat {session_id, title?, expires_in_days?}`, `POST /file {name, data_url, session_id?, expires_in_days?}`, `DELETE /:id`); no Vixi credential reaches them.
+- **ChatSnapshot v1.** `{ v: 1, title, model?, startedAt?, messages: [{ role: "user"|"assistant", text, at?, tools?: string[] }] }`: the visible conversation as it is at share time. Tool arguments and output, reasoning, system rows and attachments are never included; `tools` names the tools a reply used. Every text is redacted on the agent (`redact_for_egress`: credential shapes, registered vault values, secret-source values, URL credentials) before upload.
+- **Share** (API response): `{ id, kind, url, title, mime, size, sessionId, source: "desktop"|"cloud"|"web", state: "active"|"expired"|"revoked", createdAt, expiresAt, revokedAt, opens, lastOpenedAt }`.
+- **Storage.** An R2 bucket (`R2_ENDPOINT`, `R2_SHARES_BUCKET`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`), else a directory (`VIXI_SHARES_DIR`, the `vixi-shares` volume). Deleting the account deletes the stored copies.
 
 ### App connections (the agent's connector broker)
 

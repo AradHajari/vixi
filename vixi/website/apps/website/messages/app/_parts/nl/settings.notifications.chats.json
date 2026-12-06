@@ -1,0 +1,12 @@
+{
+  "all": "Chatmeldingen",
+  "allHint": "Voor chats, op elk apparaat waar meldingen aan staan. Een werkruimte, project of losse chat kan dit in het eigen menu wijzigen.",
+  "allHintOverrides": "Sommige werkruimtes, projecten of chats hebben een eigen instelling, die voorgaat.",
+  "done": "Klaar",
+  "doneHint": "Een chat is klaar of gestopt met een fout.",
+  "question": "Vragen",
+  "questionHint": "Een chat heeft een vraag voor je.",
+  "approval": "Wacht op je OK",
+  "approvalHint": "Een chat wacht op je toestemming om door te gaan.",
+  "saveFailed": "Opslaan mislukt. Controleer je verbinding en probeer het opnieuw."
+}

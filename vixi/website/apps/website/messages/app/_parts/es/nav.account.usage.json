@@ -1,0 +1,12 @@
+{
+  "title": "Uso",
+  "window5h": "5 horas",
+  "window7d": "7 días",
+  "window30d": "30 días",
+  "windowDay": "hoy",
+  "windowOther": "límite",
+  "notReported": "No reportado",
+  "used": "{pct}% del límite de {window} usado",
+  "resetsIn": "se reinicia en {when}",
+  "resetsAt": "se reinicia {when}"
+}

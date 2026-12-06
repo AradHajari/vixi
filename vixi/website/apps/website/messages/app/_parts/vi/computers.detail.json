@@ -1,0 +1,12 @@
+{
+  "offline": "{name} đang ngủ hoặc chưa kết nối. Hãy đánh thức hoặc mở ứng dụng Vixi AI trên máy đó.",
+  "online": "{name} đã kết nối. Cập nhật ứng dụng Vixi AI trên máy đó để điều khiển từ đây.",
+  "stopped": "Điều khiển đã dừng. Bật lại trong ứng dụng Vixi AI trên Mac.",
+  "not_set_up": "Mở ứng dụng Vixi AI trên Mac và hoàn tất thiết lập điều khiển máy tính.",
+  "needs_permission": "macOS vẫn cần: {missing}. Mở Vixi AI > Computer trên Mac.",
+  "no_apps": "Chọn các ứng dụng Vixi được dùng trong Vixi AI > Computer trên Mac.",
+  "files_only": "{platform} này có thể chạy tệp và lệnh; điều khiển màn hình chưa có trên {system}.",
+  "ready_asks": "Vixi hỏi trước mỗi thao tác. Bạn có thể duyệt từ bất kỳ thiết bị nào của mình.",
+  "ready_auto": "Phê duyệt đang tắt trên Mac này: Vixi hành động mà không hỏi.",
+  "files_only_app": "Máy Mac này có thể chạy tệp và lệnh. Điều khiển màn hình cần ứng dụng Vixi AI."
+}

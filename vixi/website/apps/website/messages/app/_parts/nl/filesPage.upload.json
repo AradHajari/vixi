@@ -1,0 +1,5 @@
+{
+  "progress": "{done} van {total} uploaden",
+  "done": "{count} bestanden geüpload",
+  "failed": "{count} bestanden zijn niet geüpload."
+}

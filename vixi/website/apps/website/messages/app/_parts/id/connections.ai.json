@@ -1,0 +1,20 @@
+{
+  "title": "Langganan AI",
+  "lead": "Gunakan paket Claude, Codex, Cursor, OpenCode, dan Antigravity dari obrolan mana pun",
+  "connectedCount": "{connected} dari {total} terhubung",
+  "needsComputer": "Perlu komputer",
+  "pairComputer": "Pasangkan komputer",
+  "notInstalled": "Belum terpasang",
+  "howInstall": "Cara memasang",
+  "signInNeeded": "Terpasang, masuk",
+  "connect": "Hubungkan",
+  "reconnect": "Hubungkan ulang",
+  "failed": "Pengujian gagal",
+  "off": "Nonaktif",
+  "connectedVia": "Terhubung · {how}",
+  "signedInUntested": "Sudah masuk · {how} · belum diuji",
+  "viaPlan": "Paket {plan}",
+  "viaKey": "Kunci API",
+  "viaSubscription": "Langganan Anda",
+  "inConnections": "Buka di Koneksi"
+}

@@ -1,0 +1,9 @@
+{
+  "money": "Dépenser de l’argent attend toujours ta réponse.",
+  "org": "Règles de ton organisation : toi seul peux répondre.",
+  "guardian": "Le contrôle de sécurité l’a signalé, il attend donc ta réponse.",
+  "password": "Taper un mot de passe attend toujours ta réponse.",
+  "delete": "Supprimer définitivement attend toujours ta réponse.",
+  "other": "Ceci a besoin de ton accord, il attend donc ta réponse.",
+  "instructions": "Modifie les instructions de Vixi, il faut donc ta réponse."
+}

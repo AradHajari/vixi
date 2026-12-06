@@ -1,0 +1,12 @@
+{
+  "offline": "{name} śpi lub nie jest połączony. Wybudź go albo otwórz na nim aplikację Vixi AI.",
+  "online": "{name} jest połączony. Zaktualizuj na nim aplikację Vixi AI, aby sterować nim stąd.",
+  "stopped": "Sterowanie jest zatrzymane. Włącz je ponownie w aplikacji Vixi AI na Macu.",
+  "not_set_up": "Otwórz aplikację Vixi AI na Macu i dokończ konfigurację sterowania komputerem.",
+  "needs_permission": "macOS nadal potrzebuje: {missing}. Otwórz Vixi AI > Computer na Macu.",
+  "no_apps": "Wybierz w Vixi AI > Computer na Macu, z których aplikacji Vixi może korzystać.",
+  "files_only": "Ten {platform} może uruchamiać pliki i polecenia; sterowanie ekranem nie jest jeszcze dostępne w {system}.",
+  "ready_asks": "Vixi pyta przed każdą czynnością. Możesz zatwierdzać na dowolnym ze swoich urządzeń.",
+  "ready_auto": "Zatwierdzanie jest wyłączone na tym Macu: Vixi działa bez pytania.",
+  "files_only_app": "Ten Mac może uruchamiać pliki i polecenia. Sterowanie ekranem wymaga aplikacji Vixi AI."
+}

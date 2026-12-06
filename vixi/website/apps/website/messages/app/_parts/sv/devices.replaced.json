@@ -1,0 +1,4 @@
+{
+  "toggle": "{count, plural, one {# ersatt anslutning} other {# ersatta anslutningar}}",
+  "by": "Ersatt av {name}"
+}

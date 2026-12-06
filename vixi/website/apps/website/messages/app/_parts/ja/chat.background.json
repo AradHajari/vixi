@@ -1,0 +1,16 @@
+{
+  "running": "{count, plural, other {バックグラウンドで # 件実行中}}",
+  "listLabel": "バックグラウンドで実行中",
+  "unnamed": "バックグラウンドのタスク",
+  "stop": "停止",
+  "stopTitle": "このタスクを停止",
+  "stopping": "停止中…",
+  "stopFailed": "停止できませんでした。もう一度お試しください。",
+  "finished": "{count, plural, other {バックグラウンドで # 件完了}}",
+  "ok": "完了",
+  "failed": "失敗 (終了コード {code})",
+  "stopped": "停止済み",
+  "stoppedByYou": "あなたが停止",
+  "stoppedByVixi": "Vixiが停止",
+  "onComputer": "お使いのコンピュータ上"
+}

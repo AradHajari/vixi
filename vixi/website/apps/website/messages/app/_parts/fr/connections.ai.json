@@ -1,0 +1,20 @@
+{
+  "title": "Abonnements IA",
+  "lead": "Utilisez vos forfaits Claude, Codex, Cursor, OpenCode et Antigravity depuis n'importe quel chat",
+  "connectedCount": "{connected} sur {total} connectés",
+  "needsComputer": "Nécessite un ordinateur",
+  "pairComputer": "Associer un ordinateur",
+  "notInstalled": "Non installé",
+  "howInstall": "Comment installer",
+  "signInNeeded": "Installé, connectez-vous",
+  "connect": "Connecter",
+  "reconnect": "Reconnecter",
+  "failed": "Échec du test",
+  "off": "Désactivé",
+  "connectedVia": "Connecté · {how}",
+  "signedInUntested": "Connecté · {how} · non testé",
+  "viaPlan": "Forfait {plan}",
+  "viaKey": "Clé API",
+  "viaSubscription": "Votre abonnement",
+  "inConnections": "Ouvrir dans Connexions"
+}

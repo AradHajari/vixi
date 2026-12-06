@@ -1,0 +1,17 @@
+{
+  "titleScreen": "此页面出了点问题",
+  "titleApp": "出了点问题",
+  "bodyScreen": "Vixi AI 的其他部分仍可正常使用。请重试，或报告给我们以便修复。",
+  "bodyApp": "Vixi AI 遇到了问题。请重试，或报告给我们以便修复。",
+  "retry": "重试",
+  "reload": "重新加载 Vixi AI",
+  "retryFailed": "还是不行。重新加载 Vixi AI 通常可以解决。",
+  "report": "报告",
+  "sending": "正在发送…",
+  "sent": "谢谢，我们已收到报告。",
+  "sendFailed": "无法发送报告。请复制详细信息，或通过电子邮件发给我们。",
+  "copy": "复制详细信息",
+  "copied": "已复制",
+  "email": "改用电子邮件",
+  "details": "错误详情"
+}

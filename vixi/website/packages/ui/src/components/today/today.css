@@ -1,0 +1,23 @@
+/* Today panel (today-panel.tsx): agenda + tasks beside the calendar, full screen on phones. The panel's own layout only:
+   the rows, their editor, the sections and the add field are the Tasks page's (components/tasks/tasks.css), which take
+   the panel's gutter through --tk-g. Controls, radii, depth and motion come from styles/system.css. */
+.td-panel { --td-g: 20px; --tk-g: var(--td-g); --tk-m: 8px; position: relative; display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; background: var(--bg); }
+.td-panel[data-full] { --td-g: 16px; }
+.td-head { display: flex; align-items: center; gap: 4px; padding: 16px calc(var(--td-g) - 8px) 12px var(--td-g); }
+.td-head > .btn { margin-inline-end: 4px; }
+.td-title { font-family: var(--font-display); font-size: var(--fs-20); line-height: 26px; font-weight: 650; letter-spacing: -0.02em; }
+.td-date { font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
+.td-menu { top: 100%; bottom: auto; margin: 6px 0 0; transform-origin: top right; }
+[dir="rtl"] .td-menu { transform-origin: top left; }
+
+/* List filter: one row that scrolls sideways; the far edge fades instead of cutting a chip in half. */
+.td-lists {
+  display: flex; flex: none; gap: 6px; overflow-x: auto; padding: 0 var(--td-g) 12px; scrollbar-width: none; scroll-padding-inline: var(--td-g);
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--td-g), #000 calc(100% - 40px), transparent 100%);
+}
+.td-lists::-webkit-scrollbar { display: none; }
+.td-add { flex: none; margin: 0 var(--td-g) 4px; }
+
+.td-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 96px; }
+/* The whole list lives on its own page too: a quiet way there under the last row. */
+.td-more { display: flex; margin: 16px calc(var(--td-g) - 10px) 0; }

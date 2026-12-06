@@ -1,0 +1,73 @@
+{
+  "title": "En direct",
+  "paneLabel": "Écrans en direct",
+  "live": "En direct",
+  "idle": "Inactif",
+  "offline": "Hors ligne",
+  "count": "{count, plural, one {# écran} other {# écrans}}",
+  "fullscreen": "Plein écran",
+  "exitFullscreen": "Quitter le plein écran",
+  "allScreens": "Tous les écrans",
+  "focus": "Agrandir {name}",
+  "pick": "Afficher {name}",
+  "agent": "Vixi",
+  "connecting": "Connexion à {name}…",
+  "waiting": "En attente de Vixi",
+  "cloudBrowser": "Navigateur cloud",
+  "browserFallback": "Onglet du navigateur",
+  "screenOf": "Écran de {name}",
+  "state": {
+    "offlineTitle": "{name} est hors ligne",
+    "offlineBody": "Son écran réapparaîtra dès qu’il sera de nouveau en ligne.",
+    "unsupportedTitle": "La vue en direct n’est pas disponible sur {name}",
+    "unsupportedBody": "Mettez Vixi à jour sur cet ordinateur et autorisez l’enregistrement d’écran pour le regarder ici.",
+    "offTitle": "La vue en direct est désactivée sur {name}",
+    "offBody": "Activez la vue en direct dans les réglages de Vixi sur cet ordinateur pour le regarder ici.",
+    "failedTitle": "Impossible de voir l’écran de {name} pour l’instant",
+    "failedBody": "Vixi a besoin de l’enregistrement d’écran sur cet ordinateur (Vixi AI > Ordinateur > Autorisations). Nouvelle tentative…",
+    "recordingTitle": "L’enregistrement de l’écran est désactivé pour Vixi AI",
+    "recordingBody": "Autorisez l’enregistrement de l’écran pour Vixi AI dans Réglages Système > Confidentialité et sécurité."
+  },
+  "empty": {
+    "title": "Regardez Vixi travailler",
+    "body": "Connectez un ordinateur à cette conversation depuis le menu des appareils sous la zone de message. Son écran s’affiche ici, en direct, dès que Vixi l’utilise.",
+    "cta": "Connecter un ordinateur",
+    "idleTitle": "Rien à regarder pour le moment",
+    "idleBody": "Les pages et écrans s’affichent ici pendant que Vixi travaille. Les pages ouvertes par Vixi restent ouvertes pour vous."
+  },
+  "steer": {
+    "hint": "Prenez la main pour cliquer et écrire dans ce navigateur vous-même.",
+    "takeOver": "Prendre la main",
+    "you": "Vous avez la main",
+    "handBack": "Rendre la main à Vixi",
+    "back": "Retour",
+    "forward": "Avancer",
+    "reload": "Actualiser",
+    "address": "Adresse",
+    "type": "Saisir dans la page",
+    "send": "Saisir",
+    "enter": "Entrée",
+    "failed": "Ça n’a pas abouti. Réessayez.",
+    "leftOpen": "Vixi a laissé cette page ouverte pour vous.",
+    "openPage": "Ouvrir la page",
+    "computerHint": "Prenez la main pour mettre Vixi en pause et utiliser cet ordinateur vous-même.",
+    "showApp": "Afficher l’app",
+    "showAppNamed": "Afficher {app}"
+  },
+  "stale": {
+    "reconnecting": "Reconnexion…",
+    "lastSeenSeconds": "Vu il y a {n} s",
+    "lastSeen": "Vu {when}"
+  },
+  "paused": {
+    "background": "L’onglet de Vixi est en arrière-plan dans Safari. Dernière vue affichée."
+  },
+  "kind": {
+    "browser": "Navigateur",
+    "computer": "Ordinateur"
+  },
+  "cursor": {
+    "still": "Toujours en cours…",
+    "working": "Travail en cours…"
+  }
+}

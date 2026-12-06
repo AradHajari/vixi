@@ -1,0 +1,22 @@
+{
+  "sortBy": "{column} के अनुसार क्रमबद्ध करें",
+  "sortedAsc": "{column} के अनुसार आरोही क्रम में",
+  "sortedDesc": "{column} के अनुसार अवरोही क्रम में",
+  "copyTable": "तालिका कॉपी करें",
+  "downloadCsv": "CSV डाउनलोड करें",
+  "diagram": "आरेख",
+  "diagramAria": "आरेख। ज़ूम करने के लिए प्लस और माइनस का उपयोग करें।",
+  "drawingDiagram": "आरेख बनाया जा रहा है",
+  "diagramError": "यह आरेख नहीं बन सका, इसलिए उसका स्रोत दिखाया गया है।",
+  "zoomIn": "ज़ूम इन",
+  "zoomOut": "ज़ूम आउट",
+  "resetZoom": "ज़ूम रीसेट करें",
+  "downloadSvg": "SVG डाउनलोड करें",
+  "downloadPng": "PNG डाउनलोड करें",
+  "showSource": "स्रोत दिखाएँ",
+  "hideSource": "स्रोत छिपाएँ",
+  "imageCopied": "छवि कॉपी हो गई",
+  "imageDownloaded": "छवि सहेजी गई",
+  "imageFailed": "छवि नहीं बन सकी",
+  "loadImage": "छवि लोड करें"
+}

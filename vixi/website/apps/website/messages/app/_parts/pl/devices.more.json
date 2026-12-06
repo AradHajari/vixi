@@ -1,0 +1,11 @@
+{
+  "activeNow": "teraz",
+  "online": "Online",
+  "offline": "Offline",
+  "offlineSeen": "Offline · ostatnio {when}",
+  "renameTaken": "Inne z twoich urządzeń nazywa się już {name}. Wybierz inną nazwę.",
+  "everywhereConfirm": "Wylogować się z Vixi AI na wszystkich urządzeniach, także na tym? Twoje komputery i rozszerzenia przeglądarki też się zatrzymają i trzeba będzie sparować je ponownie.",
+  "rowMetaNew": "{platform} · dodano {added}",
+  "loadFailed": "Nie można teraz wczytać Twoich urządzeń.",
+  "tryAgain": "Spróbuj ponownie"
+}

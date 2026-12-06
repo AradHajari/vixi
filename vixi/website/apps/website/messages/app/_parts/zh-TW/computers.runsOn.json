@@ -1,0 +1,20 @@
+{
+  "line": "Vixi 執行於：{where}",
+  "cloud": "雲端",
+  "aComputer": "一台電腦",
+  "prefer": "優先使用這台電腦",
+  "preferDone": "Vixi 將優先使用這台電腦",
+  "reason": {
+    "best": "你開著的電腦中最合適的一台",
+    "keep": "已經在那裡執行",
+    "hysteresis": "已經在那裡執行",
+    "legacy_holder": "已經在那裡執行",
+    "busy": "那裡有工作正在執行，結束後再移轉",
+    "preferred": "你設定了優先使用這台電腦",
+    "on_ac": "已接上電源",
+    "holder_ineligible": "上一台電腦已無法執行",
+    "no_eligible": "你的電腦目前都無法執行",
+    "handoff": "正在移轉到更合適的電腦",
+    "other": "自動選擇"
+  }
+}

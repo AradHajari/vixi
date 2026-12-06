@@ -1,0 +1,5 @@
+{
+  "steps": "{count, plural, one {# passaggio di configurazione} other {# passaggi di configurazione}}",
+  "show": "Mostra i passaggi di configurazione",
+  "hide": "Nascondi i passaggi di configurazione"
+}

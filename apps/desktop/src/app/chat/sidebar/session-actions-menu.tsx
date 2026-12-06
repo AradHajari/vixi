@@ -81,6 +81,8 @@ import { ackStoredSessionId } from '@/store/session-unread'
 import { $sessionListSpansProfiles } from '@/store/shell-policy'
 import { usePortalShell } from '@/store/shell-variant'
 import { canOpenSessionInTerminal, canOpenSessionWindow, openSessionInTerminal } from '@/store/windows'
+import { VIXI_SHARE_COPY } from '@/vixi/copy'
+import { ShareDialog } from '@/vixi/share-dialog'
 
 import type { SessionTitleResponse } from '../../types'
 
@@ -510,6 +512,7 @@ function useSessionActions({
   // the project menu's appearance-popover guard.
   const suppressCloseFocusRef = useRef(false)
   const [deleteOpen, setDeleteOpen] = useState(false)
+  const [shareOpen, setShareOpen] = useState(false)
   const tiles = useStore($sessionTiles)
   const selectedStoredSessionId = useStore($selectedStoredSessionId)
   const isRemote = useStore($connection)?.mode === 'remote'
@@ -661,6 +664,17 @@ function useSessionActions({
       onSelect: () => {
         triggerHaptic('selection')
         void exportSession(sessionId, { profile: actionScope.profile, title })
+      }
+    }),
+    // Vixi: a public read-only link to a snapshot of the chat (vixi/UPSTREAM-EDITS.md).
+    spec({
+      disabled: !sessionId,
+      icon: 'link',
+      label: VIXI_SHARE_COPY.menuItem,
+      onSelect: () => {
+        triggerHaptic('selection')
+        suppressCloseFocusRef.current = true
+        setShareOpen(true)
       }
     })
   ]
@@ -873,7 +887,15 @@ function useSessionActions({
     />
   )
 
-  return { deleteDialog, onCloseAutoFocus, renameDialog, renderItems }
+  const shareDialog = (
+    <ShareDialog
+      onOpenChange={setShareOpen}
+      open={shareOpen}
+      target={{ kind: 'chat', scope: actionScope.profile, sessionId, title }}
+    />
+  )
+
+  return { deleteDialog, onCloseAutoFocus, renameDialog, renderItems, shareDialog }
 }
 
 interface DeleteSessionDialogProps {
@@ -926,7 +948,7 @@ export function SessionActionsMenu({
   ...actions
 }: SessionActionsMenuProps) {
   const { t } = useI18n()
-  const { deleteDialog, onCloseAutoFocus, renameDialog, renderItems } = useSessionActions(actions)
+  const { deleteDialog, onCloseAutoFocus, renameDialog, renderItems, shareDialog } = useSessionActions(actions)
   const menuWidth = SESSION_MENU_WIDTH[usePortalShell() ? 'portal' : 'classic']
 
   return (
@@ -945,6 +967,7 @@ export function SessionActionsMenu({
       </ActionsMenu>
       {renameDialog}
       {deleteDialog}
+      {shareDialog}
     </>
   )
 }
@@ -955,7 +978,7 @@ interface SessionContextMenuProps extends SessionActions {
 
 export function SessionContextMenu({ children, ...actions }: SessionContextMenuProps) {
   const { t } = useI18n()
-  const { deleteDialog, onCloseAutoFocus, renameDialog, renderItems } = useSessionActions(actions)
+  const { deleteDialog, onCloseAutoFocus, renameDialog, renderItems, shareDialog } = useSessionActions(actions)
   const menuWidth = SESSION_MENU_WIDTH[usePortalShell() ? 'portal' : 'classic']
 
   return (
@@ -970,6 +993,7 @@ export function SessionContextMenu({ children, ...actions }: SessionContextMenuP
       </ActionsContextMenu>
       {renameDialog}
       {deleteDialog}
+      {shareDialog}
     </>
   )
 }

@@ -1,0 +1,16 @@
+{
+  "running": "{count, plural, other {# tác vụ đang chạy nền}}",
+  "listLabel": "Đang chạy nền",
+  "unnamed": "Một tác vụ nền",
+  "stop": "Dừng",
+  "stopTitle": "Dừng tác vụ này",
+  "stopping": "Đang dừng…",
+  "stopFailed": "Không dừng được. Hãy thử lại.",
+  "finished": "{count, plural, other {# tác vụ nền đã xong}}",
+  "ok": "Xong",
+  "failed": "Thất bại (mã thoát {code})",
+  "stopped": "Đã dừng",
+  "stoppedByYou": "Bạn đã dừng",
+  "stoppedByVixi": "Vixi đã dừng",
+  "onComputer": "trên máy tính của bạn"
+}

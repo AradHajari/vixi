@@ -1,0 +1,12 @@
+{
+  "title": "Verbruik",
+  "window5h": "5 uur",
+  "window7d": "7 dagen",
+  "window30d": "30 dagen",
+  "windowDay": "vandaag",
+  "windowOther": "limiet",
+  "notReported": "Niet gemeld",
+  "used": "{pct}% van de {window}-limiet verbruikt",
+  "resetsIn": "reset over {when}",
+  "resetsAt": "reset {when}"
+}

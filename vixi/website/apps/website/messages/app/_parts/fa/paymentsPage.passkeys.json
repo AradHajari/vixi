@@ -1,0 +1,17 @@
+{
+  "title": "Passkey",
+  "description": "با passkey وارد شوید و هر پرداخت را تأیید کنید: با اثر انگشت، چهره یا قفل صفحه.",
+  "add": "افزودن passkey",
+  "added": "passkey اضافه شد",
+  "removed": "passkey برداشته شد",
+  "emptyTitle": "هنوز passkeyی نیست",
+  "emptyBody": "اولین بار که پرداختی را تأیید کنید از شما خواسته می‌شود یکی بسازید.",
+  "listLabel": "passkeyهای شما",
+  "rowSub": "افزوده در {added} · آخرین استفاده {used}",
+  "removeLabel": "برداشتن passkey {name}",
+  "removeTitle": "این passkey برداشته شود؟",
+  "removeDescription": "دیگر نمی‌توانید با آن پرداخت را تأیید کنید. آن را از مرورگر یا مدیر رمزتان هم بردارید.",
+  "confirmRemoveTitle": "تأیید کنید که خودتان هستید",
+  "confirmRemoveDescription": "برای امنیت شما، حذف passkey به یک تأیید سریع نیاز دارد که خودتان هستید. پایین تأیید کنید؛ از حساب خارج نمی‌شوید.",
+  "confirmRemoveSignIn": "برای امنیت شما، حذف passkey به ورود تازه نیاز دارد. دوباره وارد شوید، سپس آن را حذف کنید."
+}

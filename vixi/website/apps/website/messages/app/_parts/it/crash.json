@@ -1,0 +1,17 @@
+{
+  "titleScreen": "Qualcosa è andato storto in questa schermata",
+  "titleApp": "Qualcosa è andato storto",
+  "bodyScreen": "Il resto di Vixi AI funziona ancora. Riprova o segnalalo, così possiamo correggerlo.",
+  "bodyApp": "Vixi AI ha avuto un problema. Riprova o segnalalo, così possiamo correggerlo.",
+  "retry": "Riprova",
+  "reload": "Ricarica Vixi AI",
+  "retryFailed": "Non ha funzionato. Di solito ricaricare Vixi AI risolve.",
+  "report": "Segnala",
+  "sending": "Invio…",
+  "sent": "Grazie. Abbiamo ricevuto la segnalazione.",
+  "sendFailed": "Impossibile inviare la segnalazione. Copia i dettagli o inviaceli via email.",
+  "copy": "Copia dettagli",
+  "copied": "Copiato",
+  "email": "Invia via email",
+  "details": "Dettagli dell’errore"
+}

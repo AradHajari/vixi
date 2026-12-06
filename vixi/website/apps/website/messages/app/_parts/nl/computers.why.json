@@ -1,0 +1,12 @@
+{
+  "needs_app": "Kan Vixi niet uitvoeren: de Vixi AI-app is nodig.",
+  "no_sandbox": "Kan Vixi niet uitvoeren: deze computer heeft geen sandbox.",
+  "disabled": "Kan Vixi niet uitvoeren: uitgezet in de instellingen.",
+  "stale": "Kan Vixi nu niet uitvoeren: de gegevens zijn verouderd.",
+  "low_battery": "Kan Vixi nu niet uitvoeren: de batterij is bijna leeg.",
+  "thermal": "Kan Vixi nu niet uitvoeren: hij is te warm.",
+  "crash_loop": "Kan Vixi nu niet uitvoeren: hij stopte steeds. Straks een nieuwe poging.",
+  "other": "Kan Vixi nu niet uitvoeren.",
+  "empty": "Vixi draait in de cloud. Koppel een computer om Vixi daar te laten draaien.",
+  "allOffline": "Vixi draait in de cloud zolang je computers offline zijn."
+}

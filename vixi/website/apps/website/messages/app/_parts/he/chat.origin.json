@@ -1,0 +1,19 @@
+{
+  "cloud": "הענן של Vixi",
+  "computer": "מחשב",
+  "runsOn": "פועל על {name}",
+  "online": "מחובר",
+  "offline": "לא מחובר",
+  "running": "פועל",
+  "runningOn": "פועל על {name}",
+  "stop": "עצירה",
+  "busyElsewhere": "הצ׳אט הזה כבר פועל על {name}. עוקבים אחריו כאן.",
+  "fromDevice": "מ־{name}",
+  "fromThisDevice": "מהמכשיר הזה",
+  "fromRemovedDevice": "ממכשיר שהוסר",
+  "fromRemovedNamed": "מ־{name} (הוסר)",
+  "removedName": "{name} (הוסר)",
+  "removedHint": "רץ על {name}, שהוסר מהמכשירים שלך",
+  "removedNotice": "{name} הוסר מהמכשירים שלך, ולכן Vixi לא יכול להשתמש בו יותר בצ׳אט הזה.",
+  "chooseComputer": "בחירת מחשב"
+}

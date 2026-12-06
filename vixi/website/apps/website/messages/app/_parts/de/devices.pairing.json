@@ -1,0 +1,12 @@
+{
+  "remove": "Entfernen",
+  "removeTitle": "{name} entfernen?",
+  "removeBody": "Es stoppt sofort. Kopple es erneut, um es zu nutzen.",
+  "removed": "{name} entfernt",
+  "replaceIntro": "Oder ersetze einen Computer, den du nicht mehr nutzt:",
+  "replace": "{name} ersetzen",
+  "replaceTitle": "{name} ersetzen?",
+  "replaceBody": "{name} stoppt sofort. Kopple ihn erneut, um ihn zu nutzen.",
+  "replaced": "{old} entfernt. {name} ist verbunden.",
+  "limitWho": "{name} möchte sich verbinden. Dein Tarif hat Platz für {count, plural, one {# Computer} other {# Computer}}."
+}

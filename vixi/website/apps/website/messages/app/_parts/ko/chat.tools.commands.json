@@ -1,0 +1,6 @@
+{
+  "line": "{count, plural, other {# 명령}}",
+  "show": "명령 보기",
+  "hide": "명령 숨기기",
+  "ran": "{count, plural, other {명령 #개 실행}}"
+}

@@ -1,0 +1,5 @@
+{
+  "alreadyConnected": "Questo computer è già connesso come {name}.",
+  "maybeConnected": "Se questo computer è {name}, è già connesso. Non serve altro.",
+  "limit": "Il tuo piano include un computer. Passa a un piano superiore per aggiungerne un altro."
+}

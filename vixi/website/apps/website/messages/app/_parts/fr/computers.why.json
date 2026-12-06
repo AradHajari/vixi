@@ -1,0 +1,12 @@
+{
+  "needs_app": "Ne peut pas exécuter Vixi : l’app Vixi AI est nécessaire.",
+  "no_sandbox": "Ne peut pas exécuter Vixi : pas de bac à sable sur cet ordinateur.",
+  "disabled": "Ne peut pas exécuter Vixi : désactivé dans ses réglages.",
+  "stale": "Ne peut pas exécuter Vixi pour l’instant : ses informations sont périmées.",
+  "low_battery": "Ne peut pas exécuter Vixi pour l’instant : la batterie est faible.",
+  "thermal": "Ne peut pas exécuter Vixi pour l’instant : il est trop chaud.",
+  "crash_loop": "Ne peut pas exécuter Vixi pour l’instant : il s’arrêtait sans cesse. Nouvel essai bientôt.",
+  "other": "Ne peut pas exécuter Vixi pour l’instant.",
+  "empty": "Vixi fonctionne dans le cloud. Connectez un ordinateur pour l’y exécuter.",
+  "allOffline": "Vixi fonctionne dans le cloud tant que vos ordinateurs sont hors ligne."
+}

@@ -1,0 +1,9 @@
+{
+  "name": "@hermes/evals",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "smoke": "tsx api/smoke.ts", "typecheck": "tsc --noEmit" },
+  "dependencies": { "@hermes/client": "workspace:*", "@hermes/protocol": "workspace:*", "ws": "^8.18.3" },
+  "devDependencies": { "tsx": "^4.20.6", "typescript": "^5.9.3", "@types/node": "^22.18.0", "@types/ws": "^8.18.1" }
+}

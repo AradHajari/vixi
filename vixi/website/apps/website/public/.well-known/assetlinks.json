@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "dev.tavix.app",
+      "sha256_cert_fingerprints": [
+        "40:35:2D:FD:C3:D9:70:45:5C:D2:31:AC:98:89:83:FF:F1:08:C1:69:25:BF:F7:E3:3F:28:ED:7F:BF:B4:92:7E"
+      ]
+    }
+  }
+]

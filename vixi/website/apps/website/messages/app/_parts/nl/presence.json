@@ -1,0 +1,6 @@
+{
+  "online": "Online",
+  "working": "Bezig",
+  "offline": "Offline",
+  "offlineSince": "Offline · laatst gezien {when}"
+}

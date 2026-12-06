@@ -1,0 +1,15 @@
+{
+  "summarized": "Pesan sebelumnya diringkas",
+  "continued": "Lanjutan dari chat sebelumnya",
+  "showSummary": "Tampilkan apa yang disimpan Vixi dari pesan sebelumnya",
+  "hideSummary": "Sembunyikan ringkasan",
+  "note": "Vixi sekarang bekerja dari ringkasan ini. Pesan di atas tetap ada di sini untukmu.",
+  "continuedNote": "Chat ini dimulai dengan ringkasan dari chat sebelumnya ini.",
+  "fallback": "Kali ini lebih singkat dari biasanya.",
+  "summarizing": "Meringkas pesan sebelumnya…",
+  "full": "Chat ini terlalu panjang untuk dilanjutkan Vixi, bahkan setelah diringkas. Lanjutkan di chat baru: chat itu dimulai dengan ringkasan chat ini, dan chat ini tetap seperti sekarang.",
+  "continueNew": "Lanjutkan di chat baru",
+  "continuedTitle": "{title} (lanjutan)",
+  "compacted": "Percakapan diringkas",
+  "compacting": "Meringkas percakapan…"
+}

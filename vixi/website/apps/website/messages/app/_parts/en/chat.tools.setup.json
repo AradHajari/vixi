@@ -1,0 +1,5 @@
+{
+  "steps": "{count, plural, one {# setup step} other {# setup steps}}",
+  "show": "Show setup steps",
+  "hide": "Hide setup steps"
+}

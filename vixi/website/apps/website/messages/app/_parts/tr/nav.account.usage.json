@@ -1,0 +1,12 @@
+{
+  "title": "Kullanım",
+  "window5h": "5 saatlik",
+  "window7d": "7 günlük",
+  "window30d": "30 günlük",
+  "windowDay": "bugün",
+  "windowOther": "limit",
+  "notReported": "Bildirilmedi",
+  "used": "{window} limitinin %{pct}'si kullanıldı",
+  "resetsIn": "{when} içinde sıfırlanır",
+  "resetsAt": "{when} sıfırlanır"
+}

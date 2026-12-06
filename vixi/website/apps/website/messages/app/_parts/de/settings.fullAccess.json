@@ -1,0 +1,6 @@
+{
+  "title": "Vollzugriff",
+  "label": "Vollzugriff auf diesen Computer",
+  "hint": "Vixi arbeitet nur in den Ordnern, die du erlaubst. Aktiviere dies, damit Vixi jeden Befehl ausführen und auf jede Datei zugreifen kann, auf die du zugreifen kannst, auch auf Schlüsselbund und SSH-Schlüssel.",
+  "onHint": "An. Vixi kann jeden Befehl ausführen und auf jede Datei dieses Computers zugreifen. Schalte aus, um es auf die erlaubten Ordner zu beschränken."
+}

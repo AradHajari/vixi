@@ -1,0 +1,17 @@
+{
+  "title": "Passkeys",
+  "description": "Med en passkey loggar du in och godkänner varje betalning: med fingeravtryck, ansikte eller skärmlås.",
+  "add": "Lägg till passkey",
+  "added": "Passkey tillagd",
+  "removed": "Passkey borttagen",
+  "emptyTitle": "Inga passkeys än",
+  "emptyBody": "Du får skapa en första gången du godkänner en betalning.",
+  "listLabel": "Dina passkeys",
+  "rowSub": "Tillagd {added} · senast använd {used}",
+  "removeLabel": "Ta bort passkey {name}",
+  "removeTitle": "Ta bort den här passkeyn?",
+  "removeDescription": "Du kan inte godkänna betalningar med den längre. Ta bort den från din webbläsare eller lösenordshanterare också.",
+  "confirmRemoveTitle": "Bekräfta att det är du",
+  "confirmRemoveDescription": "Av säkerhetsskäl kräver borttagning av en passkey en snabb kontroll av att det är du. Bekräfta nedan; du förblir inloggad.",
+  "confirmRemoveSignIn": "Av säkerhetsskäl kräver borttagning av en passkey en nylig inloggning. Logga in igen och ta sedan bort den."
+}

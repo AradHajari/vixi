@@ -1,0 +1,15 @@
+{
+  "summarized": "Wcześniejsze wiadomości podsumowane",
+  "continued": "Ciąg dalszy wcześniejszego czatu",
+  "showSummary": "Pokaż, co Vixi pamięta z wcześniejszych wiadomości",
+  "hideSummary": "Ukryj podsumowanie",
+  "note": "Vixi pracuje teraz na podstawie tego podsumowania. Wiadomości powyżej zostają tu dla Ciebie.",
+  "continuedNote": "Ten czat zaczął się od tego podsumowania poprzedniego.",
+  "fallback": "Tym razem jest krótsze niż zwykle.",
+  "summarizing": "Podsumowywanie wcześniejszych wiadomości…",
+  "full": "Ten czat jest za długi, by kontynuować go z Vixi, nawet po podsumowaniu. Kontynuuj w nowym czacie: zacznie się od podsumowania tego czatu, a ten czat zostanie bez zmian.",
+  "continueNew": "Kontynuuj w nowym czacie",
+  "continuedTitle": "{title} (ciąg dalszy)",
+  "compacted": "Rozmowa skompaktowana",
+  "compacting": "Kompaktowanie rozmowy…"
+}

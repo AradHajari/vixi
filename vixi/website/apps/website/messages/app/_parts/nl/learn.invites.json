@@ -1,0 +1,20 @@
+{
+  "one": "Je bent uitgenodigd voor {name}.",
+  "oneFrom": "{teacher} heeft je uitgenodigd voor {name}.",
+  "many": "{count, plural, one {Je hebt # klasuitnodiging.} other {Je hebt # klasuitnodigingen.}}",
+  "review": "Bekijken",
+  "title": "Deelnemen aan {name}?",
+  "descStudent": "Je bent uitgenodigd als leerling.",
+  "descTa": "Je bent uitgenodigd als onderwijsassistent.",
+  "descStudentFrom": "{teacher} heeft je uitgenodigd als leerling.",
+  "descTaFrom": "{teacher} heeft je uitgenodigd als onderwijsassistent.",
+  "seeWork": "Je docent ziet het werk dat je in deze klas inlevert.",
+  "rules": "In deze klas volgt Vixi de studie-instellingen van je docent.",
+  "private": "Je eigen chats en persoonlijke studie blijven privé.",
+  "declineHelp": "Als je weigert, doe je niet mee. Je docent kan je opnieuw uitnodigen.",
+  "more": "{count, plural, one {Er wacht nog # uitnodiging.} other {Er wachten nog # uitnodigingen.}}",
+  "accept": "Deelnemen aan klas",
+  "decline": "Weigeren",
+  "joined": "Je doet nu mee aan {name}",
+  "declined": "Je hebt de uitnodiging voor {name} geweigerd"
+}

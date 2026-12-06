@@ -1,0 +1,17 @@
+{
+  "titleScreen": "Un problème est survenu sur cet écran",
+  "titleApp": "Un problème est survenu",
+  "bodyScreen": "Le reste de Vixi AI fonctionne toujours. Réessayez ou signalez-le pour que nous le corrigions.",
+  "bodyApp": "Vixi AI a rencontré un problème. Réessayez ou signalez-le pour que nous le corrigions.",
+  "retry": "Réessayer",
+  "reload": "Recharger Vixi AI",
+  "retryFailed": "Cela n’a pas suffi. Recharger Vixi AI règle généralement le problème.",
+  "report": "Signaler",
+  "sending": "Envoi…",
+  "sent": "Merci. Nous avons reçu le signalement.",
+  "sendFailed": "Impossible d’envoyer le signalement. Copiez les détails ou envoyez-les-nous par e-mail.",
+  "copy": "Copier les détails",
+  "copied": "Copié",
+  "email": "Envoyer par e-mail",
+  "details": "Détails de l’erreur"
+}

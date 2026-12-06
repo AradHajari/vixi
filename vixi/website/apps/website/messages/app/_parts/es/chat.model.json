@@ -1,0 +1,21 @@
+{
+  "label": "Modelo",
+  "triggerTitle": "Modelo: qué inteligencia responde en este chat",
+  "pillLabel": "Modelo en este chat: {tier}",
+  "thisChat": "Este chat",
+  "default": "Predeterminado",
+  "defaultHint": "Piensa a un nivel medio: respuestas cuidadosas y equilibradas.",
+  "tier": {
+    "smart": "Mejor",
+    "fast": "Rápido"
+  },
+  "desc": {
+    "smart": "Piensa al máximo: las respuestas más profundas para escritura, código y preguntas difíciles.",
+    "fast": "Piensa un poco: las respuestas más rápidas."
+  },
+  "locked": "Incluido en los planes de pago. Ver planes",
+  "keepsHistory": "Cambiar de modelo conserva el historial de este chat.",
+  "saving": "Guardando",
+  "changeFailed": "No se pudo cambiar el modelo: {error}",
+  "helperTier": "Este ayudante usa el modelo {tier}"
+}

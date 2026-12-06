@@ -1,0 +1,6 @@
+{
+  "ran": "Ran a command",
+  "failed": "Command failed",
+  "denied": "Command denied",
+  "stopped": "Command stopped"
+}

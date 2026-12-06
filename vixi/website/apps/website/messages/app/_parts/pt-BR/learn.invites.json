@@ -1,0 +1,20 @@
+{
+  "one": "Você foi convidado para entrar em {name}.",
+  "oneFrom": "{teacher} convidou você para entrar em {name}.",
+  "many": "{count, plural, one {Você tem # convite para turma.} other {Você tem # convites para turmas.}}",
+  "review": "Ver",
+  "title": "Entrar em {name}?",
+  "descStudent": "Você foi convidado como aluno.",
+  "descTa": "Você foi convidado como monitor.",
+  "descStudentFrom": "{teacher} convidou você como aluno.",
+  "descTaFrom": "{teacher} convidou você como monitor.",
+  "seeWork": "Seu professor vê os trabalhos que você entrega nesta turma.",
+  "rules": "Nesta turma, o Vixi segue as configurações de estudo do seu professor.",
+  "private": "Seus chats e seus estudos pessoais continuam privados.",
+  "declineHelp": "Se você recusar, não vai entrar na turma. Seu professor pode convidar você de novo.",
+  "more": "{count, plural, one {Mais # convite está esperando.} other {Mais # convites estão esperando.}}",
+  "accept": "Entrar na turma",
+  "decline": "Recusar",
+  "joined": "Você entrou em {name}",
+  "declined": "Você recusou o convite para {name}"
+}

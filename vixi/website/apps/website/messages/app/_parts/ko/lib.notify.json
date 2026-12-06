@@ -1,0 +1,9 @@
+{
+  "yourChat": "내 채팅",
+  "needsInput": "“{name}”에서 답을 기다려요",
+  "done": "“{name}” 작업이 끝났어요",
+  "failed": "“{name}” 작업이 오류로 멈췄어요",
+  "helperApproval": "도우미가 계속하려면 승인이 필요해요.",
+  "helperQuestion": "도우미에게 질문이 있어요.",
+  "needsOk": "\"{name}\" 계속하려면 승인이 필요해요"
+}

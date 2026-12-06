@@ -1,0 +1,8 @@
+{
+  "requests": "Żądania",
+  "inputTokens": "Tokeny wejściowe",
+  "inputTokensAll": "Tokeny wejściowe (z cache)",
+  "outputTokens": "Tokeny wyjściowe",
+  "cacheRead": "Odczyt z pamięci podręcznej",
+  "cacheWrite": "Zapis do pamięci podręcznej"
+}
