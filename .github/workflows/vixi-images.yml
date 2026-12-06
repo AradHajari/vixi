@@ -11,8 +11,8 @@
 #
 # Each architecture is pushed as <version>-<arch>; the manifest job joins them into the
 # multi-arch <version> and latest tags. Only the automatic GITHUB_TOKEN is used (packages: write
-# for GHCR, contents: write for the release upload). A new GHCR package is private until its
-# visibility is set to public once, by hand, in the package's settings (vixi/cloud/selfhost/README.md).
+# for GHCR, contents: write for the release upload). Pushed by this public repository's token, the
+# packages are linked to it and inherit its visibility (public); the manifest job checks that.
 name: Vixi self-host images
 
 on:
@@ -160,8 +160,8 @@ jobs:
           done
           docker logout ghcr.io
 
-      # Packages are created private. The REST API cannot change a container package's visibility,
-      # so this only reports it; make each package public once in its settings page.
+      # The packages inherit the repository's visibility. The REST API cannot change a container
+      # package's visibility, so a private one is reported with the settings page that can.
       - name: Package visibility
         env:
           GH_TOKEN: ${{ github.token }}

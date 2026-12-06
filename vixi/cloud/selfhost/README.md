@@ -23,10 +23,10 @@ tagged `<version>` and `latest` (multi-arch) and `<version>-<arch>`. Updating a 
 `docker compose pull && docker compose up -d`; the provisioner then recreates each agent on the new
 image, keeping its volume.
 
-GHCR creates a package private the first time it is pushed, and there is no API to change a
-container package's visibility. Once per package, open
-`https://github.com/users/AradHajari/packages/container/<name>/settings` → Danger Zone → Change
-visibility → Public.
+The packages are created by this public repository's `GITHUB_TOKEN`, so they are linked to it and
+inherit its visibility: public, pullable without a login (checked by the manifest job). If one ever
+shows as private, there is no API for a container package's visibility: open
+`https://github.com/users/AradHajari/packages/container/<name>/settings` → Change visibility → Public.
 
 ## Test
 
