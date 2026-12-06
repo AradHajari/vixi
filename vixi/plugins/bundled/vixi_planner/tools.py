@@ -297,8 +297,12 @@ class Tools:
                                             enabled=reminders_on, push=bool(self.p.setting("reminder_push", False)))
                 if state["status"] == "created":
                     out["reminders"] = "Reminders are on: the 'Vixi task reminders' routine checks every 5 minutes."
-            except Exception as exc:
+            except (ImportError, OSError, ValueError, KeyError) as exc:
                 logger.info("vixi-planner: reminder routine unavailable: %s", exc)
+                if reminders_on:
+                    out["reminders"] = f"could not set up the reminder routine: {exc}"
+            except Exception as exc:
+                logger.exception("vixi-planner: reminder routine failed")
                 if reminders_on:
                     out["reminders"] = f"could not set up the reminder routine: {exc}"
         choice = str(self.p.setting("task_sync", "none") or "none")
@@ -328,7 +332,10 @@ class Tools:
             return None
         try:
             message = self.p.calendar().describe(tool_name, args if isinstance(args, dict) else {})
+        except (CalendarError, ConnectorError, ValueError, KeyError, TypeError):
+            message = f"Change your calendar ({tool_name})"
         except Exception:
+            logger.exception("vixi-planner: could not describe %s for approval", tool_name)
             message = f"Change your calendar ({tool_name})"
         return {"action": "approve", "message": message, "rule_key": f"vixi-planner:{tool_name}"}
 

@@ -189,8 +189,12 @@ def compose(*, calendar: CalendarService, tasks: TaskStore, connectors: Connecto
     if include_mail:
         try:
             mail = _mail(connectors)
-        except Exception as exc:  # mail is a bonus; never lose the brief over it
+        except (ConnectorError, ValueError, OSError) as exc:  # mail is a bonus; never lose the brief over it
             logger.info("brief: mail failed: %s", exc)
+            mail = None
+            brief["skipped"].append("mail: unavailable")
+        except Exception:
+            logger.exception("brief: mail failed")
             mail = None
             brief["skipped"].append("mail: unavailable")
         if mail is None:

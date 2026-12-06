@@ -6,6 +6,7 @@ the database is cached per Hermes home, settings are read from that profile's co
 
 from __future__ import annotations
 
+import logging
 import sqlite3
 import threading
 from datetime import UTC, datetime, tzinfo
@@ -17,6 +18,8 @@ from .connectors import PLUGIN_KEY, Connectors
 from .db import open_db
 from .tasks.store import TaskStore
 from .timeutil import parse_hhmm, user_tz
+
+logger = logging.getLogger(__name__)
 
 DEFAULTS: dict[str, Any] = {
     "confirm_calendar_changes": True, "default_calendar": "", "working_hours": "09:00-18:00",
@@ -31,12 +34,15 @@ def read_setting(key: str, default: Any = None) -> Any:
     fallback = DEFAULTS.get(key, default) if default is None else default
     try:
         from hermes_cli.config import load_config_readonly
-        entry = (((load_config_readonly() or {}).get("plugins") or {}).get("entries") or {}).get(PLUGIN_KEY) or {}
-        settings = entry.get("settings") if isinstance(entry, dict) else None
-        if isinstance(settings, dict) and key in settings and settings[key] is not None:
-            return settings[key]
-    except Exception:
-        pass
+        config = load_config_readonly()
+    except (ImportError, OSError, ValueError):
+        logger.debug("vixi-planner: config unreadable; %s uses its default", key, exc_info=True)
+        return fallback
+    node: Any = config
+    for part in ("plugins", "entries", PLUGIN_KEY, "settings"):
+        node = node.get(part) if isinstance(node, dict) else None
+    if isinstance(node, dict) and node.get(key) is not None:
+        return node[key]
     return fallback
 
 
@@ -48,7 +54,7 @@ def _home_key() -> str:
     try:
         from hermes_constants import get_hermes_home, hermes_home_key
         return str(hermes_home_key(get_hermes_home()))
-    except Exception:
+    except (ImportError, OSError, ValueError):  # outside a Hermes install (tests, a bare script)
         return "default"
 
 
@@ -99,6 +105,6 @@ def close_all() -> None:
         for conn in _dbs.values():
             try:
                 conn.close()
-            except Exception:
-                pass
+            except sqlite3.Error:
+                logger.debug("vixi-planner: closing a database failed", exc_info=True)
         _dbs.clear()

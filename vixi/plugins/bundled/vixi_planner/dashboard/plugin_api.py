@@ -79,7 +79,7 @@ def status() -> dict[str, Any]:
             job = sys.modules[f"{_PKG_NAME}.tasks.reminders"].find_job()
             reminders["routine"] = {"id": job["id"], "enabled": job.get("enabled", True),
                                     "deliver": job.get("deliver")} if job else None
-        except Exception:
+        except (KeyError, OSError, ValueError):  # reminders module not loaded, or the cron store unreadable
             reminders["routine"] = None
         return {"timezone": getattr(p.tz, "key", ""), "calendar": {"connected": cal.connected()},
                 "tasks": {"counts": from_tasks, "sync": p.setting("task_sync", "none"), "reminders": reminders}}

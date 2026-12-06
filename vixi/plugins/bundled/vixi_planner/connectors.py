@@ -137,7 +137,7 @@ def _secret(name: str) -> str:
     try:
         from agent.secret_scope import get_secret
         return (get_secret(name) or "").strip()
-    except Exception:  # no scope (tests, a bare script): nothing configured
+    except (ImportError, RuntimeError):  # no scope (UnscopedSecretError: tests, a bare script): the environment
         import os
         return (os.environ.get(name) or "").strip()
 
@@ -196,7 +196,7 @@ class Connection:
             raise ConnectorError(str(exc), service=self.service) from None
         except Exception as exc:  # AuthError and friends carry no token (Hermes strips them)
             code = getattr(exc, "code", "")
-            raise ConnectorError(f"{code + ': ' if code else ''}{exc}", service=self.service) from None
+            raise ConnectorError(f"{code + ': ' if code else ''}{exc}", service=self.service) from exc
         return Response(r.status, r.headers, r.body)
 
 
@@ -212,7 +212,7 @@ def _error_text(resp: Response, service: str) -> str:
                 detail = str(data.get("error_description") or err)
             else:
                 detail = str(data.get("message") or "")
-    except Exception:
+    except ValueError:  # not JSON (or not UTF-8): a short plain-text body, never an HTML page
         detail = resp.text[:200] if not resp.text.lstrip().startswith("<") else ""
     label = SERVICE_LABELS.get(service, service)
     return f"{label} answered {resp.status}" + (f": {detail}" if detail else "")

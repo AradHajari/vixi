@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import logging
 import re
 from datetime import UTC, date, datetime, time, timedelta, tzinfo
 from typing import Optional
 from zoneinfo import ZoneInfo
+
+logger = logging.getLogger(__name__)
 
 _DURATION_RE = re.compile(r"^\s*(\d+)\s*(m|min|mins|minutes?|h|hrs?|hours?|d|days?|w|weeks?)\s*$", re.IGNORECASE)
 
@@ -17,8 +20,8 @@ def user_tz() -> tzinfo:
         tz = get_timezone()
         if tz is not None:
             return tz
-    except Exception:
-        pass
+    except (ImportError, OSError, ValueError, KeyError):  # no Hermes, or a zone name that does not resolve
+        logger.debug("vixi-planner: Hermes timezone unavailable; using the local zone", exc_info=True)
     return datetime.now().astimezone().tzinfo or UTC
 
 
@@ -105,5 +108,5 @@ def label(dt: datetime, tz: tzinfo, *, with_day: bool = True) -> str:
 def zone(name: str) -> Optional[tzinfo]:
     try:
         return ZoneInfo(name)
-    except Exception:
+    except (KeyError, ValueError, TypeError, OSError):  # ZoneInfoNotFoundError is a KeyError
         return None
