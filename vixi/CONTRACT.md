@@ -91,6 +91,29 @@ Public, read-only copies of a chat or a file at `https://app.tavix.dev/s/<token>
 - **Share** (API response): `{ id, kind, url, title, mime, size, sessionId, source: "desktop"|"cloud"|"web", state: "active"|"expired"|"revoked", createdAt, expiresAt, revokedAt, opens, lastOpenedAt }`.
 - **Storage.** An R2 bucket (`R2_ENDPOINT`, `R2_SHARES_BUCKET`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`), else a directory (`VIXI_SHARES_DIR`, the `vixi-shares` volume). Deleting the account deletes the stored copies.
 
+### App connections (the agent's connector broker)
+
+Upstream's connector client calls these with the same wire shapes it uses for Nous's connector gateway and portal (`tools/connectors/gateway/wire.py`, `tools/connectors/portal/wire.py`); `vixi/backend/connectors.py` points it here. Auth: **instance token** (cloud agent, `VIXI_API_URL`), the desktop's **Bearer** OAuth access token (`vixi-desktop`), or the session cookie. Every route reads only the caller's accounts.
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/v1/connectors?limit&cursor` | `{ items: [{connector, enabled, connected, connectionStatus?, statusReason?, disabledTools}], nextCursor }`: the apps this deployment has an OAuth client for |
+| POST | `/v1/connectors/connections` | `{ connectors, reinitiate, alias?, connectionId?, returnTo?, op?, initiator? }` → `{ results: [{connector, status: active\|initiated\|failed, connectUrl?, connectionId?, alias?, instruction?}], summary }`. `connectUrl` is a one-time 15-minute link `/api/connectors/oauth/start?state=…` |
+| GET | `/v1/connectors/accounts/:id` | One account `{connectionId, connector, status: pending\|active\|failed\|expired\|revoked\|inactive, statusReason, label, alias, active, disabled, createdAt, updatedAt}`; 404 `connection_not_found` |
+| POST | `/v1/connectors/search` | `{ queries: [{useCase, knownFields?}] }` → `{ results, schemas, connections, nextSteps }` |
+| POST | `/v1/connectors/schemas` | `{ tools }` → `{ schemas, notFound, suggestions }` |
+| POST | `/v1/connectors/execute` | `{ call: {connector, tool, arguments}, returnTo?, op? }` → `{ result: {connector, tool, data, account} }`; a failure is the code's status with `{code, message, family, connector?, connectUrl?, connectionId?, details?}` (`CONNECTION_REQUIRED`, `CONNECTION_EXPIRED`, `TOOL_NOT_ALLOWED`, `ALIAS_UNKNOWN`, `INVALID_ARGUMENTS`, `PROVIDER_*`, …). `arguments.connector_alias` picks the account. `x-idempotency-key` makes a retry return the first answer |
+| GET | `/api/v1/connectors/catalog`, `/api/v1/connectors/catalog/public` | `{ connectors: [{slug, name, description, category, logoUrl}] }` (`/public`: no auth) |
+| GET | `/api/v1/connectors/:slug/tools` | `{ connector, toolkitVersion, etag, tools: [{slug, name, description, facet, hints, categories, noAuth, deprecated}] }`, `ETag` / `If-None-Match` → 304 |
+| GET | `/api/v1/connectors/accounts` | `{ accounts: [account] }` |
+| PATCH / DELETE | `/api/v1/connectors/accounts/:id` | `{ alias }` → account (409 `alias_taken`) / disconnect: revoke at the provider where it allows, delete the tokens → `{connectionId, connector, status: "removed"}` |
+| GET / PUT | `/api/v1/connectors/policy` | The user's rules: `{ layers: [{kind: "member", body, revision}], effective }` / `{ scope: "member", connectors? \| disabledConnectors?, tools?: {app: [tool slugs]}, expectedRevision? }` → `{ revision, effective }` (409 `policy_changed`) |
+| GET | `/api/internal/connectors/{service}/token[?account=<alias or label>]` | **Instance token or the desktop's Bearer only** (no browser session). A fresh access token for the agent's own tools: `200 { access_token, expires_at?, account }` (`expires_at` in Unix seconds; refreshed by the broker, the refresh token never leaves it). `service`: `google-calendar` (connector `googlecalendar`, needs `calendar`), `google-tasks` (`googletasks`, `tasks`), `gmail` (`gmail.readonly`, met by `gmail.modify`), `google-classroom` (`googleclassroom`, `classroom.courses.readonly` + `classroom.coursework.me.readonly`), `microsoft-calendar` (`outlook`, `Calendars.ReadWrite`), `outlook-mail` (`outlook`, `Mail.Read`, met by `Mail.ReadWrite`), `todoist`. 404 `not_connected` (also every other service: `caldav`, `microsoft-todo`, Canvas), 409 `reconnect_required` (expired grant or a missing scope), 403 `connector_disabled` (the user's rules). Each issue writes an audit event `connector.token` `{service, connectionId, via}` (never the token) |
+| GET | `/api/connectors/oauth/start?state=` | Browser: to the provider's consent screen (PKCE where supported) |
+| GET | `/api/connectors/oauth/callback` | **Every provider's redirect URI** (`https://app.tavix.dev/api/connectors/oauth/callback`). Ends on `/connections/done`, which opens `vixi://connections/done?op=&status=` when the desktop started the connection |
+
+Provider tokens are sealed with `VIXI_ENCRYPTION_KEY` (AES-256-GCM, bound to the account id) and refreshed under a row lock. OAuth clients come from `CONNECTOR_<GOOGLE|MICROSOFT|GITHUB|NOTION|SLACK|LINEAR|DROPBOX|TODOIST|SPOTIFY>_CLIENT_ID` / `_CLIENT_SECRET` (Google falls back to `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`); an app without both is not offered. `CONNECTORS_MOCK_URL` (development) offers a Mock App backed by `vixi/cloud/deploy/mock-oauth`. `/connections` lists the connected apps on the account site.
+
 ## Organizations
 
 An account belongs to at most one organization (team), managed at `/org` on the accounts host. Roles: `owner`, `admin`, `member`; owners and admins manage people, guardrails, team skills, single sign-on and billing, and read the activity log. A member's own agent stays private: admins see the organization's policy and the audit log, never conversations, files or memory.
@@ -117,6 +140,7 @@ An account belongs to at most one organization (team), managed at `/org` on the 
 
 - URL scheme `vixi://`.
 - `vixi://open?url=<https agent url>` opens a page in the desktop or mobile app.
+- `vixi://connections/done?op=&status=success|failed` (desktop; `vixi-dev://` in a dev build): an app connection started from the desktop finished in the browser.
 - Universal / App Links on `app.tavix.dev`: `/open/*`. `/open/<path>` opens `<path>` on the user's agent; `/open?url=<agent url>` is the same as `vixi://open`. `app.tavix.dev` serves `/.well-known/apple-app-site-association` (`applinks` for `<TEAM_ID>.dev.tavix.vixi`, path `/open/*`; team id from `APPLE_TEAM_ID`) and `/.well-known/assetlinks.json` (package `dev.tavix.vixi`, release signing certificate SHA-256 from `ANDROID_CERT_SHA256`); each is 404 until its variable is set. The Android release key (`.github/workflows/vixi-android.yml`, repository secrets `VIXI_ANDROID_*`) has `ANDROID_CERT_SHA256=A7:B7:CF:4B:E4:82:95:22:C9:BE:3D:0A:CA:69:1D:2F:A5:96:F2:00:00:FE:6D:8C:D0:12:63:10:03:49:C6:AE`. In a browser without the app, `/open/<path>` signs the user in if needed and redirects to that path on their agent, and `/open?url=` redirects only to an agent URL on this deployment.
 - Mobile only: `vixi://share?text=&url=&title=` starts a new chat with that content; `vixi://settings` opens the app settings; `vixi://auth/callback` is the OIDC redirect.
 

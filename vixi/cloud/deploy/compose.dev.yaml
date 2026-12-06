@@ -9,8 +9,33 @@
 #   (mounted read-only) because the upstream OIDC provider refuses plain-http issuers.
 # - LiteLLM uses config.mock.yaml: canned replies, no provider keys.
 # - Mail goes to the accounts-web log (no RESEND_API_KEY).
+# - App connections offer a "Mock App" backed by mock-oauth (an OAuth provider and API in memory,
+#   ./mock-oauth/server.mjs); the browser reaches its consent page on http://127.0.0.1:9400.
 
 services:
+  mock-oauth:
+    image: node:26-alpine
+    command: ["node", "/srv/server.mjs"]
+    environment:
+      PORT: "9400"
+      MOCK_CLIENT_ID: vixi-dev
+      MOCK_CLIENT_SECRET: vixi-dev-secret
+    ports:
+      - "127.0.0.1:9400:9400"
+    volumes:
+      - ./mock-oauth/server.mjs:/srv/server.mjs:ro
+    networks: [edge]
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+  accounts-web:
+    environment:
+      CONNECTORS_MOCK_URL: http://mock-oauth:9400
+      CONNECTORS_MOCK_PUBLIC_URL: http://127.0.0.1:9400
+      CONNECTORS_MOCK_CLIENT_ID: vixi-dev
+      CONNECTORS_MOCK_CLIENT_SECRET: vixi-dev-secret
+
   traefik:
     command:
       - --global.checknewversion=false

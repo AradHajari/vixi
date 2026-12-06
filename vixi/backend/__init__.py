@@ -9,6 +9,7 @@ Modules:
     telemetry, diagnostics, telegram_setup, gemini_account, nous_portal
               each keeps one Nous surface off where it runs (shared metrics, `debug share --nous`,
               Telegram QR setup, the Solstice Gemini sign-in)
+    connectors app connections (hosted connectors) against Vixi's broker and credential instead of Nous's
 
 Upstream modules call into this package from a few marked lines, each listed in vixi/UPSTREAM-EDITS.md.
 """

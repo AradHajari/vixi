@@ -18,7 +18,11 @@ import { createPluginContext, declaredCapabilities, type HermesPlugin } from './
 import { pluginActive, publishPlugin } from './plugins-store'
 import { watchRuntimePlugins } from './runtime-loader'
 
-const modules = import.meta.glob<{ default: HermesPlugin }>('../plugins/*/plugin.{js,ts,tsx}', { eager: true })
+// Vixi: its bundled renderer plugins beside upstream's (vixi/desktop/plugins; vixi/UPSTREAM-EDITS.md).
+const modules = import.meta.glob<{ default: HermesPlugin }>(
+  ['../plugins/*/plugin.{js,ts,tsx}', '../../../../vixi/desktop/plugins/*/plugin.{js,ts,tsx}'],
+  { eager: true }
+)
 
 // One-shot init guard. Contributions themselves register by id (re-registering
 // is idempotent), but the disk-door watcher setup below (watchRuntimePlugins)
