@@ -79,7 +79,8 @@ def _scan_profile_plugins(home: Path) -> list:
     dirs = [own] + [r for r in [_get_default_hermes_home() / "plugins"]
                     if r.resolve(strict=False) != own.resolve(strict=False)]
     return _discover_dashboard_plugins(
-        [(d, "user") for d in dirs] + [(bundled / "memory", "bundled"), (bundled, "bundled")])
+        [(d, "user") for d in dirs] + [(bundled / "memory", "bundled"), (bundled, "bundled"),
+                                       (bundled.parent / "vixi" / "plugins" / "memory", "bundled")])  # Vixi
 
 
 def _published(key: str, rescans: int, home: Path, plugins: list) -> list:

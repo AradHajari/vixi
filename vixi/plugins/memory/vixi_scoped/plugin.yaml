@@ -1,0 +1,4 @@
+name: vixi_scoped
+version: 1.0.0
+description: "Vixi scoped memory: facts per repository, project, person, app or topic, loaded only when a conversation turns to that scope, plus a where-we-left-off note per scope. Runs beside the built-in MEMORY.md / USER.md."
+author: Vixi

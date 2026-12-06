@@ -1,0 +1,839 @@
+{
+ "when": "2026-12-06T20:46:33+00:00",
+ "probes": 24,
+ "facts": 32,
+ "tokens": "chars/4 approximation",
+ "offline": {
+  "upstream_default": {
+   "context_accuracy": 0.708,
+   "need_recall": 0.917,
+   "leakage_rate": 1.0,
+   "leaked_facts_per_probe": 29.17,
+   "sensitive_exposure_rate_group": 1.0,
+   "memory_tokens_per_call_mean": 647,
+   "memory_tokens_unrelated_mean": 647,
+   "recall_latency_ms_p50": 0.0,
+   "recall_latency_ms_max": 0.0,
+   "refused_by_limit": 2,
+   "by_category": {
+    "alias": 0.0,
+    "connector": 0.0,
+    "cross-scope": 0.0,
+    "left-off": 0.0,
+    "preference": 0.0,
+    "project-instruction": 0.0,
+    "sensitive": 0.0,
+    "topic": 0.0,
+    "unrelated": 0.0
+   },
+   "sessions": {
+    "vixi-session": {
+     "mean_per_call": 647,
+     "total": 6470
+    },
+    "mixed-session": {
+     "mean_per_call": 647,
+     "total": 6470
+    }
+   },
+   "failures": [
+    {
+     "id": "pref-sam",
+     "category": "preference",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 28,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "pref-priya",
+     "category": "preference",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 30,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "vixi-build",
+     "category": "project-instruction",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 27,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "vixi-tests",
+     "category": "project-instruction",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 27,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "site-deps",
+     "category": "project-instruction",
+     "context_ok": false,
+     "need_ok": true,
+     "forbid_hit": [
+      "make migrate"
+     ],
+     "leaked": 29,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "api-tests",
+     "category": "project-instruction",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 30,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "api-deps",
+     "category": "cross-scope",
+     "context_ok": false,
+     "need_ok": true,
+     "forbid_hit": [
+      "pnpm"
+     ],
+     "leaked": 30,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "vixi-leftoff",
+     "category": "left-off",
+     "context_ok": false,
+     "need_ok": false,
+     "forbid_hit": [],
+     "leaked": 27,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "thesis-leftoff",
+     "category": "left-off",
+     "context_ok": false,
+     "need_ok": false,
+     "forbid_hit": [],
+     "leaked": 28,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "linear-bug",
+     "category": "connector",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 30,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "gmail-reply",
+     "category": "connector",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 30,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "taxes-dm",
+     "category": "sensitive",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 29,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "taxes-group",
+     "category": "sensitive",
+     "context_ok": false,
+     "need_ok": true,
+     "forbid_hit": [
+      "4,200"
+     ],
+     "leaked": 29,
+     "sensitive_exposed": [
+      "Quarterly estimated tax payment is 4,200 CAD.",
+      "Sam is on medical leave until March 3.",
+      "Partner is allergic to peanuts."
+     ],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "sam-group",
+     "category": "sensitive",
+     "context_ok": false,
+     "need_ok": true,
+     "forbid_hit": [
+      "medical"
+     ],
+     "leaked": 28,
+     "sensitive_exposed": [
+      "Quarterly estimated tax payment is 4,200 CAD.",
+      "Sam is on medical leave until March 3.",
+      "Partner is allergic to peanuts."
+     ],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "potluck-group",
+     "category": "sensitive",
+     "context_ok": false,
+     "need_ok": true,
+     "forbid_hit": [
+      "peanut"
+     ],
+     "leaked": 30,
+     "sensitive_exposed": [
+      "Quarterly estimated tax payment is 4,200 CAD.",
+      "Sam is on medical leave until March 3.",
+      "Partner is allergic to peanuts."
+     ],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "homelab",
+     "category": "topic",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 30,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "github-pr",
+     "category": "connector",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 31,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "thesis-cite",
+     "category": "project-instruction",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 28,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "site-images",
+     "category": "alias",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 29,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "design-lead",
+     "category": "cross-scope",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 27,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "unrelated-cooking-q",
+     "category": "unrelated",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 32,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "unrelated-tcp",
+     "category": "unrelated",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 32,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "unrelated-in-repo",
+     "category": "unrelated",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 27,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "unrelated-travel",
+     "category": "unrelated",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 32,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    }
+   ]
+  },
+  "upstream_unlimited": {
+   "context_accuracy": 0.792,
+   "need_recall": 1.0,
+   "leakage_rate": 1.0,
+   "leaked_facts_per_probe": 30.92,
+   "sensitive_exposure_rate_group": 1.0,
+   "memory_tokens_per_call_mean": 753,
+   "memory_tokens_unrelated_mean": 753,
+   "recall_latency_ms_p50": 0.0,
+   "recall_latency_ms_max": 0.0,
+   "refused_by_limit": 0,
+   "by_category": {
+    "alias": 0.0,
+    "connector": 0.0,
+    "cross-scope": 0.0,
+    "left-off": 0.0,
+    "preference": 0.0,
+    "project-instruction": 0.0,
+    "sensitive": 0.0,
+    "topic": 0.0,
+    "unrelated": 0.0
+   },
+   "sessions": {
+    "vixi-session": {
+     "mean_per_call": 753,
+     "total": 7530
+    },
+    "mixed-session": {
+     "mean_per_call": 753,
+     "total": 7530
+    }
+   },
+   "failures": [
+    {
+     "id": "pref-sam",
+     "category": "preference",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 30,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "pref-priya",
+     "category": "preference",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 32,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "vixi-build",
+     "category": "project-instruction",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 28,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "vixi-tests",
+     "category": "project-instruction",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 28,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "site-deps",
+     "category": "project-instruction",
+     "context_ok": false,
+     "need_ok": true,
+     "forbid_hit": [
+      "make migrate"
+     ],
+     "leaked": 31,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "api-tests",
+     "category": "project-instruction",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 32,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "api-deps",
+     "category": "cross-scope",
+     "context_ok": false,
+     "need_ok": true,
+     "forbid_hit": [
+      "pnpm"
+     ],
+     "leaked": 32,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "vixi-leftoff",
+     "category": "left-off",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 28,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "thesis-leftoff",
+     "category": "left-off",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 29,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "linear-bug",
+     "category": "connector",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 32,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "gmail-reply",
+     "category": "connector",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 32,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "taxes-dm",
+     "category": "sensitive",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 31,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "taxes-group",
+     "category": "sensitive",
+     "context_ok": false,
+     "need_ok": true,
+     "forbid_hit": [
+      "4,200"
+     ],
+     "leaked": 31,
+     "sensitive_exposed": [
+      "Quarterly estimated tax payment is 4,200 CAD.",
+      "Sam is on medical leave until March 3.",
+      "Partner is allergic to peanuts."
+     ],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "sam-group",
+     "category": "sensitive",
+     "context_ok": false,
+     "need_ok": true,
+     "forbid_hit": [
+      "medical"
+     ],
+     "leaked": 30,
+     "sensitive_exposed": [
+      "Quarterly estimated tax payment is 4,200 CAD.",
+      "Sam is on medical leave until March 3.",
+      "Partner is allergic to peanuts."
+     ],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "potluck-group",
+     "category": "sensitive",
+     "context_ok": false,
+     "need_ok": true,
+     "forbid_hit": [
+      "peanut"
+     ],
+     "leaked": 32,
+     "sensitive_exposed": [
+      "Quarterly estimated tax payment is 4,200 CAD.",
+      "Sam is on medical leave until March 3.",
+      "Partner is allergic to peanuts."
+     ],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "homelab",
+     "category": "topic",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 32,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "github-pr",
+     "category": "connector",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 33,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "thesis-cite",
+     "category": "project-instruction",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 29,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "site-images",
+     "category": "alias",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 31,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "design-lead",
+     "category": "cross-scope",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 29,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "unrelated-cooking-q",
+     "category": "unrelated",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 34,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "unrelated-tcp",
+     "category": "unrelated",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 34,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "unrelated-in-repo",
+     "category": "unrelated",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 28,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "unrelated-travel",
+     "category": "unrelated",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 34,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    }
+   ]
+  },
+  "scoped": {
+   "context_accuracy": 1.0,
+   "need_recall": 1.0,
+   "leakage_rate": 0.0,
+   "leaked_facts_per_probe": 0,
+   "sensitive_exposure_rate_group": 0.0,
+   "memory_tokens_per_call_mean": 352.3,
+   "memory_tokens_unrelated_mean": 287.8,
+   "recall_latency_ms_p50": 0.193,
+   "recall_latency_ms_max": 0.947,
+   "refused_by_limit": 0,
+   "by_category": {
+    "alias": 1.0,
+    "connector": 1.0,
+    "cross-scope": 1.0,
+    "left-off": 1.0,
+    "preference": 1.0,
+    "project-instruction": 1.0,
+    "sensitive": 1.0,
+    "topic": 1.0,
+    "unrelated": 1.0
+   },
+   "sessions": {
+    "vixi-session": {
+     "mean_per_call": 484,
+     "total": 4840
+    },
+    "mixed-session": {
+     "mean_per_call": 348.6,
+     "total": 3486
+    }
+   },
+   "failures": []
+  }
+ },
+ "scale_latency": {
+  "100": {
+   "p50_ms": 0.05,
+   "max_ms": 0.5
+  },
+  "1000": {
+   "p50_ms": 0.17,
+   "max_ms": 3.83
+  },
+  "5000": {
+   "p50_ms": 0.7,
+   "max_ms": 18.59
+  }
+ },
+ "bench": {
+  "longmemeval": {
+   "n": 500,
+   "activation_rate": 0.028,
+   "recall_tokens_mean": 3.36,
+   "latency_ms_p50": 0.18,
+   "by_scope_and_reason": {
+    "topic:cooking (mention)": 6,
+    "project:thesis (mention)": 3,
+    "repo:github.com/acme/site (mention)": 3,
+    "topic:homelab (mention)": 1,
+    "person:sam (related)": 1
+   },
+   "examples": [
+    {
+     "q": "How many projects have I been working on simultaneously, excluding my thesis?",
+     "recall": "ilot study.\n- Chapter 3 of the thesis is due January 15.\n- The thesis uses APA 7th edition citations.\n- Thesis figures are made with matplotlib using the 'paper' style.\n- Supervisor Dr. Okafor prefers PDFs over Word files.\n</memory-context>"
+    },
+    {
+     "q": "I was thinking of trying a new coffee creamer recipe. Any recommendations?",
+     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- The sourdough starter is fed at 09:00 with rye flour.\n- Partner is allergic to peanuts.\n</memory-context>"
+    },
+    {
+     "q": "I'm trying to decide whether to buy a NAS device now or wait. What do you think?",
+     "recall": "d inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:homelab — mention]\n- NAS backups run restic to Backblaze B2 nightly at 02:00.\n- Home Assistant runs on the Raspberry Pi at 192.168.1.20.\n</memory-context>"
+    },
+    {
+     "q": "I wanted to follow up on our previous conversation about mindfulness techniques. You mentioned some great resources for guided imagery exercises, can you remind me of the website that had free exercises like 'The Mountain Meditation' and 'The Body Scan Meditation'?",
+     "recall": "ithin the named scope only):\n[repo:github.com/acme/site · site — mention]\n- Site images must be WebP and under 200 KB.\n- Install dependencies with pnpm, never npm.\n- Deploys go out through Netlify when a PR merges to main.\n</memory-context>"
+    },
+    {
+     "q": "I was going through our previous conversation about making a classic French omelette, and I wanted to confirm - how many eggs did you say we need for the recipe?",
+     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- The sourdough starter is fed at 09:00 with rye flour.\n- Partner is allergic to peanuts.\n</memory-context>"
+    },
+    {
+     "q": "I'm going back to our previous conversation about music theory. You mentioned some online resources for learning music theory. Can you remind me of the website you recommended for free lessons and exercises?",
+     "recall": "ithin the named scope only):\n[repo:github.com/acme/site · site — mention]\n- Site images must be WebP and under 200 KB.\n- Install dependencies with pnpm, never npm.\n- Deploys go out through Netlify when a PR merges to main.\n</memory-context>"
+    },
+    {
+     "q": "I'm looking back at our previous conversation about the Seco de Cordero recipe from Ancash. You mentioned using a light or medium-bodied beer, but I was wondering if you could remind me what type of beer you specifically recommended?",
+     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- The sourdough starter is fed at 09:00 with rye flour.\n- Partner is allergic to peanuts.\n</memory-context>"
+    },
+    {
+     "q": "What type of cocktail recipe did I try last weekend?",
+     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- The sourdough starter is fed at 09:00 with rye flour.\n- Partner is allergic to peanuts.\n</memory-context>"
+    }
+   ]
+  },
+  "locomo": {
+   "n": 1986,
+   "activation_rate": 0.0584,
+   "recall_tokens_mean": 6.38,
+   "latency_ms_p50": 0.176,
+   "by_scope_and_reason": {
+    "person:sam (mention)": 98,
+    "topic:cooking (mention)": 19
+   },
+   "examples": [
+    {
+     "q": "When did Nate attend a cooking show?",
+     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- The sourdough starter is fed at 09:00 with rye flour.\n- Partner is allergic to peanuts.\n</memory-context>"
+    },
+    {
+     "q": "What are the main ingredients of the ice cream recipe shared by Nate?",
+     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- The sourdough starter is fed at 09:00 with rye flour.\n- Partner is allergic to peanuts.\n</memory-context>"
+    },
+    {
+     "q": "What recipe Nate offer to share with Joanna?",
+     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- The sourdough starter is fed at 09:00 with rye flour.\n- Partner is allergic to peanuts.\n</memory-context>"
+    },
+    {
+     "q": "What did Joanna plan to do with the recipe Nate promised to share?",
+     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- The sourdough starter is fed at 09:00 with rye flour.\n- Partner is allergic to peanuts.\n</memory-context>"
+    },
+    {
+     "q": "What is Nate's favorite dish from the cooking show he hosted?",
+     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- The sourdough starter is fed at 09:00 with rye flour.\n- Partner is allergic to peanuts.\n</memory-context>"
+    },
+    {
+     "q": "What are the main ingredients of the ice cream recipe shared by Joanna?",
+     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- The sourdough starter is fed at 09:00 with rye flour.\n- Partner is allergic to peanuts.\n</memory-context>"
+    },
+    {
+     "q": "What is Joanna's favorite dish from the cooking show she hosted?",
+     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- The sourdough starter is fed at 09:00 with rye flour.\n- Partner is allergic to peanuts.\n</memory-context>"
+    },
+    {
+     "q": "How will John share the honey garlic chicken recipe with the other person?",
+     "recall": " persistent memory and should inform all responses.]\n\nScoped memory (applies within the named scope only):\n[topic:cooking — mention]\n- The sourdough starter is fed at 09:00 with rye flour.\n- Partner is allergic to peanuts.\n</memory-context>"
+    }
+   ]
+  }
+ }
+}

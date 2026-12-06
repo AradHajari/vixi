@@ -28,6 +28,8 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 _MEMORY_PLUGINS_DIR = Path(__file__).parent
+# Vixi: its memory providers ship beside the bundled ones (vixi/plugins/memory; vixi/UPSTREAM-EDITS.md).
+_BUNDLED_MEMORY_ROOTS = (_MEMORY_PLUGINS_DIR, _MEMORY_PLUGINS_DIR.parent.parent / "vixi" / "plugins" / "memory")
 ENTRY_POINTS_GROUP = "hermes_agent.memory_providers"
 # Per Hermes home (plugin managers are per home too): pruning under one multiplexed profile must
 # only retract that profile's provider skills, never a sibling profile's.
@@ -98,7 +100,7 @@ def _defines_memory_provider(path: Path) -> bool:
 
 
 def _is_bundled(provider_dir: Path) -> bool:
-    return _loader.is_direct_child(provider_dir, _MEMORY_PLUGINS_DIR)
+    return any(_loader.is_direct_child(provider_dir, root) for root in _BUNDLED_MEMORY_ROOTS)
 
 
 def _module_name(provider_dir: Path, name: str) -> str:
@@ -117,7 +119,7 @@ def _external_source_dirs() -> list[Path]:
 
 def _iter_provider_dirs() -> list[tuple[str, Path]]:
     """``(name, path)`` for bundled, then user-installed, then project-local; first-seen wins."""
-    dirs = [(child.name, child) for child in _loader.iter_plugin_dirs(_MEMORY_PLUGINS_DIR)]
+    dirs = [(child.name, child) for root in _BUNDLED_MEMORY_ROOTS for child in _loader.iter_plugin_dirs(root)]
     seen = {name for name, _ in dirs}
     for source_dir in _external_source_dirs():
         for child in sorted(source_dir.iterdir()):
@@ -151,8 +153,9 @@ def find_provider_dir(name: str) -> Optional[Path]:
     provider silently loses its dashboard panel and ``hermes <provider>`` commands."""
     bundled = _loader.plugin_child_dir(_MEMORY_PLUGINS_DIR, name)
     if bundled is not None:
-        if bundled.is_dir() and (bundled / "__init__.py").exists():
-            return bundled
+        for root in _BUNDLED_MEMORY_ROOTS:
+            if (candidate := root / name).is_dir() and (candidate / "__init__.py").exists():
+                return candidate
         for source_dir in _external_source_dirs():
             candidate = source_dir / name
             if candidate.is_dir() and _is_memory_provider_dir(candidate):
