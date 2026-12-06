@@ -1,5 +1,7 @@
 """Default SOUL.md template seeded into HERMES_HOME on first run."""
 
+from vixi.backend.identity import brand_default_soul as _vixi_brand_default_soul
+
 # Kept identical to agent/prompt_builder.py's DEFAULT_AGENT_IDENTITY: _ensure_default_soul_md()
 # seeds this into SOUL.md on first run, so it is the text virtually every real user gets. The old
 # "targeted and efficient exploration" line is deliberately absent (see DEFAULT_AGENT_IDENTITY) --
@@ -52,6 +54,9 @@ _LEGACY_TEMPLATE_SOULS = (
     # tests/scripts/install/test_install_ps1_ascii_only.py); upgrading converges Windows installs on the em-dash text.
     DEFAULT_SOUL_MD.replace("\u2014", "--"),
 )
+
+# Vixi brand layer (vixi/UPSTREAM-EDITS.md): the Vixi identity; an untouched Hermes seed upgrades in place.
+DEFAULT_SOUL_MD, _LEGACY_TEMPLATE_SOULS = _vixi_brand_default_soul(DEFAULT_SOUL_MD, _LEGACY_TEMPLATE_SOULS)
 
 
 def _normalize_soul(text: str) -> str:

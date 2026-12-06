@@ -30,6 +30,8 @@ from agent.skill_utils import (
 )
 from approval.threat_patterns import scan_for_threats as _scan_for_threats
 from utils import atomic_json_write, file_cache_version
+from vixi.backend.brand import rebrand_names as _vixi_rebrand_names
+from vixi.backend.identity import vixi_identity as _vixi_identity
 
 logger = logging.getLogger(__name__)
 
@@ -1807,3 +1809,10 @@ def build_context_files_prompt(
         return ""
     return ("# Project Context\n\nThe following project context files have been loaded and should be followed:\n\n"
             + "\n".join(sections))
+
+
+# Vixi brand layer (vixi/UPSTREAM-EDITS.md): the Vixi identity, and the product name in the prompt prose.
+DEFAULT_AGENT_IDENTITY = _vixi_identity(DEFAULT_AGENT_IDENTITY)
+_vixi_rebrand_names(globals(), (
+    "HERMES_AGENT_HELP_GUIDANCE", "HERMES_AGENT_HELP_GUIDANCE_NO_SKILLS", "STEER_CHANNEL_NOTE", "PLATFORM_HINTS",
+    "hud_surface_note", "build_environment_hints"))

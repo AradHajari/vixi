@@ -30,6 +30,7 @@ from agent import prompt_builder as _pb
 from agent.runtime_cwd import resolve_agent_cwd, resolve_context_cwd
 from hermes_constants import get_default_hermes_root, get_hermes_home
 from utils import is_truthy_value
+from vixi.backend.brand import rebrand_names as _vixi_rebrand_names
 
 logger = logging.getLogger(__name__)
 _PLUGIN_SECTION_FRAME_RE = re.compile(
@@ -915,3 +916,7 @@ __all__ = [
     "platform_hint",
     "restore_plugin_prompt_sections",
 ]
+
+
+# Vixi brand layer (vixi/UPSTREAM-EDITS.md): the product name in the profile line.
+_vixi_rebrand_names(globals(), ("_active_profile_line",))
