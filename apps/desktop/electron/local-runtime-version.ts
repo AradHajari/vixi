@@ -28,7 +28,8 @@ let inFlight: { key: string; promise: Promise<string> } | null = null
 
 /** Extract the client version printed by the exact local installation launcher. */
 export function parseLocalRuntimeVersion(output: string): string {
-  const match = output.match(/^\s*Hermes Agent\s+([^\s(]+)/m)
+  // Vixi brand layer (vixi/UPSTREAM-EDITS.md): a Vixi runtime prints "Vixi v…"; older ones "Hermes Agent v…".
+  const match = output.match(/^\s*(?:Hermes Agent|Vixi)\s+([^\s(]+)/m)
 
   return match?.[1]?.replace(/^v/, '') ?? ''
 }

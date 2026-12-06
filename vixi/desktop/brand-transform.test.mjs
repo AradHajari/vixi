@@ -1,67 +1,53 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 
 import { isBrandedSource, rebrandSource, rebrandText } from './brand-transform.mjs'
+import { VIXI_URL_REWRITES } from './services.ts'
 
 const appDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../apps/desktop')
 const run = (code, file = 'x.tsx') => rebrandSource(code, file, appDir)
+const readJson = rel => JSON.parse(readFileSync(new URL(rel, import.meta.url), 'utf8'))
+// Shared with the Python backend's tests (tests/vixi_brand/test_brand_rules.py): one rule set, one set of cases.
+const cases = readJson('../brand/copy-cases.json')
+const ruleSet = readJson('../brand/copy-rules.json')
 
 describe('rebrandText', () => {
   it('renames the product', () => {
-    assert.equal(rebrandText('Welcome to Hermes'), 'Welcome to Vixi')
-    assert.equal(rebrandText('Hermes Agent is ready'), 'Vixi is ready')
-    assert.equal(rebrandText('Quit Hermes Desktop'), 'Quit Vixi')
-    assert.equal(rebrandText('Sign in to Hermes Cloud'), 'Sign in to Vixi Cloud')
-    assert.equal(rebrandText("Hermes's memory"), "Vixi's memory")
-    assert.equal(rebrandText('Hermes Light'), 'Vixi Light')
-    assert.equal(rebrandText('Hermes-Gateway ist nicht verbunden'), 'Vixi-Gateway ist nicht verbunden')
-    assert.equal(rebrandText('Remote-Hermes-Backend'), 'Remote-Vixi-Backend')
+    for (const [input, expected] of cases.renamed) assert.equal(rebrandText(input), expected, input)
   })
 
   it('keeps model names, identifiers, paths and third parties', () => {
-    for (const s of ['Hermes 4 405B', 'Hermes-4-70B', 'Hermes4', 'HermesDesktop', '@hermes/shared', 'hermes',
-      '~/.hermes', 'HERMES_HOME', 'NOUS_API_KEY', 'docs/Hermes.md', 'x.Hermes', 'X-Hermes-Session-Token']) {
-      assert.equal(rebrandText(s), s, s)
-    }
+    for (const s of cases.kept) assert.equal(rebrandText(s), s, s)
   })
 })
 
 describe('Nous rules', () => {
   it('rewords Nous account, portal and service copy to Vixi in every locale', () => {
-    const cases = [
-      ['Sign in with a Nous account', 'Sign in with a Vixi account'],
-      ['Share with Nous', 'Share with Vixi'],
-      ['Partager avec Nous', 'Partager avec Vixi'],
-      ['Mit Nous teilen', 'Mit Vixi teilen'],
-      ['Von Nous geprüft.', 'Von Vixi geprüft.'],
-      ['来自 Nous 和社区的插件', '来自 Vixi 和社区的插件'],
-      ['One account for Hermes and Nous', 'One account for Vixi'],
-      ['Vixi 与 Nous 共用一个账户', 'Vixi 共用一个账户'],
-      ['Nous Portal Support', 'Vixi support'],
-      ['Nous Portal 支持', 'Vixi 支持'],
-      ['Create one in the Nous Portal, then come back here.', 'Create one in Vixi, then come back here.'],
-      ['Se connecter au portail Nous', 'Se connecter à Vixi'],
-      ['Die Nous-Portal-Anmeldung', 'Die Vixi-Anmeldung'],
-      ['Nous-Konto', 'Vixi-Konto'],
-      ['دعم بوابة Nous', 'دعم Vixi'],
-      ['Hermes Agent by Nous Research', 'Vixi by Vixi'],
-      ['warnings\\n\\nHermes retries', 'warnings\\n\\nVixi retries'],
-      ['done.\\nNous will retry', 'done.\\nVixi will retry']
-    ]
-    for (const [from, to] of cases) assert.equal(rebrandText(from), to, from)
+    for (const [from, to] of cases.renderer.renamed) assert.equal(rebrandText(from), to, from)
   })
 
   it('keeps the French pronoun and env names', () => {
-    for (const s of ['Nous avons ouvert X', "Nous n'avons pas pu", 'NOUS_INFERENCE_BASE_URL', 'nous']) {
-      assert.equal(rebrandText(s), s, s)
-    }
+    for (const s of cases.renderer.kept) assert.equal(rebrandText(s), s, s)
   })
 
   it('keeps the Nous Portal provider name only as a whole literal', () => {
     assert.equal(run("const name = 'Nous Portal'"), null)
     assert.equal(run("const hint = 'Sign in to Nous Portal first'"), "const hint = 'Sign in to Vixi first'")
+  })
+})
+
+describe('shared rule file', () => {
+  it('scopes every group', () => {
+    for (const group of ruleSet.groups) assert.ok(['all', 'renderer', 'python'].includes(group.scope), group.name)
+  })
+
+  it("points Python's docs links where the renderer's go", () => {
+    const docs = VIXI_URL_REWRITES.find(([from]) => from === 'https://hermes-agent.nousresearch.com/docs')
+    const python = ruleSet.groups.find(group => group.name === 'links').rules
+    assert.equal(python.find(([pattern]) => pattern.includes('/docs'))?.[1], docs?.[1])
   })
 })
 
@@ -109,6 +95,13 @@ describe('rebrandSource', () => {
     assert.equal(lines[6], 'const HermesThing = 1')
     assert.equal(lines[7], 'export const C = () => <div title="About Vixi">Vixi is thinking {a}</div>')
     assert.equal(lines.length, src.split('\n').length)
+  })
+
+  it('reads a word after an escape sequence as a word', () => {
+    assert.equal(run("const s = `${a}\\n\\nHermes retries`", 'x.ts'), "const s = `${a}\\n\\nVixi retries`")
+    assert.equal(run("const s = 'Line\\tHermes'", 'x.ts'), "const s = 'Line\\tVixi'")
+    assert.equal(run("const s = '\\x41Hermes'", 'x.ts'), "const s = '\\x41Vixi'")
+    assert.equal(run("const s = 'Copyright © 2026 Nous Research'", 'x.ts'), "const s = 'Copyright © 2026 Vixi AI'")
   })
 
   it('returns null when nothing changes', () => {

@@ -1,0 +1,146 @@
+{
+  "_comment": [
+    "Vixi copy rules: the one rename rule set for every user-visible brand name.",
+    "Read by vixi/desktop/brand-transform.mjs (renderer, Electron main) and vixi/backend/brand.py (Python backend).",
+    "Patterns use the regex subset JavaScript and Python share (fixed-width lookbehind, ASCII \\b and \\w).",
+    "Groups run in order, each rule in order: longer phrases first. A group's scope says who applies it:",
+    "'all' (renderer and Python), 'renderer', or 'python'. Before the groups the renderer applies its URL",
+    "rewrites (vixi/desktop/services.ts VIXI_URL_REWRITES); the Python 'links' group repoints the same docs.",
+    "Kept on purpose: 'Hermes' + digit or '-<digit>' (the Hermes 4 model family), identifiers ('HermesDesktop'),",
+    "paths and handles ('@x/Hermes', 'a.Hermes'), header names ('X-Hermes-Session-Token'), lowercase 'hermes'",
+    "(the CLI binary, packages, env vars), and a string that is exactly a kept literal (kept_literals)."
+  ],
+  "kept_literals": {
+    "_comment": "Whole strings kept verbatim: the Nous Portal provider's display name, a third-party provider listed like OpenRouter.",
+    "values": [
+      "Nous Portal"
+    ]
+  },
+  "groups": [
+    {
+      "name": "links",
+      "scope": "python",
+      "_comment": "Python copy (catalogs, prompts, tool text). Same target as the renderer's docs rewrite (services.ts VIXI_URL_REWRITES; brand-transform.test.mjs checks).",
+      "rules": [
+        [
+          "https://hermes-agent\\.nousresearch\\.com/docs",
+          "https://tavix.dev/docs"
+        ]
+      ]
+    },
+    {
+      "name": "nous-pairs",
+      "scope": "renderer",
+      "_comment": "'<product> and Nous' in any locale is one account: Vixi. Runs before the product rename.",
+      "rules": [
+        [
+          "\\b(?:Hermes|Vixi)\\s*(?:and|und|et|y|e|и|و|と|및|与|和|與|ו)\\s*Nous\\b",
+          "Vixi"
+        ],
+        [
+          "\\bNous\\s*(?:and|und|et|y|e|и|و|と|및|与|和|與|ו)\\s*(?:Hermes|Vixi)\\b",
+          "Vixi"
+        ]
+      ]
+    },
+    {
+      "name": "product",
+      "scope": "all",
+      "_comment": "Hermes is Vixi. A letter after a backslash is an escape ('\\\\nHermes'), not part of a word.",
+      "rules": [
+        [
+          "\\bHermes Agent\\b",
+          "Vixi"
+        ],
+        [
+          "\\bHermes Desktop\\b",
+          "Vixi"
+        ],
+        [
+          "\\bHermes Portal\\b",
+          "Vixi"
+        ],
+        [
+          "\\bHermes Light\\b",
+          "Vixi Light"
+        ],
+        [
+          "\\bHermes Cloud\\b",
+          "Vixi Cloud"
+        ],
+        [
+          "\\bHermes'(?!s)",
+          "Vixi's"
+        ],
+        [
+          "(?<![@/.])(?<!(?<!\\\\)\\w)(?<!\\bX-)Hermes(?!\\w|\\s?-?\\d)",
+          "Vixi"
+        ],
+        [
+          "(?<=Copyright © \\d{4} )Nous Research",
+          "Vixi AI"
+        ]
+      ]
+    },
+    {
+      "name": "nous",
+      "scope": "renderer",
+      "_comment": [
+        "Nous's account, portal, cloud and services become Vixi's in every locale (main's P0b decision): a Vixi",
+        "user's account is a Vixi account. Renderer only: the Python side still lists Nous Portal as a",
+        "third-party provider, and its Nous surfaces are hidden in code. Localized portal phrasings first,",
+        "the bare name last. French 'Nous avons ...' is the pronoun, not the brand."
+      ],
+      "rules": [
+        [
+          "\\bNous Portal Support\\b",
+          "Vixi support"
+        ],
+        [
+          "\\b(?:the|das|el|le|o) Nous[- ]Portal\\b",
+          "Vixi"
+        ],
+        [
+          "\\bim Nous[- ]Portal\\b",
+          "bei Vixi"
+        ],
+        [
+          "\\bau portail Nous\\b",
+          "à Vixi"
+        ],
+        [
+          "\\b(?:le )?portail Nous\\b",
+          "Vixi"
+        ],
+        [
+          "\\bPortal de Nous\\b",
+          "Vixi"
+        ],
+        [
+          "بوابة Nous",
+          "Vixi"
+        ],
+        [
+          "Nous ?(?:门户|門戶|入口|ポータル)",
+          "Vixi"
+        ],
+        [
+          "\\bNous-Portal-",
+          "Vixi-"
+        ],
+        [
+          "\\bNous[- ]Portal\\b",
+          "Vixi"
+        ],
+        [
+          "\\bNous Research\\b",
+          "Vixi"
+        ],
+        [
+          "(?<!(?<!\\\\)\\w)Nous(?! (?:avons|n['’]avons)\\b)(?![\\w])",
+          "Vixi"
+        ]
+      ]
+    }
+  ]
+}

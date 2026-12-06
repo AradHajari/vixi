@@ -20,6 +20,7 @@ import pytest
 
 from tools.connectors import live
 from tools.connectors.catalog_tool import NOT_HERE, manage_catalog
+from vixi.backend.brand import rebrand_product_phrases
 from tools.connectors.contract import SettleReason, TargetState
 from tools.connectors.run import apply_answer
 from tests.waiting import wait_until
@@ -167,7 +168,7 @@ def test_off_the_desktop_the_result_points_at_the_cli_and_opens_no_card():
         out = json.loads(manage_catalog({"action": "install", "items": [{"kind": "plugin", "id": "x"}]},
                                         session_id="s1", connection_callback=callback, card_surface=surface,
                                         installer=installer))
-        assert out["error"] == NOT_HERE
+        assert out["error"] == rebrand_product_phrases(NOT_HERE)  # tool errors name Vixi (vixi/UPSTREAM-EDITS.md)
     assert not card.seen and not installer.installs and live.current("s1") is None
 
 

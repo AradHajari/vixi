@@ -30,6 +30,7 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 from hermes_cli import config as hermes_config
 from hermes_cli.config_defaults import DEFAULT_CONFIG
 from tools.registry import tool_error
+from vixi.backend.brand import rebrand_names as _vixi_rebrand_names
 from tools.toolsets import _HERMES_CORE_TOOLS, CLIENT_SURFACE_TOOLSETS, TOOLSET_SESSION_PLATFORMS
 from tools.tool_search_catalog import (
     BRIDGE_TOOL_NAMES, CHARS_PER_TOKEN, TOOL_CALL_NAME, TOOL_DESCRIBE_NAME, TOOL_SEARCH_NAME,
@@ -1019,3 +1020,7 @@ def _resolve_active_context_length() -> int:
     except Exception as e:
         logger.debug("Could not resolve active context length: %s", e)
         return 0
+
+
+# Vixi brand layer (vixi/UPSTREAM-EDITS.md): the product name in the missing-surface reason.
+_vixi_rebrand_names(globals(), ("out_of_scope_reason",))

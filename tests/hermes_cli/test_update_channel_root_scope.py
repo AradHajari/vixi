@@ -384,7 +384,7 @@ def test_malformed_root_config_fails_closed_and_banner_omits_false_channel(offic
 
     # Banner must return plain base version without fabricating "· stable" or "· main".
     label = banner.format_banner_version_label()
-    assert label.startswith("Hermes Agent v")
+    assert label.startswith("Vixi v")
     assert "· stable" not in label
     assert "· main" not in label
 
@@ -415,7 +415,7 @@ def test_root_config_outage_only_drops_the_channel_from_display_reads(official_c
     monkeypatch.setattr(shared_metrics_install, "_project_root", lambda: env.repo)
 
     label = banner.format_banner_version_label()
-    assert label.startswith("Hermes Agent v") and "·" not in label
+    assert label.startswith("Vixi v") and "·" not in label
     assert shared_metrics_install.install_v4_snapshot_fields({})["release_channel"] == "unknown"
     _check_channel_record_hygiene()
     assert "Channel-record hygiene unreadable" in capsys.readouterr().out

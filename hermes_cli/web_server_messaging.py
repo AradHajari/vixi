@@ -12,6 +12,7 @@ from fastapi import HTTPException
 from pathlib import Path
 from typing import Any, Optional
 from hermes_cli.config_provider_env import core_declared_env_names
+from vixi.backend.brand import rebrand_names as _vixi_rebrand_names
 from hermes_cli.config import (
     OPTIONAL_ENV_VARS, _manifest_env_info, _platform_plugin_manifests, write_platform_config_field)
 from hermes_cli.setup_hidden_env import is_setup_hidden_env as _is_setup_hidden_env
@@ -328,3 +329,7 @@ def _telegram_onboarding_request_sync(
     if not isinstance(parsed, dict):
         raise HTTPException(status_code=502, detail=_TELEGRAM_INVALID)
     return parsed
+
+
+# Vixi brand layer (vixi/UPSTREAM-EDITS.md): the product name and docs on the core channel cards.
+_vixi_rebrand_names(globals(), ("_PLATFORM_OVERRIDES",))

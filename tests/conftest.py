@@ -500,8 +500,9 @@ def _reset_foreground_exit_fence():
 @pytest.fixture(autouse=True)
 def _upstream_nous_guest_default(request, monkeypatch):
     """Vixi ships ``nous.guest: false`` (no Nous free tier); upstream's tests are written against its
-    default, true, so they run with it. tests/vixi/ keeps the shipped default (vixi/UPSTREAM-EDITS.md)."""
-    if "/tests/vixi/" in str(request.node.path).replace("\\", "/"):
+    default, true, so they run with it. tests/vixi_provider/ and tests/vixi_brand/ keep the shipped default
+    (vixi/UPSTREAM-EDITS.md)."""
+    if "/tests/vixi_" in str(request.node.path).replace("\\", "/"):
         return
     from hermes_cli.config_defaults import DEFAULT_CONFIG
     monkeypatch.setitem(DEFAULT_CONFIG["nous"], "guest", True)

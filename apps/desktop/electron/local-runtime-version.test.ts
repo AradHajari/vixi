@@ -13,6 +13,12 @@ describe('local client version source', (): void => {
     expect(parseLocalRuntimeVersion('gateway: v0.21.5+6634\n')).toBe('')
   })
 
+  it('parses the Vixi-branded version line (vixi/UPSTREAM-EDITS.md)', (): void => {
+    expect(parseLocalRuntimeVersion('Vixi v0.23.6+2321.g2e206f7 (2026.9.24) · upstream 2e206f7e\n')).toBe(
+      '0.23.6+2321.g2e206f7'
+    )
+  })
+
   it('probes the installation launcher with a bounded command and ignores remote values', async (): Promise<void> => {
     const run: VersionProbeRunner = vi.fn(async (_command, args, options) => {
       expect(args).toEqual(['--version'])

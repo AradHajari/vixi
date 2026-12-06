@@ -15,6 +15,7 @@ import pytest
 from hermes_cli import main_dashboard
 from hermes_cli.subcommands import dashboard as dashboard_cmd
 from hermes_cli.subcommands.dashboard import DASHBOARD_DEPRECATION, SERVE_DEPRECATION, build_serve_parser
+from vixi.backend.brand import rebrand_text
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 _DRY_RUN = "`hermes gateway migrate --backends --apply --dry-run`"
@@ -96,6 +97,7 @@ def test_help_carries_the_notice_and_the_desktop_capability_probe_still_matches(
     res = _help(command)
     assert res.returncode == 0
     flat = " ".join(res.stdout.split())
+    text = rebrand_text(text)  # `--help` pages are branded (vixi/UPSTREAM-EDITS.md)
     assert " ".join(text.split()) in flat
     if command == "serve":  # what Desktop's SSH probe greps for in `serve --help`
         assert "--ssh-session-token-file" in res.stdout and "--ssh-owner-nonce" in res.stdout

@@ -11,6 +11,7 @@ import re
 import sys
 from functools import lru_cache
 
+
 # `--profile` / `-p` is consumed by ``main._apply_profile_override`` before argparse runs
 # (it sets ``HERMES_HOME`` and strips itself from ``sys.argv``), so it isn't on the parser.
 # Listed here so all "carry over on relaunch" metadata lives in one file.
@@ -380,6 +381,14 @@ class HermesArgumentParser(argparse.ArgumentParser):
             lines.append(f"Run `{self.prog} --help` to see all commands.")
             self.exit(2, "\n".join(lines) + "\n")
         super()._check_value(action, value)
+
+    def format_help(self):
+        # Vixi brand layer (vixi/UPSTREAM-EDITS.md): the product name in every `--help` page. Imported
+        # here, not at the top: hermes_bootstrap imports this module before any application code, and
+        # the update/recovery closure (update_cmd._UPDATE_CRITICAL_FILES) must not depend on vixi/.
+        from vixi.backend.brand import rebrand_text
+
+        return rebrand_text(super().format_help())
 
 
 def build_top_level_parser():

@@ -38,7 +38,7 @@ def fake_locale(tmp_path, monkeypatch):
     long_text = "L" * 300
     catalog = {
         "gateway": {"exec_approval": {
-            "header": "Hermes <wants> & runs", "reason_label": "Why <flag>",
+            "header": "Vixi <wants> & runs", "reason_label": "Why <flag>",
             "smart_deny_line": "Smart & <DENY>: one op only", "action_once": long_text,
             "action_session": "S", "action_always": "A", "action_deny": "D",
         }},
@@ -92,7 +92,7 @@ def test_unauthorized_notice_is_resolved_per_call_not_at_import(module):
 def test_telegram_card_escapes_translated_text_before_html_wrapping(fake_locale):
     fake_locale()
     adapter = TelegramAdapter.__new__(TelegramAdapter)
-    assert adapter._EA_HEADER == "⚠️ <b>Hermes &lt;wants&gt; &amp; runs</b>\n\n"
+    assert adapter._EA_HEADER == "⚠️ <b>Vixi &lt;wants&gt; &amp; runs</b>\n\n"
     assert adapter._EA_REASON_LABEL == "Why &lt;flag&gt;: "
     assert adapter._EA_SMART_DENY_LINE == "\n\n<b>Smart &amp; &lt;DENY&gt;:</b> one op only"
 
@@ -163,7 +163,7 @@ def test_discord_native_slash_text_respects_100_char_cap(fake_locale):
 def test_discord_card_uses_shared_contract_and_platform_copy(fake_locale):
     fake_locale()
     adapter = DiscordAdapter.__new__(DiscordAdapter)
-    assert adapter._EA_HEADER == "⚠️ **Hermes <wants> & runs**\n\nQ?\n\n**Cmd:**\n"
+    assert adapter._EA_HEADER == "⚠️ **Vixi <wants> & runs**\n\nQ?\n\n**Cmd:**\n"
     assert adapter._EA_REASON_LABEL == "**Why <flag>:** "
     assert adapter._EA_SMART_DENY_LINE == "\n\n**Smart & <DENY>:** one op only"
 

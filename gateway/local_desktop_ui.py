@@ -38,6 +38,8 @@ import threading
 import time
 from typing import Any, Callable
 
+from vixi.backend.brand import rebrand_names as _vixi_rebrand_names
+
 logger = logging.getLogger(__name__)
 
 # Agent attributes ``wire`` installs for one local-viewer turn (restored by ``local_viewer_events``).
@@ -353,3 +355,7 @@ def release(token) -> None:
             _turns.pop(key, None)
         if (_workspace_routes.get(key) or (None,) * 4)[3] is publish:
             _workspace_routes.pop(key, None)
+
+
+# Vixi brand layer (vixi/UPSTREAM-EDITS.md): the product name in the model-facing "no window answered" replies.
+_vixi_rebrand_names(globals(), ("_PREVIEW_ACTION_BRIDGE_UNAVAILABLE", "_THEME_UNANSWERED", "_TOUR_BRIDGE_UNAVAILABLE"))

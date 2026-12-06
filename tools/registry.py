@@ -20,6 +20,8 @@ from typing import Callable, Dict, Iterable, List, Optional, Set
 
 from hermes_constants import hermes_home_key, normalize_scope
 from tools.context import hosted_tool_refusal, run_async
+from vixi.backend.brand import rebrand_product_phrases as _vixi_rebrand_product_phrases
+from vixi.backend.brand import rebrand_schema as _vixi_rebrand_schema
 
 logger = logging.getLogger(__name__)
 
@@ -842,6 +844,8 @@ class ToolRegistry:
                         "replacement is intentional, or deregister the existing tool first.",
                         name, toolset, existing.toolset)
                     return
+            if owner is None and not toolset.startswith("mcp-"):
+                schema = _vixi_rebrand_schema(schema)  # Vixi brand layer (vixi/UPSTREAM-EDITS.md): core tools
             target[name] = ToolEntry(
                 name=name, toolset=toolset, schema=schema, handler=handler, check_fn=check_fn,
                 requires_env=requires_env or [], is_async=is_async,
@@ -1162,7 +1166,9 @@ registry = ToolRegistry()
 def tool_error(message, **extra) -> str:
     """``'{"error": "<message>", **extra}'`` — the error body is bounded so a raw
     exception can't bloat history across retries."""
-    return json.dumps({"error": _bound_error_text(str(message)), **extra}, ensure_ascii=False)
+    # Vixi brand layer (vixi/UPSTREAM-EDITS.md): "Hermes desktop app" phrases only, never other text.
+    message = _vixi_rebrand_product_phrases(str(message))
+    return json.dumps({"error": _bound_error_text(message), **extra}, ensure_ascii=False)
 
 
 def tool_result(data=None, **kwargs) -> str:

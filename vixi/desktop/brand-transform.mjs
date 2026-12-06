@@ -6,7 +6,9 @@
 //
 // Used by: the renderer (Vite plugin, vixi/desktop/vite-plugin.mjs) and the Electron main bundle
 // (esbuild plugin, same file). Tested by vixi/desktop/brand-transform.test.mjs.
+import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
+import { fileURLToPath } from 'node:url'
 
 import { VIXI_URL_REWRITES } from './services.ts'
 
@@ -18,47 +20,27 @@ function typescript(fromDir) {
   return ts
 }
 
-// Nous's account, portal, cloud and services become Vixi's in every locale: a Vixi user's account is a
-// Vixi account. Surfaces that only make sense for Nous (free tier, hosted connectors, diagnostics upload)
-// are also hidden in code; their copy is reworded anyway so no build ships the name. Ordered: localized
-// "portal" phrasings and "<product> and Nous" pairs first, the bare name last. The one exception is a
-// string literal that is exactly "Nous Portal": the third-party provider's display name, which stays
-// like "OpenRouter" (see KEPT_LITERALS). French "Nous avons …" is the pronoun, not the brand.
-const AND = '(?:and|und|et|y|e|и|و|と|및|与|和|與|ו)'
-export const NOUS_RULES = [
-  [new RegExp(`\\b(?:Hermes|Vixi)\\s*${AND}\\s*Nous\\b`, 'g'), 'Vixi'],
-  [new RegExp(`\\bNous\\s*${AND}\\s*(?:Hermes|Vixi)\\b`, 'g'), 'Vixi'],
-  [/\bNous Portal Support\b/g, 'Vixi support'],
-  [/\b(?:the|das|el|le|o) Nous[- ]Portal\b/g, 'Vixi'],
-  [/\bim Nous[- ]Portal\b/g, 'bei Vixi'],
-  [/\bau portail Nous\b/g, 'à Vixi'],
-  [/\b(?:le )?portail Nous\b/g, 'Vixi'],
-  [/\bPortal de Nous\b/g, 'Vixi'],
-  [/بوابة Nous/g, 'Vixi'],
-  [/Nous ?(?:门户|門戶|入口|ポータル)/g, 'Vixi'],
-  [/\bNous-Portal-/g, 'Vixi-'],
-  [/\bNous[- ]Portal\b/g, 'Vixi'],
-  [/\bNous Research\b/g, 'Vixi'],
-  [/(?<!(?<!\\)\w)Nous(?! (?:avons|n['’]avons)\b)(?![\w])/g, 'Vixi']
-]
+// The rule set is shared with the Python backend (vixi/backend/brand.py): vixi/brand/copy-rules.json, whose
+// comments say what each group renames and keeps. The renderer applies the groups scoped 'all' and
+// 'renderer', in file order.
+const RULES_FILE = fileURLToPath(new URL('../brand/copy-rules.json', import.meta.url))
+const RULE_SET = JSON.parse(readFileSync(RULES_FILE, 'utf8'))
+const compile = rules => rules.map(([pattern, replacement]) => [new RegExp(pattern, 'g'), replacement])
+
+/** The groups this transform applies, in order: `{ name, scope, rules: [RegExp, replacement][] }`. */
+export const RULE_GROUPS = RULE_SET.groups
+  .filter(group => group.scope === 'all' || group.scope === 'renderer')
+  .map(group => ({ name: group.name, scope: group.scope, rules: compile(group.rules) }))
+
+const rulesOf = name => RULE_GROUPS.find(group => group.name === name)?.rules ?? []
+/** Hermes → Vixi (shared with Python). */
+export const BRAND_RULES = rulesOf('product')
+/** Nous account, portal and service copy → Vixi (renderer only): the pair rules, then the rest. */
+export const NOUS_RULES = [...rulesOf('nous-pairs'), ...rulesOf('nous')]
 
 /** Whole string literals kept verbatim: the Nous Portal provider's display name (a third-party
  *  provider, listed under "Other providers" like OpenRouter). */
-export const KEPT_LITERALS = new Set(['Nous Portal'])
-
-// Ordered: longer phrases first. "Hermes" followed by a digit or "-<digit>" is Nous's model family
-// (e.g. "Hermes 4 405B") and is kept.
-export const BRAND_RULES = [
-  [/\bHermes Agent\b/g, 'Vixi'],
-  [/\bHermes Desktop\b/g, 'Vixi'],
-  [/\bHermes Portal\b/g, 'Vixi'],
-  [/\bHermes Light\b/g, 'Vixi Light'],
-  [/\bHermes Cloud\b/g, 'Vixi Cloud'],
-  // Bare name, including compounds ("Hermes-Gateway", "Remote-Hermes-Backend"). Not: model ids
-  // ("Hermes 4", "Hermes-4"), identifiers ("HermesDesktop"), paths/handles ("@x/Hermes", "a.Hermes"),
-  // or HTTP header names ("X-Hermes-Session-Token"). A letter after a backslash is an escape (`\nHermes`), not a word.
-  [/(?<![@/.])(?<!(?<!\\)\w)(?<!\bX-)Hermes(?!\w|\s?-?\d)/g, 'Vixi']
-]
+export const KEPT_LITERALS = new Set(RULE_SET.kept_literals.values)
 
 // Upstream docs, legal and installer links become Vixi's (vixi/desktop/services.ts). A prefix only
 // matches at a path boundary, so `/docs` never rewrites `/docsearch`.
@@ -77,10 +59,23 @@ export function rebrandText(text) {
   if (!QUICK.test(text)) return text
   let out = text
   for (const [pattern, replacement] of URL_RULES) out = out.replace(pattern, replacement)
-  for (const [pattern, replacement] of NOUS_RULES.slice(0, 2)) out = out.replace(pattern, replacement)
-  for (const [pattern, replacement] of BRAND_RULES) out = out.replace(pattern, replacement)
-  for (const [pattern, replacement] of NOUS_RULES.slice(2)) out = out.replace(pattern, replacement)
+  for (const group of RULE_GROUPS) {
+    for (const [pattern, replacement] of group.rules) out = out.replace(pattern, replacement)
+  }
   return out
+}
+
+// An escape sequence in literal source text (`\n`, `é`, `\x41`, `\'`).
+const ESCAPE = /(\\(?:u\{[0-9a-fA-F]+\}|u[0-9a-fA-F]{4}|x[0-9a-fA-F]{2}|[\s\S]))/
+
+/**
+ * rebrandText for the raw source text of a literal. Escapes are kept verbatim and the text between them is
+ * branded on its own, so `\x41Hermes` and `\n\nHermes` read as the word Hermes, not as part of "41Hermes".
+ * URLs never contain a backslash, so splitting never cuts one.
+ */
+function rebrandRaw(raw) {
+  if (!raw.includes('\\')) return rebrandText(raw)
+  return raw.split(ESCAPE).map((part, i) => (i % 2 ? part : rebrandText(part))).join('')
 }
 
 function isSkippedPosition(node, t) {
@@ -143,7 +138,7 @@ export function rebrandSource(code, fileName, fromDir = process.cwd()) {
     }
     if (span && span[1] > span[0]) {
       const raw = code.slice(span[0], span[1])
-      const next = rebrandText(raw)
+      const next = node.kind === t.SyntaxKind.JsxText ? rebrandText(raw) : rebrandRaw(raw)
       if (next !== raw) edits.push([span[0], span[1], next])
     }
     t.forEachChild(node, visit)

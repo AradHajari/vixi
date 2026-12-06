@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 from typing import Any, Awaitable, Callable, Optional, Sequence
 
 from hermes_constants import hermes_home_key
+from vixi.backend.brand import rebrand_fields as _vixi_rebrand_fields
 
 logger = logging.getLogger(__name__)
 # The verdict of an ``ensure_deps`` an async gateway caller already ran in an executor (#125607).
@@ -495,6 +496,8 @@ class PlatformRegistry:
             prev = entries.get(entry.name)
             if prev is not None:
                 logger.info("Platform '%s' re-registered (was %s, now %s)", entry.name, prev.source, entry.source)
+            # Vixi brand layer (vixi/UPSTREAM-EDITS.md): the product name in channel cards and platform hints.
+            _vixi_rebrand_fields(entry, ("dashboard_description", "docs_url", "platform_hint", "platform_hint_tool_notes"))
             entries[entry.name] = entry
             logger.debug("Registered platform adapter: %s (%s)", entry.name, entry.source)
 

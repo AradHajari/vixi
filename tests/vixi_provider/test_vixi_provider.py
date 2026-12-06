@@ -16,7 +16,7 @@ from typing import Any
 import pytest
 
 import providers
-from tests.vixi.fake_vixi import FakeVixi
+from tests.vixi_provider.fake_vixi import FakeVixi
 
 
 @pytest.fixture

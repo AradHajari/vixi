@@ -2280,7 +2280,7 @@ class TelegramAdapter(TelegramContactMixin, TelegramHeldInboundMixin, TelegramRe
             "The previous gateway session is still held open on Telegram's servers, "
             "or another process is using the same bot token. Retrying in the background; "
             "it reconnects automatically once the competing getUpdates session expires. "
-            "If it never recovers, check for another Hermes or OpenClaw instance using this token.")
+            "If it never recovers, check for another Vixi or OpenClaw instance using this token.")
         logger.error("[%s] %s Original error: %s", self.name, message, _redact_telegram_error_text(error, self._ptb_proxy_url))
         # Snapshot whether WE transition to fatal: a concurrent retry task suspended past the entry
         # guard reaches this branch too. Only the first transition notifies.

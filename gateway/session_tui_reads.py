@@ -75,7 +75,7 @@ def _status(authority, ref, live, policy, agent, arg) -> str:
     with _profile_runtime_scope(Path(authority.profile_id)):  # /egress's section reads the owner's profile
         egress = egress_status_lines()
     return '\n'.join([
-        'Hermes TUI Status', '', *status_lines(fields, 'session_id', 'path'),
+        'Vixi TUI Status', '', *status_lines(fields, 'session_id', 'path'),
         *([f"Project: {project['name']}"] if project else []),
         *status_lines(fields, 'title', 'model', 'created', 'last_activity', 'tokens', 'agent_running'), *egress])
 

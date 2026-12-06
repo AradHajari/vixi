@@ -70,6 +70,9 @@ def _skin_color(key: str, fallback: str) -> str:
 
 from hermes_cli import __release_date__ as RELEASE_DATE
 from hermes_cli.version_info import get_version_info
+from vixi.backend.brand import rebrand_names as _vixi_rebrand_names
+from vixi.backend.cli import BANNER_MAKER as _VIXI_BANNER_MAKER, VIXI_LOGO as _VIXI_LOGO
+from vixi.backend.cli import vixi_release_link as _vixi_release_link
 
 HERMES_AGENT_LOGO = """[bold #FFD700]██╗  ██╗███████╗██████╗ ███╗   ███╗███████╗███████╗       █████╗  ██████╗ ███████╗███╗   ██╗████████╗[/]
 [bold #FFD700]██║  ██║██╔════╝██╔══██╗████╗ ████║██╔════╝██╔════╝      ██╔══██╗██╔════╝ ██╔════╝████╗  ██║╚══██╔══╝[/]
@@ -613,7 +616,7 @@ def _banner_left_lines(model: str, cwd: str, session_id, context_length, provide
     marker = context_marker or ("pinned" if context_pinned else "")
     pin = f" ({marker})" if marker else ""
     ctx_str = _dim_sep(f"{_format_context_length(context_length)} context{pin}") if context_length else ""
-    nous_str = _dim_sep("Nous Research")
+    nous_str = _dim_sep(_VIXI_BANNER_MAKER)  # Vixi brand layer (vixi/UPSTREAM-EDITS.md)
     if (provider or "").strip().lower() == "moa":
         # MoA virtual provider: ``model`` is a preset name; show it with its aggregator.
         agg_label = _quiet(lambda: _moa_aggregator_label(model), "")
@@ -770,3 +773,9 @@ def build_welcome_banner(
         console.print(getattr(_bskin, "banner_logo", None) or HERMES_AGENT_LOGO)
         console.print()
     console.print(outer_panel)
+
+
+# Vixi brand layer (vixi/UPSTREAM-EDITS.md): the Vixi wordmark and product name in the banner.
+HERMES_AGENT_LOGO = _VIXI_LOGO
+_vixi_rebrand_names(globals(), ("format_banner_version_label",))
+get_latest_release_tag = _vixi_release_link(get_latest_release_tag)
