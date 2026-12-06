@@ -1,0 +1,46 @@
+{
+  "name": "@hermes/website",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/copy-extension.mjs && node ../../packages/ui/scripts/pdfjs-assets.mjs public/pdfjs && next dev -p 3000",
+    "build": "node scripts/copy-extension.mjs && node ../../packages/ui/scripts/pdfjs-assets.mjs public/pdfjs && next build",
+    "start": "next start -p 3000",
+    "typecheck": "node scripts/copy-extension.mjs && tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "mock": "pnpm --filter @hermes/mock-api start"
+  },
+  "dependencies": {
+    "@hermes/client": "workspace:*",
+    "@hermes/protocol": "workspace:*",
+    "@simplewebauthn/browser": "13.3.0",
+    "@stripe/react-stripe-js": "6.12.0",
+    "@stripe/stripe-js": "9.17.0",
+    "@vixi/ui": "workspace:*",
+    "highlight.js": "11.11.1",
+    "katex": "0.16.47",
+    "next": "16.4.6",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "react-markdown": "10.1.0",
+    "rehype-highlight": "7.0.2",
+    "rehype-katex": "7.0.1",
+    "remark-breaks": "4.0.0",
+    "remark-gfm": "4.0.1",
+    "remark-math": "6.0.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.13.0",
+    "@hermes/mock-api": "workspace:*",
+    "@playwright/test": "1.63.0",
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/node": "^22.18.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

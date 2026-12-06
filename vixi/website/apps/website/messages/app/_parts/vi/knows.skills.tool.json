@@ -1,0 +1,20 @@
+{
+  "title": "Mã đã lưu",
+  "approved": "Đã kiểm tra",
+  "pending": "Đang chờ kiểm tra",
+  "changed": "Đã bị đổi bên ngoài Vixi",
+  "rejected": "Bị từ chối",
+  "version": "Phiên bản {version}",
+  "approvedDetail": "Vixi đã viết mã này để dùng lại cho các việc tương tự. Một lượt kiểm tra bảo mật đã duyệt nó vào {date}.",
+  "approvedDetailNoDate": "Vixi đã viết mã này để dùng lại cho các việc tương tự. Một lượt kiểm tra bảo mật đã duyệt nó.",
+  "pendingDetail": "Vixi đã lưu mã này nhưng chưa thể kiểm tra bảo mật. Mã sẽ không chạy cho đến khi được duyệt.",
+  "changedDetail": "Mã đã bị thay đổi bên ngoài Vixi nên sẽ không chạy cho đến khi Vixi lưu và kiểm tra lại.",
+  "rejectedDetail": "Lượt kiểm tra bảo mật đã từ chối mã này nên nó sẽ không chạy.",
+  "reach": "Những gì nó truy cập được",
+  "never": "Nó không thể chạy chương trình khác hay đọc mật khẩu của bạn.",
+  "why": "Ghi chú kiểm tra",
+  "showCode": "Hiện mã",
+  "hideCode": "Ẩn mã",
+  "noCode": "Thiếu tệp mã.",
+  "revokeHint": "Xóa kỹ năng này để gỡ mã vĩnh viễn. Khóa nó để Vixi không thay đổi."
+}

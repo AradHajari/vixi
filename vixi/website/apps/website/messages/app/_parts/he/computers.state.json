@@ -1,0 +1,10 @@
+{
+  "offline": "לא מחובר",
+  "online": "מחובר",
+  "stopped": "נעצר",
+  "not_set_up": "לא הוגדר",
+  "needs_permission": "דרושה הרשאה",
+  "no_apps": "אין אפליקציות מורשות",
+  "ready": "מוכן",
+  "files_only": "קבצים ופקודות"
+}

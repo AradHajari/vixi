@@ -1,0 +1,12 @@
+{
+  "remove": "Hapus",
+  "removeTitle": "Hapus {name}?",
+  "removeBody": "Langsung berhenti. Pasangkan lagi untuk menggunakannya.",
+  "removed": "{name} dihapus",
+  "replaceIntro": "Atau ganti komputer yang tidak Anda pakai lagi:",
+  "replace": "Ganti {name}",
+  "replaceTitle": "Ganti {name}?",
+  "replaceBody": "{name} langsung berhenti. Pasangkan lagi untuk menggunakannya.",
+  "replaced": "{old} dihapus. {name} terhubung.",
+  "limitWho": "{name} ingin terhubung. Paket Anda punya tempat untuk {count, plural, other {# komputer}}."
+}

@@ -1,0 +1,8 @@
+{
+  "label": "Parkopplingskod",
+  "title": "Anslut den här datorn med en kod",
+  "copy": "Kopiera koden",
+  "qr": "QR-kod",
+  "hint": "Öppna Enheter › Lägg till en dator på telefonen eller webbplatsen och ange koden, eller skanna QR-koden med telefonens kamera.",
+  "expiresIn": "Går ut om {time}"
+}

@@ -1,0 +1,120 @@
+{
+  "title": "Kullanım",
+  "description": "Vixi'nizin maliyeti; iş türüne, güne ve sohbete göre. Maliyetler, kesin kullanımdan liste fiyatlarıyla tahmin edilir.",
+  "scope": {
+    "label": "Kimin kullanımı",
+    "me": "Ben",
+    "org": "Kuruluş"
+  },
+  "range": {
+    "label": "Zaman aralığı",
+    "period": "Bu faturalandırma dönemi",
+    "7d": "Son 7 gün",
+    "30d": "Son 30 gün",
+    "90d": "Son 90 gün",
+    "this_month": "Bu ay",
+    "last_month": "Geçen ay"
+  },
+  "kpi": {
+    "total": "Toplam maliyet",
+    "requests": "İstekler",
+    "tokens": "Token",
+    "images": "Görseller",
+    "up": "Önceki döneme göre %{pct} arttı",
+    "down": "Önceki döneme göre %{pct} azaldı",
+    "same": "Önceki dönemle aynı",
+    "noPrev": "Henüz karşılaştıracak bir şey yok"
+  },
+  "daily": {
+    "title": "Günlük maliyet",
+    "chartLabel": "{days} günlük günlük maliyet, toplam {total}",
+    "hover": "{date}: {cost} · {requests} istek",
+    "peak": "En yüksek gün {cost}",
+    "today": "Bugün",
+    "none": "Bu aralıkta henüz kullanım yok."
+  },
+  "byType": {
+    "title": "İş türüne göre",
+    "notMetered": "Henüz ölçülmüyor"
+  },
+  "category": {
+    "chat": "Sohbetler",
+    "helpers": "Yardımcılar ve ekipler",
+    "automations": "Otomasyonlar",
+    "browser": "Tarayıcı",
+    "tools": "Ücretli araçlar ve bağlayıcılar",
+    "files": "Dosyalar, arama ve bellek",
+    "voice": "Ses",
+    "images": "Görseller",
+    "other": "Diğer"
+  },
+  "byTier": {
+    "title": "Zeka düzeyine göre",
+    "none": "Bu aralıkta hiçbir şey kullanılmadı."
+  },
+  "tier": {
+    "smart": "En iyi",
+    "fast": "Hızlı",
+    "image": "Görsel oluşturma",
+    "embed": "Arama ve bellek dizinleme",
+    "other": "Diğer"
+  },
+  "top": {
+    "chats": "En çok kullanılan sohbetler",
+    "automations": "En çok kullanılan otomasyonlar",
+    "untitled": "Başlıksız veya silinmiş sohbet",
+    "untitledAutomation": "Otomasyon",
+    "requests": "{count, plural, one {# istek} other {# istek}}",
+    "none": "Henüz bir şey yok."
+  },
+  "members": {
+    "title": "Kişiler",
+    "description": "Kuruluşunuzdaki herkes, en pahalıdan başlayarak. Dökümünü görmek için birini açın.",
+    "teammate": "Yapay zeka takım arkadaşı",
+    "back": "Herkes",
+    "viewing": "{name} kullanımı",
+    "share": "Toplamın %{pct}'i"
+  },
+  "detail": {
+    "title": "Ayrıntılar",
+    "description": "Gün, iş türü, model ve sohbet başına bir satır.",
+    "more": "Daha fazla göster",
+    "export": "CSV olarak dışa aktar",
+    "empty": "Bu aralıkta satır yok.",
+    "helpers": "{title} sohbetindeki yardımcılar",
+    "helpersUntitled": "Yardımcılar",
+    "noItem": "—",
+    "col": {
+      "date": "Tarih",
+      "member": "Kişi",
+      "type": "İş türü",
+      "item": "Sohbet veya otomasyon",
+      "tier": "Model",
+      "requests": "İstekler",
+      "inputTokens": "Girdi token'ları",
+      "outputTokens": "Çıktı token'ları",
+      "cacheRead": "Okunan önbellek token'ları",
+      "cacheWrite": "Yazılan önbellek token'ları",
+      "units": "Görseller",
+      "cost": "Maliyet"
+    }
+  },
+  "updated": "{when} güncellendi.",
+  "notMeteredNote": "Tarayıcı, ücretli araçlar ve ses henüz ölçülmediği için maliyet göstermiyor.",
+  "error": "Kullanımınız yüklenemedi.",
+  "retry": "Tekrar dene",
+  "allowance": {
+    "title": "Bugünkü hakkınız",
+    "left": "%{pct} kaldı",
+    "reached": "Bugünlük bitti",
+    "amountLeft": "{limit} tutarından {left} kaldı",
+    "reachedAmount": "Bugünün {limit} tutarının tamamı kullanıldı",
+    "usedToday": "%{pct} kaldı · bugün {used} kullanıldı",
+    "resetsAt": "{time} saatinde sıfırlanır ({relative})",
+    "counts": "Her yapay zekâ isteği sayılır: sohbetler, yardımcılar ve ekipler, otomasyonlar, görseller, arama ve bellek.",
+    "notCounted": "Tarayıcı kullanımı ve ses sayılmaz.",
+    "resetsDaily": "Her gün 00:00 UTC’de yenilenir",
+    "upgrade": "Daha büyük bir hak alın"
+  },
+  "period": "{from} – {to}"
+}

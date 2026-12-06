@@ -1,0 +1,120 @@
+{
+  "title": "利用状況",
+  "description": "Vixi にかかった費用を、作業の種類、日、チャットごとに表示します。費用は正確な利用量から定価で見積もっています。",
+  "scope": {
+    "label": "誰の利用状況",
+    "me": "自分",
+    "org": "組織"
+  },
+  "range": {
+    "label": "期間",
+    "period": "今回の請求期間",
+    "7d": "過去 7 日間",
+    "30d": "過去 30 日間",
+    "90d": "過去 90 日間",
+    "this_month": "今月",
+    "last_month": "先月"
+  },
+  "kpi": {
+    "total": "合計費用",
+    "requests": "リクエスト",
+    "tokens": "トークン",
+    "images": "画像",
+    "up": "前の期間より {pct}% 増加",
+    "down": "前の期間より {pct}% 減少",
+    "same": "前の期間と同じ",
+    "noPrev": "まだ比較できるものがありません"
+  },
+  "daily": {
+    "title": "1 日あたりの費用",
+    "chartLabel": "{days} 日間の 1 日あたりの費用、合計 {total}",
+    "hover": "{date}: {cost} · {requests} 件のリクエスト",
+    "peak": "最も高い日 {cost}",
+    "today": "今日",
+    "none": "この期間の利用はまだありません。"
+  },
+  "byType": {
+    "title": "作業の種類別",
+    "notMetered": "まだ計測されていません"
+  },
+  "category": {
+    "chat": "チャット",
+    "helpers": "ヘルパーとチーム",
+    "automations": "オートメーション",
+    "browser": "ブラウザー",
+    "tools": "有料ツールとコネクター",
+    "files": "ファイル、検索、メモリ",
+    "voice": "音声",
+    "images": "画像",
+    "other": "その他"
+  },
+  "byTier": {
+    "title": "知能レベル別",
+    "none": "この期間に使ったものはありません。"
+  },
+  "tier": {
+    "smart": "高性能",
+    "fast": "高速",
+    "image": "画像生成",
+    "embed": "検索とメモリのインデックス作成",
+    "other": "その他"
+  },
+  "top": {
+    "chats": "上位のチャット",
+    "automations": "上位のオートメーション",
+    "untitled": "タイトルなし、または削除されたチャット",
+    "untitledAutomation": "オートメーション",
+    "requests": "{count, plural, other {# 件のリクエスト}}",
+    "none": "まだありません。"
+  },
+  "members": {
+    "title": "メンバー",
+    "description": "組織の全員を費用の高い順に表示します。メンバーを開くと内訳を確認できます。",
+    "teammate": "AI チームメイト",
+    "back": "全員",
+    "viewing": "{name} の利用状況",
+    "share": "合計の {pct}%"
+  },
+  "detail": {
+    "title": "詳細",
+    "description": "日、作業の種類、モデル、チャットごとに 1 行です。",
+    "more": "さらに表示",
+    "export": "CSV を書き出す",
+    "empty": "この期間に行はありません。",
+    "helpers": "{title} のヘルパー",
+    "helpersUntitled": "ヘルパー",
+    "noItem": "—",
+    "col": {
+      "date": "日付",
+      "member": "メンバー",
+      "type": "作業の種類",
+      "item": "チャットまたはオートメーション",
+      "tier": "モデル",
+      "requests": "リクエスト",
+      "inputTokens": "入力トークン",
+      "outputTokens": "出力トークン",
+      "cacheRead": "読み取ったキャッシュトークン",
+      "cacheWrite": "書き込んだキャッシュトークン",
+      "units": "画像",
+      "cost": "費用"
+    }
+  },
+  "updated": "{when}に更新しました。",
+  "notMeteredNote": "ブラウザー、有料ツール、音声はまだ計測されていないため、費用は表示されません。",
+  "error": "利用状況を読み込めませんでした。",
+  "retry": "もう一度試す",
+  "allowance": {
+    "title": "今日の利用枠",
+    "left": "残り{pct}%",
+    "reached": "今日の分は使い切りました",
+    "amountLeft": "残り {left}（{limit} 中）",
+    "reachedAmount": "今日の {limit} を使い切りました",
+    "usedToday": "残り {pct}% · 今日の使用 {used}",
+    "resetsAt": "{time} にリセット（{relative}）",
+    "counts": "AI へのリクエストはすべて対象です: チャット、ヘルパーとチーム、オートメーション、画像、検索とメモリ。",
+    "notCounted": "ブラウザの利用と音声は対象外です。",
+    "resetsDaily": "毎日UTC 0:00にリセット",
+    "upgrade": "もっと大きい利用枠を取得"
+  },
+  "period": "{from}〜{to}"
+}

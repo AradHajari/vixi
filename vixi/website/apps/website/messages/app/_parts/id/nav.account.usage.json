@@ -1,0 +1,12 @@
+{
+  "title": "Penggunaan",
+  "window5h": "5 jam",
+  "window7d": "7 hari",
+  "window30d": "30 hari",
+  "windowDay": "hari ini",
+  "windowOther": "batas",
+  "notReported": "Tidak dilaporkan",
+  "used": "{pct}% batas {window} terpakai",
+  "resetsIn": "reset dalam {when}",
+  "resetsAt": "reset {when}"
+}

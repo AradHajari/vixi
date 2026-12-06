@@ -1,0 +1,11 @@
+{
+  "title": "Application Vixi AI",
+  "version": "Vixi AI {version}",
+  "hint": "Les mises à jour se téléchargent en arrière-plan. Vous choisissez quand redémarrer.",
+  "check": "Rechercher des mises à jour",
+  "checking": "Recherche de mises à jour…",
+  "latest": "Vous avez la dernière version.",
+  "ready": "La version {version} est prête à être installée.",
+  "restart": "Redémarrer pour mettre à jour",
+  "failed": "Impossible de rechercher des mises à jour : {error}"
+}

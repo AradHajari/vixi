@@ -1,0 +1,13 @@
+{
+  "passkey": "패스키로 확인",
+  "password": "또는 계정 비밀번호",
+  "passwordFirst": "계정 비밀번호",
+  "withPassword": "비밀번호로 확인",
+  "google": "Google로 확인",
+  "googleWaiting": "Google 창에서 완료하세요. 그다음은 자동으로 진행돼요.",
+  "sendCode": "코드를 이메일로 받기",
+  "codeSent": "6자리 코드를 이메일로 보냈어요.",
+  "code": "코드",
+  "withCode": "코드로 확인",
+  "notConfirmed": "본인임이 확인되지 않았어요. 다시 시도하세요."
+}

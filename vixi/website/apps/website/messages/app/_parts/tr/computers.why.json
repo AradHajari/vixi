@@ -1,0 +1,12 @@
+{
+  "needs_app": "Vixi'yi çalıştıramaz: Vixi AI uygulaması gerekiyor.",
+  "no_sandbox": "Vixi'yi çalıştıramaz: bu bilgisayarda korumalı alan yok.",
+  "disabled": "Vixi'yi çalıştıramaz: ayarlarında kapatılmış.",
+  "stale": "Şu anda Vixi'yi çalıştıramaz: bilgileri güncel değil.",
+  "low_battery": "Şu anda Vixi'yi çalıştıramaz: pil zayıf.",
+  "thermal": "Şu anda Vixi'yi çalıştıramaz: çok ısındı.",
+  "crash_loop": "Şu anda Vixi'yi çalıştıramaz: sürekli duruyordu. Birazdan yeniden dener.",
+  "other": "Şu anda Vixi'yi çalıştıramaz.",
+  "empty": "Vixi bulutta çalışıyor. Orada çalıştırmak için bir bilgisayar bağlayın.",
+  "allOffline": "Bilgisayarlarınız çevrimdışıyken Vixi bulutta çalışır."
+}

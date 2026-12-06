@@ -1,0 +1,47 @@
+{
+  "download": {
+    "aria": "Pobieranie: {title}",
+    "starting": "Uruchamianie…",
+    "peers": "Szukanie źródeł (użytkownicy: {peers})…",
+    "progress": "{pct}% z {total}",
+    "speed": "{speed}/s",
+    "eta": "zostało {eta}",
+    "peerCount": "Użytkownicy: {n}",
+    "converting": "Konwertowanie, by działało na każdym urządzeniu… {pct}%",
+    "convertingNoPct": "Konwertowanie, by działało na każdym urządzeniu…",
+    "sharing": "Prawie gotowe…",
+    "cancel": "Anuluj",
+    "cancelTitle": "Zatrzymaj pobieranie i usuń pobrane dane",
+    "cancelled": "Pobieranie anulowane",
+    "failed": "Pobieranie nie powiodło się",
+    "playNow": "Odtwórz teraz",
+    "playWhileDownloading": "Odtwarza się, gdy reszta się pobiera",
+    "buffering": "Buforowanie… {pct}%",
+    "playsWhenDone": "Ten format odtworzysz po zakończeniu pobierania",
+    "playerFailed": "Nie da się jeszcze odtworzyć. Spróbuj za chwilę.",
+    "retry": "Spróbuj ponownie",
+    "fromSource": "Źródło: {source}",
+    "credit": "Autor: {text}",
+    "licence": "Licencja: {name}",
+    "viaTorrent": "przez BitTorrent (Internet Archive)",
+    "switchedToDirect": "przełączono na pobieranie bezpośrednie",
+    "unavailable": "To pobieranie nie jest już dostępne"
+  },
+  "title": {
+    "aria": "{title}: {verb, select, watch {gdzie obejrzeć} listen {gdzie posłuchać} other {gdzie przeczytać}}",
+    "watch": "Gdzie obejrzeć",
+    "listen": "Gdzie posłuchać",
+    "read": "Gdzie przeczytać",
+    "trailer": "Odtwórz zwiastun",
+    "trailerOnYoutube": "Zwiastun na YouTube",
+    "more": "Więcej",
+    "less": "Mniej",
+    "copyrighted": "Chronione prawem autorskim: Vixi tego nie pobiera, ale tu zdobędziesz to legalnie.",
+    "unavailable": "Ta karta nie jest już dostępna",
+    "openOn": "Otwórz {name}"
+  },
+  "player": {
+    "loading": "Ładowanie odtwarzacza…",
+    "failed": "Nie udało się odtworzyć tego pliku"
+  }
+}

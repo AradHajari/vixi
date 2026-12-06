@@ -1,0 +1,10 @@
+{
+  "offline": "Offline",
+  "online": "Online",
+  "stopped": "Dihentikan",
+  "not_set_up": "Belum disiapkan",
+  "needs_permission": "Perlu izin",
+  "no_apps": "Tidak ada aplikasi yang diizinkan",
+  "ready": "Siap",
+  "files_only": "File dan perintah"
+}

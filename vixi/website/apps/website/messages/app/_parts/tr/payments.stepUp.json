@@ -1,0 +1,13 @@
+{
+  "passkey": "Geçiş anahtarıyla onayla",
+  "password": "Ya da hesap parolanız",
+  "passwordFirst": "Hesap parolanız",
+  "withPassword": "Parolayla onayla",
+  "google": "Google ile onayla",
+  "googleWaiting": "Google penceresinde tamamla. Gerisi kendiliğinden devam eder.",
+  "sendCode": "Bana e-postayla kod gönder",
+  "codeSent": "Sana e-postayla 6 haneli bir kod gönderdik.",
+  "code": "Kod",
+  "withCode": "Kodla onayla",
+  "notConfirmed": "Bu, senin olduğunu doğrulamadı. Tekrar dene."
+}

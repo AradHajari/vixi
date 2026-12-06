@@ -1,0 +1,14 @@
+{
+  "mode": {
+    "manual": "Pergunta antes de qualquer ação arriscada.",
+    "smart": "Pergunta só quando algo é realmente arriscado.",
+    "auto": "Nunca pergunta. Você escolhe as exceções abaixo."
+  },
+  "autoAll": "Todas as ações abaixo sem perguntar, inclusive as adicionadas depois. Os pagamentos sempre passam por você.",
+  "undo": "Desfazer",
+  "restored": "Restaurado",
+  "searchSettings": "Buscar nas configurações",
+  "searchActivity": "Buscar na atividade",
+  "planGift": "Nada a pagar nem gerenciar.",
+  "planIncluded": "O que está incluído"
+}

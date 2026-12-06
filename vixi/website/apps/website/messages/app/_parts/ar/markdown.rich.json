@@ -1,0 +1,22 @@
+{
+  "sortBy": "الترتيب حسب {column}",
+  "sortedAsc": "مرتّب حسب {column} تصاعديًا",
+  "sortedDesc": "مرتّب حسب {column} تنازليًا",
+  "copyTable": "نسخ الجدول",
+  "downloadCsv": "تنزيل CSV",
+  "diagram": "مخطط",
+  "diagramAria": "مخطط. استخدم زر الزائد والناقص للتكبير والتصغير.",
+  "drawingDiagram": "جارٍ رسم المخطط",
+  "diagramError": "تعذّر رسم هذا المخطط، لذا يظهر مصدره.",
+  "zoomIn": "تكبير",
+  "zoomOut": "تصغير",
+  "resetZoom": "إعادة ضبط التكبير",
+  "downloadSvg": "تنزيل SVG",
+  "downloadPng": "تنزيل PNG",
+  "showSource": "عرض المصدر",
+  "hideSource": "إخفاء المصدر",
+  "imageCopied": "تم نسخ الصورة",
+  "imageDownloaded": "تم حفظ الصورة",
+  "imageFailed": "تعذّر إنشاء الصورة",
+  "loadImage": "تحميل الصورة"
+}

@@ -1,0 +1,6 @@
+{
+  "online": "В сети",
+  "working": "Работает",
+  "offline": "Не в сети",
+  "offlineSince": "Не в сети · был(а) {when}"
+}

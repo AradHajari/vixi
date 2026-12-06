@@ -1,0 +1,11 @@
+{
+  "previews": "Berichttekst verbergen op het vergrendelscherm",
+  "previewsHint": "Meldingen zeggen alleen dat een chat klaar is of je nodig heeft, niet wat erin staat.",
+  "mute": "Dit apparaat dempen",
+  "muteHint": "Dit apparaat krijgt geen meldingen. Je andere apparaten wel.",
+  "quiet": "Stille uren",
+  "quietHint": "Geen geluid in deze uren. Goedkeuringen, vragen en beveiligingsmeldingen klinken nog wel.",
+  "from": "Van",
+  "to": "Tot",
+  "saveFailed": "Opslaan mislukt. Controleer je verbinding en probeer het opnieuw."
+}

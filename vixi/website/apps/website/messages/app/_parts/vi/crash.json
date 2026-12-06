@@ -1,0 +1,17 @@
+{
+  "titleScreen": "Đã xảy ra lỗi trên màn hình này",
+  "titleApp": "Đã xảy ra lỗi",
+  "bodyScreen": "Các phần khác của Vixi AI vẫn hoạt động. Hãy thử lại, hoặc báo cáo để chúng tôi sửa.",
+  "bodyApp": "Vixi AI gặp sự cố. Hãy thử lại, hoặc báo cáo để chúng tôi sửa.",
+  "retry": "Thử lại",
+  "reload": "Tải lại Vixi AI",
+  "retryFailed": "Vẫn chưa được. Tải lại Vixi AI thường sẽ khắc phục.",
+  "report": "Báo cáo",
+  "sending": "Đang gửi…",
+  "sent": "Cảm ơn bạn. Chúng tôi đã nhận được báo cáo.",
+  "sendFailed": "Không gửi được báo cáo. Hãy sao chép chi tiết hoặc gửi email cho chúng tôi.",
+  "copy": "Sao chép chi tiết",
+  "copied": "Đã sao chép",
+  "email": "Gửi qua email",
+  "details": "Chi tiết lỗi"
+}

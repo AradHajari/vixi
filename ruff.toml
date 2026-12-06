@@ -470,6 +470,8 @@ select = [
 "pm.runtime_stage".msg = "PM stages its own worker runtime; consumers call pm operations."
 
 [lint.per-file-ignores]
+# The original website (hermes-cloud apps/website and the monorepo parts it builds from), kept as it was deployed.
+"vixi/website/**" = ["ALL"]
 "apps/desktop/electron/fixtures/**" = ["TID251"]
 "tests/pm/**" = ["TID251"]
 # PLW1514: a text-mode open() without an encoding uses the locale codec on Windows (cp1252 on

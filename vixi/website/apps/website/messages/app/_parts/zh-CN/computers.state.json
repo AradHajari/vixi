@@ -1,0 +1,10 @@
+{
+  "offline": "离线",
+  "online": "在线",
+  "stopped": "已停止",
+  "not_set_up": "未设置",
+  "needs_permission": "需要权限",
+  "no_apps": "未允许任何应用",
+  "ready": "就绪",
+  "files_only": "文件和命令"
+}

@@ -1,0 +1,165 @@
+/* Vixi AI demos: scoped tokens + motion. Every export renders inside `.dm`. */
+
+.dm {
+  --d-paper: var(--paper, #ffffff);
+  --d-mist: var(--mist, #f5f5f7);
+  --d-cloud: var(--cloud, #fbfbfd);
+  --d-ink: var(--ink, #0b0b10);
+  --d-line: var(--line, #e6e6eb);
+  --d-muted: var(--muted, #6e6e73);
+  --d-iris: var(--iris, #5b4ff5);
+  --d-iris-soft: color-mix(in oklab, var(--d-iris) 11%, transparent);
+  --d-iris-text: #4a3ee0; /* iris text on an iris-soft tint: AA (the plain iris is AA on paper only) */
+  --d-violet: var(--p-violet, #8b7cff);
+  --d-sky: var(--p-sky, #5ec8ff);
+  --d-mint: var(--p-mint, #5fe3b0);
+  --d-peach: var(--p-peach, #ffb38a);
+  --d-success: #1db46f; /* fills, dots, icons beside a label */
+  --d-success-text: var(--success-text, #10804b); /* text: AA on paper and mist */
+  --d-success-soft: color-mix(in oklab, #1db46f 12%, transparent);
+  --d-warn: #f5a524;
+  --d-warn-text: #8a5a00;
+  --d-danger: #e5484d;
+  --d-danger-text: var(--danger-text, #b42328); /* text: AA on paper, mist and danger-soft */
+  --d-danger-soft: color-mix(in oklab, #e5484d 11%, transparent);
+  --d-on-ink: var(--d-paper);
+  --d-term: #0e0e13;
+  --d-term-line: #24242c;
+  --d-raise: 0 1px 2px rgba(15, 15, 30, 0.05), 0 8px 24px -10px rgba(15, 15, 40, 0.16);
+  --d-shadow: 0 1px 2px rgba(15, 15, 30, 0.04), 0 30px 70px -28px rgba(25, 20, 70, 0.22);
+  --d-prism: linear-gradient(90deg, var(--d-violet), var(--d-sky), var(--d-mint), var(--d-peach));
+  --d-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  color: var(--d-ink);
+  -webkit-font-smoothing: antialiased;
+}
+:root[data-theme="dark"] .dm {
+  --d-paper: var(--paper, #000000);
+  --d-mist: var(--mist, #0f0f13);
+  --d-cloud: var(--cloud, #16161c);
+  --d-ink: var(--ink, #f5f5f7);
+  --d-line: var(--line, #26262e);
+  --d-muted: var(--muted, #a1a1aa);
+  --d-iris: var(--iris, #9d90ff);
+  --d-iris-text: var(--d-iris);
+  --d-term: #0a0a0e;
+  --d-warn-text: #f5b84a;
+  --d-term-line: #22222a;
+  --d-raise: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 30px -12px rgba(0, 0, 0, 0.7);
+  --d-shadow: 0 0 0 1px rgba(255, 255, 255, 0.02), 0 40px 80px -30px rgba(0, 0, 0, 0.9);
+}
+
+/* A not-chosen option: its text turns muted (still AA) and its icons fade, instead of fading the whole row. */
+.dm-dim, .dm-dim * { color: var(--d-muted) !important; }
+.dm-dim :is(svg, img, [aria-hidden="true"]) { opacity: 0.6; }
+
+/* ---------- motion primitives ---------- */
+@keyframes dm-rise { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@keyframes dm-pop { from { opacity: 0; transform: translateY(4px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes dm-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dm-sheet { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes dm-spin { to { transform: rotate(360deg); } }
+@keyframes dm-blink { 50% { opacity: 0; } }
+@keyframes dm-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes dm-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3.5px); } }
+@keyframes dm-bar { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+@keyframes dm-press { 0% { transform: scale(1); } 45% { transform: scale(0.97); filter: brightness(0.92); } 100% { transform: scale(1); } }
+@keyframes dm-scan { 0% { transform: translateY(-120%); } 100% { transform: translateY(120%); } }
+@keyframes dm-flow { to { stroke-dashoffset: -40; } }
+@keyframes dm-ping { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(2.2); opacity: 0; } }
+@keyframes dm-land { from { opacity: 0; transform: translateY(5px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes dm-card { from { opacity: 0; transform: translateY(4px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes dm-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes dm-glow { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.9; } }
+
+.dm-rise { animation: dm-rise 280ms var(--d-ease) both; }
+.dm-pop { animation: dm-pop 260ms var(--d-ease) both; }
+.dm-fade { animation: dm-fade 280ms var(--d-ease) both; }
+.dm-sheet { animation: dm-sheet 320ms var(--d-ease) both; }
+.dm-land { animation: dm-land 320ms var(--d-ease) both; }
+.dm-card-in { animation: dm-card 320ms var(--d-ease) both; }
+/* Exit: the leaving copy sits at opacity 0 by default, so reduced motion (no animation) simply hides it. */
+.dm-out { opacity: 0; animation: dm-out 240ms ease-in; pointer-events: none; }
+/* Lists that arrive together stagger 40 ms per item. */
+.dm-stagger > * { animation: dm-rise 280ms var(--d-ease) both; }
+.dm-stagger > :nth-child(2) { animation-delay: 40ms; } .dm-stagger > :nth-child(3) { animation-delay: 80ms; } .dm-stagger > :nth-child(4) { animation-delay: 120ms; }
+.dm-stagger > :nth-child(5) { animation-delay: 160ms; } .dm-stagger > :nth-child(6) { animation-delay: 200ms; } .dm-stagger > :nth-child(n+7) { animation-delay: 240ms; }
+.dm-spin { animation: dm-spin 0.8s linear infinite; }
+.dm-caret { display: inline-block; width: 1.5px; height: 1.05em; margin-inline-start: 1px; vertical-align: -0.15em; background: currentColor; animation: dm-blink 1s steps(1) infinite; }
+.dm-float { animation: dm-float 6s ease-in-out infinite; }
+.dm-press { animation: dm-press 380ms var(--d-ease); }
+.dm-t { transition: all 320ms var(--d-ease); }
+.dm-t-slow { transition: all 900ms var(--d-ease); }
+
+.dm-shimmer {
+  background: linear-gradient(90deg, var(--d-muted) 0%, var(--d-muted) 35%, var(--d-violet) 45%, var(--d-sky) 52%, var(--d-muted) 62%, var(--d-muted) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: dm-shimmer 2.2s linear infinite;
+}
+.dm-prism-text { background: var(--d-prism); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.dm-prism-line { background: var(--d-prism); }
+.dm-prism-ring { position: relative; }
+.dm-prism-ring::before {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; background: var(--d-prism);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+}
+.dm-sel { box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--d-iris) 75%, transparent); }
+.dm-glow-soft { filter: blur(22px); background: var(--d-prism); opacity: 0.55; animation: dm-glow 4s ease-in-out infinite; }
+
+/* ---------- window ---------- */
+.dm-card { border-radius: 28px; border: 1px solid var(--d-line); background: var(--d-paper); box-shadow: var(--d-shadow); overflow: hidden; isolation: isolate; }
+.dm-chat-scroll { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 36px); mask-image: linear-gradient(to bottom, transparent 0, #000 36px); }
+.dm-tabs::-webkit-scrollbar { display: none; }
+.dm-tabs { scrollbar-width: none; }
+.dm-hatch { background-image: repeating-linear-gradient(135deg, currentColor 0 1px, transparent 1px 6px); }
+.dm-term { background: var(--d-term); color: #e7e7ee; }
+.dm-line-flow { stroke-dasharray: 3 7; animation: dm-flow 1.4s linear infinite; }
+.dm-ping::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: currentColor; animation: dm-ping 1.6s ease-out infinite; }
+.dm-wavebar { transform-origin: center; animation: dm-bar 0.9s ease-in-out infinite; }
+
+/* Hero reel: the next scene rises 8px into place over the one that leaves; both crossfade. */
+/* Scene and header crossfade: opacity only, so the header row and the request bubble never move. */
+@keyframes dm-reel-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dm-reel-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes dm-reel-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.dm-reel-in { animation: dm-reel-in 320ms var(--d-ease) 80ms both; }
+.dm-reel-out { animation: dm-reel-out 240ms ease-in both; pointer-events: none; }
+.dm-reel-card { animation: dm-card 320ms var(--d-ease) both; }
+
+/* ---------- action buttons (Send, Approve, Pay…): a cursor-free hover, a 180 ms press, then the result ---------- */
+.dm { --d-go: #13804d; --d-go-hover: #0f7344; --d-go-down: #0b6239; --d-btn2: var(--d-mist); --d-btn2-hover: color-mix(in oklab, var(--d-ink) 8%, var(--d-mist)); }
+.dm-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 999px; font-weight: 500; white-space: nowrap;
+  transition: transform 180ms var(--d-ease), background-color 180ms var(--d-ease), box-shadow 180ms var(--d-ease), opacity 240ms var(--d-ease);
+}
+.dm-btn-go { background: var(--d-go); color: #fff; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 1px 2px rgba(10, 60, 35, 0.18); }
+.dm-btn-go.is-hover { background: var(--d-go-hover); }
+.dm-btn-go.is-down { background: var(--d-go-down); transform: scale(0.97); box-shadow: none; }
+.dm-btn-2 { background: var(--d-btn2); color: var(--d-ink); }
+.dm-btn-2.is-hover { background: var(--d-btn2-hover); }
+.dm-btn-2.is-down { background: var(--d-btn2-hover); transform: scale(0.97); }
+.dm-btn-ink { background: var(--d-ink); color: var(--d-on-ink); }
+.dm-btn-ink.is-hover { background: color-mix(in oklab, var(--d-ink) 86%, var(--d-paper)); }
+.dm-btn-ink.is-down { background: color-mix(in oklab, var(--d-ink) 78%, var(--d-paper)); transform: scale(0.97); }
+/* Two states stacked in one cell (buttons → result): they crossfade without moving anything around them. */
+.dm-stack { display: grid; }
+.dm-stack > * { grid-area: 1 / 1; transition: opacity 260ms var(--d-ease), transform 260ms var(--d-ease); }
+.dm-stack > .is-off { opacity: 0; transform: translateY(3px); pointer-events: none; }
+.dm-stack > .is-gone { opacity: 0; transform: scale(0.98); pointer-events: none; }
+.dm-countdown { transform-origin: left; transition: transform 120ms linear; }
+
+/* ---------- window demos: the app surface fills its pane edge to edge ---------- */
+.dm-surface { border-radius: 18px; border: 1px solid var(--d-line); box-shadow: var(--d-raise); overflow: hidden; }
+.dm-surface.dm-term { border-color: var(--d-term-line); }
+.dm-pane .dm-surface { border-radius: 0; border: 0; box-shadow: none; }
+.dm-pane .dm-split { gap: 0; }
+.dm-pane .dm-split > * + * { border-top: 1px solid var(--d-line); }
+@container (min-width: 48rem) {
+  .dm-pane .dm-split > * + * { border-top: 0; border-inline-start: 1px solid var(--d-line); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dm, .dm * { animation: none !important; transition: none !important; }
+}
+/* RTL: the smart-mode countdown fills from the start side. */
+[dir="rtl"] .dm-countdown { transform-origin: right; }

@@ -1,0 +1,20 @@
+{
+  "one": "Te han invitado a unirte a {name}.",
+  "oneFrom": "{teacher} te ha invitado a unirte a {name}.",
+  "many": "{count, plural, one {Tienes # invitación a una clase.} other {Tienes # invitaciones a clases.}}",
+  "review": "Ver",
+  "title": "¿Unirte a {name}?",
+  "descStudent": "Te han invitado como estudiante.",
+  "descTa": "Te han invitado como profesor asistente.",
+  "descStudentFrom": "{teacher} te ha invitado como estudiante.",
+  "descTaFrom": "{teacher} te ha invitado como profesor asistente.",
+  "seeWork": "Tu docente ve los trabajos que entregas en esta clase.",
+  "rules": "En esta clase, Vixi sigue los ajustes de estudio de tu docente.",
+  "private": "Tus chats y tu estudio personal siguen siendo privados.",
+  "declineHelp": "Si la rechazas, no te unirás. Tu docente puede volver a invitarte.",
+  "more": "{count, plural, one {Tienes # invitación más pendiente.} other {Tienes # invitaciones más pendientes.}}",
+  "accept": "Unirme a la clase",
+  "decline": "Rechazar",
+  "joined": "Te has unido a {name}",
+  "declined": "Has rechazado la invitación a {name}"
+}

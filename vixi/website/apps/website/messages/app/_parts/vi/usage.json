@@ -1,0 +1,120 @@
+{
+  "title": "Mức dùng",
+  "description": "Vixi của bạn đã tốn bao nhiêu, theo loại công việc, ngày và cuộc trò chuyện. Chi phí được ước tính từ mức dùng chính xác theo giá niêm yết.",
+  "scope": {
+    "label": "Mức dùng của ai",
+    "me": "Tôi",
+    "org": "Tổ chức"
+  },
+  "range": {
+    "label": "Khoảng thời gian",
+    "period": "Kỳ thanh toán này",
+    "7d": "7 ngày qua",
+    "30d": "30 ngày qua",
+    "90d": "90 ngày qua",
+    "this_month": "Tháng này",
+    "last_month": "Tháng trước"
+  },
+  "kpi": {
+    "total": "Tổng chi phí",
+    "requests": "Yêu cầu",
+    "tokens": "Token",
+    "images": "Hình ảnh",
+    "up": "Tăng {pct}% so với kỳ trước",
+    "down": "Giảm {pct}% so với kỳ trước",
+    "same": "Bằng kỳ trước",
+    "noPrev": "Chưa có gì để so sánh"
+  },
+  "daily": {
+    "title": "Chi phí mỗi ngày",
+    "chartLabel": "Chi phí mỗi ngày trong {days} ngày, tổng cộng {total}",
+    "hover": "{date}: {cost} · {requests} yêu cầu",
+    "peak": "Ngày cao nhất {cost}",
+    "today": "Hôm nay",
+    "none": "Chưa có mức dùng nào trong khoảng này."
+  },
+  "byType": {
+    "title": "Theo loại công việc",
+    "notMetered": "Chưa được đo"
+  },
+  "category": {
+    "chat": "Trò chuyện",
+    "helpers": "Trợ thủ và nhóm",
+    "automations": "Tự động hóa",
+    "browser": "Trình duyệt",
+    "tools": "Công cụ trả phí và trình kết nối",
+    "files": "Tệp, tìm kiếm và bộ nhớ",
+    "voice": "Giọng nói",
+    "images": "Hình ảnh",
+    "other": "Khác"
+  },
+  "byTier": {
+    "title": "Theo mức thông minh",
+    "none": "Không dùng gì trong khoảng này."
+  },
+  "tier": {
+    "smart": "Tốt nhất",
+    "fast": "Nhanh",
+    "image": "Tạo hình ảnh",
+    "embed": "Lập chỉ mục tìm kiếm và bộ nhớ",
+    "other": "Khác"
+  },
+  "top": {
+    "chats": "Cuộc trò chuyện hàng đầu",
+    "automations": "Tự động hóa hàng đầu",
+    "untitled": "Cuộc trò chuyện không có tiêu đề hoặc đã xóa",
+    "untitledAutomation": "Tự động hóa",
+    "requests": "{count, plural, other {# yêu cầu}}",
+    "none": "Chưa có gì."
+  },
+  "members": {
+    "title": "Mọi người",
+    "description": "Tất cả mọi người trong tổ chức của bạn, tốn nhiều nhất xếp trước. Mở một người để xem chi tiết.",
+    "teammate": "Đồng đội AI",
+    "back": "Tất cả",
+    "viewing": "Mức dùng của {name}",
+    "share": "{pct}% tổng số"
+  },
+  "detail": {
+    "title": "Chi tiết",
+    "description": "Mỗi dòng cho một ngày, loại công việc, mô hình và cuộc trò chuyện.",
+    "more": "Xem thêm",
+    "export": "Xuất CSV",
+    "empty": "Không có dòng nào trong khoảng này.",
+    "helpers": "Trợ thủ trong {title}",
+    "helpersUntitled": "Trợ thủ",
+    "noItem": "—",
+    "col": {
+      "date": "Ngày",
+      "member": "Người",
+      "type": "Loại công việc",
+      "item": "Trò chuyện hoặc tự động hóa",
+      "tier": "Mô hình",
+      "requests": "Yêu cầu",
+      "inputTokens": "Token đầu vào",
+      "outputTokens": "Token đầu ra",
+      "cacheRead": "Token bộ nhớ đệm đã đọc",
+      "cacheWrite": "Token bộ nhớ đệm đã ghi",
+      "units": "Hình ảnh",
+      "cost": "Chi phí"
+    }
+  },
+  "updated": "Cập nhật {when}.",
+  "notMeteredNote": "Trình duyệt, công cụ trả phí và giọng nói chưa được đo, nên không hiển thị chi phí.",
+  "error": "Chúng tôi không thể tải mức dùng của bạn.",
+  "retry": "Thử lại",
+  "allowance": {
+    "title": "Hạn mức hôm nay",
+    "left": "Còn {pct}%",
+    "reached": "Đã dùng hết hôm nay",
+    "amountLeft": "Còn {left} trên {limit}",
+    "reachedAmount": "Đã dùng hết {limit} của hôm nay",
+    "usedToday": "Còn {pct}% · hôm nay đã dùng {used}",
+    "resetsAt": "Đặt lại lúc {time} ({relative})",
+    "counts": "Mọi yêu cầu AI đều được tính: trò chuyện, trợ lý và nhóm, tự động hóa, hình ảnh, cùng tìm kiếm và bộ nhớ.",
+    "notCounted": "Dùng trình duyệt và giọng nói không được tính.",
+    "resetsDaily": "Đặt lại mỗi ngày lúc 00:00 UTC",
+    "upgrade": "Nhận hạn mức lớn hơn"
+  },
+  "period": "{from} đến {to}"
+}

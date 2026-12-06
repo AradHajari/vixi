@@ -291,7 +291,7 @@ vixi/CONTRACT.md "Vixi API").
   accounts-web. Unset, the apps fall back to the BotFather token form.
 - **Diagnostics** (`/api/diagnostics/*`, `src/lib/diagnostics.ts`). "Send diagnostics" in the desktop, `vixi
   debug share --vixi` and `/debug vixi upload` send the client-redacted bundle, authenticated as the cloud agent
-  (instance token) or the signed-in account (OAuth bearer), to the private `DIAGNOSTICS_S3_*` bucket. Staff read
+  (instance token) or the signed-in account (OAuth bearer), to the private `R2_DIAGNOSTICS_BUCKET`. Staff read
   it at `/admin/diagnostics/<id>`; the hourly `maintenance.sweep` job deletes reports and objects after 30 days,
   and with the account. At most 20 a day per account, 32 MiB each.
 - **Usage stats** (`/v1/telemetry`, `src/lib/telemetry.ts`). Opt-in only ("Share with Vixi"); the apps send one

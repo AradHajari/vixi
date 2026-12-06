@@ -1,0 +1,16 @@
+{
+  "manage": "管理网站",
+  "title": "已保存的网站登录",
+  "description": "Vixi 可以替你登录的网站，以及你登录每个网站的方式。",
+  "close": "关闭",
+  "add": "添加网站",
+  "empty": "还没有网站。添加一个，或在需要时由 Vixi 提议保存登录。",
+  "methodPassword": "密码",
+  "methodSocial": "已通过 {provider} 登录",
+  "methodBrowser": "已在浏览器中登录",
+  "signInAgain": "重新登录",
+  "signInAgainPrompt": "请在浏览器中打开 {site} 并把页面交给我，让我自己登录。",
+  "remove": "移除",
+  "removeLabel": "移除 {site}",
+  "removed": "已移除 {site}"
+}

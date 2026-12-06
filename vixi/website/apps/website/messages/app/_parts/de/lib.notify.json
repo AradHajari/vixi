@@ -1,0 +1,9 @@
+{
+  "yourChat": "Dein Chat",
+  "needsInput": "„{name}“ braucht deine Eingabe",
+  "done": "„{name}“ ist fertig",
+  "failed": "„{name}“ wurde mit einem Fehler beendet",
+  "helperApproval": "Ein Helfer braucht dein OK, um weiterzumachen.",
+  "helperQuestion": "Ein Helfer hat eine Frage an dich.",
+  "needsOk": "„{name}“ braucht dein OK, um weiterzumachen"
+}

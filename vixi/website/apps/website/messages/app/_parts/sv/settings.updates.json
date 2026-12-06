@@ -1,0 +1,11 @@
+{
+  "title": "Vixi AI-appen",
+  "version": "Vixi AI {version}",
+  "hint": "Uppdateringar laddas ned i bakgrunden. Du väljer när du startar om.",
+  "check": "Sök efter uppdateringar",
+  "checking": "Söker efter uppdateringar…",
+  "latest": "Du har den senaste versionen.",
+  "ready": "Version {version} är redo att installeras.",
+  "restart": "Starta om för att uppdatera",
+  "failed": "Kunde inte söka efter uppdateringar: {error}"
+}

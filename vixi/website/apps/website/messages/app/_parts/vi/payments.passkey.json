@@ -1,0 +1,21 @@
+{
+  "reasonFirst": "Thanh toán được duyệt bằng passkey (vân tay, khuôn mặt hoặc khóa màn hình). Chỉ cần thiết lập một lần cho trình duyệt này.",
+  "reasonStale": "Hãy thêm passkey trước để duyệt thanh toán trong trình duyệt này.",
+  "unsupported": "Trình duyệt này không hỗ trợ passkey. Hãy thử Chrome, Safari, Edge hoặc Firefox bản mới, hoặc duyệt thanh toán trên điện thoại.",
+  "reauth": "Vì bảo mật, việc thêm passkey cần một bước kiểm tra nhanh rằng đó là bạn. Hãy xác nhận bên dưới; bạn vẫn đăng nhập.",
+  "reauthShort": "Vì bảo mật, việc thêm passkey cần đăng nhập gần đây. Hãy đăng nhập lại, rồi thêm passkey.",
+  "added": "Đã thêm passkey",
+  "ready": "Passkey đã sẵn sàng",
+  "setUp": "Thiết lập passkey",
+  "nowConfirm": "Giờ hãy dùng nó để xác nhận khoản thanh toán.",
+  "defaultReason": "Duyệt thanh toán bằng vân tay, khuôn mặt hoặc khóa màn hình.",
+  "notNow": "Để sau",
+  "create": "Tạo passkey",
+  "addedForBrowser": "Đã thêm passkey cho trình duyệt này.",
+  "bullet1": "Trình duyệt hoặc trình quản lý mật khẩu của bạn giữ passkey; Vixi không bao giờ thấy vân tay hay khuôn mặt của bạn.",
+  "bullet2": "Mỗi lần duyệt gắn với đúng người bán, số tiền và cách thanh toán.",
+  "signInAgain": "Đăng nhập lại",
+  "reauthSignIn": "Vì bảo mật, việc thêm passkey cần đăng nhập gần đây. Hãy đăng nhập lại (trong vòng 10 phút qua), rồi thêm passkey.",
+  "confirmedNote": "Đã xác nhận. Giờ hãy tạo passkey của bạn.",
+  "signInAgainInstead": "Hoặc đăng nhập lại"
+}

@@ -1,0 +1,276 @@
+/*
+  Pages lane (Settings, Connections, Devices, Payments, Billing, Usage, sign-in): layout only, built on system.css.
+  These pages sit straight on the window (.app-main:has(.page)): every block is paper with --e-1 (.group, .card), never a
+  bordered box. No new radii, shadows, durations or control looks here. The few shared shapes this lane needed that
+  system.css does not have yet sit in the marked block at the end.
+*/
+@layer properties, theme, base, components, utilities;
+@layer components {
+  /* The scrolling body of a page (the shell gives it the full sheet). */
+  .pg-scroll { height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+
+  /* Title block: title + lead on the left, optional actions on the right (they drop under the text on phones). */
+  .pg-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; }
+  .pg-head-text { min-width: 0; flex: 1 1 320px; }
+  .pg-head-actions { display: flex; flex: none; align-items: center; gap: 8px; }
+  /* A title and the "i" that opens its explanation (pages-ui.tsx InfoButton). In a section head the button must not make
+     the 18 px title line taller. */
+  .pg-title-row { display: flex; align-items: center; gap: 4px; min-width: 0; }
+  .pg-info { color: var(--faint-text); }
+  .pg-section-head .pg-info, .pg-row-text .pg-info { margin-block: -5px; }
+  .pg-info-text { padding-top: 2px; }
+  .pg-back { display: inline-flex; align-items: center; gap: 2px; min-height: var(--h-md); margin: 0 0 4px -8px; padding: 0 8px; border-radius: var(--r-sm); font-size: var(--fs-14); color: var(--muted); transition: background-color var(--t-1) ease, color var(--t-1) ease; }
+  .pg-back:hover { background: var(--hover); color: var(--text); }
+  .pg-back > svg { width: 16px; height: 16px; }
+  [dir="rtl"] .pg-back > svg { transform: scaleX(-1); }
+
+  /* Section: .section-title with an optional one-line description under it and an action on the right. */
+  .pg-section { scroll-margin-top: 24px; }
+  .pg-section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 32px 0 8px; padding-inline: 4px; }
+  .pg-section-head .section-title { margin: 0; padding: 0; }
+  @media (max-width: 639.98px) { .pg-section-head { flex-wrap: wrap; } }
+  .pg-section-lead { margin-top: 2px; font-size: var(--fs-13); line-height: 18px; color: var(--muted); text-wrap: pretty; max-width: 64ch; }
+  .pg-section-count { font-size: var(--fs-13); line-height: 18px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .pg-section-note { margin: 8px 4px 0; font-size: var(--fs-13); line-height: 18px; color: var(--muted); text-wrap: pretty; }
+  .pg-stack > * + * { margin-top: 12px; }
+
+  /* Rows: text block grows, the control sits at the end. `.pg-row-wrap` lets a wide control drop under the text on phones. */
+  .pg-row-text { min-width: 0; flex: 1 1 0; }
+  .pg-row-text .group-title, .pg-row-text .group-detail { display: block; overflow-wrap: anywhere; }
+  .pg-row-end { display: flex; flex: none; align-items: center; gap: 8px; margin-inline-start: auto; max-width: 100%; }
+  .pg-row-chev { width: 16px; height: 16px; flex: none; color: var(--faint-text); transition: transform var(--t-2) var(--ease-out); }
+  a.group-row:hover .pg-row-chev, button.group-row:hover .pg-row-chev { transform: translateX(2px); }
+  [dir="rtl"] .pg-row-chev { transform: scaleX(-1); }
+  .group-row.pg-row-block { display: block; padding-block: 14px; }
+  /* A narrow pane (rail and list panel open on a small laptop): the wide control drops under the text before the text gets cramped. */
+  .pg-row-wrap { flex-wrap: wrap; }
+  .pg-row-wrap > .pg-row-text { min-width: min(100%, 180px); }
+  @media (max-width: 639.98px) {
+    .pg-row-wrap { flex-wrap: wrap; }
+    .pg-row-wrap > .pg-row-text { flex-basis: 60%; }
+    .pg-row-wrap > .pg-row-end { margin-inline-start: 0; width: 100%; }
+    .pg-row-wrap > .pg-row-end > .seg { width: 100%; }
+  }
+  /* Segmented control helpers: hug its content, and a quiet look for an option that is locked. */
+  .pg-seg-hug { display: inline-grid; max-width: 100%; }
+  .seg-opt:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Two-pane settings: section list on the left, the open section on the right; one pane at a time on phones. */
+  .pg-split { display: grid; gap: 40px; align-items: start; margin-top: 32px; }
+  @media (min-width: 900px) { .pg-split { grid-template-columns: 220px minmax(0, 1fr); } .pg-split-nav { position: sticky; top: 24px; } }
+  /* The section list: quiet rows on the window; the open one is a paper row with the accent as its text (the sidebar's
+     open chat). */
+  .pg-nav { display: grid; gap: 2px; }
+  .pg-nav .menu-item { min-height: 40px; font-weight: 450; transition: background-color var(--t-1) ease, color var(--t-1) ease, box-shadow var(--t-2) var(--ease-out); }
+  .pg-nav .menu-item[aria-current="page"] { background: var(--surface); box-shadow: var(--e-1); color: var(--accent-strong); font-weight: 500; }
+  @media (max-width: 899.98px) {
+    .pg-split { margin-top: 24px; }
+    .pg-split[data-open="true"] { margin-top: 0; }
+    /* Phones: the list is one group that pushes to the section. */
+    .pg-nav { gap: 0; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--e-1); overflow: hidden; }
+    .pg-nav .menu-item { position: relative; min-height: 56px; padding: 10px 18px; border-radius: 0; gap: 12px; font-weight: 500; }
+    .pg-nav li + li .menu-item::before { content: ""; position: absolute; top: 0; inset-inline: 62px 18px; height: 1px; background: var(--border); }
+    .pg-nav .menu-item[aria-current="page"] { background: transparent; box-shadow: none; color: inherit; }
+  }
+  /* Push and pop between the list and a section (phones), a short rise between sections (desktop). */
+  @keyframes pg-push { from { opacity: 0; transform: translate3d(24px, 0, 0); } }
+  @keyframes pg-pop { from { opacity: 0; transform: translate3d(-24px, 0, 0); } }
+  .pg-push { animation: vx-rise var(--t-3) var(--ease-out) both; }
+  @media (max-width: 899.98px) {
+    .pg-push { animation-name: pg-push; }
+    .pg-pop { animation: pg-pop var(--t-3) var(--ease-out) both; }
+    [dir="rtl"] .pg-push { animation-name: pg-pop; }
+    [dir="rtl"] .pg-pop { animation-name: pg-push; }
+  }
+
+  /* Long forms on phones: the primary action stays in reach. */
+  @media (max-width: 639.98px) {
+    .pg-sticky-action { position: sticky; bottom: 0; z-index: 5; margin-inline: calc(-1 * var(--gutter)); padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom)); background: var(--bg); box-shadow: 0 -1px 0 var(--border); }
+    .pg-sticky-action > .btn { width: 100%; }
+  }
+
+  /* Card grid for pages that list things as cards (apps, plans). */
+  .pg-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+
+  /* ── Settings ──────────────────────────────────────────────────────────────*/
+  @media (max-width: 899.98px) { .pg-nav .st-nav-tile { width: 32px; height: 32px; border-radius: var(--r-sm); } .pg-nav .st-nav-tile > svg { width: 18px; height: 18px; } }
+  /* Phones: the open section's name is the page title, so its first section title is not repeated. */
+  @media (max-width: 899.98px) {
+    .pg-split-pane > .pg-push > .pg-section:first-child > .pg-section-head { margin-top: 16px; }
+    .pg-split-pane > .pg-push > .pg-section:first-child > .pg-section-head .pg-title-row:not(:has(.pg-info)) .section-title { display: none; }
+  }
+  @media (min-width: 900px) { .pg-split-pane > .pg-push > .pg-section:first-child > .pg-section-head { margin-top: 0; } .pg-split-pane { max-width: var(--page); } }
+  /* Controls at the end of a row keep one width per kind, so rows line up. */
+  .st-select, .st-num { width: 168px; }
+  .st-num { text-align: end; font-variant-numeric: tabular-nums; }
+  select.st-num { text-align: start; }
+  .st-seg-2 { width: 240px; } .st-seg-3 { width: 300px; } .st-seg-4 { width: 340px; } .st-seg-5 { width: 340px; }
+  @media (max-width: 639.98px) { .pg-row-wrap .st-select { width: 100%; } .pg-row-wrap > .pg-row-end > * { flex: 1; } .st-seg-4 .seg-opt, .st-seg-5 .seg-opt { padding: 0 6px; } }
+  .st-avatar { border-radius: var(--r-full); font-size: var(--fs-16); font-weight: 600; text-transform: uppercase; }
+  /* Pick one of a few rows (approval mode): the check pops on the chosen row. */
+  .st-pick:disabled { opacity: 0.45; cursor: not-allowed; }
+  .st-pick-mark { opacity: 0; transform: scale(0.6); transition: opacity var(--t-1) ease, transform var(--t-2) var(--ease-spring); }
+  .st-pick[aria-checked="true"] .st-pick-mark { opacity: 1; transform: none; }
+  .st-floors { display: grid; gap: 4px 24px; margin-top: 8px; padding-inline-start: 18px; list-style: disc; font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
+  @media (min-width: 640px) { .st-floors { grid-template-columns: 1fr 1fr; } }
+  .st-floors-body { padding: 0 18px 16px; }
+  .st-find { display: flex; margin-bottom: 8px; }
+  .st-form-foot > .st-foot-error { flex: 1; min-width: 160px; margin-top: 0; }
+  .st-floors-body > .st-floors { margin-top: 0; }
+  .st-form-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding-inline: 4px 0; }
+  /* An expanding sub-list inside a group (Auto mode): the caret turns, the first row keeps its hairline. */
+  .st-caret { width: 16px; height: 16px; flex: none; color: var(--faint-text); transition: transform var(--t-2) var(--ease-out); }
+  [aria-expanded="true"] > .st-caret, details[open] > summary > .st-caret { transform: rotate(180deg); }
+  .st-sub > div > .group-row:first-child::before { content: ""; position: absolute; top: 0; inset-inline: 18px; height: 1px; background: var(--border); }
+  /* Payment preference: rows that can be dragged into order. */
+  .st-route { background: var(--surface); transition: transform var(--t-2) var(--ease-out), box-shadow var(--t-2) var(--ease-out); padding-inline-end: 8px; }
+  .st-route[data-dragging] { z-index: 2; border-radius: var(--r-md); box-shadow: var(--e-2); transition: box-shadow var(--t-2) var(--ease-out); }
+  .st-route[data-dragging]::before, .st-route[data-dragging] + .st-route::before { opacity: 0; }
+  .st-route-n { font-size: var(--fs-13); font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .st-grip { cursor: grab; touch-action: none; }
+  .st-grip:active { cursor: grabbing; }
+  /* Dialog parts: 6-digit code field, password reveal + live rules, report note + screenshot. */
+  .st-code { text-align: center; font-family: var(--font-mono, ui-monospace, monospace); font-size: var(--fs-20); letter-spacing: 0.4em; }
+  .st-reveal { position: absolute; inset-inline-end: 6px; top: 50%; margin-top: -16px; }
+  .st-reveal-slash { position: absolute; width: 20px; height: 1.5px; border-radius: var(--r-full); background: currentColor; transform: rotate(-45deg) scaleX(0); transition: transform var(--t-2) var(--ease-out); }
+  .st-reveal[aria-pressed="true"] .st-reveal-slash { transform: rotate(-45deg) scaleX(1); }
+  .st-rules { display: grid; gap: 6px; margin-top: 10px; font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
+  .st-rules > li { display: flex; align-items: center; gap: 8px; transition: color var(--t-2) ease; }
+  .st-rule-mark { display: inline-grid; place-items: center; flex: none; width: 16px; height: 16px; border-radius: var(--r-full); background: var(--hover); transition: background-color var(--t-2) ease; }
+  .st-rule-mark > svg { width: 10px; height: 10px; opacity: 0; transform: scale(0.5); transition: opacity var(--t-1) ease, transform var(--t-2) var(--ease-spring); }
+  .st-rules > li[data-ok="true"] { color: var(--success-text); }
+  .st-rules > li[data-ok="true"] .st-rule-mark { background: var(--success-soft); }
+  .st-rules > li[data-ok="true"] .st-rule-mark > svg { opacity: 1; transform: none; }
+  .st-note { min-height: 120px; resize: vertical; }
+  .st-shot { width: 96px; height: 64px; flex: none; border-radius: var(--r-sm); box-shadow: var(--e-1); object-fit: cover; }
+  .st-details { border-radius: var(--r-md); background: var(--hover); padding: 0 12px; font-size: var(--fs-13); }
+  .st-details > summary { display: flex; align-items: center; justify-content: space-between; min-height: var(--h-md); cursor: pointer; list-style: none; font-weight: 500; color: var(--text); }
+  .st-details > summary::-webkit-details-marker { display: none; }
+  .st-details > p { padding-bottom: 10px; }
+  /* Adapter: rows that other areas still render through page-kit's SettingRow / Group / Card (calendar, app updates,
+     personalise, work) sit in the same grid as .group-row until page-kit itself maps onto the system classes. */
+  .group > .app-settings-row { position: relative; min-height: 56px; padding: 10px 18px; }
+  .group > * + .app-settings-row::before { content: ""; position: absolute; top: 0; inset-inline: 18px; height: 1px; background: var(--border); }
+  .group > .app-settings-row .app-row-title { font-size: var(--fs-14); font-weight: 500; line-height: 20px; letter-spacing: 0; }
+  .group > .app-settings-row .app-row-sub { margin-top: 0; font-size: var(--fs-13); line-height: 18px; }
+  .pg-split-pane .app-group { margin-top: 32px; }
+  .pg-split-pane .app-group-head { padding: 0 4px 8px; }
+  .pg-split-pane .app-group-head h2 { font-family: inherit; font-size: var(--fs-13); font-weight: 600; letter-spacing: -0.003em; color: var(--muted); line-height: 18px; }
+  .pg-split-pane .app-group-head p { margin-top: 2px; font-size: var(--fs-13); line-height: 18px; }
+
+  /* ── Devices ───────────────────────────────────────────────────────────────
+     Calm by default: one line per thing; the long line and the explanations open on hover, focus or a tap. */
+  /* The two "add" rows (this computer, your phone) lead with an ink tile. */
+  .tile.dev-tile-ink { background: var(--fill); color: var(--fill-fg); }
+  .dev-connect-notes { padding: 0 18px 16px; }
+  /* "Have a code?": a quiet row that opens the form under it. It is not a sibling of the row above, so it draws its own hairline. */
+  .dev-code-toggle { min-height: 48px; font-size: var(--fs-13); color: var(--muted); transition: background-color var(--t-1) ease, color var(--t-1) ease; }
+  .dev-code-toggle:hover, .dev-code-toggle[aria-expanded="true"] { color: var(--text); }
+  .dev-code:not(:first-child) > .dev-code-toggle::before { content: ""; position: absolute; top: 0; inset-inline: 18px; height: 1px; background: var(--border); }
+  .dev-code-panel { padding: 2px 18px 18px; }
+  .dev-code-form { display: flex; gap: 8px; }
+  .dev-code-form > .input { flex: 1; min-width: 0; max-width: 320px; font-family: var(--font-mono, ui-monospace, monospace); letter-spacing: 0.12em; text-transform: uppercase; }
+  .dev-code-form > .input::placeholder { letter-spacing: 0; text-transform: none; font-family: var(--font-sans); }
+  .dev-code-form > .btn { min-height: var(--h-lg); }
+  @media (max-width: 479.98px) { .dev-code-form { flex-direction: column; } .dev-code-form > .input { max-width: none; } }
+
+  /* Signed-in devices: cards, two across. */
+  .dev-grid { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; }
+  @media (max-width: 639.98px) { .dev-grid { grid-template-columns: minmax(0, 1fr); } }
+  .dev-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 18px; }
+  .dev-card-top { display: flex; align-items: flex-start; gap: 14px; min-width: 0; }
+  .dev-card-top > .pg-row-text { padding-top: 3px; }
+  .dev-card-foot { display: flex; margin-top: auto; }
+  .dev-name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+  /* The short status and the full line share one cell, two lines tall (what the full line usually needs), so nothing
+     moves when they trade places and every card is the same height. */
+  .dev-card .dev-status { display: grid; min-height: 36px; }
+  .dev-status > * { grid-area: 1 / 1; min-width: 0; align-self: start; transition: opacity var(--t-2) ease; }
+  .dev-status-full { opacity: 0; overflow-wrap: anywhere; }
+  .dev-card:is(:hover, :focus-within) .dev-status-full { opacity: 1; }
+  .dev-card:is(:hover, :focus-within) .dev-status-short { opacity: 0; }
+  @media (hover: none) { .dev-card .dev-status { min-height: 0; } .dev-status-full { opacity: 1; } .dev-status-short { display: none; } }
+  /* Older connections of one browser: one row across the grid, right after the row of the browser that replaced them
+     (dense: the next device fills the cell beside that browser, so the row leaves no hole). It opens in place; each
+     connection inside keeps its own Revoke. */
+  .dev-fold { grid-column: 1 / -1; }
+  .dev-old::before { content: ""; position: absolute; top: 0; inset-inline: 18px; height: 1px; background: var(--border); }
+  .dev-old > .tile, .dev-old .group-title { opacity: 0.72; }
+  @media (max-width: 639.98px) { .dev-old { flex-wrap: wrap; } .dev-old > .pg-row-end { flex-basis: 100%; margin-inline-start: 0; padding-inline-start: 44px; } }
+  /* Your phone: the code opens in place, with what it is and why it is safe next to it. */
+  .dev-phone { margin-top: 32px; }
+  .dev-phone-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding: 6px 18px 20px; }
+  .dev-phone-text { display: grid; flex: 1 1 240px; gap: 10px; min-width: 0; }
+  .dev-everywhere { margin-top: 32px; padding-inline: 4px; }
+
+  /* Phones: a switch whose words do not fit one line wraps them to two instead of running under its neighbour
+     ("When something happens", and most other languages). Reported to the lead for system.css. */
+  @media (max-width: 479.98px) { .page .seg-opt { padding-inline: 8px; white-space: normal; text-align: center; line-height: 15px; text-wrap: balance; } }
+
+  /* Empty states on these pages lead with the accent tile (ui.css greys it; reported to the lead). */
+  .page .empty > .tile { color: var(--accent-strong); }
+
+  /* ── PROPOSED FOR system.css ───────────────────────────────────────────────
+     Built from existing tokens only. Each is a shape more than one page in this lane needed. */
+
+  /* Meter: a thin progress bar (usage, limits, creating). Set --v from 0 to 1; only the fill's transform moves. */
+  .meter { position: relative; height: 6px; border-radius: var(--r-full); background: var(--hover); overflow: hidden; }
+  .meter > span { position: absolute; inset: 0; border-radius: inherit; background: var(--accent); transform-origin: left center; transform: scaleX(var(--v, 0)); transition: transform var(--t-4) var(--ease-out); }
+  [dir="rtl"] .meter > span { transform-origin: right center; }
+  .meter[data-tone="warn"] > span { background: var(--warn); }
+  .meter[data-tone="danger"] > span { background: var(--danger); }
+
+  /* Table with hairline rows (invoices, history, usage detail). Scrolls sideways inside its card on phones. */
+  .table-wrap { overflow-x: auto; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--e-1); }
+  .table { width: 100%; border-collapse: collapse; font-size: var(--fs-14); }
+  .table th { padding: 10px 16px; text-align: start; font-size: var(--fs-12); font-weight: 500; color: var(--muted); white-space: nowrap; }
+  .table td { padding: 12px 16px; border-top: 1px solid var(--border); vertical-align: middle; }
+  .table .num { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* Drawn check: the success mark of a finished flow (connected, paid, saved). The circle pops, the tick draws. */
+  .check-draw { display: inline-grid; place-items: center; flex: none; width: 56px; height: 56px; border-radius: var(--r-full); background: var(--success-soft); color: var(--success-text); animation: vx-pop var(--t-3) var(--ease-spring) both; }
+  .check-draw > svg { width: 28px; height: 28px; }
+  .check-draw path { stroke-dasharray: 24; stroke-dashoffset: 24; animation: check-draw var(--t-3) var(--ease-out) var(--t-2) forwards; }
+  .check-draw-sm { width: 32px; height: 32px; }
+  .check-draw-sm > svg { width: 18px; height: 18px; }
+  @keyframes check-draw { to { stroke-dashoffset: 0; } }
+
+  /* Status dot + text (online, offline, live). Colour comes from the modifier; the text stays neutral. */
+  .status { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
+  .status > .dot { color: var(--faint); }
+  .status[data-tone="on"] > .dot { color: var(--success); }
+  .status[data-tone="warn"] > .dot { color: var(--warn); }
+  .status[data-tone="off"] > .dot { background: transparent; box-shadow: inset 0 0 0 1.5px var(--faint); }
+
+  /* Inline field error: sits under a field, replaces its help line. */
+  .field-error { margin-top: 6px; font-size: var(--fs-13); line-height: 18px; color: var(--danger-text); animation: vx-fade var(--t-2) var(--ease-out) both; }
+  /* Quiet note card: one muted line with an icon (privacy notes, hints under a group). */
+  .note { display: flex; align-items: flex-start; gap: 8px; font-size: var(--fs-13); line-height: 18px; color: var(--muted); }
+  .note > svg { width: 16px; height: 16px; flex: none; margin-top: 1px; }
+  /* Rule with a word in the middle ("or"). */
+  .rule-or { display: flex; align-items: center; gap: 12px; font-size: var(--fs-13); color: var(--muted); }
+  .rule-or::before, .rule-or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+}
+
+/* ── First-run welcome (onboarding.tsx) ───────────────────────────────────────
+   Unlayered on purpose: chat/chat.css (the chat lane's file) draws these tiles with a hairline and is unlayered itself, so
+   only an unlayered, more specific rule can give them the Soft look: a soft fill inside the paper, the glyph on its own
+   small tile, the accent when picked. One big Continue, the way out under it. Reported to the lead. */
+.ct-onb .ct-interests { gap: 10px; }
+.ct-onb .ct-interest { min-height: 56px; padding: 10px 12px; gap: 10px; border-radius: var(--r-md); background: var(--hover); box-shadow: none; }
+.ct-onb .ct-interest:hover { background: var(--pressed); }
+.ct-onb .ct-interest[aria-checked="true"] { background: var(--accent-soft); color: var(--text); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.ct-onb .ct-interest-icon { width: 32px; height: 32px; place-items: center; border-radius: var(--r-sm); background: var(--surface); color: var(--text); transition: background-color var(--t-2) ease, color var(--t-2) ease; }
+.ct-onb .ct-interest[aria-checked="true"] .ct-interest-icon { background: var(--accent); color: var(--accent-fg); }
+@media (min-width: 480px) {
+  .ct-onb .ct-interest { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 6px; min-height: 92px; padding: 14px 14px 8px; border-radius: var(--r-lg); }
+}
+.ct-onb .ct-onb-foot { flex-direction: column; justify-content: flex-start; gap: 4px; }
+.ct-onb .ct-onb-foot > .btn-primary { min-width: min(100%, 220px); }
+@media (prefers-reduced-motion: reduce) { .ct-onb .ct-interest-icon { transition: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-push, .pg-pop, .check-draw, .field-error { animation: none; }
+  .check-draw path { animation: none; stroke-dashoffset: 0; }
+  .meter > span { transition: none; }
+}

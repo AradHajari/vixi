@@ -1,0 +1,86 @@
+{
+  "server": {
+    "label": "Server",
+    "title": "Välj en server",
+    "lead": "Ditt lösenord, dina meddelanden och dina filer skickas till servern du väljer.",
+    "cloudHint": "Tjänsten Vixi AI. Det här är standardvalet.",
+    "own": "Egen server",
+    "ownHint": "En Vixi-server som du eller ditt team driver.",
+    "address": "Serveradress",
+    "localNote": "Använd https. Vanlig http fungerar bara för den här enheten och privata nätverksadresser, till exempel 192.168.1.20.",
+    "separate": "Varje server har sin egen inloggning. Inget raderas när du byter.",
+    "continue": "Fortsätt",
+    "back": "Tillbaka",
+    "confirmTitle": "Lita på den här servern?",
+    "confirmBody": "Ditt lösenord, dina meddelanden och dina filer skickas till den här servern. Fortsätt bara om du vet vem som driver den.",
+    "otherHosts": "Den här servern använder också dessa adresser:",
+    "otherConfirm": "Jag litar även på dessa adresser",
+    "insecureNote": "Anslutningen är inte krypterad. Alla på samma nätverk kan läsa den. Använd den bara på ett nätverk du litar på.",
+    "needsSetup": "Den här servern är inte konfigurerad än. Härnäst skapar du ägarkontot.",
+    "connect": "Anslut",
+    "errors": {
+      "empty": "Ange en serveradress.",
+      "invalid": "Det är inte en serveradress. Ange till exempel vixi.example.com.",
+      "insecure": "Den här adressen kräver https. Vanlig http fungerar bara för den här enheten och privata nätverksadresser.",
+      "official": "Adressen tillhör Vixi Cloud. Välj Vixi Cloud i stället.",
+      "unreachable": "Det går inte att nå servern. Kontrollera adressen och att servern är igång.",
+      "redirected": "Adressen skickar vidare till en annan. Ange den slutliga adressen i stället.",
+      "notVixi": "Det finns ingen Vixi-server på den adressen.",
+      "badEndpoints": "Serverns adresser är inte säkra. Be den som driver servern att kontrollera inställningarna.",
+      "failed": "Det gick inte att byta server. Försök igen."
+    }
+  },
+  "join": {
+    "title": "Vem får gå med?",
+    "sub": "Du kan ändra det här senare i inställningarna.",
+    "single-user": {
+      "title": "Bara jag",
+      "hint": "Ingen annan kan skapa ett konto."
+    },
+    "invite-only": {
+      "title": "Personer jag bjuder in",
+      "hint": "Bara inbjudna personer kan skapa ett konto."
+    },
+    "open": {
+      "title": "Alla",
+      "hint": "Alla som kan öppna servern kan skapa ett konto."
+    },
+    "closedNote": "Den här servern tar inte emot nya konton. Logga in i stället.",
+    "inviteNote": "Den här servern kräver en inbjudan. Använd den inbjudna e-postadressen."
+  },
+  "setup": {
+    "step": "Steg {n} av {total}",
+    "tokenTitle": "Konfigurera din server",
+    "tokenSub": "Ange konfigurationskoden som installationsprogrammet visade eller klistra in hela länken.",
+    "token": "Konfigurationskod",
+    "accountTitle": "Skapa ägarkontot",
+    "accountSub": "Ägaren hanterar serverns inställningar och personer.",
+    "modelTitle": "Anslut en AI-modell",
+    "modelSub": "Vixi behöver en modell för att svara. Servern lagrar nyckeln krypterad.",
+    "provider": "Leverantör",
+    "apiKey": "API-nyckel",
+    "baseUrl": "Ollama-adress",
+    "model": "Modell (valfritt)",
+    "finish": "Slutför konfigurationen",
+    "skip": "Hoppa över just nu",
+    "errors": {
+      "badToken": "Konfigurationskoden stämmer inte. Kontrollera vad installationsprogrammet visade och försök igen.",
+      "complete": "Den här servern är redan konfigurerad. Logga in i stället.",
+      "needKey": "Ange en API-nyckel.",
+      "needUrl": "Ange Ollama-adressen, till exempel http://ollama:11434."
+    }
+  },
+  "settings": {
+    "description": "De här inställningarna gäller för alla på servern. Bara ägaren kan se dem.",
+    "models": "AI-modeller",
+    "ready": "Redo",
+    "notSet": "Inte konfigurerad",
+    "fromEnv": "Angiven i serverns konfiguration",
+    "change": "Ändra",
+    "add": "Lägg till",
+    "people": "Personer",
+    "owner": "Ägare",
+    "member": "Medlem",
+    "saved": "Sparat"
+  }
+}

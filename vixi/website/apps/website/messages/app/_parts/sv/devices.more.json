@@ -1,0 +1,11 @@
+{
+  "activeNow": "nu",
+  "online": "Online",
+  "offline": "Offline",
+  "offlineSeen": "Offline · senast sedd {when}",
+  "renameTaken": "En annan av dina enheter heter redan {name}. Välj ett annat namn.",
+  "everywhereConfirm": "Logga ut från Vixi AI på alla enheter, även den här? Dina datorer och webbläsartillägg stoppas också och måste parkopplas igen.",
+  "rowMetaNew": "{platform} · tillagd {added}",
+  "loadFailed": "Dina enheter kan inte läsas in just nu.",
+  "tryAgain": "Försök igen"
+}

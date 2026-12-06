@@ -1,0 +1,8 @@
+{
+  "label": "Code d’association",
+  "title": "Connecter cet ordinateur avec un code",
+  "copy": "Copier le code",
+  "qr": "Code QR",
+  "hint": "Sur votre téléphone ou sur le site, ouvrez Appareils › Ajouter un ordinateur et saisissez le code, ou scannez le QR avec l’appareil photo de votre téléphone.",
+  "expiresIn": "Expire dans {time}"
+}

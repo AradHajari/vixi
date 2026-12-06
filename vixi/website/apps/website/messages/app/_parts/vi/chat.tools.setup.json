@@ -1,0 +1,5 @@
+{
+  "steps": "{count, plural, other {# bước thiết lập}}",
+  "show": "Hiện các bước thiết lập",
+  "hide": "Ẩn các bước thiết lập"
+}

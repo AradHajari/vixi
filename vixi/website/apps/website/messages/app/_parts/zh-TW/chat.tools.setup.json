@@ -1,0 +1,5 @@
+{
+  "steps": "{count, plural, other {# 個設定步驟}}",
+  "show": "顯示設定步驟",
+  "hide": "隱藏設定步驟"
+}

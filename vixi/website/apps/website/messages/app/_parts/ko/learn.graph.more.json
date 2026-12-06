@@ -1,0 +1,11 @@
+{
+  "histogram": "히스토그램",
+  "count": "개수",
+  "download": "다운로드",
+  "png": "PNG 다운로드",
+  "svg": "SVG 다운로드",
+  "csv": "CSV 다운로드",
+  "downloaded": "다운로드됨",
+  "showSpec": "사양 보기",
+  "toggleSeries": "{name} 표시 또는 숨기기"
+}

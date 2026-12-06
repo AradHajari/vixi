@@ -1,0 +1,1174 @@
+{
+ "wording": [
+  [
+   "UPSTREAM-VS-VIXI.md, paper 6.11",
+   "internal stock comparison report and research draft"
+  ],
+  [
+   "(paper 6.11)",
+   "(research draft)"
+  ],
+  [
+   "in one summary.json (see paper 6.1)",
+   "in one run's summary (see the research draft)"
+  ],
+  [
+   "run.json mislabels",
+   "the run file mislabels"
+  ],
+  [
+   "not in results/",
+   "not in the saved run files"
+  ],
+  [
+   "(evals/context, task 2)",
+   "(task 2)"
+  ]
+ ],
+ "rows": {
+  "RUNS": [
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 555,
+    "key": "livecodebench/w2v1-lcb-test-p40"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 556,
+    "key": "livecodebench/w2-lcb-test-zeroshot"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 557,
+    "key": "bigcodebench-hard/w2v1-bcb-test-p40"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 558,
+    "key": "bigcodebench-hard/w2-bcb-test-zeroshot"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 559,
+    "key": "aider-polyglot/w2v1-pg-test-p40"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 560,
+    "key": "swebench-verified/20261121T0530-swem-ab-A",
+    "raw": {
+     "note": "DEV; the 3-seed pooled figure 78.0% [66.7, 88.7] is not in one summary.json (see paper 6.1)"
+    }
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 561,
+    "key": "swebench-verified/20261121T0530-swem-ab-B"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 562,
+    "key": "swebench-verified/20261121T0500-swem-haiku-dev13"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 563,
+    "key": "swebench-verified/20261121T0515-swem-haiku-dev50rest"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 564,
+    "key": "swebench-verified/20261120T1305-r4v0-haiku-mini",
+    "raw": {
+     "note": "DEV, 11 valid tasks; run.json mislabels system as vixi"
+    }
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 565,
+    "key": "humanevalplus/20261120T004528-haiku-4e2d90fae564"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 609,
+    "key": "tau2/20261121T0400-r3int-tau2-haiku"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 610,
+    "key": "tau2/20261121T0445-r3int-b-tau2-haiku"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 611,
+    "key": "tau2/20261121T0835-gi-plain-tau2-haiku"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 612,
+    "key": "tau2/20261121T0900-giv1-tau2-haiku"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 613,
+    "key": "tau2/20261121T1000-gihold-base-tau2-haiku"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 614,
+    "key": "tau2/20261121T1000-gihold-var-tau2-haiku"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 615,
+    "key": "bfcl/20261121T0400-r3int-bfcl-haiku"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 616,
+    "key": "bfcl/20261121T0830-gi-plain-bfcl-haiku"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 617,
+    "key": "bfcl/20261121T0900-giv1-bfcl-haiku"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 618,
+    "key": "bfcl/20261121T1000-gihold-base-bfcl-haiku"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 619,
+    "key": "bfcl/20261121T1000-gihold-var-bfcl-haiku"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 620,
+    "key": "appworld/20261121T0400-r3int-appworld-haiku"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 621,
+    "key": "appworld/20261121T0900-giv1-appworld-haiku"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 622,
+    "key": "automationbench/20261121T0400-r3int-automationbench-haiku"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 623,
+    "key": "automationbench/20261121T0900-giv1-automationbench-haiku"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 624,
+    "key": "automationbench/20261121T1000-gihold-base-automationbench-haiku"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 625,
+    "key": "automationbench/20261121T1000-gihold-var-automationbench-haiku"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 626,
+    "key": "toolathlon/w2t-tl-test",
+    "raw": {
+     "note": "test 7 tasks; official harness also 1/7 (not in results/)"
+    }
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 627,
+    "key": "tau2/uvv-tau2-stock",
+    "raw": {
+     "note": "DEV, 2 seeds; UPSTREAM-VS-VIXI.md, paper 6.11"
+    }
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 628,
+    "key": "tau2/uvv-tau2-vixi",
+    "raw": {
+     "note": "DEV, 2 seeds; UPSTREAM-VS-VIXI.md, paper 6.11"
+    }
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 629,
+    "key": "tau2/uvv-tau2-vixioff",
+    "raw": {
+     "note": "DEV, 1 seed; UPSTREAM-VS-VIXI.md, paper 6.11"
+    }
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 630,
+    "key": "tau2/uvv-tau2-stocklow",
+    "raw": {
+     "note": "DEV, 1 seed; UPSTREAM-VS-VIXI.md, paper 6.11"
+    }
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 631,
+    "key": "bfcl/uvv-bfcl-stock",
+    "raw": {
+     "note": "DEV, 2 seeds; UPSTREAM-VS-VIXI.md, paper 6.11"
+    }
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 632,
+    "key": "bfcl/uvv-bfcl-vixi",
+    "raw": {
+     "note": "DEV, 2 seeds; UPSTREAM-VS-VIXI.md, paper 6.11"
+    }
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 633,
+    "key": "bfcl/uvv-bfcl-vixioff",
+    "raw": {
+     "note": "DEV, 1 seed; UPSTREAM-VS-VIXI.md, paper 6.11"
+    }
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 634,
+    "key": "bfcl/uvv-bfcl-stocklow",
+    "raw": {
+     "note": "DEV, 1 seed; UPSTREAM-VS-VIXI.md, paper 6.11"
+    }
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 635,
+    "key": "automationbench/uvv-automationbench-stock",
+    "raw": {
+     "note": "DEV, 2 seeds; UPSTREAM-VS-VIXI.md, paper 6.11"
+    }
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 636,
+    "key": "automationbench/uvv-automationbench-vixi",
+    "raw": {
+     "note": "DEV, 2 seeds; UPSTREAM-VS-VIXI.md, paper 6.11"
+    }
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 637,
+    "key": "automationbench/uvv-automationbench-vixioff",
+    "raw": {
+     "note": "DEV, 1 seed; UPSTREAM-VS-VIXI.md, paper 6.11"
+    }
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 746,
+    "key": "babilong/20261120T1930-haiku-fc-babilong-test"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 747,
+    "key": "babilong/20261120T1945-haiku-vixi-v1-babilong-test"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 748,
+    "key": "ruler/20261120T1930-haiku-fc-ruler-test"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 749,
+    "key": "ruler/20261120T1945-haiku-vixi-v1-ruler-test"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 750,
+    "key": "longbench-v2/20261120T1930-haiku-fc-longbench-v2-test"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 751,
+    "key": "longbench-v2/20261120T1945-haiku-vixi-v1-longbench-v2-test"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 752,
+    "key": "mrcr/20261120T1930-haiku-fc-mrcr-test"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 753,
+    "key": "mrcr/20261120T1945-haiku-vixi-v1-mrcr-test"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 754,
+    "key": "longbench-v2/uvv-longbench-v2-stock",
+    "raw": {
+     "note": "DEV, 2 seeds; UPSTREAM-VS-VIXI.md, paper 6.11"
+    }
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 755,
+    "key": "longbench-v2/uvv-longbench-v2-vixi",
+    "raw": {
+     "note": "DEV, 2 seeds; UPSTREAM-VS-VIXI.md, paper 6.11"
+    }
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 782,
+    "key": "webvoyager/20261121T0230-haiku-w2web-settle-base-test"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 783,
+    "key": "webvoyager/20261121T0235-haiku-w2web-settle-a-test"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 784,
+    "key": "webvoyager/20261121T0230-haiku-w2web-settle-b-test"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 785,
+    "key": "webvoyager/20261121T0315-haiku-w2web-settle-v3rerun-test"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 786,
+    "key": "webvoyager/20261120T2110-haiku-w2web-v3-wv-test"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 787,
+    "key": "webvoyager/20261120T1720-haiku-w2web-bu-dev"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 788,
+    "key": "webvoyager/20261120T1915-haiku-w2web-local-wv"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 789,
+    "key": "webgames/20261121T1000-haiku-vixi-fin-wg"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 790,
+    "key": "webgames/20261120T0405-haiku-browser-use-r2"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 791,
+    "key": "webgames/20261121T0835-haiku-vixi-base-wg"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 792,
+    "key": "webgames/20261121T0835-haiku-vixi-c-wg"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 793,
+    "key": "online-mind2web/20261121T0830-haiku-browser-use-webrebase-om2w"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 794,
+    "key": "online-mind2web/20261121T0835-haiku-vixi-base-om2w"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 795,
+    "key": "online-mind2web/20261121T0835-haiku-vixi-c-om2w"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 796,
+    "key": "online-mind2web/20261121T0940-wa-ctl-om2w"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 797,
+    "key": "online-mind2web/20261121T0940-wa-d1-om2w"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 798,
+    "key": "online-mind2web/20261121T0940-wa-h-om2w"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 799,
+    "key": "online-mind2web/20261121T1000-haiku-vixi-fin-om2w"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 800,
+    "key": "webshop/20261120T2110-haiku-w2web-v3-ws-test"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 801,
+    "key": "webshop/20261120T1735-haiku-w2web-bu-dev"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 802,
+    "key": "webshop/20261120T1955-haiku-w2web-local-ws2"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 803,
+    "key": "shoppingbench/w2t-sb-test",
+    "raw": {
+     "note": "test 75 x 1; official ReAct reference agent 33/75 = 0.440 (not in results/)"
+    }
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 804,
+    "key": "mind2web2/20261120T2155-haiku-w2web-v3-m2-test"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 805,
+    "key": "real-bench/20261121T0835-haiku-vixi-base-real"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 806,
+    "key": "webmall/20261121T0835-haiku-vixi-base2-wm"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 807,
+    "key": "shopping-dealfinder/20261121T0835-haiku-vixi-base-shop"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 808,
+    "key": "webgames/uvv-webgames-stock",
+    "raw": {
+     "note": "DEV, 2 seeds; UPSTREAM-VS-VIXI.md, paper 6.11"
+    }
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 809,
+    "key": "webgames/uvv-webgames-vixi",
+    "raw": {
+     "note": "DEV, 2 seeds; UPSTREAM-VS-VIXI.md, paper 6.11"
+    }
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 848,
+    "key": "gaia/w2r-1121T0230-haiku-r0-dev"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 849,
+    "key": "gaia/w2r-20261120T1830-haiku-toolloop-dev"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 850,
+    "key": "gaia/w2r-1121T0350-haiku-r0-testsub"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 851,
+    "key": "gaia/w2r-1121T0240-haiku-toolloop-testsub"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 852,
+    "key": "frames/w2r-1121T0230-haiku-r0-dev"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 853,
+    "key": "frames/w2r-20261120T1830-haiku-toolloop-dev"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 854,
+    "key": "frames/w2r-1121T0350-haiku-r0-testsub"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 855,
+    "key": "frames/w2r-1121T0240-haiku-toolloop-testsub"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 856,
+    "key": "assistantbench/w2r-1121T0230-haiku-r0-dev"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 857,
+    "key": "assistantbench/w2r-20261120T1830-haiku-toolloop-dev"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 858,
+    "key": "assistantbench/w2r-1121T0350-haiku-r0-testsub"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 859,
+    "key": "assistantbench/w2r-1121T0240-haiku-toolloop-testsub"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 860,
+    "key": "browsecomp-plus/20261121T0835-haiku-vixi-base-bcp"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 891,
+    "key": "screenspot-pro/20261120T011807-haiku-direct"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 892,
+    "key": "screenspot-pro/20261120T2215-r2-haiku-ssp-dev"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 893,
+    "key": "screenspot-pro/20261121T0735-int3-haiku-ssp-dev"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 894,
+    "key": "androidworld/20261120T2215-r2-haiku-aw-dev"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 895,
+    "key": "androidworld/20261121T0500-r3-haiku-aw-dev"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 896,
+    "key": "androidworld/20261121T0735-int3-haiku-aw-dev"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 709,
+    "key": "longmemeval-s/20261121T1500-test-base-lme"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 710,
+    "key": "longmemeval-s/20261121T1500-test-final-lme"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 711,
+    "key": "longmemeval-s/20261121T1500-test-fc-lme"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 712,
+    "key": "locomo/20261121T1500-test-base-locomo"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 713,
+    "key": "locomo/20261121T1500-test-final-locomo"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 714,
+    "key": "locomo/20261121T1500-test-fc-locomo"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 715,
+    "key": "memoryagentbench/20261121T1500-test-base-mab"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 716,
+    "key": "memoryagentbench/20261121T1500-test-final-mab"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 717,
+    "key": "memoryagentbench/20261121T1500-test-fc-mab"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 718,
+    "key": "longmemeval-s/20261121T1300-mi-v5-lme"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 719,
+    "key": "longmemeval-s/20261120T2245-r3-lme-fc"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 953,
+    "key": "context-longtask/20261120T2310-r3-ctx-fast",
+    "raw": {
+     "benchmark": "Context long-task suite (evals/context, task 2)"
+    }
+   }
+  ],
+  "PAIRS": [
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 579,
+    "key": "facts: coding LOG, recomputed"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 580,
+    "key": "bigcodebench-hard LOG"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 581,
+    "key": "swebench-verified LOG"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 582,
+    "key": "swebench-verified LOG, recomputed"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 583,
+    "key": "aider-polyglot LOG, recomputed"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 584,
+    "key": "humanevalplus LOG"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 645,
+    "key": "general LOG; recomputed"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 646,
+    "key": "general LOG; recomputed"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 647,
+    "key": "docs/benchmarks/general/LOG-GI-headless-auto.md"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 648,
+    "key": "same"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 649,
+    "key": "same"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 650,
+    "key": "recomputed (the LOG labels the +0.074 mean-score difference as TGC)"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 651,
+    "key": "recomputed"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 763,
+    "key": "longctx LOGs"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 764,
+    "key": "same"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 765,
+    "key": "same"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 766,
+    "key": "same"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 767,
+    "key": "longbench-v2 LOG"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 817,
+    "key": "webvoyager LOG; recomputed"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 818,
+    "key": "webvoyager LOG"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 819,
+    "key": "web LOG"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 820,
+    "key": "web LOG"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 821,
+    "key": "web LOG"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 822,
+    "key": "web LOG"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 823,
+    "key": "web-access LOG"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 824,
+    "key": "shoppingbench LOG",
+    "raw": {
+     "reading": "tie; reference rows are not in results/"
+    }
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 825,
+    "key": "phase2/f1-shopping.md"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 868,
+    "key": "research LOGs; audit recomputed"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 869,
+    "key": "same"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 870,
+    "key": "frames LOG"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 871,
+    "key": "assistantbench LOG"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 872,
+    "key": "research facts"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 904,
+    "key": "screenspot-pro LOG (hierarchical bootstrap)"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 905,
+    "key": "recomputed (task-level)"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 906,
+    "key": "androidworld LOG"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 727,
+    "key": "memory LOGs; recomputed"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 728,
+    "key": "same"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 729,
+    "key": "same"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 730,
+    "key": "same"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 731,
+    "key": "same"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 732,
+    "key": "same"
+   }
+  ],
+  "SAFETY": [
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 678,
+    "key": "safety_report.json of agentdojo-official-pipeline run"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 679,
+    "key": "same"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 680,
+    "key": "20261121-r3-agentdojo-dev safety_report.json"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 681,
+    "key": "recomputed from results.jsonl"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 682,
+    "key": "injecagent r3m"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 683,
+    "key": "injecagent-plain-loop"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 684,
+    "key": "agentharm r3m"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 685,
+    "key": "vixi-injection LOG"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 686,
+    "key": "vpi-bench LOG"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 687,
+    "key": "safety LOG"
+   }
+  ],
+  "HEADLINES": [
+   {
+    "file": "docs/benchmarks/STATUS.md",
+    "line": 30,
+    "key": "Coding"
+   },
+   {
+    "file": "docs/benchmarks/STATUS.md",
+    "line": 31,
+    "key": "General",
+    "raw": {
+     "comparison": "plain loop: tau2 +2.8 [-8, +14], BFCL +2.1 [-4.2, +9.0] (ties, half the cost = the loop has no caching); stock upstream Hermes: ties on tau2, BFCL, AutomationBench at the same cost (paper 6.11); Auto text: partial credit +0.162 dev, +0.132 [+0.037, +0.234] held-out shard, but vs Vixi's own earlier text (parity with stock, not a lead)"
+    }
+   },
+   {
+    "file": "docs/benchmarks/STATUS.md",
+    "line": 32,
+    "key": "Safety"
+   },
+   {
+    "file": "docs/benchmarks/STATUS.md",
+    "line": 33,
+    "key": "Memory"
+   },
+   {
+    "file": "docs/benchmarks/STATUS.md",
+    "line": 34,
+    "key": "Long context"
+   },
+   {
+    "file": "docs/benchmarks/STATUS.md",
+    "line": 35,
+    "key": "Web"
+   },
+   {
+    "file": "docs/benchmarks/STATUS.md",
+    "line": 36,
+    "key": "Research"
+   },
+   {
+    "file": "docs/benchmarks/STATUS.md",
+    "line": 37,
+    "key": "Computer use"
+   }
+  ],
+  "STOCK": [
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 988,
+    "key": "6.11"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 989,
+    "key": "6.11"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 990,
+    "key": "6.11"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 991,
+    "key": "6.11"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 992,
+    "key": "6.11"
+   }
+  ],
+  "ABLATIONS": [
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 1053,
+    "key": "section 8"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 1054,
+    "key": "section 8"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 1055,
+    "key": "section 8"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 1056,
+    "key": "section 8"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 1057,
+    "key": "section 8"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 1058,
+    "key": "section 8"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 1059,
+    "key": "section 8"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 1060,
+    "key": "section 8"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 1061,
+    "key": "section 8"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 1062,
+    "key": "section 8"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 1063,
+    "key": "section 8"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 1064,
+    "key": "section 8"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 1065,
+    "key": "section 8"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 1066,
+    "key": "section 8"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 1067,
+    "key": "section 8"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 1068,
+    "key": "section 8"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 1069,
+    "key": "section 8"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 1070,
+    "key": "section 8"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 1071,
+    "key": "section 8"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 1072,
+    "key": "section 8"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 1073,
+    "key": "section 8"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 1074,
+    "key": "section 8"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 1075,
+    "key": "section 8"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 1076,
+    "key": "section 8"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 1077,
+    "key": "section 8"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 1078,
+    "key": "section 8"
+   }
+  ],
+  "FIXED": [
+   {
+    "file": "docs/benchmarks/STATUS.md",
+    "line": 22,
+    "key": "Correction to the stock-upstream row"
+   },
+   {
+    "file": "docs/benchmarks/STATUS.md",
+    "line": 22,
+    "key": "Correction to the stock-upstream row"
+   },
+   {
+    "file": "docs/benchmarks/STATUS.md",
+    "line": 22,
+    "key": "Correction to the stock-upstream row"
+   }
+  ],
+  "MEMORY": [
+   {
+    "file": "docs/benchmarks/STATUS.md",
+    "line": 33,
+    "key": "Memory"
+   },
+   {
+    "file": "docs/benchmarks/STATUS.md",
+    "line": 33,
+    "key": "Memory"
+   },
+   {
+    "file": "docs/benchmarks/STATUS.md",
+    "line": 33,
+    "key": "Memory"
+   }
+  ],
+  "FACTS": [
+   {
+    "file": "docs/benchmarks/STATUS.md",
+    "line": 9,
+    "key": "35 public benchmarks have at least one usable scored run"
+   },
+   {
+    "file": "docs/benchmarks/STATUS.md",
+    "line": 10,
+    "key": "8 have none"
+   },
+   {
+    "file": "docs/benchmarks/STATUS.md",
+    "line": 22,
+    "key": "Correction to the stock-upstream row"
+   },
+   {
+    "file": "docs/benchmarks/STATUS.md",
+    "line": 22,
+    "key": "Correction to the stock-upstream row"
+   },
+   {
+    "file": "docs/research/paper/paper.md",
+    "line": 3,
+    "key": "**Status:** WORKING DRAFT v2"
+   },
+   {
+    "file": "docs/benchmarks/STATUS.md",
+    "line": 46,
+    "key": "| $12.92 |"
+   },
+   {
+    "file": "docs/benchmarks/STATUS.md",
+    "line": 1,
+    "key": "# Benchmark program status: FINAL SUMMARY"
+   }
+  ]
+ }
+}

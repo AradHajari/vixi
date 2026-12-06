@@ -1,0 +1,13 @@
+{
+  "passkey": "パスキーで確認",
+  "password": "またはアカウントのパスワード",
+  "passwordFirst": "アカウントのパスワード",
+  "withPassword": "パスワードで確認",
+  "google": "Google で確認",
+  "googleWaiting": "Google のウィンドウで完了してください。その後は自動で続きます。",
+  "sendCode": "コードをメールで送る",
+  "codeSent": "6桁のコードをメールで送りました。",
+  "code": "コード",
+  "withCode": "コードで確認",
+  "notConfirmed": "本人確認ができませんでした。もう一度お試しください。"
+}

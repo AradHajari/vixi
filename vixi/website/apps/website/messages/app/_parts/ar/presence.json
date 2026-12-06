@@ -1,0 +1,6 @@
+{
+  "online": "متصل",
+  "working": "يعمل",
+  "offline": "غير متصل",
+  "offlineSince": "غير متصل · آخر ظهور {when}"
+}

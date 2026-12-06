@@ -1,0 +1,17 @@
+{
+  "title": "通行密钥",
+  "description": "用通行密钥登录并批准每笔付款：指纹、面容或屏幕锁。",
+  "add": "添加通行密钥",
+  "added": "通行密钥已添加",
+  "removed": "通行密钥已移除",
+  "emptyTitle": "还没有通行密钥",
+  "emptyBody": "你第一次批准付款时，会提示你创建一个。",
+  "listLabel": "你的通行密钥",
+  "rowSub": "添加于 {added} · 上次使用 {used}",
+  "removeLabel": "移除通行密钥 {name}",
+  "removeTitle": "移除此通行密钥？",
+  "removeDescription": "你将无法再用它批准付款。也请从浏览器或密码管理器中移除它。",
+  "confirmRemoveTitle": "确认是你本人",
+  "confirmRemoveDescription": "为了你的安全，移除通行密钥需要快速确认是你本人。请在下方确认，你会保持登录状态。",
+  "confirmRemoveSignIn": "为了你的安全，移除通行密钥需要近期登录过。请重新登录，然后再移除。"
+}

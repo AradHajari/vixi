@@ -1,0 +1,20 @@
+{
+  "title": "Codice salvato",
+  "approved": "Verificato",
+  "pending": "In attesa di verifica",
+  "changed": "Modificato fuori da Vixi",
+  "rejected": "Rifiutato",
+  "version": "Versione {version}",
+  "approvedDetail": "Vixi ha scritto questo codice per riusarlo in attività simili. Un controllo di sicurezza l’ha approvato il {date}.",
+  "approvedDetailNoDate": "Vixi ha scritto questo codice per riusarlo in attività simili. Un controllo di sicurezza l’ha approvato.",
+  "pendingDetail": "Vixi ha salvato questo codice, ma il controllo di sicurezza non è ancora potuto partire. Non verrà eseguito finché il controllo non lo approva.",
+  "changedDetail": "Il codice è stato modificato fuori da Vixi, quindi non verrà eseguito finché Vixi non lo salva e lo verifica di nuovo.",
+  "rejectedDetail": "Il controllo di sicurezza ha rifiutato questo codice, quindi non verrà eseguito.",
+  "reach": "A cosa può accedere",
+  "never": "Non può avviare altri programmi né leggere le tue password.",
+  "why": "Note del controllo",
+  "showCode": "Mostra codice",
+  "hideCode": "Nascondi codice",
+  "noCode": "Il file del codice manca.",
+  "revokeHint": "Elimina questa abilità per rimuovere il codice per sempre. Bloccala per impedire a Vixi di modificarla."
+}

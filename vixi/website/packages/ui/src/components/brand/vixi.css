@@ -1,0 +1,73 @@
+/*
+  Vixi, the mascot, alive (components/brand/vixi.tsx). The art is raster (one image per pose), so every state is
+  whole-figure motion: the outer figure moves (float, bounce, hop), the image inside turns and squashes (wave, look
+  around, blink, droop). Transform and opacity only. Ambient loops are slow on purpose (4 to 6 s) and stop under
+  reduced motion; one-shot moves (wave, hop, droop) use the system's times and curves.
+*/
+/*
+  Ambient loops are bounded (QA #45: endless loops cost ~40% of a core on Android's waiting screens): each runs
+  --vixi-loops times (about 20 s), then Vixi rests on the last frame. vixi.tsx restarts the motion now and then while the
+  page is on screen, and marks the document hidden so nothing runs in a background tab or a backgrounded app.
+*/
+.vixi { --vixi-loops: 3; position: relative; display: inline-grid; place-items: center; flex: none; width: var(--vixi, 80px); height: var(--vixi, 80px); vertical-align: middle; }
+.vixi-fig { display: grid; width: 100%; height: 100%; transform-origin: 50% 92%; }
+.vixi-fig img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: contain; transform-origin: 50% 88%; user-select: none; -webkit-user-drag: none; }
+/* Ground shadow (sizes from 64 px): it tightens as the figure lifts, which is what makes the float read as weight. */
+.vixi-shadow { position: absolute; inset-inline: 26%; bottom: 3%; height: 5%; border-radius: 50%; background: var(--pressed); filter: blur(2px); z-index: -1; }
+
+@keyframes vixi-in { from { opacity: 0; transform: translate3d(0, 10%, 0) scale(0.9); } }
+@keyframes vixi-float { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -4%, 0); } }
+@keyframes vixi-shadow { 0%, 100% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(0.86); opacity: 0.7; } }
+/* The "blink": the art has no separate eyes, so the whole figure gives one quick, tiny squash every few seconds. */
+@keyframes vixi-blink { 0%, 91%, 100% { transform: none; } 94% { transform: scale(1.015, 0.955); } 97% { transform: scale(0.995, 1.01); } }
+@keyframes vixi-wave { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(-7deg); } 35% { transform: rotate(6deg); } 55% { transform: rotate(-5deg); } 75% { transform: rotate(3deg); } }
+@keyframes vixi-look { 0%, 100% { transform: translate3d(-3%, 0, 0) rotate(-4deg); } 12%, 38% { transform: translate3d(-3%, 0, 0) rotate(-4deg); } 50%, 88% { transform: translate3d(3%, -1%, 0) rotate(4deg); } }
+@keyframes vixi-bounce { 0%, 100% { transform: translate3d(0, 0, 0) scale(1.03, 0.97); } 45% { transform: translate3d(0, -7%, 0) scale(0.985, 1.015); } }
+@keyframes vixi-hop { 0% { transform: translate3d(0, 0, 0) scale(1.05, 0.95); } 35% { transform: translate3d(0, -16%, 0) scale(0.97, 1.03); } 62% { transform: translate3d(0, 0, 0) scale(1.04, 0.96); } 80% { transform: translate3d(0, -4%, 0); } 100% { transform: none; } }
+@keyframes vixi-droop { to { transform: translate3d(0, 4%, 0) rotate(-8deg) scale(0.96); } }
+@keyframes vixi-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03, 1.02); } }
+
+.vixi-fig { animation: vixi-in var(--t-4, 480ms) var(--ease-spring, ease-out) backwards; }
+.vixi[data-enter="false"] .vixi-fig { animation: none; }
+
+/* idle: slow float + blink */
+.vixi[data-state="idle"] .vixi-fig { animation: vixi-in var(--t-4, 480ms) var(--ease-spring, ease-out) backwards, vixi-float 6s ease-in-out var(--t-4, 480ms) var(--vixi-loops); }
+.vixi[data-state="idle"][data-enter="false"] .vixi-fig { animation: vixi-float 6s ease-in-out var(--vixi-loops); }
+.vixi[data-state="idle"] img { animation: vixi-blink 5.2s ease-in-out 1.2s var(--vixi-loops); }
+/* wave: arrives, waves once, then settles into idle by itself */
+.vixi[data-state="wave"] .vixi-fig { animation: vixi-in var(--t-4, 480ms) var(--ease-spring, ease-out) backwards, vixi-float 6s ease-in-out 2.2s var(--vixi-loops); }
+.vixi[data-state="wave"] img { animation: vixi-wave 1.5s var(--ease-out, ease-out) 360ms 1, vixi-blink 5.2s ease-in-out 3s var(--vixi-loops); }
+/* thinking: looks one way, then the other */
+.vixi[data-state="thinking"] { --vixi-loops: 5; }
+.vixi[data-state="thinking"] .vixi-fig { animation: vixi-float 4s ease-in-out var(--vixi-loops); }
+.vixi[data-state="thinking"] img { animation: vixi-look 3.6s var(--ease-out, ease-in-out) var(--vixi-loops); }
+/* working: a small steady bounce */
+.vixi[data-state="working"] { --vixi-loops: 22; }
+.vixi[data-state="working"] .vixi-fig { animation: vixi-bounce 0.9s ease-in-out var(--vixi-loops); }
+/* done: one happy hop, then idle */
+.vixi[data-state="done"] .vixi-fig { animation: vixi-hop 640ms var(--ease-out, ease-out) 1, vixi-float 6s ease-in-out 1s var(--vixi-loops); }
+.vixi[data-state="done"] img { animation: vixi-blink 5.2s ease-in-out 2s var(--vixi-loops); }
+/* error: droops and stays down, a little washed out */
+.vixi[data-state="error"] .vixi-fig { animation: none; }
+.vixi[data-state="error"] img { animation: vixi-droop var(--t-4, 480ms) var(--ease-out, ease-out) forwards; filter: saturate(0.6); }
+/* sleep: slow breathing */
+.vixi[data-state="sleep"] { --vixi-loops: 4; }
+.vixi[data-state="sleep"] .vixi-fig { animation: vixi-breathe 4.5s ease-in-out var(--vixi-loops); }
+
+.vixi:not([data-state="working"]):not([data-state="error"]):not([data-state="sleep"]) .vixi-shadow { animation: vixi-shadow 6s ease-in-out var(--vixi-loops); }
+.vixi[data-state="working"] .vixi-shadow { animation: vixi-shadow 0.9s ease-in-out var(--vixi-loops); }
+
+/* Hidden tab or backgrounded app: everything holds still (toggled on visibilitychange by vixi.tsx). */
+:root[data-vixi-hidden] .vixi .vixi-fig, :root[data-vixi-hidden] .vixi img, :root[data-vixi-hidden] .vixi .vixi-shadow { animation-play-state: paused; }
+/* Phone shells (the installed mobile app, or a touch-only small screen): one pass of each loop, no shadow pulse. */
+:root[data-host-kind="mobile"] .vixi[data-state] { --vixi-loops: 1; }
+:root[data-host-kind="mobile"] .vixi .vixi-shadow { animation: none; }
+@media (hover: none) and (pointer: coarse) and (max-width: 640px) {
+  .vixi.vixi[data-state] { --vixi-loops: 1; }
+  .vixi .vixi-shadow { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vixi .vixi-fig, .vixi img, .vixi .vixi-shadow { animation: none !important; }
+  .vixi[data-state="error"] img { transform: translate3d(0, 4%, 0) rotate(-8deg) scale(0.96); }
+}

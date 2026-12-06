@@ -1,0 +1,11 @@
+{
+  "previews": "Kilit ekranında mesaj metnini gizle",
+  "previewsHint": "Bildirimler yalnızca bir sohbetin bittiğini ya da sana ihtiyacı olduğunu söyler, içeriğini değil.",
+  "mute": "Bu cihazı sessize al",
+  "muteHint": "Bu cihaz bildirim almaz. Diğer cihazların almaya devam eder.",
+  "quiet": "Sessiz saatler",
+  "quietHint": "Bu saatlerde ses yok. Onaylar, sorular ve güvenlik uyarıları yine de çalar.",
+  "from": "Başlangıç",
+  "to": "Bitiş",
+  "saveFailed": "Kaydedilemedi. Bağlantını kontrol edip tekrar dene."
+}

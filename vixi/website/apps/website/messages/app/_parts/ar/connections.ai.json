@@ -1,0 +1,20 @@
+{
+  "title": "اشتراكات الذكاء الاصطناعي",
+  "lead": "استخدم باقات Claude وCodex وCursor وOpenCode وAntigravity من أي محادثة",
+  "connectedCount": "{connected} من {total} متصل",
+  "needsComputer": "يحتاج إلى كمبيوتر",
+  "pairComputer": "إقران كمبيوتر",
+  "notInstalled": "غير مثبّت",
+  "howInstall": "طريقة التثبيت",
+  "signInNeeded": "مثبّت، سجّل الدخول",
+  "connect": "ربط",
+  "reconnect": "إعادة الربط",
+  "failed": "فشل الاختبار",
+  "off": "متوقف",
+  "connectedVia": "متصل · {how}",
+  "signedInUntested": "مسجّل الدخول · {how} · لم يُختبر",
+  "viaPlan": "باقة {plan}",
+  "viaKey": "مفتاح API",
+  "viaSubscription": "اشتراكك",
+  "inConnections": "فتح في الاتصالات"
+}

@@ -1,0 +1,12 @@
+{
+  "title": "사용량",
+  "window5h": "5시간",
+  "window7d": "7일",
+  "window30d": "30일",
+  "windowDay": "오늘",
+  "windowOther": "한도",
+  "notReported": "기록 없음",
+  "used": "{window} 한도의 {pct}% 사용",
+  "resetsIn": "{when} 후 초기화",
+  "resetsAt": "{when} 초기화"
+}

@@ -1,0 +1,8 @@
+{
+  "requests": "בקשות",
+  "inputTokens": "טוקני קלט",
+  "inputTokensAll": "טוקני קלט (כולל מהמטמון)",
+  "outputTokens": "טוקני פלט",
+  "cacheRead": "נקרא מהמטמון",
+  "cacheWrite": "נכתב למטמון"
+}

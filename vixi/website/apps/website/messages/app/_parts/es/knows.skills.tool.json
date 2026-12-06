@@ -1,0 +1,20 @@
+{
+  "title": "Código guardado",
+  "approved": "Revisado",
+  "pending": "Pendiente de revisión",
+  "changed": "Cambiado fuera de Vixi",
+  "rejected": "Rechazado",
+  "version": "Versión {version}",
+  "approvedDetail": "Vixi escribió este código para reutilizarlo en tareas como esta. Una revisión de seguridad lo aprobó el {date}.",
+  "approvedDetailNoDate": "Vixi escribió este código para reutilizarlo en tareas como esta. Una revisión de seguridad lo aprobó.",
+  "pendingDetail": "Vixi guardó este código, pero la revisión de seguridad aún no pudo hacerse. No se ejecutará hasta que la revisión lo apruebe.",
+  "changedDetail": "El código cambió fuera de Vixi, así que no se ejecutará hasta que Vixi lo guarde y lo revise de nuevo.",
+  "rejectedDetail": "La revisión de seguridad rechazó este código, así que no se ejecutará.",
+  "reach": "A qué puede acceder",
+  "never": "No puede ejecutar otros programas ni leer tus contraseñas.",
+  "why": "Notas de la revisión",
+  "showCode": "Mostrar código",
+  "hideCode": "Ocultar código",
+  "noCode": "Falta el archivo de código.",
+  "revokeHint": "Elimina esta habilidad para quitar el código para siempre. Bloquéala para que Vixi no la cambie."
+}

@@ -1,0 +1,6 @@
+{
+  "agent": "Ten pomocnik",
+  "runCommand": "{agent} chce uruchomić polecenie",
+  "editFile": "{agent} chce zmienić plik",
+  "useTool": "{agent} potrzebuje Twojej zgody, aby kontynuować"
+}

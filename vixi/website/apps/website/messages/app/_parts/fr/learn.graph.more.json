@@ -1,0 +1,11 @@
+{
+  "histogram": "histogramme",
+  "count": "Effectif",
+  "download": "Télécharger",
+  "png": "Télécharger en PNG",
+  "svg": "Télécharger en SVG",
+  "csv": "Télécharger en CSV",
+  "downloaded": "Téléchargé",
+  "showSpec": "Afficher la spécification",
+  "toggleSeries": "Afficher ou masquer {name}"
+}

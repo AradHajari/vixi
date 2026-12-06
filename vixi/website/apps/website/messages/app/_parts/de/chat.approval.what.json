@@ -1,0 +1,18 @@
+{
+  "deleteAt": "{target} löschen",
+  "delete": "Dateien löschen",
+  "discardChanges": "Nicht gespeicherte Änderungen verwerfen",
+  "forcePush": "Remote-Verlauf überschreiben (Force-Push)",
+  "deleteBranch": "Einen Git-Branch löschen",
+  "dropData": "Datenbankdaten löschen",
+  "eraseDisk": "Ein Laufwerk löschen",
+  "install": "{target} installieren",
+  "uninstall": "Software deinstallieren",
+  "upload": "Auf {target} hochladen",
+  "runRemoteScript": "Ein Skript aus dem Internet ausführen",
+  "stopProcess": "Laufende Programme oder Dienste beenden",
+  "changePermissions": "Dateiberechtigungen ändern",
+  "changeSystemFile": "Eine System- oder Anmeldedatei ändern",
+  "sendAsYou": "Eine Nachricht in deinem Namen senden",
+  "changeInstructions": "{target} bearbeiten"
+}

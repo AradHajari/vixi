@@ -26,11 +26,7 @@ const sharedSchema = z.object({
   VIXI_PLAN_DAILY_USD: optional,
   LOG_LEVEL: z.enum(["trace", "debug", "info", "warn", "error", "fatal"]).default("info"),
   /** Private S3-compatible bucket for diagnostics bundles (R2; MinIO in dev). Off unless all four are set. */
-  DIAGNOSTICS_S3_ENDPOINT: optional.pipe(z.string().url().optional()),
-  DIAGNOSTICS_S3_BUCKET: optional,
-  DIAGNOSTICS_S3_ACCESS_KEY_ID: optional,
-  DIAGNOSTICS_S3_SECRET_ACCESS_KEY: optional,
-  DIAGNOSTICS_S3_REGION: optional,
+  R2_DIAGNOSTICS_BUCKET: optional,
 });
 
 const webSchema = sharedSchema.extend({

@@ -1,0 +1,12 @@
+{
+  "needs_app": "No puede ejecutar Vixi: necesita la app Vixi AI.",
+  "no_sandbox": "No puede ejecutar Vixi: este ordenador no tiene sandbox.",
+  "disabled": "No puede ejecutar Vixi: desactivado en sus ajustes.",
+  "stale": "Ahora no puede ejecutar Vixi: sus datos están desactualizados.",
+  "low_battery": "Ahora no puede ejecutar Vixi: la batería está baja.",
+  "thermal": "Ahora no puede ejecutar Vixi: está demasiado caliente.",
+  "crash_loop": "Ahora no puede ejecutar Vixi: se detenía una y otra vez. Lo intentará de nuevo pronto.",
+  "other": "Ahora no puede ejecutar Vixi.",
+  "empty": "Vixi funciona en la nube. Conecta un ordenador para ejecutarlo allí.",
+  "allOffline": "Vixi funciona en la nube mientras tus ordenadores están desconectados."
+}

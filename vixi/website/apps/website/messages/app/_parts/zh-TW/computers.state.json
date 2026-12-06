@@ -1,0 +1,10 @@
+{
+  "offline": "離線",
+  "online": "線上",
+  "stopped": "已停止",
+  "not_set_up": "未設定",
+  "needs_permission": "需要權限",
+  "no_apps": "未允許任何 App",
+  "ready": "就緒",
+  "files_only": "檔案和指令"
+}

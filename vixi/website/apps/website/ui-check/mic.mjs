@@ -1,0 +1,10 @@
+import { open, signUp, OUT } from "./lib.mjs";
+const { browser, context, page, errors } = await open({ w: 1280, h: 800 });
+await context.addInitScript(() => { window.webkitSpeechRecognition = class { start(){} stop(){} abort(){} addEventListener(){} }; });
+await signUp(page);
+const st = async (n) => { const r = await page.evaluate(() => { const v = (s) => { const e = document.querySelector(s); return e && getComputedStyle(e).opacity; }; return { mic: v('[data-testid=dictate]'), send: v('[data-testid=send]') }; }); console.log(n, JSON.stringify(r)); };
+await page.waitForTimeout(400); await st("empty");
+await page.getByLabel("Message Vixi").fill("hi"); await page.waitForTimeout(400); await st("typed");
+await page.getByLabel("Message Vixi").fill(""); await page.waitForTimeout(400); await st("cleared");
+await page.screenshot({ path: OUT+"x-mic.png", clip: { x: 330, y: 560, width: 940, height: 240 } });
+console.log(await page.locator('.cmp-icon[data-testid=dictate]').count(), errors.slice(0,2)); await browser.close();

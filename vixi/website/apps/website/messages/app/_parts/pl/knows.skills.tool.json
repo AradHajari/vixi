@@ -1,0 +1,20 @@
+{
+  "title": "Zapisany kod",
+  "approved": "Sprawdzony",
+  "pending": "Czeka na sprawdzenie",
+  "changed": "Zmieniony poza Vixi",
+  "rejected": "Odrzucony",
+  "version": "Wersja {version}",
+  "approvedDetail": "Vixi napisał ten kod, żeby używać go przy podobnych zadaniach. Kontrola bezpieczeństwa zatwierdziła go {date}.",
+  "approvedDetailNoDate": "Vixi napisał ten kod, żeby używać go przy podobnych zadaniach. Kontrola bezpieczeństwa go zatwierdziła.",
+  "pendingDetail": "Vixi zapisał ten kod, ale kontrola bezpieczeństwa nie mogła się jeszcze odbyć. Kod nie uruchomi się, dopóki kontrola go nie zatwierdzi.",
+  "changedDetail": "Kod zmieniono poza Vixi, więc nie uruchomi się, dopóki Vixi nie zapisze go i nie sprawdzi ponownie.",
+  "rejectedDetail": "Kontrola bezpieczeństwa odrzuciła ten kod, więc się nie uruchomi.",
+  "reach": "Do czego ma dostęp",
+  "never": "Nie może uruchamiać innych programów ani czytać Twoich haseł.",
+  "why": "Uwagi z kontroli",
+  "showCode": "Pokaż kod",
+  "hideCode": "Ukryj kod",
+  "noCode": "Brakuje pliku z kodem.",
+  "revokeHint": "Usuń tę umiejętność, aby na zawsze usunąć kod. Zablokuj ją, aby Vixi jej nie zmieniał."
+}

@@ -1,0 +1,6 @@
+{
+  "agent": "이 도우미",
+  "runCommand": "{agent}이(가) 명령을 실행하려고 합니다",
+  "editFile": "{agent}이(가) 파일을 변경하려고 합니다",
+  "useTool": "{agent}이(가) 계속하려면 승인이 필요합니다"
+}

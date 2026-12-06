@@ -1,0 +1,15 @@
+{
+  "summarized": "之前的消息已总结",
+  "continued": "延续之前的聊天",
+  "showSummary": "显示 Vixi 从之前消息中保留的内容",
+  "hideSummary": "隐藏摘要",
+  "note": "Vixi 现在基于这份摘要工作。上面的消息仍会保留在这里。",
+  "continuedNote": "此聊天以之前聊天的这份摘要开始。",
+  "fallback": "这次的摘要比平时短。",
+  "summarizing": "正在总结之前的消息…",
+  "full": "此聊天太长，即使总结后 Vixi 也无法继续。请在新聊天中继续：新聊天会以此聊天的摘要开始，此聊天保持不变。",
+  "continueNew": "在新聊天中继续",
+  "continuedTitle": "{title}（续）",
+  "compacted": "已压缩对话",
+  "compacting": "正在压缩对话…"
+}

@@ -1,0 +1,6 @@
+{
+  "online": "Online",
+  "working": "Bekerja",
+  "offline": "Offline",
+  "offlineSince": "Offline · terakhir terlihat {when}"
+}

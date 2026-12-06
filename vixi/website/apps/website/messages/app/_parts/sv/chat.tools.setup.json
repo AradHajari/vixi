@@ -1,0 +1,5 @@
+{
+  "steps": "{count, plural, one {# installationssteg} other {# installationssteg}}",
+  "show": "Visa installationssteg",
+  "hide": "Dölj installationssteg"
+}

@@ -1,0 +1,47 @@
+{
+  "download": {
+    "aria": "دانلود: {title}",
+    "starting": "در حال شروع…",
+    "peers": "در حال یافتن منبع ({peers} همتا)…",
+    "progress": "{pct}٪ از {total}",
+    "speed": "{speed}/ث",
+    "eta": "{eta} مانده",
+    "peerCount": "{n} همتا",
+    "converting": "در حال تبدیل برای پخش روی همهٔ دستگاه‌ها… {pct}٪",
+    "convertingNoPct": "در حال تبدیل برای پخش روی همهٔ دستگاه‌ها…",
+    "sharing": "تقریباً آماده است…",
+    "cancel": "لغو",
+    "cancelTitle": "دانلود را متوقف کن و آنچه دریافت شده را پاک کن",
+    "cancelled": "دانلود لغو شد",
+    "failed": "دانلود ناموفق بود",
+    "playNow": "همین حالا پخش کن",
+    "playWhileDownloading": "پخش شروع می‌شود و بقیه دانلود می‌شود",
+    "buffering": "در حال بافر… {pct}٪",
+    "playsWhenDone": "این قالب بعد از پایان دانلود پخش می‌شود",
+    "playerFailed": "هنوز پخش نشد. کمی بعد دوباره امتحان کنید.",
+    "retry": "دوباره امتحان کن",
+    "fromSource": "از {source}",
+    "credit": "منبع: {text}",
+    "licence": "مجوز: {name}",
+    "viaTorrent": "از طریق BitTorrent (Internet Archive)",
+    "switchedToDirect": "به دانلود مستقیم تغییر کرد",
+    "unavailable": "این دانلود دیگر در دسترس نیست"
+  },
+  "title": {
+    "aria": "{title}: {verb, select, watch {کجا تماشا کنید} listen {کجا گوش دهید} other {کجا بخوانید}}",
+    "watch": "کجا تماشا کنید",
+    "listen": "کجا گوش دهید",
+    "read": "کجا بخوانید",
+    "trailer": "پخش تریلر",
+    "trailerOnYoutube": "تریلر در YouTube",
+    "more": "بیشتر",
+    "less": "کمتر",
+    "copyrighted": "دارای حق نشر: Vixi آن را دانلود نمی‌کند، اما این‌ها جاهایی است که می‌توانید آن را قانونی تهیه کنید.",
+    "unavailable": "این کارت دیگر در دسترس نیست",
+    "openOn": "باز کردن {name}"
+  },
+  "player": {
+    "loading": "در حال بارگذاری پخش‌کننده…",
+    "failed": "پخش این فایل ممکن نشد"
+  }
+}

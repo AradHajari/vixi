@@ -1,0 +1,13 @@
+{
+  "passkey": "Bekräfta med en nyckel",
+  "password": "Eller ditt kontolösenord",
+  "passwordFirst": "Ditt kontolösenord",
+  "withPassword": "Bekräfta med lösenord",
+  "google": "Bekräfta med Google",
+  "googleWaiting": "Slutför i Google-fönstret. Sedan fortsätter det av sig självt.",
+  "sendCode": "Mejla mig en kod",
+  "codeSent": "Vi har mejlat dig en sexsiffrig kod.",
+  "code": "Kod",
+  "withCode": "Bekräfta med kod",
+  "notConfirmed": "Det bekräftade inte att det är du. Försök igen."
+}

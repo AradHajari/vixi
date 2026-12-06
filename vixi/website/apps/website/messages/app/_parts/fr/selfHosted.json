@@ -1,0 +1,86 @@
+{
+  "server": {
+    "label": "Serveur",
+    "title": "Choisir un serveur",
+    "lead": "Votre mot de passe, vos messages et vos fichiers sont envoyés au serveur que vous choisissez.",
+    "cloudHint": "Le service Vixi AI. C’est le choix par défaut.",
+    "own": "Serveur auto-hébergé",
+    "ownHint": "Un serveur Vixi géré par vous ou votre équipe.",
+    "address": "Adresse du serveur",
+    "localNote": "Utilisez https. Le http simple ne fonctionne que pour cet appareil et les adresses de réseau privé, comme 192.168.1.20.",
+    "separate": "Chaque serveur garde sa propre connexion. Changer de serveur ne supprime rien.",
+    "continue": "Continuer",
+    "back": "Retour",
+    "confirmTitle": "Faire confiance à ce serveur ?",
+    "confirmBody": "Votre mot de passe, vos messages et vos fichiers seront envoyés à ce serveur. Continuez seulement si vous savez qui le gère.",
+    "otherHosts": "Ce serveur utilise aussi ces adresses :",
+    "otherConfirm": "Je fais aussi confiance à ces adresses",
+    "insecureNote": "Cette connexion n’est pas chiffrée. Toute personne sur le même réseau pourrait la lire. Utilisez-la seulement sur un réseau de confiance.",
+    "needsSetup": "Ce serveur n’est pas encore configuré. Vous allez maintenant créer le compte du propriétaire.",
+    "connect": "Se connecter au serveur",
+    "errors": {
+      "empty": "Saisissez une adresse de serveur.",
+      "invalid": "Ce n’est pas une adresse de serveur. Saisissez par exemple vixi.example.com.",
+      "insecure": "Cette adresse nécessite https. Le http simple ne fonctionne que pour cet appareil et les adresses de réseau privé.",
+      "official": "Cette adresse appartient à Vixi Cloud. Choisissez plutôt Vixi Cloud.",
+      "unreachable": "Impossible de joindre ce serveur. Vérifiez l’adresse et que le serveur fonctionne.",
+      "redirected": "Cette adresse redirige vers une autre. Saisissez plutôt l’adresse finale.",
+      "notVixi": "Il n’y a pas de serveur Vixi à cette adresse.",
+      "badEndpoints": "Les adresses de ce serveur ne sont pas sûres. Demandez à la personne qui le gère de vérifier ses réglages.",
+      "failed": "Impossible de changer de serveur. Réessayez."
+    }
+  },
+  "join": {
+    "title": "Qui peut s’inscrire ?",
+    "sub": "Vous pourrez le modifier plus tard dans les réglages.",
+    "single-user": {
+      "title": "Moi uniquement",
+      "hint": "Personne d’autre ne peut créer de compte."
+    },
+    "invite-only": {
+      "title": "Les personnes que j’invite",
+      "hint": "Seules les personnes invitées peuvent créer un compte."
+    },
+    "open": {
+      "title": "Tout le monde",
+      "hint": "Toute personne pouvant ouvrir ce serveur peut créer un compte."
+    },
+    "closedNote": "Ce serveur n’accepte pas de nouveaux comptes. Connectez-vous plutôt.",
+    "inviteNote": "Ce serveur est accessible sur invitation. Utilisez l’adresse e-mail invitée."
+  },
+  "setup": {
+    "step": "Étape {n} sur {total}",
+    "tokenTitle": "Configurer votre serveur",
+    "tokenSub": "Saisissez le code de configuration affiché par le programme d’installation, ou collez le lien complet.",
+    "token": "Code de configuration",
+    "accountTitle": "Créer le compte du propriétaire",
+    "accountSub": "Le propriétaire gère les réglages et les personnes de ce serveur.",
+    "modelTitle": "Connecter un modèle d’IA",
+    "modelSub": "Vixi a besoin d’un modèle pour répondre. Votre serveur conserve la clé chiffrée.",
+    "provider": "Fournisseur",
+    "apiKey": "Clé API",
+    "baseUrl": "Adresse d’Ollama",
+    "model": "Modèle (facultatif)",
+    "finish": "Terminer la configuration",
+    "skip": "Ignorer pour l’instant",
+    "errors": {
+      "badToken": "Ce code de configuration est incorrect. Vérifiez ce que le programme d’installation a affiché et réessayez.",
+      "complete": "Ce serveur est déjà configuré. Connectez-vous plutôt.",
+      "needKey": "Saisissez une clé API.",
+      "needUrl": "Saisissez l’adresse d’Ollama, par exemple http://ollama:11434."
+    }
+  },
+  "settings": {
+    "description": "Ces réglages s’appliquent à toutes les personnes de ce serveur. Seul le propriétaire peut les voir.",
+    "models": "Modèles d’IA",
+    "ready": "Prêt",
+    "notSet": "Non configuré",
+    "fromEnv": "Défini dans la configuration du serveur",
+    "change": "Modifier",
+    "add": "Ajouter",
+    "people": "Personnes",
+    "owner": "Propriétaire",
+    "member": "Membre",
+    "saved": "Enregistré"
+  }
+}

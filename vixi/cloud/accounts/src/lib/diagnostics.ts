@@ -97,7 +97,7 @@ export async function createUpload(
     })
     .returning({ id: diagnosticReport.id });
   if (!row) throw new Error("diagnostic_report insert returned nothing");
-  const objectKey = `diagnostics/${now.toISOString().slice(0, 10)}/${row.id}.json.gz`;
+  const objectKey = `diagnostics/${now.toISOString().slice(0, 10)}/${row.id}`;
   await db.update(diagnosticReport).set({ objectKey }).where(eq(diagnosticReport.id, row.id));
   const url = new URL(`/api/diagnostics/uploads/${row.id}`, baseUrl());
   url.searchParams.set("token", token);

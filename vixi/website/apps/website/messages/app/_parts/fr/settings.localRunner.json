@@ -1,0 +1,19 @@
+{
+  "title": "Cet ordinateur",
+  "runHere": "Exécuter Vixi sur cet ordinateur",
+  "hint": "Tant que cet ordinateur est allumé, Vixi travaille ici plutôt que dans le cloud. Quand il se met en veille, le cloud reprend là où il s'était arrêté.",
+  "state": {
+    "off": "Désactivé. Vixi tourne dans le cloud.",
+    "preparing": "Préparation…",
+    "claiming": "Transfert de Vixi vers cet ordinateur…",
+    "starting": "Transfert de Vixi vers cet ordinateur…",
+    "running": "Vixi tourne sur cet ordinateur.",
+    "waiting": "Vixi termine une tâche dans le cloud. Il viendra ici ensuite.",
+    "stopping": "Retour de Vixi vers le cloud…",
+    "error": "Dans le cloud pour l'instant ({detail}).",
+    "unavailable": "Lancez l'assistant Vixi AI sur cet ordinateur pour utiliser cette option.",
+    "standby": "Un autre de vos ordinateurs exécute Vixi. Celui-ci aide en exécutant des assistants."
+  },
+  "prefer": "Préférer cet ordinateur",
+  "preferHint": "Quand plusieurs de vos ordinateurs sont allumés, Vixi s'exécute sur celui-ci."
+}

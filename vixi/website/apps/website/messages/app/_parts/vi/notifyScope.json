@@ -1,0 +1,20 @@
+{
+  "turnOn": "Bật thông báo",
+  "turnOff": "Tắt thông báo",
+  "failed": "Không lưu được. Hãy kiểm tra kết nối và thử lại.",
+  "chat": {
+    "on": "Bạn sẽ nhận thông báo về cuộc trò chuyện này.",
+    "off": "Không còn thông báo cho cuộc trò chuyện này."
+  },
+  "workspace": {
+    "on": "Bạn sẽ nhận thông báo về các cuộc trò chuyện trong không gian này.",
+    "off": "Không còn thông báo cho không gian này."
+  },
+  "project": {
+    "on": "Bạn sẽ nhận thông báo về các cuộc trò chuyện trong dự án này.",
+    "off": "Không còn thông báo cho dự án này."
+  },
+  "projectTitle": "Thông báo",
+  "projectRow": "Báo cho tôi",
+  "projectHint": "Khi một cuộc trò chuyện trong dự án này xong hoặc cần bạn."
+}

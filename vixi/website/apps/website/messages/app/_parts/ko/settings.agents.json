@@ -1,0 +1,82 @@
+{
+  "nav": "코딩 에이전트",
+  "title": "코딩 에이전트와 구독",
+  "lead": "Vixi가 사용할 수 있는 코딩 에이전트와 사용할 구독을 선택하세요. Vixi는 비밀번호나 로그인 토큰을 절대 볼 수 없습니다.",
+  "loadError": "코딩 에이전트를 찾지 못했어요. 컴퓨터가 켜져 있고 연결되어 있는지 확인한 다음 다시 시도해 주세요.",
+  "empty": {
+    "title": "연결된 컴퓨터가 없어요",
+    "body": "컴퓨터를 연결하면 Vixi가 설치된 코딩 에이전트를 찾을 수 있어요.",
+    "action": "컴퓨터 연결"
+  },
+  "state": {
+    "working": "작동 중",
+    "unverified": "아직 테스트 안 함",
+    "checking": "테스트 중…",
+    "failed": "테스트 실패",
+    "needs_login": "연결 안 됨",
+    "missing": "설치 안 됨",
+    "off": "꺼짐"
+  },
+  "via": {
+    "apiKey": "API 키",
+    "plan": "{plan} 요금제",
+    "subscription": "내 구독"
+  },
+  "foundOn": "{computer}에서",
+  "missing": "컴퓨터에서 찾을 수 없어요. 설치한 다음 이 화면을 다시 열어 주세요.",
+  "missingHint": "컴퓨터에서 찾을 수 없어요. 설치 방법: {hint}",
+  "testOk": "테스트 통과 ({s}초)",
+  "allow": "Vixi가 {agent} 사용하도록 허용",
+  "connect": "연결",
+  "connecting": "로그인을 기다리는 중…",
+  "connectHint": "브라우저에서 {agent}의 자체 로그인 화면을 엽니다. Vixi는 비밀번호나 토큰을 절대 볼 수 없어요.",
+  "connectingHint": "브라우저에서 {agent} 로그인을 마쳐 주세요. 이 화면은 저절로 업데이트돼요.",
+  "connectHintTerminal": "컴퓨터에서 터미널 창을 열어 {agent}에 로그인합니다. Vixi는 비밀번호나 토큰을 절대 보지 않습니다.",
+  "connectingHintTerminal": "터미널 창에서 {agent} 로그인을 완료하세요. 이 화면은 자동으로 업데이트됩니다.",
+  "connectTimeout": "{agent} 로그인이 완료되지 않았어요. 연결을 눌러 다시 시도해 주세요.",
+  "connectFailed": "{agent} 로그인을 시작하지 못했어요. 터미널에서 {agent}를 한 번 열어 로그인한 다음, 여기로 돌아와 테스트를 눌러 주세요.",
+  "useKey": "대신 API 키 사용",
+  "key": {
+    "label": "API 키",
+    "placeholder": "키를 붙여넣으세요",
+    "save": "확인 후 저장",
+    "bad": "이 키는 작동하지 않았어요. 확인한 다음 다시 붙여넣어 주세요.",
+    "hint": "컴퓨터의 Keychain에 보관되며 {agent}에만 사용돼요.",
+    "remove": "키 삭제",
+    "saving": "저장 중…",
+    "verifying": "키를 확인하는 중…",
+    "desktopOnly": "API 키는 브라우저가 아니라 사용자의 컴퓨터에 저장됩니다. Vixi 데스크톱 앱을 열고 설정 > 코딩 에이전트에서 {agent} 키를 추가하세요.",
+    "openDesktop": "Vixi 데스크톱 앱 열기",
+    "noDesktop": "데스크톱 앱이 열리지 않았습니다.",
+    "download": "다운로드"
+  },
+  "cancel": "취소",
+  "test": "테스트",
+  "testAgain": "다시 테스트",
+  "testing": "아주 짧은 테스트 메시지를 보내는 중…",
+  "testFailed": "테스트 메시지에 응답이 없었어요. 로그인을 확인한 다음 테스트를 다시 눌러 주세요.",
+  "usage": {
+    "title": "사용량",
+    "window5h": "5시간 한도",
+    "window7d": "주간 한도",
+    "windowOther": "사용 한도",
+    "used": "{pct}% 사용",
+    "resets": "{when} 초기화",
+    "tokens": "토큰 {n}개",
+    "notReported": "{agent}은(는) 사용량을 알려 주지 않아요.",
+    "notReportedShort": "알 수 없음",
+    "counted": "Vixi가 이번 달에 센 토큰은 {n}개예요.",
+    "session": "오늘",
+    "week": "이번 주",
+    "month": "이번 달",
+    "byProject": "프로젝트별",
+    "synced": "{when} 업데이트됨"
+  },
+  "project": {
+    "allow": "이 프로젝트에서 {agent} 허용",
+    "offInSettings": "설정에서 꺼짐",
+    "notConnected": "아직 연결 안 됨",
+    "hint": "꺼진 에이전트는 이 프로젝트에서 사용되지 않아요.",
+    "manage": "에이전트 설정"
+  }
+}

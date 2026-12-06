@@ -1,0 +1,234 @@
+{
+  "loading": "正在加载",
+  "working": "处理中",
+  "copyLabel": "复制{label}",
+  "time": {
+    "never": "从未",
+    "justNow": "刚刚",
+    "minAgo": "{n, plural, other {# 分钟前}}",
+    "hoursAgo": "{n, plural, other {# 小时前}}",
+    "yesterday": "昨天",
+    "daysAgo": "{n, plural, other {# 天前}}",
+    "now": "现在",
+    "inMin": "{n, plural, other {# 分钟后}}",
+    "inHours": "{n, plural, other {# 小时后}}",
+    "tomorrow": "明天",
+    "inDays": "{n, plural, other {# 天后}}"
+  },
+  "role": {
+    "owner": "所有者",
+    "admin": "管理员",
+    "security_admin": "安全管理员",
+    "billing_admin": "账单管理员",
+    "member": "成员",
+    "guest": "访客",
+    "viewer": "查看者",
+    "school_admin": "学校管理员",
+    "teacher": "教师",
+    "student": "学生",
+    "guardian": "监护人"
+  },
+  "provider": {
+    "upload": "上传内容",
+    "web": "网页",
+    "meeting": "会议笔记"
+  },
+  "classification": {
+    "public": "公开",
+    "internal": "内部",
+    "confidential": "机密",
+    "restricted": "受限"
+  },
+  "risk": {
+    "title": "风险",
+    "chipTitle": "{label}：{word}",
+    "chipLabel": "{label}：",
+    "reversibility": {
+      "label": "可撤销性",
+      "words": [
+        "只读",
+        "容易撤销",
+        "难以撤销",
+        "无法撤销"
+      ]
+    },
+    "money": {
+      "label": "金额",
+      "words": [
+        "不涉及金额",
+        "低于 $50",
+        "低于 $500",
+        "$500 或以上"
+      ]
+    },
+    "reach": {
+      "label": "影响范围",
+      "words": [
+        "仅你自己",
+        "你的团队",
+        "整个公司",
+        "公司以外"
+      ]
+    },
+    "sensitivity": {
+      "label": "敏感度",
+      "words": [
+        "公开",
+        "内部",
+        "机密",
+        "受限"
+      ]
+    }
+  },
+  "data": {
+    "screenshot": "截图",
+    "run": {
+      "queued": "排队中",
+      "running": "运行中",
+      "waiting": "等待中",
+      "succeeded": "成功",
+      "failed": "失败",
+      "cancelled": "已取消",
+      "refused": "已拒绝"
+    },
+    "trigger": {
+      "manual": "当你启动时",
+      "schedule": "按计划（{cron}）",
+      "email": "当收到邮件时",
+      "slack": "当 Slack {event}时",
+      "slackDefaultEvent": "有消息",
+      "webhook": "当 webhook 被调用时",
+      "event": "当 {source} 发送 {event} 时",
+      "file": "当添加文件时"
+    },
+    "flow": {
+      "get": "获取 {source}",
+      "approves": "{approver} 批准",
+      "if": "如果 {cond}",
+      "notify": "通知 {channel}"
+    },
+    "source": {
+      "uploaded": "上传的文件",
+      "folders": "{provider}：{count, plural, other {# 个文件夹}}",
+      "files": "{provider}：{count, plural, other {# 个文件}}",
+      "channels": "{provider}：{count, plural, other {# 个频道}}"
+    },
+    "verb": {
+      "send": "发送",
+      "post": "发布",
+      "reply": "回复",
+      "pay_bill": "支付",
+      "pay": "支付",
+      "submit_form": "提交表单",
+      "create_bill": "创建账单",
+      "fill": "填写表单",
+      "update_deal": "更新交易",
+      "delete": "删除",
+      "share_public": "公开分享",
+      "continue": "继续工作流"
+    },
+    "toolWithApp": "{verb}（{app}）",
+    "thePayee": "收款方",
+    "payTitle": "向 {payee} 支付 {amount}",
+    "toolTarget": "{verb} → {target}",
+    "runLabel": {
+      "workflow": "工作流运行",
+      "task": "任务",
+      "chat": "聊天",
+      "request": "请求"
+    },
+    "action": {
+      "org_create": "创建了组织",
+      "org_update": "更改了组织设置",
+      "org_invite": "邀请了成员",
+      "org_invite_accept": "加入了",
+      "org_invite_revoke": "撤销了一个邀请",
+      "org_member_update": "更改了一位成员",
+      "org_member_offboard": "让一位成员离职",
+      "org_group_create": "创建了群组",
+      "org_group_update": "重命名了群组",
+      "org_group_delete": "删除了群组",
+      "org_group_members": "更改了群组成员",
+      "org_domain_add": "添加了域名",
+      "org_domain_verify": "验证了域名",
+      "org_sso_update": "更改了单点登录",
+      "org_sso_delete": "关闭了单点登录",
+      "org_scim_token_rotate": "轮换了 SCIM 令牌",
+      "org_scim_token_revoke": "撤销了 SCIM 令牌",
+      "org_billing_seats": "更改了席位",
+      "space_create": "创建了空间",
+      "space_update": "更改了空间",
+      "space_members": "更改了谁可以查看空间",
+      "knowledge_source_create": "连接了来源",
+      "knowledge_source_delete": "移除了来源",
+      "knowledge_upload": "上传了文件",
+      "knowledge_document_delete": "删除了文件",
+      "knowledge_search": "搜索了公司知识",
+      "knowledge_answer": "提了一个问题",
+      "knowledge_access_request": "请求访问一份文档",
+      "knowledge_access_approve": "共享了一份文档",
+      "knowledge_access_deny": "拒绝了一个访问请求",
+      "knowledge_answer_verify": "核实了一个回答",
+      "knowledge_memory_delete": "删除了一条记忆",
+      "agent_create": "创建了队友",
+      "agent_update": "更改了队友",
+      "agent_stage": "更改了队友的阶段",
+      "agent_stage_override": "提升了队友（强制）",
+      "agent_retire": "停用了队友",
+      "agent_propose": "提出了一个操作",
+      "agent_proposal_accept": "采纳了一个提议",
+      "agent_proposal_reject": "拒绝了一个提议",
+      "agent_report": "向其负责人汇报",
+      "agent_escalation": "上报给其负责人",
+      "agent_budget_paused": "因预算用尽而暂停",
+      "delegation_grant": "委托了工具",
+      "delegation_revoke": "撤销了委托",
+      "policy_update": "更改了政策",
+      "policy_deny": "被政策拦截",
+      "policy_approve": "需要批准",
+      "policy_propose": "已提议（影子模式）",
+      "approval_request": "请求批准",
+      "approval_approve": "批准了一个请求",
+      "approval_deny": "拒绝了一个请求",
+      "approval_expire": "批准已过期",
+      "approval_passkey_failed": "通行密钥验证失败",
+      "audit_export_create": "添加了审计导出",
+      "audit_export_delete": "移除了审计导出",
+      "run_tainted": "读取了外部内容（对外操作需要批准）",
+      "slack_install": "安装了 Slack 应用",
+      "slack_uninstall": "移除了 Slack 应用",
+      "exposure_fix": "修复了一个暴露风险",
+      "exposure_ignore": "忽略了一个暴露风险",
+      "exposure_scan": "运行了暴露扫描"
+    },
+    "audit": {
+      "aTeammate": "一位队友",
+      "someone": "某人",
+      "killSwitch": "使用了紧急开关（{what}）",
+      "ran": "运行了{what}",
+      "line": "{actor}{action}",
+      "lineDetail": "{actor}{action}：{detail}",
+      "lineFor": "{actor}{action}，对象 {name}",
+      "lineDetailFor": "{actor}{action}：{detail}，对象 {name}"
+    }
+  },
+  "graph": {
+    "type": {
+      "trigger": "触发",
+      "fetch": "获取",
+      "agent": "Vixi",
+      "tool": "操作",
+      "approval": "批准",
+      "condition": "条件",
+      "transform": "转换",
+      "notify": "通知",
+      "swarm": "帮手团队"
+    }
+  },
+  "inviteResult": {
+    "emailSent": "邮件已发送",
+    "sendYourself": "请自行发送此链接",
+    "note": "{count, plural, other {我们无法通过邮件发送邀请，请自行发送链接。每个链接只对对应的地址有效。}}",
+    "copyLabel": "{email} 的邀请链接"
+  }
+}

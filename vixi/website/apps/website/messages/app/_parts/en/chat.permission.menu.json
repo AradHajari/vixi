@@ -1,0 +1,6 @@
+{
+  "manual": "Asks before anything risky.",
+  "smart": "Asks only when something is truly risky.",
+  "auto": "Never asks. <a>Exceptions</a>",
+  "changeDefault": "Change default"
+}

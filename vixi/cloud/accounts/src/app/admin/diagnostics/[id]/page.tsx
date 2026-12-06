@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 
 async function load(objectKey: string): Promise<{ bundle: Bundle } | { error: string }> {
   const store = diagnosticsStore();
-  if (!store) return { error: "Object storage is not configured on this deployment (DIAGNOSTICS_S3_*)." };
+  if (!store) return { error: "Object storage is not configured on this deployment (R2_DIAGNOSTICS_BUCKET)." };
   try {
     const gz = await store.get(objectKey);
     if (!gz) return { error: "The bundle is no longer in storage." };

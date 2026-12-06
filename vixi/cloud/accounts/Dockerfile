@@ -29,7 +29,9 @@ RUN pnpm build
 FROM ${NODE_IMAGE} AS runtime
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
 WORKDIR /app
-RUN groupadd --system --gid 10001 vixi && useradd --system --uid 10001 --gid vixi --no-create-home vixi
+RUN groupadd --system --gid 10001 vixi && useradd --system --uid 10001 --gid vixi --no-create-home vixi \
+  # Share links without R2 (local dev, self-host): a volume mounted here inherits this owner.
+  && mkdir -p /data/shares && chown vixi:vixi /data/shares
 COPY --from=build --chown=vixi:vixi /src/.next/standalone ./web
 COPY --from=build --chown=vixi:vixi /src/.next/static ./web/.next/static
 COPY --from=build --chown=vixi:vixi /src/public ./web/public

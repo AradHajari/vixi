@@ -1,0 +1,13 @@
+{
+  "passkey": "Konfirmasi dengan kunci sandi",
+  "password": "Atau kata sandi akun Anda",
+  "passwordFirst": "Kata sandi akun Anda",
+  "withPassword": "Konfirmasi dengan kata sandi",
+  "google": "Konfirmasi dengan Google",
+  "googleWaiting": "Selesaikan di jendela Google. Selanjutnya berjalan sendiri.",
+  "sendCode": "Kirimi saya kode lewat email",
+  "codeSent": "Kami telah mengirim kode 6 digit ke email kamu.",
+  "code": "Kode",
+  "withCode": "Konfirmasi dengan kode",
+  "notConfirmed": "Itu tidak mengonfirmasi bahwa ini kamu. Coba lagi."
+}

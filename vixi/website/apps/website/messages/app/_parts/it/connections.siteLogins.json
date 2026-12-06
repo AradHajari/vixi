@@ -1,0 +1,16 @@
+{
+  "manage": "Gestisci siti",
+  "title": "Accessi salvati",
+  "description": "I siti a cui Vixi può accedere per te e come accedi a ciascuno.",
+  "close": "Chiudi",
+  "add": "Aggiungi un sito",
+  "empty": "Nessun sito per ora. Aggiungine uno, oppure Vixi proporrà di salvare un accesso quando serve.",
+  "methodPassword": "Password",
+  "methodSocial": "Accesso con {provider}",
+  "methodBrowser": "Accesso nel browser",
+  "signInAgain": "Accedi di nuovo",
+  "signInAgainPrompt": "Apri {site} nel browser e passami la pagina così accedo io stesso.",
+  "remove": "Rimuovi",
+  "removeLabel": "Rimuovi {site}",
+  "removed": "{site} rimosso"
+}

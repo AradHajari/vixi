@@ -1,0 +1,6 @@
+{
+  "line": "{count, plural, one {# polecenie} other {# poleceń}}",
+  "show": "Pokaż polecenia",
+  "hide": "Ukryj polecenia",
+  "ran": "{count, plural, one {Uruchomiono # polecenie} few {Uruchomiono # polecenia} many {Uruchomiono # poleceń} other {Uruchomiono # polecenia}}"
+}

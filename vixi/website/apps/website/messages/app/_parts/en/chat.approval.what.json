@@ -1,0 +1,18 @@
+{
+  "deleteAt": "Delete {target}",
+  "delete": "Delete files",
+  "discardChanges": "Discard uncommitted changes",
+  "forcePush": "Overwrite the remote history (force push)",
+  "deleteBranch": "Delete a git branch",
+  "dropData": "Delete database data",
+  "eraseDisk": "Erase a disk or drive",
+  "install": "Install {target}",
+  "uninstall": "Uninstall software",
+  "upload": "Upload to {target}",
+  "runRemoteScript": "Run a script from the internet",
+  "stopProcess": "Stop running programs or services",
+  "changePermissions": "Change file permissions",
+  "changeSystemFile": "Change a system or sign-in file",
+  "sendAsYou": "Send a message as you",
+  "changeInstructions": "Edit {target}"
+}

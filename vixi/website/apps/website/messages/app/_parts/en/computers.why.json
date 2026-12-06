@@ -1,0 +1,12 @@
+{
+  "needs_app": "Can't run Vixi: it needs the Vixi AI app.",
+  "no_sandbox": "Can't run Vixi: there is no sandbox on this computer.",
+  "disabled": "Can't run Vixi: switched off in its settings.",
+  "stale": "Can't run Vixi right now: its details are out of date.",
+  "low_battery": "Can't run Vixi right now: the battery is low.",
+  "thermal": "Can't run Vixi right now: it is too hot.",
+  "crash_loop": "Can't run Vixi right now: it kept stopping. It tries again soon.",
+  "other": "Can't run Vixi right now.",
+  "empty": "Vixi runs in the cloud. Connect a computer to run it there.",
+  "allOffline": "Vixi runs in the cloud while your computers are offline."
+}

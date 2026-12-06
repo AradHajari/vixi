@@ -1,0 +1,11 @@
+{
+  "previews": "Nachrichtentext auf dem Sperrbildschirm ausblenden",
+  "previewsHint": "Mitteilungen sagen nur, dass ein Chat fertig ist oder dich braucht, nicht was darin steht.",
+  "mute": "Dieses Gerät stummschalten",
+  "muteHint": "Dieses Gerät bekommt keine Mitteilungen. Deine anderen Geräte schon.",
+  "quiet": "Ruhezeiten",
+  "quietHint": "In dieser Zeit kein Ton. Freigaben, Fragen und Sicherheitshinweise klingeln trotzdem.",
+  "from": "Von",
+  "to": "Bis",
+  "saveFailed": "Speichern fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut."
+}

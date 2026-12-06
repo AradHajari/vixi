@@ -1,0 +1,10 @@
+{
+  "offline": "Ngoại tuyến",
+  "online": "Trực tuyến",
+  "stopped": "Đã dừng",
+  "not_set_up": "Chưa thiết lập",
+  "needs_permission": "Cần quyền",
+  "no_apps": "Chưa cho phép ứng dụng nào",
+  "ready": "Sẵn sàng",
+  "files_only": "Tệp và lệnh"
+}

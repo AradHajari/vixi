@@ -1,0 +1,8 @@
+{
+  "requests": "Permintaan",
+  "inputTokens": "Token input",
+  "inputTokensAll": "Token input (termasuk cache)",
+  "outputTokens": "Token output",
+  "cacheRead": "Dibaca dari cache",
+  "cacheWrite": "Ditulis ke cache"
+}

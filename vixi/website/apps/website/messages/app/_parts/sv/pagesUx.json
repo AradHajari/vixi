@@ -1,0 +1,14 @@
+{
+  "mode": {
+    "manual": "Frågar före allt som är riskabelt.",
+    "smart": "Frågar bara när något verkligen är riskabelt.",
+    "auto": "Frågar aldrig. Undantagen väljer du nedan."
+  },
+  "autoAll": "Alla åtgärder nedan utan att fråga, även sådana som läggs till senare. Betalningar godkänner alltid du.",
+  "undo": "Ångra",
+  "restored": "Återställt",
+  "searchSettings": "Sök i inställningar",
+  "searchActivity": "Sök i aktivitet",
+  "planGift": "Inget att betala eller hantera.",
+  "planIncluded": "Vad som ingår"
+}

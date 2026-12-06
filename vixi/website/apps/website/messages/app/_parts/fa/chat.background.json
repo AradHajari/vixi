@@ -1,0 +1,16 @@
+{
+  "running": "{count, plural, one {# مورد در پس‌زمینه} other {# مورد در پس‌زمینه}}",
+  "listLabel": "در حال اجرا در پس‌زمینه",
+  "unnamed": "یک کار در پس‌زمینه",
+  "stop": "توقف",
+  "stopTitle": "توقف این کار",
+  "stopping": "در حال توقف…",
+  "stopFailed": "متوقف نشد. دوباره امتحان کنید.",
+  "finished": "{count, plural, one {# مورد در پس‌زمینه تمام شد} other {# مورد در پس‌زمینه تمام شد}}",
+  "ok": "انجام شد",
+  "failed": "ناموفق (کد خروج {code})",
+  "stopped": "متوقف شد",
+  "stoppedByYou": "توسط شما متوقف شد",
+  "stoppedByVixi": "توسط Vixi متوقف شد",
+  "onComputer": "روی رایانهٔ شما"
+}

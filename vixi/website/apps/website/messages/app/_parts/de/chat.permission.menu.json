@@ -1,0 +1,6 @@
+{
+  "manual": "Fragt vor jeder riskanten Aktion.",
+  "smart": "Fragt nur, wenn etwas wirklich riskant ist.",
+  "auto": "Fragt nie. <a>Ausnahmen</a>",
+  "changeDefault": "Standard ändern"
+}

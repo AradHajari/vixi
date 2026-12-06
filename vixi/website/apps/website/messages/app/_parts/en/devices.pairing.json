@@ -1,0 +1,12 @@
+{
+  "remove": "Remove",
+  "removeTitle": "Remove {name}?",
+  "removeBody": "It stops at once. Pair it again to use it.",
+  "removed": "{name} removed",
+  "replaceIntro": "Or replace a computer you no longer use:",
+  "replace": "Replace {name}",
+  "replaceTitle": "Replace {name}?",
+  "replaceBody": "{name} stops at once. Pair it again to use it.",
+  "replaced": "{old} removed. {name} is connected.",
+  "limitWho": "{name} wants to connect. Your plan has room for {count, plural, one {# computer} other {# computers}}."
+}

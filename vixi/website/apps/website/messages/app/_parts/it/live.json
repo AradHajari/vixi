@@ -1,0 +1,73 @@
+{
+  "title": "Live",
+  "paneLabel": "Schermi live",
+  "live": "Live",
+  "idle": "Inattivo",
+  "offline": "Offline",
+  "count": "{count, plural, one {# schermo} other {# schermi}}",
+  "fullscreen": "Schermo intero",
+  "exitFullscreen": "Esci da schermo intero",
+  "allScreens": "Tutti gli schermi",
+  "focus": "Guarda {name} in grande",
+  "pick": "Mostra {name}",
+  "agent": "Vixi",
+  "connecting": "Connessione a {name}…",
+  "waiting": "In attesa di Vixi",
+  "cloudBrowser": "Browser cloud",
+  "browserFallback": "Scheda del browser",
+  "screenOf": "Schermo di {name}",
+  "state": {
+    "offlineTitle": "{name} è offline",
+    "offlineBody": "Rivedrai il suo schermo appena tornerà online.",
+    "unsupportedTitle": "La vista live non è disponibile su {name}",
+    "unsupportedBody": "Aggiorna Vixi su quel computer e consenti la registrazione schermo per guardarlo qui.",
+    "offTitle": "La vista live è disattivata su {name}",
+    "offBody": "Attiva la vista live nelle impostazioni di Vixi su quel computer per guardarlo qui.",
+    "failedTitle": "Non si vede ancora lo schermo di {name}",
+    "failedBody": "Vixi ha bisogno della registrazione schermo su quel computer (Vixi AI > Computer > Autorizzazioni). Nuovo tentativo…",
+    "recordingTitle": "La registrazione dello schermo è disattivata per Vixi AI",
+    "recordingBody": "Consenti la registrazione dello schermo per Vixi AI in Impostazioni di Sistema > Privacy e sicurezza."
+  },
+  "empty": {
+    "title": "Guarda Vixi al lavoro",
+    "body": "Collega un computer a questa chat dal menu dei dispositivi sotto la casella del messaggio. Il suo schermo appare qui, in diretta, ogni volta che Vixi lo usa.",
+    "cta": "Collega un computer",
+    "idleTitle": "Niente da guardare per ora",
+    "idleBody": "Pagine e schermi compaiono qui mentre Vixi lavora. Le pagine aperte da Vixi restano aperte per te."
+  },
+  "steer": {
+    "hint": "Prendi il controllo per cliccare e scrivere tu stesso in questo browser.",
+    "takeOver": "Prendi il controllo",
+    "you": "Hai il controllo",
+    "handBack": "Restituisci a Vixi",
+    "back": "Indietro",
+    "forward": "Avanti",
+    "reload": "Ricarica",
+    "address": "Indirizzo",
+    "type": "Scrivi nella pagina",
+    "send": "Scrivi",
+    "enter": "Invio",
+    "failed": "Non è andata a buon fine. Riprova.",
+    "leftOpen": "Vixi ha lasciato questa pagina aperta per te.",
+    "openPage": "Apri la pagina",
+    "computerHint": "Prendi il controllo per mettere in pausa Vixi e usare tu stesso questo computer.",
+    "showApp": "Mostra l’app",
+    "showAppNamed": "Mostra {app}"
+  },
+  "stale": {
+    "reconnecting": "Riconnessione…",
+    "lastSeenSeconds": "Visto {n} s fa",
+    "lastSeen": "Visto {when}"
+  },
+  "paused": {
+    "background": "La scheda di Vixi è in secondo piano in Safari. Viene mostrata l’ultima vista."
+  },
+  "kind": {
+    "browser": "Browser",
+    "computer": "Computer"
+  },
+  "cursor": {
+    "still": "Ancora in corso…",
+    "working": "Elaborazione…"
+  }
+}

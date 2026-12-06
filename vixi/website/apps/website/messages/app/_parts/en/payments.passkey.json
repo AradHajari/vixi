@@ -1,0 +1,21 @@
+{
+  "reasonFirst": "Payments are approved with a passkey (your fingerprint, face or screen lock). Set one up once for this browser.",
+  "reasonStale": "Add a passkey first to approve payments in this browser.",
+  "unsupported": "This browser doesn’t support passkeys. Try a recent Chrome, Safari, Edge or Firefox, or approve payments on your phone.",
+  "reauth": "For your security, adding a passkey needs a quick check that it’s you. Confirm below; you stay signed in.",
+  "reauthShort": "For your security, adding a passkey needs a recent sign-in. Sign in again, then add your passkey.",
+  "added": "Passkey added",
+  "ready": "Passkey ready",
+  "setUp": "Set up a passkey",
+  "nowConfirm": "Now confirm the payment with it.",
+  "defaultReason": "Approve payments with your fingerprint, face or screen lock.",
+  "notNow": "Not now",
+  "create": "Create passkey",
+  "addedForBrowser": "Passkey added for this browser.",
+  "bullet1": "Your browser or password manager keeps it; Vixi never sees your fingerprint or face.",
+  "bullet2": "Each approval is bound to the exact merchant, amount and way to pay.",
+  "signInAgain": "Sign in again",
+  "reauthSignIn": "For your security, adding a passkey needs a recent sign-in. Sign in again (it must be within the last 10 minutes), then add your passkey.",
+  "confirmedNote": "You’re confirmed. Now create your passkey.",
+  "signInAgainInstead": "Or sign in again instead"
+}

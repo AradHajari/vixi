@@ -1,0 +1,18 @@
+{
+  "deleteAt": "Supprimer {target}",
+  "delete": "Supprimer des fichiers",
+  "discardChanges": "Annuler les modifications non enregistrées",
+  "forcePush": "Écraser l'historique distant (force push)",
+  "deleteBranch": "Supprimer une branche git",
+  "dropData": "Supprimer des données de la base",
+  "eraseDisk": "Effacer un disque",
+  "install": "Installer {target}",
+  "uninstall": "Désinstaller un logiciel",
+  "upload": "Envoyer vers {target}",
+  "runRemoteScript": "Exécuter un script venu d'Internet",
+  "stopProcess": "Arrêter des programmes ou services",
+  "changePermissions": "Modifier les permissions de fichiers",
+  "changeSystemFile": "Modifier un fichier système ou de connexion",
+  "sendAsYou": "Envoyer un message en ton nom",
+  "changeInstructions": "Modifier {target}"
+}

@@ -1,0 +1,16 @@
+{
+  "running": "{count, plural, other {# berjalan di latar belakang}}",
+  "listLabel": "Berjalan di latar belakang",
+  "unnamed": "Tugas latar belakang",
+  "stop": "Hentikan",
+  "stopTitle": "Hentikan tugas ini",
+  "stopping": "Menghentikan…",
+  "stopFailed": "Tidak bisa dihentikan. Coba lagi.",
+  "finished": "{count, plural, other {# selesai di latar belakang}}",
+  "ok": "Selesai",
+  "failed": "Gagal (kode keluar {code})",
+  "stopped": "Dihentikan",
+  "stoppedByYou": "Dihentikan oleh Anda",
+  "stoppedByVixi": "Dihentikan oleh Vixi",
+  "onComputer": "di komputer Anda"
+}

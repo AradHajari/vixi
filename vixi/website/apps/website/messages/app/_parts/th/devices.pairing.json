@@ -1,0 +1,12 @@
+{
+  "remove": "ลบ",
+  "removeTitle": "ลบ {name} ไหม",
+  "removeBody": "หยุดทำงานทันที จับคู่ใหม่เพื่อใช้งาน",
+  "removed": "ลบ {name} แล้ว",
+  "replaceIntro": "หรือแทนที่คอมพิวเตอร์ที่คุณไม่ได้ใช้แล้ว:",
+  "replace": "แทนที่ {name}",
+  "replaceTitle": "แทนที่ {name} ไหม",
+  "replaceBody": "{name} หยุดทำงานทันที จับคู่ใหม่เพื่อใช้งาน",
+  "replaced": "ลบ {old} แล้ว {name} เชื่อมต่อแล้ว",
+  "limitWho": "{name} ต้องการเชื่อมต่อ แพ็กเกจของคุณรองรับ {count, plural, other {# เครื่อง}}"
+}

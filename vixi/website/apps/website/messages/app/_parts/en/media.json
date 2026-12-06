@@ -1,0 +1,47 @@
+{
+  "download": {
+    "aria": "Download: {title}",
+    "starting": "Starting…",
+    "peers": "Finding sources ({peers} peers)…",
+    "progress": "{pct}% of {total}",
+    "speed": "{speed}/s",
+    "eta": "{eta} left",
+    "peerCount": "{n} peers",
+    "converting": "Converting so it plays on every device… {pct}%",
+    "convertingNoPct": "Converting so it plays on every device…",
+    "sharing": "Almost ready…",
+    "cancel": "Cancel",
+    "cancelTitle": "Stop the download and delete what it fetched",
+    "cancelled": "Download canceled",
+    "failed": "The download failed",
+    "playNow": "Play now",
+    "playWhileDownloading": "Starts playing while the rest downloads",
+    "buffering": "Buffering… {pct}%",
+    "playsWhenDone": "This format plays once the download finishes",
+    "playerFailed": "Couldn't play it yet. Try again in a moment.",
+    "retry": "Try again",
+    "fromSource": "From {source}",
+    "credit": "Credit: {text}",
+    "licence": "License: {name}",
+    "viaTorrent": "via BitTorrent (Internet Archive)",
+    "switchedToDirect": "switched to a direct download",
+    "unavailable": "This download is no longer available"
+  },
+  "title": {
+    "aria": "{title}: where to {verb}",
+    "watch": "Where to watch",
+    "listen": "Where to listen",
+    "read": "Where to read",
+    "trailer": "Play trailer",
+    "trailerOnYoutube": "Trailer on YouTube",
+    "more": "More",
+    "less": "Less",
+    "copyrighted": "Copyrighted: Vixi doesn't download it, but here's where you can get it legally.",
+    "unavailable": "This card is no longer available",
+    "openOn": "Open {name}"
+  },
+  "player": {
+    "loading": "Loading player…",
+    "failed": "Couldn't stream this file"
+  }
+}

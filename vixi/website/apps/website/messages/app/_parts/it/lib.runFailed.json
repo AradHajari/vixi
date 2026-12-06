@@ -1,0 +1,11 @@
+{
+  "node_offline": "Il tuo computer è andato offline.",
+  "instance_restarted": "Vixi si è riavviato mentre lavorava. Premi «Continua» per riprendere da dove si era fermato.",
+  "interrupted": "Vixi è stato interrotto prima di finire. Premi «Continua» per riprendere da dove si era fermato.",
+  "signed_out": "Vixi si è fermato perché sei uscito dall’account. Non è andato perso nulla. Premi «Continua» per riprendere da dove si era fermato.",
+  "app_quit": "Vixi AI è stato chiuso mentre lavorava. Non è andato perso nulla. Premi «Continua» per riprendere da dove si era fermato.",
+  "app_restarted": "Vixi AI è stato aggiornato e riavviato mentre lavorava. Premi «Continua» per riprendere da dove si era fermato.",
+  "run_lost": "Vixi ha perso traccia di questa esecuzione. Riprova.",
+  "connection_lost": "Vixi non ha risposto. La connessione si è chiusa prima dell’arrivo di una risposta.",
+  "agent_error": "Qualcosa è andato storto."
+}

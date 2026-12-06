@@ -1,0 +1,208 @@
+{
+  "title": "任務",
+  "lead": {
+    "open": "{count, plural, =0 {沒有待辦} one {# 個進行中的任務} other {# 個進行中的任務}}",
+    "withAi": "{count, plural, one {# 個進行中的任務} other {# 個進行中的任務}} · {ai, plural, one {# 個由 Vixi 或代理處理} other {# 個由 Vixi 和代理處理}}"
+  },
+  "openTasks": "進行中的任務",
+  "loading": "正在載入你的任務",
+  "loadError": "無法載入你的任務。",
+  "retry": "重試",
+  "cancel": "取消",
+  "save": "儲存",
+  "allDone": "今天的都做完了",
+  "views": {
+    "label": "檢視",
+    "today": "今天",
+    "upcoming": "即將到來",
+    "all": "全部",
+    "done": "已完成"
+  },
+  "lists": {
+    "label": "清單",
+    "all": "所有清單",
+    "options": "清單選項",
+    "new": "新增清單",
+    "newTitle": "新增清單",
+    "create": "建立清單",
+    "rename": "重新命名「{name}」",
+    "renameTitle": "重新命名清單",
+    "name": "清單名稱",
+    "namePlaceholder": "例如：家",
+    "taken": "你已有同名的清單。",
+    "makeDefault": "設為預設",
+    "defaultHint": "未選擇清單時，新任務會放在這裡。",
+    "isDefault": "預設清單"
+  },
+  "add": {
+    "label": "新增任務",
+    "today": "新增今天的任務",
+    "upcoming": "新增明天的任務，或指定某一天",
+    "all": "新增任務",
+    "elsewhere": "已加入「{name}」"
+  },
+  "sections": {
+    "overdue": "已逾期",
+    "today": "今天",
+    "vixi": "Vixi 和代理",
+    "upcoming": "即將到來",
+    "anytime": "隨時",
+    "doneToday": "今天完成",
+    "doneYesterday": "昨天完成",
+    "doneEarlier": "更早"
+  },
+  "empty": {
+    "today": {
+      "title": "今天沒有安排",
+      "body": "在上方新增任務，或請 Vixi 幫你規劃一天。"
+    },
+    "upcoming": {
+      "title": "沒有即將到來的任務",
+      "body": "日期在今天之後的任務會顯示在這裡。"
+    },
+    "all": {
+      "title": "沒有進行中的任務",
+      "body": "在上方新增一個，或直接告訴 Vixi 要做什麼。"
+    },
+    "done": {
+      "title": "還沒有完成的任務",
+      "body": "你完成的任務會顯示在這裡。"
+    },
+    "cleared": {
+      "title": "今天的都做完了",
+      "body": "{count, plural, one {今天完成了 # 個任務。} other {今天完成了 # 個任務。}}"
+    },
+    "inList": "「{list}」中沒有內容。"
+  },
+  "day": {
+    "today": "今天",
+    "tomorrow": "明天",
+    "yesterday": "昨天",
+    "nextWeek": "下週",
+    "pick": "選擇日期…",
+    "none": "無日期"
+  },
+  "priority": {
+    "0": "無優先順序",
+    "1": "低",
+    "2": "中",
+    "3": "高"
+  },
+  "repeat": {
+    "none": "不重複",
+    "daily": "每天",
+    "weekdays": "每個工作日",
+    "weekly": "每週",
+    "monthly": "每月",
+    "yearly": "每年",
+    "custom": "自訂重複"
+  },
+  "owner": {
+    "label": "負責人",
+    "me": "我",
+    "vixi": "Vixi",
+    "vixiHint": "Vixi 會完成它，並告訴你結果。",
+    "agent": "代理",
+    "paused": "已暫停",
+    "newAgent": "建立代理"
+  },
+  "status": {
+    "queued": "排隊中",
+    "running": "處理中",
+    "needs_input": "等你處理",
+    "failed": "失敗",
+    "done": "已完成",
+    "paused": "代理已暫停",
+    "capped": "等待明天",
+    "starts": "{day}開始"
+  },
+  "ai": {
+    "openChat": "開啟聊天",
+    "retry": "重試",
+    "takeBack": "收回",
+    "markDone": "標示為完成"
+  },
+  "check": "將「{title}」標示為完成",
+  "uncheck": "將「{title}」標示為未完成",
+  "carriedOver": "順延",
+  "notSaved": "未儲存",
+  "completed": "已完成「{title}」",
+  "steps": "{done}/{total}",
+  "schedule": "安排「{title}」",
+  "scheduleShort": "安排",
+  "delete": "刪除「{title}」",
+  "edit": {
+    "open": "編輯「{title}」",
+    "close": "關閉",
+    "title": "標題",
+    "notes": "備註",
+    "notesPlaceholder": "新增備註",
+    "details": "詳細資料",
+    "day": "日期",
+    "noDay": "無日期",
+    "priority": "優先順序",
+    "repeat": "重複",
+    "list": "清單",
+    "owner": "負責人",
+    "subtasks": "步驟",
+    "subtaskTitle": "步驟",
+    "addSubtask": "新增步驟",
+    "remove": "移除",
+    "removeSubtask": "移除「{title}」",
+    "delete": "刪除"
+  },
+  "suggest": {
+    "title": "Vixi 的建議",
+    "accept": "接受",
+    "dismiss": "忽略",
+    "acceptAll": "全部接受",
+    "acceptThis": "接受：{what}",
+    "dismissThis": "忽略：{what}",
+    "showAll": "顯示全部 {count} 項",
+    "showFewer": "收合",
+    "what": {
+      "add": "新增「{title}」",
+      "update": "修改「{title}」",
+      "complete": "將「{title}」標示為完成",
+      "delete": "刪除「{title}」"
+    },
+    "applied": {
+      "add": "已新增「{title}」",
+      "update": "已修改「{title}」",
+      "complete": "已將「{title}」標示為完成",
+      "delete": "已刪除「{title}」"
+    },
+    "appliedAll": "{count, plural, one {已套用 # 項建議} other {已套用 # 項建議}}",
+    "fact": {
+      "rename": "重新命名為「{title}」",
+      "due": "截止{day}",
+      "planned": "{day}",
+      "noDay": "無日期",
+      "priority": {
+        "0": "無優先順序",
+        "1": "低優先順序",
+        "2": "中優先順序",
+        "3": "高優先順序"
+      },
+      "owner": "交給{name}",
+      "ownerMe": "交還給你",
+      "list": "移到{name}",
+      "notes": "新增備註"
+    }
+  },
+  "agent": {
+    "add": "為{name}新增任務",
+    "open": "進行中",
+    "recent": "最近完成",
+    "empty": "{name}還沒有任務。在上方新增一個。"
+  },
+  "card": {
+    "deleted": "已刪除",
+    "undo": "復原",
+    "undone": "已還原",
+    "suggestions": "{count, plural, one {# 項任務建議} other {# 項任務建議}}",
+    "suggestionsSub": "接受之前不會有任何變動。",
+    "handled": "全部處理好了。這裡沒有需要查看的內容。",
+    "openTasks": "進行中的任務"
+  }
+}

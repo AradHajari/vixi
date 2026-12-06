@@ -1,0 +1,19 @@
+{
+  "cloud": "سحابة Vixi",
+  "computer": "كمبيوتر",
+  "runsOn": "يعمل على {name}",
+  "online": "متصل",
+  "offline": "غير متصل",
+  "running": "قيد التشغيل",
+  "runningOn": "قيد التشغيل على {name}",
+  "stop": "إيقاف",
+  "busyElsewhere": "هذه المحادثة تعمل بالفعل على {name}. تتم متابعتها هنا.",
+  "fromDevice": "من {name}",
+  "fromThisDevice": "من هذا الجهاز",
+  "fromRemovedDevice": "من جهاز تمت إزالته",
+  "fromRemovedNamed": "من {name} (تمت إزالته)",
+  "removedName": "{name} (تمت إزالته)",
+  "removedHint": "عمل على {name}، الذي تمت إزالته من أجهزتك",
+  "removedNotice": "تمت إزالة {name} من أجهزتك، لذلك لم يعد بإمكان Vixi استخدامه في هذه الدردشة.",
+  "chooseComputer": "اختر حاسوبًا"
+}

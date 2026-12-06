@@ -1,0 +1,12 @@
+{
+  "all": "Notificações de chats",
+  "allHint": "Para chats, em todo dispositivo com notificações ativadas. Um espaço, projeto ou chat pode mudar isso no próprio menu.",
+  "allHintOverrides": "Alguns espaços, projetos ou chats têm configuração própria, que vale mais que esta.",
+  "done": "Concluído",
+  "doneHint": "Um chat terminou ou parou com um erro.",
+  "question": "Perguntas",
+  "questionHint": "Um chat tem uma pergunta para você.",
+  "approval": "Precisa do seu OK",
+  "approvalHint": "Um chat espera sua permissão para continuar.",
+  "saveFailed": "Não foi possível salvar. Verifique sua conexão e tente de novo."
+}

@@ -1,0 +1,5 @@
+{
+  "progress": "جارٍ رفع {done} من {total}",
+  "done": "تم رفع {count} من الملفات",
+  "failed": "تعذّر رفع {count} من الملفات."
+}

@@ -1,0 +1,4 @@
+{
+  "toggle": "{count, plural, other {# 个已替换的连接}}",
+  "by": "已被 {name} 替换"
+}

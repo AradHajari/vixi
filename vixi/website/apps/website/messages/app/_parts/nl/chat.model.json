@@ -1,0 +1,21 @@
+{
+  "label": "Model",
+  "triggerTitle": "Model: welke intelligentie in deze chat antwoordt",
+  "pillLabel": "Model in deze chat: {tier}",
+  "thisChat": "Deze chat",
+  "default": "Standaard",
+  "defaultHint": "Denkt gemiddeld na: zorgvuldige, evenwichtige antwoorden.",
+  "tier": {
+    "smart": "Beste",
+    "fast": "Snel"
+  },
+  "desc": {
+    "smart": "Denkt het langst na: de diepste antwoorden voor schrijven, code en moeilijke vragen.",
+    "fast": "Denkt kort na: de snelste antwoorden."
+  },
+  "locked": "Inbegrepen bij betaalde abonnementen. Bekijk abonnementen",
+  "keepsHistory": "Wisselen behoudt de geschiedenis van deze chat.",
+  "saving": "Opslaan",
+  "changeFailed": "Kon het model niet wijzigen: {error}",
+  "helperTier": "Deze helper gebruikt het model {tier}"
+}

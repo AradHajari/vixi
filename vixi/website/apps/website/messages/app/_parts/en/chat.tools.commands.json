@@ -1,0 +1,6 @@
+{
+  "line": "{count, plural, one {# command} other {# commands}}",
+  "show": "Show commands",
+  "hide": "Hide commands",
+  "ran": "{count, plural, one {Ran # command} other {Ran # commands}}"
+}

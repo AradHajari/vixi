@@ -1,0 +1,21 @@
+{
+  "reasonFirst": "Ödemeler geçiş anahtarıyla (parmak iziniz, yüzünüz veya ekran kilidiniz) onaylanır. Bu tarayıcı için bir kez kurun.",
+  "reasonStale": "Bu tarayıcıda ödemeleri onaylamak için önce bir geçiş anahtarı ekleyin.",
+  "unsupported": "Bu tarayıcı geçiş anahtarlarını desteklemiyor. Güncel bir Chrome, Safari, Edge veya Firefox deneyin ya da ödemeleri telefonunuzdan onaylayın.",
+  "reauth": "Güvenliğiniz için geçiş anahtarı eklemek, sizin olduğunuzun kısa bir doğrulamasını gerektirir. Aşağıda onaylayın; oturumunuz açık kalır.",
+  "reauthShort": "Güvenliğiniz için geçiş anahtarı eklemek yakın zamanda oturum açmayı gerektirir. Yeniden oturum açın, sonra geçiş anahtarınızı ekleyin.",
+  "added": "Geçiş anahtarı eklendi",
+  "ready": "Geçiş anahtarı hazır",
+  "setUp": "Geçiş anahtarı kur",
+  "nowConfirm": "Şimdi ödemeyi onunla onaylayın.",
+  "defaultReason": "Ödemeleri parmak iziniz, yüzünüz veya ekran kilidinizle onaylayın.",
+  "notNow": "Şimdi değil",
+  "create": "Geçiş anahtarı oluştur",
+  "addedForBrowser": "Bu tarayıcı için geçiş anahtarı eklendi.",
+  "bullet1": "Tarayıcınız veya parola yöneticiniz saklar; Vixi parmak izinizi veya yüzünüzü asla görmez.",
+  "bullet2": "Her onay; satıcıya, tutara ve ödeme yöntemine özel olarak bağlanır.",
+  "signInAgain": "Yeniden oturum aç",
+  "reauthSignIn": "Güvenliğiniz için geçiş anahtarı eklemek yakın zamanda oturum açmayı gerektirir. Yeniden oturum açın (son 10 dakika içinde olmalı), sonra geçiş anahtarınızı ekleyin.",
+  "confirmedNote": "Onaylandı. Şimdi geçiş anahtarınızı oluşturun.",
+  "signInAgainInstead": "Ya da bunun yerine yeniden oturum açın"
+}

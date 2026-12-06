@@ -1,0 +1,16 @@
+{
+  "manage": "Hantera webbplatser",
+  "title": "Sparade inloggningar",
+  "description": "Webbplatserna som Vixi kan logga in på åt dig och hur du loggar in på var och en.",
+  "close": "Stäng",
+  "add": "Lägg till en webbplats",
+  "empty": "Inga webbplatser än. Lägg till en, eller så erbjuder Vixi att spara en inloggning när den behövs.",
+  "methodPassword": "Lösenord",
+  "methodSocial": "Inloggad med {provider}",
+  "methodBrowser": "Inloggad i webbläsaren",
+  "signInAgain": "Logga in igen",
+  "signInAgainPrompt": "Öppna {site} i webbläsaren och ge mig sidan så att jag kan logga in själv.",
+  "remove": "Ta bort",
+  "removeLabel": "Ta bort {site}",
+  "removed": "{site} borttagen"
+}

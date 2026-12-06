@@ -1,0 +1,11 @@
+{
+  "node_offline": "Your computer went offline.",
+  "instance_restarted": "Vixi restarted while working. Press Continue to pick up where it left off.",
+  "interrupted": "Vixi was interrupted before it could finish. Press Continue to pick up where it left off.",
+  "signed_out": "Vixi stopped because you signed out. Nothing was lost. Press Continue to pick up where it left off.",
+  "app_quit": "Vixi AI was closed while working. Nothing was lost. Press Continue to pick up where it left off.",
+  "app_restarted": "Vixi AI was updated and restarted while working. Press Continue to pick up where it left off.",
+  "run_lost": "Vixi lost track of this run. Try again.",
+  "connection_lost": "Vixi didn’t answer. The connection closed before a reply came back.",
+  "agent_error": "Something went wrong."
+}

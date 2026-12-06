@@ -1,0 +1,6 @@
+{
+  "agent": "Questo assistente",
+  "runCommand": "{agent} vuole eseguire un comando",
+  "editFile": "{agent} vuole modificare un file",
+  "useTool": "{agent} ha bisogno del tuo OK per continuare"
+}

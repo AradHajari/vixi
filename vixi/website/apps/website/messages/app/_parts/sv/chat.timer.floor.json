@@ -1,0 +1,9 @@
+{
+  "money": "Att spendera pengar väntar alltid på ditt svar.",
+  "org": "Din organisations regler: bara du kan svara på detta.",
+  "guardian": "Säkerhetskontrollen flaggade detta, så det väntar på dig.",
+  "password": "Att skriva ett lösenord väntar alltid på ditt svar.",
+  "delete": "Att radera för gott väntar alltid på ditt svar.",
+  "other": "Det här behöver ditt OK, så det väntar på dig.",
+  "instructions": "Ändrar instruktionerna för Vixi, så det behöver ditt svar."
+}

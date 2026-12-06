@@ -1,0 +1,12 @@
+{
+  "title": "用量",
+  "window5h": "5 小時",
+  "window7d": "7 天",
+  "window30d": "30 天",
+  "windowDay": "今日",
+  "windowOther": "上限",
+  "notReported": "未回報",
+  "used": "已使用 {window} 上限的 {pct}%",
+  "resetsIn": "{when}後重設",
+  "resetsAt": "於 {when} 重設"
+}

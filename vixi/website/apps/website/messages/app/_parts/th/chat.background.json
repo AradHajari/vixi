@@ -1,0 +1,16 @@
+{
+  "running": "{count, plural, other {ทำงานเบื้องหลัง # รายการ}}",
+  "listLabel": "กำลังทำงานเบื้องหลัง",
+  "unnamed": "งานเบื้องหลัง",
+  "stop": "หยุด",
+  "stopTitle": "หยุดงานนี้",
+  "stopping": "กำลังหยุด…",
+  "stopFailed": "หยุดไม่สำเร็จ ลองอีกครั้ง",
+  "finished": "{count, plural, other {เสร็จในเบื้องหลัง # รายการ}}",
+  "ok": "เสร็จแล้ว",
+  "failed": "ล้มเหลว (รหัสออก {code})",
+  "stopped": "หยุดแล้ว",
+  "stoppedByYou": "คุณหยุดไว้",
+  "stoppedByVixi": "Vixi หยุดไว้",
+  "onComputer": "บนคอมพิวเตอร์ของคุณ"
+}

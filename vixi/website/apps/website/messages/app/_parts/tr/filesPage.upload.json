@@ -1,0 +1,5 @@
+{
+  "progress": "{done}/{total} yükleniyor",
+  "done": "{count} dosya yüklendi",
+  "failed": "{count} dosya yüklenemedi."
+}

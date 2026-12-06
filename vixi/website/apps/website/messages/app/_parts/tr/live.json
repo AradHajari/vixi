@@ -1,0 +1,73 @@
+{
+  "title": "Canlı",
+  "paneLabel": "Canlı ekranlar",
+  "live": "Canlı",
+  "idle": "Boşta",
+  "offline": "Çevrimdışı",
+  "count": "{count, plural, one {# ekran} other {# ekran}}",
+  "fullscreen": "Tam ekran",
+  "exitFullscreen": "Tam ekrandan çık",
+  "allScreens": "Tüm ekranlar",
+  "focus": "{name} ekranını büyük izle",
+  "pick": "{name} ekranını göster",
+  "agent": "Vixi",
+  "connecting": "{name} cihazına bağlanılıyor…",
+  "waiting": "Vixi bekleniyor",
+  "cloudBrowser": "Bulut tarayıcı",
+  "browserFallback": "Tarayıcı sekmesi",
+  "screenOf": "{name} ekranı",
+  "state": {
+    "offlineTitle": "{name} çevrimdışı",
+    "offlineBody": "Tekrar çevrimiçi olur olmaz ekranını yeniden göreceksin.",
+    "unsupportedTitle": "Canlı görünüm {name} üzerinde kullanılamıyor",
+    "unsupportedBody": "Burada izlemek için o bilgisayarda Vixi’yi güncelle ve Ekran Kaydı’na izin ver.",
+    "offTitle": "Canlı görünüm {name} üzerinde kapalı",
+    "offBody": "Burada izlemek için o bilgisayardaki Vixi ayarlarında Canlı görünümü aç.",
+    "failedTitle": "{name} ekranı henüz görünmüyor",
+    "failedBody": "Vixi’nin o bilgisayarda Ekran Kaydı iznine ihtiyacı var (Vixi AI > Bilgisayar > İzinler). Yeniden deneniyor…",
+    "recordingTitle": "Vixi AI için Ekran Kaydı kapalı",
+    "recordingBody": "Sistem Ayarları > Gizlilik ve Güvenlik bölümünde Vixi AI için Ekran Kaydı'na izin verin."
+  },
+  "empty": {
+    "title": "Vixi’yi çalışırken izle",
+    "body": "Mesaj kutusunun altındaki cihaz menüsünden bu sohbete bir bilgisayar bağla. Vixi onu her kullandığında ekranı burada canlı görünür.",
+    "cta": "Bilgisayar bağla",
+    "idleTitle": "Şu an izlenecek bir şey yok",
+    "idleBody": "Vixi çalışırken sayfalar ve ekranlar burada görünür. Vixi'nin açtığı sayfalar senin için açık kalır."
+  },
+  "steer": {
+    "hint": "Bu tarayıcıda kendin tıklayıp yazmak için kontrolü devral.",
+    "takeOver": "Kontrolü devral",
+    "you": "Kontrol sende",
+    "handBack": "Vixi’ye geri ver",
+    "back": "Geri",
+    "forward": "İleri",
+    "reload": "Yenile",
+    "address": "Adres",
+    "type": "Sayfaya yaz",
+    "send": "Yaz",
+    "enter": "Enter",
+    "failed": "Olmadı. Tekrar dene.",
+    "leftOpen": "Vixi bu sayfayı senin için açık bıraktı.",
+    "openPage": "Sayfayı aç",
+    "computerHint": "Vixi’yi duraklatıp bu bilgisayarı kendin kullanmak için kontrolü devral.",
+    "showApp": "Uygulamayı göster",
+    "showAppNamed": "{app} uygulamasını göster"
+  },
+  "stale": {
+    "reconnecting": "Yeniden bağlanılıyor…",
+    "lastSeenSeconds": "Son görülme {n} sn önce",
+    "lastSeen": "Son görülme {when}"
+  },
+  "paused": {
+    "background": "Vixi’nin sekmesi Safari’de arka planda. Son görüntü gösteriliyor."
+  },
+  "kind": {
+    "browser": "Tarayıcı",
+    "computer": "Bilgisayar"
+  },
+  "cursor": {
+    "still": "Hâlâ çalışıyor…",
+    "working": "Çalışıyor…"
+  }
+}

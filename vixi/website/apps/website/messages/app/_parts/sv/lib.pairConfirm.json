@@ -1,0 +1,9 @@
+{
+  "browser": "Vill du låta webbläsaren ”{name}” ({os}) använda ditt Vixi AI?\n\nFortsätt bara om du själv precis startade det här i din egen webbläsare.",
+  "computer": "Vill du låta datorn ”{name}” ({os}) använda ditt Vixi AI?\n\nFortsätt bara om du själv precis startade det här på din egen dator.",
+  "allow": "Tillåt",
+  "requester": "Begärt från {from}.",
+  "app": "Appen Vixi AI",
+  "cli": "Vixi-kommandoraden",
+  "codeInvalid": "Koden fungerade inte. Kontrollera den och försök igen."
+}

@@ -1,0 +1,120 @@
+{
+  "title": "사용량",
+  "description": "Vixi에 든 비용을 작업 종류, 날짜, 채팅별로 보여 줍니다. 비용은 정확한 사용량을 정가로 계산한 추정치입니다.",
+  "scope": {
+    "label": "누구의 사용량",
+    "me": "나",
+    "org": "조직"
+  },
+  "range": {
+    "label": "기간",
+    "period": "이번 결제 기간",
+    "7d": "최근 7일",
+    "30d": "최근 30일",
+    "90d": "최근 90일",
+    "this_month": "이번 달",
+    "last_month": "지난달"
+  },
+  "kpi": {
+    "total": "총 비용",
+    "requests": "요청",
+    "tokens": "토큰",
+    "images": "이미지",
+    "up": "이전 기간보다 {pct}% 증가",
+    "down": "이전 기간보다 {pct}% 감소",
+    "same": "이전 기간과 같음",
+    "noPrev": "아직 비교할 데이터가 없습니다"
+  },
+  "daily": {
+    "title": "일별 비용",
+    "chartLabel": "{days}일간 일별 비용, 총 {total}",
+    "hover": "{date}: {cost} · 요청 {requests}건",
+    "peak": "가장 높은 날 {cost}",
+    "today": "오늘",
+    "none": "이 기간에는 아직 사용 내역이 없습니다."
+  },
+  "byType": {
+    "title": "작업 종류별",
+    "notMetered": "아직 측정되지 않음"
+  },
+  "category": {
+    "chat": "채팅",
+    "helpers": "도우미와 팀",
+    "automations": "자동화",
+    "browser": "브라우저",
+    "tools": "유료 도구 및 커넥터",
+    "files": "파일, 검색, 메모리",
+    "voice": "음성",
+    "images": "이미지",
+    "other": "기타"
+  },
+  "byTier": {
+    "title": "지능 수준별",
+    "none": "이 기간에는 사용한 게 없어요."
+  },
+  "tier": {
+    "smart": "최상",
+    "fast": "빠름",
+    "image": "이미지 생성",
+    "embed": "검색 및 메모리 인덱싱",
+    "other": "기타"
+  },
+  "top": {
+    "chats": "상위 채팅",
+    "automations": "상위 자동화",
+    "untitled": "제목 없음 또는 삭제된 채팅",
+    "untitledAutomation": "자동화",
+    "requests": "{count, plural, other {요청 #건}}",
+    "none": "아직 없습니다."
+  },
+  "members": {
+    "title": "사람",
+    "description": "조직의 모든 사람을 비용이 높은 순으로 보여 줍니다. 사람을 열면 세부 내역을 볼 수 있습니다.",
+    "teammate": "AI 팀원",
+    "back": "모두",
+    "viewing": "{name}의 사용량",
+    "share": "전체의 {pct}%"
+  },
+  "detail": {
+    "title": "세부 내역",
+    "description": "날짜, 작업 종류, 모델, 채팅별로 한 줄씩 표시합니다.",
+    "more": "더 보기",
+    "export": "CSV 내보내기",
+    "empty": "이 기간에는 항목이 없습니다.",
+    "helpers": "{title}의 도우미",
+    "helpersUntitled": "도우미",
+    "noItem": "—",
+    "col": {
+      "date": "날짜",
+      "member": "사람",
+      "type": "작업 종류",
+      "item": "채팅 또는 자동화",
+      "tier": "모델",
+      "requests": "요청",
+      "inputTokens": "입력 토큰",
+      "outputTokens": "출력 토큰",
+      "cacheRead": "읽은 캐시 토큰",
+      "cacheWrite": "기록한 캐시 토큰",
+      "units": "이미지",
+      "cost": "비용"
+    }
+  },
+  "updated": "{when}에 업데이트됨.",
+  "notMeteredNote": "브라우저, 유료 도구, 음성은 아직 측정되지 않아 비용이 표시되지 않습니다.",
+  "error": "사용량을 불러오지 못했습니다.",
+  "retry": "다시 시도",
+  "allowance": {
+    "title": "오늘의 사용량",
+    "left": "{pct}% 남음",
+    "reached": "오늘 사용량을 모두 썼어요",
+    "amountLeft": "{limit} 중 {left} 남음",
+    "reachedAmount": "오늘의 {limit}를 모두 사용했습니다",
+    "usedToday": "{pct}% 남음 · 오늘 {used} 사용",
+    "resetsAt": "{time}에 초기화 ({relative})",
+    "counts": "모든 AI 요청이 포함됩니다: 채팅, 도우미와 팀, 자동화, 이미지, 검색과 메모리.",
+    "notCounted": "브라우저 사용과 음성은 포함되지 않습니다.",
+    "resetsDaily": "매일 UTC 00:00에 초기화",
+    "upgrade": "더 큰 사용량 받기"
+  },
+  "period": "{from} ~ {to}"
+}

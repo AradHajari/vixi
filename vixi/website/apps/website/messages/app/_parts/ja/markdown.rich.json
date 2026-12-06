@@ -1,0 +1,22 @@
+{
+  "sortBy": "{column}で並べ替え",
+  "sortedAsc": "{column}で昇順に並べ替え済み",
+  "sortedDesc": "{column}で降順に並べ替え済み",
+  "copyTable": "表をコピー",
+  "downloadCsv": "CSVをダウンロード",
+  "diagram": "図",
+  "diagramAria": "図。プラスとマイナスで拡大・縮小できます。",
+  "drawingDiagram": "図を描画中",
+  "diagramError": "この図を描画できなかったため、ソースを表示しています。",
+  "zoomIn": "拡大",
+  "zoomOut": "縮小",
+  "resetZoom": "ズームをリセット",
+  "downloadSvg": "SVGをダウンロード",
+  "downloadPng": "PNGをダウンロード",
+  "showSource": "ソースを表示",
+  "hideSource": "ソースを隠す",
+  "imageCopied": "画像をコピーしました",
+  "imageDownloaded": "画像を保存しました",
+  "imageFailed": "画像を作成できませんでした",
+  "loadImage": "画像を読み込む"
+}
