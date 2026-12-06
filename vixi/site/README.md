@@ -12,9 +12,20 @@ npm install
 npm run dev          # http://localhost:3200
 ```
 
-`predev` and `prebuild` run `scripts/sync-brand.mjs`. It writes `app/tokens.css` from `../brand/tokens.json` and
-copies the logo and mascot files from `../brand` into `public/brand/`. Run `node scripts/sync-brand.mjs --check` to
-see whether they are stale.
+`predev` and `prebuild` run three generators:
+
+- `scripts/sync-brand.mjs` writes `app/tokens.css` from `../brand/tokens.json` and copies the logo and mascot files
+  from `../brand` into `public/brand/`. Run `node scripts/sync-brand.mjs --check` to see whether they are stale.
+- `scripts/sync-installers.mjs` writes the Vixi CLI installers the apps link to, `public/install.{sh,ps1,cmd}`
+  (served at `tavix.dev/install.sh` …): upstream's `scripts/install.*`, repointed at github.com/AradHajari/vixi and
+  branded.
+- `scripts/reference-docs.mjs` renders upstream's docs (`website/docs`) through the app's brand rules into
+  `.generated/` for the reference pages at `/docs/<path>` (`app/docs/[...slug]`), plus `public/docs/llms.txt` and the
+  search index. Every docs link the app, CLI and agent use resolves there; pages about Nous-only services show a short
+  "not part of Vixi" notice (`EXCLUDED`). The site's own guide pages in `app/docs/` win over upstream pages.
+
+All three outputs are gitignored. `node --test vixi/links` (from the repo root) checks every tavix.dev link the
+products ship against these routes.
 
 ## Check
 
@@ -42,7 +53,9 @@ The first time Playwright runs on a machine, install its browser with `npx playw
 | Header and footer links | `components/site/nav-data.ts` |
 | All copy | `messages/en/<namespace>.json` |
 
-When a release adds or renames an asset, change `lib/downloads.ts` only.
+When a release adds or renames an asset, change `lib/downloads.ts` only. Desktop installers are named
+`Vixi-<version>-<os>-<arch>.<ext>`, so the release builds the site with `VIXI_DESKTOP_VERSION` set; without it the
+desktop buttons open the latest release page.
 
 Every release must publish these assets under the same names, because the site links to
 `https://github.com/AradHajari/vixi/releases/latest/download/<file>`: the desktop installers and the Android APK
@@ -73,10 +86,11 @@ The language switcher in the header and footer lists every locale in `LOCALES`.
 
 ## Docker
 
-The build context is `vixi/`, so the build can read `vixi/brand`:
+The build context is the repo root, because the build reads `vixi/brand`, the brand transform in `vixi/desktop`,
+upstream's docs in `website/docs` and the CLI installers in `scripts/` (`Dockerfile.dockerignore` sends only those):
 
 ```sh
-docker build -f vixi/site/Dockerfile -t vixi-site vixi
+docker build -f vixi/site/Dockerfile --build-arg VIXI_DESKTOP_VERSION=0.3.1 -t vixi-site .
 docker run --rm -p 8080:8080 vixi-site      # http://localhost:8080
 ```
 

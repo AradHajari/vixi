@@ -4,6 +4,8 @@ import { getTranslations } from "next-intl/server";
 import { JsonLd, breadcrumbLd } from "@/components/site/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 import { cx } from "@/lib/cx";
+import { referenceIndex } from "@/lib/reference-docs";
+import type { IconName } from "@/components/marketing/icons";
 import { CopyButton } from "./copy-button";
 import { Glyph } from "./docs-icons";
 import type { NavModel } from "./docs-nav";
@@ -29,11 +31,17 @@ async function labelOf(key: DocKey) {
 export async function navModel(): Promise<NavModel> {
   const t = await docsT();
   const ui = t.raw("ui") as NavModel["ui"];
-  const groups = await Promise.all(DOC_GROUPS.map(async (g) => ({
+  const groups: NavModel["groups"] = await Promise.all(DOC_GROUPS.map(async (g) => ({
     title: t(`groups.${g.key}.title`),
     icon: g.icon,
     pages: await Promise.all(g.pages.map(async (k) => ({ href: docHref(k), label: await labelOf(k) }))),
   })));
+  // The reference docs (upstream's docs, rendered by scripts/reference-docs.mjs) follow the guides.
+  const reference = referenceIndex();
+  for (const s of reference.sections) {
+    if (!s.pages.length) continue;
+    groups.push({ title: s.title, icon: REFERENCE_ICONS[s.prefix] ?? "file", lazy: true, pages: s.pages.map((p) => ({ href: `/docs/${p.slug}`, label: p.label })) });
+  }
   const index: NavModel["index"] = [];
   for (const k of DOC_PAGES) {
     if (k === "overview") {
@@ -47,8 +55,14 @@ export async function navModel(): Promise<NavModel> {
       index.push({ href: `${docHref(k)}#${s.id}`, title: s.title, where: p.title, text: plain(`${p.title} ${s.title} ${body}`).toLowerCase() });
     }
   }
-  return { groups, index, ui };
+  return { groups, index, ui, moreIndexUrl: "/docs/search-index.json" };
 }
+
+/** Sidebar icons of the reference sections (scripts/reference-docs.mjs SECTIONS). */
+const REFERENCE_ICONS: Record<string, IconName> = {
+  "getting-started": "download", "user-guide/features": "layers", "user-guide/messaging": "chat", "user-guide": "file",
+  guides: "map", integrations: "bolt", reference: "hash", "developer-guide": "braces",
+};
 
 export async function docMetadata(key: DocSubKey): Promise<Metadata> {
   const p = await getPage(key);

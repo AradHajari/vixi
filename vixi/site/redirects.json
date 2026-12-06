@@ -14,5 +14,10 @@
   "/enterprise": "/pricing",
   "/teams": "/pricing",
   "/education": "/",
-  "/delete-account": "/docs/cloud"
+  "/delete-account": "/docs/cloud",
+  "/download/mac": "/downloads#desktop",
+  "/download/windows": "/downloads#desktop",
+  "/download/linux": "/downloads#desktop",
+  "/download/ios": "/downloads#mobile",
+  "/download/android": "/downloads#mobile"
 }

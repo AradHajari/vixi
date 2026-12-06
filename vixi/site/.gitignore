@@ -6,3 +6,10 @@ next-env.d.ts
 test-results
 playwright-report
 lighthouse
+# Generated before dev/build by scripts/reference-docs.mjs and scripts/sync-installers.mjs
+.generated
+/public/install.sh
+/public/install.ps1
+/public/install.cmd
+/public/docs/llms.txt
+/public/docs/search-index.json
