@@ -103,7 +103,7 @@ test.describe("i18n", () => {
 
   test("unlocalized routes keep working", async ({ page }, info) => {
     test.skip(isMobile(info), "runs once");
-    for (const p of ["/config.json", "/install/node.sh", "/robots.txt", "/manifest.webmanifest", "/icon.svg"]) {
+    for (const p of ["/config.json", "/robots.txt", "/manifest.webmanifest", "/icon.svg"]) {
       const r = await page.request.get(p, { headers: { "accept-language": "fr" }, maxRedirects: 0 });
       expect(r.status(), p).toBe(200);
     }

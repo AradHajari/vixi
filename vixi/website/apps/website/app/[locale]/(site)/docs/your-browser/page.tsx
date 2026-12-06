@@ -37,7 +37,7 @@ export default function YourBrowser() {
           <li>Ask Vixi to use the site.</li>
         </ol>
         <p><code>/browser connect</code> is a command-line command. It doesn&apos;t work from the apps or a messaging chat. Your real profile is copied again when a new browser session starts, so logins you add in your own browser show up for Vixi too.</p>
-        <p>The browser runs where Vixi runs. A <Link href="/docs/cloud">Vixi Cloud</Link> instance has its own browser and can&apos;t use the browser on your computer, so use saved logins there. On a Linux server with the <Link href="/docs/user-guide/features/bot-screen">Bot Screen</Link> set up, you can watch Vixi&apos;s browser and sign in yourself.</p>
+        <p>The browser runs where Vixi runs. A <Link href="/docs/cloud">Vixi Cloud</Link> instance has its own browser. It can also use your own signed-in Chrome while you share it from the desktop app. In the Vixi desktop app, open Settings, then Gateways, then Vixi Cloud, choose <strong>Your Chrome</strong> or <strong>This computer</strong> under <strong>Your computer</strong>, and select <strong>Start sharing</strong>. A bar in the app shows what Vixi last did, and <strong>Stop</strong> ends sharing at once. On a Linux server with the <Link href="/docs/user-guide/features/bot-screen">Bot Screen</Link> set up, you can watch Vixi&apos;s browser and sign in yourself.</p>
       </Sec>
 
       <Sec page={P} id="what-it-can-do">

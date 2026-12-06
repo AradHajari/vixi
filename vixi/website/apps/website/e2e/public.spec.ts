@@ -220,7 +220,7 @@ test.describe("public site", () => {
     await expect(apk).toHaveCount(isMobile(info) ? 2 : 1);
     for (const a of await apk.all()) await expect(a).toHaveAttribute("href", "/files/vixi-ai.apk");
     if (isMobile(info)) await expect(page.getByTestId("download-primary")).toHaveAttribute("href", "/files/vixi-ai.apk");
-    await expect(page.getByRole("region", { name: "iPhone" })).toContainText("App Store release is coming");
+    await expect(page.getByRole("region", { name: "iPhone" })).toContainText("Coming soon to the App Store");
     await expect(page.getByRole("region", { name: "macOS" }).getByRole("link")).toHaveAttribute("href", "/files/vixi-ai-mac.zip");
     await expect(page.getByRole("region", { name: "Windows" }).getByRole("link")).toHaveAttribute("href", "/files/vixi-ai-windows-setup.exe");
     await expect(page.getByTestId("download-linux-appimage")).toHaveAttribute("href", "/files/vixi-ai-linux.AppImage");
@@ -228,11 +228,13 @@ test.describe("public site", () => {
     const cli = page.getByTestId("downloads-server-cli");               // the server CLI is collapsed under the app tiles
     await expect(cli.locator("pre")).toBeHidden();
     await cli.getByText("Servers without a screen (advanced)").click();
-    await expect(cli.locator("pre")).toContainText("vixi-node login");
+    await expect(cli.locator("pre")).toContainText("hermes setup");
+    await expect(cli).not.toContainText("vixi-node");
     await expect(page.getByTestId("downloads-chrome")).toContainText("Use your own Chrome: connect it from the Vixi desktop app.");
-    const script = await page.evaluate(async () => { const r = await fetch("/install/node.sh"); return { ok: r.ok, text: await r.text() }; });
-    expect(script.ok).toBe(true);
-    expect(script.text).toMatch(/^#!\/bin\/sh/);
+    for (const old of ["/install/node.sh", "/dl/vixi-ai-chrome.zip", "/dl/tavix-chrome.zip", "/dl/hermes-chrome.zip"]) {   // retired; they land on Download
+      const r = await page.request.get(old, { maxRedirects: 0 });
+      expect([r.status(), r.headers()["location"]], old).toEqual([308, "/downloads"]);
+    }
   });
 
   test("status page checks api and edge", async ({ page }) => {

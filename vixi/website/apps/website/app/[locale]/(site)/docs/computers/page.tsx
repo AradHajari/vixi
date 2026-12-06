@@ -10,7 +10,7 @@ export default function Computers() {
     <DocPage page={P}>
       <Sec page={P} id="overview">
         <p>With the desktop app, Vixi can run on your own Mac, Windows PC or Linux computer. Its terminal, file tools and computer use then work on that computer, with your files and apps. There is no separate connector to pair: the computer that runs Vixi is the one it works on. It asks before risky steps, as your approval mode says.</p>
-        <p>If your Vixi runs in Vixi Cloud or on a server, its tools run there, not on your laptop. The desktop app can keep a Vixi on this computer and your Cloud Vixi side by side, and you switch between them.</p>
+        <p>If your Vixi runs in Vixi Cloud or on a server, its tools run there, not on your laptop. A Cloud Vixi can use this computer and your Chrome only while you share them from the desktop app, under Settings, Gateways, Vixi Cloud, <strong>Your computer</strong>. Clicks and typing still ask for your approval, and <strong>Stop</strong> in the app ends sharing at once. The desktop app can keep a Vixi on this computer and your Cloud Vixi side by side, and you switch between them.</p>
       </Sec>
 
       <Sec page={P} id="ask">

@@ -65,7 +65,7 @@ hermes gateway install`}</Code>
           ["Chrome, Edge, Brave, Chromium", "Real-profile browsing copies your active profile for Vixi's own use. /browser connect attaches to an open browser through its debugging port."],
           ["Safari, Firefox", "Not supported. Vixi uses its own Chromium instead."],
         ]} />
-        <p>There is no browser extension. The browser runs where Vixi runs, so a Cloud Vixi&apos;s browser is in your instance, not on your computer. See <Link href="/docs/your-browser">Your own browser</Link>.</p>
+        <p>There is no browser extension. The browser runs where Vixi runs, so a Cloud Vixi&apos;s browser is in your instance. It uses the Chrome on your computer only while you share it from the desktop app, under Settings, Gateways, Vixi Cloud. See <Link href="/docs/your-browser">Your own browser</Link>.</p>
       </Sec>
       <Sec page={P} id="routing">
         <Diagram id="route-svg" title="Approval and limits for a tool call" h={356}

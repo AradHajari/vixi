@@ -1127,7 +1127,7 @@
       "faqs": [
         {
           "q": "Which stores and apps can Vixi use?",
-          "a": "Any store you can use in a browser. Connect Chrome or Safari and Vixi uses the accounts you are already signed in to, or save a store login in Connections: Amazon, Walmart, Costco, Instacart, Uber Eats, Uber, Facebook Marketplace and many more."
+          "a": "Any store you can use in a browser. Share your own Chrome from the Vixi desktop app and Vixi uses the accounts you are already signed in to, or save a store login in Connections: Amazon, Walmart, Costco, Instacart, Uber Eats, Uber, Facebook Marketplace and many more."
         },
         {
           "q": "Can Vixi negotiate with sellers for me?",
@@ -9756,7 +9756,7 @@
           "<b>Microphone and speech.</b> Holding the orb or the mic button listens only while you hold it. On iPhone, speech is turned into text with Apple’s speech recognition, on your device when your device supports it and otherwise by Apple. In a web browser, dictation uses your browser’s own speech service, run by the browser maker. The text of what you said is sent to Vixi.",
           "<b>Face ID, Touch ID and passkeys.</b> Used on your device to approve payments and sensitive actions. We never receive your biometrics.",
           "<b>Computer use (the desktop app).</b> If you allow it, Vixi can see and operate apps on your computer. To do that, it reads what is on screen in those apps and may take screenshots, which go to your Vixi and the AI model provider so it can decide the next step. You can stop it at any time. Do not allow apps that show information you do not want sent to an AI provider.",
-          "<b>Browser extension.</b> If you add Vixi AI for Chrome or Safari control, Vixi uses your browser only for tasks you give it, and you can pause or disconnect it at any time. To pick the right tab, it reads the titles and addresses of your open tabs. In the tabs it works in, it reads the page text and structure, takes screenshots, and can read the page’s console and network logs, site storage, dialogs and downloads. If you type or click in one of those tabs, Vixi is told that you did, but not what you typed. Vixi AI for Chrome hides password fields and secret-looking values from what it reads (a screenshot still shows what is on screen), never reads cookie values, and removes sign-in headers and tokens from network logs. What it reads, and this browser’s name, are sent only to your private instance and to the AI model provider, so Vixi can do what you asked. It has no access to your browser history, and it does nothing while paused."
+          "<b>Your own Chrome.</b> If you share your Chrome or your computer with your Vixi Cloud from the Vixi desktop app, Vixi uses it only while you share and only for tasks you give it. You can stop sharing at any time with Stop in the app, and sharing ends on its own soon after you quit the app. Your computer connects out to your private instance, which accepts only your account. In the pages it works in, Vixi reads the text and structure and takes screenshots. What it reads is sent only to your private instance and to the AI model provider, so Vixi can do what you asked. Each session and action is logged on your computer and in your instance; text Vixi types is logged only as its length."
         ]
       },
       "use": {
@@ -13166,7 +13166,7 @@
           },
           {
             "q": "What files can Vixi read?",
-            "a": "PDFs, slides, Google Docs and more, from Google Drive or, with the computer connector, from folders you allow on your laptop."
+            "a": "PDFs, slides, Google Docs and more, from Google Drive or, with the Vixi desktop app, from folders you allow on your laptop."
           },
           {
             "q": "Does it work with my school account?",

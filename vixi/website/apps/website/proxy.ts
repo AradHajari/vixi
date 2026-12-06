@@ -131,8 +131,8 @@ export function proxy(req: NextRequest) {
 // must stay a literal (Next reads it statically).
 
 export const config = {
-  // Everything except Next internals, files with an extension (static assets, sitemap.xml, robots.txt, config.json,
-  // install/node.sh), /.well-known (universal links) and the CSP paths; other unlocalized paths return early above.
+  // Everything except Next internals, files with an extension (static assets, sitemap.xml, robots.txt, config.json),
+  // /.well-known (universal links) and the CSP paths; other unlocalized paths return early above.
   // The web app (/app) and the phone capture page (/c/<token>) are matched separately for their CSP, except router
   // prefetches (they carry no document to protect).
   matcher: [

@@ -36,9 +36,9 @@ const config: NextConfig = {
         { source: `/enterprise/${slug}`, destination: `/enterprise#${ENT_REDIRECTS[slug]}`, permanent: true },
         { source: `/:locale([a-z]{2}|[a-z]{2}-[A-Za-z]{2})/enterprise/${slug}`, destination: `/:locale/enterprise#${ENT_REDIRECTS[slug]}`, permanent: true },
       ]),
-      // The Chrome extension download was renamed with the brand; old links keep working (one hop each, no chain).
-      { source: "/dl/tavix-chrome.zip", destination: "/dl/vixi-ai-chrome.zip", permanent: true },
-      { source: "/dl/hermes-chrome.zip", destination: "/dl/vixi-ai-chrome.zip", permanent: true },
+      // The Chrome extension and the computer connector (vixi-node) are retired: the Vixi desktop app shares your Chrome
+      // and computer now. Their old download and installer links land on the Download page (one hop each).
+      ...["/dl/vixi-ai-chrome.zip", "/dl/tavix-chrome.zip", "/dl/hermes-chrome.zip", "/install/node.sh"].map((source) => ({ source, destination: "/downloads", permanent: true })),
       // "/login" is the most common guess for the sign-in page; only /signin exists.
       { source: "/login", destination: "/signin", permanent: false },
       { source: "/:locale([a-z]{2}|[a-z]{2}-[A-Za-z]{2})/login", destination: "/:locale/signin", permanent: false },

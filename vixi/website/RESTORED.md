@@ -69,9 +69,29 @@ The logo, mark, favicon and mascot art were already identical, and so were the l
   default" from Manual to Smart, `security.cta.lead` says Smart (all locales), and the security, quickstart,
   connections and concepts docs say it.
 
+## The computer connector and the extension are retired
+
+The legacy computer connector (vixi-node) and "Vixi AI for Chrome" don't work with the new Vixi. A Cloud Vixi uses
+your computer and your real Chrome while you share them from the Vixi desktop app (Settings, Gateways, Vixi Cloud,
+Your computer; see `vixi/docs/computer-relay.md`), and a Vixi on your computer has browser and computer use built in.
+
+- Text (all 23 locales): the shopping FAQ ("Share your own Chrome from the Vixi desktop app"), the students FAQ
+  ("with the Vixi desktop app" instead of the computer connector) and the privacy policy's browser paragraph
+  (now "Your own Chrome": sharing from the desktop app, Stop, owner-only connection, what is read and logged).
+- Docs: Your own browser, Devices and routing, Your computers and Apps and downloads say how a Cloud Vixi uses
+  your Chrome or computer while you share it.
+- Removed: the `nodewheel` stage and the browser-extension build in `apps/website/Dockerfile` (python/ is no longer
+  in the build context), the `/install/node.sh` route and its test, the `/dl/vixi-ai-chrome.zip` route and
+  `scripts/copy-extension.mjs`, and `HERMES_NODE_INSTALLER_URL`.
+- Redirects (308, `next.config.ts`): `/install/node.sh`, `/dl/vixi-ai-chrome.zip`, `/dl/tavix-chrome.zip` and
+  `/dl/hermes-chrome.zip` go to `/downloads`.
+- Tests: the downloads e2e expects `hermes setup` and the four redirects; the unlocalized-routes e2e no longer
+  lists `/install/node.sh`.
+
 ## Known gaps
 
 - `lib/plans-copy.test.ts` compares the plan copy with `@hermes/protocol` PLANS and fails after the plan copy
   update.
-- `browserSetup` messages and the /dl/vixi-ai-chrome.zip route still exist for the old extension; nothing on
-  /downloads links to them now.
+- The old web app under `/app` (Traefik sends `/app` to app.tavix.dev, so nobody reaches it) still has its Chrome
+  and Safari connect dialogs (`browserSetup` messages, `e2e/browser.spec.ts`); their download link now lands on
+  /downloads.

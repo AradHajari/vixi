@@ -1127,7 +1127,7 @@
       "faqs": [
         {
           "q": "Vixi dùng được những cửa hàng và ứng dụng nào?",
-          "a": "Bất kỳ cửa hàng nào bạn dùng được trên trình duyệt. Kết nối Chrome hoặc Safari để Vixi dùng các tài khoản bạn đã đăng nhập, hoặc lưu thông tin đăng nhập cửa hàng trong Kết nối: Amazon, Walmart, Costco, Instacart, Uber Eats, Uber, Facebook Marketplace và nhiều nơi khác."
+          "a": "Bất kỳ cửa hàng nào bạn dùng được trên trình duyệt. Chia sẻ Chrome của riêng bạn từ ứng dụng Vixi trên máy tính để Vixi dùng các tài khoản bạn đã đăng nhập, hoặc lưu thông tin đăng nhập cửa hàng trong Kết nối: Amazon, Walmart, Costco, Instacart, Uber Eats, Uber, Facebook Marketplace và nhiều nơi khác."
         },
         {
           "q": "Vixi có thể trả giá với người bán giúp tôi không?",
@@ -9756,7 +9756,7 @@
           "<b>Micro và giọng nói.</b> Khi giữ quả cầu hoặc nút micro, ứng dụng chỉ nghe trong lúc bạn giữ. Trên iPhone, giọng nói được chuyển thành văn bản bằng tính năng nhận dạng giọng nói của Apple, ngay trên thiết bị của bạn nếu thiết bị hỗ trợ, nếu không thì do Apple xử lý. Trong trình duyệt web, tính năng đọc chính tả dùng dịch vụ giọng nói riêng của trình duyệt, do nhà sản xuất trình duyệt vận hành. Văn bản về những gì bạn nói được gửi đến Vixi.",
           "<b>Face ID, Touch ID và passkey.</b> Được dùng trên thiết bị của bạn để phê duyệt thanh toán và các hành động nhạy cảm. Chúng tôi không bao giờ nhận dữ liệu sinh trắc học của bạn.",
           "<b>Sử dụng máy tính (ứng dụng máy tính).</b> Nếu bạn cho phép, Vixi có thể xem và thao tác các ứng dụng trên máy tính của bạn. Để làm vậy, Vixi đọc nội dung hiển thị trên màn hình của các ứng dụng đó và có thể chụp ảnh màn hình; những dữ liệu này được gửi đến Vixi của bạn và nhà cung cấp mô hình AI để Vixi quyết định bước tiếp theo. Bạn có thể dừng bất cứ lúc nào. Đừng cho phép các ứng dụng hiển thị thông tin mà bạn không muốn gửi cho nhà cung cấp AI.",
-          "<b>Tiện ích mở rộng trình duyệt.</b> Nếu bạn thêm Vixi AI for Chrome hoặc tính năng điều khiển Safari, Vixi chỉ dùng trình duyệt của bạn cho những việc bạn giao, và bạn có thể tạm dừng hoặc ngắt kết nối nó bất cứ lúc nào. Để tìm đúng thẻ, nó đọc tiêu đề và địa chỉ của các thẻ đang mở. Trong các thẻ nó đang làm việc, nó đọc văn bản và cấu trúc của trang, chụp ảnh màn hình và có thể đọc nhật ký console và mạng của trang, bộ nhớ của trang web, hộp thoại và các lượt tải xuống. Nếu bạn gõ hoặc nhấp trong một trong các thẻ đó, Vixi được biết là bạn đã làm vậy, nhưng không biết bạn đã gõ gì. Vixi AI for Chrome ẩn các trường mật khẩu và các giá trị trông giống bí mật trong những gì nó đọc (ảnh chụp màn hình vẫn hiện những gì có trên màn hình), không bao giờ đọc giá trị cookie và xóa tiêu đề đăng nhập cùng token khỏi nhật ký mạng. Những gì nó đọc, cùng tên của trình duyệt này, chỉ được gửi đến instance riêng tư của bạn và nhà cung cấp mô hình AI, để Vixi có thể làm điều bạn yêu cầu. Nó không có quyền truy cập lịch sử duyệt web của bạn và không làm gì khi đang tạm dừng."
+          "<b>Chrome của riêng bạn.</b> Nếu bạn chia sẻ Chrome hoặc máy tính của mình với Vixi Cloud từ ứng dụng Vixi trên máy tính, Vixi chỉ dùng nó trong lúc bạn chia sẻ và chỉ cho những việc bạn giao. Bạn có thể dừng chia sẻ bất cứ lúc nào bằng nút Dừng trong ứng dụng, và việc chia sẻ tự kết thúc ngay sau khi bạn thoát ứng dụng. Máy tính của bạn kết nối ra ngoài tới phiên bản riêng của bạn, nơi chỉ chấp nhận tài khoản của bạn. Trên các trang đang làm việc, Vixi đọc nội dung và cấu trúc và chụp ảnh màn hình. Những gì nó đọc chỉ được gửi tới phiên bản riêng của bạn và nhà cung cấp mô hình AI, để Vixi làm điều bạn yêu cầu. Mỗi phiên và mỗi thao tác được ghi nhật ký trên máy tính và trong phiên bản của bạn; văn bản Vixi gõ chỉ được ghi lại độ dài."
         ]
       },
       "use": {
@@ -13166,7 +13166,7 @@
           },
           {
             "q": "Vixi đọc được những tệp nào?",
-            "a": "PDF, slide, Google Tài liệu và nhiều hơn nữa, từ Google Drive hoặc, với trình kết nối máy tính, từ các thư mục bạn cho phép trên laptop."
+            "a": "PDF, slide, Google Tài liệu và nhiều hơn nữa, từ Google Drive hoặc, với ứng dụng Vixi trên máy tính, từ các thư mục bạn cho phép trên laptop."
           },
           {
             "q": "Vixi có dùng được với tài khoản trường không?",

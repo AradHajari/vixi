@@ -1127,7 +1127,7 @@
       "faqs": [
         {
           "q": "Welke winkels en apps kan Vixi gebruiken?",
-          "a": "Elke winkel die je in een browser kunt gebruiken. Koppel Chrome of Safari en Vixi gebruikt de accounts waarop je al bent ingelogd, of sla een winkellogin op in Koppelingen: Amazon, Walmart, Costco, Instacart, Uber Eats, Uber, Facebook Marketplace en nog veel meer."
+          "a": "Elke winkel die je in een browser kunt gebruiken. Deel je eigen Chrome vanuit de Vixi-desktopapp en Vixi gebruikt de accounts waarop je al bent ingelogd, of sla een winkellogin op in Koppelingen: Amazon, Walmart, Costco, Instacart, Uber Eats, Uber, Facebook Marketplace en nog veel meer."
         },
         {
           "q": "Kan Vixi namens mij met verkopers onderhandelen?",
@@ -9756,7 +9756,7 @@
           "<b>Microfoon en spraak.</b> Als u de orb of de microfoonknop ingedrukt houdt, wordt er alleen geluisterd zolang u hem ingedrukt houdt. Op iPhone wordt spraak omgezet in tekst met de spraakherkenning van Apple, op uw apparaat als uw apparaat dat ondersteunt en anders door Apple. In een webbrowser gebruikt dicteren de eigen spraakdienst van uw browser, die wordt beheerd door de browsermaker. De tekst van wat u zei wordt naar Vixi gestuurd.",
           "<b>Face ID, Touch ID en passkeys.</b> Worden op uw apparaat gebruikt om betalingen en gevoelige acties goed te keuren. Wij ontvangen nooit uw biometrische gegevens.",
           "<b>Computergebruik (de desktop-app).</b> Als u dit toestaat, kan Vixi apps op uw computer bekijken en bedienen. Daarvoor leest het wat er in die apps op het scherm staat en kan het schermafbeeldingen maken, die naar uw Vixi en naar de aanbieder van het AI-model gaan, zodat het de volgende stap kan bepalen. U kunt het op elk moment stoppen. Sta geen apps toe die informatie tonen die u niet naar een AI-aanbieder gestuurd wilt hebben.",
-          "<b>Browserextensie.</b> Als u Vixi AI for Chrome of Safari-besturing toevoegt, gebruikt Vixi uw browser alleen voor taken die u het geeft, en u kunt het op elk moment pauzeren of loskoppelen. Om het juiste tabblad te vinden, leest het de titels en adressen van uw geopende tabbladen. In de tabbladen waarin het werkt, leest het de tekst en structuur van de pagina, maakt het screenshots en kan het de console- en netwerklogs, de opslag van de site, dialoogvensters en downloads van de pagina lezen. Als u in een van die tabbladen typt of klikt, krijgt Vixi te horen dat u dat deed, maar niet wat u typte. Vixi AI for Chrome verbergt wachtwoordvelden en waarden die op geheimen lijken in wat het leest (een screenshot toont nog steeds wat er op het scherm staat), leest nooit cookiewaarden en verwijdert aanmeldheaders en tokens uit netwerklogs. Wat het leest, en de naam van deze browser, worden alleen naar uw privé-instantie en de aanbieder van het AI-model gestuurd, zodat Vixi kan doen wat u vroeg. Het heeft geen toegang tot uw browsegeschiedenis en doet niets zolang het gepauzeerd is."
+          "<b>Je eigen Chrome.</b> Als je je Chrome of je computer vanuit de Vixi-desktopapp deelt met je Vixi Cloud, gebruikt Vixi die alleen zolang je deelt en alleen voor taken die je geeft. Je kunt op elk moment stoppen met delen via Stop in de app, en delen stopt vanzelf kort nadat je de app afsluit. Je computer maakt een uitgaande verbinding met je privé-instance, die alleen jouw account accepteert. Op de pagina’s waarop het werkt, leest Vixi de tekst en opbouw en maakt het screenshots. Wat het leest, gaat alleen naar je privé-instance en naar de aanbieder van het AI-model, zodat Vixi kan doen wat je vroeg. Elke sessie en actie wordt gelogd op je computer en in je instance; tekst die Vixi typt, wordt alleen als lengte gelogd."
         ]
       },
       "use": {
@@ -13166,7 +13166,7 @@
           },
           {
             "q": "Welke bestanden kan Vixi lezen?",
-            "a": "Pdf’s, slides, Google Documenten en meer, uit Google Drive of, met de computerconnector, uit mappen op je laptop die je toestaat."
+            "a": "Pdf’s, slides, Google Documenten en meer, uit Google Drive of, met de Vixi-desktopapp, uit mappen op je laptop die je toestaat."
           },
           {
             "q": "Werkt het met mijn schoolaccount?",

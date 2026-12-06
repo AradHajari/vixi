@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node scripts/copy-extension.mjs && node ../../packages/ui/scripts/pdfjs-assets.mjs public/pdfjs && next dev -p 3000",
-    "build": "node scripts/copy-extension.mjs && node ../../packages/ui/scripts/pdfjs-assets.mjs public/pdfjs && next build",
+    "dev": "node ../../packages/ui/scripts/pdfjs-assets.mjs public/pdfjs && next dev -p 3000",
+    "build": "node ../../packages/ui/scripts/pdfjs-assets.mjs public/pdfjs && next build",
     "start": "next start -p 3000",
-    "typecheck": "node scripts/copy-extension.mjs && tsc --noEmit",
+    "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test",
     "mock": "pnpm --filter @hermes/mock-api start"

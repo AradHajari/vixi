@@ -16,7 +16,6 @@ Hostnames come only from env, read **at runtime** and served to the browser as `
 | `NEXT_PUBLIC_HERMES_API_URL` (or `HERMES_API_URL`) | Control API base. Default `http://127.0.0.1:4010` (mock). |
 | `NEXT_PUBLIC_HERMES_EDGE_URL` (or `HERMES_EDGE_URL`) | Edge base. If empty, taken from `GET {api}/v1/config`. |
 | `NEXT_PUBLIC_HERMES_WEB_URL` | Optional absolute site URL for the install snippet. |
-| `HERMES_NODE_INSTALLER_URL` | Optional; `/install/node.sh` hands off to it. |
 
 Installer links are not configurable: they come from `packages/ui/src/lib/downloads.ts` (`/files/*` on every website host, served by the downloads nginx). The old `NEXT_PUBLIC_ANDROID_APK_URL` is ignored.
 

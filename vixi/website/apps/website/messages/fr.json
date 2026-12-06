@@ -1127,7 +1127,7 @@
       "faqs": [
         {
           "q": "Quelles boutiques et applis Vixi peut-il utiliser ?",
-          "a": "Toute boutique accessible dans un navigateur. Connectez Chrome ou Safari et Vixi utilise les comptes où vous êtes déjà connecté, ou enregistrez un identifiant de boutique dans Connexions : Amazon, Walmart, Costco, Instacart, Uber Eats, Uber, Facebook Marketplace et bien d’autres."
+          "a": "Toute boutique accessible dans un navigateur. Partagez votre propre Chrome depuis l’app de bureau Vixi et Vixi utilise les comptes où vous êtes déjà connecté, ou enregistrez un identifiant de boutique dans Connexions : Amazon, Walmart, Costco, Instacart, Uber Eats, Uber, Facebook Marketplace et bien d’autres."
         },
         {
           "q": "Vixi peut-il négocier avec les vendeurs pour moi ?",
@@ -9756,7 +9756,7 @@
           "<b>Microphone et voix.</b> Maintenir l’orbe ou le bouton du micro ne déclenche l’écoute que tant que vous le maintenez. Sur iPhone, la parole est convertie en texte par la reconnaissance vocale d’Apple, sur votre appareil lorsqu’il le permet, et sinon par Apple. Dans un navigateur web, la dictée utilise le service vocal propre à votre navigateur, exploité par son éditeur. Le texte de ce que vous avez dit est envoyé à Vixi.",
           "<b>Face ID, Touch ID et clés d’accès.</b> Utilisés sur votre appareil pour approuver les paiements et les actions sensibles. Nous ne recevons jamais vos données biométriques.",
           "<b>Utilisation de l’ordinateur (l’appli de bureau).</b> Si vous l’autorisez, Vixi peut observer et utiliser les apps de votre ordinateur. Pour cela, il lit ce qui s’affiche à l’écran dans ces apps et peut faire des captures d’écran, qui sont envoyées à votre Vixi et au fournisseur de modèle d’IA afin qu’il décide de l’étape suivante. Vous pouvez l’arrêter à tout moment. N’autorisez pas les apps qui affichent des informations que vous ne voulez pas voir envoyées à un fournisseur d’IA.",
-          "<b>Extension de navigateur.</b> Si vous ajoutez Vixi AI for Chrome ou le contrôle de Safari, Vixi n’utilise votre navigateur que pour les tâches que vous lui confiez, et vous pouvez le mettre en pause ou le déconnecter à tout moment. Pour trouver le bon onglet, il lit les titres et les adresses de vos onglets ouverts. Dans les onglets où il travaille, il lit le texte et la structure de la page, prend des captures d’écran et peut lire les journaux de console et réseau de la page, le stockage du site, les boîtes de dialogue et les téléchargements. Si vous tapez ou cliquez dans l’un de ces onglets, Vixi est informé que vous l’avez fait, mais pas de ce que vous avez tapé. Vixi AI for Chrome masque les champs de mot de passe et les valeurs qui ressemblent à des secrets dans ce qu’il lit (une capture d’écran montre tout de même ce qui est à l’écran), ne lit jamais la valeur des cookies et retire les en-têtes de connexion et les jetons des journaux réseau. Ce qu’il lit, ainsi que le nom de ce navigateur, est envoyé uniquement à votre instance privée et au fournisseur de modèle d’IA, pour que Vixi puisse faire ce que vous avez demandé. Il n’a pas accès à votre historique de navigation et ne fait rien lorsqu’il est en pause."
+          "<b>Votre propre Chrome.</b> Si vous partagez votre Chrome ou votre ordinateur avec votre Vixi Cloud depuis l’app de bureau Vixi, Vixi ne l’utilise que pendant le partage et uniquement pour les tâches que vous lui confiez. Vous pouvez arrêter le partage à tout moment avec Arrêter dans l’app, et il s’arrête de lui-même peu après que vous quittez l’app. Votre ordinateur se connecte vers votre instance privée, qui n’accepte que votre compte. Dans les pages où il travaille, Vixi lit le texte et la structure et prend des captures d’écran. Ce qu’il lit n’est envoyé qu’à votre instance privée et au fournisseur du modèle d’IA, pour que Vixi fasse ce que vous avez demandé. Chaque session et chaque action sont journalisées sur votre ordinateur et dans votre instance ; le texte que Vixi saisit n’est journalisé que par sa longueur."
         ]
       },
       "use": {
@@ -13166,7 +13166,7 @@
           },
           {
             "q": "Quels fichiers Vixi peut-il lire ?",
-            "a": "PDF, diapos, Google Docs et plus, depuis Google Drive ou, avec le connecteur d’ordinateur, depuis les dossiers que vous autorisez sur votre portable."
+            "a": "PDF, diapos, Google Docs et plus, depuis Google Drive ou, avec l’app de bureau Vixi, depuis les dossiers que vous autorisez sur votre portable."
           },
           {
             "q": "Est-ce que ça fonctionne avec mon compte scolaire ?",

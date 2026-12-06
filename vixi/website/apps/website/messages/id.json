@@ -1127,7 +1127,7 @@
       "faqs": [
         {
           "q": "Toko dan aplikasi apa saja yang bisa dipakai Vixi?",
-          "a": "Toko mana pun yang bisa kamu pakai di browser. Hubungkan Chrome atau Safari dan Vixi memakai akun yang sudah kamu masuki, atau simpan login toko di Koneksi: Amazon, Walmart, Costco, Instacart, Uber Eats, Uber, Facebook Marketplace, dan banyak lagi."
+          "a": "Toko mana pun yang bisa kamu pakai di browser. Bagikan Chrome milikmu dari aplikasi desktop Vixi dan Vixi memakai akun yang sudah kamu masuki, atau simpan login toko di Koneksi: Amazon, Walmart, Costco, Instacart, Uber Eats, Uber, Facebook Marketplace, dan banyak lagi."
         },
         {
           "q": "Bisakah Vixi menawar ke penjual untukku?",
@@ -9756,7 +9756,7 @@
           "<b>Mikrofon dan ucapan.</b> Menahan orb atau tombol mikrofon hanya mendengarkan selama kamu menahannya. Di iPhone, ucapan diubah menjadi teks dengan pengenalan ucapan Apple, di perangkatmu jika perangkatmu mendukungnya dan jika tidak oleh Apple. Di browser web, dikte menggunakan layanan ucapan milik browsermu sendiri, yang dijalankan oleh pembuat browser. Teks dari apa yang kamu ucapkan dikirim ke Vixi.",
           "<b>Face ID, Touch ID, dan passkey.</b> Digunakan di perangkatmu untuk menyetujui pembayaran dan tindakan sensitif. Kami tidak pernah menerima data biometrikmu.",
           "<b>Penggunaan komputer (aplikasi desktop).</b> Jika kamu mengizinkannya, Vixi dapat melihat dan mengoperasikan aplikasi di komputermu. Untuk itu, Vixi membaca apa yang ada di layar pada aplikasi tersebut dan dapat mengambil tangkapan layar, yang dikirim ke Vixi-mu dan ke penyedia model AI agar Vixi dapat menentukan langkah berikutnya. Kamu dapat menghentikannya kapan saja. Jangan izinkan aplikasi yang menampilkan informasi yang tidak ingin kamu kirim ke penyedia AI.",
-          "<b>Ekstensi browser.</b> Jika kamu menambahkan Vixi AI for Chrome atau kontrol Safari, Vixi hanya menggunakan browsermu untuk tugas yang kamu berikan, dan kamu bisa menjeda atau memutuskannya kapan saja. Untuk menemukan tab yang tepat, Vixi membaca judul dan alamat tab yang sedang terbuka. Di tab tempatnya bekerja, Vixi membaca teks dan struktur halaman, mengambil tangkapan layar, dan dapat membaca log konsol dan jaringan halaman, penyimpanan situs, dialog, serta unduhan. Jika kamu mengetik atau mengklik di salah satu tab itu, Vixi diberi tahu bahwa kamu melakukannya, tetapi tidak apa yang kamu ketik. Vixi AI for Chrome menyembunyikan kolom kata sandi dan nilai yang tampak rahasia dari apa yang dibacanya (tangkapan layar tetap menampilkan apa yang ada di layar), tidak pernah membaca nilai cookie, dan menghapus header masuk serta token dari log jaringan. Apa yang dibacanya, beserta nama browser ini, hanya dikirim ke instans privatmu dan penyedia model AI, agar Vixi bisa melakukan apa yang kamu minta. Vixi tidak punya akses ke riwayat penjelajahanmu dan tidak melakukan apa pun saat dijeda."
+          "<b>Chrome milikmu sendiri.</b> Jika kamu membagikan Chrome atau komputermu dengan Vixi Cloud dari aplikasi desktop Vixi, Vixi hanya memakainya selama kamu membagikan dan hanya untuk tugas yang kamu berikan. Kamu bisa berhenti membagikan kapan saja dengan Berhenti di aplikasi, dan berbagi berhenti sendiri tak lama setelah kamu keluar dari aplikasi. Komputermu terhubung keluar ke instance pribadimu, yang hanya menerima akunmu. Di halaman tempat ia bekerja, Vixi membaca teks dan strukturnya serta mengambil tangkapan layar. Yang dibacanya hanya dikirim ke instance pribadimu dan ke penyedia model AI, agar Vixi bisa melakukan yang kamu minta. Setiap sesi dan tindakan dicatat di komputermu dan di instance-mu; teks yang diketik Vixi hanya dicatat panjangnya."
         ]
       },
       "use": {
@@ -13166,7 +13166,7 @@
           },
           {
             "q": "File apa saja yang bisa dibaca Vixi?",
-            "a": "PDF, slide, Google Dokumen, dan lainnya, dari Google Drive atau, dengan konektor komputer, dari folder yang kamu izinkan di laptopmu."
+            "a": "PDF, slide, Google Dokumen, dan lainnya, dari Google Drive atau, dengan aplikasi desktop Vixi, dari folder yang kamu izinkan di laptopmu."
           },
           {
             "q": "Apakah bisa dipakai dengan akun sekolahku?",

@@ -1127,7 +1127,7 @@
       "faqs": [
         {
           "q": "Z jakich sklepów i aplikacji może korzystać Vixi?",
-          "a": "Z każdego sklepu, z którego możesz korzystać w przeglądarce. Połącz Chrome lub Safari, a Vixi użyje kont, na których jesteś już zalogowany, albo zapisz login do sklepu w Połączeniach: Amazon, Walmart, Costco, Instacart, Uber Eats, Uber, Facebook Marketplace i wiele innych."
+          "a": "Z każdego sklepu, z którego możesz korzystać w przeglądarce. Udostępnij własne Chrome w aplikacji Vixi na komputer, a Vixi użyje kont, na których jesteś już zalogowany, albo zapisz login do sklepu w Połączeniach: Amazon, Walmart, Costco, Instacart, Uber Eats, Uber, Facebook Marketplace i wiele innych."
         },
         {
           "q": "Czy Vixi może negocjować ze sprzedawcami za mnie?",
@@ -9756,7 +9756,7 @@
           "<b>Mikrofon i mowa.</b> Przytrzymanie orba lub przycisku mikrofonu włącza nasłuch tylko na czas przytrzymania. Na iPhone mowa jest zamieniana na tekst za pomocą rozpoznawania mowy Apple, na Twoim urządzeniu, jeśli je ono obsługuje, a w przeciwnym razie przez Apple. W przeglądarce internetowej dyktowanie korzysta z usługi rozpoznawania mowy samej przeglądarki, prowadzonej przez jej producenta. Tekst Twojej wypowiedzi jest wysyłany do Vixi.",
           "<b>Face ID, Touch ID i klucze dostępu (passkeys).</b> Używane na Twoim urządzeniu do zatwierdzania płatności i wrażliwych działań. Nigdy nie otrzymujemy Twoich danych biometrycznych.",
           "<b>Obsługa komputera (aplikacja desktopowa).</b> Jeśli na to zezwolisz, Vixi może widzieć aplikacje na Twoim komputerze i nimi sterować. W tym celu odczytuje to, co jest na ekranie w tych aplikacjach, i może robić zrzuty ekranu, które trafiają do Twojego Vixi i dostawcy modelu AI, aby mógł zdecydować o następnym kroku. Możesz go zatrzymać w dowolnej chwili. Nie zezwalaj na aplikacje, które pokazują informacje, których nie chcesz wysyłać dostawcy AI.",
-          "<b>Rozszerzenie przeglądarki.</b> Jeśli dodasz Vixi AI for Chrome lub sterowanie Safari, Vixi używa Twojej przeglądarki tylko do zadań, które mu zlecisz, a Ty możesz go w każdej chwili wstrzymać lub odłączyć. Aby znaleźć właściwą kartę, odczytuje tytuły i adresy Twoich otwartych kart. W kartach, w których pracuje, odczytuje tekst i strukturę strony, robi zrzuty ekranu i może odczytywać dzienniki konsoli i sieci strony, pamięć witryny, okna dialogowe i pobrane pliki. Jeśli piszesz lub klikasz w jednej z tych kart, Vixi otrzymuje o tym informację, ale nie dowiaduje się, co wpisano. Vixi AI for Chrome ukrywa pola haseł i wartości wyglądające na sekrety w tym, co odczytuje (zrzut ekranu nadal pokazuje to, co jest na ekranie), nigdy nie odczytuje wartości plików cookie i usuwa z dzienników sieci nagłówki logowania oraz tokeny. To, co odczyta, oraz nazwa tej przeglądarki są wysyłane tylko do Twojej prywatnej instancji i dostawcy modelu AI, aby Vixi mógł zrobić to, o co prosisz. Nie ma dostępu do Twojej historii przeglądania i nic nie robi, gdy jest wstrzymany."
+          "<b>Twoje własne Chrome.</b> Jeśli udostępnisz swoje Chrome lub komputer Vixi Cloud w aplikacji Vixi na komputer, Vixi używa ich tylko podczas udostępniania i tylko do zadań, które mu dasz. Udostępnianie możesz zakończyć w każdej chwili przyciskiem Zatrzymaj w aplikacji, a kończy się ono samo wkrótce po zamknięciu aplikacji. Twój komputer łączy się na zewnątrz z Twoją prywatną instancją, która akceptuje tylko Twoje konto. Na stronach, na których pracuje, Vixi czyta tekst i strukturę oraz robi zrzuty ekranu. To, co czyta, trafia tylko do Twojej prywatnej instancji i do dostawcy modelu AI, aby Vixi mógł zrobić to, o co prosisz. Każda sesja i każde działanie są zapisywane w dzienniku na Twoim komputerze i w Twojej instancji; z tekstu wpisywanego przez Vixi zapisywana jest tylko długość."
         ]
       },
       "use": {
@@ -13166,7 +13166,7 @@
           },
           {
             "q": "Jakie pliki Vixi potrafi czytać?",
-            "a": "PDF-y, slajdy, Dokumenty Google i inne, z Dysku Google albo, z konektorem komputera, z folderów na laptopie, na które pozwolisz."
+            "a": "PDF-y, slajdy, Dokumenty Google i inne, z Dysku Google albo, z aplikacją Vixi na komputer, z folderów na laptopie, na które pozwolisz."
           },
           {
             "q": "Czy działa z moim kontem szkolnym?",

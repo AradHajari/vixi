@@ -1,11 +1,6 @@
 # Hermes website + web app — build from the repo root:  docker build -f apps/website/Dockerfile -t hermes-website .
 # One image for every environment: hostnames come from runtime env (HERMES_API_URL, HERMES_EDGE_URL, …), not build args.
 # Build stage runs on the builder's own platform: the output is platform-independent JS (no next/image, sharp stripped).
-# The Mac/Linux helper (hermes-node) wheel, served at /dl/ for /install/node.sh.
-FROM --platform=$BUILDPLATFORM python:3.12-alpine AS nodewheel
-COPY python/hermes_node /src
-RUN pip wheel --no-deps --no-cache-dir /src -w /out
-
 # Only what pnpm install reads: the lockfile, workspace config and every package.json. This stage re-runs on any change,
 # but its output is byte-identical unless a manifest changed, so the install layer below stays cached for source edits.
 FROM --platform=$BUILDPLATFORM alpine:3.22 AS manifests
@@ -21,11 +16,9 @@ ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=manifests /repo/ ./
 # Cache mounts (scripts/ship): the pnpm store and Next's build cache survive across builds, so small changes rebuild fast.
 RUN --mount=type=cache,id=pnpm-store,target=/root/.local/share/pnpm/store \
-    pnpm install --frozen-lockfile --filter @hermes/website... --filter @hermes/browser-extension...
+    pnpm install --frozen-lockfile --filter @hermes/website...
 # Sources last: node_modules is dockerignored, so this does not touch the installed tree.
 COPY . .
-RUN pnpm --filter @hermes/browser-extension build
-COPY --from=nodewheel /out/ apps/website/public/dl/
 RUN --mount=type=cache,id=next-cache-website,target=/repo/apps/website/.next/cache \
     pnpm --filter @hermes/website build
 

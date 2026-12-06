@@ -28,7 +28,7 @@ export default function DocsDownloads() {
         ]} />
       </Sec>
       <Sec page={P} id="extension">
-        <p>There is no Vixi browser extension. Vixi drives a real browser of its own, and on your computer it can also work in your own Chrome, Brave or Edge, where you are signed in, when you allow it. See <Link href="/docs/your-browser">Your own browser</Link> and the <Link href="/docs/user-guide/features/browser">browser reference</Link>.</p>
+        <p>There is no Vixi browser extension. Vixi drives a real browser of its own, and on your computer it can also work in your own Chrome, Brave or Edge, where you are signed in, when you allow it. A Cloud Vixi can use your Chrome while you share it from the Vixi desktop app. See <Link href="/docs/your-browser">Your own browser</Link> and the <Link href="/docs/user-guide/features/browser">browser reference</Link>.</p>
       </Sec>
       <Sec page={P} id="cli">
         <p>Vixi also runs in a terminal. The command-line install puts Vixi on this computer, with the <code>hermes</code> command. On macOS, Linux or WSL:</p>

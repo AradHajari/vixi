@@ -20,11 +20,8 @@ apps/mobile/**
 apps/admin/**
 !apps/admin/package.json
 apps/website/e2e
-# python: only hermes_node (built into the wheel served at /files)
+# python: nothing in it is part of the web image
 python/**
-!python/hermes_node
-!python/hermes_node/**
-python/hermes_node/tests
 **/__pycache__
 **/.venv
 # not part of the web image (apps/macos alone is ~800 MB of build output, which made every remote build upload 500+ MB)

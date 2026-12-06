@@ -1127,7 +1127,7 @@
       "faqs": [
         {
           "q": "Vilka butiker och appar kan Vixi använda?",
-          "a": "Alla butiker du kan använda i en webbläsare. Koppla Chrome eller Safari så använder Vixi kontona du redan är inloggad på, eller spara en butiksinloggning i Kopplingar: Amazon, Walmart, Costco, Instacart, Uber Eats, Uber, Facebook Marketplace och många fler."
+          "a": "Alla butiker du kan använda i en webbläsare. Dela din egen Chrome från Vixis skrivbordsapp så använder Vixi kontona du redan är inloggad på, eller spara en butiksinloggning i Kopplingar: Amazon, Walmart, Costco, Instacart, Uber Eats, Uber, Facebook Marketplace och många fler."
         },
         {
           "q": "Kan Vixi förhandla med säljare åt mig?",
@@ -9756,7 +9756,7 @@
           "<b>Mikrofon och tal.</b> När du håller in orben eller mikrofonknappen lyssnar appen bara så länge du håller in den. På iPhone omvandlas tal till text med Apples taligenkänning, på din enhet om den stöder det och annars av Apple. I en webbläsare använder dikteringen webbläsarens egen taltjänst, som drivs av webbläsarens tillverkare. Texten av det du sa skickas till Vixi.",
           "<b>Face ID, Touch ID och passkeys.</b> Används på din enhet för att godkänna betalningar och känsliga åtgärder. Vi tar aldrig emot dina biometriska uppgifter.",
           "<b>Datoranvändning (datorappen).</b> Om du tillåter det kan Vixi se och styra appar på din dator. För att göra det läser den vad som visas på skärmen i de apparna och kan ta skärmbilder, som skickas till din Vixi och till AI-modellleverantören så att den kan avgöra nästa steg. Du kan stoppa det när som helst. Tillåt inte appar som visar information du inte vill ska skickas till en AI-leverantör.",
-          "<b>Webbläsartillägg.</b> Om du lägger till Vixi AI for Chrome eller Safari-styrning använder Vixi din webbläsare bara för uppgifter du ger den, och du kan pausa eller koppla från den när som helst. För att hitta rätt flik läser den titlarna och adresserna på dina öppna flikar. I de flikar den arbetar i läser den sidans text och struktur, tar skärmbilder och kan läsa sidans konsol- och nätverksloggar, webbplatsens lagring, dialogrutor och nedladdningar. Om du skriver eller klickar i någon av de flikarna får Vixi veta att du gjorde det, men inte vad du skrev. Vixi AI for Chrome döljer lösenordsfält och värden som ser hemliga ut i det den läser (en skärmbild visar ändå det som syns på skärmen), läser aldrig cookievärden och tar bort inloggningsrubriker och token från nätverksloggarna. Det den läser, och den här webbläsarens namn, skickas bara till din privata instans och till AI-modellleverantören, så att Vixi kan göra det du bad om. Den har ingen åtkomst till din webbhistorik och gör ingenting medan den är pausad."
+          "<b>Din egen Chrome.</b> Om du delar din Chrome eller din dator med ditt Vixi Cloud från Vixis skrivbordsapp använder Vixi den bara medan du delar och bara för uppgifter du ger den. Du kan sluta dela när som helst med Stoppa i appen, och delningen slutar av sig själv strax efter att du avslutar appen. Din dator ansluter utåt till din privata instans, som bara accepterar ditt konto. På sidorna den arbetar på läser Vixi texten och strukturen och tar skärmbilder. Det den läser skickas bara till din privata instans och till leverantören av AI-modellen, så att Vixi kan göra det du bad om. Varje session och åtgärd loggas på din dator och i din instans; text som Vixi skriver loggas bara som sin längd."
         ]
       },
       "use": {
@@ -13166,7 +13166,7 @@
           },
           {
             "q": "Vilka filer kan Vixi läsa?",
-            "a": "PDF:er, bilder, Google Dokument och mer, från Google Drive eller, med datorkopplingen, från mappar du tillåter på laptopen."
+            "a": "PDF:er, bilder, Google Dokument och mer, från Google Drive eller, med Vixis skrivbordsapp, från mappar du tillåter på laptopen."
           },
           {
             "q": "Fungerar det med mitt skolkonto?",

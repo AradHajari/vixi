@@ -1127,7 +1127,7 @@
       "faqs": [
         {
           "q": "Vixi hangi mağazaları ve uygulamaları kullanabilir?",
-          "a": "Tarayıcıda kullanabildiğiniz her mağazayı. Chrome veya Safari’yi bağlayın, Vixi zaten oturum açtığınız hesapları kullansın ya da Bağlantılar’a bir mağaza girişi kaydedin: Amazon, Walmart, Costco, Instacart, Uber Eats, Uber, Facebook Marketplace ve çok daha fazlası."
+          "a": "Tarayıcıda kullanabildiğiniz her mağazayı. Kendi Chrome’unuzu Vixi masaüstü uygulamasından paylaşın, Vixi zaten oturum açtığınız hesapları kullansın ya da Bağlantılar’a bir mağaza girişi kaydedin: Amazon, Walmart, Costco, Instacart, Uber Eats, Uber, Facebook Marketplace ve çok daha fazlası."
         },
         {
           "q": "Vixi benim yerime satıcılarla pazarlık yapabilir mi?",
@@ -9756,7 +9756,7 @@
           "<b>Mikrofon ve konuşma.</b> Küreyi veya mikrofon düğmesini basılı tuttuğunuzda yalnızca basılı tuttuğunuz süre boyunca dinlenir. iPhone’da konuşma, Apple’ın konuşma tanıma özelliğiyle metne dönüştürülür; cihazınız destekliyorsa cihazınızda, desteklemiyorsa Apple tarafından. Bir web tarayıcısında dikte, tarayıcı üreticisi tarafından işletilen tarayıcınızın kendi konuşma hizmetini kullanır. Söylediklerinizin metni Vixi’ye gönderilir.",
           "<b>Face ID, Touch ID ve geçiş anahtarları.</b> Ödemeleri ve hassas işlemleri onaylamak için cihazınızda kullanılır. Biyometrik verilerinizi asla almayız.",
           "<b>Bilgisayar kullanımı (masaüstü uygulaması).</b> İzin verirseniz Vixi, bilgisayarınızdaki uygulamaları görebilir ve kullanabilir. Bunu yapmak için bu uygulamalarda ekranda olanı okur ve ekran görüntüleri alabilir; bunlar, sonraki adıma karar verebilmesi için Vixi’nize ve yapay zekâ model sağlayıcısına gider. İstediğiniz zaman durdurabilirsiniz. Bir yapay zekâ sağlayıcısına gönderilmesini istemediğiniz bilgileri gösteren uygulamalara izin vermeyin.",
-          "<b>Tarayıcı uzantısı.</b> Vixi AI for Chrome’u veya Safari denetimini eklerseniz Vixi, tarayıcınızı yalnızca ona verdiğiniz görevler için kullanır ve onu istediğiniz zaman duraklatabilir veya bağlantısını kesebilirsiniz. Doğru sekmeyi bulmak için açık sekmelerinizin başlıklarını ve adreslerini okur. Çalıştığı sekmelerde sayfanın metnini ve yapısını okur, ekran görüntüsü alır ve sayfanın konsol ve ağ kayıtlarını, site depolamasını, iletişim kutularını ve indirmelerini okuyabilir. Bu sekmelerden birinde yazarsanız veya tıklarsanız Vixi bunu yaptığınızı öğrenir, ancak ne yazdığınızı öğrenmez. Vixi AI for Chrome, okuduklarında parola alanlarını ve gizli bilgiye benzeyen değerleri gizler (ekran görüntüsü yine de ekranda olanı gösterir), çerez değerlerini asla okumaz ve oturum açma başlıklarını ve token’ları ağ kayıtlarından çıkarır. Okudukları ve bu tarayıcının adı, Vixi’nin istediğinizi yapabilmesi için yalnızca özel örneğinize ve yapay zekâ model sağlayıcısına gönderilir. Tarama geçmişinize erişimi yoktur ve duraklatıldığında hiçbir şey yapmaz."
+          "<b>Kendi Chrome’unuz.</b> Chrome’unuzu ya da bilgisayarınızı Vixi masaüstü uygulamasından Vixi Cloud’unuzla paylaşırsanız, Vixi onu yalnızca siz paylaşırken ve yalnızca verdiğiniz görevler için kullanır. Paylaşımı uygulamadaki Durdur ile istediğiniz an bitirebilirsiniz; uygulamadan çıktıktan kısa süre sonra paylaşım kendiliğinden de biter. Bilgisayarınız dışarıya, yalnızca hesabınızı kabul eden özel örneğinize bağlanır. Vixi çalıştığı sayfalarda metni ve yapıyı okur ve ekran görüntüsü alır. Okuduğu şey yalnızca özel örneğinize ve yapay zekâ modeli sağlayıcısına gönderilir; böylece Vixi istediğinizi yapabilir. Her oturum ve her işlem bilgisayarınızda ve örneğinizde günlüğe kaydedilir; Vixi’nin yazdığı metnin yalnızca uzunluğu kaydedilir."
         ]
       },
       "use": {
@@ -13166,7 +13166,7 @@
           },
           {
             "q": "Vixi hangi dosyaları okuyabilir?",
-            "a": "PDF’ler, slaytlar, Google Dokümanlar ve daha fazlası; Google Drive’dan ya da bilgisayar bağlayıcısıyla dizüstünüzde izin verdiğiniz klasörlerden."
+            "a": "PDF’ler, slaytlar, Google Dokümanlar ve daha fazlası; Google Drive’dan ya da Vixi masaüstü uygulamasıyla dizüstünüzde izin verdiğiniz klasörlerden."
           },
           {
             "q": "Okul hesabımla çalışır mı?",
