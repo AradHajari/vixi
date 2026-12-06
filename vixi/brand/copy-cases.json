@@ -90,5 +90,33 @@
     ],
     "kept": ["Nous Portal", "Nous Research", "Sign in to Nous Portal first", "Nous Research Hermes 3 & 4 models",
              "the hermes_cli package", "s6-setuidgid hermes", "/opt/hermes/bin/hermes", "hermes"]
+  },
+  "dashboard": {
+    "_comment": [
+      "Backend prose the dashboard API serves (vixi/backend/dashboard_copy.py: groups all, python and dashboard),",
+      "checked by tests/vixi_brand/test_dashboard_api_copy.py. 'kept_names': [the record's own names, text, expected]:",
+      "a plugin's title or maintainer that holds a brand word is a proper name and its own prose keeps it."
+    ],
+    "renamed": [
+      ["Talk to Hermes from a Nintendo 3DS.", "Talk to Vixi from a Nintendo 3DS."],
+      ["Exact Firecrawl tool-gateway origin override for Nous Subscribers only (optional)",
+       "Exact Firecrawl tool-gateway origin override for Nous Portal subscribers only (optional)"],
+      ["Supports direct API keys and the managed Nous tool gateway.",
+       "Supports direct API keys and the managed Nous Portal tool gateway."],
+      ["It is not affiliated with or endorsed by Microsoft or Nous Research.",
+       "It is not affiliated with or endorsed by Microsoft or Vixi AI."],
+      ["A Hermes Labs plugin: built by Nous Research, not supported.",
+       "An upstream Labs plugin, not built or supported by Vixi AI."],
+      ["Hermes Index", "Skills Index"]
+    ],
+    "kept": ["Nous Portal", "default Nous-Girl VRM", "the Nous Atelier theme"],
+    "kept_names": [
+      [["Hermes Gazette"], "The Hermes Gazette — a daily newspaper for your Hermes agent.",
+       "The Hermes Gazette — a daily newspaper for your Vixi agent."],
+      [["Hermes Agentic SOC"], "Hermes Agentic SOC turns Hermes into a security analyst.",
+       "Hermes Agentic SOC turns Vixi into a security analyst."],
+      [["Hermes Monitor contributors (independent of Nous Research)", "Hermes Monitor"],
+       "Hermes Monitor shows Hermes worker health.", "Hermes Monitor shows Vixi worker health."]
+    ]
   }
 }

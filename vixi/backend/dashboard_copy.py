@@ -18,6 +18,7 @@ its ``nous.guest`` config field.
 from __future__ import annotations
 
 import json
+import re
 from typing import Any, Callable
 
 from vixi.backend.brand import rebrand_text
@@ -35,29 +36,48 @@ HIDDEN_ENV_VARS = frozenset({"HERMES_ANON_API_SECRET"})
 HIDDEN_CONFIG_FIELDS = frozenset({"nous.guest"})
 
 
-def dashboard_text(text: str) -> str:
-    return rebrand_text(text, scopes=_SCOPES)
+# Keys whose values name the record they sit in (a plugin's title, its maintainer). A name that holds a brand
+# word is a proper name: the record's own prose keeps it as published, so "The Hermes Gazette" stays under a
+# "Hermes Gazette" title while "your Hermes agent" in the same text still becomes "your Vixi agent".
+NAME_KEYS = ("title", "display_name", "name", "maintainer")
+_BRAND_WORD = re.compile(r"Hermes|Nous")
 
 
-def brand_prose(value: Any, key: str = "", *, skip: tuple[str, ...] = ()) -> Any:
+def record_names(record: dict) -> tuple[str, ...]:
+    """The proper names a record gives itself that carry a brand word, longest first."""
+    names = {v.strip() for k in NAME_KEYS if isinstance(v := record.get(k), str) and _BRAND_WORD.search(v)}
+    return tuple(sorted((n for n in names if n), key=len, reverse=True))
+
+
+def dashboard_text(text: str, keep: tuple[str, ...] = ()) -> str:
+    """Brand one piece of dashboard prose; each name in ``keep`` is left exactly as written."""
+    if not keep or not any(name in text for name in keep):
+        return rebrand_text(text, scopes=_SCOPES)
+    names = sorted(keep, key=len, reverse=True)  # "Hermes Gazette Pro" before "Hermes Gazette"
+    parts = re.split("(" + "|".join(map(re.escape, names)) + ")", text)
+    return "".join(part if i % 2 else rebrand_text(part, scopes=_SCOPES) for i, part in enumerate(parts))
+
+
+def brand_prose(value: Any, key: str = "", *, skip: tuple[str, ...] = (), keep: tuple[str, ...] = ()) -> Any:
     """``value`` with every prose field branded (except keys in ``skip``), in place for containers; keys are
-    never touched."""
+    never touched, and a record's own proper names (``record_names``) are kept in its prose and below it."""
     if isinstance(value, dict):
+        keep = tuple(dict.fromkeys(record_names(value) + keep))
         for k, item in value.items():
             if k in skip:
                 continue
             if isinstance(item, str):
                 if k in PROSE_KEYS:
-                    value[k] = dashboard_text(item)
+                    value[k] = dashboard_text(item, keep)
             else:
-                brand_prose(item, k, skip=skip)
+                brand_prose(item, k, skip=skip, keep=keep)
     elif isinstance(value, list):
         for i, item in enumerate(value):
             if isinstance(item, str):
                 if key in PROSE_KEYS:
-                    value[i] = dashboard_text(item)
+                    value[i] = dashboard_text(item, keep)
             else:
-                brand_prose(item, key, skip=skip)
+                brand_prose(item, key, skip=skip, keep=keep)
     return value
 
 
@@ -85,8 +105,9 @@ def _plugin_catalog(data: Any) -> Any:
         if not isinstance(summary, str):
             continue
         head = f"{entry.get('name')} ({entry.get('tier')}, maintained by {entry.get('maintainer')})"
-        entry["capability_summary"] = (head + dashboard_text(summary[len(head):]) if summary.startswith(head)
-                                       else dashboard_text(summary))
+        keep = record_names(entry)
+        entry["capability_summary"] = (head + dashboard_text(summary[len(head):], keep) if summary.startswith(head)
+                                       else dashboard_text(summary, keep))
     return brand_prose(data, skip=("capability_summary",))
 
 
