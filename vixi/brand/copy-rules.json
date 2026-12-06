@@ -21,6 +21,37 @@
   },
   "groups": [
     {
+      "name": "third-party",
+      "scope": "third-party",
+      "_comment": "Copy that says what a third party does with the user's money or data (the terminal UI's /billing, /topup and /subscription, which are the Nous Portal's: its card consent, credits and balance; the Nous diagnostics upload's notice): the party stays named, as the Nous Portal, so the product rename never claims Vixi charges a card or holds an upload. Applied instead of the Nous renames, only to the literals under third_party_copy.keys.",
+      "rules": [
+        [
+          "\\bNous Research\\b",
+          "Nous Portal"
+        ],
+        [
+          "\\bthe portal's Hermes Agent page\\b",
+          "the Nous Portal"
+        ],
+        [
+          "\\bNous portal\\b",
+          "Nous Portal"
+        ],
+        [
+          "\\bNous-internal\\b",
+          "Nous Portal's internal"
+        ],
+        [
+          "\\bNous-(?=\\w)(?!Portal\\b)",
+          "Nous-Portal-"
+        ],
+        [
+          "(?<![\\w-])Nous(?![\\w-]| Portal\\b)",
+          "Nous Portal"
+        ]
+      ]
+    },
+    {
       "name": "links",
       "scope": "python",
       "_comment": "Python copy (catalogs, prompts, tool text). Same target as the renderer's docs rewrite (services.ts VIXI_URL_REWRITES; brand-transform.test.mjs checks).",
@@ -369,6 +400,22 @@
       ]
     }
   ],
+  "third_party_copy": {
+    "_comment": "Property paths (suffixes of the object keys enclosing a literal) whose copy names a third party's handling of money or data: the renderer and terminal UI brand them with the third-party group, the groups scoped 'all' and none of the Nous renames (vixi/desktop/brand-transform.mjs).",
+    "keys": [
+      "sendDiagnostics.title",
+      "sendDiagnostics.privacyNotice",
+      "billing.confirm.authorization",
+      "billing.autoReload.authorization",
+      "billing.common.remoteSpendingOff",
+      "libText.billingDialog.nousTitle",
+      "libText.billingDialog.nousDetail",
+      "session.usage.nousBalanceTitle",
+      "subscription.notLoggedIn",
+      "subscription.overview.noPortalUrl",
+      "topup.notLoggedIn"
+    ]
+  },
   "catalog_official": {
     "_comment": [
       "Catalog entries that are part of the product's own ecosystem: a plugin's tier (official, bundled), a skill's",

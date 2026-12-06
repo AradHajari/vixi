@@ -16,6 +16,7 @@ import path from 'node:path'
 import { after, before, describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
+import { isThirdPartyCopy } from '../desktop/brand-transform.mjs'
 import { brandTuiSource, isTuiBrandedSource, replaceBannerArt } from './esbuild-plugin.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
@@ -40,7 +41,8 @@ function literals(code) {
   const visit = node => {
     if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateHead(node) ||
         ts.isTemplateMiddle(node) || ts.isTemplateTail(node)) {
-      out.push(node.text)
+      // Copy about the Nous Portal's billing (copy-rules.json third_party_copy) names it as such.
+      out.push(isThirdPartyCopy(node, ts) ? node.text.replace(/\bNous[- ]Portal\b/g, '') : node.text)
     }
     ts.forEachChild(node, visit)
   }

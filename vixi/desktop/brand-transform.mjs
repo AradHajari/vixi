@@ -38,6 +38,27 @@ export const TUI_RULE_GROUPS = groupsFor(['all', 'renderer', 'tui'])
  *  and desktop.log line, apps/desktop/electron/desktop-log-line.ts). */
 export const ELECTRON_MAIN_RULE_GROUPS = groupsFor(['all', 'renderer', 'logs'])
 
+/** Literals that say what a third party does with the user's money or data (copy-rules.json `third_party_copy`):
+ *  they keep naming that party (the Nous Portal), so they get the third-party group and the shared 'all' groups,
+ *  never the Nous renames. */
+const THIRD_PARTY_KEYS = RULE_SET.third_party_copy.keys
+const THIRD_PARTY_GROUPS = groupsFor(['third-party', 'all'])
+
+/** The dotted object-key path enclosing a literal (`sendDiagnostics.privacyNotice`). */
+function propertyPath(node, t) {
+  const names = []
+  for (let at = node.parent; at; at = at.parent) {
+    if (t.isPropertyAssignment(at) && (t.isIdentifier(at.name) || t.isStringLiteral(at.name))) names.unshift(at.name.text)
+  }
+  return names.join('.')
+}
+
+/** Whether a literal node sits under a `third_party_copy` key (TypeScript's own `t` module, as the AST's). */
+export function isThirdPartyCopy(node, t) {
+  const path = propertyPath(node, t)
+  return THIRD_PARTY_KEYS.some(key => path === key || path.endsWith(`.${key}`))
+}
+
 const rulesOf = name => RULE_GROUPS.find(group => group.name === name)?.rules ?? []
 /** Hermes → Vixi (shared with Python). */
 export const BRAND_RULES = rulesOf('product')
@@ -158,7 +179,8 @@ export function rebrandSource(code, fileName, fromDir = process.cwd(), groups = 
     }
     if (span && span[1] > span[0]) {
       const raw = code.slice(span[0], span[1])
-      const next = node.kind === t.SyntaxKind.JsxText ? rebrandText(raw, groups) : rebrandRaw(raw, groups)
+      const use = node.kind !== t.SyntaxKind.JsxText && isThirdPartyCopy(node, t) ? THIRD_PARTY_GROUPS : groups
+      const next = node.kind === t.SyntaxKind.JsxText ? rebrandText(raw, use) : rebrandRaw(raw, use)
       if (next !== raw) edits.push([span[0], span[1], next])
     }
     t.forEachChild(node, visit)

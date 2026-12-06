@@ -82,7 +82,7 @@ describe('Electron main log rules', () => {
 
 describe('shared rule file', () => {
   it('scopes every group', () => {
-    for (const group of ruleSet.groups) assert.ok(['all', 'renderer', 'tui', 'python', 'dashboard', 'logs'].includes(group.scope), group.name)
+    for (const group of ruleSet.groups) assert.ok(['all', 'renderer', 'tui', 'python', 'dashboard', 'logs', 'third-party'].includes(group.scope), group.name)
   })
 
   it("points Python's docs links where the renderer's go", () => {
@@ -174,5 +174,31 @@ describe('isBrandedSource', () => {
     assert.ok(!isBrandedSource('/r/apps/desktop/src/test/fixture.tsx'))
     assert.ok(!isBrandedSource('/r/node_modules/foo/apps/desktop/src/a.ts'))
     assert.ok(!isBrandedSource('/r/apps/desktop/src/styles.css'))
+  })
+})
+
+describe('third-party copy (copy-rules.json third_party_copy)', () => {
+  // `{ a: { b: 'text' } }` for the key path `a.b`, inside an exported object like the locale files.
+  const source = (key, text) =>
+    `export const en = ${key.split('.').reduceRight((inner, name) => `{ ${name}: ${inner} }`, JSON.stringify(text))}\n`
+
+  it('keeps naming the Nous Portal where it charges a card or holds an upload, in the renderer and the terminal UI', () => {
+    for (const [key, text, expected] of cases.third_party.renamed) {
+      for (const groups of [RULE_GROUPS, TUI_RULE_GROUPS]) {
+        const code = source(key, text)
+        assert.equal(rebrandSource(code, 'x.ts', appDir, groups) ?? code, source(key, expected), key)
+      }
+    }
+  })
+
+  it('leaves every other key to the usual renames', () => {
+    for (const [key, text, expected] of cases.third_party.outside) {
+      assert.equal(run(source(key, text), 'x.ts'), source(key, expected), key)
+    }
+  })
+
+  it('reaches template literals under a key', () => {
+    const code = 'export const en = { billing: { autoReload: { authorization: (card) => `allow Nous Research to charge ${card}` } } }'
+    assert.match(rebrandSource(code, 'x.ts', appDir, TUI_RULE_GROUPS), /allow Nous Portal to charge \$\{card\}/)
   })
 })
