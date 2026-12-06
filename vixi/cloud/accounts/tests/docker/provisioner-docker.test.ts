@@ -79,6 +79,7 @@ describe("provisioner on real Docker", () => {
     expect(info.HostConfig.NanoCpus).toBe(5e8);
     expect(info.HostConfig.PidsLimit).toBe(128);
     expect(info.HostConfig.CapDrop).toEqual(expect.arrayContaining(["NET_RAW", "MKNOD"]));
+    expect(info.HostConfig.SecurityOpt).toEqual(["no-new-privileges:true"]);
     expect(info.HostConfig.RestartPolicy?.Name).toBe("unless-stopped");
     expect(Object.keys(info.HostConfig.PortBindings ?? {})).toHaveLength(0);
     expect(Object.keys(info.NetworkSettings.Ports ?? {}).filter((p) => (info.NetworkSettings.Ports?.[p] ?? []).length > 0)).toHaveLength(0);

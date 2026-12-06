@@ -48,7 +48,7 @@ const webSchema = sharedSchema.extend({
   LITELLM_URL: z.string().url().default("http://litellm:4000"),
   LITELLM_MASTER_KEY: z.string().min(8),
   /** Public OpenAI-compatible model endpoint for desktop agents, e.g. https://models.tavix.dev/v1. */
-  VIXI_MODELS_PUBLIC_URL: z.string().url().optional(),
+  VIXI_MODELS_PUBLIC_URL: optional.pipe(z.string().url().optional()),
   /** Universal Links: Apple developer team id (apple-app-site-association). */
   APPLE_TEAM_ID: optional,
   /** App Links: release signing certificate SHA-256, "AA:BB:…", comma-separated (assetlinks.json). */
@@ -83,8 +83,8 @@ const provisionerSchema = sharedSchema.extend({
   /** Traefik network the agents share with the edge (for the router's service URL). */
   VIXI_SABLIER_URL_FOR_TRAEFIK: z.string().url().default("http://sablier:10000"),
   VIXI_AGENT_SESSION_DURATION: z.string().default("30m"),
-  /** Subnet of the agents network; agents trust X-Forwarded-* only from it. */
-  VIXI_AGENT_TRUSTED_PROXY_CIDR: z.string().default("172.30.0.0/24"),
+  /** The edge's address on the agents network; agents trust X-Forwarded-* only from it. */
+  VIXI_AGENT_TRUSTED_PROXY_CIDR: z.string().default("172.30.0.2/32"),
   /** Optional CA bundle path on the Docker host, mounted into agents (dev TLS). */
   VIXI_AGENT_CA_BUNDLE_HOST_PATH: optional,
   /** Extra hosts for agents, "name:ip,name:ip" (dev: issuer host to the edge). */

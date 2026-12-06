@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Notice } from "@/components/form-bits";
 import { AuthShell } from "@/components/shells";
 import { enabledSocialProviders } from "@/lib/auth";
 import { safeNext } from "@/lib/session";
@@ -25,6 +26,11 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
       title="Sign in"
       subtitle={forApp ? "Sign in to continue to your Vixi." : "Welcome back. Sign in to open your Vixi."}
     >
+      {params.error === "link_expired" ? (
+        <div className="mb-5">
+          <Notice kind="error">That sign-in link has expired or was already used. Sign in to continue.</Notice>
+        </div>
+      ) : null}
       <SignInForm next={safeNext(params.next)} google={social.google} apple={social.apple} signUpHref={signUpHref(params)} />
     </AuthShell>
   );

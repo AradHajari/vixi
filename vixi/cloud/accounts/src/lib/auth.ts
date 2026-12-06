@@ -111,7 +111,8 @@ function createAuth() {
       },
     },
     plugins: [
-      jwt({ disableSettingJwtHeader: true }),
+      // ES256: upstream's self-hosted OIDC verifier (which agents use) accepts RS*/ES* only, not EdDSA.
+      jwt({ disableSettingJwtHeader: true, jwks: { keyPairConfig: { alg: "ES256" } } }),
       oauthProvider({
         loginPage: "/sign-in",
         consentPage: "/consent",

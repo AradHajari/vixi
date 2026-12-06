@@ -14,12 +14,12 @@ export function hashOAuthToken(token: string): string {
 }
 
 /**
- * Clients whose opaque access tokens the Vixi API accepts. The mobile app signs in without a
- * `resource`, so its tokens are opaque. `vixi-desktop` asks for the API resource and gets JWTs
- * (verified in src/lib/api.ts). `vixi-agent` tokens belong to an agent's own sign-in and never
- * reach the Vixi API.
+ * Clients whose opaque access tokens the Vixi API accepts: the apps. Without a `resource` on the
+ * authorize and token requests their access tokens are opaque; with `resource=<origin>/api` they
+ * are JWTs for that audience (verified in src/lib/api.ts). Either works. `vixi-agent` tokens
+ * belong to an agent's own sign-in and never unlock the Vixi API.
  */
-export const OPAQUE_TOKEN_CLIENTS: ReadonlySet<string> = new Set(["vixi-mobile"]);
+export const OPAQUE_TOKEN_CLIENTS: ReadonlySet<string> = new Set(["vixi-mobile", "vixi-desktop"]);
 
 /**
  * The user id an opaque access token was issued to, or null when the token is unknown, expired,

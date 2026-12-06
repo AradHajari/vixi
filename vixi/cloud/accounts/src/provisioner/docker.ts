@@ -114,6 +114,7 @@ export class DockerRuntime implements ContainerRuntime {
           Binds: hc.binds,
           ExtraHosts: hc.extraHosts,
           CapDrop: hc.capDrop,
+          SecurityOpt: hc.securityOpt,
           LogConfig: { Type: "json-file", Config: { "max-size": "10m", "max-file": "3" } },
           // No published ports: the edge reaches the agent over the agents network only.
           PortBindings: {},

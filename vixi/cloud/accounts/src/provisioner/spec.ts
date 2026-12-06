@@ -67,6 +67,7 @@ export interface ContainerSpec {
     binds: string[];
     extraHosts: string[];
     capDrop: string[];
+    securityOpt: string[];
   };
   network: string;
   healthcheck: { test: string[]; intervalNs: number; timeoutNs: number; retries: number; startPeriodNs: number };
@@ -163,6 +164,8 @@ export function buildContainerSpec(input: SpecInput, s: SpecSettings): Container
       binds,
       extraHosts: [...s.extraHosts].sort(),
       capDrop: ["NET_RAW", "MKNOD", "AUDIT_WRITE"],
+      // s6 starts as root and drops to the hermes user; nothing may regain privileges after that.
+      securityOpt: ["no-new-privileges:true"],
     },
     network: s.network,
     healthcheck: {

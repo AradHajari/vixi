@@ -69,6 +69,7 @@ describe("container spec", () => {
     expect(spec.hostConfig.nanoCpus).toBe(1e9);
     expect(spec.hostConfig.pidsLimit).toBe(512);
     expect(spec.hostConfig.capDrop).toContain("NET_RAW");
+    expect(spec.hostConfig.securityOpt).toEqual(["no-new-privileges:true"]);
     expect(spec.hostConfig.restartPolicy).toBe("unless-stopped");
     expect(spec).not.toHaveProperty("ports");
     expect(spec.hostConfig.runtime).toBeUndefined();

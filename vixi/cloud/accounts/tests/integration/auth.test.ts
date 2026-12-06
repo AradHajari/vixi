@@ -1,4 +1,4 @@
-import { decodeJwt } from "jose";
+import { decodeJwt, decodeProtectedHeader } from "jose";
 import { beforeEach, describe, expect, it } from "vitest";
 import { POST as modelAccess } from "@/app/api/me/model-access/route";
 import { POST as rotateModelAccess } from "@/app/api/me/model-access/rotate/route";
@@ -29,12 +29,12 @@ async function giveConsent(browser: Browser, consentUrl: URL): Promise<URL> {
   return new URL(((await consent.json()) as { url: string }).url);
 }
 
-async function desktopToken(browser: Browser, port: number, expectConsent = true) {
+async function desktopToken(browser: Browser, port: number, expectConsent = true, withResource = true) {
   const redirect = `http://127.0.0.1:${port}/callback`;
   const { verifier, challenge } = pkce();
-  const resource = `${new URL(BASE).origin}/api`;
+  const resource: Record<string, string> = withResource ? { resource: `${new URL(BASE).origin}/api` } : {};
   const auth = await browser.fetch(
-    authorizeUrl({ client_id: "vixi-desktop", redirect_uri: redirect, scope: "openid profile email offline_access", code_challenge: challenge, resource }),
+    authorizeUrl({ client_id: "vixi-desktop", redirect_uri: redirect, scope: "openid profile email offline_access", code_challenge: challenge, ...resource }),
   );
   expect(auth.status).toBe(302);
   const first = new URL(auth.headers.get("location") ?? "", BASE);
@@ -43,7 +43,7 @@ async function desktopToken(browser: Browser, port: number, expectConsent = true
   const back = expectConsent ? await giveConsent(browser, first) : first;
   expect(back.origin + back.pathname).toBe(redirect);
   const code = back.searchParams.get("code") ?? "";
-  const tok = await exchange(browser, { code, redirect_uri: redirect, client_id: "vixi-desktop", code_verifier: verifier, resource });
+  const tok = await exchange(browser, { code, redirect_uri: redirect, client_id: "vixi-desktop", code_verifier: verifier, ...resource });
   expect(tok.status).toBe(200);
   return tok.body;
 }
@@ -143,6 +143,8 @@ describe("OIDC issuer", () => {
     expect(idToken.sub).toBe(userId);
     expect(idToken.iss).toBe(`${new URL(BASE).origin}/api/auth`);
     expect(idToken.aud).toBe("vixi-agent");
+    // Upstream's verifier accepts RS*/ES* only.
+    expect(decodeProtectedHeader(tok.body.id_token ?? "").alg).toBe("ES256");
     expect(tok.body.refresh_token).toBeTruthy();
 
     // A slug that is not a live instance is refused, as is a look-alike host.
@@ -175,6 +177,14 @@ describe("desktop model access (vixi-desktop + /api/me/model-access)", () => {
     expect(claims.aud === `${new URL(BASE).origin}/api` || (Array.isArray(claims.aud) && claims.aud.includes(`${new URL(BASE).origin}/api`))).toBe(true);
     // Consent is remembered; a different loopback port still matches the registered redirect.
     await desktopToken(browser, 61234, false);
+  });
+
+  it("also accepts the desktop's opaque access token (no resource requested)", async () => {
+    const { browser } = await signUpVerified(h, "op@example.com");
+    const { access_token } = await desktopToken(browser, 50002, true, false);
+    expect((access_token ?? "").split(".")).toHaveLength(1);
+    const r = await modelAccess(new Request(`${BASE}/api/me/model-access`, { method: "POST", headers: { authorization: `Bearer ${access_token}` } }));
+    expect(r.status).toBe(200);
   });
 
   it("refuses non-loopback http and unregistered paths for the desktop client", async () => {
