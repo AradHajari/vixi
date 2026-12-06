@@ -13,11 +13,13 @@ Requests that reach the network run under the lock-free config scope of the prof
 from __future__ import annotations
 
 import logging
+from importlib import import_module
 from typing import Any, Callable, Optional
 
 from fastapi import APIRouter
 
-from . import account
+# By full name, like account.py (a safe worker must not read the top-level ``plugins`` package).
+account = import_module(f"{__package__}.account")
 
 logger = logging.getLogger(__name__)
 

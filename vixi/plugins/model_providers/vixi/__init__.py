@@ -14,12 +14,16 @@ Discovered beside upstream's bundled providers (``providers/__init__.py``, liste
 from __future__ import annotations
 
 import logging
+from importlib import import_module
 from typing import Any, Mapping
 
 from providers import register_provider
 from providers.base import ProviderProfile
 
-from . import account, services
+# By full name, like account.py: ``from . import x`` would also import the top-level ``plugins``
+# package, which a safe worker must not read.
+account = import_module(f"{__package__}.account")
+services = import_module(f"{__package__}.services")
 
 logger = logging.getLogger(__name__)
 

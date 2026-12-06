@@ -498,14 +498,21 @@ def _reset_foreground_exit_fence():
 
 
 @pytest.fixture(autouse=True)
-def _upstream_nous_guest_default(request, monkeypatch):
-    """Vixi ships ``nous.guest: false`` (no Nous free tier); upstream's tests are written against its
-    default, true, so they run with it. tests/vixi_provider/ and tests/vixi_brand/ keep the shipped default
-    (vixi/UPSTREAM-EDITS.md)."""
+def _upstream_nous_defaults(request, monkeypatch):
+    """Vixi ships ``nous.guest: false`` (no Nous free tier) and no shared-metrics endpoint (so send
+    consent sends nothing, connector correlation ids included); upstream's tests are written against
+    its defaults, so they run with them (the external network fence still applies). Every
+    ``tests/vixi_*`` directory keeps the shipped defaults (vixi/UPSTREAM-EDITS.md)."""
     if "/tests/vixi_" in str(request.node.path).replace("\\", "/"):
         return
     from hermes_cli.config_defaults import DEFAULT_CONFIG
+    from hermes_cli.observability import shared_metrics_send_config
+    upstream_endpoint = "https://telemetry.nousresearch.com/v1/telemetry"
     monkeypatch.setitem(DEFAULT_CONFIG["nous"], "guest", True)
+    monkeypatch.setitem(DEFAULT_CONFIG["telemetry"]["shared_metrics"], "endpoint", upstream_endpoint)
+    monkeypatch.setattr(shared_metrics_send_config, "DEFAULT_ENDPOINT", upstream_endpoint)
+    if request.module is not None and vars(request.module).get("DEFAULT_ENDPOINT") == "":  # imported by name
+        monkeypatch.setattr(request.module, "DEFAULT_ENDPOINT", upstream_endpoint)
 
 
 @pytest.fixture(autouse=True)
