@@ -180,7 +180,13 @@ export function rebrandSource(code, fileName, fromDir = process.cwd(), groups = 
     if (span && span[1] > span[0]) {
       const raw = code.slice(span[0], span[1])
       const use = node.kind !== t.SyntaxKind.JsxText && isThirdPartyCopy(node, t) ? THIRD_PARTY_GROUPS : groups
-      const next = node.kind === t.SyntaxKind.JsxText ? rebrandText(raw, use) : rebrandRaw(raw, use)
+      let next = node.kind === t.SyntaxKind.JsxText ? rebrandText(raw, use) : rebrandRaw(raw, use)
+      // A rule may insert the literal's own delimiter ("Nous Portal's" inside '...'): escape it, or the output is not
+      // valid source. The original literal holds no unescaped delimiter, so every unescaped one is new.
+      if (node.kind === t.SyntaxKind.StringLiteral) {
+        const quote = code[node.getStart(sf)]
+        next = next.replace(/\\[\s\S]|['"]/g, m => (m === quote ? `\\${quote}` : m))
+      }
       if (next !== raw) edits.push([span[0], span[1], next])
     }
     t.forEachChild(node, visit)

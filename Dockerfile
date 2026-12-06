@@ -314,6 +314,9 @@ RUN python3 -m pm.build_env --source /opt/hermes --python /usr/local/bin/python3
 FROM python_deps AS icons
 COPY scripts/generate_icons.py scripts/
 COPY assets/ assets/
+# Vixi icons (scripts/generate_icons.py loads vixi/brand/tools/build_icons.py and the brand sources).
+COPY vixi/brand/ vixi/brand/
+COPY apps/desktop/assets/icon.icon/icon.json apps/desktop/assets/icon.icon/
 RUN /opt/hermes/.venv/bin/python -I scripts/generate_icons.py --source /opt/hermes --out /tmp/hermes-icons
 
 # Frontend dependencies never enter the runtime layers.
@@ -366,6 +369,9 @@ COPY scripts/build/*.mjs scripts/build/
 # change reuses this layer and the build below reuses its install.
 RUN node apps/desktop/scripts/build-webapp.mjs --deps-only
 COPY apps/ apps/
+# Vixi brand layer for the webapp (apps/desktop/vite.config.ts imports vixi/desktop/vite-plugin.mjs; webapp inputs in scripts/build/freshness.mjs).
+COPY vixi/desktop/ vixi/desktop/
+COPY vixi/brand/ vixi/brand/
 RUN node apps/desktop/scripts/build-webapp.mjs
 
 FROM python_deps AS runtime
