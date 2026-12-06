@@ -2,12 +2,13 @@ import { and, desc, eq, inArray, ne } from "drizzle-orm";
 import { getDb, type Db } from "@/db";
 import { instance, subscription } from "@/db/schema/app";
 import { randomSlug, sha256Hex } from "./crypto";
+import { ENTITLED_STATUSES } from "./entitlement";
+import { hasTeamPlan } from "./orgs";
 import { isPlanId, type PlanId } from "./plans";
 
 export type Instance = typeof instance.$inferSelect;
 
-/** Subscription states that grant the paid plan. `past_due` keeps it while Stripe retries. */
-export const ENTITLED_STATUSES = ["active", "trialing", "past_due"] as const;
+export { ENTITLED_STATUSES };
 
 export async function slugExists(slug: string, db: Db = getDb()): Promise<boolean> {
   const rows = await db
@@ -33,8 +34,12 @@ export async function getInstanceByToken(token: string, db: Db = getDb()): Promi
   return rows[0];
 }
 
-/** The plan a user is entitled to right now, from Stripe-sourced subscription rows. */
+/**
+ * The plan a user is entitled to right now, from Stripe-sourced subscription rows: their
+ * organization's Team subscription first, then their own.
+ */
 export async function planForUser(userId: string, db: Db = getDb()): Promise<PlanId> {
+  if (await hasTeamPlan(userId, db)) return "team";
   const rows = await db
     .select({ plan: subscription.plan })
     .from(subscription)

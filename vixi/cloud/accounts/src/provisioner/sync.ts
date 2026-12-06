@@ -4,12 +4,15 @@ import type { Db } from "@/db";
 import { instance } from "@/db/schema/app";
 import { user } from "@/db/schema/auth";
 import { randomToken, seal, sha256Hex, unseal } from "@/lib/crypto";
-import { planForUser, type Instance } from "@/lib/instances";
+import type { Instance } from "@/lib/instances";
 import type { ModelKeyAdmin } from "@/lib/litellm";
 import { ensureModelKey, revokeModelKey } from "@/lib/model-keys";
-import { effectivePlan } from "@/lib/plans";
+import { recordAudit } from "@/lib/audit";
+import { agentPolicy } from "@/lib/org-policy";
+import { userPlan } from "@/lib/user-plan";
 import type { ContainerRuntime, ManagedContainer } from "./docker";
-import { buildContainerSpec, LABEL, type SpecSettings } from "./spec";
+import { buildContainerSpec, LABEL, type SpecInput, type SpecSettings } from "./spec";
+import { TEAM_SKILLS_DIR, teamVolumeName, writeTeamSkills } from "./team-skills";
 
 /**
  * Converge one user's agent on what the database says. Idempotent and safe to re-run at any
@@ -60,8 +63,8 @@ export async function syncUser(userId: string, deps: SyncDeps): Promise<SyncResu
 
 async function converge(row: Instance, deps: SyncDeps): Promise<SyncResult> {
   const { db, runtime, keys, log } = deps;
-  const planId = await planForUser(row.userId, db);
-  const plan = effectivePlan(planId, deps.planOverrides);
+  // An organization member's agent follows the organization's policy and mounts its team skills.
+  const { plan, membership, policy } = await userPlan(row.userId, deps.planOverrides, db);
   const keepAwake = row.keepAwake && plan.keepAwake;
   const updates: Partial<typeof instance.$inferInsert> = {};
 
@@ -78,7 +81,14 @@ async function converge(row: Instance, deps: SyncDeps): Promise<SyncResult> {
   // Persist secrets before they reach a container, so a crash never strands an unknown key.
   if (Object.keys(updates).length) await db.update(instance).set(updates).where(eq(instance.id, row.id));
 
-  // 3. Volume and container.
+  // 3. The organization's team skills volume is current before an agent mounts it.
+  let org: SpecInput["org"];
+  if (membership && policy) {
+    await writeTeamSkills(membership.orgId, { db, runtime, image: deps.settings.image, log });
+    org = { policy: agentPolicy(membership.orgName, policy, TEAM_SKILLS_DIR), skillsVolume: teamVolumeName(membership.orgId) };
+  }
+
+  // 4. Volume and container.
   const volumeLabels = { [LABEL.managed]: "true", [LABEL.instanceId]: row.id, [LABEL.slug]: row.slug };
   await runtime.ensureVolume(row.volumeName, volumeLabels);
   const spec = buildContainerSpec(
@@ -92,10 +102,13 @@ async function converge(row: Instance, deps: SyncDeps): Promise<SyncResult> {
       keepAwake,
       modelKey,
       instanceToken,
+      org,
     },
     deps.settings,
   );
   let current = await runtime.inspect(row.containerName);
+  const wasAsleep = current?.state === "stopped" && row.status === "sleeping";
+  const previousPolicy = current?.labels[LABEL.policyHash];
   let recreated = false;
   const imageChanged = await imageMoved(runtime, current, spec.image);
   if (current && (current.labels[LABEL.configHash] !== spec.configHash || imageChanged)) {
@@ -108,9 +121,13 @@ async function converge(row: Instance, deps: SyncDeps): Promise<SyncResult> {
   let started = false;
   if (!current) {
     await runtime.create(spec);
-    await runtime.start(row.containerName);
     created = !recreated;
-    started = true;
+    // A sleeping agent whose settings changed (a new policy, say) stays asleep: the new container
+    // starts on the next request, like the old one would have.
+    if (!(recreated && wasAsleep && !keepAwake)) {
+      await runtime.start(row.containerName);
+      started = true;
+    }
   } else if (current.state === "stopped" && (keepAwake || row.status === "provisioning" || row.status === "error")) {
     await runtime.start(row.containerName);
     started = true;
@@ -130,6 +147,13 @@ async function converge(row: Instance, deps: SyncDeps): Promise<SyncResult> {
       lastError: null,
     })
     .where(eq(instance.id, row.id));
+  const policyNow = spec.labels[LABEL.policyHash];
+  if (membership && (created || recreated) && policyNow !== previousPolicy) {
+    await recordAudit(
+      { userId: null, orgId: membership.orgId, action: "agent.policy_applied", data: { member: row.userId, policy: policyNow, plan: plan.id } },
+      db,
+    );
+  }
   log.info({ slug: row.slug, plan: plan.id, created, recreated, started, keepAwake }, "sync: converged");
   return { action: "converged", created, recreated, started, keyRotated };
 }

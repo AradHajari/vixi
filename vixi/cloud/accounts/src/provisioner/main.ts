@@ -1,6 +1,6 @@
 import { closeDb, getDb } from "@/db";
 import { provisionerEnv } from "@/lib/env";
-import { createBoss, ensureQueues, QUEUES, type SyncJob } from "@/lib/jobs";
+import { createBoss, ensureQueues, QUEUES, type SyncJob, type TeamSkillsJob } from "@/lib/jobs";
 import { logger as rootLogger } from "@/lib/logger";
 import { Backups } from "./backup";
 import { DockerRuntime } from "./docker";
@@ -10,6 +10,7 @@ import { applyContainerEvent, reconcileAll } from "./reconcile";
 import { runSweep } from "./sweep";
 import { backupSettingsFromEnv, specSettingsFromEnv } from "./settings";
 import { syncUser, type SyncDeps } from "./sync";
+import { writeTeamSkills } from "./team-skills";
 
 /**
  * The provisioner worker: owns the Docker socket, works the job queues, follows container events
@@ -53,6 +54,13 @@ async function main(): Promise<void> {
     for (const job of jobs) {
       const result = await syncUser(job.data.userId, deps);
       log.debug({ userId: job.data.userId, reason: job.data.reason, result }, "sync job done");
+    }
+  });
+
+  await boss.work<TeamSkillsJob>(QUEUES.teamSkills, { batchSize: 1 }, async (jobs) => {
+    for (const job of jobs) {
+      const result = await writeTeamSkills(job.data.orgId, { db, runtime, image: deps.settings.image, log });
+      log.debug({ orgId: job.data.orgId, result }, "team skills job done");
     }
   });
 

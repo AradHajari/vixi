@@ -1,10 +1,11 @@
 import { getDb } from "@/db";
 import { ApiError, type ApiUser } from "./api";
-import { getInstanceForUser, planForUser } from "./instances";
+import { getInstanceForUser } from "./instances";
 import { requestSync } from "./jobs";
 import { logger } from "./logger";
 import { ensureModelKey, getModelKeyAdmin, rotateModelKey } from "./model-keys";
-import { describeModel, effectivePlan, type PlanId } from "./plans";
+import { describeModel, type EffectivePlan, type PlanId } from "./plans";
+import { userPlan } from "./user-plan";
 import { usageFor } from "./usage";
 
 /**
@@ -34,8 +35,7 @@ function requireBearer(u: ApiUser): void {
   if (!u.emailVerified) throw new ApiError(403, "email_unverified", "Confirm your email address first.");
 }
 
-async function build(u: ApiUser, key: string, planId: PlanId): Promise<ModelAccess> {
-  const plan = effectivePlan(planId, { dailyUsd: process.env.VIXI_PLAN_DAILY_USD, models: process.env.VIXI_PLAN_MODELS });
+async function build(u: ApiUser, key: string, planId: PlanId, plan: EffectivePlan): Promise<ModelAccess> {
   let allowance: ModelAccess["allowance"] = { dailyUsd: plan.dailyUsd, spentTodayUsd: null, remainingUsd: null, resetsAt: null };
   try {
     const usage = await usageFor(u.id, planId);
@@ -56,23 +56,21 @@ async function build(u: ApiUser, key: string, planId: PlanId): Promise<ModelAcce
 export async function getModelAccess(u: ApiUser): Promise<ModelAccess> {
   requireBearer(u);
   publicModelsUrl();
-  const planId = await planForUser(u.id);
-  const plan = effectivePlan(planId, { dailyUsd: process.env.VIXI_PLAN_DAILY_USD, models: process.env.VIXI_PLAN_MODELS });
+  const { planId, plan } = await userPlan(u.id);
   const { key, minted } = await ensureModelKey(getDb(), getModelKeyAdmin(), u.id, plan);
   if (minted && (await getInstanceForUser(u.id))) {
     // The cloud agent was holding a key LiteLLM no longer knows; give it the new one.
     await requestSync(u.id, "model-key-minted");
   }
-  return build(u, key, planId);
+  return build(u, key, planId, plan);
 }
 
 export async function rotateModelAccess(u: ApiUser): Promise<ModelAccess> {
   requireBearer(u);
   publicModelsUrl();
-  const planId = await planForUser(u.id);
-  const plan = effectivePlan(planId, { dailyUsd: process.env.VIXI_PLAN_DAILY_USD, models: process.env.VIXI_PLAN_MODELS });
+  const { planId, plan } = await userPlan(u.id);
   const key = await rotateModelKey(getDb(), getModelKeyAdmin(), u.id, plan);
   logger.info({ userId: u.id }, "model-access: key rotated");
   if (await getInstanceForUser(u.id)) await requestSync(u.id, "model-key-rotated");
-  return build(u, key, planId);
+  return build(u, key, planId, plan);
 }

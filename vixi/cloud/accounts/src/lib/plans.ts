@@ -4,10 +4,14 @@
  * against these amounts before use, so a drifted Stripe price is refused instead of charged.
  */
 
-export const PLAN_IDS = ["free", "plus", "pro"] as const;
+export const PLAN_IDS = ["free", "plus", "pro", "team"] as const;
 export type PlanId = (typeof PLAN_IDS)[number];
-export const PAID_PLAN_IDS = ["plus", "pro"] as const;
+/** Plans with a Stripe price. Team is bought by an organization, per seat (quantity = members). */
+export const PAID_PLAN_IDS = ["plus", "pro", "team"] as const;
 export type PaidPlanId = (typeof PAID_PLAN_IDS)[number];
+/** Plans a person buys for themselves on /billing. */
+export const PERSONAL_PLAN_IDS = ["plus", "pro"] as const;
+export type PersonalPlanId = (typeof PERSONAL_PLAN_IDS)[number];
 export type BillingInterval = "month" | "year";
 
 export interface Plan {
@@ -83,6 +87,20 @@ export const PLANS: Record<PlanId, Plan> = {
     trialDays: 30,
     features: ["Everything in Plus", "30× the daily allowance", "Keep Vixi awake", "Priority support"],
   },
+  team: {
+    id: "team",
+    name: "Team",
+    intelligence: "Most capable",
+    summary: "Pro for everyone in your organization, with admin controls, single sign-on and team skills.",
+    // Per seat; the organization pays for one seat per member.
+    priceCents: { month: 3499, year: 34990 },
+    defaultModel: BEST,
+    models: [BEST, FAST],
+    dailyUsd: 15,
+    keepAwake: true,
+    trialDays: 0,
+    features: ["Everything in Pro, for every member", "Single sign-on (SAML, OIDC)", "Policies and audit log", "Team skills"],
+  },
 };
 
 export function isPlanId(value: unknown): value is PlanId {
@@ -91,6 +109,10 @@ export function isPlanId(value: unknown): value is PlanId {
 
 export function isPaidPlanId(value: unknown): value is PaidPlanId {
   return typeof value === "string" && (PAID_PLAN_IDS as readonly string[]).includes(value);
+}
+
+export function isPersonalPlanId(value: unknown): value is PersonalPlanId {
+  return typeof value === "string" && (PERSONAL_PLAN_IDS as readonly string[]).includes(value);
 }
 
 export function priceLookupKey(plan: PaidPlanId, interval: BillingInterval): string {

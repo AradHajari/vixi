@@ -17,7 +17,8 @@ export default defineConfig({
     baseURL: process.env.E2E_BASE_URL ?? "https://app.localhost:8443",
     // The dev edge certificate comes from a private CA (scripts/dev-ca.sh).
     ignoreHTTPSErrors: true,
-    // Never touch the macOS keychain (no password prompt); each run gets Playwright's own throwaway profile.
+    // Never touch the macOS keychain (it prompts on the owner's screen). Each launch already gets a
+    // throwaway profile directory from Playwright.
     launchOptions: { args: ["--use-mock-keychain", "--password-store=basic"] },
     trace: "retain-on-failure",
     screenshot: "only-on-failure",

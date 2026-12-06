@@ -1,11 +1,16 @@
 import { and, eq, inArray } from "drizzle-orm";
+import { APIError } from "better-auth/api";
 import { getDb } from "@/db";
 import { auditEvent, instance, subscription } from "@/db/schema/app";
+import { member, organization } from "@/db/schema/auth";
+import { recordAudit } from "./audit";
 import { deleteUserDiagnostics } from "./diagnostics";
-import { requestSync } from "./jobs";
+import { requestSync, requestTeamSkillsSync } from "./jobs";
 import { logger } from "./logger";
 import { getModelKeyAdmin, revokeModelKey } from "./model-keys";
+import { entitledOrgSubscription, membershipOf } from "./orgs";
 import { getStripe } from "./stripe/client";
+import { syncSeats } from "./stripe/org-seats";
 
 /**
  * Runs inside Better Auth's delete-user flow, before the user row goes. Marks the instance for
@@ -16,6 +21,7 @@ import { getStripe } from "./stripe/client";
 export async function onUserDeleted(userId: string): Promise<void> {
   const db = getDb();
   const stripe = getStripe();
+  await leaveOrganization(userId);
   const live = await db
     .select({ id: subscription.id })
     .from(subscription)
@@ -43,4 +49,40 @@ export async function onUserDeleted(userId: string): Promise<void> {
   await db.insert(auditEvent).values({ userId, action: "account.deleted", data: { subscriptionsCancelled: live.length } });
   await requestSync(userId, "account-deleted");
   logger.info({ userId, subscriptionsCancelled: live.length }, "account deletion: teardown queued");
+}
+
+/**
+ * Before an account goes: its organization's last owner must hand over first (an organization
+ * without an owner could not be managed). A sole member takes the organization with them (its Team
+ * plan cancelled); otherwise they leave it and the seats follow.
+ */
+const isOwner = (role: string) => role.split(",").map((r) => r.trim()).includes("owner");
+
+async function leaveOrganization(userId: string): Promise<void> {
+  const db = getDb();
+  const m = await membershipOf(userId, db);
+  if (!m) return;
+  const members = await db.select({ userId: member.userId, role: member.role }).from(member).where(eq(member.organizationId, m.orgId));
+  const others = members.filter((x) => x.userId !== userId);
+  if (others.length === 0) {
+    const sub = await entitledOrgSubscription(m.orgId, db);
+    if (sub) {
+      const stripe = getStripe();
+      if (!stripe) throw new Error("Stripe is not configured, so the Team plan cannot be cancelled");
+      await stripe.subscriptions.cancel(sub.id, { prorate: false }, { idempotencyKey: `vixi:delete-org:${m.orgId}:${sub.id}` });
+    }
+    await db.delete(organization).where(eq(organization.id, m.orgId));
+    await recordAudit({ userId, orgId: m.orgId, action: "org.deleted", data: { reason: "last member deleted their account" } }, db);
+    await requestTeamSkillsSync(m.orgId);
+    return;
+  }
+  if (isOwner(m.role) && !others.some((x) => isOwner(x.role))) {
+    throw new APIError("BAD_REQUEST", {
+      code: "LAST_OWNER",
+      message: `Make someone else an owner of ${m.orgName} before you delete your account.`,
+    });
+  }
+  await db.delete(member).where(eq(member.id, m.memberId));
+  await recordAudit({ userId, orgId: m.orgId, action: "member.left", data: { reason: "account deleted" } }, db);
+  await syncSeats(m.orgId).catch((err: unknown) => logger.error({ err, orgId: m.orgId }, "account deletion: seat sync failed"));
 }

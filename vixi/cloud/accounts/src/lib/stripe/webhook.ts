@@ -5,7 +5,9 @@ import { auditEvent, billingCustomer, stripeEvent, subscription } from "@/db/sch
 import { planForUser } from "../instances";
 import { requestSync } from "../jobs";
 import { logger } from "../logger";
+import { memberUserIds } from "../orgs";
 import { planFromPrice } from "./catalog";
+import { applyOrgSubscription } from "./org-seats";
 
 /**
  * Stripe webhooks. Every handled event is reduced to "re-read this subscription from Stripe and
@@ -73,6 +75,7 @@ export async function processStripeEvent(event: Stripe.Event, deps: ProcessDeps)
   const sub = subId ? await deps.stripe.subscriptions.retrieve(subId, { expand: ["items.data.price"] }) : null;
 
   let affectedUser: string | null = null;
+  let affectedOrg: string | null = null;
   const outcome = await db.transaction(async (tx) => {
     const fresh = await tx
       .insert(stripeEvent)
@@ -92,15 +95,21 @@ export async function processStripeEvent(event: Stripe.Event, deps: ProcessDeps)
       .limit(1);
     const userId = owner[0]?.userId;
     if (!userId) {
-      // A customer we never created (another integration on the account, or a deleted user).
+      // An organization's Team subscription, or a customer we never created (another integration
+      // on the account, or a deleted user).
+      const orgId = await applyOrgSubscription(tx, sub, customerId, event);
+      if (orgId) {
+        affectedOrg = orgId;
+        return "processed" as const;
+      }
       logger.warn({ subscription: sub.id, customer: customerId, event: event.id }, "stripe: subscription for unknown customer");
       return "processed" as const;
     }
     const item = sub.items.data[0];
     const price = item?.price;
     const mapped = price ? planFromPrice(price) : null;
-    if (!item || !price || !mapped) {
-      logger.warn({ subscription: sub.id, price: price?.id }, "stripe: subscription price is not a Vixi plan");
+    if (!item || !price || !mapped || mapped.plan === "team") {
+      logger.warn({ subscription: sub.id, price: price?.id }, "stripe: subscription price is not a personal Vixi plan");
       return "processed" as const;
     }
 
@@ -143,6 +152,11 @@ export async function processStripeEvent(event: Stripe.Event, deps: ProcessDeps)
 
   if (outcome === "processed" && affectedUser) {
     await (deps.onPlanMaybeChanged ?? defaultPlanChanged)(affectedUser);
+  }
+  if (outcome === "processed" && affectedOrg) {
+    for (const memberId of await memberUserIds(affectedOrg, db)) {
+      await (deps.onPlanMaybeChanged ?? defaultPlanChanged)(memberId);
+    }
   }
   return outcome;
 }

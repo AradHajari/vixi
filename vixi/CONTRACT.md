@@ -125,6 +125,28 @@ Upstream's connector client calls these with the same wire shapes it uses for No
 
 Provider tokens are sealed with `VIXI_ENCRYPTION_KEY` (AES-256-GCM, bound to the account id) and refreshed under a row lock. OAuth clients come from `CONNECTOR_<GOOGLE|MICROSOFT|GITHUB|NOTION|SLACK|LINEAR|DROPBOX|TODOIST|SPOTIFY>_CLIENT_ID` / `_CLIENT_SECRET` (Google falls back to `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`); an app without both is not offered. `CONNECTORS_MOCK_URL` (development) offers a Mock App backed by `vixi/cloud/deploy/mock-oauth`. `/connections` lists the connected apps on the account site.
 
+## Organizations
+
+An account belongs to at most one organization (team), managed at `/org` on the accounts host. Roles: `owner`, `admin`, `member`; owners and admins manage people, guardrails, team skills, single sign-on and billing, and read the activity log. A member's own agent stays private: admins see the organization's policy and the audit log, never conversations, files or memory.
+
+- **Better Auth** (`/api/auth/*`, session cookie): the `organization` plugin (`/organization/create`, `invite-member`, `accept-invitation`, `reject-invitation`, `cancel-invitation`, `remove-member`, `update-member-role`, `leave`, `delete`) and the `sso` plugin (`/sso/register` requires `organizationId` and an admin of it; `/sso/request-domain-verification`, `/sso/verify-domain`, `/sso/delete-provider`, `/sign-in/sso`, OIDC callback `/sso/callback/<providerId>`, SAML ACS `/sso/saml2/sp/acs/<providerId>`, SP metadata `/sso/saml2/sp/metadata?providerId=`). Invitation links are `https://app.tavix.dev/invite/<id>` (7 days).
+- **Domain verification.** A provider works only after its domain is proven: TXT record `_vixi-sso-<providerId>.<domain>` whose value is the token from `request-domain-verification`. Signing in through a verified provider with an address on that domain joins its organization as a member and marks the email verified.
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/api/org/policy` | Member. `{ policy: { allowedModels: string[], approvalFloor: ""\|"smart"\|"manual", disabledToolsets: string[] } }`; 404 `no_organization` outside one |
+| PUT | `/api/org/policy` | Admin. Same body → the stored policy; every member's agent converges |
+| GET | `/api/org/skills` | Member. `{ skills: [{ id, name, description, body, updatedAt }] }` |
+| POST | `/api/org/skills` | Admin. `{ name (a-z0-9 and -), description (one line), body }` → 201 |
+| PUT, DELETE | `/api/org/skills/:id` | Admin. Replace or remove (204) |
+| GET | `/api/org/audit` | Admin. `?before=<ISO time>&limit=≤200` → `{ events: [{ id, action, actor: {id,email,name}\|null, data, createdAt }] }`, newest first |
+| POST | `/api/org/billing/checkout` | Admin. `{ interval: "month"\|"year" }` → `{ url }` (Stripe Checkout, one seat per member); 503 `billing_disabled` without Stripe keys |
+| POST | `/api/org/billing/portal` | Admin. → `{ url }` |
+
+**Agent contract.** A member's cloud agent container gets `VIXI_ORG_POLICY` (JSON `{ org, approvalFloor, disabledToolsets, skillsDir }`) and the organization's team skills volume read-only at `/opt/vixi/team` (skills in `/opt/vixi/team/skills/<name>/SKILL.md`). At start, `configure.py` lists `skillsDir` in `skills.external_dirs` and `policy.py` (root) writes upstream's managed scope `/etc/hermes/config.yaml`: `approvals.mode` raised to the floor and `agent.disabled_toolsets` = the member's own list plus the organization's; the agent cannot change either. `allowedModels` narrows the plan's models in `VIXI_MODELS` and in the member's LiteLLM key. A changed policy recreates the container (a sleeping one stays asleep) and is logged as `agent.policy_applied`.
+
+**Team plan.** One Stripe subscription per organization at the `vixi_team_monthly`/`vixi_team_yearly` price, quantity = member count (prorated on every join and leave). While it is `active`, `trialing` or `past_due`, every member's plan is `team`.
+
 ## Deep links
 
 - URL scheme `vixi://`.

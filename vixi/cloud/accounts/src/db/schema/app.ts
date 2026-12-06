@@ -12,7 +12,7 @@ import {
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
-import { user } from "./auth";
+import { organization, user } from "./auth";
 
 export const instanceStatus = pgEnum("instance_status", [
   "provisioning",
@@ -156,11 +156,17 @@ export const pushMessage = pgTable(
   (t) => [index("push_message_pending_idx").on(t.status, t.createdAt)],
 );
 
+/**
+ * Security-relevant events. `userId` is who acted (null for the system); `orgId` is set for events
+ * an organization's admins may read (their members' sign-ins, member changes, policy, SSO, team
+ * skills and agent admin actions). No FKs: the trail outlives the user and the organization.
+ */
 export const auditEvent = pgTable(
   "audit_event",
   {
     id: uuid("id").primaryKey().defaultRandom(),
     userId: text("user_id"),
+    orgId: text("org_id"),
     action: text("action").notNull(),
     data: jsonb("data")
       .$type<Record<string, unknown>>()
@@ -168,7 +174,7 @@ export const auditEvent = pgTable(
       .default(sql`'{}'::jsonb`),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [index("audit_event_user_idx").on(t.userId, t.createdAt)],
+  (t) => [index("audit_event_user_idx").on(t.userId, t.createdAt), index("audit_event_org_idx").on(t.orgId, t.createdAt)],
 );
 
 /**
@@ -191,6 +197,90 @@ export const webSessionCode = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index("web_session_code_expires_idx").on(t.expiresAt)],
+);
+
+/**
+ * An organization's policy for its members' cloud agents and the revision of its team skills.
+ * Policy maps onto upstream settings, pinned through the agent's managed scope
+ * (`/etc/hermes/config.yaml`); `allowedModels` also limits the members' model key at LiteLLM.
+ */
+export const orgSettings = pgTable("org_settings", {
+  orgId: text("org_id")
+    .primaryKey()
+    .references(() => organization.id, { onDelete: "cascade" }),
+  /** Model aliases members may use; empty means every model their plan has. */
+  allowedModels: text("allowed_models").array().notNull().default(sql`'{}'::text[]`),
+  /** The least strict approval mode members may run: "" (any), "smart" or "manual". */
+  approvalFloor: text("approval_floor").notNull().default(""),
+  /** Upstream toolsets turned off for every member (`agent.disabled_toolsets`). */
+  disabledToolsets: text("disabled_toolsets").array().notNull().default(sql`'{}'::text[]`),
+  /** Bumped on every team skill change; the provisioner writes the shared volume when it moves. */
+  knowledgeRevision: integer("knowledge_revision").notNull().default(0),
+  /** The revision last written to the shared volume (provisioner). */
+  knowledgeAppliedRevision: integer("knowledge_applied_revision").notNull().default(-1),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+});
+
+/** Team skills: upstream SKILL.md documents shared read-only with every member's agent. */
+export const teamSkill = pgTable(
+  "team_skill",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    orgId: text("org_id")
+      .notNull()
+      .references(() => organization.id, { onDelete: "cascade" }),
+    /** Directory name and skill name: lowercase letters, digits and dashes. */
+    name: text("name").notNull(),
+    description: text("description").notNull(),
+    body: text("body").notNull(),
+    updatedBy: text("updated_by"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (t) => [uniqueIndex("team_skill_org_name_uq").on(t.orgId, t.name)],
+);
+
+/** The organization's Stripe customer (Team plan), created once. */
+export const orgBillingCustomer = pgTable("org_billing_customer", {
+  orgId: text("org_id")
+    .primaryKey()
+    .references(() => organization.id, { onDelete: "cascade" }),
+  stripeCustomerId: text("stripe_customer_id").notNull().unique(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/**
+ * One row per Team subscription (seat-based: quantity = members), written only from Stripe's
+ * state. No FK on the organization: the row is kept after the organization is deleted.
+ */
+export const orgSubscription = pgTable(
+  "org_subscription",
+  {
+    id: text("id").primaryKey(),
+    orgId: text("org_id").notNull(),
+    stripeCustomerId: text("stripe_customer_id").notNull(),
+    /** The subscription item that carries the seat quantity. */
+    itemId: text("item_id").notNull(),
+    interval: text("interval").notNull(),
+    status: text("status").notNull(),
+    priceId: text("price_id").notNull(),
+    seats: integer("seats").notNull(),
+    currentPeriodEnd: timestamp("current_period_end", { withTimezone: true }),
+    cancelAtPeriodEnd: boolean("cancel_at_period_end").notNull().default(false),
+    stripeEventCreated: integer("stripe_event_created").notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (t) => [index("org_subscription_org_idx").on(t.orgId)],
 );
 
 export const shareKind = pgEnum("share_kind", ["chat", "file"]);
