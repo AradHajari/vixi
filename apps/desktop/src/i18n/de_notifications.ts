@@ -51,6 +51,15 @@ export const deNotifications = {
       unsupported: 'Dieser Browser kann keine Benachrichtigungen anzeigen. Der Tab-Titel blinkt trotzdem.'
     }
   },
+  phoneApprovals: {
+    title: 'Vom Handy genehmigen',
+    description: 'Wenn ein Chat hier deine Genehmigung braucht oder eine Frage hat, bekommt dein Handy eine Mitteilung, die du direkt vom Sperrbildschirm beantworten kannst.',
+    signedOut: 'Melde dich bei deinem Vixi-Konto an, um vom Handy aus zu genehmigen.',
+    unavailable: 'Dieser Agent läuft in einer Version ohne Genehmigungen per Handy.',
+    appliedNow: 'Gespeichert. Gilt ab sofort.',
+    appliedNextChat: 'Gespeichert. Gilt ab deinem nächsten Chat.',
+    failed: 'Genehmigungen per Handy konnten nicht geändert werden.'
+  },
   phonePresence: {
     title: 'Dieser Computer für Telefon-Benachrichtigungen',
     description: 'Was dieses Fenster Hermes darüber mitteilt, ob du hier bist. Ein Plugin für Telefon-Benachrichtigungen entscheidet, was daraus folgt.',

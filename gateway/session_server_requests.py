@@ -158,6 +158,13 @@ def withdraw(events, session_id, method) -> int:
     return len(settled)
 
 
+def open_batch_clarifies():
+    """``(request id, params, question ids)`` of every open batch clarify: what an out-of-band answerer
+    (the owner's phone) may answer through :func:`lock_answer`."""
+    with _lock:
+        return [(rid, dict(p.params), tuple(p.qids)) for rid, p in _open.items() if p.method == "clarify" and p.qids]
+
+
 def lock_answer(request_id, question_id, answer, *, session_ok=lambda session_id, events: False):
     """Lock one answer of an open batch request (``clarify.lock``; editable until the last lock;
     ``None`` = skipped). Returns the question ids still unanswered; the lock that empties it settles

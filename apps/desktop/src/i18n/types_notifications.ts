@@ -14,6 +14,16 @@ export interface NotificationSettingsTranslations {
     allow: string
     states: Record<'default' | 'denied' | 'granted' | 'insecure' | 'unsupported', string>
   }
+  /** Vixi: send this computer's approvals and questions to the owner's phone. */
+  phoneApprovals: {
+    title: string
+    description: string
+    signedOut: string
+    unavailable: string
+    appliedNow: string
+    appliedNextChat: string
+    failed: string
+  }
   phonePresence: {
     title: string
     description: string

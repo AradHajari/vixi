@@ -267,6 +267,15 @@ export const zhHantSettings = {
           unsupported: '此瀏覽器無法顯示通知。分頁標題仍會閃爍。'
         }
       },
+      phoneApprovals: {
+        title: '在手機上核准',
+        description: '當這裡的對話需要你的核准或有問題時，你的手機會收到通知，可直接在鎖定畫面上回覆。',
+        signedOut: '登入你的 Vixi 帳戶即可在手機上核准。',
+        unavailable: '此代理的版本不支援手機核准。',
+        appliedNow: '已儲存，立即生效。',
+        appliedNextChat: '已儲存，將在下一次對話中生效。',
+        failed: '無法變更手機核准設定。'
+      },
       phonePresence: {
         title: '此電腦（手機通知）',
         description: '此視窗告訴 Hermes 你是否在這裡。如何處理由手機通知外掛決定。',

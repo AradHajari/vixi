@@ -3,8 +3,10 @@ import markLight from '../../../brand/logo/vixi-mark-color.svg'
 import wordmarkDark from '../../../brand/logo/vixi-wordmark-color-dark.svg'
 import wordmarkLight from '../../../brand/logo/vixi-wordmark-color.svg'
 import tokens from '../../../brand/tokens.json'
+import { isClock, quietHoursSummary, type QuietHours } from '../core/approvals'
 import { describeReminder, type StoredReminder } from '../core/reminder'
 import { planName, type PlanView } from '../core/store'
+import { renderApprovalReview, renderApprovalsList, type ApprovalActions, type ApprovalReviewView, type ApprovalsListView } from './approvals'
 import { h, img } from './dom'
 import { isDark } from './theme'
 
@@ -20,6 +22,8 @@ export type View =
   | { kind: 'onboardPush' }
   | { kind: 'onboardLock'; label: string }
   | { kind: 'settings'; settings: SettingsView }
+  | { kind: 'approvals'; list: ApprovalsListView }
+  | { kind: 'approval'; review: ApprovalReviewView }
 
 export interface SettingsView {
   email: string | null
@@ -30,6 +34,10 @@ export interface SettingsView {
   lockAvailable: boolean
   lockEnabled: boolean
   lockLabel: string
+  /** Quiet hours from the account (shared by all the user's devices); null when not loaded. */
+  quietHours: QuietHours | null
+  /** Requests waiting for an answer; null when not loaded. */
+  needsYou: number | null
   version: string
   envLabel: string | null
   /** Null until loaded, or when the server has no plan information for the app. */
@@ -42,7 +50,7 @@ export interface SettingsView {
   reminders: StoredReminder[]
 }
 
-export interface Actions {
+export interface Actions extends ApprovalActions {
   signIn: (create: boolean) => void
   retry: () => void
   openAccount: () => void
@@ -61,6 +69,8 @@ export interface Actions {
   manageSubscription: () => void
   openLegal: (page: 'terms' | 'privacy') => void
   removeReminder: (id: string) => void
+  openApprovals: () => void
+  setQuietHours: (q: QuietHours) => void
 }
 
 const mark = (pulse = false) =>
@@ -185,8 +195,50 @@ function reminderSection(s: SettingsView, a: Actions): Item[] {
   ]
 }
 
+/** "From 22:00 to 07:00" as two time fields; a change saves the whole setting. */
+function quietHoursRows(q: QuietHours, onChange: (q: QuietHours) => void): Node[] {
+  const time = (label: string, value: string, set: (v: string) => QuietHours) =>
+    h(
+      'label',
+      { class: 'row' },
+      h('span', { class: 'row__label' }, label),
+      h('input', {
+        class: 'time',
+        type: 'time',
+        value,
+        onchange: (e: Event) => {
+          const v = (e.target as HTMLInputElement).value
+          if (isClock(v)) onChange(set(v))
+        },
+      }),
+    )
+  const rows: Node[] = [
+    toggle('Quiet hours', quietHoursSummary(q), q.enabled, false, (on) => onChange({ ...q, enabled: on })),
+  ]
+  if (q.enabled) {
+    rows.push(
+      time('From', q.start, (start) => ({ ...q, start })),
+      time('Until', q.end, (end) => ({ ...q, end })),
+      toggle(
+        'Approvals silent too',
+        'Otherwise approvals and questions still come through, so Vixi is not left waiting',
+        q.includeApprovals,
+        false,
+        (on) => onChange({ ...q, includeApprovals: on }),
+      ),
+    )
+  }
+  return rows
+}
+
 export function render(view: View, a: Actions): HTMLElement {
   switch (view.kind) {
+    case 'approvals':
+      return renderApprovalsList(view.list, a)
+
+    case 'approval':
+      return renderApprovalReview(view.review, a)
+
     case 'blank':
       return h('section', { class: 'screen' })
 
@@ -326,6 +378,22 @@ export function render(view: View, a: Actions): HTMLElement {
               a.toggleLock,
             ),
           ),
+          s.needsYou !== null
+            ? h(
+                'div',
+                { class: 'list' },
+                h(
+                  'button',
+                  { class: 'row row--button', type: 'button', onclick: a.openApprovals },
+                  h('div', { class: 'row__label' }, h('span', {}, 'Needs you'), h('span', { class: 'row__hint' }, 'Approvals and questions waiting for your answer')),
+                  h('span', { class: s.needsYou ? 'badge' : 'row__hint' }, String(s.needsYou)),
+                ),
+              )
+            : null,
+          s.quietHours
+            ? h('div', { class: 'section-title' }, 'Quiet hours · all your devices')
+            : null,
+          s.quietHours ? h('div', { class: 'list' }, ...quietHoursRows(s.quietHours, a.setQuietHours)) : null,
           ...planSection(s, a),
           ...reminderSection(s, a),
           h('p', { class: 'small' }, `Vixi ${s.version}${s.envLabel ? ` · ${s.envLabel}` : ''}`),

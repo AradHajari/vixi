@@ -28,6 +28,7 @@
 		A1C0DE0000000000000051 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000041 /* ShareViewController.swift */; };
 		A1C0DE0000000000000052 /* ShareInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000021 /* ShareInbox.swift */; };
 		A1C0DE0000000000000053 /* ShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000044 /* ShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A1C0DE0000000000000015 /* ApprovalNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000005 /* ApprovalNotifications.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -69,6 +70,7 @@
 		A1C0DE0000000000000001 /* VixiBridgeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VixiBridgeViewController.swift; sourceTree = "<group>"; };
 		A1C0DE0000000000000002 /* VixiShellPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VixiShellPlugin.swift; sourceTree = "<group>"; };
 		A1C0DE0000000000000003 /* ShellChrome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShellChrome.swift; sourceTree = "<group>"; };
+		A1C0DE0000000000000005 /* ApprovalNotifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApprovalNotifications.swift; sourceTree = "<group>"; };
 		A1C0DE0000000000000004 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
 		A1C0DE0000000000000021 /* ShareInbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareInbox.swift; sourceTree = "<group>"; };
 		A1C0DE0000000000000022 /* DocumentScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentScanner.swift; sourceTree = "<group>"; };
@@ -136,6 +138,7 @@
 				A1C0DE0000000000000024 /* StoreKitBridge.swift */,
 				A1C0DE0000000000000025 /* VixiIntents.swift */,
 				A1C0DE0000000000000026 /* Vixi.storekit */,
+				A1C0DE0000000000000005 /* ApprovalNotifications.swift */,
 				A1C0DE0000000000000004 /* App.entitlements */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
 				504EC3101FED79650016851F /* LaunchScreen.storyboard */,
@@ -279,6 +282,7 @@
 				A1C0DE0000000000000033 /* LocationReminders.swift in Sources */,
 				A1C0DE0000000000000034 /* StoreKitBridge.swift in Sources */,
 				A1C0DE0000000000000035 /* VixiIntents.swift in Sources */,
+				A1C0DE0000000000000015 /* ApprovalNotifications.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

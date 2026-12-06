@@ -50,6 +50,15 @@ export const zhNotifications = {
       unsupported: '此浏览器无法显示通知。标签页标题仍会闪烁。'
     }
   },
+  phoneApprovals: {
+    title: '在手机上批准',
+    description: '当这里的对话需要你的批准或有问题时，你的手机会收到通知，可直接在锁屏上回复。',
+    signedOut: '登录你的 Vixi 账户即可在手机上批准。',
+    unavailable: '此代理的版本不支持手机批准。',
+    appliedNow: '已保存，立即生效。',
+    appliedNextChat: '已保存，将在下一次对话中生效。',
+    failed: '无法更改手机批准设置。'
+  },
   phonePresence: {
     title: '此电脑（手机通知）',
     description: '此窗口告诉 Hermes 你是否在这里。如何处理由手机通知插件决定。',

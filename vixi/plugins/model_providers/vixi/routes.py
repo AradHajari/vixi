@@ -21,11 +21,16 @@ from pydantic import BaseModel, Field
 
 # By full name, like account.py (a safe worker must not read the top-level ``plugins`` package).
 account = import_module(f"{__package__}.account")
+phone_approvals = import_module(f"{__package__}.phone_approvals")
 share = import_module(f"{__package__}.share")
 
 logger = logging.getLogger(__name__)
 
 ExpiryDays = Optional[Literal[1, 7, 30]]
+
+
+class PhoneApprovalsBody(BaseModel):
+    enabled: bool
 
 
 class ShareChatBody(BaseModel):
@@ -147,6 +152,17 @@ def build_router() -> APIRouter:
         """Stop sharing now (the kill switch)."""
         from vixi.relay.desktop import RELAY
         return {"ok": True, "relay": RELAY.stop("stopped_by_owner")}
+    @router.get("/phone-approvals")
+    async def get_phone_approvals(profile: Optional[str] = None) -> dict[str, Any]:
+        """Whether this computer's approval prompts go to the owner's phone: ``{phone_approvals: {enabled,
+        choice, …}}``. The first read for a signed-in account that never chose turns it on (the default)."""
+        return await _run(profile, phone_approvals.apply_default)
+
+    @router.post("/phone-approvals")
+    async def set_phone_approvals(body: PhoneApprovalsBody, profile: Optional[str] = None) -> dict[str, Any]:
+        """Turn phone approvals on (installs and enables ``vixi-cloud`` for this profile) or off; ``applied``
+        is ``now`` when this backend and the running gateway reloaded their plugins, else ``next_chat``."""
+        return await _run(profile, lambda: phone_approvals.set_enabled(body.enabled))
 
     @router.get("/shares")
     async def get_shares(profile: Optional[str] = None, session_id: Optional[str] = None) -> dict[str, Any]:

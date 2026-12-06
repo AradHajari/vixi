@@ -42,6 +42,10 @@ export class VixiShellWeb extends WebPlugin implements Omit<VixiShellPlugin, 'ad
     return Promise.resolve({ supported: false })
   }
 
+  setBadge(): Promise<void> {
+    return Promise.resolve()
+  }
+
   setChrome(): Promise<void> {
     return Promise.resolve()
   }

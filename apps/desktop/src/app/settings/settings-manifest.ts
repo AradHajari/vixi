@@ -382,6 +382,14 @@ export const SETTINGS_MANIFEST = {
         description: t.settings.notifications.browserPermission.states.default
       })
     },
+    phoneApprovals: {
+      subpage: 'alerts',
+      keywords: ['phone', 'mobile', 'approve', 'approval', 'question', 'push', 'lock screen', 'vixi'],
+      copy: t => ({
+        label: t.settings.notifications.phoneApprovals.title,
+        description: t.settings.notifications.phoneApprovals.description
+      })
+    },
     phonePresence: {
       subpage: 'alerts',
       keywords: ['phone', 'mobile', 'push', 'active', 'away', 'idle', 'presence', 'quiet'],

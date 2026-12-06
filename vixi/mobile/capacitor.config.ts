@@ -1,5 +1,5 @@
 import type { CapacitorConfig } from '@capacitor/cli'
-import { allowNavigationEntries, resolveEnv } from './src/config/env'
+import { allowNavigationEntries, appOrigin, resolveEnv } from './src/config/env'
 
 // Build-time environment; the same values are baked into the web bundle by vite.config.ts.
 const env = resolveEnv({
@@ -47,6 +47,10 @@ const config: CapacitorConfig = {
     },
     PushNotifications: {
       presentationOptions: ['badge', 'sound', 'alert'],
+    },
+    VixiShell: {
+      // Native code answers approval notifications (Approve / Deny / Reply) here, with no page loaded.
+      apiOrigin: appOrigin(env),
     },
     SystemBars: {
       // The upstream web app does not opt into viewport-fit=cover, so let Capacitor keep the

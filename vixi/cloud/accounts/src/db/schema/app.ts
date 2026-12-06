@@ -565,3 +565,94 @@ export const telemetryPackage = pgTable(
   },
   (t) => [index("telemetry_package_received_idx").on(t.receivedAt)],
 );
+
+/**
+ * Phone approvals (vixi/CONTRACT.md "Phone approvals"): an agent (the user's cloud instance, or a
+ * desktop-local agent signed in to the same account) asks its owner to approve a step or answer a
+ * question; the phone answers from the notification or the app, and the agent long-polls for the
+ * decision. The agent's own approval policy (manual / smart / off) decides whether it asks at all;
+ * this table only carries the question and the answer.
+ */
+export const approvalRequest = pgTable(
+  "approval_request",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    /** `cloud` (instance token) or `desktop` (the user's desktop bearer plus an agent id). */
+    agentKind: text("agent_kind").notNull(),
+    /** The instance id, or the desktop agent's own id. Decisions are only handed to this agent. */
+    agentRef: text("agent_ref").notNull(),
+    agentLabel: text("agent_label").notNull(),
+    /** The agent's own id for the request; (user, agent, request id) is unique, so a retry is idempotent. */
+    requestId: text("request_id").notNull(),
+    /** `approval` or `question`. */
+    kind: text("kind").notNull(),
+    title: text("title").notNull(),
+    /** The redacted command or question, as the agent showed it. */
+    body: text("body").notNull(),
+    detail: text("detail"),
+    choices: jsonb("choices").$type<string[]>(),
+    /** `normal` may be approved from the notification; `high` only in the app (hold, then biometrics). */
+    risk: text("risk").notNull().default("normal"),
+    /** The body is the whole command; when the agent had to cut it, only the app may approve it. */
+    complete: boolean("complete").notNull().default(true),
+    url: text("url"),
+    /** pending → approved | denied | answered (by the phone) | expired | settled (answered on the agent). */
+    status: text("status").notNull().default("pending"),
+    /** `once` or `deny` for approvals (upstream's choice names); `reply` for an answered question. */
+    choice: text("choice"),
+    replyText: text("reply_text"),
+    decidedVia: text("decided_via"),
+    decidedDeviceId: uuid("decided_device_id"),
+    /** When the agent took the decision off the queue, and what it reported back. */
+    deliveredAt: timestamp("delivered_at", { withTimezone: true }),
+    outcome: text("outcome"),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    resolvedAt: timestamp("resolved_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("approval_request_agent_req_uq").on(t.userId, t.agentRef, t.requestId),
+    index("approval_request_user_status_idx").on(t.userId, t.status, t.expiresAt),
+    index("approval_request_agent_idx").on(t.agentRef, t.status),
+  ],
+);
+
+/**
+ * One single-use action token per (approval, device), sent only inside that device's push. A
+ * notification action (Approve / Deny / Reply without opening the app) presents it instead of a
+ * bearer. Only its SHA-256 is stored, and it dies with the approval.
+ */
+export const approvalActionToken = pgTable(
+  "approval_action_token",
+  {
+    tokenHash: text("token_hash").primaryKey(),
+    approvalId: uuid("approval_id")
+      .notNull()
+      .references(() => approvalRequest.id, { onDelete: "cascade" }),
+    deviceId: uuid("device_id"),
+    usedAt: timestamp("used_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("approval_action_token_approval_idx").on(t.approvalId)],
+);
+
+/** Per-user notification preferences: quiet hours in the user's own time zone. */
+export const notificationPrefs = pgTable("notification_prefs", {
+  userId: text("user_id")
+    .primaryKey()
+    .references(() => user.id, { onDelete: "cascade" }),
+  quietEnabled: boolean("quiet_enabled").notNull().default(false),
+  /** Minutes after local midnight; start inclusive, end exclusive, may wrap midnight. */
+  quietStart: integer("quiet_start").notNull().default(1320),
+  quietEnd: integer("quiet_end").notNull().default(420),
+  /** Whether approvals and questions also arrive silently during quiet hours. */
+  quietIncludesApprovals: boolean("quiet_includes_approvals").notNull().default(false),
+  timeZone: text("time_zone").notNull().default("UTC"),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+});

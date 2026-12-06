@@ -365,6 +365,14 @@ def lock_answer(request_id: str, question_id: str, answer: str | None) -> list[s
     return remaining
 
 
+def open_batch_clarifies() -> list[tuple[str, dict, tuple[str, ...]]]:
+    """``(request id, params, question ids)`` of every open batch clarify, any session: what an
+    out-of-band answerer (the owner's phone) may answer through :func:`lock_answer`."""
+    with _lock:
+        return [(req.id, dict(req.params), tuple(req.qids)) for req in _open.values()
+                if req.method == "clarify" and req.qids]
+
+
 def cancel(sid: str | None = None, reason: str = "interrupted", *, method: str | None = None) -> int:
     """Withdraw open requests — only *sid*'s (session.interrupt must not touch other sessions'), or
     every one when *sid* is None (shutdown); *method* narrows it to one request kind. Blocked waits

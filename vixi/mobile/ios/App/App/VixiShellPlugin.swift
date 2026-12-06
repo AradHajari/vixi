@@ -2,6 +2,7 @@ import AuthenticationServices
 import Capacitor
 import Security
 import UIKit
+import UserNotifications
 
 /// Native pieces with no official Capacitor plugin. JS side: src/native/vixi-shell.ts.
 @objc(VixiShellPlugin)
@@ -28,7 +29,8 @@ public class VixiShellPlugin: CAPPlugin, CAPBridgedPlugin, ASWebAuthenticationPr
         CAPPluginMethod(name: "storePending", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "storeRestore", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "storeFinish", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "storeManage", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "storeManage", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "setBadge", returnType: CAPPluginReturnPromise)
     ]
 
     private var authSession: ASWebAuthenticationSession?
@@ -193,6 +195,12 @@ public class VixiShellPlugin: CAPPlugin, CAPBridgedPlugin, ASWebAuthenticationPr
     /// APNs needs no extra config file, unlike FCM on Android.
     @objc func pushSupported(_ call: CAPPluginCall) {
         call.resolve(["supported": true])
+    }
+
+    /// The app icon's "needs you" count: requests waiting for an answer.
+    @objc func setBadge(_ call: CAPPluginCall) {
+        let count = max(0, call.getInt("count") ?? 0)
+        UNUserNotificationCenter.current().setBadgeCount(count) { _ in call.resolve() }
     }
 
     /// With the app lock on, cover the content before iOS takes the app-switcher snapshot.

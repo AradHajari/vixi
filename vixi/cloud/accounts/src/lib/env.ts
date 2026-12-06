@@ -86,6 +86,8 @@ const webSchema = sharedSchema.extend({
   GOOGLE_PLAY_SERVICE_ACCOUNT_JSON: optional,
   /** The audience the Pub/Sub push subscription puts in its OIDC token. */
   GOOGLE_PLAY_RTDN_AUDIENCE: optional,
+  /** "0": Android builds without the approvals messaging service get plain notifications. */
+  FCM_ACTIONABLE: z.enum(["0", "1"]).default("1"),
 }).superRefine((env, ctx) => {
   if (env.VIXI_IAP_GOOGLE !== "true") return;
   for (const key of ["GOOGLE_PLAY_SERVICE_ACCOUNT_JSON", "GOOGLE_PLAY_RTDN_AUDIENCE"] as const) {

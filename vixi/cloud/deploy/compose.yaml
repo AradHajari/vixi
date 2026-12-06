@@ -128,6 +128,7 @@ services:
       # apps fall back to the BotFather token form.
       TELEGRAM_MANAGER_BOT_TOKEN: ${TELEGRAM_MANAGER_BOT_TOKEN:-}
       TELEGRAM_API_URL: ${TELEGRAM_API_URL:-https://api.telegram.org}
+      FCM_ACTIONABLE: ${FCM_ACTIONABLE:-1}
       # Share links (/s/<token>): an R2 bucket in production, else the volume below.
       R2_SHARES_BUCKET: ${R2_SHARES_BUCKET:-}
       VIXI_SHARES_DIR: ${VIXI_SHARES_DIR:-/data/shares}

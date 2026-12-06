@@ -25,20 +25,28 @@ Registers, from ``register(ctx)``:
   desktop app connects out to, and a system-prompt section tells the model that while the owner
   shares, the browser tools drive their own signed-in Chrome and ``computer_use`` their desktop.
   ``VIXI_COMPUTER_RELAY=off`` turns both off.
+* Phone approvals (``approvals``): an approval prompt or a single ``clarify`` question becomes an
+  actionable notification (Approve / Deny, Reply) the owner can answer from the lock screen; the
+  answer goes back into the same waiting prompt (hook ``on_human_input_resolved`` withdraws it from
+  the phones when it is answered here). On a cloud agent it rides on the push configuration above;
+  on a desktop-local agent (no instance token) it uses this profile's Vixi sign-in (the ``vixi``
+  model provider), and only the approval hooks are installed.
 """
 
 from __future__ import annotations
 
 import json
 import logging
+import os
 import threading
 import time
 from typing import Any, Callable, Optional
 
 from plugins.dashboard_auth._shared import register_provider
 
+from .approvals import PhoneApprovals, cloud_auth, desktop_auth
 from .auth import VixiOwnerOIDCProvider, settings_from_env
-from .push import BackgroundSender, PushClient, PushConfig, PushError
+from .push import ENV_INSTANCE_TOKEN, BackgroundSender, PushClient, PushConfig, PushError
 from . import reminders
 
 logger = logging.getLogger(__name__)
@@ -128,6 +136,7 @@ class Notifier:
         self._clock = clock
         self._last_sent: dict[tuple[str, str], float] = {}
         self._lock = threading.Lock()
+        self.phone: Optional[PhoneApprovals] = None
 
     # ---- tool ---------------------------------------------------------------
 
@@ -146,15 +155,32 @@ class Notifier:
     # ---- hooks --------------------------------------------------------------
 
     def on_human_input_request(self, kind: str = "", session_id: str = "", platform: str = "",
+                               request_id: str = "", session_key: str = "", prompt: str = "",
                                **kwargs: Any) -> None:
         del kwargs
         try:
             if self._should_skip(platform):
                 return
-            title, body = HUMAN_INPUT_COPY.get(str(kind or ""), HUMAN_INPUT_FALLBACK)
-            self._enqueue(title, body, category=str(kind or "input"), session_id=session_id)
+            if self.phone is not None and self.phone.on_request(
+                    str(kind or ""), str(request_id or ""), str(session_key or ""), str(session_id or ""),
+                    str(prompt or "")):
+                return
+            self.notify_human_input(str(kind or ""), session_id)
         except Exception:
             logger.debug("vixi push: on_human_input_request failed", exc_info=True)
+
+    def on_human_input_resolved(self, request_id: str = "", outcome: str = "", **kwargs: Any) -> None:
+        del kwargs
+        if self.phone is not None:
+            try:
+                self.phone.on_resolved(str(request_id or ""), str(outcome or ""))
+            except Exception:
+                logger.debug("vixi push: on_human_input_resolved failed", exc_info=True)
+
+    def notify_human_input(self, kind: str, session_id: str) -> None:
+        """The plain "Vixi needs you" notification (no buttons)."""
+        title, body = HUMAN_INPUT_COPY.get(kind, HUMAN_INPUT_FALLBACK)
+        self._enqueue(title, body, category=kind or "input", session_id=session_id)
 
     def on_session_end(self, session_id: str = "", completed: bool = False, failed: bool = False,
                        interrupted: bool = False, platform: str = "", **kwargs: Any) -> None:
@@ -201,12 +227,15 @@ def _register_push(ctx: Any) -> Optional[Notifier]:
         return None
     client = PushClient(config)
     notifier = Notifier(ctx, client, BackgroundSender(client))
+    notifier.phone = PhoneApprovals(cloud_auth(config.api_url, config.token), fallback=notifier.notify_human_input,
+                                    public_url=config.public_url)
     ctx.register_tool(name="vixi_notify", toolset="vixi", schema=NOTIFY_SCHEMA, handler=notifier.handle_notify)
     ctx.register_tool(name="vixi_location_reminder", toolset="vixi", schema=reminders.SCHEMA,
                       handler=reminders.ReminderTool(client).handle)
     ctx.register_hook("on_human_input_request", notifier.on_human_input_request)
+    ctx.register_hook("on_human_input_resolved", notifier.on_human_input_resolved)
     ctx.register_hook("on_session_end", notifier.on_session_end)
-    logger.info("%s: push notifications on (%s)", _TAG, config.endpoint)
+    logger.info("%s: push notifications and phone approvals on (%s)", _TAG, config.endpoint)
     return notifier
 
 
@@ -232,11 +261,54 @@ def _register_relay(ctx: Any) -> None:
             pass
 
 
+class DesktopApprovals:
+    """Phone approvals for a desktop-local agent signed in to Vixi: the approval hooks only (there is
+    no instance token, so no ``vixi_notify`` and no "Vixi finished")."""
+
+    def __init__(self, ctx: Any, phone: PhoneApprovals) -> None:
+        self._ctx = ctx
+        self.phone = phone
+
+    def on_human_input_request(self, kind: str = "", session_id: str = "", platform: str = "",
+                               request_id: str = "", session_key: str = "", prompt: str = "",
+                               **kwargs: Any) -> None:
+        del kwargs
+        try:
+            if str(platform or "").strip().lower() in MESSAGING_PLATFORMS:
+                return
+            if _in_side_agent(self._ctx) or viewer_is_active(self._ctx):
+                return
+            self.phone.on_request(str(kind or ""), str(request_id or ""), str(session_key or ""),
+                                  str(session_id or ""), str(prompt or ""))
+        except Exception:
+            logger.debug("vixi approvals: on_human_input_request failed", exc_info=True)
+
+    def on_human_input_resolved(self, request_id: str = "", outcome: str = "", **kwargs: Any) -> None:
+        del kwargs
+        try:
+            self.phone.on_resolved(str(request_id or ""), str(outcome or ""))
+        except Exception:
+            logger.debug("vixi approvals: on_human_input_resolved failed", exc_info=True)
+
+
+def _register_desktop_approvals(ctx: Any) -> Optional[DesktopApprovals]:
+    """On a computer (no instance token), phone approvals ride on this profile's Vixi sign-in, read
+    when a prompt opens, so signing in or out later needs no restart."""
+    if (os.environ.get(ENV_INSTANCE_TOKEN) or "").strip():
+        return None
+    approvals = DesktopApprovals(ctx, PhoneApprovals(desktop_auth))
+    ctx.register_hook("on_human_input_request", approvals.on_human_input_request)
+    ctx.register_hook("on_human_input_resolved", approvals.on_human_input_resolved)
+    logger.info("%s: phone approvals for this computer on (uses the Vixi sign-in)", _TAG)
+    return approvals
+
+
 def register(ctx: Any) -> None:
     global LAST_SKIP_REASON
     kwargs, LAST_SKIP_REASON = register_provider(ctx, logger, _TAG, VixiOwnerOIDCProvider, settings_from_env)
     if kwargs is not None:
         logger.info("%s: registered sign-in provider 'vixi' (issuer=%s, client_id=%s, owner=%s)",
                     _TAG, kwargs["issuer"], kwargs["client_id"], kwargs["owner_sub"])
-    _register_push(ctx)
+    if _register_push(ctx) is None:
+        _register_desktop_approvals(ctx)
     _register_relay(ctx)

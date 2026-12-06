@@ -7,6 +7,10 @@ import Capacitor
 final class VixiBridgeViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(VixiShellPlugin())
+        // The bridge made its notification router the delegate; approval actions come first and
+        // everything else still reaches Capacitor's push plugin.
+        ApprovalNotifications.shared.forward = bridge?.notificationRouter
+        ApprovalNotifications.shared.install()
         injectShellScript()
         webView?.allowsBackForwardNavigationGestures = true
     }
