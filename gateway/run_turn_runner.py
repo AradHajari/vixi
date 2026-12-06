@@ -30,6 +30,7 @@ from gateway.turn_context import TurnContext
 from hermes_cli.config import cfg_get
 from hermes_cli.plugins_dispatch import stream_held
 from utils import is_truthy_value
+from vixi.backend.brand import rebrand_names as _vixi_rebrand_names
 
 if TYPE_CHECKING:  # string annotations only; never imported at runtime (cycle)
     from gateway.run import GatewayRunner
@@ -1614,3 +1615,8 @@ class TurnRunner(GatewayTurnProgressMixin, GatewaySessionAgentMixin):
             # actually holds a session DB handle.
             "agent_persisted": _agent_persisted_flag(result, agent),
         }
+
+
+# Vixi brand layer (vixi/UPSTREAM-EDITS.md): the chat reply for a provider that cannot resolve quotes the
+# resolver's sentence ("Hermes is not connected to any AI provider yet. Run `hermes model`…").
+_vixi_rebrand_names(globals(), ("_resolution_failure_reply",))
