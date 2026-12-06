@@ -1,0 +1,47 @@
+{
+  "download": {
+    "aria": "Download: {title}",
+    "starting": "Avvio…",
+    "peers": "Ricerca delle fonti ({peers} peer)…",
+    "progress": "{pct}% di {total}",
+    "speed": "{speed}/s",
+    "eta": "Mancano {eta}",
+    "peerCount": "{n} peer",
+    "converting": "Conversione per la riproduzione su ogni dispositivo… {pct}%",
+    "convertingNoPct": "Conversione per la riproduzione su ogni dispositivo…",
+    "sharing": "Quasi pronto…",
+    "cancel": "Annulla",
+    "cancelTitle": "Interrompi il download ed elimina quanto scaricato",
+    "cancelled": "Download annullato",
+    "failed": "Il download non è riuscito",
+    "playNow": "Riproduci ora",
+    "playWhileDownloading": "Parte mentre il resto si scarica",
+    "buffering": "Buffering… {pct}%",
+    "playsWhenDone": "Questo formato si riproduce a download finito",
+    "playerFailed": "Non si può ancora riprodurre. Riprova tra poco.",
+    "retry": "Riprova",
+    "fromSource": "Da {source}",
+    "credit": "Crediti: {text}",
+    "licence": "Licenza: {name}",
+    "viaTorrent": "tramite BitTorrent (Internet Archive)",
+    "switchedToDirect": "passato a un download diretto",
+    "unavailable": "Questo download non è più disponibile"
+  },
+  "title": {
+    "aria": "{title}: {verb, select, watch {dove guardarlo} listen {dove ascoltarlo} other {dove leggerlo}}",
+    "watch": "Dove guardarlo",
+    "listen": "Dove ascoltarlo",
+    "read": "Dove leggerlo",
+    "trailer": "Guarda il trailer",
+    "trailerOnYoutube": "Trailer su YouTube",
+    "more": "Altro",
+    "less": "Meno",
+    "copyrighted": "Protetto da copyright: Vixi non lo scarica, ma ecco dove puoi trovarlo legalmente.",
+    "unavailable": "Questa scheda non è più disponibile",
+    "openOn": "Apri {name}"
+  },
+  "player": {
+    "loading": "Caricamento del player…",
+    "failed": "Impossibile riprodurre questo file in streaming"
+  }
+}

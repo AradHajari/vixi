@@ -1,0 +1,21 @@
+{
+  "label": "Mô hình",
+  "triggerTitle": "Mô hình: trí tuệ nào trả lời trong cuộc trò chuyện này",
+  "pillLabel": "Mô hình trong cuộc trò chuyện này: {tier}",
+  "thisChat": "Cuộc trò chuyện này",
+  "default": "Mặc định",
+  "defaultHint": "Suy nghĩ ở mức vừa: câu trả lời cẩn thận, cân bằng.",
+  "tier": {
+    "smart": "Tốt nhất",
+    "fast": "Nhanh"
+  },
+  "desc": {
+    "smart": "Suy nghĩ nhiều nhất: câu trả lời sâu nhất cho viết lách, mã và câu hỏi khó.",
+    "fast": "Suy nghĩ một chút: câu trả lời nhanh nhất."
+  },
+  "locked": "Có trong các gói trả phí. Xem các gói",
+  "keepsHistory": "Chuyển đổi vẫn giữ lịch sử cuộc trò chuyện này.",
+  "saving": "Đang lưu",
+  "changeFailed": "Không thể đổi mô hình: {error}",
+  "helperTier": "Trợ lý này dùng mô hình {tier}"
+}

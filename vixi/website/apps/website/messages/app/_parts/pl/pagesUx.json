@@ -1,0 +1,14 @@
+{
+  "mode": {
+    "manual": "Pyta przed każdym ryzykownym działaniem.",
+    "smart": "Pyta tylko wtedy, gdy coś jest naprawdę ryzykowne.",
+    "auto": "Nigdy nie pyta. Wyjątki wybierasz poniżej."
+  },
+  "autoAll": "Wszystkie poniższe czynności bez pytania, także dodane później. Płatności zawsze zatwierdzasz Ty.",
+  "undo": "Cofnij",
+  "restored": "Przywrócono",
+  "searchSettings": "Szukaj w ustawieniach",
+  "searchActivity": "Szukaj w aktywności",
+  "planGift": "Nic do zapłaty ani do zarządzania.",
+  "planIncluded": "Co zawiera"
+}

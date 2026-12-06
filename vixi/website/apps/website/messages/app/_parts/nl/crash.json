@@ -1,0 +1,17 @@
+{
+  "titleScreen": "Er ging iets mis op dit scherm",
+  "titleApp": "Er ging iets mis",
+  "bodyScreen": "De rest van Vixi AI werkt nog. Probeer het opnieuw of meld het, dan lossen we het op.",
+  "bodyApp": "Vixi AI liep tegen een probleem aan. Probeer het opnieuw of meld het, dan lossen we het op.",
+  "retry": "Opnieuw proberen",
+  "reload": "Vixi AI opnieuw laden",
+  "retryFailed": "Dat hielp niet. Vixi AI opnieuw laden lost het meestal op.",
+  "report": "Melden",
+  "sending": "Versturen…",
+  "sent": "Bedankt. We hebben de melding ontvangen.",
+  "sendFailed": "De melding kon niet worden verstuurd. Kopieer de details of mail ze naar ons.",
+  "copy": "Details kopiëren",
+  "copied": "Gekopieerd",
+  "email": "Per e-mail sturen",
+  "details": "Foutdetails"
+}

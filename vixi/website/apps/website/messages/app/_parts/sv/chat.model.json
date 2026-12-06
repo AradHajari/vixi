@@ -1,0 +1,21 @@
+{
+  "label": "Modell",
+  "triggerTitle": "Modell: vilken intelligens som svarar i den här chatten",
+  "pillLabel": "Modell i den här chatten: {tier}",
+  "thisChat": "Den här chatten",
+  "default": "Standard",
+  "defaultHint": "Tänker måttligt: noggranna, balanserade svar.",
+  "tier": {
+    "smart": "Bäst",
+    "fast": "Snabb"
+  },
+  "desc": {
+    "smart": "Tänker mest: de djupaste svaren för text, kod och svåra frågor.",
+    "fast": "Tänker lite: de snabbaste svaren."
+  },
+  "locked": "Ingår i betalda abonnemang. Se abonnemang",
+  "keepsHistory": "Byte behåller den här chattens historik.",
+  "saving": "Sparar",
+  "changeFailed": "Kunde inte byta modell: {error}",
+  "helperTier": "Den här hjälparen använder modellen {tier}"
+}

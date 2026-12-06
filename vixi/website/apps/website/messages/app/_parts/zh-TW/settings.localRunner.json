@@ -1,0 +1,19 @@
+{
+  "title": "這台電腦",
+  "runHere": "在這台電腦上執行 Vixi",
+  "hint": "這台電腦開機時，Vixi 會在這裡工作，而不是在雲端。電腦睡眠後，雲端會從中斷處繼續。",
+  "state": {
+    "off": "已關閉。Vixi 在雲端執行。",
+    "preparing": "正在準備…",
+    "claiming": "正在將 Vixi 移到這台電腦…",
+    "starting": "正在將 Vixi 移到這台電腦…",
+    "running": "正在這台電腦上執行。",
+    "waiting": "Vixi 正在雲端完成一項工作，之後會移到這裡。",
+    "stopping": "正在將 Vixi 移回雲端…",
+    "error": "暫時在雲端執行（{detail}）。",
+    "unavailable": "請在這台電腦上啟動 Vixi AI 小幫手後再使用此功能。",
+    "standby": "Vixi 正在你的另一台電腦上執行。這台電腦透過執行助手來幫忙。"
+  },
+  "prefer": "優先使用這台電腦",
+  "preferHint": "當你有多台電腦開著時，Vixi 在這台電腦上執行。"
+}

@@ -1,0 +1,6 @@
+{
+  "manual": "Chiede prima di ogni azione rischiosa.",
+  "smart": "Chiede solo quando qualcosa è davvero rischioso.",
+  "auto": "Non chiede mai. <a>Eccezioni</a>",
+  "changeDefault": "Cambia predefinita"
+}

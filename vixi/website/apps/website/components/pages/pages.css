@@ -1,0 +1,31 @@
+/* Long-form reading styles for docs + legal (Vixi AI). Lives in the components layer so utilities still win. */
+/* Pin Tailwind v4's full layer order (see packages/ui app.css) in case this file loads before globals.css. */
+@layer properties, theme, base, components, utilities;
+@layer components {
+  .prose-tavix { font-size: 17px; line-height: 1.65; letter-spacing: -0.008em; color: color-mix(in oklab, var(--ink) 84%, var(--paper)); overflow-wrap: break-word; }
+  .prose-tavix > :first-child { margin-top: 0; }
+  .prose-tavix p, .prose-tavix ul, .prose-tavix ol { margin: 0 0 1.05em; }
+  .prose-tavix h2 {
+    font-family: var(--font-display); font-size: clamp(24px, 2.4vw, 30px); font-weight: 600; line-height: 1.18; letter-spacing: -0.024em;
+    color: var(--ink); margin: 2.1em 0 0.6em; scroll-margin-top: 96px; text-wrap: balance;
+  }
+  .prose-tavix h3 { font-family: var(--font-display); font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -0.016em; color: var(--ink); margin: 1.7em 0 0.45em; }
+  .prose-tavix ul { list-style: disc; padding-inline-start: 1.25em; }
+  .prose-tavix ol { list-style: decimal; padding-inline-start: 1.35em; }
+  .prose-tavix li { margin: 0.4em 0; padding-inline-start: 0.2em; }
+  .prose-tavix li::marker { color: var(--faint); }
+  .prose-tavix a { color: var(--iris); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in oklab, var(--iris) 40%, transparent); }
+  .prose-tavix a:hover { text-decoration-color: currentColor; }
+  /* A button inside prose keeps its own colours and no underline (the link rule above is more specific than .btn-pill-primary: indigo on the ink pill was 3.6:1). */
+  .prose-tavix a.btn-pill { text-decoration: none; }
+  .prose-tavix a.btn-pill-primary { color: var(--ink-fg); }
+  .prose-tavix strong { font-weight: 600; color: var(--ink); }
+  .prose-tavix em { font-style: normal; color: var(--ink); font-weight: 500; }
+  .prose-tavix code, .prose-tavix kbd { font-family: var(--font-mono); font-size: 0.84em; background: var(--mist); border: 1px solid var(--line); border-radius: 6px; padding: 0.08em 0.38em; color: var(--ink); }
+  .prose-tavix .lede { font-size: clamp(19px, 1.6vw, 21px); line-height: 1.5; color: var(--muted); letter-spacing: -0.012em; }
+}
+
+/* Mascot grid tile hover (brand page) */
+.pose-tile img { transition: transform 0.4s var(--ease-tavix); }
+.pose-tile:hover img { transform: translateY(-4px) scale(1.03); }
+@media (prefers-reduced-motion: reduce) { .pose-tile img { transition: none; } .pose-tile:hover img { transform: none; } }

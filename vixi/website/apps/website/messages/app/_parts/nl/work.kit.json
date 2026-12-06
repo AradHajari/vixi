@@ -1,0 +1,234 @@
+{
+  "loading": "Laden",
+  "working": "Bezig",
+  "copyLabel": "{label} kopiëren",
+  "time": {
+    "never": "nooit",
+    "justNow": "zojuist",
+    "minAgo": "{n, plural, one {# min geleden} other {# min geleden}}",
+    "hoursAgo": "{n, plural, one {# u geleden} other {# u geleden}}",
+    "yesterday": "gisteren",
+    "daysAgo": "{n, plural, one {# dag geleden} other {# dagen geleden}}",
+    "now": "nu",
+    "inMin": "{n, plural, one {over # min} other {over # min}}",
+    "inHours": "{n, plural, one {over # u} other {over # u}}",
+    "tomorrow": "morgen",
+    "inDays": "{n, plural, one {over # dag} other {over # dagen}}"
+  },
+  "role": {
+    "owner": "Eigenaar",
+    "admin": "Beheerder",
+    "security_admin": "Beveiligingsbeheerder",
+    "billing_admin": "Factureringsbeheerder",
+    "member": "Lid",
+    "guest": "Gast",
+    "viewer": "Kijker",
+    "school_admin": "Schoolbeheerder",
+    "teacher": "Docent",
+    "student": "Leerling",
+    "guardian": "Voogd"
+  },
+  "provider": {
+    "upload": "Uploads",
+    "web": "Webpagina's",
+    "meeting": "Vergadernotities"
+  },
+  "classification": {
+    "public": "Openbaar",
+    "internal": "Intern",
+    "confidential": "Vertrouwelijk",
+    "restricted": "Beperkt"
+  },
+  "risk": {
+    "title": "Risico",
+    "chipTitle": "{label}: {word}",
+    "chipLabel": "{label}:",
+    "reversibility": {
+      "label": "Omkeerbaarheid",
+      "words": [
+        "Alleen lezen",
+        "Makkelijk ongedaan te maken",
+        "Moeilijk ongedaan te maken",
+        "Niet ongedaan te maken"
+      ]
+    },
+    "money": {
+      "label": "Geld",
+      "words": [
+        "Geen geld",
+        "Onder $50",
+        "Onder $500",
+        "$500 of meer"
+      ]
+    },
+    "reach": {
+      "label": "Bereik",
+      "words": [
+        "Alleen jij",
+        "Je team",
+        "Heel het bedrijf",
+        "Buiten het bedrijf"
+      ]
+    },
+    "sensitivity": {
+      "label": "Gevoeligheid",
+      "words": [
+        "Openbaar",
+        "Intern",
+        "Vertrouwelijk",
+        "Beperkt"
+      ]
+    }
+  },
+  "data": {
+    "screenshot": "Schermafbeelding",
+    "run": {
+      "queued": "In wachtrij",
+      "running": "Bezig",
+      "waiting": "Wachtend",
+      "succeeded": "Geslaagd",
+      "failed": "Mislukt",
+      "cancelled": "Geannuleerd",
+      "refused": "Geweigerd"
+    },
+    "trigger": {
+      "manual": "Wanneer je het start",
+      "schedule": "Volgens schema ({cron})",
+      "email": "Wanneer er een e-mail binnenkomt",
+      "slack": "Bij een Slack-{event}",
+      "slackDefaultEvent": "bericht",
+      "webhook": "Wanneer de webhook wordt aangeroepen",
+      "event": "Wanneer {source} {event} stuurt",
+      "file": "Wanneer er een bestand wordt toegevoegd"
+    },
+    "flow": {
+      "get": "{source} ophalen",
+      "approves": "{approver} keurt goed",
+      "if": "Als {cond}",
+      "notify": "{channel} op de hoogte stellen"
+    },
+    "source": {
+      "uploaded": "Geüploade bestanden",
+      "folders": "{provider}: {count, plural, one {# map} other {# mappen}}",
+      "files": "{provider}: {count, plural, one {# bestand} other {# bestanden}}",
+      "channels": "{provider}: {count, plural, one {# kanaal} other {# kanalen}}"
+    },
+    "verb": {
+      "send": "Versturen",
+      "post": "Posten",
+      "reply": "Antwoorden",
+      "pay_bill": "Betalen",
+      "pay": "Betalen",
+      "submit_form": "Een formulier indienen",
+      "create_bill": "Een rekening aanmaken",
+      "fill": "Een formulier invullen",
+      "update_deal": "Een deal bijwerken",
+      "delete": "Verwijderen",
+      "share_public": "Openbaar delen",
+      "continue": "De workflow voortzetten"
+    },
+    "toolWithApp": "{verb} ({app})",
+    "thePayee": "de ontvanger",
+    "payTitle": "{payee} {amount} betalen",
+    "toolTarget": "{verb} → {target}",
+    "runLabel": {
+      "workflow": "Workflowrun",
+      "task": "Taak",
+      "chat": "Chat",
+      "request": "Verzoek"
+    },
+    "action": {
+      "org_create": "heeft de organisatie gemaakt",
+      "org_update": "heeft organisatie-instellingen gewijzigd",
+      "org_invite": "heeft mensen uitgenodigd",
+      "org_invite_accept": "is toegetreden",
+      "org_invite_revoke": "heeft een uitnodiging ingetrokken",
+      "org_member_update": "heeft een lid gewijzigd",
+      "org_member_offboard": "heeft een lid offboard",
+      "org_group_create": "heeft een groep gemaakt",
+      "org_group_update": "heeft een groep hernoemd",
+      "org_group_delete": "heeft een groep verwijderd",
+      "org_group_members": "heeft groepsleden gewijzigd",
+      "org_domain_add": "heeft een domein toegevoegd",
+      "org_domain_verify": "heeft een domein geverifieerd",
+      "org_sso_update": "heeft single sign-on gewijzigd",
+      "org_sso_delete": "heeft single sign-on uitgezet",
+      "org_scim_token_rotate": "heeft het SCIM-token vernieuwd",
+      "org_scim_token_revoke": "heeft het SCIM-token ingetrokken",
+      "org_billing_seats": "heeft seats gewijzigd",
+      "space_create": "heeft een Space gemaakt",
+      "space_update": "heeft een Space gewijzigd",
+      "space_members": "heeft gewijzigd wie een Space kan zien",
+      "knowledge_source_create": "heeft een bron gekoppeld",
+      "knowledge_source_delete": "heeft een bron verwijderd",
+      "knowledge_upload": "heeft een bestand geüpload",
+      "knowledge_document_delete": "heeft een bestand verwijderd",
+      "knowledge_search": "heeft in bedrijfskennis gezocht",
+      "knowledge_answer": "heeft een vraag gesteld",
+      "knowledge_access_request": "heeft toegang tot een document gevraagd",
+      "knowledge_access_approve": "heeft een document gedeeld",
+      "knowledge_access_deny": "heeft een toegangsverzoek geweigerd",
+      "knowledge_answer_verify": "heeft een antwoord geverifieerd",
+      "knowledge_memory_delete": "heeft een herinnering verwijderd",
+      "agent_create": "heeft een teamgenoot gemaakt",
+      "agent_update": "heeft een teamgenoot gewijzigd",
+      "agent_stage": "heeft de fase van een teamgenoot gewijzigd",
+      "agent_stage_override": "heeft een teamgenoot bevorderd (override)",
+      "agent_retire": "heeft een teamgenoot gepensioneerd",
+      "agent_propose": "heeft een actie voorgesteld",
+      "agent_proposal_accept": "heeft een voorstel geaccepteerd",
+      "agent_proposal_reject": "heeft een voorstel afgewezen",
+      "agent_report": "heeft aan de eigenaar gerapporteerd",
+      "agent_escalation": "heeft geëscaleerd naar de eigenaar",
+      "agent_budget_paused": "is gepauzeerd bij het budget",
+      "delegation_grant": "heeft tools gedelegeerd",
+      "delegation_revoke": "heeft een delegatie ingetrokken",
+      "policy_update": "heeft een beleid gewijzigd",
+      "policy_deny": "is geblokkeerd door beleid",
+      "policy_approve": "had goedkeuring nodig",
+      "policy_propose": "heeft voorgesteld (schaduwmodus)",
+      "approval_request": "heeft om goedkeuring gevraagd",
+      "approval_approve": "heeft een verzoek goedgekeurd",
+      "approval_deny": "heeft een verzoek geweigerd",
+      "approval_expire": "goedkeuring verlopen",
+      "approval_passkey_failed": "heeft een passkey-controle niet doorstaan",
+      "audit_export_create": "heeft een auditexport toegevoegd",
+      "audit_export_delete": "heeft een auditexport verwijderd",
+      "run_tainted": "heeft externe inhoud gelezen (uitgaand vereist goedkeuring)",
+      "slack_install": "heeft de Slack-app geïnstalleerd",
+      "slack_uninstall": "heeft de Slack-app verwijderd",
+      "exposure_fix": "heeft een blootstelling verholpen",
+      "exposure_ignore": "heeft een blootstelling genegeerd",
+      "exposure_scan": "heeft een blootstellingsscan uitgevoerd"
+    },
+    "audit": {
+      "aTeammate": "Een teamgenoot",
+      "someone": "Iemand",
+      "killSwitch": "heeft de noodschakelaar gebruikt ({what})",
+      "ran": "heeft {what} uitgevoerd",
+      "line": "{actor} {action}",
+      "lineDetail": "{actor} {action}: {detail}",
+      "lineFor": "{actor} {action} voor {name}",
+      "lineDetailFor": "{actor} {action}: {detail} voor {name}"
+    }
+  },
+  "graph": {
+    "type": {
+      "trigger": "Trigger",
+      "fetch": "Ophalen",
+      "agent": "Vixi",
+      "tool": "Actie",
+      "approval": "Goedkeuring",
+      "condition": "Voorwaarde",
+      "transform": "Transformatie",
+      "notify": "Melding",
+      "swarm": "Team van helpers"
+    }
+  },
+  "inviteResult": {
+    "emailSent": "E-mail verstuurd",
+    "sendYourself": "Stuur deze link zelf",
+    "note": "{count, plural, one {We konden deze uitnodiging niet mailen, dus stuur de link zelf. Hij werkt alleen voor dat adres.} other {We konden deze uitnodigingen niet mailen, dus stuur de links zelf. Elke link werkt alleen voor zijn eigen adres.}}",
+    "copyLabel": "uitnodigingslink voor {email}"
+  }
+}

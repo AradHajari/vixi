@@ -1,0 +1,16 @@
+{
+  "manage": "Gestionar sitios",
+  "title": "Inicios de sesión guardados",
+  "description": "Los sitios web en los que Vixi puede iniciar sesión por ti y cómo inicias sesión en cada uno.",
+  "close": "Cerrar",
+  "add": "Añadir un sitio",
+  "empty": "Aún no hay sitios. Añade uno, o Vixi te ofrecerá guardar un inicio de sesión cuando lo necesite.",
+  "methodPassword": "Contraseña",
+  "methodSocial": "Sesión iniciada con {provider}",
+  "methodBrowser": "Sesión iniciada en el navegador",
+  "signInAgain": "Iniciar sesión de nuevo",
+  "signInAgainPrompt": "Abre {site} en el navegador y pásame la página para que inicie sesión yo mismo.",
+  "remove": "Quitar",
+  "removeLabel": "Quitar {site}",
+  "removed": "Se quitó {site}"
+}

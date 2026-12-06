@@ -1,0 +1,4 @@
+{
+  "toggle": "{count, plural, one {# connexion ancienne} other {# connexions anciennes}}",
+  "detail": "Pas utilisées depuis 30 jours. Toujours connectées."
+}

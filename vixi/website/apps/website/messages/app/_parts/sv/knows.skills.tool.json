@@ -1,0 +1,20 @@
+{
+  "title": "Sparad kod",
+  "approved": "Granskad",
+  "pending": "Väntar på granskning",
+  "changed": "Ändrad utanför Vixi",
+  "rejected": "Avvisad",
+  "version": "Version {version}",
+  "approvedDetail": "Vixi skrev den här koden för att återanvända den i liknande uppgifter. En säkerhetsgranskning godkände den {date}.",
+  "approvedDetailNoDate": "Vixi skrev den här koden för att återanvända den i liknande uppgifter. En säkerhetsgranskning godkände den.",
+  "pendingDetail": "Vixi sparade den här koden, men säkerhetsgranskningen kunde inte köras än. Den körs inte förrän granskningen godkänner den.",
+  "changedDetail": "Koden ändrades utanför Vixi, så den körs inte förrän Vixi sparar och granskar den igen.",
+  "rejectedDetail": "Säkerhetsgranskningen avvisade den här koden, så den körs inte.",
+  "reach": "Vad den kan nå",
+  "never": "Den kan inte köra andra program eller läsa dina lösenord.",
+  "why": "Granskningens anteckningar",
+  "showCode": "Visa kod",
+  "hideCode": "Dölj kod",
+  "noCode": "Kodfilen saknas.",
+  "revokeHint": "Ta bort den här färdigheten för att ta bort koden för gott. Lås den så att Vixi inte ändrar den."
+}

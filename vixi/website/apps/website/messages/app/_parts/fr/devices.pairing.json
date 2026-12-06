@@ -1,0 +1,12 @@
+{
+  "remove": "Retirer",
+  "removeTitle": "Retirer {name} ?",
+  "removeBody": "Il s’arrête immédiatement. Associez-le de nouveau pour l’utiliser.",
+  "removed": "{name} retiré",
+  "replaceIntro": "Ou remplacez un ordinateur que vous n’utilisez plus :",
+  "replace": "Remplacer {name}",
+  "replaceTitle": "Remplacer {name} ?",
+  "replaceBody": "{name} s’arrête immédiatement. Associez-le de nouveau pour l’utiliser.",
+  "replaced": "{old} retiré. {name} est connecté.",
+  "limitWho": "{name} veut se connecter. Votre forfait a de la place pour {count, plural, one {# ordinateur} other {# ordinateurs}}."
+}

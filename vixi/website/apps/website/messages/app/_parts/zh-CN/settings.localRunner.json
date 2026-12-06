@@ -1,0 +1,19 @@
+{
+  "title": "这台电脑",
+  "runHere": "在这台电脑上运行 Vixi",
+  "hint": "这台电脑开机时，Vixi 会在这里工作，而不是在云端。电脑休眠后，云端会从中断处继续。",
+  "state": {
+    "off": "已关闭。Vixi 在云端运行。",
+    "preparing": "正在准备…",
+    "claiming": "正在将 Vixi 移到这台电脑…",
+    "starting": "正在将 Vixi 移到这台电脑…",
+    "running": "正在这台电脑上运行。",
+    "waiting": "Vixi 正在云端完成一项任务，之后会移到这里。",
+    "stopping": "正在将 Vixi 移回云端…",
+    "error": "暂时在云端运行（{detail}）。",
+    "unavailable": "请在这台电脑上启动 Vixi AI 助手后再使用此功能。",
+    "standby": "Vixi 正在你的另一台电脑上运行。这台电脑通过运行助手来帮忙。"
+  },
+  "prefer": "优先使用这台电脑",
+  "preferHint": "当你有多台电脑开着时，Vixi 在这台电脑上运行。"
+}

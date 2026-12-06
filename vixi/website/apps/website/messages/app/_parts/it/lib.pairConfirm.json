@@ -1,0 +1,9 @@
+{
+  "browser": "Consentire al browser “{name}” ({os}) di usare il tuo Vixi AI?\n\nContinua solo se l’hai appena avviato dal tuo browser.",
+  "computer": "Consentire al computer “{name}” ({os}) di usare il tuo Vixi AI?\n\nContinua solo se l’hai appena avviato dal tuo computer.",
+  "allow": "Consenti",
+  "requester": "Richiesto da {from}.",
+  "app": "App Vixi AI",
+  "cli": "Riga di comando di Vixi",
+  "codeInvalid": "Quel codice non ha funzionato. Controllalo e riprova."
+}

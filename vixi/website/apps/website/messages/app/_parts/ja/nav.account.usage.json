@@ -1,0 +1,12 @@
+{
+  "title": "使用状況",
+  "window5h": "5時間",
+  "window7d": "7日間",
+  "window30d": "30日間",
+  "windowDay": "本日",
+  "windowOther": "上限",
+  "notReported": "未報告",
+  "used": "{window}上限の{pct}%を使用",
+  "resetsIn": "{when}後にリセット",
+  "resetsAt": "{when}にリセット"
+}

@@ -1,0 +1,17 @@
+/*
+ * The public site's stylesheet, one file: the global tokens and utilities, the per-script rules, and the component
+ * styles every page can need (nav, landing, interactive visuals, demos). One render-blocking request instead of a
+ * dozen small ones. Imported by app/[locale]/layout.tsx and app/global-not-found.tsx; components don't import these.
+ */
+@import "../../../packages/ui/src/styles/globals.css";
+@import "../../../packages/ui/src/styles/i18n.css";
+@import "../components/marketing/marketing.css";
+@import "../components/nav/nav.css";
+@import "../components/landing/landing.css";
+@import "../components/pages/interactive.css";
+@import "../components/demos/demos.css";
+@import "../components/demos/code-demo.css";
+@import "../components/demos/edu-demo.css";
+@import "../components/demos/showcase.css";
+/* @vixi/ui is a workspace symlink: Tailwind does not scan it on its own, so name its sources (the shell does the same). */
+@source "../../../packages/ui/src";

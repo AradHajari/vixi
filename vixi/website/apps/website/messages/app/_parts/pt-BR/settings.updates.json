@@ -1,0 +1,11 @@
+{
+  "title": "App do Vixi AI",
+  "version": "Vixi AI {version}",
+  "hint": "As atualizações são baixadas em segundo plano. Você escolhe quando reiniciar.",
+  "check": "Verificar atualizações",
+  "checking": "Verificando atualizações…",
+  "latest": "Você tem a versão mais recente.",
+  "ready": "A versão {version} está pronta para instalar.",
+  "restart": "Reiniciar para atualizar",
+  "failed": "Não foi possível verificar atualizações: {error}"
+}

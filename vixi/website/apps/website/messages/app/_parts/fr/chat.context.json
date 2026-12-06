@@ -1,0 +1,15 @@
+{
+  "summarized": "Messages précédents résumés",
+  "continued": "Suite d’un chat précédent",
+  "showSummary": "Afficher ce que Vixi a gardé des messages précédents",
+  "hideSummary": "Masquer le résumé",
+  "note": "Vixi travaille désormais à partir de ce résumé. Les messages ci-dessus restent ici pour vous.",
+  "continuedNote": "Ce chat a commencé avec ce résumé du précédent.",
+  "fallback": "Il est plus court que d’habitude cette fois-ci.",
+  "summarizing": "Résumé des messages précédents en cours…",
+  "full": "Ce chat est trop long pour que Vixi continue, même après l’avoir résumé. Continuez dans un nouveau chat : il commence par un résumé de celui-ci, et ce chat reste tel quel.",
+  "continueNew": "Continuer dans un nouveau chat",
+  "continuedTitle": "{title} (suite)",
+  "compacted": "Conversation compactée",
+  "compacting": "Compactage de la conversation…"
+}

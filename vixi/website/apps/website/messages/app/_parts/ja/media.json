@@ -1,0 +1,47 @@
+{
+  "download": {
+    "aria": "ダウンロード：{title}",
+    "starting": "開始中…",
+    "peers": "ソースを探しています（ピア {peers}）…",
+    "progress": "{pct}% / {total}",
+    "speed": "{speed}/s",
+    "eta": "残り{eta}",
+    "peerCount": "ピア {n}",
+    "converting": "どの端末でも再生できるよう変換中… {pct}%",
+    "convertingNoPct": "どの端末でも再生できるよう変換中…",
+    "sharing": "まもなく完了…",
+    "cancel": "キャンセル",
+    "cancelTitle": "ダウンロードを止めて、取得したデータを削除します",
+    "cancelled": "ダウンロードをキャンセルしました",
+    "failed": "ダウンロードに失敗しました",
+    "playNow": "今すぐ再生",
+    "playWhileDownloading": "残りをダウンロードしながら再生します",
+    "buffering": "バッファリング中… {pct}%",
+    "playsWhenDone": "この形式はダウンロード完了後に再生できます",
+    "playerFailed": "まだ再生できません。少し待ってからもう一度お試しください。",
+    "retry": "再試行",
+    "fromSource": "提供元：{source}",
+    "credit": "クレジット：{text}",
+    "licence": "ライセンス：{name}",
+    "viaTorrent": "BitTorrent 経由（Internet Archive）",
+    "switchedToDirect": "直接ダウンロードに切り替えました",
+    "unavailable": "このダウンロードはもう利用できません"
+  },
+  "title": {
+    "aria": "{title}：{verb}",
+    "watch": "視聴できる場所",
+    "listen": "聴ける場所",
+    "read": "読める場所",
+    "trailer": "予告編を再生",
+    "trailerOnYoutube": "YouTube で予告編を見る",
+    "more": "もっと見る",
+    "less": "閉じる",
+    "copyrighted": "著作権で保護されています。Vixi はダウンロードしませんが、正規に入手できる場所はこちらです。",
+    "unavailable": "このカードはもう利用できません",
+    "openOn": "{name}を開く"
+  },
+  "player": {
+    "loading": "プレーヤーを読み込み中…",
+    "failed": "このファイルをストリーミングできませんでした"
+  }
+}

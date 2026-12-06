@@ -1,0 +1,17 @@
+{
+  "titleScreen": "Something went wrong on this screen",
+  "titleApp": "Something went wrong",
+  "bodyScreen": "The rest of Vixi AI still works. Try again, or report it so we can fix it.",
+  "bodyApp": "Vixi AI hit a problem. Try again, or report it so we can fix it.",
+  "retry": "Try again",
+  "reload": "Reload Vixi AI",
+  "retryFailed": "That didn't fix it. Reloading Vixi AI usually does.",
+  "report": "Report",
+  "sending": "Sending…",
+  "sent": "Thanks. We got the report.",
+  "sendFailed": "Couldn't send the report. Copy the details or email them to us instead.",
+  "copy": "Copy details",
+  "copied": "Copied",
+  "email": "Email instead",
+  "details": "Error details"
+}

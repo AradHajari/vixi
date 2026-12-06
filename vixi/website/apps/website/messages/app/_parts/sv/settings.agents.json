@@ -1,0 +1,82 @@
+{
+  "nav": "Kodagenter",
+  "title": "Kodagenter och prenumerationer",
+  "lead": "Välj vilka kodagenter Vixi får använda och med vilken prenumeration. Vixi ser aldrig dina lösenord eller inloggningstokens.",
+  "loadError": "Det gick inte att leta efter dina kodagenter. Kontrollera att datorn är på och uppkopplad och försök igen.",
+  "empty": {
+    "title": "Ingen dator ansluten",
+    "body": "Anslut en dator så att Vixi kan hitta de kodagenter som är installerade på den.",
+    "action": "Anslut en dator"
+  },
+  "state": {
+    "working": "Fungerar",
+    "unverified": "Inte testad än",
+    "checking": "Testar…",
+    "failed": "Testet misslyckades",
+    "needs_login": "Inte ansluten",
+    "missing": "Inte installerad",
+    "off": "Av"
+  },
+  "via": {
+    "apiKey": "API-nyckel",
+    "plan": "{plan}-abonnemang",
+    "subscription": "Din prenumeration"
+  },
+  "foundOn": "på {computer}",
+  "missing": "Hittades inte på din dator. Installera den och öppna sedan den här skärmen igen.",
+  "missingHint": "Hittades inte på din dator. Så här installerar du den: {hint}",
+  "testOk": "Testet lyckades på {s} s",
+  "allow": "Låt Vixi använda {agent}",
+  "connect": "Anslut",
+  "connecting": "Väntar på att du loggar in…",
+  "connectHint": "Öppnar {agent}s egen inloggning i din webbläsare. Vixi ser aldrig ditt lösenord eller din token.",
+  "connectingHint": "Slutför inloggningen på {agent} i din webbläsare. Den här skärmen uppdateras av sig själv.",
+  "connectHintTerminal": "Öppnar ett Terminal-fönster på din dator så att du kan logga in på {agent}. Vixi ser aldrig ditt lösenord eller din token.",
+  "connectingHintTerminal": "Slutför inloggningen på {agent} i Terminal-fönstret. Den här skärmen uppdateras av sig själv.",
+  "connectTimeout": "Inloggningen på {agent} slutfördes inte. Tryck på Anslut för att försöka igen.",
+  "connectFailed": "Det gick inte att starta inloggningen på {agent}. Öppna {agent} en gång i en terminal, logga in där, kom tillbaka och tryck på Testa.",
+  "useKey": "Använd en API-nyckel i stället",
+  "key": {
+    "label": "API-nyckel",
+    "placeholder": "Klistra in din nyckel",
+    "save": "Verifiera och spara",
+    "bad": "Den nyckeln fungerade inte. Kontrollera den och klistra in den igen.",
+    "hint": "Sparas i datorns Keychain och används bara för {agent}.",
+    "remove": "Ta bort nyckel",
+    "saving": "Sparar…",
+    "verifying": "Verifierar din nyckel…",
+    "desktopOnly": "API-nycklar sparas på din dator, inte i webbläsaren. Öppna Vixi-skrivbordsappen, gå till Inställningar > Kodagenter och lägg till din {agent}-nyckel där.",
+    "openDesktop": "Öppna Vixi-skrivbordsappen",
+    "noDesktop": "Skrivbordsappen öppnades inte.",
+    "download": "Ladda ner"
+  },
+  "cancel": "Avbryt",
+  "test": "Testa",
+  "testAgain": "Testa igen",
+  "testing": "Skickar ett pytteliten testmeddelande…",
+  "testFailed": "Testmeddelandet fick inget svar. Kontrollera inloggningen och tryck på Testa igen.",
+  "usage": {
+    "title": "Användning",
+    "window5h": "Gräns på 5 timmar",
+    "window7d": "Veckogräns",
+    "windowOther": "Användningsgräns",
+    "used": "{pct} % använt",
+    "resets": "nollställs {when}",
+    "tokens": "{n} tokens",
+    "notReported": "{agent} rapporterar inte sin användning.",
+    "notReportedShort": "Inte rapporterad",
+    "counted": "Vixi har räknat {n} tokens den här månaden.",
+    "session": "Idag",
+    "week": "Den här veckan",
+    "month": "Den här månaden",
+    "byProject": "Per projekt",
+    "synced": "Uppdaterad {when}"
+  },
+  "project": {
+    "allow": "Tillåt {agent} i det här projektet",
+    "offInSettings": "Av i Inställningar",
+    "notConnected": "Inte ansluten än",
+    "hint": "En agent som är avstängd används aldrig i det här projektet.",
+    "manage": "Ställ in agenter"
+  }
+}

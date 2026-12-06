@@ -1,0 +1,120 @@
+{
+  "title": "Zużycie",
+  "description": "Ile kosztował Twój Vixi, według rodzaju pracy, dnia i czatu. Koszty są szacowane na podstawie dokładnego zużycia według cen katalogowych.",
+  "scope": {
+    "label": "Czyje zużycie",
+    "me": "Moje",
+    "org": "Organizacja"
+  },
+  "range": {
+    "label": "Zakres czasu",
+    "period": "Ten okres rozliczeniowy",
+    "7d": "Ostatnie 7 dni",
+    "30d": "Ostatnie 30 dni",
+    "90d": "Ostatnie 90 dni",
+    "this_month": "Ten miesiąc",
+    "last_month": "Ostatni miesiąc"
+  },
+  "kpi": {
+    "total": "Łączny koszt",
+    "requests": "Żądania",
+    "tokens": "Tokeny",
+    "images": "Obrazy",
+    "up": "O {pct}% więcej niż w poprzednim okresie",
+    "down": "O {pct}% mniej niż w poprzednim okresie",
+    "same": "Tyle samo co w poprzednim okresie",
+    "noPrev": "Nie ma jeszcze z czym porównać"
+  },
+  "daily": {
+    "title": "Koszt dziennie",
+    "chartLabel": "Koszt dziennie przez {days} dni, łącznie {total}",
+    "hover": "{date}: {cost} · {requests} żądań",
+    "peak": "Najdroższy dzień {cost}",
+    "today": "Dziś",
+    "none": "W tym zakresie nie ma jeszcze zużycia."
+  },
+  "byType": {
+    "title": "Według rodzaju pracy",
+    "notMetered": "Jeszcze nie mierzone"
+  },
+  "category": {
+    "chat": "Czaty",
+    "helpers": "Pomocnicy i zespoły",
+    "automations": "Automatyzacje",
+    "browser": "Przeglądarka",
+    "tools": "Płatne narzędzia i konektory",
+    "files": "Pliki, wyszukiwanie i pamięć",
+    "voice": "Głos",
+    "images": "Obrazy",
+    "other": "Inne"
+  },
+  "byTier": {
+    "title": "Według poziomu inteligencji",
+    "none": "W tym okresie nic nie zużyto."
+  },
+  "tier": {
+    "smart": "Najlepszy",
+    "fast": "Szybki",
+    "image": "Generowanie obrazów",
+    "embed": "Indeksowanie wyszukiwania i pamięci",
+    "other": "Inne"
+  },
+  "top": {
+    "chats": "Najczęstsze czaty",
+    "automations": "Najczęstsze automatyzacje",
+    "untitled": "Czat bez tytułu lub usunięty",
+    "untitledAutomation": "Automatyzacja",
+    "requests": "{count, plural, one {# żądanie} few {# żądania} many {# żądań} other {# żądania}}",
+    "none": "Na razie nic."
+  },
+  "members": {
+    "title": "Osoby",
+    "description": "Wszyscy w Twojej organizacji, od najdroższych. Otwórz osobę, aby zobaczyć szczegóły.",
+    "teammate": "Zespołowy asystent AI",
+    "back": "Wszyscy",
+    "viewing": "Zużycie: {name}",
+    "share": "{pct}% całości"
+  },
+  "detail": {
+    "title": "Szczegóły",
+    "description": "Jeden wiersz na dzień, rodzaj pracy, model i czat.",
+    "more": "Pokaż więcej",
+    "export": "Eksportuj CSV",
+    "empty": "Brak wierszy w tym zakresie.",
+    "helpers": "Pomocnicy w: {title}",
+    "helpersUntitled": "Pomocnicy",
+    "noItem": "—",
+    "col": {
+      "date": "Data",
+      "member": "Osoba",
+      "type": "Rodzaj pracy",
+      "item": "Czat lub automatyzacja",
+      "tier": "Model",
+      "requests": "Żądania",
+      "inputTokens": "Tokeny wejściowe",
+      "outputTokens": "Tokeny wyjściowe",
+      "cacheRead": "Odczytane tokeny z pamięci podręcznej",
+      "cacheWrite": "Zapisane tokeny w pamięci podręcznej",
+      "units": "Obrazy",
+      "cost": "Koszt"
+    }
+  },
+  "updated": "Zaktualizowano {when}.",
+  "notMeteredNote": "Przeglądarka, płatne narzędzia i głos nie są jeszcze mierzone, więc nie pokazują kosztu.",
+  "error": "Nie udało się wczytać Twojego zużycia.",
+  "retry": "Spróbuj ponownie",
+  "allowance": {
+    "title": "Dzisiejszy limit",
+    "left": "Zostało {pct}%",
+    "reached": "Limit na dziś wyczerpany",
+    "amountLeft": "Zostało {left} z {limit}",
+    "reachedAmount": "Wykorzystano całe {limit} na dziś",
+    "usedToday": "Zostało {pct}% · dziś wykorzystano {used}",
+    "resetsAt": "Odnowienie o {time} ({relative})",
+    "counts": "Liczy się każde zapytanie do AI: czaty, pomocnicy i zespoły, automatyzacje, obrazy oraz wyszukiwanie i pamięć.",
+    "notCounted": "Korzystanie z przeglądarki i głos się nie liczą.",
+    "resetsDaily": "Odnawia się codziennie o 00:00 UTC",
+    "upgrade": "Zwiększ limit"
+  },
+  "period": "{from} – {to}"
+}

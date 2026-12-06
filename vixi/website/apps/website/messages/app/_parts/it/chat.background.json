@@ -1,0 +1,16 @@
+{
+  "running": "{count, plural, one {# in background} other {# in background}}",
+  "listLabel": "In esecuzione in background",
+  "unnamed": "Un’attività in background",
+  "stop": "Interrompi",
+  "stopTitle": "Interrompi questa attività",
+  "stopping": "Interruzione…",
+  "stopFailed": "Impossibile interromperla. Riprova.",
+  "finished": "{count, plural, one {# completata in background} other {# completate in background}}",
+  "ok": "Fatto",
+  "failed": "Non riuscita (codice di uscita {code})",
+  "stopped": "Interrotta",
+  "stoppedByYou": "Fermato da te",
+  "stoppedByVixi": "Fermato da Vixi",
+  "onComputer": "sul tuo computer"
+}

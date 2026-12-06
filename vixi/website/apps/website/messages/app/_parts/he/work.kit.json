@@ -1,0 +1,234 @@
+{
+  "loading": "טוען",
+  "working": "עובד",
+  "copyLabel": "העתקת {label}",
+  "time": {
+    "never": "אף פעם",
+    "justNow": "הרגע",
+    "minAgo": "{n, plural, one {לפני דקה} other {לפני # דקות}}",
+    "hoursAgo": "{n, plural, one {לפני שעה} other {לפני # שעות}}",
+    "yesterday": "אתמול",
+    "daysAgo": "{n, plural, one {לפני יום} other {לפני # ימים}}",
+    "now": "עכשיו",
+    "inMin": "{n, plural, one {בעוד דקה} other {בעוד # דקות}}",
+    "inHours": "{n, plural, one {בעוד שעה} other {בעוד # שעות}}",
+    "tomorrow": "מחר",
+    "inDays": "{n, plural, one {בעוד יום} other {בעוד # ימים}}"
+  },
+  "role": {
+    "owner": "בעלים",
+    "admin": "מנהל",
+    "security_admin": "מנהל אבטחה",
+    "billing_admin": "מנהל חיוב",
+    "member": "חבר",
+    "guest": "אורח",
+    "viewer": "צופה",
+    "school_admin": "מנהל בית ספר",
+    "teacher": "מורה",
+    "student": "תלמיד",
+    "guardian": "הורה או אפוטרופוס"
+  },
+  "provider": {
+    "upload": "העלאות",
+    "web": "דפי אינטרנט",
+    "meeting": "סיכומי פגישות"
+  },
+  "classification": {
+    "public": "ציבורי",
+    "internal": "פנימי",
+    "confidential": "חסוי",
+    "restricted": "מוגבל"
+  },
+  "risk": {
+    "title": "סיכון",
+    "chipTitle": "{label}: {word}",
+    "chipLabel": "{label}:",
+    "reversibility": {
+      "label": "אפשרות לבטל",
+      "words": [
+        "קריאה בלבד",
+        "קל לבטל",
+        "קשה לבטל",
+        "אי אפשר לבטל"
+      ]
+    },
+    "money": {
+      "label": "כסף",
+      "words": [
+        "ללא כסף",
+        "עד $50",
+        "עד $500",
+        "$500 או יותר"
+      ]
+    },
+    "reach": {
+      "label": "טווח השפעה",
+      "words": [
+        "רק אתם",
+        "הצוות שלכם",
+        "כל החברה",
+        "מחוץ לחברה"
+      ]
+    },
+    "sensitivity": {
+      "label": "רגישות",
+      "words": [
+        "ציבורי",
+        "פנימי",
+        "חסוי",
+        "מוגבל"
+      ]
+    }
+  },
+  "data": {
+    "screenshot": "צילום מסך",
+    "run": {
+      "queued": "בתור",
+      "running": "רץ",
+      "waiting": "ממתין",
+      "succeeded": "הצליח",
+      "failed": "נכשל",
+      "cancelled": "בוטל",
+      "refused": "נדחה"
+    },
+    "trigger": {
+      "manual": "כשאתם מפעילים אותו",
+      "schedule": "לפי לוח זמנים ({cron})",
+      "email": "כשמגיע אימייל",
+      "slack": "ב{event} ב-Slack",
+      "slackDefaultEvent": "הודעה",
+      "webhook": "כשה-webhook נקרא",
+      "event": "כש-{source} שולח {event}",
+      "file": "כשנוסף קובץ"
+    },
+    "flow": {
+      "get": "קבלת {source}",
+      "approves": "{approver} מאשר",
+      "if": "אם {cond}",
+      "notify": "התראה אל {channel}"
+    },
+    "source": {
+      "uploaded": "קבצים שהועלו",
+      "folders": "{provider}: {count, plural, one {תיקייה אחת} other {# תיקיות}}",
+      "files": "{provider}: {count, plural, one {קובץ אחד} other {# קבצים}}",
+      "channels": "{provider}: {count, plural, one {ערוץ אחד} other {# ערוצים}}"
+    },
+    "verb": {
+      "send": "שליחה",
+      "post": "פרסום",
+      "reply": "תגובה",
+      "pay_bill": "תשלום",
+      "pay": "תשלום",
+      "submit_form": "שליחת טופס",
+      "create_bill": "יצירת חשבונית",
+      "fill": "מילוי טופס",
+      "update_deal": "עדכון עסקה",
+      "delete": "מחיקה",
+      "share_public": "שיתוף ציבורי",
+      "continue": "המשך תהליך העבודה"
+    },
+    "toolWithApp": "{verb} ({app})",
+    "thePayee": "המקבל",
+    "payTitle": "תשלום של {amount} אל {payee}",
+    "toolTarget": "{verb} ← {target}",
+    "runLabel": {
+      "workflow": "הרצת תהליך עבודה",
+      "task": "משימה",
+      "chat": "צ׳אט",
+      "request": "בקשה"
+    },
+    "action": {
+      "org_create": "יצר את הארגון",
+      "org_update": "שינה הגדרות ארגון",
+      "org_invite": "הזמין אנשים",
+      "org_invite_accept": "הצטרף",
+      "org_invite_revoke": "ביטל הזמנה",
+      "org_member_update": "שינה חבר",
+      "org_member_offboard": "הסיר חבר מהארגון",
+      "org_group_create": "יצר קבוצה",
+      "org_group_update": "שינה שם של קבוצה",
+      "org_group_delete": "מחק קבוצה",
+      "org_group_members": "שינה את חברי הקבוצה",
+      "org_domain_add": "הוסיף דומיין",
+      "org_domain_verify": "אימת דומיין",
+      "org_sso_update": "שינה כניסה יחידה",
+      "org_sso_delete": "כיבה כניסה יחידה",
+      "org_scim_token_rotate": "החליף את אסימון ה-SCIM",
+      "org_scim_token_revoke": "ביטל את אסימון ה-SCIM",
+      "org_billing_seats": "שינה מושבים",
+      "space_create": "יצר מרחב",
+      "space_update": "שינה מרחב",
+      "space_members": "שינה מי רואה מרחב",
+      "knowledge_source_create": "חיבר מקור",
+      "knowledge_source_delete": "הסיר מקור",
+      "knowledge_upload": "העלה קובץ",
+      "knowledge_document_delete": "מחק קובץ",
+      "knowledge_search": "חיפש בידע החברה",
+      "knowledge_answer": "שאל שאלה",
+      "knowledge_access_request": "ביקש גישה למסמך",
+      "knowledge_access_approve": "שיתף מסמך",
+      "knowledge_access_deny": "דחה בקשת גישה",
+      "knowledge_answer_verify": "אימת תשובה",
+      "knowledge_memory_delete": "מחק זיכרון",
+      "agent_create": "יצר חבר צוות",
+      "agent_update": "שינה חבר צוות",
+      "agent_stage": "שינה את שלב חבר הצוות",
+      "agent_stage_override": "קידם חבר צוות (עקיפה)",
+      "agent_retire": "הוציא חבר צוות לגמלאות",
+      "agent_propose": "הציע פעולה",
+      "agent_proposal_accept": "אישר הצעה",
+      "agent_proposal_reject": "דחה הצעה",
+      "agent_report": "דיווח לבעלים שלו",
+      "agent_escalation": "הסלים לבעלים שלו",
+      "agent_budget_paused": "הושהה כשהגיע לתקציב",
+      "delegation_grant": "האציל כלים",
+      "delegation_revoke": "ביטל האצלה",
+      "policy_update": "שינה מדיניות",
+      "policy_deny": "נחסם על ידי מדיניות",
+      "policy_approve": "נדרש אישור",
+      "policy_propose": "הוצע (מצב צל)",
+      "approval_request": "ביקש אישור",
+      "approval_approve": "אישר בקשה",
+      "approval_deny": "דחה בקשה",
+      "approval_expire": "תוקף האישור פג",
+      "approval_passkey_failed": "נכשל באימות passkey",
+      "audit_export_create": "הוסיף ייצוא ביקורת",
+      "audit_export_delete": "הסיר ייצוא ביקורת",
+      "run_tainted": "קרא תוכן חיצוני (שליחה החוצה דורשת אישור)",
+      "slack_install": "התקין את אפליקציית Slack",
+      "slack_uninstall": "הסיר את אפליקציית Slack",
+      "exposure_fix": "תיקן חשיפה",
+      "exposure_ignore": "התעלם מחשיפה",
+      "exposure_scan": "הריץ סריקת חשיפה"
+    },
+    "audit": {
+      "aTeammate": "חבר צוות",
+      "someone": "מישהו",
+      "killSwitch": "השתמש במתג העצירה ({what})",
+      "ran": "הריץ {what}",
+      "line": "{actor} {action}",
+      "lineDetail": "{actor} {action}: {detail}",
+      "lineFor": "{actor} {action} עבור {name}",
+      "lineDetailFor": "{actor} {action}: {detail} עבור {name}"
+    }
+  },
+  "graph": {
+    "type": {
+      "trigger": "טריגר",
+      "fetch": "שליפה",
+      "agent": "Vixi",
+      "tool": "פעולה",
+      "approval": "אישור",
+      "condition": "תנאי",
+      "transform": "המרה",
+      "notify": "התראה",
+      "swarm": "צוות עוזרים"
+    }
+  },
+  "inviteResult": {
+    "emailSent": "האימייל נשלח",
+    "sendYourself": "שלחו את הקישור בעצמכם",
+    "note": "{count, plural, one {לא הצלחנו לשלוח את ההזמנה הזו באימייל, אז שלחו את הקישור בעצמכם. הוא עובד רק עבור הכתובת הזו.} other {לא הצלחנו לשלוח את ההזמנות האלה באימייל, אז שלחו את הקישורים בעצמכם. כל קישור עובד רק עבור הכתובת שלו.}}",
+    "copyLabel": "קישור הזמנה עבור {email}"
+  }
+}

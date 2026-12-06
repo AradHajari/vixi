@@ -1,0 +1,6 @@
+{
+  "manual": "Frågar före allt som är riskabelt.",
+  "smart": "Frågar bara när något verkligen är riskabelt.",
+  "auto": "Frågar aldrig. <a>Undantag</a>",
+  "changeDefault": "Ändra standard"
+}

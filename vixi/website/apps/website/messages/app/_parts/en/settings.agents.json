@@ -1,0 +1,82 @@
+{
+  "nav": "Coding agents",
+  "title": "Coding agents and subscriptions",
+  "lead": "Choose which coding agents Vixi may use, and on which subscription. Vixi never sees your passwords or sign-in tokens.",
+  "loadError": "Couldn’t look for your coding agents. Make sure your computer is on and connected, then try again.",
+  "empty": {
+    "title": "No computer connected",
+    "body": "Connect a computer so Vixi can find the coding agents installed on it.",
+    "action": "Connect a computer"
+  },
+  "state": {
+    "working": "Working",
+    "unverified": "Not tested yet",
+    "checking": "Testing…",
+    "failed": "Test failed",
+    "needs_login": "Not connected",
+    "missing": "Not installed",
+    "off": "Off"
+  },
+  "via": {
+    "apiKey": "API key",
+    "plan": "{plan} plan",
+    "subscription": "Your subscription"
+  },
+  "foundOn": "on {computer}",
+  "missing": "Not found on your computer. Install it, then reopen this screen.",
+  "missingHint": "Not found on your computer. To install: {hint}",
+  "testOk": "Test passed in {s} s",
+  "allow": "Let Vixi use {agent}",
+  "connect": "Connect",
+  "connecting": "Waiting for you to sign in…",
+  "connectHint": "Opens {agent}’s own sign-in in your browser. Vixi never sees your password or token.",
+  "connectingHint": "Finish signing in to {agent} in your browser. This screen updates by itself.",
+  "connectHintTerminal": "Opens a Terminal window on your computer so you can sign in to {agent}. Vixi never sees your password or token.",
+  "connectingHintTerminal": "Finish signing in to {agent} in the Terminal window. This screen updates by itself.",
+  "connectTimeout": "{agent} didn’t finish signing in. Press Connect to try again.",
+  "connectFailed": "Couldn’t start the {agent} sign-in. Open {agent} once in a terminal, sign in there, then come back and press Test.",
+  "useKey": "Use an API key instead",
+  "key": {
+    "label": "API key",
+    "placeholder": "Paste your key",
+    "save": "Verify and save",
+    "bad": "That key didn’t work. Check it and paste it again.",
+    "hint": "Kept in your computer’s Keychain and used only for {agent}.",
+    "remove": "Remove key",
+    "saving": "Saving…",
+    "verifying": "Verifying your key…",
+    "desktopOnly": "API keys are saved on your computer, not in the browser. Open the Vixi desktop app, go to Settings > Coding agents, and add your {agent} key there.",
+    "openDesktop": "Open the Vixi desktop app",
+    "noDesktop": "The desktop app didn’t open.",
+    "download": "Download it"
+  },
+  "cancel": "Cancel",
+  "test": "Test",
+  "testAgain": "Test again",
+  "testing": "Sending a tiny test message…",
+  "testFailed": "The test message didn’t get an answer. Check the sign-in, then press Test again.",
+  "usage": {
+    "title": "Usage",
+    "window5h": "5-hour limit",
+    "window7d": "Weekly limit",
+    "windowOther": "Usage limit",
+    "used": "{pct}% used",
+    "resets": "resets {when}",
+    "tokens": "{n} tokens",
+    "notReported": "{agent} doesn’t report its usage.",
+    "notReportedShort": "Not reported",
+    "counted": "Vixi counted {n} tokens this month.",
+    "session": "Today",
+    "week": "This week",
+    "month": "This month",
+    "byProject": "By project",
+    "synced": "Updated {when}"
+  },
+  "project": {
+    "allow": "Allow {agent} in this project",
+    "offInSettings": "Off in Settings",
+    "notConnected": "Not connected yet",
+    "hint": "An agent that is off is never used in this project.",
+    "manage": "Set up agents"
+  }
+}

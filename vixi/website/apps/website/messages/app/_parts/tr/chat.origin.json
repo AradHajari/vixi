@@ -1,0 +1,19 @@
+{
+  "cloud": "Vixi bulutu",
+  "computer": "Bilgisayar",
+  "runsOn": "{name} üzerinde çalışır",
+  "online": "Çevrimiçi",
+  "offline": "Çevrimdışı",
+  "running": "Çalışıyor",
+  "runningOn": "{name} üzerinde çalışıyor",
+  "stop": "Durdur",
+  "busyElsewhere": "Bu sohbet zaten {name} üzerinde çalışıyor. Buradan izleniyor.",
+  "fromDevice": "{name} cihazından",
+  "fromThisDevice": "Bu cihazdan",
+  "fromRemovedDevice": "Kaldırılmış bir cihazdan",
+  "fromRemovedNamed": "{name} cihazından (kaldırıldı)",
+  "removedName": "{name} (kaldırıldı)",
+  "removedHint": "Cihazlarınızdan kaldırılan {name} üzerinde çalıştı",
+  "removedNotice": "{name} cihazlarınızdan kaldırıldı, bu yüzden Vixi onu artık bu sohbette kullanamaz.",
+  "chooseComputer": "Bilgisayar seç"
+}

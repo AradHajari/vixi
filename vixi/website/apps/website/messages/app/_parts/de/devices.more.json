@@ -1,0 +1,11 @@
+{
+  "activeNow": "jetzt",
+  "online": "Online",
+  "offline": "Offline",
+  "offlineSeen": "Offline · zuletzt gesehen {when}",
+  "renameTaken": "Ein anderes deiner Geräte heißt bereits {name}. Wähle einen anderen Namen.",
+  "everywhereConfirm": "Auf jedem Gerät von Vixi AI abmelden, auch auf diesem? Deine Computer und Browsererweiterungen stoppen ebenfalls und müssen neu gekoppelt werden.",
+  "rowMetaNew": "{platform} · hinzugefügt {added}",
+  "loadFailed": "Deine Geräte können gerade nicht geladen werden.",
+  "tryAgain": "Erneut versuchen"
+}

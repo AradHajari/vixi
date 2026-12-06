@@ -1,0 +1,234 @@
+{
+  "loading": "Loading",
+  "working": "Working",
+  "copyLabel": "Copy {label}",
+  "time": {
+    "never": "never",
+    "justNow": "just now",
+    "minAgo": "{n, plural, one {# min ago} other {# min ago}}",
+    "hoursAgo": "{n, plural, one {# h ago} other {# h ago}}",
+    "yesterday": "yesterday",
+    "daysAgo": "{n, plural, one {# day ago} other {# days ago}}",
+    "now": "now",
+    "inMin": "{n, plural, one {in # min} other {in # min}}",
+    "inHours": "{n, plural, one {in # h} other {in # h}}",
+    "tomorrow": "tomorrow",
+    "inDays": "{n, plural, one {in # day} other {in # days}}"
+  },
+  "role": {
+    "owner": "Owner",
+    "admin": "Admin",
+    "security_admin": "Security admin",
+    "billing_admin": "Billing admin",
+    "member": "Member",
+    "guest": "Guest",
+    "viewer": "Viewer",
+    "school_admin": "School admin",
+    "teacher": "Teacher",
+    "student": "Student",
+    "guardian": "Guardian"
+  },
+  "provider": {
+    "upload": "Uploads",
+    "web": "Web pages",
+    "meeting": "Meeting notes"
+  },
+  "classification": {
+    "public": "Public",
+    "internal": "Internal",
+    "confidential": "Confidential",
+    "restricted": "Restricted"
+  },
+  "risk": {
+    "title": "Risk",
+    "chipTitle": "{label}: {word}",
+    "chipLabel": "{label}:",
+    "reversibility": {
+      "label": "Reversibility",
+      "words": [
+        "Read only",
+        "Easy to undo",
+        "Hard to undo",
+        "Can't undo"
+      ]
+    },
+    "money": {
+      "label": "Money",
+      "words": [
+        "No money",
+        "Under $50",
+        "Under $500",
+        "$500 or more"
+      ]
+    },
+    "reach": {
+      "label": "Reach",
+      "words": [
+        "Just you",
+        "Your team",
+        "Whole company",
+        "Outside the company"
+      ]
+    },
+    "sensitivity": {
+      "label": "Sensitivity",
+      "words": [
+        "Public",
+        "Internal",
+        "Confidential",
+        "Restricted"
+      ]
+    }
+  },
+  "data": {
+    "screenshot": "Screenshot",
+    "run": {
+      "queued": "Queued",
+      "running": "Running",
+      "waiting": "Waiting",
+      "succeeded": "Succeeded",
+      "failed": "Failed",
+      "cancelled": "Canceled",
+      "refused": "Refused"
+    },
+    "trigger": {
+      "manual": "When you start it",
+      "schedule": "On schedule ({cron})",
+      "email": "When an email arrives",
+      "slack": "On a Slack {event}",
+      "slackDefaultEvent": "message",
+      "webhook": "When the webhook is called",
+      "event": "When {source} sends {event}",
+      "file": "When a file is added"
+    },
+    "flow": {
+      "get": "Get {source}",
+      "approves": "{approver} approves",
+      "if": "If {cond}",
+      "notify": "Notify {channel}"
+    },
+    "source": {
+      "uploaded": "Uploaded files",
+      "folders": "{provider}: {count, plural, one {# folder} other {# folders}}",
+      "files": "{provider}: {count, plural, one {# file} other {# files}}",
+      "channels": "{provider}: {count, plural, one {# channel} other {# channels}}"
+    },
+    "verb": {
+      "send": "Send",
+      "post": "Post",
+      "reply": "Reply",
+      "pay_bill": "Pay",
+      "pay": "Pay",
+      "submit_form": "Submit a form",
+      "create_bill": "Create a bill",
+      "fill": "Fill a form",
+      "update_deal": "Update a deal",
+      "delete": "Delete",
+      "share_public": "Share publicly",
+      "continue": "Continue the workflow"
+    },
+    "toolWithApp": "{verb} ({app})",
+    "thePayee": "the payee",
+    "payTitle": "Pay {payee} {amount}",
+    "toolTarget": "{verb} → {target}",
+    "runLabel": {
+      "workflow": "Workflow run",
+      "task": "Task",
+      "chat": "Chat",
+      "request": "Request"
+    },
+    "action": {
+      "org_create": "created the organization",
+      "org_update": "changed organization settings",
+      "org_invite": "invited people",
+      "org_invite_accept": "joined",
+      "org_invite_revoke": "revoked an invite",
+      "org_member_update": "changed a member",
+      "org_member_offboard": "offboarded a member",
+      "org_group_create": "created a group",
+      "org_group_update": "renamed a group",
+      "org_group_delete": "deleted a group",
+      "org_group_members": "changed group members",
+      "org_domain_add": "added a domain",
+      "org_domain_verify": "verified a domain",
+      "org_sso_update": "changed single sign-on",
+      "org_sso_delete": "turned off single sign-on",
+      "org_scim_token_rotate": "rotated the SCIM token",
+      "org_scim_token_revoke": "revoked the SCIM token",
+      "org_billing_seats": "changed seats",
+      "space_create": "created a Space",
+      "space_update": "changed a Space",
+      "space_members": "changed who can see a Space",
+      "knowledge_source_create": "connected a source",
+      "knowledge_source_delete": "removed a source",
+      "knowledge_upload": "uploaded a file",
+      "knowledge_document_delete": "deleted a file",
+      "knowledge_search": "searched company knowledge",
+      "knowledge_answer": "asked a question",
+      "knowledge_access_request": "requested access to a document",
+      "knowledge_access_approve": "shared a document",
+      "knowledge_access_deny": "declined an access request",
+      "knowledge_answer_verify": "verified an answer",
+      "knowledge_memory_delete": "deleted a memory",
+      "agent_create": "created a teammate",
+      "agent_update": "changed a teammate",
+      "agent_stage": "changed a teammate's stage",
+      "agent_stage_override": "promoted a teammate (override)",
+      "agent_retire": "retired a teammate",
+      "agent_propose": "proposed an action",
+      "agent_proposal_accept": "accepted a proposal",
+      "agent_proposal_reject": "rejected a proposal",
+      "agent_report": "reported to its owner",
+      "agent_escalation": "escalated to its owner",
+      "agent_budget_paused": "was paused at its budget",
+      "delegation_grant": "delegated tools",
+      "delegation_revoke": "revoked a delegation",
+      "policy_update": "changed a policy",
+      "policy_deny": "was blocked by policy",
+      "policy_approve": "needed approval",
+      "policy_propose": "proposed (shadow mode)",
+      "approval_request": "asked for approval",
+      "approval_approve": "approved a request",
+      "approval_deny": "denied a request",
+      "approval_expire": "approval expired",
+      "approval_passkey_failed": "failed a passkey check",
+      "audit_export_create": "added an audit export",
+      "audit_export_delete": "removed an audit export",
+      "run_tainted": "read outside content (outbound needs approval)",
+      "slack_install": "installed the Slack app",
+      "slack_uninstall": "removed the Slack app",
+      "exposure_fix": "fixed an exposure",
+      "exposure_ignore": "ignored an exposure",
+      "exposure_scan": "ran an exposure scan"
+    },
+    "audit": {
+      "aTeammate": "A teammate",
+      "someone": "Someone",
+      "killSwitch": "used the kill switch ({what})",
+      "ran": "ran {what}",
+      "line": "{actor} {action}",
+      "lineDetail": "{actor} {action}: {detail}",
+      "lineFor": "{actor} {action} for {name}",
+      "lineDetailFor": "{actor} {action}: {detail} for {name}"
+    }
+  },
+  "graph": {
+    "type": {
+      "trigger": "Trigger",
+      "fetch": "Fetch",
+      "agent": "Vixi",
+      "tool": "Action",
+      "approval": "Approval",
+      "condition": "Condition",
+      "transform": "Transform",
+      "notify": "Notify",
+      "swarm": "Team of helpers"
+    }
+  },
+  "inviteResult": {
+    "emailSent": "Email sent",
+    "sendYourself": "Send this link yourself",
+    "note": "{count, plural, one {We couldn't email this invite, so send the link yourself. It only works for that address.} other {We couldn't email these invites, so send the links yourself. Each one only works for its address.}}",
+    "copyLabel": "invite link for {email}"
+  }
+}

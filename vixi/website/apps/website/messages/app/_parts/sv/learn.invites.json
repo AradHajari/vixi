@@ -1,0 +1,20 @@
+{
+  "one": "Du är inbjuden till {name}.",
+  "oneFrom": "{teacher} har bjudit in dig till {name}.",
+  "many": "{count, plural, one {Du har # klassinbjudan.} other {Du har # klassinbjudningar.}}",
+  "review": "Visa",
+  "title": "Gå med i {name}?",
+  "descStudent": "Du är inbjuden som elev.",
+  "descTa": "Du är inbjuden som lärarassistent.",
+  "descStudentFrom": "{teacher} har bjudit in dig som elev.",
+  "descTaFrom": "{teacher} har bjudit in dig som lärarassistent.",
+  "seeWork": "Din lärare ser arbetena du lämnar in i den här klassen.",
+  "rules": "I den här klassen följer Vixi din lärares studieinställningar.",
+  "private": "Dina egna chattar och ditt personliga studerande förblir privata.",
+  "declineHelp": "Om du tackar nej går du inte med. Din lärare kan bjuda in dig igen.",
+  "more": "{count, plural, one {# inbjudan till väntar.} other {# inbjudningar till väntar.}}",
+  "accept": "Gå med i klassen",
+  "decline": "Tacka nej",
+  "joined": "Du gick med i {name}",
+  "declined": "Du tackade nej till inbjudan till {name}"
+}

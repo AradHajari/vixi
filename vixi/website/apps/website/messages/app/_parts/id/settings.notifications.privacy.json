@@ -1,0 +1,11 @@
+{
+  "previews": "Sembunyikan teks pesan di layar kunci",
+  "previewsHint": "Notifikasi hanya bilang obrolan selesai atau butuh kamu, bukan isinya.",
+  "mute": "Bisukan perangkat ini",
+  "muteHint": "Perangkat ini tidak menerima notifikasi. Perangkat lainmu tetap menerima.",
+  "quiet": "Jam tenang",
+  "quietHint": "Tanpa suara di jam ini. Persetujuan, pertanyaan, dan peringatan keamanan tetap berbunyi.",
+  "from": "Dari",
+  "to": "Sampai",
+  "saveFailed": "Gagal menyimpan. Periksa koneksi lalu coba lagi."
+}

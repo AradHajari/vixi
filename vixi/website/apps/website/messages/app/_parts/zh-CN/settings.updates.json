@@ -1,0 +1,11 @@
+{
+  "title": "Vixi AI 应用",
+  "version": "Vixi AI {version}",
+  "hint": "更新会在后台下载。何时重启由你决定。",
+  "check": "检查更新",
+  "checking": "正在检查更新…",
+  "latest": "你使用的是最新版本。",
+  "ready": "版本 {version} 已可安装。",
+  "restart": "重启以更新",
+  "failed": "无法检查更新：{error}"
+}

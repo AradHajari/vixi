@@ -1,0 +1,234 @@
+{
+  "loading": "載入中",
+  "working": "處理中",
+  "copyLabel": "拷貝{label}",
+  "time": {
+    "never": "從未",
+    "justNow": "剛剛",
+    "minAgo": "{n, plural, other {# 分鐘前}}",
+    "hoursAgo": "{n, plural, other {# 小時前}}",
+    "yesterday": "昨天",
+    "daysAgo": "{n, plural, other {# 天前}}",
+    "now": "現在",
+    "inMin": "{n, plural, other {# 分鐘後}}",
+    "inHours": "{n, plural, other {# 小時後}}",
+    "tomorrow": "明天",
+    "inDays": "{n, plural, other {# 天後}}"
+  },
+  "role": {
+    "owner": "擁有者",
+    "admin": "管理員",
+    "security_admin": "資安管理員",
+    "billing_admin": "帳務管理員",
+    "member": "成員",
+    "guest": "訪客",
+    "viewer": "檢視者",
+    "school_admin": "學校管理員",
+    "teacher": "老師",
+    "student": "學生",
+    "guardian": "監護人"
+  },
+  "provider": {
+    "upload": "上傳的檔案",
+    "web": "網頁",
+    "meeting": "會議筆記"
+  },
+  "classification": {
+    "public": "公開",
+    "internal": "內部",
+    "confidential": "機密",
+    "restricted": "受限"
+  },
+  "risk": {
+    "title": "風險",
+    "chipTitle": "{label}：{word}",
+    "chipLabel": "{label}：",
+    "reversibility": {
+      "label": "可復原性",
+      "words": [
+        "唯讀",
+        "容易復原",
+        "難以復原",
+        "無法復原"
+      ]
+    },
+    "money": {
+      "label": "金額",
+      "words": [
+        "不涉及金錢",
+        "低於 $50",
+        "低於 $500",
+        "$500 以上"
+      ]
+    },
+    "reach": {
+      "label": "影響範圍",
+      "words": [
+        "只有你",
+        "你的團隊",
+        "整間公司",
+        "公司外部"
+      ]
+    },
+    "sensitivity": {
+      "label": "敏感度",
+      "words": [
+        "公開",
+        "內部",
+        "機密",
+        "受限"
+      ]
+    }
+  },
+  "data": {
+    "screenshot": "螢幕截圖",
+    "run": {
+      "queued": "排隊中",
+      "running": "執行中",
+      "waiting": "等待中",
+      "succeeded": "成功",
+      "failed": "失敗",
+      "cancelled": "已取消",
+      "refused": "已拒絕"
+    },
+    "trigger": {
+      "manual": "你啟動時",
+      "schedule": "依排程（{cron}）",
+      "email": "收到電子郵件時",
+      "slack": "Slack 出現{event}時",
+      "slackDefaultEvent": "訊息",
+      "webhook": "Webhook 被呼叫時",
+      "event": "{source} 傳送 {event} 時",
+      "file": "新增檔案時"
+    },
+    "flow": {
+      "get": "取得{source}",
+      "approves": "{approver} 核准",
+      "if": "如果{cond}",
+      "notify": "通知 {channel}"
+    },
+    "source": {
+      "uploaded": "上傳的檔案",
+      "folders": "{provider}：{count, plural, other {# 個資料夾}}",
+      "files": "{provider}：{count, plural, other {# 個檔案}}",
+      "channels": "{provider}：{count, plural, other {# 個頻道}}"
+    },
+    "verb": {
+      "send": "傳送",
+      "post": "發布",
+      "reply": "回覆",
+      "pay_bill": "支付",
+      "pay": "付款",
+      "submit_form": "提交表單",
+      "create_bill": "建立帳單",
+      "fill": "填寫表單",
+      "update_deal": "更新交易",
+      "delete": "刪除",
+      "share_public": "公開分享",
+      "continue": "繼續工作流程"
+    },
+    "toolWithApp": "{verb}（{app}）",
+    "thePayee": "收款人",
+    "payTitle": "付款 {amount} 給{payee}",
+    "toolTarget": "{verb} → {target}",
+    "runLabel": {
+      "workflow": "工作流程執行",
+      "task": "任務",
+      "chat": "聊天",
+      "request": "要求"
+    },
+    "action": {
+      "org_create": "建立了組織",
+      "org_update": "變更了組織設定",
+      "org_invite": "邀請了成員",
+      "org_invite_accept": "加入了組織",
+      "org_invite_revoke": "撤銷了邀請",
+      "org_member_update": "變更了成員",
+      "org_member_offboard": "讓成員離職",
+      "org_group_create": "建立了群組",
+      "org_group_update": "重新命名了群組",
+      "org_group_delete": "刪除了群組",
+      "org_group_members": "變更了群組成員",
+      "org_domain_add": "新增了網域",
+      "org_domain_verify": "驗證了網域",
+      "org_sso_update": "變更了單一登入",
+      "org_sso_delete": "關閉了單一登入",
+      "org_scim_token_rotate": "輪替了 SCIM 權杖",
+      "org_scim_token_revoke": "撤銷了 SCIM 權杖",
+      "org_billing_seats": "變更了席位",
+      "space_create": "建立了空間",
+      "space_update": "變更了空間",
+      "space_members": "變更了誰能看到空間",
+      "knowledge_source_create": "連線了來源",
+      "knowledge_source_delete": "移除了來源",
+      "knowledge_upload": "上傳了檔案",
+      "knowledge_document_delete": "刪除了檔案",
+      "knowledge_search": "搜尋了公司知識",
+      "knowledge_answer": "提了問題",
+      "knowledge_access_request": "要求存取文件",
+      "knowledge_access_approve": "共用了文件",
+      "knowledge_access_deny": "拒絕了存取要求",
+      "knowledge_answer_verify": "驗證了答案",
+      "knowledge_memory_delete": "刪除了記憶",
+      "agent_create": "建立了隊友",
+      "agent_update": "變更了隊友",
+      "agent_stage": "變更了隊友的階段",
+      "agent_stage_override": "強制升級了隊友",
+      "agent_retire": "讓隊友退役",
+      "agent_propose": "提出了動作提案",
+      "agent_proposal_accept": "接受了提案",
+      "agent_proposal_reject": "拒絕了提案",
+      "agent_report": "向擁有者回報",
+      "agent_escalation": "升報給擁有者",
+      "agent_budget_paused": "因預算用盡而暫停",
+      "delegation_grant": "授權了工具",
+      "delegation_revoke": "撤銷了授權",
+      "policy_update": "變更了政策",
+      "policy_deny": "被政策封鎖",
+      "policy_approve": "需要核准",
+      "policy_propose": "提出提案（旁觀模式）",
+      "approval_request": "要求核准",
+      "approval_approve": "核准了要求",
+      "approval_deny": "拒絕了要求",
+      "approval_expire": "核准已過期",
+      "approval_passkey_failed": "密碼金鑰驗證失敗",
+      "audit_export_create": "新增了稽核匯出",
+      "audit_export_delete": "移除了稽核匯出",
+      "run_tainted": "讀取了外部內容（對外動作需要核准）",
+      "slack_install": "安裝了 Slack App",
+      "slack_uninstall": "移除了 Slack App",
+      "exposure_fix": "修正了一項風險暴露",
+      "exposure_ignore": "忽略了一項風險暴露",
+      "exposure_scan": "執行了風險暴露掃描"
+    },
+    "audit": {
+      "aTeammate": "一位隊友",
+      "someone": "某人",
+      "killSwitch": "使用了緊急停用開關（{what}）",
+      "ran": "執行了{what}",
+      "line": "{actor} {action}",
+      "lineDetail": "{actor} {action}：{detail}",
+      "lineFor": "{actor} {action}（對象：{name}）",
+      "lineDetailFor": "{actor} {action}：{detail}（對象：{name}）"
+    }
+  },
+  "graph": {
+    "type": {
+      "trigger": "觸發條件",
+      "fetch": "擷取",
+      "agent": "Vixi",
+      "tool": "動作",
+      "approval": "核准",
+      "condition": "條件",
+      "transform": "轉換",
+      "notify": "通知",
+      "swarm": "幫手團隊"
+    }
+  },
+  "inviteResult": {
+    "emailSent": "已寄出電子郵件",
+    "sendYourself": "請自行傳送此連結",
+    "note": "{count, plural, other {我們無法以電子郵件寄出邀請，請自行傳送連結。每個連結只對對應的地址有效。}}",
+    "copyLabel": "{email} 的邀請連結"
+  }
+}

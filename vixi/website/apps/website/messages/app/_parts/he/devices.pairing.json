@@ -1,0 +1,12 @@
+{
+  "remove": "הסר",
+  "removeTitle": "להסיר את {name}?",
+  "removeBody": "הוא נעצר מיד. צמד אותו מחדש כדי להשתמש בו.",
+  "removed": "{name} הוסר",
+  "replaceIntro": "או החלף מחשב שאתה כבר לא משתמש בו:",
+  "replace": "החלף את {name}",
+  "replaceTitle": "להחליף את {name}?",
+  "replaceBody": "{name} נעצר מיד. צמד אותו מחדש כדי להשתמש בו.",
+  "replaced": "{old} הוסר. {name} מחובר.",
+  "limitWho": "{name} רוצה להתחבר. בתוכנית שלכם יש מקום ל{count, plural, one {מחשב אחד} two {# מחשבים} other {# מחשבים}}."
+}

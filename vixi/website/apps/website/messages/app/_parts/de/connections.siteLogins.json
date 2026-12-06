@@ -1,0 +1,16 @@
+{
+  "manage": "Websites verwalten",
+  "title": "Gespeicherte Website-Anmeldungen",
+  "description": "Die Websites, bei denen Vixi sich für dich anmelden kann, und wie du dich jeweils anmeldest.",
+  "close": "Schließen",
+  "add": "Website hinzufügen",
+  "empty": "Noch keine Websites. Füge eine hinzu, oder Vixi bietet an, eine Anmeldung zu speichern, wenn es eine braucht.",
+  "methodPassword": "Passwort",
+  "methodSocial": "Angemeldet mit {provider}",
+  "methodBrowser": "Im Browser angemeldet",
+  "signInAgain": "Erneut anmelden",
+  "signInAgainPrompt": "Öffne {site} im Browser und gib mir die Seite, damit ich mich selbst anmelden kann.",
+  "remove": "Entfernen",
+  "removeLabel": "{site} entfernen",
+  "removed": "{site} entfernt"
+}

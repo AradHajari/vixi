@@ -1,0 +1,4 @@
+{
+  "toggle": "{count, plural, other {# 個已取代的連線}}",
+  "by": "已由 {name} 取代"
+}

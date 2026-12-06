@@ -1,0 +1,234 @@
+{
+  "loading": "불러오는 중",
+  "working": "작업 중",
+  "copyLabel": "{label} 복사",
+  "time": {
+    "never": "없음",
+    "justNow": "방금",
+    "minAgo": "{n, plural, other {#분 전}}",
+    "hoursAgo": "{n, plural, other {#시간 전}}",
+    "yesterday": "어제",
+    "daysAgo": "{n, plural, other {#일 전}}",
+    "now": "지금",
+    "inMin": "{n, plural, other {#분 후}}",
+    "inHours": "{n, plural, other {#시간 후}}",
+    "tomorrow": "내일",
+    "inDays": "{n, plural, other {#일 후}}"
+  },
+  "role": {
+    "owner": "소유자",
+    "admin": "관리자",
+    "security_admin": "보안 관리자",
+    "billing_admin": "청구 관리자",
+    "member": "멤버",
+    "guest": "게스트",
+    "viewer": "뷰어",
+    "school_admin": "학교 관리자",
+    "teacher": "교사",
+    "student": "학생",
+    "guardian": "보호자"
+  },
+  "provider": {
+    "upload": "업로드",
+    "web": "웹 페이지",
+    "meeting": "미팅 노트"
+  },
+  "classification": {
+    "public": "공개",
+    "internal": "내부용",
+    "confidential": "기밀",
+    "restricted": "제한됨"
+  },
+  "risk": {
+    "title": "위험도",
+    "chipTitle": "{label}: {word}",
+    "chipLabel": "{label}:",
+    "reversibility": {
+      "label": "되돌리기",
+      "words": [
+        "읽기 전용",
+        "쉽게 되돌릴 수 있음",
+        "되돌리기 어려움",
+        "되돌릴 수 없음"
+      ]
+    },
+    "money": {
+      "label": "금액",
+      "words": [
+        "금액 없음",
+        "$50 미만",
+        "$500 미만",
+        "$500 이상"
+      ]
+    },
+    "reach": {
+      "label": "영향 범위",
+      "words": [
+        "나만",
+        "우리 팀",
+        "회사 전체",
+        "회사 외부"
+      ]
+    },
+    "sensitivity": {
+      "label": "민감도",
+      "words": [
+        "공개",
+        "내부용",
+        "기밀",
+        "제한됨"
+      ]
+    }
+  },
+  "data": {
+    "screenshot": "스크린샷",
+    "run": {
+      "queued": "대기열",
+      "running": "실행 중",
+      "waiting": "대기 중",
+      "succeeded": "성공",
+      "failed": "실패",
+      "cancelled": "취소됨",
+      "refused": "거부됨"
+    },
+    "trigger": {
+      "manual": "직접 시작할 때",
+      "schedule": "일정에 따라 ({cron})",
+      "email": "이메일이 도착할 때",
+      "slack": "Slack {event}이(가) 있을 때",
+      "slackDefaultEvent": "메시지",
+      "webhook": "웹훅이 호출될 때",
+      "event": "{source}에서 {event}을(를) 보낼 때",
+      "file": "파일이 추가될 때"
+    },
+    "flow": {
+      "get": "{source} 가져오기",
+      "approves": "{approver} 승인",
+      "if": "{cond}이면",
+      "notify": "{channel}에 알림"
+    },
+    "source": {
+      "uploaded": "업로드한 파일",
+      "folders": "{provider}: {count, plural, other {폴더 #개}}",
+      "files": "{provider}: {count, plural, other {파일 #개}}",
+      "channels": "{provider}: {count, plural, other {채널 #개}}"
+    },
+    "verb": {
+      "send": "보내기",
+      "post": "게시",
+      "reply": "답장",
+      "pay_bill": "결제",
+      "pay": "결제",
+      "submit_form": "양식 제출",
+      "create_bill": "청구서 생성",
+      "fill": "양식 작성",
+      "update_deal": "딜 업데이트",
+      "delete": "삭제",
+      "share_public": "공개로 공유",
+      "continue": "워크플로 계속"
+    },
+    "toolWithApp": "{verb} ({app})",
+    "thePayee": "수취인",
+    "payTitle": "{payee}에게 {amount} 결제",
+    "toolTarget": "{verb} → {target}",
+    "runLabel": {
+      "workflow": "워크플로 실행",
+      "task": "작업",
+      "chat": "채팅",
+      "request": "요청"
+    },
+    "action": {
+      "org_create": "조직을 만듦",
+      "org_update": "조직 설정을 변경함",
+      "org_invite": "사람들을 초대함",
+      "org_invite_accept": "참여함",
+      "org_invite_revoke": "초대를 취소함",
+      "org_member_update": "멤버를 변경함",
+      "org_member_offboard": "멤버를 오프보딩함",
+      "org_group_create": "그룹을 만듦",
+      "org_group_update": "그룹 이름을 바꿈",
+      "org_group_delete": "그룹을 삭제함",
+      "org_group_members": "그룹 멤버를 변경함",
+      "org_domain_add": "도메인을 추가함",
+      "org_domain_verify": "도메인을 인증함",
+      "org_sso_update": "싱글 사인온을 변경함",
+      "org_sso_delete": "싱글 사인온을 끔",
+      "org_scim_token_rotate": "SCIM 토큰을 교체함",
+      "org_scim_token_revoke": "SCIM 토큰을 취소함",
+      "org_billing_seats": "좌석을 변경함",
+      "space_create": "스페이스를 만듦",
+      "space_update": "스페이스를 변경함",
+      "space_members": "스페이스를 볼 수 있는 사람을 변경함",
+      "knowledge_source_create": "출처를 연결함",
+      "knowledge_source_delete": "출처를 제거함",
+      "knowledge_upload": "파일을 업로드함",
+      "knowledge_document_delete": "파일을 삭제함",
+      "knowledge_search": "회사 지식을 검색함",
+      "knowledge_answer": "질문함",
+      "knowledge_access_request": "문서 접근을 요청함",
+      "knowledge_access_approve": "문서를 공유함",
+      "knowledge_access_deny": "접근 요청을 거절함",
+      "knowledge_answer_verify": "답변을 검증함",
+      "knowledge_memory_delete": "메모리를 삭제함",
+      "agent_create": "팀원을 만듦",
+      "agent_update": "팀원을 변경함",
+      "agent_stage": "팀원의 단계를 변경함",
+      "agent_stage_override": "팀원을 승급함 (무시하고 이동)",
+      "agent_retire": "팀원을 종료함",
+      "agent_propose": "작업을 제안함",
+      "agent_proposal_accept": "제안을 수락함",
+      "agent_proposal_reject": "제안을 거절함",
+      "agent_report": "담당자에게 보고함",
+      "agent_escalation": "담당자에게 에스컬레이션함",
+      "agent_budget_paused": "예산 한도에서 일시중지됨",
+      "delegation_grant": "도구를 위임함",
+      "delegation_revoke": "위임을 취소함",
+      "policy_update": "정책을 변경함",
+      "policy_deny": "정책에 의해 차단됨",
+      "policy_approve": "승인이 필요했음",
+      "policy_propose": "제안함 (섀도 모드)",
+      "approval_request": "승인을 요청함",
+      "approval_approve": "요청을 승인함",
+      "approval_deny": "요청을 거부함",
+      "approval_expire": "승인이 만료됨",
+      "approval_passkey_failed": "패스키 확인에 실패함",
+      "audit_export_create": "감사 로그 내보내기를 추가함",
+      "audit_export_delete": "감사 로그 내보내기를 제거함",
+      "run_tainted": "외부 콘텐츠를 읽음 (외부 전송은 승인 필요)",
+      "slack_install": "Slack 앱을 설치함",
+      "slack_uninstall": "Slack 앱을 제거함",
+      "exposure_fix": "노출 항목을 조치함",
+      "exposure_ignore": "노출 항목을 무시함",
+      "exposure_scan": "노출 검사를 실행함"
+    },
+    "audit": {
+      "aTeammate": "팀원",
+      "someone": "누군가",
+      "killSwitch": "킬 스위치를 사용함 ({what})",
+      "ran": "{what} 실행함",
+      "line": "{actor}: {action}",
+      "lineDetail": "{actor}: {action} — {detail}",
+      "lineFor": "{actor}: {action} · 대상 {name}",
+      "lineDetailFor": "{actor}: {action} — {detail} · 대상 {name}"
+    }
+  },
+  "graph": {
+    "type": {
+      "trigger": "트리거",
+      "fetch": "가져오기",
+      "agent": "Vixi",
+      "tool": "작업",
+      "approval": "승인",
+      "condition": "조건",
+      "transform": "변환",
+      "notify": "알림",
+      "swarm": "도우미 팀"
+    }
+  },
+  "inviteResult": {
+    "emailSent": "이메일 보냄",
+    "sendYourself": "이 링크를 직접 보내세요",
+    "note": "{count, plural, other {초대를 이메일로 보내지 못했어요. 링크를 직접 보내 주세요. 각 링크는 해당 주소에서만 작동해요.}}",
+    "copyLabel": "{email}의 초대 링크"
+  }
+}

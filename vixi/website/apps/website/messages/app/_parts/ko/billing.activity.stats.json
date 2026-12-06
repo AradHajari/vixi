@@ -1,0 +1,8 @@
+{
+  "requests": "요청",
+  "inputTokens": "입력 토큰",
+  "outputTokens": "출력 토큰",
+  "cacheRead": "캐시에서 읽음",
+  "cacheWrite": "캐시에 씀",
+  "inputTokensAll": "입력 토큰(캐시 포함)"
+}

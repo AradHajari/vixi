@@ -1,0 +1,120 @@
+{
+  "title": "Gebruik",
+  "description": "Wat je Vixi heeft gekost, per soort werk, dag en chat. Kosten zijn geschat op basis van het exacte gebruik tegen lijstprijzen.",
+  "scope": {
+    "label": "Van wie is het gebruik",
+    "me": "Ik",
+    "org": "Organisatie"
+  },
+  "range": {
+    "label": "Tijdbereik",
+    "period": "Deze factureringsperiode",
+    "7d": "Laatste 7 dagen",
+    "30d": "Laatste 30 dagen",
+    "90d": "Laatste 90 dagen",
+    "this_month": "Deze maand",
+    "last_month": "Vorige maand"
+  },
+  "kpi": {
+    "total": "Totale kosten",
+    "requests": "Verzoeken",
+    "tokens": "Tokens",
+    "images": "Afbeeldingen",
+    "up": "{pct}% meer dan de vorige periode",
+    "down": "{pct}% minder dan de vorige periode",
+    "same": "Hetzelfde als de vorige periode",
+    "noPrev": "Nog niets om mee te vergelijken"
+  },
+  "daily": {
+    "title": "Kosten per dag",
+    "chartLabel": "Kosten per dag over {days} dagen, {total} in totaal",
+    "hover": "{date}: {cost} · {requests} verzoeken",
+    "peak": "Hoogste dag {cost}",
+    "today": "Vandaag",
+    "none": "Nog geen gebruik in dit bereik."
+  },
+  "byType": {
+    "title": "Per soort werk",
+    "notMetered": "Nog niet gemeten"
+  },
+  "category": {
+    "chat": "Chats",
+    "helpers": "Helpers en teams",
+    "automations": "Automatiseringen",
+    "browser": "Browser",
+    "tools": "Betaalde tools en connectoren",
+    "files": "Bestanden, zoeken en geheugen",
+    "voice": "Spraak",
+    "images": "Afbeeldingen",
+    "other": "Overig"
+  },
+  "byTier": {
+    "title": "Per intelligentieniveau",
+    "none": "In deze periode is niets gebruikt."
+  },
+  "tier": {
+    "smart": "Beste",
+    "fast": "Snel",
+    "image": "Afbeeldingen genereren",
+    "embed": "Zoek- en geheugenindexering",
+    "other": "Overig"
+  },
+  "top": {
+    "chats": "Populairste chats",
+    "automations": "Populairste automatiseringen",
+    "untitled": "Chat zonder titel of verwijderd",
+    "untitledAutomation": "Automatisering",
+    "requests": "{count, plural, one {# verzoek} other {# verzoeken}}",
+    "none": "Nog niets."
+  },
+  "members": {
+    "title": "Mensen",
+    "description": "Iedereen in je organisatie, duurste eerst. Open iemand om de specificatie te zien.",
+    "teammate": "AI-teamgenoot",
+    "back": "Iedereen",
+    "viewing": "Gebruik van {name}",
+    "share": "{pct}% van het totaal"
+  },
+  "detail": {
+    "title": "Details",
+    "description": "Eén regel per dag, soort werk, model en chat.",
+    "more": "Meer tonen",
+    "export": "CSV exporteren",
+    "empty": "Geen regels in dit bereik.",
+    "helpers": "Helpers in {title}",
+    "helpersUntitled": "Helpers",
+    "noItem": "—",
+    "col": {
+      "date": "Datum",
+      "member": "Persoon",
+      "type": "Soort werk",
+      "item": "Chat of automatisering",
+      "tier": "Model",
+      "requests": "Verzoeken",
+      "inputTokens": "Invoertokens",
+      "outputTokens": "Uitvoertokens",
+      "cacheRead": "Gelezen cachetokens",
+      "cacheWrite": "Geschreven cachetokens",
+      "units": "Afbeeldingen",
+      "cost": "Kosten"
+    }
+  },
+  "updated": "Bijgewerkt {when}.",
+  "notMeteredNote": "Browser, betaalde tools en spraak worden nog niet gemeten en tonen daarom geen kosten.",
+  "error": "We konden je gebruik niet laden.",
+  "retry": "Opnieuw proberen",
+  "allowance": {
+    "title": "Dagbudget van vandaag",
+    "left": "Nog {pct}%",
+    "reached": "Op voor vandaag",
+    "amountLeft": "Nog {left} van {limit}",
+    "reachedAmount": "Alle {limit} voor vandaag gebruikt",
+    "usedToday": "Nog {pct}% · vandaag {used} gebruikt",
+    "resetsAt": "Wordt om {time} gereset ({relative})",
+    "counts": "Elk AI-verzoek telt: chats, helpers en teams, automatiseringen, afbeeldingen, en zoeken en geheugen.",
+    "notCounted": "Browsergebruik en spraak tellen niet mee.",
+    "resetsDaily": "Wordt elke dag om 00:00 UTC opnieuw ingesteld",
+    "upgrade": "Een groter budget nemen"
+  },
+  "period": "{from} tot {to}"
+}

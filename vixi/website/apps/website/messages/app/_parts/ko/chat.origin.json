@@ -1,0 +1,19 @@
+{
+  "cloud": "Vixi 클라우드",
+  "computer": "컴퓨터",
+  "runsOn": "{name}에서 실행",
+  "online": "온라인",
+  "offline": "오프라인",
+  "running": "실행 중",
+  "runningOn": "{name}에서 실행 중",
+  "stop": "중지",
+  "busyElsewhere": "이 채팅은 이미 {name}에서 실행 중입니다. 여기서 이어서 봅니다.",
+  "fromDevice": "{name}에서 보냄",
+  "fromThisDevice": "이 기기에서 보냄",
+  "fromRemovedDevice": "삭제된 기기에서 보냄",
+  "fromRemovedNamed": "{name}에서 보냄 (삭제됨)",
+  "removedName": "{name} (삭제됨)",
+  "removedHint": "{name}에서 실행됨(기기에서 삭제됨)",
+  "removedNotice": "{name}이(가) 기기에서 삭제되어 Vixi가 이 채팅에서 더 이상 사용할 수 없습니다.",
+  "chooseComputer": "컴퓨터 선택"
+}

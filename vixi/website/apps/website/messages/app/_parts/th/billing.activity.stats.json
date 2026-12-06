@@ -1,0 +1,8 @@
+{
+  "requests": "คำขอ",
+  "inputTokens": "โทเคนอินพุต",
+  "inputTokensAll": "โทเคนอินพุต (รวมแคช)",
+  "outputTokens": "โทเคนเอาต์พุต",
+  "cacheRead": "อ่านจากแคช",
+  "cacheWrite": "เขียนลงแคช"
+}

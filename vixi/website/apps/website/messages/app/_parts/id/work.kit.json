@@ -1,0 +1,234 @@
+{
+  "loading": "Memuat",
+  "working": "Bekerja",
+  "copyLabel": "Salin {label}",
+  "time": {
+    "never": "tidak pernah",
+    "justNow": "baru saja",
+    "minAgo": "{n, plural, other {# mnt lalu}}",
+    "hoursAgo": "{n, plural, other {# j lalu}}",
+    "yesterday": "kemarin",
+    "daysAgo": "{n, plural, other {# hari lalu}}",
+    "now": "sekarang",
+    "inMin": "{n, plural, other {dalam # mnt}}",
+    "inHours": "{n, plural, other {dalam # j}}",
+    "tomorrow": "besok",
+    "inDays": "{n, plural, other {dalam # hari}}"
+  },
+  "role": {
+    "owner": "Pemilik",
+    "admin": "Admin",
+    "security_admin": "Admin keamanan",
+    "billing_admin": "Admin tagihan",
+    "member": "Anggota",
+    "guest": "Tamu",
+    "viewer": "Viewer",
+    "school_admin": "Admin sekolah",
+    "teacher": "Guru",
+    "student": "Siswa",
+    "guardian": "Wali"
+  },
+  "provider": {
+    "upload": "Unggahan",
+    "web": "Halaman web",
+    "meeting": "Catatan rapat"
+  },
+  "classification": {
+    "public": "Publik",
+    "internal": "Internal",
+    "confidential": "Rahasia",
+    "restricted": "Terbatas"
+  },
+  "risk": {
+    "title": "Risiko",
+    "chipTitle": "{label}: {word}",
+    "chipLabel": "{label}:",
+    "reversibility": {
+      "label": "Keterbalikan",
+      "words": [
+        "Hanya baca",
+        "Mudah dibatalkan",
+        "Sulit dibatalkan",
+        "Tidak bisa dibatalkan"
+      ]
+    },
+    "money": {
+      "label": "Uang",
+      "words": [
+        "Tanpa uang",
+        "Di bawah $50",
+        "Di bawah $500",
+        "$500 atau lebih"
+      ]
+    },
+    "reach": {
+      "label": "Jangkauan",
+      "words": [
+        "Hanya kamu",
+        "Timmu",
+        "Seluruh perusahaan",
+        "Di luar perusahaan"
+      ]
+    },
+    "sensitivity": {
+      "label": "Sensitivitas",
+      "words": [
+        "Publik",
+        "Internal",
+        "Rahasia",
+        "Terbatas"
+      ]
+    }
+  },
+  "data": {
+    "screenshot": "Tangkapan layar",
+    "run": {
+      "queued": "Mengantre",
+      "running": "Berjalan",
+      "waiting": "Menunggu",
+      "succeeded": "Berhasil",
+      "failed": "Gagal",
+      "cancelled": "Dibatalkan",
+      "refused": "Ditolak"
+    },
+    "trigger": {
+      "manual": "Saat kamu memulainya",
+      "schedule": "Sesuai jadwal ({cron})",
+      "email": "Saat email masuk",
+      "slack": "Pada {event} Slack",
+      "slackDefaultEvent": "pesan",
+      "webhook": "Saat webhook dipanggil",
+      "event": "Saat {source} mengirim {event}",
+      "file": "Saat file ditambahkan"
+    },
+    "flow": {
+      "get": "Ambil {source}",
+      "approves": "{approver} menyetujui",
+      "if": "Jika {cond}",
+      "notify": "Beri tahu {channel}"
+    },
+    "source": {
+      "uploaded": "File yang diunggah",
+      "folders": "{provider}: {count, plural, other {# folder}}",
+      "files": "{provider}: {count, plural, other {# file}}",
+      "channels": "{provider}: {count, plural, other {# kanal}}"
+    },
+    "verb": {
+      "send": "Kirim",
+      "post": "Posting",
+      "reply": "Balas",
+      "pay_bill": "Bayar",
+      "pay": "Bayar",
+      "submit_form": "Kirim formulir",
+      "create_bill": "Buat tagihan",
+      "fill": "Isi formulir",
+      "update_deal": "Perbarui deal",
+      "delete": "Hapus",
+      "share_public": "Bagikan secara publik",
+      "continue": "Lanjutkan alur kerja"
+    },
+    "toolWithApp": "{verb} ({app})",
+    "thePayee": "penerima pembayaran",
+    "payTitle": "Bayar {payee} {amount}",
+    "toolTarget": "{verb} → {target}",
+    "runLabel": {
+      "workflow": "Proses alur kerja",
+      "task": "Tugas",
+      "chat": "Chat",
+      "request": "Permintaan"
+    },
+    "action": {
+      "org_create": "membuat organisasi",
+      "org_update": "mengubah pengaturan organisasi",
+      "org_invite": "mengundang orang",
+      "org_invite_accept": "bergabung",
+      "org_invite_revoke": "mencabut undangan",
+      "org_member_update": "mengubah anggota",
+      "org_member_offboard": "mengeluarkan anggota",
+      "org_group_create": "membuat grup",
+      "org_group_update": "mengganti nama grup",
+      "org_group_delete": "menghapus grup",
+      "org_group_members": "mengubah anggota grup",
+      "org_domain_add": "menambahkan domain",
+      "org_domain_verify": "memverifikasi domain",
+      "org_sso_update": "mengubah single sign-on",
+      "org_sso_delete": "mematikan single sign-on",
+      "org_scim_token_rotate": "merotasi token SCIM",
+      "org_scim_token_revoke": "mencabut token SCIM",
+      "org_billing_seats": "mengubah kursi",
+      "space_create": "membuat Ruang",
+      "space_update": "mengubah Ruang",
+      "space_members": "mengubah siapa yang bisa melihat Ruang",
+      "knowledge_source_create": "menghubungkan sumber",
+      "knowledge_source_delete": "menghapus sumber",
+      "knowledge_upload": "mengunggah file",
+      "knowledge_document_delete": "menghapus file",
+      "knowledge_search": "mencari pengetahuan perusahaan",
+      "knowledge_answer": "mengajukan pertanyaan",
+      "knowledge_access_request": "meminta akses ke dokumen",
+      "knowledge_access_approve": "membagikan dokumen",
+      "knowledge_access_deny": "menolak permintaan akses",
+      "knowledge_answer_verify": "memverifikasi jawaban",
+      "knowledge_memory_delete": "menghapus memori",
+      "agent_create": "membuat rekan tim",
+      "agent_update": "mengubah rekan tim",
+      "agent_stage": "mengubah tahap rekan tim",
+      "agent_stage_override": "mempromosikan rekan tim (override)",
+      "agent_retire": "memensiunkan rekan tim",
+      "agent_propose": "mengusulkan tindakan",
+      "agent_proposal_accept": "menerima usulan",
+      "agent_proposal_reject": "menolak usulan",
+      "agent_report": "melapor ke pemiliknya",
+      "agent_escalation": "mengeskalasi ke pemiliknya",
+      "agent_budget_paused": "dijeda karena mencapai anggaran",
+      "delegation_grant": "mendelegasikan alat",
+      "delegation_revoke": "mencabut delegasi",
+      "policy_update": "mengubah kebijakan",
+      "policy_deny": "diblokir oleh kebijakan",
+      "policy_approve": "membutuhkan persetujuan",
+      "policy_propose": "mengusulkan (mode bayangan)",
+      "approval_request": "meminta persetujuan",
+      "approval_approve": "menyetujui permintaan",
+      "approval_deny": "menolak permintaan",
+      "approval_expire": "persetujuan kedaluwarsa",
+      "approval_passkey_failed": "gagal dalam pemeriksaan passkey",
+      "audit_export_create": "menambahkan ekspor audit",
+      "audit_export_delete": "menghapus ekspor audit",
+      "run_tainted": "membaca konten luar (tindakan keluar butuh persetujuan)",
+      "slack_install": "memasang aplikasi Slack",
+      "slack_uninstall": "menghapus aplikasi Slack",
+      "exposure_fix": "memperbaiki eksposur",
+      "exposure_ignore": "mengabaikan eksposur",
+      "exposure_scan": "menjalankan pemindaian eksposur"
+    },
+    "audit": {
+      "aTeammate": "Seorang rekan tim",
+      "someone": "Seseorang",
+      "killSwitch": "memakai kill switch ({what})",
+      "ran": "menjalankan {what}",
+      "line": "{actor} {action}",
+      "lineDetail": "{actor} {action}: {detail}",
+      "lineFor": "{actor} {action} untuk {name}",
+      "lineDetailFor": "{actor} {action}: {detail} untuk {name}"
+    }
+  },
+  "graph": {
+    "type": {
+      "trigger": "Pemicu",
+      "fetch": "Ambil",
+      "agent": "Vixi",
+      "tool": "Tindakan",
+      "approval": "Persetujuan",
+      "condition": "Kondisi",
+      "transform": "Transformasi",
+      "notify": "Beri tahu",
+      "swarm": "Tim asisten"
+    }
+  },
+  "inviteResult": {
+    "emailSent": "Email terkirim",
+    "sendYourself": "Kirim tautan ini sendiri",
+    "note": "{count, plural, other {Kami tidak dapat mengirim undangan lewat email, jadi kirim tautannya sendiri. Setiap tautan hanya berlaku untuk alamatnya.}}",
+    "copyLabel": "tautan undangan untuk {email}"
+  }
+}

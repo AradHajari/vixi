@@ -1,0 +1,6 @@
+{
+  "agent": "Trợ lý này",
+  "runCommand": "{agent} muốn chạy một lệnh",
+  "editFile": "{agent} muốn thay đổi một tệp",
+  "useTool": "{agent} cần bạn đồng ý để tiếp tục"
+}

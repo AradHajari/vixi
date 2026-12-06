@@ -1,0 +1,22 @@
+{
+  "sortBy": "Sorteren op {column}",
+  "sortedAsc": "Gesorteerd op {column}, oplopend",
+  "sortedDesc": "Gesorteerd op {column}, aflopend",
+  "copyTable": "Tabel kopiëren",
+  "downloadCsv": "CSV downloaden",
+  "diagram": "Diagram",
+  "diagramAria": "Diagram. Gebruik plus en min om te zoomen.",
+  "drawingDiagram": "Diagram wordt getekend",
+  "diagramError": "Dit diagram kon niet worden getekend, dus de bron wordt getoond.",
+  "zoomIn": "Inzoomen",
+  "zoomOut": "Uitzoomen",
+  "resetZoom": "Zoom herstellen",
+  "downloadSvg": "SVG downloaden",
+  "downloadPng": "PNG downloaden",
+  "showSource": "Bron tonen",
+  "hideSource": "Bron verbergen",
+  "imageCopied": "Afbeelding gekopieerd",
+  "imageDownloaded": "Afbeelding bewaard",
+  "imageFailed": "De afbeelding kon niet worden gemaakt",
+  "loadImage": "Afbeelding laden"
+}

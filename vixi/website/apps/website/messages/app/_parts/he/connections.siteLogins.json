@@ -1,0 +1,16 @@
+{
+  "manage": "ניהול אתרים",
+  "title": "התחברויות שמורות",
+  "description": "האתרים ש-Vixi יכול להתחבר אליהם בשבילכם, ואיך אתם מתחברים לכל אחד.",
+  "close": "סגירה",
+  "add": "הוספת אתר",
+  "empty": "עדיין אין אתרים. הוסיפו אחד, או ש-Vixi יציע לשמור התחברות כשיהיה צורך.",
+  "methodPassword": "סיסמה",
+  "methodSocial": "מחובר עם {provider}",
+  "methodBrowser": "מחובר בדפדפן",
+  "signInAgain": "התחברות מחדש",
+  "signInAgainPrompt": "פתחו את {site} בדפדפן והעבירו לי את הדף כדי שאתחבר בעצמי.",
+  "remove": "הסרה",
+  "removeLabel": "הסרת {site}",
+  "removed": "{site} הוסר"
+}

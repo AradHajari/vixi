@@ -1,0 +1,21 @@
+{
+  "label": "Modèle",
+  "triggerTitle": "Modèle : quelle intelligence répond dans cette conversation",
+  "pillLabel": "Modèle de cette conversation : {tier}",
+  "thisChat": "Cette conversation",
+  "default": "Par défaut",
+  "defaultHint": "Réfléchit modérément : des réponses soignées et équilibrées.",
+  "tier": {
+    "smart": "Meilleur",
+    "fast": "Rapide"
+  },
+  "desc": {
+    "smart": "Réfléchit le plus : les réponses les plus approfondies pour l'écriture, le code et les questions difficiles.",
+    "fast": "Réfléchit un peu : les réponses les plus rapides."
+  },
+  "locked": "Inclus dans les forfaits payants. Voir les forfaits",
+  "keepsHistory": "Changer de modèle conserve l'historique de cette conversation.",
+  "saving": "Enregistrement",
+  "changeFailed": "Impossible de changer de modèle : {error}",
+  "helperTier": "Cet assistant utilise le modèle {tier}"
+}

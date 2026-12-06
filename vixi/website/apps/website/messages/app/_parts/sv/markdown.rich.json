@@ -1,0 +1,22 @@
+{
+  "sortBy": "Sortera efter {column}",
+  "sortedAsc": "Sorterad efter {column}, stigande",
+  "sortedDesc": "Sorterad efter {column}, fallande",
+  "copyTable": "Kopiera tabell",
+  "downloadCsv": "Ladda ner CSV",
+  "diagram": "Diagram",
+  "diagramAria": "Diagram. Använd plus och minus för att zooma.",
+  "drawingDiagram": "Ritar diagrammet",
+  "diagramError": "Det här diagrammet kunde inte ritas, så källan visas.",
+  "zoomIn": "Zooma in",
+  "zoomOut": "Zooma ut",
+  "resetZoom": "Återställ zoom",
+  "downloadSvg": "Ladda ner SVG",
+  "downloadPng": "Ladda ner PNG",
+  "showSource": "Visa källa",
+  "hideSource": "Dölj källa",
+  "imageCopied": "Bilden kopierades",
+  "imageDownloaded": "Bilden sparades",
+  "imageFailed": "Det gick inte att skapa bilden",
+  "loadImage": "Ladda bild"
+}

@@ -1,0 +1,8 @@
+{
+  "label": "Pairing code",
+  "title": "Connect this computer with a code",
+  "copy": "Copy code",
+  "qr": "QR code",
+  "hint": "On your phone or the website, open Devices › Add a computer and enter the code, or scan the QR with your phone camera.",
+  "expiresIn": "Expires in {time}"
+}

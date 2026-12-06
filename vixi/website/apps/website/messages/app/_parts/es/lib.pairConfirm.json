@@ -1,0 +1,9 @@
+{
+  "browser": "¿Permitir que el navegador «{name}» ({os}) use tu Vixi AI?\n\nContinúa solo si acabas de iniciarlo en tu propio navegador.",
+  "computer": "¿Permitir que el ordenador «{name}» ({os}) use tu Vixi AI?\n\nContinúa solo si acabas de iniciarlo en tu propio ordenador.",
+  "allow": "Permitir",
+  "requester": "Solicitado desde {from}.",
+  "app": "App Vixi AI",
+  "cli": "Línea de comandos de Vixi",
+  "codeInvalid": "Ese código no funcionó. Revísalo e inténtalo de nuevo."
+}

@@ -1,0 +1,15 @@
+{
+  "chat": "チャット",
+  "connections": "接続",
+  "payments": "支払い",
+  "devices": "デバイス",
+  "settings": "設定",
+  "work": "仕事",
+  "files": "ファイル",
+  "knows": "Vixiが知っていること",
+  "activity": "今日のアクティビティ",
+  "calendar": "カレンダー",
+  "automations": "オートメーション",
+  "tasks": "タスク",
+  "agents": "エージェント"
+}

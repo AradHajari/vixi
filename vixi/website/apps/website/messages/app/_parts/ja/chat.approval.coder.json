@@ -1,0 +1,6 @@
+{
+  "agent": "このヘルパー",
+  "runCommand": "{agent} がコマンドを実行しようとしています",
+  "editFile": "{agent} がファイルを変更しようとしています",
+  "useTool": "{agent} が続行の許可を求めています"
+}

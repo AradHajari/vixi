@@ -1,0 +1,120 @@
+{
+  "title": "Utilizzo",
+  "description": "Quanto è costato il tuo Vixi, per tipo di lavoro, giorno e chat. I costi sono stimati dall'utilizzo esatto ai prezzi di listino.",
+  "scope": {
+    "label": "Utilizzo di chi",
+    "me": "Io",
+    "org": "Organizzazione"
+  },
+  "range": {
+    "label": "Intervallo di tempo",
+    "period": "Questo periodo di fatturazione",
+    "7d": "Ultimi 7 giorni",
+    "30d": "Ultimi 30 giorni",
+    "90d": "Ultimi 90 giorni",
+    "this_month": "Questo mese",
+    "last_month": "Mese scorso"
+  },
+  "kpi": {
+    "total": "Costo totale",
+    "requests": "Richieste",
+    "tokens": "Token",
+    "images": "Immagini",
+    "up": "In aumento del {pct}% rispetto al periodo precedente",
+    "down": "In calo del {pct}% rispetto al periodo precedente",
+    "same": "Uguale al periodo precedente",
+    "noPrev": "Ancora niente con cui confrontare"
+  },
+  "daily": {
+    "title": "Costo al giorno",
+    "chartLabel": "Costo al giorno su {days} giorni, {total} in totale",
+    "hover": "{date}: {cost} · {requests} richieste",
+    "peak": "Giorno più alto {cost}",
+    "today": "Oggi",
+    "none": "Ancora nessun utilizzo in questo intervallo."
+  },
+  "byType": {
+    "title": "Per tipo di lavoro",
+    "notMetered": "Non ancora misurato"
+  },
+  "category": {
+    "chat": "Chat",
+    "helpers": "Aiutanti e team",
+    "automations": "Automazioni",
+    "browser": "Browser",
+    "tools": "Strumenti a pagamento e connettori",
+    "files": "File, ricerca e memoria",
+    "voice": "Voce",
+    "images": "Immagini",
+    "other": "Altro"
+  },
+  "byTier": {
+    "title": "Per livello di intelligenza",
+    "none": "Niente di usato in questo intervallo."
+  },
+  "tier": {
+    "smart": "Migliore",
+    "fast": "Veloce",
+    "image": "Generazione di immagini",
+    "embed": "Indicizzazione di ricerca e memoria",
+    "other": "Altro"
+  },
+  "top": {
+    "chats": "Chat principali",
+    "automations": "Automazioni principali",
+    "untitled": "Chat senza titolo o eliminata",
+    "untitledAutomation": "Automazione",
+    "requests": "{count, plural, one {# richiesta} other {# richieste}}",
+    "none": "Ancora niente."
+  },
+  "members": {
+    "title": "Persone",
+    "description": "Tutti i membri della tua organizzazione, dal più costoso. Apri una persona per vedere il dettaglio.",
+    "teammate": "Collega IA",
+    "back": "Tutti",
+    "viewing": "Utilizzo di {name}",
+    "share": "{pct}% del totale"
+  },
+  "detail": {
+    "title": "Dettagli",
+    "description": "Una riga per giorno, tipo di lavoro, modello e chat.",
+    "more": "Mostra altro",
+    "export": "Esporta CSV",
+    "empty": "Nessuna riga in questo intervallo.",
+    "helpers": "Aiutanti in {title}",
+    "helpersUntitled": "Aiutanti",
+    "noItem": "—",
+    "col": {
+      "date": "Data",
+      "member": "Persona",
+      "type": "Tipo di lavoro",
+      "item": "Chat o automazione",
+      "tier": "Modello",
+      "requests": "Richieste",
+      "inputTokens": "Token di input",
+      "outputTokens": "Token di output",
+      "cacheRead": "Token in cache letti",
+      "cacheWrite": "Token in cache scritti",
+      "units": "Immagini",
+      "cost": "Costo"
+    }
+  },
+  "updated": "Aggiornato {when}.",
+  "notMeteredNote": "Browser, strumenti a pagamento e voce non sono ancora misurati, quindi non mostrano alcun costo.",
+  "error": "Non siamo riusciti a caricare il tuo utilizzo.",
+  "retry": "Riprova",
+  "allowance": {
+    "title": "Limite di oggi",
+    "left": "{pct}% rimasto",
+    "reached": "Esaurito per oggi",
+    "amountLeft": "Restano {left} su {limit}",
+    "reachedAmount": "Tutti i {limit} di oggi sono esauriti",
+    "usedToday": "Resta il {pct}% · {used} usati oggi",
+    "resetsAt": "Si azzera alle {time} ({relative})",
+    "counts": "Conta ogni richiesta di IA: chat, aiutanti e team, automazioni, immagini, ricerca e memoria.",
+    "notCounted": "L'uso del browser e la voce non contano.",
+    "resetsDaily": "Si azzera ogni giorno alle 00:00 UTC",
+    "upgrade": "Ottieni un limite più alto"
+  },
+  "period": "Dal {from} al {to}"
+}

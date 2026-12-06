@@ -1,0 +1,11 @@
+{
+  "title": "Vixi AI-app",
+  "version": "Vixi AI {version}",
+  "hint": "Updates worden op de achtergrond gedownload. Jij kiest wanneer je opnieuw start.",
+  "check": "Zoeken naar updates",
+  "checking": "Zoeken naar updates…",
+  "latest": "Je hebt de nieuwste versie.",
+  "ready": "Versie {version} staat klaar om te installeren.",
+  "restart": "Opnieuw starten om bij te werken",
+  "failed": "Kan niet naar updates zoeken: {error}"
+}

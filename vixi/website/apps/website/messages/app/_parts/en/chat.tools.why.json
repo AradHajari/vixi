@@ -1,0 +1,6 @@
+{
+  "browser": "The browser could not start.",
+  "site": "That site could not be reached.",
+  "timeout": "It took too long.",
+  "tool": "A tool it needed is not installed."
+}

@@ -1,0 +1,86 @@
+{
+  "server": {
+    "label": "Sunucu",
+    "title": "Sunucu seç",
+    "lead": "Parolan, mesajların ve dosyaların seçtiğin sunucuya gider.",
+    "cloudHint": "Vixi AI hizmeti. Varsayılan seçenek budur.",
+    "own": "Kendi sunucun",
+    "ownHint": "Senin veya ekibinin yönettiği bir Vixi sunucusu.",
+    "address": "Sunucu adresi",
+    "localNote": "https kullan. Düz http yalnızca bu cihazda ve 192.168.1.20 gibi özel ağ adreslerinde çalışır.",
+    "separate": "Her sunucunun oturumu ayrıdır. Sunucu değiştirmek hiçbir şeyi silmez.",
+    "continue": "Devam et",
+    "back": "Geri",
+    "confirmTitle": "Bu sunucuya güveniyor musun?",
+    "confirmBody": "Parolan, mesajların ve dosyaların bu sunucuya gidecek. Yalnızca kimin yönettiğini biliyorsan devam et.",
+    "otherHosts": "Bu sunucu şu adresleri de kullanıyor:",
+    "otherConfirm": "Bu adreslere de güveniyorum",
+    "insecureNote": "Bu bağlantı şifreli değil. Aynı ağdaki herkes okuyabilir. Yalnızca güvendiğin bir ağda kullan.",
+    "needsSetup": "Bu sunucu henüz kurulmadı. Şimdi sahip hesabını oluşturacaksın.",
+    "connect": "Bağlan",
+    "errors": {
+      "empty": "Bir sunucu adresi gir.",
+      "invalid": "Bu bir sunucu adresi değil. vixi.example.com gibi bir adres gir.",
+      "insecure": "Bu adres için https gerekli. Düz http yalnızca bu cihazda ve özel ağ adreslerinde çalışır.",
+      "official": "Bu adres Vixi Cloud’a ait. Bunun yerine Vixi Cloud’u seç.",
+      "unreachable": "Bu sunucuya ulaşılamıyor. Adresi ve sunucunun çalıştığını kontrol et.",
+      "redirected": "Bu adres başka bir adrese yönlendiriyor. Bunun yerine son adresi gir.",
+      "notVixi": "Bu adreste bir Vixi sunucusu yok.",
+      "badEndpoints": "Bu sunucunun adresleri güvenli değil. Yöneten kişiden ayarlarını kontrol etmesini iste.",
+      "failed": "Sunucu değiştirilemedi. Tekrar dene."
+    }
+  },
+  "join": {
+    "title": "Kimler katılabilir?",
+    "sub": "Bunu daha sonra Ayarlar’dan değiştirebilirsin.",
+    "single-user": {
+      "title": "Yalnızca ben",
+      "hint": "Başka kimse hesap oluşturamaz."
+    },
+    "invite-only": {
+      "title": "Davet ettiğim kişiler",
+      "hint": "Yalnızca davet edilen kişiler hesap oluşturabilir."
+    },
+    "open": {
+      "title": "Herkes",
+      "hint": "Bu sunucuyu açabilen herkes hesap oluşturabilir."
+    },
+    "closedNote": "Bu sunucu yeni hesap kabul etmiyor. Bunun yerine giriş yap.",
+    "inviteNote": "Bu sunucuya yalnızca davetle katılınır. Davet edilen e-posta adresini kullan."
+  },
+  "setup": {
+    "step": "Adım {n}/{total}",
+    "tokenTitle": "Sunucunu kur",
+    "tokenSub": "Kurulum programının gösterdiği kurulum kodunu gir veya kurulum bağlantısının tamamını yapıştır.",
+    "token": "Kurulum kodu",
+    "accountTitle": "Sahip hesabını oluştur",
+    "accountSub": "Sahip, bu sunucunun ayarlarını ve kişilerini yönetir.",
+    "modelTitle": "Bir yapay zekâ modeli bağla",
+    "modelSub": "Vixi’nin yanıt vermek için bir modele ihtiyacı var. Sunucun anahtarı şifreli saklar.",
+    "provider": "Sağlayıcı",
+    "apiKey": "API anahtarı",
+    "baseUrl": "Ollama adresi",
+    "model": "Model (isteğe bağlı)",
+    "finish": "Kurulumu bitir",
+    "skip": "Şimdilik atla",
+    "errors": {
+      "badToken": "Bu kurulum kodu doğru değil. Kurulum programının gösterdiğini kontrol edip tekrar dene.",
+      "complete": "Bu sunucu zaten kurulu. Bunun yerine giriş yap.",
+      "needKey": "Bir API anahtarı gir.",
+      "needUrl": "Ollama adresini gir, örneğin http://ollama:11434."
+    }
+  },
+  "settings": {
+    "description": "Bu ayarlar bu sunucudaki herkes için geçerlidir. Yalnızca sahip görebilir.",
+    "models": "Yapay zekâ modelleri",
+    "ready": "Hazır",
+    "notSet": "Ayarlanmadı",
+    "fromEnv": "Sunucu yapılandırmasında ayarlandı",
+    "change": "Değiştir",
+    "add": "Ekle",
+    "people": "Kişiler",
+    "owner": "Sahip",
+    "member": "Üye",
+    "saved": "Kaydedildi"
+  }
+}

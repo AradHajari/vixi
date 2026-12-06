@@ -1,0 +1,12 @@
+{
+  "offline": "{name} uykuda ya da bağlı değil. Uyandırın veya üzerinde Vixi AI uygulamasını açın.",
+  "online": "{name} bağlı. Buradan kontrol etmek için üzerindeki Vixi AI uygulamasını güncelleyin.",
+  "stopped": "Kontrol durduruldu. Mac’teki Vixi AI uygulamasından yeniden açın.",
+  "not_set_up": "Mac’te Vixi AI uygulamasını açın ve bilgisayar kontrolü kurulumunu tamamlayın.",
+  "needs_permission": "macOS’un hâlâ ihtiyacı var: {missing}. Mac’te Vixi AI > Computer’ı açın.",
+  "no_apps": "Vixi’nin hangi uygulamaları kullanabileceğini Mac’te Vixi AI > Computer’dan seçin.",
+  "files_only": "Bu {platform} dosya ve komut çalıştırabilir; ekran kontrolü {system} üzerinde henüz yok.",
+  "ready_asks": "Vixi her işlemden önce sorar. Onayı cihazlarınızın herhangi birinden verebilirsiniz.",
+  "ready_auto": "Bu Mac’te onaylar kapalı: Vixi sormadan hareket eder.",
+  "files_only_app": "Bu Mac dosya ve komut çalıştırabilir. Ekran kontrolü için Vixi AI uygulaması gerekir."
+}

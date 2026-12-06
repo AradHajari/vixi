@@ -1,0 +1,86 @@
+{
+  "server": {
+    "label": "伺服器",
+    "title": "選擇伺服器",
+    "lead": "你的密碼、訊息和檔案會傳送到你選擇的伺服器。",
+    "cloudHint": "Vixi AI 服務，預設選項。",
+    "own": "自架伺服器",
+    "ownHint": "由你或你的團隊管理的 Vixi 伺服器。",
+    "address": "伺服器位址",
+    "localNote": "請使用 https。一般 http 只適用於這部裝置和私人網路位址，例如 192.168.1.20。",
+    "separate": "每部伺服器的登入資訊各自獨立。切換伺服器不會刪除任何內容。",
+    "continue": "繼續",
+    "back": "返回",
+    "confirmTitle": "要信任這部伺服器嗎？",
+    "confirmBody": "你的密碼、訊息和檔案會傳送到這部伺服器。確定知道是誰在管理時才繼續。",
+    "otherHosts": "這部伺服器也會使用以下位址：",
+    "otherConfirm": "我也信任這些位址",
+    "insecureNote": "這個連線未加密，同一網路上的任何人都可能讀取。請只在你信任的網路上使用。",
+    "needsSetup": "這部伺服器尚未設定。接下來你會建立擁有者帳號。",
+    "connect": "連線",
+    "errors": {
+      "empty": "請輸入伺服器位址。",
+      "invalid": "這不是伺服器位址。請輸入類似 vixi.example.com 的位址。",
+      "insecure": "這個位址需要 https。一般 http 只適用於這部裝置和私人網路位址。",
+      "official": "這個位址屬於 Vixi Cloud。請改選 Vixi Cloud。",
+      "unreachable": "無法連線到該伺服器。請檢查位址，並確認伺服器正在執行。",
+      "redirected": "這個位址會轉到另一個位址。請輸入最終位址。",
+      "notVixi": "這個位址沒有 Vixi 伺服器。",
+      "badEndpoints": "該伺服器的位址不安全。請管理者檢查設定。",
+      "failed": "無法變更伺服器。請再試一次。"
+    }
+  },
+  "join": {
+    "title": "誰可以加入？",
+    "sub": "之後可以在設定中變更。",
+    "single-user": {
+      "title": "只有我",
+      "hint": "其他人無法建立帳號。"
+    },
+    "invite-only": {
+      "title": "我邀請的人",
+      "hint": "只有受邀的人可以建立帳號。"
+    },
+    "open": {
+      "title": "任何人",
+      "hint": "任何能開啟這部伺服器的人都可以建立帳號。"
+    },
+    "closedNote": "這部伺服器不接受新帳號。請直接登入。",
+    "inviteNote": "這部伺服器僅限受邀者使用。請使用受邀的電子郵件地址。"
+  },
+  "setup": {
+    "step": "步驟 {n}/{total}",
+    "tokenTitle": "設定你的伺服器",
+    "tokenSub": "輸入安裝程式顯示的設定碼，或貼上完整的設定連結。",
+    "token": "設定碼",
+    "accountTitle": "建立擁有者帳號",
+    "accountSub": "擁有者負責管理這部伺服器的設定和使用者。",
+    "modelTitle": "連接 AI 模型",
+    "modelSub": "Vixi 需要模型才能回答。伺服器會加密儲存金鑰。",
+    "provider": "供應商",
+    "apiKey": "API 金鑰",
+    "baseUrl": "Ollama 位址",
+    "model": "模型（選填）",
+    "finish": "完成設定",
+    "skip": "暫時略過",
+    "errors": {
+      "badToken": "設定碼不正確。請查看安裝程式顯示的內容，然後再試一次。",
+      "complete": "這部伺服器已完成設定。請直接登入。",
+      "needKey": "請輸入 API 金鑰。",
+      "needUrl": "請輸入 Ollama 位址，例如 http://ollama:11434。"
+    }
+  },
+  "settings": {
+    "description": "這些設定適用於這部伺服器上的所有人，只有擁有者可以查看。",
+    "models": "AI 模型",
+    "ready": "就緒",
+    "notSet": "未設定",
+    "fromEnv": "已在伺服器設定檔中設定",
+    "change": "變更",
+    "add": "新增",
+    "people": "使用者",
+    "owner": "擁有者",
+    "member": "成員",
+    "saved": "已儲存"
+  }
+}

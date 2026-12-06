@@ -1,0 +1,234 @@
+{
+  "loading": "Загрузка",
+  "working": "Выполняется",
+  "copyLabel": "Копировать: {label}",
+  "time": {
+    "never": "никогда",
+    "justNow": "только что",
+    "minAgo": "{n, plural, one {# мин назад} few {# мин назад} many {# мин назад} other {# мин назад}}",
+    "hoursAgo": "{n, plural, one {# ч назад} few {# ч назад} many {# ч назад} other {# ч назад}}",
+    "yesterday": "вчера",
+    "daysAgo": "{n, plural, one {# день назад} few {# дня назад} many {# дней назад} other {# дня назад}}",
+    "now": "сейчас",
+    "inMin": "{n, plural, one {через # мин} few {через # мин} many {через # мин} other {через # мин}}",
+    "inHours": "{n, plural, one {через # ч} few {через # ч} many {через # ч} other {через # ч}}",
+    "tomorrow": "завтра",
+    "inDays": "{n, plural, one {через # день} few {через # дня} many {через # дней} other {через # дня}}"
+  },
+  "role": {
+    "owner": "Владелец",
+    "admin": "Администратор",
+    "security_admin": "Администратор безопасности",
+    "billing_admin": "Администратор оплаты",
+    "member": "Участник",
+    "guest": "Гость",
+    "viewer": "Наблюдатель",
+    "school_admin": "Администратор школы",
+    "teacher": "Учитель",
+    "student": "Ученик",
+    "guardian": "Опекун"
+  },
+  "provider": {
+    "upload": "Загрузки",
+    "web": "Веб-страницы",
+    "meeting": "Заметки встреч"
+  },
+  "classification": {
+    "public": "Публичный",
+    "internal": "Внутренний",
+    "confidential": "Конфиденциальный",
+    "restricted": "Ограниченный"
+  },
+  "risk": {
+    "title": "Риск",
+    "chipTitle": "{label}: {word}",
+    "chipLabel": "{label}:",
+    "reversibility": {
+      "label": "Обратимость",
+      "words": [
+        "Только чтение",
+        "Легко отменить",
+        "Трудно отменить",
+        "Нельзя отменить"
+      ]
+    },
+    "money": {
+      "label": "Деньги",
+      "words": [
+        "Без денег",
+        "До $50",
+        "До $500",
+        "$500 и больше"
+      ]
+    },
+    "reach": {
+      "label": "Охват",
+      "words": [
+        "Только вы",
+        "Ваша команда",
+        "Вся компания",
+        "За пределами компании"
+      ]
+    },
+    "sensitivity": {
+      "label": "Конфиденциальность",
+      "words": [
+        "Публичный",
+        "Внутренний",
+        "Конфиденциальный",
+        "Ограниченный"
+      ]
+    }
+  },
+  "data": {
+    "screenshot": "Снимок экрана",
+    "run": {
+      "queued": "В очереди",
+      "running": "Выполняется",
+      "waiting": "Ожидает",
+      "succeeded": "Выполнено",
+      "failed": "Ошибка",
+      "cancelled": "Отменено",
+      "refused": "Отказано"
+    },
+    "trigger": {
+      "manual": "Когда вы запускаете",
+      "schedule": "По расписанию ({cron})",
+      "email": "Когда приходит письмо",
+      "slack": "При событии Slack: {event}",
+      "slackDefaultEvent": "сообщение",
+      "webhook": "Когда вызван вебхук",
+      "event": "Когда {source} присылает {event}",
+      "file": "Когда добавлен файл"
+    },
+    "flow": {
+      "get": "Получить: {source}",
+      "approves": "Подтверждает {approver}",
+      "if": "Если {cond}",
+      "notify": "Уведомить: {channel}"
+    },
+    "source": {
+      "uploaded": "Загруженные файлы",
+      "folders": "{provider}: {count, plural, one {# папка} few {# папки} many {# папок} other {# папки}}",
+      "files": "{provider}: {count, plural, one {# файл} few {# файла} many {# файлов} other {# файла}}",
+      "channels": "{provider}: {count, plural, one {# канал} few {# канала} many {# каналов} other {# канала}}"
+    },
+    "verb": {
+      "send": "Отправить",
+      "post": "Опубликовать",
+      "reply": "Ответить",
+      "pay_bill": "Оплатить",
+      "pay": "Оплатить",
+      "submit_form": "Отправить форму",
+      "create_bill": "Создать счёт",
+      "fill": "Заполнить форму",
+      "update_deal": "Обновить сделку",
+      "delete": "Удалить",
+      "share_public": "Опубликовать для всех",
+      "continue": "Продолжить процесс"
+    },
+    "toolWithApp": "{verb} ({app})",
+    "thePayee": "получатель",
+    "payTitle": "Оплатить {payee}: {amount}",
+    "toolTarget": "{verb} → {target}",
+    "runLabel": {
+      "workflow": "Запуск процесса",
+      "task": "Задача",
+      "chat": "Чат",
+      "request": "Запрос"
+    },
+    "action": {
+      "org_create": "создал(а) организацию",
+      "org_update": "изменил(а) настройки организации",
+      "org_invite": "пригласил(а) людей",
+      "org_invite_accept": "присоединился(-ась)",
+      "org_invite_revoke": "отозвал(а) приглашение",
+      "org_member_update": "изменил(а) участника",
+      "org_member_offboard": "исключил(а) участника",
+      "org_group_create": "создал(а) группу",
+      "org_group_update": "переименовал(а) группу",
+      "org_group_delete": "удалил(а) группу",
+      "org_group_members": "изменил(а) состав группы",
+      "org_domain_add": "добавил(а) домен",
+      "org_domain_verify": "подтвердил(а) домен",
+      "org_sso_update": "изменил(а) единый вход",
+      "org_sso_delete": "отключил(а) единый вход",
+      "org_scim_token_rotate": "обновил(а) токен SCIM",
+      "org_scim_token_revoke": "отозвал(а) токен SCIM",
+      "org_billing_seats": "изменил(а) число мест",
+      "space_create": "создал(а) пространство",
+      "space_update": "изменил(а) пространство",
+      "space_members": "изменил(а), кто видит пространство",
+      "knowledge_source_create": "подключил(а) источник",
+      "knowledge_source_delete": "удалил(а) источник",
+      "knowledge_upload": "загрузил(а) файл",
+      "knowledge_document_delete": "удалил(а) файл",
+      "knowledge_search": "искал(а) в знаниях компании",
+      "knowledge_answer": "задал(а) вопрос",
+      "knowledge_access_request": "запросил(а) доступ к документу",
+      "knowledge_access_approve": "открыл(а) доступ к документу",
+      "knowledge_access_deny": "отклонил(а) запрос доступа",
+      "knowledge_answer_verify": "проверил(а) ответ",
+      "knowledge_memory_delete": "удалил(а) запись памяти",
+      "agent_create": "создал(а) помощника",
+      "agent_update": "изменил(а) помощника",
+      "agent_stage": "изменил(а) этап помощника",
+      "agent_stage_override": "повысил(а) помощника (вручную)",
+      "agent_retire": "вывел(а) помощника из работы",
+      "agent_propose": "предложил(а) действие",
+      "agent_proposal_accept": "принял(а) предложение",
+      "agent_proposal_reject": "отклонил(а) предложение",
+      "agent_report": "отчитался(-ась) перед владельцем",
+      "agent_escalation": "передал(а) вопрос владельцу",
+      "agent_budget_paused": "приостановлен(а) из-за бюджета",
+      "delegation_grant": "делегировал(а) инструменты",
+      "delegation_revoke": "отозвал(а) делегирование",
+      "policy_update": "изменил(а) политику",
+      "policy_deny": "заблокировано политикой",
+      "policy_approve": "потребовалось подтверждение",
+      "policy_propose": "предложено (теневой режим)",
+      "approval_request": "запросил(а) подтверждение",
+      "approval_approve": "подтвердил(а) запрос",
+      "approval_deny": "отклонил(а) запрос",
+      "approval_expire": "подтверждение истекло",
+      "approval_passkey_failed": "не прошёл(-ла) проверку ключа доступа",
+      "audit_export_create": "добавил(а) экспорт аудита",
+      "audit_export_delete": "удалил(а) экспорт аудита",
+      "run_tainted": "прочитал(а) сторонний контент (для исходящих действий нужно подтверждение)",
+      "slack_install": "установил(а) приложение Slack",
+      "slack_uninstall": "удалил(а) приложение Slack",
+      "exposure_fix": "устранил(а) уязвимость",
+      "exposure_ignore": "проигнорировал(а) уязвимость",
+      "exposure_scan": "запустил(а) проверку уязвимостей"
+    },
+    "audit": {
+      "aTeammate": "Помощник",
+      "someone": "Кто-то",
+      "killSwitch": "использовал(а) аварийное отключение ({what})",
+      "ran": "запустил(а) {what}",
+      "line": "{actor} {action}",
+      "lineDetail": "{actor} {action}: {detail}",
+      "lineFor": "{actor} {action} для {name}",
+      "lineDetailFor": "{actor} {action}: {detail} для {name}"
+    }
+  },
+  "graph": {
+    "type": {
+      "trigger": "Триггер",
+      "fetch": "Получение",
+      "agent": "Vixi",
+      "tool": "Действие",
+      "approval": "Подтверждение",
+      "condition": "Условие",
+      "transform": "Преобразование",
+      "notify": "Уведомление",
+      "swarm": "Команда помощников"
+    }
+  },
+  "inviteResult": {
+    "emailSent": "Письмо отправлено",
+    "sendYourself": "Отправьте эту ссылку сами",
+    "note": "{count, plural, one {Не удалось отправить это приглашение по почте, поэтому отправьте ссылку сами. Она работает только для этого адреса.} few {Не удалось отправить эти приглашения по почте, поэтому отправьте ссылки сами. Каждая работает только для своего адреса.} many {Не удалось отправить эти приглашения по почте, поэтому отправьте ссылки сами. Каждая работает только для своего адреса.} other {Не удалось отправить эти приглашения по почте, поэтому отправьте ссылки сами. Каждая работает только для своего адреса.}}",
+    "copyLabel": "ссылка-приглашение для {email}"
+  }
+}

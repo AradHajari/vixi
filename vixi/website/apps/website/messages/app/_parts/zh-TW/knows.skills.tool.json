@@ -1,0 +1,20 @@
+{
+  "title": "已儲存的程式碼",
+  "approved": "已審查",
+  "pending": "等待審查",
+  "changed": "在 Vixi 之外遭到修改",
+  "rejected": "已拒絕",
+  "version": "版本 {version}",
+  "approvedDetail": "這是 Vixi 為了在類似任務中重複使用而撰寫的程式碼。安全審查已於 {date} 核准。",
+  "approvedDetailNoDate": "這是 Vixi 為了在類似任務中重複使用而撰寫的程式碼。安全審查已核准。",
+  "pendingDetail": "Vixi 已儲存這段程式碼，但安全審查暫時無法進行。在審查核准之前它不會執行。",
+  "changedDetail": "程式碼在 Vixi 之外遭到修改，在 Vixi 重新儲存並審查之前不會執行。",
+  "rejectedDetail": "安全審查拒絕了這段程式碼，因此它不會執行。",
+  "reach": "可以存取的內容",
+  "never": "它無法執行其他程式，也無法讀取你的密碼。",
+  "why": "審查說明",
+  "showCode": "顯示程式碼",
+  "hideCode": "隱藏程式碼",
+  "noCode": "找不到程式碼檔案。",
+  "revokeHint": "刪除此技能即可永久移除程式碼。鎖定它可防止 Vixi 變更。"
+}

@@ -1,0 +1,20 @@
+{
+  "one": "Bạn được mời tham gia {name}.",
+  "oneFrom": "{teacher} đã mời bạn tham gia {name}.",
+  "many": "{count, plural, other {Bạn có # lời mời vào lớp.}}",
+  "review": "Xem",
+  "title": "Tham gia {name}?",
+  "descStudent": "Bạn được mời với vai trò học sinh.",
+  "descTa": "Bạn được mời với vai trò trợ giảng.",
+  "descStudentFrom": "{teacher} đã mời bạn với vai trò học sinh.",
+  "descTaFrom": "{teacher} đã mời bạn với vai trò trợ giảng.",
+  "seeWork": "Giáo viên sẽ thấy bài bạn nộp trong lớp này.",
+  "rules": "Trong lớp này, Vixi làm theo cài đặt học tập của giáo viên.",
+  "private": "Các cuộc trò chuyện và việc học cá nhân của bạn vẫn được giữ riêng tư.",
+  "declineHelp": "Nếu từ chối, bạn sẽ không tham gia lớp. Giáo viên có thể mời bạn lại.",
+  "more": "{count, plural, other {Còn # lời mời khác đang chờ.}}",
+  "accept": "Tham gia lớp",
+  "decline": "Từ chối",
+  "joined": "Bạn đã tham gia {name}",
+  "declined": "Bạn đã từ chối lời mời vào {name}"
+}

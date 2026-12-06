@@ -1,0 +1,20 @@
+{
+  "title": "저장된 코드",
+  "approved": "검토됨",
+  "pending": "검토 대기 중",
+  "changed": "Vixi 밖에서 변경됨",
+  "rejected": "거부됨",
+  "version": "버전 {version}",
+  "approvedDetail": "Vixi가 비슷한 작업에 다시 쓰려고 작성한 코드입니다. {date}에 보안 검토를 통과했습니다.",
+  "approvedDetailNoDate": "Vixi가 비슷한 작업에 다시 쓰려고 작성한 코드입니다. 보안 검토를 통과했습니다.",
+  "pendingDetail": "Vixi가 이 코드를 저장했지만 아직 보안 검토를 하지 못했습니다. 검토를 통과하기 전에는 실행되지 않습니다.",
+  "changedDetail": "코드가 Vixi 밖에서 변경되어 Vixi가 다시 저장하고 검토하기 전에는 실행되지 않습니다.",
+  "rejectedDetail": "보안 검토에서 이 코드가 거부되어 실행되지 않습니다.",
+  "reach": "접근할 수 있는 것",
+  "never": "다른 프로그램을 실행하거나 비밀번호를 읽을 수 없습니다.",
+  "why": "검토 메모",
+  "showCode": "코드 보기",
+  "hideCode": "코드 숨기기",
+  "noCode": "코드 파일이 없습니다.",
+  "revokeHint": "이 스킬을 삭제하면 코드가 완전히 지워집니다. 잠그면 Vixi가 바꿀 수 없습니다."
+}

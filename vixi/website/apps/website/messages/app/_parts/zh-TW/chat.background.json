@@ -1,0 +1,16 @@
+{
+  "running": "{count, plural, other {# 個任務在背景執行}}",
+  "listLabel": "正在背景執行",
+  "unnamed": "一個背景任務",
+  "stop": "停止",
+  "stopTitle": "停止此任務",
+  "stopping": "正在停止…",
+  "stopFailed": "無法停止，請再試一次。",
+  "finished": "{count, plural, other {# 個背景任務已完成}}",
+  "ok": "完成",
+  "failed": "失敗（結束代碼 {code}）",
+  "stopped": "已停止",
+  "stoppedByYou": "已由你停止",
+  "stoppedByVixi": "已由 Vixi 停止",
+  "onComputer": "在你的電腦上"
+}

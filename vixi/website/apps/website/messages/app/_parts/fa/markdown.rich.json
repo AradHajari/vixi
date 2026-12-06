@@ -1,0 +1,22 @@
+{
+  "sortBy": "مرتب‌سازی بر اساس {column}",
+  "sortedAsc": "مرتب‌شده بر اساس {column}، صعودی",
+  "sortedDesc": "مرتب‌شده بر اساس {column}، نزولی",
+  "copyTable": "کپی جدول",
+  "downloadCsv": "دانلود CSV",
+  "diagram": "نمودار",
+  "diagramAria": "نمودار. برای بزرگ‌نمایی از مثبت و منفی استفاده کنید.",
+  "drawingDiagram": "در حال رسم نمودار",
+  "diagramError": "این نمودار رسم نشد، پس منبع آن نمایش داده می‌شود.",
+  "zoomIn": "بزرگ‌نمایی",
+  "zoomOut": "کوچک‌نمایی",
+  "resetZoom": "بازنشانی بزرگ‌نمایی",
+  "downloadSvg": "دانلود SVG",
+  "downloadPng": "دانلود PNG",
+  "showSource": "نمایش منبع",
+  "hideSource": "پنهان کردن منبع",
+  "imageCopied": "تصویر کپی شد",
+  "imageDownloaded": "تصویر ذخیره شد",
+  "imageFailed": "ساخت تصویر ممکن نشد",
+  "loadImage": "بارگذاری تصویر"
+}

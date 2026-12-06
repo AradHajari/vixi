@@ -1,0 +1,14 @@
+{
+  "mode": {
+    "manual": "Asks before anything risky.",
+    "smart": "Asks only when something is truly risky.",
+    "auto": "Never asks. You pick the exceptions below."
+  },
+  "autoAll": "Every action below without asking, also ones added later. Payments always need you.",
+  "undo": "Undo",
+  "restored": "Restored",
+  "searchSettings": "Search settings",
+  "searchActivity": "Search activity",
+  "planGift": "Nothing to pay or manage.",
+  "planIncluded": "What’s included"
+}

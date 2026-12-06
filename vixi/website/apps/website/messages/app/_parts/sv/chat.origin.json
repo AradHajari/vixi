@@ -1,0 +1,19 @@
+{
+  "cloud": "Vixi-molnet",
+  "computer": "Dator",
+  "runsOn": "Körs på {name}",
+  "online": "Online",
+  "offline": "Offline",
+  "running": "Pågår",
+  "runningOn": "Pågår på {name}",
+  "stop": "Stoppa",
+  "busyElsewhere": "Den här chatten körs redan på {name}. Följer den här.",
+  "fromDevice": "Från {name}",
+  "fromThisDevice": "Från den här enheten",
+  "fromRemovedDevice": "Från en borttagen enhet",
+  "fromRemovedNamed": "Från {name} (borttagen)",
+  "removedName": "{name} (borttagen)",
+  "removedHint": "Kördes på {name}, som har tagits bort från dina enheter",
+  "removedNotice": "{name} har tagits bort från dina enheter, så Vixi kan inte längre använda den i den här chatten.",
+  "chooseComputer": "Välj en dator"
+}

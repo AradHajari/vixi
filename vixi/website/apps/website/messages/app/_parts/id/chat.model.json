@@ -1,0 +1,21 @@
+{
+  "label": "Model",
+  "triggerTitle": "Model: kecerdasan mana yang menjawab di chat ini",
+  "pillLabel": "Model di chat ini: {tier}",
+  "thisChat": "Chat ini",
+  "default": "Default",
+  "defaultHint": "Berpikir sedang: jawaban yang cermat dan seimbang.",
+  "tier": {
+    "smart": "Terbaik",
+    "fast": "Cepat"
+  },
+  "desc": {
+    "smart": "Berpikir paling lama: jawaban terdalam untuk tulisan, kode, dan pertanyaan sulit.",
+    "fast": "Berpikir sedikit: jawaban tercepat."
+  },
+  "locked": "Termasuk dalam paket berbayar. Lihat paket",
+  "keepsHistory": "Beralih tetap menyimpan riwayat chat ini.",
+  "saving": "Menyimpan",
+  "changeFailed": "Tidak dapat mengganti model: {error}",
+  "helperTier": "Pembantu ini memakai model {tier}"
+}

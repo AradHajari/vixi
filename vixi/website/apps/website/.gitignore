@@ -1,0 +1,9 @@
+*.tsbuildinfo
+next-env.d.ts
+/.next/
+/playwright-report/
+/test-results/
+/.next-*/
+/lib/generated/
+/public/dl/*.whl
+/public/pdfjs/

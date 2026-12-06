@@ -1,0 +1,11 @@
+{
+  "activeNow": "maintenant",
+  "online": "En ligne",
+  "offline": "Hors ligne",
+  "offlineSeen": "Hors ligne · vu {when}",
+  "renameTaken": "Un autre de vos appareils s’appelle déjà {name}. Choisissez un autre nom.",
+  "everywhereConfirm": "Se déconnecter de Vixi AI sur tous les appareils, y compris celui-ci ? Vos ordinateurs et extensions de navigateur s’arrêtent aussi et devront être réassociés.",
+  "rowMetaNew": "{platform} · ajouté {added}",
+  "loadFailed": "Impossible de charger vos appareils pour l’instant.",
+  "tryAgain": "Réessayer"
+}

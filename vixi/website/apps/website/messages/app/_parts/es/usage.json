@@ -1,0 +1,120 @@
+{
+  "title": "Uso",
+  "description": "Lo que ha costado tu Vixi, por tipo de trabajo, día y chat. Los costes se estiman a partir del uso exacto a precios de lista.",
+  "scope": {
+    "label": "De quién es el uso",
+    "me": "Yo",
+    "org": "Organización"
+  },
+  "range": {
+    "label": "Intervalo de tiempo",
+    "period": "Este periodo de facturación",
+    "7d": "Últimos 7 días",
+    "30d": "Últimos 30 días",
+    "90d": "Últimos 90 días",
+    "this_month": "Este mes",
+    "last_month": "Mes pasado"
+  },
+  "kpi": {
+    "total": "Coste total",
+    "requests": "Solicitudes",
+    "tokens": "Tokens",
+    "images": "Imágenes",
+    "up": "{pct} % más que el periodo anterior",
+    "down": "{pct} % menos que el periodo anterior",
+    "same": "Igual que el periodo anterior",
+    "noPrev": "Aún no hay nada con lo que comparar"
+  },
+  "daily": {
+    "title": "Coste por día",
+    "chartLabel": "Coste por día durante {days} días, {total} en total",
+    "hover": "{date}: {cost} · {requests} solicitudes",
+    "peak": "Día más alto {cost}",
+    "today": "Hoy",
+    "none": "Aún no hay uso en este intervalo."
+  },
+  "byType": {
+    "title": "Por tipo de trabajo",
+    "notMetered": "Aún sin medir"
+  },
+  "category": {
+    "chat": "Chats",
+    "helpers": "Ayudantes y equipos",
+    "automations": "Automatizaciones",
+    "browser": "Navegador",
+    "tools": "Herramientas de pago y conectores",
+    "files": "Archivos, búsqueda y memoria",
+    "voice": "Voz",
+    "images": "Imágenes",
+    "other": "Otros"
+  },
+  "byTier": {
+    "title": "Por nivel de inteligencia",
+    "none": "No se ha usado nada en este intervalo."
+  },
+  "tier": {
+    "smart": "Mejor",
+    "fast": "Rápido",
+    "image": "Generación de imágenes",
+    "embed": "Indexación de búsqueda y memoria",
+    "other": "Otros"
+  },
+  "top": {
+    "chats": "Chats principales",
+    "automations": "Automatizaciones principales",
+    "untitled": "Chat sin título o eliminado",
+    "untitledAutomation": "Automatización",
+    "requests": "{count, plural, one {# solicitud} other {# solicitudes}}",
+    "none": "Todavía nada."
+  },
+  "members": {
+    "title": "Personas",
+    "description": "Todos los de tu organización, de mayor a menor coste. Abre a alguien para ver su desglose.",
+    "teammate": "Compañero de IA",
+    "back": "Todos",
+    "viewing": "Uso de {name}",
+    "share": "{pct} % del total"
+  },
+  "detail": {
+    "title": "Detalles",
+    "description": "Una línea por día, tipo de trabajo, modelo y chat.",
+    "more": "Mostrar más",
+    "export": "Exportar CSV",
+    "empty": "No hay líneas en este intervalo.",
+    "helpers": "Ayudantes en {title}",
+    "helpersUntitled": "Ayudantes",
+    "noItem": "—",
+    "col": {
+      "date": "Fecha",
+      "member": "Persona",
+      "type": "Tipo de trabajo",
+      "item": "Chat o automatización",
+      "tier": "Modelo",
+      "requests": "Solicitudes",
+      "inputTokens": "Tokens de entrada",
+      "outputTokens": "Tokens de salida",
+      "cacheRead": "Tokens en caché leídos",
+      "cacheWrite": "Tokens en caché escritos",
+      "units": "Imágenes",
+      "cost": "Coste"
+    }
+  },
+  "updated": "Actualizado {when}.",
+  "notMeteredNote": "El navegador, las herramientas de pago y la voz aún no se miden, así que no muestran coste.",
+  "error": "No pudimos cargar tu uso.",
+  "retry": "Reintentar",
+  "allowance": {
+    "title": "Límite de hoy",
+    "left": "{pct} % restante",
+    "reached": "Agotado por hoy",
+    "amountLeft": "Quedan {left} de {limit}",
+    "reachedAmount": "Usaste los {limit} de hoy",
+    "usedToday": "Queda el {pct} % · {used} usados hoy",
+    "resetsAt": "Se restablece a las {time} ({relative})",
+    "counts": "Cuenta cada solicitud de IA: chats, ayudantes y equipos, automatizaciones, imágenes, y búsqueda y memoria.",
+    "notCounted": "El uso del navegador y la voz no cuentan.",
+    "resetsDaily": "Se renueva cada día a las 00:00 UTC",
+    "upgrade": "Conseguir un límite mayor"
+  },
+  "period": "{from} a {to}"
+}

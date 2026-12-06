@@ -1,0 +1,20 @@
+{
+  "turnOn": "Aktifkan notifikasi",
+  "turnOff": "Matikan notifikasi",
+  "failed": "Tidak dapat menyimpan. Periksa koneksimu lalu coba lagi.",
+  "chat": {
+    "on": "Kamu akan diberi tahu tentang chat ini.",
+    "off": "Tidak ada notifikasi lagi untuk chat ini."
+  },
+  "workspace": {
+    "on": "Kamu akan diberi tahu tentang chat di ruang kerja ini.",
+    "off": "Tidak ada notifikasi lagi untuk ruang kerja ini."
+  },
+  "project": {
+    "on": "Kamu akan diberi tahu tentang chat di proyek ini.",
+    "off": "Tidak ada notifikasi lagi untuk proyek ini."
+  },
+  "projectTitle": "Notifikasi",
+  "projectRow": "Beri tahu saya",
+  "projectHint": "Saat chat di proyek ini selesai atau membutuhkanmu."
+}

@@ -1,0 +1,19 @@
+{
+  "cloud": "Cloud Vixi",
+  "computer": "Computer",
+  "runsOn": "In esecuzione su {name}",
+  "online": "Online",
+  "offline": "Offline",
+  "running": "In corso",
+  "runningOn": "In corso su {name}",
+  "stop": "Interrompi",
+  "busyElsewhere": "Questa chat è già in corso su {name}. La segui qui.",
+  "fromDevice": "Da {name}",
+  "fromThisDevice": "Da questo dispositivo",
+  "fromRemovedDevice": "Da un dispositivo rimosso",
+  "fromRemovedNamed": "Da {name} (rimosso)",
+  "removedName": "{name} (rimosso)",
+  "removedHint": "Eseguito su {name}, che è stato rimosso dai tuoi dispositivi",
+  "removedNotice": "{name} è stato rimosso dai tuoi dispositivi, quindi Vixi non può più usarlo in questa chat.",
+  "chooseComputer": "Scegli un computer"
+}

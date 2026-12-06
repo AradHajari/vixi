@@ -1,0 +1,12 @@
+{
+  "title": "שימוש",
+  "window5h": "5 שעות",
+  "window7d": "7 ימים",
+  "window30d": "30 יום",
+  "windowDay": "היום",
+  "windowOther": "מגבלה",
+  "notReported": "לא דווח",
+  "used": "{pct}% ממגבלת {window} נוצלו",
+  "resetsIn": "מתאפס בעוד {when}",
+  "resetsAt": "מתאפס {when}"
+}

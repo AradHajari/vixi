@@ -1,0 +1,8 @@
+{
+  "requests": "请求",
+  "inputTokens": "输入 token",
+  "outputTokens": "输出 token",
+  "cacheRead": "缓存读取",
+  "cacheWrite": "缓存写入",
+  "inputTokensAll": "输入 token（含缓存）"
+}

@@ -1,0 +1,9 @@
+{
+  "yourChat": "Je chat",
+  "needsInput": "“{name}” heeft je reactie nodig",
+  "done": "“{name}” is klaar",
+  "failed": "“{name}” is gestopt door een fout",
+  "helperApproval": "Een helper heeft je OK nodig om verder te gaan.",
+  "helperQuestion": "Een helper heeft een vraag voor je.",
+  "needsOk": "‘{name}’ heeft je OK nodig om door te gaan"
+}

@@ -1,0 +1,8 @@
+{
+  "label": "Koppelcode",
+  "title": "Deze computer koppelen met een code",
+  "copy": "Code kopiëren",
+  "qr": "QR-code",
+  "hint": "Open op je telefoon of de website Apparaten › Een computer toevoegen en voer de code in, of scan de QR met de camera van je telefoon.",
+  "expiresIn": "Verloopt over {time}"
+}

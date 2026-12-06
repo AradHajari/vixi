@@ -1,0 +1,12 @@
+{
+  "all": "Thông báo trò chuyện",
+  "allHint": "Cho các cuộc trò chuyện, trên mọi thiết bị đã bật thông báo. Không gian làm việc, dự án hoặc từng cuộc trò chuyện có thể đổi điều này trong menu của nó.",
+  "allHintOverrides": "Một số không gian làm việc, dự án hoặc cuộc trò chuyện có cài đặt riêng, được ưu tiên hơn cài đặt này.",
+  "done": "Xong",
+  "doneHint": "Một cuộc trò chuyện đã xong hoặc dừng do lỗi.",
+  "question": "Câu hỏi",
+  "questionHint": "Một cuộc trò chuyện có câu hỏi cho bạn.",
+  "approval": "Cần bạn đồng ý",
+  "approvalHint": "Một cuộc trò chuyện đang chờ bạn cho phép để tiếp tục.",
+  "saveFailed": "Không lưu được. Hãy kiểm tra kết nối và thử lại."
+}

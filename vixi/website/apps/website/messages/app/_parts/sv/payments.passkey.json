@@ -1,0 +1,21 @@
+{
+  "reasonFirst": "Betalningar godkänns med en passkey (ditt fingeravtryck, ditt ansikte eller din skärmlåsning). Konfigurera en en gång för den här webbläsaren.",
+  "reasonStale": "Lägg först till en passkey för att godkänna betalningar i den här webbläsaren.",
+  "unsupported": "Den här webbläsaren stöder inte passkeys. Prova en ny version av Chrome, Safari, Edge eller Firefox, eller godkänn betalningar på mobilen.",
+  "reauth": "Av säkerhetsskäl kräver tillägg av en passkey en snabb kontroll av att det är du. Bekräfta nedan; du förblir inloggad.",
+  "reauthShort": "Av säkerhetsskäl kräver tillägg av en passkey en nylig inloggning. Logga in igen och lägg sedan till din passkey.",
+  "added": "Passkey tillagd",
+  "ready": "Passkey redo",
+  "setUp": "Konfigurera en passkey",
+  "nowConfirm": "Bekräfta nu betalningen med den.",
+  "defaultReason": "Godkänn betalningar med ditt fingeravtryck, ditt ansikte eller din skärmlåsning.",
+  "notNow": "Inte nu",
+  "create": "Skapa passkey",
+  "addedForBrowser": "Passkey tillagd för den här webbläsaren.",
+  "bullet1": "Din webbläsare eller lösenordshanterare lagrar den. Vixi ser aldrig ditt fingeravtryck eller ansikte.",
+  "bullet2": "Varje godkännande är bundet till exakt säljare, belopp och betalsätt.",
+  "signInAgain": "Logga in igen",
+  "reauthSignIn": "Av säkerhetsskäl kräver tillägg av en passkey en nylig inloggning. Logga in igen (inom de senaste 10 minuterna) och lägg sedan till din passkey.",
+  "confirmedNote": "Bekräftat. Skapa nu din passkey.",
+  "signInAgainInstead": "Eller logga in igen"
+}

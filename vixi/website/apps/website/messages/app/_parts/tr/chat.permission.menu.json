@@ -1,0 +1,6 @@
+{
+  "manual": "Riskli her işlemden önce sorar.",
+  "smart": "Yalnızca bir şey gerçekten riskliyse sorar.",
+  "auto": "Hiç sormaz. <a>İstisnalar</a>",
+  "changeDefault": "Varsayılanı değiştir"
+}

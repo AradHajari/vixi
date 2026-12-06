@@ -1,0 +1,73 @@
+{
+  "title": "Live",
+  "paneLabel": "Live schermen",
+  "live": "Live",
+  "idle": "Inactief",
+  "offline": "Offline",
+  "count": "{count, plural, one {# scherm} other {# schermen}}",
+  "fullscreen": "Volledig scherm",
+  "exitFullscreen": "Volledig scherm sluiten",
+  "allScreens": "Alle schermen",
+  "focus": "{name} groot bekijken",
+  "pick": "{name} tonen",
+  "agent": "Vixi",
+  "connecting": "Verbinden met {name}…",
+  "waiting": "Wachten op Vixi",
+  "cloudBrowser": "Cloudbrowser",
+  "browserFallback": "Browsertabblad",
+  "screenOf": "Scherm van {name}",
+  "state": {
+    "offlineTitle": "{name} is offline",
+    "offlineBody": "Je ziet het scherm weer zodra hij weer online is.",
+    "unsupportedTitle": "Liveweergave is niet beschikbaar op {name}",
+    "unsupportedBody": "Werk Vixi bij op die computer en sta schermopname toe om hem hier te bekijken.",
+    "offTitle": "Liveweergave staat uit op {name}",
+    "offBody": "Zet liveweergave aan in de instellingen van Vixi op die computer om hem hier te bekijken.",
+    "failedTitle": "Het scherm van {name} is nog niet te zien",
+    "failedBody": "Vixi heeft schermopname nodig op die computer (Vixi AI > Computer > Toestemmingen). Opnieuw proberen…",
+    "recordingTitle": "Schermopname staat uit voor Vixi AI",
+    "recordingBody": "Sta schermopname toe voor Vixi AI in Systeeminstellingen > Privacy en beveiliging."
+  },
+  "empty": {
+    "title": "Kijk hoe Vixi werkt",
+    "body": "Koppel een computer aan deze chat via het apparatenmenu onder het berichtvak. Het scherm verschijnt hier live zodra Vixi hem gebruikt.",
+    "cta": "Een computer koppelen",
+    "idleTitle": "Nu niets te bekijken",
+    "idleBody": "Pagina’s en schermen verschijnen hier terwijl Vixi werkt. Pagina’s die Vixi opent, blijven voor jou open."
+  },
+  "steer": {
+    "hint": "Neem het over om zelf in deze browser te klikken en te typen.",
+    "takeOver": "Overnemen",
+    "you": "Jij hebt de controle",
+    "handBack": "Teruggeven aan Vixi",
+    "back": "Terug",
+    "forward": "Vooruit",
+    "reload": "Opnieuw laden",
+    "address": "Adres",
+    "type": "Typ in de pagina",
+    "send": "Typ",
+    "enter": "Return",
+    "failed": "Dat is niet gelukt. Probeer het opnieuw.",
+    "leftOpen": "Vixi heeft deze pagina voor je open gelaten.",
+    "openPage": "Pagina openen",
+    "computerHint": "Neem het over om Vixi te pauzeren en deze computer zelf te gebruiken.",
+    "showApp": "App tonen",
+    "showAppNamed": "{app} tonen"
+  },
+  "stale": {
+    "reconnecting": "Opnieuw verbinden…",
+    "lastSeenSeconds": "Laatst gezien {n} s geleden",
+    "lastSeen": "Laatst gezien {when}"
+  },
+  "paused": {
+    "background": "Het tabblad van Vixi staat in Safari op de achtergrond. De laatste weergave wordt getoond."
+  },
+  "kind": {
+    "browser": "Browser",
+    "computer": "Computer"
+  },
+  "cursor": {
+    "still": "Werkt nog…",
+    "working": "Werkt…"
+  }
+}

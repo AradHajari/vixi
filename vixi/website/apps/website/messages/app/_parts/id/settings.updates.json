@@ -1,0 +1,11 @@
+{
+  "title": "Aplikasi Vixi AI",
+  "version": "Vixi AI {version}",
+  "hint": "Pembaruan diunduh di latar belakang. Anda yang memilih kapan memulai ulang.",
+  "check": "Periksa pembaruan",
+  "checking": "Memeriksa pembaruan…",
+  "latest": "Anda memakai versi terbaru.",
+  "ready": "Versi {version} siap dipasang.",
+  "restart": "Mulai ulang untuk memperbarui",
+  "failed": "Tidak dapat memeriksa pembaruan: {error}"
+}

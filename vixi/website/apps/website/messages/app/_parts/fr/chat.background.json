@@ -1,0 +1,16 @@
+{
+  "running": "{count, plural, one {# en arrière-plan} other {# en arrière-plan}}",
+  "listLabel": "En cours en arrière-plan",
+  "unnamed": "Une tâche en arrière-plan",
+  "stop": "Arrêter",
+  "stopTitle": "Arrêter cette tâche",
+  "stopping": "Arrêt…",
+  "stopFailed": "Impossible de l'arrêter. Réessayez.",
+  "finished": "{count, plural, one {# terminée en arrière-plan} other {# terminées en arrière-plan}}",
+  "ok": "Terminé",
+  "failed": "Échec (code de sortie {code})",
+  "stopped": "Arrêtée",
+  "stoppedByYou": "Arrêté par vous",
+  "stoppedByVixi": "Arrêté par Vixi",
+  "onComputer": "sur votre ordinateur"
+}

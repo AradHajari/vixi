@@ -1,0 +1,12 @@
+{
+  "all": "Chattaviseringar",
+  "allHint": "För chattar, på varje enhet där aviseringar är på. En arbetsyta, ett projekt eller en enskild chatt kan ändra detta i sin meny.",
+  "allHintOverrides": "Vissa arbetsytor, projekt eller chattar har en egen inställning, som går före den här.",
+  "done": "Klar",
+  "doneHint": "En chatt blev klar eller stoppades av ett fel.",
+  "question": "Frågor",
+  "questionHint": "En chatt har en fråga till dig.",
+  "approval": "Behöver ditt OK",
+  "approvalHint": "En chatt väntar på ditt tillstånd att fortsätta.",
+  "saveFailed": "Kunde inte spara. Kontrollera anslutningen och försök igen."
+}

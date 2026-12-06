@@ -1,0 +1,21 @@
+{
+  "reasonFirst": "Los pagos se aprueban con una llave de acceso (tu huella, tu cara o el bloqueo de pantalla). Configura una vez para este navegador.",
+  "reasonStale": "Añade primero una llave de acceso para aprobar pagos en este navegador.",
+  "unsupported": "Este navegador no admite llaves de acceso. Prueba con una versión reciente de Chrome, Safari, Edge o Firefox, o aprueba los pagos en tu teléfono.",
+  "reauth": "Por tu seguridad, añadir una llave de acceso requiere una comprobación rápida de que eres tú. Confirma abajo; no se cierra tu sesión.",
+  "reauthShort": "Por tu seguridad, añadir una llave de acceso requiere un inicio de sesión reciente. Vuelve a iniciar sesión y añade tu llave de acceso.",
+  "added": "Llave de acceso añadida",
+  "ready": "Llave de acceso lista",
+  "setUp": "Configurar una llave de acceso",
+  "nowConfirm": "Ahora confirma el pago con ella.",
+  "defaultReason": "Aprueba pagos con tu huella, tu cara o el bloqueo de pantalla.",
+  "notNow": "Ahora no",
+  "create": "Crear llave de acceso",
+  "addedForBrowser": "Llave de acceso añadida para este navegador.",
+  "bullet1": "La guarda tu navegador o tu gestor de contraseñas; Vixi nunca ve tu huella ni tu cara.",
+  "bullet2": "Cada aprobación queda ligada al comercio, el importe y la forma de pago exactos.",
+  "signInAgain": "Iniciar sesión de nuevo",
+  "reauthSignIn": "Por tu seguridad, añadir una llave de acceso requiere un inicio de sesión reciente. Vuelve a iniciar sesión (debe ser en los últimos 10 minutos) y añade tu llave de acceso.",
+  "confirmedNote": "Confirmado. Ahora crea tu llave de acceso.",
+  "signInAgainInstead": "O volver a iniciar sesión"
+}

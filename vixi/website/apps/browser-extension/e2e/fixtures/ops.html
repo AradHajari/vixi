@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Vixi fixture: operations</title>
+<style>
+  body{font:16px system-ui,sans-serif;margin:0;padding:0 0 40px}
+  header.sticky{position:sticky;top:0;background:#222;color:#fff;padding:10px 24px;z-index:5}
+  main{padding:16px 24px;max-width:980px}
+  section{border:1px solid #ccc;border-radius:8px;margin:16px 0;padding:12px 16px}
+  h2{margin:0 0 8px;font-size:18px}
+  button{font:inherit;padding:6px 12px;margin:2px}
+  .menu{position:relative;display:inline-block}
+  .menu .items{display:none;position:absolute;top:100%;left:0;background:#fff;border:1px solid #888;min-width:160px;z-index:3}
+  .menu:hover .items{display:block}
+  .menu .items a{display:block;padding:6px 10px;color:#06c}
+  .tip{position:relative;display:inline-block;border-bottom:1px dotted #333;cursor:help}
+  .tip .bubble{display:none;position:absolute;top:120%;left:0;background:#333;color:#fff;padding:4px 8px;border-radius:4px;white-space:nowrap}
+  .tip:hover .bubble{display:block}
+  .lists{display:flex;gap:16px}
+  .col{flex:1;min-height:90px;border:2px dashed #888;padding:6px}
+  .card{background:#def;border:1px solid #68a;padding:6px;margin:4px 0;cursor:grab}
+  #vlist{height:140px;overflow:auto;border:1px solid #888;width:340px}
+  #vlist div{height:22px;line-height:22px;padding:0 8px;border-bottom:1px solid #eee}
+  #side{height:140px;overflow:auto;border:1px solid #888;width:260px;margin-left:16px}
+  #side p{margin:0;padding:6px}
+  .row{display:flex;align-items:flex-start}
+  #editor{border:1px solid #888;min-height:50px;padding:6px}
+  #listbox{border:1px solid #888;width:200px}
+  #listbox [role=option]{padding:4px 8px}
+  #listbox [aria-selected=true]{background:#cdf}
+  .spacer{height:1800px}
+</style></head>
+<body>
+<header class="sticky">Fixture header <a style="color:#9cf" href="/long.html">long page</a> <a style="color:#9cf" href="/spa.html">spa</a></header>
+<main>
+<h1>Operations fixture</h1>
+
+<section id="clicks"><h2>Clicks</h2>
+  <button id="btn-click" onclick="bump('click', event)">Click me</button>
+  <button id="btn-dbl" ondblclick="bump('dbl', event)">Double me</button>
+  <button id="btn-ctx" oncontextmenu="bump('ctx', event); event.preventDefault()">Right-click me</button>
+  <button id="btn-mid" onauxclick="if(event.button===1) bump('mid', event)">Middle-click me</button>
+  <p id="click-out">clicks: none</p>
+  <button id="btn-alert" onclick="alert('Fixture alert')">Show alert</button>
+  <button id="btn-confirm" onclick="document.getElementById('dlg-out').textContent='confirm=' + confirm('Delete everything?')">Show confirm</button>
+  <button id="btn-prompt" onclick="document.getElementById('dlg-out').textContent='prompt=' + prompt('Your name?','anon')">Show prompt</button>
+  <p id="dlg-out">no dialog yet</p>
+</section>
+
+<section id="hover"><h2>Hover</h2>
+  <div class="menu" id="menu"><button id="menu-btn">Products</button>
+    <div class="items" role="menu"><a href="#" id="menu-a">Alpha plan</a><a href="#" id="menu-b">Beta plan</a></div></div>
+  <span class="tip" id="tip" title="Native title tooltip: shows in 2 seconds">Hover for tooltip<span class="bubble" role="tooltip">Custom bubble: Vixi hover works</span></span>
+  <p id="hover-out">not hovered</p>
+</section>
+
+<section id="logs"><h2>Console and network</h2>
+  <button id="emit-logs" onclick="emitLogs()">Emit logs</button>
+  <button id="emit-fetch" onclick="emitFetch()">Failing fetch</button>
+  <button id="emit-throw" onclick="setTimeout(function(){ null.boom }, 0)">Throw uncaught</button>
+  <p id="log-out"></p>
+</section>
+
+<section id="forms"><h2>Form</h2>
+  <form id="f" onsubmit="event.preventDefault(); document.getElementById('submitted').textContent='Submitted: ' + document.getElementById('name').value + '/' + document.getElementById('email').value">
+    <label for="name">Full name</label> <input id="name" name="name" placeholder="Full name"><br>
+    <label for="email">Email</label> <input id="email" name="email" type="email" placeholder="you@example.com"><br>
+    <label for="plan">Plan</label>
+    <select id="plan" name="plan" onchange="document.getElementById('plan-out').textContent='Plan: '+this.value"><option value="free">Free</option><option value="pro">Pro</option><option value="team">Team</option></select><br>
+    <label for="msg">Message</label><br><textarea id="msg" name="msg" rows="2" cols="40"></textarea><br>
+    <button type="submit" id="submit-btn">Submit form</button>
+  </form>
+  <p id="submitted">not submitted</p><p id="plan-out"></p>
+  <div id="editor" contenteditable="true" role="textbox" aria-label="Rich editor">Edit me</div>
+  <div id="listbox" role="listbox" aria-label="Custom list" tabindex="0">
+    <div role="option" data-v="red" aria-selected="false" onclick="pick(this)">Red</div>
+    <div role="option" data-v="green" aria-selected="false" onclick="pick(this)">Green</div>
+    <div role="option" data-v="blue" aria-selected="false" onclick="pick(this)">Blue</div>
+  </div><p id="lb-out">none</p>
+</section>
+
+<section id="dnd"><h2>Drag and drop</h2>
+  <div class="lists">
+    <div class="col" id="col-a" ondragover="event.preventDefault()" ondrop="dropCard(event, this)"><b>Todo</b>
+      <div class="card" id="card-1" draggable="true" ondragstart="event.dataTransfer.setData('text/plain', this.id)">Card one</div>
+      <div class="card" id="card-2" draggable="true" ondragstart="event.dataTransfer.setData('text/plain', this.id)">Card two</div></div>
+    <div class="col" id="col-b" ondragover="event.preventDefault()" ondrop="dropCard(event, this)"><b>Done</b></div>
+  </div>
+  <p>Volume <input id="slider" type="range" min="0" max="100" value="10" style="width:240px" oninput="document.getElementById('slider-out').textContent=this.value"> <span id="slider-out">10</span></p>
+</section>
+
+<section id="files"><h2>Upload and download</h2>
+  <input id="file" type="file" onchange="readFile(this)"> <p id="file-out">no file</p>
+  <a id="dl" href="/download.csv" download>Download report.csv</a>
+</section>
+
+<section id="scroll"><h2>Scroll containers</h2>
+  <div class="row"><div id="vlist" aria-label="Big list"></div>
+  <div id="side" aria-label="Side panel"><p>Side panel line 1</p><p>Side panel line 2</p><p>Side panel line 3</p><p>Side panel line 4</p><p>Side panel line 5</p><p>Side panel line 6</p><p>Side panel line 7</p><p>Side panel line 8</p><p>Side panel line 9</p><p>Side panel line 10</p></div></div>
+</section>
+
+<section id="frames"><h2>Frames and shadow DOM</h2>
+  <iframe id="same" src="/frame-same.html" width="360" height="110" title="same-origin frame"></iframe>
+  <iframe id="cross" src="" width="360" height="110" title="cross-origin frame"></iframe>
+  <div id="shadow-open-host"></div><div id="shadow-closed-host"></div>
+</section>
+
+<section id="popups"><h2>New tabs</h2>
+  <a id="blank" href="/popup.html?from=link" target="_blank">Open in a new tab</a>
+  <button id="winopen" onclick="window.open('/popup.html?from=window.open','_blank')">window.open</button>
+</section>
+
+<section id="late"><h2>Waits and unload guard</h2>
+  <button id="late-btn" onclick="lateStart()">Load later</button> <span id="spinner">Loading...</span>
+  <button id="guard-btn" onclick="window.__guard=true; this.textContent='guard on'">Enable unload guard</button>
+  <div id="hscroll" style="width:300px;overflow:auto;border:1px solid #888"><div style="width:1200px">Wide content that scrolls sideways</div></div>
+</section>
+<section id="canvasbox"><h2>Canvas</h2><canvas id="cv" width="200" height="60"></canvas></section>
+
+<div class="spacer"></div>
+<p id="bottom-marker">BOTTOM MARKER</p>
+<button id="far-btn" onclick="bump('far', event)">Far button</button>
+</main>
+<script>
+  var counts = {};
+  function bump(k, e){ counts[k]=(counts[k]||0)+1; document.getElementById('click-out').textContent='clicks: ' + Object.keys(counts).map(function(x){return x+'='+counts[x]}).join(' ') + ' trusted=' + e.isTrusted; }
+  function emitLogs(){ console.log('fixture log', {a:1}); console.info('fixture info'); console.warn('fixture warn'); console.error('fixture error', new Error('bad thing').message); document.getElementById('log-out').textContent='logged'; }
+  function emitFetch(){ fetch('/api/missing?token=SECRETVALUE123').then(function(r){ document.getElementById('log-out').textContent='fetch '+r.status; }); fetch('/api/data?api_key=abc123456789').then(function(r){return r.json()}); var x=new XMLHttpRequest(); x.open('GET','/api/boom'); x.send(); }
+  function pick(el){ document.querySelectorAll('#listbox [role=option]').forEach(function(o){o.setAttribute('aria-selected', o===el ? 'true':'false')}); document.getElementById('lb-out').textContent='picked ' + el.dataset.v; }
+  function dropCard(e, col){ e.preventDefault(); var id=e.dataTransfer.getData('text/plain'); if(id) col.appendChild(document.getElementById(id)); document.getElementById('dnd-out') || (function(){var p=document.createElement('p');p.id='dnd-out';col.parentNode.parentNode.appendChild(p)})(); document.getElementById('dnd-out').textContent='dropped '+id+' in '+col.id; }
+  function readFile(inp){ var f=inp.files[0]; if(!f){return;} f.arrayBuffer().then(function(b){ return crypto.subtle.digest('SHA-256', b).then(function(h){ var hex=Array.from(new Uint8Array(h)).map(function(x){return x.toString(16).padStart(2,'0')}).join(''); document.getElementById('file-out').textContent='file '+f.name+' size='+f.size+' sha256='+hex; }); }); }
+  var v=document.getElementById('vlist'); for (var i=1;i<=10000;i++){ var d=document.createElement('div'); d.textContent='Row '+i; v.appendChild(d); }
+  document.getElementById('cross').src = 'http://localhost:' + (location.port === '' ? '' : (window.CROSS_PORT || new URLSearchParams(location.search).get('cross') || '0')) + '/frame-cross.html';
+  var so = document.getElementById('shadow-open-host').attachShadow({mode:'open'}); so.innerHTML='<button id="so-btn" onclick="this.textContent=\'open shadow clicked\'">Open shadow button</button>';
+  var sc = document.getElementById('shadow-closed-host').attachShadow({mode:'closed'}); sc.innerHTML='<button>Closed shadow button</button>';
+  var ctx=document.getElementById('cv').getContext('2d'); ctx.fillStyle='#e33'; ctx.fillRect(10,10,80,40);
+  document.getElementById('menu-a').addEventListener('click', function(e){ e.preventDefault(); document.getElementById('hover-out').textContent='menu alpha clicked'; });
+  document.getElementById('menu').addEventListener('mouseenter', function(){ document.getElementById('hover-out').textContent='menu hovered'; });
+  function lateStart(){ setTimeout(function(){ var p=document.createElement('p'); p.id='late-out'; p.textContent='Late arrival'; document.getElementById('late').appendChild(p); var sp=document.getElementById('spinner'); sp && sp.remove(); fetch('/api/data').then(function(r){return r.json()}); }, 900); }
+  window.addEventListener('beforeunload', function(e){ if (window.__guard) { e.preventDefault(); e.returnValue=''; } });
+  console.log('fixture page loaded');
+</script>
+</body></html>

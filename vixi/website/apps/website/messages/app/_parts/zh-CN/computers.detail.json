@@ -1,0 +1,12 @@
+{
+  "offline": "{name} 处于睡眠状态或未连接。请唤醒它，或在它上面打开 Vixi AI 应用。",
+  "online": "{name} 已连接。更新它上面的 Vixi AI 应用即可从这里控制它。",
+  "stopped": "控制已停止。请在 Mac 上的 Vixi AI 应用中重新开启。",
+  "not_set_up": "在 Mac 上打开 Vixi AI 应用，完成电脑控制的设置。",
+  "needs_permission": "macOS 仍需要：{missing}。请在 Mac 上打开 Vixi AI > Computer。",
+  "no_apps": "在 Mac 上的 Vixi AI > Computer 中选择 Vixi 可以使用的应用。",
+  "files_only": "这台{platform}可以运行文件和命令；{system} 上暂不支持屏幕控制。",
+  "ready_asks": "Vixi 在每个操作前都会询问。你可以在任意一台设备上批准。",
+  "ready_auto": "这台 Mac 已关闭批准：Vixi 会直接操作，不再询问。",
+  "files_only_app": "这台 Mac 可以运行文件和命令。屏幕控制需要 Vixi AI 应用。"
+}

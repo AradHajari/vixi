@@ -1,0 +1,21 @@
+{
+  "reasonFirst": "Os pagamentos são aprovados com uma passkey (sua digital, rosto ou bloqueio de tela). Configure uma vez para este navegador.",
+  "reasonStale": "Adicione primeiro uma passkey para aprovar pagamentos neste navegador.",
+  "unsupported": "Este navegador não oferece suporte a passkeys. Tente um Chrome, Safari, Edge ou Firefox recente, ou aprove os pagamentos no celular.",
+  "reauth": "Por segurança, adicionar uma passkey exige uma verificação rápida de que é você. Confirme abaixo; você continua conectado.",
+  "reauthShort": "Por segurança, adicionar uma passkey exige um login recente. Entre de novo e depois adicione sua passkey.",
+  "added": "Passkey adicionada",
+  "ready": "Passkey pronta",
+  "setUp": "Configurar uma passkey",
+  "nowConfirm": "Agora confirme o pagamento com ela.",
+  "defaultReason": "Aprove pagamentos com sua digital, rosto ou bloqueio de tela.",
+  "notNow": "Agora não",
+  "create": "Criar passkey",
+  "addedForBrowser": "Passkey adicionada para este navegador.",
+  "bullet1": "Seu navegador ou gerenciador de senhas a guarda; o Vixi nunca vê sua digital ou seu rosto.",
+  "bullet2": "Cada aprovação fica vinculada ao comerciante, ao valor e à forma de pagamento exatos.",
+  "signInAgain": "Entrar de novo",
+  "reauthSignIn": "Por segurança, adicionar uma passkey exige um login recente. Entre de novo (nos últimos 10 minutos) e depois adicione sua passkey.",
+  "confirmedNote": "Confirmado. Agora crie sua passkey.",
+  "signInAgainInstead": "Ou entrar de novo"
+}

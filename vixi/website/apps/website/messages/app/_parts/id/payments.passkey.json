@@ -1,0 +1,21 @@
+{
+  "reasonFirst": "Pembayaran disetujui dengan passkey (sidik jari, wajah, atau kunci layar). Siapkan sekali untuk browser ini.",
+  "reasonStale": "Tambahkan passkey dulu untuk menyetujui pembayaran di browser ini.",
+  "unsupported": "Browser ini tidak mendukung passkey. Coba Chrome, Safari, Edge, atau Firefox versi terbaru, atau setujui pembayaran di ponselmu.",
+  "reauth": "Demi keamananmu, menambahkan passkey perlu pengecekan singkat bahwa ini kamu. Konfirmasi di bawah; kamu tetap masuk.",
+  "reauthShort": "Demi keamananmu, menambahkan passkey perlu login yang baru. Masuk lagi, lalu tambahkan passkey-mu.",
+  "added": "Passkey ditambahkan",
+  "ready": "Passkey siap",
+  "setUp": "Siapkan passkey",
+  "nowConfirm": "Sekarang konfirmasi pembayaran dengannya.",
+  "defaultReason": "Setujui pembayaran dengan sidik jari, wajah, atau kunci layarmu.",
+  "notNow": "Nanti saja",
+  "create": "Buat passkey",
+  "addedForBrowser": "Passkey ditambahkan untuk browser ini.",
+  "bullet1": "Browser atau pengelola kata sandimu yang menyimpannya; Vixi tidak pernah melihat sidik jari atau wajahmu.",
+  "bullet2": "Setiap persetujuan terikat pada merchant, jumlah, dan cara bayar yang tepat.",
+  "signInAgain": "Masuk lagi",
+  "reauthSignIn": "Demi keamananmu, menambahkan passkey perlu login yang baru. Masuk lagi (harus dalam 10 menit terakhir), lalu tambahkan passkey-mu.",
+  "confirmedNote": "Terkonfirmasi. Sekarang buat passkey-mu.",
+  "signInAgainInstead": "Atau masuk lagi"
+}

@@ -1,0 +1,21 @@
+{
+  "reasonFirst": "Zahlungen werden mit einem Passkey freigegeben (dein Fingerabdruck, Gesicht oder deine Bildschirmsperre). Richte einmal einen für diesen Browser ein.",
+  "reasonStale": "Füge zuerst einen Passkey hinzu, um Zahlungen in diesem Browser freizugeben.",
+  "unsupported": "Dieser Browser unterstützt keine Passkeys. Probier ein aktuelles Chrome, Safari, Edge oder Firefox oder gib Zahlungen auf deinem Handy frei.",
+  "reauth": "Zu deiner Sicherheit braucht das Hinzufügen eines Passkeys eine kurze Bestätigung, dass du es bist. Bestätige unten; du bleibst angemeldet.",
+  "reauthShort": "Zu deiner Sicherheit braucht das Hinzufügen eines Passkeys eine aktuelle Anmeldung. Melde dich erneut an und füge dann deinen Passkey hinzu.",
+  "added": "Passkey hinzugefügt",
+  "ready": "Passkey bereit",
+  "setUp": "Passkey einrichten",
+  "nowConfirm": "Bestätige jetzt die Zahlung damit.",
+  "defaultReason": "Gib Zahlungen mit Fingerabdruck, Gesicht oder Bildschirmsperre frei.",
+  "notNow": "Nicht jetzt",
+  "create": "Passkey erstellen",
+  "addedForBrowser": "Passkey für diesen Browser hinzugefügt.",
+  "bullet1": "Dein Browser oder Passwortmanager bewahrt ihn auf; Vixi sieht nie deinen Fingerabdruck oder dein Gesicht.",
+  "bullet2": "Jede Freigabe ist an den genauen Händler, Betrag und Zahlungsweg gebunden.",
+  "signInAgain": "Erneut anmelden",
+  "reauthSignIn": "Zu deiner Sicherheit braucht das Hinzufügen eines Passkeys eine aktuelle Anmeldung. Melde dich erneut an (innerhalb der letzten 10 Minuten) und füge dann deinen Passkey hinzu.",
+  "confirmedNote": "Bestätigt. Erstelle jetzt deinen Passkey.",
+  "signInAgainInstead": "Oder stattdessen erneut anmelden"
+}

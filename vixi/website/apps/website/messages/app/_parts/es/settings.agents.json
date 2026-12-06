@@ -1,0 +1,82 @@
+{
+  "nav": "Agentes de programación",
+  "title": "Agentes de programación y suscripciones",
+  "lead": "Elige qué agentes de programación puede usar Vixi y con qué suscripción. Vixi nunca ve tus contraseñas ni tus tokens de acceso.",
+  "loadError": "No se pudieron buscar tus agentes de programación. Comprueba que tu ordenador esté encendido y conectado, y vuelve a intentarlo.",
+  "empty": {
+    "title": "Ningún ordenador conectado",
+    "body": "Conecta un ordenador para que Vixi encuentre los agentes de programación instalados en él.",
+    "action": "Conectar un ordenador"
+  },
+  "state": {
+    "working": "Funciona",
+    "unverified": "Aún sin probar",
+    "checking": "Probando…",
+    "failed": "La prueba falló",
+    "needs_login": "No conectado",
+    "missing": "No instalado",
+    "off": "Desactivado"
+  },
+  "via": {
+    "apiKey": "Clave de API",
+    "plan": "Plan {plan}",
+    "subscription": "Tu suscripción"
+  },
+  "foundOn": "en {computer}",
+  "missing": "No se encontró en tu ordenador. Instálalo y vuelve a abrir esta pantalla.",
+  "missingHint": "No se encontró en tu ordenador. Para instalarlo: {hint}",
+  "testOk": "Prueba superada en {s} s",
+  "allow": "Permitir que Vixi use {agent}",
+  "connect": "Conectar",
+  "connecting": "Esperando a que inicies sesión…",
+  "connectHint": "Abre el inicio de sesión propio de {agent} en tu navegador. Vixi nunca ve tu contraseña ni tu token.",
+  "connectingHint": "Termina de iniciar sesión en {agent} en tu navegador. Esta pantalla se actualiza sola.",
+  "connectHintTerminal": "Abre una ventana de Terminal en tu ordenador para que inicies sesión en {agent}. Vixi nunca ve tu contraseña ni tu token.",
+  "connectingHintTerminal": "Termina de iniciar sesión en {agent} en la ventana de Terminal. Esta pantalla se actualiza sola.",
+  "connectTimeout": "{agent} no terminó de iniciar sesión. Pulsa Conectar para intentarlo de nuevo.",
+  "connectFailed": "No se pudo iniciar el acceso a {agent}. Abre {agent} una vez en una terminal, inicia sesión allí, vuelve aquí y pulsa Probar.",
+  "useKey": "Usar una clave de API en su lugar",
+  "key": {
+    "label": "Clave de API",
+    "placeholder": "Pega tu clave",
+    "save": "Verificar y guardar",
+    "bad": "Esa clave no funcionó. Revísala y vuelve a pegarla.",
+    "hint": "Se guarda en el Keychain de tu ordenador y se usa solo para {agent}.",
+    "remove": "Quitar clave",
+    "saving": "Guardando…",
+    "verifying": "Verificando tu clave…",
+    "desktopOnly": "Las claves de API se guardan en tu ordenador, no en el navegador. Abre la app de escritorio de Vixi, ve a Ajustes > Agentes de código y añade allí tu clave de {agent}.",
+    "openDesktop": "Abrir la app de escritorio de Vixi",
+    "noDesktop": "La app de escritorio no se abrió.",
+    "download": "Descárgala"
+  },
+  "cancel": "Cancelar",
+  "test": "Probar",
+  "testAgain": "Probar de nuevo",
+  "testing": "Enviando un mensaje de prueba muy corto…",
+  "testFailed": "El mensaje de prueba no recibió respuesta. Revisa el inicio de sesión y pulsa Probar de nuevo.",
+  "usage": {
+    "title": "Uso",
+    "window5h": "Límite de 5 horas",
+    "window7d": "Límite semanal",
+    "windowOther": "Límite de uso",
+    "used": "{pct} % usado",
+    "resets": "se restablece {when}",
+    "tokens": "{n} tokens",
+    "notReported": "{agent} no informa de su uso.",
+    "notReportedShort": "Sin datos",
+    "counted": "Vixi contó {n} tokens este mes.",
+    "session": "Hoy",
+    "week": "Esta semana",
+    "month": "Este mes",
+    "byProject": "Por proyecto",
+    "synced": "Actualizado {when}"
+  },
+  "project": {
+    "allow": "Permitir {agent} en este proyecto",
+    "offInSettings": "Desactivado en Ajustes",
+    "notConnected": "Aún no conectado",
+    "hint": "Un agente desactivado nunca se usa en este proyecto.",
+    "manage": "Configurar agentes"
+  }
+}

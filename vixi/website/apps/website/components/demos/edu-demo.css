@@ -1,0 +1,20 @@
+/* Education demos (students, teachers): only what the shared demo kit doesn't have. Tokens come from demos.css. */
+.dm {
+  --edu-go: #0e7c45; /* the green Approve (round 3), AA with white text in both themes */
+  --edu-go-ring: rgb(14 124 69 / 0.45);
+}
+@keyframes edu-press { 0% { box-shadow: 0 0 0 0 var(--edu-go-ring); transform: scale(1); } 40% { transform: scale(0.95); } 100% { box-shadow: 0 0 0 10px transparent; transform: scale(1); } }
+.edu-press { animation: edu-press 520ms var(--d-ease); }
+.edu-go { background: var(--edu-go); color: #fff; box-shadow: 0 1px 2px rgb(14 124 69 / 0.25); }
+/* a soft selection press for choice chips (iris, not green: picking an option is not an approval) */
+@keyframes edu-tap { 0% { transform: scale(1); } 45% { transform: scale(0.95); } 100% { transform: scale(1); } }
+.edu-tap { animation: edu-tap 420ms var(--d-ease); }
+/* crossfading views inside one surface: every view stays mounted, so switching never jumps */
+.edu-view { position: absolute; inset: 0; transition: opacity 560ms var(--d-ease), transform 560ms var(--d-ease); }
+.edu-view[data-on="false"] { opacity: 0; transform: translateY(6px); pointer-events: none; }
+.edu-view[data-on="true"] { opacity: 1; transform: none; }
+.edu-seg-thumb { transition: transform 520ms var(--d-ease); }
+@media (prefers-reduced-motion: reduce) {
+  .edu-press, .edu-tap { animation: none; }
+  .edu-view, .edu-seg-thumb { transition: none; }
+}

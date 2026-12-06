@@ -1,0 +1,20 @@
+{
+  "title": "Kaydedilen kod",
+  "approved": "İncelendi",
+  "pending": "İnceleme bekliyor",
+  "changed": "Vixi dışında değiştirildi",
+  "rejected": "Reddedildi",
+  "version": "Sürüm {version}",
+  "approvedDetail": "Vixi bu kodu benzer görevlerde yeniden kullanmak için yazdı. Bir güvenlik incelemesi {date} tarihinde onayladı.",
+  "approvedDetailNoDate": "Vixi bu kodu benzer görevlerde yeniden kullanmak için yazdı. Bir güvenlik incelemesi onayladı.",
+  "pendingDetail": "Vixi bu kodu kaydetti ama güvenlik incelemesi henüz yapılamadı. İnceleme onaylayana kadar çalışmaz.",
+  "changedDetail": "Kod Vixi dışında değiştirildi; Vixi onu yeniden kaydedip inceleyene kadar çalışmaz.",
+  "rejectedDetail": "Güvenlik incelemesi bu kodu reddetti, bu yüzden çalışmaz.",
+  "reach": "Nelere erişebilir",
+  "never": "Başka programlar çalıştıramaz ve parolalarınızı okuyamaz.",
+  "why": "İnceleme notları",
+  "showCode": "Kodu göster",
+  "hideCode": "Kodu gizle",
+  "noCode": "Kod dosyası eksik.",
+  "revokeHint": "Kodu tamamen kaldırmak için bu beceriyi silin. Vixi’nin değiştirmemesi için kilitleyin."
+}

@@ -1,0 +1,18 @@
+{
+  "deleteAt": "מחיקת {target}",
+  "delete": "מחיקת קבצים",
+  "discardChanges": "ביטול שינויים שלא נשמרו",
+  "forcePush": "דריסת ההיסטוריה המרוחקת (force push)",
+  "deleteBranch": "מחיקת ענף git",
+  "dropData": "מחיקת נתוני מסד נתונים",
+  "eraseDisk": "מחיקת דיסק",
+  "install": "התקנת {target}",
+  "uninstall": "הסרת תוכנה",
+  "upload": "העלאה אל {target}",
+  "runRemoteScript": "הרצת סקריפט מהאינטרנט",
+  "stopProcess": "עצירת תוכנות או שירותים פועלים",
+  "changePermissions": "שינוי הרשאות קבצים",
+  "changeSystemFile": "שינוי קובץ מערכת או קובץ התחברות",
+  "sendAsYou": "שליחת הודעה בשמך",
+  "changeInstructions": "עריכת {target}"
+}

@@ -1,0 +1,13 @@
+{
+  "passkey": "Bevestigen met een toegangssleutel",
+  "password": "Of je accountwachtwoord",
+  "passwordFirst": "Je accountwachtwoord",
+  "withPassword": "Bevestigen met wachtwoord",
+  "google": "Bevestigen met Google",
+  "googleWaiting": "Rond het af in het Google-venster. Daarna gaat het vanzelf verder.",
+  "sendCode": "Mail me een code",
+  "codeSent": "We hebben je een code van 6 cijfers gemaild.",
+  "code": "Code",
+  "withCode": "Bevestigen met code",
+  "notConfirmed": "Daarmee is niet bevestigd dat jij het bent. Probeer het opnieuw."
+}

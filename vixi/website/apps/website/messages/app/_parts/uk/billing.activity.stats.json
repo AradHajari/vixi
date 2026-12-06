@@ -1,0 +1,8 @@
+{
+  "requests": "Запити",
+  "inputTokens": "Вхідні токени",
+  "inputTokensAll": "Вхідні токени (з кешем)",
+  "outputTokens": "Вихідні токени",
+  "cacheRead": "Прочитано з кешу",
+  "cacheWrite": "Записано в кеш"
+}

@@ -1,0 +1,6 @@
+{
+  "online": "Online",
+  "working": "Arbetar",
+  "offline": "Offline",
+  "offlineSince": "Offline · senast sedd {when}"
+}

@@ -1,0 +1,5 @@
+{
+  "progress": "Caricamento {done} di {total}",
+  "done": "{count} file caricati",
+  "failed": "{count} file non caricati."
+}

@@ -1,0 +1,18 @@
+{
+  "deleteAt": "Удалить {target}",
+  "delete": "Удалить файлы",
+  "discardChanges": "Отменить несохранённые изменения",
+  "forcePush": "Перезаписать удалённую историю (force push)",
+  "deleteBranch": "Удалить ветку git",
+  "dropData": "Удалить данные базы данных",
+  "eraseDisk": "Стереть диск",
+  "install": "Установить {target}",
+  "uninstall": "Удалить программу",
+  "upload": "Загрузить на {target}",
+  "runRemoteScript": "Запустить скрипт из интернета",
+  "stopProcess": "Остановить запущенные программы или службы",
+  "changePermissions": "Изменить права доступа к файлам",
+  "changeSystemFile": "Изменить системный файл или файл входа",
+  "sendAsYou": "Отправить сообщение от вашего имени",
+  "changeInstructions": "Изменить {target}"
+}

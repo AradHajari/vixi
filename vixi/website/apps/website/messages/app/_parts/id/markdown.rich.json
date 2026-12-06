@@ -1,0 +1,22 @@
+{
+  "sortBy": "Urutkan menurut {column}",
+  "sortedAsc": "Diurutkan menurut {column}, naik",
+  "sortedDesc": "Diurutkan menurut {column}, turun",
+  "copyTable": "Salin tabel",
+  "downloadCsv": "Unduh CSV",
+  "diagram": "Diagram",
+  "diagramAria": "Diagram. Gunakan plus dan minus untuk zoom.",
+  "drawingDiagram": "Menggambar diagram",
+  "diagramError": "Diagram ini tidak dapat digambar, jadi sumbernya ditampilkan.",
+  "zoomIn": "Perbesar",
+  "zoomOut": "Perkecil",
+  "resetZoom": "Atur ulang zoom",
+  "downloadSvg": "Unduh SVG",
+  "downloadPng": "Unduh PNG",
+  "showSource": "Tampilkan sumber",
+  "hideSource": "Sembunyikan sumber",
+  "imageCopied": "Gambar disalin",
+  "imageDownloaded": "Gambar disimpan",
+  "imageFailed": "Gambar tidak dapat dibuat",
+  "loadImage": "Muat gambar"
+}

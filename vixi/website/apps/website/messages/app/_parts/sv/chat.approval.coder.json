@@ -1,0 +1,6 @@
+{
+  "agent": "Den här hjälparen",
+  "runCommand": "{agent} vill köra ett kommando",
+  "editFile": "{agent} vill ändra en fil",
+  "useTool": "{agent} behöver ditt OK för att fortsätta"
+}

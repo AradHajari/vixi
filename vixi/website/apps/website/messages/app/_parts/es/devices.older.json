@@ -1,0 +1,4 @@
+{
+  "toggle": "{count, plural, one {# inicio de sesión antiguo} other {# inicios de sesión antiguos}}",
+  "detail": "Sin usar en 30 días. Siguen con la sesión iniciada."
+}
