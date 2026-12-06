@@ -1,0 +1,30 @@
+name: vixi-shopify
+version: 1.0.0
+manifest_version: 2
+description: "Run your Shopify store with Vixi: orders, products, inventory and customers through the Admin GraphQL API, and store changes (prices, stock, tags, fulfilments, discounts, refunds) only after you approve each one. Connect with a custom app's Admin API token or a Dev Dashboard app's client credentials."
+author: Vixi AI
+license: MIT
+tags: [shopify, ecommerce, store]
+optional_env:
+  - name: SHOPIFY_ACCESS_TOKEN
+    description: "Admin API access token of a custom app installed on the store (shpat_…)"
+    secret: true
+  - name: SHOPIFY_CLIENT_ID
+    description: "Client id of a Dev Dashboard app installed on the store (instead of a token)"
+  - name: SHOPIFY_CLIENT_SECRET
+    description: "Client secret of that app"
+    secret: true
+provides_tools:
+  - shopify_store
+  - shopify_orders
+  - shopify_products
+  - shopify_inventory
+  - shopify_customers
+  - shopify_graphql
+  - shopify_mutate
+config_schema:
+  shop: {type: str, default: "", label: "Store", description: "The store's myshopify.com domain, e.g. my-store.myshopify.com.", required: true}
+  api_version: {type: str, default: "2026-10", label: "Admin API version", description: "A supported Shopify API version (YYYY-01/04/07/10)."}
+  access_token: {type: secret, env: SHOPIFY_ACCESS_TOKEN, label: "Admin API access token", description: "From the custom app: Settings → Apps → Develop apps → API credentials."}
+  client_id: {type: secret, env: SHOPIFY_CLIENT_ID, label: "App client id (optional)", description: "Only for a Dev Dashboard app installed on this store, instead of a token; set the client secret too."}
+  client_secret: {type: secret, env: SHOPIFY_CLIENT_SECRET, label: "App client secret (optional)", description: "For a Dev Dashboard app installed on this store."}

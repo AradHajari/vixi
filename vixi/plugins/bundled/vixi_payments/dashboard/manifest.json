@@ -1,0 +1,8 @@
+{
+  "name": "vixi-payments",
+  "label": "Payments",
+  "description": "Routes for Vixi's Payments page: spending limits, this month's spend and the purchase ledger",
+  "version": "1.0.0",
+  "tab": { "hidden": true },
+  "api": "plugin_api.py"
+}

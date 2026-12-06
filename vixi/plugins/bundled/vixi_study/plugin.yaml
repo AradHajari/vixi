@@ -1,0 +1,39 @@
+name: vixi-study
+version: 1.0.0
+manifest_version: 2
+description: "Study with Vixi: your classes and assignments from Canvas or Google Classroom (read-only), study plans that fit your time and deadlines, quizzes graded exactly, spaced-repetition flashcards (FSRS) and printable study sheets."
+author: Vixi AI
+license: MIT
+tags: [education, study, flashcards]
+optional_env:
+  - name: CANVAS_ACCESS_TOKEN
+    description: "Canvas personal access token (Canvas → Account → Settings → New access token)"
+    secret: true
+  - name: VIXI_STUDY_GOOGLE_CLIENT_ID
+    description: "Google OAuth client id (Desktop app type) for Google Classroom"
+  - name: VIXI_STUDY_GOOGLE_CLIENT_SECRET
+    description: "Google OAuth client secret for that client"
+    secret: true
+oauth:
+  - id: google-classroom
+    authorize_url: https://accounts.google.com/o/oauth2/v2/auth
+    token_url: https://oauth2.googleapis.com/token
+    scopes:
+      - https://www.googleapis.com/auth/classroom.courses.readonly
+      - https://www.googleapis.com/auth/classroom.coursework.me.readonly
+    client_id_env: VIXI_STUDY_GOOGLE_CLIENT_ID
+    client_secret_env: VIXI_STUDY_GOOGLE_CLIENT_SECRET
+    hosts: [classroom.googleapis.com]
+    authorize_params: {access_type: offline, prompt: consent}
+provides_tools:
+  - study_classes
+  - study_plan
+  - study_cards
+  - study_quiz
+  - study_sheet
+config_schema:
+  canvas_url: {type: str, default: "", label: "Canvas address", description: "Your school's Canvas site, e.g. school.instructure.com."}
+  canvas_token: {type: secret, env: CANVAS_ACCESS_TOKEN, label: "Canvas access token", description: "Canvas → Account → Settings → New access token. Read-only use."}
+  google_classroom: {type: bool, default: false, label: "Use Google Classroom", description: "Then sign in once with `hermes auth add vixi-study:google-classroom`."}
+  google_client_id: {type: secret, env: VIXI_STUDY_GOOGLE_CLIENT_ID, label: "Google OAuth client id", description: "A Google Cloud 'Desktop app' OAuth client with the Classroom API enabled."}
+  google_client_secret: {type: secret, env: VIXI_STUDY_GOOGLE_CLIENT_SECRET, label: "Google OAuth client secret"}
