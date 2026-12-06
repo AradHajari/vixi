@@ -204,6 +204,7 @@ Fresh Vixi code that has to sit where upstream tooling (Tailwind, oxlint, vitest
 - `tests/conftest.py` — `pytest_configure` registers `tests/vixi_ci/known_failures.py` (the upstream-failure ledger)
 - `tests/test_tests_tree_layout.py` — `_NON_MIRROR_DIRS` accepts every `tests/vixi_*` directory
 - `tests/scripts/test_fresh_source_install.py`, `tests/pm/test_cold_runtime_e2e.py` — the fixture source also copies `vixi/backend` and `vixi/brand` (the CLI imports them)
+- `apps/desktop/electron/source-backend.test.ts` — the launcher's `--version` output matches `/Vixi/`
 - `apps/desktop/electron/fixtures/source-backend.py` — the fixture install also copies `providers` (web_server mounts the vixi provider's router at import), `vixi/backend` and `vixi/brand`'s data files
 - `apps/desktop/electron/updater/checkout-source.test.ts` — the injected transport points `source_releases` at upstream's repository and channel host, which the fixture serves (as `tests/conftest.py` does for pytest)
 - `tests/hermes_cli/test_safe_mode.py` — `vixi/plugins/model_providers/` counts as the second bundled provider root

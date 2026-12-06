@@ -191,7 +191,7 @@ test.skipIf(process.platform === 'win32')(
               encoding: 'utf8',
               timeout: 15_000
             }),
-            /Hermes/
+            /Vixi/ // Vixi: the branded `--version` line (vixi/UPSTREAM-EDITS.md)
           )
           assert.equal(fs.existsSync(poison), false)
         }
