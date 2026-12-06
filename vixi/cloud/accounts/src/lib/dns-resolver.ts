@@ -7,7 +7,7 @@ import { syncBuiltinESMExports } from "node:module";
  * `resolveTxt` from `node:dns/promises`; `setServers` there does not move the default promise
  * resolver on current Node, so TXT lookups go through a dedicated Resolver instead.
  */
-export function useTxtResolver(server: string | undefined): void {
+export function setTxtResolver(server: string | undefined): void {
   const target = server?.trim();
   if (!target) return;
   const resolver = new Resolver();

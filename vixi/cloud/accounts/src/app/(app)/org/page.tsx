@@ -105,7 +105,7 @@ export default async function OrgPage({ searchParams }: { searchParams: Promise<
 
       {isAdmin && view.providers ? (
         <Section title="Single sign-on" description="Let people sign in with your company's identity provider (OIDC or SAML).">
-          <SsoPanel orgId={m.orgId} providers={view.providers} />
+          <SsoPanel orgId={m.orgId} providers={view.providers} origin={new URL(process.env.VIXI_BASE_URL ?? "http://localhost").origin} />
         </Section>
       ) : null}
 

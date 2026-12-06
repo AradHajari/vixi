@@ -55,6 +55,7 @@ function useAction() {
 }
 
 const reload = () => window.location.reload();
+const toAccount = () => window.location.assign("/org");
 const roleName = (role: string) => (role.includes("owner") ? "Owner" : role.includes("admin") ? "Admin" : "Member");
 
 /* People */
@@ -471,7 +472,6 @@ function RegisterProvider({ orgId }: { orgId: string }) {
                   idpMetadata: { entityID: issuer.trim(), cert: cert.trim() },
                   spMetadata: { entityID: `${origin}/api/auth/sso/saml2/sp/metadata?providerId=${providerId}` },
                   wantAssertionsSigned: true,
-                  mapping: { id: "nameID", email: "email", name: "displayName" },
                 },
               }),
         }),
@@ -519,10 +519,8 @@ function RegisterProvider({ orgId }: { orgId: string }) {
   );
 }
 
-export function SsoPanel({ orgId, providers }: { orgId: string; providers: Provider[] }) {
+export function SsoPanel({ orgId, providers, origin }: { orgId: string; providers: Provider[]; origin: string }) {
   const { busy, error, run } = useAction();
-  const [origin, setOrigin] = useState("");
-  useEffect(() => setOrigin(window.location.origin), []);
   return (
     <div className="grid gap-6">
       {error ? <Notice kind="error">{error}</Notice> : null}
@@ -677,7 +675,7 @@ function detail(e: AuditEvent): string {
     case "team_skill.created":
     case "team_skill.updated":
     case "team_skill.deleted":
-      return pick("name");
+      return pick("skill");
     case "billing.team_subscription":
       return pick("status");
     case "billing.seats":
@@ -742,7 +740,6 @@ export function AuditLog() {
 
 export function LeaveOrDelete({ orgId, orgName, isOwner, sole }: { orgId: string; orgName: string; isOwner: boolean; sole: boolean }) {
   const { busy, error, run } = useAction();
-  const toAccount = () => window.location.assign("/org");
   return (
     <div className="grid gap-4">
       {error ? <Notice kind="error">{error}</Notice> : null}

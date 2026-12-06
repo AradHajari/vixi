@@ -244,5 +244,5 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
     clientId: process.env.MOCK_IDP_CLIENT_ID,
     clientSecret: process.env.MOCK_IDP_CLIENT_SECRET,
   });
-  console.log(`mock IdP: ${idp.issuer} (DNS on ${idp.dnsServer})`);
+  process.stdout.write(`mock IdP: ${idp.issuer} (DNS on ${idp.dnsServer})\n`);
 }

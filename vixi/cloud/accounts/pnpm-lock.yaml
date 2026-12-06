@@ -87,6 +87,9 @@ importers:
       oxlint:
         specifier: 1.96.0
         version: 1.96.0
+      samlify:
+        specifier: 2.15.1
+        version: 2.15.1
       tailwindcss:
         specifier: 4.3.5
         version: 4.3.5

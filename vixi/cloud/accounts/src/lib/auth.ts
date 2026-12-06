@@ -5,7 +5,7 @@ import { APIError } from "better-auth/api";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { emailOTP, jwt } from "better-auth/plugins";
-import { useTxtResolver } from "./dns-resolver";
+import { setTxtResolver } from "./dns-resolver";
 import { getDb, schema } from "@/db";
 import { slugFromAgentCallback, parseAgentsOrigin, agentRedirectPattern } from "./agent-url";
 import { emails, sendInBackground } from "./email";
@@ -69,7 +69,7 @@ function createAuth() {
   }
   // SSO domain verification looks up a DNS TXT record; a deployment (or the dev mock) may name the
   // resolver to ask, "host:port".
-  useTxtResolver(process.env.VIXI_DNS_RESOLVER);
+  setTxtResolver(process.env.VIXI_DNS_RESOLVER);
 
   return betterAuth({
     appName: "Vixi AI",

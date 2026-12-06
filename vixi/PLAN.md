@@ -75,7 +75,7 @@ Each phase ends shipped and verified.
 | Your own Chrome (extension) | Real-browser profile on the desktop | P4: check whether the real-browser profile covers it; otherwise rewrite the extension |
 | Agent payments (mandates, passkey approval, ledger) | None | P4 rewrite |
 | Shopify store ops | None | P4 rewrite (plugin and MCP) |
-| Work / Teams (orgs, spaces, SSO, DLP, audit) | Bot Mode, hosted rooms; no orgs | P4 rewrite |
+| Work / Teams (orgs, spaces, SSO, DLP, audit) | Bot Mode, hosted rooms; no orgs | Vixi Cloud has it: organizations, roles, invitations, OIDC and SAML SSO on DNS-verified domains, audit log, policy pinned through upstream's managed config scope, read-only team skills, per-seat Team plan (`vixi/cloud/deploy/README.md` § Teams and organizations). Not built: SCIM, chats shared across members (upstream Bot Mode and rooms belong to one owner), DLP |
 | Education | None | P4 rewrite |
 | Files service (office, OCR, STT/TTS) | Skills and tools partly | P4: fill gaps only |
 | Admin console, uptime | None | P1/P5 rewrite (minimal) |

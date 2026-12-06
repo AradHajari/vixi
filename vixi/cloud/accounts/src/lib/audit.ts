@@ -44,7 +44,7 @@ export interface AuditInput {
 }
 
 export async function recordAudit(input: AuditInput, db: Db = getDb()): Promise<void> {
-  const data = { ...(input.data ?? {}) };
+  const data = { ...input.data };
   // An event about another member keeps their email: the log must still read after they are gone.
   if (typeof data.member === "string" && data.memberEmail === undefined) {
     const row = (await db.select({ email: user.email }).from(user).where(eq(user.id, data.member)).limit(1))[0];

@@ -9,7 +9,7 @@ import { logger } from "./logger";
 import { getModelKeyAdmin, revokeModelKey } from "./model-keys";
 import { entitledOrgSubscription, membershipOf } from "./orgs";
 import { getStripe } from "./stripe/client";
-import { syncSeats } from "./stripe/org-billing";
+import { syncSeats } from "./stripe/org-seats";
 
 /**
  * Runs inside Better Auth's delete-user flow, before the user row goes. Marks the instance for
@@ -53,6 +53,8 @@ export async function onUserDeleted(userId: string): Promise<void> {
  * without an owner could not be managed). A sole member takes the organization with them (its Team
  * plan cancelled); otherwise they leave it and the seats follow.
  */
+const isOwner = (role: string) => role.split(",").map((r) => r.trim()).includes("owner");
+
 async function leaveOrganization(userId: string): Promise<void> {
   const db = getDb();
   const m = await membershipOf(userId, db);
@@ -71,7 +73,6 @@ async function leaveOrganization(userId: string): Promise<void> {
     await requestTeamSkillsSync(m.orgId);
     return;
   }
-  const isOwner = (role: string) => role.split(",").map((r) => r.trim()).includes("owner");
   if (isOwner(m.role) && !others.some((x) => isOwner(x.role))) {
     throw new APIError("BAD_REQUEST", {
       code: "LAST_OWNER",

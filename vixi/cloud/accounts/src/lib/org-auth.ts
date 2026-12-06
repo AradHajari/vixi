@@ -6,7 +6,7 @@ import { getDb } from "@/db";
 import { member, ssoProvider, user } from "@/db/schema/auth";
 import { recordAudit, type AuditAction } from "./audit";
 import { emails, sendInBackground } from "./email";
-import { requestSync } from "./jobs";
+import { requestSync, requestTeamSkillsSync } from "./jobs";
 import { logger } from "./logger";
 import { membershipChanged } from "./org-membership";
 import { entitledOrgSubscription, isAdminRole, memberUserIds, membershipOf, orgSettingsFor } from "./orgs";
@@ -82,6 +82,8 @@ export function organizationPlugin() {
       afterDeleteOrganization: async ({ organization: org }) => {
         for (const userId of deleting.get(org.id) ?? []) await requestSync(userId, "org-deleted");
         deleting.delete(org.id);
+        // Its team skills volume goes once no member agent mounts it (the job retries until then).
+        await requestTeamSkillsSync(org.id);
       },
     },
   });

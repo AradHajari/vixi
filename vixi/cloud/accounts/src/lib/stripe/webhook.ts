@@ -7,7 +7,7 @@ import { requestSync } from "../jobs";
 import { logger } from "../logger";
 import { memberUserIds } from "../orgs";
 import { planFromPrice } from "./catalog";
-import { applyOrgSubscription } from "./org-billing";
+import { applyOrgSubscription } from "./org-seats";
 
 /**
  * Stripe webhooks. Every handled event is reduced to "re-read this subscription from Stripe and

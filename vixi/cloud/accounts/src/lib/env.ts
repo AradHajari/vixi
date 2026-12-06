@@ -40,6 +40,10 @@ const webSchema = sharedSchema.extend({
   APPLE_APP_BUNDLE_IDENTIFIER: optional,
   STRIPE_SECRET_KEY: optional,
   STRIPE_WEBHOOK_SECRET: optional,
+  /** Identity provider origins on private addresses that SSO may call, comma-separated. */
+  VIXI_SSO_TRUSTED_ORIGINS: optional,
+  /** "host:port" of the DNS server for SSO domain-verification TXT lookups (default: system). */
+  VIXI_DNS_RESOLVER: optional,
   /** Sablier's HTTP API, used to wake a sleeping agent. */
   SABLIER_URL: z.string().url().default("http://sablier:10000"),
   /** How long a wake request keeps an agent awake without traffic. */

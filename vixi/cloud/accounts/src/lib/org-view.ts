@@ -81,7 +81,7 @@ export async function orgView(userId: string): Promise<OrgView | null> {
     membership,
     isAdmin,
     isOwner: hasRole(membership.role, "owner"),
-    members: members.map((m) => ({ ...m, joinedAt: m.joinedAt.toISOString() })),
+    members: members.map((m) => ({ memberId: m.memberId, userId: m.userId, name: m.name, email: m.email, role: m.role, joinedAt: m.joinedAt.toISOString() })),
     policy: policyOf(settings),
     skills: skills.map((s) => ({ id: s.id, name: s.name, description: s.description, body: s.body, updatedAt: s.updatedAt.toISOString() })),
     invitations,

@@ -217,7 +217,64 @@ Tear down: `docker compose -f compose.yaml -f compose.dev.yaml down` (add `-v` t
 databases). Agent containers and volumes belong to the provisioner: delete the accounts in the app,
 or remove `vixi-agent-<slug>` containers and volumes by name.
 
+## Teams and organizations
+
+`/org` on the accounts host: create a team, invite by email, set roles, guardrails (models,
+approval floor, toolsets turned off), team skills, single sign-on (OIDC or SAML) and the Team plan,
+and read the activity log. The API and agent contract are in `vixi/CONTRACT.md` § Organizations.
+
+What it needs:
+
+- **Nothing** for teams, invitations, guardrails, team skills and the activity log.
+- **Team plan:** the Stripe keys, then `pnpm stripe:setup` in `accounts` (creates the
+  `vixi_team_monthly` and `vixi_team_yearly` per-seat prices). Without keys the Team plan section
+  says it is unavailable and members keep their own plans.
+- **Single sign-on:** the organization's admin connects their IdP on `/org` and adds the TXT record
+  shown there; the IdP's redirect URI (OIDC) or ACS URL (SAML) is shown beside the provider. Set
+  `VIXI_SSO_TRUSTED_ORIGINS` only for an IdP on a private address, and `VIXI_DNS_RESOLVER` only if
+  the host's resolver can't see the organization's public DNS.
+- `VIXI_ALLOWED_EMAILS`, when set, also limits who can join through an invitation or SSO.
+
+The provisioner writes each organization's skills to a `vixi-org-<id>-skills` volume (a one-shot
+container of the agent image, no network) before an agent mounts it, and again on every change
+(queue `org.team-skills`); a deleted organization's volume is removed once no agent mounts it.
+
+### How to verify
+
+```sh
+cd vixi/cloud/accounts
+# Postgres 16 for the tests (any disposable database):
+docker run -d --name vixi-orgs-test-pg -e POSTGRES_USER=test -e POSTGRES_PASSWORD=test -e POSTGRES_DB=test -p 127.0.0.1:55871:5432 postgres:16
+export TEST_DATABASE_URL=postgres://test:test@127.0.0.1:55871/test
+# Organizations, invitations, roles, guardrails into the agent spec and model key, team skills,
+# seats, the Team webhook, account deletion, OIDC SSO via the mock IdP over real HTTP and DNS:
+pnpm vitest run tests/integration/orgs.test.ts tests/integration/orgs-saml.test.ts
+# The policy and team skills inside a real agent container (build the agent image first):
+docker build -f vixi/cloud/images/agent/Dockerfile -t vixi/agent:dev ../../..
+pnpm vitest run --project docker tests/docker/org-agent-docker.test.ts
+# policy.py against upstream's config loader, inside the agent image:
+docker run --rm --entrypoint /opt/hermes/.venv/bin/python3 -v "$PWD/../images/agent:/opt/vixi-src:ro" \
+  vixi/agent:dev /opt/vixi-src/tests/test_policy.py
+```
+
+End to end on the local stack, with the mock IdP (`compose.sso-dev.yaml`: OIDC issuer
+`http://localhost:9400`, client `vixi-test-client` / `vixi-test-secret`, TXT records answered by
+its DNS server):
+
+```sh
+docker compose -f compose.yaml -f compose.dev.yaml -f compose.sso-dev.yaml up -d
+cd ../accounts && pnpm e2e e2e/orgs.spec.ts
+```
+
+It creates a team, invites and accepts, sets guardrails and a team skill and checks them inside the
+member's agent container with upstream's own loaders, connects the mock IdP, verifies the domain,
+signs in with SSO, and reads the activity log.
+
 ## Known gaps
+
+- Teams: no SCIM provisioning, and no chats shared between members (upstream's Bot Mode and hosted
+  rooms belong to one owner's agent). A sleeping member's agent picks up a new policy when it next
+  wakes.
 
 - An agent may still be able to open another agent's *public* URL (`*.agents.<domain>` resolves to
   the host's public IP, which Docker forwards to Traefik for published ports), like anyone on the

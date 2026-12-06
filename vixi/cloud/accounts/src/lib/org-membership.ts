@@ -1,6 +1,6 @@
 import { requestSync } from "./jobs";
 import { logger } from "./logger";
-import { syncSeats } from "./stripe/org-billing";
+import { syncSeats } from "./stripe/org-seats";
 
 /**
  * After someone joins or leaves an organization: their agent picks up (or drops) its policy, team
