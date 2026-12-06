@@ -1,1 +1,289 @@
-{}
+{
+  "hero": {
+    "lead": "It works in your email, calendar, chats and code, remembers what you tell it, and asks before anything risky.",
+    "getVixi": "Get Vixi",
+    "seeItWork": "See it work",
+    "availability": "macOS, Windows, Linux, iOS, Android and the web"
+  },
+  "reel": {
+    "label": "Vixi at work: short demos",
+    "count": "{n} / {total}",
+    "previous": "Previous demo",
+    "next": "Next demo",
+    "pause": "Pause demos",
+    "play": "Play demos",
+    "goTo": "Show demo {n}: {label}",
+    "steps": "{count} steps",
+    "slides": [
+      {
+        "id": "coding",
+        "pose": "code",
+        "label": "Coding",
+        "request": "Fix the latest bug report in #bugs with Claude Code and Codex.",
+        "steps": ["Read the report in #bugs", "Ran Claude Code and Codex"],
+        "chip": "Remembered your small-diff rule",
+        "result": {
+          "kind": "compare",
+          "agents": [
+            { "name": "Claude Code", "tests": "49 passed", "diff": "+14 −2", "tag": "Vixi’s pick", "win": true },
+            { "name": "Codex", "tests": "47 passed", "diff": "+61 −18", "tag": "Bigger diff", "win": false }
+          ],
+          "testsLabel": "Tests",
+          "diffLabel": "Diff",
+          "sheet": { "title": "Pull request", "ask": "Open the PR with Claude Code’s fix?", "rows": [["Title", "Fix login button with autofill"], ["Branch", "fix/login-autofill → main"]], "status": "PR #214 opened" }
+        },
+        "done": "Replied in the #bugs thread"
+      },
+      {
+        "id": "email",
+        "pose": "mail",
+        "label": "Email",
+        "request": "Go through my inbox and draft replies to anything urgent.",
+        "steps": ["Read 38 new emails in Gmail", "Drafted 3 replies"],
+        "result": {
+          "kind": "list",
+          "title": "Needs you today",
+          "items": [
+            { "icon": "mail", "text": "Dana · Contract changes", "tag": "Draft ready" },
+            { "icon": "mail", "text": "Priya · Thursday review", "tag": "Draft ready" },
+            { "icon": "mail", "text": "Alex · Invoice question", "tag": "Draft ready" }
+          ]
+        },
+        "done": "3 drafts waiting in Gmail for you to send"
+      },
+      {
+        "id": "calendar",
+        "pose": "calendar",
+        "label": "Calendar",
+        "request": "Find an hour with Priya and Sam next week and send the invite.",
+        "steps": ["Checked 3 calendars", "Found 4 free slots"],
+        "result": {
+          "kind": "sheet",
+          "title": "Invite",
+          "ask": "Send this invite?",
+          "rows": [["When", "Tue, 2:00–3:00 pm"], ["Guests", "Priya, Sam"], ["Where", "Google Meet"]],
+          "status": "Invite sent"
+        },
+        "done": "Added to all three calendars"
+      },
+      {
+        "id": "slack",
+        "pose": "chat",
+        "label": "Slack",
+        "request": "Catch me up on #launch and tell them the new date works for me.",
+        "steps": ["Read 64 messages in #launch", "Wrote a 3-line summary"],
+        "result": {
+          "kind": "list",
+          "title": "#launch, in short",
+          "items": [
+            { "icon": "hash", "text": "Launch moved to May 14" },
+            { "icon": "hash", "text": "Docs still need screenshots" },
+            { "icon": "hash", "text": "Sam owns the press note" }
+          ]
+        },
+        "done": "Posted your reply in the thread"
+      },
+      {
+        "id": "research",
+        "pose": "read",
+        "label": "Research",
+        "request": "Compare the three best standing desks under $600 and cite your sources.",
+        "steps": ["Searched 14 sources", "Read 9 reviews"],
+        "result": {
+          "kind": "list",
+          "title": "Standing desks under $600",
+          "items": [
+            { "icon": "search", "text": "Uplift V2 · $599", "tag": "Most stable" },
+            { "icon": "search", "text": "Flexispot E7 · $499", "tag": "Best value" },
+            { "icon": "search", "text": "Fully Jarvis · $579", "tag": "Quietest" }
+          ]
+        },
+        "done": "Comparison with 9 cited sources"
+      },
+      {
+        "id": "memory",
+        "pose": "memory",
+        "label": "Memory",
+        "request": "Find a place for Mom’s birthday dinner on Saturday.",
+        "steps": ["Checked what I remember", "Searched restaurants nearby"],
+        "result": {
+          "kind": "list",
+          "title": "Used from memory",
+          "items": [
+            { "icon": "spark", "text": "Mom is allergic to nuts" },
+            { "icon": "spark", "text": "She loves Italian" },
+            { "icon": "spark", "text": "Dad likes to eat at 6 pm" }
+          ]
+        },
+        "done": "3 nut-free Italian places with tables at 6 pm"
+      },
+      {
+        "id": "devices",
+        "pose": "devices",
+        "label": "Phone to computer",
+        "request": "Send me the boarding pass PDF from my Downloads folder.",
+        "steps": ["Searched Downloads on your Mac", "Found Boarding pass.pdf"],
+        "result": {
+          "kind": "file",
+          "name": "Boarding pass.pdf",
+          "meta": "1 page · 212 KB · Downloads",
+          "status": "Sent to you on Telegram"
+        },
+        "done": "Waiting on your phone"
+      },
+      {
+        "id": "schedules",
+        "pose": "morning",
+        "label": "Automations",
+        "request": "Every weekday at 8, send me my meetings and anything urgent on WhatsApp.",
+        "steps": ["Created a schedule", "Ran it once to test"],
+        "result": {
+          "kind": "sheet",
+          "title": "Schedule",
+          "ask": "Weekdays at 8:00",
+          "rows": [["Sends to", "WhatsApp"], ["Reads", "Calendar and Gmail"], ["Next run", "Tomorrow, 8:00"]],
+          "status": "Schedule on"
+        },
+        "done": "First briefing sent"
+      }
+    ]
+  },
+  "features": {
+    "title": "What Vixi does.",
+    "lead": "Everything you use, working together.",
+    "galleryLabel": "Tasks Vixi does",
+    "previous": "Previous",
+    "next": "Next",
+    "items": {
+      "code": {
+        "name": "Coding",
+        "line": "Runs Claude Code and Codex, compares, opens the PR.",
+        "done": "PR opened with Claude Code’s fix",
+        "agents": [["Claude Code", "12 of 12 tests", "+12 −3"], ["Codex", "11 of 12 tests", "+48 −9"]],
+        "best": "Best",
+        "pr": "Opened to main, Priya to review"
+      },
+      "memory": {
+        "name": "Memory",
+        "line": "Remembers people and preferences in every plan.",
+        "done": "Picked a nut-free place",
+        "head": "Planning Mom’s dinner",
+        "used": "Used from memory",
+        "facts": ["Mom is allergic to nuts", "Loves Italian", "Dad eats at 6 pm sharp"]
+      },
+      "mac": {
+        "name": "Phone to computer",
+        "line": "Finds files on your computer from your phone.",
+        "done": "Sent to your phone",
+        "ask": "Find my boarding pass on my Mac.",
+        "file": "Boarding pass.pdf",
+        "found": "Found in Downloads",
+        "sent": "Sent to you on Telegram"
+      },
+      "email": {
+        "name": "Email",
+        "line": "Sorts your inbox and drafts replies to send.",
+        "done": "3 drafts ready for you",
+        "rows": [["Dana", "Contract changes", "Draft"], ["Priya", "Thursday review", "Draft"], ["Bank", "New card ending 1881", "Read"]]
+      },
+      "calendar": {
+        "name": "Calendar",
+        "line": "Plans your week and finds time for everyone.",
+        "done": "2 focus blocks added",
+        "days": ["Mon", "Tue", "Wed"],
+        "busy": "Team sync",
+        "focus": "Focus"
+      },
+      "chats": {
+        "name": "Chats",
+        "line": "Reads your chats and replies when you say so.",
+        "done": "Reply posted in #launch",
+        "channel": "#launch · 64 new",
+        "points": ["Launch moved to May 14", "Docs need screenshots", "Sam owns the press note"]
+      },
+      "research": {
+        "name": "Research",
+        "line": "Searches the web, reads sources and cites them.",
+        "done": "Summary with 9 sources",
+        "head": "Heat pumps for cold climates",
+        "sources": [["energy.gov", "Cold-climate ratings"], ["consumerreports.org", "Tested models"], ["nrcan.gc.ca", "Rebates in Canada"]]
+      },
+      "automations": {
+        "name": "Automations",
+        "line": "Runs tasks on a schedule, like a daily briefing.",
+        "done": "Runs weekdays at 8:00",
+        "rows": [["Morning briefing", "Weekdays 8:00"], ["Invoice check", "Mondays 9:00"], ["Backup report", "Daily 23:00"]]
+      }
+    }
+  },
+  "capabilities": {
+    "title": "Everything Vixi can do.",
+    "lead": "One agent for the web, your apps and your computers. Each one links to a guide with examples.",
+    "soon": "Coming soon",
+    "intro": "What is Vixi?",
+    "start": "Getting started",
+    "items": {
+      "research": { "name": "Research", "line": "Searches the web, reads and compares sources, and cites them." },
+      "browser": { "name": "A real browser", "line": "Opens websites, fills in forms and reads pages for you." },
+      "computers": { "name": "Your computers", "line": "Uses files, the terminal and apps on your Mac, Windows or Linux PC." },
+      "coding": { "name": "Coding", "line": "Changes your code, or runs Claude Code and Codex for you." },
+      "files": { "name": "Files", "line": "Reads and makes documents, spreadsheets, slides and PDFs." },
+      "memory": { "name": "Memory", "line": "Remembers your people, preferences and projects." },
+      "helpers": { "name": "Helpers", "line": "Splits big tasks between helper agents working at once." },
+      "automations": { "name": "Automations", "line": "Runs tasks on a schedule, from a daily briefing to a weekly report." },
+      "calendar": { "name": "Calendar and to-dos", "line": "Finds free time, sends invites and keeps your to-dos." },
+      "apps": { "name": "Your apps", "line": "Works in Gmail, Drive, GitHub, Microsoft 365 and any MCP server." },
+      "messaging": { "name": "Messaging", "line": "Talk to Vixi in Telegram, WhatsApp, Slack, Discord, Signal or Teams." },
+      "voice": { "name": "Voice", "line": "Talk to Vixi and hear it answer, on your phone or computer." },
+      "images": { "name": "Images", "line": "Makes and edits images from a description." },
+      "maps": { "name": "Maps and places", "line": "Finds places, plans routes and compares options for a trip." },
+      "shopping": { "name": "Shopping", "line": "Compares prices and watches for drops. Checkout is coming." },
+      "payments": { "name": "Payments", "line": "Pays only after you approve, within limits you set." }
+    }
+  },
+  "devices": {
+    "title": "It’s on another device? Vixi gets it.",
+    "windowTitle": "Phone and Mac",
+    "ask": "I’m at the airport and my boarding pass is on my Mac at home.",
+    "askFrom": "Sent from Telegram on your phone",
+    "doneLine": "Done · found and sent",
+    "steps": "2 steps",
+    "file": "Boarding pass.pdf",
+    "fileMeta": "1 page · gate B12",
+    "card": { "title": "Found on your Mac", "rows": [["Folder", "Downloads"], ["Modified", "Yesterday, 21:14"], ["Send to", "Telegram on your phone"]], "status": "Sent to your phone" },
+    "answer": "Your boarding pass is in our Telegram chat. Gate B12, seat 14C.",
+    "composer": "Message Vixi",
+    "phone": { "app": "Vixi", "ask": "Boarding pass from my Mac?", "sent": "Sent", "input": "Message" },
+    "mac": { "window": "Boarding pass.pdf", "title": "Boarding pass", "seat": "Seat", "gate": "Gate", "status": "Found · sent to phone" },
+    "phoneCaption": "Your phone, away",
+    "macCaption": "Your Mac, at home",
+    "srSummary": "From the phone, you ask Vixi for your boarding pass. Vixi, running on your Mac at home, finds Boarding pass.pdf in Downloads and sends it to you on Telegram.",
+    "whereItRuns": "Ask from any of them.",
+    "whereLabel": "Where Vixi runs",
+    "platforms": {
+      "web": "Web",
+      "iphone": "iPhone",
+      "android": "Android",
+      "desktop": "Mac, Windows and Linux"
+    },
+    "available": "Available",
+    "soon": "Coming soon",
+    "download": "Download",
+    "yourApps": "Works with your apps.",
+    "appsLabel": "Some of the apps Vixi works with",
+    "apps": {
+      "gmail": "Gmail",
+      "calendar": "Google Calendar",
+      "drive": "Google Drive",
+      "slack": "Slack",
+      "github": "GitHub",
+      "whatsapp": "WhatsApp",
+      "telegram": "Telegram",
+      "claude": "Claude Code",
+      "codex": "Codex",
+      "terminal": "Terminal",
+      "browser": "Browser"
+    },
+    "allIntegrations": "All integrations"
+  }
+}

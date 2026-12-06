@@ -1,0 +1,68 @@
+/* Home page, first four sections: hero reel, the "What Vixi does" gallery, the devices demo. */
+
+/* ---------- Hero reel ---------- */
+.reel { position: relative; display: flex; flex-direction: column; height: 580px; border-radius: 28px; background: var(--float); box-shadow: var(--e-2); overflow: hidden; }
+[data-theme="dark"] .reel { background: var(--mist); }
+@media (max-width: 639.98px) { .reel { height: 600px; } }
+.reel-seg { position: relative; flex: 1; height: 3px; border-radius: 999px; background: var(--hover); overflow: hidden; }
+.reel-seg > span { position: absolute; inset: 0; background: var(--ink); transform-origin: left; transform: scaleX(0); }
+.reel-seg[data-state="done"] > span { transform: scaleX(1); }
+.reel-seg[data-state="run"] > span { animation: reel-fill var(--reel-dur, 8000ms) linear forwards; }
+.reel[data-paused="true"] .reel-seg[data-state="run"] > span { animation-play-state: paused; }
+@keyframes reel-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Scene parts appear on a schedule (CSS delays), so the scene needs no per-frame JS. */
+.reel-scene { animation: reel-in 0.36s var(--ease-vixi) both; }
+@keyframes reel-in { from { opacity: 0; transform: translate3d(0, 8px, 0); } }
+.reel-at { animation: reel-in 0.45s var(--ease-vixi) both; animation-delay: var(--at, 0ms); }
+.reel[data-paused="true"] .reel-at, .reel[data-paused="true"] .reel-scene, .reel[data-paused="true"] .reel-spin { animation-play-state: paused; }
+.reel-spin { animation: reel-spin-out 0.01s linear both; animation-delay: var(--done, 0ms); }
+@keyframes reel-spin-out { to { opacity: 0; } }
+.reel-check { opacity: 0; animation: reel-check-in 0.3s var(--ease-vixi) both; animation-delay: var(--done, 0ms); }
+@keyframes reel-check-in { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+.reel-dot { display: inline-block; width: 12px; height: 12px; border-radius: 999px; border: 1.6px solid color-mix(in oklab, var(--muted) 40%, transparent); border-top-color: var(--ink); animation: reel-rot 0.8s linear infinite; }
+@keyframes reel-rot { to { transform: rotate(360deg); } }
+
+/* Reduced motion: every scene shows its finished state. */
+.reel[data-still] .reel-at, .reel[data-still] .reel-scene { animation: none; }
+.reel[data-still] .reel-spin { display: none; }
+.reel[data-still] .reel-check { opacity: 1; animation: none; }
+
+/* ---------- "What Vixi does" gallery ---------- */
+.ev-row {
+  --inset: max(var(--gutter), calc((100% - 1200px) / 2));
+  padding-inline: var(--inset); scroll-padding-inline: var(--inset);
+  padding-block-start: 12px; margin-block-start: -12px;
+}
+.ev-card { height: 440px; padding: 26px; border-radius: 28px; background: var(--mist); transition: transform 0.5s var(--ease-vixi), box-shadow 0.5s var(--ease-vixi); }
+@media (min-width: 640px) { .ev-card { height: 452px; padding: 30px; } }
+[data-theme="dark"] .ev-card { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--line) 70%, transparent); }
+@media (hover: hover) { .ev:hover .ev-card { transform: translate3d(0, -4px, 0); } }
+.ev-surface { padding: 18px; border-radius: 20px; background: var(--paper); box-shadow: 0 1px 2px rgb(11 11 16 / 0.04), 0 14px 36px -18px rgb(11 11 16 / 0.2); }
+[data-theme="dark"] .ev-surface { background: var(--cloud); box-shadow: inset 0 0 0 1px var(--line), 0 18px 40px -20px rgb(0 0 0 / 0.8); }
+.ev-inset { box-shadow: inset 0 0 0 1px var(--line); }
+.ev-track { background: color-mix(in oklab, var(--mist) 70%, transparent); }
+[data-theme="dark"] .ev-track { background: color-mix(in oklab, var(--ink) 4%, var(--cloud)); }
+.ev-busy { background: color-mix(in oklab, var(--muted) 14%, transparent); }
+.ev-focus { background: color-mix(in oklab, var(--iris) 11%, transparent); box-shadow: inset 2px 0 0 color-mix(in oklab, var(--iris) 80%, transparent); color: var(--iris-ink); }
+[data-theme="dark"] .ev-focus { background: color-mix(in oklab, var(--iris) 18%, transparent); color: var(--iris); }
+
+.ev-surface, .ev-step, .ev-grow, .ev-done { transition: opacity 0.5s cubic-bezier(0.25, 0.6, 0.3, 1), transform 0.6s var(--ease-vixi); }
+.ev-surface { transition-delay: 0.1s; }
+.ev-step { transition-delay: calc(0.42s + var(--i, 0) * 90ms); }
+.ev-grow { transform-origin: left; transition-delay: calc(0.45s + var(--i, 0) * 70ms); }
+.ev-done { transition-delay: 0.9s; }
+.ev-check path { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 0.45s var(--ease-vixi) 1.05s; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .ev:not(.is-in) .ev-surface { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.985); }
+  .js .ev:not(.is-in) .ev-step { opacity: 0; transform: translate3d(0, 6px, 0); }
+  .js .ev:not(.is-in) .ev-grow { transform: scaleX(0); }
+  .js .ev:not(.is-in) .ev-done { opacity: 0; }
+  .js .ev:not(.is-in) .ev-check path { stroke-dashoffset: 1; }
+}
+
+/* ---------- Devices demo ---------- */
+.dv-relay { background-image: linear-gradient(to right, color-mix(in oklab, var(--muted) 45%, transparent) 50%, transparent 0); background-size: 8px 1px; height: 1px; }
+.dv-phone { border-radius: 30px; box-shadow: inset 0 0 0 3px var(--ink), var(--e-2); background: var(--paper); }
+.dv-laptop { border-radius: 14px 14px 4px 4px; box-shadow: inset 0 0 0 5px var(--ink); background: var(--paper); }
+.dv-base { height: 10px; border-radius: 0 0 14px 14px; background: color-mix(in oklab, var(--muted) 35%, var(--mist)); }
