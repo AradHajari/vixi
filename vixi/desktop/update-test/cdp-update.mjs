@@ -4,6 +4,10 @@
 //
 //   node vixi/desktop/update-test/cdp-update.mjs --port 9333 --expect 0.23.7 [--check-only]
 //
+// On a developer Mac, start the app with a throwaway profile and no keychain access:
+//   Vixi --remote-debugging-port=9333 --use-mock-keychain --password-store=basic --user-data-dir=<tmp>
+// (and HERMES_HOME=<tmp>), or Chromium's safe storage asks for the login keychain password.
+//
 // Exits 0 once the app has accepted the update and handed off to the installer; the caller then
 // watches the install itself (new version on disk, the app running again).
 import { parseArgs } from 'node:util'

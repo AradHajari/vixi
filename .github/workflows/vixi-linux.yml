@@ -217,8 +217,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          MATRIX_LABEL="${{ matrix.target.label }}"
-          feed=apps/desktop/release/stable-linux$([ "${MATRIX_LABEL##*-}" = arm64 ] && echo -arm64).yml
+          feed=apps/desktop/release/stable-linux${{ matrix.target.label == 'linux-arm64' && '-arm64' || '' }}.yml
           test -f "$feed" || { echo "::error::no updater feed $feed"; exit 1; }
           cat "$feed"
           grep -q "^version: $VIXI_VERSION\$" "$feed"
