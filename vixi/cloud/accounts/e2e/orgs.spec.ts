@@ -13,6 +13,9 @@ const run = Date.now().toString(36);
 const PASSWORD = "correct horse battery staple";
 const DOMAIN = `acme-${run}.test`;
 const IDP = process.env.E2E_MOCK_IDP_URL ?? "http://localhost:9400";
+// s6's tools live in /command, which is not on `docker exec`'s PATH (docker/hermes-exec-shim.sh). A bare name
+// fails to start, which made the "cannot loosen it" check below pass for the wrong reason.
+const S6_SETUIDGID = "/command/s6-setuidgid";
 const owner = { name: "Olivia Owner", email: `owner@${DOMAIN}` };
 const alice = { name: "Alice Member", email: `alice@${DOMAIN}` };
 const carol = { email: `carol@${DOMAIN}`, name: "Carol SSO" };
@@ -103,7 +106,7 @@ test("guardrails and a team skill reach the member's agent", async ({ browser })
   );
   // Upstream's own loaders, as the agent's user, see the pinned policy and the team skill.
   const check = execIn(container.name, [
-    "s6-setuidgid",
+    S6_SETUIDGID,
     "hermes",
     "/opt/hermes/.venv/bin/python3",
     "-c",
@@ -121,7 +124,7 @@ test("guardrails and a team skill reach the member's agent", async ({ browser })
   expect(seen.off).toContain("terminal");
   await waitFor("team skill on the shared volume", () => execIn(container.name, ["test", "-f", `/opt/vixi/team/skills/${skill}/SKILL.md`]).ok, 120_000);
   const skills = execIn(container.name, [
-    "s6-setuidgid",
+    S6_SETUIDGID,
     "hermes",
     "/opt/hermes/.venv/bin/python3",
     "-c",
@@ -129,7 +132,9 @@ test("guardrails and a team skill reach the member's agent", async ({ browser })
   ]);
   expect(skills.out).toContain(skill);
   // The member's agent cannot loosen it.
-  expect(execIn(container.name, ["s6-setuidgid", "hermes", "sh", "-c", "echo x >> /etc/hermes/config.yaml"]).ok).toBe(false);
+  const loosen = execIn(container.name, [S6_SETUIDGID, "hermes", "sh", "-c", "echo x >> /etc/hermes/config.yaml"]);
+  expect(loosen.ok).toBe(false);
+  expect(loosen.out).toMatch(/Permission denied/);
 });
 
 test("single sign-on: connect the mock IdP, verify the domain, and sign in with it", async ({ browser }) => {

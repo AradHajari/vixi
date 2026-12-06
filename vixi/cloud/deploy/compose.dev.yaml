@@ -11,18 +11,19 @@
 # - Mail goes to the accounts-web log (no RESEND_API_KEY).
 # - Diagnostics bundles go to a local S3 (dev-s3); Telegram "Create with QR" talks to telegram-mock.
 # - App connections offer a "Mock App" backed by mock-oauth (an OAuth provider and API in memory,
-#   ./mock-oauth/server.mjs); the browser reaches its consent page on http://127.0.0.1:9400.
+#   ./mock-oauth/server.mjs); the browser reaches its consent page on http://127.0.0.1:9401 (9400 is
+#   compose.sso-dev.yaml's mock identity provider, so both overlays run together).
 
 services:
   mock-oauth:
     image: node:26-alpine
     command: ["node", "/srv/server.mjs"]
     environment:
-      PORT: "9400"
+      PORT: "9401"
       MOCK_CLIENT_ID: vixi-dev
       MOCK_CLIENT_SECRET: vixi-dev-secret
     ports:
-      - "127.0.0.1:9400:9400"
+      - "127.0.0.1:9401:9401"
     volumes:
       - ./mock-oauth/server.mjs:/srv/server.mjs:ro
     networks: [edge]
@@ -32,8 +33,8 @@ services:
 
   accounts-web:
     environment:
-      CONNECTORS_MOCK_URL: http://mock-oauth:9400
-      CONNECTORS_MOCK_PUBLIC_URL: http://127.0.0.1:9400
+      CONNECTORS_MOCK_URL: http://mock-oauth:9401
+      CONNECTORS_MOCK_PUBLIC_URL: http://127.0.0.1:9401
       CONNECTORS_MOCK_CLIENT_ID: vixi-dev
       CONNECTORS_MOCK_CLIENT_SECRET: vixi-dev-secret
       R2_ENDPOINT: http://dev-s3:4566
