@@ -63,6 +63,10 @@ const webSchema = sharedSchema.extend({
   APNS_ENVIRONMENT: z.enum(["production", "sandbox"]).default("production"),
   /** FCM HTTP v1: the Firebase service account JSON. Off unless set. */
   FCM_SERVICE_ACCOUNT_JSON: optional,
+  /** Admin console (/admin): exact emails, comma-separated. Empty: nobody. */
+  VIXI_ADMIN_EMAILS: optional,
+  /** The provisioner's internal ops API (src/provisioner/ops-api.ts). */
+  VIXI_OPS_URL: z.string().url().default("http://provisioner:8090"),
 });
 
 const provisionerSchema = sharedSchema.extend({
@@ -79,6 +83,8 @@ const provisionerSchema = sharedSchema.extend({
   VIXI_AGENT_CPUS: z.coerce.number().positive().default(1),
   VIXI_AGENT_PIDS_LIMIT: z.coerce.number().int().positive().default(512),
   VIXI_AGENT_PORT: z.coerce.number().int().positive().default(9120),
+  /** Port of the internal ops API the admin console calls (internal networks only). */
+  VIXI_OPS_PORT: z.coerce.number().int().positive().default(8090),
   /** Traefik settings for agent routers. */
   VIXI_TRAEFIK_ENTRYPOINT: z.string().default("websecure"),
   VIXI_TRAEFIK_CERTRESOLVER: optional,

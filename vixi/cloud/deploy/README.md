@@ -232,6 +232,50 @@ a stopped target going down and back with webhook and Telegram alerts (to a test
 `dev-monitor/alerts.env`), history across a monitor restart, the dev certificate's expiry, and the
 canary waking a stopped agent.
 
+## Admin console
+
+`https://app.<domain>/admin` is the operator console, in the accounts service:
+
+- **Health**: database, LiteLLM, Sablier and the provisioner (and Docker through it), job queue
+  depths, users per plan, agents per status.
+- **Users**: search by email, name, user id or agent slug; plan, verified, joined, agent and its
+  status, model spend today.
+- **Instances**: every agent; one agent's container state, CPU, memory, network, process count, the
+  last 100–1000 log lines, and **Wake**, **Sleep** and **Restart**.
+- **Plans**: the catalog as in effect (`VIXI_PLAN_DAILY_USD` and `VIXI_PLAN_MODELS` applied) with
+  users per plan.
+- **Model spend**: LiteLLM spend per user key, today (since the 00:00 UTC budget reset) and in
+  total.
+- **Diagnostics**: reports users sent, each at `/admin/diagnostics/<id>` (the `viewUrl` the
+  upload API returns) with the bundle's files rendered and a download link.
+- **Audit**: audit events, filtered by user (email or id) and action prefix.
+
+Access: set `VIXI_ADMIN_EMAILS` in `.env` to the exact account emails allowed in, comma-separated,
+then `docker compose up -d accounts-web`. The account must have a verified email. Anyone else,
+signed in, gets a 404 (pages and `/api/admin/*`); signed out, the sign-in page. Empty (the default)
+lets nobody in.
+
+Every wake, sleep and restart, and every diagnostics view or download, writes an `audit_event`
+(`admin.instance.*`, `admin.diagnostics.*`) against the user it touched, with the admin's id and
+email in `data`. Admin actions are `POST`s that must come from the console's own origin.
+
+Docker operations go through the provisioner's ops API (`src/provisioner/ops-api.ts`) on
+`provisioner:8090`: internal networks only (no published port, no Traefik labels), authorized by a
+bearer derived from `VIXI_ENCRYPTION_KEY` (nothing new to configure), and it acts only on containers
+labelled `vixi.managed=true` and named `vixi-agent-*`. The web service still has no Docker socket.
+**Wake** goes through Sablier exactly like a visit; **Sleep** stops the container, and Sablier leaves
+it stopped until the next visit or wake.
+
+Tests: `pnpm vitest run --project unit tests/unit/admin.test.ts tests/unit/ops-api.test.ts
+tests/unit/usage-meter.test.ts`, `TEST_DATABASE_URL=… pnpm vitest run --project integration
+tests/integration/admin.test.ts`, and on the local stack (with `VIXI_ADMIN_EMAILS=admin-e2e@example.com`
+in `.env`, and diagnostics storage configured for the last test) `pnpm exec playwright test
+e2e/admin.spec.ts`.
+
+The signed-in home page also shows each user their **allowance meter**: today's model spend against
+the plan's daily allowance, read from LiteLLM with the user's own key, and when it resets (00:00
+UTC). If LiteLLM is unreachable it says usage isn't available; the allowance still applies.
+
 ## Upgrade
 
 ```sh

@@ -8,6 +8,8 @@ Every Vixi piece builds against this file. If you change an interface, change it
 |---|---|---|
 | `tavix.dev`, `www.tavix.dev` | `vixi/site` | Marketing site, pricing, downloads, docs, legal |
 | `app.tavix.dev` | `vixi/cloud/accounts` | Sign in/up, account, billing, devices, OIDC issuer, Vixi API. "Open Vixi" sends the user to their agent |
+| `app.tavix.dev/admin` | `vixi/cloud/accounts` | Operator console (health, users, instances, plans, model spend, diagnostics at `/admin/diagnostics/<id>`, audit). Only verified accounts whose email is in `VIXI_ADMIN_EMAILS`; everyone else gets a 404. See vixi/cloud/deploy/README.md "Admin console" |
+| internal only | `vixi/cloud/accounts` provisioner, `provisioner:8090` | Ops API for the admin console (`src/provisioner/ops-api.ts`): `GET /ops/health`, `GET /ops/agents/<container>`, `GET /ops/agents/<container>/logs?tail=N`, `POST /ops/agents/<container>/restart\|stop`. Bearer derived from `VIXI_ENCRYPTION_KEY` (`src/lib/ops-token.ts`); agent containers only |
 | `<slug>.agents.tavix.dev` | One agent container per user, via the edge | Upstream gateway with the webapp enabled. Its UI is the Vixi web app |
 | `models.tavix.dev` | `vixi/cloud` LiteLLM | Public OpenAI-compatible endpoint (`/v1`), virtual keys only; the master key is never exposed. Cloud agents use the internal address |
 | internal only | `vixi/cloud` LiteLLM | The same proxy on the internal network: cloud agents call it with their per-user virtual key |
@@ -69,6 +71,8 @@ Session cookie, or a `Bearer` OAuth access token from the issuer, unless marked 
 | POST | `/api/internal/push` | **Instance token auth.** `{ title, body, url?, category? }`; sends to the owner's devices. `url` (an agent URL, an agent path such as `/sessions/42`, or a `vixi://` link) is delivered as a top-level custom key `url` in the APNs payload and in the FCM `data` map; the apps open it on tap |
 | GET | `/api/internal/usage` | **Instance token auth.** Plan allowance and spend for the owner |
 | POST | `/api/stripe/webhook` | Stripe signature auth |
+| POST | `/api/admin/instances/:slug/wake\|sleep\|restart` | **Admin session only** (`VIXI_ADMIN_EMAILS`, same origin; others 404). `wake` → `{ ok, ready }`, others `{ ok }`. Audited (`admin.instance.<action>`) |
+| GET | `/api/admin/diagnostics/:id/download` | **Admin session only.** The bundle as uploaded (`application/gzip`). Audited (`admin.diagnostics.downloaded`) |
 
 ## Deep links
 
