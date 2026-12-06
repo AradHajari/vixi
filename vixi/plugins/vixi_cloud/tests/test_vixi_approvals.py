@@ -173,6 +173,43 @@ class TestApprovalEndToEnd:
         fake.answer(0, "deny")
         agent.join(10)
 
+    @pytest.mark.parametrize("high_risk, risk", [(True, "high"), (False, "normal")])
+    def test_plugin_consent_risk_reaches_the_phone(self, ap, hooks, monkeypatch, high_risk, risk):
+        """A payment or store change (``ctx.request_consent(high_risk=True)``) through upstream's real
+        per-call consent prompt in a gateway session: only the app may approve it (hold, then Face ID)."""
+        from approval import gate
+        from approval import context as approval_context
+        from approval.context import set_current_session_key
+        from hermes_cli.plugins import PluginManager
+        from hermes_cli.plugins_context import PluginContext
+        from hermes_cli.plugins_manifest import PluginManifest
+
+        session_key = f"agent:main:webapp:consent-{risk}"
+        monkeypatch.setenv("HERMES_GATEWAY_SESSION", "1")
+        monkeypatch.setattr(approval_context, "_get_approval_config", lambda: {"mode": "manual", "timeout": 60})
+        gate.register_gateway_notify(session_key, lambda _data: None)
+        ctx = PluginContext(PluginManifest(name="vixi-payments", source="bundled", path="/x"), PluginManager())
+        fake = FakeVixi()
+        install(hooks, phone_approvals(ap, fake))
+        result: dict = {}
+
+        def run() -> None:
+            set_current_session_key(session_key)
+            result["approved"] = ctx.request_consent("Pay $42.00 at shop.test", "Order 1001",
+                                                     title="Approve this purchase?", high_risk=high_risk)
+
+        agent = threading.Thread(target=run, daemon=True)
+        agent.start()
+        try:
+            fake.wait_created()
+            assert fake.created[0]["risk"] == risk
+            assert fake.created[0]["body"] == "Pay $42.00 at shop.test"
+            fake.answer(0, "once")
+            agent.join(10)
+        finally:
+            gate.unregister_gateway_notify(session_key)
+        assert result["approved"] is True
+
     def test_secrets_never_leave_the_machine(self, ap, hooks):
         fake = FakeVixi()
         install(hooks, phone_approvals(ap, fake))

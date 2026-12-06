@@ -198,8 +198,9 @@ def find_approval(session_key: str, prompt: str, taken: set[str]) -> Optional[Lo
         return LocalApproval(
             session_key=session_key, request_id=request_id, command=_redacted(command),
             description=_redacted(str(data.get("description") or "")),
-            # Smart mode's own reviewer judged it dangerous and the owner is overriding: only in the app.
-            risk="high" if data.get("smart_denied") else "normal")
+            # Smart mode's own reviewer judged it dangerous and the owner is overriding, or a plugin's
+            # consent (``ctx.request_consent(high_risk=True)``: a payment, a store change): only in the app.
+            risk="high" if data.get("smart_denied") or data.get("high_risk") else "normal")
     return None
 
 

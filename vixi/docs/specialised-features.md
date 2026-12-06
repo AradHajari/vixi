@@ -29,8 +29,9 @@ before a vault card fill. Upstream's documented plugin route is a `pre_tool_call
   your approval");
 - declines in cron and unattended runs.
 
-Mobile biometric approval: no high-risk (hold + Face ID) approval path exists on main yet. When it
-lands, `ctx.request_consent` is the one place to mark these prompts high-risk.
+Both ask with `high_risk=True`. On the phone (Vixi Cloud's phone approvals) a high-risk request has no
+Approve on its notification: the owner opens it in the app, holds Approve, then confirms with Face ID,
+fingerprint or the passcode. Deny works from the notification.
 
 ## Sandbox runs
 

@@ -37,3 +37,12 @@ def test_unattended_declines(ctx, monkeypatch):
 
     monkeypatch.setattr(approval_ctx, "_is_single_query_approval_context", lambda: True)
     assert ctx.request_consent("Pay $5", "") is False
+
+
+def test_high_risk_is_passed_to_the_prompt(ctx, monkeypatch):
+    """Payments and store changes mark their prompt high-risk; ordinary consents leave it out."""
+    seen = []
+    monkeypatch.setattr(prompt_mod, "request_elicitation_consent",
+                        lambda message, description, **kwargs: seen.append(kwargs) or "accept")
+    assert ctx.request_consent("Pay $5", "", high_risk=True) is True
+    assert seen[0]["high_risk"] is True

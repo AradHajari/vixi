@@ -188,3 +188,16 @@ class TestRegistration:
         ctx = ctx_cls()
         plugin.register(ctx)
         assert sorted(manifest["provides_tools"]) == sorted(ctx.tools)
+
+
+def test_store_changes_ask_as_high_risk(plugin):
+    """A store change is approved on the phone only with a hold and Face ID (``high_risk``)."""
+    asked = []
+
+    class Ctx:
+        def request_consent(self, message, description, **kwargs):
+            asked.append(kwargs)
+            return True
+
+    assert plugin.ask_owner(Ctx())("Refund order 1001", "Sends the customer $20.00") is True
+    assert asked == [{"title": "Approve this store change?", "high_risk": True}]

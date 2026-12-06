@@ -101,10 +101,11 @@ otherwise the page says how to turn it on.
 - **Network tokens and Shared Payment Tokens (legacy "network_token" route).** They are a Stripe
   preview API and need a hosted control plane holding the Stripe customer. That fits Vixi Cloud's
   accounts service better than an agent plugin.
-- **Biometric (Face ID) approval of payments.** The mobile app shows the gateway's approval card, but
-  no high-risk (hold + Face ID) approval path exists yet (see `vixi/mobile/README.md`). When it lands,
-  `ctx.request_consent` is the one place to mark these prompts high-risk.
 - **Refunds.** Refunds go through the merchant. Vixi holds no money.
+
+Purchases ask with `high_risk=True`. On the phone ("Phone approvals" in `vixi/CONTRACT.md`) such a
+request has no Approve on its notification: the owner opens it, holds Approve, then confirms with Face
+ID, fingerprint or the passcode. Deny works anywhere.
 
 `ctx.request_consent` is a small Vixi addition to the plugin API (`vixi/UPSTREAM-EDITS.md`) over
 upstream's `request_elicitation_consent`, the only prompt that never auto-approves. The integration

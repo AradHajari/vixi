@@ -482,15 +482,18 @@ class PluginContext(PluginCapabilityCtxMixin, PluginIdleTaskCtxMixin):
         from hermes_cli.plugin_choices import ask_choice
         return ask_choice(question, choices)
 
-    def request_consent(self, message: str, description: str = "", *, title: str = "Confirm this action?") -> bool:
+    def request_consent(self, message: str, description: str = "", *, title: str = "Confirm this action?",
+                        high_risk: bool = False) -> bool:
         """Vixi: from a tool handler, ask the session's user to approve one action, through the
         surface that owns the session (CLI/TUI panel, desktop/web/mobile approval card, messaging
         approval). Approve-once or deny only; YOLO, ``approvals.mode: off`` and "always" never
         answer it, and an unattended run (cron, ``-q``) declines. True only on an explicit approve
-        (vixi/UPSTREAM-EDITS.md)."""
+        (vixi/UPSTREAM-EDITS.md). ``high_risk`` (money, deletion, anything customer-facing) makes a
+        remote approver ask for more than a tap: the phone wants a hold, then Face ID or a passcode."""
         from approval.prompt import request_elicitation_consent
+        kwargs: dict[str, Any] = {"high_risk": True} if high_risk else {}
         return request_elicitation_consent(message, description, title=title,
-                                           surface=f"plugin-consent/{self.plugin_id}") == "accept"
+                                           surface=f"plugin-consent/{self.plugin_id}", **kwargs) == "accept"
 
     def _gateway_injection_allowed(self) -> bool:
         """Return whether this plugin may trigger gateway session turns (read from the plugin's

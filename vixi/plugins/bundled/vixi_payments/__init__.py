@@ -50,7 +50,7 @@ def _ledger() -> Ledger:
 def ask_user(ctx: Any):
     """The purchase approver: the plugin API's per-call consent prompt (``ctx.request_consent``)."""
     return lambda message, description: ctx.request_consent(message, description,
-                                                            title="Approve this purchase?")
+                                                            title="Approve this purchase?", high_risk=True)
 
 
 def _duffel_token() -> str:
