@@ -1,13 +1,24 @@
 import { Capacitor } from '@capacitor/core'
 import { Device } from '@capacitor/device'
 import { PushNotifications } from '@capacitor/push-notifications'
+import { VixiShell } from '../native/vixi-shell'
 import type { VixiApi } from './api'
 import { loadSettings, updateSettings } from './settings'
 
 export type PushPermission = 'granted' | 'denied' | 'prompt' | 'unavailable'
 
+let supported: Promise<boolean> | undefined
+
+/** Whether this build can receive push at all (Android needs Firebase config). */
+function pushSupported(): Promise<boolean> {
+  supported ??= Capacitor.isNativePlatform()
+    ? VixiShell.pushSupported().then((r) => r.supported, () => false)
+    : Promise.resolve(false)
+  return supported
+}
+
 export async function pushPermission(): Promise<PushPermission> {
-  if (!Capacitor.isNativePlatform()) return 'unavailable'
+  if (!(await pushSupported())) return 'unavailable'
   try {
     const { receive } = await PushNotifications.checkPermissions()
     return receive === 'granted' ? 'granted' : receive === 'denied' ? 'denied' : 'prompt'
@@ -17,7 +28,7 @@ export async function pushPermission(): Promise<PushPermission> {
 }
 
 export async function requestPushPermission(): Promise<PushPermission> {
-  if (!Capacitor.isNativePlatform()) return 'unavailable'
+  if (!(await pushSupported())) return 'unavailable'
   const { receive } = await PushNotifications.requestPermissions()
   return receive === 'granted' ? 'granted' : 'denied'
 }
@@ -71,5 +82,5 @@ export async function unregisterPush(api: VixiApi): Promise<void> {
   const settings = await loadSettings()
   if (settings.pushDeviceId) await api.unregisterPush(settings.pushDeviceId).catch(() => undefined)
   await updateSettings({ pushDeviceId: null, pushToken: null })
-  if (Capacitor.isNativePlatform()) await PushNotifications.unregister().catch(() => undefined)
+  if (await pushSupported()) await PushNotifications.unregister().catch(() => undefined)
 }

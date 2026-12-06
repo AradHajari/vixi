@@ -264,6 +264,7 @@ export class Bootstrap {
       email: settings.email,
       pushEnabled: permission === 'granted' && !!settings.pushDeviceId,
       pushBlocked: permission === 'denied' || permission === 'unavailable',
+      pushUnavailable: permission === 'unavailable',
       lockAvailable: bio.available,
       lockEnabled: settings.lockEnabled,
       lockLabel: bio.available ? bio.label : 'Face ID or fingerprint',

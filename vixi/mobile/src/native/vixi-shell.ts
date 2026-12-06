@@ -14,6 +14,8 @@ import type { SharePayload } from '../core/deeplink'
  * - share intake: content shared to Vixi from other apps, held until a page consumes it.
  * - `setChrome`: the colour behind the system bars, matched to the page.
  * - `setPrivacyScreen`: hide the app's content in the app switcher when the app lock is on.
+ * - `pushSupported`: false on an Android build without Firebase config (google-services.json),
+ *   where the push plugin would throw.
  */
 export interface VixiShellPlugin {
   authenticate(options: { url: string; callbackScheme: string }): Promise<{ url: string }>
@@ -26,6 +28,7 @@ export interface VixiShellPlugin {
   setPendingShare(options: { share: SharePayload }): Promise<void>
   setChrome(options: { color: string; dark: boolean }): Promise<void>
   setPrivacyScreen(options: { enabled: boolean }): Promise<void>
+  pushSupported(): Promise<{ supported: boolean }>
   addListener(event: 'share', listener: () => void): Promise<PluginListenerHandle>
 }
 

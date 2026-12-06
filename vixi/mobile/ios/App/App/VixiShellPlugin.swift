@@ -16,7 +16,8 @@ public class VixiShellPlugin: CAPPlugin, CAPBridgedPlugin, ASWebAuthenticationPr
         CAPPluginMethod(name: "takePendingShare", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "setPendingShare", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "setChrome", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "setPrivacyScreen", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "setPrivacyScreen", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "pushSupported", returnType: CAPPluginReturnPromise)
     ]
 
     private var authSession: ASWebAuthenticationSession?
@@ -167,6 +168,11 @@ public class VixiShellPlugin: CAPPlugin, CAPBridgedPlugin, ASWebAuthenticationPr
             self.privacyEnabled = call.getBool("enabled") ?? false
         }
         call.resolve()
+    }
+
+    /// APNs needs no extra config file, unlike FCM on Android.
+    @objc func pushSupported(_ call: CAPPluginCall) {
+        call.resolve(["supported": true])
     }
 
     /// With the app lock on, cover the content before iOS takes the app-switcher snapshot.

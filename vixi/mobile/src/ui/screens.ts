@@ -23,6 +23,8 @@ export interface SettingsView {
   email: string | null
   pushEnabled: boolean
   pushBlocked: boolean
+  /** This build cannot receive notifications (Android without Firebase config). */
+  pushUnavailable: boolean
   lockAvailable: boolean
   lockEnabled: boolean
   lockLabel: string
@@ -204,7 +206,11 @@ export function render(view: View, a: Actions): HTMLElement {
             { class: 'list' },
             toggle(
               'Notifications',
-              s.pushBlocked ? 'Turned off in system settings' : 'Approvals, questions and finished tasks',
+              s.pushUnavailable
+                ? 'Not available in this build'
+                : s.pushBlocked
+                  ? 'Turned off in system settings'
+                  : 'Approvals, questions and finished tasks',
               s.pushEnabled,
               s.pushBlocked,
               a.togglePush,
