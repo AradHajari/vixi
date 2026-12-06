@@ -13,7 +13,7 @@ import {
   providerTitle,
   sortProviders
 } from '@/components/onboarding'
-import { connectedAccountEmail } from '@/components/onboarding/providers'
+import { connectedAccountEmail, providerSubtitle } from '@/components/onboarding/providers'
 import { Button } from '@/components/ui/button'
 import { RowButton } from '@/components/ui/row-button'
 import { SearchField } from '@/components/ui/search-field'
@@ -552,7 +552,7 @@ function ConnectedProviderRow({
             <p className="mt-0.5 truncate text-xs font-medium text-foreground/85">{connectedEmail}</p>
           ) : null}
           <p className="mt-1 text-xs leading-5 text-muted-foreground">
-            {provider.subtitle || t.onboarding.flowSubtitles[provider.flow]}
+            {providerSubtitle(provider, t)}
           </p>
           {showHint && (
             <p className="mt-0.5 text-[0.68rem] leading-5 text-muted-foreground/70">{hint}</p>

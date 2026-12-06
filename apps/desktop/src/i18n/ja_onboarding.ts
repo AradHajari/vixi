@@ -15,7 +15,7 @@ export const jaOnboarding: TranslationOverrides['onboarding'] = {
   chooseLater: '後でプロバイダーを選択します',
   recommended: '推奨',
   connected: '接続済み',
-  featuredPitch: 'Vixi アカウントでサインインして Vixi のモデルを使う',
+  featuredPitch: 'Vixi アカウント：無料プラン付き。有料プランならさらに多くのモデルを使えます',
   fireworksPitch: '直接モデル API — Fireworks がホストする最先端モデル',
   localModelsTitle: 'モデルをローカルで実行',
   localModelsPitch: 'アカウント不要——モデルをダウンロードしてこのマシンで実行',
