@@ -65,7 +65,7 @@ def test_new_session_waits_for_the_restarted_owner_and_says_so_once(owner, capsy
     sid = CLIInitMixin._new_session_id(_host(store), None)
     assert sid == "local-after-restart" and client.creates == 3
     err = capsys.readouterr().err
-    assert err.count("Hermes is restarting") == 1
+    assert err.count("Vixi is restarting") == 1
     assert "runtime_draining" not in err
 
 
@@ -75,7 +75,7 @@ def test_a_final_refusal_is_still_raised_at_once(owner, capsys):
     client.reason = "invalid_params"
     with pytest.raises(GatewayRPCError, match="invalid_params"):
         CLIInitMixin._new_session_id(_host(store), None)
-    assert client.creates == 1 and "Hermes is restarting" not in capsys.readouterr().err
+    assert client.creates == 1 and "Vixi is restarting" not in capsys.readouterr().err
 
 
 def test_the_wait_is_bounded_and_ctrl_c_stops_it():

@@ -14,6 +14,8 @@ import os
 import sys
 from typing import Callable
 
+from hermes_cli._parser import HermesArgumentParser
+
 #: Deprecation notices, printed once the server is ready (on a terminal's stderr, never for a backend an app
 #: starts for itself) and in --help. The one place to change their wording; the docs and the dashboard's banner
 #: say the same.
@@ -85,7 +87,8 @@ def build_serve_parser(
     *, cmd_dashboard: Callable, add_help: bool = True, exit_on_error: bool = True,
 ) -> argparse.ArgumentParser:
     """Build the standalone parser used by the lean ``serve`` dispatch path."""
-    parser = argparse.ArgumentParser(
+    # Vixi brand layer (vixi/UPSTREAM-EDITS.md): the class whose `--help` is branded, as on the full tree.
+    parser = HermesArgumentParser(
         prog="hermes serve",
         description="Run the Hermes backend server - the JSON-RPC/WebSocket gateway the "
             "desktop app and remote clients connect to. Headless: it never opens "
