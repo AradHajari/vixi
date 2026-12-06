@@ -180,6 +180,9 @@ _BOOTSTRAP_FILES = {"scripts/install.sh", "setup-hermes.sh"}
 # Windows desktop-update hand-off (scripts/desktop-update/windows.ps1 + the
 # Electron side that launches it) and the pytest files that spawn it.
 # tests/_fixtures/ holds the conftest's platform gating, so it re-arms the lane too.
+# Vixi (vixi/UPSTREAM-EDITS.md): the brand build plugins the web, TUI and Desktop builds load, and the
+# copy rules and assets they read, are part of every build an update runs.
+_VIXI_BUILD_PLUGINS = ("vixi/desktop/", "vixi/tui/", "vixi/web/", "vixi/brand/")
 _DESKTOP_UPDATER_PATHS = ("scripts/desktop-update/", "tests/_fixtures/")
 _DESKTOP_UPDATER_TEST_PREFIX = "tests/scripts/desktop_update/"
 _DESKTOP_UPDATER_FILES = {
@@ -503,6 +506,7 @@ _E2E_LANES: dict[str, tuple[str, ...]] = {
         "tests/gateway/test_native_reply_crash_recovery.py",
     ),
     "e2e_upgrade": (
+        *_VIXI_BUILD_PLUGINS,
         *_PY_TEST_HARNESS,
         *_DEP_MANIFESTS,
         "tests/e2e/core/upgrade/",
@@ -559,6 +563,7 @@ _E2E_LANES: dict[str, tuple[str, ...]] = {
         "apps/desktop/src/app/chat/composer/queue-",
     ),
     "e2e_desktop_update": (
+        *_VIXI_BUILD_PLUGINS,
         *_DESKTOP_E2E_SHARED,
         "apps/desktop/e2e/update/",
         "apps/desktop/electron/updater",

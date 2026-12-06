@@ -51,6 +51,9 @@ ALLOWLIST = {
     # hermes_cli.config is importable; it reads one display key best-effort and
     # defaults to the classic REPL on any error.
     "hermes_cli/main.py",
+    # Vixi (vixi/UPSTREAM-EDITS.md): the Vixi Cloud image's provisioning step, run once before the agent
+    # starts to write the container's config.yaml (a deploy script, like those under scripts/).
+    "vixi/cloud/images/agent/configure.py",
 }
 
 # Directories that never count (tests may build fixture configs freely).

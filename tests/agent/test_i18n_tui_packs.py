@@ -40,6 +40,9 @@ def home(tmp_path, monkeypatch):
 
 def test_tui_surface_serves_bundled_pack_under_overlay(home):
     bundled = i18n_layers.parse_locale_file(LOCALES_DIR / "de.tui.yaml")
+    # Vixi: the brand layer drops the translated Hermes taglines (copy-rules.json catalog_dropped_keys).
+    dropped = json.loads((LOCALES_DIR.parent / "vixi/brand/copy-rules.json").read_text(encoding="utf-8"))
+    bundled = {k: v for k, v in bundled.items() if k not in dropped["catalog_dropped_keys"]["values"]}
     key = min(bundled)
     served = i18n.surface_catalog("de", "tui")
     assert served[key] == bundled[key]
