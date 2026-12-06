@@ -7,6 +7,11 @@ hermesNpmLib.buildPnpmPackage {
     "scripts/build/tui.mjs"
     "scripts/build/freshness.mjs"
     "scripts/build/frontend-common.mjs"
+    # Vixi brand layer for the bundle (vixi/UPSTREAM-EDITS.md).
+    "vixi/tui"
+    "vixi/desktop"
+    "vixi/brand/copy-rules.json"
+    "vixi/brand/terminal.json"
   ];
 
   doCheck = false;

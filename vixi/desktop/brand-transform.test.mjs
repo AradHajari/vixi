@@ -4,7 +4,7 @@ import { describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 
-import { isBrandedSource, rebrandSource, rebrandText } from './brand-transform.mjs'
+import { isBrandedSource, rebrandSource, rebrandText, TUI_RULE_GROUPS } from './brand-transform.mjs'
 import { VIXI_URL_REWRITES } from './services.ts'
 
 const appDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../apps/desktop')
@@ -39,9 +39,26 @@ describe('Nous rules', () => {
   })
 })
 
+describe('terminal UI rules', () => {
+  it("say Vixi's tagline and maker where the TUI says upstream's", () => {
+    for (const [from, to] of cases.tui.renamed) assert.equal(rebrandText(from, TUI_RULE_GROUPS), to, from)
+  })
+
+  it('apply everywhere the renderer rules apply (the maker, Nous Research, is Vixi AI there)', () => {
+    for (const [from, to] of [...cases.renamed, ...cases.renderer.renamed]) {
+      if (!from.includes('Nous Research')) assert.equal(rebrandText(from, TUI_RULE_GROUPS), to, from)
+    }
+    for (const s of [...cases.kept, ...cases.renderer.kept]) assert.equal(rebrandText(s, TUI_RULE_GROUPS), s, s)
+  })
+
+  it('stay out of the desktop app', () => {
+    assert.equal(rebrandText('Messenger of the Digital Gods'), 'Messenger of the Digital Gods')
+  })
+})
+
 describe('shared rule file', () => {
   it('scopes every group', () => {
-    for (const group of ruleSet.groups) assert.ok(['all', 'renderer', 'python'].includes(group.scope), group.name)
+    for (const group of ruleSet.groups) assert.ok(['all', 'renderer', 'tui', 'python'].includes(group.scope), group.name)
   })
 
   it("points Python's docs links where the renderer's go", () => {

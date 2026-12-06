@@ -22,15 +22,18 @@ function typescript(fromDir) {
 
 // The rule set is shared with the Python backend (vixi/backend/brand.py): vixi/brand/copy-rules.json, whose
 // comments say what each group renames and keeps. The renderer applies the groups scoped 'all' and
-// 'renderer', in file order.
+// 'renderer', in file order; the terminal UI (vixi/tui/esbuild-plugin.mjs) adds the groups scoped 'tui'.
 const RULES_FILE = fileURLToPath(new URL('../brand/copy-rules.json', import.meta.url))
 const RULE_SET = JSON.parse(readFileSync(RULES_FILE, 'utf8'))
 const compile = rules => rules.map(([pattern, replacement]) => [new RegExp(pattern, 'g'), replacement])
+const groupsFor = scopes => RULE_SET.groups
+  .filter(group => scopes.includes(group.scope))
+  .map(group => ({ name: group.name, scope: group.scope, rules: compile(group.rules) }))
 
 /** The groups this transform applies, in order: `{ name, scope, rules: [RegExp, replacement][] }`. */
-export const RULE_GROUPS = RULE_SET.groups
-  .filter(group => group.scope === 'all' || group.scope === 'renderer')
-  .map(group => ({ name: group.name, scope: group.scope, rules: compile(group.rules) }))
+export const RULE_GROUPS = groupsFor(['all', 'renderer'])
+/** The terminal UI's groups: the renderer's plus its own tagline and maker rules. */
+export const TUI_RULE_GROUPS = groupsFor(['all', 'renderer', 'tui'])
 
 const rulesOf = name => RULE_GROUPS.find(group => group.name === name)?.rules ?? []
 /** Hermes → Vixi (shared with Python). */
@@ -52,14 +55,15 @@ export const URL_RULES = VIXI_URL_REWRITES.map(([from, to]) =>
     : [new RegExp(`${escapeRegExp(from)}(?![\\w.-])`, 'g'), to]
 )
 
-const QUICK = /Hermes|Nous|nousresearch\.com/
+// Fast path: text with none of these is never changed (lowercase 'hermes' for command examples, the tagline).
+const QUICK = /Hermes|Nous|nousresearch\.com|hermes|Digital Gods/
 
 /** Apply the brand rules to a piece of user-visible text. */
-export function rebrandText(text) {
+export function rebrandText(text, groups = RULE_GROUPS) {
   if (!QUICK.test(text)) return text
   let out = text
   for (const [pattern, replacement] of URL_RULES) out = out.replace(pattern, replacement)
-  for (const group of RULE_GROUPS) {
+  for (const group of groups) {
     for (const [pattern, replacement] of group.rules) out = out.replace(pattern, replacement)
   }
   return out
@@ -73,9 +77,9 @@ const ESCAPE = /(\\(?:u\{[0-9a-fA-F]+\}|u[0-9a-fA-F]{4}|x[0-9a-fA-F]{2}|[\s\S]))
  * branded on its own, so `\x41Hermes` and `\n\nHermes` read as the word Hermes, not as part of "41Hermes".
  * URLs never contain a backslash, so splitting never cuts one.
  */
-function rebrandRaw(raw) {
-  if (!raw.includes('\\')) return rebrandText(raw)
-  return raw.split(ESCAPE).map((part, i) => (i % 2 ? part : rebrandText(part))).join('')
+function rebrandRaw(raw, groups) {
+  if (!raw.includes('\\')) return rebrandText(raw, groups)
+  return raw.split(ESCAPE).map((part, i) => (i % 2 ? part : rebrandText(part, groups))).join('')
 }
 
 function isSkippedPosition(node, t) {
@@ -102,7 +106,7 @@ function isSkippedPosition(node, t) {
  * Rebrand a TS/TSX/JS source. Returns the new source, or null when nothing changed.
  * Only edits inside literal tokens, so line numbers are preserved (rules never add newlines).
  */
-export function rebrandSource(code, fileName, fromDir = process.cwd()) {
+export function rebrandSource(code, fileName, fromDir = process.cwd(), groups = RULE_GROUPS) {
   if (!QUICK.test(code)) return null
   const t = typescript(fromDir)
   const kind = /\.tsx$/.test(fileName) ? t.ScriptKind.TSX : /\.jsx$/.test(fileName) ? t.ScriptKind.JSX
@@ -138,7 +142,7 @@ export function rebrandSource(code, fileName, fromDir = process.cwd()) {
     }
     if (span && span[1] > span[0]) {
       const raw = code.slice(span[0], span[1])
-      const next = node.kind === t.SyntaxKind.JsxText ? rebrandText(raw) : rebrandRaw(raw)
+      const next = node.kind === t.SyntaxKind.JsxText ? rebrandText(raw, groups) : rebrandRaw(raw, groups)
       if (next !== raw) edits.push([span[0], span[1], next])
     }
     t.forEachChild(node, visit)
