@@ -344,3 +344,6 @@ infografico/
 /pm/.lock.json.lock
 
 apps/desktop/.dist-build*
+
+# Vixi: clone-local Hermes home for git hooks (scripts/run-lefthook)
+/.dev-home/

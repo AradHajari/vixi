@@ -46,4 +46,9 @@ if [ -z "$found" ]; then
     echo "git hooks skipped: lefthook is not installed (run pnpm install at the repo root)" >&2
     exit 0
 fi
+# Vixi fork: hook jobs resolve a Hermes environment (scripts/hook-just), which installs into
+# $HERMES_HOME. Without one that is the developer's personal ~/.hermes, so default to a
+# clone-local home that every worktree shares (vixi/UPSTREAM-EDITS.md).
+: "${HERMES_HOME:=$common/.dev-home}"
+export HERMES_HOME
 exec "$found" "$@"
