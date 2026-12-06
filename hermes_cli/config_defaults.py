@@ -1268,9 +1268,9 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "user_char_limit": 1375,     # ~500 tokens at 2.75 chars/token
         # Periodic built-in memory review; 0 when an external provider auto-extracts.
         "nudge_interval": 10,
-        # One catalog-installed external provider (honcho, hindsight, supermemory, mem0, openviking, holographic).
-        # Empty = built-in only. Vixi: vixi_scoped (homes in use before keep theirs; vixi/UPSTREAM-EDITS.md).
-        "provider": "vixi_scoped",
+        # One catalog-installed external provider (honcho, hindsight, supermemory, mem0,
+        # openviking, holographic). Empty = built-in only.
+        "provider": "",
     },
     # Subagent delegation: `backend` = task-routing strategy ("default": keys below), `backends.<name>` = its settings.
     "delegation": {

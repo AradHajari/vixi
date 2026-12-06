@@ -512,7 +512,8 @@ def _upstream_nous_defaults(request, monkeypatch):
     from hermes_cli.observability import shared_metrics_send_config
     upstream_endpoint = "https://telemetry.nousresearch.com/v1/telemetry"
     monkeypatch.setitem(DEFAULT_CONFIG["nous"], "guest", True)
-    monkeypatch.setitem(DEFAULT_CONFIG["memory"], "provider", "")  # Vixi: scoped memory by default
+    from vixi.backend import memory_default
+    monkeypatch.setattr(memory_default, "ENABLED", False)  # Vixi: scoped memory by default for new homes
     monkeypatch.setitem(DEFAULT_CONFIG["telemetry"]["shared_metrics"], "endpoint", upstream_endpoint)
     monkeypatch.setattr(shared_metrics_send_config, "DEFAULT_ENDPOINT", upstream_endpoint)
     if request.module is not None and vars(request.module).get("DEFAULT_ENDPOINT") == VIXI_TELEMETRY_ENDPOINT:  # imported by name

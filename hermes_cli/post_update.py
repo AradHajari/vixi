@@ -334,16 +334,7 @@ def step_provision_runtimes() -> dict:
 # step registries — boot_bootstrap gates each list with the matching record
 # ---------------------------------------------------------------------------
 
-def step_vixi_memory_default() -> dict:
-    """Vixi: a home in use before scoped memory became the default keeps its provider (vixi/UPSTREAM-EDITS.md)."""
-    from hermes_constants import get_hermes_home
-    from vixi.backend.memory_default import keep_existing_choice
-    outcome = keep_existing_choice(get_hermes_home())
-    return {"ok": outcome != "error", "outcome": outcome}
-
-
 HOME_STEPS: tuple = (
-    ("vixi_memory_default", step_vixi_memory_default),
     ("adopt_blessed_checkout", step_adopt_blessed_checkout),
     ("migrate_config", step_migrate_config),
     ("sync_skills", step_sync_skills),
