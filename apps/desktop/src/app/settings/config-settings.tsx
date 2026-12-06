@@ -1,5 +1,6 @@
 import { useStore } from '@nanostores/react'
 import { useQuery } from '@tanstack/react-query'
+import { VIXI_SWITCHES } from '@vixi/services'
 import type { ChangeEvent, ReactNode } from 'react'
 import { useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
@@ -147,7 +148,9 @@ function useConfigSectionVisibility({
     portalSafety,
     // Global Settings only. Classic's Privacy subpage carries the usage-stats switch; the redesign
     // draws Safety as one page, which carries it whatever subpage a link names.
-    showSharedMetrics: !hasOwner && activeSectionId === 'safety' && (portalSafety || subpage === 'privacy')
+    // Vixi: no Nous usage-stats switch (vixi/UPSTREAM-EDITS.md).
+    showSharedMetrics:
+      VIXI_SWITCHES.nousTelemetry && !hasOwner && activeSectionId === 'safety' && (portalSafety || subpage === 'privacy')
   }
 }
 

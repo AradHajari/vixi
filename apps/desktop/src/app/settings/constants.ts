@@ -45,12 +45,20 @@ export const EMPTY_SELECT_VALUE = '__hermes_empty__'
 export const CONTROL_TEXT = 'text-xs'
 
 export const PROVIDER_GROUPS: ProviderPrefix[] = [
+  // Vixi: the Vixi account leads; Nous Portal is an ordinary provider further down (vixi/UPSTREAM-EDITS.md).
+  {
+    prefix: 'VIXI_',
+    name: 'Vixi',
+    description: "Vixi's models with your Vixi account",
+    docsUrl: 'https://app.tavix.dev/account',
+    priority: 0
+  },
   {
     prefix: 'NOUS_',
     name: 'Nous Portal',
-    description: 'Hosted Hermes & Nous-trained models',
+    description: 'Hosted open-weight models',
     docsUrl: 'https://portal.nousresearch.com',
-    priority: 0
+    priority: 20
   },
   {
     prefix: 'FIREWORKS_',

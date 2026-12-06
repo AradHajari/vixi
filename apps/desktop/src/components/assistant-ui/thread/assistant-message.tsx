@@ -10,6 +10,7 @@ import {
   useThreadRuntime
 } from '@assistant-ui/react'
 import { useStore } from '@nanostores/react'
+import { VIXI_SWITCHES } from '@vixi/services'
 import { type FC, type ReactNode, useCallback, useContext, useEffect, useId, useMemo, useState } from 'react'
 import { useInRouterContext, useNavigate } from 'react-router'
 
@@ -1062,13 +1063,16 @@ const ErrorDetailsBlock: FC<{ errorText: string; hidden: boolean; id: string; su
             {remoteConnection ? copy.errorOpenDesktopLogs : copy.errorOpenLogs}
           </button>
         )}
-        <button
-          className="aui-error-details-link"
-          onClick={() => requestSendDiagnostics(diagnosticsText())}
-          type="button"
-        >
-          {copy.errorSendDiagnostics}
-        </button>
+        {/* Vixi: no diagnostics upload to Nous; logs stay local (vixi/UPSTREAM-EDITS.md). */}
+        {VIXI_SWITCHES.nousDiagnosticsUpload && (
+          <button
+            className="aui-error-details-link"
+            onClick={() => requestSendDiagnostics(diagnosticsText())}
+            type="button"
+          >
+            {copy.errorSendDiagnostics}
+          </button>
+        )}
       </div>
     </div>
   )

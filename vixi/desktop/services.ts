@@ -1,0 +1,90 @@
+// Vixi hosts and brand switches for the desktop app and webapp: the one place a Vixi URL is written.
+//
+// Read by the renderer (`@vixi/services`, aliased in apps/desktop/vite.config.ts and tsconfig.json) and by
+// the build-time brand transform (vixi/desktop/brand-transform.mjs), which rewrites the upstream docs,
+// legal and install links that remain as plain literals in Electron's main process and the renderer.
+// Its Python counterpart is vixi/plugins/model_providers/vixi/services.py; services.test.mjs keeps the
+// two in step. Hosts are from vixi/CONTRACT.md.
+//
+// Dependency-free and erasable TypeScript only: Node runs this file directly (type stripping) when the
+// brand transform loads it.
+
+/** Production hosts (vixi/CONTRACT.md "Hosts"). */
+export const VIXI_HOSTS = Object.freeze({
+  /** Accounts, billing, OIDC issuer, Vixi API. */
+  account: 'https://app.tavix.dev',
+  /** Marketing site, docs and legal. */
+  site: 'https://tavix.dev',
+  /** Public OpenAI-compatible model proxy (LiteLLM). */
+  models: 'https://models.tavix.dev',
+  /** Parent domain of every user's cloud agent: `https://<slug>.agents.tavix.dev`. */
+  agentsDomain: 'agents.tavix.dev'
+})
+
+/** Every link the app opens for Vixi. */
+export const VIXI_LINKS = Object.freeze({
+  account: `${VIXI_HOSTS.account}/account`,
+  billing: `${VIXI_HOSTS.account}/billing`,
+  /** Where a user without a cloud agent starts one. */
+  cloud: `${VIXI_HOSTS.account}/agent`,
+  signUp: `${VIXI_HOSTS.account}/sign-up`,
+  docs: `${VIXI_HOSTS.site}/docs`,
+  desktopDocs: `${VIXI_HOSTS.site}/docs/desktop`,
+  terms: `${VIXI_HOSTS.site}/terms`,
+  privacy: `${VIXI_HOSTS.site}/privacy`,
+  support: `${VIXI_HOSTS.site}/support`,
+  status: `${VIXI_HOSTS.site}/status`,
+  /** The POSIX installer remote-machine setup pipes to `sh`. The site must serve it. */
+  installScript: `${VIXI_HOSTS.site}/install.sh`
+})
+
+/** The id of the Vixi model-provider plugin (vixi/plugins/model_providers/vixi). */
+export const VIXI_PROVIDER_ID = 'vixi'
+
+/** Display name of the Vixi account and provider. */
+export const VIXI_PROVIDER_NAME = 'Vixi'
+
+/**
+ * Upstream surfaces Vixi turns off. Each is checked where the surface renders; `false` keeps upstream's
+ * behaviour, so a switch can be reopened in one place.
+ */
+export const VIXI_SWITCHES = Object.freeze({
+  /** Nous's billing page in Settings (replaced by the Vixi Account page). */
+  nousBilling: false,
+  /** Hermes Cloud discovery through Nous Portal cookies (replaced by Vixi Cloud). */
+  nousCloud: false,
+  /** Nous's free tier, its terms bar and its sign-in nudges. */
+  nousFreeTier: false,
+  /** Nous-hosted connectors (managed OAuth apps) in Capabilities → Connectors. */
+  nousConnectors: false,
+  /** "Send diagnostics to Nous" upload (local save and copy stay). */
+  nousDiagnosticsUpload: false,
+  /** Shared-metrics consent strip and transmission to Nous's telemetry endpoint. */
+  nousTelemetry: false
+})
+
+/**
+ * Upstream link prefixes the brand transform rewrites in string literals, longest first (a trailing `$`
+ * means that exact URL only). Only documentation, legal, support, download and installer links: provider
+ * endpoints (Nous Portal stays an ordinary third-party provider) and the plugin catalog keep their origin.
+ */
+export const VIXI_URL_REWRITES: readonly (readonly [from: string, to: string])[] = Object.freeze([
+  ['https://hermes-agent.nousresearch.com/install.sh', VIXI_LINKS.installScript],
+  ['https://hermes-agent.nousresearch.com/docs/user-guide/desktop', VIXI_LINKS.desktopDocs],
+  ['https://hermes-agent.nousresearch.com/docs', VIXI_LINKS.docs],
+  ['https://portal.nousresearch.com/terms', VIXI_LINKS.terms],
+  ['https://portal.nousresearch.com/privacy', VIXI_LINKS.privacy],
+  ['https://portal.nousresearch.com/help', VIXI_LINKS.support],
+  ['https://hermes-agent.nousresearch.com/$', `${VIXI_HOSTS.site}/`],
+  ['https://discord.gg/NousResearch', VIXI_LINKS.support],
+  ['https://github.com/NousResearch/hermes-agent/issues$', VIXI_LINKS.support],
+  ['https://github.com/NousResearch/hermes-agent/releases', VIXI_HOSTS.site],
+  ['https://github.com/NousResearch/hermes-agent#bring-your-own-endpoint', VIXI_LINKS.docs]
+])
+
+/** True for a Vixi cloud agent origin (`https://<slug>.agents.tavix.dev`, or staging's `staging-<slug>`). */
+export function isVixiCloudHost(hostname: string): boolean {
+  const host = hostname.trim().toLowerCase().replace(/\.$/, '')
+
+  return host.endsWith(`.${VIXI_HOSTS.agentsDomain}`) && host.length > VIXI_HOSTS.agentsDomain.length + 1
+}

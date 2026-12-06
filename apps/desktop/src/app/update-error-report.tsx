@@ -4,6 +4,7 @@
 // runs backend-side (diagnostics.share_nous collects that runtime's update.log
 // and hand-off log); the output shown here rides along as a client file.
 import { useStore } from '@nanostores/react'
+import { VIXI_SWITCHES } from '@vixi/services'
 import { type SyntheticEvent, useEffect, useRef } from 'react'
 
 import { DiagnosticsLinkRow } from '@/components/send-diagnostics-dialog'
@@ -84,7 +85,8 @@ export function UpdateErrorReport({ log, message }: { log: readonly string[]; me
         </details>
       ) : null}
 
-      {!report ? (
+      {/* Vixi: no diagnostics upload to Nous; logs stay local (vixi/UPSTREAM-EDITS.md). */}
+      {!VIXI_SWITCHES.nousDiagnosticsUpload ? null : !report ? (
         <Button onClick={startReport} variant="text">
           {t.errors.sendDiagnostics}
         </Button>

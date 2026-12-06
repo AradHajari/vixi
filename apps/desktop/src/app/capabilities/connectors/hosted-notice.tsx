@@ -1,3 +1,6 @@
+
+import { VIXI_SWITCHES } from '@vixi/services'
+
 import { Button } from '@/components/ui/button'
 import { useI18n } from '@/i18n'
 import { openFreeTierSignIn } from '@/store/free-tier-sign-in'
@@ -20,6 +23,11 @@ function SignInNote({ text }: { text: string }) {
 export function HostedNotice({ hasGuest, phase }: { hasGuest: boolean; phase: HostedPhase }) {
   const { t } = useI18n()
   const copy = t.connectorsPage.page
+
+  // Vixi: no hosted-connector notices while the Nous service is off (vixi/UPSTREAM-EDITS.md).
+  if (!VIXI_SWITCHES.nousConnectors) {
+    return null
+  }
 
   if (phase === 'signedOut') {
     return <SignInNote text={copy.signInLine} />

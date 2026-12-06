@@ -851,6 +851,9 @@ app.include_router(_config_env_routes.router)
 app.include_router(_messaging_routes.router)
 app.include_router(_messaging_relay_routes.router)
 app.include_router(_oauth_routes.router)
+# Vixi account API for the desktop (vixi/plugins/model_providers/vixi/routes.py; vixi/UPSTREAM-EDITS.md).
+if callable(_vixi_router := getattr(__import__("providers").get_provider_profile("vixi"), "web_router", None)):
+    app.include_router(_vixi_router())
 app.include_router(_sessions_routes.manage_router)
 app.include_router(_status_routes.logs_router)
 app.include_router(_cron_routes.router)

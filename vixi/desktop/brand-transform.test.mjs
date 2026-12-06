@@ -22,7 +22,65 @@ describe('rebrandText', () => {
 
   it('keeps model names, identifiers, paths and third parties', () => {
     for (const s of ['Hermes 4 405B', 'Hermes-4-70B', 'Hermes4', 'HermesDesktop', '@hermes/shared', 'hermes',
-      '~/.hermes', 'HERMES_HOME', 'Nous Portal', 'Nous Research', 'docs/Hermes.md', 'x.Hermes', 'X-Hermes-Session-Token']) {
+      '~/.hermes', 'HERMES_HOME', 'NOUS_API_KEY', 'docs/Hermes.md', 'x.Hermes', 'X-Hermes-Session-Token']) {
+      assert.equal(rebrandText(s), s, s)
+    }
+  })
+})
+
+describe('Nous rules', () => {
+  it('rewords Nous account, portal and service copy to Vixi in every locale', () => {
+    const cases = [
+      ['Sign in with a Nous account', 'Sign in with a Vixi account'],
+      ['Share with Nous', 'Share with Vixi'],
+      ['Partager avec Nous', 'Partager avec Vixi'],
+      ['Mit Nous teilen', 'Mit Vixi teilen'],
+      ['Von Nous geprüft.', 'Von Vixi geprüft.'],
+      ['来自 Nous 和社区的插件', '来自 Vixi 和社区的插件'],
+      ['One account for Hermes and Nous', 'One account for Vixi'],
+      ['Vixi 与 Nous 共用一个账户', 'Vixi 共用一个账户'],
+      ['Nous Portal Support', 'Vixi support'],
+      ['Nous Portal 支持', 'Vixi 支持'],
+      ['Create one in the Nous Portal, then come back here.', 'Create one in Vixi, then come back here.'],
+      ['Se connecter au portail Nous', 'Se connecter à Vixi'],
+      ['Die Nous-Portal-Anmeldung', 'Die Vixi-Anmeldung'],
+      ['Nous-Konto', 'Vixi-Konto'],
+      ['دعم بوابة Nous', 'دعم Vixi'],
+      ['Hermes Agent by Nous Research', 'Vixi by Vixi'],
+      ['warnings\\n\\nHermes retries', 'warnings\\n\\nVixi retries'],
+      ['done.\\nNous will retry', 'done.\\nVixi will retry']
+    ]
+    for (const [from, to] of cases) assert.equal(rebrandText(from), to, from)
+  })
+
+  it('keeps the French pronoun and env names', () => {
+    for (const s of ['Nous avons ouvert X', "Nous n'avons pas pu", 'NOUS_INFERENCE_BASE_URL', 'nous']) {
+      assert.equal(rebrandText(s), s, s)
+    }
+  })
+
+  it('keeps the Nous Portal provider name only as a whole literal', () => {
+    assert.equal(run("const name = 'Nous Portal'"), null)
+    assert.equal(run("const hint = 'Sign in to Nous Portal first'"), "const hint = 'Sign in to Vixi first'")
+  })
+})
+
+describe('URL rules', () => {
+  it('repoints upstream docs, legal and installer links to Vixi hosts', () => {
+    assert.equal(rebrandText('curl -fsSL https://hermes-agent.nousresearch.com/install.sh | sh'),
+      'curl -fsSL https://tavix.dev/install.sh | sh')
+    assert.equal(rebrandText('https://hermes-agent.nousresearch.com/docs/'), 'https://tavix.dev/docs/')
+    assert.equal(rebrandText('https://hermes-agent.nousresearch.com/docs/user-guide/security#tls'),
+      'https://tavix.dev/docs/user-guide/security#tls')
+    assert.equal(rebrandText('https://hermes-agent.nousresearch.com/docs/user-guide/desktop'), 'https://tavix.dev/docs/desktop')
+    assert.equal(rebrandText('https://portal.nousresearch.com/terms'), 'https://tavix.dev/terms')
+    assert.equal(rebrandText('https://portal.nousresearch.com/privacy'), 'https://tavix.dev/privacy')
+  })
+
+  it('keeps provider endpoints and partial matches', () => {
+    for (const s of ['https://portal.nousresearch.com', 'https://portal.nousresearch.com/billing',
+      'https://inference-api.nousresearch.com/v1', 'https://hermes-agent.nousresearch.com/docsearch',
+      'https://portal.nousresearch.com/terms-of-sale']) {
       assert.equal(rebrandText(s), s, s)
     }
   })

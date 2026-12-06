@@ -1,4 +1,5 @@
 import type { SharedMetricsConsentResult } from '@hermes/shared'
+import { VIXI_SWITCHES } from '@vixi/services'
 import { atom } from 'nanostores'
 
 import { captureDesktopMetricsGate, recordOnboarding } from './desktop-metrics'
@@ -85,7 +86,8 @@ export function closeSharedMetricsDetails(): void {
 
 /** The first-run offer is still unanswered for the focused profile. */
 export function sharedMetricsOfferPending(consent: SharedMetricsConsent | null): boolean {
-  return consent?.decided === false
+  // Vixi: usage stats go to Nous's endpoint, so the question is never asked (vixi/UPSTREAM-EDITS.md).
+  return VIXI_SWITCHES.nousTelemetry && consent?.decided === false
 }
 
 /** Record a first-run answer; the strip and the dialog retire as soon as the backend reports it decided. */

@@ -1,0 +1,5 @@
+name: vixi-provider
+kind: model-provider
+version: 1.0.0
+description: Vixi account (sign in to use Vixi models)
+author: Vixi
