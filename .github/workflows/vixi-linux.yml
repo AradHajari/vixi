@@ -1,0 +1,375 @@
+# Vixi: Linux desktop AppImages on GitHub-hosted runners (vixi/UPSTREAM-EDITS.md).
+#
+# Upstream's build-linux legs (desktop-bundled-release.yml) run on Blacksmith runners and stage to
+# R2. These jobs run the same steps on GitHub-hosted runners with no secrets:
+# - linux-x64 on ubuntu-24.04, through upstream's three-image Docker pipeline
+#   (scripts/ci/linux_x64_userland.sh): setup, stage-gpu, build in Ubuntu 22.04 (glibc 2.35
+#   floor), then accept: the same AppImage offline on 22.04 and 24.04, with the strace exec audit.
+# - linux-arm64 natively on ubuntu-24.04-arm in an ubuntu:24.04 container, as upstream does, with
+#   upstream's offline payload smoke (opt-in: the arm64 input, or [arm64] in a push's head commit).
+# Both also pass a brand check of the AppImage (vixi/desktop/linux/check_appimage_brand.py).
+#
+# The build uses the release identity ("Vixi"): preparation admits a stable tag only with a claim
+# tag, so the job makes a local one (rc.900-v<version>), exactly as vixi-windows.yml does. It is
+# never pushed: the checkout keeps no credentials.
+#
+# Outputs are run artifacts (14 days). A dispatch with publish: true also uploads them to the
+# v<version> GitHub release of this same repository (a draft is created when none exists), from a
+# separate job that alone holds contents: write and only the automatic GITHUB_TOKEN.
+name: Vixi Linux desktop
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: App version X.Y.Z stamped on the packages
+        default: 0.23.6
+        type: string
+      arm64:
+        description: Also build and smoke linux-arm64 (ubuntu-24.04-arm)
+        default: false
+        type: boolean
+      publish:
+        description: Upload the AppImages to this repository's v<version> GitHub release
+        default: false
+        type: boolean
+  push:
+    branches: [vixi/linux-build]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vixi-linux-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VIXI_VERSION: ${{ inputs.version || '0.23.6' }}
+
+jobs:
+  build-linux-x64:
+    name: bundled ${{ matrix.target.label }}
+    if: ${{ !contains(github.event.head_commit.message, '[recheck]') }}
+    runs-on: ${{ matrix.target.runner }}
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - label: linux-x64
+            runner: ubuntu-24.04
+            python: python3.11
+            alsa: libasound2
+    env: &linux-env
+      LINUX_BUNDLE_TARGET: ${{ matrix.target.label }}
+      DEBIAN_FRONTEND: noninteractive
+      HERMES_DESKTOP_VARIANT: bundled
+    steps: &linux-steps
+      # The private-repo runner guarantees 14 GB free; the build tree, three Docker images and a
+      # ~1.9 GB AppImage need more. These preinstalled SDKs are unused here.
+      - name: Free runner disk space (x64)
+        if: matrix.target.label == 'linux-x64'
+        shell: bash
+        run: |
+          df -h /
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift \
+            /opt/hostedtoolcache/CodeQL /usr/local/share/powershell /usr/local/share/chromium /opt/microsoft /usr/lib/jvm
+          sudo docker image prune --all --force > /dev/null
+          df -h /
+
+      # In the container, the host's SDK directories are mounted under /host-free (see the job).
+      - name: Free runner disk space (arm64)
+        if: matrix.target.label == 'linux-arm64'
+        shell: bash
+        run: |
+          df -h /
+          find /host-free -mindepth 2 -maxdepth 2 -exec rm -rf {} +
+          df -h /
+
+      - name: Provision Git in the arm64 job container
+        if: matrix.target.label == 'linux-arm64'
+        shell: bash
+        run: |
+          apt-get update -qq -o Acquire::Retries=5
+          apt-get install -o Acquire::Retries=5 -y -qq --no-install-recommends git ca-certificates
+
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Upstream's step, verbatim. On x64 the script becomes the Docker images' install layer.
+      - &userland-step
+        name: Install the build userland
+        timeout-minutes: 25
+        shell: bash scripts/ci/linux_bundle_shell.sh setup {0}
+        env:
+          BOOTSTRAP_PYTHON: ${{ matrix.target.python }}
+          ALSA_PACKAGE: ${{ matrix.target.alsa }}
+        run: |
+          apt-get update -qq -o Acquire::Retries=5
+          apt-get install -o Acquire::Retries=5 -y -qq --no-install-recommends \
+            ca-certificates git build-essential rustc cmake file xz-utils zstd \
+            libatomic1 libx11-dev libxi-dev libxkbcommon0 \
+            libgtk-3-0 libnss3 libgbm1 "$ALSA_PACKAGE" "$BOOTSTRAP_PYTHON"
+          ln -sf "/usr/bin/$BOOTSTRAP_PYTHON" /usr/local/bin/python3
+          ln -sf "/usr/bin/$BOOTSTRAP_PYTHON" /usr/local/bin/python
+          # The checkout belongs to the runner's uid, not the container's root.
+          # System scope: preparation runs git there under its own HOME.
+          git config --system --add safe.directory '*'
+
+      - name: Make the local release claim tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$VIXI_VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || { echo "::error::version must be X.Y.Z"; exit 1; }
+          claim="rc.900-v$VIXI_VERSION"
+          git -c user.name=vixi-ci -c user.email=ci@invalid -c tag.gpgSign=false tag -a "$claim" -m 'local build claim' HEAD
+          {
+            echo "RELEASE_CLAIM_TAG=$claim"
+            echo "RELEASE_CLAIM_OBJECT=$(git rev-parse "refs/tags/$claim")"
+            echo "HERMES_PAYLOAD_TAG=v$VIXI_VERSION"
+            echo "HERMES_PAYLOAD_VERSION=$VIXI_VERSION"
+            echo "HERMES_RELEASE_COMMIT=$GITHUB_SHA"
+          } >> "$GITHUB_ENV"
+
+      # Workspace-relative: in a job container github.workspace and runner.temp name host paths.
+      - name: Restore desktop dependency inputs
+        id: build-cache
+        uses: ./.github/actions/desktop-build-cache
+        with:
+          phase: restore
+          source: .
+          work: .build/desktop-job
+          cache: .cache/desktop-inputs
+          producer: vixi-desktop
+
+      - name: Stage the x64 bootstrap Python and probe pinned GPU engines on Ubuntu 24.04
+        if: matrix.target.label == 'linux-x64'
+        shell: bash
+        run: bash scripts/ci/linux_x64_userland.sh stage-gpu
+
+      - name: Prepare the complete desktop build
+        id: prepare
+        shell: bash scripts/ci/linux_bundle_shell.sh build {0}
+        run: |
+          python3 scripts/bundles/desktop.py --tag "$HERMES_PAYLOAD_TAG" --release-commit "$HERMES_RELEASE_COMMIT" \
+            --variant bundled --prepare-only \
+            --work "$GITHUB_WORKSPACE/.build/desktop-job" --cache "$GITHUB_WORKSPACE/.cache/desktop-inputs"
+          python3 -m scripts.ci.desktop_commands "$GITHUB_WORKSPACE/.build/desktop-job/prepared.json"
+
+      - name: Save dependency inputs before building
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        uses: ./.github/actions/desktop-build-cache
+        with:
+          phase: save
+          source: .
+          work: .build/desktop-job
+          cache: .cache/desktop-inputs
+          producer: vixi-desktop
+          key: ${{ steps.build-cache.outputs.cache-key }}
+
+      - name: Build and package
+        shell: bash scripts/ci/linux_bundle_shell.sh build {0}
+        timeout-minutes: 280
+        env:
+          PYTHONUTF8: '1'
+        run: |
+          python scripts/bundles/desktop.py --prepared "$GITHUB_WORKSPACE/.build/desktop-job/prepared.json" --variant bundled
+          shopt -s nullglob
+          apps=(apps/desktop/release/linux*-unpacked)
+          if [ ${#apps[@]} -ne 1 ]; then
+            echo "::error::expected one unpacked Linux app under apps/desktop/release, found ${#apps[@]}"
+            exit 1
+          fi
+          echo "LINUX_APP=${apps[0]}" >> "$GITHUB_ENV"
+
+      - name: Audit bundle architecture
+        # The pinned Node needs libatomic1, installed in the builder, not the runner host.
+        shell: bash scripts/ci/linux_bundle_shell.sh build {0}
+        run: |
+          MATRIX_LABEL="${{ matrix.target.label }}"
+          node apps/desktop/scripts/audit-bundle-arch.mjs \
+            --arch="${MATRIX_LABEL##*-}" --root=apps/desktop/release
+
+      - name: Audit the glibc floor
+        shell: bash
+        run: |
+          MATRIX_LABEL="${{ matrix.target.label }}"
+          python3 -m scripts.bundles.glibc_floor --arch "${MATRIX_LABEL##*-}" "$LINUX_APP"
+
+      - name: List packages
+        shell: bash
+        run: |
+          mkdir -p .build/evidence
+          ls -l apps/desktop/release
+          shopt -s nullglob
+          images=(apps/desktop/release/Vixi-"$VIXI_VERSION"-linux-*.AppImage)
+          if [ ${#images[@]} -ne 1 ]; then
+            echo "::error::expected one Vixi-$VIXI_VERSION-linux-*.AppImage, found ${#images[@]}"
+            exit 1
+          fi
+          (cd apps/desktop/release && sha256sum -- *.AppImage) | tee .build/evidence/SHA256SUMS
+          echo "VIXI_APPIMAGE=${images[0]}" >> "$GITHUB_ENV"
+
+      - name: Upload the AppImage
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: vixi-${{ env.VIXI_VERSION }}-${{ matrix.target.label }}
+          path: apps/desktop/release/*.AppImage
+          if-no-files-found: error
+          retention-days: 14
+          # Already squashfs-compressed.
+          compression-level: 0
+
+      - name: Smoke test the packaged payload (network disabled)
+        if: matrix.target.label == 'linux-arm64'
+        shell: bash
+        run: unshare --net bash scripts/smoke-payload.sh "$LINUX_APP/resources/agent-payload" 2>&1 | tee .build/evidence/smoke-payload.log
+
+      - name: Test the same x64 AppImage offline on Ubuntu 22.04 and 24.04
+        if: matrix.target.label == 'linux-x64'
+        shell: bash
+        run: bash scripts/ci/linux_x64_userland.sh accept 2>&1 | tee .build/evidence/accept.log
+
+      - name: Check the AppImage's Vixi branding
+        if: ${{ !cancelled() && env.VIXI_APPIMAGE != '' }}
+        shell: bash
+        run: python3 -I vixi/desktop/linux/check_appimage_brand.py "$VIXI_APPIMAGE" --out .build/evidence/brand.json
+
+      - name: Upload evidence
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: vixi-evidence-${{ matrix.target.label }}
+          path: .build/evidence
+          if-no-files-found: warn
+          retention-days: 14
+
+  build-linux-arm64:
+    name: bundled ${{ matrix.target.label }}
+    if: ${{ !contains(github.event.head_commit.message, '[recheck]') && (inputs.arm64 || contains(github.event.head_commit.message, '[arm64]')) }}
+    runs-on: ${{ matrix.target.runner }}
+    container:
+      image: ubuntu:24.04
+      # SYS_ADMIN: the payload smoke runs under unshare --net. The mounts let the first step free
+      # the host's unused SDKs.
+      options: --cap-add SYS_ADMIN
+      volumes:
+        - /usr/local/lib/android:/host-free/android
+        - /usr/share/dotnet:/host-free/dotnet
+        - /opt/ghc:/host-free/ghc
+        - /usr/local/.ghcup:/host-free/ghcup
+        - /opt/hostedtoolcache/CodeQL:/host-free/codeql
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - label: linux-arm64
+            runner: ubuntu-24.04-arm
+            python: python3.12
+            alsa: libasound2t64
+    env: *linux-env
+    steps: *linux-steps
+
+  # A push whose head commit says [recheck] skips the build and reruns acceptance and the brand
+  # check on the newest x64 AppImage this workflow uploaded (the userland images are rebuilt).
+  recheck:
+    name: recheck the last x64 AppImage
+    if: contains(github.event.head_commit.message, '[recheck]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      actions: read
+    strategy:
+      matrix:
+        target:
+          - label: linux-x64
+            python: python3.11
+            alsa: libasound2
+    env: *linux-env
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7.0.1
+        with:
+          persist-credentials: false
+
+      - *userland-step
+
+      - name: Find the newest uploaded AppImage
+        id: source
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=vixi-$VIXI_VERSION-linux-x64&per_page=1" \
+            --jq '.artifacts[0].workflow_run.id')
+          test -n "$run" && test "$run" != null
+          echo "run-id=$run" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: vixi-${{ env.VIXI_VERSION }}-linux-x64
+          run-id: ${{ steps.source.outputs.run-id }}
+          github-token: ${{ github.token }}
+          path: apps/desktop/release
+
+      - name: Test the x64 AppImage offline on Ubuntu 22.04 and 24.04
+        shell: bash
+        run: |
+          mkdir -p .build/evidence
+          chmod +x apps/desktop/release/*.AppImage
+          bash scripts/ci/linux_x64_userland.sh accept 2>&1 | tee .build/evidence/accept.log
+
+      - name: Check the AppImage's Vixi branding
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: python3 -I vixi/desktop/linux/check_appimage_brand.py apps/desktop/release/Vixi-"$VIXI_VERSION"-linux-*.AppImage --out .build/evidence/brand.json
+
+      - name: Upload evidence
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: vixi-evidence-recheck-linux-x64
+          path: .build/evidence
+          if-no-files-found: warn
+          retention-days: 14
+
+  # Publishes only on a dispatch with publish: true, only after every selected build passed its
+  # acceptance and brand check, and only to this repository's own release.
+  publish:
+    name: upload to the v${{ inputs.version }} release
+    needs: [build-linux-x64, build-linux-arm64]
+    if: >-
+      !cancelled() && github.event_name == 'workflow_dispatch' && inputs.publish
+      && needs.build-linux-x64.result == 'success'
+      && (needs.build-linux-arm64.result == 'success' || needs.build-linux-arm64.result == 'skipped')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          pattern: vixi-${{ env.VIXI_VERSION }}-linux-*
+          merge-multiple: true
+          path: dist
+
+      - name: Upload the AppImages to the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="v$VIXI_VERSION"
+          cd dist
+          sha256sum -- *.AppImage | tee SHA256SUMS-linux.txt
+          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --draft --target "$GITHUB_SHA" \
+              --title "Vixi $VIXI_VERSION" --notes "Vixi $VIXI_VERSION"
+          fi
+          gh release upload "$tag" --repo "$GITHUB_REPOSITORY" --clobber -- *.AppImage SHA256SUMS-linux.txt
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json url,isDraft,assets \
+            --jq '{url, isDraft, assets: [.assets[] | {name, size}]}'

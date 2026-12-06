@@ -138,6 +138,7 @@ Fresh Vixi code that has to sit where upstream tooling (Tailwind, oxlint, vitest
 - `tests/vixi_provider/` — pytest for the `vixi` provider against a fake issuer and API (not `tests/vixi/`: a `tests/vixi` package shadows the `vixi` namespace package for upstream tests that put `tests/` first on `sys.path`)
 - `tests/vixi_brand/` — guards for the Python brand layer and the shared copy rules
 - `.github/workflows/vixi-windows.yml` — unsigned Windows installers on GitHub-hosted runners (no secrets): upstream's MSIX build with a local release claim tag, plus an NSIS installer of the same packaged tree (`vixi/desktop/windows/nsis.mjs`) that is install-smoked (`vixi/desktop/windows/smoke-nsis.ps1`)
+- `.github/workflows/vixi-linux.yml` — Linux AppImages (x64, opt-in arm64) on GitHub-hosted runners (no secrets): upstream's build-linux steps (x64 through `scripts/ci/linux_x64_userland.sh`, including its offline 22.04/24.04 acceptance) with a local release claim tag, a brand check of the AppImage (`vixi/desktop/linux/check_appimage_brand.py`), and an opt-in upload to this repository's GitHub release
 - `tests/vixi_nous_off/` — Vixi's shipped telemetry defaults: no endpoint, so consent alone sends nothing (no metrics, no connector correlation ids)
 
 ## Upstream tests changed
