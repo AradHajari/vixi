@@ -633,7 +633,9 @@ def _make_callback_waiter(port: int, cimd_url: str | None = None, timeout: float
 
     return _wait
 
-_CIMD_CLIENT_METADATA_URL = "https://nousresearch.github.io/hermes-agent/docs/oauth/client-metadata.json"
+# Vixi: Vixi's own document (vixi/site/public/oauth/client-metadata.json; upstream's names Hermes Agent at
+# nousresearch.github.io).
+_CIMD_CLIENT_METADATA_URL = "https://tavix.dev/oauth/client-metadata.json"
 # Loopback ports/hosts declared in that document (exact match, so no ephemeral port under CIMD);
 # below Linux's 32768 ephemeral floor. tests/tools/mcp/test_mcp_cimd.py keeps them in sync.
 _CIMD_PORTS = (27890, 27891, 27892, 27893, 27894)
