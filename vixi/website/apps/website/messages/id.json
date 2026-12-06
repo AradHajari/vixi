@@ -3,13 +3,13 @@
     "titleTemplate": "%s · Vixi AI",
     "default": {
       "title": "Vixi AI: kenalan dengan Vixi, asisten AI-mu",
-      "description": "Vixi adalah asisten AI dari Vixi AI. Vixi bekerja di berbagai aplikasi dan perangkatmu, mengingat apa yang kamu suka, lalu mengerjakan tugas untukmu: menjalankan agen coding-mu, membayar dengan persetujuanmu, memesan tiket pesawat, menjadwalkan rapat, dan membalas email."
+      "description": "Vixi adalah asisten AI dari Vixi AI. Vixi bekerja di berbagai aplikasi dan perangkatmu, mengingat apa yang kamu suka, lalu mengerjakan tugas untukmu: menjalankan agen coding-mu, melakukan riset, menjadwalkan rapat, dan membalas email."
     }
   },
   "brand": {
     "tagline": "Kenalan dengan Vixi, AI yang menyelesaikan urusanmu.",
-    "oneLiner": "Vixi adalah asisten AI dari Vixi AI. Vixi bekerja di berbagai aplikasi dan perangkatmu, mengingat apa yang kamu suka, lalu mengerjakan tugas untukmu: menjalankan agen coding-mu, membayar dengan persetujuanmu, memesan tiket pesawat, menjadwalkan rapat, dan membalas email.",
-    "boilerplate": "Vixi AI membuat Vixi, asisten AI yang bekerja di berbagai aplikasi dan perangkatmu. Vixi terhubung ke GitHub, Slack, Gmail, Google Kalender, WhatsApp, Telegram, Signal, Spotify, dan komputermu, lalu mengerjakan tugas di sana untukmu. Untuk coding, Vixi menjalankan Claude Code atau Codex milikmu sendiri: menulis prompt, meninjau hasilnya, dan mengirimimu pull request. Vixi mengingat orang-orang dan preferensimu di setiap chat dan di setiap perangkat, dan kamu bisa melihat, mengedit, dan menghapus setiap memori. Vixi membayar dengan persetujuanmu, memesan tiket pesawat, menjadwalkan rapat, dan menyusun draf email. Gratis untuk mulai, di web dan Android.",
+    "oneLiner": "Vixi adalah asisten AI dari Vixi AI. Vixi bekerja di berbagai aplikasi dan perangkatmu, mengingat apa yang kamu suka, lalu mengerjakan tugas untukmu: menjalankan agen coding-mu, melakukan riset, menjadwalkan rapat, dan membalas email.",
+    "boilerplate": "Vixi AI membuat Vixi, asisten AI yang bekerja di berbagai aplikasi dan perangkatmu. Vixi terhubung ke GitHub, Slack, Gmail, Google Kalender, WhatsApp, Telegram, Signal, Spotify, dan komputermu, lalu mengerjakan tugas di sana untukmu. Untuk coding, Vixi menjalankan Claude Code atau Codex milikmu sendiri: menulis prompt, meninjau hasilnya, dan mengirimimu pull request. Vixi mengingat orang-orang dan preferensimu di setiap chat dan di setiap perangkat, dan kamu bisa melihat, mengedit, dan menghapus setiap memori. Vixi menjadwalkan rapat, menyusun draf email, dan menjalankan tugas sesuai jadwal. Vixi berbasis Hermes Agent dari Nous Research dan open source dengan lisensi MIT. Gratis dengan kunci model milikmu sendiri, di Mac, Windows, Linux, Android, dan web.",
     "beta": "Vixi sedang dalam beta publik"
   },
   "common": {
@@ -62,7 +62,7 @@
       },
       "tasks": {
         "label": "Mengerjakan tugas untukmu",
-        "line": "Coding, bayar, atur jadwal, dan jalankan bisnismu."
+        "line": "Coding, riset, atur jadwal, dan jalankan tugas terjadwal."
       },
       "memory": {
         "label": "Memori",
@@ -70,7 +70,7 @@
       },
       "approvals": {
         "label": "Persetujuan & pembayaran",
-        "line": "Bertanya dulu sebelum mengirim atas namamu atau membayar."
+        "line": "Bertanya dulu sebelum mengirim atas namamu atau melakukan hal berisiko."
       },
       "feature": {
         "title": "Lihat Vixi memperbaiki bug dengan Claude Code milikmu",
@@ -78,11 +78,11 @@
       },
       "work": {
         "label": "Untuk tim",
-        "line": "Vixi AI for Work: Vixi untuk perusahaanmu."
+        "line": "Vixi AI for Work: belum tersedia."
       },
       "education": {
         "label": "Pendidikan",
-        "line": "Vixi untuk pelajar, guru, dan sekolah."
+        "line": "Vixi untuk pendidikan: belum tersedia."
       }
     },
     "founders": {
@@ -119,7 +119,7 @@
       },
       "payments": {
         "label": "Persetujuan pembayaran",
-        "line": "Face ID, sidik jari, atau passkey, dalam batas yang kamu atur."
+        "line": "Segera hadir. Face ID atau sidik jari, dalam batas yang kamu atur."
       },
       "vault": {
         "label": "Brankas",
@@ -133,7 +133,7 @@
       "terms": "Ketentuan",
       "status": "Status",
       "feature": {
-        "title": "Tidak ada yang dikirim atas namamu atau dibayar tanpa izinmu",
+        "title": "Tidak ada yang dikirim atas namamu tanpa izinmu",
         "cta": "Cara kerjanya"
       }
     },
@@ -150,15 +150,15 @@
       },
       "android": {
         "label": "Android",
-        "line": "Aplikasi Vixi AI untuk Android 12 atau yang lebih baru."
+        "line": "Aplikasi Vixi AI untuk Android 8 atau yang lebih baru."
       },
       "iphone": {
         "label": "iPhone",
-        "line": "Aplikasi Vixi AI untuk iPhone."
+        "line": "Aplikasi Vixi AI untuk iPhone. Segera hadir di App Store."
       },
       "desktop": {
-        "label": "Mac & Windows",
-        "line": "Penginstal untuk konektor komputer."
+        "label": "Mac, Windows & Linux",
+        "line": "Aplikasi desktop yang menjalankan Vixi di komputermu."
       }
     },
     "enterprise": {
@@ -207,8 +207,8 @@
         "line": "Karyawan baru dan akses"
       },
       "pricing": "Harga untuk tim",
-      "pilot": "Mulai pilot",
-      "talk": "Hubungi tim penjualan",
+      "pilot": "Hubungi kami",
+      "talk": "Hubungi kami",
       "feature": {
         "title": "Lihat Vixi bekerja di tempat kerja",
         "cta": "Tonton video"
@@ -291,14 +291,15 @@
     "privacy": "Privasi",
     "terms": "Ketentuan",
     "copyright": "© {year} Vixi AI. Hak cipta dilindungi.",
-    "freeBeta": "Beta publik · Paket Free, tanpa kartu",
+    "credit": "Vixi berbasis <link>Hermes Agent</link> dari Nous Research (MIT).",
+    "freeBeta": "Open source · Gratis dengan kunci model milikmu sendiri",
     "work": "Vixi AI for Work",
     "trust": "Pusat kepercayaan",
     "enterprise": "Enterprise",
     "entOverview": "Ringkasan",
     "entPricing": "Harga untuk tim",
     "entSecurity": "Keamanan untuk tim",
-    "entContact": "Hubungi tim penjualan",
+    "entContact": "Hubungi kami",
     "entKnowledge": "Pengetahuan perusahaan",
     "entTeammates": "Rekan tim AI",
     "entSafety": "Keamanan dan kontrol",
@@ -308,7 +309,7 @@
     "education": "Pendidikan",
     "support": "Dukungan",
     "deleteAccount": "Hapus akun",
-    "blurb": "Vixi adalah asisten AI. Vixi mengingat Anda dan bekerja di aplikasi serta perangkat Anda. Vixi bertanya sebelum mengirim atas nama Anda atau membayar, kecuali Anda mengizinkannya."
+    "blurb": "Vixi adalah asisten AI. Vixi mengingat Anda dan bekerja di aplikasi serta perangkat Anda. Vixi bertanya sebelum mengirim atas nama Anda atau melakukan hal berisiko, kecuali Anda mengizinkannya."
   },
   "notFound": {
     "meta": {
@@ -330,7 +331,7 @@
       },
       "security": {
         "title": "Keamanan",
-        "line": "Persetujuan, pembayaran, dan brankas"
+        "line": "Persetujuan, memori, dan brankas"
       },
       "docs": {
         "title": "Dokumentasi & bantuan",
@@ -508,7 +509,7 @@
         },
         {
           "title": "Hubungkan GitHub dan Slack",
-          "body": "Masuk, atau pasangkan Mac-mu untuk memakai repo yang sudah ada."
+          "body": "Masuk, atau jalankan Vixi di Mac-mu untuk memakai repo yang sudah ada."
         },
         {
           "title": "Bilang apa yang perlu diperbaiki",
@@ -531,11 +532,11 @@
       "faqs": [
         {
           "q": "Apakah aku perlu langganan Claude atau ChatGPT?",
-          "a": "Untuk Claude Code atau Codex, ya. Vixi memakai paket dan batas milikmu sendiri. Tanpa itu, Vixi hanya membuat perubahan kode kecil sendiri."
+          "a": "Untuk Claude Code atau Codex, ya. Vixi memakai paket dan batas milikmu sendiri. Tanpa itu, Vixi membuat perubahan kodenya sendiri dengan modelnya sendiri."
         },
         {
           "q": "Kodenya dijalankan di mana?",
-          "a": "Di Mac atau PC-mu kalau terhubung. Kalau tidak, Vixi meng-clone repo dari GitHub ke ruang kerja cloud lalu mem-push sebuah branch."
+          "a": "Di komputermu dengan aplikasi desktop. Atau di Vixi Cloud milikmu, yang meng-clone repo dari GitHub lalu mem-push sebuah branch."
         },
         {
           "q": "Bisakah aku memantaunya dari ponsel?",
@@ -592,12 +593,12 @@
       ],
       "safety": {
         "title": "Tidak ada yang terkirim tanpa izinmu.",
-        "body": "Mengirim email atas nama Anda butuh persetujuan Anda, kecuali Anda mengizinkan Vixi mengirim sendiri di Pengaturan → Mode otomatis. Vixi hanya membaca akun Google yang Anda hubungkan."
+        "body": "Mengirim email atas nama Anda butuh persetujuan Anda, kecuali Anda mengizinkan Vixi mengirim sendiri di Pengaturan. Vixi hanya membaca akun Google yang Anda hubungkan."
       },
       "faqs": [
         {
           "q": "Apakah Vixi mengirim email sendiri?",
-          "a": "Tidak, kecuali Anda mengizinkannya. Secara default, mengirim atas nama Anda meminta persetujuan; Anda bisa mengizinkan Vixi mengirim sendiri di Pengaturan → Mode otomatis."
+          "a": "Tidak, kecuali Anda mengizinkannya. Secara default, mengirim atas nama Anda meminta persetujuan; Anda bisa mengizinkan Vixi mengirim sendiri di Pengaturan."
         },
         {
           "q": "Akun email apa saja yang bisa dipakai?",
@@ -733,7 +734,7 @@
         },
         {
           "q": "Apakah Vixi memposting tanpa bertanya?",
-          "a": "Tidak, kecuali Anda mengizinkannya. Secara default, memposting atas nama Anda meminta persetujuan; Anda bisa mengizinkan Vixi memposting sendiri di Pengaturan → Mode otomatis."
+          "a": "Tidak, kecuali Anda mengizinkannya. Secara default, memposting atas nama Anda meminta persetujuan; Anda bisa mengizinkan Vixi memposting sendiri di Pengaturan."
         },
         {
           "q": "Apakah admin workspace-ku perlu menyetujuinya?",
@@ -795,7 +796,7 @@
       "faqs": [
         {
           "q": "Apa yang bisa dipesan Vixi saat ini?",
-          "a": "Tiket pesawat, dengan harga langsung dari ratusan maskapai. Hotel, restoran, dan transportasi segera hadir."
+          "a": "Belum ada: pemesanan segera hadir. Saat ini Vixi bisa mencari penerbangan dan merencanakan perjalanan bersamamu."
         },
         {
           "q": "Bagaimana cara bayarnya?",
@@ -870,7 +871,7 @@
         },
         {
           "q": "Apa yang bisa aku bayar saat ini?",
-          "a": "Saat ini tiket pesawat dan checkout belanja. Pembayaran tagihan segera hadir."
+          "a": "Belum ada. Pembayaran segera hadir."
         }
       ],
       "meta": {
@@ -1001,7 +1002,7 @@
         },
         {
           "q": "Apakah memoriku dipakai untuk melatih AI?",
-          "a": "Tidak. Bukan oleh kami, dan bukan oleh penyedia model yang kami pakai."
+          "a": "Tidak. Kami tidak pernah memakai percakapan atau memorimu untuk melatih model AI."
         }
       ],
       "meta": {
@@ -1011,11 +1012,11 @@
     },
     "devices": {
       "title": "Semua perangkatmu",
-      "short": "Web, Android, dan komputermu.",
+      "short": "Desktop, Android, dan web.",
       "ogSubtitle": "Aplikasi Vixi AI dan komputermu.",
       "ogTitle": "Vixi di setiap perangkat.",
       "headline": "Vixi di ponsel dan komputermu.",
-      "subhead": "Ngobrol dengan Vixi di Android atau web. Hubungkan Mac atau PC-mu dan Vixi bisa mencari file, menjalankan perintah, dan memakai browser di sana.",
+      "subhead": "Ngobrol dengan Vixi di Android atau web. Pasang aplikasi desktop di Mac, PC, atau komputer Linux-mu dan Vixi bisa mencari file, menjalankan perintah, dan memakai browser di sana.",
       "does": [
         "Mulai di ponsel, lanjutkan di web. Memorimu ikut.",
         "Mencari deck di Mac-mu, memperbaruinya, dan mengirim PDF ke ponselmu.",
@@ -1033,11 +1034,11 @@
       "steps": [
         {
           "title": "Dapatkan aplikasi Vixi AI",
-          "body": "Android atau web saat ini. iPhone segera hadir."
+          "body": "Desktop, Android, atau web saat ini. iPhone segera hadir."
         },
         {
           "title": "Hubungkan komputermu",
-          "body": "Pasang konektornya dan setujui kodenya di aplikasi."
+          "body": "Pasang aplikasi desktop lalu masuk."
         },
         {
           "title": "Minta dari mana saja",
@@ -1055,12 +1056,12 @@
       ],
       "safety": {
         "title": "Hanya folder yang kamu izinkan.",
-        "body": "Konektor hanya bekerja di folder yang kamu aktifkan, dan bertanya dulu sebelum perubahan berisiko. Perangkat hilang? Cabut aksesnya dari perangkat lain."
+        "body": "Aplikasi desktop hanya bekerja di folder yang kamu izinkan, dan bertanya dulu sebelum perubahan berisiko. Perangkat hilang? Keluarkan dari perangkat lain."
       },
       "faqs": [
         {
           "q": "Perangkat apa saja yang bisa dipakai saat ini?",
-          "a": "Android, aplikasi web, dan Mac atau PC-mu lewat konektor komputer. iPhone dan penginstal sekali klik segera hadir."
+          "a": "Android, aplikasi web, dan aplikasi desktop untuk Mac, Windows, dan Linux. iPhone segera hadir."
         },
         {
           "q": "Apa yang bisa dilakukan Vixi di komputerku?",
@@ -1068,12 +1069,12 @@
         },
         {
           "q": "Bagaimana kalau ponselku hilang?",
-          "a": "Buka Devices di perangkat lain yang sedang masuk lalu cabut aksesnya. Perangkat itu keluar dalam hitungan detik."
+          "a": "Masuk di app.tavix.dev di perangkat lain lalu keluarkan perangkat itu."
         }
       ],
       "meta": {
         "title": "Vixi di ponsel dan komputermu",
-        "description": "Ngobrol dengan Vixi di Android atau web. Hubungkan komputermu dan Vixi bisa mencari file, menjalankan perintah, dan memakai browser."
+        "description": "Ngobrol dengan Vixi di Android atau web. Pasang aplikasi desktop dan Vixi bisa mencari file, menjalankan perintah, dan memakai browser."
       }
     },
     "shopping": {
@@ -1162,7 +1163,7 @@
         },
         {
           "title": "Menjangkau komputermu dari ponsel",
-          "body": "Dengan konektor komputer, Vixi menjalankan perintah di Mac atau PC-mu, hanya di folder yang kamu izinkan. Vixi bertanya dulu sebelum menghapus.",
+          "body": "Dengan aplikasi desktop, Vixi menjalankan perintah di Mac, PC, atau komputer Linux-mu, hanya di folder yang kamu izinkan. Vixi bertanya dulu sebelum menghapus.",
           "example": "Jalankan tes di Mac-ku, perbaiki yang gagal, dan buka PR."
         },
         {
@@ -1174,11 +1175,11 @@
       "faqs": [
         {
           "q": "Apakah aku perlu Claude Code atau Codex sendiri?",
-          "a": "Ya. Vixi memakai langgananmu sendiri. Vixi menulis prompt dan mereviu; agen coding-mu yang menulis kodenya."
+          "a": "Tidak, tapi itu membantu. Vixi bisa mengubah kode sendiri dengan modelnya sendiri. Agar Vixi menjalankan Claude Code atau Codex, hubungkan langgananmu sendiri."
         },
         {
           "q": "Kodenya dijalankan di mana?",
-          "a": "Di Mac atau PC-mu, di folder yang kamu izinkan, atau di ruang kerja cloud hasil clone dari GitHub."
+          "a": "Di komputermu dengan aplikasi desktop, di folder yang kamu izinkan, atau di Vixi Cloud milikmu, hasil clone dari GitHub."
         },
         {
           "q": "Bisakah Vixi me-merge pull request?",
@@ -1186,7 +1187,7 @@
         },
         {
           "q": "Berapa biayanya?",
-          "a": "Gratis untuk mulai, tanpa kartu. Plus dan Pro bisa lebih banyak dan dimulai dengan uji coba gratis 1 bulan. Lihat Harga."
+          "a": "Gratis dengan kunci model milikmu sendiri, tanpa kartu. Plus dan Pro menjalankan Vixi Cloud untukmu dan dimulai dengan uji coba gratis 1 bulan. Lihat Harga."
         }
       ],
       "meta": {
@@ -1225,7 +1226,7 @@
         },
         {
           "title": "Membereskan perjalananmu",
-          "body": "Vixi mencari tarif terkini, memesan pilihanmu, memperbarui kalender, dan memberi tahu Sam.",
+          "body": "Segera hadir: Vixi mencari tarif terkini, memesan pilihanmu, memperbarui kalender, dan memberi tahu Sam.",
           "example": "Penerbanganku dibatalkan. Bereskan perjalananku."
         }
       ],
@@ -1240,16 +1241,16 @@
         },
         {
           "q": "Bagaimana Vixi membayar tiket pesawat?",
-          "a": "Kamu melihat tarif dan totalnya, lalu setujui dengan Face ID, sidik jari, atau passkey, dalam batasmu."
+          "a": "Belum bisa: pembayaran segera hadir. Saat tersedia, kamu akan melihat tarif dan totalnya, lalu menyetujui dengan Face ID atau sidik jari, dalam batasmu."
         },
         {
           "q": "Berapa biayanya?",
-          "a": "Gratis untuk mulai, tanpa kartu. Plus dan Pro bisa lebih banyak dan dimulai dengan uji coba gratis 1 bulan. Lihat Harga."
+          "a": "Gratis dengan kunci model milikmu sendiri, tanpa kartu. Plus dan Pro menjalankan Vixi Cloud untukmu dan dimulai dengan uji coba gratis 1 bulan. Lihat Harga."
         }
       ],
       "meta": {
         "title": "Vixi untuk profesional",
-        "description": "Vixi mencari waktu rapat di Google Kalender, merangkum Slack, memesan tiket pesawat, dan menyusun balasan Gmail. Vixi bertanya dulu sebelum mengirim atau memesan apa pun."
+        "description": "Vixi mencari waktu rapat di Google Kalender, merangkum Slack, mencarikan tiket pesawat, dan menyusun balasan Gmail. Vixi bertanya dulu sebelum mengirim apa pun."
       },
       "ogTitle": "Vixi untuk\nprofesional",
       "ogSubtitle": "Rapat, Slack, dan perjalanan, dengan persetujuanmu.",
@@ -1262,9 +1263,9 @@
     },
     "founders": {
       "label": "Founder & tim kecil",
-      "navLine": "Pelanggan, invoice, toko, kode, dan memori.",
-      "headline": "Pelanggan, toko, dan kode, beres.",
-      "subhead": "Vixi mencari pelanggan, menjalankan tokomu, menagih invoice, dan merilis kode. Vixi mengingat cara kerjamu.",
+      "navLine": "Pelanggan, invoice, kode, dan memori.",
+      "headline": "Pelanggan, invoice, dan kode, beres.",
+      "subhead": "Vixi mencari pelanggan, menagih invoice, dan merilis kode. Vixi mengingat cara kerjamu.",
       "features": [
         {
           "title": "Mencari pelanggan dan mengirim email",
@@ -1273,7 +1274,7 @@
         },
         {
           "title": "Menjalankan toko Shopify-mu",
-          "body": "Vixi membaca penjualan dan stok, mengingat pemasok langgananmu, dan menyusun draf restok untuk kamu setujui.",
+          "body": "Segera hadir: Vixi membaca penjualan dan stok, mengingat pemasok langgananmu, dan menyusun draf restok untuk kamu setujui.",
           "example": "Bagaimana kinerja toko Shopify-ku minggu ini? Restok yang menipis."
         },
         {
@@ -1282,8 +1283,8 @@
           "example": "Lihat laporan bug terbaru di Slack dan perbaiki."
         },
         {
-          "title": "Menagih invoice, membayar dengan izinmu",
-          "body": "Vixi mengirim pengingat sopan dan mengingat siapa yang suka telat bayar. Setiap pembayaran butuh persetujuanmu di ponsel.",
+          "title": "Menagih invoice untukmu",
+          "body": "Vixi mengirim pengingat sopan dan mengingat siapa yang suka telat bayar. Setiap email menunggu persetujuanmu.",
           "example": "Tagih semua invoice bulan ini yang belum dibayar."
         }
       ],
@@ -1294,24 +1295,24 @@
         },
         {
           "q": "Apakah ada paket untuk tim?",
-          "a": "Ya: Vixi AI for Work, dalam akses awal. Satu Vixi untuk seluruh perusahaanmu, dengan memori bersama dan kontrol admin. Mulai pilot untuk mencobanya."
+          "a": "Belum. Vixi AI for Work belum tersedia, jadi untuk sekarang setiap orang memakai Vixi-nya sendiri."
         },
         {
           "q": "Bagaimana cara kerja batas pembayaran?",
-          "a": "Kamu mengatur batas per pembayaran dan per bulan. Setiap pembayaran butuh persetujuanmu di ponsel."
+          "a": "Pembayaran segera hadir. Kamu akan mengatur batas per pembayaran dan per bulan, dan setiap pembayaran akan butuh persetujuanmu di ponsel."
         },
         {
           "q": "Apakah bisa dipakai dengan Shopify dan CRM kami?",
-          "a": "Bisa. Hubungkan toko dan CRM-mu, dan Vixi membaca penjualan, stok, dan pelanggan. Vixi bertanya dulu sebelum mengirim email ke pelanggan atau memesan stok."
+          "a": "Shopify segera hadir. Vixi bisa bekerja dengan CRM lewat server MCP, dan bertanya dulu sebelum mengirim email ke pelanggan."
         },
         {
           "q": "Berapa biayanya?",
-          "a": "Gratis untuk mulai, tanpa kartu. Plus dan Pro bisa lebih banyak dan dimulai dengan uji coba gratis 1 bulan. Lihat Harga."
+          "a": "Gratis dengan kunci model milikmu sendiri, tanpa kartu. Plus dan Pro menjalankan Vixi Cloud untukmu dan dimulai dengan uji coba gratis 1 bulan. Lihat Harga."
         }
       ],
       "meta": {
         "title": "Vixi untuk founder dan tim kecil",
-        "description": "Vixi mencari pelanggan, menjalankan toko Shopify-mu, menagih invoice, merilis kode dengan agen coding-mu, dan mengingat bisnismu. Vixi bertanya dulu sebelum mengirim atau membayar."
+        "description": "Vixi mencari pelanggan, menagih invoice, merilis kode dengan agen coding-mu, dan mengingat bisnismu. Vixi bertanya dulu sebelum mengirim apa pun."
       },
       "next": {
         "title": "Pakai Vixi untuk kerja?",
@@ -1319,7 +1320,7 @@
         "cta": "Lihat Enterprise"
       },
       "ogTitle": "Vixi untuk founder\ndan tim kecil",
-      "ogSubtitle": "Pelanggan, toko, invoice, dan kode.",
+      "ogSubtitle": "Pelanggan, invoice, dan kode.",
       "eyebrow": "Vixi untuk founder dan tim kecil"
     },
     "families": {
@@ -1345,14 +1346,14 @@
         },
         {
           "title": "Merencanakan perjalanan keluarga",
-          "body": "Vixi mencari tarif terkini untuk semua orang dan memesan yang kamu pilih. Kamu menyetujui pembayaran, dalam batasmu.",
+          "body": "Vixi mencari tarif untuk semua orang dan merencanakan perjalanan. Pemesanan dan pembayaran segera hadir.",
           "example": "Cari penerbangan untuk empat orang ke Orlando bulan Maret. Kursi sama seperti terakhir kali."
         }
       ],
       "faqs": [
         {
           "q": "Bisakah Vixi mengeluarkan uang tanpa bertanya?",
-          "a": "Tidak. Setiap pembayaran butuh persetujuanmu di ponsel, dalam batasmu."
+          "a": "Tidak. Vixi belum bisa melakukan pembayaran saat ini. Saat pembayaran tersedia, setiap pembayaran akan butuh persetujuanmu di ponsel."
         },
         {
           "q": "Di mana hal-hal yang diingat Vixi disimpan?",
@@ -1360,16 +1361,16 @@
         },
         {
           "q": "Bisakah Vixi memesan belanja dapur?",
-          "a": "Vixi membandingkan harga dan pengiriman di browser-mu dan memesan setelah kamu setujui."
+          "a": "Vixi membandingkan harga dan pengiriman di browser. Memesan untukmu segera hadir."
         },
         {
           "q": "Berapa biayanya?",
-          "a": "Gratis untuk mulai, tanpa kartu. Plus dan Pro bisa lebih banyak dan dimulai dengan uji coba gratis 1 bulan. Lihat Harga."
+          "a": "Gratis dengan kunci model milikmu sendiri, tanpa kartu. Plus dan Pro menjalankan Vixi Cloud untukmu dan dimulai dengan uji coba gratis 1 bulan. Lihat Harga."
         }
       ],
       "meta": {
         "title": "Vixi untuk keluarga",
-        "description": "Vixi mengingat alergi dan favorit, menambahkan tanggal sekolah ke kalendermu, mengirim file dari komputer ke ponsel, dan memesan tiket pesawat keluarga dengan persetujuanmu."
+        "description": "Vixi mengingat alergi dan favorit, menambahkan tanggal sekolah ke kalendermu, mengirim file dari komputer ke ponsel, dan merencanakan perjalanan keluarga."
       },
       "ogTitle": "Vixi untuk\nkeluarga",
       "ogSubtitle": "Tanggal sekolah, formulir, dan perjalanan, di satu tempat.",
@@ -8389,7 +8390,7 @@
       "lead": "Vixi mengingatmu, lalu menyelesaikan pekerjaan utuh di berbagai aplikasimu.",
       "getTuti": "Dapatkan Vixi",
       "seeItWork": "Lihat cara kerjanya",
-      "availability": "Paket Free · Web · Beta Android"
+      "availability": "Gratis · Mac · Windows · Linux · Android · Web"
     },
     "gallery": {
       "previous": "Sebelumnya",
@@ -8432,7 +8433,7 @@
           "alt": "Tangan memegang ponsel di atas mesin kartu di meja kasir toko",
           "ask": "Bayar penerbangan klienku.",
           "done": "Dibayar dengan Face ID",
-          "caption": "Membayar setelah kamu setujui di ponsel."
+          "caption": "Segera hadir: membayar setelah kamu setujui di ponsel."
         },
         "code": {
           "label": "Kode",
@@ -8461,7 +8462,7 @@
           "approved": "Disetujui di ponselmu",
           "flightFor": "Penerbangan untuk klien",
           "name": "Pembayaran",
-          "line": "Membayar perjalanan, dengan persetujuanmu."
+          "line": "Segera hadir: membayar perjalanan, dengan persetujuanmu."
         },
         "inbox": {
           "label": "Kotak masuk",
@@ -8482,7 +8483,7 @@
           "ask": "Bereskan perjalananku yang batal.",
           "done": "Dipesan ulang, Sam diberi tahu",
           "name": "Perjalanan",
-          "line": "Memesan tiket dan membereskan perjalanan yang batal."
+          "line": "Segera hadir: memesan tiket dan membereskan perjalanan yang batal."
         },
         "slack": {
           "label": "Slack",
@@ -8600,15 +8601,15 @@
         },
         "android": {
           "name": "Android",
-          "label": "Beta"
+          "label": "Tersedia sekarang"
         },
         "iphone": {
           "name": "iPhone",
           "label": "Segera hadir"
         },
         "desktop": {
-          "name": "Mac dan Windows",
-          "label": "Segera hadir"
+          "name": "Mac, Windows, dan Linux",
+          "label": "Tersedia sekarang"
         }
       },
       "yourApps": "Bekerja dengan aplikasimu.",
@@ -8685,11 +8686,11 @@
     },
     "security": {
       "title": "Kamu menyetujui yang penting.",
-      "lead": "Vixi bertanya dulu sebelum mengirim atas namamu atau membayar.",
+      "lead": "Vixi bertanya dulu sebelum mengirim atas namamu atau menjalankan hal berisiko.",
       "button": "Keamanan",
       "pillars": {
         "approval": "Bertanya dulu sebelum langkah besar.",
-        "payments": "Face ID untuk pembayaran.",
+        "payments": "Face ID untuk persetujuan.",
         "vault": "Brankas terenkripsi.",
         "modes": "Atur tingkat izinmu."
       },
@@ -8729,7 +8730,7 @@
       "faqs": [
         {
           "q": "Apakah aman menghubungkan akunku?",
-          "a": "Vixi bertanya dulu sebelum mengirim atas namamu. Vixi membayar hanya setelah kamu setujui dengan Face ID, sidik jari, atau passkey. <link>Keamanan</link>"
+          "a": "Vixi bertanya dulu sebelum mengirim atas namamu atau menjalankan hal berisiko. Kata sandi tersimpan di brankas terenkripsi yang tidak pernah dilihat model AI. <link>Keamanan</link>"
         },
         {
           "q": "Apakah Vixi mengingatku?",
@@ -8737,18 +8738,18 @@
         },
         {
           "q": "Berapa biayanya?",
-          "a": "Gratis untuk mulai, tanpa kartu. Plus dan Pro masing-masing dimulai dengan uji coba gratis 1 bulan. <link>Harga</link>"
+          "a": "Gratis dengan kunci model milikmu sendiri atau server milikmu sendiri, tanpa kartu. Plus dan Pro menjalankan Vixi Cloud untukmu, sudah termasuk pemakaian model, dan masing-masing dimulai dengan uji coba gratis 1 bulan. <link>Harga</link>"
         },
         {
           "q": "Vixi bisa dipakai dengan aplikasi apa saja?",
-          "a": "GitHub, Slack, Gmail, Kalender, Drive, WhatsApp, Claude Code, Codex, Shopify, CRM-mu, dan lainnya. <link>Semua integrasi</link>"
+          "a": "GitHub, Slack, Gmail, Kalender, Drive, WhatsApp, Telegram, Claude Code, Codex, server MCP apa pun, dan lainnya. <link>Semua integrasi</link>"
         },
         {
           "q": "Bisakah dipakai di ponsel dan komputer?",
-          "a": "Bisa. Web dan Android (beta) saat ini, dan Vixi bisa menjangkau komputermu dari ponsel. iPhone segera hadir. <link>Unduh</link>"
+          "a": "Bisa. Mac, Windows, Linux, Android, dan web saat ini, dan Vixi bisa menjangkau komputermu dari ponsel. iPhone segera hadir di App Store. <link>Unduh</link>"
         }
       ],
-      "lead": "Plus dan Pro membuat Vixi lebih pintar, dan masing-masing diawali uji coba gratis 1 bulan."
+      "lead": "Plus dan Pro menjalankan Vixi milikmu di Vixi Cloud, sudah termasuk pemakaian model, dan masing-masing diawali uji coba gratis 1 bulan."
     },
     "finalCta": {
       "title": "Sapa Vixi.",
@@ -8760,7 +8761,7 @@
       "label": "Vixi AI for Work",
       "eyebrow": "Vixi AI for Work",
       "title": "Satu AI untuk seluruh perusahaan.",
-      "lead": "Vixi paham dokumenmu, menghormati siapa boleh melihat apa, dan bekerja di bawah kendali tim IT-mu. Akses awal.",
+      "lead": "Vixi paham dokumenmu, menghormati siapa boleh melihat apa, dan bekerja di bawah kendali tim IT-mu. Belum tersedia.",
       "pillars": [
         {
           "icon": "lock",
@@ -8815,7 +8816,7 @@
         },
         {
           "title": "Kamu menyetujui yang penting.",
-          "body": "Sebelum mengirim atas namamu atau membayar, Vixi menunjukkannya dan menunggu."
+          "body": "Sebelum mengirim atas namamu atau melakukan hal berisiko, Vixi menunjukkannya dan menunggu."
         },
         {
           "title": "Selesai, dan diingat.",
@@ -8858,7 +8859,7 @@
       "title": "Sumber terbuka. Hosting sendiri.",
       "lead": "Jalankan Vixi di server Anda dengan Docker dan kunci model Anda sendiri.",
       "command": "Instal dengan satu perintah",
-      "licence": "Server berlisensi AGPL-3.0. Aplikasi, SDK, dan konektor komputer berlisensi Apache-2.0.",
+      "licence": "Vixi open source dengan lisensi MIT, berbasis Hermes Agent dari Nous Research.",
       "github": "Lihat di GitHub",
       "images": "Image kontainer"
     },
@@ -8914,11 +8915,11 @@
         },
         "shopping": {
           "name": "Belanja",
-          "line": "Membandingkan harga, mencari promo, dan memakai marketplace."
+          "line": "Membandingkan harga dan mencari promo. Checkout segera hadir."
         },
         "payments": {
           "name": "Pembayaran",
-          "line": "Hanya membayar setelah kamu menyetujui di perangkatmu."
+          "line": "Segera hadir: hanya membayar setelah kamu menyetujui di perangkatmu."
         },
         "maps": {
           "name": "Peta dan cuaca",
@@ -8930,7 +8931,7 @@
         },
         "teams": {
           "name": "Teams",
-          "line": "Pengetahuan bersama, rekan tim AI, dan persetujuan untuk perusahaan."
+          "line": "Vixi untuk perusahaan: belum tersedia."
         }
       }
     }
@@ -9075,7 +9076,7 @@
       "title": "Kenapa kami membuat Vixi.",
       "paragraphs": [
         "Rencanamu ada di kalender, keputusanmu di Slack, kodemu di GitHub, dan file-mu di laptop. Kebanyakan asisten hanya melihat satu per satu, melupakanmu setelah tiap chat, dan menjawab alih-alih mengerjakan.",
-        "Vixi terhubung ke semuanya dan mengingatmu secara permanen: orang-orangmu, preferensimu, apa yang kamu putuskan minggu lalu. Minta sekali, lalu Vixi mengerjakan langkah-langkahnya. Vixi bertanya dulu sebelum mengirim atas namamu atau membayar."
+        "Vixi terhubung ke semuanya dan mengingatmu secara permanen: orang-orangmu, preferensimu, apa yang kamu putuskan minggu lalu. Minta sekali, lalu Vixi mengerjakan langkah-langkahnya. Vixi bertanya dulu sebelum mengirim atas namamu atau melakukan hal berisiko. Vixi berbasis Hermes Agent dari Nous Research (MIT)."
       ],
       "names": "Vixi AI adalah asisten AI-nya, dan <b>Vixi</b> adalah sosok ramah yang kamu ajak bicara."
     },
@@ -9103,11 +9104,11 @@
       "items": [
         {
           "title": "Vixi mengerjakan tugasnya.",
-          "body": "Vixi memperbaiki bug dengan Claude Code milikmu, merencanakan hari Sabtu bersama teman-temanmu, dan memesan tiket pesawat. Lalu Vixi menunjukkan apa yang sudah dikerjakan."
+          "body": "Vixi memperbaiki bug dengan Claude Code milikmu, merencanakan hari Sabtu bersama teman-temanmu, dan mencarikan tiket pesawat. Lalu Vixi menunjukkan apa yang sudah dikerjakan."
         },
         {
           "title": "Vixi bertanya sebelum langkah penting.",
-          "body": "Pesan yang dikirim atas namamu dan pembayaran selalu menunggu persetujuanmu. Pembayaran butuh Face ID, sidik jari, atau passkey. Untuk langkah berisiko lainnya, seperti menghapus file, kamu yang mengatur seberapa sering Vixi bertanya."
+          "body": "Pesan yang dikirim atas namamu menunggu persetujuanmu. Untuk langkah berisiko lainnya, seperti menghapus file atau menjalankan perintah, kamu yang mengatur seberapa sering Vixi bertanya."
         },
         {
           "title": "Vixi mengingatmu secara permanen.",
@@ -9115,7 +9116,7 @@
         },
         {
           "title": "Ada di semua perangkatmu.",
-          "body": "Android dan web, plus komputermu lewat konektor komputer. Mulai di ponsel, lanjutkan di laptop."
+          "body": "Mac, Windows, Linux, Android, dan web. Mulai di ponsel, lanjutkan di laptop."
         }
       ]
     },
@@ -9124,7 +9125,7 @@
       "lead": "Vixi sedang dalam beta publik: kami membangunnya bersama pengguna pertama. Beberapa fitur masih kasar, dan yang belum siap diberi label “Segera hadir”. Beri tahu kami apa yang ingin kamu minta dari Vixi berikutnya.",
       "cta": "Dapatkan Vixi",
       "faq": "Baca FAQ",
-      "contact": "Info kontak segera hadir. Sementara itu, <faq>FAQ</faq> dan <press>press kit</press> punya jawabannya."
+      "contact": "Ada pertanyaan? Kirim email ke support@tavix.dev, atau baca <faq>FAQ</faq> dan <press>press kit</press>."
     }
   },
   "brandPage": {
@@ -9406,7 +9407,7 @@
     },
     "meta": {
       "title": "Dokumentasi & bantuan",
-      "description": "Memulai dengan Vixi: koneksi, coding, browser-mu, perangkat, persetujuan dan pembayaran, tidur dan bangun, paket, dan jawaban atas pertanyaan umum."
+      "description": "Memulai dengan Vixi: koneksi, coding, browser-mu, perangkat, persetujuan, tidur dan bangun, paket, dan jawaban atas pertanyaan umum."
     },
     "title": "Dokumentasi & bantuan",
     "lead": "Siapkan Vixi, hubungkan aplikasi dan perangkatmu, lihat apa yang diingatnya, dan pilih kapan Vixi bertanya.",
@@ -9416,34 +9417,34 @@
     "og": {
       "eyebrow": "Unduh",
       "title": "Pakai Vixi\ndi mana saja.",
-      "subtitle": "Web, Android, dan komputermu. Satu akun, satu Vixi."
+      "subtitle": "Mac, Windows, Linux, Android, dan web. Satu akun, satu Vixi."
     },
     "meta": {
       "title": "Unduh",
-      "description": "Dapatkan aplikasi Vixi AI di web dan Android, konektor komputer untuk Mac, PC, atau Linux, dan hubungkan Chrome atau Safari milikmu. Installer untuk iPhone, Mac, dan Windows segera hadir."
+      "description": "Dapatkan Vixi untuk Mac, Windows, dan Linux, aplikasi Vixi AI untuk Android, atau buka aplikasi web. Aplikasi iPhone segera hadir di App Store."
     },
     "title": "Pakai Vixi di mana saja.",
     "lead": "Masuk di setiap perangkat. Chat, memori, dan koneksimu ikut terbawa.",
     "phone": {
       "title": "Di ponselmu",
-      "lead": "Bicara atau ketik ke Vixi di mana saja, setujui pembayaran dengan Face ID atau sidik jari, dan dapat notifikasi saat tugas selesai. Minta dari ponsel dan Vixi bisa bertindak di komputermu.",
-      "iphone": "iOS 26 atau lebih baru · build pengembangan hanya untuk pengujian. Versi App Store segera hadir.",
-      "androidTitle": "Android beta",
-      "android": "Android 12 atau lebih baru · APK langsung",
-      "androidSoon": "Android beta: segera hadir di halaman ini.",
+      "lead": "Bicara atau ketik ke Vixi di mana saja, setujui yang ditanyakannya dengan Face ID atau sidik jari, dan dapat notifikasi saat tugas selesai. Minta dari ponsel dan Vixi bisa bekerja di komputermu.",
+      "iphone": "Segera hadir di App Store. Sementara itu, pakai aplikasi web di iPhone-mu.",
+      "androidTitle": "Android",
+      "android": "Android 8 atau lebih baru · APK langsung",
+      "androidSoon": "Android: segera hadir di halaman ini.",
       "apk": "Unduh APK"
     },
     "computer": {
       "title": "Di komputermu",
-      "lead": "Memungkinkan Vixi menjangkau file, terminal, dan browser komputermu dari ponsel, serta menjalankan Claude Code atau Codex milikmu di sana. Hanya di folder yang kamu izinkan.",
-      "mac": "Apple silicon · belum dinotarisasi: pertama kali, buka aplikasinya, lalu buka Pengaturan Sistem → Privasi & Keamanan dan pilih “Tetap Buka”",
-      "windows": "Windows 11 · belum ditandatangani kodenya: kalau Edge memblokir unduhan, buka menu “…” lalu pilih “Simpan”, “Tampilkan lebih banyak”, lalu “Tetap simpan”; kalau SmartScreen memberi peringatan, pilih “Info selengkapnya”, lalu “Tetap jalankan”",
-      "linux": "Ubuntu 24.04 atau lebih baru, atau distribusi apa pun dengan glibc 2.39 atau lebih baru (AppImage) · pengguna Ubuntu 24.04+ / Debian 13+ bisa memakai .deb",
+      "lead": "Aplikasi desktop menjalankan Vixi di komputermu. Vixi bisa memakai file, terminal, dan browser-mu, serta menjalankan Claude Code atau Codex milikmu, hanya di folder yang kamu izinkan.",
+      "mac": "macOS 13 atau lebih baru · Apple silicon",
+      "windows": "Windows 10 atau lebih baru (64-bit) · belum ditandatangani kodenya: kalau Edge memblokir unduhan, buka menu “…” lalu pilih “Simpan”, “Tampilkan lebih banyak”, lalu “Tetap simpan”; kalau SmartScreen memberi peringatan, pilih “Info selengkapnya”, lalu “Tetap jalankan”",
+      "linux": "x86_64 atau arm64 · AppImage: jadikan bisa dieksekusi lalu jalankan",
       "serverTitle": "Server tanpa layar (lanjutan)",
-      "installTitle": "Instalasi lewat baris perintah (server Linux)",
-      "installLine": "Memasang konektor komputer dan menautkannya ke akunmu.",
+      "installTitle": "Instalasi lewat baris perintah (macOS, Linux, WSL)",
+      "installLine": "Memasang baris perintah Vixi. Jalankan di server agar Vixi tetap bekerja di sana.",
       "copy": "Salin perintah instal",
-      "login": "Lalu jalankan <cmd>vixi-node login</cmd> di server dan masukkan kode yang muncul di <link>Perangkat → Tambah komputer</link>.",
+      "login": "Lalu jalankan <cmd>hermes setup</cmd> untuk memilih modelmu, dan <cmd>hermes</cmd> untuk memulai. Lihat <link>Memulai</link>.",
       "download": "Unduh",
       "debAlso": "Tersedia juga sebagai .deb"
     },
@@ -9456,7 +9457,7 @@
     },
     "browser": {
       "title": "Di browsermu",
-      "lead": "Biarkan Vixi memakai tab yang terbuka dan akun masuk yang sudah kamu punya: membaca halaman, mengklik, mengetik. Jeda atau putuskan kapan saja.",
+      "lead": "Vixi bisa mengendalikan browser sungguhan untukmu: membaca halaman, mengklik, mengetik. Vixi juga bisa memakai Chrome, Edge, atau Brave milikmu, tempat kamu sudah masuk.",
       "chromeTitle": "Vixi AI for Chrome",
       "chromeDetail": "Chrome, Edge, Brave, dan Arc",
       "safariTitle": "Safari di Mac-mu",
@@ -9469,21 +9470,21 @@
     "og": {
       "eyebrow": "Harga",
       "title": "Mulai gratis.\nUpgrade kapan pun kamu mau.",
-      "subtitle": "Gratis untuk mulai. Ada paket untuk tim juga."
+      "subtitle": "Gratis dengan kunci model milikmu sendiri. Vixi Cloud saat kamu membutuhkannya."
     },
     "meta": {
       "title": "Harga",
-      "description": "Vixi gratis untuk mulai. Plus dan Pro lebih cerdas dan lebih mampu, dan dimulai dengan uji coba gratis 1 bulan. Harga dalam dolar Kanada. Vixi AI for Work dihargai per kursi dalam dolar AS."
+      "description": "Aplikasi Vixi gratis dengan kunci model milikmu sendiri atau server milikmu sendiri. Plus dan Pro menjalankan Vixi Cloud untukmu, sudah termasuk pemakaian model, dan dimulai dengan uji coba gratis 1 bulan. Harga dalam dolar Kanada."
     },
     "title": "Harga yang sederhana.",
-    "lead": "Mulai gratis dengan Vixi pribadimu, yang mengingatmu. Paket berbayar dimulai dengan uji coba gratis 1 bulan.",
+    "lead": "Mulai gratis dengan kunci model milikmu sendiri atau server milikmu sendiri. Plus dan Pro menjalankan Vixi-mu di Vixi Cloud dan dimulai dengan uji coba gratis 1 bulan.",
     "always": {
       "title": "Selalu termasuk.",
       "more": "Cara Vixi menjagamu tetap memegang kendali",
       "items": [
         {
           "title": "Persetujuan",
-          "body": "Pesan yang dikirim atas namamu dan pembayaran selalu menunggu izinmu."
+          "body": "Pesan yang dikirim atas namamu dan perintah berisiko menunggu izinmu."
         },
         {
           "title": "Brankas",
@@ -9504,7 +9505,7 @@
         },
         {
           "q": "Bisa dibatalkan?",
-          "a": "Bisa, kapan saja dari Plan & billing. Paketmu tetap aktif sampai akhir periode yang sudah kamu bayar, lalu kamu dipindahkan ke Free. Vixi, memorinya, dan file-mu tetap disimpan."
+          "a": "Bisa, kapan saja dari Plan & billing. Paketmu tetap aktif sampai akhir periode yang sudah kamu bayar, lalu kamu dipindahkan ke Free. Kamu bisa mengekspor datamu sebelum atau sesudahnya."
         },
         {
           "q": "Bisakah aku ganti paket?",
@@ -9512,7 +9513,7 @@
         },
         {
           "q": "Apa maksud “kecerdasan”?",
-          "a": "Seberapa mampu AI di balik Vixi-mu. Sehari-hari menangani tugas harian. Lebih cerdas bernalar lebih baik untuk masalah yang lebih sulit. Paling mampu adalah yang terkuat kami, untuk pekerjaan besar yang banyak langkah."
+          "a": "Seberapa mampu model yang termasuk dalam paketmu. Plus memakai model yang lebih cerdas, dan Pro yang paling mampu, untuk pekerjaan besar yang banyak langkah. Di Free, modelnya adalah yang kamu hubungkan."
         },
         {
           "q": "Apakah ada refund?",
@@ -9524,7 +9525,7 @@
         },
         {
           "q": "Apakah aku perlu langganan Claude atau ChatGPT?",
-          "a": "Tidak. Vixi bekerja sendiri. Agar Vixi menjalankan Claude Code atau Codex milikmu untuk coding, hubungkan langganan itu. Penyedianya yang menagihmu."
+          "a": "Tidak. Plus dan Pro sudah termasuk pemakaian model, dan di Free kamu menghubungkan penyedia model pilihanmu. Agar Vixi menjalankan Claude Code atau Codex milikmu untuk coding, hubungkan langganan itu. Penyedianya yang menagihmu."
         }
       ]
     },
@@ -9539,8 +9540,8 @@
       "billing": "{monthly} jika bulanan",
       "billedYearly": "ditagih tahunan",
       "custom": "Khusus",
-      "pilot": "Mulai uji coba",
-      "talk": "Hubungi tim penjualan",
+      "pilot": "Hubungi kami",
+      "talk": "Hubungi kami",
       "everythingIn": "Semua yang ada di {plan}, plus:",
       "plans": [
         {
@@ -9603,9 +9604,9 @@
       "fine": "Tagihan tahunan memberimu dua bulan gratis. Proses yang gagal di pihak kami tidak pernah ditagih.",
       "more": "Lihat apa yang dilakukan Vixi AI for Work",
       "eyebrow": "Untuk tim dan perusahaan",
-      "talkSales": "Hubungi tim penjualan",
-      "pilotAll": "Mulai pilot",
-      "early": "Vixi AI for Work dalam akses awal. Pilot disiapkan bersama tim kami.",
+      "talkSales": "Hubungi kami",
+      "pilotAll": "Hubungi kami",
+      "early": "Vixi AI for Work belum tersedia. Hubungi kami kalau kamu tertarik.",
       "addons": {
         "title": "Add-on",
         "name": "Add-on",
@@ -9653,7 +9654,7 @@
     "education": {
       "eyebrow": "Pendidikan",
       "title": "Paket untuk pelajar, guru, dan sekolah.",
-      "lead": "Mulai gratis. Siswa dan guru mulai gratis, dan sekolah menyiapkannya bersama tim kami.",
+      "lead": "Paket ini belum tersedia. Kami akan mengumumkannya di sini.",
       "groups": {
         "individual": "Pelajar dan guru",
         "schools": "Sekolah dan dinas pendidikan"
@@ -9670,7 +9671,7 @@
             "Ulasan dan latihan tanpa batas",
             "Mode Sokratik saat kamu butuh petunjuk"
           ],
-          "cta": "Dapatkan Vixi"
+          "cta": "Hubungi kami"
         },
         "teachers": {
           "name": "Guru",
@@ -9682,7 +9683,7 @@
             "Google Classroom dan Canvas, dengan akunmu sendiri",
             "Tanpa batas dengan paket berbayar"
           ],
-          "cta": "Dapatkan Vixi"
+          "cta": "Hubungi kami"
         },
         "school": {
           "name": "Sekolah",
@@ -9729,8 +9730,8 @@
       "description": "Cara Vixi AI menangani datamu: apa yang dikumpulkan aplikasi, fitur ponsel dan komputer mana yang membacanya, siapa lagi yang memprosesnya, dan cara menghapusnya."
     },
     "title": "Kebijakan privasi",
-    "updated": "19 November 2026",
-    "lede": "Vixi AI (“kami”) memberi setiap orang asisten AI pribadinya sendiri, Vixi, di web, iPhone, Android, dan Mac. Kebijakan ini mencakup situs web Vixi AI, aplikasi Vixi AI, dan konektor komputer. Kebijakan ini menjelaskan apa yang kami kumpulkan, alasannya, siapa lagi yang memprosesnya, dan pilihan yang kamu miliki.",
+    "updated": "6 Desember 2026",
+    "lede": "Vixi AI (“kami”) memberi setiap orang asisten AI pribadinya sendiri, Vixi, di web, Mac, Windows, Linux, iPhone, dan Android. Kebijakan ini mencakup situs web Vixi AI, aplikasi Vixi AI, dan Vixi Cloud. Kebijakan ini menjelaskan apa yang kami kumpulkan, alasannya, siapa lagi yang memprosesnya, dan pilihan yang kamu miliki.",
     "sections": {
       "collect": {
         "title": "Apa yang kami kumpulkan",
@@ -9738,7 +9739,7 @@
           "<b>Data akun:</b> namamu, alamat email, hash kata sandi (bukan kata sandi itu sendiri) dan metode masuk.",
           "<b>Data perangkat:</b> nama dan platform untuk setiap perangkat yang masuk, kunci perangkat publiknya, dan kapan terakhir terlihat. Kami tidak mengumpulkan pengenal iklan.",
           "<b>Data Vixi-mu:</b> percakapan, memori, file, foto yang kamu lampirkan, jadwal, dan pengaturan, yang disimpan di dalam instans pribadimu.",
-          "<b>Token koneksi dan kredensial tersimpan:</b> disimpan terenkripsi di brankasmu (lihat di bawah).",
+          "<b>Token koneksi dan kredensial tersimpan:</b> disimpan di Vixi-mu, bukan di chat-mu (lihat di bawah).",
           "<b>Laporan dukungan:</b> saat kamu menggunakan Report a problem atau melaporkan sebuah jawaban, apa yang kamu tulis, model perangkat dan versi sistem operasimu, dan tangkapan layar hanya jika kamu melampirkannya.",
           "<b>Data operasional:</b> status instans, log error dan crash, serta jumlah penggunaan (token dan permintaan, tidak pernah isi percakapan) yang digunakan untuk menjalankan, mengamankan, dan menagih layanan."
         ]
@@ -9753,7 +9754,7 @@
           "<b>Kamera dan foto.</b> Kamera digunakan untuk memindai halaman atau kode QR dan untuk melampirkan foto ke chat. Foto yang kamu pilih adalah satu-satunya foto yang dapat dilihat aplikasi. Apa pun yang kamu lampirkan disimpan di instansmu dan dikirim ke penyedia model AI jika permintaan membutuhkannya.",
           "<b>Mikrofon dan ucapan.</b> Menahan orb atau tombol mikrofon hanya mendengarkan selama kamu menahannya. Di iPhone, ucapan diubah menjadi teks dengan pengenalan ucapan Apple, di perangkatmu jika perangkatmu mendukungnya dan jika tidak oleh Apple. Di browser web, dikte menggunakan layanan ucapan milik browsermu sendiri, yang dijalankan oleh pembuat browser. Teks dari apa yang kamu ucapkan dikirim ke Vixi.",
           "<b>Face ID, Touch ID, dan passkey.</b> Digunakan di perangkatmu untuk menyetujui pembayaran dan tindakan sensitif. Kami tidak pernah menerima data biometrikmu.",
-          "<b>Penggunaan komputer (Vixi AI untuk Mac dan konektor komputer).</b> Jika kamu memasangnya dan memberikan akses Aksesibilitas dan Perekaman Layar macOS, Vixi dapat melihat dan mengoperasikan aplikasi di komputermu. Untuk itu, Vixi membaca teks dan tata letak di layar dari aplikasi yang telah kamu izinkan, dan dapat mengambil tangkapan layarnya. Semua itu dikirim ke instans pribadimu dan ke penyedia model AI agar Vixi dapat menentukan langkah berikutnya. Fitur ini hanya bekerja di aplikasi dalam daftar izinmu, meminta persetujuan sebelum tindakan sensitif, menolak mengetik di kolom kata sandi, berhenti setelah 8 jam atau 30 menit tidak aktif, dan kamu dapat menghentikannya kapan saja. Log aktivitas di komputermu mencatat apa yang dilakukan, bukan gambarnya. Jangan izinkan aplikasi yang menampilkan informasi yang tidak ingin kamu kirim ke penyedia AI.",
+          "<b>Penggunaan komputer (aplikasi desktop).</b> Jika kamu mengizinkannya, Vixi dapat melihat dan mengoperasikan aplikasi di komputermu. Untuk itu, Vixi membaca apa yang ada di layar pada aplikasi tersebut dan dapat mengambil tangkapan layar, yang dikirim ke Vixi-mu dan ke penyedia model AI agar Vixi dapat menentukan langkah berikutnya. Kamu dapat menghentikannya kapan saja. Jangan izinkan aplikasi yang menampilkan informasi yang tidak ingin kamu kirim ke penyedia AI.",
           "<b>Ekstensi browser.</b> Jika kamu menambahkan Vixi AI for Chrome atau kontrol Safari, Vixi hanya menggunakan browsermu untuk tugas yang kamu berikan, dan kamu bisa menjeda atau memutuskannya kapan saja. Untuk menemukan tab yang tepat, Vixi membaca judul dan alamat tab yang sedang terbuka. Di tab tempatnya bekerja, Vixi membaca teks dan struktur halaman, mengambil tangkapan layar, dan dapat membaca log konsol dan jaringan halaman, penyimpanan situs, dialog, serta unduhan. Jika kamu mengetik atau mengklik di salah satu tab itu, Vixi diberi tahu bahwa kamu melakukannya, tetapi tidak apa yang kamu ketik. Vixi AI for Chrome menyembunyikan kolom kata sandi dan nilai yang tampak rahasia dari apa yang dibacanya (tangkapan layar tetap menampilkan apa yang ada di layar), tidak pernah membaca nilai cookie, dan menghapus header masuk serta token dari log jaringan. Apa yang dibacanya, beserta nama browser ini, hanya dikirim ke instans privatmu dan penyedia model AI, agar Vixi bisa melakukan apa yang kamu minta. Vixi tidak punya akses ke riwayat penjelajahanmu dan tidak melakukan apa pun saat dijeda."
         ]
       },
@@ -9766,17 +9767,17 @@
       "models": {
         "title": "Penyedia model AI",
         "paragraphs": [
-          "Untuk menjawabmu, Vixi mengirimkan bagian percakapanmu yang dibutuhkan permintaan, ditambah apa pun dari fitur di atas yang kamu minta untuk digunakannya (misalnya acara kalender, nama kontak, lokasimu, foto, atau tangkapan layar), ke penyedia model AI yang dikonfigurasi untuk akunmu: misalnya Anthropic melalui Amazon Web Services (Bedrock), atau akun Claude Code atau Codex milikmu sendiri jika kamu menghubungkannya. Penyedia tersebut memproses data berdasarkan ketentuan mereka sendiri dan, berdasarkan perjanjian kami, tidak melatih modelnya dengan data itu.",
+          "Untuk menjawabmu, Vixi mengirimkan bagian percakapanmu yang dibutuhkan permintaan, ditambah apa pun dari fitur di atas yang kamu minta untuk digunakannya (misalnya acara kalender, nama kontak, lokasimu, foto, atau tangkapan layar), ke penyedia model AI yang dipakai Vixi-mu. Di Vixi Cloud, permintaan melewati proxy model kami ke penyedia (misalnya Anthropic), dan proxy mencatat jumlah token untuk jatahmu, bukan isinya. Jika kamu memakai kunci API milikmu sendiri atau menghubungkan akun Claude Code atau Codex milikmu sendiri, permintaan tersebut dikirim ke penyedia itu di bawah akunmu. Penyedia memproses data berdasarkan ketentuan mereka sendiri.",
           "Jawaban AI dapat salah, usang, atau tidak sesuai. Jangan mengandalkannya untuk keputusan medis, hukum, keuangan, atau keselamatan."
         ]
       },
       "sharing": {
         "title": "Siapa lagi yang memproses datamu",
         "items": [
-          "<b>Hosting cloud:</b> Hetzner Online GmbH menjalankan server kami dan instansmu.",
+          "<b>Hosting cloud:</b> Hetzner Online GmbH menjalankan server kami dan instansmu, dan Cloudflare menyimpan cadangan terenkripsi (R2).",
           "<b>Penyedia model AI:</b> seperti dijelaskan di atas.",
           "<b>Stripe:</b> pembayaran dan langganan (lihat Pembayaran).",
-          "<b>Apple dan Google:</b> toko aplikasi, pengenalan ucapan di perangkat jika digunakan, dan masuk jika kamu memilih Google.",
+          "<b>Apple dan Google:</b> toko aplikasi, pengenalan ucapan di perangkat jika digunakan, dan masuk jika kamu memilih Google atau Apple.",
           "<b>Layanan yang kamu hubungkan</b> (misalnya Gmail, Google Calendar, Slack, GitHub): Vixi mengirimkan kepada mereka apa yang kamu minta, berdasarkan ketentuan mereka.",
           "<b>Otoritas</b>, hanya jika diwajibkan oleh hukum."
         ]
@@ -9784,14 +9785,14 @@
       "vault": {
         "title": "Brankas dan rahasia",
         "paragraphs": [
-          "Kata sandi, kunci API, dan token OAuth yang kamu berikan kepada Vixi masuk ke brankas terenkripsi (AES-256-GCM dengan kunci data per pengguna). Semuanya didekripsi hanya di dalam instansmu sendiri saat diperlukan, setiap penggunaan diaudit, dan tidak pernah ditampilkan kepada model AI. Kartu pembayaran disimpan pada pemroses pembayaran kami, Stripe; kami hanya menyimpan referensi Stripe untuk kartu itu serta merek, empat digit terakhir, dan tanggal kedaluwarsanya."
+          "Kata sandi yang kamu simpan untuk situs web masuk ke brankas terenkripsi di mesin yang menjalankan Vixi-mu dan tidak pernah ditampilkan kepada model AI. Kunci API dan token koneksi disimpan di konfigurasi Vixi-mu di mesin tersebut, bukan di chat-mu. Kartu pembayaran disimpan pada pemroses pembayaran kami, Stripe; kami hanya menyimpan referensi Stripe untuk kartu itu serta merek, empat digit terakhir, dan tanggal kedaluwarsanya."
         ]
       },
       "payments": {
         "title": "Pembayaran",
         "paragraphs": [
           "Kartu dan dompet digital disimpan dan ditagih oleh pemroses pembayaran kami, Stripe. Kamu hanya mengetik detail kartu ke kolom aman Stripe (atau Apple Pay / Google Pay); detail itu langsung menuju Stripe dan tidak pernah sampai ke server kami, instansmu, model AI, log kami, atau analitik. Kami hanya menyimpan apa yang kami perlukan untuk menampilkan dan menggunakan metode tersimpanmu: referensi Stripe, merek, empat digit terakhir, bulan dan tahun kedaluwarsa, jenis dompet, dan sidik jari kartu yang digunakan untuk mendeteksi duplikat.",
-          "Vixi hanya dapat membayar setelah kamu menyetujui pembayaran persis itu (pedagang, barang, jumlah, mata uang, dan kartu) di perangkatmu dengan passkey, Face ID, atau sidik jari, dalam batas per pembelian dan bulanan yang kamu tetapkan. Untuk setiap pembayaran kami menyimpan permintaan, persetujuanmu (perangkat atau passkey mana yang menyetujui, tidak pernah data biometrikmu), statusnya, jumlah, pengembalian dana, tautan kuitansi, dan jejak audit. Stripe juga memproses data ini berdasarkan kebijakan privasinya sendiri, termasuk untuk pencegahan penipuan. Catatan pembayaran dan audit disimpan selama diwajibkan oleh undang-undang pencatatan keuangan (di Kanada, umumnya enam tahun), bahkan jika kamu menghapus akunmu; semua yang lain mengikuti aturan retensi di bawah."
+          "Vixi belum dapat melakukan pembelian atau pembayaran untukmu saat ini. Jika kami menambahkannya, kami akan memperbarui kebijakan ini sebelum fitur itu tersedia."
         ]
       },
       "billing": {
@@ -9806,8 +9807,8 @@
         "title": "Retensi dan penghapusan",
         "paragraphs": [
           "Data akunmu disimpan selama akunmu aktif. Log aktivitas akunmu disimpan selama 400 hari dan riwayat penggunaan (apa yang digunakan AI, untuk penagihan dan batas) selama 800 hari, lalu dihapus. Catatan pembayaran dan penagihan disimpan selama diwajibkan oleh hukum pajak dan akuntansi (enam tahun di Kanada; jangka waktunya berbeda di tiap negara), dan catatan keamanan (seperti penghapusan akun dan login dengan Google) selama diperlukan untuk melindungi akun. Cadangan instans disimpan hingga 30 hari. Kamu dapat menghapus kredensial tersimpan, koneksi, file, dan chat kapan saja di aplikasi.",
-          "<b>Untuk menghapus akunmu:</b> buka Settings, pilih Delete account, lalu konfirmasi dengan mengetik email akunmu. Jika aplikasi memberi tahu bahwa penghapusan dari aplikasi belum tersedia, atau kamu tidak dapat masuk, kirim email ke support@tavix.dev dari email akunmu dan kami akan menghapusnya. Kami kemudian menghapus instans, brankas, file, dan cadanganmu dalam 30 hari, dan membatalkan paket berbayar apa pun agar tidak diperpanjang. Kami menyimpan catatan pembayaran dan faktur, serta catatan uji coba gratis, seperti dijelaskan di atas.",
-          "Data lokal di perangkatmu (misalnya log aktivitas konektor komputer) dihapus saat kamu menghapus instalasi aplikasi atau konektor."
+          "<b>Untuk menghapus akunmu:</b> masuk di app.tavix.dev, buka Account, dan di bagian Delete account pilih Delete my account, lalu buka tautan konfirmasi yang kami kirim lewat email. Jika kamu tidak dapat masuk, kirim email ke support@tavix.dev dari email akunmu dan kami akan menghapusnya. Kami kemudian menghapus instans, brankas, file, dan cadanganmu dalam 30 hari, dan membatalkan paket berbayar apa pun agar tidak diperpanjang. Kami menyimpan catatan pembayaran dan faktur, serta catatan uji coba gratis, seperti dijelaskan di atas.",
+          "Data lokal di perangkatmu (misalnya data Vixi yang berjalan di aplikasi desktop) bisa kamu hapus sendiri, dan menghapus instalasi aplikasi akan menghapus data lokalnya."
         ]
       },
       "security": {
@@ -9819,14 +9820,14 @@
       "rights": {
         "title": "Hakmu",
         "paragraphs": [
-          "Tergantung tempat tinggalmu (misalnya berdasarkan GDPR atau PIPEDA), kamu mungkin berhak untuk mengakses, memperbaiki, mengekspor, atau menghapus datamu, dan untuk menolak sebagian pemrosesan. Kamu bisa mengunduh semua datamu sendiri di Pengaturan > Privasi dan bantuan > Unduh datamu, dan menghapus akunmu di sana juga. Untuk hal lainnya, kirim email ke support@tavix.dev. Kami mungkin perlu memastikan bahwa itu benar-benar kamu, dan kami menjawab dalam 30 hari."
+          "Tergantung tempat tinggalmu (misalnya berdasarkan GDPR atau PIPEDA), kamu mungkin berhak untuk mengakses, memperbaiki, mengekspor, atau menghapus datamu, dan untuk menolak sebagian pemrosesan. Kamu bisa mengunduh data akunmu dan menghapus akunmu sendiri di app.tavix.dev, serta mengekspor chat, memori, dan file dari Vixi-mu. Untuk hal lainnya, kirim email ke support@tavix.dev. Kami mungkin perlu memastikan bahwa itu benar-benar kamu, dan kami menjawab dalam 30 hari."
         ]
       },
       "children": {
         "title": "Anak-anak dan usia",
         "paragraphs": [
           "Vixi AI diperuntukkan bagi orang berusia 16 tahun ke atas. Saat membuat akun, kamu menyatakan bahwa usiamu paling sedikit 16 tahun. Kami tidak dengan sengaja mengumpulkan data pribadi dari siapa pun yang berusia di bawah 16 tahun melalui akun pribadi; jika kamu yakin seorang anak memiliki akun, kirim email ke support@tavix.dev dan kami akan menghapusnya.",
-          "Satu-satunya pengecualian adalah penerapan sekolah dari Vixi AI for Education yang disiapkan sekolah bersama tim kami. Siswa di bawah 13 tahun hanya dapat menggunakan Vixi AI dengan cara itu, dengan persetujuan sekolah dan filter konten yang selalu aktif. Dalam penerapan sekolah, sekolah mengendalikan catatan siswa: kami menggunakannya hanya untuk menyediakan Vixi AI kepada sekolah, mengambil hanya yang minimum kami butuhkan dari sistem pembelajaran sekolah, dan mengekspor atau menghapusnya saat sekolah meminta. Siswa tidak dapat mendaftarkan diri sendiri ke penerapan sekolah di aplikasi. Vixi AI tidak dirancang untuk kategori Kids dan kami tidak memasarkannya kepada anak-anak."
+          "Vixi AI tidak dirancang untuk anak-anak di bawah 13 tahun, dan kami tidak memasarkannya kepada anak-anak."
         ]
       },
       "changes": {
@@ -9854,25 +9855,25 @@
       "description": "Ketentuan penggunaan Vixi AI, asisten AI-mu, termasuk usia, konten AI, penggunaan yang dapat diterima, paket, uji coba gratis, perpanjangan, dan pembatalan."
     },
     "title": "Ketentuan layanan",
-    "updated": "19 Oktober 2026",
+    "updated": "6 Desember 2026",
     "lede": "Ketentuan ini mengatur penggunaanmu atas Vixi AI dan asistennya, Vixi. Dengan membuat akun, kamu menyetujuinya.",
     "sections": {
       "beta": {
         "title": "1. Layanan",
         "paragraphs": [
-          "Vixi AI sedang dalam beta publik. Fitur dapat berubah, rusak, atau dihapus, dan layanan dapat sesekali tidak tersedia. Layanan disediakan “apa adanya”, tanpa jaminan apa pun, sejauh diizinkan oleh hukum."
+          "Vixi AI sedang dalam beta publik. Fitur dapat berubah, rusak, atau dihapus, dan layanan dapat sesekali tidak tersedia. Layanan disediakan “apa adanya”, tanpa jaminan apa pun, sejauh diizinkan oleh hukum. Vixi berbasis Hermes Agent dari Nous Research dan open source dengan lisensi MIT; penggunaan kode sumbernya oleh kamu diatur oleh lisensi tersebut, bukan oleh ketentuan ini."
         ]
       },
       "account": {
         "title": "2. Akunmu",
         "paragraphs": [
-          "Kamu harus berusia paling sedikit 16 tahun dan memberikan informasi yang akurat; dengan membuat akun, kamu menyatakan bahwa kamu memenuhinya. Penerapan sekolah dari Vixi AI for Education, yang disiapkan sekolah bersama tim kami, adalah satu-satunya pengecualian dan diatur oleh perjanjian sekolah dengan kami. Kamu bertanggung jawab atas aktivitas di akunmu dan perangkatmu. Cabut akses perangkat yang hilang dari layar Devices."
+          "Kamu harus berusia paling sedikit 16 tahun dan memberikan informasi yang akurat; dengan membuat akun, kamu menyatakan bahwa kamu memenuhinya. Kamu bertanggung jawab atas aktivitas di akunmu dan perangkatmu. Keluarkan perangkat yang hilang di app.tavix.dev."
         ]
       },
       "acts": {
         "title": "3. Vixi bertindak untukmu",
         "paragraphs": [
-          "Vixi melakukan tindakan yang kamu minta, di akun yang kamu hubungkan dan, jika kamu memasang konektor komputer dan mengizinkannya, di komputermu. Kamu tetap bertanggung jawab atas tindakan tersebut. Mode persetujuan (Manual, Pintar, dan Otomatis) memungkinkanmu menentukan apa yang boleh dilakukan Vixi tanpa bertanya; pembayaran selalu memerlukan persetujuan bertanda tanganmu dalam batas yang kamu tetapkan."
+          "Vixi melakukan tindakan yang kamu minta: di akun yang kamu hubungkan, di web, dan di komputermu jika kamu mengizinkannya. Kamu tetap bertanggung jawab atas tindakan tersebut. Mode persetujuan (Manual, Pintar, dan Mati) memungkinkanmu menentukan kapan Vixi harus bertanya sebelum langkah berisiko."
         ]
       },
       "ai": {
@@ -9885,7 +9886,7 @@
       "payments": {
         "title": "3b. Pembayaran",
         "paragraphs": [
-          "Saat Vixi perlu membayar sesuatu, Vixi bertanya kepadamu dengan kartu pembayaran yang menampilkan pedagang, barang, total, dan kartu yang akan digunakan. Tidak ada yang ditagih kecuali kamu menyetujui permintaan persis itu di perangkatmu (passkey, Face ID, atau sidik jari), dalam batas yang kamu tetapkan. Bankmu mungkin meminta konfirmasi (3-D Secure). Kartu diotorisasi terlebih dahulu lalu ditagih hanya saat pembelian dilakukan, tidak lebih dari yang kamu setujui; otorisasi yang tidak terpakai dilepaskan. Kamu dapat melihat setiap pembayaran, kuitansinya, dan pengembalian dana di aplikasi. Jika harga akhir lebih tinggi daripada yang kamu setujui, Vixi harus bertanya lagi kepadamu. Selama beta, pembayaran berjalan dalam mode uji dan tidak ada uang sungguhan yang berpindah; sebelum pembayaran sungguhan diaktifkan, kami akan memperbarui ketentuan ini, termasuk siapa pedagang resminya (merchant of record) dan bagaimana sengketa ditangani."
+          "Vixi belum dapat melakukan pembelian atau pembayaran untukmu saat ini. Jika kami menambahkannya, kami akan memperbarui ketentuan ini sebelum fitur itu tersedia."
         ]
       },
       "use": {
@@ -9928,7 +9929,7 @@
       "ending": {
         "title": "9. Pengakhiran",
         "paragraphs": [
-          "Kamu dapat menghapus akunmu kapan saja dari Settings > Delete account, atau dengan mengirim email ke support@tavix.dev dari email akunmu (batalkan dulu paket berbayar agar tidak diperpanjang; penghapusan juga membatalkannya). Apa yang kami simpan setelah penghapusan dijelaskan dalam Kebijakan privasi. Kami dapat berhenti menawarkan Vixi AI atau mengakhiri aksesmu dengan pemberitahuan yang wajar, dan akan memungkinkanmu mengekspor datamu jika memungkinkan."
+          "Kamu dapat menghapus akunmu kapan saja di app.tavix.dev (Account > Delete account), atau dengan mengirim email ke support@tavix.dev dari email akunmu (batalkan dulu paket berbayar agar tidak diperpanjang; penghapusan juga membatalkannya). Apa yang kami simpan setelah penghapusan dijelaskan dalam Kebijakan privasi. Kami dapat berhenti menawarkan Vixi AI atau mengakhiri aksesmu dengan pemberitahuan yang wajar, dan akan memungkinkanmu mengekspor datamu jika memungkinkan."
         ]
       },
       "changes": {
@@ -9946,7 +9947,7 @@
       "service": {
         "title": "1. Layanan",
         "paragraphs": [
-          "Vixi AI sedang dalam beta publik. Fitur dapat berubah, rusak, atau dihapus, dan layanan dapat sesekali tidak tersedia. Layanan disediakan “apa adanya”, tanpa jaminan apa pun, sejauh diizinkan oleh hukum."
+          "Vixi AI sedang dalam beta publik. Fitur dapat berubah, rusak, atau dihapus, dan layanan dapat sesekali tidak tersedia. Layanan disediakan “apa adanya”, tanpa jaminan apa pun, sejauh diizinkan oleh hukum. Vixi berbasis Hermes Agent dari Nous Research dan open source dengan lisensi MIT; penggunaan kode sumbernya oleh kamu diatur oleh lisensi tersebut, bukan oleh ketentuan ini."
         ]
       }
     }
@@ -9976,11 +9977,11 @@
         },
         "api": {
           "name": "Masuk & akun",
-          "service": "API kontrol"
+          "service": "Akun"
         },
         "edge": {
-          "name": "Chat & suara",
-          "service": "Edge (realtime + chat)"
+          "name": "Model",
+          "service": "Proxy model"
         }
       },
       "up": "Normal",
@@ -11322,7 +11323,7 @@
       "token": "Tempel token",
       "vault": "Simpan ke brankasmu",
       "device": "Tambahkan kartu di Settings",
-      "pair": "Pasangkan komputermu",
+      "pair": "Pasang aplikasi desktop",
       "none": "Bawaan",
       "soon": "Segera hadir"
     },
@@ -11421,7 +11422,7 @@
       },
       "duffel": {
         "can": [
-          "Mencari penerbangan dan memesan yang kamu pilih, setelah kamu setujui.",
+          "Segera hadir: mencari penerbangan dan memesan yang kamu pilih, setelah kamu setujui.",
           "Tarif dari ratusan maskapai"
         ],
         "connectNote": "Hotel dan restoran segera hadir.",
@@ -11429,7 +11430,7 @@
       },
       "phone": {
         "can": [
-          "Bicara atau ketik ke Vixi, dan setujui pembayaran serta tindakan.",
+          "Bicara atau ketik ke Vixi, dan setujui tindakannya.",
           "Minta lewat ponsel, Vixi bertindak di komputermu"
         ],
         "connectLabel": "Unduh aplikasinya dan masuk",
@@ -11440,7 +11441,7 @@
           "Mencari, merapikan, dan mengirim file di folder yang kamu izinkan.",
           "\"Kirim file itu di Mac-ku ke ponselku\""
         ],
-        "connectNote": "Dengan konektor komputer.",
+        "connectNote": "Dengan aplikasi desktop.",
         "keywords": "computer mac pc folders komputer folder file"
       },
       "terminal": {
@@ -11448,7 +11449,7 @@
           "Menjalankan perintah dan tes di komputermu, dan bertanya dulu sebelum yang berisiko.",
           "Mulai build dari ponselmu"
         ],
-        "connectNote": "Dengan konektor komputer.",
+        "connectNote": "Dengan aplikasi desktop.",
         "keywords": "computer shell command line komputer perintah"
       },
       "browser": {
@@ -11456,7 +11457,7 @@
           "Memakai browser-mu sendiri, masuk sebagai kamu, untuk situs tanpa aplikasi.",
           "Isi formulir, bandingkan harga"
         ],
-        "connectNote": "Dengan konektor komputer.",
+        "connectNote": "Dengan aplikasi desktop.",
         "keywords": "computer chrome web sites situs"
       },
       "spotify": {
@@ -11469,7 +11470,7 @@
       },
       "cards": {
         "can": [
-          "Membayar hanya setelah kamu setujui dengan Face ID atau sidik jari, dalam batasmu.",
+          "Segera hadir: membayar hanya setelah kamu setujui dengan Face ID atau sidik jari, dalam batasmu.",
           "Lihat setiap pembayaran"
         ],
         "keywords": "pay card money mandate bayar kartu uang",
@@ -11491,7 +11492,7 @@
       },
       "shopify": {
         "can": [
-          "Mengelola tokomu dari chat: produk, pesanan, harga, diskon, dan stok. Kamu yang memilih hal apa yang ditanyakan dulu, dan setiap perubahan dicatat.",
+          "Segera hadir: mengelola tokomu dari chat: produk, pesanan, harga, diskon, dan stok. Kamu yang memilih hal apa yang ditanyakan dulu, dan setiap perubahan dicatat.",
           "Pulihkan perubahan yang tercatat, atau hubungkan Claude Code atau Codex milikmu untuk kode tema dan aplikasi"
         ],
         "connectLabel": "Masukkan alamat tokomu",
@@ -11547,17 +11548,17 @@
       "apps": "{count, plural, one {# aplikasi} other {# aplikasi}}",
       "empty": {
         "title": "Belum ada aplikasi dengan nama itu.",
-        "body": "Vixi tetap bisa memakai situsnya di browser-mu sendiri, lewat konektor komputer.",
+        "body": "Vixi tetap bisa memakai situsnya di browser sungguhan.",
         "all": "Tampilkan semua aplikasi"
       }
     },
     "meta": {
       "title": "Integrasi",
-      "description": "Semua yang terhubung dengan Vixi: Claude Code, Codex, GitHub, Slack, WhatsApp, Google, Shopify, CRM-mu, tiket pesawat, dan komputermu. Satu Vixi di semua perangkatmu, dengan memori yang sama."
+      "description": "Semua yang terhubung dengan Vixi: Claude Code, Codex, GitHub, Slack, WhatsApp, Telegram, Google, server MCP, dan komputermu. Satu Vixi di semua perangkatmu, dengan memori yang sama."
     },
     "hero": {
       "title": "Semua aplikasimu, bersama.",
-      "lead": "Satu Vixi untuk semua aplikasimu, dari Slack dan GitHub sampai Shopify dan CRM-mu.",
+      "lead": "Satu Vixi untuk semua aplikasimu, dari Slack dan GitHub sampai Telegram dan server MCP apa pun.",
       "live": "{count} aktif hari ini",
       "soon": "{count} segera hadir",
       "anySite": "Situs web apa pun, di browser-mu"
@@ -11582,8 +11583,8 @@
     },
     "browserFallback": {
       "title": "Tak ada aplikasinya? Vixi memakai browser-mu.",
-      "body": "Dengan konektor komputer, Vixi membuka situs di browser-mu sendiri, tempat kamu sudah masuk. Vixi bisa mencari halaman, mengisi formulir, atau membandingkan harga. Lebih lambat dari aplikasi dan bertanya dulu sebelum mengirim.",
-      "cta": "Dapatkan konektor komputer",
+      "body": "Vixi bisa membuka situs di browser sungguhan, atau di browser-mu sendiri, tempat kamu sudah masuk. Vixi bisa mencari halaman, mengisi formulir, atau membandingkan harga. Lebih lambat dari aplikasi dan bertanya dulu sebelum mengirim.",
+      "cta": "Dapatkan aplikasi desktop",
       "alt": "Vixi mengintip dari tepi"
     },
     "cta": {
@@ -11621,9 +11622,9 @@
       "title": "Yang bisa dikerjakan Vixi.",
       "lead": "Sepuluh hal, ditunjukkan selangkah demi selangkah.",
       "pick": "Pilih satu.",
-      "pickLead": "Sepuluh sudah berfungsi.",
+      "pickLead": "Sebagian besar sudah berfungsi.",
       "next": "Berikutnya",
-      "nextList": "Hotel, restoran, perjalanan, dan pembayaran tagihan.",
+      "nextList": "Pembayaran, pemesanan perjalanan, dan checkout belanja.",
       "nextLink": "Lihat yang akan datang",
       "ctaTitle": "Mulai dengan satu tugas."
     },
@@ -11646,7 +11647,7 @@
       "related": "Fitur terkait.",
       "allFeatures": "Semua fitur",
       "soonTitle": "Jadi yang pertama.",
-      "soonLead": "{feature} segera hadir. Gabung beta untuk mendapatkannya lebih dulu.",
+      "soonLead": "{feature} segera hadir. Dapatkan Vixi sekarang dan fitur ini langsung kamu punya saat tersedia.",
       "today": "Yang dikerjakan Vixi hari ini"
     },
     "og": {
@@ -11666,7 +11667,7 @@
     "quote": "“{text}”",
     "features": {
       "title": "Yang dikerjakan Vixi untukmu.",
-      "lead": "Semua ini berfungsi hari ini. Vixi bertanya dulu sebelum mengirim atas namamu atau membayar.",
+      "lead": "Vixi bertanya dulu sebelum mengirim atas namamu atau melakukan hal berisiko.",
       "exampleSr": "Contohnya: ",
       "seeHow": "Lihat caranya"
     },
@@ -11674,33 +11675,33 @@
     "related": "Hal lain yang dikerjakan Vixi.",
     "allUseCases": "Semua contoh penggunaan",
     "faq": "Pertanyaan umum.",
-    "ctaLead": "Mulai gratis di web dan Android.",
+    "ctaLead": "Mulai gratis di Mac, Windows, Linux, Android, dan web.",
     "othersLabel": "Vixi untuk orang lain",
     "alsoFor": "Vixi juga untuk"
   },
   "security": {
     "meta": {
       "title": "Keamanan & privasi",
-      "description": "Bagaimana Vixi meminta persetujuanmu sebelum mengirim pesan atas namamu atau membayar, bagaimana mode persetujuan mengatur langkah berisiko lainnya, bagaimana pembayaran disetujui dengan Face ID, sidik jari, atau passkey, bagaimana brankas menjaga kata sandi dari model AI, dan bagaimana kamu melihat, mengedit, dan menghapus yang diingat Vixi."
+      "description": "Bagaimana Vixi meminta persetujuanmu sebelum mengirim pesan atas namamu atau menjalankan perintah berisiko, bagaimana mode persetujuan bekerja, bagaimana brankas menjaga kata sandi dari model AI, dan bagaimana kamu melihat, mengedit, dan menghapus yang diingat Vixi."
     },
     "og": {
       "eyebrow": "Keamanan & privasi",
       "title": "Vixi bertanya sebelum\nlangkah yang penting.",
-      "subtitle": "Pesan atas nama Anda dan pembayaran butuh persetujuan Anda, kecuali Anda mengizinkannya."
+      "subtitle": "Pesan atas nama Anda dan perintah berisiko butuh persetujuan Anda, kecuali Anda mengizinkannya."
     },
     "hero": {
       "eyebrow": "Keamanan & privasi",
       "title": "Vixi bertanya sebelum langkah yang penting.",
-      "lead": "Secara default Vixi bertanya sebelum mengirim atas nama Anda atau membayar. Anda yang menentukan seberapa sering ia bertanya untuk hal lain, dan apa yang boleh ia lakukan sendiri."
+      "lead": "Secara default Vixi bertanya sebelum mengirim atas nama Anda atau menjalankan perintah berisiko. Anda yang menentukan seberapa sering ia bertanya untuk hal lain, dan apa yang boleh ia lakukan sendiri."
     },
     "pillars": {
       "approvals": {
         "title": "Persetujuan",
-        "body": "Selalu sebelum pesan atas namamu dan pembayaran."
+        "body": "Sebelum pesan atas namamu dan perintah berisiko."
       },
       "payments": {
         "title": "Persetujuan pembayaran",
-        "body": "Face ID, sidik jari, atau passkey, untuk satu merchant dan satu jumlah."
+        "body": "Segera hadir. Face ID atau sidik jari, untuk satu merchant dan satu jumlah."
       },
       "vault": {
         "title": "Brankas",
@@ -11713,9 +11714,9 @@
     },
     "approvals": {
       "title": "Kartu persetujuan menunjukkan apa yang akan terjadi.",
-      "body": "Sebelum Vixi mengirim pesan atas namamu atau membayar, Vixi berhenti dan menampilkan kartu persetujuan berisi persis apa yang akan dilakukannya. Tergantung mode persetujuanmu, hal yang sama berlaku sebelum menghapus file atau menjalankan perintah berisiko. Kamu menyetujui, atau bilang tidak.",
+      "body": "Sebelum Vixi mengirim pesan atas namamu, Vixi berhenti dan menampilkan kartu persetujuan berisi persis apa yang akan dilakukannya. Tergantung mode persetujuanmu, hal yang sama berlaku sebelum menghapus file atau menjalankan perintah berisiko. Kamu menyetujui, atau bilang tidak.",
       "checks": [
-        "Kartu menampilkan draf dan untuk siapa, atau merchant dan jumlahnya",
+        "Kartu menampilkan draf dan untuk siapa, atau perintah yang ingin dijalankannya",
         "Muncul di setiap perangkat tempat kamu masuk",
         "Tekan Stop untuk mengakhiri tugas apa pun, kapan saja"
       ]
@@ -11731,14 +11732,14 @@
         "body": "Peninjau keamanan AI memeriksa tiap tindakan berisiko lebih dulu. Yang jelas aman langsung jalan. Sisanya Vixi tanyakan kepadamu."
       },
       "auto": {
-        "name": "Otomatis",
-        "body": "Vixi bekerja tanpa bertanya, termasuk untuk tindakan berisiko. Matikan di Pengaturan → Mode otomatis hal yang tetap harus ditanyakan."
+        "name": "Mati",
+        "body": "Tanpa konfirmasi: Vixi bekerja tanpa bertanya, termasuk untuk tindakan berisiko. Pakai hanya untuk Vixi yang kamu percaya di lingkungan yang terisolasi."
       },
-      "note": "Di semua mode, mengirim pesan atas namamu, mengunggah file, pembayaran, dan mengubah pengaturan keamanan tetap bertanya dulu. Atur mode di Settings, atau ubah untuk satu chat."
+      "note": "Di semua mode, beberapa tindakan selalu ditolak, misalnya menghapus isi disk. Atur mode di Settings."
     },
     "payments": {
       "title": "Kamu menyetujui setiap pembayaran, sekali.",
-      "body": "Saat tugas butuh pembayaran, Vixi menampilkan merchant, apa yang kamu beli, dan totalnya. Kamu menyetujui dengan Face ID atau sidik jari di aplikasi, atau passkey di web. Itu menandatangani persetujuan untuk satu merchant dan jumlah itu. Dipakai sekali, dan harus muat dalam batas pengeluaranmu.",
+      "body": "Pembayaran segera hadir. Saat tugas butuh pembayaran, Vixi akan menampilkan merchant, apa yang kamu beli, dan totalnya, lalu kamu menyetujui dengan Face ID atau sidik jari di aplikasi. Persetujuanmu berlaku untuk satu merchant dan jumlah itu, dipakai sekali, dan harus muat dalam batas pengeluaranmu.",
       "checks": [
         "Batas per pembayaran dan batas bulanan, diatur di Settings",
         "Kalau harganya berubah, Vixi berhenti dan bertanya lagi",
@@ -11747,11 +11748,11 @@
     },
     "vault": {
       "title": "Kata sandi masuk ke brankasmu.",
-      "body": "Saat Vixi butuh kata sandi, kunci API, atau token masuk, Vixi menampilkan formulir aman. Yang kamu ketik disimpan terenkripsi di brankasmu, dengan kunci khusus akunmu. Vixi mengisikannya ke situs saat tugas membutuhkannya, dan setiap pemakaian dicatat. Tidak pernah muncul di chat atau sampai ke model AI.",
+      "body": "Saat Vixi butuh kata sandi untuk masuk ke sebuah situs, Vixi memintanya lewat formulir aman. Yang kamu ketik disimpan terenkripsi di brankasmu, di mesin yang menjalankan Vixi-mu. Vixi mengisikannya ke situs saat tugas membutuhkannya. Tidak pernah muncul di chat atau sampai ke model AI.",
       "checks": [
-        "Dienkripsi dengan AES-256-GCM dan kunci per orang",
+        "Dienkripsi di mesin yang menjalankan Vixi-mu",
         "Diminta lewat formulir aman, tidak pernah ditempel di chat",
-        "Stripe menyimpan nomor kartu, tidak pernah brankas atau chat"
+        "Tidak pernah ditampilkan di chat atau ke model AI"
       ]
     },
     "memory": {
@@ -11768,8 +11769,8 @@
     },
     "computer": {
       "title": "Hanya folder yang kamu izinkan.",
-      "body": "Dengan konektor komputer, Vixi bisa menjangkau file, terminal, dan browser komputermu, bahkan dari ponsel. Vixi hanya bekerja di folder yang kamu aktifkan, dan kamu bisa mencabut komputer itu dari perangkat lain dalam hitungan detik.",
-      "link": "Dapatkan konektor komputer"
+      "body": "Dengan aplikasi desktop, Vixi berjalan di komputermu dan bisa memakai file, terminal, dan browser-nya, bahkan saat kamu memintanya dari ponsel. Vixi hanya bekerja di folder yang kamu izinkan, dan bertanya dulu sebelum perintah berisiko.",
+      "link": "Dapatkan aplikasi desktop"
     },
     "data": {
       "title": "Cara kami memakai datamu.",
@@ -11785,7 +11786,7 @@
         },
         {
           "title": "Kami tidak melatih AI dengan chat-mu",
-          "body": "Percakapanmu tidak pernah dipakai untuk melatih model AI, baik oleh kami maupun penyedia model yang bekerja sama dengan kami."
+          "body": "Kami tidak pernah memakai percakapanmu untuk melatih model AI."
         }
       ],
       "link": "Baca kebijakan privasi"
@@ -11794,7 +11795,7 @@
     "faq": [
       {
         "q": "Apakah Vixi bertanya sebelum bertindak?",
-        "a": "Ya. Sebelum Vixi mengirim pesan atas namamu, membayar, mengunggah file, atau mengubah pengaturan keamanan, Vixi menampilkan persis apa yang akan dilakukannya dan menunggu, di setiap mode persetujuan. Untuk tindakan berisiko lainnya, seperti menghapus file, mode persetujuanmu yang menentukan: Manual, Pintar, atau Otomatis. Atur di Settings, atau ubah untuk satu chat."
+        "a": "Ya. Sebelum Vixi mengirim pesan atas namamu, Vixi menampilkan persis apa yang akan dilakukannya dan menunggu. Untuk tindakan berisiko, seperti menghapus file atau menjalankan perintah berbahaya, mode persetujuanmu yang menentukan: Manual, Pintar, atau Mati. Atur di Settings."
       },
       {
         "q": "Bisakah Vixi melihat kata sandiku?",
@@ -11802,23 +11803,23 @@
       },
       {
         "q": "Bisakah Vixi mengeluarkan uang tanpa sepengetahuanku?",
-        "a": "Tidak. Setiap pembayaran butuh persetujuanmu dengan Face ID, sidik jari, atau passkey, untuk satu merchant dan satu jumlah, dalam batas per pembelian dan bulanan yang kamu atur. Vixi tidak bisa melewatinya. Kami tidak menyimpan nomor kartu. Stripe, pemroses pembayaran kami, yang menyimpannya."
+        "a": "Tidak. Vixi belum bisa melakukan pembayaran saat ini. Saat pembayaran tersedia, setiap pembayaran akan butuh persetujuanmu dengan Face ID atau sidik jari, untuk satu merchant dan satu jumlah, dalam batas yang kamu atur."
       },
       {
         "q": "Apakah kalian melatih AI dengan percakapanku?",
-        "a": "Tidak. Kami tidak menjual datamu atau memakai percakapanmu untuk melatih model AI. Untuk menjawabmu, bagian percakapan yang relevan dikirim ke penyedia model yang disiapkan untuk akunmu, dan berdasarkan perjanjian kami mereka juga tidak melatih dengannya. Rinciannya ada di <link>kebijakan privasi</link> kami."
+        "a": "Tidak. Kami tidak menjual datamu atau memakai percakapanmu untuk melatih model AI. Untuk menjawabmu, bagian percakapan yang relevan dikirim ke penyedia model yang dipakai Vixi-mu. Rinciannya ada di <link>kebijakan privasi</link> kami."
       },
       {
         "q": "Siapa lagi yang bisa menjangkau Vixi-ku?",
-        "a": "Tidak ada selain kamu. Vixi-mu dan memorinya milikmu sendiri, terpisah dari milik orang lain. Vixi tidak menerima koneksi masuk dan hanya bisa dijangkau lewat edge terautentikasi kami, dari perangkat yang sudah kamu masuki."
+        "a": "Tidak ada selain kamu. Vixi-mu dan memorinya milikmu sendiri, terpisah dari milik orang lain. Di Vixi Cloud, hanya akun Vixi-mu yang bisa masuk ke sana."
       },
       {
         "q": "Bagaimana kalau ponselku hilang?",
-        "a": "Buka Devices di perangkat lain yang sedang masuk dan cabut aksesnya. Perangkat itu keluar dalam hitungan detik, dan kuncinya tidak bisa lagi menyetujui apa pun."
+        "a": "Masuk di app.tavix.dev dan keluarkan perangkat itu. Perangkat itu tidak bisa lagi menjangkau akunmu."
       },
       {
         "q": "Bagaimana cara menghapus dataku?",
-        "a": "Hapus login dan koneksi tersimpan kapan saja di aplikasi, dan buat Vixi melupakan memori apa pun. Untuk menghapus akunmu selama beta, hubungi kami dari email akunmu. Kami akan menghapus Vixi, memorinya, brankasmu, dan backup dalam 30 hari."
+        "a": "Hapus login dan koneksi tersimpan kapan saja di aplikasi, dan buat Vixi melupakan memori apa pun. Untuk menghapus akunmu, buka app.tavix.dev atau kirim email ke kami dari email akunmu. Kami akan menghapus Vixi, memorinya, brankasmu, dan backup dalam 30 hari."
       }
     ],
     "cta": {
@@ -11829,7 +11830,7 @@
     },
     "work": {
       "title": "Pakai Vixi untuk kerja?",
-      "body": "Pusat kepercayaan mencakup Vixi AI for Work: kontrol akses, log audit, lokasi data, subprosesor, dan yang direncanakan. Vixi AI for Work dalam akses awal.",
+      "body": "Pusat kepercayaan mencakup Vixi AI for Work: kontrol akses, log audit, lokasi data, subprosesor, dan yang direncanakan. Vixi AI for Work belum tersedia.",
       "link": "Buka pusat kepercayaan",
       "enterprise": "Keamanan Vixi AI for Work"
     }
@@ -11856,8 +11857,8 @@
           "text": "Vixi menangani perubahan rutin dan bertanya dulu sebelum yang berisiko."
         },
         "auto": {
-          "label": "Otomatis",
-          "text": "Vixi bekerja tanpa bertanya, termasuk untuk tindakan berisiko. Matikan di Pengaturan → Mode otomatis hal yang tetap harus ditanyakan."
+          "label": "Mati",
+          "text": "Tanpa konfirmasi: Vixi bekerja tanpa bertanya, termasuk untuk tindakan berisiko. Pakai hanya untuk Vixi yang kamu percaya di lingkungan yang terisolasi."
         },
         "examples": [
           "Baca email dan kalenderku",
@@ -11870,7 +11871,7 @@
         "examplesLabel": "Izin",
         "asks": "Tanya dulu",
         "doesIt": "Diizinkan",
-        "always": "Mengirim atas nama Anda dan membayar bertanya dulu, kecuali Anda mengizinkannya."
+        "always": "Mengirim atas nama Anda bertanya dulu, kecuali Anda mengizinkannya."
       },
       "payment": {
         "money": "${value}",
@@ -12007,21 +12008,21 @@
     "ctaTrialNote": "Perlu kartu · batalkan kapan saja",
     "items": {
       "free": {
-        "tagline": "Vixi milikmu sendiri, setiap hari.",
-        "intelligence": "Harian",
+        "tagline": "Vixi di perangkatmu, dengan model milikmu sendiri.",
+        "intelligence": "sesuai modelmu",
         "features": [
-          "Vixi pribadimu sendiri di cloud",
-          "Aplikasi web dan aplikasi Android (iPhone segera hadir)",
+          "Aplikasi untuk Mac, Windows, Linux, Android, dan web (iPhone segera hadir)",
+          "Kunci model milikmu sendiri, atau server milikmu sendiri",
           "Semua koneksi",
-          "Pembayaran di chat, selalu dengan persetujuanmu"
+          "Open source dengan lisensi MIT"
         ]
       },
       "plus": {
-        "tagline": "Bantuan lebih cerdas untuk lebih banyak harimu.",
+        "tagline": "Vixi pribadimu sendiri, selalu aktif.",
         "intelligence": "Lebih Cerdas",
         "features": [
           "Semua yang ada di Free",
-          "Bangun prioritas"
+          "Vixi Cloud, dengan jatah model bulanan"
         ]
       },
       "pro": {
@@ -12030,9 +12031,9 @@
         "features": [
           "Semua yang ada di Plus",
           "Opsi selalu aktif (tetap terjaga)",
-          "Coding terbaik-dari-dua",
-          "Banyak komputer",
-          "Fitur lebih awal dan dukungan prioritas"
+          "Jatah model bulanan yang lebih besar",
+          "Model paling mampu",
+          "Dukungan prioritas"
         ]
       }
     }
@@ -12076,11 +12077,11 @@
       "title": "Pusat kepercayaan.",
       "subtitle": "Cara kami melindungi data perusahaan, dan di mana data itu disimpan."
     },
-    "badge": "Akses awal",
+    "badge": "Belum tersedia",
     "hero": {
       "eyebrow": "Pusat kepercayaan",
       "title": "Cara Vixi AI for Work melindungi data perusahaan.",
-      "lead": "Apa yang bisa dilihat Vixi, apa yang bisa dilakukannya, siapa yang menyetujuinya, dan di mana datamu disimpan. Halaman ini menjelaskan cara kerja Vixi AI for Work saat ini. Yang belum dibuat ditandai Planned.",
+      "lead": "Apa yang bisa dilihat Vixi, apa yang bisa dilakukannya, siapa yang menyetujuinya, dan di mana datamu disimpan. Vixi AI for Work belum tersedia: halaman ini menjelaskan rancangannya. Yang belum dibuat ditandai Planned.",
       "pack": "Minta paket tinjauan keamanan",
       "report": "Laporkan kerentanan"
     },
@@ -13327,7 +13328,7 @@
     },
     "about": {
       "title": "Vixi AI for Work",
-      "body": "Satu Vixi untuk seluruh perusahaanmu: pengetahuan bersama yang menghormati akses, rekan tim AI, dan kontrol admin. Dalam akses awal."
+      "body": "Satu Vixi untuk seluruh perusahaanmu: pengetahuan bersama yang menghormati akses, rekan tim AI, dan kontrol admin. Belum tersedia."
     }
   },
   "work": {
@@ -15334,10 +15335,10 @@
     "delete": {
       "title": "Hapus akunmu",
       "steps": [
-        "Buka aplikasi Vixi AI atau aplikasi web, lalu masuk ke Pengaturan.",
-        "Pilih Hapus akun.",
-        "Konfirmasi dengan mengetik email akunmu.",
-        "Jika aplikasi menyatakan penghapusan dari aplikasi belum tersedia, atau kamu tidak bisa masuk, kirim email ke support@tavix.dev dari email akunmu dan kami akan menghapusnya untukmu."
+        "Masuk di app.tavix.dev dan buka Account.",
+        "Di bagian Delete account, pilih Delete my account.",
+        "Ketik “delete” untuk konfirmasi, lalu buka tautan konfirmasi yang kami kirim lewat email.",
+        "Jika kamu tidak bisa masuk, kirim email ke support@tavix.dev dari email akunmu dan kami akan menghapusnya untukmu."
       ],
       "after": "Penghapusan menghapus Vixi-mu, file, brankas, dan cadanganmu dalam 30 hari, serta membatalkan paket berbayar. Catatan pembayaran dan faktur, juga catatan uji coba gratis, disimpan seperti dijelaskan di Kebijakan privasi."
     },
@@ -15359,30 +15360,30 @@
       "description": "Cara menghapus akun Vixi AI dan datamu di aplikasi, di web, atau lewat email, apa yang dihapus, dan apa yang wajib kami simpan."
     },
     "title": "Hapus akunmu",
-    "updated": "19 Oktober 2026",
+    "updated": "6 Desember 2026",
     "lede": "Kamu bisa menghapus akun Vixi AI-mu dan data di dalamnya kapan saja. Halaman ini menjelaskan caranya, apa yang dihapus, dan sedikit hal yang wajib kami simpan.",
     "sections": {
       "how": {
         "title": "Sebelum mulai",
         "paragraphs": [
-          "Menghapus akun bersifat permanen. Kami tidak bisa memulihkannya setelah itu, jadi ekspor dulu apa pun yang ingin kamu simpan: Pengaturan > Privasi dan bantuan > Unduh datamu memberimu chat, memori, file, dan riwayat dalam satu file.",
+          "Menghapus akun bersifat permanen. Kami tidak bisa memulihkannya setelah itu, jadi ekspor dulu apa pun yang ingin kamu simpan: di app.tavix.dev, Account > Your data mengunduh data akunmu, dan kamu bisa mengekspor chat, memori, dan file dari Vixi-mu.",
           "Kalau kamu membayar paket, paket itu langsung dibatalkan dan kamu tidak ditagih lagi. Kartu yang tersimpan dihapus."
         ]
       },
       "app": {
-        "title": "Di aplikasi (iPhone, iPad, dan Android)",
+        "title": "Di ponselmu (iPhone, iPad, dan Android)",
         "items": [
-          "Buka <b>Pengaturan</b>.",
-          "Pilih <b>Hapus akun</b>.",
-          "Ketik email akunmu, lalu masukkan kata sandimu atau kode yang kami kirim lewat email, dan ketuk <b>Hapus akun</b>. Kamu langsung keluar."
+          "Buka <b>app.tavix.dev</b> di browser ponselmu, masuk, lalu buka <b>Account</b>.",
+          "Di bagian <b>Delete account</b>, pilih <b>Delete my account</b>.",
+          "Ketik <b>delete</b>, pilih <b>Email me a confirmation link</b>, lalu buka tautan yang kami kirim lewat email. Tidak ada yang dihapus sampai kamu membukanya."
         ]
       },
       "web": {
         "title": "Di web",
         "items": [
-          "Masuk di tavix.dev/app dan buka <b>Pengaturan</b>.",
-          "Di bagian <b>Hapus akun</b>, pilih <b>Hapus akun…</b>.",
-          "Ketik email akunmu dan masukkan kata sandimu atau kode yang kami kirim lewat email. Semua browser, ponsel, dan komputer yang masuk ke akunmu akan keluar."
+          "Masuk di <b>app.tavix.dev</b> dan buka <b>Account</b>.",
+          "Di bagian <b>Delete account</b>, pilih <b>Delete my account</b>.",
+          "Ketik <b>delete</b>, pilih <b>Email me a confirmation link</b>, lalu buka tautan yang kami kirim lewat email. Tidak ada yang dihapus sampai kamu membukanya."
         ]
       },
       "email": {
@@ -15395,10 +15396,10 @@
         "title": "Apa yang dihapus",
         "items": [
           "Akun, nama, email, dan kata sandimu, serta setiap perangkat dan sesi yang masuk.",
-          "Komputer Vixi-mu (layanan yang berjalan dan volume penyimpanannya) dan semua yang disimpannya untukmu.",
+          "Instans Vixi Cloud milikmu (layanan yang berjalan dan volume penyimpanannya) dan semua yang disimpannya untukmu.",
           "Kredensial yang tersimpan di brankasmu, dan koneksimu ke aplikasi lain beserta token aksesnya.",
-          "File dan foto yang kamu unggah, catatan, set belajar, dek, kuis, dan data pendidikan lainnya.",
-          "Permintaan pembayaran, kartu tersimpan, dan mandat pembayaranmu, serta data pelangganmu di pemroses pembayaran kami.",
+          "File dan foto yang kamu unggah, serta catatanmu.",
+          "Kartu tersimpanmu, serta data pelangganmu di pemroses pembayaran kami.",
           "Token notifikasi push dan perangkat yang kamu pasangkan (ponsel, komputer, dan browser).",
           "Riwayat aktivitas pribadimu dan kunci akses modelmu."
         ]

@@ -3,13 +3,13 @@
     "titleTemplate": "%s · Vixi AI",
     "default": {
       "title": "Vixi AI: maak kennis met Vixi, je AI-assistent",
-      "description": "Vixi is een AI-assistent van Vixi AI. Vixi werkt in je apps en op je apparaten, onthoudt wat je leuk vindt en doet taken voor je: draait je codeeragents, betaalt met jouw goedkeuring, boekt vluchten, plant afspraken en beantwoordt e-mail."
+      "description": "Vixi is een AI-assistent van Vixi AI. Vixi werkt in je apps en op je apparaten, onthoudt wat je leuk vindt en doet taken voor je: draait je codeeragents, doet onderzoek, plant afspraken en beantwoordt e-mail."
     }
   },
   "brand": {
     "tagline": "Maak kennis met Vixi, de AI die dingen gedaan krijgt.",
-    "oneLiner": "Vixi is een AI-assistent van Vixi AI. Vixi werkt in je apps en op je apparaten, onthoudt wat je leuk vindt en doet taken voor je: draait je codeeragents, betaalt met jouw goedkeuring, boekt vluchten, plant afspraken en beantwoordt e-mail.",
-    "boilerplate": "Vixi AI maakt Vixi, een AI-assistent die in je apps en op je apparaten werkt. Vixi koppelt met GitHub, Slack, Gmail, Google Agenda, WhatsApp, Telegram, Signal, Spotify en je computer, en doet daarin taken voor je. Bij het coderen draait Vixi je eigen Claude Code of Codex: Vixi schrijft de prompt, beoordeelt het werk en stuurt je de pull request. Vixi onthoudt je mensen en voorkeuren in elke chat en op elk apparaat, en je kunt elke herinnering bekijken, aanpassen en verwijderen. Vixi betaalt met jouw goedkeuring, boekt vluchten, plant afspraken en schrijft concept-e-mails. Gratis om mee te beginnen, op het web en op Android.",
+    "oneLiner": "Vixi is een AI-assistent van Vixi AI. Vixi werkt in je apps en op je apparaten, onthoudt wat je leuk vindt en doet taken voor je: draait je codeeragents, doet onderzoek, plant afspraken en beantwoordt e-mail.",
+    "boilerplate": "Vixi AI maakt Vixi, een AI-assistent die in je apps en op je apparaten werkt. Vixi koppelt met GitHub, Slack, Gmail, Google Agenda, WhatsApp, Telegram, Signal, Spotify en je computer, en doet daarin taken voor je. Bij het coderen draait Vixi je eigen Claude Code of Codex: Vixi schrijft de prompt, beoordeelt het werk en stuurt je de pull request. Vixi onthoudt je mensen en voorkeuren in elke chat en op elk apparaat, en je kunt elke herinnering bekijken, aanpassen en verwijderen. Vixi plant afspraken, schrijft concept-e-mails en voert taken op schema uit. Vixi is gebaseerd op Hermes Agent van Nous Research en open source onder de MIT-licentie. Gratis met je eigen modelsleutel, op Mac, Windows, Linux, Android en het web.",
     "beta": "Vixi is in openbare bèta"
   },
   "common": {
@@ -62,7 +62,7 @@
       },
       "tasks": {
         "label": "Doet taken voor je",
-        "line": "Codeert, betaalt, plant en runt je bedrijf."
+        "line": "Codeert, doet onderzoek, plant en voert taken op schema uit."
       },
       "memory": {
         "label": "Geheugen",
@@ -70,7 +70,7 @@
       },
       "approvals": {
         "label": "Goedkeuringen & betalingen",
-        "line": "Vraagt eerst, voordat Vixi namens jou stuurt of betaalt."
+        "line": "Vraagt eerst, voordat Vixi namens jou stuurt of iets riskants doet."
       },
       "feature": {
         "title": "Kijk hoe Vixi een bug fixt met jouw Claude Code",
@@ -78,11 +78,11 @@
       },
       "work": {
         "label": "Voor teams",
-        "line": "Vixi AI for Work: Vixi voor je bedrijf."
+        "line": "Vixi AI for Work: nog niet beschikbaar."
       },
       "education": {
         "label": "Onderwijs",
-        "line": "Vixi voor studenten, docenten en scholen."
+        "line": "Vixi voor onderwijs: nog niet beschikbaar."
       }
     },
     "founders": {
@@ -119,7 +119,7 @@
       },
       "payments": {
         "label": "Goedkeuring van betalingen",
-        "line": "Face ID, vingerafdruk of passkey, binnen jouw limieten."
+        "line": "Binnenkort. Face ID of vingerafdruk, binnen jouw limieten."
       },
       "vault": {
         "label": "Kluis",
@@ -133,7 +133,7 @@
       "terms": "Voorwaarden",
       "status": "Status",
       "feature": {
-        "title": "Niets gaat namens jou de deur uit of wordt betaald zonder jouw oké",
+        "title": "Niets gaat namens jou de deur uit zonder jouw oké",
         "cta": "Zo werkt het"
       }
     },
@@ -150,15 +150,15 @@
       },
       "android": {
         "label": "Android",
-        "line": "De Vixi AI-app voor Android 12 of hoger."
+        "line": "De Vixi AI-app voor Android 8 of hoger."
       },
       "iphone": {
         "label": "iPhone",
-        "line": "De Vixi AI-app voor iPhone."
+        "line": "De Vixi AI-app voor iPhone. Binnenkort in de App Store."
       },
       "desktop": {
-        "label": "Mac & Windows",
-        "line": "Installatieprogramma’s voor de computerconnector."
+        "label": "Mac, Windows & Linux",
+        "line": "Desktop-apps die Vixi op je computer draaien."
       }
     },
     "enterprise": {
@@ -207,8 +207,8 @@
         "line": "Nieuwe collega’s en toegang"
       },
       "pricing": "Prijzen voor teams",
-      "pilot": "Start een pilot",
-      "talk": "Praat met sales",
+      "pilot": "Neem contact op",
+      "talk": "Neem contact op",
       "feature": {
         "title": "Zie Vixi aan het werk op het werk",
         "cta": "Bekijk de films"
@@ -291,14 +291,15 @@
     "privacy": "Privacy",
     "terms": "Voorwaarden",
     "copyright": "© {year} Vixi AI. Alle rechten voorbehouden.",
-    "freeBeta": "Openbare bèta · Free-abonnement, geen creditcard",
+    "credit": "Vixi is gebaseerd op <link>Hermes Agent</link> van Nous Research (MIT).",
+    "freeBeta": "Open source · Gratis met je eigen modelsleutel",
     "work": "Vixi AI for Work",
     "trust": "Trustcenter",
     "enterprise": "Enterprise",
     "entOverview": "Overzicht",
     "entPricing": "Prijzen voor teams",
     "entSecurity": "Beveiliging voor teams",
-    "entContact": "Praat met sales",
+    "entContact": "Neem contact op",
     "entKnowledge": "Bedrijfskennis",
     "entTeammates": "AI-teamgenoten",
     "entSafety": "Veiligheid en controle",
@@ -308,7 +309,7 @@
     "education": "Onderwijs",
     "support": "Support",
     "deleteAccount": "Account verwijderen",
-    "blurb": "Vixi is een AI-assistent. Vixi onthoudt wie je bent en werkt in je apps en op je apparaten. Vixi vraagt het eerst voordat het namens jou iets verstuurt of betaalt, tenzij je het toestaat."
+    "blurb": "Vixi is een AI-assistent. Vixi onthoudt wie je bent en werkt in je apps en op je apparaten. Vixi vraagt het eerst voordat het namens jou iets verstuurt of iets riskants doet, tenzij je het toestaat."
   },
   "notFound": {
     "meta": {
@@ -330,7 +331,7 @@
       },
       "security": {
         "title": "Beveiliging",
-        "line": "Goedkeuringen, betalingen en de kluis"
+        "line": "Goedkeuringen, geheugen en de kluis"
       },
       "docs": {
         "title": "Documentatie & hulp",
@@ -508,7 +509,7 @@
         },
         {
           "title": "Koppel GitHub en Slack",
-          "body": "Log in, of koppel je Mac om de repo te gebruiken die je al hebt."
+          "body": "Log in, of draai Vixi op je Mac om de repo te gebruiken die je al hebt."
         },
         {
           "title": "Zeg wat er moet gebeuren",
@@ -531,11 +532,11 @@
       "faqs": [
         {
           "q": "Heb ik een abonnement op Claude of ChatGPT nodig?",
-          "a": "Voor Claude Code of Codex wel. Vixi gebruikt je eigen abonnement en limieten. Zonder abonnement maakt Vixi zelf alleen kleine codewijzigingen."
+          "a": "Voor Claude Code of Codex wel. Vixi gebruikt je eigen abonnement en limieten. Zonder abonnement maakt Vixi de codewijzigingen zelf met een eigen model."
         },
         {
           "q": "Waar draait de code?",
-          "a": "Op je Mac of pc als die is gekoppeld. Anders kloont Vixi de repo van GitHub naar een cloudwerkruimte en pusht een branch."
+          "a": "Op je computer met de desktop-app. Of in je Vixi Cloud, die de repo van GitHub kloont en een branch pusht."
         },
         {
           "q": "Kan ik het vanaf mijn telefoon volgen?",
@@ -592,12 +593,12 @@
       ],
       "safety": {
         "title": "Er wordt niets verstuurd zonder jouw akkoord.",
-        "body": "E-mail namens jou versturen heeft je goedkeuring nodig, tenzij je Vixi zelf laat versturen in Instellingen → Automatische modus. Vixi leest alleen het Google-account dat je koppelt."
+        "body": "E-mail namens jou versturen heeft je goedkeuring nodig, tenzij je Vixi zelf laat versturen in Instellingen. Vixi leest alleen het Google-account dat je koppelt."
       },
       "faqs": [
         {
           "q": "Verstuurt Vixi zelf e-mails?",
-          "a": "Alleen als je het toestaat. Versturen namens jou vraagt standaard om je goedkeuring; je kunt Vixi zelf laten versturen in Instellingen → Automatische modus."
+          "a": "Alleen als je het toestaat. Versturen namens jou vraagt standaard om je goedkeuring; je kunt Vixi zelf laten versturen in Instellingen."
         },
         {
           "q": "Welke e-mailaccounts werken?",
@@ -733,7 +734,7 @@
         },
         {
           "q": "Plaatst Vixi iets zonder te vragen?",
-          "a": "Alleen als je het toestaat. Posten namens jou vraagt standaard om je goedkeuring; je kunt Vixi zelf laten posten in Instellingen → Automatische modus."
+          "a": "Alleen als je het toestaat. Posten namens jou vraagt standaard om je goedkeuring; je kunt Vixi zelf laten posten in Instellingen."
         },
         {
           "q": "Moet de beheerder van mijn workspace het goedkeuren?",
@@ -795,7 +796,7 @@
       "faqs": [
         {
           "q": "Wat kan Vixi nu boeken?",
-          "a": "Vluchten, met actuele tarieven van honderden luchtvaartmaatschappijen. Hotels, restaurants en ritten komen binnenkort."
+          "a": "Nog niets: boeken komt binnenkort. Nu kan Vixi vluchten zoeken en de reis met je plannen."
         },
         {
           "q": "Hoe betaal ik?",
@@ -870,7 +871,7 @@
         },
         {
           "q": "Waarvoor kan ik nu betalen?",
-          "a": "Nu: vluchten en afrekenen bij winkels. Rekeningen betalen komt binnenkort."
+          "a": "Nog niets. Betalingen komen binnenkort."
         }
       ],
       "meta": {
@@ -1001,7 +1002,7 @@
         },
         {
           "q": "Wordt mijn geheugen gebruikt om AI te trainen?",
-          "a": "Nee. Niet door ons en niet door de modelaanbieders die we gebruiken."
+          "a": "Nee. We gebruiken je gesprekken of geheugen nooit om AI-modellen te trainen."
         }
       ],
       "meta": {
@@ -1011,11 +1012,11 @@
     },
     "devices": {
       "title": "Al je apparaten",
-      "short": "Web, Android en je computer.",
+      "short": "Desktop, Android en het web.",
       "ogSubtitle": "De Vixi AI-app en je computer.",
       "ogTitle": "Vixi op elk apparaat.",
       "headline": "Vixi op je telefoon en je computer.",
-      "subhead": "Praat met Vixi op Android of het web. Koppel je Mac of pc en Vixi kan daar bestanden zoeken, opdrachten uitvoeren en je browser gebruiken.",
+      "subhead": "Praat met Vixi op Android of het web. Installeer de desktop-app op je Mac, pc of Linux-machine en Vixi kan daar bestanden zoeken, opdrachten uitvoeren en je browser gebruiken.",
       "does": [
         "Begin op je telefoon, ga verder op het web. Je geheugen gaat mee.",
         "Vindt de presentatie op je Mac, werkt hem bij en stuurt een pdf naar je telefoon.",
@@ -1033,11 +1034,11 @@
       "steps": [
         {
           "title": "Download de Vixi AI-app",
-          "body": "Nu: Android of web. iPhone komt binnenkort."
+          "body": "Nu: desktop, Android of web. iPhone komt binnenkort."
         },
         {
           "title": "Koppel je computer",
-          "body": "Installeer de connector en keur de code ervan goed in de app."
+          "body": "Installeer de desktop-app en log in."
         },
         {
           "title": "Vraag het waar je ook bent",
@@ -1055,12 +1056,12 @@
       ],
       "safety": {
         "title": "Alleen de mappen die je toestaat.",
-        "body": "De connector werkt alleen in mappen die je aanzet en vraagt eerst bij risicovolle wijzigingen. Apparaat kwijt? Trek de toegang in vanaf een ander apparaat."
+        "body": "De desktop-app werkt alleen in mappen die je toestaat en vraagt eerst bij risicovolle wijzigingen. Apparaat kwijt? Log het uit vanaf een ander apparaat."
       },
       "faqs": [
         {
           "q": "Welke apparaten werken nu?",
-          "a": "Android, de web-app en je Mac of pc via de computerconnector. iPhone en installers met één klik komen binnenkort."
+          "a": "Android, de web-app en de desktop-app voor Mac, Windows en Linux. iPhone komt binnenkort."
         },
         {
           "q": "Wat kan Vixi op mijn computer doen?",
@@ -1068,12 +1069,12 @@
         },
         {
           "q": "Wat als ik mijn telefoon kwijtraak?",
-          "a": "Open Devices op een ander ingelogd apparaat en trek de toegang in. Binnen enkele seconden is het uitgelogd."
+          "a": "Log op een ander apparaat in op app.tavix.dev en log het daar uit."
         }
       ],
       "meta": {
         "title": "Vixi op je telefoon en computer",
-        "description": "Praat met Vixi op Android of het web. Koppel je computer en Vixi kan bestanden zoeken, opdrachten uitvoeren en je browser gebruiken."
+        "description": "Praat met Vixi op Android of het web. Installeer de desktop-app en Vixi kan bestanden zoeken, opdrachten uitvoeren en je browser gebruiken."
       }
     },
     "shopping": {
@@ -1162,7 +1163,7 @@
         },
         {
           "title": "Bereikt je computer vanaf je telefoon",
-          "body": "Met de computerconnector voert Vixi opdrachten uit op je Mac of pc, alleen in mappen die je toestaat. Vixi vraagt eerst voor het verwijderen.",
+          "body": "Met de desktop-app voert Vixi opdrachten uit op je Mac, pc of Linux-machine, alleen in mappen die je toestaat. Vixi vraagt eerst voor het verwijderen.",
           "example": "Draai de tests op mijn Mac, fix wat faalt en open een PR."
         },
         {
@@ -1174,11 +1175,11 @@
       "faqs": [
         {
           "q": "Heb ik mijn eigen Claude Code of Codex nodig?",
-          "a": "Ja. Vixi gebruikt je eigen abonnement. Vixi schrijft de prompts en beoordeelt; je codeeragent schrijft de code."
+          "a": "Nee, maar het helpt. Vixi kan zelf code wijzigen met een eigen model. Wil je dat Vixi Claude Code of Codex draait, koppel dan je eigen abonnement."
         },
         {
           "q": "Waar draait de code?",
-          "a": "Op je Mac of pc, in mappen die je toestaat, of in een cloudwerkruimte die van GitHub is gekloond."
+          "a": "Op je computer met de desktop-app, in mappen die je toestaat, of in je Vixi Cloud, gekloond van GitHub."
         },
         {
           "q": "Kan Vixi de pull request mergen?",
@@ -1186,7 +1187,7 @@
         },
         {
           "q": "Wat kost het?",
-          "a": "Gratis om mee te beginnen, geen kaart nodig. Plus en Pro kunnen meer en starten met een gratis proefmaand. Zie Prijzen."
+          "a": "Gratis met je eigen modelsleutel, geen kaart nodig. Plus en Pro draaien Vixi Cloud voor je en starten met een gratis proefmaand. Zie Prijzen."
         }
       ],
       "meta": {
@@ -1225,7 +1226,7 @@
         },
         {
           "title": "Lost je reizen op",
-          "body": "Vixi zoekt actuele tarieven, boekt de vlucht die jij kiest, werkt je agenda bij en laat Sam het weten.",
+          "body": "Binnenkort: Vixi zoekt actuele tarieven, boekt de vlucht die jij kiest, werkt je agenda bij en laat Sam het weten.",
           "example": "Mijn vlucht is geannuleerd. Los mijn reis op."
         }
       ],
@@ -1240,16 +1241,16 @@
         },
         {
           "q": "Hoe betaalt Vixi een vlucht?",
-          "a": "Je ziet het tarief en het totaal en keurt dan goed met Face ID, vingerafdruk of een passkey, binnen je limieten."
+          "a": "Dat kan nog niet: betalingen komen binnenkort. Straks zie je het tarief en het totaal en keur je goed met Face ID of je vingerafdruk, binnen je limieten."
         },
         {
           "q": "Wat kost het?",
-          "a": "Gratis om mee te beginnen, geen kaart nodig. Plus en Pro kunnen meer en starten met een gratis proefmaand. Zie Prijzen."
+          "a": "Gratis met je eigen modelsleutel, geen kaart nodig. Plus en Pro draaien Vixi Cloud voor je en starten met een gratis proefmaand. Zie Prijzen."
         }
       ],
       "meta": {
         "title": "Vixi voor professionals",
-        "description": "Vixi vindt tijden voor afspraken in Google Agenda, brengt je op de hoogte van Slack, boekt vluchten en stelt Gmail-antwoorden op. Vixi vraagt eerst voordat er iets wordt verstuurd of geboekt."
+        "description": "Vixi vindt tijden voor afspraken in Google Agenda, brengt je op de hoogte van Slack, zoekt vluchten en stelt Gmail-antwoorden op. Vixi vraagt eerst voordat er iets wordt verstuurd."
       },
       "ogTitle": "Vixi voor\nprofessionals",
       "ogSubtitle": "Afspraken, Slack en reizen, met jouw goedkeuring.",
@@ -1262,9 +1263,9 @@
     },
     "founders": {
       "label": "Founders en kleine teams",
-      "navLine": "Klanten, facturen, winkel, code en geheugen.",
-      "headline": "Klanten, winkel en code, geregeld.",
-      "subhead": "Vixi vindt klanten, runt je winkel, stuurt betalingsherinneringen en levert code op. Vixi onthoudt hoe je werkt.",
+      "navLine": "Klanten, facturen, code en geheugen.",
+      "headline": "Klanten, facturen en code, geregeld.",
+      "subhead": "Vixi vindt klanten, stuurt betalingsherinneringen en levert code op. Vixi onthoudt hoe je werkt.",
       "features": [
         {
           "title": "Vindt klanten en mailt ze",
@@ -1273,7 +1274,7 @@
         },
         {
           "title": "Runt je Shopify-winkel",
-          "body": "Vixi leest verkopen en voorraad, onthoudt je vaste leverancier en stelt de bijbestelling op voor jouw akkoord.",
+          "body": "Binnenkort: Vixi leest verkopen en voorraad, onthoudt je vaste leverancier en stelt de bijbestelling op voor jouw akkoord.",
           "example": "Hoe deed mijn Shopify-winkel het deze week? Vul aan wat bijna op is."
         },
         {
@@ -1282,8 +1283,8 @@
           "example": "Kijk naar de laatste bugmelding in Slack en fix die."
         },
         {
-          "title": "Stuurt betalingsherinneringen, betaalt met jouw akkoord",
-          "body": "Vixi stuurt vriendelijke herinneringen en onthoudt wie te laat betaalt. Elke betaling heeft jouw goedkeuring op je telefoon nodig.",
+          "title": "Stuurt betalingsherinneringen voor je",
+          "body": "Vixi stuurt vriendelijke herinneringen en onthoudt wie te laat betaalt. Elke e-mail wacht op jouw goedkeuring.",
           "example": "Stuur een herinnering voor elke onbetaalde factuur van deze maand."
         }
       ],
@@ -1294,24 +1295,24 @@
         },
         {
           "q": "Is er een abonnement voor teams?",
-          "a": "Ja: Vixi AI for Work, in early access. Eén Vixi voor je hele bedrijf, met gedeeld geheugen en beheerdersinstellingen. Start een pilot om het te proberen."
+          "a": "Nog niet. Vixi AI for Work is nog niet beschikbaar, dus voorlopig gebruikt iedereen een eigen Vixi."
         },
         {
           "q": "Hoe werken betaallimieten?",
-          "a": "Je stelt een limiet in per betaling en per maand. Elke betaling heeft jouw goedkeuring op je telefoon nodig."
+          "a": "Betalingen komen binnenkort. Je stelt dan een limiet in per betaling en per maand, en elke betaling heeft jouw goedkeuring op je telefoon nodig."
         },
         {
           "q": "Werkt het met Shopify en ons CRM?",
-          "a": "Ja. Koppel je winkel en CRM en Vixi leest verkopen, voorraad en klanten. Vixi vraagt eerst voordat er klanten worden gemaild of voorraad wordt besteld."
+          "a": "Shopify komt binnenkort. Vixi kan met een CRM werken via een MCP-server, en vraagt eerst voordat er klanten worden gemaild."
         },
         {
           "q": "Wat kost het?",
-          "a": "Gratis om mee te beginnen, geen kaart nodig. Plus en Pro kunnen meer en starten met een gratis proefmaand. Zie Prijzen."
+          "a": "Gratis met je eigen modelsleutel, geen kaart nodig. Plus en Pro draaien Vixi Cloud voor je en starten met een gratis proefmaand. Zie Prijzen."
         }
       ],
       "meta": {
         "title": "Vixi voor founders en kleine teams",
-        "description": "Vixi vindt klanten, runt je Shopify-winkel, stuurt betalingsherinneringen, levert code op met je codeeragent en onthoudt je bedrijf. Vixi vraagt eerst voordat er iets wordt verstuurd of betaald."
+        "description": "Vixi vindt klanten, stuurt betalingsherinneringen, levert code op met je codeeragent en onthoudt je bedrijf. Vixi vraagt eerst voordat er iets wordt verstuurd."
       },
       "next": {
         "title": "Vixi gebruiken op je werk?",
@@ -1319,7 +1320,7 @@
         "cta": "Bekijk Enterprise"
       },
       "ogTitle": "Vixi voor founders\nen kleine teams",
-      "ogSubtitle": "Klanten, winkel, facturen en code.",
+      "ogSubtitle": "Klanten, facturen en code.",
       "eyebrow": "Vixi voor founders en kleine teams"
     },
     "families": {
@@ -1345,14 +1346,14 @@
         },
         {
           "title": "Plant gezinsreizen",
-          "body": "Vixi zoekt actuele tarieven voor iedereen en boekt de vluchten die jij kiest. Jij keurt de betaling goed, binnen je limieten.",
+          "body": "Vixi zoekt tarieven voor iedereen en plant de reis. Boeken en betalen komen binnenkort.",
           "example": "Zoek vluchten voor vier naar Orlando in maart. Dezelfde stoelen als vorige keer."
         }
       ],
       "faqs": [
         {
           "q": "Kan Vixi geld uitgeven zonder te vragen?",
-          "a": "Nee. Elke betaling heeft jouw goedkeuring op je telefoon nodig, binnen je limieten."
+          "a": "Nee. Vixi kan nu nog niet betalen. Als betalingen er komen, heeft elke betaling jouw goedkeuring op je telefoon nodig."
         },
         {
           "q": "Waar wordt bewaard wat Vixi onthoudt?",
@@ -1360,16 +1361,16 @@
         },
         {
           "q": "Kan Vixi de boodschappen bestellen?",
-          "a": "Vixi vergelijkt prijzen en bezorging in je browser en plaatst de bestelling zodra jij goedkeurt."
+          "a": "Vixi vergelijkt prijzen en bezorging in een browser. De bestelling voor je plaatsen komt binnenkort."
         },
         {
           "q": "Wat kost het?",
-          "a": "Gratis om mee te beginnen, geen kaart nodig. Plus en Pro kunnen meer en starten met een gratis proefmaand. Zie Prijzen."
+          "a": "Gratis met je eigen modelsleutel, geen kaart nodig. Plus en Pro draaien Vixi Cloud voor je en starten met een gratis proefmaand. Zie Prijzen."
         }
       ],
       "meta": {
         "title": "Vixi voor gezinnen",
-        "description": "Vixi onthoudt allergieën en favorieten, zet schooldata in je agenda, stuurt bestanden van je computer naar je telefoon en boekt gezinsvluchten met jouw goedkeuring."
+        "description": "Vixi onthoudt allergieën en favorieten, zet schooldata in je agenda, stuurt bestanden van je computer naar je telefoon en plant gezinsreizen."
       },
       "ogTitle": "Vixi voor\ngezinnen",
       "ogSubtitle": "Schooldata, formulieren en reizen, op één plek.",
@@ -8389,7 +8390,7 @@
       "lead": "Vixi onthoudt je en doet daarna complete klussen in al je apps.",
       "getTuti": "Start met Vixi",
       "seeItWork": "Zie het werken",
-      "availability": "Free-abonnement · Web · Android-bèta"
+      "availability": "Gratis · Mac · Windows · Linux · Android · Web"
     },
     "gallery": {
       "previous": "Vorige",
@@ -8432,7 +8433,7 @@
           "alt": "Een hand houdt een telefoon boven een betaalautomaat op een winkeltoonbank",
           "ask": "Betaal mijn klantvlucht.",
           "done": "Betaald met Face ID",
-          "caption": "Betaalt nadat jij het op je telefoon goedkeurt."
+          "caption": "Binnenkort: betaalt nadat jij het op je telefoon goedkeurt."
         },
         "code": {
           "label": "Code",
@@ -8461,7 +8462,7 @@
           "approved": "Goedgekeurd op je telefoon",
           "flightFor": "Vlucht voor klant",
           "name": "Betalingen",
-          "line": "Betaalt de reis, met jouw goedkeuring."
+          "line": "Binnenkort: betaalt de reis, met jouw goedkeuring."
         },
         "inbox": {
           "label": "Inbox",
@@ -8482,7 +8483,7 @@
           "ask": "Los mijn geannuleerde reis op.",
           "done": "Omgeboekt, Sam ingelicht",
           "name": "Reizen",
-          "line": "Boekt vluchten en lost geannuleerde reizen op."
+          "line": "Binnenkort: boekt vluchten en lost geannuleerde reizen op."
         },
         "slack": {
           "label": "Slack",
@@ -8600,15 +8601,15 @@
         },
         "android": {
           "name": "Android",
-          "label": "Bèta"
+          "label": "Nu beschikbaar"
         },
         "iphone": {
           "name": "iPhone",
           "label": "Binnenkort"
         },
         "desktop": {
-          "name": "Mac en Windows",
-          "label": "Binnenkort"
+          "name": "Mac, Windows en Linux",
+          "label": "Nu beschikbaar"
         }
       },
       "yourApps": "Werkt met je apps.",
@@ -8685,11 +8686,11 @@
     },
     "security": {
       "title": "Jij keurt goed wat ertoe doet.",
-      "lead": "Vixi vraagt eerst voordat er namens jou iets wordt gestuurd of betaald.",
+      "lead": "Vixi vraagt eerst voordat er namens jou iets wordt gestuurd of iets riskants wordt uitgevoerd.",
       "button": "Beveiliging",
       "pillars": {
         "approval": "Vraagt eerst bij grote stappen.",
-        "payments": "Face ID voor betalingen.",
+        "payments": "Face ID voor goedkeuringen.",
         "vault": "Versleutelde kluis.",
         "modes": "Kies je toestemmingsniveau."
       },
@@ -8729,7 +8730,7 @@
       "faqs": [
         {
           "q": "Is het veilig om mijn accounts te koppelen?",
-          "a": "Vixi vraagt eerst voordat er namens jou iets wordt gestuurd. Vixi betaalt pas nadat jij goedkeurt met Face ID, een vingerafdruk of een passkey. <link>Beveiliging</link>"
+          "a": "Vixi vraagt eerst voordat er namens jou iets wordt gestuurd of iets riskants wordt uitgevoerd. Wachtwoorden blijven in een versleutelde kluis die het AI-model nooit ziet. <link>Beveiliging</link>"
         },
         {
           "q": "Onthoudt Vixi mij?",
@@ -8737,18 +8738,18 @@
         },
         {
           "q": "Wat kost het?",
-          "a": "Beginnen is gratis, geen creditcard nodig. Plus en Pro beginnen allebei met 1 maand gratis proberen. <link>Prijzen</link>"
+          "a": "Gratis met je eigen modelsleutel of je eigen server, geen creditcard nodig. Plus en Pro draaien Vixi Cloud voor je, inclusief modelgebruik, en beginnen allebei met 1 maand gratis proberen. <link>Prijzen</link>"
         },
         {
           "q": "Met welke apps werkt Vixi?",
-          "a": "GitHub, Slack, Gmail, Agenda, Drive, WhatsApp, Claude Code, Codex, Shopify, je CRM en meer. <link>Alle integraties</link>"
+          "a": "GitHub, Slack, Gmail, Agenda, Drive, WhatsApp, Telegram, Claude Code, Codex, elke MCP-server en meer. <link>Alle integraties</link>"
         },
         {
           "q": "Kan ik het op mijn telefoon en computer gebruiken?",
-          "a": "Ja. Nu op het web en Android (bèta), en Vixi kan vanaf je telefoon bij je computer. iPhone komt binnenkort. <link>Download</link>"
+          "a": "Ja. Nu op Mac, Windows, Linux, Android en het web, en Vixi kan vanaf je telefoon bij je computer. iPhone komt binnenkort in de App Store. <link>Download</link>"
         }
       ],
-      "lead": "Plus en Pro maken Vixi slimmer en beginnen allebei met een gratis proefmaand."
+      "lead": "Plus en Pro draaien je eigen Vixi in Vixi Cloud, inclusief modelgebruik, en beginnen allebei met een gratis proefmaand."
     },
     "finalCta": {
       "title": "Zeg hoi tegen Vixi.",
@@ -8760,7 +8761,7 @@
       "label": "Vixi AI for Work",
       "eyebrow": "Vixi AI for Work",
       "title": "Eén AI voor je hele bedrijf.",
-      "lead": "Hij kent je documenten, houdt rekening met wie wat mag zien en werkt onder de controle van je IT-team. In early access.",
+      "lead": "Hij kent je documenten, houdt rekening met wie wat mag zien en werkt onder de controle van je IT-team. Nog niet beschikbaar.",
       "pillars": [
         {
           "icon": "lock",
@@ -8815,7 +8816,7 @@
         },
         {
           "title": "Jij keurt goed wat ertoe doet.",
-          "body": "Voordat het namens jou verstuurt of betaalt, laat het het zien en wacht het."
+          "body": "Voordat het namens jou verstuurt of iets riskants doet, laat het het zien en wacht het."
         },
         {
           "title": "Klaar, en onthouden.",
@@ -8858,7 +8859,7 @@
       "title": "Open source. Host het zelf.",
       "lead": "Draai Vixi op je eigen server met Docker en je eigen modelsleutel.",
       "command": "Installeer met één opdracht",
-      "licence": "De server valt onder AGPL-3.0. De apps, SDK en computerconnector vallen onder Apache-2.0.",
+      "licence": "Vixi is open source onder de MIT-licentie, gebaseerd op Hermes Agent van Nous Research.",
       "github": "Bekijk op GitHub",
       "images": "Containerimages"
     },
@@ -8914,11 +8915,11 @@
         },
         "shopping": {
           "name": "Winkelen",
-          "line": "Vergelijkt prijzen, vindt deals en gebruikt marktplaatsen."
+          "line": "Vergelijkt prijzen en vindt deals. Afrekenen komt binnenkort."
         },
         "payments": {
           "name": "Betalingen",
-          "line": "Betaalt pas nadat jij het op je apparaat goedkeurt."
+          "line": "Binnenkort: betaalt pas nadat jij het op je apparaat goedkeurt."
         },
         "maps": {
           "name": "Kaarten en weer",
@@ -8930,7 +8931,7 @@
         },
         "teams": {
           "name": "Teams",
-          "line": "Gedeelde kennis, AI-collega’s en goedkeuringen voor een bedrijf."
+          "line": "Vixi voor bedrijven: nog niet beschikbaar."
         }
       }
     }
@@ -9075,7 +9076,7 @@
       "title": "Waarom we Vixi bouwden.",
       "paragraphs": [
         "Je plannen staan in je agenda, je besluiten in Slack, je code op GitHub en je bestanden op je laptop. De meeste assistenten zien er maar één tegelijk, vergeten je na elke chat en geven antwoord in plaats van te doen.",
-        "Vixi koppelt met al die plekken en onthoudt je blijvend: je mensen, je voorkeuren, wat je vorige week besloot. Vraag het één keer en Vixi zet de stappen. Vixi vraagt eerst voordat er namens jou iets wordt gestuurd of betaald."
+        "Vixi koppelt met al die plekken en onthoudt je blijvend: je mensen, je voorkeuren, wat je vorige week besloot. Vraag het één keer en Vixi zet de stappen. Vixi vraagt eerst voordat er namens jou iets wordt gestuurd of iets riskants wordt gedaan. Vixi is gebaseerd op Hermes Agent van Nous Research (MIT)."
       ],
       "names": "Vixi AI is de AI-assistent en <b>Vixi</b> is het vriendelijke gezicht met wie je praat."
     },
@@ -9103,11 +9104,11 @@
       "items": [
         {
           "title": "Vixi doet de taak.",
-          "body": "Vixi fixt de bug met je Claude Code, plant zaterdag met je vrienden en boekt de vlucht. Daarna laat Vixi zien wat er is gedaan."
+          "body": "Vixi fixt de bug met je Claude Code, plant zaterdag met je vrienden en zoekt de vlucht. Daarna laat Vixi zien wat er is gedaan."
         },
         {
           "title": "Vixi vraagt het vóór de belangrijke stappen.",
-          "body": "Berichten namens jou en betalingen wachten altijd op jouw goedkeuring. Betalingen hebben Face ID, je vingerafdruk of een passkey nodig. Bij andere risicovolle stappen, zoals bestanden verwijderen, kies je zelf hoe vaak Vixi vraagt."
+          "body": "Berichten namens jou wachten op jouw goedkeuring. Bij andere risicovolle stappen, zoals bestanden verwijderen of opdrachten uitvoeren, kies je zelf hoe vaak Vixi vraagt."
         },
         {
           "title": "Vixi onthoudt je blijvend.",
@@ -9115,7 +9116,7 @@
         },
         {
           "title": "Vixi is op al je apparaten.",
-          "body": "Android en het web, plus je computer via de computerconnector. Begin op je telefoon, ga verder op je laptop."
+          "body": "Mac, Windows, Linux, Android en het web. Begin op je telefoon, ga verder op je laptop."
         }
       ]
     },
@@ -9124,7 +9125,7 @@
       "lead": "Vixi is in openbare bèta: we bouwen het samen met onze eerste gebruikers. Sommige functies zijn nog niet af, en wat nog niet klaar is, heeft het label “Binnenkort”. Laat ons weten wat Vixi hierna voor je moet doen.",
       "cta": "Start met Vixi",
       "faq": "Lees de veelgestelde vragen",
-      "contact": "Contactgegevens volgen binnenkort. Tot die tijd vind je de antwoorden in de <faq>veelgestelde vragen</faq> en de <press>perskit</press>."
+      "contact": "Vragen? Mail naar support@tavix.dev, of lees de <faq>veelgestelde vragen</faq> en de <press>perskit</press>."
     }
   },
   "brandPage": {
@@ -9406,7 +9407,7 @@
     },
     "meta": {
       "title": "Documentatie & hulp",
-      "description": "Aan de slag met Vixi: koppelingen, coderen, je browser, apparaten, goedkeuringen en betalingen, slapen en wakker worden, abonnementen en antwoorden op veelgestelde vragen."
+      "description": "Aan de slag met Vixi: koppelingen, coderen, je browser, apparaten, goedkeuringen, slapen en wakker worden, abonnementen en antwoorden op veelgestelde vragen."
     },
     "title": "Documentatie & hulp",
     "lead": "Stel Vixi in, koppel je apps en apparaten, bekijk wat Vixi onthoudt en kies wanneer Vixi vraagt.",
@@ -9416,34 +9417,34 @@
     "og": {
       "eyebrow": "Downloaden",
       "title": "Vixi op\nal je apparaten.",
-      "subtitle": "Web, Android en je computer. Eén account, één Vixi."
+      "subtitle": "Mac, Windows, Linux, Android en het web. Eén account, één Vixi."
     },
     "meta": {
       "title": "Downloaden",
-      "description": "Download de Vixi AI-app voor het web en Android, de computerconnector voor je Mac, pc of Linux-machine, en koppel je eigen Chrome of Safari. Installatieprogramma’s voor iPhone, Mac en Windows komen binnenkort."
+      "description": "Download Vixi voor Mac, Windows en Linux, de Vixi AI-app voor Android, of open de web-app. De iPhone-app komt binnenkort in de App Store."
     },
     "title": "Vixi op al je apparaten.",
     "lead": "Log in op elk apparaat. Je chats, geheugen en koppelingen gaan met je mee.",
     "phone": {
       "title": "Op je telefoon",
-      "lead": "Praat of typ met Vixi waar je ook bent, keur betalingen goed met Face ID of je vingerafdruk en krijg een melding als een taak klaar is. Vraag het vanaf je telefoon en Vixi kan op je computer handelen.",
-      "iphone": "iOS 26 of nieuwer · ontwikkelbuilds alleen om te testen. De App Store-versie komt eraan.",
-      "androidTitle": "Android-bèta",
-      "android": "Android 12 of hoger · rechtstreekse APK",
-      "androidSoon": "Android-bèta: binnenkort op deze pagina.",
+      "lead": "Praat of typ met Vixi waar je ook bent, keur goed wat Vixi vraagt met Face ID of je vingerafdruk en krijg een melding als een taak klaar is. Vraag het vanaf je telefoon en Vixi kan op je computer aan de slag.",
+      "iphone": "Binnenkort in de App Store. Gebruik tot die tijd de web-app op je iPhone.",
+      "androidTitle": "Android",
+      "android": "Android 8 of hoger · rechtstreekse APK",
+      "androidSoon": "Android: binnenkort op deze pagina.",
       "apk": "APK downloaden"
     },
     "computer": {
       "title": "Op je computer",
-      "lead": "Laat Vixi vanaf je telefoon bij de bestanden, terminal en browser van je computer en draait daar je Claude Code of Codex. Alleen in de mappen die je toestaat.",
-      "mac": "Apple silicon · nog niet genotariseerd: open de eerste keer de app, ga dan naar Systeeminstellingen → Privacy en beveiliging en kies ‘Open toch’",
-      "windows": "Windows 11 · nog niet code-ondertekend: blokkeert Edge de download, open dan het menu ‘…’ en kies ‘Behouden’, dan ‘Meer weergeven’ en ‘Toch behouden’; waarschuwt SmartScreen, kies dan ‘Meer informatie’ en daarna ‘Toch uitvoeren’",
-      "linux": "Ubuntu 24.04 of nieuwer, of elke distributie met glibc 2.39 of nieuwer (AppImage) · op Ubuntu 24.04+ / Debian 13+ kun je de .deb nemen",
+      "lead": "De desktop-app draait Vixi op je computer. Vixi kan je bestanden, terminal en browser gebruiken en je Claude Code of Codex draaien, alleen in de mappen die je toestaat.",
+      "mac": "macOS 13 of nieuwer · Apple silicon",
+      "windows": "Windows 10 of nieuwer (64-bit) · nog niet code-ondertekend: blokkeert Edge de download, open dan het menu ‘…’ en kies ‘Behouden’, dan ‘Meer weergeven’ en ‘Toch behouden’; waarschuwt SmartScreen, kies dan ‘Meer informatie’ en daarna ‘Toch uitvoeren’",
+      "linux": "x86_64 of arm64 · AppImage: maak het uitvoerbaar en start het",
       "serverTitle": "Servers zonder scherm (gevorderd)",
-      "installTitle": "Installatie via de opdrachtregel (Linux-servers)",
-      "installLine": "Installeert de computerconnector en koppelt die aan je account.",
+      "installTitle": "Installatie via de opdrachtregel (macOS, Linux, WSL)",
+      "installLine": "Installeert de Vixi-opdrachtregel. Draai het op een server om Vixi daar te laten werken.",
       "copy": "Installatiecommando kopiëren",
-      "login": "Voer daarna <cmd>vixi-node login</cmd> uit op de server en vul de code die verschijnt in onder <link>Apparaten → Een computer toevoegen</link>.",
+      "login": "Voer daarna <cmd>hermes setup</cmd> uit om je model te kiezen, en <cmd>hermes</cmd> om te starten. Zie <link>Aan de slag</link>.",
       "download": "Downloaden",
       "debAlso": "Ook als .deb"
     },
@@ -9456,7 +9457,7 @@
     },
     "browser": {
       "title": "In je browser",
-      "lead": "Laat Vixi je open tabs en de logins die je al hebt gebruiken: een pagina lezen, klikken, typen. Pauzeer of ontkoppel altijd.",
+      "lead": "Vixi kan een echte browser voor je bedienen: een pagina lezen, klikken, typen. Vixi kan ook je eigen Chrome, Edge of Brave gebruiken, waar je al bent ingelogd.",
       "chromeTitle": "Vixi AI for Chrome",
       "chromeDetail": "Chrome, Edge, Brave en Arc",
       "safariTitle": "Safari op je Mac",
@@ -9469,21 +9470,21 @@
     "og": {
       "eyebrow": "Prijzen",
       "title": "Begin gratis.\nUpgrade wanneer je wilt.",
-      "subtitle": "Gratis om mee te beginnen. Ook abonnementen voor teams."
+      "subtitle": "Gratis met je eigen modelsleutel. Vixi Cloud als je dat wilt."
     },
     "meta": {
       "title": "Prijzen",
-      "description": "Vixi is gratis om mee te beginnen. Plus en Pro zijn slimmer en capabeler en starten met een gratis proefmaand. Prijzen in Canadese dollars. Vixi AI for Work wordt per seat in Amerikaanse dollars geprijsd."
+      "description": "De Vixi-apps zijn gratis met je eigen modelsleutel of je eigen server. Plus en Pro draaien Vixi Cloud voor je, inclusief modelgebruik, en starten met een gratis proefmaand. Prijzen in Canadese dollars."
     },
     "title": "Eenvoudige prijzen.",
-    "lead": "Begin gratis met je eigen Vixi, die je onthoudt. Betaalde abonnementen starten met een gratis proefmaand.",
+    "lead": "Begin gratis met je eigen modelsleutel of je eigen server. Plus en Pro draaien je Vixi in Vixi Cloud en starten met een gratis proefmaand.",
     "always": {
       "title": "Altijd inbegrepen.",
       "more": "Hoe jij met Vixi de regie houdt",
       "items": [
         {
           "title": "Goedkeuringen",
-          "body": "Berichten namens jou en betalingen wachten altijd op je oké."
+          "body": "Berichten namens jou en riskante opdrachten wachten op je oké."
         },
         {
           "title": "Kluis",
@@ -9504,7 +9505,7 @@
         },
         {
           "q": "Kan ik opzeggen?",
-          "a": "Ja, op elk moment via Plan & billing. Je abonnement blijft actief tot het einde van de periode waarvoor je hebt betaald, daarna ga je over naar Free. Je Vixi, het geheugen en je bestanden blijven bewaard."
+          "a": "Ja, op elk moment via Plan & billing. Je abonnement blijft actief tot het einde van de periode waarvoor je hebt betaald, daarna ga je over naar Free. Je kunt je gegevens ervoor of erna exporteren."
         },
         {
           "q": "Kan ik van abonnement wisselen?",
@@ -9512,7 +9513,7 @@
         },
         {
           "q": "Wat betekent “intelligentie”?",
-          "a": "Hoe capabel de AI achter je Vixi is. Dagelijks regelt dagelijkse taken. Slimmer redeneert beter bij moeilijkere problemen. Meest capabel is onze sterkste, voor grote taken met veel stappen."
+          "a": "Hoe capabel de modellen in je abonnement zijn. Plus gebruikt een slimmer model en Pro het meest capabele, voor grote taken met veel stappen. Bij Free is het het model dat je zelf koppelt."
         },
         {
           "q": "Krijg ik mijn geld terug?",
@@ -9524,7 +9525,7 @@
         },
         {
           "q": "Heb ik een abonnement op Claude of ChatGPT nodig?",
-          "a": "Nee. Vixi werkt zelfstandig. Wil je dat Vixi je eigen Claude Code of Codex draait voor coderen, koppel dan dat abonnement. De aanbieder factureert je daarvoor."
+          "a": "Nee. Plus en Pro bevatten modelgebruik, en bij Free koppel je de modelaanbieder die je wilt. Wil je dat Vixi je eigen Claude Code of Codex draait voor coderen, koppel dan dat abonnement. De aanbieder factureert je daarvoor."
         }
       ]
     },
@@ -9539,8 +9540,8 @@
       "billing": "{monthly} bij maandelijkse betaling",
       "billedYearly": "per jaar gefactureerd",
       "custom": "Op maat",
-      "pilot": "Start een pilot",
-      "talk": "Praat met sales",
+      "pilot": "Neem contact op",
+      "talk": "Neem contact op",
       "everythingIn": "Alles uit {plan}, plus:",
       "plans": [
         {
@@ -9603,9 +9604,9 @@
       "fine": "Bij jaarlijkse betaling krijg je twee maanden gratis. Runs die aan onze kant mislukken worden nooit gefactureerd.",
       "more": "Bekijk wat Vixi AI for Work doet",
       "eyebrow": "Voor teams en bedrijven",
-      "talkSales": "Praat met sales",
-      "pilotAll": "Start een pilot",
-      "early": "Vixi AI for Work zit in early access. Pilots worden met ons team ingericht.",
+      "talkSales": "Neem contact op",
+      "pilotAll": "Neem contact op",
+      "early": "Vixi AI for Work is nog niet beschikbaar. Neem contact op als je interesse hebt.",
       "addons": {
         "title": "Add-ons",
         "name": "Add-on",
@@ -9653,7 +9654,7 @@
     "education": {
       "eyebrow": "Onderwijs",
       "title": "Abonnementen voor studenten, docenten en scholen.",
-      "lead": "Begin gratis. Leerlingen en docenten beginnen gratis, en scholen richten het in met ons team.",
+      "lead": "Deze abonnementen zijn nog niet beschikbaar. We kondigen ze hier aan.",
       "groups": {
         "individual": "Studenten en docenten",
         "schools": "Scholen en besturen"
@@ -9670,7 +9671,7 @@
             "Onbeperkt herhalen en oefenen",
             "Socratische modus als je hints wilt"
           ],
-          "cta": "Start met Vixi"
+          "cta": "Neem contact op"
         },
         "teachers": {
           "name": "Docenten",
@@ -9682,7 +9683,7 @@
             "Google Classroom en Canvas, met je eigen login",
             "Onbeperkt met een betaald abonnement"
           ],
-          "cta": "Start met Vixi"
+          "cta": "Neem contact op"
         },
         "school": {
           "name": "School",
@@ -9729,8 +9730,8 @@
       "description": "Hoe Vixi AI met uw gegevens omgaat: wat de apps verzamelen, welke functies van telefoon en computer ze lezen, wie ze verder verwerkt en hoe u ze verwijdert."
     },
     "title": "Privacybeleid",
-    "updated": "19 november 2026",
-    "lede": "Vixi AI (‘wij’, ‘ons’) geeft iedereen een eigen, privé AI-assistent, Vixi, op het web, iPhone, Android en Mac. Dit beleid geldt voor de website van Vixi AI, de apps van Vixi AI en de computerconnector. Het beschrijft wat wij verzamelen, waarom, wie het verder verwerkt en welke keuzes u hebt.",
+    "updated": "6 december 2026",
+    "lede": "Vixi AI (‘wij’, ‘ons’) geeft iedereen een eigen, privé AI-assistent, Vixi, op het web, Mac, Windows, Linux, iPhone en Android. Dit beleid geldt voor de website van Vixi AI, de apps van Vixi AI en Vixi Cloud. Het beschrijft wat wij verzamelen, waarom, wie het verder verwerkt en welke keuzes u hebt.",
     "sections": {
       "collect": {
         "title": "Wat wij verzamelen",
@@ -9738,7 +9739,7 @@
           "<b>Accountgegevens:</b> uw naam, e-mailadres, wachtwoordhash (nooit het wachtwoord zelf) en inlogmethode.",
           "<b>Apparaatgegevens:</b> een naam en platform voor elk ingelogd apparaat, de openbare apparaatsleutel en het tijdstip van het laatste gebruik. Wij verzamelen geen advertentie-ID’s.",
           "<b>Uw Vixi-gegevens:</b> gesprekken, geheugen, bestanden, foto’s die u bijvoegt, schema’s en instellingen, opgeslagen in uw privé-instantie.",
-          "<b>Verbindingstokens en opgeslagen inloggegevens:</b> versleuteld opgeslagen in uw kluis (zie hieronder).",
+          "<b>Verbindingstokens en opgeslagen inloggegevens:</b> opgeslagen in uw Vixi, niet in uw chats (zie hieronder).",
           "<b>Supportmeldingen:</b> wanneer u Report a problem gebruikt of een antwoord meldt, wat u schrijft, uw apparaatmodel en de versie van het besturingssysteem, en alleen een schermafbeelding als u er een bijvoegt.",
           "<b>Operationele gegevens:</b> status van de instantie, fout- en crashlogs en gebruikstellingen (tokens en verzoeken, nooit de inhoud van gesprekken) die worden gebruikt om de dienst te laten draaien, te beveiligen en te factureren."
         ]
@@ -9753,7 +9754,7 @@
           "<b>Camera en foto’s.</b> De camera wordt gebruikt om pagina’s of QR-codes te scannen en om een foto aan een chat toe te voegen. Alleen de foto’s die u kiest kan de app zien. Alles wat u bijvoegt wordt in uw instantie opgeslagen en naar de aanbieder van het AI-model gestuurd als het verzoek dat nodig heeft.",
           "<b>Microfoon en spraak.</b> Als u de orb of de microfoonknop ingedrukt houdt, wordt er alleen geluisterd zolang u hem ingedrukt houdt. Op iPhone wordt spraak omgezet in tekst met de spraakherkenning van Apple, op uw apparaat als uw apparaat dat ondersteunt en anders door Apple. In een webbrowser gebruikt dicteren de eigen spraakdienst van uw browser, die wordt beheerd door de browsermaker. De tekst van wat u zei wordt naar Vixi gestuurd.",
           "<b>Face ID, Touch ID en passkeys.</b> Worden op uw apparaat gebruikt om betalingen en gevoelige acties goed te keuren. Wij ontvangen nooit uw biometrische gegevens.",
-          "<b>Computergebruik (Vixi AI voor Mac en de computerconnector).</b> Als u dit installeert en macOS-toegang voor Toegankelijkheid en Schermopname verleent, kan Vixi apps op uw computer bekijken en bedienen. Daarvoor leest het de tekst en indeling op het scherm van de apps die u hebt toegestaan en kan het er schermafbeeldingen van maken. Die worden naar uw privé-instantie en naar de aanbieder van het AI-model gestuurd, zodat Vixi de volgende stap kan bepalen. Het werkt alleen in apps op uw toegestane lijst, vraagt vóór gevoelige acties om bevestiging, weigert te typen in wachtwoordvelden, stopt na 8 uur of 30 minuten inactiviteit, en u kunt het op elk moment stoppen. Het activiteitenlogboek op uw computer legt vast wat er is gedaan, niet de beelden. Sta geen apps toe die informatie tonen die u niet naar een AI-aanbieder gestuurd wilt hebben.",
+          "<b>Computergebruik (de desktop-app).</b> Als u dit toestaat, kan Vixi apps op uw computer bekijken en bedienen. Daarvoor leest het wat er in die apps op het scherm staat en kan het schermafbeeldingen maken, die naar uw Vixi en naar de aanbieder van het AI-model gaan, zodat het de volgende stap kan bepalen. U kunt het op elk moment stoppen. Sta geen apps toe die informatie tonen die u niet naar een AI-aanbieder gestuurd wilt hebben.",
           "<b>Browserextensie.</b> Als u Vixi AI for Chrome of Safari-besturing toevoegt, gebruikt Vixi uw browser alleen voor taken die u het geeft, en u kunt het op elk moment pauzeren of loskoppelen. Om het juiste tabblad te vinden, leest het de titels en adressen van uw geopende tabbladen. In de tabbladen waarin het werkt, leest het de tekst en structuur van de pagina, maakt het screenshots en kan het de console- en netwerklogs, de opslag van de site, dialoogvensters en downloads van de pagina lezen. Als u in een van die tabbladen typt of klikt, krijgt Vixi te horen dat u dat deed, maar niet wat u typte. Vixi AI for Chrome verbergt wachtwoordvelden en waarden die op geheimen lijken in wat het leest (een screenshot toont nog steeds wat er op het scherm staat), leest nooit cookiewaarden en verwijdert aanmeldheaders en tokens uit netwerklogs. Wat het leest, en de naam van deze browser, worden alleen naar uw privé-instantie en de aanbieder van het AI-model gestuurd, zodat Vixi kan doen wat u vroeg. Het heeft geen toegang tot uw browsegeschiedenis en doet niets zolang het gepauzeerd is."
         ]
       },
@@ -9766,17 +9767,17 @@
       "models": {
         "title": "Aanbieders van AI-modellen",
         "paragraphs": [
-          "Om u te antwoorden stuurt Vixi de delen van uw gesprek die het verzoek nodig heeft, plus alles uit de bovenstaande functies waarvan u hebt gevraagd het te gebruiken (bijvoorbeeld een afspraak in de agenda, de naam van een contact, uw locatie, een foto of een schermafbeelding), naar de aanbieder van het AI-model die voor uw account is ingesteld: bijvoorbeeld Anthropic via Amazon Web Services (Bedrock), of uw eigen Claude Code- of Codex-account als u er een koppelt. Die aanbieders verwerken de gegevens onder hun eigen voorwaarden en trainen er, volgens onze overeenkomsten, niet mee.",
+          "Om u te antwoorden stuurt Vixi de delen van uw gesprek die het verzoek nodig heeft, plus alles uit de bovenstaande functies waarvan u hebt gevraagd het te gebruiken (bijvoorbeeld een afspraak in de agenda, de naam van een contact, uw locatie, een foto of een schermafbeelding), naar de aanbieder van het AI-model die uw Vixi gebruikt. Op Vixi Cloud gaan verzoeken via onze modelproxy naar de aanbieder (bijvoorbeeld Anthropic), en de proxy registreert het aantal tokens voor uw tegoed, niet de inhoud. Als u uw eigen API-sleutel gebruikt of uw eigen Claude Code- of Codex-account koppelt, gaan die verzoeken onder uw account naar die aanbieder. Aanbieders verwerken de gegevens onder hun eigen voorwaarden.",
           "AI-antwoorden kunnen onjuist, verouderd of ongeschikt zijn. Vertrouw er niet op voor medische, juridische, financiële of veiligheidsbeslissingen."
         ]
       },
       "sharing": {
         "title": "Wie uw gegevens verder verwerkt",
         "items": [
-          "<b>Cloudhosting:</b> Hetzner Online GmbH draait onze servers en uw instantie.",
+          "<b>Cloudhosting:</b> Hetzner Online GmbH draait onze servers en uw instantie, en Cloudflare slaat versleutelde back-ups op (R2).",
           "<b>Aanbieders van AI-modellen:</b> zoals hierboven beschreven.",
           "<b>Stripe:</b> betalingen en abonnementen (zie Betalingen).",
-          "<b>Apple en Google:</b> app stores, spraakherkenning op het apparaat waar die wordt gebruikt, en inloggen als u voor Google kiest.",
+          "<b>Apple en Google:</b> app stores, spraakherkenning op het apparaat waar die wordt gebruikt, en inloggen als u voor Google of Apple kiest.",
           "<b>Diensten die u koppelt</b> (bijvoorbeeld Gmail, Google Agenda, Slack, GitHub): Vixi stuurt ze wat u vraagt, onder hun voorwaarden.",
           "<b>Autoriteiten</b>, alleen waar de wet dat vereist."
         ]
@@ -9784,14 +9785,14 @@
       "vault": {
         "title": "Kluis en geheimen",
         "paragraphs": [
-          "Wachtwoorden, API-sleutels en OAuth-tokens die u aan Vixi geeft, gaan naar een versleutelde kluis (AES-256-GCM met gegevenssleutels per gebruiker). Ze worden alleen binnen uw eigen instantie ontsleuteld wanneer dat nodig is, elk gebruik wordt vastgelegd in een auditlog en ze worden nooit aan het AI-model getoond. Betaalkaarten worden opgeslagen bij onze betalingsverwerker Stripe; wij bewaren alleen de verwijzing van Stripe naar de kaart en het merk, de laatste vier cijfers en de vervaldatum."
+          "Wachtwoorden die u voor websites opslaat, gaan naar een versleutelde kluis op de machine waarop uw Vixi draait en worden nooit aan het AI-model getoond. API-sleutels en verbindingstokens worden opgeslagen in de configuratie van uw Vixi op die machine, niet in uw chats. Betaalkaarten worden opgeslagen bij onze betalingsverwerker Stripe; wij bewaren alleen de verwijzing van Stripe naar de kaart en het merk, de laatste vier cijfers en de vervaldatum."
         ]
       },
       "payments": {
         "title": "Betalingen",
         "paragraphs": [
           "Kaarten en wallets worden opgeslagen en belast door onze betalingsverwerker Stripe. U voert kaartgegevens alleen in de beveiligde velden van Stripe in (of in Apple Pay / Google Pay); ze gaan rechtstreeks naar Stripe en bereiken nooit onze servers, uw instantie, het AI-model, onze logs of analyses. Wij bewaren alleen wat we nodig hebben om uw opgeslagen betaalmethoden te tonen en te gebruiken: een Stripe-verwijzing, het merk, de laatste vier cijfers, de vervalmaand en het vervaljaar, het type wallet en een kaartvingerafdruk waarmee dubbele kaarten worden herkend.",
-          "Vixi kan pas betalen nadat u precies die betaling (verkoper, artikelen, bedrag, valuta en kaart) op uw apparaat hebt goedgekeurd met een passkey, Face ID of vingerafdruk, binnen de limieten per aankoop en per maand die u instelt. Van elke betaling bewaren wij het verzoek, uw goedkeuring (welk apparaat of welke passkey die gaf, nooit uw biometrische gegevens), de status, bedragen, terugbetalingen, de link naar het bewijs van betaling en een audittrail. Stripe verwerkt deze gegevens ook onder zijn eigen privacybeleid, onder meer voor fraudepreventie. Betalings- en auditgegevens worden bewaard zolang de wetten over financiële administratie dat vereisen (in Canada doorgaans zes jaar), ook als u uw account verwijdert; al het andere volgt de onderstaande bewaarregels."
+          "Vixi kan op dit moment geen aankopen of betalingen voor u doen. Als wij dat toevoegen, werken wij dit beleid bij voordat het beschikbaar is."
         ]
       },
       "billing": {
@@ -9806,8 +9807,8 @@
         "title": "Bewaren en verwijderen",
         "paragraphs": [
           "De gegevens van uw account worden bewaard zolang uw account actief is. Activiteitenlogboeken van uw account worden 400 dagen bewaard en de gebruiksgeschiedenis (wat de AI heeft gebruikt, voor facturering en limieten) 800 dagen; daarna worden ze verwijderd. Betalings- en factureringsgegevens worden bewaard zolang de belasting- en boekhoudwet dat vereist (zes jaar in Canada; de termijn verschilt per land), en beveiligingsgegevens (zoals verwijderingen van accounts en aanmeldingen met Google) zolang ze nodig zijn om accounts te beschermen. Back-ups van instanties worden maximaal 30 dagen bewaard. U kunt opgeslagen inloggegevens, koppelingen, bestanden en chats op elk moment in de app verwijderen.",
-          "<b>Uw account verwijderen:</b> open Settings, kies Delete account en bevestig door het e-mailadres van uw account in te typen. Als de app meldt dat verwijderen vanuit de app nog niet beschikbaar is, of als u niet kunt inloggen, stuurt u vanaf het e-mailadres van uw account een e-mail naar support@tavix.dev en verwijderen wij het. Wij wissen dan uw instantie, kluis, bestanden en back-ups binnen 30 dagen en zeggen elk betaald abonnement op zodat het niet wordt verlengd. Betalings- en factuurgegevens en het gegeven over de gratis proefperiode bewaren wij, zoals hierboven beschreven.",
-          "Lokale gegevens op uw apparaten (bijvoorbeeld het activiteitenlogboek van de computerconnector) worden verwijderd wanneer u de app of connector verwijdert."
+          "<b>Uw account verwijderen:</b> log in op app.tavix.dev, open Account, kies onder Delete account voor Delete my account en open daarna de bevestigingslink die wij u mailen. Als u niet kunt inloggen, stuurt u vanaf het e-mailadres van uw account een e-mail naar support@tavix.dev en verwijderen wij het. Wij wissen dan uw instantie, kluis, bestanden en back-ups binnen 30 dagen en zeggen elk betaald abonnement op zodat het niet wordt verlengd. Betalings- en factuurgegevens en het gegeven over de gratis proefperiode bewaren wij, zoals hierboven beschreven.",
+          "Lokale gegevens op uw apparaten (bijvoorbeeld de gegevens van een Vixi die in de desktop-app draait) kunt u zelf verwijderen, en wanneer u een app verwijdert, worden de lokale gegevens ervan verwijderd."
         ]
       },
       "security": {
@@ -9819,14 +9820,14 @@
       "rights": {
         "title": "Uw rechten",
         "paragraphs": [
-          "Afhankelijk van waar u woont (bijvoorbeeld onder de AVG of PIPEDA) hebt u mogelijk het recht om uw gegevens in te zien, te corrigeren, te exporteren of te verwijderen, en om bezwaar te maken tegen bepaalde verwerking. U kunt al uw gegevens zelf downloaden via Instellingen > Privacy en hulp > Je gegevens downloaden, en daar ook uw account verwijderen. Voor al het andere stuurt u een e-mail naar support@tavix.dev. Mogelijk moeten wij bevestigen dat u het bent, en wij antwoorden binnen 30 dagen."
+          "Afhankelijk van waar u woont (bijvoorbeeld onder de AVG of PIPEDA) hebt u mogelijk het recht om uw gegevens in te zien, te corrigeren, te exporteren of te verwijderen, en om bezwaar te maken tegen bepaalde verwerking. U kunt uw accountgegevens downloaden en uw account zelf verwijderen op app.tavix.dev, en uw chats, geheugen en bestanden exporteren vanuit uw Vixi. Voor al het andere stuurt u een e-mail naar support@tavix.dev. Mogelijk moeten wij bevestigen dat u het bent, en wij antwoorden binnen 30 dagen."
         ]
       },
       "children": {
         "title": "Kinderen en leeftijd",
         "paragraphs": [
           "Vixi AI is bedoeld voor mensen van 16 jaar en ouder. Wanneer u een account aanmaakt, bevestigt u dat u minstens 16 bent. Wij verzamelen niet bewust persoonsgegevens van iemand onder de 16 via een persoonlijk account; als u denkt dat een kind een account heeft, stuurt u een e-mail naar support@tavix.dev en verwijderen wij het.",
-          "De enige uitzondering is een schoolinrichting van Vixi AI for Education die een school samen met ons team opzet. Leerlingen onder de 13 kunnen Vixi AI alleen op die manier gebruiken, met toestemming van de school en altijd ingeschakelde contentfilters. Bij een schoolinrichting beheert de school de leerlinggegevens: wij gebruiken ze alleen om Vixi AI aan de school te leveren, nemen uit het leersysteem van de school alleen het hoogstnodige over, en exporteren of verwijderen ze wanneer de school erom vraagt. Leerlingen kunnen zich in de apps niet zelf aanmelden voor een schoolinrichting. Vixi AI is niet ontworpen voor de categorie Kids en wij maken er geen reclame voor bij kinderen."
+          "Vixi AI is niet ontworpen voor kinderen onder de 13 en wij maken er geen reclame voor bij kinderen."
         ]
       },
       "changes": {
@@ -9854,25 +9855,25 @@
       "description": "De voorwaarden voor het gebruik van Vixi AI, uw AI-assistent, waaronder leeftijd, AI-inhoud, toegestaan gebruik, abonnementen, gratis proefperiodes, verlengingen en opzegging."
     },
     "title": "Algemene voorwaarden",
-    "updated": "19 oktober 2026",
+    "updated": "6 december 2026",
     "lede": "Deze voorwaarden regelen uw gebruik van Vixi AI en de assistent Vixi. Door een account aan te maken gaat u ermee akkoord.",
     "sections": {
       "beta": {
         "title": "1. De dienst",
         "paragraphs": [
-          "Vixi AI is in openbare bèta. Functies kunnen veranderen, kapotgaan of verwijderd worden, en de dienst kan soms niet beschikbaar zijn. De dienst wordt, voor zover de wet dat toestaat, geleverd ‘as is’, zonder garanties van enige aard."
+          "Vixi AI is in openbare bèta. Functies kunnen veranderen, kapotgaan of verwijderd worden, en de dienst kan soms niet beschikbaar zijn. De dienst wordt, voor zover de wet dat toestaat, geleverd ‘as is’, zonder garanties van enige aard. Vixi is gebaseerd op Hermes Agent van Nous Research en is open source onder de MIT-licentie; uw gebruik van de broncode valt onder die licentie, niet onder deze voorwaarden."
         ]
       },
       "account": {
         "title": "2. Uw account",
         "paragraphs": [
-          "U moet minstens 16 zijn en juiste gegevens opgeven; door een account aan te maken bevestigt u dat. Schoolinrichtingen van Vixi AI for Education, die een school samen met ons team opzet, zijn de enige uitzondering en vallen onder de overeenkomst van de school met ons. U bent verantwoordelijk voor de activiteit op uw account en uw apparaten. Trek elk apparaat dat u kwijtraakt in via het scherm Devices."
+          "U moet minstens 16 zijn en juiste gegevens opgeven; door een account aan te maken bevestigt u dat. U bent verantwoordelijk voor de activiteit op uw account en uw apparaten. Log elk apparaat dat u kwijtraakt uit op app.tavix.dev."
         ]
       },
       "acts": {
         "title": "3. Vixi handelt namens u",
         "paragraphs": [
-          "Vixi voert acties uit waar u om vraagt, in accounts die u koppelt en, als u de computerconnector installeert en toestaat, op uw computer. U blijft verantwoordelijk voor die acties. Met goedkeuringsmodi (Manual, Smart en Auto) bepaalt u wat Vixi zonder te vragen mag doen; betalingen vereisen altijd uw ondertekende goedkeuring binnen uw limieten."
+          "Vixi voert acties uit waar u om vraagt: in accounts die u koppelt, op het web en, als u dat toestaat, op uw computer. U blijft verantwoordelijk voor die acties. Met goedkeuringsmodi (Manual, Smart en Off) bepaalt u wanneer Vixi moet vragen vóór een risicovolle stap."
         ]
       },
       "ai": {
@@ -9885,7 +9886,7 @@
       "payments": {
         "title": "3b. Betalingen",
         "paragraphs": [
-          "Wanneer Vixi ergens voor moet betalen, vraagt het u dat met een betaalkaart die de verkoper, de artikelen, het totaal en de te gebruiken kaart toont. Er wordt niets in rekening gebracht tenzij u precies dat verzoek op uw apparaat goedkeurt (passkey, Face ID of vingerafdruk), binnen uw limieten. Uw bank kan om bevestiging vragen (3-D Secure). De kaart wordt eerst geautoriseerd en pas belast wanneer de aankoop wordt gedaan, voor niet meer dan u hebt goedgekeurd; ongebruikte autorisaties worden vrijgegeven. U ziet elke betaling, het bewijs van betaling en terugbetalingen in de app. Als de eindprijs hoger is dan wat u hebt goedgekeurd, moet Vixi het u opnieuw vragen. Tijdens de bèta draaien betalingen in testmodus en wordt er geen echt geld verplaatst; voordat echte betalingen worden ingeschakeld, werken wij deze voorwaarden bij, onder meer over wie de merchant of record is en hoe geschillen worden afgehandeld."
+          "Vixi kan op dit moment geen aankopen of betalingen voor u doen. Als wij dat toevoegen, werken wij deze voorwaarden bij voordat het beschikbaar is."
         ]
       },
       "use": {
@@ -9928,7 +9929,7 @@
       "ending": {
         "title": "9. Beëindiging",
         "paragraphs": [
-          "U kunt uw account op elk moment verwijderen via Settings > Delete account, of door vanaf het e-mailadres van uw account een e-mail te sturen naar support@tavix.dev (zeg eerst elk betaald abonnement op zodat het niet wordt verlengd; verwijderen zegt het ook op). Wat wij na verwijdering bewaren, staat beschreven in het Privacybeleid. Wij kunnen stoppen met het aanbieden van Vixi AI of uw toegang met redelijke opzegtermijn beëindigen, en laten u uw gegevens waar mogelijk exporteren."
+          "U kunt uw account op elk moment verwijderen op app.tavix.dev (Account > Delete account), of door vanaf het e-mailadres van uw account een e-mail te sturen naar support@tavix.dev (zeg eerst elk betaald abonnement op zodat het niet wordt verlengd; verwijderen zegt het ook op). Wat wij na verwijdering bewaren, staat beschreven in het Privacybeleid. Wij kunnen stoppen met het aanbieden van Vixi AI of uw toegang met redelijke opzegtermijn beëindigen, en laten u uw gegevens waar mogelijk exporteren."
         ]
       },
       "changes": {
@@ -9946,7 +9947,7 @@
       "service": {
         "title": "1. De dienst",
         "paragraphs": [
-          "Vixi AI is in openbare bèta. Functies kunnen veranderen, kapotgaan of verwijderd worden, en de dienst kan soms niet beschikbaar zijn. De dienst wordt, voor zover de wet dat toestaat, geleverd ‘as is’, zonder garanties van enige aard."
+          "Vixi AI is in openbare bèta. Functies kunnen veranderen, kapotgaan of verwijderd worden, en de dienst kan soms niet beschikbaar zijn. De dienst wordt, voor zover de wet dat toestaat, geleverd ‘as is’, zonder garanties van enige aard. Vixi is gebaseerd op Hermes Agent van Nous Research en is open source onder de MIT-licentie; uw gebruik van de broncode valt onder die licentie, niet onder deze voorwaarden."
         ]
       }
     }
@@ -9976,11 +9977,11 @@
         },
         "api": {
           "name": "Inloggen & account",
-          "service": "Control API"
+          "service": "Accounts"
         },
         "edge": {
-          "name": "Chat & spraak",
-          "service": "Edge (realtime + chat)"
+          "name": "Modellen",
+          "service": "Modelproxy"
         }
       },
       "up": "Werkt",
@@ -11322,7 +11323,7 @@
       "token": "Plak een token",
       "vault": "Sla het op in je kluis",
       "device": "Voeg een kaart toe in Settings",
-      "pair": "Koppel je computer",
+      "pair": "Installeer de desktop-app",
       "none": "Ingebouwd",
       "soon": "Binnenkort"
     },
@@ -11421,7 +11422,7 @@
       },
       "duffel": {
         "can": [
-          "Vindt vluchten en boekt de vlucht die jij kiest, nadat jij goedkeurt.",
+          "Binnenkort: vindt vluchten en boekt de vlucht die jij kiest, nadat jij goedkeurt.",
           "Tarieven van honderden maatschappijen"
         ],
         "connectNote": "Hotels en restaurants komen binnenkort.",
@@ -11429,7 +11430,7 @@
       },
       "phone": {
         "can": [
-          "Praat of typ met Vixi en keur betalingen en acties goed.",
+          "Praat of typ met Vixi en keur de acties goed.",
           "Vraag het je telefoon, Vixi handelt op je computer"
         ],
         "connectLabel": "Download de app en log in",
@@ -11440,7 +11441,7 @@
           "Vindt, ordent en verstuurt bestanden in mappen die je toestaat.",
           "\"Stuur dat bestand op mijn Mac naar mijn telefoon\""
         ],
-        "connectNote": "Met de computerconnector.",
+        "connectNote": "Met de desktop-app.",
         "keywords": "computer mac pc mappen bestanden folders"
       },
       "terminal": {
@@ -11448,7 +11449,7 @@
           "Voert opdrachten en tests uit op je computer en vraagt eerst bij risicovolle.",
           "Start een build vanaf je telefoon"
         ],
-        "connectNote": "Met de computerconnector.",
+        "connectNote": "Met de desktop-app.",
         "keywords": "computer shell opdrachtregel command line"
       },
       "browser": {
@@ -11456,7 +11457,7 @@
           "Gebruikt je eigen browser, ingelogd als jij, voor sites zonder app.",
           "Vul formulieren in, vergelijk prijzen"
         ],
-        "connectNote": "Met de computerconnector.",
+        "connectNote": "Met de desktop-app.",
         "keywords": "computer chrome web websites sites"
       },
       "spotify": {
@@ -11469,7 +11470,7 @@
       },
       "cards": {
         "can": [
-          "Betaalt pas nadat jij goedkeurt met Face ID of een vingerafdruk, binnen je limieten.",
+          "Binnenkort: betaalt pas nadat jij goedkeurt met Face ID of een vingerafdruk, binnen je limieten.",
           "Zie elke betaling"
         ],
         "keywords": "betalen kaart geld machtiging pay card money mandate",
@@ -11491,7 +11492,7 @@
       },
       "shopify": {
         "can": [
-          "Beheert je webshop vanuit de chat: producten, bestellingen, prijzen, kortingen en voorraad. Jij kiest waarvoor eerst gevraagd wordt, en elke wijziging wordt vastgelegd.",
+          "Binnenkort: beheert je webshop vanuit de chat: producten, bestellingen, prijzen, kortingen en voorraad. Jij kiest waarvoor eerst gevraagd wordt, en elke wijziging wordt vastgelegd.",
           "Zet een vastgelegde wijziging terug, of koppel je eigen Claude Code of Codex voor thema- en app-code"
         ],
         "connectLabel": "Vul het adres van je winkel in",
@@ -11547,17 +11548,17 @@
       "apps": "{count, plural, one {# app} other {# apps}}",
       "empty": {
         "title": "Nog geen app met die naam.",
-        "body": "Vixi kan de site nog steeds in je eigen browser gebruiken, met de computerconnector.",
+        "body": "Vixi kan de site nog steeds in een echte browser gebruiken.",
         "all": "Alle apps tonen"
       }
     },
     "meta": {
       "title": "Integraties",
-      "description": "Alles waarmee Vixi koppelt: Claude Code, Codex, GitHub, Slack, WhatsApp, Google, Shopify, je CRM, vluchten en je computer. Eén Vixi op al je apparaten, met hetzelfde geheugen."
+      "description": "Alles waarmee Vixi koppelt: Claude Code, Codex, GitHub, Slack, WhatsApp, Telegram, Google, MCP-servers en je computer. Eén Vixi op al je apparaten, met hetzelfde geheugen."
     },
     "hero": {
       "title": "Al je apps, samen.",
-      "lead": "Eén Vixi voor al je apps, van Slack en GitHub tot Shopify en je CRM.",
+      "lead": "Eén Vixi voor al je apps, van Slack en GitHub tot Telegram en elke MCP-server.",
       "live": "{count} nu live",
       "soon": "{count} onderweg",
       "anySite": "Elke website, in je browser"
@@ -11582,8 +11583,8 @@
     },
     "browserFallback": {
       "title": "Geen app? Vixi gebruikt je browser.",
-      "body": "Met de computerconnector opent Vixi sites in je eigen browser, waar je al bent ingelogd. Vixi kan een pagina vinden, een formulier invullen of prijzen vergelijken. Het is langzamer dan een app en vraagt eerst voordat er iets wordt verzonden.",
-      "cta": "Download de computerconnector",
+      "body": "Vixi kan sites openen in een echte browser, of in je eigen browser waar je al bent ingelogd. Vixi kan een pagina vinden, een formulier invullen of prijzen vergelijken. Het is langzamer dan een app en vraagt eerst voordat er iets wordt verzonden.",
+      "cta": "Download de desktop-app",
       "alt": "Vixi gluurt over de rand"
     },
     "cta": {
@@ -11621,9 +11622,9 @@
       "title": "Wat Vixi kan doen.",
       "lead": "Tien dingen, stap voor stap getoond.",
       "pick": "Kies er een.",
-      "pickLead": "Tien werken nu al.",
+      "pickLead": "De meeste werken nu al.",
       "next": "Wat er nog komt",
-      "nextList": "Hotels, restaurants, ritten en rekeningen betalen.",
+      "nextList": "Betalingen, reizen boeken en afrekenen bij winkels.",
       "nextLink": "Bekijk wat er komt",
       "ctaTitle": "Begin met één taak."
     },
@@ -11646,7 +11647,7 @@
       "related": "Gerelateerde functies.",
       "allFeatures": "Alle functies",
       "soonTitle": "Krijg het als eerste.",
-      "soonLead": "{feature} komt binnenkort. Doe mee aan de bèta om het als eerste te krijgen.",
+      "soonLead": "{feature} komt binnenkort. Neem Vixi nu en je hebt het zodra het er is.",
       "today": "Wat Vixi nu al doet"
     },
     "og": {
@@ -11666,7 +11667,7 @@
     "quote": "“{text}”",
     "features": {
       "title": "Wat Vixi voor je doet.",
-      "lead": "Dit alles werkt nu al. Vixi vraagt eerst voordat er namens jou iets wordt gestuurd of betaald.",
+      "lead": "Vixi vraagt eerst voordat er namens jou iets wordt gestuurd of iets riskants wordt gedaan.",
       "exampleSr": "Bijvoorbeeld: ",
       "seeHow": "Zo werkt het"
     },
@@ -11674,33 +11675,33 @@
     "related": "Meer van wat Vixi doet.",
     "allUseCases": "Alle toepassingen",
     "faq": "Veelgestelde vragen.",
-    "ctaLead": "Begin gratis op het web en Android.",
+    "ctaLead": "Begin gratis op Mac, Windows, Linux, Android en het web.",
     "othersLabel": "Vixi voor anderen",
     "alsoFor": "Vixi is ook voor"
   },
   "security": {
     "meta": {
       "title": "Beveiliging & privacy",
-      "description": "Hoe Vixi om je goedkeuring vraagt voordat Vixi namens jou berichten stuurt of betaalt, hoe goedkeuringsmodi andere risicovolle stappen afdekken, hoe betalingen worden goedgekeurd met Face ID, je vingerafdruk of een passkey, hoe de kluis wachtwoorden buiten het AI-model houdt en hoe je bekijkt, aanpast en verwijdert wat Vixi onthoudt."
+      "description": "Hoe Vixi om je goedkeuring vraagt voordat Vixi namens jou berichten stuurt of riskante opdrachten uitvoert, hoe goedkeuringsmodi werken, hoe de kluis wachtwoorden buiten het AI-model houdt en hoe je bekijkt, aanpast en verwijdert wat Vixi onthoudt."
     },
     "og": {
       "eyebrow": "Beveiliging & privacy",
       "title": "Vixi vraagt het vóór\nde stappen die ertoe doen.",
-      "subtitle": "Berichten namens jou en betalingen hebben je akkoord nodig, tenzij je ze toestaat."
+      "subtitle": "Berichten namens jou en riskante opdrachten hebben je akkoord nodig, tenzij je ze toestaat."
     },
     "hero": {
       "eyebrow": "Beveiliging & privacy",
       "title": "Vixi vraagt het vóór de stappen die ertoe doen.",
-      "lead": "Standaard vraagt Vixi het eerst voordat het namens jou verstuurt of betaalt. Jij kiest hoe vaak het voor de rest vraagt, en wat het zelf mag doen."
+      "lead": "Standaard vraagt Vixi het eerst voordat het namens jou verstuurt of riskante opdrachten uitvoert. Jij kiest hoe vaak het voor de rest vraagt, en wat het zelf mag doen."
     },
     "pillars": {
       "approvals": {
         "title": "Goedkeuringen",
-        "body": "Altijd vóór berichten namens jou en betalingen."
+        "body": "Vóór berichten namens jou en riskante opdrachten."
       },
       "payments": {
         "title": "Goedkeuring van betalingen",
-        "body": "Face ID, vingerafdruk of passkey, voor één verkoper en één bedrag."
+        "body": "Binnenkort. Face ID of vingerafdruk, voor één verkoper en één bedrag."
       },
       "vault": {
         "title": "Kluis",
@@ -11713,9 +11714,9 @@
     },
     "approvals": {
       "title": "Goedkeuringskaarten tonen wat er gaat gebeuren.",
-      "body": "Voordat Vixi namens jou een bericht stuurt of betaalt, stopt Vixi en toont een goedkeuringskaart met precies wat Vixi gaat doen. Afhankelijk van je goedkeuringsmodus doet Vixi hetzelfde voordat een bestand wordt verwijderd of een risicovolle opdracht wordt uitgevoerd. Jij keurt goed, of zegt nee.",
+      "body": "Voordat Vixi namens jou een bericht stuurt, stopt Vixi en toont een goedkeuringskaart met precies wat Vixi gaat doen. Afhankelijk van je goedkeuringsmodus doet Vixi hetzelfde voordat een bestand wordt verwijderd of een risicovolle opdracht wordt uitgevoerd. Jij keurt goed, of zegt nee.",
       "checks": [
-        "De kaart toont het concept en voor wie het is, of de verkoper en het bedrag",
+        "De kaart toont het concept en voor wie het is, of de opdracht die Vixi wil uitvoeren",
         "Hij verschijnt op elk apparaat waarop je bent ingelogd",
         "Druk op Stop om elke taak te beëindigen, altijd"
       ]
@@ -11731,14 +11732,14 @@
         "body": "Een AI-veiligheidscontroleur checkt eerst elke risicovolle actie. Duidelijk veilige gaan door. Over de rest vraagt Vixi jou."
       },
       "auto": {
-        "name": "Automatisch",
-        "body": "Vixi werkt zonder te vragen, ook bij riskante acties. Zet in Instellingen → Automatische modus uit waar het toch naar moet vragen."
+        "name": "Uit",
+        "body": "Geen vragen: Vixi werkt zonder te vragen, ook bij riskante acties. Gebruik dit alleen voor een Vixi die je vertrouwt, in een afgeschermde omgeving."
       },
-      "note": "In elke modus vraagt Vixi het nog steeds eerst bij berichten namens jou, bestanden uploaden, betalingen en het wijzigen van beveiligingsinstellingen. Stel de modus in via Settings, of wijzig die voor één chat."
+      "note": "In elke modus worden sommige acties altijd geweigerd, zoals een schijf wissen. Stel de modus in via Settings."
     },
     "payments": {
       "title": "Jij keurt elke betaling goed, één keer.",
-      "body": "Als een taak een betaling nodig heeft, toont Vixi de verkoper, wat je koopt en het totaal. Je keurt goed met Face ID of je vingerafdruk in de app, of een passkey op het web. Dat ondertekent een goedkeuring voor die ene verkoper en dat ene bedrag. Ze wordt één keer gebruikt en moet binnen je bestedingslimieten passen.",
+      "body": "Betalingen komen binnenkort. Als een taak een betaling nodig heeft, toont Vixi de verkoper, wat je koopt en het totaal, en keur je goed met Face ID of je vingerafdruk in de app. Je goedkeuring geldt voor die ene verkoper en dat ene bedrag, wordt één keer gebruikt en moet binnen je bestedingslimieten passen.",
       "checks": [
         "Een limiet per betaling en een maandlimiet, in te stellen in Settings",
         "Verandert de prijs, dan stopt Vixi en vraagt het opnieuw",
@@ -11747,11 +11748,11 @@
     },
     "vault": {
       "title": "Wachtwoorden gaan in je kluis.",
-      "body": "Als Vixi een wachtwoord, API-sleutel of inlogtoken nodig heeft, toont Vixi een beveiligd formulier. Wat je typt wordt versleuteld opgeslagen in je kluis, met een sleutel die alleen voor jouw account is. Vixi vult het in op de site als een taak het nodig heeft en elk gebruik wordt gelogd. Het verschijnt nooit in de chat en bereikt het AI-model niet.",
+      "body": "Als Vixi een wachtwoord nodig heeft om op een site in te loggen, vraagt Vixi erom met een beveiligd formulier. Wat je typt wordt versleuteld opgeslagen in je kluis, op de machine waarop je Vixi draait. Vixi vult het in op de site als een taak het nodig heeft. Het verschijnt nooit in de chat en bereikt het AI-model niet.",
       "checks": [
-        "Versleuteld met AES-256-GCM en sleutels per persoon",
+        "Versleuteld op de machine waarop je Vixi draait",
         "Gevraagd via een beveiligd formulier, nooit geplakt in de chat",
-        "Stripe bewaart kaartnummers, nooit de kluis of de chat"
+        "Nooit getoond in de chat of aan het AI-model"
       ]
     },
     "memory": {
@@ -11768,8 +11769,8 @@
     },
     "computer": {
       "title": "Alleen de mappen die jij toestaat.",
-      "body": "Met de computerconnector kan Vixi bij de bestanden, terminal en browser van je computer, zelfs vanaf je telefoon. Het werkt alleen binnen de mappen die je aanzet en je kunt de computer in enkele seconden intrekken vanaf elk ander apparaat.",
-      "link": "Download de computerconnector"
+      "body": "Met de desktop-app draait Vixi op je computer en kan Vixi de bestanden, terminal en browser ervan gebruiken, zelfs als je het vanaf je telefoon vraagt. Het werkt alleen binnen de mappen die je toestaat en vraagt eerst bij riskante opdrachten.",
+      "link": "Download de desktop-app"
     },
     "data": {
       "title": "Hoe we je gegevens gebruiken.",
@@ -11785,7 +11786,7 @@
         },
         {
           "title": "We trainen niet op je chats",
-          "body": "Je gesprekken worden nooit gebruikt om AI-modellen te trainen, niet door ons en niet door de modelaanbieders waarmee we werken."
+          "body": "We gebruiken je gesprekken nooit om AI-modellen te trainen."
         }
       ],
       "link": "Lees het privacybeleid"
@@ -11794,7 +11795,7 @@
     "faq": [
       {
         "q": "Vraagt Vixi het voordat het iets doet?",
-        "a": "Ja. Voordat Vixi namens jou een bericht stuurt, betaalt, een bestand uploadt of beveiligingsinstellingen wijzigt, toont Vixi precies wat Vixi gaat doen en wacht, in elke goedkeuringsmodus. Bij andere risicovolle acties, zoals bestanden verwijderen, beslist je goedkeuringsmodus: Handmatig, Slim of Automatisch. Stel het in via Settings, of wijzig het voor één chat."
+        "a": "Ja. Voordat Vixi namens jou een bericht stuurt, toont Vixi precies wat Vixi gaat doen en wacht. Bij risicovolle acties, zoals bestanden verwijderen of gevaarlijke opdrachten uitvoeren, beslist je goedkeuringsmodus: Handmatig, Slim of Uit. Stel het in via Settings."
       },
       {
         "q": "Kan Vixi mijn wachtwoorden zien?",
@@ -11802,23 +11803,23 @@
       },
       {
         "q": "Kan Vixi zonder mij geld uitgeven?",
-        "a": "Nee. Elke betaling heeft jouw goedkeuring nodig met Face ID, je vingerafdruk of een passkey, voor één verkoper en één bedrag, binnen de limieten per aankoop en per maand die je instelt. Vixi kan er niet overheen. Wij slaan geen kaartnummers op. Stripe, onze betalingsverwerker, doet dat."
+        "a": "Nee. Vixi kan nu nog niet betalen. Als betalingen er komen, heeft elke betaling jouw goedkeuring nodig met Face ID of je vingerafdruk, voor één verkoper en één bedrag, binnen de limieten die je instelt."
       },
       {
         "q": "Trainen jullie AI op mijn gesprekken?",
-        "a": "Nee. We verkopen je gegevens niet en gebruiken je gesprekken niet om AI-modellen te trainen. Om je te antwoorden gaan de relevante delen van een gesprek naar de modelaanbieder die voor je account is ingesteld en volgens onze overeenkomsten trainen die er ook niet op. Details staan in ons <link>privacybeleid</link>."
+        "a": "Nee. We verkopen je gegevens niet en gebruiken je gesprekken niet om AI-modellen te trainen. Om je te antwoorden gaan de relevante delen van een gesprek naar de modelaanbieder die je Vixi gebruikt. Details staan in ons <link>privacybeleid</link>."
       },
       {
         "q": "Wie kan er nog meer bij mijn Vixi?",
-        "a": "Niemand behalve jij. Je Vixi en het geheugen zijn van jou, gescheiden van dat van anderen. Het accepteert geen inkomende verbindingen en is alleen bereikbaar via onze geauthenticeerde edge, vanaf apparaten waarop je bent ingelogd."
+        "a": "Niemand behalve jij. Je Vixi en het geheugen zijn van jou, gescheiden van dat van anderen. Op Vixi Cloud kan alleen jouw Vixi-account erop inloggen."
       },
       {
         "q": "Wat als ik mijn telefoon kwijtraak?",
-        "a": "Open Devices op een ander apparaat waarop je bent ingelogd en trek het in. Het is binnen enkele seconden uitgelogd en de sleutel ervan kan niets meer goedkeuren."
+        "a": "Log in op app.tavix.dev en log dat apparaat uit. Het kan dan niet meer bij je account."
       },
       {
         "q": "Hoe verwijder ik mijn gegevens?",
-        "a": "Verwijder opgeslagen logins en koppelingen altijd in de app en laat Vixi elke herinnering vergeten. Om je account tijdens de bèta te verwijderen, neem je contact met ons op vanaf het e-mailadres van je account. We wissen je Vixi, het geheugen, je kluis en de back-ups binnen 30 dagen."
+        "a": "Verwijder opgeslagen logins en koppelingen altijd in de app en laat Vixi elke herinnering vergeten. Om je account te verwijderen, ga je naar app.tavix.dev of mail je ons vanaf het e-mailadres van je account. We wissen je Vixi, het geheugen, je kluis en de back-ups binnen 30 dagen."
       }
     ],
     "cta": {
@@ -11829,7 +11830,7 @@
     },
     "work": {
       "title": "Vixi gebruiken op je werk?",
-      "body": "Het trust center behandelt Vixi AI for Work: toegangscontroles, het auditlog, waar gegevens staan, subverwerkers en wat gepland is. Vixi AI for Work zit in early access.",
+      "body": "Het trust center behandelt Vixi AI for Work: toegangscontroles, het auditlog, waar gegevens staan, subverwerkers en wat gepland is. Vixi AI for Work is nog niet beschikbaar.",
       "link": "Open het trustcenter",
       "enterprise": "Beveiliging van Vixi AI for Work"
     }
@@ -11856,8 +11857,8 @@
           "text": "Vixi regelt routinewijzigingen en vraagt eerst bij alles wat riskant is."
         },
         "auto": {
-          "label": "Automatisch",
-          "text": "Vixi werkt zonder te vragen, ook bij riskante acties. Zet in Instellingen → Automatische modus uit waar het toch naar moet vragen."
+          "label": "Uit",
+          "text": "Geen vragen: Vixi werkt zonder te vragen, ook bij riskante acties. Gebruik dit alleen voor een Vixi die je vertrouwt, in een afgeschermde omgeving."
         },
         "examples": [
           "Mijn e-mail en agenda lezen",
@@ -11870,7 +11871,7 @@
         "examplesLabel": "Toestemmingen",
         "asks": "Vraagt eerst",
         "doesIt": "Toegestaan",
-        "always": "Namens jou versturen en betalen vragen eerst, tenzij je het toestaat."
+        "always": "Namens jou versturen vraagt eerst, tenzij je het toestaat."
       },
       "payment": {
         "money": "${value}",
@@ -12007,21 +12008,21 @@
     "ctaTrialNote": "Kaart nodig · altijd opzegbaar",
     "items": {
       "free": {
-        "tagline": "Je eigen Vixi, elke dag.",
-        "intelligence": "Dagelijks",
+        "tagline": "Vixi op je apparaten, met je eigen model.",
+        "intelligence": "Die van je model",
         "features": [
-          "Je eigen privé-Vixi in de cloud",
-          "Web-app en Android-app (iPhone binnenkort)",
+          "Apps voor Mac, Windows, Linux, Android en het web (iPhone binnenkort)",
+          "Je eigen modelsleutel, of je eigen server",
           "Alle koppelingen",
-          "Betalen in de chat, altijd met jouw goedkeuring"
+          "Open source onder de MIT-licentie"
         ]
       },
       "plus": {
-        "tagline": "Slimmere hulp voor meer van je dag.",
+        "tagline": "Je eigen privé-Vixi, altijd aan.",
         "intelligence": "Slimmer",
         "features": [
           "Alles uit Free",
-          "Voorrang bij wekken"
+          "Vixi Cloud, met een maandelijks modeltegoed"
         ]
       },
       "pro": {
@@ -12030,9 +12031,9 @@
         "features": [
           "Alles uit Plus",
           "Altijd-aan-optie (Keep awake)",
-          "Best-of-two-programmeren",
-          "Meerdere computers",
-          "Nieuwe functies eerder en voorrang bij support"
+          "Een groter maandelijks modeltegoed",
+          "De meest capabele modellen",
+          "Voorrang bij support"
         ]
       }
     }
@@ -12076,11 +12077,11 @@
       "title": "Trustcenter.",
       "subtitle": "Hoe we bedrijfsgegevens beschermen en waar ze staan."
     },
-    "badge": "Vroege toegang",
+    "badge": "Nog niet beschikbaar",
     "hero": {
       "eyebrow": "Trustcenter",
       "title": "Hoe Vixi AI for Work bedrijfsgegevens beschermt.",
-      "lead": "Wat Vixi kan zien, wat Vixi kan doen, wie het goedkeurt en waar je gegevens worden opgeslagen. Deze pagina beschrijft hoe Vixi AI for Work nu werkt. Alles wat nog niet is gebouwd, is gemarkeerd als Gepland.",
+      "lead": "Wat Vixi kan zien, wat Vixi kan doen, wie het goedkeurt en waar je gegevens worden opgeslagen. Vixi AI for Work is nog niet beschikbaar: deze pagina beschrijft hoe het is ontworpen. Alles wat nog niet is gebouwd, is gemarkeerd als Gepland.",
       "pack": "Securityreviewpakket aanvragen",
       "report": "Kwetsbaarheid melden"
     },
@@ -13327,7 +13328,7 @@
     },
     "about": {
       "title": "Vixi AI for Work",
-      "body": "Eén Vixi voor je hele bedrijf: gedeelde kennis die toegangsrechten respecteert, AI-teamgenoten en beheerdersinstellingen. In early access."
+      "body": "Eén Vixi voor je hele bedrijf: gedeelde kennis die toegangsrechten respecteert, AI-teamgenoten en beheerdersinstellingen. Nog niet beschikbaar."
     }
   },
   "work": {
@@ -15334,10 +15335,10 @@
     "delete": {
       "title": "Je account verwijderen",
       "steps": [
-        "Open de Vixi AI-app of de web-app en ga naar Settings.",
-        "Kies Delete account.",
-        "Bevestig door het e-mailadres van je account in te typen.",
-        "Zegt de app dat verwijderen in de app nog niet kan, of kun je niet inloggen, mail dan vanaf het e-mailadres van je account naar support@tavix.dev, dan verwijderen we het voor je."
+        "Log in op app.tavix.dev en open Account.",
+        "Kies onder Delete account voor Delete my account.",
+        "Typ ‘delete’ om te bevestigen en open daarna de bevestigingslink die we je mailen.",
+        "Kun je niet inloggen, mail dan vanaf het e-mailadres van je account naar support@tavix.dev, dan verwijderen we het voor je."
       ],
       "after": "Bij het verwijderen worden je Vixi-instantie, bestanden, kluis en back-ups binnen 30 dagen gewist en wordt een betaald abonnement stopgezet. Betalings- en factuurgegevens en het gegeven over de gratis proefperiode blijven bewaard, zoals het Privacybeleid uitlegt."
     },
@@ -15359,30 +15360,30 @@
       "description": "Zo verwijder je je Vixi AI-account en gegevens in de app, op het web of per e-mail, wat er wordt gewist en wat we moeten bewaren."
     },
     "title": "Je account verwijderen",
-    "updated": "19 oktober 2026",
+    "updated": "6 december 2026",
     "lede": "Je kunt je Vixi AI-account en de gegevens erin op elk moment verwijderen. Op deze pagina lees je hoe, wat er wordt gewist en welke paar dingen we moeten bewaren.",
     "sections": {
       "how": {
         "title": "Voordat je begint",
         "paragraphs": [
-          "Je account verwijderen is definitief. We kunnen het daarna niet herstellen, dus exporteer eerst alles wat je wilt bewaren: Instellingen > Privacy en hulp > Je gegevens downloaden geeft je chats, geheugen, bestanden en geschiedenis in één bestand.",
+          "Je account verwijderen is definitief. We kunnen het daarna niet herstellen, dus exporteer eerst alles wat je wilt bewaren: op app.tavix.dev downloadt Account > Your data je accountgegevens, en je kunt je chats, geheugen en bestanden exporteren vanuit je Vixi.",
           "Betaal je voor een abonnement, dan wordt het meteen opgezegd en betaal je niets meer. Je opgeslagen kaarten worden verwijderd."
         ]
       },
       "app": {
-        "title": "In de app (iPhone, iPad en Android)",
+        "title": "Op je telefoon (iPhone, iPad en Android)",
         "items": [
-          "Open <b>Instellingen</b>.",
-          "Kies <b>Account verwijderen</b>.",
-          "Typ het e-mailadres van je account, daarna je wachtwoord of de code die we je mailen, en tik op <b>Account verwijderen</b>. Je wordt meteen uitgelogd."
+          "Open <b>app.tavix.dev</b> in de browser van je telefoon, log in en open <b>Account</b>.",
+          "Kies onder <b>Delete account</b> voor <b>Delete my account</b>.",
+          "Typ <b>delete</b>, kies <b>Email me a confirmation link</b> en open de link die we je mailen. Er wordt niets verwijderd totdat je die opent."
         ]
       },
       "web": {
         "title": "Op het web",
         "items": [
-          "Log in op tavix.dev/app en open <b>Instellingen</b>.",
-          "Kies onder <b>Account verwijderen</b> voor <b>Account verwijderen…</b>.",
-          "Typ het e-mailadres van je account en je wachtwoord of de code die we je mailen. Elke browser, telefoon en computer die bij je account is ingelogd, wordt uitgelogd."
+          "Log in op <b>app.tavix.dev</b> en open <b>Account</b>.",
+          "Kies onder <b>Delete account</b> voor <b>Delete my account</b>.",
+          "Typ <b>delete</b>, kies <b>Email me a confirmation link</b> en open de link die we je mailen. Er wordt niets verwijderd totdat je die opent."
         ]
       },
       "email": {
@@ -15395,10 +15396,10 @@
         "title": "Wat er wordt verwijderd",
         "items": [
           "Je account, naam, e-mailadres en wachtwoord, en elk ingelogd apparaat en elke sessie.",
-          "Je Vixi-computer (de draaiende dienst en het opslagvolume) en alles wat hij voor je bewaarde.",
+          "Je Vixi Cloud-instantie (de draaiende dienst en het opslagvolume) en alles wat die voor je bewaarde.",
           "Opgeslagen inloggegevens in je kluis, en je koppelingen met andere apps met hun toegangstokens.",
-          "Bestanden en foto’s die je hebt geüpload, notities, studiesets, kaartsets, quizzen en andere onderwijsgegevens.",
-          "Je betaalverzoeken, opgeslagen kaarten en betaalmandaten, en je klantgegevens bij onze betaalverwerker.",
+          "Bestanden en foto’s die je hebt geüpload, en je notities.",
+          "Je opgeslagen kaarten en je klantgegevens bij onze betaalverwerker.",
           "Pushmeldingstokens en de apparaten die je hebt gekoppeld (telefoons, computers en browsers).",
           "Je persoonlijke activiteitengeschiedenis en je toegangssleutel voor het model."
         ]

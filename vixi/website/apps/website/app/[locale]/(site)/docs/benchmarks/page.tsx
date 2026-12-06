@@ -10,11 +10,12 @@ export default function Benchmarks() {
   return (
     <DocPage page={P}>
       <Sec page={P} id="read-first">
+        <p><strong>These results were measured on the earlier Vixi, before it was rebuilt on the current Hermes Agent by Nous Research. They don&apos;t describe the current Vixi, and we haven&apos;t benchmarked the current Vixi.</strong></p>
         <p><strong>Results are modest and mostly ties.</strong> {FACTS.usable.text}; {FACTS.none.text}. We don&apos;t claim a rank on any leaderboard. Vixi&apos;s memory scored lower than giving the model the full history on all three memory benchmarks. Vixi had no measured advantage over stock Hermes Agent.</p>
         <p><strong>These results come from our own runs. We don&apos;t publish the benchmark runner or the raw runs, so you can&apos;t reproduce or audit these results from the public repo.</strong> See <a href="#sources">Sources</a>.</p>
         <Note title="How to read these results">
           <ul className="!mb-0">
-            <li><strong>Model:</strong> Every run used Claude Haiku 5.5. These results don&apos;t describe Vixi&apos;s current default models, which are from Gemini.</li>
+            <li><strong>Model:</strong> Every run used Claude Haiku 5.5. These results don&apos;t describe the models Vixi uses today.</li>
             <li><strong>Dates:</strong> The runs took place from {FACTS.firstDay.text} to {FACTS.lastDay.text}.</li>
             <li><strong>Dev:</strong> We used these tasks to tune Vixi, so scores may be too high.</li>
             <li><strong>Held-out:</strong> We kept these tasks out of tuning. Most held-out results use one run on a subset of tasks, and some subsets were used more than once. They aren&apos;t complete official results.</li>
@@ -27,7 +28,7 @@ export default function Benchmarks() {
       </Sec>
 
       <Sec page={P} id="stock-hermes">
-        <p>We ran unmodified Hermes Agent v0.23.0 and Vixi with the same model on five sets of dev tasks, using two seeds. Every interval includes zero. <strong>These results show no measured advantage for Vixi.</strong></p>
+        <p>We ran unmodified Hermes Agent v0.23.0 and the earlier Vixi with the same model on five sets of dev tasks, using two seeds. Every interval includes zero. <strong>These results show no measured advantage for Vixi.</strong></p>
         <Table label="Stock Hermes Agent and Vixi, dev results" min={860}
           head={["Benchmark", "Split", "Attempts per system", "Stock Hermes", "Vixi", "Difference, Vixi minus stock [95% CI]", "Cost per task, stock / Vixi"]}
           rows={STOCK.map((r) => [r.benchmark, <SplitBadge key="s" split="dev" />, r.n, r.stock, r.vixi, r.delta, r.cost])} />
@@ -40,7 +41,7 @@ export default function Benchmarks() {
       </Sec>
 
       <Sec page={P} id="memory-results">
-        <p><strong>Full context scored higher than Vixi&apos;s memory on all three benchmarks.</strong> Here, full context means one call that gives the same model the whole history. Vixi also cost more on two of the three.</p>
+        <p><strong>Full context scored higher than the earlier Vixi&apos;s memory on all three benchmarks.</strong> The current Vixi uses Hermes Agent&apos;s own memory, which these runs didn&apos;t test. Here, full context means one call that gives the same model the whole history. Vixi also cost more on two of the three.</p>
         <Table label="Vixi memory and full context, held-out subsets" head={["Benchmark", "Split", "Vixi memory", "Full context", "Difference", "Vixi's relative cost"]} min={720}
           rows={MEMORY.map((r) => [r.benchmark, <SplitBadge key="s" split="test" />, r.vixi, r.full, r.delta, r.cost])} />
         <p>These are parts of the held-out tasks, scored by a Claude Haiku judge. The LongMemEval-S interval reaches zero. See <a href="#paired">paired comparisons</a> for the intervals. These rows compare the same questions. For LoCoMo and MemoryAgentBench, the charts below average each task instead of each question, so their scores differ. For LongMemEval-S, each system in the charts answered a different number of questions. We have no results for Mem0, Zep or Letta.</p>
@@ -87,7 +88,7 @@ export default function Benchmarks() {
           <li>The first WebShop baseline is invalid because files needed by the official pages were blocked.</li>
           <li>Early browser runs had no browser, so they didn&apos;t measure browser use.</li>
           <li>Online-Mind2Web, BFCL and memory scoring had bugs. The published results use the corrected scoring.</li>
-          <li>The long-chat result marked as a stale image used an older version of Vixi. It doesn&apos;t measure the current code.</li>
+          <li>The long-chat result marked as a stale image used an older version of Vixi. It doesn&apos;t measure the code being tested at the time.</li>
         </ul>
         <h3>No published result</h3>
         <Table label="Benchmarks with no published result" head={["Family", "Benchmark", "Reason"]} rows={[

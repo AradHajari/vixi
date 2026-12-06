@@ -37,7 +37,7 @@ export async function FinalCta() {
         </div>
         <h2 id="cta-title" className="display-1 relative mt-0">{t("title")}</h2>
         <div className="relative mt-8 flex flex-wrap justify-center gap-3">
-          <PillLink href="/signup" size="lg">{t("getTuti")}</PillLink>
+          <PillLink href="https://app.tavix.dev/sign-up" size="lg">{t("getTuti")}</PillLink>
           <PillLink href="/downloads" size="lg" variant="secondary">{t("download")}</PillLink>
         </div>
       </Reveal>

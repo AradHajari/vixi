@@ -7,53 +7,51 @@ const P = "media" as const;
 export default function Media() {
   return (
     <DocPage page={P}>
-      <p>Vixi can find a movie, album, audiobook or book for you. When the work is free to share, because it is in the public domain or under an open license, Vixi downloads it to your workspace and plays or opens it in the app. When it is under copyright, Vixi shows where you can watch, listen to or read it legally instead.</p>
+      <p>The new Vixi doesn&apos;t have the old built-in catalog for movies, music and books, or its in-app player and reader. You can still ask Vixi to find free, legal works on the web and download them for you, and it has a few media tools of its own: YouTube transcripts, image generation, speech, and Spotify control with a plugin.</p>
 
       <Sec page={P} id="examples">
         <ul>
-          <li>&ldquo;Find me a classic silent comedy to watch tonight.&rdquo;</li>
-          <li>&ldquo;Play a free audiobook of Pride and Prejudice.&rdquo;</li>
-          <li>&ldquo;Get me an EPUB of The Time Machine.&rdquo;</li>
-          <li>&ldquo;Find some Creative Commons music for a video.&rdquo;</li>
+          <li>&ldquo;Find a public domain copy of The Time Machine and download the EPUB.&rdquo;</li>
+          <li>&ldquo;Summarize this YouTube video.&rdquo;</li>
+          <li>&ldquo;Make an image of a lighthouse at dusk for my slide.&rdquo;</li>
+          <li>&ldquo;Read this article aloud.&rdquo;</li>
           <li>&ldquo;Where can I stream this new film?&rdquo;</li>
         </ul>
       </Sec>
 
       <Sec page={P} id="how-it-works">
         <ol>
-          <li>Vixi searches legal catalogs at once and lists the best matches with title, year, creator, size, source and license.</li>
-          <li>You pick one, or Vixi takes a clear match.</li>
-          <li>A download card appears in the chat right away with progress. Video and audio can start playing before the download finishes.</li>
-          <li>When it is done, the file is in your <Link href="/docs/files">Files</Link>. Books open in the in-app EPUB or PDF reader.</li>
+          <li>Vixi searches the web and reads the pages it finds.</li>
+          <li>When a file is free to download, it fetches it with its terminal and sends it to you in the chat.</li>
+          <li>For YouTube, the youtube-content skill gets the transcript, then summarizes it or turns it into notes.</li>
+          <li>With the Spotify plugin, Vixi can search Spotify and control playback on your devices.</li>
         </ol>
-        <p>Vixi converts video and audio that some devices can&apos;t play, such as MKV or AVI, so it plays on phones and in Safari. Those formats play only after the download and conversion finish.</p>
+        <p>In the web and desktop apps, supported audio and video play in the chat, and other files download. See <Link href="/docs/files">Files</Link>.</p>
       </Sec>
 
       <Sec page={P} id="sources">
         <Table label="Where Vixi looks" head={["Source", "What"]} rows={[
-          ["Internet Archive", "Public domain films, cartoons, recordings and texts, and items with an open license"],
-          ["Project Gutenberg and Standard Ebooks", "Public domain books"],
-          ["Open Library", "Public scans of books"],
-          ["LibriVox", "Public domain audiobooks"],
-          ["Wikimedia Commons", "Openly licensed video and audio"],
-          ["ccMixter and Jamendo", "Creative Commons music. Jamendo needs a key on the server."],
+          ["Web search", "Whatever your search provider finds. Firecrawl by default; others include DuckDuckGo, Brave and SearXNG."],
+          ["YouTube", "Transcripts, with the youtube-content skill"],
+          ["Spotify", "Search and playback, with the optional spotify plugin and your own Spotify developer app"],
+          ["Image generation", "FAL.ai by default, with your own key"],
+          ["Speech", "Text to speech with Edge TTS by default, free and with no key"],
         ]} />
-        <p>Each result carries its license, and the card shows the source and the credit line that an attribution license asks for.</p>
+        <p>Vixi has no list of approved catalogs. It finds what your search finds, so the license of each result is for you to check.</p>
       </Sec>
 
       <Sec page={P} id="copyright">
-        <p>Vixi only downloads works that are in the public domain, openly licensed, or files you supply. It never looks for pirated copies or torrents of copyrighted works, whatever the request.</p>
-        <p>When a title is under copyright, Vixi shows a card with the cover, year, a short synopsis, a trailer you can load, and links to legal services. In the US, works published more than 95 years ago are public domain. Vixi also checks catalogs such as Wikidata to decide whether a work is still under copyright, and drops uploads that look like copies of a copyrighted title.</p>
-        <Note title="Licenses are checked, not assumed"><p>An Internet Archive item is checked against its own details at download time, because anyone can upload to it. Vixi still can&apos;t guarantee every license claim is correct. Check the license before you reuse a work.</p></Note>
+        <p>Ask for works that are in the public domain or openly licensed, or for files you already own. Vixi doesn&apos;t check licenses for you.</p>
+        <p>For films, music and books under copyright, ask Vixi where to watch, listen or buy them legally.</p>
+        <Note title="Check licenses yourself"><p>Anyone can upload to sites like the Internet Archive, so a file marked public domain may not be. Check the license before you reuse a work.</p></Note>
       </Sec>
 
       <Sec page={P} id="limits">
         <ul>
-          <li>One download can be up to 16 GiB. Vixi stops when your workspace would have less than 2 GiB free.</li>
-          <li>A download stops after 6 hours.</li>
-          <li>Finished jobs are listed for 3 days. The file stays in Files until you delete it.</li>
-          <li>Large Internet Archive items download over BitTorrent with the Archive&apos;s own web servers. Vixi doesn&apos;t seed them afterwards, and falls back to a direct download if that fails.</li>
-          <li>You can cancel a download from its card or by asking Vixi.</li>
+          <li>Downloads are saved where your Vixi runs and use its storage.</li>
+          <li>Spotify playback control needs Spotify Premium and the Spotify app open on one of your devices.</li>
+          <li>Image generation and some voices cost money with their providers.</li>
+          <li>Stop a long download like any other command, with <code>/stop</code>.</li>
         </ul>
       </Sec>
     </DocPage>

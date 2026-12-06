@@ -53,7 +53,7 @@ export default async function Downloads() {
     : os === "linux" ? { href: FILES.linux, label: withSize(`${t("computer.download")} · Linux`, "linux"), attrs: { download: true } }
     : os === "android" ? { href: FILES.android, label: withSize(t("phone.apk"), "android"), attrs: { download: "Vixi-AI.apk" } }
     : null;
-  const install = `curl -fsSL ${origin}/install/node.sh | sh\nvixi-node login`;
+  const install = `curl -fsSL https://tavix.dev/install.sh | bash\nhermes setup`;
   return (
     <>
       <section className="relative overflow-hidden bg-paper">
@@ -66,7 +66,7 @@ export default async function Downloads() {
           <p className="lead mt-6 max-w-[620px] animate-rise">{t("lead")}</p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3 animate-rise" data-testid="downloads-primary">
             {primary && <a href={primary.href} className="btn-pill btn-pill-primary btn-pill-lg" data-testid="download-primary" {...primary.attrs}>{primary.label}</a>}
-            <Link href="/app" className={primary ? "btn-pill btn-pill-secondary btn-pill-lg" : "btn-pill btn-pill-primary btn-pill-lg"} data-testid="download-open-web">{t("web.open")}</Link>
+            <Link href="https://app.tavix.dev" className={primary ? "btn-pill btn-pill-secondary btn-pill-lg" : "btn-pill btn-pill-primary btn-pill-lg"} data-testid="download-open-web">{t("web.open")}</Link>
           </div>
         </div>
       </section>
@@ -75,7 +75,7 @@ export default async function Downloads() {
         <div className="container-wide space-y-16 lg:space-y-20">
           <Group title={t("web.title")} lead={t("web.lead")}>
             <div className="grid gap-4 md:grid-cols-2">
-              <Platform icon={I.globe} name={t("web.name")} detail={t("web.detail")} action={<Link href="/app" className="btn-pill btn-pill-primary">{t("web.open")}</Link>} />
+              <Platform icon={I.globe} name={t("web.name")} detail={t("web.detail")} action={<Link href="https://app.tavix.dev" className="btn-pill btn-pill-primary">{t("web.open")}</Link>} />
             </div>
           </Group>
 
@@ -110,7 +110,7 @@ export default async function Downloads() {
               <p className="mt-4 text-[14.5px] leading-relaxed text-muted">
                 {t.rich("computer.login", {
                   cmd: (c) => <code className="rounded-md bg-paper px-1.5 py-0.5 font-mono text-[13px] text-ink">{c}</code>,
-                  link: (c) => <Link href="/app/devices" className="text-iris underline underline-offset-2">{c}</Link>,
+                  link: (c) => <Link href="/docs/getting-started" className="text-iris underline underline-offset-2">{c}</Link>,
                 })}
               </p>
             </details>

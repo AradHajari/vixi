@@ -62,7 +62,7 @@ export const INTEGRATIONS: IntegrationBase[] = [
   live("telegram", "chat", "qr"),
   live("signal", "chat", "qr"),
 
-  { id: "cards", icon: "card", tint: "#1F1F26", status: "live", group: "travel", connect: "device" },
+  { id: "cards", icon: "card", tint: "#1F1F26", status: "soon", group: "travel", connect: "device" },
   live("duffel", "travel", "none"),
   live("stripe", "travel", "none"),
   { id: "logins", icon: "key", tint: "#3A3A44", status: "live", group: "travel", connect: "vault" },

@@ -56,7 +56,7 @@
   --faint: #86868b; /* hairline-ish UI only (placeholders, dots); text uses --faint-text */
   --faint-text: #6e6e73;
   --accent: var(--iris);
-  --accent-strong: #4a3ee0;
+  --accent-strong: #4a3fe0;
   --accent-fg: #ffffff;
   --accent-soft: rgba(91, 79, 245, 0.1);
   --success: #1db46f; /* icons and dots */
@@ -85,8 +85,8 @@
   --go: #158550;
   --go-hover: #117a49;
   --paper: #000000;
-  --mist: #0b0b0f;
-  --cloud: #14141a;
+  --mist: #0f0f13;
+  --cloud: #16161c;
   --ink: #f5f5f7;
   --ink-fg: #000000;
   --fill: #d9d9de; /* 86% lightness: the brightest fill on a dark screen */
@@ -96,7 +96,7 @@
   --doc-paper: #d9d9de;
   --logo-ink: #ffffff;
   --logo-star: #ef4036;
-  --line: #33333e;
+  --line: #26262e;
   --iris: #9d90ff;
   --glow-opacity: 0.32;
 
@@ -104,8 +104,8 @@
   --canvas: #000000;
   --surface: var(--mist);
   --surface-0: #000000;
-  --surface-1: #0b0b0f;
-  --surface-2: #14141a;
+  --surface-1: #0f0f13;
+  --surface-2: #16161c;
   --surface-3: #1c1c23;
   --border: var(--line);
   --border-strong: #363640;

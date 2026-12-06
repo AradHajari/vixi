@@ -63,7 +63,7 @@ export default async function UseCasePage({ params }: Props) {
             <h1 className="display-1">{uc.headline.split(/(?<=[.。]) ?(?=\S)/).map((part, i) => <span key={i} className="lg:block">{i > 0 && " "}{part}</span>)}</h1>
             <p className="lead mt-6 max-w-[620px]">{uc.subhead}</p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <PillLink href="/signup" size="lg">{t("cta.getTuti")}</PillLink>
+              <PillLink href="https://app.tavix.dev/sign-up" size="lg">{t("cta.getTuti")}</PillLink>
               <a href="#demo" className="btn-pill btn-pill-secondary btn-pill-lg">{t("detail.seeItWork")}<Chevron className="ms-0.5 rotate-90 rtl:-rotate-90" /></a>
             </div>
           </div>
@@ -193,14 +193,14 @@ export default async function UseCasePage({ params }: Props) {
             <CtaBand
               title={t("detail.soonTitle")}
               lead={t("detail.soonLead", { feature: uc.title })}
-              primary={{ href: "/signup", label: t("cta.getTuti") }}
+              primary={{ href: "https://app.tavix.dev/sign-up", label: t("cta.getTuti") }}
               secondary={{ href: "/use-cases", label: t("detail.today") }}
             />
           ) : (
             <CtaBand
               title={tr("brand.tagline")}
               lead={t("cta.free")}
-              primary={{ href: "/signup", label: t("cta.getTuti") }}
+              primary={{ href: "https://app.tavix.dev/sign-up", label: t("cta.getTuti") }}
               secondary={{ href: "/downloads", label: t("cta.download") }}
             />
           )}

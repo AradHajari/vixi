@@ -9,95 +9,95 @@ export default function MultiDevice() {
   return (
     <DocPage page={P}>
       <Sec page={P} id="how-devices-connect">
-        <p>Every device connects outbound to the edge, so you don&apos;t open a port on your computer. Each paired computer or browser has its own Ed25519 key. It gets access tokens that last 15 minutes, and its refresh token changes each time it is used.</p>
-        <Diagram id="hub-svg" title="Devices around the edge" h={340}
-          desc="The edge is at the center. A phone and a web app are screens. A computer provides folders, a shell and allowed apps. A Chrome extension provides tabs. The workspace runs the agent. All of them connect outbound to the edge.">
-          <Box x={255} y={130} w={170} h={80} t="Edge" s={["Live connections"]} tone="m" />
+        <p>You have one Vixi, and every app is a window onto it. The desktop app, the mobile app and the web app all connect to the same agent: on Vixi Cloud, your own instance at its own address; otherwise, the gateway on your computer or server. On Vixi Cloud, you sign in with your Vixi account at <a href="https://app.tavix.dev">app.tavix.dev</a>, and your instance accepts only your account.</p>
+        <Diagram id="hub-svg" title="Your apps around your Vixi" h={340}
+          desc="Your Vixi is at the center. A phone and the web app are windows onto it. The desktop app connects to a Vixi on this computer or in the cloud. Chat apps and the terminal connect to it too. All of them share its chats, memory and settings.">
+          <Box x={255} y={130} w={170} h={80} t="Your Vixi" s={["One agent, one memory"]} tone="m" />
           <Box x={20} y={20} w={170} h={76} t="Phone" s={["Chats and approvals"]} />
           <Box x={490} y={20} w={170} h={76} t="Web app" s={["Chats and approvals"]} />
-          <Box x={20} y={244} w={170} h={76} t="Computer" s={["Files, shell, apps"]} tone="k" />
-          <Box x={255} y={254} w={170} h={66} t="Workspace" s={["The agent"]} tone="k" />
-          <Box x={490} y={244} w={170} h={76} t="Chrome extension" s={["Your tabs"]} tone="k" />
+          <Box x={20} y={244} w={170} h={76} t="Desktop app" s={["Local or Cloud Vixi"]} tone="k" />
+          <Box x={255} y={254} w={170} h={66} t="Chat apps" s={["Telegram, Slack, more"]} tone="k" />
+          <Box x={490} y={244} w={170} h={76} t="Terminal" s={["The hermes CLI"]} tone="k" />
           <Arrow d="M192 84 252 138" /><Arrow d="M488 84 428 138" /><Arrow d="M192 256 252 202" /><Arrow d="M340 251V214" /><Arrow d="M488 256 428 202" />
         </Diagram>
-        <p>The agent normally runs in your workspace on the server. It can also run on an eligible computer. Another eligible computer can run a helper. Phones and browsers never run the agent.</p>
+        <p>The agent runs in one place: your Cloud instance, your computer or your server. Phones and browsers never run it. A Vixi on your computer and your Cloud Vixi are separate agents, each with its own chats and memory. The desktop app can keep both connected and switch between them.</p>
       </Sec>
       <Sec page={P} id="pair">
-        <p>On a Mac, PC or Linux desktop, install the Vixi AI app and sign in. The app includes the connector. On a server with no screen, install the connector and sign in from the terminal:</p>
-        <Code label="Copy connector commands">{`vixi-node login --server https://your-server.example
-vixi-node workspaces add ~/projects
-vixi-node run`}</Code>
-        <p><code>login</code> prints a code. Approve it in the app under Devices. Use <code>--server</code> only if you self-host. You can also revoke a device in the app.</p>
-        <Table label="Common vixi-node commands" head={["Command", "What it does"]} rows={[
-          [<code key="l">vixi-node login [--server URL]</code>, "Pair this computer and show a one-time approval code"],
-          [<code key="w">vixi-node workspaces add &lt;dir&gt;</code>, "Allow Vixi to read and run commands inside a folder"],
-          [<code key="s">vixi-node status</code>, "Show pairing state, connection, allowed folders and local coders"],
-          [<code key="d">vixi-node doctor</code>, "Check DNS, TLS, clock, auth token, WebSocket and helper status"],
-          [<code key="r">vixi-node control resume</code>, "Re-enable computer control after an Emergency stop"],
-          [<code key="o">vixi-node logout</code>, "Revoke this computer and remove local tokens"],
+        <p>There is no pairing step and no separate connector. On a Mac, PC or Linux desktop, install the Vixi app and choose <strong>Run on this computer</strong> or <strong>Connect to Vixi Cloud</strong>. On a server with no screen, install the command-line version and set it up from the terminal:</p>
+        <Code label="Copy install commands">{`curl -fsSL https://tavix.dev/install.sh | bash
+hermes setup
+hermes gateway install`}</Code>
+        <p>On Windows, install with <code>irm https://tavix.dev/install.ps1 | iex</code> in PowerShell. To reach a Vixi on your own server from the apps, see <Link href="/docs/self-host">Self-host</Link> and the <Link href="/docs/user-guide/multi-connection-desktop">desktop connections reference</Link>.</p>
+        <Table label="Common hermes commands" head={["Command", "What it does"]} rows={[
+          [<code key="l">hermes setup</code>, "Choose a model provider and other settings"],
+          [<code key="w">hermes gateway setup</code>, "Set up messaging channels such as Telegram"],
+          [<code key="s">hermes gateway install</code>, "Run the gateway as a background service"],
+          [<code key="d">hermes gateway status</code>, "Show whether the gateway is running"],
+          [<code key="r">hermes doctor</code>, "Find problems with the setup and its dependencies"],
+          [<code key="o">hermes update</code>, "Update to the latest release"],
         ]} />
       </Sec>
       <Sec page={P} id="workspaces">
-        <p>File tools work only in the folders you add. The connector resolves links before it checks a path. Shell limits depend on the operating system:</p>
-        <Table label="Shell limits by system" head={["System", "Shell protection"]} rows={[
-          ["macOS", "A Seatbelt sandbox limits files to allowed, temporary, system and toolchain folders. If the sandbox can't start, the command fails."],
-          ["Linux", "Landlock limits files in a similar way. Bubblewrap is the fallback. If neither is available, paths are only checked."],
-          ["Windows", "Paths are only checked. There is no operating system sandbox for the connector's shell commands."],
+        <p>Vixi&apos;s terminal runs where you choose: on the machine itself, in a container, or on another machine over SSH. File writes have their own limits, whichever you choose:</p>
+        <Table label="Where commands run" head={["Terminal", "Shell protection"]} rows={[
+          ["local (default)", "Commands run as your user on the machine that runs Vixi. Dangerous patterns follow your approval mode."],
+          ["docker", "Commands run in a container with hardened settings. Dangerous-command checks are skipped, because the container is the boundary."],
+          ["ssh", "Commands run on another machine you name, as that machine's user. Dangerous-command checks still apply."],
         ]} />
-        <Note title="Where only paths are checked">
-          <p>On Windows, and on Linux without a sandbox, a command starts in an allowed folder and obvious outside paths are refused. The program it starts can still open other files. Results show <code>confinement: &quot;checked&quot;</code>. Use the file tools when you need a strict folder limit.</p>
+        <Note title="Limiting file writes">
+          <p>File writes to credential stores such as <code>~/.ssh</code> and to Vixi&apos;s own secret files are always blocked. Set <code>HERMES_WRITE_SAFE_ROOT</code> to keep Vixi&apos;s file writes inside the folders you list. It doesn&apos;t limit what a shell command can touch. Use a container for that.</p>
         </Note>
-        <p>To approve each command at the computer, run <code>vixi-node policy --require-local-approval on</code>.</p>
+        <p>To be asked before every command that matches a dangerous pattern, use <strong>Manual</strong> approvals. See the <Link href="/docs/user-guide/security">security reference</Link>.</p>
       </Sec>
       <Sec page={P} id="computer-use">
-        <p>With computer use, Vixi can see and control apps on a computer&apos;s screen. It uses the open-source <code>cua-driver</code>, which reads the accessibility tree and screenshots, with a deny-by-default list of allowed apps. On a Mac it can&apos;t do anything until you:</p>
+        <p>With computer use, Vixi can see and control apps on a computer&apos;s screen. It uses the open-source <code>cua-driver</code>, which reads each window&apos;s accessibility tree and screenshots and acts in the background. On a Mac it can&apos;t do anything until you:</p>
         <ol>
-          <li>Give the app <strong>Accessibility</strong> and <strong>Screen Recording</strong> permission in macOS System Settings.</li>
-          <li>Choose at least one app Vixi may use. System Settings, password managers such as Passwords and Keychain Access, and Vixi itself are never allowed.</li>
+          <li>Give the CuaDriver helper <strong>Accessibility</strong> and <strong>Screen Recording</strong> permission in macOS System Settings.</li>
+          <li>Turn on the Computer Use tools in the app, or with <code>hermes tools</code>.</li>
         </ol>
-        <p>On Windows and Linux, the desktop app bundles the same driver and needs a desktop session. System password prompts, keyrings, password managers, security settings and Vixi itself are never allowed there. Terminals, file managers, settings and task managers always ask. If a computer can&apos;t support screen control, it offers files and commands only.</p>
-        <p>By default, the Mac asks before each action that changes something, such as a click or typing. A request that gets no answer within 60 seconds is denied. If the Vixi AI app isn&apos;t responding, the request is denied right away. You can turn these local approvals off.</p>
-        <p>Vixi won&apos;t type into a field it recognizes as secret, such as a password or card number. It can miss a field it hasn&apos;t read. A session ends after 8 hours, or after 30 minutes without use. <strong>Emergency stop</strong> ends it immediately.</p>
+        <p>On Windows there is nothing to grant. On Linux it needs a desktop session with a display. Computer use acts on the machine that runs Vixi, never on the computer you are looking at it from. If your desktop app is connected to Vixi Cloud, computer use doesn&apos;t reach your laptop.</p>
+        <p>Every click, keystroke, drag and scroll goes through the same approval check as a dangerous command. Where nobody can answer, such as in a scheduled task, the action is refused.</p>
+        <p>Some key combinations are always blocked, such as emptying the trash, locking the screen and logging out. Vixi is told never to type passwords or click permission dialogs. Read more in the <Link href="/docs/user-guide/features/computer-use">computer use reference</Link>.</p>
       </Sec>
       <Sec page={P} id="your-browser">
-        <p>Your own browser is separate from Vixi&apos;s cloud browser, which doesn&apos;t have your logins. The <code>user_browser_*</code> tools can read and use your open tabs, including sites where you are signed in.</p>
+        <p>Vixi&apos;s browser is a clean Chromium by default, with none of your logins. It can use your logins through saved logins, a copy of your real browser profile, or a browser you already have open.</p>
         <Table label="Supported browsers" head={["Browser", "How it connects"]} rows={[
-          ["Chrome, Edge, Brave, Arc", "The Vixi AI for Chrome extension pairs as its own device and uses Chrome's debugger. Chrome shows a bar while it is in use."],
-          ["Safari on a Mac", "The connector uses Apple Events. It is off by default. It needs Automation permission and Safari's Allow JavaScript from Apple Events setting. Screenshots also need Screen Recording."],
+          ["Chrome, Edge, Brave, Chromium", "Real-profile browsing copies your active profile for Vixi's own use. /browser connect attaches to an open browser through its debugging port."],
+          ["Safari, Firefox", "Not supported. Vixi uses its own Chromium instead."],
         ]} />
-        <p>There is no Safari extension. In Safari, clicks and typing are simulated by a script on the page, so some sites may ignore them.</p>
+        <p>There is no browser extension. The browser runs where Vixi runs, so a Cloud Vixi&apos;s browser is in your instance, not on your computer. See <Link href="/docs/your-browser">Your own browser</Link>.</p>
       </Sec>
       <Sec page={P} id="routing">
-        <Diagram id="route-svg" title="Routing and approval for a device action" h={356}
-          desc="The agent chooses a device tool. The workspace checks the approval mode and fixed limits. If it needs to ask, a card appears on your screens. An allowed action goes through the edge to the device, which applies its own limits before it runs. A refused action stops.">
-          <Box x={20} y={20} w={170} h={76} t="Agent" s={["Picks a tool and device"]} />
+        <Diagram id="route-svg" title="Approval and limits for a tool call" h={356}
+          desc="The agent chooses a tool. The approval check applies your mode and the always-blocked list. If it needs to ask, an approval appears in your app or chat. An allowed call goes to the terminal backend, which applies the protected-path limits before it runs. A refused call stops.">
+          <Box x={20} y={20} w={170} h={76} t="Agent" s={["Picks a tool"]} />
           <Arrow d="M192 58H252" />
-          <Box x={255} y={20} w={170} h={76} t="Workspace check" s={["Mode and fixed limits"]} tone="k" />
+          <Box x={255} y={20} w={170} h={76} t="Approval check" s={["Mode and blocklist"]} tone="k" />
           <Arrow d="M427 58H487" /><Label x={457} y={48} mid>Ask</Label>
-          <Box x={490} y={20} w={170} h={76} t="Approval card" s={["On your screens"]} tone="m" />
+          <Box x={490} y={20} w={170} h={76} t="Approval" s={["In your app or chat"]} tone="m" />
           <Arrow d="M340 98V137" /><Label x={330} y={124} end>Allowed</Label>
           <Arrow d="M575 98V178H429" /><Label x={585} y={142}>Allowed</Label>
-          <Box x={255} y={140} w={170} h={76} t="Edge" s={["Routes to the device"]} />
+          <Box x={255} y={140} w={170} h={76} t="Terminal backend" s={["Local, Docker or SSH"]} />
           <Arrow d="M340 218V257" />
-          <Box x={255} y={260} w={170} h={76} t="Device check" s={["Folders, apps, asks"]} tone="k" />
+          <Box x={255} y={260} w={170} h={76} t="Path limits" s={["Protected files"]} tone="k" />
           <Arrow d="M427 298H487" /><Label x={457} y={288} mid>OK</Label>
           <Box x={490} y={260} w={170} h={76} t="Run" s={["The result goes back"]} tone="m" />
           <Arrow d="M253 298H193" /><Label x={223} y={288} mid>No</Label>
           <Box x={20} y={260} w={170} h={76} t="Refused" s={["The agent sees why"]} />
         </Diagram>
-        <Table label="Device tools" head={["Tool", "Where it runs", "What it does"]} rows={[
-          [<code key="a">nodes_list</code>, "Workspace", "Lists your devices and what they can do"],
-          [<code key="b">node_run</code>, "Computer", "Runs a shell command"],
-          [<code key="c">node_read_file</code>, "Computer", "Reads a file in an allowed folder"],
-          [<span key="d"><code>node_write_file</code>, <code>node_put_file</code></span>, "Computer", "Writes or copies a file to an allowed folder"],
-          [<code key="e">node_list_files</code>, "Computer", "Lists an allowed folder"],
-          [<code key="f">computer_use</code>, "Computer", "Sees and controls allowed apps"],
-          [<code key="g">user_browser_*</code>, "Your browser", "Reads and controls tabs"],
+        <Table label="Where tools run" head={["Tool", "Where it runs", "What it does"]} rows={[
+          [<code key="a">terminal</code>, "Vixi's terminal backend", "Runs a shell command"],
+          [<code key="b">read_file</code>, "Where Vixi works", "Reads a file"],
+          [<code key="c">search_files</code>, "Where Vixi works", "Finds files and searches inside them"],
+          [<span key="d"><code>write_file</code>, <code>patch</code></span>, "Where Vixi works", "Writes or edits a file"],
+          [<code key="e">execute_code</code>, "Where Vixi works", "Runs a Python script that can call Vixi's tools"],
+          [<code key="f">computer_use</code>, "The machine that runs Vixi", "Sees and controls apps"],
+          [<code key="g">browser_exec</code>, "Vixi's browser", "Reads and controls pages"],
         ]} min={600} />
       </Sec>
       <Sec page={P} id="approvals">
-        <p>The workspace&apos;s approval mode and the device&apos;s own limits are separate. Allowing an action in chat doesn&apos;t widen the folders or apps allowed on a device. Payments always need your approval with Face ID, a fingerprint or a passkey.</p>
-        <p>In some modes, an unanswered card can be <strong>approved automatically</strong> after a short wait. See <Link href="/docs/connections#answer-timer">the answer timer</Link> for its limits and how to turn it off.</p>
+        <p>One approval mode covers every app you use with the same Vixi. An approval appears in the app or chat where you are talking to Vixi, including your phone. Messaging chats answer with yes or no, or <code>/approve</code> and <code>/deny</code>.</p>
+        <p>An approval nobody answers is <strong>denied</strong> after 5 minutes by default, never approved. See <Link href="/docs/connections#answer-timer">the answer timer</Link> for how to change it.</p>
       </Sec>
     </DocPage>
   );

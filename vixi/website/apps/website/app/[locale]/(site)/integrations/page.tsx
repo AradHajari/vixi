@@ -98,7 +98,7 @@ export default async function Integrations() {
           <CtaBand
             title={t("cta.title")}
             lead={t("cta.lead")}
-            primary={{ href: "/signup", label: t("cta.primary") }}
+            primary={{ href: "https://app.tavix.dev/sign-up", label: t("cta.primary") }}
             secondary={{ href: "/use-cases", label: t("cta.secondary") }}
           />
         </Reveal>

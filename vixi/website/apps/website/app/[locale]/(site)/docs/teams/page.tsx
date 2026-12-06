@@ -8,72 +8,72 @@ const P = "teams" as const;
 export default function Teams() {
   return (
     <DocPage page={P}>
-      <p>Vixi AI for Work brings Vixi to a company. Everyone keeps their own private Vixi, and the organization adds shared company knowledge, AI teammates that do recurring jobs, workflows, and admin controls with approvals and an audit log. On Vixi Cloud it is in early access through a pilot. See <Link href="/enterprise">Vixi AI for Work</Link> and <Link href="/pricing#work">pricing</Link>.</p>
+      <p><strong>Vixi AI for Work and Teams are not available in the current Vixi.</strong> There are no organizations, shared company knowledge, AI teammates or admin consoles. Each Vixi belongs to one person. What you can do instead is bring your own Vixi into your team&apos;s chats, decide who may talk to it, and run several named bots of your own. See <Link href="/pricing">pricing</Link> for the plans that exist.</p>
 
       <Sec page={P} id="examples">
         <ul>
-          <li>&ldquo;What&apos;s our refund policy?&rdquo;</li>
-          <li>&ldquo;Who owns the pricing deck?&rdquo;</li>
-          <li>&ldquo;Assign this vendor follow-up to Penny.&rdquo;</li>
-          <li>&ldquo;Remember for the team that invoices need a PO number.&rdquo;</li>
+          <li>&ldquo;Summarize this Slack thread.&rdquo;</li>
+          <li>&ldquo;What did we decide about the launch date?&rdquo; (in a chat your Vixi is part of)</li>
+          <li>&ldquo;Every Monday at 9, post a summary of last week&apos;s issues to this channel.&rdquo;</li>
+          <li>&ldquo;Ask the research bot to check these numbers.&rdquo;</li>
         </ul>
       </Sec>
 
       <Sec page={P} id="organizations">
-        <p>An organization has members with roles, groups, invites and verified email domains. Your personal Vixi, its memory and its connections stay private and separate from the organization&apos;s.</p>
+        <p>There are no organizations, roles, groups or verified domains in the current Vixi. You can add your Vixi to Slack, Microsoft Teams, Discord, Telegram and other chats, and choose who may talk to it with allowlists. Anyone else is ignored. In a shared chat you can also limit who may answer its approval requests. See <Link href="/docs/user-guide/messaging">Messaging</Link> and <Link href="/docs/user-guide/security#user-authorization-gateway">who can talk to Vixi</Link>.</p>
       </Sec>
 
       <Sec page={P} id="company-knowledge">
-        <p>Admins choose which folders, channels and projects from connected apps go into <strong>Spaces</strong>. A Space can be personal, team, company-wide or restricted. Vixi searches Spaces and answers with numbered citations, the owner and the last update of each source.</p>
-        <Diagram id="two-key-svg" title="The two-key rule" h={190}
-          desc="A document is used in an answer only if the person can open it in its app and its owner shared it to a Space the person is in.">
-          <Box x={20} y={20} w={250} h={64} t="Can open it in its app" s={["Checked for the person"]} tone="k" />
-          <Box x={20} y={106} w={250} h={64} t="Shared to a Space they are in" s={["Chosen by the owner"]} tone="k" />
+        <p>There are no Spaces, citations per source or access checks for each person. Your Vixi uses what it can reach: the files on its host, the chats it is in, its memory and the apps you connected.</p>
+        <Diagram id="two-key-svg" title="What a shared Vixi can use" h={190}
+          desc="A Vixi in a shared chat answers from everything it can reach: its files, memory and connected apps, and the chats it is part of. It doesn't check what each person may see.">
+          <Box x={20} y={20} w={250} h={64} t="Its files, memory and apps" s={["Whatever you connected"]} tone="k" />
+          <Box x={20} y={106} w={250} h={64} t="The chats it is part of" s={["Channels you added it to"]} tone="k" />
           <Arrow d="M272 52H340V82H377" />
           <Arrow d="M272 138H340V108H377" />
-          <Box x={380} y={60} w={280} h={70} t="Used in the answer" s={["Only when both are true"]} tone="m" />
+          <Box x={380} y={60} w={280} h={70} t="Used in the answer" s={["For anyone allowed to ask"]} tone="m" />
         </Diagram>
         <ul>
-          <li>Documents carry a label: public, internal, confidential or restricted.</li>
-          <li>When you can&apos;t open a document, Vixi can say who owns it and offer to send an access request, without showing what is in it. Restricted Spaces stay hidden.</li>
-          <li>When nothing matches, Vixi says what it searched and logs it as a knowledge gap.</li>
-          <li>Teams can save shared memories, which are checked against each person&apos;s access.</li>
+          <li>Anyone you allow to talk to your Vixi can ask about anything it can reach.</li>
+          <li>Give a Vixi that others use only the files and connections they may all see.</li>
+          <li>Vixi can search its past chats and its memory.</li>
+          <li>The organization MCP server of the earlier Vixi doesn&apos;t exist.</li>
         </ul>
-        <p>Each organization also has an MCP server with two tools, search and answer, so other AI tools can use the company&apos;s knowledge. It follows the same access rules, and every call is logged.</p>
+        <p>For your own notes and preferences, see <Link href="/docs/user-guide/features/memory">Persistent memory</Link>.</p>
       </Sec>
 
       <Sec page={P} id="teammates">
-        <p>An AI teammate has a name, a job, an owner and a budget. It works on its own cloud computer, can have its own mailbox, takes tasks from people and other teammates, and reports to its owner. Trust grows in stages:</p>
-        <Table label="Teammate stages" head={["Stage", "What it can do"]} rows={[
-          ["Draft or Shadow", "Reads, and turns every other action into a proposal for its owner"],
-          ["Supervised", "Acts, but riskier actions need approval"],
-          ["Autonomous", "Works on its own within the organization's policy"],
-          ["Paused or Retired", "Stopped"],
+        <p>AI teammates with an owner, a budget and trust stages aren&apos;t in the current Vixi. The closest thing is <strong>Bot Mode</strong> in the desktop app: named bots of your own, each with its own role, model, memory and skills. They belong to you, not to an organization.</p>
+        <Table label="Bot Mode" head={["What", "How it works"]} rows={[
+          ["A bot", "Its own role, model, memory, skills and chat"],
+          ["Routines", "Scheduled jobs that run beside its chat"],
+          ["Group chats", "Several bots work on a task together and message each other"],
+          ["Owner", "You. Bots run on your own Vixi"],
         ]} />
-        <p>A teammate becomes eligible for the next stage after at least 10 decided proposals with an accept rate of 80% or more. An organization with the Team plan can have up to 3 teammates.</p>
+        <p>See <Link href="/docs/user-guide/bot-mode">Bot Mode</Link>. To split a big job between agents, see <Link href="/docs/user-guide/features/delegation">Delegation</Link> and <Link href="/docs/user-guide/features/kanban">Kanban</Link>.</p>
       </Sec>
 
       <Sec page={P} id="workflows">
-        <p>A workflow is a repeatable job, such as answering a security questionnaire. You can build one from a description or from a chat that went well, start from a starter kit, try it as a dry run, and replay past runs. Workflows can start on a schedule, from a webhook, from email, from Slack, or by hand. Each delivery starts at most one run, and a rate limit stops loops.</p>
+        <p>Workflows with starter kits, dry runs and replays aren&apos;t in the current Vixi. For a repeatable job, save the steps as a <Link href="/docs/user-guide/features/skills">skill</Link> and run it on a <Link href="/docs/user-guide/features/cron">schedule</Link>, or start it from a <Link href="/docs/user-guide/messaging/webhooks">webhook</Link> or a chat message.</p>
       </Sec>
 
       <Sec page={P} id="governance">
         <ul>
-          <li><strong>Policies:</strong> approval rules for the organization, a role, a group, a teammate or a workflow.</li>
-          <li><strong>Approvals:</strong> organization-required approvals go to the named approvers. No chat mode skips them. An approval request expires after 24 hours by default.</li>
-          <li><strong>Outside content:</strong> once a run reads content from outside the organization, such as a web page or an email from an outside sender, sending something out can need approval.</li>
-          <li><strong>Kill switch:</strong> stops a teammate, a workflow, a connector or the whole organization within seconds.</li>
-          <li><strong>More controls:</strong> data loss prevention settings, allowed and blocked websites for teammates, a retention period and legal hold.</li>
+          <li><strong>Policies:</strong> there are no organization policies. Each Vixi has its own approval mode: Manual, Smart or Off.</li>
+          <li><strong>Approvals:</strong> in a shared chat, you can limit who may answer an approval to people you name. An unanswered request times out and nothing runs.</li>
+          <li><strong>Outside content:</strong> web pages and emails can&apos;t skip the approval checks, but there are no extra rules for content from outside a company.</li>
+          <li><strong>Stopping:</strong> there is no organization kill switch. You can stop a running task from the chat.</li>
+          <li><strong>More controls:</strong> there is no data loss prevention, retention period or legal hold. You can limit which websites Vixi may visit.</li>
         </ul>
-        <Note title="What isn't in the public release"><p>SAML single sign-on, SCIM provisioning, audit log exports and organization billing are Vixi Cloud business features. Their code isn&apos;t in the public repository, so a self-hosted server doesn&apos;t have them.</p></Note>
+        <Note title="What doesn't exist"><p>SAML single sign-on, SCIM provisioning, audit log exports and organization billing aren&apos;t in the current Vixi, on Vixi Cloud or on a self-hosted server.</p></Note>
       </Sec>
 
       <Sec page={P} id="limits">
         <ul>
-          <li>Features roll out during early access. The <Link href="/enterprise">Vixi AI for Work page</Link> marks what is still coming.</li>
-          <li>Automatic checks for outside content and sensitive data reduce risk but can miss things.</li>
+          <li>Vixi AI for Work and Teams are not available in the current Vixi.</li>
+          <li>Allowlists decide who can talk to your Vixi, not what each person may see through it.</li>
         </ul>
-        <p>Related: <Link href="/docs/connections">Approvals and secrets</Link>, <Link href="/docs/security">Security model</Link>, <Link href="/docs/integrations">Connected apps</Link>.</p>
+        <p>Related: <Link href="/docs/security">Security model</Link>, <Link href="/docs/user-guide/messaging">Messaging</Link>, <Link href="/docs/user-guide/bot-mode">Bot Mode</Link>.</p>
       </Sec>
     </DocPage>
   );

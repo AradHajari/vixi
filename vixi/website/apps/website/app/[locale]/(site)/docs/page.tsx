@@ -97,16 +97,17 @@ export default async function Docs() {
 
         <Sec page={P} id="in-brief">
           <div className="max-w-[720px]">
-            <p><strong>Vixi is a personal AI agent.</strong> You ask in a chat, and it does the work: it researches, uses websites, writes documents, works in the apps you connect, uses your computer and your browser, and runs tasks on a schedule. Each person gets a private workspace in the cloud, or on a server they run, and every device they use is a window onto it.</p>
-            <p>It asks before risky steps, it never pays without your approval on your device, and it keeps passwords in an encrypted vault the model never sees. <Link href="/docs/what-is-vixi">Read the full introduction</Link>. Select a part of the map to read how it works.</p>
+            <p><strong>Vixi is a personal AI agent.</strong> You ask in a chat, and it does the work: it researches, uses websites, writes documents, works in the apps and chats you connect, uses your computer and a real browser when you allow it, and runs tasks on a schedule. Each person has their own Vixi. It runs in Vixi Cloud, on your own computer or on a server you run, and the desktop, phone and web apps are windows onto it.</p>
+            <p>It asks before risky steps, it asks you before every saved card it fills in, and it keeps saved passwords in an encrypted vault the model never sees. <Link href="/docs/what-is-vixi">Read the full introduction</Link>. Select a part of the map to read how it works.</p>
+            <p>Vixi is based on <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> by Nous Research (MIT). Its source is on <a href="https://github.com/AradHajari/vixi">GitHub</a>.</p>
           </div>
           <Diagram id="map-svg" title="Vixi system map" h={300} interactive
-            desc="Your apps and devices connect to the server. The server starts your workspace, which uses helpers, memory, context and connected accounts. Each part links to its guide.">
-            <Box x={20} y={20} w={180} h={84} t="Your devices" s={["Apps, computer,", "browser"]} href={to("/docs/multi-device")} />
+            desc="Your apps connect to your Vixi, which runs in Vixi Cloud, on your computer or on your own server. Your Vixi uses helpers, memory, context and connected accounts. Each part links to its guide.">
+            <Box x={20} y={20} w={180} h={84} t="Your apps" s={["Desktop, phone,", "web"]} href={to("/docs/multi-device")} />
             <Arrow both d="M204 62H246" />
-            <Box x={250} y={20} w={180} h={84} t="Server" s={["Edge, control,", "model proxy"]} tone="k" href={to("/docs/architecture")} />
+            <Box x={250} y={20} w={180} h={84} t="Where it runs" s={["Cloud, your computer", "or your server"]} tone="k" href={to("/docs/architecture")} />
             <Arrow both d="M434 62H476" />
-            <Box x={480} y={20} w={180} h={84} t="Workspace" s={["Agent and files"]} tone="m" href={to("/docs/architecture#workspace")} />
+            <Box x={480} y={20} w={180} h={84} t="Your Vixi" s={["Agent and files"]} tone="m" href={to("/docs/architecture#workspace")} />
             <Arrow d="M570 106V152H88V193" /><path className="a" d="M570 152H592" /><Arrow d="M256 152V193" /><Arrow d="M424 152V193" /><Arrow d="M592 152V193" />
             <Box x={14} y={196} w={148} h={84} t="Helpers" s={["Split large tasks"]} href={to("/docs/delegation")} />
             <Box x={182} y={196} w={148} h={84} t="Memory" s={["Saved facts"]} href={to("/docs/memory")} />

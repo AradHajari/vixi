@@ -1,6 +1,5 @@
 import Link from "@vixi/ui/components/i18n/link";
-import { CHROME_STORE_URL, CHROME_ZIP } from "@vixi/ui/lib/downloads";
-import { IMAGES, IMAGE_PREFIX, IMAGE_TAG, INSTALL_COMMAND, REPO_URL } from "@/components/docs/constants";
+import { IMAGES, IMAGE_PREFIX, IMAGE_TAG, INSTALL_COMMAND, RELEASES_URL, REPO_URL } from "@/components/docs/constants";
 import { Arrow, Box, Diagram, Label } from "@/components/docs/diagram";
 import { Code, DocPage, Ext, Sec, Table, docMetadata } from "@/components/docs/ui";
 
@@ -11,49 +10,49 @@ export default function DocsDownloads() {
   return (
     <DocPage page={P}>
       <Sec page={P} id="server">
-        <p>Install the server with one command, or get the source from <Ext href={REPO_URL}>GitHub</Ext>. The <Link href="/docs/self-hosting">self-hosting guide</Link> explains what you need and how to set it up.</p>
+        <p>Install the self-hosted server with one command, or download <code>docker-compose.yml</code> from the <Ext href={`${RELEASES_URL}/latest`}>latest release</Ext>. The source is on <Ext href={REPO_URL}>GitHub</Ext>. The <Link href="/docs/self-hosting">self-hosting guide</Link> explains what you need and how to set it up.</p>
         <Code label="Copy install command">{INSTALL_COMMAND}</Code>
       </Sec>
       <Sec page={P} id="images">
-        <p>All seven multi-arch container images (<code>linux/amd64</code> and <code>linux/arm64</code>) are on GitHub Container Registry. Pin <code>{IMAGE_TAG}</code> for this release rather than <code>latest</code>, which moves with new releases.</p>
+        <p>The self-hosted stack uses three Vixi images from GitHub Container Registry, next to standard images for Postgres, LiteLLM, Traefik and Sablier. Every release tags its version, and <code>{IMAGE_TAG}</code> moves with new releases. Set <code>VIXI_VERSION</code> in <code>.env</code> to pin one.</p>
         <Table label="Container images" head={["Image", "Use"]} min={620} rows={IMAGES.map(([n, what]) => [<code key={n}>{`${IMAGE_PREFIX}${n}:${IMAGE_TAG}`}</code>, what])} />
       </Sec>
       <Sec page={P} id="apps">
-        <p>Get the apps from the <Link href="/downloads">Download page</Link>. It shows current file sizes and installation steps.</p>
+        <p>Get the apps from the <Link href="/downloads">Download page</Link>. Every file is also on <Ext href={`${RELEASES_URL}/latest`}>GitHub Releases</Ext>.</p>
         <Table label="Apps" head={["System", "Current download"]} rows={[
-          ["macOS", "Apple silicon. Not notarized."],
-          ["Windows 11", "Installer. Not code-signed."],
-          ["Linux", "AppImage for glibc 2.39 or later, or a .deb package"],
-          ["Android 12 or later", "Beta APK. Not installed from Google Play."],
-          ["iPhone", "Development test builds only. No public download yet."],
+          ["macOS 13 or later", "Apple silicon, .dmg"],
+          ["Windows 10 or later", "64-bit .exe installer. Not code-signed yet."],
+          ["Linux", "AppImage for x86_64 or arm64"],
+          ["Android", "APK. Not on Google Play yet."],
+          ["iPhone", "App Store release coming soon. Use the web app at app.tavix.dev until then."],
         ]} />
       </Sec>
       <Sec page={P} id="extension">
-        <p>Add <Ext href={CHROME_STORE_URL}>Vixi AI for Chrome</Ext> from the Chrome Web Store. It also works in Edge, Brave and Arc.</p>
-        <p>To install it manually, download the <a href={CHROME_ZIP} download>unpacked extension (.zip)</a> and extract it. Open <code>chrome://extensions</code>, turn on Developer mode, select <strong>Load unpacked</strong> and choose the extracted folder. Download a new copy to update it. Safari uses the Vixi AI app for Mac and has no extension.</p>
+        <p>There is no Vixi browser extension. Vixi drives a real browser of its own, and on your computer it can also work in your own Chrome, Brave or Edge, where you are signed in, when you allow it. See <Link href="/docs/your-browser">Your own browser</Link> and the <Link href="/docs/user-guide/features/browser">browser reference</Link>.</p>
       </Sec>
       <Sec page={P} id="cli">
-        <p>The desktop apps include the computer connector. For a server with no screen, follow <strong>Servers without a screen</strong> on the <Link href="/downloads#command-line">Download page</Link>. That command uses this site&apos;s <code>/install/node.sh</code> script. Then sign in:</p>
-        <Code label="Copy connector sign-in command">vixi-node login</Code>
-        <p>For your own server, add its address:</p>
-        <Code label="Copy self-hosted sign-in command">vixi-node login --server https://vixi.example.com</Code>
+        <p>Vixi also runs in a terminal. The command-line install puts Vixi on this computer, with the <code>hermes</code> command. On macOS, Linux or WSL:</p>
+        <Code label="Copy command-line install command">curl -fsSL https://tavix.dev/install.sh | bash</Code>
+        <p>On Windows, in PowerShell:</p>
+        <Code label="Copy Windows install command">irm https://tavix.dev/install.ps1 | iex</Code>
+        <p>Then run <code>hermes setup</code> to choose a model provider and paste your key, and <code>hermes</code> to start a chat. <code>hermes update</code> moves to the latest release. See the <Link href="/docs/reference/cli-commands">command reference</Link>.</p>
       </Sec>
       <Sec page={P} id="which-server">
-        <Diagram id="dl-svg" title="Where each client connects" h={210}
-          desc="Every Vixi client connects to Vixi Cloud by default and can switch to a self-hosted server via /.well-known/vixi.json.">
-          <Box x={20} y={32} w={250} h={144} t="All Vixi clients" s={["Web app, desktop, phone,", "browser extension, vixi-node"]} tone="k" />
-          <Arrow d="M272 68H447" /><Label x={360} y={56} mid>Default</Label>
-          <Box x={450} y={32} w={210} h={64} t="Vixi Cloud" s={["Managed hosting"]} />
-          <Arrow d="M272 142H447" /><Label x={360} y={130} mid>/.well-known/vixi.json</Label>
-          <Box x={450} y={112} w={210} h={64} t="Your server" s={["Self-hosted URL"]} tone="m" />
+        <Diagram id="dl-svg" title="Where each app connects" h={210}
+          desc="The desktop, phone and web apps connect to your Vixi Cloud when you sign in with your Vixi account, or to a Vixi you host yourself when you enter its address.">
+          <Box x={20} y={32} w={250} h={144} t="Vixi apps" s={["Desktop, phone,", "web"]} tone="k" />
+          <Arrow d="M272 68H447" /><Label x={360} y={56} mid>Vixi account</Label>
+          <Box x={450} y={32} w={210} h={64} t="Vixi Cloud" s={["Your private instance"]} />
+          <Arrow d="M272 142H447" /><Label x={360} y={130} mid>Your address</Label>
+          <Box x={450} y={112} w={210} h={64} t="Your server" s={["Self-hosted"]} tone="m" />
         </Diagram>
-        <p>Installed apps and the browser extension connect to Vixi Cloud by default and can point at any self-hosted server. When you enter a server address, the client reads <code>https://&lt;your-domain&gt;/.well-known/vixi.json</code> and checks the addresses it names. It needs HTTPS, except for this device and private network addresses. It asks you to confirm that you trust the server, and each server keeps its own sign-in. Switching servers deletes nothing.</p>
-        <Table label="Connecting each client to a self-hosted server" head={["Client", "How to connect"]} min={600} rows={[
-          ["Web app", "Open your server URL directly (for example https://vixi.example.com or http://localhost:8080)."],
-          ["Desktop (macOS, Windows, Linux)", "On the sign-in screen, choose Self-hosted server and enter your server URL."],
-          ["Phone (Android, iOS)", "Tap the server selector on the sign-in screen and enter your server URL."],
-          ["Browser extension", "Open extension Options → Server → Custom server and enter your server URL."],
-          ["Computer connector (vixi-node)", <code key="n">vixi-node login --server https://vixi.example.com</code>],
+        <p>When you sign in with your Vixi account, the apps find your Vixi Cloud and connect to it. To use a Vixi you host yourself, enter its address instead. The desktop app can keep several connections, including a Vixi on the computer itself, and switch between them in Settings. Switching deletes nothing.</p>
+        <Table label="Connecting each app to your Vixi" head={["App", "How to connect"]} min={600} rows={[
+          ["Web app", "Open app.tavix.dev and sign in. On your own server, open the app address of your domain."],
+          ["Desktop (macOS, Windows, Linux)", "On first run, choose Connect to Vixi Cloud, Run on this computer, or Connect to another Vixi and enter its address."],
+          ["Phone (Android)", "Sign in with your Vixi account, or enter your server's address."],
+          ["Chat apps (Telegram, Slack and more)", <>Connect them in your Vixi&apos;s settings. See the <Link key="m" href="/docs/user-guide/messaging">messaging reference</Link>.</>],
+          ["Command line", <span key="n">Runs Vixi on that computer: <code>hermes</code></span>],
         ]} />
         <p>To build from source, clone <Ext href={REPO_URL}>AradHajari/vixi</Ext> and see <Link href="/docs/contributing">Source and contributing</Link>.</p>
       </Sec>

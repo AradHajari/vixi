@@ -9,84 +9,86 @@ export default function YourBrowser() {
   return (
     <DocPage page={P}>
       <Sec page={P} id="overview">
-        <p>Many things you want done live behind your own logins: your email in a tab, an online store account, a school portal, a work tool with single sign-on. Instead of asking for passwords, Vixi can use the browser you already use, with the sign-ins you already have. You see every tab it touches and can take over or stop it with one click.</p>
-        <p>This is different from Vixi&apos;s <Link href="/docs/research#cloud-browser">cloud browser</Link>, which has none of your logins.</p>
+        <p>Many things you want done live behind your own logins: an online store account, a school portal, a work tool. Vixi&apos;s browser can use them in a few ways: a saved login it fills without seeing the password, a copy of your everyday browser profile, or a Chrome you already have open. There is no browser extension to install.</p>
+        <p>By default, Vixi&apos;s browser is a clean Chromium with none of your logins. It runs where your Vixi runs. Read the full <Link href="/docs/user-guide/features/browser">browser reference</Link>.</p>
       </Sec>
 
       <Sec page={P} id="ask">
         <ul>
-          <li>&ldquo;What tabs do I have open? Close the ones from yesterday&apos;s research.&rdquo;</li>
           <li>&ldquo;Check my order history on the store and tell me when the blender arrives.&rdquo;</li>
-          <li>&ldquo;Summarize the Teams meeting notes I have open.&rdquo;</li>
+          <li>&ldquo;Sign in to GitHub and star this repo.&rdquo;</li>
           <li>&ldquo;Fill in this form with my details from the PDF I sent you.&rdquo;</li>
-          <li>&ldquo;Record a GIF of you going through the sign-up flow.&rdquo;</li>
-          <li>&ldquo;Why is this page broken? Check the console and network errors.&rdquo;</li>
+          <li>&ldquo;Take a screenshot of the pricing page.&rdquo;</li>
+          <li>&ldquo;Why is this page broken? Check the console errors.&rdquo;</li>
+          <li>&ldquo;Open the dev server in the preview and click through the sign-up flow.&rdquo;</li>
         </ul>
       </Sec>
 
       <Sec page={P} id="connect">
-        <Table label="Supported browsers" head={["Browser", "How to connect"]} rows={[
-          ["Chrome, Edge, Brave, Arc and other Chromium browsers", <>Install <strong>Vixi AI for Chrome</strong> from the Chrome Web Store, or as a zip from <Link href="/docs/downloads#extension">Downloads</Link>. Open it and approve the browser in the Vixi app.</>],
-          ["Safari on a Mac", "Through the Vixi AI app for Mac. Turn on Safari control there. It needs macOS Automation permission and Safari's Allow JavaScript from Apple Events setting. There is no Safari extension."],
+        <Table label="Ways to use your logins" head={["Way", "How to set it up"]} rows={[
+          ["Saved logins", <>Save a login in Settings, <strong>Passwords &amp; Logins</strong>, or when Vixi first reaches a site&apos;s sign-in page. Vixi fills it on that site only. Logins from 1Password or Bitwarden work too.</>],
+          ["Your real browser profile (Chrome, Edge, Brave)", "Turn on Use My Real Browser Profile in Capabilities, Tools, Browser, or set browser.use_real_profile: true. Vixi copies your active profile's logins and cookies into its own folder and runs your browser on that copy. Your live profile is never opened."],
+          ["Your open browser", "From the command line, /browser connect attaches Vixi to a Chrome, Brave, Chromium or Edge started with a debugging port."],
+          ["The desktop app's preview", "Vixi can open a page in the preview pane beside the chat and click, type and scroll there while you watch."],
         ]} />
         <ol>
-          <li>Open the extension. It shows a code and opens a page in the Vixi app.</li>
-          <li>Select <strong>Allow</strong> in the app. You can also approve the code from your phone in Connections.</li>
-          <li>The browser now appears as a device. Ask Vixi to use it.</li>
+          <li>Pick the way that fits. A saved login is the simplest.</li>
+          <li>Turn it on, or let Vixi ask for the login when it first needs it.</li>
+          <li>Ask Vixi to use the site.</li>
         </ol>
-        <p>The browser connects out to Vixi, so you don&apos;t open any ports. If it shows as offline, Chrome is usually closed, the computer is asleep, or the extension was removed. Opening Chrome usually reconnects it. You can also ask Vixi to &ldquo;reconnect my browser&rdquo; and it shows the right button.</p>
-        <p>If you <Link href="/docs/self-hosting">host Vixi yourself</Link>, point the extension at your server in its options, or download the zip from your own server, which is already set up for it.</p>
+        <p><code>/browser connect</code> is a command-line command. It doesn&apos;t work from the apps or a messaging chat. Your real profile is copied again when a new browser session starts, so logins you add in your own browser show up for Vixi too.</p>
+        <p>The browser runs where Vixi runs. A <Link href="/docs/cloud">Vixi Cloud</Link> instance has its own browser and can&apos;t use the browser on your computer, so use saved logins there. On a Linux server with the <Link href="/docs/user-guide/features/bot-screen">Bot Screen</Link> set up, you can watch Vixi&apos;s browser and sign in yourself.</p>
       </Sec>
 
       <Sec page={P} id="what-it-can-do">
-        <Table label="What Vixi can do in your browser" head={["Area", "Examples"]} rows={[
-          ["Tabs and windows", "List open tabs, open, close, switch, pin, mute, group tabs, open and resize windows"],
-          ["Read", "Page outline with clickable parts, readable text or just the article, screenshots of a page or element, find an element by description"],
-          ["Act", "Click, type, press keys, choose options, fill whole forms, scroll, hover menus, drag and drop, upload files"],
-          ["Inspect", "Console messages, page errors, network requests, page storage, dialogs, the page's HTML"],
-          ["Other", "Save a page as PDF to your workspace, see your downloads, record a GIF of the steps, emulate a phone screen"],
+        <Table label="What Vixi can do in its browser" head={["Area", "Examples"]} rows={[
+          ["Pages and tabs", "Open pages and tabs, wait for them to load, read the address and title"],
+          ["Read", "The page's text and structure, and screenshots of the page"],
+          ["Act", "Click, type, fill inputs, press keys, scroll, and answer alert and confirm dialogs"],
+          ["Inspect", "Run JavaScript in the page, and send any Chrome DevTools command, for the console, network or cookies"],
+          ["Fill", "Saved logins, cards, addresses and two-factor codes, without the values entering the chat"],
         ]} />
-        <p>Several steps can run as one batch, and each step is still checked for approval on its own.</p>
+        <p>Most of this runs through one tool, <code>browser_exec</code>, which runs short Python scripts with browser helpers. Several steps can run as one call.</p>
       </Sec>
 
       <Sec page={P} id="what-you-see">
-        <p>Vixi opens its tabs in the background and puts them in a red <strong>Vixi</strong> tab group. A tab it is using shows a red outline and a small bar that says &ldquo;Vixi is using this tab&rdquo;, with two buttons:</p>
+        <p>By default the browser runs in the background, with no window. To watch it, turn on headed mode (<code>browser.headed: true</code>), or let Vixi use the desktop app&apos;s preview pane, where it marks the parts of the page it works on.</p>
         <ul>
-          <li><strong>Take over</strong>: Vixi pauses in that tab until you select <strong>Hand back to Vixi</strong>.</li>
-          <li><strong>Stop</strong>: Vixi stops in that tab. It continues only after your next message.</li>
+          <li><strong>Take over</strong>: in headed mode or the preview, the page is a normal window you can use. On a server with the <Link href="/docs/user-guide/features/bot-screen">Bot Screen</Link> set up, you can take over Vixi&apos;s browser and hand it back.</li>
+          <li><strong>Stop</strong>: press Stop in the app, or send <code>/stop</code> in a chat.</li>
         </ul>
-        <p>A cursor with a short label shows what it is doing, such as &ldquo;Reading the page&rdquo; or &ldquo;Clicking Sign in&rdquo;. Labels never show what is typed or a field&apos;s value. If you click or type in the page yourself, Vixi notices and reads the page again before its next step. You can also pause the extension from its popup.</p>
-        <p>Chrome shows its own bar saying that an extension is debugging the browser. Chrome adds it and it can&apos;t be hidden. The extension lets go of a tab after 30 seconds without use.</p>
+        <p>When Vixi attaches to your open browser through its debugging port, other programs on your computer can reach that port too. Close that browser when you are done.</p>
+        <p>Turning off real-profile browsing deletes Vixi&apos;s copy of your profile the next time the browser is used.</p>
       </Sec>
 
       <Sec page={P} id="approvals">
-        <Diagram id="ub-svg" title="When Vixi asks in your browser" h={196}
-          desc="Reading a page never asks. Acting asks every time in Ask every time mode. In Auto, Vixi asks before actions that buy, pay, send, post, delete, submit or upload, unless you allowed that kind of action. Paying always needs your approval on your device.">
-          <Box x={20} y={20} w={200} h={76} t="Read" s={["Tabs, text, screenshots"]} />
-          <Box x={240} y={20} w={200} h={76} t="Act" s={["Click, type, select"]} tone="k" />
-          <Box x={460} y={20} w={200} h={76} t="Pay" s={["Buy, rent, subscribe"]} tone="m" />
+        <Diagram id="ub-svg" title="When Vixi asks in its browser" h={196}
+          desc="Reading a page never asks. Clicking, typing and filling forms run as you asked, without a card for each step. Filling a saved card always asks for your approval first.">
+          <Box x={20} y={20} w={200} h={76} t="Read" s={["Pages, text, screenshots"]} />
+          <Box x={240} y={20} w={200} h={76} t="Act" s={["Click, type, fill"]} tone="k" />
+          <Box x={460} y={20} w={200} h={76} t="Fill a card" s={["A saved card"]} tone="m" />
           <Arrow d="M120 98V128" /><Arrow d="M340 98V128" /><Arrow d="M560 98V128" />
           <Box x={20} y={130} w={200} h={52} t="Never asks" />
-          <Box x={240} y={130} w={200} h={52} t="Depends on the mode" tone="k" />
+          <Box x={240} y={130} w={200} h={52} t="Runs as you asked" tone="k" />
           <Box x={460} y={130} w={200} h={52} t="Always your approval" tone="m" />
         </Diagram>
         <ul>
-          <li><strong>Ask every time:</strong> every click, typing, acting key press, selection, upload, closed tab and script shows an approval card.</li>
-          <li><strong>Auto:</strong> Vixi goes ahead, but a click or key press that would buy, pay, send, post, delete, submit or upload shows a card unless you allowed that kind of action. Vixi judges this from the button or form just before it acts.</li>
-          <li><strong>Payments:</strong> Vixi never clicks Place order, Buy or Pay before you approve the payment on your device. See <Link href="/docs/payments">Payments</Link>.</li>
+          <li><strong>Reading and acting:</strong> browser steps don&apos;t show a card for each click. If you want Vixi to check with you before it submits, sends or buys something, say so in your request.</li>
+          <li><strong>Cards:</strong> every time Vixi fills a saved card, it asks you first, with the same prompt as a dangerous command. Runs with nobody present are refused, so a page can&apos;t make a scheduled task spend.</li>
+          <li><strong>Closing your browser:</strong> if Vixi needs your browser closed to copy your profile, it asks before closing it.</li>
         </ul>
-        <p>Approval cards appear in the chat on all your devices. Read <Link href="/docs/connections#approval-modes">approval modes</Link> for the full rules.</p>
+        <p>Approvals appear in the app or chat where you are talking to Vixi. Read <Link href="/docs/connections#approval-modes">approval modes</Link> for the full rules.</p>
       </Sec>
 
       <Sec page={P} id="privacy">
         <ul>
-          <li>Vixi only acts in your browser when a chat asks it to. It can&apos;t open browser pages such as settings, the Web Store or other extensions.</li>
-          <li>Password and hidden field values are masked when Vixi reads a page&apos;s HTML. Values that look like tokens are masked in storage and network results, and cookies are listed by name only.</li>
+          <li>Real-profile browsing is off by default. A page Vixi visits runs with your real logins, so turn it on only when you want Vixi acting as you.</li>
+          <li>Saved passwords are encrypted on the machine that runs Vixi and filled only on the exact site they were saved for. The model never sees them. The site you sign in to still gets the password, the same as when you type it.</li>
           <li>Pages are untrusted content: text on a page can&apos;t give Vixi new instructions. See <Link href="/docs/connections#untrusted-content">untrusted content</Link>.</li>
-          <li>Remove the browser from your devices in the app at any time, or remove the extension.</li>
+          <li>Remove saved logins in Settings, Passwords &amp; Logins, at any time.</li>
         </ul>
-        <Note title="Safari differences">
-          <p>In Safari, clicks and typing are simulated by a script in the page, so a few sites may ignore them. Safari can&apos;t save pages as PDF, list downloads or pin and mute tabs, and screenshots need Screen Recording permission.</p>
+        <Note title="Safari and Firefox">
+          <p>Vixi can&apos;t use Safari or Firefox. Real-profile browsing needs Chrome, Edge, Brave or Chromium as your default browser. With another default, Vixi uses a fresh browser without your logins and tells you why.</p>
         </Note>
       </Sec>
     </DocPage>

@@ -3,13 +3,13 @@
     "titleTemplate": "%s · Vixi AI",
     "default": {
       "title": "Vixi AI: conheça o Vixi, seu assistente de IA",
-      "description": "O Vixi é um assistente de IA da Vixi AI. Ele trabalha nos seus apps e dispositivos, lembra do que você gosta e faz tarefas por você: roda seus agentes de código, paga com a sua aprovação, reserva voos, marca reuniões e responde e-mails."
+      "description": "O Vixi é um assistente de IA da Vixi AI. Ele trabalha nos seus apps e dispositivos, lembra do que você gosta e faz tarefas por você: roda seus agentes de código, faz pesquisas, marca reuniões e responde e-mails."
     }
   },
   "brand": {
     "tagline": "Conheça o Vixi, a IA que resolve.",
-    "oneLiner": "O Vixi é um assistente de IA da Vixi AI. Ele trabalha nos seus apps e dispositivos, lembra do que você gosta e faz tarefas por você: roda seus agentes de código, paga com a sua aprovação, reserva voos, marca reuniões e responde e-mails.",
-    "boilerplate": "A Vixi AI faz o Vixi, um assistente de IA que trabalha nos seus apps e dispositivos. O Vixi se conecta ao GitHub, Slack, Gmail, Google Agenda, WhatsApp, Telegram, Signal, Spotify e ao seu computador, e faz tarefas neles por você. Para programar, ele roda o seu próprio Claude Code ou Codex: escreve o prompt, revisa o trabalho e envia o pull request para você. Ele lembra das suas pessoas e preferências em cada chat e em cada dispositivo, e você pode ver, editar e apagar cada memória. Ele paga com a sua aprovação, reserva voos, marca reuniões e escreve rascunhos de e-mail. É grátis para começar, na web e no Android.",
+    "oneLiner": "O Vixi é um assistente de IA da Vixi AI. Ele trabalha nos seus apps e dispositivos, lembra do que você gosta e faz tarefas por você: roda seus agentes de código, faz pesquisas, marca reuniões e responde e-mails.",
+    "boilerplate": "A Vixi AI faz o Vixi, um assistente de IA que trabalha nos seus apps e dispositivos. O Vixi se conecta ao GitHub, Slack, Gmail, Google Agenda, WhatsApp, Telegram, Signal, Spotify e ao seu computador, e faz tarefas neles por você. Para programar, ele roda o seu próprio Claude Code ou Codex: escreve o prompt, revisa o trabalho e envia o pull request para você. Ele lembra das suas pessoas e preferências em cada chat e em cada dispositivo, e você pode ver, editar e apagar cada memória. Ele marca reuniões, escreve rascunhos de e-mail e executa tarefas agendadas. É baseado no Hermes Agent da Nous Research e tem código aberto sob a licença MIT. É grátis com a sua própria chave de modelo, no Mac, Windows, Linux, Android e na web.",
     "beta": "O Vixi está em beta público"
   },
   "common": {
@@ -62,7 +62,7 @@
       },
       "tasks": {
         "label": "Faz tarefas por você",
-        "line": "Programa, paga, planeja e toca o seu negócio."
+        "line": "Programa, pesquisa, planeja e executa tarefas agendadas."
       },
       "memory": {
         "label": "Memória",
@@ -70,7 +70,7 @@
       },
       "approvals": {
         "label": "Aprovações e pagamentos",
-        "line": "Pergunta antes de enviar em seu nome ou pagar."
+        "line": "Pergunta antes de enviar em seu nome ou fazer algo arriscado."
       },
       "feature": {
         "title": "Veja o Vixi corrigir um bug com o seu Claude Code",
@@ -78,11 +78,11 @@
       },
       "work": {
         "label": "Para equipes",
-        "line": "Vixi AI for Work: o Vixi para a sua empresa."
+        "line": "Vixi AI for Work: ainda não disponível."
       },
       "education": {
         "label": "Educação",
-        "line": "Vixi para estudantes, professores e escolas."
+        "line": "Vixi para educação: ainda não disponível."
       }
     },
     "founders": {
@@ -119,7 +119,7 @@
       },
       "payments": {
         "label": "Aprovações de pagamento",
-        "line": "Face ID, digital ou passkey, dentro dos seus limites."
+        "line": "Em breve. Face ID ou digital, dentro dos seus limites."
       },
       "vault": {
         "label": "Cofre",
@@ -133,7 +133,7 @@
       "terms": "Termos",
       "status": "Status",
       "feature": {
-        "title": "Nada é enviado em seu nome nem pago sem o seu OK",
+        "title": "Nada é enviado em seu nome sem o seu OK",
         "cta": "Como funciona"
       }
     },
@@ -150,15 +150,15 @@
       },
       "android": {
         "label": "Android",
-        "line": "O app Vixi AI para Android 12 ou mais recente."
+        "line": "O app Vixi AI para Android 8 ou mais recente."
       },
       "iphone": {
         "label": "iPhone",
-        "line": "O app Vixi AI para iPhone."
+        "line": "O app Vixi AI para iPhone. Em breve na App Store."
       },
       "desktop": {
-        "label": "Mac e Windows",
-        "line": "Instaladores do conector do computador."
+        "label": "Mac, Windows e Linux",
+        "line": "Apps para desktop que rodam o Vixi no seu computador."
       }
     },
     "enterprise": {
@@ -207,8 +207,8 @@
         "line": "Novos contratados e acessos"
       },
       "pricing": "Preços para equipes",
-      "pilot": "Começar um piloto",
-      "talk": "Falar com vendas",
+      "pilot": "Fale conosco",
+      "talk": "Fale conosco",
       "feature": {
         "title": "Veja o Vixi trabalhando no trabalho",
         "cta": "Ver os filmes"
@@ -291,14 +291,15 @@
     "privacy": "Privacidade",
     "terms": "Termos",
     "copyright": "© {year} Vixi AI. Todos os direitos reservados.",
-    "freeBeta": "Beta público · Plano Free, sem cartão",
+    "credit": "O Vixi é baseado no <link>Hermes Agent</link> da Nous Research (MIT).",
+    "freeBeta": "Código aberto · Grátis com a sua própria chave de modelo",
     "work": "Vixi AI for Work",
     "trust": "Central de confiança",
     "enterprise": "Empresas",
     "entOverview": "Visão geral",
     "entPricing": "Preços para equipes",
     "entSecurity": "Segurança para equipes",
-    "entContact": "Falar com vendas",
+    "entContact": "Fale conosco",
     "entKnowledge": "Conhecimento da empresa",
     "entTeammates": "Colegas de IA",
     "entSafety": "Segurança e controle",
@@ -308,7 +309,7 @@
     "education": "Educação",
     "support": "Suporte",
     "deleteAccount": "Excluir conta",
-    "blurb": "Vixi é um assistente de IA. Ele se lembra de você e trabalha nos seus apps e dispositivos. Ele pergunta antes de enviar em seu nome ou pagar, a menos que você permita."
+    "blurb": "Vixi é um assistente de IA. Ele se lembra de você e trabalha nos seus apps e dispositivos. Ele pergunta antes de enviar em seu nome ou fazer algo arriscado, a menos que você permita."
   },
   "notFound": {
     "meta": {
@@ -330,7 +331,7 @@
       },
       "security": {
         "title": "Segurança",
-        "line": "Aprovações, pagamentos e o cofre"
+        "line": "Aprovações, memória e o cofre"
       },
       "docs": {
         "title": "Documentação e ajuda",
@@ -508,7 +509,7 @@
         },
         {
           "title": "Conecte o GitHub e o Slack",
-          "body": "Entre, ou pareie seu Mac para usar o repositório que você já tem."
+          "body": "Entre, ou rode o Vixi no seu Mac para usar o repositório que você já tem."
         },
         {
           "title": "Diga o que consertar",
@@ -531,11 +532,11 @@
       "faqs": [
         {
           "q": "Preciso de uma assinatura do Claude ou do ChatGPT?",
-          "a": "Para Claude Code ou Codex, sim. O Vixi usa o seu próprio plano e os seus limites. Sem um deles, o Vixi só faz pequenas alterações de código por conta própria."
+          "a": "Para Claude Code ou Codex, sim. O Vixi usa o seu próprio plano e os seus limites. Sem um deles, o Vixi faz as alterações de código por conta própria, com o próprio modelo."
         },
         {
           "q": "Onde o código roda?",
-          "a": "No seu Mac ou PC, se estiver conectado. Se não, o Vixi clona o repositório do GitHub num workspace na nuvem e envia uma branch."
+          "a": "No seu computador, com o app para desktop. Ou no seu Vixi Cloud, que clona o repositório do GitHub e envia uma branch."
         },
         {
           "q": "Posso acompanhar pelo celular?",
@@ -592,12 +593,12 @@
       ],
       "safety": {
         "title": "Nada é enviado sem o seu OK.",
-        "body": "Enviar e-mails em seu nome precisa da sua aprovação, a menos que você deixe o Vixi enviar sozinho em Configurações → Modo automático. O Vixi só lê a conta Google que você conectar."
+        "body": "Enviar e-mails em seu nome precisa da sua aprovação, a menos que você deixe o Vixi enviar sozinho em Configurações. O Vixi só lê a conta Google que você conectar."
       },
       "faqs": [
         {
           "q": "O Vixi envia e-mails sozinho?",
-          "a": "Só se você permitir. Por padrão, enviar em seu nome pede sua aprovação; você pode deixar o Vixi enviar sozinho em Configurações → Modo automático."
+          "a": "Só se você permitir. Por padrão, enviar em seu nome pede sua aprovação; você pode deixar o Vixi enviar sozinho em Configurações."
         },
         {
           "q": "Quais contas de e-mail funcionam?",
@@ -733,7 +734,7 @@
         },
         {
           "q": "Ele publica sem perguntar?",
-          "a": "Só se você permitir. Por padrão, publicar em seu nome pede sua aprovação; você pode deixar o Vixi publicar sozinho em Configurações → Modo automático."
+          "a": "Só se você permitir. Por padrão, publicar em seu nome pede sua aprovação; você pode deixar o Vixi publicar sozinho em Configurações."
         },
         {
           "q": "O admin do meu workspace precisa aprovar?",
@@ -795,7 +796,7 @@
       "faqs": [
         {
           "q": "O que o Vixi reserva hoje?",
-          "a": "Voos, com tarifas ao vivo de centenas de companhias aéreas. Hotéis, restaurantes e corridas chegam em breve."
+          "a": "Nada ainda: as reservas chegam em breve. Hoje o Vixi pode buscar voos e planejar a viagem com você."
         },
         {
           "q": "Como eu pago?",
@@ -870,7 +871,7 @@
         },
         {
           "q": "O que eu posso pagar hoje?",
-          "a": "Hoje, voos e compras no checkout. Pagamento de contas em breve."
+          "a": "Nada ainda. Os pagamentos chegam em breve."
         }
       ],
       "meta": {
@@ -1001,7 +1002,7 @@
         },
         {
           "q": "Minha memória é usada para treinar IA?",
-          "a": "Não. Nem por nós, nem pelos provedores de modelos que usamos."
+          "a": "Não. Nunca usamos as suas conversas nem a sua memória para treinar modelos de IA."
         }
       ],
       "meta": {
@@ -1011,11 +1012,11 @@
     },
     "devices": {
       "title": "Todos os seus dispositivos",
-      "short": "Web, Android e o seu computador.",
+      "short": "Desktop, Android e web.",
       "ogSubtitle": "O app Vixi AI e o seu computador.",
       "ogTitle": "O Vixi em todos os dispositivos.",
       "headline": "O Vixi no seu celular e no seu computador.",
-      "subhead": "Fale com o Vixi no Android ou na web. Conecte seu Mac ou PC e o Vixi pode achar arquivos, rodar comandos e usar seu navegador lá.",
+      "subhead": "Fale com o Vixi no Android ou na web. Instale o app para desktop no seu Mac, PC ou Linux e o Vixi pode achar arquivos, rodar comandos e usar seu navegador lá.",
       "does": [
         "Comece no celular, continue na web. Sua memória vai junto.",
         "Acha a apresentação no seu Mac, atualiza e envia um PDF para o seu celular.",
@@ -1033,11 +1034,11 @@
       "steps": [
         {
           "title": "Baixe o app Vixi AI",
-          "body": "Android ou web hoje. O iPhone chega em breve."
+          "body": "Desktop, Android ou web hoje. O iPhone chega em breve."
         },
         {
           "title": "Conecte o seu computador",
-          "body": "Instale o conector e aprove o código dele no app."
+          "body": "Instale o app para desktop e entre."
         },
         {
           "title": "Peça de qualquer lugar",
@@ -1055,12 +1056,12 @@
       ],
       "safety": {
         "title": "Só as pastas que você liberar.",
-        "body": "O conector só funciona nas pastas que você liga, e pergunta antes de mudanças arriscadas. Perdeu um dispositivo? Revogue a partir de outro."
+        "body": "O app para desktop só funciona nas pastas que você permite, e pergunta antes de mudanças arriscadas. Perdeu um dispositivo? Desconecte-o a partir de outro."
       },
       "faqs": [
         {
           "q": "Quais dispositivos funcionam hoje?",
-          "a": "Android, o app web, e seu Mac ou PC pelo conector do computador. iPhone e instaladores de um clique chegam em breve."
+          "a": "Android, o app web e o app para desktop para Mac, Windows e Linux. iPhone chega em breve."
         },
         {
           "q": "O que o Vixi pode fazer no meu computador?",
@@ -1068,12 +1069,12 @@
         },
         {
           "q": "E se eu perder o celular?",
-          "a": "Abra Devices em outro dispositivo conectado e revogue. Ele é desconectado em segundos."
+          "a": "Entre em app.tavix.dev em outro dispositivo e desconecte-o."
         }
       ],
       "meta": {
         "title": "O Vixi no celular e no computador",
-        "description": "Fale com o Vixi no Android ou na web. Conecte seu computador e o Vixi pode achar arquivos, rodar comandos e usar seu navegador."
+        "description": "Fale com o Vixi no Android ou na web. Instale o app para desktop e o Vixi pode achar arquivos, rodar comandos e usar seu navegador."
       }
     },
     "shopping": {
@@ -1162,7 +1163,7 @@
         },
         {
           "title": "Alcança seu computador pelo celular",
-          "body": "Com o conector do computador, o Vixi roda comandos no seu Mac ou PC, só nas pastas que você permite. Ele pergunta antes de apagar.",
+          "body": "Com o app para desktop, o Vixi roda comandos no seu Mac, PC ou Linux, só nas pastas que você permite. Ele pergunta antes de apagar.",
           "example": "Rode os testes no meu Mac, conserte o que falhar e abra uma PR."
         },
         {
@@ -1174,11 +1175,11 @@
       "faqs": [
         {
           "q": "Preciso ter meu próprio Claude Code ou Codex?",
-          "a": "Sim. O Vixi usa a sua própria assinatura. Ele escreve os prompts e revisa; seu agente de código escreve o código."
+          "a": "Não, mas ajuda. O Vixi pode alterar código sozinho com o próprio modelo. Para ele rodar o Claude Code ou o Codex, conecte a sua própria assinatura."
         },
         {
           "q": "Onde o código roda?",
-          "a": "No seu Mac ou PC, nas pastas que você permite, ou num workspace na nuvem clonado do GitHub."
+          "a": "No seu computador, com o app para desktop, nas pastas que você permite, ou no seu Vixi Cloud, clonado do GitHub."
         },
         {
           "q": "O Vixi pode fazer o merge da pull request?",
@@ -1186,7 +1187,7 @@
         },
         {
           "q": "Quanto custa?",
-          "a": "Grátis para começar, sem cartão. Plus e Pro fazem mais e começam com 1 mês grátis. Veja os Preços."
+          "a": "Grátis com a sua própria chave de modelo, sem cartão. Plus e Pro rodam o Vixi Cloud para você e começam com 1 mês grátis. Veja os Preços."
         }
       ],
       "meta": {
@@ -1225,7 +1226,7 @@
         },
         {
           "title": "Conserta suas viagens",
-          "body": "O Vixi busca tarifas ao vivo, reserva a que você escolher, atualiza sua agenda e avisa o Sam.",
+          "body": "Em breve: o Vixi busca tarifas ao vivo, reserva a que você escolher, atualiza sua agenda e avisa o Sam.",
           "example": "Meu voo foi cancelado. Conserte minha viagem."
         }
       ],
@@ -1240,16 +1241,16 @@
         },
         {
           "q": "Como ele paga um voo?",
-          "a": "Você vê a tarifa e o total, e aprova com Face ID, digital ou chave de acesso, dentro dos seus limites."
+          "a": "Ainda não: os pagamentos chegam em breve. Quando chegarem, você vai ver a tarifa e o total, e aprovar com Face ID ou digital, dentro dos seus limites."
         },
         {
           "q": "Quanto custa?",
-          "a": "Grátis para começar, sem cartão. Plus e Pro fazem mais e começam com 1 mês grátis. Veja os Preços."
+          "a": "Grátis com a sua própria chave de modelo, sem cartão. Plus e Pro rodam o Vixi Cloud para você e começam com 1 mês grátis. Veja os Preços."
         }
       ],
       "meta": {
         "title": "Vixi para profissionais",
-        "description": "O Vixi acha horários de reunião no Google Agenda, atualiza você sobre o Slack, reserva voos e escreve rascunhos de resposta no Gmail. Ele pergunta antes de enviar ou reservar qualquer coisa."
+        "description": "O Vixi acha horários de reunião no Google Agenda, atualiza você sobre o Slack, acha voos e escreve rascunhos de resposta no Gmail. Ele pergunta antes de enviar qualquer coisa."
       },
       "ogTitle": "Vixi para\nprofissionais",
       "ogSubtitle": "Reuniões, Slack e viagens, com a sua aprovação.",
@@ -1262,9 +1263,9 @@
     },
     "founders": {
       "label": "Fundadores e equipes pequenas",
-      "navLine": "Clientes, faturas, loja, código e memória.",
-      "headline": "Clientes, loja e código, resolvidos.",
-      "subhead": "O Vixi acha clientes, toca sua loja, cobra faturas e entrega código. Ele lembra como você trabalha.",
+      "navLine": "Clientes, faturas, código e memória.",
+      "headline": "Clientes, faturas e código, resolvidos.",
+      "subhead": "O Vixi acha clientes, cobra faturas e entrega código. Ele lembra como você trabalha.",
       "features": [
         {
           "title": "Acha clientes e escreve para eles",
@@ -1273,7 +1274,7 @@
         },
         {
           "title": "Toca sua loja Shopify",
-          "body": "O Vixi lê vendas e estoque, lembra do seu fornecedor de sempre e escreve o pedido de reposição para o seu OK.",
+          "body": "Em breve: o Vixi lê vendas e estoque, lembra do seu fornecedor de sempre e escreve o pedido de reposição para o seu OK.",
           "example": "Como foi minha loja Shopify esta semana? Reponha o que está acabando."
         },
         {
@@ -1282,8 +1283,8 @@
           "example": "Veja o último relatório de bug no Slack e conserte."
         },
         {
-          "title": "Cobra faturas, paga com o seu OK",
-          "body": "O Vixi envia lembretes educados e lembra de quem paga atrasado. Qualquer pagamento precisa da sua aprovação no celular.",
+          "title": "Cobra faturas por você",
+          "body": "O Vixi envia lembretes educados e lembra de quem paga atrasado. Cada e-mail espera a sua aprovação.",
           "example": "Cobre todas as faturas em aberto deste mês."
         }
       ],
@@ -1294,24 +1295,24 @@
         },
         {
           "q": "Existe um plano para equipes?",
-          "a": "Sim: o Vixi AI for Work, em acesso antecipado. Um só Vixi para a empresa toda, com memória compartilhada e controles de admin. Comece um piloto para testar."
+          "a": "Ainda não. O Vixi AI for Work ainda não está disponível, então por enquanto cada pessoa usa o seu próprio Vixi."
         },
         {
           "q": "Como funcionam os limites de pagamento?",
-          "a": "Você define um limite por pagamento e por mês. Todo pagamento precisa da sua aprovação no celular."
+          "a": "Os pagamentos chegam em breve. Você vai definir um limite por pagamento e por mês, e todo pagamento vai precisar da sua aprovação no celular."
         },
         {
           "q": "Funciona com a Shopify e com o nosso CRM?",
-          "a": "Sim. Conecte sua loja e seu CRM, e o Vixi lê vendas, estoque e clientes. Ele pergunta antes de escrever para clientes ou pedir estoque."
+          "a": "A Shopify chega em breve. O Vixi pode trabalhar com um CRM por meio de um servidor MCP, e pergunta antes de escrever para clientes."
         },
         {
           "q": "Quanto custa?",
-          "a": "Grátis para começar, sem cartão. Plus e Pro fazem mais e começam com 1 mês grátis. Veja os Preços."
+          "a": "Grátis com a sua própria chave de modelo, sem cartão. Plus e Pro rodam o Vixi Cloud para você e começam com 1 mês grátis. Veja os Preços."
         }
       ],
       "meta": {
         "title": "Vixi para fundadores e equipes pequenas",
-        "description": "O Vixi acha clientes, toca sua loja Shopify, cobra faturas, entrega código com seu agente de código e lembra do seu negócio. Ele pergunta antes de enviar ou pagar."
+        "description": "O Vixi acha clientes, cobra faturas, entrega código com seu agente de código e lembra do seu negócio. Ele pergunta antes de enviar qualquer coisa."
       },
       "next": {
         "title": "Usando o Vixi no trabalho?",
@@ -1319,7 +1320,7 @@
         "cta": "Ver para Empresas"
       },
       "ogTitle": "Vixi para fundadores\ne equipes pequenas",
-      "ogSubtitle": "Clientes, loja, faturas e código.",
+      "ogSubtitle": "Clientes, faturas e código.",
       "eyebrow": "Vixi para fundadores e equipes pequenas"
     },
     "families": {
@@ -1345,14 +1346,14 @@
         },
         {
           "title": "Planeja viagens em família",
-          "body": "O Vixi busca tarifas ao vivo para todos e reserva as que você escolher. Você aprova o pagamento, dentro dos seus limites.",
+          "body": "O Vixi busca tarifas para todos e planeja a viagem. Reservas e pagamentos chegam em breve.",
           "example": "Ache voos para quatro para Orlando em março. Os mesmos assentos da última vez."
         }
       ],
       "faqs": [
         {
           "q": "O Vixi pode gastar dinheiro sem perguntar?",
-          "a": "Não. Todo pagamento precisa da sua aprovação no celular, dentro dos seus limites."
+          "a": "Não. O Vixi não pode fazer pagamentos hoje. Quando os pagamentos chegarem, cada um vai precisar da sua aprovação no celular."
         },
         {
           "q": "Onde ficam as coisas que o Vixi lembra?",
@@ -1360,16 +1361,16 @@
         },
         {
           "q": "O Vixi pode fazer a compra do mercado?",
-          "a": "O Vixi compara preços e entrega no seu navegador e faz o pedido depois que você aprova."
+          "a": "O Vixi compara preços e entrega em um navegador. Fazer o pedido por você chega em breve."
         },
         {
           "q": "Quanto custa?",
-          "a": "Grátis para começar, sem cartão. Plus e Pro fazem mais e começam com 1 mês grátis. Veja os Preços."
+          "a": "Grátis com a sua própria chave de modelo, sem cartão. Plus e Pro rodam o Vixi Cloud para você e começam com 1 mês grátis. Veja os Preços."
         }
       ],
       "meta": {
         "title": "Vixi para famílias",
-        "description": "O Vixi lembra de alergias e favoritos, põe as datas da escola na sua agenda, manda arquivos do computador para o celular e reserva voos em família com a sua aprovação."
+        "description": "O Vixi lembra de alergias e favoritos, põe as datas da escola na sua agenda, manda arquivos do computador para o celular e planeja viagens em família."
       },
       "ogTitle": "Vixi para\nfamílias",
       "ogSubtitle": "Datas da escola, formulários e viagens, num só lugar.",
@@ -8389,7 +8390,7 @@
       "lead": "Ele lembra de você e resolve tarefas inteiras nos seus apps.",
       "getTuti": "Comece com o Vixi",
       "seeItWork": "Veja funcionando",
-      "availability": "Plano Free · Web · Android beta"
+      "availability": "Grátis · Mac · Windows · Linux · Android · Web"
     },
     "gallery": {
       "previous": "Anterior",
@@ -8432,7 +8433,7 @@
           "alt": "Uma mão segurando um celular sobre uma maquininha no balcão de uma loja",
           "ask": "Pague o voo do meu cliente.",
           "done": "Pago com Face ID",
-          "caption": "Paga depois que você aprova no celular."
+          "caption": "Em breve: paga depois que você aprova no celular."
         },
         "code": {
           "label": "Código",
@@ -8461,7 +8462,7 @@
           "approved": "Aprovado no seu celular",
           "flightFor": "Voo para o cliente",
           "name": "Pagamentos",
-          "line": "Paga a viagem, com a sua aprovação."
+          "line": "Em breve: paga a viagem, com a sua aprovação."
         },
         "inbox": {
           "label": "E-mail",
@@ -8482,7 +8483,7 @@
           "ask": "Conserte minha viagem cancelada.",
           "done": "Remarcado, Sam avisado",
           "name": "Viagens",
-          "line": "Reserva voos e conserta viagens canceladas."
+          "line": "Em breve: reserva voos e conserta viagens canceladas."
         },
         "slack": {
           "label": "Slack",
@@ -8600,15 +8601,15 @@
         },
         "android": {
           "name": "Android",
-          "label": "Beta"
+          "label": "Disponível agora"
         },
         "iphone": {
           "name": "iPhone",
           "label": "Em breve"
         },
         "desktop": {
-          "name": "Mac e Windows",
-          "label": "Em breve"
+          "name": "Mac, Windows e Linux",
+          "label": "Disponível agora"
         }
       },
       "yourApps": "Funciona com os seus apps.",
@@ -8685,11 +8686,11 @@
     },
     "security": {
       "title": "Você aprova o que importa.",
-      "lead": "Ele pergunta antes de enviar em seu nome ou pagar.",
+      "lead": "Ele pergunta antes de enviar em seu nome ou executar algo arriscado.",
       "button": "Segurança",
       "pillars": {
         "approval": "Pergunta antes dos passos grandes.",
-        "payments": "Face ID para pagamentos.",
+        "payments": "Face ID para aprovações.",
         "vault": "Cofre criptografado.",
         "modes": "Escolha seu nível de permissão."
       },
@@ -8729,7 +8730,7 @@
       "faqs": [
         {
           "q": "É seguro conectar minhas contas?",
-          "a": "O Vixi pergunta antes de enviar em seu nome. Ele só paga depois que você aprova com Face ID, digital ou chave de acesso. <link>Segurança</link>"
+          "a": "O Vixi pergunta antes de enviar em seu nome ou executar algo arriscado. As senhas ficam em um cofre criptografado que o modelo de IA nunca vê. <link>Segurança</link>"
         },
         {
           "q": "O Vixi lembra de mim?",
@@ -8737,18 +8738,18 @@
         },
         {
           "q": "Quanto custa?",
-          "a": "Começar é grátis, sem cartão. Plus e Pro começam cada um com 1 mês de teste grátis. <link>Preços</link>"
+          "a": "Grátis com a sua própria chave de modelo ou o seu próprio servidor, sem cartão. Plus e Pro rodam o Vixi Cloud para você, com o uso do modelo incluído, e cada um começa com 1 mês de teste grátis. <link>Preços</link>"
         },
         {
           "q": "Com quais apps ele funciona?",
-          "a": "GitHub, Slack, Gmail, Agenda, Drive, WhatsApp, Claude Code, Codex, Shopify, seu CRM e mais. <link>Todas as integrações</link>"
+          "a": "GitHub, Slack, Gmail, Agenda, Drive, WhatsApp, Telegram, Claude Code, Codex, qualquer servidor MCP e mais. <link>Todas as integrações</link>"
         },
         {
           "q": "Posso usar no celular e no computador?",
-          "a": "Sim. Web e Android (beta) agora, e ele alcança seu computador pelo celular. O iPhone chega em breve. <link>Baixar</link>"
+          "a": "Sim. Mac, Windows, Linux, Android e web agora, e ele alcança seu computador pelo celular. O iPhone chega em breve à App Store. <link>Baixar</link>"
         }
       ],
-      "lead": "Plus e Pro deixam o Vixi mais inteligente, e cada um começa com 1 mês de teste grátis."
+      "lead": "Plus e Pro rodam o seu próprio Vixi no Vixi Cloud, com o uso do modelo incluído, e cada um começa com 1 mês de teste grátis."
     },
     "finalCta": {
       "title": "Diga oi para o Vixi.",
@@ -8760,7 +8761,7 @@
       "label": "Vixi AI for Work",
       "eyebrow": "Vixi AI for Work",
       "title": "Uma IA para a empresa toda.",
-      "lead": "Ela conhece seus documentos, respeita quem pode ver o quê e trabalha sob os controles do seu time de TI. Em acesso antecipado.",
+      "lead": "Ela conhece seus documentos, respeita quem pode ver o quê e trabalha sob os controles do seu time de TI. Ainda não disponível.",
       "pillars": [
         {
           "icon": "lock",
@@ -8815,7 +8816,7 @@
         },
         {
           "title": "Você aprova o que importa.",
-          "body": "Antes de enviar como você ou de pagar, ele mostra e espera."
+          "body": "Antes de enviar como você ou de fazer algo arriscado, ele mostra e espera."
         },
         {
           "title": "Pronto, e lembrado.",
@@ -8858,7 +8859,7 @@
       "title": "Código aberto. Hospede você mesmo.",
       "lead": "Execute o Vixi no seu servidor com Docker e sua própria chave de modelo.",
       "command": "Instale com um comando",
-      "licence": "O servidor usa AGPL-3.0. Os apps, o SDK e o conector de computador usam Apache-2.0.",
+      "licence": "O Vixi tem código aberto sob a licença MIT e é baseado no Hermes Agent da Nous Research.",
       "github": "Ver no GitHub",
       "images": "Imagens de contêiner"
     },
@@ -8914,11 +8915,11 @@
         },
         "shopping": {
           "name": "Compras",
-          "line": "Compara preços, encontra ofertas e usa marketplaces."
+          "line": "Compara preços e encontra ofertas. O checkout chega em breve."
         },
         "payments": {
           "name": "Pagamentos",
-          "line": "Só paga depois que você aprova no seu dispositivo."
+          "line": "Em breve: só paga depois que você aprova no seu dispositivo."
         },
         "maps": {
           "name": "Mapas e clima",
@@ -8930,7 +8931,7 @@
         },
         "teams": {
           "name": "Teams",
-          "line": "Conhecimento compartilhado, colegas de IA e aprovações para uma empresa."
+          "line": "Vixi para empresas: ainda não disponível."
         }
       }
     }
@@ -9075,7 +9076,7 @@
       "title": "Por que criamos o Vixi.",
       "paragraphs": [
         "Seus planos estão na agenda, suas decisões no Slack, seu código no GitHub e seus arquivos no notebook. A maioria dos assistentes vê um de cada vez, esquece você a cada conversa e responde em vez de fazer.",
-        "O Vixi se conecta a tudo isso e lembra de você para sempre: suas pessoas, suas preferências, o que você decidiu na semana passada. Peça uma vez e ele faz os passos. Ele pergunta antes de enviar em seu nome ou pagar."
+        "O Vixi se conecta a tudo isso e lembra de você para sempre: suas pessoas, suas preferências, o que você decidiu na semana passada. Peça uma vez e ele faz os passos. Ele pergunta antes de enviar em seu nome ou fazer algo arriscado. O Vixi é baseado no Hermes Agent da Nous Research (MIT)."
       ],
       "names": "A Vixi AI é o assistente de IA, e o <b>Vixi</b> é a cara amigável com quem você conversa."
     },
@@ -9103,11 +9104,11 @@
       "items": [
         {
           "title": "Ele faz a tarefa.",
-          "body": "O Vixi conserta o bug com o seu Claude Code, planeja o sábado com seus amigos e reserva o voo. Depois mostra o que fez."
+          "body": "O Vixi conserta o bug com o seu Claude Code, planeja o sábado com seus amigos e encontra o voo. Depois mostra o que fez."
         },
         {
           "title": "Ele pergunta antes dos passos importantes.",
-          "body": "Mensagens em seu nome e pagamentos sempre esperam a sua aprovação. Pagamentos exigem Face ID, sua digital ou uma chave de acesso. Para outros passos arriscados, como apagar arquivos, você escolhe com que frequência ele pergunta."
+          "body": "Mensagens em seu nome esperam a sua aprovação. Para outros passos arriscados, como apagar arquivos ou executar comandos, você escolhe com que frequência ele pergunta."
         },
         {
           "title": "Ele lembra de você para sempre.",
@@ -9115,7 +9116,7 @@
         },
         {
           "title": "Está em todos os seus dispositivos.",
-          "body": "Android e web, mais o seu computador pelo conector do computador. Comece no celular, continue no notebook."
+          "body": "Mac, Windows, Linux, Android e web. Comece no celular, continue no notebook."
         }
       ]
     },
@@ -9124,7 +9125,7 @@
       "lead": "O Vixi está em beta público: estamos construindo o Vixi com nossos primeiros usuários. Alguns recursos ainda estão crus, e os que ainda não estão prontos aparecem como “Em breve”. Conte para nós o que você quer que o Vixi faça a seguir.",
       "cta": "Comece com o Vixi",
       "faq": "Ler as perguntas frequentes",
-      "contact": "Dados de contato em breve. Até lá, as <faq>perguntas frequentes</faq> e o <press>kit de imprensa</press> têm as respostas."
+      "contact": "Dúvidas? Mande um e-mail para support@tavix.dev ou leia as <faq>perguntas frequentes</faq> e o <press>kit de imprensa</press>."
     }
   },
   "brandPage": {
@@ -9406,7 +9407,7 @@
     },
     "meta": {
       "title": "Documentação e ajuda",
-      "description": "Primeiros passos com o Vixi: conexões, programação, seu navegador, dispositivos, aprovações e pagamentos, suspensão e despertar, planos e respostas para as perguntas mais comuns."
+      "description": "Primeiros passos com o Vixi: conexões, programação, seu navegador, dispositivos, aprovações, suspensão e despertar, planos e respostas para as perguntas mais comuns."
     },
     "title": "Documentação e ajuda",
     "lead": "Configure o Vixi, conecte seus apps e dispositivos, veja o que ele lembra e escolha quando ele pergunta.",
@@ -9416,34 +9417,34 @@
     "og": {
       "eyebrow": "Baixar",
       "title": "O Vixi em\ntodo lugar.",
-      "subtitle": "Web, Android e o seu computador. Uma conta, um Vixi."
+      "subtitle": "Mac, Windows, Linux, Android e web. Uma conta, um Vixi."
     },
     "meta": {
       "title": "Baixar",
-      "description": "Baixe o app da Vixi AI na web e no Android, o conector do computador para o seu Mac, PC ou Linux, e conecte o seu próprio Chrome ou Safari. Os instaladores para iPhone, Mac e Windows chegam em breve."
+      "description": "Baixe o Vixi para Mac, Windows e Linux, o app Vixi AI para Android, ou abra o app web. O app para iPhone chega em breve à App Store."
     },
     "title": "O Vixi em todo lugar.",
     "lead": "Entre em cada dispositivo. Seus chats, memória e conexões vão com você.",
     "phone": {
       "title": "No celular",
-      "lead": "Fale ou digite com o Vixi em qualquer lugar, aprove pagamentos com Face ID ou digital e receba um aviso quando uma tarefa terminar. Peça pelo celular e o Vixi age no seu computador.",
-      "iphone": "iOS 26 ou mais recente · builds de desenvolvimento só para testes. A versão da App Store está a caminho.",
-      "androidTitle": "Beta para Android",
-      "android": "Android 12 ou posterior · APK direto",
-      "androidSoon": "Beta para Android: em breve nesta página.",
+      "lead": "Fale ou digite com o Vixi em qualquer lugar, aprove o que ele pede com Face ID ou digital e receba um aviso quando uma tarefa terminar. Peça pelo celular e o Vixi trabalha no seu computador.",
+      "iphone": "Em breve na App Store. Até lá, use o app web no seu iPhone.",
+      "androidTitle": "Android",
+      "android": "Android 8 ou posterior · APK direto",
+      "androidSoon": "Android: em breve nesta página.",
       "apk": "Baixar APK"
     },
     "computer": {
       "title": "No computador",
-      "lead": "Deixa o Vixi alcançar os arquivos, o terminal e o navegador do seu computador pelo celular e rodar lá o seu Claude Code ou Codex. Só nas pastas que você permite.",
-      "mac": "Apple silicon · ainda não notarizado: na primeira vez, abra o app, depois vá em Ajustes do Sistema → Privacidade e Segurança e escolha “Abrir Mesmo Assim”",
-      "windows": "Windows 11 · ainda sem assinatura de código: se o Edge bloquear o download, abra o menu “…” e escolha “Manter”, depois “Mostrar mais” e “Manter mesmo assim”; se o SmartScreen avisar, escolha “Mais informações” e depois “Executar assim mesmo”",
-      "linux": "Ubuntu 24.04 ou mais recente, ou qualquer distribuição com glibc 2.39 ou superior (AppImage) · no Ubuntu 24.04+ / Debian 13+ você pode usar o .deb",
+      "lead": "O app para desktop roda o Vixi no seu computador. Ele pode usar seus arquivos, o terminal e o navegador, e rodar o seu Claude Code ou Codex, só nas pastas que você permite.",
+      "mac": "macOS 13 ou mais recente · Apple silicon",
+      "windows": "Windows 10 ou mais recente (64 bits) · ainda sem assinatura de código: se o Edge bloquear o download, abra o menu “…” e escolha “Manter”, depois “Mostrar mais” e “Manter mesmo assim”; se o SmartScreen avisar, escolha “Mais informações” e depois “Executar assim mesmo”",
+      "linux": "x86_64 ou arm64 · AppImage: torne-o executável e execute",
       "serverTitle": "Servidores sem tela (avançado)",
-      "installTitle": "Instalação por linha de comando (servidores Linux)",
-      "installLine": "Instala o conector do computador e o vincula à sua conta.",
+      "installTitle": "Instalação por linha de comando (macOS, Linux, WSL)",
+      "installLine": "Instala a linha de comando do Vixi. Rode em um servidor para manter o Vixi trabalhando lá.",
       "copy": "Copiar comando de instalação",
-      "login": "Depois rode <cmd>vixi-node login</cmd> no servidor e digite o código exibido em <link>Dispositivos → Adicionar um computador</link>.",
+      "login": "Depois rode <cmd>hermes setup</cmd> para escolher o seu modelo e <cmd>hermes</cmd> para começar. Veja <link>Primeiros passos</link>.",
       "download": "Baixar",
       "debAlso": "Também em .deb"
     },
@@ -9456,7 +9457,7 @@
     },
     "browser": {
       "title": "No seu navegador",
-      "lead": "Deixe o Vixi usar suas abas abertas e os logins que você já tem: ler uma página, clicar, digitar. Pause ou desconecte quando quiser.",
+      "lead": "O Vixi pode controlar um navegador de verdade para você: ler uma página, clicar, digitar. Ele também pode usar o seu próprio Chrome, Edge ou Brave, onde você já está logado.",
       "chromeTitle": "Vixi AI for Chrome",
       "chromeDetail": "Chrome, Edge, Brave e Arc",
       "safariTitle": "Safari no seu Mac",
@@ -9469,21 +9470,21 @@
     "og": {
       "eyebrow": "Preços",
       "title": "Comece grátis.\nFaça upgrade quando quiser.",
-      "subtitle": "Grátis para começar. Planos para equipes também."
+      "subtitle": "Grátis com a sua própria chave de modelo. Vixi Cloud quando você quiser."
     },
     "meta": {
       "title": "Preços",
-      "description": "O Vixi é grátis para começar. Plus e Pro são mais inteligentes e mais capazes, e começam com 1 mês grátis. Preços em dólares canadenses. O Vixi AI for Work tem preço por licença em dólares americanos."
+      "description": "Os apps do Vixi são grátis com a sua própria chave de modelo ou o seu próprio servidor. Plus e Pro rodam o Vixi Cloud para você, com o uso do modelo incluído, e começam com 1 mês grátis. Preços em dólares canadenses."
     },
     "title": "Preços simples.",
-    "lead": "Comece grátis com o seu próprio Vixi, que lembra de você. Os planos pagos começam com 1 mês grátis.",
+    "lead": "Comece grátis com a sua própria chave de modelo ou o seu próprio servidor. Plus e Pro rodam o seu Vixi no Vixi Cloud e começam com 1 mês grátis.",
     "always": {
       "title": "Sempre incluído.",
       "more": "Como o Vixi deixa você no controle",
       "items": [
         {
           "title": "Aprovações",
-          "body": "Mensagens enviadas em seu nome e pagamentos sempre esperam o seu OK."
+          "body": "Mensagens enviadas em seu nome e comandos arriscados esperam o seu OK."
         },
         {
           "title": "Cofre",
@@ -9504,7 +9505,7 @@
         },
         {
           "q": "Posso cancelar?",
-          "a": "Sim, a qualquer momento em Plan & billing. O seu plano continua ativo até o fim do período pago, e depois você passa para o Free. O seu Vixi, a memória dele e os seus arquivos são mantidos."
+          "a": "Sim, a qualquer momento em Plan & billing. O seu plano continua ativo até o fim do período pago, e depois você passa para o Free. Você pode exportar os seus dados antes ou depois."
         },
         {
           "q": "Posso mudar de plano?",
@@ -9512,7 +9513,7 @@
         },
         {
           "q": "O que significa “inteligência”?",
-          "a": "O quanto é capaz a IA por trás do seu Vixi. O do dia a dia resolve tarefas diárias. O mais inteligente raciocina melhor em problemas difíceis. O mais capaz é o nosso mais forte, para trabalhos grandes de vários passos."
+          "a": "O quanto são capazes os modelos incluídos no seu plano. O Plus usa um modelo mais inteligente, e o Pro o mais capaz, para trabalhos grandes de vários passos. No Free, é o modelo que você conectar."
         },
         {
           "q": "Vocês fazem reembolso?",
@@ -9524,7 +9525,7 @@
         },
         {
           "q": "Preciso de uma assinatura do Claude ou do ChatGPT?",
-          "a": "Não. O Vixi funciona sozinho. Para o Vixi rodar o seu próprio Claude Code ou Codex na programação, conecte essa assinatura. Quem cobra por ela é o provedor."
+          "a": "Não. Plus e Pro incluem o uso do modelo, e no Free você conecta o provedor de modelos que preferir. Para o Vixi rodar o seu próprio Claude Code ou Codex na programação, conecte essa assinatura. Quem cobra por ela é o provedor."
         }
       ]
     },
@@ -9539,8 +9540,8 @@
       "billing": "{monthly} no plano mensal",
       "billedYearly": "cobrança anual",
       "custom": "Sob medida",
-      "pilot": "Comece um piloto",
-      "talk": "Falar com vendas",
+      "pilot": "Fale conosco",
+      "talk": "Fale conosco",
       "everythingIn": "Tudo do {plan}, mais:",
       "plans": [
         {
@@ -9603,9 +9604,9 @@
       "fine": "O plano anual dá dois meses grátis. Execuções que falham do nosso lado nunca são cobradas.",
       "more": "Veja o que o Vixi AI for Work faz",
       "eyebrow": "Para equipes e empresas",
-      "talkSales": "Falar com vendas",
-      "pilotAll": "Comece um piloto",
-      "early": "O Vixi AI for Work está em acesso antecipado. Os pilotos são montados com a nossa equipe.",
+      "talkSales": "Fale conosco",
+      "pilotAll": "Fale conosco",
+      "early": "O Vixi AI for Work ainda não está disponível. Fale conosco se tiver interesse.",
       "addons": {
         "title": "Complementos",
         "name": "Complemento",
@@ -9653,7 +9654,7 @@
     "education": {
       "eyebrow": "Educação",
       "title": "Planos para estudantes, professores e escolas.",
-      "lead": "Comece grátis. Estudantes e professores começam grátis, e as escolas configuram com o nosso time.",
+      "lead": "Estes planos ainda não estão disponíveis. Vamos anunciá-los aqui.",
       "groups": {
         "individual": "Estudantes e professores",
         "schools": "Escolas e redes de ensino"
@@ -9670,7 +9671,7 @@
             "Revisões e prática ilimitadas",
             "Modo Socrático quando você quiser dicas"
           ],
-          "cta": "Comece com o Vixi"
+          "cta": "Fale conosco"
         },
         "teachers": {
           "name": "Professores",
@@ -9682,7 +9683,7 @@
             "Google Classroom e Canvas, com a sua própria conta",
             "Ilimitado com um plano pago"
           ],
-          "cta": "Comece com o Vixi"
+          "cta": "Fale conosco"
         },
         "school": {
           "name": "Escola",
@@ -9729,8 +9730,8 @@
       "description": "Como o Vixi AI trata seus dados: o que os apps coletam, quais recursos do celular e do computador os leem, quem mais os processa e como excluí-los."
     },
     "title": "Política de privacidade",
-    "updated": "19 de novembro de 2026",
-    "lede": "O Vixi AI («nós») oferece a cada pessoa seu próprio assistente de IA privado, o Vixi, na web, no iPhone, no Android e no Mac. Esta política abrange o site do Vixi AI, os apps do Vixi AI e o conector do computador. Ela explica o que coletamos, por quê, quem mais processa esses dados e quais são suas opções.",
+    "updated": "6 de dezembro de 2026",
+    "lede": "O Vixi AI («nós») oferece a cada pessoa seu próprio assistente de IA privado, o Vixi, na web, no Mac, no Windows, no Linux, no iPhone e no Android. Esta política abrange o site do Vixi AI, os apps do Vixi AI e o Vixi Cloud. Ela explica o que coletamos, por quê, quem mais processa esses dados e quais são suas opções.",
     "sections": {
       "collect": {
         "title": "O que coletamos",
@@ -9738,7 +9739,7 @@
           "<b>Dados da conta:</b> seu nome, seu endereço de e-mail, o hash da sua senha (nunca a senha em si) e o método de login.",
           "<b>Dados do dispositivo:</b> um nome e a plataforma de cada dispositivo conectado, sua chave pública de dispositivo e a data da última vez em que foi visto. Não coletamos identificadores de publicidade.",
           "<b>Seus dados do Vixi:</b> conversas, memória, arquivos, fotos que você anexa, agendamentos e configurações, armazenados dentro da sua instância privada.",
-          "<b>Tokens de conexão e credenciais salvas:</b> armazenados criptografados no seu cofre (veja abaixo).",
+          "<b>Tokens de conexão e credenciais salvas:</b> armazenados no seu Vixi, não nos seus chats (veja abaixo).",
           "<b>Relatórios de suporte:</b> quando você usa Report a problem ou denuncia uma resposta, o que você escreve, o modelo do seu dispositivo e a versão do sistema operacional, e uma captura de tela somente se você anexar uma.",
           "<b>Dados operacionais:</b> status da instância, registros de erros e de falhas, e contagens de uso (tokens e solicitações, nunca o conteúdo das conversas) usados para operar, proteger e cobrar o serviço."
         ]
@@ -9753,7 +9754,7 @@
           "<b>Câmera e fotos.</b> A câmera é usada para escanear páginas ou QR codes e para anexar uma foto a um chat. As fotos que você escolhe são as únicas que o app pode ver. Tudo o que você anexa é armazenado na sua instância e enviado ao provedor do modelo de IA se a solicitação precisar.",
           "<b>Microfone e fala.</b> Ao segurar o orbe ou o botão do microfone, o app escuta somente enquanto você o mantém pressionado. No iPhone, a fala é transformada em texto com o reconhecimento de fala da Apple, no seu dispositivo quando ele oferece suporte e, caso contrário, pela Apple. Em um navegador web, o ditado usa o próprio serviço de fala do navegador, operado pelo fabricante do navegador. O texto do que você disse é enviado ao Vixi.",
           "<b>Face ID, Touch ID e passkeys.</b> Usados no seu dispositivo para aprovar pagamentos e ações sensíveis. Nunca recebemos seus dados biométricos.",
-          "<b>Uso do computador (Vixi AI para Mac e o conector do computador).</b> Se você o instalar e conceder acesso de Acessibilidade e de Gravação de Tela do macOS, o Vixi pode ver e operar apps no seu computador. Para isso, ele lê o texto na tela e o layout dos apps que você permitiu e pode tirar capturas de tela deles. Esses dados são enviados para sua instância privada e para o provedor do modelo de IA para que o Vixi decida o próximo passo. Ele só funciona em apps da sua lista de permitidos, pede confirmação antes de ações sensíveis, se recusa a digitar em campos de senha, para após 8 horas ou 30 minutos de inatividade, e você pode pará-lo a qualquer momento. O registro de atividades no seu computador anota o que foi feito, não as imagens. Não permita apps que mostrem informações que você não quer que sejam enviadas a um provedor de IA.",
+          "<b>Uso do computador (o app para desktop).</b> Se você permitir, o Vixi pode ver e operar apps no seu computador. Para isso, ele lê o que está na tela nesses apps e pode tirar capturas de tela, que vão para o seu Vixi e para o provedor do modelo de IA para que ele decida o próximo passo. Você pode pará-lo a qualquer momento. Não permita apps que mostrem informações que você não quer que sejam enviadas a um provedor de IA.",
           "<b>Extensão do navegador.</b> Se você adicionar o Vixi AI for Chrome ou o controle do Safari, o Vixi usa seu navegador apenas para as tarefas que você der a ele, e você pode pausá-lo ou desconectá-lo a qualquer momento. Para encontrar a aba certa, ele lê os títulos e os endereços das suas abas abertas. Nas abas em que trabalha, ele lê o texto e a estrutura da página, faz capturas de tela e pode ler os logs de console e de rede da página, o armazenamento do site, as caixas de diálogo e os downloads. Se você digitar ou clicar em uma dessas abas, o Vixi fica sabendo que você fez isso, mas não o que você digitou. O Vixi AI for Chrome oculta campos de senha e valores que parecem segredos no que lê (uma captura de tela ainda mostra o que está na tela), nunca lê os valores dos cookies e remove dos logs de rede os cabeçalhos de login e os tokens. O que ele lê, e o nome deste navegador, são enviados apenas para sua instância privada e para o provedor do modelo de IA, para que o Vixi possa fazer o que você pediu. Ele não tem acesso ao seu histórico de navegação e não faz nada enquanto está pausado."
         ]
       },
@@ -9766,17 +9767,17 @@
       "models": {
         "title": "Provedores de modelos de IA",
         "paragraphs": [
-          "Para responder a você, o Vixi envia as partes da sua conversa de que a solicitação precisa, além de qualquer coisa dos recursos acima que você pediu que ele usasse (por exemplo, um evento da agenda, o nome de um contato, sua localização, uma foto ou uma captura de tela), ao provedor do modelo de IA configurado para sua conta: por exemplo, a Anthropic por meio da Amazon Web Services (Bedrock), ou sua própria conta do Claude Code ou do Codex, se você conectar uma. Esses provedores processam os dados conforme seus próprios termos e, de acordo com nossos contratos, não treinam com eles.",
+          "Para responder a você, o Vixi envia as partes da sua conversa de que a solicitação precisa, além de qualquer coisa dos recursos acima que você pediu que ele usasse (por exemplo, um evento da agenda, o nome de um contato, sua localização, uma foto ou uma captura de tela), ao provedor do modelo de IA que o seu Vixi usa. No Vixi Cloud, as solicitações passam pelo nosso proxy de modelos até o provedor (por exemplo, a Anthropic), e o proxy registra a contagem de tokens para a sua cota, não o conteúdo. Se você usar a sua própria chave de API ou conectar sua própria conta do Claude Code ou do Codex, essas solicitações vão para esse provedor na sua conta. Os provedores processam os dados conforme seus próprios termos.",
           "As respostas da IA podem estar erradas, desatualizadas ou inadequadas. Não confie nelas para decisões médicas, jurídicas, financeiras ou de segurança."
         ]
       },
       "sharing": {
         "title": "Quem mais processa seus dados",
         "items": [
-          "<b>Hospedagem na nuvem:</b> a Hetzner Online GmbH opera nossos servidores e sua instância.",
+          "<b>Hospedagem na nuvem:</b> a Hetzner Online GmbH opera nossos servidores e sua instância, e a Cloudflare armazena backups criptografados (R2).",
           "<b>Provedores de modelos de IA:</b> conforme descrito acima.",
           "<b>Stripe:</b> pagamentos e assinaturas (veja Pagamentos).",
-          "<b>Apple e Google:</b> lojas de apps, reconhecimento de fala do dispositivo quando usado e login, se você escolher o Google.",
+          "<b>Apple e Google:</b> lojas de apps, reconhecimento de fala do dispositivo quando usado e login, se você escolher o Google ou a Apple.",
           "<b>Serviços que você conecta</b> (por exemplo, Gmail, Google Agenda, Slack, GitHub): o Vixi envia a eles o que você pede, conforme seus termos.",
           "<b>Autoridades</b>, somente quando a lei exigir."
         ]
@@ -9784,14 +9785,14 @@
       "vault": {
         "title": "Cofre e segredos",
         "paragraphs": [
-          "Senhas, chaves de API e tokens OAuth que você dá ao Vixi vão para um cofre criptografado (AES-256-GCM com chaves de dados por usuário). Eles só são descriptografados dentro da sua própria instância quando necessário, todo uso é auditado e eles nunca são mostrados ao modelo de IA. Os cartões de pagamento são salvos com nosso processador de pagamentos, a Stripe; guardamos apenas a referência da Stripe ao cartão e sua bandeira, os quatro últimos dígitos e a data de validade."
+          "As senhas que você salva para sites vão para um cofre criptografado na máquina que roda o seu Vixi e nunca são mostradas ao modelo de IA. Chaves de API e tokens de conexão ficam guardados na configuração do seu Vixi nessa máquina, não nos seus chats. Os cartões de pagamento são salvos com nosso processador de pagamentos, a Stripe; guardamos apenas a referência da Stripe ao cartão e sua bandeira, os quatro últimos dígitos e a data de validade."
         ]
       },
       "payments": {
         "title": "Pagamentos",
         "paragraphs": [
           "Cartões e carteiras digitais são salvos e cobrados pelo nosso processador de pagamentos, a Stripe. Você digita os dados do cartão somente nos campos seguros da Stripe (ou no Apple Pay / Google Pay); eles vão direto para a Stripe e nunca chegam aos nossos servidores, à sua instância, ao modelo de IA, aos nossos registros ou à nossa análise de dados. Guardamos apenas o que precisamos para mostrar e usar seus métodos salvos: uma referência da Stripe, a bandeira, os quatro últimos dígitos, o mês e o ano de validade, o tipo de carteira e uma impressão digital do cartão usada para identificar duplicatas.",
-          "O Vixi só pode pagar depois que você aprovar esse pagamento exato (estabelecimento, itens, valor, moeda e cartão) no seu dispositivo com uma passkey, Face ID ou impressão digital, dentro dos limites por compra e mensais que você definiu. De cada pagamento guardamos a solicitação, sua aprovação (qual dispositivo ou passkey a aprovou, nunca seus dados biométricos), seu status, os valores, os reembolsos, o link do recibo e uma trilha de auditoria. A Stripe também processa esses dados conforme sua própria política de privacidade, inclusive para prevenção de fraudes. Os registros de pagamento e de auditoria são mantidos pelo tempo que as leis de guarda de registros financeiros exigirem (no Canadá, em geral seis anos), mesmo que você exclua sua conta; todo o resto segue as regras de retenção abaixo."
+          "Hoje o Vixi não pode fazer compras nem pagamentos por você. Se adicionarmos isso, atualizaremos esta política antes de ficar disponível."
         ]
       },
       "billing": {
@@ -9806,8 +9807,8 @@
         "title": "Retenção e exclusão",
         "paragraphs": [
           "Os dados da sua conta são mantidos enquanto sua conta estiver ativa. Os registros de atividade da sua conta são mantidos por 400 dias e o histórico de uso (o que a IA usou, para cobrança e limites) por 800 dias; depois, são excluídos. Os registros de pagamento e cobrança são mantidos pelo tempo que a legislação fiscal e contábil exigir (seis anos no Canadá; o prazo varia de país para país), e os registros de segurança (como exclusões de conta e logins com o Google), pelo tempo necessário para proteger as contas. Os backups da instância são mantidos por até 30 dias. Você pode excluir credenciais salvas, conexões, arquivos e chats a qualquer momento no app.",
-          "<b>Para excluir sua conta:</b> abra Settings, escolha Delete account e confirme digitando o e-mail da sua conta. Se o app informar que a exclusão pelo app ainda não está disponível, ou se você não conseguir entrar, envie um e-mail para support@tavix.dev a partir do e-mail da sua conta e nós a excluiremos. Depois apagamos sua instância, seu cofre, seus arquivos e seus backups em até 30 dias e cancelamos qualquer plano pago para que não seja renovado. Mantemos os registros de pagamento e de faturas, e o registro do teste grátis, conforme descrito acima.",
-          "Os dados locais nos seus dispositivos (por exemplo, o registro de atividades do conector do computador) são removidos quando você desinstala o app ou o conector."
+          "<b>Para excluir sua conta:</b> entre em app.tavix.dev, abra Account e, em Delete account, escolha Delete my account; depois abra o link de confirmação que enviamos por e-mail. Se você não conseguir entrar, envie um e-mail para support@tavix.dev a partir do e-mail da sua conta e nós a excluiremos. Depois apagamos sua instância, seu cofre, seus arquivos e seus backups em até 30 dias e cancelamos qualquer plano pago para que não seja renovado. Mantemos os registros de pagamento e de faturas, e o registro do teste grátis, conforme descrito acima.",
+          "Os dados locais nos seus dispositivos (por exemplo, os dados de um Vixi que roda no app para desktop) são seus para excluir, e desinstalar um app remove os dados locais dele."
         ]
       },
       "security": {
@@ -9819,14 +9820,14 @@
       "rights": {
         "title": "Seus direitos",
         "paragraphs": [
-          "Dependendo de onde você mora (por exemplo, de acordo com o GDPR ou a PIPEDA), você pode ter o direito de acessar, corrigir, exportar ou excluir seus dados e de se opor a alguns tratamentos. Você mesmo pode baixar todos os seus dados em Configurações > Privacidade e ajuda > Baixar seus dados, e excluir sua conta lá também. Para qualquer outra coisa, envie um e-mail para support@tavix.dev. Podemos precisar confirmar que é você, e respondemos em até 30 dias."
+          "Dependendo de onde você mora (por exemplo, de acordo com o GDPR ou a PIPEDA), você pode ter o direito de acessar, corrigir, exportar ou excluir seus dados e de se opor a alguns tratamentos. Você mesmo pode baixar os dados da sua conta e excluir sua conta em app.tavix.dev, e exportar seus chats, memória e arquivos pelo seu Vixi. Para qualquer outra coisa, envie um e-mail para support@tavix.dev. Podemos precisar confirmar que é você, e respondemos em até 30 dias."
         ]
       },
       "children": {
         "title": "Crianças e idade",
         "paragraphs": [
           "O Vixi AI é para pessoas com 16 anos ou mais. Ao criar uma conta, você confirma que tem pelo menos 16 anos. Não coletamos conscientemente dados pessoais de menores de 16 anos por meio de uma conta pessoal; se você acredita que uma criança tem uma conta, envie um e-mail para support@tavix.dev e nós a excluiremos.",
-          "A única exceção é uma implantação escolar do Vixi AI for Education que uma escola configura com nossa equipe. Estudantes com menos de 13 anos só podem usar o Vixi AI dessa forma, com o consentimento da escola e com os filtros de conteúdo sempre ativados. Em uma implantação escolar, a escola controla os registros dos estudantes: nós os usamos somente para fornecer o Vixi AI à escola, coletamos o mínimo de que precisamos do sistema de aprendizagem da escola e os exportamos ou excluímos quando a escola pedir. Os estudantes não podem se cadastrar sozinhos em uma implantação escolar nos apps. O Vixi AI não foi projetado para a categoria Kids e não o divulgamos para crianças."
+          "O Vixi AI não foi projetado para crianças com menos de 13 anos e não o divulgamos para crianças."
         ]
       },
       "changes": {
@@ -9854,25 +9855,25 @@
       "description": "Os termos para usar o Vixi AI, seu assistente de IA, incluindo idade, conteúdo de IA, uso aceitável, planos, testes grátis, renovações e cancelamento."
     },
     "title": "Termos de serviço",
-    "updated": "19 de outubro de 2026",
+    "updated": "6 de dezembro de 2026",
     "lede": "Estes termos regem o seu uso do Vixi AI e do seu assistente, o Vixi. Ao criar uma conta, você concorda com eles.",
     "sections": {
       "beta": {
         "title": "1. O serviço",
         "paragraphs": [
-          "O Vixi AI está em beta pública. Os recursos podem mudar, falhar ou ser removidos, e o serviço pode ficar indisponível em alguns momentos. Ele é fornecido «no estado em que se encontra», sem garantias de qualquer tipo, na medida em que a lei permitir."
+          "O Vixi AI está em beta pública. Os recursos podem mudar, falhar ou ser removidos, e o serviço pode ficar indisponível em alguns momentos. Ele é fornecido «no estado em que se encontra», sem garantias de qualquer tipo, na medida em que a lei permitir. O Vixi é baseado no Hermes Agent da Nous Research e tem código aberto sob a licença MIT; o seu uso do código-fonte é regido por essa licença, não por estes termos."
         ]
       },
       "account": {
         "title": "2. Sua conta",
         "paragraphs": [
-          "Você deve ter pelo menos 16 anos e fornecer informações corretas; ao criar uma conta, você confirma que tem. As implantações escolares do Vixi AI for Education, configuradas por uma escola com nossa equipe, são a única exceção e são regidas pelo contrato da escola conosco. Você é responsável pela atividade na sua conta e nos seus dispositivos. Revogue qualquer dispositivo que você perder na tela Devices."
+          "Você deve ter pelo menos 16 anos e fornecer informações corretas; ao criar uma conta, você confirma que tem. Você é responsável pela atividade na sua conta e nos seus dispositivos. Desconecte qualquer dispositivo que você perder em app.tavix.dev."
         ]
       },
       "acts": {
         "title": "3. O Vixi age por você",
         "paragraphs": [
-          "O Vixi realiza as ações que você pede, nas contas que você conecta e, se você instalar o conector do computador e permitir, no seu computador. Você continua responsável por essas ações. Os modos de aprovação (Manual, Inteligente e Automático) permitem que você decida o que o Vixi pode fazer sem perguntar; os pagamentos sempre exigem sua aprovação assinada dentro dos seus limites."
+          "O Vixi realiza as ações que você pede: nas contas que você conecta, na web e, se você permitir, no seu computador. Você continua responsável por essas ações. Os modos de aprovação (Manual, Inteligente e Desativado) permitem que você decida quando o Vixi deve perguntar antes de um passo arriscado."
         ]
       },
       "ai": {
@@ -9885,7 +9886,7 @@
       "payments": {
         "title": "3b. Pagamentos",
         "paragraphs": [
-          "Quando o Vixi precisa pagar por algo, ele pergunta a você com um cartão de pagamento que mostra o estabelecimento, os itens, o total e o cartão que será usado. Nada é cobrado, a menos que você aprove essa solicitação exata no seu dispositivo (passkey, Face ID ou impressão digital), dentro dos seus limites. Seu banco pode pedir que você confirme (3-D Secure). O cartão é primeiro autorizado e só é cobrado quando a compra é feita, por no máximo o valor que você aprovou; as autorizações não utilizadas são liberadas. Você pode ver todos os pagamentos, seus recibos e reembolsos no app. Se o preço final for maior do que o que você aprovou, o Vixi deve perguntar novamente. Durante o beta, os pagamentos funcionam em modo de teste e nenhum dinheiro real é movimentado; antes de habilitarmos os pagamentos reais, atualizaremos estes termos, incluindo quem é o merchant of record (comerciante responsável pela transação) e como as disputas são tratadas."
+          "Hoje o Vixi não pode fazer compras nem pagamentos por você. Se adicionarmos isso, atualizaremos estes termos antes de ficar disponível."
         ]
       },
       "use": {
@@ -9928,7 +9929,7 @@
       "ending": {
         "title": "9. Encerramento",
         "paragraphs": [
-          "Você pode excluir sua conta a qualquer momento em Settings > Delete account, ou enviando um e-mail para support@tavix.dev a partir do e-mail da sua conta (cancele antes qualquer plano pago para que não seja renovado; a exclusão também o cancela). O que mantemos após a exclusão está descrito na Política de privacidade. Podemos deixar de oferecer o Vixi AI ou encerrar seu acesso mediante aviso razoável, e permitiremos que você exporte seus dados sempre que possível."
+          "Você pode excluir sua conta a qualquer momento em app.tavix.dev (Account > Delete account), ou enviando um e-mail para support@tavix.dev a partir do e-mail da sua conta (cancele antes qualquer plano pago para que não seja renovado; a exclusão também o cancela). O que mantemos após a exclusão está descrito na Política de privacidade. Podemos deixar de oferecer o Vixi AI ou encerrar seu acesso mediante aviso razoável, e permitiremos que você exporte seus dados sempre que possível."
         ]
       },
       "changes": {
@@ -9946,7 +9947,7 @@
       "service": {
         "title": "1. O serviço",
         "paragraphs": [
-          "O Vixi AI está em beta pública. Os recursos podem mudar, falhar ou ser removidos, e o serviço pode ficar indisponível em alguns momentos. Ele é fornecido «no estado em que se encontra», sem garantias de qualquer tipo, na medida em que a lei permitir."
+          "O Vixi AI está em beta pública. Os recursos podem mudar, falhar ou ser removidos, e o serviço pode ficar indisponível em alguns momentos. Ele é fornecido «no estado em que se encontra», sem garantias de qualquer tipo, na medida em que a lei permitir. O Vixi é baseado no Hermes Agent da Nous Research e tem código aberto sob a licença MIT; o seu uso do código-fonte é regido por essa licença, não por estes termos."
         ]
       }
     }
@@ -9976,11 +9977,11 @@
         },
         "api": {
           "name": "Login e conta",
-          "service": "API de controle"
+          "service": "Contas"
         },
         "edge": {
-          "name": "Chat e voz",
-          "service": "Borda (tempo real + chat)"
+          "name": "Modelos",
+          "service": "Proxy de modelos"
         }
       },
       "up": "Funcionando",
@@ -11322,7 +11323,7 @@
       "token": "Cole um token",
       "vault": "Salve no seu cofre",
       "device": "Adicione um cartão em Settings",
-      "pair": "Pareie seu computador",
+      "pair": "Instale o app para desktop",
       "none": "Integrado",
       "soon": "Em breve"
     },
@@ -11421,7 +11422,7 @@
       },
       "duffel": {
         "can": [
-          "Acha voos e reserva o que você escolher, depois que você aprova.",
+          "Em breve: acha voos e reserva o que você escolher, depois que você aprova.",
           "Tarifas de centenas de companhias aéreas"
         ],
         "connectNote": "Hotéis e restaurantes chegam em breve.",
@@ -11429,7 +11430,7 @@
       },
       "phone": {
         "can": [
-          "Fale ou digite com o Vixi e aprove pagamentos e ações.",
+          "Fale ou digite com o Vixi e aprove as ações dele.",
           "Peça pelo celular, o Vixi age no seu computador"
         ],
         "connectLabel": "Baixe o app e entre",
@@ -11440,7 +11441,7 @@
           "Acha, organiza e envia arquivos nas pastas que você permite.",
           "\"Mande aquele arquivo do meu Mac para o meu celular\""
         ],
-        "connectNote": "Com o conector do computador.",
+        "connectNote": "Com o app para desktop.",
         "keywords": "computador mac pc pastas arquivos"
       },
       "terminal": {
@@ -11448,7 +11449,7 @@
           "Roda comandos e testes no seu computador e pergunta antes dos arriscados.",
           "Inicie um build pelo celular"
         ],
-        "connectNote": "Com o conector do computador.",
+        "connectNote": "Com o app para desktop.",
         "keywords": "computador shell linha de comando"
       },
       "browser": {
@@ -11456,7 +11457,7 @@
           "Usa o seu próprio navegador, conectado como você, em sites sem app.",
           "Preencha formulários, compare preços"
         ],
-        "connectNote": "Com o conector do computador.",
+        "connectNote": "Com o app para desktop.",
         "keywords": "computador chrome navegador web sites"
       },
       "spotify": {
@@ -11469,7 +11470,7 @@
       },
       "cards": {
         "can": [
-          "Só paga depois que você aprova com Face ID ou digital, dentro dos seus limites.",
+          "Em breve: só paga depois que você aprova com Face ID ou digital, dentro dos seus limites.",
           "Veja cada pagamento"
         ],
         "keywords": "pagar cartão dinheiro autorização",
@@ -11491,7 +11492,7 @@
       },
       "shopify": {
         "can": [
-          "Gerencia sua loja pelo chat: produtos, pedidos, preços, descontos e estoque. Você escolhe o que ela pergunta antes, e cada alteração fica registrada.",
+          "Em breve: gerencia sua loja pelo chat: produtos, pedidos, preços, descontos e estoque. Você escolhe o que ela pergunta antes, e cada alteração fica registrada.",
           "Restaure uma alteração registrada, ou conecte seu próprio Claude Code ou Codex para o código do tema e dos apps"
         ],
         "connectLabel": "Digite o endereço da sua loja",
@@ -11547,17 +11548,17 @@
       "apps": "{count, plural, one {# app} other {# apps}}",
       "empty": {
         "title": "Ainda não há app com esse nome.",
-        "body": "O Vixi ainda pode usar o site no seu próprio navegador, com o conector do computador.",
+        "body": "O Vixi ainda pode usar o site em um navegador de verdade.",
         "all": "Mostrar todos os apps"
       }
     },
     "meta": {
       "title": "Integrações",
-      "description": "Tudo a que o Vixi se conecta: Claude Code, Codex, GitHub, Slack, WhatsApp, Google, Shopify, seu CRM, voos e o seu computador. Um só Vixi em todos os seus dispositivos, com a mesma memória."
+      "description": "Tudo a que o Vixi se conecta: Claude Code, Codex, GitHub, Slack, WhatsApp, Telegram, Google, servidores MCP e o seu computador. Um só Vixi em todos os seus dispositivos, com a mesma memória."
     },
     "hero": {
       "title": "Todos os seus apps, juntos.",
-      "lead": "Um só Vixi para todos os seus apps, do Slack e GitHub à Shopify e ao seu CRM.",
+      "lead": "Um só Vixi para todos os seus apps, do Slack e GitHub ao Telegram e qualquer servidor MCP.",
       "live": "{count} ativos hoje",
       "soon": "{count} a caminho",
       "anySite": "Qualquer site, no seu navegador"
@@ -11582,8 +11583,8 @@
     },
     "browserFallback": {
       "title": "Sem app? O Vixi usa o seu navegador.",
-      "body": "Com o conector do computador, o Vixi abre sites no seu próprio navegador, onde você já está conectado. Ele acha uma página, preenche um formulário ou compara preços. É mais lento que um app e pergunta antes de enviar.",
-      "cta": "Baixar o conector do computador",
+      "body": "O Vixi pode abrir sites em um navegador de verdade, ou no seu próprio navegador, onde você já está conectado. Ele acha uma página, preenche um formulário ou compara preços. É mais lento que um app e pergunta antes de enviar.",
+      "cta": "Baixar o app para desktop",
       "alt": "Vixi espiando pela borda"
     },
     "cta": {
@@ -11621,9 +11622,9 @@
       "title": "O que o Vixi pode fazer.",
       "lead": "Dez coisas, mostradas passo a passo.",
       "pick": "Escolha uma.",
-      "pickLead": "Dez funcionam hoje.",
+      "pickLead": "A maioria funciona hoje.",
       "next": "Próximos",
-      "nextList": "Hotéis, restaurantes, corridas e pagamento de contas.",
+      "nextList": "Pagamentos, reserva de viagens e checkout de compras.",
       "nextLink": "Veja o que vem por aí",
       "ctaTitle": "Comece com uma tarefa."
     },
@@ -11646,7 +11647,7 @@
       "related": "Recursos relacionados.",
       "allFeatures": "Todos os recursos",
       "soonTitle": "Receba primeiro.",
-      "soonLead": "{feature} chega em breve. Entre no beta para ter primeiro.",
+      "soonLead": "{feature} chega em breve. Comece a usar o Vixi agora e você terá isso assim que chegar.",
       "today": "O que o Vixi faz hoje"
     },
     "og": {
@@ -11666,7 +11667,7 @@
     "quote": "“{text}”",
     "features": {
       "title": "O que o Vixi faz por você.",
-      "lead": "Tudo isso funciona hoje. O Vixi pergunta antes de enviar em seu nome ou pagar.",
+      "lead": "O Vixi pergunta antes de enviar em seu nome ou fazer algo arriscado.",
       "exampleSr": "Por exemplo: ",
       "seeHow": "Veja como"
     },
@@ -11674,33 +11675,33 @@
     "related": "Mais do que o Vixi faz.",
     "allUseCases": "Todos os casos de uso",
     "faq": "Perguntas frequentes.",
-    "ctaLead": "Comece grátis na web e no Android.",
+    "ctaLead": "Comece grátis no Mac, Windows, Linux, Android e na web.",
     "othersLabel": "Vixi para outras pessoas",
     "alsoFor": "O Vixi também é para"
   },
   "security": {
     "meta": {
       "title": "Segurança e privacidade",
-      "description": "Como o Vixi pede a sua aprovação antes de enviar uma mensagem em seu nome ou pagar, como os modos de aprovação cobrem outros passos arriscados, como os pagamentos são aprovados com Face ID, digital ou chave de acesso, como o cofre mantém as senhas longe do modelo de IA e como você vê, edita e apaga o que o Vixi lembra."
+      "description": "Como o Vixi pede a sua aprovação antes de enviar uma mensagem em seu nome ou rodar comandos arriscados, como funcionam os modos de aprovação, como o cofre mantém as senhas longe do modelo de IA e como você vê, edita e apaga o que o Vixi lembra."
     },
     "og": {
       "eyebrow": "Segurança e privacidade",
       "title": "O Vixi pergunta antes\ndos passos que importam.",
-      "subtitle": "Mensagens em seu nome e pagamentos precisam do seu ok, a menos que você os permita."
+      "subtitle": "Mensagens em seu nome e comandos arriscados precisam do seu ok, a menos que você os permita."
     },
     "hero": {
       "eyebrow": "Segurança e privacidade",
       "title": "O Vixi pergunta antes dos passos que importam.",
-      "lead": "Por padrão, o Vixi pergunta antes de enviar em seu nome ou pagar. Você escolhe com que frequência ele pergunta no resto e o que ele pode fazer sozinho."
+      "lead": "Por padrão, o Vixi pergunta antes de enviar em seu nome ou rodar comandos arriscados. Você escolhe com que frequência ele pergunta no resto e o que ele pode fazer sozinho."
     },
     "pillars": {
       "approvals": {
         "title": "Aprovações",
-        "body": "Sempre antes de mensagens em seu nome e pagamentos."
+        "body": "Antes de mensagens em seu nome e comandos arriscados."
       },
       "payments": {
         "title": "Aprovação de pagamentos",
-        "body": "Face ID, digital ou chave de acesso, para um estabelecimento e um valor."
+        "body": "Em breve. Face ID ou digital, para um estabelecimento e um valor."
       },
       "vault": {
         "title": "Cofre",
@@ -11713,9 +11714,9 @@
     },
     "approvals": {
       "title": "Os cards de aprovação mostram o que vai acontecer.",
-      "body": "Antes de o Vixi enviar uma mensagem em seu nome ou pagar, ele para e mostra um card de aprovação com exatamente o que vai fazer. Dependendo do seu modo de aprovação, ele faz o mesmo antes de apagar um arquivo ou rodar um comando arriscado. Você aprova, ou diz não.",
+      "body": "Antes de o Vixi enviar uma mensagem em seu nome, ele para e mostra um card de aprovação com exatamente o que vai fazer. Dependendo do seu modo de aprovação, ele faz o mesmo antes de apagar um arquivo ou rodar um comando arriscado. Você aprova, ou diz não.",
       "checks": [
-        "O card mostra o rascunho e para quem é, ou o estabelecimento e o valor",
+        "O card mostra o rascunho e para quem é, ou o comando que ele quer rodar",
         "Ele aparece em todo dispositivo em que você está conectado",
         "Toque em Stop para encerrar qualquer tarefa, a qualquer momento"
       ]
@@ -11731,14 +11732,14 @@
         "body": "Um revisor de segurança com IA verifica cada ação arriscada antes. As claramente seguras seguem. O Vixi pergunta a você sobre o resto."
       },
       "auto": {
-        "name": "Automático",
-        "body": "O Vixi trabalha sem perguntar, inclusive em ações arriscadas. Desative em Configurações → Modo automático o que ele ainda deve perguntar."
+        "name": "Desativado",
+        "body": "Sem perguntas: o Vixi trabalha sem perguntar, inclusive em ações arriscadas. Use só com um Vixi de confiança em um ambiente isolado."
       },
-      "note": "Em todos os modos, enviar mensagens em seu nome, enviar arquivos, pagar e mudar configurações de segurança continuam pedindo antes. Defina o modo em Settings, ou mude só para um chat."
+      "note": "Em todos os modos, algumas ações são sempre recusadas, como apagar um disco. Defina o modo em Settings."
     },
     "payments": {
       "title": "Você aprova cada pagamento, uma vez.",
-      "body": "Quando uma tarefa precisa de um pagamento, o Vixi mostra o estabelecimento, o que você está comprando e o total. Você aprova com Face ID ou digital no app, ou com uma chave de acesso na web. Isso assina uma aprovação para aquele estabelecimento e aquele valor. Ela é usada uma vez e precisa caber nos seus limites de gastos.",
+      "body": "Os pagamentos chegam em breve. Quando uma tarefa precisar de um pagamento, o Vixi vai mostrar o estabelecimento, o que você está comprando e o total, e você aprova com Face ID ou digital no app. A sua aprovação vale para aquele estabelecimento e aquele valor, é usada uma vez e precisa caber nos seus limites de gastos.",
       "checks": [
         "Um limite por pagamento e um limite mensal, definidos em Settings",
         "Se o preço mudar, o Vixi para e pergunta de novo",
@@ -11747,11 +11748,11 @@
     },
     "vault": {
       "title": "As senhas vão para o seu cofre.",
-      "body": "Quando o Vixi precisa de uma senha, chave de API ou token de login, ele mostra um formulário seguro. O que você digita é salvo criptografado no seu cofre, com uma chave só da sua conta. O Vixi preenche no site quando uma tarefa precisa, e cada uso é registrado. Isso nunca aparece no chat nem chega ao modelo de IA.",
+      "body": "Quando o Vixi precisa de uma senha para entrar em um site, ele pede com um formulário seguro. O que você digita é salvo criptografado no seu cofre, na máquina que roda o seu Vixi. O Vixi preenche no site quando uma tarefa precisa. Isso nunca aparece no chat nem chega ao modelo de IA.",
       "checks": [
-        "Criptografia AES-256-GCM com chaves por pessoa",
+        "Criptografado na máquina que roda o seu Vixi",
         "Pedido por um formulário seguro, nunca colado no chat",
-        "A Stripe guarda os números de cartão, nunca o cofre nem o chat"
+        "Nunca aparece no chat nem para o modelo de IA"
       ]
     },
     "memory": {
@@ -11768,8 +11769,8 @@
     },
     "computer": {
       "title": "Só as pastas que você permitir.",
-      "body": "Com o conector do computador, o Vixi alcança os arquivos, o terminal e o navegador do seu computador, até pelo celular. Ele só trabalha dentro das pastas que você liga, e você pode revogar o computador a partir de qualquer outro dispositivo em segundos.",
-      "link": "Baixar o conector do computador"
+      "body": "Com o app para desktop, o Vixi roda no seu computador e pode usar os arquivos, o terminal e o navegador dele, até quando você pede pelo celular. Ele só trabalha dentro das pastas que você permite, e pergunta antes de rodar comandos arriscados.",
+      "link": "Baixar o app para desktop"
     },
     "data": {
       "title": "Como usamos os seus dados.",
@@ -11785,7 +11786,7 @@
         },
         {
           "title": "Não treinamos com os seus chats",
-          "body": "As suas conversas nunca são usadas para treinar modelos de IA, nem por nós nem pelos provedores de modelos com quem trabalhamos."
+          "body": "Nunca usamos as suas conversas para treinar modelos de IA."
         }
       ],
       "link": "Ler a política de privacidade"
@@ -11794,7 +11795,7 @@
     "faq": [
       {
         "q": "O Vixi pergunta antes de agir?",
-        "a": "Sim. Antes de o Vixi enviar uma mensagem em seu nome, pagar, enviar um arquivo ou mudar configurações de segurança, ele mostra exatamente o que vai fazer e espera, em todos os modos de aprovação. Para outras ações arriscadas, como apagar arquivos, quem decide é o seu modo de aprovação: Manual, Inteligente ou Automático. Defina em Settings, ou mude para um chat só."
+        "a": "Sim. Antes de o Vixi enviar uma mensagem em seu nome, ele mostra exatamente o que vai fazer e espera. Para ações arriscadas, como apagar arquivos ou rodar comandos perigosos, quem decide é o seu modo de aprovação: Manual, Inteligente ou Desativado. Defina em Settings."
       },
       {
         "q": "O Vixi consegue ver minhas senhas?",
@@ -11802,23 +11803,23 @@
       },
       {
         "q": "O Vixi pode gastar dinheiro sem mim?",
-        "a": "Não. Todo pagamento precisa da sua aprovação com Face ID, digital ou chave de acesso, para um estabelecimento e um valor, dentro dos limites por compra e por mês que você definiu. O Vixi não pode passar deles. Não guardamos números de cartão. Quem guarda é a Stripe, nossa processadora de pagamentos."
+        "a": "Não. O Vixi não pode fazer pagamentos hoje. Quando os pagamentos chegarem, cada um vai precisar da sua aprovação com Face ID ou digital, para um estabelecimento e um valor, dentro dos limites que você definir."
       },
       {
         "q": "Vocês treinam IA com as minhas conversas?",
-        "a": "Não. Não vendemos seus dados nem usamos suas conversas para treinar modelos de IA. Para responder a você, as partes relevantes de uma conversa vão para o provedor de modelo configurado para a sua conta, e, pelos nossos contratos, ele também não treina com elas. Os detalhes estão na nossa <link>política de privacidade</link>."
+        "a": "Não. Não vendemos seus dados nem usamos suas conversas para treinar modelos de IA. Para responder a você, as partes relevantes de uma conversa vão para o provedor de modelo que o seu Vixi usa. Os detalhes estão na nossa <link>política de privacidade</link>."
       },
       {
         "q": "Quem mais consegue acessar o meu Vixi?",
-        "a": "Ninguém além de você. O seu Vixi e a memória dele são só seus, separados dos de todo mundo. Ele não aceita conexões de entrada e só pode ser acessado pela nossa borda autenticada, a partir de dispositivos em que você entrou."
+        "a": "Ninguém além de você. O seu Vixi e a memória dele são só seus, separados dos de todo mundo. No Vixi Cloud, só a sua conta Vixi pode entrar nele."
       },
       {
         "q": "E se eu perder o celular?",
-        "a": "Abra Devices em qualquer outro dispositivo conectado e revogue. Ele é desconectado em segundos, e a chave dele não pode mais aprovar nada."
+        "a": "Entre em app.tavix.dev e desconecte esse dispositivo. Ele não consegue mais acessar a sua conta."
       },
       {
         "q": "Como apago os meus dados?",
-        "a": "Remova logins e conexões salvos quando quiser no app, e faça o Vixi esquecer qualquer memória. Para apagar sua conta durante o beta, fale conosco pelo e-mail da sua conta. Apagaremos seu Vixi, a memória dele, seu cofre e os backups em até 30 dias."
+        "a": "Remova logins e conexões salvos quando quiser no app, e faça o Vixi esquecer qualquer memória. Para apagar sua conta, acesse app.tavix.dev ou mande um e-mail para nós pelo e-mail da sua conta. Apagaremos seu Vixi, a memória dele, seu cofre e os backups em até 30 dias."
       }
     ],
     "cta": {
@@ -11829,7 +11830,7 @@
     },
     "work": {
       "title": "Usando o Vixi no trabalho?",
-      "body": "A central de confiança cobre o Vixi AI for Work: controles de acesso, o registro de auditoria, onde ficam os dados, subprocessadores e o que está planejado. O Vixi AI for Work está em acesso antecipado.",
+      "body": "A central de confiança cobre o Vixi AI for Work: controles de acesso, o registro de auditoria, onde ficam os dados, subprocessadores e o que está planejado. O Vixi AI for Work ainda não está disponível.",
       "link": "Abrir a central de confiança",
       "enterprise": "Segurança do Vixi AI for Work"
     }
@@ -11856,8 +11857,8 @@
           "text": "O Vixi cuida das mudanças de rotina e pergunta antes de algo arriscado."
         },
         "auto": {
-          "label": "Automático",
-          "text": "O Vixi trabalha sem perguntar, inclusive em ações arriscadas. Desative em Configurações → Modo automático o que ele ainda deve perguntar."
+          "label": "Desativado",
+          "text": "Sem perguntas: o Vixi trabalha sem perguntar, inclusive em ações arriscadas. Use só com um Vixi de confiança em um ambiente isolado."
         },
         "examples": [
           "Ler meu e-mail e agenda",
@@ -11870,7 +11871,7 @@
         "examplesLabel": "Permissões",
         "asks": "Pergunta antes",
         "doesIt": "Permitido",
-        "always": "Enviar em seu nome e pagar perguntam antes, a menos que você permita."
+        "always": "Enviar em seu nome pergunta antes, a menos que você permita."
       },
       "payment": {
         "money": "${value}",
@@ -12007,21 +12008,21 @@
     "ctaTrialNote": "Cartão obrigatório · cancele quando quiser",
     "items": {
       "free": {
-        "tagline": "O seu próprio Vixi, todo dia.",
-        "intelligence": "Essencial",
+        "tagline": "O Vixi nos seus dispositivos, com o seu próprio modelo.",
+        "intelligence": "do seu modelo",
         "features": [
-          "O seu próprio Vixi privado na nuvem",
-          "App web e app Android (iPhone em breve)",
+          "Apps para Mac, Windows, Linux, Android e web (iPhone em breve)",
+          "A sua própria chave de modelo ou o seu próprio servidor",
           "Todas as conexões",
-          "Pagamentos no chat, sempre com a sua aprovação"
+          "Código aberto sob a licença MIT"
         ]
       },
       "plus": {
-        "tagline": "Ajuda mais inteligente para mais do seu dia.",
+        "tagline": "O seu próprio Vixi privado, sempre ligado.",
         "intelligence": "Avançada",
         "features": [
           "Tudo do Free",
-          "Despertar prioritário"
+          "Vixi Cloud, com uma cota mensal de uso do modelo"
         ]
       },
       "pro": {
@@ -12030,9 +12031,9 @@
         "features": [
           "Tudo do Plus",
           "Opção sempre ativo (Keep awake)",
-          "Programação melhor-de-dois",
-          "Vários computadores",
-          "Novidades antes e suporte prioritário"
+          "Uma cota mensal de uso do modelo maior",
+          "Os modelos mais capazes",
+          "Suporte prioritário"
         ]
       }
     }
@@ -12076,11 +12077,11 @@
       "title": "Central de confiança.",
       "subtitle": "Como protegemos os dados da empresa e onde eles ficam."
     },
-    "badge": "Acesso antecipado",
+    "badge": "Ainda não disponível",
     "hero": {
       "eyebrow": "Central de confiança",
       "title": "Como o Vixi AI for Work protege os dados da empresa.",
-      "lead": "O que o Vixi pode ver, o que pode fazer, quem aprova e onde os seus dados ficam guardados. Esta página descreve como o Vixi AI for Work funciona hoje. Tudo o que ainda não foi construído está marcado como Planejado.",
+      "lead": "O que o Vixi pode ver, o que pode fazer, quem aprova e onde os seus dados ficam guardados. O Vixi AI for Work ainda não está disponível: esta página descreve como ele foi projetado. Tudo o que ainda não foi construído está marcado como Planejado.",
       "pack": "Pedir o pacote de revisão de segurança",
       "report": "Relatar uma vulnerabilidade"
     },
@@ -13327,7 +13328,7 @@
     },
     "about": {
       "title": "Vixi AI for Work",
-      "body": "Um só Vixi para a empresa toda: conhecimento compartilhado que respeita o acesso, colegas de IA e controles de admin. Em acesso antecipado."
+      "body": "Um só Vixi para a empresa toda: conhecimento compartilhado que respeita o acesso, colegas de IA e controles de admin. Ainda não disponível."
     }
   },
   "work": {
@@ -15334,10 +15335,10 @@
     "delete": {
       "title": "Exclua sua conta",
       "steps": [
-        "Abra o app da Vixi AI ou o app web e vá em Ajustes.",
-        "Escolha Excluir conta.",
-        "Confirme digitando o e-mail da sua conta.",
-        "Se o app disser que ainda não dá para excluir por ele, ou se você não consegue entrar, escreva para support@tavix.dev a partir do e-mail da sua conta e nós a excluiremos para você."
+        "Entre em app.tavix.dev e abra Account.",
+        "Em Delete account, escolha Delete my account.",
+        "Digite “delete” para confirmar e depois abra o link de confirmação que enviamos por e-mail.",
+        "Se você não consegue entrar, escreva para support@tavix.dev a partir do e-mail da sua conta e nós a excluiremos para você."
       ],
       "after": "Ao excluir, apagamos sua instância do Vixi, seus arquivos, seu cofre e os backups em até 30 dias, e cancelamos qualquer plano pago. Os registros de pagamentos e faturas, e o da avaliação gratuita, são mantidos como explica a Política de privacidade."
     },
@@ -15359,30 +15360,30 @@
       "description": "Como excluir sua conta da Vixi AI e seus dados no app, na web ou por e-mail, o que é apagado e o que somos obrigados a manter."
     },
     "title": "Exclua sua conta",
-    "updated": "19 de outubro de 2026",
+    "updated": "6 de dezembro de 2026",
     "lede": "Você pode excluir sua conta da Vixi AI e os dados dela a qualquer momento. Esta página explica como, o que é apagado e as poucas coisas que somos obrigados a manter.",
     "sections": {
       "how": {
         "title": "Antes de começar",
         "paragraphs": [
-          "Excluir sua conta é permanente. Não conseguimos restaurá-la depois, então exporte antes tudo o que quiser guardar: Configurações > Privacidade e ajuda > Baixar seus dados reúne seus chats, memória, arquivos e histórico em um só arquivo.",
+          "Excluir sua conta é permanente. Não conseguimos restaurá-la depois, então exporte antes tudo o que quiser guardar: em app.tavix.dev, Account > Your data baixa os dados da sua conta, e você pode exportar seus chats, memória e arquivos pelo seu Vixi.",
           "Se você paga um plano, ele é cancelado na hora e você não é cobrado de novo. Seus cartões salvos são removidos."
         ]
       },
       "app": {
-        "title": "No app (iPhone, iPad e Android)",
+        "title": "No celular (iPhone, iPad e Android)",
         "items": [
-          "Abra <b>Configurações</b>.",
-          "Escolha <b>Excluir conta</b>.",
-          "Digite o e-mail da sua conta, depois sua senha ou o código que enviamos por e-mail, e toque em <b>Excluir conta</b>. Você sai da conta na hora."
+          "Abra <b>app.tavix.dev</b> no navegador do celular, entre e abra <b>Account</b>.",
+          "Em <b>Delete account</b>, escolha <b>Delete my account</b>.",
+          "Digite <b>delete</b>, escolha <b>Email me a confirmation link</b> e abra o link que enviamos por e-mail. Nada é excluído até você abri-lo."
         ]
       },
       "web": {
         "title": "Na web",
         "items": [
-          "Entre em tavix.dev/app e abra <b>Configurações</b>.",
-          "Em <b>Excluir conta</b>, escolha <b>Excluir conta…</b>.",
-          "Digite o e-mail da sua conta e sua senha ou o código que enviamos por e-mail. Todo navegador, celular e computador conectado à sua conta sai da conta."
+          "Entre em <b>app.tavix.dev</b> e abra <b>Account</b>.",
+          "Em <b>Delete account</b>, escolha <b>Delete my account</b>.",
+          "Digite <b>delete</b>, escolha <b>Email me a confirmation link</b> e abra o link que enviamos por e-mail. Nada é excluído até você abri-lo."
         ]
       },
       "email": {
@@ -15395,10 +15396,10 @@
         "title": "O que é excluído",
         "items": [
           "Sua conta, nome, e-mail e senha, e todos os dispositivos e sessões conectados.",
-          "Seu computador Vixi (o serviço em execução e o volume de armazenamento) e tudo o que ele guardava para você.",
+          "Sua instância do Vixi Cloud (o serviço em execução e o volume de armazenamento) e tudo o que ela guardava para você.",
           "As credenciais salvas no seu cofre e suas conexões com outros apps, com os tokens de acesso.",
-          "Arquivos e fotos que você enviou, anotações, conjuntos de estudo, baralhos, quizzes e outros dados de estudo.",
-          "Suas solicitações de pagamento, cartões salvos e mandatos de pagamento, e seu cadastro de cliente no nosso processador de pagamentos.",
+          "Arquivos e fotos que você enviou, e suas anotações.",
+          "Seus cartões salvos e seu cadastro de cliente no nosso processador de pagamentos.",
           "Os tokens de notificações push e os dispositivos que você pareou (celulares, computadores e navegadores).",
           "Seu histórico de atividades pessoal e sua chave de acesso ao modelo."
         ]

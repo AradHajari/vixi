@@ -9,67 +9,65 @@ export default function Memory() {
   return (
     <DocPage page={P}>
       <Sec page={P} id="memory-tree">
-        <p>Vixi stores memory as a tree of Markdown files on your private volume. Each topic is a file, and each fact in it has an ID that stays the same.</p>
-        <Diagram id="mem-svg" title="The memory tree" h={296}
-          desc="The memory tree has about, preferences, people, projects and learning. People, projects and learning contain a file for each name.">
+        <p>Vixi&apos;s built-in memory is two short Markdown files in your Vixi. <code>MEMORY.md</code> holds Vixi&apos;s own notes: your setup, your projects, conventions and lessons it learned. <code>USER.md</code> holds what it knows about you, such as your name, your preferences and how you like answers.</p>
+        <Diagram id="mem-svg" title="What Vixi remembers" h={296}
+          desc="Vixi's memory has two files, MEMORY.md and USER.md. Past chats are kept in a separate searchable store, skills hold how-tos, and an optional memory provider can add more.">
           <Box x={250} y={16} w={180} h={56} t="Your memory" tone="m" />
-          {[["about", "Facts about you"], ["preferences", "How you like it"], ["people", "One file each"], ["projects", "One file each"], ["learning", "One file each"]].map(([t, s], i) => (
+          {[["MEMORY.md", "Vixi's notes"], ["USER.md", "About you"], ["past chats", "Searchable"], ["skills", "How-tos"], ["providers", "Optional"]].map(([t, s], i) => (
             <g key={t}><Arrow d={`M340 74V94H${72 + i * 134}V113`} /><Box x={10 + i * 134} y={116} w={124} h={64} t={t!} s={[s!]} tone={i > 1 ? "k" : ""} /></g>
           ))}
-          {[["people/sam", 2], ["projects/garden", 3], ["learning/spanish", 4]].map(([t, i]) => (
+          {[["session_search", 2], ["skill_view", 3], ["Honcho, Mem0…", 4]].map(([t, i]) => (
             <g key={t}><Arrow d={`M${72 + Number(i) * 134} 182V221`} /><Box x={10 + Number(i) * 134} y={224} w={124} h={52} t={String(t)} /></g>
           ))}
         </Diagram>
-        <p>The agent uses one tool, <code>memory_tree</code>. It can remember, read, search, update, forget, move, merge and describe. You can view and edit the same memory in the app.</p>
+        <p>The agent uses one tool, <code>memory</code>, to add, change and remove entries. Both files are short on purpose, so they fit in every chat. You can see and edit what Vixi remembers in the app, or ask it in a chat.</p>
       </Sec>
       <Sec page={P} id="writing">
         <p>Facts are saved in two ways:</p>
         <ul>
-          <li>The agent can save a fact while it works on your request.</li>
-          <li>After a turn, a background writer can save useful facts it missed. The writer is off for school accounts, and when Vixi can&apos;t confirm an account&apos;s safety settings.</li>
+          <li>Vixi saves a fact while it works, when it learns something worth keeping, when you correct it, or when you ask it to remember.</li>
+          <li>After a turn, a background review can save useful facts it missed and improve its skills.</li>
         </ul>
-        <p>Memory refuses passwords and other secrets it recognizes. It also refuses text it recognizes as an attempt to give the assistant instructions. Automatic checks can make mistakes, so review your memory from time to time. Some rules for sorting facts about people work best in English.</p>
+        <p>Memory refuses exact duplicates, and text that looks like an attempt to give the assistant instructions or to send your credentials somewhere. Automatic checks can make mistakes, so review your memory from time to time. To approve every save first, turn on <code>memory.write_approval</code>: saves then wait for you, and <code>/memory pending</code> lists them.</p>
       </Sec>
       <Sec page={P} id="sensitivity">
-        <Table label="Sensitivity levels" head={["Level", "Where the fact can appear"]} rows={[
-          ["Normal", "The profile or recalled facts, when useful"],
-          ["Personal", "Saved with a personal label, and needs stronger evidence of regular use before it moves to long-term memory"],
-          ["Sensitive", "Only in recalled facts, when your request is about it. Never in the general profile or shared chats."],
+        <Table label="Where Vixi keeps what it knows" head={["Where", "What it holds and when it is used"]} rows={[
+          ["USER.md", "Facts about you. Loaded at the start of every new chat."],
+          ["MEMORY.md", "Vixi's notes. Loaded at the start of every new chat."],
+          ["Past chats", "Every message. Read only when Vixi searches them."],
         ]} />
-        <p>Vixi also checks the wording of each fact. The model can&apos;t give a fact a lower level than that check does.</p>
+        <p>Built-in memory has no sensitivity levels: every entry is loaded into every new chat and sent to your model provider with it. Keep passwords, API keys and anything private out of memory. Memory belongs to one Vixi, and to one profile if you use several.</p>
       </Sec>
       <Sec page={P} id="recall">
-        <p>Two steps bring memory into a turn. First, Vixi adds a short outline and a few matching facts. If the agent needs more, it can search.</p>
+        <p>Two steps bring memory into a turn. First, both memory files are added to the start of every new chat. If Vixi needs more, it searches your past chats.</p>
         <Diagram id="recall-svg" title="Memory recall and search" h={300}
-          desc="Your message goes through word and meaning matching to choose a few facts for the turn. If the agent needs more, memory_tree search looks through saved facts and your past messages, and session_search looks through past chats.">
-          <Label x={20} y={26}>1. Before the reply</Label>
-          <Box x={20} y={40} w={180} h={72} t="Your message" />
+          desc="When a chat starts, Vixi loads both memory files into its instructions, and they stay the same for the whole chat. If it needs more, session_search looks through past chats, and an optional memory provider can add its own recall.">
+          <Label x={20} y={26}>1. When a chat starts</Label>
+          <Box x={20} y={40} w={180} h={72} t="New chat" />
           <Arrow d="M202 76H247" />
-          <Box x={250} y={40} w={180} h={72} t="Match facts" s={["By word and meaning"]} tone="k" />
+          <Box x={250} y={40} w={180} h={72} t="Load memory" s={["MEMORY.md, USER.md"]} tone="k" />
           <Arrow d="M432 76H477" />
-          <Box x={480} y={40} w={180} h={72} t="Add to the turn" s={["Outline and top facts"]} tone="m" />
+          <Box x={480} y={40} w={180} h={72} t="Fixed for the chat" s={["Same for every turn"]} tone="m" />
           <Label x={20} y={168}>2. If the agent needs more</Label>
-          <Box x={20} y={184} w={300} h={88} t="memory_tree search" s={["Saved facts and", "your past messages"]} tone="k" />
-          <Box x={360} y={184} w={300} h={88} t="session_search" s={["Full-text search of past chats", "Not available in shared chats"]} />
+          <Box x={20} y={184} w={300} h={88} t="Memory provider" s={["Optional plugin, such as", "Honcho or Mem0"]} tone="k" />
+          <Box x={360} y={184} w={300} h={88} t="session_search" s={["Full-text search of past chats", "Returns the real messages"]} />
         </Diagram>
-        <p>Vixi combines word matching with embeddings, which compare meaning. Embeddings need the model proxy and an embedding model. Without them, search still matches words.</p>
-        <p><code>memory_tree search</code> can return your own past messages word for word. <code>session_search</code> uses SQLite FTS5 to search past chats. The agent is told to check the current chat first, then memory, then other chats.</p>
-        <p>On the memory benchmarks, giving the model the full history scored higher than Vixi&apos;s memory. See <Link href="/docs/benchmarks#memory-results">the results</Link>.</p>
+        <p>A fact Vixi saves during a chat is written to the file at once, but it reaches Vixi&apos;s instructions from the next chat on. This keeps the start of every request the same, so the provider&apos;s prompt cache keeps working. Start a new chat with <code>/new</code> when you finish a task, so new facts take effect.</p>
+        <p><code>session_search</code> uses SQLite full-text search (FTS5) over every chat stored in your Vixi, including chats from messaging apps. It returns the actual messages, not a summary, and can scroll through a chat it finds.</p>
+        <p>For memory that recalls by meaning, or that learns more about you over time, add a <Link href="/docs/user-guide/features/memory-providers">memory provider</Link>. It works alongside the built-in files.</p>
       </Sec>
       <Sec page={P} id="expiry">
-        <p>A fact can have an <code>until</code> date. It stays in memory for 7 days after that date, then moves to the archive. It isn&apos;t deleted at that point.</p>
-        <Table label="When facts move to the archive" head={["Kind of fact", "When it moves"]} rows={[
-          ["Has an until date", "7 days after the date"],
-          ["Short-term, no date", "After 14 days"],
-          ["About one event", "After 90 days"],
-          ["Project with no activity", "After 120 days"],
+        <p>Built-in memory has no expiry dates and no archive. An entry stays until Vixi or you change or remove it. Each file has a size limit, so Vixi keeps them current: when a new entry won&apos;t fit, it merges or removes old ones in the same step.</p>
+        <Table label="Memory size limits" head={["File", "Size limit"]} rows={[
+          ["MEMORY.md", "2,200 characters, about 8 to 15 entries"],
+          ["USER.md", "1,375 characters, about 5 to 10 entries"],
         ]} />
-        <p>Archived facts are kept for 365 days. A value that was replaced by a newer one is kept for 90 days.</p>
+        <p>Past chats stay in your Vixi until you delete them. Skills Vixi made and hasn&apos;t used for 30 days move to an archive, where you can restore them. See <Link href="/docs/skills">Skills</Link>.</p>
       </Sec>
       <Sec page={P} id="forget">
-        <p>You can edit or remove a fact in the app, or ask Vixi to change it. When you forget a fact, it is removed from the memory tree, its search data and the archive.</p>
-        <Note title="Forgetting a fact doesn't delete the chat"><p>The original chat, logs and backups can still contain what you said. Delete those separately. On a self-hosted server, you decide how long to keep logs and backups.</p></Note>
-        <p>Once you have 15 facts, Vixi offers a memory review about every 90 days. Nothing changes until you select <strong>Apply</strong>.</p>
+        <p>You can edit or remove an entry in the app, or ask Vixi to change or forget it. The learning journey (<code>/journey</code>) shows what Vixi has learned over time, both memory and skills, and lets you edit or delete each one.</p>
+        <Note title="Forgetting a fact doesn't delete the chat"><p>The original chat can still contain what you said, and <code>session_search</code> can still find it. Delete the chat separately. Backups can keep an older copy for a while. On your own server, you decide how long to keep backups.</p></Note>
+        <p>To turn built-in memory off, set both <code>memory.memory_enabled</code> and <code>memory.user_profile_enabled</code> to false. See <Link href="/docs/user-guide/features/memory">Persistent memory</Link> for every setting.</p>
       </Sec>
     </DocPage>
   );

@@ -110,7 +110,7 @@ export default async function About() {
           <h2 className="display-2">{t("beta.title")}</h2>
           <p className="lead mt-5 max-w-[640px]">{t("beta.lead")}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <PillLink href="/signup" size="lg">{t("beta.cta")}</PillLink>
+            <PillLink href="https://app.tavix.dev/sign-up" size="lg">{t("beta.cta")}</PillLink>
             <PillLink href="/docs/faq" variant="secondary" size="lg" chevron>{t("beta.faq")}</PillLink>
           </div>
           <p className="mt-8 text-[15px] text-muted">{t.rich("beta.contact", { faq: (c) => <Link href="/docs/faq" className="text-iris underline underline-offset-2">{c}</Link>, press: (c) => <Link href="/brand" className="text-iris underline underline-offset-2">{c}</Link> })}</p>

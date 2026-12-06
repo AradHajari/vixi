@@ -1,5 +1,5 @@
 import Link from "@vixi/ui/components/i18n/link";
-import { repoFile } from "@/components/docs/constants";
+import { RELEASES_URL } from "@/components/docs/constants";
 import { Code, DocPage, Ext, Note, Sec, Table, docMetadata } from "@/components/docs/ui";
 
 export const generateMetadata = docMetadata("operations");
@@ -9,92 +9,91 @@ const c = (s: string) => <code key={s}>{s}</code>;
 export default function Operations() {
   return (
     <DocPage page={P}>
-      <p>Once your server is running, one script looks after it: <code>vixi-ctl.sh</code> in the install folder. This page covers daily commands, backups, upgrades, and what to do when something goes wrong.</p>
+      <p>Once your server is running, Docker Compose looks after it. This page covers daily commands, backups, upgrades, and what to do when something goes wrong.</p>
 
       <Sec page={P} id="commands">
-        <p>Run every command from the install folder (<code>~/vixi</code> by default), or call the script by its full path.</p>
-        <Table label="vixi-ctl commands" head={["Command", "What it does"]} min={600} rows={[
-          [c("./vixi-ctl.sh up"), "Starts everything, or applies changed settings"],
-          [c("./vixi-ctl.sh down"), "Stops everything, workspaces included. Data is never deleted."],
-          [c("./vixi-ctl.sh status"), "Lists the services and how many workspaces are awake"],
-          [c("./vixi-ctl.sh logs [service]"), "Follows the logs, from the last 200 lines"],
-          [c("./vixi-ctl.sh backup [folder]"), "Saves the databases, files, every workspace and .env"],
-          [c("./vixi-ctl.sh upgrade [version]"), "Backs up, then moves to a version"],
-          [c("./vixi-ctl.sh doctor"), "Checks Docker, settings, signing keys, service health and workspace isolation"],
-          [c("./vixi-ctl.sh compose …"), "Runs docker compose with this install's settings"],
+        <p>Run every command from the install folder (<code>~/vixi</code>, or <code>/opt/vixi</code> as root).</p>
+        <Table label="Docker Compose commands" head={["Command", "What it does"]} min={600} rows={[
+          [c("docker compose up -d"), "Starts everything, or applies changed settings"],
+          [c("docker compose down"), "Stops the stack's services. Data is never deleted."],
+          [c("docker compose ps"), "Lists the services and their health"],
+          [c("docker compose logs -f [service]"), "Follows the logs"],
+          [c("docker compose pull"), "Downloads newer images"],
+          [c("docker ps --filter name=vixi-agent-"), "Lists the people's agents and whether they are awake"],
+          [c("sh install.sh"), "Checks the setup again and keeps your settings"],
         ]} />
-        <p><code>down</code> gives each workspace up to 75 seconds to save its work before it stops.</p>
+        <p>Each person&apos;s Vixi is its own container, <code>vixi-agent-&lt;name&gt;</code>, created by the provisioner rather than by Compose. It sleeps when idle and wakes on the next request.</p>
       </Sec>
 
       <Sec page={P} id="backup">
-        <Code label="Copy backup command">./vixi-ctl.sh backup</Code>
-        <p>Vixi stops control, the edge and the workspaces for a moment, so the copies match each other. It saves both databases, uploaded files, every person&apos;s workspace volume and <code>.env</code> to <code>./backups/&lt;time&gt;</code>, checks that the database dumps can be read, then starts again. Redis isn&apos;t saved: it only holds short-lived state.</p>
+        <Code label="Copy backup command">{`docker compose exec -T postgres pg_dumpall -U vixi > vixi-db.sql
+docker run --rm -v vixi-agent-<name>-data:/data:ro -v "$PWD":/backup alpine tar czf /backup/agent-<name>.tgz -C /data .`}</Code>
+        <p>Self-hosted Vixi doesn&apos;t back itself up. The first command saves the database: accounts and the model proxy&apos;s data. The second saves one person&apos;s Vixi, with its chats, memory, files and settings. Run it for each <code>vixi-agent-&lt;name&gt;-data</code> volume, ideally while that Vixi is asleep. Keep <code>.env</code> with them.</p>
         <ul>
-          <li>A finished backup has a file called <code>COMPLETE</code>. Don&apos;t use one without it.</li>
+          <li>Each person can also save their whole Vixi in one file from the desktop app&apos;s <strong>Back up</strong>, or with <code>hermes backup</code>.</li>
           <li>The backup holds every secret. Encrypt it and keep a copy away from the server.</li>
-          <li>Schedule it yourself, for example with cron. Vixi doesn&apos;t run backups on a timer.</li>
+          <li>Schedule it yourself, for example with cron. Vixi doesn&apos;t run backups on a timer here.</li>
         </ul>
-        <p>To restore, follow the <Ext href={repoFile("deploy/docs/BACKUP.md")}>backup and restore guide</Ext>. It restores onto an empty install of the same version. Try it on a spare machine before you need it.</p>
+        <p>To restore, load the database dump into a fresh install with the same <code>.env</code>, and unpack each agent archive into its volume before that person signs in. Try it on a spare machine before you need it. See <Link href="/docs/user-guide/backup-and-transfer">Backup and transfer</Link> for one Vixi.</p>
       </Sec>
 
       <Sec page={P} id="upgrade">
-        <Code label="Copy upgrade command">./vixi-ctl.sh upgrade v0.2.1</Code>
-        <p>Replace the version with the release you want. Without a version, it downloads the current one again.</p>
+        <Code label="Copy upgrade command">docker compose pull && docker compose up -d</Code>
+        <p>This moves to the newest images of the release in <code>VIXI_VERSION</code>, or the latest release when it isn&apos;t set.</p>
         <ol>
-          <li>It downloads the new images first. A version that doesn&apos;t exist stops here, with no downtime.</li>
-          <li>It makes a backup. If the backup fails, the upgrade stops.</li>
-          <li>It changes <code>VIXI_VERSION</code> and the two tool volume names in <code>.env</code>. Every secret stays as it was.</li>
-          <li>It starts the new version. Control updates the database when it starts.</li>
+          <li>It downloads the new images first. Nothing stops while they download.</li>
+          <li>It restarts the services whose images changed.</li>
+          <li>The <code>migrate</code> step updates the database when the stack starts.</li>
+          <li>The provisioner recreates each person&apos;s agent on the new image. Their volumes stay as they were.</li>
         </ol>
-        <p>Read the release notes first. A release may need newer kit files, which are in the <code>deploy</code> folder of that release. To go back to an older version, restore the backup the upgrade made.</p>
+        <p>Read the release notes on <Ext href={RELEASES_URL}>GitHub Releases</Ext> first, and back up before a large upgrade. A new release can also change <code>docker-compose.yml</code>: run the installer again to get the new file. To go back, set <code>VIXI_VERSION</code> to the older release and restore the backup.</p>
       </Sec>
 
       <Sec page={P} id="doctor">
-        <p><code>./vixi-ctl.sh doctor</code> prints <code>ok</code> or <code>FAIL</code> for each check:</p>
+        <p>There is no single check command. These tell you the server is healthy:</p>
         <ul>
-          <li>Docker answers, and the Compose configuration is valid.</li>
+          <li><code>docker compose ps</code> shows every service running, and <code>accounts-web</code> as healthy.</li>
+          <li><code>curl https://app.vixi.example.com/api/health</code> answers, with a valid certificate.</li>
           <li><code>.env</code> can be read only by you (mode 600).</li>
-          <li>The token signing keys match each other.</li>
-          <li>Control, the edge, the web app and the model proxy are healthy.</li>
-          <li>Workspaces are isolated. It makes real connections from a throwaway workspace position and lists anything it couldn&apos;t test.</li>
+          <li>The <code>agent-firewall</code> service is healthy. Its check confirms the rules that keep agents apart are in place.</li>
+          <li><code>docker inspect vixi-agent-&lt;name&gt;</code> shows the runtime an agent uses, <code>runsc</code> with gVisor.</li>
         </ul>
-        <p>It also says which Docker runtime workspaces use. Run it after you install, upgrade, or change Docker or the kernel.</p>
+        <p>Check them after you install, upgrade, or change Docker or the kernel.</p>
       </Sec>
 
       <Sec page={P} id="logs">
-        <p>Each part of the server is a Compose service. Follow one with <code>./vixi-ctl.sh logs &lt;service&gt;</code>:</p>
+        <p>Each part of the server is a Compose service. Follow one with <code>docker compose logs -f &lt;service&gt;</code>:</p>
         <Table label="Where to look" head={["Problem", "Service to check"]} rows={[
-          ["Pages don't load, HTTPS certificate errors", c("caddy")],
-          ["Sign-in, setup, settings, connections, workspaces not starting", c("control")],
-          ["Chats don't stream, apps show as offline", c("edge")],
-          ["A workspace won't start because of its firewall", c("docker-proxy")],
-          ["Model errors", c("model-proxy")],
-          ["Document tools", c("files")],
+          ["Pages don't load, HTTPS certificate errors", c("traefik")],
+          ["Sign-up, sign-in, confirmation emails", c("accounts-web")],
+          ["A person's Vixi isn't created or doesn't update", c("provisioner")],
+          ["A Vixi doesn't wake up", c("sablier")],
+          ["Model errors", c("litellm")],
+          ["Agents can reach each other or the server", c("agent-firewall")],
         ]} />
-        <p>Control never writes model keys to its logs. Still, check logs for personal data before you share them.</p>
+        <p>For a problem inside one person&apos;s Vixi, read <code>docker logs vixi-agent-&lt;name&gt;</code>. Check logs for personal data before you share them.</p>
       </Sec>
 
       <Sec page={P} id="troubleshooting">
         <Table label="Common problems" head={["Message or symptom", "What to do"]} min={680} rows={[
-          ["cannot reach Docker", "Start Docker, and make sure your user may use it (for example, it is in the docker group)."],
-          ["Docker Compose 2.24 or newer is required", "Update Docker Compose. The Compose plugin, not the old docker-compose command, is needed."],
-          ["only Linux and macOS are supported", "On Windows, run the installer inside WSL 2."],
-          ["no terminal to ask questions on", <span key="t">You piped the installer where it can&apos;t ask. Add <code>-s -- --non-interactive</code> and pass the options it needs.</span>],
-          ["Vixi did not become healthy in 3 minutes", <span key="h">Run <code>./vixi-ctl.sh doctor</code>, then look at the logs of the service that fails. The first image download is slow on some connections.</span>],
-          ["JWT_PRIVATE_KEY and JWT_PUBLIC_KEYS … do not match", <span key="j">Your <code>.env</code> was edited or damaged. Restore it from a backup. The installer changes nothing in this case.</span>],
-          ["FAIL .env is readable only by you", c("chmod 600 .env")],
-          ["FAIL sandboxes are isolated", <span key="s">No workspace will start until this passes. Read <code>./vixi-ctl.sh logs docker-proxy</code>. The kernel needs nftables, and gVisor needs Linux 5.16 or newer.</span>],
-          ["The app says there's no model, or answers fail", <span key="m">Add a provider in the owner&apos;s Settings or in <code>.env</code>. See <Link href="/docs/models#add-key">Models</Link>. If saving says the model server didn&apos;t accept it, Vixi tries again when control restarts.</span>],
-          ["Ollama doesn't answer", <span key="o">Check that Ollama accepts connections from Docker, that <code>OLLAMA_MODEL</code> is a model you have downloaded, and that the model supports tool calls.</span>],
-          ["Workspaces can't reach the gateway with gVisor", <span key="g">A host firewall such as ufw may block containers from the host. Allow <code>172.17.0.0/16</code> to <code>172.17.0.1</code> on ports 8080, 8081, 4000 and 8700.</span>],
-          ["Apps can't connect to the server", <span key="a">Apps need HTTPS, except on this device or a private network address. Check that <code>https://&lt;your-domain&gt;/.well-known/vixi.json</code> opens.</span>],
-          ["Changes in .env have no effect", <span key="e">Run <code>./vixi-ctl.sh up</code>. Running the installer again keeps the existing <code>.env</code> and ignores options that would change it.</span>],
+          ["self-hosted Vixi runs on a Linux server", "Use a Linux server. The stack doesn't run on macOS or Windows."],
+          ["Docker is not installed", "Install Docker Engine, then run the installer again."],
+          ["cannot reach the Docker daemon", "Start Docker, and run as root or add your user to the docker group."],
+          ["the Docker Compose plugin is missing, or is too old", "Install or update the Compose plugin to 2.24 or later. The old docker-compose command doesn't work."],
+          ["could not enable net.bridge.bridge-nf-call-iptables", <span key="b">Run the installer as root, or run <code>modprobe br_netfilter</code> and <code>sysctl -w net.bridge.bridge-nf-call-iptables=1</code> yourself. The agent firewall needs it.</span>],
+          ["the accounts service is not healthy after 3 minutes", <span key="h">Read <code>docker compose logs migrate accounts-web provisioner</code>. The first image download is slow on some connections.</span>],
+          ["app.<domain> does not resolve yet", "Add the wildcard DNS record, *.<domain>, pointing at the server. Certificates can't be issued without it."],
+          ["Not reachable with a valid certificate", <span key="c">Check DNS, that ports 80 and 443 are open, and <code>docker compose logs traefik</code>.</span>],
+          ["No confirmation email arrives", <span key="e">Without <code>RESEND_API_KEY</code>, the link is in <code>docker compose logs accounts-web</code>.</span>],
+          ["Sign-up is refused", <span key="s">The address isn&apos;t in <code>VIXI_ALLOWED_EMAILS</code>. Add it and run <code>docker compose up -d</code>.</span>],
+          ["Answers fail, or there's no model", <span key="m">Check <code>VIXI_MODEL_API_KEY</code> and the model ids in <code>.env</code>, then <code>docker compose logs litellm</code>. See <Link href="/docs/models">Models</Link>.</span>],
+          ["Changes in .env have no effect", <span key="n">Run <code>docker compose up -d</code> in the install folder.</span>],
         ]} />
-        <Note title="Still stuck?"><p>Open an issue on GitHub with the output of <code>./vixi-ctl.sh doctor</code> and the relevant log lines. Remove secrets, addresses and personal data first. Report security problems privately, as <Link href="/docs/contributing#security">Source and contributing</Link> explains.</p></Note>
+        <Note title="Still stuck?"><p>Open an issue on GitHub with the output of <code>docker compose ps</code> and the relevant log lines. Remove secrets, addresses and personal data first. Report security problems privately, as <Link href="/docs/contributing#security">Source and contributing</Link> explains.</p></Note>
       </Sec>
 
       <Sec page={P} id="uninstall">
-        <p><code>./vixi-ctl.sh down</code> stops Vixi and keeps all data. Vixi never deletes volumes by itself. To remove everything, back up first, then delete this install&apos;s Docker volumes, networks and images with Docker&apos;s own commands, and the install folder. That can&apos;t be undone.</p>
+        <p><code>docker compose down</code> stops Vixi and keeps all data. Vixi never deletes volumes by itself. To remove everything, back up first. Then stop and remove the <code>vixi-agent-</code> containers, run <code>docker compose down --volumes</code>, delete the <code>vixi-agent-&lt;name&gt;-data</code> volumes and the images with Docker&apos;s own commands, and delete the install folder. That can&apos;t be undone.</p>
       </Sec>
     </DocPage>
   );

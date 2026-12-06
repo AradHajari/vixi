@@ -18,7 +18,7 @@ export async function Hero() {
             {h("lead")}
           </p>
           <div className="mt-8 flex w-full flex-col items-stretch gap-3 min-[360px]:w-auto min-[360px]:flex-row min-[360px]:flex-wrap min-[360px]:justify-center lg:justify-start">
-            <PillLink href="/signup" size="lg">{h("getTuti")}</PillLink>
+            <PillLink href="https://app.tavix.dev/sign-up" size="lg">{h("getTuti")}</PillLink>
             <PillLink href="#demos" size="lg" variant="secondary" chevron>{h("seeItWork")}</PillLink>
           </div>
           <p className="mt-5 text-balance text-[14px] text-muted">{h("availability")}</p>

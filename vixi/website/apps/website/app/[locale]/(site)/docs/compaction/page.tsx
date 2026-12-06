@@ -8,10 +8,10 @@ export default function Compaction() {
   return (
     <DocPage page={P}>
       <Sec page={P} id="context-window">
-        <p>A model can read a limited number of tokens at once. This limit is its context window. The context meter shows how much is used, the size of the window and when Vixi will summarize. It also estimates three parts of the total:</p>
+        <p>A model can read a limited number of tokens at once. This limit is its context window. The context meter shows how full the window is. Click it, or type <code>/context</code>, to see what fills it: the system prompt, tool definitions, skills, memory and the conversation itself.</p>
         <Diagram id="ctx-svg" title="Parts of the context" h={176}
           caption="Example only. The parts are not drawn to scale and change with each chat."
-          desc="A bar is split into system and tools, messages, images and free space. A marker shows where Vixi starts to summarize.">
+          desc="A bar is split into system and tools, messages, images and free space. A marker shows where Vixi starts to summarize, at half the window by default.">
           <Box x={20} y={52} w={150} h={60} t="System, tools" tone="m" />
           <Box x={172} y={52} w={250} h={60} t="Messages" tone="k" />
           <Box x={424} y={52} w={80} h={60} t="Images" />
@@ -22,33 +22,33 @@ export default function Compaction() {
         </Diagram>
       </Sec>
       <Sec page={P} id="limit">
-        <p>By default, Vixi summarizes a chat at <strong>250K tokens</strong>. You can choose 150K, 250K, 400K, 500K or 750K, or set a custom limit between 100K and 800K. You can also set a limit for one chat. If the model&apos;s window is smaller than your limit, Vixi summarizes earlier.</p>
-        <p>Once a chat reaches 120K tokens, Vixi can also shorten old tool results. It considers results over 8,000 characters, and only does this if it can free at least 10K tokens.</p>
+        <p>By default, Vixi summarizes a chat when it reaches <strong>half of the model&apos;s context window</strong>. You can change the share with <code>compression.threshold</code>, or set a limit in tokens with <code>compression.threshold_tokens</code>; Vixi uses whichever comes first. Type <code>/compress</code> to summarize now, or <code>/compress here 3</code> to keep the last 3 exchanges word for word.</p>
+        <p>If a chat still grows past 85% of the window between turns, for example a messaging chat left running overnight, a safety net summarizes it before the next reply.</p>
       </Sec>
       <Sec page={P} id="process">
         <Diagram id="life-svg" title="How Vixi summarizes a chat" h={304}
-          desc="As the chat grows, a summary is prepared in the background. At the limit, Vixi replaces older messages with the summary and keeps recent messages. The chat continues, and the older messages stay visible to the person.">
+          desc="As the chat grows, old tool output is cleared first. At the limit, a separate model call summarizes the middle of the chat, and Vixi keeps the start and the most recent messages. The chat continues, and the next summary updates this one.">
           <Box x={20} y={30} w={180} h={76} t="1. Chat grows" s={["New messages and tools"]} />
           <Arrow d="M202 68H247" />
-          <Box x={250} y={30} w={180} h={76} t="2. Prepare" s={["Summary in background"]} tone="k" />
+          <Box x={250} y={30} w={180} h={76} t="2. Clear old output" s={["Old tool results"]} tone="k" />
           <Arrow d="M432 68H477" />
-          <Box x={480} y={30} w={180} h={76} t="3. Reach the limit" s={["Switch to the summary"]} tone="k" />
+          <Box x={480} y={30} w={180} h={76} t="3. Reach the limit" s={["Summarize the middle"]} tone="k" />
           <Arrow d="M570 108V173" />
           <Box x={480} y={176} w={180} h={76} t="4. New context" s={["Summary, recent turns"]} tone="m" />
           <Arrow d="M478 214H433" />
           <Box x={250} y={176} w={180} h={76} t="5. Continue" s={["Same chat"]} />
           <Arrow d="M248 214H110V109" />
-          <Label x={340} y={284} mid>You can still scroll up to see the older messages.</Label>
+          <Label x={340} y={284} mid>At the next limit, Vixi updates the summary instead of starting over.</Label>
         </Diagram>
-        <p>Preparing the summary in the background can shorten the wait at the limit. If it isn&apos;t ready in time, the app shows that Vixi is compacting the chat.</p>
+        <p>Clearing old tool results needs no model call. The summary itself is written by a separate model call: your main model, unless you set another in <code>auxiliary.compression</code>. That model needs a context window at least as large as the main one. You can also have Vixi prepare the next summary in the background (<code>compression.prepare_ahead</code>), which shortens the wait at the limit.</p>
       </Sec>
       <Sec page={P} id="kept">
         <ul>
-          <li><strong>Recent messages</strong> stay as they were written. At least the latest 12 are protected.</li>
-          <li><strong>Active checklists and live work</strong> (<code>todo_list</code> and running background helpers) are pinned verbatim across compaction.</li>
-          <li><strong>Important quotes and anchors</strong> (commits, file paths, URLs, IDs) carry over from one summary to the next.</li>
-          <li><strong>Canonical tool output</strong> is restored in full (without re-inlining images) when Vixi writes the summary, and omitted details can be looked up later with <code>session_search</code>.</li>
-          <li><strong>Your chat history</strong> stays above a divider in the app.</li>
+          <li><strong>Recent messages</strong> stay as they were written, up to a share of the window.</li>
+          <li><strong>The start of the chat</strong>: the first exchange is kept as it was.</li>
+          <li><strong>A structured summary</strong> of the middle: your goal, constraints and preferences, what is done and in progress, key decisions, relevant files, next steps, and specific values such as error messages.</li>
+          <li><strong>Skills</strong> that were loaded are named in the summary, and Vixi is told to load them again before relying on them.</li>
+          <li><strong>The full history</strong> stays in your Vixi, so <code>session_search</code> can find details the summary left out.</li>
         </ul>
         <Note title="Some detail can be lost"><p>A summary is shorter than the chat it replaces. The model may miss something that was only in older messages. For important work, keep the source file or ask Vixi to check the original.</p></Note>
       </Sec>
@@ -69,21 +69,21 @@ export default function Compaction() {
           <Box x={508} y={132} w={152} h={64} t="Recent" />
         </Diagram>
         <ul>
-          <li>After a summary, the system prompt stays exactly the same unless its content or the tools changed.</li>
-          <li>A helper&apos;s result is added at the end of the chat and doesn&apos;t change later.</li>
-          <li>For Anthropic models that support cache markers, the fixed beginning can be cached for 1 hour and recent messages for 5 minutes.</li>
-          <li>Current Gemini models use the provider&apos;s automatic caching, so Vixi doesn&apos;t set these times. It keeps Gemini&apos;s thought signatures when it sends tool calls back.</li>
+          <li>During a chat, the system prompt stays the same. Memory saved mid-chat waits for the next chat, and new skills are announced in a short note instead.</li>
+          <li>A subagent&apos;s result is added at the end of the chat and doesn&apos;t change later.</li>
+          <li>For Claude models, through Anthropic, OpenRouter and other routes that support cache markers, Vixi marks the system prompt and the last three messages for caching. A chat starts on the 5-minute cache and moves to the 1-hour cache once you pause for longer than that.</li>
+          <li>Other providers, such as OpenAI and Gemini, cache automatically, so Vixi doesn&apos;t set cache times for them.</li>
         </ul>
-        <p>Summarizing still changes the message history, so later parts of the request may need to be cached again. The provider decides what it caches. We don&apos;t publish a cache hit rate because we don&apos;t have a verified figure for the current setup.</p>
+        <p>Summarizing still changes the message history, so later parts of the request need to be cached again. The provider decides what it caches. The desktop app&apos;s status bar can show the cache hit rate for your own chats. The reference docs cover the details under Context compression and caching.</p>
       </Sec>
       <Sec page={P} id="costs">
         <Table label="Values in the context meter" head={["Value", "Meaning"]} rows={[
-          ["Used", "Tokens in the current context. The meter says whether this is exact or an estimate."],
+          ["Used", "Tokens in the current context, from the provider's own count when it has one, otherwise an estimate"],
           ["Window", "The model's context window"],
-          ["Summary limit", "When Vixi will summarize the chat"],
-          ["Last call", "New, cache-read, cache-write and output tokens, plus the cost"],
-          ["Totals", "Usage and cost for the chat, and how many times it was summarized"],
-          ["Helpers", "Helper spending, shown separately. Helper tokens don't fill the main chat's window."],
+          ["Threshold", "When Vixi will summarize the chat"],
+          ["Breakdown", "System prompt, tool definitions, skills, memory, MCP servers and the conversation"],
+          ["/usage", "Tokens and estimated cost for the chat, and your provider's remaining quota when it reports one"],
+          ["Subagents", "Each has its own context, so their tokens don't fill the main chat's window"],
         ]} />
       </Sec>
     </DocPage>

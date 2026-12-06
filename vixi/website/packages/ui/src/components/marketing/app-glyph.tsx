@@ -40,7 +40,7 @@ export const APPS: Record<AppId, AppMeta> = {
   microsoft: { id: "microsoft", name: "Microsoft 365", tint: "#5E5E66", status: "live", category: "work", note: "Setup pending" },
   claude: { id: "claude", name: "Claude Code", tint: "#D97757", status: "live", category: "coding", note: "Your own subscription" },
   codex: { id: "codex", name: "Codex", tint: "#0B0B10", status: "live", category: "coding", note: "Your own subscription" },
-  duffel: { id: "duffel", name: "Flights", tint: "#3B3BD1", status: "live", category: "travel" },
+  duffel: { id: "duffel", name: "Flights", tint: "#3B3BD1", status: "soon", category: "travel" },
   browser: { id: "browser", name: "Real browser", tint: "#5B4FF5", status: "live", category: "computer", note: "On your computer" },
   terminal: { id: "terminal", name: "Terminal", tint: "#1F1F26", status: "live", category: "computer", note: "On your computer" },
   files: { id: "files", name: "Files", tint: "#2F9FE8", status: "live", category: "computer", note: "On your computer" },
@@ -51,8 +51,8 @@ export const APPS: Record<AppId, AppMeta> = {
   uber: { id: "uber", name: "Rides", tint: "#111114", status: "soon", category: "travel" },
   opentable: { id: "opentable", name: "Restaurants", tint: "#DA3743", status: "soon", category: "life" },
   airbnb: { id: "airbnb", name: "Stays", tint: "#FF5A5F", status: "soon", category: "travel" },
-  stripe: { id: "stripe", name: "Checkout", tint: "#635BFF", status: "live", category: "money" },
-  shopify: { id: "shopify", name: "Shopify", tint: "#95BF47", status: "live", category: "work" },
+  stripe: { id: "stripe", name: "Checkout", tint: "#635BFF", status: "soon", category: "money" },
+  shopify: { id: "shopify", name: "Shopify", tint: "#95BF47", status: "soon", category: "work" },
 };
 
 export const APP_IDS = Object.keys(APPS) as AppId[];

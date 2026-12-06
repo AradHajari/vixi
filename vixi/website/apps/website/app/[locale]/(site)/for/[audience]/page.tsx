@@ -59,7 +59,7 @@ export default async function AudiencePage({ params }: Props) {
             <h1 className="display-1 max-w-[16ch]">{a.headline}</h1>
             <p className="lead mt-6 max-w-[640px]">{a.subhead}</p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <PillLink href="/signup" size="lg">{t("getTuti")}</PillLink>
+              <PillLink href="https://app.tavix.dev/sign-up" size="lg">{t("getTuti")}</PillLink>
               <a href="#demo" className="btn-pill btn-pill-secondary btn-pill-lg">{t("seeItWork")}<Chevron className="ms-0.5 rotate-90 rtl:-rotate-90" /></a>
             </div>
           </div>
@@ -141,7 +141,7 @@ export default async function AudiencePage({ params }: Props) {
           <CtaBand
             title={tr("brand.tagline")}
             lead={t("ctaLead")}
-            primary={{ href: "/signup", label: t("getTuti") }}
+            primary={{ href: "https://app.tavix.dev/sign-up", label: t("getTuti") }}
             secondary={{ href: "/downloads", label: t("download") }}
           />
         </Reveal>

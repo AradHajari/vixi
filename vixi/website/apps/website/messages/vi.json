@@ -3,13 +3,13 @@
     "titleTemplate": "%s · Vixi AI",
     "default": {
       "title": "Vixi AI: gặp Vixi, trợ lý AI của bạn",
-      "description": "Vixi là trợ lý AI của Vixi AI. Vixi làm việc trên các ứng dụng và thiết bị của bạn, nhớ những gì bạn thích và làm việc thay bạn: chạy công cụ lập trình AI, thanh toán khi bạn duyệt, đặt vé máy bay, xếp lịch họp và trả lời email."
+      "description": "Vixi là trợ lý AI của Vixi AI. Vixi làm việc trên các ứng dụng và thiết bị của bạn, nhớ những gì bạn thích và làm việc thay bạn: chạy công cụ lập trình AI, tìm hiểu thông tin, xếp lịch họp và trả lời email."
     }
   },
   "brand": {
     "tagline": "Gặp Vixi, AI giải quyết việc cho bạn.",
-    "oneLiner": "Vixi là trợ lý AI của Vixi AI. Vixi làm việc trên các ứng dụng và thiết bị của bạn, nhớ những gì bạn thích và làm việc thay bạn: chạy công cụ lập trình AI, thanh toán khi bạn duyệt, đặt vé máy bay, xếp lịch họp và trả lời email.",
-    "boilerplate": "Vixi AI tạo ra Vixi, một trợ lý AI làm việc trên các ứng dụng và thiết bị của bạn. Vixi kết nối với GitHub, Slack, Gmail, Lịch Google, WhatsApp, Telegram, Signal, Spotify và máy tính của bạn, rồi làm việc trong đó thay bạn. Với lập trình, Vixi chạy Claude Code hoặc Codex của chính bạn: viết prompt, xem lại kết quả và gửi bạn pull request. Vixi nhớ những người quen và sở thích của bạn trong mọi cuộc chat, trên mọi thiết bị, và bạn có thể xem, sửa, xoá từng thông tin đã nhớ. Vixi thanh toán khi bạn duyệt, đặt vé máy bay, xếp lịch họp và soạn email. Dùng thử miễn phí, trên web và Android.",
+    "oneLiner": "Vixi là trợ lý AI của Vixi AI. Vixi làm việc trên các ứng dụng và thiết bị của bạn, nhớ những gì bạn thích và làm việc thay bạn: chạy công cụ lập trình AI, tìm hiểu thông tin, xếp lịch họp và trả lời email.",
+    "boilerplate": "Vixi AI tạo ra Vixi, một trợ lý AI làm việc trên các ứng dụng và thiết bị của bạn. Vixi kết nối với GitHub, Slack, Gmail, Lịch Google, WhatsApp, Telegram, Signal, Spotify và máy tính của bạn, rồi làm việc trong đó thay bạn. Với lập trình, Vixi chạy Claude Code hoặc Codex của chính bạn: viết prompt, xem lại kết quả và gửi bạn pull request. Vixi nhớ những người quen và sở thích của bạn trong mọi cuộc chat, trên mọi thiết bị, và bạn có thể xem, sửa, xoá từng thông tin đã nhớ. Vixi xếp lịch họp, soạn email và chạy tác vụ theo lịch. Vixi dựa trên Hermes Agent của Nous Research và là mã nguồn mở theo giấy phép MIT. Dùng miễn phí với khoá mô hình của riêng bạn, trên Mac, Windows, Linux, Android và web.",
     "beta": "Vixi đang trong giai đoạn beta công khai"
   },
   "common": {
@@ -62,7 +62,7 @@
       },
       "tasks": {
         "label": "Làm việc thay bạn",
-        "line": "Viết code, thanh toán, lên kế hoạch và vận hành việc kinh doanh."
+        "line": "Viết code, tìm hiểu, lên kế hoạch và chạy tác vụ theo lịch."
       },
       "memory": {
         "label": "Bộ nhớ",
@@ -70,7 +70,7 @@
       },
       "approvals": {
         "label": "Phê duyệt & thanh toán",
-        "line": "Hỏi trước khi gửi thay bạn hoặc thanh toán."
+        "line": "Hỏi trước khi gửi thay bạn hoặc làm việc gì có rủi ro."
       },
       "feature": {
         "title": "Xem Vixi sửa lỗi bằng Claude Code của bạn",
@@ -78,11 +78,11 @@
       },
       "work": {
         "label": "Cho nhóm",
-        "line": "Vixi AI for Work: Vixi cho cả công ty bạn."
+        "line": "Vixi AI for Work: chưa có sẵn."
       },
       "education": {
         "label": "Giáo dục",
-        "line": "Vixi cho học sinh, giáo viên và nhà trường."
+        "line": "Vixi cho giáo dục: chưa có sẵn."
       }
     },
     "founders": {
@@ -119,7 +119,7 @@
       },
       "payments": {
         "label": "Phê duyệt thanh toán",
-        "line": "Face ID, vân tay hoặc passkey, trong hạn mức của bạn."
+        "line": "Sắp ra mắt. Face ID hoặc vân tay, trong hạn mức của bạn."
       },
       "vault": {
         "label": "Kho bảo mật",
@@ -133,7 +133,7 @@
       "terms": "Điều khoản",
       "status": "Trạng thái",
       "feature": {
-        "title": "Không gì được gửi thay bạn hay thanh toán khi bạn chưa đồng ý",
+        "title": "Không gì được gửi thay bạn khi bạn chưa đồng ý",
         "cta": "Cách hoạt động"
       }
     },
@@ -150,15 +150,15 @@
       },
       "android": {
         "label": "Android",
-        "line": "Ứng dụng Vixi AI cho Android 12 trở lên."
+        "line": "Ứng dụng Vixi AI cho Android 8 trở lên."
       },
       "iphone": {
         "label": "iPhone",
-        "line": "Ứng dụng Vixi AI cho iPhone."
+        "line": "Ứng dụng Vixi AI cho iPhone. Sắp có trên App Store."
       },
       "desktop": {
-        "label": "Mac & Windows",
-        "line": "Bộ cài cho trình kết nối máy tính."
+        "label": "Mac, Windows & Linux",
+        "line": "Ứng dụng máy tính chạy Vixi trên máy của bạn."
       }
     },
     "enterprise": {
@@ -207,8 +207,8 @@
         "line": "Nhân viên mới và quyền truy cập"
       },
       "pricing": "Giá cho nhóm",
-      "pilot": "Bắt đầu dùng thử",
-      "talk": "Liên hệ bộ phận bán hàng",
+      "pilot": "Liên hệ với chúng tôi",
+      "talk": "Liên hệ với chúng tôi",
       "feature": {
         "title": "Xem Vixi làm việc",
         "cta": "Xem các video"
@@ -271,7 +271,7 @@
     }
   },
   "footer": {
-    "blurb": "Vixi là trợ lý AI. Vixi nhớ bạn và làm việc trong các ứng dụng, thiết bị của bạn. Vixi hỏi trước khi gửi thay bạn hoặc thanh toán, trừ khi bạn cho phép.",
+    "blurb": "Vixi là trợ lý AI. Vixi nhớ bạn và làm việc trong các ứng dụng, thiết bị của bạn. Vixi hỏi trước khi gửi thay bạn hoặc làm việc gì có rủi ro, trừ khi bạn cho phép.",
     "product": "Sản phẩm",
     "tutiFor": "Vixi cho",
     "useCases": "Ví dụ sử dụng",
@@ -292,14 +292,15 @@
     "privacy": "Quyền riêng tư",
     "terms": "Điều khoản",
     "copyright": "© {year} Vixi AI. Bảo lưu mọi quyền.",
-    "freeBeta": "Beta công khai · Gói Free, không cần thẻ",
+    "credit": "Vixi dựa trên <link>Hermes Agent</link> của Nous Research (MIT).",
+    "freeBeta": "Mã nguồn mở · Miễn phí với khoá mô hình của riêng bạn",
     "work": "Vixi AI for Work",
     "trust": "Trung tâm tin cậy",
     "enterprise": "Doanh nghiệp",
     "entOverview": "Tổng quan",
     "entPricing": "Giá cho nhóm",
     "entSecurity": "Bảo mật cho nhóm",
-    "entContact": "Liên hệ bộ phận bán hàng",
+    "entContact": "Liên hệ với chúng tôi",
     "entKnowledge": "Kiến thức công ty",
     "entTeammates": "Đồng nghiệp AI",
     "entSafety": "An toàn và kiểm soát",
@@ -330,7 +331,7 @@
       },
       "security": {
         "title": "Bảo mật",
-        "line": "Phê duyệt, thanh toán và kho bảo mật"
+        "line": "Phê duyệt, bộ nhớ và kho bảo mật"
       },
       "docs": {
         "title": "Tài liệu & trợ giúp",
@@ -508,7 +509,7 @@
         },
         {
           "title": "Kết nối GitHub và Slack",
-          "body": "Đăng nhập, hoặc ghép Mac của bạn để dùng repo sẵn có."
+          "body": "Đăng nhập, hoặc chạy Vixi trên Mac của bạn để dùng repo sẵn có."
         },
         {
           "title": "Nói cần sửa gì",
@@ -531,11 +532,11 @@
       "faqs": [
         {
           "q": "Tôi có cần gói Claude hoặc ChatGPT không?",
-          "a": "Với Claude Code hoặc Codex thì có. Vixi dùng gói và giới hạn của chính bạn. Nếu không có, Vixi chỉ tự sửa code những chỗ nhỏ."
+          "a": "Với Claude Code hoặc Codex thì có. Vixi dùng gói và giới hạn của chính bạn. Nếu không có, Vixi tự sửa code bằng mô hình của chính nó."
         },
         {
           "q": "Code chạy ở đâu?",
-          "a": "Trên Mac hoặc PC của bạn nếu đã kết nối. Nếu không, Vixi clone repo từ GitHub vào không gian làm việc trên đám mây và push một nhánh."
+          "a": "Trên máy tính của bạn với ứng dụng máy tính. Hoặc trong Vixi Cloud của bạn, nơi Vixi clone repo từ GitHub và push một nhánh."
         },
         {
           "q": "Tôi xem tiến độ từ điện thoại được không?",
@@ -592,12 +593,12 @@
       ],
       "safety": {
         "title": "Không gì được gửi nếu bạn chưa đồng ý.",
-        "body": "Gửi email thay bạn cần bạn phê duyệt, trừ khi bạn để Vixi tự gửi trong Cài đặt → Chế độ tự động. Vixi chỉ đọc tài khoản Google mà bạn kết nối."
+        "body": "Gửi email thay bạn cần bạn phê duyệt, trừ khi bạn để Vixi tự gửi trong Cài đặt. Vixi chỉ đọc tài khoản Google mà bạn kết nối."
       },
       "faqs": [
         {
           "q": "Vixi có tự gửi email không?",
-          "a": "Không, trừ khi bạn cho phép. Mặc định, gửi thay bạn cần bạn phê duyệt; bạn có thể để Vixi tự gửi trong Cài đặt → Chế độ tự động."
+          "a": "Không, trừ khi bạn cho phép. Mặc định, gửi thay bạn cần bạn phê duyệt; bạn có thể để Vixi tự gửi trong Cài đặt."
         },
         {
           "q": "Những tài khoản email nào dùng được?",
@@ -733,7 +734,7 @@
         },
         {
           "q": "Vixi có tự đăng mà không hỏi không?",
-          "a": "Không, trừ khi bạn cho phép. Mặc định, đăng bài thay bạn cần bạn phê duyệt; bạn có thể để Vixi tự đăng trong Cài đặt → Chế độ tự động."
+          "a": "Không, trừ khi bạn cho phép. Mặc định, đăng bài thay bạn cần bạn phê duyệt; bạn có thể để Vixi tự đăng trong Cài đặt."
         },
         {
           "q": "Quản trị viên workspace có cần cho phép không?",
@@ -795,7 +796,7 @@
       "faqs": [
         {
           "q": "Hiện tại Vixi đặt được những gì?",
-          "a": "Vé máy bay, với giá vé thực từ hàng trăm hãng bay. Khách sạn, nhà hàng và xe đưa đón sắp ra mắt."
+          "a": "Chưa có gì: tính năng đặt chỗ sắp ra mắt. Hiện Vixi có thể tìm chuyến bay và lên kế hoạch chuyến đi cùng bạn."
         },
         {
           "q": "Tôi thanh toán thế nào?",
@@ -870,7 +871,7 @@
         },
         {
           "q": "Hiện tại tôi thanh toán được những gì?",
-          "a": "Hiện hỗ trợ vé máy bay và thanh toán khi mua sắm. Thanh toán hoá đơn sắp ra mắt."
+          "a": "Chưa có gì. Thanh toán sắp ra mắt."
         }
       ],
       "meta": {
@@ -1001,7 +1002,7 @@
         },
         {
           "q": "Bộ nhớ của tôi có được dùng để huấn luyện AI không?",
-          "a": "Không. Không phải chúng tôi, cũng không phải các nhà cung cấp mô hình mà chúng tôi dùng."
+          "a": "Không. Chúng tôi không bao giờ dùng các cuộc trò chuyện hay bộ nhớ của bạn để huấn luyện mô hình AI."
         }
       ],
       "meta": {
@@ -1011,11 +1012,11 @@
     },
     "devices": {
       "title": "Mọi thiết bị của bạn",
-      "short": "Web, Android và máy tính của bạn.",
+      "short": "Máy tính, Android và web.",
       "ogSubtitle": "Ứng dụng Vixi AI và máy tính của bạn.",
       "ogTitle": "Vixi trên mọi thiết bị.",
       "headline": "Vixi trên điện thoại và máy tính của bạn.",
-      "subhead": "Trò chuyện với Vixi trên Android hoặc web. Kết nối Mac hoặc PC để Vixi tìm tệp, chạy lệnh và dùng trình duyệt trên đó.",
+      "subhead": "Trò chuyện với Vixi trên Android hoặc web. Cài ứng dụng máy tính trên Mac, PC hoặc máy Linux để Vixi tìm tệp, chạy lệnh và dùng trình duyệt trên đó.",
       "does": [
         "Bắt đầu trên điện thoại, tiếp tục trên web. Bộ nhớ đi theo bạn.",
         "Tìm bài thuyết trình trên Mac, cập nhật rồi gửi PDF về điện thoại.",
@@ -1033,11 +1034,11 @@
       "steps": [
         {
           "title": "Tải ứng dụng Vixi AI",
-          "body": "Hiện có Android hoặc web. iPhone sắp ra mắt."
+          "body": "Hiện có máy tính, Android hoặc web. iPhone sắp ra mắt."
         },
         {
           "title": "Kết nối máy tính",
-          "body": "Cài trình kết nối và duyệt mã của nó trong ứng dụng."
+          "body": "Cài ứng dụng máy tính và đăng nhập."
         },
         {
           "title": "Hỏi từ bất cứ đâu",
@@ -1055,12 +1056,12 @@
       ],
       "safety": {
         "title": "Chỉ những thư mục bạn cho phép.",
-        "body": "Trình kết nối chỉ hoạt động trong các thư mục bạn bật, và hỏi trước các thay đổi có rủi ro. Mất thiết bị? Thu hồi nó từ thiết bị khác."
+        "body": "Ứng dụng máy tính chỉ hoạt động trong các thư mục bạn cho phép, và hỏi trước các thay đổi có rủi ro. Mất thiết bị? Đăng xuất nó từ thiết bị khác."
       },
       "faqs": [
         {
           "q": "Hiện tại dùng được trên thiết bị nào?",
-          "a": "Android, ứng dụng web, và Mac hoặc PC của bạn qua trình kết nối máy tính. iPhone và bộ cài một chạm sắp ra mắt."
+          "a": "Android, ứng dụng web, và ứng dụng máy tính cho Mac, Windows và Linux. iPhone sắp ra mắt."
         },
         {
           "q": "Vixi làm được gì trên máy tính của tôi?",
@@ -1068,12 +1069,12 @@
         },
         {
           "q": "Nếu tôi mất điện thoại thì sao?",
-          "a": "Mở Devices trên một thiết bị khác đã đăng nhập và thu hồi nó. Thiết bị sẽ bị đăng xuất trong vài giây."
+          "a": "Đăng nhập tại app.tavix.dev trên một thiết bị khác và đăng xuất thiết bị đó."
         }
       ],
       "meta": {
         "title": "Vixi trên điện thoại và máy tính",
-        "description": "Trò chuyện với Vixi trên Android hoặc web. Kết nối máy tính để Vixi tìm tệp, chạy lệnh và dùng trình duyệt của bạn."
+        "description": "Trò chuyện với Vixi trên Android hoặc web. Cài ứng dụng máy tính để Vixi tìm tệp, chạy lệnh và dùng trình duyệt của bạn."
       }
     },
     "shopping": {
@@ -1162,7 +1163,7 @@
         },
         {
           "title": "Với tới máy tính của bạn từ điện thoại",
-          "body": "Với trình kết nối máy tính, Vixi chạy lệnh trên Mac hoặc PC của bạn, chỉ trong các thư mục bạn cho phép. Vixi hỏi trước khi xoá.",
+          "body": "Với ứng dụng máy tính, Vixi chạy lệnh trên Mac, PC hoặc máy Linux của bạn, chỉ trong các thư mục bạn cho phép. Vixi hỏi trước khi xoá.",
           "example": "Chạy test trên Mac của mình, sửa chỗ lỗi rồi mở PR."
         },
         {
@@ -1174,11 +1175,11 @@
       "faqs": [
         {
           "q": "Tôi có cần Claude Code hoặc Codex riêng không?",
-          "a": "Có. Vixi dùng gói đăng ký của chính bạn. Vixi viết prompt và review; công cụ lập trình của bạn viết code."
+          "a": "Không, nhưng sẽ có ích. Vixi có thể tự sửa code bằng mô hình của chính nó. Để Vixi chạy Claude Code hoặc Codex, hãy kết nối gói đăng ký của chính bạn."
         },
         {
           "q": "Code chạy ở đâu?",
-          "a": "Trên Mac hoặc PC của bạn, trong các thư mục bạn cho phép, hoặc trong không gian làm việc trên đám mây được clone từ GitHub."
+          "a": "Trên máy tính của bạn với ứng dụng máy tính, trong các thư mục bạn cho phép, hoặc trong Vixi Cloud của bạn, được clone từ GitHub."
         },
         {
           "q": "Vixi có merge pull request được không?",
@@ -1186,7 +1187,7 @@
         },
         {
           "q": "Giá bao nhiêu?",
-          "a": "Dùng miễn phí, không cần thẻ. Plus và Pro làm được nhiều hơn và bắt đầu bằng 1 tháng dùng thử miễn phí. Xem trang Giá."
+          "a": "Miễn phí với khoá mô hình của riêng bạn, không cần thẻ. Plus và Pro chạy Vixi Cloud cho bạn và bắt đầu bằng 1 tháng dùng thử miễn phí. Xem trang Giá."
         }
       ],
       "meta": {
@@ -1225,7 +1226,7 @@
         },
         {
           "title": "Sửa lại chuyến đi của bạn",
-          "body": "Vixi tìm giá vé trực tiếp, đặt chuyến bạn chọn, cập nhật lịch và báo cho Sam.",
+          "body": "Sắp ra mắt: Vixi tìm giá vé trực tiếp, đặt chuyến bạn chọn, cập nhật lịch và báo cho Sam.",
           "example": "Chuyến bay của mình bị huỷ. Sửa lại chuyến đi giúp mình."
         }
       ],
@@ -1240,16 +1241,16 @@
         },
         {
           "q": "Vixi thanh toán vé máy bay thế nào?",
-          "a": "Bạn thấy giá vé và tổng tiền, rồi duyệt bằng Face ID, vân tay hoặc passkey, trong hạn mức của bạn."
+          "a": "Hiện chưa: thanh toán sắp ra mắt. Khi có, bạn sẽ thấy giá vé và tổng tiền, rồi duyệt bằng Face ID hoặc vân tay, trong hạn mức của bạn."
         },
         {
           "q": "Giá bao nhiêu?",
-          "a": "Dùng miễn phí, không cần thẻ. Plus và Pro làm được nhiều hơn và bắt đầu bằng 1 tháng dùng thử miễn phí. Xem trang Giá."
+          "a": "Miễn phí với khoá mô hình của riêng bạn, không cần thẻ. Plus và Pro chạy Vixi Cloud cho bạn và bắt đầu bằng 1 tháng dùng thử miễn phí. Xem trang Giá."
         }
       ],
       "meta": {
         "title": "Vixi cho người đi làm",
-        "description": "Vixi tìm giờ họp trong Lịch Google, cập nhật Slack cho bạn, đặt vé máy bay và soạn thư trả lời Gmail. Vixi hỏi trước khi gửi hay đặt bất cứ thứ gì."
+        "description": "Vixi tìm giờ họp trong Lịch Google, cập nhật Slack cho bạn, tìm vé máy bay và soạn thư trả lời Gmail. Vixi hỏi trước khi gửi bất cứ thứ gì."
       },
       "ogTitle": "Vixi cho\nngười đi làm",
       "ogSubtitle": "Họp hành, Slack và đi lại, khi bạn duyệt.",
@@ -1262,9 +1263,9 @@
     },
     "founders": {
       "label": "Nhà sáng lập & nhóm nhỏ",
-      "navLine": "Khách hàng, hoá đơn, cửa hàng, code và bộ nhớ.",
-      "headline": "Khách hàng, cửa hàng và code, đã có Vixi lo.",
-      "subhead": "Vixi tìm khách hàng, vận hành cửa hàng, nhắc hoá đơn và đưa code lên. Vixi nhớ cách bạn làm việc.",
+      "navLine": "Khách hàng, hoá đơn, code và bộ nhớ.",
+      "headline": "Khách hàng, hoá đơn và code, đã có Vixi lo.",
+      "subhead": "Vixi tìm khách hàng, nhắc hoá đơn và đưa code lên. Vixi nhớ cách bạn làm việc.",
       "features": [
         {
           "title": "Tìm khách hàng và gửi email",
@@ -1273,7 +1274,7 @@
         },
         {
           "title": "Vận hành cửa hàng Shopify của bạn",
-          "body": "Vixi đọc doanh số và tồn kho, nhớ nhà cung cấp quen của bạn và soạn đơn nhập thêm hàng để bạn đồng ý.",
+          "body": "Sắp ra mắt: Vixi đọc doanh số và tồn kho, nhớ nhà cung cấp quen của bạn và soạn đơn nhập thêm hàng để bạn đồng ý.",
           "example": "Cửa hàng Shopify của mình tuần này thế nào? Nhập thêm mặt hàng sắp hết."
         },
         {
@@ -1282,8 +1283,8 @@
           "example": "Xem báo cáo lỗi mới nhất trên Slack và sửa đi."
         },
         {
-          "title": "Nhắc hoá đơn, thanh toán khi bạn đồng ý",
-          "body": "Vixi gửi lời nhắc lịch sự và nhớ ai hay trả trễ. Mọi khoản thanh toán cần bạn duyệt trên điện thoại.",
+          "title": "Nhắc hoá đơn thay bạn",
+          "body": "Vixi gửi lời nhắc lịch sự và nhớ ai hay trả trễ. Mọi email đều chờ bạn duyệt.",
           "example": "Nhắc tất cả hoá đơn chưa thanh toán trong tháng này."
         }
       ],
@@ -1294,24 +1295,24 @@
         },
         {
           "q": "Có gói cho nhóm không?",
-          "a": "Có: Vixi AI for Work, đang trong giai đoạn truy cập sớm. Một Vixi cho cả công ty, với bộ nhớ dùng chung và công cụ quản trị. Bắt đầu một đợt chạy thử để dùng."
+          "a": "Chưa. Vixi AI for Work chưa có sẵn, nên hiện tại mỗi người dùng Vixi riêng của mình."
         },
         {
           "q": "Hạn mức thanh toán hoạt động thế nào?",
-          "a": "Bạn đặt hạn mức cho mỗi lần thanh toán và mỗi tháng. Mọi khoản thanh toán cần bạn duyệt trên điện thoại."
+          "a": "Thanh toán sắp ra mắt. Bạn sẽ đặt hạn mức cho mỗi lần thanh toán và mỗi tháng, và mọi khoản thanh toán sẽ cần bạn duyệt trên điện thoại."
         },
         {
           "q": "Dùng được với Shopify và CRM của chúng tôi không?",
-          "a": "Được. Kết nối cửa hàng và CRM, Vixi sẽ đọc doanh số, tồn kho và khách hàng. Vixi hỏi trước khi email cho khách hoặc đặt hàng nhập."
+          "a": "Shopify sắp ra mắt. Vixi có thể làm việc với CRM qua một máy chủ MCP, và hỏi trước khi email cho khách."
         },
         {
           "q": "Giá bao nhiêu?",
-          "a": "Dùng miễn phí, không cần thẻ. Plus và Pro làm được nhiều hơn và bắt đầu bằng 1 tháng dùng thử miễn phí. Xem trang Giá."
+          "a": "Miễn phí với khoá mô hình của riêng bạn, không cần thẻ. Plus và Pro chạy Vixi Cloud cho bạn và bắt đầu bằng 1 tháng dùng thử miễn phí. Xem trang Giá."
         }
       ],
       "meta": {
         "title": "Vixi cho nhà sáng lập và nhóm nhỏ",
-        "description": "Vixi tìm khách hàng, vận hành cửa hàng Shopify, nhắc hoá đơn, đưa code lên cùng công cụ lập trình của bạn và nhớ việc kinh doanh của bạn. Vixi hỏi trước khi gửi hoặc thanh toán."
+        "description": "Vixi tìm khách hàng, nhắc hoá đơn, đưa code lên cùng công cụ lập trình của bạn và nhớ việc kinh doanh của bạn. Vixi hỏi trước khi gửi bất cứ thứ gì."
       },
       "next": {
         "title": "Dùng Vixi ở chỗ làm?",
@@ -1319,7 +1320,7 @@
         "cta": "Xem gói Doanh nghiệp"
       },
       "ogTitle": "Vixi cho nhà sáng lập\nvà nhóm nhỏ",
-      "ogSubtitle": "Khách hàng, cửa hàng, hoá đơn và code.",
+      "ogSubtitle": "Khách hàng, hoá đơn và code.",
       "eyebrow": "Vixi cho nhà sáng lập và nhóm nhỏ"
     },
     "families": {
@@ -1345,14 +1346,14 @@
         },
         {
           "title": "Lên kế hoạch chuyến đi gia đình",
-          "body": "Vixi tìm giá vé trực tiếp cho cả nhà và đặt những chuyến bạn chọn. Bạn duyệt thanh toán, trong hạn mức của bạn.",
+          "body": "Vixi tìm giá vé cho cả nhà và lên kế hoạch chuyến đi. Đặt chỗ và thanh toán sắp ra mắt.",
           "example": "Tìm chuyến bay cho bốn người đi Orlando tháng Ba. Chọn ghế như lần trước."
         }
       ],
       "faqs": [
         {
           "q": "Vixi có tiêu tiền mà không hỏi không?",
-          "a": "Không. Mọi khoản thanh toán cần bạn duyệt trên điện thoại, trong hạn mức của bạn."
+          "a": "Không. Hiện Vixi chưa thể thanh toán. Khi có tính năng thanh toán, mỗi khoản sẽ cần bạn duyệt trên điện thoại."
         },
         {
           "q": "Những gì Vixi nhớ được lưu ở đâu?",
@@ -1360,16 +1361,16 @@
         },
         {
           "q": "Vixi có đặt đồ đi chợ được không?",
-          "a": "Vixi so sánh giá và thời gian giao hàng trong trình duyệt của bạn và đặt hàng khi bạn duyệt."
+          "a": "Vixi so sánh giá và thời gian giao hàng trong trình duyệt. Tính năng đặt hàng thay bạn sắp ra mắt."
         },
         {
           "q": "Giá bao nhiêu?",
-          "a": "Dùng miễn phí, không cần thẻ. Plus và Pro làm được nhiều hơn và bắt đầu bằng 1 tháng dùng thử miễn phí. Xem trang Giá."
+          "a": "Miễn phí với khoá mô hình của riêng bạn, không cần thẻ. Plus và Pro chạy Vixi Cloud cho bạn và bắt đầu bằng 1 tháng dùng thử miễn phí. Xem trang Giá."
         }
       ],
       "meta": {
         "title": "Vixi cho gia đình",
-        "description": "Vixi nhớ dị ứng và món yêu thích, thêm lịch học vào lịch của bạn, gửi tệp từ máy tính sang điện thoại và đặt vé máy bay cho gia đình khi bạn duyệt."
+        "description": "Vixi nhớ dị ứng và món yêu thích, thêm lịch học vào lịch của bạn, gửi tệp từ máy tính sang điện thoại và lên kế hoạch chuyến đi cho gia đình."
       },
       "ogTitle": "Vixi cho\ngia đình",
       "ogSubtitle": "Lịch học, giấy tờ và chuyến đi, gọn trong một chỗ.",
@@ -8389,7 +8390,7 @@
       "lead": "Vixi nhớ bạn, rồi làm trọn những việc lớn trên các ứng dụng của bạn.",
       "getTuti": "Dùng Vixi",
       "seeItWork": "Xem cách hoạt động",
-      "availability": "Gói Free · Web · Android beta"
+      "availability": "Miễn phí · Mac · Windows · Linux · Android · Web"
     },
     "gallery": {
       "previous": "Trước",
@@ -8432,7 +8433,7 @@
           "alt": "Bàn tay cầm điện thoại phía trên máy quẹt thẻ ở quầy cửa hàng",
           "ask": "Trả tiền vé đi gặp khách của mình.",
           "done": "Đã trả bằng Face ID",
-          "caption": "Thanh toán sau khi bạn duyệt trên điện thoại."
+          "caption": "Sắp ra mắt: thanh toán sau khi bạn duyệt trên điện thoại."
         },
         "code": {
           "label": "Code",
@@ -8461,7 +8462,7 @@
           "approved": "Đã duyệt trên điện thoại của bạn",
           "flightFor": "Vé đi gặp khách",
           "name": "Thanh toán",
-          "line": "Thanh toán chuyến đi, khi bạn duyệt."
+          "line": "Sắp ra mắt: thanh toán chuyến đi, khi bạn duyệt."
         },
         "inbox": {
           "label": "Hộp thư",
@@ -8482,7 +8483,7 @@
           "ask": "Sửa lại chuyến đi bị huỷ của mình.",
           "done": "Đã đặt lại, đã báo Sam",
           "name": "Du lịch",
-          "line": "Đặt vé máy bay và sửa lại chuyến đi bị huỷ."
+          "line": "Sắp ra mắt: đặt vé máy bay và sửa lại chuyến đi bị huỷ."
         },
         "slack": {
           "label": "Slack",
@@ -8600,15 +8601,15 @@
         },
         "android": {
           "name": "Android",
-          "label": "Beta"
+          "label": "Đã có"
         },
         "iphone": {
           "name": "iPhone",
           "label": "Sắp ra mắt"
         },
         "desktop": {
-          "name": "Mac và Windows",
-          "label": "Sắp ra mắt"
+          "name": "Mac, Windows và Linux",
+          "label": "Đã có"
         }
       },
       "yourApps": "Làm việc với các ứng dụng của bạn.",
@@ -8685,11 +8686,11 @@
     },
     "security": {
       "title": "Việc quan trọng, bạn duyệt.",
-      "lead": "Vixi hỏi trước khi gửi thay bạn hoặc thanh toán.",
+      "lead": "Vixi hỏi trước khi gửi thay bạn hoặc chạy việc gì có rủi ro.",
       "button": "Bảo mật",
       "pillars": {
         "approval": "Hỏi trước các bước quan trọng.",
-        "payments": "Face ID cho thanh toán.",
+        "payments": "Face ID cho phê duyệt.",
         "vault": "Kho bảo mật được mã hoá.",
         "modes": "Chọn mức quyền của bạn."
       },
@@ -8729,7 +8730,7 @@
       "faqs": [
         {
           "q": "Kết nối tài khoản của tôi có an toàn không?",
-          "a": "Vixi hỏi trước khi gửi thay bạn. Vixi chỉ thanh toán sau khi bạn duyệt bằng Face ID, vân tay hoặc passkey. <link>Bảo mật</link>"
+          "a": "Vixi hỏi trước khi gửi thay bạn hoặc chạy việc gì có rủi ro. Mật khẩu nằm trong kho bảo mật được mã hoá mà mô hình AI không bao giờ thấy. <link>Bảo mật</link>"
         },
         {
           "q": "Vixi có nhớ tôi không?",
@@ -8737,18 +8738,18 @@
         },
         {
           "q": "Giá bao nhiêu?",
-          "a": "Bắt đầu miễn phí, không cần thẻ. Plus và Pro đều bắt đầu với 1 tháng dùng thử miễn phí. <link>Giá</link>"
+          "a": "Miễn phí với khoá mô hình của riêng bạn hoặc máy chủ của riêng bạn, không cần thẻ. Plus và Pro chạy Vixi Cloud cho bạn, đã gồm lượt dùng mô hình, và đều bắt đầu với 1 tháng dùng thử miễn phí. <link>Giá</link>"
         },
         {
           "q": "Vixi dùng được với những ứng dụng nào?",
-          "a": "GitHub, Slack, Gmail, Lịch Google, Google Drive, WhatsApp, Claude Code, Codex, Shopify, CRM của bạn và nhiều hơn nữa. <link>Tất cả tích hợp</link>"
+          "a": "GitHub, Slack, Gmail, Lịch Google, Google Drive, WhatsApp, Telegram, Claude Code, Codex, mọi máy chủ MCP và nhiều hơn nữa. <link>Tất cả tích hợp</link>"
         },
         {
           "q": "Tôi dùng được trên điện thoại và máy tính không?",
-          "a": "Được. Hiện có web và Android (beta), và Vixi có thể với tới máy tính của bạn từ điện thoại. iPhone sắp ra mắt. <link>Tải về</link>"
+          "a": "Được. Hiện có Mac, Windows, Linux, Android và web, và Vixi có thể với tới máy tính của bạn từ điện thoại. iPhone sắp có trên App Store. <link>Tải về</link>"
         }
       ],
-      "lead": "Plus và Pro giúp Vixi thông minh hơn, và mỗi gói đều bắt đầu với 1 tháng dùng thử miễn phí."
+      "lead": "Plus và Pro chạy Vixi của riêng bạn trên Vixi Cloud, đã gồm lượt dùng mô hình, và mỗi gói đều bắt đầu với 1 tháng dùng thử miễn phí."
     },
     "finalCta": {
       "title": "Chào Vixi đi.",
@@ -8760,7 +8761,7 @@
       "label": "Vixi AI for Work",
       "eyebrow": "Vixi AI for Work",
       "title": "Một AI cho cả công ty bạn.",
-      "lead": "Nó biết tài liệu của bạn, tôn trọng quyền xem của từng người và làm việc dưới sự kiểm soát của đội IT. Đang truy cập sớm.",
+      "lead": "Nó biết tài liệu của bạn, tôn trọng quyền xem của từng người và làm việc dưới sự kiểm soát của đội IT. Chưa có sẵn.",
       "pillars": [
         {
           "icon": "lock",
@@ -8815,7 +8816,7 @@
         },
         {
           "title": "Bạn duyệt những việc quan trọng.",
-          "body": "Trước khi gửi thay bạn hoặc thanh toán, Vixi sẽ cho bạn xem và chờ."
+          "body": "Trước khi gửi thay bạn hoặc làm việc gì có rủi ro, Vixi sẽ cho bạn xem và chờ."
         },
         {
           "title": "Xong, và được ghi nhớ.",
@@ -8858,7 +8859,7 @@
       "title": "Mã nguồn mở. Tự lưu trữ.",
       "lead": "Chạy Vixi trên máy chủ của bạn bằng Docker và khóa mô hình của riêng bạn.",
       "command": "Cài đặt bằng một lệnh",
-      "licence": "Máy chủ dùng giấy phép AGPL-3.0. Ứng dụng, SDK và trình kết nối máy tính dùng Apache-2.0.",
+      "licence": "Vixi là mã nguồn mở theo giấy phép MIT, dựa trên Hermes Agent của Nous Research.",
       "github": "Xem trên GitHub",
       "images": "Image container"
     },
@@ -8914,11 +8915,11 @@
         },
         "shopping": {
           "name": "Mua sắm",
-          "line": "So sánh giá, tìm ưu đãi và dùng các sàn thương mại điện tử."
+          "line": "So sánh giá và tìm ưu đãi. Thanh toán đơn hàng sắp ra mắt."
         },
         "payments": {
           "name": "Thanh toán",
-          "line": "Chỉ thanh toán sau khi bạn duyệt trên thiết bị."
+          "line": "Sắp ra mắt: chỉ thanh toán sau khi bạn duyệt trên thiết bị."
         },
         "maps": {
           "name": "Bản đồ và thời tiết",
@@ -8930,7 +8931,7 @@
         },
         "teams": {
           "name": "Teams",
-          "line": "Kiến thức chung, đồng đội AI và quy trình duyệt cho doanh nghiệp."
+          "line": "Vixi cho doanh nghiệp: chưa có sẵn."
         }
       }
     }
@@ -9075,7 +9076,7 @@
       "title": "Vì sao chúng tôi làm ra Vixi.",
       "paragraphs": [
         "Kế hoạch của bạn nằm trong lịch, các quyết định nằm trên Slack, code nằm trên GitHub và tệp nằm trên laptop. Hầu hết trợ lý chỉ thấy một nơi mỗi lần, quên bạn sau mỗi cuộc chat, và chỉ trả lời thay vì làm.",
-        "Vixi kết nối với tất cả những nơi đó và nhớ bạn lâu dài: những người quen, sở thích, những gì bạn đã quyết định tuần trước. Nhờ một lần, Vixi làm các bước. Vixi hỏi trước khi gửi thay bạn hoặc thanh toán."
+        "Vixi kết nối với tất cả những nơi đó và nhớ bạn lâu dài: những người quen, sở thích, những gì bạn đã quyết định tuần trước. Nhờ một lần, Vixi làm các bước. Vixi hỏi trước khi gửi thay bạn hoặc làm việc gì có rủi ro. Vixi dựa trên Hermes Agent của Nous Research (MIT)."
       ],
       "names": "Vixi AI là trợ lý AI, còn <b>Vixi</b> là gương mặt thân thiện mà bạn trò chuyện cùng."
     },
@@ -9103,11 +9104,11 @@
       "items": [
         {
           "title": "Vixi làm việc thật.",
-          "body": "Vixi sửa lỗi bằng Claude Code của bạn, lên kế hoạch thứ Bảy với bạn bè và đặt vé máy bay. Rồi Vixi cho bạn xem mình đã làm gì."
+          "body": "Vixi sửa lỗi bằng Claude Code của bạn, lên kế hoạch thứ Bảy với bạn bè và tìm vé máy bay. Rồi Vixi cho bạn xem mình đã làm gì."
         },
         {
           "title": "Vixi hỏi trước những bước quan trọng.",
-          "body": "Tin nhắn gửi thay bạn và các khoản thanh toán luôn chờ bạn duyệt. Thanh toán cần Face ID, vân tay hoặc passkey. Với các bước rủi ro khác, như xoá tệp, bạn chọn mức độ Vixi hỏi."
+          "body": "Tin nhắn gửi thay bạn luôn chờ bạn duyệt. Với các bước rủi ro khác, như xoá tệp hay chạy lệnh, bạn chọn mức độ Vixi hỏi."
         },
         {
           "title": "Vixi nhớ bạn lâu dài.",
@@ -9115,7 +9116,7 @@
         },
         {
           "title": "Có mặt trên mọi thiết bị của bạn.",
-          "body": "Android và web, cùng máy tính của bạn qua trình kết nối máy tính. Bắt đầu trên điện thoại, tiếp tục trên laptop."
+          "body": "Mac, Windows, Linux, Android và web. Bắt đầu trên điện thoại, tiếp tục trên laptop."
         }
       ]
     },
@@ -9124,7 +9125,7 @@
       "lead": "Vixi đang ở giai đoạn beta công khai: chúng tôi đang xây dựng nó cùng những người dùng đầu tiên. Một số tính năng vẫn còn thô, và những gì chưa sẵn sàng đều được ghi “Sắp ra mắt”. Hãy cho chúng tôi biết bạn muốn Vixi làm gì tiếp theo.",
       "cta": "Dùng Vixi",
       "faq": "Đọc câu hỏi thường gặp",
-      "contact": "Thông tin liên hệ sắp có. Trong lúc chờ, <faq>câu hỏi thường gặp</faq> và <press>bộ tài liệu báo chí</press> đã có câu trả lời."
+      "contact": "Có câu hỏi? Gửi email tới support@tavix.dev, hoặc đọc <faq>câu hỏi thường gặp</faq> và <press>bộ tài liệu báo chí</press>."
     }
   },
   "brandPage": {
@@ -9406,7 +9407,7 @@
     },
     "meta": {
       "title": "Tài liệu & trợ giúp",
-      "description": "Bắt đầu với Vixi: kết nối, lập trình, trình duyệt của bạn, thiết bị, phê duyệt và thanh toán, ngủ và thức, các gói, cùng câu trả lời cho những câu hỏi thường gặp."
+      "description": "Bắt đầu với Vixi: kết nối, lập trình, trình duyệt của bạn, thiết bị, phê duyệt, ngủ và thức, các gói, cùng câu trả lời cho những câu hỏi thường gặp."
     },
     "title": "Tài liệu & trợ giúp",
     "lead": "Thiết lập Vixi, kết nối các ứng dụng và thiết bị, xem Vixi nhớ gì và chọn khi nào Vixi hỏi.",
@@ -9416,34 +9417,34 @@
     "og": {
       "eyebrow": "Tải về",
       "title": "Dùng Vixi\nở mọi nơi.",
-      "subtitle": "Web, Android và máy tính của bạn. Một tài khoản, một Vixi."
+      "subtitle": "Mac, Windows, Linux, Android và web. Một tài khoản, một Vixi."
     },
     "meta": {
       "title": "Tải về",
-      "description": "Tải ứng dụng Vixi AI trên web và Android, trình kết nối máy tính cho Mac, PC hoặc Linux, và kết nối Chrome hoặc Safari của bạn. Bộ cài cho iPhone, Mac và Windows sắp ra mắt."
+      "description": "Tải Vixi cho Mac, Windows và Linux, ứng dụng Vixi AI cho Android, hoặc mở ứng dụng web. Ứng dụng iPhone sắp có trên App Store."
     },
     "title": "Dùng Vixi ở mọi nơi.",
     "lead": "Đăng nhập trên từng thiết bị. Các cuộc chat, bộ nhớ và kết nối đi theo bạn.",
     "phone": {
       "title": "Trên điện thoại",
-      "lead": "Nói hoặc gõ với Vixi ở bất cứ đâu, duyệt thanh toán bằng Face ID hoặc vân tay, và nhận thông báo khi tác vụ xong. Nhờ Vixi từ điện thoại và Vixi có thể làm việc trên máy tính của bạn.",
-      "iphone": "iOS 26 trở lên · bản dựng phát triển chỉ để thử nghiệm. Bản trên App Store sắp ra mắt.",
-      "androidTitle": "Android bản beta",
-      "android": "Android 12 trở lên · APK trực tiếp",
-      "androidSoon": "Android beta: sắp có trên trang này.",
+      "lead": "Nói hoặc gõ với Vixi ở bất cứ đâu, duyệt những gì Vixi hỏi bằng Face ID hoặc vân tay, và nhận thông báo khi tác vụ xong. Nhờ Vixi từ điện thoại và Vixi có thể làm việc trên máy tính của bạn.",
+      "iphone": "Sắp có trên App Store. Trong lúc chờ, hãy dùng ứng dụng web trên iPhone của bạn.",
+      "androidTitle": "Android",
+      "android": "Android 8 trở lên · APK trực tiếp",
+      "androidSoon": "Android: sắp có trên trang này.",
       "apk": "Tải APK"
     },
     "computer": {
       "title": "Trên máy tính",
-      "lead": "Cho phép Vixi với tới tệp, terminal và trình duyệt trên máy tính từ điện thoại, và chạy Claude Code hoặc Codex của bạn ở đó. Chỉ trong các thư mục bạn cho phép.",
-      "mac": "Apple silicon · chưa được công chứng: lần đầu, hãy mở ứng dụng, rồi vào Cài đặt hệ thống → Quyền riêng tư & Bảo mật và chọn “Vẫn mở”",
-      "windows": "Windows 11 · chưa được ký mã: nếu Edge chặn bản tải xuống, mở menu “…” và chọn “Giữ”, rồi “Hiển thị thêm”, rồi “Vẫn giữ”; nếu SmartScreen cảnh báo, chọn “Thông tin thêm”, rồi “Vẫn chạy”",
-      "linux": "Ubuntu 24.04 trở lên, hoặc bản phân phối nào có glibc 2.39 trở lên (AppImage) · trên Ubuntu 24.04+ / Debian 13+ có thể dùng .deb",
+      "lead": "Ứng dụng máy tính chạy Vixi trên máy của bạn. Vixi có thể dùng tệp, terminal và trình duyệt, và chạy Claude Code hoặc Codex của bạn, chỉ trong các thư mục bạn cho phép.",
+      "mac": "macOS 13 trở lên · Apple silicon",
+      "windows": "Windows 10 trở lên (64-bit) · chưa được ký mã: nếu Edge chặn bản tải xuống, mở menu “…” và chọn “Giữ”, rồi “Hiển thị thêm”, rồi “Vẫn giữ”; nếu SmartScreen cảnh báo, chọn “Thông tin thêm”, rồi “Vẫn chạy”",
+      "linux": "x86_64 hoặc arm64 · AppImage: cấp quyền thực thi rồi chạy",
       "serverTitle": "Máy chủ không có màn hình (nâng cao)",
-      "installTitle": "Cài đặt bằng dòng lệnh (máy chủ Linux)",
-      "installLine": "Cài trình kết nối máy tính và liên kết với tài khoản của bạn.",
+      "installTitle": "Cài đặt bằng dòng lệnh (macOS, Linux, WSL)",
+      "installLine": "Cài công cụ dòng lệnh Vixi. Chạy trên máy chủ để Vixi luôn làm việc ở đó.",
       "copy": "Sao chép lệnh cài đặt",
-      "login": "Sau đó chạy <cmd>vixi-node login</cmd> trên máy chủ và nhập mã hiện ra ở <link>Thiết bị → Thêm máy tính</link>.",
+      "login": "Sau đó chạy <cmd>hermes setup</cmd> để chọn mô hình, và <cmd>hermes</cmd> để bắt đầu. Xem <link>Bắt đầu</link>.",
       "download": "Tải xuống",
       "debAlso": "Cũng có dạng .deb"
     },
@@ -9456,7 +9457,7 @@
     },
     "browser": {
       "title": "Trong trình duyệt của bạn",
-      "lead": "Để Vixi dùng các tab đang mở và các tài khoản bạn đã đăng nhập: đọc trang, bấm, gõ. Tạm dừng hoặc ngắt kết nối bất cứ lúc nào.",
+      "lead": "Vixi có thể điều khiển một trình duyệt thật thay bạn: đọc trang, bấm, gõ. Vixi cũng có thể dùng Chrome, Edge hoặc Brave của chính bạn, nơi bạn đã đăng nhập sẵn.",
       "chromeTitle": "Vixi AI for Chrome",
       "chromeDetail": "Chrome, Edge, Brave và Arc",
       "safariTitle": "Safari trên máy Mac",
@@ -9469,21 +9470,21 @@
     "og": {
       "eyebrow": "Giá",
       "title": "Bắt đầu miễn phí.\nNâng cấp khi bạn muốn.",
-      "subtitle": "Dùng miễn phí. Có cả gói cho nhóm."
+      "subtitle": "Miễn phí với khoá mô hình của riêng bạn. Vixi Cloud khi bạn cần."
     },
     "meta": {
       "title": "Giá",
-      "description": "Vixi dùng miễn phí. Plus và Pro thông minh hơn, mạnh hơn và bắt đầu với 1 tháng dùng thử miễn phí. Giá tính bằng đô la Canada. Vixi AI for Work tính theo người dùng bằng đô la Mỹ."
+      "description": "Các ứng dụng Vixi miễn phí với khoá mô hình của riêng bạn hoặc máy chủ của riêng bạn. Plus và Pro chạy Vixi Cloud cho bạn, đã gồm lượt dùng mô hình, và bắt đầu với 1 tháng dùng thử miễn phí. Giá tính bằng đô la Canada."
     },
     "title": "Giá đơn giản.",
-    "lead": "Bắt đầu miễn phí với Vixi riêng của bạn, luôn nhớ bạn. Gói trả phí bắt đầu với 1 tháng dùng thử miễn phí.",
+    "lead": "Bắt đầu miễn phí với khoá mô hình của riêng bạn hoặc máy chủ của riêng bạn. Plus và Pro chạy Vixi của bạn trên Vixi Cloud và bắt đầu với 1 tháng dùng thử miễn phí.",
     "always": {
       "title": "Luôn bao gồm.",
       "more": "Cách Vixi để bạn luôn nắm quyền",
       "items": [
         {
           "title": "Phê duyệt",
-          "body": "Tin nhắn gửi thay bạn và các khoản thanh toán luôn chờ bạn đồng ý."
+          "body": "Tin nhắn gửi thay bạn và các lệnh có rủi ro luôn chờ bạn đồng ý."
         },
         {
           "title": "Kho bảo mật",
@@ -9504,7 +9505,7 @@
         },
         {
           "q": "Huỷ được không?",
-          "a": "Có, bất cứ lúc nào trong Plan & billing. Gói của bạn vẫn hoạt động đến hết kỳ bạn đã trả, sau đó bạn được chuyển sang Free. Vixi, bộ nhớ của nó và các tệp của bạn đều được giữ lại."
+          "a": "Có, bất cứ lúc nào trong Plan & billing. Gói của bạn vẫn hoạt động đến hết kỳ bạn đã trả, sau đó bạn được chuyển sang Free. Bạn có thể xuất dữ liệu trước hoặc sau đó."
         },
         {
           "q": "Tôi có thể đổi gói không?",
@@ -9512,7 +9513,7 @@
         },
         {
           "q": "“Trí tuệ” nghĩa là gì?",
-          "a": "Là mức năng lực của AI đứng sau Vixi của bạn. Hằng ngày xử lý tốt các việc thường ngày. Thông minh hơn suy luận tốt hơn với các vấn đề khó. Mạnh nhất là mức mạnh nhất của chúng tôi, cho công việc lớn, nhiều bước."
+          "a": "Là mức năng lực của các mô hình đi kèm gói của bạn. Plus dùng mô hình thông minh hơn, còn Pro dùng mô hình mạnh nhất, cho công việc lớn, nhiều bước. Với Free, đó là mô hình bạn kết nối."
         },
         {
           "q": "Có hoàn tiền không?",
@@ -9524,7 +9525,7 @@
         },
         {
           "q": "Tôi có cần gói Claude hoặc ChatGPT không?",
-          "a": "Không. Vixi tự hoạt động được. Nếu muốn Vixi chạy Claude Code hoặc Codex của bạn cho việc lập trình, hãy kết nối gói đó. Nhà cung cấp sẽ tính phí bạn."
+          "a": "Không. Plus và Pro đã gồm lượt dùng mô hình, còn với Free bạn kết nối nhà cung cấp mô hình bạn thích. Nếu muốn Vixi chạy Claude Code hoặc Codex của bạn cho việc lập trình, hãy kết nối gói đó. Nhà cung cấp sẽ tính phí bạn."
         }
       ]
     },
@@ -9539,8 +9540,8 @@
       "billing": "{monthly} khi trả theo tháng",
       "billedYearly": "trả theo năm",
       "custom": "Báo giá riêng",
-      "pilot": "Bắt đầu dùng thử",
-      "talk": "Liên hệ bộ phận bán hàng",
+      "pilot": "Liên hệ với chúng tôi",
+      "talk": "Liên hệ với chúng tôi",
       "everythingIn": "Mọi thứ trong {plan}, thêm:",
       "plans": [
         {
@@ -9603,9 +9604,9 @@
       "fine": "Trả theo năm được tặng hai tháng. Các lượt chạy lỗi do phía chúng tôi không bao giờ bị tính phí.",
       "more": "Xem Vixi AI for Work làm được gì",
       "eyebrow": "Cho nhóm và công ty",
-      "talkSales": "Liên hệ bộ phận bán hàng",
-      "pilotAll": "Bắt đầu dùng thử",
-      "early": "Vixi AI for Work đang trong giai đoạn truy cập sớm. Các đợt chạy thử được thiết lập cùng đội ngũ của chúng tôi.",
+      "talkSales": "Liên hệ với chúng tôi",
+      "pilotAll": "Liên hệ với chúng tôi",
+      "early": "Vixi AI for Work chưa có sẵn. Hãy liên hệ với chúng tôi nếu bạn quan tâm.",
       "addons": {
         "title": "Tiện ích thêm",
         "name": "Tiện ích",
@@ -9653,7 +9654,7 @@
     "education": {
       "eyebrow": "Giáo dục",
       "title": "Các gói cho học sinh, giáo viên và nhà trường.",
-      "lead": "Bắt đầu miễn phí. Học sinh và giáo viên bắt đầu miễn phí, còn trường học thiết lập cùng đội ngũ của chúng tôi.",
+      "lead": "Các gói này chưa có sẵn. Chúng tôi sẽ thông báo tại đây.",
       "groups": {
         "individual": "Học sinh và giáo viên",
         "schools": "Trường và sở giáo dục"
@@ -9670,7 +9671,7 @@
             "Ôn tập và luyện tập không giới hạn",
             "Chế độ Socrates khi bạn cần gợi ý"
           ],
-          "cta": "Dùng Vixi"
+          "cta": "Liên hệ với chúng tôi"
         },
         "teachers": {
           "name": "Giáo viên",
@@ -9682,7 +9683,7 @@
             "Google Classroom và Canvas, bằng tài khoản của bạn",
             "Không giới hạn với gói trả phí"
           ],
-          "cta": "Dùng Vixi"
+          "cta": "Liên hệ với chúng tôi"
         },
         "school": {
           "name": "Trường học",
@@ -9729,8 +9730,8 @@
       "description": "Cách Vixi AI xử lý dữ liệu của bạn: các ứng dụng thu thập gì, những tính năng nào của điện thoại và máy tính đọc dữ liệu đó, ai khác xử lý nó, và cách xóa nó."
     },
     "title": "Chính sách quyền riêng tư",
-    "updated": "ngày 19 tháng 11 năm 2026",
-    "lede": "Vixi AI (“chúng tôi”) mang đến cho mỗi người một trợ lý AI riêng của chính họ, Vixi, trên web, iPhone, Android và Mac. Chính sách này áp dụng cho trang web Vixi AI, các ứng dụng Vixi AI và trình kết nối máy tính. Chính sách nêu rõ chúng tôi thu thập gì, vì sao, ai khác xử lý dữ liệu đó, và các lựa chọn của bạn.",
+    "updated": "ngày 6 tháng 12 năm 2026",
+    "lede": "Vixi AI (“chúng tôi”) mang đến cho mỗi người một trợ lý AI riêng của chính họ, Vixi, trên web, Mac, Windows, Linux, iPhone và Android. Chính sách này áp dụng cho trang web Vixi AI, các ứng dụng Vixi AI và Vixi Cloud. Chính sách nêu rõ chúng tôi thu thập gì, vì sao, ai khác xử lý dữ liệu đó, và các lựa chọn của bạn.",
     "sections": {
       "collect": {
         "title": "Chúng tôi thu thập gì",
@@ -9738,7 +9739,7 @@
           "<b>Dữ liệu tài khoản:</b> tên, địa chỉ email, mã băm mật khẩu (không bao giờ là chính mật khẩu) và phương thức đăng nhập của bạn.",
           "<b>Dữ liệu thiết bị:</b> tên và nền tảng của từng thiết bị đã đăng nhập, khóa thiết bị công khai của thiết bị đó, và thời điểm thiết bị được thấy lần gần nhất. Chúng tôi không thu thập mã định danh quảng cáo.",
           "<b>Dữ liệu Vixi của bạn:</b> cuộc trò chuyện, bộ nhớ, tệp, ảnh bạn đính kèm, lịch trình và cài đặt, được lưu bên trong instance riêng của bạn.",
-          "<b>Mã thông báo kết nối và thông tin xác thực đã lưu:</b> được lưu dưới dạng mã hóa trong kho bảo mật của bạn (xem bên dưới).",
+          "<b>Mã thông báo kết nối và thông tin xác thực đã lưu:</b> được lưu trong Vixi của bạn, không nằm trong các cuộc trò chuyện (xem bên dưới).",
           "<b>Báo cáo hỗ trợ:</b> khi bạn dùng Report a problem hoặc báo cáo một câu trả lời, nội dung bạn viết, mẫu thiết bị và phiên bản hệ điều hành của bạn, và ảnh chụp màn hình chỉ khi bạn đính kèm.",
           "<b>Dữ liệu vận hành:</b> trạng thái instance, nhật ký lỗi và sự cố, và số liệu sử dụng (token và yêu cầu, không bao giờ là nội dung cuộc trò chuyện) dùng để vận hành, bảo mật và tính phí dịch vụ."
         ]
@@ -9753,7 +9754,7 @@
           "<b>Camera và ảnh.</b> Camera được dùng để quét trang giấy hoặc mã QR và để đính kèm ảnh vào cuộc trò chuyện. Ứng dụng chỉ thấy những ảnh bạn chọn. Mọi thứ bạn đính kèm được lưu trong instance của bạn và được gửi đến nhà cung cấp mô hình AI nếu yêu cầu cần đến.",
           "<b>Micro và giọng nói.</b> Khi giữ quả cầu hoặc nút micro, ứng dụng chỉ nghe trong lúc bạn giữ. Trên iPhone, giọng nói được chuyển thành văn bản bằng tính năng nhận dạng giọng nói của Apple, ngay trên thiết bị của bạn nếu thiết bị hỗ trợ, nếu không thì do Apple xử lý. Trong trình duyệt web, tính năng đọc chính tả dùng dịch vụ giọng nói riêng của trình duyệt, do nhà sản xuất trình duyệt vận hành. Văn bản về những gì bạn nói được gửi đến Vixi.",
           "<b>Face ID, Touch ID và passkey.</b> Được dùng trên thiết bị của bạn để phê duyệt thanh toán và các hành động nhạy cảm. Chúng tôi không bao giờ nhận dữ liệu sinh trắc học của bạn.",
-          "<b>Sử dụng máy tính (Vixi AI cho Mac và trình kết nối máy tính).</b> Nếu bạn cài đặt và cấp quyền Accessibility và Screen Recording của macOS, Vixi có thể xem và thao tác các ứng dụng trên máy tính của bạn. Để làm vậy, Vixi đọc văn bản và bố cục hiển thị trên màn hình của các ứng dụng bạn đã cho phép, và có thể chụp ảnh màn hình các ứng dụng đó. Những dữ liệu này được gửi đến instance riêng của bạn và nhà cung cấp mô hình AI để Vixi quyết định bước tiếp theo. Tính năng chỉ hoạt động trong các ứng dụng nằm trong danh sách cho phép của bạn, hỏi trước khi thực hiện hành động nhạy cảm, từ chối nhập vào ô mật khẩu, dừng sau 8 giờ hoặc 30 phút không hoạt động, và bạn có thể dừng bất cứ lúc nào. Nhật ký hoạt động trên máy tính của bạn ghi lại những gì đã làm, không ghi hình ảnh. Đừng cho phép các ứng dụng hiển thị thông tin mà bạn không muốn gửi cho nhà cung cấp AI.",
+          "<b>Sử dụng máy tính (ứng dụng máy tính).</b> Nếu bạn cho phép, Vixi có thể xem và thao tác các ứng dụng trên máy tính của bạn. Để làm vậy, Vixi đọc nội dung hiển thị trên màn hình của các ứng dụng đó và có thể chụp ảnh màn hình; những dữ liệu này được gửi đến Vixi của bạn và nhà cung cấp mô hình AI để Vixi quyết định bước tiếp theo. Bạn có thể dừng bất cứ lúc nào. Đừng cho phép các ứng dụng hiển thị thông tin mà bạn không muốn gửi cho nhà cung cấp AI.",
           "<b>Tiện ích mở rộng trình duyệt.</b> Nếu bạn thêm Vixi AI for Chrome hoặc tính năng điều khiển Safari, Vixi chỉ dùng trình duyệt của bạn cho những việc bạn giao, và bạn có thể tạm dừng hoặc ngắt kết nối nó bất cứ lúc nào. Để tìm đúng thẻ, nó đọc tiêu đề và địa chỉ của các thẻ đang mở. Trong các thẻ nó đang làm việc, nó đọc văn bản và cấu trúc của trang, chụp ảnh màn hình và có thể đọc nhật ký console và mạng của trang, bộ nhớ của trang web, hộp thoại và các lượt tải xuống. Nếu bạn gõ hoặc nhấp trong một trong các thẻ đó, Vixi được biết là bạn đã làm vậy, nhưng không biết bạn đã gõ gì. Vixi AI for Chrome ẩn các trường mật khẩu và các giá trị trông giống bí mật trong những gì nó đọc (ảnh chụp màn hình vẫn hiện những gì có trên màn hình), không bao giờ đọc giá trị cookie và xóa tiêu đề đăng nhập cùng token khỏi nhật ký mạng. Những gì nó đọc, cùng tên của trình duyệt này, chỉ được gửi đến instance riêng tư của bạn và nhà cung cấp mô hình AI, để Vixi có thể làm điều bạn yêu cầu. Nó không có quyền truy cập lịch sử duyệt web của bạn và không làm gì khi đang tạm dừng."
         ]
       },
@@ -9766,17 +9767,17 @@
       "models": {
         "title": "Nhà cung cấp mô hình AI",
         "paragraphs": [
-          "Để trả lời bạn, Vixi gửi những phần của cuộc trò chuyện mà yêu cầu cần đến, cùng mọi thứ từ các tính năng nêu trên mà bạn đã yêu cầu nó dùng (ví dụ một sự kiện lịch, tên một liên hệ, vị trí của bạn, một bức ảnh hoặc một ảnh chụp màn hình), đến nhà cung cấp mô hình AI được cấu hình cho tài khoản của bạn: ví dụ Anthropic thông qua Amazon Web Services (Bedrock), hoặc tài khoản Claude Code hay Codex của chính bạn nếu bạn kết nối. Các nhà cung cấp này xử lý dữ liệu theo điều khoản riêng của họ và, theo các thỏa thuận của chúng tôi, không huấn luyện trên dữ liệu đó.",
+          "Để trả lời bạn, Vixi gửi những phần của cuộc trò chuyện mà yêu cầu cần đến, cùng mọi thứ từ các tính năng nêu trên mà bạn đã yêu cầu nó dùng (ví dụ một sự kiện lịch, tên một liên hệ, vị trí của bạn, một bức ảnh hoặc một ảnh chụp màn hình), đến nhà cung cấp mô hình AI mà Vixi của bạn dùng. Trên Vixi Cloud, các yêu cầu đi qua proxy mô hình của chúng tôi đến nhà cung cấp (ví dụ Anthropic), và proxy chỉ ghi lại số token để tính vào hạn mức của bạn, không ghi nội dung. Nếu bạn dùng khoá API của riêng mình hoặc kết nối tài khoản Claude Code hay Codex của chính bạn, các yêu cầu đó được gửi đến nhà cung cấp tương ứng dưới tài khoản của bạn. Các nhà cung cấp xử lý dữ liệu theo điều khoản riêng của họ.",
           "Câu trả lời của AI có thể sai, lỗi thời hoặc không phù hợp. Đừng dựa vào chúng để đưa ra các quyết định về y tế, pháp lý, tài chính hoặc an toàn."
         ]
       },
       "sharing": {
         "title": "Ai khác xử lý dữ liệu của bạn",
         "items": [
-          "<b>Lưu trữ đám mây:</b> Hetzner Online GmbH vận hành máy chủ của chúng tôi và instance của bạn.",
+          "<b>Lưu trữ đám mây:</b> Hetzner Online GmbH vận hành máy chủ của chúng tôi và instance của bạn, và Cloudflare lưu các bản sao lưu đã mã hóa (R2).",
           "<b>Nhà cung cấp mô hình AI:</b> như mô tả ở trên.",
           "<b>Stripe:</b> thanh toán và gói đăng ký (xem phần Thanh toán).",
-          "<b>Apple và Google:</b> cửa hàng ứng dụng, tính năng nhận dạng giọng nói trên thiết bị khi có dùng, và đăng nhập nếu bạn chọn Google.",
+          "<b>Apple và Google:</b> cửa hàng ứng dụng, tính năng nhận dạng giọng nói trên thiết bị khi có dùng, và đăng nhập nếu bạn chọn Google hoặc Apple.",
           "<b>Các dịch vụ bạn kết nối</b> (ví dụ Gmail, Lịch Google, Slack, GitHub): Vixi gửi cho họ những gì bạn yêu cầu, theo điều khoản của họ.",
           "<b>Cơ quan có thẩm quyền</b>, chỉ khi pháp luật yêu cầu."
         ]
@@ -9784,14 +9785,14 @@
       "vault": {
         "title": "Kho bảo mật và bí mật",
         "paragraphs": [
-          "Mật khẩu, khóa API và mã thông báo OAuth bạn đưa cho Vixi được lưu vào một kho bảo mật được mã hóa (AES-256-GCM với khóa dữ liệu riêng cho từng người dùng). Chúng chỉ được giải mã bên trong instance của chính bạn khi cần, mọi lần sử dụng đều được kiểm toán, và chúng không bao giờ được hiển thị cho mô hình AI. Thẻ thanh toán được lưu tại bộ xử lý thanh toán của chúng tôi, Stripe; chúng tôi chỉ giữ mã tham chiếu của Stripe đến thẻ cùng thương hiệu, bốn chữ số cuối và ngày hết hạn của thẻ."
+          "Mật khẩu bạn lưu cho các trang web được đưa vào một kho bảo mật được mã hóa trên máy chạy Vixi của bạn và không bao giờ được hiển thị cho mô hình AI. Khóa API và mã thông báo kết nối được lưu trong cấu hình Vixi của bạn trên máy đó, không nằm trong các cuộc trò chuyện. Thẻ thanh toán được lưu tại bộ xử lý thanh toán của chúng tôi, Stripe; chúng tôi chỉ giữ mã tham chiếu của Stripe đến thẻ cùng thương hiệu, bốn chữ số cuối và ngày hết hạn của thẻ."
         ]
       },
       "payments": {
         "title": "Thanh toán",
         "paragraphs": [
           "Thẻ và ví được bộ xử lý thanh toán của chúng tôi, Stripe, lưu và tính phí. Bạn chỉ nhập thông tin thẻ vào các ô bảo mật của Stripe (hoặc Apple Pay / Google Pay); thông tin đó đi thẳng đến Stripe và không bao giờ đến máy chủ của chúng tôi, instance của bạn, mô hình AI, nhật ký hay công cụ phân tích của chúng tôi. Chúng tôi chỉ giữ những gì cần để hiển thị và sử dụng các phương thức bạn đã lưu: một mã tham chiếu Stripe, thương hiệu, bốn chữ số cuối, tháng và năm hết hạn, loại ví và dấu vân tay thẻ dùng để phát hiện bản trùng lặp.",
-          "Vixi chỉ có thể thanh toán sau khi bạn phê duyệt đúng khoản thanh toán đó (người bán, mặt hàng, số tiền, loại tiền tệ và thẻ) trên thiết bị của bạn bằng passkey, Face ID hoặc vân tay, trong giới hạn theo từng lần mua và giới hạn hằng tháng do bạn đặt. Với mỗi khoản thanh toán, chúng tôi giữ yêu cầu, sự phê duyệt của bạn (thiết bị hay passkey nào đã phê duyệt, không bao giờ là dữ liệu sinh trắc học của bạn), trạng thái, số tiền, các khoản hoàn tiền, liên kết biên lai và nhật ký kiểm toán. Stripe cũng xử lý dữ liệu này theo chính sách quyền riêng tư của riêng họ, bao gồm cho mục đích phòng chống gian lận. Hồ sơ thanh toán và kiểm toán được giữ trong thời gian pháp luật về lưu giữ hồ sơ tài chính yêu cầu (tại Canada, thường là sáu năm), kể cả khi bạn xóa tài khoản; mọi thứ khác tuân theo các quy tắc lưu giữ bên dưới."
+          "Hiện Vixi chưa thể mua hàng hay thanh toán thay bạn. Nếu chúng tôi bổ sung tính năng đó, chúng tôi sẽ cập nhật chính sách này trước khi tính năng ra mắt."
         ]
       },
       "billing": {
@@ -9806,8 +9807,8 @@
         "title": "Lưu giữ và xóa dữ liệu",
         "paragraphs": [
           "Dữ liệu tài khoản của bạn được giữ trong khi tài khoản còn hoạt động. Nhật ký hoạt động của tài khoản được giữ 400 ngày và lịch sử sử dụng (AI đã dùng những gì, phục vụ việc tính phí và hạn mức) được giữ 800 ngày, sau đó bị xóa. Hồ sơ thanh toán và hóa đơn được giữ trong thời gian luật thuế và kế toán yêu cầu (sáu năm ở Canada; thời hạn khác nhau theo quốc gia), còn hồ sơ bảo mật (như việc xóa tài khoản và đăng nhập bằng Google) được giữ khi còn cần để bảo vệ tài khoản. Bản sao lưu instance được giữ tối đa 30 ngày. Bạn có thể xóa thông tin xác thực đã lưu, kết nối, tệp và cuộc trò chuyện bất cứ lúc nào trong ứng dụng.",
-          "<b>Để xóa tài khoản:</b> mở Settings, chọn Delete account và xác nhận bằng cách nhập email tài khoản của bạn. Nếu ứng dụng cho biết hiện chưa thể xóa từ trong ứng dụng, hoặc bạn không đăng nhập được, hãy gửi email đến support@tavix.dev từ email tài khoản của bạn và chúng tôi sẽ xóa tài khoản. Sau đó chúng tôi xóa instance, kho bảo mật, tệp và bản sao lưu của bạn trong vòng 30 ngày, và hủy mọi gói trả phí để gói không gia hạn. Chúng tôi giữ hồ sơ thanh toán và hóa đơn, cùng bản ghi dùng thử miễn phí, như mô tả ở trên.",
-          "Dữ liệu cục bộ trên thiết bị của bạn (ví dụ nhật ký hoạt động của trình kết nối máy tính) được xóa khi bạn gỡ cài đặt ứng dụng hoặc trình kết nối."
+          "<b>Để xóa tài khoản:</b> đăng nhập tại app.tavix.dev, mở Account, trong mục Delete account chọn Delete my account, rồi mở liên kết xác nhận chúng tôi gửi qua email. Nếu bạn không đăng nhập được, hãy gửi email đến support@tavix.dev từ email tài khoản của bạn và chúng tôi sẽ xóa tài khoản. Sau đó chúng tôi xóa instance, kho bảo mật, tệp và bản sao lưu của bạn trong vòng 30 ngày, và hủy mọi gói trả phí để gói không gia hạn. Chúng tôi giữ hồ sơ thanh toán và hóa đơn, cùng bản ghi dùng thử miễn phí, như mô tả ở trên.",
+          "Dữ liệu cục bộ trên thiết bị của bạn (ví dụ dữ liệu của một Vixi chạy trong ứng dụng máy tính) do bạn tự xóa, và việc gỡ cài đặt một ứng dụng sẽ xóa dữ liệu cục bộ của ứng dụng đó."
         ]
       },
       "security": {
@@ -9819,14 +9820,14 @@
       "rights": {
         "title": "Quyền của bạn",
         "paragraphs": [
-          "Tùy nơi bạn sống (ví dụ theo GDPR hoặc PIPEDA), bạn có thể có quyền truy cập, chỉnh sửa, xuất hoặc xóa dữ liệu của mình, và quyền phản đối một số hoạt động xử lý. Bạn có thể tự tải xuống toàn bộ dữ liệu trong Cài đặt > Quyền riêng tư và trợ giúp > Tải xuống dữ liệu của bạn, và xóa tài khoản ngay tại đó. Với các yêu cầu khác, hãy gửi email đến support@tavix.dev. Chúng tôi có thể cần xác nhận đó là bạn, và chúng tôi trả lời trong vòng 30 ngày."
+          "Tùy nơi bạn sống (ví dụ theo GDPR hoặc PIPEDA), bạn có thể có quyền truy cập, chỉnh sửa, xuất hoặc xóa dữ liệu của mình, và quyền phản đối một số hoạt động xử lý. Bạn có thể tự tải xuống dữ liệu tài khoản và xóa tài khoản tại app.tavix.dev, và xuất cuộc trò chuyện, bộ nhớ và tệp từ Vixi của bạn. Với các yêu cầu khác, hãy gửi email đến support@tavix.dev. Chúng tôi có thể cần xác nhận đó là bạn, và chúng tôi trả lời trong vòng 30 ngày."
         ]
       },
       "children": {
         "title": "Trẻ em và độ tuổi",
         "paragraphs": [
           "Vixi AI dành cho người từ 16 tuổi trở lên. Khi tạo tài khoản, bạn xác nhận mình ít nhất 16 tuổi. Chúng tôi không cố ý thu thập dữ liệu cá nhân từ bất kỳ ai dưới 16 tuổi thông qua tài khoản cá nhân; nếu bạn cho rằng một trẻ em có tài khoản, hãy gửi email đến support@tavix.dev và chúng tôi sẽ xóa tài khoản đó.",
-          "Ngoại lệ duy nhất là triển khai Vixi AI for Education tại trường học do nhà trường thiết lập cùng đội ngũ của chúng tôi. Học sinh dưới 13 tuổi chỉ có thể dùng Vixi AI theo cách này, với sự đồng ý của nhà trường và bộ lọc nội dung luôn bật. Trong một triển khai tại trường học, nhà trường kiểm soát hồ sơ học sinh: chúng tôi chỉ dùng chúng để cung cấp Vixi AI cho nhà trường, chỉ lấy mức tối thiểu cần thiết từ hệ thống học tập của nhà trường, và xuất hoặc xóa chúng khi nhà trường yêu cầu. Học sinh không thể tự đăng ký vào một triển khai tại trường học trong các ứng dụng. Vixi AI không được thiết kế cho danh mục Kids và chúng tôi không tiếp thị nó đến trẻ em."
+          "Vixi AI không được thiết kế cho trẻ em dưới 13 tuổi, và chúng tôi không tiếp thị nó đến trẻ em."
         ]
       },
       "changes": {
@@ -9854,25 +9855,25 @@
       "description": "Điều khoản khi dùng Vixi AI, trợ lý AI của bạn, gồm độ tuổi, nội dung do AI tạo, việc sử dụng được chấp nhận, các gói, dùng thử miễn phí, gia hạn và hủy."
     },
     "title": "Điều khoản dịch vụ",
-    "updated": "ngày 19 tháng 10 năm 2026",
+    "updated": "ngày 6 tháng 12 năm 2026",
     "lede": "Các điều khoản này điều chỉnh việc bạn sử dụng Vixi AI và trợ lý của nó, Vixi. Khi tạo tài khoản, bạn đồng ý với các điều khoản này.",
     "sections": {
       "beta": {
         "title": "1. Dịch vụ",
         "paragraphs": [
-          "Vixi AI đang ở giai đoạn beta công khai. Các tính năng có thể thay đổi, hỏng hoặc bị gỡ bỏ, và dịch vụ có lúc có thể không khả dụng. Dịch vụ được cung cấp “nguyên trạng”, không có bảo đảm dưới bất kỳ hình thức nào, trong phạm vi pháp luật cho phép."
+          "Vixi AI đang ở giai đoạn beta công khai. Các tính năng có thể thay đổi, hỏng hoặc bị gỡ bỏ, và dịch vụ có lúc có thể không khả dụng. Dịch vụ được cung cấp “nguyên trạng”, không có bảo đảm dưới bất kỳ hình thức nào, trong phạm vi pháp luật cho phép. Vixi dựa trên Hermes Agent của Nous Research và là mã nguồn mở theo giấy phép MIT; việc bạn sử dụng mã nguồn chịu sự điều chỉnh của giấy phép đó, không phải các điều khoản này."
         ]
       },
       "account": {
         "title": "2. Tài khoản của bạn",
         "paragraphs": [
-          "Bạn phải từ 16 tuổi trở lên và cung cấp thông tin chính xác; khi tạo tài khoản, bạn xác nhận điều đó. Các triển khai tại trường học của Vixi AI for Education, do nhà trường thiết lập cùng đội ngũ của chúng tôi, là ngoại lệ duy nhất và được điều chỉnh bởi thỏa thuận giữa nhà trường và chúng tôi. Bạn chịu trách nhiệm về hoạt động trên tài khoản và các thiết bị của mình. Hãy thu hồi mọi thiết bị bị mất từ màn hình Devices."
+          "Bạn phải từ 16 tuổi trở lên và cung cấp thông tin chính xác; khi tạo tài khoản, bạn xác nhận điều đó. Bạn chịu trách nhiệm về hoạt động trên tài khoản và các thiết bị của mình. Hãy đăng xuất mọi thiết bị bị mất tại app.tavix.dev."
         ]
       },
       "acts": {
         "title": "3. Vixi hành động thay bạn",
         "paragraphs": [
-          "Vixi thực hiện các hành động bạn yêu cầu, trong các tài khoản bạn kết nối và, nếu bạn cài đặt trình kết nối máy tính và cho phép, trên máy tính của bạn. Bạn vẫn chịu trách nhiệm về những hành động đó. Các chế độ phê duyệt (Thủ công, Thông minh và Tự động) cho phép bạn quyết định Vixi được làm gì mà không cần hỏi; thanh toán luôn cần sự phê duyệt có chữ ký của bạn trong hạn mức bạn đặt."
+          "Vixi thực hiện các hành động bạn yêu cầu: trong các tài khoản bạn kết nối, trên web, và trên máy tính của bạn nếu bạn cho phép. Bạn vẫn chịu trách nhiệm về những hành động đó. Các chế độ phê duyệt (Thủ công, Thông minh và Tắt) cho phép bạn quyết định khi nào Vixi phải hỏi trước một bước có rủi ro."
         ]
       },
       "ai": {
@@ -9885,7 +9886,7 @@
       "payments": {
         "title": "3b. Thanh toán",
         "paragraphs": [
-          "Khi Vixi cần thanh toán cho một thứ gì đó, nó hỏi bạn bằng một thẻ thanh toán hiển thị người bán, các mặt hàng, tổng tiền và thẻ sẽ được dùng. Sẽ không có khoản nào bị tính phí trừ khi bạn phê duyệt đúng yêu cầu đó trên thiết bị của mình (passkey, Face ID hoặc vân tay), trong hạn mức của bạn. Ngân hàng của bạn có thể yêu cầu bạn xác nhận (3-D Secure). Thẻ trước tiên được ủy quyền và chỉ bị tính phí khi giao dịch mua được thực hiện, với số tiền không vượt quá số bạn đã phê duyệt; các ủy quyền không dùng đến sẽ được giải phóng. Bạn có thể xem mọi khoản thanh toán, biên lai và các khoản hoàn tiền của nó trong ứng dụng. Nếu giá cuối cùng cao hơn mức bạn đã phê duyệt, Vixi phải hỏi lại bạn. Trong giai đoạn beta, thanh toán chạy ở chế độ thử nghiệm và không có tiền thật được chuyển; trước khi bật thanh toán thật, chúng tôi sẽ cập nhật các điều khoản này, bao gồm ai là người bán chính thức (merchant of record) và cách xử lý tranh chấp."
+          "Hiện Vixi chưa thể mua hàng hay thanh toán thay bạn. Nếu chúng tôi bổ sung tính năng đó, chúng tôi sẽ cập nhật các điều khoản này trước khi tính năng ra mắt."
         ]
       },
       "use": {
@@ -9928,7 +9929,7 @@
       "ending": {
         "title": "9. Chấm dứt",
         "paragraphs": [
-          "Bạn có thể xóa tài khoản bất cứ lúc nào từ Settings > Delete account, hoặc bằng cách gửi email đến support@tavix.dev từ email tài khoản của bạn (hãy hủy mọi gói trả phí trước để gói không gia hạn; việc xóa cũng hủy gói). Những gì chúng tôi giữ lại sau khi xóa được mô tả trong Chính sách quyền riêng tư. Chúng tôi có thể ngừng cung cấp Vixi AI hoặc chấm dứt quyền truy cập của bạn với thông báo hợp lý, và sẽ cho phép bạn xuất dữ liệu của mình khi có thể."
+          "Bạn có thể xóa tài khoản bất cứ lúc nào tại app.tavix.dev (Account > Delete account), hoặc bằng cách gửi email đến support@tavix.dev từ email tài khoản của bạn (hãy hủy mọi gói trả phí trước để gói không gia hạn; việc xóa cũng hủy gói). Những gì chúng tôi giữ lại sau khi xóa được mô tả trong Chính sách quyền riêng tư. Chúng tôi có thể ngừng cung cấp Vixi AI hoặc chấm dứt quyền truy cập của bạn với thông báo hợp lý, và sẽ cho phép bạn xuất dữ liệu của mình khi có thể."
         ]
       },
       "changes": {
@@ -9946,7 +9947,7 @@
       "service": {
         "title": "1. Dịch vụ",
         "paragraphs": [
-          "Vixi AI đang ở giai đoạn beta công khai. Các tính năng có thể thay đổi, hỏng hoặc bị gỡ bỏ, và dịch vụ có lúc có thể không khả dụng. Dịch vụ được cung cấp “nguyên trạng”, không có bảo đảm dưới bất kỳ hình thức nào, trong phạm vi pháp luật cho phép."
+          "Vixi AI đang ở giai đoạn beta công khai. Các tính năng có thể thay đổi, hỏng hoặc bị gỡ bỏ, và dịch vụ có lúc có thể không khả dụng. Dịch vụ được cung cấp “nguyên trạng”, không có bảo đảm dưới bất kỳ hình thức nào, trong phạm vi pháp luật cho phép. Vixi dựa trên Hermes Agent của Nous Research và là mã nguồn mở theo giấy phép MIT; việc bạn sử dụng mã nguồn chịu sự điều chỉnh của giấy phép đó, không phải các điều khoản này."
         ]
       }
     }
@@ -9976,11 +9977,11 @@
         },
         "api": {
           "name": "Đăng nhập & tài khoản",
-          "service": "Control API"
+          "service": "Tài khoản"
         },
         "edge": {
-          "name": "Chat & giọng nói",
-          "service": "Edge (thời gian thực + chat)"
+          "name": "Mô hình",
+          "service": "Proxy mô hình"
         }
       },
       "up": "Hoạt động",
@@ -11322,7 +11323,7 @@
       "token": "Dán token",
       "vault": "Lưu vào kho bảo mật",
       "device": "Thêm thẻ trong Settings",
-      "pair": "Ghép nối máy tính",
+      "pair": "Cài ứng dụng máy tính",
       "none": "Có sẵn",
       "soon": "Sắp ra mắt"
     },
@@ -11421,7 +11422,7 @@
       },
       "duffel": {
         "can": [
-          "Tìm chuyến bay và đặt chuyến bạn chọn, sau khi bạn duyệt.",
+          "Sắp ra mắt: tìm chuyến bay và đặt chuyến bạn chọn, sau khi bạn duyệt.",
           "Giá vé từ hàng trăm hãng bay"
         ],
         "connectNote": "Khách sạn và nhà hàng sắp ra mắt.",
@@ -11429,7 +11430,7 @@
       },
       "phone": {
         "can": [
-          "Nói hoặc gõ với Vixi, và duyệt thanh toán cùng các thao tác.",
+          "Nói hoặc gõ với Vixi, và duyệt các thao tác của Vixi.",
           "Nhờ từ điện thoại, Vixi làm trên máy tính"
         ],
         "connectLabel": "Tải ứng dụng và đăng nhập",
@@ -11440,7 +11441,7 @@
           "Tìm, sắp xếp và gửi tệp trong các thư mục bạn cho phép.",
           "\"Gửi tệp đó trên Mac của mình sang điện thoại\""
         ],
-        "connectNote": "Qua trình kết nối máy tính.",
+        "connectNote": "Qua ứng dụng máy tính.",
         "keywords": "computer mac pc folders máy tính thư mục tệp"
       },
       "terminal": {
@@ -11448,7 +11449,7 @@
           "Chạy lệnh và test trên máy tính của bạn, và hỏi trước các lệnh có rủi ro.",
           "Bắt đầu một bản build từ điện thoại"
         ],
-        "connectNote": "Qua trình kết nối máy tính.",
+        "connectNote": "Qua ứng dụng máy tính.",
         "keywords": "computer shell command line máy tính lệnh"
       },
       "browser": {
@@ -11456,7 +11457,7 @@
           "Dùng trình duyệt của chính bạn, đăng nhập bằng tài khoản của bạn, cho các trang không có ứng dụng.",
           "Điền biểu mẫu, so sánh giá"
         ],
-        "connectNote": "Qua trình kết nối máy tính.",
+        "connectNote": "Qua ứng dụng máy tính.",
         "keywords": "computer chrome web sites trình duyệt trang web"
       },
       "spotify": {
@@ -11469,7 +11470,7 @@
       },
       "cards": {
         "can": [
-          "Chỉ thanh toán sau khi bạn duyệt bằng Face ID hoặc vân tay, trong hạn mức của bạn.",
+          "Sắp ra mắt: chỉ thanh toán sau khi bạn duyệt bằng Face ID hoặc vân tay, trong hạn mức của bạn.",
           "Xem mọi khoản thanh toán"
         ],
         "keywords": "pay card money mandate thanh toán thẻ tiền",
@@ -11491,7 +11492,7 @@
       },
       "shopify": {
         "can": [
-          "Quản lý cửa hàng của bạn ngay trong chat: sản phẩm, đơn hàng, giá, giảm giá và tồn kho. Bạn chọn việc nào cần hỏi trước, và mọi thay đổi đều được ghi lại.",
+          "Sắp ra mắt: quản lý cửa hàng của bạn ngay trong chat: sản phẩm, đơn hàng, giá, giảm giá và tồn kho. Bạn chọn việc nào cần hỏi trước, và mọi thay đổi đều được ghi lại.",
           "Khôi phục một thay đổi đã ghi, hoặc kết nối Claude Code hay Codex của riêng bạn để làm mã giao diện và ứng dụng"
         ],
         "connectLabel": "Nhập địa chỉ cửa hàng của bạn",
@@ -11547,17 +11548,17 @@
       "apps": "{count, plural, one {# ứng dụng} other {# ứng dụng}}",
       "empty": {
         "title": "Chưa có ứng dụng nào tên đó.",
-        "body": "Vixi vẫn dùng được trang web đó trong trình duyệt của bạn, với trình kết nối máy tính.",
+        "body": "Vixi vẫn dùng được trang web đó trong một trình duyệt thật.",
         "all": "Hiện tất cả ứng dụng"
       }
     },
     "meta": {
       "title": "Tích hợp",
-      "description": "Mọi thứ Vixi kết nối được: Claude Code, Codex, GitHub, Slack, WhatsApp, Google, Shopify, CRM của bạn, chuyến bay và máy tính của bạn. Một Vixi trên mọi thiết bị, cùng một bộ nhớ."
+      "description": "Mọi thứ Vixi kết nối được: Claude Code, Codex, GitHub, Slack, WhatsApp, Telegram, Google, máy chủ MCP và máy tính của bạn. Một Vixi trên mọi thiết bị, cùng một bộ nhớ."
     },
     "hero": {
       "title": "Mọi ứng dụng của bạn, cùng nhau.",
-      "lead": "Một Vixi cho mọi ứng dụng của bạn, từ Slack và GitHub đến Shopify và CRM.",
+      "lead": "Một Vixi cho mọi ứng dụng của bạn, từ Slack và GitHub đến Telegram và mọi máy chủ MCP.",
       "live": "{count} đã có hôm nay",
       "soon": "{count} sắp có",
       "anySite": "Mọi trang web, trong trình duyệt của bạn"
@@ -11582,8 +11583,8 @@
     },
     "browserFallback": {
       "title": "Không có ứng dụng? Vixi dùng trình duyệt của bạn.",
-      "body": "Với trình kết nối máy tính, Vixi mở các trang web trong trình duyệt của chính bạn, nơi bạn đã đăng nhập sẵn. Vixi có thể tìm một trang, điền biểu mẫu hoặc so sánh giá. Chậm hơn dùng ứng dụng và hỏi trước khi gửi.",
-      "cta": "Tải trình kết nối máy tính",
+      "body": "Vixi có thể mở các trang web trong một trình duyệt thật, hoặc trong trình duyệt của chính bạn, nơi bạn đã đăng nhập sẵn. Vixi có thể tìm một trang, điền biểu mẫu hoặc so sánh giá. Chậm hơn dùng ứng dụng và hỏi trước khi gửi.",
+      "cta": "Tải ứng dụng máy tính",
       "alt": "Vixi ló đầu nhìn qua mép"
     },
     "cta": {
@@ -11621,9 +11622,9 @@
       "title": "Vixi làm được gì.",
       "lead": "Mười việc, trình bày từng bước.",
       "pick": "Chọn một.",
-      "pickLead": "Mười việc dùng được ngay hôm nay.",
+      "pickLead": "Phần lớn dùng được ngay hôm nay.",
       "next": "Sắp tới",
-      "nextList": "Khách sạn, nhà hàng, đặt xe và thanh toán hoá đơn.",
+      "nextList": "Thanh toán, đặt vé du lịch và thanh toán khi mua sắm.",
       "nextLink": "Xem những gì sắp có",
       "ctaTitle": "Bắt đầu với một việc."
     },
@@ -11646,7 +11647,7 @@
       "related": "Tính năng liên quan.",
       "allFeatures": "Tất cả tính năng",
       "soonTitle": "Dùng sớm nhất.",
-      "soonLead": "{feature} sắp ra mắt. Tham gia beta để dùng sớm nhất.",
+      "soonLead": "{feature} sắp ra mắt. Dùng Vixi ngay bây giờ và bạn sẽ có tính năng này khi nó ra mắt.",
       "today": "Hiện tại Vixi làm được gì"
     },
     "og": {
@@ -11666,7 +11667,7 @@
     "quote": "“{text}”",
     "features": {
       "title": "Vixi làm gì cho bạn.",
-      "lead": "Tất cả những điều này đều dùng được hôm nay. Vixi hỏi trước khi gửi thay bạn hoặc thanh toán.",
+      "lead": "Vixi hỏi trước khi gửi thay bạn hoặc làm việc gì có rủi ro.",
       "exampleSr": "Ví dụ: ",
       "seeHow": "Xem cách làm"
     },
@@ -11674,33 +11675,33 @@
     "related": "Những việc khác Vixi làm.",
     "allUseCases": "Tất cả ví dụ",
     "faq": "Câu hỏi thường gặp.",
-    "ctaLead": "Dùng miễn phí trên web và Android.",
+    "ctaLead": "Dùng miễn phí trên Mac, Windows, Linux, Android và web.",
     "othersLabel": "Vixi cho những người khác",
     "alsoFor": "Vixi cũng dành cho"
   },
   "security": {
     "meta": {
       "title": "Bảo mật & quyền riêng tư",
-      "description": "Cách Vixi xin bạn duyệt trước khi nhắn tin thay bạn hoặc thanh toán, cách các chế độ phê duyệt bao quát những bước rủi ro khác, cách thanh toán được duyệt bằng Face ID, vân tay hoặc passkey, cách kho bảo mật giữ mật khẩu khỏi mô hình AI, và cách bạn xem, sửa và xoá những gì Vixi nhớ."
+      "description": "Cách Vixi xin bạn duyệt trước khi nhắn tin thay bạn hoặc chạy lệnh có rủi ro, cách các chế độ phê duyệt hoạt động, cách kho bảo mật giữ mật khẩu khỏi mô hình AI, và cách bạn xem, sửa và xoá những gì Vixi nhớ."
     },
     "og": {
       "eyebrow": "Bảo mật & quyền riêng tư",
       "title": "Vixi hỏi trước\nnhững bước quan trọng.",
-      "subtitle": "Tin nhắn thay bạn và thanh toán cần bạn đồng ý, trừ khi bạn cho phép."
+      "subtitle": "Tin nhắn thay bạn và lệnh có rủi ro cần bạn đồng ý, trừ khi bạn cho phép."
     },
     "hero": {
       "eyebrow": "Bảo mật & quyền riêng tư",
       "title": "Vixi hỏi trước những bước quan trọng.",
-      "lead": "Mặc định, Vixi hỏi trước khi gửi thay bạn hoặc thanh toán. Bạn chọn tần suất hỏi cho những việc còn lại và những gì Vixi được tự làm."
+      "lead": "Mặc định, Vixi hỏi trước khi gửi thay bạn hoặc chạy lệnh có rủi ro. Bạn chọn tần suất hỏi cho những việc còn lại và những gì Vixi được tự làm."
     },
     "pillars": {
       "approvals": {
         "title": "Phê duyệt",
-        "body": "Luôn có trước tin nhắn thay bạn và thanh toán."
+        "body": "Trước tin nhắn thay bạn và lệnh có rủi ro."
       },
       "payments": {
         "title": "Phê duyệt thanh toán",
-        "body": "Face ID, vân tay hoặc passkey, cho một người bán và một số tiền."
+        "body": "Sắp ra mắt. Face ID hoặc vân tay, cho một người bán và một số tiền."
       },
       "vault": {
         "title": "Kho bảo mật",
@@ -11713,9 +11714,9 @@
     },
     "approvals": {
       "title": "Thẻ phê duyệt cho thấy điều sắp xảy ra.",
-      "body": "Trước khi Vixi gửi tin nhắn thay bạn hoặc thanh toán, Vixi dừng lại và hiện một thẻ phê duyệt ghi chính xác Vixi sẽ làm gì. Tuỳ chế độ phê duyệt của bạn, Vixi cũng làm vậy trước khi xoá tệp hay chạy một lệnh có rủi ro. Bạn duyệt, hoặc từ chối.",
+      "body": "Trước khi Vixi gửi tin nhắn thay bạn, Vixi dừng lại và hiện một thẻ phê duyệt ghi chính xác Vixi sẽ làm gì. Tuỳ chế độ phê duyệt của bạn, Vixi cũng làm vậy trước khi xoá tệp hay chạy một lệnh có rủi ro. Bạn duyệt, hoặc từ chối.",
       "checks": [
-        "Thẻ hiện bản nháp và người nhận, hoặc nơi bán và số tiền",
+        "Thẻ hiện bản nháp và người nhận, hoặc lệnh Vixi muốn chạy",
         "Thẻ hiện trên mọi thiết bị bạn đã đăng nhập",
         "Nhấn Stop để dừng bất kỳ tác vụ nào, lúc nào cũng được"
       ]
@@ -11731,14 +11732,14 @@
         "body": "Một AI kiểm tra an toàn xem xét từng thao tác rủi ro trước. Thao tác rõ ràng an toàn được làm luôn. Với phần còn lại, Vixi hỏi bạn."
       },
       "auto": {
-        "name": "Tự động",
-        "body": "Vixi làm việc mà không hỏi bạn, kể cả với thao tác rủi ro. Tắt trong Cài đặt → Chế độ tự động những gì nó vẫn phải hỏi."
+        "name": "Tắt",
+        "body": "Không hỏi: Vixi làm việc mà không hỏi bạn, kể cả với thao tác rủi ro. Chỉ dùng cho một Vixi bạn tin tưởng, trong môi trường tách biệt."
       },
-      "note": "Ở mọi chế độ, gửi tin nhắn thay bạn, tải tệp lên, thanh toán và thay đổi cài đặt bảo mật vẫn luôn hỏi trước. Chọn chế độ trong Settings, hoặc đổi riêng cho một cuộc chat."
+      "note": "Ở mọi chế độ, một số thao tác luôn bị từ chối, chẳng hạn như xoá sạch ổ đĩa. Chọn chế độ trong Settings."
     },
     "payments": {
       "title": "Bạn duyệt mọi khoản thanh toán, một lần.",
-      "body": "Khi một tác vụ cần thanh toán, Vixi hiện nơi bán, thứ bạn mua và tổng tiền. Bạn duyệt bằng Face ID hoặc vân tay trong ứng dụng, hoặc passkey trên web. Việc đó ký một phê duyệt cho đúng nơi bán và số tiền đó. Chỉ dùng một lần, và phải nằm trong hạn mức chi tiêu của bạn.",
+      "body": "Thanh toán sắp ra mắt. Khi một tác vụ cần thanh toán, Vixi sẽ hiện nơi bán, thứ bạn mua và tổng tiền, và bạn duyệt bằng Face ID hoặc vân tay trong ứng dụng. Phê duyệt của bạn chỉ dành cho đúng nơi bán và số tiền đó, chỉ dùng một lần, và phải nằm trong hạn mức chi tiêu của bạn.",
       "checks": [
         "Hạn mức mỗi lần và hạn mức hằng tháng, đặt trong Settings",
         "Nếu giá thay đổi, Vixi dừng lại và hỏi lại",
@@ -11747,11 +11748,11 @@
     },
     "vault": {
       "title": "Mật khẩu vào kho bảo mật của bạn.",
-      "body": "Khi Vixi cần mật khẩu, khoá API hoặc token đăng nhập, Vixi hiện một biểu mẫu bảo mật. Những gì bạn gõ được lưu mã hoá trong kho bảo mật, với một khoá chỉ dành cho tài khoản của bạn. Vixi điền vào trang web khi tác vụ cần, và mỗi lần dùng đều được ghi lại. Nó không bao giờ hiện trong chat hay đến được mô hình AI.",
+      "body": "Khi Vixi cần mật khẩu để đăng nhập một trang web, Vixi hỏi bằng một biểu mẫu bảo mật. Những gì bạn gõ được lưu mã hoá trong kho bảo mật, trên máy chạy Vixi của bạn. Vixi điền vào trang web khi tác vụ cần. Nó không bao giờ hiện trong chat hay đến được mô hình AI.",
       "checks": [
-        "Mã hoá bằng AES-256-GCM với khoá riêng cho từng người",
+        "Mã hoá trên máy chạy Vixi của bạn",
         "Được hỏi qua biểu mẫu bảo mật, không bao giờ dán vào chat",
-        "Stripe giữ số thẻ, không bao giờ là kho bảo mật hay chat"
+        "Không bao giờ hiện trong chat hay cho mô hình AI thấy"
       ]
     },
     "memory": {
@@ -11768,8 +11769,8 @@
     },
     "computer": {
       "title": "Chỉ những thư mục bạn cho phép.",
-      "body": "Với trình kết nối máy tính, Vixi có thể với tới tệp, terminal và trình duyệt trên máy tính của bạn, kể cả từ điện thoại. Chỉ hoạt động trong các thư mục bạn bật, và bạn có thể thu hồi máy tính từ bất kỳ thiết bị nào khác trong vài giây.",
-      "link": "Tải trình kết nối máy tính"
+      "body": "Với ứng dụng máy tính, Vixi chạy trên máy tính của bạn và có thể dùng tệp, terminal và trình duyệt trên đó, kể cả khi bạn nhờ từ điện thoại. Chỉ hoạt động trong các thư mục bạn cho phép, và hỏi trước các lệnh có rủi ro.",
+      "link": "Tải ứng dụng máy tính"
     },
     "data": {
       "title": "Chúng tôi dùng dữ liệu ra sao.",
@@ -11785,7 +11786,7 @@
         },
         {
           "title": "Chúng tôi không huấn luyện bằng chat của bạn",
-          "body": "Các cuộc trò chuyện của bạn không bao giờ được dùng để huấn luyện mô hình AI, kể cả bởi chúng tôi hay các nhà cung cấp mô hình chúng tôi hợp tác."
+          "body": "Chúng tôi không bao giờ dùng các cuộc trò chuyện của bạn để huấn luyện mô hình AI."
         }
       ],
       "link": "Đọc chính sách quyền riêng tư"
@@ -11794,7 +11795,7 @@
     "faq": [
       {
         "q": "Vixi có hỏi trước khi làm không?",
-        "a": "Có. Trước khi Vixi gửi tin nhắn thay bạn, thanh toán, tải tệp lên hoặc đổi cài đặt bảo mật, Vixi hiện chính xác điều sắp làm và chờ, ở mọi chế độ phê duyệt. Với các thao tác rủi ro khác, như xoá tệp, chế độ phê duyệt của bạn quyết định: Thủ công, Thông minh hoặc Tự động. Đặt trong Settings, hoặc đổi riêng cho một cuộc chat."
+        "a": "Có. Trước khi Vixi gửi tin nhắn thay bạn, Vixi hiện chính xác điều sắp làm và chờ. Với các thao tác rủi ro, như xoá tệp hay chạy lệnh nguy hiểm, chế độ phê duyệt của bạn quyết định: Thủ công, Thông minh hoặc Tắt. Đặt trong Settings."
       },
       {
         "q": "Vixi có xem được mật khẩu của tôi không?",
@@ -11802,23 +11803,23 @@
       },
       {
         "q": "Vixi có tự tiêu tiền khi tôi không biết không?",
-        "a": "Không. Mọi khoản thanh toán cần bạn duyệt bằng Face ID, vân tay hoặc passkey, cho một nơi bán và một số tiền, trong hạn mức mỗi lần mua và hằng tháng bạn đặt. Vixi không thể vượt quá. Chúng tôi không lưu số thẻ. Stripe, đơn vị xử lý thanh toán của chúng tôi, lưu."
+        "a": "Không. Hiện Vixi chưa thể thanh toán. Khi có tính năng thanh toán, mỗi khoản sẽ cần bạn duyệt bằng Face ID hoặc vân tay, cho một nơi bán và một số tiền, trong hạn mức bạn đặt."
       },
       {
         "q": "Các bạn có huấn luyện AI bằng cuộc trò chuyện của tôi không?",
-        "a": "Không. Chúng tôi không bán dữ liệu của bạn hay dùng các cuộc trò chuyện để huấn luyện mô hình AI. Để trả lời bạn, những phần liên quan của cuộc trò chuyện được gửi tới nhà cung cấp mô hình đã thiết lập cho tài khoản của bạn, và theo thoả thuận của chúng tôi họ cũng không huấn luyện bằng chúng. Chi tiết nằm trong <link>chính sách quyền riêng tư</link> của chúng tôi."
+        "a": "Không. Chúng tôi không bán dữ liệu của bạn hay dùng các cuộc trò chuyện để huấn luyện mô hình AI. Để trả lời bạn, những phần liên quan của cuộc trò chuyện được gửi tới nhà cung cấp mô hình mà Vixi của bạn dùng. Chi tiết nằm trong <link>chính sách quyền riêng tư</link> của chúng tôi."
       },
       {
         "q": "Còn ai khác truy cập được Vixi của tôi?",
-        "a": "Không ai ngoài bạn. Vixi và bộ nhớ của bạn là của riêng bạn, tách biệt với của mọi người khác. Vixi không nhận kết nối đến và chỉ truy cập được qua lớp biên đã xác thực của chúng tôi, từ các thiết bị bạn đã đăng nhập."
+        "a": "Không ai ngoài bạn. Vixi và bộ nhớ của bạn là của riêng bạn, tách biệt với của mọi người khác. Trên Vixi Cloud, chỉ tài khoản Vixi của bạn mới đăng nhập vào được."
       },
       {
         "q": "Nếu tôi mất điện thoại thì sao?",
-        "a": "Mở Devices trên bất kỳ thiết bị đã đăng nhập nào khác và thu hồi nó. Thiết bị bị đăng xuất trong vài giây, và khoá của nó không còn duyệt được gì nữa."
+        "a": "Đăng nhập tại app.tavix.dev và đăng xuất thiết bị đó. Thiết bị không còn truy cập được tài khoản của bạn."
       },
       {
         "q": "Làm sao để xoá dữ liệu của tôi?",
-        "a": "Xoá các tài khoản đăng nhập và kết nối đã lưu bất cứ lúc nào trong ứng dụng, và bảo Vixi quên bất kỳ thông tin nào. Để xoá tài khoản trong giai đoạn beta, hãy liên hệ chúng tôi từ email tài khoản của bạn. Chúng tôi sẽ xoá Vixi, bộ nhớ, kho bảo mật và các bản sao lưu của bạn trong vòng 30 ngày."
+        "a": "Xoá các tài khoản đăng nhập và kết nối đã lưu bất cứ lúc nào trong ứng dụng, và bảo Vixi quên bất kỳ thông tin nào. Để xoá tài khoản, hãy vào app.tavix.dev hoặc gửi email cho chúng tôi từ email tài khoản của bạn. Chúng tôi sẽ xoá Vixi, bộ nhớ, kho bảo mật và các bản sao lưu của bạn trong vòng 30 ngày."
       }
     ],
     "cta": {
@@ -11829,7 +11830,7 @@
     },
     "work": {
       "title": "Dùng Vixi ở chỗ làm?",
-      "body": "Trung tâm tin cậy nói về Vixi AI for Work: kiểm soát truy cập, nhật ký kiểm tra, nơi lưu dữ liệu, các bên xử lý phụ và những gì đang được lên kế hoạch. Vixi AI for Work đang trong giai đoạn truy cập sớm.",
+      "body": "Trung tâm tin cậy nói về Vixi AI for Work: kiểm soát truy cập, nhật ký kiểm tra, nơi lưu dữ liệu, các bên xử lý phụ và những gì đang được lên kế hoạch. Vixi AI for Work chưa có sẵn.",
       "link": "Mở trung tâm tin cậy",
       "enterprise": "Bảo mật của Vixi AI for Work"
     }
@@ -11856,8 +11857,8 @@
           "text": "Vixi tự làm các thay đổi thông thường và hỏi trước mọi việc rủi ro."
         },
         "auto": {
-          "label": "Tự động",
-          "text": "Vixi làm việc mà không hỏi bạn, kể cả với thao tác rủi ro. Tắt trong Cài đặt → Chế độ tự động những gì nó vẫn phải hỏi."
+          "label": "Tắt",
+          "text": "Không hỏi: Vixi làm việc mà không hỏi bạn, kể cả với thao tác rủi ro. Chỉ dùng cho một Vixi bạn tin tưởng, trong môi trường tách biệt."
         },
         "examples": [
           "Đọc email và lịch của mình",
@@ -11870,7 +11871,7 @@
         "examplesLabel": "Quyền",
         "asks": "Hỏi trước",
         "doesIt": "Được phép",
-        "always": "Gửi thay bạn và thanh toán sẽ hỏi trước, trừ khi bạn cho phép."
+        "always": "Gửi thay bạn sẽ hỏi trước, trừ khi bạn cho phép."
       },
       "payment": {
         "money": "${value}",
@@ -12007,21 +12008,21 @@
     "ctaTrialNote": "Cần thẻ · huỷ bất cứ lúc nào",
     "items": {
       "free": {
-        "tagline": "Vixi của riêng bạn, mỗi ngày.",
-        "intelligence": "Hằng ngày",
+        "tagline": "Vixi trên thiết bị của bạn, với mô hình của riêng bạn.",
+        "intelligence": "Theo mô hình của bạn",
         "features": [
-          "Vixi riêng của bạn trên cloud",
-          "Ứng dụng web và ứng dụng Android (iPhone sắp ra mắt)",
+          "Ứng dụng cho Mac, Windows, Linux, Android và web (iPhone sắp ra mắt)",
+          "Khoá mô hình của riêng bạn, hoặc máy chủ của riêng bạn",
           "Mọi kết nối",
-          "Thanh toán trong chat, luôn cần bạn duyệt"
+          "Mã nguồn mở theo giấy phép MIT"
         ]
       },
       "plus": {
-        "tagline": "Trợ giúp thông minh hơn, suốt cả ngày.",
+        "tagline": "Vixi riêng của bạn, luôn hoạt động.",
         "intelligence": "Thông minh hơn",
         "features": [
           "Mọi thứ trong Free",
-          "Đánh thức ưu tiên"
+          "Vixi Cloud, với hạn mức mô hình hằng tháng"
         ]
       },
       "pro": {
@@ -12030,9 +12031,9 @@
         "features": [
           "Mọi thứ trong Plus",
           "Tuỳ chọn luôn bật (giữ thức)",
-          "Chọn bản code tốt hơn trong hai",
-          "Nhiều máy tính",
-          "Dùng sớm tính năng mới và hỗ trợ ưu tiên"
+          "Hạn mức mô hình hằng tháng lớn hơn",
+          "Các mô hình mạnh nhất",
+          "Hỗ trợ ưu tiên"
         ]
       }
     }
@@ -12076,11 +12077,11 @@
       "title": "Trung tâm tin cậy.",
       "subtitle": "Cách chúng tôi bảo vệ dữ liệu công ty, và dữ liệu nằm ở đâu."
     },
-    "badge": "Truy cập sớm",
+    "badge": "Chưa có sẵn",
     "hero": {
       "eyebrow": "Trung tâm tin cậy",
       "title": "Cách Vixi AI for Work bảo vệ dữ liệu công ty.",
-      "lead": "Vixi thấy được gì, làm được gì, ai duyệt và dữ liệu của bạn được lưu ở đâu. Trang này mô tả cách Vixi AI for Work hoạt động hiện nay. Những gì chưa xây dựng xong được đánh dấu Dự kiến.",
+      "lead": "Vixi thấy được gì, làm được gì, ai duyệt và dữ liệu của bạn được lưu ở đâu. Vixi AI for Work chưa có sẵn: trang này mô tả cách nó được thiết kế. Những gì chưa xây dựng xong được đánh dấu Dự kiến.",
       "pack": "Yêu cầu bộ tài liệu đánh giá bảo mật",
       "report": "Báo cáo lỗ hổng"
     },
@@ -13327,7 +13328,7 @@
     },
     "about": {
       "title": "Vixi AI for Work",
-      "body": "Một Vixi cho cả công ty: kiến thức dùng chung tôn trọng quyền truy cập, đồng nghiệp AI và công cụ quản trị. Đang trong giai đoạn truy cập sớm."
+      "body": "Một Vixi cho cả công ty: kiến thức dùng chung tôn trọng quyền truy cập, đồng nghiệp AI và công cụ quản trị. Chưa có sẵn."
     }
   },
   "work": {
@@ -15334,10 +15335,10 @@
     "delete": {
       "title": "Xóa tài khoản của bạn",
       "steps": [
-        "Mở ứng dụng Vixi AI hoặc ứng dụng web và vào Settings.",
-        "Chọn Delete account.",
-        "Xác nhận bằng cách nhập email tài khoản của bạn.",
-        "Nếu ứng dụng báo chưa thể xóa ngay trong ứng dụng, hoặc bạn không đăng nhập được, hãy gửi email tới support@tavix.dev từ email tài khoản của bạn và chúng tôi sẽ xóa giúp bạn."
+        "Đăng nhập tại app.tavix.dev và mở Account.",
+        "Trong mục Delete account, chọn Delete my account.",
+        "Nhập “delete” để xác nhận, rồi mở liên kết xác nhận chúng tôi gửi qua email.",
+        "Nếu bạn không đăng nhập được, hãy gửi email tới support@tavix.dev từ email tài khoản của bạn và chúng tôi sẽ xóa giúp bạn."
       ],
       "after": "Việc xóa sẽ xóa sạch phiên bản Vixi, tệp, kho bảo mật và bản sao lưu của bạn trong vòng 30 ngày và hủy mọi gói trả phí. Hồ sơ thanh toán và hóa đơn, cùng hồ sơ dùng thử miễn phí, được giữ lại như Chính sách quyền riêng tư giải thích."
     },
@@ -15359,30 +15360,30 @@
       "description": "Cách xóa tài khoản và dữ liệu Vixi AI của bạn trong ứng dụng, trên web hoặc qua email, những gì bị xóa và những gì chúng tôi bắt buộc phải giữ."
     },
     "title": "Xóa tài khoản của bạn",
-    "updated": "19 tháng 10, 2026",
+    "updated": "6 tháng 12, 2026",
     "lede": "Bạn có thể xóa tài khoản Vixi AI và dữ liệu trong đó bất cứ lúc nào. Trang này giải thích cách làm, những gì bị xóa và một vài thứ chúng tôi bắt buộc phải giữ.",
     "sections": {
       "how": {
         "title": "Trước khi bắt đầu",
         "paragraphs": [
-          "Xóa tài khoản là vĩnh viễn. Chúng tôi không thể khôi phục sau đó, nên hãy xuất mọi thứ bạn muốn giữ trước: Cài đặt > Quyền riêng tư và trợ giúp > Tải xuống dữ liệu của bạn cho bạn cuộc trò chuyện, bộ nhớ, tệp và lịch sử trong một tệp.",
+          "Xóa tài khoản là vĩnh viễn. Chúng tôi không thể khôi phục sau đó, nên hãy xuất mọi thứ bạn muốn giữ trước: tại app.tavix.dev, Account > Your data tải xuống dữ liệu tài khoản của bạn, và bạn có thể xuất cuộc trò chuyện, bộ nhớ và tệp từ Vixi của bạn.",
           "Nếu bạn đang trả phí cho một gói, gói sẽ bị hủy ngay và bạn không bị trừ tiền nữa. Các thẻ đã lưu của bạn sẽ bị gỡ."
         ]
       },
       "app": {
-        "title": "Trong ứng dụng (iPhone, iPad và Android)",
+        "title": "Trên điện thoại (iPhone, iPad và Android)",
         "items": [
-          "Mở <b>Settings</b>.",
-          "Chọn <b>Delete account</b>.",
-          "Nhập email tài khoản của bạn, rồi nhập mật khẩu hoặc mã chúng tôi gửi qua email, và chạm <b>Delete account</b>. Bạn sẽ bị đăng xuất ngay."
+          "Mở <b>app.tavix.dev</b> trong trình duyệt trên điện thoại, đăng nhập và mở <b>Account</b>.",
+          "Trong mục <b>Delete account</b>, chọn <b>Delete my account</b>.",
+          "Nhập <b>delete</b>, chọn <b>Email me a confirmation link</b> và mở liên kết chúng tôi gửi qua email. Không có gì bị xóa cho đến khi bạn mở liên kết đó."
         ]
       },
       "web": {
         "title": "Trên web",
         "items": [
-          "Đăng nhập tại tavix.dev/app và mở <b>Settings</b>.",
-          "Trong mục <b>Delete account</b>, chọn <b>Delete account…</b>.",
-          "Nhập email tài khoản của bạn và nhập mật khẩu hoặc mã chúng tôi gửi qua email. Mọi trình duyệt, điện thoại và máy tính đang đăng nhập tài khoản của bạn sẽ bị đăng xuất."
+          "Đăng nhập tại <b>app.tavix.dev</b> và mở <b>Account</b>.",
+          "Trong mục <b>Delete account</b>, chọn <b>Delete my account</b>.",
+          "Nhập <b>delete</b>, chọn <b>Email me a confirmation link</b> và mở liên kết chúng tôi gửi qua email. Không có gì bị xóa cho đến khi bạn mở liên kết đó."
         ]
       },
       "email": {
@@ -15395,10 +15396,10 @@
         "title": "Những gì bị xóa",
         "items": [
           "Tài khoản, tên, email và mật khẩu của bạn, cùng mọi thiết bị và phiên đang đăng nhập.",
-          "Máy tính Vixi của bạn (dịch vụ đang chạy và ổ lưu trữ) và mọi thứ nó đã giữ cho bạn.",
+          "Instance Vixi Cloud của bạn (dịch vụ đang chạy và ổ lưu trữ) và mọi thứ nó đã giữ cho bạn.",
           "Thông tin đăng nhập đã lưu trong kho bảo mật của bạn, và các kết nối của bạn tới ứng dụng khác cùng mã truy cập của chúng.",
-          "Tệp và ảnh bạn đã tải lên, ghi chú, bộ ôn tập, bộ slide, bài kiểm tra nhanh và dữ liệu giáo dục khác.",
-          "Các yêu cầu thanh toán, thẻ đã lưu và ủy quyền thanh toán của bạn, cùng hồ sơ khách hàng của bạn ở đơn vị xử lý thanh toán của chúng tôi.",
+          "Tệp và ảnh bạn đã tải lên, cùng ghi chú của bạn.",
+          "Thẻ đã lưu của bạn, cùng hồ sơ khách hàng của bạn ở đơn vị xử lý thanh toán của chúng tôi.",
           "Mã thông báo đẩy và các thiết bị bạn đã ghép đôi (điện thoại, máy tính và trình duyệt).",
           "Lịch sử hoạt động cá nhân và khóa truy cập mô hình của bạn."
         ]

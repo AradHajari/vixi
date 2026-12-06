@@ -100,8 +100,8 @@ export function SiteHeader() {
             </a>
             <LanguageSwitcher />
             <ThemeToggle className="text-ink/70 hover:text-ink" />
-            <Link href="/signin" className="btn-pill btn-pill-ghost btn-pill-sm hidden text-ink/80 sm:inline-flex">{t("signIn")}</Link>
-            <Link href="/signup" className="btn-pill btn-pill-primary btn-pill-sm ms-1 hidden sm:inline-flex">{t("getTuti")}</Link>
+            <Link href="https://app.tavix.dev/sign-in" className="btn-pill btn-pill-ghost btn-pill-sm hidden text-ink/80 sm:inline-flex">{t("signIn")}</Link>
+            <Link href="https://app.tavix.dev/sign-up" className="btn-pill btn-pill-primary btn-pill-sm ms-1 hidden sm:inline-flex">{t("getTuti")}</Link>
             <button
               type="button"
               className="-me-2 ms-1 inline-flex size-11 items-center justify-center rounded-full text-ink transition hover:bg-mist lg:hidden"
@@ -129,7 +129,7 @@ type FooterColumn = { title: string; links: Array<[string, string]> };
 function footerColumns(t: ReturnType<typeof useT>): FooterColumn[] {
   const f = t.sub("footer");
   return [
-    { title: f("product"), links: [[f("features"), "/#features"], [f("useCases"), "/use-cases"], [f("integrations"), "/integrations"], [f("pricing"), "/pricing"], [f("download"), "/downloads"], [f("webApp"), "/app"]] },
+    { title: f("product"), links: [[f("features"), "/#features"], [f("useCases"), "/use-cases"], [f("integrations"), "/integrations"], [f("pricing"), "/pricing"], [f("download"), "/downloads"], [f("webApp"), "https://app.tavix.dev"]] },
     { title: f("tutiFor"), links: [...AUDIENCES.map((a) => [t(`audiences.${a.slug}.label`), audienceHref(a.slug)] as [string, string]), [f("education"), "/education"], [f("work"), "/enterprise"]] },
     { title: f("useCases"), links: [...USE_CASES.slice(0, 5).map((u) => [t(`useCases.${u.slug}.title`), hrefForUseCase(u.slug)] as [string, string]), [f("allUseCases"), "/use-cases"]] },
     { title: f("enterprise"), links: [[f("entOverview"), "/enterprise"], [t("nav.enterprise.ask.label"), "/enterprise#ask"], [t("nav.enterprise.delegate.label"), "/enterprise#delegate"], [t("nav.enterprise.safe.label"), "/enterprise#safe"], [t("nav.enterprise.control.label"), "/enterprise#control"], [t("nav.enterprise.comply.label"), "/enterprise#comply"], [t("nav.enterprise.security.label"), "/enterprise/security"], [t("nav.enterprise.selfhost.label"), "/enterprise/self-hosting"], [f("entPricing"), "/pricing#work"], [f("entSecurity"), "/trust"], [f("entContact"), "/enterprise#contact"]] },
@@ -153,6 +153,7 @@ export function SiteFooter({ peek = true }: { peek?: boolean }) {
         <div className="border-b border-line pb-6">
           <Logo size={18} />
           <p className="mt-3 max-w-[560px] text-[13px] leading-[1.5]">{t("footer.blurb")}</p>
+          <p className="mt-2 max-w-[560px] text-[13px] leading-[1.5]">{t.rich("footer.credit", { link: (c) => <a href="https://github.com/NousResearch/hermes-agent" className="underline underline-offset-2 transition-colors hover:text-ink">{c}</a> })}</p>
         </div>
         <div className="grid grid-cols-2 gap-x-6 gap-y-9 py-9 sm:grid-cols-3 lg:grid-cols-7">
           {footerColumns(t).map((c) => (

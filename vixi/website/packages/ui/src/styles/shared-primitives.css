@@ -104,24 +104,25 @@ body:has([data-cta-mascot]) .footer-peek { display: none; }
 .site-bar a, .site-bar button { transition-property: color, background-color, opacity, transform; transition-duration: 200ms; transition-timing-function: ease-out; }
 
 /* Motion system. One curve (--ease-tavix), short durations, small distances, opacity + transform only (no layout
-   shift). Scroll reveal: 8 px rise + fade, 450 ms, triggered a little before the element enters, so content is
+   shift). Scroll reveal: 12 px rise + fade, 600 ms, triggered a little before the element enters, so content is
    already arriving as it scrolls in (never an empty gap). Opacity eases a touch faster than the rise, which reads
    as softer. Hidden only when JS is on (html.js), so no-JS shows content. .reveal-inner keeps the box (background,
-   ring) painted and reveals its children, staggered 50 ms. */
+   ring) painted and reveals its children, staggered 60 ms. */
 @keyframes tavix-rise { from { opacity: 0.4; transform: translate3d(0, 8px, 0); } to { opacity: 1; transform: none; } }
 @keyframes tavix-fade { from { opacity: 0.4; } to { opacity: 1; } }
 .animate-rise { animation: tavix-rise 0.5s var(--ease-tavix) both; }
 .animate-fade { animation: tavix-fade 0.5s var(--ease-tavix) both; }
 .js .reveal, .js .reveal-inner > * {
-  opacity: 0; transform: translate3d(0, 8px, 0);
-  transition: opacity 0.4s cubic-bezier(0.25, 0.6, 0.3, 1), transform 0.45s var(--ease-tavix);
+  opacity: 0; transform: translate3d(0, 12px, 0);
+  transition: opacity 0.5s cubic-bezier(0.25, 0.6, 0.3, 1), transform 0.6s var(--ease-tavix);
   transition-delay: var(--reveal-delay, 0ms);
 }
 .js .reveal.is-in, .js .reveal-inner.is-in > * { opacity: 1; transform: none; }
-.js .reveal-inner.is-in > :nth-child(2) { transition-delay: calc(var(--reveal-delay, 0ms) + 50ms); }
-.js .reveal-inner.is-in > :nth-child(3) { transition-delay: calc(var(--reveal-delay, 0ms) + 100ms); }
-.js .reveal-inner.is-in > :nth-child(4) { transition-delay: calc(var(--reveal-delay, 0ms) + 150ms); }
-.js .reveal-inner.is-in > :nth-child(n + 5) { transition-delay: calc(var(--reveal-delay, 0ms) + 200ms); }
+.js .reveal-inner.is-in > :nth-child(2) { transition-delay: calc(var(--reveal-delay, 0ms) + 60ms); }
+.js .reveal-inner.is-in > :nth-child(3) { transition-delay: calc(var(--reveal-delay, 0ms) + 120ms); }
+.js .reveal-inner.is-in > :nth-child(4) { transition-delay: calc(var(--reveal-delay, 0ms) + 180ms); }
+.js .reveal-inner.is-in > :nth-child(5) { transition-delay: calc(var(--reveal-delay, 0ms) + 240ms); }
+.js .reveal-inner.is-in > :nth-child(n + 6) { transition-delay: calc(var(--reveal-delay, 0ms) + 300ms); }
 
 /* FAQ rows (native <details>) ease open and closed instead of snapping, where the browser can animate to auto. */
 @media (prefers-reduced-motion: no-preference) {
@@ -132,10 +133,10 @@ body:has([data-cta-mascot]) .footer-peek { display: none; }
   }
 }
 
-/* Cards that are links: a 2 px lift and a soft shadow on hover, 180 ms. */
-.card-lift { transition: transform 0.18s var(--ease-tavix), box-shadow 0.18s var(--ease-tavix), background-color 0.18s var(--ease-tavix); }
+/* Cards that are links: a 2 px lift and the level-2 shadow on hover, 200 ms. */
+.card-lift { transition: transform 0.2s var(--ease-tavix), box-shadow 0.2s var(--ease-tavix), background-color 0.2s var(--ease-tavix); }
 @media (hover: hover) {
-  .card-lift:hover { transform: translate3d(0, -2px, 0); box-shadow: 0 10px 30px -12px rgb(11 11 16 / 0.18), 0 2px 6px -2px rgb(11 11 16 / 0.06); }
+  .card-lift:hover { transform: translate3d(0, -2px, 0); box-shadow: var(--e-2); }
   [data-theme="dark"] .card-lift:hover { box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.7), inset 0 0 0 1px color-mix(in oklab, var(--iris) 22%, transparent); }
 }
 .card-lift:active { transform: translate3d(0, 0, 0) scale(0.995); transition-duration: 0.08s; }

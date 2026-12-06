@@ -15,8 +15,8 @@ export function PricingPlans() {
           variant="site"
           interval={interval}
           action={(p) => p.id === "free"
-            ? { label: t("ctaFree"), href: "/signup", testId: "cta-free", note: t("ctaFreeNote") }
-            : { label: t("ctaTrial"), href: `/signup?plan=${p.id}&interval=${interval}`, primary: p.id === "plus", testId: `cta-${p.id}`, note: t("ctaTrialNote") }}
+            ? { label: t("ctaFree"), href: "/downloads", testId: "cta-free", note: t("ctaFreeNote") }
+            : { label: t("ctaTrial"), href: "https://app.tavix.dev/sign-up", primary: p.id === "plus", testId: `cta-${p.id}`, note: t("ctaTrialNote") }}
         />
       </div>
     </>

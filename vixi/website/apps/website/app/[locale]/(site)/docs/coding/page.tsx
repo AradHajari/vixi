@@ -8,100 +8,99 @@ const P = "coding" as const;
 export default function Coding() {
   return (
     <DocPage page={P}>
-      <p>Vixi writes, runs and fixes code. By default it works on its own cloud computer, so you don&apos;t need anything installed. If you already use a coding agent such as Claude Code or Codex, Vixi can hand work to it on your own computer, on your own subscription, and follow it until it finishes.</p>
+      <p>Vixi writes, runs and fixes code with its own tools: a terminal, file editing and code execution. It works wherever your Vixi runs: on your computer with the desktop app, on your own server, or in Vixi Cloud. If you already use Claude Code or Codex, Vixi can hand work to it, on your own subscription, and follow it until it finishes.</p>
 
       <Sec page={P} id="examples">
         <ul>
           <li>&ldquo;Write a script that renames these photos by the date they were taken.&rdquo;</li>
           <li>&ldquo;Build me a small to-do app and show me a preview.&rdquo;</li>
           <li>&ldquo;Clone my repo, fix the failing test and push a branch.&rdquo;</li>
-          <li>&ldquo;Use Claude Code on my laptop to migrate this project to the new API.&rdquo;</li>
-          <li>&ldquo;Undo that last change.&rdquo;</li>
+          <li>&ldquo;Use Claude Code to migrate this project to the new API.&rdquo;</li>
+          <li>&ldquo;Roll back the last change.&rdquo;</li>
         </ul>
       </Sec>
 
       <Sec page={P} id="where-code-runs">
-        <p>There are two places code can run. Vixi picks one from what you ask, and you can name one.</p>
-        <Diagram id="code-where-svg" title="Where coding work runs" h={232}
-          desc="Your chat goes to Vixi. Vixi either codes on its own cloud computer, or hands the task to your coding agent on your paired computer, which reports back.">
+        <p>Code runs where your Vixi runs. Vixi either does the work with its own tools or hands it to your coding agent, and you can name one.</p>
+        <Diagram id="code-where-svg" title="Who does the coding" h={232}
+          desc="Your chat goes to Vixi. Vixi either codes with its own tools, or runs your coding agent's command-line tool on the same machine and checks what it reports back.">
           <Box x={250} y={16} w={180} h={64} t="Your chat" s={["Vixi plans the work"]} tone="m" />
           <Arrow d="M300 82V112H130V139" />
           <Arrow d="M380 82V112H550V139" />
-          <Box x={20} y={142} w={240} h={76} t="Vixi's cloud computer" s={["Vixi codes itself", "No setup needed"]} tone="k" />
-          <Box x={420} y={142} w={240} h={76} t="Your computer" s={["Claude Code, Codex and others", "Your own subscription"]} />
+          <Box x={20} y={142} w={240} h={76} t="Vixi's own tools" s={["Terminal, files, code", "No setup needed"]} tone="k" />
+          <Box x={420} y={142} w={240} h={76} t="Your coding agent" s={["Claude Code, Codex, OpenCode", "Your own subscription"]} />
         </Diagram>
-        <Table label="Where code runs" head={["", "Vixi's cloud computer", "Your coding agent"]} min={620} rows={[
-          ["Who writes the code", "Vixi", "Claude Code, Codex, Gemini CLI, OpenCode, Cursor or Antigravity"],
-          ["Where", "A private workspace folder in your Vixi workspace", "Your paired computer"],
-          ["Who pays for the model", "Your Vixi plan", "Your own subscription with that agent"],
-          ["Setup", "None", "Pair a computer and connect or sign in to the agent"],
+        <Table label="Where code runs" head={["", "Vixi's own tools", "Your coding agent"]} min={620} rows={[
+          ["Who writes the code", "Vixi", "Claude Code, Codex or OpenCode"],
+          ["Where", "The computer, server or Cloud instance that runs Vixi", "The same machine: Vixi runs the agent's command-line tool in its terminal"],
+          ["Who pays for the model", "Your Vixi Cloud plan, or your own model key", "Your own subscription with that agent"],
+          ["Setup", "None", "Install the agent's command-line tool and sign in"],
         ]} />
-        <p>The cloud computer has Node.js, pnpm, Python with uv, a C and C++ compiler, git, ripgrep and the GitHub CLI. Vixi can install more packages in user space. It works in one folder per project.</p>
+        <p>A Vixi Cloud instance has Node.js, npm, Python with uv, ripgrep and Chromium. Vixi can install more packages when it needs them. On your own computer, it uses the tools you have installed.</p>
       </Sec>
 
       <Sec page={P} id="your-coding-agents">
-        <p>Vixi can hand a coding task to an agent on your computer with the <code>code_delegate</code> tool. Supported agents are <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Gemini CLI</strong>, <strong>OpenCode</strong>, <strong>Cursor</strong> and <strong>Antigravity</strong>.</p>
+        <p>Vixi hands a coding task to another agent through its skills: <strong>Claude Code</strong> and <strong>Codex</strong> come with Vixi, and <strong>OpenCode</strong> is an optional skill. Vixi runs the agent&apos;s command-line tool in its terminal, either for one task that returns a result or as a longer session it keeps talking to.</p>
         <ol>
-          <li><Link href="/docs/computers">Pair your computer</Link> with Vixi.</li>
-          <li>Install the agent there and sign in. For Claude Code you can also paste a token from <code>claude setup-token</code> or an Anthropic API key in Connections. Codex connects with a device code.</li>
-          <li>Ask Vixi to use it, for example &ldquo;use Codex for this&rdquo;. Vixi can also choose it when a project sets it as the default.</li>
+          <li>Install the agent on the machine where Vixi runs and sign in, for example with <code>npm install -g @anthropic-ai/claude-code</code> and then <code>claude</code>.</li>
+          <li>Ask Vixi to use it, for example &ldquo;use Codex for this&rdquo;.</li>
+          <li>Vixi follows the run and tells you what changed.</li>
         </ol>
-        <p>The task starts in seconds and runs in the background on your computer. It has no time limit, and it keeps going if you close the app or Vixi restarts. While it runs:</p>
+        <p>A long run can keep going in the background. While it runs:</p>
         <ul>
-          <li>It appears as a helper in the chat, with its live step and what it costs on your plan, when the agent reports that.</li>
-          <li>You can send it a message to steer it, or stop it.</li>
-          <li>If it has a question, Vixi answers it or asks you.</li>
-          <li>When it finishes, Vixi gets a short report, checks the result and tells you what changed.</li>
+          <li>It shows as a background process, and Vixi is notified when it finishes.</li>
+          <li>You can ask Vixi to check on it, send it more instructions, or stop it.</li>
+          <li>When it finishes, Vixi reads the result, checks it and tells you what changed.</li>
+          <li>Your Claude or ChatGPT subscription can also be Vixi&apos;s own model: sign in with Claude Code, or run <code>hermes auth add openai-codex</code>.</li>
         </ul>
-        <p>A chat that isn&apos;t in a project works in a scratch folder on your computer with its own git repository, so every change shows as a diff. For several independent parts, Vixi can start one agent per part, each in its own git worktree and branch, then review and merge them.</p>
-        <Note title="Only agents you allowed"><p>Vixi only calls agents that your computer reports as installed and signed in, and that you haven&apos;t switched off. A project can narrow this list further. Vixi refuses to run these agents through the plain shell instead.</p></Note>
+        <p>For several independent parts, Vixi can work in separate git worktrees, each on its own branch, and it can split work between its own <Link href="/docs/delegation">helpers</Link>.</p>
+        <Note title="Your agent, your login"><p>Vixi uses the agent&apos;s own login on that machine. If you also use Claude Code or Codex yourself, give Vixi its own login, because both programs refresh the same tokens and can sign each other out. See <Link href="/docs/user-guide/security#borrowed-cli-logins">Borrowed CLI logins</Link>.</p></Note>
       </Sec>
 
       <Sec page={P} id="projects">
-        <p>A project is a folder or repository you open in Vixi: on your computer, or on Vixi&apos;s cloud computer. You can add a folder path or bring a repo in from GitHub. The project home shows:</p>
+        <p>A project is a folder or repository in the desktop app&apos;s Projects sidebar. The app finds the Git repositories in your home folder, and you can add others. With a project open, you have:</p>
         <ul>
-          <li>its chats and which are working or waiting for you;</li>
-          <li>which coding agents are ready, need sign-in or aren&apos;t installed, and which ones the project allows;</li>
-          <li>project memory, which Vixi writes as it learns and you can edit;</li>
-          <li>a Git panel and the project&apos;s scripts;</li>
-          <li>the commands and edits you allowed for this project.</li>
+          <li>its chats, grouped under the project when you group the sidebar by project;</li>
+          <li>worktrees, each shown as its own lane under the project;</li>
+          <li>project instructions in files such as <code>AGENTS.md</code>, which Vixi reads when it works there;</li>
+          <li>the Git review pane and a terminal beside the chat;</li>
+          <li>a preview pane for pages and files.</li>
         </ul>
-        <p>Each project can set a default agent and model, and you can pick another agent and model for one chat.</p>
+        <p>You can pick the model for each chat in the model picker.</p>
       </Sec>
 
       <Sec page={P} id="git-github">
-        <p>The Git panel shows changes, branches and history. From it you can stage files or hunks, commit with a written or suggested message, pull, push, switch or create branches, merge or rebase, stash, and open a pull request. Discarding changes, force pushing and deleting a branch ask you to confirm and say what would be lost.</p>
-        <p>To reach GitHub, Vixi uses your <Link href="/docs/integrations">connected GitHub account</Link> through the <code>github_git</code> tool. It can clone private repos, pull, fetch and push. The token never reaches the model, the terminal or a file. Vixi pushes only when you ask, on a new branch, and a push asks for approval in Ask every time and Smart modes.</p>
-        <p>When you review a diff in the app, you can comment on a line and add the comment to your next message.</p>
+        <p>The desktop app&apos;s review pane (<strong>Cmd/Ctrl+G</strong>) shows the branch, changed files and diffs for uncommitted work, the whole branch, or just what Vixi changed in its last turn. From it you can stage and unstage files, revert changes, commit with a written or generated message, commit and push, create and switch branches, and create a pull request with the GitHub CLI or ask Vixi to open it.</p>
+        <p>To reach GitHub, Vixi uses its GitHub skill with the <code>gh</code> command-line tool, signed in with your account. It can clone private repos, open and review pull requests, and push.</p>
+        <p>A <Link href="/docs/user-guide/git-worktrees">git worktree</Link> lets Vixi work on a parallel copy of the repo on a new branch, without touching your checkout.</p>
       </Sec>
 
       <Sec page={P} id="preview">
-        <p>Vixi runs installs, tests and builds in the terminal. Long ones run in the background and notify Vixi when they finish, so it doesn&apos;t sit and wait. For a web app, Vixi starts a dev server and opens it in its <Link href="/docs/research">cloud browser</Link> to check the page, because you can&apos;t open the cloud computer&apos;s localhost yourself. To get the code, ask for a zip or a push to GitHub.</p>
+        <p>Vixi runs installs, tests and builds in its terminal. Long ones run in the background and notify Vixi when they finish, so it doesn&apos;t sit and wait. For a web app, Vixi starts a dev server and can open it in the desktop app&apos;s preview pane, where it can also click through the page. If Vixi runs on another machine, its localhost isn&apos;t yours: ask for a push to GitHub, or download the files from the file browser.</p>
       </Sec>
 
       <Sec page={P} id="undo">
-        <p>Each message that changes files gets a <strong>Files changed</strong> card under Vixi&apos;s reply, with the number of files and lines added and removed. Open it to see each diff, then select <strong>Undo</strong> or <strong>Redo</strong>. You can also ask Vixi to undo.</p>
+        <p>Undo for files comes from <strong>checkpoints</strong>, which are off by default. Turn them on with <code>checkpoints.enabled: true</code> in <code>config.yaml</code>, or start a chat with <code>hermes chat --checkpoints</code>. Vixi then snapshots files before destructive changes, and <code>/rollback</code> lists and restores them.</p>
         <ul>
-          <li>Vixi keeps the last 5 messages with file changes in each chat. Older changes can be undone with git.</li>
-          <li>If a later message changed the same files, Vixi offers to undo that change too.</li>
-          <li>If a file changed by hand since, Vixi asks before overwriting it.</li>
-          <li>Undo isn&apos;t available while a reply is still running.</li>
-          <li>Undo covers the workspace folder. It skips folders such as <code>.git</code>, <code>node_modules</code>, <code>dist</code> and <code>build</code>, and files over 5 MB. It never touches your own <code>.git</code>.</li>
-          <li>Change records older than 30 days are removed.</li>
+          <li>Checkpoints are kept in a separate git store in Vixi&apos;s folder. Your own <code>.git</code> is never touched.</li>
+          <li>In the desktop app, the review pane&apos;s <strong>Last turn</strong> view shows what Vixi just changed, and you can revert uncommitted changes there.</li>
+          <li>In a chat, <code>/undo</code> removes the last exchange from the conversation. It doesn&apos;t change files.</li>
+          <li>Older changes can be undone with git.</li>
         </ul>
+        <p>Read more in <Link href="/docs/user-guide/checkpoints-and-rollback">Checkpoints and rollback</Link>.</p>
       </Sec>
 
       <Sec page={P} id="safety">
-        <p>Coding follows your <Link href="/docs/connections#approval-modes">approval mode</Link>. When your coding agent runs on your computer, most permission questions are answered on the computer by the run&apos;s policy: reading, editing inside the run folder, and safe commands are allowed. Risky actions such as <code>git push</code>, <code>sudo</code> or anything outside the folder come to you as an approval card.</p>
-        <p>On that card you can allow once, decline with feedback, or <strong>Allow for this project</strong>. Project rules can only cover commands and file edits. Deleting, force pushing, pushing, network transfers, privilege changes, payments and deploys are never saved as a project rule.</p>
-        <p>In your workspace, Vixi keeps secrets in a gitignored <code>.env</code> file or environment variables, never in code or commits, and asks before rewriting pushed history or deleting other people&apos;s work.</p>
+        <p>Coding follows your <Link href="/docs/connections#approval-modes">approval mode</Link>. Commands that match a dangerous pattern, such as recursive deletes, piping a download into a shell, or overwriting system files, ask first in Manual. When your coding agent runs through Vixi&apos;s terminal, its own permission settings apply inside it.</p>
+        <p>On an approval you can allow once, for this session, or always. A scheduled task or other run with nobody present can&apos;t merge a pull request, publish a release or push to <code>main</code> by default. Pushes to other branches still run.</p>
+        <p>File writes to <code>~/.ssh</code> and to Vixi&apos;s own secret files are always blocked. Vixi can create a project&apos;s <code>.env</code> file, but it can&apos;t read the values back.</p>
       </Sec>
 
       <Sec page={P} id="limits">
         <ul>
-          <li>Your coding agent needs a paired computer that is online. If it is offline, Vixi says so and can do the work itself.</li>
+          <li>Your coding agent must be installed and signed in where Vixi runs. Vixi can&apos;t reach a coding agent on another computer.</li>
           <li>Cost and token numbers for your own agent come from that agent. Some agents don&apos;t report them.</li>
-          <li>Vixi can&apos;t open apps it builds on its cloud computer for you to use directly. It can share files and zips, or push to GitHub.</li>
+          <li>Apps Vixi builds on a remote machine aren&apos;t on your computer. It can share files, or push to GitHub.</li>
         </ul>
         <p>Related: <Link href="/docs/files">Files and documents</Link>, <Link href="/docs/delegation">Helpers</Link>, <Link href="/docs/computers">Your computers</Link>.</p>
       </Sec>

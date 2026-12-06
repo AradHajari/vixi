@@ -180,7 +180,7 @@ export default async function Security() {
           <h2 className="display-2">{t("cta.title")}</h2>
           <p className="lead mt-5 max-w-[560px]">{t("cta.lead")}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <PillLink href="/signup" size="lg">{t("cta.getTuti")}</PillLink>
+            <PillLink href="https://app.tavix.dev/sign-up" size="lg">{t("cta.getTuti")}</PillLink>
             <PillLink href="/docs/connections#approval-modes" variant="secondary" size="lg" chevron>{t("cta.how")}</PillLink>
           </div>
         </Reveal>

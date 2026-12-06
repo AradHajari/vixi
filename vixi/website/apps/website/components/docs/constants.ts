@@ -5,18 +5,14 @@ export const repoFile = (path: string) => `${REPO_URL}/blob/main/${path}`;
 export const repoDir = (path: string) => `${REPO_URL}/tree/main/${path}`;
 
 export const IMAGE_PREFIX = "ghcr.io/aradhajari/vixi-";
-export const IMAGE_TAG = "v0.2.1";
+export const IMAGE_TAG = "latest";
 export const IMAGES: ReadonlyArray<readonly [name: string, what: string]> = [
-  ["control", "Accounts, devices, approvals, the vault and workspace lifecycle"],
-  ["edge", "WebSocket and HTTP gateway for apps, computers and workspaces"],
-  ["web", "The Vixi AI web app"],
-  ["user", "One person's workspace: Hermes Agent with the Vixi patches and plugins"],
-  ["files", "Optional document and media service"],
-  ["browser", "Optional read-only browser volume"],
-  ["devtools", "Optional read-only coding tools volume"],
+  ["accounts", "Sign-in, accounts, the Vixi API, and the provisioner that starts one agent container per person"],
+  ["agent", "One person's Vixi: Hermes Agent with its web app and the Vixi plugins"],
+  ["agent-firewall", "Keeps agents from reaching each other, the server or its internal services"],
 ];
 
 /** Where a local install answers when no domain is set. */
 export const LOCAL_URL = "http://localhost:8080";
 /** The one-line install. */
-export const INSTALL_COMMAND = `curl -fsSL https://raw.githubusercontent.com/AradHajari/vixi/${IMAGE_TAG}/deploy/install.sh | bash`;
+export const INSTALL_COMMAND = `curl -fsSL ${RELEASES_URL}/latest/download/install.sh | sh`;

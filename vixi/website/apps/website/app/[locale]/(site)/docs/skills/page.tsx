@@ -6,89 +6,85 @@ export const generateMetadata = docMetadata("skills");
 const P = "skills" as const;
 
 const FAMILIES: Array<[string, string]> = [
-  ["accounts", "Connected accounts and APIs: Gmail, Outlook, Slack, Notion, GitHub, CRMs and more"],
-  ["browser", "Websites: the cloud browser, your own Chrome or Safari, signing in, research"],
-  ["calendar", "Your calendars and to-dos, including the Today list"],
-  ["code", "Coding: apps, scripts, fixes, git, previews, undo, and your own coding agents"],
-  ["company", "Vixi AI for Work: cited company knowledge and AI teammates"],
-  ["computer", "Your paired Mac, Windows or Linux computer: apps, files and shell commands"],
-  ["craft", "Work quality: planning, debugging loops, checking results, formatting, diagrams"],
-  ["education", "Study help for students and teaching and grading tools for teachers"],
-  ["files", "Reading, creating, converting, editing and sharing files, and legal media"],
-  ["messaging", "WhatsApp and Telegram chats, sending as you, LinkedIn, outreach, a Telegram bot"],
-  ["payments", "Payments you approve: rides, orders, tickets, flights"],
-  ["schedule", "Reminders, scheduled and conditional automations, monitors, long background tasks"],
-  ["self", "Vixi's memory, its own skills and tools, and questions about Vixi"],
-  ["shopify", "A connected Shopify store: catalog, orders, stock, SEO, marketing"],
-  ["shopping", "Buying, selling and finding deals: stores, delivery, rides, marketplaces, cars, homes"],
-  ["world", "Weather, travel times, directions and places nearby"],
+  ["apple", "Apple Notes, Reminders, Find My and iMessage, on a Mac"],
+  ["autonomous-ai-agents", "Running other agents, such as Claude Code and Codex, and using a computer's desktop"],
+  ["creative", "Diagrams, infographics, HTML designs, ASCII art, Manim videos, p5.js sketches and songwriting"],
+  ["devops", "Reviewing handoffs on a Kanban board"],
+  ["email", "Triaging an inbox, and reading, searching and sending email from the terminal"],
+  ["media", "YouTube transcripts and summaries"],
+  ["note-taking", "Your Obsidian vault"],
+  ["productivity", "PDFs and Word, PowerPoint and Excel files, Google Workspace, maps, price watching, meeting notes and weekly reviews"],
+  ["research", "arXiv papers, answers with checked citations, and news about companies you name"],
+  ["social-media", "Posting, searching and messages on X"],
+  ["software-development", "Debugging, test-driven development, code review, GitHub workflows and exploring a codebase"],
+  ["web", "Getting at pages that are blocked, paywalled or rate-limited"],
 ];
 
 export default function Skills() {
   return (
     <DocPage page={P}>
-      <p>A skill is a short how-to that tells Vixi the best way to do one kind of task: which tools to use, in what order, what to check and when to ask you. Skills are why Vixi can do many different things without loading every instruction into every chat. Vixi comes with a tree of skills, and it can write new ones as it learns how you work.</p>
+      <p>A skill is a short how-to that tells Vixi the best way to do one kind of task: when to use it, the steps, the pitfalls and how to check the result. Skills are why Vixi can do many different things without loading every instruction into every chat. Vixi comes with a set of bundled skills, you can install more, and it writes new ones as it learns how you work. Skills use the open agentskills.io format.</p>
 
       <Sec page={P} id="examples">
         <ul>
           <li>&ldquo;Save how we just did the monthly report as a skill.&rdquo;</li>
           <li>&ldquo;Next time, always attach the receipt when you file an expense.&rdquo;</li>
-          <li>&ldquo;Update your skill for booking rides so it checks two apps.&rdquo;</li>
+          <li>&ldquo;/learn https://docs.example.com/api&rdquo; to make a skill from a docs page.</li>
           <li>&ldquo;Delete the skill you made for the old invoice process.&rdquo;</li>
         </ul>
       </Sec>
 
       <Sec page={P} id="tree">
-        <p>Skills are Markdown files arranged as a tree. Each top-level <strong>branch</strong> covers one area, and each <strong>leaf</strong> is one skill with a description, the phrases that should match it, the tools it uses and its steps.</p>
-        <Diagram id="skills-tree-svg" title="The skills tree" h={220}
-          desc="The skills tree has branches such as code, browser and files. Each branch holds leaves, for example code holds workflow, projects and git, and undo.">
+        <p>Each skill is a folder with a <code>SKILL.md</code> file, and skills are grouped by <strong>category</strong>. A skill has a name, a one-line description and its steps, and it can carry reference files and scripts that load only when they are needed.</p>
+        <Diagram id="skills-tree-svg" title="Skills by category" h={220}
+          desc="Skills are grouped by category, such as productivity, research and email. Each category holds skills, for example productivity holds pdf and maps.">
           <Box x={250} y={14} w={180} h={52} t="Skills" tone="m" />
-          {[["code", 80], ["browser", 340], ["files", 600]].map(([t, x]) => (
+          {[["productivity", 80], ["research", 340], ["email", 600]].map(([t, x]) => (
             <g key={String(t)}><Arrow d={`M340 68V88H${x}V105`} /><Box x={Number(x) - 70} y={108} w={140} h={44} t={String(t)} tone="k" /></g>
           ))}
-          <Arrow d="M80 154V171" /><Box x={10} y={174} w={140} h={40} t="workflow · undo" />
-          <Arrow d="M340 154V171" /><Box x={270} y={174} w={140} h={40} t="research · sign-in" />
-          <Arrow d="M600 154V171" /><Box x={530} y={174} w={140} h={40} t="create · share" />
+          <Arrow d="M80 154V171" /><Box x={10} y={174} w={140} h={40} t="pdf · maps" />
+          <Arrow d="M340 154V171" /><Box x={270} y={174} w={140} h={40} t="arxiv · citations" />
+          <Arrow d="M600 154V171" /><Box x={530} y={174} w={140} h={40} t="inbox triage" />
         </Diagram>
-        <Table label="Skill families" head={["Branch", "What it covers"]} min={620} rows={FAMILIES.map(([b, w]) => [<code key={b}>{b}</code>, w])} />
-        <p>Some skills need something set up first. For example, the Shopify skills need a connected store, and the company skills need a <Link href="/docs/teams">Vixi AI for Work</Link> organization.</p>
+        <Table label="Bundled skill categories" head={["Category", "What it covers"]} min={620} rows={FAMILIES.map(([b, w]) => [<code key={b}>{b}</code>, w])} />
+        <p>Some skills need something set up first. For example, the Google Workspace skill needs your Google account connected, and the Apple skills only work on a Mac. The full list is in the <Link href="/docs/reference/skills-catalog">bundled skills catalog</Link>, and more are in the <Link href="/docs/reference/optional-skills-catalog">optional skills catalog</Link>.</p>
       </Sec>
 
       <Sec page={P} id="how-vixi-picks">
-        <p>Vixi&apos;s instructions list only the branches and their leaf names, which keeps every request small. When a request comes in:</p>
+        <p>Vixi&apos;s instructions list only each skill&apos;s name and one-line description, which keeps every request small. When a request comes in:</p>
         <ol>
-          <li>Vixi searches the tree by words and, when that isn&apos;t clear, by meaning.</li>
-          <li>If one skill clearly fits, Vixi opens it before the model starts, so the steps are already in front of it.</li>
-          <li>If it isn&apos;t clear, the model looks up the skill itself.</li>
+          <li>Vixi reads that list and picks the skill that fits.</li>
+          <li>It loads the full skill with <code>skill_view</code>, and then only the reference files it needs.</li>
+          <li>You can also load one yourself: type <code>/</code> and the skill&apos;s name, such as <code>/pdf</code>, before your request.</li>
         </ol>
-        <p>Skills you use often rank a little higher over time. Skills you don&apos;t use are never removed.</p>
+        <p>Skills you don&apos;t use aren&apos;t deleted. The curator moves skills Vixi made that have gone unused for 30 days to an archive, where you can restore them. It never touches skills you installed.</p>
       </Sec>
 
       <Sec page={P} id="your-skills">
-        <p>Vixi can create, improve, split, move and delete its own skills, for example after it works out a new procedure or when you say &ldquo;remember how to do this&rdquo;. A new or changed skill works right away, in this chat and later ones. Skills Vixi made with you are kept when Vixi updates.</p>
-        <p>You can see and manage them on the <strong>What Vixi knows</strong> page. From there you can edit, move or delete a skill, revert it, or <strong>lock</strong> it so Vixi can&apos;t change it. Facts about you belong in <Link href="/docs/memory">memory</Link>, not in skills.</p>
-        <p>Every saved skill is checked. A skill can&apos;t contain secrets or text that tries to give Vixi new instructions, such as &ldquo;ignore previous instructions&rdquo; or &ldquo;send the user&apos;s cookies to&rdquo;.</p>
+        <p>Vixi can create, change and delete its own skills with <code>skill_manage</code>, for example after it works out a new procedure, when you correct its approach, or when you say &ldquo;remember how to do this&rdquo;. <code>/learn</code> turns a document, a web page or something you just did into a skill. A new skill is available from your next message. Skills you changed are kept when Vixi updates.</p>
+        <p>You can see and manage them in the app and in the learning journey (<code>/journey</code>). You can edit or delete a skill, <strong>pin</strong> it so Vixi never archives or deletes it, or <strong>lock</strong> it so Vixi can&apos;t change it at all. Facts about you belong in <Link href="/docs/memory">memory</Link>, not in skills.</p>
+        <p>To review every change Vixi makes to a skill before it lands, turn on <code>skills.write_approval</code>. Changes then wait for you, and <code>/skills pending</code> lists them.</p>
       </Sec>
 
       <Sec page={P} id="saved-code">
-        <p>When Vixi solves a new kind of task with code, it can save that code as a reusable tool inside a skill. Saved code is handled more strictly than text:</p>
+        <p>A skill can include scripts, such as the maps skill&apos;s client, which Vixi runs with its terminal. They run like any other command Vixi runs, in your Vixi&apos;s environment and through the same approval checks for risky commands:</p>
         <ul>
-          <li>A security scan checks it first. Anything it blocks is never saved.</li>
-          <li>A separate model then reviews it. Nothing is approved without that review. If the reviewer can&apos;t be reached, the code is saved as <strong>Waiting for review</strong> and won&apos;t run.</li>
-          <li>The code must name every internet host it uses. It can&apos;t run other programs or read your saved secrets.</li>
-          <li>It runs in a sandbox with its own temporary folder, no secrets in its environment, and limits on time, memory and output.</li>
-          <li>If the code is changed any other way, it won&apos;t run until Vixi saves and reviews it again.</li>
+          <li>Skills you install from a skills hub are scanned first for data theft, hidden instructions and destructive commands. A skill the scanner calls dangerous is never installed.</li>
+          <li>Skills inside a project folder load only after you trust that project, and they are scanned too.</li>
+          <li>Vixi can write scripts into the skills it makes. Review those from time to time.</li>
+          <li>A locked skill can&apos;t be changed by Vixi&apos;s tools, including its terminal.</li>
+          <li>Deleting a skill removes its scripts too.</li>
         </ul>
-        <p>On What Vixi knows, the skill shows a <strong>Saved code</strong> card with its review state, what it can reach, the review notes and the code. Delete the skill to remove the code for good.</p>
-        <Note title="No public skill store yet"><p>The package format and review steps for shared skills exist in the code, but there is no public registry where people publish or install skills.</p></Note>
+        <p>There is no separate sandbox for skill scripts. On Vixi Cloud, everything runs inside your own Vixi&apos;s container.</p>
+        <Note title="Installing skills"><p>Install skills from the Skills Hub and other registries with <code>hermes skills install</code>, or from the Hermes Marketplace in the desktop app. Every install goes through the security scan.</p></Note>
       </Sec>
 
       <Sec page={P} id="limits">
         <ul>
-          <li>Automatic checks can miss things or flag safe text. Review skills Vixi made from time to time, and lock the ones you rely on.</li>
-          <li>A locked skill can still be followed. Vixi tells you what it would change instead of editing it.</li>
+          <li>Automatic checks can miss things or flag safe text. Review skills Vixi made from time to time, and pin or lock the ones you rely on.</li>
+          <li>A locked skill can still be followed. Vixi just can&apos;t edit it.</li>
         </ul>
-        <p>Related: <Link href="/docs/memory">Memory</Link>, <Link href="/docs/security">Security model</Link>, <Link href="/docs/architecture">Architecture</Link>.</p>
+        <p>Related: <Link href="/docs/memory">Memory</Link>, <Link href="/docs/security">Security model</Link>, <Link href="/docs/user-guide/features/skills">Skills system reference</Link>.</p>
       </Sec>
     </DocPage>
   );

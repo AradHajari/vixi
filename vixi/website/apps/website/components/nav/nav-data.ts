@@ -188,7 +188,7 @@ export function buildNav(t: Translator): NavItem[] {
           title: n("download.group"),
           primary: true,
           links: [
-            { label: n("download.web.label"), href: "/app", line: n("download.web.line"), status: "live" },
+            { label: n("download.web.label"), href: "https://app.tavix.dev", line: n("download.web.line"), status: "live" },
             { label: n("download.android.label"), href: "/downloads", line: n("download.android.line"), status: "beta" },
             { label: n("download.iphone.label"), href: "/downloads", line: n("download.iphone.line"), status: "soon" },
             { label: n("download.desktop.label"), href: "/downloads", line: n("download.desktop.line"), status: "soon" },

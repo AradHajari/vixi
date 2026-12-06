@@ -58,8 +58,8 @@ export function MobileMenu({ open, path, onClose }: { open: boolean; path: strin
           })}
         </ul>
         <div className="mob-i mt-8 grid grid-cols-2 gap-3" style={{ "--i": nav.length } as CSSProperties}>
-          <Link href="/signin" onClick={onClose} className="btn-pill btn-pill-secondary">{t("signIn")}</Link>
-          <Link href="/signup" onClick={onClose} className="btn-pill btn-pill-primary">{t("getTuti")}</Link>
+          <Link href="https://app.tavix.dev/sign-in" onClick={onClose} className="btn-pill btn-pill-secondary">{t("signIn")}</Link>
+          <Link href="https://app.tavix.dev/sign-up" onClick={onClose} className="btn-pill btn-pill-primary">{t("getTuti")}</Link>
         </div>
       </nav>
     </div>

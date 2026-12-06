@@ -26,7 +26,7 @@ export default async function UseCasesIndex() {
             <h1 className="display-1">{t("index.title")}</h1>
             <p className="lead mt-6 max-w-[640px]">{t("index.lead")}</p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">
-              <PillLink href="/signup" size="lg">{t("cta.getTuti")}</PillLink>
+              <PillLink href="https://app.tavix.dev/sign-up" size="lg">{t("cta.getTuti")}</PillLink>
               <PillLink href="/downloads" variant="secondary" size="lg" chevron>{t("cta.download")}</PillLink>
             </div>
           </div>
@@ -59,7 +59,7 @@ export default async function UseCasesIndex() {
           <CtaBand
             title={t("index.ctaTitle")}
             lead={t("cta.free")}
-            primary={{ href: "/signup", label: t("cta.getTuti") }}
+            primary={{ href: "https://app.tavix.dev/sign-up", label: t("cta.getTuti") }}
             secondary={{ href: "/downloads", label: t("cta.download") }}
           />
         </Reveal>

@@ -16,8 +16,8 @@ import "@/components/edu/edu-site.css";
 type Plan = { id: "students" | "teachers" | "school" | "district"; tool: Tool; href: string; featured?: boolean };
 // No paid student plan: billing has only free/plus/pro (/v1/config). lib/i18n/brand-guard.test.ts keeps that copy out of the messages.
 const PLANS: Plan[] = [
-  { id: "students", tool: "cards", href: "/signup?for=student" },
-  { id: "teachers", tool: "grade", href: "/signup?for=teacher" },
+  { id: "students", tool: "cards", href: "https://app.tavix.dev/sign-up" },
+  { id: "teachers", tool: "grade", href: "https://app.tavix.dev/sign-up" },
   { id: "school", tool: "notes", href: SCHOOL_CONTACT_PAGE },
   { id: "district", tool: "tutor", href: SCHOOL_CONTACT_PAGE },
 ];

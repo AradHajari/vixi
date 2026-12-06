@@ -54,12 +54,12 @@ const STRUCT: Record<UseCaseSlug, Struct> = {
   email: { status: "live", demo: "email", apps: ["gmail", "google", "calendar", "drive"], related: ["calendar", "slack", "memory"] },
   calendar: { status: "live", demo: "calendar", apps: ["calendar", "google", "gmail"], related: ["email", "travel", "memory"] },
   slack: { status: "live", demo: "slack", apps: ["slack", "calendar", "github"], related: ["email", "github", "calendar"] },
-  travel: { status: "live", demo: "travel", apps: ["duffel", "calendar", "gmail", "airbnb"], related: ["payments", "calendar", "memory"] },
-  payments: { status: "live", demo: "payments", apps: ["phone", "duffel", "stripe"], related: ["travel", "shopping", "devices"] },
+  travel: { status: "soon", demo: "travel", apps: ["duffel", "calendar", "gmail", "airbnb"], related: ["payments", "calendar", "memory"] },
+  payments: { status: "soon", demo: "payments", apps: ["phone", "duffel", "stripe"], related: ["travel", "shopping", "devices"] },
   github: { status: "live", demo: "github", apps: ["github", "claude", "codex", "slack"], related: ["coding", "slack", "devices"] },
   memory: { status: "live", demo: "memory", apps: ["gmail", "calendar", "slack", "whatsapp"], related: ["email", "travel", "devices"] },
   devices: { status: "live", demo: "devices", apps: ["phone", "files", "terminal", "browser"], related: ["memory", "coding", "payments"] },
-  shopping: { status: "live", demo: "shopping", apps: ["browser", "stripe", "phone"], related: ["payments", "travel", "memory"] },
+  shopping: { status: "soon", demo: "shopping", apps: ["browser", "stripe", "phone"], related: ["payments", "travel", "memory"] },
 };
 
 /**

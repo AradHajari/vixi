@@ -9,85 +9,86 @@ export default function Architecture() {
   return (
     <DocPage page={P}>
       <Sec page={P} id="layers">
-        <p>Your apps talk to a small server. The server starts a private workspace for each person. The agent runs in that workspace, and its model calls go through a separate model proxy that holds the model keys.</p>
+        <p>Vixi is <Link href="https://github.com/NousResearch/hermes-agent">Hermes Agent</Link> by Nous Research, with Vixi&apos;s apps and cloud around it. This page shows Vixi Cloud. Your apps talk to your own Vixi through a small edge. An accounts service signs you in and creates one private Vixi for each person. The agent runs in that Vixi, and its model calls go through a separate model proxy that holds the model keys. A self-hosted server runs the same stack.</p>
         <Diagram id="layers-svg" title="Vixi layers" h={520}
-          desc="Apps connect to the edge and control services. Control manages the workspaces and uses Postgres and Redis. Each workspace opens a tunnel to the edge, and calls the model proxy and the file service. Browser and developer tools are mounted read-only.">
-          <Box x={20} y={16} w={150} h={62} t="Web app" s={["@vixi/ui"]} />
-          <Box x={183} y={16} w={150} h={62} t="Desktop" s={["Tauri 2"]} />
-          <Box x={346} y={16} w={150} h={62} t="Phone" s={["Expo, React Native"]} />
-          <Box x={509} y={16} w={150} h={62} t="Chrome extension" s={["Manifest V3"]} />
+          desc="Apps and chat apps reach your Vixi through the edge, which wakes it when it is asleep. The accounts service signs you in, creates your Vixi and stores accounts in Postgres. Your Vixi calls the model proxy, drives a browser and works in the apps you connect.">
+          <Box x={20} y={16} w={150} h={62} t="Web app" s={["Hermes web app"]} />
+          <Box x={183} y={16} w={150} h={62} t="Desktop" s={["Electron"]} />
+          <Box x={346} y={16} w={150} h={62} t="Phone" s={["Capacitor"]} />
+          <Box x={509} y={16} w={150} h={62} t="Chat apps" s={["Telegram, Slack…"]} />
           <Arrow both d="M190 82V130" />
           <Arrow both d="M490 82V130" />
-          <Label x={204} y={110}>Chat, tools and devices</Label>
-          <Label x={476} y={110} end>Accounts and settings</Label>
-          <Box x={60} y={134} w={260} h={68} t="Edge" s={["WebSocket and HTTP gateway"]} tone="k" />
-          <Box x={360} y={134} w={260} h={68} t="Control" s={["Accounts, vault, workspaces"]} tone="k" />
+          <Label x={204} y={110}>Chats and tools</Label>
+          <Label x={476} y={110} end>Sign-in and account</Label>
+          <Box x={60} y={134} w={260} h={68} t="Edge" s={["Traefik, wakes sleeping agents"]} tone="k" />
+          <Box x={360} y={134} w={260} h={68} t="Accounts" s={["Sign-in, billing, your Vixi"]} tone="k" />
           <Arrow both d="M190 206V268" />
-          <Label x={204} y={242}>Tunnel</Label>
+          <Label x={204} y={242}>Your address</Label>
           <Arrow d="M430 206V268" />
-          <Label x={420} y={242} end>Start and sleep</Label>
+          <Label x={420} y={242} end>Create and update</Label>
           <Arrow both d="M560 206V268" />
-          <Box x={500} y={272} w={160} h={84} t="Data" s={["Postgres", "Redis"]} />
-          <Box x={20} y={272} w={450} h={84} t="One workspace per person" s={["Hermes Agent, Vixi patches and plugins", "SQLite, files and memory on a private volume"]} tone="m" />
+          <Box x={500} y={272} w={160} h={84} t="Data" s={["Postgres"]} />
+          <Box x={20} y={272} w={450} h={84} t="One Vixi per person" s={["Hermes Agent with the Vixi plugins", "Chats, files and memory on a private volume"]} tone="m" />
           <Arrow d="M95 360V414" />
           <Arrow d="M245 360V414" />
           <Arrow d="M395 414V360" />
           <Box x={20} y={418} w={150} h={84} t="Model proxy" s={["LiteLLM", "Model keys"]} />
-          <Box x={183} y={418} w={150} h={84} t="File service" s={["Documents and", "media, optional"]} />
-          <Box x={346} y={418} w={150} h={84} t="Tool volumes" s={["Browser, devtools", "Read-only"]} />
+          <Box x={183} y={418} w={150} h={84} t="Browser" s={["Websites, driven", "by the agent"]} />
+          <Box x={346} y={418} w={150} h={84} t="Connected apps" s={["Gmail, GitHub,", "MCP servers"]} />
         </Diagram>
       </Sec>
       <Sec page={P} id="clients">
         <ul>
-          <li><strong>Web and desktop</strong> share the <code>@vixi/ui</code> interface. The desktop app for macOS, Windows and Linux is built with Tauri 2.</li>
-          <li><strong>Phone</strong> is an Expo and React Native app. A phone shows chats and approvals. It never runs tools for the agent.</li>
-          <li><strong>Chrome extension</strong> is a Manifest V3 extension. It pairs as its own device and lets Vixi work in your open tabs.</li>
-          <li><strong>Computer connector</strong> is <code>vixi-node</code>, a Python program that gives Vixi access to the folders and tools you allow. The desktop app includes it.</li>
+          <li><strong>Web app.</strong> Every Vixi serves Hermes Agent&apos;s own web app, in Vixi&apos;s look, at its address.</li>
+          <li><strong>Desktop.</strong> The app for macOS, Windows and Linux is Hermes Desktop, built with Electron. It connects to your Vixi Cloud or a server, or runs Vixi on the computer itself.</li>
+          <li><strong>Phone.</strong> A Capacitor app for Android, with iPhone coming. It signs in with your Vixi account, shows your Vixi, and adds notifications, approvals and sharing. A phone never runs tools for the agent.</li>
+          <li><strong>Chat apps and the terminal.</strong> Hermes Agent&apos;s messaging gateway connects Telegram, WhatsApp, Slack, Discord and more. The <code>hermes</code> command gives you the same agent in a terminal.</li>
         </ul>
-        <p><Link href="/docs/multi-device">Devices and computer use</Link> explains pairing and limits.</p>
+        <p><Link href="/docs/desktop">Desktop apps</Link> and <Link href="/docs/mobile">Mobile apps</Link> explain each app.</p>
       </Sec>
       <Sec page={P} id="server">
         <ul>
-          <li><strong>Edge</strong> keeps the live connections. Apps and computers connect to <code>/v1/connect</code>. Each workspace opens its own outbound tunnel to <code>/v1/tunnel</code>. Requests for a person&apos;s workspace use <code>/u</code> and travel through that tunnel.</li>
-          <li><strong>Control</strong> handles accounts, devices, connections and the encrypted vault. It also starts workspaces, puts them to sleep and wakes them. It updates its database schema when it starts.</li>
-          <li><strong>Postgres</strong> stores control&apos;s data. <strong>Redis</strong> carries messages between services and tracks which devices are online.</li>
+          <li><strong>Accounts</strong> runs at <code>app.tavix.dev</code>. It handles sign-up and sign-in, billing through Stripe and the Vixi API that the apps use. It is also the OpenID Connect issuer your Vixi trusts for sign-in.</li>
+          <li><strong>Edge</strong> is Traefik. It routes <code>&lt;name&gt;.agents.tavix.dev</code> to your Vixi. With Sablier it stops a Vixi that has been idle and starts it again on the next request.</li>
+          <li><strong>Postgres</strong> stores accounts, plans and the model proxy&apos;s data. Your chats aren&apos;t in it: they live in your Vixi.</li>
         </ul>
-        <p>Control manages workspace containers through a Docker policy proxy. The proxy accepts a short list of calls, such as starting a correctly named and labelled workspace container, and refuses the rest.</p>
+        <p>A provisioner creates, updates and removes the Vixi containers. It is the only part of the server with full access to Docker.</p>
       </Sec>
       <Sec page={P} id="workspace">
-        <p>Each person gets one container and one private volume. The container runs upstream <strong>Hermes Agent v0.23.0</strong> at a pinned commit. Vixi adds patches and two plugins, <code>hermes-cloud</code> and <code>vixi-memory</code>. Each patch must match the upstream code exactly, or the image build fails.</p>
+        <p>Each person gets one container and one private volume. The container runs upstream Hermes Agent&apos;s own image, unchanged, with its gateway and web app turned on. Vixi adds two plugins and a short start-up step:</p>
         <ul>
-          <li><strong>s6-overlay</strong> starts and supervises the processes in the container.</li>
-          <li><strong>The agent</strong> runs as a regular user, not root. Its API listens only inside the container.</li>
-          <li><strong>SQLite</strong> stores chats. The image builds its own SQLite 3.53.4, which includes a fix for a write-ahead log bug that could corrupt data.</li>
-          <li><strong>Memory</strong> is a tree of Markdown files on the same private volume.</li>
+          <li><strong>The Vixi sign-in provider</strong> accepts only the owner&apos;s Vixi account, so even another Vixi user can&apos;t open your Vixi. The same plugin sends push notifications to your phone, for example when Vixi needs your approval.</li>
+          <li><strong>The Vixi model provider</strong> sends model calls to the model proxy with your own key, limited to your plan&apos;s models and allowance.</li>
+          <li><strong>The agent</strong> keeps chats in SQLite, and memory, skills, settings and files on the same private volume.</li>
+          <li><strong>Backups</strong> of the volume are encrypted before they leave the server.</li>
         </ul>
+        <p>See the <Link href="/docs/developer-guide/architecture">Hermes Agent architecture</Link> for how the agent itself works.</p>
       </Sec>
       <Sec page={P} id="shared">
         <ul>
-          <li><strong>Model proxy</strong> runs LiteLLM. It holds the model keys, so they are not stored in workspaces.</li>
-          <li><strong>File service</strong> (<code>hermes-files</code>) reads, converts and creates documents and media. A workspace sends it the files for one job and gets the result back.</li>
-          <li><strong>Browser volume</strong> (<code>hermes-browser</code>) contains headless Chrome, Node.js and browser automation tools.</li>
-          <li><strong>Developer tools volume</strong> (<code>hermes-devtools</code>) contains tools such as ripgrep, GitHub CLI, uv, pnpm and Zig.</li>
+          <li><strong>Model proxy</strong> runs LiteLLM. It holds the provider keys, so they are not stored in anyone&apos;s Vixi. Each Vixi gets its own key for it, with a spending limit.</li>
+          <li><strong>Agent firewall</strong> keeps each Vixi from reaching the others, the server and the internal services.</li>
+          <li><strong>Sablier</strong> puts idle Vixis to sleep and wakes them, so a sleeping Vixi uses no memory or CPU.</li>
+          <li><strong>Desktop model access.</strong> A Vixi on your own computer can use your plan&apos;s models too, through the public model proxy at <code>models.tavix.dev</code>.</li>
         </ul>
-        <p>Workspaces mount the browser and developer tools as read-only volumes. This keeps the workspace image smaller, and a workspace can&apos;t change the shared tools.</p>
+        <p>Each Vixi can use the internet. On the shared network it can reach only the edge and the model proxy.</p>
         <Table label="Secret ownership and trust boundaries" head={["Service", "Holds", "Never sees"]} min={620} rows={[
-          ["Control", "Postgres, signing private key, encrypted OAuth refresh tokens, vault ciphertext", "Raw Docker socket (goes through Docker policy proxy)"],
-          ["Edge", "JWT public key only (verifies tokens), Redis pub/sub", "Signing private key, Postgres, LLM provider keys, OAuth tokens"],
-          ["Model proxy", "Encrypted LLM provider API keys (managed by control)", "User files, OAuth tokens, Docker socket"],
-          ["Docker policy proxy", "Docker socket; enforces container policy and per-workspace nftables rules", "User chats, OAuth tokens, LLM keys"],
-          ["User workspace", "Its own home volume and short-lived scoped proxy token", "LLM provider keys, OAuth refresh tokens, Docker socket, other users' containers"],
+          ["Accounts", "Accounts, sessions, billing records, encrypted secrets", "Your chats, memory and files"],
+          ["Edge", "HTTPS certificates", "Model keys, your Vixi's data"],
+          ["Model proxy", "Provider API keys, one virtual key per Vixi", "Your files, your Vixi's settings"],
+          ["Provisioner", "Docker access to create and update each Vixi", "Your chats, model provider keys"],
+          ["Your Vixi", "Its own volume, your connected apps' tokens and its own model proxy key", "Provider API keys, other people's Vixis, the Docker socket"],
         ]} />
       </Sec>
       <Sec page={P} id="tool-call">
-        <p>In this example, you ask Vixi from your phone to run the tests on your laptop.</p>
+        <p>In this example, you ask Vixi from your phone to run the tests in one of your projects.</p>
         <Diagram id="call-svg" title="One tool call" h={452}
-          desc="The phone sends a message through the edge to the workspace. The workspace calls the model proxy, which returns a tool call. The workspace checks whether approval is needed. The edge sends the command to the laptop, which applies its own limits and returns the result. The workspace sends the reply to the phone.">
-          {(["Phone", "Edge", "Workspace", "Model proxy", "Laptop"] as const).map((n, i) => (
-            <g key={n}><path className="a" d={`M${70 + i * 135} 60V436`} strokeOpacity={0.35} /><Box x={14 + i * 135} y={14} w={112} h={44} t={n} tone={n === "Workspace" ? "m" : ""} /></g>
+          desc="The phone sends a message to the gateway, which starts a turn of the agent. The agent calls the model proxy, which returns a tool call. The agent checks whether approval is needed. The gateway runs the command in the terminal and returns the result. The agent sends the reply to the phone.">
+          {(["Phone", "Gateway", "Agent", "Model proxy", "Terminal"] as const).map((n, i) => (
+            <g key={n}><path className="a" d={`M${70 + i * 135} 60V436`} strokeOpacity={0.35} /><Box x={14 + i * 135} y={14} w={112} h={44} t={n} tone={n === "Agent" ? "m" : ""} /></g>
           ))}
           <Arrow d="M72 96H200" /><Label x={138} y={88} mid>1. Message</Label>
-          <Arrow d="M207 126H335" /><Label x={273} y={118} mid>2. Tunnel</Label>
+          <Arrow d="M207 126H335" /><Label x={273} y={118} mid>2. Turn</Label>
           <Arrow d="M342 156H470" /><Label x={408} y={148} mid>3. Model call</Label>
           <Arrow d="M473 194H345" /><Label x={408} y={186} mid>4. Tool call</Label>
           <Box x={278} y={212} w={124} h={52} t="5. Check" s={["Approval needed?"]} tone="k" />
@@ -98,24 +99,22 @@ export default function Architecture() {
           <Arrow d="M338 420H75" /><Label x={138} y={412} mid>10. Reply</Label>
         </Diagram>
         <ol>
-          <li>Your message goes through the edge and the workspace&apos;s tunnel to the agent.</li>
-          <li>The agent calls the model. The model asks to run a command on the laptop.</li>
-          <li>The workspace checks your <Link href="/docs/connections#approval-modes">approval mode</Link>. If it needs to ask, it shows a card on your devices.</li>
-          <li>The edge sends the allowed command to the laptop. The connector applies its own folder limits, and its local approval rule if you turned one on.</li>
+          <li>Your message reaches your Vixi&apos;s gateway, which starts a turn of the agent.</li>
+          <li>The agent calls the model. The model asks to run a command.</li>
+          <li>The agent checks the command against known dangerous patterns and your <Link href="/docs/connections#approval-modes">approval mode</Link>. If it needs to ask, the prompt appears in the chat and as a notification on your phone.</li>
+          <li>The command runs in your Vixi&apos;s terminal: in its container on Vixi Cloud, or on your computer when Vixi runs there.</li>
           <li>The result returns to the agent, which can call the model again or reply.</li>
         </ol>
       </Sec>
       <Sec page={P} id="stack">
         <Table label="Tech stack" head={["Part", "Built with"]} rows={[
-          ["Web interface", "React and TypeScript"],
-          ["Desktop app", "Tauri 2 and Rust"],
-          ["Phone app", "Expo 58 and React Native 0.88"],
-          ["Browser extension", "TypeScript, Chrome Manifest V3"],
-          ["Control", "TypeScript, Fastify 5, Drizzle ORM, Postgres, Redis"],
-          ["Edge", "TypeScript, ws, Redis"],
-          ["Workspace", "Python 3.14, Hermes Agent v0.23.0, SQLite 3.53.4, s6-overlay"],
-          ["Computer connector", "Python 3.11 or later"],
-          ["File service", "Python 3.12"],
+          ["Agent", "Python, Hermes Agent, SQLite"],
+          ["Web app", "Hermes Agent's web app: React, TypeScript, Vite"],
+          ["Desktop app", "Hermes Desktop: Electron, React, TypeScript"],
+          ["Phone app", "Capacitor 9"],
+          ["Accounts", "TypeScript, Next.js, Better Auth, Drizzle ORM, Postgres"],
+          ["Billing", "Stripe"],
+          ["Edge", "Traefik 3, Sablier"],
           ["Model proxy", "LiteLLM"],
         ]} />
       </Sec>

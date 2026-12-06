@@ -18,7 +18,7 @@ export async function PricingFaq() {
             <h2 className="display-2">{t("title")}</h2>
             <p className="body-lg mt-5 text-muted">{t("lead")}</p>
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <PillLink href="/signup">{t("getTuti")}</PillLink>
+              <PillLink href="https://app.tavix.dev/sign-up">{t("getTuti")}</PillLink>
               <LearnMore href="/pricing">{t("seePricing")}</LearnMore>
             </div>
           </div>

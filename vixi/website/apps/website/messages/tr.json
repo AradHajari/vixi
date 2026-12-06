@@ -3,13 +3,13 @@
     "titleTemplate": "%s · Vixi AI",
     "default": {
       "title": "Vixi AI: Yapay zekâ asistanınız Vixi ile tanışın",
-      "description": "Vixi, Vixi AI’in yapay zekâ asistanıdır. Uygulamalarınızda ve cihazlarınızda çalışır, sevdiklerinizi hatırlar ve işleri sizin için yapar: kodlama ajanlarınızı çalıştırır, onayınızla ödeme yapar, uçuş ayırtır, toplantı planlar ve e-postaları yanıtlar."
+      "description": "Vixi, Vixi AI’in yapay zekâ asistanıdır. Uygulamalarınızda ve cihazlarınızda çalışır, sevdiklerinizi hatırlar ve işleri sizin için yapar: kodlama ajanlarınızı çalıştırır, araştırma yapar, toplantı planlar ve e-postaları yanıtlar."
     }
   },
   "brand": {
     "tagline": "İşleri halleden yapay zekâ Vixi ile tanışın.",
-    "oneLiner": "Vixi, Vixi AI’in yapay zekâ asistanıdır. Uygulamalarınızda ve cihazlarınızda çalışır, sevdiklerinizi hatırlar ve işleri sizin için yapar: kodlama ajanlarınızı çalıştırır, onayınızla ödeme yapar, uçuş ayırtır, toplantı planlar ve e-postaları yanıtlar.",
-    "boilerplate": "Vixi AI, uygulamalarınızda ve cihazlarınızda çalışan yapay zekâ asistanı Vixi’yi geliştirir. Vixi; GitHub, Slack, Gmail, Google Takvim, WhatsApp, Telegram, Signal, Spotify ve bilgisayarınıza bağlanır ve bunlarda işleri sizin için yapar. Kodlamada kendi Claude Code veya Codex’inizi çalıştırır: istemi yazar, işi inceler ve pull request’i size gönderir. Kişilerinizi ve tercihlerinizi her sohbette ve her cihazda hatırlar; her anıyı görebilir, düzenleyebilir ve silebilirsiniz. Onayınızla ödeme yapar, uçuş ayırtır, toplantı planlar ve e-posta taslağı hazırlar. Başlamak ücretsizdir; web’de ve Android’de.",
+    "oneLiner": "Vixi, Vixi AI’in yapay zekâ asistanıdır. Uygulamalarınızda ve cihazlarınızda çalışır, sevdiklerinizi hatırlar ve işleri sizin için yapar: kodlama ajanlarınızı çalıştırır, araştırma yapar, toplantı planlar ve e-postaları yanıtlar.",
+    "boilerplate": "Vixi AI, uygulamalarınızda ve cihazlarınızda çalışan yapay zekâ asistanı Vixi’yi geliştirir. Vixi; GitHub, Slack, Gmail, Google Takvim, WhatsApp, Telegram, Signal, Spotify ve bilgisayarınıza bağlanır ve bunlarda işleri sizin için yapar. Kodlamada kendi Claude Code veya Codex’inizi çalıştırır: istemi yazar, işi inceler ve pull request’i size gönderir. Kişilerinizi ve tercihlerinizi her sohbette ve her cihazda hatırlar; her anıyı görebilir, düzenleyebilir ve silebilirsiniz. Toplantı planlar, e-posta taslağı hazırlar ve işleri bir zamanlamaya göre çalıştırır. Nous Research’ün Hermes Agent’ına dayanır ve MIT lisansıyla açık kaynaktır. Kendi model anahtarınızla ücretsizdir; Mac, Windows, Linux, Android ve web’de.",
     "beta": "Vixi herkese açık betada"
   },
   "common": {
@@ -62,7 +62,7 @@
       },
       "tasks": {
         "label": "İşleri sizin için yapar",
-        "line": "Kod yazar, öder, plan yapar, işinizi yürütür."
+        "line": "Kod yazar, araştırır, plan yapar, işleri zamanlamaya göre çalıştırır."
       },
       "memory": {
         "label": "Bellek",
@@ -70,7 +70,7 @@
       },
       "approvals": {
         "label": "Onaylar ve ödemeler",
-        "line": "Sizin adınıza göndermeden veya ödemeden önce sorar."
+        "line": "Sizin adınıza göndermeden veya riskli bir şey yapmadan önce sorar."
       },
       "feature": {
         "title": "Vixi’nin Claude Code’unuzla bir hatayı düzeltişini izleyin",
@@ -78,11 +78,11 @@
       },
       "work": {
         "label": "Ekipler için",
-        "line": "Vixi AI for Work: şirketiniz için Vixi."
+        "line": "Vixi AI for Work: henüz kullanılamıyor."
       },
       "education": {
         "label": "Eğitim",
-        "line": "Öğrenciler, öğretmenler ve okullar için Vixi."
+        "line": "Eğitim için Vixi: henüz kullanılamıyor."
       }
     },
     "founders": {
@@ -119,7 +119,7 @@
       },
       "payments": {
         "label": "Ödeme onayları",
-        "line": "Face ID, parmak izi veya geçiş anahtarı, limitleriniz dahilinde."
+        "line": "Çok yakında. Face ID veya parmak izi, limitleriniz dahilinde."
       },
       "vault": {
         "label": "Kasa",
@@ -133,7 +133,7 @@
       "terms": "Koşullar",
       "status": "Durum",
       "feature": {
-        "title": "Onayınız olmadan sizin adınıza hiçbir şey gönderilmez veya ödenmez",
+        "title": "Onayınız olmadan sizin adınıza hiçbir şey gönderilmez",
         "cta": "Nasıl çalışır"
       }
     },
@@ -150,15 +150,15 @@
       },
       "android": {
         "label": "Android",
-        "line": "Android 12 veya sonrası için Vixi AI uygulaması."
+        "line": "Android 8 veya sonrası için Vixi AI uygulaması."
       },
       "iphone": {
         "label": "iPhone",
-        "line": "iPhone için Vixi AI uygulaması."
+        "line": "iPhone için Vixi AI uygulaması. App Store’a çok yakında."
       },
       "desktop": {
-        "label": "Mac ve Windows",
-        "line": "Bilgisayar bağlayıcısının yükleyicileri."
+        "label": "Mac, Windows ve Linux",
+        "line": "Vixi’yi bilgisayarınızda çalıştıran masaüstü uygulamaları."
       }
     },
     "enterprise": {
@@ -207,8 +207,8 @@
         "line": "Yeni çalışanlar ve erişimler"
       },
       "pricing": "Ekipler için fiyatlandırma",
-      "pilot": "Pilot başlatın",
-      "talk": "Satışla görüşün",
+      "pilot": "Bize ulaşın",
+      "talk": "Bize ulaşın",
       "feature": {
         "title": "Vixi’nin iş başında çalışmasını izleyin",
         "cta": "Filmleri izleyin"
@@ -291,14 +291,15 @@
     "privacy": "Gizlilik",
     "terms": "Koşullar",
     "copyright": "© {year} Vixi AI. Tüm hakları saklıdır.",
-    "freeBeta": "Herkese açık beta · Free planı, kart gerekmez",
+    "credit": "Vixi, Nous Research’ün <link>Hermes Agent</link>’ına dayanır (MIT).",
+    "freeBeta": "Açık kaynak · Kendi model anahtarınızla ücretsiz",
     "work": "Vixi AI for Work",
     "trust": "Güven merkezi",
     "enterprise": "Kurumsal",
     "entOverview": "Genel bakış",
     "entPricing": "Ekipler için fiyatlar",
     "entSecurity": "Ekipler için güvenlik",
-    "entContact": "Satışla görüşün",
+    "entContact": "Bize ulaşın",
     "entKnowledge": "Şirket bilgisi",
     "entTeammates": "Yapay zekâ ekip arkadaşları",
     "entSafety": "Güvenlik ve kontrol",
@@ -308,7 +309,7 @@
     "education": "Eğitim",
     "support": "Destek",
     "deleteAccount": "Hesabı sil",
-    "blurb": "Vixi bir yapay zekâ asistanıdır. Sizi hatırlar, uygulamalarınızda ve cihazlarınızda çalışır. Siz izin vermedikçe sizin adınıza göndermeden veya ödeme yapmadan önce sorar."
+    "blurb": "Vixi bir yapay zekâ asistanıdır. Sizi hatırlar, uygulamalarınızda ve cihazlarınızda çalışır. Siz izin vermedikçe sizin adınıza göndermeden veya riskli bir şey yapmadan önce sorar."
   },
   "notFound": {
     "meta": {
@@ -330,7 +331,7 @@
       },
       "security": {
         "title": "Güvenlik",
-        "line": "Onaylar, ödemeler ve kasa"
+        "line": "Onaylar, bellek ve kasa"
       },
       "docs": {
         "title": "Belgeler ve yardım",
@@ -508,7 +509,7 @@
         },
         {
           "title": "GitHub ve Slack’i bağlayın",
-          "body": "Giriş yapın ya da elinizdeki repoyu kullanmak için Mac’inizi eşleyin."
+          "body": "Giriş yapın ya da elinizdeki repoyu kullanmak için Vixi’yi Mac’inizde çalıştırın."
         },
         {
           "title": "Neyin düzeleceğini söyleyin",
@@ -531,11 +532,11 @@
       "faqs": [
         {
           "q": "Claude veya ChatGPT aboneliğim olması gerekir mi?",
-          "a": "Claude Code veya Codex için evet. Vixi kendi planınızı ve limitlerinizi kullanır. Plan yoksa Vixi yalnızca küçük kod değişikliklerini kendisi yapar."
+          "a": "Claude Code veya Codex için evet. Vixi kendi planınızı ve limitlerinizi kullanır. Plan yoksa Vixi kod değişikliklerini kendi modeliyle kendisi yapar."
         },
         {
           "q": "Kod nerede çalışır?",
-          "a": "Bağlıysa Mac’inizde veya PC’nizde. Değilse Vixi repoyu GitHub’dan bir bulut çalışma alanına klonlar ve bir dal gönderir."
+          "a": "Masaüstü uygulamasıyla bilgisayarınızda. Ya da repoyu GitHub’dan klonlayıp bir dal gönderen Vixi Cloud’unuzda."
         },
         {
           "q": "Telefonumdan takip edebilir miyim?",
@@ -592,12 +593,12 @@
       ],
       "safety": {
         "title": "Onayınız olmadan hiçbir şey gönderilmez.",
-        "body": "Sizin adınıza e-posta göndermek onayınızı gerektirir; Ayarlar → Otomatik mod bölümünde Vixi’nin kendi başına göndermesine izin verirseniz sormaz. Vixi yalnızca bağladığınız Google hesabını okur."
+        "body": "Sizin adınıza e-posta göndermek onayınızı gerektirir; Ayarlar’da Vixi’nin kendi başına göndermesine izin verirseniz sormaz. Vixi yalnızca bağladığınız Google hesabını okur."
       },
       "faqs": [
         {
           "q": "Vixi kendi başına e-posta gönderir mi?",
-          "a": "Siz izin vermedikçe hayır. Sizin adınıza göndermek varsayılan olarak onayınızı ister; Ayarlar → Otomatik mod bölümünde Vixi’nin kendi başına göndermesine izin verebilirsiniz."
+          "a": "Siz izin vermedikçe hayır. Sizin adınıza göndermek varsayılan olarak onayınızı ister; Ayarlar’da Vixi’nin kendi başına göndermesine izin verebilirsiniz."
         },
         {
           "q": "Hangi e-posta hesapları çalışıyor?",
@@ -733,7 +734,7 @@
         },
         {
           "q": "Sormadan paylaşım yapar mı?",
-          "a": "Siz izin vermedikçe hayır. Sizin adınıza paylaşım yapmak varsayılan olarak onayınızı ister; Ayarlar → Otomatik mod bölümünde Vixi’nin kendi başına paylaşmasına izin verebilirsiniz."
+          "a": "Siz izin vermedikçe hayır. Sizin adınıza paylaşım yapmak varsayılan olarak onayınızı ister; Ayarlar’da Vixi’nin kendi başına paylaşmasına izin verebilirsiniz."
         },
         {
           "q": "Çalışma alanı yöneticimin onaylaması gerekir mi?",
@@ -795,7 +796,7 @@
       "faqs": [
         {
           "q": "Vixi bugün neleri ayırtabilir?",
-          "a": "Yüzlerce havayolunun güncel fiyatlarıyla uçuşlar. Oteller, restoranlar ve ulaşım çok yakında."
+          "a": "Henüz hiçbir şey: rezervasyon çok yakında. Bugün Vixi uçuş arayabilir ve seyahati sizinle planlayabilir."
         },
         {
           "q": "Nasıl ödeme yaparım?",
@@ -870,7 +871,7 @@
         },
         {
           "q": "Bugün neler için ödeme yapabilirim?",
-          "a": "Bugün uçuşlar ve alışveriş ödemesi. Fatura ödeme çok yakında."
+          "a": "Henüz hiçbiri. Ödemeler çok yakında."
         }
       ],
       "meta": {
@@ -1001,7 +1002,7 @@
         },
         {
           "q": "Belleğim yapay zekâ eğitiminde kullanılıyor mu?",
-          "a": "Hayır. Bizim tarafımızdan da, kullandığımız model sağlayıcılar tarafından da değil."
+          "a": "Hayır. Sohbetlerinizi veya belleğinizi asla yapay zekâ modeli eğitmek için kullanmayız."
         }
       ],
       "meta": {
@@ -1011,11 +1012,11 @@
     },
     "devices": {
       "title": "Tüm cihazlarınız",
-      "short": "Web, Android ve bilgisayarınız.",
+      "short": "Masaüstü, Android ve web.",
       "ogSubtitle": "Vixi AI uygulaması ve bilgisayarınız.",
       "ogTitle": "Her cihazda Vixi.",
       "headline": "Telefonunuzda ve bilgisayarınızda Vixi.",
-      "subhead": "Vixi ile Android’de veya web’de konuşun. Mac’inizi veya PC’nizi bağlayın; Vixi orada dosya bulabilir, komut çalıştırabilir ve tarayıcınızı kullanabilir.",
+      "subhead": "Vixi ile Android’de veya web’de konuşun. Masaüstü uygulamasını Mac’inize, PC’nize veya Linux makinenize kurun; Vixi orada dosya bulabilir, komut çalıştırabilir ve tarayıcınızı kullanabilir.",
       "does": [
         "Telefonunuzda başlayın, web’de devam edin. Belleğiniz de gelir.",
         "Sunumu Mac’inizde bulur, günceller ve telefonunuza PDF gönderir.",
@@ -1033,11 +1034,11 @@
       "steps": [
         {
           "title": "Vixi AI uygulamasını edinin",
-          "body": "Bugün Android veya web. iPhone çok yakında."
+          "body": "Bugün masaüstü, Android veya web. iPhone çok yakında."
         },
         {
           "title": "Bilgisayarınızı bağlayın",
-          "body": "Bağlayıcıyı kurun ve kodunu uygulamadan onaylayın."
+          "body": "Masaüstü uygulamasını kurun ve giriş yapın."
         },
         {
           "title": "Her yerden isteyin",
@@ -1055,12 +1056,12 @@
       ],
       "safety": {
         "title": "Yalnızca izin verdiğiniz klasörler.",
-        "body": "Bağlayıcı yalnızca açtığınız klasörlerde çalışır ve riskli değişikliklerden önce sorar. Bir cihazı mı kaybettiniz? Başka bir cihazdan erişimini iptal edin."
+        "body": "Masaüstü uygulaması yalnızca izin verdiğiniz klasörlerde çalışır ve riskli değişikliklerden önce sorar. Bir cihazı mı kaybettiniz? Başka bir cihazdan oturumunu kapatın."
       },
       "faqs": [
         {
           "q": "Bugün hangi cihazlar çalışıyor?",
-          "a": "Android, web uygulaması ve bilgisayar bağlayıcısı üzerinden Mac’iniz veya PC’niz. iPhone ve tek tıkla kurulum çok yakında."
+          "a": "Android, web uygulaması ve Mac, Windows ve Linux için masaüstü uygulaması. iPhone çok yakında."
         },
         {
           "q": "Vixi bilgisayarımda neler yapabilir?",
@@ -1068,12 +1069,12 @@
         },
         {
           "q": "Telefonumu kaybedersem ne olur?",
-          "a": "Giriş yapılmış başka bir cihazda Devices’ı açın ve onun erişimini iptal edin. Birkaç saniye içinde oturumu kapanır."
+          "a": "Başka bir cihazda app.tavix.dev adresinde oturum açın ve o cihazın oturumunu kapatın."
         }
       ],
       "meta": {
         "title": "Telefonunuzda ve bilgisayarınızda Vixi",
-        "description": "Vixi ile Android’de veya web’de konuşun. Bilgisayarınızı bağlayın; Vixi dosya bulabilir, komut çalıştırabilir ve tarayıcınızı kullanabilir."
+        "description": "Vixi ile Android’de veya web’de konuşun. Masaüstü uygulamasını kurun; Vixi dosya bulabilir, komut çalıştırabilir ve tarayıcınızı kullanabilir."
       }
     },
     "shopping": {
@@ -1162,7 +1163,7 @@
         },
         {
           "title": "Telefonunuzdan bilgisayarınıza ulaşır",
-          "body": "Bilgisayar bağlayıcısıyla Vixi Mac’inizde veya PC’nizde yalnızca izin verdiğiniz klasörlerde komut çalıştırır. Silmeden önce sorar.",
+          "body": "Masaüstü uygulamasıyla Vixi Mac’inizde, PC’nizde veya Linux makinenizde yalnızca izin verdiğiniz klasörlerde komut çalıştırır. Silmeden önce sorar.",
           "example": "Testleri Mac’imde çalıştır, başarısız olanları düzelt ve bir PR aç."
         },
         {
@@ -1174,11 +1175,11 @@
       "faqs": [
         {
           "q": "Kendi Claude Code veya Codex’im gerekir mi?",
-          "a": "Evet. Vixi kendi aboneliğinizi kullanır. İstemleri yazar ve inceler; kodu kodlama ajanınız yazar."
+          "a": "Hayır, ama işe yarar. Vixi kodu kendi modeliyle kendisi değiştirebilir. Claude Code veya Codex’i çalıştırması için kendi aboneliğinizi bağlayın."
         },
         {
           "q": "Kod nerede çalışır?",
-          "a": "Mac’inizde veya PC’nizde izin verdiğiniz klasörlerde, ya da GitHub’dan klonlanan bir bulut çalışma alanında."
+          "a": "Masaüstü uygulamasıyla bilgisayarınızda izin verdiğiniz klasörlerde, ya da GitHub’dan klonlanan Vixi Cloud’unuzda."
         },
         {
           "q": "Vixi pull request’i birleştirebilir mi?",
@@ -1186,7 +1187,7 @@
         },
         {
           "q": "Ücreti ne kadar?",
-          "a": "Başlamak ücretsiz, kart gerekmez. Plus ve Pro daha fazlasını yapar ve 1 aylık ücretsiz denemeyle başlar. Fiyatlara bakın."
+          "a": "Kendi model anahtarınızla ücretsiz, kart gerekmez. Plus ve Pro, Vixi Cloud’u sizin için çalıştırır ve 1 aylık ücretsiz denemeyle başlar. Fiyatlara bakın."
         }
       ],
       "meta": {
@@ -1225,7 +1226,7 @@
         },
         {
           "title": "Seyahatlerinizi düzeltir",
-          "body": "Vixi güncel fiyatları arar, seçtiğinizi ayırtır, takviminizi günceller ve Sam’e haber verir.",
+          "body": "Çok yakında: Vixi güncel fiyatları arar, seçtiğinizi ayırtır, takviminizi günceller ve Sam’e haber verir.",
           "example": "Uçuşum iptal oldu. Seyahatimi düzelt."
         }
       ],
@@ -1240,16 +1241,16 @@
         },
         {
           "q": "Bir uçuşun ödemesini nasıl yapar?",
-          "a": "Fiyatı ve toplamı görür, limitlerinizin içinde Face ID, parmak izi veya geçiş anahtarıyla onaylarsınız."
+          "a": "Henüz ödemiyor: ödemeler çok yakında. Geldiğinde fiyatı ve toplamı görecek, limitlerinizin içinde Face ID veya parmak izinizle onaylayacaksınız."
         },
         {
           "q": "Ücreti ne kadar?",
-          "a": "Başlamak ücretsiz, kart gerekmez. Plus ve Pro daha fazlasını yapar ve 1 aylık ücretsiz denemeyle başlar. Fiyatlara bakın."
+          "a": "Kendi model anahtarınızla ücretsiz, kart gerekmez. Plus ve Pro, Vixi Cloud’u sizin için çalıştırır ve 1 aylık ücretsiz denemeyle başlar. Fiyatlara bakın."
         }
       ],
       "meta": {
         "title": "Profesyoneller için Vixi",
-        "description": "Vixi Google Takvim’de toplantı zamanı bulur, Slack’te sizi günceller, uçuş ayırtır ve Gmail yanıtlarını taslaklar. Bir şey göndermeden veya ayırtmadan önce sorar."
+        "description": "Vixi Google Takvim’de toplantı zamanı bulur, Slack’te sizi günceller, uçuş bulur ve Gmail yanıtlarını taslaklar. Bir şey göndermeden önce sorar."
       },
       "ogTitle": "Profesyoneller\niçin Vixi",
       "ogSubtitle": "Toplantılar, Slack ve seyahat, onayınızla.",
@@ -1262,9 +1263,9 @@
     },
     "founders": {
       "label": "Kurucular ve küçük ekipler",
-      "navLine": "Müşteriler, faturalar, mağaza, kod ve bellek.",
-      "headline": "Müşteriler, mağaza ve kod, halledildi.",
-      "subhead": "Vixi müşteri bulur, mağazanızı yürütür, faturaları takip eder ve kod yayınlar. Nasıl çalıştığınızı hatırlar.",
+      "navLine": "Müşteriler, faturalar, kod ve bellek.",
+      "headline": "Müşteriler, faturalar ve kod, halledildi.",
+      "subhead": "Vixi müşteri bulur, faturaları takip eder ve kod yayınlar. Nasıl çalıştığınızı hatırlar.",
       "features": [
         {
           "title": "Müşteri bulur ve e-posta atar",
@@ -1273,7 +1274,7 @@
         },
         {
           "title": "Shopify mağazanızı yürütür",
-          "body": "Vixi satışları ve stoğu okur, her zamanki tedarikçinizi hatırlar ve onayınız için stok yenileme taslağı hazırlar.",
+          "body": "Çok yakında: Vixi satışları ve stoğu okur, her zamanki tedarikçinizi hatırlar ve onayınız için stok yenileme taslağı hazırlar.",
           "example": "Shopify mağazam bu hafta nasıl gitti? Azalanları yeniden stokla."
         },
         {
@@ -1282,8 +1283,8 @@
           "example": "Slack’teki son hata raporuna bak ve düzelt."
         },
         {
-          "title": "Faturaları takip eder, onayınızla öder",
-          "body": "Vixi nazik hatırlatmalar gönderir ve kimin geç ödediğini hatırlar. Her ödeme telefonunuzdan onayınızı gerektirir.",
+          "title": "Faturaları sizin için takip eder",
+          "body": "Vixi nazik hatırlatmalar gönderir ve kimin geç ödediğini hatırlar. Her e-posta onayınızı bekler.",
           "example": "Bu ayki ödenmemiş her faturayı takip et."
         }
       ],
@@ -1294,24 +1295,24 @@
         },
         {
           "q": "Ekipler için bir plan var mı?",
-          "a": "Evet: Vixi AI for Work, erken erişimde. Tüm şirketiniz için tek Vixi; ortak bellek ve yönetici kontrolleriyle. Denemek için bir pilot başlatın."
+          "a": "Henüz değil. Vixi AI for Work henüz kullanılamıyor; şimdilik herkes kendi Vixi’sini kullanıyor."
         },
         {
           "q": "Ödeme limitleri nasıl çalışır?",
-          "a": "Ödeme başına ve ay başına bir limit belirlersiniz. Her ödeme telefonunuzdan onayınızı gerektirir."
+          "a": "Ödemeler çok yakında. Ödeme başına ve ay başına bir limit belirleyeceksiniz ve her ödeme telefonunuzdan onayınızı gerektirecek."
         },
         {
           "q": "Shopify ve CRM’imizle çalışır mı?",
-          "a": "Evet. Mağazanızı ve CRM’inizi bağlayın; Vixi satışları, stoğu ve müşterileri okur. Müşterilere e-posta atmadan veya stok sipariş etmeden önce sorar."
+          "a": "Shopify çok yakında. Vixi bir MCP sunucusu aracılığıyla bir CRM ile çalışabilir ve müşterilere e-posta atmadan önce sorar."
         },
         {
           "q": "Ücreti ne kadar?",
-          "a": "Başlamak ücretsiz, kart gerekmez. Plus ve Pro daha fazlasını yapar ve 1 aylık ücretsiz denemeyle başlar. Fiyatlara bakın."
+          "a": "Kendi model anahtarınızla ücretsiz, kart gerekmez. Plus ve Pro, Vixi Cloud’u sizin için çalıştırır ve 1 aylık ücretsiz denemeyle başlar. Fiyatlara bakın."
         }
       ],
       "meta": {
         "title": "Kurucular ve küçük ekipler için Vixi",
-        "description": "Vixi müşteri bulur, Shopify mağazanızı yürütür, faturaları takip eder, kodlama ajanınızla kod yayınlar ve işinizi hatırlar. Göndermeden veya ödemeden önce sorar."
+        "description": "Vixi müşteri bulur, faturaları takip eder, kodlama ajanınızla kod yayınlar ve işinizi hatırlar. Bir şey göndermeden önce sorar."
       },
       "next": {
         "title": "Vixi’yi işte mi kullanıyorsunuz?",
@@ -1319,7 +1320,7 @@
         "cta": "Kurumsalı görün"
       },
       "ogTitle": "Kurucular ve küçük\nekipler için Vixi",
-      "ogSubtitle": "Müşteriler, mağaza, faturalar ve kod.",
+      "ogSubtitle": "Müşteriler, faturalar ve kod.",
       "eyebrow": "Kurucular ve küçük ekipler için Vixi"
     },
     "families": {
@@ -1345,14 +1346,14 @@
         },
         {
           "title": "Aile gezilerini planlar",
-          "body": "Vixi herkes için güncel fiyatları arar ve seçtiklerinizi ayırtır. Ödemeyi limitlerinizin içinde siz onaylarsınız.",
+          "body": "Vixi herkes için fiyatları arar ve seyahati planlar. Rezervasyon ve ödemeler çok yakında.",
           "example": "Mart’ta Orlando’ya dört kişilik uçuşlara bak. Koltuklar geçen seferki gibi olsun."
         }
       ],
       "faqs": [
         {
           "q": "Vixi sormadan para harcayabilir mi?",
-          "a": "Hayır. Her ödeme, limitlerinizin içinde telefonunuzdan onayınızı gerektirir."
+          "a": "Hayır. Vixi bugün ödeme yapamaz. Ödemeler geldiğinde her biri telefonunuzdan onayınızı gerektirecek."
         },
         {
           "q": "Vixi’nin hatırladıkları nerede saklanıyor?",
@@ -1360,16 +1361,16 @@
         },
         {
           "q": "Vixi market siparişini verebilir mi?",
-          "a": "Vixi fiyatı ve teslimatı tarayıcınızda karşılaştırır, siz onaylayınca siparişi verir."
+          "a": "Vixi fiyatı ve teslimatı bir tarayıcıda karşılaştırır. Siparişi sizin için vermesi çok yakında."
         },
         {
           "q": "Ücreti ne kadar?",
-          "a": "Başlamak ücretsiz, kart gerekmez. Plus ve Pro daha fazlasını yapar ve 1 aylık ücretsiz denemeyle başlar. Fiyatlara bakın."
+          "a": "Kendi model anahtarınızla ücretsiz, kart gerekmez. Plus ve Pro, Vixi Cloud’u sizin için çalıştırır ve 1 aylık ücretsiz denemeyle başlar. Fiyatlara bakın."
         }
       ],
       "meta": {
         "title": "Aileler için Vixi",
-        "description": "Vixi alerjileri ve favorileri hatırlar, okul tarihlerini takviminize ekler, bilgisayarınızdaki dosyaları telefonunuza gönderir ve onayınızla aile uçuşları ayırtır."
+        "description": "Vixi alerjileri ve favorileri hatırlar, okul tarihlerini takviminize ekler, bilgisayarınızdaki dosyaları telefonunuza gönderir ve aile seyahatlerini planlar."
       },
       "ogTitle": "Aileler\niçin Vixi",
       "ogSubtitle": "Okul tarihleri, formlar ve geziler, tek yerde.",
@@ -8389,7 +8390,7 @@
       "lead": "Sizi hatırlar, sonra uygulamalarınızda işin tamamını halleder.",
       "getTuti": "Vixi’yi edinin",
       "seeItWork": "Nasıl çalıştığını görün",
-      "availability": "Free planı · Web · Android beta"
+      "availability": "Ücretsiz · Mac · Windows · Linux · Android · Web"
     },
     "gallery": {
       "previous": "Önceki",
@@ -8432,7 +8433,7 @@
           "alt": "Mağaza tezgâhında kart terminalinin üzerinde telefon tutan bir el",
           "ask": "Müşteri uçuşumun ödemesini yap.",
           "done": "Face ID ile ödendi",
-          "caption": "Telefonunuzdan onayladıktan sonra öder."
+          "caption": "Çok yakında: telefonunuzdan onayladıktan sonra öder."
         },
         "code": {
           "label": "Kod",
@@ -8461,7 +8462,7 @@
           "approved": "Telefonunuzda onaylandı",
           "flightFor": "Müşteri için uçuş",
           "name": "Ödemeler",
-          "line": "Seyahati onayınızla öder."
+          "line": "Çok yakında: seyahati onayınızla öder."
         },
         "inbox": {
           "label": "Gelen kutusu",
@@ -8482,7 +8483,7 @@
           "ask": "İptal olan seyahatimi düzelt.",
           "done": "Yeniden ayrıldı, Sam’e söylendi",
           "name": "Seyahat",
-          "line": "Uçuş ayırtır, iptal olan seyahatleri düzeltir."
+          "line": "Çok yakında: uçuş ayırtır, iptal olan seyahatleri düzeltir."
         },
         "slack": {
           "label": "Slack",
@@ -8600,15 +8601,15 @@
         },
         "android": {
           "name": "Android",
-          "label": "Beta"
+          "label": "Şimdi kullanılabilir"
         },
         "iphone": {
           "name": "iPhone",
           "label": "Çok yakında"
         },
         "desktop": {
-          "name": "Mac ve Windows",
-          "label": "Çok yakında"
+          "name": "Mac, Windows ve Linux",
+          "label": "Şimdi kullanılabilir"
         }
       },
       "yourApps": "Uygulamalarınızla çalışır.",
@@ -8685,11 +8686,11 @@
     },
     "security": {
       "title": "Önemli olanı siz onaylarsınız.",
-      "lead": "Sizin adınıza göndermeden veya ödemeden önce sorar.",
+      "lead": "Sizin adınıza göndermeden veya riskli bir şey çalıştırmadan önce sorar.",
       "button": "Güvenlik",
       "pillars": {
         "approval": "Büyük adımlardan önce sorar.",
-        "payments": "Ödemeler için Face ID.",
+        "payments": "Onaylar için Face ID.",
         "vault": "Şifreli kasa.",
         "modes": "İzin düzeyinizi seçin."
       },
@@ -8729,7 +8730,7 @@
       "faqs": [
         {
           "q": "Hesaplarımı bağlamak güvenli mi?",
-          "a": "Vixi sizin adınıza göndermeden önce sorar. Yalnızca siz Face ID, parmak izi veya geçiş anahtarıyla onayladıktan sonra öder. <link>Güvenlik</link>"
+          "a": "Vixi sizin adınıza göndermeden veya riskli bir şey çalıştırmadan önce sorar. Şifreler, yapay zekâ modelinin hiç görmediği şifreli bir kasada kalır. <link>Güvenlik</link>"
         },
         {
           "q": "Vixi beni hatırlar mı?",
@@ -8737,18 +8738,18 @@
         },
         {
           "q": "Ücreti ne kadar?",
-          "a": "Başlamak ücretsiz, kart gerekmez. Plus ve Pro, 1 aylık ücretsiz denemeyle başlar. <link>Fiyatlandırma</link>"
+          "a": "Kendi model anahtarınızla veya kendi sunucunuzla ücretsiz, kart gerekmez. Plus ve Pro, Vixi Cloud’u sizin için çalıştırır, model kullanımı dahildir ve her biri 1 aylık ücretsiz denemeyle başlar. <link>Fiyatlandırma</link>"
         },
         {
           "q": "Hangi uygulamalarla çalışır?",
-          "a": "GitHub, Slack, Gmail, Takvim, Drive, WhatsApp, Claude Code, Codex, Shopify, CRM’iniz ve daha fazlası. <link>Tüm entegrasyonlar</link>"
+          "a": "GitHub, Slack, Gmail, Takvim, Drive, WhatsApp, Telegram, Claude Code, Codex, herhangi bir MCP sunucusu ve daha fazlası. <link>Tüm entegrasyonlar</link>"
         },
         {
           "q": "Telefonumda ve bilgisayarımda kullanabilir miyim?",
-          "a": "Evet. Şimdilik web ve Android (beta); telefonunuzdan bilgisayarınıza da ulaşabilir. iPhone çok yakında. <link>İndirin</link>"
+          "a": "Evet. Şimdi Mac, Windows, Linux, Android ve web’de; telefonunuzdan bilgisayarınıza da ulaşabilir. iPhone, App Store’a çok yakında. <link>İndirin</link>"
         }
       ],
-      "lead": "Plus ve Pro, Vixi’yi daha akıllı yapar ve her biri 1 aylık ücretsiz denemeyle başlar."
+      "lead": "Plus ve Pro, kendi Vixi’nizi model kullanımı dahil olarak Vixi Cloud’da çalıştırır ve her biri 1 aylık ücretsiz denemeyle başlar."
     },
     "finalCta": {
       "title": "Vixi’ye merhaba deyin.",
@@ -8760,7 +8761,7 @@
       "label": "Vixi AI for Work",
       "eyebrow": "Vixi AI for Work",
       "title": "Tüm şirketiniz için tek bir yapay zekâ.",
-      "lead": "Belgelerinizi bilir, kimin neyi görebileceğine saygı gösterir ve BT ekibinizin denetimleri altında çalışır. Erken erişimde.",
+      "lead": "Belgelerinizi bilir, kimin neyi görebileceğine saygı gösterir ve BT ekibinizin denetimleri altında çalışır. Henüz kullanılamıyor.",
       "pillars": [
         {
           "icon": "lock",
@@ -8815,7 +8816,7 @@
         },
         {
           "title": "Önemli olanı siz onaylarsınız.",
-          "body": "Sizin adınıza göndermeden ya da ödeme yapmadan önce size gösterir ve bekler."
+          "body": "Sizin adınıza göndermeden ya da riskli bir şey yapmadan önce size gösterir ve bekler."
         },
         {
           "title": "Bitti ve hatırlanıyor.",
@@ -8858,7 +8859,7 @@
       "title": "Açık kaynak. Kendin barındır.",
       "lead": "Vixi’yi Docker ve kendi model anahtarınla kendi sunucunda çalıştır.",
       "command": "Tek komutla kur",
-      "licence": "Sunucu AGPL-3.0 lisanslıdır. Uygulamalar, SDK ve bilgisayar bağlayıcısı Apache-2.0 lisanslıdır.",
+      "licence": "Vixi, Nous Research’ün Hermes Agent’ına dayanır ve MIT lisansıyla açık kaynaktır.",
       "github": "GitHub’da görüntüle",
       "images": "Konteyner imajları"
     },
@@ -8914,11 +8915,11 @@
         },
         "shopping": {
           "name": "Alışveriş",
-          "line": "Fiyatları karşılaştırır, fırsat bulur ve pazar yerlerini kullanır."
+          "line": "Fiyatları karşılaştırır ve fırsat bulur. Ödeme adımı çok yakında."
         },
         "payments": {
           "name": "Ödemeler",
-          "line": "Yalnızca cihazınızda onayladıktan sonra öder."
+          "line": "Çok yakında: yalnızca cihazınızda onayladıktan sonra öder."
         },
         "maps": {
           "name": "Haritalar ve hava durumu",
@@ -8930,7 +8931,7 @@
         },
         "teams": {
           "name": "Teams",
-          "line": "Bir şirket için ortak bilgi, yapay zekâ ekip arkadaşları ve onaylar."
+          "line": "Şirketler için Vixi: henüz kullanılamıyor."
         }
       }
     }
@@ -9075,7 +9076,7 @@
       "title": "Vixi’yi neden geliştirdik.",
       "paragraphs": [
         "Planlarınız takviminizde, kararlarınız Slack’te, kodunuz GitHub’da, dosyalarınız dizüstünüzde. Çoğu asistan birini görür, her sohbetten sonra sizi unutur ve iş yapmak yerine yanıt verir.",
-        "Vixi hepsine bağlanır ve sizi kalıcı olarak hatırlar: kişilerinizi, tercihlerinizi, geçen hafta ne kararlaştırdığınızı. Bir kez isteyin, adımları o yapar. Sizin adınıza göndermeden veya ödemeden önce sorar."
+        "Vixi hepsine bağlanır ve sizi kalıcı olarak hatırlar: kişilerinizi, tercihlerinizi, geçen hafta ne kararlaştırdığınızı. Bir kez isteyin, adımları o yapar. Sizin adınıza göndermeden veya riskli bir şey yapmadan önce sorar. Vixi, Nous Research’ün Hermes Agent’ına dayanır (MIT)."
       ],
       "names": "Vixi AI yapay zekâ asistanıdır, <b>Vixi</b> ise konuştuğunuz dost yüzdür."
     },
@@ -9103,11 +9104,11 @@
       "items": [
         {
           "title": "İşi yapar.",
-          "body": "Vixi hatayı Claude Code’unuzla düzeltir, cumartesiyi arkadaşlarınızla planlar ve uçuşu ayırtır. Sonra size ne yaptığını gösterir."
+          "body": "Vixi hatayı Claude Code’unuzla düzeltir, cumartesiyi arkadaşlarınızla planlar ve uçuşu bulur. Sonra size ne yaptığını gösterir."
         },
         {
           "title": "Önemli adımlardan önce sorar.",
-          "body": "Sizin adınıza gönderilen mesajlar ve ödemeler her zaman onayınızı bekler. Ödemeler Face ID, parmak izi veya geçiş anahtarı ister. Dosya silme gibi diğer riskli adımlarda ne sıklıkla soracağını siz seçersiniz."
+          "body": "Sizin adınıza gönderilen mesajlar onayınızı bekler. Dosya silme veya komut çalıştırma gibi diğer riskli adımlarda ne sıklıkla soracağını siz seçersiniz."
         },
         {
           "title": "Sizi kalıcı olarak hatırlar.",
@@ -9115,7 +9116,7 @@
         },
         {
           "title": "Tüm cihazlarınızda.",
-          "body": "Android ve web; ayrıca bilgisayar bağlayıcısıyla bilgisayarınız. Telefonunuzda başlayın, dizüstünüzde devam edin."
+          "body": "Mac, Windows, Linux, Android ve web. Telefonunuzda başlayın, dizüstünüzde devam edin."
         }
       ]
     },
@@ -9124,7 +9125,7 @@
       "lead": "Vixi herkese açık betada: onu ilk kullanıcılarımızla birlikte geliştiriyoruz. Bazı özellikler hâlâ pürüzlü, henüz hazır olmayanlar da “Çok yakında” olarak işaretli. Vixi’nin bundan sonra ne yapmasını istediğinizi bize söyleyin.",
       "cta": "Vixi’yi edinin",
       "faq": "SSS’yi okuyun",
-      "contact": "İletişim bilgileri çok yakında. O zamana kadar yanıtlar <faq>SSS</faq> ve <press>basın kiti</press> sayfalarında."
+      "contact": "Sorunuz mu var? support@tavix.dev adresine yazın ya da <faq>SSS</faq> ve <press>basın kiti</press> sayfalarını okuyun."
     }
   },
   "brandPage": {
@@ -9406,7 +9407,7 @@
     },
     "meta": {
       "title": "Belgeler ve yardım",
-      "description": "Vixi’ye başlarken: bağlantılar, kodlama, tarayıcınız, cihazlar, onaylar ve ödemeler, uyku ve uyanma, planlar ve sık sorulan sorular."
+      "description": "Vixi’ye başlarken: bağlantılar, kodlama, tarayıcınız, cihazlar, onaylar, uyku ve uyanma, planlar ve sık sorulan sorular."
     },
     "title": "Belgeler ve yardım",
     "lead": "Vixi’yi kurun, uygulamalarınızı ve cihazlarınızı bağlayın, neyi hatırladığını görün ve ne zaman soracağını seçin.",
@@ -9416,34 +9417,34 @@
     "og": {
       "eyebrow": "İndir",
       "title": "Vixi her yerde\nyanınızda.",
-      "subtitle": "Web, Android ve bilgisayarınız. Tek hesap, tek Vixi."
+      "subtitle": "Mac, Windows, Linux, Android ve web. Tek hesap, tek Vixi."
     },
     "meta": {
       "title": "İndir",
-      "description": "Vixi AI uygulamasını web’de ve Android’de, bilgisayar bağlayıcısını Mac, PC veya Linux makinenizde kullanın ve kendi Chrome veya Safari’nizi bağlayın. iPhone, Mac ve Windows yükleyicileri çok yakında."
+      "description": "Vixi’yi Mac, Windows ve Linux için edinin, Android için Vixi AI uygulamasını indirin veya web uygulamasını açın. iPhone uygulaması App Store’a çok yakında."
     },
     "title": "Vixi her yerde yanınızda.",
     "lead": "Her cihazda oturum açın. Sohbetleriniz, belleğiniz ve bağlantılarınız sizinle gelir.",
     "phone": {
       "title": "Telefonunuzda",
-      "lead": "Vixi ile her yerden konuşun veya yazın, ödemeleri Face ID veya parmak iziyle onaylayın, bir iş bitince bildirim alın. Telefonunuzdan isteyin, Vixi bilgisayarınızda işlem yapabilsin.",
-      "iphone": "iOS 26 veya üzeri · yalnızca test için geliştirme sürümleri. App Store sürümü yolda.",
-      "androidTitle": "Android beta",
-      "android": "Android 12 veya sonrası · doğrudan APK",
-      "androidSoon": "Android beta: çok yakında bu sayfada.",
+      "lead": "Vixi ile her yerden konuşun veya yazın, sorduklarını Face ID veya parmak iziyle onaylayın, bir iş bitince bildirim alın. Telefonunuzdan isteyin, Vixi bilgisayarınızda çalışabilsin.",
+      "iphone": "App Store’a çok yakında. O zamana kadar iPhone’unuzda web uygulamasını kullanın.",
+      "androidTitle": "Android",
+      "android": "Android 8 veya sonrası · doğrudan APK",
+      "androidSoon": "Android: çok yakında bu sayfada.",
       "apk": "APK’yı indirin"
     },
     "computer": {
       "title": "Bilgisayarınızda",
-      "lead": "Vixi’nin telefonunuzdan bilgisayarınızdaki dosyalara, terminale ve tarayıcıya ulaşmasını ve orada Claude Code veya Codex’inizi çalıştırmasını sağlar. Yalnızca izin verdiğiniz klasörlerde.",
-      "mac": "Apple silicon · henüz noter onaylı değil: ilk seferde uygulamayı açın, ardından Sistem Ayarları → Gizlilik ve Güvenlik’e gidip “Yine de Aç”ı seçin",
-      "windows": "Windows 11 · henüz kod imzalı değil: Edge indirmeyi engellerse “…” menüsünü açıp “Sakla”yı, ardından “Daha fazla göster”i ve “Yine de sakla”yı seçin; SmartScreen uyarırsa “Daha fazla bilgi”yi, ardından “Yine de çalıştır”ı seçin",
-      "linux": "Ubuntu 24.04 veya daha yenisi, ya da glibc 2.39 veya üzeri olan her dağıtım (AppImage) · Ubuntu 24.04+ / Debian 13+ sürümlerinde .deb de kullanılabilir",
+      "lead": "Masaüstü uygulaması Vixi’yi bilgisayarınızda çalıştırır. Dosyalarınızı, terminali ve tarayıcıyı kullanabilir ve Claude Code veya Codex’inizi çalıştırabilir; yalnızca izin verdiğiniz klasörlerde.",
+      "mac": "macOS 13 veya sonrası · Apple silicon",
+      "windows": "Windows 10 veya sonrası (64 bit) · henüz kod imzalı değil: Edge indirmeyi engellerse “…” menüsünü açıp “Sakla”yı, ardından “Daha fazla göster”i ve “Yine de sakla”yı seçin; SmartScreen uyarırsa “Daha fazla bilgi”yi, ardından “Yine de çalıştır”ı seçin",
+      "linux": "x86_64 veya arm64 · AppImage: çalıştırılabilir yapın ve çalıştırın",
       "serverTitle": "Ekranı olmayan sunucular (gelişmiş)",
-      "installTitle": "Komut satırıyla kurulum (Linux sunucular)",
-      "installLine": "Bilgisayar bağlayıcısını kurar ve hesabınıza bağlar.",
+      "installTitle": "Komut satırıyla kurulum (macOS, Linux, WSL)",
+      "installLine": "Vixi komut satırını kurar. Vixi’nin orada çalışmaya devam etmesi için bir sunucuda çalıştırın.",
       "copy": "Kurulum komutunu kopyala",
-      "login": "Ardından sunucuda <cmd>vixi-node login</cmd> komutunu çalıştırın ve gösterdiği kodu <link>Cihazlar → Bilgisayar ekle</link> bölümüne girin.",
+      "login": "Ardından modelinizi seçmek için <cmd>hermes setup</cmd>, başlatmak için <cmd>hermes</cmd> komutunu çalıştırın. Bkz. <link>Başlarken</link>.",
       "download": "İndir",
       "debAlso": "Ayrıca .deb olarak"
     },
@@ -9456,7 +9457,7 @@
     },
     "browser": {
       "title": "Tarayıcınızda",
-      "lead": "Vixi’nin açık sekmelerinizi ve zaten sahip olduğunuz girişleri kullanmasına izin verin: bir sayfayı okur, tıklar, yazar. İstediğiniz an duraklatın veya bağlantıyı kesin.",
+      "lead": "Vixi sizin için gerçek bir tarayıcıyı kullanabilir: bir sayfayı okur, tıklar, yazar. Zaten giriş yapmış olduğunuz kendi Chrome, Edge veya Brave’inizi de kullanabilir.",
       "chromeTitle": "Vixi AI for Chrome",
       "chromeDetail": "Chrome, Edge, Brave ve Arc",
       "safariTitle": "Mac’inizde Safari",
@@ -9469,21 +9470,21 @@
     "og": {
       "eyebrow": "Fiyatlandırma",
       "title": "Ücretsiz başlayın.\nİstediğinizde yükseltin.",
-      "subtitle": "Başlamak ücretsiz. Ekipler için de planlar."
+      "subtitle": "Kendi model anahtarınızla ücretsiz. İstediğinizde Vixi Cloud."
     },
     "meta": {
       "title": "Fiyatlandırma",
-      "description": "Vixi ile başlamak ücretsiz. Plus ve Pro daha akıllı ve daha yeteneklidir, 1 aylık ücretsiz denemeyle başlar. Fiyatlar Kanada doları cinsinden. Vixi AI for Work, koltuk başına ABD doları ile fiyatlandırılır."
+      "description": "Vixi uygulamaları kendi model anahtarınızla veya kendi sunucunuzla ücretsizdir. Plus ve Pro, Vixi Cloud’u sizin için çalıştırır, model kullanımı dahildir ve 1 aylık ücretsiz denemeyle başlar. Fiyatlar Kanada doları cinsinden."
     },
     "title": "Sade fiyatlandırma.",
-    "lead": "Sizi hatırlayan kendi Vixi’nizle ücretsiz başlayın. Ücretli planlar 1 aylık ücretsiz denemeyle başlar.",
+    "lead": "Kendi model anahtarınızla veya kendi sunucunuzla ücretsiz başlayın. Plus ve Pro, Vixi’nizi Vixi Cloud’da çalıştırır ve 1 aylık ücretsiz denemeyle başlar.",
     "always": {
       "title": "Her zaman dahil.",
       "more": "Vixi kontrolü nasıl sizde tutar",
       "items": [
         {
           "title": "Onaylar",
-          "body": "Sizin adınıza gönderilen mesajlar ve ödemeler her zaman onayınızı bekler."
+          "body": "Sizin adınıza gönderilen mesajlar ve riskli komutlar onayınızı bekler."
         },
         {
           "title": "Kasa",
@@ -9504,7 +9505,7 @@
         },
         {
           "q": "İptal edebilir miyim?",
-          "a": "Evet, istediğiniz zaman Plan & billing’den. Planınız ödediğiniz dönemin sonuna kadar etkin kalır, ardından Free’ye geçersiniz. Vixi’niz, belleği ve dosyalarınız korunur."
+          "a": "Evet, istediğiniz zaman Plan & billing’den. Planınız ödediğiniz dönemin sonuna kadar etkin kalır, ardından Free’ye geçersiniz. Verilerinizi öncesinde veya sonrasında dışa aktarabilirsiniz."
         },
         {
           "q": "Plan değiştirebilir miyim?",
@@ -9512,7 +9513,7 @@
         },
         {
           "q": "“Zekâ” ne demek?",
-          "a": "Vixi’nizin arkasındaki yapay zekânın ne kadar yetenekli olduğu. Günlük, günlük işleri halleder. Daha akıllı, zor sorunlarda daha iyi akıl yürütür. En yetenekli, büyük çok adımlı işler için en güçlümüzdür."
+          "a": "Planınıza dahil modellerin ne kadar yetenekli olduğu. Plus daha akıllı bir model, Pro ise büyük çok adımlı işler için en yetenekli modeli kullanır. Free’de, bağladığınız model hangisiyse odur."
         },
         {
           "q": "Para iadesi yapıyor musunuz?",
@@ -9524,7 +9525,7 @@
         },
         {
           "q": "Claude veya ChatGPT aboneliğim olması gerekir mi?",
-          "a": "Hayır. Vixi kendi başına çalışır. Vixi’nin kodlama için kendi Claude Code veya Codex’inizi çalıştırması için o aboneliği bağlayın. Faturasını sağlayıcısı keser."
+          "a": "Hayır. Plus ve Pro model kullanımını içerir, Free’de ise istediğiniz model sağlayıcısını bağlarsınız. Vixi’nin kodlama için kendi Claude Code veya Codex’inizi çalıştırması için o aboneliği bağlayın. Faturasını sağlayıcısı keser."
         }
       ]
     },
@@ -9539,8 +9540,8 @@
       "billing": "aylık ödemede {monthly}",
       "billedYearly": "yıllık faturalandırılır",
       "custom": "Size özel",
-      "pilot": "Pilot başlatın",
-      "talk": "Satışla görüşün",
+      "pilot": "Bize ulaşın",
+      "talk": "Bize ulaşın",
       "everythingIn": "{plan} planındaki her şey, artı:",
       "plans": [
         {
@@ -9603,9 +9604,9 @@
       "fine": "Yıllık faturalama iki ay ücretsiz verir. Bizim tarafımızda başarısız olan çalıştırmalar asla faturalandırılmaz.",
       "more": "Vixi AI for Work neler yapar",
       "eyebrow": "Ekipler ve şirketler için",
-      "talkSales": "Satışla görüşün",
-      "pilotAll": "Pilot başlatın",
-      "early": "Vixi AI for Work erken erişimde. Pilotlar ekibimizle birlikte kurulur.",
+      "talkSales": "Bize ulaşın",
+      "pilotAll": "Bize ulaşın",
+      "early": "Vixi AI for Work henüz kullanılamıyor. İlgileniyorsanız bize ulaşın.",
       "addons": {
         "title": "Eklentiler",
         "name": "Eklenti",
@@ -9653,7 +9654,7 @@
     "education": {
       "eyebrow": "Eğitim",
       "title": "Öğrenciler, öğretmenler ve okullar için planlar.",
-      "lead": "Ücretsiz başlayın. Öğrenciler ve öğretmenler ücretsiz başlar, okullar ise kurulumu ekibimizle yapar.",
+      "lead": "Bu planlar henüz kullanılamıyor. Burada duyuracağız.",
       "groups": {
         "individual": "Öğrenciler ve öğretmenler",
         "schools": "Okullar ve bölgeler"
@@ -9670,7 +9671,7 @@
             "Sınırsız tekrar ve alıştırma",
             "İpucu istediğinizde Sokratik mod"
           ],
-          "cta": "Vixi’yi edinin"
+          "cta": "Bize ulaşın"
         },
         "teachers": {
           "name": "Öğretmenler",
@@ -9682,7 +9683,7 @@
             "Kendi girişinizle Google Classroom ve Canvas",
             "Ücretli planla sınırsız"
           ],
-          "cta": "Vixi’yi edinin"
+          "cta": "Bize ulaşın"
         },
         "school": {
           "name": "Okul",
@@ -9729,8 +9730,8 @@
       "description": "Vixi AI verilerinizi nasıl ele alır: uygulamalar neleri toplar, telefon ve bilgisayar özelliklerinden hangileri bunları okur, başka kimler işler ve nasıl silinir."
     },
     "title": "Gizlilik politikası",
-    "updated": "19 Kasım 2026",
-    "lede": "Vixi AI (“biz”, “bizim”) her kişiye web, iPhone, Android ve Mac üzerinde kendi özel yapay zekâ asistanı Vixi’yi sunar. Bu politika Vixi AI web sitesini, Vixi AI uygulamalarını ve bilgisayar bağlayıcısını kapsar. Neleri topladığımızı, nedenini, başka kimlerin işlediğini ve sahip olduğunuz seçenekleri açıklar.",
+    "updated": "6 Aralık 2026",
+    "lede": "Vixi AI (“biz”, “bizim”) her kişiye web, Mac, Windows, Linux, iPhone ve Android üzerinde kendi özel yapay zekâ asistanı Vixi’yi sunar. Bu politika Vixi AI web sitesini, Vixi AI uygulamalarını ve Vixi Cloud’u kapsar. Neleri topladığımızı, nedenini, başka kimlerin işlediğini ve sahip olduğunuz seçenekleri açıklar.",
     "sections": {
       "collect": {
         "title": "Neleri topluyoruz",
@@ -9738,7 +9739,7 @@
           "<b>Hesap verileri:</b> adınız, e-posta adresiniz, parola özeti (parolanın kendisi asla) ve oturum açma yöntemi.",
           "<b>Cihaz verileri:</b> oturum açılmış her cihaz için bir ad ve platform, cihazın genel anahtarı ve en son ne zaman görüldüğü. Reklam tanımlayıcılarını toplamayız.",
           "<b>Vixi verileriniz:</b> özel örneğinizin içinde saklanan sohbetler, bellek, dosyalar, eklediğiniz fotoğraflar, zamanlamalar ve ayarlar.",
-          "<b>Bağlantı belirteçleri ve kayıtlı kimlik bilgileri:</b> kasanızda şifrelenmiş olarak saklanır (aşağıya bakın).",
+          "<b>Bağlantı belirteçleri ve kayıtlı kimlik bilgileri:</b> sohbetlerinizde değil, Vixi’nizde saklanır (aşağıya bakın).",
           "<b>Destek bildirimleri:</b> Report a problem seçeneğini kullandığınızda veya bir yanıtı bildirdiğinizde yazdıklarınız, cihaz modeliniz ve işletim sistemi sürümünüz, ayrıca yalnızca eklerseniz bir ekran görüntüsü.",
           "<b>Operasyonel veriler:</b> hizmeti çalıştırmak, güvenliğini sağlamak ve faturalandırmak için kullanılan örnek durumu, hata ve çökme günlükleri ile kullanım sayıları (belirteç ve istek sayıları, asla sohbet içeriği değil)."
         ]
@@ -9753,7 +9754,7 @@
           "<b>Kamera ve fotoğraflar.</b> Kamera, sayfaları veya QR kodlarını taramak ve bir sohbete fotoğraf eklemek için kullanılır. Uygulamanın görebildiği tek fotoğraflar sizin seçtiğiniz fotoğraflardır. Eklediğiniz her şey örneğinizde saklanır ve istek gerektiriyorsa yapay zekâ model sağlayıcısına gönderilir.",
           "<b>Mikrofon ve konuşma.</b> Küreyi veya mikrofon düğmesini basılı tuttuğunuzda yalnızca basılı tuttuğunuz süre boyunca dinlenir. iPhone’da konuşma, Apple’ın konuşma tanıma özelliğiyle metne dönüştürülür; cihazınız destekliyorsa cihazınızda, desteklemiyorsa Apple tarafından. Bir web tarayıcısında dikte, tarayıcı üreticisi tarafından işletilen tarayıcınızın kendi konuşma hizmetini kullanır. Söylediklerinizin metni Vixi’ye gönderilir.",
           "<b>Face ID, Touch ID ve geçiş anahtarları.</b> Ödemeleri ve hassas işlemleri onaylamak için cihazınızda kullanılır. Biyometrik verilerinizi asla almayız.",
-          "<b>Bilgisayar kullanımı (Mac için Vixi AI ve bilgisayar bağlayıcısı).</b> Kurar ve macOS Erişilebilirlik ile Ekran Kaydı erişimi verirseniz Vixi, bilgisayarınızdaki uygulamalara bakabilir ve onları kullanabilir. Bunu yapmak için, izin verdiğiniz uygulamaların ekrandaki metnini ve düzenini okur ve bunların ekran görüntülerini alabilir. Bunlar, Vixi’nin sonraki adıma karar verebilmesi için özel örneğinize ve yapay zekâ model sağlayıcısına gönderilir. Yalnızca izin listenizdeki uygulamalarda çalışır, hassas işlemlerden önce sorar, parola alanlarına yazmayı reddeder, 8 saat sonra veya 30 dakika hareketsiz kalınca durur ve istediğiniz zaman durdurabilirsiniz. Bilgisayarınızdaki etkinlik günlüğü görüntüleri değil, yapılanları kaydeder. Bir yapay zekâ sağlayıcısına gönderilmesini istemediğiniz bilgileri gösteren uygulamalara izin vermeyin.",
+          "<b>Bilgisayar kullanımı (masaüstü uygulaması).</b> İzin verirseniz Vixi, bilgisayarınızdaki uygulamaları görebilir ve kullanabilir. Bunu yapmak için bu uygulamalarda ekranda olanı okur ve ekran görüntüleri alabilir; bunlar, sonraki adıma karar verebilmesi için Vixi’nize ve yapay zekâ model sağlayıcısına gider. İstediğiniz zaman durdurabilirsiniz. Bir yapay zekâ sağlayıcısına gönderilmesini istemediğiniz bilgileri gösteren uygulamalara izin vermeyin.",
           "<b>Tarayıcı uzantısı.</b> Vixi AI for Chrome’u veya Safari denetimini eklerseniz Vixi, tarayıcınızı yalnızca ona verdiğiniz görevler için kullanır ve onu istediğiniz zaman duraklatabilir veya bağlantısını kesebilirsiniz. Doğru sekmeyi bulmak için açık sekmelerinizin başlıklarını ve adreslerini okur. Çalıştığı sekmelerde sayfanın metnini ve yapısını okur, ekran görüntüsü alır ve sayfanın konsol ve ağ kayıtlarını, site depolamasını, iletişim kutularını ve indirmelerini okuyabilir. Bu sekmelerden birinde yazarsanız veya tıklarsanız Vixi bunu yaptığınızı öğrenir, ancak ne yazdığınızı öğrenmez. Vixi AI for Chrome, okuduklarında parola alanlarını ve gizli bilgiye benzeyen değerleri gizler (ekran görüntüsü yine de ekranda olanı gösterir), çerez değerlerini asla okumaz ve oturum açma başlıklarını ve token’ları ağ kayıtlarından çıkarır. Okudukları ve bu tarayıcının adı, Vixi’nin istediğinizi yapabilmesi için yalnızca özel örneğinize ve yapay zekâ model sağlayıcısına gönderilir. Tarama geçmişinize erişimi yoktur ve duraklatıldığında hiçbir şey yapmaz."
         ]
       },
@@ -9766,17 +9767,17 @@
       "models": {
         "title": "Yapay zekâ model sağlayıcıları",
         "paragraphs": [
-          "Size yanıt verebilmek için Vixi, sohbetinizin isteğin gerektirdiği bölümlerini ve yukarıdaki özelliklerden kullanmasını istediğiniz her şeyi (örneğin bir takvim etkinliği, bir kişinin adı, konumunuz, bir fotoğraf veya bir ekran görüntüsü) hesabınız için yapılandırılmış yapay zekâ model sağlayıcısına gönderir: örneğin Amazon Web Services (Bedrock) üzerinden Anthropic ya da bağlarsanız kendi Claude Code veya Codex hesabınız. Bu sağlayıcılar verileri kendi koşulları uyarınca işler ve sözleşmelerimiz gereği bunlarla model eğitmez.",
+          "Size yanıt verebilmek için Vixi, sohbetinizin isteğin gerektirdiği bölümlerini ve yukarıdaki özelliklerden kullanmasını istediğiniz her şeyi (örneğin bir takvim etkinliği, bir kişinin adı, konumunuz, bir fotoğraf veya bir ekran görüntüsü) Vixi’nizin kullandığı yapay zekâ model sağlayıcısına gönderir. Vixi Cloud’da istekler model proxy’miz üzerinden sağlayıcıya (örneğin Anthropic) gider; proxy içeriği değil, kullanım hakkınız için token sayılarını kaydeder. Kendi API anahtarınızı getirirseniz veya kendi Claude Code ya da Codex hesabınızı bağlarsanız, bu istekler sizin hesabınız altında o sağlayıcıya gider. Sağlayıcılar verileri kendi koşulları uyarınca işler.",
           "Yapay zekâ yanıtları yanlış, güncelliğini yitirmiş veya uygunsuz olabilir. Tıbbi, hukuki, mali veya güvenlikle ilgili kararlar için bunlara güvenmeyin."
         ]
       },
       "sharing": {
         "title": "Verilerinizi başka kimler işler",
         "items": [
-          "<b>Bulut barındırma:</b> sunucularımızı ve örneğinizi Hetzner Online GmbH çalıştırır.",
+          "<b>Bulut barındırma:</b> sunucularımızı ve örneğinizi Hetzner Online GmbH çalıştırır; şifrelenmiş yedekleri Cloudflare saklar (R2).",
           "<b>Yapay zekâ model sağlayıcıları:</b> yukarıda açıklandığı gibi.",
           "<b>Stripe:</b> ödemeler ve abonelikler (bkz. Ödemeler).",
-          "<b>Apple ve Google:</b> uygulama mağazaları, kullanıldığı yerde cihazdaki konuşma tanıma ve Google’ı seçerseniz oturum açma.",
+          "<b>Apple ve Google:</b> uygulama mağazaları, kullanıldığı yerde cihazdaki konuşma tanıma ve Google’ı veya Apple’ı seçerseniz oturum açma.",
           "<b>Bağladığınız hizmetler</b> (örneğin Gmail, Google Takvim, Slack, GitHub): Vixi, bu hizmetlere, onların koşulları uyarınca, yalnızca istediğiniz şeyleri gönderir.",
           "<b>Yetkili makamlar</b>, yalnızca yasanın gerektirdiği durumlarda."
         ]
@@ -9784,14 +9785,14 @@
       "vault": {
         "title": "Kasa ve gizli bilgiler",
         "paragraphs": [
-          "Vixi’ye verdiğiniz parolalar, API anahtarları ve OAuth belirteçleri şifrelenmiş bir kasaya gider (kullanıcıya özel veri anahtarlarıyla AES-256-GCM). Yalnızca gerektiğinde ve yalnızca kendi örneğinizin içinde şifresi çözülür, her kullanım denetlenir ve yapay zekâ modeline asla gösterilmez. Ödeme kartları ödeme işlemcimiz Stripe’ta kaydedilir; biz yalnızca Stripe’ın karta ilişkin referansını ve kartın markasını, son dört hanesini ve son kullanma tarihini saklarız."
+          "Web siteleri için kaydettiğiniz parolalar, Vixi’nizi çalıştıran makinedeki şifrelenmiş bir kasaya gider ve yapay zekâ modeline asla gösterilmez. API anahtarları ve bağlantı belirteçleri, sohbetlerinizde değil, o makinedeki Vixi yapılandırmanızda saklanır. Ödeme kartları ödeme işlemcimiz Stripe’ta kaydedilir; biz yalnızca Stripe’ın karta ilişkin referansını ve kartın markasını, son dört hanesini ve son kullanma tarihini saklarız."
         ]
       },
       "payments": {
         "title": "Ödemeler",
         "paragraphs": [
           "Kartlar ve cüzdanlar, ödeme işlemcimiz Stripe tarafından kaydedilir ve tahsil edilir. Kart bilgilerini yalnızca Stripe’ın güvenli alanlarına (veya Apple Pay / Google Pay’e) girersiniz; bilgiler doğrudan Stripe’a gider ve sunucularımıza, örneğinize, yapay zekâ modeline, günlüklerimize veya analizlerimize asla ulaşmaz. Kayıtlı yöntemlerinizi göstermek ve kullanmak için gereken bilgilerle yetiniriz: bir Stripe referansı, marka, son dört hane, son kullanma ayı ve yılı, cüzdan türü ve yinelenenleri tespit etmek için kullanılan bir kart parmak izi.",
-          "Vixi, ancak siz o ödemeyi (satıcı, ürünler, tutar, para birimi ve kart) cihazınızda bir geçiş anahtarı, Face ID veya parmak iziyle, belirlediğiniz satın alma başına ve aylık limitler dahilinde onayladıktan sonra ödeme yapabilir. Her ödeme için isteği, onayınızı (hangi cihazın veya geçiş anahtarının onayladığı, asla biyometrik verileriniz değil), durumunu, tutarları, iadeleri, makbuz bağlantısını ve bir denetim izini saklarız. Stripe da bu verileri, dolandırıcılığı önleme dahil, kendi gizlilik politikası uyarınca işler. Ödeme ve denetim kayıtları, hesabınızı silseniz bile mali kayıt tutmaya ilişkin yasaların gerektirdiği süre boyunca saklanır (Kanada’da genellikle altı yıl); diğer her şey aşağıdaki saklama kurallarına tabidir."
+          "Vixi bugün sizin için satın alma veya ödeme yapamaz. Bunu eklersek, kullanıma sunulmadan önce bu politikayı güncelleyeceğiz."
         ]
       },
       "billing": {
@@ -9806,8 +9807,8 @@
         "title": "Saklama ve silme",
         "paragraphs": [
           "Hesap verileriniz, hesabınız etkin olduğu sürece saklanır. Hesabınıza ilişkin etkinlik kayıtları 400 gün, kullanım geçmişi (faturalandırma ve limitler için yapay zekânın neleri kullandığı) 800 gün saklanır, ardından silinir. Ödeme ve faturalandırma kayıtları vergi ve muhasebe mevzuatının gerektirdiği süre boyunca (Kanada’da altı yıl; süre ülkeye göre değişir), güvenlik kayıtları (hesap silme işlemleri ve Google ile girişler gibi) ise hesapları korumak için gerektiği sürece saklanır. Örnek yedekleri en fazla 30 gün saklanır. Kayıtlı kimlik bilgilerini, bağlantıları, dosyaları ve sohbetleri uygulamada istediğiniz zaman silebilirsiniz.",
-          "<b>Hesabınızı silmek için:</b> Settings bölümünü açın, Delete account seçeneğini belirleyin ve hesap e-postanızı yazarak onaylayın. Uygulama, uygulamadan silmenin henüz kullanılabilir olmadığını söylerse veya oturum açamıyorsanız hesap e-postanızdan support@tavix.dev adresine e-posta gönderin, hesabı sileriz. Ardından örneğinizi, kasanızı, dosyalarınızı ve yedeklerinizi 30 gün içinde sileriz ve yenilenmemesi için ücretli planları iptal ederiz. Ödeme ve fatura kayıtlarını ile ücretsiz deneme kaydını yukarıda açıklandığı gibi saklarız.",
-          "Cihazlarınızdaki yerel veriler (örneğin bilgisayar bağlayıcısının etkinlik günlüğü), uygulamayı veya bağlayıcıyı kaldırdığınızda silinir."
+          "<b>Hesabınızı silmek için:</b> app.tavix.dev adresinde oturum açın, Account’u açın, Delete account altında Delete my account seçeneğini belirleyin ve ardından size e-postayla gönderdiğimiz onay bağlantısını açın. Oturum açamıyorsanız hesap e-postanızdan support@tavix.dev adresine e-posta gönderin, hesabı sileriz. Ardından örneğinizi, kasanızı, dosyalarınızı ve yedeklerinizi 30 gün içinde sileriz ve yenilenmemesi için ücretli planları iptal ederiz. Ödeme ve fatura kayıtlarını ile ücretsiz deneme kaydını yukarıda açıklandığı gibi saklarız.",
+          "Cihazlarınızdaki yerel verileri (örneğin masaüstü uygulamasında çalışan bir Vixi’nin verileri) silmek size kalmıştır; bir uygulamayı kaldırmak onun yerel verilerini de siler."
         ]
       },
       "security": {
@@ -9819,14 +9820,14 @@
       "rights": {
         "title": "Haklarınız",
         "paragraphs": [
-          "Yaşadığınız yere bağlı olarak (örneğin GDPR veya PIPEDA kapsamında) verilerinize erişme, bunları düzeltme, dışa aktarma veya silme ve bazı işlemlere itiraz etme hakkına sahip olabilirsiniz. Tüm verilerinizi Ayarlar > Gizlilik ve yardım > Verilerinizi indirin bölümünden kendiniz indirebilir, hesabınızı da orada silebilirsiniz. Diğer her şey için support@tavix.dev adresine e-posta gönderin. Kimliğinizi doğrulamamız gerekebilir ve 30 gün içinde yanıt veririz."
+          "Yaşadığınız yere bağlı olarak (örneğin GDPR veya PIPEDA kapsamında) verilerinize erişme, bunları düzeltme, dışa aktarma veya silme ve bazı işlemlere itiraz etme hakkına sahip olabilirsiniz. Hesap verilerinizi app.tavix.dev adresinde kendiniz indirebilir ve hesabınızı orada silebilir; sohbetlerinizi, belleğinizi ve dosyalarınızı da Vixi’nizden dışa aktarabilirsiniz. Diğer her şey için support@tavix.dev adresine e-posta gönderin. Kimliğinizi doğrulamamız gerekebilir ve 30 gün içinde yanıt veririz."
         ]
       },
       "children": {
         "title": "Çocuklar ve yaş",
         "paragraphs": [
           "Vixi AI, 16 yaş ve üzerindeki kişiler içindir. Hesap oluştururken en az 16 yaşında olduğunuzu onaylarsınız. Kişisel bir hesap aracılığıyla 16 yaşın altındaki hiç kimseden bilerek kişisel veri toplamayız; bir çocuğun hesabı olduğunu düşünüyorsanız support@tavix.dev adresine e-posta gönderin, hesabı sileriz.",
-          "Tek istisna, bir okulun ekibimizle kurduğu Vixi AI for Education okul dağıtımıdır. 13 yaşın altındaki öğrenciler Vixi AI’yı yalnızca bu şekilde, okulun onayıyla ve içerik filtreleri her zaman açık olarak kullanabilir. Bir okul dağıtımında öğrenci kayıtlarını okul denetler: bunları yalnızca Vixi AI’yı okula sunmak için kullanırız, okulun öğrenme sisteminden yalnızca gereken asgari bilgiyi alırız ve okul istediğinde dışa aktarır veya sileriz. Öğrenciler uygulamalarda kendilerini bir okul dağıtımına kaydedemez. Vixi AI, Kids kategorisi için tasarlanmamıştır ve çocuklara pazarlamayız."
+          "Vixi AI, 13 yaşın altındaki çocuklar için tasarlanmamıştır ve çocuklara pazarlamayız."
         ]
       },
       "changes": {
@@ -9854,25 +9855,25 @@
       "description": "Yapay zekâ asistanınız Vixi AI’yı kullanma şartları: yaş, yapay zekâ içeriği, kabul edilebilir kullanım, planlar, ücretsiz denemeler, yenilemeler ve iptal dahil."
     },
     "title": "Hizmet şartları",
-    "updated": "19 Ekim 2026",
+    "updated": "6 Aralık 2026",
     "lede": "Bu şartlar, Vixi AI’yı ve asistanı Vixi’yi kullanımınızı düzenler. Hesap oluşturarak bu şartları kabul etmiş olursunuz.",
     "sections": {
       "beta": {
         "title": "1. Hizmet",
         "paragraphs": [
-          "Vixi AI herkese açık betadadır. Özellikler değişebilir, bozulabilir veya kaldırılabilir ve hizmet zaman zaman kullanılamayabilir. Hizmet, yasanın izin verdiği ölçüde, hiçbir türde garanti verilmeksizin “olduğu gibi” sunulur."
+          "Vixi AI herkese açık betadadır. Özellikler değişebilir, bozulabilir veya kaldırılabilir ve hizmet zaman zaman kullanılamayabilir. Hizmet, yasanın izin verdiği ölçüde, hiçbir türde garanti verilmeksizin “olduğu gibi” sunulur. Vixi, Nous Research’ün Hermes Agent’ına dayanır ve MIT lisansıyla açık kaynaktır; kaynak kodunu kullanımınız bu şartlara değil, o lisansa tabidir."
         ]
       },
       "account": {
         "title": "2. Hesabınız",
         "paragraphs": [
-          "En az 16 yaşında olmalı ve doğru bilgi vermelisiniz; hesap oluşturarak bunu onaylarsınız. Bir okulun ekibimizle kurduğu Vixi AI for Education okul dağıtımları tek istisnadır ve okulun bizimle yaptığı sözleşme kapsamındadır. Hesabınızdaki ve cihazlarınızdaki etkinliklerden siz sorumlusunuz. Kaybettiğiniz her cihazı Devices ekranından iptal edin."
+          "En az 16 yaşında olmalı ve doğru bilgi vermelisiniz; hesap oluşturarak bunu onaylarsınız. Hesabınızdaki ve cihazlarınızdaki etkinliklerden siz sorumlusunuz. Kaybettiğiniz her cihazın oturumunu app.tavix.dev adresinden kapatın."
         ]
       },
       "acts": {
         "title": "3. Vixi sizin adınıza işlem yapar",
         "paragraphs": [
-          "Vixi, sizin istediğiniz işlemleri bağladığınız hesaplarda ve bilgisayar bağlayıcısını kurup izin verirseniz bilgisayarınızda gerçekleştirir. Bu işlemlerden siz sorumlu olmaya devam edersiniz. Onay modları (Manuel, Akıllı ve Otomatik), Vixi’nin sormadan neler yapabileceğine karar vermenizi sağlar; ödemeler her zaman limitleriniz dahilinde imzalı onayınızı gerektirir."
+          "Vixi, sizin istediğiniz işlemleri bağladığınız hesaplarda, web’de ve izin verirseniz bilgisayarınızda gerçekleştirir. Bu işlemlerden siz sorumlu olmaya devam edersiniz. Onay modları (Manuel, Akıllı ve Kapalı), Vixi’nin riskli bir adımdan önce ne zaman sorması gerektiğine karar vermenizi sağlar."
         ]
       },
       "ai": {
@@ -9885,7 +9886,7 @@
       "payments": {
         "title": "3b. Ödemeler",
         "paragraphs": [
-          "Vixi bir şey için ödeme yapması gerektiğinde, satıcıyı, ürünleri, toplamı ve kullanacağı kartı gösteren bir ödeme kartıyla size sorar. O isteği cihazınızda (geçiş anahtarı, Face ID veya parmak izi) limitleriniz dahilinde onaylamadığınız sürece hiçbir tutar tahsil edilmez. Bankanız sizden onay isteyebilir (3-D Secure). Kart önce provizyona alınır, ardından yalnızca satın alma gerçekleştiğinde, onayladığınızdan fazla olmamak üzere tahsil edilir; kullanılmayan provizyonlar serbest bırakılır. Her ödemeyi, makbuzunu ve iadeleri uygulamada görebilirsiniz. Nihai fiyat onayladığınızdan yüksekse Vixi size yeniden sormak zorundadır. Beta süresince ödemeler test modunda çalışır ve gerçek para hareketi olmaz; gerçek ödemeler etkinleştirilmeden önce, satıcı olarak kaydı bulunan tarafın kim olduğu ve uyuşmazlıkların nasıl ele alınacağı dahil bu şartları güncelleyeceğiz."
+          "Vixi bugün sizin için satın alma veya ödeme yapamaz. Bunu eklersek, kullanıma sunulmadan önce bu şartları güncelleyeceğiz."
         ]
       },
       "use": {
@@ -9928,7 +9929,7 @@
       "ending": {
         "title": "9. Sona erme",
         "paragraphs": [
-          "Hesabınızı istediğiniz zaman Settings > Delete account üzerinden veya hesap e-postanızdan support@tavix.dev adresine e-posta göndererek silebilirsiniz (yenilenmemesi için önce ücretli planı iptal edin; silme de planı iptal eder). Silme sonrasında nelerin saklandığı Gizlilik politikasında açıklanmıştır. Vixi AI’yı sunmayı bırakabilir veya erişiminizi makul bir bildirimle sonlandırabiliriz ve mümkün olduğunda verilerinizi dışa aktarmanıza izin veririz."
+          "Hesabınızı istediğiniz zaman app.tavix.dev adresinden (Account > Delete account) veya hesap e-postanızdan support@tavix.dev adresine e-posta göndererek silebilirsiniz (yenilenmemesi için önce ücretli planı iptal edin; silme de planı iptal eder). Silme sonrasında nelerin saklandığı Gizlilik politikasında açıklanmıştır. Vixi AI’yı sunmayı bırakabilir veya erişiminizi makul bir bildirimle sonlandırabiliriz ve mümkün olduğunda verilerinizi dışa aktarmanıza izin veririz."
         ]
       },
       "changes": {
@@ -9946,7 +9947,7 @@
       "service": {
         "title": "1. Hizmet",
         "paragraphs": [
-          "Vixi AI herkese açık betadadır. Özellikler değişebilir, bozulabilir veya kaldırılabilir ve hizmet zaman zaman kullanılamayabilir. Hizmet, yasanın izin verdiği ölçüde, hiçbir türde garanti verilmeksizin “olduğu gibi” sunulur."
+          "Vixi AI herkese açık betadadır. Özellikler değişebilir, bozulabilir veya kaldırılabilir ve hizmet zaman zaman kullanılamayabilir. Hizmet, yasanın izin verdiği ölçüde, hiçbir türde garanti verilmeksizin “olduğu gibi” sunulur. Vixi, Nous Research’ün Hermes Agent’ına dayanır ve MIT lisansıyla açık kaynaktır; kaynak kodunu kullanımınız bu şartlara değil, o lisansa tabidir."
         ]
       }
     }
@@ -9976,11 +9977,11 @@
         },
         "api": {
           "name": "Giriş ve hesap",
-          "service": "Kontrol API’si"
+          "service": "Hesaplar"
         },
         "edge": {
-          "name": "Sohbet ve ses",
-          "service": "Edge (gerçek zamanlı + sohbet)"
+          "name": "Modeller",
+          "service": "Model proxy’si"
         }
       },
       "up": "Çalışıyor",
@@ -11322,7 +11323,7 @@
       "token": "Bir belirteç yapıştırın",
       "vault": "Kasanıza kaydedin",
       "device": "Settings bölümünden kart ekleyin",
-      "pair": "Bilgisayarınızı eşleyin",
+      "pair": "Masaüstü uygulamasını kurun",
       "none": "Yerleşik",
       "soon": "Çok yakında"
     },
@@ -11421,7 +11422,7 @@
       },
       "duffel": {
         "can": [
-          "Uçuşları bulur ve siz onayladıktan sonra seçtiğinizi ayırtır.",
+          "Çok yakında: uçuşları bulur ve siz onayladıktan sonra seçtiğinizi ayırtır.",
           "Yüzlerce havayolundan fiyatlar"
         ],
         "connectNote": "Oteller ve restoranlar çok yakında.",
@@ -11429,7 +11430,7 @@
       },
       "phone": {
         "can": [
-          "Vixi ile konuşun veya yazın, ödemeleri ve işlemleri onaylayın.",
+          "Vixi ile konuşun veya yazın, işlemlerini onaylayın.",
           "Telefonunuzdan isteyin, Vixi bilgisayarınızda işlem yapar"
         ],
         "connectLabel": "Uygulamayı indirin ve giriş yapın",
@@ -11440,7 +11441,7 @@
           "İzin verdiğiniz klasörlerde dosyaları bulur, düzenler ve gönderir.",
           "\"Mac’imdeki o dosyayı telefonuma gönder\""
         ],
-        "connectNote": "Bilgisayar bağlayıcısıyla.",
+        "connectNote": "Masaüstü uygulamasıyla.",
         "keywords": "bilgisayar mac pc klasörler computer folders"
       },
       "terminal": {
@@ -11448,7 +11449,7 @@
           "Bilgisayarınızda komutları ve testleri çalıştırır, riskli olanlardan önce sorar.",
           "Telefonunuzdan bir build başlatın"
         ],
-        "connectNote": "Bilgisayar bağlayıcısıyla.",
+        "connectNote": "Masaüstü uygulamasıyla.",
         "keywords": "bilgisayar kabuk komut satırı computer shell command line"
       },
       "browser": {
@@ -11456,7 +11457,7 @@
           "Uygulaması olmayan siteler için sizin adınıza giriş yapılmış kendi tarayıcınızı kullanır.",
           "Form doldurun, fiyatları karşılaştırın"
         ],
-        "connectNote": "Bilgisayar bağlayıcısıyla.",
+        "connectNote": "Masaüstü uygulamasıyla.",
         "keywords": "bilgisayar chrome web siteler computer sites"
       },
       "spotify": {
@@ -11469,7 +11470,7 @@
       },
       "cards": {
         "can": [
-          "Yalnızca siz Face ID veya parmak iziyle onayladıktan sonra, limitlerinizin içinde öder.",
+          "Çok yakında: yalnızca siz Face ID veya parmak iziyle onayladıktan sonra, limitlerinizin içinde öder.",
           "Her ödemeyi görün"
         ],
         "keywords": "ödeme kart para talimat pay card money mandate",
@@ -11491,7 +11492,7 @@
       },
       "shopify": {
         "can": [
-          "Mağazanızı sohbetten yönetir: ürünler, siparişler, fiyatlar, indirimler ve stok. Önce neyi soracağını siz seçersiniz ve her değişiklik kaydedilir.",
+          "Çok yakında: mağazanızı sohbetten yönetir: ürünler, siparişler, fiyatlar, indirimler ve stok. Önce neyi soracağını siz seçersiniz ve her değişiklik kaydedilir.",
           "Kaydedilmiş bir değişikliği geri yükleyin ya da tema ve uygulama kodu için kendi Claude Code veya Codex’inizi bağlayın"
         ],
         "connectLabel": "Mağazanızın adresini girin",
@@ -11547,17 +11548,17 @@
       "apps": "{count, plural, one {# uygulama} other {# uygulama}}",
       "empty": {
         "title": "Bu adda bir uygulama henüz yok.",
-        "body": "Vixi, bilgisayar bağlayıcısıyla siteyi yine de kendi tarayıcınızda kullanabilir.",
+        "body": "Vixi, siteyi yine de gerçek bir tarayıcıda kullanabilir.",
         "all": "Tüm uygulamaları göster"
       }
     },
     "meta": {
       "title": "Entegrasyonlar",
-      "description": "Vixi’nin bağlandığı her şey: Claude Code, Codex, GitHub, Slack, WhatsApp, Google, Shopify, CRM’iniz, uçuşlar ve bilgisayarınız. Tüm cihazlarınızda, aynı bellekle tek Vixi."
+      "description": "Vixi’nin bağlandığı her şey: Claude Code, Codex, GitHub, Slack, WhatsApp, Telegram, Google, MCP sunucuları ve bilgisayarınız. Tüm cihazlarınızda, aynı bellekle tek Vixi."
     },
     "hero": {
       "title": "Tüm uygulamalarınız, birlikte.",
-      "lead": "Slack ve GitHub’dan Shopify ve CRM’inize kadar tüm uygulamalarınız için tek Vixi.",
+      "lead": "Slack ve GitHub’dan Telegram’a ve herhangi bir MCP sunucusuna kadar tüm uygulamalarınız için tek Vixi.",
       "live": "Bugün {count} tanesi yayında",
       "soon": "{count} tanesi yolda",
       "anySite": "Herhangi bir web sitesi, tarayıcınızda"
@@ -11582,8 +11583,8 @@
     },
     "browserFallback": {
       "title": "Uygulama yok mu? Vixi tarayıcınızı kullanır.",
-      "body": "Bilgisayar bağlayıcısıyla Vixi siteleri zaten oturum açtığınız kendi tarayıcınızda açar. Bir sayfa bulabilir, form doldurabilir veya fiyatları karşılaştırabilir. Bir uygulamadan daha yavaştır ve göndermeden önce sorar.",
-      "cta": "Bilgisayar bağlayıcısını edinin",
+      "body": "Vixi siteleri gerçek bir tarayıcıda ya da zaten oturum açtığınız kendi tarayıcınızda açabilir. Bir sayfa bulabilir, form doldurabilir veya fiyatları karşılaştırabilir. Bir uygulamadan daha yavaştır ve göndermeden önce sorar.",
+      "cta": "Masaüstü uygulamasını edinin",
       "alt": "Kenardan bakan Vixi"
     },
     "cta": {
@@ -11621,9 +11622,9 @@
       "title": "Vixi neler yapabilir.",
       "lead": "Adım adım gösterilen on şey.",
       "pick": "Birini seçin.",
-      "pickLead": "On tanesi bugün çalışıyor.",
+      "pickLead": "Çoğu bugün çalışıyor.",
       "next": "Sırada",
-      "nextList": "Oteller, restoranlar, yolculuklar ve fatura ödeme.",
+      "nextList": "Ödemeler, seyahat rezervasyonu ve alışverişte ödeme adımı.",
       "nextLink": "Neler geliyor görün",
       "ctaTitle": "Tek bir işle başlayın."
     },
@@ -11646,7 +11647,7 @@
       "related": "İlgili özellikler.",
       "allFeatures": "Tüm özellikler",
       "soonTitle": "İlk siz edinin.",
-      "soonLead": "{feature} çok yakında geliyor. İlk siz edinmek için beta’ya katılın.",
+      "soonLead": "{feature} çok yakında geliyor. Vixi’yi şimdi edinin, geldiğinde sizde olsun.",
       "today": "Vixi bugün ne yapıyor"
     },
     "og": {
@@ -11666,7 +11667,7 @@
     "quote": "“{text}”",
     "features": {
       "title": "Vixi sizin için neler yapar.",
-      "lead": "Bunların hepsi bugün çalışıyor. Vixi sizin adınıza göndermeden veya ödemeden önce sorar.",
+      "lead": "Vixi sizin adınıza göndermeden veya riskli bir şey yapmadan önce sorar.",
       "exampleSr": "Örneğin: ",
       "seeHow": "Nasıl olduğunu görün"
     },
@@ -11674,33 +11675,33 @@
     "related": "Vixi’nin yaptığı diğer işler.",
     "allUseCases": "Tüm kullanım alanları",
     "faq": "Sık sorulan sorular.",
-    "ctaLead": "Web’de ve Android’de ücretsiz başlayın.",
+    "ctaLead": "Mac, Windows, Linux, Android ve web’de ücretsiz başlayın.",
     "othersLabel": "Başkaları için Vixi",
     "alsoFor": "Vixi şunlar için de var"
   },
   "security": {
     "meta": {
       "title": "Güvenlik ve gizlilik",
-      "description": "Vixi’nin sizin adınıza mesaj atmadan veya ödeme yapmadan önce onayınızı nasıl istediği, onay modlarının diğer riskli adımları nasıl kapsadığı, ödemelerin Face ID, parmak iziniz veya geçiş anahtarıyla nasıl onaylandığı, kasanın şifreleri yapay zekâ modelinden nasıl uzak tuttuğu ve Vixi’nin hatırladıklarını nasıl görüp düzenleyebileceğiniz ve silebileceğiniz."
+      "description": "Vixi’nin sizin adınıza mesaj atmadan veya riskli komutlar çalıştırmadan önce onayınızı nasıl istediği, onay modlarının nasıl çalıştığı, kasanın şifreleri yapay zekâ modelinden nasıl uzak tuttuğu ve Vixi’nin hatırladıklarını nasıl görüp düzenleyebileceğiniz ve silebileceğiniz."
     },
     "og": {
       "eyebrow": "Güvenlik ve gizlilik",
       "title": "Vixi önemli adımlardan\nönce sorar.",
-      "subtitle": "Sizin adınıza mesajlar ve ödemeler, siz izin vermedikçe onayınızı gerektirir."
+      "subtitle": "Sizin adınıza mesajlar ve riskli komutlar, siz izin vermedikçe onayınızı gerektirir."
     },
     "hero": {
       "eyebrow": "Güvenlik ve gizlilik",
       "title": "Vixi önemli adımlardan önce sorar.",
-      "lead": "Varsayılan olarak Vixi sizin adınıza göndermeden veya ödeme yapmadan önce sorar. Geri kalanında ne sıklıkla soracağını ve neyi kendi başına yapabileceğini siz seçersiniz."
+      "lead": "Varsayılan olarak Vixi sizin adınıza göndermeden veya riskli komutlar çalıştırmadan önce sorar. Geri kalanında ne sıklıkla soracağını ve neyi kendi başına yapabileceğini siz seçersiniz."
     },
     "pillars": {
       "approvals": {
         "title": "Onaylar",
-        "body": "Sizin adınıza mesajlardan ve ödemelerden önce her zaman."
+        "body": "Sizin adınıza mesajlardan ve riskli komutlardan önce."
       },
       "payments": {
         "title": "Ödeme onayları",
-        "body": "Tek bir satıcı ve tek bir tutar için Face ID, parmak izi veya geçiş anahtarı."
+        "body": "Çok yakında. Tek bir satıcı ve tek bir tutar için Face ID veya parmak izi."
       },
       "vault": {
         "title": "Kasa",
@@ -11713,9 +11714,9 @@
     },
     "approvals": {
       "title": "Onay kartları ne olacağını gösterir.",
-      "body": "Vixi sizin adınıza bir mesaj göndermeden veya ödeme yapmadan önce durur ve tam olarak ne yapacağını gösteren bir onay kartı sunar. Onay modunuza bağlı olarak dosya silmeden veya riskli bir komut çalıştırmadan önce de aynısını yapar. Onaylarsınız ya da hayır dersiniz.",
+      "body": "Vixi sizin adınıza bir mesaj göndermeden önce durur ve tam olarak ne yapacağını gösteren bir onay kartı sunar. Onay modunuza bağlı olarak dosya silmeden veya riskli bir komut çalıştırmadan önce de aynısını yapar. Onaylarsınız ya da hayır dersiniz.",
       "checks": [
-        "Kart taslağı ve kimin için olduğunu, ya da işletmeyi ve tutarı gösterir",
+        "Kart taslağı ve kimin için olduğunu, ya da çalıştırmak istediği komutu gösterir",
         "Oturum açtığınız her cihazda görünür",
         "Herhangi bir işi istediğiniz an bitirmek için Stop’a basın"
       ]
@@ -11731,14 +11732,14 @@
         "body": "Her riskli işlemi önce bir yapay zekâ güvenlik denetçisi kontrol eder. Açıkça güvenli olanlar ilerler. Gerisini Vixi size sorar."
       },
       "auto": {
-        "name": "Otomatik",
-        "body": "Vixi, riskli işlemler dahil size sormadan çalışır. Yine de sorması gerekenleri Ayarlar → Otomatik mod bölümünden kapatın."
+        "name": "Kapalı",
+        "body": "Onay istemi yok: Vixi, riskli işlemler dahil size sormadan çalışır. Yalnızca güvendiğiniz, yalıtılmış bir kurulumdaki Vixi için kullanın."
       },
-      "note": "Her modda sizin adınıza mesaj göndermek, dosya yüklemek, ödemeler ve güvenlik ayarlarını değiştirmek yine önce sorulur. Modu Settings bölümünden belirleyin veya tek bir sohbet için değiştirin."
+      "note": "Her modda, disk silmek gibi bazı işlemler her zaman reddedilir. Modu Settings bölümünden belirleyin."
     },
     "payments": {
       "title": "Her ödemeyi bir kez onaylarsınız.",
-      "body": "Bir iş ödeme gerektirdiğinde Vixi işletmeyi, ne aldığınızı ve toplamı gösterir. Uygulamada Face ID veya parmak iziyle, web’de geçiş anahtarıyla onaylarsınız. Bu, o tek işletme ve tutar için bir onay imzalar. Bir kez kullanılır ve harcama limitlerinizin içine sığmalıdır.",
+      "body": "Ödemeler çok yakında. Bir iş ödeme gerektirdiğinde Vixi işletmeyi, ne aldığınızı ve toplamı gösterecek; siz de uygulamada Face ID veya parmak iziyle onaylayacaksınız. Onayınız o tek işletme ve tutar için geçerlidir, bir kez kullanılır ve harcama limitlerinizin içine sığmalıdır.",
       "checks": [
         "Settings bölümünden belirlenen ödeme başına ve aylık limit",
         "Fiyat değişirse Vixi durur ve yeniden sorar",
@@ -11747,11 +11748,11 @@
     },
     "vault": {
       "title": "Şifreler kasanıza girer.",
-      "body": "Vixi bir şifreye, API anahtarına veya giriş token’ına ihtiyaç duyduğunda güvenli bir form gösterir. Yazdıklarınız, yalnızca hesabınıza ait bir anahtarla kasanızda şifreli olarak saklanır. Vixi bir iş gerektirdiğinde onu siteye doldurur ve her kullanım kaydedilir. Sohbette asla görünmez ve yapay zekâ modeline ulaşmaz.",
+      "body": "Vixi bir siteye giriş yapmak için şifreye ihtiyaç duyduğunda güvenli bir formla sorar. Yazdıklarınız, Vixi’nizi çalıştıran makinede kasanızda şifreli olarak saklanır. Vixi bir iş gerektirdiğinde onu siteye doldurur. Sohbette asla görünmez ve yapay zekâ modeline ulaşmaz.",
       "checks": [
-        "AES-256-GCM ve kişiye özel anahtarlarla şifrelenir",
+        "Vixi’nizi çalıştıran makinede şifrelenir",
         "Güvenli bir formla istenir, asla sohbete yapıştırılmaz",
-        "Kart numaralarını Stripe tutar; kasa ya da sohbet asla"
+        "Sohbette veya yapay zekâ modeline asla gösterilmez"
       ]
     },
     "memory": {
@@ -11768,8 +11769,8 @@
     },
     "computer": {
       "title": "Yalnızca izin verdiğiniz klasörler.",
-      "body": "Bilgisayar bağlayıcısıyla Vixi, telefonunuzdan bile bilgisayarınızdaki dosyalara, terminale ve tarayıcıya ulaşabilir. Yalnızca açtığınız klasörlerin içinde çalışır ve bilgisayarın erişimini başka herhangi bir cihazdan saniyeler içinde iptal edebilirsiniz.",
-      "link": "Bilgisayar bağlayıcısını edinin"
+      "body": "Masaüstü uygulamasıyla Vixi bilgisayarınızda çalışır ve telefonunuzdan isteseniz bile dosyalarını, terminalini ve tarayıcısını kullanabilir. Yalnızca izin verdiğiniz klasörlerin içinde çalışır ve riskli komutlardan önce sorar.",
+      "link": "Masaüstü uygulamasını edinin"
     },
     "data": {
       "title": "Verilerinizi nasıl kullanıyoruz.",
@@ -11785,7 +11786,7 @@
         },
         {
           "title": "Sohbetlerinizle model eğitmeyiz",
-          "body": "Sohbetleriniz ne bizim tarafımızdan ne de birlikte çalıştığımız model sağlayıcıları tarafından yapay zekâ modeli eğitmek için kullanılır."
+          "body": "Sohbetlerinizi asla yapay zekâ modeli eğitmek için kullanmayız."
         }
       ],
       "link": "Gizlilik politikasını okuyun"
@@ -11794,7 +11795,7 @@
     "faq": [
       {
         "q": "Vixi bir şey yapmadan önce sorar mı?",
-        "a": "Evet. Vixi sizin adınıza mesaj göndermeden, ödeme yapmadan, dosya yüklemeden veya güvenlik ayarlarını değiştirmeden önce, her onay modunda tam olarak ne yapacağını gösterir ve bekler. Dosya silme gibi diğer riskli işlemlerde onay modunuz karar verir: Manuel, Akıllı veya Otomatik. Settings’ten ayarlayın ya da tek bir sohbet için değiştirin."
+        "a": "Evet. Vixi sizin adınıza mesaj göndermeden önce tam olarak ne yapacağını gösterir ve bekler. Dosya silme veya tehlikeli komutlar çalıştırma gibi riskli işlemlerde onay modunuz karar verir: Manuel, Akıllı veya Kapalı. Settings’ten ayarlayın."
       },
       {
         "q": "Vixi parolalarımı görebilir mi?",
@@ -11802,23 +11803,23 @@
       },
       {
         "q": "Vixi bensiz para harcayabilir mi?",
-        "a": "Hayır. Her ödeme, belirlediğiniz satın alma başına ve aylık limitlerin içinde, tek bir işletme ve tek bir tutar için Face ID, parmak iziniz veya bir geçiş anahtarıyla onayınızı gerektirir. Vixi bunları aşamaz. Kart numaralarını biz saklamayız. Ödeme işleyicimiz Stripe saklar."
+        "a": "Hayır. Vixi bugün ödeme yapamaz. Ödemeler geldiğinde her biri, belirlediğiniz limitlerin içinde, tek bir işletme ve tek bir tutar için Face ID veya parmak izinizle onayınızı gerektirecek."
       },
       {
         "q": "Sohbetlerimle yapay zekâ eğitiyor musunuz?",
-        "a": "Hayır. Verilerinizi satmayız ve konuşmalarınızı yapay zekâ modellerini eğitmek için kullanmayız. Size yanıt vermek için bir konuşmanın ilgili kısımları hesabınız için ayarlanan model sağlayıcıya gider ve sözleşmelerimiz uyarınca onlar da üzerinde eğitim yapmaz. Ayrıntılar <link>gizlilik politikamızda</link>."
+        "a": "Hayır. Verilerinizi satmayız ve konuşmalarınızı yapay zekâ modellerini eğitmek için kullanmayız. Size yanıt vermek için bir konuşmanın ilgili kısımları Vixi’nizin kullandığı model sağlayıcıya gider. Ayrıntılar <link>gizlilik politikamızda</link>."
       },
       {
         "q": "Vixi’me başka kim ulaşabilir?",
-        "a": "Sizden başka kimse. Vixi’niz ve belleği size aittir, başkalarınınkinden ayrı tutulur. Gelen bağlantı kabul etmez ve yalnızca kimlik doğrulamalı uç noktamız üzerinden, oturum açtığınız cihazlardan ulaşılabilir."
+        "a": "Sizden başka kimse. Vixi’niz ve belleği size aittir, başkalarınınkinden ayrı tutulur. Vixi Cloud’da ona yalnızca Vixi hesabınız giriş yapabilir."
       },
       {
         "q": "Telefonumu kaybedersem ne olur?",
-        "a": "Giriş yapılmış başka bir cihazda Devices’ı açın ve onun erişimini iptal edin. Birkaç saniye içinde oturumu kapanır ve anahtarı artık hiçbir şeyi onaylayamaz."
+        "a": "app.tavix.dev adresinde oturum açın ve o cihazın oturumunu kapatın. Artık hesabınıza ulaşamaz."
       },
       {
         "q": "Verilerimi nasıl silerim?",
-        "a": "Kayıtlı girişleri ve bağlantıları istediğiniz an uygulamadan kaldırın ve Vixi’ye herhangi bir anıyı unutturun. Beta sırasında hesabınızı silmek için hesap e-postanızdan bize ulaşın. Vixi’nizi, belleğini, kasanızı ve yedekleri 30 gün içinde sileriz."
+        "a": "Kayıtlı girişleri ve bağlantıları istediğiniz an uygulamadan kaldırın ve Vixi’ye herhangi bir anıyı unutturun. Hesabınızı silmek için app.tavix.dev adresine gidin veya hesap e-postanızdan bize yazın. Vixi’nizi, belleğini, kasanızı ve yedekleri 30 gün içinde sileriz."
       }
     ],
     "cta": {
@@ -11829,7 +11830,7 @@
     },
     "work": {
       "title": "Vixi’yi işte mi kullanıyorsunuz?",
-      "body": "Güven merkezi Vixi AI for Work’ü kapsar: erişim kontrolleri, denetim kaydı, verilerin nerede durduğu, alt işleyiciler ve planlananlar. Vixi AI for Work erken erişimde.",
+      "body": "Güven merkezi Vixi AI for Work’ü kapsar: erişim kontrolleri, denetim kaydı, verilerin nerede durduğu, alt işleyiciler ve planlananlar. Vixi AI for Work henüz kullanılamıyor.",
       "link": "Güven merkezini açın",
       "enterprise": "Vixi AI for Work güvenliği"
     }
@@ -11856,8 +11857,8 @@
           "text": "Vixi rutin değişiklikleri halleder, riskli bir şeyden önce sorar."
         },
         "auto": {
-          "label": "Otomatik",
-          "text": "Vixi, riskli işlemler dahil size sormadan çalışır. Yine de sorması gerekenleri Ayarlar → Otomatik mod bölümünden kapatın."
+          "label": "Kapalı",
+          "text": "Onay istemi yok: Vixi, riskli işlemler dahil size sormadan çalışır. Yalnızca güvendiğiniz, yalıtılmış bir kurulumdaki Vixi için kullanın."
         },
         "examples": [
           "E-postamı ve takvimimi oku",
@@ -11870,7 +11871,7 @@
         "examplesLabel": "İzinler",
         "asks": "Önce sorar",
         "doesIt": "İzinli",
-        "always": "Sizin adınıza gönderme ve ödeme, siz izin vermedikçe önce sorar."
+        "always": "Sizin adınıza gönderme, siz izin vermedikçe önce sorar."
       },
       "payment": {
         "money": "${value}",
@@ -12007,21 +12008,21 @@
     "ctaTrialNote": "Kart gerekir · istediğiniz zaman iptal",
     "items": {
       "free": {
-        "tagline": "Size özel Vixi, her gün.",
-        "intelligence": "Günlük",
+        "tagline": "Cihazlarınızda, kendi modelinizle Vixi.",
+        "intelligence": "Modelinizinki",
         "features": [
-          "Bulutta size özel Vixi",
-          "Web uygulaması ve Android uygulaması (iPhone yakında)",
+          "Mac, Windows, Linux, Android ve web için uygulamalar (iPhone yakında)",
+          "Kendi model anahtarınız veya kendi sunucunuz",
           "Tüm bağlantılar",
-          "Sohbet içi ödemeler, her zaman onayınızla"
+          "MIT lisansıyla açık kaynak"
         ]
       },
       "plus": {
-        "tagline": "Gününüzün daha fazlası için daha akıllı yardım.",
+        "tagline": "Size özel Vixi, her zaman açık.",
         "intelligence": "Daha akıllı",
         "features": [
           "Free’deki her şey",
-          "Öncelikli uyanma"
+          "Aylık model kullanım hakkıyla Vixi Cloud"
         ]
       },
       "pro": {
@@ -12030,9 +12031,9 @@
         "features": [
           "Plus’taki her şey",
           "Sürekli açık seçeneği (uyanık tut)",
-          "İkisinin en iyisi kodlama",
-          "Birden çok bilgisayar",
-          "Erken özellikler ve öncelikli destek"
+          "Daha büyük aylık model kullanım hakkı",
+          "En yetenekli modeller",
+          "Öncelikli destek"
         ]
       }
     }
@@ -12076,11 +12077,11 @@
       "title": "Güven merkezi.",
       "subtitle": "Şirket verilerini nasıl koruyoruz ve nerede tutuyoruz."
     },
-    "badge": "Erken erişim",
+    "badge": "Henüz kullanılamıyor",
     "hero": {
       "eyebrow": "Güven merkezi",
       "title": "Vixi AI for Work şirket verilerini nasıl korur.",
-      "lead": "Vixi neyi görebilir, neler yapabilir, kim onaylar ve verileriniz nerede saklanır. Bu sayfa Vixi AI for Work’ün bugün nasıl çalıştığını anlatır. Henüz yapılmamış her şey Planlı olarak işaretlenmiştir.",
+      "lead": "Vixi neyi görebilir, neler yapabilir, kim onaylar ve verileriniz nerede saklanır. Vixi AI for Work henüz kullanılamıyor: bu sayfa nasıl tasarlandığını anlatır. Henüz yapılmamış her şey Planlı olarak işaretlenmiştir.",
       "pack": "Güvenlik inceleme paketini isteyin",
       "report": "Güvenlik açığı bildirin"
     },
@@ -13327,7 +13328,7 @@
     },
     "about": {
       "title": "Vixi AI for Work",
-      "body": "Tüm şirketiniz için tek Vixi: erişime saygı duyan ortak bilgi, yapay zekâ ekip arkadaşları ve yönetici kontrolleri. Erken erişimde."
+      "body": "Tüm şirketiniz için tek Vixi: erişime saygı duyan ortak bilgi, yapay zekâ ekip arkadaşları ve yönetici kontrolleri. Henüz kullanılamıyor."
     }
   },
   "work": {
@@ -15334,10 +15335,10 @@
     "delete": {
       "title": "Hesabınızı silin",
       "steps": [
-        "Vixi AI uygulamasını veya web uygulamasını açın ve Ayarlar’a gidin.",
-        "Hesabı sil’i seçin.",
-        "Hesap e-postanızı yazarak onaylayın.",
-        "Uygulama, uygulama içinden silmenin henüz mümkün olmadığını söylüyorsa ya da giriş yapamıyorsanız, hesabınızdaki e-posta adresinden support@tavix.dev adresine yazın, hesabı sizin için silelim."
+        "app.tavix.dev adresinde oturum açın ve Account’u açın.",
+        "Delete account altında Delete my account’u seçin.",
+        "Onaylamak için “delete” yazın, ardından size e-postayla gönderdiğimiz onay bağlantısını açın.",
+        "Giriş yapamıyorsanız, hesabınızdaki e-posta adresinden support@tavix.dev adresine yazın, hesabı sizin için silelim."
       ],
       "after": "Silme işlemi Vixi’nizi, dosyalarınızı, kasanızı ve yedeklerinizi 30 gün içinde siler ve ücretli planı iptal eder. Ödeme ve fatura kayıtları ile ücretsiz deneme kaydı, Gizlilik politikası’nda açıklandığı gibi saklanır."
     },
@@ -15359,30 +15360,30 @@
       "description": "Vixi AI hesabınızı ve verilerinizi uygulamada, web’de veya e-postayla nasıl silebileceğiniz, nelerin silindiği ve neleri saklamak zorunda olduğumuz."
     },
     "title": "Hesabınızı silin",
-    "updated": "19 Ekim 2026",
+    "updated": "6 Aralık 2026",
     "lede": "Vixi AI hesabınızı ve içindeki verileri istediğiniz zaman silebilirsiniz. Bu sayfa nasıl yapılacağını, nelerin silindiğini ve saklamak zorunda olduğumuz birkaç şeyi açıklar.",
     "sections": {
       "how": {
         "title": "Başlamadan önce",
         "paragraphs": [
-          "Hesabınızı silmek kalıcıdır. Daha sonra geri getiremeyiz; bu yüzden saklamak istediğiniz her şeyi önce dışa aktarın: Ayarlar > Gizlilik ve yardım > Verilerinizi indirin, sohbetlerinizi, belleğinizi, dosyalarınızı ve geçmişinizi tek dosyada verir.",
+          "Hesabınızı silmek kalıcıdır. Daha sonra geri getiremeyiz; bu yüzden saklamak istediğiniz her şeyi önce dışa aktarın: app.tavix.dev adresinde Account > Your data hesap verilerinizi indirir; sohbetlerinizi, belleğinizi ve dosyalarınızı da Vixi’nizden dışa aktarabilirsiniz.",
           "Bir plan için ödeme yapıyorsanız plan hemen iptal edilir ve sizden tekrar ücret alınmaz. Kayıtlı kartlarınız kaldırılır."
         ]
       },
       "app": {
-        "title": "Uygulamada (iPhone, iPad ve Android)",
+        "title": "Telefonunuzda (iPhone, iPad ve Android)",
         "items": [
-          "<b>Ayarlar</b>’ı açın.",
-          "<b>Hesabı sil</b>’i seçin.",
-          "Hesabınızın e-posta adresini yazın, ardından şifrenizi veya size e-postayla gönderdiğimiz kodu girin ve <b>Hesabı sil</b>’e dokunun. Oturumunuz hemen kapatılır."
+          "Telefonunuzun tarayıcısında <b>app.tavix.dev</b> adresini açın, giriş yapın ve <b>Account</b>’u açın.",
+          "<b>Delete account</b> altında <b>Delete my account</b>’u seçin.",
+          "<b>delete</b> yazın, <b>Email me a confirmation link</b>’i seçin ve size e-postayla gönderdiğimiz bağlantıyı açın. Siz açana kadar hiçbir şey silinmez."
         ]
       },
       "web": {
         "title": "Web’de",
         "items": [
-          "tavix.dev/app adresinde giriş yapın ve <b>Ayarlar</b>’ı açın.",
-          "<b>Hesabı sil</b> altında <b>Hesabı sil…</b> seçeneğini seçin.",
-          "Hesabınızın e-posta adresini ve şifrenizi ya da size e-postayla gönderdiğimiz kodu girin. Hesabınızda oturum açmış her tarayıcı, telefon ve bilgisayarın oturumu kapatılır."
+          "<b>app.tavix.dev</b> adresinde giriş yapın ve <b>Account</b>’u açın.",
+          "<b>Delete account</b> altında <b>Delete my account</b>’u seçin.",
+          "<b>delete</b> yazın, <b>Email me a confirmation link</b>’i seçin ve size e-postayla gönderdiğimiz bağlantıyı açın. Siz açana kadar hiçbir şey silinmez."
         ]
       },
       "email": {
@@ -15395,10 +15396,10 @@
         "title": "Neler silinir",
         "items": [
           "Hesabınız, adınız, e-posta adresiniz ve şifreniz ile oturum açılmış her cihaz ve oturum.",
-          "Vixi bilgisayarınız (çalışan hizmeti ve depolama birimi) ve sizin için sakladığı her şey.",
+          "Vixi Cloud örneğiniz (çalışan hizmeti ve depolama birimi) ve sizin için sakladığı her şey.",
           "Kasanızdaki kayıtlı kimlik bilgileri ve erişim token’larıyla birlikte diğer uygulamalarla bağlantılarınız.",
-          "Yüklediğiniz dosyalar ve fotoğraflar, notlar, çalışma setleri, desteler, testler ve diğer eğitim verileri.",
-          "Ödeme talepleriniz, kayıtlı kartlarınız ve ödeme talimatlarınız ile ödeme işlemcimizdeki müşteri kaydınız.",
+          "Yüklediğiniz dosyalar ve fotoğraflar ile notlarınız.",
+          "Kayıtlı kartlarınız ve ödeme işlemcimizdeki müşteri kaydınız.",
           "Anlık bildirim token’ları ve eşlediğiniz cihazlar (telefonlar, bilgisayarlar ve tarayıcılar).",
           "Kişisel etkinlik geçmişiniz ve model erişim anahtarınız."
         ]

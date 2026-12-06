@@ -24,7 +24,6 @@ export default async function Status() {
         <h1 className="display-1">{t("title")}</h1>
         <p className="lead mt-5 max-w-[620px]">{t("lead")}</p>
         <StatusBoard apiUrl={apiUrl} edgeUrl={edgeUrl} />
-        <p className="mt-10 text-[14px] text-muted">{t.rich("history", { link: (c) => <a href="https://status.tavix.dev" className="-my-3 inline-block py-3 text-iris underline decoration-[color-mix(in_oklab,var(--iris)_40%,transparent)] underline-offset-2 hover:decoration-current">{c}</a> })}</p>
       </div>
       </div>
     </div>
