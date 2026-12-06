@@ -7,6 +7,8 @@ export const AGENT_CLIENT_ID = "vixi-agent";
 export const DESKTOP_CLIENT_ID = "vixi-desktop";
 /** Registered loopback callback; RFC 8252 §7.3: any port is accepted for a native client. */
 export const DESKTOP_REDIRECT_URI = "http://127.0.0.1/callback";
+export const MOBILE_CLIENT_ID = "vixi-mobile";
+export const MOBILE_REDIRECT_URI = "vixi://auth/callback";
 
 const SCOPES = ["openid", "profile", "email", "offline_access"];
 
@@ -41,6 +43,9 @@ async function upsertClient(db: Db, values: ClientRow): Promise<void> {
  * - `vixi-desktop`: the desktop app, for model access by a local agent. A native public client
  *   (PKCE, loopback redirect on any port) linked to the Vixi API resource, so its access tokens
  *   are JWTs with the `<origin>/api` audience that the Vixi API verifies.
+ * - `vixi-mobile`: the iOS and Android app. A native public client (PKCE, `vixi://auth/callback`,
+ *   rotating refresh tokens). It signs in without a resource, so its access tokens are opaque; the
+ *   Vixi API accepts them for this client only (src/lib/oauth-tokens.ts).
  */
 export async function seedClients(db: Db, opts: { agentsOrigin: string; baseUrl: string }): Promise<void> {
   const now = new Date();
@@ -78,6 +83,18 @@ export async function seedClients(db: Db, opts: { agentsOrigin: string; baseUrl:
     applicationType: "native",
   });
 
+  await upsertClient(db, {
+    ...common,
+    id: randomUUID(),
+    clientId: MOBILE_CLIENT_ID,
+    name: "Vixi for iPhone and Android",
+    // A custom scheme can be claimed by another app; the consent page (shown once, then
+    // remembered) is what stands between such an app and a silent sign-in.
+    skipConsent: false,
+    redirectUris: [MOBILE_REDIRECT_URI],
+    applicationType: "native",
+  });
+
   const identifier = `${new URL(opts.baseUrl).origin}/api`;
   await db
     .insert(oauthResource)
@@ -85,6 +102,9 @@ export async function seedClients(db: Db, opts: { agentsOrigin: string; baseUrl:
     .onConflictDoNothing({ target: oauthResource.identifier });
   await db
     .insert(oauthClientResource)
-    .values({ id: randomUUID(), clientId: DESKTOP_CLIENT_ID, resourceId: identifier, createdAt: now })
+    .values([
+      { id: randomUUID(), clientId: DESKTOP_CLIENT_ID, resourceId: identifier, createdAt: now },
+      { id: randomUUID(), clientId: MOBILE_CLIENT_ID, resourceId: identifier, createdAt: now },
+    ])
     .onConflictDoNothing();
 }

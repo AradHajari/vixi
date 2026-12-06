@@ -7,6 +7,7 @@ import { user } from "@/db/schema/auth";
 import { AUTH_BASE_PATH, getAuth } from "./auth";
 import { getInstanceByToken, type Instance } from "./instances";
 import { logger } from "./logger";
+import { verifyOpaqueAccessToken } from "./oauth-tokens";
 
 /** Shared helpers for the Vixi API route handlers. */
 
@@ -115,7 +116,8 @@ export async function verifyAccessToken(token: string): Promise<string | null> {
 export async function requireUser(req: Request): Promise<ApiUser> {
   const token = bearer(req);
   if (token && !token.startsWith("vxi_")) {
-    const sub = await verifyAccessToken(token);
+    // A JWT for the Vixi API audience (desktop), else an opaque token from an allowed client (mobile).
+    const sub = token.split(".").length === 3 ? await verifyAccessToken(token) : await verifyOpaqueAccessToken(token);
     if (!sub) throw new ApiError(401, "unauthorized", "The access token is invalid or expired.");
     const rows = await getDb().select().from(user).where(eq(user.id, sub)).limit(1);
     const u = rows[0];

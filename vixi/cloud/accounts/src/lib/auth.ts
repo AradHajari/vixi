@@ -10,9 +10,12 @@ import { emails, sendInBackground } from "./email";
 import { logger } from "./logger";
 import { onUserDeleted } from "./account-deletion";
 import { slugExists } from "./instances";
+import { hashOAuthToken } from "./oauth-tokens";
+import { vixiWebSession } from "./web-session-plugin";
 
 export const AGENT_CLIENT_ID = "vixi-agent";
 export const DESKTOP_CLIENT_ID = "vixi-desktop";
+export const MOBILE_CLIENT_ID = "vixi-mobile";
 export const AUTH_BASE_PATH = "/api/auth";
 
 function required(name: string): string {
@@ -113,7 +116,14 @@ function createAuth() {
         loginPage: "/sign-in",
         consentPage: "/consent",
         scopes: ["openid", "profile", "email", "offline_access"],
-        cachedTrustedClients: new Set([AGENT_CLIENT_ID, DESKTOP_CLIENT_ID]),
+        cachedTrustedClients: new Set([AGENT_CLIENT_ID, DESKTOP_CLIENT_ID, MOBILE_CLIENT_ID]),
+        // prompt=create (the mobile app's "Create account") opens the sign-up page.
+        signup: { page: "/sign-up" },
+        // Opaque tokens are stored with our own (identical to the default) hash, so the Vixi API can
+        // verify mobile access tokens itself (src/lib/oauth-tokens.ts).
+        storeTokens: { hash: (token) => hashOAuthToken(token) },
+        // Refresh tokens rotate on every use; reusing an old one revokes the whole family.
+        refreshTokenReuseInterval: 0,
         allowDynamicClientRegistration: false,
         // Access tokens for the Vixi API (desktop model access) are JWTs with this audience.
         resources: [{ identifier: `${base.origin}/api`, name: "Vixi API" }],
@@ -127,7 +137,8 @@ function createAuth() {
           return slug !== null && (await slugExists(slug));
         },
         // http is accepted only for native clients on loopback (vixi-desktop, RFC 8252), which the
-        // plugin allows by itself; every other http redirect is refused.
+        // plugin allows by itself; every other http redirect is refused. The mobile app's
+        // vixi://auth/callback is an exact, registered native redirect.
         allowInsecureRedirectUri: () => false,
       }),
       passkey({
@@ -146,6 +157,7 @@ function createAuth() {
           sendInBackground(emails.otp(email, otp, type));
         },
       }),
+      vixiWebSession(),
       nextCookies(),
     ],
   });

@@ -49,6 +49,18 @@ const webSchema = sharedSchema.extend({
   LITELLM_MASTER_KEY: z.string().min(8),
   /** Public OpenAI-compatible model endpoint for desktop agents, e.g. https://models.tavix.dev/v1. */
   VIXI_MODELS_PUBLIC_URL: z.string().url().optional(),
+  /** Universal Links: Apple developer team id (apple-app-site-association). */
+  APPLE_TEAM_ID: optional,
+  /** App Links: release signing certificate SHA-256, "AA:BB:…", comma-separated (assetlinks.json). */
+  ANDROID_CERT_SHA256: optional,
+  /** APNs token auth (.p8 key; `\n` escapes allowed). Off unless all three are set. */
+  APNS_KEY_ID: optional,
+  APNS_TEAM_ID: optional,
+  APNS_PRIVATE_KEY: optional,
+  APNS_BUNDLE_ID: z.string().default("dev.tavix.vixi"),
+  APNS_ENVIRONMENT: z.enum(["production", "sandbox"]).default("production"),
+  /** FCM HTTP v1: the Firebase service account JSON. Off unless set. */
+  FCM_SERVICE_ACCOUNT_JSON: optional,
 });
 
 const provisionerSchema = sharedSchema.extend({

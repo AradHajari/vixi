@@ -7,7 +7,7 @@ import { continueAfterSignIn, Field, Notice, Spinner } from "@/components/form-b
 import { SocialButtons } from "@/components/social-buttons";
 import { authClient, authErrorMessage } from "@/lib/auth-client";
 
-export function SignUpForm({ google, apple }: { google: boolean; apple: boolean }) {
+export function SignUpForm({ google, apple, next, signInHref }: { google: boolean; apple: boolean; next: string; signInHref: string }) {
   const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -21,13 +21,13 @@ export function SignUpForm({ google, apple }: { google: boolean; apple: boolean 
     setBusy(true);
     setError(null);
     try {
-      const { data, error: err } = await authClient.signUp.email({ name: name.trim(), email: email.trim(), password, callbackURL: "/" });
+      const { data, error: err } = await authClient.signUp.email({ name: name.trim(), email: email.trim(), password, callbackURL: next });
       if (err) {
         setError(authErrorMessage(err));
         return;
       }
       // With email verification on there is no session yet: show the check-your-inbox step.
-      if (data && "token" in data && data.token) continueAfterSignIn(data, "/");
+      if (data && "token" in data && data.token) continueAfterSignIn(data, next);
       else router.push(`/verify?email=${encodeURIComponent(email.trim())}`);
     } finally {
       setBusy(false);
@@ -58,7 +58,7 @@ export function SignUpForm({ google, apple }: { google: boolean; apple: boolean 
       </form>
       {google || apple ? <div className="divider">or</div> : null}
       <div className="grid gap-3">
-        <SocialButtons google={google} apple={apple} callbackURL="/" disabled={busy} onError={setError} />
+        <SocialButtons google={google} apple={apple} callbackURL={next} disabled={busy} onError={setError} />
       </div>
       <p className="text-[13px] muted text-center">
         By creating an account you agree to the{" "}
@@ -73,7 +73,7 @@ export function SignUpForm({ google, apple }: { google: boolean; apple: boolean 
       </p>
       <p className="text-center text-[15px] muted">
         Already have an account?{" "}
-        <Link href="/sign-in" className="link">
+        <Link href={signInHref as "/sign-in"} className="link">
           Sign in
         </Link>
       </p>

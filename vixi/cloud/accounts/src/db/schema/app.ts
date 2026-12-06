@@ -169,3 +169,25 @@ export const auditEvent = pgTable(
   },
   (t) => [index("audit_event_user_idx").on(t.userId, t.createdAt)],
 );
+
+/**
+ * One-time links that give a browser (the mobile app's WebView) a session for the user whose
+ * access token asked for it (`POST /api/me/web-session`). Only a hash of the code is stored; a code
+ * lives 60 seconds and is consumed at most once (`used_at` set atomically).
+ */
+export const webSessionCode = pgTable(
+  "web_session_code",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    /** SHA-256 (base64url) of the code. */
+    codeHash: text("code_hash").notNull().unique(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    next: text("next").notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    usedAt: timestamp("used_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("web_session_code_expires_idx").on(t.expiresAt)],
+);
