@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Release builds switch this to "production" (see README, Release). -->
+	<key>aps-environment</key>
+	<string>development</string>
+	<!-- Universal links: https://app.tavix.dev/open/* (vixi/CONTRACT.md). The server publishes
+	     /.well-known/apple-app-site-association for dev.tavix.vixi. -->
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>applinks:app.tavix.dev</string>
+		<string>applinks:staging-app.tavix.dev</string>
+	</array>
+</dict>
+</plist>

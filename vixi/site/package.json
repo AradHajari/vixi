@@ -1,0 +1,38 @@
+{
+  "name": "vixi-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Vixi AI marketing site (tavix.dev): landing, pricing, downloads, docs and legal pages. Static export.",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 3200",
+    "build": "next build",
+    "start": "node scripts/serve.mjs 3200",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test",
+    "check": "npm run lint && npm run typecheck && npm run build && npm test",
+    "predev": "node scripts/sync-brand.mjs",
+    "prebuild": "node scripts/sync-brand.mjs",
+    "icons": "node scripts/brand-icons.mjs && node scripts/og-mascots.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.0",
+    "next-intl": "4.16.3",
+    "react": "19.2.9",
+    "react-dom": "19.2.9"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
+    "@playwright/test": "1.63.0",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^22.18.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "16.5.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "^5.9.3"
+  }
+}

@@ -51,8 +51,9 @@ export function channelBuildRequest(env = process.env) {
 // what Windows compares against the package manifest publisher at install.
 // Mirrored from electron-builder.config.cjs so the .appinstaller and the
 // manifest can never drift.
-export const OUT_OF_STORE_PUBLISHER =
-  require('../vixi/desktop/identity.cjs').msixPublisher
+// Vixi: must equal the subject of the Windows signing certificate (set VIXI_MSIX_PUBLISHER in release CI).
+// Inline, not read from vixi/: tests and tools copy scripts/ on its own.
+export const OUT_OF_STORE_PUBLISHER = process.env.VIXI_MSIX_PUBLISHER || 'CN=Vixi AI'
 
 // Content-Type for MSIX / App Installer artifacts. Without the right MIME the
 // browser cannot hand a clicked .appinstaller / .msixbundle to the OS App

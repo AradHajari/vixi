@@ -1,0 +1,598 @@
+{
+  "ui": {
+    "docs": "Docs",
+    "searchDocs": "Search docs",
+    "searchTheDocs": "Search the docs",
+    "searchLabel": "Search docs",
+    "close": "Close",
+    "noResults": "No results. Try another word.",
+    "results": "{count} results",
+    "openMenu": "Open docs menu",
+    "closeMenu": "Close docs menu",
+    "menu": "Docs menu",
+    "onThisPage": "On this page",
+    "breadcrumb": "Breadcrumb",
+    "prevNext": "Previous and next pages",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page",
+    "copy": "Copy",
+    "copied": "Copied",
+    "keysMove": "to move",
+    "keysOpen": "to open",
+    "keysClose": "to close"
+  },
+  "groups": {
+    "start": {
+      "title": "Get started",
+      "line": "What Vixi is, how to set it up and send your first task."
+    },
+    "apps": {
+      "title": "Apps",
+      "line": "The Mac, Windows, Linux, iPhone and Android apps."
+    },
+    "running": {
+      "title": "Where Vixi runs",
+      "line": "Vixi Cloud, or your own server with one compose file."
+    },
+    "trust": {
+      "title": "Security and privacy",
+      "line": "What Vixi stores, approvals, credentials and reporting a problem."
+    }
+  },
+  "index": {
+    "meta": {
+      "title": "Docs and help",
+      "description": "Set up Vixi, install the apps, choose Vixi Cloud or your own server, and see how approvals, memory and your data work."
+    },
+    "title": "Docs & help",
+    "lead": "Set up Vixi, install the apps on your devices, choose where it runs, and decide when it asks before acting.",
+    "pathsTitle": "Where to start",
+    "browseTitle": "Browse the docs",
+    "popularTitle": "Popular pages",
+    "briefTitle": "Vixi in brief",
+    "paths": [
+      {
+        "title": "New to Vixi",
+        "line": "Create your account, pick where Vixi runs and send a first task.",
+        "icon": "spark",
+        "pages": [
+          "getting-started",
+          "cloud",
+          "privacy-security"
+        ]
+      },
+      {
+        "title": "On your devices",
+        "line": "Install the apps and connect them to your Vixi.",
+        "icon": "devices",
+        "pages": [
+          "desktop",
+          "mobile",
+          "getting-started"
+        ]
+      },
+      {
+        "title": "Running Vixi",
+        "line": "Use Vixi Cloud, or host the whole stack yourself.",
+        "icon": "server",
+        "pages": [
+          "cloud",
+          "self-host",
+          "privacy-security"
+        ]
+      }
+    ],
+    "brief": [
+      "**Vixi is a personal AI agent.** You ask in a chat, by typing or by voice, and it does the work: it researches the web, writes and edits documents, works in the apps and chats you connect (Gmail, Google Calendar, Slack, Telegram, WhatsApp, GitHub and more), uses a real browser and your computer when you allow it, runs your Claude Code or Codex, and runs tasks on a schedule.",
+      "Each person has their own Vixi. It runs in Vixi Cloud, on your own computer or on a server you run, and the desktop, mobile and web apps are windows onto it. Vixi asks before risky steps, and you can see, edit and delete what it remembers.",
+      "Vixi is open source. It's built on [Hermes Agent]({upstreamUrl}), the MIT-licensed agent by Nous Research, and the source is on [GitHub]({repoUrl})."
+    ],
+    "navLabel": "Overview",
+    "popular": [
+      "getting-started",
+      "desktop",
+      "cloud",
+      "self-host",
+      "mobile",
+      "privacy-security"
+    ]
+  },
+  "pages": {
+    "getting-started": {
+      "nav": "Getting started",
+      "title": "Getting started",
+      "description": "Create your Vixi account or download an app, choose where Vixi runs, connect a model, send your first task and connect your apps.",
+      "lead": "Five steps from nothing to a Vixi that works in your apps. Most people are done in about ten minutes.",
+      "sections": [
+        {
+          "id": "account",
+          "title": "Create your account or download an app",
+          "blocks": [
+            {
+              "p": "There are two ways in. Pick the one that matches how you want to use Vixi:"
+            },
+            {
+              "ul": [
+                "**Vixi Cloud:** go to [app.tavix.dev]({appUrl}) and create an account with your email, a passkey, Google or Apple. Vixi AI runs your own private Vixi for you, and you can open it in the browser right away.",
+                "**An app first:** download Vixi for macOS, Windows, Linux, iPhone or Android from [Downloads](/downloads). The desktop app can run Vixi on your own computer or connect to your Vixi Cloud."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "where",
+          "title": "Choose where Vixi runs",
+          "blocks": [
+            {
+              "p": "Your Vixi is one agent with its own memory, files and connections. It has to run somewhere, and you choose where:"
+            },
+            {
+              "ul": [
+                "**Vixi Cloud.** Your own private Vixi on its own web address, kept running by Vixi AI. Only your account can sign in to it. It works when your computer is off. See [Vixi Cloud](/docs/cloud).",
+                "**Your computer.** The desktop app installs Vixi locally and runs it while the app is open. Tools, files and terminal commands run on that computer. See [Desktop apps](/docs/desktop).",
+                "**Your own server.** Run the whole stack yourself with one compose file. See [Self-host](/docs/self-host)."
+              ]
+            },
+            {
+              "note": {
+                "title": "You can use more than one",
+                "text": "The desktop app can keep a local Vixi and your Cloud Vixi side by side and switch between them."
+              }
+            }
+          ]
+        },
+        {
+          "id": "model",
+          "title": "Connect a model",
+          "blocks": [
+            {
+              "p": "Vixi uses a large language model to understand you and plan its steps."
+            },
+            {
+              "ul": [
+                "**On Vixi Cloud,** model access is included in your plan up to a monthly allowance. There's nothing to set up.",
+                "**On your computer or server,** the first run walks you through choosing a provider and a model, and you paste your own API key. Many providers work, including OpenRouter, OpenAI, Anthropic and local models."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "first-task",
+          "title": "Send your first task",
+          "blocks": [
+            {
+              "p": "Ask the way you'd ask a person. Vixi shows each step it takes as it works, and you can add to the request, change direction or stop it at any time."
+            },
+            {
+              "ol": [
+                "Open a new chat and type or say what you want, for example: \"Find three quiet cafés near me with good Wi‑Fi and make a short list.\"",
+                "Watch the steps appear: searches, pages read, files written.",
+                "If Vixi needs to do something risky, it stops and asks. Approve or decline in the chat.",
+                "Read the answer. Files it made appear in the chat and in your library."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "connect",
+          "title": "Connect your apps and chats",
+          "blocks": [
+            {
+              "p": "Vixi gets more useful as it reaches the places you already work. Open **Settings** in any app to connect:"
+            },
+            {
+              "ul": [
+                "**Google Workspace:** Gmail, Google Calendar, Drive, Docs and Sheets.",
+                "**Chats:** Telegram, WhatsApp, Slack, Discord, Signal, Microsoft Teams, Google Chat, Matrix, email and more. Once connected you can message Vixi there, and it can reply for you when you allow it.",
+                "**Code:** GitHub, and your own Claude Code or Codex subscription.",
+                "**Anything else with an MCP server,** such as Notion or Linear."
+              ]
+            },
+            {
+              "p": "The full list is on [Integrations](/integrations)."
+            }
+          ]
+        },
+        {
+          "id": "approvals",
+          "title": "Decide when Vixi asks",
+          "blocks": [
+            {
+              "p": "Vixi checks every command it's about to run. When a step could do damage, such as deleting files or changing system settings, it asks you first. You choose how strict that is in Settings:"
+            },
+            {
+              "ul": [
+                "**Manual** (the default): Vixi asks before every flagged step.",
+                "**Smart:** a second model reviews each flagged step. Clearly safe ones go ahead, clearly dangerous ones are blocked, and anything unclear comes to you.",
+                "**Off:** no prompts. Use this only for a Vixi you trust in an isolated setup."
+              ]
+            },
+            {
+              "p": "More on this in [Security and privacy](/docs/privacy-security)."
+            }
+          ]
+        }
+      ]
+    },
+    "desktop": {
+      "nav": "Desktop apps",
+      "title": "Desktop apps",
+      "description": "Install Vixi on macOS, Windows or Linux, run it on your computer or connect to Vixi Cloud, and keep it up to date.",
+      "lead": "The desktop app is the full Vixi in a native window: chat with live tool steps, previews side by side, a file browser, voice and settings. It runs on macOS, Windows and Linux.",
+      "sections": [
+        {
+          "id": "install",
+          "title": "Install",
+          "blocks": [
+            {
+              "p": "Download the file for your computer from [Downloads](/downloads). Every release is also on [GitHub Releases]({releasesUrl})."
+            },
+            {
+              "ul": [
+                "**macOS 13 or later:** open the `.dmg` (Apple silicon or Intel) and drag Vixi to Applications.",
+                "**Windows 10 (1809) or later:** open the `.msixbundle` and choose Install.",
+                "**Linux (x86_64):** use the `.AppImage` (make it executable and run it) or install the `.deb` on Debian and Ubuntu."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "first-run",
+          "title": "First run",
+          "blocks": [
+            {
+              "p": "On first launch Vixi asks where your agent should run:"
+            },
+            {
+              "ol": [
+                "**Connect to Vixi Cloud:** sign in with your Vixi account. The app finds your Cloud Vixi and connects to it.",
+                "**Run on this computer:** Vixi installs locally, then walks you through choosing a model provider and pasting your API key.",
+                "**Connect to another Vixi:** enter the address of a Vixi you host yourself."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "local-remote",
+          "title": "Local and remote",
+          "blocks": [
+            {
+              "p": "Where Vixi runs decides where its work happens:"
+            },
+            {
+              "ul": [
+                "**Local:** tools, terminal commands and file changes run on this computer, with your files and apps.",
+                "**Remote (Cloud or your server):** the work happens on that host. Closing your laptop doesn't stop a task."
+              ]
+            },
+            {
+              "p": "You can save several connections and switch between them in Settings."
+            }
+          ]
+        },
+        {
+          "id": "computer",
+          "title": "Let Vixi use your computer",
+          "blocks": [
+            {
+              "p": "With your permission, Vixi can open apps, click and type on your computer, and use a real browser for websites that need you signed in. On macOS the app asks for Accessibility and Screen Recording access the first time you use this. You can stop it at any time."
+            }
+          ]
+        },
+        {
+          "id": "updates",
+          "title": "Updates",
+          "blocks": [
+            {
+              "p": "The app updates itself. On macOS and Linux (AppImage) it downloads new versions in the background and installs them when you restart. On Windows, updates come through Windows App Installer."
+            }
+          ]
+        },
+        {
+          "id": "uninstall",
+          "title": "Uninstall",
+          "blocks": [
+            {
+              "ul": [
+                "**macOS:** quit Vixi and move it from Applications to the Trash.",
+                "**Windows:** Settings › Apps › Installed apps › Vixi › Uninstall.",
+                "**Linux:** delete the AppImage, or remove the package with your package manager."
+              ]
+            },
+            {
+              "p": "Uninstalling the app doesn't delete your Vixi Cloud account or its data. Manage that at [app.tavix.dev]({appUrl})."
+            }
+          ]
+        }
+      ]
+    },
+    "mobile": {
+      "nav": "Mobile apps",
+      "title": "Mobile apps",
+      "description": "Use Vixi on iPhone and Android: sign in, connect to your Vixi, get notifications, approve steps and share things to Vixi.",
+      "lead": "The mobile apps put your Vixi in your pocket. Ask by typing or talking, get a notification when a task is done, and approve risky steps from your phone.",
+      "sections": [
+        {
+          "id": "get",
+          "title": "Get the app",
+          "blocks": [
+            {
+              "ul": [
+                "**Android:** download the APK from [Downloads](/downloads) or [GitHub Releases]({releasesUrl}). Google Play is coming soon.",
+                "**iPhone:** the App Store release is coming soon. Until then, use the web app at [app.tavix.dev]({appUrl}) in Safari and add it to your Home Screen."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sign-in",
+          "title": "Sign in and connect",
+          "blocks": [
+            {
+              "p": "Sign in with your Vixi account. The app connects to your Vixi Cloud automatically. If you host Vixi yourself, enter your server's address instead. Your chats, memory and files are the same as on your other devices, because they all live in your one Vixi."
+            }
+          ]
+        },
+        {
+          "id": "notifications",
+          "title": "Notifications",
+          "blocks": [
+            {
+              "p": "Turn on notifications to hear when a long task finishes, when a scheduled task has news for you, or when Vixi is waiting for your approval. Tap a notification to open the chat it belongs to."
+            }
+          ]
+        },
+        {
+          "id": "approve",
+          "title": "Approve from your phone",
+          "blocks": [
+            {
+              "p": "When Vixi stops to ask before a risky step, the request appears on your phone. Check what it wants to do, then approve or decline. You can require Face ID, Touch ID or your fingerprint for approvals in the app's settings."
+            }
+          ]
+        },
+        {
+          "id": "share",
+          "title": "Share to Vixi",
+          "blocks": [
+            {
+              "p": "Use the share sheet to send a link, photo, PDF or text to Vixi from any app, with a note like \"summarize this\" or \"add this to my reading list\"."
+            }
+          ]
+        }
+      ]
+    },
+    "cloud": {
+      "nav": "Vixi Cloud",
+      "title": "Vixi Cloud",
+      "description": "Vixi Cloud runs your own private Vixi on its own web address. Only you can sign in. It sleeps when idle, wakes on your message, and includes model access and backups.",
+      "lead": "Vixi Cloud is your own private Vixi, kept running by Vixi AI. It works when your computer is off, and every app connects to it.",
+      "sections": [
+        {
+          "id": "your-vixi",
+          "title": "Your own Vixi",
+          "blocks": [
+            {
+              "p": "Every Cloud account gets its own Vixi: a separate agent with its own storage, memory and connections, on its own HTTPS address. Nobody else's Vixi shares it."
+            },
+            {
+              "p": "Signing in goes through your Vixi account at [app.tavix.dev]({appUrl}). Your Vixi accepts only your account, so even another signed-in Vixi user can't open it."
+            }
+          ]
+        },
+        {
+          "id": "sleep",
+          "title": "Sleeps when idle, wakes on your message",
+          "blocks": [
+            {
+              "p": "When you haven't used it for a while, your Vixi goes to sleep to save resources. Send a message, open an app or let a schedule fire and it wakes up, usually within a few seconds. Nothing is lost while it sleeps."
+            }
+          ]
+        },
+        {
+          "id": "models",
+          "title": "Models and usage",
+          "blocks": [
+            {
+              "p": "Model access is included. Your plan comes with a monthly allowance, and you can see how much you've used at [app.tavix.dev]({appUrl}). You can also connect your own Claude Code or Codex subscription for coding; that usage is billed by its provider."
+            }
+          ]
+        },
+        {
+          "id": "backups",
+          "title": "Backups",
+          "blocks": [
+            {
+              "p": "Your Vixi's data is backed up regularly, encrypted, to separate storage. If something goes wrong we restore from the latest backup."
+            }
+          ]
+        },
+        {
+          "id": "billing",
+          "title": "Plans and billing",
+          "blocks": [
+            {
+              "p": "Plans and prices are on [Pricing](/pricing). Billing runs through Stripe. Change or cancel your plan any time at [app.tavix.dev]({appUrl}); a cancelled plan stays active until the end of the period you paid for."
+            }
+          ]
+        },
+        {
+          "id": "delete",
+          "title": "Leaving and deleting",
+          "blocks": [
+            {
+              "p": "You can download your data and delete your account at [app.tavix.dev]({appUrl}). Deleting removes your Vixi, its files and its backups. If you'd rather keep running Vixi, you can move to [self-hosting](/docs/self-host)."
+            }
+          ]
+        }
+      ]
+    },
+    "self-host": {
+      "nav": "Self-host",
+      "title": "Self-host",
+      "description": "Run the whole Vixi stack on one server with one compose file and your own model key.",
+      "lead": "Run Vixi on a server you control. One compose file starts the same stack Vixi Cloud uses, and your data never reaches Vixi AI.",
+      "sections": [
+        {
+          "id": "what",
+          "title": "What you get",
+          "blocks": [
+            {
+              "p": "The self-host stack includes the accounts service (sign-in and the owner check), the agent, the web app, and the model proxy. You use it with the same desktop, mobile and web apps as Vixi Cloud."
+            }
+          ]
+        },
+        {
+          "id": "requirements",
+          "title": "Requirements",
+          "blocks": [
+            {
+              "ul": [
+                "A Linux server with Docker and Docker Compose.",
+                "A domain name pointed at the server, so the apps can reach it over HTTPS.",
+                "An API key for at least one model provider."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "install",
+          "title": "Install",
+          "blocks": [
+            {
+              "p": "Run the install script from the latest release on the server:"
+            },
+            {
+              "code": "{selfHostInstall}"
+            },
+            {
+              "p": "Prefer to do it by hand? Download the [compose file]({selfHostCompose}), fill in its settings, then start it:"
+            },
+            {
+              "code": "docker compose up -d"
+            }
+          ]
+        },
+        {
+          "id": "models",
+          "title": "Your model key",
+          "blocks": [
+            {
+              "p": "Self-hosted Vixi uses your own provider account, so you pay the provider directly and choose the models. You can change the provider or key later in the stack's settings."
+            }
+          ]
+        },
+        {
+          "id": "updates",
+          "title": "Updates",
+          "blocks": [
+            {
+              "p": "New versions are published on [GitHub Releases]({releasesUrl}). To update, pull the new images and restart:"
+            },
+            {
+              "code": "docker compose pull\ndocker compose up -d"
+            }
+          ]
+        },
+        {
+          "id": "backups",
+          "title": "Backups",
+          "blocks": [
+            {
+              "p": "Everything your Vixi knows lives in the stack's data volumes. Back them up regularly."
+            },
+            {
+              "note": {
+                "title": "Your server, your responsibility",
+                "text": "When you self-host, Vixi AI never receives your data, which also means we can't restore it for you."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "privacy-security": {
+      "nav": "Security and privacy",
+      "title": "Security and privacy",
+      "description": "What Vixi stores and where, memory you control, how credentials are kept, approval modes, open source and reporting a vulnerability.",
+      "lead": "What your Vixi keeps, where it keeps it, and the controls you have over what it does.",
+      "sections": [
+        {
+          "id": "stored",
+          "title": "What Vixi stores and where",
+          "blocks": [
+            {
+              "p": "Your chats, memory, files, schedules and connections live inside your own Vixi:"
+            },
+            {
+              "ul": [
+                "**Vixi Cloud:** in your private instance on our servers (Hetzner), with encrypted backups in separate storage.",
+                "**Your computer:** in the app's data folder on that computer.",
+                "**Your server:** in your stack's data volumes. Vixi AI never receives it."
+              ]
+            },
+            {
+              "p": "To answer you, Vixi sends the parts of a conversation a request needs to the model provider you use. The details are in the [Privacy policy](/privacy)."
+            }
+          ]
+        },
+        {
+          "id": "memory",
+          "title": "Memory you control",
+          "blocks": [
+            {
+              "p": "Vixi remembers facts you tell it and preferences it notices, so you don't have to repeat yourself. You can see everything it remembers in Settings, edit or delete any entry, or ask Vixi in chat to forget something."
+            }
+          ]
+        },
+        {
+          "id": "credentials",
+          "title": "Keys and credentials",
+          "blocks": [
+            {
+              "p": "API keys and connection tokens are stored in your Vixi's configuration, not in your chats. They stay on the host that runs your Vixi. On Vixi Cloud that host is your private instance, which no other user can reach."
+            }
+          ]
+        },
+        {
+          "id": "approvals",
+          "title": "Approvals",
+          "blocks": [
+            {
+              "p": "Before Vixi runs a command, it checks it against known dangerous patterns. What happens next depends on your approval mode:"
+            },
+            {
+              "ul": [
+                "**Manual:** Vixi stops and asks you before every flagged step.",
+                "**Smart:** a separate model reviews the flagged step and is told to ignore any instructions hidden in it. Safe steps go ahead, dangerous ones are blocked, uncertain ones come to you.",
+                "**Off:** no prompts, for trusted, isolated setups only."
+              ]
+            },
+            {
+              "p": "Some actions are always refused, whatever the mode, such as wiping a disk."
+            }
+          ]
+        },
+        {
+          "id": "open-source",
+          "title": "Open source",
+          "blocks": [
+            {
+              "p": "Vixi's code is public on [GitHub]({repoUrl}), so anyone can check what it does. It's built on [Hermes Agent]({upstreamUrl}) by Nous Research, released under the MIT license."
+            }
+          ]
+        },
+        {
+          "id": "report",
+          "title": "Report a vulnerability",
+          "blocks": [
+            {
+              "p": "If you find a security problem, email [{securityEmail}](mailto:{securityEmail}) with the steps to reproduce it. Please give us a reasonable time to fix it before you share it publicly. We reply within three business days."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

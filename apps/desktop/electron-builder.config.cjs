@@ -62,7 +62,14 @@ const channelRequest = channelBuildRequest()
 
 /** @typedef {import("app-builder-lib").Configuration} Configuration */
 
-const vixiIdentity = require('../../vixi/desktop/identity.cjs')
+// Vixi packaging values, inline because tests copy apps/desktop on its own (checked against
+// vixi/brand/tokens.json by vixi/desktop/identity.test.mjs; see vixi/UPSTREAM-EDITS.md).
+const vixiIdentity = Object.freeze({
+  company: 'Vixi AI',
+  supportEmail: 'support@tavix.dev',
+  releaseRepo: process.env.GITHUB_REPOSITORY || 'AradHajari/vixi',
+  dmgTitle: 'Vixi Installer'
+})
 const [owner, repo] = vixiIdentity.releaseRepo.split('/')
 if (!owner || !repo) {
   throw new Error(`invalid GITHUB_REPOSITORY ${process.env.GITHUB_REPOSITORY}`)
@@ -96,7 +103,8 @@ module.exports = {
   protocols: [
     {
       name: `${displayName} Protocol`,
-      schemes: ['hermes']
+      // Vixi: the registered deep-link scheme (vixi/UPSTREAM-EDITS.md).
+      schemes: ['vixi']
     }
   ],
   // A store build is archived, never served to a feed — prefix its artifact
@@ -124,7 +132,11 @@ module.exports = {
     // shipped stable default, but isolate nonstable userData from first access.
     // A stable-branded channel has no token and keeps stable's userData.
     ...((channelRequest && token) || appNamePascal !== artifactNamePascal ? { productName: displayName } : {}),
-    desktopName: appId
+    desktopName: appId,
+    // Vixi: package.json keeps upstream's author/description; the packaged app (Linux desktop entry
+    // comment and vendor, Windows company name) names Vixi.
+    description: 'Vixi, the AI that gets things done.',
+    author: { name: vixiIdentity.company, email: vixiIdentity.supportEmail }
   },
   directories: {
     output: 'release'

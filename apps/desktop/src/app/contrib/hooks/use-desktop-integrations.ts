@@ -12,6 +12,7 @@ import { getSession } from '@/hermes'
 import { resolveDeepLinkAction } from '@/lib/deeplink-routes'
 import { pathFromHermesDeepLink, resolveHermesOpenPath } from '@/lib/hermes-open-target'
 import { storedSessionIdForNotification } from '@/lib/session-ids'
+import { isVixiOpenLink } from '@/lib/vixi-open-link'
 import { announceNewSessionDraftKey } from '@/store/composer'
 import { recordAction } from '@/store/desktop-metrics'
 import { $fleetRoster } from '@/store/fleet-roster'
@@ -50,6 +51,7 @@ import { $botChatScopes, $sessionTiles, storedSessionIdForRuntimeId } from '@/st
 import { onSessionsChanged } from '@/store/session-sync'
 import { requestSkillInstallFromDeepLink } from '@/store/skill-deeplink-install'
 import { openUpdatesWindow, startUpdatePoller, stopUpdatePoller } from '@/store/updates'
+import { openVixiAgentLink } from '@/store/vixi-open-link'
 import { isBrowserWindow, isHudWindow, isPeerInstanceWindow, isSecondaryWindow } from '@/store/windows'
 import type { SessionInfo } from '@/types/hermes'
 
@@ -592,6 +594,13 @@ export function useDesktopIntegrations({
 
       if (payload.kind === 'mcp' && payload.name === 'install') {
         requestMcpInstallFromDeepLink(payload.params || {})
+
+        return
+      }
+
+      // Vixi: vixi://open?url=<agent url> opens a page on a saved connection, nothing else.
+      if (isVixiOpenLink(payload)) {
+        void openVixiAgentLink(payload.params?.url, navigate)
 
         return
       }

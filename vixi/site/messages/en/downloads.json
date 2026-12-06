@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "title": "Download Vixi",
+    "description": "Get Vixi for macOS, Windows, Linux, iPhone and Android, or open the web app. Sign in on each device and your chats, memory and connections come with you."
+  },
+  "hero": {
+    "title": "Get Vixi everywhere.",
+    "lead": "Sign in on each device. Your chats, memory and connections come with you.",
+    "downloadFor": "Download for {os}",
+    "openWeb": "Open the web app",
+    "allReleases": "All files are on <link>GitHub Releases</link>."
+  },
+  "os": {
+    "mac": "macOS",
+    "windows": "Windows",
+    "linux": "Linux",
+    "ios": "iPhone",
+    "android": "Android"
+  },
+  "web": {
+    "title": "On the web",
+    "lead": "Nothing to install. Your Vixi, its memory and your connected apps, in any modern browser.",
+    "card": "Web app",
+    "sub": "Chrome, Edge, Firefox and Safari",
+    "cta": "Open the web app"
+  },
+  "mobile": {
+    "title": "On your phone",
+    "lead": "Talk or type to Vixi anywhere, approve what it asks with Face ID or your fingerprint, and get a notification when a task is done. Ask from your phone and Vixi can work on your computer.",
+    "ios": "iPhone",
+    "android": "Android",
+    "appStore": "App Store",
+    "googlePlay": "Google Play",
+    "apk": "Download APK"
+  },
+  "desktop": {
+    "title": "On your computer",
+    "lead": "The desktop app runs Vixi on your computer. It can use your files, terminal and browser, and run your Claude Code or Codex, only in the folders you allow.",
+    "mac": "macOS",
+    "macArm": "Apple silicon",
+    "macIntel": "Intel",
+    "windows": "Windows",
+    "linux": "Linux",
+    "download": "Download",
+    "alsoDeb": "Also as .deb"
+  },
+  "comingSoon": "Coming soon",
+  "cloud": {
+    "title": "Vixi Cloud",
+    "body": "Your own private Vixi, always on. It runs while your computer is off, wakes when you send a message, and every app above signs in to it.",
+    "cta": "See plans"
+  },
+  "selfHost": {
+    "title": "Open source. Host it yourself.",
+    "lead": "Run Vixi on your own server with Docker and your own model key. One command sets up the whole stack.",
+    "label": "Install with one command",
+    "copy": "Copy",
+    "copied": "Copied",
+    "guide": "Self-host guide",
+    "github": "View on GitHub",
+    "compose": "Compose file",
+    "license": "Vixi is open source under the MIT license, built on Hermes Agent by Nous Research."
+  },
+  "closing": {
+    "title": "Say hi to Vixi.",
+    "lead": "Start on the device in front of you. The rest pick up where you left off.",
+    "getVixi": "Get Vixi",
+    "pricing": "See pricing"
+  }
+}

@@ -1,0 +1,64 @@
+/* Docs and legal reading styles, on top of globals.css .prose-vixi. */
+@layer components {
+.docs { overflow-x: clip; }
+.docs-noscroll { scrollbar-width: none; }
+.docs-noscroll::-webkit-scrollbar { display: none; }
+
+.docs-prose { font-size: 16px; line-height: 1.72; letter-spacing: -0.005em; }
+.docs-prose > * + * { margin-top: 0; }
+.docs-prose li + li { margin-top: 0.35em; }
+.docs-prose h1 {
+  font-family: var(--font-display); font-size: clamp(30px, 1.6vw + 20px, 40px); font-weight: 600; line-height: 1.12;
+  letter-spacing: -0.028em; color: var(--ink); margin: 14px 0 10px; text-wrap: balance;
+}
+.docs-prose .docs-lead { font-size: clamp(17px, 0.4vw + 15px, 19px); line-height: 1.55; color: var(--muted); margin: 0; text-wrap: pretty; }
+.docs-prose h2 { font-size: clamp(21px, 0.6vw + 17px, 25px); line-height: 1.25; letter-spacing: -0.02em; margin: 2.4em 0 0.6em; scroll-margin-top: 88px; }
+.docs-prose p, .docs-prose ul, .docs-prose ol { margin: 0 0 1.1em; }
+.docs-prose li { margin: 0.35em 0; }
+.docs-prose a { font-weight: 500; text-decoration-color: color-mix(in oklab, var(--iris) 35%, transparent); text-underline-offset: 3.5px; }
+.docs-prose a:hover { text-decoration-color: var(--iris); }
+.docs-prose .docs-anchor, .docs-prose .docs-crumb, .docs-prose .docs-plain { color: inherit; font-weight: inherit; text-decoration: none; }
+.docs-prose .docs-crumb:hover { color: var(--ink); }
+.docs-anchor-icon { display: inline-block; margin-inline-start: 0.4em; vertical-align: -0.08em; color: var(--faint); opacity: 0; transition: opacity 150ms ease; }
+.docs-anchor:is(:hover, :focus-visible) .docs-anchor-icon { opacity: 1; }
+/* Numbered lists are steps. */
+.docs-prose ol.docs-steps { list-style: none; padding-inline-start: 0; counter-reset: step; }
+.docs-prose ol.docs-steps > li { counter-increment: step; position: relative; padding-inline-start: 36px; margin: 0.7em 0; }
+.docs-prose ol.docs-steps > li::before {
+  content: counter(step); position: absolute; inset-inline-start: 0; top: 2px; display: grid; place-items: center; width: 24px; height: 24px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--mist); color: var(--ink); font-size: 12px; font-weight: 600; line-height: 1;
+}
+.docs-note {
+  display: flex; gap: 12px; margin: 24px 0; padding: 14px 16px; border: 1px solid color-mix(in oklab, var(--iris) 22%, var(--line));
+  border-radius: 12px; background: color-mix(in oklab, var(--iris) 5%, var(--paper)); font-size: 15px; line-height: 1.6;
+}
+.docs-code { margin: 20px 0; background: #0b0b10; color: #e6e6eb; border-radius: 12px; overflow: hidden; }
+[data-theme="dark"] .docs-code { background: #0e0e13; box-shadow: inset 0 0 0 1px var(--line); }
+.docs-prose .docs-code pre { margin: 0; padding: 14px 16px; border-radius: 0; background: none; font-size: 13px; line-height: 1.7; }
+.docs-key {
+  display: inline-block; min-width: 1.75em; padding: 0 0.4em; font-family: var(--font-mono); font-size: 11.5px; line-height: 1.75; text-align: center;
+  color: var(--muted); background: var(--paper); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px;
+}
+.docs-home ul { list-style: none; padding: 0; margin: 0; }
+.docs-home li, .docs-home li + li { margin: 0; }
+.docs-home h2 { margin-top: 2.2em; }
+.docs-row { display: flex; min-height: 34px; align-items: center; justify-content: space-between; gap: 8px; font-size: 14.5px; color: var(--ink); text-decoration: none; }
+.docs-row svg { color: var(--faint); transition: transform 150ms ease, color 150ms ease; }
+.docs-row:hover svg { color: var(--ink); transform: translateX(2px); }
+.docs-link { display: flex; align-items: center; min-height: 30px; font-size: 14px; line-height: 1.5; color: var(--muted); text-decoration: none; }
+.docs-link:hover { color: var(--ink); }
+
+.docs-drawer[open] { animation: docs-drawer-in 280ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.docs-search[open] { animation: docs-pop 180ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes docs-drawer-in { from { transform: translateX(-100%); } }
+@keyframes docs-pop { from { opacity: 0; transform: translateY(-6px) scale(0.985); } }
+.docs-search input:focus-visible { outline: none; }
+
+/* Legal pages. */
+.legal-prose { font-size: 17px; line-height: 1.65; }
+.legal-prose .lede { font-size: 19px; line-height: 1.55; color: var(--muted); }
+.legal-prose h2 { margin-top: 2.2em; scroll-margin-top: 88px; }
+.legal-prose section > * + * { margin-top: 1em; }
+.legal-prose section > h2 + * { margin-top: 0.75em; }
+.legal-prose li::marker, .docs-prose ul > li::marker { color: var(--faint); }
+}
