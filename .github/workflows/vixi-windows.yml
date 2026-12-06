@@ -1,0 +1,160 @@
+# Vixi: unsigned Windows desktop installers on GitHub-hosted runners (vixi/UPSTREAM-EDITS.md).
+#
+# Upstream's build-win32 legs (desktop-bundled-release.yml) need Blacksmith runners, R2 and Azure
+# Trusted Signing. This job runs the same build driver (scripts/bundles/desktop.py, prepare then
+# package) with none of them: no secrets, no signing, nothing published but the run's artifacts.
+#
+# Outputs per arch: upstream's MSIX (installable only once signed) and an NSIS installer wrapped
+# around the same packaged tree (vixi/desktop/windows/nsis.mjs), which installs unsigned. The NSIS
+# installer is install-smoked: silent install, branding checks, launch until the local gateway is
+# ready, uninstall (vixi/desktop/windows/smoke-nsis.ps1).
+#
+# The build uses the release identity ("Vixi", Vixi.exe), not a commit build's "Vixi <sha7>" /
+# hermes-<sha7>.exe: preparation admits a stable tag only with a claim tag, so the job makes a
+# local one (rc.900-v<version>, the local-build attempt range scripts/build-bundle.ps1 uses). It is
+# never pushed: the checkout keeps no credentials.
+name: Vixi Windows desktop
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: App version X.Y.Z stamped on the packages
+        default: 0.23.6
+        type: string
+      arm64:
+        description: Also build and smoke win32-arm64 (windows-11-arm, slow)
+        default: false
+        type: boolean
+  push:
+    branches: [vixi/windows-build]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vixi-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: bundled ${{ matrix.label }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        # A push builds arm64 only when its head commit message says [arm64].
+        include: ${{ fromJSON((inputs.arm64 || contains(github.event.head_commit.message, '[arm64]')) && '[{"label":"win32-x64","arch":"x64","runner":"windows-latest"},{"label":"win32-arm64","arch":"arm64","runner":"windows-11-arm"}]' || '[{"label":"win32-x64","arch":"x64","runner":"windows-latest"}]') }}
+    env:
+      VIXI_VERSION: ${{ inputs.version || '0.23.6' }}
+      HERMES_DESKTOP_VARIANT: bundled
+      ELECTRON_BUILDER_CACHE: ${{ github.workspace }}/.cache/electron-builder
+    steps:
+      - name: Exclude build write paths from Defender scanning
+        shell: powershell
+        run: |
+          foreach ($p in @($env:GITHUB_WORKSPACE, $env:RUNNER_TEMP)) {
+            try { Add-MpPreference -ExclusionPath $p; Write-Host "Defender exclusion added for $p" }
+            catch { Write-Host "Defender exclusion not applied for $p ($($_.Exception.Message)) - continuing" }
+          }
+          try { Set-MpPreference -DisableRealtimeMonitoring $true } catch { Write-Host 'Could not disable Windows Defender' }
+
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Make the local release claim tag
+        id: claim
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$VIXI_VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || { echo "::error::version must be X.Y.Z"; exit 1; }
+          claim="rc.900-v$VIXI_VERSION"
+          git -c user.name=vixi-ci -c user.email=ci@invalid -c tag.gpgSign=false tag -a "$claim" -m 'local build claim' HEAD
+          {
+            echo "RELEASE_CLAIM_TAG=$claim"
+            echo "RELEASE_CLAIM_OBJECT=$(git rev-parse "refs/tags/$claim")"
+            echo "HERMES_PAYLOAD_TAG=v$VIXI_VERSION"
+            echo "HERMES_PAYLOAD_VERSION=$VIXI_VERSION"
+          } >> "$GITHUB_ENV"
+
+      - name: Restore desktop dependency inputs
+        id: build-cache
+        uses: ./.github/actions/desktop-build-cache
+        with:
+          phase: restore
+          source: ${{ github.workspace }}
+          work: ${{ runner.temp }}/desktop-job
+          cache: ${{ github.workspace }}/.cache/desktop-inputs
+          producer: vixi-desktop
+
+      - name: Prepare the complete desktop build
+        id: prepare
+        shell: bash
+        run: |
+          python scripts/bundles/desktop.py --tag "v$VIXI_VERSION" --release-commit "$GITHUB_SHA" --variant bundled \
+            --prepare-only --work "$RUNNER_TEMP/desktop-job" --cache "$GITHUB_WORKSPACE/.cache/desktop-inputs"
+          python -m scripts.ci.desktop_commands "$RUNNER_TEMP/desktop-job/prepared.json"
+
+      - name: Save dependency inputs before building
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        uses: ./.github/actions/desktop-build-cache
+        with:
+          phase: save
+          source: ${{ github.workspace }}
+          work: ${{ runner.temp }}/desktop-job
+          cache: ${{ github.workspace }}/.cache/desktop-inputs
+          producer: vixi-desktop
+          key: ${{ steps.build-cache.outputs.cache-key }}
+
+      - name: Build and package (MSIX)
+        shell: powershell
+        env:
+          PYTHONUTF8: '1'
+        run: |
+          python scripts/bundles/desktop.py --prepared "$env:RUNNER_TEMP/desktop-job/prepared.json" --variant bundled
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Audit bundle architecture
+        shell: bash
+        run: node apps/desktop/scripts/audit-bundle-arch.mjs --arch="${{ matrix.arch }}" --root=apps/desktop/release
+
+      - name: Wrap the packaged app in an NSIS installer
+        shell: bash
+        run: node vixi/desktop/windows/nsis.mjs --version "$VIXI_VERSION" --arch "${{ matrix.arch }}"
+
+      - name: List packages
+        shell: bash
+        run: ls -l apps/desktop/release
+
+      - name: Upload installers
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: vixi-${{ env.VIXI_VERSION }}-${{ matrix.label }}
+          path: |
+            apps/desktop/release/*.exe
+            apps/desktop/release/*.msix
+          if-no-files-found: error
+          retention-days: 14
+          # Both formats are already compressed.
+          compression-level: 0
+
+      - name: Install, launch and uninstall the NSIS installer
+        shell: powershell
+        run: |
+          $installer = @(Get-ChildItem apps/desktop/release -Filter "Vixi-$env:VIXI_VERSION-win-${{ matrix.arch }}.exe")
+          if ($installer.Count -ne 1) { throw "Expected one NSIS installer, found $($installer.Count)" }
+          powershell -NoProfile -ExecutionPolicy Bypass -File vixi/desktop/windows/smoke-nsis.ps1 `
+            -Installer $installer[0].FullName -Version $env:VIXI_VERSION -Out "$env:RUNNER_TEMP/smoke"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload smoke evidence
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: vixi-smoke-${{ matrix.label }}
+          path: ${{ runner.temp }}/smoke
+          if-no-files-found: warn
+          retention-days: 14
