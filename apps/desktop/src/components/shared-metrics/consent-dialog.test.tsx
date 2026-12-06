@@ -17,6 +17,9 @@ import { $shellChoice } from '@/store/shell-variant'
 
 import { SharedMetricsConsentDialog } from './consent-dialog'
 
+// Vixi: this exercises upstream's Nous surface, which Vixi builds switch off (vixi/UPSTREAM-EDITS.md).
+vi.mock('@vixi/services', async real => (await import('@/vixi/testing')).nousServicesOn(await real()))
+
 // Onboarding's due check answered "not due": first-run surfaces are free to show.
 markOnboardingDecided()
 

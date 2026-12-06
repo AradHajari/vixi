@@ -1,3 +1,4 @@
+import { VIXI_SWITCHES } from '@vixi/services'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 
@@ -610,7 +611,14 @@ export function ToolsetConfigPanel({ toolset, onConfiguredChange, profile }: Too
     void refresh()
   }, [refresh])
 
-  const providers = useMemo(() => cfg?.providers ?? [], [cfg])
+  // Vixi: Nous-subscription (Tool Gateway) backends are not offered (vixi/UPSTREAM-EDITS.md).
+  const providers = useMemo(
+    () =>
+      (cfg?.providers ?? []).filter(
+        p => VIXI_SWITCHES.nousBilling || (!p.requires_nous_auth && !p.managed_nous_feature)
+      ),
+    [cfg]
+  )
 
   // Default the expanded provider to the one actually active in config
   // (`is_active` / `cfg.active_provider`, mirroring the CLI picker), then the

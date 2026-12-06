@@ -18,6 +18,9 @@ import { $routineSheet, closeRoutineSheet } from '../routines/routines-store'
 
 import { SettingsView } from './entry'
 
+// Vixi: this exercises upstream's Nous surface, which Vixi builds switch off (vixi/UPSTREAM-EDITS.md).
+vi.mock('@vixi/services', async real => (await import('@/vixi/testing')).nousServicesOn(await real()))
+
 // The window is on `default`; the page shows `research`, another agent on the SAME machine. Every
 // request below must name research, and nothing the window is on may move.
 const OWNER = { connectionId: 'local', profile: 'research' }

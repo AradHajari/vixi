@@ -1,4 +1,5 @@
 import { useStore } from '@nanostores/react'
+import { VIXI_SWITCHES } from '@vixi/services'
 
 import { useI18n } from '@/i18n'
 import { ExternalLink } from '@/lib/external-link'
@@ -34,7 +35,8 @@ const TERMS_BUTTERBAR: ButterbarItem = { id: 'portal-terms', node: <TermsNotice 
 export function TermsButterbar() {
   const freeTier = useStore($freeTierStatus)
 
-  useButterbar(freeTier?.available ? TERMS_BUTTERBAR : null)
+  // Vixi: the Nous free tier is off, and with it the Nous terms notice (vixi/UPSTREAM-EDITS.md).
+  useButterbar(VIXI_SWITCHES.nousFreeTier && freeTier?.available ? TERMS_BUTTERBAR : null)
 
   return null
 }

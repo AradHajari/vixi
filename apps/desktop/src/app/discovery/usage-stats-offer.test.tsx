@@ -28,6 +28,9 @@ import { firstTimeCopy } from './first-time-copy'
 import { NotificationBell } from './notification-tray'
 import { usageStatsCopy } from './usage-stats-copy'
 
+// Vixi: this exercises upstream's Nous surface, which Vixi builds switch off (vixi/UPSTREAM-EDITS.md).
+vi.mock('@vixi/services', async real => (await import('@/vixi/testing')).nousServicesOn(await real()))
+
 const requestGateway = vi.fn()
 
 vi.mock('@/app/gateway/hooks/use-gateway-request', () => ({
