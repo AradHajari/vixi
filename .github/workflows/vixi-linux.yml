@@ -211,11 +211,27 @@ jobs:
           (cd apps/desktop/release && sha256sum -- *.AppImage) | tee .build/evidence/SHA256SUMS
           echo "VIXI_APPIMAGE=${images[0]}" >> "$GITHUB_ENV"
 
+      # The updater feed electron-builder wrote beside the AppImage (stable-linux.yml on x64,
+      # stable-linux-arm64.yml on arm64), and the app-update.yml baked into the image that reads it.
+      - name: Check the updater feed
+        shell: bash
+        run: |
+          set -euo pipefail
+          feed=apps/desktop/release/stable-linux${{ matrix.target.label == 'linux-arm64' && '-arm64' || '' }}.yml
+          test -f "$feed" || { echo "::error::no updater feed $feed"; exit 1; }
+          cat "$feed"
+          grep -q "^version: $VIXI_VERSION\$" "$feed"
+          cat "$LINUX_APP/resources/app-update.yml"
+          grep -q "releases/latest/download" "$LINUX_APP/resources/app-update.yml"
+
       - name: Upload the AppImage
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: vixi-${{ env.VIXI_VERSION }}-${{ matrix.target.label }}
-          path: apps/desktop/release/*.AppImage
+          path: |
+            apps/desktop/release/*.AppImage
+            apps/desktop/release/*.AppImage.blockmap
+            apps/desktop/release/stable-linux*.yml
           if-no-files-found: error
           retention-days: 14
           # Already squashfs-compressed.
@@ -371,6 +387,9 @@ jobs:
               --title "Vixi $VIXI_VERSION" --notes "Vixi $VIXI_VERSION" \
               || gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null
           fi
-          gh release upload "$tag" --repo "$GITHUB_REPOSITORY" --clobber -- *.AppImage SHA256SUMS-linux.txt
+          shopt -s nullglob
+          gh release upload "$tag" --repo "$GITHUB_REPOSITORY" --clobber -- *.AppImage *.AppImage.blockmap SHA256SUMS-linux.txt
+          # The feed last: a stable-linux*.yml must never name an AppImage the release does not hold yet.
+          gh release upload "$tag" --repo "$GITHUB_REPOSITORY" --clobber -- stable-linux*.yml
           gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json url,isDraft,assets \
             --jq '{url, isDraft, assets: [.assets[] | {name, size}]}'

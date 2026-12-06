@@ -41,7 +41,7 @@ A new page in `vixi/website` whose path the `site` rule also matches (a new `/do
 
 ### Releases
 
-Vixi's source and releases are `github.com/AradHajari/vixi` (issues, releases, `git clone`). Source updates (`hermes update`, `hermes_cli/source_releases.py`) resolve stable from that repository's latest GitHub release and `main` from its branch. There is no channel feed (upstream's R2 records) yet: other channels report that none is published.
+Vixi's source and releases are `github.com/AradHajari/vixi` (issues, releases, `git clone`). Source updates (`hermes update`, `hermes_cli/source_releases.py`) resolve stable from that repository's latest GitHub release and `main` from its branch. There is no channel feed (upstream's R2 records) yet: other channels report that none is published. Desktop apps from 0.23.8 on update from the latest GitHub release's `stable-mac.yml`, `stable.yml` (Windows NSIS) and `stable-linux[-arm64].yml`, which every release must carry beside its zip, installer and AppImages (vixi/UPSTREAM-EDITS.md "Desktop updates"); 0.23.7 and older have no update feed and are updated by installing the new release once.
 
 ## Identity
 

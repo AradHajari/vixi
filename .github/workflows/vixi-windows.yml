@@ -1,9 +1,21 @@
-# Vixi: unsigned Windows desktop installers on GitHub-hosted runners (vixi/UPSTREAM-EDITS.md).
+# Vixi: Windows desktop installers on GitHub-hosted runners (vixi/UPSTREAM-EDITS.md).
 #
 # Upstream's build-win32 legs (desktop-bundled-release.yml) need Blacksmith runners, R2 and Azure
 # Trusted Signing. This job runs the same build driver (scripts/bundles/desktop.py, prepare then
-# package) with none of them: no secrets and no signing. A manual run with publish uploads the NSIS
-# installers that passed the install smoke to this repository's release, with the run's own token.
+# package) without Blacksmith or R2. A manual run with publish uploads the NSIS installers that
+# passed the install smoke, their blockmaps and the updater feed (stable.yml, stable-arm64.yml) to
+# this repository's release, with the run's own token.
+#
+# Signing is off unless a manual run sets sign: true. It is upstream's Azure Trusted Signing path:
+# GitHub OIDC (no stored secret) logs in to the owner's Azure app registration, and every payload
+# binary, Vixi.exe, the MSIX and the NSIS installer/uninstaller are signed and timestamped. It needs
+# these repository variables (Settings > Secrets and variables > Actions > Variables):
+#   AZURE_CLIENT_ID, AZURE_TENANT_ID          app registration with a federated credential for this repo
+#   AZURE_SIGN_ENDPOINT                       e.g. https://eus.codesigning.azure.net/
+#   AZURE_SIGN_ACCOUNT, AZURE_SIGN_PROFILE    Trusted Signing account and certificate profile names
+#   AZURE_SIGN_PUBLISHER                      the certificate subject's CN, e.g. Vixi AI
+#   VIXI_MSIX_PUBLISHER                       the certificate's full subject DN, e.g. "CN=Vixi AI, O=Vixi AI, L=..., C=..."
+# A signed run fails unless the installer and the installed Vixi.exe carry a valid signature.
 #
 # Outputs per arch: upstream's MSIX (installable only once signed) and an NSIS installer wrapped
 # around the same packaged tree (vixi/desktop/windows/nsis.mjs), which installs unsigned. The NSIS
@@ -31,6 +43,10 @@ on:
         description: Upload the smoked NSIS installers to this repository's v<version> GitHub release
         default: false
         type: boolean
+      sign:
+        description: Sign with Azure Trusted Signing (needs the AZURE_* repository variables)
+        default: false
+        type: boolean
   push:
     branches: [vixi/windows-build]
 
@@ -47,6 +63,10 @@ jobs:
     if: ${{ !contains(github.event.head_commit.message, '[nsis-probe]') && !contains(github.event.head_commit.message, '[smoke-only]') }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 240
+    permissions:
+      contents: read
+      # Azure Trusted Signing logs in with the run's OIDC token (used only when sign is set).
+      id-token: write
     strategy:
       fail-fast: false
       matrix:
@@ -56,6 +76,16 @@ jobs:
       VIXI_VERSION: ${{ inputs.version || '0.23.6' }}
       HERMES_DESKTOP_VARIANT: bundled
       ELECTRON_BUILDER_CACHE: ${{ github.workspace }}/.cache/electron-builder
+      # Signing inputs: empty unless sign is set, and the build config signs only when they are set.
+      VIXI_WINDOWS_SIGNING: ${{ inputs.sign && 'azure' || '' }}
+      AZURE_SIGN_ENDPOINT: ${{ inputs.sign && vars.AZURE_SIGN_ENDPOINT || '' }}
+      AZURE_SIGN_ACCOUNT: ${{ inputs.sign && vars.AZURE_SIGN_ACCOUNT || '' }}
+      AZURE_SIGN_PROFILE: ${{ inputs.sign && vars.AZURE_SIGN_PROFILE || '' }}
+      AZURE_SIGN_PUBLISHER: ${{ inputs.sign && vars.AZURE_SIGN_PUBLISHER || '' }}
+      AZURE_CLIENT_ID: ${{ inputs.sign && vars.AZURE_CLIENT_ID || '' }}
+      AZURE_TENANT_ID: ${{ inputs.sign && vars.AZURE_TENANT_ID || '' }}
+      AZURE_TOKEN_CREDENTIALS: prod
+      VIXI_MSIX_PUBLISHER: ${{ inputs.sign && vars.VIXI_MSIX_PUBLISHER || '' }}
     steps:
       - name: Exclude build write paths from Defender scanning
         shell: powershell
@@ -69,6 +99,43 @@ jobs:
       - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Require the Azure signing variables
+        if: env.VIXI_WINDOWS_SIGNING == 'azure'
+        shell: bash
+        run: |
+          missing=()
+          for name in AZURE_SIGN_ENDPOINT AZURE_SIGN_ACCOUNT AZURE_SIGN_PROFILE AZURE_SIGN_PUBLISHER AZURE_CLIENT_ID AZURE_TENANT_ID VIXI_MSIX_PUBLISHER; do
+            [ -z "${!name}" ] && missing+=("$name")
+          done
+          if [ ${#missing[@]} -gt 0 ]; then
+            echo "::error::sign is set but these repository variables are missing: ${missing[*]}"
+            exit 1
+          fi
+
+      # Upstream's two steps (desktop-bundled-release.yml): az login for the MSIX signer, and a
+      # refreshed federated token file for the signtool dlib.
+      - name: Azure login (OIDC)
+        if: env.VIXI_WINDOWS_SIGNING == 'azure'
+        uses: azure/login@f5d393ae46f8fde4be8b75f32e3fc50e654ad0ca # v3.0.1
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+
+      - name: Mint federated token for the signing dlib
+        if: env.VIXI_WINDOWS_SIGNING == 'azure'
+        shell: bash
+        run: |
+          file="$RUNNER_TEMP/azure-federated-token"
+          mint() {
+            curl -sSf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+              "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=api://AzureADTokenExchange" \
+              | jq -r .value > "$file.tmp" && mv -f "$file.tmp" "$file"
+          }
+          mint
+          ( while sleep 240; do mint || true; done ) &
+          echo "AZURE_FEDERATED_TOKEN_FILE=$file" >> "$GITHUB_ENV"
 
       - name: Make the local release claim tag
         id: claim
@@ -130,9 +197,27 @@ jobs:
         shell: bash
         run: node vixi/desktop/windows/nsis.mjs --version "$VIXI_VERSION" --arch "${{ matrix.arch }}"
 
-      - name: List packages
+      - name: List packages and check the updater feed
         shell: bash
-        run: ls -l apps/desktop/release
+        run: |
+          ls -l apps/desktop/release
+          feed=apps/desktop/release/stable${{ matrix.arch == 'arm64' && '-arm64' || '' }}.yml
+          test -f "$feed" || { echo "::error::no updater feed $feed"; exit 1; }
+          cat "$feed"
+          grep -q "^version: $VIXI_VERSION\$" "$feed"
+          grep -q "releases/latest/download" apps/desktop/release/win*-unpacked/resources/app-update.yml
+
+      - name: Check the signatures
+        if: env.VIXI_WINDOWS_SIGNING == 'azure'
+        shell: powershell
+        run: |
+          $files = @(Get-ChildItem apps/desktop/release -Filter "Vixi-$env:VIXI_VERSION-win-*.exe") +
+            @(Get-Item "apps/desktop/release/win*-unpacked/Vixi.exe")
+          foreach ($f in $files) {
+            $sig = Get-AuthenticodeSignature $f.FullName
+            Write-Host "$($f.Name): $($sig.Status) $($sig.SignerCertificate.Subject) timestamped=$($null -ne $sig.TimeStamperCertificate)"
+            if ($sig.Status -ne 'Valid') { throw "$($f.FullName) is not validly signed ($($sig.Status))" }
+          }
 
       - name: Upload installers
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -140,6 +225,8 @@ jobs:
           name: vixi-${{ env.VIXI_VERSION }}-${{ matrix.label }}
           path: |
             apps/desktop/release/*.exe
+            apps/desktop/release/*.exe.blockmap
+            apps/desktop/release/stable*.yml
             apps/desktop/release/*.msix
           if-no-files-found: error
           retention-days: 14
@@ -287,13 +374,15 @@ jobs:
           set -euo pipefail
           tag="v$VIXI_VERSION"
           cd dist
-          # The MSIX is left out: unsigned, Windows refuses to install it.
+          # The MSIX is left out: the NSIS installer is what users install and what updates itself.
           sha256sum -- Vixi-*-win-*.exe | tee SHA256SUMS-windows.txt
           if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
             gh release create "$tag" --repo "$GITHUB_REPOSITORY" --draft --target "$GITHUB_SHA" \
               --title "Vixi $VIXI_VERSION" --notes "Vixi $VIXI_VERSION" \
               || gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null
           fi
-          gh release upload "$tag" --repo "$GITHUB_REPOSITORY" --clobber -- Vixi-*-win-*.exe SHA256SUMS-windows.txt
+          gh release upload "$tag" --repo "$GITHUB_REPOSITORY" --clobber -- Vixi-*-win-*.exe Vixi-*-win-*.exe.blockmap SHA256SUMS-windows.txt
+          # The feed last: a stable.yml must never name an installer the release does not hold yet.
+          gh release upload "$tag" --repo "$GITHUB_REPOSITORY" --clobber -- stable*.yml
           gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json url,isDraft,assets \
             --jq '{url, isDraft, assets: [.assets[] | {name, size}]}'

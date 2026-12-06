@@ -22,6 +22,8 @@ export interface MacStrategyDeps {
   bundlePath?: string
   /** fs.accessSync stand-in for tests. */
   access?: (file: string, mode: number) => void
+  /** Vixi: the NSIS client reuses this strategy and names its own platform here. */
+  verifyingMessage?: string
 }
 
 const READ_ONLY_LOCATION =
@@ -127,7 +129,11 @@ export class MacStrategy implements UpdaterStrategy {
       await this.deps.verifyDownload?.(files)
 
       if (emitProgress) {
-        this.deps.emitProgress({ stage: 'prepare', message: 'Verifying the signed macOS update.', percent: null })
+        this.deps.emitProgress({
+          stage: 'prepare',
+          message: this.deps.verifyingMessage ?? 'Verifying the signed macOS update.',
+          percent: null
+        })
       }
 
       await this.deps.prepareInstall()

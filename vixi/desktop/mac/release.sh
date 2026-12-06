@@ -110,7 +110,11 @@ release="$repo/apps/desktop/release"
 app="$release/mac-arm64/Vixi.app"
 dmg="$release/Vixi-$version-mac-arm64.dmg"
 zip="$release/Vixi-$version-mac-arm64.zip"
-for f in "$app" "$dmg" "$zip"; do [ -e "$f" ] || fail "missing $f"; done
+feed="$release/stable-mac.yml"   # the updater feed (Squirrel installs the zip); see the builder config's mac.publish
+for f in "$app" "$dmg" "$zip" "$feed" "$app/Contents/Resources/app-update.yml"; do [ -e "$f" ] || fail "missing $f"; done
+grep -qx "version: $version" "$feed" || fail "$feed is not for $version"
+grep -q "url: $(basename "$zip")" "$feed" || fail "$feed does not name $(basename "$zip")"
+cat "$app/Contents/Resources/app-update.yml"
 codesign --verify --deep --strict --verbose=2 "$app"
 xcrun stapler validate "$app"
 assessment="$(spctl -a -vvv -t exec "$app" 2>&1)" || true; echo "$assessment"
@@ -124,7 +128,10 @@ plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist"
 
 if [ -n "$out" ]; then
   mkdir -p "$out"
-  cp "$dmg" "$zip" "$out/"
+  # Upload all of these to the v<version> release, stable-mac.yml last (the app's feed is the latest
+  # release's stable-mac.yml, which must never name a zip the release does not hold yet).
+  cp "$dmg" "$zip" "$feed" "$out/"
+  for f in "$dmg.blockmap" "$zip.blockmap"; do [ ! -e "$f" ] || cp "$f" "$out/"; done
   (cd "$out" && shasum -a 256 "$(basename "$dmg")" "$(basename "$zip")" > SHA256SUMS && cat SHA256SUMS)
 fi
 echo "release: done. $dmg"

@@ -184,10 +184,26 @@ Literal one-word edits (Hermes → Vixi) in copy no chokepoint reaches, each a c
 
 Parsers that match text the layer now renames, widened to accept both: `gateway/relay/__init__.py` (stock skin name not forwarded as display name), `plugins/platforms/discord/adapter.py` (`(Hermes|Vixi) update` notice), `hermes_cli/kanban_db_dispatch.py` (`☤ (Hermes|Vixi)` log chrome).
 
+### Desktop updates
+
+Upstream's packaged apps update from an R2 feed (`CLOUDFLARE_R2_PUBLIC_URL`); Vixi has none, so 0.23.6 and 0.23.7 were built with no `app-update.yml` and could not update themselves (macOS: `ENOENT …/app-update.yml`; Linux: no in-app updates; Windows NSIS: the stamp's MSIX App Installer owner). A tagged release build now bakes this repository's latest GitHub release as the feed, and the release carries the `stable*.yml` electron-builder writes.
+
+| File | Change | Why |
+|---|---|---|
+| `apps/desktop/electron-builder.config.cjs` | `vixiReleaseFeed` (`https://github.com/<repo>/releases/latest/download`, generic provider, no multi-range) for `mac.publish` and `linux.publish` when there is no R2 URL; `nsis.publish` the same | electron-builder writes `app-update.yml` into the app and `stable-mac.yml` / `stable-linux[-arm64].yml` / `stable.yml` beside the packages; electron-updater cannot even place its download cache without `app-update.yml` |
+| `apps/desktop/electron/main.ts` (`createPackagedUpdateStrategy`) | The resolved mechanism goes through `nsisUpdaterMechanism` (`electron/updater/nsis-mechanism.ts`) | The NSIS installer ships the MSIX build's tree (stamp `app-installer`); outside an MSIX package with a baked `app-update.yml` it is electron-updater's |
+| `apps/desktop/electron/updater/electron-updater-client.ts` | win32 without a channel target → `createNsisStrategy` (`electron/updater/nsis-client.ts`) | Upstream routes every non-Linux host to the macOS client |
+| `apps/desktop/electron/updater/mac.ts` | Optional `verifyingMessage` dep | The NSIS client reuses `MacStrategy` (check, background pre-stage, backend teardown, hand-off) and names its own platform |
+
+Release side: `vixi/desktop/mac/release.sh` requires and copies `stable-mac.yml` (+ blockmaps), `vixi-windows.yml` / `vixi-linux.yml` / `vixi-mac-x64.yml` upload the feed after the packages, `vixi/desktop/windows/nsis.mjs` writes the NSIS install's `app-update.yml` (with `publisherName` when signed) and renames the arm64 feed `stable-arm64.yml`, `vixi/desktop/mac/merge_feed.py` merges the arm64 and x64 macOS feeds. `.github/workflows/vixi-update-test.yml` proves an installed Windows/Linux build updates to a release through the in-app path (`vixi/desktop/update-test/`).
+
 ## New files inside upstream trees
 
 Fresh Vixi code that has to sit where upstream tooling (Tailwind, oxlint, vitest, pytest) reaches it. No upstream file conflicts with them.
 
+- `apps/desktop/electron/updater/nsis-client.ts`, `nsis-mechanism.ts`, `nsis-client.test.ts` — the NSIS install's updater (see Desktop updates)
+- `.github/workflows/vixi-update-test.yml` — installed build → released version through the in-app update, on Windows and Linux
+- `.github/workflows/vixi-mac-x64.yml` — the Intel macOS app on `macos-15-intel` (upstream's build-darwin steps; signed and notarized from the `CSC_*`/`APPLE_API_*` secrets when `sign` is set), its feed merged into the release's `stable-mac.yml`
 - `apps/desktop/src/vixi/` — Vixi Account page, Vixi Cloud panel, provider logo, `/api/vixi` client, copy, run-time catalog copy rules (`catalog-copy.ts`), the scoped memory screen and its `/api/plugins/vixi_scoped` client (`scoped-memory*.ts(x)`), tests, `testing.ts`
 - `tests/vixi_provider/` — pytest for the `vixi` provider against a fake issuer and API (not `tests/vixi/`: a `tests/vixi` package shadows the `vixi` namespace package for upstream tests that put `tests/` first on `sys.path`)
 - `tests/vixi_brand/` — guards for the Python brand layer and the shared copy rules
@@ -195,7 +211,7 @@ Fresh Vixi code that has to sit where upstream tooling (Tailwind, oxlint, vitest
 - `tests/vixi_ci/` — the ledger of upstream tests that fail on Vixi's upstream base too (`known_failures.py`, a pytest plugin `tests/conftest.py` registers: skip or strict xfail with the reason) and its checks
 - `.github/workflows/vixi-ci.yml` — upstream's full Python suite (12 slices of `just test-all`), JS/TS workspace checks (`just check-js-ci`, 6 shards), ruff and `just check` tree guards, every Python test folder under `vixi/`, the brand guards and the Vixi apps on GitHub-hosted runners, on every push and pull request to main
 - `.github/workflows/vixi-upstream-sync.yml` — weekly (and manual) trial merge of NousResearch/hermes-agent into `vixi/upstream-sync/<sha>`: brand guards and the Python tests upstream changed, then a pull request (or an issue listing the conflicts) with `GITHUB_TOKEN`, and Vixi CI dispatched on the branch
-- `.github/workflows/vixi-windows.yml` — unsigned Windows installers on GitHub-hosted runners (no secrets): upstream's MSIX build with a local release claim tag, plus an NSIS installer of the same packaged tree (`vixi/desktop/windows/nsis.mjs`) that is install-smoked (`vixi/desktop/windows/smoke-nsis.ps1`)
+- `.github/workflows/vixi-windows.yml` — Windows installers on GitHub-hosted runners (unsigned unless a run sets `sign`: upstream's Azure Trusted Signing over OIDC, from the `AZURE_*`/`VIXI_MSIX_PUBLISHER` repository variables): upstream's MSIX build with a local release claim tag, plus an NSIS installer of the same packaged tree (`vixi/desktop/windows/nsis.mjs`) that is install-smoked (`vixi/desktop/windows/smoke-nsis.ps1`)
 - `.github/workflows/vixi-linux.yml` — Linux AppImages (x64, opt-in arm64) on GitHub-hosted runners (no secrets): upstream's build-linux steps (x64 through `scripts/ci/linux_x64_userland.sh`, including its offline 22.04/24.04 acceptance) with a local release claim tag, a brand check of the AppImage (`vixi/desktop/linux/check_appimage_brand.py`), and an opt-in upload to this repository's GitHub release
 - `.github/workflows/vixi-images.yml` — the self-host stack's images (`vixi-agent` from upstream's `Dockerfile` plus `vixi/cloud/images/agent`, `vixi-accounts`, `vixi-agent-firewall`) built natively per arch on GitHub-hosted runners, pushed to GHCR with the job's `GITHUB_TOKEN`, and the self-host bundle (`vixi/cloud/selfhost`: `docker-compose.yml`, `install.sh`) uploaded to the release
 - `.github/workflows/vixi-android.yml` — the Android app (`vixi/mobile`) as a release APK on a GitHub-hosted runner, signed with the `VIXI_ANDROID_*` repository secrets, verified (apksigner, certificate, package and label, no upstream names) and optionally uploaded to the release as `Vixi-android.apk`

@@ -4,6 +4,7 @@ import { type AppImageClientDeps, createAppImageStrategy } from './appimage-clie
 import type { ChannelTarget } from './channel'
 import { ExternalStrategy } from './external'
 import { createChannelMacStrategy, createMacStrategy, type MacClientDeps } from './mac-client'
+import { createNsisStrategy } from './nsis-client'
 
 import type { UpdaterStrategy } from './index'
 
@@ -29,6 +30,11 @@ export function createElectronUpdaterStrategy(
   host: ElectronUpdaterHost = { platform: process.platform, execPath: process.execPath, env: process.env },
   createAppImage: typeof createAppImageStrategy = createAppImageStrategy
 ): UpdaterStrategy {
+  // Vixi: main.ts routes only an NSIS install (not an MSIX package) here on Windows.
+  if (host.platform === 'win32' && !target) {
+    return createNsisStrategy(deps)
+  }
+
   if (host.platform !== 'linux') {
     return target ? createChannelMacStrategy(deps, target) : createMacStrategy(deps)
   }
