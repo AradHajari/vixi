@@ -79,6 +79,9 @@ def _plugin_roots() -> set[Path]:
 
     bases = (get_hermes_home() / "plugins", get_process_hermes_home() / "plugins",
              get_default_hermes_root() / "plugins", get_bundled_plugins_dir())
+    # Vixi: its own bundled plugins (vixi/backend/bundled_plugins.py; vixi/UPSTREAM-EDITS.md).
+    from vixi.backend.bundled_plugins import roots as _vixi_bundled_roots
+    bases = (*bases, *_vixi_bundled_roots())
     return {r for base in bases for r in (base.absolute(), base.resolve())}
 
 
