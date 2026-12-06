@@ -35,9 +35,10 @@ const NAV = [
   { href: "/account", label: "Account" },
   { href: "/billing", label: "Billing" },
   { href: "/devices", label: "Devices" },
+  { href: "/links", label: "Shared links" },
 ] as const;
 
-/** Signed-in layout: translucent header, the four account sections, then the page. */
+/** Signed-in layout: translucent header, the account sections, then the page. */
 export function AppShell({ active, children }: { active: (typeof NAV)[number]["href"]; children: ReactNode }) {
   return (
     <div className="min-h-dvh flex flex-col">
