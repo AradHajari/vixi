@@ -136,6 +136,8 @@ describe('isBrandedSource', () => {
     assert.ok(isBrandedSource('/r/apps/desktop/src/app/chat/x.tsx'))
     assert.ok(isBrandedSource('/r/apps/desktop/electron/main.ts'))
     assert.ok(isBrandedSource('/r/apps/shared/src/a.ts'))
+    assert.ok(isBrandedSource('/r/web/src/App.tsx'))
+    assert.ok(!isBrandedSource('/r/web/src/App.test.tsx'))
     assert.ok(!isBrandedSource('/r/apps/desktop/src/app/chat/x.test.tsx'))
     assert.ok(!isBrandedSource('/r/apps/desktop/src/test/fixture.tsx'))
     assert.ok(!isBrandedSource('/r/node_modules/foo/apps/desktop/src/a.ts'))
