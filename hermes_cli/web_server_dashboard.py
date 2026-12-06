@@ -583,8 +583,9 @@ def _dashboard_plugin_search_dirs() -> list[tuple]:
         user_plugin_roots.append(root_plugins)
     search_dirs = [(d, "user") for d in user_plugin_roots]
     search_dirs += [(bundled_root / "memory", "bundled"), (bundled_root, "bundled")]
-    # Vixi: its memory providers' dashboard routes (vixi/plugins/memory; vixi/UPSTREAM-EDITS.md).
-    search_dirs.append((bundled_root.parent / "vixi" / "plugins" / "memory", "bundled"))
+    # Vixi: its own bundled plugins and memory providers (vixi/backend/bundled_plugins.py; vixi/UPSTREAM-EDITS.md).
+    from vixi.backend.bundled_plugins import dashboard_roots as _vixi_bundled_roots
+    search_dirs += [(root, "bundled") for root in _vixi_bundled_roots()]
     # GHSA-5qr3-c538-wm9j (#29156): the previous ``os.environ.get(...)`` check treated *any* non-empty
     # string as truthy, so ``=0``, ``=false``, and ``=no`` — all of which the agent loader and operators
     # correctly read as "disabled" — silently *enabled* the untrusted project source in the web server.

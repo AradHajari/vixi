@@ -876,6 +876,10 @@ def _default_on(dir_path, source: str) -> bool:
     path = Path(dir_path)
     if not path.is_dir():
         return False
+    # Vixi: its default-on bundled plugins (vixi/backend/bundled_plugins.py; vixi/UPSTREAM-EDITS.md).
+    from vixi.backend.bundled_plugins import default_on as _vixi_default_on
+    if source == "bundled" and _vixi_default_on(path):
+        return True
     if source != "bundled":
         from providers import _declares_model_provider_kind
         root = _plugins_dir()
@@ -931,8 +935,11 @@ def _discover_all_plugins() -> list:
     # memory/, context_engine/, computer_use/, model-providers/ and config_backends/ load through dedicated
     # paths, not the PluginManager opt-in surface, so listing them as toggleable plugins would mislead.
     from hermes_cli.plugins import discover_entrypoint_manifests, get_bundled_plugins_dir
+    from vixi.backend.bundled_plugins import roots as _vixi_bundled_roots
     for base, source, skip in (
         (get_bundled_plugins_dir(), "bundled", {"memory", "context_engine", "computer_use", "model-providers", "config_backends"}),
+        # Vixi: its own bundled plugins (vixi/backend/bundled_plugins.py; vixi/UPSTREAM-EDITS.md).
+        *((root, "bundled", set()) for root in _vixi_bundled_roots()),
         (_plugins_dir(), "user", set()),
     ):
         _scan_level(base, source, skip, "", 0, seen)

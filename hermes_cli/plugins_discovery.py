@@ -203,6 +203,10 @@ def collect_directory_manifests(user_home: Optional[Path] = None) -> list[Plugin
     repo_plugins = _origin.get_bundled_plugins_dir()
     logger.debug("Scanning bundled plugins: %s", repo_plugins)
     _scan("bundled (top-level)", repo_plugins, "bundled", set(BUNDLED_OWN_DISCOVERY))
+    # Vixi: its own bundled plugins (vixi/backend/bundled_plugins.py; vixi/UPSTREAM-EDITS.md).
+    from vixi.backend.bundled_plugins import roots as _vixi_bundled_roots
+    for vixi_root in _vixi_bundled_roots():
+        _scan("bundled (vixi)", vixi_root, "bundled")
     user_dir = (user_home or get_hermes_home()) / "plugins"
     logger.debug("Scanning user plugins: %s", user_dir)
     _scan("user", user_dir, "user")
@@ -312,6 +316,10 @@ def gate_manifest(
         # invocation. A deferred loader keeps every platform available on first use.
         if manifest.kind == "platform":
             return ManifestGate("defer")
+    # Vixi: its default-on bundled plugins load without a plugins.enabled entry (vixi/UPSTREAM-EDITS.md).
+    from vixi.backend.bundled_plugins import default_on as _vixi_default_on
+    if manifest.source == "bundled" and _vixi_default_on(manifest.path, manifest.name):
+        return ManifestGate("load")
     if not plugin_listed(names, enabled):
         return _placeholder(
             f"not enabled in config (run `hermes plugins enable {lookup_key}` to activate)", logging.DEBUG,

@@ -78,9 +78,10 @@ def _scan_profile_plugins(home: Path) -> list:
     bundled, own = get_bundled_plugins_dir(), Path(home) / "plugins"
     dirs = [own] + [r for r in [_get_default_hermes_home() / "plugins"]
                     if r.resolve(strict=False) != own.resolve(strict=False)]
+    from vixi.backend.bundled_plugins import dashboard_roots  # Vixi: its bundled roots (vixi/UPSTREAM-EDITS.md)
     return _discover_dashboard_plugins(
-        [(d, "user") for d in dirs] + [(bundled / "memory", "bundled"), (bundled, "bundled"),
-                                       (bundled.parent / "vixi" / "plugins" / "memory", "bundled")])  # Vixi
+        [(d, "user") for d in dirs] + [(bundled / "memory", "bundled"), (bundled, "bundled")]
+        + [(root, "bundled") for root in dashboard_roots()])
 
 
 def _published(key: str, rescans: int, home: Path, plugins: list) -> list:
