@@ -49,6 +49,17 @@ describe('downloaded catalog prose', () => {
     expect(catalogLabel('software-development')).toBe('Software Development')
   })
 
+  it('names the Vixi release and the vixi CLI in catalog prose, and leaves paths and ids alone', () => {
+    expect(rebrandRuntimeText('Needs Hermes 0.22.5 or newer; Hermes 0.22.0 to 0.22.4 refuses it.')).toBe(
+      'Needs Vixi 0.22.5 or newer; Vixi 0.22.0 to 0.22.4 refuses it.'
+    )
+    expect(rebrandRuntimeText('Uses the Hermes 4 model family.')).toBe('Uses the Hermes 4 model family.')
+    expect(rebrandRuntimeText('Run hermes fish speak --out, or hermes model.')).toBe('Run vixi fish speak --out, or vixi model.')
+    expect(rebrandRuntimeText('Installs into ~/.cognee-plugin/hermes/runtime with plugins.entries.hermes-security')).toBe(
+      'Installs into ~/.cognee-plugin/hermes/runtime with plugins.entries.hermes-security'
+    )
+  })
+
   it('keeps the third-party provider name whole', () => {
     expect(rebrandRuntimeText('Nous Portal')).toBe('Nous Portal')
     expect(rebrandRuntimeText('Plain text')).toBe('Plain text')
