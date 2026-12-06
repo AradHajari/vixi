@@ -8,6 +8,7 @@ export const SCOPED_MEMORY_I18N_ID = 'vixi_scoped'
 
 const en = {
   title: 'Scoped memory',
+  originSessionEnd: 'the end of a session',
   proposalsTitle: 'Waiting for your approval',
   proposalTarget: (scope: string, origin: string) => `To ${scope}${origin ? ` · from ${origin}` : ''}`,
   approve: 'Approve',
@@ -83,6 +84,7 @@ type Messages = { [K in keyof ScopedMemoryMessages]: ScopedMemoryMessages[K] }
 
 const zh: Messages = {
   title: '范围记忆',
+  originSessionEnd: '会话结束时',
   proposalsTitle: '等待你批准',
   proposalTarget: (scope, origin) => `存入 ${scope}${origin ? ` · 来自 ${origin}` : ''}`,
   approve: '批准',
@@ -152,6 +154,7 @@ const zh: Messages = {
 
 const zhHant: Messages = {
   title: '範圍記憶',
+  originSessionEnd: '工作階段結束時',
   proposalsTitle: '等待你核准',
   proposalTarget: (scope, origin) => `存入 ${scope}${origin ? ` · 來自 ${origin}` : ''}`,
   approve: '核准',
@@ -221,6 +224,7 @@ const zhHant: Messages = {
 
 const ja: Messages = {
   title: 'スコープ別メモリ',
+  originSessionEnd: 'セッション終了時',
   proposalsTitle: '承認待ち',
   proposalTarget: (scope, origin) => `${scope} へ${origin ? ` · ${origin} から` : ''}`,
   approve: '承認',
@@ -291,6 +295,7 @@ const ja: Messages = {
 
 const ar: Messages = {
   title: 'الذاكرة حسب النطاق',
+  originSessionEnd: 'نهاية جلسة',
   proposalsTitle: 'بانتظار موافقتك',
   proposalTarget: (scope, origin) => `إلى ${scope}${origin ? ` · من ${origin}` : ''}`,
   approve: 'موافقة',
@@ -371,6 +376,7 @@ function ruPlural(n: number, one: string, few: string, many: string): string {
 
 const ru: Messages = {
   title: 'Память по областям',
+  originSessionEnd: 'конца сеанса',
   proposalsTitle: 'Ждут вашего одобрения',
   proposalTarget: (scope, origin) => `В ${scope}${origin ? ` · из ${origin}` : ''}`,
   approve: 'Одобрить',
@@ -442,6 +448,7 @@ const ru: Messages = {
 
 const fr: Messages = {
   title: 'Mémoire par périmètre',
+  originSessionEnd: 'la fin d’une session',
   proposalsTitle: 'En attente de votre accord',
   proposalTarget: (scope, origin) => `Vers ${scope}${origin ? ` · depuis ${origin}` : ''}`,
   approve: 'Approuver',
@@ -515,6 +522,7 @@ const fr: Messages = {
 
 const de: Messages = {
   title: 'Gedächtnis nach Bereich',
+  originSessionEnd: 'dem Ende einer Sitzung',
   proposalsTitle: 'Wartet auf deine Freigabe',
   proposalTarget: (scope, origin) => `Nach ${scope}${origin ? ` · aus ${origin}` : ''}`,
   approve: 'Freigeben',
@@ -586,6 +594,7 @@ const de: Messages = {
 
 const es: Messages = {
   title: 'Memoria por ámbito',
+  originSessionEnd: 'el final de una sesión',
   proposalsTitle: 'Pendientes de tu aprobación',
   proposalTarget: (scope, origin) => `A ${scope}${origin ? ` · desde ${origin}` : ''}`,
   approve: 'Aprobar',

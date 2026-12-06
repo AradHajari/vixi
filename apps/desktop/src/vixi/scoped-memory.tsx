@@ -106,9 +106,25 @@ function Block({ children, title }: { children: ReactNode; title: string }) {
   )
 }
 
-function ProposalRow({ proposal, run, scope }: { proposal: ScopedProposal; run: Runner; scope: ProfileScope }) {
+function ProposalRow({
+  proposal,
+  run,
+  scope,
+  target
+}: {
+  proposal: ScopedProposal
+  run: Runner
+  scope: ProfileScope
+  target?: ScopedScope
+}) {
   const t = useCopy()
-  const origin = proposal.action === 'move' ? 'MEMORY.md' : proposal.origin.replace('_', ' ')
+  const where = target ? `${target.name} (${t(`kinds.${target.kind}`)})` : proposal.scope
+  const origin =
+    proposal.action === 'move'
+      ? 'MEMORY.md'
+      : proposal.origin === 'session_end'
+        ? t('originSessionEnd')
+        : proposal.origin
 
   return (
     <ListRow
@@ -128,7 +144,7 @@ function ProposalRow({ proposal, run, scope }: { proposal: ScopedProposal; run: 
           </Button>
         </>
       }
-      description={t('proposalTarget', proposal.scope, origin)}
+      description={t('proposalTarget', where, origin)}
       title={proposal.text}
     />
   )
@@ -182,17 +198,14 @@ function ScopeList({ onOpen, state }: { onOpen: (id: string) => void; state: Sco
   return (
     <Block title={t('scopesTitle')}>
       {state.scopes.length > 6 && (
-        <ListRow
-          title={
-            <Input
-              aria-label={t('filterPlaceholder')}
-              onChange={event => setFilter(event.target.value)}
-              placeholder={t('filterPlaceholder')}
-              value={filter}
-            />
-          }
-          wide
-        />
+        <div className="py-3">
+          <Input
+            aria-label={t('filterPlaceholder')}
+            onChange={event => setFilter(event.target.value)}
+            placeholder={t('filterPlaceholder')}
+            value={filter}
+          />
+        </div>
       )}
       {state.scopes.length === 0 ? (
         <SettingsEmptyRow title={t('noScopes')} />
@@ -500,27 +513,24 @@ function AddFactRow({ run, scope, scopeId }: { run: Runner; scope: ProfileScope;
   }
 
   return (
-    <ListRow
-      action={
-        <Button disabled={!text.trim()} onClick={add} size="sm" type="button">
-          <Plus className="size-3.5" />
-          {t('add')}
-        </Button>
-      }
-      title={
-        <Input
-          aria-label={t('addPlaceholder')}
-          onChange={event => setText(event.target.value)}
-          onKeyDown={event => {
-            if (event.key === 'Enter') {
-              void add()
-            }
-          }}
-          placeholder={t('addPlaceholder')}
-          value={text}
-        />
-      }
-    />
+    <div className="flex items-center gap-2 py-3">
+      <Input
+        aria-label={t('addPlaceholder')}
+        className="flex-1"
+        onChange={event => setText(event.target.value)}
+        onKeyDown={event => {
+          if (event.key === 'Enter') {
+            void add()
+          }
+        }}
+        placeholder={t('addPlaceholder')}
+        value={text}
+      />
+      <Button disabled={!text.trim()} onClick={add} size="sm" type="button">
+        <Plus className="size-3.5" />
+        {t('add')}
+      </Button>
+    </div>
   )
 }
 
@@ -670,7 +680,13 @@ export function ScopedMemoryPanel({ profile }: { profile?: string }) {
       {state.proposals.length > 0 && (
         <Block title={t('proposalsTitle')}>
           {state.proposals.map(proposal => (
-            <ProposalRow key={proposal.id} proposal={proposal} run={run} scope={scope} />
+            <ProposalRow
+              key={proposal.id}
+              proposal={proposal}
+              run={run}
+              scope={scope}
+              target={state.scopes.find(s => s.id === proposal.scope)}
+            />
           ))}
         </Block>
       )}

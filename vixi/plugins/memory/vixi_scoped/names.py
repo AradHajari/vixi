@@ -90,5 +90,8 @@ def is_broad(name: str) -> bool:
 
 def broad_names(scope: dict) -> list[str]:
     """The scope's name and aliases that need backing up before they load it."""
-    names = [scope.get("name") or ""] + list(scope.get("aliases") or [])
-    return [n for n in dict.fromkeys(names) if n and is_broad(n)]
+    out: dict[str, str] = {}  # case-folded -> first spelling ("sam" and "Sam" are one name)
+    for name in [scope.get("name") or ""] + list(scope.get("aliases") or []):
+        if name and is_broad(name):
+            out.setdefault(name.lower(), name)
+    return list(out.values())
