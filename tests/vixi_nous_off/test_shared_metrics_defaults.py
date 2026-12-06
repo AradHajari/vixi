@@ -50,3 +50,24 @@ def test_connector_correlation_ids_follow_effective_consent():
     _write_config(enabled=True, send=True, endpoint="https://metrics.example.test/v1")
     headers = correlation_headers(call)
     assert headers["x-nous-hermes-turn"] == "turn-1" and headers["x-nous-hermes-tool-call"] == "call-1"
+
+
+def test_no_surface_offers_to_share_without_an_endpoint():
+    """The web dashboard's banner, the desktop strip (``shared_metrics.status``) and the terminal offer all
+    show only while consent reads undecided; with nowhere to send, it reads decided (vixi/backend/telemetry.py)."""
+    from hermes_cli.observability.shared_metrics_consent import consent_state
+    from hermes_cli.web_routers.shared_metrics import _read_consent
+
+    assert consent_state({}) == {"enabled": False, "send": False, "decided": True, "reask": False}
+    assert consent_state(_shared(enabled=False, send=False))["reask"] is False  # an old "No thanks" is not re-asked
+    assert _read_consent()["decided"] is True  # unwritten config.yaml: upstream would offer here
+
+
+def test_a_configured_endpoint_brings_the_offer_back():
+    from hermes_cli.observability.shared_metrics_consent import consent_state
+    from hermes_cli.web_routers.shared_metrics import _read_consent
+
+    assert consent_state(_shared(endpoint="https://metrics.example.test/v1"))["decided"] is False
+    assert consent_state(_shared(endpoint="http://metrics.example.test/v1"))["decided"] is True  # plaintext: never sent
+    _write_config(endpoint="https://metrics.example.test/v1")
+    assert _read_consent()["decided"] is False

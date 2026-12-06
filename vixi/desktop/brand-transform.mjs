@@ -138,7 +138,8 @@ export function rebrandSource(code, fileName, fromDir = process.cwd(), groups = 
     }
     if (span && span[1] > span[0]) {
       const raw = code.slice(span[0], span[1])
-      if (KEPT_LITERALS.has(raw)) span = null
+      // JSX text carries its source indentation: `<h2><Globe /> Nous Portal</h2>` is the kept name too.
+      if (KEPT_LITERALS.has(node.kind === t.SyntaxKind.JsxText ? raw.trim() : raw)) span = null
     }
     if (span && span[1] > span[0]) {
       const raw = code.slice(span[0], span[1])

@@ -104,6 +104,13 @@ describe('web dashboard shipped copy', () => {
     assert.match(read(/\.css$/), /Inter Tight/, 'the Vixi faces (vixi/web/brand.css) are not in the stylesheet')
   })
 
+  it('names the Nous Portal account card for what it is', () => {
+    // System page: the Nous Portal provider's login, subscription and tool routing, never a Vixi account.
+    const system = readdirSync(path.join(dist, 'assets')).filter(name => /^SystemPage-.*\.js$/.test(name))
+    assert.equal(system.length, 1, 'SystemPage chunk not found')
+    assert.match(readFileSync(path.join(dist, 'assets', system[0]), 'utf8'), /["`] ?Nous Portal["`]/)
+  })
+
   it('names neither Nous nor Hermes outside the allowlist', () => {
     const found = findings(dist)
     assert.equal(found.length, 0, `${found.length} shipped strings still name Nous or Hermes:\n${found.join('\n')}`)
