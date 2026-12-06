@@ -1,0 +1,531 @@
+{
+  "cta": {
+    "getVixi": "Get Vixi",
+    "download": "Download",
+    "free": "Start free on any device. Bring your own model key, or get your own Vixi in the cloud."
+  },
+  "soon": "Coming soon",
+  "index": {
+    "meta": {
+      "title": "Use cases",
+      "description": "What Vixi does for coding, email, calendar, Slack, GitHub, memory, travel, shopping and your devices, with example requests you can try today."
+    },
+    "title": "What Vixi can do.",
+    "lead": "Ten things, shown step by step.",
+    "pick": "Pick one.",
+    "pickLead": "Nine work today. Payments are on the way.",
+    "seeHow": "See how",
+    "next": "Coming next",
+    "nextList": "Payments with your approval, shopping checkout, travel booking and more apps.",
+    "nextLink": "See every integration",
+    "ctaTitle": "Start with one task."
+  },
+  "detail": {
+    "seeItWork": "See it work",
+    "seeIt": "See it work.",
+    "preview": "A preview of what's coming.",
+    "does": "What Vixi does.",
+    "stepByStep": "Step by step",
+    "how": "How it works.",
+    "stepSr": "Step {n}: ",
+    "ask": "Things you can say.",
+    "askLead": "Copy one. Type it or say it.",
+    "askSoon": "Try these when it arrives.",
+    "worksWith": "Works with",
+    "allIntegrations": "All integrations",
+    "safe": "How Vixi keeps you safe",
+    "faq": "Common questions.",
+    "related": "Related use cases.",
+    "allUseCases": "All use cases",
+    "soonTitle": "Get it first.",
+    "soonLead": "{feature} is coming soon. Get Vixi now and it turns on when it ships.",
+    "today": "What Vixi does today",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyPrompt": "Copy: {prompt}",
+    "breadcrumb": "Use cases"
+  },
+  "items": {
+    "coding": {
+      "title": "Coding",
+      "short": "Runs Claude Code or Codex. You approve the PR.",
+      "headline": "Hand your coding to Vixi.",
+      "subhead": "Say what to fix. Vixi has your Claude Code or Codex build it, checks the diff and the tests, and sends you the PR.",
+      "demoPrompt": "Look at the latest bug report in Slack and fix it with Claude Code.",
+      "demoCaption": "Vixi reads #bugs, runs your coding agent on a branch, reviews the diff and tests, opens the PR and replies in the thread.",
+      "does": [
+        "Reads the bug in Slack or a GitHub issue and writes one clear prompt.",
+        "Runs your Claude Code or Codex on a branch, on your computer or your Vixi Cloud.",
+        "Watches it work, reads the diff and the test results, and asks it for fixes when something is off.",
+        "Opens the pull request and tells you in chat. You review it and decide."
+      ],
+      "you": {
+        "title": "What you approve",
+        "items": [
+          "The pull request, with its summary, diff and test results.",
+          "Pushing to a protected branch, merging and deleting branches.",
+          "You can stop the run or change the plan from chat at any time."
+        ]
+      },
+      "steps": [
+        { "title": "Connect Claude Code or Codex", "body": "Sign in with your own plan. Vixi uses your subscription and its limits." },
+        { "title": "Connect GitHub", "body": "Add a token, or use the repos already on your computer through the desktop app." },
+        { "title": "Say what to fix", "body": "“Fix the latest bug in #bugs.” Type it, say it, or paste a ticket link." },
+        { "title": "Review the pull request", "body": "Merge it yourself, or tell Vixi what to change." }
+      ],
+      "prompts": [
+        "Hey Vixi, look at the latest bug report in Slack and fix it with Claude Code.",
+        "Hey Vixi, build the feature in this issue with Codex and open a draft PR.",
+        "Hey Vixi, why is the build failing on main? Find the cause and propose a fix."
+      ],
+      "apps": [
+        { "name": "Claude Code", "note": "Your own subscription", "icon": "asterisk" },
+        { "name": "Codex", "note": "Your own subscription", "icon": "braces" },
+        { "name": "GitHub", "note": "Issues, PRs, reviews", "icon": "branch" },
+        { "name": "Terminal", "note": "On your computer", "icon": "terminal" }
+      ],
+      "safety": {
+        "title": "You decide what gets merged.",
+        "body": "Vixi uses the coding plan you already pay for and only the repos you connect. It works on a branch, and anything risky asks you first."
+      },
+      "faqs": [
+        { "q": "Do I need a Claude or ChatGPT subscription?", "a": "For Claude Code or Codex, yes. Vixi runs them with your own plan and limits. Without one, Vixi can still read code and make small changes itself with your model key." },
+        { "q": "Where does the code run?", "a": "On your own computer when the desktop app is running, or in your Vixi Cloud workspace, where Vixi clones the repo and pushes a branch." },
+        { "q": "Can I check on it from my phone?", "a": "Yes. Start a task anywhere, then follow each step and answer approvals from the mobile app." }
+      ],
+      "meta": { "title": "Coding with Claude Code or Codex", "description": "Vixi writes the prompt for your Claude Code or Codex, reviews the diff and tests, and sends you the pull request to approve." }
+    },
+    "email": {
+      "title": "Email",
+      "short": "Sorts your inbox and drafts replies for your OK.",
+      "headline": "Get through your inbox with Vixi.",
+      "subhead": "Vixi reads your Gmail or any IMAP inbox, sorts what needs you, drafts replies in your voice and sends only the ones you approve.",
+      "demoPrompt": "Go through today's email and draft replies to anything urgent.",
+      "demoCaption": "Vixi sorts the inbox, summarizes the threads that need you and drafts replies for you to send.",
+      "does": [
+        "Reads new mail in Gmail, or any inbox over IMAP and SMTP.",
+        "Sorts it into needs a reply, read later, receipts and newsletters, and tells you what matters.",
+        "Drafts replies using the thread and what it knows about the people in it.",
+        "Sends a reply only after you approve it, or saves it as a draft."
+      ],
+      "you": {
+        "title": "What you approve",
+        "items": [
+          "Every email Vixi sends as you, unless you allow a type of reply ahead of time.",
+          "Deleting, archiving in bulk and unsubscribing.",
+          "Which accounts and folders Vixi can read."
+        ]
+      },
+      "steps": [
+        { "title": "Connect your email", "body": "Sign in with Google for Gmail, or add any IMAP account." },
+        { "title": "Ask for a pass", "body": "“What needs me today?” or set a morning summary on a schedule." },
+        { "title": "Read the drafts", "body": "Edit a draft in chat, or ask Vixi to change the tone." },
+        { "title": "Send or save", "body": "Approve to send, or keep it in your drafts folder." }
+      ],
+      "prompts": [
+        "Hey Vixi, go through today's email and draft replies to anything urgent.",
+        "Hey Vixi, find the invoice from the landlord last month and forward it to me.",
+        "Hey Vixi, every morning at 8, send me a summary of new email that needs a reply."
+      ],
+      "apps": [
+        { "name": "Gmail", "note": "Google Workspace", "icon": "mail" },
+        { "name": "Any IMAP inbox", "note": "Outlook, iCloud, Fastmail", "icon": "mail" },
+        { "name": "Google Drive", "note": "Attachments", "icon": "folder" }
+      ],
+      "safety": {
+        "title": "Nothing goes out without you.",
+        "body": "Sending as you is an approval step by default. Vixi shows you the full message and the recipients first."
+      },
+      "faqs": [
+        { "q": "Does Vixi send email on its own?", "a": "Not by default. Every send waits for your approval. You can allow specific cases later, such as replies to a scheduling thread." },
+        { "q": "Which email accounts work?", "a": "Gmail through your Google account, and any provider that offers IMAP and SMTP, such as Outlook, iCloud Mail or Fastmail." },
+        { "q": "Can it learn how I write?", "a": "Yes. Tell Vixi your preferences, or ask it to match past replies. It keeps those notes in memory, where you can edit them." }
+      ],
+      "meta": { "title": "Email", "description": "Vixi sorts your Gmail or IMAP inbox, drafts replies in your voice and sends only what you approve." }
+    },
+    "calendar": {
+      "title": "Calendar",
+      "short": "Finds a time and sends the invites.",
+      "headline": "Let Vixi plan your week.",
+      "subhead": "Vixi reads your Google Calendar, finds times that work, books focus blocks and sends invites after you confirm.",
+      "demoPrompt": "Find an hour with Priya and Dana next week and send the invite.",
+      "demoCaption": "Vixi checks everyone's free time, proposes slots, and sends the invite once you pick one.",
+      "does": [
+        "Reads your calendar and, where shared, the free and busy times of the people you name.",
+        "Proposes times that fit your working hours and the rules you've told it.",
+        "Creates the event with a title, notes and a video link, and sends the invites.",
+        "Moves or cancels events when you ask, and reminds you before they start."
+      ],
+      "you": {
+        "title": "What you approve",
+        "items": [
+          "Invites that go to other people.",
+          "Moving or cancelling meetings with other attendees.",
+          "Which calendars Vixi can read and change."
+        ]
+      },
+      "steps": [
+        { "title": "Connect Google Calendar", "body": "Sign in with Google. Pick the calendars Vixi can use." },
+        { "title": "Tell it your rules", "body": "“No meetings before 10. Keep Friday afternoons free.” Vixi remembers." },
+        { "title": "Ask for a time", "body": "Name the people and the length. Vixi proposes a few slots." },
+        { "title": "Confirm", "body": "Pick one and Vixi sends the invite." }
+      ],
+      "prompts": [
+        "Hey Vixi, find an hour with Priya and Dana next week and send the invite.",
+        "Hey Vixi, block two hours of focus time every morning this week.",
+        "Hey Vixi, what does my Thursday look like, and what can move?"
+      ],
+      "apps": [
+        { "name": "Google Calendar", "note": "Google Workspace", "icon": "calendar" },
+        { "name": "Gmail", "note": "Scheduling threads", "icon": "mail" },
+        { "name": "Slack", "note": "Reminders", "icon": "chat" }
+      ],
+      "safety": {
+        "title": "Other people's calendars stay polite.",
+        "body": "Vixi asks before it sends an invite or changes a meeting other people are in. Your own blocks it can manage freely, if you allow it."
+      },
+      "faqs": [
+        { "q": "Which calendars work?", "a": "Google Calendar today, through your Google account. Vixi can read any calendar you share with that account." },
+        { "q": "Can it schedule with people outside my company?", "a": "Yes. It proposes times by email or chat and sends the invite once they reply and you confirm." },
+        { "q": "Will it remember my preferences?", "a": "Yes. Working hours, meeting lengths and no-meeting days stay in Vixi's memory, where you can edit them." }
+      ],
+      "meta": { "title": "Calendar", "description": "Vixi reads your Google Calendar, finds times that work, books focus blocks and sends invites after you confirm." }
+    },
+    "slack": {
+      "title": "Slack",
+      "short": "Sums up threads and posts your replies.",
+      "headline": "Catch up on Slack in a minute.",
+      "subhead": "Add Vixi to your Slack workspace. It summarizes the channels you pick, answers when you mention it and drafts your replies.",
+      "demoPrompt": "What did I miss in #launch today?",
+      "demoCaption": "Vixi reads the channel, lists the decisions and open questions, and drafts your reply for you to post.",
+      "does": [
+        "Joins your Slack workspace as an app and reads only the channels you add it to.",
+        "Summarizes threads and channels: decisions, open questions and who's waiting on you.",
+        "Answers when someone mentions it, with the files, docs and memory it has.",
+        "Drafts your replies and posts them after you approve."
+      ],
+      "you": {
+        "title": "What you approve",
+        "items": [
+          "Messages Vixi posts for you.",
+          "Which channels and direct messages it can read.",
+          "Who in the workspace may talk to your Vixi."
+        ]
+      },
+      "steps": [
+        { "title": "Add Vixi to Slack", "body": "Install the app and invite it to the channels you want." },
+        { "title": "Ask for a summary", "body": "From Slack, the app or your phone: “What did I miss in #launch?”" },
+        { "title": "Read the draft", "body": "Vixi suggests a reply with the right context." },
+        { "title": "Post it", "body": "Approve, and Vixi posts it in the thread." }
+      ],
+      "prompts": [
+        "Hey Vixi, what did I miss in #launch today?",
+        "Hey Vixi, post a summary of this thread in #eng and tag the owners.",
+        "Hey Vixi, every Friday at 4, summarize #support for me."
+      ],
+      "apps": [
+        { "name": "Slack", "note": "Channels, threads, DMs", "icon": "chat" },
+        { "name": "Microsoft Teams", "note": "Chats and channels", "icon": "users" },
+        { "name": "Discord", "note": "Servers and DMs", "icon": "hash" }
+      ],
+      "safety": {
+        "title": "It reads only where you add it.",
+        "body": "Vixi sees the channels it's invited to and nothing else. Posting as you waits for your approval."
+      },
+      "faqs": [
+        { "q": "Does it need admin access?", "a": "Installing a Slack app may need a workspace admin. After that, Vixi only reads channels it's added to." },
+        { "q": "Can teammates use my Vixi?", "a": "Only people you allow. By default your Vixi answers you alone." },
+        { "q": "Does it work with Teams or Discord?", "a": "Yes. Vixi also connects to Microsoft Teams, Discord, Telegram, WhatsApp, Signal and more." }
+      ],
+      "meta": { "title": "Slack", "description": "Vixi summarizes the Slack channels you pick, answers mentions and drafts replies it posts after you approve." }
+    },
+    "travel": {
+      "title": "Travel",
+      "short": "Researches trips and builds the itinerary.",
+      "headline": "Plan the whole trip with Vixi.",
+      "subhead": "Vixi searches flights and hotels on the web, compares them against your preferences, maps the plan and puts it in your calendar. Booking for you is coming soon.",
+      "demoPrompt": "Find me a flight to Boston on Thursday, aisle seat, back Sunday night.",
+      "demoCaption": "Vixi compares options on the web, picks the best fit and builds the itinerary. You book with the link it gives you.",
+      "does": [
+        "Searches flights, trains and hotels in a real browser and compares price, times and stops.",
+        "Applies what it knows about you: aisle seats, no red-eyes, a budget.",
+        "Builds a day-by-day itinerary with maps, travel times and opening hours.",
+        "Adds the plan to your calendar and reminds you before you leave."
+      ],
+      "you": {
+        "title": "What you approve",
+        "items": [
+          "You book and pay yourself, through the links Vixi finds. Booking for you is coming soon.",
+          "Calendar events it adds for the trip.",
+          "Anything it sends to people you travel with."
+        ]
+      },
+      "steps": [
+        { "title": "Tell it the trip", "body": "Where, when and who. Add your usual preferences once." },
+        { "title": "Let it compare", "body": "Vixi checks options on the web and shows the best few." },
+        { "title": "Pick and book", "body": "Open the booking link Vixi gives you." },
+        { "title": "Get the plan", "body": "Vixi adds the itinerary to your calendar and shares it if you ask." }
+      ],
+      "prompts": [
+        "Hey Vixi, find me a flight to Boston on Thursday, aisle seat, back Sunday night.",
+        "Hey Vixi, plan three days in Lisbon with good coffee and no tourist traps.",
+        "Hey Vixi, compare hotels near the conference under $250 a night."
+      ],
+      "apps": [
+        { "name": "Web browser", "note": "Flights, hotels, reviews", "icon": "globe" },
+        { "name": "Maps", "note": "Routes and places", "icon": "map" },
+        { "name": "Google Calendar", "note": "Itinerary", "icon": "calendar" }
+      ],
+      "safety": {
+        "title": "You stay in charge of the money.",
+        "body": "Vixi researches and plans. It doesn't pay for anything today. When booking arrives, every payment will need your approval."
+      },
+      "faqs": [
+        { "q": "Can Vixi book the flight for me?", "a": "Not yet. Today it finds and compares options and gives you the booking link. Booking with your approval is coming soon." },
+        { "q": "Where does it search?", "a": "On the public web, in a real browser, the same sites you'd use yourself." },
+        { "q": "Will it remember my preferences?", "a": "Yes. Seats, airlines, budget and loyalty numbers you tell it stay in memory, where you can edit them." }
+      ],
+      "meta": { "title": "Travel", "description": "Vixi researches flights and hotels, compares them with your preferences and builds the itinerary. Booking is coming soon." }
+    },
+    "payments": {
+      "title": "Payments",
+      "short": "Pays only with your OK, within your limits.",
+      "headline": "Payments, with your approval.",
+      "subhead": "Coming soon. Vixi will pay for things you ask for, only after you approve each payment on your device and only within the limits you set.",
+      "demoPrompt": "Pay the electricity bill that came in today.",
+      "demoCaption": "A preview of the planned flow: Vixi prepares the payment, you approve it on your phone, and it stays inside your limit.",
+      "does": [
+        "Prepares the payment with the amount, the payee and why.",
+        "Checks it against the spending limits you set.",
+        "Sends an approval to your phone, where you confirm with Face ID or your fingerprint.",
+        "Pays and keeps a record you can look up later."
+      ],
+      "you": {
+        "title": "What you'll approve",
+        "items": [
+          "Every payment, on your own device.",
+          "Your monthly and per-payment limits.",
+          "Which cards and accounts Vixi may use."
+        ]
+      },
+      "steps": [
+        { "title": "Add a payment method", "body": "Planned: a card or account, stored by the payment provider." },
+        { "title": "Set your limits", "body": "Per payment and per month." },
+        { "title": "Ask Vixi to pay", "body": "“Pay the electricity bill.”" },
+        { "title": "Approve on your phone", "body": "Confirm, and Vixi pays." }
+      ],
+      "prompts": [
+        "Hey Vixi, pay the electricity bill that came in today.",
+        "Hey Vixi, renew my domain if it's under $20.",
+        "Hey Vixi, what did you pay for this month?"
+      ],
+      "apps": [
+        { "name": "Cards", "note": "Coming soon", "icon": "card" },
+        { "name": "Mobile app", "note": "Approvals", "icon": "phone" }
+      ],
+      "safety": {
+        "title": "No approval, no payment.",
+        "body": "When payments ship, Vixi will never pay without your approval on your device, and never past your limits."
+      },
+      "faqs": [
+        { "q": "Can Vixi pay for things today?", "a": "No. Payments are coming soon. Today Vixi can find bills and prepare the details, and you pay yourself." },
+        { "q": "How will approvals work?", "a": "Each payment will send an approval to your phone. Nothing is paid until you confirm it there." },
+        { "q": "Will Vixi see my card number?", "a": "The plan is no: card details stay with the payment provider, and Vixi only gets a payment it can use within your limits." }
+      ],
+      "meta": { "title": "Payments (coming soon)", "description": "Coming soon: Vixi pays only after you approve each payment on your device, within limits you set." }
+    },
+    "github": {
+      "title": "GitHub",
+      "short": "Triages issues and reviews pull requests.",
+      "headline": "Keep your repos moving with Vixi.",
+      "subhead": "Vixi works in GitHub with your token: it labels and answers issues, reviews pull requests and keeps your release notes current.",
+      "demoPrompt": "Review Priya's open PR and leave comments.",
+      "demoCaption": "Vixi reads the diff and the checks, leaves review comments and tells you what needs your call.",
+      "does": [
+        "Reads issues and pull requests in the repos you connect.",
+        "Labels and triages new issues, finds duplicates and asks for missing details.",
+        "Reviews pull requests: reads the diff and the checks, and drafts comments.",
+        "Writes release notes from merged PRs and opens issues you ask for."
+      ],
+      "you": {
+        "title": "What you approve",
+        "items": [
+          "Review comments and issue replies posted under your name.",
+          "Approving, merging or closing pull requests.",
+          "Which repos and organizations Vixi can reach."
+        ]
+      },
+      "steps": [
+        { "title": "Connect GitHub", "body": "Add a token with the scopes you choose." },
+        { "title": "Pick the repos", "body": "Vixi only works where the token allows." },
+        { "title": "Ask for a review", "body": "“Review Priya's open PR.”" },
+        { "title": "Post or edit", "body": "Approve the comments, or ask for changes first." }
+      ],
+      "prompts": [
+        "Hey Vixi, review Priya's open PR and leave comments.",
+        "Hey Vixi, label this week's new issues and close the duplicates.",
+        "Hey Vixi, write release notes from everything merged since v1.4."
+      ],
+      "apps": [
+        { "name": "GitHub", "note": "Issues, PRs, Actions", "icon": "branch" },
+        { "name": "Claude Code", "note": "For fixes", "icon": "asterisk" },
+        { "name": "Slack", "note": "Notifications", "icon": "chat" }
+      ],
+      "safety": {
+        "title": "Your token, your scopes.",
+        "body": "Vixi can only do what the token you give it allows. Anything posted as you waits for your approval."
+      },
+      "faqs": [
+        { "q": "Does it work with private repos?", "a": "Yes, if your token can read them." },
+        { "q": "Can it fix the issues it finds?", "a": "Yes. Ask it to, and it hands the work to Claude Code or Codex and opens a pull request." },
+        { "q": "Does it work with GitLab?", "a": "Not as a built-in connection today. Vixi can still use git and the terminal on your computer for any host." }
+      ],
+      "meta": { "title": "GitHub", "description": "Vixi triages issues, reviews pull requests and writes release notes in the GitHub repos you connect." }
+    },
+    "memory": {
+      "title": "Memory",
+      "short": "Remembers you, on every device.",
+      "headline": "Tell Vixi once. It remembers.",
+      "subhead": "Vixi keeps notes about your people, preferences and projects, uses them in every chat on every device, and lets you see, edit or delete each one.",
+      "demoPrompt": "Plan Mom's birthday dinner.",
+      "demoCaption": "Vixi uses what it remembers (Mom loves Italian, no shellfish, last year's place) and shows which notes it used.",
+      "does": [
+        "Saves what you tell it to remember, and the preferences it notices, as short notes.",
+        "Finds the right notes when a task needs them, in any chat and on any device.",
+        "Shows which notes it used, so you know why it chose something.",
+        "Updates or forgets a note the moment you ask."
+      ],
+      "you": {
+        "title": "What you control",
+        "items": [
+          "Every note is visible and editable. Delete one, or wipe them all.",
+          "What Vixi may save on its own, or only when you say “remember”.",
+          "Your memory stays on your Vixi: your Cloud or your own server."
+        ]
+      },
+      "steps": [
+        { "title": "Talk normally", "body": "“I'm allergic to nuts.” Vixi saves it." },
+        { "title": "Use it anywhere", "body": "Weeks later, on another device, Vixi still knows." },
+        { "title": "See what it knows", "body": "Ask “What do you remember about me?” or open memory in the app." },
+        { "title": "Edit or delete", "body": "Change a note or remove it any time." }
+      ],
+      "prompts": [
+        "Hey Vixi, remember that Dana hates loud restaurants.",
+        "Hey Vixi, what do you remember about my sister?",
+        "Hey Vixi, forget everything about the old project."
+      ],
+      "apps": [
+        { "name": "Every chat", "note": "Desktop, mobile, web", "icon": "chat" },
+        { "name": "Messaging apps", "note": "Telegram, WhatsApp, Slack", "icon": "send" },
+        { "name": "Files", "note": "Notes and documents", "icon": "file" }
+      ],
+      "safety": {
+        "title": "You can see everything it knows.",
+        "body": "Memory is a list you can read, edit and delete. It lives on your own Vixi and is never used to train models."
+      },
+      "faqs": [
+        { "q": "What does Vixi remember?", "a": "What you ask it to, and preferences it notices while working with you. Each one is a short note you can read." },
+        { "q": "How do I delete a memory?", "a": "Ask Vixi to forget it, or delete it from the memory list in the app. You can also clear everything." },
+        { "q": "Is my memory shared across devices?", "a": "Yes. Desktop, mobile and web all talk to the same Vixi, so they share one memory." }
+      ],
+      "meta": { "title": "Memory", "description": "Vixi remembers your people, preferences and projects on every device, and you can see, edit or delete every note." }
+    },
+    "devices": {
+      "title": "All your devices",
+      "short": "Desktop, mobile, web and your own Cloud.",
+      "headline": "One Vixi on all your devices.",
+      "subhead": "Use Vixi on macOS, Windows, Linux, iPhone, Android and the web. Ask from your phone; Vixi runs on your Cloud or your own computer.",
+      "demoPrompt": "I'm at the airport and my boarding pass is on my Mac at home.",
+      "demoCaption": "You ask from your phone. Vixi finds the file on your computer and sends it back to you.",
+      "does": [
+        "Keeps one conversation history and one memory across every device.",
+        "Runs on your Vixi Cloud, always on, or on your own computer or server.",
+        "Uses your computer's files, terminal and browser through the desktop app, when you allow it.",
+        "Sends a notification to your phone when a long task is done or needs you."
+      ],
+      "you": {
+        "title": "What you approve",
+        "items": [
+          "Which folders and apps on your computer Vixi can use.",
+          "Risky commands, before they run.",
+          "Which devices are signed in to your Vixi."
+        ]
+      },
+      "steps": [
+        { "title": "Get the apps", "body": "Download for your computer and phone, or open the web app." },
+        { "title": "Sign in everywhere", "body": "Each device connects to the same Vixi." },
+        { "title": "Allow your computer", "body": "Pick the folders and tools Vixi may use." },
+        { "title": "Ask from anywhere", "body": "Start on one device, finish on another." }
+      ],
+      "prompts": [
+        "Hey Vixi, send my boarding pass from my Mac to my phone.",
+        "Hey Vixi, start the backup on my desktop and tell me when it's done.",
+        "Hey Vixi, open the report I was writing on my laptop."
+      ],
+      "apps": [
+        { "name": "Mac, Windows, Linux", "note": "Desktop apps", "icon": "laptop" },
+        { "name": "iPhone and Android", "note": "Mobile apps", "icon": "phone" },
+        { "name": "Web app", "note": "Any modern browser", "icon": "globe" },
+        { "name": "Vixi Cloud", "note": "Always on", "icon": "cloud" }
+      ],
+      "safety": {
+        "title": "Your computer, your rules.",
+        "body": "Vixi uses only the folders and tools you allow, and asks before running anything risky."
+      },
+      "faqs": [
+        { "q": "Do I need the cloud?", "a": "No. You can run Vixi on your own computer or server. Vixi Cloud keeps it on when your computer is off." },
+        { "q": "Does my phone talk to my computer directly?", "a": "Your phone talks to your Vixi. When your computer's desktop app is connected, Vixi can use it for you." },
+        { "q": "Which systems are supported?", "a": "macOS, Windows and Linux on the desktop, iOS and Android on the phone, and any modern browser." }
+      ],
+      "meta": { "title": "All your devices", "description": "Vixi runs on macOS, Windows, Linux, iPhone, Android and the web, with one memory and history across all of them." }
+    },
+    "shopping": {
+      "title": "Shopping",
+      "short": "Compares prices and watches for deals.",
+      "headline": "Shop smarter with Vixi.",
+      "subhead": "Vixi compares products and prices across stores, reads the reviews, and watches prices for you. Checkout for you is coming soon.",
+      "demoPrompt": "Find the best price on these headphones and tell me if it drops.",
+      "demoCaption": "Vixi checks several stores, compares the total price and sets a price watch. You buy with the link it gives you.",
+      "does": [
+        "Searches stores in a real browser and compares price, shipping and delivery dates.",
+        "Reads reviews and spec sheets and sums up the trade-offs.",
+        "Watches a product on a schedule and tells you when the price drops.",
+        "Gives you the link to buy. Checkout for you is coming soon."
+      ],
+      "you": {
+        "title": "What you approve",
+        "items": [
+          "You buy yourself, through the link Vixi finds. Checkout for you is coming soon.",
+          "How often Vixi checks prices.",
+          "Your budget and the stores you prefer."
+        ]
+      },
+      "steps": [
+        { "title": "Say what you want", "body": "A product, a link, or just a need and a budget." },
+        { "title": "Let it compare", "body": "Vixi checks stores and reviews." },
+        { "title": "Set a watch", "body": "“Tell me if it drops under $250.”" },
+        { "title": "Buy when ready", "body": "Open the store link Vixi gives you." }
+      ],
+      "prompts": [
+        "Hey Vixi, find the best price on these headphones and tell me if it drops.",
+        "Hey Vixi, compare the three best robot vacuums under $400.",
+        "Hey Vixi, check every morning whether the jacket is back in my size."
+      ],
+      "apps": [
+        { "name": "Web browser", "note": "Stores and reviews", "icon": "globe" },
+        { "name": "Schedules", "note": "Price watches", "icon": "clock" },
+        { "name": "Checkout", "note": "Coming soon", "icon": "bag" }
+      ],
+      "safety": {
+        "title": "It doesn't spend your money.",
+        "body": "Vixi researches and watches prices. It doesn't buy anything today. When checkout arrives, every purchase will need your approval."
+      },
+      "faqs": [
+        { "q": "Can Vixi buy things for me?", "a": "Not yet. Today it finds the best option and gives you the link. Checkout with your approval is coming soon." },
+        { "q": "How do price watches work?", "a": "Vixi checks the product on a schedule you set and messages you when the price or stock changes." },
+        { "q": "Which stores does it check?", "a": "Any store on the public web. Tell it your favorites and it starts there." }
+      ],
+      "meta": { "title": "Shopping", "description": "Vixi compares prices and reviews across stores and watches for price drops. Checkout is coming soon." }
+    }
+  }
+}

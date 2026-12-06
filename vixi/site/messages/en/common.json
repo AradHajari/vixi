@@ -1,0 +1,216 @@
+{
+  "meta": {
+    "title": "Vixi AI · Your personal AI agent",
+    "description": "Vixi is a personal AI agent from Vixi AI. It works in your email, calendar, chats, code tools and computer, does tasks for you, asks before anything risky and remembers what you tell it. Apps for macOS, Windows, Linux, iOS, Android and the web.",
+    "ogSubtitle": "Your personal AI agent for Mac, Windows, Linux, iPhone, Android and the web.",
+    "ogAlt": "Vixi AI: Say it once. Vixi handles the rest."
+  },
+  "skipToContent": "Skip to content",
+  "brand": {
+    "tagline": "Say it once. Vixi handles the rest.",
+    "oneLiner": "Vixi is a personal AI agent from Vixi AI. It works in your email, calendar, chats, code tools and computer, and does tasks for you. It asks before anything risky and remembers what you tell it."
+  },
+  "header": {
+    "home": "Vixi AI home",
+    "signIn": "Sign in",
+    "getVixi": "Get Vixi",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainNav": "Main",
+    "mobileNav": "Menu",
+    "darkMode": "Switch to dark mode",
+    "lightMode": "Switch to light mode",
+    "language": "Language: {name}",
+    "moreLanguages": "More languages are on the way."
+  },
+  "nav": {
+    "soon": "Soon",
+    "features": {
+      "label": "Features",
+      "overview": {
+        "label": "Explore Vixi"
+      },
+      "whatVixiDoes": "What Vixi does",
+      "getVixi": "Where it runs",
+      "tasks": {
+        "label": "Does tasks for you",
+        "line": "Email, calendar, research, code and files, start to finish."
+      },
+      "apps": {
+        "label": "Apps and devices",
+        "line": "One Vixi in your apps, chats and computers."
+      },
+      "memory": {
+        "label": "Memory",
+        "line": "Remembers what you tell it. You can see and edit it."
+      },
+      "approvals": {
+        "label": "Approvals",
+        "line": "Asks before it sends as you, deletes or spends."
+      },
+      "desktop": {
+        "label": "Mac, Windows and Linux"
+      },
+      "mobile": {
+        "label": "iPhone and Android"
+      },
+      "web": {
+        "label": "Web app"
+      },
+      "cloud": {
+        "label": "Vixi Cloud"
+      },
+      "selfHost": {
+        "label": "Self-host"
+      },
+      "feature": {
+        "title": "Watch Vixi fix a bug with your Claude Code",
+        "cta": "See the demo"
+      }
+    },
+    "useCases": {
+      "label": "Use cases",
+      "overview": {
+        "label": "All use cases",
+        "title": "Every use case",
+        "line": "A demo, the steps Vixi takes and what you approve."
+      },
+      "work": "Work",
+      "life": "Life",
+      "vixi": "Vixi"
+    },
+    "useCase": {
+      "coding": "Coding",
+      "email": "Email",
+      "calendar": "Calendar",
+      "slack": "Slack",
+      "travel": "Travel",
+      "payments": "Payments",
+      "github": "GitHub",
+      "memory": "Memory",
+      "devices": "All your devices",
+      "shopping": "Shopping"
+    },
+    "integrations": {
+      "label": "Integrations"
+    },
+    "security": {
+      "label": "Security"
+    },
+    "docs": {
+      "label": "Docs"
+    },
+    "pricing": {
+      "label": "Pricing"
+    },
+    "download": {
+      "label": "Download"
+    }
+  },
+  "footer": {
+    "blurb": "Vixi is a personal AI agent. It works across your apps and devices, remembers what you tell it, and asks before it sends as you, deletes or spends.",
+    "product": "Product",
+    "useCases": "Use cases",
+    "company": "Company",
+    "openSource": "Open source",
+    "help": "Help",
+    "links": {
+      "features": "Features",
+      "useCases": "Use cases",
+      "integrations": "Integrations",
+      "pricing": "Pricing",
+      "download": "Download",
+      "webApp": "Web app",
+      "allUseCases": "All use cases ›",
+      "about": "About",
+      "security": "Security",
+      "trust": "Trust",
+      "brand": "Brand and press",
+      "status": "Status",
+      "docs": "Docs",
+      "selfHost": "Self-host",
+      "github": "GitHub",
+      "gettingStarted": "Getting started",
+      "help": "Help",
+      "privacy": "Privacy",
+      "terms": "Terms"
+    },
+    "copyright": "© {year} Vixi AI. All rights reserved.",
+    "credit": "Built on the open-source <link>Hermes Agent</link> by Nous Research (MIT)."
+  },
+  "cta": {
+    "getVixi": "Get Vixi",
+    "download": "Download",
+    "seePricing": "See pricing",
+    "learnMore": "Learn more",
+    "comingSoon": "Coming soon"
+  },
+  "notFound": {
+    "title": "This page isn’t here.",
+    "lead": "The link may be old, or the page moved.",
+    "home": "Go home",
+    "docs": "Browse the docs"
+  },
+  "og": {
+    "pricing": {
+      "eyebrow": "Pricing",
+      "title": "Simple pricing.",
+      "subtitle": "Free apps with your own model key. Vixi Cloud from CA$14.99 a month."
+    },
+    "downloads": {
+      "eyebrow": "Download",
+      "title": "Get Vixi everywhere.",
+      "subtitle": "Mac, Windows, Linux, Android, the web, and your own server."
+    },
+    "use-cases": {
+      "eyebrow": "Use cases",
+      "title": "Hand Vixi a task.",
+      "subtitle": "Coding, email, calendar, Slack, GitHub, memory and more."
+    },
+    "integrations": {
+      "eyebrow": "Integrations",
+      "title": "Works with your apps.",
+      "subtitle": "Chats, email, calendars, files, code tools and your computer."
+    },
+    "security": {
+      "eyebrow": "Security",
+      "title": "You stay in control.",
+      "subtitle": "Vixi asks before it sends as you or deletes anything. You choose the approval mode."
+    },
+    "trust": {
+      "eyebrow": "Trust",
+      "title": "How Vixi Cloud handles your data.",
+      "subtitle": "Where it runs, who processes it, and how to reach us."
+    },
+    "about": {
+      "eyebrow": "About",
+      "title": "About Vixi AI.",
+      "subtitle": "A personal AI agent, built on the open-source Hermes Agent."
+    },
+    "brand": {
+      "eyebrow": "Brand",
+      "title": "Vixi brand assets.",
+      "subtitle": "Logo, mascot, colors and type."
+    },
+    "status": {
+      "eyebrow": "Status",
+      "title": "Vixi status.",
+      "subtitle": "Check whether the Vixi services are reachable from your browser."
+    },
+    "docs": {
+      "eyebrow": "Docs",
+      "title": "Vixi docs.",
+      "subtitle": "Get started, desktop, mobile, Vixi Cloud, self-host, privacy and security."
+    },
+    "privacy": {
+      "eyebrow": "Legal",
+      "title": "Privacy policy.",
+      "subtitle": "What we collect, why, and the choices you have."
+    },
+    "terms": {
+      "eyebrow": "Legal",
+      "title": "Terms of service.",
+      "subtitle": "The rules for using Vixi and Vixi Cloud."
+    }
+  }
+}

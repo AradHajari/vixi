@@ -1,0 +1,18 @@
+{
+  "$comment": "Permanent redirects. Served by nginx.conf (keep in sync: e2e/redirects.spec.ts checks) and by scripts/serve.mjs; /help, /support, /signin and /signup also have meta-refresh pages for static hosts.",
+  "/help": "/docs",
+  "/support": "/docs",
+  "/signin": "https://app.tavix.dev",
+  "/signup": "https://app.tavix.dev",
+  "/login": "https://app.tavix.dev",
+  "/download": "/downloads",
+  "/docs/quickstart": "/docs/getting-started",
+  "/docs/self-hosting": "/docs/self-host",
+  "/docs/downloads": "/docs/desktop",
+  "/docs/privacy": "/docs/privacy-security",
+  "/docs/security": "/docs/privacy-security",
+  "/enterprise": "/pricing",
+  "/teams": "/pricing",
+  "/education": "/",
+  "/delete-account": "/docs/cloud"
+}

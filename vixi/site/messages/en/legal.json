@@ -1,0 +1,250 @@
+{
+  "ui": {
+    "updated": "Updated {date}",
+    "contents": "Contents"
+  },
+  "privacy": {
+    "meta": {
+      "title": "Privacy policy",
+      "description": "How Vixi AI handles your data across the desktop, mobile and web apps and Vixi Cloud: what we collect, who processes it, and how to delete it."
+    },
+    "title": "Privacy policy",
+    "updated": "December 5, 2026",
+    "lede": "Vixi AI (“we”, “us”) makes Vixi, a personal AI agent with desktop, mobile and web apps. This policy covers this website, the Vixi apps and Vixi Cloud, where we run a private Vixi for each person. It says what we collect, why, who else processes it, and the choices you have.",
+    "sections": [
+      {
+        "id": "scope",
+        "title": "Who this covers",
+        "paragraphs": [
+          "Vixi is built on [Hermes Agent]({upstreamUrl}), open-source software by Nous Research released under the MIT license. Our own code is public on [GitHub]({repoUrl}). Nous Research is not part of this policy and does not receive your data from us.",
+          "**If you use Vixi Cloud,** we run your Vixi and this policy applies to the data in it.",
+          "**If you run Vixi on your own computer or server,** your Vixi and its data stay with you, and we don't receive them. Only the parts of this policy about this website, app downloads and your Vixi account (if you have one) apply. The model providers you configure process requests under their own terms."
+        ]
+      },
+      {
+        "id": "collect",
+        "title": "What we collect",
+        "items": [
+          "**Account data:** your name, email address, sign-in method (password hash, passkey, Google or Apple), never the password itself.",
+          "**Your Vixi data (Vixi Cloud):** chats, memory, files you upload or Vixi creates, schedules, settings and connections, stored inside your private instance.",
+          "**Connection tokens and API keys:** stored in your Vixi's configuration on your instance, to reach the services you connect.",
+          "**Billing data:** your plan, subscription status and Stripe references (see Plans and billing).",
+          "**Usage data:** how many model tokens and requests your Vixi uses, never the content of your conversations, to apply your plan's allowance and protect the service.",
+          "**Operational data:** instance status, error logs and basic request logs, used to run and secure the service.",
+          "**Support messages:** what you send us when you ask for help."
+        ]
+      },
+      {
+        "id": "use",
+        "title": "How we use it",
+        "paragraphs": [
+          "To provide the service you ask for: run your Vixi, carry out your requests, keep your apps in sync, send the notifications you turn on, bill your plan, prevent abuse, answer support and fix problems.",
+          "We don't sell your data, we don't use it for advertising, and we don't use your conversations to train AI models. This website and the apps include no third-party advertising or tracking tools."
+        ]
+      },
+      {
+        "id": "device",
+        "title": "Device features",
+        "paragraphs": [
+          "The apps ask for a device permission only when you use the feature that needs it, and you can turn any of them off in your device settings.",
+          "**Microphone.** Used only while you're talking to Vixi. Your speech is turned into text and sent to your Vixi.",
+          "**Notifications.** Used to tell you when a task finishes or Vixi is waiting for your approval.",
+          "**Camera, photos and files.** Only what you pick or share to Vixi is sent to it.",
+          "**Computer use (desktop app).** If you allow it, Vixi can see and operate apps on your computer. To do that, it reads what's on screen in those apps and may take screenshots, which go to your Vixi and the model provider so it can decide the next step. You can stop it at any time.",
+          "**Biometrics.** If you turn on Face ID, Touch ID or fingerprint for approvals, the check happens on your device. We never receive your biometrics."
+        ]
+      },
+      {
+        "id": "models",
+        "title": "AI model providers",
+        "paragraphs": [
+          "To answer you, Vixi sends the parts of your conversation a request needs, plus anything you asked it to use (a file, a web page, a screenshot), to a model provider.",
+          "On Vixi Cloud, these requests go through our model proxy, which forwards them to the provider and records token counts for your allowance, not the content. If you connect your own Claude Code or Codex subscription, or bring your own API key, those requests go to that provider under your account and its terms.",
+          "AI answers can be wrong, out of date or unsuitable. Don't rely on them for medical, legal, financial or safety decisions."
+        ]
+      },
+      {
+        "id": "sharing",
+        "title": "Who else processes your data",
+        "items": [
+          "**Cloud hosting:** Hetzner Online GmbH runs our servers and your Vixi Cloud instance.",
+          "**Backup storage:** Cloudflare stores encrypted backups of Vixi Cloud instances (R2).",
+          "**AI model providers:** as described above.",
+          "**Stripe:** subscriptions and payments for paid plans.",
+          "**Apple and Google:** app distribution, push notifications, and sign-in if you choose them.",
+          "**Services you connect** (for example Gmail, Google Calendar, Slack, Telegram or GitHub): Vixi sends them what you ask it to, under their terms.",
+          "**Authorities,** only where the law requires it."
+        ]
+      },
+      {
+        "id": "billing",
+        "title": "Plans and billing",
+        "paragraphs": [
+          "Paid plans are billed by Stripe. You enter card details only in Stripe's secure forms; they go straight to Stripe and never reach our servers, your Vixi or the AI model. We keep your plan, your subscription's status and dates, Stripe references for your customer, subscription and invoices, and invoice amounts, so we can show your plan and invoices and apply what it includes. Stripe processes this data under its own privacy policy, including for fraud prevention.",
+          "**Payments by Vixi.** Vixi can't make purchases or payments for you today. If we add that, we'll update this policy before it's available."
+        ]
+      },
+      {
+        "id": "retention",
+        "title": "Retention and deletion",
+        "paragraphs": [
+          "Your account data and your Vixi Cloud instance are kept while your account is active. Usage records and operational logs are kept only as long as we need them to run, bill and secure the service, and instance backups for up to 30 days. Billing records are kept as long as tax and accounting law requires (six years in Canada). You can delete chats, files, memories and connections at any time in the app.",
+          "**To delete your account,** go to [app.tavix.dev]({appUrl}) or email [{supportEmail}](mailto:{supportEmail}) from your account email. We then erase your instance, its files and its backups within 30 days, and cancel any paid plan so it doesn't renew. We keep billing records as described above.",
+          "Data on your own devices, or on a server you host, is yours to delete. Uninstalling an app removes its local data."
+        ]
+      },
+      {
+        "id": "security",
+        "title": "Security",
+        "paragraphs": [
+          "Each Vixi Cloud instance is isolated from the others and only accepts your account. Traffic is encrypted in transit and backups are encrypted at rest. No system is perfectly secure. If you find a problem, email [{securityEmail}](mailto:{securityEmail})."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "Your rights",
+        "paragraphs": [
+          "Depending on where you live (for example under GDPR or PIPEDA) you may have the right to access, correct, export or delete your data, and to object to some processing. You can download your data and delete your account at [app.tavix.dev]({appUrl}). For anything else, email [{privacyEmail}](mailto:{privacyEmail}). We may need to confirm it's you, and we answer within 30 days."
+        ]
+      },
+      {
+        "id": "children",
+        "title": "Children",
+        "paragraphs": [
+          "Vixi is for people 16 and older. We don't knowingly collect personal data from anyone younger. If you believe a child has an account, email [{privacyEmail}](mailto:{privacyEmail}) and we'll delete it."
+        ]
+      },
+      {
+        "id": "changes",
+        "title": "Changes",
+        "paragraphs": [
+          "We'll post updates here and tell you in the app or by email before material changes take effect."
+        ]
+      },
+      {
+        "id": "contact",
+        "title": "Contact",
+        "paragraphs": [
+          "Questions, requests or complaints about privacy: [{privacyEmail}](mailto:{privacyEmail}). Anything else: [{supportEmail}](mailto:{supportEmail})."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "meta": {
+      "title": "Terms of service",
+      "description": "The terms for using Vixi and Vixi Cloud: your account, what Vixi does for you, acceptable use, plans, billing, cancellation and the open-source license."
+    },
+    "title": "Terms of service",
+    "updated": "December 5, 2026",
+    "lede": "These terms govern your use of Vixi, its apps and Vixi Cloud, provided by Vixi AI. By creating an account or using Vixi Cloud you agree to them.",
+    "sections": [
+      {
+        "id": "service",
+        "title": "1. The service",
+        "paragraphs": [
+          "Vixi is a personal AI agent with desktop, mobile and web apps. Vixi Cloud is our hosted service, where we run a private Vixi for each account.",
+          "Features may change, break or be removed, and the service may be unavailable at times. It's provided “as is”, without warranties of any kind, to the extent the law allows."
+        ]
+      },
+      {
+        "id": "open-source",
+        "title": "2. Open-source software",
+        "paragraphs": [
+          "Vixi is built on [Hermes Agent]({upstreamUrl}) by Nous Research, released under the MIT license, and our code is public on [GitHub]({repoUrl}). Your use of that source code is governed by its license, not these terms. These terms cover Vixi Cloud, your Vixi account and the apps we distribute.",
+          "If you run Vixi yourself, you're responsible for your installation, your data and the model providers you configure."
+        ]
+      },
+      {
+        "id": "account",
+        "title": "3. Your account",
+        "paragraphs": [
+          "You must be at least 16 and give accurate information. You're responsible for activity on your account and the devices you sign in on. Keep your sign-in methods secure and tell us at [{supportEmail}](mailto:{supportEmail}) if you think someone else has access."
+        ]
+      },
+      {
+        "id": "acts",
+        "title": "4. Vixi acts for you",
+        "paragraphs": [
+          "Vixi takes actions you ask for: in the accounts and chats you connect, on the web, and on your computer if you allow it. You remain responsible for those actions. Approval modes (Manual, Smart and Off) let you decide when Vixi must ask before a risky step."
+        ]
+      },
+      {
+        "id": "ai",
+        "title": "5. AI-generated content",
+        "paragraphs": [
+          "Vixi's answers are produced by AI models. They can be wrong, incomplete, out of date or offensive, and they aren't professional advice (medical, legal, financial or otherwise). Check anything important before you rely on it, and check what Vixi is about to do before you approve it. You're responsible for how you use the output.",
+          "To report an answer that is harmful, unsafe or wrong, email [{supportEmail}](mailto:{supportEmail}). We may remove content, limit features or suspend accounts in response."
+        ]
+      },
+      {
+        "id": "payments",
+        "title": "6. Purchases by Vixi",
+        "paragraphs": [
+          "Vixi can't make purchases or payments for you today. If we add that, we'll update these terms before it's available."
+        ]
+      },
+      {
+        "id": "use",
+        "title": "7. Acceptable use",
+        "paragraphs": [
+          "Don't use Vixi to break the law, harm others, harass or threaten anyone, create or share sexual content involving minors, make weapons or malware, deceive people about who or what is acting, send spam, infringe rights, attack systems, or evade the terms of the services you connect. Don't try to get around the AI models' safety systems or resell access to Vixi Cloud. Only let Vixi operate a computer, browser or account you're allowed to use. We may suspend or end accounts that break these rules."
+        ]
+      },
+      {
+        "id": "third-party",
+        "title": "8. Third-party services",
+        "paragraphs": [
+          "Connections (for example Google, Slack, Telegram, GitHub, Claude Code or Codex) are governed by those providers' terms. You're responsible for following them, including any limits on using your subscription in an automated assistant."
+        ]
+      },
+      {
+        "id": "content",
+        "title": "9. Your content",
+        "paragraphs": [
+          "You own your content. You give us the limited permission needed to store and process it, and to send it to the model providers and services you use through Vixi, only to run the service for you."
+        ]
+      },
+      {
+        "id": "fees",
+        "title": "10. Plans and billing",
+        "paragraphs": [
+          "**Plans.** Vixi Cloud has a free plan and paid plans, billed monthly or yearly through our payment processor, Stripe, plus any applicable taxes. Current prices and what each plan includes are on the [Pricing](/pricing) page.",
+          "**Model usage.** Paid plans include a monthly allowance of model usage through our model proxy. Usage you bill to your own Claude Code, Codex or API account is between you and that provider.",
+          "**Automatic renewal.** Paid plans renew automatically at the end of each billing period until you cancel. By starting a paid plan you authorize us, through Stripe, to charge your payment method for each period.",
+          "**Cancelling.** You can cancel any time at [app.tavix.dev]({appUrl}). Your plan stays active until the end of the period you paid for, with no further charges. Afterwards your account moves to the free plan.",
+          "**Refunds.** Fees are billed in advance and are non-refundable, except where the law requires otherwise. If we end a paid plan for a reason other than your breach of these terms, we refund the unused part.",
+          "**Price changes.** We'll tell you at least 30 days before a price change for your plan. It applies from your next renewal, and you can cancel before then."
+        ]
+      },
+      {
+        "id": "liability",
+        "title": "11. Liability",
+        "paragraphs": [
+          "To the extent the law allows, our total liability for any claim relating to Vixi is limited to the greater of CA$100 or the fees you paid us in the 12 months before the claim, and we're not liable for indirect or consequential losses."
+        ]
+      },
+      {
+        "id": "ending",
+        "title": "12. Ending",
+        "paragraphs": [
+          "You can delete your account at any time at [app.tavix.dev]({appUrl}), or by emailing [{supportEmail}](mailto:{supportEmail}) from your account email. Deleting also cancels any paid plan. What we keep after deletion is described in the [Privacy policy](/privacy). We may stop offering Vixi Cloud or end your access with reasonable notice, and will let you export your data where possible."
+        ]
+      },
+      {
+        "id": "changes",
+        "title": "13. Changes",
+        "paragraphs": [
+          "We may update these terms. We'll tell you in the app or by email before material changes apply."
+        ]
+      },
+      {
+        "id": "contact",
+        "title": "14. Contact",
+        "paragraphs": [
+          "Questions about these terms: [{supportEmail}](mailto:{supportEmail})."
+        ]
+      }
+    ]
+  }
+}
