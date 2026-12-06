@@ -46,3 +46,19 @@ services:
   provisioner:
     environment:
       VIXI_AGENT_CA_BUNDLE_HOST_PATH: ${VIXI_AGENT_CA_BUNDLE_HOST_PATH:?run scripts/dev-ca.sh first}
+
+  # *.localhost names resolve to the container itself, so every check connects to Traefik on the edge
+  # network (keeping the name for TLS and routing) and trusts the dev CA. No site on localhost: the
+  # checks are the accounts app and the model proxy. Alerts: ./dev-monitor/alerts.env (git-ignored;
+  # the e2e test writes it), the same format as production's /etc/hermes/alerts.env.
+  monitor:
+    environment:
+      MONITOR_CHECKS: ${MONITOR_CHECKS:-app=https://app.localhost:8443/api/health,models=https://models.localhost:8443/v1/models=401}
+      MONITOR_INTERVAL_S: ${MONITOR_INTERVAL_S:-15}
+      MONITOR_CERT_INTERVAL_S: "60"
+      MONITOR_RESOLVE_VIA: traefik
+      NODE_EXTRA_CA_CERTS: /certs/ca.pem
+      ALERTS_ENV: /alerts/alerts.env
+    volumes:
+      - ./dev-ca/ca.pem:/certs/ca.pem:ro
+      - ./dev-monitor:/alerts:ro

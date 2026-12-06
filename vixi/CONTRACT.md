@@ -11,6 +11,7 @@ Every Vixi piece builds against this file. If you change an interface, change it
 | `<slug>.agents.tavix.dev` | One agent container per user, via the edge | Upstream gateway with the webapp enabled. Its UI is the Vixi web app |
 | `models.tavix.dev` | `vixi/cloud` LiteLLM | Public OpenAI-compatible endpoint (`/v1`), virtual keys only; the master key is never exposed. Cloud agents use the internal address |
 | internal only | `vixi/cloud` LiteLLM | The same proxy on the internal network: cloud agents call it with their per-user virtual key |
+| `tavix.dev/status.json` | `vixi/cloud/monitor` (Traefik routes only this path on the apex) | Public uptime feed for a status page, CORS `*`, cached 30 s: `{ version: 1, generatedAt, status: "up"\|"degraded"\|"down", checks: [{ id, name, group: "service"\|"infra", status, latencyMs, checkedAt, since, uptime24h, uptime7d, uptime30d, detail? }], incidents: [{ check, name, status, startedAt, endedAt }] }` (`detail` on service checks only). Field meanings: vixi/cloud/deploy/README.md "Monitoring" |
 
 Local dev uses `*.localhost` over **https on port 8443** (http on 8080 redirects): `https://app.localhost:8443`, `https://models.localhost:8443/v1`, `https://<slug>.agents.localhost:8443`. The certificate comes from a private dev CA (`vixi/cloud/deploy/scripts/dev-ca.sh`) that agent containers trust, because upstream's OIDC provider refuses plain-http issuers that are not loopback.
 

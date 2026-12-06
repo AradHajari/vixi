@@ -85,6 +85,9 @@ services:
       APNS_PRIVATE_KEY: ${APNS_PRIVATE_KEY:-}
       APNS_ENVIRONMENT: ${APNS_ENVIRONMENT:-production}
       FCM_SERVICE_ACCOUNT_JSON: ${FCM_SERVICE_ACCOUNT_JSON:-}
+      # Admin console (/admin): exact emails; the provisioner's ops API is internal (no port, no labels).
+      VIXI_ADMIN_EMAILS: ${VIXI_ADMIN_EMAILS:-}
+      VIXI_OPS_URL: http://provisioner:8090
     networks: [edge, db]
     depends_on:
       migrate: { condition: service_completed_successfully }
@@ -268,6 +271,47 @@ services:
       start_period: 5s
     security_opt: ["no-new-privileges:true"]
 
+  # Uptime monitor (README.md "Monitoring"): checks the public hosts as users reach them, a canary
+  # agent wake, certificate expiry, disk and memory; keeps 30 days of history; alerts through the
+  # host's alert hook file (ALERTS_ENV); serves the public feed at https://<domain>/status.json.
+  # Only the edge network: it needs the internet and Traefik, nothing else.
+  monitor:
+    image: vixi/monitor:${VIXI_IMAGE_TAG:-dev}
+    build: { context: ../monitor }
+    restart: unless-stopped
+    environment:
+      VIXI_DOMAIN: ${VIXI_DOMAIN}
+      MONITOR_CHECKS: ${MONITOR_CHECKS:-}
+      MONITOR_EXTRA_CHECKS: ${MONITOR_EXTRA_CHECKS:-}
+      MONITOR_WEBSITE_HEALTH: ${MONITOR_WEBSITE_HEALTH:-false}
+      MONITOR_CANARY_URL: ${MONITOR_CANARY_URL:-}
+      MONITOR_CANARY_INTERVAL_S: ${MONITOR_CANARY_INTERVAL_S:-2700}
+      MONITOR_INTERVAL_S: ${MONITOR_INTERVAL_S:-60}
+      MONITOR_FAIL_THRESHOLD: ${MONITOR_FAIL_THRESHOLD:-2}
+      MONITOR_REALERT_HOURS: ${MONITOR_REALERT_HOURS:-6}
+      MONITOR_RETENTION_DAYS: ${MONITOR_RETENTION_DAYS:-30}
+      ALERTS_ENV: ${MONITOR_ALERTS_ENV:-}
+      ALERT_HOST: ${ALERT_HOST:-}
+    volumes:
+      # Also what the disk check measures: named volumes live on Docker's data filesystem, where
+      # agent volumes and images fill up first.
+      - monitor:/data
+    networks: [edge]
+    read_only: true
+    tmpfs: ["/tmp"]
+    user: "0:0"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: vixi-edge
+      # Only the feed is public; /status/full.json (every detail) stays on the internal network.
+      traefik.http.routers.vixi-status.rule: Host(`${VIXI_DOMAIN}`) && Path(`/status.json`)
+      traefik.http.routers.vixi-status.priority: "300"
+      traefik.http.routers.vixi-status.entrypoints: websecure
+      traefik.http.routers.vixi-status.tls: "true"
+      traefik.http.services.vixi-status.loadbalancer.server.port: "8080"
+
   # ---- images (docker compose --profile build build) ----
   hermes-base:
     profiles: [build]
@@ -302,3 +346,4 @@ volumes:
   traefik-acme: { name: vixi-traefik-acme }
   traefik-plugins: { name: vixi-traefik-plugins }
   sablier: { name: vixi-sablier }
+  monitor: { name: vixi-monitor }

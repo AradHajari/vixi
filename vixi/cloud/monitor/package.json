@@ -1,0 +1,14 @@
+{
+  "name": "@vixi/monitor",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Vixi Cloud uptime monitor: checks, history, alerts and the public status feed",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "test": "node --test test/"
+  }
+}
