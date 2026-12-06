@@ -67,17 +67,14 @@ jobs:
           upstream=$(git rev-parse FETCH_HEAD)
           main=$(git rev-parse HEAD)
           short=${upstream:0:10}
-          echo "upstream=$upstream" >> "$GITHUB_OUTPUT"
-          echo "short=$short" >> "$GITHUB_OUTPUT"
-          echo "main=$main" >> "$GITHUB_OUTPUT"
+          { echo "upstream=$upstream"; echo "short=$short"; echo "main=$main"; } >> "$GITHUB_OUTPUT"
           if git merge-base --is-ancestor "$upstream" "$main"; then
             echo "Main already contains upstream $UPSTREAM_REF ($short)."
             echo "state=current" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           base=$(git merge-base "$main" "$upstream")
-          echo "base=$base" >> "$GITHUB_OUTPUT"
-          echo "commits=$(git rev-list --count "$base..$upstream")" >> "$GITHUB_OUTPUT"
+          { echo "base=$base"; echo "commits=$(git rev-list --count "$base..$upstream")"; } >> "$GITHUB_OUTPUT"
           branch="vixi/upstream-sync/$short"
           echo "branch=$branch" >> "$GITHUB_OUTPUT"
           git switch -c "$branch"
@@ -177,7 +174,8 @@ jobs:
           : > "$results"
           run() {
             local name=$1; shift
-            local log="$RUNNER_TEMP/$(echo "$name" | tr -c 'a-zA-Z0-9' '_').log"
+            local log
+            log="$RUNNER_TEMP/$(echo "$name" | tr -c 'a-zA-Z0-9' '_').log"
             echo "::group::$name"
             if "$@" 2>&1 | tee "$log"; then status=pass; else status=FAIL; fi
             echo "::endgroup::"
