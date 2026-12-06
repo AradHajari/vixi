@@ -146,6 +146,34 @@ function send(res: ServerResponse, status: number, body: unknown): void {
 
 const ROUTE = /^\/ops\/agents\/([^/]+)(?:\/(logs|restart|stop))?$/;
 
+type Reply = [status: number, body: unknown];
+
+const NOT_FOUND: Reply = [404, { error: "not_found" }];
+
+/** One managed agent's route: its stats, a logs tail, restart or stop. */
+async function agentRoute(
+  ops: AgentOps,
+  req: { name: string; action: string | undefined; method: string | undefined; url: URL },
+  log: Logger,
+): Promise<Reply> {
+  const { name, action, method, url } = req;
+  if (!action && method === "GET") {
+    const stats = await ops.stats(name);
+    return stats ? [200, stats] : NOT_FOUND;
+  }
+  if (action === "logs" && method === "GET") {
+    const tail = Math.min(2000, Math.max(1, Number(url.searchParams.get("tail") ?? "200") || 200));
+    const text = await ops.logs(name, tail);
+    return text === null ? NOT_FOUND : [200, { name, tail, text }];
+  }
+  if ((action === "restart" || action === "stop") && method === "POST") {
+    const ok = await (action === "restart" ? ops.restart(name) : ops.stop(name));
+    if (ok) log.info({ container: name, action }, "ops: agent action");
+    return ok ? [200, { ok: true }] : NOT_FOUND;
+  }
+  return [405, { error: "method_not_allowed" }];
+}
+
 /** Handle one request (exported for tests). */
 export async function handleOps(ops: AgentOps, req: IncomingMessage, res: ServerResponse, log: Logger): Promise<void> {
   if (!isOpsAuthorized(req.headers.authorization)) return send(res, 401, { error: "unauthorized" });
@@ -155,22 +183,8 @@ export async function handleOps(ops: AgentOps, req: IncomingMessage, res: Server
     const m = ROUTE.exec(url.pathname);
     const name = m?.[1] ? decodeURIComponent(m[1]) : "";
     if (!m || !AGENT_CONTAINER_NAME.test(name)) return send(res, 404, { error: "not_found" });
-    const action = m[2];
-    if (!action && req.method === "GET") {
-      const stats = await ops.stats(name);
-      return stats ? send(res, 200, stats) : send(res, 404, { error: "not_found" });
-    }
-    if (action === "logs" && req.method === "GET") {
-      const tail = Math.min(2000, Math.max(1, Number(url.searchParams.get("tail") ?? "200") || 200));
-      const text = await ops.logs(name, tail);
-      return text === null ? send(res, 404, { error: "not_found" }) : send(res, 200, { name, tail, text });
-    }
-    if ((action === "restart" || action === "stop") && req.method === "POST") {
-      const ok = await (action === "restart" ? ops.restart(name) : ops.stop(name));
-      if (ok) log.info({ container: name, action }, "ops: agent action");
-      return ok ? send(res, 200, { ok: true }) : send(res, 404, { error: "not_found" });
-    }
-    return send(res, 405, { error: "method_not_allowed" });
+    const [status, body] = await agentRoute(ops, { name, action: m[2], method: req.method, url }, log);
+    return send(res, status, body);
   } catch (err) {
     log.error({ err, path: url.pathname }, "ops: request failed");
     return send(res, 502, { error: "docker_error", message: err instanceof Error ? err.message.slice(0, 300) : "Docker error" });

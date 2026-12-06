@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import logging
+import sqlite3
 import threading
 from typing import Any, Optional
 
@@ -203,7 +204,7 @@ class Plugin:
     def slash(self, raw_args: str = "", **_: Any) -> str:
         try:
             status = self.payments().status(limit=25)
-        except Exception as exc:
+        except (PaymentsError, MandateError, sqlite3.Error, OSError) as exc:
             return f"Payments: could not read the ledger ({type(exc).__name__})."
         limits = status["limits"]
         lines = [f"Payments ({limits['mode']} mode, limits in {limits['currency']})",
@@ -242,7 +243,8 @@ def register(ctx: Any) -> None:
 def _safe_token() -> str:
     try:
         return _duffel_token()
-    except Exception:
+    except RuntimeError:  # UnscopedSecretError at registration: the log line says "off", the tools still check
+        logger.debug("%s: Duffel token not readable here", PLUGIN_ID, exc_info=True)
         return ""
 
 

@@ -39,43 +39,59 @@ def validate(questions: Any) -> list[dict[str, Any]]:
         item: dict[str, Any] = {"n": n, "kind": kind, "prompt": prompt[:2000],
                                 "explanation": str(q.get("explanation") or "")[:2000],
                                 "topic": str(q.get("topic") or "").strip()[:80] or None}
-        answer = q.get("answer")
-        if kind in ("mcq", "multi"):
-            choices = q.get("choices")
-            if not isinstance(choices, list) or not 2 <= len(choices) <= 10:
-                raise QuizError(f"question {n}: give 2 to 10 choices")
-            item["choices"] = [str(c)[:500] for c in choices]
-            picks = answer if isinstance(answer, list) else [answer]
-            if kind == "mcq" and len(picks) != 1:
-                raise QuizError(f"question {n}: an mcq has exactly one correct choice index")
-            if not picks or not all(isinstance(p, int) and not isinstance(p, bool) and 0 <= p < len(choices)
-                                    for p in picks):
-                raise QuizError(f"question {n}: answer must be choice index(es) from 0 to {len(choices) - 1}")
-            item["answer"] = sorted(set(picks))
-        elif kind == "truefalse":
-            if not isinstance(answer, bool):
-                raise QuizError(f"question {n}: answer must be true or false")
-            item["answer"] = answer
-        elif kind == "numeric":
-            try:
-                item["answer"] = float(answer)
-                item["tolerance"] = abs(float(q.get("tolerance") or 0))
-            except (TypeError, ValueError):
-                raise QuizError(f"question {n}: answer must be a number") from None
-            item["unit"] = str(q.get("unit") or "")[:20]
-        elif kind == "fill":
-            accepted = answer if isinstance(answer, list) else [answer]
-            accepted = [str(a) for a in accepted if str(a or "").strip()]
-            if not accepted:
-                raise QuizError(f"question {n}: give the accepted answer text(s)")
-            item["answer"] = accepted[:10]
-        else:
-            if not str(answer or "").strip():
-                raise QuizError(f"question {n}: give the expected answer for a short question")
-            item["answer"] = str(answer)[:2000]
-            item["rubric"] = str(q.get("rubric") or "")[:2000]
+        _ANSWER_CHECKS.get(kind, _short_answer)(n, kind, q, item)
         out.append(item)
     return out
+
+
+def _choice_answer(n: int, kind: str, q: dict[str, Any], item: dict[str, Any]) -> None:
+    answer, choices = q.get("answer"), q.get("choices")
+    if not isinstance(choices, list) or not 2 <= len(choices) <= 10:
+        raise QuizError(f"question {n}: give 2 to 10 choices")
+    item["choices"] = [str(c)[:500] for c in choices]
+    picks = answer if isinstance(answer, list) else [answer]
+    if kind == "mcq" and len(picks) != 1:
+        raise QuizError(f"question {n}: an mcq has exactly one correct choice index")
+    if not picks or not all(isinstance(p, int) and not isinstance(p, bool) and 0 <= p < len(choices)
+                            for p in picks):
+        raise QuizError(f"question {n}: answer must be choice index(es) from 0 to {len(choices) - 1}")
+    item["answer"] = sorted(set(picks))
+
+
+def _truefalse_answer(n: int, kind: str, q: dict[str, Any], item: dict[str, Any]) -> None:
+    if not isinstance(q.get("answer"), bool):
+        raise QuizError(f"question {n}: answer must be true or false")
+    item["answer"] = q["answer"]
+
+
+def _numeric_answer(n: int, kind: str, q: dict[str, Any], item: dict[str, Any]) -> None:
+    try:
+        item["answer"] = float(q.get("answer"))
+        item["tolerance"] = abs(float(q.get("tolerance") or 0))
+    except (TypeError, ValueError):
+        raise QuizError(f"question {n}: answer must be a number") from None
+    item["unit"] = str(q.get("unit") or "")[:20]
+
+
+def _fill_answer(n: int, kind: str, q: dict[str, Any], item: dict[str, Any]) -> None:
+    answer = q.get("answer")
+    accepted = answer if isinstance(answer, list) else [answer]
+    accepted = [str(a) for a in accepted if str(a or "").strip()]
+    if not accepted:
+        raise QuizError(f"question {n}: give the accepted answer text(s)")
+    item["answer"] = accepted[:10]
+
+
+def _short_answer(n: int, kind: str, q: dict[str, Any], item: dict[str, Any]) -> None:
+    answer = q.get("answer")
+    if not str(answer or "").strip():
+        raise QuizError(f"question {n}: give the expected answer for a short question")
+    item["answer"] = str(answer)[:2000]
+    item["rubric"] = str(q.get("rubric") or "")[:2000]
+
+
+_ANSWER_CHECKS = {"mcq": _choice_answer, "multi": _choice_answer, "truefalse": _truefalse_answer,
+                  "numeric": _numeric_answer, "fill": _fill_answer}
 
 
 def _choice_index(value: Any, choices: list[str]) -> Optional[int]:

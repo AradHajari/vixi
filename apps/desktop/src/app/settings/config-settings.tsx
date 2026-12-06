@@ -789,7 +789,7 @@ function ConfigSettingsInner({
       ) : null}
       {showEmptyState ? <EmptyState description={c.emptyDesc} title={c.emptyTitle} /> : renderFields(trailingFields)}
       <ScopedMemorySlot
-        profile={scopeProfile ?? undefined}
+        profile={scopeProfile}
         provider={asText(getNested(config, 'memory.provider'))}
         sectionId={activeSectionId}
         subpage={subpage}

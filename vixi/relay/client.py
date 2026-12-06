@@ -23,6 +23,7 @@ import json
 import logging
 import os
 import ssl
+import subprocess
 import threading
 import time
 from collections import deque
@@ -34,6 +35,10 @@ from .audit import AuditLog
 from .computer import ComputerExecutor, summarize
 
 logger = logging.getLogger("vixi.relay")
+
+
+class ChromeUnreachable(RuntimeError):
+    """The caller's Chrome finder failed: the agent hears "Chrome is not reachable"."""
 
 BACKOFF_FLOOR = 2.0
 BACKOFF_CEIL = 60.0
@@ -111,6 +116,7 @@ class RelayClient:
         self._activity: deque[dict[str, Any]] = deque(maxlen=30)
         self._seq = 0
         self._lock = threading.Lock()
+        self._tasks: set[asyncio.Task[None]] = set()
 
     # ---- control (any thread) --------------------------------------------------------------
     def start(self) -> RelayClient:
@@ -227,7 +233,8 @@ class RelayClient:
 
         try:
             token = await asyncio.to_thread(self._token)
-        except Exception as exc:
+        except Exception as exc:  # health: allow BLE001 -- the caller's token source (account sign-in or an env var); any failure is shown to the owner as signed out
+            logger.debug("vixi relay: no sign-in token", exc_info=True)
             self._set_state("error", str(exc) or "Sign in to your Vixi account.", "signed_out")
             return "final"
         self._set_state("connecting")
@@ -332,31 +339,46 @@ class RelayClient:
     async def _chrome_root(self) -> str:
         if not self._cdp_root:
             assert self._cdp_source is not None
-            self._cdp_root = cdp_root(await asyncio.to_thread(self._cdp_source))
+            try:
+                source = await asyncio.to_thread(self._cdp_source)
+            except Exception as exc:  # health: allow BLE001 -- the caller's Chrome finder (desktop or CLI); any failure reaches the agent as "Chrome is not reachable"
+                raise ChromeUnreachable(str(exc) or type(exc).__name__) from exc
+            self._cdp_root = cdp_root(source)
         return self._cdp_root
 
     async def _handle(self, ws: Any, frame: dict[str, Any]) -> None:
         kind = frame["t"]
-        if kind == "http":
-            asyncio.create_task(self._http(ws, frame))
-        elif kind == "ws_open":
-            asyncio.create_task(self._open_stream(ws, frame))
+        spawn = {"http": self._http, "ws_open": self._open_stream, "computer": self._computer_call}.get(kind)
+        if spawn is not None:
+            self._spawn(spawn(ws, frame))
         elif kind == "ws_msg":
-            chrome = self._streams.get(int(frame.get("sid") or 0))
-            data = str(frame.get("data") or "")
-            if chrome is not None and not self._stopped.is_set():
-                self._note_cdp(data)
-                with contextlib.suppress(Exception):
-                    await chrome.send_str(data)
+            await self._forward_to_chrome(frame)
         elif kind == "ws_close":
             chrome = self._streams.pop(int(frame.get("sid") or 0), None)
             if chrome is not None:
                 with contextlib.suppress(Exception):
                     await chrome.close()
-        elif kind == "computer":
-            asyncio.create_task(self._computer_call(ws, frame))
         else:
             logger.debug("vixi relay: ignoring frame %r", kind)
+
+    def _spawn(self, coro: Any) -> None:
+        """Run one request on its own task; the set keeps it alive and a crash is logged, not lost."""
+        task = asyncio.ensure_future(coro)
+        self._tasks.add(task)
+        task.add_done_callback(self._task_done)
+
+    def _task_done(self, task: asyncio.Task[None]) -> None:
+        self._tasks.discard(task)
+        if not task.cancelled() and task.exception() is not None:
+            logger.error("vixi relay: request handler crashed", exc_info=task.exception())
+
+    async def _forward_to_chrome(self, frame: dict[str, Any]) -> None:
+        chrome = self._streams.get(int(frame.get("sid") or 0))
+        data = str(frame.get("data") or "")
+        if chrome is not None and not self._stopped.is_set():
+            self._note_cdp(data)
+            with contextlib.suppress(Exception):
+                await chrome.send_str(data)
 
     async def _http(self, ws: Any, frame: dict[str, Any]) -> None:
         import aiohttp
@@ -373,7 +395,7 @@ class RelayClient:
                 async with session.request(method, root + path, timeout=aiohttp.ClientTimeout(total=15)) as resp:
                     body = await resp.text()
                     status = resp.status
-        except Exception as exc:
+        except (ChromeUnreachable, ValueError, OSError, aiohttp.ClientError) as exc:
             self._cdp_root = ""  # the browser may have restarted on another port; resolve again next time
             await self._send(ws, "http_res", rid=rid, status=502, body=f"Chrome is not reachable: {exc}")
             return
@@ -386,14 +408,16 @@ class RelayClient:
         if not self.share_browser or self._stopped.is_set() or not protocol.allowed_ws_path(path):
             await self._send(ws, "ws_closed", sid=sid, reason="not shared")
             return
+        session: Any = None
         try:
             root = await self._chrome_root()
             session = aiohttp.ClientSession()
             chrome = await session.ws_connect(root.replace("http", "ws", 1) + path, max_msg_size=protocol.MAX_FRAME_BYTES,
                                               autoping=True)
-        except Exception as exc:
-            with contextlib.suppress(Exception):
-                await session.close()  # type: ignore[possibly-undefined]
+        except (ChromeUnreachable, ValueError, OSError, aiohttp.ClientError) as exc:
+            if session is not None:
+                with contextlib.suppress(Exception):
+                    await session.close()
             self._cdp_root = ""
             await self._send(ws, "ws_closed", sid=sid, reason=f"Chrome is not reachable: {exc}")
             return
@@ -412,8 +436,8 @@ class RelayClient:
                     await self._send(ws, "ws_msg", sid=sid, data=msg.data)
                 elif msg.type in (aiohttp.WSMsgType.CLOSE, aiohttp.WSMsgType.ERROR):
                     break
-        except Exception:
-            pass
+        except (OSError, aiohttp.ClientError):
+            logger.debug("vixi relay: Chrome stream %s ended", sid, exc_info=True)  # Chrome or the agent went away
         finally:
             self._streams.pop(sid, None)
             with contextlib.suppress(Exception):
@@ -449,7 +473,11 @@ class RelayClient:
         self.audit.record("computer.action", op=op, summary=text, mode=self.computer_mode)
         try:
             value = await asyncio.to_thread(self._computer.run, op, args)
+        except (RuntimeError, ValueError, TypeError, OSError, subprocess.SubprocessError) as exc:
+            await self._send(ws, "computer_res", rid=rid, ok=False, error=str(exc) or type(exc).__name__)
+            return
         except Exception as exc:
+            logger.exception("vixi relay: computer call %r failed", op)
             await self._send(ws, "computer_res", rid=rid, ok=False, error=str(exc) or type(exc).__name__)
             return
         if self._stopped.is_set():
@@ -461,8 +489,9 @@ class RelayClient:
 def _safe_bool(fn: Callable[[], bool]) -> bool:
     try:
         return bool(fn())
-    except Exception:
-        return True  # an unreadable check never stops or blocks sharing on its own
+    except Exception:  # health: allow BLE001 -- the caller's liveness check, polled every second; an unreadable check never stops or blocks sharing on its own
+        logger.debug("vixi relay: liveness check failed", exc_info=True)
+        return True
 
 
 def _device_name() -> str:

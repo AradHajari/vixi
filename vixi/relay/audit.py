@@ -30,7 +30,7 @@ def default_path() -> Path:
     try:
         from hermes_constants import get_hermes_home
         home = Path(get_hermes_home())
-    except Exception:
+    except ImportError:  # the relay CLI run outside a Hermes install
         home = Path(os.environ.get("HERMES_HOME") or Path.home() / ".hermes")
     return home / "logs" / FILE_NAME
 

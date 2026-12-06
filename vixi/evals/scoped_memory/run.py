@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Scoped memory eval: upstream's built-in memory alone vs upstream + ``vixi_scoped``.
 
-    scripts/run-in-hermes-env python3 vixi/evals/scoped_memory/run.py                 # offline (no model, $0)
-    scripts/run-in-hermes-env python3 vixi/evals/scoped_memory/run.py --bench         # + LongMemEval/LoCoMo pass
-    scripts/run-in-hermes-env python3 vixi/evals/scoped_memory/run.py --llm [--fake] [--max-usd 5]   # VIXI_EVAL_* env
+    scripts/run-in-hermes-env python3 -m vixi.evals.scoped_memory.run                 # offline (no model, $0)
+    scripts/run-in-hermes-env python3 -m vixi.evals.scoped_memory.run --bench         # + LongMemEval/LoCoMo pass
+    scripts/run-in-hermes-env python3 -m vixi.evals.scoped_memory.run --llm [--fake] [--max-usd 5]   # VIXI_EVAL_* env
 
 Conditions, all built from ``world.json`` through the real stores (upstream ``MemoryStore``, the plugin's
 ``ScopedStore`` and provider):
@@ -30,7 +30,6 @@ import json
 import os
 import re
 import statistics
-import sys
 import tempfile
 import time
 from datetime import datetime, timezone, UTC
@@ -38,14 +37,17 @@ from pathlib import Path
 from typing import Any, Optional
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
-sys.path.insert(0, str(ROOT))
 
 WORLD = json.loads((HERE / "world.json").read_text())
 PROBES = json.loads((HERE / "probes.json").read_text())
-LME = Path.home() / "dev/vixi-root/qa-archive/phase2/f2-memory/data/longmemeval_oracle.json"
-LME_S = Path.home() / "dev/vixi-root/bench-data/longmemeval/dl/longmemeval_s_cleaned.json"
-LOCOMO = Path.home() / "dev/vixi-root/bench-data/locomo/locomo/data/locomo10.json"
+# Benchmark data lives outside the repo, under the developer's home; resolved when used.
+_LME = "dev/vixi-root/qa-archive/phase2/f2-memory/data/longmemeval_oracle.json"
+_LME_S = "dev/vixi-root/bench-data/longmemeval/dl/longmemeval_s_cleaned.json"
+_LOCOMO = "dev/vixi-root/bench-data/locomo/locomo/data/locomo10.json"
+
+
+def _bench_file(rel: str) -> Path:
+    return Path.home() / rel
 
 
 def tok(text: str) -> int:
@@ -272,10 +274,11 @@ def bench(base: Path) -> dict[str, Any]:
     so every injection is a false activation (tokens spent, possible confusion)."""
     cond = Condition("scoped", base / "bench")
     sets = {}
-    if LME.exists():
-        sets["longmemeval"] = [q["question"] for q in json.loads(LME.read_text())]
-    if LOCOMO.exists():
-        sets["locomo"] = [qa["question"] for conv in json.loads(LOCOMO.read_text()) for qa in conv["qa"]]
+    lme, locomo = _bench_file(_LME), _bench_file(_LOCOMO)
+    if lme.exists():
+        sets["longmemeval"] = [q["question"] for q in json.loads(lme.read_text())]
+    if locomo.exists():
+        sets["locomo"] = [qa["question"] for conv in json.loads(locomo.read_text()) for qa in conv["qa"]]
     out = {}
     for name, questions in sets.items():
         hits, toks, lat, examples = 0, [], [], []
@@ -308,8 +311,8 @@ def main() -> int:
     ap.add_argument("--max-usd", type=float, default=5.0, help="hard spend cap for --llm")
     ap.add_argument("--price-in", type=float, default=1.0, help="USD per million input tokens")
     ap.add_argument("--price-out", type=float, default=5.0, help="USD per million output tokens")
-    ap.add_argument("--lme", default=str(LME_S), help="longmemeval_s_cleaned.json")
-    ap.add_argument("--locomo", default=str(LOCOMO), help="locomo10.json")
+    ap.add_argument("--lme", default=str(_bench_file(_LME_S)), help="longmemeval_s_cleaned.json")
+    ap.add_argument("--locomo", default=str(_bench_file(_LOCOMO)), help="locomo10.json")
     ap.add_argument("--lme-per-type", type=int, default=2)
     ap.add_argument("--lme-sessions", type=int, default=10)
     ap.add_argument("--locomo-questions", type=int, default=32)

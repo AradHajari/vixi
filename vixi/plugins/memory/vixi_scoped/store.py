@@ -157,7 +157,7 @@ class ScopedStore:
             from hermes_constants import mkdir_under_hermes_home
 
             mkdir_under_hermes_home(self.dir)
-        except Exception:
+        except (OSError, ValueError):  # a store outside the Hermes home (tests, exports): a plain mkdir
             self.dir.mkdir(parents=True, exist_ok=True)
 
     @contextmanager
@@ -616,7 +616,7 @@ def remove_builtin_entry(entry: str) -> bool:
 
         result = load_on_disk_store().remove("memory", entry)
         return bool(result.get("success"))
-    except Exception as exc:  # pragma: no cover - logged, the fact is already in its scope
+    except (OSError, ValueError, RuntimeError) as exc:  # pragma: no cover - logged, the fact is already in its scope
         logger.warning("vixi_scoped: could not remove the moved entry from MEMORY.md: %s", exc)
         return False
 
@@ -627,5 +627,6 @@ def read_builtin_entries(hermes_home: Path) -> list[str]:
         from tools.memory_tool_store import MemoryStore
 
         return MemoryStore._read_file(Path(hermes_home) / "memories" / "MEMORY.md")
-    except Exception:
+    except (OSError, ValueError):
+        logger.debug("vixi_scoped: MEMORY.md is unreadable", exc_info=True)
         return []

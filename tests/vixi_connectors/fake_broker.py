@@ -30,6 +30,22 @@ TOOLS = {
                                                                         "connector_alias": {"type": "string"}}}},
 }
 
+_NOT_FOUND = {"error": "not_found", "message": "Not found."}
+_NO_ACCOUNT = {"error": "connection_not_found", "message": "No such connector account."}
+
+# (method, exact path) -> the FakeBroker method answering it, called with (body, connected).
+_EXACT_ROUTES = {
+    ("GET", "/v1/connectors"): "_list_connectors",
+    ("POST", "/v1/connectors/connections"): "_connect",
+    ("POST", "/v1/connectors/search"): "_search",
+    ("POST", "/v1/connectors/schemas"): "_schemas",
+    ("POST", "/v1/connectors/execute"): "_execute",
+    ("GET", "/api/v1/connectors/catalog"): "_catalog",
+    ("GET", "/api/v1/connectors/catalog/public"): "_catalog",
+    ("GET", "/api/v1/connectors/gmail/tools"): "_tools",
+    ("GET", "/api/v1/connectors/accounts"): "_list_accounts",
+}
+
 
 class FakeBroker:
     def __init__(self, token: str) -> None:
@@ -62,80 +78,96 @@ class FakeBroker:
 
     def _route(self, method: str, path: str, body: Any) -> tuple[int, Any]:
         connected = any(a["status"] == "active" for a in self.accounts.values())
-        if method == "GET" and path == "/v1/connectors":
-            item = {"connector": "gmail", "enabled": True, "connected": connected, "disabledTools": []}
-            return 200, {"items": [item], "nextCursor": None}
-        if method == "POST" and path == "/v1/connectors/connections":
-            results = []
-            for slug in body["connectors"]:
-                if slug != "gmail":
-                    results.append({"connector": slug, "status": "failed", "instruction": f"Vixi does not offer an app called '{slug}'."})
-                    continue
-                if connected and not body.get("reinitiate"):
-                    row = next(a for a in self.accounts.values() if a["status"] == "active")
-                    results.append({"connector": "gmail", "status": "active", "connectionId": row["id"], "alias": None})
-                    continue
-                row = {"id": str(uuid.uuid4()), "status": "pending", "alias": body.get("alias")}
-                self.accounts[row["id"]] = row
-                results.append({"connector": "gmail", "status": "initiated", "connectUrl": self.connect_url(),
-                                "connectionId": row["id"], "alias": row["alias"],
-                                "instruction": "Open the link to let Vixi use Gmail.", "reinitiated": False})
-            count = lambda s: sum(1 for r in results if r["status"] == s)
-            return 200, {"results": results, "summary": {"total": len(results), "active": count("active"),
-                                                         "initiated": count("initiated"), "failed": count("failed")}}
+        exact = _EXACT_ROUTES.get((method, path))
+        if exact is not None:
+            return getattr(self, exact)(body, connected)
         if method == "GET" and path.startswith("/v1/connectors/accounts/"):
             row = self.accounts.get(path.rsplit("/", 1)[1])
-            if row is None:
-                return 404, {"error": "connection_not_found", "message": "No such connector account."}
-            return 200, self._account(row)
-        if method == "POST" and path == "/v1/connectors/search":
-            schemas = {slug: self._schema(slug) for slug in TOOLS}
-            results = [{"index": i, "useCase": q["useCase"], "tools": list(TOOLS), "relatedTools": [], "connectors": ["gmail"]}
-                       for i, q in enumerate(body["queries"])]
-            return 200, {"results": results, "schemas": schemas,
-                         "connections": [{"connector": "gmail", "connected": connected, "description": "Read, search and send email."}],
-                         "nextSteps": []}
-        if method == "POST" and path == "/v1/connectors/schemas":
-            found = {t: self._schema(t) for t in body["tools"] if t in TOOLS}
-            return 200, {"schemas": found, "notFound": [t for t in body["tools"] if t not in TOOLS], "suggestions": {}}
-        if method == "POST" and path == "/v1/connectors/execute":
-            call = body["call"]
-            if not connected:
-                pending = {"id": str(uuid.uuid4()), "status": "pending"}
-                self.accounts[pending["id"]] = pending
-                return 409, {"code": "CONNECTION_REQUIRED", "message": "Gmail is not connected for this account.",
-                             "family": "product", "connector": "gmail", "connectUrl": self.connect_url(),
-                             "connectionId": pending["id"]}
-            return 200, {"result": {"connector": call["connector"], "tool": call["tool"],
-                                    "data": {"messages": [{"id": "m1", "subject": "Hello"}]}, "account": None}}
-        if method == "GET" and path in ("/api/v1/connectors/catalog", "/api/v1/connectors/catalog/public"):
-            return 200, {"connectors": [{"slug": "gmail", "name": "Gmail", "description": "Read, search and send email.",
-                                         "category": "communication", "logoUrl": None}]}
-        if method == "GET" and path == "/api/v1/connectors/gmail/tools":
-            tools = [{"slug": s, "name": t["name"], "description": t["name"], "facet": t["facet"], "hints": [],
-                      "categories": ["communication"], "noAuth": False, "deprecated": False} for s, t in TOOLS.items()]
-            return 200, {"connector": "gmail", "toolkitVersion": "v1", "etag": '"v1"', "tools": tools}
-        if method == "GET" and path == "/api/v1/connectors/accounts":
-            return 200, {"accounts": [self._account(a) for a in self.accounts.values()]}
+            return (404, _NO_ACCOUNT) if row is None else (200, self._account(row))
         if path.startswith("/api/v1/connectors/accounts/"):
-            row = self.accounts.get(path.rsplit("/", 1)[1])
-            if row is None:
-                return 404, {"error": "connection_not_found", "message": "No such connector account."}
-            if method == "PATCH":
-                row["alias"] = body["alias"]
-                return 200, self._account(row)
-            if method == "DELETE":
-                del self.accounts[row["id"]]
-                return 200, {"connectionId": row["id"], "connector": "gmail", "status": "removed"}
+            return self._edit_account(method, path, body)
         if path == "/api/v1/connectors/policy":
-            if method == "PUT":
-                if body.get("expectedRevision") not in (None, self.policy_revision):
-                    return 409, {"error": "policy_changed", "message": "Connector policy changed. Refresh and try again."}
-                self.policy_revision = uuid.uuid4().hex[:12]
-                return 200, {"revision": self.policy_revision, "effective": self._effective()}
-            layer = {"kind": "member", "id": None, "body": {"mode": "unrestricted"}, "revision": self.policy_revision}
-            return 200, {"layers": [layer], "effective": self._effective()}
-        return 404, {"error": "not_found", "message": "Not found."}
+            return self._policy(method, body)
+        return 404, _NOT_FOUND
+
+    def _list_connectors(self, body: Any, connected: bool) -> tuple[int, Any]:
+        item = {"connector": "gmail", "enabled": True, "connected": connected, "disabledTools": []}
+        return 200, {"items": [item], "nextCursor": None}
+
+    def _connect(self, body: Any, connected: bool) -> tuple[int, Any]:
+        results = []
+        for slug in body["connectors"]:
+            if slug != "gmail":
+                results.append({"connector": slug, "status": "failed", "instruction": f"Vixi does not offer an app called '{slug}'."})
+                continue
+            if connected and not body.get("reinitiate"):
+                row = next(a for a in self.accounts.values() if a["status"] == "active")
+                results.append({"connector": "gmail", "status": "active", "connectionId": row["id"], "alias": None})
+                continue
+            row = {"id": str(uuid.uuid4()), "status": "pending", "alias": body.get("alias")}
+            self.accounts[row["id"]] = row
+            results.append({"connector": "gmail", "status": "initiated", "connectUrl": self.connect_url(),
+                            "connectionId": row["id"], "alias": row["alias"],
+                            "instruction": "Open the link to let Vixi use Gmail.", "reinitiated": False})
+        count = lambda s: sum(1 for r in results if r["status"] == s)
+        return 200, {"results": results, "summary": {"total": len(results), "active": count("active"),
+                                                     "initiated": count("initiated"), "failed": count("failed")}}
+
+    def _search(self, body: Any, connected: bool) -> tuple[int, Any]:
+        schemas = {slug: self._schema(slug) for slug in TOOLS}
+        results = [{"index": i, "useCase": q["useCase"], "tools": list(TOOLS), "relatedTools": [], "connectors": ["gmail"]}
+                   for i, q in enumerate(body["queries"])]
+        return 200, {"results": results, "schemas": schemas,
+                     "connections": [{"connector": "gmail", "connected": connected, "description": "Read, search and send email."}],
+                     "nextSteps": []}
+
+    def _schemas(self, body: Any, connected: bool) -> tuple[int, Any]:
+        found = {t: self._schema(t) for t in body["tools"] if t in TOOLS}
+        return 200, {"schemas": found, "notFound": [t for t in body["tools"] if t not in TOOLS], "suggestions": {}}
+
+    def _execute(self, body: Any, connected: bool) -> tuple[int, Any]:
+        call = body["call"]
+        if not connected:
+            pending = {"id": str(uuid.uuid4()), "status": "pending"}
+            self.accounts[pending["id"]] = pending
+            return 409, {"code": "CONNECTION_REQUIRED", "message": "Gmail is not connected for this account.",
+                         "family": "product", "connector": "gmail", "connectUrl": self.connect_url(),
+                         "connectionId": pending["id"]}
+        return 200, {"result": {"connector": call["connector"], "tool": call["tool"],
+                                "data": {"messages": [{"id": "m1", "subject": "Hello"}]}, "account": None}}
+
+    def _catalog(self, body: Any, connected: bool) -> tuple[int, Any]:
+        return 200, {"connectors": [{"slug": "gmail", "name": "Gmail", "description": "Read, search and send email.",
+                                     "category": "communication", "logoUrl": None}]}
+
+    def _tools(self, body: Any, connected: bool) -> tuple[int, Any]:
+        tools = [{"slug": s, "name": t["name"], "description": t["name"], "facet": t["facet"], "hints": [],
+                  "categories": ["communication"], "noAuth": False, "deprecated": False} for s, t in TOOLS.items()]
+        return 200, {"connector": "gmail", "toolkitVersion": "v1", "etag": '"v1"', "tools": tools}
+
+    def _list_accounts(self, body: Any, connected: bool) -> tuple[int, Any]:
+        return 200, {"accounts": [self._account(a) for a in self.accounts.values()]}
+
+    def _edit_account(self, method: str, path: str, body: Any) -> tuple[int, Any]:
+        row = self.accounts.get(path.rsplit("/", 1)[1])
+        if row is None:
+            return 404, _NO_ACCOUNT
+        if method == "PATCH":
+            row["alias"] = body["alias"]
+            return 200, self._account(row)
+        if method == "DELETE":
+            del self.accounts[row["id"]]
+            return 200, {"connectionId": row["id"], "connector": "gmail", "status": "removed"}
+        return 404, _NOT_FOUND
+
+    def _policy(self, method: str, body: Any) -> tuple[int, Any]:
+        if method == "PUT":
+            if body.get("expectedRevision") not in (None, self.policy_revision):
+                return 409, {"error": "policy_changed", "message": "Connector policy changed. Refresh and try again."}
+            self.policy_revision = uuid.uuid4().hex[:12]
+            return 200, {"revision": self.policy_revision, "effective": self._effective()}
+        layer = {"kind": "member", "id": None, "body": {"mode": "unrestricted"}, "revision": self.policy_revision}
+        return 200, {"layers": [layer], "effective": self._effective()}
 
     def _effective(self) -> dict[str, Any]:
         return {"version": 1, "revision": self.policy_revision, "issuedAtMs": 0, "mode": "unrestricted"}

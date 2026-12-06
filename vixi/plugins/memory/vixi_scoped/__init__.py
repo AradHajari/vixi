@@ -158,7 +158,7 @@ class VixiScopedMemoryProvider(MemoryProvider):
             self._state(self._session_id).authors = (str(kwargs["user_name"]),)
         try:
             self.store.sweep_expired()
-        except Exception as exc:
+        except (OSError, ValueError) as exc:  # the store's file or its JSON (StoreError is a ValueError)
             logger.debug("vixi_scoped: expiry sweep failed: %s", exc)
         self._prompt_block = None
 
@@ -180,7 +180,7 @@ class VixiScopedMemoryProvider(MemoryProvider):
 
             resolved = resolve_context_cwd()
             cwd = str(resolved) if resolved else ""
-        except Exception:
+        except (OSError, ValueError):  # an unreadable or vanished directory: fall back to the session's cwd
             cwd = ""
         return cwd or self._cwd
 
@@ -230,7 +230,7 @@ class VixiScopedMemoryProvider(MemoryProvider):
         self._last_recall = None
         try:
             text, count = self._render_recall(query, session_id)
-        except Exception as exc:
+        except (OSError, ValueError) as exc:
             logger.warning("vixi_scoped: recall failed: %s", exc)
             return ""
         if count:
@@ -325,7 +325,7 @@ class VixiScopedMemoryProvider(MemoryProvider):
                 for sid in active:
                     if sid in data["scopes"]:
                         data["scopes"][sid]["last_active"] = stamp
-        except Exception as exc:
+        except (OSError, ValueError, KeyError) as exc:  # the store file, its JSON, or a hand-edited record
             logger.debug("vixi_scoped: could not record hits: %s", exc)
 
     # -- turn hooks -----------------------------------------------------------------------------------
@@ -496,7 +496,7 @@ class VixiScopedMemoryProvider(MemoryProvider):
                     self.store.propose(action="move", scope=target, text=entry, kind=_guess_kind(entry),
                                        origin=origin, session=self._session_id, builtin_entry=entry)
             self.store.mark_builtin_seen(entries)
-        except Exception as exc:
+        except (OSError, ValueError) as exc:
             logger.debug("vixi_scoped: could not route MEMORY.md entries: %s", exc)
 
     # -- session boundaries ---------------------------------------------------------------------------

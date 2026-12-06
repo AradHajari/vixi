@@ -50,6 +50,74 @@ export function planConnection(registry: DesktopConnectionsRegistry | null, url:
 
 type Phase = 'connecting' | 'idle' | 'waking'
 
+interface CloudActionProps {
+  agent: null | VixiAgent
+  error: null | string
+  onConnect: (url: string) => void
+  onRetry: () => void
+  onSignIn: () => void
+  onWake: () => void
+  phase: Phase
+  signedIn: boolean
+}
+
+/** The card's one action for where the account and its agent are: sign in, connect, wake, start or retry. */
+function CloudAction({ agent, error, onConnect, onRetry, onSignIn, onWake, phase, signedIn }: CloudActionProps) {
+  const busy = phase !== 'idle'
+
+  if (!signedIn) {
+    return (
+      <Button onClick={onSignIn} size="sm" type="button">
+        <LogIn className="size-3.5" />
+        {copy.signIn}
+      </Button>
+    )
+  }
+
+  if (agent?.status === 'running' && agent.url) {
+    const url = agent.url
+
+    return (
+      <Button disabled={busy} onClick={() => onConnect(url)} size="sm" type="button">
+        {phase === 'connecting' ? <Loader2 className="size-3.5 animate-spin" /> : <Cloud className="size-3.5" />}
+        {phase === 'connecting' ? copy.connecting : copy.connect}
+      </Button>
+    )
+  }
+
+  if (agent?.status === 'sleeping') {
+    return (
+      <Button disabled={busy} onClick={onWake} size="sm" type="button">
+        {phase === 'waking' ? <Loader2 className="size-3.5 animate-spin" /> : <Power className="size-3.5" />}
+        {phase === 'waking' ? copy.waking : copy.wake}
+      </Button>
+    )
+  }
+
+  if (agent?.status === 'provisioning') {
+    return <Loader2 aria-label={copy.provisioning} className="size-4 animate-spin text-muted-foreground" />
+  }
+
+  if (agent?.status === 'none') {
+    return (
+      <Button onClick={() => openExternalLink(VIXI_LINKS.cloud)} size="sm" type="button" variant="outline">
+        {copy.start}
+        <ExternalLink className="size-3.5" />
+      </Button>
+    )
+  }
+
+  if (error) {
+    return (
+      <Button onClick={onRetry} size="sm" type="button" variant="outline">
+        {copy.retry}
+      </Button>
+    )
+  }
+
+  return <Loader2 className="size-4 animate-spin text-muted-foreground" />
+}
+
 export function VixiCloudPanel() {
   const scope = useSettingsRequestScope(useStore($settingsRequestProfile))
   const account = useVixiAccount(scope)
@@ -146,36 +214,17 @@ export function VixiCloudPanel() {
     }
   }
 
-  const busy = phase !== 'idle'
-
-  const action = !signedIn ? (
-    <Button onClick={account.signIn} size="sm" type="button">
-      <LogIn className="size-3.5" />
-      {copy.signIn}
-    </Button>
-  ) : agent?.status === 'running' && agent.url ? (
-    <Button disabled={busy} onClick={() => void connect(agent.url!)} size="sm" type="button">
-      {phase === 'connecting' ? <Loader2 className="size-3.5 animate-spin" /> : <Cloud className="size-3.5" />}
-      {phase === 'connecting' ? copy.connecting : copy.connect}
-    </Button>
-  ) : agent?.status === 'sleeping' ? (
-    <Button disabled={busy} onClick={() => void wake()} size="sm" type="button">
-      {phase === 'waking' ? <Loader2 className="size-3.5 animate-spin" /> : <Power className="size-3.5" />}
-      {phase === 'waking' ? copy.waking : copy.wake}
-    </Button>
-  ) : agent?.status === 'provisioning' ? (
-    <Loader2 aria-label={copy.provisioning} className="size-4 animate-spin text-muted-foreground" />
-  ) : agent?.status === 'none' ? (
-    <Button onClick={() => openExternalLink(VIXI_LINKS.cloud)} size="sm" type="button" variant="outline">
-      {copy.start}
-      <ExternalLink className="size-3.5" />
-    </Button>
-  ) : error ? (
-    <Button onClick={load} size="sm" type="button" variant="outline">
-      {copy.retry}
-    </Button>
-  ) : (
-    <Loader2 className="size-4 animate-spin text-muted-foreground" />
+  const action = (
+    <CloudAction
+      agent={agent}
+      error={error}
+      onConnect={url => void connect(url)}
+      onRetry={load}
+      onSignIn={account.signIn}
+      onWake={() => void wake()}
+      phase={phase}
+      signedIn={signedIn}
+    />
   )
 
   const description = !signedIn ? copy.signedOut : error ? error : agent ? copy[agent.status] : copy.description

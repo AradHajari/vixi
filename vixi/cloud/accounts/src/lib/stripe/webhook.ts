@@ -63,6 +63,63 @@ export interface ProcessDeps {
   onPlanMaybeChanged?: (userId: string) => Promise<void>;
 }
 
+type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
+
+/**
+ * Store a personal plan's subscription as Stripe has it (under the caller's lock), mark the trial
+ * used and audit a change. Returns the user whose plan may have changed, or null when it was skipped.
+ */
+async function applyPersonalSubscription(
+  tx: Tx,
+  sub: Stripe.Subscription,
+  event: Stripe.Event,
+  who: { userId: string; customerId: string; trialUsed: boolean },
+): Promise<string | null> {
+  const { userId, customerId } = who;
+  const item = sub.items.data[0];
+  const price = item?.price;
+  const mapped = price ? planFromPrice(price) : null;
+  if (!item || !price || !mapped || mapped.plan === "team") {
+    logger.warn({ subscription: sub.id, price: price?.id }, "stripe: subscription price is not a personal Vixi plan");
+    return null;
+  }
+
+  const existing = await tx.select().from(subscription).where(eq(subscription.id, sub.id)).limit(1);
+  const prev = existing[0];
+  if (prev && TERMINAL.has(prev.status) && !TERMINAL.has(sub.status)) {
+    logger.warn({ subscription: sub.id, prev: prev.status, next: sub.status }, "stripe: ignoring snapshot after terminal state");
+    return null;
+  }
+  const row = {
+    id: sub.id,
+    userId,
+    stripeCustomerId: customerId,
+    plan: mapped.plan,
+    interval: mapped.interval,
+    status: sub.status,
+    priceId: price.id,
+    currentPeriodEnd: toDate(item.current_period_end),
+    cancelAtPeriodEnd: sub.cancel_at_period_end || Boolean(sub.cancel_at),
+    trialEnd: toDate(sub.trial_end),
+    stripeEventCreated: event.created,
+  };
+  await tx
+    .insert(subscription)
+    .values(row)
+    .onConflictDoUpdate({ target: subscription.id, set: { ...row, updatedAt: new Date() } });
+  if (sub.trial_end && !who.trialUsed) {
+    await tx.update(billingCustomer).set({ trialUsedAt: new Date() }).where(eq(billingCustomer.userId, userId));
+  }
+  if (!prev || prev.status !== sub.status || prev.plan !== mapped.plan) {
+    await tx.insert(auditEvent).values({
+      userId,
+      action: "billing.subscription",
+      data: { subscription: sub.id, from: prev?.status ?? null, to: sub.status, plan: mapped.plan, event: event.type },
+    });
+  }
+  return userId;
+}
+
 export async function processStripeEvent(event: Stripe.Event, deps: ProcessDeps): Promise<WebhookOutcome> {
   const db = deps.db ?? getDb();
   if (!HANDLED_EVENTS.has(event.type)) {
@@ -105,48 +162,7 @@ export async function processStripeEvent(event: Stripe.Event, deps: ProcessDeps)
       logger.warn({ subscription: sub.id, customer: customerId, event: event.id }, "stripe: subscription for unknown customer");
       return "processed" as const;
     }
-    const item = sub.items.data[0];
-    const price = item?.price;
-    const mapped = price ? planFromPrice(price) : null;
-    if (!item || !price || !mapped || mapped.plan === "team") {
-      logger.warn({ subscription: sub.id, price: price?.id }, "stripe: subscription price is not a personal Vixi plan");
-      return "processed" as const;
-    }
-
-    const existing = await tx.select().from(subscription).where(eq(subscription.id, sub.id)).limit(1);
-    const prev = existing[0];
-    if (prev && TERMINAL.has(prev.status) && !TERMINAL.has(sub.status)) {
-      logger.warn({ subscription: sub.id, prev: prev.status, next: sub.status }, "stripe: ignoring snapshot after terminal state");
-      return "processed" as const;
-    }
-    const row = {
-      id: sub.id,
-      userId,
-      stripeCustomerId: customerId,
-      plan: mapped.plan,
-      interval: mapped.interval,
-      status: sub.status,
-      priceId: price.id,
-      currentPeriodEnd: toDate(item.current_period_end),
-      cancelAtPeriodEnd: sub.cancel_at_period_end || Boolean(sub.cancel_at),
-      trialEnd: toDate(sub.trial_end),
-      stripeEventCreated: event.created,
-    };
-    await tx
-      .insert(subscription)
-      .values(row)
-      .onConflictDoUpdate({ target: subscription.id, set: { ...row, updatedAt: new Date() } });
-    if (sub.trial_end && !owner[0]?.trialUsedAt) {
-      await tx.update(billingCustomer).set({ trialUsedAt: new Date() }).where(eq(billingCustomer.userId, userId));
-    }
-    if (!prev || prev.status !== sub.status || prev.plan !== mapped.plan) {
-      await tx.insert(auditEvent).values({
-        userId,
-        action: "billing.subscription",
-        data: { subscription: sub.id, from: prev?.status ?? null, to: sub.status, plan: mapped.plan, event: event.type },
-      });
-    }
-    affectedUser = userId;
+    affectedUser = await applyPersonalSubscription(tx, sub, event, { userId, customerId, trialUsed: Boolean(owner[0]?.trialUsedAt) });
     return "processed" as const;
   });
 

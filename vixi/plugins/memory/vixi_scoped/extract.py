@@ -171,7 +171,7 @@ def extract_session(messages: list[dict[str, Any]], *, scopes: dict[str, dict[st
             f"\n\nConversation:\n{transcript}")
     try:
         raw = (llm or default_llm)(_SYSTEM, user)
-    except Exception as exc:
+    except Exception as exc:  # health: allow BLE001 -- the auxiliary model call: any provider or transport failure falls back to the heuristic notes
         logger.info("vixi_scoped: session-end extraction unavailable (%s)", exc)
         return fallback_notes(messages, session_scopes)
     parsed = _parse_json(raw)

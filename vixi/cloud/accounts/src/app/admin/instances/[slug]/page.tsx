@@ -18,6 +18,22 @@ function message(err: unknown): string {
   return err instanceof Error ? err.message : "failed";
 }
 
+type ContainerStats = NonNullable<Awaited<ReturnType<typeof opsClient.stats>>>;
+
+/** The container's live resource use, one table row per figure. */
+function containerRows(s: ContainerStats) {
+  return [
+    ["State", <StatusPill key="s" status={s.state} />],
+    ["Health", s.health ?? "—"],
+    ["Started", when(s.startedAt)],
+    ["Restarts", String(s.restartCount)],
+    ["CPU", s.cpuPercent === null ? "—" : `${s.cpuPercent}% of a core`],
+    ["Memory", s.memoryBytes === null ? `limit ${bytes(s.memoryLimitBytes)}` : `${bytes(s.memoryBytes)} of ${bytes(s.memoryLimitBytes)}`],
+    ["Network", s.netRxBytes === null ? "—" : `${bytes(s.netRxBytes)} in, ${bytes(s.netTxBytes)} out`],
+    ["Processes", s.pids === null ? "—" : String(s.pids)],
+  ];
+}
+
 export default async function AdminInstancePage({
   params,
   searchParams,
@@ -62,16 +78,7 @@ export default async function AdminInstancePage({
               <Table
                 head={["", ""]}
                 empty=""
-                rows={[
-                  ["State", <StatusPill key="s" status={s.state} />],
-                  ["Health", s.health ?? "—"],
-                  ["Started", when(s.startedAt)],
-                  ["Restarts", String(s.restartCount)],
-                  ["CPU", s.cpuPercent === null ? "—" : `${s.cpuPercent}% of a core`],
-                  ["Memory", s.memoryBytes === null ? `limit ${bytes(s.memoryLimitBytes)}` : `${bytes(s.memoryBytes)} of ${bytes(s.memoryLimitBytes)}`],
-                  ["Network", s.netRxBytes === null ? "—" : `${bytes(s.netRxBytes)} in, ${bytes(s.netTxBytes)} out`],
-                  ["Processes", s.pids === null ? "—" : String(s.pids)],
-                ]}
+                rows={containerRows(s)}
               />
             ) : (
               <p className="muted">No container exists for this instance (not provisioned yet, or removed).</p>

@@ -192,7 +192,7 @@ def gateway_config_hooks(
             return connectors_available(config_loader, entitlement_check)
         try:
             return bool((config_loader or load_config)().enabled) and has_credential()
-        except Exception as exc:
+        except Exception as exc:  # health: allow BLE001 -- the tool's check_fn, as upstream's connectors_available: it fails closed so no availability error reaches the model
             logger.debug("Connector availability check failed: %s", exc)
             return False
 

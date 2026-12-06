@@ -66,27 +66,15 @@ async function converge(row: Instance, deps: SyncDeps): Promise<SyncResult> {
   // An organization member's agent follows the organization's policy and mounts its team skills.
   const { plan, membership, policy } = await userPlan(row.userId, deps.planOverrides, db);
   const keepAwake = row.keepAwake && plan.keepAwake;
-  const updates: Partial<typeof instance.$inferInsert> = {};
 
   // 1. Model key: one per user (shared with a desktop agent), budget and models from the plan.
   const { key: modelKey, minted: keyRotated } = await ensureModelKey(db, keys, row.userId, plan);
 
   // 2. Instance token, stable across container recreation.
-  let instanceToken = row.instanceTokenEncrypted ? unseal(row.instanceTokenEncrypted, row.id) : null;
-  if (!instanceToken) {
-    instanceToken = randomToken("vxi_");
-    updates.instanceTokenEncrypted = seal(instanceToken, row.id);
-    updates.instanceTokenHash = sha256Hex(instanceToken);
-  }
-  // Persist secrets before they reach a container, so a crash never strands an unknown key.
-  if (Object.keys(updates).length) await db.update(instance).set(updates).where(eq(instance.id, row.id));
+  const instanceToken = await ensureInstanceToken(row, db);
 
   // 3. The organization's team skills volume is current before an agent mounts it.
-  let org: SpecInput["org"];
-  if (membership && policy) {
-    await writeTeamSkills(membership.orgId, { db, runtime, image: deps.settings.image, log });
-    org = { policy: agentPolicy(membership.orgName, policy, TEAM_SKILLS_DIR), skillsVolume: teamVolumeName(membership.orgId) };
-  }
+  const org = membership && policy ? await teamSkills(membership, policy, deps) : undefined;
 
   // 4. Volume and container.
   const volumeLabels = { [LABEL.managed]: "true", [LABEL.instanceId]: row.id, [LABEL.slug]: row.slug };
@@ -106,6 +94,69 @@ async function converge(row: Instance, deps: SyncDeps): Promise<SyncResult> {
     },
     deps.settings,
   );
+  const { created, recreated, started, previousPolicy } = await reconcileContainer(row, spec, { keepAwake, runtime, log });
+  if (started && !keepAwake && deps.registerSession) {
+    await deps.registerSession(row.containerName).catch((err: unknown) =>
+      log.warn({ err, slug: row.slug }, "sync: could not register a Sablier session"),
+    );
+  }
+  const after = await runtime.inspect(row.containerName);
+  await db
+    .update(instance)
+    .set({
+      status: after?.state === "running" ? "running" : "sleeping",
+      plan: plan.id,
+      image: spec.image,
+      lastError: null,
+    })
+    .where(eq(instance.id, row.id));
+  const policyNow = spec.labels[LABEL.policyHash];
+  if (membership && (created || recreated) && policyNow !== previousPolicy) {
+    await recordAudit(
+      { userId: null, orgId: membership.orgId, action: "agent.policy_applied", data: { member: row.userId, policy: policyNow, plan: plan.id } },
+      db,
+    );
+  }
+  log.info({ slug: row.slug, plan: plan.id, created, recreated, started, keepAwake }, "sync: converged");
+  return { action: "converged", created, recreated, started, keyRotated };
+}
+
+/** The agent's own bearer, sealed in the row; minted on first use. */
+async function ensureInstanceToken(row: Instance, db: Db): Promise<string> {
+  const existing = row.instanceTokenEncrypted ? unseal(row.instanceTokenEncrypted, row.id) : null;
+  if (existing) return existing;
+  const instanceToken = randomToken("vxi_");
+  // Persist secrets before they reach a container, so a crash never strands an unknown key.
+  await db
+    .update(instance)
+    .set({ instanceTokenEncrypted: seal(instanceToken, row.id), instanceTokenHash: sha256Hex(instanceToken) })
+    .where(eq(instance.id, row.id));
+  return instanceToken;
+}
+
+type PlanView = Awaited<ReturnType<typeof userPlan>>;
+
+/** Write the team skills volume, then the org part of the container spec. */
+async function teamSkills(
+  membership: NonNullable<PlanView["membership"]>,
+  policy: NonNullable<PlanView["policy"]>,
+  deps: SyncDeps,
+): Promise<SpecInput["org"]> {
+  const { db, runtime, log } = deps;
+  await writeTeamSkills(membership.orgId, { db, runtime, image: deps.settings.image, log });
+  return { policy: agentPolicy(membership.orgName, policy, TEAM_SKILLS_DIR), skillsVolume: teamVolumeName(membership.orgId) };
+}
+
+/**
+ * Make the container match the spec: recreate it when its config or image moved (the volume
+ * stays), create it when missing, and start it when it should be up.
+ */
+async function reconcileContainer(
+  row: Instance,
+  spec: ReturnType<typeof buildContainerSpec>,
+  ctx: { keepAwake: boolean; runtime: ContainerRuntime; log: Logger },
+): Promise<{ created: boolean; recreated: boolean; started: boolean; previousPolicy: string | undefined }> {
+  const { keepAwake, runtime, log } = ctx;
   let current = await runtime.inspect(row.containerName);
   const wasAsleep = current?.state === "stopped" && row.status === "sleeping";
   const previousPolicy = current?.labels[LABEL.policyHash];
@@ -132,30 +183,7 @@ async function converge(row: Instance, deps: SyncDeps): Promise<SyncResult> {
     await runtime.start(row.containerName);
     started = true;
   }
-  if (started && !keepAwake && deps.registerSession) {
-    await deps.registerSession(row.containerName).catch((err: unknown) =>
-      log.warn({ err, slug: row.slug }, "sync: could not register a Sablier session"),
-    );
-  }
-  const after = await runtime.inspect(row.containerName);
-  await db
-    .update(instance)
-    .set({
-      status: after?.state === "running" ? "running" : "sleeping",
-      plan: plan.id,
-      image: spec.image,
-      lastError: null,
-    })
-    .where(eq(instance.id, row.id));
-  const policyNow = spec.labels[LABEL.policyHash];
-  if (membership && (created || recreated) && policyNow !== previousPolicy) {
-    await recordAudit(
-      { userId: null, orgId: membership.orgId, action: "agent.policy_applied", data: { member: row.userId, policy: policyNow, plan: plan.id } },
-      db,
-    );
-  }
-  log.info({ slug: row.slug, plan: plan.id, created, recreated, started, keepAwake }, "sync: converged");
-  return { action: "converged", created, recreated, started, keyRotated };
+  return { created, recreated, started, previousPolicy };
 }
 
 /**

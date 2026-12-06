@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import base64
 import dataclasses
+import logging
 import struct
 import threading
 import time
@@ -26,6 +27,8 @@ from typing import Any, Callable, Optional
 from tools.computer_use.backend import ActionResult, CaptureResult, ComputerUseBackend, UIElement
 
 from . import protocol
+
+logger = logging.getLogger("vixi.relay")
 
 # Keyword arguments each backend call may carry (the ComputerUseBackend signatures).
 ALLOWED_ARGS: dict[str, frozenset[str]] = {
@@ -253,7 +256,8 @@ def _fallback_available() -> bool:
     try:
         provider = _fallback_provider()
         return bool(provider and provider.is_available())
-    except Exception:
+    except (ImportError, LookupError, OSError):  # as upstream's own provider check (tools/computer_use/tool.py)
+        logger.debug("vixi relay: no local computer-use fallback", exc_info=True)
         return False
 
 
@@ -402,5 +406,5 @@ class ComputerExecutor:
                 try:
                     backend.stop()
                 except Exception:
-                    pass
+                    logger.exception("vixi relay: the computer-use backend did not stop cleanly")
             threading.Thread(target=stop, name="vixi-relay-computer-stop", daemon=True).start()

@@ -44,9 +44,11 @@ def _active_provider() -> str:
     try:
         from hermes_cli.config import load_config_readonly
 
-        return str(((load_config_readonly() or {}).get("memory") or {}).get("provider") or "")
-    except Exception:
+        config = load_config_readonly()
+    except (OSError, ValueError):
         return ""
+    memory = config.get("memory") if isinstance(config, dict) else None
+    return str(memory.get("provider") or "") if isinstance(memory, dict) else ""
 
 
 def snapshot(store: Any) -> dict[str, Any]:

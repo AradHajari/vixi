@@ -30,6 +30,19 @@ interface RawKey {
 const PAGE = 100;
 const MAX_PAGES = 50;
 
+function toKeySpend(userId: string, k: RawKey): KeySpend {
+  return {
+    userId,
+    alias: k.key_alias ?? null,
+    spendToday: Number(k.spend ?? 0),
+    spendTotal: Number(k.total_spend ?? k.spend ?? 0),
+    budget: k.max_budget ?? null,
+    resetsAt: k.budget_reset_at ?? null,
+    lastActive: k.last_active ?? null,
+    models: k.models ?? [],
+  };
+}
+
 export async function listKeySpend(opts: { baseUrl?: string; masterKey?: string; fetchImpl?: typeof fetch } = {}): Promise<KeySpend[]> {
   const base = opts.baseUrl ?? process.env.LITELLM_URL ?? "http://litellm:4000";
   const master = opts.masterKey ?? process.env.LITELLM_MASTER_KEY ?? "";
@@ -44,17 +57,7 @@ export async function listKeySpend(opts: { baseUrl?: string; masterKey?: string;
     if (!res.ok) throw new Error(`LiteLLM /key/list answered ${res.status}`);
     const body = (await res.json()) as { keys?: RawKey[]; total_pages?: number };
     for (const k of body.keys ?? []) {
-      if (!k.user_id) continue;
-      out.push({
-        userId: k.user_id,
-        alias: k.key_alias ?? null,
-        spendToday: Number(k.spend ?? 0),
-        spendTotal: Number(k.total_spend ?? k.spend ?? 0),
-        budget: k.max_budget ?? null,
-        resetsAt: k.budget_reset_at ?? null,
-        lastActive: k.last_active ?? null,
-        models: k.models ?? [],
-      });
+      if (k.user_id) out.push(toKeySpend(k.user_id, k));
     }
     if (page >= (body.total_pages ?? 1)) break;
   }

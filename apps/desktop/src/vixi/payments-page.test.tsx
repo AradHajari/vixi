@@ -65,23 +65,23 @@ afterEach(async () => {
 
 describe('Vixi Payments page', () => {
   it('is off by default and leaves the document alone until its page renders', async () => {
-    const styles = document.head.querySelectorAll('style').length
+    const styles = window.document.head.querySelectorAll('style').length
     discoverBundledPlugins()
     expect($pluginRecords.get()['vixi-payments']).toMatchObject({ kind: 'bundled', status: 'disabled' })
     expect(registry.getArea('routes').some(item => item.source === 'plugin:vixi-payments')).toBe(false)
 
     await setPluginEnabled('vixi-payments', true)
     expect(registry.getArea('sidebar.nav').some(item => item.source === 'plugin:vixi-payments')).toBe(true)
-    expect(document.head.querySelectorAll('style').length).toBe(styles)
+    expect(window.document.head.querySelectorAll('style').length).toBe(styles)
 
     rest.mockResolvedValue(OVERVIEW)
     render(page())
     expect(await screen.findByText('62.40 USD of 300.00 USD')).toBeTruthy()
-    expect(document.head.querySelectorAll('style').length).toBe(styles + 1)
+    expect(window.document.head.querySelectorAll('style').length).toBe(styles + 1)
 
     cleanup() // the route unmounts when the plugin's page goes away
     await setPluginEnabled('vixi-payments', false)
-    expect(document.head.querySelectorAll('style').length).toBe(styles)
+    expect(window.document.head.querySelectorAll('style').length).toBe(styles)
   })
 
   it('shows limits, month spend and purchases, and saves edited limits', async () => {

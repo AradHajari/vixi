@@ -80,57 +80,64 @@ function openTarget(target: string | null, env: VixiEnv): Route | null {
 export function parseDeepLink(input: string, env: VixiEnv): Route | null {
   const url = parseUrl(input)
   if (!url) return null
+  if (url.protocol === `${URL_SCHEME}:`) return schemeRoute(url, env)
+  if (classifyUrl(url, env) === 'app') return appLinkRoute(url, env)
+  return null
+}
 
-  if (url.protocol === `${URL_SCHEME}:`) {
-    // vixi://open?url=… parses with host "open"; tolerate vixi:open?url=… and vixi:///open too.
-    const action = (url.host || url.pathname.replace(/^\/+/, '').split('/')[0] || '').toLowerCase()
-    const sub = url.host ? url.pathname.replace(/^\/+/, '') : url.pathname.replace(/^\/+/, '').split('/').slice(1).join('/')
-    switch (action) {
-      case 'open':
-        return openTarget(url.searchParams.get('url'), env)
-      case 'share': {
-        const share: SharePayload = {}
-        const text = clean(url.searchParams.get('text'))
-        const title = clean(url.searchParams.get('title'), 500)
-        const link = clean(url.searchParams.get('url'), 4000)
-        if (text) share.text = text
-        if (title) share.title = title
-        if (link && /^https?:\/\//i.test(link)) share.url = link
-        return share.text || share.url ? { kind: 'share', share } : null
-      }
-      case 'new':
-        return { kind: 'share', share: {} }
-      case 'ask': {
-        const text = clean(url.searchParams.get('text'))
-        return text ? { kind: 'share', share: { text, send: true } } : { kind: 'share', share: {} }
-      }
-      case 'scan':
-        return { kind: 'scan' }
-      case 'remind': {
-        const reminder = parseReminder(url.searchParams)
-        return reminder ? { kind: 'remind', reminder } : null
-      }
-      case 'settings':
-        return { kind: 'settings' }
-      case 'auth':
-        return sub === 'callback' ? { kind: 'authCallback', url: url.toString() } : null
-      default:
-        return null
+/** A `vixi://<action>/…` link. */
+function schemeRoute(url: URL, env: VixiEnv): Route | null {
+  // vixi://open?url=… parses with host "open"; tolerate vixi:open?url=… and vixi:///open too.
+  const action = (url.host || url.pathname.replace(/^\/+/, '').split('/')[0] || '').toLowerCase()
+  const sub = url.host ? url.pathname.replace(/^\/+/, '') : url.pathname.replace(/^\/+/, '').split('/').slice(1).join('/')
+  switch (action) {
+    case 'open':
+      return openTarget(url.searchParams.get('url'), env)
+    case 'share':
+      return shareRoute(url.searchParams)
+    case 'new':
+      return { kind: 'share', share: {} }
+    case 'ask': {
+      const text = clean(url.searchParams.get('text'))
+      return text ? { kind: 'share', share: { text, send: true } } : { kind: 'share', share: {} }
     }
+    case 'scan':
+      return { kind: 'scan' }
+    case 'remind': {
+      const reminder = parseReminder(url.searchParams)
+      return reminder ? { kind: 'remind', reminder } : null
+    }
+    case 'settings':
+      return { kind: 'settings' }
+    case 'auth':
+      return sub === 'callback' ? { kind: 'authCallback', url: url.toString() } : null
+    default:
+      return null
   }
+}
 
-  if (classifyUrl(url, env) === 'app') {
-    if (url.pathname === '/open' || url.pathname === '/open/') {
-      const target = url.searchParams.get('url')
-      return target ? openTarget(target, env) : { kind: 'agentPath', path: '/' }
-    }
-    if (url.pathname.startsWith('/open/')) {
-      const path = agentPathFrom(url.pathname.slice('/open/'.length), url.search)
-      return path ? { kind: 'agentPath', path } : null
-    }
-    return null
+/** `vixi://share?text=…&title=…&url=…`: needs text or an http(s) link. */
+function shareRoute(params: URLSearchParams): Route | null {
+  const share: SharePayload = {}
+  const text = clean(params.get('text'))
+  const title = clean(params.get('title'), 500)
+  const link = clean(params.get('url'), 4000)
+  if (text) share.text = text
+  if (title) share.title = title
+  if (link && /^https?:\/\//i.test(link)) share.url = link
+  return share.text || share.url ? { kind: 'share', share } : null
+}
+
+/** An https link on the app's own host: `/open?url=…` or `/open/<agent path>`. */
+function appLinkRoute(url: URL, env: VixiEnv): Route | null {
+  if (url.pathname === '/open' || url.pathname === '/open/') {
+    const target = url.searchParams.get('url')
+    return target ? openTarget(target, env) : { kind: 'agentPath', path: '/' }
   }
-
+  if (url.pathname.startsWith('/open/')) {
+    const path = agentPathFrom(url.pathname.slice('/open/'.length), url.search)
+    return path ? { kind: 'agentPath', path } : null
+  }
   return null
 }
 

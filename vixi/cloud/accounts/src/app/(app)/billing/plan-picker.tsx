@@ -23,6 +23,21 @@ async function post(path: string, body?: unknown): Promise<string> {
   return data.url;
 }
 
+/** One line on where the paid plan stands: trial, ending, payment failed or renewing. */
+function summaryText(
+  plan: { status: string | null; renews: string | null; cancelAtPeriodEnd: boolean; trialEnd: string | null },
+  storeName: string | null,
+): string | null {
+  if (plan.status === "trialing" && plan.trialEnd) return `Free trial until ${date(plan.trialEnd)}.`;
+  if (plan.cancelAtPeriodEnd && plan.renews) return `Ends ${date(plan.renews)}. You'll move to Free then.`;
+  if (plan.status === "past_due") {
+    return storeName
+      ? `Your last payment didn't go through. Update your payment method in ${storeName} to keep your plan.`
+      : "Your last payment didn't go through. Update your card to keep your plan.";
+  }
+  return plan.renews ? `Renews ${date(plan.renews)}.` : null;
+}
+
 export function PlanPicker(props: {
   plans: Plan[];
   current: PlanId;
@@ -46,21 +61,7 @@ export function PlanPicker(props: {
   // Stripe actions only on the web, and only for a plan Stripe bills (or no plan yet).
   const stripeActions = !props.inApp && !props.store;
 
-  const summary = (
-    <p className="muted text-[15px]">
-      {props.status === "trialing" && props.trialEnd
-        ? `Free trial until ${date(props.trialEnd)}.`
-        : props.cancelAtPeriodEnd && props.renews
-          ? `Ends ${date(props.renews)}. You'll move to Free then.`
-          : props.status === "past_due"
-            ? storeName
-              ? `Your last payment didn't go through. Update your payment method in ${storeName} to keep your plan.`
-              : "Your last payment didn't go through. Update your card to keep your plan."
-            : props.renews
-              ? `Renews ${date(props.renews)}.`
-              : null}
-    </p>
-  );
+  const summary = <p className="muted text-[15px]">{summaryText(props, storeName)}</p>;
 
   if (props.inApp) {
     return (

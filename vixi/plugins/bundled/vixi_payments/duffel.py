@@ -75,11 +75,13 @@ class DuffelClient:
 
 def _error_text(exc: urllib.error.HTTPError) -> str:
     try:
-        errors = json.loads(exc.read() or b"{}").get("errors") or []
-        messages = [str(e.get("message") or e.get("title") or "") for e in errors if isinstance(e, dict)]
-        detail = "; ".join(m for m in messages if m)[:400]
-    except Exception:
-        detail = ""
+        body = json.loads(exc.read() or b"{}")
+    except (OSError, ValueError):  # an unreadable or non-JSON error body
+        body = {}
+    errors = body.get("errors") if isinstance(body, dict) else None
+    messages = [str(e.get("message") or e.get("title") or "") for e in errors or [] if isinstance(e, dict)] \
+        if isinstance(errors, list) else []
+    detail = "; ".join(m for m in messages if m)[:400]
     if exc.code in (401, 403):
         return "Duffel refused the access token (check DUFFEL_ACCESS_TOKEN)."
     return f"Duffel answered {exc.code}" + (f": {detail}" if detail else ".")

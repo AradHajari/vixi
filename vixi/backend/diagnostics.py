@@ -254,7 +254,7 @@ def vixi_share(run_share_nous: Callable[..., None], module: dict) -> Callable[..
             print(f"\nNothing was uploaded. {exc}\n"
                   "Or run `vixi debug share --local > vixi-debug.txt` and attach the file instead.", file=sys.stderr)
             sys.exit(1)
-        except Exception as exc:
+        except Exception as exc:  # health: allow BLE001 -- the CLI's last stop, as upstream's _run_debug_share_nous: print the redacted failure and exit 1
             print(f"\nVixi upload failed: {redact_debug_support_text(exc)}\n\n"
                   "Run `vixi debug share --local > vixi-debug.txt` to save the report to a file instead, "
                   "or `vixi debug share` to upload the public summary.\n", file=sys.stderr)

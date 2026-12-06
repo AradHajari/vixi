@@ -11,6 +11,57 @@ import { CreateOrg, PendingInvites } from "./create-org";
 export const metadata: Metadata = { title: "Team" };
 export const dynamic = "force-dynamic";
 
+type Invites = Awaited<ReturnType<typeof pendingInvitesFor>>;
+type Policy = NonNullable<Awaited<ReturnType<typeof orgView>>>["policy"];
+
+/** Not in a team yet: invitations to answer and a form to start one. */
+function NoTeam({ invites, emailVerified }: { invites: Invites; emailVerified: boolean }) {
+  return (
+    <AppShell active="/org">
+      <h1 className="display text-[40px]">Team</h1>
+      <p className="muted text-[17px] mt-2 mb-10">
+        Bring your organization onto Vixi: one bill, single sign-on, shared skills and the guardrails you choose. Everyone keeps their own
+        private Vixi.
+      </p>
+      {invites.length > 0 ? (
+        <Section title="Invitations" description="Join a team you've been invited to.">
+          <PendingInvites invites={invites} />
+        </Section>
+      ) : null}
+      <Section title="Start a team" description="You'll be its owner. Invite people once it's set up.">
+        <CreateOrg emailVerified={emailVerified} />
+      </Section>
+    </AppShell>
+  );
+}
+
+function approvalsText(floor: string): string {
+  if (floor === "manual") return "Vixi asks before every risky action";
+  if (floor === "smart") return "at least smart approvals";
+  return "your choice";
+}
+
+/** The team's guardrails as a member sees them (admins get the form). */
+function PolicySummary({ policy }: { policy: Policy }) {
+  const toolLabel = new Map(TOOLSETS.map((t) => [t.id, t.label]));
+  return (
+    <ul className="grid gap-2 text-[15px]">
+      <li>
+        Models:{" "}
+        {policy.allowedModels.length ? policy.allowedModels.map((id) => MODEL_INFO[id]?.label ?? id).join(", ") : "your plan's models"}
+      </li>
+      <li>
+        Approvals:{" "}
+        {approvalsText(policy.approvalFloor)}
+      </li>
+      <li>
+        Turned off for the team:{" "}
+        {policy.disabledToolsets.length ? policy.disabledToolsets.map((t) => toolLabel.get(t) ?? t).join(", ") : "nothing"}
+      </li>
+    </ul>
+  );
+}
+
 export default async function OrgPage({ searchParams }: { searchParams: Promise<{ checkout?: string }> }) {
   const session = await requireSession("/org");
   const { checkout } = await searchParams;
@@ -18,29 +69,12 @@ export default async function OrgPage({ searchParams }: { searchParams: Promise<
 
   if (!view) {
     const invites = await pendingInvitesFor(session.user.email);
-    return (
-      <AppShell active="/org">
-        <h1 className="display text-[40px]">Team</h1>
-        <p className="muted text-[17px] mt-2 mb-10">
-          Bring your organization onto Vixi: one bill, single sign-on, shared skills and the guardrails you choose. Everyone keeps their own
-          private Vixi.
-        </p>
-        {invites.length > 0 ? (
-          <Section title="Invitations" description="Join a team you've been invited to.">
-            <PendingInvites invites={invites} />
-          </Section>
-        ) : null}
-        <Section title="Start a team" description="You'll be its owner. Invite people once it's set up.">
-          <CreateOrg emailVerified={session.user.emailVerified} />
-        </Section>
-      </AppShell>
-    );
+    return <NoTeam invites={invites} emailVerified={session.user.emailVerified} />;
   }
 
   const { membership: m, isAdmin } = view;
   // Models any plan offers; a policy can only narrow what each member's plan gives.
   const models = Object.keys(MODEL_INFO).filter((id) => Object.values(PLANS).some((p) => p.models.includes(id)));
-  const toolLabel = new Map(TOOLSETS.map((t) => [t.id, t.label]));
   return (
     <AppShell active="/org">
       <h1 className="display text-[40px]">{m.orgName}</h1>
@@ -75,24 +109,7 @@ export default async function OrgPage({ searchParams }: { searchParams: Promise<
             toolsets={TOOLSETS.map((t) => ({ id: t.id, label: t.label }))}
           />
         ) : (
-          <ul className="grid gap-2 text-[15px]">
-            <li>
-              Models:{" "}
-              {view.policy.allowedModels.length ? view.policy.allowedModels.map((id) => MODEL_INFO[id]?.label ?? id).join(", ") : "your plan's models"}
-            </li>
-            <li>
-              Approvals:{" "}
-              {view.policy.approvalFloor === "manual"
-                ? "Vixi asks before every risky action"
-                : view.policy.approvalFloor === "smart"
-                  ? "at least smart approvals"
-                  : "your choice"}
-            </li>
-            <li>
-              Turned off for the team:{" "}
-              {view.policy.disabledToolsets.length ? view.policy.disabledToolsets.map((t) => toolLabel.get(t) ?? t).join(", ") : "nothing"}
-            </li>
-          </ul>
+          <PolicySummary policy={view.policy} />
         )}
       </Section>
 

@@ -55,32 +55,35 @@ def quiz_sheet(title: str, questions: list[dict[str, Any]], *, answer_key: bool 
     for q in questions:
         topic = f'<div class="topic">{_e(q["topic"])}</div>' if q.get("topic") else ""
         body = f'{topic}<div>{_inline(q["prompt"])}</div>'
-        if q["kind"] in ("mcq", "multi"):
-            hint = " <em>(choose all that apply)</em>" if q["kind"] == "multi" else ""
-            body += hint + '<ol class="choices">' + "".join(f"<li>{_inline(c)}</li>" for c in q["choices"]) + "</ol>"
-        elif q["kind"] == "truefalse":
-            body += "<div>True &nbsp;/&nbsp; False</div>"
-        else:
-            body += '<div class="lines"></div>' * (4 if q["kind"] == "short" else 1)
+        body += _answer_space(q)
         items.append(f'<li class="q">{body}</li>')
     out = f'<ol class="quiz">{"".join(items)}</ol>'
     if answer_key:
         keys = []
         for q in questions:
-            if q["kind"] in ("mcq", "multi"):
-                ans = ", ".join(chr(65 + i) for i in q["answer"])
-            elif q["kind"] == "truefalse":
-                ans = "True" if q["answer"] else "False"
-            elif q["kind"] == "numeric":
-                ans = f"{q['answer']:g} {q.get('unit') or ''}".strip()
-            elif q["kind"] == "fill":
-                ans = " / ".join(q["answer"])
-            else:
-                ans = q["answer"]
+            ans = _KEY_TEXT.get(q["kind"], lambda q: q["answer"])(q)
             expl = f" — {_inline(q['explanation'])}" if q.get("explanation") else ""
             keys.append(f"<li><strong>{_inline(ans)}</strong>{expl}</li>")
         out += f'<section class="key"><h2>Answer key</h2><ol>{"".join(keys)}</ol></section>'
     return page(title, out, f"{len(questions)} questions")
+
+
+def _answer_space(q: dict[str, Any]) -> str:
+    if q["kind"] in ("mcq", "multi"):
+        hint = " <em>(choose all that apply)</em>" if q["kind"] == "multi" else ""
+        return hint + '<ol class="choices">' + "".join(f"<li>{_inline(c)}</li>" for c in q["choices"]) + "</ol>"
+    if q["kind"] == "truefalse":
+        return "<div>True &nbsp;/&nbsp; False</div>"
+    return '<div class="lines"></div>' * (4 if q["kind"] == "short" else 1)
+
+
+_KEY_TEXT = {
+    "mcq": lambda q: ", ".join(chr(65 + i) for i in q["answer"]),
+    "multi": lambda q: ", ".join(chr(65 + i) for i in q["answer"]),
+    "truefalse": lambda q: "True" if q["answer"] else "False",
+    "numeric": lambda q: f"{q['answer']:g} {q.get('unit') or ''}".strip(),
+    "fill": lambda q: " / ".join(q["answer"]),
+}
 
 
 def notes_sheet(title: str, markdown: str) -> str:

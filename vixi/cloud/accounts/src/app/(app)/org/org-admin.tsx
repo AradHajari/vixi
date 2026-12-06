@@ -653,38 +653,36 @@ const ACTIONS: Record<string, string> = {
   "agent.policy_applied": "agent took on the current guardrails",
 };
 
+type Pick = (k: string) => string;
+
+const prefixed = (word: string, value: string) => (value ? `${word} ${value}` : "");
+const field = (k: string) => (pick: Pick) => pick(k);
+
+/** What follows each action's verb in the log line, from the event's data. */
+const DETAILS: Record<string, (pick: Pick) => string> = {
+  "auth.sign_in": (pick) => prefixed("with", pick("method")),
+  "member.invited": field("email"),
+  "member.invitation_cancelled": field("email"),
+  "member.removed": field("memberEmail"),
+  "member.role_changed": (pick) => [pick("memberEmail"), prefixed("to", pick("role"))].filter(Boolean).join(" "),
+  "member.joined": (pick) => prefixed("via", pick("via")),
+  "sso.provider_registered": (pick) => pick("domain") || pick("provider"),
+  "sso.provider_updated": (pick) => pick("domain") || pick("provider"),
+  "sso.provider_deleted": (pick) => pick("domain") || pick("provider"),
+  "sso.domain_verified": (pick) => pick("domain") || pick("provider"),
+  "team_skill.created": field("skill"),
+  "team_skill.updated": field("skill"),
+  "team_skill.deleted": field("skill"),
+  "billing.team_subscription": field("status"),
+  "billing.seats": field("seats"),
+  "agent.policy_applied": field("memberEmail"),
+};
+
 function detail(e: AuditEvent): string {
   const d = e.data ?? {};
   const pick = (k: string) => (typeof d[k] === "string" || typeof d[k] === "number" ? String(d[k]) : "");
-  switch (e.action) {
-    case "auth.sign_in":
-      return pick("method") ? `with ${pick("method")}` : "";
-    case "member.invited":
-    case "member.invitation_cancelled":
-      return pick("email");
-    case "member.removed":
-    case "member.role_changed":
-      return [pick("memberEmail"), e.action === "member.role_changed" && pick("role") ? `to ${pick("role")}` : ""].filter(Boolean).join(" ");
-    case "member.joined":
-      return pick("via") ? `via ${pick("via")}` : "";
-    case "sso.provider_registered":
-    case "sso.provider_updated":
-    case "sso.provider_deleted":
-    case "sso.domain_verified":
-      return pick("domain") || pick("provider");
-    case "team_skill.created":
-    case "team_skill.updated":
-    case "team_skill.deleted":
-      return pick("skill");
-    case "billing.team_subscription":
-      return pick("status");
-    case "billing.seats":
-      return pick("seats");
-    case "agent.policy_applied":
-      return pick("memberEmail");
-    default:
-      return "";
-  }
+  const describe = Object.hasOwn(DETAILS, e.action) ? DETAILS[e.action] : undefined;
+  return describe ? describe(pick) : "";
 }
 
 export function AuditLog() {

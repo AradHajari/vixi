@@ -7,12 +7,15 @@ never sees card data: it gets ids, amounts and short reasons.
 
 from __future__ import annotations
 
+import logging
 import re
 from typing import Any, Callable, Optional
 
 from .duffel import DuffelClient, DuffelError, describe_slices, summarize_offer
 from .ledger import Ledger, Purchase
 from .mandate import CATEGORIES, Mandate, MandateError, check, currency_code, format_money, merchant_domain, to_minor
+
+logger = logging.getLogger(__name__)
 
 ROUTES = ("card", "stripe_link", "duffel")
 ROUTE_LABELS = {
@@ -174,6 +177,7 @@ class Payments:
         try:
             approved = bool(self._approve(message, description))
         except Exception:
+            logger.exception("vixi-payments: the approval prompt failed; the purchase is declined")
             approved = False  # a broken prompt never approves
         if not approved:
             p = self.ledger.transition(pid, expect=("pending",), status="declined",

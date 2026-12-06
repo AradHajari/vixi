@@ -28,7 +28,7 @@ import threading
 import time
 import uuid
 from dataclasses import dataclass, field
-from typing import Any, Optional
+from typing import Any, Awaitable, Callable, Optional
 
 from . import protocol
 from .audit import AuditLog
@@ -111,36 +111,49 @@ class RelayConnection:
     # ---- receiving -------------------------------------------------------------------------
     async def handle(self, frame: dict[str, Any]) -> None:
         kind = frame["t"]
-        if kind == "ws_msg":
-            stream = self._streams.get(int(frame.get("sid") or 0))
-            if stream is not None and not stream.ws.closed:
-                with contextlib.suppress(Exception):
-                    await stream.ws.send_str(str(frame.get("data") or ""))
-        elif kind in ("http_res", "computer_res"):
-            fut = self._pending.get(int(frame.get("rid") or 0))
-            if fut is not None and not fut.done():
-                fut.set_result(frame)
-        elif kind == "ws_opened":
-            stream = self._streams.get(int(frame.get("sid") or 0))
-            if stream is not None:
-                stream.opened.set()
-        elif kind == "ws_closed":
-            stream = self._streams.get(int(frame.get("sid") or 0))
-            if stream is not None:
-                stream.failed = str(frame.get("reason") or "closed")
-                stream.opened.set()
-                with contextlib.suppress(Exception):
-                    await stream.ws.close()
-        elif kind == "auth":
-            token = str(frame.get("token") or "")
-            if token:
-                self.token = token
-        elif kind == "bye":
-            self.hub.audit.record("relay.stopped", connection=self.id, device=self.device,
-                                  reason=str(frame.get("reason") or "stopped"))
-            raise _Bye()
-        else:
+        handler = self._HANDLERS.get(kind)
+        if handler is None:
             raise protocol.ProtocolError(f"unexpected frame {kind!r}")
+        await handler(self, frame)
+
+    async def _on_ws_msg(self, frame: dict[str, Any]) -> None:
+        stream = self._streams.get(int(frame.get("sid") or 0))
+        if stream is not None and not stream.ws.closed:
+            with contextlib.suppress(Exception):
+                await stream.ws.send_str(str(frame.get("data") or ""))
+
+    async def _on_result(self, frame: dict[str, Any]) -> None:
+        fut = self._pending.get(int(frame.get("rid") or 0))
+        if fut is not None and not fut.done():
+            fut.set_result(frame)
+
+    async def _on_ws_opened(self, frame: dict[str, Any]) -> None:
+        stream = self._streams.get(int(frame.get("sid") or 0))
+        if stream is not None:
+            stream.opened.set()
+
+    async def _on_ws_closed(self, frame: dict[str, Any]) -> None:
+        stream = self._streams.get(int(frame.get("sid") or 0))
+        if stream is not None:
+            stream.failed = str(frame.get("reason") or "closed")
+            stream.opened.set()
+            with contextlib.suppress(Exception):
+                await stream.ws.close()
+
+    async def _on_auth(self, frame: dict[str, Any]) -> None:
+        token = str(frame.get("token") or "")
+        if token:
+            self.token = token
+
+    async def _on_bye(self, frame: dict[str, Any]) -> None:
+        self.hub.audit.record("relay.stopped", connection=self.id, device=self.device,
+                              reason=str(frame.get("reason") or "stopped"))
+        raise _Bye()
+
+    _HANDLERS: dict[str, Callable[[RelayConnection, dict[str, Any]], Awaitable[None]]] = {
+        "ws_msg": _on_ws_msg, "http_res": _on_result, "computer_res": _on_result, "ws_opened": _on_ws_opened,
+        "ws_closed": _on_ws_closed, "auth": _on_auth, "bye": _on_bye,
+    }
 
     # ---- CDP endpoint ----------------------------------------------------------------------
     async def start_cdp_endpoint(self) -> str:
@@ -331,9 +344,12 @@ class RelayHub:
             self.audit.record("relay.connected", connection=conn.id, device=device, ip=ip, browser=caps["browser"],
                               computer=caps["computer"], computer_mode=mode if caps["computer"] else None)
             reason = await self._run(conn)
-        except Exception as exc:  # never take the gateway down with a relay error
+        except (OSError, protocol.ProtocolError) as exc:  # the line or the peer failed
             reason = f"error: {exc}"
             logger.warning("vixi relay: connection %s failed: %s", conn.id, exc)
+        except Exception as exc:  # never take the gateway down with a relay error
+            reason = f"error: {exc}"
+            logger.exception("vixi relay: connection %s failed", conn.id)
         finally:
             await conn.shutdown(reason)
             with self._lock:

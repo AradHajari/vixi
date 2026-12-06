@@ -256,7 +256,8 @@ class Plugin:
             try:
                 approved = bool(self._approve(title, description))
             except Exception:
-                approved = False
+                logger.exception("vixi-shopify: the approval prompt failed; the change is declined")
+                approved = False  # a broken prompt never approves
             if not approved:
                 self._record(dict(entry, outcome="declined"))
                 return {"ok": False, "declined": True,
@@ -279,7 +280,8 @@ def register(ctx: Any) -> None:
         try:
             return bool((ctx.get_config("shop", "") or _secret("SHOPIFY_SHOP")) and (
                 _secret("SHOPIFY_ACCESS_TOKEN") or (_secret("SHOPIFY_CLIENT_ID") and _secret("SHOPIFY_CLIENT_SECRET"))))
-        except Exception:
+        except RuntimeError:  # UnscopedSecretError: no profile scope here, so the tools stay hidden
+            logger.debug("vixi-shopify: secrets not readable here", exc_info=True)
             return False
 
     for name, handler in (("shopify_store", plugin.store), ("shopify_orders", plugin.orders),

@@ -64,7 +64,7 @@ def _google_via_hermes() -> lms.Getter:
             raise lms.LmsError("Google Classroom is not connected: run `hermes auth add vixi-study:google-classroom` "
                                "in a terminal (needs VIXI_STUDY_GOOGLE_CLIENT_ID)") from None
         except Exception as exc:
-            raise lms.LmsError(f"Google sign-in failed ({type(exc).__name__})") from None
+            raise lms.LmsError(f"Google sign-in failed ({type(exc).__name__})") from exc
         if resp.status in (401, 403):
             raise lms.LmsError(f"Google Classroom refused the request ({resp.status}); sign in again")
         if resp.status >= 300:
