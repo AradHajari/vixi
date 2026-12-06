@@ -27,9 +27,15 @@ def test_keeps_models_identifiers_paths_and_third_parties_like_the_renderer(text
     assert brand.rebrand_text(text) == text
 
 
-def test_docs_links_point_at_vixi_docs_and_keep_their_page():
-    text = "See https://hermes-agent.nousresearch.com/docs/user-guide/messaging/telegram"
-    assert brand.rebrand_text(text) == "See https://tavix.dev/docs/user-guide/messaging/telegram"
+@pytest.mark.parametrize(("text", "expected"), CASES["python"]["renamed"])
+def test_python_only_rules_repoint_docs_links_and_keep_their_page(text, expected):
+    assert brand.rebrand_text(text) == expected
+
+
+@pytest.mark.parametrize("text", CASES["python"]["kept"])
+def test_python_keeps_nous_portal_as_a_provider_name(text):
+    """The renderer rewords Nous account copy; the Python side still lists Nous Portal as a provider."""
+    assert brand.rebrand_text(text) == text
 
 
 def test_box_rows_keep_their_width():

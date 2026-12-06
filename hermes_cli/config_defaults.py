@@ -2279,7 +2279,8 @@ DEFAULT_CONFIG: dict[str, Any] = {
             "send": False,
             # Ingest endpoint (override for staging/local). Deliberately NOT env- overridable.
             # Non-HTTPS refused unless the host is localhost.
-            "endpoint": "https://telemetry.nousresearch.com/v1/telemetry",
+            # Vixi: no default ingest (upstream sends to Nous); set one to send (vixi/UPSTREAM-EDITS.md).
+            "endpoint": "",
         },
     },
 
@@ -2633,8 +2634,9 @@ DEFAULT_CONFIG: dict[str, Any] = {
         # Nous free tier: with no other provider configured, Hermes sets up a free Nous identity on
         # first use (inference on nous/welcome + connectors) and offers `/login` (terminal:
         # `hermes auth upgrade`) to sign in. false turns the free tier off entirely: nothing is set
-        # up and nothing is used.
-        "guest": True,
+        # up and nothing is used. Vixi: off by default; Vixi users sign in with a Vixi account
+        # (vixi/UPSTREAM-EDITS.md).
+        "guest": False,
     },
     # Google Vertex AI (Gemini). Auth is OAuth2 from a service-account JSON or ADC, NOT an API key;
     # the credential path lives in .env (VERTEX_CREDENTIALS_PATH / GOOGLE_APPLICATION_CREDENTIALS).

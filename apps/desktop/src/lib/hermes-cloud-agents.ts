@@ -5,6 +5,8 @@
  * `window.hermesDesktop.connections`, so a test rig stubs those bridge methods.
  */
 
+import { VIXI_SWITCHES } from '@vixi/services'
+
 import { hermesApiAs } from '@/api/client'
 import type { DesktopCloudAgent, DesktopCloudDiscoverResult, DesktopCloudStatus } from '@/global'
 import { runBackup, type TransferEndpoint, type TransferRequestFn } from '@/lib/agent-transfer'
@@ -33,7 +35,8 @@ function bridge() {
 
 /** Transfer is offered everywhere except a Webapp Hermes Cloud itself serves: that tab IS a cloud
  *  agent. */
-export const transferAvailable = (): boolean => !servedByHermesCloud()
+// Vixi: Backup → Cloud moves profiles to a Nous Cloud agent, so it is off (vixi/UPSTREAM-EDITS.md).
+export const transferAvailable = (): boolean => VIXI_SWITCHES.nousCloud && !servedByHermesCloud()
 
 /** `hermes backup` of the whole Hermes home on `owner`, then a save of the archive. */
 export async function backup(owner: TransferEndpoint, onLine?: (line: string) => void): Promise<BackupResult> {

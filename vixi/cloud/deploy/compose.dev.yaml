@@ -1,0 +1,48 @@
+# Local development on *.localhost, layered on compose.yaml:
+#
+#   ./scripts/dev-ca.sh          # once: a private CA and an edge certificate in ./dev-ca
+#   docker compose --profile build build && docker compose -f compose.yaml -f compose.dev.yaml up -d
+#
+# Differences from production:
+# - https on port 8443 (http on 8080 redirects), bound to 127.0.0.1, with a certificate from the
+#   private CA for app.localhost, models.localhost and *.agents.localhost. Agents trust that CA
+#   (mounted read-only) because the upstream OIDC provider refuses plain-http issuers.
+# - LiteLLM uses config.mock.yaml: canned replies, no provider keys.
+# - Mail goes to the accounts-web log (no RESEND_API_KEY).
+
+services:
+  traefik:
+    command:
+      - --global.checknewversion=false
+      - --global.sendanonymoususage=false
+      - --log.level=${TRAEFIK_LOG_LEVEL:-INFO}
+      - --accesslog=true
+      - --accesslog.fields.headers.defaultmode=drop
+      - --ping=true
+      - --entrypoints.traefik.address=:8082
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --providers.docker.network=vixi-agents
+      - --providers.file.directory=/etc/traefik/dynamic
+      - --entrypoints.web.address=:8080
+      - --entrypoints.web.http.redirections.entrypoint.to=websecure
+      - --entrypoints.web.http.redirections.entrypoint.scheme=https
+      - --entrypoints.websecure.address=:8443
+      - --entrypoints.websecure.http.tls=true
+      - --experimental.plugins.sablier.modulename=github.com/sablierapp/sablier-traefik-plugin
+      - --experimental.plugins.sablier.version=v1.6.0
+    ports: !override
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:8443:8443"
+    volumes:
+      - ./traefik/dev-tls.yaml:/etc/traefik/dynamic/tls.yaml:ro
+      - ./dev-ca/edge.pem:/certs/edge.pem:ro
+      - ./dev-ca/edge-key.pem:/certs/edge-key.pem:ro
+
+  litellm:
+    volumes: !override
+      - ./litellm/config.mock.yaml:/etc/litellm/config.yaml:ro
+
+  provisioner:
+    environment:
+      VIXI_AGENT_CA_BUNDLE_HOST_PATH: ${VIXI_AGENT_CA_BUNDLE_HOST_PATH:?run scripts/dev-ca.sh first}

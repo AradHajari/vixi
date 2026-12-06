@@ -15,7 +15,7 @@ export const esOnboarding: TranslationOverrides['onboarding'] = {
   chooseLater: 'Elegiré un proveedor más tarde',
   recommended: 'Recomendado',
   connected: 'Conectado',
-  featuredPitch: 'Una suscripción, más de 300 modelos frontier: la forma recomendada de usar Hermes',
+  featuredPitch: 'Inicia sesión con tu cuenta de Vixi para usar los modelos de Vixi',
   fireworksPitch: 'API directa de modelos: modelos frontier alojados en Fireworks',
   localModelsTitle: 'Ejecutar modelos localmente',
   localModelsPitch: 'Sin cuenta: descarga un modelo y ejecútalo en este equipo',

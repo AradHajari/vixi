@@ -1,5 +1,6 @@
 import type { ConnectorAccountRow, ConnectorToolsResult } from '@hermes/shared'
 import { useMutation, useQuery } from '@tanstack/react-query'
+import { VIXI_SWITCHES } from '@vixi/services'
 import { useCallback, useEffect, useMemo } from 'react'
 
 import { GATEWAY_NOT_CONNECTED_MESSAGE } from '@/api/client'
@@ -84,7 +85,7 @@ export function useConnectorsListQuery(scope: ProfileScope, enabled = true) {
   return useQuery({
     ...read('list'),
     ...listSeed,
-    enabled,
+    enabled: enabled && VIXI_SWITCHES.nousConnectors,
     queryFn: () => listConnectors(scope).catch(reportVersionSkew),
     queryKey: connectorsListQueryKey(scope)
   })
@@ -101,12 +102,14 @@ export function useHostedConnectors(scope: ProfileScope): HostedConnectorsView {
   const catalog = useQuery({
     ...read('catalog'),
     ...catalogSeed,
+    enabled: VIXI_SWITCHES.nousConnectors,
     queryFn: () => connectorCatalog(scope),
     queryKey: connectorsCatalogQueryKey(scope)
   })
 
   const accounts = useQuery({
     ...read('accounts'),
+    enabled: VIXI_SWITCHES.nousConnectors,
     queryFn: () => connectorAccounts(scope),
     queryKey: connectorsAccountsQueryKey(scope)
   })
@@ -139,7 +142,7 @@ export function useHostedConnectors(scope: ProfileScope): HostedConnectorsView {
 
   const policy = useQuery({
     ...read('policy'),
-    enabled: listed,
+    enabled: listed && VIXI_SWITCHES.nousConnectors,
     queryFn: () => connectorPolicy(scope),
     queryKey: connectorsPolicyQueryKey(scope)
   })

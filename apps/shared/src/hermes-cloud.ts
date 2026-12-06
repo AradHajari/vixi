@@ -5,7 +5,8 @@
  * `hermes update` against one.
  */
 
-const HERMES_CLOUD_HOST_SUFFIXES = ['.agents.nousresearch.com', '.agents.staging-nousresearch.com']
+// Vixi: Vixi Cloud agents live at `<label>.agents.tavix.dev` (vixi/desktop/services.ts; vixi/UPSTREAM-EDITS.md).
+const HERMES_CLOUD_HOST_SUFFIXES = ['.agents.nousresearch.com', '.agents.staging-nousresearch.com', '.agents.tavix.dev']
 
 /** Why an update target is skipped: the platform updates it. */
 export const HERMES_CLOUD_MANAGED = 'cloud-managed'

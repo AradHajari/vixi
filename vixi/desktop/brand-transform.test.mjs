@@ -5,12 +5,14 @@ import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 
 import { isBrandedSource, rebrandSource, rebrandText } from './brand-transform.mjs'
+import { VIXI_URL_REWRITES } from './services.ts'
 
 const appDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../apps/desktop')
 const run = (code, file = 'x.tsx') => rebrandSource(code, file, appDir)
-
-// Shared with the Python backend's tests (tests/vixi/test_brand_rules.py): both layers apply one rule set.
-const cases = JSON.parse(readFileSync(new URL('../brand/copy-cases.json', import.meta.url), 'utf8'))
+const readJson = rel => JSON.parse(readFileSync(new URL(rel, import.meta.url), 'utf8'))
+// Shared with the Python backend's tests (tests/vixi_brand/test_brand_rules.py): one rule set, one set of cases.
+const cases = readJson('../brand/copy-cases.json')
+const ruleSet = readJson('../brand/copy-rules.json')
 
 describe('rebrandText', () => {
   it('renames the product', () => {
@@ -19,6 +21,54 @@ describe('rebrandText', () => {
 
   it('keeps model names, identifiers, paths and third parties', () => {
     for (const s of cases.kept) assert.equal(rebrandText(s), s, s)
+  })
+})
+
+describe('Nous rules', () => {
+  it('rewords Nous account, portal and service copy to Vixi in every locale', () => {
+    for (const [from, to] of cases.renderer.renamed) assert.equal(rebrandText(from), to, from)
+  })
+
+  it('keeps the French pronoun and env names', () => {
+    for (const s of cases.renderer.kept) assert.equal(rebrandText(s), s, s)
+  })
+
+  it('keeps the Nous Portal provider name only as a whole literal', () => {
+    assert.equal(run("const name = 'Nous Portal'"), null)
+    assert.equal(run("const hint = 'Sign in to Nous Portal first'"), "const hint = 'Sign in to Vixi first'")
+  })
+})
+
+describe('shared rule file', () => {
+  it('scopes every group', () => {
+    for (const group of ruleSet.groups) assert.ok(['all', 'renderer', 'python'].includes(group.scope), group.name)
+  })
+
+  it("points Python's docs links where the renderer's go", () => {
+    const docs = VIXI_URL_REWRITES.find(([from]) => from === 'https://hermes-agent.nousresearch.com/docs')
+    const python = ruleSet.groups.find(group => group.name === 'links').rules
+    assert.equal(python.find(([pattern]) => pattern.includes('/docs'))?.[1], docs?.[1])
+  })
+})
+
+describe('URL rules', () => {
+  it('repoints upstream docs, legal and installer links to Vixi hosts', () => {
+    assert.equal(rebrandText('curl -fsSL https://hermes-agent.nousresearch.com/install.sh | sh'),
+      'curl -fsSL https://tavix.dev/install.sh | sh')
+    assert.equal(rebrandText('https://hermes-agent.nousresearch.com/docs/'), 'https://tavix.dev/docs/')
+    assert.equal(rebrandText('https://hermes-agent.nousresearch.com/docs/user-guide/security#tls'),
+      'https://tavix.dev/docs/user-guide/security#tls')
+    assert.equal(rebrandText('https://hermes-agent.nousresearch.com/docs/user-guide/desktop'), 'https://tavix.dev/docs/desktop')
+    assert.equal(rebrandText('https://portal.nousresearch.com/terms'), 'https://tavix.dev/terms')
+    assert.equal(rebrandText('https://portal.nousresearch.com/privacy'), 'https://tavix.dev/privacy')
+  })
+
+  it('keeps provider endpoints and partial matches', () => {
+    for (const s of ['https://portal.nousresearch.com', 'https://portal.nousresearch.com/billing',
+      'https://inference-api.nousresearch.com/v1', 'https://hermes-agent.nousresearch.com/docsearch',
+      'https://portal.nousresearch.com/terms-of-sale']) {
+      assert.equal(rebrandText(s), s, s)
+    }
   })
 })
 
@@ -47,15 +97,16 @@ describe('rebrandSource', () => {
     assert.equal(lines.length, src.split('\n').length)
   })
 
-  it('returns null when nothing changes', () => {
-    assert.equal(run("const a = 'hello'"), null)
-    assert.equal(run('// Hermes only in a comment'), null)
-  })
-
   it('reads a word after an escape sequence as a word', () => {
     assert.equal(run("const s = `${a}\\n\\nHermes retries`", 'x.ts'), "const s = `${a}\\n\\nVixi retries`")
     assert.equal(run("const s = 'Line\\tHermes'", 'x.ts'), "const s = 'Line\\tVixi'")
+    assert.equal(run("const s = '\\x41Hermes'", 'x.ts'), "const s = '\\x41Vixi'")
     assert.equal(run("const s = 'Copyright © 2026 Nous Research'", 'x.ts'), "const s = 'Copyright © 2026 Vixi AI'")
+  })
+
+  it('returns null when nothing changes', () => {
+    assert.equal(run("const a = 'hello'"), null)
+    assert.equal(run('// Hermes only in a comment'), null)
   })
 
   it('handles template middles', () => {

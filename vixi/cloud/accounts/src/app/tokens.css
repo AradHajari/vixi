@@ -1,0 +1,55 @@
+/* Generated from vixi/brand/tokens.json by scripts/gen-tokens.mjs. Do not edit by hand. */
+:root {
+  --vx-ink: #0B0B10;
+  --vx-paper: #FFFFFF;
+  --vx-mist: #F5F5F7;
+  --vx-cloud: #FBFBFD;
+  --vx-line: #E6E6EB;
+  --vx-muted: #6E6E73;
+  --vx-accent: #5B4FF5;
+  --vx-accent-on: #FFFFFF;
+  --vx-accent-ink: #4A3FE0;
+  --vx-success: #1DB46F;
+  --vx-warn: #F5A524;
+  --vx-danger: #E5484D;
+  --vx-prism-1: #8B7CFF;
+  --vx-prism-2: #5EC8FF;
+  --vx-prism-3: #5FE3B0;
+  --vx-prism-4: #FFB38A;
+  --vx-logo-ink: #0B0B10;
+  --vx-logo-star: #EF4036;
+  --vx-display-tracking: -0.03em;
+  --vx-display-weight: 600;
+  --vx-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --vx-radius-card: 28px;
+  --vx-radius-control: 999px;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --vx-ink: #F5F5F7;
+  --vx-paper: #000000;
+  --vx-mist: #0F0F13;
+  --vx-cloud: #16161C;
+  --vx-line: #26262E;
+  --vx-muted: #A1A1AA;
+  --vx-accent: #5B4FF5;
+  --vx-accent-on: #FFFFFF;
+  --vx-accent-ink: #9D90FF;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --vx-ink: #F5F5F7;
+    --vx-paper: #000000;
+    --vx-mist: #0F0F13;
+    --vx-cloud: #16161C;
+    --vx-line: #26262E;
+    --vx-muted: #A1A1AA;
+    --vx-accent: #5B4FF5;
+    --vx-accent-on: #FFFFFF;
+    --vx-accent-ink: #9D90FF;
+    color-scheme: dark;
+  }
+}

@@ -1,3 +1,4 @@
+import { VIXI_SWITCHES } from '@vixi/services'
 import { Component, type ErrorInfo, type ReactNode } from 'react'
 
 import { Button } from '@/components/ui/button'
@@ -210,9 +211,12 @@ function RootErrorFallback({ error, reset }: ErrorBoundaryFallbackProps) {
         <Button onClick={() => void window.hermesDesktop?.revealLogs()?.catch(() => undefined)} variant="text">
           {t.errors.openLogs}
         </Button>
-        <Button onClick={() => requestSendDiagnostics(error.stack || error.message)} variant="text">
-          {t.errors.sendDiagnostics}
-        </Button>
+        {/* Vixi: no diagnostics upload to Nous; logs stay local (vixi/UPSTREAM-EDITS.md). */}
+        {VIXI_SWITCHES.nousDiagnosticsUpload && (
+          <Button onClick={() => requestSendDiagnostics(error.stack || error.message)} variant="text">
+            {t.errors.sendDiagnostics}
+          </Button>
+        )}
       </ErrorState>
     </div>
   )

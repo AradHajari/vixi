@@ -10,6 +10,8 @@ import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 
+import { VIXI_URL_REWRITES } from './services.ts'
+
 const require = createRequire(import.meta.url)
 // Resolved lazily from the app that asks, so the transform uses the workspace's own TypeScript.
 let ts = null
@@ -18,29 +20,58 @@ function typescript(fromDir) {
   return ts
 }
 
-// The rule set is shared with the Python backend (vixi/backend/brand.py): vixi/brand/copy-rules.json.
-// "Hermes" followed by a digit or "-<digit>" is Nous's model family (e.g. "Hermes 4 405B") and is kept.
-// Nous Portal / Nous Research stay: they name a third-party provider.
+// The rule set is shared with the Python backend (vixi/backend/brand.py): vixi/brand/copy-rules.json, whose
+// comments say what each group renames and keeps. The renderer applies the groups scoped 'all' and
+// 'renderer', in file order.
 const RULES_FILE = fileURLToPath(new URL('../brand/copy-rules.json', import.meta.url))
-export const BRAND_RULES = JSON.parse(readFileSync(RULES_FILE, 'utf8')).rules
-  .map(([pattern, replacement]) => [new RegExp(pattern, 'g'), replacement])
+const RULE_SET = JSON.parse(readFileSync(RULES_FILE, 'utf8'))
+const compile = rules => rules.map(([pattern, replacement]) => [new RegExp(pattern, 'g'), replacement])
 
-const QUICK = /Hermes|Nous Research/
+/** The groups this transform applies, in order: `{ name, scope, rules: [RegExp, replacement][] }`. */
+export const RULE_GROUPS = RULE_SET.groups
+  .filter(group => group.scope === 'all' || group.scope === 'renderer')
+  .map(group => ({ name: group.name, scope: group.scope, rules: compile(group.rules) }))
+
+const rulesOf = name => RULE_GROUPS.find(group => group.name === name)?.rules ?? []
+/** Hermes → Vixi (shared with Python). */
+export const BRAND_RULES = rulesOf('product')
+/** Nous account, portal and service copy → Vixi (renderer only): the pair rules, then the rest. */
+export const NOUS_RULES = [...rulesOf('nous-pairs'), ...rulesOf('nous')]
+
+/** Whole string literals kept verbatim: the Nous Portal provider's display name (a third-party
+ *  provider, listed under "Other providers" like OpenRouter). */
+export const KEPT_LITERALS = new Set(RULE_SET.kept_literals.values)
+
+// Upstream docs, legal and installer links become Vixi's (vixi/desktop/services.ts). A prefix only
+// matches at a path boundary, so `/docs` never rewrites `/docsearch`.
+const escapeRegExp = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+// A rewrite is a prefix (deep paths carry over) unless it ends in `$`: then only that exact URL.
+export const URL_RULES = VIXI_URL_REWRITES.map(([from, to]) =>
+  from.endsWith('$')
+    ? [new RegExp(`${escapeRegExp(from.slice(0, -1))}(?![\\w.\\-/#?])`, 'g'), to]
+    : [new RegExp(`${escapeRegExp(from)}(?![\\w.-])`, 'g'), to]
+)
+
+const QUICK = /Hermes|Nous|nousresearch\.com/
 
 /** Apply the brand rules to a piece of user-visible text. */
 export function rebrandText(text) {
   if (!QUICK.test(text)) return text
   let out = text
-  for (const [pattern, replacement] of BRAND_RULES) out = out.replace(pattern, replacement)
+  for (const [pattern, replacement] of URL_RULES) out = out.replace(pattern, replacement)
+  for (const group of RULE_GROUPS) {
+    for (const [pattern, replacement] of group.rules) out = out.replace(pattern, replacement)
+  }
   return out
 }
 
-// An escape sequence in literal source text (`\n`, ` `, `\x41`, `\'`).
+// An escape sequence in literal source text (`\n`, `é`, `\x41`, `\'`).
 const ESCAPE = /(\\(?:u\{[0-9a-fA-F]+\}|u[0-9a-fA-F]{4}|x[0-9a-fA-F]{2}|[\s\S]))/
 
 /**
  * rebrandText for the raw source text of a literal. Escapes are kept verbatim and the text between them is
- * branded on its own, so `\n\nHermes` reads as a line starting with Hermes, not as the word "nHermes".
+ * branded on its own, so `\x41Hermes` and `\n\nHermes` read as the word Hermes, not as part of "41Hermes".
+ * URLs never contain a backslash, so splitting never cuts one.
  */
 function rebrandRaw(raw) {
   if (!raw.includes('\\')) return rebrandText(raw)
@@ -100,6 +131,10 @@ export function rebrandSource(code, fileName, fromDir = process.cwd()) {
         break
       default:
         break
+    }
+    if (span && span[1] > span[0]) {
+      const raw = code.slice(span[0], span[1])
+      if (KEPT_LITERALS.has(raw)) span = null
     }
     if (span && span[1] > span[0]) {
       const raw = code.slice(span[0], span[1])

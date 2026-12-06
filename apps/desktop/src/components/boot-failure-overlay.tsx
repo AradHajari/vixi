@@ -1,4 +1,5 @@
 import { useStore } from '@nanostores/react'
+import { VIXI_LINKS } from '@vixi/services'
 import { Dialog as DialogPrimitive } from 'radix-ui'
 import { type ComponentProps, lazy, type ReactNode, Suspense, useEffect, useState } from 'react'
 
@@ -114,7 +115,8 @@ function resolveRecoveryActions(input: RecoveryActionsInput): { actions: Recover
     const portalAction: RecoveryAction = {
       key: 'portal',
       label: copy.cloudDownCheckPortal,
-      onClick: () => openExternalLink('https://portal.nousresearch.com'),
+      // Vixi: cloud status and support are Vixi's (vixi/UPSTREAM-EDITS.md).
+      onClick: () => openExternalLink(VIXI_LINKS.status),
       icon: <ExternalLink />
     }
 

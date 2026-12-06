@@ -1,5 +1,9 @@
 {
-  "_comment": "Shared expectations for vixi/brand/copy-rules.json. Checked by vixi/desktop/brand-transform.test.mjs and tests/vixi/test_brand_rules.py, so the renderer and the Python backend apply the same rules.",
+  "_comment": [
+    "Shared expectations for vixi/brand/copy-rules.json, checked by vixi/desktop/brand-transform.test.mjs and",
+    "tests/vixi_brand/test_brand_rules.py. 'renamed' and 'kept' hold for both layers (groups scoped 'all');",
+    "'renderer' and 'python' hold for that layer only (its scoped groups)."
+  ],
   "renamed": [
     ["Welcome to Hermes", "Welcome to Vixi"],
     ["Hermes Agent is ready", "Vixi is ready"],
@@ -13,11 +17,45 @@
     ["Hermes Agent v0.23.6 (2026.12.5)", "Vixi v0.23.6 (2026.12.5)"],
     ["📖 **Hermes Commands**", "📖 **Vixi Commands**"],
     ["Run `hermes update` to update Hermes.", "Run `hermes update` to update Vixi."],
-    ["Copyright \u00a9 2026 Nous Research", "Copyright \u00a9 2026 Vixi AI"]
+    ["[backend] Hermes gateway is ready", "[backend] Vixi gateway is ready"],
+    ["warnings\\n\\nHermes retries", "warnings\\n\\nVixi retries"],
+    ["Copyright © 2026 Nous Research", "Copyright © 2026 Vixi AI"]
   ],
   "kept": [
     "Hermes 4 405B", "Hermes-4-70B", "Hermes4", "HermesDesktop", "@hermes/shared", "hermes", "hermes-agent",
-    "~/.hermes", "HERMES_HOME", "Nous Portal", "Nous Research", "docs/Hermes.md", "x.Hermes",
-    "X-Hermes-Session-Token", "NousResearch/hermes-agent"
-  ]
+    "~/.hermes", "HERMES_HOME", "NOUS_API_KEY", "docs/Hermes.md", "x.Hermes", "X-Hermes-Session-Token",
+    "NousResearch/hermes-agent"
+  ],
+  "renderer": {
+    "_comment": "Nous's account, portal and services are Vixi's in the renderer (main's P0b decision).",
+    "renamed": [
+      ["Sign in with a Nous account", "Sign in with a Vixi account"],
+      ["Share with Nous", "Share with Vixi"],
+      ["Partager avec Nous", "Partager avec Vixi"],
+      ["Mit Nous teilen", "Mit Vixi teilen"],
+      ["Von Nous geprüft.", "Von Vixi geprüft."],
+      ["来自 Nous 和社区的插件", "来自 Vixi 和社区的插件"],
+      ["One account for Hermes and Nous", "One account for Vixi"],
+      ["Vixi 与 Nous 共用一个账户", "Vixi 共用一个账户"],
+      ["Nous Portal Support", "Vixi support"],
+      ["Nous Portal 支持", "Vixi 支持"],
+      ["Create one in the Nous Portal, then come back here.", "Create one in Vixi, then come back here."],
+      ["Se connecter au portail Nous", "Se connecter à Vixi"],
+      ["Die Nous-Portal-Anmeldung", "Die Vixi-Anmeldung"],
+      ["Nous-Konto", "Vixi-Konto"],
+      ["دعم بوابة Nous", "دعم Vixi"],
+      ["Hermes Agent by Nous Research", "Vixi by Vixi"],
+      ["done.\\nNous will retry", "done.\\nVixi will retry"],
+      ["Nous Research", "Vixi"]
+    ],
+    "kept": ["Nous avons ouvert X", "Nous n'avons pas pu", "NOUS_INFERENCE_BASE_URL", "nous"]
+  },
+  "python": {
+    "_comment": "The Python side names Nous Portal as a third-party provider in prose, and repoints upstream docs links.",
+    "renamed": [
+      ["See https://hermes-agent.nousresearch.com/docs/user-guide/messaging/telegram",
+       "See https://tavix.dev/docs/user-guide/messaging/telegram"]
+    ],
+    "kept": ["Nous Portal", "Nous Research", "Sign in to Nous Portal first", "Nous Research Hermes 3 & 4 models"]
+  }
 }

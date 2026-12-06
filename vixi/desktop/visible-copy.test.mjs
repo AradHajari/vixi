@@ -1,0 +1,105 @@
+// Guard: no user-visible "Nous" or "Hermes" ships in the desktop app or webapp.
+//
+// Scans what the build ships, the way the build makes it: every app source the brand layer transforms
+// (renderer, Electron main, shared; locale files included) is run through rebrandSource, then every
+// string literal, template part and JSX text left in it is checked. JSON data under src/ is checked
+// after rebrandText, as vite-plugin.mjs applies it, and so is DESIGN.md (shown raw on the
+// design-system page). Anything matching outside ALLOWED fails, naming the file and the text.
+// Comments and identifiers are not shipped copy and are not read.
+import assert from 'node:assert/strict'
+import { readdirSync, readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import path from 'node:path'
+import { describe, it } from 'node:test'
+import { fileURLToPath } from 'node:url'
+
+import { isBrandedSource, rebrandSource, rebrandText } from './brand-transform.mjs'
+
+const here = path.dirname(fileURLToPath(import.meta.url))
+const repo = path.resolve(here, '../..')
+const appDir = path.join(repo, 'apps/desktop')
+const ts = createRequire(path.join(appDir, 'package.json'))('typescript')
+
+export const NOUS = /\bNous\b(?! (?:avons|n['’]avons)\b)/
+// "Hermes" as a product name: not model ids ("Hermes 4", "Hermes-4-70B"), identifiers ("HermesDesktop"),
+// paths or handles ("@hermes", "x.Hermes"), or header names ("X-Hermes-Session-Token").
+export const HERMES = /(?<![@/.\w-])Hermes(?![\w]|\s?-?\d)/
+
+/** Shipped text allowed to keep a name, each with its reason. Matched against the whole literal. */
+export const ALLOWED = new Map([
+  // The third-party provider's display name, kept like "OpenRouter" (brand-transform.mjs KEPT_LITERALS).
+  ['Nous Portal', 'provider display name']
+])
+
+function* walk(dir) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name)
+    if (entry.isDirectory()) {
+      if (entry.name !== 'node_modules') yield* walk(full)
+    } else {
+      yield full
+    }
+  }
+}
+
+function isModuleSpecifier(node) {
+  const parent = node.parent
+  if (!parent) return false
+  if (ts.isImportDeclaration(parent) || ts.isExportDeclaration(parent) || ts.isExternalModuleReference(parent)) return true
+  if (ts.isLiteralTypeNode(parent)) return true
+  return ts.isCallExpression(parent) && parent.arguments[0] === node &&
+    (parent.expression.kind === ts.SyntaxKind.ImportKeyword ||
+      (ts.isIdentifier(parent.expression) && parent.expression.text === 'require'))
+}
+
+function literals(code, file) {
+  const kind = file.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS
+  const sf = ts.createSourceFile(file, code, ts.ScriptTarget.Latest, true, kind)
+  const out = []
+  const visit = node => {
+    const isText = ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateHead(node) ||
+      ts.isTemplateMiddle(node) || ts.isTemplateTail(node) || node.kind === ts.SyntaxKind.JsxText
+    if (isText && !isModuleSpecifier(node)) {
+      const text = node.kind === ts.SyntaxKind.JsxText ? node.getText(sf) : node.text
+      out.push({ text, line: sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1 })
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(sf)
+  return out
+}
+
+/** Every shipped string that still names Nous or Hermes, as `file:line: text`. */
+export function findings() {
+  const found = []
+  for (const root of ['apps/desktop/src', 'apps/desktop/electron', 'apps/shared/src']) {
+    for (const file of walk(path.join(repo, root))) {
+      const rel = path.relative(repo, file).replaceAll('\\', '/')
+      if (/^apps\/desktop\/src\/.*\.jsonl?$/.test(rel)) {
+        rebrandText(readFileSync(file, 'utf8')).split('\n').forEach((line, i) => {
+          if (NOUS.test(line) || HERMES.test(line)) found.push(`${rel}:${i + 1}: ${line.trim().slice(0, 160)}`)
+        })
+        continue
+      }
+      if (!isBrandedSource(file)) continue
+      const code = readFileSync(file, 'utf8')
+      const branded = rebrandSource(code, file, appDir) ?? code
+      for (const { text, line } of literals(branded, file)) {
+        if (!(NOUS.test(text) || HERMES.test(text)) || ALLOWED.has(text.trim())) continue
+        found.push(`${rel}:${line}: ${text.trim().replace(/\s+/g, ' ').slice(0, 160)}`)
+      }
+    }
+  }
+  // Markdown shown as text in the app (`?raw` imports, rebranded by vite-plugin.mjs).
+  rebrandText(readFileSync(path.join(appDir, 'DESIGN.md'), 'utf8')).split('\n').forEach((line, i) => {
+    if (NOUS.test(line) || HERMES.test(line)) found.push(`apps/desktop/DESIGN.md:${i + 1}: ${line.trim().slice(0, 160)}`)
+  })
+  return found
+}
+
+describe('shipped copy', () => {
+  it('names neither Nous nor Hermes outside the allowlist', () => {
+    const found = findings()
+    assert.equal(found.length, 0, `${found.length} shipped strings still name Nous or Hermes:\n${found.join('\n')}`)
+  })
+})

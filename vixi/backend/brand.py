@@ -43,15 +43,26 @@ F = TypeVar("F", bound=Callable[..., Any])
 
 
 @lru_cache(maxsize=1)
+def _rule_set() -> dict[str, Any]:
+    return json.loads(RULES_FILE.read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=1)
 def _rules() -> tuple[tuple[re.Pattern[str], str], ...]:
-    data = json.loads(RULES_FILE.read_text(encoding="utf-8"))
-    pairs = [*data["links"], *data["rules"]]
+    """The groups scoped ``all`` and ``python``, in file order (the ``renderer`` groups reword Nous's account
+    copy in the app; the Python side still names Nous Portal as a third-party provider)."""
+    pairs = [rule for group in _rule_set()["groups"] if group["scope"] in ("all", "python") for rule in group["rules"]]
     return tuple((re.compile(pattern, _FLAGS), replacement) for pattern, replacement in pairs)
 
 
+@lru_cache(maxsize=1)
+def _kept_literals() -> frozenset[str]:
+    return frozenset(_rule_set()["kept_literals"]["values"])
+
+
 def rebrand_text(text: str) -> str:
-    """Apply the brand rules to one piece of user-visible text."""
-    if not isinstance(text, str) or not _QUICK.search(text):
+    """Apply the brand rules to one piece of user-visible text (a whole kept literal stays as it is)."""
+    if not isinstance(text, str) or not _QUICK.search(text) or text in _kept_literals():
         return text
     original = text
     for pattern, replacement in _rules():
@@ -60,6 +71,23 @@ def rebrand_text(text: str) -> str:
     if "\n" not in original and len(text) < len(original) and _BOX_ROW.match(original):
         left, body, right = _BOX_ROW.match(text).groups()  # type: ignore[union-attr]
         text = left + body + " " * (len(original) - len(text)) + right
+    return text
+
+
+# "Hermes Agent" / "Hermes Desktop" / "Hermes desktop": phrases that can only mean the product.
+_PRODUCT_PHRASES = (
+    (re.compile(r"\bHermes (?:Agent|Desktop)\b"), PRODUCT),
+    (re.compile(r"\bHermes desktop\b"), f"{PRODUCT} desktop"),
+)
+
+
+def rebrand_product_phrases(text: str) -> str:
+    """Rename only the product phrases in text that may also carry other data (a tool error can quote a
+    file name or an exception: "Hermes.md" stays). Use :func:`rebrand_text` for text upstream wrote whole."""
+    if not isinstance(text, str) or "Hermes" not in text:
+        return text
+    for pattern, replacement in _PRODUCT_PHRASES:
+        text = pattern.sub(replacement, text)
     return text
 
 

@@ -12,6 +12,7 @@ Everything Vixi lives under `vixi/`. This ledger lists every upstream file the f
 | `apps/desktop/product-identity.cjs` | Variant names, app id prefix (`dev.tavix`) and MSIX org (`VixiAI`), inline (the file ships in the app; checked by `vixi/desktop/identity.test.mjs`) | Packaging identity |
 | `apps/desktop/electron-builder.config.cjs` | Release repo, DMG title, publisher display name, deb maintainer, copyright, packaged description and author from an inline `vixiIdentity` block (tests copy `apps/desktop` alone) | Same |
 | `scripts/msix-shared.mjs` | `OUT_OF_STORE_PUBLISHER` = `VIXI_MSIX_PUBLISHER` or `CN=Vixi AI`, inline (tests copy `scripts/` alone) | Must equal the Windows signing certificate subject |
+| `scripts/bundles/appimage_checks.py`, `nix/tests/desktop-backend.py` | The gateway-ready log check accepts `Vixi` as well as `Hermes` | The brand layer renames the product in log lines too (people read logs); these are the only checks that parse one |
 | `scripts/generate_icons.py` | `cmd_write` ends by calling `vixi/brand/tools/build_icons.py` `write_icons(out)` | Every build path (bundle staging `--out`, commit/canary builds, developer runs) regenerates icons from upstream art; this puts Vixi art back over the desktop and web targets |
 | `apps/desktop/electron/main.ts` | Dev-only AppUserModelID fallback `dev.tavix.vixi` | Windows notifications in unpackaged dev runs |
 | `apps/desktop/electron/local-runtime-version.ts` | `parseLocalRuntimeVersion` accepts `Vixi v…` as well as `Hermes Agent v…` | `hermes --version` now prints `Vixi v…`; older or remote runtimes still print the old line |
@@ -22,10 +23,35 @@ Everything Vixi lives under `vixi/`. This ledger lists every upstream file the f
 | `apps/desktop/electron/product-identity.test.ts`, `main-window-lifecycle.test.ts` | Expect `vixi` / `vixi://` | Follow the two edits above |
 | `apps/desktop/src/lib/hermes-open-target.ts` | Accepts `vixi://` targets (one condition); `hermes://` stays accepted | In-app links and notification targets use the Vixi scheme; plugins written for upstream keep working |
 | `apps/desktop/src/app/contrib/hooks/use-desktop-integrations.ts` | 2 imports and a `vixi://open?url=` branch in the deep-link listener | Contract route; the logic is in the added files below |
+| `apps/desktop/tsconfig.json`, `apps/desktop/vite.config.ts` | `@vixi/services` path alias to `vixi/desktop/services.ts` | One hosts/switches module shared by the renderer, the brand transform and its tests |
+| `providers/__init__.py` | `_bundled_plugin_dirs()` also scans `vixi/plugins/model_providers/` | Discovers the `vixi` model provider without moving it into the upstream plugin tree |
+| `hermes_cli/web_server.py` | Mounts the `vixi` provider's `web_router()` (`/api/vixi/*`) after the OAuth routes | Account and Vixi Cloud data for the desktop; the OIDC grant stays in the backend |
+| `hermes_cli/models_catalog_static.py` | `picker_after: "^"` puts a plugin row first | Vixi leads the model/provider pickers; Nous Portal stays an ordinary row |
+| `hermes_cli/config_defaults.py` | `nous.guest` defaults to `false`; `telemetry.shared_metrics.endpoint` defaults to `""` | No Nous free tier; no default telemetry ingest |
+| `hermes_cli/observability/shared_metrics_send_config.py` | `DEFAULT_ENDPOINT = ""`; nothing is sent without a configured endpoint | Same: telemetry never goes to Nous |
+| `apps/shared/src/hermes-cloud.ts` | Adds `.agents.tavix.dev` to the cloud host suffixes | Vixi Cloud agents are cloud connections |
+| `apps/desktop/src/app/settings/index.tsx` | The `billing` slot renders `VixiAccountSettings`; billing/subscription reads removed, `canViewPlans = false` | Settings → Vixi Account; upstream's billing code stays in tree, unrouted |
+| `apps/desktop/src/app/settings/usage/index.tsx` | Billing link is `VIXI_LINKS.billing`, no Nous billing read | Plans live on app.tavix.dev |
+| `apps/desktop/src/app/settings/gateway-settings.tsx` | Cloud mode renders `VixiCloudPanel`; the Nous Cloud panel and its status read sit behind `VIXI_SWITCHES.nousCloud` | Vixi Cloud replaces Nous Cloud (desktop and webapp) |
+| `apps/desktop/src/lib/hermes-cloud-agents.ts` | `transferAvailable()` requires `VIXI_SWITCHES.nousCloud` | Hides Backup → Cloud (a Nous Cloud transfer) |
+| `apps/desktop/src/components/onboarding/index.tsx` | `FEATURED_ID` is `vixi`; `NOUS_FALLBACK` replaced by a Vixi fallback | Onboarding features the Vixi account |
+| `apps/desktop/src/components/onboarding/providers.tsx` | `PROVIDER_ORDER` leads with `vixi`, `nous` last; rows use `ProviderLogo` | Never feature Nous; only Vixi shows Vixi art |
+| `apps/desktop/src/lib/model-status-label.ts` | `vixi: 'Vixi'` display name | Provider rows and the model pill |
+| `apps/desktop/src/app/settings/constants.ts` | `VIXI_` provider group first; `NOUS_` moved to priority 20 with a neutral description | Demote Nous to an ordinary provider |
+| `apps/desktop/src/i18n/{en,de,es,fr,ja,ru,zh}_onboarding.ts`, `ar_boot.ts`, `zh-hant_boot.ts`; `redesign/ru.ts` | `featuredPitch` reworded to the Vixi pitch; the redesign ru overlay drops its own pitch so the base one shows | The featured row's pitch, in every locale that has its own |
+| `apps/desktop/src/app/shell/terms-butterbar.tsx` | Shown only with `VIXI_SWITCHES.nousFreeTier` | Nous terms notice belongs to the Nous free tier |
+| `apps/desktop/src/app/capabilities/connectors/{derive.ts,data/queries.ts,hosted-notice.tsx}` | Hosted phase `unavailable`, hosted reads disabled, notice hidden unless `VIXI_SWITCHES.nousConnectors` | Nous hosted connectors off; MCP and local connectors untouched |
+| `apps/desktop/src/app/settings/toolset-config-panel.tsx` | Drops `requires_nous_auth` / `managed_nous_feature` backends unless `VIXI_SWITCHES.nousBilling` | No Tool Gateway "Nous subscription" rows or copy |
+| `apps/desktop/src/components/error-boundary.tsx`, `components/assistant-ui/thread/assistant-message.tsx`, `app/update-error-report.tsx` | "Send diagnostics" behind `VIXI_SWITCHES.nousDiagnosticsUpload` | The upload goes to Nous; open logs / copy stay |
+| `apps/desktop/src/store/shared-metrics.ts`, `app/settings/config-settings.tsx` | Offer pending and the Settings switch require `VIXI_SWITCHES.nousTelemetry` | No usage-stats consent strip, card, dialog or switch |
+| `apps/desktop/src/components/boot-failure-overlay.tsx` | Cloud-down "check status" opens `VIXI_LINKS.status` | Vixi status page |
+| `apps/desktop/src/app/pet-generate/components/generate-unavailable.tsx` | Drops the Nous Portal key link | Nous Portal is named only as a provider row |
 
 Added files (no upstream counterpart, so they never conflict): `apps/desktop/src/lib/vixi-open-link.ts` (which agent URLs `vixi://open` may open), `apps/desktop/src/store/vixi-open-link.ts` (switch connection and show the page, or toast a refusal), and their tests.
 
 ### Python backend brand layer (`vixi/backend/`, rules shared with the renderer in `vixi/brand/copy-rules.json`)
+
+`copy-rules.json` holds ordered rule groups, each scoped `all`, `renderer` or `python`, plus `kept_literals`. The renderer (`vixi/desktop/brand-transform.mjs`) applies `all` + `renderer` after its URL rewrites (`vixi/desktop/services.ts`); Python applies `all` + `python`. The Nous rewording is renderer-only: the Python side still names Nous Portal as a third-party provider and hides its Nous surfaces in code. Expected results for both layers: `vixi/brand/copy-cases.json`.
 
 Each upstream module opts in from one marked line (`# Vixi brand layer`) plus an import. Rebranding happens at runtime, so dev runs, the desktop payload and the Docker image all behave the same.
 
@@ -36,7 +62,7 @@ Each upstream module opts in from one marked line (`# Vixi brand layer`) plus an
 | `agent/prompt_builder.py` | Module end: `DEFAULT_AGENT_IDENTITY = vixi_identity(...)`; `rebrand_names` on help guidance, steer note, platform hints, `hud_surface_note`, `build_environment_hints` | "You are Vixi, built by Vixi AI", spec kept verbatim; docs at tavix.dev |
 | `agent/system_prompt.py` | Module end: `rebrand_names` on `_active_profile_line` | "Active Vixi profile" |
 | `hermes_cli/default_soul.py` | `DEFAULT_SOUL_MD, _LEGACY_TEMPLATE_SOULS = brand_default_soul(...)` | Vixi seed; an untouched Hermes seed upgrades in place, edited files never |
-| `hermes_cli/banner.py` | Maker label `Vixi AI`; module end: `HERMES_AGENT_LOGO = VIXI_LOGO`, `rebrand_names` on `format_banner_version_label` | Banner wordmark, title, `--version` |
+| `hermes_cli/banner.py` | Maker label `Vixi AI`; module end: `HERMES_AGENT_LOGO = VIXI_LOGO`, `rebrand_names` on `format_banner_version_label`, `get_latest_release_tag = vixi_release_link(...)` | Banner wordmark, title, `--version`; the version tag links to github.com/AradHajari/vixi/releases (the list: local tags are upstream's) |
 | `hermes_cli/skin_engine.py` | `brand_skins(_BUILTIN_SKINS)` after the table | Agent name, welcome, response label of the built-in skins |
 | `hermes_cli/_parser.py` | `HermesArgumentParser.format_help` rebrands (vixi imported inside the method) | Every `--help` page (subparsers inherit the class). Not a top-level import: `hermes_bootstrap` loads this module before application code |
 | `hermes_cli/subcommands/dashboard.py` | Lean `serve` parser is a `HermesArgumentParser` | `hermes serve --help` is branded on the lean path too |
@@ -46,6 +72,12 @@ Each upstream module opts in from one marked line (`# Vixi brand layer`) plus an
 | `gateway/relay/command_manifest.py` | Module end: `rebrand_call_args` on `_cmd` | Relay slash-command descriptions |
 | `tools/registry.py` | `register()` rebrands core (non-plugin, non-MCP) schema descriptions in place | Tool descriptions; third-party text untouched |
 | `tools/schemas.py` | `_DYNAMIC_SCHEMA_REWRITERS` wrapped | Rewritten core tool descriptions (`execute_code`, …) |
+| `tools/registry.py` `tool_error` | `rebrand_product_phrases` on the message | "only available in the Hermes desktop app"-style errors; only product phrases, so quoted file names and exceptions stay |
+| `tools/desktop_ui.py` | Module end: `rebrand_call_args` on `emit_or_error` | The desktop-only message every GUI tool passes |
+| `tools/deferral.py` | Module end: `rebrand_names` on `out_of_scope_reason` | Missing-surface reason the model reads |
+| `gateway/local_desktop_ui.py` | Module end: `rebrand_names` on the three "no window answered" replies | Model-facing tool replies |
+| `gateway/session.py` | Module end: `rebrand_names` on `build_channel_continuity_note` | Model-facing continuity note |
+| `gateway/run_notifications.py`, `gateway/session_automation.py` | `INTERNAL_NOTIFICATION_FOOTER` branded; `UPSTREAM_INTERNAL_NOTIFICATION_FOOTER` kept and matched by the idempotence check and the fold's strip | Model-facing footer; a notification stored before the rename still counts as marked |
 | `cron/blueprint_catalog.py` | `blueprint_deeplink` uses `DESKTOP_SCHEME` (`vixi://`) | The desktop registers only `vixi://` |
 | `SOUL.md`, `docker/SOUL.md` | Lead sentence "You are Vixi, built by Vixi AI." | Repo and container SOUL seeds |
 | `tests/fixtures/prompt_surface/**` | Re-rendered (`scripts/ci/prompt_surface.py render`) | Snapshot of the branded stock prompt and tools |
@@ -55,6 +87,24 @@ Each upstream module opts in from one marked line (`# Vixi brand layer`) plus an
 Literal one-word edits (Hermes → Vixi) in copy no chokepoint reaches, each a chat reply, channel error, or name shown in a third-party app: `gateway/session_ingress.py` (5 replies), `gateway/session_settlement_recovery.py` (4), `gateway/session_api_turn.py`, `gateway/session_handoff.py`, `gateway/session_tui_reads.py` + `tui_gateway/methods_session.py` (status title), `gateway/platforms/base_exec_approval.py` (approval header), `gateway/platforms/whatsapp_common.py` + `scripts/whatsapp-bridge/bridge.js` (reply prefix, kept equal; linked-device name), `gateway/relay/adapter.py` (task card title), `plugins/platforms/discord/adapter.py` (intents guidance), `plugins/platforms/email/adapter.py` (default subject), `plugins/platforms/telegram/adapter.py`, `plugins/platforms/whatsapp/adapter.py` (2 errors), `plugins/platforms/matrix/adapter.py` (device name), `plugins/platforms/irc/adapter.py` (realname), `plugins/platforms/slack/adapter.py` + `hermes_cli/slack_cli.py` (manifest name/description).
 
 Parsers that match text the layer now renames, widened to accept both: `gateway/relay/__init__.py` (stock skin name not forwarded as display name), `plugins/platforms/discord/adapter.py` (`(Hermes|Vixi) update` notice), `hermes_cli/kanban_db_dispatch.py` (`☤ (Hermes|Vixi)` log chrome).
+
+## New files inside upstream trees
+
+Fresh Vixi code that has to sit where upstream tooling (Tailwind, oxlint, vitest, pytest) reaches it. No upstream file conflicts with them.
+
+- `apps/desktop/src/vixi/` — Vixi Account page, Vixi Cloud panel, provider logo, `/api/vixi` client, copy, tests, `testing.ts`
+- `tests/vixi_provider/` — pytest for the `vixi` provider against a fake issuer and API (not `tests/vixi/`: a `tests/vixi` package shadows the `vixi` namespace package for upstream tests that put `tests/` first on `sys.path`)
+- `tests/vixi_brand/` — guards for the Python brand layer and the shared copy rules
+
+## Upstream tests changed
+
+Only tests asserting replaced Nous behaviour.
+
+- `tests/conftest.py` — autouse `_upstream_nous_guest_default` (skips every `tests/vixi_*` directory): upstream tests run with `nous.guest: true` (their default); `tests/vixi_provider/` and `tests/vixi_brand/` keep Vixi's
+- `tests/hermes_cli/test_shared_metrics_send_config.py` — no default endpoint; consent without an endpoint sends nothing
+- `tests/hermes_cli/serve_handler_ledger.json` — regenerated for the `/api/vixi/*` routes
+- `apps/desktop/src/components/onboarding/index.test.tsx` — Vixi featured, Nous Portal behind "Other providers"
+- `apps/desktop/src/app/agent-settings/viewed-agent-owner.test.tsx`, `app/capabilities/connectors/{data/queries-rules,hosted-notice}.test.tsx`, `app/discovery/usage-stats-offer.test.tsx`, `app/settings/{gateway-settings,toolset-config-panel}.test.tsx`, `app/updates-overlay.report.test.tsx`, `components/assistant-ui/connector-directory-card.test.tsx`, `components/shared-metrics/{consent-dialog,consent-strip}.test.tsx` — one `vi.mock('@vixi/services', …nousServicesOn(await real()))` line so they keep covering upstream's switched-off Nous surface
 
 ## Replaced assets
 
@@ -69,6 +119,6 @@ Same file names, Vixi art. Regenerate with `scripts/run-in-hermes-env python vix
 
 ## Known upstream identifiers kept on purpose
 
-These are internal names, not user-facing copy: `HERMES_*` env vars, the `~/.hermes` home, `window.hermesDesktop`, `@hermes/*` packages, the `hermes` CLI, `localStorage` keys, and the `X-Hermes-Session-Token` header. Renaming any of them would break every upstream merge and users' existing data, and users never see them.
+Nous Portal stays an ordinary third-party provider (provider id `nous`, display name "Nous Portal" under Other providers) and the plugin catalog origin is unchanged. These are internal names, not user-facing copy: `HERMES_*` env vars, the `~/.hermes` home, `window.hermesDesktop`, `@hermes/*` packages, the `hermes` CLI, `localStorage` keys, and the `X-Hermes-Session-Token` header. Renaming any of them would break every upstream merge and users' existing data, and users never see them.
 
 Also kept: the system-prompt markers `# Hermes runtime environment` / `<!-- End Hermes runtime environment -->` (persisted prompts are parsed on them), the `hermes-agent` skill name, `HERMES_AGENT_LOGO`-style Python names, and the `hermes` binary in command examples (the desktop, Docker and installer launchers publish only `hermes`; a `vixi` alias would have to be added to all of them first).

@@ -1,5 +1,6 @@
 import type { ModelOptionProvider } from '@hermes/shared'
 import { useStore } from '@nanostores/react'
+import { VIXI_LINKS, VIXI_PROVIDER_ID, VIXI_PROVIDER_NAME } from '@vixi/services'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { Badge } from '@/components/ui/badge'
@@ -563,17 +564,17 @@ function Header({ page }: { page: boolean }) {
   )
 }
 
-export const FEATURED_ID = 'nous'
+export const FEATURED_ID = VIXI_PROVIDER_ID
 
-// Stand-in for the Nous row when the OAuth provider list could not be read
+// Stand-in for the Vixi row when the OAuth provider list could not be read
 // (it failed or came back empty, which drops the picker onto the key form).
 // Starting sign-in only needs the id; the backend's start reply decides the flow.
-const NOUS_FALLBACK: OAuthProvider = {
-  cli_command: 'hermes auth add nous',
-  docs_url: 'https://portal.nousresearch.com',
-  flow: 'device_code',
+const FEATURED_FALLBACK: OAuthProvider = {
+  cli_command: 'hermes auth add vixi',
+  docs_url: VIXI_LINKS.account,
+  flow: 'pkce',
   id: FEATURED_ID,
-  name: 'Nous Portal',
+  name: VIXI_PROVIDER_NAME,
   status: { logged_in: false }
 }
 
@@ -728,7 +729,7 @@ function KeyFormStep({
   onSelect: (provider: OAuthProvider) => void
   providers: OAuthProvider[]
 }) {
-  const nous = localEndpoint ? null : (providers.find(p => p.id === FEATURED_ID) ?? NOUS_FALLBACK)
+  const nous = localEndpoint ? null : (providers.find(p => p.id === FEATURED_ID) ?? FEATURED_FALLBACK)
 
   return (
     <div className="grid gap-3">

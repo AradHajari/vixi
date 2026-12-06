@@ -198,7 +198,8 @@ def check_desktop(work: Path, image: Path) -> None:
             wait_window(ready, 240)
             log = Path(os.environ["HERMES_HOME"]) / "logs" / "desktop.log"
             deadline = time.monotonic() + 180
-            while not (log.is_file() and b"[backend] Hermes gateway is ready" in log.read_bytes()):
+            # Vixi fork: the brand layer renames the product in this log line.
+            while not (log.is_file() and re.search(rb"\[backend\] (?:Hermes|Vixi) gateway is ready", log.read_bytes())):
                 if proc.poll() is not None or time.monotonic() >= deadline:
                     raise ValueError("desktop did not report a ready local gateway")
                 time.sleep(0.25)

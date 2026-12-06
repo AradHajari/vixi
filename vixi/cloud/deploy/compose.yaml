@@ -1,0 +1,304 @@
+# Vixi Cloud: accounts, provisioner, model proxy and edge on one Docker host.
+#
+#   Production:  docker compose up -d                       (needs .env, see .env.example)
+#   Local dev:   docker compose -f compose.yaml -f compose.dev.yaml up -d   (see README.md)
+#   Images:      docker compose --profile build build       (upstream base, then the Vixi agent)
+#
+# Networks (all named, so the provisioner can attach agents by name):
+#   vixi-edge    Traefik, Sablier, accounts web and provisioner (wake calls, Sablier API)
+#   vixi-db      Postgres and the services that own data: accounts web, provisioner, migrate, LiteLLM
+#   vixi-agents  Traefik, LiteLLM and every agent container. Not internal: agents need the internet.
+#                No Postgres, no accounts service, no Docker socket on it. Traefik (172.30.0.2)
+#                and LiteLLM (172.30.0.3) have fixed addresses: agents trust X-Forwarded-* from
+#                Traefik alone, and agent-firewall lets agents reach only those two on the bridge,
+#                never each other and never the host itself.
+
+name: vixi
+
+x-accounts-env: &accounts-env
+  NODE_ENV: production
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+  DATABASE_URL: postgres://vixi:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/vixi
+  VIXI_BASE_URL: ${VIXI_BASE_URL:?set VIXI_BASE_URL}
+  VIXI_AGENTS_ORIGIN: ${VIXI_AGENTS_ORIGIN:?set VIXI_AGENTS_ORIGIN}
+  VIXI_ENCRYPTION_KEY: ${VIXI_ENCRYPTION_KEY:?set VIXI_ENCRYPTION_KEY}
+  VIXI_PLAN_DAILY_USD: ${VIXI_PLAN_DAILY_USD:-}
+  VIXI_PLAN_MODELS: ${VIXI_PLAN_MODELS:-}
+  LITELLM_URL: http://litellm:4000
+  LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?set LITELLM_MASTER_KEY}
+  VIXI_AGENT_SESSION_DURATION: ${VIXI_AGENT_SESSION_DURATION:-30m}
+
+services:
+  postgres:
+    image: postgres:16.16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: vixi
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: vixi
+      LITELLM_DB_PASSWORD: ${LITELLM_DB_PASSWORD:?set LITELLM_DB_PASSWORD}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - ./postgres/init-litellm.sh:/docker-entrypoint-initdb.d/10-litellm.sh:ro
+    networks: [db]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vixi -d vixi"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    shm_size: 256m
+
+  # Schema migrations and the first-party OIDC clients. Runs to completion before web and worker.
+  migrate:
+    image: ${VIXI_ACCOUNTS_IMAGE:-vixi/accounts:dev}
+    build: { context: ../accounts }
+    working_dir: /app/worker
+    command: ["node", "migrate.js"]
+    healthcheck: { disable: true }
+    environment: *accounts-env
+    networks: [db]
+    depends_on:
+      postgres: { condition: service_healthy }
+    restart: "no"
+
+  accounts-web:
+    image: ${VIXI_ACCOUNTS_IMAGE:-vixi/accounts:dev}
+    restart: unless-stopped
+    environment:
+      <<: *accounts-env
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET}
+      VIXI_MODELS_PUBLIC_URL: ${VIXI_MODELS_PUBLIC_URL:-}
+      SABLIER_URL: http://sablier:10000
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      EMAIL_FROM: ${EMAIL_FROM:-Vixi AI <hello@tavix.dev>}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      APPLE_CLIENT_ID: ${APPLE_CLIENT_ID:-}
+      APPLE_CLIENT_SECRET: ${APPLE_CLIENT_SECRET:-}
+      APPLE_APP_BUNDLE_IDENTIFIER: ${APPLE_APP_BUNDLE_IDENTIFIER:-}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      APPLE_TEAM_ID: ${APPLE_TEAM_ID:-}
+      ANDROID_CERT_SHA256: ${ANDROID_CERT_SHA256:-}
+      APNS_KEY_ID: ${APNS_KEY_ID:-}
+      APNS_TEAM_ID: ${APNS_TEAM_ID:-}
+      APNS_PRIVATE_KEY: ${APNS_PRIVATE_KEY:-}
+      APNS_ENVIRONMENT: ${APNS_ENVIRONMENT:-production}
+      FCM_SERVICE_ACCOUNT_JSON: ${FCM_SERVICE_ACCOUNT_JSON:-}
+    networks: [edge, db]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: vixi-edge
+      traefik.http.routers.vixi-app.rule: Host(`app.${VIXI_DOMAIN:?set VIXI_DOMAIN}`)
+      traefik.http.routers.vixi-app.entrypoints: websecure
+      traefik.http.routers.vixi-app.tls: "true"
+      traefik.http.services.vixi-app.loadbalancer.server.port: "3000"
+    read_only: true
+    tmpfs: ["/tmp", "/app/web/.next/cache"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+  # Owns the Docker socket: creates, updates and removes agent containers and their volumes.
+  provisioner:
+    image: ${VIXI_ACCOUNTS_IMAGE:-vixi/accounts:dev}
+    restart: unless-stopped
+    working_dir: /app/worker
+    command: ["node", "provisioner.js"]
+    healthcheck: { disable: true }
+    # The socket is root-equivalent anyway; running as root avoids guessing the host's docker gid.
+    user: "0:0"
+    environment:
+      <<: *accounts-env
+      VIXI_AGENT_IMAGE: ${VIXI_AGENT_IMAGE:-vixi/agent:dev}
+      VIXI_AGENT_NETWORK: vixi-agents
+      VIXI_AGENT_LITELLM_URL: http://litellm:4000
+      VIXI_AGENT_RUNTIME: ${VIXI_AGENT_RUNTIME:-}
+      VIXI_AGENT_MEMORY_MB: ${VIXI_AGENT_MEMORY_MB:-2048}
+      VIXI_AGENT_CPUS: ${VIXI_AGENT_CPUS:-1}
+      VIXI_AGENT_TRUSTED_PROXY_CIDR: 172.30.0.2/32
+      VIXI_AGENT_CA_BUNDLE_HOST_PATH: ${VIXI_AGENT_CA_BUNDLE_HOST_PATH:-}
+      # Agents reach the issuer and the public model URL at Traefik's bridge address, never through
+      # the host (agent-firewall drops agent-to-host traffic, including published ports).
+      VIXI_AGENT_EXTRA_HOSTS: app.${VIXI_DOMAIN}:172.30.0.2,models.${VIXI_DOMAIN}:172.30.0.2
+      VIXI_TRAEFIK_ENTRYPOINT: websecure
+      VIXI_SABLIER_URL_FOR_TRAEFIK: http://sablier:10000
+      RESTIC_REPOSITORY: ${RESTIC_REPOSITORY:-}
+      RESTIC_PASSWORD: ${RESTIC_PASSWORD:-}
+      AWS_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:-}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks: [edge, db]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      litellm: { condition: service_started }
+      # No agent starts before agents are fenced off from each other.
+      agent-firewall: { condition: service_healthy }
+    security_opt: ["no-new-privileges:true"]
+
+  # OpenAI-compatible model proxy. Agents (internal) and desktop agents (models.<domain>/v1) use
+  # per-user virtual keys with plan budgets; the master key stays here and in the accounts service.
+  litellm:
+    image: ghcr.io/berriai/litellm-database:v1.110.4
+    restart: unless-stopped
+    command: ["--config", "/etc/litellm/config.yaml", "--port", "4000", "--num_workers", "2"]
+    environment:
+      DATABASE_URL: postgres://litellm:${LITELLM_DB_PASSWORD}@postgres:5432/litellm
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
+      LITELLM_SALT_KEY: ${LITELLM_SALT_KEY:?set LITELLM_SALT_KEY}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      STORE_MODEL_IN_DB: "False"
+      DISABLE_ADMIN_UI: "True"
+      LITELLM_LOG: ERROR
+      LITELLM_TELEMETRY: "False"
+    volumes:
+      - ${VIXI_LITELLM_CONFIG:-./litellm/config.yaml}:/etc/litellm/config.yaml:ro
+    networks:
+      db: {}
+      agents:
+        ipv4_address: 172.30.0.3
+    depends_on:
+      postgres: { condition: service_healthy }
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: vixi-agents
+      # Only the OpenAI-compatible inference routes are public; admin and key routes are not.
+      traefik.http.routers.vixi-models.rule: >-
+        Host(`models.${VIXI_DOMAIN}`) && PathRegexp(`^/v1/(chat/completions|completions|models|embeddings|responses|messages)(/|$$)`)
+      traefik.http.routers.vixi-models.entrypoints: websecure
+      traefik.http.routers.vixi-models.tls: "true"
+      traefik.http.services.vixi-models.loadbalancer.server.port: "4000"
+    security_opt: ["no-new-privileges:true"]
+
+  traefik:
+    image: traefik:v3.8.0
+    restart: unless-stopped
+    command:
+      - --global.checknewversion=false
+      - --global.sendanonymoususage=false
+      - --log.level=${TRAEFIK_LOG_LEVEL:-INFO}
+      - --accesslog=true
+      - --accesslog.fields.headers.defaultmode=drop
+      - --ping=true
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --providers.docker.network=vixi-agents
+      - --entrypoints.web.address=:80
+      - --entrypoints.web.http.redirections.entrypoint.to=websecure
+      - --entrypoints.web.http.redirections.entrypoint.scheme=https
+      - --entrypoints.websecure.address=:443
+      - --entrypoints.websecure.http.tls.certresolver=cf
+      - --entrypoints.websecure.http.tls.domains[0].main=${VIXI_DOMAIN}
+      - --entrypoints.websecure.http.tls.domains[0].sans=*.${VIXI_DOMAIN},*.agents.${VIXI_DOMAIN}
+      - --certificatesresolvers.cf.acme.email=${ACME_EMAIL:-}
+      - --certificatesresolvers.cf.acme.storage=/acme/acme.json
+      - --certificatesresolvers.cf.acme.dnschallenge.provider=cloudflare
+      - --certificatesresolvers.cf.acme.dnschallenge.resolvers=1.1.1.1:53,1.0.0.1:53
+      - --experimental.plugins.sablier.modulename=github.com/sablierapp/sablier-traefik-plugin
+      - --experimental.plugins.sablier.version=v1.6.0
+    environment:
+      CF_DNS_API_TOKEN: ${CF_DNS_API_TOKEN:-}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - traefik-acme:/acme
+      - traefik-plugins:/plugins-storage
+    networks:
+      edge: {}
+      agents:
+        ipv4_address: 172.30.0.2
+    healthcheck:
+      test: ["CMD", "traefik", "healthcheck", "--ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    security_opt: ["no-new-privileges:true"]
+
+  # Scale-to-zero: stops an idle agent and starts it again on the next request (Traefik plugin).
+  sablier:
+    image: sablierapp/sablier:1.22.1
+    restart: unless-stopped
+    command:
+      - start
+      - --provider.name=docker
+      - --provider.auto-stop-on-startup=false
+      - --provider.auto-warm-externally-started=true
+      - --provider.verify-enabled-on-expiration=true
+      - --sessions.default-duration=${VIXI_AGENT_SESSION_DURATION:-30m}
+      - --sessions.expiration-interval=20s
+      - --strategy.dynamic.custom-themes-path=/etc/sablier/themes
+      - --strategy.dynamic.default-theme=vixi
+      - --strategy.dynamic.show-details-by-default=false
+      - --strategy.blocking.default-timeout=90s
+      - --storage.file=/data/state.json
+      - --logging.level=info
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./sablier/themes:/etc/sablier/themes:ro
+      - sablier:/data
+    networks: [edge]
+    security_opt: ["no-new-privileges:true"]
+
+  # Agents share the vixi-agents bridge but must not reach each other. Docker's icc switch is
+  # all-or-nothing (off, it would also cut Traefik and LiteLLM off), so this keeps a small rule set
+  # first in DOCKER-USER: on that bridge, agents may talk to Traefik and LiteLLM only. Host network
+  # and NET_ADMIN to manage the host's iptables; it re-applies the rules every 15 s.
+  agent-firewall:
+    image: vixi/agent-firewall:${VIXI_IMAGE_TAG:-dev}
+    build: { context: ./agent-firewall }
+    restart: unless-stopped
+    network_mode: host
+    cap_drop: [ALL]
+    cap_add: [NET_ADMIN, NET_RAW]
+    environment:
+      VIXI_AGENTS_BRIDGE: vixi-agents0
+      VIXI_EDGE_IP: 172.30.0.2
+      VIXI_LITELLM_IP: 172.30.0.3
+      VIXI_LITELLM_PORT: "4000"
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/vixi-agent-firewall", "--check"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    security_opt: ["no-new-privileges:true"]
+
+  # ---- images (docker compose --profile build build) ----
+  hermes-base:
+    profiles: [build]
+    image: vixi/hermes-base:${VIXI_IMAGE_TAG:-dev}
+    build: { context: ../../.., dockerfile: Dockerfile }
+  agent:
+    profiles: [build]
+    image: ${VIXI_AGENT_IMAGE:-vixi/agent:dev}
+    build:
+      context: ../../..
+      dockerfile: vixi/cloud/images/agent/Dockerfile
+      args: { HERMES_BASE: "vixi/hermes-base:${VIXI_IMAGE_TAG:-dev}" }
+    depends_on: [hermes-base]
+
+networks:
+  edge: { name: vixi-edge }
+  db: { name: vixi-db, internal: true }
+  agents:
+    name: vixi-agents
+    driver_opts:
+      # A fixed interface name, so agent-firewall can match traffic on this bridge.
+      com.docker.network.bridge.name: vixi-agents0
+    ipam:
+      config:
+        # Traefik is 172.30.0.2 and LiteLLM 172.30.0.3; agents are allocated from ip_range.
+        - subnet: 172.30.0.0/16
+          ip_range: 172.30.16.0/20
+          gateway: 172.30.0.1
+
+volumes:
+  postgres: { name: vixi-postgres }
+  traefik-acme: { name: vixi-traefik-acme }
+  traefik-plugins: { name: vixi-traefik-plugins }
+  sablier: { name: vixi-sablier }

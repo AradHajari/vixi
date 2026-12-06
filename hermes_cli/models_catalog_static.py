@@ -443,7 +443,9 @@ def _admit_plugin_provider(pp) -> None:
     entry = ProviderEntry(pp.name, label, pp.description or f"{label} (direct API)")
     slugs = [p.slug for p in CANONICAL_PROVIDERS]
     anchor = pp.picker_after
-    CANONICAL_PROVIDERS.insert(slugs.index(anchor) + 1 if anchor in slugs else len(slugs), entry)
+    # Vixi: picker_after "^" puts a row first (the vixi provider; vixi/UPSTREAM-EDITS.md).
+    at = 0 if anchor == "^" else slugs.index(anchor) + 1 if anchor in slugs else len(slugs)
+    CANONICAL_PROVIDERS.insert(at, entry)
     _canonical_slugs.add(pp.name)
     _PROVIDER_LABELS[pp.name] = label
     if pp.picker_group:

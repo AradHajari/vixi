@@ -2,6 +2,7 @@
 import contextlib
 import os
 from pathlib import Path
+import re
 import signal
 import subprocess
 import sys
@@ -81,7 +82,7 @@ with tempfile.TemporaryDirectory(prefix="hermes-desktop-backend-") as temporary:
                 assert child.poll() is None, output
                 # Desktop attaches to `hermes gateway ensure` (the daemon serves the dashboard), so
                 # readiness is Desktop's own attach line, not a spawned `hermes serve` sentinel.
-                if "[backend] Hermes gateway is ready" in output:
+                if re.search(r"\[backend\] (?:Hermes|Vixi) gateway is ready", output):  # Vixi: branded log line
                     assert f"[backend] using existing Hermes CLI at {expected}" in output, output
                     print("PASS: packaged desktop selected its pinned backend over the mutable install")
                     break
