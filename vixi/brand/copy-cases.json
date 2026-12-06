@@ -30,7 +30,10 @@
     ["the `hermes` command", "the `vixi` command"],
     ["[backend] Hermes gateway is ready", "[backend] Vixi gateway is ready"],
     ["warnings\\n\\nHermes retries", "warnings\\n\\nVixi retries"],
-    ["Copyright © 2026 Nous Research", "Copyright © 2026 Vixi AI"]
+    ["Copyright © 2026 Nous Research", "Copyright © 2026 Vixi AI"],
+    ["Hermes Teal", "Vixi"],
+    ["Hermes Teal (Large)", "Vixi (Large)"],
+    ["Nous Blue", "Blue"]
   ],
   "kept": [
     "Hermes 4 405B", "Hermes-4-70B", "Hermes4", "HermesDesktop", "@hermes/shared", "hermes", "hermes-agent",

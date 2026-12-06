@@ -33,8 +33,9 @@ DESKTOP_SCHEME = "vixi"
 
 # JavaScript's \w and \b are ASCII; re.ASCII makes Python agree with the renderer.
 _FLAGS = re.ASCII
-# Fast path: text with none of these is never changed (lowercase "hermes" for command examples and the log tag).
-_QUICK = re.compile("Hermes|Nous|hermes")
+# Fast path: text with none of these is never changed (lowercase "hermes" for command examples and the log tag;
+# "Nous" for the maker line, the dashboard's Nous theme name and a provider named in a log line).
+_QUICK = re.compile("Hermes|Nous|nousresearch|hermes")
 # One row of a box drawn with "│" borders (setup banners): a shorter name must not pull the border in.
 _BOX_ROW = re.compile(r"^(\s*│)(.*?)(\s*│\s*)$")
 # Keyword arguments of print/prompt helpers that carry prose (never ``default=``: that is a value).
@@ -56,8 +57,8 @@ LOG_SCOPES = ("all", "python", "logs")
 
 @cache
 def _rules(scopes: tuple[str, ...] = PYTHON_SCOPES) -> tuple[tuple[re.Pattern[str], str], ...]:
-    """The groups with one of *scopes*, in file order (the ``renderer`` groups reword Nous's account copy in
-    the app; the Python side still names Nous Portal as a third-party provider)."""
+    """The groups in ``scopes``, in file order: by default ``all`` and ``python`` (the ``renderer`` groups reword
+    Nous's account copy in the app; the Python side still names Nous Portal as a third-party provider)."""
     pairs = [rule for group in _rule_set()["groups"] if group["scope"] in scopes for rule in group["rules"]]
     return tuple((re.compile(pattern, _FLAGS), replacement) for pattern, replacement in pairs)
 
@@ -67,8 +68,10 @@ def _kept_literals() -> frozenset[str]:
     return frozenset(_rule_set()["kept_literals"]["values"])
 
 
-def rebrand_text(text: str, scopes: tuple[str, ...] = PYTHON_SCOPES) -> str:
-    """Apply the brand rules to one piece of user-visible text (a whole kept literal stays as it is)."""
+def rebrand_text(text: str, *, scopes: tuple[str, ...] = PYTHON_SCOPES) -> str:
+    """Apply the brand rules to one piece of user-visible text (a whole kept literal stays as it is).
+    ``scopes`` picks the rule groups: the dashboard's data layer (vixi/backend/dashboard_copy.py) and log text
+    (vixi/backend/logs.py, ``LOG_SCOPES``) add their own."""
     if not isinstance(text, str) or not _QUICK.search(text) or text in _kept_literals():
         return text
     original = text

@@ -194,6 +194,14 @@ def test_platform_hints_are_vixi():
     assert found == []
 
 
+def test_dashboard_theme_names_are_vixi():
+    """The web dashboard's theme picker lists the server's built-in themes (hermes_cli/web_server_dashboard.py)."""
+    from hermes_cli.web_server_dashboard import _BUILTIN_DASHBOARD_THEMES
+
+    assert [t["label"] for t in _BUILTIN_DASHBOARD_THEMES][:3] == ["Vixi", "Vixi (Large)", "Blue"]
+    assert [t for t in _BUILTIN_DASHBOARD_THEMES if _visible(t["label"]) or _visible(t["description"])] == []
+
+
 def test_cli_banner_and_skin_are_vixi():
     from rich.console import Console
 

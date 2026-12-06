@@ -7,10 +7,12 @@ Everything Vixi lives under `vixi/`. This ledger lists every upstream file the f
 | File | Change | Why |
 |---|---|---|
 | `apps/desktop/vite.config.ts` | Adds `vixiBrand()` to `plugins` (1 import, 1 entry) | Renderer and webapp brand layer: copy, theme, CSS, title (`vixi/desktop/vite-plugin.mjs`) |
+| `web/vite.config.ts` | Adds `vixiWebBrand()` to `plugins` (1 import, 1 entry) | Legacy web dashboard (`hermes dashboard`, `hermes_cli/web_dist`) brand layer: the shared copy rules, the Vixi theme on its built-in themes, faces, title, the sidebar lockup (`vixi/web/vite-plugin.mjs`; guard `vixi/web/visible-copy.test.mjs`) |
 | `apps/desktop/scripts/bundle-electron-main.mjs` | Adds the `vixiBrandEsbuild` plugin to the main/preload bundles | Same copy rules for Electron main-process strings (dialogs, menus, notifications), plus the `logs` groups: the `[hermes] ` tag of console lines and every desktop.log line becomes `[vixi] ` (`electron-main-brand.test.mjs`) |
-| `scripts/build/freshness.mjs` | Adds `vixi/desktop` and `vixi/brand` to the desktop and webapp build inputs, and the TUI brand layer's files (`vixi/tui`, the transform, `copy-rules.json`, `terminal.json`) to the TUI's | The webapp compiles from a mirrored input set; without these it misses the brand layer, and receipts ignore brand changes (a stale TUI is rebuilt when the brand changes) |
+| `scripts/build/freshness.mjs` | Adds `vixi/desktop` and `vixi/brand` to the desktop and webapp build inputs (and with `vixi/web` to the web dashboard's), and the TUI brand layer's files (`vixi/tui`, the transform, `copy-rules.json`, `terminal.json`) to the TUI's | The webapp compiles from a mirrored input set; without these it misses the brand layer, and receipts ignore brand changes (a stale TUI is rebuilt when the brand changes) |
 | `scripts/build/tui.mjs` | Adds `vixiTuiBrand` to the esbuild plugins (1 import, 1 entry) | TUI brand layer (`vixi/tui/esbuild-plugin.mjs`): the shared copy rules plus a `tui` group (tagline, maker), and the Vixi wordmark and mark in place of upstream's banner art. Every shipped TUI (desktop `products/tui`, Docker, Nix, `hermes --tui` source builds) goes through this script |
-| `Dockerfile` (frontend stage), `nix/tui.nix` (`dirs`) | Copy `vixi/tui`, `vixi/desktop`, `vixi/brand/copy-rules.json` and `terminal.json` into the TUI build | The TUI build imports the brand plugin |
+| `Dockerfile` (frontend stage), `nix/tui.nix` (`dirs`) | Copy `vixi/tui`, `vixi/desktop`, `vixi/brand/copy-rules.json` and `terminal.json` into the TUI build; the Dockerfile also `vixi/web` and `vixi/brand/fonts` (the same stage builds the dashboard) | The TUI and dashboard builds import the brand plugins |
+| `nix/web.nix` (`dirs`) | Adds `vixi/web`, `vixi/desktop`, `vixi/brand` | The dashboard build imports the brand plugin, theme and faces |
 | `tests/e2e/core/tui_pty/test_resume_compress.py` | `STARTING` is `summoning vixi…` | The TUI's lowercase product lines are renamed by the `tui` rule group |
 | `ui-tui/src/app/userMessages.ts` | `UNAVAILABLE_METHOD_RE` accepts `(?:Hermes\|Vixi) backend` | Vixi's backend says "Vixi backend" (`tui_gateway/contracts/registry.py`, below); an upstream backend still says "Hermes backend". `tests/vixi_brand/test_tui_contract.py` checks both against the TS pattern |
 | `apps/desktop/product-identity.cjs` | Variant names, app id prefix (`dev.tavix`) and MSIX org (`VixiAI`), inline (the file ships in the app; checked by `vixi/desktop/identity.test.mjs`) | Packaging identity |
@@ -35,6 +37,8 @@ Everything Vixi lives under `vixi/`. This ledger lists every upstream file the f
 | `hermes_cli/models_catalog_static.py` | `picker_after: "^"` puts a plugin row first | Vixi leads the model/provider pickers; Nous Portal stays an ordinary row |
 | `hermes_cli/config_defaults.py` | `nous.guest` defaults to `false`; `telemetry.shared_metrics.endpoint` defaults to `""` | No Nous free tier; no default telemetry ingest |
 | `hermes_cli/observability/shared_metrics_send_config.py` | `DEFAULT_ENDPOINT = ""`; nothing is sent without a configured endpoint | Same: telemetry never goes to Nous |
+| `hermes_cli/observability/shared_metrics_consent.py` | Module end: `consent_state` wrapped by `vixi/backend/telemetry.py` (reads decided when no usable endpoint is configured) | With nowhere to send, no surface offers "Share with …": the web dashboard banner, the desktop strip (`shared_metrics.status`) and the terminal offer all take upstream's decided path. A configured endpoint brings the offer back. `tests/vixi_nous_off` |
+| `hermes_cli/web_server.py` | `FastAPI(title="Vixi")`; mounts `DashboardCopyMiddleware` (1 import, 1 `add_middleware`) after the `vixi` router | The API docs page title; the prose the dashboard API serves (config, env, channel, plugin, catalog, skill, toolset and OAuth descriptions) goes through the Python brand layer where it leaves the server, and the Nous free tier's `HERMES_ANON_API_SECRET` and `nous.guest` are dropped (`vixi/backend/dashboard_copy.py`; guard `tests/vixi_brand/test_dashboard_api_copy.py`) |
 | `apps/shared/src/hermes-cloud.ts` | Adds `.agents.tavix.dev` to the cloud host suffixes | Vixi Cloud agents are cloud connections |
 | `apps/desktop/src/app/settings/index.tsx` | The `billing` slot renders `VixiAccountSettings`; billing/subscription reads removed, `canViewPlans = false` | Settings → Vixi Account; upstream's billing code stays in tree, unrouted |
 | `apps/desktop/src/app/settings/usage/index.tsx` | Billing link is `VIXI_LINKS.billing`, no Nous billing read | Plans live on app.tavix.dev |
@@ -52,12 +56,13 @@ Everything Vixi lives under `vixi/`. This ledger lists every upstream file the f
 | `apps/desktop/src/store/shared-metrics.ts`, `app/settings/config-settings.tsx` | Offer pending and the Settings switch require `VIXI_SWITCHES.nousTelemetry` | No usage-stats consent strip, card, dialog or switch |
 | `apps/desktop/src/components/boot-failure-overlay.tsx` | Cloud-down "check status" opens `VIXI_LINKS.status` | Vixi status page |
 | `apps/desktop/src/app/pet-generate/components/generate-unavailable.tsx` | Drops the Nous Portal key link | Nous Portal is named only as a provider row |
+| `apps/desktop/src/app/capabilities/catalog/catalog-data.ts` | `parseCatalog` passes each entry through `rebrandCatalogEntry`, and `catalogLabel` (cards title an entry from its slug, `hermes-memory-wiki`) through `rebrandRuntimeText` (1 import, 2 calls) | The plugin and skill galleries download upstream's published snapshots at run time, which the build transform never sees; their prose ("Hermes Desktop status bar", author "Hermes Agent + Teknium") gets the same rules (`apps/desktop/src/vixi/catalog-copy.ts`) |
 
 Added files (no upstream counterpart, so they never conflict): `apps/desktop/src/lib/vixi-open-link.ts` (which agent URLs `vixi://open` may open), `apps/desktop/src/store/vixi-open-link.ts` (switch connection and show the page, or toast a refusal), and their tests.
 
 ### Python backend brand layer (`vixi/backend/`, rules shared with the renderer in `vixi/brand/copy-rules.json`)
 
-`copy-rules.json` holds ordered rule groups, each scoped `all`, `renderer`, `tui`, `python` or `logs`, plus `kept_literals` and `catalog_dropped_keys`. The renderer (`vixi/desktop/brand-transform.mjs`) applies `all` + `renderer` after its URL rewrites (`vixi/desktop/services.ts`); the terminal UI (`vixi/tui/esbuild-plugin.mjs`) adds `tui`; Python applies `all` + `python` and drops the catalog keys listed (the TUI's translated Hermes taglines, so its branded English shows). Log text (Python log lines, a detached gateway's stdio, the Electron main bundle) adds `logs`: the `[hermes] ` line tag, and in Python a bare "Nous" (the provider) as "Nous Portal". The Nous rewording is renderer-only: the Python side still names Nous Portal as a third-party provider and hides its Nous surfaces in code. Expected results for both layers: `vixi/brand/copy-cases.json`.
+`copy-rules.json` holds ordered rule groups, each scoped `all`, `renderer`, `tui`, `python`, `dashboard` or `logs`, plus `kept_literals` and `catalog_dropped_keys`. The renderer (`vixi/desktop/brand-transform.mjs`) applies `all` + `renderer` after its URL rewrites (`vixi/desktop/services.ts`); the terminal UI (`vixi/tui/esbuild-plugin.mjs`) adds `tui`; Python applies `all` + `python` and drops the catalog keys listed (the TUI's translated Hermes taglines, so its branded English shows); the dashboard API's data (`vixi/backend/dashboard_copy.py`) adds `dashboard`, which names Nous services as the Nous Portal's and turns third-party disclaimers of the upstream maker into disclaimers of Vixi AI. Log text (Python log lines, a detached gateway's stdio, the Electron main bundle) adds `logs`: the `[hermes] ` line tag, and in Python a bare "Nous" (the provider) as "Nous Portal". The Nous rewording is renderer-only: the Python side still names Nous Portal as a third-party provider and hides its Nous surfaces in code. Expected results for both layers: `vixi/brand/copy-cases.json`.
 
 ### The `vixi` command
 
@@ -92,6 +97,7 @@ Each upstream module opts in from one marked line (`# Vixi brand layer`) plus an
 | `hermes_cli/subcommands/dashboard.py` | Lean `serve` parser is a `HermesArgumentParser` | `hermes serve --help` is branded on the lean path too |
 | `hermes_cli/cli_output.py`, `hermes_cli/setup.py` | Module end: `rebrand_call_args` on the print/prompt helpers; `_DOCS_BASE` = tavix.dev | Setup and wizard output (box rows keep their width) |
 | `hermes_cli/web_server_messaging.py` | Module end: `rebrand_names` on `_PLATFORM_OVERRIDES` | Core channel cards |
+| `hermes_cli/web_server_dashboard.py` | Module end: `rebrand_names` on `_BUILTIN_DASHBOARD_THEMES` | The web dashboard's theme picker reads the server's list: "Vixi", "Vixi (Large)", "Blue" (copy-rules group `dashboard-themes`, shared with the dashboard's own presets) |
 | `gateway/platform_registry.py` | `register()` rebrands `dashboard_description`, `docs_url`, `platform_hint(_tool_notes)` | Every platform plugin's card and prompt hint |
 | `gateway/relay/command_manifest.py` | Module end: `rebrand_call_args` on `_cmd` | Relay slash-command descriptions |
 | `tools/registry.py` | `register()` rebrands core (non-plugin, non-MCP) schema descriptions in place | Tool descriptions; third-party text untouched |
@@ -117,7 +123,7 @@ Parsers that match text the layer now renames, widened to accept both: `gateway/
 
 Fresh Vixi code that has to sit where upstream tooling (Tailwind, oxlint, vitest, pytest) reaches it. No upstream file conflicts with them.
 
-- `apps/desktop/src/vixi/` — Vixi Account page, Vixi Cloud panel, provider logo, `/api/vixi` client, copy, tests, `testing.ts`
+- `apps/desktop/src/vixi/` — Vixi Account page, Vixi Cloud panel, provider logo, `/api/vixi` client, copy, run-time catalog copy rules (`catalog-copy.ts`), tests, `testing.ts`
 - `tests/vixi_provider/` — pytest for the `vixi` provider against a fake issuer and API (not `tests/vixi/`: a `tests/vixi` package shadows the `vixi` namespace package for upstream tests that put `tests/` first on `sys.path`)
 - `tests/vixi_brand/` — guards for the Python brand layer and the shared copy rules
 - `tests/vixi_nous_off/` — Vixi's shipped telemetry defaults: no endpoint, so consent alone sends nothing (no metrics, no connector correlation ids)
@@ -142,6 +148,8 @@ Same file names, Vixi art. Regenerate with `scripts/run-in-hermes-env python vix
 - `apps/desktop/packaging/dmg-volume.icns`, `apps/desktop/packaging/nous-dmg-2b.tiff` (DMG background)
 - `apps/desktop/public/{apple-touch-icon,hermes,nous-girl,nous-girl-dark}.png` (in-app brand badge, web icons)
 - `web/public/favicon.ico` (legacy web dashboard)
+
+Upstream's in-app art (welcome artworks, page heroes, gateway-mode cards, sidebar cards, agent-orb sheet, plan feature tiles, the wing glyph, the window backdrop) is not replaced in the tree: `vixi/desktop/assets.mjs` maps each file to Vixi art in `vixi/desktop/art/` (drawn by `vixi/brand/tools/desktop_art.mjs`), and the Vite plugin redirects imports and stylesheet `url()`s to it, writes the public backdrop over upstream's and drops the unused pixel Hermes sprite (`public/hermes-frames/`, `public/hermes-sprite.png`) from the build. Every image under `apps/desktop/{src,public}` must be listed there (`vixi/desktop/assets.test.mjs`). The same plugin turns upstream's brand blue `#0000f2`, where a source or stylesheet writes it as a literal, into the Vixi iris.
 
 ## Known upstream identifiers kept on purpose
 

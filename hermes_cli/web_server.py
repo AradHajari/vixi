@@ -210,7 +210,7 @@ def _get_pty_active_session_files(app: FastAPI) -> dict[str, Path]:
     return _app_state_default(app, "pty_active_session_files", dict)
 
 
-app = FastAPI(title="Hermes Agent", version=get_version_info().base_version, lifespan=app_lifespan)
+app = FastAPI(title="Vixi", version=get_version_info().base_version, lifespan=app_lifespan)
 
 from hermes_cli.dashboard_auth.body_limit import AuthBodyLimitMiddleware
 
@@ -854,6 +854,10 @@ app.include_router(_oauth_routes.router)
 # Vixi account API for the desktop (vixi/plugins/model_providers/vixi/routes.py; vixi/UPSTREAM-EDITS.md).
 if callable(_vixi_router := getattr(__import__("providers").get_provider_profile("vixi"), "web_router", None)):
     app.include_router(_vixi_router())
+# Vixi brand layer for the prose the dashboard API serves (vixi/backend/dashboard_copy.py; vixi/UPSTREAM-EDITS.md).
+from vixi.backend.dashboard_copy import DashboardCopyMiddleware as _VixiDashboardCopy
+
+app.add_middleware(_VixiDashboardCopy)
 app.include_router(_sessions_routes.manage_router)
 app.include_router(_status_routes.logs_router)
 app.include_router(_cron_routes.router)

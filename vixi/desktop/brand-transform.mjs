@@ -58,8 +58,20 @@ export const URL_RULES = VIXI_URL_REWRITES.map(([from, to]) =>
     : [new RegExp(`${escapeRegExp(from)}(?![\\w.-])`, 'g'), to]
 )
 
-// Fast path: text with none of these is never changed (lowercase 'hermes' for command examples, the tagline).
-const QUICK = /Hermes|Nous|nousresearch\.com|hermes|Digital Gods/
+// Fast path: text with none of these is never changed (lowercase 'hermes' for command examples, the tagline,
+// upstream's brand blue).
+const QUICK = /Hermes|Nous|nousresearch\.com|hermes|Digital Gods|#0000f2/i
+
+/** Upstream's brand blue, written as a literal where a surface skips the theme tokens (the chat intro and
+ *  boot-screen mark, the agent-orb "Blue" swatch, plan art): the Vixi iris (vixi/brand/tokens.json). */
+export const COLOUR_RULES = [[/#0000f2\b/gi, '#5b4ff5']]
+
+/** Apply the colour rules alone (stylesheets: their prose is comments, never shown). */
+export function rebrandColours(text) {
+  let out = text
+  for (const [pattern, replacement] of COLOUR_RULES) out = out.replace(pattern, replacement)
+  return out
+}
 
 /** Apply the brand rules to a piece of user-visible text. */
 export function rebrandText(text, groups = RULE_GROUPS) {
@@ -69,7 +81,7 @@ export function rebrandText(text, groups = RULE_GROUPS) {
   for (const group of groups) {
     for (const [pattern, replacement] of group.rules) out = out.replace(pattern, replacement)
   }
-  return out
+  return rebrandColours(out)
 }
 
 // An escape sequence in literal source text (`\n`, `é`, `\x41`, `\'`).
@@ -141,7 +153,8 @@ export function rebrandSource(code, fileName, fromDir = process.cwd(), groups = 
     }
     if (span && span[1] > span[0]) {
       const raw = code.slice(span[0], span[1])
-      if (KEPT_LITERALS.has(raw)) span = null
+      // JSX text carries its source indentation: `<h2><Globe /> Nous Portal</h2>` is the kept name too.
+      if (KEPT_LITERALS.has(node.kind === t.SyntaxKind.JsxText ? raw.trim() : raw)) span = null
     }
     if (span && span[1] > span[0]) {
       const raw = code.slice(span[0], span[1])
@@ -159,12 +172,13 @@ export function rebrandSource(code, fileName, fromDir = process.cwd(), groups = 
   return out
 }
 
-/** Files the transform applies to: app sources, never tests or fixtures. */
+/** Files the transform applies to: app sources (desktop renderer and main, shared, the legacy web dashboard),
+ *  never tests or fixtures. */
 export function isBrandedSource(id) {
   const file = id.split('?')[0].replaceAll('\\', '/')
   if (!/\.(m?[jt]sx?)$/.test(file)) return false
   if (file.includes('/node_modules/')) return false
   if (/\.(test|spec|stories)\.[mc]?[jt]sx?$/.test(file)) return false
   if (/\/(src\/test|e2e|__tests__|__fixtures__)\//.test(file)) return false
-  return /\/apps\/(desktop\/(src|electron)|shared\/src)\//.test(file)
+  return /\/(apps\/(desktop\/(src|electron)|shared\/src)|web\/src)\//.test(file)
 }

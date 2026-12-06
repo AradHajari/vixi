@@ -31,7 +31,7 @@ def rebrand_log_text(text: str) -> str:
     """Brand one piece of log text. Cheap when there is nothing to do: two substring checks."""
     if "ermes" not in text and "Nous" not in text:
         return text
-    return rebrand_text(text, LOG_SCOPES)
+    return rebrand_text(text, scopes=LOG_SCOPES)
 
 
 def branding_log_records(display_record: Callable[[logging.LogRecord], logging.LogRecord]):

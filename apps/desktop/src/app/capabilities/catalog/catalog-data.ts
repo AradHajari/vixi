@@ -3,6 +3,7 @@ import { queryOptions, useQuery } from '@tanstack/react-query'
 
 import { CATALOG_ORIGIN } from '@/lib/plugin-catalog'
 import { queryClient } from '@/lib/query-client'
+import { rebrandCatalogEntry, rebrandRuntimeText } from '@/vixi/catalog-copy'
 
 import { curatedFeaturedRank, curationOwnsArtwork, officialCatalogArtwork } from './catalog-curation'
 
@@ -84,7 +85,7 @@ function webUrl(value: unknown): string | null {
 /** Display form of a source or category id: domains stay verbatim (`browse.sh`),
  *  slugs read as words (`software-development` → `Software Development`). */
 export const catalogLabel = (value: string) =>
-  value.includes('.') ? value : value.replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
+  rebrandRuntimeText(value.includes('.') ? value : value.replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase()))
 
 /** The author line beside the source badge: empty when there is no author or it would only repeat the badge. */
 export const catalogAuthor = ({ author, source }: Pick<CatalogEntry, 'author' | 'source'>) =>
@@ -203,7 +204,7 @@ export function parseCatalog(kind: CatalogKind, data: unknown): CatalogEntry[] {
 
   for (const row of data) {
     if (row && typeof row === 'object' && text(row.name)) {
-      const entry = catalogEntry(kind, row)
+      const entry = rebrandCatalogEntry(catalogEntry(kind, row))
 
       entries.set(entry.id, entry)
     }

@@ -19,6 +19,8 @@ function compilerPreset() {
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 import { fileURLToPath } from "node:url";
+// Vixi brand layer (vixi/web/vite-plugin.mjs; listed in vixi/UPSTREAM-EDITS.md).
+import { vixiWebBrand } from "../vixi/web/vite-plugin.mjs";
 
 const configDir: string = fileURLToPath(new URL(".", import.meta.url));
 
@@ -88,6 +90,7 @@ export default defineConfig({
     postcss: { plugins: [] },
   },
   plugins: [
+    vixiWebBrand({ appDir: configDir }),
     react(),
     // Babel resolves the compiler preset's plugin from its cwd; builders run Vite from the
     // checkout root, where only this workspace's node_modules has it.

@@ -4,7 +4,7 @@ import { describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 
-import { ELECTRON_MAIN_RULE_GROUPS, isBrandedSource, rebrandSource, rebrandText, RULE_GROUPS, TUI_RULE_GROUPS } from './brand-transform.mjs'
+import { ELECTRON_MAIN_RULE_GROUPS, isBrandedSource, rebrandColours, rebrandSource, rebrandText, RULE_GROUPS, TUI_RULE_GROUPS } from './brand-transform.mjs'
 import { VIXI_URL_REWRITES } from './services.ts'
 
 const appDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../apps/desktop')
@@ -36,6 +36,9 @@ describe('Nous rules', () => {
   it('keeps the Nous Portal provider name only as a whole literal', () => {
     assert.equal(run("const name = 'Nous Portal'"), null)
     assert.equal(run("const hint = 'Sign in to Nous Portal first'"), "const hint = 'Sign in to Vixi first'")
+    // A heading whose whole text is the provider name, however it is indented.
+    assert.equal(run('const h = <h2>\n  <Globe /> Nous Portal\n</h2>'), null)
+    assert.equal(run('const h = <h2>Nous Portal account</h2>'), 'const h = <h2>Vixi account</h2>')
   })
 })
 
@@ -79,7 +82,7 @@ describe('Electron main log rules', () => {
 
 describe('shared rule file', () => {
   it('scopes every group', () => {
-    for (const group of ruleSet.groups) assert.ok(['all', 'renderer', 'tui', 'python', 'logs'].includes(group.scope), group.name)
+    for (const group of ruleSet.groups) assert.ok(['all', 'renderer', 'tui', 'python', 'dashboard', 'logs'].includes(group.scope), group.name)
   })
 
   it("points Python's docs links where the renderer's go", () => {
@@ -152,11 +155,21 @@ describe('rebrandSource', () => {
   })
 })
 
+describe('upstream brand colour', () => {
+  it('becomes the Vixi iris in literals and stylesheets, nothing else changes', () => {
+    assert.equal(run("const s = { color: '#0000f2', ring: '#0000F2' }", 'x.ts'), "const s = { color: '#5b4ff5', ring: '#5b4ff5' }")
+    assert.equal(rebrandColours('.w { color: #0000f2; background: #0000f2aa; border: #00000f; }'),
+      '.w { color: #5b4ff5; background: #0000f2aa; border: #00000f; }')
+  })
+})
+
 describe('isBrandedSource', () => {
   it('selects app sources only', () => {
     assert.ok(isBrandedSource('/r/apps/desktop/src/app/chat/x.tsx'))
     assert.ok(isBrandedSource('/r/apps/desktop/electron/main.ts'))
     assert.ok(isBrandedSource('/r/apps/shared/src/a.ts'))
+    assert.ok(isBrandedSource('/r/web/src/App.tsx'))
+    assert.ok(!isBrandedSource('/r/web/src/App.test.tsx'))
     assert.ok(!isBrandedSource('/r/apps/desktop/src/app/chat/x.test.tsx'))
     assert.ok(!isBrandedSource('/r/apps/desktop/src/test/fixture.tsx'))
     assert.ok(!isBrandedSource('/r/node_modules/foo/apps/desktop/src/a.ts'))
