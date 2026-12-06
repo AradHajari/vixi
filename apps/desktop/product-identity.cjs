@@ -8,18 +8,14 @@
 /// <reference types="node" />
 'use strict'
 
+// Vixi: names and vendor ids (vixi/UPSTREAM-EDITS.md). Inline on purpose: this file ships inside
+// the app and is copied into sandboxes, so it must not require anything outside its directory.
+// vixi/desktop/identity.test.mjs checks these against vixi/brand/tokens.json.
+const vixi = { vendorId: 'dev.tavix', orgPascal: 'VixiAI' }
 const variants = {
-  '': { display: 'Hermes', kebab: 'hermes', pascal: 'Hermes' },
-  light: {
-    display: 'Hermes Light',
-    kebab: 'hermes-light',
-    pascal: 'HermesLight'
-  },
-  bundled: {
-    display: 'Hermes Agent',
-    kebab: 'hermes-bundled',
-    pascal: 'HermesBundled'
-  }
+  '': { display: 'Vixi', kebab: 'vixi', pascal: 'Vixi' },
+  light: { display: 'Vixi Light', kebab: 'vixi-light', pascal: 'VixiLight' },
+  bundled: { display: 'Vixi', kebab: 'vixi-bundled', pascal: 'VixiBundled' }
 }
 
 const variant = process.env.HERMES_DESKTOP_VARIANT || ''
@@ -73,14 +69,14 @@ const identity = {
   store,
   light,
   displayName,
-  appId: `com.nousresearch.${name.kebab}${kebabSuffix}`,
+  appId: `${vixi.vendorId}.${name.kebab}${kebabSuffix}`,
   // Store and commit builds do not publish a release feed.
   channel: store || buildCommit ? null : light ? (canary ? 'light-canary' : 'light') : (canary ? 'canary' : 'latest'),
   appNamePascal: `${name.pascal}${pascalSuffix}`,
   artifactNamePascal: name.pascal,
   windowsExecutableName: kebabSuffix ? cliName : displayName,
   cliName,
-  msixAppIdWithOrg: `NousResearch.${name.pascal}${pascalSuffix}`,
+  msixAppIdWithOrg: `${vixi.orgPascal}.${name.pascal}${pascalSuffix}`,
   ...(store
     ? {
         storeMsix: {

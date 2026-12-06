@@ -9,7 +9,8 @@ Every Vixi piece builds against this file. If you change an interface, change it
 | `tavix.dev`, `www.tavix.dev` | `vixi/site` | Marketing site, pricing, downloads, docs, legal |
 | `app.tavix.dev` | `vixi/cloud/accounts` | Sign in/up, account, billing, devices, OIDC issuer, Vixi API. "Open Vixi" sends the user to their agent |
 | `<slug>.agents.tavix.dev` | One agent container per user, via the edge | Upstream gateway with the webapp enabled. Its UI is the Vixi web app |
-| internal only | `vixi/cloud` LiteLLM | Model proxy. Agents reach it on the internal network with a per-user virtual key |
+| `models.tavix.dev` | `vixi/cloud` LiteLLM | Public OpenAI-compatible endpoint (`/v1`), virtual keys only; the master key is never exposed. Cloud agents use the internal address |
+| internal only | `vixi/cloud` LiteLLM | The same proxy on the internal network: cloud agents call it with their per-user virtual key |
 
 Local dev uses `*.localhost`: `app.localhost`, `<slug>.agents.localhost`, with the edge on port 8080.
 
@@ -39,6 +40,8 @@ Session cookie, or a `Bearer` OAuth access token from the issuer, unless marked 
 | GET | `/api/me` | `{ id, email, name, plan, createdAt }` |
 | GET | `/api/me/agent` | See above. Creates the instance on first call when the plan allows |
 | POST | `/api/me/agent/wake` | Wake a sleeping instance; returns when it is ready, or 202 with `Retry-After` |
+| POST | `/api/me/model-access` | **Bearer OAuth access token** (public client `vixi-desktop`, PKCE, loopback redirect `http://127.0.0.1:<port>/callback`). Returns `{ baseUrl, apiKey, models: [{id, label, tier}], plan, allowance }`: the user's LiteLLM virtual key and the public, OpenAI-compatible proxy URL, so a *local* desktop agent can use Vixi models through the `vixi` model-provider plugin. Idempotent: returns the same key until it is rotated |
+| POST | `/api/me/model-access/rotate` | Bearer. Revokes the key and returns a new one |
 | POST | `/api/push/register` | `{ platform: "ios"\|"android"\|"web", token, deviceName }` → `{ id }` |
 | DELETE | `/api/push/register/:id` | Unregister a device |
 | POST | `/api/internal/push` | **Instance token auth.** `{ title, body, url?, category? }`; sends to the owner's devices |

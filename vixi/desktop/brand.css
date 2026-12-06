@@ -1,0 +1,46 @@
+/* Vixi brand layer over upstream's redesign tokens (apps/desktop/src/app/redesign/tokens/).
+   Loaded after upstream's stylesheets by vixi/desktop/vite-plugin.mjs. Selectors repeat :root so they
+   outrank upstream's `:root[data-shell='portal']` whatever the load order. Only primitives and faces
+   change here; every role upstream derives from them follows. Values: vixi/brand/tokens.json. */
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../brand/fonts/InterVariable.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../brand/fonts/InterTight.ttf') format('truetype');
+}
+
+:root:root[data-shell='portal'] {
+  /* The brand gesture: Vixi iris in place of upstream's blue (the default accent sets no attribute,
+     so the picked accents in "Make it yours" still work). */
+  --portal-raw-blue: #5b4ff5;
+  --portal-raw-blue-ink-dark: #9d90ff;
+  /* Ink on bright fills and the dark canvas family: Vixi ink instead of navy. */
+  --portal-raw-navy: #0b0b10;
+  --portal-raw-navy-channels: 11 11 16;
+  --portal-raw-elevated-dark: #121217;
+  --portal-raw-shadow-navy-10: rgb(11 11 16 / 0.1);
+  /* Faces: Inter Tight for display (titles, the wordmark), Inter for every other line. A font the
+     person picks in Appearance still leads, as upstream intends. */
+  --portal-font-display: var(--dt-font-chosen, 'Inter Tight'), var(--dt-font-sans);
+  --portal-font-body: var(--dt-font-chosen, 'Inter'), var(--dt-font-sans);
+}
+
+/* The nav header badge (simplified-global-nav.tsx GlobalNavWingBadge): the Vixi app icon in place of
+   upstream's brand tile and wing glyph. */
+:root:root[data-shell='portal'] .portal-nav-wing-badge {
+  background: url('../brand/logo/vixi-app-icon.svg') center / contain no-repeat;
+  box-shadow: none;
+}
+:root:root[data-shell='portal'] .portal-nav-wing-glyph {
+  display: none;
+}
