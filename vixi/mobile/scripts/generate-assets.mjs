@@ -137,10 +137,11 @@ async function androidAssets() {
     // Android 12+ splash icon: 288dp canvas, mark well inside the 192dp circle.
     await png(join(res, `drawable-${d}`, 'splash_icon.png'), markLight, Math.round(288 * k), { scale: 0.36 })
     await png(join(res, `drawable-night-${d}`, 'splash_icon.png'), markDark, Math.round(288 * k), { scale: 0.36 })
-    // Pre-Android 12 splash (@drawable/splash, used by @capacitor/splash-screen).
-    for (const [orient, w, h] of [['port', 320, 480], ['land', 480, 320]]) {
+    // Pre-Android 12 splash (@drawable/splash, used by @capacitor/splash-screen). The unqualified
+    // copy is the fallback lint requires for every qualified one.
+    for (const [orient, w, h] of [['', 320, 480], ['-port', 320, 480], ['-land', 480, 320]]) {
       for (const [night, mark, bg] of [['', markLight, PAPER_LIGHT], ['-night', markDark, PAPER_DARK]]) {
-        const file = join(res, `drawable${night}-${orient}-${d}`, 'splash.png')
+        const file = join(res, `drawable${orient}${night}-${d}`, 'splash.png')
         await ensureDir(file)
         const size = Math.round(96 * k)
         const layer = await raster(mark, size).resize(size, size).png().toBuffer()

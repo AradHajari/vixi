@@ -19,3 +19,8 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# MainActivity reads Capacitor's bridge script by reflection to inject it into agent pages.
+-keepclassmembers class com.getcapacitor.Bridge { *** getJSInjector(); }
+-keepclassmembers class com.getcapacitor.JSInjector { java.lang.String getScriptString(); }
+-keep class dev.tavix.vixi.VixiShellPlugin { *; }
