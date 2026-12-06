@@ -36,14 +36,14 @@ describe('Vixi services', () => {
     }
   })
 
-  it('keeps every Nous service off', () => {
-    for (const [name, on] of Object.entries(VIXI_SWITCHES)) assert.equal(on, false, name)
+  it('runs no Nous service (each is off or served by Vixi)', () => {
+    for (const [name, on] of Object.entries(VIXI_SWITCHES)) assert.ok(on === false || on === 'vixi', name)
   })
 
   it('agrees with the backend on every switch', () => {
     const block = /^SWITCHES[^=]*=\s*\{([^}]*)\}/m.exec(pythonSwitches)
     assert.ok(block, 'SWITCHES is missing from vixi/backend/switches.py')
-    const py = Object.fromEntries([...block[1].matchAll(/"(\w+)":\s*(True|False)/g)].map(m => [m[1], m[2] === 'True']))
+    const py = Object.fromEntries([...block[1].matchAll(/"(\w+)":\s*(True|False|"vixi")/g)].map(m => [m[1], m[2] === '"vixi"' ? 'vixi' : m[2] === 'True']))
     assert.deepEqual(py, { ...VIXI_SWITCHES })
   })
 

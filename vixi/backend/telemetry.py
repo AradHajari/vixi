@@ -1,10 +1,12 @@
-"""Shared metrics in Vixi: no offer without somewhere to send.
+"""Shared metrics in Vixi: sent to Vixi's own ingest, offered only when they can be sent.
 
-Vixi ships no shared-metrics endpoint (``DEFAULT_ENDPOINT = ""``, vixi/UPSTREAM-EDITS.md), so "Share with ..."
-would promise an upload that never happens. Every surface (the web dashboard's banner, the desktop's composer
-strip, the terminal's offer) shows the offer only while ``consent_state`` reads ``decided: False``; with no
-usable endpoint the state reads decided, upstream's own "nothing to ask" path. A user who configures
-``telemetry.shared_metrics.endpoint`` gets upstream's offer back unchanged.
+Upstream's opt-in shared metrics (aggregate counters, an anonymous install id, no content) go to Vixi's ingest
+(``DEFAULT_ENDPOINT = "https://app.tavix.dev/v1/telemetry"``, vixi/cloud/accounts ``src/lib/telemetry.ts``,
+which keeps only daily totals per metric) instead of Nous's, and only after the person chooses "Share". Every
+surface (the web dashboard's banner, the desktop's composer strip, the terminal's offer) shows the offer only
+while ``consent_state`` reads ``decided: False``; a configured endpoint upstream's sender would refuse (plain
+HTTP to a remote host, say) reads decided, upstream's own "nothing to ask" path, so no surface promises an upload
+that never happens.
 """
 
 from __future__ import annotations
@@ -39,3 +41,13 @@ def offered_only_when_sendable(consent_state: Callable[[Any], dict]) -> Callable
         return {**state, "decided": True, "reask": False}
 
     return wrapper
+
+
+def vixi_offer_copy(namespace: dict) -> None:
+    """The terminal offer's choices and description name Vixi as the destination (copy-rules.json
+    ``metrics-vixi``), set once when ``shared_metrics_consent`` loads."""
+    from vixi.backend.brand import rebrand_text
+
+    namespace["OFFER_CHOICES"] = tuple((rebrand_text(label), enabled, send)
+                                       for label, enabled, send in namespace["OFFER_CHOICES"])
+    namespace["_OFFER_DESCRIPTION"] = rebrand_text(namespace["_OFFER_DESCRIPTION"])

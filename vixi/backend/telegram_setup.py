@@ -1,14 +1,15 @@
-"""Telegram "Create with QR" in Vixi: off unless the user runs their own pairing service.
+"""Telegram "Create with QR" in Vixi: upstream's flow, served by Vixi's pairing service.
 
-Upstream's automatic Telegram setup goes through Nous's pairing service (``setup.hermes-agent.nousresearch.com``):
-it creates the bot under Nous's manager bot and returns the new bot's token, bot name and the owner's Telegram user
-id to the client, so the user's bot credentials pass through Nous. It is not a data-free redirect. With
-``nousTelegramSetup`` off (``vixi/backend/switches.py``) every surface uses upstream's other path, a BotFather token
-the user pastes. A pairing service the user names in ``TELEGRAM_ONBOARDING_URL`` (upstream's override) brings the
-QR flow back in the CLI and the dashboard API, since nothing then goes to Nous.
+Upstream's automatic Telegram setup goes through a pairing service (Nous's ``setup.hermes-agent.nousresearch.com``):
+it creates the bot under a manager bot and returns the new bot's token, bot name and the owner's Telegram user id
+to the client. With ``nousTelegramSetup`` set to ``"vixi"`` (``vixi/backend/switches.py``) the same client talks
+to Vixi's own service instead (``/v1/telegram/pairings`` on the Vixi API host, vixi/cloud/accounts
+``src/lib/telegram-pairing.ts``), which hands the token only to the install that started the pairing and never
+stores it. ``TELEGRAM_ONBOARDING_URL`` (upstream's override) still wins. With the switch ``False`` every surface
+uses upstream's other path, a BotFather token the user pastes; ``True`` is upstream's Nous service.
 
 Installed from module ends in ``hermes_cli/{telegram_managed_bot,gateway_setup_wizard,setup_platforms,
-web_server_messaging}.py`` (vixi/UPSTREAM-EDITS.md). The desktop and web dashboard hide their QR panels on the
+web_server_messaging}.py`` (vixi/UPSTREAM-EDITS.md). The desktop and web dashboard show their QR panels on the
 same switch.
 """
 
@@ -18,19 +19,47 @@ import os
 from functools import wraps
 from typing import Any, Callable
 
-from vixi.backend.switches import nous_service_on
+from vixi.backend import vixi_api
+from vixi.backend.switches import nous_service_on, vixi_service_on
 
 ONBOARDING_URL_ENV = "TELEGRAM_ONBOARDING_URL"
 
 QR_SETUP_UNAVAILABLE = (
-    "Telegram QR setup is not available in Vixi: it runs through Nous's setup service, which creates the bot "
-    "and passes its token back through Nous. Create the bot with @BotFather in Telegram and paste its token."
+    "Telegram QR setup is not available in this build. Create the bot with @BotFather in Telegram and paste its token."
 )
 
 
+def _override() -> str:
+    return (os.environ.get(ONBOARDING_URL_ENV) or "").strip()
+
+
 def qr_setup_available() -> bool:
-    """True when the QR flow may run: the switch is on, or the user named their own pairing service."""
-    return nous_service_on("nousTelegramSetup") or bool((os.environ.get(ONBOARDING_URL_ENV) or "").strip())
+    """True when the QR flow may run: a pairing service is switched on, or the user named their own."""
+    return nous_service_on("nousTelegramSetup") or vixi_service_on("nousTelegramSetup") or bool(_override())
+
+
+def with_vixi_service(resolve: Callable[..., str]) -> Callable[..., str]:
+    """Wrap ``telegram_managed_bot._api_url``: no explicit URL and no override → Vixi's pairing service."""
+
+    @wraps(resolve)
+    def wrapper(api_url: str | None = None) -> str:
+        if api_url or _override() or not vixi_service_on("nousTelegramSetup"):
+            return resolve(api_url)
+        return vixi_api.api_url()
+
+    return wrapper
+
+
+def dashboard_base_url(base_url: Callable[[], str]) -> Callable[[], str]:
+    """Wrap the dashboard API's ``_telegram_onboarding_base_url`` the same way."""
+
+    @wraps(base_url)
+    def wrapper() -> str:
+        if _override() or not vixi_service_on("nousTelegramSetup"):
+            return base_url()
+        return vixi_api.api_url()
+
+    return wrapper
 
 
 def auto_setup_guarded(auto_setup: Callable[..., Any]) -> Callable[..., Any]:

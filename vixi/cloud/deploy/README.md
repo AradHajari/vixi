@@ -276,6 +276,33 @@ The signed-in home page also shows each user their **allowance meter**: today's 
 the plan's daily allowance, read from LiteLLM with the user's own key, and when it resets (00:00
 UTC). If LiteLLM is unreachable it says usage isn't available; the allowance still applies.
 
+## Services in place of Nous's
+
+Upstream's clients call three Nous services; in Vixi the same clients (unchanged UI and flows) call the accounts
+service instead (`VIXI_SWITCHES` `'vixi'` in `vixi/backend/switches.py` and `vixi/desktop/services.ts`; endpoints in
+vixi/CONTRACT.md "Vixi API").
+
+- **Telegram "Create with QR"** (`/v1/telegram/pairings`, `src/lib/telegram-pairing.ts`). The apps and `vixi
+  gateway setup` show a QR code for `t.me/newbot/<manager>/<suggested name>`; the person creates the bot in
+  Telegram, Telegram sends a `managed_bot` update to `/api/telegram/webhook`, and the install that started the
+  pairing polls and receives the new bot's token, fetched from Telegram (`getManagedBotToken`) at that moment.
+  Vixi stores no token; pairings are swept a day after they end. Set `TELEGRAM_MANAGER_BOT_TOKEN` to a bot with
+  **Bot Management Mode** on (@BotFather → the bot → Bot Settings); the webhook is registered on every start of
+  accounts-web. Unset, the apps fall back to the BotFather token form.
+- **Diagnostics** (`/api/diagnostics/*`, `src/lib/diagnostics.ts`). "Send diagnostics" in the desktop, `vixi
+  debug share --vixi` and `/debug vixi upload` send the client-redacted bundle, authenticated as the cloud agent
+  (instance token) or the signed-in account (OAuth bearer), to the private `DIAGNOSTICS_S3_*` bucket. Staff read
+  it at `/admin/diagnostics/<id>`; the hourly `maintenance.sweep` job deletes reports and objects after 30 days,
+  and with the account. At most 20 a day per account, 32 MiB each.
+- **Usage stats** (`/v1/telemetry`, `src/lib/telemetry.ts`). Opt-in only ("Share with Vixi"); the apps send one
+  package a day. The service keeps daily totals per metric and dimension set (no install id) and package ids for
+  30 days to drop resends. Nothing to configure.
+
+Tests: `TEST_DATABASE_URL=… pnpm vitest run --project integration tests/integration/ops-services.test.ts`, and on
+the local stack (agent image built from this checkout) `pnpm exec playwright test e2e/ops-services.spec.ts`: an
+agent's own Python client pairs a bot through `telegram-mock`, uploads a diagnostics bundle to `dev-s3`, and sends
+a stats package (compose.dev.yaml runs both stand-ins).
+
 ## Upgrade
 
 ```sh

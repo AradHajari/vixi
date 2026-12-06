@@ -104,7 +104,7 @@ export function SendDiagnosticsHost() {
             <DiagnosticsLinkRow result={state.result} />
             <div className="text-[0.8rem] text-(--ui-text-secondary)">{copy.handoffLead}</div>
             <div className="flex flex-wrap gap-1.5">
-              {SUPPORT_LINKS.map(link => (
+              {SUPPORT_LINKS.filter((link, i) => SUPPORT_LINKS.findIndex(l => l.url === link.url) === i).map(link => ( /* Vixi: links the brand transform points at one page show once */
                 <Button key={link.key} onClick={() => openExternalLink(link.url)} size="sm" variant="outline">
                   <ExternalLink className="size-3" />
                   {copy.links[link.key]}

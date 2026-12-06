@@ -705,10 +705,12 @@ Options (delete):
   <url> ...    One or more paste URLs to delete"""
 
 
-# Vixi: no upload to Nous diagnostics storage; `--nous` names the local report instead (vixi/backend/diagnostics.py).
+# Vixi: the private upload (`--nous`, shown as `--vixi`) goes to Vixi, not Nous (vixi/backend/diagnostics.py).
 from vixi.backend import diagnostics as _vixi_diagnostics
 
 _UPSTREAM_FULL_LOGS_HINT, _UPSTREAM_DEBUG_USAGE, _UPSTREAM_PRIVACY_NOTICE = _FULL_LOGS_HINT, _DEBUG_USAGE, _PRIVACY_NOTICE
+_UPSTREAM_NOUS_PRIVACY_NOTICE = _NOUS_PRIVACY_NOTICE
+_run_debug_share_nous = _vixi_diagnostics.vixi_share(_run_debug_share_nous, globals())
 run_debug_share = _vixi_diagnostics.without_nous_upload(run_debug_share, globals())
 run_debug_slash = _vixi_diagnostics.without_nous_slash(run_debug_slash, globals())
 run_debug = _vixi_diagnostics.with_vixi_usage(run_debug, globals())

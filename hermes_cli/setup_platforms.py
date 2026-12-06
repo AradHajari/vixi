@@ -326,7 +326,7 @@ def setup_gateway(config: dict):
     print_info(_RULE)
 
 
-# Vixi: Telegram goes straight to the BotFather token; the QR flow runs through Nous (vixi/backend/telegram_setup.py).
+# Vixi: Telegram's QR flow runs through Vixi's pairing service; with it switched off, straight to the BotFather token (vixi/backend/telegram_setup.py).
 from vixi.backend.telegram_setup import token_prompt_guarded as _vixi_token_prompt_guarded
 
 _obtain_telegram_token = _vixi_token_prompt_guarded(_obtain_telegram_token, lambda: _prompt_telegram_bot_token())

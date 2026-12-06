@@ -7,6 +7,7 @@ import { DockerRuntime } from "./docker";
 import { DockerAgentOps, startOpsApi } from "./ops-api";
 import { LiteLLMAdmin } from "@/lib/litellm";
 import { applyContainerEvent, reconcileAll } from "./reconcile";
+import { runSweep } from "./sweep";
 import { backupSettingsFromEnv, specSettingsFromEnv } from "./settings";
 import { syncUser, type SyncDeps } from "./sync";
 
@@ -62,6 +63,11 @@ async function main(): Promise<void> {
     await reconcileAll({ db, runtime, log, enqueue });
   });
   await boss.schedule(QUEUES.reconcile, env.VIXI_RECONCILE_CRON);
+
+  await boss.work(QUEUES.sweep, async () => {
+    await runSweep({ db, log });
+  });
+  await boss.schedule(QUEUES.sweep, "7 * * * *");
 
   if (backups) {
     await boss.work(QUEUES.backup, async () => {

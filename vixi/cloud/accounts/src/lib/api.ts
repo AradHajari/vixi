@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import type { z } from "zod";
 import { getDb } from "@/db";
 import { user } from "@/db/schema/auth";
+import { ApiError } from "./api-error";
 import { AUTH_BASE_PATH, getAuth } from "./auth";
 import { getInstanceByToken, type Instance } from "./instances";
 import { logger } from "./logger";
@@ -11,16 +12,7 @@ import { verifyOpaqueAccessToken } from "./oauth-tokens";
 
 /** Shared helpers for the Vixi API route handlers. */
 
-export class ApiError extends Error {
-  constructor(
-    readonly status: number,
-    readonly code: string,
-    message: string,
-    readonly headers: Record<string, string> = {},
-  ) {
-    super(message);
-  }
-}
+export { ApiError };
 
 export function json<T>(body: T, init: ResponseInit = {}): NextResponse {
   return NextResponse.json(body, {

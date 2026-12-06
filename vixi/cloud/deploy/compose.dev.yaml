@@ -9,6 +9,7 @@
 #   (mounted read-only) because the upstream OIDC provider refuses plain-http issuers.
 # - LiteLLM uses config.mock.yaml: canned replies, no provider keys.
 # - Mail goes to the accounts-web log (no RESEND_API_KEY).
+# - Diagnostics bundles go to a local S3 (dev-s3); Telegram "Create with QR" talks to telegram-mock.
 
 services:
   traefik:
@@ -43,9 +44,25 @@ services:
     volumes: !override
       - ./litellm/config.mock.yaml:/etc/litellm/config.yaml:ro
 
+  accounts-web:
+    environment:
+      DIAGNOSTICS_S3_ENDPOINT: http://dev-s3:4566
+      DIAGNOSTICS_S3_BUCKET: vixi-diagnostics
+      DIAGNOSTICS_S3_ACCESS_KEY_ID: dev
+      DIAGNOSTICS_S3_SECRET_ACCESS_KEY: dev-secret
+      DIAGNOSTICS_S3_REGION: us-east-1
+      TELEGRAM_MANAGER_BOT_TOKEN: 6000000001:dev-manager-token
+      TELEGRAM_API_URL: http://telegram-mock:8081
+
   provisioner:
     environment:
       VIXI_AGENT_CA_BUNDLE_HOST_PATH: ${VIXI_AGENT_CA_BUNDLE_HOST_PATH:?run scripts/dev-ca.sh first}
+      # The hourly sweep deletes expired diagnostics bundles.
+      DIAGNOSTICS_S3_ENDPOINT: http://dev-s3:4566
+      DIAGNOSTICS_S3_BUCKET: vixi-diagnostics
+      DIAGNOSTICS_S3_ACCESS_KEY_ID: dev
+      DIAGNOSTICS_S3_SECRET_ACCESS_KEY: dev-secret
+      DIAGNOSTICS_S3_REGION: us-east-1
 
   # *.localhost names resolve to the container itself, so every check connects to Traefik on the edge
   # network (keeping the name for TLS and routing) and trusts the dev CA. No site on localhost: the
@@ -62,3 +79,28 @@ services:
     volumes:
       - ./dev-ca/ca.pem:/certs/ca.pem:ro
       - ./dev-monitor:/alerts:ro
+
+  # Diagnostics bundles go to a local S3 (production: a private R2 bucket). The bucket is made at start.
+  dev-s3:
+    image: localstack/localstack:3.8
+    restart: unless-stopped
+    environment:
+      SERVICES: s3
+    volumes:
+      - ./dev/s3-init.sh:/etc/localstack/init/ready.d/vixi-diagnostics.sh:ro
+    networks: [db]
+
+  # The Telegram Bot API for "Create with QR" (dev/telegram-mock.mjs): the manager bot's calls, and a control API
+  # on 127.0.0.1:18081 that plays the person creating the bot in Telegram (delivers the webhook through Traefik).
+  telegram-mock:
+    image: node:26-trixie-slim
+    restart: unless-stopped
+    command: ["node", "/mock/telegram-mock.mjs"]
+    environment:
+      NODE_EXTRA_CA_CERTS: /certs/ca.pem
+    volumes:
+      - ./dev/telegram-mock.mjs:/mock/telegram-mock.mjs:ro
+      - ./dev-ca/ca.pem:/certs/ca.pem:ro
+    ports:
+      - "127.0.0.1:18081:8081"
+    networks: [edge]

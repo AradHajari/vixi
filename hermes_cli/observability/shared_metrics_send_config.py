@@ -12,9 +12,9 @@ logger = logging.getLogger(__name__)
 #: environment variable: AGENTS.md reserves HERMES_* for secrets, and an inherited variable
 #: could silently redirect consented metrics to any host with nothing visible in config.
 #: Tests and the staging E2E write this key into a throwaway profile instead.
-#: Vixi: no default endpoint. Upstream's points at Nous's ingest; with none, nothing is sent unless
-#: config names an endpoint (vixi/UPSTREAM-EDITS.md).
-DEFAULT_ENDPOINT = ""
+#: Vixi: Vixi's own ingest (aggregate counts only; vixi/cloud/accounts src/lib/telemetry.ts) instead of
+#: Nous's. Still sent only after the person chose "Share" (vixi/UPSTREAM-EDITS.md).
+DEFAULT_ENDPOINT = "https://app.tavix.dev/v1/telemetry"
 
 _LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1", "[::1]"})
 

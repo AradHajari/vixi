@@ -60,3 +60,9 @@ def share_to_nous(report_bundle: bytes) -> dict:
     info = request_upload_url(content_type="application/gzip", size_bytes=len(report_bundle))
     put_bundle(info["uploadUrl"], report_bundle, content_type="application/gzip")
     return info
+
+
+# Vixi: the bundle goes to Vixi's diagnostics service, authenticated (vixi/backend/diagnostics.py).
+from vixi.backend.diagnostics import vixi_upload_url as _vixi_upload_url
+
+request_upload_url = _vixi_upload_url(request_upload_url, globals())

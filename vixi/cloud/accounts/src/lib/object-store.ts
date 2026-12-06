@@ -33,7 +33,7 @@ export class S3ObjectStore implements ObjectStore {
   async put(key: string, body: Uint8Array, contentType: string): Promise<void> {
     const res = await this.client.fetch(this.url(key), {
       method: "PUT",
-      body,
+      body: body as Uint8Array<ArrayBuffer>,
       headers: { "content-type": contentType },
       signal: AbortSignal.timeout(60_000),
     });

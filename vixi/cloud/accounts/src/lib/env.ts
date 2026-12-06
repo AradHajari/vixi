@@ -25,6 +25,12 @@ const sharedSchema = z.object({
   /** Daily model allowance per plan in USD, e.g. "free=0.5,plus=5,pro=15". */
   VIXI_PLAN_DAILY_USD: optional,
   LOG_LEVEL: z.enum(["trace", "debug", "info", "warn", "error", "fatal"]).default("info"),
+  /** Private S3-compatible bucket for diagnostics bundles (R2; MinIO in dev). Off unless all four are set. */
+  DIAGNOSTICS_S3_ENDPOINT: optional.pipe(z.string().url().optional()),
+  DIAGNOSTICS_S3_BUCKET: optional,
+  DIAGNOSTICS_S3_ACCESS_KEY_ID: optional,
+  DIAGNOSTICS_S3_SECRET_ACCESS_KEY: optional,
+  DIAGNOSTICS_S3_REGION: optional,
 });
 
 const webSchema = sharedSchema.extend({
@@ -67,6 +73,10 @@ const webSchema = sharedSchema.extend({
   VIXI_ADMIN_EMAILS: optional,
   /** The provisioner's internal ops API (src/provisioner/ops-api.ts). */
   VIXI_OPS_URL: z.string().url().default("http://provisioner:8090"),
+  /** Telegram "Create with QR": the manager bot (Bot Management Mode on in @BotFather). Off unless set. */
+  TELEGRAM_MANAGER_BOT_TOKEN: optional,
+  /** Bot API base (dev: the mock in compose.dev.yaml). */
+  TELEGRAM_API_URL: z.string().url().default("https://api.telegram.org"),
 });
 
 const provisionerSchema = sharedSchema.extend({

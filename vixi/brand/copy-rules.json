@@ -25,7 +25,7 @@
     {
       "name": "third-party",
       "scope": "third-party",
-      "_comment": "Copy that says what a third party does with the user's money or data (the terminal UI's /billing, /topup and /subscription, which are the Nous Portal's: its card consent, credits and balance; the Nous diagnostics upload's notice): the party stays named, as the Nous Portal, so the product rename never claims Vixi charges a card or holds an upload. Applied instead of the Nous renames, only to the literals under third_party_copy.keys.",
+      "_comment": "Copy that says what a third party does with the user's money or data (the terminal UI's /billing, /topup and /subscription, which are the Nous Portal's: its card consent, credits and balance): the party stays named, as the Nous Portal, so the product rename never claims Vixi charges a card. Applied instead of the Nous renames, only to the literals under third_party_copy.keys.",
       "rules": [
         [
           "\\bNous Research\\b",
@@ -195,126 +195,41 @@
       ]
     },
     {
-      "name": "metrics-endpoint",
-      "scope": "renderer",
-      "_comment": "Shared metrics: Vixi ships no endpoint, so the offer appears only once the user configures their own (vixi/backend/telemetry.py); the stats go there, not to Vixi or Nous. Exact phrases per locale, run before the Nous renames.",
+      "name": "metrics-vixi",
+      "scope": "all",
+      "_comment": "Shared metrics go to Vixi's own ingest (app.tavix.dev/v1/telemetry, vixi/backend/telemetry.py). Where a sentence already names the app as its subject ('Hermes sends stats to Nous', which would read 'Vixi sends stats to Vixi'), the destination is the Vixi team; the share buttons become 'Share with Vixi' through the renames. Scoped 'all' so the terminal offer (hermes_cli/observability/shared_metrics_consent.py) says Vixi rather than the Python group's 'Nous Portal'. Exact phrases per locale, run before the Nous renames.",
       "rules": [
-        [
-          "\\bShare usage stats with Nous\\b",
-          "Share usage stats with your configured endpoint"
-        ],
-        [
-          "\\bShare with Nous\\b",
-          "Share with your configured endpoint"
-        ],
-        [
-          "\\bsends stats to Nous once a day\\b",
-          "sends stats to your configured endpoint once a day"
-        ],
-        [
-          "\\bSharing sends them to Nous once a day\\b",
-          "Sharing sends them to your configured endpoint once a day"
-        ],
-        [
-          "\\bNutzungsstatistiken mit Nous teilen\\b",
-          "Nutzungsstatistiken mit Ihrem konfigurierten Endpunkt teilen"
-        ],
-        [
-          "\\bMit Nous teilen\\b",
-          "Mit Ihrem konfigurierten Endpunkt teilen"
-        ],
-        [
-          "(?<=zufälligen ID für dieses Profil )an Nous\\b",
-          "an Ihren konfigurierten Endpunkt"
-        ],
-        [
-          "(?<=zufälligen ID für diesen Agenten )an Nous\\b",
-          "an Ihren konfigurierten Endpunkt"
-        ],
-        [
-          "\\bCompartir estadísticas de uso con Nous\\b",
-          "Compartir estadísticas de uso con tu endpoint configurado"
-        ],
-        [
-          "\\bCompartir con Nous\\b",
-          "Compartir con tu endpoint configurado"
-        ],
-        [
-          "\\benvía las estadísticas a Nous\\b",
-          "envía las estadísticas a tu endpoint configurado"
-        ],
-        [
-          "\\bPartager les statistiques d’utilisation avec Nous\\b",
-          "Partager les statistiques d’utilisation avec votre point de terminaison configuré"
-        ],
-        [
-          "\\bPartager avec Nous\\b",
-          "Partager avec votre point de terminaison configuré"
-        ],
-        [
-          "\\benvoie les statistiques à Nous\\b",
-          "envoie les statistiques à votre point de terminaison configuré"
-        ],
-        [
-          "Делиться статистикой использования с Nous",
-          "Делиться статистикой использования с вашим настроенным адресом"
-        ],
-        [
-          "Делиться с Nous",
-          "Делиться с вашим настроенным адресом"
-        ],
-        [
-          "отправляет статистику в Nous",
-          "отправляет статистику на ваш настроенный адрес"
-        ],
-        [
-          "利用統計を Nous と共有する",
-          "利用統計を設定済みのエンドポイントと共有する"
-        ],
-        [
-          "Nous と共有する",
-          "設定済みのエンドポイントと共有する"
-        ],
-        [
-          "Nous と共有",
-          "設定済みのエンドポイントと共有"
-        ],
-        [
-          "1 日 1 回 Nous に統計を送信します",
-          "1 日 1 回、設定済みのエンドポイントに統計を送信します"
-        ],
-        [
-          "与 Nous 分享使用统计",
-          "与你配置的端点分享使用统计"
-        ],
-        [
-          "分享给 Nous",
-          "分享给你配置的端点"
-        ],
-        [
-          "每天向 Nous 发送一次统计数据",
-          "每天向你配置的端点发送一次统计数据"
-        ],
-        [
-          "與 Nous 分享",
-          "與你設定的端點分享"
-        ],
-        [
-          "每天傳送一次統計資料給 Nous",
-          "每天傳送一次統計資料給你設定的端點"
-        ],
-        [
-          "مشاركة إحصاءات الاستخدام مع Nous",
-          "مشاركة إحصاءات الاستخدام مع نقطة النهاية التي أعددتها"
-        ],
-        [
-          "المشاركة مع Nous",
-          "المشاركة مع نقطة النهاية التي أعددتها"
-        ],
-        [
-          "الإحصاءات إلى Nous",
-          "الإحصاءات إلى نقطة النهاية التي أعددتها"
-        ]
+        ["\\bShare usage stats with Nous\\b", "Share usage stats with Vixi"],
+        ["\\bShare with Nous\\b", "Share with Vixi"],
+        ["\\bsends stats to Nous once a day\\b", "sends stats to the Vixi team once a day"],
+        ["\\bsends them to Nous once a\\b", "sends them to Vixi once a"],
+        ["\\bsent to Nous once a day\\b", "sent to Vixi once a day"],
+        ["(?<=zufälligen ID für dieses Profil )an Nous\\b", "an das Vixi-Team"],
+        ["(?<=zufälligen ID für diesen Agenten )an Nous\\b", "an das Vixi-Team"],
+        ["\\benvía las estadísticas a Nous\\b", "envía las estadísticas al equipo de Vixi"],
+        ["\\benvoie les statistiques à Nous\\b", "envoie les statistiques à l’équipe Vixi"],
+        ["отправляет статистику в Nous", "отправляет статистику команде Vixi"],
+        ["1 日 1 回 Nous に統計を送信します", "1 日 1 回 Vixi チームに統計を送信します"],
+        ["每天向 Nous 发送一次统计数据", "每天向 Vixi 团队发送一次统计数据"],
+        ["每天傳送一次統計資料給 Nous", "每天傳送一次統計資料給 Vixi 團隊"],
+        ["الإحصاءات إلى Nous", "الإحصاءات إلى فريق Vixi"]
+      ]
+    },
+    {
+      "name": "diagnostics-vixi",
+      "scope": "renderer",
+      "_comment": "The desktop's \"Send diagnostics\" uploads to Vixi's private diagnostics storage (vixi/backend/diagnostics.py, vixi/cloud/accounts src/lib/diagnostics.ts): only Vixi staff can read a bundle and it is deleted after 30 days, so upstream's 'Nous staff and allowlisted Discord moderators ... 14 days' is reworded per locale; 'Send diagnostics to Nous' and the rest become Vixi through the renames. Run before the Nous renames.",
+      "rules": [
+        ["\\bNous-internal storage\\b", "private Vixi storage"],
+        ["\\bNous staff and allowlisted Discord moderators, and auto-deletes after 14 days\\b", "Vixi staff, and is deleted after 30 days"],
+        ["nur für Nous-Mitarbeitende und freigeschaltete Discord-Moderatoren einsehbar und wird nach 14 Tagen", "nur für Vixi-Mitarbeitende einsehbar und wird nach 30 Tagen"],
+        ["Solo el personal de Nous y los moderadores autorizados de Discord pueden ver el paquete, que se elimina automáticamente a los 14 días", "Solo el personal de Vixi puede ver el paquete, que se elimina automáticamente a los 30 días"],
+        ["Seuls le personnel de Nous et les modérateurs Discord autorisés peuvent consulter le paquet, qui est automatiquement supprimé après 14 jours", "Seul le personnel de Vixi peut consulter le paquet, qui est automatiquement supprimé après 30 jours"],
+        ["閲覧できるのは Nous スタッフと許可された Discord モデレーターのみで、14 日後に自動削除されます", "閲覧できるのは Vixi スタッフのみで、30 日後に自動削除されます"],
+        ["仅 Nous 员工与获准的 Discord 版主可查看，14 天后自动删除", "仅 Vixi 员工可查看，30 天后自动删除"],
+        ["僅 Nous 員工與獲准的 Discord 版主可檢視，14 天後自動刪除", "僅 Vixi 員工可檢視，30 天後自動刪除"],
+        ["لا يمكن الاطلاع عليها إلا لموظفي Nous ومشرفي Discord المعتمدين، وتُحذف تلقائياً بعد 14 يوماً", "لا يمكن الاطلاع عليها إلا لموظفي Vixi، وتُحذف تلقائياً بعد 30 يوماً"],
+        ["\\bdebug share --nous\\b", "debug share --vixi"]
       ]
     },
     {
@@ -598,8 +513,6 @@
   "third_party_copy": {
     "_comment": "Property paths (suffixes of the object keys enclosing a literal) whose copy names a third party's handling of money or data: the renderer and terminal UI brand them with the third-party group, the groups scoped 'all' and none of the Nous renames (vixi/desktop/brand-transform.mjs).",
     "keys": [
-      "sendDiagnostics.title",
-      "sendDiagnostics.privacyNotice",
       "billing.confirm.authorization",
       "billing.autoReload.authorization",
       "billing.common.remoteSpendingOff",

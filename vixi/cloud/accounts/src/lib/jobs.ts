@@ -13,6 +13,8 @@ export const QUEUES = {
   sync: "instance.sync",
   reconcile: "instance.reconcile",
   backup: "instance.backup",
+  /** Hourly: diagnostics retention, ended Telegram pairings, old usage-stats package ids. */
+  sweep: "maintenance.sweep",
 } as const;
 
 export interface SyncJob {
@@ -42,6 +44,7 @@ export async function ensureQueues(b: PgBoss): Promise<void> {
   }
   if (!(await b.getQueue(QUEUES.reconcile))) await b.createQueue(QUEUES.reconcile, { policy: "singleton" });
   if (!(await b.getQueue(QUEUES.backup))) await b.createQueue(QUEUES.backup, { policy: "singleton" });
+  if (!(await b.getQueue(QUEUES.sweep))) await b.createQueue(QUEUES.sweep, { policy: "singleton" });
 }
 
 /** A started pg-boss client for sending (web process). Started once and reused. */

@@ -1,6 +1,7 @@
 import { and, eq, inArray } from "drizzle-orm";
 import { getDb } from "@/db";
 import { auditEvent, instance, subscription } from "@/db/schema/app";
+import { deleteUserDiagnostics } from "./diagnostics";
 import { requestSync } from "./jobs";
 import { logger } from "./logger";
 import { getModelKeyAdmin, revokeModelKey } from "./model-keys";
@@ -30,6 +31,8 @@ export async function onUserDeleted(userId: string): Promise<void> {
       await stripe.subscriptions.cancel(id, { prorate: false }, { idempotencyKey: `vixi:delete:${userId}:${id}` });
     }
   }
+  // Diagnostics bundles live in object storage; their rows would cascade away and orphan them.
+  await deleteUserDiagnostics(userId, { db });
   await db.update(instance).set({ status: "deleting" }).where(eq(instance.userId, userId));
   // Revoke model access now (also covers desktop-only accounts with no instance to tear down).
   await revokeModelKey(db, getModelKeyAdmin(), userId);

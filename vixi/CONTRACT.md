@@ -73,6 +73,12 @@ Session cookie, or a `Bearer` OAuth access token from the issuer, unless marked 
 | POST | `/api/stripe/webhook` | Stripe signature auth |
 | POST | `/api/admin/instances/:slug/wake\|sleep\|restart` | **Admin session only** (`VIXI_ADMIN_EMAILS`, same origin; others 404). `wake` → `{ ok, ready }`, others `{ ok }`. Audited (`admin.instance.<action>`) |
 | GET | `/api/admin/diagnostics/:id/download` | **Admin session only.** The bundle as uploaded (`application/gzip`). Audited (`admin.diagnostics.downloaded`) |
+| POST | `/api/diagnostics/upload-url` | **Instance token** (a cloud agent) or session / Bearer OAuth (a local install signed in to Vixi). Upstream's diagnostics client: `{ contentType: "application/gzip", sizeBytes }` (≤ 32 MiB, 20 a day per account) → `{ id, uploadUrl, viewUrl, expiresAt, retentionDays: 30 }`. `viewUrl` is the staff-only `/admin/diagnostics/<id>`. 503 `diagnostics_unavailable` while no bucket is configured |
+| PUT | `/api/diagnostics/uploads/:id?token=…` | The `uploadUrl` above: one gzip body of exactly `sizeBytes`, within an hour, once. Stored in the private diagnostics bucket; the report and its object are deleted after 30 days |
+| POST | `/v1/telegram/pairings` | **Anonymous** (rate-limited per IP), upstream's Telegram onboarding protocol. `{ bot_name? }` → 201 `{ pairing_id, poll_token, suggested_username, deep_link, qr_payload, expires_at }` (10 minutes). 503 `telegram_manager_bot_token_not_configured` without a manager bot |
+| GET | `/v1/telegram/pairings/:id` | `Bearer <poll_token>`. `{ status: "waiting" }` until the person creates the bot in Telegram, then once `{ status: "ready", token, bot_username, owner_user_id }` (the token is fetched from Telegram at that moment and never stored); afterwards 410 `claimed`. 401 `unauthorized`, 404 `not_found`, 410 `expired`, 502 `telegram_token_fetch_failed` (retryable) |
+| POST | `/api/telegram/webhook` | Telegram, `X-Telegram-Bot-Api-Secret-Token` (derived from the manager bot token). Registered at start-up; only `managed_bot` updates |
+| POST | `/v1/telemetry` | **Anonymous**, upstream's shared-metrics contract (opt-in in the apps): one `hermes.shared_metrics.v1`–`v4` package, JSON or gzip, ≤ 1 MiB → 202 `{ status: "accepted", duplicate }`; 400 invalid, 413 too large, 429 rate-limited. Only daily totals per metric and dimensions are kept, plus package ids (30 days, to drop resends); no install id |
 
 ## Deep links
 
