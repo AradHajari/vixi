@@ -16916,9 +16916,11 @@ ipcMain.handle('hermes:vscode-theme:search', async (_event, query) =>
 // running app. Three delivery paths: macOS 'open-url',
 // Win/Linux running-app 'second-instance' (argv), Win/Linux cold-start argv.
 // ---------------------------------------------------------------------------
-const HERMES_PROTOCOL = DEV_SERVER ? 'hermes-dev' : 'hermes'
+// Vixi: the app owns vixi:// (vixi-dev:// in dev), never hermes://, so it cannot take the scheme
+// from a real Hermes install (vixi/UPSTREAM-EDITS.md).
+const HERMES_PROTOCOL = DEV_SERVER ? 'vixi-dev' : 'vixi'
 /** Schemes accepted when parsing inbound URLs (dev accepts both). */
-const DEEPLINK_SCHEMES = DEV_SERVER ? ['hermes-dev', 'hermes'] : ['hermes']
+const DEEPLINK_SCHEMES = DEV_SERVER ? ['vixi-dev', 'vixi'] : ['vixi']
 let _pendingDeepLink: { kind: string; name: string; params: Record<string, string> } | null = null
 let _rendererReadyForDeepLink = false
 // Set by sendOpenUpdatesRequested() when the renderer cannot hear it yet.

@@ -200,7 +200,7 @@ test('a second launch opens no window behind the Applications move prompt, and o
     handleSecondInstance(argv, {
       mainWindow: null,
       launchGuard,
-      deepLinkSchemes: ['hermes'],
+      deepLinkSchemes: ['vixi'],
       handleDeepLink: url => void links.push(url),
       createWindow: () => void created.push('window'),
       focusWindow: () => undefined,
@@ -209,10 +209,10 @@ test('a second launch opens no window behind the Applications move prompt, and o
 
   await prompt.shown
   secondLaunch(['Hermes Agent'])
-  secondLaunch(['Hermes Agent', 'hermes://session/abc', '--close-preview'])
+  secondLaunch(['Hermes Agent', 'vixi://session/abc', '--close-preview'])
   assert.deepEqual(created, [])
   // Links still go to handleDeepLink, which queues them until the renderer is ready.
-  assert.deepEqual(links, ['hermes://close-preview', 'hermes://session/abc'])
+  assert.deepEqual(links, ['vixi://close-preview', 'vixi://session/abc'])
   assert.equal(logs.length, 2)
 
   prompt.answer(1)
