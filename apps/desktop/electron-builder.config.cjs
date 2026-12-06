@@ -131,7 +131,11 @@ module.exports = {
     // shipped stable default, but isolate nonstable userData from first access.
     // A stable-branded channel has no token and keeps stable's userData.
     ...((channelRequest && token) || appNamePascal !== artifactNamePascal ? { productName: displayName } : {}),
-    desktopName: appId
+    desktopName: appId,
+    // Vixi: package.json keeps upstream's author/description; the packaged app (Linux desktop entry
+    // comment and vendor, Windows company name) names Vixi.
+    description: 'Vixi, the AI that gets things done.',
+    author: { name: vixiIdentity.company, email: vixiIdentity.supportEmail }
   },
   directories: {
     output: 'release'
