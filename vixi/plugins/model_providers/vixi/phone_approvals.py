@@ -61,10 +61,7 @@ def status() -> dict[str, Any]:
 
 
 def _signed_in() -> bool:
-    try:
-        return bool(account.load_state())
-    except Exception:
-        return False
+    return bool(account.load_state())  # never raises: an unreadable store reads as signed out
 
 
 def _apply_now(enabled: bool) -> Literal["now", "next_chat"]:

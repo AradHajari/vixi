@@ -118,7 +118,7 @@ def desktop_auth() -> Optional[AgentAuth]:
     try:
         token = account.access_token()
         api_url = account.services.account_url()
-    except Exception as exc:  # signed out, unreachable: no phone approvals this time
+    except (account.VixiAccountError, OSError) as exc:  # signed out, unreachable: no phone approvals this time
         logger.info("vixi approvals: desktop sign-in unusable (%s)", getattr(exc, "code", type(exc).__name__))
         return None
     agent_id = desktop_agent_id(get_hermes_home())

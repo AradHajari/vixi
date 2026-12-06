@@ -1,3 +1,4 @@
+# health: allow FILE_LINES -- Vixi: one import for the per-home memory default hook (vixi/backend/memory_default.py; vixi/UPSTREAM-EDITS.md)
 """Configuration management for Hermes Agent: config.yaml / .env loading, saving,
 validation, migration, and the ``hermes config`` command."""
 
@@ -581,7 +582,7 @@ def ensure_hermes_home():
 # ---- Config loading/saving ----
 
 from hermes_cli.config_defaults import DEFAULT_CONFIG, OPTIONAL_ENV_VARS
-from vixi.backend.memory_default import with_home_default as _vixi_memory_defaults
+from vixi.backend.memory_default import with_home_default as _vixi_memory_defaults  # vixi/UPSTREAM-EDITS.md
 from hermes_cli import config_provider_env as _config_provider_env
 from hermes_cli.config_provider_env import core_declared_env_names
 from hermes_cli.config_model_section import _normalize_root_model_keys  # re-exported: frozen compat name
@@ -2114,8 +2115,7 @@ def _load_config_impl(*, want_deepcopy: bool) -> dict[str, Any]:
         if hit is not None:
             return copy.deepcopy(hit) if want_deepcopy else hit
 
-        # Vixi: this home's default memory provider (vixi/backend/memory_default.py, vixi/UPSTREAM-EDITS.md).
-        config = copy.deepcopy(_vixi_memory_defaults(DEFAULT_CONFIG, config_path.parent))
+        config = copy.deepcopy(_vixi_memory_defaults(DEFAULT_CONFIG, config_path.parent))  # Vixi: home's memory default
 
         if user_sig is not None:
             try:
@@ -2270,9 +2270,7 @@ def save_config(
         if strip_defaults:
             # ``_strip_default_values`` always preserves ``_config_version`` itself.
             effective_preserve_keys = _explicit_config_paths(_raw_for_paths) | set(preserve_keys or ())
-            normalized = _strip_default_values(
-                normalized, _vixi_memory_defaults(DEFAULT_CONFIG, config_path.parent),  # Vixi: as load_config
-                preserve_keys=effective_preserve_keys)
+            normalized = _strip_default_values(normalized, _vixi_memory_defaults(DEFAULT_CONFIG, config_path.parent), preserve_keys=effective_preserve_keys)  # Vixi
 
         note_first_stamp(config_path.parent, _raw_for_paths, normalized)
         atomic_config_replace(config_path, normalized, extra_content_on_create=_commented_sections_for_save(normalized))

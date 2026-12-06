@@ -110,23 +110,20 @@ export function renderApprovalsList(v: ApprovalsListView, a: ApprovalActions): H
   return shell(title, body, [button('Back to Vixi', 'primary', a.closeApprovals)])
 }
 
-export function renderApprovalReview(v: ApprovalReviewView, a: ApprovalActions): HTMLElement {
-  const item = v.approval
-  if (!item) {
-    return shell(
-      v.loading ? 'Loading…' : 'Request not found',
-      [
-        v.loading ? h('div', { class: 'progress', role: 'progressbar', 'aria-label': 'Loading' }) : null,
-        v.error ? h('p', { class: 'error-text', role: 'alert' }, v.error) : null,
-        !v.loading && !v.error ? h('p', { class: 'lead' }, 'It may have been answered already, or it belongs to another account.') : null,
-      ],
-      [button('Back to Vixi', 'primary', a.closeApprovals)],
-    )
-  }
+function renderMissingApproval(v: ApprovalReviewView, a: ApprovalActions): HTMLElement {
+  return shell(
+    v.loading ? 'Loading…' : 'Request not found',
+    [
+      v.loading ? h('div', { class: 'progress', role: 'progressbar', 'aria-label': 'Loading' }) : null,
+      v.error ? h('p', { class: 'error-text', role: 'alert' }, v.error) : null,
+      !v.loading && !v.error ? h('p', { class: 'lead' }, 'It may have been answered already, or it belongs to another account.') : null,
+    ],
+    [button('Back to Vixi', 'primary', a.closeApprovals)],
+  )
+}
 
-  const open = isOpen(item, v.now) && !v.message
-  const question = item.kind === 'question'
-  const body: (Node | null)[] = [
+function reviewBody(item: Approval, v: ApprovalReviewView, question: boolean): (Node | null)[] {
+  return [
     h('p', { class: 'small' }, agentLine(item, v.now)),
     item.risk === 'high' ? h('p', { class: 'badge badge--risk' }, 'Flagged as risky by the safety check') : null,
     question ? h('p', { class: 'lead question' }, item.body) : h('pre', { class: 'command', 'aria-label': 'The command' }, item.body),
@@ -135,50 +132,74 @@ export function renderApprovalReview(v: ApprovalReviewView, a: ApprovalActions):
     v.message ? h('p', { class: 'lead outcome', role: 'status' }, v.message) : null,
     v.error ? h('p', { class: 'error-text', role: 'alert' }, v.error) : null,
   ]
+}
 
-  const actions: (Node | null)[] = []
-  if (open && question) {
-    const input = h('textarea', {
-      class: 'reply',
-      rows: '3',
-      maxlength: String(REPLY_MAX),
-      placeholder: 'Your answer',
-      'aria-label': 'Your answer',
-      disabled: v.busy,
-    }) as HTMLTextAreaElement
-    if (item.choices?.length) {
-      body.push(
-        h(
-          'div',
-          { class: 'choices' },
-          ...item.choices.map((c) => button(c, 'secondary', () => a.reply(item.id, c), v.busy)),
-        ),
-      )
-    }
-    body.push(input)
-    actions.push(
-      button(v.busy ? 'Sending…' : 'Send answer', 'primary', () => {
-        const text = input.value.trim()
-        if (text) a.reply(item.id, text)
-        else input.focus()
-      }, v.busy),
-      button('Skip this question', 'link', () => a.deny(item.id), v.busy),
+function questionControls(
+  item: Approval,
+  v: ApprovalReviewView,
+  a: ApprovalActions,
+  body: (Node | null)[],
+  actions: (Node | null)[],
+): void {
+  const input = h('textarea', {
+    class: 'reply',
+    rows: '3',
+    maxlength: String(REPLY_MAX),
+    placeholder: 'Your answer',
+    'aria-label': 'Your answer',
+    disabled: v.busy,
+  }) as HTMLTextAreaElement
+  if (item.choices?.length) {
+    body.push(
+      h(
+        'div',
+        { class: 'choices' },
+        ...item.choices.map((c) => button(c, 'secondary', () => a.reply(item.id, c), v.busy)),
+      ),
     )
-  } else if (open) {
-    if (v.requirement === 'unavailable') {
-      body.push(h('p', { class: 'small' }, 'Approving a risky request needs Face ID, fingerprint or a passcode on this phone. You can still deny it, or approve it on your computer.'))
-    } else {
-      body.push(
-        h(
-          'p',
-          { class: 'small' },
-          v.requirement === 'holdAndVerify' ? `Hold Approve for a second, then confirm with ${v.verifyLabel}.` : 'Hold Approve for a second to confirm.',
-        ),
-      )
-      actions.push(holdButton(v.busy ? 'Sending…' : 'Approve once', () => a.approve(item.id), v.busy))
-    }
-    actions.push(button('Deny', 'danger', () => a.deny(item.id), v.busy))
   }
+  body.push(input)
+  actions.push(
+    button(v.busy ? 'Sending…' : 'Send answer', 'primary', () => {
+      const text = input.value.trim()
+      if (text) a.reply(item.id, text)
+      else input.focus()
+    }, v.busy),
+    button('Skip this question', 'link', () => a.deny(item.id), v.busy),
+  )
+}
+
+function approvalControls(
+  item: Approval,
+  v: ApprovalReviewView,
+  a: ApprovalActions,
+  body: (Node | null)[],
+  actions: (Node | null)[],
+): void {
+  if (v.requirement === 'unavailable') {
+    body.push(h('p', { class: 'small' }, 'Approving a risky request needs Face ID, fingerprint or a passcode on this phone. You can still deny it, or approve it on your computer.'))
+  } else {
+    body.push(
+      h(
+        'p',
+        { class: 'small' },
+        v.requirement === 'holdAndVerify' ? `Hold Approve for a second, then confirm with ${v.verifyLabel}.` : 'Hold Approve for a second to confirm.',
+      ),
+    )
+    actions.push(holdButton(v.busy ? 'Sending…' : 'Approve once', () => a.approve(item.id), v.busy))
+  }
+  actions.push(button('Deny', 'danger', () => a.deny(item.id), v.busy))
+}
+
+export function renderApprovalReview(v: ApprovalReviewView, a: ApprovalActions): HTMLElement {
+  const item = v.approval
+  if (!item) return renderMissingApproval(v, a)
+
+  const open = isOpen(item, v.now) && !v.message
+  const question = item.kind === 'question'
+  const body = reviewBody(item, v, question)
+  const actions: (Node | null)[] = []
+  if (open) (question ? questionControls : approvalControls)(item, v, a, body, actions)
   actions.push(button(open ? 'Decide later' : 'Back', 'link', a.closeApprovals, v.busy))
   return shell(question ? 'Vixi has a question' : item.title, body, actions)
 }

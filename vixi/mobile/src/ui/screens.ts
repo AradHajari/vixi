@@ -231,175 +231,203 @@ function quietHoursRows(q: QuietHours, onChange: (q: QuietHours) => void): Node[
   return rows
 }
 
-export function render(view: View, a: Actions): HTMLElement {
-  switch (view.kind) {
-    case 'approvals':
-      return renderApprovalsList(view.list, a)
+function renderApprovals(view: Extract<View, { kind: 'approvals' }>, a: Actions): HTMLElement {
+  return renderApprovalsList(view.list, a)
+}
 
-    case 'approval':
-      return renderApprovalReview(view.review, a)
+function renderApproval(view: Extract<View, { kind: 'approval' }>, a: Actions): HTMLElement {
+  return renderApprovalReview(view.review, a)
+}
 
-    case 'blank':
-      return h('section', { class: 'screen' })
+function renderBlank(): HTMLElement {
+  return h('section', { class: 'screen' })
+}
 
-    case 'signIn':
-      return screen(
-        [
-          img(isDark() ? wordmarkDark : wordmarkLight, tokens.name.product, 'wordmark'),
-          h('h1', {}, view.expired ? 'Sign in again' : tokens.name.tagline),
-          h(
-            'p',
-            { class: 'lead' },
-            view.expired
-              ? 'Your session ended. Sign in to pick up where you left off.'
-              : 'Sign in with your Vixi AI account. The sign-in page opens in a secure browser window, and Vixi opens as soon as you are done.',
-          ),
-          view.message ? h('p', { class: 'error-text', role: 'alert' }, view.message) : null,
-        ],
-        [
-          button(view.busy ? 'Opening…' : 'Sign in', 'primary', () => a.signIn(false), view.busy),
-          button('Create an account', 'link', () => a.signIn(true), view.busy),
-        ],
-      )
+function renderSignIn(view: Extract<View, { kind: 'signIn' }>, a: Actions): HTMLElement {
+  return screen(
+    [
+      img(isDark() ? wordmarkDark : wordmarkLight, tokens.name.product, 'wordmark'),
+      h('h1', {}, view.expired ? 'Sign in again' : tokens.name.tagline),
+      h(
+        'p',
+        { class: 'lead' },
+        view.expired
+          ? 'Your session ended. Sign in to pick up where you left off.'
+          : 'Sign in with your Vixi AI account. The sign-in page opens in a secure browser window, and Vixi opens as soon as you are done.',
+      ),
+      view.message ? h('p', { class: 'error-text', role: 'alert' }, view.message) : null,
+    ],
+    [
+      button(view.busy ? 'Opening…' : 'Sign in', 'primary', () => a.signIn(false), view.busy),
+      button('Create an account', 'link', () => a.signIn(true), view.busy),
+    ],
+  )
+}
 
-    case 'waiting':
-      return screen([
-        mark(true),
-        h('h1', {}, view.title),
-        h('p', { class: 'lead' }, view.body),
-        h('div', { class: 'progress', role: 'progressbar', 'aria-label': view.title }),
-      ])
+function renderWaiting(view: Extract<View, { kind: 'waiting' }>): HTMLElement {
+  return screen([
+    mark(true),
+    h('h1', {}, view.title),
+    h('p', { class: 'lead' }, view.body),
+    h('div', { class: 'progress', role: 'progressbar', 'aria-label': view.title }),
+  ])
+}
 
-    case 'noAgent':
-      return screen(
-        [
-          mark(),
-          h('h1', {}, 'Choose a plan to start'),
-          h(
-            'p',
-            { class: 'lead' },
-            'Your account does not have a Vixi yet. As soon as your plan includes one, Vixi is set up and this screen moves on by itself.',
-          ),
-        ],
-        [
-          button('Plans', 'primary', a.openPlans),
-          button('Open my account', 'secondary', a.openAccount),
-          button('Check again', 'secondary', a.retry),
-          button('Sign out', 'link', a.signOut),
-        ],
-      )
+function renderNoAgent(_view: Extract<View, { kind: 'noAgent' }>, a: Actions): HTMLElement {
+  return screen(
+    [
+      mark(),
+      h('h1', {}, 'Choose a plan to start'),
+      h(
+        'p',
+        { class: 'lead' },
+        'Your account does not have a Vixi yet. As soon as your plan includes one, Vixi is set up and this screen moves on by itself.',
+      ),
+    ],
+    [
+      button('Plans', 'primary', a.openPlans),
+      button('Open my account', 'secondary', a.openAccount),
+      button('Check again', 'secondary', a.retry),
+      button('Sign out', 'link', a.signOut),
+    ],
+  )
+}
 
-    case 'offline':
-      return screen(
-        [
-          mark(),
-          h('h1', {}, 'You are offline'),
-          h('p', { class: 'lead' }, 'Vixi needs an internet connection. It reconnects as soon as you are back online.'),
-        ],
-        [button('Try again', 'secondary', a.retry)],
-      )
+function renderOffline(_view: Extract<View, { kind: 'offline' }>, a: Actions): HTMLElement {
+  return screen(
+    [
+      mark(),
+      h('h1', {}, 'You are offline'),
+      h('p', { class: 'lead' }, 'Vixi needs an internet connection. It reconnects as soon as you are back online.'),
+    ],
+    [button('Try again', 'secondary', a.retry)],
+  )
+}
 
-    case 'failed':
-      return screen(
-        [
-          mark(),
-          h('h1', {}, 'Vixi is not responding'),
-          h('p', { class: 'lead' }, 'The app keeps trying in the background. You can also try again now.'),
-          h('p', { class: 'small' }, view.message),
-        ],
-        [button('Try again', 'primary', a.retry), button('Sign out', 'link', a.signOut)],
-      )
+function renderFailed(view: Extract<View, { kind: 'failed' }>, a: Actions): HTMLElement {
+  return screen(
+    [
+      mark(),
+      h('h1', {}, 'Vixi is not responding'),
+      h('p', { class: 'lead' }, 'The app keeps trying in the background. You can also try again now.'),
+      h('p', { class: 'small' }, view.message),
+    ],
+    [button('Try again', 'primary', a.retry), button('Sign out', 'link', a.signOut)],
+  )
+}
 
-    case 'locked':
-      return screen(
-        [
-          mark(),
-          h('h1', {}, 'Vixi is locked'),
-          h('p', { class: 'lead' }, `Use ${view.label} to open Vixi.`),
-          view.failed ? h('p', { class: 'error-text', role: 'alert' }, 'That did not work. Try again.') : null,
-        ],
-        [button(`Unlock with ${view.label}`, 'primary', a.unlock)],
-      )
+function renderLocked(view: Extract<View, { kind: 'locked' }>, a: Actions): HTMLElement {
+  return screen(
+    [
+      mark(),
+      h('h1', {}, 'Vixi is locked'),
+      h('p', { class: 'lead' }, `Use ${view.label} to open Vixi.`),
+      view.failed ? h('p', { class: 'error-text', role: 'alert' }, 'That did not work. Try again.') : null,
+    ],
+    [button(`Unlock with ${view.label}`, 'primary', a.unlock)],
+  )
+}
 
-    case 'onboardPush':
-      return screen(
-        [
-          mark(),
-          h('h1', {}, 'Get a notification when Vixi needs you'),
-          h(
-            'p',
-            { class: 'lead' },
-            'Vixi notifies you when it needs your approval, when it has a question, and when a task you gave it is done. Tap a notification to go straight to that chat.',
-          ),
-        ],
-        [button('Turn on notifications', 'primary', a.enablePush), button('Not now', 'link', a.skipPush)],
-      )
+function renderOnboardPush(_view: Extract<View, { kind: 'onboardPush' }>, a: Actions): HTMLElement {
+  return screen(
+    [
+      mark(),
+      h('h1', {}, 'Get a notification when Vixi needs you'),
+      h(
+        'p',
+        { class: 'lead' },
+        'Vixi notifies you when it needs your approval, when it has a question, and when a task you gave it is done. Tap a notification to go straight to that chat.',
+      ),
+    ],
+    [button('Turn on notifications', 'primary', a.enablePush), button('Not now', 'link', a.skipPush)],
+  )
+}
 
-    case 'onboardLock':
-      return screen(
-        [
-          mark(),
-          h('h1', {}, `Lock Vixi with ${view.label}`),
-          h(
-            'p',
-            { class: 'lead' },
-            `Vixi can read your email and act for you. With the lock on, opening the app asks for ${view.label} first, and the app switcher hides your chats.`,
-          ),
-        ],
-        [button(`Use ${view.label}`, 'primary', a.enableLock), button('Not now', 'link', a.skipLock)],
-      )
+function renderOnboardLock(view: Extract<View, { kind: 'onboardLock' }>, a: Actions): HTMLElement {
+  return screen(
+    [
+      mark(),
+      h('h1', {}, `Lock Vixi with ${view.label}`),
+      h(
+        'p',
+        { class: 'lead' },
+        `Vixi can read your email and act for you. With the lock on, opening the app asks for ${view.label} first, and the app switcher hides your chats.`,
+      ),
+    ],
+    [button(`Use ${view.label}`, 'primary', a.enableLock), button('Not now', 'link', a.skipLock)],
+  )
+}
 
-    case 'settings': {
-      const s = view.settings
-      return screen(
-        [
-          h('h1', {}, 'App settings'),
-          s.email ? h('p', { class: 'lead' }, `Signed in as ${s.email}`) : null,
-          h('div', { class: 'section-title' }, 'On this device'),
-          h(
+function renderSettings(view: Extract<View, { kind: 'settings' }>, a: Actions): HTMLElement {
+  const s = view.settings
+  return screen(
+    [
+      h('h1', {}, 'App settings'),
+      s.email ? h('p', { class: 'lead' }, `Signed in as ${s.email}`) : null,
+      h('div', { class: 'section-title' }, 'On this device'),
+      h(
+        'div',
+        { class: 'list' },
+        toggle(
+          'Notifications',
+          s.pushUnavailable
+            ? 'Not available in this build'
+            : s.pushBlocked
+              ? 'Turned off in system settings'
+              : 'Approvals, questions and finished tasks',
+          s.pushEnabled,
+          s.pushBlocked,
+          a.togglePush,
+        ),
+        toggle(
+          `Lock with ${s.lockLabel}`,
+          s.lockAvailable ? 'Asked when you open Vixi' : 'Not set up on this device',
+          s.lockEnabled,
+          !s.lockAvailable,
+          a.toggleLock,
+        ),
+      ),
+      s.needsYou !== null
+        ? h(
             'div',
             { class: 'list' },
-            toggle(
-              'Notifications',
-              s.pushUnavailable
-                ? 'Not available in this build'
-                : s.pushBlocked
-                  ? 'Turned off in system settings'
-                  : 'Approvals, questions and finished tasks',
-              s.pushEnabled,
-              s.pushBlocked,
-              a.togglePush,
+            h(
+              'button',
+              { class: 'row row--button', type: 'button', onclick: a.openApprovals },
+              h('div', { class: 'row__label' }, h('span', {}, 'Needs you'), h('span', { class: 'row__hint' }, 'Approvals and questions waiting for your answer')),
+              h('span', { class: s.needsYou ? 'badge' : 'row__hint' }, String(s.needsYou)),
             ),
-            toggle(
-              `Lock with ${s.lockLabel}`,
-              s.lockAvailable ? 'Asked when you open Vixi' : 'Not set up on this device',
-              s.lockEnabled,
-              !s.lockAvailable,
-              a.toggleLock,
-            ),
-          ),
-          s.needsYou !== null
-            ? h(
-                'div',
-                { class: 'list' },
-                h(
-                  'button',
-                  { class: 'row row--button', type: 'button', onclick: a.openApprovals },
-                  h('div', { class: 'row__label' }, h('span', {}, 'Needs you'), h('span', { class: 'row__hint' }, 'Approvals and questions waiting for your answer')),
-                  h('span', { class: s.needsYou ? 'badge' : 'row__hint' }, String(s.needsYou)),
-                ),
-              )
-            : null,
-          s.quietHours
-            ? h('div', { class: 'section-title' }, 'Quiet hours · all your devices')
-            : null,
-          s.quietHours ? h('div', { class: 'list' }, ...quietHoursRows(s.quietHours, a.setQuietHours)) : null,
-          ...planSection(s, a),
-          ...reminderSection(s, a),
-          h('p', { class: 'small' }, `Vixi ${s.version}${s.envLabel ? ` · ${s.envLabel}` : ''}`),
-        ],
-        [button('Back to Vixi', 'primary', a.closeSettings), button('Sign out', 'link', a.signOut)],
-      )
-    }
-  }
+          )
+        : null,
+      s.quietHours
+        ? h('div', { class: 'section-title' }, 'Quiet hours · all your devices')
+        : null,
+      s.quietHours ? h('div', { class: 'list' }, ...quietHoursRows(s.quietHours, a.setQuietHours)) : null,
+      ...planSection(s, a),
+      ...reminderSection(s, a),
+      h('p', { class: 'small' }, `Vixi ${s.version}${s.envLabel ? ` · ${s.envLabel}` : ''}`),
+    ],
+    [button('Back to Vixi', 'primary', a.closeSettings), button('Sign out', 'link', a.signOut)],
+  )
+}
+
+type Renderers = { [K in View['kind']]: (view: Extract<View, { kind: K }>, a: Actions) => HTMLElement }
+
+const RENDERERS: Renderers = {
+  approvals: renderApprovals,
+  approval: renderApproval,
+  blank: renderBlank,
+  signIn: renderSignIn,
+  waiting: renderWaiting,
+  noAgent: renderNoAgent,
+  offline: renderOffline,
+  failed: renderFailed,
+  locked: renderLocked,
+  onboardPush: renderOnboardPush,
+  onboardLock: renderOnboardLock,
+  settings: renderSettings,
+}
+
+export function render(view: View, a: Actions): HTMLElement {
+  return (RENDERERS[view.kind] as (view: View, a: Actions) => HTMLElement)(view, a)
 }

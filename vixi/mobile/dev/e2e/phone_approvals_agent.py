@@ -54,7 +54,7 @@ class Pusher(threading.Thread):
         while not self.stop.wait(0.5):
             try:
                 rows = httpx.get(f"{self.mock}/__mock/approvals", timeout=5).json()["approvals"]
-            except Exception:
+            except (httpx.HTTPError, ValueError, KeyError):  # the mock is starting or restarting: poll again
                 continue
             for row in rows:
                 if row["status"] != "pending" or row["id"] in self.sent:
@@ -63,7 +63,7 @@ class Pusher(threading.Thread):
                 with tempfile.NamedTemporaryFile("w", encoding="utf-8", suffix=".json", delete=False) as f:
                     json.dump(payload, f)
                 subprocess.run(["xcrun", "simctl", "push", self.device, "dev.tavix.vixi", f.name], check=True,
-                               capture_output=True)
+                               capture_output=True, timeout=60)
                 self.sent.add(row["id"])
                 print(f"# pushed {row['id']} ({payload['aps']['category']})", flush=True)
 

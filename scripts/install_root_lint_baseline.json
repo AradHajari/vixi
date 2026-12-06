@@ -25,7 +25,8 @@
     "pm/worker.py": 1,
     "tools/environments/local.py": 1,
     "vixi/brand/tools/build_icons.py": 1,
-    "vixi/brand/tools/terminal_art.py": 1
+    "vixi/brand/tools/terminal_art.py": 1,
+    "vixi/mobile/dev/e2e/phone_approvals_agent.py": 1
   },
   "module_sys_path": {
     "cron/scheduler.py": 1,
@@ -70,6 +71,7 @@
     "vixi/brand/tools/build_icons.py": "Vixi: dev-only asset generator run from a source checkout by path (python vixi/brand/tools/build_icons.py); never imported at runtime",
     "vixi/brand/tools/terminal_art.py": "Vixi: dev-only asset generator run from a source checkout by path; never imported at runtime",
     "vixi/cloud/images/agent/configure.py": "Vixi: one-shot provisioning script run by path inside the Vixi Cloud agent image, where Hermes lives at /opt/hermes; it imports hermes_yaml before any Hermes package is on sys.path",
-    "vixi/cloud/images/agent/policy.py": "Vixi: runs by path inside the Vixi Cloud agent image, where Hermes lives at /opt/hermes; reads the org policy with upstream's YAML and approvals parser before any Hermes package is on sys.path"
+    "vixi/cloud/images/agent/policy.py": "Vixi: runs by path inside the Vixi Cloud agent image, where Hermes lives at /opt/hermes; reads the org policy with upstream's YAML and approvals parser before any Hermes package is on sys.path",
+    "vixi/mobile/dev/e2e/phone_approvals_agent.py": "Vixi: dev-only end-to-end harness for the iOS Simulator, run by path from a source checkout (vixi/mobile/dev/e2e/README.md); never shipped or imported"
   }
 }
