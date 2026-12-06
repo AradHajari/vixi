@@ -15,6 +15,7 @@ export const LOCALE_INFO: Record<Locale, { name: string; dir: "ltr" | "rtl"; og:
 export const NAMESPACES = [
   "common",
   "home",
+  "showcase",
   "pricing",
   "downloads",
   "pages",
