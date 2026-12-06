@@ -1,0 +1,152 @@
+# Vixi Cloud deployment
+
+One Docker host runs everything: the accounts service (`app.<domain>`), the provisioner, LiteLLM
+(`models.<domain>`), Traefik with Sablier, Postgres, and one agent container per user
+(`<slug>.agents.<domain>`). Infrastructure notes for Hetzner are in [INFRA.md](INFRA.md).
+
+```
+                 :443 ─► Traefik ─┬─ app.<domain>            ─► accounts-web ──► Postgres (vixi)
+                                  ├─ models.<domain>/v1/...  ─► LiteLLM ───────► Postgres (litellm)
+                                  └─ <slug>.agents.<domain>  ─► Sablier plugin ─► agent container
+ provisioner ── Docker socket ──► agent containers, volumes, LiteLLM virtual keys, restic backups
+```
+
+| Service | Image | Notes |
+|---|---|---|
+| `postgres` | `postgres:16.16-alpine` | Databases `vixi` and `litellm`, separate roles |
+| `migrate` | `vixi/accounts` | Runs once per `up`: migrations and the OIDC clients |
+| `accounts-web` | `vixi/accounts` | Next.js; read-only root filesystem, no capabilities |
+| `provisioner` | `vixi/accounts` | pg-boss worker; the only service with write access to the Docker socket besides Sablier |
+| `litellm` | `ghcr.io/berriai/litellm-database:v1.110.4` | Only `/v1/(chat/completions|completions|models|embeddings|responses|messages)` is public |
+| `traefik` | `traefik:v3.8.0` | Sablier plugin `v1.6.0`; wildcard TLS via Cloudflare DNS |
+| `sablier` | `sablierapp/sablier:1.22.1` | Stops idle agents, wakes them on the next request, `vixi` theme |
+| agents | `vixi/agent` | Built from upstream's Dockerfile plus `vixi/cloud/images/agent` |
+
+Networks: `vixi-edge` (Traefik, Sablier, web, provisioner), `vixi-db` (internal: Postgres and the
+services that own data), `vixi-agents` (Traefik at `172.30.0.2`, LiteLLM, agents). Agents cannot
+reach Postgres, the accounts service, Sablier or the Docker socket. They reach the internet, LiteLLM
+and the public edge. Agents can also reach each other on that bridge; every agent requires its
+owner's OIDC sign-in, so that exposes nothing, but see "Known gaps".
+
+## Install (production)
+
+On a fresh Ubuntu 24.04 host with Docker Engine and the compose plugin (see INFRA.md):
+
+```sh
+git clone <this repository> /opt/vixi && cd /opt/vixi/vixi/cloud/deploy
+cp .env.example .env && chmod 600 .env && $EDITOR .env     # production values; see below
+docker compose --profile build build                       # upstream base image, then vixi/agent
+docker compose build migrate                               # vixi/accounts
+docker compose up -d
+docker compose logs -f migrate accounts-web provisioner
+```
+
+DNS (Cloudflare): `A` records for `app`, `models` and `*.agents` pointing at the host (proxy off,
+so TLS terminates at Traefik). Traefik gets one certificate for `<domain>`, `*.<domain>` and
+`*.agents.<domain>` through the DNS challenge, using `CF_DNS_API_TOKEN` (Zone:DNS:Edit on that zone).
+
+Stripe, once per Stripe account: `cd ../accounts && STRIPE_SECRET_KEY=... pnpm stripe:setup`
+creates the Plus and Pro products with CAD monthly and yearly prices (lookup keys
+`vixi_<plan>_<interval>`). Add a webhook endpoint for `https://app.<domain>/api/stripe/webhook`
+with the events printed by the script, and put its signing secret in `STRIPE_WEBHOOK_SECRET`.
+
+## Environment
+
+Everything is in `.env` (git-ignored); `.env.example` documents each variable. Required:
+`VIXI_DOMAIN`, `VIXI_BASE_URL`, `VIXI_AGENTS_ORIGIN`, `POSTGRES_PASSWORD`, `LITELLM_DB_PASSWORD`,
+`BETTER_AUTH_SECRET`, `VIXI_ENCRYPTION_KEY`, `LITELLM_MASTER_KEY`, `LITELLM_SALT_KEY`. Production
+also needs `ANTHROPIC_API_KEY` (and `GEMINI_API_KEY` for Gemini), `RESEND_API_KEY`, `ACME_EMAIL`,
+`CF_DNS_API_TOKEN`, Stripe keys and the restic settings. Everything optional is off when empty:
+Google and Apple sign-in, push (APNs, FCM), Universal and App Links, backups.
+
+Secrets never leave the host: the LiteLLM master key is only in LiteLLM, the accounts service and
+the provisioner. Agents get their owner's virtual key (budget and models from the plan) and an
+instance token; desktops get the same virtual key through `POST /api/me/model-access`.
+
+Never change `VIXI_ENCRYPTION_KEY` or `LITELLM_SALT_KEY` after launch: stored keys become unreadable.
+
+### Agent isolation
+
+Each agent has its own volume, a memory, CPU and PID limit, all capabilities dropped except the
+few the upstream image needs to drop privileges, `no-new-privileges`, no published ports, and only
+the `vixi-agents` network. For a stronger boundary, install gVisor and set
+`VIXI_AGENT_RUNTIME=runsc`:
+
+```sh
+# https://gvisor.dev/docs/user_guide/install/
+sudo apt-get install -y runsc && sudo runsc install && sudo systemctl restart docker
+```
+
+## Backups
+
+With `RESTIC_REPOSITORY` (Cloudflare R2: `s3:https://<account>.r2.cloudflarestorage.com/<bucket>/agents`),
+`RESTIC_PASSWORD`, `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` set, the provisioner backs up every
+agent volume nightly (`VIXI_BACKUP_CRON`, default `17 3 * * *`) with `restic/restic:0.18.1`, tagged by
+slug, and keeps 7 daily and 4 weekly snapshots. Deleting an account forgets that agent's snapshots.
+
+Postgres is not in that repository. Dump it daily from the host, for example with cron:
+
+```sh
+docker compose exec -T postgres pg_dumpall -U vixi | gzip > /var/backups/vixi-$(date +%F).sql.gz
+```
+
+and ship the file to R2 (`rclone` or `restic backup --stdin`). Keep the `.env` file in a password
+manager: without `VIXI_ENCRYPTION_KEY` the model keys in a restored database cannot be read (they
+can be re-minted: the provisioner does that by itself when a key is unreadable).
+
+Restore an agent: stop it (`docker stop vixi-agent-<slug>`), then
+`docker run --rm -v vixi-agent-<slug>:/data -e RESTIC_REPOSITORY -e RESTIC_PASSWORD -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY restic/restic:0.18.1 restore latest --tag <slug> --target /`.
+
+## Upgrade
+
+```sh
+cd /opt/vixi && git pull
+cd vixi/cloud/deploy
+docker compose --profile build build        # new upstream base and agent image
+docker compose build migrate                # new accounts image
+docker compose up -d                        # migrate runs first; web and worker restart
+```
+
+The provisioner gives each agent a config hash label. When the image or settings change, the next
+sync or the five-minute reconcile recreates the container on the same volume; a sleeping agent is
+recreated stopped and picks up the new image when it wakes. Pinned third-party images (Postgres,
+LiteLLM, Traefik, the Sablier plugin, Sablier, restic) change only when this file changes them.
+Postgres major upgrades need a dump and restore.
+
+## Local development (this Mac)
+
+Upstream's OIDC provider refuses `http` issuers outside loopback, so local dev uses https on
+`*.localhost:8443` with a private CA that agents trust (browsers in tests ignore it):
+
+```sh
+cd vixi/cloud/deploy
+cp .env.example .env            # fill the secrets (openssl rand ...); the domain values are already for dev
+./scripts/dev-ca.sh             # dev-ca/ (git-ignored); writes VIXI_AGENT_CA_BUNDLE_HOST_PATH into .env
+docker compose --profile build build && docker compose build migrate
+docker compose -f compose.yaml -f compose.dev.yaml up -d
+open https://app.localhost:8443
+```
+
+Mail goes to the log: `docker compose logs -f accounts-web | grep "console mailer"`. LiteLLM runs
+`litellm/config.mock.yaml`: every model answers with a canned reply, so no provider key is needed.
+
+End-to-end test (real containers, real OIDC; set `VIXI_AGENT_SESSION_DURATION=1m` in `.env` first so
+the sleep step is quick):
+
+```sh
+cd ../accounts && pnpm e2e
+```
+
+Tear down: `docker compose -f compose.yaml -f compose.dev.yaml down` (add `-v` to drop the
+databases). Agent containers and volumes belong to the provisioner: delete the accounts in the app,
+or remove `vixi-agent-<slug>` containers and volumes by name.
+
+## Known gaps
+
+- Agents share one bridge network and can reach each other's port 9120. Every agent requires its
+  owner's OIDC session, so nothing is exposed without credentials; per-agent networks would remove
+  it at the cost of Traefik joining thousands of networks.
+- `VIXI_INSTANCE_TOKEN` and the model key are in the agent's environment, so the owner can read them
+  from the agent's terminal. Both are scoped to that owner (their own push and usage; their own
+  model budget), so this is by design, not a leak across users.
+- APNs and FCM need real credentials to be exercised end to end; tests cover them with fakes.

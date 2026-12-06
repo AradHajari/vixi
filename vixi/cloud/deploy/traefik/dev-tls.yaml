@@ -1,0 +1,11 @@
+# Local development only: the edge certificate from scripts/dev-ca.sh is the default for every
+# router on the websecure entrypoint (app.localhost, models.localhost, *.agents.localhost).
+tls:
+  stores:
+    default:
+      defaultCertificate:
+        certFile: /certs/edge.pem
+        keyFile: /certs/edge-key.pem
+  options:
+    default:
+      minVersion: VersionTLS12
