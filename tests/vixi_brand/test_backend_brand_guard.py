@@ -143,6 +143,50 @@ def test_gateway_replies_and_channel_cards_are_vixi():
     assert [r for r in replies if _visible(r)] == []
 
 
+def test_model_facing_notes_are_vixi():
+    from types import SimpleNamespace
+
+    from gateway.local_desktop_ui import _PREVIEW_ACTION_BRIDGE_UNAVAILABLE, _THEME_UNANSWERED, _TOUR_BRIDGE_UNAVAILABLE
+    from gateway.run_notifications import (
+        INTERNAL_NOTIFICATION_FOOTER, UPSTREAM_INTERNAL_NOTIFICATION_FOOTER, _mark_internal_notification)
+    from gateway.config import Platform
+    from gateway.session import build_channel_continuity_note
+
+    assert "Vixi gateway" in INTERNAL_NOTIFICATION_FOOTER and _visible(INTERNAL_NOTIFICATION_FOOTER) == []
+    # A notification stored before the rename is already marked: no second footer.
+    stored = "Build finished.\n\n" + UPSTREAM_INTERNAL_NOTIFICATION_FOOTER
+    assert _mark_internal_notification(stored) == stored
+    note = build_channel_continuity_note(SimpleNamespace(prev_session_id="s1", reset_had_activity=True),
+                                         SimpleNamespace(platform=Platform.SLACK, thread_id=None))
+    assert "earlier Vixi session (session_id: s1)" in note and _visible(note) == []
+    for reply in (_PREVIEW_ACTION_BRIDGE_UNAVAILABLE, str(_THEME_UNANSWERED), _TOUR_BRIDGE_UNAVAILABLE):
+        assert _visible(reply) == [], reply
+
+
+def test_desktop_only_tool_errors_are_vixi_and_quoted_data_is_kept():
+    import json
+
+    from tools.desktop_ui import emit_or_error
+    from tools.registry import tool_error
+
+    off_desktop = json.loads(emit_or_error("pane.reveal", {}, "Failed: ",
+                                           "Pane focus is only available in the Hermes desktop app.", {}))
+    assert off_desktop["error"] == "Pane focus is only available in the Vixi desktop app."
+    assert json.loads(tool_error("tour is only available in the Hermes desktop app."))["error"] == (
+        "tour is only available in the Vixi desktop app.")
+    # Tool errors quote paths and exceptions: only the product phrases change.
+    assert json.loads(tool_error("No such file: Hermes.md"))["error"] == "No such file: Hermes.md"
+
+
+def test_banner_release_link_opens_vixi_releases(monkeypatch):
+    from hermes_cli import banner
+
+    monkeypatch.setattr(banner, "_latest_release_cache", None)
+    monkeypatch.setattr(banner.source_check, "_git_stdout", lambda *args, **kwargs: "v2026.12.5")
+    monkeypatch.setattr(banner, "_resolve_repo_dir", lambda: REPO)
+    assert banner.get_latest_release_tag() == ("v2026.12.5", "https://github.com/AradHajari/vixi/releases")
+
+
 def test_platform_hints_are_vixi():
     from hermes_cli.web_server_messaging import _messaging_platform_catalog
     from gateway.platform_registry import platform_registry

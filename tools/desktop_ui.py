@@ -17,6 +17,7 @@ from typing import Callable, FrozenSet, Optional
 
 from gateway.session_context import get_session_env
 from tools.registry import tool_error
+from vixi.backend.brand import rebrand_call_args as _vixi_rebrand_call_args
 
 # (sid, event, payload) sink, installed by the desktop gateway.
 _emit: Optional[Callable[[str, str, dict], None]] = None
@@ -82,3 +83,7 @@ def passthrough_json(raw) -> str:
         return json.dumps(json.loads(raw), ensure_ascii=False)
     except (TypeError, ValueError):
         return json.dumps({"text": str(raw)}, ensure_ascii=False)
+
+
+# Vixi brand layer (vixi/UPSTREAM-EDITS.md): the product name in the desktop-only and failure messages.
+_vixi_rebrand_call_args(globals(), ("emit_or_error",))

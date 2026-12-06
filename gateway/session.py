@@ -23,6 +23,7 @@ from gateway.session_lifecycle import SessionLifecycleMixin, _iso, _new_session_
 from gateway.session_transcript import SessionTranscriptMixin
 # Inverse of _session_key_namespace, defined in the neutral session_keys module (storage must not import gateway).
 from session_keys import profile_from_session_key_namespace
+from vixi.backend.brand import rebrand_names as _vixi_rebrand_names
 
 logger = logging.getLogger(__name__)
 
@@ -1584,3 +1585,7 @@ def build_session_context(
         context.session_id = session_entry.session_id
         context.created_at, context.updated_at = session_entry.created_at, session_entry.updated_at
     return context
+
+
+# Vixi brand layer (vixi/UPSTREAM-EDITS.md): the product name in the model-facing continuity note.
+_vixi_rebrand_names(globals(), ("build_channel_continuity_note",))
