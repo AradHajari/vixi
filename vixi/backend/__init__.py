@@ -6,7 +6,7 @@ Modules:
     cli       the CLI banner wordmark and skin branding
     logs      log lines and a detached gateway's stdio log (installed from hermes_logging)
     switches  the Nous surfaces Vixi turns off (VIXI_SWITCHES in vixi/desktop/services.ts)
-    telemetry, diagnostics, telegram_setup, gemini_account
+    telemetry, diagnostics, telegram_setup, gemini_account, nous_portal
               each keeps one Nous surface off where it runs (shared metrics, `debug share --nous`,
               Telegram QR setup, the Solstice Gemini sign-in)
 

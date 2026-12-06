@@ -82,7 +82,12 @@ export const VIXI_SWITCHES = Object.freeze({
    */
   nousTelegramSetup: false,
   /** "Solstice" Gemini account sign-in: Nous's portal brokers the Google token exchange. Gemini by API key stays. */
-  nousGeminiAccount: false
+  nousGeminiAccount: false,
+  /**
+   * The Nous Portal as an offered model provider. Off: the Vixi account takes its slot (featured, "Recommended")
+   * and Nous is listed nowhere; a home already signed in to it keeps working.
+   */
+  nousPortal: false
 })
 
 /**

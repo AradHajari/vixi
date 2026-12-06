@@ -162,7 +162,8 @@ def _auth_handler(action: str, args: Any) -> bool:
 vixi = VixiProfile(
     name=services.PROVIDER_ID,
     display_name=services.DISPLAY_NAME,
-    description="Vixi — sign in with your Vixi account to use Vixi's models",
+    # Same shape as upstream's Nous Portal row, whose slot this is: "Name (what you get)".
+    description="Vixi (Sign in with your Vixi account: free plan included, paid plans for more models)",
     picker_after="^",  # first in the provider list (hermes_cli/models_catalog_static.py)
     signup_url=services.links(services.ACCOUNT_URL)["sign_up"],
     env_vars=("VIXI_API_KEY", "VIXI_BASE_URL"),
@@ -177,7 +178,7 @@ vixi = VixiProfile(
         "name": services.DISPLAY_NAME,
         "docs_url": f"{services.SITE_URL}/docs",
         "cli_command": "vixi auth add vixi",
-        "subtitle": "Sign in with your Vixi account to use Vixi's models",
+        "subtitle": "Sign in with your Vixi account: free plan included, paid plans for more models",
         "sign_in_label": "Sign in to Vixi",
         "sign_out_label": "Sign out",
         "links": [{"label": "Manage account", "url": services.links(services.ACCOUNT_URL)["account"]}],

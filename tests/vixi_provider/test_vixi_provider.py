@@ -86,7 +86,7 @@ def test_accounts_card_is_an_in_app_pkce_sign_in(vixi_home):
     card = next(c for c in _build_oauth_catalog() if c["id"] == "vixi")
     assert card["name"] == "Vixi"
     assert card["flow"] == "pkce"
-    assert card["card_extras"]["subtitle"] == "Sign in with your Vixi account to use Vixi's models"
+    assert card["card_extras"]["subtitle"] == "Sign in with your Vixi account: free plan included, paid plans for more models"
     assert card["status_fn"]() == {"logged_in": False}
 
 

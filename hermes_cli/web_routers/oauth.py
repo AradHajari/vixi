@@ -1003,3 +1003,9 @@ async def cancel_oauth_session(session_id: str, request: Request, profile: Optio
     from hermes_cli.observability.shared_metrics_setup import settle_oauth_setup
     await asyncio.to_thread(settle_oauth_setup, sess)
     return {"ok": True, "session_id": session_id}
+
+
+# Vixi (vixi/UPSTREAM-EDITS.md): the Vixi account card sits where the Nous Portal card is; Nous is not offered.
+from vixi.backend.nous_portal import vixi_in_nous_slot as _vixi_in_nous_slot
+
+_build_oauth_catalog = _vixi_in_nous_slot(_build_oauth_catalog)

@@ -45,7 +45,8 @@ export const EMPTY_SELECT_VALUE = '__hermes_empty__'
 export const CONTROL_TEXT = 'text-xs'
 
 export const PROVIDER_GROUPS: ProviderPrefix[] = [
-  // Vixi: the Vixi account leads; Nous Portal is an ordinary provider further down (vixi/UPSTREAM-EDITS.md).
+  // Vixi: the Vixi account takes upstream's Nous slot. The backend drops NOUS_ settings unless one is set
+  // (vixi/backend/dashboard_copy.py), so this card shows only for a home already using the Nous Portal.
   {
     prefix: 'VIXI_',
     name: 'Vixi',

@@ -1056,3 +1056,9 @@ def _run_discovery_steps() -> None:
     # (Pip entry-point providers are discovered in step 0, before the
     # filesystem plugins, so first-party profiles always win on name
     # collision — see _discover_entry_point_providers.)
+
+
+# Vixi (vixi/UPSTREAM-EDITS.md): the Nous Portal is not offered; the Vixi account takes its slot.
+from vixi.backend.nous_portal import without_nous as _vixi_without_nous
+
+unlisted_provider_names = _vixi_without_nous(unlisted_provider_names)

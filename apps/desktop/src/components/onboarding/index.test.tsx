@@ -48,8 +48,8 @@ afterEach(() => {
 })
 
 describe('onboarding Picker', () => {
-  // Vixi: the Vixi account is featured; Nous Portal is an ordinary provider behind the disclosure.
-  it('features Vixi and hides other providers, Nous Portal included, behind a disclosure', () => {
+  // Vixi: the Vixi account sits in upstream's Nous slot (featured, "Recommended"); the Nous Portal is not offered.
+  it('features Vixi where upstream features Nous and lists no Nous Portal row', () => {
     setProviders([
       makeOAuthProvider('anthropic', 'Anthropic Claude'),
       makeOAuthProvider('nous', 'Nous Portal'),
@@ -59,20 +59,29 @@ describe('onboarding Picker', () => {
 
     expect(screen.getByText('Vixi')).toBeTruthy()
     expect(screen.getByText('Recommended')).toBeTruthy()
-    expect(screen.getByText("Sign in with your Vixi account to use Vixi's models")).toBeTruthy()
+    expect(screen.getByText('Your Vixi account — free plan included, paid plans for more models')).toBeTruthy()
     expect(container.querySelector('[data-provider-logo="vixi"]')).toBeTruthy()
     // Fireworks stays behind the disclosure with the other alternatives; only
     // Vixi is visible before the user expands the list.
     expect(screen.queryByText('Fireworks AI')).toBeNull()
     expect(screen.queryByText('Anthropic Account')).toBeNull()
-    expect(screen.queryByText('Nous Portal')).toBeNull()
 
     fireEvent.click(screen.getByRole('button', { name: 'Other providers' }))
 
     expect(screen.getByText('Fireworks AI')).toBeTruthy()
     expect(screen.getByText('Anthropic Account')).toBeTruthy()
-    expect(screen.getByText('Nous Portal')).toBeTruthy()
+    expect(screen.queryByText('Nous Portal')).toBeNull()
     expect(screen.getByRole('button', { name: 'Collapse' })).toBeTruthy()
+  })
+
+  it('keeps a Nous Portal row only for a home already signed in to it, after Vixi', () => {
+    const nous = makeOAuthProvider('nous', 'Nous Portal')
+    setProviders([{ ...nous, status: { logged_in: true } }, makeOAuthProvider('vixi', 'Vixi')])
+    render(<Picker ctx={ctx} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Other providers' }))
+
+    const names = screen.getAllByText(/^(Vixi|Nous Portal)$/).map(node => node.textContent)
+    expect(names).toEqual(['Vixi', 'Nous Portal'])
   })
 
   it('shows every provider directly when Nous Portal is absent', () => {
@@ -90,7 +99,7 @@ describe('onboarding Picker', () => {
   })
 
   it('offers "choose later" on first run and persists the skip', () => {
-    setProviders([makeOAuthProvider('nous', 'Nous Portal')])
+    setProviders([makeOAuthProvider('vixi', 'Vixi')])
     render(<Picker ctx={ctx} />)
 
     const skip = screen.getByRole('button', { name: "I'll choose a provider later" })
@@ -120,7 +129,7 @@ describe('onboarding Picker', () => {
   })
 
   it('hides "choose later" in manual (add-provider) mode', () => {
-    setProviders([makeOAuthProvider('nous', 'Nous Portal')])
+    setProviders([makeOAuthProvider('vixi', 'Vixi')])
     $desktopOnboarding.set({ ...$desktopOnboarding.get(), manual: true })
     render(<Picker ctx={ctx} />)
 
