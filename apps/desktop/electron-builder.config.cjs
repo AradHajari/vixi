@@ -62,7 +62,14 @@ const channelRequest = channelBuildRequest()
 
 /** @typedef {import("app-builder-lib").Configuration} Configuration */
 
-const vixiIdentity = require('../../vixi/desktop/identity.cjs')
+// Vixi packaging values, inline because tests copy apps/desktop on its own (checked against
+// vixi/brand/tokens.json by vixi/desktop/identity.test.mjs; see vixi/UPSTREAM-EDITS.md).
+const vixiIdentity = Object.freeze({
+  company: 'Vixi AI',
+  supportEmail: 'support@tavix.dev',
+  releaseRepo: process.env.GITHUB_REPOSITORY || 'AradHajari/vixi',
+  dmgTitle: 'Vixi Installer'
+})
 const [owner, repo] = vixiIdentity.releaseRepo.split('/')
 if (!owner || !repo) {
   throw new Error(`invalid GITHUB_REPOSITORY ${process.env.GITHUB_REPOSITORY}`)

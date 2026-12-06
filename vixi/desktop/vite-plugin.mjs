@@ -61,6 +61,10 @@ export function vixiBrand({ appDir }) {
         seen.entry = true
       }
       // Copy kept as data (chat intro lines, catalogs): JSON strings, the rules never touch quotes.
+      // Markdown the app shows as text (the design-system page imports DESIGN.md?raw): prose only.
+      if (/\/apps\/desktop\/[^/]+\.md$/.test(file) && id.includes('?raw')) {
+        out = rebrandText(out)
+      }
       if (/\/apps\/desktop\/src\/.*\.jsonl?$/.test(file) && !file.includes('/node_modules/')) {
         out = rebrandText(out)
       }

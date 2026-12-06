@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+# Release signing material never lives in the repo.
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+android/keystore.properties
+!package-lock.json
+build/

@@ -1,6 +1,7 @@
 // The desktop product identity — THE single source for every name-shaped
-// value a variant owns. HERMES_DESKTOP_VARIANT=light builds "Hermes
-// Light", the remote-only client; everything else is full "Hermes".
+// value a variant owns. HERMES_DESKTOP_VARIANT=light builds "Vixi
+// Light", the remote-only client; bundled is the shipped "Vixi"; the default
+// (source checkouts) is "Vixi Dev", so it never shares data with an install.
 //
 // Consumed at build time by electron-builder.config.cjs (packaging
 // identity). electron/product-identity.ts is the typed runtime accessor.
@@ -13,7 +14,7 @@
 // vixi/desktop/identity.test.mjs checks these against vixi/brand/tokens.json.
 const vixi = { vendorId: 'dev.tavix', orgPascal: 'VixiAI' }
 const variants = {
-  '': { display: 'Vixi', kebab: 'vixi', pascal: 'Vixi' },
+  '': { display: 'Vixi Dev', kebab: 'vixi-dev', pascal: 'VixiDev' },
   light: { display: 'Vixi Light', kebab: 'vixi-light', pascal: 'VixiLight' },
   bundled: { display: 'Vixi', kebab: 'vixi-bundled', pascal: 'VixiBundled' }
 }
@@ -84,9 +85,10 @@ const identity = {
           // validated + re-signed by the Store on submission. Canary builds use
           // a distinct non-production identity name so a staged canary bundle
           // can never pass for a stable Partner Center submission.
-          identityName: canary ? 'NousResearchInc.HermesAgentCanary' : 'NousResearchInc.HermesAgent',
-          publisher: 'CN=EE6D86E4-606F-4E38-B940-AD7248C9D519',
-          publisherDisplayName: 'Nous Research Inc.'
+          // Vixi: the publisher ID comes from Vixi's Partner Center account at release.
+          identityName: canary ? 'VixiAI.VixiCanary' : 'VixiAI.Vixi',
+          publisher: process.env.VIXI_STORE_PUBLISHER || 'CN=VIXI-STORE-PUBLISHER-UNSET',
+          publisherDisplayName: 'Vixi AI'
         }
       }
     : {})

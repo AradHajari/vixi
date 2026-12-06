@@ -1,0 +1,425 @@
+import { App } from '@capacitor/app'
+import { Browser } from '@capacitor/browser'
+import { CapacitorCookies } from '@capacitor/core'
+import { Network } from '@capacitor/network'
+import { Preferences } from '@capacitor/preferences'
+import { PushNotifications } from '@capacitor/push-notifications'
+import { SplashScreen } from '@capacitor/splash-screen'
+import { StatusBar, Style } from '@capacitor/status-bar'
+import { BUILD, ENV } from './config/build'
+import { appOrigin } from './config/env'
+import { INITIAL, effectFor, transition, type Event, type State } from './core/agent-state'
+import { isAllowedInApp } from './core/allowlist'
+import { parseDeepLink, resolveRouteUrl, routeFromPush, type Route } from './core/deeplink'
+import { AuthError } from './core/oidc'
+import { VixiShell } from './native/vixi-shell'
+import { VixiApi } from './services/api'
+import { Auth, SessionExpired, SignInCancelled } from './services/auth'
+import { NetworkError } from './services/http'
+import { biometricInfo, verifyUser } from './services/lock'
+import { pushPermission, requestPushPermission, syncPushRegistration, unregisterPush } from './services/push'
+import { loadSettings, resetAccountSettings, updateSettings } from './services/settings'
+import { render, type Actions, type SettingsView, type View } from './ui/screens'
+import { isDark, paperColor } from './ui/theme'
+
+type Overlay = { kind: 'onboardPush' } | { kind: 'onboardLock'; label: string } | { kind: 'settings'; view: SettingsView }
+
+const LOAD_ERRORS_KEY = 'vixi.loadErrors'
+
+/**
+ * The bootstrap: runs the state machine in core/agent-state.ts, renders the matching screen and
+ * performs each state's effect. When the agent is ready it hands the WebView over to the agent's
+ * web app (a full navigation; this script ends there). The agent page gets its native features
+ * from the shell script (src/shell), which native code injects into allowlisted pages.
+ */
+export class Bootstrap {
+  private readonly auth = new Auth(ENV)
+  private readonly api = new VixiApi(ENV, this.auth)
+  private state: State = INITIAL
+  private overlay: Overlay | null = null
+  private pendingRoute: Route | null = null
+  private deferredLoad: string | null = null
+  private generation = 0
+  private createAccount = false
+  private unlockFailed = false
+  private splashHidden = false
+  private lockLabel = 'Face ID'
+
+  constructor(private readonly root: HTMLElement) {}
+
+  async start(): Promise<void> {
+    this.syncChrome()
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+      this.syncChrome()
+      this.render()
+    })
+
+    // Register listeners before anything awaits, so retained native events reach us.
+    void App.addListener('appUrlOpen', ({ url }) => void this.handleRoute(parseDeepLink(url, ENV)))
+    void PushNotifications.addListener('pushNotificationActionPerformed', (action) =>
+      void this.handleRoute(routeFromPush(action.notification.data, ENV)),
+    )
+    void Network.addListener('networkStatusChange', (s) => this.dispatch({ type: s.connected ? 'NETWORK_UP' : 'NETWORK_DOWN' }))
+    void Browser.addListener('browserFinished', () => {
+      if (this.state.name === 'noAgent') this.dispatch({ type: 'RETRY' })
+    })
+
+    const params = new URLSearchParams(location.search)
+    const launch = await App.getLaunchUrl().catch(() => undefined)
+    if (launch?.url) await this.handleRoute(parseDeepLink(launch.url, ENV))
+    const next = params.get('next')
+    if (next && isAllowedInApp(next, ENV)) this.pendingRoute = { kind: 'open', url: next }
+
+    const [signedIn, settings, bio] = await Promise.all([this.auth.load(), loadSettings(), biometricInfo()])
+    if (bio.available) this.lockLabel = bio.label
+    await VixiShell.setPrivacyScreen({ enabled: settings.lockEnabled }).catch(() => undefined)
+    if (params.has('settings')) await this.openSettings()
+
+    const loadErrors = params.get('from') === 'load-error' ? await this.countLoadError() : 0
+    this.dispatch({ type: 'LAUNCHED', signedIn, lockEnabled: settings.lockEnabled })
+    if (loadErrors > 0 && this.state.name === 'checking') {
+      // The agent page itself failed to load. Back off before trying again so a broken page
+      // does not reload in a tight loop.
+      const online = (await Network.getStatus()).connected
+      this.state = online
+        ? { name: 'failed', message: 'Your Vixi page did not load.', attempt: loadErrors - 1 }
+        : { name: 'offline', resume: 'checking' }
+      this.render()
+      this.runEffect()
+    }
+  }
+
+  // ---- state machine -------------------------------------------------------------------------
+
+  private dispatch(event: Event): void {
+    const next = transition(this.state, event)
+    if (next === this.state) return
+    this.state = next
+    this.render()
+    this.runEffect()
+  }
+
+  private runEffect(): void {
+    const gen = ++this.generation
+    const stale = () => gen !== this.generation
+    const effect = effectFor(this.state)
+    const fail = (e: unknown) => {
+      if (!stale()) void this.onError(e)
+    }
+
+    switch (effect.type) {
+      case 'none':
+        return
+      case 'unlock':
+        void this.unlock()
+        return
+      case 'signIn':
+        this.signIn().catch(fail)
+        return
+      case 'fetchAgent':
+        this.api
+          .agent()
+          .then((agent) => {
+            if (!stale()) this.dispatch({ type: 'AGENT', agent })
+          })
+          .catch(fail)
+        return
+      case 'wake':
+        this.api
+          .wake()
+          .then((r) => {
+            if (stale()) return
+            this.dispatch(r.ready ? { type: 'POLL' } : { type: 'WAKE_PENDING', retryAfterMs: r.retryAfterMs })
+          })
+          .catch(fail)
+        return
+      case 'wait':
+        setTimeout(() => {
+          if (stale()) return
+          this.dispatch(this.state.name === 'failed' ? { type: 'RETRY' } : { type: 'POLL' })
+        }, effect.ms)
+        return
+      case 'load':
+        this.load(effect.url).catch(fail)
+        return
+    }
+  }
+
+  private async onError(e: unknown): Promise<void> {
+    if (e instanceof SessionExpired) {
+      this.dispatch({ type: 'UNAUTHORIZED' })
+      return
+    }
+    if (e instanceof NetworkError) {
+      const { connected } = await Network.getStatus()
+      if (!connected) {
+        this.dispatch({ type: 'NETWORK_DOWN' })
+        return
+      }
+    }
+    const message = e instanceof Error ? e.message : String(e)
+    if (this.state.name === 'signingIn') this.dispatch({ type: 'SIGN_IN_FAILED', message })
+    else this.dispatch({ type: 'FAILED', message })
+  }
+
+  // ---- effects -------------------------------------------------------------------------------
+
+  private async unlock(): Promise<void> {
+    const ok = await verifyUser('Unlock Vixi')
+    if (ok) {
+      this.unlockFailed = false
+      this.dispatch({ type: 'UNLOCKED' })
+    } else {
+      this.unlockFailed = true
+      this.render()
+    }
+  }
+
+  private async signIn(): Promise<void> {
+    try {
+      await this.auth.signIn({ create: this.createAccount })
+    } catch (e) {
+      if (e instanceof SignInCancelled) {
+        this.dispatch({ type: 'SIGN_IN_CANCELLED' })
+        return
+      }
+      const message = e instanceof AuthError ? e.message : e instanceof NetworkError ? 'Check your connection and try again.' : String(e)
+      this.dispatch({ type: 'SIGN_IN_FAILED', message })
+      return
+    }
+    // A different account starts fresh: onboarding again, no old push registration. Signing
+    // back in to the same account (an expired session) keeps both.
+    const me = await this.api.me().catch(() => null)
+    const previous = await loadSettings()
+    if (!me || me.email !== previous.email) await resetAccountSettings()
+    if (me) await updateSettings({ email: me.email || null })
+    this.dispatch({ type: 'SIGNED_IN' })
+  }
+
+  private async load(agentUrl: string): Promise<void> {
+    const settings = await updateSettings({ agentUrl })
+    if (!this.overlay && !settings.onboarded) {
+      this.overlay = { kind: 'onboardPush' }
+      if ((await pushPermission()) !== 'prompt') await this.afterPushOnboarding()
+    }
+    if (this.overlay) {
+      this.deferredLoad = agentUrl
+      this.render()
+      return
+    }
+    await syncPushRegistration(this.api)
+    const target = (this.pendingRoute && resolveRouteUrl(this.pendingRoute, agentUrl)) ?? agentUrl
+    const handoff = await this.api.webSession(target)
+    await Preferences.remove({ key: LOAD_ERRORS_KEY })
+    location.replace(handoff ?? target)
+  }
+
+  private resumeLoad(): void {
+    const url = this.deferredLoad
+    this.deferredLoad = null
+    this.render()
+    if (url && this.state.name === 'ready') this.load(url).catch((e: unknown) => void this.onError(e))
+  }
+
+  private async countLoadError(): Promise<number> {
+    const { value } = await Preferences.get({ key: LOAD_ERRORS_KEY })
+    const [count = 0, at = 0] = (value ?? '').split(':').map(Number)
+    const next = Date.now() - at < 120_000 ? count + 1 : 1
+    await Preferences.set({ key: LOAD_ERRORS_KEY, value: `${next}:${Date.now()}` })
+    return next
+  }
+
+  // ---- routes --------------------------------------------------------------------------------
+
+  private async handleRoute(route: Route | null): Promise<void> {
+    if (!route || route.kind === 'authCallback') return
+    if (route.kind === 'settings') {
+      await this.openSettings()
+      return
+    }
+    if (route.kind === 'share') {
+      // Held natively; the agent page's shell script puts it into the composer.
+      await VixiShell.setPendingShare({ share: route.share })
+      return
+    }
+    this.pendingRoute = route
+  }
+
+  // ---- onboarding and settings ---------------------------------------------------------------
+
+  private async afterPushOnboarding(): Promise<void> {
+    const bio = await biometricInfo()
+    const settings = await loadSettings()
+    if (bio.available && !settings.lockEnabled) {
+      this.overlay = { kind: 'onboardLock', label: bio.label }
+    } else {
+      this.overlay = null
+      await updateSettings({ onboarded: true })
+    }
+  }
+
+  private async settingsView(): Promise<SettingsView> {
+    const [settings, permission, bio] = await Promise.all([loadSettings(), pushPermission(), biometricInfo()])
+    return {
+      email: settings.email,
+      pushEnabled: permission === 'granted' && !!settings.pushDeviceId,
+      pushBlocked: permission === 'denied' || permission === 'unavailable',
+      pushUnavailable: permission === 'unavailable',
+      lockAvailable: bio.available,
+      lockEnabled: settings.lockEnabled,
+      lockLabel: bio.available ? bio.label : 'Face ID or fingerprint',
+      version: BUILD.version,
+      envLabel: ENV.name === 'production' ? null : `${ENV.name} · ${appOrigin(ENV)}`,
+    }
+  }
+
+  private async openSettings(): Promise<void> {
+    this.overlay = { kind: 'settings', view: await this.settingsView() }
+    this.render()
+  }
+
+  private async refreshSettings(): Promise<void> {
+    if (this.overlay?.kind === 'settings') await this.openSettings()
+  }
+
+  private readonly actions: Actions = {
+    signIn: (create) => {
+      this.createAccount = create
+      this.dispatch({ type: 'SIGN_IN' })
+    },
+    retry: () => this.dispatch({ type: 'RETRY' }),
+    openAccount: () => void Browser.open({ url: `${appOrigin(ENV)}/account`, presentationStyle: 'popover' }),
+    signOut: () => void this.signOut(),
+    unlock: () => void this.unlock(),
+    enablePush: () =>
+      void (async () => {
+        if ((await requestPushPermission()) === 'granted') await updateSettings({ pushDeclined: false })
+        else await updateSettings({ pushDeclined: true })
+        await this.afterPushOnboarding()
+        if (!this.overlay) this.resumeLoad()
+        else this.render()
+      })(),
+    skipPush: () =>
+      void (async () => {
+        await updateSettings({ pushDeclined: true })
+        await this.afterPushOnboarding()
+        if (!this.overlay) this.resumeLoad()
+        else this.render()
+      })(),
+    enableLock: () =>
+      void (async () => {
+        if (await verifyUser('Turn on the app lock')) {
+          await updateSettings({ lockEnabled: true })
+          await VixiShell.setPrivacyScreen({ enabled: true }).catch(() => undefined)
+        }
+        await updateSettings({ onboarded: true })
+        this.overlay = null
+        this.resumeLoad()
+      })(),
+    skipLock: () =>
+      void (async () => {
+        await updateSettings({ onboarded: true })
+        this.overlay = null
+        this.resumeLoad()
+      })(),
+    togglePush: (on) =>
+      void (async () => {
+        if (on) {
+          if ((await requestPushPermission()) === 'granted') await syncPushRegistration(this.api)
+        } else {
+          await unregisterPush(this.api)
+        }
+        await this.refreshSettings()
+      })(),
+    toggleLock: (on) =>
+      void (async () => {
+        if (await verifyUser(on ? 'Turn on the app lock' : 'Turn off the app lock')) {
+          await updateSettings({ lockEnabled: on })
+          await VixiShell.setPrivacyScreen({ enabled: on }).catch(() => undefined)
+        }
+        await this.refreshSettings()
+      })(),
+    closeSettings: () => {
+      this.overlay = null
+      this.resumeLoad()
+    },
+  }
+
+  private async signOut(): Promise<void> {
+    if (this.auth.signedIn) await unregisterPush(this.api).catch(() => undefined)
+    await this.auth.signOut()
+    // Drop the WebView's browser sessions for the accounts host and the agent.
+    await CapacitorCookies.clearAllCookies().catch(() => undefined)
+    await resetAccountSettings()
+    this.overlay = null
+    this.deferredLoad = null
+    this.pendingRoute = null
+    this.dispatch({ type: 'SIGN_OUT' })
+    this.render()
+  }
+
+  // ---- rendering -----------------------------------------------------------------------------
+
+  private view(): View {
+    if (this.overlay?.kind === 'settings') return { kind: 'settings', settings: this.overlay.view }
+    if (this.overlay?.kind === 'onboardPush') return { kind: 'onboardPush' }
+    if (this.overlay?.kind === 'onboardLock') return { kind: 'onboardLock', label: this.overlay.label }
+    const s = this.state
+    switch (s.name) {
+      case 'launching':
+        return { kind: 'blank' }
+      case 'locked':
+        return { kind: 'locked', label: this.lockLabel, failed: this.unlockFailed }
+      case 'signedOut':
+        return { kind: 'signIn', busy: false, message: s.message, expired: s.reason === 'expired' }
+      case 'signingIn':
+        return { kind: 'signIn', busy: true }
+      case 'waking':
+        return {
+          kind: 'waiting',
+          title: 'Waking up Vixi',
+          body: 'Vixi rests when you have not used it for a while. It is starting again and is usually ready in a few seconds.',
+        }
+      case 'provisioning':
+        return {
+          kind: 'waiting',
+          title: 'Setting up your Vixi',
+          body: 'Vixi is being prepared for you. The first start can take a minute or two. You can leave the app; it picks up where it left off.',
+        }
+      case 'checking':
+        if (this.lastWaiting && s.attempt > 0) return this.lastWaiting
+        return { kind: 'waiting', title: 'Opening Vixi', body: 'Connecting to your Vixi.' }
+      case 'ready':
+        return { kind: 'waiting', title: 'Opening Vixi', body: 'Connecting to your Vixi.' }
+      case 'noAgent':
+        return { kind: 'noAgent' }
+      case 'offline':
+        return { kind: 'offline' }
+      case 'failed':
+        return { kind: 'failed', message: s.message }
+    }
+  }
+
+  private lastWaiting: View | null = null
+  private lastKey = ''
+
+  private render(): void {
+    const view = this.view()
+    if (view.kind === 'waiting') this.lastWaiting = view
+    // Avoid re-animating an identical screen on every poll.
+    const key = JSON.stringify(view)
+    if (key !== this.lastKey) {
+      this.lastKey = key
+      this.root.replaceChildren(render(view, this.actions))
+    }
+    if (!this.splashHidden && view.kind !== 'blank') {
+      this.splashHidden = true
+      void SplashScreen.hide().catch(() => undefined)
+    }
+  }
+
+  private syncChrome(): void {
+    void VixiShell.setChrome({ color: paperColor(), dark: isDark() }).catch(() => undefined)
+    void StatusBar.setStyle({ style: isDark() ? Style.Dark : Style.Light }).catch(() => undefined)
+  }
+}
