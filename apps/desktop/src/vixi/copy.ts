@@ -28,7 +28,8 @@ export const VIXI_ACCOUNT_COPY = {
   signOutBody: 'Vixi models stop working here until you sign in again.',
   signOut: 'Sign out',
   signOutConfirmTitle: 'Sign out of Vixi?',
-  signOutConfirmBody: 'This agent stops using Vixi models until you sign in again. Your account and plan are not affected.',
+  signOutConfirmBody:
+    'This agent stops using Vixi models until you sign in again. Your account and plan are not affected.',
   signOutFailed: 'Could not sign out of Vixi',
   cancel: 'Cancel',
   retry: 'Try again',
@@ -58,3 +59,31 @@ export const VIXI_CLOUD_COPY = {
   failed: 'Could not connect your Vixi agent',
   retry: 'Try again'
 } as const
+
+export const VIXI_RELAY_COPY = {
+  title: 'Sharing with your Vixi agent',
+  cardTitle: 'Your computer',
+  cardBody:
+    'Let your cloud agent use your signed-in Chrome or this computer, for this session only. Risky steps still ask you first, and you can stop at any time.',
+  chromeLabel: 'Your Chrome',
+  chromeHint: 'Pages, tabs and sites you are signed in to.',
+  computerLabel: 'This computer',
+  computerHint: 'Screen, mouse and keyboard, through computer use.',
+  consent: 'Nothing is shared until you start.',
+  start: 'Start sharing',
+  starting: 'Starting…',
+  stop: 'Stop',
+  chrome: 'your Chrome',
+  computer: 'this computer',
+  both: 'your Chrome and this computer',
+  dryRunTag: '(dry run)',
+  using: (what: string) => `Your Vixi agent can use ${what}`,
+  connecting: (what: string) => `Connecting ${what} to your Vixi agent…`,
+  reconnecting: (what: string) => `Reconnecting ${what} to your Vixi agent…`,
+  waiting: (what: string) => `Waiting for your Vixi agent to start, then sharing ${what}`,
+  started: (what: string) => `Your Vixi agent can now use ${what}. Stop it from the bar at the bottom.`,
+  ended: 'Sharing stopped',
+  endedBody: 'Your Vixi agent can no longer use this computer.',
+  startFailed: 'Could not start sharing',
+  stopFailed: 'Could not stop sharing'
+}

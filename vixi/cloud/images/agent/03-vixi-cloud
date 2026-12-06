@@ -18,17 +18,24 @@ if [ -s "$CA" ]; then
     echo "[vixi-cloud] trusting the dev CA at $CA"
 fi
 
-# 2. The plugin, refreshed from the image on every start so an image upgrade upgrades it.
-dest="$HOME_DIR/plugins/vixi-cloud"
-if [ -L "$HOME_DIR/plugins" ] || [ -L "$dest" ]; then
+# 2. The plugins (vixi-cloud; vixi-computer, the computer-use provider for the owner's shared computer),
+#    refreshed from the image on every start so an image upgrade upgrades them.
+if [ -L "$HOME_DIR/plugins" ]; then
     echo "[vixi-cloud] refusing symlinked plugin path" >&2
     exit 1
 fi
 mkdir -p "$HOME_DIR/plugins"
 chown hermes:hermes "$HOME_DIR/plugins"
-rm -rf "$dest"
-cp -R /opt/vixi/plugins/vixi-cloud "$dest"
-chown -R hermes:hermes "$dest"
+for plugin in vixi-cloud vixi-computer; do
+    dest="$HOME_DIR/plugins/$plugin"
+    if [ -L "$dest" ]; then
+        echo "[vixi-cloud] refusing symlinked plugin path" >&2
+        exit 1
+    fi
+    rm -rf "$dest"
+    cp -R "/opt/vixi/plugins/$plugin" "$dest"
+    chown -R hermes:hermes "$dest"
+done
 
 # 3. config.yaml and SOUL.md, as the hermes user.
 exec s6-setuidgid hermes /opt/hermes/.venv/bin/python3 /opt/vixi/configure.py

@@ -77,13 +77,18 @@ function isNotFound(error: unknown): boolean {
   return status === 404 || (Number.isNaN(status) && /^404\b/.test(String((error as Error | null)?.message ?? '')))
 }
 
-async function call<T>(path: string, scope: ProfileScope, method: 'GET' | 'POST' = 'GET'): Promise<VixiResult<T>> {
+async function call<T>(
+  path: string,
+  scope: ProfileScope,
+  method: 'GET' | 'POST' = 'GET',
+  body: Record<string, unknown> = {}
+): Promise<VixiResult<T>> {
   try {
     return await hermesApi<VixiResult<T>>({
       ...capabilityScoped(scope),
       path: `/api/vixi${path}`,
       method,
-      ...(method === 'POST' ? { body: {} } : {})
+      ...(method === 'POST' ? { body } : {})
     })
   } catch (error) {
     if (isNotFound(error)) {
@@ -118,6 +123,72 @@ export function getVixiAgent(scope?: ProfileScope): Promise<VixiResult<{ agent: 
 /** Wake a sleeping agent; `status: provisioning` with `retry_after` while it starts. */
 export function wakeVixiAgent(scope?: ProfileScope): Promise<VixiResult<{ agent: VixiAgent }>> {
   return call<{ agent: VixiAgent }>('/agent/wake', scope, 'POST')
+}
+
+// ---- Sharing this computer with the cloud agent (vixi/relay, vixi/docs/computer-relay.md) ----------
+// Always THIS machine's backend: the relay runs where the Chrome and the screen are, whichever
+// connection the window is using (a cloud agent's own backend refuses with `not_here`).
+const THIS_COMPUTER = { connectionId: 'local' } as const
+
+export type RelayState =
+  | 'connected'
+  | 'connecting'
+  | 'error'
+  | 'off'
+  | 'reconnecting'
+  | 'starting'
+  | 'stopped'
+  | 'waiting'
+
+export interface RelayActivity {
+  at: number
+  count?: number
+  kind: 'browser' | 'computer'
+  seq: number
+  text: string
+}
+
+export interface RelayStatus {
+  activity?: RelayActivity[]
+  agent_url?: null | string
+  browser?: boolean
+  computer?: boolean
+  computer_mode?: 'dry_run' | 'live' | null
+  connected_at?: null | number
+  error?: null | string
+  error_code?: null | string
+  state: RelayState
+  stop_reason?: null | string
+}
+
+export interface RelayChoice {
+  browser: boolean
+  computer: boolean
+  dry_run?: boolean
+}
+
+/** States in which the agent may be using (or about to use) this computer: the indicator shows. */
+export const RELAY_ACTIVE: ReadonlySet<RelayState> = new Set([
+  'connected',
+  'connecting',
+  'reconnecting',
+  'starting',
+  'waiting'
+])
+
+/** Sharing status. Reading it is the indicator's heartbeat: unread for two minutes, sharing stops. */
+export function getRelay(): Promise<VixiResult<{ relay: RelayStatus }>> {
+  return call<{ relay: RelayStatus }>('/relay', THIS_COMPUTER)
+}
+
+/** Start sharing what the owner chose, for this session only. */
+export function startRelay(choice: RelayChoice): Promise<VixiResult<{ relay: RelayStatus }>> {
+  return call<{ relay: RelayStatus }>('/relay/start', THIS_COMPUTER, 'POST', { ...choice })
+}
+
+/** The kill switch. */
+export function stopRelay(): Promise<VixiResult<{ relay: RelayStatus }>> {
+  return call<{ relay: RelayStatus }>('/relay/stop', THIS_COMPUTER, 'POST')
 }
 
 /** A Vixi refusal carried as an exception (query functions throw; callers read `code`). */

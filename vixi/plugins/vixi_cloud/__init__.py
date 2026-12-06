@@ -18,6 +18,11 @@ Registers, from ``register(ctx)``:
   the last 60 seconds), for delegated children and detached forks, and for turns that came from
   a messaging platform, which delivers its own reply. Without push configuration the tool is not
   registered and the hooks are not installed, so the agent never sees a tool that cannot work.
+* The owner's computer (``vixi/relay``, ``vixi/docs/computer-relay.md``): the dashboard plugin
+  (``dashboard/manifest.json``) mounts the relay endpoint ``/api/plugins/vixi-cloud/relay`` the Vixi
+  desktop app connects out to, and a system-prompt section tells the model that while the owner
+  shares, the browser tools drive their own signed-in Chrome and ``computer_use`` their desktop.
+  ``VIXI_COMPUTER_RELAY=off`` turns both off.
 """
 
 from __future__ import annotations
@@ -200,6 +205,28 @@ def _register_push(ctx: Any) -> Optional[Notifier]:
     return notifier
 
 
+SHARED_COMPUTER_PROMPT = (
+    "The owner can share their own computer with you from the Vixi desktop app. While they do, the browser "
+    "tools drive the owner's real Chrome, signed in as them, and computer_use acts on their desktop, which they "
+    "can see and stop at any moment. Act there only for what the owner asked: do not sign out, change account "
+    "settings, buy, send or delete anything unless that is the task, and say what you are about to do first.")
+
+
+def _register_relay(ctx: Any) -> None:
+    """The owner's computer relay (``dashboard/relay_api.py``) needs nothing registered here; the model is told
+    what a shared computer means, because the browser tools look the same whether they drive the owner's Chrome
+    or a throwaway one."""
+    from vixi.relay.owner import relay_enabled
+    if not relay_enabled():
+        return
+    register_section = getattr(ctx, "register_system_prompt_section", None)
+    if callable(register_section):
+        try:
+            register_section("vixi.shared-computer", SHARED_COMPUTER_PROMPT)
+        except ValueError:  # already registered (a plugin reload)
+            pass
+
+
 def register(ctx: Any) -> None:
     global LAST_SKIP_REASON
     kwargs, LAST_SKIP_REASON = register_provider(ctx, logger, _TAG, VixiOwnerOIDCProvider, settings_from_env)
@@ -207,3 +234,4 @@ def register(ctx: Any) -> None:
         logger.info("%s: registered sign-in provider 'vixi' (issuer=%s, client_id=%s, owner=%s)",
                     _TAG, kwargs["issuer"], kwargs["client_id"], kwargs["owner_sub"])
     _register_push(ctx)
+    _register_relay(ctx)

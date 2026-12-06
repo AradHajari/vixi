@@ -10,6 +10,8 @@ Managed:
 - plugins.enabled: includes vixi-cloud (the owner-only `vixi` sign-in provider and push).
 - model / providers.vixi: the Vixi model proxy (LiteLLM) with this owner's virtual key, read from
   the environment at request time (key_env), so the key is never written to disk.
+- computer_use.backend: vixi-computer (the owner's shared computer, else upstream's cua for this
+  container's own screen), unless the owner picked another provider than upstream's default.
 - SOUL.md: Vixi's identity, unless the owner has edited it.
 """
 
@@ -27,6 +29,7 @@ import hermes_yaml as yaml  # upstream's YAML: the same dialect the agent reads
 
 PLUGIN = "vixi-cloud"
 PROVIDER = "vixi"
+COMPUTER_BACKEND = "vixi-computer"
 SOUL_SRC = Path("/opt/vixi/SOUL.md")
 UPSTREAM_SOUL = Path("/opt/hermes/docker/SOUL.md")
 
@@ -99,6 +102,11 @@ def apply(cfg: dict[str, Any]) -> dict[str, Any]:
     model.pop("model", None)
     for stale in ("base_url", "api_key"):
         model.pop(stale, None)
+
+    # Upstream's default (unset or "cua") becomes vixi-computer, which falls back to cua itself.
+    computer = section(cfg, "computer_use")
+    if str(computer.get("backend") or "cua").strip() in ("", "cua"):
+        computer["backend"] = COMPUTER_BACKEND
     return cfg
 
 

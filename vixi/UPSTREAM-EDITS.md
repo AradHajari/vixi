@@ -57,6 +57,7 @@ Everything Vixi lives under `vixi/`. This ledger lists every upstream file the f
 | `apps/desktop/src/app/settings/constants.ts` | `VIXI_` provider group first; `NOUS_` moved to priority 20 with a neutral description | Vixi in Nous's slot; the `NOUS_` card shows only for a home that set `NOUS_BASE_URL` (the dashboard API drops it otherwise, `vixi/backend/dashboard_copy.py`) |
 | `apps/desktop/src/i18n/{en,de,es,fr,ja,ru,zh}_onboarding.ts`, `ar_boot.ts`, `zh-hant_boot.ts`; `redesign/ru.ts` | `featuredPitch` reworded to the Vixi pitch; the redesign ru overlay drops its own pitch so the base one shows | The featured row's pitch, in every locale that has its own |
 | `apps/desktop/src/app/shell/terms-butterbar.tsx` | Shown only with `VIXI_SWITCHES.nousFreeTier` | Nous terms notice belongs to the Nous free tier |
+| `apps/desktop/src/app/contrib/controller.tsx` | Renders `ComputerRelayIndicator` (`apps/desktop/src/vixi/computer-relay.tsx`) beside `TermsButterbar` (1 import, 1 line) | The "your agent can use this computer" bar and its Stop button, in every window while the owner shares (`vixi/docs/computer-relay.md`) |
 | `apps/desktop/src/app/capabilities/connectors/{derive.ts,data/queries.ts,hosted-notice.tsx}` | Hosted phase `unavailable`, hosted reads disabled, notice hidden unless `VIXI_SWITCHES.nousConnectors` | Nous hosted connectors off; MCP and local connectors untouched |
 | `apps/desktop/src/app/settings/toolset-config-panel.tsx` | Drops `requires_nous_auth` / `managed_nous_feature` backends unless `VIXI_SWITCHES.nousBilling` | No Tool Gateway "Nous subscription" rows or copy |
 | `apps/desktop/src/components/error-boundary.tsx`, `components/assistant-ui/thread/assistant-message.tsx`, `app/update-error-report.tsx` | "Send diagnostics" behind `VIXI_SWITCHES.nousDiagnosticsUpload` | The upload goes to Nous; open logs / copy stay |
@@ -113,7 +114,7 @@ Each upstream module opts in from one marked line (`# Vixi brand layer`) plus an
 
 | File | Change | Why |
 |---|---|---|
-| `pyproject.toml` | `vixi.backend`, `vixi.brand` in `packages.find`; `copy-rules.json` and `terminal.json` as package data | Wheels ship the layer; `scripts/check_packaged_imports.py` requires it |
+| `pyproject.toml` | `vixi.backend`, `vixi.brand`, `vixi.relay` in `packages.find`; `copy-rules.json` and `terminal.json` as package data | Wheels ship the layer; `scripts/check_packaged_imports.py` requires it |
 | `agent/i18n.py` | `_load_bundled` returns `rebrand_catalog(...)` | Every bundled locale catalog (gateway replies, CLI, tips, TUI catalogs), all languages |
 | `agent/prompt_builder.py` | Module end: `DEFAULT_AGENT_IDENTITY = vixi_identity(...)`; `rebrand_names` on help guidance, steer note, platform hints, `hud_surface_note`, `build_environment_hints` | "You are Vixi, built by Vixi AI", spec kept verbatim; docs at tavix.dev |
 | `agent/system_prompt.py` | Module end: `rebrand_names` on `_active_profile_line` | "Active Vixi profile" |
