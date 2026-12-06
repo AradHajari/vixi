@@ -42,7 +42,14 @@ The first time Playwright runs on a machine, install its browser with `npx playw
 | Header and footer links | `components/site/nav-data.ts` |
 | All copy | `messages/en/<namespace>.json` |
 
-When a release adds or renames an asset, change `lib/downloads.ts` only. When the App Store or Google Play listing
+When a release adds or renames an asset, change `lib/downloads.ts` only.
+
+Every release must publish these assets under the same names, because the site links to
+`https://github.com/AradHajari/vixi/releases/latest/download/<file>`: the desktop installers and the Android APK
+listed in `lib/downloads.ts`, plus the self-host files in `SELF_HOST` (`docker-compose.yml` and `install.sh`). That includes **`install.sh`**: the one-line
+install command on the home page, /downloads and /docs/self-host runs
+`curl -fsSL https://github.com/AradHajari/vixi/releases/latest/download/install.sh | sh`, so a release without an
+`install.sh` asset breaks that command. When the App Store or Google Play listing
 goes live, set `available: true` on that entry and add its store URL.
 
 ## Icons and Open Graph images

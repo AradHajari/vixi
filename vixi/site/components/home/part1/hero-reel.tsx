@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { Mascot, type Pose } from "@/components/brand/mascot";
 import { Icon, type IconName } from "@/components/marketing/icons";
+import { StatusBadge } from "@/components/marketing/section";
 import { cx } from "@/lib/cx";
 
 type Row = [string, string];
@@ -11,7 +12,7 @@ export type ReelResult =
   | ({ kind: "sheet" } & Sheet)
   | { kind: "list"; title: string; items: { icon: IconName; text: string; tag?: string }[] }
   | { kind: "file"; name: string; meta: string; status: string };
-export type ReelSlide = { id: string; pose: Pose; label: string; request: string; steps: string[]; chip?: string; result: ReelResult; done: string };
+export type ReelSlide = { id: string; pose: Pose; label: string; soon?: string; request: string; steps: string[]; chip?: string; result: ReelResult; done: string };
 export type ReelStrings = { label: string; count: string; previous: string; next: string; pause: string; play: string; goTo: string; steps: string };
 
 /** Scene script (ms from the start of a scene). */
@@ -207,7 +208,7 @@ export function HeroReel({ slides, strings }: { slides: ReelSlide[]; strings: Re
       </div>
       <div className="flex items-center gap-2.5 px-5 pb-3 pt-3.5">
         <Mascot pose={s.pose} size={36} className="-my-1" />
-        <span className="truncate text-[15px] font-semibold tracking-[-0.01em] text-ink" aria-live={userPaused || still ? "polite" : "off"}>{s.label}</span>
+        <span className="truncate text-[15px] font-semibold tracking-[-0.01em] text-ink" aria-live={userPaused || still ? "polite" : "off"}>{s.label}</span>{s.soon && <StatusBadge status="soon" className="shrink-0">{s.soon}</StatusBadge>}
         <span className="ms-auto shrink-0 text-[12.5px] tabular-nums text-muted">{fmt(strings.count, { n: idx + 1, total })}</span>
         <div className="-me-2.5 flex">
           <button type="button" className={btn} onClick={() => go(idx - 1)} aria-label={strings.previous}>

@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { Icon, type IconName } from "@/components/marketing/icons";
+import { StatusBadge } from "@/components/marketing/section";
 import { EverydayCard, Gallery } from "./part1/gallery";
 import "./part1/part1.css";
 
@@ -50,6 +51,26 @@ const Code = ({ t }: { t: T }) => {
     </div>
   );
 };
+
+const Payments = ({ t }: { t: T }) => (
+  <>
+    <Step i={0} className="flex items-start justify-between gap-3">
+      <span className="min-w-0">
+        <span className="block truncate text-[15px] font-semibold tracking-[-0.01em] text-ink">{t("payments.flight")}</span>
+        <span className="block truncate text-[12px] text-muted">{t("payments.trip")}</span>
+      </span>
+      <span className="shrink-0 font-display text-[22px] font-semibold tabular-nums tracking-[-0.02em] text-ink">{t("payments.amount")}</span>
+    </Step>
+    <Step i={1} className="mt-3">
+      <span className="ev-track block h-1.5 overflow-hidden rounded-full"><span className="ev-grow block h-full w-[64%] rounded-full bg-success" style={{ "--i": 1 } as CSSProperties} /></span>
+      <span className="mt-2 block text-[12px] text-muted">{t("payments.limit")}</span>
+    </Step>
+    <div className="mt-3 space-y-2 border-t border-line pt-3">
+      <Row i={2} icon="lock">{t("payments.pay")}</Row>
+      <Row i={3} icon="card">{t("payments.card")}</Row>
+    </div>
+  </>
+);
 
 const Memory = ({ t }: { t: T }) => (
   <>
@@ -111,6 +132,24 @@ const Calendar = ({ t }: { t: T }) => {
   );
 };
 
+const Travel = ({ t }: { t: T }) => (
+  <>
+    <Step i={0} className="flex items-center justify-between gap-3 text-ink" >
+      <span dir="ltr" className="font-display text-[22px] font-semibold tracking-[-0.02em]">{t("travel.from")}</span>
+      <span aria-hidden className="flex flex-1 items-center gap-1.5 text-muted"><span className="h-px flex-1 bg-line" /><Icon name="plane" className="size-[15px]" /><span className="h-px flex-1 bg-line" /></span>
+      <span dir="ltr" className="font-display text-[22px] font-semibold tracking-[-0.02em]">{t("travel.to")}</span>
+    </Step>
+    <Step i={1} className="mt-1 flex items-baseline justify-between gap-3 text-[12px] text-muted">
+      <span className="truncate">{t("travel.flight")}</span>
+      <span dir="ltr" className="shrink-0 font-medium text-ink">{t("travel.seat")}</span>
+    </Step>
+    <div className="mt-3 space-y-2 border-t border-dashed border-line pt-3">
+      <Row i={2} icon="map">{t("travel.hotel")}</Row>
+      <Row i={3} icon="chat">{t("travel.told")}</Row>
+    </div>
+  </>
+);
+
 const Chats = ({ t }: { t: T }) => (
   <>
     <Step i={0} className="flex items-center gap-2 text-[13px] font-semibold text-ink"><Icon name="hash" className="size-4" />{t("chats.channel")}</Step>
@@ -144,12 +183,14 @@ const Automations = ({ t }: { t: T }) => (
   </div>
 );
 
-const ITEMS: { key: string; icon: IconName; Result: (p: { t: T }) => ReactNode }[] = [
+const ITEMS: { key: string; icon: IconName; Result: (p: { t: T }) => ReactNode; soon?: boolean }[] = [
   { key: "code", icon: "branch", Result: Code },
+  { key: "payments", icon: "card", Result: Payments, soon: true },
   { key: "memory", icon: "spark", Result: Memory },
   { key: "mac", icon: "laptop", Result: Mac },
   { key: "email", icon: "mail", Result: Email },
   { key: "calendar", icon: "calendar", Result: Calendar },
+  { key: "travel", icon: "plane", Result: Travel, soon: true },
   { key: "chats", icon: "hash", Result: Chats },
   { key: "research", icon: "search", Result: Research },
   { key: "automations", icon: "clock", Result: Automations },
@@ -166,9 +207,12 @@ export async function Features() {
         <p className="lead mt-4 max-w-[560px]">{f("lead")}</p>
       </div>
       <Gallery label={f("galleryLabel")} previous={f("previous")} next={f("next")} className="mt-8 sm:mt-10">
-        {ITEMS.map(({ key, icon, Result }) => (
+        {ITEMS.map(({ key, icon, Result, soon }) => (
           <EverydayCard key={key} labelledBy={`ev-${key}`} className="w-[82%] max-w-[372px] shrink-0 snap-start sm:w-[46%] lg:w-[31%]">
-            <span className="icon-tile size-9 rounded-[10px] bg-paper text-ink"><Icon name={icon} className="size-[18px]" /></span>
+            <span className="flex items-center justify-between gap-2">
+              <span className="icon-tile size-9 rounded-[10px] bg-paper text-ink"><Icon name={icon} className="size-[18px]" /></span>
+              {soon && <StatusBadge status="soon">{t(`${key}.soon`)}</StatusBadge>}
+            </span>
             <h3 id={`ev-${key}`} className="mt-5 text-balance font-display text-[26px] font-semibold leading-[1.12] tracking-[-0.025em] text-ink sm:text-[28px]">{t(`${key}.name`)}</h3>
             <p className="mt-2 min-h-[44px] text-pretty text-[16px] leading-[22px] text-muted">{t(`${key}.line`)}</p>
             <div className="ev-surface mt-auto">

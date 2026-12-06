@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { Icon, type IconName } from "@/components/marketing/icons";
 import { Reveal } from "@/components/marketing/reveal";
-import { PillLink, Section, SectionHeading } from "@/components/marketing/section";
+import { PillLink, Section, SectionHeading, StatusBadge } from "@/components/marketing/section";
 import { cx } from "@/lib/cx";
 
 type T = Awaited<ReturnType<typeof getTranslations<"showcase.security">>>;
@@ -27,25 +27,20 @@ function Sheet({ t }: { t: T }) {
   );
 }
 
-/** A task in progress, with a steering message and Stop. */
-function Steer({ t }: { t: T }) {
+/** A payment approval: one merchant, one amount, inside the limit. Payments are coming soon; this is the preview. */
+function Seal({ t }: { t: T }) {
   return (
     <div className={panel}>
-      <div className="flex items-center gap-3">
-        <span className="relative inline-flex size-8 items-center justify-center rounded-full bg-white/10">
-          <span className="size-2 rounded-full bg-[#5fe3b0]" />
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-[14px] font-semibold text-white">{t("steer.task")}</p>
-          <p className="truncate text-[12.5px] text-white/60">{t("steer.status")}</p>
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="truncate text-[14px] font-semibold text-white">{t("seal.merchant")}</p>
+          <p className="text-[12.5px] text-white/60">{t("seal.limit")}</p>
         </div>
-        <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-white/10 px-3 text-[13px] font-medium text-white">
-          <span className="size-2.5 rounded-[2px] bg-white" />{t("steer.stop")}
-        </span>
+        <span className="shrink-0 font-display text-[22px] font-semibold tabular-nums tracking-[-0.02em] text-white">{t("seal.amount")}</span>
       </div>
-      <div className="mt-4 flex items-center gap-2 rounded-full bg-white/[0.06] py-1 ps-4 pe-1 ring-1 ring-white/10">
-        <p className="min-w-0 flex-1 truncate text-[13.5px] text-white/85">{t("steer.message")}</p>
-        <span className="inline-flex h-8 items-center rounded-full bg-white px-3.5 text-[13px] font-medium text-[#0b0b10]">{t("steer.send")}</span>
+      <div className="mt-4 flex items-center gap-2 border-t border-white/10 pt-3 text-[13px] text-white/75">
+        <span className="inline-flex size-6 items-center justify-center rounded-full bg-[#13804d] text-white"><Icon name="check" className="size-3.5" /></span>
+        <span><b className="font-semibold text-white">{t("seal.approved")}</b> · {t("seal.once")}</span>
       </div>
     </div>
   );
@@ -92,9 +87,9 @@ function Modes({ t }: { t: T }) {
 /** "You approve what matters." The dark band: four pillars, each with a picture of what you see in the app. */
 export async function Security() {
   const t = await getTranslations("showcase.security");
-  const pillars: Array<{ key: string; icon: IconName; visual: ReactNode }> = [
+  const pillars: Array<{ key: string; icon: IconName; visual: ReactNode; soon?: boolean }> = [
     { key: "approval", icon: "shield", visual: <Sheet t={t} /> },
-    { key: "steer", icon: "repeat", visual: <Steer t={t} /> },
+    { key: "payments", icon: "seal", visual: <Seal t={t} />, soon: true },
     { key: "vault", icon: "lock", visual: <Vault t={t} /> },
     { key: "modes", icon: "dial", visual: <Modes t={t} /> },
   ];
@@ -109,6 +104,7 @@ export async function Security() {
               <Icon name={p.icon} className="mt-[2px] size-7 shrink-0 text-white/75" />
               <h3 className="display-3 min-w-0 text-white">{t(`pillars.${p.key}`)}</h3>
             </div>
+            {p.soon && <StatusBadge status="soon" className="mt-3 self-start">{t("soon")}</StatusBadge>}
             <div className="mt-8">{p.visual}</div>
           </Reveal>
         ))}

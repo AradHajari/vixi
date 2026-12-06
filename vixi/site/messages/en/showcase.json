@@ -1019,26 +1019,19 @@
   },
   "security": {
     "title": "You approve what matters.",
-    "lead": "Vixi asks before it does anything risky, and you choose how often it asks.",
+    "lead": "It asks before it sends as you or pays.",
     "button": "Security",
     "pillars": {
       "approval": "Asks before big steps.",
-      "steer": "Stop or steer any time.",
-      "vault": "Passwords stay hidden.",
-      "modes": "Choose how often it asks."
+      "payments": "Face ID for payments.",
+      "vault": "Encrypted vault.",
+      "modes": "Choose your permission level."
     },
     "sheet": {
       "title": "Delete 212 files in Downloads?",
       "waiting": "Waiting for you",
       "deny": "Not now",
       "approve": "Delete"
-    },
-    "steer": {
-      "task": "Cleaning up the Q3 report",
-      "status": "Step 3 of 5 · editing charts",
-      "message": "Keep the old revenue chart.",
-      "send": "Steer",
-      "stop": "Stop"
     },
     "vault": {
       "items": [
@@ -1082,6 +1075,14 @@
       ],
       "allowed": "Allowed",
       "asks": "Asks first"
+    },
+    "soon": "Coming soon",
+    "seal": {
+      "merchant": "Flight to Boston",
+      "amount": "$320",
+      "limit": "Inside your $500 limit",
+      "approved": "Approved with Face ID",
+      "once": "used once"
     }
   },
   "cloud": {

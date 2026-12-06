@@ -8,10 +8,9 @@ import "./part1/part1.css";
 /** Headline left; on the right, the reel of short feature demos. */
 export async function Hero() {
   const t = await getTranslations("home.hero");
-  const tc = await getTranslations("common.brand");
   const messages = (await getMessages()) as unknown as { home: { reel: ReelStrings & { slides: ReelSlide[] } } };
   const { slides, ...strings } = messages.home.reel;
-  const tagline = tc("tagline");
+  const tagline = t("title");
   return (
     <section className="relative overflow-hidden bg-paper text-ink" aria-labelledby="hero-title">
       <PrismGlow className="-end-40 top-10 hidden lg:block" size={620} blur={110} style={{ opacity: "calc(var(--glow-opacity) * .4)" }} />
