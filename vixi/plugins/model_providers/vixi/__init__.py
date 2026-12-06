@@ -83,7 +83,7 @@ class VixiProfile(ProviderProfile):
         return "Refreshed your Vixi model access."
 
     def missing_credentials_hint(self) -> str | None:
-        return "Sign in to your Vixi account in Settings → Providers, or run `hermes auth add vixi`."
+        return "Sign in to your Vixi account in Settings → Providers, or run `vixi auth add vixi`."
 
     # ── Models ────────────────────────────────────────────────────────────────────────────────────────
 
@@ -176,7 +176,7 @@ vixi = VixiProfile(
     account_card={
         "name": services.DISPLAY_NAME,
         "docs_url": f"{services.SITE_URL}/docs",
-        "cli_command": "hermes auth add vixi",
+        "cli_command": "vixi auth add vixi",
         "subtitle": "Sign in with your Vixi account to use Vixi's models",
         "sign_in_label": "Sign in to Vixi",
         "sign_out_label": "Sign out",

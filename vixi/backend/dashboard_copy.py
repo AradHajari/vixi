@@ -5,7 +5,7 @@ summaries and disclosures from these GET routes. They are assembled from many up
 ``OPTIONAL_ENV_VARS``, platform and plugin manifests, the bundled plugin catalog, skill front matter), so they are
 branded once, where they leave the server: one ASGI middleware, mounted by ``hermes_cli/web_server.py``.
 
-Data only. Only the values of prose keys (``PROSE_KEYS``) change, through the shared copy rules (groups ``all``,
+Data only. Only the values of prose keys (``PROSE_KEYS``) and copyable command lines (``COMMAND_KEYS``) change, through the shared copy rules (groups ``all``,
 ``python`` and ``dashboard``, vixi/brand/copy-rules.json); keys, ids, names, titles, maintainers, env var names,
 URLs and every other value are left alone. Unlike the rest of the Python layer this also reaches plugin-written
 prose (catalog and manifest descriptions): it describes the product the user runs, which is Vixi.
@@ -35,8 +35,18 @@ HIDDEN_ENV_VARS = frozenset({"HERMES_ANON_API_SECRET"})
 HIDDEN_CONFIG_FIELDS = frozenset({"nous.guest"})
 
 
+# Keys whose values are a command line the user copies into a terminal (the provider sign-in cards' "Run this
+# command": ``hermes auth add anthropic``). ``vixi`` runs the same entry point as ``hermes`` wherever it is
+# installed, so the command names the CLI the user knows; any other program (``claude setup-token``) is kept.
+COMMAND_KEYS = frozenset({"cli_command"})
+
+
 def dashboard_text(text: str) -> str:
     return rebrand_text(text, scopes=_SCOPES)
+
+
+def vixi_command(command: str) -> str:
+    return "vixi" + command[len("hermes"):] if command == "hermes" or command.startswith("hermes ") else command
 
 
 def brand_prose(value: Any, key: str = "", *, skip: tuple[str, ...] = ()) -> Any:
@@ -49,6 +59,8 @@ def brand_prose(value: Any, key: str = "", *, skip: tuple[str, ...] = ()) -> Any
             if isinstance(item, str):
                 if k in PROSE_KEYS:
                     value[k] = dashboard_text(item)
+                elif k in COMMAND_KEYS:
+                    value[k] = vixi_command(item)
             else:
                 brand_prose(item, k, skip=skip)
     elif isinstance(value, list):

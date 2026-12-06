@@ -570,7 +570,7 @@ export const FEATURED_ID = VIXI_PROVIDER_ID
 // (it failed or came back empty, which drops the picker onto the key form).
 // Starting sign-in only needs the id; the backend's start reply decides the flow.
 const FEATURED_FALLBACK: OAuthProvider = {
-  cli_command: 'hermes auth add vixi',
+  cli_command: 'vixi auth add vixi',
   docs_url: VIXI_LINKS.account,
   flow: 'pkce',
   id: FEATURED_ID,
