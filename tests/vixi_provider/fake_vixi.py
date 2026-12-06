@@ -6,6 +6,7 @@
                                     (single-use: a spent refresh token answers invalid_grant)
 /oauth2/revoke                      records revoked tokens
 /api/me, /api/me/model-access, /api/me/model-access/rotate, /api/me/agent, /api/me/agent/wake
+/api/shares (GET, POST), /api/shares/<id> (DELETE)   access token or the fake instance token
 """
 
 from __future__ import annotations
@@ -33,6 +34,10 @@ class FakeVixi:
         self.agent: dict[str, Any] = {"url": "https://ada.agents.tavix.dev", "status": "running", "plan": "pro"}
         self.wake_answer: tuple[int, dict[str, Any], dict[str, str]] | None = None
         self.model_access_status = 200
+        # /api/shares: what was uploaded (request bodies) and the links handed out.
+        self.instance_token = "vxi_test-instance"
+        self.uploads: list[dict[str, Any]] = []
+        self.shares: list[dict[str, Any]] = []
         self.server = ThreadingHTTPServer(("127.0.0.1", 0), self._handler())
         self.thread = threading.Thread(target=self.server.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True)
 
@@ -112,10 +117,45 @@ class FakeVixi:
                                             "plan": "pro", "createdAt": "2026-11-01T00:00:00Z"})
                 if parsed.path == "/api/me/agent":
                     return self._json(200, fake.agent)
+                if parsed.path == "/api/shares":
+                    session = parse_qs(parsed.query).get("sessionId", [None])[0]
+                    return self._json(200, {"shares": [s for s in fake.shares
+                                                       if session is None or s["sessionId"] == session]})
                 return self._json(404, {"error": "not_found"})
 
+            def do_DELETE(self) -> None:
+                parsed = urlparse(self.path)
+                fake.requests.append(("DELETE", parsed.path, self._bearer()))
+                if not self._authorized():
+                    return None
+                for item in fake.shares:
+                    if parsed.path == f"/api/shares/{item['id']}":
+                        item["state"] = "revoked"
+                        self.send_response(204)
+                        self.end_headers()
+                        return None
+                return self._json(404, {"error": "not_found", "message": "No such link."})
+
+            def _create_share(self) -> None:
+                body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+                fake.uploads.append(body)
+                n = len(fake.shares) + 1
+                item = {
+                    "id": f"00000000-0000-4000-8000-{n:012d}", "kind": body["kind"],
+                    "url": f"{fake.url}/s/{'t' * 42}{n % 10}",
+                    "title": body.get("title") or (body.get("chat") or {}).get("title") or body["file"]["name"],
+                    "mime": "application/json" if body["kind"] == "chat" else body["file"]["mime"],
+                    "size": 1, "sessionId": body.get("sessionId"),
+                    "source": "cloud" if self._bearer() == fake.instance_token else "desktop",
+                    "state": "active", "createdAt": "2026-12-06T00:00:00.000Z",
+                    "expiresAt": None if not body.get("expiresInDays") else "2026-12-13T00:00:00.000Z",
+                    "revokedAt": None, "opens": 0, "lastOpenedAt": None,
+                }
+                fake.shares.insert(0, item)
+                self._json(201, item)
+
             def _authorized(self) -> bool:
-                if self._bearer() in fake.access_tokens:
+                if self._bearer() in fake.access_tokens or self._bearer() == fake.instance_token:
                     return True
                 self._json(401, {"error": "invalid_token"})
                 return False
@@ -143,6 +183,8 @@ class FakeVixi:
                     return self._json(200, {})
                 if not self._authorized():
                     return None
+                if parsed.path == "/api/shares":
+                    return self._create_share()
                 if parsed.path == "/api/me/model-access":
                     if fake.model_access_status != 200:
                         return self._json(fake.model_access_status, {"code": "plan_required",

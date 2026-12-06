@@ -191,3 +191,39 @@ export const webSessionCode = pgTable(
   },
   (t) => [index("web_session_code_expires_idx").on(t.expiresAt)],
 );
+
+export const shareKind = pgEnum("share_kind", ["chat", "file"]);
+
+/**
+ * Public share links (`https://app.tavix.dev/s/<token>`): a chat snapshot or a file, uploaded by the
+ * owner's agent. The bytes live in object storage under `storage_key` (src/lib/share-store.ts); the
+ * row says who, what, until when and whether it was revoked. The token is HMAC(secret, id), so only
+ * its SHA-256 is stored and the owner can still copy the URL later (src/lib/shares.ts).
+ */
+export const shareLink = pgTable(
+  "share_link",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    kind: shareKind("kind").notNull(),
+    /** SHA-256 (hex) of the public token. */
+    tokenHash: text("token_hash").notNull().unique(),
+    title: text("title").notNull(),
+    /** Object key of the snapshot (JSON) or the file's bytes; null once revoked and removed. */
+    storageKey: text("storage_key"),
+    mime: text("mime").notNull(),
+    size: integer("size").notNull(),
+    /** The agent session the share came from ("links of this chat"); never shown publicly. */
+    sessionId: text("session_id"),
+    /** Who uploaded it: "desktop" (an access token) or "cloud" (an instance token). */
+    source: text("source").notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }),
+    revokedAt: timestamp("revoked_at", { withTimezone: true }),
+    opens: integer("opens").notNull().default(0),
+    lastOpenedAt: timestamp("last_opened_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("share_link_user_idx").on(t.userId, t.createdAt)],
+);

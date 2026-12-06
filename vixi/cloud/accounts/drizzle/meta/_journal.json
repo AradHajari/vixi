@@ -15,6 +15,13 @@
       "when": 1796530321874,
       "tag": "0001_web_session_code",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796588970883,
+      "tag": "0002_share_link",
+      "breakpoints": true
     }
   ]
 }
