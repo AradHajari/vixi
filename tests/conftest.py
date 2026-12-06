@@ -513,6 +513,15 @@ def _upstream_nous_defaults(request, monkeypatch):
     monkeypatch.setattr(shared_metrics_send_config, "DEFAULT_ENDPOINT", upstream_endpoint)
     if request.module is not None and vars(request.module).get("DEFAULT_ENDPOINT") == "":  # imported by name
         monkeypatch.setattr(request.module, "DEFAULT_ENDPOINT", upstream_endpoint)
+    # Nous surfaces Vixi switches off (vixi/backend/switches.py) and Remote Config's default plane.
+    from vixi.backend import switches
+    for name in switches.SWITCHES:
+        monkeypatch.setitem(switches.SWITCHES, name, True)
+    remote_client = sys.modules.get("plugins.config_backends.remote.client")
+    if remote_client is None and "/config_backends/" in str(request.node.path).replace("\\", "/"):
+        import plugins.config_backends.remote.client as remote_client
+    if remote_client is not None:
+        monkeypatch.setattr(remote_client, "DEFAULT_URL", "https://config-config.nousresearch.com")
     # Vixi's official repository is AradHajari/vixi with no R2 channel feed (hermes_cli/source_releases.py); upstream's
     # update tests are written against NousResearch/hermes-agent and its feed (tests/vixi_brand/test_release_source.py
     # covers Vixi's values).

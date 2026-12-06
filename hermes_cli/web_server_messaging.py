@@ -333,3 +333,8 @@ def _telegram_onboarding_request_sync(
 
 # Vixi brand layer (vixi/UPSTREAM-EDITS.md): the product name and docs on the core channel cards.
 _vixi_rebrand_names(globals(), ("_PLATFORM_OVERRIDES",))
+
+# Vixi: no Telegram QR setup through Nous's pairing service (vixi/backend/telegram_setup.py).
+from vixi.backend.telegram_setup import onboarding_request_guarded as _vixi_onboarding_request_guarded
+
+_telegram_onboarding_request_sync = _vixi_onboarding_request_guarded(_telegram_onboarding_request_sync)

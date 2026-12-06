@@ -59,8 +59,9 @@ export const VIXI_PROVIDER_ID = 'vixi'
 export const VIXI_PROVIDER_NAME = 'Vixi'
 
 /**
- * Upstream surfaces Vixi turns off. Each is checked where the surface renders; `false` keeps upstream's
- * behaviour, so a switch can be reopened in one place.
+ * Upstream surfaces Vixi turns off. Each is checked where the surface renders; `true` restores upstream's
+ * behaviour, so a switch can be reopened in one place. The backend reads the same names from
+ * vixi/backend/switches.py (services.test.mjs keeps the two equal).
  */
 export const VIXI_SWITCHES = Object.freeze({
   /** Nous's billing page in Settings (replaced by the Vixi Account page). */
@@ -71,10 +72,17 @@ export const VIXI_SWITCHES = Object.freeze({
   nousFreeTier: false,
   /** Nous-hosted connectors (managed OAuth apps) in Capabilities → Connectors. */
   nousConnectors: false,
-  /** "Send diagnostics to Nous" upload (local save and copy stay). */
+  /** "Send diagnostics to Nous" upload (local save and copy stay), and `hermes debug share --nous`. */
   nousDiagnosticsUpload: false,
   /** Shared-metrics consent strip and transmission to Nous's telemetry endpoint. */
-  nousTelemetry: false
+  nousTelemetry: false,
+  /**
+   * Telegram "Create with QR": Nous's pairing service creates the bot and hands its token back through
+   * Nous. The manual BotFather token flow stays.
+   */
+  nousTelegramSetup: false,
+  /** "Solstice" Gemini account sign-in: Nous's portal brokers the Google token exchange. Gemini by API key stays. */
+  nousGeminiAccount: false
 })
 
 /**

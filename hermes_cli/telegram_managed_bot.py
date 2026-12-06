@@ -186,3 +186,9 @@ def auto_setup_telegram_bot_result(
     print("    The bot may still be created — check Telegram.\n"
           "    You can paste the token manually below, or re-run setup.")
     return None
+
+
+# Vixi: no QR setup through Nous's pairing service unless TELEGRAM_ONBOARDING_URL names another (vixi/backend/telegram_setup.py).
+from vixi.backend.telegram_setup import auto_setup_guarded as _vixi_auto_setup_guarded
+
+auto_setup_telegram_bot_result = _vixi_auto_setup_guarded(auto_setup_telegram_bot_result)

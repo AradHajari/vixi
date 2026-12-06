@@ -10,6 +10,7 @@ import { isVixiCloudHost, VIXI_HOSTS, VIXI_LINKS, VIXI_PROVIDER_ID, VIXI_SWITCHE
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const python = readFileSync(path.join(here, '../plugins/model_providers/vixi/services.py'), 'utf8')
+const pythonSwitches = readFileSync(path.join(here, '../backend/switches.py'), 'utf8')
 
 const pyConstant = name => {
   const match = new RegExp(`^${name}\\s*=\\s*"([^"]*)"`, 'm').exec(python)
@@ -37,6 +38,13 @@ describe('Vixi services', () => {
 
   it('keeps every Nous service off', () => {
     for (const [name, on] of Object.entries(VIXI_SWITCHES)) assert.equal(on, false, name)
+  })
+
+  it('agrees with the backend on every switch', () => {
+    const block = /^SWITCHES[^=]*=\s*\{([^}]*)\}/m.exec(pythonSwitches)
+    assert.ok(block, 'SWITCHES is missing from vixi/backend/switches.py')
+    const py = Object.fromEntries([...block[1].matchAll(/"(\w+)":\s*(True|False)/g)].map(m => [m[1], m[2] === 'True']))
+    assert.deepEqual(py, { ...VIXI_SWITCHES })
   })
 
   it('recognises Vixi cloud agent hosts only', () => {

@@ -55,6 +55,8 @@ def display_url(url: str) -> str:
 
 def checked_url(url: str, *, env_name: str) -> str:
     """``url`` when a credential may be sent to it, else :class:`CredentialDestinationError`."""
+    if not url.strip():  # Vixi: no default plane (client.DEFAULT_URL)
+        raise CredentialDestinationError(f"{env_name} is not set: Remote Config has no default config plane.")
     try:
         parts = urllib.parse.urlsplit(url)
         host = (parts.hostname or "").lower()
