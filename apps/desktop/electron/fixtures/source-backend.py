@@ -27,6 +27,7 @@ def main() -> None:
         "hermes_agent", "hermes_cli", "hermes_platform", "pm", "agent", "tools", "gateway", "tui_gateway", "cron",
         "plugins", "utils", "persistence", "session_rules", "browser", "speech", "approval", "bots",
         "terminal_backends",
+        "providers",  # Vixi: web_server mounts the vixi provider's router at import (vixi/UPSTREAM-EDITS.md)
     ):
         shutil.copytree(repository / name, root / name,
                         ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))

@@ -252,4 +252,5 @@ jobs:
         env:
           STATE: ${{ steps.merge.outputs.state }}
           SHORT: ${{ steps.merge.outputs.short }}
-        run: echo "Upstream $UPSTREAM_REF at ${SHORT:-?}: ${STATE:-failed}" | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo "Upstream $UPSTREAM_REF at ${SHORT:-?}: ${STATE:-failed}" | tee -a "$GITHUB_STEP_SUMMARY"

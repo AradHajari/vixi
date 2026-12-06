@@ -97,7 +97,7 @@ jobs:
           HERMES_TEST_SLICE: ${{ matrix.slice }}/12
           HERMES_TEST_FORKSERVER: '1'
           HERMES_TEST_POOLED: '1'
-          HERMES_TEST_WORKERS: '6'
+          HERMES_TEST_WORKERS: '4'
           HERMES_TEST_FILE_TIMEOUT: '900'
 
       - name: Save per-file duration cache (main only)
@@ -301,3 +301,47 @@ jobs:
 
       - name: Check the checkout is clean
         uses: ./.github/actions/check-clean-worktree
+
+  # TEMPORARY (removed before merge): the same suspect tests on Vixi and on upstream base c3b68572a6.
+  compare-base:
+    name: compare (${{ matrix.tree }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        tree: [vixi, base]
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check out upstream base
+        if: matrix.tree == 'base'
+        run: |
+          git fetch -q https://github.com/NousResearch/hermes-agent.git c3b68572a62ba8173ea554d791de0bf8dbbd3735 || true
+          git checkout -q c3b68572a62ba8173ea554d791de0bf8dbbd3735
+      - uses: ./.github/actions/setup-pm
+        with:
+          toolchain: all
+          packages: pnpm
+          extras: '["all", "anthropic", "bedrock", "mistral", "fal", "modal", "daytona", "parallel-web", "keychain"]'
+          test-environment: 'true'
+          save-tools-cache: 'false'
+          save-python-cache: 'false'
+          save-node-cache: 'false'
+      - name: Python suspects, 3 rounds
+        continue-on-error: true
+        env:
+          HERMES_TEST_FILE_RETRIES: '0'
+        run: |
+          for i in 1 2 3; do
+            scripts/run_tests.sh tests/gateway/test_single_profile_host_serves_new_profile.py \
+              tests/agent/test_redact.py tests/gateway/test_telegram_rich_messages.py 2>&1 | grep -E 'Summary|^FAILED|^E  ' || true
+          done
+      - name: Desktop electron suspects
+        continue-on-error: true
+        run: |
+          pnpm install --frozen-lockfile --filter "./apps/desktop..." --ignore-scripts
+          cd apps/desktop
+          for i in 1 2; do pnpm exec vitest run --project electron electron/updater/checkout-source.test.ts electron/source-backend.test.ts --reporter verbose 2>&1 | grep -E '✓|×|Tests |Error' | grep -v Installing || true; done

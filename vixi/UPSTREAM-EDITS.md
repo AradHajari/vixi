@@ -110,6 +110,7 @@ Everything Vixi lives under `vixi/`. This ledger lists every upstream file the f
 | `scripts/generate_icons.py` | `_vixi_icons` returns early when the source tree has no `vixi/brand/tools/build_icons.py` | Upstream's generator fixtures (tests/scripts `test_icon_flavors`, `test_icon_generation_exit`) render a tree without the Vixi brand; every Vixi checkout has it |
 | `scripts/install_root_lint_baseline.json` | Counts and reasons for `vixi/brand/tools/{build_icons,terminal_art}.py` (run by path from a checkout) and `vixi/cloud/images/agent/configure.py` (run by path in the agent image, Hermes at `/opt/hermes`) | `just check` install-root guard |
 | `scripts/boundary_lint_baseline.json` | `core_to_module`: `vixi/plugins/vixi_cloud/auth.py plugins.dashboard_auth.self_hosted` | The vixi-cloud sign-in subclasses upstream's self-hosted OIDC provider (`tests/scripts/test_boundary_lint.py`) |
+| `scripts/check_no_tmp_literals.py`, `scripts/install_root_lint.py` | Skip `vixi/website/` (`SKIP_REL_DIRS`; `_NOT_SHIPPED`) | The tavix.dev site monorepo is not part of the agent or its packages; its dev scripts are not Hermes scratch-space or install-root code |
 | `scripts/run_tests_pooled.py` | `ISOLATED_FILES` adds `tests/gateway/test_discord_voice_stale_binding.py` | It fails (locally) or hangs the whole 30-file batch (CI, 900 s kill) after other `tests/gateway` files in one pooled interpreter, on upstream base c3b68572a6 too; it passes in its own process |
 
 ### Links repointed in Python (P0h: every Vixi link resolves)
@@ -203,7 +204,7 @@ Fresh Vixi code that has to sit where upstream tooling (Tailwind, oxlint, vitest
 - `tests/conftest.py` — `pytest_configure` registers `tests/vixi_ci/known_failures.py` (the upstream-failure ledger)
 - `tests/test_tests_tree_layout.py` — `_NON_MIRROR_DIRS` accepts every `tests/vixi_*` directory
 - `tests/scripts/test_fresh_source_install.py`, `tests/pm/test_cold_runtime_e2e.py` — the fixture source also copies `vixi/backend` and `vixi/brand` (the CLI imports them)
-- `apps/desktop/electron/fixtures/source-backend.py` — the fixture install also copies `vixi/backend` and `vixi/brand`'s data files
+- `apps/desktop/electron/fixtures/source-backend.py` — the fixture install also copies `providers` (web_server mounts the vixi provider's router at import), `vixi/backend` and `vixi/brand`'s data files
 - `apps/desktop/electron/updater/checkout-source.test.ts` — the injected transport points `source_releases` at upstream's repository and channel host, which the fixture serves (as `tests/conftest.py` does for pytest)
 - `tests/hermes_cli/test_safe_mode.py` — `vixi/plugins/model_providers/` counts as the second bundled provider root
 - `tests/hermes_cli/test_gateway_chat_commands_live.py`, `tests/hermes_cli/test_gateway_chat_native.py` — wait for the branded "Welcome to Vixi"
