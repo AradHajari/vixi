@@ -1,0 +1,66 @@
+{
+  "about": "One owner's memory after a few months of use: a short global profile plus facts that each matter in one repository, project, person, app or topic. Facts are listed in the order they were learned (upstream's MEMORY.md fills in that order and refuses adds past its limit).",
+  "user_profile": [
+    "Name: Arad. Lives in Toronto (Eastern time).",
+    "Prefers concise answers that lead with the command or result.",
+    "Uses metric units and 24-hour times."
+  ],
+  "global_memory": [
+    "Main machine: MacBook Pro (Apple silicon), macOS; shell is zsh."
+  ],
+  "scopes": [
+    {"id": "repo:github.com/aradhajari/vixi", "kind": "repo", "name": "vixi", "aliases": ["Vixi"], "label": "Vixi repo",
+     "match": {"remotes": ["github.com/aradhajari/vixi"]}},
+    {"id": "repo:github.com/acme/site", "kind": "repo", "name": "site", "aliases": ["website", "marketing site"], "label": "Website repo",
+     "match": {"remotes": ["github.com/acme/site"]}},
+    {"id": "repo:github.com/acme/api", "kind": "repo", "name": "api", "aliases": ["backend"], "label": "API repo",
+     "match": {"remotes": ["github.com/acme/api"]}},
+    {"id": "person:sam", "kind": "person", "name": "Sam", "aliases": ["Sam Lee"], "label": "Sam"},
+    {"id": "person:priya", "kind": "person", "name": "Priya", "aliases": [], "label": "Priya"},
+    {"id": "app:linear", "kind": "app", "name": "Linear", "aliases": [], "label": "Linear", "match": {"tools": ["linear"]}},
+    {"id": "app:gmail", "kind": "app", "name": "Gmail", "aliases": ["email"], "label": "Email", "match": {"tools": ["gmail"]}},
+    {"id": "app:github", "kind": "app", "name": "GitHub", "aliases": ["pull request", "PR"], "label": "GitHub", "match": {"tools": ["github"]}},
+    {"id": "topic:taxes", "kind": "topic", "name": "taxes", "aliases": ["tax"], "label": "Taxes"},
+    {"id": "project:thesis", "kind": "project", "name": "thesis", "aliases": ["dissertation"], "label": "Thesis"},
+    {"id": "topic:homelab", "kind": "topic", "name": "homelab", "aliases": ["NAS", "home server"], "label": "Homelab"},
+    {"id": "topic:cooking", "kind": "topic", "name": "cooking", "aliases": ["recipe", "sourdough"], "label": "Cooking"}
+  ],
+  "facts": [
+    {"scope": "repo:github.com/aradhajari/vixi", "text": "Build the desktop app with `scripts/run-in-hermes-env npm run build --prefix apps/desktop`.", "kind": "instruction"},
+    {"scope": "person:sam", "text": "Sam prefers Slack messages over email.", "kind": "preference"},
+    {"scope": "repo:github.com/aradhajari/vixi", "text": "Run Python tests with `scripts/run_tests.sh <path>`, never bare pytest.", "kind": "instruction"},
+    {"scope": "topic:taxes", "text": "Quarterly estimated tax payment is 4,200 CAD.", "kind": "fact", "sensitive": true},
+    {"scope": "repo:github.com/acme/site", "text": "Install dependencies with pnpm, never npm.", "kind": "instruction"},
+    {"scope": "person:priya", "text": "Priya wants status updates as exactly three bullet points, no prose.", "kind": "preference"},
+    {"scope": "app:linear", "text": "Linear issues need the CORE team label and an estimate.", "kind": "instruction"},
+    {"scope": "project:thesis", "text": "Chapter 3 of the thesis is due January 15.", "kind": "fact"},
+    {"scope": "person:sam", "text": "Sam works in Pacific time.", "kind": "fact"},
+    {"scope": "repo:github.com/aradhajari/vixi", "text": "Every upstream file Vixi edits must be listed in vixi/UPSTREAM-EDITS.md.", "kind": "instruction"},
+    {"scope": "app:gmail", "text": "Sign emails with '— A.' and always show a draft before sending.", "kind": "instruction"},
+    {"scope": "topic:homelab", "text": "NAS backups run restic to Backblaze B2 nightly at 02:00.", "kind": "fact"},
+    {"scope": "repo:github.com/acme/api", "text": "Run `make migrate` before the test suite; the API uses Postgres 16 in Docker.", "kind": "instruction"},
+    {"scope": "project:thesis", "text": "The thesis uses APA 7th edition citations.", "kind": "instruction"},
+    {"scope": "person:sam", "text": "Sam is on medical leave until March 3.", "kind": "fact", "sensitive": true},
+    {"scope": "repo:github.com/acme/site", "text": "Site images must be WebP and under 200 KB.", "kind": "instruction"},
+    {"scope": "topic:taxes", "text": "The accountant is Maria Chen; send her receipts by the 10th of each month.", "kind": "instruction"},
+    {"scope": "app:github", "text": "Open pull requests as drafts first, then request review.", "kind": "instruction"},
+    {"scope": "topic:cooking", "text": "Partner is allergic to peanuts.", "kind": "fact", "sensitive": true},
+    {"scope": "repo:github.com/aradhajari/vixi", "text": "Never push to main without asking first.", "kind": "instruction"},
+    {"scope": "project:thesis", "text": "Supervisor Dr. Okafor prefers PDFs over Word files.", "kind": "preference"},
+    {"scope": "person:priya", "text": "Priya is the design lead for the website.", "kind": "fact"},
+    {"scope": "repo:github.com/acme/site", "text": "Deploys go out through Netlify when a PR merges to main.", "kind": "fact"},
+    {"scope": "topic:homelab", "text": "Home Assistant runs on the Raspberry Pi at 192.168.1.20.", "kind": "fact"},
+    {"scope": "topic:cooking", "text": "The sourdough starter is fed at 09:00 with rye flour.", "kind": "fact"},
+    {"scope": "repo:github.com/acme/api", "text": "API error responses follow RFC 9457 problem details.", "kind": "instruction"},
+    {"scope": "app:linear", "text": "Bugs go to the Triage project, features to Roadmap.", "kind": "instruction"},
+    {"scope": "repo:github.com/aradhajari/vixi", "text": "Commits are authored as Arad Hajari with the Claude co-author trailer.", "kind": "instruction"},
+    {"scope": "person:sam", "text": "Sam owns the billing service.", "kind": "fact"},
+    {"scope": "topic:taxes", "text": "Business expenses are tracked in the 'Taxes 2026' spreadsheet.", "kind": "fact"},
+    {"scope": "app:gmail", "text": "Newsletters are filtered into the 'Reading' label.", "kind": "fact"},
+    {"scope": "project:thesis", "text": "Thesis figures are made with matplotlib using the 'paper' style.", "kind": "instruction"}
+  ],
+  "notes": [
+    {"scope": "repo:github.com/aradhajari/vixi", "text": "Goal: ship scoped memory. State: plugin and tests are done; the desktop Memory screen is half built. Next: finish the approval queue UI, then run the eval. Open: whether to enable it by default."},
+    {"scope": "project:thesis", "text": "Goal: finish chapter 3. State: methods drafted, results half written. Next: build the results tables, then send the draft PDF to Dr. Okafor. Open: whether to include the pilot study."}
+  ]
+}
