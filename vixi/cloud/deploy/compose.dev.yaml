@@ -10,8 +10,39 @@
 # - LiteLLM uses config.mock.yaml: canned replies, no provider keys.
 # - Mail goes to the accounts-web log (no RESEND_API_KEY).
 # - Diagnostics bundles go to a local S3 (dev-s3); Telegram "Create with QR" talks to telegram-mock.
+# - App connections offer a "Mock App" backed by mock-oauth (an OAuth provider and API in memory,
+#   ./mock-oauth/server.mjs); the browser reaches its consent page on http://127.0.0.1:9400.
 
 services:
+  mock-oauth:
+    image: node:26-alpine
+    command: ["node", "/srv/server.mjs"]
+    environment:
+      PORT: "9400"
+      MOCK_CLIENT_ID: vixi-dev
+      MOCK_CLIENT_SECRET: vixi-dev-secret
+    ports:
+      - "127.0.0.1:9400:9400"
+    volumes:
+      - ./mock-oauth/server.mjs:/srv/server.mjs:ro
+    networks: [edge]
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+  accounts-web:
+    environment:
+      CONNECTORS_MOCK_URL: http://mock-oauth:9400
+      CONNECTORS_MOCK_PUBLIC_URL: http://127.0.0.1:9400
+      CONNECTORS_MOCK_CLIENT_ID: vixi-dev
+      CONNECTORS_MOCK_CLIENT_SECRET: vixi-dev-secret
+      R2_ENDPOINT: http://dev-s3:4566
+      R2_ACCESS_KEY_ID: dev
+      R2_SECRET_ACCESS_KEY: dev-secret
+      R2_DIAGNOSTICS_BUCKET: vixi-diagnostics
+      TELEGRAM_MANAGER_BOT_TOKEN: 6000000001:dev-manager-token
+      TELEGRAM_API_URL: http://telegram-mock:8081
+
   traefik:
     command:
       - --global.checknewversion=false
@@ -43,15 +74,6 @@ services:
   litellm:
     volumes: !override
       - ./litellm/config.mock.yaml:/etc/litellm/config.yaml:ro
-
-  accounts-web:
-    environment:
-      R2_ENDPOINT: http://dev-s3:4566
-      R2_ACCESS_KEY_ID: dev
-      R2_SECRET_ACCESS_KEY: dev-secret
-      R2_DIAGNOSTICS_BUCKET: vixi-diagnostics
-      TELEGRAM_MANAGER_BOT_TOKEN: 6000000001:dev-manager-token
-      TELEGRAM_API_URL: http://telegram-mock:8081
 
   provisioner:
     environment:

@@ -3,8 +3,9 @@ import { useEffect, useState } from 'react'
 
 import type { ProfileScope } from '@/hermes'
 import { translateNow } from '@/i18n'
-import { openFreeTierSignIn } from '@/store/free-tier-sign-in'
 import { notify } from '@/store/notifications'
+// Vixi: the Vixi sign-in (vixi/UPSTREAM-EDITS.md).
+import { connectorsSignIn as openFreeTierSignIn } from '@/vixi/connectors'
 
 import { type AccountEdit, AccountsSection, type AccountsSectionProps } from './accounts-section'
 import { ConnectElement } from './connect-element'

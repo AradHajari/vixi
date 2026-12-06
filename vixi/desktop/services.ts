@@ -75,7 +75,10 @@ export const VIXI_SWITCHES = switches({
   nousCloud: false,
   /** Nous's free tier, its terms bar and its sign-in nudges. */
   nousFreeTier: false,
-  /** Nous-hosted connectors (managed OAuth apps) in Capabilities → Connectors. */
+  /**
+   * Nous-hosted connectors (managed OAuth apps) in Capabilities → Connectors. Off: the same page and agent
+   * tools run against Vixi's own broker on the account host (vixi/backend/connectors.py).
+   */
   nousConnectors: false,
   /**
    * "Send diagnostics" and `hermes debug share --nous`: the redacted bundle goes to Vixi's private diagnostics

@@ -26,8 +26,15 @@
     {
       "idx": 3,
       "version": "7",
-      "when": 1796591321238,
-      "tag": "0003_ops_services",
+      "when": 1796590953909,
+      "tag": "0003_connectors",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796592086029,
+      "tag": "0004_ops_services",
       "breakpoints": true
     }
   ]

@@ -28,6 +28,20 @@ def bundled_root() -> Path:
     return _plugins.get_bundled_plugins_dir().parent / "vixi" / "plugins" / "bundled"
 
 
+def memory_root() -> Path:
+    """``vixi/plugins/memory`` beside the bundled plugins dir: Vixi's memory providers (``vixi_scoped``).
+    ``plugins.memory`` discovers them as bundled providers and the dashboard mounts their routes; they
+    ship the way the general root does."""
+    from hermes_cli import plugins as _plugins
+    return _plugins.get_bundled_plugins_dir().parent / "vixi" / "plugins" / "memory"
+
+
+def dashboard_roots() -> list[Path]:
+    """Every Vixi root whose plugins may carry ``dashboard/`` routes, memory providers first."""
+    memory = memory_root()
+    return ([memory] if memory.is_dir() else []) + roots()
+
+
 def roots() -> list[Path]:
     """The Vixi bundled-plugin roots that exist in this install."""
     root = bundled_root()

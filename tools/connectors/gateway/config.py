@@ -167,3 +167,11 @@ def session_platform() -> str:
 
     platform = get_session_env("HERMES_SESSION_PLATFORM", "") or get_session_env("HERMES_SESSION_SOURCE", "")
     return str(platform or "").strip().lower()
+
+
+# Vixi: available with a Vixi credential, no guest identity (vixi/backend/connectors.py).
+from vixi.backend.connectors import gateway_config_hooks as _vixi_gateway_config_hooks
+
+connectors_available, guest_identity_pending, ensure_guest_identity = _vixi_gateway_config_hooks(
+    connectors_available, guest_identity_pending, ensure_guest_identity, load_config
+)
