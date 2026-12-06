@@ -8,9 +8,15 @@
 /// <reference types="node" />
 'use strict'
 
-// Vixi: names and vendor come from vixi/desktop/identity.cjs (vixi/UPSTREAM-EDITS.md).
-const vixi = require('../../vixi/desktop/identity.cjs')
-const variants = vixi.variants
+// Vixi: names and vendor ids (vixi/UPSTREAM-EDITS.md). Inline on purpose: this file ships inside
+// the app and is copied into sandboxes, so it must not require anything outside its directory.
+// vixi/desktop/identity.test.mjs checks these against vixi/brand/tokens.json.
+const vixi = { vendorId: 'dev.tavix', orgPascal: 'VixiAI' }
+const variants = {
+  '': { display: 'Vixi', kebab: 'vixi', pascal: 'Vixi' },
+  light: { display: 'Vixi Light', kebab: 'vixi-light', pascal: 'VixiLight' },
+  bundled: { display: 'Vixi', kebab: 'vixi-bundled', pascal: 'VixiBundled' }
+}
 
 const variant = process.env.HERMES_DESKTOP_VARIANT || ''
 if (!['', 'light', 'bundled', 'store'].includes(variant)) {

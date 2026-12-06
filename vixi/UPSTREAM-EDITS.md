@@ -9,7 +9,7 @@ Everything Vixi lives under `vixi/`. This ledger lists every upstream file the f
 | `apps/desktop/vite.config.ts` | Adds `vixiBrand()` to `plugins` (1 import, 1 entry) | Renderer and webapp brand layer: copy, theme, CSS, title (`vixi/desktop/vite-plugin.mjs`) |
 | `apps/desktop/scripts/bundle-electron-main.mjs` | Adds the `vixiBrandEsbuild` plugin to the main/preload bundles | Same copy rules for Electron main-process strings (dialogs, menus, notifications) |
 | `scripts/build/freshness.mjs` | Adds `vixi/desktop` and `vixi/brand` to the desktop and webapp build inputs | The webapp compiles from a mirrored input set; without these it misses the brand layer, and receipts ignore brand changes |
-| `apps/desktop/product-identity.cjs` | Variant names, app id prefix and MSIX org come from `vixi/desktop/identity.cjs` | Packaging identity: Vixi, `dev.tavix.*` |
+| `apps/desktop/product-identity.cjs` | Variant names, app id prefix (`dev.tavix`) and MSIX org (`VixiAI`), inline (the file ships in the app; checked by `vixi/desktop/identity.test.mjs`) | Packaging identity |
 | `apps/desktop/electron-builder.config.cjs` | Release repo, DMG title, publisher display name, deb maintainer, copyright come from `vixi/desktop/identity.cjs` | Same |
 | `scripts/msix-shared.mjs` | `OUT_OF_STORE_PUBLISHER` from `vixi/desktop/identity.cjs` (`VIXI_MSIX_PUBLISHER`) | Must equal the Windows signing certificate subject |
 | `apps/desktop/electron/main.ts` | Dev-only AppUserModelID fallback `dev.tavix.vixi` | Windows notifications in unpackaged dev runs |
