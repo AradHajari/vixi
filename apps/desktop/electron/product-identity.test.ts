@@ -118,9 +118,9 @@ test('nonstable runtime pins userData before the app name can change', async ():
 })
 
 test.each([
-  [undefined, 'Hermes', 'hermes', 'latest', 'canary'],
-  ['bundled', 'Hermes Agent', 'hermes', 'latest', 'canary'],
-  ['light', 'Hermes Light', 'hermes-light', 'light', 'light-canary']
+  [undefined, 'Vixi Dev', 'hermes', 'latest', 'canary'],
+  ['bundled', 'Vixi', 'hermes', 'latest', 'canary'],
+  ['light', 'Vixi Light', 'hermes-light', 'light', 'light-canary']
 ] as const)(
   '%s separates stable, canary and independent commits',
   async (
@@ -287,8 +287,8 @@ test('commit builds cannot claim the official Store package; a canary builds one
   assert.equal(canary.store, true)
   assert.equal(canary.channel, null)
   assert.match(canary.displayName, /Canary$/)
-  assert.equal(canary.storeMsix?.identityName, 'NousResearchInc.HermesAgentCanary')
-  assert.notEqual(canary.storeMsix?.identityName, 'NousResearchInc.HermesAgent')
+  assert.equal(canary.storeMsix?.identityName, 'VixiAI.VixiCanary')
+  assert.notEqual(canary.storeMsix?.identityName, 'VixiAI.Vixi')
   delete process.env.HERMES_PAYLOAD_TAG
   process.env.HERMES_BUILD_COMMIT = 'abcdef1234567890abcdef1234567890abcdef12'
   await assert.rejects(identityForVariant('store'), /Store.*release tags/)
@@ -297,9 +297,9 @@ test('commit builds cannot claim the official Store package; a canary builds one
 test('store carries the Partner Center MSIX identity and no other variant does', async (): Promise<void> => {
   const store: ProductIdentity = await identityForVariant('store')
   assert.deepEqual(store.storeMsix, {
-    identityName: 'NousResearchInc.HermesAgent',
-    publisher: 'CN=EE6D86E4-606F-4E38-B940-AD7248C9D519',
-    publisherDisplayName: 'Nous Research Inc.'
+    identityName: 'VixiAI.Vixi',
+    publisher: 'CN=VIXI-STORE-PUBLISHER-UNSET',
+    publisherDisplayName: 'Vixi AI'
   })
 
   for (const v of [undefined, 'bundled', 'light'] as const) {

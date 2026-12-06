@@ -10,8 +10,8 @@ Everything Vixi lives under `vixi/`. This ledger lists every upstream file the f
 | `apps/desktop/scripts/bundle-electron-main.mjs` | Adds the `vixiBrandEsbuild` plugin to the main/preload bundles | Same copy rules for Electron main-process strings (dialogs, menus, notifications) |
 | `scripts/build/freshness.mjs` | Adds `vixi/desktop` and `vixi/brand` to the desktop and webapp build inputs | The webapp compiles from a mirrored input set; without these it misses the brand layer, and receipts ignore brand changes |
 | `apps/desktop/product-identity.cjs` | Variant names, app id prefix (`dev.tavix`) and MSIX org (`VixiAI`), inline (the file ships in the app; checked by `vixi/desktop/identity.test.mjs`) | Packaging identity |
-| `apps/desktop/electron-builder.config.cjs` | Release repo, DMG title, publisher display name, deb maintainer, copyright come from `vixi/desktop/identity.cjs` | Same |
-| `scripts/msix-shared.mjs` | `OUT_OF_STORE_PUBLISHER` from `vixi/desktop/identity.cjs` (`VIXI_MSIX_PUBLISHER`) | Must equal the Windows signing certificate subject |
+| `apps/desktop/electron-builder.config.cjs` | Release repo, DMG title, publisher display name, deb maintainer, copyright from an inline `vixiIdentity` block (tests copy `apps/desktop` alone) | Same |
+| `scripts/msix-shared.mjs` | `OUT_OF_STORE_PUBLISHER` = `VIXI_MSIX_PUBLISHER` or `CN=Vixi AI`, inline (tests copy `scripts/` alone) | Must equal the Windows signing certificate subject |
 | `scripts/generate_icons.py` | `cmd_write` ends by calling `vixi/brand/tools/build_icons.py` `write_icons(out)` | Every build path (bundle staging `--out`, commit/canary builds, developer runs) regenerates icons from upstream art; this puts Vixi art back over the desktop and web targets |
 | `apps/desktop/electron/main.ts` | Dev-only AppUserModelID fallback `dev.tavix.vixi` | Windows notifications in unpackaged dev runs |
 

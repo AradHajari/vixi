@@ -13,8 +13,11 @@ it('the shipped product identity matches the brand tokens', () => {
   assert.equal(id.cliName, 'hermes') // the CLI keeps upstream's command name (vixi/UPSTREAM-EDITS.md)
 })
 
-it('the build-time identity names Vixi AI', () => {
-  const build = require('./identity.cjs')
-  assert.equal(build.company, tokens.name.company)
-  assert.equal(build.releaseRepo.split('/').length, 2)
+it('the packaging values match the brand tokens', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const config = await readFile(new URL('../../apps/desktop/electron-builder.config.cjs', import.meta.url), 'utf8')
+  assert.match(config, new RegExp(`company: '${tokens.name.company}'`))
+  assert.match(config, new RegExp(`supportEmail: '${tokens.identity.supportEmail}'`))
+  const msix = await readFile(new URL('../../scripts/msix-shared.mjs', import.meta.url), 'utf8')
+  assert.match(msix, new RegExp(`\\|\\| 'CN=${tokens.name.company}'`))
 })
