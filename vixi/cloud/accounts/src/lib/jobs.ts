@@ -13,11 +13,17 @@ export const QUEUES = {
   sync: "instance.sync",
   reconcile: "instance.reconcile",
   backup: "instance.backup",
+  teamSkills: "org.team-skills",
 } as const;
 
 export interface SyncJob {
   userId: string;
   reason: string;
+}
+
+/** Write an organization's team skills to its shared volume (provisioner). */
+export interface TeamSkillsJob {
+  orgId: string;
 }
 
 export interface BackupJob {
@@ -42,6 +48,9 @@ export async function ensureQueues(b: PgBoss): Promise<void> {
   }
   if (!(await b.getQueue(QUEUES.reconcile))) await b.createQueue(QUEUES.reconcile, { policy: "singleton" });
   if (!(await b.getQueue(QUEUES.backup))) await b.createQueue(QUEUES.backup, { policy: "singleton" });
+  if (!(await b.getQueue(QUEUES.teamSkills))) {
+    await b.createQueue(QUEUES.teamSkills, { policy: "key_strict_fifo", retryLimit: 8, retryDelay: 5, retryBackoff: true });
+  }
 }
 
 /** A started pg-boss client for sending (web process). Started once and reused. */
@@ -62,12 +71,22 @@ export async function getBoss(): Promise<PgBoss> {
 }
 
 export type JobSender = (job: SyncJob) => Promise<void>;
+export type TeamSkillsSender = (job: TeamSkillsJob) => Promise<void>;
 
 let senderOverride: JobSender | undefined;
+let teamSkillsOverride: TeamSkillsSender | undefined;
 
 /** Test hook: capture jobs instead of writing them to pg-boss. */
-export function setJobSenderForTests(sender: JobSender | undefined): void {
+export function setJobSenderForTests(sender: JobSender | undefined, teamSkills?: TeamSkillsSender): void {
   senderOverride = sender;
+  teamSkillsOverride = teamSkills;
+}
+
+export async function requestTeamSkillsSync(orgId: string): Promise<void> {
+  if (teamSkillsOverride) return teamSkillsOverride({ orgId });
+  if (senderOverride) return;
+  const b = await getBoss();
+  await b.send(QUEUES.teamSkills, { orgId } satisfies TeamSkillsJob, { singletonKey: orgId });
 }
 
 export async function requestSync(userId: string, reason: string): Promise<void> {

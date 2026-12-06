@@ -1,6 +1,7 @@
 import Docker from "dockerode";
 import type { ContainerSpec } from "./spec";
 import { AGENT_DATA_DIR, LABEL } from "./spec";
+import { tarFiles } from "./tar";
 
 /**
  * The slice of the Docker Engine API the provisioner uses. The interface keeps the convergence
@@ -41,6 +42,11 @@ export interface OneShot {
   binds: string[];
   network?: string;
   labels?: Record<string, string>;
+  /** Replaces the image's entrypoint (the agent image's is its init system). */
+  entrypoint?: string[];
+  user?: string;
+  /** Copied into the container under `/payload` before it starts. */
+  files?: { path: string; content: string }[];
 }
 
 function stateOf(s: string | undefined): "running" | "stopped" {
@@ -173,11 +179,17 @@ export class DockerRuntime implements ContainerRuntime {
     const container = await this.docker.createContainer({
       Image: opts.image,
       Cmd: opts.cmd,
+      ...(opts.entrypoint ? { Entrypoint: opts.entrypoint } : {}),
+      ...(opts.user ? { User: opts.user } : {}),
       Env: Object.entries(opts.env).map(([k, v]) => `${k}=${v}`),
       Labels: opts.labels ?? {},
       HostConfig: { Binds: opts.binds, AutoRemove: false, ...(opts.network ? { NetworkMode: opts.network } : {}) },
     });
     try {
+      if (opts.files) {
+        const tar = tarFiles(opts.files.map((f) => ({ path: `payload/${f.path}`, content: f.content })), ["payload"]);
+        await container.putArchive(tar, { path: "/" });
+      }
       await container.start();
       const result = (await container.wait()) as { StatusCode: number };
       const logs = await container.logs({ stdout: true, stderr: true, follow: false });

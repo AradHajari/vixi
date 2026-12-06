@@ -31,6 +31,11 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
           <Notice kind="error">That sign-in link has expired or was already used. Sign in to continue.</Notice>
         </div>
       ) : null}
+      {params.sso === "failed" ? (
+        <div className="mb-5">
+          <Notice kind="error">Single sign-on didn&apos;t complete. Try again, or ask your team&apos;s admin to check the setup.</Notice>
+        </div>
+      ) : null}
       <SignInForm next={safeNext(params.next)} google={social.google} apple={social.apple} signUpHref={signUpHref(params)} />
     </AuthShell>
   );

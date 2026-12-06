@@ -137,6 +137,18 @@ export const emails = {
       }),
     };
   },
+  invite(to: string, org: string, inviter: string, url: string): Mail {
+    return {
+      to,
+      subject: `${inviter} invited you to ${org} on Vixi AI`,
+      text: `${inviter} invited you to join ${org} on Vixi AI. Your own Vixi stays private; ${org} sets its policy and shares team skills with it.\n\nAccept the invitation:\n\n${url}\n\nThe invitation works for 7 days.`,
+      html: layout({
+        heading: `Join ${org}`,
+        body: `${inviter} invited you to join ${org} on Vixi AI. Your own Vixi stays private; ${org} sets its policy and shares team skills with it. The invitation works for 7 days.`,
+        action: { label: "See the invitation", url },
+      }),
+    };
+  },
 };
 
 /** Send without letting a mail outage break the auth request; failures are logged. */

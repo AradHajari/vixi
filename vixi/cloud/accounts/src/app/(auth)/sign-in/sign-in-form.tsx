@@ -6,7 +6,7 @@ import { continueAfterSignIn, Field, Notice, Spinner } from "@/components/form-b
 import { SocialButtons } from "@/components/social-buttons";
 import { authClient, authErrorMessage } from "@/lib/auth-client";
 
-type Mode = "password" | "code-email" | "code-enter";
+type Mode = "password" | "code-email" | "code-enter" | "sso";
 
 export function SignInForm({ next, google, apple, signUpHref }: { next: string; google: boolean; apple: boolean; signUpHref: string }) {
   const [mode, setMode] = useState<Mode>("password");
@@ -58,6 +58,18 @@ export function SignInForm({ next, google, apple, signUpHref }: { next: string; 
       const { data, error: err } = await authClient.signIn.emailOtp({ email, otp: otp.trim() });
       if (err) {
         setError(authErrorMessage(err));
+        return;
+      }
+      continueAfterSignIn(data, next);
+    });
+  };
+
+  const onSso = (e: FormEvent) => {
+    e.preventDefault();
+    void run(async () => {
+      const { data, error: err } = await authClient.signIn.sso({ email: email.trim(), callbackURL: next, errorCallbackURL: "/sign-in?sso=failed" });
+      if (err) {
+        setError(err.code === "NO_PROVIDER_FOUND" || err.status === 404 ? "Your organization hasn't set up single sign-on for that email." : authErrorMessage(err));
         return;
       }
       continueAfterSignIn(data, next);
@@ -133,6 +145,15 @@ export function SignInForm({ next, google, apple, signUpHref }: { next: string; 
         </form>
       ) : null}
 
+      {mode === "sso" ? (
+        <form onSubmit={onSso} className="grid gap-4" noValidate>
+          <Field label="Work email" type="email" name="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+          <button type="submit" className="btn btn-primary btn-block" disabled={busy || !email}>
+            {busy ? <Spinner label="Continuing" /> : null} Continue with single sign-on
+          </button>
+        </form>
+      ) : null}
+
       <div className="divider">or</div>
 
       <div className="grid gap-3">
@@ -148,6 +169,11 @@ export function SignInForm({ next, google, apple, signUpHref }: { next: string; 
             Sign in with password
           </button>
         )}
+        {mode !== "sso" ? (
+          <button type="button" className="btn btn-secondary btn-block" onClick={() => setMode("sso")}>
+            Sign in with single sign-on
+          </button>
+        ) : null}
         <SocialButtons google={google} apple={apple} callbackURL={next} disabled={busy} onError={setError} />
       </div>
 

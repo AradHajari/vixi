@@ -34,6 +34,7 @@ const NAV = [
   { href: "/", label: "Home" },
   { href: "/account", label: "Account" },
   { href: "/billing", label: "Billing" },
+  { href: "/org", label: "Team" },
   { href: "/connections", label: "Apps" },
   { href: "/devices", label: "Devices" },
   { href: "/links", label: "Shared links" },

@@ -20,7 +20,8 @@ LABEL org.opencontainers.image.title="Vixi agent" \
 USER root
 COPY --chown=root:root vixi/plugins/vixi_cloud/__init__.py vixi/plugins/vixi_cloud/auth.py \
      vixi/plugins/vixi_cloud/push.py vixi/plugins/vixi_cloud/plugin.yaml /opt/vixi/plugins/vixi-cloud/
-COPY --chown=root:root vixi/cloud/images/agent/SOUL.md vixi/cloud/images/agent/configure.py /opt/vixi/
+COPY --chown=root:root vixi/cloud/images/agent/SOUL.md vixi/cloud/images/agent/configure.py \
+     vixi/cloud/images/agent/policy.py /opt/vixi/
 COPY --chown=root:root --chmod=0755 vixi/cloud/images/agent/03-vixi-cloud /etc/cont-init.d/03-vixi-cloud
 
 # Fail the build if the plugin does not import against this upstream version.
