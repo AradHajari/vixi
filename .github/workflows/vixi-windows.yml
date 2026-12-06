@@ -39,6 +39,7 @@ concurrency:
 jobs:
   build:
     name: bundled ${{ matrix.label }}
+    if: ${{ !contains(github.event.head_commit.message, '[nsis-probe]') }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 240
     strategy:
@@ -158,3 +159,56 @@ jobs:
           path: ${{ runner.temp }}/smoke
           if-no-files-found: warn
           retention-days: 14
+
+  # A push whose head commit says [nsis-probe] skips the ~50-minute build and runs the NSIS
+  # wrapper and the install/uninstall half of the smoke on a stand-in app in a few minutes.
+  nsis-probe:
+    name: NSIS probe (stand-in app)
+    if: contains(github.event.head_commit.message, '[nsis-probe]')
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      ELECTRON_BUILDER_CACHE: ${{ github.workspace }}/.cache/electron-builder
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-pm
+        with:
+          toolchain: node
+          save-tools-cache: 'false'
+          save-node-cache: 'false'
+
+      - name: Install the desktop packaging dependencies
+        shell: bash
+        run: pnpm install --frozen-lockfile --filter "./apps/desktop..." --ignore-scripts
+
+      - name: Stage a stand-in packaged app
+        shell: bash
+        run: |
+          mkdir -p apps/desktop/release/win-unpacked/resources
+          cp /c/Windows/System32/notepad.exe apps/desktop/release/win-unpacked/Vixi.exe
+
+      - name: Wrap it in an NSIS installer
+        id: nsis-default
+        continue-on-error: true
+        shell: bash
+        env:
+          DEBUG: electron-builder
+        run: node vixi/desktop/windows/nsis.mjs --version 0.23.6 --arch x64
+
+      - name: Wrap it with the legacy NSIS toolset
+        if: steps.nsis-default.outcome == 'failure'
+        shell: bash
+        env:
+          DEBUG: electron-builder
+        run: node vixi/desktop/windows/nsis.mjs --version 0.23.6 --arch x64 -- -c.toolsets.nsis=0.0.0
+
+      - name: Install and uninstall it
+        shell: powershell
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File vixi/desktop/windows/smoke-nsis.ps1 `
+            -Installer (Resolve-Path apps/desktop/release/Vixi-0.23.6-win-x64.exe).Path -Version 0.23.6 `
+            -Out "$env:RUNNER_TEMP/smoke" -SkipLaunch
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

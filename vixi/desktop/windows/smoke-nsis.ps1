@@ -5,7 +5,9 @@ param(
     [Parameter(Mandatory=$true)][string]$Installer,
     [Parameter(Mandatory=$true)][string]$Version,
     [Parameter(Mandatory=$true)][string]$Out,
-    [int]$ReadySeconds = 600
+    [int]$ReadySeconds = 600,
+    # Install, identity and uninstall checks only (for a stand-in app that cannot boot a gateway).
+    [switch]$SkipLaunch
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
@@ -61,6 +63,7 @@ try {
         InternalName = $info.InternalName; OriginalFilename = $info.OriginalFilename; LegalCopyright = $info.LegalCopyright
         LegalTrademarks = $info.LegalTrademarks }
     foreach ($field in $evidence.versionResource.GetEnumerator()) { Assert-Branded $field.Key ([string]$field.Value) }
+    if ($SkipLaunch) { return }
     if ($info.ProductName -cne 'Vixi') { throw "ProductName is '$($info.ProductName)'" }
     if (-not ([string]$info.ProductVersion).StartsWith($Version)) { throw "ProductVersion is '$($info.ProductVersion)'" }
 

@@ -2,7 +2,7 @@
 // (win-unpacked, the same tree its MSIX holds) in an NSIS installer. Upstream ships MSIX only,
 // which Windows refuses to install unsigned; an unsigned NSIS installer still installs.
 //
-//   node vixi/desktop/windows/nsis.mjs --version 0.23.6 --arch x64
+//   node vixi/desktop/windows/nsis.mjs --version 0.23.6 --arch x64 [-- <electron-builder args>]
 //
 // Runs after scripts/bundles/desktop.py on the same checkout, with the release identity that build
 // used (HERMES_PAYLOAD_TAG=v<version>, no commit suffix), so the installer names the app "Vixi".
@@ -16,7 +16,9 @@ import { builderNodeOptions } from '../../../apps/desktop/scripts/run-electron-b
 const source = path.resolve(import.meta.dirname, '../../..')
 const app = path.join(source, 'apps/desktop')
 
-const { values } = parseArgs({ options: { version: { type: 'string' }, arch: { type: 'string' } } })
+const { values, positionals } = parseArgs({
+  options: { version: { type: 'string' }, arch: { type: 'string' } }, allowPositionals: true
+})
 const { version, arch } = values
 if (!version || !/^\d+\.\d+\.\d+$/.test(version)) throw new Error('--version X.Y.Z is required')
 if (arch !== 'x64' && arch !== 'arm64') throw new Error('--arch must be x64 or arm64')
@@ -41,6 +43,15 @@ for (const name of Object.keys(env)) if (name.startsWith('AZURE_')) delete env[n
 const result = spawnSync(process.execPath, [path.join(builder, bin),
   '--prepackaged', unpacked, '--win', 'nsis', `--${arch}`,
   '--config', 'electron-builder.config.cjs', '--publish', 'never',
-  `-c.extraMetadata.version=${version}`], { cwd: app, stdio: 'inherit', env })
+  `-c.extraMetadata.version=${version}`,
+  // The uninstall entry's help/info links default to package.json's repository (upstream's).
+  '-c.extraMetadata.homepage=https://tavix.dev',
+  ...positionals], { cwd: app, stdio: 'inherit', env })
 if (result.error) throw result.error
+// NSIS cannot embed more than 2 GiB; show how close the app archive comes.
+for (const name of fs.readdirSync(path.join(app, 'release'))) {
+  if (/\.(?:7z|exe)$/.test(name)) {
+    console.log(`nsis: ${name} ${(fs.statSync(path.join(app, 'release', name)).size / 2 ** 20).toFixed(1)} MiB`)
+  }
+}
 process.exitCode = result.status ?? 1
