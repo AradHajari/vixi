@@ -672,7 +672,6 @@ export const ruRedesign: RedesignOverlay = {
   },
   onboarding: {
     headerTitle: 'Настроим для вас агента',
-    featuredPitch: 'Войдите в аккаунт Vixi, чтобы пользоваться моделями Vixi',
     apiKeyOptions: {
       local: {
         description:

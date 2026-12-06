@@ -13,6 +13,46 @@ Everything Vixi lives under `vixi/`. This ledger lists every upstream file the f
 | `apps/desktop/electron-builder.config.cjs` | Release repo, DMG title, publisher display name, deb maintainer, copyright come from `vixi/desktop/identity.cjs` | Same |
 | `scripts/msix-shared.mjs` | `OUT_OF_STORE_PUBLISHER` from `vixi/desktop/identity.cjs` (`VIXI_MSIX_PUBLISHER`) | Must equal the Windows signing certificate subject |
 | `apps/desktop/electron/main.ts` | Dev-only AppUserModelID fallback `dev.tavix.vixi` | Windows notifications in unpackaged dev runs |
+| `apps/desktop/tsconfig.json`, `apps/desktop/vite.config.ts` | `@vixi/services` path alias to `vixi/desktop/services.ts` | One hosts/switches module shared by the renderer, the brand transform and its tests |
+| `providers/__init__.py` | `_bundled_plugin_dirs()` also scans `vixi/plugins/model_providers/` | Discovers the `vixi` model provider without moving it into the upstream plugin tree |
+| `hermes_cli/web_server.py` | Mounts the `vixi` provider's `web_router()` (`/api/vixi/*`) after the OAuth routes | Account and Vixi Cloud data for the desktop; the OIDC grant stays in the backend |
+| `hermes_cli/models_catalog_static.py` | `picker_after: "^"` puts a plugin row first | Vixi leads the model/provider pickers; Nous Portal stays an ordinary row |
+| `hermes_cli/config_defaults.py` | `nous.guest` defaults to `false`; `telemetry.shared_metrics.endpoint` defaults to `""` | No Nous free tier; no default telemetry ingest |
+| `hermes_cli/observability/shared_metrics_send_config.py` | `DEFAULT_ENDPOINT = ""`; nothing is sent without a configured endpoint | Same: telemetry never goes to Nous |
+| `apps/shared/src/hermes-cloud.ts` | Adds `.agents.tavix.dev` to the cloud host suffixes | Vixi Cloud agents are cloud connections |
+| `apps/desktop/src/app/settings/index.tsx` | The `billing` slot renders `VixiAccountSettings`; billing/subscription reads removed, `canViewPlans = false` | Settings → Vixi Account; upstream's billing code stays in tree, unrouted |
+| `apps/desktop/src/app/settings/usage/index.tsx` | Billing link is `VIXI_LINKS.billing`, no Nous billing read | Plans live on app.tavix.dev |
+| `apps/desktop/src/app/settings/gateway-settings.tsx` | Cloud mode renders `VixiCloudPanel`; the Nous Cloud panel and its status read sit behind `VIXI_SWITCHES.nousCloud` | Vixi Cloud replaces Nous Cloud (desktop and webapp) |
+| `apps/desktop/src/lib/hermes-cloud-agents.ts` | `transferAvailable()` requires `VIXI_SWITCHES.nousCloud` | Hides Backup → Cloud (a Nous Cloud transfer) |
+| `apps/desktop/src/components/onboarding/index.tsx` | `FEATURED_ID` is `vixi`; `NOUS_FALLBACK` replaced by a Vixi fallback | Onboarding features the Vixi account |
+| `apps/desktop/src/components/onboarding/providers.tsx` | `PROVIDER_ORDER` leads with `vixi`, `nous` last; rows use `ProviderLogo` | Never feature Nous; only Vixi shows Vixi art |
+| `apps/desktop/src/lib/model-status-label.ts` | `vixi: 'Vixi'` display name | Provider rows and the model pill |
+| `apps/desktop/src/app/settings/constants.ts` | `VIXI_` provider group first; `NOUS_` moved to priority 20 with a neutral description | Demote Nous to an ordinary provider |
+| `apps/desktop/src/i18n/{en,de,es,fr,ja,ru,zh}_onboarding.ts`, `ar_boot.ts`, `zh-hant_boot.ts`; `redesign/ru.ts` | `featuredPitch` reworded to the Vixi pitch; the redesign ru overlay drops its own pitch so the base one shows | The featured row's pitch, in every locale that has its own |
+| `apps/desktop/src/app/shell/terms-butterbar.tsx` | Shown only with `VIXI_SWITCHES.nousFreeTier` | Nous terms notice belongs to the Nous free tier |
+| `apps/desktop/src/app/capabilities/connectors/{derive.ts,data/queries.ts,hosted-notice.tsx}` | Hosted phase `unavailable`, hosted reads disabled, notice hidden unless `VIXI_SWITCHES.nousConnectors` | Nous hosted connectors off; MCP and local connectors untouched |
+| `apps/desktop/src/app/settings/toolset-config-panel.tsx` | Drops `requires_nous_auth` / `managed_nous_feature` backends unless `VIXI_SWITCHES.nousBilling` | No Tool Gateway "Nous subscription" rows or copy |
+| `apps/desktop/src/components/error-boundary.tsx`, `components/assistant-ui/thread/assistant-message.tsx`, `app/update-error-report.tsx` | "Send diagnostics" behind `VIXI_SWITCHES.nousDiagnosticsUpload` | The upload goes to Nous; open logs / copy stay |
+| `apps/desktop/src/store/shared-metrics.ts`, `app/settings/config-settings.tsx` | Offer pending and the Settings switch require `VIXI_SWITCHES.nousTelemetry` | No usage-stats consent strip, card, dialog or switch |
+| `apps/desktop/src/components/boot-failure-overlay.tsx` | Cloud-down "check status" opens `VIXI_LINKS.status` | Vixi status page |
+| `apps/desktop/src/app/pet-generate/components/generate-unavailable.tsx` | Drops the Nous Portal key link | Nous Portal is named only as a provider row |
+
+## New files inside upstream trees
+
+Fresh Vixi code that has to sit where upstream tooling (Tailwind, oxlint, vitest, pytest) reaches it. No upstream file conflicts with them.
+
+- `apps/desktop/src/vixi/` — Vixi Account page, Vixi Cloud panel, provider logo, `/api/vixi` client, copy, tests, `testing.ts`
+- `tests/vixi/` — pytest for the `vixi` provider against a fake issuer and API
+
+## Upstream tests changed
+
+Only tests asserting replaced Nous behaviour.
+
+- `tests/conftest.py` — autouse `_upstream_nous_guest_default`: upstream tests run with `nous.guest: true` (their default); `tests/vixi/` keeps Vixi's
+- `tests/hermes_cli/test_shared_metrics_send_config.py` — no default endpoint; consent without an endpoint sends nothing
+- `tests/hermes_cli/serve_handler_ledger.json` — regenerated for the `/api/vixi/*` routes
+- `apps/desktop/src/components/onboarding/index.test.tsx` — Vixi featured, Nous Portal behind "Other providers"
+- `apps/desktop/src/app/agent-settings/viewed-agent-owner.test.tsx`, `app/capabilities/connectors/{data/queries-rules,hosted-notice}.test.tsx`, `app/discovery/usage-stats-offer.test.tsx`, `app/settings/{gateway-settings,toolset-config-panel}.test.tsx`, `app/updates-overlay.report.test.tsx`, `components/assistant-ui/connector-directory-card.test.tsx`, `components/shared-metrics/{consent-dialog,consent-strip}.test.tsx` — one `vi.mock('@vixi/services', …nousServicesOn(await real()))` line so they keep covering upstream's switched-off Nous surface
 
 ## Replaced assets
 
@@ -26,4 +66,4 @@ Same file names, Vixi art. Regenerate with `scripts/run-in-hermes-env python vix
 
 ## Known upstream identifiers kept on purpose
 
-These are internal names, not user-facing copy: `HERMES_*` env vars, the `~/.hermes` home, `window.hermesDesktop`, `@hermes/*` packages, the `hermes` CLI, `localStorage` keys, and the `X-Hermes-Session-Token` header. Renaming any of them would break every upstream merge and users' existing data, and users never see them.
+Nous Portal stays an ordinary third-party provider (provider id `nous`, display name "Nous Portal" under Other providers) and the plugin catalog origin is unchanged. These are internal names, not user-facing copy: `HERMES_*` env vars, the `~/.hermes` home, `window.hermesDesktop`, `@hermes/*` packages, the `hermes` CLI, `localStorage` keys, and the `X-Hermes-Session-Token` header. Renaming any of them would break every upstream merge and users' existing data, and users never see them.
