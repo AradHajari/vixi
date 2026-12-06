@@ -12,3 +12,4 @@ coverage/
 *.mobileprovision
 android/keystore.properties
 !package-lock.json
+build/

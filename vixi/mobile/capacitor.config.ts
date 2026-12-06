@@ -25,10 +25,9 @@ const config: CapacitorConfig = {
     iosScheme: 'capacitor',
   },
   ios: {
-    // ShellViewController keeps the WebView inside the safe area, so no automatic insets.
+    // App.swift keeps the WebView inside the safe area, so no automatic insets.
     contentInset: 'never',
     limitsNavigationsToAppBoundDomains: false,
-    scheme: 'Vixi',
   },
   android: {
     allowMixedContent: false,
@@ -37,10 +36,11 @@ const config: CapacitorConfig = {
   },
   plugins: {
     SplashScreen: {
-      launchShowDuration: 3000,
-      launchAutoHide: false,
-      launchFadeOutDuration: 250,
-      backgroundColor: '#0B0B10',
+      // The OS launch screen already shows the mark; the bootstrap paints on the same paper
+      // colour right after, so no extra plugin splash (it would sit inside the safe area and jump).
+      launchShowDuration: 0,
+      launchAutoHide: true,
+      launchFadeOutDuration: 0,
       showSpinner: false,
       splashFullScreen: false,
       splashImmersive: false,
