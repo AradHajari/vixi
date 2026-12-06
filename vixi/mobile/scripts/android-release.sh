@@ -4,7 +4,8 @@
 # Signing: android/keystore.properties (storeFile, storePassword, keyAlias, keyPassword; storeFile
 # relative to android/) or VIXI_ANDROID_KEYSTORE, VIXI_ANDROID_KEYSTORE_PASSWORD,
 # VIXI_ANDROID_KEY_ALIAS, VIXI_ANDROID_KEY_PASSWORD. Without either the outputs are unsigned.
-# Optional: VIXI_ENV (production), VIXI_BUILD_NUMBER (versionCode, default 1), JAVA_HOME (JDK 21).
+# Optional: VIXI_ENV (production), VIXI_BUILD_NUMBER (versionCode, default 1), VIXI_VERSION_NAME
+# (versionName, default 0.1.0), JAVA_HOME (JDK 21). CI: .github/workflows/vixi-android.yml.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

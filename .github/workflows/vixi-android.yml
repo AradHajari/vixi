@@ -1,0 +1,154 @@
+# Vixi: the Android app (vixi/mobile, Capacitor) as a signed release APK on a GitHub-hosted runner.
+#
+# Signing comes from repository secrets: VIXI_ANDROID_KEYSTORE_BASE64 (a PKCS12 keystore, base64),
+# VIXI_ANDROID_KEYSTORE_PASSWORD, VIXI_ANDROID_KEY_ALIAS, VIXI_ANDROID_KEY_PASSWORD. Its
+# certificate's SHA-256 is ANDROID_CERT_SHA256 in vixi/CONTRACT.md (App Links). Push (FCM) is built
+# in only when the VIXI_ANDROID_GOOGLE_SERVICES_JSON secret holds a google-services.json; without
+# it the app reports push as unavailable (vixi/mobile/README.md).
+#
+# The APK is checked (apksigner, the expected certificate, package and label, no upstream names
+# in its resources or web bundle) and kept as a run artifact; publish: true also uploads it to the
+# v<version> release as Vixi-android.apk.
+name: Vixi Android
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: App version X.Y.Z (versionName, and the v<version> release)
+        default: 0.23.6
+        type: string
+      publish:
+        description: Upload Vixi-android.apk to this repository's v<version> release
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vixi-android-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VIXI_VERSION: ${{ inputs.version }}
+  # vixi/CONTRACT.md, ANDROID_CERT_SHA256.
+  EXPECTED_CERT_SHA256: A7:B7:CF:4B:E4:82:95:22:C9:BE:3D:0A:CA:69:1D:2F:A5:96:F2:00:00:FE:6D:8C:D0:12:63:10:03:49:C6:AE
+
+jobs:
+  build:
+    name: release APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: vixi/mobile
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # 7.0.0
+        with:
+          node-version: 24
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: Check the web layer
+        run: |
+          npm run typecheck
+          npm test
+
+      - name: Signing material
+        env:
+          KEYSTORE_BASE64: ${{ secrets.VIXI_ANDROID_KEYSTORE_BASE64 }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.VIXI_ANDROID_GOOGLE_SERVICES_JSON }}
+        run: |
+          set -euo pipefail
+          [ -n "$KEYSTORE_BASE64" ] || { echo "::error::VIXI_ANDROID_KEYSTORE_BASE64 is not set"; exit 1; }
+          umask 077
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/vixi-release.p12"
+          echo "VIXI_ANDROID_KEYSTORE=$RUNNER_TEMP/vixi-release.p12" >> "$GITHUB_ENV"
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            printf '%s' "$GOOGLE_SERVICES_JSON" > android/app/google-services.json
+            echo "push: FCM (google-services.json from secrets)"
+          else
+            echo "::warning::VIXI_ANDROID_GOOGLE_SERVICES_JSON is not set: this APK is built without push notifications"
+          fi
+
+      - name: Build
+        env:
+          VIXI_ENV: production
+          VIXI_BUILD_NUMBER: ${{ github.run_number }}
+          VIXI_VERSION_NAME: ${{ inputs.version }}
+          VIXI_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.VIXI_ANDROID_KEYSTORE_PASSWORD }}
+          VIXI_ANDROID_KEY_ALIAS: ${{ secrets.VIXI_ANDROID_KEY_ALIAS }}
+          VIXI_ANDROID_KEY_PASSWORD: ${{ secrets.VIXI_ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          npm run build
+          npx cap sync android
+          (cd android && ./gradlew --no-daemon --stacktrace assembleRelease)
+          rm -f "$VIXI_ANDROID_KEYSTORE"
+          mkdir -p dist-apk
+          cp android/app/build/outputs/apk/release/app-release.apk dist-apk/Vixi-android.apk
+          ls -la dist-apk
+
+      - name: Verify
+        run: |
+          set -euo pipefail
+          apk=dist-apk/Vixi-android.apk
+          bt="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)"
+          echo "build-tools: $bt"
+          "$bt/apksigner" verify --verbose --print-certs "$apk" | tee "$RUNNER_TEMP/certs.txt"
+          cert="$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/certs.txt" | tr 'a-f' 'A-F' | sed 's/../&:/g; s/:$//')"
+          [ "$cert" = "$EXPECTED_CERT_SHA256" ] || { echo "::error::signed with $cert, expected $EXPECTED_CERT_SHA256"; exit 1; }
+          "$bt/aapt" dump badging "$apk" | tee "$RUNNER_TEMP/badging.txt" | grep -E "^package:|^application-label:|^sdkVersion|^targetSdkVersion"
+          grep -q "^package: name='dev.tavix.vixi'" "$RUNNER_TEMP/badging.txt"
+          grep -q "versionName='$VIXI_VERSION'" "$RUNNER_TEMP/badging.txt"
+          grep -q "^application-label:'Vixi'" "$RUNNER_TEMP/badging.txt"
+          # No upstream product names in what users can see: string resources and the bundled web app.
+          "$bt/aapt2" dump strings "$apk" > "$RUNNER_TEMP/strings.txt" 2>/dev/null || "$bt/aapt" dump strings "$apk" > "$RUNNER_TEMP/strings.txt"
+          unzip -q -o "$apk" 'assets/*' -d "$RUNNER_TEMP/apk-assets"
+          if grep -nE 'Hermes|Nous' "$RUNNER_TEMP/strings.txt"; then echo "::error::upstream names in string resources"; exit 1; fi
+          if grep -rlE 'Hermes|Nous' "$RUNNER_TEMP/apk-assets"; then echo "::error::upstream names in the bundled web app"; exit 1; fi
+          echo "APK OK: $(stat -c %s "$apk") bytes, sha256 $(sha256sum "$apk" | cut -d' ' -f1)"
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: vixi-${{ inputs.version }}-android
+          path: vixi/mobile/dist-apk/Vixi-android.apk
+          retention-days: 14
+          if-no-files-found: error
+
+  publish:
+    name: upload to the v${{ inputs.version }} release
+    needs: [build]
+    if: inputs.publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: vixi-${{ inputs.version }}-android
+          path: dist
+
+      - name: Upload the APK to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="v$VIXI_VERSION"
+          cd dist
+          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --draft --target "$GITHUB_SHA" \
+              --title "Vixi $VIXI_VERSION" --notes "Vixi $VIXI_VERSION" \
+              || gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null
+          fi
+          gh release upload "$tag" --repo "$GITHUB_REPOSITORY" --clobber -- Vixi-android.apk
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json url,isDraft,assets \
+            --jq '{url, isDraft, assets: [.assets[] | select(.name == "Vixi-android.apk") | {name, size}]}'

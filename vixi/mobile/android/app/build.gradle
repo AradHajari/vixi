@@ -23,7 +23,7 @@ android {
         applicationId "dev.tavix.vixi"
         minSdkVersion rootProject.ext.minSdkVersion
         versionCode Integer.parseInt(System.getenv('VIXI_BUILD_NUMBER') ?: '1')
-        versionName "0.1.0"
+        versionName System.getenv('VIXI_VERSION_NAME') ?: "0.1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
