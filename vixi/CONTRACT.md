@@ -14,6 +14,22 @@ Every Vixi piece builds against this file. If you change an interface, change it
 
 Local dev uses `*.localhost` over **https on port 8443** (http on 8080 redirects): `https://app.localhost:8443`, `https://models.localhost:8443/v1`, `https://<slug>.agents.localhost:8443`. The certificate comes from a private dev CA (`vixi/cloud/deploy/scripts/dev-ca.sh`) that agent containers trust, because upstream's OIDC provider refuses plain-http issuers that are not loopback.
 
+### Paths the products link to on `tavix.dev`
+
+Every link the apps, CLI, agent and installers ship to `tavix.dev` must be a site route; `node --test vixi/links` checks it.
+
+| Path | What |
+|---|---|
+| `/docs`, `/docs/<guide>` | The site's own guides (`getting-started`, `desktop`, `mobile`, `cloud`, `self-host`, `privacy-security`) |
+| `/docs/<upstream path>` | Reference docs rendered from `website/docs` (every path upstream's docs had, e.g. `/docs/user-guide/messaging/telegram`); `/docs/llms.txt` |
+| `/install.sh`, `/install.ps1`, `/install.cmd` | The Vixi CLI installers (upstream's, repointed at the Vixi repository) |
+| `/status`, `/privacy`, `/terms`, `/support` | Status, legal, support |
+| `/downloads`, `/download/{mac,windows,linux,ios,android}` | Downloads (direct asset links need the release version: `Vixi-<version>-mac-arm64.dmg`, `Vixi-<version>-linux-{x86_64,arm64}.AppImage`) |
+
+### Releases
+
+Vixi's source and releases are `github.com/AradHajari/vixi` (issues, releases, `git clone`). Source updates (`hermes update`, `hermes_cli/source_releases.py`) resolve stable from that repository's latest GitHub release and `main` from its branch. There is no channel feed (upstream's R2 records) yet: other channels report that none is published.
+
 ## Identity
 
 - `app.tavix.dev` is a standard OIDC provider (authorization code + PKCE). The issuer URL is published at `/.well-known/openid-configuration`.
