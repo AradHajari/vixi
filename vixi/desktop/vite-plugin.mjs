@@ -12,7 +12,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { DROPPED, OVERRIDES, PUBLIC_OVERRIDES } from './assets.mjs'
-import { isBrandedSource, rebrandColours, rebrandSource, rebrandText } from './brand-transform.mjs'
+import { ELECTRON_MAIN_RULE_GROUPS, isBrandedSource, rebrandColours, rebrandSource, rebrandText } from './brand-transform.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const posix = p => p.replaceAll('\\', '/')
@@ -159,7 +159,7 @@ export function vixiBrand({ appDir }) {
   }
 }
 
-/** esbuild plugin for the Electron main/preload bundles: same copy rules. */
+/** esbuild plugin for the Electron main/preload bundles: same copy rules, plus the log tag. */
 export function vixiBrandEsbuild({ appDir }) {
   return {
     name: 'vixi-brand',
@@ -169,7 +169,7 @@ export function vixiBrandEsbuild({ appDir }) {
         if (!isBrandedSource(args.path)) return undefined
         const { readFile } = await import('node:fs/promises')
         const code = await readFile(args.path, 'utf8')
-        const branded = rebrandSource(code, args.path, appDir)
+        const branded = rebrandSource(code, args.path, appDir, ELECTRON_MAIN_RULE_GROUPS)
         if (branded === null) return undefined
         return { contents: branded, loader: args.path.endsWith('x') ? 'tsx' : 'ts' }
       })
