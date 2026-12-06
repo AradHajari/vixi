@@ -2,7 +2,9 @@
   "_comment": [
     "Shared expectations for vixi/brand/copy-rules.json, checked by vixi/desktop/brand-transform.test.mjs and",
     "tests/vixi_brand/test_brand_rules.py. 'renamed' and 'kept' hold for both layers (groups scoped 'all');",
-    "'renderer', 'tui' and 'python' hold for that layer only (its scoped groups; the terminal UI also applies the renderer's)."
+    "'renderer', 'tui' and 'python' hold for that layer only (its scoped groups; the terminal UI also applies the renderer's).",
+    "'logs' holds for log text (the 'logs' groups): Python log lines (vixi/backend/logs.py) and the Electron main bundle;",
+    "its 'python' part for Python log lines only (the renderer's Nous rules run first in Electron main)."
   ],
   "renamed": [
     ["Welcome to Hermes", "Welcome to Vixi"],
@@ -87,5 +89,39 @@
     ],
     "kept": ["Nous Portal", "Nous Research", "Sign in to Nous Portal first", "Nous Research Hermes 3 & 4 models",
              "the hermes_cli package", "s6-setuidgid hermes", "/opt/hermes/bin/hermes", "hermes"]
+  },
+  "logs": {
+    "_comment": "Log lines people read: the product, the line tag. Logger names, paths, env vars and config values stay.",
+    "renamed": [
+      ["Starting Hermes Gateway...", "Starting Vixi Gateway..."],
+      ["Another Hermes home's gateway owns this host (PID 38690 (no bound port; profiles: default)); starting this home's gateway beside it.",
+       "Another Vixi home's gateway owns this host (PID 38690 (no bound port; profiles: default)); starting this home's gateway beside it."],
+      ["[hermes] install stamp: 583f49beb1c3 (main) from ci", "[vixi] install stamp: 583f49beb1c3 (main) from ci"],
+      ["2026-09-28 13:18:46,062 [hermes] [backend] Vixi gateway is ready", "2026-09-28 13:18:46,062 [vixi] [backend] Vixi gateway is ready"],
+      ["[hermes] another Hermes Desktop instance holds the single-instance lock; exiting",
+       "[vixi] another Vixi instance holds the single-instance lock; exiting"],
+      ["Restart with `hermes gateway restart`", "Restart with `vixi gateway restart`"]
+    ],
+    "kept": [
+      "[tool.hermes] update-startup-files", "platform_toolsets:\n  telegram: [hermes]\n", "[hermes]",
+      "Using HERMES_HOME=/Users/x/.hermes", "/Applications/Hermes.app/Contents/MacOS/Hermes",
+      "Mounted plugin API routes: /api/plugins/hermes-achievements/", "hermes_cli.main: Checkout changed",
+      "python -m hermes_cli.main gateway run", "HERMES_BACKEND_READY port=58383", "X-Hermes-Session-Token",
+      "Hermes 4 405B"
+    ],
+    "python": {
+      "_comment": "A bare Nous in a Python log line is the provider: Nous Portal.",
+      "renamed": [
+        ["No Nous credentials for catalog", "No Nous Portal credentials for catalog"],
+        ["Auxiliary Nous: runtime JWT refresh failed; checking stored auth.json token.",
+         "Auxiliary Nous Portal: runtime JWT refresh failed; checking stored auth.json token."],
+        ["Nous rate limit recorded (resets in 5m) — switched to fallback", "Nous Portal rate limit recorded (resets in 5m) — switched to fallback"],
+        ["Auxiliary client unavailable: no Nous authentication found (run: hermes auth).",
+         "Auxiliary client unavailable: no Nous Portal authentication found (run: vixi auth)."]
+      ],
+      "kept": ["Auxiliary client: Nous Portal", "skipping Nous Portal (rate-limited)", "Nous Research Hermes 3 & 4 models",
+               "NousResearch/hermes-agent", "provider=nous", "Plugin 'openrouter' registered image_gen provider: nous",
+               "NOUS_API_KEY", "https://inference-api.nousresearch.com/v1"]
+    }
   }
 }

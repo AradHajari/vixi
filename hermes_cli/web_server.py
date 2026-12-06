@@ -1356,11 +1356,11 @@ def _on_server_started(
     if headless:
         # Auth-gated JSON-RPC/WS only — announce the bind, not a URL. flush:
         # a piped stdout otherwise surfaces this minutes after the sentinel.
-        print(f"  Hermes backend listening on {host}:{actual_port}", flush=True)
+        print(f"  Vixi backend listening on {host}:{actual_port}", flush=True)
     else:
         from hermes_cli.url_utils import format_url_host
 
-        print(f"  Hermes Web UI → http://{format_url_host(host)}:{actual_port}")
+        print(f"  Vixi Web UI → http://{format_url_host(host)}:{actual_port}")
     from hermes_cli.subcommands.dashboard import print_deprecation_notice  # after the sentinel: it stays line 1
     print_deprecation_notice(headless=headless, isolated=isolated)
     _maybe_open_browser(host, actual_port, open_browser, initial_profile)

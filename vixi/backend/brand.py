@@ -19,7 +19,7 @@ from __future__ import annotations
 import json
 import re
 from collections.abc import Callable, Mapping
-from functools import lru_cache, wraps
+from functools import cache, lru_cache, wraps
 from pathlib import Path
 from typing import Any, TypeVar
 
@@ -33,8 +33,8 @@ DESKTOP_SCHEME = "vixi"
 
 # JavaScript's \w and \b are ASCII; re.ASCII makes Python agree with the renderer.
 _FLAGS = re.ASCII
-# Fast path: text with none of these is never changed (lowercase "hermes" for command examples).
-_QUICK = re.compile("Hermes|Nous Research|nousresearch|hermes")
+# Fast path: text with none of these is never changed (lowercase "hermes" for command examples and the log tag).
+_QUICK = re.compile("Hermes|Nous|hermes")
 # One row of a box drawn with "│" borders (setup banners): a shorter name must not pull the border in.
 _BOX_ROW = re.compile(r"^(\s*│)(.*?)(\s*│\s*)$")
 # Keyword arguments of print/prompt helpers that carry prose (never ``default=``: that is a value).
@@ -48,11 +48,17 @@ def _rule_set() -> dict[str, Any]:
     return json.loads(RULES_FILE.read_text(encoding="utf-8"))
 
 
-@lru_cache(maxsize=1)
-def _rules() -> tuple[tuple[re.Pattern[str], str], ...]:
-    """The groups scoped ``all`` and ``python``, in file order (the ``renderer`` groups reword Nous's account
-    copy in the app; the Python side still names Nous Portal as a third-party provider)."""
-    pairs = [rule for group in _rule_set()["groups"] if group["scope"] in ("all", "python") for rule in group["rules"]]
+# The groups Python copy applies, and the ones log text adds (vixi/backend/logs.py): the ``[hermes]`` line
+# tag, and a bare "Nous" (the provider) said as "Nous Portal".
+PYTHON_SCOPES = ("all", "python")
+LOG_SCOPES = ("all", "python", "logs")
+
+
+@cache
+def _rules(scopes: tuple[str, ...] = PYTHON_SCOPES) -> tuple[tuple[re.Pattern[str], str], ...]:
+    """The groups with one of *scopes*, in file order (the ``renderer`` groups reword Nous's account copy in
+    the app; the Python side still names Nous Portal as a third-party provider)."""
+    pairs = [rule for group in _rule_set()["groups"] if group["scope"] in scopes for rule in group["rules"]]
     return tuple((re.compile(pattern, _FLAGS), replacement) for pattern, replacement in pairs)
 
 
@@ -61,12 +67,12 @@ def _kept_literals() -> frozenset[str]:
     return frozenset(_rule_set()["kept_literals"]["values"])
 
 
-def rebrand_text(text: str) -> str:
+def rebrand_text(text: str, scopes: tuple[str, ...] = PYTHON_SCOPES) -> str:
     """Apply the brand rules to one piece of user-visible text (a whole kept literal stays as it is)."""
     if not isinstance(text, str) or not _QUICK.search(text) or text in _kept_literals():
         return text
     original = text
-    for pattern, replacement in _rules():
+    for pattern, replacement in _rules(scopes):
         # Replacements are literals: no backreference syntax on either side of the shared rules.
         text = pattern.sub(lambda _m, r=replacement: r, text)
     if "\n" not in original and len(text) < len(original) and _BOX_ROW.match(original):

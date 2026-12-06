@@ -1075,3 +1075,11 @@ def _read_logging_config():
     except Exception:
         pass
     return (None, None, None)
+
+
+# Vixi brand layer (vixi/UPSTREAM-EDITS.md): log lines and a detached gateway's stdio log say Vixi.
+# Formats call ``display_record`` through this module's global, so wrapping it reaches every handler.
+with contextlib.suppress(ImportError):  # logging must work in a tree without vixi/ (update recovery)
+    from vixi.backend.logs import branding_log_records, branding_stdio_write
+    display_record = branding_log_records(display_record)
+    _RedactingStdio.write = branding_stdio_write(_RedactingStdio.write)
