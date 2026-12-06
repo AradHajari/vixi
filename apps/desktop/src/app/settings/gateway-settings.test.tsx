@@ -13,6 +13,9 @@ import { clearWebappSession, seedWebappSession } from '@/test/webapp-session'
 import { GatewaySettings } from './gateway-settings'
 import { SETTING_IDS, settingElementId } from './settings-manifest'
 
+// Vixi: this exercises upstream's Nous surface, which Vixi builds switch off (vixi/UPSTREAM-EDITS.md).
+vi.mock('@vixi/services', async real => (await import('@/vixi/testing')).nousServicesOn(await real()))
+
 const { registry, activeId, selectConnection } = vi.hoisted(() => ({
   registry: { value: null as any },
   activeId: { value: 'saved-b' },

@@ -1,5 +1,6 @@
 import { isGatewayReauthRequired } from '@hermes/shared'
 import { useStore } from '@nanostores/react'
+import { VIXI_SWITCHES } from '@vixi/services'
 import { useEffect, useRef, useState } from 'react'
 
 import { RemoteSetupFields } from '@/components/remote-setup/fields'
@@ -40,6 +41,7 @@ import { notify, notifyError, readableError } from '@/store/notifications'
 import { requestRoute } from '@/store/recovery-requests'
 import { usePortalShell } from '@/store/shell-variant'
 import { clearAllSidebarSnapshots } from '@/store/sidebar-snapshot'
+import { VixiCloudPanel } from '@/vixi/cloud-panel'
 
 import { cloudTeamChanged, reconnectMovedCloudAgent } from './cloud-team-change'
 import { ConnectionsRegistrySection } from './connections-registry'
@@ -744,7 +746,7 @@ function GatewayConnectionSettings({ embedded, standalone }: { embedded: boolean
   // On entering cloud mode, read the portal session status and
   // auto-discover when already signed in, so the picker is populated on open.
   useEffect(() => {
-    if (state.mode !== 'cloud') {
+    if (state.mode !== 'cloud' || !VIXI_SWITCHES.nousCloud) {
       return
     }
 
@@ -1103,7 +1105,9 @@ function GatewayConnectionSettings({ embedded, standalone }: { embedded: boolean
       {/* Hermes Cloud panel: one portal sign-in, then a discovered-agent picker
           whose selection drives the silent per-agent cascade + a cloud
           connection. Replaces the URL/token form while in cloud mode. */}
-        {state.mode === 'cloud' && !state.envOverride ? (
+        {/* Vixi: the Vixi Cloud card replaces the Nous Cloud picker (vixi/UPSTREAM-EDITS.md). */}
+        {state.mode === 'cloud' && !state.envOverride && !VIXI_SWITCHES.nousCloud ? <VixiCloudPanel /> : null}
+        {state.mode === 'cloud' && !state.envOverride && VIXI_SWITCHES.nousCloud ? (
           <SettingsCard classicClassName="mt-5 grid gap-1" className="portal-connection-panel">
           {savedCloudConnections.length > 0 ? (
             <div className="mb-4 grid gap-1">

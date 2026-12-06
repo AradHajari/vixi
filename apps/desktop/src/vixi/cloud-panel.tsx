@@ -1,0 +1,198 @@
+// Settings → Gateways, cloud mode: the Vixi Cloud card in place of upstream's Nous Cloud picker.
+// "Connect my Vixi agent" asks the backend for the account's agent (GET app.tavix.dev/api/me/agent),
+// saves it as an ordinary remote connection (kind remote, oauth) in the connection registry, signs in
+// with the registry's remote OIDC flow and switches to it. A sleeping agent is woken first; one that is
+// still being set up is polled; an account with no agent is sent to app.tavix.dev to start one.
+import { useStore } from '@nanostores/react'
+import { useQuery } from '@tanstack/react-query'
+import { VIXI_HOSTS, VIXI_LINKS } from '@vixi/services'
+import { useState } from 'react'
+
+import { ListRow } from '@/app/settings/primitives'
+import { useSettingsRequestScope } from '@/app/settings/profile-scope'
+import { SettingsCard } from '@/app/settings/settings-card'
+import { Button } from '@/components/ui/button'
+import type { DesktopConnectionsRegistry } from '@/global'
+import { profileScopeKey } from '@/hermes'
+import { openExternalLink } from '@/lib/external-link'
+import { Cloud, ExternalLink, Loader2, LogIn, Power } from '@/lib/icons'
+import { refreshConnectionsRegistry, selectConnection } from '@/store/connections'
+import { notify, notifyError } from '@/store/notifications'
+import { $settingsRequestProfile } from '@/store/settings-scope'
+
+import { getVixiAgent, type VixiAgent, VixiServiceError, wakeVixiAgent } from './api'
+import { VIXI_CLOUD_COPY as copy } from './copy'
+import { useVixiAccount } from './use-vixi-account'
+
+const LABEL = 'Vixi Cloud'
+const POLL_FLOOR_S = 3
+const POLL_CEIL_S = 30
+
+const sameUrl = (a?: string, b?: string) =>
+  Boolean(a && b) && a!.replace(/\/+$/, '').toLowerCase() === b!.replace(/\/+$/, '').toLowerCase()
+
+/** The registry row already pointing at this agent, and a label no other row uses. */
+export function planConnection(registry: DesktopConnectionsRegistry | null, url: string) {
+  const rows = registry?.connections ?? []
+  const existing = rows.find(row => (row.kind === 'remote' || row.kind === 'cloud') && sameUrl(row.url, url))
+  const taken = new Set(rows.filter(row => row !== existing).map(row => row.label))
+  let label = existing?.label ?? LABEL
+
+  for (let n = 2; taken.has(label); n += 1) {
+    label = `${LABEL} ${n}`
+  }
+
+  return { existing, label }
+}
+
+type Phase = 'connecting' | 'idle' | 'waking'
+
+export function VixiCloudPanel() {
+  const scope = useSettingsRequestScope(useStore($settingsRequestProfile))
+  const account = useVixiAccount(scope)
+  const signedIn = account.data?.signed_in === true
+  const [phase, setPhase] = useState<Phase>('idle')
+
+  // The agent while signed in; re-read on its own while it is being set up (no sooner than Vixi asks).
+  const agentQuery = useQuery({
+    enabled: signedIn,
+    queryFn: async () => {
+      const result = await getVixiAgent(scope)
+
+      if (!result.ok) {
+        throw new VixiServiceError(result.error)
+      }
+
+      return result.agent
+    },
+    queryKey: ['vixi', 'agent', profileScopeKey(scope)],
+    refetchInterval: query =>
+      query.state.data?.status === 'provisioning'
+        ? Math.min(POLL_CEIL_S, Math.max(POLL_FLOOR_S, query.state.data.retry_after ?? 5)) * 1000
+        : false,
+    retry: false
+  })
+
+  const agent: null | VixiAgent = agentQuery.data ?? null
+  const error = agentQuery.error ? agentQuery.error.message : null
+  const load = () => void agentQuery.refetch()
+
+  const wake = async () => {
+    setPhase('waking')
+
+    try {
+      const result = await wakeVixiAgent(scope)
+
+      if (!result.ok) {
+        notify({ kind: 'error', title: copy.failed, message: result.error.message })
+
+        return
+      }
+
+      await agentQuery.refetch()
+    } catch (err) {
+      notifyError(err, copy.failed)
+    } finally {
+      setPhase('idle')
+    }
+  }
+
+  const connect = async (url: string) => {
+    const desktop = window.hermesDesktop
+
+    if (!desktop?.connections || !desktop.oauthLoginConnectionConfig) {
+      openExternalLink(url)
+
+      return
+    }
+
+    setPhase('connecting')
+
+    try {
+      const { existing, label } = planConnection(await desktop.connections.list(), url)
+
+      const saved = await desktop.connections.save({
+        ...(existing ? { id: existing.id } : {}),
+        authMode: 'oauth',
+        kind: 'remote',
+        label,
+        url
+      })
+
+      const login = await desktop.oauthLoginConnectionConfig(url, {
+        authMode: 'oauth',
+        connectionId: saved.connection.id,
+        kind: 'remote',
+        label
+      })
+
+      await refreshConnectionsRegistry()
+
+      if (!login.connected) {
+        notify({ kind: 'warning', title: copy.failed, message: login.error || copy.connected })
+
+        return
+      }
+
+      await selectConnection(saved.connection.id, { preserveRoute: true })
+      notify({ kind: 'success', title: copy.title, message: existing ? copy.alreadyConnected : copy.running })
+    } catch (err) {
+      notifyError(err, copy.failed)
+    } finally {
+      setPhase('idle')
+    }
+  }
+
+  const busy = phase !== 'idle'
+
+  const action = !signedIn ? (
+    <Button onClick={account.signIn} size="sm" type="button">
+      <LogIn className="size-3.5" />
+      {copy.signIn}
+    </Button>
+  ) : agent?.status === 'running' && agent.url ? (
+    <Button disabled={busy} onClick={() => void connect(agent.url!)} size="sm" type="button">
+      {phase === 'connecting' ? <Loader2 className="size-3.5 animate-spin" /> : <Cloud className="size-3.5" />}
+      {phase === 'connecting' ? copy.connecting : copy.connect}
+    </Button>
+  ) : agent?.status === 'sleeping' ? (
+    <Button disabled={busy} onClick={() => void wake()} size="sm" type="button">
+      {phase === 'waking' ? <Loader2 className="size-3.5 animate-spin" /> : <Power className="size-3.5" />}
+      {phase === 'waking' ? copy.waking : copy.wake}
+    </Button>
+  ) : agent?.status === 'provisioning' ? (
+    <Loader2 aria-label={copy.provisioning} className="size-4 animate-spin text-muted-foreground" />
+  ) : agent?.status === 'none' ? (
+    <Button onClick={() => openExternalLink(VIXI_LINKS.cloud)} size="sm" type="button" variant="outline">
+      {copy.start}
+      <ExternalLink className="size-3.5" />
+    </Button>
+  ) : error ? (
+    <Button onClick={load} size="sm" type="button" variant="outline">
+      {copy.retry}
+    </Button>
+  ) : (
+    <Loader2 className="size-4 animate-spin text-muted-foreground" />
+  )
+
+  const description = !signedIn
+    ? copy.signedOut
+    : error
+      ? error
+      : agent
+        ? copy[agent.status]
+        : copy.description
+
+  return (
+    <SettingsCard classicClassName="mt-5 grid gap-1" className="portal-connection-panel">
+      <div data-vixi-cloud={agent?.status ?? (signedIn ? 'loading' : 'signed-out')}>
+        <ListRow
+          action={action}
+          description={description}
+          hint={agent?.url ? new URL(agent.url).host : `*.${VIXI_HOSTS.agentsDomain}`}
+          title={copy.title}
+        />
+      </div>
+    </SettingsCard>
+  )
+}

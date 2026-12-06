@@ -42,6 +42,8 @@ export const PROVIDER_DISPLAY_NAMES: Readonly<Record<string, string>> = {
   nous: 'Nous Portal',
   'openai-codex': 'ChatGPT or Codex Subscription',
   'qwen-oauth': 'Qwen Code',
+  // Vixi: the Vixi account provider (vixi/plugins/model_providers/vixi; vixi/UPSTREAM-EDITS.md).
+  vixi: 'Vixi',
   xai: 'xAI',
   'xai-oauth': 'xAI Grok'
 }
