@@ -1,0 +1,297 @@
+# Vixi CI: every test suite and lint on GitHub-hosted runners (vixi/UPSTREAM-EDITS.md).
+#
+# Upstream's own CI (ci.yaml -> tests.yml, js-tests.yml, lint.yml) runs on Blacksmith runners and is
+# disabled in this repository. These jobs run the same recipes on ubuntu-24.04 (4 vCPU):
+# - python (12 slices): `just test-all` (scripts/run_tests.sh, one pytest process per file), sliced by
+#   HERMES_TEST_SLICE from the committed weights like tests.yml's six 16-vCPU slices, with its
+#   per-file duration cache (restored everywhere, saved only by main pushes).
+# - js (3 shards): `just check-js-ci`, upstream's workspace checks: desktop/ui-tui/web/shared/tests-js
+#   vitest, typecheck and oxlint, plus the WhatsApp bridge's node tests.
+# - lint: `ruff check .` with the pinned ruff and every blocking tree guard of `just check`.
+# - vixi-guards: the brand guards (`node --test` over vixi/, tests/vixi_brand, tests/vixi_provider) and
+#   the vixi_cloud plugin's tests, which live outside tests/.
+# - vixi-apps: vixi/cloud/accounts (typecheck, oxlint, unit and Postgres integration tests) and
+#   vixi/mobile (typecheck, eslint, vitest).
+# Upstream tests that also fail on Vixi's upstream base are skipped with a reason from the ledger
+# vixi/ci/known-upstream-failures.json (tests/vixi_ci/known_failures.py); none are edited.
+name: Vixi CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vixi-ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+env:
+  # Never call real model APIs.
+  OPENROUTER_API_KEY: ''
+  OPENAI_API_KEY: ''
+  NOUS_API_KEY: ''
+
+jobs:
+  python:
+    name: Python tests (${{ matrix.slice }}/12)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        slice: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    steps:
+      - name: Free runner disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift \
+            /opt/hostedtoolcache/CodeQL /usr/local/share/powershell /usr/local/share/chromium /opt/microsoft /usr/lib/jvm
+          df -h /
+
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install ripgrep (prebuilt binary)
+        run: |
+          set -euo pipefail
+          RG_VERSION=15.1.0
+          RG_SHA256=1c9297be4a084eea7ecaedf93eb03d058d6faae29bbc57ecdaf5063921491599
+          RG_TARBALL=ripgrep-${RG_VERSION}-x86_64-unknown-linux-musl.tar.gz
+          curl -sSfL --retry 3 --retry-all-errors --retry-delay 5 -o "$RUNNER_TEMP/$RG_TARBALL" \
+            "https://github.com/BurntSushi/ripgrep/releases/download/${RG_VERSION}/${RG_TARBALL}"
+          (cd "$RUNNER_TEMP" && echo "${RG_SHA256}  ${RG_TARBALL}" | sha256sum -c - && tar -xzf "$RG_TARBALL")
+          sudo mv "$RUNNER_TEMP/ripgrep-${RG_VERSION}-x86_64-unknown-linux-musl/rg" /usr/local/bin/rg
+          rg --version
+
+      - name: Set up locked Python and test dependencies
+        uses: ./.github/actions/setup-pm
+        with:
+          packages: pnpm
+          extras: '["all", "anthropic", "bedrock", "mistral", "fal", "modal", "daytona", "parallel-web", "keychain"]'
+          test-environment: 'true'
+          prune-python-cache: true
+          save-tools-cache: ${{ github.event_name == 'push' && matrix.slice == 1 && 'true' || 'false' }}
+          save-python-cache: ${{ github.event_name == 'push' && matrix.slice == 1 && 'true' || 'false' }}
+          save-node-cache: 'false'
+
+      - name: Check SQLite runs WAL
+        run: |
+          "$HERMES_PYTHON" -c "import sqlite3, sys, hermes_agent.compat as compat; compat.install(); import sqlite_support as w; v = w.is_sqlite_wal_reset_vulnerable(); print(f'Python {sys.version.split()[0]}, SQLite {sqlite3.sqlite_version}, WAL-reset vulnerable: {v}'); sys.exit(1 if v else 0)"
+
+      - name: Restore per-file duration cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: test_durations.json
+          key: vixi-test-durations-never-exact
+          restore-keys: |
+            vixi-test-durations-
+
+      - name: Run tests
+        run: just test-all
+        env:
+          HERMES_TEST_SLICE: ${{ matrix.slice }}/12
+          HERMES_TEST_FORKSERVER: '1'
+          HERMES_TEST_POOLED: '1'
+          HERMES_TEST_WORKERS: '6'
+          HERMES_TEST_FILE_TIMEOUT: '900'
+
+      - name: Save per-file duration cache (main only)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && hashFiles('test_durations.json') != ''
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: test_durations.json
+          key: vixi-test-durations-${{ github.run_id }}-${{ matrix.slice }}
+
+      - name: Check the checkout is clean
+        uses: ./.github/actions/check-clean-worktree
+
+  js:
+    name: JS & TS checks (${{ matrix.shard }}/3)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+
+      - name: Set up the locked JS build toolchain
+        id: node
+        uses: ./.github/actions/setup-pm
+        with:
+          toolchain: all
+          extras: '[]'
+          test-environment: 'true'
+          save-tools-cache: 'false'
+          save-python-cache: 'false'
+          save-node-cache: ${{ github.event_name == 'push' && matrix.shard == 1 && 'true' || 'false' }}
+
+      - name: Install zsh and a virtual display for Electron
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y zsh xvfb \
+            libgtk-3-0 libnotify4 libnss3 libxss1 libxtst6 \
+            xdg-utils libatspi2.0-0 libdrm2 libgbm1 libasound2t64
+
+      - uses: ./.github/actions/retry
+        with:
+          command: just js-install
+
+      - name: Check the install kept pnpm-workspace.yaml as committed
+        run: git diff --exit-code -- pnpm-workspace.yaml
+
+      - name: Prepare locked Electron runtime before parallel checks
+        run: just electron-runtime
+
+      - name: Install WhatsApp bridge dependencies
+        if: matrix.shard == 3
+        uses: ./.github/actions/retry
+        with:
+          command: just js-install-whatsapp-bridge
+
+      - name: Run WhatsApp bridge node tests
+        if: matrix.shard == 3
+        run: just test-whatsapp-bridge
+
+      - name: Run workspace checks (vitest, typecheck, oxlint)
+        run: just check-js-ci --shard "${{ matrix.shard }}/3"
+
+      - name: Check the checkout is clean
+        uses: ./.github/actions/check-clean-worktree
+
+  lint:
+    name: Python lints (ruff + static guards)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - uses: ./.github/actions/setup-pm
+        id: setup
+        with:
+          save-tools-cache: 'false'
+          save-python-cache: 'false'
+
+      - name: Run static guards
+        run: >-
+          just check --only
+          footguns,shebangs,no-tmp,detached-spawns,install-root,config-writers,config-readers,profile-create-entry,tool-discovery,packaged-imports,os-marker-fakes,agents-md,shims,case-collisions,line-endings,dockerfile-downloads,lazy-deps,profile-archives,desktop-design-tokens,backend-imports
+
+      - name: Install pinned ruff
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        id: tools
+        uses: ./.github/actions/retry
+        with:
+          command: python -m scripts.ci.python_packages "$(python -m scripts.code_health --print-pins)"
+
+      - name: ruff check .
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: ruff check .
+
+      - name: Check the checkout is clean
+        uses: ./.github/actions/check-clean-worktree
+
+  vixi-guards:
+    name: Vixi brand guards
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-pm
+        with:
+          toolchain: all
+          extras: '["all"]'
+          test-environment: 'true'
+          save-tools-cache: 'false'
+          save-python-cache: 'false'
+          save-node-cache: 'false'
+
+      - uses: ./.github/actions/retry
+        with:
+          command: just js-install
+
+      - name: node --test vixi (copy, links, assets, launchers, services)
+        run: |
+          set -euo pipefail
+          mapfile -t files < <(find vixi -name '*.test.mjs' -not -path '*/node_modules/*' | sort)
+          printf '%s\n' "${files[@]}"
+          node --test "${files[@]}"
+
+      - name: Python brand and provider guards
+        run: scripts/run_tests.sh tests/vixi_brand tests/vixi_provider
+
+      - name: vixi_cloud plugin tests
+        run: scripts/run_tests.sh vixi/plugins/vixi_cloud/tests
+
+      - name: Check the checkout is clean
+        uses: ./.github/actions/check-clean-worktree
+
+  vixi-apps:
+    name: Vixi apps (${{ matrix.app }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [cloud-accounts, mobile]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: vixi
+          POSTGRES_PASSWORD: vixi
+          POSTGRES_DB: vixi_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U vixi" --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-pm
+        with:
+          toolchain: node
+          save-tools-cache: 'false'
+          save-node-cache: 'false'
+
+      - name: vixi/cloud/accounts
+        if: matrix.app == 'cloud-accounts'
+        working-directory: vixi/cloud/accounts
+        env:
+          TEST_DATABASE_URL: postgres://vixi:vixi@localhost:5432/vixi_test
+        run: |
+          set -euo pipefail
+          pnpm install --frozen-lockfile
+          pnpm run typecheck
+          pnpm run lint
+          pnpm run test:unit
+          pnpm run test:integration
+
+      - name: vixi/mobile
+        if: matrix.app == 'mobile'
+        working-directory: vixi/mobile
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          npm run typecheck
+          npm run lint
+          npm test
+
+      - name: Check the checkout is clean
+        uses: ./.github/actions/check-clean-worktree
