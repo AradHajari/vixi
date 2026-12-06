@@ -26,7 +26,8 @@ One Docker host runs everything: the accounts service (`app.<domain>`), the prov
 Networks: `vixi-edge` (Traefik, Sablier, web, provisioner), `vixi-db` (internal: Postgres and the
 services that own data), `vixi-agents` (bridge interface `vixi-agents0`: Traefik at `172.30.0.2`,
 LiteLLM at `172.30.0.3`, agents). Agents cannot reach Postgres, the accounts service, Sablier or
-the Docker socket, and they cannot reach each other. They reach the internet, LiteLLM and the edge.
+the Docker socket; they cannot reach each other or the host itself. They reach the internet,
+LiteLLM and the edge.
 
 ### Agents cannot reach each other
 
@@ -40,7 +41,15 @@ Docker's `DOCKER-USER` chain for traffic that stays on `vixi-agents0`, into a `V
 | to LiteLLM `172.30.0.3:4000` | allowed |
 | anything else, i.e. agent to agent | dropped |
 
-Traffic that leaves the bridge (DNS, the internet) is not touched. The provisioner waits for the
+A second chain, `VIXI-AGENTS-INPUT`, is jumped to first from `INPUT` for traffic arriving from
+`vixi-agents0` and addressed to the host itself (the gateway `172.30.0.1`, or any other host
+address): replies to host-initiated connections are allowed, everything else is dropped. Agents
+need nothing from the host. Docker's DNS server is `127.0.0.11` inside each container's own network
+namespace, and agents reach the issuer and the model URL at Traefik's bridge address
+(`app.<domain>` and `models.<domain>` are mapped to `172.30.0.2` in every agent), never through a
+published port on the host.
+
+Traffic that leaves the bridge (DNS upstreams, the internet) is not touched. The provisioner waits for the
 firewall to be healthy before it starts. Why this design:
 
 - Docker's `enable_icc=false` is all-or-nothing on a bridge: it would also cut Traefik and LiteLLM
@@ -56,7 +65,9 @@ Requirements: Docker's iptables firewall backend (the default; `iptables-nft` or
 detected) and `net.bridge.bridge-nf-call-iptables=1` (see INFRA.md). The firewall refuses to start,
 and so does the provisioner, if either is missing. Checked in the e2e test: agent A cannot open
 B:9120 and B cannot open A:9120, while Traefik reaches both, and agents still reach the edge,
-LiteLLM (with their key) and the internet.
+LiteLLM (with their key) and the internet. Also checked: an agent cannot connect to a listener
+on the host (bound to `0.0.0.0`) through the agents gateway or any other host address, while the
+same listener answers a container on another network, and the agent's DNS and egress still work.
 
 ## Install (production)
 
@@ -173,11 +184,10 @@ or remove `vixi-agent-<slug>` containers and volumes by name.
 
 ## Known gaps
 
-- An agent can still open another agent's public URL through the edge, like anyone on the
-  internet; that agent then requires its own owner's sign-in.
-- Agents can reach ports the host itself listens on through the bridge gateway (`172.30.0.1`).
-  Nothing of Vixi's listens there except Traefik's 80/443; keep host services bound to loopback or
-  firewalled (sshd is key-only, see INFRA.md).
+- An agent may still be able to open another agent's *public* URL (`*.agents.<domain>` resolves to
+  the host's public IP, which Docker forwards to Traefik for published ports), like anyone on the
+  internet. That agent then requires its own owner's sign-in, so nothing is exposed. Whether the
+  path works depends on Docker's userland proxy setting; nothing in Vixi relies on it.
 - `VIXI_INSTANCE_TOKEN` and the model key are in the agent's environment, so the owner can read them
   from the agent's terminal. Both are scoped to that owner (their own push and usage; their own
   model budget), so this is by design, not a leak across users.

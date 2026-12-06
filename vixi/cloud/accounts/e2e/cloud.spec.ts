@@ -1,5 +1,21 @@
 import { expect, test, type Browser, type Page } from "@playwright/test";
-import { agentContainer, agentIp, edgeCanReach, execIn, firstUrl, inspectAgent, modelReply, tcpOpen, waitFor, waitForMail } from "./stack";
+import {
+  agentContainer,
+  agentIp,
+  canConnectFrom,
+  edgeCanReach,
+  execIn,
+  firstUrl,
+  inspectAgent,
+  modelReply,
+  networkGateway,
+  resolves,
+  startHostListener,
+  stopHostListener,
+  tcpOpen,
+  waitFor,
+  waitForMail,
+} from "./stack";
 
 /**
  * The whole P1 path on the local stack, in order: sign up, verify by email (console mailer),
@@ -152,6 +168,31 @@ test("agents cannot reach each other, only the edge and the model proxy", async 
   expect(modelReply(a.name)).toMatch(/Vixi/);
   // And the internet (DNS and egress), as before.
   expect(tcpOpen(a.name, "one.one.one.one", 443)).toBe(true);
+});
+
+test("agents cannot reach services on the host itself", async ({ browser }) => {
+  const a = agentContainer(await awakeAgent(browser, owner));
+  if (!a) throw new Error("agent must exist");
+  const port = 18999;
+  const agentsGateway = networkGateway("vixi-agents");
+  const edgeGateway = networkGateway("vixi-edge");
+  startHostListener(port);
+  try {
+    // Positive control: the listener answers on the host, seen from another Docker network.
+    await waitFor("host listener", () => canConnectFrom("vixi-edge", edgeGateway, port), 30_000, 1000);
+    // From an agent: neither the agents bridge gateway nor any other host address.
+    expect(tcpOpen(a.name, agentsGateway, port)).toBe(false);
+    expect(tcpOpen(a.name, edgeGateway, port)).toBe(false);
+    // DNS (Docker's resolver in the agent's own namespace, internal and external names) and egress still work.
+    expect(resolves(a.name, "litellm")).toBe(true);
+    expect(resolves(a.name, "example.com")).toBe(true);
+    expect(tcpOpen(a.name, "one.one.one.one", 443)).toBe(true);
+    // And so do the edge and the model proxy.
+    expect(tcpOpen(a.name, "172.30.0.2", 8443)).toBe(true);
+    expect(modelReply(a.name)).toMatch(/Vixi/);
+  } finally {
+    stopHostListener();
+  }
 });
 
 test("the agent sleeps when idle and wakes on the next request", async ({ browser }) => {

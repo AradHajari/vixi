@@ -11,9 +11,20 @@
 #   to the model proxy ($LITELLM_IP:$LITELLM_PORT)    allowed
 #   anything else bridge -> bridge                    dropped (agent <-> agent)
 #
-# Traffic leaving the bridge (DNS, the internet) is untouched. The rules live in their own chain,
-# VIXI-AGENTS, replaced atomically; a single jump to it is kept first in DOCKER-USER. The loop
-# re-applies them, so a firewall reload, a Docker restart or a reboot heals within $INTERVAL s.
+# Agents must not reach the host itself either (sshd, anything bound to 0.0.0.0 or to the bridge
+# gateway): packets from the bridge addressed to the host go through INPUT, not FORWARD, so a
+# second chain, VIXI-AGENTS-INPUT, is jumped to first from INPUT for `-i $BRIDGE`:
+#
+#   established/related (replies to host-initiated connections)   allowed
+#   anything else from an agent to the host                        dropped
+#
+# Agents need nothing from the host: Docker's DNS server is 127.0.0.11 inside each container's
+# own network namespace, and the edge and the issuer are reached at Traefik's bridge address
+# (extra hosts), not through a published port.
+#
+# Traffic leaving the bridge (DNS upstreams, the internet) is untouched. Each chain is replaced
+# atomically and a single jump to it is kept first in its parent chain. The loop re-applies them,
+# so a firewall reload, a Docker restart or a reboot heals within $INTERVAL s.
 set -eu
 
 BRIDGE="${VIXI_AGENTS_BRIDGE:-vixi-agents0}"
@@ -22,6 +33,7 @@ LITELLM_IP="${VIXI_LITELLM_IP:-172.30.0.3}"
 LITELLM_PORT="${VIXI_LITELLM_PORT:-4000}"
 INTERVAL="${VIXI_FIREWALL_INTERVAL:-15}"
 CHAIN=VIXI-AGENTS
+INPUT_CHAIN=VIXI-AGENTS-INPUT
 
 log() { echo "[vixi-agent-firewall] $*"; }
 
@@ -45,23 +57,31 @@ rules() {
 -A $CHAIN -d $EDGE_IP -j RETURN
 -A $CHAIN -d $LITELLM_IP -p tcp --dport $LITELLM_PORT -j RETURN
 -A $CHAIN -j DROP
+:$INPUT_CHAIN - [0:0]
+-A $INPUT_CHAIN -m conntrack --ctstate RELATED,ESTABLISHED -j RETURN
+-A $INPUT_CHAIN -j DROP
 COMMIT
 EOF
+}
+
+# Keep exactly one `-j target` jump, first in `parent`, for the given match.
+ensure_first() {
+  ipt="$1" parent="$2" target="$3"
+  shift 3
+  first=$("$ipt" -w -S "$parent" | sed -n 2p)
+  if [ "$first" != "-A $parent $* -j $target" ]; then
+    while "$ipt" -w -D "$parent" "$@" -j "$target" 2>/dev/null; do :; done
+    "$ipt" -w -I "$parent" 1 "$@" -j "$target"
+    log "jump to $target (re)installed first in $parent with $ipt"
+  fi
 }
 
 apply() {
   ipt="$1"
   # Declaring the chain in a --noflush restore empties and refills just that chain, atomically.
   rules | "${ipt}-restore" -w --noflush
-  jump="-i $BRIDGE -o $BRIDGE -j $CHAIN"
-  first=$("$ipt" -w -S DOCKER-USER | sed -n 2p)
-  if [ "$first" != "-A DOCKER-USER $jump" ]; then
-    # shellcheck disable=SC2086
-    while "$ipt" -w -D DOCKER-USER $jump 2>/dev/null; do :; done
-    # shellcheck disable=SC2086
-    "$ipt" -w -I DOCKER-USER 1 $jump
-    log "rules (re)installed with $ipt for bridge $BRIDGE (edge $EDGE_IP, model proxy $LITELLM_IP:$LITELLM_PORT)"
-  fi
+  ensure_first "$ipt" DOCKER-USER "$CHAIN" -i "$BRIDGE" -o "$BRIDGE"
+  ensure_first "$ipt" INPUT "$INPUT_CHAIN" -i "$BRIDGE"
 }
 
 check_bridge_netfilter() {
@@ -76,7 +96,10 @@ check_bridge_netfilter() {
 check_bridge_netfilter
 ipt=$(pick_iptables) || { log "FATAL: no DOCKER-USER chain found (Docker with the iptables firewall backend is required)"; exit 1; }
 if [ "${1:-}" = "--check" ]; then
-  "$ipt" -w -S DOCKER-USER | sed -n 2p | grep -q -- "-j $CHAIN" && "$ipt" -w -S "$CHAIN" | grep -q -- "-j DROP"
+  "$ipt" -w -S DOCKER-USER | sed -n 2p | grep -q -- "-j $CHAIN\$" \
+    && "$ipt" -w -S "$CHAIN" | grep -q -- "-j DROP" \
+    && "$ipt" -w -S INPUT | sed -n 2p | grep -q -- "-j $INPUT_CHAIN\$" \
+    && "$ipt" -w -S "$INPUT_CHAIN" | grep -q -- "-j DROP"
   exit $?
 fi
 trap 'log "stopping (rules stay in place)"; exit 0' TERM INT
