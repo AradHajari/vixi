@@ -1,0 +1,168 @@
+"""Vixi copy rules for the Python backend: the renderer's rule set (vixi/brand/copy-rules.json), ported.
+
+Applied only to text upstream wrote for people to read: the bundled locale catalogs (gateway replies,
+CLI and TUI copy), the agent's prompt prose, core tool descriptions, print/prompt helpers, platform
+cards. Never to identifiers, paths, env vars, config keys, wire values or log-parsing strings, and
+never to text a user, a model or a third party (MCP servers, plugins) wrote.
+
+Upstream modules opt in from one marked line each (vixi/UPSTREAM-EDITS.md), through these helpers:
+
+- ``rebrand_catalog``: a flat locale catalog (``agent.i18n``)
+- ``rebrand_names``: module prose constants, and functions whose return value is prose
+- ``rebrand_call_args``: functions whose string arguments are prose (``print_info(text)``)
+- ``rebrand_fields``: prose attributes of a record (a platform registry entry)
+- ``rebrand_schema``: a core tool's JSON schema descriptions
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from collections.abc import Callable, Mapping
+from functools import lru_cache, wraps
+from pathlib import Path
+from typing import Any, TypeVar
+
+RULES_FILE = Path(__file__).resolve().parents[1] / "brand" / "copy-rules.json"
+
+PRODUCT = "Vixi"
+MAKER = "Vixi AI"
+DOCS_URL = "https://tavix.dev/docs"
+# The desktop app registers only this URL scheme (apps/desktop/electron/main.ts HERMES_PROTOCOL).
+DESKTOP_SCHEME = "vixi"
+
+# JavaScript's \w and \b are ASCII; re.ASCII makes Python agree with the renderer.
+_FLAGS = re.ASCII
+_QUICK = re.compile("Hermes|Nous Research|nousresearch")
+# One row of a box drawn with "│" borders (setup banners): a shorter name must not pull the border in.
+_BOX_ROW = re.compile(r"^(\s*│)(.*?)(\s*│\s*)$")
+# Keyword arguments of print/prompt helpers that carry prose (never ``default=``: that is a value).
+_PROSE_KWARGS = frozenset({"text", "question", "description", "title"})
+
+F = TypeVar("F", bound=Callable[..., Any])
+
+
+@lru_cache(maxsize=1)
+def _rules() -> tuple[tuple[re.Pattern[str], str], ...]:
+    data = json.loads(RULES_FILE.read_text(encoding="utf-8"))
+    pairs = [*data["links"], *data["rules"]]
+    return tuple((re.compile(pattern, _FLAGS), replacement) for pattern, replacement in pairs)
+
+
+def rebrand_text(text: str) -> str:
+    """Apply the brand rules to one piece of user-visible text."""
+    if not isinstance(text, str) or not _QUICK.search(text):
+        return text
+    original = text
+    for pattern, replacement in _rules():
+        # Replacements are literals: no backreference syntax on either side of the shared rules.
+        text = pattern.sub(lambda _m, r=replacement: r, text)
+    if "\n" not in original and len(text) < len(original) and _BOX_ROW.match(original):
+        left, body, right = _BOX_ROW.match(text).groups()  # type: ignore[union-attr]
+        text = left + body + " " * (len(original) - len(text)) + right
+    return text
+
+
+def rebrand_catalog(catalog: Mapping[str, str]) -> dict[str, str]:
+    """A flat ``{dotted.key: text}`` locale catalog with every value rebranded (keys are identifiers)."""
+    return {key: rebrand_text(value) for key, value in catalog.items()}
+
+
+def rebrand_value(value: Any) -> Any:
+    """Rebrand a prose constant: a string, or a dict/tuple/list of them (dict keys are kept)."""
+    if isinstance(value, str):
+        return rebrand_text(value)
+    if isinstance(value, dict):
+        return {key: rebrand_value(item) for key, item in value.items()}
+    if isinstance(value, (tuple, list)):
+        return type(value)(rebrand_value(item) for item in value)
+    return value
+
+
+def rebrand_schema(schema: Any) -> Any:
+    """Rebrand every ``description`` of a JSON schema (a tool's) IN PLACE and return it.
+
+    In place, because a tool module may keep and later edit its schema dict. Names, enums and defaults
+    are never touched.
+    """
+    if isinstance(schema, dict):
+        for key, value in schema.items():
+            if key == "description" and isinstance(value, str):
+                branded = rebrand_text(value)
+                if branded != value:
+                    schema[key] = branded
+            else:
+                rebrand_schema(value)
+    elif isinstance(schema, list):
+        for item in schema:
+            rebrand_schema(item)
+    return schema
+
+
+def rebrand_schema_rewriters(table: Mapping[str, Callable[..., Any]]) -> dict[str, Callable[..., Any]]:
+    """Wrap a ``{tool name: rewriter}`` table (``tools.schemas``) so each rewritten core tool definition
+    comes out with branded descriptions (:func:`rebrand_schema`); a dropped tool (``None``) stays dropped."""
+
+    def wrap(fn: Callable[..., Any]) -> Callable[..., Any]:
+        @wraps(fn)
+        def wrapper(*args: Any, **kwargs: Any) -> Any:
+            return rebrand_schema(fn(*args, **kwargs))
+
+        return wrapper
+
+    return {name: wrap(fn) for name, fn in table.items()}
+
+
+def rebranded(fn: F) -> F:
+    """Wrap an upstream function that returns prose (a string, or a list of them): its output is branded."""
+
+    @wraps(fn)
+    def wrapper(*args: Any, **kwargs: Any) -> Any:
+        return rebrand_value(fn(*args, **kwargs))
+
+    return wrapper  # type: ignore[return-value]
+
+
+def rebranding_args(fn: F) -> F:
+    """Wrap an upstream function that is handed prose (``print_info(text)``): positional strings and the
+    prose keywords are branded before the call; other keywords (``default=``) are values, kept."""
+
+    @wraps(fn)
+    def wrapper(*args: Any, **kwargs: Any) -> Any:
+        prose = {k: rebrand_text(v) for k, v in kwargs.items() if k in _PROSE_KWARGS and isinstance(v, str)}
+        return fn(*(rebrand_text(a) if isinstance(a, str) else a for a in args), **{**kwargs, **prose})
+
+    return wrapper  # type: ignore[return-value]
+
+
+def _require(namespace: dict[str, Any], name: str) -> Any:
+    if name not in namespace:
+        raise KeyError(f"vixi brand: {name!r} not found (upstream renamed it; update the vixi call site)")
+    return namespace[name]
+
+
+def rebrand_names(namespace: dict[str, Any], names: tuple[str, ...]) -> None:
+    """Rebrand named prose constants, and wrap named prose-returning functions, of an upstream module.
+
+    Called once at the end of the module (``rebrand_names(globals(), (...))``), so every importer sees
+    the branded values. A missing name raises: upstream renamed it, and the brand must not lapse quietly.
+    """
+    for name in names:
+        value = _require(namespace, name)
+        namespace[name] = rebranded(value) if callable(value) else rebrand_value(value)
+
+
+def rebrand_call_args(namespace: dict[str, Any], names: tuple[str, ...]) -> None:
+    """Wrap named upstream functions that are handed prose (see :func:`rebranding_args`): print and
+    prompt helpers, command-table builders. A missing name raises, as in :func:`rebrand_names`."""
+    for name in names:
+        namespace[name] = rebranding_args(_require(namespace, name))
+
+
+def rebrand_fields(obj: Any, names: tuple[str, ...]) -> None:
+    """Rebrand the named prose attributes of a mutable record in place (a platform registry entry)."""
+    for name in names:
+        value = getattr(obj, name)
+        branded = rebrand_value(value)
+        if branded != value:
+            setattr(obj, name, branded)
