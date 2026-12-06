@@ -7,13 +7,15 @@
   "scripts": {
     "dev": "next dev -p 3200",
     "build": "next build",
-    "start": "npx serve@14 out -l 3200 --no-clipboard",
+    "start": "node scripts/serve.mjs 3200",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "playwright test",
     "check": "npm run lint && npm run typecheck && npm run build && npm test",
     "predev": "node scripts/sync-brand.mjs",
-    "prebuild": "node scripts/sync-brand.mjs"
+    "prebuild": "node scripts/sync-brand.mjs",
+    "icons": "node scripts/brand-icons.mjs && node scripts/og-mascots.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs"
   },
   "dependencies": {
     "next": "16.5.0",
