@@ -29,6 +29,11 @@ export interface SpecSettings {
   port: number;
   entrypoint: string;
   certResolver?: string | undefined;
+  /**
+   * With a resolver: ask it for the agents' wildcard (`*.<agents host>`, DNS challenge, the default)
+   * or, when false, for each agent's own host (HTTP challenge, self-hosting without DNS API access).
+   */
+  certWildcard?: boolean | undefined;
   sablierUrl: string;
   sessionDuration: string;
   baseUrl: string;
@@ -127,8 +132,10 @@ export function buildContainerSpec(input: SpecInput, s: SpecSettings): Container
   };
   if (s.certResolver) {
     labels[`traefik.http.routers.${router}.tls.certresolver`] = s.certResolver;
-    labels[`traefik.http.routers.${router}.tls.domains[0].main`] = s.agentsOrigin.hostname;
-    labels[`traefik.http.routers.${router}.tls.domains[0].sans`] = `*.${s.agentsOrigin.hostname}`;
+    if (s.certWildcard !== false) {
+      labels[`traefik.http.routers.${router}.tls.domains[0].main`] = s.agentsOrigin.hostname;
+      labels[`traefik.http.routers.${router}.tls.domains[0].sans`] = `*.${s.agentsOrigin.hostname}`;
+    }
   }
   if (sleeps) {
     const m = `traefik.http.middlewares.${middleware}.plugin.sablier`;

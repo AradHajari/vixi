@@ -14,10 +14,14 @@ export interface ManagedContainer {
   name: string;
   state: Exclude<ContainerState, "missing">;
   labels: Record<string, string>;
+  /** The image id the container was created from. */
+  imageId?: string;
 }
 
 export interface ContainerRuntime {
   inspect(name: string): Promise<ManagedContainer | null>;
+  /** The local image id a reference resolves to now, or null when it is not present. */
+  imageId?(ref: string): Promise<string | null>;
   ensureVolume(name: string, labels: Record<string, string>): Promise<void>;
   removeVolume(name: string): Promise<void>;
   create(spec: ContainerSpec): Promise<void>;
@@ -62,7 +66,17 @@ export class DockerRuntime implements ContainerRuntime {
         name: info.Name.replace(/^\//, ""),
         state: stateOf(info.State.Status),
         labels: info.Config.Labels ?? {},
+        imageId: info.Image,
       };
+    } catch (err) {
+      if (isNotFound(err)) return null;
+      throw err;
+    }
+  }
+
+  async imageId(ref: string): Promise<string | null> {
+    try {
+      return (await this.docker.getImage(ref).inspect()).Id;
     } catch (err) {
       if (isNotFound(err)) return null;
       throw err;

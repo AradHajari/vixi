@@ -1,6 +1,7 @@
 import { oauthProvider } from "@better-auth/oauth-provider";
 import { passkey } from "@better-auth/passkey";
 import { betterAuth } from "better-auth";
+import { APIError } from "better-auth/api";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { emailOTP, jwt } from "better-auth/plugins";
@@ -11,6 +12,7 @@ import { logger } from "./logger";
 import { onUserDeleted } from "./account-deletion";
 import { slugExists } from "./instances";
 import { hashOAuthToken } from "./oauth-tokens";
+import { signUpAllowed } from "./signup";
 import { vixiWebSession } from "./web-session-plugin";
 
 export const AGENT_CLIENT_ID = "vixi-agent";
@@ -98,6 +100,19 @@ function createAuth() {
       },
     },
     socialProviders: socialProviders(),
+    // Every way in that creates a user (password, email code, Google, Apple) passes this check.
+    databaseHooks: {
+      user: {
+        create: {
+          before: async (newUser) => {
+            if (!signUpAllowed(newUser.email, process.env.VIXI_ALLOWED_EMAILS)) {
+              throw new APIError("FORBIDDEN", { code: "SIGNUP_CLOSED", message: "Sign-up is closed on this Vixi." });
+            }
+            return { data: newUser };
+          },
+        },
+      },
+    },
     account: { accountLinking: { enabled: true, trustedProviders: ["google", "apple"] } },
     user: {
       deleteUser: {

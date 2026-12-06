@@ -30,6 +30,8 @@ const sharedSchema = z.object({
 const webSchema = sharedSchema.extend({
   BETTER_AUTH_SECRET: z.string().min(32),
   RESEND_API_KEY: optional,
+  /** Who may create an account: "a@x.com,@team.com". Empty: anyone (src/lib/signup.ts). */
+  VIXI_ALLOWED_EMAILS: optional,
   EMAIL_FROM: z.string().default("Vixi AI <hello@tavix.dev>"),
   GOOGLE_CLIENT_ID: optional,
   GOOGLE_CLIENT_SECRET: optional,
@@ -80,6 +82,11 @@ const provisionerSchema = sharedSchema.extend({
   /** Traefik settings for agent routers. */
   VIXI_TRAEFIK_ENTRYPOINT: z.string().default("websecure"),
   VIXI_TRAEFIK_CERTRESOLVER: optional,
+  /** "false": one certificate per agent host (HTTP challenge) instead of the agents' wildcard. */
+  VIXI_TRAEFIK_CERT_WILDCARD: z
+    .enum(["true", "false", ""])
+    .default("true")
+    .transform((v) => v !== "false"),
   /** Traefik network the agents share with the edge (for the router's service URL). */
   VIXI_SABLIER_URL_FOR_TRAEFIK: z.string().url().default("http://sablier:10000"),
   VIXI_AGENT_SESSION_DURATION: z.string().default("30m"),

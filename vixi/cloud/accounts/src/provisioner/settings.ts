@@ -14,6 +14,7 @@ export function specSettingsFromEnv(env: ProvisionerEnv): SpecSettings {
     port: env.VIXI_AGENT_PORT,
     entrypoint: env.VIXI_TRAEFIK_ENTRYPOINT,
     certResolver: env.VIXI_TRAEFIK_CERTRESOLVER,
+    certWildcard: env.VIXI_TRAEFIK_CERT_WILDCARD,
     sablierUrl: env.VIXI_SABLIER_URL_FOR_TRAEFIK,
     sessionDuration: env.VIXI_AGENT_SESSION_DURATION,
     baseUrl: env.VIXI_BASE_URL,

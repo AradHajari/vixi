@@ -1,0 +1,378 @@
+# Self-hosted Vixi: the Vixi Cloud stack on one server, with your own domain and model key.
+#
+#   Install:  curl -fsSL https://github.com/AradHajari/vixi/releases/latest/download/install.sh | sh
+#   By hand:  put this file in a directory with a .env file (the variables below), then
+#             docker compose up -d
+#   Update:   docker compose pull && docker compose up -d
+#
+# Release @VIXI_VERSION@. Needs Docker Engine with the Compose plugin 2.24 or later, ports 80 and 443
+# open, and one wildcard DNS record, *.<VIXI_DOMAIN>, pointing at this server:
+#
+#   app.<VIXI_DOMAIN>       sign-in, account, the Vixi API
+#   models.<VIXI_DOMAIN>    the OpenAI-compatible model proxy (/v1) for desktop apps
+#   <slug>.<VIXI_DOMAIN>    each user's agent and its web app, created on first sign-in
+#
+# Let's Encrypt certificates come through the HTTP challenge, one per host (no DNS provider access).
+# Sign-up is limited to VIXI_ALLOWED_EMAILS; each user's agent runs in its own container, under
+# gVisor when VIXI_AGENT_RUNTIME=runsc (install.sh sets it when Docker has the runsc runtime).
+#
+# .env (install.sh writes it, mode 600):
+#   VIXI_DOMAIN             e.g. vixi.example.com, or <ip>.sslip.io to try it without a domain
+#   ACME_EMAIL              Let's Encrypt account email
+#   VIXI_ALLOWED_EMAILS     who may sign up: "you@example.com" or "@example.com", comma-separated
+#   VIXI_MODEL_API_KEY      your model provider's API key
+#   VIXI_MODEL_BEST, VIXI_MODEL_FAST   LiteLLM model ids for the "Best" and "Fast" models
+#                           (anthropic/claude-sonnet-5-5 and anthropic/claude-haiku-5-5 by default;
+#                           e.g. openai/gpt-5 and openai/gpt-5-mini, gemini/gemini-2.5-pro and
+#                           gemini/gemini-2.5-flash, openrouter/<vendor>/<model>)
+#   VIXI_MODEL_API_BASE     optional: an OpenAI-compatible endpoint for openai/... models
+#   POSTGRES_PASSWORD, LITELLM_DB_PASSWORD, LITELLM_MASTER_KEY (sk-...): openssl rand -hex 24
+#   BETTER_AUTH_SECRET, VIXI_ENCRYPTION_KEY, LITELLM_SALT_KEY: openssl rand -base64 32
+#     (never change VIXI_ENCRYPTION_KEY or LITELLM_SALT_KEY once the stack has run)
+#   Optional: RESEND_API_KEY and EMAIL_FROM (without them, sign-up emails are written to the log:
+#   docker compose logs accounts-web | grep -i http), VIXI_AGENT_RUNTIME, VIXI_DAILY_USD,
+#   VIXI_AGENT_MEMORY_MB, VIXI_AGENT_CPUS, VIXI_AGENT_SESSION_DURATION, VIXI_VERSION (pins images).
+
+name: vixi
+
+x-images:
+  accounts: &accounts-image ghcr.io/aradhajari/vixi-accounts:${VIXI_VERSION:-latest}
+
+x-accounts-env: &accounts-env
+  NODE_ENV: production
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+  DATABASE_URL: postgres://vixi:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/vixi
+  VIXI_BASE_URL: https://app.${VIXI_DOMAIN:?set VIXI_DOMAIN}
+  # Agents live at <slug>.<VIXI_DOMAIN>, so one wildcard record covers every host.
+  VIXI_AGENTS_ORIGIN: https://${VIXI_DOMAIN}
+  VIXI_ENCRYPTION_KEY: ${VIXI_ENCRYPTION_KEY:?set VIXI_ENCRYPTION_KEY}
+  # Everyone gets the Best and Fast models, with one daily spending cap per user (USD).
+  VIXI_PLAN_DAILY_USD: free=${VIXI_DAILY_USD:-10},plus=${VIXI_DAILY_USD:-10},pro=${VIXI_DAILY_USD:-10}
+  VIXI_PLAN_MODELS: free=claude-sonnet-5-5
+  LITELLM_URL: http://litellm:4000
+  LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?set LITELLM_MASTER_KEY}
+  VIXI_AGENT_SESSION_DURATION: ${VIXI_AGENT_SESSION_DURATION:-30m}
+
+services:
+  postgres:
+    image: postgres:16.16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: vixi
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: vixi
+      LITELLM_DB_PASSWORD: ${LITELLM_DB_PASSWORD:?set LITELLM_DB_PASSWORD}
+    configs:
+      - source: postgres-init
+        target: /docker-entrypoint-initdb.d/10-litellm.sh
+        mode: 0555
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    networks: [db]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vixi -d vixi"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    shm_size: 256m
+
+  # Schema migrations and the first-party OIDC clients; runs to completion on every `up`.
+  migrate:
+    image: *accounts-image
+    working_dir: /app/worker
+    command: ["node", "migrate.js"]
+    healthcheck: { disable: true }
+    environment: *accounts-env
+    networks: [db]
+    depends_on:
+      postgres: { condition: service_healthy }
+    restart: "no"
+
+  accounts-web:
+    image: *accounts-image
+    restart: unless-stopped
+    environment:
+      <<: *accounts-env
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET}
+      VIXI_ALLOWED_EMAILS: ${VIXI_ALLOWED_EMAILS:-}
+      VIXI_MODELS_PUBLIC_URL: https://models.${VIXI_DOMAIN}/v1
+      SABLIER_URL: http://sablier:10000
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      EMAIL_FROM: ${EMAIL_FROM:-Vixi <vixi@${VIXI_DOMAIN}>}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+    networks: [edge, db]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: vixi-edge
+      traefik.http.routers.vixi-app.rule: Host(`app.${VIXI_DOMAIN}`)
+      traefik.http.routers.vixi-app.entrypoints: websecure
+      traefik.http.routers.vixi-app.tls: "true"
+      traefik.http.routers.vixi-app.tls.certresolver: le
+      traefik.http.services.vixi-app.loadbalancer.server.port: "3000"
+    read_only: true
+    tmpfs: ["/tmp", "/app/web/.next/cache"] # no-tmp: ok — tmpfs mounts inside the read-only container
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+  # Owns the Docker socket: creates, updates and removes one agent container (and volume) per user.
+  provisioner:
+    image: *accounts-image
+    restart: unless-stopped
+    working_dir: /app/worker
+    command: ["node", "provisioner.js"]
+    healthcheck: { disable: true }
+    user: "0:0"
+    environment:
+      <<: *accounts-env
+      VIXI_AGENT_IMAGE: ghcr.io/aradhajari/vixi-agent:${VIXI_VERSION:-latest}
+      VIXI_AGENT_NETWORK: vixi-agents
+      VIXI_AGENT_LITELLM_URL: http://litellm:4000
+      VIXI_AGENT_RUNTIME: ${VIXI_AGENT_RUNTIME:-}
+      VIXI_AGENT_MEMORY_MB: ${VIXI_AGENT_MEMORY_MB:-2048}
+      VIXI_AGENT_CPUS: ${VIXI_AGENT_CPUS:-1}
+      VIXI_AGENT_TRUSTED_PROXY_CIDR: 172.30.0.2/32
+      VIXI_AGENT_CA_BUNDLE_HOST_PATH: ${VIXI_AGENT_CA_BUNDLE_HOST_PATH:-}
+      VIXI_AGENT_EXTRA_HOSTS: app.${VIXI_DOMAIN}:172.30.0.2,models.${VIXI_DOMAIN}:172.30.0.2
+      VIXI_TRAEFIK_ENTRYPOINT: websecure
+      VIXI_TRAEFIK_CERTRESOLVER: ${VIXI_TRAEFIK_CERTRESOLVER-le}
+      VIXI_TRAEFIK_CERT_WILDCARD: "false"
+      VIXI_SABLIER_URL_FOR_TRAEFIK: http://sablier:10000
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks: [edge, db]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      litellm: { condition: service_started }
+      agent-firewall: { condition: service_healthy }
+      agent-image: { condition: service_completed_successfully }
+    security_opt: ["no-new-privileges:true"]
+
+  # Not a service: keeps the agent image in `docker compose pull`. The provisioner recreates every
+  # agent (keeping its volume) when the image under this tag changes.
+  agent-image:
+    image: ghcr.io/aradhajari/vixi-agent:${VIXI_VERSION:-latest}
+    entrypoint: ["true"]
+    network_mode: none
+    restart: "no"
+
+  litellm:
+    image: ghcr.io/berriai/litellm-database:v1.110.4
+    restart: unless-stopped
+    command: ["--config", "/etc/litellm/config.yaml", "--port", "4000", "--num_workers", "2"]
+    environment:
+      DATABASE_URL: postgres://litellm:${LITELLM_DB_PASSWORD}@postgres:5432/litellm
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
+      LITELLM_SALT_KEY: ${LITELLM_SALT_KEY:?set LITELLM_SALT_KEY}
+      VIXI_MODEL_API_KEY: ${VIXI_MODEL_API_KEY:?set VIXI_MODEL_API_KEY}
+      OPENAI_API_BASE: ${VIXI_MODEL_API_BASE:-}
+      STORE_MODEL_IN_DB: "False"
+      DISABLE_ADMIN_UI: "True"
+      LITELLM_LOG: ERROR
+      LITELLM_TELEMETRY: "False"
+    configs:
+      - source: litellm
+        target: /etc/litellm/config.yaml
+    networks:
+      db: {}
+      agents:
+        ipv4_address: 172.30.0.3
+    depends_on:
+      postgres: { condition: service_healthy }
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: vixi-agents
+      traefik.http.routers.vixi-models.rule: >-
+        Host(`models.${VIXI_DOMAIN}`) && PathRegexp(`^/v1/(chat/completions|completions|models|embeddings|responses|messages)(/|$$)`)
+      traefik.http.routers.vixi-models.entrypoints: websecure
+      traefik.http.routers.vixi-models.tls: "true"
+      traefik.http.routers.vixi-models.tls.certresolver: le
+      traefik.http.services.vixi-models.loadbalancer.server.port: "4000"
+    security_opt: ["no-new-privileges:true"]
+
+  traefik:
+    image: traefik:v3.8.0
+    restart: unless-stopped
+    command:
+      - --global.checknewversion=false
+      - --global.sendanonymoususage=false
+      - --log.level=${TRAEFIK_LOG_LEVEL:-INFO}
+      - --ping=true
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --providers.docker.network=vixi-agents
+      - --entrypoints.web.address=:80
+      - --entrypoints.web.http.redirections.entrypoint.to=websecure
+      - --entrypoints.web.http.redirections.entrypoint.scheme=https
+      - --entrypoints.websecure.address=:443
+      - --certificatesresolvers.le.acme.email=${ACME_EMAIL:?set ACME_EMAIL}
+      - --certificatesresolvers.le.acme.storage=/acme/acme.json
+      - --certificatesresolvers.le.acme.httpchallenge.entrypoint=web
+      - --experimental.plugins.sablier.modulename=github.com/sablierapp/sablier-traefik-plugin
+      - --experimental.plugins.sablier.version=v1.6.0
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - traefik-acme:/acme
+      - traefik-plugins:/plugins-storage
+    networks:
+      edge: {}
+      agents:
+        ipv4_address: 172.30.0.2
+    healthcheck:
+      test: ["CMD", "traefik", "healthcheck", "--ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    security_opt: ["no-new-privileges:true"]
+
+  # Stops an idle agent and starts it again on the next request.
+  sablier:
+    image: sablierapp/sablier:1.22.1
+    restart: unless-stopped
+    command:
+      - start
+      - --provider.name=docker
+      - --provider.auto-stop-on-startup=false
+      - --provider.auto-warm-externally-started=true
+      - --provider.verify-enabled-on-expiration=true
+      - --sessions.default-duration=${VIXI_AGENT_SESSION_DURATION:-30m}
+      - --sessions.expiration-interval=20s
+      - --strategy.dynamic.custom-themes-path=/etc/sablier/themes
+      - --strategy.dynamic.default-theme=vixi
+      - --strategy.dynamic.show-details-by-default=false
+      - --strategy.blocking.default-timeout=90s
+      - --storage.file=/data/state.json
+      - --logging.level=info
+    configs:
+      - source: sablier-theme
+        target: /etc/sablier/themes/vixi.html
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - sablier:/data
+    networks: [edge]
+    security_opt: ["no-new-privileges:true"]
+
+  # Agents share one bridge but must not reach each other or the host; this keeps that rule set
+  # first in iptables (needs br_netfilter and net.bridge.bridge-nf-call-iptables=1 on the host).
+  agent-firewall:
+    image: ghcr.io/aradhajari/vixi-agent-firewall:${VIXI_VERSION:-latest}
+    restart: unless-stopped
+    network_mode: host
+    cap_drop: [ALL]
+    cap_add: [NET_ADMIN, NET_RAW]
+    environment:
+      VIXI_AGENTS_BRIDGE: vixi-agents0
+      VIXI_EDGE_IP: 172.30.0.2
+      VIXI_LITELLM_IP: 172.30.0.3
+      VIXI_LITELLM_PORT: "4000"
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/vixi-agent-firewall", "--check"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    security_opt: ["no-new-privileges:true"]
+
+configs:
+  # The Best and Fast model aliases (the names the plans and apps use) on your provider.
+  litellm:
+    content: |
+      model_list:
+        - model_name: claude-sonnet-5-5
+          litellm_params:
+            model: "${VIXI_MODEL_BEST:-anthropic/claude-sonnet-5-5}"
+            api_key: os.environ/VIXI_MODEL_API_KEY
+        - model_name: claude-haiku-5-5
+          litellm_params:
+            model: "${VIXI_MODEL_FAST:-anthropic/claude-haiku-5-5}"
+            api_key: os.environ/VIXI_MODEL_API_KEY
+      litellm_settings:
+        drop_params: true
+        request_timeout: 600
+        num_retries: 2
+      router_settings:
+        enable_pre_call_checks: true
+      general_settings:
+        master_key: os.environ/LITELLM_MASTER_KEY
+        database_url: os.environ/DATABASE_URL
+        allow_requests_on_db_unavailable: false
+        disable_spend_logs: false
+        store_prompts_in_spend_logs: false
+
+  # First start only: a separate database and role for LiteLLM.
+  postgres-init:
+    content: |
+      #!/bin/sh
+      set -eu
+      psql -v ON_ERROR_STOP=1 -v pw="$$LITELLM_DB_PASSWORD" --username "$$POSTGRES_USER" --dbname "$$POSTGRES_DB" <<'SQL'
+      CREATE ROLE litellm LOGIN PASSWORD :'pw';
+      CREATE DATABASE litellm OWNER litellm;
+      REVOKE ALL ON DATABASE litellm FROM PUBLIC;
+      REVOKE ALL ON DATABASE vixi FROM PUBLIC;
+      SQL
+
+  sablier-theme:
+    content: |
+      <!doctype html>
+      <html lang="en">
+        <head>
+          <meta charset="utf-8" />
+          <meta name="viewport" content="width=device-width, initial-scale=1" />
+          <meta name="robots" content="noindex" />
+          <meta http-equiv="refresh" content="{{ .RefreshFrequency }}" />
+          <meta name="color-scheme" content="light dark" />
+          <title>Waking {{ .DisplayName }}</title>
+          <style>
+            :root { --ink: #0b0b10; --paper: #ffffff; --muted: #6e6e73; }
+            @media (prefers-color-scheme: dark) { :root { --ink: #f5f5f7; --paper: #000000; --muted: #a1a1aa; } }
+            * { box-sizing: border-box; }
+            html, body { height: 100%; margin: 0; }
+            body { display: grid; place-items: center; background: var(--paper); color: var(--ink);
+              font: 17px/1.47 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+              -webkit-font-smoothing: antialiased; }
+            main { text-align: center; padding: 32px; max-width: 420px; }
+            .orb { width: 72px; height: 72px; margin: 0 auto 28px; border-radius: 50%;
+              background: conic-gradient(from 0deg, #8b7cff, #5ec8ff, #5fe3b0, #ffb38a, #8b7cff);
+              animation: spin 2.4s linear infinite;
+              -webkit-mask: radial-gradient(circle, transparent 52%, #000 54%);
+                      mask: radial-gradient(circle, transparent 52%, #000 54%); }
+            @keyframes spin { to { transform: rotate(360deg); } }
+            @media (prefers-reduced-motion: reduce) { .orb { animation: none; } }
+            h1 { font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; margin: 0 0 8px; }
+            p { margin: 0; color: var(--muted); }
+            .brand { margin-top: 40px; font-size: 13px; color: var(--muted); letter-spacing: 0.01em; }
+          </style>
+        </head>
+        <body>
+          <main role="status" aria-live="polite">
+            <div class="orb" aria-hidden="true"></div>
+            <h1>Waking {{ .DisplayName }}</h1>
+            <p>It was resting to save energy. This takes a few seconds, and the page opens by itself.</p>
+            <div class="brand">Vixi AI</div>
+          </main>
+        </body>
+      </html>
+
+networks:
+  edge: { name: vixi-edge }
+  db: { name: vixi-db, internal: true }
+  agents:
+    name: vixi-agents
+    driver_opts:
+      com.docker.network.bridge.name: vixi-agents0
+    ipam:
+      config:
+        - subnet: 172.30.0.0/16
+          ip_range: 172.30.16.0/20
+          gateway: 172.30.0.1
+
+volumes:
+  postgres: { name: vixi-postgres }
+  traefik-acme: { name: vixi-traefik-acme }
+  traefik-plugins: { name: vixi-traefik-plugins }
+  sablier: { name: vixi-sablier }

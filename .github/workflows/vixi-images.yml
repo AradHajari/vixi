@@ -1,0 +1,227 @@
+# Vixi: the self-host stack's images and bundle (vixi/cloud/selfhost, vixi/UPSTREAM-EDITS.md).
+#
+# Builds the three images the self-host compose file runs, natively per architecture on
+# GitHub-hosted runners (amd64 on ubuntu-24.04, arm64 on ubuntu-24.04-arm), and with publish: true
+# pushes them to GHCR and uploads the bundle (docker-compose.yml, install.sh) to the v<version>
+# release:
+#
+#   ghcr.io/<owner>/vixi-agent:<version>, :latest            upstream's Dockerfile + vixi/cloud/images/agent
+#   ghcr.io/<owner>/vixi-accounts:<version>, :latest         vixi/cloud/accounts (web, provisioner, migrate)
+#   ghcr.io/<owner>/vixi-agent-firewall:<version>, :latest   vixi/cloud/deploy/agent-firewall
+#
+# Each architecture is pushed as <version>-<arch>; the manifest job joins them into the
+# multi-arch <version> and latest tags. Only the automatic GITHUB_TOKEN is used (packages: write
+# for GHCR, contents: write for the release upload). A new GHCR package is private until its
+# visibility is set to public once, by hand, in the package's settings (vixi/cloud/selfhost/README.md).
+name: Vixi self-host images
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release version X.Y.Z (image tag, and the v<version> release the bundle goes to)
+        default: 0.23.6
+        type: string
+      publish:
+        description: Push the images to GHCR (<version> and latest) and upload docker-compose.yml and install.sh to the release
+        default: false
+        type: boolean
+      arm64:
+        description: Also build linux/arm64
+        default: true
+        type: boolean
+      images:
+        description: Build the images (false re-uploads the bundle only)
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vixi-images-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  VIXI_VERSION: ${{ inputs.version }}
+
+jobs:
+  build:
+    name: images (${{ matrix.arch }})
+    if: inputs.images
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(inputs.arm64 && '[{"arch":"amd64","runner":"ubuntu-24.04"},{"arch":"arm64","runner":"ubuntu-24.04-arm"}]' || '[{"arch":"amd64","runner":"ubuntu-24.04"}]') }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      packages: write
+    env:
+      ARCH: ${{ matrix.arch }}
+      PUSH: ${{ inputs.publish }}
+    steps:
+      - name: Free runner disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift \
+            /opt/hostedtoolcache/CodeQL /usr/local/share/powershell /usr/local/share/chromium /opt/microsoft /usr/lib/jvm
+          sudo docker image prune --all --force > /dev/null
+          df -h /
+
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Image names
+        run: |
+          set -euo pipefail
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          echo "REGISTRY=ghcr.io/$owner" >> "$GITHUB_ENV"
+          echo "SOURCE_URL=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" >> "$GITHUB_ENV"
+
+      # Upstream's docker.yml writes the same stamp; the image reports this version and commit.
+      - name: Write the install stamp
+        run: |
+          set -euo pipefail
+          python3 scripts/write_install_stamp.py --output install-stamp.json \
+            --distribution docker --update-mechanism external --source ci --commit "$GITHUB_SHA" \
+            --base-version "$VIXI_VERSION" --display-version "$VIXI_VERSION" --distance 0
+          python3 scripts/ci/check_profile_archive_boundary.py
+
+      - name: Build the upstream base image
+        run: |
+          set -euo pipefail
+          docker build --file Dockerfile --tag vixi/hermes-base:ci --build-arg HERMES_BOT_DESKTOP=0 .
+
+      - name: Build the images
+        run: |
+          set -euo pipefail
+          labels=(--label "org.opencontainers.image.source=$SOURCE_URL"
+                  --label "org.opencontainers.image.version=$VIXI_VERSION"
+                  --label "org.opencontainers.image.revision=$GITHUB_SHA"
+                  --label "org.opencontainers.image.licenses=MIT")
+          tag="$VIXI_VERSION-$ARCH"
+          docker build "${labels[@]}" --label "org.opencontainers.image.description=Vixi agent: the self-hosted and cloud agent container" \
+            --file vixi/cloud/images/agent/Dockerfile --build-arg HERMES_BASE=vixi/hermes-base:ci \
+            --tag "$REGISTRY/vixi-agent:$tag" .
+          docker build "${labels[@]}" --label "org.opencontainers.image.description=Vixi accounts: sign-in, provisioner and migrations" \
+            --tag "$REGISTRY/vixi-accounts:$tag" vixi/cloud/accounts
+          docker build "${labels[@]}" --label "org.opencontainers.image.description=Vixi agent firewall: keeps agents apart" \
+            --tag "$REGISTRY/vixi-agent-firewall:$tag" vixi/cloud/deploy/agent-firewall
+          docker image ls "$REGISTRY/*"
+
+      - name: Smoke the images
+        run: |
+          set -euo pipefail
+          tag="$VIXI_VERSION-$ARCH"
+          docker run --rm --entrypoint /opt/hermes/.venv/bin/python3 "$REGISTRY/vixi-agent:$tag" -c \
+            'import json; s=json.load(open("/opt/hermes/install-stamp.json")); print(s["displayVersion"], s["commit"]); assert s["baseVersion"] == "'"$VIXI_VERSION"'"'
+          docker run --rm --entrypoint sh "$REGISTRY/vixi-agent:$tag" -c 'test -x /etc/cont-init.d/03-vixi-cloud && test -f /opt/vixi/plugins/vixi-cloud/plugin.yaml'
+          docker run --rm --entrypoint node "$REGISTRY/vixi-accounts:$tag" -e 'require("fs").accessSync("/app/worker/provisioner.js"); require("fs").accessSync("/app/web/server.js")'
+          docker run --rm --entrypoint sh "$REGISTRY/vixi-agent-firewall:$tag" -c 'command -v iptables && test -x /usr/local/bin/vixi-agent-firewall'
+
+      - name: Push
+        if: env.PUSH == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          for image in vixi-agent vixi-accounts vixi-agent-firewall; do
+            docker push "$REGISTRY/$image:$VIXI_VERSION-$ARCH"
+          done
+          docker logout ghcr.io
+
+  manifest:
+    name: multi-arch tags
+    needs: [build]
+    if: inputs.images && inputs.publish && needs.build.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Tag <version> and latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARM64: ${{ inputs.arm64 }}
+        run: |
+          set -euo pipefail
+          registry="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}"
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          for image in vixi-agent vixi-accounts vixi-agent-firewall; do
+            sources=("$registry/$image:$VIXI_VERSION-amd64")
+            [ "$ARM64" = "true" ] && sources+=("$registry/$image:$VIXI_VERSION-arm64")
+            docker buildx imagetools create --tag "$registry/$image:$VIXI_VERSION" --tag "$registry/$image:latest" "${sources[@]}"
+            docker buildx imagetools inspect "$registry/$image:$VIXI_VERSION"
+          done
+          docker logout ghcr.io
+
+      # Packages are created private. The REST API cannot change a container package's visibility,
+      # so this only reports it; make each package public once in its settings page.
+      - name: Package visibility
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for image in vixi-agent vixi-accounts vixi-agent-firewall; do
+            if visibility="$(gh api "/users/$GITHUB_REPOSITORY_OWNER/packages/container/$image" --jq .visibility 2>/dev/null)"; then
+              echo "$image: $visibility"
+              [ "$visibility" = "public" ] || echo "::warning::ghcr.io package $image is $visibility: make it public in https://github.com/users/$GITHUB_REPOSITORY_OWNER/packages/container/$image/settings"
+            else
+              echo "$image: visibility not readable with this token"
+            fi
+          done
+
+  bundle:
+    name: upload the self-host bundle to the v${{ inputs.version }} release
+    needs: [manifest]
+    if: >-
+      !cancelled() && inputs.publish
+      && (needs.manifest.result == 'success' || (needs.manifest.result == 'skipped' && !inputs.images))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check and stamp the bundle
+        run: |
+          set -euo pipefail
+          mkdir dist
+          # install.sh downloads the compose file from the release it came from.
+          sed -e "s|@VIXI_VERSION@|$VIXI_VERSION|g" -e "s|@VIXI_REPOSITORY@|$GITHUB_REPOSITORY|g" \
+            vixi/cloud/selfhost/install.sh > dist/install.sh
+          sed -e "s|@VIXI_VERSION@|$VIXI_VERSION|g" -e "s|@VIXI_REPOSITORY@|$GITHUB_REPOSITORY|g" \
+            vixi/cloud/selfhost/docker-compose.yml > dist/docker-compose.yml
+          ! grep -n '@VIXI_' dist/install.sh dist/docker-compose.yml
+          sh -n dist/install.sh
+          if command -v shellcheck > /dev/null; then shellcheck -s sh dist/install.sh; fi
+          # The compose file must parse with only the values install.sh writes.
+          printf '%s\n' VIXI_DOMAIN=vixi.example.com ACME_EMAIL=ops@example.com POSTGRES_PASSWORD=x LITELLM_DB_PASSWORD=x \
+            BETTER_AUTH_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx VIXI_ENCRYPTION_KEY=x LITELLM_MASTER_KEY=sk-x \
+            LITELLM_SALT_KEY=x VIXI_MODEL_API_KEY=x > dist/.env.check
+          docker compose --project-directory dist --env-file dist/.env.check -f dist/docker-compose.yml config --quiet
+          rm dist/.env.check
+          ls -la dist
+
+      - name: Upload to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="v$VIXI_VERSION"
+          cd dist
+          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --draft --target "$GITHUB_SHA" \
+              --title "Vixi $VIXI_VERSION" --notes "Vixi $VIXI_VERSION" \
+              || gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null
+          fi
+          gh release upload "$tag" --repo "$GITHUB_REPOSITORY" --clobber -- docker-compose.yml install.sh
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json url,isDraft,assets \
+            --jq '{url, isDraft, assets: [.assets[] | select(.name == "docker-compose.yml" or .name == "install.sh") | {name, size}]}'

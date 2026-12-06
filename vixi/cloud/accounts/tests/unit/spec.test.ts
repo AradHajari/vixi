@@ -96,6 +96,17 @@ describe("container spec", () => {
     expect(dev.labels["traefik.http.routers.vixi-abc123xyz0.tls.certresolver"]).toBeUndefined();
   });
 
+  it("asks the resolver for the agents' wildcard, or for each agent host alone", () => {
+    const r = "traefik.http.routers.vixi-abc123xyz0.tls";
+    expect(spec.labels[`${r}.domains[0].sans`]).toBe("*.agents.tavix.dev");
+    const perHost = buildContainerSpec(input, { ...settings, certResolver: "le", certWildcard: false });
+    expect(perHost.labels[`${r}.certresolver`]).toBe("le");
+    expect(perHost.labels[`${r}.domains[0].main`]).toBeUndefined();
+    expect(perHost.labels[`${r}.domains[0].sans`]).toBeUndefined();
+    // The default keeps existing containers' hash: no recreation when the setting is added.
+    expect(buildContainerSpec(input, { ...settings, certWildcard: true }).configHash).toBe(spec.configHash);
+  });
+
   it("parses extra hosts", () => {
     expect(parseExtraHosts("app.localhost:172.30.0.2, x:host-gateway")).toEqual(["app.localhost:172.30.0.2", "x:host-gateway"]);
     expect(parseExtraHosts(undefined)).toEqual([]);

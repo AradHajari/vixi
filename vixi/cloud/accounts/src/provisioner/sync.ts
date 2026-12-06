@@ -8,7 +8,7 @@ import { planForUser, type Instance } from "@/lib/instances";
 import type { ModelKeyAdmin } from "@/lib/litellm";
 import { ensureModelKey, revokeModelKey } from "@/lib/model-keys";
 import { effectivePlan } from "@/lib/plans";
-import type { ContainerRuntime } from "./docker";
+import type { ContainerRuntime, ManagedContainer } from "./docker";
 import { buildContainerSpec, LABEL, type SpecSettings } from "./spec";
 
 /**
@@ -97,8 +97,9 @@ async function converge(row: Instance, deps: SyncDeps): Promise<SyncResult> {
   );
   let current = await runtime.inspect(row.containerName);
   let recreated = false;
-  if (current && current.labels[LABEL.configHash] !== spec.configHash) {
-    log.info({ slug: row.slug }, "sync: container config changed; recreating (volume kept)");
+  const imageChanged = await imageMoved(runtime, current, spec.image);
+  if (current && (current.labels[LABEL.configHash] !== spec.configHash || imageChanged)) {
+    log.info({ slug: row.slug, imageChanged }, "sync: container config or image changed; recreating (volume kept)");
     await runtime.remove(row.containerName);
     current = null;
     recreated = true;
@@ -131,6 +132,16 @@ async function converge(row: Instance, deps: SyncDeps): Promise<SyncResult> {
     .where(eq(instance.id, row.id));
   log.info({ slug: row.slug, plan: plan.id, created, recreated, started, keepAwake }, "sync: converged");
   return { action: "converged", created, recreated, started, keyRotated };
+}
+
+/**
+ * Whether the container runs an older image than its tag now names: `docker compose pull` of a
+ * :latest agent image changes no setting, so the config hash alone would keep the old container.
+ */
+async function imageMoved(runtime: ContainerRuntime, current: ManagedContainer | null, ref: string): Promise<boolean> {
+  if (!current?.imageId || !runtime.imageId) return false;
+  const want = await runtime.imageId(ref);
+  return want !== null && want !== current.imageId;
 }
 
 async function teardown(row: Instance, deps: SyncDeps): Promise<void> {
