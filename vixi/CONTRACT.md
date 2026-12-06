@@ -10,7 +10,7 @@ Every Vixi piece builds against this file. If you change an interface, change it
 | `app.tavix.dev` | `vixi/cloud/accounts` | Sign in/up, account, billing, devices, OIDC issuer, Vixi API. "Open Vixi" sends the user to their agent |
 | `<slug>.agents.tavix.dev` | One agent container per user, via the edge | Upstream gateway with the webapp enabled. Its UI is the Vixi web app |
 | `models.tavix.dev` | `vixi/cloud` LiteLLM | Public OpenAI-compatible endpoint (`/v1`), virtual keys only; the master key is never exposed. Cloud agents use the internal address |
-| internal only | `vixi/cloud` LiteLLM | | Same proxy on the internal network | Model proxy. Agents reach it on the internal network with a per-user virtual key |
+| internal only | `vixi/cloud` LiteLLM | The same proxy on the internal network: cloud agents call it with their per-user virtual key |
 
 Local dev uses `*.localhost`: `app.localhost`, `<slug>.agents.localhost`, with the edge on port 8080.
 
