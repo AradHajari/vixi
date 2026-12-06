@@ -772,6 +772,8 @@ include = [
   # Vixi brand layer (vixi/UPSTREAM-EDITS.md): imported by agent/, gateway/, hermes_cli/, tools/.
   "vixi.backend",
   "vixi.brand",
+  # The computer relay (vixi/docs/computer-relay.md): the desktop's sharing side and the agent's hub.
+  "vixi.relay",
 ]
 
 [tool.setuptools.package-data]

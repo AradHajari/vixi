@@ -116,6 +116,7 @@ import { watchUnreadWriteGuard } from '@/store/session-unread-remote'
 import { $portalShell } from '@/store/shell-variant'
 import { $statusbarShown, $statusbarVisible } from '@/store/statusbar-prefs'
 import { isAuxiliaryWindow, isBrowserWindow, isHudWindow, isMainWindow } from '@/store/windows'
+import { ComputerRelayIndicator } from '@/vixi/computer-relay'
 
 import { BrowserPopoutShell } from '../chat/browser-popout-shell'
 import type { SessionDragPayload } from '../chat/composer/inline-refs'
@@ -941,6 +942,7 @@ export function ContribController() {
               renders nothing while none are registered. */}
           <Butterbar />
           <TermsButterbar />
+          <ComputerRelayIndicator />
           {statusbarVisible && <WiredPane part="statusbar" />}
         </div>
       </ContribWiring>

@@ -12,6 +12,7 @@ import type * as ApiModule from './api'
 import type { VixiAccount, VixiAgent, VixiResult } from './api'
 
 const api = vi.hoisted(() => ({
+  getRelay: vi.fn(async () => ({ ok: true as const, relay: { state: 'off' as const } })),
   getVixiAccount: vi.fn<() => Promise<VixiAccount>>(),
   getVixiAgent: vi.fn<() => Promise<VixiResult<{ agent: VixiAgent }>>>(),
   refreshVixiAccount: vi.fn(async () => ({ error: { code: 'offline', message: 'offline' }, ok: false as const })),
@@ -69,7 +70,8 @@ const row = (over: Partial<DesktopRegistryConnection>): DesktopRegistryConnectio
   ...over
 })
 
-const registry = (connections: DesktopRegistryConnection[]) => ({ connections }) as unknown as DesktopConnectionsRegistry
+const registry = (connections: DesktopRegistryConnection[]) =>
+  ({ connections }) as unknown as DesktopConnectionsRegistry
 
 const bridge = {
   list: vi.fn(async () => registry([])),
@@ -145,6 +147,20 @@ describe('VixiCloudPanel', () => {
     expect(api.wakeVixiAgent).toHaveBeenCalledTimes(1)
   })
 
+  it('offers to share this computer only once there is an agent', async () => {
+    api.getVixiAgent.mockResolvedValue({ agent: { status: 'running', url: URL_ }, ok: true })
+    renderPanel()
+
+    expect(await screen.findByRole('button', { name: /Start sharing/ })).toBeTruthy()
+    cleanup()
+
+    api.getVixiAgent.mockResolvedValue({ agent: { status: 'none', url: null }, ok: true })
+    renderPanel()
+
+    await screen.findByRole('button', { name: /Start a cloud agent/ })
+    expect(screen.queryByRole('button', { name: /Start sharing/ })).toBeNull()
+  })
+
   it('says an agent is being set up while it provisions', async () => {
     api.getVixiAgent.mockResolvedValue({ agent: { retry_after: 30, status: 'provisioning', url: null }, ok: true })
     renderPanel()
@@ -163,7 +179,12 @@ describe('VixiCloudPanel', () => {
   })
 
   it('asks a signed-out user to sign in to Vixi first', async () => {
-    api.getVixiAccount.mockResolvedValue({ account_url: 'https://app.tavix.dev', links, provider: 'vixi', signed_in: false })
+    api.getVixiAccount.mockResolvedValue({
+      account_url: 'https://app.tavix.dev',
+      links,
+      provider: 'vixi',
+      signed_in: false
+    })
     renderPanel()
 
     fireEvent.click(await screen.findByRole('button', { name: /Sign in to Vixi/ }))

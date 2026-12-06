@@ -3,6 +3,8 @@
 // saves it as an ordinary remote connection (kind remote, oauth) in the connection registry, signs in
 // with the registry's remote OIDC flow and switches to it. A sleeping agent is woken first; one that is
 // still being set up is polled; an account with no agent is sent to app.tavix.dev to start one.
+// Below it, "Your computer" lets the owner share this computer's Chrome or screen with that agent
+// (computer-relay.tsx).
 import { useStore } from '@nanostores/react'
 import { useQuery } from '@tanstack/react-query'
 import { VIXI_HOSTS, VIXI_LINKS } from '@vixi/services'
@@ -21,6 +23,7 @@ import { notify, notifyError } from '@/store/notifications'
 import { $settingsRequestProfile } from '@/store/settings-scope'
 
 import { getVixiAgent, type VixiAgent, VixiServiceError, wakeVixiAgent } from './api'
+import { ComputerShareCard } from './computer-relay'
 import { VIXI_CLOUD_COPY as copy } from './copy'
 import { useVixiAccount } from './use-vixi-account'
 
@@ -175,13 +178,7 @@ export function VixiCloudPanel() {
     <Loader2 className="size-4 animate-spin text-muted-foreground" />
   )
 
-  const description = !signedIn
-    ? copy.signedOut
-    : error
-      ? error
-      : agent
-        ? copy[agent.status]
-        : copy.description
+  const description = !signedIn ? copy.signedOut : error ? error : agent ? copy[agent.status] : copy.description
 
   return (
     <SettingsCard classicClassName="mt-5 grid gap-1" className="portal-connection-panel">
@@ -193,6 +190,8 @@ export function VixiCloudPanel() {
           title={copy.title}
         />
       </div>
+      {/* Sharing this computer: only once there is an agent to share with (a sleeping one is woken). */}
+      {signedIn && (agent?.status === 'running' || agent?.status === 'sleeping') && <ComputerShareCard agentReady />}
     </SettingsCard>
   )
 }

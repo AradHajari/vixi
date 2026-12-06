@@ -59,6 +59,7 @@ Vixi's source and releases are `github.com/AradHajari/vixi` (issues, releases, `
   | `VIXI_PUBLIC_URL` | The instance's own URL, `https://<slug>.agents.tavix.dev` (the webapp's `public_url`) |
   | `VIXI_MODEL_BASE_URL`, `VIXI_MODEL_API_KEY` | LiteLLM (internal address, `/v1`) and the user's virtual key; the image's start-up step makes them the `vixi` model provider |
   | `VIXI_DEFAULT_MODEL`, `VIXI_MODELS`, `VIXI_PLAN` | The plan's default model alias, allowed aliases (comma-separated) and plan id |
+  | `VIXI_COMPUTER_RELAY` | Optional. `off` turns off the computer relay below (default on) |
 
 - The mobile app (`vixi/mobile`) signs in with a third public client, `vixi-mobile`: authorization code + PKCE (S256), redirect URI `vixi://auth/callback`, scopes `openid profile email offline_access` (refresh tokens rotate). Sign-in runs in the system browser session (ASWebAuthenticationSession, Custom Tabs), never in the app's WebView; the app's WebView sends the accounts host's sign-in pages (`/sign-in`, `/sign-up`) back to native sign-in. `prompt=create` opens the sign-up page and resumes the authorization after the email is verified. Revocation (`revocation_endpoint` in discovery, `/api/auth/oauth2/revoke`) accepts the refresh token with `client_id` only.
 - Access tokens from `vixi-desktop` and `vixi-mobile` call the Vixi API as `Bearer`. Without a `resource` parameter they are opaque; with `resource=https://app.tavix.dev/api` (on authorize and token) they are JWTs with that audience. Both are accepted. Tokens issued to `vixi-agent` are not.
@@ -124,6 +125,15 @@ Upstream's connector client calls these with the same wire shapes it uses for No
 | GET | `/api/connectors/oauth/callback` | **Every provider's redirect URI** (`https://app.tavix.dev/api/connectors/oauth/callback`). Ends on `/connections/done`, which opens `vixi://connections/done?op=&status=` when the desktop started the connection |
 
 Provider tokens are sealed with `VIXI_ENCRYPTION_KEY` (AES-256-GCM, bound to the account id) and refreshed under a row lock. OAuth clients come from `CONNECTOR_<GOOGLE|MICROSOFT|GITHUB|NOTION|SLACK|LINEAR|DROPBOX|TODOIST|SPOTIFY>_CLIENT_ID` / `_CLIENT_SECRET` (Google falls back to `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`); an app without both is not offered. `CONNECTORS_MOCK_URL` (development) offers a Mock App backed by `vixi/cloud/deploy/mock-oauth`. `/connections` lists the connected apps on the account site.
+
+## Computer relay (desktop → cloud agent)
+
+Lets the owner's cloud agent use their Chrome and computer, from the Vixi desktop app, per sharing session (`vixi/docs/computer-relay.md`).
+
+- The desktop connects **out** to `wss://<slug>.agents.tavix.dev/api/plugins/vixi-cloud/relay` (WebSocket; nothing listens on the user's machine) with `Authorization: Bearer <vixi-desktop access token>`. The agent calls `GET {VIXI_API_URL}/api/me` with that token and admits it only when `id == VIXI_OWNER_SUB`; it re-checks every 5 minutes, and the desktop sends a fresh token (`{"t":"auth","token":…}`) every 4 minutes. The edge must pass WebSocket upgrades on this path.
+- Frames are JSON text, `{"t": kind, …}`, protocol `v: 1`. Desktop first: `hello {v, device, client, capabilities: {browser, computer}, computer_mode}`; agent: `welcome {v, session}`. Then `http`/`http_res` (CDP discovery, `/json…` only), `ws_open`/`ws_opened`/`ws_msg`/`ws_close`/`ws_closed` (DevTools sockets, `/devtools/…` only), `computer`/`computer_res` (one computer-use backend call), `bye {reason}` (sharing stopped).
+- Close codes: `4401` token rejected or not the owner, `4403` relay off on this agent, `4409` replaced by a newer connection, `4400` protocol error, `1013` accounts service unreachable (retry).
+- Desktop backend (local, never a cloud agent): `GET /api/vixi/relay` (status; also the indicator's heartbeat: unread for 2 minutes, sharing stops), `POST /api/vixi/relay/start` `{browser, computer, dry_run}`, `POST /api/vixi/relay/stop`. Errors come as `{ok: false, error: {code, message}}`: `not_here`, `nothing_shared`, `no_agent`, `agent_starting`, `no_chrome`, `no_driver`.
 
 ## Organizations
 

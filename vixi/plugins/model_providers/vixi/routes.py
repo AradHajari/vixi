@@ -68,6 +68,40 @@ def _summary_after(op: Callable[[], Any]) -> Callable[[], dict[str, Any]]:
     return run
 
 
+class RelayStart(BaseModel):
+    """What the owner chose to share with their cloud agent for this sharing session."""
+
+    browser: bool = False
+    computer: bool = False
+    dry_run: bool = False
+
+
+def _relay_start(body: RelayStart) -> dict[str, Any]:
+    """Start sharing this computer with the account's cloud agent (``vixi/relay/desktop.py``)."""
+    from vixi.relay.desktop import RELAY, RelayError, in_cloud_agent
+
+    if in_cloud_agent():  # the same router is mounted on a cloud agent; sharing starts on the owner's desktop
+        raise account.VixiAccountError("Sharing starts from the Vixi desktop app on your computer.", code="not_here")
+    agent = account.get_agent()
+    if agent.get("status") == "sleeping":
+        agent = account.wake_agent()
+    if not agent.get("url"):
+        code = "agent_starting" if agent.get("status") == "provisioning" else "no_agent"
+        raise account.VixiAccountError("Your Vixi Cloud agent is not ready yet." if code == "agent_starting"
+                                       else "You have no Vixi Cloud agent yet.", code=code,
+                                       retry_after=agent.get("retry_after"))
+
+    def agent_running() -> bool:
+        return account.get_agent().get("status") == "running"
+
+    try:
+        status = RELAY.start(agent_url=agent["url"], token=account.access_token, browser=body.browser,
+                             computer=body.computer, dry_run=body.dry_run, agent_running=agent_running)
+    except RelayError as exc:
+        raise account.VixiAccountError(str(exc), code=exc.code) from exc
+    return {"relay": status}
+
+
 def build_router() -> APIRouter:
     router = APIRouter(prefix="/api/vixi", tags=["vixi"])
 
@@ -95,6 +129,24 @@ def build_router() -> APIRouter:
     async def wake_agent(profile: Optional[str] = None) -> dict[str, Any]:
         """Wake a sleeping agent; ``status: provisioning`` with ``retry_after`` while it starts."""
         return await _run(profile, lambda: {"agent": account.wake_agent()})
+
+    @router.get("/relay")
+    async def relay_status(profile: Optional[str] = None) -> dict[str, Any]:
+        """Sharing with the cloud agent: state, what is shared, recent activity. The desktop's indicator polls
+        this while sharing; when nothing has for two minutes, sharing stops on its own."""
+        from vixi.relay.desktop import RELAY
+        return {"ok": True, "relay": RELAY.status()}
+
+    @router.post("/relay/start")
+    async def relay_start(body: RelayStart, profile: Optional[str] = None) -> dict[str, Any]:
+        """Start sharing this computer's Chrome and/or desktop with the account's cloud agent."""
+        return await _run(profile, lambda: _relay_start(body))
+
+    @router.post("/relay/stop")
+    async def relay_stop(profile: Optional[str] = None) -> dict[str, Any]:
+        """Stop sharing now (the kill switch)."""
+        from vixi.relay.desktop import RELAY
+        return {"ok": True, "relay": RELAY.stop("stopped_by_owner")}
 
     @router.get("/shares")
     async def get_shares(profile: Optional[str] = None, session_id: Optional[str] = None) -> dict[str, Any]:

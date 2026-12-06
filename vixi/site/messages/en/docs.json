@@ -391,6 +391,38 @@
           ]
         },
         {
+          "id": "your-computer",
+          "title": "Let it use your computer",
+          "blocks": [
+            {
+              "p": "Your Cloud Vixi can work in your own Chrome, signed in as you, or on your computer's screen, when you allow it. This is useful for sites that need your login, or apps that only run on your computer."
+            },
+            {
+              "ol": [
+                "In the Vixi desktop app, open Settings, then Gateways, then Vixi Cloud.",
+                "Under **Your computer**, choose **Your Chrome**, **This computer**, or both.",
+                "Select **Start sharing**."
+              ]
+            },
+            {
+              "p": "While you share, a bar at the bottom of the app says your Vixi can use your computer and shows what it last did. Select **Stop** in that bar to end sharing at once. Sharing also ends on its own within two minutes of quitting the app. Each time you want it again, you start it again."
+            },
+            {
+              "ul": [
+                "**You stay in control.** Steps that change something, like clicking or typing on your screen, still ask for your approval first, the same as any risky step.",
+                "**Only your account.** Your computer connects out to your own Vixi, which accepts only your Vixi account. Nothing on your computer is opened to the internet.",
+                "**Kept on record.** Each session and each action is logged on your computer and in your Vixi. Typed text is never written to these logs, only its length."
+              ]
+            },
+            {
+              "note": {
+                "title": "What you need",
+                "text": "To share Chrome, turn on Capabilities, then Tools, then Browser, then Use My Real Browser Profile in the desktop app, or start Chrome with remote debugging. To share your screen, install computer use when the app offers it."
+              }
+            }
+          ]
+        },
+        {
           "id": "models",
           "title": "Models and usage",
           "blocks": [

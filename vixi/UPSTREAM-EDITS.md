@@ -67,6 +67,7 @@ Everything Vixi lives under `vixi/`. This ledger lists every upstream file the f
 | `apps/desktop/src/app/settings/constants.ts` | `VIXI_` provider group first; `NOUS_` moved to priority 20 with a neutral description | Vixi in Nous's slot; the `NOUS_` card shows only for a home that set `NOUS_BASE_URL` (the dashboard API drops it otherwise, `vixi/backend/dashboard_copy.py`) |
 | `apps/desktop/src/i18n/{en,de,es,fr,ja,ru,zh}_onboarding.ts`, `ar_boot.ts`, `zh-hant_boot.ts`; `redesign/ru.ts` | `featuredPitch` reworded to the Vixi pitch; the redesign ru overlay drops its own pitch so the base one shows | The featured row's pitch, in every locale that has its own |
 | `apps/desktop/src/app/shell/terms-butterbar.tsx` | Shown only with `VIXI_SWITCHES.nousFreeTier` | Nous terms notice belongs to the Nous free tier |
+| `apps/desktop/src/app/contrib/controller.tsx` | Renders `ComputerRelayIndicator` (`apps/desktop/src/vixi/computer-relay.tsx`) beside `TermsButterbar` (1 import, 1 line) | The "your agent can use this computer" bar and its Stop button, in every window while the owner shares (`vixi/docs/computer-relay.md`) |
 | `apps/desktop/src/app/capabilities/connectors/{hosted-notice.tsx,hosted-dialog.tsx}` | Sign-in button imports `connectorsSignIn` from `@/vixi/connectors` (as `openFreeTierSignIn`, 1 import line each); the notice maps its phase through `useVixiNoticePhase` (signed out of Vixi the backend reports hosted connectors unavailable, so that reads as the sign-in line; signed in, upstream's unavailable state stays) | Hosted connectors run on Vixi's broker (`vixi/backend/connectors.py`) with the Vixi account sign-in; same page, same notices. Upstream behaviour with `nousConnectors` on (`hosted-notice.test.tsx`); Vixi's in `src/vixi/switches.test.tsx` |
 | `apps/desktop/src/app/capabilities/connectors/data/portal.ts` | `openConnectorsAdmin` opens `https://app.tavix.dev/connections` when `nousConnectors` is off | The connected apps page is on the Vixi account site, not Nous's portal |
 | `apps/desktop/src/app/settings/toolset-config-panel.tsx` | Drops `requires_nous_auth` / `managed_nous_feature` backends unless `VIXI_SWITCHES.nousBilling` | No Tool Gateway "Nous subscription" rows or copy |
@@ -128,7 +129,7 @@ Each upstream module opts in from one marked line (`# Vixi brand layer`) plus an
 
 | File | Change | Why |
 |---|---|---|
-| `pyproject.toml` | `vixi.backend`, `vixi.brand` in `packages.find`; `copy-rules.json` and `terminal.json` as package data | Wheels ship the layer; `scripts/check_packaged_imports.py` requires it |
+| `pyproject.toml` | `vixi.backend`, `vixi.brand`, `vixi.relay` in `packages.find`; `copy-rules.json` and `terminal.json` as package data | Wheels ship the layer; `scripts/check_packaged_imports.py` requires it |
 | `agent/i18n.py` | `_load_bundled` returns `rebrand_catalog(...)` | Every bundled locale catalog (gateway replies, CLI, tips, TUI catalogs), all languages |
 | `agent/prompt_builder.py` | Module end: `DEFAULT_AGENT_IDENTITY = vixi_identity(...)`; `rebrand_names` on help guidance, steer note, platform hints, `hud_surface_note`, `build_environment_hints` | "You are Vixi, built by Vixi AI", spec kept verbatim; docs at tavix.dev |
 | `agent/system_prompt.py` | Module end: `rebrand_names` on `_active_profile_line` | "Active Vixi profile" |

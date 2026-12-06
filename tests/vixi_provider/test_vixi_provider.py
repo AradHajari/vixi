@@ -335,3 +335,63 @@ def test_the_nous_free_tier_is_off_by_default():
     from hermes_cli.anon_auth import guest_allowed
 
     assert guest_allowed() is False
+
+
+# ── /api/vixi/relay (sharing this computer with the cloud agent, vixi/docs/computer-relay.md) ─────────
+
+
+@pytest.fixture
+def relay(monkeypatch):
+    """The desktop relay with its outbound client recorded instead of dialled (the dial itself is covered
+    end to end by vixi/relay/tests/test_relay_e2e.py)."""
+    from vixi.relay import desktop
+
+    started: list[dict[str, Any]] = []
+
+    class Recorder:
+        def __init__(self, **kwargs: Any) -> None:
+            self.kwargs, self.state = kwargs, "starting"
+            started.append(kwargs)
+
+        def start(self) -> Recorder:
+            return self
+
+        def stop(self, reason: str = "") -> None:
+            self.state = "stopped"
+
+        def status(self) -> dict[str, Any]:
+            return {"state": self.state, "agent_url": self.kwargs["agent_url"]}
+
+    monkeypatch.delenv("VIXI_OWNER_SUB", raising=False)
+    monkeypatch.setattr(desktop, "RelayClient", Recorder)
+    monkeypatch.setattr(desktop, "RELAY", desktop.DesktopRelay())
+    return started
+
+
+def test_relay_needs_a_vixi_sign_in(fake, client, relay):
+    assert client.get("/api/vixi/relay").json() == {"ok": True, "relay": {"state": "off"}}
+    body = client.post("/api/vixi/relay/start", json={"computer": True, "dry_run": True}).json()
+    assert body["ok"] is False and body["error"]["code"] == "signed_out"
+    assert relay == []
+
+
+def test_relay_shares_with_the_accounts_agent_using_a_fresh_token(fake, client, relay):
+    sign_in(fake)
+    assert client.post("/api/vixi/relay/start", json={}).json()["error"]["code"] == "nothing_shared"
+
+    body = client.post("/api/vixi/relay/start", json={"computer": True, "dry_run": True}).json()
+    assert body["ok"] is True and body["relay"]["agent_url"] == "https://ada.agents.tavix.dev"
+    (kwargs,) = relay
+    assert kwargs["share_computer"] is True and kwargs["share_browser"] is False
+    assert kwargs["computer_mode"] == "dry_run"
+    assert kwargs["token"]() == account().load_state()["access_token"]
+
+    assert client.post("/api/vixi/relay/stop").json()["relay"]["state"] == "stopped"
+
+
+def test_relay_never_starts_inside_a_cloud_agent(fake, client, relay, monkeypatch):
+    sign_in(fake)
+    monkeypatch.setenv("VIXI_OWNER_SUB", "user_ada")
+    body = client.post("/api/vixi/relay/start", json={"computer": True, "dry_run": True}).json()
+    assert body["error"]["code"] == "not_here"
+    assert relay == []

@@ -1,0 +1,6 @@
+name: vixi-computer
+description: >-
+  Your computer, shared from the Vixi desktop app: computer use acts on the owner's own computer while
+  they share it, and on this agent's own screen otherwise.
+version: 1.0.0
+author: Vixi AI
