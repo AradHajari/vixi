@@ -1,0 +1,15 @@
+[Unit]
+Description=Encrypted logical backup of the vixi Postgres databases to restic/R2
+Documentation=file:///opt/vixi/vixi/cloud/deploy/README.md
+Wants=network-online.target
+After=network-online.target docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/vixi-pg-backup
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+TimeoutStartSec=2h
+SyslogIdentifier=vixi-pg-backup

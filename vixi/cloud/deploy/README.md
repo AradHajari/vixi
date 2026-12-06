@@ -125,18 +125,53 @@ With `RESTIC_REPOSITORY` (Cloudflare R2: `s3:https://<account>.r2.cloudflarestor
 agent volume nightly (`VIXI_BACKUP_CRON`, default `17 3 * * *`) with `restic/restic:0.18.1`, tagged by
 slug, and keeps 7 daily and 4 weekly snapshots. Deleting an account forgets that agent's snapshots.
 
-Postgres is not in that repository. Dump it daily from the host, for example with cron:
-
-```sh
-docker compose exec -T postgres pg_dumpall -U vixi | gzip > /var/backups/vixi-$(date +%F).sql.gz
-```
-
-and ship the file to R2 (`rclone` or `restic backup --stdin`). Keep the `.env` file in a password
-manager: without `VIXI_ENCRYPTION_KEY` the model keys in a restored database cannot be read (they
-can be re-minted: the provisioner does that by itself when a key is unreadable).
-
 Restore an agent: stop it (`docker stop vixi-agent-<slug>`), then
 `docker run --rm -v vixi-agent-<slug>:/data -e RESTIC_REPOSITORY -e RESTIC_PASSWORD -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY restic/restic:0.18.1 restore latest --tag <slug> --target /`.
+
+### Postgres
+
+`backup/` holds a host script and systemd timers for Postgres (it is not in the agents repository):
+
+- `vixi-pg-backup.timer` (daily 03:15 UTC, up to 10 min random delay) runs
+  `/usr/local/sbin/vixi-pg-backup`: `pg_dumpall --globals-only` (roles), `pg_dump -Fc` of every
+  database, and a `manifest.json` with the table count per database and the row counts of the core
+  tables (`vixi.user`, `vixi.account`, `vixi.instance`) taken before and after the dumps. restic
+  (same image, `RESTIC_PASSWORD` and R2 keys as the agents) encrypts them into a sibling repository:
+  the agents repository's last path part replaced by `vixi-postgres`, created on first run. Keeps
+  7 daily, 4 weekly and 6 monthly snapshots (`forget --prune`).
+- `vixi-pg-restore-test.timer` (Sundays 04:30 UTC) restores the latest snapshot into a throwaway
+  `postgres` container (same image, no network, 1 GB/1 CPU), restores every dump with
+  `--exit-on-error`, checks the table counts and core row counts against the manifest, and removes
+  the container.
+
+Install or update on the host (as root), then run both once:
+
+```sh
+cd /opt/vixi/vixi/cloud/deploy && backup/install.sh
+systemctl start vixi-pg-backup.service && systemctl start vixi-pg-restore-test.service
+journalctl -t vixi-pg-backup -n 5        # one line per run; status also in /var/lib/vixi-pg-backup/
+```
+
+Settings are read from `.env`; `/etc/vixi/pg-backup.env` (see `backup/pg-backup.env.example`)
+overrides them. A failure exits non-zero (the unit shows in `systemctl --failed`), logs to the
+journal at `err`, and, when `ALERTS_ENV` names a file with `TELEGRAM_BOT_TOKEN`/`TELEGRAM_CHAT_ID`
+or `ALERT_WEBHOOK_URL`, sends an alert (and an "ok again" after the next success).
+`vixi-pg-backup --test-alert` checks the channels.
+
+Restore by hand (pick a snapshot with `restic snapshots --tag vixi-postgres`):
+
+```sh
+restic restore <snapshot> --target /var/tmp/pg-restore          # same env as above, repo …/vixi-postgres
+d=/var/tmp/pg-restore/backup/dump
+docker compose exec -T postgres psql -U vixi -d postgres < $d/globals.sql   # roles; "already exists" is fine
+docker compose cp $d/vixi.dump postgres:/tmp/vixi.dump
+docker compose exec -T postgres pg_restore -U vixi -d vixi --clean --if-exists /tmp/vixi.dump
+```
+
+(stop `accounts-web`, `provisioner` and `litellm` first; repeat for `litellm`). Keep the `.env`
+file in a password manager: without `RESTIC_PASSWORD` the backups cannot be decrypted, and without
+`VIXI_ENCRYPTION_KEY` the model keys in a restored database cannot be read (they can be re-minted:
+the provisioner does that by itself when a key is unreadable).
 
 ## Upgrade
 

@@ -52,7 +52,8 @@ Nothing here is automated yet; this is the intended shape for the first producti
 - **Cloudflare R2** bucket (for example `vixi-backups`, location hint near the server) with an R2
   API token scoped to that bucket (Object Read & Write). Restic writes agent snapshots under
   `agents/`; add a lifecycle rule only if restic's own pruning is not enough.
-- **Postgres dump:** daily `pg_dumpall` from cron to R2 (see README.md). Test a restore monthly.
+- **Postgres dump:** daily `pg_dump` of every database, restic-encrypted to R2 under
+  `vixi-postgres/`, restore-tested weekly by systemd timers (`backup/`, see README.md).
 - **Hetzner snapshots/backups** of the server are a cheap extra layer, not a substitute: they are
   crash-consistent and live in the same provider.
 
