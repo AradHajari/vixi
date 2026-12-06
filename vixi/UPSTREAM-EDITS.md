@@ -138,6 +138,7 @@ Fresh Vixi code that has to sit where upstream tooling (Tailwind, oxlint, vitest
 - `tests/vixi_provider/` — pytest for the `vixi` provider against a fake issuer and API (not `tests/vixi/`: a `tests/vixi` package shadows the `vixi` namespace package for upstream tests that put `tests/` first on `sys.path`)
 - `tests/vixi_brand/` — guards for the Python brand layer and the shared copy rules
 - `.github/workflows/vixi-windows.yml` — unsigned Windows installers on GitHub-hosted runners (no secrets): upstream's MSIX build with a local release claim tag, plus an NSIS installer of the same packaged tree (`vixi/desktop/windows/nsis.mjs`) that is install-smoked (`vixi/desktop/windows/smoke-nsis.ps1`)
+- `vixi/desktop/mac/release.sh` (beside it, outside upstream's tree) — signed, notarized and stapled macOS arm64 release build on the owner's Mac: drives upstream's build-darwin path (`scripts/bundles/desktop.py` prepare then package) with the same local claim tag, a keychain Developer ID (`CSC_NAME`) and a notarytool keychain profile (`APPLE_NOTARY_PROFILE`) instead of CI's .p12 and API key; no upstream file changes
 - `tests/vixi_nous_off/` — Vixi's shipped telemetry defaults: no endpoint, so consent alone sends nothing (no metrics, no connector correlation ids)
 
 ## Upstream tests changed
