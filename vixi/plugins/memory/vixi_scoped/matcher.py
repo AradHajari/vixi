@@ -1,7 +1,8 @@
 """Which scopes a turn is about, and which of their facts to inject.
 
 Strong signals activate a whole scope (its facts by priority, plus its left-off note):
-the working directory's repository, a scope name or alias said in the message, the session's platform,
+the working directory's repository, a scope name or alias said in the message (a broad one-word name such
+as "Sam" or "website" only when the turn backs it up, see ``names``), the session's platform,
 a connector tool used on the previous turn. Without one, a BM25 pass over fact text may surface a few
 single facts, but only on a confident match (several rare words shared), so a passing word never pulls a
 scope into an unrelated conversation. Repository facts never load lexically: a repo's build steps and
@@ -17,6 +18,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any, Iterable, Optional
 
+from .names import is_broad
 from .store import ScopedStore, is_expired
 
 _WORD_RE = re.compile(r"[a-z0-9][a-z0-9_+#.-]*[a-z0-9+#]|[a-z0-9]")
@@ -75,6 +77,7 @@ class TurnSignals:
     platform: str = ""
     tools: tuple[str, ...] = ()
     topics: tuple[str, ...] = ()  # explicit scope refs (``#taxes`` in the message)
+    recent: tuple[str, ...] = ()  # scopes already strongly active earlier in this session
 
 
 class Index:
@@ -121,6 +124,11 @@ class Index:
         return out
 
 
+# Wanting to reach someone, or to act through an app: backs a broad person or app name.
+_REACH_RE = re.compile(r"\b(?:ask|tell|message|email|e-mail|text|reply|respond|write\s+to|draft|send|ping|call|reach|"
+                       r"meet|invite|remind|schedule|update|forward|cc|dm|follow\s+up)\w*\b")
+
+
 class Matcher:
     """Turn signals -> activations. Holds a BM25 index cached on the store document's identity."""
 
@@ -160,6 +168,7 @@ class Matcher:
 
         lowered = (signals.query or "").lower()
         cwd = signals.cwd or ""
+        broad_only: dict[str, list[str]] = {}  # scope id -> broad names said, waiting for backing
         for sid, scope in data.get("scopes", {}).items():
             if scope.get("archived"):
                 continue
@@ -170,8 +179,11 @@ class Matcher:
             elif cwd and any(cwd == p or cwd.startswith(p.rstrip("/") + "/") for p in match.get("paths") or [] if p):
                 hit(sid, "cwd")
             names = [scope.get("name", "")] + list(scope.get("aliases") or [])
-            if lowered and any(self._mentioned(n.lower(), lowered) for n in names if n and len(n) >= 2):
+            said = [n for n in names if n and len(n) >= 2 and lowered and self._mentioned(n.lower(), lowered)]
+            if any(not is_broad(n) for n in said):
                 hit(sid, "mention")
+            elif said:
+                broad_only[sid] = said
             if signals.platform and signals.platform in (match.get("platforms") or []):
                 hit(sid, "platform")
             tool_prefixes = [t for t in match.get("tools") or [] if t]
@@ -182,6 +194,8 @@ class Matcher:
                 hit(sid, "topic")
 
         query_terms = [t for t in dict.fromkeys(tokens(signals.query)) if t]
+        if broad_only:
+            self._back_broad(data, acts, broad_only, query_terms, lowered, signals, hit)
         if query_terms:
             index = self.index(data)
             rare = [t for t in query_terms if index.idf.get(t, 0.0) >= self.MIN_IDF]
@@ -208,3 +222,29 @@ class Matcher:
                         and len(act.fact_scores) < self.MAX_LEXICAL_FACTS:
                     act.fact_scores[fid] = score
         return sorted(acts.values(), key=lambda a: (not a.strong, a.scope_id))
+
+    def _back_broad(self, data: dict[str, Any], acts: dict[str, Activation], broad_only: dict[str, list[str]],
+                    query_terms: list[str], lowered: str, signals: TurnSignals, hit: Any) -> None:
+        """A broad name ("Sam", "website") loads its scope only when the turn backs it up: another signal
+        for the scope, the scope already active this session, the owner's own reference ("my website",
+        "the thesis"), a message to a person or through an app ("ask Sam", "reply to the email"), or another
+        content word from the scope's facts."""
+        index = self.index(data)
+        for sid, said in broad_only.items():
+            kind = data["scopes"][sid].get("kind")
+            backed = (sid in acts and acts[sid].strong) or sid in signals.recent
+            backed = backed or any(re.search(r"\b(?:my|our|the)\s+" + re.escape(n.lower()) + r"\b", lowered)
+                                   for n in said)
+            if not backed and kind in ("person", "app"):
+                rest = lowered
+                for n in said:  # the name itself ("email") is not the intent
+                    rest = re.sub(r"\b" + re.escape(n.lower()) + r"\b", " ", rest)
+                backed = bool(_REACH_RE.search(rest))
+            if not backed:
+                own = {t for n in said for t in tokens(n)}
+                # Any content word of its facts will do: the name already points at this scope.
+                rest = {t for t in query_terms if t not in own}
+                backed = any(index.fact_scope.get(fid) == sid and rest & terms.keys()
+                             for fid, terms in index.docs.items())
+            if backed:
+                hit(sid, "mention")

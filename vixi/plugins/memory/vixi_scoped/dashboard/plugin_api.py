@@ -62,8 +62,12 @@ def snapshot(store: Any) -> dict[str, Any]:
         tally = counts.setdefault(fact.get("scope", ""), {"active": 0, "archived": 0, "expired": 0})
         tally[status] = tally.get(status, 0) + 1
         facts.append({**fact, "status": status})
+    from plugins.memory import import_provider_module
+
+    names_mod = import_provider_module("vixi_scoped", "names")
     scopes = [{**scope, "counts": counts.get(sid, {"active": 0, "archived": 0, "expired": 0}),
-               "note": data.get("notes", {}).get(sid)} for sid, scope in data.get("scopes", {}).items()]
+               "note": data.get("notes", {}).get(sid), "broad_names": names_mod.broad_names(scope)}
+              for sid, scope in data.get("scopes", {}).items()]
     # Live scopes first, most recently used first; archived ones last.
     scopes.sort(key=lambda s: s.get("last_active") or s.get("updated") or "", reverse=True)
     scopes.sort(key=lambda s: bool(s.get("archived")))

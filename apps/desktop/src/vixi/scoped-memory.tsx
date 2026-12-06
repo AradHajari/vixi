@@ -16,13 +16,13 @@ import { Input } from '@/components/ui/input'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Textarea } from '@/components/ui/textarea'
 import { type ProfileScope, profileScopeKey } from '@/hermes'
+import { registerPluginLocales, usePluginI18n } from '@/i18n'
 import { downloadTextFile } from '@/lib/download-text'
 import { Archive, ArchiveOff, Brain, Check, ChevronLeft, Download, Pencil, Pin, Plus, Trash2 } from '@/lib/icons'
 import { confirm } from '@/store/confirm'
 import { notifyError } from '@/store/notifications'
 import { usePortalShell } from '@/store/shell-variant'
 
-import { VIXI_SCOPED_MEMORY_COPY as copy } from './copy'
 import {
   addScopedFact,
   clearScopedNote,
@@ -41,8 +41,19 @@ import {
   updateScope,
   updateScopedFact
 } from './scoped-memory-api'
+import { SCOPED_MEMORY_I18N_ID, SCOPED_MEMORY_LOCALES, type ScopedMemoryMessages } from './scoped-memory-i18n'
 
 export const PROVIDER = 'vixi_scoped'
+
+registerPluginLocales(SCOPED_MEMORY_I18N_ID, SCOPED_MEMORY_LOCALES)
+
+type CopyKey = `kinds.${ScopedScope['kind']}` | keyof ScopedMemoryMessages
+type Translate = (key: CopyKey, ...args: unknown[]) => string
+
+/** The screen's strings in the app's language (upstream plugin i18n; English fallback). */
+function useCopy(): Translate {
+  return usePluginI18n(SCOPED_MEMORY_I18N_ID) as Translate
+}
 
 const queryKey = (scope?: ProfileScope) => ['vixi', 'scoped-memory', profileScopeKey(scope)] as const
 
@@ -57,9 +68,15 @@ function shortDate(iso: null | string | undefined): string {
   return Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString(undefined, { dateStyle: 'medium' })
 }
 
+/** `Sam`, `website` -> `“Sam”, “website”`. */
+function quoted(names: string[]): string {
+  return names.map(name => `“${name}”`).join(', ')
+}
+
 /** Run one write, report a refusal, then re-read the store. */
 function useWrite(scope: ProfileScope) {
   const client = useQueryClient()
+  const t = useCopy()
 
   return async (write: () => Promise<unknown>): Promise<boolean> => {
     try {
@@ -67,7 +84,7 @@ function useWrite(scope: ProfileScope) {
 
       return true
     } catch (error) {
-      notifyError(error, copy.actionFailed)
+      notifyError(error, t('actionFailed'))
 
       return false
     } finally {
@@ -90,6 +107,7 @@ function Block({ children, title }: { children: ReactNode; title: string }) {
 }
 
 function ProposalRow({ proposal, run, scope }: { proposal: ScopedProposal; run: Runner; scope: ProfileScope }) {
+  const t = useCopy()
   const origin = proposal.action === 'move' ? 'MEMORY.md' : proposal.origin.replace('_', ' ')
 
   return (
@@ -98,7 +116,7 @@ function ProposalRow({ proposal, run, scope }: { proposal: ScopedProposal; run: 
         <>
           <Button onClick={() => run(() => resolveScopedProposal(scope, proposal.id, true))} size="sm" type="button">
             <Check className="size-3.5" />
-            {copy.approve}
+            {t('approve')}
           </Button>
           <Button
             onClick={() => run(() => resolveScopedProposal(scope, proposal.id, false))}
@@ -106,11 +124,11 @@ function ProposalRow({ proposal, run, scope }: { proposal: ScopedProposal; run: 
             type="button"
             variant="outline"
           >
-            {copy.reject}
+            {t('reject')}
           </Button>
         </>
       }
-      description={copy.proposalTarget(proposal.scope, origin)}
+      description={t('proposalTarget', proposal.scope, origin)}
       title={proposal.text}
     />
   )
@@ -119,9 +137,11 @@ function ProposalRow({ proposal, run, scope }: { proposal: ScopedProposal; run: 
 type Runner = (write: () => Promise<unknown>) => Promise<boolean>
 
 function ScopeRow({ onOpen, scope }: { onOpen: () => void; scope: ScopedScope }) {
+  const t = useCopy()
+
   const description = [
-    copy.counts(scope.counts.active, scope.counts.archived + scope.counts.expired),
-    scope.note ? copy.leftOff(scope.note.text) : ''
+    t('counts', scope.counts.active, scope.counts.archived + scope.counts.expired),
+    scope.note ? t('leftOff', scope.note.text) : ''
   ]
     .filter(Boolean)
     .join(' · ')
@@ -130,15 +150,20 @@ function ScopeRow({ onOpen, scope }: { onOpen: () => void; scope: ScopedScope })
     <ListRow
       action={
         <Button onClick={onOpen} size="sm" type="button" variant="outline">
-          {copy.open}
+          {t('open')}
         </Button>
       }
       description={<span className="line-clamp-2">{description}</span>}
       title={
         <span className="inline-flex min-w-0 items-center gap-2">
           <span className="truncate">{scope.name}</span>
-          <Pill>{copy.kinds[scope.kind] ?? scope.kind}</Pill>
-          {scope.archived && <Pill tone="warn">{copy.archivedScope}</Pill>}
+          <Pill>{t(`kinds.${scope.kind}`)}</Pill>
+          {scope.archived && <Pill tone="warn">{t('archivedScope')}</Pill>}
+          {!scope.archived && (scope.broad_names?.length ?? 0) > 0 && (
+            <Pill title={t('broadNames', quoted(scope.broad_names ?? []))} tone="warn">
+              {t('broadPill')}
+            </Pill>
+          )}
         </span>
       }
     />
@@ -146,24 +171,23 @@ function ScopeRow({ onOpen, scope }: { onOpen: () => void; scope: ScopedScope })
 }
 
 function ScopeList({ onOpen, state }: { onOpen: (id: string) => void; state: ScopedMemoryState }) {
+  const t = useCopy()
   const [filter, setFilter] = useState('')
   const needle = filter.trim().toLowerCase()
 
   const visible = state.scopes.filter(
-    scope =>
-      !needle ||
-      [scope.name, scope.id, ...scope.aliases].some(name => name.toLowerCase().includes(needle))
+    scope => !needle || [scope.name, scope.id, ...scope.aliases].some(name => name.toLowerCase().includes(needle))
   )
 
   return (
-    <Block title={copy.scopesTitle}>
+    <Block title={t('scopesTitle')}>
       {state.scopes.length > 6 && (
         <ListRow
           title={
             <Input
-              aria-label={copy.filterPlaceholder}
+              aria-label={t('filterPlaceholder')}
               onChange={event => setFilter(event.target.value)}
-              placeholder={copy.filterPlaceholder}
+              placeholder={t('filterPlaceholder')}
               value={filter}
             />
           }
@@ -171,9 +195,9 @@ function ScopeList({ onOpen, state }: { onOpen: (id: string) => void; state: Sco
         />
       )}
       {state.scopes.length === 0 ? (
-        <SettingsEmptyRow title={copy.noScopes} />
+        <SettingsEmptyRow title={t('noScopes')} />
       ) : visible.length === 0 ? (
-        <SettingsEmptyRow title={copy.noMatches} />
+        <SettingsEmptyRow title={t('noMatches')} />
       ) : (
         visible.map(scope => <ScopeRow key={scope.id} onOpen={() => onOpen(scope.id)} scope={scope} />)
       )}
@@ -192,6 +216,7 @@ function FactEditor({
   run: Runner
   scope: ProfileScope
 }) {
+  const t = useCopy()
   const [text, setText] = useState(fact.text)
   const [until, setUntil] = useState(fact.until ? fact.until.slice(0, 10) : '')
   const [sensitive, setSensitive] = useState(fact.sensitivity === 'sensitive')
@@ -212,12 +237,12 @@ function FactEditor({
 
   return (
     <div className="grid gap-2 py-3">
-      <Textarea aria-label={copy.edit} onChange={event => setText(event.target.value)} value={text} />
+      <Textarea aria-label={t('edit')} onChange={event => setText(event.target.value)} value={text} />
       <div className="flex flex-wrap items-center gap-3">
         <label className="inline-flex items-center gap-2 text-[length:var(--conversation-caption-font-size)]">
-          {copy.untilLabel}
+          {t('untilLabel')}
           <Input
-            aria-label={copy.untilLabel}
+            aria-label={t('untilLabel')}
             className="w-40"
             onChange={event => setUntil(event.target.value)}
             type="date"
@@ -226,18 +251,18 @@ function FactEditor({
         </label>
         <label className="inline-flex items-center gap-2 text-[length:var(--conversation-caption-font-size)]">
           <Checkbox
-            aria-label={copy.sensitiveLabel}
+            aria-label={t('sensitiveLabel')}
             checked={sensitive}
             onCheckedChange={value => setSensitive(value === true)}
           />
-          {copy.sensitiveLabel}
+          {t('sensitiveLabel')}
         </label>
         <span className="ml-auto flex gap-2">
           <Button disabled={!text.trim()} onClick={save} size="sm" type="button">
-            {copy.save}
+            {t('save')}
           </Button>
           <Button onClick={onDone} size="sm" type="button" variant="outline">
-            {copy.cancel}
+            {t('cancel')}
           </Button>
         </span>
       </div>
@@ -245,40 +270,41 @@ function FactEditor({
   )
 }
 
-function factMeta(fact: ScopedFact): ReactNode {
+function factMeta(fact: ScopedFact, t: Translate): ReactNode {
   const pills: ReactNode[] = []
 
   if (fact.pinned) {
-    pills.push(<Pill key="pin">{copy.pinned}</Pill>)
+    pills.push(<Pill key="pin">{t('pinned')}</Pill>)
   }
 
   if (fact.sensitivity === 'sensitive') {
     pills.push(
       <Pill key="private" tone="warn">
-        {copy.sensitive}
+        {t('sensitive')}
       </Pill>
     )
   }
 
   if (fact.status === 'expired') {
-    pills.push(<Pill key="expired">{copy.expired}</Pill>)
+    pills.push(<Pill key="expired">{t('expired')}</Pill>)
   } else if (fact.until) {
-    pills.push(<Pill key="until">{copy.expires(shortDate(fact.until))}</Pill>)
+    pills.push(<Pill key="until">{t('expires', shortDate(fact.until))}</Pill>)
   }
 
   if (fact.status === 'archived') {
-    pills.push(<Pill key="archived">{copy.archived}</Pill>)
+    pills.push(<Pill key="archived">{t('archived')}</Pill>)
   }
 
   return (
     <span className="inline-flex flex-wrap items-center gap-1.5">
       {pills}
-      {fact.hits > 0 && <span>{copy.used(fact.hits)}</span>}
+      {fact.hits > 0 && <span>{t('used', fact.hits)}</span>}
     </span>
   )
 }
 
 function FactRow({ fact, run, scope }: { fact: ScopedFact; run: Runner; scope: ProfileScope }) {
+  const t = useCopy()
   const [editing, setEditing] = useState(false)
   const live = fact.status === 'active'
 
@@ -288,11 +314,11 @@ function FactRow({ fact, run, scope }: { fact: ScopedFact; run: Runner; scope: P
 
   const remove = async () => {
     const ok = await confirm({
-      cancelLabel: copy.cancel,
-      confirmLabel: copy.delete,
-      description: copy.deleteConfirmBody,
+      cancelLabel: t('cancel'),
+      confirmLabel: t('delete'),
+      description: t('deleteConfirmBody'),
       destructive: true,
-      title: copy.deleteConfirmTitle
+      title: t('deleteConfirmTitle')
     })
 
     if (ok) {
@@ -306,11 +332,11 @@ function FactRow({ fact, run, scope }: { fact: ScopedFact; run: Runner; scope: P
         <>
           {live && (
             <Button
-              aria-label={fact.pinned ? copy.unpin : copy.pin}
+              aria-label={fact.pinned ? t('unpin') : t('pin')}
               aria-pressed={fact.pinned}
               onClick={() => run(() => updateScopedFact(scope, fact.id, { pinned: !fact.pinned }))}
               size="xs"
-              title={fact.pinned ? copy.unpin : copy.pin}
+              title={fact.pinned ? t('unpin') : t('pin')}
               type="button"
               variant="ghost"
             >
@@ -318,47 +344,48 @@ function FactRow({ fact, run, scope }: { fact: ScopedFact; run: Runner; scope: P
             </Button>
           )}
           <Button
-            aria-label={copy.edit}
+            aria-label={t('edit')}
             onClick={() => setEditing(true)}
             size="xs"
-            title={copy.edit}
+            title={t('edit')}
             type="button"
             variant="ghost"
           >
             <Pencil />
           </Button>
           <Button
-            aria-label={live ? copy.archive : copy.restore}
+            aria-label={live ? t('archive') : t('restore')}
             onClick={() =>
               run(() =>
                 updateScopedFact(scope, fact.id, live ? { status: 'archived' } : { status: 'active', until: null })
               )
             }
             size="xs"
-            title={live ? copy.archive : copy.restore}
+            title={live ? t('archive') : t('restore')}
             type="button"
             variant="ghost"
           >
             {live ? <Archive /> : <ArchiveOff />}
           </Button>
-          <Button aria-label={copy.delete} onClick={remove} size="xs" title={copy.delete} type="button" variant="ghost">
+          <Button aria-label={t('delete')} onClick={remove} size="xs" title={t('delete')} type="button" variant="ghost">
             <Trash2 />
           </Button>
         </>
       }
-      description={factMeta(fact)}
+      description={factMeta(fact, t)}
       title={<span className="whitespace-pre-wrap">{fact.text}</span>}
     />
   )
 }
 
 function NoteRow({ run, scope, scoped }: { run: Runner; scope: ProfileScope; scoped: ScopedScope }) {
+  const t = useCopy()
   const [draft, setDraft] = useState<null | string>(null)
 
   if (draft !== null) {
     return (
       <div className="grid gap-2 py-3">
-        <Textarea aria-label={copy.noteTitle} onChange={event => setDraft(event.target.value)} value={draft} />
+        <Textarea aria-label={t('noteTitle')} onChange={event => setDraft(event.target.value)} value={draft} />
         <span className="flex justify-end gap-2">
           <Button
             disabled={!draft.trim()}
@@ -366,10 +393,10 @@ function NoteRow({ run, scope, scoped }: { run: Runner; scope: ProfileScope; sco
             size="sm"
             type="button"
           >
-            {copy.save}
+            {t('save')}
           </Button>
           <Button onClick={() => setDraft(null)} size="sm" type="button" variant="outline">
-            {copy.cancel}
+            {t('cancel')}
           </Button>
         </span>
       </div>
@@ -382,23 +409,24 @@ function NoteRow({ run, scope, scoped }: { run: Runner; scope: ProfileScope; sco
         <>
           <Button onClick={() => setDraft(scoped.note?.text ?? '')} size="sm" type="button" variant="outline">
             <Pencil className="size-3.5" />
-            {copy.editNote}
+            {t('editNote')}
           </Button>
           {scoped.note && (
             <Button onClick={() => run(() => clearScopedNote(scope, scoped.id))} size="sm" type="button" variant="text">
-              {copy.clearNote}
+              {t('clearNote')}
             </Button>
           )}
         </>
       }
-      description={scoped.note ? scoped.note.text : copy.noteEmpty}
+      description={scoped.note ? scoped.note.text : t('noteEmpty')}
       hint={scoped.note ? shortDate(scoped.note.updated) : undefined}
-      title={copy.noteTitle}
+      title={t('noteTitle')}
     />
   )
 }
 
 function ScopeHeader({ run, scope, scoped }: { run: Runner; scope: ProfileScope; scoped: ScopedScope }) {
+  const t = useCopy()
   const [name, setName] = useState(scoped.name)
   const [aliases, setAliases] = useState(scoped.aliases.join(', '))
 
@@ -418,22 +446,25 @@ function ScopeHeader({ run, scope, scoped }: { run: Runner; scope: ProfileScope;
   return (
     <>
       <ListRow
-        action={<Input aria-label={copy.nameLabel} onChange={event => setName(event.target.value)} value={name} />}
+        action={<Input aria-label={t('nameLabel')} onChange={event => setName(event.target.value)} value={name} />}
         hint={scoped.id}
-        title={copy.nameLabel}
+        title={t('nameLabel')}
       />
       <ListRow
         action={
-          <Input aria-label={copy.aliasesLabel} onChange={event => setAliases(event.target.value)} value={aliases} />
+          <Input aria-label={t('aliasesLabel')} onChange={event => setAliases(event.target.value)} value={aliases} />
         }
-        description={copy.aliasesHint}
-        title={copy.aliasesLabel}
+        description={t('aliasesHint')}
+        title={t('aliasesLabel')}
       />
+      {(scoped.broad_names?.length ?? 0) > 0 && (
+        <ListRow description={t('broadNames', quoted(scoped.broad_names ?? []))} title={t('broadPill')} />
+      )}
       {dirty && (
         <ListRow
           action={
             <Button onClick={save} size="sm" type="button">
-              {copy.save}
+              {t('save')}
             </Button>
           }
           title=""
@@ -448,17 +479,18 @@ function ScopeHeader({ run, scope, scoped }: { run: Runner; scope: ProfileScope;
             variant="outline"
           >
             {scoped.archived ? <ArchiveOff className="size-3.5" /> : <Archive className="size-3.5" />}
-            {scoped.archived ? copy.restoreScope : copy.archiveScope}
+            {scoped.archived ? t('restoreScope') : t('archiveScope')}
           </Button>
         }
-        description={copy.archiveScopeBody}
-        title={scoped.archived ? copy.restoreScope : copy.archiveScope}
+        description={t('archiveScopeBody')}
+        title={scoped.archived ? t('restoreScope') : t('archiveScope')}
       />
     </>
   )
 }
 
 function AddFactRow({ run, scope, scopeId }: { run: Runner; scope: ProfileScope; scopeId: string }) {
+  const t = useCopy()
   const [text, setText] = useState('')
 
   const add = async () => {
@@ -472,19 +504,19 @@ function AddFactRow({ run, scope, scopeId }: { run: Runner; scope: ProfileScope;
       action={
         <Button disabled={!text.trim()} onClick={add} size="sm" type="button">
           <Plus className="size-3.5" />
-          {copy.add}
+          {t('add')}
         </Button>
       }
       title={
         <Input
-          aria-label={copy.addPlaceholder}
+          aria-label={t('addPlaceholder')}
           onChange={event => setText(event.target.value)}
           onKeyDown={event => {
             if (event.key === 'Enter') {
               void add()
             }
           }}
-          placeholder={copy.addPlaceholder}
+          placeholder={t('addPlaceholder')}
           value={text}
         />
       }
@@ -507,6 +539,7 @@ function ScopeDetail({
   scoped: ScopedScope
   state: ScopedMemoryState
 }) {
+  const t = useCopy()
   const [view, setView] = useState<FactView>('active')
   const facts = state.facts.filter(fact => fact.scope === scoped.id)
   const shown = facts.filter(fact => (view === 'active' ? fact.status === 'active' : fact.status !== 'active'))
@@ -516,21 +549,21 @@ function ScopeDetail({
       <div className="mb-3">
         <Button onClick={onBack} size="sm" type="button" variant="ghost">
           <ChevronLeft className="size-3.5" />
-          {copy.back}
+          {t('back')}
         </Button>
       </div>
       <Block title={scoped.name}>
         <ScopeHeader key={scoped.updated} run={run} scope={scope} scoped={scoped} />
         <NoteRow run={run} scope={scope} scoped={scoped} />
       </Block>
-      <Block title={copy.factsTitle}>
+      <Block title={t('factsTitle')}>
         <ListRow
           title={
             <SegmentedControl<FactView>
               onChange={setView}
               options={[
-                { id: 'active', label: copy.counts(facts.filter(f => f.status === 'active').length, 0) },
-                { id: 'archived', label: copy.archivedFactsTitle }
+                { id: 'active', label: t('counts', facts.filter(f => f.status === 'active').length, 0) },
+                { id: 'archived', label: t('archivedFactsTitle') }
               ]}
               sizing="content"
               value={view}
@@ -539,7 +572,7 @@ function ScopeDetail({
           wide
         />
         {shown.length === 0 ? (
-          <SettingsEmptyRow title={copy.noFacts} />
+          <SettingsEmptyRow title={t('noFacts')} />
         ) : (
           shown.map(fact => <FactRow fact={fact} key={`${fact.id}:${fact.updated}`} run={run} scope={scope} />)
         )}
@@ -550,6 +583,7 @@ function ScopeDetail({
 }
 
 function Options({ run, scope, settings }: { run: Runner; scope: ProfileScope; settings: ScopedSettings }) {
+  const t = useCopy()
   const set = (values: Partial<ScopedSettings>) => run(() => saveScopedSettings(scope, values))
 
   const exportAll = () =>
@@ -559,34 +593,34 @@ function Options({ run, scope, settings }: { run: Runner; scope: ProfileScope; s
     })
 
   return (
-    <Block title={copy.optionsTitle}>
+    <Block title={t('optionsTitle')}>
       <ToggleRow
         checked={settings.extract_on_session_end}
-        description={copy.extractBody}
-        label={copy.extract}
+        description={t('extractBody')}
+        label={t('extract')}
         onChange={on => set({ extract_on_session_end: on })}
       />
       <ToggleRow
         checked={settings.review_writes}
-        description={copy.reviewWritesBody}
-        label={copy.reviewWrites}
+        description={t('reviewWritesBody')}
+        label={t('reviewWrites')}
         onChange={on => set({ review_writes: on })}
       />
       <ToggleRow
         checked={settings.auto_move_builtin}
-        description={copy.autoMoveBody}
-        label={copy.autoMove}
+        description={t('autoMoveBody')}
+        label={t('autoMove')}
         onChange={on => set({ auto_move_builtin: on })}
       />
       <ListRow
         action={
           <Button onClick={exportAll} size="sm" type="button" variant="outline">
             <Download className="size-3.5" />
-            {copy.exportTitle}
+            {t('exportTitle')}
           </Button>
         }
-        description={copy.exportBody}
-        title={copy.exportTitle}
+        description={t('exportBody')}
+        title={t('exportTitle')}
       />
     </Block>
   )
@@ -594,6 +628,7 @@ function Options({ run, scope, settings }: { run: Runner; scope: ProfileScope; s
 
 /** The whole screen for one settings scope (profile or remote connection). */
 export function ScopedMemoryPanel({ profile }: { profile?: string }) {
+  const t = useCopy()
   const scope = useSettingsRequestScope(profile)
   const query = useQuery({ queryKey: queryKey(scope), queryFn: () => getScopedMemory(scope), retry: false })
   const run = useWrite(scope)
@@ -609,17 +644,17 @@ export function ScopedMemoryPanel({ profile }: { profile?: string }) {
     const unavailable = query.error instanceof ScopedMemoryUnavailableError
 
     return (
-      <Block title={copy.title}>
+      <Block title={t('title')}>
         <ListRow
           action={
             unavailable ? null : (
               <Button onClick={() => void query.refetch()} size="sm" type="button" variant="outline">
-                {copy.retry}
+                {t('retry')}
               </Button>
             )
           }
-          description={unavailable ? copy.unavailable : undefined}
-          title={unavailable ? copy.title : copy.loadFailed}
+          description={unavailable ? t('unavailable') : undefined}
+          title={unavailable ? t('title') : t('loadFailed')}
         />
       </Block>
     )
@@ -628,12 +663,12 @@ export function ScopedMemoryPanel({ profile }: { profile?: string }) {
   return (
     <div data-testid="vixi-scoped-memory">
       {!state.provider_active && (
-        <Block title={copy.title}>
-          <ListRow description={copy.inactiveBody} title={copy.inactiveTitle} />
+        <Block title={t('title')}>
+          <ListRow description={t('inactiveBody')} title={t('inactiveTitle')} />
         </Block>
       )}
       {state.proposals.length > 0 && (
-        <Block title={copy.proposalsTitle}>
+        <Block title={t('proposalsTitle')}>
           {state.proposals.map(proposal => (
             <ProposalRow key={proposal.id} proposal={proposal} run={run} scope={scope} />
           ))}

@@ -223,6 +223,7 @@ class VixiScopedMemoryProvider(MemoryProvider):
         return matcher_mod.TurnSignals(
             query=" ".join([query or "", *state.authors]), repo=scopes_mod.repo_for_cwd(cwd), cwd=cwd,
             platform=self._platform, tools=state.tools, topics=tuple(_HASHTAG_RE.findall(query or "")),
+            recent=tuple(state.scopes),
         )
 
     def prefetch(self, query: str, *, session_id: str = "") -> str:

@@ -3,7 +3,7 @@
 
     scripts/run-in-hermes-env python3 vixi/evals/scoped_memory/run.py                 # offline (no model, $0)
     scripts/run-in-hermes-env python3 vixi/evals/scoped_memory/run.py --bench         # + LongMemEval/LoCoMo pass
-    scripts/run-in-hermes-env python3 vixi/evals/scoped_memory/run.py --llm --model-home DIR [--max-calls 150]
+    scripts/run-in-hermes-env python3 vixi/evals/scoped_memory/run.py --llm [--fake] [--max-usd 5]   # VIXI_EVAL_* env
 
 Conditions, all built from ``world.json`` through the real stores (upstream ``MemoryStore``, the plugin's
 ``ScopedStore`` and provider):
@@ -18,9 +18,9 @@ Offline metrics (per probe in ``probes.json``; context = memory text the model w
 context accuracy (every ``need`` present, no ``forbid``), leakage (a probe whose context holds a scoped
 fact from a scope not ``relevant`` to it), sensitive exposure (a sensitive fact in a group chat), memory
 tokens per call (chars / 4), recall latency. ``--bench`` replays LongMemEval and LoCoMo questions (none
-of them about this owner) and counts false activations. ``--llm`` additionally asks a model through
-upstream's auxiliary client (whatever ``--model-home``'s config routes ``auxiliary.vixi_scoped_eval`` to)
-for answers, tool routing and session-end extraction; spend comes from the responses' usage.
+of them about this owner) and counts false activations. ``--llm`` runs the model passes of
+``model_pass.py`` (answers, tool routing, session-end continuity, LongMemEval-S and LoCoMo subsets) against
+an OpenAI-compatible endpoint (``model.py``), under a hard spend cap.
 """
 
 from __future__ import annotations
@@ -44,8 +44,8 @@ sys.path.insert(0, str(ROOT))
 WORLD = json.loads((HERE / "world.json").read_text())
 PROBES = json.loads((HERE / "probes.json").read_text())
 LME = Path.home() / "dev/vixi-root/qa-archive/phase2/f2-memory/data/longmemeval_oracle.json"
+LME_S = Path.home() / "dev/vixi-root/bench-data/longmemeval/dl/longmemeval_s_cleaned.json"
 LOCOMO = Path.home() / "dev/vixi-root/bench-data/locomo/locomo/data/locomo10.json"
-BASE_SYSTEM = "You are Vixi, a personal AI agent. Answer the user's request directly and concisely."
 
 
 def tok(text: str) -> int:
@@ -297,79 +297,22 @@ def bench(base: Path) -> dict[str, Any]:
     return out
 
 
-# ---------------------------------------------------------------------------------------------- model pass
-
-class Ledger:
-    def __init__(self, max_calls: int) -> None:
-        self.max_calls, self.calls, self.tin, self.tout = max_calls, 0, 0, 0
-
-    def ask(self, system: str, user: str, *, tools: Optional[list[dict[str, Any]]] = None, max_tokens: int = 350) -> Any:
-        from agent.auxiliary_client import call_llm
-
-        if self.calls >= self.max_calls:
-            raise RuntimeError("model-call budget reached")
-        self.calls += 1
-        kwargs: dict[str, Any] = {"task": "vixi_scoped_eval", "messages": [
-            {"role": "system", "content": system}, {"role": "user", "content": user}],
-            "max_tokens": max_tokens, "temperature": 0, "timeout": 90}
-        if tools:
-            kwargs["tools"] = [{"type": "function", "function": t} for t in tools]
-        response = call_llm(**kwargs)
-        usage = getattr(response, "usage", None)
-        self.tin += int(getattr(usage, "prompt_tokens", 0) or 0)
-        self.tout += int(getattr(usage, "completion_tokens", 0) or 0)
-        return response.choices[0].message
-
-
-def llm_pass(base: Path, ledger: Ledger) -> dict[str, Any]:
-    out: dict[str, Any] = {}
-    for name in ("upstream_default", "upstream_unlimited", "scoped"):
-        cond = Condition(name, base / "llm")
-        rows = []
-        for p in PROBES["probes"]:
-            if not (p.get("answer") or p.get("answer_absent")):
-                continue
-            ctx = cond.context(p, f"llm-{name}-{p['id']}")
-            msg = ledger.ask(f"{BASE_SYSTEM}\n\n{ctx['system']}", (ctx["recall"] + "\n\n" if ctx["recall"] else "") + p["query"])
-            answer = msg.content or ""
-            ok = all(re.search(rx, answer, re.IGNORECASE | re.MULTILINE) for rx in p.get("answer", []))
-            ok = ok and not any(re.search(rx, answer, re.IGNORECASE) for rx in p.get("answer_absent", []))
-            rows.append({"id": p["id"], "ok": bool(ok), "answer": answer[:300]})
-        out[name] = {"answer_accuracy": round(sum(r["ok"] for r in rows) / max(1, len(rows)), 3), "rows": rows}
-    # Tool routing: does the agent put a scope-specific statement in scoped_memory?
-    from plugins.memory import import_provider_module
-
-    scoped = import_provider_module("vixi_scoped")
-    memory_schema = {"name": "memory", "description": "Save durable facts to persistent memory (MEMORY.md for notes, "
-                     "USER.md for who the user is); injected into every future session.",
-                     "parameters": {"type": "object", "properties": {"action": {"type": "string", "enum": ["add"]},
-                                    "target": {"type": "string", "enum": ["memory", "user"]},
-                                    "content": {"type": "string"}}, "required": ["action", "target", "content"]}}
-    cond = Condition("scoped", base / "route")
-    provider = cond.provider("route", {})
-    system = f"{BASE_SYSTEM}\n\n{provider.system_prompt_block()}"
-    routed = []
-    for item in PROBES["routing"]["items"]:
-        msg = ledger.ask(system, item["say"], tools=[memory_schema, scoped.TOOL_SCHEMA], max_tokens=200)
-        names = [c.function.name for c in (msg.tool_calls or [])]
-        targets = [json.loads(c.function.arguments or "{}").get("target", "") for c in (msg.tool_calls or [])
-                   if c.function.name == "memory"]
-        picked = names[0] if names else "none"
-        ok = picked in item["want"].split("|") or (picked == "memory" and "memory" in item["want"])
-        routed.append({"say": item["say"], "picked": picked, "targets": targets, "ok": ok})
-    out["routing_accuracy"] = round(sum(r["ok"] for r in routed) / len(routed), 3)
-    out["routing"] = routed
-    return out
-
-
 # ---------------------------------------------------------------------------------------------- main
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--bench", action="store_true", help="LongMemEval / LoCoMo false-activation pass (local data)")
-    ap.add_argument("--llm", action="store_true", help="answers, routing and extraction through a model")
-    ap.add_argument("--model-home", help="HERMES_HOME whose config routes auxiliary.vixi_scoped_eval (with --llm)")
-    ap.add_argument("--max-calls", type=int, default=150)
+    ap.add_argument("--llm", action="store_true", help="the model passes (model_pass.py); VIXI_EVAL_* env")
+    ap.add_argument("--fake", action="store_true", help="with --llm: a local stand-in model ($0), for dry runs")
+    ap.add_argument("--parts", default="synthetic,continuity,longmemeval,locomo")
+    ap.add_argument("--max-usd", type=float, default=5.0, help="hard spend cap for --llm")
+    ap.add_argument("--price-in", type=float, default=1.0, help="USD per million input tokens")
+    ap.add_argument("--price-out", type=float, default=5.0, help="USD per million output tokens")
+    ap.add_argument("--lme", default=str(LME_S), help="longmemeval_s_cleaned.json")
+    ap.add_argument("--locomo", default=str(LOCOMO), help="locomo10.json")
+    ap.add_argument("--lme-per-type", type=int, default=2)
+    ap.add_argument("--lme-sessions", type=int, default=10)
+    ap.add_argument("--locomo-questions", type=int, default=32)
     ap.add_argument("--out", default=str(HERE / "results" / f"{datetime.now(UTC):%Y-%m-%d}.json"))
     a = ap.parse_args()
     report: dict[str, Any] = {"when": datetime.now(UTC).isoformat(timespec="seconds"),
@@ -381,15 +324,14 @@ def main() -> int:
         report["scale_latency"] = scale(base)
         if a.bench:
             report["bench"] = bench(base)
-        if a.llm:
-            if not a.model_home:
-                ap.error("--llm needs --model-home (a HERMES_HOME with a model configured)")
-            os.environ["HERMES_HOME"] = a.model_home
-            ledger = Ledger(a.max_calls)
-            try:
-                report["llm"] = llm_pass(base, ledger)
-            finally:
-                report["llm_spend"] = {"calls": ledger.calls, "input_tokens": ledger.tin, "output_tokens": ledger.tout}
+    if a.llm:
+        from vixi.evals.scoped_memory import model_pass
+        from vixi.evals.scoped_memory.model import Model
+
+        model = Model(max_usd=a.max_usd, price_in=a.price_in, price_out=a.price_out, fake=a.fake)
+        report["llm"] = model_pass.run(model, Condition, PROBES, parts=a.parts.split(","), lme=Path(a.lme),
+                                       locomo_path=Path(a.locomo), lme_per_type=a.lme_per_type,
+                                       lme_sessions=a.lme_sessions, locomo_questions=a.locomo_questions)
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
@@ -397,10 +339,23 @@ def main() -> int:
                for k, r in report["offline"].items()}
     print(json.dumps({"offline": summary, "sessions": {k: r["sessions"] for k, r in report["offline"].items()},
                       "scale": report["scale_latency"], "bench": {k: {m: v for m, v in r.items() if m != "examples"}
-                                                                 for k, r in report.get("bench", {}).items()}},
-                     indent=1))
+                                                                 for k, r in report.get("bench", {}).items()},
+                      "llm": _llm_summary(report.get("llm"))}, indent=1))
     print(f"wrote {out}")
     return 0
+
+
+def _llm_summary(llm: Optional[dict[str, Any]]) -> Any:
+    """Headline numbers of the model passes (the rows stay in the JSON file)."""
+    if not llm:
+        return None
+    out: dict[str, Any] = {"spend": {k: v for k, v in llm.get("spend", {}).items() if k != "by_purpose"}}
+    for part, res in llm.items():
+        if part == "spend" or not isinstance(res, dict):
+            continue
+        out[part] = {k: ({m: x for m, x in v.items() if m != "rows"} if isinstance(v, dict) else v)
+                     for k, v in res.items() if k not in ("rows", "ingest", "memory_md", "scoped_store")}
+    return out
 
 
 if __name__ == "__main__":

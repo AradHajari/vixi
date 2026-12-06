@@ -16,6 +16,8 @@ export interface ScopedNote {
 export interface ScopedScope {
   aliases: string[]
   archived: boolean
+  /** Name and aliases too common to load the scope alone (absent from older backends). */
+  broad_names?: string[]
   counts: Record<FactStatus, number>
   id: string
   kind: ScopeKind

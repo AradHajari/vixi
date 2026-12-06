@@ -83,8 +83,9 @@ const state: ScopedMemoryState = {
   provider_active: true,
   scopes: [
     {
-      aliases: ['rocket app'],
+      aliases: ['rocket app', 'website'],
       archived: false,
+      broad_names: ['website'],
       counts,
       id: 'repo:github.com/acme/rocket',
       kind: 'repo',
@@ -129,6 +130,8 @@ describe('ScopedMemoryPanel', () => {
     expect(await screen.findByText('rocket')).toBeTruthy()
     expect(screen.getByText(/2 facts · 1 archived · Left off: Goal: ship login/)).toBeTruthy()
     expect(screen.getByText('Sam wants agendas a day ahead')).toBeTruthy()
+    // "website" is too common to load the scope alone: the row says so.
+    expect(screen.getByText('Common name')).toBeTruthy()
 
     fireEvent.click(screen.getByRole('button', { name: /Approve/ }))
 
@@ -147,9 +150,7 @@ describe('ScopedMemoryPanel', () => {
     expect(screen.queryByText('Use yarn')).toBeNull()
 
     fireEvent.click(screen.getAllByRole('button', { name: 'Pin' })[0])
-    await waitFor(() =>
-      expect(api.updateScopedFact).toHaveBeenCalledWith(undefined, 'f_build', { pinned: true })
-    )
+    await waitFor(() => expect(api.updateScopedFact).toHaveBeenCalledWith(undefined, 'f_build', { pinned: true }))
 
     fireEvent.change(screen.getByRole('textbox', { name: /Add a fact/ }), { target: { value: 'Deploys on Fridays' } })
     fireEvent.click(screen.getByRole('button', { name: /^Add$/ }))
@@ -182,6 +183,26 @@ describe('ScopedMemoryPanel', () => {
 
     expect(await screen.findByText('This agent runs a version without scoped memory.')).toBeTruthy()
     expect(screen.queryByRole('button', { name: /Try again/ })).toBeNull()
+  })
+})
+
+describe('scoped memory strings', () => {
+  it('every locale carries every key, and a locale switch changes the words', async () => {
+    const { SCOPED_MEMORY_LOCALES } = await import('./scoped-memory-i18n')
+    const { translatePlugin } = await import('@/i18n')
+    const keys = (tree: object, prefix = ''): string[] =>
+      Object.entries(tree).flatMap(([key, value]) =>
+        typeof value === 'object' && value ? keys(value, `${prefix}${key}.`) : [`${prefix}${key}`]
+      )
+    const english = keys(SCOPED_MEMORY_LOCALES.en ?? {}).sort()
+
+    for (const [locale, bundle] of Object.entries(SCOPED_MEMORY_LOCALES)) {
+      expect([locale, keys(bundle ?? {}).sort()]).toEqual([locale, english])
+    }
+
+    expect(translatePlugin('vixi_scoped', 'en', 'counts', [3, 1], 'classic')).toBe('3 facts · 1 archived')
+    expect(translatePlugin('vixi_scoped', 'ru', 'counts', [3, 0], 'classic')).toBe('3 факта')
+    expect(translatePlugin('vixi_scoped', 'ja', 'kinds.repo', [], 'classic')).toBe('リポジトリ')
   })
 })
 

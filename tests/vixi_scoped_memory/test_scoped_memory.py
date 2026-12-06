@@ -194,7 +194,7 @@ def test_sensitive_facts_stay_out_of_group_chats(home):
     listed = json.loads(group.handle_tool_call("scoped_memory", {"action": "list", "scope": "Sam"}))
     assert all("surgery" not in f["text"] for f in listed["facts"])
     dm = _provider(home, session="d")
-    assert "surgery" in dm.prefetch("how is Sam doing?", session_id="d")
+    assert "surgery" in dm.prefetch("message Sam to see how he is doing", session_id="d")
 
 
 def test_lexical_match_needs_several_rare_words(home):
@@ -208,6 +208,28 @@ def test_lexical_match_needs_several_rare_words(home):
     assert p.prefetch("is the job done?", session_id="s1") == ""
     hit = p.prefetch("did the restic backup to backblaze finish?", session_id="s1")
     assert "restic" in hit and "Sourdough" not in hit
+
+
+def test_broad_names_need_backing(home):
+    names_mod = import_provider_module("vixi_scoped", "names")
+    assert names_mod.is_broad("Sam") and names_mod.is_broad("website") and names_mod.is_broad("PR")
+    assert not any(names_mod.is_broad(n) for n in ("Sam Lee", "Priya", "vixi", "LiteLLM", "vixi-next", "Notion"))
+    store = store_mod.ScopedStore(home)
+    store.add_fact("person:Sam", "Sam wants agendas a day ahead of each review")
+    store.update_scope("person:sam", aliases=["Sam Lee"])
+    store.add_fact("repo:site", "Deploy the site with make publish")
+    store.update_scope("repo:site", aliases=["website"])
+    p = _provider(home)
+    # Another Sam, someone else's website: nothing loads.
+    assert p.prefetch("Sam went hiking with Caroline last summer", session_id="a") == ""
+    assert p.prefetch("I found a website with good hiking trails", session_id="a") == ""
+    # Backed: a message to Sam, his full name, a fact word, the owner's own website.
+    assert "agendas" in p.prefetch("ask Sam if Thursday works", session_id="b")
+    assert "agendas" in p.prefetch("what does Sam Lee think?", session_id="c")
+    assert "agendas" in p.prefetch("is the review with Sam on?", session_id="d")
+    assert "make publish" in p.prefetch("how do I deploy my website?", session_id="e")
+    # Once active in a session, the bare name keeps it (nothing new to inject, but no lookup refused).
+    assert p._matcher.activate(store.read(), matcher_mod.TurnSignals(query="and Sam?", recent=("person:sam",)))
 
 
 def test_budget_caps_injection_and_pins_go_first(home):
