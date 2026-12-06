@@ -64,3 +64,9 @@ Examples:
         "urls", nargs="*", default=[],
         help="One or more paste URLs to delete (e.g. https://paste.rs/abc123)")
     debug_parser.set_defaults(func=cmd_debug)
+
+
+# Vixi: `--nous` (an upload to Nous diagnostics storage) is off and leaves --help (vixi/backend/diagnostics.py).
+from vixi.backend.diagnostics import without_nous_help as _vixi_without_nous_help
+
+build_debug_parser = _vixi_without_nous_help(build_debug_parser)

@@ -7,11 +7,14 @@
 //   3. css:   brand.css after upstream's index.css (faces, pre-hydration palette)
 //   4. html:  page title; upstream's Google-hosted faces give way to Vixi's bundled ones
 //   5. mark:  the sidebar's two-line "Hermes / Agent" lockup reads "Vixi / AI"
+//   6. nous:  Channels' Telegram "Create with QR" panel shows only with VIXI_SWITCHES.nousTelegramSetup (the
+//             pairing runs through Nous's setup service); without it Telegram gets the Configure button (BotFather token)
 // Each anchor is asserted: if upstream moves one, the build fails loudly instead of shipping half a brand.
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { isBrandedSource, rebrandSource, rebrandText } from '../desktop/brand-transform.mjs'
+import { VIXI_SWITCHES } from '../desktop/services.ts'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const posix = p => p.replaceAll('\\', '/')
@@ -21,6 +24,11 @@ const BRAND_CSS = posix(path.join(here, 'brand.css'))
 const PRESETS = /\/web\/src\/themes\/presets\.ts$/
 const ENTRY = /\/web\/src\/main\.tsx$/
 const APP = /\/web\/src\/App\.tsx$/
+const CHANNELS = /\/web\/src\/pages\/ChannelsPage\.tsx$/
+// The Telegram QR panel's render condition on the Channels page, and the Configure button it replaces for Telegram
+// (the panel's "Manual setup" opens the same form).
+const TELEGRAM_QR = /\{platform\.id === "telegram" && !viaRelay && \(\s*<TelegramOnboardingPanel\b/
+const CONFIGURE_NOT_TELEGRAM = /\{platform\.id !== "telegram" && \(\s*<Button\b[^]*?onClick=\{\(\) => openConfig\(platform\)\}/
 // The sidebar header's product lockup (App.tsx): two uppercase lines, the second a generic "Agent".
 // The copy rules alone would leave "Vixi / Agent"; Vixi's product name is "Vixi AI" (vixi/brand/tokens.json).
 const LOCKUP = /(>\s*)Hermes(\s*<br\s*\/>\s*)Agent(\s*<)/
@@ -29,7 +37,7 @@ const GOOGLE_FONTS = /\s*<!--[^>]*-->\s*<link rel="preconnect" href="https:\/\/f
 
 /** @param {{ appDir: string }} options */
 export function vixiWebBrand({ appDir }) {
-  const seen = { theme: false, entry: false, lockup: false }
+  const seen = { theme: false, entry: false, lockup: false, telegramQr: false }
   let isBuild = false
 
   return {
@@ -58,6 +66,10 @@ export function vixiWebBrand({ appDir }) {
         out = out.replace(LOCKUP, '$1Vixi$2AI$3')
         seen.lockup = true
       }
+      if (CHANNELS.test(file)) {
+        out = hideTelegramQr(out, this)
+        seen.telegramQr = true
+      }
       if (isBrandedSource(file)) {
         const branded = rebrandSource(out, file, appDir)
         if (branded !== null) out = branded
@@ -80,4 +92,15 @@ export function vixiWebBrand({ appDir }) {
       if (missing.length) this.error(`vixi-web-brand: anchors not applied: ${missing.join(', ')} (upstream moved them; update vixi/web/vite-plugin.mjs)`)
     }
   }
+}
+
+/** Channels page source with the Telegram QR panel behind VIXI_SWITCHES.nousTelegramSetup. */
+export function hideTelegramQr(code, ctx = { error: message => { throw new Error(message) } }) {
+  if (!TELEGRAM_QR.test(code) || !CONFIGURE_NOT_TELEGRAM.test(code)) {
+    ctx.error('vixi-web-brand: the Telegram QR panel or the Configure button was not found in ChannelsPage.tsx')
+  }
+  if (VIXI_SWITCHES.nousTelegramSetup) return code
+  return code
+    .replace(TELEGRAM_QR, match => match.replace('{platform.id', '{false && platform.id'))
+    .replace(CONFIGURE_NOT_TELEGRAM, match => match.replace('{platform.id !== "telegram" && (', '{(true || platform.id !== "telegram") && ('))
 }

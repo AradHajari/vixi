@@ -32,6 +32,8 @@ const applyTelegramOnboarding = vi.fn()
 const notify = vi.fn()
 const installMessagingCatalogPlatform = vi.fn()
 
+vi.mock('@vixi/services', async real => (await import('@/vixi/testing')).nousServicesOn(await real()))
+
 vi.mock('@/hermes', () => ({
   approvePairing: (platformId: string, requestId: string, profile?: null | string) =>
     approvePairing(platformId, requestId, profile),

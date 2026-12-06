@@ -453,3 +453,9 @@ def disconnect_refusal(outcome: dict[str, Any], provider_name: str) -> Optional[
     if not outcome.get("removed_subs") and removed_rows <= 0:
         return ("nothing_removed", f"No stored credentials were removed for {provider_name}.")
     return None
+
+
+# Vixi: no Solstice sign-in through Nous's portal (vixi/backend/gemini_account.py).
+from vixi.backend.gemini_account import without_brokered_sign_in as _vixi_without_brokered_sign_in
+
+plugin_auth_handler = _vixi_without_brokered_sign_in(plugin_auth_handler, plugin_profile)

@@ -1,6 +1,7 @@
 import './messaging.css'
 
 import { useStore } from '@nanostores/react'
+import { VIXI_SWITCHES } from '@vixi/services'
 import type * as React from 'react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
@@ -1350,7 +1351,7 @@ function DirectSetupSections({
 
   return (
     <>
-      {platform.id === 'telegram' && (
+      {VIXI_SWITCHES.nousTelegramSetup && platform.id === 'telegram' && (
         <section>
           <SectionTitle>{m.telegramQr.quickSetup}</SectionTitle>
           <div className="mt-3">

@@ -609,3 +609,9 @@ def gateway_setup():
         _gw().print_info("No platforms configured. Run 'hermes gateway setup' when ready.")
 
     print()
+
+
+# Vixi: Telegram goes straight to the BotFather token; the QR flow runs through Nous (vixi/backend/telegram_setup.py).
+from vixi.backend.telegram_setup import wizard_offer_guarded as _vixi_wizard_offer_guarded
+
+_telegram_auto_setup = _vixi_wizard_offer_guarded(_telegram_auto_setup)
