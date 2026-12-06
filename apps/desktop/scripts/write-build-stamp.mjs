@@ -128,8 +128,10 @@ export function stageDesktopLaunchers(root, identity = productIdentity) {
   const windows = manifest.target.startsWith('win32')
   const commands = {}
   const launchers = []
+  // Vixi: the `vixi` commands are qualified like the hermes ones (`vixi-canary`) (vixi/UPSTREAM-EDITS.md).
+  const vixiName = identity.cliName.replace(/^hermes(?=-|$)/, 'vixi')
   for (const [name, source] of Object.entries(manifest.runtime.commands)) {
-    const alias = name.replace(/^hermes(?=-|$)/, identity.cliName)
+    const alias = name.replace(/^hermes(?=-|$)/, identity.cliName).replace(/^vixi(?=-|$)/, vixiName)
     const destination = posix.join(posix.dirname(source), `${alias}${windows ? '.exe' : ''}`)
     if (source !== destination && existsSync(join(root, source))) {
       copyFileSync(join(root, source), join(root, destination))

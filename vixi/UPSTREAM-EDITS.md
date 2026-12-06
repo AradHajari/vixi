@@ -11,6 +11,7 @@ Everything Vixi lives under `vixi/`. This ledger lists every upstream file the f
 | `scripts/build/freshness.mjs` | Adds `vixi/desktop` and `vixi/brand` to the desktop and webapp build inputs, and the TUI brand layer's files (`vixi/tui`, the transform, `copy-rules.json`, `terminal.json`) to the TUI's | The webapp compiles from a mirrored input set; without these it misses the brand layer, and receipts ignore brand changes (a stale TUI is rebuilt when the brand changes) |
 | `scripts/build/tui.mjs` | Adds `vixiTuiBrand` to the esbuild plugins (1 import, 1 entry) | TUI brand layer (`vixi/tui/esbuild-plugin.mjs`): the shared copy rules plus a `tui` group (tagline, maker), and the Vixi wordmark and mark in place of upstream's banner art. Every shipped TUI (desktop `products/tui`, Docker, Nix, `hermes --tui` source builds) goes through this script |
 | `Dockerfile` (frontend stage), `nix/tui.nix` (`dirs`) | Copy `vixi/tui`, `vixi/desktop`, `vixi/brand/copy-rules.json` and `terminal.json` into the TUI build | The TUI build imports the brand plugin |
+| `tests/e2e/core/tui_pty/test_resume_compress.py` | `STARTING` is `summoning vixi…` | The TUI's lowercase product lines are renamed by the `tui` rule group |
 | `ui-tui/src/app/userMessages.ts` | `UNAVAILABLE_METHOD_RE` accepts `(?:Hermes\|Vixi) backend` | Vixi's backend says "Vixi backend" (`tui_gateway/contracts/registry.py`, below); an upstream backend still says "Hermes backend". `tests/vixi_brand/test_tui_contract.py` checks both against the TS pattern |
 | `apps/desktop/product-identity.cjs` | Variant names, app id prefix (`dev.tavix`) and MSIX org (`VixiAI`), inline (the file ships in the app; checked by `vixi/desktop/identity.test.mjs`) | Packaging identity |
 | `apps/desktop/electron-builder.config.cjs` | Release repo, DMG title, publisher display name, deb maintainer, copyright, packaged description and author from an inline `vixiIdentity` block (tests copy `apps/desktop` alone) | Same |
@@ -22,6 +23,7 @@ Everything Vixi lives under `vixi/`. This ledger lists every upstream file the f
 | `apps/desktop/electron/main.ts` | Deep-link scheme constants: `vixi` (`vixi-dev` in dev), no longer `hermes` | The app owns `vixi://` (vixi/CONTRACT.md) and must not take `hermes://` from a real Hermes install |
 | `apps/desktop/electron-builder.config.cjs` | `protocols[0].schemes` = `['vixi']` | Same scheme in packaged apps: macOS Info.plist, Windows registry and MSIX protocol extension, Linux `x-scheme-handler` |
 | `apps/desktop/scripts/before-build.mjs` | Copilot key MSIX fragment activates `vixi://copilot-key/…` | The app no longer listens on `hermes://` |
+| `apps/desktop/scripts/write-build-stamp.mjs` | `stageDesktopLaunchers` qualifies `vixi*` commands like `hermes*` (`vixi-canary`, `vixi-light`) | The payload carries `vixi`/`vixi-acp` (from pyproject); side-by-side installs must not publish a bare `vixi` another install owns. `vixi/desktop/launchers.test.mjs` |
 | `apps/desktop/electron/main-window-lifecycle.ts` | `--close-preview` dispatches `vixi://close-preview` | Same: a `hermes://` URL would be dropped by the scheme check |
 | `apps/desktop/electron/product-identity.test.ts`, `main-window-lifecycle.test.ts` | Expect `vixi` / `vixi://` | Follow the two edits above |
 | `apps/desktop/src/lib/hermes-open-target.ts` | Accepts `vixi://` targets (one condition); `hermes://` stays accepted | In-app links and notification targets use the Vixi scheme; plugins written for upstream keep working |
@@ -55,6 +57,22 @@ Added files (no upstream counterpart, so they never conflict): `apps/desktop/src
 ### Python backend brand layer (`vixi/backend/`, rules shared with the renderer in `vixi/brand/copy-rules.json`)
 
 `copy-rules.json` holds ordered rule groups, each scoped `all`, `renderer`, `tui` or `python`, plus `kept_literals` and `catalog_dropped_keys`. The renderer (`vixi/desktop/brand-transform.mjs`) applies `all` + `renderer` after its URL rewrites (`vixi/desktop/services.ts`); the terminal UI (`vixi/tui/esbuild-plugin.mjs`) adds `tui`; Python applies `all` + `python` and drops the catalog keys listed (the TUI's translated Hermes taglines, so its branded English shows). The Nous rewording is renderer-only: the Python side still names Nous Portal as a third-party provider and hides its Nous surfaces in code. Expected results for both layers: `vixi/brand/copy-cases.json`.
+
+### The `vixi` command
+
+`vixi` and `vixi-acp` run the same entry points as `hermes` and `hermes-acp`, published wherever those are; `hermes` keeps working. `hermes-agent` (legacy runner) has no alias. Product identity `cliName` stays `hermes`: it is part of the update channel identity an installed build compares across versions (`sameChannelIdentity`), names suffixed Windows executables and the canonical payload command. Tests: `tests/vixi_brand/test_vixi_command.py`, `vixi/desktop/launchers.test.mjs`.
+
+| File | Change | Why |
+|---|---|---|
+| `pyproject.toml` `[project.scripts]` | `vixi`, `vixi-acp` | pip/uv installs, and the desktop/Docker/Nix payload launchers (`scripts/build/agent.py` reads these) |
+| `hermes_cli/_launchers.py` | `WINDOWS_BIN_LAUNCHERS`, `ENTRY_POINTS`, `_owns_launcher` paths, `_symlink_sealed_launchers` names gain `vixi`/`vixi-acp` | Source installs and every installer (`install.sh`/`install.ps1`/`setup-hermes.sh` all call `_launchers.py`), `~/.local/bin` conveniences, macOS bundle symlinks |
+| `hermes_cli/_install_repair.py` | `_WINDOWS_BIN_LAUNCHERS` same tuple | Kept in lockstep with the above |
+| `Dockerfile` | `/opt/hermes/bin/vixi` = the exec shim | `docker exec … vixi` drops privileges like `hermes`; the venv's `vixi` comes from pyproject |
+| `pm/environments.py` `cli_launcher_names` | Adds `vixi`, `vixi.exe` and the qualified `vixi-<suffix>` | Gateway process identity (`gateway/status.py`) |
+| `hermes_cli/profiles.py`, `persistence/sqlite/_state/holders.py`, `hermes_cli/update_cmd_windows.py`, `hermes_cli/gateway_migrate_backends_windows.py`, `hermes_cli/container_boot.py` | Name checks accept `vixi`/`vixi-acp` beside `hermes*` | A process started as `vixi` is this CLI |
+| `tests/gateway/test_status_store_launcher.py` | Expected launcher-name sets include the `vixi` names | Follows `cli_launcher_names` |
+
+Command examples in prose say `vixi` through the shared rules (`copy-rules.json` groups `commands`, all layers, and `command-lines`, Python only).
 
 Each upstream module opts in from one marked line (`# Vixi brand layer`) plus an import. Rebranding happens at runtime, so dev runs, the desktop payload and the Docker image all behave the same.
 
@@ -122,6 +140,6 @@ Same file names, Vixi art. Regenerate with `scripts/run-in-hermes-env python vix
 
 ## Known upstream identifiers kept on purpose
 
-Nous Portal stays an ordinary third-party provider (provider id `nous`, display name "Nous Portal" under Other providers) and the plugin catalog origin is unchanged. These are internal names, not user-facing copy: `HERMES_*` env vars, the `~/.hermes` home, `window.hermesDesktop`, `@hermes/*` packages, the `hermes` CLI, `localStorage` keys, and the `X-Hermes-Session-Token` header. Renaming any of them would break every upstream merge and users' existing data, and users never see them.
+Nous Portal stays an ordinary third-party provider (provider id `nous`, display name "Nous Portal" under Other providers) and the plugin catalog origin is unchanged. These are internal names, not user-facing copy: `HERMES_*` env vars, the `~/.hermes` home, `window.hermesDesktop`, `@hermes/*` packages, the `hermes` CLI (`vixi` is published beside it), `localStorage` keys, and the `X-Hermes-Session-Token` header. Renaming any of them would break every upstream merge and users' existing data, and users never see them.
 
-Also kept: the system-prompt markers `# Hermes runtime environment` / `<!-- End Hermes runtime environment -->` (persisted prompts are parsed on them), the `hermes-agent` skill name, `HERMES_AGENT_LOGO`-style Python names, and the `hermes` binary in command examples (the desktop, Docker and installer launchers publish only `hermes`; a `vixi` alias would have to be added to all of them first).
+Also kept: the system-prompt markers `# Hermes runtime environment` / `<!-- End Hermes runtime environment -->` (persisted prompts are parsed on them), the `hermes-agent` skill name, `HERMES_AGENT_LOGO`-style Python names, and the `hermes` binary wherever code runs or parses it (it stays published; command examples people read say `vixi`).

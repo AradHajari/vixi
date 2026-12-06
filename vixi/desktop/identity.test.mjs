@@ -24,7 +24,10 @@ it('the shipped (bundled) identity matches the brand tokens', () => {
   assert.equal(id.displayName, tokens.identity.pascal)
   assert.equal(id.appId, tokens.identity.appId)
   assert.match(id.msixAppIdWithOrg, /^VixiAI\.Vixi/)
-  assert.equal(id.cliName, 'hermes') // the CLI keeps upstream's command name (vixi/UPSTREAM-EDITS.md)
+  // cliName stays upstream's: it keys the update channel identity (an installed canary compares it across
+  // versions), names suffixed Windows executables and the canonical payload command, and gateway checks
+  // match it. `vixi` is published beside it from the same payload (launchers.test.mjs).
+  assert.equal(id.cliName, 'hermes')
 })
 
 it('source checkouts are Vixi Dev, never sharing an install identity', () => {
