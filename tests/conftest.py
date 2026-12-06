@@ -1344,6 +1344,11 @@ def _stop_in_process_servers_fast():
 @pytest.hookimpl(trylast=True)  # after _pytest.tmpdir has built config._tmp_path_factory
 def pytest_configure(config):
     """Register markers used by hermetic conftest."""
+    # Vixi: upstream tests that fail on Vixi's upstream base too, skipped/xfailed from one ledger
+    # (tests/vixi_ci/known_failures.py; vixi/UPSTREAM-EDITS.md).
+    from tests.vixi_ci import known_failures as _vixi_known_failures
+    if not config.pluginmanager.is_registered(_vixi_known_failures):
+        config.pluginmanager.register(_vixi_known_failures, "vixi-known-upstream-failures")
     _relocate_basetemp_outside_operator_home(config)
     _stop_in_process_servers_fast()
     config.addinivalue_line(

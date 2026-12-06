@@ -213,8 +213,8 @@ Restore by hand (pick a snapshot with `restic snapshots --tag vixi-postgres`):
 restic restore <snapshot> --target /var/tmp/pg-restore          # same env as above, repo …/vixi-postgres
 d=/var/tmp/pg-restore/backup/dump
 docker compose exec -T postgres psql -U vixi -d postgres < $d/globals.sql   # roles; "already exists" is fine
-docker compose cp $d/vixi.dump postgres:/tmp/vixi.dump
-docker compose exec -T postgres pg_restore -U vixi -d vixi --clean --if-exists /tmp/vixi.dump
+docker compose cp $d/vixi.dump postgres:/var/tmp/vixi.dump
+docker compose exec -T postgres pg_restore -U vixi -d vixi --clean --if-exists /var/tmp/vixi.dump
 ```
 
 (stop `accounts-web`, `provisioner` and `litellm` first; repeat for `litellm`). Keep the `.env`

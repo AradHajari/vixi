@@ -653,6 +653,7 @@
     "tools/image_generation_managed.py plugins.image_gen.krea": 1,
     "tools/image_generation_tool.py plugins.image_gen.krea": 3,
     "tools/web_tools.py plugins.web.firecrawl.provider": 1,
-    "tools/web_tools_rescue.py plugins.web.firecrawl.provider": 1
+    "tools/web_tools_rescue.py plugins.web.firecrawl.provider": 1,
+    "vixi/plugins/vixi_cloud/auth.py plugins.dashboard_auth.self_hosted": 1
   }
 }

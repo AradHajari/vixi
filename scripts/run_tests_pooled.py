@@ -40,6 +40,9 @@ ISOLATED_FILES: frozenset[str] = frozenset({
     "tests/hermes_cli/test_cli_output.py",
     "tests/hermes_cli/test_update_pause_step_interruptions.py",
     "tests/hermes_cli/test_update_wedged_gateway.py",
+    # Vixi (vixi/UPSTREAM-EDITS.md): fails or hangs after other tests/gateway files in one pooled interpreter
+    # (reproduced on upstream base c3b68572a6); passes in its own process.
+    "tests/gateway/test_discord_voice_stale_binding.py",
 })
 
 DEFAULT_BATCH_SIZE = 30

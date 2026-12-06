@@ -219,7 +219,9 @@ def test_canonical_safe_launch_is_frozen_policy_executed_in_isolated_worker(tmp_
             worker = workers[0]
             worker_records = [r for r in records() if r['kind'] == 'open' and r['pid'] == worker]
             assert worker_records, 'audit hook not live in the worker'
-            bundled_providers = str(root / 'plugins' / 'model-providers') + os.sep
+            # Vixi (vixi/UPSTREAM-EDITS.md): vixi/plugins/model_providers is the second bundled provider root.
+            bundled_providers = (str(root / 'plugins' / 'model-providers') + os.sep,
+                                 str(root / 'vixi' / 'plugins' / 'model_providers') + os.sep)
             leaked = [(r['path'], r.get('stack')) for r in worker_records
                       if ('/plugins/' in r['path'] and not r['path'].startswith(bundled_providers))
                       or r['path'].endswith(('config.yaml', '.env', 'SOUL.md', 'AGENTS.md', 'SKILL.md'))]

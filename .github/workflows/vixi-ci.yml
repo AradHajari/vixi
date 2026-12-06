@@ -8,12 +8,12 @@
 # - js (3 shards): `just check-js-ci`, upstream's workspace checks: desktop/ui-tui/web/shared/tests-js
 #   vitest, typecheck and oxlint, plus the WhatsApp bridge's node tests.
 # - lint: `ruff check .` with the pinned ruff and every blocking tree guard of `just check`.
-# - vixi-guards: the brand guards (`node --test` over vixi/, tests/vixi_brand, tests/vixi_provider) and
+# - vixi-guards: the brand guards (`node --test` over vixi/, tests/vixi_*) and
 #   the vixi_cloud plugin's tests, which live outside tests/.
 # - vixi-apps: vixi/cloud/accounts (typecheck, oxlint, unit and Postgres integration tests) and
 #   vixi/mobile (typecheck, eslint, vitest).
-# Upstream tests that also fail on Vixi's upstream base are skipped with a reason from the ledger
-# vixi/ci/known-upstream-failures.json (tests/vixi_ci/known_failures.py); none are edited.
+# Upstream tests that also fail on Vixi's upstream base are skipped or xfailed with a reason from the ledger
+# tests/vixi_ci/known_failures.py (a pytest plugin tests/conftest.py registers); none are edited for it.
 name: Vixi CI
 
 on:
@@ -119,6 +119,12 @@ jobs:
       matrix:
         shard: [1, 2, 3]
     steps:
+      - name: Free runner disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift \
+            /opt/hostedtoolcache/CodeQL /usr/local/share/powershell /usr/local/share/chromium /opt/microsoft /usr/lib/jvm
+          df -h /
+
       - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7.0.1
         with:
           persist-credentials: false
@@ -233,7 +239,7 @@ jobs:
           node --test "${files[@]}"
 
       - name: Python brand and provider guards
-        run: scripts/run_tests.sh tests/vixi_brand tests/vixi_provider
+        run: scripts/run_tests.sh tests/vixi_brand tests/vixi_provider tests/vixi_nous_off tests/vixi_ci
 
       - name: vixi_cloud plugin tests
         run: scripts/run_tests.sh vixi/plugins/vixi_cloud/tests

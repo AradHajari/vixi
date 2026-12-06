@@ -40,6 +40,9 @@ _NON_MIRROR_DIRS = {
     "monitoring", "perf_guards", "scripts", "secret_sources",
     "security", "skills", "verify", "website", "computer_use",
 }
+# Vixi (vixi/UPSTREAM-EDITS.md): the Vixi suites are tests/vixi_* (a tests/vixi package would shadow the
+# vixi namespace package for tests that put tests/ first on sys.path).
+_NON_MIRROR_DIRS |= {d.name for d in TESTS_ROOT.iterdir() if d.is_dir() and d.name.startswith("vixi_")}
 
 # Root-level modules whose tests sit directly in tests/ (no package to mirror).
 _ROOT_MODULE_STEMS = {p.stem for p in REPO_ROOT.glob("*.py")}

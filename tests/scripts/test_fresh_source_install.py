@@ -71,6 +71,8 @@ def test_current_installer_publishes_real_dependencies_and_warm_path(tmp_path, s
     for name in ("hermes_constants.py", "hermes_dir_acl.py", "hermes_yaml.py", "hermes_bootstrap.py",
                  "setup-hermes.sh"):
         shutil.copy2(ROOT / name, source / name)
+    for name in ("vixi/backend", "vixi/brand"):  # Vixi brand layer the CLI imports (vixi/UPSTREAM-EDITS.md)
+        shutil.copytree(ROOT / name, source / name, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
     # The CLI's user-facing text resolves through the i18n kernel (agent.i18n + the English catalog),
     # its config/env layer consults the stdlib-only safe-worker policy, and the update path's wait
     # loops use the stdlib-only agent.deadline; the rest of agent/ stays out so the tail cannot grow

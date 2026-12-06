@@ -917,10 +917,16 @@ def cmd_write(source: Path, out: Path) -> int:
 
 
 def _vixi_icons(source: Path, out: Path) -> int:
-    """Vixi fork: render the Vixi app icons over the desktop and web targets just written."""
+    """Vixi fork: render the Vixi app icons over the desktop and web targets just written.
+
+    A source tree without the Vixi brand (upstream's generator fixtures) keeps upstream's icons; every
+    Vixi checkout has it, and the shipped packages' brand checks catch a Hermes icon."""
     import importlib.util
 
-    spec = importlib.util.spec_from_file_location("vixi_build_icons", source / "vixi/brand/tools/build_icons.py")
+    builder = source / "vixi/brand/tools/build_icons.py"
+    if not builder.is_file():
+        return 0
+    spec = importlib.util.spec_from_file_location("vixi_build_icons", builder)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module.write_icons(out)

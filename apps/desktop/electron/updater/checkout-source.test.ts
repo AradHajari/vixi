@@ -317,6 +317,11 @@ def install():
 if not getattr(urllib.request, '_hermes_loopback', False):
     urllib.request._hermes_loopback = True
     install()
+# Vixi (vixi/UPSTREAM-EDITS.md): Vixi's release source is its own repository with no channel feed; this
+# fixture serves upstream's, so the checker reads upstream's (as tests/conftest.py does for pytest).
+import hermes_cli.source_releases as _vixi_releases
+_vixi_releases.OFFICIAL_REPOSITORY = 'NousResearch/hermes-agent'
+_vixi_releases._PUBLIC_BASE = 'https://hermes-assets.nousresearch.com'
 `
     )
     vi.stubEnv('HERMES_MANAGED', '')

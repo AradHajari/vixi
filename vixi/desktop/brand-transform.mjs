@@ -13,10 +13,12 @@ import { fileURLToPath } from 'node:url'
 import { VIXI_URL_REWRITES } from './services.ts'
 
 const require = createRequire(import.meta.url)
-// Resolved lazily from the app that asks, so the transform uses the workspace's own TypeScript.
+// Resolved lazily from the app that asks, so the transform uses the workspace's own TypeScript. A build of
+// another source tree (a sandbox copy without node_modules) falls back to this checkout's workspaces.
+const OWN_WORKSPACES = ['apps/desktop', 'ui-tui', 'web'].map(dir => fileURLToPath(new URL(`../../${dir}/`, import.meta.url)))
 let ts = null
 function typescript(fromDir) {
-  if (!ts) ts = require(require.resolve('typescript', { paths: [fromDir, process.cwd()] }))
+  if (!ts) ts = require(require.resolve('typescript', { paths: [fromDir, process.cwd(), ...OWN_WORKSPACES] }))
   return ts
 }
 

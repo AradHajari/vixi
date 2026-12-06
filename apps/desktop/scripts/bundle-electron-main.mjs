@@ -77,8 +77,9 @@ export async function bundleElectronMain({ source, out, stamp, dev = false }) {
       }
     }
   }
-  // Vixi brand layer (vixi/UPSTREAM-EDITS.md): the same copy rules as the renderer.
-  const { vixiBrandEsbuild } = await import(pathToFileURL(join(source, 'vixi/desktop/vite-plugin.mjs')).href)
+  // Vixi brand layer (vixi/UPSTREAM-EDITS.md): the same copy rules as the renderer, from this script's checkout
+  // (as scripts/build/tui.mjs does), so a build of a sandbox source tree brands too.
+  const { vixiBrandEsbuild } = await import(new URL('../../../vixi/desktop/vite-plugin.mjs', import.meta.url).href)
   const common = {
     plugins: [vixiBrandEsbuild({ appDir: join(source, 'apps/desktop') })],
     absWorkingDir: join(source, 'apps/desktop'),

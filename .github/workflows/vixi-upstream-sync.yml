@@ -1,0 +1,255 @@
+# Vixi upstream sync: trial-merge NousResearch/hermes-agent into Vixi every week (vixi/UPSTREAM-EDITS.md).
+#
+# Main records its upstream ancestry as a merge parent (the upstream commit Vixi is based on), so
+# `git merge-base main upstream/main` is the base and the merge is three-way. The job:
+# 1. fetches upstream's branch and stops when main already contains it;
+# 2. merges it into a fresh branch vixi/upstream-sync/<upstream sha>;
+# 3. on conflicts, opens (or comments on) one issue listing every conflicted path, which of them
+#    UPSTREAM-EDITS.md ledgers as Vixi-edited, and the upstream commit range;
+# 4. on a clean merge, runs the brand guards (node --test vixi, tests/vixi_brand, tests/vixi_provider)
+#    and the Python test files upstream changed, pushes the branch, opens a pull request with the
+#    results, and dispatches Vixi CI on it (a GITHUB_TOKEN pull request starts no workflows itself).
+# GITHUB_TOKEN may not push changes under .github/workflows, so the branch keeps main's workflow
+# files; the pull request lists upstream's workflow changes for a local merge to take if wanted
+# (upstream's workflows are disabled in this repository; only vixi-*.yml run).
+name: Vixi upstream sync
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'  # Mondays 06:17 UTC
+  workflow_dispatch:
+    inputs:
+      upstream_ref:
+        description: Upstream branch or commit to merge
+        default: main
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: vixi-upstream-sync
+  cancel-in-progress: false
+
+env:
+  UPSTREAM_URL: https://github.com/NousResearch/hermes-agent.git
+  UPSTREAM_REF: ${{ inputs.upstream_ref || 'main' }}
+  OPENROUTER_API_KEY: ''
+  OPENAI_API_KEY: ''
+  NOUS_API_KEY: ''
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Free runner disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift \
+            /opt/hostedtoolcache/CodeQL /usr/local/share/powershell /usr/local/share/chromium /opt/microsoft /usr/lib/jvm
+          df -h /
+
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Trial-merge upstream
+        id: merge
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch --no-tags "$UPSTREAM_URL" "$UPSTREAM_REF"
+          upstream=$(git rev-parse FETCH_HEAD)
+          main=$(git rev-parse HEAD)
+          short=${upstream:0:10}
+          echo "upstream=$upstream" >> "$GITHUB_OUTPUT"
+          echo "short=$short" >> "$GITHUB_OUTPUT"
+          echo "main=$main" >> "$GITHUB_OUTPUT"
+          if git merge-base --is-ancestor "$upstream" "$main"; then
+            echo "Main already contains upstream $UPSTREAM_REF ($short)."
+            echo "state=current" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          base=$(git merge-base "$main" "$upstream")
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          echo "commits=$(git rev-list --count "$base..$upstream")" >> "$GITHUB_OUTPUT"
+          branch="vixi/upstream-sync/$short"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          git switch -c "$branch"
+          notes="$RUNNER_TEMP/notes.md"
+          : > "$notes"
+          if git merge --no-ff --no-edit -m "Merge upstream NousResearch/hermes-agent $UPSTREAM_REF ($short)" "$upstream" > "$RUNNER_TEMP/merge.log" 2>&1; then
+            echo "state=clean" >> "$GITHUB_OUTPUT"
+          else
+            cat "$RUNNER_TEMP/merge.log"
+            git diff --name-only --diff-filter=U | sort > "$RUNNER_TEMP/conflicts.txt"
+            if [ ! -s "$RUNNER_TEMP/conflicts.txt" ]; then
+              echo "::error::merge failed without conflicted paths"; exit 1
+            fi
+            echo "state=conflict" >> "$GITHUB_OUTPUT"
+            git merge --abort
+            exit 0
+          fi
+          # GITHUB_TOKEN cannot push workflow files: keep main's, and list upstream's changes.
+          git diff --name-status "$main" HEAD -- .github/workflows > "$RUNNER_TEMP/workflows.txt"
+          if [ -s "$RUNNER_TEMP/workflows.txt" ]; then
+            git restore --source="$main" --staged --worktree -- .github/workflows
+            git commit -q --amend --no-edit
+          fi
+          git diff --name-only "$base" "$upstream" -- 'tests/**/test_*.py' | while read -r f; do
+            [ -f "$f" ] && echo "$f"
+          done | head -n 600 > "$RUNNER_TEMP/changed-tests.txt"
+          echo "changed_tests=$(wc -l < "$RUNNER_TEMP/changed-tests.txt")" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the conflict issue
+        if: steps.merge.outputs.state == 'conflict'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPSTREAM: ${{ steps.merge.outputs.upstream }}
+          SHORT: ${{ steps.merge.outputs.short }}
+          BASE: ${{ steps.merge.outputs.base }}
+          COMMITS: ${{ steps.merge.outputs.commits }}
+        run: |
+          set -euo pipefail
+          body="$RUNNER_TEMP/issue.md"
+          {
+            echo "Merging upstream \`$UPSTREAM_REF\` ([\`$SHORT\`](https://github.com/NousResearch/hermes-agent/commit/$UPSTREAM)) into \`main\` conflicts."
+            echo
+            echo "- Merge base (recorded on main): \`$BASE\`"
+            echo "- Upstream commits since the base: $COMMITS ([compare](https://github.com/NousResearch/hermes-agent/compare/$BASE...$UPSTREAM))"
+            echo "- Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo
+            echo "### Conflicted paths ($(wc -l < "$RUNNER_TEMP/conflicts.txt"))"
+            echo
+            while read -r f; do
+              if grep -qF "\`$f\`" vixi/UPSTREAM-EDITS.md; then
+                echo "- \`$f\` (Vixi edit, ledgered in vixi/UPSTREAM-EDITS.md)"
+              else
+                echo "- \`$f\`"
+              fi
+            done < "$RUNNER_TEMP/conflicts.txt"
+            echo
+            echo "Resolve locally: \`git fetch $UPSTREAM_URL $UPSTREAM && git merge FETCH_HEAD\`, keep every Vixi edit the ledger lists, then run Vixi CI."
+          } > "$body"
+          title="Upstream sync: conflicts merging hermes-agent $SHORT"
+          existing=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "in:title \"Upstream sync: conflicts\"" --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue edit "$existing" -R "$GITHUB_REPOSITORY" --title "$title" --body-file "$body"
+            gh issue comment "$existing" -R "$GITHUB_REPOSITORY" --body "Still conflicting at upstream \`$SHORT\` ($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)."
+          else
+            gh issue create -R "$GITHUB_REPOSITORY" --title "$title" --body-file "$body"
+          fi
+          cat "$body" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Set up locked Python, Node and test dependencies
+        if: steps.merge.outputs.state == 'clean'
+        uses: ./.github/actions/setup-pm
+        with:
+          toolchain: all
+          packages: pnpm
+          extras: '["all", "anthropic", "bedrock", "mistral", "fal", "modal", "daytona", "parallel-web", "keychain"]'
+          test-environment: 'true'
+          save-tools-cache: 'false'
+          save-python-cache: 'false'
+          save-node-cache: 'false'
+
+      - name: Install ripgrep
+        if: steps.merge.outputs.state == 'clean'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ripgrep
+
+      - name: Install JS workspaces
+        if: steps.merge.outputs.state == 'clean'
+        uses: ./.github/actions/retry
+        with:
+          command: just js-install
+
+      - name: Brand guards and targeted suites
+        id: checks
+        if: steps.merge.outputs.state == 'clean'
+        run: |
+          set -uo pipefail
+          results="$RUNNER_TEMP/results.md"
+          : > "$results"
+          run() {
+            local name=$1; shift
+            local log="$RUNNER_TEMP/$(echo "$name" | tr -c 'a-zA-Z0-9' '_').log"
+            echo "::group::$name"
+            if "$@" 2>&1 | tee "$log"; then status=pass; else status=FAIL; fi
+            echo "::endgroup::"
+            summary=$(grep -E '^=== Summary:|^# (pass|fail) ' "$log" | tr '\n' ' ')
+            echo "| $name | $status | ${summary:-} |" >> "$results"
+          }
+          mapfile -t node_tests < <(find vixi -name '*.test.mjs' -not -path '*/node_modules/*' | sort)
+          run "node --test vixi" node --test "${node_tests[@]}"
+          run "tests/vixi_*" scripts/run_tests.sh tests/vixi_brand tests/vixi_provider tests/vixi_nous_off tests/vixi_ci
+          run "vixi_cloud plugin" scripts/run_tests.sh vixi/plugins/vixi_cloud/tests
+          if [ -s "$RUNNER_TEMP/changed-tests.txt" ]; then
+            run "Python tests upstream changed (${{ steps.merge.outputs.changed_tests }} files)" \
+              scripts/run_tests.sh --files-from "$RUNNER_TEMP/changed-tests.txt"
+          fi
+          if grep -q '| FAIL |' "$results"; then echo "ok=false" >> "$GITHUB_OUTPUT"; else echo "ok=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Push the branch and open the pull request
+        if: steps.merge.outputs.state == 'clean'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPSTREAM: ${{ steps.merge.outputs.upstream }}
+          SHORT: ${{ steps.merge.outputs.short }}
+          BASE: ${{ steps.merge.outputs.base }}
+          COMMITS: ${{ steps.merge.outputs.commits }}
+          BRANCH: ${{ steps.merge.outputs.branch }}
+          CHECKS_OK: ${{ steps.checks.outputs.ok }}
+        run: |
+          set -euo pipefail
+          git push --force origin "HEAD:refs/heads/$BRANCH"
+          body="$RUNNER_TEMP/pr.md"
+          {
+            echo "Trial merge of upstream \`$UPSTREAM_REF\` ([\`$SHORT\`](https://github.com/NousResearch/hermes-agent/commit/$UPSTREAM)) into \`main\`: no conflicts."
+            echo
+            echo "- Merge base (recorded on main): \`$BASE\`"
+            echo "- Upstream commits: $COMMITS ([compare](https://github.com/NousResearch/hermes-agent/compare/$BASE...$UPSTREAM))"
+            echo "- Sync run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo
+            echo "### Brand guards and targeted suites: $([ "$CHECKS_OK" = true ] && echo passed || echo FAILED)"
+            echo
+            echo "| Suite | Result | Summary |"
+            echo "|---|---|---|"
+            cat "$RUNNER_TEMP/results.md"
+            echo
+            if [ -s "$RUNNER_TEMP/workflows.txt" ]; then
+              echo "### Upstream workflow changes not taken"
+              echo
+              echo "GITHUB_TOKEN cannot push workflow files, so this branch keeps main's \`.github/workflows\`. Upstream changed:"
+              echo
+              echo '```'
+              cat "$RUNNER_TEMP/workflows.txt"
+              echo '```'
+              echo
+            fi
+            echo "Vixi CI is dispatched on this branch; check every Vixi edit in vixi/UPSTREAM-EDITS.md still holds before merging."
+          } > "$body"
+          title="Upstream sync: hermes-agent $SHORT ($COMMITS commits)"
+          existing=$(gh pr list -R "$GITHUB_REPOSITORY" --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh pr edit "$existing" -R "$GITHUB_REPOSITORY" --title "$title" --body-file "$body"
+          elif ! gh pr create -R "$GITHUB_REPOSITORY" --base main --head "$BRANCH" --title "$title" --body-file "$body"; then
+            # The repository setting "Allow GitHub Actions to create and approve pull requests" is off:
+            # file the same report as an issue with a one-click compare link instead.
+            echo "::warning::GITHUB_TOKEN may not open pull requests here; opening an issue instead"
+            printf '\nOpen the pull request: %s/%s/compare/main...%s?expand=1\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$BRANCH" >> "$body"
+            gh issue create -R "$GITHUB_REPOSITORY" --title "$title" --body-file "$body"
+          fi
+          gh workflow run vixi-ci.yml -R "$GITHUB_REPOSITORY" --ref "$BRANCH"
+          cat "$body" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Report
+        if: always()
+        env:
+          STATE: ${{ steps.merge.outputs.state }}
+          SHORT: ${{ steps.merge.outputs.short }}
+        run: echo "Upstream $UPSTREAM_REF at ${SHORT:-?}: ${STATE:-failed}" | tee -a "$GITHUB_STEP_SUMMARY"

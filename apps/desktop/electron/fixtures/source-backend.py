@@ -30,6 +30,13 @@ def main() -> None:
     ):
         shutil.copytree(repository / name, root / name,
                         ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    # Vixi (vixi/UPSTREAM-EDITS.md): the shipped vixi.backend and vixi.brand packages (pyproject's packages.find).
+    shutil.copytree(repository / "vixi" / "backend", root / "vixi" / "backend",
+                    ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    (root / "vixi" / "brand").mkdir()
+    for name in ("__init__.py", "copy-rules.json", "terminal.json"):
+        if (repository / "vixi" / "brand" / name).exists():
+            shutil.copy2(repository / "vixi" / "brand" / name, root / "vixi" / "brand" / name)
     for source in repository.glob("*.py"):
         shutil.copy2(source, root / source.name)
     sys.path.insert(0, str(root))

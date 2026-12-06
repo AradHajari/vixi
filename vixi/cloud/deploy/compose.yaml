@@ -144,6 +144,7 @@ services:
       traefik.http.routers.vixi-app.tls: "true"
       traefik.http.services.vixi-app.loadbalancer.server.port: "3000"
     read_only: true
+    # no-tmp: ok — tmpfs mounted at the container's own /tmp (read-only root filesystem), not a host path
     tmpfs: ["/tmp", "/app/web/.next/cache"]
     security_opt: ["no-new-privileges:true"]
     cap_drop: [ALL]
