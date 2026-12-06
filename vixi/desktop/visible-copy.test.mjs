@@ -14,6 +14,7 @@ import { describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
 import { isBrandedSource, rebrandSource, rebrandText } from './brand-transform.mjs'
+import { RAW_TEXT } from './vite-plugin.mjs'
 import { HERMES, NOUS } from './visible-names.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
@@ -88,11 +89,41 @@ export function findings() {
       }
     }
   }
-  // Markdown shown as text in the app (`?raw` imports, rebranded by vite-plugin.mjs).
-  rebrandText(readFileSync(path.join(appDir, 'DESIGN.md'), 'utf8')).split('\n').forEach((line, i) => {
-    if (NOUS.test(line) || HERMES.test(line)) found.push(`apps/desktop/DESIGN.md:${i + 1}: ${line.trim().slice(0, 160)}`)
-  })
+  // Files the app imports `?raw` and shows as text (DESIGN.md, the token sheets the design-system page
+  // prints with their comments): read as the plugin hands them over, branded only where RAW_TEXT applies.
+  for (const file of rawImports()) {
+    const rel = path.relative(repo, file).replaceAll('\\', '/')
+    const raw = readFileSync(file, 'utf8')
+    const shown = RAW_TEXT.test(file.replaceAll('\\', '/')) ? rebrandText(raw) : raw
+    shown.split('\n').forEach((line, i) => {
+      if (NOUS.test(line) || HERMES.test(line)) found.push(`${rel}:${i + 1}: ${line.trim().slice(0, 160)}`)
+    })
+  }
   return found
+}
+
+/** Every local file a renderer source imports `?raw` (plain imports and `import.meta.glob` patterns). */
+export function rawImports() {
+  const files = new Set()
+  for (const file of walk(path.join(appDir, 'src'))) {
+    if (!isBrandedSource(file)) continue
+    const code = readFileSync(file, 'utf8')
+    const specs = [
+      ...[...code.matchAll(/['"](\.{1,2}\/[^'"]+)\?raw['"]/g)].map(m => m[1]),
+      ...[...code.matchAll(/import\.meta\.glob(?:<[^>]*>)?\(\s*['"](\.{1,2}\/[^'"]+)['"][^)]*['"]\?raw['"]/g)].map(m => m[1])
+    ]
+    for (const spec of specs) {
+      const target = path.resolve(path.dirname(file), spec)
+      if (!target.includes('*')) {
+        files.add(target)
+        continue
+      }
+      const dir = path.dirname(target)
+      const pattern = new RegExp(`^${path.basename(target).replace(/[.]/g, '\\.').replace('*', '.*')}$`)
+      for (const name of readdirSync(dir)) if (pattern.test(name)) files.add(path.join(dir, name))
+    }
+  }
+  return [...files]
 }
 
 describe('shipped copy', () => {

@@ -5,12 +5,14 @@
 //   2. theme: Vixi colours and faces on upstream's portal theme object (theme.ts)
 //   3. css:   brand.css after upstream's stylesheets (fonts, accent, ink primitives)
 //   4. html:  page title and font preloads
+//   5. art:   upstream images swapped for Vixi art (assets.mjs): imports, CSS url()s and public/ files
 // Each anchor is asserted: if upstream moves one, the build fails loudly instead of shipping half a brand.
-import { readFileSync } from 'node:fs'
+import { copyFileSync, existsSync, readFileSync, rmSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { isBrandedSource, rebrandSource, rebrandText } from './brand-transform.mjs'
+import { DROPPED, OVERRIDES, PUBLIC_OVERRIDES } from './assets.mjs'
+import { ELECTRON_MAIN_RULE_GROUPS, isBrandedSource, rebrandColours, rebrandSource, rebrandText } from './brand-transform.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const posix = p => p.replaceAll('\\', '/')
@@ -25,6 +27,32 @@ const ENTRY = /\/apps\/desktop\/src\/main\.tsx$/
 // copied, so they follow upstream) and emitted in brand.css at a specificity above every mode block.
 // Tailwind inlines tokens/*.css from disk, so a transform of color.css itself would never apply.
 const CUSTOM_SKIN_BLOCK = /:root\[data-shell='portal'\]\[data-custom-skin\]\s*\{([^}]*)\}/
+// Text the app imports `?raw` and shows as is: DESIGN.md, the design-system page's token sheets
+// (tokens/*.css, whose comments it prints), the chat intro lines (.jsonl).
+export const RAW_TEXT = /\/apps\/desktop\/(?:src\/.*\.(?:css|md|txt|jsonl?)|[^/]+\.md)$/
+const IMAGE_IMPORT = /\.(?:avif|webp|png|jpe?g|gif|svg)(?:\?|$)/
+// url(...) in a stylesheet, quoted or bare.
+const CSS_URL = /url\(\s*(['"]?)([^'")]+?)\1\s*\)/g
+
+/** The Vixi file for an upstream image (absolute path in, absolute posix path out), or null. */
+export function vixiArtFor(file, appDir) {
+  const to = OVERRIDES.get(posix(path.relative(appDir, file)))
+  return to ? posix(path.join(here, to)) : null
+}
+
+/** Point a stylesheet's url()s at upstream art to the Vixi files instead (relative to the stylesheet). */
+export function rewriteCssArt(css, file, appDir) {
+  return css.replace(CSS_URL, (match, quote, url) => {
+    if (/^(?:data:|[a-z]+:|\/\/|#)/i.test(url)) return match
+    const bare = url.split(/[?#]/)[0]
+    const target = bare.startsWith('@/') ? path.join(appDir, 'src', bare.slice(2)) : path.resolve(path.dirname(file), bare)
+    const art = vixiArtFor(target, appDir)
+    if (!art) return match
+    let rel = posix(path.relative(path.dirname(file), art))
+    if (!rel.startsWith('.')) rel = `./${rel}`
+    return `url(${quote}${rel}${quote})`
+  })
+}
 
 /** @param {{ appDir: string }} options */
 export function vixiBrand({ appDir }) {
@@ -39,6 +67,43 @@ export function vixiBrand({ appDir }) {
     apply: () => !process.env.VITEST,
     configResolved(config) {
       isBuild = config.command === 'build'
+    },
+    async resolveId(source, importer, options) {
+      if (!importer || !IMAGE_IMPORT.test(source)) return null
+      const resolved = await this.resolve(source, importer, { ...options, skipSelf: true })
+      if (!resolved) return null
+      const [file, query] = resolved.id.split('?')
+      const art = vixiArtFor(file, appDir)
+      return art ? (query ? `${art}?${query}` : art) : null
+    },
+    configureServer(server) {
+      // Dev: the URLs of replaced public files answer with the Vixi file; dropped ones are gone.
+      server.middlewares.use((req, res, next) => {
+        const entry = `public/${decodeURIComponent((req.url ?? '').split('?')[0]).replace(/^\/+/, '')}`
+        const art = PUBLIC_OVERRIDES.get(entry)
+        if (art) {
+          res.setHeader('Content-Type', 'image/jpeg')
+          res.end(readFileSync(path.join(here, art)))
+          return
+        }
+        if (DROPPED.some(dropped => entry === dropped || entry.startsWith(`${dropped}/`))) {
+          res.statusCode = 404
+          res.end()
+          return
+        }
+        next()
+      })
+    },
+    writeBundle(options) {
+      // Build: public/ is copied verbatim into the output; Vixi's files go over it.
+      const outDir = options.dir
+      if (!outDir) return
+      for (const [from, to] of PUBLIC_OVERRIDES) {
+        const target = path.join(outDir, from.replace(/^public\//, ''))
+        if (!existsSync(target)) this.error(`vixi-brand: ${from} is not in the build output (upstream moved it; update vixi/desktop/assets.mjs)`)
+        copyFileSync(path.join(here, to), target)
+      }
+      for (const dropped of DROPPED) rmSync(path.join(outDir, dropped.replace(/^public\//, '')), { recursive: true, force: true })
     },
     transform(code, id) {
       const file = posix(id.split('?')[0])
@@ -61,16 +126,13 @@ export function vixiBrand({ appDir }) {
         seen.entry = true
       }
       // Copy kept as data (chat intro lines, catalogs): JSON strings, the rules never touch quotes.
-      // Markdown the app shows as text (the design-system page imports DESIGN.md?raw): prose only.
-      if (/\/apps\/desktop\/[^/]+\.md$/.test(file) && id.includes('?raw')) {
-        out = rebrandText(out)
-      }
-      if (/\/apps\/desktop\/src\/.*\.jsonl?$/.test(file) && !file.includes('/node_modules/')) {
-        out = rebrandText(out)
-      }
-      // Markdown the app shows as text (DESIGN.md on the design-system page, imported `?raw`).
-      if (id.endsWith('?raw') && /\/apps\/desktop\/[^/]+\.md$/.test(file)) {
-        out = rebrandText(out)
+      // Text shown as is (`?raw`: DESIGN.md, the token sheets the design-system page prints): prose only.
+      if (!file.includes('/node_modules/')) {
+        if (/\/apps\/desktop\/src\/.*\.jsonl?$/.test(file) || (id.includes('?raw') && RAW_TEXT.test(file))) {
+          out = rebrandText(out)
+        } else if (/\/apps\/desktop\/src\/.*\.css$/.test(file)) {
+          out = rebrandColours(rewriteCssArt(out, file, appDir))
+        }
       }
       if (isBrandedSource(file)) {
         const branded = rebrandSource(out, file, appDir)
@@ -97,7 +159,7 @@ export function vixiBrand({ appDir }) {
   }
 }
 
-/** esbuild plugin for the Electron main/preload bundles: same copy rules. */
+/** esbuild plugin for the Electron main/preload bundles: same copy rules, plus the log tag. */
 export function vixiBrandEsbuild({ appDir }) {
   return {
     name: 'vixi-brand',
@@ -107,7 +169,7 @@ export function vixiBrandEsbuild({ appDir }) {
         if (!isBrandedSource(args.path)) return undefined
         const { readFile } = await import('node:fs/promises')
         const code = await readFile(args.path, 'utf8')
-        const branded = rebrandSource(code, args.path, appDir)
+        const branded = rebrandSource(code, args.path, appDir, ELECTRON_MAIN_RULE_GROUPS)
         if (branded === null) return undefined
         return { contents: branded, loader: args.path.endsWith('x') ? 'tsx' : 'ts' }
       })

@@ -34,6 +34,9 @@ const groupsFor = scopes => RULE_SET.groups
 export const RULE_GROUPS = groupsFor(['all', 'renderer'])
 /** The terminal UI's groups: the renderer's plus its own tagline and maker rules. */
 export const TUI_RULE_GROUPS = groupsFor(['all', 'renderer', 'tui'])
+/** The Electron main/preload bundles: the renderer's plus the log groups (the `[hermes] ` tag of every console
+ *  and desktop.log line, apps/desktop/electron/desktop-log-line.ts). */
+export const ELECTRON_MAIN_RULE_GROUPS = groupsFor(['all', 'renderer', 'logs'])
 
 const rulesOf = name => RULE_GROUPS.find(group => group.name === name)?.rules ?? []
 /** Hermes → Vixi (shared with Python). */
@@ -55,8 +58,20 @@ export const URL_RULES = VIXI_URL_REWRITES.map(([from, to]) =>
     : [new RegExp(`${escapeRegExp(from)}(?![\\w.-])`, 'g'), to]
 )
 
-// Fast path: text with none of these is never changed (lowercase 'hermes' for command examples, the tagline).
-const QUICK = /Hermes|Nous|nousresearch\.com|hermes|Digital Gods/
+// Fast path: text with none of these is never changed (lowercase 'hermes' for command examples, the tagline,
+// upstream's brand blue).
+const QUICK = /Hermes|Nous|nousresearch\.com|hermes|Digital Gods|#0000f2/i
+
+/** Upstream's brand blue, written as a literal where a surface skips the theme tokens (the chat intro and
+ *  boot-screen mark, the agent-orb "Blue" swatch, plan art): the Vixi iris (vixi/brand/tokens.json). */
+export const COLOUR_RULES = [[/#0000f2\b/gi, '#5b4ff5']]
+
+/** Apply the colour rules alone (stylesheets: their prose is comments, never shown). */
+export function rebrandColours(text) {
+  let out = text
+  for (const [pattern, replacement] of COLOUR_RULES) out = out.replace(pattern, replacement)
+  return out
+}
 
 /** Apply the brand rules to a piece of user-visible text. */
 export function rebrandText(text, groups = RULE_GROUPS) {
@@ -66,7 +81,7 @@ export function rebrandText(text, groups = RULE_GROUPS) {
   for (const group of groups) {
     for (const [pattern, replacement] of group.rules) out = out.replace(pattern, replacement)
   }
-  return out
+  return rebrandColours(out)
 }
 
 // An escape sequence in literal source text (`\n`, `é`, `\x41`, `\'`).

@@ -5,9 +5,11 @@
     "Patterns use the regex subset JavaScript and Python share (fixed-width lookbehind, ASCII \\b and \\w).",
     "Groups run in order, each rule in order: longer phrases first. A group's scope says who applies it:",
     "'all' (renderer, terminal UI and Python), 'renderer' (desktop app, webapp and terminal UI), 'tui' (terminal UI",
-    "only), or 'python'. Before the groups the renderer applies its URL",
+    "only), 'python', or 'logs' (log text: Python log records and a detached gateway's stdio, vixi/backend/logs.py, and",
+    "the Electron main bundle, whose console and desktop.log lines carry a tag). Before the groups the renderer applies its URL",
     "rewrites (vixi/desktop/services.ts VIXI_URL_REWRITES); the Python 'links' group repoints the same docs.",
-    "Kept on purpose: 'Hermes' + digit or '-<digit>' (the Hermes 4 model family), identifiers ('HermesDesktop'),",
+    "Kept on purpose: 'Hermes' + digit or '-<digit>' (the Hermes 4 model family; a three-part release number,",
+    "'Hermes 0.22.5', is the product's version and becomes Vixi), identifiers ('HermesDesktop'),",
     "paths and handles ('@x/Hermes', 'a.Hermes'), header names ('X-Hermes-Session-Token'), lowercase 'hermes'",
     "(the CLI binary, packages, env vars; only command examples in prose become 'vixi'), and a string that is exactly a kept literal (kept_literals)."
   ],
@@ -197,6 +199,10 @@
           "Vixi's"
         ],
         [
+          "\\bHermes(?= v?\\d+\\.\\d+\\.\\d+)",
+          "Vixi"
+        ],
+        [
           "(?<![@/.])(?<!(?<!\\\\)\\w)(?<!\\bX-)Hermes(?!\\w|\\s?-?\\d)",
           "Vixi"
         ],
@@ -310,6 +316,36 @@
         [
           "(?<!(?<!\\\\)\\w)Nous(?! (?:avons|n['’]avons)\\b)(?![\\w])",
           "Vixi"
+        ]
+      ]
+    },
+    {
+      "name": "log-tag",
+      "scope": "logs",
+      "_comment": [
+        "The '[hermes] ' tag that starts Electron main's console lines and every desktop.log line",
+        "(apps/desktop/electron/desktop-log-line.ts). Only the tag form, followed by a space: a YAML list '[hermes]'",
+        "and '[tool.hermes]' stay. Nothing parses the tag: `hermes logs` reads the stamp, level and logger name."
+      ],
+      "rules": [
+        [
+          "(?<![\\w.\\[])\\[hermes\\](?= )",
+          "[vixi]"
+        ]
+      ]
+    },
+    {
+      "name": "log-nous",
+      "scope": "logs",
+      "_comment": [
+        "In log text a bare 'Nous' is the third-party provider ('No Nous credentials', 'Nous rate limit'): it is",
+        "named as Nous Portal. 'Nous Research' (the maker of the Hermes 3/4 models), the provider id 'nous',",
+        "'NousResearch' and 'Nous-…' compounds stay. The renderer never applies this group: its 'nous' group runs first."
+      ],
+      "rules": [
+        [
+          "(?<![\\w/.@-])Nous(?![\\w-]| Portal\\b| Research\\b)",
+          "Nous Portal"
         ]
       ]
     }

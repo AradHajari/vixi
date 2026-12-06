@@ -4,7 +4,7 @@ import { describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 
-import { isBrandedSource, rebrandSource, rebrandText, TUI_RULE_GROUPS } from './brand-transform.mjs'
+import { ELECTRON_MAIN_RULE_GROUPS, isBrandedSource, rebrandColours, rebrandSource, rebrandText, RULE_GROUPS, TUI_RULE_GROUPS } from './brand-transform.mjs'
 import { VIXI_URL_REWRITES } from './services.ts'
 
 const appDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../apps/desktop')
@@ -59,9 +59,30 @@ describe('terminal UI rules', () => {
   })
 })
 
+describe('Electron main log rules', () => {
+  it('tag its console and desktop.log lines [vixi] and say Vixi in them', () => {
+    for (const [from, to] of cases.logs.renamed) assert.equal(rebrandText(from, ELECTRON_MAIN_RULE_GROUPS), to, from)
+  })
+
+  it('keep config values, paths, logger names and env vars', () => {
+    for (const s of cases.logs.kept) assert.equal(rebrandText(s, ELECTRON_MAIN_RULE_GROUPS), s, s)
+  })
+
+  it('stay out of the renderer', () => {
+    assert.ok(!RULE_GROUPS.some(group => group.scope === 'logs'))
+    assert.equal(rebrandText('[hermes] tag'), '[hermes] tag')
+  })
+
+  it('reach the desktop.log line format in the main bundle', () => {
+    const src = 'export const line = (stamp, text) => `${stamp} [hermes] ${text}`'
+    assert.equal(rebrandSource(src, 'desktop-log-line.ts', appDir, ELECTRON_MAIN_RULE_GROUPS),
+      'export const line = (stamp, text) => `${stamp} [vixi] ${text}`')
+  })
+})
+
 describe('shared rule file', () => {
   it('scopes every group', () => {
-    for (const group of ruleSet.groups) assert.ok(['all', 'renderer', 'tui', 'python', 'dashboard'].includes(group.scope), group.name)
+    for (const group of ruleSet.groups) assert.ok(['all', 'renderer', 'tui', 'python', 'dashboard', 'logs'].includes(group.scope), group.name)
   })
 
   it("points Python's docs links where the renderer's go", () => {
@@ -131,6 +152,14 @@ describe('rebrandSource', () => {
 
   it('handles template middles', () => {
     assert.equal(run('const s = `${a} Hermes ${b} Hermes ${c} Hermes`', 'x.ts'), 'const s = `${a} Vixi ${b} Vixi ${c} Vixi`')
+  })
+})
+
+describe('upstream brand colour', () => {
+  it('becomes the Vixi iris in literals and stylesheets, nothing else changes', () => {
+    assert.equal(run("const s = { color: '#0000f2', ring: '#0000F2' }", 'x.ts'), "const s = { color: '#5b4ff5', ring: '#5b4ff5' }")
+    assert.equal(rebrandColours('.w { color: #0000f2; background: #0000f2aa; border: #00000f; }'),
+      '.w { color: #5b4ff5; background: #0000f2aa; border: #00000f; }')
   })
 })
 

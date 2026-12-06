@@ -81,6 +81,17 @@ def test_nous_free_tier_settings_are_not_offered():
     assert fields["nous.keepalive_interval_seconds"]["description"].startswith("Nous Portal")
 
 
+def test_sign_in_commands_name_the_vixi_cli():
+    """The provider cards' "Run this command" lines: our CLI is ``vixi``; another program's command is kept."""
+    payload = client.get("/api/providers/oauth", headers=HEADERS).json()
+    providers = payload.get("providers", payload) if isinstance(payload, dict) else payload
+    commands = {p["id"]: p["cli_command"] for p in providers if isinstance(p, dict) and p.get("cli_command")}
+    assert commands, "no provider card carries a command"
+    assert not [c for c in commands.values() if c.split()[0] == "hermes"], commands
+    assert commands.get("anthropic") == "vixi auth add anthropic"
+    assert any(not c.startswith("vixi") for c in commands.values()), "a third-party CLI's command was renamed"
+
+
 def test_names_and_keys_are_data():
     """Env var names (keys) and catalog titles stay as they are."""
     env = client.get("/api/env", headers=HEADERS).json()

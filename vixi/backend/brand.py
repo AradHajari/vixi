@@ -19,7 +19,7 @@ from __future__ import annotations
 import json
 import re
 from collections.abc import Callable, Mapping
-from functools import lru_cache, wraps
+from functools import cache, lru_cache, wraps
 from pathlib import Path
 from typing import Any, TypeVar
 
@@ -33,8 +33,8 @@ DESKTOP_SCHEME = "vixi"
 
 # JavaScript's \w and \b are ASCII; re.ASCII makes Python agree with the renderer.
 _FLAGS = re.ASCII
-# Fast path: text with none of these is never changed (lowercase "hermes" for command examples; "Nous" for
-# the maker line and the dashboard's Nous theme name).
+# Fast path: text with none of these is never changed (lowercase "hermes" for command examples and the log tag;
+# "Nous" for the maker line, the dashboard's Nous theme name and a provider named in a log line).
 _QUICK = re.compile("Hermes|Nous|nousresearch|hermes")
 # One row of a box drawn with "│" borders (setup banners): a shorter name must not pull the border in.
 _BOX_ROW = re.compile(r"^(\s*│)(.*?)(\s*│\s*)$")
@@ -49,8 +49,14 @@ def _rule_set() -> dict[str, Any]:
     return json.loads(RULES_FILE.read_text(encoding="utf-8"))
 
 
-@lru_cache(maxsize=2)
-def _rules(scopes: tuple[str, ...] = ("all", "python")) -> tuple[tuple[re.Pattern[str], str], ...]:
+# The groups Python copy applies, and the ones log text adds (vixi/backend/logs.py): the ``[hermes]`` line
+# tag, and a bare "Nous" (the provider) said as "Nous Portal".
+PYTHON_SCOPES = ("all", "python")
+LOG_SCOPES = ("all", "python", "logs")
+
+
+@cache
+def _rules(scopes: tuple[str, ...] = PYTHON_SCOPES) -> tuple[tuple[re.Pattern[str], str], ...]:
     """The groups in ``scopes``, in file order: by default ``all`` and ``python`` (the ``renderer`` groups reword
     Nous's account copy in the app; the Python side still names Nous Portal as a third-party provider)."""
     pairs = [rule for group in _rule_set()["groups"] if group["scope"] in scopes for rule in group["rules"]]
@@ -62,9 +68,10 @@ def _kept_literals() -> frozenset[str]:
     return frozenset(_rule_set()["kept_literals"]["values"])
 
 
-def rebrand_text(text: str, *, scopes: tuple[str, ...] = ("all", "python")) -> str:
+def rebrand_text(text: str, *, scopes: tuple[str, ...] = PYTHON_SCOPES) -> str:
     """Apply the brand rules to one piece of user-visible text (a whole kept literal stays as it is).
-    ``scopes`` picks the rule groups; the dashboard's data layer (vixi/backend/dashboard_copy.py) adds its own."""
+    ``scopes`` picks the rule groups: the dashboard's data layer (vixi/backend/dashboard_copy.py) and log text
+    (vixi/backend/logs.py, ``LOG_SCOPES``) add their own."""
     if not isinstance(text, str) or not _QUICK.search(text) or text in _kept_literals():
         return text
     original = text
