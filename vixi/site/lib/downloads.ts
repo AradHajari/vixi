@@ -36,11 +36,11 @@ export type Download = {
   available: boolean;
 };
 
-/** Built today: macOS Apple silicon and Linux AppImages (x86_64, arm64). Intel Mac, Windows and .deb are not built yet. */
+/** Built today: macOS Apple silicon, Windows x64 (an unsigned NSIS installer) and Linux AppImages (x86_64, arm64). Intel Mac and .deb are not built yet. */
 export const DESKTOP_DOWNLOADS: Download[] = [
   { id: "mac-arm64", platform: "mac", ...desktopAsset("mac-arm64.dmg", "DMG · Apple silicon"), requires: "macOS 13 or later · Apple silicon", available: true },
   { id: "mac-x64", platform: "mac", ...desktopAsset("mac-x64.dmg", "DMG · Intel"), requires: "macOS 13 or later · Intel", available: false },
-  { id: "win-x64", platform: "windows", ...desktopAsset("win-x64.msixbundle", "MSIX"), requires: "Windows 10 (1809) or later · 64-bit", available: false },
+  { id: "win-x64", platform: "windows", ...desktopAsset("win-x64.exe", "Installer · 64-bit"), requires: "Windows 10 or later · 64-bit", available: true },
   { id: "linux-appimage", platform: "linux", ...desktopAsset("linux-x86_64.AppImage", "AppImage · x86_64"), requires: "Most distributions · x86_64 and arm64", available: true },
   { id: "linux-appimage-arm64", platform: "linux", ...desktopAsset("linux-arm64.AppImage", "AppImage · arm64"), requires: "Most distributions · arm64", available: true },
   { id: "linux-deb", platform: "linux", ...desktopAsset("linux-amd64.deb", "deb"), requires: "Debian, Ubuntu · x86_64", available: false },

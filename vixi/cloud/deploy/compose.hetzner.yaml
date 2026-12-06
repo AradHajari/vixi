@@ -31,6 +31,9 @@ services:
     build:
       context: ../../..
       dockerfile: vixi/site/Dockerfile
+      args:
+        # The download buttons link straight to this release's assets (vixi/site/lib/downloads.ts).
+        VIXI_DESKTOP_VERSION: ${VIXI_DESKTOP_VERSION:-}
     runtime: runc
     restart: unless-stopped
     networks: [edge]

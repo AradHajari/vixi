@@ -230,9 +230,9 @@
             },
             {
               "ul": [
-                "**macOS 13 or later:** open the `.dmg` (Apple silicon or Intel) and drag Vixi to Applications.",
-                "**Windows 10 (1809) or later:** open the `.msixbundle` and choose Install.",
-                "**Linux (x86_64):** use the `.AppImage` (make it executable and run it) or install the `.deb` on Debian and Ubuntu."
+                "**macOS 13 or later (Apple silicon):** open the `.dmg` and drag Vixi to Applications.",
+                "**Windows 10 or later (64-bit):** run the `.exe` installer. It is not code-signed yet, so if SmartScreen warns, choose More info, then Run anyway.",
+                "**Linux (x86_64 or arm64):** use the `.AppImage`: make it executable and run it."
               ]
             }
           ]
