@@ -14,6 +14,35 @@ Everything Vixi lives under `vixi/`. This ledger lists every upstream file the f
 | `scripts/msix-shared.mjs` | `OUT_OF_STORE_PUBLISHER` from `vixi/desktop/identity.cjs` (`VIXI_MSIX_PUBLISHER`) | Must equal the Windows signing certificate subject |
 | `scripts/generate_icons.py` | `cmd_write` ends by calling `vixi/brand/tools/build_icons.py` `write_icons(out)` | Every build path (bundle staging `--out`, commit/canary builds, developer runs) regenerates icons from upstream art; this puts Vixi art back over the desktop and web targets |
 | `apps/desktop/electron/main.ts` | Dev-only AppUserModelID fallback `dev.tavix.vixi` | Windows notifications in unpackaged dev runs |
+| `apps/desktop/electron/local-runtime-version.ts` | `parseLocalRuntimeVersion` accepts `Vixi v…` as well as `Hermes Agent v…` | `hermes --version` now prints `Vixi v…`; older or remote runtimes still print the old line |
+
+### Python backend brand layer (`vixi/backend/`, rules shared with the renderer in `vixi/brand/copy-rules.json`)
+
+Each upstream module opts in from one marked line (`# Vixi brand layer`) plus an import. Rebranding happens at runtime, so dev runs, the desktop payload and the Docker image all behave the same.
+
+| File | Change | Why |
+|---|---|---|
+| `pyproject.toml` | `vixi.backend`, `vixi.brand` in `packages.find`; `copy-rules.json` as package data | Wheels ship the layer; `scripts/check_packaged_imports.py` requires it |
+| `agent/i18n.py` | `_load_bundled` returns `rebrand_catalog(...)` | Every bundled locale catalog (gateway replies, CLI, tips, TUI catalogs), all languages |
+| `agent/prompt_builder.py` | Module end: `DEFAULT_AGENT_IDENTITY = vixi_identity(...)`; `rebrand_names` on help guidance, steer note, platform hints, `hud_surface_note`, `build_environment_hints` | "You are Vixi, built by Vixi AI", spec kept verbatim; docs at tavix.dev |
+| `agent/system_prompt.py` | Module end: `rebrand_names` on `_active_profile_line` | "Active Vixi profile" |
+| `hermes_cli/default_soul.py` | `DEFAULT_SOUL_MD, _LEGACY_TEMPLATE_SOULS = brand_default_soul(...)` | Vixi seed; an untouched Hermes seed upgrades in place, edited files never |
+| `hermes_cli/banner.py` | Maker label `Vixi AI`; module end: `HERMES_AGENT_LOGO = VIXI_LOGO`, `rebrand_names` on `format_banner_version_label` | Banner wordmark, title, `--version` |
+| `hermes_cli/skin_engine.py` | `brand_skins(_BUILTIN_SKINS)` after the table | Agent name, welcome, response label of the built-in skins |
+| `hermes_cli/_parser.py` | `HermesArgumentParser.format_help` rebrands | Every `--help` page (subparsers inherit the class) |
+| `hermes_cli/cli_output.py`, `hermes_cli/setup.py` | Module end: `rebrand_call_args` on the print/prompt helpers; `_DOCS_BASE` = tavix.dev | Setup and wizard output (box rows keep their width) |
+| `hermes_cli/web_server_messaging.py` | Module end: `rebrand_names` on `_PLATFORM_OVERRIDES` | Core channel cards |
+| `gateway/platform_registry.py` | `register()` rebrands `dashboard_description`, `docs_url`, `platform_hint(_tool_notes)` | Every platform plugin's card and prompt hint |
+| `gateway/relay/command_manifest.py` | Module end: `rebrand_call_args` on `_cmd` | Relay slash-command descriptions |
+| `tools/registry.py` | `register()` rebrands core (non-plugin, non-MCP) schema descriptions in place | Tool descriptions; third-party text untouched |
+| `tools/schemas.py` | `_DYNAMIC_SCHEMA_REWRITERS` wrapped | Rewritten core tool descriptions (`execute_code`, …) |
+| `cron/blueprint_catalog.py` | `blueprint_deeplink` uses `DESKTOP_SCHEME` (`vixi://`) | The desktop registers only `vixi://` |
+| `SOUL.md`, `docker/SOUL.md` | Lead sentence "You are Vixi, built by Vixi AI." | Repo and container SOUL seeds |
+| `tests/fixtures/prompt_surface/**` | Re-rendered (`scripts/ci/prompt_surface.py render`) | Snapshot of the branded stock prompt and tools |
+
+Literal one-word edits (Hermes → Vixi) in copy no chokepoint reaches, each a chat reply, channel error, or name shown in a third-party app: `gateway/session_ingress.py` (5 replies), `gateway/session_settlement_recovery.py` (4), `gateway/session_api_turn.py`, `gateway/session_handoff.py`, `gateway/session_tui_reads.py` + `tui_gateway/methods_session.py` (status title), `gateway/platforms/base_exec_approval.py` (approval header), `gateway/platforms/whatsapp_common.py` + `scripts/whatsapp-bridge/bridge.js` (reply prefix, kept equal; linked-device name), `gateway/relay/adapter.py` (task card title), `plugins/platforms/discord/adapter.py` (intents guidance), `plugins/platforms/email/adapter.py` (default subject), `plugins/platforms/telegram/adapter.py`, `plugins/platforms/whatsapp/adapter.py` (2 errors), `plugins/platforms/matrix/adapter.py` (device name), `plugins/platforms/irc/adapter.py` (realname), `plugins/platforms/slack/adapter.py` + `hermes_cli/slack_cli.py` (manifest name/description).
+
+Parsers that match text the layer now renames, widened to accept both: `gateway/relay/__init__.py` (stock skin name not forwarded as display name), `plugins/platforms/discord/adapter.py` (`(Hermes|Vixi) update` notice), `hermes_cli/kanban_db_dispatch.py` (`☤ (Hermes|Vixi)` log chrome).
 
 ## Replaced assets
 
@@ -29,3 +58,5 @@ Same file names, Vixi art. Regenerate with `scripts/run-in-hermes-env python vix
 ## Known upstream identifiers kept on purpose
 
 These are internal names, not user-facing copy: `HERMES_*` env vars, the `~/.hermes` home, `window.hermesDesktop`, `@hermes/*` packages, the `hermes` CLI, `localStorage` keys, and the `X-Hermes-Session-Token` header. Renaming any of them would break every upstream merge and users' existing data, and users never see them.
+
+Also kept: the system-prompt markers `# Hermes runtime environment` / `<!-- End Hermes runtime environment -->` (persisted prompts are parsed on them), the `hermes-agent` skill name, `HERMES_AGENT_LOGO`-style Python names, and the `hermes` binary in command examples (the desktop, Docker and installer launchers publish only `hermes`; a `vixi` alias would have to be added to all of them first).
