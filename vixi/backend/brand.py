@@ -72,7 +72,28 @@ def rebrand_text(text: str) -> str:
     if "\n" not in original and len(text) < len(original) and _BOX_ROW.match(original):
         left, body, right = _BOX_ROW.match(text).groups()  # type: ignore[union-attr]
         text = left + body + " " * (len(original) - len(text)) + right
+    elif "hermes" in original and len(text) < len(original):
+        text = _realign_command_rows(original, text)
     return text
+
+
+# A help-table row: a command example, then a gap of 2+ spaces, then its description.
+_COMMAND_ROW_GAP = re.compile(r"(?<=\S)( {2,})(?=\S)")
+
+
+def _realign_command_rows(original: str, text: str) -> str:
+    """Keep the description column of example tables (``hermes chat   Start…``) where it was: each line
+    that got shorter when ``hermes`` became ``vixi`` gets the difference back in its first wide gap."""
+    old_lines, new_lines = original.split("\n"), text.split("\n")
+    if len(old_lines) != len(new_lines):
+        return text
+    out = []
+    for old, new in zip(old_lines, new_lines, strict=True):
+        short = len(old) - len(new)
+        if 0 < short and new.count("vixi") > old.count("vixi") and (gap := _COMMAND_ROW_GAP.search(new)):
+            new = new[:gap.end()] + " " * short + new[gap.end():]
+        out.append(new)
+    return "\n".join(out)
 
 
 # "Hermes Agent" / "Hermes Desktop" / "Hermes desktop": phrases that can only mean the product.

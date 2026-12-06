@@ -35,7 +35,8 @@
       "_comment": [
         "The terminal UI's tagline and maker line (ui-tui chatBits.branding, components/branding.tsx): Vixi's",
         "tagline (vixi/brand/source/BRAND.md) and maker. Runs before the Nous rules, which would make the maker 'Vixi'.",
-        "The Python catalogs drop the translated taglines instead (catalog_dropped_keys), so the branded English shows."
+        "The Python catalogs drop the translated taglines instead (catalog_dropped_keys), so the branded English shows.",
+        "Lowercase 'hermes' is the product in a few status and help lines; each is renamed whole, the same in every literal (appChrome.tsx compares the summoning status to its catalog text)."
       ],
       "rules": [
         [
@@ -45,6 +46,18 @@
         [
           "\\bNous Research\\b",
           "Vixi AI"
+        ],
+        [
+          "^summoning hermes…$",
+          "summoning vixi…"
+        ],
+        [
+          "^exit hermes$",
+          "exit vixi"
+        ],
+        [
+          "^error launching hermes: ",
+          "error launching vixi: "
         ]
       ]
     },
@@ -144,7 +157,7 @@
       ],
       "rules": [
         [
-          "(?<![^\\s(])hermes(?= (?:-{1,2}[a-z]|[{<\\[]|[a-z][a-z-]*\\b))",
+          "(?<![^\\s(])hermes(?= (?:-{1,2}[a-z]|[{<\\[ ]|[a-z][a-z-]*\\b))",
           "vixi"
         ]
       ]

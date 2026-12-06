@@ -89,6 +89,11 @@ describe('the built terminal UI', () => {
     assert.ok(!texts.some(text => text.includes('run `hermes ')))
   })
 
+  it('names the product in lowercase status and help lines as vixi', () => {
+    for (const text of ['summoning vixi…', 'exit vixi']) assert.ok(texts.includes(text), text)
+    for (const text of ['summoning hermes…', 'exit hermes']) assert.ok(!texts.includes(text), text)
+  })
+
   it('reads the unavailable-method answer of upstream and Vixi backends alike', () => {
     const source = bundle.match(/UNAVAILABLE_METHOD_RE = (\/.*\/);?\n/)[1]
     const pattern = new RegExp(source.slice(1, -1))

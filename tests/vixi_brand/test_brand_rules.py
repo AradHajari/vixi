@@ -113,3 +113,15 @@ def test_default_soul_upgrades_upstreams_untouched_seed_and_its_ascii_variant():
     default, legacy = brand_default_soul(upstream, ("older seed",))
     assert default.startswith("You are Vixi, built by Vixi AI.")
     assert legacy == ("older seed", upstream, upstream.replace("—", "--"))
+
+
+def test_command_example_tables_keep_their_description_column():
+    table = ("Examples:\n"
+             "    hermes                        Start interactive chat\n"
+             "    hermes chat -q \"Hello\"        Single query mode\n"
+             "    hermes -s hermes-agent-dev,github-auth\n")
+    branded = brand.rebrand_text(table)
+    assert branded == ("Examples:\n"
+                       "    vixi                          Start interactive chat\n"
+                       "    vixi chat -q \"Hello\"          Single query mode\n"
+                       "    vixi -s hermes-agent-dev,github-auth\n")

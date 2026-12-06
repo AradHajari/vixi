@@ -69,7 +69,10 @@
       ["Messenger of the Digital Gods", "Say it once. Vixi handles the rest."],
       ["Nous Research", "Vixi AI"],
       ["By confirming, you allow Nous Research to charge your card.", "By confirming, you allow Vixi AI to charge your card."],
-      ["Hermes Agent", "Vixi"]
+      ["Hermes Agent", "Vixi"],
+      ["summoning hermes…", "summoning vixi…"],
+      ["exit hermes", "exit vixi"],
+      ["error launching hermes: ", "error launching vixi: "]
     ]
   },
   "python": {
