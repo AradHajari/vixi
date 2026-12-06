@@ -34,6 +34,9 @@ const groupsFor = scopes => RULE_SET.groups
 export const RULE_GROUPS = groupsFor(['all', 'renderer'])
 /** The terminal UI's groups: the renderer's plus its own tagline and maker rules. */
 export const TUI_RULE_GROUPS = groupsFor(['all', 'renderer', 'tui'])
+/** The Electron main/preload bundles: the renderer's plus the log groups (the `[hermes] ` tag of every console
+ *  and desktop.log line, apps/desktop/electron/desktop-log-line.ts). */
+export const ELECTRON_MAIN_RULE_GROUPS = groupsFor(['all', 'renderer', 'logs'])
 
 const rulesOf = name => RULE_GROUPS.find(group => group.name === name)?.rules ?? []
 /** Hermes → Vixi (shared with Python). */

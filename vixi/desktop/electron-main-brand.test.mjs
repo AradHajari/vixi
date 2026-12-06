@@ -1,4 +1,5 @@
-// Guard: the built Electron main/preload bundles carry no user-visible "Hermes" and no "Nous" copy.
+// Guard: the built Electron main/preload bundles carry no user-visible "Hermes", no "Nous" copy and no
+// `[hermes]` log tag (console lines and every desktop.log line, desktop-log-line.ts).
 //
 // Bundles main exactly as packaging does (apps/desktop/scripts/bundle-electron-main.mjs, dev mode so no
 // install stamp is needed), then re-runs the brand transform over the output: any literal it would still
@@ -10,7 +11,7 @@ import path from 'node:path'
 import { after, before, describe, it } from 'node:test'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
-import { rebrandSource } from './brand-transform.mjs'
+import { ELECTRON_MAIN_RULE_GROUPS, rebrandSource } from './brand-transform.mjs'
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const appDir = path.join(repo, 'apps/desktop')
@@ -43,13 +44,24 @@ describe('Electron main bundle', { skip: !hasToolchain && 'run `pnpm install` fi
     const missed = []
     for (const name of files) {
       const code = readFileSync(path.join(out, name), 'utf8')
-      const branded = rebrandSource(code, name, appDir)
+      const branded = rebrandSource(code, name, appDir, ELECTRON_MAIN_RULE_GROUPS)
       if (branded === null) continue
       let i = 0
       while (code[i] === branded[i]) i++
       missed.push(`${name}: …${code.slice(Math.max(0, i - 80), i + 80)}…`)
     }
     assert.deepEqual(missed, [])
+  })
+
+  it('tags its log lines [vixi], never [hermes]', () => {
+    const tagged = []
+    for (const name of files) {
+      const code = readFileSync(path.join(out, name), 'utf8')
+      for (const match of code.matchAll(/.{0,60}\[hermes\] .{0,60}/g)) tagged.push(`${name}: ${match[0]}`)
+    }
+    assert.deepEqual(tagged, [])
+    const main = readFileSync(path.join(out, 'electron-main.mjs'), 'utf8')
+    assert.match(main, /\[vixi\] /, 'the desktop.log line format lost its tag')
   })
 
   it('names Nous only where allowed', () => {
