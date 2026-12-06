@@ -6,8 +6,10 @@
 //   <slug>.agents.<base>   a placeholder agent web app behind the agent's own OIDC sign-in
 //
 // Default base is localhost:8787, so http://app.localhost:8787 and
-// http://demo.agents.localhost:8787. Both resolve to 127.0.0.1 on macOS, in the iOS Simulator
-// and in Android's WebView (use `adb reverse tcp:8787 tcp:8787` for the emulator).
+// http://demo.agents.localhost:8787. Both resolve to 127.0.0.1 on macOS and in the iOS Simulator.
+// Android's native resolver does not, so for the emulator run with MOCK_BASE=10.0.2.2.nip.io and
+// build the app with VIXI_BASE_DOMAIN=10.0.2.2.nip.io:8787 (10.0.2.2 is the host, seen from the
+// emulator; nip.io answers any a.b.c.d.nip.io name with a.b.c.d).
 //
 // Control endpoints for tests and screenshots (any host):
 //   GET  /__mock/state                    current scenario, devices, sessions

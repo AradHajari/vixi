@@ -18,7 +18,11 @@
     "assets": "node scripts/generate-assets.mjs",
     "mock": "node dev/mock-server/server.mjs",
     "ios": "npm run sync && cap open ios",
-    "android": "npm run sync && cap open android"
+    "android": "npm run sync && cap open android",
+    "ios:sim": "scripts/ios-sim.sh",
+    "android:emu": "scripts/android-emu.sh",
+    "release:ios": "scripts/ios-release.sh",
+    "release:android": "scripts/android-release.sh"
   },
   "dependencies": {
     "@capacitor/android": "^9.1.0",
