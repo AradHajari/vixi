@@ -997,9 +997,9 @@ def _discover_providers() -> None:
 
 
 def _bundled_plugin_dirs() -> list[Path]:
-    if not _BUNDLED_PLUGINS_DIR.is_dir():
-        return []
-    return [child for child in sorted(_BUNDLED_PLUGINS_DIR.iterdir())
+    # Vixi: its providers ship beside the bundled ones (vixi/plugins/model_providers; vixi/UPSTREAM-EDITS.md).
+    roots = (_BUNDLED_PLUGINS_DIR, _BUNDLED_PLUGINS_DIR.parent.parent / "vixi" / "plugins" / "model_providers")
+    return [child for root in roots if root.is_dir() for child in sorted(root.iterdir())
             if child.is_dir() and not child.name.startswith(("_", "."))]
 
 
