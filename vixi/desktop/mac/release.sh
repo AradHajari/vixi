@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # Signed, notarized and stapled macOS arm64 release build of Vixi, on this Mac (vixi/UPSTREAM-EDITS.md).
 #
-#   vixi/desktop/mac/release.sh [--version X.Y.Z] [--out DIR]
+#   vixi/desktop/mac/release.sh [--version X.Y.Z] [--out DIR] [--repo CHECKOUT]
+#
+# --repo builds another clean checkout's HEAD (default: the checkout this script is in), so a
+# commit that predates this script can still be released with it.
 #
 # Drives upstream's release path exactly as its build-darwin job does (desktop-bundled-release.yml):
 # scripts/bundles/desktop.py --tag v<version> --release-commit <HEAD> --prepare-only, then --prepared,
@@ -19,23 +22,26 @@
 # packages: run nothing else in this checkout until it ends.
 #
 # Optional environment: CSC_NAME (default: the keychain's only "Developer ID Application" identity),
-# APPLE_NOTARY_PROFILE (default vixi-notary), VIXI_DESKTOP_CACHE (dependency cache to seed from).
+# APPLE_NOTARY_PROFILE (default vixi-notary), VIXI_DESKTOP_CACHE (dependency cache to seed from),
+# VIXI_MAC_SIGNATURE_CACHE (verified payload signatures kept across builds; default <repo>/.cache).
 set -euo pipefail
 
 version=0.23.6
 out=
+repo=
 while [ $# -gt 0 ]; do
   case "$1" in
     --version) version="${2:?--version needs X.Y.Z}"; shift 2 ;;
     --out) out="${2:?--out needs a directory}"; shift 2 ;;
-    -h|--help) sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --repo) repo="$(cd "${2:?--repo needs a checkout}" && pwd)"; shift 2 ;;
+    -h|--help) sed -n '2,26p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "release: unknown argument $1 (see --help)" >&2; exit 2 ;;
   esac
 done
 [[ "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || { echo "release: version must be X.Y.Z" >&2; exit 2; }
 [ "$(uname -s)/$(uname -m)" = Darwin/arm64 ] || { echo "release: needs an Apple Silicon Mac" >&2; exit 1; }
 
-repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+[ -n "$repo" ] || repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 cd "$repo"
 fail() { echo "release: $*" >&2; exit 1; }
 
@@ -92,7 +98,7 @@ echo "release: preparing $sha as Vixi v$version (claim $claim)"
   --prepare-only --work "$work" --cache "$cache"
 
 echo "release: building, signing as $CSC_NAME, notarizing with profile $APPLE_NOTARY_PROFILE"
-export HERMES_MAC_SIGNATURE_CACHE="$repo/.cache/mac-payload-signatures"
+export HERMES_MAC_SIGNATURE_CACHE="${VIXI_MAC_SIGNATURE_CACHE:-$repo/.cache/mac-payload-signatures}"
 export DEBUG='electron-osx-sign*,electron-notarize*' PYTHONUTF8=1
 ulimit -n 16384 2>/dev/null || true
 "$python" scripts/bundles/desktop.py --prepared "$work/prepared.json" --variant bundled
