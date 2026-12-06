@@ -1,6 +1,3 @@
-
-import { VIXI_SWITCHES } from '@vixi/services'
-
 import { connectorTitle } from '@/lib/connector-tools'
 
 import type {
@@ -289,11 +286,6 @@ export interface HostedPhaseInput {
 }
 
 export function hostedPhase({ available, errored, pending, reason }: HostedPhaseInput): HostedPhase {
-  // Vixi: hosted connectors are a Nous service, so they are off; MCP and local connectors stay (vixi/UPSTREAM-EDITS.md).
-  if (!VIXI_SWITCHES.nousConnectors) {
-    return 'unavailable'
-  }
-
   if (reason === 'NEEDS_NOUS_AUTH') {
     return 'signedOut'
   }

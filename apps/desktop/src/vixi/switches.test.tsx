@@ -2,25 +2,48 @@
 // The Nous services Vixi builds switch off, read through the upstream seams that honour the switches.
 import { isHermesCloudUrl } from '@hermes/shared'
 import { cleanup, render } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { VIXI_PROVIDER_ID } from '@vixi/services'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
+import { openConnectorsAdmin } from '@/app/capabilities/connectors/data/portal'
 import { hostedPhase } from '@/app/capabilities/connectors/derive'
 import { HostedNotice } from '@/app/capabilities/connectors/hosted-notice'
 import { PROVIDER_GROUPS } from '@/app/settings/constants'
+import * as externalLink from '@/lib/external-link'
 import { transferAvailable } from '@/lib/hermes-cloud-agents'
 import { providerDisplayName } from '@/lib/model-status-label'
+import { $freeTierSignIn } from '@/store/free-tier-sign-in'
+import * as onboarding from '@/store/onboarding'
 import { sharedMetricsOfferPending } from '@/store/shared-metrics'
 
-afterEach(cleanup)
+import { connectorsSignIn } from './connectors'
+
+afterEach(() => {
+  cleanup()
+  vi.restoreAllMocks()
+})
 
 describe('Nous services in a Vixi build', () => {
   it('never asks the usage-stats question', () => {
     expect(sharedMetricsOfferPending({ decided: false } as Parameters<typeof sharedMetricsOfferPending>[0])).toBe(false)
   })
 
-  it('treats hosted connectors as unavailable and says nothing about them', () => {
-    expect(hostedPhase({ available: true, errored: false, pending: false, reason: null })).toBe('unavailable')
-    expect(render(<HostedNotice hasGuest phase="signedOut" />).container.textContent).toBe('')
+  it("serves hosted connectors from Vixi's broker, asking for the Vixi sign-in", () => {
+    expect(hostedPhase({ available: true, errored: false, pending: false, reason: null })).toBe('ready')
+    expect(render(<HostedNotice hasGuest={false} phase="unavailable" />).container.textContent).toMatch(/Sign in/)
+    expect(render(<HostedNotice hasGuest={false} phase="ready" />).container.textContent).toBe('')
+  })
+
+  it('signs in to Vixi and opens the Vixi account page for connected apps', () => {
+    const signIn = vi.spyOn(onboarding, 'startManualProviderOAuth').mockImplementation(() => undefined)
+    const open = vi.spyOn(externalLink, 'openExternalLink').mockImplementation(() => undefined)
+
+    connectorsSignIn()
+    void openConnectorsAdmin()
+
+    expect(signIn).toHaveBeenCalledWith(VIXI_PROVIDER_ID)
+    expect(open).toHaveBeenCalledWith('https://app.tavix.dev/connections')
+    expect($freeTierSignIn.get().status).toBe('closed')
   })
 
   it('offers no Backup to Cloud transfer', () => {
