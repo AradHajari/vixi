@@ -14,6 +14,15 @@ Everything Vixi lives under `vixi/`. This ledger lists every upstream file the f
 | `scripts/msix-shared.mjs` | `OUT_OF_STORE_PUBLISHER` = `VIXI_MSIX_PUBLISHER` or `CN=Vixi AI`, inline (tests copy `scripts/` alone) | Must equal the Windows signing certificate subject |
 | `scripts/generate_icons.py` | `cmd_write` ends by calling `vixi/brand/tools/build_icons.py` `write_icons(out)` | Every build path (bundle staging `--out`, commit/canary builds, developer runs) regenerates icons from upstream art; this puts Vixi art back over the desktop and web targets |
 | `apps/desktop/electron/main.ts` | Dev-only AppUserModelID fallback `dev.tavix.vixi` | Windows notifications in unpackaged dev runs |
+| `apps/desktop/electron/main.ts` | Deep-link scheme constants: `vixi` (`vixi-dev` in dev), no longer `hermes` | The app owns `vixi://` (vixi/CONTRACT.md) and must not take `hermes://` from a real Hermes install |
+| `apps/desktop/electron-builder.config.cjs` | `protocols[0].schemes` = `['vixi']` | Same scheme in packaged apps: macOS Info.plist, Windows registry and MSIX protocol extension, Linux `x-scheme-handler` |
+| `apps/desktop/scripts/before-build.mjs` | Copilot key MSIX fragment activates `vixi://copilot-key/…` | The app no longer listens on `hermes://` |
+| `apps/desktop/electron/main-window-lifecycle.ts` | `--close-preview` dispatches `vixi://close-preview` | Same: a `hermes://` URL would be dropped by the scheme check |
+| `apps/desktop/electron/product-identity.test.ts`, `main-window-lifecycle.test.ts` | Expect `vixi` / `vixi://` | Follow the two edits above |
+| `apps/desktop/src/lib/hermes-open-target.ts` | Accepts `vixi://` targets (one condition); `hermes://` stays accepted | In-app links and notification targets use the Vixi scheme; plugins written for upstream keep working |
+| `apps/desktop/src/app/contrib/hooks/use-desktop-integrations.ts` | 2 imports and a `vixi://open?url=` branch in the deep-link listener | Contract route; the logic is in the added files below |
+
+Added files (no upstream counterpart, so they never conflict): `apps/desktop/src/lib/vixi-open-link.ts` (which agent URLs `vixi://open` may open), `apps/desktop/src/store/vixi-open-link.ts` (switch connection and show the page, or toast a refusal), and their tests.
 
 ## Replaced assets
 

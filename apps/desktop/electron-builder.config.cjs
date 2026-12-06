@@ -103,7 +103,8 @@ module.exports = {
   protocols: [
     {
       name: `${displayName} Protocol`,
-      schemes: ['hermes']
+      // Vixi: the registered deep-link scheme (vixi/UPSTREAM-EDITS.md).
+      schemes: ['vixi']
     }
   ],
   // A store build is archived, never served to a feed — prefix its artifact

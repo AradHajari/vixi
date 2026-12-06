@@ -73,7 +73,8 @@ export function normalizeHermesOpenString(raw: string): string | null {
     return null
   }
 
-  if (trimmed.startsWith('hermes://') || trimmed.startsWith(`${HERMES_PROTOCOL}//`)) {
+  // Vixi: vixi:// is the app's scheme; hermes:// stays accepted for plugins written against upstream.
+  if (trimmed.startsWith('vixi://') || trimmed.startsWith(`${HERMES_PROTOCOL}//`)) {
     try {
       const url = new URL(trimmed)
       const host = url.hostname || ''
