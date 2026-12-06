@@ -71,7 +71,7 @@ def _skin_color(key: str, fallback: str) -> str:
 from hermes_cli import __release_date__ as RELEASE_DATE
 from hermes_cli.version_info import get_version_info
 from vixi.backend.brand import rebrand_names as _vixi_rebrand_names
-from vixi.backend.cli import BANNER_MAKER as _VIXI_BANNER_MAKER, VIXI_LOGO as _VIXI_LOGO
+from vixi.backend.cli import BANNER_MAKER as _VIXI_BANNER_MAKER, VIXI_LOGO as _VIXI_LOGO, VIXI_MARK as _VIXI_MARK
 from vixi.backend.cli import vixi_release_link as _vixi_release_link
 
 HERMES_AGENT_LOGO = """[bold #FFD700]██╗  ██╗███████╗██████╗ ███╗   ███╗███████╗███████╗       █████╗  ██████╗ ███████╗███╗   ██╗████████╗[/]
@@ -775,7 +775,7 @@ def build_welcome_banner(
     console.print(outer_panel)
 
 
-# Vixi brand layer (vixi/UPSTREAM-EDITS.md): the Vixi wordmark and product name in the banner.
-HERMES_AGENT_LOGO = _VIXI_LOGO
+# Vixi brand layer (vixi/UPSTREAM-EDITS.md): the Vixi wordmark, mark and product name in the banner.
+HERMES_AGENT_LOGO, HERMES_CADUCEUS = _VIXI_LOGO, _VIXI_MARK
 _vixi_rebrand_names(globals(), ("format_banner_version_label",))
 get_latest_release_tag = _vixi_release_link(get_latest_release_tag)

@@ -33,7 +33,8 @@ def read_only_db_uri(db_path) -> str:
 logger = logging.getLogger("hermes_state_holders")
 
 _IS_WINDOWS = sys.platform == "win32"
-_HERMES_EXECUTABLES = frozenset({"hermes", "hermes-agent", "hermes-acp"})
+# Vixi (vixi/UPSTREAM-EDITS.md): ``vixi``/``vixi-acp`` are the same entry points.
+_HERMES_EXECUTABLES = frozenset({"hermes", "hermes-agent", "hermes-acp", "vixi", "vixi-acp"})
 _HERMES_PYTHON_MODULES = frozenset({"acp_adapter", "hermes_cli.main"})
 _HERMES_PYTHON_SCRIPTS = frozenset({"hermes_cli/main.py", "run_agent.py"})
 _PYTHON_SHORT_OPTIONS_WITH_OPERANDS = frozenset({"Q", "W", "X"})

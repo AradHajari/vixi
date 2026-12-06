@@ -2,7 +2,7 @@
   "_comment": [
     "Shared expectations for vixi/brand/copy-rules.json, checked by vixi/desktop/brand-transform.test.mjs and",
     "tests/vixi_brand/test_brand_rules.py. 'renamed' and 'kept' hold for both layers (groups scoped 'all');",
-    "'renderer' and 'python' hold for that layer only (its scoped groups)."
+    "'renderer', 'tui' and 'python' hold for that layer only (its scoped groups; the terminal UI also applies the renderer's)."
   ],
   "renamed": [
     ["Welcome to Hermes", "Welcome to Vixi"],
@@ -16,7 +16,16 @@
     ["Remote-Hermes-Backend", "Remote-Vixi-Backend"],
     ["Hermes Agent v0.23.6 (2026.12.5)", "Vixi v0.23.6 (2026.12.5)"],
     ["📖 **Hermes Commands**", "📖 **Vixi Commands**"],
-    ["Run `hermes update` to update Hermes.", "Run `hermes update` to update Vixi."],
+    ["Run `hermes update` to update Hermes.", "Run `vixi update` to update Vixi."],
+    ["Configure your editor to run `hermes-acp`.", "Configure your editor to run `vixi-acp`."],
+    ["exit and run `hermes setup` manually", "exit and run `vixi setup` manually"],
+    ["Run 'hermes doctor' to check the install.", "Run 'vixi doctor' to check the install."],
+    ["Restart the gateway to load the new code: hermes gateway restart", "Restart the gateway to load the new code: vixi gateway restart"],
+    ["Repair with: hermes desktop --force-build", "Repair with: vixi desktop --force-build"],
+    ["wake phrase for profile 'work' — run: hermes -p work --tui", "wake phrase for profile 'work' — run: vixi -p work --tui"],
+    ["Run hermes tools and configure Speech-to-Text", "Run vixi tools and configure Speech-to-Text"],
+    ["Create one with hermes bundles create <name>", "Create one with vixi bundles create <name>"],
+    ["the `hermes` command", "the `vixi` command"],
     ["[backend] Hermes gateway is ready", "[backend] Vixi gateway is ready"],
     ["warnings\\n\\nHermes retries", "warnings\\n\\nVixi retries"],
     ["Copyright © 2026 Nous Research", "Copyright © 2026 Vixi AI"]
@@ -24,7 +33,9 @@
   "kept": [
     "Hermes 4 405B", "Hermes-4-70B", "Hermes4", "HermesDesktop", "@hermes/shared", "hermes", "hermes-agent",
     "~/.hermes", "HERMES_HOME", "NOUS_API_KEY", "docs/Hermes.md", "x.Hermes", "X-Hermes-Session-Token",
-    "NousResearch/hermes-agent"
+    "NousResearch/hermes-agent", "pip install hermes-agent", "the `hermes-agent` skill",
+    "python -m hermes_cli.main gateway run", "/opt/hermes/bin/hermes gateway run", "~/.hermes/bin/hermes",
+    "hermes.exe", "hermes-gateway"
   ],
   "renderer": {
     "_comment": "Nous's account, portal and services are Vixi's in the renderer (main's P0b decision).",
@@ -48,14 +59,33 @@
       ["done.\\nNous will retry", "done.\\nVixi will retry"],
       ["Nous Research", "Vixi"]
     ],
-    "kept": ["Nous avons ouvert X", "Nous n'avons pas pu", "NOUS_INFERENCE_BASE_URL", "nous"]
+    "kept": ["Nous avons ouvert X", "Nous n'avons pas pu", "NOUS_INFERENCE_BASE_URL", "nous",
+             "hermes -c resumes your most recent CLI session.", "hermes desktop --force-build", "hermes update"]
+  },
+  "tui": {
+    "_comment": "The terminal UI applies the renderer's groups plus its own tagline and maker rules.",
+    "renamed": [
+      ["Nous Research · Messenger of the Digital Gods", "Vixi AI · Say it once. Vixi handles the rest."],
+      ["Messenger of the Digital Gods", "Say it once. Vixi handles the rest."],
+      ["Nous Research", "Vixi AI"],
+      ["By confirming, you allow Nous Research to charge your card.", "By confirming, you allow Vixi AI to charge your card."],
+      ["Hermes Agent", "Vixi"],
+      ["summoning hermes…", "summoning vixi…"],
+      ["exit hermes", "exit vixi"],
+      ["error launching hermes: ", "error launching vixi: "]
+    ]
   },
   "python": {
     "_comment": "The Python side names Nous Portal as a third-party provider in prose, and repoints upstream docs links.",
     "renamed": [
       ["See https://hermes-agent.nousresearch.com/docs/user-guide/messaging/telegram",
-       "See https://tavix.dev/docs/user-guide/messaging/telegram"]
+       "See https://tavix.dev/docs/user-guide/messaging/telegram"],
+      ["hermes -c resumes your most recent CLI session.", "vixi -c resumes your most recent CLI session."],
+      ["tags the session for filtering in hermes sessions list.", "tags the session for filtering in vixi sessions list."],
+      ["   hermes {profile_arg}sessions recover --source {db_path}", "   vixi {profile_arg}sessions recover --source {db_path}"],
+      ["usage: hermes [-h] [--version]", "usage: vixi [-h] [--version]"]
     ],
-    "kept": ["Nous Portal", "Nous Research", "Sign in to Nous Portal first", "Nous Research Hermes 3 & 4 models"]
+    "kept": ["Nous Portal", "Nous Research", "Sign in to Nous Portal first", "Nous Research Hermes 3 & 4 models",
+             "the hermes_cli package", "s6-setuidgid hermes", "/opt/hermes/bin/hermes", "hermes"]
   }
 }

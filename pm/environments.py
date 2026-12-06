@@ -275,9 +275,12 @@ def own_cli_command_name() -> str:
 def cli_launcher_names() -> frozenset[str]:
     """Lowercased file names that start THIS install's CLI: ``hermes``/``hermes.exe``, and a desktop
     channel build's qualified launcher (``hermes-canary.exe``), which a Microsoft Store install's
-    sign-in launcher runs through its app execution alias (#154335). Read once per process."""
+    sign-in launcher runs through its app execution alias (#154335). Read once per process.
+
+    Vixi (vixi/UPSTREAM-EDITS.md): every launcher is published as ``vixi`` too (``vixi-canary``)."""
     name = own_cli_command_name().lower()
-    return frozenset({"hermes", "hermes.exe", name, f"{name}.exe"})
+    names = {name, "hermes", "vixi"} | ({"vixi" + name[len("hermes"):]} if name.startswith("hermes") else set())
+    return frozenset(n + ext for n in names for ext in ("", ".exe"))
 
 
 def base_venv(project_root: Path) -> Path:

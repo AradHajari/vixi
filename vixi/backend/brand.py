@@ -33,7 +33,8 @@ DESKTOP_SCHEME = "vixi"
 
 # JavaScript's \w and \b are ASCII; re.ASCII makes Python agree with the renderer.
 _FLAGS = re.ASCII
-_QUICK = re.compile("Hermes|Nous Research|nousresearch")
+# Fast path: text with none of these is never changed (lowercase "hermes" for command examples).
+_QUICK = re.compile("Hermes|Nous Research|nousresearch|hermes")
 # One row of a box drawn with "│" borders (setup banners): a shorter name must not pull the border in.
 _BOX_ROW = re.compile(r"^(\s*│)(.*?)(\s*│\s*)$")
 # Keyword arguments of print/prompt helpers that carry prose (never ``default=``: that is a value).
@@ -71,7 +72,28 @@ def rebrand_text(text: str) -> str:
     if "\n" not in original and len(text) < len(original) and _BOX_ROW.match(original):
         left, body, right = _BOX_ROW.match(text).groups()  # type: ignore[union-attr]
         text = left + body + " " * (len(original) - len(text)) + right
+    elif "hermes" in original and len(text) < len(original):
+        text = _realign_command_rows(original, text)
     return text
+
+
+# A help-table row: a command example, then a gap of 2+ spaces, then its description.
+_COMMAND_ROW_GAP = re.compile(r"(?<=\S)( {2,})(?=\S)")
+
+
+def _realign_command_rows(original: str, text: str) -> str:
+    """Keep the description column of example tables (``hermes chat   Start…``) where it was: each line
+    that got shorter when ``hermes`` became ``vixi`` gets the difference back in its first wide gap."""
+    old_lines, new_lines = original.split("\n"), text.split("\n")
+    if len(old_lines) != len(new_lines):
+        return text
+    out = []
+    for old, new in zip(old_lines, new_lines, strict=True):
+        short = len(old) - len(new)
+        if 0 < short and new.count("vixi") > old.count("vixi") and (gap := _COMMAND_ROW_GAP.search(new)):
+            new = new[:gap.end()] + " " * short + new[gap.end():]
+        out.append(new)
+    return "\n".join(out)
 
 
 # "Hermes Agent" / "Hermes Desktop" / "Hermes desktop": phrases that can only mean the product.
@@ -91,9 +113,18 @@ def rebrand_product_phrases(text: str) -> str:
     return text
 
 
+@lru_cache(maxsize=1)
+def _dropped_catalog_keys() -> frozenset[str]:
+    return frozenset(_rule_set()["catalog_dropped_keys"]["values"])
+
+
 def rebrand_catalog(catalog: Mapping[str, str]) -> dict[str, str]:
-    """A flat ``{dotted.key: text}`` locale catalog with every value rebranded (keys are identifiers)."""
-    return {key: rebrand_text(value) for key, value in catalog.items()}
+    """A flat ``{dotted.key: text}`` locale catalog with every value rebranded (keys are identifiers).
+
+    Keys listed in ``catalog_dropped_keys`` (the terminal UI's translated Hermes taglines) are left out,
+    so the terminal UI shows its own branded English for them."""
+    dropped = _dropped_catalog_keys()
+    return {key: rebrand_text(value) for key, value in catalog.items() if key not in dropped}
 
 
 def rebrand_value(value: Any) -> Any:

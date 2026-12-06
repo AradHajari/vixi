@@ -39,9 +39,6 @@ CATALOG_ALLOWED = (
     "subscription.", "slashCmd.session.usage.nous", "slashCmd.subscription.", "slashCmd.topup.", "billing.",
     "libText.billingDialog.",
     "tips.t282",  # "skills from trusted repos (NousResearch)": a fact about the skills hub
-    # The TUI's tagline ("Nous Research · Messenger of the Digital Gods"): the TUI renderer (ui-tui, TypeScript)
-    # carries its English copy and art in its own bundle; its brand layer is separate follow-up work.
-    "chatBits.branding.tagFull",
     # "Nous Research Hermes 3 & 4 models": the model family and its maker.
     "cli.banner.hermes_models_not_agentic",
     # "allow your terminal/Hermes": the rules keep a name after "/" (it is a path segment almost everywhere).
@@ -211,6 +208,8 @@ def test_cli_banner_and_skin_are_vixi():
     assert "Vixi AI" in rendered and _visible(rendered) == []
     assert format_banner_version_label().startswith("Vixi v")
     assert "██╗   ██╗██╗██╗  ██╗██╗" in HERMES_AGENT_LOGO  # the VIXI wordmark
+    from vixi.backend.cli import _ART
+    assert _ART["mark"][1] in rendered and "⣿⣿⣇⠸⣿⣿" not in rendered  # the Vixi mark, not the caduceus
     for name in ("default", "mono", "daylight"):
         branding = load_skin(name).branding
         assert branding["agent_name"] == "Vixi" and not any(_visible(v) for v in branding.values()), name

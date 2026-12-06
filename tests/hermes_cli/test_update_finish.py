@@ -51,7 +51,7 @@ def completion(tmp_path, monkeypatch):
                         ignore=shutil.ignore_patterns("__pycache__", "web_dist", "tui_dist"))
     shutil.copytree(ROOT / "scripts/build", source / "scripts/build",
                     ignore=shutil.ignore_patterns("__pycache__"))
-    for name in ("vixi/backend", "vixi/brand"):  # Vixi brand layer (vixi/UPSTREAM-EDITS.md)
+    for name in ("vixi/backend", "vixi/brand", "vixi/tui", "vixi/desktop"):  # Vixi brand layer (vixi/UPSTREAM-EDITS.md)
         shutil.copytree(ROOT / name, source / name, ignore=shutil.ignore_patterns("__pycache__"))
     _put(source, "pyproject.toml", '[project]\nname="takeover-fixture"\nversion="2.0"\n')
     # Successful completion stamps the selected checkout's own git identity.

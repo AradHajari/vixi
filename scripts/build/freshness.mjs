@@ -32,6 +32,8 @@ const tuiInputs = [
   'tsconfig.json', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', '.npmrc', 'pm/lock.json',
   'scripts/build/tui.mjs', 'scripts/build/frontend-common.mjs', 'scripts/build/freshness.mjs',
   'ui-tui/scripts/gateway_bootstrap.py', 'ui-tui/scripts/clipboard_image.py',
+  'vixi/tui', 'vixi/desktop/brand-transform.mjs', 'vixi/desktop/services.ts', 'vixi/desktop/package.json',
+  'vixi/brand/copy-rules.json', 'vixi/brand/terminal.json',
 ]
 
 // The browser renderer compiles Desktop and its shared package in a prepared

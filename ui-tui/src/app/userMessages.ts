@@ -106,7 +106,8 @@ export const stderrProblemActivity = (line: string): string => {
 const VERSION_SKEW_RE = /Extra inputs are not permitted|^unknown method:/
 // Both server routes' answer for a method they do not serve (tui_gateway/contracts/registry.py
 // unknown_method_message). A JSON-RPC client sends no version, so this is not proof of skew.
-const UNAVAILABLE_METHOD_RE = /^unknown method: (\S+) — not available on this Hermes backend$/
+// Vixi: its backend says "Vixi backend"; an upstream backend still says "Hermes backend" (vixi/UPSTREAM-EDITS.md).
+const UNAVAILABLE_METHOD_RE = /^unknown method: (\S+) — not available on this (?:Hermes|Vixi) backend$/
 
 /** The Ink bundle and the Python backend disagree on the wire: stale dist or an older attached backend. */
 export const isVersionSkewError = (err: unknown): boolean => {

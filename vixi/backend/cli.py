@@ -1,23 +1,31 @@
-"""The classic CLI's brand: the banner wordmark and the built-in skins' branding.
+"""The classic CLI's brand: the banner wordmark and mark, and the built-in skins' branding.
 
-Upstream's terminal look (colours, caduceus hero art, layout) stays; only the words change.
+Upstream's terminal look (colours, layout) stays; the words and the art change. The art is shared with
+the terminal UI bundle: vixi/brand/terminal.json (vixi/brand/tools/terminal_art.py).
 """
 
 from __future__ import annotations
 
+import json
 from collections.abc import Callable
 from functools import wraps
+from pathlib import Path
 from typing import Any
 
 from vixi.backend.brand import MAKER, rebrand_value
 
+_ART = json.loads((Path(__file__).resolve().parents[1] / "brand" / "terminal.json").read_text(encoding="utf-8"))
+
+
+def _rich_art(lines: list[str], styles: tuple[str, ...]) -> str:
+    return "\n".join(f"[{style}]{line}[/]" for style, line in zip(styles, lines, strict=True))
+
+
 # Same ANSI Shadow face and gold ramp as upstream's HERMES_AGENT_LOGO.
-VIXI_LOGO = """[bold #FFD700]██╗   ██╗██╗██╗  ██╗██╗[/]
-[bold #FFD700]██║   ██║██║╚██╗██╔╝██║[/]
-[#FFBF00]██║   ██║██║ ╚███╔╝ ██║[/]
-[#FFBF00]╚██╗ ██╔╝██║ ██╔██╗ ██║[/]
-[#CD7F32] ╚████╔╝ ██║██╔╝ ██╗██║[/]
-[#CD7F32]  ╚═══╝  ╚═╝╚═╝  ╚═╝╚═╝[/]"""
+VIXI_LOGO = _rich_art(_ART["wordmark"], ("bold #FFD700",) * 2 + ("#FFBF00",) * 2 + ("#CD7F32",) * 2)
+# The Vixi mark in the box and row colours of upstream's HERMES_CADUCEUS.
+VIXI_MARK = _rich_art(_ART["mark"], ("#CD7F32",) * 2 + ("#FFBF00",) * 2 + ("#FFD700",) * 2 + ("#FFBF00",) * 2
+                      + ("#CD7F32",) * 2 + ("#B8860B",) * 5)
 
 BANNER_MAKER = MAKER
 

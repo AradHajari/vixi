@@ -4,11 +4,12 @@
     "Read by vixi/desktop/brand-transform.mjs (renderer, Electron main) and vixi/backend/brand.py (Python backend).",
     "Patterns use the regex subset JavaScript and Python share (fixed-width lookbehind, ASCII \\b and \\w).",
     "Groups run in order, each rule in order: longer phrases first. A group's scope says who applies it:",
-    "'all' (renderer and Python), 'renderer', or 'python'. Before the groups the renderer applies its URL",
+    "'all' (renderer, terminal UI and Python), 'renderer' (desktop app, webapp and terminal UI), 'tui' (terminal UI",
+    "only), or 'python'. Before the groups the renderer applies its URL",
     "rewrites (vixi/desktop/services.ts VIXI_URL_REWRITES); the Python 'links' group repoints the same docs.",
     "Kept on purpose: 'Hermes' + digit or '-<digit>' (the Hermes 4 model family), identifiers ('HermesDesktop'),",
     "paths and handles ('@x/Hermes', 'a.Hermes'), header names ('X-Hermes-Session-Token'), lowercase 'hermes'",
-    "(the CLI binary, packages, env vars), and a string that is exactly a kept literal (kept_literals)."
+    "(the CLI binary, packages, env vars; only command examples in prose become 'vixi'), and a string that is exactly a kept literal (kept_literals)."
   ],
   "kept_literals": {
     "_comment": "Whole strings kept verbatim: the Nous Portal provider's display name, a third-party provider listed like OpenRouter.",
@@ -25,6 +26,38 @@
         [
           "https://hermes-agent\\.nousresearch\\.com/docs",
           "https://tavix.dev/docs"
+        ]
+      ]
+    },
+    {
+      "name": "tui",
+      "scope": "tui",
+      "_comment": [
+        "The terminal UI's tagline and maker line (ui-tui chatBits.branding, components/branding.tsx): Vixi's",
+        "tagline (vixi/brand/source/BRAND.md) and maker. Runs before the Nous rules, which would make the maker 'Vixi'.",
+        "The Python catalogs drop the translated taglines instead (catalog_dropped_keys), so the branded English shows.",
+        "Lowercase 'hermes' is the product in a few status and help lines; each is renamed whole, the same in every literal (appChrome.tsx compares the summoning status to its catalog text)."
+      ],
+      "rules": [
+        [
+          "Messenger of the Digital Gods",
+          "Say it once. Vixi handles the rest."
+        ],
+        [
+          "\\bNous Research\\b",
+          "Vixi AI"
+        ],
+        [
+          "^summoning hermes…$",
+          "summoning vixi…"
+        ],
+        [
+          "^exit hermes$",
+          "exit vixi"
+        ],
+        [
+          "^error launching hermes: ",
+          "error launching vixi: "
         ]
       ]
     },
@@ -79,6 +112,53 @@
         [
           "(?<=Copyright © \\d{4} )Nous Research",
           "Vixi AI"
+        ]
+      ]
+    },
+    {
+      "name": "commands",
+      "scope": "all",
+      "_comment": [
+        "Command examples in prose show the 'vixi' command (published beside 'hermes' by every launcher:",
+        "pyproject scripts, source and desktop launchers, Docker). Only where the text marks a command for a person:",
+        "after a backtick or quote, after 'run '/'with ', or after ': ' ('run: hermes setup', 'usage: hermes'), and followed",
+        "by a space and an argument. A bare 'hermes' literal (a spawned binary, a config value) never matches."
+      ],
+      "rules": [
+        [
+          "(?<=`)hermes(?=[ `]|-acp\\b)",
+          "vixi"
+        ],
+        [
+          "(?<=['\"])hermes(?= [-\\w{<\\[])",
+          "vixi"
+        ],
+        [
+          "(?<=: )hermes(?= [-\\w{<\\[])",
+          "vixi"
+        ],
+        [
+          "(?<=\\b[Rr]un )hermes(?= [-\\w{<\\[])",
+          "vixi"
+        ],
+        [
+          "(?<=\\b[Ww]ith )hermes(?= [-\\w{<\\[])",
+          "vixi"
+        ]
+      ]
+    },
+    {
+      "name": "command-lines",
+      "scope": "python",
+      "_comment": [
+        "Python copy only (catalogs, help, CLI output): a standalone 'hermes' word followed by an argument is",
+        "always a command example there ('hermes -c resumes…', 'Create one with hermes bundles create'). The renderer",
+        "skips this: a string literal starting 'hermes …' may be a command line it runs."
+      ],
+      "rules": [
+        [
+          "(?<![^\\s(])hermes(?= (?:-{1,2}[a-z]|[{<\\[ ]|[a-z][a-z-]*\\b))",
+          "vixi"
         ]
       ]
     },
@@ -142,5 +222,12 @@
         ]
       ]
     }
-  ]
+  ],
+  "catalog_dropped_keys": {
+    "_comment": "Locale catalog keys the Python layer drops so the terminal UI falls back to its branded English: the translated Hermes taglines.",
+    "values": [
+      "chatBits.branding.tagFull",
+      "chatBits.branding.tagMid"
+    ]
+  }
 }

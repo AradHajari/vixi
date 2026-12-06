@@ -338,6 +338,10 @@ COPY pyproject.toml uv.lock ./
 COPY web/ web/
 COPY ui-tui/ ui-tui/
 COPY scripts/build/*.mjs scripts/build/
+# Vixi brand layer for the TUI bundle (vixi/tui/esbuild-plugin.mjs, vixi/UPSTREAM-EDITS.md).
+COPY vixi/tui/ vixi/tui/
+COPY vixi/desktop/ vixi/desktop/
+COPY vixi/brand/copy-rules.json vixi/brand/terminal.json vixi/brand/
 COPY scripts/generate-icons.mjs scripts/generate_icons.py scripts/
 COPY assets/ assets/
 COPY --from=icons /tmp/hermes-icons /tmp/hermes-icons
@@ -526,6 +530,8 @@ ENV XDG_RUNTIME_DIR=/tmp/hermes-runtime
 # absolute path (/opt/hermes/.venv/bin/hermes). See the shim source for
 # the opt-out env var (HERMES_DOCKER_EXEC_AS_ROOT=1).
 COPY --chmod=0755 docker/hermes-exec-shim.sh /opt/hermes/bin/hermes
+# Vixi: a `vixi` command run as root gets the same privilege drop (the shim runs the venv's hermes).
+COPY --chmod=0755 docker/hermes-exec-shim.sh /opt/hermes/bin/vixi
 COPY --chmod=0755 docker/entrypoint-dispatch.sh /opt/hermes/docker/entrypoint-dispatch.sh
 
 # Pre-s6 entrypoint.sh did `source .venv/bin/activate` which exported
