@@ -26,6 +26,16 @@ Every link the apps, CLI, agent and installers ship to `tavix.dev` must be a sit
 | `/status`, `/privacy`, `/terms`, `/support` | Status, legal, support |
 | `/downloads`, `/download/{mac,windows,linux,ios,android}` | Downloads (direct asset links need the release version: `Vixi-<version>-mac-arm64.dmg`, `Vixi-<version>-linux-{x86_64,arm64}.AppImage`) |
 
+### Who serves `tavix.dev`
+
+Two containers share the host (`vixi/cloud/deploy/compose.hetzner.yaml`, Traefik path rules):
+
+- `website`, the original site (`vixi/website`, hermes-cloud `apps/website` as deployed until 2026-12-06), owns `tavix.dev` and `www.tavix.dev` (www redirects to the apex). Every path not listed below is its: the home page, `/pricing`, `/downloads`, `/docs` and its own guides (`/docs/<slug>` for each folder in `vixi/website/apps/website/app/[locale]/(site)/docs/`), `/status`, `/privacy`, `/terms`, `/support`, `/about`, the locale-prefixed pages, `/.well-known/*`.
+- `site` (`vixi/site`) serves only the paths the original site does not have: `/install.sh`, `/install.ps1`, `/install.cmd`, `/oauth/*`, `/download/*` (redirects to `/downloads`), `/og/*`, and every `/docs/` path that is not one of the original's own pages (the guides `getting-started`, `desktop`, `mobile`, `cloud`, `self-host`, `privacy-security`, the upstream reference such as `/docs/user-guide/messaging/telegram`, `/docs/llms.txt`). It also receives `/_next/static/*`; a file it doesn't have is fetched from `website` (`deploy/website/site-nginx.conf`).
+- Traefik itself answers: `/healthz` (the accounts app's `/api/health`) and `/models/healthz` (LiteLLM's liveliness) for the original status page; `/files/vixi-ai-{mac.zip,windows-setup.exe,linux.AppImage,linux.deb}` and `/files/vixi-ai.apk` (the original download buttons) with redirects to the release assets on GitHub (`VIXI_DESKTOP_VERSION`); `/signin`, `/signup`, `/login` and `/app/*` (the old web app) with redirects to `app.tavix.dev`.
+
+A new page in `vixi/website` whose path the `site` rule also matches (a new `/docs/<slug>`) needs its slug added to the rule's exception list.
+
 ### Releases
 
 Vixi's source and releases are `github.com/AradHajari/vixi` (issues, releases, `git clone`). Source updates (`hermes update`, `hermes_cli/source_releases.py`) resolve stable from that repository's latest GitHub release and `main` from its branch. There is no channel feed (upstream's R2 records) yet: other channels report that none is published.
