@@ -1,0 +1,21 @@
+{
+  "reasonFirst": "Les paiements s’approuvent avec une clé d’accès (votre empreinte, votre visage ou le verrouillage d’écran). Configurez-en une pour ce navigateur, une seule fois.",
+  "reasonStale": "Ajoutez d’abord une clé d’accès pour approuver les paiements dans ce navigateur.",
+  "unsupported": "Ce navigateur ne prend pas en charge les clés d’accès. Essayez une version récente de Chrome, Safari, Edge ou Firefox, ou approuvez les paiements sur votre téléphone.",
+  "reauth": "Pour votre sécurité, ajouter une clé d’accès demande une vérification rapide que c’est bien vous. Confirmez ci-dessous ; vous restez connecté.",
+  "reauthShort": "Pour votre sécurité, ajouter une clé d’accès nécessite une connexion récente. Reconnectez-vous, puis ajoutez votre clé d’accès.",
+  "added": "Clé d’accès ajoutée",
+  "ready": "Clé d’accès prête",
+  "setUp": "Configurer une clé d’accès",
+  "nowConfirm": "Confirmez maintenant le paiement avec elle.",
+  "defaultReason": "Approuvez les paiements avec votre empreinte, votre visage ou le verrouillage d’écran.",
+  "notNow": "Plus tard",
+  "create": "Créer la clé d’accès",
+  "addedForBrowser": "Clé d’accès ajoutée pour ce navigateur.",
+  "bullet1": "Votre navigateur ou gestionnaire de mots de passe la conserve ; Vixi ne voit jamais votre empreinte ni votre visage.",
+  "bullet2": "Chaque approbation est liée au commerçant, au montant et au moyen de paiement exacts.",
+  "signInAgain": "Se reconnecter",
+  "reauthSignIn": "Pour votre sécurité, ajouter une clé d’accès nécessite une connexion récente. Reconnectez-vous (moins de 10 minutes), puis ajoutez votre clé d’accès.",
+  "confirmedNote": "C’est confirmé. Créez maintenant votre clé d’accès.",
+  "signInAgainInstead": "Ou vous reconnecter à la place"
+}

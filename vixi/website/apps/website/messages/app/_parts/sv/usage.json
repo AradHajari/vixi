@@ -1,0 +1,120 @@
+{
+  "title": "Användning",
+  "description": "Vad din Vixi har kostat, per typ av arbete, dag och chatt. Kostnaderna uppskattas utifrån exakt användning till listpriser.",
+  "scope": {
+    "label": "Vems användning",
+    "me": "Jag",
+    "org": "Organisation"
+  },
+  "range": {
+    "label": "Tidsintervall",
+    "period": "Denna faktureringsperiod",
+    "7d": "Senaste 7 dagarna",
+    "30d": "Senaste 30 dagarna",
+    "90d": "Senaste 90 dagarna",
+    "this_month": "Denna månad",
+    "last_month": "Förra månaden"
+  },
+  "kpi": {
+    "total": "Total kostnad",
+    "requests": "Förfrågningar",
+    "tokens": "Tokens",
+    "images": "Bilder",
+    "up": "{pct} % mer än föregående period",
+    "down": "{pct} % mindre än föregående period",
+    "same": "Samma som föregående period",
+    "noPrev": "Inget att jämföra med än"
+  },
+  "daily": {
+    "title": "Kostnad per dag",
+    "chartLabel": "Kostnad per dag över {days} dagar, {total} totalt",
+    "hover": "{date}: {cost} · {requests} förfrågningar",
+    "peak": "Högsta dagen {cost}",
+    "today": "Idag",
+    "none": "Ingen användning i det här intervallet än."
+  },
+  "byType": {
+    "title": "Per typ av arbete",
+    "notMetered": "Mäts inte än"
+  },
+  "category": {
+    "chat": "Chattar",
+    "helpers": "Hjälpare och team",
+    "automations": "Automatiseringar",
+    "browser": "Webbläsare",
+    "tools": "Betalverktyg och kopplingar",
+    "files": "Filer, sökning och minne",
+    "voice": "Röst",
+    "images": "Bilder",
+    "other": "Övrigt"
+  },
+  "byTier": {
+    "title": "Efter intelligensnivå",
+    "none": "Inget användes under den här perioden."
+  },
+  "tier": {
+    "smart": "Bäst",
+    "fast": "Snabb",
+    "image": "Bildgenerering",
+    "embed": "Sök- och minnesindexering",
+    "other": "Övrigt"
+  },
+  "top": {
+    "chats": "Toppchattar",
+    "automations": "Topautomatiseringar",
+    "untitled": "Chatt utan titel eller borttagen",
+    "untitledAutomation": "Automatisering",
+    "requests": "{count, plural, one {# förfrågan} other {# förfrågningar}}",
+    "none": "Inget än."
+  },
+  "members": {
+    "title": "Personer",
+    "description": "Alla i din organisation, dyrast först. Öppna en person för att se uppdelningen.",
+    "teammate": "AI-kollega",
+    "back": "Alla",
+    "viewing": "Användning för {name}",
+    "share": "{pct} % av totalen"
+  },
+  "detail": {
+    "title": "Detaljer",
+    "description": "En rad per dag, typ av arbete, modell och chatt.",
+    "more": "Visa fler",
+    "export": "Exportera CSV",
+    "empty": "Inga rader i det här intervallet.",
+    "helpers": "Hjälpare i {title}",
+    "helpersUntitled": "Hjälpare",
+    "noItem": "—",
+    "col": {
+      "date": "Datum",
+      "member": "Person",
+      "type": "Typ av arbete",
+      "item": "Chatt eller automatisering",
+      "tier": "Modell",
+      "requests": "Förfrågningar",
+      "inputTokens": "Indatatokens",
+      "outputTokens": "Utdatatokens",
+      "cacheRead": "Lästa cachetokens",
+      "cacheWrite": "Skrivna cachetokens",
+      "units": "Bilder",
+      "cost": "Kostnad"
+    }
+  },
+  "updated": "Uppdaterad {when}.",
+  "notMeteredNote": "Webbläsare, betalverktyg och röst mäts inte än, så de visar ingen kostnad.",
+  "error": "Vi kunde inte läsa in din användning.",
+  "retry": "Försök igen",
+  "allowance": {
+    "title": "Dagens kvot",
+    "left": "{pct} % kvar",
+    "reached": "Slutanvänd för i dag",
+    "amountLeft": "{left} kvar av {limit}",
+    "reachedAmount": "Hela {limit} för i dag är förbrukat",
+    "usedToday": "{pct} % kvar · {used} använt i dag",
+    "resetsAt": "Återställs kl. {time} ({relative})",
+    "counts": "Varje AI-förfrågan räknas: chattar, hjälpare och team, automationer, bilder samt sökning och minne.",
+    "notCounted": "Webbläsaranvändning och röst räknas inte.",
+    "resetsDaily": "Återställs varje dag kl. 00.00 UTC",
+    "upgrade": "Skaffa en större kvot"
+  },
+  "period": "{from} till {to}"
+}

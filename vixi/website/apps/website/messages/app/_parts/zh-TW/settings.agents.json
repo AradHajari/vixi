@@ -1,0 +1,82 @@
+{
+  "nav": "程式設計代理",
+  "title": "程式設計代理與訂閱",
+  "lead": "選擇 Vixi 可以使用哪些程式設計代理，以及使用哪個訂閱。Vixi 永遠看不到你的密碼或登入權杖。",
+  "loadError": "無法尋找你的程式設計代理。請確認電腦已開機並已連線，然後再試一次。",
+  "empty": {
+    "title": "沒有已連接的電腦",
+    "body": "連接一台電腦，Vixi 就能找到上面已安裝的程式設計代理。",
+    "action": "連接電腦"
+  },
+  "state": {
+    "working": "正常",
+    "unverified": "尚未測試",
+    "checking": "測試中…",
+    "failed": "測試失敗",
+    "needs_login": "未連接",
+    "missing": "未安裝",
+    "off": "已關閉"
+  },
+  "via": {
+    "apiKey": "API 金鑰",
+    "plan": "{plan} 方案",
+    "subscription": "你的訂閱"
+  },
+  "foundOn": "在 {computer} 上",
+  "missing": "在你的電腦上找不到。請先安裝，然後重新開啟此畫面。",
+  "missingHint": "在你的電腦上找不到。安裝方式：{hint}",
+  "testOk": "測試通過，耗時 {s} 秒",
+  "allow": "允許 Vixi 使用 {agent}",
+  "connect": "連接",
+  "connecting": "正在等你登入…",
+  "connectHint": "會在瀏覽器中開啟 {agent} 自己的登入頁面。Vixi 永遠看不到你的密碼或權杖。",
+  "connectingHint": "請在瀏覽器中完成 {agent} 的登入。此畫面會自動更新。",
+  "connectHintTerminal": "在你的電腦上開啟「終端機」視窗，讓你登入 {agent}。Vixi 絕不會看到你的密碼或權杖。",
+  "connectingHintTerminal": "請在「終端機」視窗中完成 {agent} 的登入。此畫面會自動更新。",
+  "connectTimeout": "{agent} 的登入沒有完成。點一下「連接」再試一次。",
+  "connectFailed": "無法開始 {agent} 的登入。請先在終端機中開啟一次 {agent} 並在那裡登入，然後回到這裡點一下「測試」。",
+  "useKey": "改用 API 金鑰",
+  "key": {
+    "label": "API 金鑰",
+    "placeholder": "貼上你的金鑰",
+    "save": "驗證並儲存",
+    "bad": "這個金鑰無法使用。請檢查後重新貼上。",
+    "hint": "儲存在你電腦的 Keychain 中，僅用於 {agent}。",
+    "remove": "移除金鑰",
+    "saving": "正在儲存…",
+    "verifying": "正在驗證你的金鑰…",
+    "desktopOnly": "API 金鑰會儲存在你的電腦上，而不是瀏覽器中。請開啟 Vixi 桌面應用程式，前往「設定 > 程式編寫代理」，在那裡新增你的 {agent} 金鑰。",
+    "openDesktop": "開啟 Vixi 桌面應用程式",
+    "noDesktop": "桌面應用程式沒有開啟。",
+    "download": "下載"
+  },
+  "cancel": "取消",
+  "test": "測試",
+  "testAgain": "再測試一次",
+  "testing": "正在傳送一則很短的測試訊息…",
+  "testFailed": "測試訊息沒有得到回覆。請檢查登入狀態，然後再點一下「測試」。",
+  "usage": {
+    "title": "用量",
+    "window5h": "5 小時上限",
+    "window7d": "每週上限",
+    "windowOther": "用量上限",
+    "used": "已用 {pct}%",
+    "resets": "{when}重設",
+    "tokens": "{n} 個權杖",
+    "notReported": "{agent} 不提供用量資訊。",
+    "notReportedShort": "未提供",
+    "counted": "Vixi 本月統計了 {n} 個權杖。",
+    "session": "今天",
+    "week": "本週",
+    "month": "本月",
+    "byProject": "依專案",
+    "synced": "{when}更新"
+  },
+  "project": {
+    "allow": "在此專案中允許 {agent}",
+    "offInSettings": "已在設定中關閉",
+    "notConnected": "尚未連接",
+    "hint": "已關閉的代理不會在此專案中使用。",
+    "manage": "設定代理"
+  }
+}

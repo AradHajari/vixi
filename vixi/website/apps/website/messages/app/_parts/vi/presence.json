@@ -1,0 +1,6 @@
+{
+  "online": "Trực tuyến",
+  "working": "Đang làm việc",
+  "offline": "Ngoại tuyến",
+  "offlineSince": "Ngoại tuyến · lần cuối {when}"
+}

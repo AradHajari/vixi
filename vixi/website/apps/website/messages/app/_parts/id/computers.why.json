@@ -1,0 +1,12 @@
+{
+  "needs_app": "Tidak bisa menjalankan Vixi: perlu aplikasi Vixi AI.",
+  "no_sandbox": "Tidak bisa menjalankan Vixi: tidak ada sandbox di komputer ini.",
+  "disabled": "Tidak bisa menjalankan Vixi: dimatikan di pengaturannya.",
+  "stale": "Saat ini tidak bisa menjalankan Vixi: datanya sudah usang.",
+  "low_battery": "Saat ini tidak bisa menjalankan Vixi: baterai lemah.",
+  "thermal": "Saat ini tidak bisa menjalankan Vixi: terlalu panas.",
+  "crash_loop": "Saat ini tidak bisa menjalankan Vixi: terus berhenti. Akan dicoba lagi sebentar lagi.",
+  "other": "Saat ini tidak bisa menjalankan Vixi.",
+  "empty": "Vixi berjalan di cloud. Hubungkan komputer untuk menjalankannya di sana.",
+  "allOffline": "Vixi berjalan di cloud selama komputer Anda offline."
+}

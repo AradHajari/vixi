@@ -1,0 +1,9 @@
+{
+  "money": "Para harcamak her zaman yanıtını bekler.",
+  "org": "Kuruluşunun kuralları: bunu yalnızca sen yanıtlayabilirsin.",
+  "guardian": "Güvenlik denetimi bunu işaretledi, bu yüzden seni bekliyor.",
+  "password": "Şifre yazmak her zaman yanıtını bekler.",
+  "delete": "Kalıcı olarak silmek her zaman yanıtını bekler.",
+  "other": "Bunun için onayın gerekiyor, bu yüzden seni bekliyor.",
+  "instructions": "Vixi’nin talimatlarını değiştirir, bu yüzden yanıtın gerekiyor."
+}

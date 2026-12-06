@@ -1,0 +1,47 @@
+{
+  "download": {
+    "aria": "다운로드: {title}",
+    "starting": "시작하는 중…",
+    "peers": "소스를 찾는 중(피어 {peers}개)…",
+    "progress": "{total} 중 {pct}%",
+    "speed": "{speed}/s",
+    "eta": "{eta} 남음",
+    "peerCount": "피어 {n}개",
+    "converting": "모든 기기에서 재생되도록 변환 중… {pct}%",
+    "convertingNoPct": "모든 기기에서 재생되도록 변환 중…",
+    "sharing": "거의 다 됐어요…",
+    "cancel": "취소",
+    "cancelTitle": "다운로드를 멈추고 받은 데이터를 삭제해요",
+    "cancelled": "다운로드를 취소했어요",
+    "failed": "다운로드에 실패했어요",
+    "playNow": "지금 재생",
+    "playWhileDownloading": "나머지를 받는 동안 재생을 시작해요",
+    "buffering": "버퍼링 중… {pct}%",
+    "playsWhenDone": "이 형식은 다운로드가 끝나면 재생돼요",
+    "playerFailed": "아직 재생할 수 없어요. 잠시 후 다시 시도해 주세요.",
+    "retry": "다시 시도",
+    "fromSource": "출처: {source}",
+    "credit": "크레딧: {text}",
+    "licence": "라이선스: {name}",
+    "viaTorrent": "BitTorrent 사용(Internet Archive)",
+    "switchedToDirect": "직접 다운로드로 전환했어요",
+    "unavailable": "이 다운로드는 더 이상 이용할 수 없어요"
+  },
+  "title": {
+    "aria": "{title}: {verb}",
+    "watch": "시청할 수 있는 곳",
+    "listen": "들을 수 있는 곳",
+    "read": "읽을 수 있는 곳",
+    "trailer": "예고편 재생",
+    "trailerOnYoutube": "YouTube에서 예고편 보기",
+    "more": "더 보기",
+    "less": "접기",
+    "copyrighted": "저작권이 있는 콘텐츠예요. Vixi가 다운로드하지는 않지만, 합법적으로 받을 수 있는 곳은 여기예요.",
+    "unavailable": "이 카드는 더 이상 이용할 수 없어요",
+    "openOn": "{name} 열기"
+  },
+  "player": {
+    "loading": "플레이어 불러오는 중…",
+    "failed": "이 파일을 스트리밍하지 못했어요"
+  }
+}

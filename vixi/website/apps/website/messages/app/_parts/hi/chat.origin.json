@@ -1,0 +1,19 @@
+{
+  "cloud": "Vixi क्लाउड",
+  "computer": "कंप्यूटर",
+  "runsOn": "{name} पर चलता है",
+  "online": "ऑनलाइन",
+  "offline": "ऑफ़लाइन",
+  "running": "चल रहा है",
+  "runningOn": "{name} पर चल रहा है",
+  "stop": "रोकें",
+  "busyElsewhere": "यह चैट पहले से {name} पर चल रही है। इसे यहाँ देख रहे हैं।",
+  "fromDevice": "{name} से",
+  "fromThisDevice": "इस डिवाइस से",
+  "fromRemovedDevice": "हटाए गए डिवाइस से",
+  "fromRemovedNamed": "{name} से (हटाया गया)",
+  "removedName": "{name} (हटाया गया)",
+  "removedHint": "{name} पर चला, जिसे आपके डिवाइस से हटा दिया गया है",
+  "removedNotice": "{name} को आपके डिवाइस से हटा दिया गया है, इसलिए Vixi अब इस चैट में इसका उपयोग नहीं कर सकता।",
+  "chooseComputer": "कंप्यूटर चुनें"
+}

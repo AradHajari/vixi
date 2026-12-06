@@ -1,0 +1,12 @@
+{
+  "remove": "Verwijderen",
+  "removeTitle": "{name} verwijderen?",
+  "removeBody": "Het stopt meteen. Koppel het opnieuw om het te gebruiken.",
+  "removed": "{name} verwijderd",
+  "replaceIntro": "Of vervang een computer die je niet meer gebruikt:",
+  "replace": "{name} vervangen",
+  "replaceTitle": "{name} vervangen?",
+  "replaceBody": "{name} stopt meteen. Koppel hem opnieuw om hem te gebruiken.",
+  "replaced": "{old} verwijderd. {name} is verbonden.",
+  "limitWho": "{name} wil verbinding maken. Je abonnement heeft ruimte voor {count, plural, one {# computer} other {# computers}}."
+}

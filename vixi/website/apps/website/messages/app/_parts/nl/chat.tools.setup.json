@@ -1,0 +1,5 @@
+{
+  "steps": "{count, plural, one {# installatiestap} other {# installatiestappen}}",
+  "show": "Installatiestappen tonen",
+  "hide": "Installatiestappen verbergen"
+}

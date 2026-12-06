@@ -1,0 +1,6 @@
+{
+  "title": "Accesso completo",
+  "label": "Accesso completo a questo computer",
+  "hint": "Vixi lavora solo nelle cartelle che consenti. Attiva per permettere a Vixi di eseguire qualsiasi comando e accedere a qualsiasi file a cui accedi tu, inclusi portachiavi e chiavi SSH.",
+  "onHint": "Attivo. Vixi può eseguire qualsiasi comando e accedere a qualsiasi file di questo computer. Disattiva per limitarlo alle cartelle consentite."
+}

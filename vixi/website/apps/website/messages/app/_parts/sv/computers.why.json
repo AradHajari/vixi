@@ -1,0 +1,12 @@
+{
+  "needs_app": "Kan inte köra Vixi: appen Vixi AI behövs.",
+  "no_sandbox": "Kan inte köra Vixi: datorn har ingen sandlåda.",
+  "disabled": "Kan inte köra Vixi: avstängt i dess inställningar.",
+  "stale": "Kan inte köra Vixi just nu: uppgifterna är inaktuella.",
+  "low_battery": "Kan inte köra Vixi just nu: batteriet är svagt.",
+  "thermal": "Kan inte köra Vixi just nu: den är för varm.",
+  "crash_loop": "Kan inte köra Vixi just nu: den stannade gång på gång. Försöker igen snart.",
+  "other": "Kan inte köra Vixi just nu.",
+  "empty": "Vixi körs i molnet. Anslut en dator för att köra det där.",
+  "allOffline": "Vixi körs i molnet medan dina datorer är offline."
+}

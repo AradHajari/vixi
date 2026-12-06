@@ -1,0 +1,11 @@
+{
+  "activeNow": "現在",
+  "online": "線上",
+  "offline": "離線",
+  "offlineSeen": "離線 · 上次上線 {when}",
+  "renameTaken": "你的另一台裝置已叫做 {name}。請換個名稱。",
+  "everywhereConfirm": "要在所有裝置（包括這台）上登出 Vixi AI 嗎？你的電腦和瀏覽器擴充功能也會停止，需要重新配對。",
+  "rowMetaNew": "{platform} · 新增於 {added}",
+  "loadFailed": "目前無法載入你的裝置。",
+  "tryAgain": "再試一次"
+}

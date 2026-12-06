@@ -1,0 +1,16 @@
+{
+  "running": "{count, plural, one {# działa w tle} few {# działają w tle} many {# działa w tle} other {# działa w tle}}",
+  "listLabel": "Działa w tle",
+  "unnamed": "Zadanie w tle",
+  "stop": "Zatrzymaj",
+  "stopTitle": "Zatrzymaj to zadanie",
+  "stopping": "Zatrzymywanie…",
+  "stopFailed": "Nie udało się zatrzymać. Spróbuj ponownie.",
+  "finished": "{count, plural, one {# zakończone w tle} few {# zakończone w tle} many {# zakończonych w tle} other {# zakończonych w tle}}",
+  "ok": "Gotowe",
+  "failed": "Niepowodzenie (kod wyjścia {code})",
+  "stopped": "Zatrzymane",
+  "stoppedByYou": "Zatrzymane przez Ciebie",
+  "stoppedByVixi": "Zatrzymane przez Vixi",
+  "onComputer": "na Twoim komputerze"
+}

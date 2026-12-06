@@ -1,0 +1,11 @@
+{
+  "histogram": "histogram",
+  "count": "Jumlah",
+  "download": "Unduh",
+  "png": "Unduh PNG",
+  "svg": "Unduh SVG",
+  "csv": "Unduh CSV",
+  "downloaded": "Terunduh",
+  "showSpec": "Tampilkan spesifikasi",
+  "toggleSeries": "Tampilkan atau sembunyikan {name}"
+}

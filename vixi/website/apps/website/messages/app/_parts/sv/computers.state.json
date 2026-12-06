@@ -1,0 +1,10 @@
+{
+  "offline": "Offline",
+  "online": "Online",
+  "stopped": "Stoppad",
+  "not_set_up": "Inte konfigurerad",
+  "needs_permission": "Behöver behörighet",
+  "no_apps": "Inga appar tillåtna",
+  "ready": "Redo",
+  "files_only": "Filer och kommandon"
+}

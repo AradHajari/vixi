@@ -1,0 +1,11 @@
+{
+  "node_offline": "Twój komputer przestał być połączony.",
+  "instance_restarted": "Vixi uruchomił się ponownie podczas pracy. Naciśnij «Kontynuuj», aby podjąć pracę od miejsca, w którym przerwał.",
+  "interrupted": "Vixi został przerwany, zanim skończył. Naciśnij «Kontynuuj», aby podjąć pracę od miejsca, w którym przerwał.",
+  "signed_out": "Vixi zatrzymał się, bo się wylogowano. Nic nie zostało utracone. Naciśnij «Kontynuuj», aby podjąć pracę od miejsca, w którym przerwał.",
+  "app_quit": "Vixi AI został zamknięty podczas pracy. Nic nie zostało utracone. Naciśnij «Kontynuuj», aby podjąć pracę od miejsca, w którym przerwał.",
+  "app_restarted": "Vixi AI został zaktualizowany i uruchomiony ponownie podczas pracy. Naciśnij «Kontynuuj», aby podjąć pracę od miejsca, w którym przerwał.",
+  "run_lost": "Vixi stracił ślad tego zadania. Spróbuj ponownie.",
+  "connection_lost": "Vixi nie odpowiedział. Połączenie zostało zamknięte, zanim nadeszła odpowiedź.",
+  "agent_error": "Coś poszło nie tak."
+}

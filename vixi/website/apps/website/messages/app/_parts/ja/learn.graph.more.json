@@ -1,0 +1,11 @@
+{
+  "histogram": "ヒストグラム",
+  "count": "件数",
+  "download": "ダウンロード",
+  "png": "PNGをダウンロード",
+  "svg": "SVGをダウンロード",
+  "csv": "CSVをダウンロード",
+  "downloaded": "ダウンロードしました",
+  "showSpec": "仕様を表示",
+  "toggleSeries": "{name}を表示または非表示"
+}

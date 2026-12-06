@@ -1,0 +1,6 @@
+{
+  "line": "{count, plural, one {# פקודה} other {# פקודות}}",
+  "show": "הצג פקודות",
+  "hide": "הסתר פקודות",
+  "ran": "{count, plural, one {הורצה פקודה אחת} other {הורצו # פקודות}}"
+}

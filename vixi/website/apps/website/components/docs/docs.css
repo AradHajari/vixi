@@ -1,0 +1,133 @@
+/* Documentation pages: layout chrome, reading styles, diagrams, tables, code and the benchmark charts. */
+/* Pin Tailwind v4's full layer order (see packages/ui app.css) in case this file loads before globals.css. */
+@layer properties, theme, base, components, utilities;
+.docs { overflow-x: clip; }
+.docs :is(a, button, summary, [tabindex="0"]):focus-visible { outline: 2px solid var(--iris); outline-offset: 2px; border-radius: 8px; }
+
+/* Scroll areas stay scrollable by wheel, touch and keyboard, without scrollbar chrome. */
+.docs-noscroll, .docs-scroll, .docs-code pre { scrollbar-width: none; -ms-overflow-style: none; }
+.docs-noscroll::-webkit-scrollbar, .docs-scroll::-webkit-scrollbar, .docs-code pre::-webkit-scrollbar { display: none; }
+
+/* Wide figures and tables show a soft shadow on the side that has more to scroll. */
+.docs-scroll {
+  --sbg: var(--paper); --sh: color-mix(in oklab, var(--ink) 16%, transparent);
+  overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;
+  background:
+    linear-gradient(to right, var(--sbg) 30%, transparent) left / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--sbg) 30%, transparent) right / 40px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, var(--sh), transparent) left / 12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, var(--sh), transparent) right / 12px 100% no-repeat scroll,
+    var(--sbg);
+}
+.docs-code pre {
+  --sbg: #0b0b10;
+  background:
+    linear-gradient(to right, var(--sbg) 30%, transparent) left / 32px 100% no-repeat local,
+    linear-gradient(to left, var(--sbg) 30%, transparent) right / 32px 100% no-repeat local,
+    linear-gradient(to left, rgba(255, 255, 255, 0.10), transparent) right / 14px 100% no-repeat scroll,
+    var(--sbg);
+}
+[data-theme="dark"] .docs-code pre { --sbg: #0e0e13; }
+.docs-figure { --sbg: var(--mist); border-radius: 14px; border: 1px solid var(--line); }
+
+.dg { display: block; width: 100%; min-width: 660px; height: auto; font-family: var(--font-sans); }
+.dg .b { fill: var(--paper); stroke: var(--line); stroke-width: 1.25; }
+.dg .b.k { stroke: var(--iris); stroke-width: 1.75; }
+.dg .b.z { fill: none; stroke: var(--muted); stroke-dasharray: 5 4; }
+.dg .b.m { fill: color-mix(in oklab, var(--iris) 12%, var(--paper)); stroke: var(--iris); }
+.dg .t { fill: var(--ink); font-size: 14px; font-weight: 600; }
+.dg .s { fill: var(--muted); font-size: 12.5px; }
+.dg .z-l { fill: var(--muted); font-size: 12.5px; font-weight: 600; }
+.dg .a { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.dg .ah { fill: var(--muted); }
+.prose-tavix .dg a { text-decoration: none; }
+.dg a .b { transition: stroke 150ms ease; }
+.dg a:is(:hover, :focus-visible) .b { stroke: var(--iris); stroke-width: 2.5; }
+.dg a:focus-visible { outline: none; }
+
+.docs-table-box { border: 1px solid var(--line); border-radius: 12px; }
+.docs-table { width: 100%; min-width: var(--min, 0); border-collapse: collapse; font-size: 14px; line-height: 1.55; }
+.docs-table th, .docs-table td { padding: 11px 16px; text-align: start; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: break-word; }
+.docs-table thead th { color: var(--muted); font-size: 12.5px; font-weight: 500; background: color-mix(in oklab, var(--mist) 70%, transparent); white-space: nowrap; }
+.docs-table tbody th { color: var(--ink); font-weight: 600; }
+.docs-table tbody tr:last-child > * { border-bottom: 0; }
+/* Phones: each row is a small card with its column names, so nothing scrolls sideways. */
+@media (max-width: 639px) {
+  .docs-table { min-width: 0; }
+  .docs-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .docs-table tr { display: block; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .docs-table tbody tr:last-child { border-bottom: 0; }
+  .docs-table th, .docs-table td { display: block; padding: 0; border: 0; }
+  .docs-table tbody tr > * + * { margin-top: 8px; }
+  .docs-table td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 1px; font-size: 12px; font-weight: 500; color: var(--muted); }
+}
+
+.bench { --c-vixi: #5b4ff5; --c-stock: #c8620c; --c-baseline: #0f8f83; }
+[data-theme="dark"] .bench { --c-vixi: #8575f5; --c-stock: #d2711c; --c-baseline: #1f9f92; }
+.bench-bar { position: absolute; inset-block: 4px; inset-inline-start: 0; height: 10px; border-radius: 0 4px 4px 0; background: var(--c); }
+/* Dev results are outlined and striped, so they never look like a held-out result. */
+.bench-bar[data-split="dev"] { background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--c) 65%, transparent) 0 3px, transparent 3px 7px); box-shadow: inset 0 0 0 1.5px var(--c); }
+
+@layer components {
+  .prose-tavix.docs-prose { font-size: 16px; line-height: 1.72; letter-spacing: -0.005em; }
+  .docs-prose h1 {
+    font-family: var(--font-display); font-size: clamp(30px, 1.6vw + 20px, 40px); font-weight: 600; line-height: 1.12;
+    letter-spacing: -0.028em; color: var(--ink); margin: 14px 0 10px; text-wrap: balance;
+  }
+  .docs-prose .docs-lead { font-size: clamp(17px, 0.4vw + 15px, 19px); line-height: 1.55; color: var(--muted); margin: 0; text-wrap: pretty; }
+  .docs-prose .docs-header { margin-bottom: 8px; }
+  .docs-prose h2 { font-size: clamp(21px, 0.6vw + 17px, 25px); line-height: 1.25; letter-spacing: -0.02em; margin: 2.4em 0 0.6em; scroll-margin-top: 88px; }
+  .docs-prose h3 { font-size: 17.5px; line-height: 1.35; letter-spacing: -0.012em; margin: 2em 0 0.45em; }
+  .docs-prose h2 + h3 { margin-top: 0.9em; }
+  .docs-prose p, .docs-prose ul, .docs-prose ol { margin-bottom: 1.1em; }
+  .docs-prose li { margin: 0.35em 0; }
+  .docs-prose a { font-weight: 500; text-decoration-color: color-mix(in oklab, var(--iris) 35%, transparent); text-underline-offset: 3.5px; transition: text-decoration-color 150ms ease; }
+  .docs-prose a:hover { text-decoration-color: var(--iris); }
+  .docs-prose :is(.docs-anchor, .docs-crumb) { color: inherit; font-weight: inherit; text-decoration: none; }
+  .docs-prose .docs-crumb:hover { color: var(--ink); }
+  .docs-anchor-icon { display: inline-block; margin-inline-start: 0.4em; vertical-align: -0.08em; color: var(--faint); opacity: 0; transition: opacity 150ms ease; }
+  .docs-anchor:is(:hover, :focus-visible) .docs-anchor-icon { opacity: 1; }
+  @media (hover: none) { .docs-anchor-icon { display: none; } }
+  .docs-prose code { font-size: 0.86em; padding: 0.1em 0.36em; border-radius: 6px; }
+  .docs-table th[scope="row"] code { white-space: nowrap; }
+  .docs-prose kbd, .docs-key {
+    display: inline-block; min-width: 1.75em; padding: 0 0.4em; font-family: var(--font-mono); font-size: 11.5px; line-height: 1.75; text-align: center;
+    color: var(--muted); background: var(--paper); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px;
+  }
+  /* Numbered lists are steps. */
+  .docs-prose :not(nav) > ol { list-style: none; padding-inline-start: 0; counter-reset: step; }
+  .docs-prose :not(nav) > ol > li { counter-increment: step; position: relative; padding-inline-start: 36px; margin: 0.7em 0; }
+  .docs-prose :not(nav) > ol > li::before {
+    content: counter(step); position: absolute; inset-inline-start: 0; top: 2px; display: grid; place-items: center; width: 24px; height: 24px;
+    border-radius: 999px; border: 1px solid var(--line); background: var(--mist); color: var(--ink); font-size: 12px; font-weight: 600; line-height: 1;
+  }
+  .docs-note {
+    display: flex; gap: 12px; margin: 24px 0; padding: 14px 16px; border: 1px solid color-mix(in oklab, var(--iris) 22%, var(--line));
+    border-radius: 12px; background: color-mix(in oklab, var(--iris) 5%, var(--paper)); font-size: 15px; line-height: 1.6;
+  }
+  .docs-prose :is(.docs-crumbs, .docs-toc-inline) :is(ol, ul, li) { list-style: none; margin: 0; padding: 0; }
+  .docs-prose .docs-toc-inline a { color: var(--muted); font-weight: 400; text-decoration: none; }
+  .docs-prose .docs-toc-inline a:hover { color: var(--ink); }
+  .docs-home ul { list-style: none; padding: 0; margin: 0; }
+  .docs-home li { margin: 0; padding: 0; }
+  .docs-home h2 { margin-top: 2.2em; }
+  .docs-prose :is(.docs-row, .docs-link, .docs-popular) { color: inherit; text-decoration: none; font-weight: 400; }
+  .docs-row { display: flex; min-height: 34px; align-items: center; justify-content: space-between; gap: 8px; border-radius: 8px; font-size: 14.5px; color: var(--ink) !important; }
+  .docs-row svg { color: var(--faint); transition: transform 150ms ease, color 150ms ease; }
+  .docs-row:hover svg { color: var(--ink); transform: translateX(2px); }
+  .docs-link { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 4px 0; font-size: 14px; line-height: 1.5; color: var(--muted) !important; }
+  .docs-link:hover { color: var(--ink) !important; }
+  .docs-popular { display: flex; align-items: center; gap: 12px; padding: 14px 0; }
+  .docs-code { background: #0b0b10; color: #e6e6eb; border-radius: 12px; overflow: hidden; border: 1px solid transparent; }
+  [data-theme="dark"] .docs-code { background: #0e0e13; border-color: var(--line); }
+  .docs-prose .docs-code code { font: inherit; background: none; border: 0; padding: 0; color: inherit; overflow-wrap: normal; }
+}
+
+.docs-drawer[open] { animation: docs-drawer-in 280ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.docs-drawer[open]::backdrop, .docs-search[open]::backdrop { animation: docs-fade 200ms ease-out; }
+.docs-search[open] { animation: docs-pop 180ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes docs-drawer-in { from { transform: translateX(-100%); } }
+@keyframes docs-fade { from { opacity: 0; } }
+@keyframes docs-pop { from { opacity: 0; transform: translateY(-6px) scale(0.985); } }
+@media (prefers-reduced-motion: reduce) { .docs-drawer[open], .docs-search[open], .docs-drawer[open]::backdrop, .docs-search[open]::backdrop { animation: none; } }
+.docs-search input:focus-visible { outline: none; box-shadow: none; }

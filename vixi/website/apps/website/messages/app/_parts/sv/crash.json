@@ -1,0 +1,17 @@
+{
+  "titleScreen": "Något gick fel på den här skärmen",
+  "titleApp": "Något gick fel",
+  "bodyScreen": "Resten av Vixi AI fungerar fortfarande. Försök igen eller rapportera det så att vi kan åtgärda det.",
+  "bodyApp": "Vixi AI stötte på ett problem. Försök igen eller rapportera det så att vi kan åtgärda det.",
+  "retry": "Försök igen",
+  "reload": "Ladda om Vixi AI",
+  "retryFailed": "Det hjälpte inte. Att ladda om Vixi AI brukar hjälpa.",
+  "report": "Rapportera",
+  "sending": "Skickar…",
+  "sent": "Tack. Vi har fått rapporten.",
+  "sendFailed": "Rapporten kunde inte skickas. Kopiera detaljerna eller mejla dem till oss.",
+  "copy": "Kopiera detaljer",
+  "copied": "Kopierat",
+  "email": "Mejla i stället",
+  "details": "Felinformation"
+}

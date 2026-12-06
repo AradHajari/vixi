@@ -1,0 +1,16 @@
+{
+  "running": "{count, plural, one {# en segundo plano} other {# en segundo plano}}",
+  "listLabel": "En segundo plano",
+  "unnamed": "Una tarea en segundo plano",
+  "stop": "Detener",
+  "stopTitle": "Detener esta tarea",
+  "stopping": "Deteniendo…",
+  "stopFailed": "No se pudo detener. Inténtalo de nuevo.",
+  "finished": "{count, plural, one {# terminada en segundo plano} other {# terminadas en segundo plano}}",
+  "ok": "Listo",
+  "failed": "Falló (código de salida {code})",
+  "stopped": "Detenida",
+  "stoppedByYou": "Detenido por ti",
+  "stoppedByVixi": "Detenido por Vixi",
+  "onComputer": "en tu ordenador"
+}

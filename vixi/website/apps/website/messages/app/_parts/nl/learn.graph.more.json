@@ -1,0 +1,11 @@
+{
+  "histogram": "histogram",
+  "count": "Aantal",
+  "download": "Downloaden",
+  "png": "PNG downloaden",
+  "svg": "SVG downloaden",
+  "csv": "CSV downloaden",
+  "downloaded": "Gedownload",
+  "showSpec": "Specificatie tonen",
+  "toggleSeries": "{name} tonen of verbergen"
+}

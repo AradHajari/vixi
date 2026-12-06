@@ -1,0 +1,17 @@
+{
+  "title": "Geçiş anahtarları",
+  "description": "Geçiş anahtarıyla giriş yapar ve her ödemeyi onaylarsınız: parmak iziniz, yüzünüz veya ekran kilidinizle.",
+  "add": "Geçiş anahtarı ekle",
+  "added": "Geçiş anahtarı eklendi",
+  "removed": "Geçiş anahtarı kaldırıldı",
+  "emptyTitle": "Henüz geçiş anahtarı yok",
+  "emptyBody": "Bir ödemeyi ilk onaylayışınızda bir tane oluşturmanız istenir.",
+  "listLabel": "Geçiş anahtarlarınız",
+  "rowSub": "Eklenme {added} · son kullanım {used}",
+  "removeLabel": "{name} geçiş anahtarını kaldır",
+  "removeTitle": "Bu geçiş anahtarı kaldırılsın mı?",
+  "removeDescription": "Onunla artık ödeme onaylayamazsınız. Tarayıcınızdan veya parola yöneticinizden de kaldırın.",
+  "confirmRemoveTitle": "Siz olduğunuzu onaylayın",
+  "confirmRemoveDescription": "Güvenliğiniz için geçiş anahtarını kaldırmak, sizin olduğunuzun kısa bir doğrulamasını gerektirir. Aşağıda onaylayın; oturumunuz açık kalır.",
+  "confirmRemoveSignIn": "Güvenliğiniz için geçiş anahtarını kaldırmak yakın zamanda oturum açmayı gerektirir. Yeniden oturum açın, sonra kaldırın."
+}

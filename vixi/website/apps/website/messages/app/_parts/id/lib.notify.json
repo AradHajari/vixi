@@ -1,0 +1,9 @@
+{
+  "yourChat": "Chatmu",
+  "needsInput": "“{name}” butuh tanggapanmu",
+  "done": "“{name}” sudah selesai",
+  "failed": "“{name}” berhenti karena kesalahan",
+  "helperApproval": "Asisten butuh persetujuanmu untuk melanjutkan.",
+  "helperQuestion": "Asisten punya pertanyaan untukmu.",
+  "needsOk": "\"{name}\" perlu OK darimu untuk lanjut"
+}

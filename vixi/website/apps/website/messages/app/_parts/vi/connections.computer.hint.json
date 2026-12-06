@@ -1,0 +1,5 @@
+{
+  "alreadyConnected": "Máy tính này đã được kết nối với tên {name}.",
+  "maybeConnected": "Nếu máy tính này là {name} thì nó đã được kết nối. Không cần làm gì thêm.",
+  "limit": "Gói của bạn gồm một máy tính. Nâng cấp để thêm máy khác."
+}

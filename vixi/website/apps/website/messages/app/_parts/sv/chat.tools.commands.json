@@ -1,0 +1,6 @@
+{
+  "line": "{count, plural, one {# kommando} other {# kommandon}}",
+  "show": "Visa kommandon",
+  "hide": "Dölj kommandon",
+  "ran": "{count, plural, one {Körde # kommando} other {Körde # kommandon}}"
+}

@@ -1,0 +1,18 @@
+{
+  "deleteAt": "Radera {target}",
+  "delete": "Radera filer",
+  "discardChanges": "Släng ändringar som inte sparats",
+  "forcePush": "Skriv över fjärrhistoriken (force push)",
+  "deleteBranch": "Radera en git-gren",
+  "dropData": "Radera databasdata",
+  "eraseDisk": "Radera en disk",
+  "install": "Installera {target}",
+  "uninstall": "Avinstallera programvara",
+  "upload": "Ladda upp till {target}",
+  "runRemoteScript": "Kör ett skript från internet",
+  "stopProcess": "Stoppa program eller tjänster som körs",
+  "changePermissions": "Ändra filbehörigheter",
+  "changeSystemFile": "Ändra en system- eller inloggningsfil",
+  "sendAsYou": "Skicka ett meddelande i ditt namn",
+  "changeInstructions": "Redigera {target}"
+}

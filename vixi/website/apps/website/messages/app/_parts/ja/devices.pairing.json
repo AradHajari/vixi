@@ -1,0 +1,12 @@
+{
+  "remove": "削除",
+  "removeTitle": "{name} を削除しますか？",
+  "removeBody": "すぐに停止します。使うにはもう一度ペアリングしてください。",
+  "removed": "{name} を削除しました",
+  "replaceIntro": "または、もう使っていないコンピュータと入れ替えます:",
+  "replace": "{name} と入れ替える",
+  "replaceTitle": "{name} と入れ替えますか？",
+  "replaceBody": "{name} はすぐに停止します。使うにはもう一度ペアリングしてください。",
+  "replaced": "{old} を削除しました。{name} が接続されました。",
+  "limitWho": "{name} が接続しようとしています。ご利用のプランでは {count, plural, other {# 台}}まで接続できます。"
+}

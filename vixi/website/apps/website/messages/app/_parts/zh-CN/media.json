@@ -1,0 +1,47 @@
+{
+  "download": {
+    "aria": "下载：{title}",
+    "starting": "正在开始…",
+    "peers": "正在寻找来源（{peers} 个节点）…",
+    "progress": "{pct}%，共 {total}",
+    "speed": "{speed}/s",
+    "eta": "剩余 {eta}",
+    "peerCount": "{n} 个节点",
+    "converting": "正在转换以便在所有设备上播放… {pct}%",
+    "convertingNoPct": "正在转换以便在所有设备上播放…",
+    "sharing": "即将就绪…",
+    "cancel": "取消",
+    "cancelTitle": "停止下载并删除已获取的内容",
+    "cancelled": "已取消下载",
+    "failed": "下载失败",
+    "playNow": "立即播放",
+    "playWhileDownloading": "边下载边播放",
+    "buffering": "正在缓冲… {pct}%",
+    "playsWhenDone": "此格式需下载完成后才能播放",
+    "playerFailed": "暂时无法播放，请稍后再试。",
+    "retry": "重试",
+    "fromSource": "来源：{source}",
+    "credit": "致谢：{text}",
+    "licence": "许可：{name}",
+    "viaTorrent": "通过 BitTorrent（Internet Archive）",
+    "switchedToDirect": "已切换为直接下载",
+    "unavailable": "此下载已不可用"
+  },
+  "title": {
+    "aria": "{title}：{verb}",
+    "watch": "观看渠道",
+    "listen": "收听渠道",
+    "read": "阅读渠道",
+    "trailer": "播放预告片",
+    "trailerOnYoutube": "在 YouTube 上看预告片",
+    "more": "更多",
+    "less": "收起",
+    "copyrighted": "受版权保护：Vixi 不会下载它，但你可以在这些地方合法获取。",
+    "unavailable": "此卡片已不可用",
+    "openOn": "打开 {name}"
+  },
+  "player": {
+    "loading": "正在加载播放器…",
+    "failed": "无法播放此文件"
+  }
+}

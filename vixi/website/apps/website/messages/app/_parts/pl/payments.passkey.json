@@ -1,0 +1,21 @@
+{
+  "reasonFirst": "Płatności zatwierdzasz kluczem dostępu (odcisk palca, twarz lub blokada ekranu). Ustaw go raz dla tej przeglądarki.",
+  "reasonStale": "Najpierw dodaj klucz dostępu, aby zatwierdzać płatności w tej przeglądarce.",
+  "unsupported": "Ta przeglądarka nie obsługuje kluczy dostępu. Użyj nowszej wersji Chrome, Safari, Edge lub Firefox albo zatwierdzaj płatności na telefonie.",
+  "reauth": "Dla twojego bezpieczeństwa dodanie klucza dostępu wymaga szybkiego potwierdzenia, że to ty. Potwierdź poniżej; pozostaniesz zalogowany.",
+  "reauthShort": "Dla twojego bezpieczeństwa dodanie klucza dostępu wymaga niedawnego logowania. Zaloguj się ponownie, a potem dodaj klucz.",
+  "added": "Dodano klucz dostępu",
+  "ready": "Klucz dostępu gotowy",
+  "setUp": "Ustaw klucz dostępu",
+  "nowConfirm": "Teraz potwierdź nim płatność.",
+  "defaultReason": "Zatwierdzaj płatności odciskiem palca, twarzą lub blokadą ekranu.",
+  "notNow": "Nie teraz",
+  "create": "Utwórz klucz dostępu",
+  "addedForBrowser": "Dodano klucz dostępu dla tej przeglądarki.",
+  "bullet1": "Przechowuje go twoja przeglądarka lub menedżer haseł; Vixi nigdy nie widzi twojego odcisku palca ani twarzy.",
+  "bullet2": "Każde zatwierdzenie jest powiązane z dokładnym sprzedawcą, kwotą i sposobem płatności.",
+  "signInAgain": "Zaloguj się ponownie",
+  "reauthSignIn": "Dla twojego bezpieczeństwa dodanie klucza dostępu wymaga niedawnego logowania. Zaloguj się ponownie (w ciągu ostatnich 10 minut), a potem dodaj klucz.",
+  "confirmedNote": "Potwierdzono. Teraz utwórz klucz dostępu.",
+  "signInAgainInstead": "Albo zaloguj się ponownie"
+}

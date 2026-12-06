@@ -1,0 +1,20 @@
+{
+  "title": "Kode tersimpan",
+  "approved": "Sudah ditinjau",
+  "pending": "Menunggu peninjauan",
+  "changed": "Diubah di luar Vixi",
+  "rejected": "Ditolak",
+  "version": "Versi {version}",
+  "approvedDetail": "Vixi menulis kode ini untuk dipakai lagi pada tugas serupa. Peninjauan keamanan menyetujuinya pada {date}.",
+  "approvedDetailNoDate": "Vixi menulis kode ini untuk dipakai lagi pada tugas serupa. Peninjauan keamanan menyetujuinya.",
+  "pendingDetail": "Vixi menyimpan kode ini, tetapi peninjauan keamanan belum bisa berjalan. Kode ini tidak akan dijalankan sampai peninjauan menyetujuinya.",
+  "changedDetail": "Kode diubah di luar Vixi, jadi tidak akan dijalankan sampai Vixi menyimpan dan meninjaunya lagi.",
+  "rejectedDetail": "Peninjauan keamanan menolak kode ini, jadi kode ini tidak akan dijalankan.",
+  "reach": "Yang bisa diaksesnya",
+  "never": "Kode ini tidak bisa menjalankan program lain atau membaca kata sandi Anda.",
+  "why": "Catatan peninjauan",
+  "showCode": "Tampilkan kode",
+  "hideCode": "Sembunyikan kode",
+  "noCode": "File kode tidak ada.",
+  "revokeHint": "Hapus keahlian ini untuk menghapus kodenya selamanya. Kunci agar Vixi tidak mengubahnya."
+}

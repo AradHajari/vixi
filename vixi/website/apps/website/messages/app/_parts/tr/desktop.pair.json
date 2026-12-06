@@ -1,0 +1,8 @@
+{
+  "label": "Eşleştirme kodu",
+  "title": "Bu bilgisayarı bir kodla bağlayın",
+  "copy": "Kodu kopyala",
+  "qr": "QR kod",
+  "hint": "Telefonunda veya web sitesinde Cihazlar › Bilgisayar ekle'yi aç ve kodu gir ya da QR kodunu telefon kameranla tara.",
+  "expiresIn": "{time} içinde sona erer"
+}

@@ -1,0 +1,10 @@
+{
+  "offline": "Sin conexión",
+  "online": "En línea",
+  "stopped": "Detenido",
+  "not_set_up": "Sin configurar",
+  "needs_permission": "Necesita permiso",
+  "no_apps": "Ninguna app permitida",
+  "ready": "Listo",
+  "files_only": "Archivos y comandos"
+}

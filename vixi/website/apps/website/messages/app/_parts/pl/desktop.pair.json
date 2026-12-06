@@ -1,0 +1,8 @@
+{
+  "label": "Kod parowania",
+  "title": "Połącz ten komputer kodem",
+  "copy": "Kopiuj kod",
+  "qr": "Kod QR",
+  "hint": "Na telefonie lub w witrynie otwórz Urządzenia › Dodaj komputer i wpisz kod albo zeskanuj kod QR aparatem telefonu.",
+  "expiresIn": "Wygasa za {time}"
+}

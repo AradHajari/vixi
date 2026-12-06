@@ -1,0 +1,54 @@
+/* Playable education demos (graph, quiz, flashcards, match, capture). Tokens: demos.css (.dm). */
+
+/* "try it" dot: a soft pulse that says the widget is live */
+.ep-tap-dot { position: relative; display: inline-block; width: 7px; height: 7px; border-radius: 999px; background: var(--d-iris); }
+.ep-tap-dot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--d-iris); animation: dm-ping 1.6s var(--d-ease) infinite; }
+
+/* range sliders, in the demo's tokens */
+.ep-range { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; cursor: pointer; touch-action: pan-y; }
+.ep-range:focus-visible { outline: 2px solid var(--d-iris); outline-offset: 2px; border-radius: 8px; }
+.ep-range::-webkit-slider-runnable-track { height: 4px; border-radius: 999px; background: linear-gradient(90deg, var(--d-iris) var(--fill, 50%), var(--d-line) var(--fill, 50%)); }
+.ep-range::-moz-range-track { height: 4px; border-radius: 999px; background: var(--d-line); }
+.ep-range::-moz-range-progress { height: 4px; border-radius: 999px; background: var(--d-iris); }
+.ep-range::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -8px; border-radius: 999px; background: var(--d-paper); border: 1px solid var(--d-line); box-shadow: 0 1px 3px rgb(0 0 0 / 0.18); }
+.ep-range::-moz-range-thumb { width: 20px; height: 20px; border-radius: 999px; background: var(--d-paper); border: 1px solid var(--d-line); box-shadow: 0 1px 3px rgb(0 0 0 / 0.18); }
+:dir(rtl) .ep-range::-webkit-slider-runnable-track { background: linear-gradient(270deg, var(--d-iris) var(--fill, 50%), var(--d-line) var(--fill, 50%)); }
+
+.ep-path { transition: d 160ms var(--d-ease); }
+
+/* flashcard flip */
+.ep-flip { perspective: 1200px; }
+.ep-flip-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 420ms var(--d-ease); }
+.ep-flip[data-back="true"] .ep-flip-inner { transform: rotateY(180deg); }
+.ep-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.ep-face-back { transform: rotateY(180deg); }
+@keyframes ep-deal { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+.ep-deal { animation: ep-deal 320ms var(--d-ease) both; }
+
+/* the explanation that opens under a quiz question */
+.ep-reveal { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 280ms var(--d-ease); }
+.ep-reveal[data-open="true"] { grid-template-rows: 1fr; }
+.ep-reveal > * { min-height: 0; overflow: hidden; }
+
+/* match tiles */
+@keyframes ep-shake { 0%, 100% { transform: none; } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+.ep-shake { animation: ep-shake 260ms var(--d-ease); }
+@keyframes ep-pop { 0% { transform: scale(1); } 40% { transform: scale(1.04); } 100% { transform: scale(1); } }
+.ep-pop { animation: ep-pop 320ms var(--d-ease); }
+
+/* phone capture: the viewfinder's scan line and the flash */
+@keyframes ep-scan { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(var(--scan-h, 160px)); opacity: 0; } }
+.ep-scan { animation: ep-scan 1.6s var(--d-ease) infinite; }
+@keyframes ep-flash { 0% { opacity: 0.85; } 100% { opacity: 0; } }
+.ep-flash { animation: ep-flash 360ms ease-out both; }
+
+/* handwriting on a scanned page */
+.ep-hand { font-family: "Bradley Hand", "Segoe Print", "Chalkboard SE", "Comic Neue", "Comic Sans MS", cursive; letter-spacing: 0.01em; }
+.ep-paper { background-color: #fffdf6; background-image: repeating-linear-gradient(to bottom, transparent 0 21px, rgb(120 150 200 / 0.18) 21px 22px); color: #23314f; }
+:root[data-theme="dark"] .ep-paper { background-color: #f3efe3; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ep-tap-dot::after, .ep-scan { animation: none; }
+  .ep-flip-inner, .ep-reveal, .ep-path { transition: none; }
+  .ep-deal, .ep-shake, .ep-pop, .ep-flash { animation: none; }
+}

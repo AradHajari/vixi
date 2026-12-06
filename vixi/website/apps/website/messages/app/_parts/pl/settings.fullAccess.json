@@ -1,0 +1,6 @@
+{
+  "title": "Pełny dostęp",
+  "label": "Pełny dostęp do tego komputera",
+  "hint": "Vixi pracuje tylko w folderach, na które pozwalasz. Włącz, aby Vixi mógł uruchamiać dowolne polecenia i sięgać do każdego pliku, do którego masz dostęp, w tym do pęku kluczy i kluczy SSH.",
+  "onHint": "Włączone. Vixi może uruchamiać dowolne polecenia i sięgać do dowolnego pliku na tym komputerze. Wyłącz, aby ograniczyć do dozwolonych folderów."
+}

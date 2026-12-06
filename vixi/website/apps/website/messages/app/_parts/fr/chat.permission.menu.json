@@ -1,0 +1,6 @@
+{
+  "manual": "Demande avant toute action risquée.",
+  "smart": "Ne demande que si c’est vraiment risqué.",
+  "auto": "Ne demande jamais. <a>Exceptions</a>",
+  "changeDefault": "Modifier le réglage par défaut"
+}

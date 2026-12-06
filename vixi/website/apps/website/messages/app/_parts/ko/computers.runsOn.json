@@ -1,0 +1,20 @@
+{
+  "line": "Vixi 실행 위치: {where}",
+  "cloud": "클라우드",
+  "aComputer": "컴퓨터",
+  "prefer": "이 컴퓨터 우선",
+  "preferDone": "Vixi가 이 컴퓨터를 우선합니다",
+  "reason": {
+    "best": "켜져 있는 컴퓨터 중 가장 적합한 컴퓨터",
+    "keep": "이미 그곳에서 실행 중",
+    "hysteresis": "이미 그곳에서 실행 중",
+    "legacy_holder": "이미 그곳에서 실행 중",
+    "busy": "그곳에서 작업이 진행 중이며 끝나면 옮겨갑니다",
+    "preferred": "이 컴퓨터를 우선하도록 설정함",
+    "on_ac": "전원에 연결됨",
+    "holder_ineligible": "이전 컴퓨터에서 더 이상 실행할 수 없음",
+    "no_eligible": "지금 실행할 수 있는 컴퓨터가 없음",
+    "handoff": "더 나은 컴퓨터로 옮기는 중",
+    "other": "자동으로 선택됨"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "title": "Ao vivo",
+  "paneLabel": "Telas ao vivo",
+  "live": "Ao vivo",
+  "idle": "Inativo",
+  "offline": "Offline",
+  "count": "{count, plural, one {# tela} other {# telas}}",
+  "fullscreen": "Tela cheia",
+  "exitFullscreen": "Sair da tela cheia",
+  "allScreens": "Todas as telas",
+  "focus": "Ver {name} em tamanho grande",
+  "pick": "Mostrar {name}",
+  "agent": "Vixi",
+  "connecting": "Conectando a {name}…",
+  "waiting": "Aguardando o Vixi",
+  "cloudBrowser": "Navegador na nuvem",
+  "browserFallback": "Aba do navegador",
+  "screenOf": "Tela de {name}",
+  "state": {
+    "offlineTitle": "{name} está offline",
+    "offlineBody": "Você verá a tela de novo assim que ele voltar a ficar online.",
+    "unsupportedTitle": "A visualização ao vivo não está disponível em {name}",
+    "unsupportedBody": "Atualize o Vixi nesse computador e permita a gravação de tela para assistir aqui.",
+    "offTitle": "A visualização ao vivo está desativada em {name}",
+    "offBody": "Ative a visualização ao vivo nas configurações do Vixi nesse computador para assistir aqui.",
+    "failedTitle": "Ainda não dá para ver a tela de {name}",
+    "failedBody": "O Vixi precisa da gravação de tela nesse computador (Vixi AI > Computador > Permissões). Tentando de novo…",
+    "recordingTitle": "A gravação de tela está desativada para o Vixi AI",
+    "recordingBody": "Permita a gravação de tela para o Vixi AI em Ajustes do Sistema > Privacidade e Segurança."
+  },
+  "empty": {
+    "title": "Veja o Vixi trabalhando",
+    "body": "Conecte um computador a esta conversa pelo menu de dispositivos abaixo da caixa de mensagem. A tela dele aparece aqui, ao vivo, sempre que o Vixi o usa.",
+    "cta": "Conectar um computador",
+    "idleTitle": "Nada para ver agora",
+    "idleBody": "Páginas e telas aparecem aqui enquanto o Vixi trabalha. As páginas que o Vixi abre ficam abertas para você."
+  },
+  "steer": {
+    "hint": "Assuma o controle para clicar e digitar você mesmo neste navegador.",
+    "takeOver": "Assumir",
+    "you": "Você está no controle",
+    "handBack": "Devolver ao Vixi",
+    "back": "Voltar",
+    "forward": "Avançar",
+    "reload": "Recarregar",
+    "address": "Endereço",
+    "type": "Digite na página",
+    "send": "Digitar",
+    "enter": "Enter",
+    "failed": "Não deu certo. Tente de novo.",
+    "leftOpen": "O Vixi deixou esta página aberta para você.",
+    "openPage": "Abrir página",
+    "computerHint": "Assuma o controle para pausar o Vixi e usar este computador você mesmo.",
+    "showApp": "Mostrar app",
+    "showAppNamed": "Mostrar {app}"
+  },
+  "stale": {
+    "reconnecting": "Reconectando…",
+    "lastSeenSeconds": "Visto há {n} s",
+    "lastSeen": "Visto {when}"
+  },
+  "paused": {
+    "background": "A aba do Vixi está em segundo plano no Safari. Mostrando a última visualização."
+  },
+  "kind": {
+    "browser": "Navegador",
+    "computer": "Computador"
+  },
+  "cursor": {
+    "still": "Ainda trabalhando…",
+    "working": "Trabalhando…"
+  }
+}

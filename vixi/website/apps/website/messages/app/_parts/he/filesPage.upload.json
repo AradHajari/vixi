@@ -1,0 +1,5 @@
+{
+  "progress": "מעלה {done} מתוך {total}",
+  "done": "הועלו {count} קבצים",
+  "failed": "{count} קבצים לא הועלו."
+}

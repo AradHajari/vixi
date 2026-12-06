@@ -1,0 +1,19 @@
+{
+  "cloud": "Vixi クラウド",
+  "computer": "コンピューター",
+  "runsOn": "{name} で実行",
+  "online": "オンライン",
+  "offline": "オフライン",
+  "running": "実行中",
+  "runningOn": "{name} で実行中",
+  "stop": "停止",
+  "busyElsewhere": "このチャットはすでに {name} で実行中です。ここで表示します。",
+  "fromDevice": "{name} から",
+  "fromThisDevice": "このデバイスから",
+  "fromRemovedDevice": "削除されたデバイスから",
+  "fromRemovedNamed": "{name} から（削除済み）",
+  "removedName": "{name}（削除済み）",
+  "removedHint": "{name} で実行されました（このデバイスは削除されています）",
+  "removedNotice": "{name} はデバイスから削除されたため、Vixi はこのチャットで使用できなくなりました。",
+  "chooseComputer": "コンピューターを選択"
+}

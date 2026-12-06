@@ -1,0 +1,12 @@
+{
+  "offline": "{name} slaapt of is niet verbonden. Maak hem wakker of open de Vixi AI-app erop.",
+  "online": "{name} is verbonden. Werk de Vixi AI-app erop bij om hem van hieruit te bedienen.",
+  "stopped": "Besturing is gestopt. Zet hem weer aan in de Vixi AI-app op de Mac.",
+  "not_set_up": "Open de Vixi AI-app op de Mac en rond het instellen van computerbesturing af.",
+  "needs_permission": "macOS heeft nog nodig: {missing}. Open Vixi AI > Computer op de Mac.",
+  "no_apps": "Kies in Vixi AI > Computer op de Mac welke apps Vixi mag gebruiken.",
+  "files_only": "Deze {platform} kan bestanden en opdrachten uitvoeren; schermbesturing is op {system} nog niet beschikbaar.",
+  "ready_asks": "Vixi vraagt het vóór elke actie. Je kunt goedkeuren vanaf al je apparaten.",
+  "ready_auto": "Goedkeuringen staan uit op deze Mac: Vixi handelt zonder te vragen.",
+  "files_only_app": "Deze Mac kan bestanden en opdrachten uitvoeren. Voor schermbediening is de Vixi AI-app nodig."
+}

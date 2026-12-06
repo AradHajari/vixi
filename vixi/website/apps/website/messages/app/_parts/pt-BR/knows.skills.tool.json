@@ -1,0 +1,20 @@
+{
+  "title": "Código salvo",
+  "approved": "Revisado",
+  "pending": "Aguardando revisão",
+  "changed": "Alterado fora da Vixi",
+  "rejected": "Rejeitado",
+  "version": "Versão {version}",
+  "approvedDetail": "A Vixi escreveu este código para reutilizar em tarefas parecidas. Uma revisão de segurança o aprovou em {date}.",
+  "approvedDetailNoDate": "A Vixi escreveu este código para reutilizar em tarefas parecidas. Uma revisão de segurança o aprovou.",
+  "pendingDetail": "A Vixi salvou este código, mas a revisão de segurança ainda não pôde ser feita. Ele não vai rodar até a revisão aprová-lo.",
+  "changedDetail": "O código foi alterado fora da Vixi, então não vai rodar até a Vixi salvá-lo e revisá-lo de novo.",
+  "rejectedDetail": "A revisão de segurança rejeitou este código, então ele não vai rodar.",
+  "reach": "O que ele pode acessar",
+  "never": "Ele não pode executar outros programas nem ler suas senhas.",
+  "why": "Notas da revisão",
+  "showCode": "Mostrar código",
+  "hideCode": "Ocultar código",
+  "noCode": "O arquivo de código está faltando.",
+  "revokeHint": "Exclua esta habilidade para remover o código de vez. Bloqueie-a para a Vixi não alterá-la."
+}

@@ -1,0 +1,4 @@
+{
+  "toggle": "{count, plural, one {# accesso meno recente} other {# accessi meno recenti}}",
+  "detail": "Non usati da 30 giorni. Ancora connessi."
+}

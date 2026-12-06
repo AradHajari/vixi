@@ -1,0 +1,18 @@
+{
+  "deleteAt": "Видалити {target}",
+  "delete": "Видалити файли",
+  "discardChanges": "Скасувати незбережені зміни",
+  "forcePush": "Перезаписати віддалену історію (force push)",
+  "deleteBranch": "Видалити гілку git",
+  "dropData": "Видалити дані бази даних",
+  "eraseDisk": "Стерти диск",
+  "install": "Встановити {target}",
+  "uninstall": "Видалити програму",
+  "upload": "Завантажити на {target}",
+  "runRemoteScript": "Запустити скрипт з інтернету",
+  "stopProcess": "Зупинити запущені програми або служби",
+  "changePermissions": "Змінити права доступу до файлів",
+  "changeSystemFile": "Змінити системний файл або файл входу",
+  "sendAsYou": "Надіслати повідомлення від вашого імені",
+  "changeInstructions": "Редагувати {target}"
+}

@@ -1,0 +1,6 @@
+{
+  "line": "{count, plural, other {# komut}}",
+  "show": "Komutları göster",
+  "hide": "Komutları gizle",
+  "ran": "{count, plural, one {# komut çalıştırıldı} other {# komut çalıştırıldı}}"
+}

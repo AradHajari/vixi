@@ -1,0 +1,19 @@
+{
+  "cloud": "ابر Vixi",
+  "computer": "رایانه",
+  "runsOn": "روی {name} اجرا می‌شود",
+  "online": "آنلاین",
+  "offline": "آفلاین",
+  "running": "در حال اجرا",
+  "runningOn": "در حال اجرا روی {name}",
+  "stop": "توقف",
+  "busyElsewhere": "این گفتگو از قبل روی {name} در حال اجراست. اینجا دنبال می‌شود.",
+  "fromDevice": "از {name}",
+  "fromThisDevice": "از همین دستگاه",
+  "fromRemovedDevice": "از دستگاهی که حذف شده",
+  "fromRemovedNamed": "از {name} (حذف‌شده)",
+  "removedName": "{name} (حذف‌شده)",
+  "removedHint": "روی {name} اجرا شد که از دستگاه‌های شما حذف شده است",
+  "removedNotice": "{name} از دستگاه‌های شما حذف شده است، بنابراین Vixi دیگر نمی‌تواند در این گفتگو از آن استفاده کند.",
+  "chooseComputer": "انتخاب رایانه"
+}

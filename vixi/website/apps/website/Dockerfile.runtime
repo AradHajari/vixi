@@ -1,0 +1,17 @@
+# Runtime image of the website, assembled ON THE BUILD/REGISTRY HOST from files built on the laptop (scripts/ship, local mode).
+# The laptop builds apps/website/Dockerfile --target webfiles (already split into one folder per layer), rsyncs only the changed
+# bytes, and the host wraps them here (BuildKit, COPY --link, zstd) and pushes to the registry on the same box: a page change
+# rebuilds only the pages layer (~5 s). Same result as the runtime stage of apps/website/Dockerfile; keep the two in sync.
+# No `# syntax=` line: the host has no outbound access to pull a newer Dockerfile frontend.
+FROM node:22-alpine
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
+WORKDIR /app
+COPY --link --chown=1000:1000 node_modules/ ./node_modules/
+COPY --link --chown=1000:1000 public/ ./apps/website/public/
+COPY --link --chown=1000:1000 rest/ ./
+COPY --link --chown=1000:1000 static/ ./apps/website/.next/static/
+COPY --link --chown=1000:1000 pages/ ./apps/website/.next/server/app/
+USER node
+EXPOSE 3000
+HEALTHCHECK --interval=30s --timeout=3s --start-period=10s CMD wget -qO- http://127.0.0.1:3000/config.json >/dev/null || exit 1
+CMD ["node", "apps/website/server.js"]

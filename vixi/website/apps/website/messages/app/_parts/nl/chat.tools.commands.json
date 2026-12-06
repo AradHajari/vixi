@@ -1,0 +1,6 @@
+{
+  "line": "{count, plural, one {# opdracht} other {# opdrachten}}",
+  "show": "Opdrachten tonen",
+  "hide": "Opdrachten verbergen",
+  "ran": "{count, plural, one {# opdracht uitgevoerd} other {# opdrachten uitgevoerd}}"
+}

@@ -1,0 +1,15 @@
+{
+  "summarized": "Frühere Nachrichten zusammengefasst",
+  "continued": "Fortsetzung eines früheren Chats",
+  "showSummary": "Anzeigen, was Vixi aus den früheren Nachrichten behalten hat",
+  "hideSummary": "Zusammenfassung ausblenden",
+  "note": "Vixi arbeitet jetzt mit dieser Zusammenfassung weiter. Die Nachrichten oben bleiben für dich hier.",
+  "continuedNote": "Dieser Chat begann mit dieser Zusammenfassung des früheren Chats.",
+  "fallback": "Sie ist diesmal kürzer als sonst.",
+  "summarizing": "Fasst frühere Nachrichten zusammen…",
+  "full": "Dieser Chat ist zu lang, als dass Vixi weitermachen könnte, auch nach dem Zusammenfassen. Mach in einem neuen Chat weiter: Er beginnt mit einer Zusammenfassung dieses Chats, und dieser Chat bleibt, wie er ist.",
+  "continueNew": "In neuem Chat fortsetzen",
+  "continuedTitle": "{title} (Fortsetzung)",
+  "compacted": "Unterhaltung komprimiert",
+  "compacting": "Unterhaltung wird komprimiert…"
+}

@@ -1,0 +1,9 @@
+{
+  "yourChat": "Seu chat",
+  "needsInput": "“{name}” precisa da sua resposta",
+  "done": "“{name}” terminou",
+  "failed": "“{name}” parou por causa de um erro",
+  "helperApproval": "Um ajudante precisa do seu OK para continuar.",
+  "helperQuestion": "Um ajudante tem uma pergunta para você.",
+  "needsOk": "“{name}” precisa do seu OK para continuar"
+}

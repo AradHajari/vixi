@@ -1,0 +1,14 @@
+{
+  "mode": {
+    "manual": "Chiede prima di ogni azione rischiosa.",
+    "smart": "Chiede solo quando qualcosa è davvero rischioso.",
+    "auto": "Non chiede mai. Le eccezioni le scegli tu qui sotto."
+  },
+  "autoAll": "Tutte le azioni qui sotto senza chiedere, anche quelle aggiunte in seguito. I pagamenti li approvi sempre tu.",
+  "undo": "Annulla",
+  "restored": "Ripristinato",
+  "searchSettings": "Cerca nelle impostazioni",
+  "searchActivity": "Cerca nell’attività",
+  "planGift": "Niente da pagare né da gestire.",
+  "planIncluded": "Cosa è incluso"
+}

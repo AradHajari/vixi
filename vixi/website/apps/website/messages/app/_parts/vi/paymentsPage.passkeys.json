@@ -1,0 +1,17 @@
+{
+  "title": "Passkey",
+  "description": "Dùng passkey để đăng nhập và phê duyệt mọi khoản thanh toán: vân tay, khuôn mặt hoặc khóa màn hình.",
+  "add": "Thêm passkey",
+  "added": "Đã thêm passkey",
+  "removed": "Đã gỡ passkey",
+  "emptyTitle": "Chưa có passkey",
+  "emptyBody": "Bạn sẽ được yêu cầu tạo một passkey khi duyệt khoản thanh toán đầu tiên.",
+  "listLabel": "Passkey của bạn",
+  "rowSub": "Thêm {added} · dùng lần cuối {used}",
+  "removeLabel": "Gỡ passkey {name}",
+  "removeTitle": "Gỡ passkey này?",
+  "removeDescription": "Bạn sẽ không thể duyệt thanh toán bằng nó. Hãy gỡ cả trong trình duyệt hoặc trình quản lý mật khẩu.",
+  "confirmRemoveTitle": "Xác nhận đó là bạn",
+  "confirmRemoveDescription": "Vì bảo mật, việc xoá passkey cần một bước kiểm tra nhanh rằng đó là bạn. Hãy xác nhận bên dưới; bạn vẫn đăng nhập.",
+  "confirmRemoveSignIn": "Vì bảo mật, việc xoá passkey cần đăng nhập gần đây. Hãy đăng nhập lại, rồi xoá."
+}

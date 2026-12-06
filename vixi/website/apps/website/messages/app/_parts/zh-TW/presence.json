@@ -1,0 +1,6 @@
+{
+  "online": "在線",
+  "working": "工作中",
+  "offline": "離線",
+  "offlineSince": "離線 · 上次上線 {when}"
+}

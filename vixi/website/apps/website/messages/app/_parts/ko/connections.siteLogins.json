@@ -1,0 +1,16 @@
+{
+  "manage": "사이트 관리",
+  "title": "저장된 사이트 로그인",
+  "description": "Vixi가 대신 로그인할 수 있는 사이트와 각 사이트에 로그인하는 방식입니다.",
+  "close": "닫기",
+  "add": "사이트 추가",
+  "empty": "아직 사이트가 없습니다. 추가하거나, 필요할 때 Vixi가 로그인 저장을 제안합니다.",
+  "methodPassword": "비밀번호",
+  "methodSocial": "{provider}(으)로 로그인됨",
+  "methodBrowser": "브라우저에서 로그인됨",
+  "signInAgain": "다시 로그인",
+  "signInAgainPrompt": "{site}을(를) 브라우저에서 열고 제가 직접 로그인할 수 있게 페이지를 넘겨 주세요.",
+  "remove": "삭제",
+  "removeLabel": "{site} 삭제",
+  "removed": "{site} 삭제됨"
+}

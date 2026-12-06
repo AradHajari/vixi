@@ -1,0 +1,19 @@
+{
+  "cloud": "Cloud Vixi",
+  "computer": "Komputer",
+  "runsOn": "Berjalan di {name}",
+  "online": "Online",
+  "offline": "Offline",
+  "running": "Berjalan",
+  "runningOn": "Berjalan di {name}",
+  "stop": "Hentikan",
+  "busyElsewhere": "Chat ini sudah berjalan di {name}. Diikuti di sini.",
+  "fromDevice": "Dari {name}",
+  "fromThisDevice": "Dari perangkat ini",
+  "fromRemovedDevice": "Dari perangkat yang dihapus",
+  "fromRemovedNamed": "Dari {name} (dihapus)",
+  "removedName": "{name} (dihapus)",
+  "removedHint": "Berjalan di {name}, yang telah dihapus dari perangkat Anda",
+  "removedNotice": "{name} telah dihapus dari perangkat Anda, jadi Vixi tidak dapat menggunakannya lagi di chat ini.",
+  "chooseComputer": "Pilih komputer"
+}

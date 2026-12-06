@@ -1,0 +1,20 @@
+{
+  "one": "{name} sınıfına katılmaya davet edildiniz.",
+  "oneFrom": "{teacher} sizi {name} sınıfına katılmaya davet etti.",
+  "many": "{count, plural, one {# sınıf davetiniz var.} other {# sınıf davetiniz var.}}",
+  "review": "İncele",
+  "title": "{name} sınıfına katılmak istiyor musunuz?",
+  "descStudent": "Öğrenci olarak davet edildiniz.",
+  "descTa": "Öğretmen asistanı olarak davet edildiniz.",
+  "descStudentFrom": "{teacher} sizi öğrenci olarak davet etti.",
+  "descTaFrom": "{teacher} sizi öğretmen asistanı olarak davet etti.",
+  "seeWork": "Öğretmeniniz bu sınıfta teslim ettiğiniz çalışmaları görür.",
+  "rules": "Bu sınıfta Vixi, öğretmeninizin çalışma ayarlarına uyar.",
+  "private": "Kendi sohbetleriniz ve kişisel çalışmalarınız gizli kalır.",
+  "declineHelp": "Reddederseniz sınıfa katılmazsınız. Öğretmeniniz sizi yeniden davet edebilir.",
+  "more": "{count, plural, one {# davet daha bekliyor.} other {# davet daha bekliyor.}}",
+  "accept": "Sınıfa katıl",
+  "decline": "Reddet",
+  "joined": "{name} sınıfına katıldınız",
+  "declined": "{name} davetini reddettiniz"
+}

@@ -1,0 +1,6 @@
+{
+  "ran": "Körde ett kommando",
+  "failed": "Kommandot misslyckades",
+  "denied": "Kommandot nekades",
+  "stopped": "Kommandot stoppades"
+}

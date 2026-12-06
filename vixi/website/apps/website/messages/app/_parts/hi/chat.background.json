@@ -1,0 +1,16 @@
+{
+  "running": "{count, plural, one {# बैकग्राउंड में चल रहा है} other {# बैकग्राउंड में चल रहे हैं}}",
+  "listLabel": "बैकग्राउंड में चल रहा है",
+  "unnamed": "एक बैकग्राउंड काम",
+  "stop": "रोकें",
+  "stopTitle": "यह काम रोकें",
+  "stopping": "रोका जा रहा है…",
+  "stopFailed": "रोक नहीं पाए। फिर से कोशिश करें।",
+  "finished": "{count, plural, one {# बैकग्राउंड में पूरा हुआ} other {# बैकग्राउंड में पूरे हुए}}",
+  "ok": "पूरा",
+  "failed": "विफल (एग्ज़िट कोड {code})",
+  "stopped": "रोका गया",
+  "stoppedByYou": "आपने रोका",
+  "stoppedByVixi": "Vixi ने रोका",
+  "onComputer": "आपके कंप्यूटर पर"
+}

@@ -1,0 +1,11 @@
+{
+  "node_offline": "Votre ordinateur s’est déconnecté.",
+  "instance_restarted": "Vixi a redémarré pendant son travail. Appuyez sur « Continuer » pour reprendre là où il s’était arrêté.",
+  "interrupted": "Vixi a été interrompu avant d’avoir terminé. Appuyez sur « Continuer » pour reprendre là où il s’était arrêté.",
+  "signed_out": "Vixi s’est arrêté car vous vous êtes déconnecté. Rien n’a été perdu. Appuyez sur « Continuer » pour reprendre là où il s’était arrêté.",
+  "app_quit": "Vixi AI a été fermé pendant son travail. Rien n’a été perdu. Appuyez sur « Continuer » pour reprendre là où il s’était arrêté.",
+  "app_restarted": "Vixi AI a été mis à jour et a redémarré pendant son travail. Appuyez sur « Continuer » pour reprendre là où il s’était arrêté.",
+  "run_lost": "Vixi a perdu la trace de cette tâche. Réessayez.",
+  "connection_lost": "Vixi n’a pas répondu. La connexion s’est fermée avant l’arrivée d’une réponse.",
+  "agent_error": "Une erreur s’est produite."
+}

@@ -1,0 +1,12 @@
+{
+  "remove": "移除",
+  "removeTitle": "要移除 {name} 嗎？",
+  "removeBody": "它會立即停止。要再使用，請重新配對。",
+  "removed": "已移除 {name}",
+  "replaceIntro": "或取代一台你不再使用的電腦：",
+  "replace": "取代 {name}",
+  "replaceTitle": "要取代 {name} 嗎？",
+  "replaceBody": "{name} 會立即停止。要再使用，請重新配對。",
+  "replaced": "已移除 {old}。{name} 已連線。",
+  "limitWho": "{name} 想要連線。你的方案最多可連接 {count, plural, other {# 台電腦}}。"
+}

@@ -1,0 +1,11 @@
+{
+  "histogram": "היסטוגרמה",
+  "count": "כמות",
+  "download": "הורדה",
+  "png": "הורדת PNG",
+  "svg": "הורדת SVG",
+  "csv": "הורדת CSV",
+  "downloaded": "הורד",
+  "showSpec": "הצגת המפרט",
+  "toggleSeries": "הצגה או הסתרה של {name}"
+}

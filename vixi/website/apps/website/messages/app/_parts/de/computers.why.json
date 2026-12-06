@@ -1,0 +1,12 @@
+{
+  "needs_app": "Kann Vixi nicht ausführen: Die Vixi AI App fehlt.",
+  "no_sandbox": "Kann Vixi nicht ausführen: Auf diesem Computer gibt es keine Sandbox.",
+  "disabled": "Kann Vixi nicht ausführen: In seinen Einstellungen ausgeschaltet.",
+  "stale": "Kann Vixi gerade nicht ausführen: Seine Angaben sind veraltet.",
+  "low_battery": "Kann Vixi gerade nicht ausführen: Der Akku ist schwach.",
+  "thermal": "Kann Vixi gerade nicht ausführen: Er ist zu heiß.",
+  "crash_loop": "Kann Vixi gerade nicht ausführen: Es hat immer wieder gestoppt. Gleich neuer Versuch.",
+  "other": "Kann Vixi gerade nicht ausführen.",
+  "empty": "Vixi läuft in der Cloud. Verbinde einen Computer, um es dort auszuführen.",
+  "allOffline": "Vixi läuft in der Cloud, solange deine Computer offline sind."
+}

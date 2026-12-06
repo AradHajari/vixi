@@ -1,0 +1,9 @@
+{
+  "money": "Chi tiền luôn chờ câu trả lời của bạn.",
+  "org": "Quy định của tổ chức bạn: chỉ bạn mới trả lời được.",
+  "guardian": "Kiểm tra an toàn đã gắn cờ, nên việc này chờ bạn.",
+  "password": "Nhập mật khẩu luôn chờ câu trả lời của bạn.",
+  "delete": "Xóa vĩnh viễn luôn chờ câu trả lời của bạn.",
+  "other": "Việc này cần bạn đồng ý, nên chờ bạn.",
+  "instructions": "Thay đổi chỉ dẫn của Vixi, nên cần câu trả lời của bạn."
+}

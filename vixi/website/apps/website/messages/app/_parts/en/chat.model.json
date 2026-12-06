@@ -1,0 +1,21 @@
+{
+  "label": "Model",
+  "triggerTitle": "Model: which intelligence answers in this chat",
+  "pillLabel": "Model in this chat: {tier}",
+  "thisChat": "This chat",
+  "default": "Default",
+  "defaultHint": "Thinks a medium amount: careful, balanced answers.",
+  "tier": {
+    "smart": "Best",
+    "fast": "Fast"
+  },
+  "desc": {
+    "smart": "Thinks the most: the deepest answers for writing, code and hard questions.",
+    "fast": "Thinks a little: the quickest answers."
+  },
+  "locked": "Included in paid plans. See plans",
+  "keepsHistory": "Switching keeps this chat's history.",
+  "saving": "Saving",
+  "changeFailed": "Couldn't change the model: {error}",
+  "helperTier": "This helper uses the {tier} model"
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Passkey",
+  "description": "Pakai passkey untuk masuk dan menyetujui setiap pembayaran: sidik jari, wajah, atau kunci layar.",
+  "add": "Tambah passkey",
+  "added": "Passkey ditambahkan",
+  "removed": "Passkey dihapus",
+  "emptyTitle": "Belum ada passkey",
+  "emptyBody": "Kamu akan diminta membuatnya saat pertama kali menyetujui pembayaran.",
+  "listLabel": "Passkey-mu",
+  "rowSub": "Ditambahkan {added} · terakhir dipakai {used}",
+  "removeLabel": "Hapus passkey {name}",
+  "removeTitle": "Hapus passkey ini?",
+  "removeDescription": "Kamu tidak akan bisa menyetujui pembayaran dengannya. Hapus juga dari browser atau pengelola kata sandimu.",
+  "confirmRemoveTitle": "Konfirmasi bahwa ini Anda",
+  "confirmRemoveDescription": "Demi keamananmu, menghapus passkey perlu pengecekan singkat bahwa ini kamu. Konfirmasi di bawah; kamu tetap masuk.",
+  "confirmRemoveSignIn": "Demi keamananmu, menghapus passkey perlu login yang baru. Masuk lagi, lalu hapus."
+}

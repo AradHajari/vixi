@@ -1,0 +1,8 @@
+{
+  "requests": "Solicitudes",
+  "inputTokens": "Tokens de entrada",
+  "inputTokensAll": "Tokens de entrada (con caché)",
+  "outputTokens": "Tokens de salida",
+  "cacheRead": "Leídos de la caché",
+  "cacheWrite": "Escritos en la caché"
+}

@@ -1,0 +1,12 @@
+{
+  "title": "การใช้งาน",
+  "window5h": "5 ชั่วโมง",
+  "window7d": "7 วัน",
+  "window30d": "30 วัน",
+  "windowDay": "วันนี้",
+  "windowOther": "ขีดจำกัด",
+  "notReported": "ไม่ระบุ",
+  "used": "ใช้ไป {pct}% ของขีดจำกัด {window}",
+  "resetsIn": "รีเซ็ตใน {when}",
+  "resetsAt": "รีเซ็ต {when}"
+}

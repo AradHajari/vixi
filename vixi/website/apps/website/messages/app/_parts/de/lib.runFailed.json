@@ -1,0 +1,11 @@
+{
+  "node_offline": "Dein Computer ist offline gegangen.",
+  "instance_restarted": "Vixi wurde während der Arbeit neu gestartet. Tippe auf „Fortsetzen“, um dort weiterzumachen, wo es aufgehört hat.",
+  "interrupted": "Vixi wurde unterbrochen, bevor es fertig war. Tippe auf „Fortsetzen“, um dort weiterzumachen, wo es aufgehört hat.",
+  "signed_out": "Vixi wurde angehalten, weil du dich abgemeldet hast. Nichts ist verloren gegangen. Tippe auf „Fortsetzen“, um dort weiterzumachen, wo es aufgehört hat.",
+  "app_quit": "Vixi AI wurde während der Arbeit geschlossen. Nichts ist verloren gegangen. Tippe auf „Fortsetzen“, um dort weiterzumachen, wo es aufgehört hat.",
+  "app_restarted": "Vixi AI wurde aktualisiert und während der Arbeit neu gestartet. Tippe auf „Fortsetzen“, um dort weiterzumachen, wo es aufgehört hat.",
+  "run_lost": "Vixi hat diesen Durchlauf aus den Augen verloren. Versuche es erneut.",
+  "connection_lost": "Vixi hat nicht geantwortet. Die Verbindung wurde getrennt, bevor eine Antwort kam.",
+  "agent_error": "Etwas ist schiefgelaufen."
+}

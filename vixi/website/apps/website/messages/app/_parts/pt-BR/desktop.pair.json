@@ -1,0 +1,8 @@
+{
+  "label": "Código de pareamento",
+  "title": "Conectar este computador com um código",
+  "copy": "Copiar código",
+  "qr": "Código QR",
+  "hint": "No celular ou no site, abra Dispositivos › Adicionar um computador e digite o código, ou leia o QR com a câmera do celular.",
+  "expiresIn": "Expira em {time}"
+}

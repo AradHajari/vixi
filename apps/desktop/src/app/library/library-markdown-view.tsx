@@ -11,6 +11,7 @@ import { Tip } from '@/components/ui/tooltip'
 import { readDesktopFileText } from '@/lib/desktop-fs'
 import { ESCAPE_PRIORITY, isTopEscapeLayer } from '@/lib/escape-layers'
 import { fmtDateTime } from '@/lib/time'
+import { ShareItemButton } from '@/vixi/share-item-button'
 
 import type { ArtifactRecord } from '../artifacts/artifact-utils'
 import type { IndexedChat } from '../artifacts/item-index-snapshot'
@@ -179,6 +180,7 @@ export function MarkdownPreviewView({
               <PixelIcon name="download" />
             </Button>
           </Tip>
+          <ShareItemButton chat={chat} item={item} />
           <Button onClick={() => onOpenExternal(item)} size="sm" variant="secondary">
             Open file
           </Button>

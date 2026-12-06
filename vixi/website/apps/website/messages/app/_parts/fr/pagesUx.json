@@ -1,0 +1,14 @@
+{
+  "mode": {
+    "manual": "Demande avant toute action risquée.",
+    "smart": "Ne demande que si c’est vraiment risqué.",
+    "auto": "Ne demande jamais. Vous choisissez les exceptions ci-dessous."
+  },
+  "autoAll": "Toutes les actions ci-dessous sans demander, y compris celles ajoutées plus tard. Les paiements passent toujours par vous.",
+  "undo": "Annuler",
+  "restored": "Restauré",
+  "searchSettings": "Rechercher dans les paramètres",
+  "searchActivity": "Rechercher dans l’activité",
+  "planGift": "Rien à payer ni à gérer.",
+  "planIncluded": "Ce qui est inclus"
+}

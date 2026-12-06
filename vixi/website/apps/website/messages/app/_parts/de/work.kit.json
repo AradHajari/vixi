@@ -1,0 +1,234 @@
+{
+  "loading": "Wird geladen",
+  "working": "Arbeitet",
+  "copyLabel": "{label} kopieren",
+  "time": {
+    "never": "nie",
+    "justNow": "gerade eben",
+    "minAgo": "vor {n} Min.",
+    "hoursAgo": "vor {n} Std.",
+    "yesterday": "gestern",
+    "daysAgo": "{n, plural, one {vor # Tag} other {vor # Tagen}}",
+    "now": "jetzt",
+    "inMin": "in {n} Min.",
+    "inHours": "in {n} Std.",
+    "tomorrow": "morgen",
+    "inDays": "{n, plural, one {in # Tag} other {in # Tagen}}"
+  },
+  "role": {
+    "owner": "Inhaber",
+    "admin": "Admin",
+    "security_admin": "Sicherheitsadmin",
+    "billing_admin": "Abrechnungsadmin",
+    "member": "Mitglied",
+    "guest": "Gast",
+    "viewer": "Betrachter",
+    "school_admin": "Schuladmin",
+    "teacher": "Lehrkraft",
+    "student": "Schüler",
+    "guardian": "Erziehungsberechtigte"
+  },
+  "provider": {
+    "upload": "Uploads",
+    "web": "Webseiten",
+    "meeting": "Meeting-Notizen"
+  },
+  "classification": {
+    "public": "Öffentlich",
+    "internal": "Intern",
+    "confidential": "Vertraulich",
+    "restricted": "Eingeschränkt"
+  },
+  "risk": {
+    "title": "Risiko",
+    "chipTitle": "{label}: {word}",
+    "chipLabel": "{label}:",
+    "reversibility": {
+      "label": "Umkehrbarkeit",
+      "words": [
+        "Nur lesen",
+        "Leicht rückgängig zu machen",
+        "Schwer rückgängig zu machen",
+        "Nicht rückgängig zu machen"
+      ]
+    },
+    "money": {
+      "label": "Geld",
+      "words": [
+        "Kein Geld",
+        "Unter 50 $",
+        "Unter 500 $",
+        "500 $ oder mehr"
+      ]
+    },
+    "reach": {
+      "label": "Reichweite",
+      "words": [
+        "Nur du",
+        "Dein Team",
+        "Ganze Firma",
+        "Außerhalb der Firma"
+      ]
+    },
+    "sensitivity": {
+      "label": "Vertraulichkeit",
+      "words": [
+        "Öffentlich",
+        "Intern",
+        "Vertraulich",
+        "Eingeschränkt"
+      ]
+    }
+  },
+  "data": {
+    "screenshot": "Screenshot",
+    "run": {
+      "queued": "In der Warteschlange",
+      "running": "Läuft",
+      "waiting": "Wartet",
+      "succeeded": "Erfolgreich",
+      "failed": "Fehlgeschlagen",
+      "cancelled": "Abgebrochen",
+      "refused": "Verweigert"
+    },
+    "trigger": {
+      "manual": "Wenn du es startest",
+      "schedule": "Nach Zeitplan ({cron})",
+      "email": "Wenn eine E-Mail eingeht",
+      "slack": "Bei einem Slack-{event}",
+      "slackDefaultEvent": "Nachricht",
+      "webhook": "Wenn der Webhook aufgerufen wird",
+      "event": "Wenn {source} {event} sendet",
+      "file": "Wenn eine Datei hinzugefügt wird"
+    },
+    "flow": {
+      "get": "{source} abrufen",
+      "approves": "{approver} gibt frei",
+      "if": "Wenn {cond}",
+      "notify": "{channel} benachrichtigen"
+    },
+    "source": {
+      "uploaded": "Hochgeladene Dateien",
+      "folders": "{provider}: {count, plural, one {# Ordner} other {# Ordner}}",
+      "files": "{provider}: {count, plural, one {# Datei} other {# Dateien}}",
+      "channels": "{provider}: {count, plural, one {# Kanal} other {# Kanäle}}"
+    },
+    "verb": {
+      "send": "Senden",
+      "post": "Posten",
+      "reply": "Antworten",
+      "pay_bill": "Bezahlen",
+      "pay": "Bezahlen",
+      "submit_form": "Formular absenden",
+      "create_bill": "Rechnung erstellen",
+      "fill": "Formular ausfüllen",
+      "update_deal": "Deal aktualisieren",
+      "delete": "Löschen",
+      "share_public": "Öffentlich teilen",
+      "continue": "Workflow fortsetzen"
+    },
+    "toolWithApp": "{verb} ({app})",
+    "thePayee": "der Zahlungsempfänger",
+    "payTitle": "{payee} {amount} bezahlen",
+    "toolTarget": "{verb} → {target}",
+    "runLabel": {
+      "workflow": "Workflow-Lauf",
+      "task": "Aufgabe",
+      "chat": "Chat",
+      "request": "Anfrage"
+    },
+    "action": {
+      "org_create": "hat die Organisation erstellt",
+      "org_update": "hat Organisationseinstellungen geändert",
+      "org_invite": "hat Personen eingeladen",
+      "org_invite_accept": "ist beigetreten",
+      "org_invite_revoke": "hat eine Einladung widerrufen",
+      "org_member_update": "hat ein Mitglied geändert",
+      "org_member_offboard": "hat ein Mitglied offboarded",
+      "org_group_create": "hat eine Gruppe erstellt",
+      "org_group_update": "hat eine Gruppe umbenannt",
+      "org_group_delete": "hat eine Gruppe gelöscht",
+      "org_group_members": "hat Gruppenmitglieder geändert",
+      "org_domain_add": "hat eine Domain hinzugefügt",
+      "org_domain_verify": "hat eine Domain verifiziert",
+      "org_sso_update": "hat Single Sign-on geändert",
+      "org_sso_delete": "hat Single Sign-on ausgeschaltet",
+      "org_scim_token_rotate": "hat das SCIM-Token rotiert",
+      "org_scim_token_revoke": "hat das SCIM-Token widerrufen",
+      "org_billing_seats": "hat Plätze geändert",
+      "space_create": "hat einen Space erstellt",
+      "space_update": "hat einen Space geändert",
+      "space_members": "hat geändert, wer einen Space sehen kann",
+      "knowledge_source_create": "hat eine Quelle verbunden",
+      "knowledge_source_delete": "hat eine Quelle entfernt",
+      "knowledge_upload": "hat eine Datei hochgeladen",
+      "knowledge_document_delete": "hat eine Datei gelöscht",
+      "knowledge_search": "hat das Firmenwissen durchsucht",
+      "knowledge_answer": "hat eine Frage gestellt",
+      "knowledge_access_request": "hat Zugriff auf ein Dokument angefragt",
+      "knowledge_access_approve": "hat ein Dokument geteilt",
+      "knowledge_access_deny": "hat eine Zugriffsanfrage abgelehnt",
+      "knowledge_answer_verify": "hat eine Antwort geprüft",
+      "knowledge_memory_delete": "hat eine Erinnerung gelöscht",
+      "agent_create": "hat einen Kollegen erstellt",
+      "agent_update": "hat einen Kollegen geändert",
+      "agent_stage": "hat die Stufe eines Kollegen geändert",
+      "agent_stage_override": "hat einen Kollegen befördert (Override)",
+      "agent_retire": "hat einen Kollegen ausgemustert",
+      "agent_propose": "hat eine Aktion vorgeschlagen",
+      "agent_proposal_accept": "hat einen Vorschlag angenommen",
+      "agent_proposal_reject": "hat einen Vorschlag abgelehnt",
+      "agent_report": "hat an den Inhaber berichtet",
+      "agent_escalation": "hat an den Inhaber eskaliert",
+      "agent_budget_paused": "wurde bei Erreichen des Budgets pausiert",
+      "delegation_grant": "hat Tools delegiert",
+      "delegation_revoke": "hat eine Delegierung widerrufen",
+      "policy_update": "hat eine Richtlinie geändert",
+      "policy_deny": "wurde durch eine Richtlinie blockiert",
+      "policy_approve": "brauchte eine Freigabe",
+      "policy_propose": "hat vorgeschlagen (Beobachtungsmodus)",
+      "approval_request": "hat um Freigabe gebeten",
+      "approval_approve": "hat eine Anfrage freigegeben",
+      "approval_deny": "hat eine Anfrage abgelehnt",
+      "approval_expire": "Freigabe ist abgelaufen",
+      "approval_passkey_failed": "hat eine Passkey-Prüfung nicht bestanden",
+      "audit_export_create": "hat einen Audit-Export hinzugefügt",
+      "audit_export_delete": "hat einen Audit-Export entfernt",
+      "run_tainted": "hat externe Inhalte gelesen (Ausgehendes braucht Freigabe)",
+      "slack_install": "hat die Slack-App installiert",
+      "slack_uninstall": "hat die Slack-App entfernt",
+      "exposure_fix": "hat eine Überfreigabe behoben",
+      "exposure_ignore": "hat eine Überfreigabe ignoriert",
+      "exposure_scan": "hat einen Freigabe-Scan ausgeführt"
+    },
+    "audit": {
+      "aTeammate": "Ein Kollege",
+      "someone": "Jemand",
+      "killSwitch": "hat den Notausschalter benutzt ({what})",
+      "ran": "hat {what} ausgeführt",
+      "line": "{actor} {action}",
+      "lineDetail": "{actor} {action}: {detail}",
+      "lineFor": "{actor} {action} für {name}",
+      "lineDetailFor": "{actor} {action}: {detail} für {name}"
+    }
+  },
+  "graph": {
+    "type": {
+      "trigger": "Auslöser",
+      "fetch": "Abruf",
+      "agent": "Vixi",
+      "tool": "Aktion",
+      "approval": "Freigabe",
+      "condition": "Bedingung",
+      "transform": "Umwandlung",
+      "notify": "Benachrichtigung",
+      "swarm": "Team aus Helfern"
+    }
+  },
+  "inviteResult": {
+    "emailSent": "E-Mail gesendet",
+    "sendYourself": "Schick diesen Link selbst",
+    "note": "{count, plural, one {Wir konnten diese Einladung nicht per E-Mail senden. Sende den Link selbst; er funktioniert nur für diese Adresse.} other {Wir konnten diese Einladungen nicht per E-Mail senden. Sende die Links selbst; jeder funktioniert nur für seine Adresse.}}",
+    "copyLabel": "Einladungslink für {email}"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "mode": {
+    "manual": "Riskli her işlemden önce sorar.",
+    "smart": "Yalnızca bir şey gerçekten riskliyse sorar.",
+    "auto": "Hiç sormaz. İstisnaları aşağıdan siz seçersiniz."
+  },
+  "autoAll": "Aşağıdaki tüm işlemler sormadan yapılır, sonradan eklenenler dahil. Ödemeleri her zaman siz onaylarsınız.",
+  "undo": "Geri al",
+  "restored": "Geri yüklendi",
+  "searchSettings": "Ayarlarda ara",
+  "searchActivity": "Etkinlikte ara",
+  "planGift": "Ödenecek veya yönetilecek bir şey yok.",
+  "planIncluded": "Neler dahil"
+}

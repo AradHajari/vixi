@@ -1,0 +1,12 @@
+{
+  "remove": "Ta bort",
+  "removeTitle": "Ta bort {name}?",
+  "removeBody": "Den stoppas direkt. Parkoppla den igen för att använda den.",
+  "removed": "{name} borttagen",
+  "replaceIntro": "Eller ersätt en dator du inte längre använder:",
+  "replace": "Ersätt {name}",
+  "replaceTitle": "Ersätt {name}?",
+  "replaceBody": "{name} stoppas direkt. Parkoppla den igen för att använda den.",
+  "replaced": "{old} borttagen. {name} är ansluten.",
+  "limitWho": "{name} vill ansluta. Din plan har plats för {count, plural, one {# dator} other {# datorer}}."
+}

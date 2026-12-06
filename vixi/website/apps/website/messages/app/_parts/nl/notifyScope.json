@@ -1,0 +1,20 @@
+{
+  "turnOn": "Meldingen aanzetten",
+  "turnOff": "Meldingen uitzetten",
+  "failed": "Opslaan mislukt. Controleer je verbinding en probeer het opnieuw.",
+  "chat": {
+    "on": "Je krijgt meldingen over deze chat.",
+    "off": "Geen meldingen meer voor deze chat."
+  },
+  "workspace": {
+    "on": "Je krijgt meldingen over chats in deze werkruimte.",
+    "off": "Geen meldingen meer voor deze werkruimte."
+  },
+  "project": {
+    "on": "Je krijgt meldingen over chats in dit project.",
+    "off": "Geen meldingen meer voor dit project."
+  },
+  "projectTitle": "Meldingen",
+  "projectRow": "Meld het me",
+  "projectHint": "Als een chat in dit project klaar is of je nodig heeft."
+}

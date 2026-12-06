@@ -1,0 +1,208 @@
+{
+  "title": "Attività",
+  "lead": {
+    "open": "{count, plural, =0 {Niente in sospeso} one {# attività aperta} other {# attività aperte}}",
+    "withAi": "{count, plural, one {# attività aperta} other {# attività aperte}} · {ai, plural, one {# con Vixi o un agente} other {# con Vixi e i tuoi agenti}}"
+  },
+  "openTasks": "Apri Attività",
+  "loading": "Caricamento delle attività",
+  "loadError": "Impossibile caricare le tue attività.",
+  "retry": "Riprova",
+  "cancel": "Annulla",
+  "save": "Salva",
+  "allDone": "Tutto fatto per oggi",
+  "views": {
+    "label": "Vista",
+    "today": "Oggi",
+    "upcoming": "In arrivo",
+    "all": "Tutte",
+    "done": "Completate"
+  },
+  "lists": {
+    "label": "Liste",
+    "all": "Tutte le liste",
+    "options": "Opzioni della lista",
+    "new": "Nuova lista",
+    "newTitle": "Nuova lista",
+    "create": "Crea lista",
+    "rename": "Rinomina “{name}”",
+    "renameTitle": "Rinomina lista",
+    "name": "Nome della lista",
+    "namePlaceholder": "Ad esempio, Casa",
+    "taken": "Hai già una lista con questo nome.",
+    "makeDefault": "Rendila predefinita",
+    "defaultHint": "Le nuove attività vanno qui, a meno che tu non scelga un’altra lista.",
+    "isDefault": "Lista predefinita"
+  },
+  "add": {
+    "label": "Aggiungi un’attività",
+    "today": "Aggiungi un’attività per oggi",
+    "upcoming": "Aggiungi un’attività per domani o indica un giorno",
+    "all": "Aggiungi un’attività",
+    "elsewhere": "Aggiunta a {name}"
+  },
+  "sections": {
+    "overdue": "In ritardo",
+    "today": "Oggi",
+    "vixi": "Con Vixi e gli agenti",
+    "upcoming": "In arrivo",
+    "anytime": "Senza data",
+    "doneToday": "Completate oggi",
+    "doneYesterday": "Completate ieri",
+    "doneEarlier": "Prima"
+  },
+  "empty": {
+    "today": {
+      "title": "Niente per oggi",
+      "body": "Aggiungi un’attività qui sopra o chiedi a Vixi di organizzare la tua giornata."
+    },
+    "upcoming": {
+      "title": "Niente in arrivo",
+      "body": "Qui compaiono le attività con un giorno successivo a oggi."
+    },
+    "all": {
+      "title": "Nessuna attività aperta",
+      "body": "Aggiungine una qui sopra o dì a Vixi cosa c’è da fare."
+    },
+    "done": {
+      "title": "Ancora niente di completato",
+      "body": "Qui compaiono le attività che finisci."
+    },
+    "cleared": {
+      "title": "Tutto fatto per oggi",
+      "body": "{count, plural, one {# attività completata oggi.} other {# attività completate oggi.}}"
+    },
+    "inList": "Niente qui in “{list}”."
+  },
+  "day": {
+    "today": "Oggi",
+    "tomorrow": "Domani",
+    "yesterday": "Ieri",
+    "nextWeek": "Settimana prossima",
+    "pick": "Scegli una data…",
+    "none": "Nessun giorno"
+  },
+  "priority": {
+    "0": "Nessuna priorità",
+    "1": "Bassa",
+    "2": "Media",
+    "3": "Alta"
+  },
+  "repeat": {
+    "none": "Non si ripete",
+    "daily": "Ogni giorno",
+    "weekdays": "Ogni giorno feriale",
+    "weekly": "Ogni settimana",
+    "monthly": "Ogni mese",
+    "yearly": "Ogni anno",
+    "custom": "Ripetizione personalizzata"
+  },
+  "owner": {
+    "label": "Responsabile",
+    "me": "Io",
+    "vixi": "Vixi",
+    "vixiHint": "Vixi se ne occupa e ti dice com’è andata.",
+    "agent": "un agente",
+    "paused": "In pausa",
+    "newAgent": "Crea un agente"
+  },
+  "status": {
+    "queued": "In coda",
+    "running": "Al lavoro",
+    "needs_input": "Serve il tuo intervento",
+    "failed": "Non riuscita",
+    "done": "Completata",
+    "paused": "Agente in pausa",
+    "capped": "In attesa di domani",
+    "starts": "Inizia {day}"
+  },
+  "ai": {
+    "openChat": "Apri la chat",
+    "retry": "Riprova",
+    "takeBack": "Riprendila tu",
+    "markDone": "Segna come completata"
+  },
+  "check": "Segna “{title}” come completata",
+  "uncheck": "Segna “{title}” come non completata",
+  "carriedOver": "Dal giorno prima",
+  "notSaved": "Non salvata",
+  "completed": "“{title}” completata",
+  "steps": "{done}/{total}",
+  "schedule": "Pianifica “{title}”",
+  "scheduleShort": "Pianifica",
+  "delete": "Elimina “{title}”",
+  "edit": {
+    "open": "Modifica “{title}”",
+    "close": "Chiudi",
+    "title": "Titolo",
+    "notes": "Note",
+    "notesPlaceholder": "Aggiungi note",
+    "details": "Dettagli",
+    "day": "Giorno",
+    "noDay": "Nessun giorno",
+    "priority": "Priorità",
+    "repeat": "Ripeti",
+    "list": "Lista",
+    "owner": "Responsabile",
+    "subtasks": "Passaggi",
+    "subtaskTitle": "Passaggio",
+    "addSubtask": "Aggiungi un passaggio",
+    "remove": "Rimuovi",
+    "removeSubtask": "Rimuovi “{title}”",
+    "delete": "Elimina"
+  },
+  "suggest": {
+    "title": "Suggerito da Vixi",
+    "accept": "Accetta",
+    "dismiss": "Ignora",
+    "acceptAll": "Accetta tutto",
+    "acceptThis": "Accetta: {what}",
+    "dismissThis": "Ignora: {what}",
+    "showAll": "Mostra tutti e {count}",
+    "showFewer": "Mostra meno",
+    "what": {
+      "add": "Aggiungi “{title}”",
+      "update": "Modifica “{title}”",
+      "complete": "Segna “{title}” come completata",
+      "delete": "Elimina “{title}”"
+    },
+    "applied": {
+      "add": "“{title}” aggiunta",
+      "update": "“{title}” modificata",
+      "complete": "“{title}” segnata come completata",
+      "delete": "“{title}” eliminata"
+    },
+    "appliedAll": "{count, plural, one {# suggerimento applicato} other {# suggerimenti applicati}}",
+    "fact": {
+      "rename": "Rinomina in “{title}”",
+      "due": "Scade {day}",
+      "planned": "{day}",
+      "noDay": "Nessun giorno",
+      "priority": {
+        "0": "Nessuna priorità",
+        "1": "Priorità bassa",
+        "2": "Priorità media",
+        "3": "Priorità alta"
+      },
+      "owner": "Affidala a {name}",
+      "ownerMe": "Restituiscila a te",
+      "list": "Sposta in {name}",
+      "notes": "Aggiunge note"
+    }
+  },
+  "agent": {
+    "add": "Aggiungi un’attività per {name}",
+    "open": "Aperte",
+    "recent": "Completate di recente",
+    "empty": "{name} non ha ancora attività. Aggiungine una qui sopra."
+  },
+  "card": {
+    "deleted": "Eliminata",
+    "undo": "Annulla",
+    "undone": "Ripristinata",
+    "suggestions": "{count, plural, one {# suggerimento per le tue attività} other {# suggerimenti per le tue attività}}",
+    "suggestionsSub": "Non cambia niente finché non accetti.",
+    "handled": "Tutto a posto. Non c’è più niente da rivedere qui.",
+    "openTasks": "Apri Attività"
+  }
+}

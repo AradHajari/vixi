@@ -1,0 +1,82 @@
+{
+  "nav": "Agents de code",
+  "title": "Agents de code et abonnements",
+  "lead": "Choisissez les agents de code que Vixi peut utiliser, et avec quel abonnement. Vixi ne voit jamais vos mots de passe ni vos jetons de connexion.",
+  "loadError": "Impossible de rechercher vos agents de code. Vérifiez que votre ordinateur est allumé et connecté, puis réessayez.",
+  "empty": {
+    "title": "Aucun ordinateur connecté",
+    "body": "Connectez un ordinateur pour que Vixi trouve les agents de code qui y sont installés.",
+    "action": "Connecter un ordinateur"
+  },
+  "state": {
+    "working": "Fonctionne",
+    "unverified": "Pas encore testé",
+    "checking": "Test en cours…",
+    "failed": "Échec du test",
+    "needs_login": "Non connecté",
+    "missing": "Non installé",
+    "off": "Désactivé"
+  },
+  "via": {
+    "apiKey": "Clé API",
+    "plan": "Forfait {plan}",
+    "subscription": "Votre abonnement"
+  },
+  "foundOn": "sur {computer}",
+  "missing": "Introuvable sur votre ordinateur. Installez-le, puis rouvrez cet écran.",
+  "missingHint": "Introuvable sur votre ordinateur. Pour l’installer : {hint}",
+  "testOk": "Test réussi en {s} s",
+  "allow": "Autoriser Vixi à utiliser {agent}",
+  "connect": "Connecter",
+  "connecting": "En attente de votre connexion…",
+  "connectHint": "Ouvre la connexion propre à {agent} dans votre navigateur. Vixi ne voit jamais votre mot de passe ni votre jeton.",
+  "connectingHint": "Terminez la connexion à {agent} dans votre navigateur. Cet écran se met à jour tout seul.",
+  "connectHintTerminal": "Ouvre une fenêtre Terminal sur votre ordinateur pour vous connecter à {agent}. Vixi ne voit jamais votre mot de passe ni votre jeton.",
+  "connectingHintTerminal": "Terminez la connexion à {agent} dans la fenêtre Terminal. Cet écran se met à jour tout seul.",
+  "connectTimeout": "La connexion à {agent} n’a pas abouti. Appuyez sur Connecter pour réessayer.",
+  "connectFailed": "Impossible de démarrer la connexion à {agent}. Ouvrez {agent} une fois dans un terminal, connectez-vous, puis revenez ici et appuyez sur Tester.",
+  "useKey": "Utiliser plutôt une clé API",
+  "key": {
+    "label": "Clé API",
+    "placeholder": "Collez votre clé",
+    "save": "Vérifier et enregistrer",
+    "bad": "Cette clé n’a pas fonctionné. Vérifiez-la et collez-la à nouveau.",
+    "hint": "Conservée dans le Keychain de votre ordinateur et utilisée uniquement pour {agent}.",
+    "remove": "Supprimer la clé",
+    "saving": "Enregistrement…",
+    "verifying": "Vérification de votre clé…",
+    "desktopOnly": "Les clés API sont enregistrées sur votre ordinateur, pas dans le navigateur. Ouvrez l’app de bureau Vixi, allez dans Réglages > Agents de code et ajoutez-y votre clé {agent}.",
+    "openDesktop": "Ouvrir l’app de bureau Vixi",
+    "noDesktop": "L’app de bureau ne s’est pas ouverte.",
+    "download": "La télécharger"
+  },
+  "cancel": "Annuler",
+  "test": "Tester",
+  "testAgain": "Tester à nouveau",
+  "testing": "Envoi d’un tout petit message de test…",
+  "testFailed": "Le message de test n’a reçu aucune réponse. Vérifiez la connexion, puis appuyez de nouveau sur Tester.",
+  "usage": {
+    "title": "Utilisation",
+    "window5h": "Limite de 5 heures",
+    "window7d": "Limite hebdomadaire",
+    "windowOther": "Limite d’utilisation",
+    "used": "{pct} % utilisé",
+    "resets": "réinitialisation {when}",
+    "tokens": "{n} jetons",
+    "notReported": "{agent} ne communique pas son utilisation.",
+    "notReportedShort": "Non communiqué",
+    "counted": "Vixi a compté {n} jetons ce mois-ci.",
+    "session": "Aujourd’hui",
+    "week": "Cette semaine",
+    "month": "Ce mois-ci",
+    "byProject": "Par projet",
+    "synced": "Mis à jour {when}"
+  },
+  "project": {
+    "allow": "Autoriser {agent} dans ce projet",
+    "offInSettings": "Désactivé dans les réglages",
+    "notConnected": "Pas encore connecté",
+    "hint": "Un agent désactivé n’est jamais utilisé dans ce projet.",
+    "manage": "Configurer les agents"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "all": "Chat-Benachrichtigungen",
+  "allHint": "Für Chats, auf jedem Gerät mit aktivierten Benachrichtigungen. Ein Workspace, Projekt oder einzelner Chat kann das in seinem Menü ändern.",
+  "allHintOverrides": "Einige Workspaces, Projekte oder Chats haben eine eigene Einstellung, die Vorrang hat.",
+  "done": "Fertig",
+  "doneHint": "Ein Chat ist fertig oder wurde mit einem Fehler beendet.",
+  "question": "Fragen",
+  "questionHint": "Ein Chat hat eine Frage an dich.",
+  "approval": "Braucht dein OK",
+  "approvalHint": "Ein Chat wartet auf deine Erlaubnis, um weiterzumachen.",
+  "saveFailed": "Speichern fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut."
+}

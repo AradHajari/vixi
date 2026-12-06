@@ -1,0 +1,82 @@
+{
+  "nav": "Kodlama ajanları",
+  "title": "Kodlama ajanları ve abonelikler",
+  "lead": "Vixi’nin hangi kodlama ajanlarını ve hangi abonelikle kullanabileceğini seç. Vixi parolalarını veya oturum açma jetonlarını asla görmez.",
+  "loadError": "Kodlama ajanların aranamadı. Bilgisayarının açık ve bağlı olduğundan emin ol, sonra tekrar dene.",
+  "empty": {
+    "title": "Bağlı bilgisayar yok",
+    "body": "Vixi’nin üzerine kurulu kodlama ajanlarını bulabilmesi için bir bilgisayar bağla.",
+    "action": "Bilgisayar bağla"
+  },
+  "state": {
+    "working": "Çalışıyor",
+    "unverified": "Henüz denenmedi",
+    "checking": "Deneniyor…",
+    "failed": "Deneme başarısız",
+    "needs_login": "Bağlı değil",
+    "missing": "Kurulu değil",
+    "off": "Kapalı"
+  },
+  "via": {
+    "apiKey": "API anahtarı",
+    "plan": "{plan} planı",
+    "subscription": "Aboneliğin"
+  },
+  "foundOn": "{computer} üzerinde",
+  "missing": "Bilgisayarında bulunamadı. Kur, sonra bu ekranı yeniden aç.",
+  "missingHint": "Bilgisayarında bulunamadı. Kurmak için: {hint}",
+  "testOk": "Deneme {s} sn içinde başarılı oldu",
+  "allow": "Vixi {agent} kullanabilsin",
+  "connect": "Bağla",
+  "connecting": "Oturum açman bekleniyor…",
+  "connectHint": "Tarayıcında {agent} uygulamasının kendi oturum açma sayfasını açar. Vixi parolanı veya jetonunu asla görmez.",
+  "connectingHint": "Tarayıcında {agent} oturum açma işlemini tamamla. Bu ekran kendiliğinden güncellenir.",
+  "connectHintTerminal": "{agent} hesabında oturum açabilmeniz için bilgisayarınızda bir Terminal penceresi açar. Vixi parolanızı veya belirtecinizi asla görmez.",
+  "connectingHintTerminal": "{agent} oturum açma işlemini Terminal penceresinde tamamlayın. Bu ekran kendiliğinden güncellenir.",
+  "connectTimeout": "{agent} oturum açma işlemi tamamlanmadı. Tekrar denemek için Bağla’ya bas.",
+  "connectFailed": "{agent} oturum açma işlemi başlatılamadı. {agent} uygulamasını bir kez terminalde aç, orada oturum aç, sonra buraya dön ve Dene’ye bas.",
+  "useKey": "Bunun yerine API anahtarı kullan",
+  "key": {
+    "label": "API anahtarı",
+    "placeholder": "Anahtarını yapıştır",
+    "save": "Doğrula ve kaydet",
+    "bad": "Bu anahtar çalışmadı. Kontrol et ve yeniden yapıştır.",
+    "hint": "Bilgisayarının Keychain’inde saklanır ve yalnızca {agent} için kullanılır.",
+    "remove": "Anahtarı kaldır",
+    "saving": "Kaydediliyor…",
+    "verifying": "Anahtarınız doğrulanıyor…",
+    "desktopOnly": "API anahtarları tarayıcıda değil, bilgisayarınızda saklanır. Vixi masaüstü uygulamasını açın, Ayarlar > Kodlama ajanları bölümüne gidin ve {agent} anahtarınızı orada ekleyin.",
+    "openDesktop": "Vixi masaüstü uygulamasını aç",
+    "noDesktop": "Masaüstü uygulaması açılmadı.",
+    "download": "İndir"
+  },
+  "cancel": "Vazgeç",
+  "test": "Dene",
+  "testAgain": "Tekrar dene",
+  "testing": "Küçücük bir deneme mesajı gönderiliyor…",
+  "testFailed": "Deneme mesajına yanıt gelmedi. Oturum açmayı kontrol et, sonra tekrar Dene’ye bas.",
+  "usage": {
+    "title": "Kullanım",
+    "window5h": "5 saatlik sınır",
+    "window7d": "Haftalık sınır",
+    "windowOther": "Kullanım sınırı",
+    "used": "%{pct} kullanıldı",
+    "resets": "sıfırlanma: {when}",
+    "tokens": "{n} jeton",
+    "notReported": "{agent} kullanımını bildirmiyor.",
+    "notReportedShort": "Bildirilmedi",
+    "counted": "Vixi bu ay {n} jeton saydı.",
+    "session": "Bugün",
+    "week": "Bu hafta",
+    "month": "Bu ay",
+    "byProject": "Projeye göre",
+    "synced": "Güncellendi: {when}"
+  },
+  "project": {
+    "allow": "{agent} bu projede kullanılabilsin",
+    "offInSettings": "Ayarlar’da kapalı",
+    "notConnected": "Henüz bağlı değil",
+    "hint": "Kapalı bir ajan bu projede asla kullanılmaz.",
+    "manage": "Ajanları ayarla"
+  }
+}

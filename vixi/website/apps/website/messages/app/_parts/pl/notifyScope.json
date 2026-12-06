@@ -1,0 +1,20 @@
+{
+  "turnOn": "Włącz powiadomienia",
+  "turnOff": "Wyłącz powiadomienia",
+  "failed": "Nie udało się zapisać. Sprawdź połączenie i spróbuj ponownie.",
+  "chat": {
+    "on": "Dostaniesz powiadomienia o tym czacie.",
+    "off": "Koniec powiadomień o tym czacie."
+  },
+  "workspace": {
+    "on": "Dostaniesz powiadomienia o czatach w tej przestrzeni.",
+    "off": "Koniec powiadomień o tej przestrzeni."
+  },
+  "project": {
+    "on": "Dostaniesz powiadomienia o czatach w tym projekcie.",
+    "off": "Koniec powiadomień o tym projekcie."
+  },
+  "projectTitle": "Powiadomienia",
+  "projectRow": "Powiadamiaj mnie",
+  "projectHint": "Gdy czat w tym projekcie się zakończy lub będzie Cię potrzebował."
+}

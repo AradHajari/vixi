@@ -1,0 +1,16 @@
+{
+  "manage": "Siteleri yönet",
+  "title": "Kayıtlı site girişleri",
+  "description": "Vixi’nin sizin için giriş yapabildiği siteler ve her birine nasıl giriş yaptığınız.",
+  "close": "Kapat",
+  "add": "Site ekle",
+  "empty": "Henüz site yok. Bir tane ekleyin veya Vixi gerektiğinde bir girişi kaydetmeyi önersin.",
+  "methodPassword": "Parola",
+  "methodSocial": "{provider} ile giriş yapıldı",
+  "methodBrowser": "Tarayıcıda giriş yapıldı",
+  "signInAgain": "Yeniden giriş yap",
+  "signInAgainPrompt": "{site} sitesini tarayıcıda aç ve sayfayı bana devret, kendim giriş yapayım.",
+  "remove": "Kaldır",
+  "removeLabel": "{site} sitesini kaldır",
+  "removed": "{site} kaldırıldı"
+}

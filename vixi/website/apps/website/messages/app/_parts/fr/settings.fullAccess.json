@@ -1,0 +1,6 @@
+{
+  "title": "Accès total",
+  "label": "Accès total à cet ordinateur",
+  "hint": "Vixi ne travaille que dans les dossiers que vous autorisez. Activez pour que Vixi exécute n'importe quelle commande et accède à tout fichier auquel vous accédez, y compris votre trousseau et vos clés SSH.",
+  "onHint": "Activé. Vixi peut exécuter n'importe quelle commande et accéder à tout fichier de cet ordinateur. Désactivez pour le limiter aux dossiers autorisés."
+}

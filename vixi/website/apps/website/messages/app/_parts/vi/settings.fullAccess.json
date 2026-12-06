@@ -1,0 +1,6 @@
+{
+  "title": "Toàn quyền truy cập",
+  "label": "Toàn quyền truy cập máy tính này",
+  "hint": "Vixi chỉ làm việc trong các thư mục bạn cho phép. Bật để Vixi chạy mọi lệnh và truy cập mọi tệp bạn có thể truy cập, gồm cả chuỗi khóa và khóa SSH.",
+  "onHint": "Đang bật. Vixi có thể chạy mọi lệnh và truy cập mọi tệp trên máy tính này. Tắt để giới hạn trong các thư mục được phép."
+}

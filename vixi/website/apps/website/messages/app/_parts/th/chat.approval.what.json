@@ -1,0 +1,18 @@
+{
+  "deleteAt": "ลบ {target}",
+  "delete": "ลบไฟล์",
+  "discardChanges": "ทิ้งการเปลี่ยนแปลงที่ยังไม่บันทึก",
+  "forcePush": "เขียนทับประวัติระยะไกล (force push)",
+  "deleteBranch": "ลบ branch ของ git",
+  "dropData": "ลบข้อมูลในฐานข้อมูล",
+  "eraseDisk": "ล้างดิสก์",
+  "install": "ติดตั้ง {target}",
+  "uninstall": "ถอนการติดตั้งซอฟต์แวร์",
+  "upload": "อัปโหลดไปที่ {target}",
+  "runRemoteScript": "เรียกใช้สคริปต์จากอินเทอร์เน็ต",
+  "stopProcess": "หยุดโปรแกรมหรือบริการที่ทำงานอยู่",
+  "changePermissions": "เปลี่ยนสิทธิ์ของไฟล์",
+  "changeSystemFile": "เปลี่ยนไฟล์ระบบหรือไฟล์ลงชื่อเข้าใช้",
+  "sendAsYou": "ส่งข้อความในนามของคุณ",
+  "changeInstructions": "แก้ไข {target}"
+}

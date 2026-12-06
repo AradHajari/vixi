@@ -1,0 +1,16 @@
+{
+  "manage": "Zarządzaj witrynami",
+  "title": "Zapisane logowania",
+  "description": "Witryny, w których Vixi może logować się za Ciebie, i sposób logowania do każdej z nich.",
+  "close": "Zamknij",
+  "add": "Dodaj witrynę",
+  "empty": "Brak witryn. Dodaj jedną albo Vixi zaproponuje zapisanie logowania, gdy będzie potrzebne.",
+  "methodPassword": "Hasło",
+  "methodSocial": "Zalogowano przez {provider}",
+  "methodBrowser": "Zalogowano w przeglądarce",
+  "signInAgain": "Zaloguj ponownie",
+  "signInAgainPrompt": "Otwórz {site} w przeglądarce i przekaż mi stronę, żebym zalogował się sam.",
+  "remove": "Usuń",
+  "removeLabel": "Usuń {site}",
+  "removed": "Usunięto {site}"
+}

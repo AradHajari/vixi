@@ -1,0 +1,20 @@
+{
+  "one": "Du bist eingeladen, {name} beizutreten.",
+  "oneFrom": "{teacher} hat dich eingeladen, {name} beizutreten.",
+  "many": "{count, plural, one {Du hast # Klasseneinladung.} other {Du hast # Klasseneinladungen.}}",
+  "review": "Ansehen",
+  "title": "{name} beitreten?",
+  "descStudent": "Du bist als Schüler eingeladen.",
+  "descTa": "Du bist als Assistenzlehrkraft eingeladen.",
+  "descStudentFrom": "{teacher} hat dich als Schüler eingeladen.",
+  "descTaFrom": "{teacher} hat dich als Assistenzlehrkraft eingeladen.",
+  "seeWork": "Deine Lehrkraft sieht die Arbeiten, die du in dieser Klasse abgibst.",
+  "rules": "In dieser Klasse folgt Vixi den Lerneinstellungen deiner Lehrkraft.",
+  "private": "Deine eigenen Chats und dein persönliches Lernen bleiben privat.",
+  "declineHelp": "Wenn du ablehnst, trittst du nicht bei. Deine Lehrkraft kann dich erneut einladen.",
+  "more": "{count, plural, one {# weitere Einladung wartet.} other {# weitere Einladungen warten.}}",
+  "accept": "Klasse beitreten",
+  "decline": "Ablehnen",
+  "joined": "Du bist {name} beigetreten",
+  "declined": "Du hast die Einladung zu {name} abgelehnt"
+}

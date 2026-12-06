@@ -1,0 +1,11 @@
+{
+  "previews": "Dölj meddelandetext på låsskärmen",
+  "previewsHint": "Notiser säger bara att en chatt är klar eller behöver dig, inte vad den säger.",
+  "mute": "Stäng av ljudet på den här enheten",
+  "muteHint": "Den här enheten får inga notiser. Dina andra enheter får det.",
+  "quiet": "Tysta timmar",
+  "quietHint": "Inget ljud under de här timmarna. Godkännanden, frågor och säkerhetsvarningar hörs ändå.",
+  "from": "Från",
+  "to": "Till",
+  "saveFailed": "Kunde inte spara. Kontrollera anslutningen och försök igen."
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Ten komputer",
+  "runHere": "Uruchamiaj Vixi na tym komputerze",
+  "hint": "Gdy ten komputer jest włączony, Vixi pracuje tutaj zamiast w chmurze. Gdy przejdzie w uśpienie, chmura kontynuuje od miejsca, w którym skończył.",
+  "state": {
+    "off": "Wyłączone. Vixi działa w chmurze.",
+    "preparing": "Przygotowywanie…",
+    "claiming": "Przenoszenie Vixi na ten komputer…",
+    "starting": "Przenoszenie Vixi na ten komputer…",
+    "running": "Działa na tym komputerze.",
+    "waiting": "Vixi kończy coś w chmurze. Potem przeniesie się tutaj.",
+    "stopping": "Przenoszenie Vixi z powrotem do chmury…",
+    "error": "Na razie w chmurze ({detail}).",
+    "unavailable": "Uruchom pomocnika Vixi AI na tym komputerze, aby z tego korzystać.",
+    "standby": "Inny z Twoich komputerów uruchamia Vixi. Ten pomaga, uruchamiając pomocników."
+  },
+  "prefer": "Preferuj ten komputer",
+  "preferHint": "Gdy włączonych jest kilka Twoich komputerów, Vixi działa na tym."
+}

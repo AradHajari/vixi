@@ -1,0 +1,20 @@
+{
+  "one": "You're invited to join {name}.",
+  "oneFrom": "{teacher} invited you to join {name}.",
+  "many": "{count, plural, one {You have # class invite.} other {You have # class invites.}}",
+  "review": "Review",
+  "title": "Join {name}?",
+  "descStudent": "You're invited as a student.",
+  "descTa": "You're invited as a teaching assistant.",
+  "descStudentFrom": "{teacher} invited you as a student.",
+  "descTaFrom": "{teacher} invited you as a teaching assistant.",
+  "seeWork": "Your teacher sees the work you hand in for this class.",
+  "rules": "In this class, Vixi follows your teacher's study settings.",
+  "private": "Your own chats and personal study stay private.",
+  "declineHelp": "If you decline, you won't join. Your teacher can invite you again.",
+  "more": "{count, plural, one {# more invite is waiting.} other {# more invites are waiting.}}",
+  "accept": "Join class",
+  "decline": "Decline",
+  "joined": "You joined {name}",
+  "declined": "You declined the invite to {name}"
+}

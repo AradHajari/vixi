@@ -1,0 +1,16 @@
+{
+  "running": "{count, plural, one {משימה אחת ברקע} other {# משימות ברקע}}",
+  "listLabel": "פועל ברקע",
+  "unnamed": "משימת רקע",
+  "stop": "עצירה",
+  "stopTitle": "עצירת המשימה",
+  "stopping": "עוצר…",
+  "stopFailed": "לא הצלחנו לעצור. נסו שוב.",
+  "finished": "{count, plural, one {משימה אחת הסתיימה ברקע} other {# משימות הסתיימו ברקע}}",
+  "ok": "הסתיים",
+  "failed": "נכשל (קוד יציאה {code})",
+  "stopped": "נעצר",
+  "stoppedByYou": "נעצר על ידך",
+  "stoppedByVixi": "נעצר על ידי Vixi",
+  "onComputer": "במחשב שלך"
+}

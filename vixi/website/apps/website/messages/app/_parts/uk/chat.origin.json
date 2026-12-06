@@ -1,0 +1,19 @@
+{
+  "cloud": "Хмара Vixi",
+  "computer": "Комп’ютер",
+  "runsOn": "Працює на {name}",
+  "online": "У мережі",
+  "offline": "Не в мережі",
+  "running": "Виконується",
+  "runningOn": "Виконується на {name}",
+  "stop": "Зупинити",
+  "busyElsewhere": "Цей чат уже виконується на {name}. Стежимо за ним тут.",
+  "fromDevice": "З пристрою {name}",
+  "fromThisDevice": "З цього пристрою",
+  "fromRemovedDevice": "З видаленого пристрою",
+  "fromRemovedNamed": "З пристрою {name} (видалено)",
+  "removedName": "{name} (видалено)",
+  "removedHint": "Виконувалося на пристрої {name}, який видалено з ваших пристроїв",
+  "removedNotice": "Пристрій {name} видалено з ваших пристроїв, тож Vixi більше не може використовувати його в цьому чаті.",
+  "chooseComputer": "Вибрати комп’ютер"
+}

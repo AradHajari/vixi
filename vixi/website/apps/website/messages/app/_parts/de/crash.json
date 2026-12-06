@@ -1,0 +1,17 @@
+{
+  "titleScreen": "Auf diesem Bildschirm ist etwas schiefgelaufen",
+  "titleApp": "Etwas ist schiefgelaufen",
+  "bodyScreen": "Der Rest von Vixi AI funktioniert weiter. Versuche es noch einmal oder melde es, damit wir es beheben.",
+  "bodyApp": "Vixi AI hatte ein Problem. Versuche es noch einmal oder melde es, damit wir es beheben.",
+  "retry": "Erneut versuchen",
+  "reload": "Vixi AI neu laden",
+  "retryFailed": "Das hat nicht geholfen. Vixi AI neu zu laden hilft meistens.",
+  "report": "Melden",
+  "sending": "Wird gesendet…",
+  "sent": "Danke. Die Meldung ist angekommen.",
+  "sendFailed": "Die Meldung konnte nicht gesendet werden. Kopiere die Details oder schick sie uns per E-Mail.",
+  "copy": "Details kopieren",
+  "copied": "Kopiert",
+  "email": "Per E-Mail senden",
+  "details": "Fehlerdetails"
+}

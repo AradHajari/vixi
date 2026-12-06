@@ -1,0 +1,14 @@
+{
+  "mode": {
+    "manual": "Vraagt eerst bij alles wat riskant is.",
+    "smart": "Vraagt alleen als iets echt riskant is.",
+    "auto": "Vraagt nooit. De uitzonderingen kies je hieronder."
+  },
+  "autoAll": "Alle acties hieronder zonder te vragen, ook later toegevoegde. Betalingen keur jij altijd zelf goed.",
+  "undo": "Ongedaan maken",
+  "restored": "Hersteld",
+  "searchSettings": "Zoek in instellingen",
+  "searchActivity": "Zoek in activiteit",
+  "planGift": "Niets te betalen of te beheren.",
+  "planIncluded": "Wat je krijgt"
+}

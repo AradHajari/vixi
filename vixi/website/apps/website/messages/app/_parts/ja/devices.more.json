@@ -1,0 +1,11 @@
+{
+  "activeNow": "今",
+  "online": "オンライン",
+  "offline": "オフライン",
+  "offlineSeen": "オフライン · 最終確認 {when}",
+  "renameTaken": "ほかのデバイスがすでに {name} という名前です。別の名前を選んでください。",
+  "everywhereConfirm": "このデバイスを含むすべてのデバイスで Vixi AI からサインアウトしますか？コンピュータとブラウザ拡張機能も停止し、もう一度ペアリングが必要になります。",
+  "rowMetaNew": "{platform} · 追加 {added}",
+  "loadFailed": "今はデバイスを読み込めません。",
+  "tryAgain": "もう一度試す"
+}

@@ -1,0 +1,4 @@
+{
+  "toggle": "{count, plural, other {# 个较早的登录}}",
+  "detail": "30 天未使用，仍处于登录状态。"
+}

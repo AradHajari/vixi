@@ -1,0 +1,19 @@
+{
+  "cloud": "Chmura Vixi",
+  "computer": "Komputer",
+  "runsOn": "Działa na {name}",
+  "online": "Online",
+  "offline": "Offline",
+  "running": "W toku",
+  "runningOn": "W toku na {name}",
+  "stop": "Zatrzymaj",
+  "busyElsewhere": "Ten czat już działa na {name}. Śledzę go tutaj.",
+  "fromDevice": "Z urządzenia {name}",
+  "fromThisDevice": "Z tego urządzenia",
+  "fromRemovedDevice": "Z usuniętego urządzenia",
+  "fromRemovedNamed": "Z urządzenia {name} (usunięte)",
+  "removedName": "{name} (usunięte)",
+  "removedHint": "Działało na urządzeniu {name}, które usunięto z Twoich urządzeń",
+  "removedNotice": "Urządzenie {name} zostało usunięte z Twoich urządzeń, więc Vixi nie może już go używać w tym czacie.",
+  "chooseComputer": "Wybierz komputer"
+}

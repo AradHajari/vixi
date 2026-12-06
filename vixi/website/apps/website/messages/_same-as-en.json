@@ -1,0 +1,1447 @@
+{
+  "_about": "Keys whose English text is correct in other locales too (example data, code, enum-like demo values). Glob keys: * = one segment, ** = any depth. Value: \"*\" = every locale, or a list of locales. Each entry needs a reason. Read by scripts/i18n-check.mjs (docs/brand/I18N.md).",
+  "keys": {
+    "app.computers.accessibility": {
+      "locales": [
+        "fa"
+      ],
+      "why": "macOS has no UI in this language, so System Settings shows the English pane name"
+    },
+    "app.computers.screenRecording": {
+      "locales": [
+        "fa"
+      ],
+      "why": "macOS has no UI in this language, so System Settings shows the English pane name"
+    },
+    "app.learn.chat.suggestions.teacherClassroom.label": {
+      "locales": "*",
+      "why": "product name (Google Classroom)"
+    },
+    "app.learn.plan.calendar.outlook": {
+      "locales": [
+        "fa",
+        "hi"
+      ],
+      "why": "Outlook stays English like Google Calendar in this locale (glossary)"
+    },
+    "app.lib.proto.connections.google.unlocks.2": {
+      "locales": [
+        "ar",
+        "fa",
+        "he",
+        "hi"
+      ],
+      "why": "glossary googleDrive: Drive stays English in this locale"
+    },
+    "app.lib.proto.method.*": {
+      "locales": "*",
+      "why": "payment brand names (Apple Pay, Google Pay, Link)"
+    },
+    "app.payments.addMethod.cards.*.label": {
+      "locales": "*",
+      "why": "card brand and number in example data"
+    },
+    "app.work.admin.audit.exports.fields.datadog.apiKey": {
+      "locales": [
+        "fa",
+        "th"
+      ],
+      "why": "technical field label as the provider's console shows it"
+    },
+    "app.work.admin.audit.exports.fields.datadog.site": {
+      "locales": [
+        "fa"
+      ],
+      "why": "technical field label as the provider's console shows it"
+    },
+    "app.work.admin.audit.exports.fields.s3.accessKeyId": {
+      "locales": [
+        "fa",
+        "he",
+        "th"
+      ],
+      "why": "technical field label as the provider's console shows it"
+    },
+    "app.work.admin.audit.exports.fields.s3.bucket": {
+      "locales": [
+        "fa",
+        "he",
+        "th"
+      ],
+      "why": "technical field label as the provider's console shows it"
+    },
+    "app.work.admin.audit.exports.fields.s3.endpoint": {
+      "locales": [
+        "fa",
+        "he",
+        "th",
+        "uk"
+      ],
+      "why": "technical field label as the provider's console shows it"
+    },
+    "app.work.admin.audit.exports.fields.s3.prefix": {
+      "locales": [
+        "fa"
+      ],
+      "why": "technical field label as the provider's console shows it"
+    },
+    "app.work.admin.audit.exports.fields.s3.region": {
+      "locales": [
+        "fa"
+      ],
+      "why": "technical field label as the provider's console shows it"
+    },
+    "app.work.admin.audit.exports.fields.s3.secretAccessKey": {
+      "locales": [
+        "fa",
+        "he",
+        "th"
+      ],
+      "why": "technical field label as the provider's console shows it"
+    },
+    "app.work.admin.audit.exports.fields.splunk.index": {
+      "locales": [
+        "fa",
+        "he",
+        "th"
+      ],
+      "why": "technical field label as the provider's console shows it"
+    },
+    "app.work.admin.audit.exports.fields.splunk.token": {
+      "locales": [
+        "fa",
+        "th"
+      ],
+      "why": "technical field label as the provider's console shows it"
+    },
+    "app.work.admin.audit.exports.kinds.*": {
+      "locales": "*",
+      "why": "product names (Splunk HEC, Datadog, Webhook)"
+    },
+    "app.work.admin.audit.exports.kinds.datadog": {
+      "locales": [
+        "ar",
+        "fa",
+        "he",
+        "hi",
+        "ja",
+        "ko",
+        "ru",
+        "th",
+        "uk",
+        "zh-CN",
+        "zh-TW"
+      ],
+      "why": "technical field label as the provider's console shows it"
+    },
+    "app.work.admin.audit.exports.kinds.splunk": {
+      "locales": [
+        "ar",
+        "fa",
+        "he",
+        "hi",
+        "ja",
+        "ko",
+        "ru",
+        "th",
+        "uk",
+        "zh-CN",
+        "zh-TW"
+      ],
+      "why": "technical field label as the provider's console shows it"
+    },
+    "app.work.admin.audit.exports.kinds.webhook": {
+      "locales": [
+        "ar",
+        "fa",
+        "he",
+        "ja",
+        "zh-CN",
+        "zh-TW"
+      ],
+      "why": "technical field label as the provider's console shows it"
+    },
+    "app.work.admin.audit.exports.labels.datadog": {
+      "locales": [
+        "th"
+      ],
+      "why": "technical field label as the provider's console shows it"
+    },
+    "app.work.admin.audit.exports.labels.s3": {
+      "locales": [
+        "th"
+      ],
+      "why": "technical field label as the provider's console shows it"
+    },
+    "app.work.admin.audit.exports.labels.splunk": {
+      "locales": [
+        "ar",
+        "fa",
+        "he",
+        "hi",
+        "ja",
+        "ko",
+        "ru",
+        "th",
+        "uk",
+        "zh-CN",
+        "zh-TW"
+      ],
+      "why": "technical field label as the provider's console shows it"
+    },
+    "app.work.admin.audit.exports.labels.webhook": {
+      "locales": [
+        "ar",
+        "fa",
+        "he",
+        "ja",
+        "zh-CN",
+        "zh-TW"
+      ],
+      "why": "technical field label as the provider's console shows it"
+    },
+    "app.work.admin.sso.oidc.clientId": {
+      "locales": [
+        "fa",
+        "he",
+        "ru",
+        "th",
+        "uk"
+      ],
+      "why": "technical field label as the provider's console shows it"
+    },
+    "app.work.admin.sso.oidc.clientSecret": {
+      "locales": [
+        "fa",
+        "he",
+        "ru",
+        "th",
+        "uk"
+      ],
+      "why": "technical field label as the provider's console shows it"
+    },
+    "app.work.admin.sso.oidc.issuer": {
+      "locales": [
+        "th"
+      ],
+      "why": "technical field label as the provider's console shows it"
+    },
+    "app.work.admin.sso.paste.entity": {
+      "locales": [
+        "fa",
+        "he",
+        "th"
+      ],
+      "why": "technical field label as the provider's console shows it"
+    },
+    "app.work.admin.sso.paste.entityCopy": {
+      "locales": [
+        "fa",
+        "th"
+      ],
+      "why": "technical field label as the provider's console shows it"
+    },
+    "app.work.admin.sso.paste.redirect": {
+      "locales": [
+        "th"
+      ],
+      "why": "technical field label as the provider's console shows it"
+    },
+    "app.work.admin.sso.paste.redirectCopy": {
+      "locales": [
+        "th"
+      ],
+      "why": "technical field label as the provider's console shows it"
+    },
+    "app.work.admin.sso.scim.baseUrl": {
+      "locales": [
+        "th"
+      ],
+      "why": "technical field label as the provider's console shows it"
+    },
+    "app.work.admin.sso.scim.bearer": {
+      "locales": [
+        "fa",
+        "th"
+      ],
+      "why": "technical field label as the provider's console shows it"
+    },
+    "app.work.onboarding.create.namePlaceholder": {
+      "locales": "*",
+      "why": "company name in example data"
+    },
+    "app.work.onboarding.domain.step1Sub": {
+      "locales": "*",
+      "why": "domain registrar names"
+    },
+    "app.work.org.sections.gchat": {
+      "locales": "*",
+      "why": "product name (Google Chat)"
+    },
+    "app.work.workflows.detail.webhookUrl": {
+      "locales": [
+        "ja"
+      ],
+      "why": "technical field label as the provider's console shows it"
+    },
+    "app.workspace.activity.categories.web": {
+      "locales": [
+        "ja",
+        "ru"
+      ],
+      "why": "loanword used as is in this locale (Web, Webhook)"
+    },
+    "auth.form.namePlaceholder": {
+      "locales": "*",
+      "why": "example name"
+    },
+    "auth.work.plans.*": {
+      "locales": "*",
+      "why": "plan name (as billing shows it)"
+    },
+    "brandPage.logo.maskable": {
+      "locales": "*",
+      "why": "asset name (maskable icon size)"
+    },
+    "brandPage.poses.branch": {
+      "locales": [
+        "th"
+      ],
+      "why": "type/pose spec label in the brand page"
+    },
+    "brandPage.type.display.eyebrow": {
+      "locales": [
+        "th"
+      ],
+      "why": "type/pose spec label in the brand page"
+    },
+    "brandPage.type.text.mono": {
+      "locales": "*",
+      "why": "font stack"
+    },
+    "brandPage.type.text.spec": {
+      "locales": "*",
+      "why": "font weights (type spec)"
+    },
+    "demos.code.kind.pr": {
+      "locales": [
+        "fa",
+        "he",
+        "ru",
+        "th",
+        "uk",
+        "zh-TW"
+      ],
+      "why": "glossary pullRequest: English where the local GitHub UI is"
+    },
+    "demos.code.merge.allow": {
+      "locales": [
+        "th"
+      ],
+      "why": "git/GitHub term as the local GitHub UI shows it"
+    },
+    "demos.code.row.pr": {
+      "locales": [
+        "fa",
+        "he",
+        "ru",
+        "th",
+        "uk",
+        "zh-TW"
+      ],
+      "why": "glossary pullRequest: English where the local GitHub UI is"
+    },
+    "demos.code.slack.cardTitle": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.code.slack.channel": {
+      "locales": "*",
+      "why": "Slack channel name"
+    },
+    "demos.code.slack.cheer": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.code.slack.dana": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.code.slack.devCardTitle": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.code.slack.devChannel": {
+      "locales": "*",
+      "why": "Slack channel name"
+    },
+    "demos.code.slack.marcus": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.code.slack.sam": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.code.slack.thumbPriya": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.code.stage.pr": {
+      "locales": [
+        "fa",
+        "he",
+        "ru",
+        "th",
+        "uk",
+        "zh-TW"
+      ],
+      "why": "glossary pullRequest: English where the local GitHub UI is"
+    },
+    "demos.code.stat.diff": {
+      "locales": [
+        "he",
+        "th"
+      ],
+      "why": "git/GitHub term as the local GitHub UI shows it"
+    },
+    "demos.edu.grading.students.*": {
+      "locales": "*",
+      "why": "student names in example data"
+    },
+    "demos.eduPlay.cards.title": {
+      "locales": "*",
+      "why": "course code"
+    },
+    "demos.eduPlay.lms.names.*": {
+      "locales": "*",
+      "why": "student names in example data"
+    },
+    "demos.eduPlay.match.title": {
+      "locales": "*",
+      "why": "course code"
+    },
+    "demos.eduPlay.plan.classes.*": {
+      "locales": "*",
+      "why": "course code in example data"
+    },
+    "demos.eduPlay.plan.title": {
+      "locales": "*",
+      "why": "course code"
+    },
+    "demos.eduPlay.review.student": {
+      "locales": "*",
+      "why": "student name"
+    },
+    "demos.r6.*.*.chat.msgs.*.0": {
+      "locales": "*",
+      "why": "people's names in example data"
+    },
+    "demos.r6.*.*.mem.rows.*.0": {
+      "locales": "*",
+      "why": "icon id, not copy"
+    },
+    "demos.r6.*.*.requests.rows.*.0": {
+      "locales": "*",
+      "why": "people's names in example data"
+    },
+    "demos.r6.email.a.approval.alex": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.r6.email.a.compose.alexTo": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.r6.email.a.rows.0.f": {
+      "locales": "*",
+      "why": "person's name"
+    },
+    "demos.r6.email.a.rows.1.f": {
+      "locales": "*",
+      "why": "newsletter name"
+    },
+    "demos.r6.email.a.rows.4.f": {
+      "locales": "*",
+      "why": "person's name"
+    },
+    "demos.r6.email.b.approval.toValue": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.r6.email.b.compose.to": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.r6.email.b.mail.list.*.f": {
+      "locales": "*",
+      "why": "sender names in example data"
+    },
+    "demos.r6.email.b.places.list.*.t": {
+      "locales": "*",
+      "why": "business names in example data"
+    },
+    "demos.r6.email.b.reel.kicker": {
+      "locales": "*",
+      "why": "business name"
+    },
+    "demos.r6.email.b.rows.*.*": {
+      "locales": "*",
+      "why": "business and people names in example data"
+    },
+    "demos.r6.email.c.approval.lena": {
+      "locales": "*",
+      "why": "business name"
+    },
+    "demos.r6.email.c.approval.omar": {
+      "locales": "*",
+      "why": "business name"
+    },
+    "demos.r6.email.c.compose.lenaTo": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.r6.email.c.compose.omarTo": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.r6.email.c.inv.rows.*.0": {
+      "locales": "*",
+      "why": "client names in example data"
+    },
+    "demos.r6.email.c.mail.list.*.f": {
+      "locales": "*",
+      "why": "sender names in example data"
+    },
+    "demos.r6.payments.*.cancel.rows.*.0": {
+      "locales": "*",
+      "why": "subscription service names in example data"
+    },
+    "demos.r6.payments.*.subs.rows.*.0": {
+      "locales": "*",
+      "why": "subscription service names in example data"
+    },
+    "demos.r6.payments.c.chat.sub": {
+      "locales": "*",
+      "why": "names in example data"
+    },
+    "demos.r6.payments.c.mem.rows.0.2": {
+      "locales": "*",
+      "why": "names in example data"
+    },
+    "demos.r6.payments.c.receipt.venue": {
+      "locales": "*",
+      "why": "restaurant name"
+    },
+    "demos.r6.payments.c.sheet.lines.0.1": {
+      "locales": "*",
+      "why": "restaurant name"
+    },
+    "demos.r6.shopping.a.behind.title": {
+      "locales": "*",
+      "why": "store name"
+    },
+    "demos.r6.shopping.a.guests.rows.*.0": {
+      "locales": "*",
+      "why": "people's names in example data"
+    },
+    "demos.r6.shopping.b.behind.title": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.r6.shopping.b.dash.title": {
+      "locales": "*",
+      "why": "business name"
+    },
+    "demos.r6.shopping.b.mem.rows.0.2": {
+      "locales": "*",
+      "why": "store name"
+    },
+    "demos.r6.shopping.b.ops.channel": {
+      "locales": "*",
+      "why": "Slack channel name"
+    },
+    "demos.r6.shopping.b.ops.sub": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.r6.shopping.b.quote.from": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.r6.shopping.b.quote.rows.*.0": {
+      "locales": "*",
+      "why": "product (scent) names in example data"
+    },
+    "demos.r6.shopping.b.sheet.lines.0.1": {
+      "locales": "*",
+      "why": "store name"
+    },
+    "demos.r6.shopping.b.stock.rows.*.0": {
+      "locales": "*",
+      "why": "product (scent) names in example data"
+    },
+    "demos.r6.shopping.c.draft.name": {
+      "locales": "*",
+      "why": "person's name"
+    },
+    "demos.r6.shopping.c.draft.scent": {
+      "locales": "*",
+      "why": "product (scent) name"
+    },
+    "demos.r6.shopping.c.draft.sign": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.r6.shopping.c.mem.rows.1.2": {
+      "locales": "*",
+      "why": "names in example data"
+    },
+    "demos.r6.slack.a.approval.whoValue": {
+      "locales": "*",
+      "why": "names in example data"
+    },
+    "demos.r6.slack.a.msgs.dana": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.r6.slack.a.msgs.priya": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.r6.slack.a.msgs.sam": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.r6.slack.a.trails.list.1.t": {
+      "locales": "*",
+      "why": "place name"
+    },
+    "demos.r6.slack.a.trails.list.2.t": {
+      "locales": "*",
+      "why": "place name"
+    },
+    "demos.r6.slack.b.cal.booked": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.r6.slack.b.mem.source": {
+      "locales": "*",
+      "why": "Slack channel name"
+    },
+    "demos.r6.slack.b.places.list.*.t": {
+      "locales": "*",
+      "why": "business names in example data"
+    },
+    "demos.r6.slack.b.slack.ada": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.r6.slack.b.slack.maya": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.r6.slack.b.slack.priya": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.r6.slack.c.drive.files.0.t": {
+      "locales": "*",
+      "why": "file name"
+    },
+    "demos.r6.slack.c.drive.title": {
+      "locales": [
+        "ar",
+        "fa",
+        "he",
+        "hi"
+      ],
+      "why": "glossary googleDrive: Drive stays English in this locale"
+    },
+    "demos.r6.slack.c.extra": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.r6.slack.c.msgs.dana": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.r6.slack.c.msgs.marta": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.r6.slack.c.msgs.sam": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.r6.slack.c.slack.thread": {
+      "locales": "*",
+      "why": "Slack channel name"
+    },
+    "demos.reel2.code.appr.kind": {
+      "locales": [
+        "fa",
+        "he",
+        "ru",
+        "th",
+        "uk",
+        "zh-TW"
+      ],
+      "why": "glossary pullRequest: English where the local GitHub UI is"
+    },
+    "demos.reel2.code.res.diff": {
+      "locales": [
+        "fa",
+        "he",
+        "th",
+        "zh-CN",
+        "zh-TW"
+      ],
+      "why": "git/GitHub term as the local GitHub UI shows it"
+    },
+    "demos.reel2.hangout.res.people.*": {
+      "locales": "*",
+      "why": "people's names in example data"
+    },
+    "demos.reel2.shop.label": {
+      "locales": "*",
+      "why": "plan name (as billing shows it)"
+    },
+    "demos.scenarios.calendar.b.theo": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.scenarios.calendar.c.approval.slackLabel": {
+      "locales": "*",
+      "why": "Slack channel name"
+    },
+    "demos.scenarios.code.b.approval.branch": {
+      "locales": [
+        "th"
+      ],
+      "why": "git/GitHub term as the local GitHub UI shows it"
+    },
+    "demos.scenarios.code.b.reel.kicker": {
+      "locales": [
+        "ru",
+        "th",
+        "uk",
+        "zh-TW"
+      ],
+      "why": "glossary pullRequest: English where the local GitHub UI is"
+    },
+    "demos.scenarios.code.b2.approval.branch": {
+      "locales": [
+        "th"
+      ],
+      "why": "git/GitHub term as the local GitHub UI shows it"
+    },
+    "demos.scenarios.code.b2.reel.kicker": {
+      "locales": [
+        "ru",
+        "th",
+        "uk",
+        "zh-TW"
+      ],
+      "why": "glossary pullRequest: English where the local GitHub UI is"
+    },
+    "demos.scenarios.code.b2.slack.title": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.scenarios.code.b2.ticket.tab": {
+      "locales": [
+        "fa",
+        "he",
+        "ja",
+        "zh-CN",
+        "zh-TW"
+      ],
+      "why": "git/GitHub term as the local GitHub UI shows it"
+    },
+    "demos.scenarios.code.c.kind.bug": {
+      "locales": [
+        "zh-CN",
+        "zh-TW"
+      ],
+      "why": "git/GitHub term as the local GitHub UI shows it"
+    },
+    "demos.scenarios.code.c2.kind.bug": {
+      "locales": [
+        "zh-CN",
+        "zh-TW"
+      ],
+      "why": "git/GitHub term as the local GitHub UI shows it"
+    },
+    "demos.scenarios.devices.c.mac.machine": {
+      "locales": "*",
+      "why": "Mac and macOS feature names"
+    },
+    "demos.scenarios.email.b.rows.1.from": {
+      "locales": "*",
+      "why": "business name"
+    },
+    "demos.scenarios.email.b.rows.2.from": {
+      "locales": "*",
+      "why": "business name"
+    },
+    "demos.scenarios.email.b.rows.3.from": {
+      "locales": "*",
+      "why": "business name"
+    },
+    "demos.scenarios.email.b.ruth": {
+      "locales": "*",
+      "why": "business name"
+    },
+    "demos.scenarios.email.c.nadia": {
+      "locales": "*",
+      "why": "business name"
+    },
+    "demos.scenarios.email.c.rows.1.from": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.scenarios.email.c.rows.4.from": {
+      "locales": "*",
+      "why": "business name"
+    },
+    "demos.scenarios.email.c.store": {
+      "locales": "*",
+      "why": "business name"
+    },
+    "demos.scenarios.github.a2.kind.bug": {
+      "locales": [
+        "zh-CN",
+        "zh-TW"
+      ],
+      "why": "git/GitHub term as the local GitHub UI shows it"
+    },
+    "demos.scenarios.github.a2.tab": {
+      "locales": [
+        "fa",
+        "he",
+        "th",
+        "zh-TW"
+      ],
+      "why": "glossary pullRequest: English where the local GitHub UI is"
+    },
+    "demos.scenarios.github.b2.approval.deployVal": {
+      "locales": [
+        "fa",
+        "he"
+      ],
+      "why": "git/GitHub term as the local GitHub UI shows it"
+    },
+    "demos.scenarios.github.b2.approval.postVal": {
+      "locales": "*",
+      "why": "Slack channel name"
+    },
+    "demos.scenarios.github.b2.slack.channel": {
+      "locales": "*",
+      "why": "Slack channel name"
+    },
+    "demos.scenarios.github.c.card.title": {
+      "locales": "*",
+      "why": "pull request title (code)"
+    },
+    "demos.scenarios.github.c.jobs.*": {
+      "locales": "*",
+      "why": "CI job names in the demo"
+    },
+    "demos.scenarios.github.c.rosa": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.scenarios.github.c2.approval.postVal": {
+      "locales": "*",
+      "why": "Slack channel name"
+    },
+    "demos.scenarios.github.c2.pr": {
+      "locales": [
+        "fa",
+        "he",
+        "ru",
+        "th",
+        "uk",
+        "zh-TW"
+      ],
+      "why": "glossary pullRequest: English where the local GitHub UI is"
+    },
+    "demos.scenarios.github.c2.prTitle": {
+      "locales": "*",
+      "why": "pull request title (code)"
+    },
+    "demos.scenarios.github.c2.slack.thumb": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.scenarios.ideas.*.board.people.*": {
+      "locales": "*",
+      "why": "people's names in example data"
+    },
+    "demos.scenarios.ideas.c.board.spots.0.desc": {
+      "locales": "*",
+      "why": "cinema name"
+    },
+    "demos.scenarios.ideas.c.board.spots.1.desc": {
+      "locales": "*",
+      "why": "cinema name"
+    },
+    "demos.scenarios.ideas.c.board.spots.2.desc": {
+      "locales": "*",
+      "why": "cinema name"
+    },
+    "demos.scenarios.memory.b.list.items.0.k": {
+      "locales": "*",
+      "why": "person's name"
+    },
+    "demos.scenarios.memory.c.approval.place": {
+      "locales": "*",
+      "why": "restaurant name"
+    },
+    "demos.scenarios.memory.c.places.*.n": {
+      "locales": "*",
+      "why": "restaurant names in example data"
+    },
+    "demos.scenarios.payments.b3.*.rows.*.0": {
+      "locales": "*",
+      "why": "subscription service names in example data"
+    },
+    "demos.scenarios.shopping.b.approval.merchant": {
+      "locales": "*",
+      "why": "store name"
+    },
+    "demos.scenarios.shopping.b.stores.*.n": {
+      "locales": "*",
+      "why": "store names in example data"
+    },
+    "demos.scenarios.slack.b.kenji": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.scenarios.slack.b.msgs.0.who": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.scenarios.slack.b.msgs.2.who": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.scenarios.slack.c.ada": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.scenarios.slack.c.hugo": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.scenarios.slack.c.marta": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.scenarios.slack.c.yuki": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.scenarios.travel.c.approval.pay": {
+      "locales": "*",
+      "why": "card brand and number"
+    },
+    "demos.scenarios.travel.c.hotels.*.n": {
+      "locales": "*",
+      "why": "hotel names in example data"
+    },
+    "demos.scenes.*.people.*": {
+      "locales": "*",
+      "why": "people's names in example data"
+    },
+    "demos.scenes.calendar.priya": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.scenes.calendar.sam": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.scenes.devices.files.2.name": {
+      "locales": "*",
+      "why": "file name"
+    },
+    "demos.scenes.devices.nameValue": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.scenes.github.issuesTab": {
+      "locales": [
+        "he",
+        "zh-CN",
+        "zh-TW"
+      ],
+      "why": "git/GitHub term as the local GitHub UI shows it"
+    },
+    "demos.scenes.github.people.lena": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.scenes.github.people.omar": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.scenes.github.people.sam": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.scenes.ideas.board.people.*": {
+      "locales": "*",
+      "why": "people's names in example data"
+    },
+    "demos.scenes.memory.store": {
+      "locales": "*",
+      "why": "restaurant name"
+    },
+    "demos.scenes.shopping.stores.*.n": {
+      "locales": "*",
+      "why": "store names in example data"
+    },
+    "demos.scenes.slack.people.lena": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.scenes.slack.people.omar": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "demos.scenes.travel.flights.*.air": {
+      "locales": "*",
+      "why": "airline names in example data"
+    },
+    "demos.scenes.travel.hotelCard.name": {
+      "locales": "*",
+      "why": "hotel name"
+    },
+    "demos.ui.apps.drive": {
+      "locales": [
+        "ar",
+        "fa",
+        "he",
+        "hi"
+      ],
+      "why": "glossary googleDrive: Drive stays English in this locale"
+    },
+    "demos.ui.kind.Merge": {
+      "locales": [
+        "th"
+      ],
+      "why": "git/GitHub term as the local GitHub UI shows it"
+    },
+    "demos.ui.kind.Pull request": {
+      "locales": [
+        "fa",
+        "he",
+        "ru",
+        "th",
+        "uk",
+        "zh-TW"
+      ],
+      "why": "glossary pullRequest: English where the local GitHub UI is"
+    },
+    "eduSite.common.tools.lms.label": {
+      "locales": "*",
+      "why": "product names (Google Classroom, Canvas)"
+    },
+    "eduSite.fan.lms.rows.*": {
+      "locales": "*",
+      "why": "student names and scores in example data"
+    },
+    "entpages.admin.blocks.1.sheet.rows.0.t": {
+      "locales": "*",
+      "why": "product names (Okta, SAML)"
+    },
+    "entpages.crumbs.enterprise": {
+      "locales": "*",
+      "why": "plan name (as billing shows it)"
+    },
+    "entpages.knowledge.blocks.4.sheet.chips.4": {
+      "locales": "*",
+      "why": "product name"
+    },
+    "entpages.knowledge.blocks.4.sheet.chips.5": {
+      "locales": "*",
+      "why": "product name"
+    },
+    "entpages.safety.blocks.4.sheet.chips.2": {
+      "locales": "*",
+      "why": "product name"
+    },
+    "entpages.safety.blocks.4.sheet.chips.3": {
+      "locales": "*",
+      "why": "product name"
+    },
+    "entpages.safety.blocks.4.sheet.chips.4": {
+      "locales": [
+        "ar",
+        "fa",
+        "he",
+        "ja",
+        "th",
+        "zh-CN",
+        "zh-TW"
+      ],
+      "why": "loanword used as is in this locale (Web, Webhook)"
+    },
+    "entpages.solutions.teams.*.id": {
+      "locales": "*",
+      "why": "anchor id, not copy"
+    },
+    "entstory.chapters.*.id": {
+      "locales": "*",
+      "why": "anchor id, not copy"
+    },
+    "entstory.compliance.items.*.status": {
+      "locales": "*",
+      "why": "status id (live/coming/ask) the page maps to a label"
+    },
+    "entstory.deploy.tags.*": {
+      "locales": "*",
+      "why": "plan name (as billing shows it)"
+    },
+    "footer.enterprise": {
+      "locales": "*",
+      "why": "plan name (as billing shows it)"
+    },
+    "integrations.apps.github.keywords": {
+      "locales": [
+        "th"
+      ],
+      "why": "search keywords: English product terms people type"
+    },
+    "integrations.apps.google.keywords": {
+      "locales": [
+        "th"
+      ],
+      "why": "search keywords: English product terms people type"
+    },
+    "integrations.apps.linear.keywords": {
+      "locales": [
+        "th"
+      ],
+      "why": "search keywords: English product terms people type"
+    },
+    "integrations.apps.microsoft.keywords": {
+      "locales": [
+        "th"
+      ],
+      "why": "search keywords: English product terms people type"
+    },
+    "landing.enterprise.card.cites.1": {
+      "locales": "*",
+      "why": "Slack channel name"
+    },
+    "landing.enterprise.pillars.*.icon": {
+      "locales": "*",
+      "why": "icon id, not copy"
+    },
+    "landing.together.platforms.web.name": {
+      "locales": [
+        "ja"
+      ],
+      "why": "loanword used as is in this locale (Web, Webhook)"
+    },
+    "nav.enterprise.label": {
+      "locales": "*",
+      "why": "plan name (as billing shows it)"
+    },
+    "pageVisuals.security.payment.merchant": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "pageVisuals.security.vault.person": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "pricing.work.plans.*.name": {
+      "locales": "*",
+      "why": "plan name (as billing shows it)"
+    },
+    "status.board.checks.api.service": {
+      "locales": "*",
+      "why": "service name"
+    },
+    "status.board.checks.web.service": {
+      "locales": [
+        "ja"
+      ],
+      "why": "loanword used as is in this locale (Web, Webhook)"
+    },
+    "teams.demo.ask.channel": {
+      "locales": "*",
+      "why": "Slack channel name"
+    },
+    "teams.demo.ask.q1Name": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "teams.demo.ask.sources.0.owner": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "teams.demo.ask.sources.1.owner": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "teams.demo.audit.approver": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "teams.demo.audit.askTitle": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "teams.demo.audit.billVendor": {
+      "locales": "*",
+      "why": "company name in example data"
+    },
+    "teams.demo.audit.events.*.who": {
+      "locales": "*",
+      "why": "people's names in example data"
+    },
+    "teams.demo.audit.events.0.who": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "teams.demo.audit.events.1.who": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "teams.demo.audit.events.2.who": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "teams.demo.audit.events.3.who": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "teams.demo.audit.events.4.who": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "teams.demo.exposure.items.3.sub": {
+      "locales": "*",
+      "why": "Slack channel name"
+    },
+    "teams.demo.questionnaire.file": {
+      "locales": "*",
+      "why": "file name"
+    },
+    "teams.demo.teammate.from": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "teams.demo.teammate.name": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "teams.demo.teammate.rows.*.vendor": {
+      "locales": "*",
+      "why": "company names in example data"
+    },
+    "teams.demo.workflow.nodes.1.sub": {
+      "locales": "*",
+      "why": "product name"
+    },
+    "teams.ent.flows.visual.triggers.1": {
+      "locales": [
+        "ar",
+        "fa",
+        "he",
+        "ja",
+        "zh-CN",
+        "zh-TW"
+      ],
+      "why": "loanword used as is in this locale (Web, Webhook)"
+    },
+    "teams.ent.hero.eyebrow": {
+      "locales": "*",
+      "why": "product and plan name"
+    },
+    "teams.ent.org.visual.company": {
+      "locales": "*",
+      "why": "company name in example data"
+    },
+    "teams.ent.org.visual.rows.*.name": {
+      "locales": "*",
+      "why": "people's names in example data"
+    },
+    "teams.ent.org.visual.rows.0.name": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "teams.ent.org.visual.rows.1.name": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "teams.ent.org.visual.rows.2.name": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "teams.ent.org.visual.rows.3.name": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "teams.ent.pricing.plans.*.name": {
+      "locales": "*",
+      "why": "plan name (as billing shows it)"
+    },
+    "teams.ent.pricing.plans.1.name": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "teams.ent.pricing.plans.3.name": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "teams.ent.salesSubject": {
+      "locales": "*",
+      "why": "email subject with product and plan name"
+    },
+    "teams.ent.security.ask": {
+      "locales": "*",
+      "why": "plan name (as billing shows it)"
+    },
+    "teams.ent.security.items.*.status": {
+      "locales": "*",
+      "why": "status id (live/coming/ask) the page maps to a label"
+    },
+    "teams.ent.teammates.life.name": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "teams.ent.where.items.0.title": {
+      "locales": [
+        "ja"
+      ],
+      "why": "loanword used as is in this locale (Web, Webhook)"
+    },
+    "teams.meta.ogTitle": {
+      "locales": "*",
+      "why": "product and plan name"
+    },
+    "teams.og.eyebrow": {
+      "locales": "*",
+      "why": "product and plan name"
+    },
+    "teams.teammates.card.name": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "teams.teammates.card.ownerName": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "teams.twoKey.docs.3.where": {
+      "locales": "*",
+      "why": "product and folder name"
+    },
+    "trust.roadmap.items.3.title": {
+      "locales": "*",
+      "why": "certification name"
+    },
+    "trust.roadmap.items.4.title": {
+      "locales": "*",
+      "why": "certification name"
+    },
+    "trust.where.subprocessors.rows.*.vendor": {
+      "locales": "*",
+      "why": "company names (subprocessors)"
+    },
+    "work.films.*.audit.rows.*.w": {
+      "locales": "*",
+      "why": "people's names in example data"
+    },
+    "work.films.a.approval.ownerValue": {
+      "locales": "*",
+      "why": "person's name"
+    },
+    "work.films.a.search.sub": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "work.films.o.memory.sub": {
+      "locales": "*",
+      "why": "company name in example data"
+    },
+    "work.films.q.mail.from": {
+      "locales": "*",
+      "why": "sender name in example data"
+    },
+    "work.films.q.review.sub": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "work.films.t.approval.toValue": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "work.films.t.score.sub": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "work.films.t.team.tab": {
+      "locales": "*",
+      "why": "teammate's name"
+    },
+    "work.films.x.approval.notifyValue": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "work.films.x.audit.rows.0.w": {
+      "locales": "*",
+      "why": "name and product in example data"
+    },
+    "work.films.x.audit.rows.1.w": {
+      "locales": "*",
+      "why": "name and product in example data"
+    },
+    "work.films.x.files.1.s": {
+      "locales": "*",
+      "why": "Slack channel name"
+    },
+    "work.films.x.impact.*.owner": {
+      "locales": "*",
+      "why": "people's names in example data"
+    },
+    "work.films.x.impact.0.owner": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "work.films.x.impact.1.owner": {
+      "locales": "*",
+      "why": "people's or business names in example data"
+    },
+    "app.desktop.approval.app": {
+      "locales": [
+        "zh-TW"
+      ],
+      "why": "Taiwan Chinese UI says App in Latin letters (Apple zh-TW), as the rest of this catalog does"
+    },
+    "app.computers.system.linux": {
+      "locales": "*",
+      "why": "product name (Linux)"
+    },
+    "app.time.automations.trigger.cron": {
+      "locales": "*",
+      "why": "Cron is the name of the Unix scheduler syntax, written the same everywhere"
+    },
+    "landing.story.demo.rows.0.1": {
+      "locales": "*",
+      "why": "a person's name in the demo (Sam Lee)"
+    },
+    "app.code.git.title": {},
+    "app.code.add.gitBadge": {},
+    "app.code.add.namePlaceholder": {},
+    "app.agents.proOnly": {
+      "locales": "*",
+      "why": "the plan's name (Pro) is the same in every language"
+    }
+  }
+}
