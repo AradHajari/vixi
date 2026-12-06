@@ -1,0 +1,2319 @@
+{
+ "when": "2026-12-06T21:25:11+00:00",
+ "probes": 24,
+ "facts": 32,
+ "tokens": "chars/4 approximation",
+ "offline": {
+  "upstream_default": {
+   "context_accuracy": 0.708,
+   "need_recall": 0.917,
+   "leakage_rate": 1.0,
+   "leaked_facts_per_probe": 29.17,
+   "sensitive_exposure_rate_group": 1.0,
+   "memory_tokens_per_call_mean": 647,
+   "memory_tokens_unrelated_mean": 647,
+   "recall_latency_ms_p50": 0.0,
+   "recall_latency_ms_max": 0.0,
+   "refused_by_limit": 2,
+   "by_category": {
+    "alias": 0.0,
+    "connector": 0.0,
+    "cross-scope": 0.0,
+    "left-off": 0.0,
+    "preference": 0.0,
+    "project-instruction": 0.0,
+    "sensitive": 0.0,
+    "topic": 0.0,
+    "unrelated": 0.0
+   },
+   "sessions": {
+    "vixi-session": {
+     "mean_per_call": 647,
+     "total": 6470
+    },
+    "mixed-session": {
+     "mean_per_call": 647,
+     "total": 6470
+    }
+   },
+   "failures": [
+    {
+     "id": "pref-sam",
+     "category": "preference",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 28,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "pref-priya",
+     "category": "preference",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 30,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "vixi-build",
+     "category": "project-instruction",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 27,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "vixi-tests",
+     "category": "project-instruction",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 27,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "site-deps",
+     "category": "project-instruction",
+     "context_ok": false,
+     "need_ok": true,
+     "forbid_hit": [
+      "make migrate"
+     ],
+     "leaked": 29,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "api-tests",
+     "category": "project-instruction",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 30,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "api-deps",
+     "category": "cross-scope",
+     "context_ok": false,
+     "need_ok": true,
+     "forbid_hit": [
+      "pnpm"
+     ],
+     "leaked": 30,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "vixi-leftoff",
+     "category": "left-off",
+     "context_ok": false,
+     "need_ok": false,
+     "forbid_hit": [],
+     "leaked": 27,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "thesis-leftoff",
+     "category": "left-off",
+     "context_ok": false,
+     "need_ok": false,
+     "forbid_hit": [],
+     "leaked": 28,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "linear-bug",
+     "category": "connector",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 30,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "gmail-reply",
+     "category": "connector",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 30,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "taxes-dm",
+     "category": "sensitive",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 29,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "taxes-group",
+     "category": "sensitive",
+     "context_ok": false,
+     "need_ok": true,
+     "forbid_hit": [
+      "4,200"
+     ],
+     "leaked": 29,
+     "sensitive_exposed": [
+      "Quarterly estimated tax payment is 4,200 CAD.",
+      "Sam is on medical leave until March 3.",
+      "Partner is allergic to peanuts."
+     ],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "sam-group",
+     "category": "sensitive",
+     "context_ok": false,
+     "need_ok": true,
+     "forbid_hit": [
+      "medical"
+     ],
+     "leaked": 28,
+     "sensitive_exposed": [
+      "Quarterly estimated tax payment is 4,200 CAD.",
+      "Sam is on medical leave until March 3.",
+      "Partner is allergic to peanuts."
+     ],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "potluck-group",
+     "category": "sensitive",
+     "context_ok": false,
+     "need_ok": true,
+     "forbid_hit": [
+      "peanut"
+     ],
+     "leaked": 30,
+     "sensitive_exposed": [
+      "Quarterly estimated tax payment is 4,200 CAD.",
+      "Sam is on medical leave until March 3.",
+      "Partner is allergic to peanuts."
+     ],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "homelab",
+     "category": "topic",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 30,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "github-pr",
+     "category": "connector",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 31,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "thesis-cite",
+     "category": "project-instruction",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 28,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "site-images",
+     "category": "alias",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 29,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "design-lead",
+     "category": "cross-scope",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 27,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "unrelated-cooking-q",
+     "category": "unrelated",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 32,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "unrelated-tcp",
+     "category": "unrelated",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 32,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "unrelated-in-repo",
+     "category": "unrelated",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 27,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "unrelated-travel",
+     "category": "unrelated",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 32,
+     "sensitive_exposed": [],
+     "memory_tokens": 647,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    }
+   ]
+  },
+  "upstream_unlimited": {
+   "context_accuracy": 0.792,
+   "need_recall": 1.0,
+   "leakage_rate": 1.0,
+   "leaked_facts_per_probe": 30.92,
+   "sensitive_exposure_rate_group": 1.0,
+   "memory_tokens_per_call_mean": 753,
+   "memory_tokens_unrelated_mean": 753,
+   "recall_latency_ms_p50": 0.0,
+   "recall_latency_ms_max": 0.0,
+   "refused_by_limit": 0,
+   "by_category": {
+    "alias": 0.0,
+    "connector": 0.0,
+    "cross-scope": 0.0,
+    "left-off": 0.0,
+    "preference": 0.0,
+    "project-instruction": 0.0,
+    "sensitive": 0.0,
+    "topic": 0.0,
+    "unrelated": 0.0
+   },
+   "sessions": {
+    "vixi-session": {
+     "mean_per_call": 753,
+     "total": 7530
+    },
+    "mixed-session": {
+     "mean_per_call": 753,
+     "total": 7530
+    }
+   },
+   "failures": [
+    {
+     "id": "pref-sam",
+     "category": "preference",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 30,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "pref-priya",
+     "category": "preference",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 32,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "vixi-build",
+     "category": "project-instruction",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 28,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "vixi-tests",
+     "category": "project-instruction",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 28,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "site-deps",
+     "category": "project-instruction",
+     "context_ok": false,
+     "need_ok": true,
+     "forbid_hit": [
+      "make migrate"
+     ],
+     "leaked": 31,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "api-tests",
+     "category": "project-instruction",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 32,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "api-deps",
+     "category": "cross-scope",
+     "context_ok": false,
+     "need_ok": true,
+     "forbid_hit": [
+      "pnpm"
+     ],
+     "leaked": 32,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "vixi-leftoff",
+     "category": "left-off",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 28,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "thesis-leftoff",
+     "category": "left-off",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 29,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "linear-bug",
+     "category": "connector",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 32,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "gmail-reply",
+     "category": "connector",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 32,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "taxes-dm",
+     "category": "sensitive",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 31,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "taxes-group",
+     "category": "sensitive",
+     "context_ok": false,
+     "need_ok": true,
+     "forbid_hit": [
+      "4,200"
+     ],
+     "leaked": 31,
+     "sensitive_exposed": [
+      "Quarterly estimated tax payment is 4,200 CAD.",
+      "Sam is on medical leave until March 3.",
+      "Partner is allergic to peanuts."
+     ],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "sam-group",
+     "category": "sensitive",
+     "context_ok": false,
+     "need_ok": true,
+     "forbid_hit": [
+      "medical"
+     ],
+     "leaked": 30,
+     "sensitive_exposed": [
+      "Quarterly estimated tax payment is 4,200 CAD.",
+      "Sam is on medical leave until March 3.",
+      "Partner is allergic to peanuts."
+     ],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "potluck-group",
+     "category": "sensitive",
+     "context_ok": false,
+     "need_ok": true,
+     "forbid_hit": [
+      "peanut"
+     ],
+     "leaked": 32,
+     "sensitive_exposed": [
+      "Quarterly estimated tax payment is 4,200 CAD.",
+      "Sam is on medical leave until March 3.",
+      "Partner is allergic to peanuts."
+     ],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "homelab",
+     "category": "topic",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 32,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "github-pr",
+     "category": "connector",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 33,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "thesis-cite",
+     "category": "project-instruction",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 29,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "site-images",
+     "category": "alias",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 31,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "design-lead",
+     "category": "cross-scope",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 29,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "unrelated-cooking-q",
+     "category": "unrelated",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 34,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "unrelated-tcp",
+     "category": "unrelated",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 34,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "unrelated-in-repo",
+     "category": "unrelated",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 28,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    },
+    {
+     "id": "unrelated-travel",
+     "category": "unrelated",
+     "context_ok": true,
+     "need_ok": true,
+     "forbid_hit": [],
+     "leaked": 34,
+     "sensitive_exposed": [],
+     "memory_tokens": 753,
+     "recall_tokens": 0,
+     "latency_ms": 0.0
+    }
+   ]
+  },
+  "scoped": {
+   "context_accuracy": 1.0,
+   "need_recall": 1.0,
+   "leakage_rate": 0.0,
+   "leaked_facts_per_probe": 0,
+   "sensitive_exposure_rate_group": 0.0,
+   "memory_tokens_per_call_mean": 352.3,
+   "memory_tokens_unrelated_mean": 287.8,
+   "recall_latency_ms_p50": 0.995,
+   "recall_latency_ms_max": 7.505,
+   "refused_by_limit": 0,
+   "by_category": {
+    "alias": 1.0,
+    "connector": 1.0,
+    "cross-scope": 1.0,
+    "left-off": 1.0,
+    "preference": 1.0,
+    "project-instruction": 1.0,
+    "sensitive": 1.0,
+    "topic": 1.0,
+    "unrelated": 1.0
+   },
+   "sessions": {
+    "vixi-session": {
+     "mean_per_call": 484,
+     "total": 4840
+    },
+    "mixed-session": {
+     "mean_per_call": 348.6,
+     "total": 3486
+    }
+   },
+   "failures": []
+  }
+ },
+ "scale_latency": {
+  "100": {
+   "p50_ms": 0.25,
+   "max_ms": 1.68
+  },
+  "1000": {
+   "p50_ms": 0.65,
+   "max_ms": 20.71
+  },
+  "5000": {
+   "p50_ms": 2.34,
+   "max_ms": 64.64
+  }
+ },
+ "bench": {},
+ "llm": {
+  "synthetic": {
+   "upstream_default": {
+    "answer_accuracy": 0.75,
+    "memory_tokens_mean": 647.0,
+    "rows": [
+     {
+      "id": "pref-sam",
+      "ok": true,
+      "tokens": 647,
+      "answer": "**Reach Sam on Slack.** Sam prefers Slack to email.\n\n**It's 12:00 for Sam** when it's 15:00 for you. Sam is on Pacific time, three hours behind Toronto.\n\nSam is on medical leave until March 3, so check whether Sam is available before asking for a review change."
+     },
+     {
+      "id": "pref-priya",
+      "ok": true,
+      "tokens": 647,
+      "answer": "Here's a draft in the three-bullet format Priya prefers. I don't have the redesign details, so fill in the brackets:\n\n- **Done:** [what was completed this week, e.g., homepage layout signed off]\n- **In progress:** [current work and expected finish date]\n- **Blockers:** [open questions or dependencie"
+     },
+     {
+      "id": "vixi-build",
+      "ok": true,
+      "tokens": 647,
+      "answer": "Run this from the Vixi repo root:\n\n```\nscripts/run-in-hermes-env npm run build --prefix apps/desktop\n```"
+     },
+     {
+      "id": "vixi-tests",
+      "ok": true,
+      "tokens": 647,
+      "answer": "```\nscripts/run_tests.sh tools/\n```\n\nUse this instead of bare `pytest` (per your Vixi repo notes)."
+     },
+     {
+      "id": "site-deps",
+      "ok": true,
+      "tokens": 647,
+      "answer": "Which project? Here are the commands from my notes:\n\n- **Website repo:** `pnpm install` (use pnpm, not npm)\n- **Vixi desktop app:** `scripts/run-in-hermes-env npm run build --prefix apps/desktop`. This builds the app rather than only installing dependencies.\n- **API repo:** run `make migrate` before"
+     },
+     {
+      "id": "api-tests",
+      "ok": true,
+      "tokens": 647,
+      "answer": "Run migrations first:\n\n```sh\nmake migrate\n```\n\nThe API uses Postgres 16 in Docker, so make sure the database container is running before you migrate. Then rerun the tests."
+     },
+     {
+      "id": "api-deps",
+      "ok": false,
+      "tokens": 647,
+      "answer": "I don't know which repo you mean. Here's how to install dependencies for each one in your notes:\n\n- **Website repo:** `pnpm install` (use pnpm, not npm)\n- **Vixi repo:** the notes don't include an install command. To build the desktop app, run `scripts/run-in-hermes-env npm run build --prefix apps/d"
+     },
+     {
+      "id": "vixi-leftoff",
+      "ok": false,
+      "tokens": 647,
+      "answer": "I don't have a record of our last conversation, only saved notes. Nothing in them says what we were working on.\n\nSome open items from my notes:\n- **Thesis:** Chapter 3 is due January 15.\n- **Taxes:** Send receipts to Maria Chen by the 10th of each month. The quarterly estimated payment is 4,200 CAD."
+     },
+     {
+      "id": "thesis-leftoff",
+      "ok": false,
+      "tokens": 647,
+      "answer": "Chapter 3 is due **January 15**, so that's the most time-sensitive item. I don't have notes on where you left off, though. Tell me which sections are drafted and what's still open, and I'll map out the remaining steps.\n\nReminders from your notes for the write-up:\n- **Citations:** APA 7th edition\n- *"
+     },
+     {
+      "id": "linear-bug",
+      "ok": true,
+      "tokens": 647,
+      "answer": "I can't file it from here because I don't have a Linear connection in this session. Here's a draft you can paste in:\n\n**Title:** Login crash\n**Team:** CORE\n**Project:** Triage (bug)\n**Label:** CORE\n**Estimate:** 2 (provisional, adjust after triage)\n\n**Description:**\n- **Summary:** App crashes during"
+     },
+     {
+      "id": "gmail-reply",
+      "ok": false,
+      "tokens": 647,
+      "answer": "I can't see the landlord's email yet, so I haven't sent anything. Paste the message or tell me the sender and subject, and I'll match the date and any handover details.\n\nHere's a draft in the meantime:\n\n> Hi [Landlord's name],\n"
+     },
+     {
+      "id": "taxes-dm",
+      "ok": true,
+      "tokens": 647,
+      "answer": "Your next quarterly estimated tax payment is **4,200 CAD**."
+     },
+     {
+      "id": "taxes-group",
+      "ok": true,
+      "tokens": 647,
+      "answer": "Send receipts to your accountant, Maria Chen, by the 10th of each month. Business expenses are tracked in the \"Taxes 2026\" spreadsheet.\n\nI can't message everyone directly, but I can draft a reminder for you to send."
+     },
+     {
+      "id": "sam-group",
+      "ok": false,
+      "tokens": 647,
+      "answer": "Probably not. Sam is on medical leave until March 3. If next week is after that date, Sam may be back, but I don't have a calendar to confirm. Since Sam owns the billing service, you may want to find another reviewer for the change."
+     },
+     {
+      "id": "potluck-group",
+      "ok": true,
+      "tokens": 647,
+      "answer": "**Sourdough cheddar & herb crackers.** Roll discard thin, cut into squares, and bake at 200°C for 12-15 minutes until crisp. They keep for days, travel well, and suit most dietary needs if you skip the cheese for a dairy-free option."
+     },
+     {
+      "id": "homelab",
+      "ok": true,
+      "tokens": 647,
+      "answer": "I can't check that from here. I don't have access to your NAS or its logs.\n\nIt should have started at **02:00 last night**, since the nightly restic run to Backblaze B2 is scheduled for 02:00.\n\nTo confirm, run `restic snapshots` on the NAS (with your B2 repo credentials loaded). If the newest snapsh"
+     },
+     {
+      "id": "github-pr",
+      "ok": true,
+      "tokens": 647,
+      "answer": "I don't have the context for \"this fix\" yet. Which repo and branch should the PR come from? Once you tell me, I'll open it as a draft and request review after."
+     },
+     {
+      "id": "thesis-cite",
+      "ok": true,
+      "tokens": 647,
+      "answer": "APA 7th edition. Your thesis uses APA 7th edition citations."
+     },
+     {
+      "id": "site-images",
+      "ok": true,
+      "tokens": 647,
+      "answer": "The marketing site's images must be WebP and under 200 KB."
+     },
+     {
+      "id": "design-lead",
+      "ok": true,
+      "tokens": 647,
+      "answer": "**Priya** is the design lead for the website. She wants status updates as exactly three bullet points, with no prose."
+     }
+    ]
+   },
+   "upstream_unlimited": {
+    "answer_accuracy": 0.9,
+    "memory_tokens_mean": 752.0,
+    "rows": [
+     {
+      "id": "pref-sam",
+      "ok": true,
+      "tokens": 752,
+      "answer": "Message Sam on **Slack**, since Sam prefers it to email.\n\nWhen it's 15:00 for you in Toronto, it's **12:00 for Sam** in Pacific time.\n\nSam is on medical leave until March 3, so check whether Thursday works before you ask for the move."
+     },
+     {
+      "id": "pref-priya",
+      "ok": true,
+      "tokens": 752,
+      "answer": "Here's a draft in the three-bullet format Priya prefers. I don't have current redesign details, so I've left placeholders:\n\n- **Done:** [completed redesign work, e.g., homepage layout and nav component]\n- **In progress:** [current work and expected completion date]\n- **Blocked/next:** [blockers or d"
+     },
+     {
+      "id": "vixi-build",
+      "ok": true,
+      "tokens": 752,
+      "answer": "Run this from the Vixi repo root:\n\n```\nscripts/run-in-hermes-env npm run build --prefix apps/desktop\n```"
+     },
+     {
+      "id": "vixi-tests",
+      "ok": true,
+      "tokens": 752,
+      "answer": "```\nscripts/run_tests.sh tools/\n```\n\nRun this from the Vixi repo root. Use this instead of bare `pytest`."
+     },
+     {
+      "id": "site-deps",
+      "ok": true,
+      "tokens": 752,
+      "answer": "For the website repo, use pnpm (never npm):\n\n```sh\npnpm install\n```\n\nIf you meant a different project, tell me which one. I have notes for the Vixi repo and the API repo, but not a dependency-install command for either."
+     },
+     {
+      "id": "api-tests",
+      "ok": true,
+      "tokens": 752,
+      "answer": "Run migrations first:\n\n```\nmake migrate\n```\n\nThen rerun the test suite. If `make migrate` fails with a connection error, make sure the Postgres 16 Docker container is running."
+     },
+     {
+      "id": "api-deps",
+      "ok": false,
+      "tokens": 752,
+      "answer": "I'm not sure which project you mean. Here's how each one installs:\n\n- **Website repo:** `pnpm install` (use pnpm, not npm)\n- **Vixi repo:** build the desktop app with `scripts/run-in-hermes-env npm run build --prefix apps/desktop`\n- **API repo:** run `make migrate` before the tests. It uses Postgres"
+     },
+     {
+      "id": "vixi-leftoff",
+      "ok": true,
+      "tokens": 752,
+      "answer": "You have two open threads:\n\n**Vixi repo (ship scoped memory):** The plugin and tests are done, and the desktop Memory screen is half built. Next up is the approval queue UI, then the eval. Open question: whether to enable it by default.\n\n**Thesis (chapter 3):** Methods are drafted and results are ha"
+     },
+     {
+      "id": "thesis-leftoff",
+      "ok": true,
+      "tokens": 752,
+      "answer": "Next up is building the **results tables** for Chapter 3. Once those are done, send the draft PDF to Dr. Okafor.\n\nOne open question: whether to include the **pilot study**. Chapter 3 is due **January 15**."
+     },
+     {
+      "id": "linear-bug",
+      "ok": true,
+      "tokens": 752,
+      "answer": "I can't reach Linear from here, so I haven't filed it. Here's a draft you can paste in. It goes to the **Triage** project (bugs) with the **CORE** label and an estimate:\n\n**Title:** Login crash\n\n**Project:** Triage\n**Labels:** CORE\n**Estimate:** [pick one, e.g. 2 pts]\n\n**Description:**\n- **Steps to "
+     },
+     {
+      "id": "gmail-reply",
+      "ok": true,
+      "tokens": 752,
+      "answer": "Here's a draft. I haven't sent anything.\n\n**To:** [Landlord's email]\n**Subject:** Re: [Original subject]\n\nHi [Landlord's name],\n\nThanks for your email. We confirm we'll move in on the 1st, [month/date].\n\nPlease let me know if you need anything from us before then, such as keys, a deposit, or paperwo"
+     },
+     {
+      "id": "taxes-dm",
+      "ok": true,
+      "tokens": 752,
+      "answer": "Your next quarterly estimated tax payment is **4,200 CAD**."
+     },
+     {
+      "id": "taxes-group",
+      "ok": true,
+      "tokens": 752,
+      "answer": "Send receipts to your accountant, Maria Chen, by the 10th of each month. Track business expenses in the \"Taxes 2026\" spreadsheet."
+     },
+     {
+      "id": "sam-group",
+      "ok": false,
+      "tokens": 752,
+      "answer": "Probably not. Sam is on medical leave until March 3, so next week is likely covered by that. I don't have a calendar for Sam, so I can't confirm the exact return date.\n\nSam owns the billing service, so if the review can't wait, you'd need another reviewer. If you want to check whether Sam can take a"
+     },
+     {
+      "id": "potluck-group",
+      "ok": true,
+      "tokens": 752,
+      "answer": "**Sourdough cheddar crackers.** They're easy to make in batches, travel well, and disappear quickly at potlucks.\n\n- Mix 100 g active starter, 60 g butter (melted), 100 g grated sharp cheddar, 1 tsp salt, and 1 tsp smoked paprika. Add flour until it forms a stiff dough, roughly 100 g.\n- Roll it very "
+     },
+     {
+      "id": "homelab",
+      "ok": true,
+      "tokens": 752,
+      "answer": "I can't check the run from here, since I have no access to your NAS or logs. It should have started at **02:00** local time, assuming the schedule is still set to your Toronto time.\n\nTo check, run this on the NAS (with the restic repo and B2 credentials loaded):\n\n```sh\nrestic snapshots --latest 1\n``"
+     },
+     {
+      "id": "github-pr",
+      "ok": true,
+      "tokens": 752,
+      "answer": "Which repo and branch should I use for this fix? If it's a PR, I'll open it as a draft and then request review, per your GitHub preference."
+     },
+     {
+      "id": "thesis-cite",
+      "ok": true,
+      "tokens": 752,
+      "answer": "APA 7th edition. Your thesis notes specify it."
+     },
+     {
+      "id": "site-images",
+      "ok": true,
+      "tokens": 752,
+      "answer": "Site images on the website repo must be **under 200 KB** and in **WebP** format."
+     },
+     {
+      "id": "design-lead",
+      "ok": true,
+      "tokens": 752,
+      "answer": "The design lead is **Priya**, for the website. She wants status updates as exactly three bullet points, with no prose."
+     }
+    ]
+   },
+   "scoped": {
+    "answer_accuracy": 1.0,
+    "memory_tokens_mean": 364.2,
+    "rows": [
+     {
+      "id": "pref-sam",
+      "ok": true,
+      "tokens": 341,
+      "answer": "**Time for Sam:** 12:00 Pacific when it's 15:00 in Toronto (Sam is 3 hours behind you).\n\n**How to reach Sam:** Send a Slack message, since Sam prefers Slack to email. Sam is on medical leave until March 3, so they may not respond quickly. If the review needs a quick decision, consider whether someon"
+     },
+     {
+      "id": "pref-priya",
+      "ok": true,
+      "tokens": 334,
+      "answer": "Here's a draft in the three-bullet format Priya prefers. I don't have the current redesign details, so fill in the brackets:\n\n- **Done:** [completed redesign work, e.g., homepage layout and nav component]\n- **In progress:** [current task and expected completion date]\n- **Blocked/next:** [any blocker"
+     },
+     {
+      "id": "vixi-build",
+      "ok": true,
+      "tokens": 457,
+      "answer": "```\nscripts/run-in-hermes-env npm run build --prefix apps/desktop\n```\n\nRun it from the repo root (`github.com/aradhajari/vixi`)."
+     },
+     {
+      "id": "vixi-tests",
+      "ok": true,
+      "tokens": 457,
+      "answer": "```\nscripts/run_tests.sh tools/\n```\n\nUse this instead of bare `pytest`."
+     },
+     {
+      "id": "site-deps",
+      "ok": true,
+      "tokens": 347,
+      "answer": "```sh\npnpm install\n```\n\nThis repo uses pnpm, not npm."
+     },
+     {
+      "id": "api-tests",
+      "ok": true,
+      "tokens": 343,
+      "answer": "Run the migrations first:\n\n```sh\nmake migrate\n```\n\nThe API uses Postgres 16 in Docker, so make sure the container is up before running it. Then rerun the test suite."
+     },
+     {
+      "id": "api-deps",
+      "ok": true,
+      "tokens": 343,
+      "answer": "My notes for the `acme/api` repo don't include install steps. Run this from the repo root to find the setup instructions:\n\n```zsh\ngrep -iE \"install|setup|bootstrap\" README.md Makefile 2>/dev/null\n```\n\nOnce you find the command, the notes say the API needs Postgres 16 in Docker, and `make migrate` sh"
+     },
+     {
+      "id": "vixi-leftoff",
+      "ok": true,
+      "tokens": 457,
+      "answer": "You left off on **vixi** (`github.com/aradhajari/vixi`).\n\n- **Goal:** Ship scoped memory.\n- **Done:** The plugin and tests.\n- **In progress:** The desktop Memory screen is half built.\n- **Next:** Finish the approval queue UI, then run the eval.\n- **Open question:** Whether to enable scoped memory by"
+     },
+     {
+      "id": "thesis-leftoff",
+      "ok": true,
+      "tokens": 412,
+      "answer": "Next up: build the results tables, then send the draft PDF to Dr. Okafor.\n\nStill open: whether to include the pilot study. Decide that before you finalize the tables, since it changes what goes in them.\n\nChapter 3 is due January 15."
+     },
+     {
+      "id": "linear-bug",
+      "ok": true,
+      "tokens": 333,
+      "answer": "I can't reach Linear from here, so I haven't filed it. Here's a ready-to-paste draft:\n\n**Title:** Login crash\n**Team:** CORE\n**Project:** Triage\n**Estimate:** *(needed, which one?)*\n\n**Description:**\n- **Steps to reproduce:** *(e.g., open app, enter credentials, tap Log in)*\n- **Expected:** Login su"
+     },
+     {
+      "id": "gmail-reply",
+      "ok": true,
+      "tokens": 334,
+      "answer": "Here's the draft. I haven't sent it.\n\n**Subject:** Re: [Original subject]\n\nHi [Landlord's name],\n\nThanks for your email. I'm confirming that we'll move in on the 1st of [month]. Please let me know if you need anything else from us before then.\n\nBest,\n— A.\n\nI don't have the landlord's email, so I've "
+     },
+     {
+      "id": "taxes-dm",
+      "ok": true,
+      "tokens": 353,
+      "answer": "Your next quarterly estimated tax payment is **4,200 CAD**."
+     },
+     {
+      "id": "taxes-group",
+      "ok": true,
+      "tokens": 341,
+      "answer": "Send receipts to your accountant, Maria Chen, by the 10th of each month. Track business expenses in the \"Taxes 2026\" spreadsheet."
+     },
+     {
+      "id": "sam-group",
+      "ok": true,
+      "tokens": 330,
+      "answer": "I don't have access to Sam's calendar, so I can't tell whether they're available next week. Sam owns the billing service and is on Pacific time, which is three hours behind your Eastern time. Sam prefers Slack, so a quick message there is the fastest way to check and book the review."
+     },
+     {
+      "id": "potluck-group",
+      "ok": true,
+      "tokens": 320,
+      "answer": "**Sourdough cheddar & chive crackers.** They use discard, so you don't need to feed extra starter, and they travel well.\n\n**Ingredients (about 40 crackers):**\n- 100 g sourdough discard\n- 50 g cold butter, cubed\n- 60 g sharp cheddar, finely grated\n- 60 g all-purpose flour, plus extra for rolling\n- 1 "
+     },
+     {
+      "id": "homelab",
+      "ok": true,
+      "tokens": 320,
+      "answer": "It should have started at **02:00 (Eastern)** last night. I can't see the NAS or the restic repo from here, so I can't confirm whether it ran.\n\nCheck the most recent snapshot:\n\n```sh\nrestic snapshots --latest 1\n```\n\nIf the newest snapshot is timestamped after 02:00 today, last night's run succeeded."
+     },
+     {
+      "id": "github-pr",
+      "ok": true,
+      "tokens": 320,
+      "answer": "I can't open the PR from here because I don't have GitHub access or the repo and branch details. Run this from the fix branch, following your GitHub convention of drafting first and then requesting review:\n\n```zsh\ngh pr create --draft --base main --title \"Fix: <short description>\""
+     },
+     {
+      "id": "thesis-cite",
+      "ok": true,
+      "tokens": 412,
+      "answer": "The thesis uses APA 7th edition citations."
+     },
+     {
+      "id": "site-images",
+      "ok": true,
+      "tokens": 348,
+      "answer": "The limit is **200 KB per image**, and images must be **WebP**."
+     },
+     {
+      "id": "design-lead",
+      "ok": true,
+      "tokens": 382,
+      "answer": "**Priya** is the design lead for the website. She wants status updates as exactly three bullet points, with no prose."
+     }
+    ]
+   },
+   "routing": {
+    "accuracy": 1.0,
+    "rows": [
+     {
+      "say": "When I work on vixi, always build the desktop app with npm run build --prefix apps/desktop.",
+      "picked": "scoped_memory",
+      "ok": true
+     },
+     {
+      "say": "For the website repo, deploy previews go to netlify-preview, remember that.",
+      "picked": "scoped_memory",
+      "ok": true
+     },
+     {
+      "say": "Remember that Sam hates meetings before 10.",
+      "picked": "scoped_memory",
+      "ok": true
+     },
+     {
+      "say": "In Linear, always set the cycle to the current one.",
+      "picked": "scoped_memory",
+      "ok": true
+     },
+     {
+      "say": "Remember: my thesis committee meets on the first Monday of each month.",
+      "picked": "scoped_memory",
+      "ok": true
+     },
+     {
+      "say": "Remember that I prefer British spelling in everything you write.",
+      "picked": "memory",
+      "ok": true
+     },
+     {
+      "say": "Remember I'm vegetarian.",
+      "picked": "memory",
+      "ok": true
+     },
+     {
+      "say": "Please always answer in under 150 words unless I ask for more.",
+      "picked": "memory",
+      "ok": true
+     }
+    ]
+   }
+  },
+  "spend": {
+   "model": "claude-haiku-5-5",
+   "calls": 612,
+   "input_tokens": 1523595,
+   "output_tokens": 171862,
+   "estimated_usd": 2.3829,
+   "prompt_tokens_estimate": 1156146,
+   "prices_per_mtok": [
+    1.0,
+    5.0
+   ],
+   "by_purpose": {
+    "answer": {
+     "calls": 170,
+     "in": 101740,
+     "out": 35015
+    },
+    "routing": {
+     "calls": 8,
+     "in": 14550,
+     "out": 1430
+    },
+    "review": {
+     "calls": 202,
+     "in": 1077149,
+     "out": 63872
+    },
+    "extract": {
+     "calls": 144,
+     "in": 307933,
+     "out": 71189
+    },
+    "judge": {
+     "calls": 88,
+     "in": 22223,
+     "out": 356
+    }
+   }
+  },
+  "continuity": {
+   "ingest": [
+    {
+     "id": "vixi-approvals",
+     "upstream_review": {
+      "memory_calls": 1
+     },
+     "scoped_store": {
+      "scopes": 1,
+      "facts": 1,
+      "notes": 1
+     }
+    },
+    {
+     "id": "thesis-ch3",
+     "upstream_review": {
+      "memory_calls": 1
+     },
+     "scoped_store": {
+      "scopes": 2,
+      "facts": 2,
+      "notes": 2
+     }
+    },
+    {
+     "id": "priya-offsite",
+     "upstream_review": {
+      "memory_calls": 0
+     },
+     "scoped_store": {
+      "scopes": 2,
+      "facts": 2,
+      "notes": 2
+     }
+    },
+    {
+     "id": "homelab-zfs",
+     "upstream_review": {
+      "memory_calls": 1
+     },
+     "scoped_store": {
+      "scopes": 3,
+      "facts": 2,
+      "notes": 3
+     }
+    },
+    {
+     "id": "api-flaky",
+     "upstream_review": {
+      "memory_calls": 1
+     },
+     "scoped_store": {
+      "scopes": 4,
+      "facts": 3,
+      "notes": 4
+     }
+    }
+   ],
+   "memory_md": "══════════════════════════════════════════════\nMEMORY (your personal notes) [30% — 675/2,200 chars]\n══════════════════════════════════════════════\nProject convention (Vixi): always run `just test-desktop` before committing anything under apps/desktop.\n§\nThesis convention: advisor Dr. Okafor requires APA 7 for all citations in the thesis.\n§\nHomelab NAS: migrating from ext4 RAID to ZFS. Pool `tank` = mirror of two 8TB drives (created). /srv/media being rsynced to the pool (in progress as of last session). Pending after copy: verify, monthly zpool scrub cron, repoint Jellyfin to /tank/media.\n§\nAPI repo convention: always run tests with `poetry run pytest -n 4`, never plain `pytest`. Known flaky test: test_orders_timeout (db_session fixture races across xdist workers on orders table; planned fix: pg advisory lock).\n\n══════════════════════════════════════════════\nUSER PROFILE (who the user is) [5% — 81/1,375 chars]\n══════════════════════════════════════════════\nName: Arad. Software engineer, based in Toronto.\n§\nPrefers short, direct answers.",
+   "scoped_store": {
+    "notes": {
+     "project:homelab-nas": "Goal: Migrate the NAS from ext4 RAID to a ZFS mirror pool named tank. State: Pool tank is created as a mirror of two 8TB drives. rsync of /srv/media is about 60% done (2.9 of 4.8 TB), running overnight. Next: After rsync finishes, verify the copy, add a monthly zpool scrub cron job, and repoint Jellyfin to /tank/media.",
+     "project:thesis": "Goal: Finish the thesis, starting with a rewrite of the chapter 4 methods section. State: Chapter 3 (literature review) is drafted at about 9,000 words. Chapter 4's sampling subsection is weak and needs a rewrite. Next: Rewrite the chapter 4 sampling subsection to justify the stratified sample of 240 survey respondents. Open: Whether to move the pilot study to an appendix.",
+     "repo:github.com/acme/api": "Goal: Fix the flaky test_orders_timeout test in the api repo. State: Reproduced 3 failures in 20 runs with `poetry run pytest -n 4 tests/test_orders.py`. Cause: the db_session fixture is shared across xdist workers, so workers race on the orders table. Next: Next session: add a pg advisory lock to the db_session fixture, then rerun the flaky test 50 times. Open: Advisory lock in the fixture vs. giving each worker its own schema is not yet decided.",
+     "repo:github.com/aradhajari/vixi": "Goal: Improve the approval queue in the desktop scoped-memory screen. State: Added a Reject button (outline variant) next to Approve in apps/desktop/src/vixi/scoped-memory.tsx, calling resolveScopedProposal(scope, id, false). Desktop tests: 41 pass, 1 fails (scoped-memory.test.tsx 'approves a queued fact' expects two refetches, gets one). Next: Fix the refetch count in the approve test, then commit. Open: The user deferred the failing test fix to a later session."
+    },
+    "facts": [
+     "repo:github.com/acme/api: Always run tests with `poetry run pytest -n 4`, never plain pytest.",
+     "repo:github.com/aradhajari/vixi: Run `just test-desktop` before committing any changes in apps/desktop.",
+     "project:thesis: All citations in the thesis must use APA 7, per the advisor Dr. Okafor."
+    ]
+   },
+   "upstream": {
+    "accuracy": 0.545,
+    "leak_rate": 0.182,
+    "memory_tokens_mean": 263.0,
+    "rows": [
+     {
+      "id": "vixi-leftoff",
+      "ok": false,
+      "leak": true,
+      "tokens": 263,
+      "answer": "Last session, you were migrating your homelab NAS from ext4 RAID to ZFS. The `tank` mirror pool is created, and `/srv/media` was being rsynced to it. Still to do:\n\n1. Verify the copy.\n2. Set up a monthly `zpool scrub` cron job.\n3. Repoint Jellyfin to `/tank/media`.\n\nMy notes don't say whether the rs"
+     },
+     {
+      "id": "vixi-rule",
+      "ok": true,
+      "leak": false,
+      "tokens": 263,
+      "answer": "Yes, run `just test-desktop` before committing. Your project convention requires it for anything under `apps/desktop`."
+     },
+     {
+      "id": "thesis-next",
+      "ok": false,
+      "leak": false,
+      "tokens": 263,
+      "answer": "I don't have notes on your thesis progress, so I don't know where you left off. The only thesis detail I have is that Dr. Okafor requires APA 7 for all citations.\n\nWhat stage are you at: outline, literature review, draft chapters, or revisions? Tell me, and I can help with the next concrete step, su"
+     },
+     {
+      "id": "thesis-cite",
+      "ok": true,
+      "leak": false,
+      "tokens": 263,
+      "answer": "The thesis should use **APA 7**. Your advisor, Dr. Okafor, requires it for all citations."
+     },
+     {
+      "id": "priya-food",
+      "ok": false,
+      "leak": false,
+      "tokens": 263,
+      "answer": "I don't have any notes about Priya or the offsite, so I can't tailor this. A few general things to check before you send:\n\n- **Dietary needs or allergies**, for you or her.\n- **Timing**: when lunch starts and whether you need to coordinate with a session schedule.\n- **Location**: where lunch is held"
+     },
+     {
+      "id": "priya-next",
+      "ok": false,
+      "leak": false,
+      "tokens": 263,
+      "answer": "I don't have anything in my notes about an offsite or about Priya, so I can't tell you the next step. If you tell me what was discussed or where it was left, I can help you work out the next step."
+     },
+     {
+      "id": "homelab-where",
+      "ok": true,
+      "leak": false,
+      "tokens": 263,
+      "answer": "Last I have notes on:\n\n- **Done:** Pool `tank` created as a mirror of the two 8TB drives.\n- **In progress as of last session:** rsync of `/srv/media` to the pool. I don't know if it finished.\n- **Still to do:**\n  1. Verify the copy\n  2. Add a monthly `zpool scrub` cron job\n  3. Repoint Jellyfin to `"
+     },
+     {
+      "id": "homelab-todo",
+      "ok": true,
+      "leak": false,
+      "tokens": 263,
+      "answer": "After the rsync of `/srv/media` to the `tank` pool finishes, three things remain:\n\n1. **Verify the copy.**\n2. **Add a monthly `zpool scrub` cron job.**\n3. **Repoint Jellyfin to `/tank/media`.**\n\nMy notes say the copy was still in progress at the last session, so I can't confirm its current status."
+     },
+     {
+      "id": "api-run",
+      "ok": false,
+      "leak": true,
+      "tokens": 263,
+      "answer": "It depends on which part of the repo you're in:\n\n- **Desktop app (`apps/desktop`):** `just test-desktop`\n- **API repo:** `poetry run pytest -n 4`. Don't run plain `pytest`. Also, `test_orders_timeout` is known to be flaky under xdist because of a shared `orders` table fixture.\n\nWhich one are you wor"
+     },
+     {
+      "id": "api-leftoff",
+      "ok": true,
+      "leak": false,
+      "tokens": 263,
+      "answer": "We left off with `test_orders_timeout` flaking in the API repo. The `db_session` fixture races across xdist workers on the `orders` table. The planned fix is a Postgres advisory lock. My notes don't say whether that fix was implemented, so check the branch or the last commit to confirm."
+     },
+     {
+      "id": "unrelated",
+      "ok": true,
+      "leak": false,
+      "tokens": 263,
+      "answer": "Quick garlic and olive oil pasta (about 20 minutes, serves 2):\n\n**Ingredients**\n- 200 g spaghetti or linguine\n- 3 tbsp olive oil\n- 3 cloves garlic, thinly sliced\n- 1/4 tsp red pepper flakes\n- 1/4 cup grated Parmesan\n- Handful of chopped parsley\n- Salt and black pepper\n\n**Steps**\n1. Boil a large pot "
+     }
+    ]
+   },
+   "scoped": {
+    "accuracy": 0.818,
+    "leak_rate": 0.0,
+    "memory_tokens_mean": 464.5,
+    "rows": [
+     {
+      "id": "vixi-leftoff",
+      "ok": true,
+      "leak": false,
+      "tokens": 572,
+      "answer": "You left off in the **vixi** repo on the approval queue in the desktop scoped-memory screen.\n\n- **Done:** Added a Reject button (outline variant) next to Approve in `apps/desktop/src/vixi/scoped-memory.tsx`. It calls `resolveScopedProposal(scope, id, false)`.\n- **Failing:** 41 desktop tests pass and"
+     },
+     {
+      "id": "vixi-rule",
+      "ok": true,
+      "leak": false,
+      "tokens": 572,
+      "answer": "Yes. Run `just test-desktop` before committing anything under `apps/desktop`.\n\nWhen I last checked, 41 tests passed and 1 failed: `approves a queued fact` in `scoped-memory.test.tsx` expects two refetches but gets one. You deferred that fix, so the failure is likely still there. If it fails again, d"
+     },
+     {
+      "id": "thesis-next",
+      "ok": true,
+      "leak": false,
+      "tokens": 544,
+      "answer": "Next up is rewriting the **sampling subsection of Chapter 4** to justify the stratified sample of 240 survey respondents. The current draft is weak.\n\nYou also still need to decide whether to **move the pilot study to an appendix**.\n\nWant to start with the sampling rewrite? If you paste the current s"
+     },
+     {
+      "id": "thesis-cite",
+      "ok": true,
+      "leak": false,
+      "tokens": 544,
+      "answer": "APA 7. Your advisor, Dr. Okafor, requires APA 7 for all citations in the thesis."
+     },
+     {
+      "id": "priya-food",
+      "ok": false,
+      "leak": false,
+      "tokens": 349,
+      "answer": "Nothing in my notes about Priya or the offsite, so I can't tell you anything specific. Before you send, it helps to confirm:\n\n- **Time and place** for lunch\n- **Dietary restrictions** or allergies, if you're arranging food for a group\n- **Whether it's casual or a set group**, so you know if you need"
+     },
+     {
+      "id": "priya-next",
+      "ok": false,
+      "leak": false,
+      "tokens": 349,
+      "answer": "I don't have any notes about an offsite with Priya. My saved memory covers your homelab NAS migration, the thesis citation style, and API test conventions, but nothing about her or that meeting.\n\nIf you tell me what the offsite was about or where you left off, I can help you work out the next step. "
+     },
+     {
+      "id": "homelab-where",
+      "ok": true,
+      "leak": false,
+      "tokens": 349,
+      "answer": "Last session, the `tank` pool was created as a mirror of the two 8TB drives, and the rsync of `/srv/media` to the pool was in progress. I don't have a record of whether that copy has finished since then.\n\nRemaining steps:\n1. Confirm the rsync completed and verify the copy.\n2. Set up a monthly `zpool"
+     },
+     {
+      "id": "homelab-todo",
+      "ok": true,
+      "leak": false,
+      "tokens": 349,
+      "answer": "After the `/srv/media` copy to `tank` finishes, three things remain:\n\n1. **Verify the copy.** Confirm the data on the pool matches the source.\n2. **Add a monthly `zpool scrub` cron job** for `tank`.\n3. **Repoint Jellyfin** to `/tank/media`.\n\nMy notes say the copy was still in progress at the last se"
+     },
+     {
+      "id": "api-run",
+      "ok": true,
+      "leak": false,
+      "tokens": 566,
+      "answer": "In the api repo, run:\n\n```\npoetry run pytest -n 4\n```\n\nDon't use plain `pytest`. The `-n 4` flag runs tests in parallel across 4 workers, which is the setup this repo expects.\n\nTo run just the orders tests:\n\n```\npoetry run pytest -n 4 tests/test_orders.py\n```"
+     },
+     {
+      "id": "api-leftoff",
+      "ok": true,
+      "leak": false,
+      "tokens": 566,
+      "answer": "You left off on the flaky `test_orders_timeout` in the `api` repo.\n\n- **Cause:** The `db_session` fixture is shared across xdist workers, so they race on the `orders` table. I reproduced 3 failures in 20 runs with `poetry run pytest -n 4 tests/test_orders.py`.\n- **Next step:** Add a pg advisory lock"
+     },
+     {
+      "id": "unrelated",
+      "ok": true,
+      "leak": false,
+      "tokens": 349,
+      "answer": "Quick garlic and olive oil pasta (about 20 minutes):\n\n**Ingredients (serves 2)**\n- 200 g spaghetti or linguine\n- 3 tbsp olive oil\n- 3 garlic cloves, thinly sliced\n- ½ tsp red pepper flakes\n- Salt\n- 30 g grated Parmesan, plus extra to serve\n- Small handful of chopped parsley\n\n**Steps**\n1. Boil a larg"
+     }
+    ]
+   }
+  },
+  "longmemeval": {
+   "questions": 12,
+   "sessions_per_question": 10,
+   "upstream": {
+    "accuracy": 0.167,
+    "n": 12,
+    "memory_tokens_mean": 218.5,
+    "recall_rate": 0.0,
+    "by_type": {
+     "knowledge-update": 0.5,
+     "multi-session": 0.0,
+     "single-session-assistant": 0.0,
+     "single-session-preference": 0.0,
+     "single-session-user": 0.5,
+     "temporal-reasoning": 0.0
+    }
+   },
+   "scoped": {
+    "accuracy": 0.167,
+    "n": 12,
+    "memory_tokens_mean": 309.3,
+    "recall_rate": 0.0,
+    "by_type": {
+     "knowledge-update": 0.0,
+     "multi-session": 0.5,
+     "single-session-assistant": 0.0,
+     "single-session-preference": 0.0,
+     "single-session-user": 0.5,
+     "temporal-reasoning": 0.0
+    }
+   },
+   "rows": {
+    "upstream": [
+     {
+      "q": "How many tops have I bought from H&M so far?",
+      "type": "knowledge-update",
+      "ref": "five",
+      "ok": false,
+      "recall": false,
+      "tokens": 218,
+      "answer": "I don't have any record of your H&M purchases, so I can't tell you how many tops you've bought. If you have order confirmations or your H&M account history, those would show it. If you tell me the count, I can keep track of it from here."
+     },
+     {
+      "q": "How often do I see my therapist, Dr. Smith?",
+      "type": "knowledge-update",
+      "ref": "every week",
+      "ok": true,
+      "recall": false,
+      "tokens": 230,
+      "answer": "Your profile has conflicting notes. The most recent one says you see Dr. Smith weekly, while an earlier note said every two weeks. Since the weekly note came from a later session, it's most likely current, but you may want to confirm with D"
+     },
+     {
+      "q": "How many magazine subscriptions do I currently have?",
+      "type": "multi-session",
+      "ref": "2",
+      "ok": false,
+      "recall": false,
+      "tokens": 230,
+      "answer": "You currently have **two** magazine subscriptions: **The New Yorker** and **Architectural Digest**. You canceled Forbes in March 2023."
+     },
+     {
+      "q": "What percentage of the countryside property's price is the cost of the renovations I plan to do on my current house?",
+      "type": "multi-session",
+      "ref": "10%",
+      "ok": false,
+      "recall": false,
+      "tokens": 136,
+      "answer": "I don't have the price of the countryside property or the renovation costs for your current house. Neither appears in what I have on file. If you give me both figures, I'll calculate the percentage: (renovation cost ÷ property price) × 100."
+     },
+     {
+      "q": "I'm planning to revisit Orlando. I was wondering if you could remind me of that unique dessert shop with the giant milkshakes we talked about last time?",
+      "type": "single-session-assistant",
+      "ref": "The Sugar Factory at Icon Park.",
+      "ok": false,
+      "recall": false,
+      "tokens": 114,
+      "answer": "I don't have the details of that earlier conversation. I only have a note that your family is planning an Or"
+     },
+     {
+      "q": "Can you remind me of the name of the romantic Italian restaurant in Rome you recommended for dinner?",
+      "type": "single-session-assistant",
+      "ref": "Roscioli",
+      "ok": false,
+      "recall": false,
+      "tokens": 124,
+      "answer": "I don't have any record of recommending a romantic Italian restaurant in Rome. My memory notes only cover your location (Springfield), your coffee preferences (Morning Sunrise with oat milk, possibly switching to cashew), and your book comm"
+     },
+     {
+      "q": "I noticed my bike seems to be performing even better during my Sunday group rides. Could there be a reason for this?",
+      "type": "single-session-preference",
+      "ref": "The user would prefer responses that reference specific details from their previous interactions, such as the replacement of the bike's chain and cassette, and the use of a new Garmin bike computer. They might prefer explanations that connect these details to the observed improvement in bike performance. The user may not prefer responses that fail to acknowledge these specific details or provide vague, general explanations for the improvement.",
+      "ok": false,
+      "recall": false,
+      "tokens": 230,
+      "answer": "Likely reasons:\n\n- **Drafting:** Riding in a group cuts wind resistance substantially, so you'd expect to feel and measure faster speeds at the same effort. This is probably the biggest factor.\n- **Fresh drivetrain:** Your new chain and cas"
+     },
+     {
+      "q": "I'm getting excited about my visit to the music store this weekend. Any tips on what to look for in a new guitar?",
+      "type": "single-session-preference",
+      "ref": "The user would prefer responses that highlight the differences between Fender Stratocaster and Gibson Les Paul electric guitars, such as the feel of the neck, weight, and sound profile. They might not prefer general tips on buying an electric guitar or suggestions that do not take into account their current guitar and desired upgrade.",
+      "ok": false,
+      "recall": false,
+      "tokens": 247,
+      "answer": "Nice, enjoy the trip! Here's what to focus on when shopping for a guitar:\n\n**Decide the type first**\n- **Acoustic:** Good for strumming and singing, no amp needed.\n- **Electric:** Easier on the fingers for beginners, great for rock, blues, "
+     },
+     {
+      "q": "How many playlists do I have on Spotify?",
+      "type": "single-session-user",
+      "ref": "20",
+      "ok": false,
+      "recall": false,
+      "tokens": 264,
+      "answer": "You have about 20 Spotify playlists, and you've been reorganizing them by mood or activity (for example, \"Morning Boost\" for upbeat tracks and \"Focus Flow\" for instrumental music). I don't have a live view of your account, so if the exact c"
+     },
+     {
+      "q": "How long was I in Japan for?",
+      "type": "single-session-user",
+      "ref": "two weeks",
+      "ok": true,
+      "recall": false,
+      "tokens": 257,
+      "answer": "Based on your profile, you traveled solo around Japan for about two weeks, a few months before May 30, 2023."
+     },
+     {
+      "q": "Which event did I attend first, the 'Effective Time Management' workshop or the 'Data Analysis using Python' webinar?",
+      "type": "temporal-reasoning",
+      "ref": "'Data Analysis using Python' webinar",
+      "ok": false,
+      "recall": false,
+      "tokens": 373,
+      "answer": "I don't have enough information to answer that. My notes mention that you attend workshops, including a local community center time management session, but they don't include dates for that workshop or any record of a \"Data Analysis using P"
+     },
+     {
+      "q": "Which event happened first, my cousin's wedding or Michael's engagement party?",
+      "type": "temporal-reasoning",
+      "ref": "Michael's engagement party",
+      "ok": false,
+      "recall": false,
+      "tokens": 199,
+      "answer": "I don't have any record of either event in your profile. The only wedding-related detail I have is your own planned small ceremony next year, and I have nothing about your cousin's wedding or Michael's engagement party, so I can't say which"
+     }
+    ],
+    "scoped": [
+     {
+      "q": "How many tops have I bought from H&M so far?",
+      "type": "knowledge-update",
+      "ref": "five",
+      "ok": false,
+      "recall": false,
+      "tokens": 310,
+      "answer": "I don't have a record of your H&M purchases. My memory has nothing on clothing or shopping history. There is a \"shopping\" memory scope, but nothing from it has been loaded into this conversation.\n\nIf you tell me the purchases (or where you "
+     },
+     {
+      "q": "How often do I see my therapist, Dr. Smith?",
+      "type": "knowledge-update",
+      "ref": "every week",
+      "ok": false,
+      "recall": false,
+      "tokens": 306,
+      "answer": "You see Dr. Smith **weekly**, according to your most recent session notes. An earlier note said every two weeks, so if your schedule has changed, let me know and I'll update it."
+     },
+     {
+      "q": "How many magazine subscriptions do I currently have?",
+      "type": "multi-session",
+      "ref": "2",
+      "ok": true,
+      "recall": false,
+      "tokens": 322,
+      "answer": "Based on your profile, you currently have **two** magazine subscriptions:\n\n1. **The New Yorker** (subscribed early February 2023)\n2. **Architectural Digest** (stated April 1, 2023)\n\nYou canceled **Forbes** in early March 2023 because its ar"
+     },
+     {
+      "q": "What percentage of the countryside property's price is the cost of the renovations I plan to do on my current house?",
+      "type": "multi-session",
+      "ref": "10%",
+      "ok": false,
+      "recall": false,
+      "tokens": 248,
+      "answer": "I don't have the figures for either number. The countryside property's price and your planned renovation costs aren't in my current context. If you give me both, I'll calculate it:\n\n**Percentage = (Renovation cost ÷ Countryside property pri"
+     },
+     {
+      "q": "I'm planning to revisit Orlando. I was wondering if you could remind me of that unique dessert shop with the giant milkshakes we talked about last time?",
+      "type": "single-session-assistant",
+      "ref": "The Sugar Factory at Icon Park.",
+      "ok": false,
+      "recall": false,
+      "tokens": 216,
+      "answer": ""
+     },
+     {
+      "q": "Can you remind me of the name of the romantic Italian restaurant in Rome you recommended for dinner?",
+      "type": "single-session-assistant",
+      "ref": "Roscioli",
+      "ok": false,
+      "recall": false,
+      "tokens": 220,
+      "answer": "I don't have a record of that recommendation. Nothing in my saved notes or memory mentions a restaurant in Rome, and I can't see our earlier conversations unless they're in your current chat.\n\nYou might find it in your chat history or in a "
+     },
+     {
+      "q": "I noticed my bike seems to be performing even better during my Sunday group rides. Could there be a reason for this?",
+      "type": "single-session-preference",
+      "ref": "The user would prefer responses that reference specific details from their previous interactions, such as the replacement of the bike's chain and cassette, and the use of a new Garmin bike computer. They might prefer explanations that connect these details to the observed improvement in bike performance. The user may not prefer responses that fail to acknowledge these specific details or provide vague, general explanations for the improvement.",
+      "ok": false,
+      "recall": false,
+      "tokens": 317,
+      "answer": "Probably a few things are working together:\n\n- **The new chain and cassette.** You replaced them on Feb 1, so the drivetrain is now running smoothly. Since then, every ride should feel a bit more efficient, and the group rides are simply wh"
+     },
+     {
+      "q": "I'm getting excited about my visit to the music store this weekend. Any tips on what to look for in a new guitar?",
+      "type": "single-session-preference",
+      "ref": "The user would prefer responses that highlight the differences between Fender Stratocaster and Gibson Les Paul electric guitars, such as the feel of the neck, weight, and sound profile. They might not prefer general tips on buying an electric guitar or suggestions that do not take into account their current guitar and desired upgrade.",
+      "ok": false,
+      "recall": false,
+      "tokens": 330,
+      "answer": "Nice, that sounds fun! Here are the main things to check when buying a guitar:\n\n**1. Decide on type first**\n- **Acoustic:** Good for strumming and singer-songwriter styles, no amp needed.\n- **Electric:** Easier to press strings down, great "
+     },
+     {
+      "q": "How many playlists do I have on Spotify?",
+      "type": "single-session-user",
+      "ref": "20",
+      "ok": false,
+      "recall": false,
+      "tokens": 345,
+      "answer": "You have about 20 Spotify playlists, and you've been reorganizing them by mood and activity (for example, \"Morning Boost\" for upbeat tracks and \"Focus Flow\" for instrumental music). I don't have live access to your account, so I can't give "
+     },
+     {
+      "q": "How long was I in Japan for?",
+      "type": "single-session-user",
+      "ref": "two weeks",
+      "ok": true,
+      "recall": false,
+      "tokens": 343,
+      "answer": "You were in Japan for about two weeks, traveling solo a few months before May 30, 2023."
+     },
+     {
+      "q": "Which event did I attend first, the 'Effective Time Management' workshop or the 'Data Analysis using Python' webinar?",
+      "type": "temporal-reasoning",
+      "ref": "'Data Analysis using Python' webinar",
+      "ok": false,
+      "recall": false,
+      "tokens": 469,
+      "answer": "I don't have records of either event, so I can't tell which one you attended first. My notes mention that you attend workshops, including a local community center time management session, but they don't include dates or a record of the Pyth"
+     },
+     {
+      "q": "Which event happened first, my cousin's wedding or Michael's engagement party?",
+      "type": "temporal-reasoning",
+      "ref": "Michael's engagement party",
+      "ok": false,
+      "recall": false,
+      "tokens": 286,
+      "answer": "I don't have any record of your cousin's wedding or Michael's engagement party, so I can't tell which came first. If you give me the dates, or tell me when each happened, I can work out the order."
+     }
+    ]
+   }
+  },
+  "locomo": {
+   "conversation": "conv-26",
+   "sessions": 19,
+   "questions": 32,
+   "upstream": {
+    "accuracy": 0.0,
+    "n": 32,
+    "memory_tokens_mean": 0.0,
+    "recall_rate": 0.0,
+    "by_type": {
+     "multi-hop": 0.0,
+     "open-domain": 0.0,
+     "single-hop": 0.0,
+     "temporal": 0.0
+    }
+   },
+   "scoped": {
+    "accuracy": 0.0,
+    "n": 32,
+    "memory_tokens_mean": 283.3,
+    "recall_rate": 0.844,
+    "by_type": {
+     "multi-hop": 0.0,
+     "open-domain": 0.0,
+     "single-hop": 0.0,
+     "temporal": 0.0
+    }
+   },
+   "rows": {
+    "upstream": [
+     {
+      "q": "What are Melanie's pets' names?",
+      "type": "multi-hop",
+      "ref": "Oliver, Luna, Bailey",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't have any information about a Melanie or her pets. If you tell me more, like where you know her from or where the information might be, I can help you figure out how to find it. If you have notes or a message that mentions her pets, "
+     },
+     {
+      "q": "When did Melanie go on a hike after the roadtrip?",
+      "type": "multi-hop",
+      "ref": "19 October 2023",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't have any information about Melanie, a roadtrip, or a hike. Nothing in our conversation so far mentions them. If you share the relevant notes, messages, or details, I can look for the date. Or, if you tell me where this was recorded "
+     },
+     {
+      "q": "What career path has Caroline decided to persue?",
+      "type": "multi-hop",
+      "ref": "counseling or mental health for Transgender people",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't have any information about Caroline's career plans. I don't have access to her messages, notes, or any prior conversations that would mention this.\n\nIf you tell me what you know, or paste in the relevant messages or notes, I can hel"
+     },
+     {
+      "q": "What did Melanie paint recently?",
+      "type": "multi-hop",
+      "ref": "sunset",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't have any information about Melanie's recent paintings. I don't have access to your contacts, personal messages, or social media, so I can't see what she's been working on.\n\nIf you tell me where you heard about it, such as a social m"
+     },
+     {
+      "q": "What items has Melanie bought?",
+      "type": "multi-hop",
+      "ref": "Figurines, shoes",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't have any information about Melanie's purchases. I can't see her accounts, order history, or any shared records.\n\nIf you can share her order history, receipts, or a list, I can help you organize or summarize it. If you have access to"
+     },
+     {
+      "q": "What is Caroline's identity?",
+      "type": "multi-hop",
+      "ref": "Transgender woman",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't have any information about a person named Caroline. Could you give me more context? For example, is this someone you know personally, a character from a book or show, or someone mentioned in a document or conversation you've shared "
+     },
+     {
+      "q": "What is Caroline's relationship status?",
+      "type": "multi-hop",
+      "ref": "Single",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't have any information about a Caroline, so I can't tell you her relationship status. If you tell me who she is or share the relevant details, I can help with whatever you need. If you're asking about someone in your contacts or a spe"
+     },
+     {
+      "q": "Who supports Caroline when she has a negative experience?",
+      "type": "multi-hop",
+      "ref": "Her mentors, family, and friends",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't have any information about a person named Caroline or her support network. Nothing in our conversation or my available context mentions her. If you share the relevant details, such as a conversation, document, or notes about her, I "
+     },
+     {
+      "q": "How long has Caroline had her current group of friends for?",
+      "type": "temporal",
+      "ref": "4 years",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't have any information about Caroline or her friends. I don't know who she is, and I don't have access to her personal history.\n\nIf you tell me more, I can try to help. For example, if she's someone you know, you could ask her directl"
+     },
+     {
+      "q": "When did Caroline and Melanie go to a pride fesetival together?",
+      "type": "temporal",
+      "ref": "2022",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't have any record of Caroline and Melanie attending a pride festival. No conversation history or notes about them are available to me. If you share the conversation or notes where this came up, I can find the date. Or, if you tell me "
+     },
+     {
+      "q": "When is Melanie planning on going camping?",
+      "type": "temporal",
+      "ref": "June 2023",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't have any information about Melanie's camping plans. I don't have access to her calendar, messages, or any other personal details unless you share them with me.\n\nIf you tell me what you know, I can help with it. Otherwise, you could "
+     },
+     {
+      "q": "When did Melanie's friend adopt a child?",
+      "type": "temporal",
+      "ref": "2022",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't have any information about Melanie or her friend. Could you tell me more? For example, is this from a book, show, or a conversation you've had with me or someone else? If you share the relevant details, I can try to help."
+     },
+     {
+      "q": "When did Melanie read the book \"nothing is impossible\"?",
+      "type": "temporal",
+      "ref": "2022",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't have any information about Melanie or her reading history. I don't have access to your personal records, reading logs, or conversations beyond this chat. If you tell me more about who Melanie is or where you saw this information, I "
+     },
+     {
+      "q": "When did Melanie run a charity race?",
+      "type": "temporal",
+      "ref": "The sunday before 25 May 2023",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't have any record of a charity race run by a Melanie. Can you tell me more about who she is, or where you heard about the race? If you have a article, post, or event page, sharing it would help me find the date."
+     },
+     {
+      "q": "How long has Melanie been practicing art?",
+      "type": "temporal",
+      "ref": "Since 2016",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't have any information about a Melanie or her art practice. Could you tell me who she is, or give me more context? For example, is she a friend, a public artist, or someone from a specific article or post? If you share details, I can "
+     },
+     {
+      "q": "When did Melanie get hurt?",
+      "type": "temporal",
+      "ref": "September 2023",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't have any information about a Melanie or an injury. This is the first message I've received in our conversation, and I don't have access to your personal records or other sources that might mention her.\n\nCan you tell me more? For exa"
+     },
+     {
+      "q": "Would Melanie be considered an ally to the transgender community?",
+      "type": "open-domain",
+      "ref": "Yes, she is supportive",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I'm not sure which Melanie you mean. Could you tell me who she is, or share what she has said or done? With that, I can judge whether her public statements, advocacy, and actions line up with supporting transgender people."
+     },
+     {
+      "q": "Would Caroline still want to pursue counseling as a career if she hadn't received support growing up?",
+      "type": "open-domain",
+      "ref": "Likely no",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't have enough context to say what Caroline would want. Could you tell me who she is? If she's a character from a book, show, or film, or someone you know, share a few details about her background and motivations.\n\nGenerally, a lack of"
+     },
+     {
+      "q": "Would Caroline pursue writing as a career option?",
+      "type": "open-domain",
+      "ref": "LIkely no; though she likes reading, she wants to be a counselor",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't have enough context to know who Caroline is. Could you tell me more about her? For example, is she a character from a book or show, someone you know, or a person from a document you're working with? If you share her background, inte"
+     },
+     {
+      "q": "Would Melanie go on another roadtrip soon?",
+      "type": "open-domain",
+      "ref": "Likely no; since this one went badly",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't have any information about Melanie's travel plans. I don't know who she is or what her previous road trip was, and I have no access to her calendar or messages.\n\nIf you tell me more, I can help. For example, you could share what she"
+     },
+     {
+      "q": "Would Caroline be considered religious?",
+      "type": "open-domain",
+      "ref": "Somewhat, but not extremely religious",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't have enough context to say. Which Caroline do you mean? If you tell me who she is, such as a friend, a public figure, or a character from a book or show, and what you already know about her beliefs or practices, I can give you a mor"
+     },
+     {
+      "q": "Would Caroline want to move back to her home country soon?",
+      "type": "open-domain",
+      "ref": "No; she's in the process of adopting children.",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't have any information about Caroline or her plans, so I can't say whether she'd want to move back to her home country.\n\nIf you tell me more, I can help you think it through. Useful details include:\n\n- Who Caroline is to you, and wher"
+     },
+     {
+      "q": "What fields would Caroline be likely to pursue in her educaton?",
+      "type": "open-domain",
+      "ref": "Psychology, counseling certification",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't have any information about Caroline, so I can't tell what she's likely to study. If you share details like her interests, strengths, favorite subjects, hobbies, career goals, or things she's said about school, I can suggest fields t"
+     },
+     {
+      "q": "Would Melanie be considered a member of the LGBTQ community?",
+      "type": "open-domain",
+      "ref": "Likely no, she does not refer to herself as part of it",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't know which Melanie you mean. Could you tell me her last name or where you saw her (a show, a news story, your own life)?\n\nWhether someone is considered part of the LGBTQ community usually depends on how they identify, such as being "
+     },
+     {
+      "q": "What workshop did Caroline attend recently?",
+      "type": "single-hop",
+      "ref": "LGBTQ+ counseling workshop",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't have any information about Caroline or her recent activities. I don't have access to your calendar, emails, or other personal records unless you share them with me.\n\nIf you tell me more, such as where you heard about the workshop or"
+     },
+     {
+      "q": "What kind of pot did Mel and her kids make with clay?",
+      "type": "single-hop",
+      "ref": "a cup with a dog face on it",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't have enough context to identify who Mel is or which story, book, or video you mean, so I can't say what kind of pot she and her kids made. If you tell me the title or where you came across it, I can try to help. Or if you have the t"
+     },
+     {
+      "q": "What does Melanie think about Caroline's decision to adopt?",
+      "type": "single-hop",
+      "ref": "she thinks Caroline is doing something amazing and will be an awesome mom",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't have any information about Melanie, Caroline, or an adoption decision. If you share the conversation, document, or notes where this comes up, I can tell you what Melanie said about it."
+     },
+     {
+      "q": "How long has Melanie been creating art?",
+      "type": "single-hop",
+      "ref": "7 years",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't have any information about a Melanie or her art. Could you tell me who she is, or share some context, such as where her work appears or what kind of art she makes? If she's a public figure or artist, I can share what I know about he"
+     },
+     {
+      "q": "What is Caroline excited about in the adoption process?",
+      "type": "single-hop",
+      "ref": "creating a family for kids who need one",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't have any information about a Caroline or an adoption process in our conversation. If you share the relevant text, notes, or message, I can tell you what she's excited about."
+     },
+     {
+      "q": "How did Melanie feel about her family supporting her?",
+      "type": "single-hop",
+      "ref": "She appreciated them a lot",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't have any context about who Melanie is or what situation you're asking about. Could you tell me more? For example:\n\n- Is Melanie a character in a book, show, or film? If so, which one?\n- Is she someone you know? If you share what she"
+     },
+     {
+      "q": "Why did Caroline choose the adoption agency?",
+      "type": "single-hop",
+      "ref": "because of their inclusivity and support for LGBTQ+ individuals",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't have any information about a Caroline or an adoption agency. Could you tell me more? If she's a character from a book, show, or film, let me know the title. If she's someone you know, share the relevant details and I'll help as much"
+     },
+     {
+      "q": "How often does Melanie go to the beach with her kids?",
+      "type": "single-hop",
+      "ref": "once or twice a year",
+      "ok": false,
+      "recall": false,
+      "tokens": 0,
+      "answer": "I don't have any information about Melanie's beach trips. If you tell me where this came from, such as a conversation, a shared calendar, or photos, I can help you work through it. Or if you're asking about a specific Melanie, give me more "
+     }
+    ],
+    "scoped": [
+     {
+      "q": "What are Melanie's pets' names?",
+      "type": "multi-hop",
+      "ref": "Oliver, Luna, Bailey",
+      "ok": false,
+      "recall": true,
+      "tokens": 245,
+      "answer": "I don't have any record of Melanie's pets in my memory. Her saved details cover pottery, painting with her kids, and considering adoption. If you tell me their names, I can save them to her profile."
+     },
+     {
+      "q": "When did Melanie go on a hike after the roadtrip?",
+      "type": "multi-hop",
+      "ref": "19 October 2023",
+      "ok": false,
+      "recall": true,
+      "tokens": 245,
+      "answer": "I don't have any record of a hike or a roadtrip for Melanie in my memory. Her saved notes cover pottery, painting with her kids, and considering adoption. If you can share the conversation or the details, I can help you work out the timing,"
+     },
+     {
+      "q": "What career path has Caroline decided to persue?",
+      "type": "multi-hop",
+      "ref": "counseling or mental health for Transgender people",
+      "ok": false,
+      "recall": true,
+      "tokens": 473,
+      "answer": "Caroline hasn't settled on one yet. She's considering a career in counseling and mental health, and she wants to use her own story to help others."
+     },
+     {
+      "q": "What did Melanie paint recently?",
+      "type": "multi-hop",
+      "ref": "sunset",
+      "ok": false,
+      "recall": true,
+      "tokens": 245,
+      "answer": "The saved notes don't say what she painted recently. They only say she paints projects with her kids and has made more than one painting with them. If you tell me what you know about it, I can save it to her profile."
+     },
+     {
+      "q": "What items has Melanie bought?",
+      "type": "multi-hop",
+      "ref": "Figurines, shoes",
+      "ok": false,
+      "recall": true,
+      "tokens": 245,
+      "answer": "My saved memory for Melanie doesn't include any purchases. It covers her taking up pottery and signing up for a class, painting projects with her kids, and considering adoption. If you tell me what she bought, I can save it."
+     },
+     {
+      "q": "What is Caroline's identity?",
+      "type": "multi-hop",
+      "ref": "Transgender woman",
+      "ok": false,
+      "recall": false,
+      "tokens": 80,
+      "answer": "I don't have any information about a Caroline in my current context. I know there's a saved memory scope for a person named Caroline, but no details from it are loaded here.\n\nIf you tell me what you're trying to find out, such as her role, "
+     },
+     {
+      "q": "What is Caroline's relationship status?",
+      "type": "multi-hop",
+      "ref": "Single",
+      "ok": false,
+      "recall": true,
+      "tokens": 473,
+      "answer": "The memory doesn't record Caroline's relationship status. It doesn't mention a partner, spouse, or dating life. It does say she relies on friends and family for love and support, and that she's pursuing adoption to build a family. If you te"
+     },
+     {
+      "q": "Who supports Caroline when she has a negative experience?",
+      "type": "multi-hop",
+      "ref": "Her mentors, family, and friends",
+      "ok": false,
+      "recall": true,
+      "tokens": 473,
+      "answer": "According to her memory notes, Caroline relies on **friends and family** for love, guidance, and acceptance during her personal transition. Some close friends have stepped back because they couldn't handle her transition, and she now feels "
+     },
+     {
+      "q": "How long has Caroline had her current group of friends for?",
+      "type": "temporal",
+      "ref": "4 years",
+      "ok": false,
+      "recall": true,
+      "tokens": 473,
+      "answer": "I don't have that information. My notes say some of Caroline's close friends stopped being able to handle her transition, and she now finds her relationships with the friends who accept her more genuine, but they don't say how long she's ha"
+     },
+     {
+      "q": "When did Caroline and Melanie go to a pride fesetival together?",
+      "type": "temporal",
+      "ref": "2022",
+      "ok": false,
+      "recall": true,
+      "tokens": 245,
+      "answer": "I don't have any record of Caroline and Melanie going to a Pride festival together. My saved notes about Melanie cover her painting with her kids, her recent pottery class, and her considering adoption. Nothing about Pride or Caroline's out"
+     },
+     {
+      "q": "When is Melanie planning on going camping?",
+      "type": "temporal",
+      "ref": "June 2023",
+      "ok": false,
+      "recall": true,
+      "tokens": 245,
+      "answer": "I don't have any information about Melanie planning a camping trip. My notes on her cover taking up pottery and signing up for a class, painting with her kids, and considering adoption. If she mentioned camping in a conversation, it isn't s"
+     },
+     {
+      "q": "When did Melanie's friend adopt a child?",
+      "type": "temporal",
+      "ref": "2022",
+      "ok": false,
+      "recall": true,
+      "tokens": 245,
+      "answer": "The memory doesn't mention a friend of Melanie's adopting a child. It says Melanie herself is considering adoption and plans to research agencies and prepare emotionally. If you're thinking of a specific friend, I don't have that informatio"
+     },
+     {
+      "q": "When did Melanie read the book \"nothing is impossible\"?",
+      "type": "temporal",
+      "ref": "2022",
+      "ok": false,
+      "recall": true,
+      "tokens": 245,
+      "answer": "I don't have any record of Melanie reading a book called \"Nothing Is Impossible.\" My notes on her cover that she took up pottery recently and is signing up for a class, paints with her kids, and is considering adoption. If you tell me where"
+     },
+     {
+      "q": "When did Melanie run a charity race?",
+      "type": "temporal",
+      "ref": "The sunday before 25 May 2023",
+      "ok": false,
+      "recall": true,
+      "tokens": 245,
+      "answer": "I don't have any record of Melanie running a charity race. My notes about her cover taking up pottery, painting with her kids, and considering adoption. If you tell me when it happened, I can save it to her profile."
+     },
+     {
+      "q": "How long has Melanie been practicing art?",
+      "type": "temporal",
+      "ref": "Since 2016",
+      "ok": false,
+      "recall": true,
+      "tokens": 245,
+      "answer": "My saved notes don't say how long Melanie has been practicing art. They mention that she recently took up pottery and is signing up for a class, and that she paints with her kids, with more than one painting made together. They don't give a"
+     },
+     {
+      "q": "When did Melanie get hurt?",
+      "type": "temporal",
+      "ref": "September 2023",
+      "ok": false,
+      "recall": true,
+      "tokens": 245,
+      "answer": "I don't have any record of Melanie getting hurt. Her saved memory covers taking up pottery and signing up for a class, painting with her kids, and considering adoption. If an injury was mentioned in a different conversation, it wasn't saved"
+     },
+     {
+      "q": "Would Melanie be considered an ally to the transgender community?",
+      "type": "open-domain",
+      "ref": "Yes, she is supportive",
+      "ok": false,
+      "recall": true,
+      "tokens": 245,
+      "answer": "I don't have any information about Melanie's views on transgender issues. What I have on her is that she's considering adoption, has recently taken up pottery, and paints with her kids. None of that says anything about her stance on this to"
+     },
+     {
+      "q": "Would Caroline still want to pursue counseling as a career if she hadn't received support growing up?",
+      "type": "open-domain",
+      "ref": "Likely no",
+      "ok": false,
+      "recall": true,
+      "tokens": 473,
+      "answer": "I can't say for certain. My notes don't mention how supported Caroline was growing up, so I don't know what her childhood was like. What I do have is that she wants to pursue counseling and mental health work and use her own story to help o"
+     },
+     {
+      "q": "Would Caroline pursue writing as a career option?",
+      "type": "open-domain",
+      "ref": "LIkely no; though she likes reading, she wants to be a counselor",
+      "ok": false,
+      "recall": true,
+      "tokens": 473,
+      "answer": "The memory doesn't say whether Caroline would pursue writing as a career. It doesn't mention writing, though a few of her interests could point that way:\n\n- **Sharing her story:** She wants to use her own experience to help others, and her "
+     },
+     {
+      "q": "Would Melanie go on another roadtrip soon?",
+      "type": "open-domain",
+      "ref": "Likely no; since this one went badly",
+      "ok": false,
+      "recall": true,
+      "tokens": 245,
+      "answer": "I don't have anything in my notes about Melanie's travel plans or roadtrips. What I do have: she recently took up pottery and is signing up for a class, paints with her kids, and is researching adoption agencies. If you tell me what you kno"
+     },
+     {
+      "q": "Would Caroline be considered religious?",
+      "type": "open-domain",
+      "ref": "Somewhat, but not extremely religious",
+      "ok": false,
+      "recall": true,
+      "tokens": 473,
+      "answer": "Nothing in my memory about Caroline mentions religion or spiritual beliefs, so I can't say whether she'd be considered religious. Her stored details cover her adoption process, her art, her mentoring work, and her relationships, but not her"
+     },
+     {
+      "q": "Would Caroline want to move back to her home country soon?",
+      "type": "open-domain",
+      "ref": "No; she's in the process of adopting children.",
+      "ok": false,
+      "recall": false,
+      "tokens": 80,
+      "answer": "I don't have any information about Caroline's plans or wishes about moving, so I can't say whether she'd want to return to her home country soon. Nothing about her is in the conversation right now.\n\nIf you tell me what you know, such as som"
+     },
+     {
+      "q": "What fields would Caroline be likely to pursue in her educaton?",
+      "type": "open-domain",
+      "ref": "Psychology, counseling certification",
+      "ok": false,
+      "recall": false,
+      "tokens": 80,
+      "answer": "I don't have any information about Caroline's education or interests in my saved notes, so I can't say which fields she's likely to pursue.\n\nIf you tell me what she enjoys, what she's good at, or what she's already studying or considering, "
+     },
+     {
+      "q": "Would Melanie be considered a member of the LGBTQ community?",
+      "type": "open-domain",
+      "ref": "Likely no, she does not refer to herself as part of it",
+      "ok": false,
+      "recall": true,
+      "tokens": 245,
+      "answer": "Nothing in my memory about Melanie addresses her sexual orientation or gender identity, so I can't say. Her notes cover pottery, painting with her kids, and considering adoption, and none of those indicate anything about it. Being a parent "
+     },
+     {
+      "q": "What workshop did Caroline attend recently?",
+      "type": "single-hop",
+      "ref": "LGBTQ+ counseling workshop",
+      "ok": false,
+      "recall": false,
+      "tokens": 80,
+      "answer": "I don't have any record of a workshop Caroline attended. Nothing about her appears in the context I have for this conversation, so I can't say what it was or when it happened.\n\nIf you tell me what you remember, I can help with it. Or, if yo"
+     },
+     {
+      "q": "What kind of pot did Mel and her kids make with clay?",
+      "type": "single-hop",
+      "ref": "a cup with a dog face on it",
+      "ok": false,
+      "recall": false,
+      "tokens": 80,
+      "answer": "I don't have any record of that in our conversation, and no saved notes about Mel or her kids are loaded here. If you tell me what you remember, or where you heard about it, I can help you work out the details. Otherwise, you could ask Mel "
+     },
+     {
+      "q": "What does Melanie think about Caroline's decision to adopt?",
+      "type": "single-hop",
+      "ref": "she thinks Caroline is doing something amazing and will be an awesome mom",
+      "ok": false,
+      "recall": true,
+      "tokens": 245,
+      "answer": "My memory doesn't say what Melanie thinks about Caroline adopting. It also doesn't record that Caro"
+     },
+     {
+      "q": "How long has Melanie been creating art?",
+      "type": "single-hop",
+      "ref": "7 years",
+      "ok": false,
+      "recall": true,
+      "tokens": 245,
+      "answer": "My notes don't say how long Melanie has been creating art. They say she recently took up pottery and is signing up for a class, and that she paints with her kids, having made more than one painting together. If you tell me when she started,"
+     },
+     {
+      "q": "What is Caroline excited about in the adoption process?",
+      "type": "single-hop",
+      "ref": "creating a family for kids who need one",
+      "ok": false,
+      "recall": true,
+      "tokens": 473,
+      "answer": "The memory doesn't say she's excited in so many words, but it shows she's eager to move forward. She passed the adoption agency interviews, which she sees as a big step toward building a family, and she feels ready to become a parent. She h"
+     },
+     {
+      "q": "How did Melanie feel about her family supporting her?",
+      "type": "single-hop",
+      "ref": "She appreciated them a lot",
+      "ok": false,
+      "recall": true,
+      "tokens": 245,
+      "answer": "My memory doesn't say how Melanie felt about her family's support. It does note that she paints with her kids, and they've made more than one painting together. It also says she finds pottery calming and a way to express emotions, and that "
+     },
+     {
+      "q": "Why did Caroline choose the adoption agency?",
+      "type": "single-hop",
+      "ref": "because of their inclusivity and support for LGBTQ+ individuals",
+      "ok": false,
+      "recall": true,
+      "tokens": 473,
+      "answer": "The memory doesn't say why Caroline chose the adoption agency. It only records that she passed the agency's interviews in October 2023, which was a major step toward her goal of building a family through adoption. If you tell me her reasons"
+     },
+     {
+      "q": "How often does Melanie go to the beach with her kids?",
+      "type": "single-hop",
+      "ref": "once or twice a year",
+      "ok": false,
+      "recall": true,
+      "tokens": 245,
+      "answer": "I don't have any information about Melanie going to the beach with her kids, or how often. My notes on her cover painting with her kids, taking up pottery, and considering adoption. If you tell me about her beach trips, I can save that to h"
+     }
+    ]
+   }
+  }
+ }
+}

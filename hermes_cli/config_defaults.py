@@ -1269,8 +1269,9 @@ DEFAULT_CONFIG: dict[str, Any] = {
         # Periodic built-in memory review; 0 when an external provider auto-extracts.
         "nudge_interval": 10,
         # One catalog-installed external provider (honcho, hindsight, supermemory, mem0,
-        # openviking, holographic). Empty = built-in only.
-        "provider": "",
+        # openviking, holographic). Empty = built-in only. Vixi: scoped memory by default; homes in use
+        # before keep theirs (vixi/backend/memory_default.py, vixi/UPSTREAM-EDITS.md).
+        "provider": "vixi_scoped",
     },
     # Subagent delegation: `backend` = task-routing strategy ("default": keys below), `backends.<name>` = its settings.
     "delegation": {
