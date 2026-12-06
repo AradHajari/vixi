@@ -1,7 +1,9 @@
 {
   "meta": {
     "title": "Vixi AI · Your personal AI agent",
-    "description": "Vixi is a personal AI agent from Vixi AI. It works in your email, calendar, chats, code tools and computer, does tasks for you, asks before anything risky and remembers what you tell it. Apps for macOS, Windows, Linux, iOS, Android and the web."
+    "description": "Vixi is a personal AI agent from Vixi AI. It works in your email, calendar, chats, code tools and computer, does tasks for you, asks before anything risky and remembers what you tell it. Apps for macOS, Windows, Linux, iOS, Android and the web.",
+    "ogSubtitle": "Your personal AI agent for Mac, Windows, Linux, iPhone, Android and the web.",
+    "ogAlt": "Vixi AI: Say it once. Vixi handles the rest."
   },
   "skipToContent": "Skip to content",
   "brand": {
@@ -25,23 +27,54 @@
     "soon": "Soon",
     "features": {
       "label": "Features",
-      "overview": { "label": "Explore Vixi" },
+      "overview": {
+        "label": "Explore Vixi"
+      },
       "whatVixiDoes": "What Vixi does",
       "getVixi": "Where it runs",
-      "tasks": { "label": "Does tasks for you", "line": "Email, calendar, research, code and files, start to finish." },
-      "apps": { "label": "Apps and devices", "line": "One Vixi in your apps, chats and computers." },
-      "memory": { "label": "Memory", "line": "Remembers what you tell it. You can see and edit it." },
-      "approvals": { "label": "Approvals", "line": "Asks before it sends as you, deletes or spends." },
-      "desktop": { "label": "Mac, Windows and Linux" },
-      "mobile": { "label": "iPhone and Android" },
-      "web": { "label": "Web app" },
-      "cloud": { "label": "Vixi Cloud" },
-      "selfHost": { "label": "Self-host" },
-      "feature": { "title": "Watch Vixi fix a bug with your Claude Code", "cta": "See the demo" }
+      "tasks": {
+        "label": "Does tasks for you",
+        "line": "Email, calendar, research, code and files, start to finish."
+      },
+      "apps": {
+        "label": "Apps and devices",
+        "line": "One Vixi in your apps, chats and computers."
+      },
+      "memory": {
+        "label": "Memory",
+        "line": "Remembers what you tell it. You can see and edit it."
+      },
+      "approvals": {
+        "label": "Approvals",
+        "line": "Asks before it sends as you, deletes or spends."
+      },
+      "desktop": {
+        "label": "Mac, Windows and Linux"
+      },
+      "mobile": {
+        "label": "iPhone and Android"
+      },
+      "web": {
+        "label": "Web app"
+      },
+      "cloud": {
+        "label": "Vixi Cloud"
+      },
+      "selfHost": {
+        "label": "Self-host"
+      },
+      "feature": {
+        "title": "Watch Vixi fix a bug with your Claude Code",
+        "cta": "See the demo"
+      }
     },
     "useCases": {
       "label": "Use cases",
-      "overview": { "label": "All use cases", "title": "Every use case", "line": "A demo, the steps Vixi takes and what you approve." },
+      "overview": {
+        "label": "All use cases",
+        "title": "Every use case",
+        "line": "A demo, the steps Vixi takes and what you approve."
+      },
       "work": "Work",
       "life": "Life",
       "vixi": "Vixi"
@@ -58,11 +91,21 @@
       "devices": "All your devices",
       "shopping": "Shopping"
     },
-    "integrations": { "label": "Integrations" },
-    "security": { "label": "Security" },
-    "docs": { "label": "Docs" },
-    "pricing": { "label": "Pricing" },
-    "download": { "label": "Download" }
+    "integrations": {
+      "label": "Integrations"
+    },
+    "security": {
+      "label": "Security"
+    },
+    "docs": {
+      "label": "Docs"
+    },
+    "pricing": {
+      "label": "Pricing"
+    },
+    "download": {
+      "label": "Download"
+    }
   },
   "footer": {
     "blurb": "Vixi is a personal AI agent. It works across your apps and devices, remembers what you tell it, and asks before it sends as you, deletes or spends.",
