@@ -532,7 +532,8 @@ export const GOOGLE_CONNECTORS: ConnectorDef[] = [
     description: "See, create and change calendar events.",
     category: "productivity",
     provider: "google",
-    scopes: ["https://www.googleapis.com/auth/calendar.events", "https://www.googleapis.com/auth/calendar.calendarlist.readonly"],
+    // Full calendar access: the planner also creates and shares calendars (vixi/CONTRACT.md "Connector tokens").
+    scopes: ["https://www.googleapis.com/auth/calendar"],
     keywords: ["calendar", "events", "meetings", "schedule", "google"],
     tools: calendarTools,
   },

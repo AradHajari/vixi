@@ -111,7 +111,7 @@ const google: OAuthApp = {
   pkce: true,
   clientAuth: "body",
   tokenBody: "form",
-  apiOrigins: ["https://gmail.googleapis.com", "https://www.googleapis.com"],
+  apiOrigins: ["https://gmail.googleapis.com", "https://www.googleapis.com", "https://classroom.googleapis.com"],
   async identify(token) {
     const me = await getJson("https://openidconnect.googleapis.com/v1/userinfo", token);
     return { label: str(me.email) ?? "Google account", providerAccountId: str(me.sub) };

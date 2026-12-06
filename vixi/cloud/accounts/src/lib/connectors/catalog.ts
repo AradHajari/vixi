@@ -1,13 +1,14 @@
 import { createHash } from "node:crypto";
 import { credentials } from "./providers";
 import { GOOGLE_CONNECTORS } from "./tools/google";
+import { GOOGLE_MORE_CONNECTORS } from "./tools/google-more";
 import { MICROSOFT_CONNECTORS } from "./tools/microsoft";
 import { MORE_CONNECTORS } from "./tools/more";
 import { WORK_CONNECTORS } from "./tools/work";
 import type { ConnectorDef, InputSchema, JsonSchema, ToolDef } from "./types";
 
 /** Every connector Vixi knows, in the order the apps are presented. */
-export const CONNECTORS: readonly ConnectorDef[] = [...GOOGLE_CONNECTORS, ...MICROSOFT_CONNECTORS, ...WORK_CONNECTORS, ...MORE_CONNECTORS];
+export const CONNECTORS: readonly ConnectorDef[] = [...GOOGLE_CONNECTORS, ...GOOGLE_MORE_CONNECTORS, ...MICROSOFT_CONNECTORS, ...WORK_CONNECTORS, ...MORE_CONNECTORS];
 
 const BY_SLUG = new Map(CONNECTORS.map((c) => [c.slug, c]));
 const BY_TOOL = new Map(CONNECTORS.flatMap((c) => c.tools.map((t) => [t.slug, { connector: c, tool: t }] as const)));

@@ -9,6 +9,7 @@ import { GET as publicCatalog } from "@/app/api/v1/connectors/catalog/public/rou
 import { GET as getPolicy, PUT as putPolicy } from "@/app/api/v1/connectors/policy/route";
 import { GET as callback } from "@/app/api/connectors/oauth/callback/route";
 import { GET as start } from "@/app/api/connectors/oauth/start/route";
+import { GET as serviceToken } from "@/app/api/internal/connectors/[service]/token/route";
 import { GET as getAgent } from "@/app/api/me/agent/route";
 import { GET as accountStatus } from "@/app/v1/connectors/accounts/[id]/route";
 import { POST as connections } from "@/app/v1/connectors/connections/route";
@@ -17,7 +18,7 @@ import { GET as list } from "@/app/v1/connectors/route";
 import { POST as schemas } from "@/app/v1/connectors/schemas/route";
 import { POST as search } from "@/app/v1/connectors/search/route";
 import { getDb } from "@/db";
-import { connectorAccount, instance } from "@/db/schema/app";
+import { auditEvent, connectorAccount, instance } from "@/db/schema/app";
 import { randomToken, sha256Hex } from "@/lib/crypto";
 import { BASE, installFakes, resetDb, signUpVerified, type Harness } from "./helpers";
 
@@ -92,6 +93,9 @@ async function authorize(connectUrl: string, decision: "allow" | "deny" = "allow
   expect(done.status).toBe(302);
   return new URL(done.headers.get("location") ?? "");
 }
+
+const ask = (as: Caller, service = "mockapp", query = "") =>
+  serviceToken(as(`/api/internal/connectors/${service}/token${query}`), ctx({ service }));
 
 const run = (as: Caller, tool: string, args: Json = {}, extra: Json = {}) =>
   execute(as("/v1/connectors/execute", { json: { call: { connector: "mockapp", tool, arguments: args }, ...extra } }));
@@ -315,5 +319,47 @@ describe("app connections", () => {
     expect(removed).toEqual({ connectionId, connector: "mockapp", status: "removed" });
     expect((await mockState()).revocations).toBe(before + 1);
     expect((await body(await portalAccounts(as("/api/v1/connectors/accounts")))).accounts).toEqual([]);
+  });
+
+  it("hands the agent's own tools a fresh token, honouring rules, with an audit trail", async () => {
+    const owner = await signedIn("tok@example.com");
+    const token = randomToken("vxi_");
+    await getAgent(owner.as("/api/me/agent"));
+    await getDb().update(instance).set({ instanceTokenHash: sha256Hex(token) }).where(eq(instance.userId, owner.userId));
+    const agent = bearer(token);
+
+    expect((await ask(agent)).status).toBe(404);
+    expect((await ask(agent, "caldav")).status).toBe(404);
+    // A browser session cannot read tokens.
+    expect((await ask(owner.as)).status).toBe(401);
+
+    const { connectionId } = await connectMock(agent);
+    const res = await ask(agent);
+    expect(res.status).toBe(200);
+    expect(res.headers.get("cache-control")).toContain("no-store");
+    const issued = await body(res);
+    expect(issued).toMatchObject({ account: "ada@mock.test" });
+    expect(issued.expires_at).toBeGreaterThan(Date.now() / 1000);
+    // The token works at the provider.
+    const me = await fetch(`${mockUrl}/api/me`, { headers: { authorization: `Bearer ${issued.access_token}` } });
+    expect(await me.json()).toMatchObject({ email: "ada@mock.test" });
+
+    const audit = await getDb().select().from(auditEvent).where(eq(auditEvent.userId, owner.userId));
+    const entry = audit.find((a) => a.action === "connector.token");
+    expect(entry?.data).toEqual({ service: "mockapp", connectionId, via: "instance" });
+    expect(JSON.stringify(audit)).not.toContain(issued.access_token);
+
+    expect((await ask(agent, "mockapp", "?account=nobody")).status).toBe(404);
+
+    // Missing permission or a lapsed grant: reconnect (409).
+    await getDb().update(connectorAccount).set({ scopes: ["profile"] }).where(eq(connectorAccount.id, connectionId));
+    expect(await body(await ask(agent))).toMatchObject({ error: "reconnect_required" });
+    await getDb().update(connectorAccount).set({ scopes: ["profile", "notes"], status: "expired" }).where(eq(connectorAccount.id, connectionId));
+    expect((await ask(agent)).status).toBe(409);
+    await getDb().update(connectorAccount).set({ status: "active" }).where(eq(connectorAccount.id, connectionId));
+
+    // Turned off in the rules: 403, not a fallback.
+    await putPolicy(owner.as("/api/v1/connectors/policy", { method: "PUT", json: { scope: "member", disabledConnectors: ["mockapp"] } }));
+    expect(await body(await ask(agent))).toMatchObject({ error: "connector_disabled" });
   });
 });

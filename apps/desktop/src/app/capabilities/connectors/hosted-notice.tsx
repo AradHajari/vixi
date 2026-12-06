@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button'
 import { useI18n } from '@/i18n'
-// Vixi: the Vixi sign-in, and signed out reads as unavailable (vixi/UPSTREAM-EDITS.md).
-import { connectorsSignIn as openFreeTierSignIn, vixiNoticePhase } from '@/vixi/connectors'
+// Vixi: the Vixi sign-in, and signed out of Vixi reads as unavailable (vixi/UPSTREAM-EDITS.md).
+import { connectorsSignIn as openFreeTierSignIn, useVixiNoticePhase } from '@/vixi/connectors'
 
 import type { HostedPhase } from './types'
 
@@ -21,7 +21,7 @@ function SignInNote({ text }: { text: string }) {
 export function HostedNotice({ hasGuest, phase: upstreamPhase }: { hasGuest: boolean; phase: HostedPhase }) {
   const { t } = useI18n()
   const copy = t.connectorsPage.page
-  const phase = vixiNoticePhase(upstreamPhase)
+  const phase = useVixiNoticePhase(upstreamPhase)
 
   if (phase === 'signedOut') {
     return <SignInNote text={copy.signInLine} />

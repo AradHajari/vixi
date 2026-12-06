@@ -4,7 +4,7 @@ import { setConnectorFetchForTests, toolContext } from "@/lib/connectors/http";
 import { appReturnLink, donePath } from "@/lib/connectors/oauth";
 import { connectorAllowed, disabledTools, toolAllowed, type PolicyBody } from "@/lib/connectors/policy";
 import { credentials, oauthApp, redirectUri, TokenEndpointError } from "@/lib/connectors/providers";
-import { argumentProblems } from "@/lib/connectors/service";
+import { argumentProblems, scopesCover } from "@/lib/connectors/service";
 import { rfc822 } from "@/lib/connectors/tools/google";
 import { graphTime } from "@/lib/connectors/tools/microsoft";
 import { dropboxArg } from "@/lib/connectors/tools/more";
@@ -43,7 +43,7 @@ describe("catalog", () => {
     process.env.CONNECTOR_GOOGLE_CLIENT_ID = "c-id";
     process.env.CONNECTOR_GOOGLE_CLIENT_SECRET = "c-secret";
     expect(credentials("google")?.clientId).toBe("c-id");
-    expect(offeredConnectors().map((c) => c.slug)).toEqual(["gmail", "googlecalendar", "googledrive"]);
+    expect(offeredConnectors().map((c) => c.slug)).toEqual(["gmail", "googlecalendar", "googledrive", "googletasks", "googleclassroom"]);
     process.env.CONNECTOR_SLACK_CLIENT_ID = "only-id";
     expect(credentials("slack")).toBeUndefined();
     expect(oauthApp("mock")).toBeUndefined();
@@ -135,6 +135,16 @@ describe("provider calls", () => {
     const e = new ConnectorError("CONNECTION_REQUIRED", "Connect it.", { connector: "gmail", connectUrl: "https://x" });
     expect(e.status).toBe(409);
     expect(e.body()).toMatchObject({ code: "CONNECTION_REQUIRED", message: "Connect it.", connector: "gmail", connectUrl: "https://x" });
+  });
+});
+
+describe("connector tokens", () => {
+  it("accepts a granted scope that includes the one needed", () => {
+    expect(scopesCover(["openid", "https://www.googleapis.com/auth/gmail.modify"], ["gmail.readonly"])).toBe(true);
+    expect(scopesCover(["https://www.googleapis.com/auth/calendar.events"], ["calendar"])).toBe(false);
+    expect(scopesCover(["Mail.ReadWrite", "Calendars.ReadWrite"], ["mail.read", "calendars.readwrite"])).toBe(true);
+    expect(scopesCover(["https://graph.microsoft.com/Mail.Read"], ["mail.read"])).toBe(true);
+    expect(scopesCover([], ["tasks"])).toBe(false);
   });
 });
 

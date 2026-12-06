@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // The Nous services Vixi builds switch off, read through the upstream seams that honour the switches.
 import { isHermesCloudUrl } from '@hermes/shared'
-import { cleanup, render } from '@testing-library/react'
+import { cleanup, render, waitFor } from '@testing-library/react'
 import { VIXI_PROVIDER_ID } from '@vixi/services'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
@@ -16,11 +16,19 @@ import { $freeTierSignIn } from '@/store/free-tier-sign-in'
 import * as onboarding from '@/store/onboarding'
 import { sharedMetricsOfferPending } from '@/store/shared-metrics'
 
-import { connectorsSignIn } from './connectors'
+import { $vixiSignedIn, connectorsSignIn } from './connectors'
+
+const vixiAccount = vi.hoisted(() => ({ signed_in: false }))
+
+vi.mock('./api', async real => ({
+  ...((await real()) as object),
+  getVixiAccount: async () => ({ ...vixiAccount })
+}))
 
 afterEach(() => {
   cleanup()
   vi.restoreAllMocks()
+  $vixiSignedIn.set(null)
 })
 
 describe('Nous services in a Vixi build', () => {
@@ -28,10 +36,21 @@ describe('Nous services in a Vixi build', () => {
     expect(sharedMetricsOfferPending({ decided: false } as Parameters<typeof sharedMetricsOfferPending>[0])).toBe(false)
   })
 
-  it("serves hosted connectors from Vixi's broker, asking for the Vixi sign-in", () => {
+  it("serves hosted connectors from Vixi's broker, asking for the Vixi sign-in when signed out", async () => {
     expect(hostedPhase({ available: true, errored: false, pending: false, reason: null })).toBe('ready')
-    expect(render(<HostedNotice hasGuest={false} phase="unavailable" />).container.textContent).toMatch(/Sign in/)
+    vixiAccount.signed_in = false
+    const signedOut = render(<HostedNotice hasGuest={false} phase="unavailable" />)
+    await waitFor(() => expect(signedOut.container.textContent).toMatch(/Sign in/))
+    signedOut.unmount()
     expect(render(<HostedNotice hasGuest={false} phase="ready" />).container.textContent).toBe('')
+  })
+
+  it('shows upstream\'s unavailable state to a signed-in user who turned connectors off', async () => {
+    vixiAccount.signed_in = true
+    const view = render(<HostedNotice hasGuest={false} phase="unavailable" />)
+    await waitFor(() => expect($vixiSignedIn.get()).toBe(true))
+    expect(view.container.textContent).not.toMatch(/Sign in/)
+    expect(view.container.textContent).toMatch(/not available/)
   })
 
   it('signs in to Vixi and opens the Vixi account page for connected apps', () => {

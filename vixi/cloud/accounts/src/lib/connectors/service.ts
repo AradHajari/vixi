@@ -9,7 +9,7 @@ import { LINK_TTL_MS, mintLink, type LinkOptions } from "./oauth";
 import { connectorAllowed, disabledTools, readPolicy, toolAllowed, type PolicyBody } from "./policy";
 import { oauthApp } from "./providers";
 import { ConnectorError, ProviderAuthError, type ConnectorDef, type JsonSchema } from "./types";
-import { accessToken, GrantExpired, markExpired, revokeAtProvider, type ConnectorAccountRow } from "./vault";
+import { accessToken, GrantExpired, markExpired, openTokens, revokeAtProvider, type ConnectorAccountRow } from "./vault";
 
 /**
  * What the agent's connector client asks of Vixi (hermes `tools/connectors/gateway/client.py` and
@@ -110,7 +110,14 @@ export async function renameAccount(userId: string, id: string, alias: string) {
 /** Disconnect: revoke at the provider where it can be, then delete the account and its tokens. */
 export async function removeAccount(userId: string, id: string) {
   const row = await ownAccount(userId, id);
-  await revokeAtProvider(row);
+  // One provider account behind several apps (Gmail and Google Calendar) can share one grant at the
+  // provider: revoking it would cut the others off too, so it is revoked with the last of them.
+  const shared =
+    row.providerAccountId !== null &&
+    (await accountsOf(userId)).some(
+      (r) => r.id !== row.id && r.provider === row.provider && r.providerAccountId === row.providerAccountId && !r.disabled && r.status === "active",
+    );
+  if (!shared) await revokeAtProvider(row);
   await getDb().delete(connectorAccount).where(eq(connectorAccount.id, row.id));
   return { connectionId: row.id, connector: row.connector, status: "removed" as const };
 }
@@ -436,3 +443,78 @@ export async function execute(userId: string, call: ExecuteCall, link: LinkOptio
   return { result: { connector: def.slug, tool: tool.slug, data, account: account.alias } };
 }
 
+// ── tokens for the agent's own tools ──────────────────────────────────────────────────────────────
+
+/**
+ * Services the agent's plugins call with a raw access token (`vixi_planner` connectors.py, the study
+ * plugin's token provider): the connector whose account serves it, and the scopes the token must carry.
+ */
+const TOKEN_SERVICES: Record<string, { connector: string; needs: string[] }> = {
+  "google-calendar": { connector: "googlecalendar", needs: ["calendar"] },
+  "google-tasks": { connector: "googletasks", needs: ["tasks"] },
+  gmail: { connector: "gmail", needs: ["gmail.readonly"] },
+  "google-classroom": { connector: "googleclassroom", needs: ["classroom.courses.readonly", "classroom.coursework.me.readonly"] },
+  "microsoft-calendar": { connector: "outlook", needs: ["calendars.readwrite"] },
+  "outlook-mail": { connector: "outlook", needs: ["mail.read"] },
+  todoist: { connector: "todoist", needs: ["data:read_write"] },
+  // Development only: offered when CONNECTORS_MOCK_URL is set.
+  mockapp: { connector: "mockapp", needs: ["notes"] },
+};
+const TOKEN_SERVICE_ALIASES: Record<string, string> = { google_classroom: "google-classroom" };
+
+/** Granted scopes that include a needed one. */
+const IMPLIED: Record<string, string[]> = {
+  "gmail.readonly": ["gmail.modify", "https://mail.google.com/"],
+  "mail.read": ["mail.readwrite"],
+  "calendars.read": ["calendars.readwrite"],
+};
+
+const normScope = (scope: string) =>
+  scope
+    .replace(/^https:\/\/www\.googleapis\.com\/auth\//, "")
+    .replace(/^https:\/\/graph\.microsoft\.com\//, "")
+    .toLowerCase();
+
+export function scopesCover(granted: readonly string[], needs: readonly string[]): boolean {
+  const have = new Set(granted.map(normScope));
+  return needs.every((n) => have.has(n) || (IMPLIED[n] ?? []).some((alt) => have.has(alt)));
+}
+
+/** GET /api/internal/connectors/:service/token — a fresh access token for one of the user's accounts. */
+export async function serviceToken(userId: string, rawService: string, accountName: string | null) {
+  const service = TOKEN_SERVICE_ALIASES[rawService] ?? rawService;
+  const spec = TOKEN_SERVICES[service];
+  const def = spec ? connectorDef(spec.connector) : undefined;
+  if (!spec || !def || !isOffered(def.slug)) throw new ApiError(404, "not_connected", `Vixi does not connect '${rawService}'.`);
+  if (!connectorAllowed((await readPolicy(userId)).body, def.slug)) {
+    throw new ApiError(403, "connector_disabled", `${def.name} is turned off in your connector rules.`);
+  }
+  const rows = (await accountsOf(userId, def.slug)).filter((r) => !r.disabled && r.connectedAt !== null);
+  const named = accountName ? rows.filter((r) => r.alias === accountName || r.label === accountName) : rows;
+  const account = defaultAccount(named);
+  if (!account) {
+    if (named.length) throw new ApiError(409, "reconnect_required", `The ${def.name} connection expired; reconnect it.`);
+    throw new ApiError(404, "not_connected", `${def.name} is not connected.`);
+  }
+  if (!scopesCover(account.scopes, spec.needs)) {
+    throw new ApiError(409, "reconnect_required", `The ${def.name} connection lacks a permission this needs; reconnect it.`);
+  }
+  let token: string;
+  try {
+    token = await accessToken(account.id);
+  } catch (err) {
+    if (err instanceof GrantExpired) throw new ApiError(409, "reconnect_required", `The ${def.name} connection expired; reconnect it.`);
+    throw err;
+  }
+  const [fresh] = await getDb().update(connectorAccount).set({ lastUsedAt: new Date() }).where(eq(connectorAccount.id, account.id)).returning();
+  const expiresAt = fresh ? openTokens(fresh)?.expiresAt : undefined;
+  return {
+    service,
+    connectionId: account.id,
+    body: {
+      access_token: token,
+      ...(expiresAt ? { expires_at: Math.floor(expiresAt / 1000) } : {}),
+      account: account.alias ?? account.label,
+    },
+  };
+}
