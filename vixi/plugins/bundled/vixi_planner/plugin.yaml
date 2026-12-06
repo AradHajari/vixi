@@ -1,0 +1,130 @@
+name: vixi-planner
+version: 1.0.0
+manifest_version: 2
+api_version: 1
+license: MIT
+author: Vixi AI
+description: "Vixi's calendar, task list and morning brief. Calendar tools over Google Calendar, Microsoft Outlook and CalDAV (list, find free time, create, move, cancel with your approval, undo); a personal task list kept in this Vixi's data folder with optional sync to Google Tasks, Microsoft To Do or Todoist and due reminders through routines; and a Morning brief routine template (today's calendar, due tasks, important unread mail, weather). Credentials come from your Vixi connectors when this Vixi has them, otherwise from your own sign-in: `vixi auth add vixi-planner:google`, `vixi auth add vixi-planner:microsoft`, or CalDAV / Todoist secrets in the settings below. Weather comes from Open-Meteo (no key; only the place name or coordinates are sent)."
+tags: [calendar, tasks, productivity, vixi]
+provides_tools:
+  - calendar_list_calendars
+  - calendar_list_events
+  - calendar_find_free_time
+  - calendar_create_event
+  - calendar_move_event
+  - calendar_cancel_event
+  - calendar_undo
+  - task_add
+  - task_list
+  - task_complete
+  - task_snooze
+  - task_sync
+  - vixi_morning_brief
+provides_hooks:
+  - pre_tool_call
+optional_env:
+  - name: VIXI_GOOGLE_CLIENT_ID
+    description: "Your Google Cloud OAuth client id (Desktop app), for signing in to Google Calendar, Tasks and Gmail without Vixi connectors"
+  - name: VIXI_GOOGLE_CLIENT_SECRET
+    description: "That client's secret"
+    secret: true
+  - name: VIXI_MICROSOFT_CLIENT_ID
+    description: "Your Microsoft Entra app (public client) id, for Outlook calendar, To Do and Outlook mail without Vixi connectors"
+  - name: VIXI_CALDAV_URL
+    description: "CalDAV server or calendar home URL (iCloud: https://caldav.icloud.com)"
+  - name: VIXI_CALDAV_USERNAME
+    description: "CalDAV user name"
+  - name: VIXI_CALDAV_PASSWORD
+    description: "CalDAV password (an app-specific password for iCloud)"
+    secret: true
+  - name: TODOIST_API_TOKEN
+    description: "Todoist API token (Settings → Integrations → Developer), for task sync"
+    secret: true
+oauth:
+  - id: google
+    authorize_url: https://accounts.google.com/o/oauth2/v2/auth
+    token_url: https://oauth2.googleapis.com/token
+    scopes:
+      - https://www.googleapis.com/auth/calendar
+      - https://www.googleapis.com/auth/tasks
+    client_id_env: VIXI_GOOGLE_CLIENT_ID
+    client_secret_env: VIXI_GOOGLE_CLIENT_SECRET
+    hosts: [www.googleapis.com]
+    authorize_params: {access_type: offline, prompt: consent}
+  - id: google-mail
+    authorize_url: https://accounts.google.com/o/oauth2/v2/auth
+    token_url: https://oauth2.googleapis.com/token
+    scopes:
+      - https://www.googleapis.com/auth/gmail.readonly
+    client_id_env: VIXI_GOOGLE_CLIENT_ID
+    client_secret_env: VIXI_GOOGLE_CLIENT_SECRET
+    hosts: [gmail.googleapis.com]
+    authorize_params: {access_type: offline, prompt: consent}
+  - id: microsoft
+    authorize_url: https://login.microsoftonline.com/common/oauth2/v2.0/authorize
+    token_url: https://login.microsoftonline.com/common/oauth2/v2.0/token
+    scopes:
+      - offline_access
+      - https://graph.microsoft.com/Calendars.ReadWrite
+      - https://graph.microsoft.com/Tasks.ReadWrite
+    client_id_env: VIXI_MICROSOFT_CLIENT_ID
+    hosts: [graph.microsoft.com]
+    redirect_host: localhost
+  - id: microsoft-mail
+    authorize_url: https://login.microsoftonline.com/common/oauth2/v2.0/authorize
+    token_url: https://login.microsoftonline.com/common/oauth2/v2.0/token
+    scopes:
+      - offline_access
+      - https://graph.microsoft.com/Mail.Read
+    client_id_env: VIXI_MICROSOFT_CLIENT_ID
+    hosts: [graph.microsoft.com]
+    redirect_host: localhost
+config_schema:
+  confirm_calendar_changes:
+    type: bool
+    default: true
+    label: "Ask before changing my calendar"
+    description: "Creating, moving or cancelling an event waits for your approval."
+  default_calendar:
+    type: str
+    default: ""
+    label: "Calendar for new events"
+    description: "A calendar id from the Calendar page (empty: your primary calendar)."
+  working_hours:
+    type: str
+    default: "09:00-18:00"
+    label: "Working hours"
+    description: "Free-time search stays inside these hours, HH:MM-HH:MM."
+  task_sync:
+    type: str
+    choices: [none, google, microsoft, todoist]
+    default: none
+    label: "Sync tasks with"
+  task_reminders:
+    type: bool
+    default: true
+    label: "Remind me when tasks are due"
+  reminder_deliver:
+    type: str
+    default: local
+    label: "Where reminders go"
+    description: "local = desktop notification and the Vixi inbox; or a connected messaging platform (telegram, discord, …)."
+  reminder_push:
+    type: bool
+    default: false
+    label: "Also push reminders to my phone"
+    description: "Sends each reminder with Vixi push (vixi_notify, on Vixi Cloud). The model runs only when a reminder is due."
+  reminder_time:
+    type: str
+    default: "09:00"
+    label: "Reminder time for tasks due on a day"
+    description: "Tasks with a due day but no time are reminded at this local time."
+  weather_location:
+    type: str
+    default: ""
+    label: "Weather location"
+    description: "A city name, or latitude,longitude. Empty: the city of your time zone."
+  brief_mail:
+    type: bool
+    default: true
+    label: "Include important unread mail in the brief"
