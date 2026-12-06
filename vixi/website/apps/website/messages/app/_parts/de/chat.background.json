@@ -1,0 +1,16 @@
+{
+  "running": "{count, plural, one {# läuft im Hintergrund} other {# laufen im Hintergrund}}",
+  "listLabel": "Läuft im Hintergrund",
+  "unnamed": "Eine Hintergrundaufgabe",
+  "stop": "Stoppen",
+  "stopTitle": "Diese Aufgabe stoppen",
+  "stopping": "Wird gestoppt…",
+  "stopFailed": "Stoppen hat nicht geklappt. Versuch es noch einmal.",
+  "finished": "{count, plural, one {# im Hintergrund fertig} other {# im Hintergrund fertig}}",
+  "ok": "Fertig",
+  "failed": "Fehlgeschlagen (Exit-Code {code})",
+  "stopped": "Gestoppt",
+  "stoppedByYou": "Von dir gestoppt",
+  "stoppedByVixi": "Von Vixi gestoppt",
+  "onComputer": "auf deinem Computer"
+}

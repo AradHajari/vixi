@@ -1,0 +1,21 @@
+{
+  "label": "Model",
+  "triggerTitle": "Model: która inteligencja odpowiada w tym czacie",
+  "pillLabel": "Model w tym czacie: {tier}",
+  "thisChat": "Ten czat",
+  "default": "Domyślny",
+  "defaultHint": "Myśli w średnim stopniu: staranne, wyważone odpowiedzi.",
+  "tier": {
+    "smart": "Najlepszy",
+    "fast": "Szybki"
+  },
+  "desc": {
+    "smart": "Myśli najdłużej: najgłębsze odpowiedzi do pisania, kodu i trudnych pytań.",
+    "fast": "Myśli krótko: najszybsze odpowiedzi."
+  },
+  "locked": "W planach płatnych. Zobacz plany",
+  "keepsHistory": "Zmiana zachowuje historię tego czatu.",
+  "saving": "Zapisywanie",
+  "changeFailed": "Nie udało się zmienić modelu: {error}",
+  "helperTier": "Ten pomocnik używa modelu {tier}"
+}

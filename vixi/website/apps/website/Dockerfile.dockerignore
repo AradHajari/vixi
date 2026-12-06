@@ -1,0 +1,44 @@
+**/node_modules
+**/.next
+**/dist
+**/build
+**/.turbo
+**/test-results
+**/playwright-report
+**/coverage
+**/*.log
+**/*.tsbuildinfo
+**/.env
+**/.env.*
+!**/.env.example
+.git
+.claude
+evidence
+# other apps: keep only their package.json so the workspace lockfile still matches
+apps/mobile/**
+!apps/mobile/package.json
+apps/admin/**
+!apps/admin/package.json
+apps/website/e2e
+# python: only hermes_node (built into the wheel served at /files)
+python/**
+!python/hermes_node
+!python/hermes_node/**
+python/hermes_node/tests
+**/__pycache__
+**/.venv
+# not part of the web image (apps/macos alone is ~800 MB of build output, which made every remote build upload 500+ MB)
+apps/macos/**
+!apps/macos/package.json
+apps/desktop/**
+!apps/desktop/package.json
+apps/shell/**
+!apps/shell/package.json
+services/**
+!services/*/package.json
+images
+docs
+infra
+scripts
+evals/**
+!evals/package.json

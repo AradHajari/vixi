@@ -1,0 +1,9 @@
+{
+  "yourChat": "Sohbetiniz",
+  "needsInput": "“{name}” yanıtınızı bekliyor",
+  "done": "“{name}” tamamlandı",
+  "failed": "“{name}” bir hata nedeniyle durdu",
+  "helperApproval": "Bir yardımcının devam etmek için onayınıza ihtiyacı var.",
+  "helperQuestion": "Bir yardımcının size bir sorusu var.",
+  "needsOk": "“{name}” devam etmek için onayını bekliyor"
+}

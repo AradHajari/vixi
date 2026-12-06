@@ -1,0 +1,16 @@
+{
+  "running": "{count, plural, other {백그라운드에서 #개 실행 중}}",
+  "listLabel": "백그라운드에서 실행 중",
+  "unnamed": "백그라운드 작업",
+  "stop": "중지",
+  "stopTitle": "이 작업 중지",
+  "stopping": "중지하는 중…",
+  "stopFailed": "중지하지 못했어요. 다시 시도해 주세요.",
+  "finished": "{count, plural, other {백그라운드에서 #개 완료}}",
+  "ok": "완료",
+  "failed": "실패 (종료 코드 {code})",
+  "stopped": "중지됨",
+  "stoppedByYou": "내가 중지함",
+  "stoppedByVixi": "Vixi가 중지함",
+  "onComputer": "내 컴퓨터에서"
+}

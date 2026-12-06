@@ -1,0 +1,110 @@
+/* Landing-only helpers. Everything else comes from globals.css and the marketing primitives. */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Hairline card on any tone. */
+.lp-card { background: var(--paper); border-radius: 28px; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--line) 80%, transparent); }
+[data-theme="dark"] .lp-card { background: var(--mist); }
+.lp-card-mist { background: var(--mist); border-radius: 28px; }
+
+/* The dark band. On a light page it is the one black moment; on a black page it lifts to mist with a faint
+   violet glow from the top, so it still reads as its own band. */
+.lp-band { background: #000; }
+:root[data-theme="dark"] .lp-band { background: radial-gradient(60% 40% at 50% 0, rgb(139 124 255 / 0.08), transparent), #0f0f13; }
+
+/* Dark band cards (inside the ink section). */
+.lp-ink-card { background: #0f0f13; border-radius: 28px; box-shadow: inset 0 0 0 1px #23232b; }
+:root[data-theme="dark"] .lp-ink-card { background: #16161c; box-shadow: inset 0 0 0 1px #26262e; }
+
+/* FAQ: native <details> with a + that turns into ×. */
+.lp-faq summary { list-style: none; }
+.lp-faq summary::-webkit-details-marker { display: none; }
+.lp-faq .lp-plus { transition: transform .3s var(--ease-tavix); }
+.lp-faq details[open] .lp-plus { transform: rotate(45deg); }
+.lp-faq summary:focus-visible { outline: 2px solid var(--iris); outline-offset: 4px; border-radius: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-faq .lp-plus { transition: none; }
+}
+
+/* A soft fill that reads on both lp-card tones. */
+.lp-chip { background: var(--mist); }
+[data-theme="dark"] .lp-chip { background: var(--cloud); }
+
+/* Gallery rows bleed to the viewport edge but start aligned with the 1200 px container. */
+.lp-gallery {
+  --lp-inset: max(var(--gutter), calc((100% - 1200px) / 2));
+  padding-inline: var(--lp-inset);
+  scroll-padding-inline: var(--lp-inset);
+  /* overflow-x: auto also clips vertically, so a card's hover lift (.ev-card, -4 px) lost its top edge (S8, 2026-11-19).
+     Room above the cards, cancelled by an equal negative margin so the layout doesn't move. */
+  padding-block-start: 12px;
+  margin-block-start: -12px;
+}
+
+/* Theme-specific media (e.g. a white-background video that only suits light mode). */
+[data-theme="dark"] .lp-light-only { display: none; }
+:root:not([data-theme="dark"]) .lp-dark-only { display: none; }
+
+/* The signed seal's inner disc matches the card it sits on. */
+.lp-seal-hole { background: #0f0f13; }
+:root[data-theme="dark"] .lp-seal-hole { background: #16161c; }
+
+/* Gallery stills are light photos: on dark, dim them a touch and give the card a soft lit edge so they sit in the page. */
+[data-theme="dark"] .lp-still img { filter: brightness(0.9) saturate(0.95); }
+[data-theme="dark"] .lp-still { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 60px -30px rgba(157, 144, 255, 0.25); }
+
+/* ---------- "Everyday tasks" (components/landing/while-you.tsx) ----------
+   A calm mist card per task: label, the request as the headline, and the finished result on a raised surface.
+   Hover: the card lifts 4 px (the gallery's existing hover). Into view, once: the surface rises in, its rows follow
+   (60–90 ms apart), and the check draws last. Hidden states apply only with JS (html.js) and motion allowed. */
+.ev-card {
+  height: 440px; padding: 26px; border-radius: 28px; background: var(--mist);
+  transition: transform 0.5s var(--ease-tavix), box-shadow 0.5s var(--ease-tavix);
+}
+@media (min-width: 640px) { .ev-card { height: 452px; padding: 30px; } }
+[data-theme="dark"] .ev-card { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--line) 70%, transparent); }
+@media (hover: hover) {
+  .ev:hover .ev-card { transform: translate3d(0, -4px, 0); }
+  [data-theme="dark"] .ev:hover .ev-card { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--iris) 22%, var(--line)); }
+}
+.ev .icon-tile { --tile-ring: color-mix(in oklab, var(--line) 70%, transparent); }
+
+.ev-surface {
+  padding: 18px; border-radius: 20px; background: var(--paper);
+  box-shadow: 0 1px 2px rgb(11 11 16 / 0.04), 0 14px 36px -18px rgb(11 11 16 / 0.2);
+}
+[data-theme="dark"] .ev-surface { background: var(--cloud); box-shadow: inset 0 0 0 1px var(--line), 0 18px 40px -20px rgb(0 0 0 / 0.8); }
+[data-theme="dark"] .ev-surface .bg-mist { background: color-mix(in oklab, var(--ink) 6%, var(--cloud)); }
+[data-theme="dark"] .ev .icon-tile { background: var(--cloud); }
+.ev-inset { box-shadow: inset 0 0 0 1px var(--line); }
+
+/* Calendar: a quiet track per day, an existing meeting in grey and the new focus blocks in a soft iris tint. */
+.ev-track { background: color-mix(in oklab, var(--mist) 70%, transparent); }
+[data-theme="dark"] .ev-track { background: color-mix(in oklab, var(--ink) 4%, var(--cloud)); }
+.ev-busy { background: color-mix(in oklab, var(--muted) 14%, transparent); }
+/* Text on the iris tint: #4a3ee0 (5.5:1 on the tint; the plain iris is 4.37:1 there, under AA). Dark keeps the light iris. */
+.ev-focus { background: color-mix(in oklab, var(--iris) 11%, transparent); box-shadow: inset 2px 0 0 color-mix(in oklab, var(--iris) 80%, transparent); color: #4a3ee0; }
+[data-theme="dark"] .ev-focus { background: color-mix(in oklab, var(--iris) 18%, transparent); color: var(--iris); }
+[dir="rtl"] .ev-focus { box-shadow: inset -2px 0 0 color-mix(in oklab, var(--iris) 80%, transparent); }
+
+/* Boarding pass perforation. */
+.ev-perf { height: 1px; background-image: linear-gradient(to right, var(--line) 50%, transparent 0); background-size: 8px 1px; }
+
+.ev-surface, .ev-step, .ev-grow, .ev-done { transition: opacity 0.5s cubic-bezier(0.25, 0.6, 0.3, 1), transform 0.6s var(--ease-tavix); }
+.ev-surface { transition-delay: 0.1s; }
+.ev-step { transition-delay: calc(0.42s + var(--i, 0) * 90ms); }
+.ev-grow { transform-origin: top; transition-delay: calc(0.45s + var(--i, 0) * 70ms); }
+.ev-done { transition-delay: 0.9s; }
+.ev-check path { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 0.45s var(--ease-tavix) 1.05s; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .ev:not(.is-in) .ev-surface { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.985); }
+  .js .ev:not(.is-in) .ev-step { opacity: 0; transform: translate3d(0, 6px, 0); }
+  .js .ev:not(.is-in) .ev-grow { transform: scaleY(0); }
+  .js .ev:not(.is-in) .ev-done { opacity: 0; }
+  .js .ev:not(.is-in) .ev-check path { stroke-dashoffset: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ev-card, .ev-surface, .ev-step, .ev-grow, .ev-done, .ev-check path { transition: none; }
+  .ev:hover .ev-card { transform: none; }
+}

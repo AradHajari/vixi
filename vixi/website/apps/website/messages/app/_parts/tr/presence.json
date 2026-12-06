@@ -1,0 +1,6 @@
+{
+  "online": "Çevrimiçi",
+  "working": "Çalışıyor",
+  "offline": "Çevrimdışı",
+  "offlineSince": "Çevrimdışı · son görülme {when}"
+}

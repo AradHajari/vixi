@@ -1,0 +1,11 @@
+{
+  "histogram": "histogram",
+  "count": "Antal",
+  "download": "Ladda ner",
+  "png": "Ladda ner PNG",
+  "svg": "Ladda ner SVG",
+  "csv": "Ladda ner CSV",
+  "downloaded": "Nedladdad",
+  "showSpec": "Visa specifikationen",
+  "toggleSeries": "Visa eller dölj {name}"
+}

@@ -1,0 +1,20 @@
+{
+  "title": "اشتراک‌های هوش مصنوعی",
+  "lead": "از طرح‌های Claude، Codex، Cursor، OpenCode و Antigravity در هر گفتگویی استفاده کنید",
+  "connectedCount": "{connected} از {total} متصل",
+  "needsComputer": "نیاز به رایانه",
+  "pairComputer": "جفت‌سازی رایانه",
+  "notInstalled": "نصب نشده",
+  "howInstall": "نحوه نصب",
+  "signInNeeded": "نصب شده، وارد شوید",
+  "connect": "اتصال",
+  "reconnect": "اتصال مجدد",
+  "failed": "آزمایش ناموفق بود",
+  "off": "خاموش",
+  "connectedVia": "متصل · {how}",
+  "signedInUntested": "وارد شده · {how} · آزمایش نشده",
+  "viaPlan": "طرح {plan}",
+  "viaKey": "کلید API",
+  "viaSubscription": "اشتراک شما",
+  "inConnections": "باز کردن در اتصالات"
+}

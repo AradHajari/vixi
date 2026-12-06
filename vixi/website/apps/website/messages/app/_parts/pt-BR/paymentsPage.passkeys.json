@@ -1,0 +1,17 @@
+{
+  "title": "Passkeys",
+  "description": "Use uma passkey para entrar e aprovar cada pagamento: sua digital, rosto ou bloqueio de tela.",
+  "add": "Adicionar uma passkey",
+  "added": "Passkey adicionada",
+  "removed": "Passkey removida",
+  "emptyTitle": "Nenhuma passkey ainda",
+  "emptyBody": "Você será convidado a criar uma na primeira vez que aprovar um pagamento.",
+  "listLabel": "Suas passkeys",
+  "rowSub": "Adicionada {added} · usada por último {used}",
+  "removeLabel": "Remover passkey {name}",
+  "removeTitle": "Remover esta passkey?",
+  "removeDescription": "Você não poderá aprovar pagamentos com ela. Remova-a também do seu navegador ou gerenciador de senhas.",
+  "confirmRemoveTitle": "Confirme que é você",
+  "confirmRemoveDescription": "Por segurança, remover uma passkey exige uma verificação rápida de que é você. Confirme abaixo; você continua conectado.",
+  "confirmRemoveSignIn": "Por segurança, remover uma passkey exige um login recente. Entre de novo e depois remova."
+}

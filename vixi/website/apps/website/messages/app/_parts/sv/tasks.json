@@ -1,0 +1,208 @@
+{
+  "title": "Uppgifter",
+  "lead": {
+    "open": "{count, plural, =0 {Inget öppet} one {# öppen uppgift} other {# öppna uppgifter}}",
+    "withAi": "{count, plural, one {# öppen uppgift} other {# öppna uppgifter}} · {ai, plural, one {# hos Vixi eller en agent} other {# hos Vixi och dina agenter}}"
+  },
+  "openTasks": "Öppna uppgifter",
+  "loading": "Läser in dina uppgifter",
+  "loadError": "Det gick inte att läsa in dina uppgifter.",
+  "retry": "Försök igen",
+  "cancel": "Avbryt",
+  "save": "Spara",
+  "allDone": "Allt klart för idag",
+  "views": {
+    "label": "Vy",
+    "today": "Idag",
+    "upcoming": "Kommande",
+    "all": "Alla",
+    "done": "Klara"
+  },
+  "lists": {
+    "label": "Listor",
+    "all": "Alla listor",
+    "options": "Listalternativ",
+    "new": "Ny lista",
+    "newTitle": "Ny lista",
+    "create": "Skapa lista",
+    "rename": "Byt namn på ”{name}”",
+    "renameTitle": "Byt namn på lista",
+    "name": "Listnamn",
+    "namePlaceholder": "Till exempel Hemma",
+    "taken": "Du har redan en lista med det namnet.",
+    "makeDefault": "Gör till standard",
+    "defaultHint": "Nya uppgifter hamnar här om du inte väljer en lista.",
+    "isDefault": "Standardlista"
+  },
+  "add": {
+    "label": "Lägg till en uppgift",
+    "today": "Lägg till en uppgift för idag",
+    "upcoming": "Lägg till en uppgift för i morgon, eller ange en dag",
+    "all": "Lägg till en uppgift",
+    "elsewhere": "Tillagd i {name}"
+  },
+  "sections": {
+    "overdue": "Försenade",
+    "today": "Idag",
+    "vixi": "Hos Vixi och agenter",
+    "upcoming": "Kommande",
+    "anytime": "När som helst",
+    "doneToday": "Klart idag",
+    "doneYesterday": "Klart igår",
+    "doneEarlier": "Tidigare"
+  },
+  "empty": {
+    "today": {
+      "title": "Inget för idag",
+      "body": "Lägg till en uppgift ovan, eller be Vixi planera din dag."
+    },
+    "upcoming": {
+      "title": "Inget på gång",
+      "body": "Uppgifter med en dag efter idag visas här."
+    },
+    "all": {
+      "title": "Inga öppna uppgifter",
+      "body": "Lägg till en ovan, eller berätta bara för Vixi vad som behöver göras."
+    },
+    "done": {
+      "title": "Inget klart ännu",
+      "body": "Uppgifter du slutför visas här."
+    },
+    "cleared": {
+      "title": "Allt klart för idag",
+      "body": "{count, plural, one {# uppgift klar idag.} other {# uppgifter klara idag.}}"
+    },
+    "inList": "Inget här i ”{list}”."
+  },
+  "day": {
+    "today": "Idag",
+    "tomorrow": "I morgon",
+    "yesterday": "Igår",
+    "nextWeek": "Nästa vecka",
+    "pick": "Välj datum …",
+    "none": "Ingen dag"
+  },
+  "priority": {
+    "0": "Ingen prioritet",
+    "1": "Låg",
+    "2": "Medel",
+    "3": "Hög"
+  },
+  "repeat": {
+    "none": "Upprepas inte",
+    "daily": "Varje dag",
+    "weekdays": "Varje vardag",
+    "weekly": "Varje vecka",
+    "monthly": "Varje månad",
+    "yearly": "Varje år",
+    "custom": "Anpassad upprepning"
+  },
+  "owner": {
+    "label": "Ansvarig",
+    "me": "Jag",
+    "vixi": "Vixi",
+    "vixiHint": "Vixi gör det och berättar hur det gick.",
+    "agent": "en agent",
+    "paused": "Pausad",
+    "newAgent": "Skapa en agent"
+  },
+  "status": {
+    "queued": "I kö",
+    "running": "Jobbar",
+    "needs_input": "Behöver dig",
+    "failed": "Misslyckades",
+    "done": "Klar",
+    "paused": "Agenten är pausad",
+    "capped": "Väntar till i morgon",
+    "starts": "Startar {day}"
+  },
+  "ai": {
+    "openChat": "Öppna chatten",
+    "retry": "Försök igen",
+    "takeBack": "Ta tillbaka",
+    "markDone": "Markera som klar"
+  },
+  "check": "Markera ”{title}” som klar",
+  "uncheck": "Markera ”{title}” som ej klar",
+  "carriedOver": "Flyttad hit",
+  "notSaved": "Inte sparad",
+  "completed": "Klart: ”{title}”",
+  "steps": "{done}/{total}",
+  "schedule": "Schemalägg ”{title}”",
+  "scheduleShort": "Schemalägg",
+  "delete": "Ta bort ”{title}”",
+  "edit": {
+    "open": "Redigera ”{title}”",
+    "close": "Stäng",
+    "title": "Titel",
+    "notes": "Anteckningar",
+    "notesPlaceholder": "Lägg till anteckningar",
+    "details": "Detaljer",
+    "day": "Dag",
+    "noDay": "Ingen dag",
+    "priority": "Prioritet",
+    "repeat": "Upprepa",
+    "list": "Lista",
+    "owner": "Ansvarig",
+    "subtasks": "Steg",
+    "subtaskTitle": "Steg",
+    "addSubtask": "Lägg till ett steg",
+    "remove": "Ta bort",
+    "removeSubtask": "Ta bort ”{title}”",
+    "delete": "Ta bort"
+  },
+  "suggest": {
+    "title": "Föreslaget av Vixi",
+    "accept": "Godkänn",
+    "dismiss": "Avfärda",
+    "acceptAll": "Godkänn alla",
+    "acceptThis": "Godkänn: {what}",
+    "dismissThis": "Avfärda: {what}",
+    "showAll": "Visa alla {count}",
+    "showFewer": "Visa färre",
+    "what": {
+      "add": "Lägg till ”{title}”",
+      "update": "Ändra ”{title}”",
+      "complete": "Markera ”{title}” som klar",
+      "delete": "Ta bort ”{title}”"
+    },
+    "applied": {
+      "add": "Lade till ”{title}”",
+      "update": "Ändrade ”{title}”",
+      "complete": "Markerade ”{title}” som klar",
+      "delete": "Tog bort ”{title}”"
+    },
+    "appliedAll": "{count, plural, one {# förslag genomfört} other {# förslag genomförda}}",
+    "fact": {
+      "rename": "Byt namn till ”{title}”",
+      "due": "Förfaller {day}",
+      "planned": "{day}",
+      "noDay": "Ingen dag",
+      "priority": {
+        "0": "Ingen prioritet",
+        "1": "Låg prioritet",
+        "2": "Medelhög prioritet",
+        "3": "Hög prioritet"
+      },
+      "owner": "Ge den till {name}",
+      "ownerMe": "Ge den tillbaka till dig",
+      "list": "Flytta till {name}",
+      "notes": "Lägger till anteckningar"
+    }
+  },
+  "agent": {
+    "add": "Lägg till en uppgift åt {name}",
+    "open": "Öppna",
+    "recent": "Nyligen klara",
+    "empty": "{name} har inga uppgifter ännu. Lägg till en ovan."
+  },
+  "card": {
+    "deleted": "Borttagen",
+    "undo": "Ångra",
+    "undone": "Återställd",
+    "suggestions": "{count, plural, one {# förslag för dina uppgifter} other {# förslag för dina uppgifter}}",
+    "suggestionsSub": "Inget ändras förrän du godkänner.",
+    "handled": "Allt ordnat. Inget mer att granska här.",
+    "openTasks": "Öppna uppgifter"
+  }
+}

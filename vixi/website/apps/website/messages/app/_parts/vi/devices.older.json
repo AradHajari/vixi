@@ -1,0 +1,4 @@
+{
+  "toggle": "{count, plural, other {# lần đăng nhập cũ}}",
+  "detail": "Không dùng trong 30 ngày. Vẫn đang đăng nhập."
+}

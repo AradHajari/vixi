@@ -1,0 +1,19 @@
+{
+  "title": "Komputer ini",
+  "runHere": "Jalankan Vixi di komputer ini",
+  "hint": "Selama komputer ini menyala, Vixi bekerja di sini, bukan di cloud. Saat komputer tidur, cloud melanjutkan dari titik terakhir.",
+  "state": {
+    "off": "Mati. Vixi berjalan di cloud.",
+    "preparing": "Menyiapkan…",
+    "claiming": "Memindahkan Vixi ke komputer ini…",
+    "starting": "Memindahkan Vixi ke komputer ini…",
+    "running": "Berjalan di komputer ini.",
+    "waiting": "Vixi sedang menyelesaikan sesuatu di cloud. Setelah itu pindah ke sini.",
+    "stopping": "Memindahkan Vixi kembali ke cloud…",
+    "error": "Di cloud untuk sementara ({detail}).",
+    "unavailable": "Jalankan pembantu Vixi AI di komputer ini untuk menggunakannya.",
+    "standby": "Vixi sedang berjalan di komputer Anda yang lain. Komputer ini membantu dengan menjalankan helper."
+  },
+  "prefer": "Utamakan komputer ini",
+  "preferHint": "Saat beberapa komputer Anda menyala, Vixi berjalan di komputer ini."
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme Widgets</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 0; color: #1c1c1e; }
+  header { background: #1f2a44; color: #fff; padding: 12px 24px; display: flex; gap: 20px; align-items: center; }
+  header a, header button { color: #fff; background: none; border: 0; font: inherit; cursor: pointer; text-decoration: none; }
+  .dropdown { position: relative; }
+  .dropdown .panel { display: none; position: absolute; top: 100%; left: 0; background: #fff; color: #111; padding: 8px 12px; border-radius: 6px; width: 220px; box-shadow: 0 4px 16px rgba(0,0,0,.25); z-index: 5; }
+  .dropdown:hover .panel { display: block; }
+  main { max-width: 860px; margin: 0 auto; padding: 24px; }
+  .plans { display: flex; gap: 16px; flex-wrap: wrap; }
+  .plan { border: 1px solid #ccd; border-radius: 10px; padding: 16px; flex: 1 1 200px; }
+  .plan h3 { margin: 0 0 4px; }
+  .price { font-size: 28px; font-weight: 700; }
+  form label { display: block; margin: 10px 0 4px; }
+  form input, form textarea { width: 100%; box-sizing: border-box; padding: 8px; font: inherit; }
+  footer { height: 1800px; background: linear-gradient(#fff, #e8ecf7); padding: 24px; }
+  #end { margin-top: 1500px; font-weight: 700; }
+</style>
+</head>
+<body>
+<header>
+  <strong>Acme</strong>
+  <div class="dropdown">
+    <button id="menu" title="Browse the Acme product catalog">Products</button>
+    <div class="panel" role="tooltip">Widgets, Gadgets and Gizmos. Free shipping over $50.</div>
+  </div>
+  <a href="#pricing">Pricing</a>
+  <a href="#contact">Contact</a>
+</header>
+<main>
+  <h1>Acme Widgets</h1>
+  <p>Hand-made widgets since 1952.</p>
+  <section id="pricing">
+    <h2>Pricing</h2>
+    <div class="plans">
+      <div class="plan"><h3>Starter</h3><div class="price">$9</div><p>1 widget a month</p></div>
+      <div class="plan"><h3>Team</h3><div class="price">$29</div><p>10 widgets a month, priority support</p></div>
+      <div class="plan"><h3>Scale</h3><div class="price">$99</div><p>Unlimited widgets, a named gizmo engineer</p></div>
+    </div>
+  </section>
+  <section id="contact">
+    <h2>Contact us</h2>
+    <form id="contact-form" autocomplete="off">
+      <label for="c-name">Your name</label><input id="c-name" name="name">
+      <label for="c-email">Email</label><input id="c-email" name="email" type="email">
+      <label for="c-msg">Message</label><textarea id="c-msg" name="message" rows="3"></textarea>
+      <p><button type="submit" id="c-send">Send message</button></p>
+    </form>
+    <p id="sent" aria-live="polite"></p>
+  </section>
+  <section id="dnd">
+    <h2>Roadmap board</h2>
+    <div style="display:flex;gap:16px">
+      <div id="todo" style="flex:1;min-height:80px;border:1px dashed #889;padding:8px"><b>Todo</b><div id="card-a" draggable="true" style="background:#fff3c4;padding:6px;margin:6px 0;cursor:grab">Ship gizmo v2</div></div>
+      <div id="done" style="flex:1;min-height:80px;border:1px dashed #889;padding:8px"><b>Done</b></div>
+    </div>
+  </section>
+  <section id="upload">
+    <h2>Send us a file</h2>
+    <input type="file" id="attachment"><p id="attach-out">no file chosen</p>
+  </section>
+</main>
+<footer><div id="end">THE END OF THE ACME PAGE</div></footer>
+<script>
+  console.log("acme: page booted");
+  console.warn("acme: legacy widget API is deprecated");
+  console.error("acme: analytics key is missing, tracking disabled");
+  fetch("/api/boom").catch(() => undefined);
+  setTimeout(() => { throw new Error("acme: pricing widget failed to hydrate"); }, 200);
+  try { localStorage.setItem("acme.theme", "light"); localStorage.setItem("acme.cart", JSON.stringify({ items: 2 })); } catch {}
+  document.getElementById("contact-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    fetch("/api/submit", { method: "POST", body: new FormData(e.target) }).catch(() => undefined);
+    document.getElementById("sent").textContent = "Thanks, your message was sent.";
+  });
+  const todo = document.getElementById("todo"), done = document.getElementById("done");
+  for (const col of [todo, done]) {
+    col.addEventListener("dragover", (e) => e.preventDefault());
+    col.addEventListener("drop", (e) => { e.preventDefault(); const c = document.getElementById("card-a"); col.appendChild(c); });
+  }
+  document.getElementById("attachment").addEventListener("change", (e) => {
+    const f = e.target.files[0]; document.getElementById("attach-out").textContent = f ? `chosen: ${f.name} (${f.size} bytes)` : "no file chosen";
+  });
+</script>
+</body>
+</html>

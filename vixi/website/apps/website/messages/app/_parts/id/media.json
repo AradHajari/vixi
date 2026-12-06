@@ -1,0 +1,47 @@
+{
+  "download": {
+    "aria": "Unduhan: {title}",
+    "starting": "Memulai…",
+    "peers": "Mencari sumber ({peers} peer)…",
+    "progress": "{pct}% dari {total}",
+    "speed": "{speed}/dtk",
+    "eta": "{eta} lagi",
+    "peerCount": "{n} peer",
+    "converting": "Mengonversi agar bisa diputar di semua perangkat… {pct}%",
+    "convertingNoPct": "Mengonversi agar bisa diputar di semua perangkat…",
+    "sharing": "Hampir siap…",
+    "cancel": "Batal",
+    "cancelTitle": "Hentikan unduhan dan hapus yang sudah terambil",
+    "cancelled": "Unduhan dibatalkan",
+    "failed": "Unduhan gagal",
+    "playNow": "Putar sekarang",
+    "playWhileDownloading": "Mulai diputar selagi sisanya diunduh",
+    "buffering": "Memuat… {pct}%",
+    "playsWhenDone": "Format ini bisa diputar setelah unduhan selesai",
+    "playerFailed": "Belum bisa diputar. Coba lagi sebentar lagi.",
+    "retry": "Coba lagi",
+    "fromSource": "Dari {source}",
+    "credit": "Kredit: {text}",
+    "licence": "Lisensi: {name}",
+    "viaTorrent": "lewat BitTorrent (Internet Archive)",
+    "switchedToDirect": "beralih ke unduhan langsung",
+    "unavailable": "Unduhan ini sudah tidak tersedia"
+  },
+  "title": {
+    "aria": "{title}: {verb, select, listen {tempat mendengarkan} read {tempat membaca} other {tempat menonton}}",
+    "watch": "Tempat menonton",
+    "listen": "Tempat mendengarkan",
+    "read": "Tempat membaca",
+    "trailer": "Putar trailer",
+    "trailerOnYoutube": "Trailer di YouTube",
+    "more": "Lainnya",
+    "less": "Lebih sedikit",
+    "copyrighted": "Dilindungi hak cipta: Vixi tidak mengunduhnya, tapi ini tempat kamu bisa mendapatkannya secara legal.",
+    "unavailable": "Kartu ini sudah tidak tersedia",
+    "openOn": "Buka {name}"
+  },
+  "player": {
+    "loading": "Memuat pemutar…",
+    "failed": "Gagal memutar file ini"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "title": "AI 訂閱",
+  "lead": "在任何對話中使用你的 Claude、Codex、Cursor、OpenCode 與 Antigravity 方案",
+  "connectedCount": "{connected} / {total} 已連接",
+  "needsComputer": "需要電腦",
+  "pairComputer": "配對電腦",
+  "notInstalled": "未安裝",
+  "howInstall": "如何安裝",
+  "signInNeeded": "已安裝，請登入",
+  "connect": "連接",
+  "reconnect": "重新連接",
+  "failed": "測試失敗",
+  "off": "已關閉",
+  "connectedVia": "已連接 · {how}",
+  "signedInUntested": "已登入 · {how} · 尚未測試",
+  "viaPlan": "{plan} 方案",
+  "viaKey": "API 金鑰",
+  "viaSubscription": "你的訂閱",
+  "inConnections": "在「連接」中開啟"
+}

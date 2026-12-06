@@ -1,0 +1,8 @@
+{
+  "requests": "請求",
+  "inputTokens": "輸入 token",
+  "outputTokens": "輸出 token",
+  "cacheRead": "從快取讀取",
+  "cacheWrite": "寫入快取",
+  "inputTokensAll": "輸入 token（含快取）"
+}

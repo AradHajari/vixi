@@ -1,0 +1,20 @@
+{
+  "one": "Kamu diundang untuk bergabung ke {name}.",
+  "oneFrom": "{teacher} mengundangmu untuk bergabung ke {name}.",
+  "many": "{count, plural, other {Kamu punya # undangan kelas.}}",
+  "review": "Tinjau",
+  "title": "Gabung ke {name}?",
+  "descStudent": "Kamu diundang sebagai siswa.",
+  "descTa": "Kamu diundang sebagai asisten pengajar.",
+  "descStudentFrom": "{teacher} mengundangmu sebagai siswa.",
+  "descTaFrom": "{teacher} mengundangmu sebagai asisten pengajar.",
+  "seeWork": "Gurumu bisa melihat tugas yang kamu kumpulkan di kelas ini.",
+  "rules": "Di kelas ini, Vixi mengikuti pengaturan belajar dari gurumu.",
+  "private": "Chat dan belajar pribadimu tetap privat.",
+  "declineHelp": "Kalau kamu menolak, kamu tidak akan bergabung. Gurumu bisa mengundangmu lagi.",
+  "more": "{count, plural, other {Masih ada # undangan lain yang menunggu.}}",
+  "accept": "Gabung ke kelas",
+  "decline": "Tolak",
+  "joined": "Kamu sudah bergabung ke {name}",
+  "declined": "Kamu menolak undangan ke {name}"
+}

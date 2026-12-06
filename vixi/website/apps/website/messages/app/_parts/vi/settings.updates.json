@@ -1,0 +1,11 @@
+{
+  "title": "Ứng dụng Vixi AI",
+  "version": "Vixi AI {version}",
+  "hint": "Bản cập nhật được tải xuống trong nền. Bạn chọn khi nào khởi động lại.",
+  "check": "Kiểm tra bản cập nhật",
+  "checking": "Đang kiểm tra bản cập nhật…",
+  "latest": "Bạn đang dùng phiên bản mới nhất.",
+  "ready": "Phiên bản {version} đã sẵn sàng để cài đặt.",
+  "restart": "Khởi động lại để cập nhật",
+  "failed": "Không thể kiểm tra bản cập nhật: {error}"
+}

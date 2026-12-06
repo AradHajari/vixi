@@ -1,0 +1,86 @@
+{
+  "server": {
+    "label": "服务器",
+    "title": "选择服务器",
+    "lead": "你的密码、消息和文件会发送到你选择的服务器。",
+    "cloudHint": "Vixi AI 服务，默认选项。",
+    "own": "自托管服务器",
+    "ownHint": "由你或你的团队运行的 Vixi 服务器。",
+    "address": "服务器地址",
+    "localNote": "请使用 https。普通 http 仅适用于本设备和专用网络地址，例如 192.168.1.20。",
+    "separate": "每台服务器的登录信息各自独立。切换服务器不会删除任何内容。",
+    "continue": "继续",
+    "back": "返回",
+    "confirmTitle": "信任此服务器吗？",
+    "confirmBody": "你的密码、消息和文件将发送到此服务器。只有在知道由谁运行时才继续。",
+    "otherHosts": "此服务器还使用以下地址：",
+    "otherConfirm": "我也信任这些地址",
+    "insecureNote": "此连接未加密，同一网络中的任何人都可能读取。请仅在你信任的网络中使用。",
+    "needsSetup": "此服务器尚未设置。接下来你将创建所有者账户。",
+    "connect": "连接",
+    "errors": {
+      "empty": "请输入服务器地址。",
+      "invalid": "这不是服务器地址。请输入类似 vixi.example.com 的地址。",
+      "insecure": "此地址需要 https。普通 http 仅适用于本设备和专用网络地址。",
+      "official": "该地址属于 Vixi Cloud。请改选 Vixi Cloud。",
+      "unreachable": "无法连接该服务器。请检查地址以及服务器是否正在运行。",
+      "redirected": "该地址会转到另一个地址。请输入最终地址。",
+      "notVixi": "该地址没有 Vixi 服务器。",
+      "badEndpoints": "该服务器的地址不安全。请让运行它的人检查设置。",
+      "failed": "无法更改服务器。请重试。"
+    }
+  },
+  "join": {
+    "title": "谁可以加入？",
+    "sub": "之后可以在设置中更改。",
+    "single-user": {
+      "title": "仅限我",
+      "hint": "其他人无法创建账户。"
+    },
+    "invite-only": {
+      "title": "我邀请的人",
+      "hint": "只有受邀的人可以创建账户。"
+    },
+    "open": {
+      "title": "任何人",
+      "hint": "任何能打开此服务器的人都可以创建账户。"
+    },
+    "closedNote": "此服务器不接受新账户。请直接登录。",
+    "inviteNote": "此服务器仅限受邀者使用。请使用受邀的邮箱地址。"
+  },
+  "setup": {
+    "step": "第 {n} 步，共 {total} 步",
+    "tokenTitle": "设置你的服务器",
+    "tokenSub": "输入安装程序显示的设置码，或粘贴完整的设置链接。",
+    "token": "设置码",
+    "accountTitle": "创建所有者账户",
+    "accountSub": "所有者管理此服务器的设置和用户。",
+    "modelTitle": "连接 AI 模型",
+    "modelSub": "Vixi 需要模型才能回答。服务器会加密保存密钥。",
+    "provider": "提供商",
+    "apiKey": "API 密钥",
+    "baseUrl": "Ollama 地址",
+    "model": "模型（可选）",
+    "finish": "完成设置",
+    "skip": "暂时跳过",
+    "errors": {
+      "badToken": "设置码不正确。请查看安装程序显示的内容，然后重试。",
+      "complete": "此服务器已设置完成。请直接登录。",
+      "needKey": "请输入 API 密钥。",
+      "needUrl": "请输入 Ollama 地址，例如 http://ollama:11434。"
+    }
+  },
+  "settings": {
+    "description": "这些设置适用于此服务器上的所有人，只有所有者可以查看。",
+    "models": "AI 模型",
+    "ready": "就绪",
+    "notSet": "未设置",
+    "fromEnv": "已在服务器配置中设置",
+    "change": "更改",
+    "add": "添加",
+    "people": "用户",
+    "owner": "所有者",
+    "member": "成员",
+    "saved": "已保存"
+  }
+}

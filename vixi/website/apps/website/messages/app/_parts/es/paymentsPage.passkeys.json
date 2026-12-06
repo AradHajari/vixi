@@ -1,0 +1,17 @@
+{
+  "title": "Llaves de acceso",
+  "description": "Usa una llave de acceso para iniciar sesión y aprobar cada pago: tu huella, tu cara o el bloqueo de pantalla.",
+  "add": "Añadir una llave de acceso",
+  "added": "Llave de acceso añadida",
+  "removed": "Llave de acceso eliminada",
+  "emptyTitle": "Aún no hay llaves de acceso",
+  "emptyBody": "Se te pedirá crear una la primera vez que apruebes un pago.",
+  "listLabel": "Tus llaves de acceso",
+  "rowSub": "Añadida {added} · usada por última vez {used}",
+  "removeLabel": "Quitar la llave de acceso {name}",
+  "removeTitle": "¿Quitar esta llave de acceso?",
+  "removeDescription": "No podrás aprobar pagos con ella. Quítala también de tu navegador o gestor de contraseñas.",
+  "confirmRemoveTitle": "Confirma que eres tú",
+  "confirmRemoveDescription": "Por tu seguridad, quitar una llave de acceso requiere una comprobación rápida de que eres tú. Confirma abajo; no se cierra tu sesión.",
+  "confirmRemoveSignIn": "Por tu seguridad, quitar una llave de acceso requiere un inicio de sesión reciente. Vuelve a iniciar sesión y quítala."
+}

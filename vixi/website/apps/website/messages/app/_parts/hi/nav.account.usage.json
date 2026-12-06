@@ -1,0 +1,12 @@
+{
+  "title": "उपयोग",
+  "window5h": "5-घंटे",
+  "window7d": "7-दिन",
+  "window30d": "30-दिन",
+  "windowDay": "आज",
+  "windowOther": "सीमा",
+  "notReported": "दर्ज नहीं",
+  "used": "{window} सीमा का {pct}% इस्तेमाल हुआ",
+  "resetsIn": "{when} में रीसेट होगा",
+  "resetsAt": "{when} को रीसेट होगा"
+}

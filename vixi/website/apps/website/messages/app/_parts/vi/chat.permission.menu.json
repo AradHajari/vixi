@@ -1,0 +1,6 @@
+{
+  "manual": "Hỏi trước mọi thao tác rủi ro.",
+  "smart": "Chỉ hỏi khi thật sự rủi ro.",
+  "auto": "Không bao giờ hỏi. <a>Ngoại lệ</a>",
+  "changeDefault": "Đổi mặc định"
+}

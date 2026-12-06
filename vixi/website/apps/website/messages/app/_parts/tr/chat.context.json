@@ -1,0 +1,15 @@
+{
+  "summarized": "Önceki mesajlar özetlendi",
+  "continued": "Önceki bir sohbetin devamı",
+  "showSummary": "Vixi’nin önceki mesajlardan neleri tuttuğunu göster",
+  "hideSummary": "Özeti gizle",
+  "note": "Vixi artık bu özetle çalışıyor. Yukarıdaki mesajlar burada kalıyor.",
+  "continuedNote": "Bu sohbet, öncekinin bu özetiyle başladı.",
+  "fallback": "Bu sefer her zamankinden daha kısa.",
+  "summarizing": "Önceki mesajlar özetleniyor…",
+  "full": "Bu sohbet, özetlendikten sonra bile Vixi’nin devam edebilmesi için fazla uzun. Yeni bir sohbette devam et: o sohbet bunun bir özetiyle başlar, bu sohbet de olduğu gibi kalır.",
+  "continueNew": "Yeni sohbette devam et",
+  "continuedTitle": "{title} (devam)",
+  "compacted": "Sohbet sıkıştırıldı",
+  "compacting": "Sohbet sıkıştırılıyor…"
+}

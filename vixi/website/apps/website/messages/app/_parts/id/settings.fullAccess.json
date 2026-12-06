@@ -1,0 +1,6 @@
+{
+  "title": "Akses penuh",
+  "label": "Akses penuh ke komputer ini",
+  "hint": "Vixi hanya bekerja di dalam folder yang kamu izinkan. Aktifkan agar Vixi dapat menjalankan perintah apa pun dan mengakses file apa pun yang bisa kamu akses, termasuk keychain dan kunci SSH.",
+  "onHint": "Aktif. Vixi dapat menjalankan perintah apa pun dan mengakses file apa pun di komputer ini. Matikan untuk membatasinya ke folder yang diizinkan."
+}

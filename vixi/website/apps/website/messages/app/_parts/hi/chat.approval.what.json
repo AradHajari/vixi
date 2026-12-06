@@ -1,0 +1,18 @@
+{
+  "deleteAt": "{target} हटाएँ",
+  "delete": "फ़ाइलें हटाएँ",
+  "discardChanges": "बिना सहेजे बदलाव हटाएँ",
+  "forcePush": "रिमोट इतिहास बदलें (force push)",
+  "deleteBranch": "एक git ब्रांच हटाएँ",
+  "dropData": "डेटाबेस का डेटा हटाएँ",
+  "eraseDisk": "डिस्क मिटाएँ",
+  "install": "{target} इंस्टॉल करें",
+  "uninstall": "सॉफ़्टवेयर अनइंस्टॉल करें",
+  "upload": "{target} पर अपलोड करें",
+  "runRemoteScript": "इंटरनेट से एक स्क्रिप्ट चलाएँ",
+  "stopProcess": "चल रहे प्रोग्राम या सेवाएँ रोकें",
+  "changePermissions": "फ़ाइल अनुमतियाँ बदलें",
+  "changeSystemFile": "सिस्टम या साइन-इन फ़ाइल बदलें",
+  "sendAsYou": "आपकी ओर से संदेश भेजें",
+  "changeInstructions": "{target} संपादित करें"
+}

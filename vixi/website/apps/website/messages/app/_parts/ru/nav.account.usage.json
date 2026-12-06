@@ -1,0 +1,12 @@
+{
+  "title": "Использование",
+  "window5h": "5 часов",
+  "window7d": "7 дней",
+  "window30d": "30 дней",
+  "windowDay": "сегодня",
+  "windowOther": "лимит",
+  "notReported": "Нет данных",
+  "used": "Использовано {pct}% лимита ({window})",
+  "resetsIn": "сброс через {when}",
+  "resetsAt": "сброс: {when}"
+}

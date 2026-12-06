@@ -1,0 +1,73 @@
+{
+  "title": "Na żywo",
+  "paneLabel": "Ekrany na żywo",
+  "live": "Na żywo",
+  "idle": "Bezczynny",
+  "offline": "Offline",
+  "count": "{count, plural, one {# ekran} few {# ekrany} many {# ekranów} other {# ekranu}}",
+  "fullscreen": "Pełny ekran",
+  "exitFullscreen": "Zamknij pełny ekran",
+  "allScreens": "Wszystkie ekrany",
+  "focus": "Pokaż {name} w dużym widoku",
+  "pick": "Pokaż {name}",
+  "agent": "Vixi",
+  "connecting": "Łączenie z {name}…",
+  "waiting": "Czekam na Vixi",
+  "cloudBrowser": "Przeglądarka w chmurze",
+  "browserFallback": "Karta przeglądarki",
+  "screenOf": "Ekran: {name}",
+  "state": {
+    "offlineTitle": "{name} jest offline",
+    "offlineBody": "Ekran pojawi się znowu, gdy tylko komputer wróci do sieci.",
+    "unsupportedTitle": "Podgląd na żywo jest niedostępny na {name}",
+    "unsupportedBody": "Zaktualizuj Vixi na tym komputerze i zezwól na nagrywanie ekranu, aby oglądać go tutaj.",
+    "offTitle": "Podgląd na żywo jest wyłączony na {name}",
+    "offBody": "Włącz podgląd na żywo w ustawieniach Vixi na tym komputerze, aby oglądać go tutaj.",
+    "failedTitle": "Nie widać jeszcze ekranu: {name}",
+    "failedBody": "Vixi potrzebuje nagrywania ekranu na tym komputerze (Vixi AI > Komputer > Uprawnienia). Ponawiam…",
+    "recordingTitle": "Nagrywanie ekranu jest wyłączone dla Vixi AI",
+    "recordingBody": "Zezwól na nagrywanie ekranu dla Vixi AI w Ustawieniach systemowych > Prywatność i ochrona."
+  },
+  "empty": {
+    "title": "Zobacz, jak pracuje Vixi",
+    "body": "Połącz komputer z tym czatem w menu urządzeń pod polem wiadomości. Jego ekran pojawia się tutaj na żywo, gdy tylko Vixi go używa.",
+    "cta": "Połącz komputer",
+    "idleTitle": "Na razie nie ma nic do oglądania",
+    "idleBody": "Strony i ekrany pojawiają się tutaj, gdy Vixi pracuje. Strony otwarte przez Vixi zostają dla Ciebie otwarte."
+  },
+  "steer": {
+    "hint": "Przejmij kontrolę, aby samodzielnie klikać i pisać w tej przeglądarce.",
+    "takeOver": "Przejmij",
+    "you": "Ty masz kontrolę",
+    "handBack": "Oddaj Vixi",
+    "back": "Wstecz",
+    "forward": "Dalej",
+    "reload": "Odśwież",
+    "address": "Adres",
+    "type": "Wpisz na stronie",
+    "send": "Wpisz",
+    "enter": "Enter",
+    "failed": "Nie udało się. Spróbuj ponownie.",
+    "leftOpen": "Vixi zostawił tę stronę otwartą dla Ciebie.",
+    "openPage": "Otwórz stronę",
+    "computerHint": "Przejmij kontrolę, aby wstrzymać Vixi i samodzielnie używać tego komputera.",
+    "showApp": "Pokaż aplikację",
+    "showAppNamed": "Pokaż: {app}"
+  },
+  "stale": {
+    "reconnecting": "Łączenie ponownie…",
+    "lastSeenSeconds": "Ostatnio widziano {n} s temu",
+    "lastSeen": "Ostatnio widziano {when}"
+  },
+  "paused": {
+    "background": "Karta Vixi w Safari działa w tle. Pokazuję ostatni widok."
+  },
+  "kind": {
+    "browser": "Przeglądarka",
+    "computer": "Komputer"
+  },
+  "cursor": {
+    "still": "Nadal pracuje…",
+    "working": "Pracuje…"
+  }
+}

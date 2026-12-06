@@ -136,6 +136,28 @@ body {
   :root:not([data-theme="light"]) .logo-on-dark { display: inline-block; }
 }
 
+/* Shared chats and files (src/components/markdown.tsx): reading type for agent replies. */
+.md { font-size: 16px; line-height: 1.65; overflow-wrap: anywhere; }
+.md > * + * { margin-top: 0.85em; }
+.md h1, .md h2, .md h3, .md h4, .md h5, .md h6 { font-family: var(--font-display); font-weight: var(--vx-display-weight); letter-spacing: -0.01em; line-height: 1.25; margin-top: 1.4em; }
+.md > :first-child { margin-top: 0; }
+.md h1 { font-size: 1.5em; } .md h2 { font-size: 1.3em; } .md h3 { font-size: 1.12em; } .md h4, .md h5, .md h6 { font-size: 1em; }
+.md ul, .md ol { padding-inline-start: 1.4em; }
+.md ul { list-style: disc; } .md ol { list-style: decimal; }
+.md li + li { margin-top: 0.3em; }
+.md a { color: var(--vx-accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+.md code { font-family: var(--font-mono); font-size: 0.88em; background: var(--vx-mist); border: 1px solid var(--vx-line); border-radius: 6px; padding: 0.08em 0.35em; }
+.share-user .md code { background: var(--vx-paper); }
+.md pre { font-family: var(--font-mono); font-size: 13.5px; line-height: 1.55; background: var(--vx-mist); border: 1px solid var(--vx-line); border-radius: 14px; padding: 0.9rem 1rem; overflow-x: auto; white-space: pre; }
+.md pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+.md blockquote { border-inline-start: 3px solid var(--vx-line); padding-inline-start: 1em; color: var(--vx-muted); }
+.md hr { border: 0; height: 1px; background: var(--vx-line); }
+.md-table { overflow-x: auto; border: 1px solid var(--vx-line); border-radius: 14px; }
+.md table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+.md th, .md td { text-align: start; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--vx-line); vertical-align: top; }
+.md tr:last-child td { border-bottom: 0; }
+.md th { font-weight: 500; background: var(--vx-mist); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

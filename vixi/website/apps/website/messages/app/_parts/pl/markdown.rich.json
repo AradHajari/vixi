@@ -1,0 +1,22 @@
+{
+  "sortBy": "Sortuj według {column}",
+  "sortedAsc": "Posortowano według {column}, rosnąco",
+  "sortedDesc": "Posortowano według {column}, malejąco",
+  "copyTable": "Kopiuj tabelę",
+  "downloadCsv": "Pobierz CSV",
+  "diagram": "Diagram",
+  "diagramAria": "Diagram. Użyj plusa i minusa, aby powiększać.",
+  "drawingDiagram": "Rysowanie diagramu",
+  "diagramError": "Nie udało się narysować tego diagramu, więc pokazano jego źródło.",
+  "zoomIn": "Powiększ",
+  "zoomOut": "Pomniejsz",
+  "resetZoom": "Resetuj powiększenie",
+  "downloadSvg": "Pobierz SVG",
+  "downloadPng": "Pobierz PNG",
+  "showSource": "Pokaż źródło",
+  "hideSource": "Ukryj źródło",
+  "imageCopied": "Skopiowano obraz",
+  "imageDownloaded": "Zapisano obraz",
+  "imageFailed": "Nie udało się utworzyć obrazu",
+  "loadImage": "Wczytaj obraz"
+}

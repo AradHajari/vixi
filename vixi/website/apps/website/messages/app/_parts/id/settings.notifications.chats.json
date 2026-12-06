@@ -1,0 +1,12 @@
+{
+  "all": "Notifikasi chat",
+  "allHint": "Untuk chat, di setiap perangkat yang notifikasinya aktif. Ruang kerja, proyek, atau satu chat bisa mengubahnya dari menunya.",
+  "allHintOverrides": "Beberapa ruang kerja, proyek, atau chat punya pengaturan sendiri, yang lebih diutamakan.",
+  "done": "Selesai",
+  "doneHint": "Sebuah chat selesai atau berhenti karena galat.",
+  "question": "Pertanyaan",
+  "questionHint": "Sebuah chat punya pertanyaan untukmu.",
+  "approval": "Perlu OK darimu",
+  "approvalHint": "Sebuah chat menunggu izinmu untuk lanjut.",
+  "saveFailed": "Tidak dapat menyimpan. Periksa koneksimu lalu coba lagi."
+}

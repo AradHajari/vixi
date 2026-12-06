@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><title>SPA fixture</title></head><body style="font:16px sans-serif;margin:24px">
+<nav><button id="go-a" onclick="go('/spa/a','Route A')">Route A</button> <button id="go-b" onclick="go('/spa/b','Route B')">Route B</button></nav>
+<h1 id="route-title">Home</h1><p id="route-path">/spa.html</p>
+<script>function go(p,t){ history.pushState({}, '', p); document.getElementById('route-title').textContent=t; document.getElementById('route-path').textContent=p; document.title='SPA: '+t; }</script></body></html>

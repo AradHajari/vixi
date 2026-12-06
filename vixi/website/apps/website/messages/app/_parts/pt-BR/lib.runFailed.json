@@ -1,0 +1,11 @@
+{
+  "node_offline": "Seu computador ficou offline.",
+  "instance_restarted": "O Vixi reiniciou durante o trabalho. Toque em «Continuar» para retomar de onde parou.",
+  "interrupted": "O Vixi foi interrompido antes de terminar. Toque em «Continuar» para retomar de onde parou.",
+  "signed_out": "O Vixi parou porque você saiu da conta. Nada foi perdido. Toque em «Continuar» para retomar de onde parou.",
+  "app_quit": "O Vixi AI foi fechado durante o trabalho. Nada foi perdido. Toque em «Continuar» para retomar de onde parou.",
+  "app_restarted": "O Vixi AI foi atualizado e reiniciado durante o trabalho. Toque em «Continuar» para retomar de onde parou.",
+  "run_lost": "O Vixi perdeu o controle desta execução. Tente novamente.",
+  "connection_lost": "O Vixi não respondeu. A conexão foi encerrada antes de chegar uma resposta.",
+  "agent_error": "Algo deu errado."
+}

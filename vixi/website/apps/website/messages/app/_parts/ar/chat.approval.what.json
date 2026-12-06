@@ -1,0 +1,18 @@
+{
+  "deleteAt": "حذف {target}",
+  "delete": "حذف ملفات",
+  "discardChanges": "تجاهل التغييرات غير المحفوظة",
+  "forcePush": "استبدال السجل البعيد (force push)",
+  "deleteBranch": "حذف فرع git",
+  "dropData": "حذف بيانات قاعدة البيانات",
+  "eraseDisk": "مسح قرص",
+  "install": "تثبيت {target}",
+  "uninstall": "إلغاء تثبيت برنامج",
+  "upload": "رفع إلى {target}",
+  "runRemoteScript": "تشغيل نص برمجي من الإنترنت",
+  "stopProcess": "إيقاف البرامج أو الخدمات العاملة",
+  "changePermissions": "تغيير أذونات الملفات",
+  "changeSystemFile": "تغيير ملف نظام أو ملف تسجيل دخول",
+  "sendAsYou": "إرسال رسالة باسمك",
+  "changeInstructions": "تعديل {target}"
+}

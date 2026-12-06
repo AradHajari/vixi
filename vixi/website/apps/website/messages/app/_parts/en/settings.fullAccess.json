@@ -1,0 +1,6 @@
+{
+  "title": "Full access",
+  "label": "Full access to this computer",
+  "hint": "Vixi works only inside the folders you allow. Turn on to let Vixi run any command and reach any file you can, including your keychain and SSH keys.",
+  "onHint": "On. Vixi can run any command and reach any file on this computer. Turn off to limit it to the folders you allow."
+}

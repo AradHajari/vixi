@@ -1,0 +1,8 @@
+{
+  "label": "Kode pemasangan",
+  "title": "Hubungkan komputer ini dengan kode",
+  "copy": "Salin kode",
+  "qr": "Kode QR",
+  "hint": "Di ponsel atau situs web, buka Perangkat › Tambah komputer lalu masukkan kode, atau pindai QR dengan kamera ponsel.",
+  "expiresIn": "Kedaluwarsa dalam {time}"
+}

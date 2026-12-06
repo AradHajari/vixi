@@ -1,0 +1,14 @@
+{
+  "mode": {
+    "manual": "有风险的操作都会先问你。",
+    "smart": "只在确实有风险时才问你。",
+    "auto": "从不询问。例外情况由你在下方选择。"
+  },
+  "autoAll": "不经询问地执行下面所有操作，包括之后新增的。付款始终由你批准。",
+  "undo": "撤销",
+  "restored": "已恢复",
+  "searchSettings": "搜索设置",
+  "searchActivity": "搜索活动",
+  "planGift": "无需付费，也无需管理。",
+  "planIncluded": "包含内容"
+}

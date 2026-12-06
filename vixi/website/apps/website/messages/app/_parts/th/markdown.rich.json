@@ -1,0 +1,22 @@
+{
+  "sortBy": "เรียงตาม {column}",
+  "sortedAsc": "เรียงตาม {column} จากน้อยไปมาก",
+  "sortedDesc": "เรียงตาม {column} จากมากไปน้อย",
+  "copyTable": "คัดลอกตาราง",
+  "downloadCsv": "ดาวน์โหลด CSV",
+  "diagram": "แผนภาพ",
+  "diagramAria": "แผนภาพ ใช้ปุ่มบวกและลบเพื่อซูม",
+  "drawingDiagram": "กำลังวาดแผนภาพ",
+  "diagramError": "วาดแผนภาพนี้ไม่ได้ จึงแสดงซอร์สแทน",
+  "zoomIn": "ซูมเข้า",
+  "zoomOut": "ซูมออก",
+  "resetZoom": "รีเซ็ตการซูม",
+  "downloadSvg": "ดาวน์โหลด SVG",
+  "downloadPng": "ดาวน์โหลด PNG",
+  "showSource": "แสดงซอร์ส",
+  "hideSource": "ซ่อนซอร์ส",
+  "imageCopied": "คัดลอกรูปภาพแล้ว",
+  "imageDownloaded": "บันทึกรูปภาพแล้ว",
+  "imageFailed": "สร้างรูปภาพไม่ได้",
+  "loadImage": "โหลดรูปภาพ"
+}

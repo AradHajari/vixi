@@ -1,0 +1,19 @@
+{
+  "title": "Bu bilgisayar",
+  "runHere": "Vixi'yi bu bilgisayarda çalıştır",
+  "hint": "Bu bilgisayar açıkken Vixi bulut yerine burada çalışır. Uyku moduna geçtiğinde bulut kaldığı yerden devam eder.",
+  "state": {
+    "off": "Kapalı. Vixi bulutta çalışıyor.",
+    "preparing": "Hazırlanıyor…",
+    "claiming": "Vixi bu bilgisayara taşınıyor…",
+    "starting": "Vixi bu bilgisayara taşınıyor…",
+    "running": "Bu bilgisayarda çalışıyor.",
+    "waiting": "Vixi bulutta bir işi bitiriyor. Ardından buraya geçecek.",
+    "stopping": "Vixi buluta geri taşınıyor…",
+    "error": "Şimdilik bulutta ({detail}).",
+    "unavailable": "Bunu kullanmak için bu bilgisayarda Vixi AI yardımcısını başlatın.",
+    "standby": "Vixi başka bir bilgisayarınızda çalışıyor. Bu bilgisayar yardımcıları çalıştırarak destek oluyor."
+  },
+  "prefer": "Bu bilgisayarı tercih et",
+  "preferHint": "Birkaç bilgisayarınız açıkken Vixi bunda çalışır."
+}

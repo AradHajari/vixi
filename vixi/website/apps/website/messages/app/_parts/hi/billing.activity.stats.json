@@ -1,0 +1,8 @@
+{
+  "requests": "अनुरोध",
+  "inputTokens": "इनपुट टोकन",
+  "inputTokensAll": "इनपुट टोकन (कैश्ड सहित)",
+  "outputTokens": "आउटपुट टोकन",
+  "cacheRead": "कैश से पढ़ा गया",
+  "cacheWrite": "कैश में लिखा गया"
+}

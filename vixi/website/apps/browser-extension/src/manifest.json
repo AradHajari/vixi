@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Vixi AI for Chrome",
+  "short_name": "Vixi AI",
+  "version": "0.0.0",
+  "description": "Let Vixi AI see and use your Chrome tabs, with your logins. Pause or disconnect it any time.",
+  "minimum_chrome_version": "116",
+  "permissions": ["tabs", "tabGroups", "scripting", "debugger", "storage", "alarms", "idle"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": {
+    "default_title": "Vixi AI",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" }
+  },
+  "options_page": "options.html",
+  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" }
+}

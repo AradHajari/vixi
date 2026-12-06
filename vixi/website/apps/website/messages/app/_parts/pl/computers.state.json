@@ -1,0 +1,10 @@
+{
+  "offline": "Offline",
+  "online": "Online",
+  "stopped": "Zatrzymany",
+  "not_set_up": "Nieskonfigurowany",
+  "needs_permission": "Wymaga uprawnień",
+  "no_apps": "Brak dozwolonych aplikacji",
+  "ready": "Gotowy",
+  "files_only": "Pliki i polecenia"
+}

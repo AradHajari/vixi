@@ -1,0 +1,86 @@
+{
+  "server": {
+    "label": "Serwer",
+    "title": "Wybierz serwer",
+    "lead": "Hasło, wiadomości i pliki trafiają na wybrany serwer.",
+    "cloudHint": "Usługa Vixi AI. To opcja domyślna.",
+    "own": "Własny serwer",
+    "ownHint": "Serwer Vixi prowadzony przez Ciebie lub Twój zespół.",
+    "address": "Adres serwera",
+    "localNote": "Użyj https. Zwykłe http działa tylko dla tego urządzenia i adresów w sieci prywatnej, np. 192.168.1.20.",
+    "separate": "Każdy serwer ma osobne logowanie. Zmiana serwera niczego nie usuwa.",
+    "continue": "Dalej",
+    "back": "Wstecz",
+    "confirmTitle": "Zaufać temu serwerowi?",
+    "confirmBody": "Hasło, wiadomości i pliki trafią na ten serwer. Kontynuuj tylko wtedy, gdy wiesz, kto go prowadzi.",
+    "otherHosts": "Ten serwer używa też tych adresów:",
+    "otherConfirm": "Ufam też tym adresom",
+    "insecureNote": "To połączenie nie jest szyfrowane. Każda osoba w tej samej sieci może je odczytać. Używaj go tylko w zaufanej sieci.",
+    "needsSetup": "Ten serwer nie jest jeszcze skonfigurowany. Teraz utworzysz konto właściciela.",
+    "connect": "Połącz",
+    "errors": {
+      "empty": "Wpisz adres serwera.",
+      "invalid": "To nie jest adres serwera. Wpisz na przykład vixi.example.com.",
+      "insecure": "Ten adres wymaga https. Zwykłe http działa tylko dla tego urządzenia i adresów w sieci prywatnej.",
+      "official": "Ten adres należy do Vixi Cloud. Wybierz Vixi Cloud.",
+      "unreachable": "Nie można połączyć się z tym serwerem. Sprawdź adres i czy serwer działa.",
+      "redirected": "Ten adres przekierowuje na inny. Wpisz adres docelowy.",
+      "notVixi": "Pod tym adresem nie ma serwera Vixi.",
+      "badEndpoints": "Adresy tego serwera nie są bezpieczne. Poproś osobę, która go prowadzi, o sprawdzenie ustawień.",
+      "failed": "Nie udało się zmienić serwera. Spróbuj ponownie."
+    }
+  },
+  "join": {
+    "title": "Kto może dołączyć?",
+    "sub": "Możesz to później zmienić w ustawieniach.",
+    "single-user": {
+      "title": "Tylko ja",
+      "hint": "Nikt inny nie może utworzyć konta."
+    },
+    "invite-only": {
+      "title": "Osoby, które zaproszę",
+      "hint": "Tylko zaproszone osoby mogą utworzyć konto."
+    },
+    "open": {
+      "title": "Każdy",
+      "hint": "Każdy, kto może otworzyć ten serwer, może utworzyć konto."
+    },
+    "closedNote": "Ten serwer nie przyjmuje nowych kont. Zaloguj się.",
+    "inviteNote": "Na ten serwer można dołączyć tylko z zaproszeniem. Użyj zaproszonego adresu e-mail."
+  },
+  "setup": {
+    "step": "Krok {n} z {total}",
+    "tokenTitle": "Skonfiguruj serwer",
+    "tokenSub": "Wpisz kod konfiguracji wyświetlony przez instalator lub wklej cały link.",
+    "token": "Kod konfiguracji",
+    "accountTitle": "Utwórz konto właściciela",
+    "accountSub": "Właściciel zarządza ustawieniami i osobami na tym serwerze.",
+    "modelTitle": "Podłącz model AI",
+    "modelSub": "Vixi potrzebuje modelu, aby odpowiadać. Serwer przechowuje klucz w postaci zaszyfrowanej.",
+    "provider": "Dostawca",
+    "apiKey": "Klucz API",
+    "baseUrl": "Adres Ollama",
+    "model": "Model (opcjonalnie)",
+    "finish": "Zakończ konfigurację",
+    "skip": "Pomiń na razie",
+    "errors": {
+      "badToken": "Ten kod konfiguracji jest nieprawidłowy. Sprawdź, co wyświetlił instalator, i spróbuj ponownie.",
+      "complete": "Ten serwer jest już skonfigurowany. Zaloguj się.",
+      "needKey": "Wpisz klucz API.",
+      "needUrl": "Wpisz adres Ollama, np. http://ollama:11434."
+    }
+  },
+  "settings": {
+    "description": "Te ustawienia dotyczą wszystkich na tym serwerze. Widzi je tylko właściciel.",
+    "models": "Modele AI",
+    "ready": "Gotowe",
+    "notSet": "Nieskonfigurowane",
+    "fromEnv": "Ustawione w konfiguracji serwera",
+    "change": "Zmień",
+    "add": "Dodaj",
+    "people": "Osoby",
+    "owner": "Właściciel",
+    "member": "Członek",
+    "saved": "Zapisano"
+  }
+}

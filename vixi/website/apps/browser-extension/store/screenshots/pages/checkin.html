@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit Air</title>
+<style>
+  :root { color-scheme: dark; --bg: #0e1220; --panel: #161b2d; --line: #262d45; --text: #e9ecf5; --muted: #8f97b3; --accent: #4fb8ff; --taken: #232a40; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); }
+  header { height: 56px; display: flex; align-items: center; gap: 24px; padding: 0 28px; border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 17px; letter-spacing: .02em; }
+  .brand i { width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--accent); border-right-color: transparent; transform: rotate(-30deg); }
+  nav { display: flex; gap: 20px; font-size: 14px; color: var(--muted); }
+  nav .on { color: var(--text); font-weight: 600; }
+  .me { margin-left: auto; font-size: 14px; color: var(--muted); display: flex; gap: 10px; align-items: center; }
+  .avatar { width: 30px; height: 30px; border-radius: 50%; background: #2b3a63; color: #cfe3ff; display: grid; place-items: center; font-weight: 600; font-size: 12px; }
+  main { display: grid; grid-template-columns: 318px 1fr; gap: 20px; padding: 20px 28px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; }
+  .steps { display: flex; gap: 8px; margin-bottom: 14px; font-size: 13px; color: var(--muted); }
+  .steps b { color: var(--text); }
+  h1 { margin: 0 0 4px; font-size: 22px; letter-spacing: -.01em; }
+  .sub { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+  .cabin { display: grid; grid-template-columns: 28px repeat(3, 34px) 26px repeat(3, 34px); gap: 6px 7px; justify-content: center; align-items: center; }
+  .cabin .h { text-align: center; font-size: 12px; color: var(--muted); }
+  .cabin .n { text-align: right; font-size: 12px; color: var(--muted); padding-right: 4px; }
+  .seat { width: 34px; height: 30px; border-radius: 8px 8px 6px 6px; border: 1px solid #3a4566; background: #1d2440; font: inherit; color: transparent; cursor: pointer; padding: 0; }
+  .seat.x { background: var(--taken); border-color: var(--taken); cursor: default; }
+  .seat.x::after { content: ""; display: block; width: 10px; height: 2px; margin: auto; background: #3c4563; transform: rotate(45deg); }
+  .seat.on { background: var(--accent); border-color: var(--accent); color: #062033; font-size: 11px; font-weight: 700; }
+  .legend { display: flex; gap: 16px; justify-content: center; margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; background: #1d2440; border: 1px solid #3a4566; }
+  .legend .t::before { background: var(--taken); border-color: var(--taken); }
+  .legend .s::before { background: var(--accent); border-color: var(--accent); }
+  .flight { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 14px; }
+  .flight .code { font-size: 28px; font-weight: 700; letter-spacing: .02em; }
+  .flight .city { font-size: 12px; color: var(--muted); }
+  .flight .mid { text-align: center; font-size: 12px; color: var(--muted); flex: 1; }
+  .flight .mid hr { border: 0; border-top: 1px dashed #3a4566; margin: 6px 14px; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 7px 14px; margin: 0 0 14px; font-size: 14px; }
+  dt { color: var(--muted); }
+  dd { margin: 0; text-align: right; }
+  dd.seatv { color: var(--accent); font-weight: 600; }
+  .bag { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 12px; font-size: 14px; margin-bottom: 14px; }
+  .bag input { width: 18px; height: 18px; accent-color: var(--accent); }
+  .cta { width: 100%; border: 0; border-radius: 999px; padding: 11px; font: inherit; font-weight: 600; background: var(--accent); color: #04121d; cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><i aria-hidden="true"></i>ORBIT AIR</div>
+  <nav aria-label="Main"><span>Book</span><span>My trips</span><span class="on">Check in</span><span>Flight status</span></nav>
+  <div class="me">Sam Rivera <div class="avatar">SR</div></div>
+</header>
+<main>
+  <aside class="panel">
+    <div class="flight"><div><div class="code">AMS</div><div class="city">Amsterdam</div></div><div class="mid">Fri 21 Nov<hr>2 h 55 min</div><div style="text-align:right"><div class="code">LIS</div><div class="city">Lisbon</div></div></div>
+    <dl>
+      <dt>Departs</dt><dd>07:40 · Gate D7</dd>
+      <dt>Boarding</dt><dd>07:05</dd>
+      <dt>Passenger</dt><dd>Sam Rivera</dd>
+      <dt>Seat</dt><dd class="seatv" id="seatv">Not chosen</dd>
+    </dl>
+    <label class="bag"><input type="checkbox" id="bag" checked> Cabin bag, 8 kg</label>
+    <button class="cta" type="button">Check in and get boarding pass</button>
+  </aside>
+  <section class="panel">
+    <div class="steps"><span>Passengers</span>›<b>Seats</b>›<span>Bags</span>›<span>Boarding pass</span></div>
+    <h1>Choose your seat</h1>
+    <p class="sub">Economy · OA 482 · Seats are free on this flight.</p>
+    <div class="cabin" id="cabin" role="grid" aria-label="Seat map"></div>
+    <div class="legend"><span>Free</span><span class="t">Taken</span><span class="s">Your seat</span></div>
+  </section>
+</main>
+<script>
+  const cabin = document.getElementById('cabin');
+  const taken = new Set(['11B','11C','11D','12A','12E','12F','13C','13D','14B','14C','14E','15A','15F','16B','16C','16D','16E']);
+  const cols = ['A','B','C','','D','E','F'];
+  cabin.append(Object.assign(document.createElement('div'), { className: 'n' }));
+  for (const c of cols) cabin.append(Object.assign(document.createElement('div'), { className: 'h', textContent: c }));
+  for (let r = 11; r <= 16; r++) {
+    cabin.append(Object.assign(document.createElement('div'), { className: 'n', textContent: r }));
+    for (const c of cols) {
+      if (!c) { cabin.append(document.createElement('div')); continue; }
+      const id = r + c;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'seat' + (taken.has(id) ? ' x' : '');
+      b.disabled = taken.has(id);
+      b.setAttribute('aria-label', `Seat ${id}${taken.has(id) ? ', taken' : (c === 'A' || c === 'F' ? ', window' : '')}`);
+      b.addEventListener('click', () => {
+        for (const s of cabin.querySelectorAll('.seat.on')) { s.classList.remove('on'); s.textContent = ''; }
+        b.classList.add('on'); b.textContent = id;
+        document.getElementById('seatv').textContent = `${id} · window`;
+      });
+      cabin.append(b);
+    }
+  }
+</script>
+</body>
+</html>

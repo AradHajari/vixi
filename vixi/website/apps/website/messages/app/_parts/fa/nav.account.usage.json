@@ -1,0 +1,12 @@
+{
+  "title": "مصرف",
+  "window5h": "۵ ساعته",
+  "window7d": "۷ روزه",
+  "window30d": "۳۰ روزه",
+  "windowDay": "امروز",
+  "windowOther": "سقف",
+  "notReported": "گزارش‌نشده",
+  "used": "{pct}٪ از سقف {window} مصرف شده",
+  "resetsIn": "بازنشانی تا {when}",
+  "resetsAt": "بازنشانی در {when}"
+}

@@ -1,0 +1,12 @@
+{
+  "all": "Notifiche delle chat",
+  "allHint": "Per le chat, su ogni dispositivo con le notifiche attive. Uno spazio, un progetto o una singola chat può cambiarlo dal suo menu.",
+  "allHintOverrides": "Alcuni spazi, progetti o chat hanno un’impostazione propria, che prevale su questa.",
+  "done": "Completata",
+  "doneHint": "Una chat è terminata o si è fermata per un errore.",
+  "question": "Domande",
+  "questionHint": "Una chat ha una domanda per te.",
+  "approval": "Serve il tuo OK",
+  "approvalHint": "Una chat aspetta il tuo permesso per continuare.",
+  "saveFailed": "Impossibile salvare. Controlla la connessione e riprova."
+}

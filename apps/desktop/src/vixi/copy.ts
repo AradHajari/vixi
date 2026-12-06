@@ -127,3 +127,42 @@ export const VIXI_SCOPED_MEMORY_COPY = {
   retry: 'Try again',
   actionFailed: 'Scoped memory was not changed'
 } as const
+
+const plural = (n: number, one: string, many: string) => (n === 1 ? one : many.replace('#', String(n)))
+
+export const VIXI_SHARE_COPY = {
+  menuItem: 'Share…',
+  chatTitle: 'Share chat',
+  fileTitle: 'Share file',
+  chatBody:
+    'Anyone with the link can read a copy of this chat as it is now. Tool output is left out and secrets are removed.',
+  fileBody: (name: string) => `Anyone with the link can view and download ${name}.`,
+  activeLinks: 'Active links',
+  expiresLabel: 'Link expires',
+  expiry: { never: 'Never', 1: '1 day', 7: '7 days', 30: '30 days' },
+  create: 'Create link',
+  creating: 'Creating link…',
+  createAnother: 'New link',
+  copyLink: 'Copy link',
+  copied: 'Link copied',
+  createdNotCopied: 'Link created',
+  stop: 'Stop sharing',
+  stopConfirm: 'Stop sharing this link?',
+  stopping: 'Stopping…',
+  stopped: 'Link stopped',
+  cancel: 'Cancel',
+  done: 'Done',
+  allLinks: 'All shared links',
+  loading: 'Loading links…',
+  meta: (expiresAt: null | string, opens: number, fmt: (iso: string) => string) =>
+    [expiresAt ? `Expires ${fmt(expiresAt)}` : 'No expiry', plural(opens, 'Opened once', 'Opened # times')].join(' · '),
+  errors: {
+    signed_out: 'Sign in to your Vixi account to share. Settings → Vixi Account.',
+    shares_unavailable: 'Sharing is not set up on this Vixi service yet.',
+    unavailable: 'This agent runs a version without sharing.',
+    too_many_shares: 'You have too many active links. Stop sharing some first.',
+    unreachable: 'Vixi could not be reached. Check your connection and try again.',
+    read_failed: 'The file could not be read.',
+    generic: 'Could not share. Try again.'
+  } as Record<string, string>
+} as const

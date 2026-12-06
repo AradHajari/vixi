@@ -1,0 +1,14 @@
+{
+  "mode": {
+    "manual": "Bertanya sebelum tindakan berisiko apa pun.",
+    "smart": "Bertanya hanya jika benar-benar berisiko.",
+    "auto": "Tidak pernah bertanya. Anda memilih pengecualiannya di bawah."
+  },
+  "autoAll": "Semua tindakan di bawah tanpa bertanya, termasuk yang ditambahkan nanti. Pembayaran selalu perlu persetujuan Anda.",
+  "undo": "Urungkan",
+  "restored": "Dipulihkan",
+  "searchSettings": "Cari di pengaturan",
+  "searchActivity": "Cari di aktivitas",
+  "planGift": "Tidak ada yang perlu dibayar atau dikelola.",
+  "planIncluded": "Yang termasuk"
+}

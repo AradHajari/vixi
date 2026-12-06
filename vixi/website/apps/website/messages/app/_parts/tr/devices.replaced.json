@@ -1,0 +1,4 @@
+{
+  "toggle": "{count, plural, one {# değiştirilen bağlantı} other {# değiştirilen bağlantı}}",
+  "by": "{name} ile değiştirildi"
+}

@@ -1,0 +1,19 @@
+{
+  "cloud": "Cloud Vixi",
+  "computer": "Ordinateur",
+  "runsOn": "S’exécute sur {name}",
+  "online": "En ligne",
+  "offline": "Hors ligne",
+  "running": "En cours",
+  "runningOn": "En cours sur {name}",
+  "stop": "Arrêter",
+  "busyElsewhere": "Cette discussion tourne déjà sur {name}. Suivi ici.",
+  "fromDevice": "Depuis {name}",
+  "fromThisDevice": "Depuis cet appareil",
+  "fromRemovedDevice": "Depuis un appareil supprimé",
+  "fromRemovedNamed": "Depuis {name} (supprimé)",
+  "removedName": "{name} (supprimé)",
+  "removedHint": "Exécuté sur {name}, qui a été supprimé de vos appareils",
+  "removedNotice": "{name} a été supprimé de vos appareils, Vixi ne peut donc plus l’utiliser dans cette discussion.",
+  "chooseComputer": "Choisir un ordinateur"
+}

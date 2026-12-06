@@ -1,0 +1,5 @@
+{
+  "alreadyConnected": "Bu bilgisayar zaten {name} olarak bağlı.",
+  "maybeConnected": "Bu bilgisayar {name} ise zaten bağlı. Yapılacak başka bir şey yok.",
+  "limit": "Planınız bir bilgisayar içerir. Başka bir tane eklemek için planınızı yükseltin."
+}

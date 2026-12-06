@@ -1,0 +1,11 @@
+{
+  "histogram": "istogramma",
+  "count": "Conteggio",
+  "download": "Scarica",
+  "png": "Scarica PNG",
+  "svg": "Scarica SVG",
+  "csv": "Scarica CSV",
+  "downloaded": "Scaricato",
+  "showSpec": "Mostra la specifica",
+  "toggleSeries": "Mostra o nascondi {name}"
+}

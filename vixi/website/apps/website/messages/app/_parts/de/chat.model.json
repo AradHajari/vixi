@@ -1,0 +1,21 @@
+{
+  "label": "Modell",
+  "triggerTitle": "Modell: welche Intelligenz in diesem Chat antwortet",
+  "pillLabel": "Modell in diesem Chat: {tier}",
+  "thisChat": "Dieser Chat",
+  "default": "Standard",
+  "defaultHint": "Denkt mittel lange nach: sorgfältige, ausgewogene Antworten.",
+  "tier": {
+    "smart": "Beste",
+    "fast": "Schnell"
+  },
+  "desc": {
+    "smart": "Denkt am längsten nach: die gründlichsten Antworten für Texte, Code und schwierige Fragen.",
+    "fast": "Denkt kurz nach: die schnellsten Antworten."
+  },
+  "locked": "In bezahlten Tarifen enthalten. Tarife ansehen",
+  "keepsHistory": "Beim Wechsel bleibt der Verlauf dieses Chats erhalten.",
+  "saving": "Wird gespeichert",
+  "changeFailed": "Modell konnte nicht geändert werden: {error}",
+  "helperTier": "Dieser Helfer nutzt das Modell {tier}"
+}

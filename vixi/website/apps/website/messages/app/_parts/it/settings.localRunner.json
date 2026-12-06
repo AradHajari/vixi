@@ -1,0 +1,19 @@
+{
+  "title": "Questo computer",
+  "runHere": "Esegui Vixi su questo computer",
+  "hint": "Finché questo computer è acceso, Vixi lavora qui invece che nel cloud. Quando va in stop, il cloud riprende da dove si era fermato.",
+  "state": {
+    "off": "Disattivato. Vixi funziona nel cloud.",
+    "preparing": "Preparazione…",
+    "claiming": "Spostamento di Vixi su questo computer…",
+    "starting": "Spostamento di Vixi su questo computer…",
+    "running": "In esecuzione su questo computer.",
+    "waiting": "Vixi sta finendo qualcosa nel cloud. Poi si sposterà qui.",
+    "stopping": "Ritorno di Vixi al cloud…",
+    "error": "Nel cloud per ora ({detail}).",
+    "unavailable": "Avvia l'assistente Vixi AI su questo computer per usare questa funzione.",
+    "standby": "Un altro dei tuoi computer sta eseguendo Vixi. Questo aiuta eseguendo gli assistenti."
+  },
+  "prefer": "Preferisci questo computer",
+  "preferHint": "Quando più computer sono accesi, Vixi viene eseguito su questo."
+}

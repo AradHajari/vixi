@@ -1,0 +1,20 @@
+{
+  "title": "Abbonamenti AI",
+  "lead": "Usa i tuoi piani Claude, Codex, Cursor, OpenCode e Antigravity da qualsiasi chat",
+  "connectedCount": "{connected} su {total} collegati",
+  "needsComputer": "Richiede un computer",
+  "pairComputer": "Associa un computer",
+  "notInstalled": "Non installato",
+  "howInstall": "Come installare",
+  "signInNeeded": "Installato, accedi",
+  "connect": "Collega",
+  "reconnect": "Ricollega",
+  "failed": "Test non riuscito",
+  "off": "Disattivato",
+  "connectedVia": "Collegato · {how}",
+  "signedInUntested": "Accesso effettuato · {how} · non testato",
+  "viaPlan": "Piano {plan}",
+  "viaKey": "Chiave API",
+  "viaSubscription": "Il tuo abbonamento",
+  "inConnections": "Apri in Connessioni"
+}

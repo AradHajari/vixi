@@ -1,0 +1,16 @@
+{
+  "manage": "Gerenciar sites",
+  "title": "Logins salvos",
+  "description": "Os sites em que o Vixi pode entrar por você e como você entra em cada um.",
+  "close": "Fechar",
+  "add": "Adicionar um site",
+  "empty": "Nenhum site ainda. Adicione um, ou o Vixi oferecerá salvar um login quando precisar.",
+  "methodPassword": "Senha",
+  "methodSocial": "Entrou com {provider}",
+  "methodBrowser": "Entrou no navegador",
+  "signInAgain": "Entrar de novo",
+  "signInAgainPrompt": "Abra {site} no navegador e me passe a página para eu entrar sozinho.",
+  "remove": "Remover",
+  "removeLabel": "Remover {site}",
+  "removed": "{site} removido"
+}

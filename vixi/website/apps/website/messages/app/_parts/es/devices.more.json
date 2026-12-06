@@ -1,0 +1,11 @@
+{
+  "activeNow": "ahora",
+  "online": "En línea",
+  "offline": "Sin conexión",
+  "offlineSeen": "Sin conexión · visto {when}",
+  "renameTaken": "Otro de tus dispositivos ya se llama {name}. Elige otro nombre.",
+  "everywhereConfirm": "¿Cerrar sesión de Vixi AI en todos los dispositivos, incluido este? Tus ordenadores y extensiones del navegador también se detienen y habrá que vincularlos de nuevo.",
+  "rowMetaNew": "{platform} · añadido {added}",
+  "loadFailed": "Ahora no se pueden cargar tus dispositivos.",
+  "tryAgain": "Reintentar"
+}

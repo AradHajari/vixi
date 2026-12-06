@@ -1,0 +1,9 @@
+{
+  "browser": "允许浏览器“{name}”（{os}）使用你的 Vixi AI 吗？\n\n只有在你刚刚在自己的浏览器上发起此操作时才继续。",
+  "computer": "允许电脑“{name}”（{os}）使用你的 Vixi AI 吗？\n\n只有在你刚刚在自己的电脑上发起此操作时才继续。",
+  "allow": "允许",
+  "requester": "请求来源：{from}。",
+  "app": "Vixi AI 应用",
+  "cli": "Vixi 命令行",
+  "codeInvalid": "这个代码无效。请检查后重试。"
+}

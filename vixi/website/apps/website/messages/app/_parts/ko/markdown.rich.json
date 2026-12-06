@@ -1,0 +1,22 @@
+{
+  "sortBy": "{column} 기준으로 정렬",
+  "sortedAsc": "{column} 기준 오름차순 정렬됨",
+  "sortedDesc": "{column} 기준 내림차순 정렬됨",
+  "copyTable": "표 복사",
+  "downloadCsv": "CSV 다운로드",
+  "diagram": "다이어그램",
+  "diagramAria": "다이어그램. 더하기와 빼기 키로 확대/축소합니다.",
+  "drawingDiagram": "다이어그램 그리는 중",
+  "diagramError": "이 다이어그램을 그릴 수 없어 소스를 표시합니다.",
+  "zoomIn": "확대",
+  "zoomOut": "축소",
+  "resetZoom": "확대/축소 초기화",
+  "downloadSvg": "SVG 다운로드",
+  "downloadPng": "PNG 다운로드",
+  "showSource": "소스 보기",
+  "hideSource": "소스 숨기기",
+  "imageCopied": "이미지를 복사했습니다",
+  "imageDownloaded": "이미지를 저장했습니다",
+  "imageFailed": "이미지를 만들 수 없습니다",
+  "loadImage": "이미지 불러오기"
+}

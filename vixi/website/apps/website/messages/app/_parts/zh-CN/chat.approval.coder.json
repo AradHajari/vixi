@@ -1,0 +1,6 @@
+{
+  "agent": "这个助手",
+  "runCommand": "{agent} 想运行一条命令",
+  "editFile": "{agent} 想修改一个文件",
+  "useTool": "{agent} 需要你的同意才能继续"
+}

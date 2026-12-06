@@ -1,0 +1,208 @@
+{
+  "title": "Tugas",
+  "lead": {
+    "open": "{count, plural, =0 {Tidak ada yang terbuka} one {# tugas terbuka} other {# tugas terbuka}}",
+    "withAi": "{count, plural, one {# tugas terbuka} other {# tugas terbuka}} · {ai, plural, one {# dengan Vixi atau agen} other {# dengan Vixi dan agenmu}}"
+  },
+  "openTasks": "Tugas Terbuka",
+  "loading": "Memuat tugasmu",
+  "loadError": "Tugasmu tidak dapat dimuat.",
+  "retry": "Coba lagi",
+  "cancel": "Batal",
+  "save": "Simpan",
+  "allDone": "Semua beres untuk hari ini",
+  "views": {
+    "label": "Tampilan",
+    "today": "Hari ini",
+    "upcoming": "Mendatang",
+    "all": "Semua",
+    "done": "Selesai"
+  },
+  "lists": {
+    "label": "Daftar",
+    "all": "Semua daftar",
+    "options": "Opsi daftar",
+    "new": "Daftar baru",
+    "newTitle": "Daftar baru",
+    "create": "Buat daftar",
+    "rename": "Ganti nama “{name}”",
+    "renameTitle": "Ganti nama daftar",
+    "name": "Nama daftar",
+    "namePlaceholder": "Misalnya, Rumah",
+    "taken": "Kamu sudah punya daftar dengan nama itu.",
+    "makeDefault": "Jadikan default",
+    "defaultHint": "Tugas baru masuk ke sini kecuali kamu memilih daftar lain.",
+    "isDefault": "Daftar default"
+  },
+  "add": {
+    "label": "Tambah tugas",
+    "today": "Tambah tugas untuk hari ini",
+    "upcoming": "Tambah tugas untuk besok, atau sebutkan harinya",
+    "all": "Tambah tugas",
+    "elsewhere": "Ditambahkan ke {name}"
+  },
+  "sections": {
+    "overdue": "Terlambat",
+    "today": "Hari ini",
+    "vixi": "Bersama Vixi dan agen",
+    "upcoming": "Mendatang",
+    "anytime": "Kapan saja",
+    "doneToday": "Selesai hari ini",
+    "doneYesterday": "Selesai kemarin",
+    "doneEarlier": "Sebelumnya"
+  },
+  "empty": {
+    "today": {
+      "title": "Tidak ada untuk hari ini",
+      "body": "Tambah tugas di atas, atau minta Vixi merencanakan harimu."
+    },
+    "upcoming": {
+      "title": "Tidak ada yang mendatang",
+      "body": "Tugas dengan tanggal setelah hari ini muncul di sini."
+    },
+    "all": {
+      "title": "Tidak ada tugas terbuka",
+      "body": "Tambah di atas, atau cukup beri tahu Vixi apa yang perlu dikerjakan."
+    },
+    "done": {
+      "title": "Belum ada yang selesai",
+      "body": "Tugas yang kamu selesaikan muncul di sini."
+    },
+    "cleared": {
+      "title": "Semua beres untuk hari ini",
+      "body": "{count, plural, one {# tugas selesai hari ini.} other {# tugas selesai hari ini.}}"
+    },
+    "inList": "Tidak ada apa-apa di “{list}”."
+  },
+  "day": {
+    "today": "Hari ini",
+    "tomorrow": "Besok",
+    "yesterday": "Kemarin",
+    "nextWeek": "Minggu depan",
+    "pick": "Pilih tanggal…",
+    "none": "Tanpa hari"
+  },
+  "priority": {
+    "0": "Tanpa prioritas",
+    "1": "Rendah",
+    "2": "Sedang",
+    "3": "Tinggi"
+  },
+  "repeat": {
+    "none": "Tidak berulang",
+    "daily": "Setiap hari",
+    "weekdays": "Setiap hari kerja",
+    "weekly": "Setiap minggu",
+    "monthly": "Setiap bulan",
+    "yearly": "Setiap tahun",
+    "custom": "Pengulangan khusus"
+  },
+  "owner": {
+    "label": "Pemilik",
+    "me": "Saya",
+    "vixi": "Vixi",
+    "vixiHint": "Vixi mengerjakannya dan memberi tahu hasilnya.",
+    "agent": "agen",
+    "paused": "Dijeda",
+    "newAgent": "Buat agen"
+  },
+  "status": {
+    "queued": "Mengantre",
+    "running": "Bekerja",
+    "needs_input": "Butuh kamu",
+    "failed": "Gagal",
+    "done": "Selesai",
+    "paused": "Agen dijeda",
+    "capped": "Menunggu besok",
+    "starts": "Mulai {day}"
+  },
+  "ai": {
+    "openChat": "Buka obrolan",
+    "retry": "Coba lagi",
+    "takeBack": "Ambil kembali",
+    "markDone": "Tandai selesai"
+  },
+  "check": "Tandai “{title}” selesai",
+  "uncheck": "Tandai “{title}” belum selesai",
+  "carriedOver": "Dipindahkan",
+  "notSaved": "Belum tersimpan",
+  "completed": "“{title}” selesai",
+  "steps": "{done}/{total}",
+  "schedule": "Jadwalkan “{title}”",
+  "scheduleShort": "Jadwalkan",
+  "delete": "Hapus “{title}”",
+  "edit": {
+    "open": "Ubah “{title}”",
+    "close": "Tutup",
+    "title": "Judul",
+    "notes": "Catatan",
+    "notesPlaceholder": "Tambah catatan",
+    "details": "Detail",
+    "day": "Hari",
+    "noDay": "Tanpa hari",
+    "priority": "Prioritas",
+    "repeat": "Ulangi",
+    "list": "Daftar",
+    "owner": "Pemilik",
+    "subtasks": "Langkah",
+    "subtaskTitle": "Langkah",
+    "addSubtask": "Tambah langkah",
+    "remove": "Hapus",
+    "removeSubtask": "Hapus “{title}”",
+    "delete": "Hapus"
+  },
+  "suggest": {
+    "title": "Disarankan Vixi",
+    "accept": "Terima",
+    "dismiss": "Abaikan",
+    "acceptAll": "Terima semua",
+    "acceptThis": "Terima: {what}",
+    "dismissThis": "Abaikan: {what}",
+    "showAll": "Tampilkan semua {count}",
+    "showFewer": "Tampilkan lebih sedikit",
+    "what": {
+      "add": "Tambah “{title}”",
+      "update": "Ubah “{title}”",
+      "complete": "Tandai “{title}” selesai",
+      "delete": "Hapus “{title}”"
+    },
+    "applied": {
+      "add": "“{title}” ditambahkan",
+      "update": "“{title}” diubah",
+      "complete": "“{title}” ditandai selesai",
+      "delete": "“{title}” dihapus"
+    },
+    "appliedAll": "{count, plural, one {# saran diterapkan} other {# saran diterapkan}}",
+    "fact": {
+      "rename": "Ganti nama menjadi “{title}”",
+      "due": "Tenggat {day}",
+      "planned": "{day}",
+      "noDay": "Tanpa hari",
+      "priority": {
+        "0": "Tanpa prioritas",
+        "1": "Prioritas rendah",
+        "2": "Prioritas sedang",
+        "3": "Prioritas tinggi"
+      },
+      "owner": "Berikan ke {name}",
+      "ownerMe": "Kembalikan ke kamu",
+      "list": "Pindahkan ke {name}",
+      "notes": "Menambah catatan"
+    }
+  },
+  "agent": {
+    "add": "Tambah tugas untuk {name}",
+    "open": "Buka",
+    "recent": "Baru selesai",
+    "empty": "{name} belum punya tugas. Tambah di atas."
+  },
+  "card": {
+    "deleted": "Dihapus",
+    "undo": "Urungkan",
+    "undone": "Dikembalikan",
+    "suggestions": "{count, plural, one {# saran untuk tugasmu} other {# saran untuk tugasmu}}",
+    "suggestionsSub": "Tidak ada yang berubah sampai kamu menerima.",
+    "handled": "Semua beres. Tidak ada lagi yang perlu ditinjau.",
+    "openTasks": "Tugas Terbuka"
+  }
+}

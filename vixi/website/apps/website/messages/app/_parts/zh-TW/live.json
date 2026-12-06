@@ -1,0 +1,73 @@
+{
+  "title": "即時畫面",
+  "paneLabel": "即時螢幕",
+  "live": "即時",
+  "idle": "閒置",
+  "offline": "離線",
+  "count": "{count, plural, other {# 個螢幕}}",
+  "fullscreen": "全螢幕",
+  "exitFullscreen": "結束全螢幕",
+  "allScreens": "所有螢幕",
+  "focus": "放大觀看 {name}",
+  "pick": "顯示 {name}",
+  "agent": "Vixi",
+  "connecting": "正在連線到 {name}…",
+  "waiting": "正在等待 Vixi",
+  "cloudBrowser": "雲端瀏覽器",
+  "browserFallback": "瀏覽器分頁",
+  "screenOf": "{name} 的螢幕",
+  "state": {
+    "offlineTitle": "{name} 已離線",
+    "offlineBody": "它重新上線後，你就會再次看到它的螢幕。",
+    "unsupportedTitle": "{name} 無法使用即時檢視",
+    "unsupportedBody": "請在那台電腦上更新 Vixi 並允許螢幕錄製，就能在這裡觀看。",
+    "offTitle": "{name} 已關閉即時檢視",
+    "offBody": "請在那台電腦的 Vixi 設定中開啟即時檢視，就能在這裡觀看。",
+    "failedTitle": "暫時看不到 {name} 的螢幕",
+    "failedBody": "Vixi 需要那台電腦的螢幕錄製權限（Vixi AI > 電腦 > 權限）。正在重試…",
+    "recordingTitle": "Vixi AI 的螢幕錄製已關閉",
+    "recordingBody": "請在「系統設定 > 隱私權與安全性」中允許 Vixi AI 進行螢幕錄製。"
+  },
+  "empty": {
+    "title": "看 Vixi 工作",
+    "body": "從訊息框下方的裝置選單，把一台電腦連線到這個對話。每當 Vixi 使用它，它的螢幕都會在這裡即時顯示。",
+    "cta": "連線電腦",
+    "idleTitle": "目前沒有可看的內容",
+    "idleBody": "Vixi 工作時，頁面和螢幕會顯示在這裡。Vixi 開啟的頁面會為你保持開啟。"
+  },
+  "steer": {
+    "hint": "接管後即可在此瀏覽器中自行點擊和輸入。",
+    "takeOver": "接手",
+    "you": "由你操作中",
+    "handBack": "交還給 Vixi",
+    "back": "上一頁",
+    "forward": "下一頁",
+    "reload": "重新載入",
+    "address": "網址",
+    "type": "在頁面中輸入",
+    "send": "輸入",
+    "enter": "換行",
+    "failed": "沒有成功，請再試一次。",
+    "leftOpen": "Vixi 已為你保持此頁面開啟。",
+    "openPage": "開啟頁面",
+    "computerHint": "接管後 Vixi 會暫停，你可以自己使用這台電腦。",
+    "showApp": "顯示 App",
+    "showAppNamed": "顯示 {app}"
+  },
+  "stale": {
+    "reconnecting": "正在重新連線…",
+    "lastSeenSeconds": "上次看到：{n} 秒前",
+    "lastSeen": "上次看到：{when}"
+  },
+  "paused": {
+    "background": "Vixi 的分頁在 Safari 中處於背景，正在顯示最後一次的畫面。"
+  },
+  "kind": {
+    "browser": "瀏覽器",
+    "computer": "電腦"
+  },
+  "cursor": {
+    "still": "仍在處理…",
+    "working": "正在處理…"
+  }
+}

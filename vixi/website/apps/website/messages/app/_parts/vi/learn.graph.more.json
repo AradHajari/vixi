@@ -1,0 +1,11 @@
+{
+  "histogram": "biểu đồ tần suất",
+  "count": "Số lượng",
+  "download": "Tải xuống",
+  "png": "Tải xuống PNG",
+  "svg": "Tải xuống SVG",
+  "csv": "Tải xuống CSV",
+  "downloaded": "Đã tải xuống",
+  "showSpec": "Hiện thông số",
+  "toggleSeries": "Hiện hoặc ẩn {name}"
+}

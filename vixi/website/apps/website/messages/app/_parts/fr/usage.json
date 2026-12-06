@@ -1,0 +1,120 @@
+{
+  "title": "Utilisation",
+  "description": "Ce que votre Vixi a coûté, par type de travail, par jour et par conversation. Les coûts sont estimés à partir de l'utilisation exacte, aux tarifs publics.",
+  "scope": {
+    "label": "Utilisation de qui",
+    "me": "Moi",
+    "org": "Organisation"
+  },
+  "range": {
+    "label": "Période",
+    "period": "Cette période de facturation",
+    "7d": "7 derniers jours",
+    "30d": "30 derniers jours",
+    "90d": "90 derniers jours",
+    "this_month": "Ce mois-ci",
+    "last_month": "Le mois dernier"
+  },
+  "kpi": {
+    "total": "Coût total",
+    "requests": "Requêtes",
+    "tokens": "Jetons",
+    "images": "Images",
+    "up": "En hausse de {pct} % par rapport à la période précédente",
+    "down": "En baisse de {pct} % par rapport à la période précédente",
+    "same": "Identique à la période précédente",
+    "noPrev": "Rien à comparer pour l'instant"
+  },
+  "daily": {
+    "title": "Coût par jour",
+    "chartLabel": "Coût par jour sur {days} jours, {total} au total",
+    "hover": "{date} : {cost} · {requests} requêtes",
+    "peak": "Jour le plus élevé {cost}",
+    "today": "Aujourd'hui",
+    "none": "Aucune utilisation sur cette période pour l'instant."
+  },
+  "byType": {
+    "title": "Par type de travail",
+    "notMetered": "Pas encore mesuré"
+  },
+  "category": {
+    "chat": "Conversations",
+    "helpers": "Assistants et équipes",
+    "automations": "Automatisations",
+    "browser": "Navigateur",
+    "tools": "Outils payants et connecteurs",
+    "files": "Fichiers, recherche et mémoire",
+    "voice": "Voix",
+    "images": "Images",
+    "other": "Autres"
+  },
+  "byTier": {
+    "title": "Par niveau d’intelligence",
+    "none": "Rien d’utilisé sur cette période."
+  },
+  "tier": {
+    "smart": "Meilleur",
+    "fast": "Rapide",
+    "image": "Génération d'images",
+    "embed": "Indexation de la recherche et de la mémoire",
+    "other": "Autres"
+  },
+  "top": {
+    "chats": "Conversations les plus utilisées",
+    "automations": "Automatisations les plus utilisées",
+    "untitled": "Conversation sans titre ou supprimée",
+    "untitledAutomation": "Automatisation",
+    "requests": "{count, plural, one {# requête} other {# requêtes}}",
+    "none": "Rien pour l'instant."
+  },
+  "members": {
+    "title": "Personnes",
+    "description": "Tous les membres de votre organisation, du plus coûteux au moins coûteux. Ouvrez une personne pour voir le détail.",
+    "teammate": "Coéquipier IA",
+    "back": "Tout le monde",
+    "viewing": "Utilisation de {name}",
+    "share": "{pct} % du total"
+  },
+  "detail": {
+    "title": "Détails",
+    "description": "Une ligne par jour, type de travail, modèle et conversation.",
+    "more": "Afficher plus",
+    "export": "Exporter en CSV",
+    "empty": "Aucune ligne sur cette période.",
+    "helpers": "Assistants dans {title}",
+    "helpersUntitled": "Assistants",
+    "noItem": "—",
+    "col": {
+      "date": "Date",
+      "member": "Personne",
+      "type": "Type de travail",
+      "item": "Conversation ou automatisation",
+      "tier": "Modèle",
+      "requests": "Requêtes",
+      "inputTokens": "Jetons d'entrée",
+      "outputTokens": "Jetons de sortie",
+      "cacheRead": "Jetons en cache lus",
+      "cacheWrite": "Jetons en cache écrits",
+      "units": "Images",
+      "cost": "Coût"
+    }
+  },
+  "updated": "Mis à jour {when}.",
+  "notMeteredNote": "Le navigateur, les outils payants et la voix ne sont pas encore mesurés, donc ils n'affichent aucun coût.",
+  "error": "Impossible de charger votre utilisation.",
+  "retry": "Réessayer",
+  "allowance": {
+    "title": "Quota du jour",
+    "left": "{pct} % restant",
+    "reached": "Quota du jour épuisé",
+    "amountLeft": "{left} restants sur {limit}",
+    "reachedAmount": "Les {limit} du jour sont épuisés",
+    "usedToday": "{pct} % restant · {used} utilisés aujourd'hui",
+    "resetsAt": "Réinitialisation à {time} ({relative})",
+    "counts": "Chaque requête d'IA compte : conversations, assistants et équipes, automatisations, images, recherche et mémoire.",
+    "notCounted": "L'utilisation du navigateur et la voix ne comptent pas.",
+    "resetsDaily": "Réinitialisation chaque jour à 00:00 UTC",
+    "upgrade": "Obtenir un quota plus grand"
+  },
+  "period": "{from} au {to}"
+}

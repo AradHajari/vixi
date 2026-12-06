@@ -1,0 +1,8 @@
+{
+  "requests": "Yêu cầu",
+  "inputTokens": "Token đầu vào",
+  "inputTokensAll": "Token đầu vào (gồm bộ đệm)",
+  "outputTokens": "Token đầu ra",
+  "cacheRead": "Đọc từ bộ đệm",
+  "cacheWrite": "Ghi vào bộ đệm"
+}

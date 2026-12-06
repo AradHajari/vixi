@@ -1,0 +1,17 @@
+{
+  "titleScreen": "這個畫面出了點問題",
+  "titleApp": "出了點問題",
+  "bodyScreen": "Vixi AI 的其他部分仍可正常使用。請再試一次，或回報給我們以便修正。",
+  "bodyApp": "Vixi AI 遇到問題。請再試一次，或回報給我們以便修正。",
+  "retry": "再試一次",
+  "reload": "重新載入 Vixi AI",
+  "retryFailed": "還是不行。重新載入 Vixi AI 通常可以解決。",
+  "report": "回報",
+  "sending": "傳送中…",
+  "sent": "謝謝，我們已收到回報。",
+  "sendFailed": "無法傳送回報。請複製詳細資料，或用電子郵件寄給我們。",
+  "copy": "複製詳細資料",
+  "copied": "已複製",
+  "email": "改用電子郵件",
+  "details": "錯誤詳細資料"
+}

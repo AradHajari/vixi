@@ -1,0 +1,11 @@
+{
+  "title": "App Vixi AI",
+  "version": "Vixi AI {version}",
+  "hint": "Gli aggiornamenti si scaricano in background. Sei tu a scegliere quando riavviare.",
+  "check": "Cerca aggiornamenti",
+  "checking": "Ricerca aggiornamenti…",
+  "latest": "Hai l’ultima versione.",
+  "ready": "La versione {version} è pronta per l’installazione.",
+  "restart": "Riavvia per aggiornare",
+  "failed": "Impossibile cercare aggiornamenti: {error}"
+}

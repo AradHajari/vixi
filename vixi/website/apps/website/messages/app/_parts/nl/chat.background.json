@@ -1,0 +1,16 @@
+{
+  "running": "{count, plural, one {# draait op de achtergrond} other {# draaien op de achtergrond}}",
+  "listLabel": "Draait op de achtergrond",
+  "unnamed": "Een achtergrondtaak",
+  "stop": "Stoppen",
+  "stopTitle": "Deze taak stoppen",
+  "stopping": "Stoppen…",
+  "stopFailed": "Stoppen is niet gelukt. Probeer het opnieuw.",
+  "finished": "{count, plural, one {# klaar op de achtergrond} other {# klaar op de achtergrond}}",
+  "ok": "Klaar",
+  "failed": "Mislukt (exitcode {code})",
+  "stopped": "Gestopt",
+  "stoppedByYou": "Door jou gestopt",
+  "stoppedByVixi": "Door Vixi gestopt",
+  "onComputer": "op je computer"
+}

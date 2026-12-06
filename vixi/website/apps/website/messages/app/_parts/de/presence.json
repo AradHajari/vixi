@@ -1,0 +1,6 @@
+{
+  "online": "Online",
+  "working": "Arbeitet",
+  "offline": "Offline",
+  "offlineSince": "Offline · zuletzt gesehen {when}"
+}

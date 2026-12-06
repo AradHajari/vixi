@@ -1,0 +1,75 @@
+/*
+ * Education pages (/education, /for/students, /for/teachers, /for/schools) and the school plans on /pricing.
+ * Each study tool has one soft pastel, used as a tint (tab dot, icon tile, the demo well, the cards fanned behind the
+ * active tab), never as a full panel: notes lavender, flashcards lemon, quizzes lime, tutor aqua, grading coral,
+ * capture sky. --tone-* is the readable ink of the same hue (icons, small labels; AA on its tint).
+ */
+[data-theme="light"], :root {
+  --tint-notes: #f1eaff;   --tone-notes: #6b4fd0;
+  --tint-cards: #fff5c2;   --tone-cards: #8a6a00;
+  --tint-quiz: #e6f7d2;    --tone-quiz: #3f7a0c;
+  --tint-tutor: #dcf3f4;   --tone-tutor: #0a737b;
+  --tint-grade: #ffe5dc;   --tone-grade: #ad4226;
+  --tint-capture: #e0eeff; --tone-capture: #2763b8;
+}
+[data-theme="dark"] {
+  --tint-notes: rgb(150 120 255 / 0.16);  --tone-notes: #b9a6ff;
+  --tint-cards: rgb(255 214 64 / 0.14);   --tone-cards: #f2d36b;
+  --tint-quiz: rgb(140 220 90 / 0.14);    --tone-quiz: #9fdc70;
+  --tint-tutor: rgb(70 210 220 / 0.14);   --tone-tutor: #74d9e0;
+  --tint-grade: rgb(255 130 100 / 0.15);  --tone-grade: #ff9f86;
+  --tint-capture: rgb(90 160 255 / 0.16); --tone-capture: #8dbcff;
+}
+
+/* a tool's colours, set by toolStyle(tool) as --tint / --tone */
+.tool-tile { background: var(--tint); color: var(--tone); }
+.tool-dot { background: var(--tone); }
+.tool-well { background: color-mix(in oklab, var(--tint) 70%, var(--paper)); }
+[data-theme="dark"] .tool-well { background: color-mix(in oklab, var(--tint) 100%, var(--mist)); }
+
+/* ---------- tool tabs ---------- */
+.edu-tabbar { scrollbar-width: none; }
+.edu-tabbar::-webkit-scrollbar { display: none; }
+.edu-tab { transition: background-color 0.28s var(--ease-tavix), color 0.28s var(--ease-tavix), box-shadow 0.28s var(--ease-tavix); }
+.edu-tab[aria-selected="true"] { background: var(--tint); color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tone) 22%, transparent); }
+.edu-tab[aria-selected="false"]:hover { background: var(--mist); }
+
+/* the active card and the tilted deck behind it */
+.edu-deck { position: relative; isolation: isolate; }
+.edu-deck-card { position: absolute; inset: 0; border-radius: 34px; background: var(--tint); box-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 18px 40px -26px rgb(11 11 16 / 0.35); transform-origin: 10% 100%; transition: transform 0.6s var(--ease-tavix), background-color 0.4s var(--ease-tavix); z-index: -1; }
+.edu-deck-card[data-i="0"] { transform: translate(14px, 14px) rotate(1.6deg); }
+.edu-deck-card[data-i="1"] { transform: translate(30px, 28px) rotate(3.4deg); }
+.edu-deck-card[data-i="2"] { transform: translate(46px, 40px) rotate(5.2deg); opacity: 0.9; }
+[dir="rtl"] .edu-deck-card { transform-origin: 90% 100%; }
+[dir="rtl"] .edu-deck-card[data-i="0"] { transform: translate(-14px, 14px) rotate(-1.6deg); }
+[dir="rtl"] .edu-deck-card[data-i="1"] { transform: translate(-30px, 28px) rotate(-3.4deg); }
+[dir="rtl"] .edu-deck-card[data-i="2"] { transform: translate(-46px, 40px) rotate(-5.2deg); }
+[data-theme="dark"] .edu-deck-card { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.04) inset; }
+@media (max-width: 767px) {
+  .edu-deck-card[data-i="0"] { transform: translate(6px, 10px) rotate(1deg); }
+  .edu-deck-card[data-i="1"] { transform: translate(12px, 20px) rotate(2deg); }
+  .edu-deck-card[data-i="2"] { display: none; }
+  [dir="rtl"] .edu-deck-card[data-i="0"] { transform: translate(-6px, 10px) rotate(-1deg); }
+  [dir="rtl"] .edu-deck-card[data-i="1"] { transform: translate(-12px, 20px) rotate(-2deg); }
+}
+@keyframes edu-deal { from { opacity: 0; transform: translateY(10px) rotate(0.6deg); } to { opacity: 1; transform: none; } }
+.edu-deal { animation: edu-deal 0.42s var(--ease-tavix) both; }
+
+/* ---------- hero fan ---------- */
+.edu-fan { position: relative; }
+.edu-fan-card { position: absolute; border-radius: 22px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line), 0 24px 50px -28px rgb(20 15 60 / 0.35); transition: transform 0.6s var(--ease-tavix); }
+[data-theme="dark"] .edu-fan-card { background: var(--cloud); box-shadow: inset 0 0 0 1px var(--line), 0 24px 50px -28px rgb(0 0 0 / 0.8); }
+@media (hover: hover) {
+  .edu-fan:hover .edu-fan-card[data-i="0"] { transform: translate(-6px, -4px) rotate(-7deg); }
+  .edu-fan:hover .edu-fan-card[data-i="2"] { transform: translate(6px, -2px) rotate(6deg); }
+}
+@keyframes edu-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+.edu-float { animation: edu-float 6s ease-in-out infinite; }
+
+/* run video: the recorded loop sits in the same card as the live demo would */
+.edu-run video { display: block; width: 100%; height: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .edu-deck-card, .edu-fan-card, .edu-tab { transition: none; }
+  .edu-deal, .edu-float { animation: none; }
+}

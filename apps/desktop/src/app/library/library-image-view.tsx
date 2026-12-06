@@ -7,6 +7,7 @@ import { PathText } from '@/components/ui/path-text'
 import { PixelIcon } from '@/components/ui/pixel-icon'
 import { Tip } from '@/components/ui/tooltip'
 import { fmtDateTime } from '@/lib/time'
+import { ShareItemButton } from '@/vixi/share-item-button'
 
 import type { ArtifactRecord } from '../artifacts/artifact-utils'
 import type { IndexedChat } from '../artifacts/item-index-snapshot'
@@ -197,6 +198,7 @@ export function ImagePreview(props: ImagePreviewProps) {
               <PixelIcon name="download" />
             </Button>
           </Tip>
+          <ShareItemButton chat={chat} item={item} />
           <Button onClick={() => onOpenChat(item)}>{copy.openChat}</Button>
         </div>
       </div>

@@ -1,0 +1,12 @@
+{
+  "offline": "{name} schläft oder ist nicht verbunden. Wecke ihn auf oder öffne dort die Vixi AI App.",
+  "online": "{name} ist verbunden. Aktualisiere dort die Vixi AI App, um ihn von hier aus zu steuern.",
+  "stopped": "Die Steuerung ist gestoppt. Schalte sie in der Vixi AI App auf dem Mac wieder ein.",
+  "not_set_up": "Öffne die Vixi AI App auf dem Mac und richte die Computersteuerung fertig ein.",
+  "needs_permission": "macOS braucht noch: {missing}. Öffne auf dem Mac Vixi AI > Computer.",
+  "no_apps": "Wähle in Vixi AI > Computer auf dem Mac, welche Apps Vixi nutzen darf.",
+  "files_only": "Dieser {platform} kann Dateien und Befehle ausführen; Bildschirmsteuerung gibt es unter {system} noch nicht.",
+  "ready_asks": "Vixi fragt vor jeder Aktion. Du kannst auf jedem deiner Geräte zustimmen.",
+  "ready_auto": "Bestätigungen sind auf diesem Mac aus: Vixi handelt ohne zu fragen.",
+  "files_only_app": "Dieser Mac kann Dateien und Befehle ausführen. Für die Bildschirmsteuerung braucht es die Vixi AI App."
+}

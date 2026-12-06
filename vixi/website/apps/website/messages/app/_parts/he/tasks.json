@@ -1,0 +1,188 @@
+{
+  "title": "משימות",
+  "lead": {
+    "open": "{count, plural, =0 {אין משימות פתוחות} one {משימה פתוחה אחת} two {שתי משימות פתוחות} other {# משימות פתוחות}}",
+    "withAi": "{count, plural, one {משימה פתוחה אחת} two {שתי משימות פתוחות} other {# משימות פתוחות}} · {ai, plural, one {אחת אצל Vixi או אצל סוכן} two {שתיים אצל Vixi ואצל הסוכנים שלך} other {# אצל Vixi ואצל הסוכנים שלך}}"
+  },
+  "openTasks": "פתח משימות",
+  "loading": "טוען את המשימות שלך",
+  "loadError": "לא הצלחנו לטעון את המשימות שלך.",
+  "retry": "נסה שוב",
+  "cancel": "ביטול",
+  "save": "שמור",
+  "allDone": "סיימת הכול להיום",
+  "views": {
+    "label": "תצוגה",
+    "today": "היום",
+    "upcoming": "בקרוב",
+    "all": "הכול",
+    "done": "הושלמו"
+  },
+  "lists": {
+    "label": "רשימות",
+    "all": "כל הרשימות",
+    "options": "אפשרויות רשימה",
+    "new": "רשימה חדשה",
+    "newTitle": "רשימה חדשה",
+    "create": "צור רשימה",
+    "rename": "שנה את השם של ״{name}״",
+    "renameTitle": "שינוי שם רשימה",
+    "name": "שם הרשימה",
+    "namePlaceholder": "למשל: בית",
+    "taken": "כבר יש לך רשימה בשם הזה.",
+    "makeDefault": "הפוך לברירת מחדל",
+    "defaultHint": "משימות חדשות נכנסות לכאן אלא אם בחרת רשימה אחרת.",
+    "isDefault": "רשימת ברירת מחדל"
+  },
+  "add": {
+    "label": "הוסף משימה",
+    "today": "הוסף משימה להיום",
+    "upcoming": "הוסף משימה למחר, או ציין יום",
+    "all": "הוסף משימה",
+    "elsewhere": "נוסף אל {name}"
+  },
+  "sections": {
+    "overdue": "באיחור",
+    "today": "היום",
+    "vixi": "אצל Vixi והסוכנים",
+    "upcoming": "בקרוב",
+    "anytime": "בכל זמן",
+    "doneToday": "הושלמו היום",
+    "doneYesterday": "הושלמו אתמול",
+    "doneEarlier": "קודם לכן"
+  },
+  "empty": {
+    "today": { "title": "אין כלום להיום", "body": "הוסף משימה למעלה, או בקש מ-Vixi לתכנן את היום שלך." },
+    "upcoming": { "title": "אין כלום בקרוב", "body": "משימות עם יום אחרי היום מופיעות כאן." },
+    "all": { "title": "אין משימות פתוחות", "body": "הוסף אחת למעלה, או פשוט ספר ל-Vixi מה צריך לעשות." },
+    "done": { "title": "עדיין לא הושלם כלום", "body": "משימות שתסיים יופיעו כאן." },
+    "cleared": { "title": "סיימת הכול להיום", "body": "{count, plural, one {משימה אחת הושלמה היום.} two {שתי משימות הושלמו היום.} other {# משימות הושלמו היום.}}" },
+    "inList": "אין כלום כאן ב״{list}״."
+  },
+  "day": {
+    "today": "היום",
+    "tomorrow": "מחר",
+    "yesterday": "אתמול",
+    "nextWeek": "בשבוע הבא",
+    "pick": "בחר תאריך…",
+    "none": "ללא יום"
+  },
+  "priority": {
+    "0": "ללא עדיפות",
+    "1": "נמוכה",
+    "2": "בינונית",
+    "3": "גבוהה"
+  },
+  "repeat": {
+    "none": "לא חוזרת",
+    "daily": "כל יום",
+    "weekdays": "כל יום חול",
+    "weekly": "כל שבוע",
+    "monthly": "כל חודש",
+    "yearly": "כל שנה",
+    "custom": "חזרה מותאמת אישית"
+  },
+  "owner": {
+    "label": "אחראי",
+    "me": "אני",
+    "vixi": "Vixi",
+    "vixiHint": "Vixi מבצע ומספר לך איך זה הלך.",
+    "agent": "סוכן",
+    "paused": "מושהה",
+    "newAgent": "צור סוכן"
+  },
+  "status": {
+    "queued": "בתור",
+    "running": "בעבודה",
+    "needs_input": "זקוקה לך",
+    "failed": "נכשלה",
+    "done": "הושלמה",
+    "paused": "הסוכן מושהה",
+    "capped": "ממתינה למחר",
+    "starts": "מתחילה {day}"
+  },
+  "ai": {
+    "openChat": "פתח צ׳אט",
+    "retry": "נסה שוב",
+    "takeBack": "קח בחזרה",
+    "markDone": "סמן כבוצעה"
+  },
+  "check": "סמן את ״{title}״ כבוצעה",
+  "uncheck": "סמן את ״{title}״ כלא בוצעה",
+  "carriedOver": "הועברה מקודם",
+  "notSaved": "לא נשמר",
+  "completed": "“{title}” הושלמה",
+  "steps": "{done}/{total}",
+  "schedule": "תזמן את ״{title}״",
+  "scheduleShort": "תזמן",
+  "delete": "מחק את ״{title}״",
+  "edit": {
+    "open": "ערוך את ״{title}״",
+    "close": "סגור",
+    "title": "כותרת",
+    "notes": "הערות",
+    "notesPlaceholder": "הוסף הערות",
+    "details": "פרטים",
+    "day": "יום",
+    "noDay": "ללא יום",
+    "priority": "עדיפות",
+    "repeat": "חזרה",
+    "list": "רשימה",
+    "owner": "אחראי",
+    "subtasks": "שלבים",
+    "subtaskTitle": "שלב",
+    "addSubtask": "הוסף שלב",
+    "remove": "הסר",
+    "removeSubtask": "הסר את ״{title}״",
+    "delete": "מחק"
+  },
+  "suggest": {
+    "title": "הצעות מ-Vixi",
+    "accept": "אשר",
+    "dismiss": "התעלם",
+    "acceptAll": "אשר הכול",
+    "acceptThis": "אשר: {what}",
+    "dismissThis": "התעלם: {what}",
+    "showAll": "הצג את כל {count}",
+    "showFewer": "הצג פחות",
+    "what": {
+      "add": "הוסף את ״{title}״",
+      "update": "שנה את ״{title}״",
+      "complete": "סמן את ״{title}״ כבוצעה",
+      "delete": "מחק את ״{title}״"
+    },
+    "applied": {
+      "add": "״{title}״ נוספה",
+      "update": "״{title}״ שונתה",
+      "complete": "״{title}״ סומנה כבוצעה",
+      "delete": "״{title}״ נמחקה"
+    },
+    "appliedAll": "{count, plural, one {הצעה אחת הוחלה} two {שתי הצעות הוחלו} other {# הצעות הוחלו}}",
+    "fact": {
+      "rename": "שנה שם ל״{title}״",
+      "due": "לביצוע עד {day}",
+      "planned": "{day}",
+      "noDay": "ללא יום",
+      "priority": { "0": "ללא עדיפות", "1": "עדיפות נמוכה", "2": "עדיפות בינונית", "3": "עדיפות גבוהה" },
+      "owner": "העבר ל{name}",
+      "ownerMe": "החזר אליך",
+      "list": "העבר אל {name}",
+      "notes": "מוסיף הערות"
+    }
+  },
+  "agent": {
+    "add": "הוסף משימה ל{name}",
+    "open": "פתח",
+    "recent": "הסתיימו לאחרונה",
+    "empty": "עדיין אין ל{name} משימות. הוסף אחת למעלה."
+  },
+  "card": {
+    "deleted": "נמחק",
+    "undo": "בטל",
+    "undone": "הוחזר",
+    "suggestions": "{count, plural, one {הצעה אחת למשימות שלך} two {שתי הצעות למשימות שלך} other {# הצעות למשימות שלך}}",
+    "suggestionsSub": "שום דבר לא משתנה עד שתאשר.",
+    "handled": "הכול מסודר. לא נשאר כאן מה לבדוק.",
+    "openTasks": "פתח משימות"
+  }
+}

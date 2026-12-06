@@ -1,0 +1,16 @@
+{
+  "running": "{count, plural, one {Arka planda # iş çalışıyor} other {Arka planda # iş çalışıyor}}",
+  "listLabel": "Arka planda çalışıyor",
+  "unnamed": "Bir arka plan görevi",
+  "stop": "Durdur",
+  "stopTitle": "Bu işi durdur",
+  "stopping": "Durduruluyor…",
+  "stopFailed": "Durdurulamadı. Tekrar dene.",
+  "finished": "{count, plural, one {Arka planda # iş bitti} other {Arka planda # iş bitti}}",
+  "ok": "Bitti",
+  "failed": "Başarısız (çıkış kodu {code})",
+  "stopped": "Durduruldu",
+  "stoppedByYou": "Sen durdurdun",
+  "stoppedByVixi": "Vixi durdurdu",
+  "onComputer": "bilgisayarında"
+}

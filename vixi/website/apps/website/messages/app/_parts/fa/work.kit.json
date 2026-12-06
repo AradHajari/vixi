@@ -1,0 +1,234 @@
+{
+  "loading": "در حال بارگیری",
+  "working": "در حال کار",
+  "copyLabel": "کپی {label}",
+  "time": {
+    "never": "هرگز",
+    "justNow": "همین حالا",
+    "minAgo": "{n, plural, one {# دقیقه پیش} other {# دقیقه پیش}}",
+    "hoursAgo": "{n, plural, one {# ساعت پیش} other {# ساعت پیش}}",
+    "yesterday": "دیروز",
+    "daysAgo": "{n, plural, one {# روز پیش} other {# روز پیش}}",
+    "now": "اکنون",
+    "inMin": "{n, plural, one {# دقیقهٔ دیگر} other {# دقیقهٔ دیگر}}",
+    "inHours": "{n, plural, one {# ساعت دیگر} other {# ساعت دیگر}}",
+    "tomorrow": "فردا",
+    "inDays": "{n, plural, one {# روز دیگر} other {# روز دیگر}}"
+  },
+  "role": {
+    "owner": "مالک",
+    "admin": "مدیر",
+    "security_admin": "مدیر امنیت",
+    "billing_admin": "مدیر صورتحساب",
+    "member": "عضو",
+    "guest": "مهمان",
+    "viewer": "بیننده",
+    "school_admin": "مدیر مدرسه",
+    "teacher": "معلم",
+    "student": "دانش‌آموز",
+    "guardian": "سرپرست"
+  },
+  "provider": {
+    "upload": "آپلودها",
+    "web": "صفحه‌های وب",
+    "meeting": "یادداشت‌های جلسه"
+  },
+  "classification": {
+    "public": "عمومی",
+    "internal": "داخلی",
+    "confidential": "محرمانه",
+    "restricted": "محدود"
+  },
+  "risk": {
+    "title": "ریسک",
+    "chipTitle": "{label}: {word}",
+    "chipLabel": "{label}:",
+    "reversibility": {
+      "label": "قابلیت بازگشت",
+      "words": [
+        "فقط خواندن",
+        "برگرداندنش آسان است",
+        "برگرداندنش سخت است",
+        "برگشت‌ناپذیر"
+      ]
+    },
+    "money": {
+      "label": "پول",
+      "words": [
+        "بدون پول",
+        "زیر ۵۰ دلار",
+        "زیر ۵۰۰ دلار",
+        "۵۰۰ دلار یا بیشتر"
+      ]
+    },
+    "reach": {
+      "label": "دامنهٔ اثر",
+      "words": [
+        "فقط شما",
+        "تیم شما",
+        "کل شرکت",
+        "بیرون از شرکت"
+      ]
+    },
+    "sensitivity": {
+      "label": "حساسیت",
+      "words": [
+        "عمومی",
+        "داخلی",
+        "محرمانه",
+        "محدود"
+      ]
+    }
+  },
+  "data": {
+    "screenshot": "اسکرین‌شات",
+    "run": {
+      "queued": "در صف",
+      "running": "در حال اجرا",
+      "waiting": "در انتظار",
+      "succeeded": "موفق",
+      "failed": "ناموفق",
+      "cancelled": "لغو شد",
+      "refused": "ردشده"
+    },
+    "trigger": {
+      "manual": "وقتی خودتان شروع کنید",
+      "schedule": "طبق زمان‌بندی ({cron})",
+      "email": "وقتی ایمیلی برسد",
+      "slack": "در {event} Slack",
+      "slackDefaultEvent": "پیام",
+      "webhook": "وقتی webhook فراخوانی شود",
+      "event": "وقتی {source} مورد {event} را بفرستد",
+      "file": "وقتی فایلی اضافه شود"
+    },
+    "flow": {
+      "get": "دریافت {source}",
+      "approves": "{approver} تأیید می‌کند",
+      "if": "اگر {cond}",
+      "notify": "اطلاع به {channel}"
+    },
+    "source": {
+      "uploaded": "فایل‌های آپلودشده",
+      "folders": "{provider}: {count, plural, one {# پوشه} other {# پوشه}}",
+      "files": "{provider}: {count, plural, one {# فایل} other {# فایل}}",
+      "channels": "{provider}: {count, plural, one {# کانال} other {# کانال}}"
+    },
+    "verb": {
+      "send": "ارسال",
+      "post": "ارسال پست",
+      "reply": "پاسخ",
+      "pay_bill": "پرداخت",
+      "pay": "پرداخت",
+      "submit_form": "ثبت یک فرم",
+      "create_bill": "ایجاد یک صورتحساب",
+      "fill": "پر کردن فرم",
+      "update_deal": "به‌روزرسانی یک معامله",
+      "delete": "حذف",
+      "share_public": "اشتراک عمومی",
+      "continue": "ادامهٔ گردش‌کار"
+    },
+    "toolWithApp": "{verb} ({app})",
+    "thePayee": "گیرنده",
+    "payTitle": "پرداخت {amount} به {payee}",
+    "toolTarget": "{verb} ← {target}",
+    "runLabel": {
+      "workflow": "اجرای گردش‌کار",
+      "task": "کار",
+      "chat": "چت",
+      "request": "درخواست"
+    },
+    "action": {
+      "org_create": "سازمان را ساخت",
+      "org_update": "تنظیمات سازمان را تغییر داد",
+      "org_invite": "افرادی را دعوت کرد",
+      "org_invite_accept": "پیوست",
+      "org_invite_revoke": "یک دعوت را لغو کرد",
+      "org_member_update": "یک عضو را تغییر داد",
+      "org_member_offboard": "یک عضو را خارج کرد",
+      "org_group_create": "یک گروه ساخت",
+      "org_group_update": "نام یک گروه را تغییر داد",
+      "org_group_delete": "یک گروه را حذف کرد",
+      "org_group_members": "اعضای گروه را تغییر داد",
+      "org_domain_add": "یک دامنه اضافه کرد",
+      "org_domain_verify": "یک دامنه را تأیید کرد",
+      "org_sso_update": "ورود یکپارچه را تغییر داد",
+      "org_sso_delete": "ورود یکپارچه را خاموش کرد",
+      "org_scim_token_rotate": "توکن SCIM را چرخاند",
+      "org_scim_token_revoke": "توکن SCIM را باطل کرد",
+      "org_billing_seats": "صندلی‌ها را تغییر داد",
+      "space_create": "یک Space ساخت",
+      "space_update": "یک Space را تغییر داد",
+      "space_members": "تغییر داد چه کسی Space را می‌بیند",
+      "knowledge_source_create": "یک منبع را وصل کرد",
+      "knowledge_source_delete": "یک منبع را برداشت",
+      "knowledge_upload": "یک فایل آپلود کرد",
+      "knowledge_document_delete": "یک فایل را حذف کرد",
+      "knowledge_search": "در دانش شرکت جستجو کرد",
+      "knowledge_answer": "یک سؤال پرسید",
+      "knowledge_access_request": "درخواست دسترسی به یک سند کرد",
+      "knowledge_access_approve": "یک سند را به اشتراک گذاشت",
+      "knowledge_access_deny": "یک درخواست دسترسی را رد کرد",
+      "knowledge_answer_verify": "یک پاسخ را تأیید کرد",
+      "knowledge_memory_delete": "یک خاطره را حذف کرد",
+      "agent_create": "یک همکار ساخت",
+      "agent_update": "یک همکار را تغییر داد",
+      "agent_stage": "مرحلهٔ یک همکار را تغییر داد",
+      "agent_stage_override": "یک همکار را ارتقا داد (استثنا)",
+      "agent_retire": "یک همکار را بازنشسته کرد",
+      "agent_propose": "یک اقدام پیشنهاد کرد",
+      "agent_proposal_accept": "یک پیشنهاد را پذیرفت",
+      "agent_proposal_reject": "یک پیشنهاد را رد کرد",
+      "agent_report": "به مالکش گزارش داد",
+      "agent_escalation": "به مالکش ارجاع داد",
+      "agent_budget_paused": "در بودجه‌اش متوقف شد",
+      "delegation_grant": "ابزارها را تفویض کرد",
+      "delegation_revoke": "یک تفویض را لغو کرد",
+      "policy_update": "یک سیاست را تغییر داد",
+      "policy_deny": "با سیاست مسدود شد",
+      "policy_approve": "به تأیید نیاز داشت",
+      "policy_propose": "پیشنهاد داد (حالت سایه)",
+      "approval_request": "درخواست تأیید کرد",
+      "approval_approve": "یک درخواست را تأیید کرد",
+      "approval_deny": "یک درخواست را رد کرد",
+      "approval_expire": "تأیید منقضی شد",
+      "approval_passkey_failed": "بررسی passkey ناموفق بود",
+      "audit_export_create": "یک خروجی ممیزی اضافه کرد",
+      "audit_export_delete": "یک خروجی ممیزی را برداشت",
+      "run_tainted": "محتوای بیرونی خواند (ارسال به بیرون به تأیید نیاز دارد)",
+      "slack_install": "برنامهٔ Slack را نصب کرد",
+      "slack_uninstall": "برنامهٔ Slack را برداشت",
+      "exposure_fix": "یک اشتراک بیش‌ازحد را اصلاح کرد",
+      "exposure_ignore": "یک اشتراک بیش‌ازحد را نادیده گرفت",
+      "exposure_scan": "اسکن اشتراک بیش‌ازحد اجرا کرد"
+    },
+    "audit": {
+      "aTeammate": "یک همکار",
+      "someone": "کسی",
+      "killSwitch": "از کلید توقف اضطراری استفاده کرد ({what})",
+      "ran": "{what} را اجرا کرد",
+      "line": "{actor} {action}",
+      "lineDetail": "{actor} {action}: {detail}",
+      "lineFor": "{actor} {action} برای {name}",
+      "lineDetailFor": "{actor} {action}: {detail} برای {name}"
+    }
+  },
+  "graph": {
+    "type": {
+      "trigger": "محرک",
+      "fetch": "دریافت",
+      "agent": "Vixi",
+      "tool": "اقدام",
+      "approval": "تأیید",
+      "condition": "شرط",
+      "transform": "تبدیل",
+      "notify": "اطلاع‌رسانی",
+      "swarm": "تیم دستیارها"
+    }
+  },
+  "inviteResult": {
+    "emailSent": "ایمیل فرستاده شد",
+    "sendYourself": "این پیوند را خودتان بفرستید",
+    "note": "{count, plural, one {نتوانستیم این دعوت را ایمیل کنیم، پس پیوند را خودتان بفرستید. فقط برای همان نشانی کار می‌کند.} other {نتوانستیم این دعوت‌ها را ایمیل کنیم، پس پیوندها را خودتان بفرستید. هر کدام فقط برای نشانی خودش کار می‌کند.}}",
+    "copyLabel": "پیوند دعوت برای {email}"
+  }
+}

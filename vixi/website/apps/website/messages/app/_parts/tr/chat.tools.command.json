@@ -1,0 +1,6 @@
+{
+  "ran": "Bir komut çalıştırıldı",
+  "failed": "Komut başarısız oldu",
+  "denied": "Komut reddedildi",
+  "stopped": "Komut durduruldu"
+}

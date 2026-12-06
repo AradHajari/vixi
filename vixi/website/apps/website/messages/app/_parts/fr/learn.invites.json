@@ -1,0 +1,20 @@
+{
+  "one": "Vous êtes invité à rejoindre {name}.",
+  "oneFrom": "{teacher} vous invite à rejoindre {name}.",
+  "many": "{count, plural, one {Vous avez # invitation à une classe.} other {Vous avez # invitations à des classes.}}",
+  "review": "Voir",
+  "title": "Rejoindre {name} ?",
+  "descStudent": "Vous êtes invité en tant qu’élève.",
+  "descTa": "Vous êtes invité en tant qu’assistant d’enseignement.",
+  "descStudentFrom": "{teacher} vous invite en tant qu’élève.",
+  "descTaFrom": "{teacher} vous invite en tant qu’assistant d’enseignement.",
+  "seeWork": "Votre enseignant voit les travaux que vous rendez dans cette classe.",
+  "rules": "Dans cette classe, Vixi suit les réglages d’étude de votre enseignant.",
+  "private": "Vos propres conversations et votre travail personnel restent privés.",
+  "declineHelp": "Si vous refusez, vous ne rejoindrez pas la classe. Votre enseignant pourra vous inviter à nouveau.",
+  "more": "{count, plural, one {# autre invitation vous attend.} other {# autres invitations vous attendent.}}",
+  "accept": "Rejoindre la classe",
+  "decline": "Refuser",
+  "joined": "Vous avez rejoint {name}",
+  "declined": "Vous avez refusé l’invitation à {name}"
+}

@@ -1,0 +1,20 @@
+{
+  "title": "AI-prenumerationer",
+  "lead": "Använd dina Claude-, Codex-, Cursor-, OpenCode- och Antigravity-abonnemang från valfri chatt",
+  "connectedCount": "{connected} av {total} anslutna",
+  "needsComputer": "Kräver en dator",
+  "pairComputer": "Parkoppla en dator",
+  "notInstalled": "Inte installerad",
+  "howInstall": "Så installerar du",
+  "signInNeeded": "Installerad, logga in",
+  "connect": "Anslut",
+  "reconnect": "Återanslut",
+  "failed": "Testet misslyckades",
+  "off": "Av",
+  "connectedVia": "Ansluten · {how}",
+  "signedInUntested": "Inloggad · {how} · inte testad",
+  "viaPlan": "{plan}-abonnemang",
+  "viaKey": "API-nyckel",
+  "viaSubscription": "Din prenumeration",
+  "inConnections": "Öppna i Anslutningar"
+}

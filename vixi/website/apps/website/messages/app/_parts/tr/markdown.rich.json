@@ -1,0 +1,22 @@
+{
+  "sortBy": "{column} sütununa göre sırala",
+  "sortedAsc": "{column} sütununa göre sıralandı, artan",
+  "sortedDesc": "{column} sütununa göre sıralandı, azalan",
+  "copyTable": "Tabloyu kopyala",
+  "downloadCsv": "CSV indir",
+  "diagram": "Diyagram",
+  "diagramAria": "Diyagram. Yakınlaştırmak için artı ve eksi tuşlarını kullanın.",
+  "drawingDiagram": "Diyagram çiziliyor",
+  "diagramError": "Bu diyagram çizilemedi, bu yüzden kaynağı gösteriliyor.",
+  "zoomIn": "Yakınlaştır",
+  "zoomOut": "Uzaklaştır",
+  "resetZoom": "Yakınlaştırmayı sıfırla",
+  "downloadSvg": "SVG indir",
+  "downloadPng": "PNG indir",
+  "showSource": "Kaynağı göster",
+  "hideSource": "Kaynağı gizle",
+  "imageCopied": "Görsel kopyalandı",
+  "imageDownloaded": "Görsel kaydedildi",
+  "imageFailed": "Görsel oluşturulamadı",
+  "loadImage": "Görseli yükle"
+}

@@ -1,0 +1,82 @@
+{
+  "nav": "编程智能体",
+  "title": "编程智能体与订阅",
+  "lead": "选择 Vixi 可以使用哪些编程智能体，以及使用哪个订阅。Vixi 永远看不到你的密码或登录令牌。",
+  "loadError": "无法查找你的编程智能体。请确认电脑已开机并已联网，然后重试。",
+  "empty": {
+    "title": "没有已连接的电脑",
+    "body": "连接一台电脑，Vixi 就能找到上面已安装的编程智能体。",
+    "action": "连接电脑"
+  },
+  "state": {
+    "working": "正常",
+    "unverified": "尚未测试",
+    "checking": "测试中…",
+    "failed": "测试失败",
+    "needs_login": "未连接",
+    "missing": "未安装",
+    "off": "已关闭"
+  },
+  "via": {
+    "apiKey": "API 密钥",
+    "plan": "{plan} 套餐",
+    "subscription": "你的订阅"
+  },
+  "foundOn": "在 {computer} 上",
+  "missing": "在你的电脑上没有找到。请先安装，然后重新打开此页面。",
+  "missingHint": "在你的电脑上没有找到。安装方法：{hint}",
+  "testOk": "测试通过，用时 {s} 秒",
+  "allow": "允许 Vixi 使用 {agent}",
+  "connect": "连接",
+  "connecting": "正在等你登录…",
+  "connectHint": "会在浏览器中打开 {agent} 自己的登录页面。Vixi 永远看不到你的密码或令牌。",
+  "connectingHint": "请在浏览器中完成 {agent} 的登录。此页面会自动更新。",
+  "connectHintTerminal": "在你的电脑上打开“终端”窗口，以便你登录 {agent}。Vixi 永远看不到你的密码或令牌。",
+  "connectingHintTerminal": "请在“终端”窗口中完成 {agent} 的登录。此屏幕会自动更新。",
+  "connectTimeout": "{agent} 的登录没有完成。点按“连接”重试。",
+  "connectFailed": "无法开始 {agent} 的登录。请先在终端里打开一次 {agent} 并在那里登录，然后回到这里点按“测试”。",
+  "useKey": "改用 API 密钥",
+  "key": {
+    "label": "API 密钥",
+    "placeholder": "粘贴你的密钥",
+    "save": "验证并保存",
+    "bad": "这个密钥无法使用。请检查后重新粘贴。",
+    "hint": "保存在你电脑的 Keychain 中，仅用于 {agent}。",
+    "remove": "移除密钥",
+    "saving": "正在保存…",
+    "verifying": "正在验证你的密钥…",
+    "desktopOnly": "API 密钥保存在你的电脑上，而不是浏览器中。请打开 Vixi 桌面应用，进入“设置 > 编码代理”，在那里添加你的 {agent} 密钥。",
+    "openDesktop": "打开 Vixi 桌面应用",
+    "noDesktop": "桌面应用没有打开。",
+    "download": "下载"
+  },
+  "cancel": "取消",
+  "test": "测试",
+  "testAgain": "再次测试",
+  "testing": "正在发送一条很短的测试消息…",
+  "testFailed": "测试消息没有得到回复。请检查登录状态，然后再次点按“测试”。",
+  "usage": {
+    "title": "用量",
+    "window5h": "5 小时限额",
+    "window7d": "每周限额",
+    "windowOther": "用量限额",
+    "used": "已用 {pct}%",
+    "resets": "{when}重置",
+    "tokens": "{n} 个令牌",
+    "notReported": "{agent} 不提供用量信息。",
+    "notReportedShort": "未提供",
+    "counted": "Vixi 本月统计了 {n} 个令牌。",
+    "session": "今天",
+    "week": "本周",
+    "month": "本月",
+    "byProject": "按项目",
+    "synced": "{when}更新"
+  },
+  "project": {
+    "allow": "在此项目中允许 {agent}",
+    "offInSettings": "已在设置中关闭",
+    "notConnected": "尚未连接",
+    "hint": "已关闭的智能体不会在此项目中使用。",
+    "manage": "设置智能体"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "line": "Vixi berjalan di: {where}",
+  "cloud": "Cloud",
+  "aComputer": "sebuah komputer",
+  "prefer": "Utamakan komputer ini",
+  "preferDone": "Vixi akan mengutamakan komputer ini",
+  "reason": {
+    "best": "komputer terbaik Anda yang menyala",
+    "keep": "sudah berjalan di sana",
+    "hysteresis": "sudah berjalan di sana",
+    "legacy_holder": "sudah berjalan di sana",
+    "busy": "ada tugas yang berjalan di sana; pindah setelah selesai",
+    "preferred": "Anda mengutamakan komputer ini",
+    "on_ac": "sedang dicas",
+    "holder_ineligible": "komputer sebelumnya tidak bisa menjalankannya lagi",
+    "no_eligible": "tidak ada komputer Anda yang bisa menjalankannya sekarang",
+    "handoff": "pindah ke komputer yang lebih baik",
+    "other": "dipilih otomatis"
+  }
+}

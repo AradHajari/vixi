@@ -1,0 +1,20 @@
+{
+  "one": "{name}에 초대받았어요.",
+  "oneFrom": "{teacher} 님이 {name}에 초대했어요.",
+  "many": "{count, plural, other {수업 초대가 #개 있어요.}}",
+  "review": "보기",
+  "title": "{name}에 참여할까요?",
+  "descStudent": "학생으로 초대받았어요.",
+  "descTa": "보조 교사로 초대받았어요.",
+  "descStudentFrom": "{teacher} 님이 학생으로 초대했어요.",
+  "descTaFrom": "{teacher} 님이 보조 교사로 초대했어요.",
+  "seeWork": "이 수업에서 제출한 과제는 선생님이 볼 수 있어요.",
+  "rules": "이 수업에서는 Vixi가 선생님의 학습 설정을 따라요.",
+  "private": "내 채팅과 개인 학습은 비공개로 유지돼요.",
+  "declineHelp": "거절하면 참여하지 않아요. 선생님이 다시 초대할 수 있어요.",
+  "more": "{count, plural, other {초대 #개가 더 기다리고 있어요.}}",
+  "accept": "수업 참여",
+  "decline": "거절",
+  "joined": "{name}에 참여했어요",
+  "declined": "{name} 초대를 거절했어요"
+}

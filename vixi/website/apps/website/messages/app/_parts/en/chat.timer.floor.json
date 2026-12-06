@@ -1,0 +1,9 @@
+{
+  "money": "Spending money always waits for your answer.",
+  "org": "Your organization’s rules: only you can answer this.",
+  "guardian": "The safety check flagged this, so it waits for you.",
+  "password": "Typing a password always waits for your answer.",
+  "delete": "Deleting things for good always waits for your answer.",
+  "other": "This needs your OK, so it waits for you.",
+  "instructions": "Changes Vixi’s instructions — needs your answer."
+}

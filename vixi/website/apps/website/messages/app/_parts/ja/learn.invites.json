@@ -1,0 +1,20 @@
+{
+  "one": "{name}への招待が届いています。",
+  "oneFrom": "{teacher}さんから{name}への招待が届いています。",
+  "many": "{count, plural, other {クラスへの招待が#件あります。}}",
+  "review": "確認",
+  "title": "{name}に参加しますか？",
+  "descStudent": "生徒として招待されています。",
+  "descTa": "ティーチングアシスタントとして招待されています。",
+  "descStudentFrom": "{teacher}さんから生徒として招待されています。",
+  "descTaFrom": "{teacher}さんからティーチングアシスタントとして招待されています。",
+  "seeWork": "このクラスで提出した課題は先生が見ることができます。",
+  "rules": "このクラスでは、Vixiは先生の学習設定に従います。",
+  "private": "あなた自身のチャットや個人の学習は非公開のままです。",
+  "declineHelp": "辞退するとクラスには参加しません。先生はもう一度招待できます。",
+  "more": "{count, plural, other {ほかに#件の招待が届いています。}}",
+  "accept": "クラスに参加",
+  "decline": "辞退",
+  "joined": "{name}に参加しました",
+  "declined": "{name}への招待を辞退しました"
+}

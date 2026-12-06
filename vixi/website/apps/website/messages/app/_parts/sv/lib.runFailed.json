@@ -1,0 +1,11 @@
+{
+  "node_offline": "Din dator gick offline.",
+  "instance_restarted": "Vixi startades om under arbetet. Tryck på «Fortsätt» för att ta vid där det slutade.",
+  "interrupted": "Vixi avbröts innan det hann bli klart. Tryck på «Fortsätt» för att ta vid där det slutade.",
+  "signed_out": "Vixi stannade eftersom du loggade ut. Inget gick förlorat. Tryck på «Fortsätt» för att ta vid där det slutade.",
+  "app_quit": "Vixi AI stängdes under arbetet. Inget gick förlorat. Tryck på «Fortsätt» för att ta vid där det slutade.",
+  "app_restarted": "Vixi AI uppdaterades och startades om under arbetet. Tryck på «Fortsätt» för att ta vid där det slutade.",
+  "run_lost": "Vixi tappade bort den här körningen. Försök igen.",
+  "connection_lost": "Vixi svarade inte. Anslutningen stängdes innan något svar kom.",
+  "agent_error": "Något gick fel."
+}

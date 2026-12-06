@@ -1,0 +1,120 @@
+{
+  "title": "Uso",
+  "description": "Quanto o seu Vixi custou, por tipo de trabalho, dia e chat. Os custos são estimados a partir do uso exato, com preços de tabela.",
+  "scope": {
+    "label": "Uso de quem",
+    "me": "Eu",
+    "org": "Organização"
+  },
+  "range": {
+    "label": "Período",
+    "period": "Este período de cobrança",
+    "7d": "Últimos 7 dias",
+    "30d": "Últimos 30 dias",
+    "90d": "Últimos 90 dias",
+    "this_month": "Este mês",
+    "last_month": "Mês passado"
+  },
+  "kpi": {
+    "total": "Custo total",
+    "requests": "Solicitações",
+    "tokens": "Tokens",
+    "images": "Imagens",
+    "up": "{pct}% a mais que no período anterior",
+    "down": "{pct}% a menos que no período anterior",
+    "same": "Igual ao período anterior",
+    "noPrev": "Ainda não há nada para comparar"
+  },
+  "daily": {
+    "title": "Custo por dia",
+    "chartLabel": "Custo por dia ao longo de {days} dias, {total} no total",
+    "hover": "{date}: {cost} · {requests} solicitações",
+    "peak": "Dia mais alto {cost}",
+    "today": "Hoje",
+    "none": "Ainda não há uso neste período."
+  },
+  "byType": {
+    "title": "Por tipo de trabalho",
+    "notMetered": "Ainda não medido"
+  },
+  "category": {
+    "chat": "Chats",
+    "helpers": "Ajudantes e equipes",
+    "automations": "Automações",
+    "browser": "Navegador",
+    "tools": "Ferramentas pagas e conectores",
+    "files": "Arquivos, busca e memória",
+    "voice": "Voz",
+    "images": "Imagens",
+    "other": "Outros"
+  },
+  "byTier": {
+    "title": "Por nível de inteligência",
+    "none": "Nada usado neste período."
+  },
+  "tier": {
+    "smart": "Melhor",
+    "fast": "Rápido",
+    "image": "Geração de imagens",
+    "embed": "Indexação de busca e memória",
+    "other": "Outros"
+  },
+  "top": {
+    "chats": "Principais chats",
+    "automations": "Principais automações",
+    "untitled": "Chat sem título ou excluído",
+    "untitledAutomation": "Automação",
+    "requests": "{count, plural, one {# solicitação} other {# solicitações}}",
+    "none": "Nada ainda."
+  },
+  "members": {
+    "title": "Pessoas",
+    "description": "Todos da sua organização, do mais caro ao mais barato. Abra uma pessoa para ver o detalhamento.",
+    "teammate": "Colega de IA",
+    "back": "Todos",
+    "viewing": "Uso de {name}",
+    "share": "{pct}% do total"
+  },
+  "detail": {
+    "title": "Detalhes",
+    "description": "Uma linha por dia, tipo de trabalho, modelo e chat.",
+    "more": "Mostrar mais",
+    "export": "Exportar CSV",
+    "empty": "Nenhuma linha neste período.",
+    "helpers": "Ajudantes em {title}",
+    "helpersUntitled": "Ajudantes",
+    "noItem": "—",
+    "col": {
+      "date": "Data",
+      "member": "Pessoa",
+      "type": "Tipo de trabalho",
+      "item": "Chat ou automação",
+      "tier": "Modelo",
+      "requests": "Solicitações",
+      "inputTokens": "Tokens de entrada",
+      "outputTokens": "Tokens de saída",
+      "cacheRead": "Tokens em cache lidos",
+      "cacheWrite": "Tokens em cache gravados",
+      "units": "Imagens",
+      "cost": "Custo"
+    }
+  },
+  "updated": "Atualizado {when}.",
+  "notMeteredNote": "Navegador, ferramentas pagas e voz ainda não são medidos, por isso não mostram custo.",
+  "error": "Não foi possível carregar o seu uso.",
+  "retry": "Tentar de novo",
+  "allowance": {
+    "title": "Limite de hoje",
+    "left": "{pct}% restante",
+    "reached": "Esgotado por hoje",
+    "amountLeft": "Restam {left} de {limit}",
+    "reachedAmount": "Todos os {limit} de hoje foram usados",
+    "usedToday": "Restam {pct}% · {used} usados hoje",
+    "resetsAt": "Renova às {time} ({relative})",
+    "counts": "Toda solicitação de IA conta: chats, ajudantes e equipes, automações, imagens, e busca e memória.",
+    "notCounted": "Uso do navegador e voz não contam.",
+    "resetsDaily": "Reinicia todo dia às 00:00 UTC",
+    "upgrade": "Conseguir um limite maior"
+  },
+  "period": "{from} a {to}"
+}

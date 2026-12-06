@@ -1,0 +1,8 @@
+{
+  "requests": "İstekler",
+  "inputTokens": "Girdi token’ları",
+  "inputTokensAll": "Girdi token’ları (önbellek dahil)",
+  "outputTokens": "Çıktı token’ları",
+  "cacheRead": "Önbellekten okunan",
+  "cacheWrite": "Önbelleğe yazılan"
+}

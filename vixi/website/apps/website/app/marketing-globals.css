@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@import "../../../packages/ui/src/styles/tokens.css";
+@import "../../../packages/ui/src/styles/shared-primitives.css";
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-faint-text: var(--faint-text);
+  --color-success-text: var(--success-text);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-text: var(--danger-text);
+  --color-danger-soft: var(--danger-soft);
+  --color-tool-notes: var(--tool-notes); --color-tool-notes-soft: var(--tool-notes-soft); --color-tool-notes-tint: var(--tool-notes-tint);
+  --color-tool-cards: var(--tool-cards); --color-tool-cards-soft: var(--tool-cards-soft); --color-tool-cards-tint: var(--tool-cards-tint);
+  --color-tool-quiz: var(--tool-quiz); --color-tool-quiz-soft: var(--tool-quiz-soft); --color-tool-quiz-tint: var(--tool-quiz-tint);
+  --color-tool-tutor: var(--tool-tutor); --color-tool-tutor-soft: var(--tool-tutor-soft); --color-tool-tutor-tint: var(--tool-tutor-tint);
+  --color-tool-grade: var(--tool-grade); --color-tool-grade-soft: var(--tool-grade-soft); --color-tool-grade-tint: var(--tool-grade-tint);
+  --color-tool-capture: var(--tool-capture); --color-tool-capture-soft: var(--tool-capture-soft); --color-tool-capture-tint: var(--tool-capture-tint);
+  --color-tool-plan: var(--tool-plan); --color-tool-plan-soft: var(--tool-plan-soft); --color-tool-plan-tint: var(--tool-plan-tint);
+  --color-correct: var(--correct); --color-correct-soft: var(--correct-soft); --color-wrong: var(--wrong); --color-wrong-soft: var(--wrong-soft);
+  /* brand */
+  --color-paper: var(--paper);
+  --color-mist: var(--mist);
+  --color-cloud: var(--cloud);
+  --color-ink: var(--ink);
+  --color-ink-fg: var(--ink-fg);
+  --color-fill: var(--fill);
+  --color-fill-fg: var(--fill-fg);
+  --color-bubble: var(--bubble);
+  --color-bubble-fg: var(--bubble-fg);
+  --color-doc-paper: var(--doc-paper);
+  --color-line: var(--line);
+  --color-iris: var(--iris);
+  --color-violet: var(--p-violet);
+  --color-sky: var(--p-sky);
+  --color-mint: var(--p-mint);
+  --color-peach: var(--p-peach);
+  --font-sans: var(--font-inter), ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-inter), ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --ease-tavix: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+  --dur-slow: 300ms;
+  --fs-11: 11px; --fs-12: 12px; --fs-13: 13px; --fs-14: 14px; --fs-15: 15px; --fs-16: 16px;
+  --fs-17: 17px; --fs-18: 18px; --fs-20: 20px; --fs-22: 22px; --fs-24: 24px; --fs-28: 28px;
+  --text-fs-11: var(--fs-11); --text-fs-12: var(--fs-12); --text-fs-13: var(--fs-13); --text-fs-14: var(--fs-14); --text-fs-15: var(--fs-15); --text-fs-16: var(--fs-16);
+  --text-fs-17: var(--fs-17); --text-fs-18: var(--fs-18); --text-fs-20: var(--fs-20); --text-fs-22: var(--fs-22); --text-fs-24: var(--fs-24); --text-fs-28: var(--fs-28);
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-pill: 999px;
+}
+
+/* Theme cross-fade: body and surfaces only, never every element. */
+body, .surface, .card, .sheet, .popover { transition: background-color var(--dur-base) var(--ease-tavix), color var(--dur-base) var(--ease-tavix); }
+/* One reduced-motion switch for the whole app. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
+html { background: var(--bg); color: var(--text); -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-sans); font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; min-height: 100dvh; }
+/* Focus: solid iris (≥ 3:1 on paper and mist in both themes). No radius override, so the ring follows each
+   element's own shape (a pill stays a pill) and the offset keeps neighbouring pills from touching. */
+*:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Programmatic focus on a heading or a tabindex=-1 landmark (route changes, empty-state greetings) is not a control: no ring. */
+:is(h1, h2, h3, main, section, [tabindex="-1"]):not(input, button, a, select, textarea, summary, [role]):focus-visible { outline: none; }
+/* Anchor jumps glide (marketing pages only, never under reduced motion) and land just below the 56 px header.
+   data-scroll-behavior lets Next turn the smooth scroll off during route changes, so a new page starts at the top at once. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-scroll-behavior="smooth"]:has(.site-bar) { scroll-behavior: smooth; }
+}
+@layer base { :where([id]) { scroll-margin-top: 56px; } }
+::selection { background: var(--accent-soft); }
+
+@layer components {
+  /* App buttons: pills like the marketing .btn-pill, sized for dense UI (36 px, primary 40; the hit area is 44 via .hit). */
+  .btn {
+    @apply inline-flex min-h-9 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] px-[18px] text-[14px] font-medium tracking-[-0.006em] select-none disabled:cursor-not-allowed disabled:opacity-60;
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease, opacity 0.15s;
+  }
+  .btn:active:not(:disabled) { filter: brightness(0.92); }
+  .btn-primary { background: var(--fill); color: var(--ink-fg); min-height: 40px; }
+  .btn-primary:hover:not(:disabled) { background: color-mix(in oklab, var(--ink) 84%, var(--paper)); }
+  .btn-secondary { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--border) 70%, transparent); }
+  .btn-secondary:hover:not(:disabled) { background: var(--surface-3); }
+  .btn-ghost { color: var(--muted); }
+  .btn-ghost:hover:not(:disabled) { background: var(--surface-2); color: var(--text); }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-danger:hover:not(:disabled) { background: color-mix(in oklab, var(--danger) 88%, black); }
+  .btn-danger-outline { background: transparent; color: var(--danger); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--danger) 55%, transparent); }
+  .btn-danger-outline:hover:not(:disabled) { background: color-mix(in oklab, var(--danger) 8%, transparent); }
+  .btn-sm { @apply min-h-9 gap-1.5 px-3.5 text-[13px]; }
+  .input {
+    @apply min-h-11 w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-[14px] text-text placeholder:text-faint outline-none;
+    transition: border-color 0.18s var(--ease-tavix), box-shadow 0.18s var(--ease-tavix), background-color 0.18s;
+  }
+  .input:hover { border-color: var(--border-strong); }
+  .input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  .input[aria-invalid="true"] { border-color: var(--danger); }
+  .input[aria-invalid="true"]:focus { box-shadow: 0 0 0 4px var(--danger-soft); }
+  .label { @apply mb-1.5 block text-sm font-medium text-text; }
+  .card { @apply rounded-[18px] border border-border bg-surface; }
+  .badge { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[13px] font-medium; }
+  .container-page { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+
+}

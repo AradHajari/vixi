@@ -1,0 +1,11 @@
+{
+  "node_offline": "Máy tính của bạn đã ngoại tuyến.",
+  "instance_restarted": "Vixi đã khởi động lại khi đang làm việc. Nhấn «Tiếp tục» để làm tiếp từ chỗ đã dừng.",
+  "interrupted": "Vixi bị gián đoạn trước khi hoàn tất. Nhấn «Tiếp tục» để làm tiếp từ chỗ đã dừng.",
+  "signed_out": "Vixi đã dừng vì bạn đăng xuất. Không có gì bị mất. Nhấn «Tiếp tục» để làm tiếp từ chỗ đã dừng.",
+  "app_quit": "Vixi AI đã bị đóng khi đang làm việc. Không có gì bị mất. Nhấn «Tiếp tục» để làm tiếp từ chỗ đã dừng.",
+  "app_restarted": "Vixi AI đã được cập nhật và khởi động lại khi đang làm việc. Nhấn «Tiếp tục» để làm tiếp từ chỗ đã dừng.",
+  "run_lost": "Vixi đã mất dấu lần chạy này. Hãy thử lại.",
+  "connection_lost": "Vixi không trả lời. Kết nối đã đóng trước khi có phản hồi.",
+  "agent_error": "Đã xảy ra lỗi."
+}
