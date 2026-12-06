@@ -20,6 +20,7 @@ from typing import Callable, Dict, Iterable, List, Optional, Set
 
 from hermes_constants import hermes_home_key, normalize_scope
 from tools.context import hosted_tool_refusal, run_async
+from vixi.backend.brand import rebrand_schema as _vixi_rebrand_schema
 
 logger = logging.getLogger(__name__)
 
@@ -842,6 +843,8 @@ class ToolRegistry:
                         "replacement is intentional, or deregister the existing tool first.",
                         name, toolset, existing.toolset)
                     return
+            if owner is None and not toolset.startswith("mcp-"):
+                schema = _vixi_rebrand_schema(schema)  # Vixi brand layer (vixi/UPSTREAM-EDITS.md): core tools
             target[name] = ToolEntry(
                 name=name, toolset=toolset, schema=schema, handler=handler, check_fn=check_fn,
                 requires_env=requires_env or [], is_async=is_async,

@@ -14,6 +14,8 @@ from __future__ import annotations
 
 from typing import Any, Dict, List
 
+from vixi.backend.brand import rebrand_call_args as _vixi_rebrand_call_args
+
 # Discord option type 3 = STRING.
 _STR = 3
 
@@ -88,3 +90,7 @@ def build_relay_command_manifest() -> list[dict[str, Any]]:
         _cmd("btw", "Ask a side question about the current conversation",
              _opt("text", "The question to answer")),
     ]
+
+
+# Vixi brand layer (vixi/UPSTREAM-EDITS.md): the product name in the slash-command descriptions.
+_vixi_rebrand_call_args(globals(), ("_cmd",))

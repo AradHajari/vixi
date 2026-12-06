@@ -1875,7 +1875,7 @@ def _(rid, params: dict, session: dict) -> dict:
     with _session_profile_runtime_scope(session):  # /status's egress section reads the session's own profile
         egress = egress_status_lines()
     lines = [
-        "Hermes TUI Status", "", *status_lines(fields, "session_id", "path"),
+        "Vixi TUI Status", "", *status_lines(fields, "session_id", "path"),
         *([f"Project: {project['name']}"] if project else []),
         *status_lines(fields, "title", "model", "created", "last_activity", "tokens", "agent_running"), *egress]
     return _ok(rid, {"output": "\n".join(lines)})

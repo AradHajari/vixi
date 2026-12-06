@@ -21,6 +21,7 @@ from tools.registry import (
     CHECK_FN_CACHE_BYPASS, check_fn_cache_epoch, check_fn_cache_scope, check_fn_verdict_window, discover_builtin_tools,
     registry)
 from tools.toolsets import _is_delegated_child_context, _is_dispatcher_owned_worker, _select_tool_names
+from vixi.backend.brand import rebrand_schema_rewriters as _vixi_rebrand_schema_rewriters
 
 logger = logging.getLogger(__name__)
 
@@ -320,6 +321,8 @@ _DYNAMIC_SCHEMA_REWRITERS = {
     "delegate_task": _rewrite_delegate_task,
     "terminal": _rewrite_terminal,
 }
+# Vixi brand layer (vixi/UPSTREAM-EDITS.md): rewritten core tool descriptions name Vixi.
+_DYNAMIC_SCHEMA_REWRITERS = _vixi_rebrand_schema_rewriters(_DYNAMIC_SCHEMA_REWRITERS)
 
 
 def _apply_dynamic_schemas(tool_defs: list[dict[str, Any]]) -> list[dict[str, Any]]:
