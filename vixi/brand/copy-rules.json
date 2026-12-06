@@ -62,6 +62,23 @@
       ]
     },
     {
+      "name": "dashboard-themes",
+      "scope": "all",
+      "_comment": [
+        "The legacy web dashboard's built-in theme names (web/src/themes/presets.ts, and the server's list in",
+        "hermes_cli/web_server_dashboard.py): the default theme is the Vixi theme (vixi/web/theme.ts), and Nous's",
+        "light preset keeps its colours under a plain name. Whole strings only, before the product rename."
+      ],
+      "rules": [
+        ["^Hermes Teal \\(Large\\)$", "Vixi (Large)"],
+        ["^Hermes Teal$", "Vixi"],
+        ["^Classic dark teal — the canonical Hermes look$", "The Vixi look: calm light surfaces, ink text and one iris accent"],
+        ["^Hermes Teal with bigger fonts and roomier spacing$", "The Vixi look with bigger fonts and roomier spacing"],
+        ["^Nous Blue$", "Blue"],
+        ["^Light mode — vivid Nous-blue accents on cream canvas$", "Light mode — vivid blue accents on cream canvas"]
+      ]
+    },
+    {
       "name": "nous-pairs",
       "scope": "renderer",
       "_comment": "'<product> and Nous' in any locale is one account: Vixi. Runs before the product rename.",

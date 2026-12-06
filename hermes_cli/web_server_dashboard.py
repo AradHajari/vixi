@@ -20,6 +20,7 @@ from typing import Any, Dict, List, Optional
 
 from hermes_cli.config import cfg_get, get_process_hermes_home
 from utils import env_var_enabled
+from vixi.backend.brand import rebrand_names as _vixi_rebrand_names
 
 # Serve assets with explicit MIME types: the host's map (on Windows the
 # registry can map .js -> text/plain) must not decide the Content-Type of
@@ -1418,3 +1419,7 @@ def _mount_one_plugin_api(app, plugin: dict[str, Any], enabled_set: set, disable
     except Exception as exc:  # health: allow BLE001 -- executes third-party plugin code; any failure must skip that plugin, not crash the server
         _log.warning("Failed to load plugin %s API routes: %s", plugin["name"], exc, exc_info=True)
         return False
+
+
+# Vixi brand layer (vixi/UPSTREAM-EDITS.md): the built-in theme names the dashboard's theme picker shows.
+_vixi_rebrand_names(globals(), ("_BUILTIN_DASHBOARD_THEMES",))

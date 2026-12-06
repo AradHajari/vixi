@@ -51,7 +51,7 @@ function productInputs(product) {
   const workspace = workspaces[product]
   if (!workspace) throw new Error(`Unknown frontend product: ${product}`)
   return [
-    workspace, 'apps/shared', ...(workspace === 'apps/desktop' ? ['vixi/desktop', 'vixi/brand'] : []), 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', '.npmrc', 'pm/lock.json',
+    workspace, 'apps/shared', ...(workspace === 'apps/desktop' ? ['vixi/desktop', 'vixi/brand'] : workspace === 'web' ? ['vixi/web', 'vixi/desktop', 'vixi/brand'] : []), 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', '.npmrc', 'pm/lock.json',
     'scripts/build',
     'scripts/generate-icons.mjs', 'scripts/generate_icons.py',
     // The root install-stamp.json is runtime identity rewritten after every install; desktop's

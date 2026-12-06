@@ -12,6 +12,7 @@ Owner's brief: start over from the latest upstream Hermes Agent. Keep its UI/UX.
 |---|---|
 | `vixi/brand/` | Logo sources, colour and font tokens, icon generation |
 | `vixi/desktop/` | The `vixi` desktop identity, theme, brand-string build transform, assets |
+| `vixi/web/` | Brand layer for upstream's legacy web dashboard (`hermes dashboard`): Vite plugin, theme, faces, visible-copy guard |
 | `vixi/plugins/` | Hermes plugins, Python and desktop SDK: owner-only cloud sign-in, Vixi persona and defaults, Vixi-only tools and pages |
 | `vixi/cloud/` | The hosted service: accounts, billing, provisioning, edge, model proxy, deploy |
 | `vixi/mobile/` | iOS/Android app |

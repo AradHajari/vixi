@@ -156,12 +156,13 @@ export function rebrandSource(code, fileName, fromDir = process.cwd(), groups = 
   return out
 }
 
-/** Files the transform applies to: app sources, never tests or fixtures. */
+/** Files the transform applies to: app sources (desktop renderer and main, shared, the legacy web dashboard),
+ *  never tests or fixtures. */
 export function isBrandedSource(id) {
   const file = id.split('?')[0].replaceAll('\\', '/')
   if (!/\.(m?[jt]sx?)$/.test(file)) return false
   if (file.includes('/node_modules/')) return false
   if (/\.(test|spec|stories)\.[mc]?[jt]sx?$/.test(file)) return false
   if (/\/(src\/test|e2e|__tests__|__fixtures__)\//.test(file)) return false
-  return /\/apps\/(desktop\/(src|electron)|shared\/src)\//.test(file)
+  return /\/(apps\/(desktop\/(src|electron)|shared\/src)|web\/src)\//.test(file)
 }

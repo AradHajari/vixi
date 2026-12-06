@@ -14,16 +14,14 @@ import { describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
 import { isBrandedSource, rebrandSource, rebrandText } from './brand-transform.mjs'
+import { HERMES, NOUS } from './visible-names.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const repo = path.resolve(here, '../..')
 const appDir = path.join(repo, 'apps/desktop')
 const ts = createRequire(path.join(appDir, 'package.json'))('typescript')
 
-export const NOUS = /\bNous\b(?! (?:avons|n['’]avons)\b)/
-// "Hermes" as a product name: not model ids ("Hermes 4", "Hermes-4-70B"), identifiers ("HermesDesktop"),
-// paths or handles ("@hermes", "x.Hermes"), or header names ("X-Hermes-Session-Token").
-export const HERMES = /(?<![@/.\w-])Hermes(?![\w]|\s?-?\d)/
+export { HERMES, NOUS }
 
 /** Shipped text allowed to keep a name, each with its reason. Matched against the whole literal. */
 export const ALLOWED = new Map([

@@ -7,6 +7,10 @@ hermesNpmLib.buildPnpmPackage {
     "scripts/build/web.mjs"
     "scripts/build/freshness.mjs"
     "scripts/build/frontend-common.mjs"
+    # Vixi brand layer for the dashboard (vixi/UPSTREAM-EDITS.md).
+    "vixi/web"
+    "vixi/desktop"
+    "vixi/brand"
   ];
 
   doCheck = false;
