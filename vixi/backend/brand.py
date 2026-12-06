@@ -49,11 +49,11 @@ def _rule_set() -> dict[str, Any]:
     return json.loads(RULES_FILE.read_text(encoding="utf-8"))
 
 
-@lru_cache(maxsize=1)
-def _rules() -> tuple[tuple[re.Pattern[str], str], ...]:
-    """The groups scoped ``all`` and ``python``, in file order (the ``renderer`` groups reword Nous's account
-    copy in the app; the Python side still names Nous Portal as a third-party provider)."""
-    pairs = [rule for group in _rule_set()["groups"] if group["scope"] in ("all", "python") for rule in group["rules"]]
+@lru_cache(maxsize=2)
+def _rules(scopes: tuple[str, ...] = ("all", "python")) -> tuple[tuple[re.Pattern[str], str], ...]:
+    """The groups in ``scopes``, in file order: by default ``all`` and ``python`` (the ``renderer`` groups reword
+    Nous's account copy in the app; the Python side still names Nous Portal as a third-party provider)."""
+    pairs = [rule for group in _rule_set()["groups"] if group["scope"] in scopes for rule in group["rules"]]
     return tuple((re.compile(pattern, _FLAGS), replacement) for pattern, replacement in pairs)
 
 
@@ -62,12 +62,13 @@ def _kept_literals() -> frozenset[str]:
     return frozenset(_rule_set()["kept_literals"]["values"])
 
 
-def rebrand_text(text: str) -> str:
-    """Apply the brand rules to one piece of user-visible text (a whole kept literal stays as it is)."""
+def rebrand_text(text: str, *, scopes: tuple[str, ...] = ("all", "python")) -> str:
+    """Apply the brand rules to one piece of user-visible text (a whole kept literal stays as it is).
+    ``scopes`` picks the rule groups; the dashboard's data layer (vixi/backend/dashboard_copy.py) adds its own."""
     if not isinstance(text, str) or not _QUICK.search(text) or text in _kept_literals():
         return text
     original = text
-    for pattern, replacement in _rules():
+    for pattern, replacement in _rules(scopes):
         # Replacements are literals: no backreference syntax on either side of the shared rules.
         text = pattern.sub(lambda _m, r=replacement: r, text)
     if "\n" not in original and len(text) < len(original) and _BOX_ROW.match(original):

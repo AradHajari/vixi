@@ -1,0 +1,160 @@
+"""Brand the prose in the dashboard API's data: what the web dashboard and the desktop app show from the backend.
+
+The web dashboard's pages (Config, Keys, Channels, Plugins, Skills) and the desktop's settings read descriptions,
+summaries and disclosures from these GET routes. They are assembled from many upstream sources (config schema,
+``OPTIONAL_ENV_VARS``, platform and plugin manifests, the bundled plugin catalog, skill front matter), so they are
+branded once, where they leave the server: one ASGI middleware, mounted by ``hermes_cli/web_server.py``.
+
+Data only. Only the values of prose keys (``PROSE_KEYS``) change, through the shared copy rules (groups ``all``,
+``python`` and ``dashboard``, vixi/brand/copy-rules.json); keys, ids, names, titles, maintainers, env var names,
+URLs and every other value are left alone. Unlike the rest of the Python layer this also reaches plugin-written
+prose (catalog and manifest descriptions): it describes the product the user runs, which is Vixi.
+
+Two Nous-only surfaces are dropped instead of reworded, as the desktop's switches drop them
+(vixi/desktop/services.ts ``VIXI_SWITCHES.nousFreeTier``): the Nous free tier's sign-up secret on the Keys page and
+its ``nous.guest`` config field.
+"""
+
+from __future__ import annotations
+
+import json
+from typing import Any, Callable
+
+from vixi.backend.brand import rebrand_text
+
+_SCOPES = ("all", "python", "dashboard")
+
+# Keys whose string values are prose people read (a list of strings under one counts too).
+PROSE_KEYS = frozenset({
+    "description", "summary", "disclosure", "known_issues", "capability_summary", "disconnect_hint", "label",
+    "blocked_reason", "reason", "hint", "note", "warning", "help",
+})
+
+# Nous free tier (VIXI_SWITCHES.nousFreeTier off): its gated sign-up secret and the guest-mode switch.
+HIDDEN_ENV_VARS = frozenset({"HERMES_ANON_API_SECRET"})
+HIDDEN_CONFIG_FIELDS = frozenset({"nous.guest"})
+
+
+def dashboard_text(text: str) -> str:
+    return rebrand_text(text, scopes=_SCOPES)
+
+
+def brand_prose(value: Any, key: str = "", *, skip: tuple[str, ...] = ()) -> Any:
+    """``value`` with every prose field branded (except keys in ``skip``), in place for containers; keys are
+    never touched."""
+    if isinstance(value, dict):
+        for k, item in value.items():
+            if k in skip:
+                continue
+            if isinstance(item, str):
+                if k in PROSE_KEYS:
+                    value[k] = dashboard_text(item)
+            else:
+                brand_prose(item, k, skip=skip)
+    elif isinstance(value, list):
+        for i, item in enumerate(value):
+            if isinstance(item, str):
+                if key in PROSE_KEYS:
+                    value[i] = dashboard_text(item)
+            else:
+                brand_prose(item, key, skip=skip)
+    return value
+
+
+def _env(data: Any) -> Any:
+    if isinstance(data, dict):
+        for name in HIDDEN_ENV_VARS:
+            data.pop(name, None)
+    return brand_prose(data)
+
+
+def _config_schema(data: Any) -> Any:
+    fields = data.get("fields") if isinstance(data, dict) else None
+    if isinstance(fields, dict):
+        for name in HIDDEN_CONFIG_FIELDS:
+            fields.pop(name, None)
+    return brand_prose(data)
+
+
+def _plugin_catalog(data: Any) -> Any:
+    """Catalog entries: their prose, and the install prompt's summary (``entry_capability_summary``) after its
+    leading ``name (tier, maintained by X)``, so the summary names the plugin and its maintainer as the row does."""
+    entries = data.get("entries") if isinstance(data, dict) else None
+    for entry in entries if isinstance(entries, list) else ():
+        summary = entry.get("capability_summary") if isinstance(entry, dict) else None
+        if not isinstance(summary, str):
+            continue
+        head = f"{entry.get('name')} ({entry.get('tier')}, maintained by {entry.get('maintainer')})"
+        entry["capability_summary"] = (head + dashboard_text(summary[len(head):]) if summary.startswith(head)
+                                       else dashboard_text(summary))
+    return brand_prose(data, skip=("capability_summary",))
+
+
+# GET routes whose JSON carries backend prose, and how each is branded.
+ROUTES: dict[str, Callable[[Any], Any]] = {
+    "/api/config/schema": _config_schema,
+    "/api/env": _env,
+    "/api/messaging/platforms": brand_prose,
+    "/api/dashboard/plugins": brand_prose,
+    "/api/dashboard/plugins/hub": brand_prose,
+    "/api/dashboard/plugins/catalog": _plugin_catalog,
+    "/api/skills": brand_prose,
+    "/api/skills/hub/sources": brand_prose,
+    "/api/tools/toolsets": brand_prose,
+    "/api/providers/oauth": brand_prose,
+    "/api/portal": brand_prose,
+}
+
+
+def _route(scope: dict) -> Callable[[Any], Any] | None:
+    if scope.get("type") != "http" or scope.get("method") != "GET":
+        return None
+    path = scope.get("path", "")
+    root = scope.get("root_path", "")
+    if root and path.startswith(root):
+        path = path[len(root):]
+    return ROUTES.get(path.rstrip("/") or "/")
+
+
+class DashboardCopyMiddleware:
+    """Pure ASGI: buffers only the routes in ``ROUTES`` (small JSON bodies), passes everything else through."""
+
+    def __init__(self, app: Any) -> None:
+        self.app = app
+
+    async def __call__(self, scope: dict, receive: Callable, send: Callable) -> None:
+        transform = _route(scope)
+        if transform is None:
+            await self.app(scope, receive, send)
+            return
+
+        start: dict | None = None
+        chunks: list[bytes] = []
+
+        async def capture(message: dict) -> None:
+            nonlocal start
+            if message["type"] == "http.response.start":
+                start = message
+                return
+            if message["type"] != "http.response.body" or start is None:
+                await send(message)
+                return
+            chunks.append(message.get("body", b""))
+            if message.get("more_body"):
+                return
+            body = b"".join(chunks)
+            headers = list(start.get("headers", []))
+            content_type = next((v for k, v in headers if k.lower() == b"content-type"), b"")
+            encoded = any(k.lower() == b"content-encoding" for k, _ in headers)
+            if start.get("status") == 200 and content_type.startswith(b"application/json") and not encoded:
+                try:
+                    body = json.dumps(transform(json.loads(body)), ensure_ascii=False,
+                                      separators=(",", ":")).encode("utf-8")
+                except ValueError:
+                    pass
+                headers = [(k, v) for k, v in headers if k.lower() != b"content-length"]
+                headers.append((b"content-length", str(len(body)).encode("ascii")))
+            await send({**start, "headers": headers})
+            await send({"type": "http.response.body", "body": body})
+
+        await self.app(scope, receive, capture)
