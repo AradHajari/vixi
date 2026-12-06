@@ -150,7 +150,7 @@ VALID_HOOKS: set[str] = {
     "agent_loop_stopped",
     # Approval observers (returns ignored; veto via pre_tool_call). Kwargs: command, description, pattern_key,
     # pattern_keys, session_key, surface ("cli"|"gateway"|"smart"|"mcp-elicitation/<server>"|"mcp-trust/<server>"|
-    # "vault-payment"); post_approval_response adds choice/decided_by. on_human_input_*: approval/human_input_hooks.py.
+    # "vault-payment"|"plugin-consent/<plugin>"); post_approval_response adds choice/decided_by. on_human_input_*: approval/human_input_hooks.py.
     "pre_approval_request", "post_approval_response", "on_human_input_request", "on_human_input_resolved",
     # on_session_prompt*: a gateway session owner opened / closed a prompt a person answers for its viewers
     # (approval, clarify, sudo, secret, vault.*), with the prompt_id that answers it; observer, off-thread,

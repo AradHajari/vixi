@@ -73,10 +73,11 @@ Each phase ends shipped and verified.
 | Mobile app, push, biometric approve | None | P2 rewrite |
 | Paired computers ("hands" mesh) | Multi-gateway desktop; local plus cloud side by side | P4: let the cloud agent call the paired desktop as a tool host |
 | Your own Chrome (extension) | Real-browser profile on the desktop | P4: check whether the real-browser profile covers it; otherwise rewrite the extension |
-| Agent payments (mandates, passkey approval, ledger) | None | P4 rewrite |
-| Shopify store ops | None | P4 rewrite (plugin and MCP) |
+| Agent payments (mandates, passkey approval, ledger) | None | Built: `vixi/plugins/bundled/vixi_payments`, off by default (limits, per-purchase approval, ledger page, Duffel flights; see `vixi/docs/specialised-features.md`) |
+| Shopify store ops | None | Built: `vixi/plugins/bundled/vixi_shopify`, off by default (token / client-credentials connection; hosted OAuth install waits for connectors) |
 | Work / Teams (orgs, spaces, SSO, DLP, audit) | Bot Mode, hosted rooms; no orgs | Vixi Cloud has it: organizations, roles, invitations, OIDC and SAML SSO on DNS-verified domains, audit log, policy pinned through upstream's managed config scope, read-only team skills, per-seat Team plan (`vixi/cloud/deploy/README.md` § Teams and organizations). Not built: SCIM, chats shared across members (upstream Bot Mode and rooms belong to one owner), DLP |
-| Education | None | P4 rewrite |
+| Education | None | Built: `vixi/plugins/bundled/vixi_study`, off by default (student side; teacher grading not carried) |
+| Media finder (legal films, music, books) | Web/browser/file tools, Library previews | Not carried; reasons in `vixi/docs/specialised-features.md` |
 | Files service (office, OCR, STT/TTS) | Skills and tools partly | P4: fill gaps only |
 | Admin console, uptime | None | P1/P5 rewrite (minimal) |
 | Browser extension store listing, phone capture links, share links | Partial | P4 |

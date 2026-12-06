@@ -2309,6 +2309,21 @@ def register(ctx):
                          args_hint="[mode]")
 ```
 
+### Ask the user to approve one action (Vixi)
+
+A tool handler that is about to spend money or change something outside the machine can ask the session's user first with `ctx.request_consent(message, description="", title="Confirm this action?")`. It blocks until the user answers and returns `True` only on an explicit approve. The prompt goes wherever the session's dangerous-command approvals go (the CLI/TUI approval panel, the approval card in Desktop, the web app and the mobile app, a messaging platform's approve buttons), with surface `plugin-consent/<plugin>` for `pre_approval_request` observers.
+
+Unlike a `pre_tool_call` `{"action": "approve"}`, it offers only approve-once or deny: YOLO, `approvals.mode: off` and an "always" answer never answer it, and it returns `False` when nobody can answer (a cron job, `hermes chat -q`, a gateway session with no approval channel) or the prompt times out:
+
+```python
+def register(ctx):
+    def refund(args, **_):
+        if not ctx.request_consent(f"Refund order {args['order']}", "Sends the customer their money back.",
+                                   title="Approve this refund?"):
+            return '{"error": "declined"}'
+        ...
+```
+
 ### Dispatch tools from slash commands
 
 Slash command handlers that need to orchestrate tools (spawn a subagent via `delegate_task`, call `file_edit`, etc.) should use `ctx.dispatch_tool()` instead of reaching into framework internals. The parent-agent context (workspace hints, spinner, model inheritance) is wired up automatically.

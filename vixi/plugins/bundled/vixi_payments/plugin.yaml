@@ -1,0 +1,29 @@
+name: vixi-payments
+version: 1.0.0
+manifest_version: 2
+description: "Agent payments with your rules: spending limits (per purchase, monthly, per merchant, per category), an approval prompt for every purchase, a ledger you can read with /payments, and card data that never reaches the model (saved cards are filled from the vault only on an approved merchant's site). Flight search and booking through Duffel. Test mode until the owner turns on live payments."
+author: Vixi AI
+license: MIT
+tags: [payments, shopping, flights]
+optional_env:
+  - name: DUFFEL_ACCESS_TOKEN
+    description: "Duffel access token for flight search and booking (duffel_test_… for test mode)"
+    url: "https://app.duffel.com/"
+    secret: true
+provides_tools:
+  - payments_status
+  - payments_request
+  - payments_complete
+  - payments_cancel
+  - flights_search
+provides_hooks:
+  - pre_tool_call
+config_schema:
+  currency: {type: str, default: "USD", label: "Limit currency", description: "ISO code all limits are in. Purchases in another currency are refused."}
+  per_purchase_limit: {type: str, default: "100", label: "Per-purchase limit", description: "Largest single purchase. Empty for no limit."}
+  monthly_limit: {type: str, default: "300", label: "Monthly limit", description: "Total of all purchases per calendar month (UTC). Empty for no limit."}
+  merchant_limits: {type: dict, default: {}, label: "Merchant limits", description: "Monthly limit per merchant domain, e.g. {\"amazon.com\": \"150\"}. \"0\" blocks a merchant."}
+  category_limits: {type: dict, default: {}, label: "Category limits", description: "Monthly limit per category (groceries, travel, electronics, subscriptions, …). \"0\" blocks a category."}
+  approval_minutes: {type: int, default: 30, label: "Approval valid for (minutes)", description: "How long an approved purchase may be paid before it expires."}
+  live_enabled: {type: bool, default: false, label: "Live payments", description: "Off: only Stripe test cards and Duffel test tokens can be used. Turn on only when you want Vixi to spend real money."}
+  duffel_token: {type: secret, env: DUFFEL_ACCESS_TOKEN, label: "Duffel access token", description: "For flight search and booking. A duffel_test_ token books test flights only."}
