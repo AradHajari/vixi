@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
@@ -8,23 +9,16 @@ import { isBrandedSource, rebrandSource, rebrandText } from './brand-transform.m
 const appDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../apps/desktop')
 const run = (code, file = 'x.tsx') => rebrandSource(code, file, appDir)
 
+// Shared with the Python backend's tests (tests/vixi/test_brand_rules.py): both layers apply one rule set.
+const cases = JSON.parse(readFileSync(new URL('../brand/copy-cases.json', import.meta.url), 'utf8'))
+
 describe('rebrandText', () => {
   it('renames the product', () => {
-    assert.equal(rebrandText('Welcome to Hermes'), 'Welcome to Vixi')
-    assert.equal(rebrandText('Hermes Agent is ready'), 'Vixi is ready')
-    assert.equal(rebrandText('Quit Hermes Desktop'), 'Quit Vixi')
-    assert.equal(rebrandText('Sign in to Hermes Cloud'), 'Sign in to Vixi Cloud')
-    assert.equal(rebrandText("Hermes's memory"), "Vixi's memory")
-    assert.equal(rebrandText('Hermes Light'), 'Vixi Light')
-    assert.equal(rebrandText('Hermes-Gateway ist nicht verbunden'), 'Vixi-Gateway ist nicht verbunden')
-    assert.equal(rebrandText('Remote-Hermes-Backend'), 'Remote-Vixi-Backend')
+    for (const [input, expected] of cases.renamed) assert.equal(rebrandText(input), expected, input)
   })
 
   it('keeps model names, identifiers, paths and third parties', () => {
-    for (const s of ['Hermes 4 405B', 'Hermes-4-70B', 'Hermes4', 'HermesDesktop', '@hermes/shared', 'hermes',
-      '~/.hermes', 'HERMES_HOME', 'Nous Portal', 'Nous Research', 'docs/Hermes.md', 'x.Hermes', 'X-Hermes-Session-Token']) {
-      assert.equal(rebrandText(s), s, s)
-    }
+    for (const s of cases.kept) assert.equal(rebrandText(s), s, s)
   })
 })
 
@@ -56,6 +50,12 @@ describe('rebrandSource', () => {
   it('returns null when nothing changes', () => {
     assert.equal(run("const a = 'hello'"), null)
     assert.equal(run('// Hermes only in a comment'), null)
+  })
+
+  it('reads a word after an escape sequence as a word', () => {
+    assert.equal(run("const s = `${a}\\n\\nHermes retries`", 'x.ts'), "const s = `${a}\\n\\nVixi retries`")
+    assert.equal(run("const s = 'Line\\tHermes'", 'x.ts'), "const s = 'Line\\tVixi'")
+    assert.equal(run("const s = 'Copyright © 2026 Nous Research'", 'x.ts'), "const s = 'Copyright © 2026 Vixi AI'")
   })
 
   it('handles template middles', () => {

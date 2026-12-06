@@ -1,0 +1,23 @@
+{
+  "_comment": "Shared expectations for vixi/brand/copy-rules.json. Checked by vixi/desktop/brand-transform.test.mjs and tests/vixi/test_brand_rules.py, so the renderer and the Python backend apply the same rules.",
+  "renamed": [
+    ["Welcome to Hermes", "Welcome to Vixi"],
+    ["Hermes Agent is ready", "Vixi is ready"],
+    ["Quit Hermes Desktop", "Quit Vixi"],
+    ["Sign in to Hermes Cloud", "Sign in to Vixi Cloud"],
+    ["Hermes's memory", "Vixi's memory"],
+    ["Hermes' own control frames", "Vixi's own control frames"],
+    ["Hermes Light", "Vixi Light"],
+    ["Hermes-Gateway ist nicht verbunden", "Vixi-Gateway ist nicht verbunden"],
+    ["Remote-Hermes-Backend", "Remote-Vixi-Backend"],
+    ["Hermes Agent v0.23.6 (2026.12.5)", "Vixi v0.23.6 (2026.12.5)"],
+    ["📖 **Hermes Commands**", "📖 **Vixi Commands**"],
+    ["Run `hermes update` to update Hermes.", "Run `hermes update` to update Vixi."],
+    ["Copyright \u00a9 2026 Nous Research", "Copyright \u00a9 2026 Vixi AI"]
+  ],
+  "kept": [
+    "Hermes 4 405B", "Hermes-4-70B", "Hermes4", "HermesDesktop", "@hermes/shared", "hermes", "hermes-agent",
+    "~/.hermes", "HERMES_HOME", "Nous Portal", "Nous Research", "docs/Hermes.md", "x.Hermes",
+    "X-Hermes-Session-Token", "NousResearch/hermes-agent"
+  ]
+}

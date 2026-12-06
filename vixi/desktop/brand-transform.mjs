@@ -6,7 +6,9 @@
 //
 // Used by: the renderer (Vite plugin, vixi/desktop/vite-plugin.mjs) and the Electron main bundle
 // (esbuild plugin, same file). Tested by vixi/desktop/brand-transform.test.mjs.
+import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
+import { fileURLToPath } from 'node:url'
 
 const require = createRequire(import.meta.url)
 // Resolved lazily from the app that asks, so the transform uses the workspace's own TypeScript.
@@ -16,22 +18,14 @@ function typescript(fromDir) {
   return ts
 }
 
-// Ordered: longer phrases first. "Hermes" followed by a digit or "-<digit>" is Nous's model family
-// (e.g. "Hermes 4 405B") and is kept. Nous Portal / Nous Research stay: they name a third-party
-// provider and the open-source project Vixi is built on.
-export const BRAND_RULES = [
-  [/\bHermes Agent\b/g, 'Vixi'],
-  [/\bHermes Desktop\b/g, 'Vixi'],
-  [/\bHermes Portal\b/g, 'Vixi'],
-  [/\bHermes Light\b/g, 'Vixi Light'],
-  [/\bHermes Cloud\b/g, 'Vixi Cloud'],
-  // Bare name, including compounds ("Hermes-Gateway", "Remote-Hermes-Backend"). Not: model ids
-  // ("Hermes 4", "Hermes-4"), identifiers ("HermesDesktop"), paths/handles ("@x/Hermes", "a.Hermes"),
-  // or HTTP header names ("X-Hermes-Session-Token").
-  [/(?<![@/.\w])(?<!\bX-)Hermes(?!\w|\s?-?\d)/g, 'Vixi']
-]
+// The rule set is shared with the Python backend (vixi/backend/brand.py): vixi/brand/copy-rules.json.
+// "Hermes" followed by a digit or "-<digit>" is Nous's model family (e.g. "Hermes 4 405B") and is kept.
+// Nous Portal / Nous Research stay: they name a third-party provider.
+const RULES_FILE = fileURLToPath(new URL('../brand/copy-rules.json', import.meta.url))
+export const BRAND_RULES = JSON.parse(readFileSync(RULES_FILE, 'utf8')).rules
+  .map(([pattern, replacement]) => [new RegExp(pattern, 'g'), replacement])
 
-const QUICK = /Hermes/
+const QUICK = /Hermes|Nous Research/
 
 /** Apply the brand rules to a piece of user-visible text. */
 export function rebrandText(text) {
@@ -39,6 +33,18 @@ export function rebrandText(text) {
   let out = text
   for (const [pattern, replacement] of BRAND_RULES) out = out.replace(pattern, replacement)
   return out
+}
+
+// An escape sequence in literal source text (`\n`, ` `, `\x41`, `\'`).
+const ESCAPE = /(\\(?:u\{[0-9a-fA-F]+\}|u[0-9a-fA-F]{4}|x[0-9a-fA-F]{2}|[\s\S]))/
+
+/**
+ * rebrandText for the raw source text of a literal. Escapes are kept verbatim and the text between them is
+ * branded on its own, so `\n\nHermes` reads as a line starting with Hermes, not as the word "nHermes".
+ */
+function rebrandRaw(raw) {
+  if (!raw.includes('\\')) return rebrandText(raw)
+  return raw.split(ESCAPE).map((part, i) => (i % 2 ? part : rebrandText(part))).join('')
 }
 
 function isSkippedPosition(node, t) {
@@ -97,7 +103,7 @@ export function rebrandSource(code, fileName, fromDir = process.cwd()) {
     }
     if (span && span[1] > span[0]) {
       const raw = code.slice(span[0], span[1])
-      const next = rebrandText(raw)
+      const next = node.kind === t.SyntaxKind.JsxText ? rebrandText(raw) : rebrandRaw(raw)
       if (next !== raw) edits.push([span[0], span[1], next])
     }
     t.forEachChild(node, visit)

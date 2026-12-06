@@ -1,0 +1,25 @@
+{
+  "_comment": [
+    "Vixi copy rules: the one rename rule set for every user-visible brand name.",
+    "Read by vixi/desktop/brand-transform.mjs (renderer, Electron main) and vixi/backend/brand.py (Python backend).",
+    "Patterns are written in the regex subset JavaScript and Python share. Ordered: longer phrases first.",
+    "Kept on purpose: 'Hermes' + digit or '-<digit>' (the Hermes 4 model family), identifiers ('HermesDesktop'),",
+    "paths and handles ('@x/Hermes', 'a.Hermes'), header names ('X-Hermes-Session-Token'), lowercase 'hermes'",
+    "(the CLI binary, packages, env vars) and Nous as a third-party provider name ('Nous Portal', 'Nous Research');",
+    "only the app's own copyright line names its maker."
+  ],
+  "rules": [
+    ["\\bHermes Agent\\b", "Vixi"],
+    ["\\bHermes Desktop\\b", "Vixi"],
+    ["\\bHermes Portal\\b", "Vixi"],
+    ["\\bHermes Light\\b", "Vixi Light"],
+    ["\\bHermes Cloud\\b", "Vixi Cloud"],
+    ["\\bHermes'(?!s)", "Vixi's"],
+    ["(?<![@/.\\w])(?<!\\bX-)Hermes(?!\\w|\\s?-?\\d)", "Vixi"],
+    ["(?<=Copyright \u00a9 \\d{4} )Nous Research", "Vixi AI"]
+  ],
+  "_links_comment": "Python copy only (catalogs, prompts): the renderer also fetches from these hosts, so it never rewrites URLs.",
+  "links": [
+    ["https://hermes-agent\\.nousresearch\\.com/docs", "https://tavix.dev/docs"]
+  ]
+}

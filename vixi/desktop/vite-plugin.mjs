@@ -98,7 +98,8 @@ export function vixiBrandEsbuild({ appDir }) {
   return {
     name: 'vixi-brand',
     setup(build) {
-      build.onLoad({ filter: /\/apps\/desktop\/(electron|src)\/.*\.[mc]?tsx?$/ }, async args => {
+      // Either separator: esbuild hands Windows paths with backslashes. apps/shared is bundled into main too.
+      build.onLoad({ filter: /[\\/]apps[\\/](desktop[\\/](electron|src)|shared[\\/]src)[\\/].*\.[mc]?tsx?$/ }, async args => {
         if (!isBrandedSource(args.path)) return undefined
         const { readFile } = await import('node:fs/promises')
         const code = await readFile(args.path, 'utf8')
