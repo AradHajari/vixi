@@ -1,1 +1,101 @@
-{}
+{
+  "meta": {
+    "title": "Pricing",
+    "description": "The Vixi apps are free with your own model key or your own server. Vixi Cloud gives you your own private Vixi, always on, from CA$14.99 a month. Prices in Canadian dollars."
+  },
+  "hero": {
+    "title": "Simple pricing.",
+    "lead": "The apps are free with your own model key or your own server. Vixi Cloud runs your own private Vixi for you, always on."
+  },
+  "toggle": {
+    "label": "Billing period",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "yearlyBadge": "2 months free"
+  },
+  "card": {
+    "free": "Free",
+    "forever": "forever",
+    "perMonth": "/month",
+    "perYear": "/year",
+    "orYearly": "or {price}/year (2 months free)",
+    "orMonthly": "or {price} billed monthly",
+    "popular": "Most popular"
+  },
+  "plans": {
+    "free": {
+      "name": "Free",
+      "line": "Vixi on your devices, with your own model.",
+      "chip": "Your own model key",
+      "cta": "Download",
+      "note": "No account needed to self-host",
+      "features": [
+        "Apps for Mac, Windows, Linux, iPhone, Android and the web",
+        "Use your own model API key, or run Vixi on your own server",
+        "Every integration, memory, schedules and approvals",
+        "Open source under the MIT license",
+        "Community help in the docs and on GitHub"
+      ]
+    },
+    "plus": {
+      "name": "Plus",
+      "line": "Your own private Vixi, always on.",
+      "chip": "Model usage included",
+      "cta": "Get Plus",
+      "note": "Cancel anytime",
+      "features": [
+        "Vixi Cloud: your own Vixi, hosted by Vixi AI",
+        "Sleeps when idle and wakes when you send a message",
+        "Model usage included up to a monthly allowance",
+        "Daily backups of your chats, memory and files",
+        "Sign in from every device with one Vixi account"
+      ]
+    },
+    "pro": {
+      "name": "Pro",
+      "line": "The most capable Vixi.",
+      "chip": "Largest model allowance",
+      "cta": "Get Pro",
+      "note": "Cancel anytime",
+      "features": [
+        "Everything in Plus",
+        "A larger monthly model allowance",
+        "The most capable models",
+        "Keep awake: your Vixi never sleeps",
+        "Priority support"
+      ]
+    }
+  },
+  "underCards": "Prices are in Canadian dollars. Subscriptions you connect yourself, like Claude Code or Codex, are billed by their provider, not by us.",
+  "how": {
+    "title": "How plans work",
+    "items": [
+      { "title": "Model allowance", "body": "Plus and Pro include model usage each month. Vixi shows what you’ve used in your account, and you can add your own key at any time." },
+      { "title": "Sleep and wake", "body": "Your Vixi sleeps when you’re not using it and wakes in a few seconds when you send a message. Scheduled tasks wake it on time." },
+      { "title": "Your own keys", "body": "On any plan you can connect your own model provider. Usage on your own key is billed by that provider." },
+      { "title": "Currency", "body": "Prices are in Canadian dollars. Taxes are added at checkout where they apply." }
+    ]
+  },
+  "included": {
+    "title": "Always included.",
+    "items": [
+      { "title": "Approvals", "body": "Vixi asks before it sends as you, deletes files or runs risky commands. You choose how often it asks." },
+      { "title": "Memory", "body": "Vixi remembers what you tell it on every plan. You can see, edit and delete what it knows." },
+      { "title": "Every app", "body": "Desktop, mobile and web apps on every plan. Your chats and memory follow you between them." }
+    ],
+    "link": "How Vixi keeps you in control"
+  },
+  "faq": {
+    "title": "Pricing questions.",
+    "items": [
+      { "q": "What do I get for free?", "a": "The apps for every device and the open-source Vixi itself. Connect your own model API key, or run Vixi on your own server with one compose file. Every integration, memory, schedules and approvals work on the free plan." },
+      { "q": "What is Vixi Cloud?", "a": "Your own private Vixi, run by Vixi AI. It has its own secure address that only your Vixi account can sign in to, it keeps running when your computer is off, and it backs up your chats, memory and files every day." },
+      { "q": "Can I cancel?", "a": "Yes, at any time from your account. Your plan stays active until the end of the period you paid for, then your Vixi moves to the free plan. You can export your data before or after." },
+      { "q": "Can I change plans?", "a": "Yes. Upgrades start right away and you pay the difference for the rest of the period. Downgrades start at your next renewal." },
+      { "q": "What happens when I use up the model allowance?", "a": "Vixi tells you before you reach it. You can wait for the next month, move to Pro, or connect your own model key to keep going." },
+      { "q": "Do you offer refunds?", "a": "If something went wrong on our side, write to support@tavix.dev and we’ll make it right, including a refund for the period." },
+      { "q": "What currency and taxes?", "a": "Prices are in Canadian dollars. Sales tax or VAT is added at checkout where the law requires it." },
+      { "q": "Do I need a Claude or ChatGPT subscription?", "a": "No. Plus and Pro include model usage. If you already pay for Claude Code or Codex, Vixi can use them for coding tasks, and that usage is billed by Anthropic or OpenAI." }
+    ]
+  }
+}
