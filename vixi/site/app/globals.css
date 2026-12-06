@@ -1,0 +1,281 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/*
+ * The Vixi AI site stylesheet. Brand colours come from tokens.css (generated from vixi/brand/tokens.json); this file adds
+ * the derived UI tokens (surfaces, depth, motion), maps them into Tailwind, and defines the handful of marketing
+ * primitives every page shares: type scale, containers, section rhythm, pill buttons, "Learn more" links, cards,
+ * reveal-on-scroll and the FAQ. Motion is transform/opacity only and switches off under prefers-reduced-motion.
+ */
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --bg: var(--paper);
+  --text: var(--ink);
+  --ink-fg: #ffffff;
+  --fill: var(--ink);
+  --fill-fg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: var(--mist);
+  --surface-3: #ebebf0;
+  --float: #ffffff;
+  --border: var(--line);
+  --border-strong: #d2d2d7;
+  --faint: #86868b;
+  --hairline: rgb(11 11 16 / 0.08);
+  --hover: rgb(11 11 16 / 0.05);
+  --pressed: rgb(11 11 16 / 0.09);
+  --header-bg: rgb(255 255 255 / 0.72);
+  --mm-bg: rgb(255 255 255 / 0.96);
+  --bubble: var(--ink);
+  --bubble-fg: #ffffff;
+  --success-text: #0b7342;
+  --success-soft: rgb(29 180 111 / 0.12);
+  --danger-text: #b42328;
+  --danger-soft: rgb(229 72 77 / 0.1);
+  --warn-soft: rgb(245 165 36 / 0.14);
+  --accent-soft: rgb(91 79 245 / 0.1);
+  --glow-opacity: 0.55;
+  --e-1: 0 0 0 0.5px rgb(11 11 16 / 0.07), 0 1px 2px rgb(11 11 16 / 0.04), 0 10px 28px -16px rgb(11 11 16 / 0.16);
+  --e-2: 0 0 0 0.5px rgb(11 11 16 / 0.1), 0 2px 6px -2px rgb(11 11 16 / 0.06), 0 16px 48px -12px rgb(11 11 16 / 0.26);
+  --e-3: 0 0 0 0.5px rgb(11 11 16 / 0.1), 0 8px 20px -6px rgb(11 11 16 / 0.1), 0 32px 80px -16px rgb(11 11 16 / 0.34);
+  --prism: linear-gradient(90deg, var(--p-violet) 0%, var(--p-sky) 36%, var(--p-mint) 68%, var(--p-peach) 100%);
+  --gutter: 16px;
+}
+@media (min-width: 640px) { :root { --gutter: 24px; } }
+@media (min-width: 1024px) { :root { --gutter: 32px; } }
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ink-fg: #000000;
+  --fill: #d9d9de;
+  --fill-fg: #0b0b10;
+  --surface: var(--mist);
+  --surface-2: var(--cloud);
+  --surface-3: #1c1c23;
+  --float: #1c1c23;
+  --border-strong: #363640;
+  --faint: #76767f;
+  --hairline: rgb(255 255 255 / 0.1);
+  --hover: rgb(255 255 255 / 0.07);
+  --pressed: rgb(255 255 255 / 0.12);
+  --header-bg: rgb(0 0 0 / 0.7);
+  --mm-bg: rgb(11 11 15 / 0.97);
+  --bubble: #28205e;
+  --bubble-fg: #e8e8ea;
+  --success-text: #3dd68c;
+  --success-soft: rgb(61 214 140 / 0.14);
+  --danger-text: #ff6369;
+  --danger-soft: rgb(255 99 105 / 0.14);
+  --accent-soft: rgb(157 144 255 / 0.15);
+  --glow-opacity: 0.32;
+  --e-1: 0 0 0 1px var(--hairline);
+  --e-2: 0 0 0 1px var(--hairline), 0 12px 32px -8px rgb(0 0 0 / 0.7);
+  --e-3: 0 0 0 1px var(--hairline), 0 32px 80px -16px rgb(0 0 0 / 0.85);
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-fg: var(--ink-fg);
+  --color-paper: var(--paper);
+  --color-mist: var(--mist);
+  --color-cloud: var(--cloud);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-iris: var(--iris);
+  --color-iris-ink: var(--iris-ink);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-fill: var(--fill);
+  --color-fill-fg: var(--fill-fg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-float: var(--float);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-bubble: var(--bubble);
+  --color-bubble-fg: var(--bubble-fg);
+  --color-success: var(--success);
+  --color-success-text: var(--success-text);
+  --color-success-soft: var(--success-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-text: var(--danger-text);
+  --color-danger-soft: var(--danger-soft);
+  --color-violet: var(--p-violet);
+  --color-sky: var(--p-sky);
+  --color-mint: var(--p-mint);
+  --color-peach: var(--p-peach);
+  --font-sans: var(--font-inter), ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-inter), ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-mono-stack);
+  --ease-vixi: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --radius-card: 28px;
+}
+
+@layer base {
+  html { background: var(--bg); color: var(--text); -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; }
+  body {
+    min-height: 100dvh; background: var(--bg); color: var(--text); font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.2s var(--ease-vixi), color 0.2s var(--ease-vixi);
+  }
+  :where([id]) { scroll-margin-top: 64px; }
+  *:focus-visible { outline: 2px solid var(--iris); outline-offset: 2px; }
+  :is(h1, h2, h3, main, section, [tabindex="-1"]):not(a, button, summary, [role]):focus-visible { outline: none; }
+  ::selection { background: var(--accent-soft); }
+  button { cursor: pointer; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.site-bar) { scroll-behavior: smooth; }
+}
+
+@layer components {
+  /* Type. */
+  .display-1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(46px, 7.2vw, 96px); line-height: 1.03; letter-spacing: -0.036em; text-wrap: balance; }
+  .display-2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(36px, 5vw, 64px); line-height: 1.06; letter-spacing: -0.032em; text-wrap: balance; }
+  .display-3 { font-family: var(--font-display); font-weight: 600; font-size: clamp(22px, 2.1vw, 28px); line-height: 1.15; letter-spacing: -0.022em; text-wrap: balance; }
+  .lead { font-size: clamp(19px, 1.75vw, 24px); line-height: 1.42; letter-spacing: -0.012em; color: var(--muted); text-wrap: pretty; }
+  .body-lg { font-size: clamp(17px, 1.3vw, 19px); line-height: 1.5; letter-spacing: -0.008em; }
+  .eyebrow { font-size: 15px; line-height: 1.3; font-weight: 600; letter-spacing: -0.005em; color: var(--iris); }
+  /* The one exception to "no gradient text": the word "Vixi" in the home hero (BRAND.md, Color). */
+  .aurora-text {
+    --aurora: linear-gradient(100deg, #4f46e5 0%, #7c5cf6 30%, #3b9cf0 55%, #6d5df5 80%, #4f46e5 100%);
+    font-weight: 700; letter-spacing: -0.02em; padding-inline-end: 0.04em;
+    background: var(--aurora); background-size: 300% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+    animation: aurora-shift 14s ease-in-out infinite alternate;
+  }
+  [data-theme="dark"] .aurora-text { --aurora: linear-gradient(100deg, #a99dff 0%, #c4b5fd 30%, #7cc8ff 55%, #9d90ff 80%, #a99dff 100%); }
+
+  /* Layout: wide 1200, text 980. */
+  .container-wide { width: 100%; max-width: calc(1200px + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+  .container-text { width: 100%; max-width: calc(980px + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+  .section { padding-block: clamp(80px, 10vw, 152px); }
+  .section-tight { padding-block: clamp(56px, 7vw, 96px); }
+
+  /* Pill buttons. */
+  .btn-pill {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.35em; white-space: nowrap; user-select: none;
+    min-height: 44px; max-width: 100%; padding: 0 22px; border-radius: 999px; font-size: 17px; font-weight: 500; letter-spacing: -0.01em;
+    transition: background-color 0.2s var(--ease-vixi), color 0.2s var(--ease-vixi), transform 0.2s var(--ease-vixi), box-shadow 0.2s var(--ease-vixi);
+  }
+  .btn-pill:active { transform: scale(0.97); transition-duration: 0.08s; }
+  .btn-pill-primary { background: var(--fill); color: var(--fill-fg); }
+  .btn-pill-primary:hover { background: color-mix(in oklab, var(--fill) 84%, var(--paper)); }
+  .btn-pill-secondary { background: var(--mist); color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--line) 60%, transparent); }
+  .btn-pill-secondary:hover { background: color-mix(in oklab, var(--mist) 88%, var(--ink)); }
+  .btn-pill-ghost { background: transparent; color: var(--ink); }
+  .btn-pill-ghost:hover { background: var(--mist); }
+  .btn-pill-sm { min-height: 36px; padding: 0 14px; font-size: 14px; }
+  .btn-pill-lg { min-height: 52px; padding: 0 28px; font-size: 18px; }
+  .btn-pill[aria-disabled="true"] { opacity: 0.55; pointer-events: none; }
+  @media (max-width: 480px) {
+    .btn-pill { white-space: normal; text-align: center; text-wrap: balance; line-height: 1.25; padding-block: 8px; }
+  }
+  .btn-pill .chev, .link-more .chev { display: inline-block; transition: transform 0.2s var(--ease-vixi); }
+  .btn-pill:hover .chev, .link-more:hover .chev { transform: translateX(2px); }
+
+  /* "Learn more ›": iris text link with a 44 px target. */
+  .link-more { display: inline-flex; align-items: center; gap: 0.2em; min-height: 44px; padding-block: 9px; margin-block: -9px; color: var(--iris); font-weight: 500; letter-spacing: -0.01em; }
+  .link-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Cards. */
+  .lp-card { background: var(--paper); border-radius: 28px; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--line) 80%, transparent); }
+  [data-theme="dark"] .lp-card { background: var(--mist); }
+  .lp-card-mist { background: var(--mist); border-radius: 28px; }
+  .lp-chip { background: var(--mist); }
+  [data-theme="dark"] .lp-chip { background: var(--cloud); }
+  .media-card { border-radius: clamp(24px, 2.6vw, 34px); background: var(--mist); overflow: hidden; }
+  /* The always-dark band (security on the home page). */
+  .lp-band { background: #000; }
+  [data-theme="dark"] .lp-band, [data-theme="dark"].lp-band { background: radial-gradient(60% 40% at 50% 0, rgb(139 124 255 / 0.08), transparent), #0f0f13; }
+  .lp-ink-card { background: #0f0f13; border-radius: 28px; box-shadow: inset 0 0 0 1px #23232b; }
+  /* A floating product window (demos): paper, radius 28, level-2 depth. */
+  .app-window { border-radius: 28px; background: var(--float); box-shadow: var(--e-2); overflow: hidden; }
+  [data-theme="dark"] .app-window { background: var(--mist); }
+
+  /* Icon tile: a glyph on a small rounded square with a hairline. */
+  .icon-tile {
+    --tile-ring: var(--line);
+    display: inline-grid; place-items: center; box-shadow: inset 0 0 0 1px var(--tile-ring);
+    transition: box-shadow 0.24s ease, color 0.24s ease, transform 0.24s var(--ease-vixi);
+  }
+  @media (hover: hover) {
+    :where(a, button, summary, .icon-host):hover .icon-tile { --tile-ring: color-mix(in oklab, var(--iris) 42%, var(--line)); color: var(--iris); transform: translate3d(0, -1px, 0); }
+  }
+
+  /* Cards that are links lift 2 px. */
+  .card-lift { transition: transform 0.2s var(--ease-vixi), box-shadow 0.2s var(--ease-vixi); }
+  @media (hover: hover) { .card-lift:hover { transform: translate3d(0, -2px, 0); box-shadow: var(--e-2); } }
+
+  /* Soft iris halo behind the mascot. */
+  .prism-glow { pointer-events: none; border-radius: 9999px; opacity: var(--glow-opacity); filter: blur(var(--glow-blur, 64px)); background: radial-gradient(closest-side, color-mix(in oklab, var(--iris) 22%, var(--mist)), transparent); }
+  .prism-line { display: block; height: 1px; border: 0; background: var(--prism); }
+
+  /* FAQ: native details, + turns into ×. */
+  .faq summary { list-style: none; cursor: pointer; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq-plus { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 999px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); transition: transform 0.3s var(--ease-vixi); }
+  .faq details[open] .faq-plus { transform: rotate(45deg); }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  /* Long-form text (docs, legal). */
+  .prose-vixi { font-size: 17px; line-height: 1.65; color: var(--text); }
+  .prose-vixi > * + * { margin-top: 1em; }
+  .prose-vixi h2 { margin-top: 2.2em; font-family: var(--font-display); font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; }
+  .prose-vixi h3 { margin-top: 1.8em; font-family: var(--font-display); font-size: 21px; line-height: 1.3; font-weight: 600; letter-spacing: -0.015em; }
+  .prose-vixi p, .prose-vixi li { color: color-mix(in oklab, var(--text) 86%, var(--muted)); }
+  .prose-vixi ul { list-style: disc; padding-inline-start: 1.3em; }
+  .prose-vixi ol { list-style: decimal; padding-inline-start: 1.3em; }
+  .prose-vixi li + li { margin-top: 0.4em; }
+  .prose-vixi a { color: var(--iris); text-decoration: underline; text-underline-offset: 3px; }
+  .prose-vixi code { font-family: var(--font-mono); font-size: 0.88em; padding: 0.1em 0.35em; border-radius: 6px; background: var(--mist); }
+  .prose-vixi pre { overflow-x: auto; padding: 16px 18px; border-radius: 16px; background: #0b0b10; color: #f5f5f7; font-size: 14px; line-height: 1.6; }
+  .prose-vixi pre code { padding: 0; background: none; color: inherit; }
+  .prose-vixi strong { font-weight: 600; color: var(--text); }
+  .prose-vixi table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .prose-vixi th, .prose-vixi td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+  .prose-vixi th { font-weight: 600; }
+}
+
+/* Header: clear at the top of the page, blurred paper with a hairline once scrolled. */
+.site-bar { transition: background-color 0.2s ease, border-color 0.2s ease; }
+
+/* Reveal on enter: 12 px rise + fade, 600 ms, staggered 60 ms (BRAND.md, Motion). Hidden only when JS runs (html.js). */
+.js .reveal, .js .reveal-inner > * {
+  opacity: 0; transform: translate3d(0, 12px, 0);
+  transition: opacity 0.5s cubic-bezier(0.25, 0.6, 0.3, 1), transform 0.6s var(--ease-vixi);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js .reveal.is-in, .js .reveal-inner.is-in > * { opacity: 1; transform: none; }
+.js .reveal-inner.is-in > :nth-child(2) { transition-delay: calc(var(--reveal-delay, 0ms) + 60ms); }
+.js .reveal-inner.is-in > :nth-child(3) { transition-delay: calc(var(--reveal-delay, 0ms) + 120ms); }
+.js .reveal-inner.is-in > :nth-child(4) { transition-delay: calc(var(--reveal-delay, 0ms) + 180ms); }
+.js .reveal-inner.is-in > :nth-child(5) { transition-delay: calc(var(--reveal-delay, 0ms) + 240ms); }
+.js .reveal-inner.is-in > :nth-child(n + 6) { transition-delay: calc(var(--reveal-delay, 0ms) + 300ms); }
+
+@keyframes vixi-rise { from { opacity: 0.4; transform: translate3d(0, 8px, 0); } to { opacity: 1; transform: none; } }
+@keyframes vixi-fade { from { opacity: 0.4; } to { opacity: 1; } }
+@keyframes vixi-float { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -4px, 0); } }
+@keyframes aurora-shift { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+@keyframes caret-blink { 50% { opacity: 0; } }
+.animate-rise { animation: vixi-rise 0.5s var(--ease-vixi) both; }
+.animate-fade { animation: vixi-fade 0.5s var(--ease-vixi) both; }
+/* The mascot's only idle motion: a 4 px float over 6 s. */
+.float { animation: vixi-float 6s ease-in-out infinite; will-change: transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  .js .reveal, .js .reveal-inner > * { opacity: 1; transform: none; }
+  .aurora-text { animation: none; background-position: 30% 50%; }
+  .float { animation: none; }
+}
