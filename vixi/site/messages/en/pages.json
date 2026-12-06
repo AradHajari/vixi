@@ -1,1 +1,1036 @@
-{}
+{
+  "integrations": {
+    "meta": {
+      "title": "Integrations",
+      "description": "Every app, chat service and tool Vixi works with today: Telegram, WhatsApp, Slack, Gmail, Google Calendar, GitHub, Claude Code, Codex, your browser and any MCP server."
+    },
+    "hero": {
+      "eyebrow": "Integrations",
+      "title": "All your apps, together.",
+      "lead": "Vixi works in the chat apps you already use, reads and writes in your email, calendar and files, runs your coding agents, and uses a browser for everything else.",
+      "stats": "{live} work today · {soon} coming soon · Any website, in a browser"
+    },
+    "browser": {
+      "searchLabel": "Search integrations",
+      "placeholder": "Search apps",
+      "filterLabel": "Filter by category",
+      "all": "All",
+      "countOne": "{n} integration",
+      "countMany": "{n} integrations",
+      "soon": "Coming soon",
+      "emptyTitle": "Nothing matches that search.",
+      "emptyBody": "Vixi can still open the site in a browser, or connect to it through an MCP server.",
+      "clear": "Clear search",
+      "results": "{n} integrations shown"
+    },
+    "groups": {
+      "chat": {
+        "title": "Chat apps",
+        "lead": "Message Vixi where you already talk. It replies in the same thread.",
+        "chip": "Chat"
+      },
+      "work": {
+        "title": "Email, calendar and files",
+        "lead": "Vixi reads, drafts and organizes, and asks before it sends.",
+        "chip": "Email and files"
+      },
+      "apple": {
+        "title": "Apple",
+        "lead": "On a Mac you connect to Vixi.",
+        "chip": "Apple"
+      },
+      "coding": {
+        "title": "Coding",
+        "lead": "Vixi runs your own coding agents and opens the pull request.",
+        "chip": "Coding"
+      },
+      "computer": {
+        "title": "Browser and computer",
+        "lead": "For the apps that have no connection of their own.",
+        "chip": "Browser and computer"
+      },
+      "everyday": {
+        "title": "Everyday",
+        "lead": "Places, prices, videos and your home.",
+        "chip": "Everyday"
+      },
+      "mcp": {
+        "title": "MCP and other agents",
+        "lead": "Connect any tool that speaks the Model Context Protocol.",
+        "chip": "MCP"
+      }
+    },
+    "items": {
+      "telegram": {
+        "name": "Telegram",
+        "line": "Chat with Vixi in a private chat or a group.",
+        "how": "Create a bot with BotFather, paste the token"
+      },
+      "whatsapp": {
+        "name": "WhatsApp",
+        "line": "Message Vixi from your phone, with voice notes and photos.",
+        "how": "Link as a device with a QR code, or use the WhatsApp Cloud API"
+      },
+      "slack": {
+        "name": "Slack",
+        "line": "Mention Vixi in a channel or send it a direct message.",
+        "how": "Add the Vixi app to your workspace"
+      },
+      "discord": {
+        "name": "Discord",
+        "line": "Talk to Vixi in a server channel or a DM.",
+        "how": "Add your bot token"
+      },
+      "signal": {
+        "name": "Signal",
+        "line": "Private messages with Vixi, end-to-end encrypted.",
+        "how": "Link a Signal number through signal-cli"
+      },
+      "teams": {
+        "name": "Microsoft Teams",
+        "line": "Chat with Vixi in Teams and get meeting summaries.",
+        "how": "Register a Teams bot"
+      },
+      "googleChat": {
+        "name": "Google Chat",
+        "line": "Message Vixi in a Google Chat space or DM.",
+        "how": "Add a Google Chat app"
+      },
+      "imessage": {
+        "name": "iMessage",
+        "line": "Text Vixi from your iPhone's Messages app.",
+        "how": "Through BlueBubbles on a Mac, or Photon"
+      },
+      "sms": {
+        "name": "SMS",
+        "line": "Text Vixi from any phone.",
+        "how": "With a Twilio number"
+      },
+      "email": {
+        "name": "Email",
+        "line": "Email Vixi a task and get the answer by reply.",
+        "how": "Give Vixi its own IMAP and SMTP mailbox"
+      },
+      "matrix": {
+        "name": "Matrix",
+        "line": "Chat with Vixi in rooms on any Matrix server.",
+        "how": "Sign in with a Matrix account"
+      },
+      "mattermost": {
+        "name": "Mattermost",
+        "line": "Mention Vixi in your team's channels.",
+        "how": "Add a bot account token"
+      },
+      "line": {
+        "name": "LINE",
+        "line": "Chat with Vixi on LINE.",
+        "how": "Use a LINE Messaging API channel"
+      },
+      "irc": {
+        "name": "IRC",
+        "line": "Vixi joins your IRC channels.",
+        "how": "Set the server, nick and channels"
+      },
+      "simplex": {
+        "name": "SimpleX",
+        "line": "Message Vixi without a phone number or user ID.",
+        "how": "Run the SimpleX chat client"
+      },
+      "ntfy": {
+        "name": "ntfy",
+        "line": "Get push notifications from Vixi on any device.",
+        "how": "Pick an ntfy topic"
+      },
+      "gmail": {
+        "name": "Gmail",
+        "line": "Vixi searches your mail, drafts replies and sends them when you say so.",
+        "how": "Sign in with Google"
+      },
+      "gcal": {
+        "name": "Google Calendar",
+        "line": "Vixi finds times, creates events and sends invites.",
+        "how": "Sign in with Google"
+      },
+      "gdrive": {
+        "name": "Google Drive",
+        "line": "Vixi finds, reads and organizes your files.",
+        "how": "Sign in with Google"
+      },
+      "gdocs": {
+        "name": "Google Docs and Sheets",
+        "line": "Vixi writes documents and fills in spreadsheets.",
+        "how": "Sign in with Google"
+      },
+      "office": {
+        "name": "Word, Excel and PowerPoint",
+        "line": "Vixi creates, reads and edits Office files.",
+        "how": "Built in"
+      },
+      "himalaya": {
+        "name": "Any email account",
+        "line": "Outlook, iCloud, Fastmail or your own server, over IMAP and SMTP.",
+        "how": "Add your mail server settings"
+      },
+      "pdf": {
+        "name": "PDF",
+        "line": "Vixi reads, fills, merges and edits PDFs.",
+        "how": "Built in"
+      },
+      "obsidian": {
+        "name": "Obsidian",
+        "line": "Vixi searches and writes notes in your vault.",
+        "how": "Point Vixi at your vault folder"
+      },
+      "appleNotes": {
+        "name": "Apple Notes",
+        "line": "Vixi creates, searches and edits your notes.",
+        "how": "On a connected Mac"
+      },
+      "reminders": {
+        "name": "Apple Reminders",
+        "line": "Vixi adds reminders and checks them off.",
+        "how": "On a connected Mac"
+      },
+      "findmy": {
+        "name": "Find My",
+        "line": "Vixi tells you where your devices and AirTags are.",
+        "how": "On a connected Mac"
+      },
+      "imsgMac": {
+        "name": "Messages on Mac",
+        "line": "Vixi sends and reads iMessages and texts from your Mac.",
+        "how": "On a connected Mac"
+      },
+      "github": {
+        "name": "GitHub",
+        "line": "Vixi reviews pull requests, files issues and works in your repos.",
+        "how": "Sign in with the GitHub CLI"
+      },
+      "claudeCode": {
+        "name": "Claude Code",
+        "line": "Vixi writes the prompt, runs Claude Code, reviews the diff and sends you the pull request.",
+        "how": "Bring your own Claude subscription"
+      },
+      "codex": {
+        "name": "Codex",
+        "line": "The same loop with OpenAI's Codex CLI.",
+        "how": "Bring your own ChatGPT or OpenAI account"
+      },
+      "opencode": {
+        "name": "OpenCode",
+        "line": "Vixi can hand coding work to OpenCode too.",
+        "how": "Install the OpenCode CLI"
+      },
+      "computer": {
+        "name": "Your computer",
+        "line": "Vixi uses apps on your desktop by looking at the screen and clicking, in the background.",
+        "how": "Connect your computer and allow it"
+      },
+      "browser": {
+        "name": "Browser",
+        "line": "Vixi opens websites, reads them, fills forms and clicks through.",
+        "how": "Built in. Also works with Browserbase and Browser Use"
+      },
+      "web": {
+        "name": "Web search",
+        "line": "Vixi searches the web and reads the pages it finds.",
+        "how": "Brave, DuckDuckGo, Exa, Tavily, Perplexity, SearXNG and more"
+      },
+      "images": {
+        "name": "Image generation",
+        "line": "Vixi makes and edits images from a description.",
+        "how": "OpenAI, fal, xAI, OpenRouter and more"
+      },
+      "memory": {
+        "name": "Memory",
+        "line": "Vixi remembers your people, preferences and decisions across chats.",
+        "how": "Built in. You can read and edit it"
+      },
+      "files": {
+        "name": "Files and terminal",
+        "line": "Vixi reads and writes files and runs commands, with approvals.",
+        "how": "Built in"
+      },
+      "maps": {
+        "name": "Maps",
+        "line": "Places, directions, travel times and time zones.",
+        "how": "OpenStreetMap, no account needed"
+      },
+      "prices": {
+        "name": "Price watch",
+        "line": "Vixi watches a product, flight or listing and tells you when the price drops.",
+        "how": "Built in"
+      },
+      "youtube": {
+        "name": "YouTube",
+        "line": "Vixi reads a video's transcript and summarizes it.",
+        "how": "Paste a link"
+      },
+      "hue": {
+        "name": "Philips Hue",
+        "line": "Vixi turns lights on and off and sets scenes.",
+        "how": "Pair with your Hue Bridge"
+      },
+      "payments": {
+        "name": "Payments",
+        "line": "Paying for things with your approval.",
+        "how": "Not available yet"
+      },
+      "checkout": {
+        "name": "Shopping checkout",
+        "line": "Buying from online stores for you.",
+        "how": "Not available yet"
+      },
+      "booking": {
+        "name": "Booking",
+        "line": "Booking flights, hotels and tables.",
+        "how": "Not available yet"
+      },
+      "mcp": {
+        "name": "Any MCP server",
+        "line": "Add a local or remote MCP server and Vixi can use its tools.",
+        "how": "Add the server URL or command"
+      },
+      "notion": {
+        "name": "Notion",
+        "line": "Read and write pages and databases.",
+        "how": "Via Notion's MCP server"
+      },
+      "linear": {
+        "name": "Linear",
+        "line": "Create, update and search issues.",
+        "how": "Via Linear's MCP server"
+      },
+      "a2a": {
+        "name": "Other agents (A2A)",
+        "line": "Vixi talks to other AI agents over the open A2A protocol.",
+        "how": "Add the agent's address"
+      }
+    },
+    "how": {
+      "title": "How connecting works.",
+      "items": [
+        {
+          "title": "You sign in once.",
+          "body": "Sign in with the app's own login, or paste a token. Vixi stores it on your own Vixi and uses it only for what you ask."
+        },
+        {
+          "title": "Vixi asks first.",
+          "body": "Sending as you, deleting and other risky steps wait for your OK, depending on the approval mode you pick."
+        },
+        {
+          "title": "You can disconnect.",
+          "body": "Remove a connection at any time. Vixi stops using it right away and forgets the key."
+        }
+      ],
+      "more": "How approvals work"
+    },
+    "browserSection": {
+      "title": "No app? Vixi uses a browser.",
+      "body": "If an app has no connection, Vixi can open its website in a browser, sign in with a login you saved, and do the steps there. Saved passwords are filled into the page without the model ever seeing them.",
+      "cta": "Read about security"
+    },
+    "cta": {
+      "title": "Connect your first app.",
+      "lead": "Start with the chat app you use most. It takes a couple of minutes.",
+      "primary": "Get Vixi",
+      "secondary": "Read the docs"
+    }
+  },
+  "security": {
+    "meta": {
+      "title": "Security and privacy",
+      "description": "How Vixi keeps you in control: approvals with manual, smart and auto modes, your own private Vixi with owner-only sign-in, saved logins the model never sees, memory you can edit, and open source you can self-host."
+    },
+    "hero": {
+      "eyebrow": "Security and privacy",
+      "title": "Vixi asks before the steps that matter.",
+      "lead": "You choose what Vixi may do on its own. Your Vixi runs in its own private space, only you can sign in to it, and the code is open for anyone to read."
+    },
+    "pillars": [
+      {
+        "title": "Approvals",
+        "body": "Pick how often Vixi asks before risky steps.",
+        "href": "#approvals"
+      },
+      {
+        "title": "Your own Vixi",
+        "body": "One private instance per person, and only you can sign in.",
+        "href": "#private"
+      },
+      {
+        "title": "Keys and logins",
+        "body": "Stored on your Vixi. Saved passwords stay hidden from the model.",
+        "href": "#keys"
+      },
+      {
+        "title": "Memory",
+        "body": "See, edit and delete what Vixi remembers.",
+        "href": "#memory"
+      }
+    ],
+    "approvals": {
+      "title": "Approval cards show what will happen.",
+      "body": "Before a risky step, like deleting files, running a command that changes your system or sending something as you, Vixi stops and shows you exactly what it wants to do.",
+      "checks": [
+        "The exact command or action, in full",
+        "Allow once, allow for this session, always allow, or deny",
+        "Commands you block are never run, in any mode"
+      ],
+      "card": {
+        "title": "Vixi wants to run a command",
+        "status": "Waiting for your OK",
+        "command": "rm -rf ~/Downloads/old-exports",
+        "reason": "Deletes a folder and everything in it.",
+        "deny": "Deny",
+        "allow": "Allow once"
+      }
+    },
+    "modes": {
+      "title": "Three approval modes.",
+      "lead": "Set the mode in Vixi's settings. You can change it at any time.",
+      "items": [
+        {
+          "name": "Manual",
+          "body": "Vixi asks you before every risky step. This is the default."
+        },
+        {
+          "name": "Smart",
+          "body": "A second model reviews each risky step. It lets clearly safe ones through, stops clearly harmful ones and asks you about the rest."
+        },
+        {
+          "name": "Auto",
+          "body": "Vixi doesn't stop to ask. Commands on your block list and the built-in hard blocks are still refused."
+        }
+      ],
+      "note": "Some actions are always blocked, whatever the mode, like wiping a disk or piping your password into sudo.",
+      "dial": {
+        "label": "Approval mode",
+        "allowed": "Runs on its own",
+        "asks": "Asks you first",
+        "blocked": "Always blocked",
+        "allowedItems": [
+          "Reading files",
+          "Searching the web"
+        ],
+        "asksItems": [
+          "Deleting files",
+          "Changing system settings"
+        ],
+        "blockedItems": [
+          "Formatting a disk",
+          "Commands on your block list"
+        ]
+      }
+    },
+    "private": {
+      "title": "Your own private Vixi.",
+      "body": "On Vixi Cloud, every person gets their own Vixi, in its own container, at its own HTTPS address. Your Vixi isn't shared with anyone else's.",
+      "checks": [
+        "One container per person, with its own storage",
+        "Its own web address, served over HTTPS",
+        "Sign-in through Vixi AI accounts, and only the owner's account is accepted"
+      ],
+      "visual": {
+        "host": "you.agents.tavix.dev",
+        "secure": "HTTPS",
+        "owner": "Owner",
+        "ownerValue": "Only your account",
+        "storage": "Storage",
+        "storageValue": "Your own volume",
+        "others": "Other people",
+        "othersValue": "No access"
+      }
+    },
+    "keys": {
+      "title": "Keys and logins stay on your Vixi.",
+      "body": "The tokens and API keys you connect are stored on your own Vixi, not shared between people. For websites, Vixi has an encrypted vault: it fills a saved password into the page for you, and the model never sees it.",
+      "checks": [
+        "Passwords are encrypted at rest",
+        "A saved login only fills on the exact website it belongs to",
+        "Passwords never appear in chats, tool results or logs"
+      ],
+      "visual": {
+        "title": "Saved logins",
+        "items": [
+          {
+            "name": "github.com",
+            "user": "you@example.com"
+          },
+          {
+            "name": "airline.example",
+            "user": "you@example.com"
+          },
+          {
+            "name": "bank.example",
+            "user": "Card ending 4242"
+          }
+        ],
+        "hidden": "Hidden from the model"
+      }
+    },
+    "memory": {
+      "title": "Memory you can see, edit and delete.",
+      "lead": "Vixi remembers your people, preferences and decisions so you don't repeat yourself. All of it is readable.",
+      "cards": [
+        {
+          "title": "Plain notes",
+          "body": "What Vixi knows about you is kept as short notes on your Vixi. Open them and read every line."
+        },
+        {
+          "title": "Change or forget",
+          "body": "Edit a note, delete it, or ask Vixi to forget something. It's gone from the next chat on."
+        }
+      ],
+      "visual": {
+        "items": [
+          "Prefers morning meetings",
+          "Partner: Sam",
+          "Uses pnpm, not npm"
+        ],
+        "edit": "Edit",
+        "forget": "Forget"
+      }
+    },
+    "selfhost": {
+      "title": "Self-host for full control.",
+      "body": "Vixi is open source. You can run it on your own computer or server instead of Vixi Cloud, with your own model keys. Then nothing passes through Vixi AI at all.",
+      "cta": "How to self-host"
+    },
+    "openSource": {
+      "title": "Open source.",
+      "body": "Every line of Vixi is public. Read how approvals, the vault and memory work, or check them yourself.",
+      "cta": "View the code"
+    },
+    "data": {
+      "title": "How we use your data.",
+      "items": [
+        {
+          "title": "We don't sell it.",
+          "body": "Your chats, files and memory are used to do what you ask, and nothing else."
+        },
+        {
+          "title": "We don't train on it.",
+          "body": "Vixi AI doesn't train models on your data."
+        },
+        {
+          "title": "You can delete it.",
+          "body": "Delete your account and we delete your Vixi and the data in it."
+        }
+      ],
+      "more": "Read the privacy policy"
+    },
+    "trust": {
+      "title": "Where your data lives",
+      "body": "Servers, backups and the companies we work with.",
+      "cta": "Trust center"
+    },
+    "disclosure": {
+      "title": "Found a security issue?",
+      "body": "Please email <email></email> with the details and steps to reproduce. We'll reply, fix it and credit you if you'd like."
+    },
+    "faq": {
+      "title": "Common questions",
+      "items": [
+        {
+          "q": "Which approval mode should I start with?",
+          "a": "Manual. Vixi asks before every risky step, so you see how it works. Switch to Smart once you're comfortable."
+        },
+        {
+          "q": "Can other people reach my Vixi?",
+          "a": "No. Your Vixi only accepts sign-ins from your own Vixi AI account."
+        },
+        {
+          "q": "Does the model see my passwords?",
+          "a": "Not saved website passwords. Vixi fills them into the page directly, and they never appear in the chat or in logs."
+        },
+        {
+          "q": "Can I run Vixi without Vixi Cloud?",
+          "a": "Yes. Vixi is open source and runs on your own computer or server."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Try Vixi with Manual approvals.",
+      "lead": "Vixi asks before every risky step until you decide otherwise.",
+      "primary": "Get Vixi",
+      "secondary": "Read the docs"
+    }
+  },
+  "trust": {
+    "meta": {
+      "title": "Trust center",
+      "description": "Where Vixi Cloud stores your data, how it's backed up, which companies process it, and how to delete your account."
+    },
+    "hero": {
+      "eyebrow": "Trust center",
+      "title": "Where your data lives.",
+      "lead": "This page lists where Vixi Cloud runs, how your data is backed up, which companies handle it and how to remove it. It describes how things work today.",
+      "primary": "Read the privacy policy",
+      "secondary": "Report a vulnerability"
+    },
+    "groups": [
+      {
+        "title": "Hosting",
+        "items": [
+          {
+            "title": "Servers in Hetzner data centers",
+            "body": "Vixi Cloud and every person's Vixi run on servers we rent from Hetzner Online."
+          },
+          {
+            "title": "One container per person",
+            "body": "Each Vixi has its own container and storage. Only its owner can sign in to it."
+          }
+        ]
+      },
+      {
+        "title": "Backups",
+        "items": [
+          {
+            "title": "Encrypted backups",
+            "body": "Your Vixi's data is backed up with restic, which encrypts it before it leaves the server."
+          },
+          {
+            "title": "Stored on Cloudflare R2",
+            "body": "The encrypted backups are kept in Cloudflare R2 object storage."
+          }
+        ]
+      },
+      {
+        "title": "In transit",
+        "items": [
+          {
+            "title": "HTTPS everywhere",
+            "body": "The website, your account and your Vixi are served only over HTTPS."
+          },
+          {
+            "title": "Owner-only sign-in",
+            "body": "Your Vixi accepts a sign-in only when it comes from your own Vixi AI account."
+          }
+        ]
+      },
+      {
+        "title": "Your data",
+        "items": [
+          {
+            "title": "Delete your account",
+            "body": "Email <email></email> from your account's address. We delete your Vixi and its data, and backup copies are removed as those backups expire."
+          },
+          {
+            "title": "No training",
+            "body": "We don't sell your data or use it to train models."
+          }
+        ]
+      }
+    ],
+    "subprocessors": {
+      "title": "Subprocessors.",
+      "lead": "The companies that process data for Vixi Cloud.",
+      "head": {
+        "name": "Company",
+        "purpose": "What for",
+        "where": "Data"
+      },
+      "items": [
+        {
+          "name": "Hetzner Online",
+          "purpose": "Servers that run Vixi Cloud and your Vixi",
+          "data": "Everything stored on your Vixi"
+        },
+        {
+          "name": "Cloudflare",
+          "purpose": "Encrypted backup storage (R2) and network",
+          "data": "Encrypted backups"
+        },
+        {
+          "name": "Stripe",
+          "purpose": "Billing and payments for paid plans",
+          "data": "Name, email, payment details"
+        },
+        {
+          "name": "Model providers",
+          "purpose": "The AI models you choose, like Anthropic or OpenAI",
+          "data": "The messages Vixi sends to the model"
+        }
+      ]
+    },
+    "certs": "Vixi AI does not hold security certifications such as SOC 2 or ISO 27001 today.",
+    "contact": {
+      "title": "Questions?",
+      "body": "Privacy: <privacy></privacy>. Security reports: <security></security>. Anything else: <support></support>."
+    }
+  },
+  "about": {
+    "meta": {
+      "title": "About",
+      "description": "Vixi AI makes Vixi, a personal AI agent. What Vixi is, where the name comes from, and what it's built on."
+    },
+    "hero": {
+      "eyebrow": "About Vixi AI",
+      "title": "We make Vixi, a personal AI agent.",
+      "lead": "Vixi works across your apps and devices, remembers what you tell it, and does tasks for you. It asks before the steps that matter."
+    },
+    "story": {
+      "title": "Why we built Vixi.",
+      "paragraphs": [
+        "Your plans are in your calendar, your decisions in Slack, your code on GitHub and your files on your laptop. Most assistants see one of them at a time, forget you after each chat, and answer instead of doing.",
+        "Vixi connects to all of them and remembers you: your people, your preferences, what you decided last week. Ask once and it does the steps. It asks before it sends something as you or deletes anything."
+      ],
+      "names": "<b>Vixi AI</b> is the company, and <b>Vixi</b> is the assistant you talk to."
+    },
+    "name": {
+      "title": "Where the name comes from.",
+      "lead": "Vixi borrows from two words, in two languages.",
+      "italian": {
+        "language": "Italian",
+        "word": "tutti",
+        "meaning": "“all together”",
+        "body": "In music, <em>tutti</em> is the moment the whole orchestra plays at once. Vixi brings your apps, devices and tasks together in one place."
+      },
+      "persian": {
+        "language": "Persian",
+        "word": "طوطی",
+        "latin": "tuti",
+        "meaning": "“parrot”",
+        "body": "In Persian poetry, the <em>tuti</em> is the parrot, the talking bird that carries messages. Vixi talks with you and carries your messages for you."
+      }
+    },
+    "mascot": {
+      "title": "Vixi is shaped like a flower.",
+      "body": "Vixi has a bright red, flower-shaped body with eight round lobes, two round eyes, a small smile and black rounded-square hands and feet. The Vixi AI symbol is four rounded squares around a red star, the same mark you see on the app icon.",
+      "symbol": "The Vixi AI symbol",
+      "company": "Vixi AI",
+      "assistant": "Vixi"
+    },
+    "how": {
+      "title": "How Vixi works.",
+      "items": [
+        {
+          "title": "It does the task.",
+          "body": "Vixi reads your email, plans your week, runs your coding agent and opens the pull request. Then it shows you what it did."
+        },
+        {
+          "title": "It asks before the risky steps.",
+          "body": "You choose how often it asks: before every risky step, only when a second model isn't sure, or not at all."
+        },
+        {
+          "title": "It remembers you.",
+          "body": "Your people, preferences and routines carry over to every chat. You can read, edit or delete any memory."
+        },
+        {
+          "title": "It's where you are.",
+          "body": "Chat with Vixi on the web, in Telegram, WhatsApp, Slack and more, and connect your computer so it can work there too."
+        }
+      ]
+    },
+    "built": {
+      "title": "Built on open source.",
+      "body": "Vixi is built on <upstream></upstream>, the open-source agent by {author}, released under the MIT license. Vixi is open source too.",
+      "code": "View Vixi's code"
+    },
+    "cta": {
+      "title": "Say hello to Vixi.",
+      "lead": "Free to start. Tell us what you want Vixi to do next.",
+      "primary": "Get Vixi",
+      "secondary": "Read the docs",
+      "contact": "Questions or press: <email></email>. Logos and boilerplate are in the <press>brand kit</press>."
+    }
+  },
+  "brand": {
+    "meta": {
+      "title": "Brand",
+      "description": "Vixi AI logos, colors, type, mascot poses and approved descriptions, for anyone writing about Vixi."
+    },
+    "hero": {
+      "title": "The Vixi AI brand.",
+      "lead": "Logos, colors, fonts, Vixi's poses and approved descriptions, for anyone writing about Vixi AI. Please use them as they are.",
+      "primary": "Download the logo",
+      "secondary": "Boilerplate",
+      "note": "SVG files · wordmark, symbol and app icon"
+    },
+    "nav": {
+      "label": "On this page",
+      "logo": "Logo",
+      "color": "Color",
+      "type": "Typography",
+      "mascot": "Vixi",
+      "voice": "Voice",
+      "press": "Press"
+    },
+    "logo": {
+      "title": "The logo.",
+      "lead": "The Vixi AI wordmark is VIXI, with the symbol as its X: four rounded squares around a red star. The symbol alone is the app icon. Use black and red on light backgrounds, white and red on dark. Use one-color versions only when color isn't possible.",
+      "download": "SVG",
+      "downloadLabel": "Download {name} as SVG",
+      "wordmarks": [
+        {
+          "file": "vixi-wordmark-color",
+          "name": "Wordmark, color",
+          "note": "Black and red, for light backgrounds",
+          "bg": "light"
+        },
+        {
+          "file": "vixi-wordmark-color-dark",
+          "name": "Wordmark, on dark",
+          "note": "White and red, for dark backgrounds",
+          "bg": "dark"
+        },
+        {
+          "file": "vixi-wordmark-ink",
+          "name": "Wordmark, black",
+          "note": "One color, for light backgrounds",
+          "bg": "light"
+        },
+        {
+          "file": "vixi-wordmark-white",
+          "name": "Wordmark, white",
+          "note": "One color, for dark backgrounds",
+          "bg": "dark"
+        },
+        {
+          "file": "vixi-wordmark-red",
+          "name": "Wordmark, red",
+          "note": "One color, for light backgrounds",
+          "bg": "light"
+        },
+        {
+          "file": "vixi-app-icon",
+          "name": "App icon",
+          "note": "The symbol on a black rounded square",
+          "bg": "mist"
+        }
+      ],
+      "symbolTitle": "The symbol.",
+      "symbolLead": "The X symbol alone is the Vixi AI icon. Use it when the brand appears without the wordmark: app icon, favicon, profile pictures and small spaces.",
+      "symbols": [
+        {
+          "file": "vixi-mark-color",
+          "name": "Symbol, color",
+          "note": "Black and red",
+          "bg": "light"
+        },
+        {
+          "file": "vixi-mark-color-dark",
+          "name": "Symbol, on dark",
+          "note": "White and red",
+          "bg": "dark"
+        },
+        {
+          "file": "vixi-mark-ink",
+          "name": "Symbol, black",
+          "note": "One color, light backgrounds",
+          "bg": "light"
+        },
+        {
+          "file": "vixi-mark-white",
+          "name": "Symbol, white",
+          "note": "One color, dark backgrounds",
+          "bg": "dark"
+        },
+        {
+          "file": "vixi-mark-red",
+          "name": "Symbol, red",
+          "note": "One color, light backgrounds",
+          "bg": "light"
+        }
+      ],
+      "space": {
+        "title": "Clear space",
+        "body": "Keep at least x clear on every side, where x is half the height of the letters. The same goes for the symbol alone."
+      },
+      "min": {
+        "title": "Minimum size",
+        "body": "The wordmark is never under 14 px tall, and the symbol never under 16 px. If it would be smaller, use the symbol alone.",
+        "wordmark": "Wordmark · 14 px",
+        "symbol": "Symbol · 16 px"
+      },
+      "dontTitle": "Please don't",
+      "donts": [
+        "Don't fill it with a gradient or the spectrum.",
+        "Don't stretch or squash it.",
+        "Don't rotate it.",
+        "Don't recolor the star.",
+        "Don't use low-contrast colors.",
+        "Don't add outlines, shadows or effects.",
+        "Don't retype “Vixi AI” in a font.",
+        "Don't separate the X or change the spacing."
+      ]
+    },
+    "color": {
+      "title": "Color.",
+      "lead": "Mostly ink and paper, with one accent. Light is the default, and every color has a dark value.",
+      "dark": "Dark",
+      "names": {
+        "ink": "Ink",
+        "paper": "Paper",
+        "mist": "Mist",
+        "cloud": "Cloud",
+        "line": "Line",
+        "muted": "Muted",
+        "accent": "Iris"
+      },
+      "uses": {
+        "ink": "Text, primary buttons",
+        "paper": "Page background",
+        "mist": "Sections, cards",
+        "cloud": "Raised surfaces",
+        "line": "Hairlines",
+        "muted": "Secondary text",
+        "accent": "Links, focus, accents"
+      },
+      "logoTitle": "Logo colors",
+      "logoInk": "Logo black",
+      "logoStar": "Star red",
+      "prismTitle": "The prism spectrum",
+      "prismBody": "Used like light: a thin line under a heading or a soft halo behind Vixi. Never a fill, never on text.",
+      "prismNames": [
+        "Violet",
+        "Sky",
+        "Mint",
+        "Peach"
+      ],
+      "semanticTitle": "Semantic",
+      "semanticNames": {
+        "success": "Success",
+        "warn": "Warning",
+        "danger": "Danger"
+      }
+    },
+    "type": {
+      "title": "Typography.",
+      "lead": "Inter Tight for headlines, with tight spacing. Inter for body text and the app.",
+      "display": "Inter Tight",
+      "displaySpec": "SemiBold 600 · −0.03 to −0.045 em",
+      "text": "Inter",
+      "textSpec": "Regular 400 · Medium 500",
+      "sample1": "Say it once.",
+      "sample2": "Vixi handles the rest.",
+      "eyebrow": "Eyebrow · 15 px",
+      "body": "Body · 16–19 px, line height 1.5. It remembers your preferences, and you can see, edit or delete every memory.",
+      "mono": "Mono",
+      "leadSample": "Lead · 21–24 px. Vixi reads your email, plans your week and runs your coding agent."
+    },
+    "mascot": {
+      "title": "Meet Vixi.",
+      "lead": "Vixi is a small, bright red flower-shaped character with round eyes and a small smile. Tap a pose to open it.",
+      "openLabel": "Open the {pose} pose",
+      "dos": [
+        {
+          "title": "One Vixi per section",
+          "body": "Next to the content, with room to breathe."
+        },
+        {
+          "title": "Use the provided poses",
+          "body": "Match the moment: travel for trips, shield for security."
+        },
+        {
+          "title": "A gentle float, at most",
+          "body": "3–4 px over six seconds, and none for people who prefer reduced motion."
+        }
+      ],
+      "donts": [
+        {
+          "title": "Don't stretch, recolor or outline Vixi",
+          "body": "Keep the poses as they are."
+        },
+        {
+          "title": "Don't put text on Vixi or cover UI",
+          "body": "Vixi never sits on buttons, forms or copy."
+        },
+        {
+          "title": "Don't crop Vixi into a circle",
+          "body": "Always show the whole figure."
+        }
+      ]
+    },
+    "voice": {
+      "title": "How we write.",
+      "lead": "Say what Vixi does, in plain words, like you'd tell a friend. Use real tasks and say “you”. No buzzwords, and no exclamation marks in headlines. Vixi AI is the company. Vixi does the work.",
+      "say": "Say",
+      "not": "Not",
+      "rows": [
+        {
+          "rule": "Say what it does.",
+          "say": "Vixi reads your Gmail and drafts replies. You approve each one before it's sent.",
+          "not": "Effortlessly supercharge your inbox with AI."
+        },
+        {
+          "rule": "Name the steps.",
+          "say": "Vixi writes the prompt for Claude Code, reviews the work and sends you the pull request.",
+          "not": "Bugs in. Pull requests out."
+        },
+        {
+          "rule": "Say what you approve.",
+          "say": "Vixi shows you the command and waits for your OK.",
+          "not": "Vixi handles everything for you."
+        },
+        {
+          "rule": "Warm, never cutesy.",
+          "say": "Done. Your meeting with Sam is on Friday at 10.",
+          "not": "Yay!! Vixi did it!!!"
+        }
+      ]
+    },
+    "press": {
+      "title": "Descriptions you can use.",
+      "lead": "Approved text for articles, app listings and intros.",
+      "tagline": "Tagline",
+      "oneLiner": "One-liner",
+      "boilerplate": "Boilerplate",
+      "taglineText": "Say it once. Vixi handles the rest.",
+      "oneLinerText": "Vixi is a personal AI agent from Vixi AI. It connects to your email, calendar, chats, code tools and devices, and does tasks for you. It also remembers your preferences.",
+      "boilerplateText": "Vixi AI makes Vixi, a personal AI agent. Vixi connects to Gmail, Google Calendar, Slack, GitHub, WhatsApp, Telegram, Signal and your computer, and does tasks in them for you. It drafts email, schedules meetings and asks before the steps that matter. For coding, it runs your own Claude Code or Codex: it writes the prompt, reviews the work and sends you the pull request. Vixi remembers your preferences, and you can see, edit and delete every memory. Vixi is open source, built on Hermes Agent by Nous Research.",
+      "kitTitle": "Need something else?",
+      "kitBody": "For interviews, partnerships or other files, email <email></email>."
+    },
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyLabel": "Copy {name}"
+  },
+  "status": {
+    "meta": {
+      "title": "Service status",
+      "description": "Check from your browser whether the Vixi AI website, accounts and Vixi Cloud are reachable."
+    },
+    "hero": {
+      "title": "Service status",
+      "lead": "This page checks from your browser whether each part of Vixi AI answers. There's no status server behind it."
+    },
+    "summary": {
+      "checking": "Checking…",
+      "ok": "Everything we can check is reachable",
+      "partial": "Something isn't reachable from your browser",
+      "refresh": "Check again"
+    },
+    "services": {
+      "site": {
+        "name": "Website",
+        "host": "tavix.dev"
+      },
+      "accounts": {
+        "name": "Accounts and sign-in",
+        "host": "app.tavix.dev"
+      },
+      "agents": {
+        "name": "Vixi Cloud agents",
+        "host": "<slug>.agents.tavix.dev",
+        "note": "Each Vixi has its own address. Open yours from your account to check it."
+      }
+    },
+    "state": {
+      "checking": "Checking",
+      "reachable": "Reachable",
+      "unreachable": "Not reachable from your browser",
+      "notChecked": "Not checked here"
+    },
+    "lastChecked": "Last checked {time}",
+    "note": "This page checks from your browser, so a firewall, VPN or ad blocker on your side can make a service look unreachable.",
+    "help": "Something not working? Email <email></email>."
+  },
+  "redirect": {
+    "title": "Taking you to {target}",
+    "body": "If nothing happens, use this link:",
+    "docs": "the docs",
+    "app": "Vixi AI accounts"
+  }
+}
