@@ -52,6 +52,7 @@ Everything Vixi lives under `vixi/`. This ledger lists every upstream file the f
 | `apps/desktop/src/store/shared-metrics.ts`, `app/settings/config-settings.tsx` | Offer pending and the Settings switch require `VIXI_SWITCHES.nousTelemetry` | No usage-stats consent strip, card, dialog or switch |
 | `apps/desktop/src/components/boot-failure-overlay.tsx` | Cloud-down "check status" opens `VIXI_LINKS.status` | Vixi status page |
 | `apps/desktop/src/app/pet-generate/components/generate-unavailable.tsx` | Drops the Nous Portal key link | Nous Portal is named only as a provider row |
+| `apps/desktop/src/app/capabilities/catalog/catalog-data.ts` | `parseCatalog` passes each entry through `rebrandCatalogEntry`, and `catalogLabel` (cards title an entry from its slug, `hermes-memory-wiki`) through `rebrandRuntimeText` (1 import, 2 calls) | The plugin and skill galleries download upstream's published snapshots at run time, which the build transform never sees; their prose ("Hermes Desktop status bar", author "Hermes Agent + Teknium") gets the same rules (`apps/desktop/src/vixi/catalog-copy.ts`) |
 
 Added files (no upstream counterpart, so they never conflict): `apps/desktop/src/lib/vixi-open-link.ts` (which agent URLs `vixi://open` may open), `apps/desktop/src/store/vixi-open-link.ts` (switch connection and show the page, or toast a refusal), and their tests.
 
@@ -116,7 +117,7 @@ Parsers that match text the layer now renames, widened to accept both: `gateway/
 
 Fresh Vixi code that has to sit where upstream tooling (Tailwind, oxlint, vitest, pytest) reaches it. No upstream file conflicts with them.
 
-- `apps/desktop/src/vixi/` — Vixi Account page, Vixi Cloud panel, provider logo, `/api/vixi` client, copy, tests, `testing.ts`
+- `apps/desktop/src/vixi/` — Vixi Account page, Vixi Cloud panel, provider logo, `/api/vixi` client, copy, run-time catalog copy rules (`catalog-copy.ts`), tests, `testing.ts`
 - `tests/vixi_provider/` — pytest for the `vixi` provider against a fake issuer and API (not `tests/vixi/`: a `tests/vixi` package shadows the `vixi` namespace package for upstream tests that put `tests/` first on `sys.path`)
 - `tests/vixi_brand/` — guards for the Python brand layer and the shared copy rules
 - `tests/vixi_nous_off/` — Vixi's shipped telemetry defaults: no endpoint, so consent alone sends nothing (no metrics, no connector correlation ids)
@@ -141,6 +142,8 @@ Same file names, Vixi art. Regenerate with `scripts/run-in-hermes-env python vix
 - `apps/desktop/packaging/dmg-volume.icns`, `apps/desktop/packaging/nous-dmg-2b.tiff` (DMG background)
 - `apps/desktop/public/{apple-touch-icon,hermes,nous-girl,nous-girl-dark}.png` (in-app brand badge, web icons)
 - `web/public/favicon.ico` (legacy web dashboard)
+
+Upstream's in-app art (welcome artworks, page heroes, gateway-mode cards, sidebar cards, agent-orb sheet, plan feature tiles, the wing glyph, the window backdrop) is not replaced in the tree: `vixi/desktop/assets.mjs` maps each file to Vixi art in `vixi/desktop/art/` (drawn by `vixi/brand/tools/desktop_art.mjs`), and the Vite plugin redirects imports and stylesheet `url()`s to it, writes the public backdrop over upstream's and drops the unused pixel Hermes sprite (`public/hermes-frames/`, `public/hermes-sprite.png`) from the build. Every image under `apps/desktop/{src,public}` must be listed there (`vixi/desktop/assets.test.mjs`). The same plugin turns upstream's brand blue `#0000f2`, where a source or stylesheet writes it as a literal, into the Vixi iris.
 
 ## Known upstream identifiers kept on purpose
 
