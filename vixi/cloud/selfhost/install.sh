@@ -91,8 +91,8 @@ if ! docker info >/dev/null 2>&1; then
     if [ -n "$SUDO" ] && sudo docker info >/dev/null 2>&1; then DOCKER="sudo docker"
     else die "cannot reach the Docker daemon: run as root, or add $(id -un) to the docker group"; fi
 fi
-$DOCKER compose version >/dev/null 2>&1 || die "the Docker Compose plugin is missing: https://docs.docker.com/compose/install/linux/ (apt-get install docker-compose-plugin)"
-compose_version="$($DOCKER compose version --short 2>/dev/null | sed 's/^v//; s/-.*//')"
+$DOCKER compose version >/dev/null 2>&1 || die "the Docker Compose plugin is missing: https://docs.docker.com/compose/install/linux/ (apt-get install docker-compose-plugin from Docker's repository, or docker-compose-v2 on Ubuntu's docker.io)"
+compose_version="$($DOCKER compose version --short 2>/dev/null | sed 's/^v//; s/[-+].*//')"
 version_ge "$compose_version" "$MIN_COMPOSE" || die "Docker Compose $compose_version is too old; $MIN_COMPOSE or later is needed"
 say "  Docker $($DOCKER version --format '{{.Server.Version}}' 2>/dev/null), Compose $compose_version"
 

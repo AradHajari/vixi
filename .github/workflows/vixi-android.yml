@@ -103,7 +103,7 @@ jobs:
           bt="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)"
           echo "build-tools: $bt"
           "$bt/apksigner" verify --verbose --print-certs "$apk" | tee "$RUNNER_TEMP/certs.txt"
-          cert="$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/certs.txt" | tr 'a-f' 'A-F' | sed 's/../&:/g; s/:$//')"
+          cert="$(sed -n 's/^.*[Ss]igner.* certificate SHA-256 digest: //p' "$RUNNER_TEMP/certs.txt" | head -n 1 | tr 'a-f' 'A-F' | sed 's/../&:/g; s/:$//')"
           [ "$cert" = "$EXPECTED_CERT_SHA256" ] || { echo "::error::signed with $cert, expected $EXPECTED_CERT_SHA256"; exit 1; }
           "$bt/aapt" dump badging "$apk" | tee "$RUNNER_TEMP/badging.txt" | grep -E "^package:|^application-label:|^sdkVersion|^targetSdkVersion"
           grep -q "^package: name='dev.tavix.vixi'" "$RUNNER_TEMP/badging.txt"
