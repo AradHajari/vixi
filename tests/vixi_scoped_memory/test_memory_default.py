@@ -1,4 +1,5 @@
-"""Scoped memory is Vixi's default provider for new homes; homes in use before keep theirs (vixi/backend/memory_default.py)."""
+"""Scoped memory is Vixi's default provider for new homes; homes in use before keep built-in memory; an explicit
+choice always wins; nothing is written to config.yaml (vixi/backend/memory_default.py)."""
 
 from __future__ import annotations
 
@@ -6,7 +7,6 @@ import json
 from pathlib import Path
 
 import pytest
-import hermes_yaml as yaml
 
 from vixi.backend import memory_default
 
@@ -19,55 +19,94 @@ def home(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     return h
 
 
-def _provider(home: Path) -> str:
+def _provider() -> str:
     from hermes_cli.config import load_config
     return load_config()["memory"]["provider"]
 
 
-def _raw(home: Path) -> dict:
-    path = home / "config.yaml"
-    return yaml.safe_load(path.read_text(encoding="utf-8")) or {} if path.exists() else {}
+def _write(home: Path, text: str) -> None:
+    (home / "config.yaml").write_text(text, encoding="utf-8")
+
+
+def test_upstream_default_is_unchanged() -> None:
+    from hermes_cli.config_defaults import DEFAULT_CONFIG
+    assert DEFAULT_CONFIG["memory"]["provider"] == ""
 
 
 def test_new_home_gets_scoped_memory(home: Path) -> None:
-    from hermes_cli.config_defaults import DEFAULT_CONFIG
-    assert DEFAULT_CONFIG["memory"]["provider"] == "vixi_scoped"
-    (home / "config.yaml").write_text("model:\n  default: x\n", encoding="utf-8")  # seeded by the installer
-    assert memory_default.keep_existing_choice(home) == "new"
-    assert "memory" not in _raw(home)
-    assert _provider(home) == "vixi_scoped"
-    assert json.loads((home / memory_default.MARKER).read_text())["outcome"] == "new"
+    _write(home, "model:\n  default: x\n")  # seeded by the installer or a cloud agent's configure step
+    assert _provider() == "vixi_scoped"
+    assert json.loads((home / memory_default.MARKER).read_text()) == {"provider": "vixi_scoped", "legacy": False}
+    assert (home / "config.yaml").read_text(encoding="utf-8") == "model:\n  default: x\n"
 
 
 def test_home_in_use_keeps_builtin_only(home: Path) -> None:
-    (home / "config.yaml").write_text("memory:\n  memory_char_limit: 3000\n", encoding="utf-8")
+    config = "memory:\n  memory_char_limit: 3000\n"
+    _write(home, config)
     (home / "state.db").write_bytes(b"")
-    assert memory_default.keep_existing_choice(home) == "kept"
-    assert _raw(home)["memory"] == {"memory_char_limit": 3000, "provider": ""}
-    assert _provider(home) == ""
+    assert _provider() == ""
+    assert (home / "config.yaml").read_text(encoding="utf-8") == config
 
 
-def test_chosen_provider_is_never_touched(home: Path) -> None:
-    (home / "config.yaml").write_text("memory:\n  provider: honcho\n", encoding="utf-8")
-    (home / "memories").mkdir()
-    assert memory_default.keep_existing_choice(home) == "chosen"
-    assert _raw(home)["memory"] == {"provider": "honcho"}
+def test_empty_skeleton_is_a_new_home(home: Path) -> None:
+    for name in ("memories", "sessions"):
+        (home / name).mkdir()
+    assert memory_default.home_default(home) == "vixi_scoped"
 
 
-def test_runs_once_per_home(home: Path) -> None:
-    assert memory_default.keep_existing_choice(home) == "new"
-    (home / "state.db").write_bytes(b"")  # used afterwards: still a new home that took the default
-    assert memory_default.keep_existing_choice(home) == "done"
-    assert _provider(home) == "vixi_scoped"
+def test_decided_once(home: Path) -> None:
+    assert memory_default.home_default(home) == "vixi_scoped"
+    (home / "state.db").write_bytes(b"")  # used afterwards: still the new home that took the default
+    assert memory_default.home_default(home) == "vixi_scoped"
 
 
-def test_boot_runs_the_check_first(home: Path) -> None:
-    from hermes_cli import post_update
-    assert post_update.BOOT_HOME_STEPS[0][0] == "vixi_memory_default"
-    (home / "state.db").write_bytes(b"")
-    assert post_update.run_steps(post_update.BOOT_HOME_STEPS[:1]) == {
-        "vixi_memory_default": {"ok": True, "outcome": "kept"}}
-    assert _raw(home)["memory"]["provider"] == ""
+@pytest.mark.parametrize("used", [False, True])
+@pytest.mark.parametrize("chosen", ["honcho", "", "vixi_scoped"])
+def test_explicit_choice_wins(home: Path, used: bool, chosen: str) -> None:
+    if used:
+        (home / "memories").mkdir()
+        (home / "memories" / "USER.md").write_text("Prefers short answers.", encoding="utf-8")
+    _write(home, f"memory:\n  provider: '{chosen}'\n")
+    assert _provider() == chosen
+
+
+@pytest.mark.parametrize("used", [False, True])
+def test_saving_the_other_choice_keeps_it(home: Path, used: bool) -> None:
+    """Choosing what upstream's default would strip (built-in in a new home, scoped in an old one) is kept."""
+    from hermes_cli.config import load_config, save_config
+    if used:
+        (home / "state.db").write_bytes(b"")
+    _write(home, "model:\n  default: x\n")
+    config = load_config()
+    other = "vixi_scoped" if used else ""
+    config["memory"]["provider"] = other
+    save_config(config)
+    assert _provider() == other
+    config = load_config()
+    config["model"]["default"] = "y"  # an unrelated save does not write the default
+    save_config(config)
+    assert _provider() == other
+
+
+def test_unrelated_save_writes_no_provider(home: Path) -> None:
+    import hermes_yaml as yaml
+    from hermes_cli.config import load_config, save_config
+    _write(home, "model:\n  default: x\n")
+    config = load_config()
+    config["model"]["default"] = "y"
+    save_config(config)
+    assert "memory" not in (yaml.safe_load((home / "config.yaml").read_text(encoding="utf-8")) or {})
+    assert _provider() == "vixi_scoped"
+
+
+def test_read_only_home_still_decides(home: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    (home / "sessions").mkdir()
+    (home / "sessions" / "s1.json").write_text("{}", encoding="utf-8")
+
+    def refuse(*_a, **_k):
+        raise OSError("read-only")
+    monkeypatch.setattr(Path, "write_text", refuse)
+    assert memory_default.home_default(home) == ""
 
 
 def test_default_provider_loads(home: Path) -> None:
