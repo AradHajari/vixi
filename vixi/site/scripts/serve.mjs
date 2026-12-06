@@ -7,6 +7,7 @@
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
+import zlib from "node:zlib";
 
 const root = path.resolve(import.meta.dirname, "../out");
 const port = Number(process.argv[2] || process.env.PORT || 3200);
@@ -40,6 +41,13 @@ http.createServer((req, res) => {
   }
   const ext = path.extname(file);
   const type = TYPES[ext] ?? (/(opengraph-image|twitter-image|icon|apple-icon)[^/]*$/.test(file) ? "image/png" : "application/octet-stream");
-  res.writeHead(200, { "Content-Type": type, "Cache-Control": p.startsWith("/_next/static/") ? "public, max-age=31536000, immutable" : "no-cache" });
+  const headers = { "Content-Type": type, "Cache-Control": p.startsWith("/_next/static/") ? "public, max-age=31536000, immutable" : "no-cache" };
+  // gzip text like nginx.conf does, so local Lighthouse runs measure realistic transfer sizes.
+  if (/text|javascript|json|xml|svg/.test(type) && /\bgzip\b/.test(req.headers["accept-encoding"] ?? "")) {
+    res.writeHead(200, { ...headers, "Content-Encoding": "gzip", Vary: "Accept-Encoding" });
+    fs.createReadStream(file).pipe(zlib.createGzip()).pipe(res);
+    return;
+  }
+  res.writeHead(200, headers);
   fs.createReadStream(file).pipe(res);
 }).listen(port, () => console.log(`serving out/ on http://localhost:${port}`));

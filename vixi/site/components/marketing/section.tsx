@@ -78,12 +78,17 @@ export function PillLink({
   return <Link href={href} className={cls} aria-label={ariaLabel}>{inner}</Link>;
 }
 
-/** "Learn more ›" in iris. */
+/**
+ * "Learn more ›" in iris. A descriptive label (e.g. "Learn more: Memory") is rendered as screen-reader text rather
+ * than aria-label, so the link text itself says where it goes (crawlers and SEO audits read the text, not the label).
+ */
 export function LearnMore({ href, children, className, "aria-label": ariaLabel }: { href: string; children: ReactNode; className?: string; "aria-label"?: string }) {
   const cls = cx("link-more text-[17px]", className);
-  const inner = <><span>{children}</span><Chevron /></>;
-  if (isExternal(href)) return <a href={href} className={cls} aria-label={ariaLabel}>{inner}</a>;
-  return <Link href={href} className={cls} aria-label={ariaLabel}>{inner}</Link>;
+  const inner = ariaLabel
+    ? <><span aria-hidden>{children}</span><span className="sr-only">{ariaLabel}</span><Chevron /></>
+    : <><span>{children}</span><Chevron /></>;
+  if (isExternal(href)) return <a href={href} className={cls}>{inner}</a>;
+  return <Link href={href} className={cls}>{inner}</Link>;
 }
 
 /** Small status pill: live (green dot), beta, soon. */

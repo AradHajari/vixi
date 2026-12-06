@@ -89,7 +89,7 @@ export function PlanCards({ plans, s }: { plans: PlanView[]; s: PlanStrings }) {
               )}
             >
               <div className="flex items-center justify-between gap-3">
-                <h3 className="font-display text-[24px] font-semibold leading-7 tracking-[-0.022em] text-ink">{p.name}</h3>
+                <h2 className="font-display text-[24px] font-semibold leading-7 tracking-[-0.022em] text-ink">{p.name}</h2>
                 {p.featured && <span className="rounded-full bg-fill px-3 py-1 text-[13px] font-medium text-fill-fg">{s.popular}</span>}
               </div>
               <p className="mt-2 text-[15px] leading-[22px] text-muted">{p.line}</p>

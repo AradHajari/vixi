@@ -54,7 +54,7 @@ function Result({ r, start }: { r: ReelResult; start: number }) {
       <div className="grid gap-2.5">
         <div className="grid grid-cols-2 gap-2.5">
           {r.agents.map((a, i) => (
-            <div key={a.name} className={cx("reel-at rounded-[16px] p-2.5 text-[12.5px]", a.win ? "ring-2 ring-success/70" : "ring-1 ring-line")} style={at(start + i * 140)}>
+            <div key={a.name} className={cx("reel-at rounded-[16px] bg-paper p-2.5 text-[12.5px]", a.win ? "ring-2 ring-success/70" : "ring-1 ring-line")} style={at(start + i * 140)}>
               <p className="flex items-center gap-2 text-[13.5px] font-medium text-ink">
                 <span className="inline-grid size-6 place-items-center rounded-md bg-mist"><Icon name={i === 0 ? "asterisk" : "braces"} className="size-3.5" /></span>
                 {a.name}
