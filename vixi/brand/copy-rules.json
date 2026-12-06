@@ -81,6 +81,25 @@
       ]
     },
     {
+      "name": "upstream-credit",
+      "scope": "all",
+      "_comment": "Who builds, maintains or reviews upstream's plugins and skills is the open-source project Vixi is built on, not Vixi AI: these credit lines are reworded before the product and Nous renames could turn them into false Vixi authorship. Exact strings per locale.",
+      "rules": [
+        ["\\bBuilt and maintained by Nous Research\\b", "Built and maintained by the open-source project Vixi is built on"],
+        ["\\bverified by Nous\\b(?! Portal)", "verified by the open-source project Vixi is built on"],
+        ["\\bVerified by Nous\\b(?! Portal)", "Verified by the open-source project Vixi is built on"],
+        ["\\bReviewed by Nous\\.", "Reviewed by the open-source project Vixi is built on."],
+        ["\\bVon Nous geprüft\\.", "Vom Open-Source-Projekt geprüft, auf dem Vixi aufbaut."],
+        ["\\bRevisado por Nous\\.", "Revisado por el proyecto de código abierto en el que se basa Vixi."],
+        ["\\bExaminé par Nous\\.", "Examiné par le projet open source sur lequel repose Vixi."],
+        ["Nous がレビュー済み。", "Vixi の基盤となるオープンソースプロジェクトがレビュー済み。"],
+        ["Проверен Nous\\.", "Проверен open-source-проектом, на котором основан Vixi."],
+        ["已由 Nous 审核。", "已由 Vixi 所基于的开源项目审核。"],
+        ["已由 Nous 審核。", "已由 Vixi 所基於的開源專案審核。"],
+        ["راجعته Nous\\.", "راجعه المشروع مفتوح المصدر الذي بُني عليه Vixi."]
+      ]
+    },
+    {
       "name": "nous-pairs",
       "scope": "renderer",
       "_comment": "'<product> and Nous' in any locale is one account: Vixi. Runs before the product rename.",
@@ -350,6 +369,17 @@
       ]
     }
   ],
+  "catalog_official": {
+    "_comment": [
+      "Catalog entries that are part of the product's own ecosystem: a plugin's tier (official, bundled), a skill's",
+      "source (built-in, optional) or the upstream maintainer. Their titles and prose are branded like the product's",
+      "own copy ('Hermes Memory Wiki' -> 'Vixi Memory Wiki'). Every other entry is third party: its title, maintainer",
+      "and the proper names its title or maintainer give it stay as published; generic product references still",
+      "become Vixi. Read by vixi/backend/dashboard_copy.py and apps/desktop/src/vixi/catalog-copy.ts."
+    ],
+    "sources": ["official", "bundled", "built-in", "builtin", "optional"],
+    "maintainers": ["NousResearch", "Nous Research"]
+  },
   "catalog_dropped_keys": {
     "_comment": "Locale catalog keys the Python layer drops so the terminal UI falls back to its branded English: the translated Hermes taglines.",
     "values": [

@@ -21,7 +21,7 @@ import json
 import re
 from typing import Any, Callable
 
-from vixi.backend.brand import rebrand_text
+from vixi.backend.brand import catalog_official, rebrand_text
 
 _SCOPES = ("all", "python", "dashboard")
 
@@ -42,15 +42,28 @@ HIDDEN_CONFIG_FIELDS = frozenset({"nous.guest"})
 COMMAND_KEYS = frozenset({"cli_command"})
 
 
-# Keys whose values name the record they sit in (a plugin's title, its maintainer). A name that holds a brand
-# word is a proper name: the record's own prose keeps it as published, so "The Hermes Gazette" stays under a
-# "Hermes Gazette" title while "your Hermes agent" in the same text still becomes "your Vixi agent".
+# Keys whose values name the record they sit in (a plugin's title, its maintainer). In a third-party record a
+# name that holds a brand word is a proper name: the record's own prose keeps it as published, so "The Hermes
+# Gazette" stays under a "Hermes Gazette" title while "your Hermes agent" in the same text still becomes "your
+# Vixi agent". The product's own entries (copy-rules.json ``catalog_official``) are branded whole, titles too.
 NAME_KEYS = ("title", "display_name", "name", "maintainer")
+TITLE_KEYS = frozenset({"title", "display_name"})
 _BRAND_WORD = re.compile(r"Hermes|Nous")
 
 
+def is_official(record: dict) -> bool:
+    """Whether a catalog record is the product's own: an official or bundled plugin, a built-in or optional
+    skill, or one the upstream project maintains."""
+    sources, maintainers = catalog_official()
+    return (any(record.get(k) in sources for k in ("tier", "source"))
+            or any(record.get(k) in maintainers for k in ("maintainer", "author")))
+
+
 def record_names(record: dict) -> tuple[str, ...]:
-    """The proper names a record gives itself that carry a brand word, longest first."""
+    """The proper names a third-party record gives itself that carry a brand word, longest first; none for the
+    product's own entries."""
+    if is_official(record):
+        return ()
     names = {v.strip() for k in NAME_KEYS if isinstance(v := record.get(k), str) and _BRAND_WORD.search(v)}
     return tuple(sorted((n for n in names if n), key=len, reverse=True))
 
@@ -70,14 +83,16 @@ def vixi_command(command: str) -> str:
 
 def brand_prose(value: Any, key: str = "", *, skip: tuple[str, ...] = (), keep: tuple[str, ...] = ()) -> Any:
     """``value`` with every prose field branded (except keys in ``skip``), in place for containers; keys are
-    never touched, and a record's own proper names (``record_names``) are kept in its prose and below it."""
+    never touched, and a record's own proper names (``record_names``) are kept in its prose and below it. An
+    official record's title is branded as well."""
     if isinstance(value, dict):
         keep = tuple(dict.fromkeys(record_names(value) + keep))
+        prose = PROSE_KEYS | TITLE_KEYS if is_official(value) else PROSE_KEYS
         for k, item in value.items():
             if k in skip:
                 continue
             if isinstance(item, str):
-                if k in PROSE_KEYS:
+                if k in prose:
                     value[k] = dashboard_text(item, keep)
                 elif k in COMMAND_KEYS:
                     value[k] = vixi_command(item)
