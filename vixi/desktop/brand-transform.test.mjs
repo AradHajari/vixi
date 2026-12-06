@@ -4,7 +4,7 @@ import { describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 
-import { isBrandedSource, rebrandSource, rebrandText, TUI_RULE_GROUPS } from './brand-transform.mjs'
+import { isBrandedSource, rebrandColours, rebrandSource, rebrandText, TUI_RULE_GROUPS } from './brand-transform.mjs'
 import { VIXI_URL_REWRITES } from './services.ts'
 
 const appDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../apps/desktop')
@@ -128,6 +128,14 @@ describe('rebrandSource', () => {
 
   it('handles template middles', () => {
     assert.equal(run('const s = `${a} Hermes ${b} Hermes ${c} Hermes`', 'x.ts'), 'const s = `${a} Vixi ${b} Vixi ${c} Vixi`')
+  })
+})
+
+describe('upstream brand colour', () => {
+  it('becomes the Vixi iris in literals and stylesheets, nothing else changes', () => {
+    assert.equal(run("const s = { color: '#0000f2', ring: '#0000F2' }", 'x.ts'), "const s = { color: '#5b4ff5', ring: '#5b4ff5' }")
+    assert.equal(rebrandColours('.w { color: #0000f2; background: #0000f2aa; border: #00000f; }'),
+      '.w { color: #5b4ff5; background: #0000f2aa; border: #00000f; }')
   })
 })
 
