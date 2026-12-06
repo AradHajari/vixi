@@ -1,6 +1,6 @@
 import { desc, eq } from "drizzle-orm";
 import { getDb } from "@/db";
-import { auditEvent, instance, pushDevice, subscription } from "@/db/schema/app";
+import { auditEvent, instance, pushDevice, storeSubscription, subscription } from "@/db/schema/app";
 import { account, passkey, session, user } from "@/db/schema/auth";
 import { handler, requireUser } from "@/lib/api";
 
@@ -37,6 +37,18 @@ export const GET = handler(async (req: Request) => {
     })
     .from(subscription)
     .where(eq(subscription.userId, u.id));
+  const storeSubs = await db
+    .select({
+      store: storeSubscription.store,
+      productId: storeSubscription.productId,
+      plan: storeSubscription.plan,
+      interval: storeSubscription.interval,
+      status: storeSubscription.status,
+      expiresAt: storeSubscription.expiresAt,
+      createdAt: storeSubscription.createdAt,
+    })
+    .from(storeSubscription)
+    .where(eq(storeSubscription.userId, u.id));
   const devices = await db
     .select({ platform: pushDevice.platform, deviceName: pushDevice.deviceName, createdAt: pushDevice.createdAt })
     .from(pushDevice)
@@ -64,6 +76,7 @@ export const GET = handler(async (req: Request) => {
     sessions,
     passkeys,
     subscriptions: subs,
+    storeSubscriptions: storeSubs,
     pushDevices: devices,
     agent: agent[0] ?? null,
     activity,

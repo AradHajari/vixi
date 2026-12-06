@@ -77,6 +77,28 @@ const webSchema = sharedSchema.extend({
   TELEGRAM_MANAGER_BOT_TOKEN: optional,
   /** Bot API base (dev: the mock in compose.dev.yaml). */
   TELEGRAM_API_URL: z.string().url().default("https://api.telegram.org"),
+  /** In-app purchases (CONTRACT.md "In-app purchases"). Each store is off until its products exist. */
+  VIXI_IAP_APPLE: z.enum(["true", "false", ""]).optional(),
+  APPLE_BUNDLE_ID: z.string().default("dev.tavix.vixi"),
+  VIXI_IAP_GOOGLE: z.enum(["true", "false", ""]).optional(),
+  GOOGLE_PLAY_PACKAGE_NAME: z.string().default("dev.tavix.vixi"),
+  /** Play Developer API service account JSON (View financial data + Manage orders and subscriptions). */
+  GOOGLE_PLAY_SERVICE_ACCOUNT_JSON: optional,
+  /** The audience the Pub/Sub push subscription puts in its OIDC token. */
+  GOOGLE_PLAY_RTDN_AUDIENCE: optional,
+}).superRefine((env, ctx) => {
+  if (env.VIXI_IAP_GOOGLE !== "true") return;
+  for (const key of ["GOOGLE_PLAY_SERVICE_ACCOUNT_JSON", "GOOGLE_PLAY_RTDN_AUDIENCE"] as const) {
+    if (!env[key]) ctx.addIssue({ code: "custom", path: [key], message: "required when VIXI_IAP_GOOGLE=true" });
+  }
+  if (env.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON) {
+    try {
+      const sa = JSON.parse(env.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON) as { client_email?: unknown; private_key?: unknown };
+      if (typeof sa.client_email !== "string" || typeof sa.private_key !== "string") throw new Error("fields");
+    } catch {
+      ctx.addIssue({ code: "custom", path: ["GOOGLE_PLAY_SERVICE_ACCOUNT_JSON"], message: "must be a service account key (JSON with client_email and private_key)" });
+    }
+  }
 });
 
 const provisionerSchema = sharedSchema.extend({

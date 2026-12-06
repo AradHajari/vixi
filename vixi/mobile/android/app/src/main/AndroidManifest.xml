@@ -72,6 +72,16 @@
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
 
+        <!-- Location reminders (LocationReminders.kt): geofence transitions, and re-registering
+             the stored geofences after a reboot or an update, which clear them. -->
+        <receiver android:name=".ReminderGeofenceReceiver" android:exported="false" />
+        <receiver android:name=".ReminderBootReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
         <!-- Notification icon and colour for FCM messages shown by the system. -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
@@ -79,6 +89,8 @@
     </application>
 
     <queries>
+        <!-- Play Billing needs the Play Store app (PlayBilling.available). -->
+        <package android:name="com.android.vending" />
         <!-- Custom Tabs for sign-in. -->
         <intent>
             <action android:name="android.support.customtabs.action.CustomTabsService" />
@@ -97,6 +109,13 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Location reminders: geofences that fire while Vixi is closed. The location stays on the
+         device (LocationReminders.kt). -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
 </manifest>

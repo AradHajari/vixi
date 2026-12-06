@@ -3,7 +3,7 @@ import type { Stripe } from "stripe";
 import { getDb } from "@/db";
 import { billingCustomer, subscription } from "@/db/schema/app";
 import { ApiError, type ApiUser } from "../api";
-import { ENTITLED_STATUSES } from "../instances";
+import { currentEntitlement, ENTITLED_STATUSES } from "../instances";
 import { PLANS, type BillingInterval, type PersonalPlanId } from "../plans";
 import { resolvePrice } from "./catalog";
 import { getStripe } from "./client";
@@ -49,6 +49,11 @@ export async function createCheckout(u: ApiUser, plan: PersonalPlanId, interval:
   if (!u.emailVerified) throw new ApiError(403, "email_unverified", "Confirm your email before choosing a plan.");
   if (await activeSubscription(u.id)) {
     throw new ApiError(409, "already_subscribed", "You already have a plan. Use Manage billing to change it.");
+  }
+  const ent = await currentEntitlement(u.id);
+  if (ent.billedBy === "apple" || ent.billedBy === "google") {
+    const store = ent.billedBy === "apple" ? "the App Store" : "Google Play";
+    throw new ApiError(409, "already_subscribed", `You already have a plan through ${store}. Manage or cancel it there.`);
   }
   const price = await resolvePrice(stripe, plan, interval);
   const { customerId, trialUsed } = await ensureCustomer(stripe, u);

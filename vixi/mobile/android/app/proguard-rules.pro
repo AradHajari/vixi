@@ -24,3 +24,5 @@
 -keepclassmembers class com.getcapacitor.Bridge { *** getJSInjector(); }
 -keepclassmembers class com.getcapacitor.JSInjector { java.lang.String getScriptString(); }
 -keep class dev.tavix.vixi.VixiShellPlugin { *; }
+-keep class dev.tavix.vixi.ReminderGeofenceReceiver
+-keep class dev.tavix.vixi.ReminderBootReceiver

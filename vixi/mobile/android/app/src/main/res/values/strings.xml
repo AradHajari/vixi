@@ -5,4 +5,7 @@
     <string name="package_name">dev.tavix.vixi</string>
     <string name="custom_url_scheme">vixi</string>
     <string name="shortcut_settings">App settings</string>
+    <string name="shortcut_new_chat">New chat</string>
+    <string name="shortcut_scan">Scan a document</string>
+    <string name="channel_reminders">Location reminders</string>
 </resources>

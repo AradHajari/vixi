@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AppShell, Section } from "@/components/shells";
-import { getInstanceForUser, planForUser } from "@/lib/instances";
+import { currentEntitlement, getInstanceForUser, planForUser } from "@/lib/instances";
 import { PLANS } from "@/lib/plans";
 import { requireSession } from "@/lib/session";
 import { DangerZone, KeepAwake, PasskeysCard, PasswordForm, ProfileForm, SessionsCard } from "./sections";
@@ -10,7 +10,13 @@ export const dynamic = "force-dynamic";
 
 export default async function AccountPage() {
   const session = await requireSession("/account");
-  const [plan, inst] = await Promise.all([planForUser(session.user.id), getInstanceForUser(session.user.id)]);
+  const [plan, ent, inst] = await Promise.all([
+    planForUser(session.user.id),
+    currentEntitlement(session.user.id),
+    getInstanceForUser(session.user.id),
+  ]);
+  // Only the store can cancel a store subscription; deleting the account does not stop it.
+  const storeName = ent.billedBy === "apple" ? "the App Store" : ent.billedBy === "google" ? "Google Play" : null;
   return (
     <AppShell active="/account">
       <h1 className="display text-[40px] mb-10">Account</h1>
@@ -39,7 +45,14 @@ export default async function AccountPage() {
           Download account data
         </a>
       </Section>
-      <Section title="Delete account" description="This deletes your account, your Vixi and everything it stored, and cancels your plan. It can't be undone.">
+      <Section
+        title="Delete account"
+        description={
+          storeName
+            ? `This deletes your account, your Vixi and everything it stored. It can't be undone. Your plan is billed through ${storeName}: cancel it there first, or it keeps renewing.`
+            : "This deletes your account, your Vixi and everything it stored, and cancels your plan. It can't be undone."
+        }
+      >
         <DangerZone />
       </Section>
     </AppShell>

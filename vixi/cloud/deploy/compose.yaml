@@ -115,6 +115,12 @@ services:
       APNS_PRIVATE_KEY: ${APNS_PRIVATE_KEY:-}
       APNS_ENVIRONMENT: ${APNS_ENVIRONMENT:-production}
       FCM_SERVICE_ACCOUNT_JSON: ${FCM_SERVICE_ACCOUNT_JSON:-}
+      VIXI_IAP_APPLE: ${VIXI_IAP_APPLE:-}
+      APPLE_BUNDLE_ID: ${APPLE_BUNDLE_ID:-dev.tavix.vixi}
+      VIXI_IAP_GOOGLE: ${VIXI_IAP_GOOGLE:-}
+      GOOGLE_PLAY_PACKAGE_NAME: ${GOOGLE_PLAY_PACKAGE_NAME:-dev.tavix.vixi}
+      GOOGLE_PLAY_SERVICE_ACCOUNT_JSON: ${GOOGLE_PLAY_SERVICE_ACCOUNT_JSON:-}
+      GOOGLE_PLAY_RTDN_AUDIENCE: ${GOOGLE_PLAY_RTDN_AUDIENCE:-}
       # Admin console (/admin): exact emails; the provisioner's ops API is internal (no port, no labels).
       VIXI_ADMIN_EMAILS: ${VIXI_ADMIN_EMAILS:-}
       VIXI_OPS_URL: http://provisioner:8090

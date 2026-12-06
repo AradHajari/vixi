@@ -7,6 +7,7 @@ import {
   jsonb,
   pgEnum,
   pgTable,
+  primaryKey,
   text,
   timestamp,
   uniqueIndex,
@@ -117,7 +118,76 @@ export const stripeEvent = pgTable("stripe_event", {
   receivedAt: timestamp("received_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
-export const pushPlatform = pgEnum("push_platform", ["ios", "android", "web"]);
+/**
+ * The stable id a user's store purchases carry: StoreKit's `appAccountToken` and Play's
+ * `obfuscatedAccountId`. Created on first use and never changed.
+ */
+export const storeAccount = pgTable("store_account", {
+  userId: text("user_id")
+    .primaryKey()
+    .references(() => user.id, { onDelete: "cascade" }),
+  accountToken: uuid("account_token").notNull().unique().defaultRandom(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/**
+ * One row per App Store subscription (keyed by its original transaction id) or Google Play
+ * purchase token, kept after it ends. Written only from verified store state (src/lib/store).
+ * `status` uses Stripe's words for the entitled states (active, trialing, past_due) so
+ * ENTITLED_STATUSES applies; entitlement also ends at `expires_at` even if a notification is lost.
+ */
+export const storeSubscription = pgTable(
+  "store_subscription",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    store: text("store").$type<"apple" | "google">().notNull(),
+    /** Apple: originalTransactionId. Google: the purchase token (needed to re-query the Play API). */
+    storeId: text("store_id").notNull(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    productId: text("product_id").notNull(),
+    plan: text("plan").notNull(),
+    interval: text("interval").notNull(),
+    status: text("status").notNull(),
+    /** When the entitlement ends: the period end, or the grace period end while `past_due`. */
+    expiresAt: timestamp("expires_at", { withTimezone: true }),
+    autoRenew: boolean("auto_renew").notNull().default(false),
+    /** "Production" or "Sandbox" (App Store sandbox and TestFlight, Play test purchases). */
+    environment: text("environment").notNull(),
+    /** Apple: the latest transaction id applied. Google: the latest order id. */
+    latestTransactionId: text("latest_transaction_id"),
+    /** Apple: purchase date of the latest transaction applied (older transactions are ignored). */
+    purchasedAt: timestamp("purchased_at", { withTimezone: true }),
+    /** Time (ms) of the snapshot last applied: Apple's signedDate, or when the Play API was read. */
+    stateAt: bigint("state_at", { mode: "number" }).notNull().default(0),
+    /** Google: the purchase token that replaced this one (upgrade, downgrade or resubscribe). */
+    supersededBy: text("superseded_by"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (t) => [
+    uniqueIndex("store_subscription_store_id_uq").on(t.store, t.storeId),
+    index("store_subscription_user_idx").on(t.userId),
+  ],
+);
+
+/** Store notification dedupe: Apple's notificationUUID or the Pub/Sub messageId, processed once. */
+export const storeNotification = pgTable(
+  "store_notification",
+  {
+    store: text("store").notNull(),
+    id: text("id").notNull(),
+    type: text("type").notNull(),
+    receivedAt: timestamp("received_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.store, t.id] })],
+);
+
+export const pushPlatform =pgEnum("push_platform", ["ios", "android", "web"]);
 
 export const pushDevice = pgTable(
   "push_device",

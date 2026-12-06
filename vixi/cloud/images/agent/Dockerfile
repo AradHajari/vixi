@@ -19,7 +19,8 @@ LABEL org.opencontainers.image.title="Vixi agent" \
 
 USER root
 COPY --chown=root:root vixi/plugins/vixi_cloud/__init__.py vixi/plugins/vixi_cloud/auth.py \
-     vixi/plugins/vixi_cloud/push.py vixi/plugins/vixi_cloud/plugin.yaml /opt/vixi/plugins/vixi-cloud/
+     vixi/plugins/vixi_cloud/push.py vixi/plugins/vixi_cloud/reminders.py \
+     vixi/plugins/vixi_cloud/plugin.yaml /opt/vixi/plugins/vixi-cloud/
 # The owner's computer relay (vixi/relay; the base image's `COPY . .` has it too, this keeps the agent
 # image's copy in step with its plugins), its WebSocket route (dashboard/relay_api.py) and the
 # computer-use provider.

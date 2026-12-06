@@ -1,5 +1,6 @@
 import { URL_SCHEME, type VixiEnv } from '../config/env'
 import { classifyUrl, isAllowedInApp } from './allowlist'
+import { parseReminder, type ReminderRequest } from './reminder'
 
 /**
  * Everything that can ask the app to go somewhere: custom-scheme links, universal / app links,
@@ -8,8 +9,14 @@ import { classifyUrl, isAllowedInApp } from './allowlist'
  *
  * Supported links (vixi/CONTRACT.md "Deep links"):
  *   vixi://open?url=<https agent or app url>      open that page
- *   vixi://share?text=..&url=..&title=..          start a chat with shared content (iOS Shortcuts,
- *                                                 other apps; Android uses the share intent)
+ *   vixi://share?text=..&url=..&title=..          start a new chat with shared content (Shortcuts,
+ *                                                 other apps). The iOS share extension and Android's
+ *                                                 share intent hand over files natively; their
+ *                                                 `vixi://share?inbox=<id>` only wakes the app.
+ *   vixi://new                                    a new chat
+ *   vixi://ask?text=..                            a new chat that sends `text` (Siri "Ask Vixi")
+ *   vixi://scan                                   scan a document into a new chat
+ *   vixi://remind?title=..&place=..|lat=..&lon=.. confirm a location reminder (from the agent)
  *   vixi://settings                               the app's own settings screen
  *   vixi://auth/callback?...                      OIDC redirect, consumed by the sign-in flow
  *   https://app.tavix.dev/open/<path>?<query>     open <path> on the user's agent
@@ -20,14 +27,19 @@ export type Route =
   | { kind: 'open'; url: string }
   | { kind: 'agentPath'; path: string }
   | { kind: 'share'; share: SharePayload }
+  | { kind: 'scan' }
+  | { kind: 'remind'; reminder: ReminderRequest }
   | { kind: 'settings' }
   | { kind: 'authCallback'; url: string }
 
+/** Content for a new chat. Every share opens a new chat; an empty one just opens it. */
 export interface SharePayload {
   text?: string
   url?: string
   title?: string
   files?: SharedFile[]
+  /** Send the message right away instead of leaving it in the composer for review. */
+  send?: boolean
 }
 
 export interface SharedFile {
@@ -85,6 +97,18 @@ export function parseDeepLink(input: string, env: VixiEnv): Route | null {
         if (title) share.title = title
         if (link && /^https?:\/\//i.test(link)) share.url = link
         return share.text || share.url ? { kind: 'share', share } : null
+      }
+      case 'new':
+        return { kind: 'share', share: {} }
+      case 'ask': {
+        const text = clean(url.searchParams.get('text'))
+        return text ? { kind: 'share', share: { text, send: true } } : { kind: 'share', share: {} }
+      }
+      case 'scan':
+        return { kind: 'scan' }
+      case 'remind': {
+        const reminder = parseReminder(url.searchParams)
+        return reminder ? { kind: 'remind', reminder } : null
       }
       case 'settings':
         return { kind: 'settings' }

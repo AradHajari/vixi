@@ -7,17 +7,21 @@ import { PushNotifications } from '@capacitor/push-notifications'
 import { SplashScreen } from '@capacitor/splash-screen'
 import { StatusBar, Style } from '@capacitor/status-bar'
 import { BUILD, ENV } from './config/build'
-import { appOrigin } from './config/env'
+import { appOrigin, SITE_ORIGIN } from './config/env'
 import { INITIAL, effectFor, transition, type Event, type State } from './core/agent-state'
 import { isAllowedInApp } from './core/allowlist'
 import { parseDeepLink, resolveRouteUrl, routeFromPush, type Route } from './core/deeplink'
 import { AuthError } from './core/oidc'
+import type { StoredReminder } from './core/reminder'
+import { planView, type StoreName, type StoreProduct, type StoreState } from './core/store'
 import { VixiShell } from './native/vixi-shell'
 import { VixiApi } from './services/api'
 import { Auth, SessionExpired, SignInCancelled } from './services/auth'
 import { NetworkError } from './services/http'
 import { biometricInfo, verifyUser } from './services/lock'
 import { pushPermission, requestPushPermission, syncPushRegistration, unregisterPush } from './services/push'
+import { addReminder, scanIntoNewChat } from './services/routes'
+import { buy, restore, syncPendingPurchases } from './services/store'
 import { loadSettings, resetAccountSettings, updateSettings } from './services/settings'
 import { render, type Actions, type SettingsView, type View } from './ui/screens'
 import { isDark, paperColor } from './ui/theme'
@@ -44,6 +48,12 @@ export class Bootstrap {
   private unlockFailed = false
   private splashHidden = false
   private lockLabel = 'Face ID'
+  // Plan section of the settings screen.
+  private storeState: StoreState | null = null
+  private storeDevice: StoreName | null = null
+  private storeProducts: StoreProduct[] = []
+  private planBusy = false
+  private planMessage: SettingsView['planMessage'] = null
 
   constructor(private readonly root: HTMLElement) {}
 
@@ -62,6 +72,9 @@ export class Bootstrap {
     void Network.addListener('networkStatusChange', (s) => this.dispatch({ type: s.connected ? 'NETWORK_UP' : 'NETWORK_DOWN' }))
     void Browser.addListener('browserFinished', () => {
       if (this.state.name === 'noAgent') this.dispatch({ type: 'RETRY' })
+    })
+    void VixiShell.addListener('storePurchase', () => {
+      if (this.auth.signedIn) void syncPendingPurchases(this.api).then(() => this.refreshPlan())
     })
 
     const params = new URLSearchParams(location.search)
@@ -208,6 +221,9 @@ export class Bootstrap {
       return
     }
     await syncPushRegistration(this.api)
+    // Purchases the server has not confirmed yet (a renewal, an interrupted purchase). Usually
+    // there are none and this returns at once; never hold the app up for long.
+    await Promise.race([syncPendingPurchases(this.api), new Promise((r) => setTimeout(r, 4000))])
     const target = (this.pendingRoute && resolveRouteUrl(this.pendingRoute, agentUrl)) ?? agentUrl
     const handoff = await this.api.webSession(target)
     await Preferences.remove({ key: LOAD_ERRORS_KEY })
@@ -242,6 +258,15 @@ export class Bootstrap {
       await VixiShell.setPendingShare({ share: route.share })
       return
     }
+    if (route.kind === 'scan') {
+      await scanIntoNewChat()
+      return
+    }
+    if (route.kind === 'remind') {
+      await addReminder(route.reminder)
+      if (this.overlay?.kind === 'settings') await this.refreshSettings()
+      return
+    }
     this.pendingRoute = route
   }
 
@@ -259,7 +284,14 @@ export class Bootstrap {
   }
 
   private async settingsView(): Promise<SettingsView> {
-    const [settings, permission, bio] = await Promise.all([loadSettings(), pushPermission(), biometricInfo()])
+    const [settings, permission, bio, reminders] = await Promise.all([
+      loadSettings(),
+      pushPermission(),
+      biometricInfo(),
+      VixiShell.listLocationReminders()
+        .then((r) => r.reminders)
+        .catch((): StoredReminder[] => []),
+    ])
     return {
       email: settings.email,
       pushEnabled: permission === 'granted' && !!settings.pushDeviceId,
@@ -270,16 +302,69 @@ export class Bootstrap {
       lockLabel: bio.available ? bio.label : 'Face ID or fingerprint',
       version: BUILD.version,
       envLabel: ENV.name === 'production' ? null : `${ENV.name} · ${appOrigin(ENV)}`,
+      plan: this.storeState ? planView(this.storeState, this.storeDevice, this.storeProducts) : null,
+      store: this.storeDevice,
+      planBusy: this.planBusy,
+      planMessage: this.planMessage,
+      reminders,
     }
   }
 
   private async openSettings(): Promise<void> {
+    this.planMessage = null
     this.overlay = { kind: 'settings', view: await this.settingsView() }
     this.render()
+    void this.refreshPlan()
   }
 
+  /** Load the plan section: the server's view, then this store's localised products. */
+  private async refreshPlan(): Promise<void> {
+    if (!this.auth.signedIn || this.overlay?.kind !== 'settings') return
+    try {
+      const [state, device] = await Promise.all([
+        this.api.store(),
+        VixiShell.storeAvailable()
+          .then((r) => r.store)
+          .catch(() => null),
+      ])
+      this.storeState = state
+      this.storeDevice = device
+      if (state && device && state[device] && state.billedBy === 'none') {
+        const ids = state.products.map((p) => p.id)
+        this.storeProducts = await VixiShell.storeProducts({ ids })
+          .then((r) => r.products)
+          .catch((): StoreProduct[] => [])
+      } else {
+        this.storeProducts = []
+      }
+    } catch {
+      // Offline or the server is busy: keep what we had; the section is hidden without it.
+    }
+    await this.refreshSettings()
+  }
+
+  private async planAction(work: () => Promise<SettingsView['planMessage']>): Promise<void> {
+    if (this.planBusy) return
+    this.planBusy = true
+    this.planMessage = null
+    await this.refreshSettings()
+    try {
+      this.planMessage = await work()
+    } catch (e) {
+      this.planMessage = { kind: 'error', text: e instanceof Error ? e.message : String(e) }
+    }
+    this.planBusy = false
+    await this.refreshPlan()
+  }
+
+  /** Redraw the open settings screen. It must not load the plan again: refreshPlan ends here. */
   private async refreshSettings(): Promise<void> {
-    if (this.overlay?.kind === 'settings') await this.openSettings()
+    const open = (): boolean => this.overlay?.kind === 'settings'
+    if (!open()) return
+    const view = await this.settingsView()
+    if (!open()) return // closed while loading
+    this.overlay = { kind: 'settings', view }
+    this.render()
   }
 
   private readonly actions: Actions = {
@@ -288,7 +373,38 @@ export class Bootstrap {
       this.dispatch({ type: 'SIGN_IN' })
     },
     retry: () => this.dispatch({ type: 'RETRY' }),
-    openAccount: () => void Browser.open({ url: `${appOrigin(ENV)}/account`, presentationStyle: 'popover' }),
+    // `client=vixi-app` tells the accounts pages they are inside the app, so they offer no
+    // purchase outside the app store (vixi/CONTRACT.md "In-app purchases").
+    openAccount: () => void Browser.open({ url: `${appOrigin(ENV)}/account?client=vixi-app`, presentationStyle: 'popover' }),
+    openPlans: () => void this.openSettings(),
+    buyPlan: (productId) =>
+      void this.planAction(async () => {
+        const token = this.storeState?.accountToken
+        if (!token) return { kind: 'error', text: 'Plans are not available right now.' }
+        const outcome = await buy(this.api, productId, token)
+        switch (outcome.kind) {
+          case 'done':
+            return { kind: 'info', text: 'Thank you. Your plan is active, and Vixi picks up the change in a moment.' }
+          case 'pending':
+            return { kind: 'info', text: 'Your purchase is waiting for approval. Vixi applies it as soon as it goes through.' }
+          case 'cancelled':
+            return null
+          case 'failed':
+            return { kind: 'error', text: outcome.message }
+        }
+      }),
+    restorePurchases: () =>
+      void this.planAction(async () => {
+        const { restored } = await restore(this.api)
+        return { kind: 'info', text: restored ? 'Your purchases are restored.' : 'There was nothing to restore.' }
+      }),
+    manageSubscription: () => void VixiShell.storeManage().catch(() => undefined),
+    openLegal: (page) => void Browser.open({ url: `${SITE_ORIGIN}/${page}`, presentationStyle: 'popover' }),
+    removeReminder: (id) =>
+      void (async () => {
+        await VixiShell.removeLocationReminder({ id }).catch(() => undefined)
+        await this.refreshSettings()
+      })(),
     signOut: () => void this.signOut(),
     unlock: () => void this.unlock(),
     enablePush: () =>

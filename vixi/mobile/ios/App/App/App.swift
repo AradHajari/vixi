@@ -18,6 +18,12 @@ struct CapacitorApp: App {
                 CapacitorView()
             }
             .onOpenURL { url in
+                // The share extension's vixi://share?inbox=… : read the inbox now, for when Vixi
+                // was already active (iPad split view) and didBecomeActive does not come.
+                if url.scheme == "vixi", url.host == "share",
+                   URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.contains(where: { $0.name == "inbox" }) == true {
+                    NotificationCenter.default.post(name: ShareInbox.arrived, object: nil)
+                }
                 SceneDelegateProxy.shared.handle(openURL: url)
             }
             .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in

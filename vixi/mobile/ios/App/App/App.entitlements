@@ -12,5 +12,10 @@
 		<string>applinks:app.tavix.dev</string>
 		<string>applinks:staging-app.tavix.dev</string>
 	</array>
+	<!-- The share extension hands shared content over through this group (ShareInbox.swift). -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.dev.tavix.vixi</string>
+	</array>
 </dict>
 </plist>

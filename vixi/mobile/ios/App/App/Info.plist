@@ -55,6 +55,8 @@
 	<string>Vixi uses the camera when you take a photo to send in a chat or start a video call with Vixi.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Vixi uses Face ID to unlock the app and to confirm actions you approve.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Vixi uses your location only on this iPhone, to remind you when you arrive at or leave a place you set a reminder for. Your location is never sent anywhere.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Vixi uses the microphone when you talk to Vixi or dictate a message.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
@@ -68,6 +70,32 @@
 	</dict>
 	<key>UIApplicationShortcutItems</key>
 	<array>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>dev.tavix.vixi.new</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>New chat</string>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>square.and.pencil</string>
+			<key>UIApplicationShortcutItemUserInfo</key>
+			<dict>
+				<key>url</key>
+				<string>vixi://new</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>dev.tavix.vixi.scan</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Scan a document</string>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>doc.viewfinder</string>
+			<key>UIApplicationShortcutItemUserInfo</key>
+			<dict>
+				<key>url</key>
+				<string>vixi://scan</string>
+			</dict>
+		</dict>
 		<dict>
 			<key>UIApplicationShortcutItemType</key>
 			<string>dev.tavix.vixi.settings</string>

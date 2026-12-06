@@ -11,6 +11,8 @@ Registers, from ``register(ctx)``:
   ``VIXI_INSTANCE_TOKEN`` are set (``VIXI_PUBLIC_URL`` adds a link back to this Vixi):
 
   - tool ``vixi_notify`` (toolset ``vixi``) the agent calls to tell the owner something;
+  - tool ``vixi_location_reminder`` (``reminders``): a reminder the owner's phone shows on arriving
+    at or leaving a place, confirmed and kept on the phone;
   - hook ``on_human_input_request``: "Vixi needs your approval" / "Vixi has a question";
   - hook ``on_session_end``: "Vixi finished" after a completed turn.
 
@@ -37,6 +39,7 @@ from plugins.dashboard_auth._shared import register_provider
 
 from .auth import VixiOwnerOIDCProvider, settings_from_env
 from .push import BackgroundSender, PushClient, PushConfig, PushError
+from . import reminders
 
 logger = logging.getLogger(__name__)
 _TAG = "vixi-cloud"
@@ -199,6 +202,8 @@ def _register_push(ctx: Any) -> Optional[Notifier]:
     client = PushClient(config)
     notifier = Notifier(ctx, client, BackgroundSender(client))
     ctx.register_tool(name="vixi_notify", toolset="vixi", schema=NOTIFY_SCHEMA, handler=notifier.handle_notify)
+    ctx.register_tool(name="vixi_location_reminder", toolset="vixi", schema=reminders.SCHEMA,
+                      handler=reminders.ReminderTool(client).handle)
     ctx.register_hook("on_human_input_request", notifier.on_human_input_request)
     ctx.register_hook("on_session_end", notifier.on_session_end)
     logger.info("%s: push notifications on (%s)", _TAG, config.endpoint)

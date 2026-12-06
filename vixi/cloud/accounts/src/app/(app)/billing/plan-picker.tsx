@@ -33,11 +33,47 @@ export function PlanPicker(props: {
   trialAvailable: boolean;
   billing: boolean;
   checkout: "success" | "cancel" | null;
+  /** Shown inside the Vixi apps: no checkout, portal or purchase link (store rules). */
+  inApp: boolean;
+  /** The plan is billed by the App Store or Google Play and is managed there. */
+  store: "apple" | "google" | null;
 }) {
   const [interval, setInterval] = useState<BillingInterval>("month");
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const paid = props.current !== "free";
+  const storeName = props.store === "apple" ? "the App Store" : props.store === "google" ? "Google Play" : null;
+  // Stripe actions only on the web, and only for a plan Stripe bills (or no plan yet).
+  const stripeActions = !props.inApp && !props.store;
+
+  const summary = (
+    <p className="muted text-[15px]">
+      {props.status === "trialing" && props.trialEnd
+        ? `Free trial until ${date(props.trialEnd)}.`
+        : props.cancelAtPeriodEnd && props.renews
+          ? `Ends ${date(props.renews)}. You'll move to Free then.`
+          : props.status === "past_due"
+            ? storeName
+              ? `Your last payment didn't go through. Update your payment method in ${storeName} to keep your plan.`
+              : "Your last payment didn't go through. Update your card to keep your plan."
+            : props.renews
+              ? `Renews ${date(props.renews)}.`
+              : null}
+    </p>
+  );
+
+  if (props.inApp) {
+    return (
+      <div className="grid gap-8">
+        <div className="card">
+          <p className="font-medium text-[17px]">You&apos;re on {props.plans.find((p) => p.id === props.current)?.name}</p>
+          {paid ? summary : null}
+          {storeName ? <p className="muted text-[15px]">Billed through {storeName}. Manage it there.</p> : null}
+        </div>
+        {paid ? null : <p className="muted text-[15px] text-center">Plans are available in the Vixi app&apos;s settings.</p>}
+      </div>
+    );
+  }
 
   const go = async (key: string, fn: () => Promise<string>) => {
     setBusy(key);
@@ -54,27 +90,20 @@ export function PlanPicker(props: {
     <div className="grid gap-8">
       {props.checkout === "success" ? <Notice kind="success">Thanks! Your plan is active. Vixi picks up the change in a moment.</Notice> : null}
       {error ? <Notice kind="error">{error}</Notice> : null}
-      {!props.billing ? <Notice>Paid plans aren&apos;t available on this server yet.</Notice> : null}
+      {!props.billing && stripeActions ? <Notice>Paid plans aren&apos;t available on this server yet.</Notice> : null}
 
       {paid ? (
         <div className="card flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="font-medium text-[17px]">You&apos;re on {props.plans.find((p) => p.id === props.current)?.name}</p>
-            <p className="muted text-[15px]">
-              {props.status === "trialing" && props.trialEnd
-                ? `Free trial until ${date(props.trialEnd)}.`
-                : props.cancelAtPeriodEnd && props.renews
-                  ? `Ends ${date(props.renews)}. You'll move to Free then.`
-                  : props.status === "past_due"
-                    ? "Your last payment didn't go through. Update your card to keep your plan."
-                    : props.renews
-                      ? `Renews ${date(props.renews)}.`
-                      : null}
-            </p>
+            {summary}
+            {storeName ? <p className="muted text-[15px]">Billed through {storeName}. Manage it there.</p> : null}
           </div>
-          <button type="button" className="btn btn-secondary" disabled={busy !== null} onClick={() => void go("portal", () => post("/api/billing/portal"))}>
-            {busy === "portal" ? <Spinner /> : null} Manage billing
-          </button>
+          {stripeActions ? (
+            <button type="button" className="btn btn-secondary" disabled={busy !== null} onClick={() => void go("portal", () => post("/api/billing/portal"))}>
+              {busy === "portal" ? <Spinner /> : null} Manage billing
+            </button>
+          ) : null}
         </div>
       ) : null}
 
@@ -127,7 +156,7 @@ export function PlanPicker(props: {
                   <p className="btn btn-ghost btn-block pointer-events-none" aria-disabled="true">
                     Your plan
                   </p>
-                ) : p.id === "free" ? (
+                ) : !stripeActions ? null : p.id === "free" ? (
                   paid ? (
                     <button type="button" className="btn btn-secondary btn-block" disabled={busy !== null} onClick={() => void go("portal", () => post("/api/billing/portal"))}>
                       Switch to Free

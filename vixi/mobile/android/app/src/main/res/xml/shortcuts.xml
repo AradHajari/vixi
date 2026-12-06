@@ -1,5 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher long-press shortcuts. Each opens a vixi:// link (vixi/CONTRACT.md "Deep links"). -->
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="new_chat"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_new_chat">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="vixi://new"
+            android:targetPackage="dev.tavix.vixi"
+            android:targetClass="dev.tavix.vixi.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="scan"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_scan">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="vixi://scan"
+            android:targetPackage="dev.tavix.vixi"
+            android:targetClass="dev.tavix.vixi.MainActivity" />
+    </shortcut>
     <shortcut
         android:shortcutId="settings"
         android:enabled="true"

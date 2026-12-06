@@ -1,10 +1,24 @@
 import type { SharePayload, SharedFile } from '../core/deeplink'
 
 /**
- * Put shared content into the upstream web app's chat composer. The composer has no public API,
- * so this uses what a user could do: paste text, drop files. It targets the composer's stable
+ * Put shared content into a new chat in the upstream web app's composer. The composer has no
+ * public API, so this uses what a user could do: open a new chat (the app's hash route `#/`),
+ * paste text, drop files and, for "Ask Vixi", press Enter. It targets the composer's stable
  * `data-slot` and falls back to the first large text box.
  */
+
+/** The web app's new-chat route (HashRouter; NEW_CHAT_ROUTE in apps/desktop/src/app/routes.ts). */
+export const NEW_CHAT_HASH = '#/'
+
+const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
+
+/** Go to a new chat unless already there, and let the app render it. */
+export async function openNewChat(loc: Location = location): Promise<void> {
+  if (loc.hash === NEW_CHAT_HASH || loc.hash === '' || loc.hash === '#') return
+  loc.hash = NEW_CHAT_HASH
+  await nextFrame()
+  await nextFrame()
+}
 
 const COMPOSER_SELECTORS = [
   "[data-slot='composer-rich-input']",
@@ -83,12 +97,25 @@ function dropFiles(el: HTMLElement, files: File[]): void {
   }
 }
 
+function pressEnter(el: HTMLElement): void {
+  for (const type of ['keydown', 'keyup']) {
+    el.dispatchEvent(new KeyboardEvent(type, { key: 'Enter', code: 'Enter', bubbles: true, cancelable: true }))
+  }
+}
+
 export async function putInComposer(share: SharePayload): Promise<boolean> {
+  await openNewChat()
   const el = await waitForComposer()
   if (!el) return false
   const text = shareText(share)
   if (text) insertText(el, text)
   if (share.files?.length) dropFiles(el, share.files.map(toFile))
   el.focus()
+  if (share.send && text && !share.files?.length) {
+    // Let the editor take the pasted text before sending it.
+    await nextFrame()
+    await nextFrame()
+    pressEnter(el)
+  }
   return true
 }
