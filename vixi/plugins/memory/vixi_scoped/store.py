@@ -126,10 +126,8 @@ def entry_hash(text: str) -> str:
 
 def threat_error(text: str) -> Optional[str]:
     """Upstream's strict scan (the one MEMORY.md writes use); None when clean."""
-    try:
-        from approval.threat_patterns import first_threat_message
-    except Exception:  # pragma: no cover - upstream always ships it
-        return None
+    from approval.threat_patterns import first_threat_message  # upstream always ships it; never skip the scan
+
     return first_threat_message(text, scope="strict")
 
 
