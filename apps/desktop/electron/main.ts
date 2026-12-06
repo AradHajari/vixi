@@ -642,7 +642,6 @@ import {
 import { heldWaitMessage, holdTicker } from './update-marker-gate'
 import { updateConnectionsBeforeLocal } from './update-order'
 import {
-  resolveUpdaterMechanism,
   type UpdaterApplyResultWire,
   type UpdaterStatusWire,
   type UpdaterStrategy
@@ -663,6 +662,7 @@ import type { SourceUpdate } from './updater/checkout-source'
 import type { ElectronUpdaterClientDeps } from './updater/electron-updater-client'
 import { ExternalStrategy } from './updater/external'
 import { readUpdatesFeedBaseFromConfig, resolveFeedBaseUrl } from './updater/feed-config'
+import { resolveInstalledUpdaterMechanism } from './updater/nsis-mechanism'
 import { UpdateOperation } from './updater/operation'
 import { createDesktopPrestageController, registerPrestageIpc } from './updater/prestage-controller'
 import {
@@ -3436,11 +3436,8 @@ function resolvePackagedUpdateStrategy(): Promise<UpdaterStrategy | null> {
 }
 
 async function createPackagedUpdateStrategy(): Promise<UpdaterStrategy | null> {
-  const mechanism = resolveUpdaterMechanism({
-    platform: process.platform,
-    updateMechanism: INSTALL_STAMP?.updateMechanism,
-    source: INSTALL_STAMP?.source
-  })
+  // Vixi: resolveUpdaterMechanism, except that an NSIS install updates through electron-updater.
+  const mechanism = resolveInstalledUpdaterMechanism(INSTALL_STAMP)
 
   if (mechanism === 'windows-handoff' || mechanism === 'posix-handoff') {
     return null

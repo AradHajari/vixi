@@ -83,6 +83,13 @@ const feedChannel = channel === 'canary' || channel === 'light-canary' ? 'canary
 const macFeed = channelRequest ? null : feedContract.darwinFeed(feedChannel, light)
 const publicUrl = feedContract.feedBaseUrl(process.env.CLOUDFLARE_R2_PUBLIC_URL)
 const linuxFeed = channelRequest || light ? null : feedContract.linuxFeed(feedChannel, 'x64')
+// Vixi: there is no R2 bucket. A tagged release build (no R2 URL) bakes the feed of this repo's
+// latest GitHub release into app-update.yml, and electron-builder writes the stable-*.yml the
+// release carries beside its zip/AppImage/exe (vixi/UPSTREAM-EDITS.md "Desktop updates").
+// Without app-update.yml electron-updater cannot even place its download cache (0.23.6/0.23.7).
+const vixiReleaseFeed = !publicUrl && releaseBuild && channel && !channelRequest && !store && !light
+  ? `https://github.com/${owner}/${repo}/releases/latest/download`
+  : undefined
 const autoUpdateFeed = sideloadAutoUpdateFeed({
   tag: process.env.HERMES_PAYLOAD_TAG,
   store,
@@ -195,6 +202,8 @@ module.exports = {
       ? [{ provider: 'generic', url: `${channelRequest.publicBase}/releases/channel-builds/${channelRequest.buildId}/darwin/`, channel: 'latest' }]
       : publicUrl && channel && macFeed
       ? [{ provider: 'generic', url: `${publicUrl}/${macFeed.directory}/`, channel: macFeed.channel }]
+      : vixiReleaseFeed && macFeed
+      ? [{ provider: 'generic', url: vixiReleaseFeed, channel: macFeed.channel, useMultipleRangeRequest: false }]
       : null,
     category: 'public.app-category.developer-tools',
     extendInfo: {
@@ -282,6 +291,11 @@ module.exports = {
     ],
     ...windowsSigning()
   },
+  // Vixi: the NSIS installer (vixi/desktop/windows/nsis.mjs) writes stable.yml for the same feed;
+  // the installed app's NsisUpdater reads it (electron/updater/nsis-client.ts).
+  ...(vixiReleaseFeed
+    ? { nsis: { publish: [{ provider: 'generic', url: vixiReleaseFeed, channel: feedChannel, useMultipleRangeRequest: false }] } }
+    : {}),
   msix: {
     // A store build uses the Partner Center packaging identity (the Store
     // re-signs + rewrites the publisher on submission); everything else uses
@@ -337,6 +351,8 @@ module.exports = {
             useMultipleRangeRequest: false
           }
         ]
+      : vixiReleaseFeed && linuxFeed
+      ? [{ provider: 'generic', url: vixiReleaseFeed, channel: linuxFeed.channel, useMultipleRangeRequest: false }]
       : null
   }
 }

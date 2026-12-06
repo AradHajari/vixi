@@ -1,0 +1,271 @@
+# Vixi: prove an installed desktop app updates itself to a released version (vixi/UPSTREAM-EDITS.md
+# "Desktop updates").
+#
+# Installs the <from> build (a Windows NSIS installer / Linux AppImage this repository's build
+# workflows uploaded as a run artifact), starts it with a fresh HERMES_HOME, and drives the in-app
+# update exactly as Settings > About > "Update now" does (vixi/desktop/update-test/cdp-update.mjs over
+# the renderer's DevTools port). The target is the <to> release's own installer, served either from
+# the release itself (feed: github, the app's baked feed, once the release carries stable*.yml) or
+# from a loopback feed built from that release asset (feed: local: vixi/desktop/update-test/feed.py
+# writes the same stable*.yml electron-builder writes). Passes when <to> is installed in place and
+# running again.
+#
+# 0.23.6 and 0.23.7 as released cannot do this: they were built without app-update.yml (no update
+# feed), and the Windows build ran upstream's MSIX App Installer owner. A <from> build must contain
+# the fix: by default the newest vixi-<from>-<target> build artifact from a branch other than main
+# (a vixi-windows.yml / vixi-linux.yml run on that branch builds <from> from its commit).
+name: Vixi update test
+
+on:
+  workflow_dispatch:
+    inputs:
+      from:
+        description: Version of the installed build (its artifact name vixi-<from>-<target>)
+        default: 0.23.6
+        type: string
+      to:
+        description: Released version to update to (release v<to>)
+        default: 0.23.7
+        type: string
+      from_run:
+        description: 'Run id holding the <from> artifacts (default: newest from the build branches)'
+        default: ''
+        type: string
+      feed:
+        description: local (loopback feed of the release asset) or github (the baked release feed)
+        default: local
+        type: choice
+        options: [local, github]
+  push:
+    branches: [vixi/update-test]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: vixi-update-test-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FROM: ${{ inputs.from || '0.23.6' }}
+  TO: ${{ inputs.to || '0.23.7' }}
+  FROM_RUN: ${{ inputs.from_run || '' }}
+  FEED: ${{ inputs.feed || 'local' }}
+  # The public repository holds the releases; a private mirror runs the same test against them.
+  RELEASE_REPO: AradHajari/vixi
+
+jobs:
+  windows:
+    name: Windows NSIS ${{ inputs.from || '0.23.6' }} -> ${{ inputs.to || '0.23.7' }}
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Find the installed build
+        id: from
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run="$FROM_RUN"
+          if [ -z "$run" ]; then
+            run=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=vixi-$FROM-win32-x64&per_page=100" \
+              --jq '[.artifacts[] | select(.expired | not) | select(.workflow_run.head_branch != "main")][0].workflow_run.id')
+          fi
+          test -n "$run" && test "$run" != null
+          echo "run-id=$run" >> "$GITHUB_OUTPUT"
+          echo "from run $run"
+
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: vixi-${{ env.FROM }}-win32-x64
+          run-id: ${{ steps.from.outputs.run-id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/from
+
+      - name: Build the feed of the target release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          feed="$RUNNER_TEMP/feed"
+          mkdir -p "$feed"
+          gh release download "v$TO" --repo "$RELEASE_REPO" --pattern "Vixi-$TO-win-x64.exe" --dir "$feed"
+          python -I vixi/desktop/update-test/feed.py "$feed/Vixi-$TO-win-x64.exe" "$TO" "$feed/stable.yml"
+
+      - name: Install, update in the app, check the result
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $out = "$env:RUNNER_TEMP\evidence"; New-Item -ItemType Directory -Force $out | Out-Null
+          $server = Start-Process python -ArgumentList '-m', 'http.server', '8777', '--bind', '127.0.0.1', '--directory', "$env:RUNNER_TEMP\feed" `
+            -RedirectStandardError "$out\feed-server.log" -PassThru -WindowStyle Hidden
+          function Get-Entry { @(Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue |
+            Where-Object { $_.PSObject.Properties['DisplayName'] -and $_.DisplayName -like 'Vixi*' }) }
+
+          $sw = [Diagnostics.Stopwatch]::StartNew()
+          $p = Start-Process "$env:RUNNER_TEMP\from\Vixi-$env:FROM-win-x64.exe" -ArgumentList '/S' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "installer exited $($p.ExitCode)" }
+          $entry = (Get-Entry)[0]
+          if ($entry.UninstallString -notmatch '^"([^"]+)"') { throw "unexpected UninstallString $($entry.UninstallString)" }
+          $root = Split-Path -Parent $Matches[1]
+          Write-Host "installed $($entry.DisplayName) ($($entry.DisplayVersion)) at $root in $([int]$sw.Elapsed.TotalSeconds)s"
+          if ($entry.DisplayVersion -ne $env:FROM) { throw "installed $($entry.DisplayVersion), expected $env:FROM" }
+
+          $yml = Join-Path $root 'resources\app-update.yml'
+          if (-not (Test-Path $yml)) { throw "$yml is missing: this build cannot update itself" }
+          Get-Content $yml
+          if ($env:FEED -eq 'local') {
+            (Get-Content $yml) -replace '^url: .*', 'url: http://127.0.0.1:8777/' | Set-Content $yml -Encoding ascii
+          }
+
+          $env:HERMES_HOME = "$env:RUNNER_TEMP\home"
+          New-Item -ItemType Directory -Force $env:HERMES_HOME | Out-Null
+          $app = Start-Process (Join-Path $root 'Vixi.exe') -ArgumentList '--remote-debugging-port=9333' -PassThru
+          $handoff = Get-Date
+          node vixi/desktop/update-test/cdp-update.mjs --port 9333 --expect $env:TO 2>&1 | Tee-Object "$out\cdp-update.log"
+          if ($LASTEXITCODE -ne 0) { throw 'the in-app update did not start' }
+
+          # The installer runs silently, replaces the install in place and starts Vixi again (--force-run).
+          $deadline = (Get-Date).AddMinutes(30)
+          do {
+            Start-Sleep -Seconds 5
+            $entry = @(Get-Entry)[0]
+            $relaunched = @(Get-CimInstance Win32_Process -Filter "Name = 'Vixi.exe'" |
+              Where-Object { $_.ExecutablePath -eq (Join-Path $root 'Vixi.exe') -and $_.CreationDate -gt $handoff -and $_.ProcessId -ne $app.Id -and
+                $_.CommandLine -notmatch '--type=' })
+          } until (($entry.DisplayVersion -eq $env:TO -and $relaunched.Count) -or (Get-Date) -gt $deadline)
+          Write-Host "after: $($entry.DisplayName) ($($entry.DisplayVersion)), relaunched pids: $($relaunched.ProcessId -join ',') after $([int]((Get-Date) - $handoff).TotalSeconds)s"
+          if ($entry.DisplayVersion -ne $env:TO) { throw "still $($entry.DisplayVersion) after 30 minutes" }
+          if (-not $relaunched.Count) { throw 'Vixi did not start again after the update' }
+          Start-Sleep -Seconds 20
+          [ordered]@{ from = $env:FROM; to = $env:TO; feed = $env:FEED; root = $root; displayName = $entry.DisplayName
+            displayVersion = $entry.DisplayVersion; relaunchedPids = @($relaunched.ProcessId)
+            seconds = [int]((Get-Date) - $handoff).TotalSeconds } | ConvertTo-Json | Tee-Object "$out\result.json"
+          Stop-Process -Id $server.Id -Force -ErrorAction SilentlyContinue
+
+      - name: Collect evidence
+        if: always()
+        shell: powershell
+        run: |
+          $out = "$env:RUNNER_TEMP\evidence"; New-Item -ItemType Directory -Force $out | Out-Null
+          if (Test-Path "$env:RUNNER_TEMP\home\logs") { Copy-Item -Recurse -Force "$env:RUNNER_TEMP\home\logs" "$out\logs" }
+          $cache = "$env:LOCALAPPDATA\vixi-updater"
+          if (Test-Path $cache) { Get-ChildItem -Recurse $cache | Select-Object FullName, Length | Format-Table -AutoSize | Out-File "$out\updater-cache.txt" }
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: vixi-update-test-windows
+          path: ${{ runner.temp }}/evidence
+          if-no-files-found: warn
+          retention-days: 14
+
+  linux:
+    name: Linux AppImage ${{ inputs.from || '0.23.6' }} -> ${{ inputs.to || '0.23.7' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the desktop runtime
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libfuse2t64 libgtk-3-0 libnotify4 libnss3 libxss1 libxtst6 \
+            xdg-utils libatspi2.0-0 libdrm2 libgbm1 libasound2t64
+          # Chromium's namespace sandbox needs unprivileged user namespaces.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          df -h /
+
+      - name: Find the installed build
+        id: from
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run="$FROM_RUN"
+          if [ -z "$run" ]; then
+            run=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=vixi-$FROM-linux-x64&per_page=100" \
+              --jq '[.artifacts[] | select(.expired | not) | select(.workflow_run.head_branch != "main")][0].workflow_run.id')
+          fi
+          test -n "$run" && test "$run" != null
+          echo "run-id=$run" >> "$GITHUB_OUTPUT"
+          echo "from run $run"
+
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: vixi-${{ env.FROM }}-linux-x64
+          run-id: ${{ steps.from.outputs.run-id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/from
+
+      - name: Build the feed of the target release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          feed="$RUNNER_TEMP/feed/releases/linux/stable"
+          mkdir -p "$feed"
+          gh release download "v$TO" --repo "$RELEASE_REPO" --pattern "Vixi-$TO-linux-x86_64.AppImage" --dir "$feed"
+          python3 -I vixi/desktop/update-test/feed.py "$feed/Vixi-$TO-linux-x86_64.AppImage" "$TO" "$feed/stable-linux.yml"
+
+      - name: Install, update in the app, check the result
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/evidence"; mkdir -p "$out"
+          python3 -m http.server 8777 --bind 127.0.0.1 --directory "$RUNNER_TEMP/feed" > "$out/feed-server.log" 2>&1 &
+          # Its own X server: the app relaunches itself after the update and must find the display.
+          Xvfb :99 -screen 0 1280x800x24 > "$out/xvfb.log" 2>&1 &
+          export DISPLAY=:99
+
+          apps="$HOME/Applications"; mkdir -p "$apps"
+          old="$apps/Vixi-$FROM-linux-x86_64.AppImage"
+          new="$apps/Vixi-$TO-linux-x86_64.AppImage"
+          cp "$RUNNER_TEMP/from/Vixi-$FROM-linux-x86_64.AppImage" "$old"; chmod +x "$old"
+          export HERMES_HOME="$RUNNER_TEMP/home"; mkdir -p "$HERMES_HOME"
+          if [ "$FEED" = local ]; then
+            # The AppImage's app-update.yml is read-only; config.yaml's override replaces only its URL.
+            printf 'updates:\n  desktop_feed_base_url: http://127.0.0.1:8777\n' > "$HERMES_HOME/config.yaml"
+          fi
+          "$old" --remote-debugging-port=9333 > "$out/app-from.log" 2>&1 &
+          handoff=$(date +%s)
+          node vixi/desktop/update-test/cdp-update.mjs --port 9333 --expect "$TO" 2>&1 | tee "$out/cdp-update.log"
+
+          # The AppImage updater writes the new image beside the old one, removes the old one and
+          # starts the new one once this process has exited.
+          deadline=$(( $(date +%s) + 1200 ))
+          until [ -f "$new" ] && [ ! -e "$old" ] && pgrep -f "^$new" > /dev/null; do
+            [ "$(date +%s)" -lt "$deadline" ] || { ls -la "$apps"; pgrep -af Vixi || true; echo "::error::no relaunched $new"; exit 1; }
+            sleep 5
+          done
+          seconds=$(( $(date +%s) - handoff ))
+          sleep 20
+          pgrep -af "^$new" | head -3
+          want=$(sha256sum "$RUNNER_TEMP/feed/releases/linux/stable/Vixi-$TO-linux-x86_64.AppImage" | cut -d' ' -f1)
+          got=$(sha256sum "$new" | cut -d' ' -f1)
+          [ "$want" = "$got" ] || { echo "::error::installed image differs from the release asset"; exit 1; }
+          printf '{"from":"%s","to":"%s","feed":"%s","image":"%s","sha256":"%s","seconds":%s}\n' \
+            "$FROM" "$TO" "$FEED" "$new" "$got" "$seconds" | tee "$out/result.json"
+          ls -la "$apps"
+
+      - name: Collect evidence
+        if: always()
+        run: |
+          out="$RUNNER_TEMP/evidence"; mkdir -p "$out"
+          [ -d "$RUNNER_TEMP/home/logs" ] && cp -R "$RUNNER_TEMP/home/logs" "$out/logs" || true
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: vixi-update-test-linux
+          path: ${{ runner.temp }}/evidence
+          if-no-files-found: warn
+          retention-days: 14
