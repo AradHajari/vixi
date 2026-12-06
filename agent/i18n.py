@@ -25,6 +25,7 @@ from typing import Any
 
 from agent import i18n_layers
 from agent.i18n_languages import language_options
+from vixi.backend.brand import rebrand_catalog as _vixi_rebrand_catalog
 
 logger = logging.getLogger(__name__)
 
@@ -158,7 +159,8 @@ def _load_bundled(lang: str) -> dict[str, str]:
         logger.debug("i18n catalog missing for %s at %s", lang, path)
         return {}
     try:
-        return i18n_layers.parse_locale_file(path)
+        # Vixi brand layer (vixi/UPSTREAM-EDITS.md): the product name in every bundled catalog.
+        return _vixi_rebrand_catalog(i18n_layers.parse_locale_file(path))
     except Exception as exc:
         logger.warning("Failed to load i18n catalog %s: %s", path, exc)
         return {}

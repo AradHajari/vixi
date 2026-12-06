@@ -31,6 +31,7 @@ from hermes_cli.secret_prompt import masked_secret_prompt
 logger = logging.getLogger(__name__)
 
 from hermes_cli._startup_fast import project_root_str
+from vixi.backend.brand import DOCS_URL as _VIXI_DOCS_URL, rebrand_call_args as _vixi_rebrand_call_args
 
 PROJECT_ROOT = Path(project_root_str())
 
@@ -772,3 +773,8 @@ def _record_setup_completed(config: dict) -> None:
     from hermes_cli.observability.shared_metrics_events import record_setup_completed
     model = config.get("model")
     record_setup_completed(surface="cli", provider=model.get("provider") if isinstance(model, dict) else None)
+
+
+# Vixi brand layer (vixi/UPSTREAM-EDITS.md): the product name and docs in the setup wizard.
+_DOCS_BASE = _VIXI_DOCS_URL
+_vixi_rebrand_call_args(globals(), ("print_header", "_print_banner", "prompt", "prompt_choice", "prompt_yes_no"))

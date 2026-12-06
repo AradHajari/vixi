@@ -5,6 +5,7 @@ import sys
 from agent.i18n import t
 from hermes_cli.colors import Colors, color
 from hermes_cli.secret_prompt import masked_secret_prompt
+from vixi.backend.brand import rebrand_call_args as _vixi_rebrand_call_args
 
 
 def print_info(text: str) -> None:
@@ -84,3 +85,7 @@ def prompt_yes_no(question: str, default: bool = True) -> bool:
     # Accept the English "y" as well as the localized affirmative initial (Y/n hint's first letter).
     yes_initial = t("cli.shared.yes_initial").strip().lower()
     return answer.lower().startswith(("y", yes_initial) if yes_initial else "y")
+
+
+# Vixi brand layer (vixi/UPSTREAM-EDITS.md): the product name in setup and wizard output.
+_vixi_rebrand_call_args(globals(), ("print_info", "print_success", "print_warning", "print_error", "print_header"))

@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from hermes_constants import get_hermes_home
+from vixi.backend.cli import brand_skins as _vixi_brand_skins
 
 logger = logging.getLogger(__name__)
 
@@ -340,6 +341,9 @@ _BUILTIN_SKINS: dict[str, dict[str, Any]] = {
 [#F29C38]⠀⠀⠀⠀⠀⠀⠀⣼⡟⠀⠀⢻⣧⠀⠀⠀⠀⠀⠀⠀⠀[/]
 [dim #7A3511]⠀⠀⠀⠀⠀⠀⠀tail flame lit⠀⠀⠀⠀⠀⠀⠀⠀[/]""",
     }}
+
+# Vixi brand layer (vixi/UPSTREAM-EDITS.md): the built-in skins name Vixi.
+_vixi_brand_skins(_BUILTIN_SKINS)
 
 _active_skin: Optional[SkinConfig] = None
 _active_skin_name: str = "default"
