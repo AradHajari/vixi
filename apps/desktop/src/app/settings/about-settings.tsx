@@ -29,6 +29,7 @@ import {
   startActiveUpdate,
   type UpdateTarget
 } from '@/store/updates'
+import { UpstreamCredit } from '@/vixi/upstream-credit'
 
 import { ListRow, SectionHeading, SettingsContent, ToggleRow } from './primitives'
 import {
@@ -117,6 +118,7 @@ function AppUpdatesSettings({ includeUninstall }: AppUpdatesSettingsProps): Reac
         )}
         {version && <VersionDetails version={version} />}
         {includeUninstall && <UninstallSection />}
+        <UpstreamCredit />
       </div>
     </SettingsContent>
   )
@@ -154,6 +156,7 @@ function RedesignAbout({ clientOwned, includeUninstall, showBackend, version }: 
           </SettingsDisclosure>
         )}
         {includeUninstall && <UninstallSection />}
+        <UpstreamCredit />
       </SettingsOverview>
     </SettingsContent>
   )

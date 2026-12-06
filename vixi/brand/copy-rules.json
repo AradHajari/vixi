@@ -14,9 +14,11 @@
     "(the CLI binary, packages, env vars; only command examples in prose become 'vixi'), and a string that is exactly a kept literal (kept_literals)."
   ],
   "kept_literals": {
-    "_comment": "Whole strings kept verbatim: the Nous Portal provider's display name, a third-party provider listed like OpenRouter.",
+    "_comment": "Whole strings kept verbatim: the Nous Portal provider's display name (shown only to a home already using it), and the credit to the project Vixi is based on with its repository (desktop Settings > About, apps/desktop/src/vixi/upstream-credit.tsx).",
     "values": [
-      "Nous Portal"
+      "Nous Portal",
+      "Vixi is based on Hermes Agent by Nous Research (MIT).",
+      "https://github.com/NousResearch/hermes-agent"
     ]
   },
   "groups": [
@@ -175,21 +177,21 @@
     {
       "name": "upstream-credit",
       "scope": "all",
-      "_comment": "Who builds, maintains or reviews upstream's plugins and skills is the open-source project Vixi is built on, not Vixi AI: these credit lines are reworded before the product and Nous renames could turn them into false Vixi authorship. Exact strings per locale.",
+      "_comment": "Who builds, maintains or reviews upstream's plugins and skills is Nous Research, the maker of Hermes Agent (the project Vixi is based on), not Vixi AI: these credit lines name it through a placeholder the product and Nous renames cannot match, and the last group (upstream-credit-name) writes the name. Exact strings per locale.",
       "rules": [
-        ["\\bBuilt and maintained by Nous Research\\b", "Built and maintained by the open-source project Vixi is built on"],
-        ["\\bverified by Nous\\b(?! Portal)", "verified by the open-source project Vixi is built on"],
-        ["\\bVerified by Nous\\b(?! Portal)", "Verified by the open-source project Vixi is built on"],
+        ["\\bBuilt and maintained by Nous Research\\b", "Built and maintained by ⟦upstream⟧"],
+        ["\\bverified by Nous\\b(?! Portal)", "verified by ⟦upstream⟧"],
+        ["\\bVerified by Nous\\b(?! Portal)", "Verified by ⟦upstream⟧"],
         ["\\bNous-reviewed\\b", "upstream-reviewed"],
-        ["\\bReviewed by Nous\\.", "Reviewed by the open-source project Vixi is built on."],
-        ["\\bVon Nous geprüft\\.", "Vom Open-Source-Projekt geprüft, auf dem Vixi aufbaut."],
-        ["\\bRevisado por Nous\\.", "Revisado por el proyecto de código abierto en el que se basa Vixi."],
-        ["\\bExaminé par Nous\\.", "Examiné par le projet open source sur lequel repose Vixi."],
-        ["Nous がレビュー済み。", "Vixi の基盤となるオープンソースプロジェクトがレビュー済み。"],
-        ["Проверен Nous\\.", "Проверен open-source-проектом, на котором основан Vixi."],
-        ["已由 Nous 审核。", "已由 Vixi 所基于的开源项目审核。"],
-        ["已由 Nous 審核。", "已由 Vixi 所基於的開源專案審核。"],
-        ["راجعته Nous\\.", "راجعه المشروع مفتوح المصدر الذي بُني عليه Vixi."]
+        ["\\bReviewed by Nous\\.", "Reviewed by ⟦upstream⟧."],
+        ["\\bVon Nous geprüft\\.", "Von ⟦upstream⟧ geprüft."],
+        ["\\bRevisado por Nous\\.", "Revisado por ⟦upstream⟧."],
+        ["\\bExaminé par Nous\\.", "Examiné par ⟦upstream⟧."],
+        ["Nous がレビュー済み。", "⟦upstream⟧ がレビュー済み。"],
+        ["Проверен Nous\\.", "Проверен ⟦upstream⟧."],
+        ["已由 Nous 审核。", "已由 ⟦upstream⟧ 审核。"],
+        ["已由 Nous 審核。", "已由 ⟦upstream⟧ 審核。"],
+        ["راجعته Nous\\.", "راجعته ⟦upstream⟧."]
       ]
     },
     {
@@ -582,6 +584,14 @@
           "(?<![\\w/.@-])Nous(?![\\w-]| Portal\\b| Research\\b)",
           "Nous Portal"
         ]
+      ]
+    },
+    {
+      "name": "upstream-credit-name",
+      "scope": "all",
+      "_comment": "Last of all groups: writes the name the upstream-credit group's placeholder stands for, after every rename has run, so credit lines name the maker of the project Vixi is based on.",
+      "rules": [
+        ["⟦upstream⟧", "Nous Research (Hermes Agent)"]
       ]
     }
   ],

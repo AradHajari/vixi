@@ -136,7 +136,7 @@
       "terms": "Terms"
     },
     "copyright": "© {year} Vixi AI. All rights reserved.",
-    "credit": "Built on the open-source <link>Hermes Agent</link> by Nous Research (MIT)."
+    "credit": "Vixi is based on <link>Hermes Agent</link> by Nous Research (MIT)."
   },
   "cta": {
     "getVixi": "Get Vixi",
