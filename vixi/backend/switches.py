@@ -17,6 +17,7 @@ SWITCHES: dict[str, bool] = {
     "nousTelemetry": False,
     "nousTelegramSetup": False,
     "nousGeminiAccount": False,
+    "nousPortal": False,
 }
 
 

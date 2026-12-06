@@ -34,6 +34,8 @@ PROSE_KEYS = frozenset({
 # Nous free tier (VIXI_SWITCHES.nousFreeTier off): its gated sign-up secret and the guest-mode switch.
 HIDDEN_ENV_VARS = frozenset({"HERMES_ANON_API_SECRET"})
 HIDDEN_CONFIG_FIELDS = frozenset({"nous.guest"})
+# The Nous Portal provider (``nousPortal`` off, vixi/backend/nous_portal.py): its env settings, unless one is set.
+NOUS_PORTAL_ENV_VARS = frozenset({"NOUS_BASE_URL"})
 
 
 # Keys whose values are a command line the user copies into a terminal (the provider sign-in cards' "Run this
@@ -112,6 +114,13 @@ def _env(data: Any) -> Any:
     if isinstance(data, dict):
         for name in HIDDEN_ENV_VARS:
             data.pop(name, None)
+        from vixi.backend.nous_portal import hidden as nous_portal_hidden
+
+        if nous_portal_hidden():
+            for name in NOUS_PORTAL_ENV_VARS:
+                row = data.get(name)
+                if not (isinstance(row, dict) and row.get("is_set")):
+                    data.pop(name, None)
     return brand_prose(data)
 
 

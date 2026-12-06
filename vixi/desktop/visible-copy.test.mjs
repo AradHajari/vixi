@@ -27,10 +27,15 @@ export { HERMES, NOUS }
 /** Shipped text allowed to keep a name, each with its reason. Matched against the whole literal. */
 export const ALLOWED = new Map([
   // The third-party provider's display name, kept like "OpenRouter" (brand-transform.mjs KEPT_LITERALS).
-  ['Nous Portal', 'provider display name']
+  ['Nous Portal', 'provider display name'],
+  // The credit to the project Vixi is based on, in Settings > About only (apps/desktop/src/vixi/upstream-credit.tsx).
+  ['Vixi is based on Hermes Agent by Nous Research (MIT).', 'upstream credit'],
+  ['https://github.com/NousResearch/hermes-agent', 'upstream credit link']
 ])
 
 const THIRD_PARTY_NAME = /\bNous[- ]Portal\b/g
+// Who builds, reviews or verifies upstream's plugins (copy-rules.json upstream-credit): the one name credit lines use.
+export const UPSTREAM_CREDIT_NAME = /\bNous Research \(Hermes Agent\)/g
 
 function* walk(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -87,7 +92,8 @@ export function findings() {
       const branded = rebrandSource(code, file, appDir) ?? code
       for (const { text, line, thirdParty } of literals(branded, file)) {
         // Copy about the Nous Portal's billing or uploads (copy-rules.json third_party_copy) names it as such.
-        const shown = thirdParty ? text.replace(THIRD_PARTY_NAME, '') : text
+        const credited = text.replace(UPSTREAM_CREDIT_NAME, '')
+        const shown = thirdParty ? credited.replace(THIRD_PARTY_NAME, '') : credited
         if (!(NOUS.test(shown) || HERMES.test(shown)) || ALLOWED.has(text.trim())) continue
         found.push(`${rel}:${line}: ${text.trim().replace(/\s+/g, ' ').slice(0, 160)}`)
       }

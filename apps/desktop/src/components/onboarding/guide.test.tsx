@@ -26,6 +26,8 @@ import { DesktopOnboardingOverlay } from '.'
 
 const transport = vi.hoisted(() => ({ request: vi.fn(), ready: false }))
 
+vi.mock('@vixi/services', async real => (await import('@/vixi/testing')).nousServicesOn(await real()))
+
 vi.mock('@/hermes', async importOriginal => ({
   ...(await importOriginal<typeof HermesApi>()),
   listOAuthProviders: vi.fn(async () => ({ providers: [makeOAuthProvider('nous', 'Nous Portal')] })),

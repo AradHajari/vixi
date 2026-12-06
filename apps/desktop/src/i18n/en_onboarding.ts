@@ -15,7 +15,7 @@ export const enOnboarding: Translations['onboarding'] = {
   chooseLater: "I'll choose a provider later",
   recommended: 'Recommended',
   connected: 'Connected',
-  featuredPitch: "Sign in with your Vixi account to use Vixi's models",
+  featuredPitch: 'Your Vixi account — free plan included, paid plans for more models',
   fireworksPitch: 'Direct model API — Fireworks-hosted frontier models',
   localModelsTitle: 'Run models locally',
   localModelsPitch: 'No account needed — download a model and run it on this machine',

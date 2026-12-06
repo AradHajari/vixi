@@ -1,3 +1,5 @@
+import { VIXI_SWITCHES } from '@vixi/services'
+
 import { RowButton } from '@/components/ui/row-button'
 import { useI18n } from '@/i18n'
 import { Check, ChevronRight, Terminal } from '@/lib/icons'
@@ -8,7 +10,7 @@ import { ProviderLogo } from '@/vixi/provider-logo'
 // Titles live in PROVIDER_DISPLAY_NAMES (shared with the model pill); this is
 // only the featured order. Both Anthropic entries sit near the bottom: the API-key
 // path first, then the subscription OAuth path (only works with extra usage credits).
-// Vixi: its own account leads; Nous Portal is an ordinary third-party provider (vixi/UPSTREAM-EDITS.md).
+// Vixi: its account sits in upstream's Nous slot; the Nous Portal is not offered (vixi/UPSTREAM-EDITS.md).
 const PROVIDER_ORDER: Record<string, number> = {
   vixi: 0,
   'openai-codex': 1,
@@ -16,15 +18,17 @@ const PROVIDER_ORDER: Record<string, number> = {
   'qwen-oauth': 3,
   'xai-oauth': 4,
   anthropic: 5,
-  'claude-code': 6,
-  nous: 7
+  'claude-code': 6
 }
 
 export const providerTitle = (p: OAuthProvider) => PROVIDER_DISPLAY_NAMES[p.id] ?? p.name
 const orderOf = (p: OAuthProvider) => PROVIDER_ORDER[p.id] ?? 99
 
+// Vixi: the Nous Portal is not offered; a home already signed in to it still sees (and can disconnect) its row.
+const offered = (p: OAuthProvider) => p.id !== 'nous' || VIXI_SWITCHES.nousPortal || Boolean(p.status?.logged_in)
+
 export const sortProviders = (providers: OAuthProvider[]) =>
-  [...providers].sort((a, b) => orderOf(a) - orderOf(b) || a.name.localeCompare(b.name))
+  providers.filter(offered).sort((a, b) => orderOf(a) - orderOf(b) || a.name.localeCompare(b.name))
 
 export function FeaturedProviderRow({
   onSelect,
@@ -95,7 +99,7 @@ function ConnectedTag() {
 const PROVIDER_ROW_CLASS =
   'group flex w-full items-center justify-between gap-3 rounded-[6px] px-3 py-2.5 text-left transition-colors hover:bg-(--ui-control-hover-background)'
 
-/** Quick-key row for API-key providers (Fireworks leads the expanded list after Nous, OpenRouter further down). */
+/** Quick-key row for API-key providers (Fireworks leads the expanded list after Vixi, OpenRouter further down). */
 export function KeyProviderRow({ onClick, pitch, title }: { onClick: () => void; pitch: string; title: string }) {
   return (
     <RowButton className={PROVIDER_ROW_CLASS} onClick={onClick}>

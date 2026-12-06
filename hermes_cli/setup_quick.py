@@ -503,3 +503,10 @@ def _run_quick_setup(config: dict, hermes_home):
         config["_config_version"] = latest_ver
         save_config(config)
     _print_setup_summary(config, hermes_home)
+
+
+# Vixi (vixi/UPSTREAM-EDITS.md): first run's "Sign in to Nous Portal" choice is the Vixi account sign-in.
+from vixi.backend.nous_portal import vixi_power_flows as _vixi_power_flows, vixi_power_rows as _vixi_power_rows
+
+_POWER_ROWS = _vixi_power_rows(_POWER_ROWS)
+_POWER_FLOWS = _vixi_power_flows(_POWER_FLOWS)
