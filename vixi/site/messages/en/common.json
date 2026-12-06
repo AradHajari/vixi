@@ -150,5 +150,67 @@
     "lead": "The link may be old, or the page moved.",
     "home": "Go home",
     "docs": "Browse the docs"
+  },
+  "og": {
+    "pricing": {
+      "eyebrow": "Pricing",
+      "title": "Simple pricing.",
+      "subtitle": "Free apps with your own model key. Vixi Cloud from CA$14.99 a month."
+    },
+    "downloads": {
+      "eyebrow": "Download",
+      "title": "Get Vixi everywhere.",
+      "subtitle": "Mac, Windows, Linux, Android, the web, and your own server."
+    },
+    "use-cases": {
+      "eyebrow": "Use cases",
+      "title": "Hand Vixi a task.",
+      "subtitle": "Coding, email, calendar, Slack, GitHub, memory and more."
+    },
+    "integrations": {
+      "eyebrow": "Integrations",
+      "title": "Works with your apps.",
+      "subtitle": "Chats, email, calendars, files, code tools and your computer."
+    },
+    "security": {
+      "eyebrow": "Security",
+      "title": "You stay in control.",
+      "subtitle": "Vixi asks before it sends as you or deletes anything. You choose the approval mode."
+    },
+    "trust": {
+      "eyebrow": "Trust",
+      "title": "How Vixi Cloud handles your data.",
+      "subtitle": "Where it runs, who processes it, and how to reach us."
+    },
+    "about": {
+      "eyebrow": "About",
+      "title": "About Vixi AI.",
+      "subtitle": "A personal AI agent, built on the open-source Hermes Agent."
+    },
+    "brand": {
+      "eyebrow": "Brand",
+      "title": "Vixi brand assets.",
+      "subtitle": "Logo, mascot, colors and type."
+    },
+    "status": {
+      "eyebrow": "Status",
+      "title": "Vixi status.",
+      "subtitle": "Check whether the Vixi services are reachable from your browser."
+    },
+    "docs": {
+      "eyebrow": "Docs",
+      "title": "Vixi docs.",
+      "subtitle": "Get started, desktop, mobile, Vixi Cloud, self-host, privacy and security."
+    },
+    "privacy": {
+      "eyebrow": "Legal",
+      "title": "Privacy policy.",
+      "subtitle": "What we collect, why, and the choices you have."
+    },
+    "terms": {
+      "eyebrow": "Legal",
+      "title": "Terms of service.",
+      "subtitle": "The rules for using Vixi and Vixi Cloud."
+    }
   }
 }

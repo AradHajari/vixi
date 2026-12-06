@@ -1,4 +1,4 @@
-import redirects from "../redirects.json";
+import redirects from "../redirects.json" with { type: "json" };
 import { USE_CASE_SLUGS } from "./use-cases";
 
 /**

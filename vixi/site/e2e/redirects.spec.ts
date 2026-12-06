@@ -12,7 +12,7 @@ test("redirects answer 301 to their destination", async ({ request }) => {
 });
 
 test("nginx.conf carries every redirect", () => {
-  const conf = fs.readFileSync(path.join(__dirname, "..", "nginx.conf"), "utf8");
+  const conf = fs.readFileSync(path.join(import.meta.dirname, "..", "nginx.conf"), "utf8");
   for (const [from, to] of Object.entries(REDIRECTS)) {
     expect(conf, from).toContain(`location = ${from} { return 301 ${to}; }`);
   }

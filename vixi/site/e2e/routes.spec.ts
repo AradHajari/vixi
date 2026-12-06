@@ -12,7 +12,7 @@ for (const { path } of PAGES) {
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page).toHaveTitle(/Vixi/);
     expect(await page.locator('meta[name="description"]').getAttribute("content")).toBeTruthy();
-    expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toBe(new URL(path, "https://tavix.dev").toString());
+    expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toBe(new URL(path, "https://tavix.dev").toString().replace(/\/$/, ""));
     expect(await page.locator('meta[property="og:image"]').count()).toBeGreaterThan(0);
     await expect(page.locator("header").first()).toBeVisible();
     await expect(page.locator("footer")).toBeVisible();
