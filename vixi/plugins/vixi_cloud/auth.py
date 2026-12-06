@@ -25,7 +25,8 @@ ENV_ISSUER = "VIXI_OIDC_ISSUER"
 ENV_CLIENT_ID = "VIXI_OIDC_CLIENT_ID"
 ENV_OWNER_SUB = "VIXI_OWNER_SUB"
 
-SCOPES = "openid profile email"
+# offline_access: the Vixi issuer then returns a refresh token, so a session outlives one ID token.
+SCOPES = "openid profile email offline_access"
 
 
 class VixiOwnerOIDCProvider(SelfHostedOIDCProvider):

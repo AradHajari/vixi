@@ -103,7 +103,7 @@ class TestShape:
 
     def test_scopes(self, auth_mod):
         p = auth_mod.VixiOwnerOIDCProvider(issuer=ISSUER, client_id=CLIENT_ID, owner_sub=OWNER)
-        assert p._scopes == "openid profile email"
+        assert p._scopes == "openid profile email offline_access"
 
     def test_start_login_is_pkce_against_issuer(self, auth_mod, rsa_keypair):
         p = make_provider(auth_mod, rsa_keypair)
