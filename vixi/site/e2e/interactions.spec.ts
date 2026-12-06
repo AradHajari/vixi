@@ -39,5 +39,5 @@ test("reduced motion shows every revealed block at once", async ({ browser }) =>
 test("downloads page links only to the release assets in lib/downloads.ts", async ({ page }) => {
   await page.goto("/downloads");
   const hrefs = await page.$$eval("a[href*='/releases/']", (as) => as.map((a) => (a as HTMLAnchorElement).href));
-  for (const d of DESKTOP_DOWNLOADS) expect(hrefs).toContain(d.url);
+  for (const d of DESKTOP_DOWNLOADS.filter((x) => x.available)) expect(hrefs).toContain(d.url);
 });

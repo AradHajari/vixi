@@ -13,8 +13,11 @@ import urllib.request
 from hermes_cli.update_channel import STABLE_TAG_RE, is_canary_tag
 
 logger = logging.getLogger(__name__)
-_PUBLIC_BASE = "https://hermes-assets.nousresearch.com"
-OFFICIAL_REPOSITORY = "NousResearch/hermes-agent"
+# Vixi: releases are the GitHub releases of Vixi's repository. Vixi publishes no channel records or release
+# pointers yet (upstream's live on its R2 asset host), so _PUBLIC_BASE is empty: stable and main resolve
+# from GitHub and git as before, a preview channel fails with "no release feed" instead of reading Nous's.
+_PUBLIC_BASE = ""
+OFFICIAL_REPOSITORY = "AradHajari/vixi"
 _GITHUB_ORIGIN = re.compile(
     r"^(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)"
     r"([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+?)(?:\.git)?/?$", re.IGNORECASE,
@@ -77,6 +80,8 @@ def _resolve_channel(name: str, repository: str):
     """
     from hermes_cli.release_channels import ChannelReader
 
+    if not _PUBLIC_BASE:
+        raise ValueError(f"No release feed publishes the {name} channel")
     return ChannelReader(_PUBLIC_BASE, repository=repository).resolve(name)
 
 
@@ -332,6 +337,8 @@ def _published_fallback(channel: str, base: str) -> dict:
 def _release_pointer(channel: str) -> tuple[str | None, str | None]:
     # Stable's completion job writes this before publishing the GitHub draft.
     # Publication is checked separately, so that interval fails closed.
+    if not _PUBLIC_BASE:
+        return None, None
     if channel == "stable":
         text = _read(f"{_PUBLIC_BASE}/releases/stable/release-candidates.json", missing_ok=True)
         if text is not None:

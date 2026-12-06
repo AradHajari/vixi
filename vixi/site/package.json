@@ -12,8 +12,8 @@
     "typecheck": "tsc --noEmit",
     "test": "playwright test",
     "check": "npm run lint && npm run typecheck && npm run build && npm test",
-    "predev": "node scripts/sync-brand.mjs",
-    "prebuild": "node scripts/sync-brand.mjs",
+    "predev": "node scripts/sync-brand.mjs && node scripts/sync-installers.mjs && node scripts/reference-docs.mjs",
+    "prebuild": "node scripts/sync-brand.mjs && node scripts/sync-installers.mjs && node scripts/reference-docs.mjs",
     "icons": "node scripts/brand-icons.mjs && node scripts/og-mascots.mjs",
     "lighthouse": "node scripts/lighthouse.mjs"
   },
@@ -32,6 +32,7 @@
     "@types/react-dom": "^19.2.0",
     "eslint": "^9.39.0",
     "eslint-config-next": "16.5.0",
+    "marked": "18.2.1",
     "tailwindcss": "4.3.5",
     "typescript": "^5.9.3"
   }

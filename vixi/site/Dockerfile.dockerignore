@@ -1,6 +1,18 @@
-site/node_modules
-site/.next
-site/out
-site/test-results
-site/playwright-report
-site/lighthouse
+# Context is the repo root: send only what the site build reads (vixi/site/Dockerfile).
+*
+!vixi/site
+!vixi/brand
+!vixi/desktop/brand-transform.mjs
+!vixi/desktop/services.ts
+!website/docs
+!website/docusaurus.config.ts
+!scripts/install.sh
+!scripts/install.ps1
+!scripts/install.cmd
+vixi/site/node_modules
+vixi/site/.next
+vixi/site/.generated
+vixi/site/out
+vixi/site/test-results
+vixi/site/playwright-report
+vixi/site/lighthouse

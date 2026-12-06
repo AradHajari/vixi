@@ -594,5 +594,12 @@
         }
       ]
     }
+  },
+  "reference": {
+    "excluded": "This page covers a service from the upstream project that Vixi does not include.",
+    "backToDocs": "Back to the Vixi docs",
+    "credit": "Adapted from the <upstream>{name}</upstream> documentation by {author} (MIT).",
+    "title": "Full reference",
+    "line": "Every feature, setting, command and messaging channel in detail."
   }
 }

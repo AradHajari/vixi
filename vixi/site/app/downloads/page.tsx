@@ -50,14 +50,15 @@ export default async function DownloadsPage() {
   const macIntel = download("mac-x64");
   const win = download("win-x64");
   const appImage = download("linux-appimage");
+  const appImageArm = download("linux-appimage-arm64");
   const deb = download("linux-deb");
   const ios = download("ios-store");
   const apk = download("android-apk");
   const play = download("android-play");
   const choices: OsChoice[] = [
-    { os: "mac", label: t("hero.downloadFor", { os: t("os.mac") }), url: macArm.url },
-    { os: "windows", label: t("hero.downloadFor", { os: t("os.windows") }), url: win.url },
-    { os: "linux", label: t("hero.downloadFor", { os: t("os.linux") }), url: appImage.url },
+    { os: "mac", label: t("hero.downloadFor", { os: t("os.mac") }), url: macArm.available ? macArm.url : "#desktop" },
+    { os: "windows", label: t("hero.downloadFor", { os: t("os.windows") }), url: win.available ? win.url : "#desktop" },
+    { os: "linux", label: t("hero.downloadFor", { os: t("os.linux") }), url: appImage.available ? appImage.url : "#desktop" },
   ];
 
   return (
@@ -111,7 +112,8 @@ export default async function DownloadsPage() {
               <Get d={win} label={t("desktop.download")} soon={soon} />
             </Card>
             <Card icon="linux" title={t("desktop.linux")} sub={<>{appImage.requires}<br /><span className="font-mono text-[12.5px]">{appImage.file}</span></>}>
-              <Get d={appImage} label={t("desktop.download")} soon={soon} />
+              <Get d={appImage} label={t("desktop.linuxX64")} soon={soon} />
+              <Get d={appImageArm} label={t("desktop.linuxArm")} soon={soon} />
               {deb.available && <a href={deb.url} className="text-[14px] text-iris underline underline-offset-2">{t("desktop.alsoDeb")}</a>}
             </Card>
           </div>

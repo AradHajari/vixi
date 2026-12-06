@@ -8,6 +8,7 @@ import { Rich } from "@/components/docs/rich";
 import { Icon, type IconName } from "@/components/marketing/icons";
 import { JsonLd, breadcrumbLd } from "@/components/site/json-ld";
 import { pageMetadata } from "@/lib/metadata";
+import { referenceIndex } from "@/lib/reference-docs";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("docs.index.meta");
@@ -65,6 +66,16 @@ export default async function DocsIndex() {
             </li>
           );
         })}
+      </ul>
+
+      <h2>{t("reference.title")}</h2>
+      <p className="max-w-[640px] text-muted">{t("reference.line")}</p>
+      <ul className="grid gap-x-7 sm:grid-cols-2 lg:grid-cols-4">
+        {referenceIndex().sections.filter((s) => s.pages.length).map((s) => (
+          <li key={s.prefix} className="border-b border-line">
+            <Link href={`/docs/${s.pages[0]!.slug}`} className="docs-row docs-plain min-h-[52px]">{s.title}<Glyph name="arrow" className="size-3.5" /></Link>
+          </li>
+        ))}
       </ul>
 
       <h2>{t("index.popularTitle")}</h2>

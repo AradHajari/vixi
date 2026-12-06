@@ -16,7 +16,7 @@ const TYPES = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",
   ".txt": "text/plain; charset=utf-8", ".xml": "application/xml", ".svg": "image/svg+xml", ".png": "image/png",
   ".webp": "image/webp", ".jpg": "image/jpeg", ".ico": "image/x-icon", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json",
-  ".mp4": "video/mp4", ".webm": "video/webm",
+  ".mp4": "video/mp4", ".webm": "video/webm", ".sh": "text/plain; charset=utf-8", ".ps1": "text/plain; charset=utf-8", ".cmd": "text/plain; charset=utf-8",
 };
 
 const isFile = (p) => { try { return fs.statSync(p).isFile(); } catch { return false; } };

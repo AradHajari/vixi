@@ -42,7 +42,9 @@
     "windows": "Windows",
     "linux": "Linux",
     "download": "Download",
-    "alsoDeb": "Also as .deb"
+    "alsoDeb": "Also as .deb",
+    "linuxX64": "x86_64",
+    "linuxArm": "ARM64"
   },
   "comingSoon": "Coming soon",
   "cloud": {

@@ -35,7 +35,7 @@ from vixi.backend.brand import DOCS_URL as _VIXI_DOCS_URL, rebrand_call_args as 
 
 PROJECT_ROOT = Path(project_root_str())
 
-_DOCS_BASE = "https://hermes-agent.nousresearch.com/docs"
+_DOCS_BASE = "https://tavix.dev/docs"
 _BRACKETED_PASTE_PATTERN = re.compile(r"\x1b\[\s*200~|\x1b\[\s*201~")
 
 

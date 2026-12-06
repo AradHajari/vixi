@@ -7,9 +7,12 @@ import { cx } from "@/lib/cx";
 import { Glyph } from "./docs-icons";
 
 export type NavModel = {
-  groups: Array<{ title: string; icon: IconName; pages: Array<{ href: string; label: string }> }>;
+  /** `lazy`: the group's links render only while it is open (the long reference sections). */
+  groups: Array<{ title: string; icon: IconName; lazy?: boolean; pages: Array<{ href: string; label: string }> }>;
   /** Search entries: pages and their sections. */
   index: Array<{ href: string; title: string; where: string; text: string }>;
+  /** More search entries (the reference pages), fetched as JSON the first time the search opens. */
+  moreIndexUrl?: string;
   ui: {
     docs: string; searchDocs: string; searchLabel: string; close: string; noResults: string; results: string;
     openMenu: string; closeMenu: string; menu: string; page: string; keysMove: string; keysOpen: string; keysClose: string;
@@ -44,7 +47,7 @@ function NavList({ model, path, onPick, touch = false }: { model: NavModel; path
                 <Glyph name="chevron" className={cx("size-3.5 text-faint transition-transform duration-200", shown && "rotate-90")} />
               </button>
               <ul id={id} hidden={!shown} className="mb-2 ms-[21px] mt-0.5 border-s border-line ps-2">
-                {g.pages.map((p) => {
+                {(g.lazy && !shown ? [] : g.pages).map((p) => {
                   const on = p.href === path;
                   return (
                     <li key={p.href}>
@@ -70,7 +73,23 @@ function Search({ model, dialog }: { model: NavModel; dialog: RefObject<HTMLDial
   const [q, setQ] = useState("");
   const [at, setAt] = useState(0);
   const list = useRef<HTMLUListElement>(null);
-  const { ui, index } = model;
+  const { ui } = model;
+  const [more, setMore] = useState<NavModel["index"]>([]);
+  useEffect(() => {
+    const el = dialog.current;
+    if (!el || !model.moreIndexUrl) return;
+    let loaded = false;
+    const load = () => {
+      if (loaded) return;
+      loaded = true;
+      fetch(model.moreIndexUrl!).then((r) => (r.ok ? r.json() : [])).then((rows: NavModel["index"]) => setMore(rows)).catch(() => { loaded = false; });
+    };
+    // A dialog fires no "open" event: watch its open attribute.
+    const watch = new MutationObserver(() => { if (el.open) load(); });
+    watch.observe(el, { attributes: true, attributeFilter: ["open"] });
+    return () => watch.disconnect();
+  }, [dialog, model.moreIndexUrl]);
+  const index = useMemo(() => (more.length ? [...model.index, ...more] : model.index), [model.index, more]);
   const hits = useMemo(() => {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
     if (!words.length) return index.filter((e) => e.where === ui.page);

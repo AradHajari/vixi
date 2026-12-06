@@ -35,7 +35,21 @@ export const VIXI_LINKS = Object.freeze({
   support: `${VIXI_HOSTS.site}/support`,
   status: `${VIXI_HOSTS.site}/status`,
   /** The POSIX installer remote-machine setup pipes to `sh`. The site must serve it. */
-  installScript: `${VIXI_HOSTS.site}/install.sh`
+  installScript: `${VIXI_HOSTS.site}/install.sh`,
+  /** The Windows installer (`irm … | iex`), and its cmd.exe wrapper. The site serves both. */
+  installPowerShell: `${VIXI_HOSTS.site}/install.ps1`,
+  installCmd: `${VIXI_HOSTS.site}/install.cmd`,
+  downloads: `${VIXI_HOSTS.site}/downloads`
+})
+
+/** Vixi's source repository: issues, releases and the code (the fork of upstream's repo). */
+export const VIXI_REPO = Object.freeze({
+  url: 'https://github.com/AradHajari/vixi',
+  git: 'https://github.com/AradHajari/vixi.git',
+  issues: 'https://github.com/AradHajari/vixi/issues',
+  releases: 'https://github.com/AradHajari/vixi/releases',
+  /** Raw files at a ref (`<raw>/<ref>/scripts/install.sh`): the desktop's first-run bootstrap fetches the installer here. */
+  raw: 'https://raw.githubusercontent.com/AradHajari/vixi'
 })
 
 /** The id of the Vixi model-provider plugin (vixi/plugins/model_providers/vixi). */
@@ -65,11 +79,15 @@ export const VIXI_SWITCHES = Object.freeze({
 
 /**
  * Upstream link prefixes the brand transform rewrites in string literals, longest first (a trailing `$`
- * means that exact URL only). Only documentation, legal, support, download and installer links: provider
- * endpoints (Nous Portal stays an ordinary third-party provider) and the plugin catalog keep their origin.
+ * means that exact URL only). Only documentation, legal, support, download, installer and source-repository
+ * links: provider endpoints (Nous Portal stays an ordinary third-party provider) and the plugin, skills and
+ * model catalog data feeds (`…/docs/api/*.json`, pure data under upstream's review gate) keep their origin.
+ * vixi/links/links.test.mjs checks every rewritten link resolves on tavix.dev or points at Vixi's repo.
  */
 export const VIXI_URL_REWRITES: readonly (readonly [from: string, to: string])[] = Object.freeze([
   ['https://hermes-agent.nousresearch.com/install.sh', VIXI_LINKS.installScript],
+  ['https://hermes-agent.nousresearch.com/install.ps1', VIXI_LINKS.installPowerShell],
+  ['https://hermes-agent.nousresearch.com/install.cmd', VIXI_LINKS.installCmd],
   ['https://hermes-agent.nousresearch.com/docs/user-guide/desktop', VIXI_LINKS.desktopDocs],
   ['https://hermes-agent.nousresearch.com/docs', VIXI_LINKS.docs],
   ['https://portal.nousresearch.com/terms', VIXI_LINKS.terms],
@@ -77,9 +95,10 @@ export const VIXI_URL_REWRITES: readonly (readonly [from: string, to: string])[]
   ['https://portal.nousresearch.com/help', VIXI_LINKS.support],
   ['https://hermes-agent.nousresearch.com/$', `${VIXI_HOSTS.site}/`],
   ['https://discord.gg/NousResearch', VIXI_LINKS.support],
-  ['https://github.com/NousResearch/hermes-agent/issues$', VIXI_LINKS.support],
-  ['https://github.com/NousResearch/hermes-agent/releases', VIXI_HOSTS.site],
-  ['https://github.com/NousResearch/hermes-agent#bring-your-own-endpoint', VIXI_LINKS.docs]
+  ['https://github.com/NousResearch/hermes-agent#bring-your-own-endpoint', VIXI_LINKS.docs],
+  ['https://github.com/NousResearch/hermes-agent.git', VIXI_REPO.git],
+  ['https://raw.githubusercontent.com/NousResearch/hermes-agent', VIXI_REPO.raw],
+  ['https://github.com/NousResearch/hermes-agent', VIXI_REPO.url]
 ])
 
 /** True for a Vixi cloud agent origin (`https://<slug>.agents.tavix.dev`, or staging's `staging-<slug>`). */

@@ -23,11 +23,72 @@
     {
       "name": "links",
       "scope": "python",
-      "_comment": "Python copy (catalogs, prompts, tool text). Same target as the renderer's docs rewrite (services.ts VIXI_URL_REWRITES; brand-transform.test.mjs checks).",
+      "_comment": [
+        "Python copy (catalogs, prompts, tool text, CLI output through the print helpers): the renderer's URL rewrites",
+        "(vixi/desktop/services.ts VIXI_URL_REWRITES; brand-transform.test.mjs checks each is here with the same target),",
+        "plus the bare upstream origin ('reinstall from https://hermes-agent…'), which the renderer leaves alone because its",
+        "plugin catalog builds data-feed URLs from that origin. Catalog data feeds (…/docs/api/*.json) are never copy."
+      ],
       "rules": [
         [
-          "https://hermes-agent\\.nousresearch\\.com/docs",
+          "https://hermes-agent\\.nousresearch\\.com/install\\.sh(?![\\w.-])",
+          "https://tavix.dev/install.sh"
+        ],
+        [
+          "https://hermes-agent\\.nousresearch\\.com/install\\.ps1(?![\\w.-])",
+          "https://tavix.dev/install.ps1"
+        ],
+        [
+          "https://hermes-agent\\.nousresearch\\.com/install\\.cmd(?![\\w.-])",
+          "https://tavix.dev/install.cmd"
+        ],
+        [
+          "https://hermes-agent\\.nousresearch\\.com/docs/user-guide/desktop(?![\\w.-])",
+          "https://tavix.dev/docs/desktop"
+        ],
+        [
+          "https://hermes-agent\\.nousresearch\\.com/docs(?![\\w.-])",
           "https://tavix.dev/docs"
+        ],
+        [
+          "https://portal\\.nousresearch\\.com/terms(?![\\w.-])",
+          "https://tavix.dev/terms"
+        ],
+        [
+          "https://portal\\.nousresearch\\.com/privacy(?![\\w.-])",
+          "https://tavix.dev/privacy"
+        ],
+        [
+          "https://portal\\.nousresearch\\.com/help(?![\\w.-])",
+          "https://tavix.dev/support"
+        ],
+        [
+          "https://hermes-agent\\.nousresearch\\.com/(?![\\w.\\-/#?])",
+          "https://tavix.dev/"
+        ],
+        [
+          "https://hermes-agent\\.nousresearch\\.com(?![\\w.\\-/#?])",
+          "https://tavix.dev"
+        ],
+        [
+          "https://discord\\.gg/NousResearch(?![\\w.-])",
+          "https://tavix.dev/support"
+        ],
+        [
+          "https://github\\.com/NousResearch/hermes-agent#bring-your-own-endpoint(?![\\w.-])",
+          "https://tavix.dev/docs"
+        ],
+        [
+          "https://github\\.com/NousResearch/hermes-agent\\.git(?![\\w.-])",
+          "https://github.com/AradHajari/vixi.git"
+        ],
+        [
+          "https://raw\\.githubusercontent\\.com/NousResearch/hermes-agent(?![\\w.-])",
+          "https://raw.githubusercontent.com/AradHajari/vixi"
+        ],
+        [
+          "https://github\\.com/NousResearch/hermes-agent(?![\\w.-])",
+          "https://github.com/AradHajari/vixi"
         ]
       ]
     },

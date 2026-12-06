@@ -513,6 +513,23 @@ def _upstream_nous_defaults(request, monkeypatch):
     monkeypatch.setattr(shared_metrics_send_config, "DEFAULT_ENDPOINT", upstream_endpoint)
     if request.module is not None and vars(request.module).get("DEFAULT_ENDPOINT") == "":  # imported by name
         monkeypatch.setattr(request.module, "DEFAULT_ENDPOINT", upstream_endpoint)
+    # Vixi's official repository is AradHajari/vixi with no R2 channel feed (hermes_cli/source_releases.py); upstream's
+    # update tests are written against NousResearch/hermes-agent and its feed (tests/vixi_brand/test_release_source.py
+    # covers Vixi's values).
+    # Modules that import these names are patched when already loaded; one imported later binds the patched values.
+    from hermes_cli import source_releases, update_cmd_git
+    upstream_repo = "NousResearch/hermes-agent"
+    monkeypatch.setattr(source_releases, "_PUBLIC_BASE", "https://hermes-assets.nousresearch.com")
+    monkeypatch.setattr(source_releases, "OFFICIAL_REPOSITORY", upstream_repo)
+    if (source_check := sys.modules.get("hermes_cli.source_check")) is not None:
+        monkeypatch.setattr(source_check, "OFFICIAL_REPOSITORY", upstream_repo)
+        for fn in (source_check._github_compare, source_check._github_compare_behind):
+            monkeypatch.setattr(fn, "__defaults__", (upstream_repo,))
+    upstream_urls = {f"{p}NousResearch/hermes-agent{s}" for p in ("https://github.com/", "git@github.com:") for s in (".git", "")}
+    for module in (update_cmd_git, sys.modules.get("hermes_cli.update_cmd")):
+        if module is not None:
+            monkeypatch.setattr(module, "OFFICIAL_REPO_URLS", upstream_urls)
+            monkeypatch.setattr(module, "OFFICIAL_REPO_URL", "https://github.com/NousResearch/hermes-agent.git")
 
 
 @pytest.fixture(autouse=True)
