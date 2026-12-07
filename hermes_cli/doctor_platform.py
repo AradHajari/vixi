@@ -341,7 +341,8 @@ def _desktop_app_bundle() -> Path | None:
     deliberately not probed: it is the separately-signed, certificate-anchored Hermes-Setup launcher.
     """
     release_dir = Path(project_root_str()) / "apps" / "desktop" / "release"
-    candidates = [p for p in release_dir.glob("mac*/Hermes.app") if p.is_dir()]
+    from vixi.backend.desktop_names import source_build  # Vixi: the checkout's build (vixi/UPSTREAM-EDITS.md)
+    candidates = [p for p in release_dir.glob(f"mac*/{source_build()}.app") if p.is_dir()]
     return max(candidates, key=lambda p: p.stat().st_mtime) if candidates else None
 
 

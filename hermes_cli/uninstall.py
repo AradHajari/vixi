@@ -1020,9 +1020,10 @@ def _macos_cache_leftover_dirs() -> list[Path]:
     same under its own pair of identifiers. ``gui_uninstall`` removes the userData dir
     (``Application Support/Hermes``) but never these (#62209)."""
     caches = Path.home() / "Library" / "Caches"
+    from vixi.backend.desktop_names import app_ids, app_names  # Vixi: its own names (vixi/UPSTREAM-EDITS.md)
     return [
-        caches / "Hermes",
-        caches / "com.nousresearch.hermes",
+        *(caches / name for name in app_names()),
+        *(caches / app_id for app_id in app_ids()),
         caches / "hermes-setup",
         caches / "com.nousresearch.hermes.setup",
     ]

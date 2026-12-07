@@ -156,11 +156,12 @@ def _desktop_argv_tail(project_root: Optional[Path]) -> list[str]:
     """
     if project_root is None:
         return ["desktop"]
+    from vixi.backend.desktop_names import linux_executables  # Vixi: the app's names on disk (vixi/UPSTREAM-EDITS.md)
     release = project_root / "apps" / "desktop" / "release"
     packaged = any(
         (release / dist / name).exists()
         for dist in ("linux-unpacked", "linux-arm64-unpacked")
-        for name in ("hermes", "Hermes")
+        for name in linux_executables()
     )
     return ["desktop", "--skip-build"] if packaged else ["desktop"]
 

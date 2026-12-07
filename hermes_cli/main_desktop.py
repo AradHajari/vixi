@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import Callable, Optional
 from hermes_cli.desktop_console import desktop_console_output, desktop_launch_notice
 from hermes_platform.host import facts
+from vixi.backend import desktop_names as _vixi_desktop_names  # Vixi: the app's names on disk (vixi/UPSTREAM-EDITS.md)
 
 # Log-record parity with the origin module.
 logger = logging.getLogger("hermes_cli.main")
@@ -163,14 +164,17 @@ def _desktop_packaged_executable_in(release_dir: Path) -> Optional[Path]:
     stage-and-swap staging dir (#86443).
     """
     if sys.platform == "darwin":
-        candidates = list(release_dir.glob("mac*/Hermes.app/Contents/MacOS/Hermes"))
+        candidates = [_vixi_desktop_names.mac_executable(app) for bundle in _vixi_desktop_names.mac_bundles()
+                      for app in release_dir.glob(f"mac*/{bundle}")]
     elif sys.platform == "win32":
         candidates = [
-            release_dir / d / "Hermes.exe" for d in ("win-unpacked", "win-ia32-unpacked", "win-arm64-unpacked")
+            release_dir / d / exe for d in ("win-unpacked", "win-ia32-unpacked", "win-arm64-unpacked")
+            for exe in _vixi_desktop_names.windows_executables()
         ]
     else:
         candidates = [
-            release_dir / d / n for d in ("linux-unpacked", "linux-arm64-unpacked") for n in ("hermes", "Hermes")
+            release_dir / d / n for d in ("linux-unpacked", "linux-arm64-unpacked")
+            for n in _vixi_desktop_names.linux_executables()
         ]
 
     existing = [p for p in candidates if p.exists()]
@@ -973,7 +977,7 @@ def _running_macos_app_bundles() -> set[Path]:
     bundles: set[Path] = set()
     for proc in psutil.process_iter(["exe"]):
         exe = proc.info.get("exe") or ""
-        if exe.endswith("/Contents/MacOS/Hermes"):
+        if exe.endswith(_vixi_desktop_names.mac_executable_suffixes()):
             bundles.add(Path(exe).resolve().parents[2])
     return bundles
 
@@ -1104,7 +1108,7 @@ def _installed_desktop_launch_target(desktop_dir: Path, packaged_executable: Pat
     rebuilt_hash = _app_asar_hash(packaged_executable.parents[2])
     for app in _installed_desktop_apps():
         if rebuilt_hash is not None and _app_asar_hash(app) == rebuilt_hash:
-            return app / "Contents" / "MacOS" / "Hermes"
+            return _vixi_desktop_names.mac_executable(app)
     return packaged_executable
 
 
@@ -1663,7 +1667,7 @@ def _launch_installed_macos_desktop_app() -> bool:
     """
     if sys.platform != "darwin":
         return False
-    executable = Path("/Applications/Hermes.app/Contents/MacOS/Hermes")
+    executable = _vixi_desktop_names.mac_executable(Path("/Applications") / f"{_vixi_desktop_names.release()}.app")
     if not executable.is_file():
         return False
     from hermes_cli.bundled_app import launch_detached

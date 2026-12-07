@@ -246,9 +246,7 @@ _PRINTED = re.compile(
     r"(?:^|[\s;&|(){])(?:echo|printf|log|log_success|log_warn|log_error|fail|run_logged|Log|Write-Ok|Write-Warn|"
     r"Write-Err|Write-Host|Write-Verbose|Fail|Invoke-Logged|\[Console\]::Error\.WriteLine\()\s*(?=[\"'])")
 _QUOTED = re.compile(r"\"(?:[^\"\\`]|[\\`].)*\"|'[^']*'")
-# Printed on purpose: Termux's own package is named hermes-agent (an identifier above); Hermes.exe is what the
-# upstream desktop build names its Windows executable, which the installer checks for.
-_KNOWN_PRINTED = ("Hermes.exe",)
+# Printed on purpose: Termux's own package is named hermes-agent (an identifier above).
 
 
 def _served(tmp_path: Path) -> Path:
@@ -276,8 +274,6 @@ def test_every_string_a_served_installer_prints_says_vixi(served, name):
         if line.lstrip().startswith("#") or not (call := _PRINTED.search(line)):
             continue
         for text in _QUOTED.findall(line[call.end():]):
-            for known in _KNOWN_PRINTED:
-                text = text.replace(known, "")
             if offending(text):
                 printed.append(f"{name}:{number}: {line.strip()}")
     assert printed == []

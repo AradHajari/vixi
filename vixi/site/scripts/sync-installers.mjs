@@ -8,7 +8,8 @@
  *   - upstream docs and installer URLs become tavix.dev (the app's URL rewrites);
  *   - "Hermes Agent" in what the installer prints becomes "Vixi" (box rows keep their width), and every string an
  *     output call prints (`log`, `fail`, `Write-Ok`, …) names Vixi and the `vixi` command, never Hermes or `hermes`
- *     (tests/vixi_brand/test_cli_visible_copy.py runs the served copy).
+ *     (tests/vixi_brand/test_cli_visible_copy.py runs the served copy);
+ *   - the desktop app `-IncludeDesktop` builds and links is the checkout's own build, `Vixi Dev.exe` / `Vixi Dev.lnk`.
  * The sha256-pinned uv/Git mirror on upstream's asset host stays: it is a download fallback whose bytes are
  * checked against the pinned digests, not a link anyone opens.
  *
@@ -21,6 +22,14 @@ import { URL_RULES } from "../../desktop/brand-transform.mjs";
 
 const site = path.resolve(import.meta.dirname, "..");
 const repo = path.resolve(site, "../..");
+
+// The desktop app a checkout builds (`--include-desktop`): apps/desktop/product-identity.cjs's default variant,
+// "<pascal> Dev" (vixi/desktop/identity.test.mjs pins it to the brand tokens; vixi/backend/desktop_names.py is the
+// Python side). Upstream's install.ps1 probes `Hermes.exe` and names its shortcuts `Hermes.lnk`, which a Vixi build
+// never writes.
+const tokens = JSON.parse(fs.readFileSync(path.join(repo, "vixi/brand/tokens.json"), "utf8"));
+export const DESKTOP_SOURCE_BUILD = `${tokens.identity.pascal} Dev`;
+const DESKTOP_FILES = /\bHermes\.(exe|lnk)\b/g;
 export const INSTALLERS = ["install.sh", "install.ps1", "install.cmd"];
 
 const UPSTREAM_REPO = /NousResearch\/hermes-agent/g;
@@ -69,6 +78,7 @@ export function brandInstaller(source, file) {
       .replace(/\bHermes Agent\b/g, "Vixi")
       .replace(/\bAI agent by Nous Research\b/g, "AI agent by Vixi AI")
       .replace(/Run: hermes(["'])/g, "Run: vixi$1");
+    next = next.replace(DESKTOP_FILES, (_m, ext) => `${DESKTOP_SOURCE_BUILD}.${ext}`);
     return keepWidth(line, brandOutputCalls(next));
   }).join("\n");
   if (/hermes-agent\.nousresearch\.com|NousResearch\/hermes-agent/i.test(out)) throw new Error(`${file}: an upstream link is left`);

@@ -521,6 +521,9 @@ def _upstream_nous_defaults(request, monkeypatch):
     from vixi.backend import cli_stdio
     monkeypatch.setattr(cli_stdio, "ENABLED", False)
     monkeypatch.setenv(cli_stdio.ENABLED_ENV, "0")
+    # The desktop app's names on disk: upstream's fixtures build `Hermes.app`, `Hermes.exe`, `linux-unpacked/hermes`.
+    from vixi.backend import desktop_names
+    monkeypatch.setenv(desktop_names.NAMES_ENV, "upstream")
     monkeypatch.setitem(DEFAULT_CONFIG["telemetry"]["shared_metrics"], "endpoint", upstream_endpoint)
     monkeypatch.setattr(shared_metrics_send_config, "DEFAULT_ENDPOINT", upstream_endpoint)
     if request.module is not None and vars(request.module).get("DEFAULT_ENDPOINT") == VIXI_TELEMETRY_ENDPOINT:  # imported by name
