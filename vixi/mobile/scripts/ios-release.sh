@@ -85,10 +85,13 @@ EOF
 fi
 echo '</dict></plist>' >> "$plist"
 
+# A leftover .ipa from an earlier run must not pass for this export's (xcodebuild rewrites the options plist
+# after reading it, so a timestamp test against it cannot tell them apart).
+find "$out" -maxdepth 1 -name '*.ipa' -delete 2>/dev/null || true
 # Xcode's IPA step runs the first rsync on PATH and fails ("Copy failed") with Homebrew's rsync 3.x.
 PATH="/usr/bin:$PATH" xcodebuild -exportArchive -archivePath "$archive" -exportPath "$out" \
   -exportOptionsPlist "$plist" -allowProvisioningUpdates ${auth_args[@]+"${auth_args[@]}"}
-ipa="$(find "$out" -maxdepth 1 -name '*.ipa' -newer "$plist" | head -n 1)"
+ipa="$(find "$out" -maxdepth 1 -name '*.ipa' | head -n 1)"
 [ -n "$ipa" ] || { echo "ios-release: the export wrote no .ipa into $out" >&2; exit 1; }
 ipa="$(cd "$(dirname "$ipa")" && pwd)/$(basename "$ipa")"
 echo "Exported: $ipa"

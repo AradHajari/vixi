@@ -197,3 +197,12 @@ def run_doctor(args):
             maybe_run_live_checks(args, total.manual_issues)
     _print_summary(should_fix, total)
     return int(bool(total.issues or total.manual_issues))
+
+
+# Vixi (vixi/UPSTREAM-EDITS.md): no Nous Portal sign-in row unless the Nous Portal is offered or in use.
+try:
+    from vixi.backend.nous_portal import without_nous_doctor_row as _vixi_without_nous_doctor_row
+except ImportError:
+    pass
+else:
+    _login_row = _vixi_without_nous_doctor_row(_login_row)  # ty: ignore[invalid-assignment]  # same call shape, wrapped

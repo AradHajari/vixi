@@ -129,3 +129,27 @@ def test_nous_in_use_reads_config(monkeypatch):
     config["model"] = {"provider": "nous", "default": "x"}
     save_config(config)
     assert nous_portal.nous_in_use() is True
+
+
+def test_doctor_skips_the_nous_row_unless_in_use(monkeypatch):
+    from hermes_cli import doctor
+    from vixi.backend import nous_portal
+
+    seen: list[str] = []
+    row = nous_portal.without_nous_doctor_row(lambda label, *a, **k: seen.append(label) or False)
+    monkeypatch.setattr(nous_portal, "nous_in_use", lambda: False)
+    assert row("Nous Portal auth", {}) is True
+    assert row("OpenAI Codex auth", {}) is False
+    assert seen == ["OpenAI Codex auth"]
+    monkeypatch.setattr(nous_portal, "nous_in_use", lambda: True)
+    row("Nous Portal auth", {})
+    assert seen[-1] == "Nous Portal auth"
+    assert doctor._login_row.__wrapped__ is not None  # the hook is installed on doctor's own helper
+
+
+def test_doctor_shows_the_nous_row_when_offered(nous_on):
+    from vixi.backend import nous_portal
+
+    seen: list[str] = []
+    nous_portal.without_nous_doctor_row(lambda label, *a, **k: seen.append(label) or True)("Nous Portal auth", {})
+    assert seen == ["Nous Portal auth"]

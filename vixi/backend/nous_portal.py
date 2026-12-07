@@ -101,6 +101,22 @@ def into_nous_slot(rows: list[dict[str, Any]], key: str = "id") -> list[dict[str
     return out
 
 
+NOUS_DOCTOR_LABEL = "Nous Portal auth"
+
+
+def without_nous_doctor_row(login_row: Callable[..., bool]) -> Callable[..., bool]:
+    """Wrap ``hermes_cli.doctor._login_row``: ``vixi doctor`` skips the Nous Portal sign-in row unless the Nous
+    Portal is offered or this home already uses it (:func:`hidden`), like every provider list."""
+
+    @wraps(login_row)
+    def wrapper(label: str, *args: Any, **kwargs: Any) -> bool:
+        if label == NOUS_DOCTOR_LABEL and hidden():
+            return True
+        return login_row(label, *args, **kwargs)
+
+    return wrapper
+
+
 def vixi_in_nous_slot(build: Callable[[], list[dict[str, Any]]]) -> Callable[[], list[dict[str, Any]]]:
     """Wrap a builder of provider rows keyed by ``id`` (the accounts list) with :func:`into_nous_slot`."""
 
