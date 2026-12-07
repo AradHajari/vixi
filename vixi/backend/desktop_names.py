@@ -33,7 +33,8 @@ APP_IDS: tuple[str, ...] = ("dev.tavix.vixi-dev", "dev.tavix.vixi", "dev.tavix.v
 #: ``upstream`` answers with upstream's ``Hermes`` names: upstream's tests build ``Hermes.app`` fixtures, in-process
 #: and in the CLIs they start (tests/conftest.py sets it).
 NAMES_ENV = "VIXI_DESKTOP_NAMES"
-_UPSTREAM = {"release": "Hermes", "source_build": "Hermes", "names": ("Hermes",), "ids": ("com.nousresearch.hermes",)}
+_UPSTREAM_NAME = "Hermes"
+_UPSTREAM_IDS: tuple[str, ...] = ("com.nousresearch.hermes",)
 
 
 def _upstream() -> bool:
@@ -42,22 +43,22 @@ def _upstream() -> bool:
 
 def release() -> str:
     """The release app's name (``/Applications/Vixi.app``, its userData folder, the NSIS install folder)."""
-    return _UPSTREAM["release"] if _upstream() else RELEASE
+    return _UPSTREAM_NAME if _upstream() else RELEASE
 
 
 def source_build() -> str:
     """The app a checkout builds (``vixi desktop``, ``--include-desktop``)."""
-    return _UPSTREAM["source_build"] if _upstream() else SOURCE_BUILD
+    return _UPSTREAM_NAME if _upstream() else SOURCE_BUILD
 
 
 def app_names() -> tuple[str, ...]:
     """Every variant's name, the checkout's own build first."""
-    return _UPSTREAM["names"] if _upstream() else APP_NAMES
+    return (_UPSTREAM_NAME,) if _upstream() else APP_NAMES
 
 
 def app_ids() -> tuple[str, ...]:
     """Every variant's app id."""
-    return _UPSTREAM["ids"] if _upstream() else APP_IDS
+    return _UPSTREAM_IDS if _upstream() else APP_IDS
 
 
 def mac_bundles() -> tuple[str, ...]:

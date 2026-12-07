@@ -31,7 +31,10 @@ import os
 import sys
 from collections.abc import Callable, Iterable, Sequence
 from functools import wraps
-from typing import Any
+from typing import Any, ParamSpec, TypeVar
+
+_P = ParamSpec("_P")
+_R = TypeVar("_R")
 
 from vixi.backend.brand import rebrand_text
 
@@ -121,14 +124,14 @@ def brand_stdio() -> bool:
     return True
 
 
-def branding_stdio_setup(configure: Callable[..., Any]) -> Callable[..., Any]:
+def branding_stdio_setup(configure: Callable[_P, _R]) -> Callable[_P, _R]:
     """Wrap ``hermes_cli.stdio.configure_windows_stdio``, which ``hermes_cli.main.main`` calls before anything prints:
     after it, the CLI's streams are branded for this command line. Other callers (``python -m gateway.run``, the
     legacy REPL entry) either have no ``hermes_cli.main`` loaded or an argv that names no CLI command, so their
     streams stay as they are."""
 
     @wraps(configure)
-    def wrapper(*args: Any, **kwargs: Any) -> Any:
+    def wrapper(*args: _P.args, **kwargs: _P.kwargs) -> _R:
         result = configure(*args, **kwargs)
         builtin = getattr(sys.modules.get("hermes_cli.main"), "_BUILTIN_SUBCOMMANDS", None)
         if builtin is not None:
