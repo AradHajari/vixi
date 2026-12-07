@@ -1,22 +1,21 @@
-# Vixi: the Intel (x64) macOS desktop app on a GitHub-hosted Intel runner (vixi/UPSTREAM-EDITS.md).
+# Vixi: the Intel (x64) macOS desktop app, built UNSIGNED on a GitHub-hosted Intel runner
+# (vixi/UPSTREAM-EDITS.md).
 #
 # Upstream's build path packages for the host it runs on (scripts/bundles/desktop_prepare.py refuses
 # a target other than the host's) and ships darwin-arm64 only; PM pins every payload package for
-# darwin-x64 too. The Apple Silicon release is built and signed on the owner's Mac
-# (vixi/desktop/mac/release.sh); this job runs the same driver, prepare then package, natively on
-# macos-15-intel, as upstream's build-darwin job does.
+# darwin-x64 too. This job runs the same driver as vixi/desktop/mac/release.sh, prepare then package,
+# natively on macos-15-intel, as upstream's build-darwin job does.
 #
-# sign: true signs with a Developer ID Application certificate and notarizes, both through upstream's
-# hooks (mac-sign.mjs, notarize.mjs, notarize-dmg.mjs), from these repository secrets:
-#   CSC_LINK            base64 of the Developer ID Application certificate + private key (.p12)
-#   CSC_KEY_PASSWORD    the .p12 password
-#   APPLE_API_KEY_P8    App Store Connect API key (.p8 contents, Developer role) for notarytool
-#   APPLE_API_KEY_ID, APPLE_API_ISSUER   its key id and issuer id
-# Unsigned runs check the build only and are never published.
+# No signing material lives in GitHub. The Developer ID certificate stays in the owner's keychain:
+# vixi/desktop/mac/release-x64.sh downloads this run's artifact, signs the app there (nested payload,
+# hardened runtime, upstream's entitlements), notarizes it with the vixi-notary keychain profile,
+# rebuilds the DMG, zip, blockmaps and the x64 feed, and merges the feed into the release's
+# stable-mac.yml (vixi/desktop/mac/merge_feed.py). codesign and notarytool handle x64 binaries on
+# Apple Silicon without Rosetta.
 #
-# publish: true (needs sign) uploads the DMG, zip and blockmaps to the v<version> release and merges
-# this build's stable-mac.yml into the release's (vixi/desktop/mac/merge_feed.py), so Intel Macs get
-# updates from the same feed as Apple Silicon ones.
+# ref builds another commit or tag (default: the dispatched commit), e.g. v0.24.0 with this
+# workflow from main. The artifact vixi-<version>-darwin-x64-unsigned holds the unsigned DMG, zip,
+# blockmaps and feed, and Vixi-<version>-mac-x64-unsigned-app.tar (the .app, symlinks intact).
 name: Vixi macOS x64 desktop
 
 on:
@@ -26,14 +25,10 @@ on:
         description: App version X.Y.Z stamped on the packages
         default: 0.23.7
         type: string
-      sign:
-        description: Sign and notarize (needs the CSC_* and APPLE_API_* secrets)
-        default: false
-        type: boolean
-      publish:
-        description: Upload to this repository's v<version> release and merge the update feed (needs sign)
-        default: false
-        type: boolean
+      ref:
+        description: Commit or tag to build (empty = the dispatched commit), e.g. v0.24.0
+        default: ''
+        type: string
   push:
     branches: [vixi/mac-x64-build]
 
@@ -49,12 +44,11 @@ env:
 
 jobs:
   build:
-    name: bundled darwin-x64${{ inputs.sign && ' (signed)' || ' (unsigned)' }}
+    name: bundled darwin-x64 (unsigned)
     runs-on: macos-15-intel
     timeout-minutes: 330
     env:
       HERMES_DESKTOP_VARIANT: bundled
-      SIGN: ${{ inputs.sign && 'true' || 'false' }}
     steps:
       - name: Disable Spotlight indexing for DMG staging
         run: sudo mdutil -a -i off || true
@@ -62,46 +56,13 @@ jobs:
       - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7.0.1
         with:
           persist-credentials: false
+          ref: ${{ inputs.ref || github.sha }}
 
       - name: Check the host
         run: |
           uname -m
           sw_vers
           [ "$(uname -m)" = x86_64 ] || { echo "::error::not an Intel runner"; exit 1; }
-
-      - name: Require signing credentials
-        if: env.SIGN == 'true'
-        env:
-          CSC_LINK: ${{ secrets.CSC_LINK }}
-          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
-          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
-          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
-          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
-        run: |
-          missing=()
-          for name in CSC_LINK CSC_KEY_PASSWORD APPLE_API_KEY_P8 APPLE_API_KEY_ID APPLE_API_ISSUER; do
-            [ -z "${!name}" ] && missing+=("$name")
-          done
-          if [ ${#missing[@]} -gt 0 ]; then
-            echo "::error::sign is set but these repository secrets are missing: ${missing[*]}"
-            exit 1
-          fi
-
-      # Upstream's steps: the key as a file for notarytool, then a seconds-long credential check.
-      - name: Write App Store Connect key for notarytool
-        if: env.SIGN == 'true'
-        env:
-          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
-        run: |
-          printf '%s\n' "$APPLE_API_KEY_P8" > "$RUNNER_TEMP/apple-api-key.p8"
-          echo "APPLE_API_KEY=$RUNNER_TEMP/apple-api-key.p8" >> "$GITHUB_ENV"
-
-      - name: Verify App Store Connect credentials for notarytool
-        if: env.SIGN == 'true'
-        env:
-          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
-          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
-        run: python3 -m scripts.ci.check_macos_notary_auth
 
       - name: Select Xcode 26 for the macOS 26 layered icon
         run: |
@@ -112,12 +73,6 @@ jobs:
             exit 1
           fi
           echo "DEVELOPER_DIR=$xcode/Contents/Developer" >> "$GITHUB_ENV"
-
-      # stapler/notarytool drop QUIC connections on GitHub's macOS runners (upstream's step).
-      - name: Disable QUIC (UDP 443) for the rest of the job
-        run: |
-          echo 'block return out quick proto udp to any port 443' | sudo pfctl -a com.apple/hermes-no-quic -f -
-          sudo pfctl -E || true
 
       - name: Make the local release claim tag
         run: |
@@ -130,7 +85,7 @@ jobs:
             echo "RELEASE_CLAIM_OBJECT=$(git rev-parse "refs/tags/$claim")"
             echo "HERMES_PAYLOAD_TAG=v$VIXI_VERSION"
             echo "HERMES_PAYLOAD_VERSION=$VIXI_VERSION"
-            echo "HERMES_RELEASE_COMMIT=$GITHUB_SHA"
+            echo "HERMES_RELEASE_COMMIT=$(git rev-parse HEAD)"
           } >> "$GITHUB_ENV"
 
       - name: Restore desktop dependency inputs
@@ -166,14 +121,9 @@ jobs:
         env:
           PYTHONUTF8: '1'
           HERMES_MAC_SIGNATURE_CACHE: ${{ github.workspace }}/.cache/mac-payload-signatures
-          DEBUG: 'electron-osx-sign*,electron-notarize*'
-          APPLE_API_KEY_ID: ${{ inputs.sign && secrets.APPLE_API_KEY_ID || '' }}
-          APPLE_API_ISSUER: ${{ inputs.sign && secrets.APPLE_API_ISSUER || '' }}
-          CSC_LINK: ${{ inputs.sign && secrets.CSC_LINK || '' }}
-          CSC_KEY_PASSWORD: ${{ inputs.sign && secrets.CSC_KEY_PASSWORD || '' }}
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
         run: |
           ulimit -n 16384 || true
-          if [ "$SIGN" != true ]; then export CSC_IDENTITY_AUTO_DISCOVERY=false; fi
           python3 scripts/bundles/desktop.py --prepared "$RUNNER_TEMP/desktop-job/prepared.json" --variant bundled
 
       - name: Check the packages
@@ -192,15 +142,13 @@ jobs:
           binary="$(file "$app/Contents/MacOS/Vixi")"; echo "$binary"
           grep -q x86_64 <<< "$binary"
           plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist"
-          if [ "$SIGN" = true ]; then
-            codesign --verify --deep --strict --verbose=2 "$app"
-            xcrun stapler validate "$app"
-            assessment="$(spctl -a -vvv -t exec "$app" 2>&1)"; echo "$assessment"
-            grep -q "source=Notarized Developer ID" <<< "$assessment"
-            xcrun stapler validate "$release/Vixi-$VIXI_VERSION-mac-x64.dmg"
-            spctl -a -t open --context context:primary-signature -vvv "$release/Vixi-$VIXI_VERSION-mac-x64.dmg"
-          fi
           echo "APP=$app" >> "$GITHUB_ENV"
+
+      - name: Archive the app (symlinks intact) for local signing, before any launch
+        run: |
+          set -euo pipefail
+          tar -C "$(dirname "$APP")" -cf "apps/desktop/release/Vixi-$VIXI_VERSION-mac-x64-unsigned-app.tar" Vixi.app
+          ls -l apps/desktop/release/*.tar
 
       - name: Launch until the local gateway is ready
         run: |
@@ -219,8 +167,9 @@ jobs:
       - name: Upload the packages
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: vixi-${{ env.VIXI_VERSION }}-darwin-x64${{ inputs.sign && '' || '-unsigned' }}
+          name: vixi-${{ env.VIXI_VERSION }}-darwin-x64-unsigned
           path: |
+            apps/desktop/release/Vixi-*-mac-x64-unsigned-app.tar
             apps/desktop/release/Vixi-*-mac-x64.dmg
             apps/desktop/release/Vixi-*-mac-x64.zip
             apps/desktop/release/*.blockmap
@@ -229,42 +178,3 @@ jobs:
           retention-days: 14
           compression-level: 0
 
-  publish:
-    name: upload to the v${{ inputs.version }} release
-    needs: [build]
-    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.publish && inputs.sign && needs.build.result == 'success' }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    permissions:
-      contents: write
-    env:
-      VIXI_VERSION: ${{ inputs.version }}
-    steps:
-      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7.0.1
-        with:
-          persist-credentials: false
-
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
-        with:
-          name: vixi-${{ inputs.version }}-darwin-x64
-          path: dist
-
-      - name: Upload the x64 packages and merge the feed
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          tag="v$VIXI_VERSION"
-          cd dist
-          shopt -s nullglob
-          gh release upload "$tag" --repo "$GITHUB_REPOSITORY" --clobber -- Vixi-*-mac-x64.dmg Vixi-*-mac-x64.zip Vixi-*-mac-x64.*.blockmap
-          mkdir released
-          if gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern stable-mac.yml --dir released; then
-            python3 -I ../vixi/desktop/mac/merge_feed.py released/stable-mac.yml stable-mac.yml > merged.yml
-          else
-            echo "::warning::$tag has no stable-mac.yml yet; publishing the x64 feed alone"
-            cp stable-mac.yml merged.yml
-          fi
-          cat merged.yml
-          mv merged.yml stable-mac.yml
-          gh release upload "$tag" --repo "$GITHUB_REPOSITORY" --clobber -- stable-mac.yml
