@@ -183,6 +183,9 @@ _BOOTSTRAP_FILES = {"scripts/install.sh", "setup-hermes.sh"}
 # Vixi (vixi/UPSTREAM-EDITS.md): the brand build plugins the web, TUI and Desktop builds load, and the
 # copy rules and assets they read, are part of every build an update runs.
 _VIXI_BUILD_PLUGINS = ("vixi/desktop/", "vixi/tui/", "vixi/web/", "vixi/brand/")
+# The update path's own Vixi modules: `hermes desktop` and the launch-time completion find the app by
+# its Vixi names (desktop_names) and print through the brand stdio chokepoint (cli_stdio).
+_VIXI_UPDATE_MODULES = ("vixi/backend/desktop_names.py", "vixi/backend/cli_stdio.py")
 _DESKTOP_UPDATER_PATHS = ("scripts/desktop-update/", "tests/_fixtures/")
 _DESKTOP_UPDATER_TEST_PREFIX = "tests/scripts/desktop_update/"
 _DESKTOP_UPDATER_FILES = {
@@ -507,6 +510,7 @@ _E2E_LANES: dict[str, tuple[str, ...]] = {
     ),
     "e2e_upgrade": (
         *_VIXI_BUILD_PLUGINS,
+        *_VIXI_UPDATE_MODULES,
         *_PY_TEST_HARNESS,
         *_DEP_MANIFESTS,
         "tests/e2e/core/upgrade/",
@@ -564,6 +568,7 @@ _E2E_LANES: dict[str, tuple[str, ...]] = {
     ),
     "e2e_desktop_update": (
         *_VIXI_BUILD_PLUGINS,
+        *_VIXI_UPDATE_MODULES,
         *_DESKTOP_E2E_SHARED,
         "apps/desktop/e2e/update/",
         "apps/desktop/electron/updater",
