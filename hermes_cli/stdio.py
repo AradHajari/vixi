@@ -127,4 +127,4 @@ try:
 except ImportError:
     pass
 else:
-    configure_windows_stdio = _vixi_branding_stdio_setup(configure_windows_stdio)
+    configure_windows_stdio = _vixi_branding_stdio_setup(configure_windows_stdio)  # ty: ignore[invalid-assignment]  # same signature, wrapped
