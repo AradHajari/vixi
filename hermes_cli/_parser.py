@@ -386,9 +386,35 @@ class HermesArgumentParser(argparse.ArgumentParser):
         # Vixi brand layer (vixi/UPSTREAM-EDITS.md): the product name in every `--help` page. Imported
         # here, not at the top: hermes_bootstrap imports this module before any application code, and
         # the update/recovery closure (update_cmd._UPDATE_CRITICAL_FILES) must not depend on vixi/.
-        from vixi.backend.brand import rebrand_text
+        from vixi.backend.brand import rebrand_argparse
 
-        return rebrand_text(super().format_help())
+        return rebrand_argparse(super().format_help())
+
+    def _get_formatter(self):
+        # Vixi brand layer (vixi/UPSTREAM-EDITS.md): help and description text is branded before argparse wraps it,
+        # so a command example split across two lines (`a bare 'hermes` / `setup'`) still reads `vixi setup`.
+        formatter = super()._get_formatter()
+        try:
+            from vixi.backend.brand import rebrand_text
+        except ImportError:
+            return formatter
+        split_lines, fill_text = formatter._split_lines, formatter._fill_text
+        formatter._split_lines = lambda text, width: split_lines(rebrand_text(text), width)
+        formatter._fill_text = lambda text, width, indent: fill_text(rebrand_text(text), width, indent)
+        return formatter
+
+    def _print_message(self, message, file=None):
+        # Vixi brand layer (vixi/UPSTREAM-EDITS.md): usage blocks and errors (`hermes: 'x' is not a command`)
+        # name `vixi`. Guarded: a tree without vixi/ (update recovery) still prints upstream's text.
+        try:
+            from vixi.backend.cli_stdio import enabled as _vixi_enabled
+            from vixi.backend.brand import rebrand_argparse
+        except ImportError:
+            pass
+        else:
+            if message and _vixi_enabled():
+                message = rebrand_argparse(message)
+        super()._print_message(message, file)
 
 
 def build_top_level_parser():

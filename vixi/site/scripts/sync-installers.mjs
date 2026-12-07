@@ -6,7 +6,9 @@
  * Each is upstream's installer (scripts/install.{sh,ps1,cmd}) with its logic unchanged, repointed and branded:
  *   - the source repository, release lookups and official-checkout checks name github.com/AradHajari/vixi;
  *   - upstream docs and installer URLs become tavix.dev (the app's URL rewrites);
- *   - "Hermes Agent" in what the installer prints becomes "Vixi" (box rows keep their width).
+ *   - "Hermes Agent" in what the installer prints becomes "Vixi" (box rows keep their width), and every string an
+ *     output call prints (`log`, `fail`, `Write-Ok`, …) names Vixi and the `vixi` command, never Hermes or `hermes`
+ *     (tests/vixi_brand/test_cli_visible_copy.py runs the served copy).
  * The sha256-pinned uv/Git mirror on upstream's asset host stays: it is a download fallback whose bytes are
  * checked against the pinned digests, not a link anyone opens.
  *
@@ -33,6 +35,30 @@ function keepWidth(before, after) {
   return after.replace(box, (_m, left, body, right) => left + body.padEnd(was[2].length) + right);
 }
 
+// A call that prints its quoted arguments: the installers' output helpers (install.sh `log`/`fail`/`run_logged`…,
+// install.ps1 `Log`/`Write-Ok`/`Fail`/`Invoke-Logged`…) and the shells' own. Only those strings are copy; the rest of
+// a line is code (`"$INSTALL_DIR/.hermes/bin/hermes" setup`, `hermes_cli/…`, `HERMES_HOME`) and is never touched.
+const OUTPUT_CALL =
+  /(?:^|[\s;&|(){])(?:echo|printf|log|log_success|log_warn|log_error|fail|run_logged|Log|Write-Ok|Write-Warn|Write-Err|Write-Host|Write-Verbose|Fail|Invoke-Logged|\[Console\]::Error\.WriteLine\()\s*(?=["'])/;
+const QUOTED = /"(?:[^"\\`]|[\\`].)*"|'[^']*'/g;
+
+/** Printed text: the product name, the `hermes` command (now `vixi`; `hermes` stays an alias, never advertised) and
+ * the `[hermes]` line tag. Names that only look alike stay: `--hermes-home`, `hermes-install-autostash-…`,
+ * `.hermes`, `Hermes.exe`, `$HERMES_HOME`. */
+function brandPrinted(text) {
+  return text
+    .replace(/\[hermes\](?= )/g, "[vixi]")
+    .replace(/(?<![\w/.$\\-])hermes(?![\w-])/g, "vixi")
+    .replace(/(?<![\w/.$\\-])Hermes(?![\w.-])/g, "Vixi");
+}
+
+function brandOutputCalls(line) {
+  const call = OUTPUT_CALL.exec(line);
+  if (!call) return line;
+  const start = call.index + call[0].length;
+  return line.slice(0, start) + line.slice(start).replace(QUOTED, brandPrinted);
+}
+
 /** One installer as the site serves it (scripts/install.<ext> → public/install.<ext>). */
 export function brandInstaller(source, file) {
   const out = source.split("\n").map((line) => {
@@ -43,7 +69,7 @@ export function brandInstaller(source, file) {
       .replace(/\bHermes Agent\b/g, "Vixi")
       .replace(/\bAI agent by Nous Research\b/g, "AI agent by Vixi AI")
       .replace(/Run: hermes(["'])/g, "Run: vixi$1");
-    return keepWidth(line, next);
+    return keepWidth(line, brandOutputCalls(next));
   }).join("\n");
   if (/hermes-agent\.nousresearch\.com|NousResearch\/hermes-agent/i.test(out)) throw new Error(`${file}: an upstream link is left`);
   return out;

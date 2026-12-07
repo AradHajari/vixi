@@ -25,9 +25,9 @@ SUITE_OPT_OUTS: dict[str, str] = {
     "HERMES_DISABLE_LAZY_INSTALLS": "1",
 }
 #: Vixi (vixi/UPSTREAM-EDITS.md): the switches ``_upstream_nous_defaults`` in tests/conftest.py sets so
-#: upstream's tests see upstream's defaults (no scoped memory, no default-on Vixi plugins); a child keeps
+#: upstream's tests see upstream's defaults (no scoped memory, no default-on Vixi plugins, unbranded CLI text); a child keeps
 #: them when its parent has them.
-VIXI_UPSTREAM_DEFAULTS: tuple[str, ...] = ("VIXI_SCOPED_MEMORY_DEFAULT", "VIXI_DEFAULT_ON_PLUGINS")
+VIXI_UPSTREAM_DEFAULTS: tuple[str, ...] = ("VIXI_SCOPED_MEMORY_DEFAULT", "VIXI_DEFAULT_ON_PLUGINS", "VIXI_CLI_BRAND")
 
 
 def hermes_child_env(keep: Iterable[str] | Callable[[str], bool], **overrides: str) -> dict[str, str]:

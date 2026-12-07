@@ -517,6 +517,10 @@ def _upstream_nous_defaults(request, monkeypatch):
     # The processes these tests start get upstream's defaults too: no scoped memory, no default-on Vixi plugins.
     monkeypatch.setenv(memory_default.ENABLED_ENV, "0")
     monkeypatch.setenv("VIXI_DEFAULT_ON_PLUGINS", "")  # vixi/backend/bundled_plugins.py DEFAULT_ON (the planner)
+    # Upstream's CLI text on stdout/stderr and in argparse errors, in-process and in the CLIs these tests start.
+    from vixi.backend import cli_stdio
+    monkeypatch.setattr(cli_stdio, "ENABLED", False)
+    monkeypatch.setenv(cli_stdio.ENABLED_ENV, "0")
     monkeypatch.setitem(DEFAULT_CONFIG["telemetry"]["shared_metrics"], "endpoint", upstream_endpoint)
     monkeypatch.setattr(shared_metrics_send_config, "DEFAULT_ENDPOINT", upstream_endpoint)
     if request.module is not None and vars(request.module).get("DEFAULT_ENDPOINT") == VIXI_TELEMETRY_ENDPOINT:  # imported by name

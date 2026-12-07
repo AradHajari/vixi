@@ -105,6 +105,7 @@ jobs:
           tag="$VIXI_VERSION-$ARCH"
           docker build "${labels[@]}" --label "org.opencontainers.image.description=Vixi agent: the self-hosted and cloud agent container" \
             --file vixi/cloud/images/agent/Dockerfile --build-arg HERMES_BASE=vixi/hermes-base:ci \
+            --build-arg VIXI_IMAGE="$REGISTRY/vixi-agent" \
             --tag "$REGISTRY/vixi-agent:$tag" .
           docker build "${labels[@]}" --label "org.opencontainers.image.description=Vixi accounts: sign-in, provisioner and migrations" \
             --tag "$REGISTRY/vixi-accounts:$tag" vixi/cloud/accounts
@@ -118,6 +119,8 @@ jobs:
           tag="$VIXI_VERSION-$ARCH"
           docker run --rm --entrypoint /opt/hermes/.venv/bin/python3 "$REGISTRY/vixi-agent:$tag" -c \
             'import json; s=json.load(open("/opt/hermes/install-stamp.json")); print(s["displayVersion"], s["commit"]); assert s["baseVersion"] == "'"$VIXI_VERSION"'"'
+          docker run --rm --entrypoint /opt/hermes/.venv/bin/python3 "$REGISTRY/vixi-agent:$tag" -c \
+            'import json; p=json.load(open("/etc/hermes/image-provenance.json")); print(p); assert p["version"] == "'"$VIXI_VERSION"'" and p["image"] == "'"$REGISTRY/vixi-agent"'"'
           docker run --rm --entrypoint sh "$REGISTRY/vixi-agent:$tag" -c 'test -x /etc/cont-init.d/03-vixi-cloud && test -f /opt/vixi/plugins/vixi-cloud/plugin.yaml'
           docker run --rm --entrypoint node "$REGISTRY/vixi-accounts:$tag" -e 'require("fs").accessSync("/app/worker/provisioner.js"); require("fs").accessSync("/app/web/server.js")'
           docker run --rm --entrypoint sh "$REGISTRY/vixi-agent-firewall:$tag" -c 'command -v iptables && test -x /usr/local/bin/vixi-agent-firewall'

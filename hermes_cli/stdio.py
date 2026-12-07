@@ -118,3 +118,13 @@ def _augment_path_with_known_tools() -> None:
     prepend = [d for d in candidate_dirs if os.path.isdir(d) and d.lower() not in existing_lower]
     if prepend:
         os.environ["PATH"] = os.pathsep.join([*prepend, existing])
+
+
+# Vixi brand layer (vixi/UPSTREAM-EDITS.md): the CLI's stdio setup also routes a command's prints through the copy
+# rules (vixi/backend/cli_stdio.py decides which commands). Guarded: a tree without vixi/ still runs.
+try:
+    from vixi.backend.cli_stdio import branding_stdio_setup as _vixi_branding_stdio_setup
+except ImportError:
+    pass
+else:
+    configure_windows_stdio = _vixi_branding_stdio_setup(configure_windows_stdio)

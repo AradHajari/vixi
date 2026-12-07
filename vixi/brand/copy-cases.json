@@ -118,7 +118,8 @@
       ["hermes -c resumes your most recent CLI session.", "vixi -c resumes your most recent CLI session."],
       ["tags the session for filtering in hermes sessions list.", "tags the session for filtering in vixi sessions list."],
       ["   hermes {profile_arg}sessions recover --source {db_path}", "   vixi {profile_arg}sessions recover --source {db_path}"],
-      ["usage: hermes [-h] [--version]", "usage: vixi [-h] [--version]"]
+      ["usage: hermes [-h] [--version]", "usage: vixi [-h] [--version]"],
+      ["  docker pull nousresearch/hermes-agent:latest", "  docker pull ghcr.io/aradhajari/vixi-agent:latest"]
     ],
     "kept": ["Nous Portal", "Nous Research", "Sign in to Nous Portal first", "Nous Research Hermes 3 & 4 models",
              "the hermes_cli package", "s6-setuidgid hermes", "/opt/hermes/bin/hermes", "hermes"]

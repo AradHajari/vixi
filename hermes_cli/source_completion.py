@@ -191,6 +191,12 @@ def _bootstrap_command(root: Path, argv: list[str]) -> list[str]:
 def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     prepared = _PREPARED in argv
+    try:  # Vixi brand layer (vixi/UPSTREAM-EDITS.md): the installers' completion output names `vixi`
+        from vixi.backend.cli_stdio import brand_stdio
+    except ImportError:  # a tree without vixi/ still completes
+        pass
+    else:
+        brand_stdio()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--desktop", action="store_true",

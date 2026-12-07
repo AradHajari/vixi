@@ -106,10 +106,35 @@ def _realign_command_rows(original: str, text: str) -> str:
     out = []
     for old, new in zip(old_lines, new_lines, strict=True):
         short = len(old) - len(new)
-        if 0 < short and new.count("vixi") > old.count("vixi") and (gap := _COMMAND_ROW_GAP.search(new)):
+        # The gap after the command, not one before it (`Pause it:     vixi curator pause` keeps its label column).
+        if 0 < short and new.count("vixi") > old.count("vixi") and (
+                gap := _COMMAND_ROW_GAP.search(new, new.find("vixi"))):
             new = new[:gap.end()] + " " * short + new[gap.end():]
         out.append(new)
     return "\n".join(out)
+
+
+# The CLI parser's prog ("hermes", "hermes gateway") where argparse prints it: the usage line and an error's prefix.
+_USAGE_PROG = re.compile(r"^usage: hermes(?= |$)")
+_ERROR_PROG = re.compile(r"^hermes(?=: )", re.MULTILINE)
+
+
+def rebrand_argparse(text: str) -> str:
+    """Brand what the CLI's argparse prints (a help page, a usage block, an error): :func:`rebrand_text`, plus
+    the prog where argparse puts it. ``usage: hermes`` becomes ``usage: vixi`` with its wrapped lines moved left
+    by the difference (argparse indents them under the prog), and ``hermes: error: …`` says ``vixi:``."""
+    if not isinstance(text, str) or "hermes" not in text:
+        return rebrand_text(text)
+    lines, out, in_usage = text.split("\n"), [], False
+    for line in lines:
+        if _USAGE_PROG.match(line):
+            line, in_usage = _USAGE_PROG.sub("usage: vixi", line), True
+        elif in_usage and line.startswith("  ") and line.strip():
+            line = line[2:]
+        else:
+            in_usage = False
+        out.append(line)
+    return rebrand_text(_ERROR_PROG.sub("vixi", "\n".join(out)))
 
 
 # "Hermes Agent" / "Hermes Desktop" / "Hermes desktop": phrases that can only mean the product.

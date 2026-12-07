@@ -30,8 +30,12 @@ COPY --chown=root:root vixi/plugins/vixi_cloud/dashboard/ /opt/vixi/plugins/vixi
 COPY --chown=root:root vixi/plugins/vixi_computer/__init__.py vixi/plugins/vixi_computer/plugin.yaml \
      /opt/vixi/plugins/vixi-computer/
 COPY --chown=root:root vixi/cloud/images/agent/SOUL.md vixi/cloud/images/agent/configure.py \
-     vixi/cloud/images/agent/policy.py /opt/vixi/
+     vixi/cloud/images/agent/policy.py vixi/cloud/images/agent/provenance.py /opt/vixi/
 COPY --chown=root:root --chmod=0755 vixi/cloud/images/agent/03-vixi-cloud /etc/cont-init.d/03-vixi-cloud
+
+# The provenance marker names this image and its release (upstream's base says nousresearch/hermes-agent, 0.0.0).
+ARG VIXI_IMAGE=ghcr.io/aradhajari/vixi-agent
+RUN VIXI_IMAGE="$VIXI_IMAGE" /opt/hermes/.venv/bin/python3 /opt/vixi/provenance.py
 
 # Fail the build if the plugin does not import against this upstream version.
 RUN cd /opt/hermes && /opt/hermes/.venv/bin/python3 -c \

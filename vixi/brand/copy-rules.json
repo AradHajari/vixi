@@ -126,6 +126,17 @@
       ]
     },
     {
+      "name": "image",
+      "scope": "python",
+      "_comment": "The Docker image a refused in-place update tells you to pull (hermes_cli/config.py): Vixi's agent image (.github/workflows/vixi-images.yml).",
+      "rules": [
+        [
+          "(?<![\\w./-])nousresearch/hermes-agent(?=:[\\w.-])",
+          "ghcr.io/aradhajari/vixi-agent"
+        ]
+      ]
+    },
+    {
       "name": "tui",
       "scope": "tui",
       "_comment": [
