@@ -39,6 +39,8 @@ env:
 jobs:
   python:
     name: Python tests (${{ matrix.slice }}/12)
+    # Public repo only: the private mirror's runners are slower (timing tests flake) and bill minutes.
+    if: github.repository == 'AradHajari/vixi'
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     strategy:
@@ -112,6 +114,8 @@ jobs:
 
   js:
     name: JS & TS checks (${{ matrix.shard }}/6)
+    # Public repo only: the private mirror's runners are slower (timing tests flake) and bill minutes.
+    if: github.repository == 'AradHajari/vixi'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
@@ -176,6 +180,8 @@ jobs:
 
   lint:
     name: Python lints (ruff + static guards)
+    # Public repo only: the private mirror's runners are slower (timing tests flake) and bill minutes.
+    if: github.repository == 'AradHajari/vixi'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -211,6 +217,8 @@ jobs:
 
   vixi-guards:
     name: Vixi brand guards
+    # Public repo only: the private mirror's runners are slower (timing tests flake) and bill minutes.
+    if: github.repository == 'AradHajari/vixi'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -252,6 +260,8 @@ jobs:
 
   vixi-apps:
     name: Vixi apps (${{ matrix.app }})
+    # Public repo only: the private mirror's runners are slower (timing tests flake) and bill minutes.
+    if: github.repository == 'AradHajari/vixi'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:

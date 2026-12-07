@@ -43,6 +43,8 @@ env:
 
 jobs:
   sync:
+    # Public repo only: the private mirror's runners are slower (timing tests flake) and bill minutes.
+    if: github.repository == 'AradHajari/vixi'
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:

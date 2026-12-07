@@ -33,10 +33,16 @@ it('bakes no feed where nothing publishes one', () => {
 // Vixi: there is no R2 bucket, so a tagged release build bakes this repo's latest GitHub
 // release as its feed (vixi/UPSTREAM-EDITS.md "Desktop updates").
 it('bakes the GitHub release feed into a tagged build without R2', () => {
-  expect(linuxPublish({ HERMES_DESKTOP_VARIANT: 'bundled', HERMES_PAYLOAD_TAG: 'v0.28.0', CLOUDFLARE_R2_PUBLIC_URL: '' }))
+  // The release repo follows GITHUB_REPOSITORY (vixi-next's CI builds for itself), so pin it.
+  expect(linuxPublish({
+    HERMES_DESKTOP_VARIANT: 'bundled',
+    HERMES_PAYLOAD_TAG: 'v0.28.0',
+    CLOUDFLARE_R2_PUBLIC_URL: '',
+    GITHUB_REPOSITORY: 'owner/releases'
+  }))
     .toEqual([{
       provider: 'generic',
-      url: 'https://github.com/AradHajari/vixi/releases/latest/download',
+      url: 'https://github.com/owner/releases/releases/latest/download',
       channel: 'stable',
       useMultipleRangeRequest: false
     }])
