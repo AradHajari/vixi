@@ -50,6 +50,7 @@ Supported middleware kinds:
 | Kind | Payload | Return shape | Purpose |
 | --- | --- | --- | --- |
 | `llm_request` | `request`, `original_request` | `{"request": {...}}` | Replace effective provider kwargs before provider execution. |
+| `aux_llm_request` | `request`, `original_request` | `{"request": {...}}` | Vixi: replace an auxiliary request (titles, compression, vision, MoA, ...; Chat Completions shape) before it is sent. `llm_request` never sees these. |
 | `tool_request` | `tool_name`, `args`, `original_args` | `{"args": {...}}` | Replace effective tool args before hooks, guardrails, approvals, and execution. |
 | `llm_execution` | `request`, `original_request`, `next_call` | Any provider response | Wrap or replace the actual provider call. |
 | `tool_execution` | `tool_name`, `args`, `original_args`, `next_call` | Any tool result | Wrap or replace the actual tool call. |

@@ -20,9 +20,12 @@ TOOL_REQUEST_MIDDLEWARE = "tool_request"
 TOOL_EXECUTION_MIDDLEWARE = "tool_execution"
 LLM_REQUEST_MIDDLEWARE = "llm_request"
 LLM_EXECUTION_MIDDLEWARE = "llm_execution"
+# Vixi: auxiliary requests (titles, compression, vision, MoA, ...) at agent.auxiliary_wire.prepare_chat_messages.
+AUX_LLM_REQUEST_MIDDLEWARE = "aux_llm_request"
 
 VALID_MIDDLEWARE: set[str] = {
     TOOL_REQUEST_MIDDLEWARE, TOOL_EXECUTION_MIDDLEWARE, LLM_REQUEST_MIDDLEWARE, LLM_EXECUTION_MIDDLEWARE,
+    AUX_LLM_REQUEST_MIDDLEWARE,
 }
 
 
@@ -95,6 +98,20 @@ def apply_llm_request_middleware(request: dict[str, Any], **context: Any) -> Req
     original_request = _safe_copy(request)
     return _apply_request_chain(
         LLM_REQUEST_MIDDLEWARE, "request", [], original_request,
+        request=_safe_copy(original_request), original_request=original_request, **context,
+    )
+
+
+def apply_aux_llm_request_middleware(request: dict[str, Any], **context: Any) -> RequestMiddlewareResult:
+    """Vixi: ``aux_llm_request`` middleware over an auxiliary Chat Completions request (``{"request": {...}}``
+    replaces it); a distinct kind so ``llm_request`` callbacks keep seeing only turn requests."""
+    from hermes_cli.plugins import has_middleware
+
+    if not has_middleware(AUX_LLM_REQUEST_MIDDLEWARE):
+        return RequestMiddlewareResult(payload=request, original_payload=request)
+    original_request = _safe_copy(request)
+    return _apply_request_chain(
+        AUX_LLM_REQUEST_MIDDLEWARE, "request", [], original_request,
         request=_safe_copy(original_request), original_request=original_request, **context,
     )
 
