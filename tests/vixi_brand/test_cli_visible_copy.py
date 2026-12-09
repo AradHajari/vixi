@@ -372,3 +372,13 @@ def test_the_agent_dockerfile_runs_it():
     dockerfile = (REPO / "vixi/cloud/images/agent/Dockerfile").read_text(encoding="utf-8")
     assert "provenance.py /opt/vixi/" in dockerfile
     assert 'VIXI_IMAGE="$VIXI_IMAGE" /opt/hermes/.venv/bin/python3 /opt/vixi/provenance.py' in dockerfile
+
+
+def test_served_installers_install_into_vixis_own_home(served):
+    """A Vixi install never lands in (or updates) a Hermes install's home: ~/.vixi, %LOCALAPPDATA%\\vixi or VIXI_HOME."""
+    sh = (served / "install.sh").read_text(encoding="utf-8")
+    ps1 = (served / "install.ps1").read_text(encoding="utf-8")
+    assert 'HERMES_HOME="${VIXI_HOME:-$HOME/.vixi}"' in sh
+    assert "$HOME/.hermes" not in sh and "${HERMES_HOME:-" not in sh
+    assert "LOCALAPPDATA\\vixi" in ps1 and "LOCALAPPDATA\\hermes" not in ps1
+    assert "if ($env:HERMES_HOME)" not in ps1

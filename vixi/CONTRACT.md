@@ -70,6 +70,8 @@ Vixi's source and releases are `github.com/AradHajari/vixi` (issues, releases, `
 
 The desktop app and the `vixi` command keep their data in Vixi's own home: `~/.vixi` (macOS, Linux), `%LOCALAPPDATA%\vixi` (Windows), with upstream's `HERMES_DATA_DIR_SUFFIX` for channel builds. `VIXI_HOME` overrides it. A Hermes Agent install's home (`~/.hermes`, `%LOCALAPPDATA%\hermes`, or its `HERMES_HOME`) is never used, read or written: a packaged app ignores an inherited `HERMES_HOME` outside Vixi's home and the Windows registry value, and the `vixi` command replaces a `HERMES_HOME` inside a Hermes install's home. Inside the runtime the home is still passed as `HERMES_HOME`. Rules: `apps/desktop/electron/data-paths.mjs`, `vixi/backend/home.py`.
 
+The served installers (`tavix.dev/install.sh`, `install.ps1`; `vixi/site/scripts/sync-installers.mjs`) install into the same home: `${VIXI_HOME:-~/.vixi}/hermes-agent` (`%LOCALAPPDATA%\vixi\hermes-agent`). An inherited `HERMES_HOME` belongs to a Hermes install and is ignored; `--hermes-home` stays the explicit choice.
+
 ## Vixi API (on `app.tavix.dev`)
 
 Session cookie, or a `Bearer` OAuth access token from the issuer, unless marked otherwise.

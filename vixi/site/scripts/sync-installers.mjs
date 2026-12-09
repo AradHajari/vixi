@@ -68,6 +68,33 @@ function brandOutputCalls(line) {
   return line.slice(0, start) + line.slice(start).replace(QUOTED, brandPrinted);
 }
 
+/** Vixi's own home (vixi/CONTRACT.md "Local homes"): the served installers install into ~/.vixi
+ * (%LOCALAPPDATA%\\vixi), with VIXI_HOME as the override, never a Hermes install's ~/.hermes. An inherited
+ * HERMES_HOME belongs to that Hermes install and is ignored; `--hermes-home` stays the explicit choice. Each
+ * line must match exactly, so an upstream change to these defaults fails the build instead of slipping through. */
+const HOME_RULES = {
+  "install.sh": [
+    ['HERMES_HOME="${HERMES_HOME:-$HOME/.hermes}"', 'HERMES_HOME="${VIXI_HOME:-$HOME/.vixi}"'],
+  ],
+  "install.ps1": [
+    ['$(if ($env:HERMES_HOME) { $env:HERMES_HOME } else { "$env:LOCALAPPDATA\\hermes" })',
+     '$(if ($env:VIXI_HOME) { $env:VIXI_HOME } else { "$env:LOCALAPPDATA\\vixi" })'],
+    ['$(if ($env:HERMES_HOME) { "$env:HERMES_HOME\\hermes-agent" } else { "$env:LOCALAPPDATA\\hermes\\hermes-agent" })',
+     '$(if ($env:VIXI_HOME) { "$env:VIXI_HOME\\hermes-agent" } else { "$env:LOCALAPPDATA\\vixi\\hermes-agent" })'],
+    ['if ($env:HERMES_HOME) { $env:HERMES_HOME } else { "$env:LOCALAPPDATA\\hermes" }',
+     'if ($env:VIXI_HOME) { $env:VIXI_HOME } else { "$env:LOCALAPPDATA\\vixi" }'],
+  ],
+};
+
+function vixiHome(source, file) {
+  let out = source;
+  for (const [from, to] of HOME_RULES[file] || []) {
+    if (!out.includes(from)) throw new Error(`${file}: the home default changed upstream: ${from}`);
+    out = out.split(from).join(to);
+  }
+  return out;
+}
+
 /** One installer as the site serves it (scripts/install.<ext> → public/install.<ext>). */
 export function brandInstaller(source, file) {
   const out = source.split("\n").map((line) => {
@@ -87,7 +114,7 @@ export function brandInstaller(source, file) {
 
 /** The served text of one installer, from upstream's source in scripts/. */
 export function servedInstaller(name) {
-  return brandInstaller(fs.readFileSync(path.join(repo, "scripts", name), "utf8"), name);
+  return brandInstaller(vixiHome(fs.readFileSync(path.join(repo, "scripts", name), "utf8"), name), name);
 }
 
 export function syncInstallers() {
