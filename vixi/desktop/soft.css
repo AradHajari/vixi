@@ -336,8 +336,15 @@
 /* ── First run: the welcome page and the setup dialog ───────────────────────────────────────── */
 
 /* The welcome and landing speak in Inter; nothing on them is code. */
-:root:root[data-shell='portal'] [class*='discovery-'] {
+/* (Upstream's "signal" face is its mono too.) */
+:root:root[data-shell='portal'] :is([class*='discovery-'], .portal-sidebar, .onboarding-v2) {
   --portal-font-mono: var(--portal-font-body);
+  --portal-font-signal: var(--portal-font-body);
+}
+
+:root:root[data-shell='portal'] .discovery-welcome-place-line {
+  font-weight: var(--portal-weight-regular);
+  line-height: 1.45;
 }
 
 /* The setup dialog: one soft sheet with a wide low shadow. */
@@ -413,4 +420,59 @@
 :root:root[data-shell='portal'] [aria-label='Window controls'] > button:focus-visible {
   outline: 2px solid var(--portal-text-brand);
   outline-offset: 2px;
+}
+
+/* ── Menus, pickers, badges, approvals ──────────────────────────────────────────────────────── */
+
+/* Floating menus (model picker, dropdowns, popovers): soft sheets with rounded rows. */
+:root:root[data-shell='portal'] :is([data-slot='dropdown-menu-content'], [data-slot='popover-content'], [data-slot='context-menu-content'], [data-slot='select-content']) {
+  border-radius: var(--portal-radius-floating);
+}
+
+:root:root[data-shell='portal'] :is([data-slot='dropdown-menu-item'], [data-slot='command-item'], [data-slot='select-item'], [data-slot='context-menu-item']) {
+  border-radius: 10px;
+}
+
+:root:root[data-shell='portal'] :is([data-slot='input'], [data-slot='textarea'], [data-slot='select-trigger']) {
+  border-radius: 12px;
+}
+
+/* Badges and pills: soft capsules in sentence case (their text is unchanged). */
+:root:root[data-shell='portal'] [data-slot='badge'] {
+  padding-inline: 0.5rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+/* Settings cards and the connection-mode tiles: one soft radius, a calm lift on hover. */
+:root:root[data-shell='portal'] :is([data-slot='card'], [data-slot='settings-card'], .portal-connection-panel) {
+  border-radius: var(--portal-radius-panel);
+}
+
+/* Approval card: a soft rounded panel; the command keeps its mono. */
+:root:root[data-shell='portal'] [data-slot='tool-approval-card'],
+:root:root[data-shell='portal'] [data-slot='tool-approval-stack'] {
+  border-radius: 18px;
+}
+
+:root:root[data-shell='portal'] [data-slot='portal-status-bar'] :is(button, span) {
+  font-weight: var(--portal-weight-regular);
+}
+
+/* Phones (the mobile shell shows the web app): the setup header gives its width back to the text, and the
+   greeting's cloud is smaller. */
+@media (max-width: 36rem) {
+  :root:root[data-shell='portal'] .onboarding-heading {
+    padding-inline-end: 1.5rem;
+  }
+
+  :root:root[data-shell='portal'] .onboarding-heading::after {
+    display: none;
+  }
+
+  :root:root[data-shell='portal'] .discovery-landing-greeting[data-moment]::before,
+  :root:root[data-shell='portal'] .discovery-welcome::before {
+    width: 4rem;
+    height: 4rem;
+  }
 }
