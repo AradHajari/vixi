@@ -328,7 +328,8 @@ let relocatedStoresCache: null | { at: number; stores: string[] } = null
 /** Register the Hermes home whose credential stores (and every profile's under
  *  `profiles/<name>/`) preview reads must refuse. Both the given spelling and
  *  its realpath are kept, since callers check the requested and the real path. */
-function setSensitiveHermesHome(hermesHome: null | string | undefined) {
+// Vixi (vixi/UPSTREAM-EDITS.md): `alsoProtect` adds a Hermes install's home, which is no longer the app's.
+function setSensitiveHermesHome(hermesHome: null | string | undefined, alsoProtect: string[] = []) {
   relocatedStoresCache = null
 
   if (!hermesHome) {
@@ -337,11 +338,15 @@ function setSensitiveHermesHome(hermesHome: null | string | undefined) {
     return
   }
 
-  const homes = [path.resolve(hermesHome)]
-  const real = realpathOrNull(hermesHome)
+  const homes: string[] = []
 
-  if (real) {
-    homes.push(real)
+  for (const home of [hermesHome, ...alsoProtect]) {
+    homes.push(path.resolve(home))
+    const real = realpathOrNull(home)
+
+    if (real) {
+      homes.push(real)
+    }
   }
 
   hermesHomes = [...new Set(homes)]

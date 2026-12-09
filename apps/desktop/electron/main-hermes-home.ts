@@ -3,19 +3,26 @@
 // home's (and every profile's) credential stores are refused before any IPC
 // read can be served.
 
-import { resolveDesktopHermesHome } from './data-paths'
-import { directoryExists } from './fs-probes'
+import { app } from 'electron'
+
+import { normalizeHermesHomeRoot } from './backend-env'
+import { hermesInstallHome, resolveDesktopHermesHome } from './data-paths'
 import { setSensitiveHermesHome } from './hardening'
-import { readWindowsUserEnvVar } from './windows-user-env'
 
-export function resolveMainHermesHome(home: string): string {
-  const hermesHome = resolveDesktopHermesHome({
-    home,
-    directoryExists,
-    readWindowsHome: (): string | null => readWindowsUserEnvVar('HERMES_HOME')
-  })
+export function resolveMainHermesHome(
+  home: string,
+  packaged: boolean = app.isPackaged || Boolean(process.env.HERMES_DESKTOP_IS_PACKAGED)
+): string {
+  // Vixi (vixi/UPSTREAM-EDITS.md): Vixi's own home; no registry HERMES_HOME (a Hermes install's setx).
+  const hermesHome = resolveDesktopHermesHome({ home, packaged })
 
-  setSensitiveHermesHome(hermesHome)
+  // Vixi: every child (gateway, CLI, installer, updater) inherits this home. Unset, a child would fall
+  // back to its own default, a Hermes install's ~/.hermes. A profile home inside it is kept.
+  if (normalizeHermesHomeRoot(process.env.HERMES_HOME || '') !== hermesHome) {
+    process.env.HERMES_HOME = hermesHome
+  }
+
+  setSensitiveHermesHome(hermesHome, [hermesInstallHome(home)])
 
   return hermesHome
 }

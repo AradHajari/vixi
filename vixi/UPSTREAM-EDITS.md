@@ -195,6 +195,20 @@ Literal one-word edits (Hermes → Vixi) in copy no chokepoint reaches, each a c
 
 Parsers that match text the layer now renames, widened to accept both: `gateway/relay/__init__.py` (stock skin name not forwarded as display name), `plugins/platforms/discord/adapter.py` (`(Hermes|Vixi) update` notice), `hermes_cli/kanban_db_dispatch.py` (`☤ (Hermes|Vixi)` log chrome).
 
+### Vixi's own home
+
+The app and the `vixi` command run on `~/.vixi` (macOS, Linux) or `%LOCALAPPDATA%\vixi` (Windows), never a Hermes Agent install's `~/.hermes`; `VIXI_HOME` overrides it. Up to 0.24.1 the desktop used `~/.hermes` and so shared (and wrote to) a personal Hermes install's profile, model and logs. Tests: `vixi/desktop/home.test.mjs`, `tests/vixi_provider/test_vixi_home.py`.
+
+| File | Change | Why |
+|---|---|---|
+| `apps/desktop/electron/data-paths.mjs` (+ `.d.mts`, `.ts` re-export) | `platformDefaultHermesHome` is Vixi's home; new `hermesInstallHome`; `resolveDesktopHermesHome` takes `VIXI_HOME` first, honours an inherited `HERMES_HOME` only in dev runs or (packaged) inside Vixi's home, and no longer reads the registry `HERMES_HOME` or falls back to a legacy `~/.hermes` | A Hermes install's `HERMES_HOME` (shell export, Windows `setx`) must never become the app's home. Inline: the CI smoke driver imports the file alone |
+| `apps/desktop/electron/main-hermes-home.ts` | Resolves with `packaged` (`app.isPackaged` or `HERMES_DESKTOP_IS_PACKAGED`), sets `process.env.HERMES_HOME` to the result (a profile inside it is kept), protects the Hermes install's credential stores too | Children (gateway, CLI, installers, updater) inherit the home; unset they fell back to `~/.hermes` |
+| `apps/desktop/electron/entry.ts` | Passes `packaged` to the pre-launch resolve | Same home as main for `desktop.electron_flags` |
+| `apps/desktop/electron/hardening.ts` | `setSensitiveHermesHome(home, alsoProtect)` | The Hermes install's `auth.json`/`.env` stay unreadable through previews |
+| `apps/desktop/electron/fs-ipc.ts` | Plugin-files protected roots add `hermesInstallHome` | Same, for `ctx.files` grants on Windows |
+| `hermes_bootstrap.py` `_pin_launcher_home` | First calls `vixi.backend.home.pin_for_command()` | A process started as `vixi`/`vixi-acp` (pip entry point or minted launcher) defaults to Vixi's home and replaces a `HERMES_HOME` inside a Hermes install's home; `hermes` is unchanged |
+| `hermes_cli/_launchers.py` `_launcher_script` | `vixi*` launchers set `sys._vixi_command` (and pin in `--print-runtime-command`) | A POSIX launcher runs `python -c`, so `argv[0]` cannot name the command |
+
 ### Desktop updates
 
 Upstream's packaged apps update from an R2 feed (`CLOUDFLARE_R2_PUBLIC_URL`); Vixi has none, so 0.23.6 and 0.23.7 were built with no `app-update.yml` and could not update themselves (macOS: `ENOENT …/app-update.yml`; Linux: no in-app updates; Windows NSIS: the stamp's MSIX App Installer owner). A tagged release build now bakes this repository's latest GitHub release as the feed, and the release carries the `stable*.yml` electron-builder writes.
@@ -249,6 +263,7 @@ Fresh Vixi code that has to sit where upstream tooling (Tailwind, oxlint, vitest
 - `tests/hermes_cli/test_config_read_guard.py` — allowlists `vixi/cloud/images/agent/configure.py`, the Vixi Cloud image's one-shot provisioning step that writes the container's config.yaml (deploy script, like `scripts/`) and `vixi/cloud/images/agent/policy.py`, its organization-policy step that writes the managed overlay
 - `tests/fixtures/provider_wire_snapshot.json` — records the `vixi` provider's wire (regenerated with `HERMES_UPDATE_WIRE_SNAPSHOT=1`)
 
+- `apps/desktop/electron/data-paths.test.ts`, `backend-env.test.ts`, `apps/desktop/scripts/bundle-env.test.mjs`, `bundle-electron-main.test.mjs` — the default home is `~/.vixi` / `%LOCALAPPDATA%\vixi` and the registry `HERMES_HOME` is ignored (Vixi's own home, above)
 Only tests asserting replaced Nous behaviour.
 
 - `tests/conftest.py` — autouse `_upstream_nous_defaults` (skips every `tests/vixi_*` directory): upstream tests run with upstream's `nous.guest: true` and shared-metrics endpoint (consent then also sends connector correlation ids, as `tests/tools/test_connector_wire_identity.py` expects); the `tests/vixi_*` directories keep Vixi's. It also turns every Python switch on (`vixi/backend/switches.py`) and restores Remote Config's default plane, so upstream's tests cover the Nous surfaces Vixi turns off

@@ -114,8 +114,9 @@ test('the bundled entry lets desktop.electron_flags choose the ozone platform', 
 test('the bundled entry reads desktop.electron_flags through a suffixed home', () => {
   const config = 'desktop:\n  electron_flags:\n    - --ozone-platform=x11\n'
   const home = mkdtempSync(join(root, 'suffixed-home-'))
-  mkdirSync(join(home, '.hermes-canary'), { recursive: true })
-  writeFileSync(join(home, '.hermes-canary', 'config.yaml'), config)
+  // Vixi (vixi/UPSTREAM-EDITS.md): the app's own home, ~/.vixi.
+  mkdirSync(join(home, '.vixi-canary'), { recursive: true })
+  writeFileSync(join(home, '.vixi-canary', 'config.yaml'), config)
 
   expect(
     launch({ XDG_SESSION_TYPE: 'wayland', WAYLAND_DISPLAY: 'wayland-0', DISPLAY: ':0' }, undefined, {

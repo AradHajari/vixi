@@ -602,6 +602,12 @@ def _pin_launcher_home() -> None:
     root. That needs ``hermes_constants`` from the checkout, so the launcher asks for it here, after
     the repair above: a merge killed while writing ``hermes_constants.py`` must not keep the repair
     from ever running. The flag name is ``_launchers.PIN_DEFAULT_HOME_FLAG``."""
+    try:  # Vixi (vixi/UPSTREAM-EDITS.md): a `vixi` command runs on Vixi's own home, never ~/.hermes.
+        from vixi.backend.home import pin_for_command
+    except ImportError:
+        pass
+    else:
+        pin_for_command()
     if getattr(sys, "_hermes_pin_default_home", False) and not os.environ.get("HERMES_HOME"):
         from hermes_constants import get_default_hermes_root
 

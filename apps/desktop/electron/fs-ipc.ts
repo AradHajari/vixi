@@ -11,7 +11,7 @@ import { app, BrowserWindow, dialog, ipcMain, shell } from 'electron'
 import { PLUGIN_CATALOG_NAME_RE } from '../../shared/src/desktop-plugin-files'
 
 import { realSaveTarget, writeTextFileSafe } from './atomic-text-write'
-import { platformDefaultHermesHome } from './data-paths'
+import { hermesInstallHome, platformDefaultHermesHome } from './data-paths'
 import {
   DESKTOP_PLUGINS_DIR,
   ensureDir,
@@ -62,7 +62,8 @@ export function registerFsIpc({
     hermesHomes: () => [
       hermesHome,
       platformDefaultHermesHome(app.getPath('home')),
-      path.join(app.getPath('home'), '.hermes')
+      path.join(app.getPath('home'), '.hermes'),
+      hermesInstallHome(app.getPath('home')) // Vixi: a Hermes install's home stays protected too
     ],
     trashItem: target => shell.trashItem(target)
   })

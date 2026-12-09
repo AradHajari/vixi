@@ -65,6 +65,10 @@ Vixi's source and releases are `github.com/AradHajari/vixi` (issues, releases, `
 - Access tokens from `vixi-desktop` and `vixi-mobile` call the Vixi API as `Bearer`. Without a `resource` parameter they are opaque; with `resource=https://app.tavix.dev/api` (on authorize and token) they are JWTs with that audience. Both are accepted. Tokens issued to `vixi-agent` are not.
 - The desktop app adds a user's cloud agent as an upstream "remote gateway" connection, `https://<slug>.agents.tavix.dev`, using sign-in mode. It finds the URL with `GET https://app.tavix.dev/api/me/agent` (session or bearer). Response: `{ url, status: "running"|"sleeping"|"provisioning"|"none", plan }`.
 
+## Local homes
+
+The desktop app and the `vixi` command keep their data in Vixi's own home: `~/.vixi` (macOS, Linux), `%LOCALAPPDATA%\vixi` (Windows), with upstream's `HERMES_DATA_DIR_SUFFIX` for channel builds. `VIXI_HOME` overrides it. A Hermes Agent install's home (`~/.hermes`, `%LOCALAPPDATA%\hermes`, or its `HERMES_HOME`) is never used, read or written: a packaged app ignores an inherited `HERMES_HOME` outside Vixi's home and the Windows registry value, and the `vixi` command replaces a `HERMES_HOME` inside a Hermes install's home. Inside the runtime the home is still passed as `HERMES_HOME`. Rules: `apps/desktop/electron/data-paths.mjs`, `vixi/backend/home.py`.
+
 ## Vixi API (on `app.tavix.dev`)
 
 Session cookie, or a `Bearer` OAuth access token from the issuer, unless marked otherwise.

@@ -10,6 +10,7 @@ Modules:
               each keeps one Nous surface off where it runs (shared metrics, `debug share --nous`,
               Telegram QR setup, the Solstice Gemini sign-in)
     connectors app connections (hosted connectors) against Vixi's broker and credential instead of Nous's
+    home      the `vixi` command's home (~/.vixi, %LOCALAPPDATA%\\vixi), never a Hermes install's
 
 Upstream modules call into this package from a few marked lines, each listed in vixi/UPSTREAM-EDITS.md.
 """

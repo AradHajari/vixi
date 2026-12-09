@@ -34,8 +34,9 @@ test('explicit clears beat inherited homes and prevent Windows registry fallback
     delete env.HERMES_DATA_DIR_SUFFIX
     delete env.HERMES_DESKTOP_USER_DATA_DIR
     const actual = JSON.parse(execFileSync(process.execPath, [outfile], { env, encoding: 'utf8' }))
-    expect(actual).toEqual({ cleared: '', home: 'C:\\Users\\test\\AppData\\Local\\hermesmagic-test',
-      child: 'C:\\Users\\test\\AppData\\Local\\hermesmagic-test', registryReads: 0 })
+    // Vixi (vixi/UPSTREAM-EDITS.md): the app's own home.
+    expect(actual).toEqual({ cleared: '', home: 'C:\\Users\\test\\AppData\\Local\\viximagic-test',
+      child: 'C:\\Users\\test\\AppData\\Local\\viximagic-test', registryReads: 0 })
   } finally {
     rmSync(root, { recursive: true, force: true })
   }

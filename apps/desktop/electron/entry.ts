@@ -43,7 +43,8 @@ function configuredElectronFlags(env: NodeJS.ProcessEnv): string[] {
     // Linux-only pre-launch path; the win32 legacy-migration probe is never
     // consulted on posix, so its directoryExists callback is not needed here.
     directoryExists: () => false,
-    readWindowsHome: () => null
+    readWindowsHome: () => null,
+    packaged: app.isPackaged || Boolean(process.env.HERMES_DESKTOP_IS_PACKAGED) // Vixi: same home as main
   })
 
   try {

@@ -610,6 +610,11 @@ def _launcher_script(name: str, repo_root: Path, dependencies: Path | None) -> s
                       .replace("__INIT__", repr(RECOVERY_CLOSURE_INIT))
                       .replace("__CLOSURE__", repr(RECOVERY_CLOSURE))
                       .replace("__ROOT__", repr(root)))  # last: a path is never re-substituted
+    # Vixi (vixi/UPSTREAM-EDITS.md): a `vixi` launcher runs on Vixi's own home (vixi/backend/home.py).
+    vixi = name.startswith("vixi")
+    vixi_flag = "sys._vixi_command = True\n" if vixi else ""
+    vixi_pin = ("    sys._vixi_command = True\n"
+                "    from vixi.backend.home import pin_for_command; pin_for_command()\n") if vixi else ""
     return (
         # The repair's own stdlib, bound before the checkout root goes on sys.path: a stdlib-named
         # file in the tree must not run in its place ahead of the closure's verification. The first
@@ -631,11 +636,13 @@ def _launcher_script(name: str, repo_root: Path, dependencies: Path | None) -> s
         "        _early_recovery = None  # a tree without the repair: the imports below report real damage\n"
         f"    if _early_recovery is not None and _early_recovery.restore_interrupted_pull(Path({root!r})):\n"
         "        _early_recovery.relaunch_after_restore()\n"
+        + vixi_pin +
         "    from hermes_constants import get_default_hermes_root\n"
         "    os.environ['HERMES_HOME'] = os.environ.get('HERMES_HOME') or str(get_default_hermes_root())\n"
         "    from hermes_cli._launchers import print_runtime_command\n"
         f"    print_runtime_command(Path({root!r}), sys.argv[2:])\n"
         "    sys.exit(0)\n"
+        + vixi_flag +
         f"sys.{PIN_DEFAULT_HOME_FLAG} = True\n"
         "try:\n"
         "    import hermes_bootstrap\n"
