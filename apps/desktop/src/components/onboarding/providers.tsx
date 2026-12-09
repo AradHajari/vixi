@@ -179,7 +179,9 @@ export function ProviderRow({
           {freeTier ? <FreeTierTag /> : loggedIn ? <ConnectedTag /> : null}
         </div>
         {loggedIn && email ? <p className="mt-0.5 truncate text-xs font-medium text-foreground/85">{email}</p> : null}
-        <p className="mt-1 text-xs leading-5 text-muted-foreground">{providerSubtitle(provider, t)}</p>
+        <p className="mt-1 text-xs leading-5 text-muted-foreground">
+          {(loggedIn && provider.subtitle) || providerSubtitle(provider, t)}
+        </p>
       </div>
       <Trail className="size-4 text-muted-foreground transition group-hover:text-foreground" />
     </RowButton>

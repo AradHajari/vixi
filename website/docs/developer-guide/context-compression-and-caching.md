@@ -356,7 +356,7 @@ Canonical `/compress` uses the session's frozen `compression.in_place` and
 transcript; rotating mode publishes a successor. Both keep the logical admission owner
 and previously issued input IDs unchanged, and commit the transcript, generation,
 revision and retry receipt together. Safe-mode sessions use code defaults rather than
-profile compression settings.
+agent compression settings.
 
 ### Auxiliary feasibility and tail retention
 
@@ -431,7 +431,7 @@ OAuth (`provider: openai-codex`) and the model is one of those families (Astra
 matches any slug containing `astra`; the opt-in `-900k` picker variants are
 excluded because they already unlock the wider window), Hermes raises the
 trigger to **85%** (~231K) and shows a notice with the opt-out command. The
-notice is shown once per profile — a marker under `$HERMES_HOME`
+notice is shown once per agent — a marker under `$HERMES_HOME`
 (`.codex_gpt55_autoraise_notice`) records that it ran, so repeated agent/session
 inits (e.g. every inbound gateway message) don't re-emit it; if the raised
 threshold later changes it re-notifies once. Only this exact route is affected;
@@ -459,8 +459,12 @@ more tokens per request and much faster subscription-usage burn, so the large
 window is strictly opt-in.
 
 To use the large window, pick the explicit `-900k` variant in `/model` (e.g.
-`gpt-6.2-sol-900k`, `gpt-6.2-astra-900k`, `gpt-6.1-sol-900k`, `gpt-6.1-terra-900k`, `gpt-6-sol-900k`, `gpt-6-luna-900k`, `gpt-5.6-sol-900k`,
-`gpt-5.6-terra-900k`, `gpt-5.6-luna-900k`, `gpt-5.4-900k`). These are Hermes-side aliases: the suffix is stripped before
+`gpt-6.2-sol-900k`; the desktop app shows it as a context switch in the model's Options). The account
+catalog decides which models get one: every visible slug whose row publishes a `max_context_window`
+larger than its `context_window` (`agent/model_metadata.py::codex_extended_window`), read per
+credential and endpoint. Without a readable catalog the known list applies (gpt-6.2 Sol/Astra,
+gpt-6.1 Sol/Terra, gpt-6 Sol/Luna/Astra, gpt-5.6 Sol/Terra/Luna, gpt-5.4), so saved `-900k`
+selections keep working. These are Hermes-side aliases: the suffix is stripped before
 the model id is sent to the backend, and pricing/usage accounting treats them
 as the base model. Slugs that genuinely enforce 272K (gpt-5.5, gpt-5.4-mini)
 have no `-900k` variant. When the authenticated Codex catalog publishes a
