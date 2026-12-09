@@ -14,6 +14,9 @@ import { SettingsView } from '../index'
 
 import { billingDevFixtures } from './fixtures.test-util'
 
+// Vixi: this exercises upstream's Nous surface, which Vixi builds switch off (vixi/UPSTREAM-EDITS.md).
+vi.mock('@vixi/services', async real => (await import('@/vixi/testing')).nousServicesOn(await real()))
+
 const apiMocks = vi.hoisted(() => ({
   fetchBillingState: vi.fn(),
   fetchSubscriptionState: vi.fn()
