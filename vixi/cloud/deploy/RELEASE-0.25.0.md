@@ -1,9 +1,15 @@
 # Deploying 0.25.0 to hermes-worker-1
 
 Vixi 0.25.0 is the first release on upstream canary.20261209T001517Z-v1.0.0. On the server it means: a new agent
-image (every user's agent moves to it), the `retired-api` responder for the old desktop app's hosts, and the
-download links moved to 0.25.0. Accounts, LiteLLM, Traefik, Sablier, the firewall and the monitor have no changes
-in this release (rebuilding them is harmless).
+image (every user's agent moves to it: new upstream, the paired-computers route
+`GET /api/plugins/vixi-cloud/machines`, a Vixi-branded sign-in page), the `retired-api` responder for the old
+desktop app's hosts, and the download links moved to 0.25.0. Accounts (no migration, no new env var), LiteLLM,
+Traefik, Sablier, the firewall and the monitor have no changes in this release (rebuilding them is harmless).
+
+Paired computers: the desktop declares its computer over the agent's `/api/ws` WebSocket. The agent routers the
+provisioner writes are plain Traefik HTTP routers, which pass WebSocket upgrades as they are; nothing to
+configure. A sleeping agent is woken by Sablier's blocking strategy for non-browser requests, so the socket
+connects once the agent is up (90 s at most).
 
 Run everything as root on `hermes-worker-1` unless it says "on the Mac". `C` below is the compose command:
 
@@ -158,6 +164,10 @@ canary=$(grep '^MONITOR_CANARY_URL=' .env | cut -d= -f2-)
 curl -s "$canary"; echo                           # {"ok":true,…,"auth_required":true} (may take ~30 s to wake)
 curl -s "${canary%/api/health}/login" | grep -o '<title>[^<]*'                 # "Sign in — Vixi"
 curl -s "${canary%/api/health}/api/auth/providers"; echo                        # one provider: vixi, "Vixi AI"
+curl -s -o /dev/null -w 'machines %{http_code} (401: route there, sign-in required)\n' "${canary%/api/health}/api/plugins/vixi-cloud/machines"
+# The WebSocket upgrade reaches the agent through the edge: the agent's own 403 without a session (a 404 or 502 would be the edge):
+curl -s -o /dev/null -w 'ws %{http_code}\n' --http1.1 -H 'Connection: Upgrade' -H 'Upgrade: websocket' \
+  -H 'Sec-WebSocket-Version: 13' -H 'Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==' "${canary%/api/health}/api/ws"   # 403
 ```
 
 Then sign in at https://app.tavix.dev, open the agent, and send one message.
