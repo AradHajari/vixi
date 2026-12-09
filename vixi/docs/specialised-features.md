@@ -14,6 +14,7 @@ README.
 | Agent payments, flights | `vixi-payments` | Spending limits; an approval for every purchase; a card-fill and Stripe Link guard; a ledger (desktop Payments page with limit editing, and `/payments`); Duffel flight search and booking; test mode until live is enabled | `vixi/plugins/bundled/vixi_payments/README.md` |
 | Shopify store ops | `vixi-shopify` | Admin GraphQL reads (store, orders, products, inventory, customers, any query); approval-gated writes with risk labels; change log; throttle-aware retries | `vixi/plugins/bundled/vixi_shopify/README.md` |
 | Education | `vixi-study` | Canvas and Google Classroom (read-only, behind a token-provider interface); study plans with `.ics` export; exactly-graded quizzes; FSRS-5 flashcards (imports Memento); printable sheets | `vixi/plugins/bundled/vixi_study/README.md` |
+| Data-loss rules (Teams DLP) | `vixi-dlp` | Credentials, cards, IBANs, US SSNs, Canadian SINs, emails, phones and listed words: hidden from every model request (turn and auxiliary), stopped when typed, or approval-gated in tool calls; a log without the text; `/dlp` | `vixi/plugins/bundled/vixi_dlp/README.md` |
 | Media | none | Not built; see below | — |
 
 ## Approvals

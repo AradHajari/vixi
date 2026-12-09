@@ -1,0 +1,21 @@
+name: vixi-dlp
+version: 1.0.0
+manifest_version: 2
+description: "Data-loss rules: credentials, payment card numbers, bank and national id numbers, and words you list are hidden from the model, stopped in typed messages, or need your approval before a tool sends them. Shows what it caught with /dlp; never logs the text itself."
+author: Vixi AI
+license: MIT
+tags: [security, privacy, teams]
+provides_hooks:
+  - pre_llm_call
+  - pre_tool_call
+config_schema:
+  actions:
+    type: dict
+    default: {secret: block, term: block, card: block, iban: approve, ssn: approve, sin: approve, email: allow, phone: allow}
+    label: "Rules"
+    description: "What happens to each kind (secret, term, card, iban, ssn, sin, email, phone): allow; approve (the model sees it, a tool call carrying it needs your approval); redact (the model sees [REDACTED:kind]); block (as redact, and a typed message or tool call carrying it is stopped)."
+  terms:
+    type: list
+    default: []
+    label: "Restricted words"
+    description: "Words or phrases (project code names, client names) handled by the term rule. Case-insensitive, whole words."
