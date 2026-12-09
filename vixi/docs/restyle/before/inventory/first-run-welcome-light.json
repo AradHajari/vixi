@@ -39,11 +39,10 @@
     "button: Vixi",
     "button: Vixi Market",
     "button: Workspace",
-    "button: v1.0.0+82805",
     "tab: New session"
   ],
   "handlers": {
-    "button": 40,
+    "button": 39,
     "tab": 1
   },
   "icons": [
@@ -65,7 +64,7 @@
     "codicon-settings-gear",
     "codicon-symbol-misc"
   ],
-  "svgCount": 34,
+  "svgCount": 33,
   "strings": [
     "Agents",
     "Calendar",
@@ -91,10 +90,7 @@
     "Untitled chat",
     "Vixi",
     "Vixi Market",
-    "Welcome to Vixi",
-    "v1.0.0+82805"
+    "Welcome to Vixi"
   ],
-  "numbers": [
-    "v1.0.0+82805"
-  ]
+  "numbers": []
 }

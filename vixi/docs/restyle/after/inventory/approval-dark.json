@@ -27,7 +27,6 @@
     "button: Inbox",
     "button: Library",
     "button: Manual",
-    "button: Mark all as read",
     "button: Model · custom:mock: mock-model",
     "button: More approval options",
     "button: Move to notifications",
@@ -46,20 +45,19 @@
     "button: Share with Vixi",
     "button: Show right sidebar",
     "button: Stop",
-    "button: Summarize my trip notes, Finished — unread",
+    "button: Summarize my trip notes",
     "button: Tasks",
     "button: View",
     "button: Vixi",
     "button: Vixi Market",
     "button: Voice options",
     "button: Workspace",
-    "button: v1.0.0+82818",
-    "button: vixi-restyle-2hSn1p",
+    "button: vixi-restyle-78EMlw",
     "tab: Clean up the old drafts E2E_APPROVAL_COMMAND_TRIGGER",
     "textbox: Message Vixi"
   ],
   "handlers": {
-    "button": 53,
+    "button": 51,
     "tab": 1,
     "textbox": 1
   },
@@ -68,7 +66,6 @@
     "codicon-arrow-down",
     "codicon-bell",
     "codicon-calendar",
-    "codicon-check-all",
     "codicon-checklist",
     "codicon-chevron-down",
     "codicon-chevron-right",
@@ -84,10 +81,10 @@
     "codicon-symbol-misc",
     "codicon-terminal"
   ],
-  "svgCount": 43,
+  "svgCount": 41,
   "strings": [
     "2 chats",
-    "2:31 AM",
+    "4:09 AM",
     "Agents",
     "Always allow…",
     "Calendar",
@@ -122,18 +119,16 @@
     "Vixi is working",
     "placeholder: Describe what you need",
     "rm -rf /tmp/hermes-e2e-approval-probe",
-    "v1.0.0+82818",
-    "vixi-restyle-2hSn1p",
+    "vixi-restyle-78EMlw",
     "↵"
   ],
   "numbers": [
     "2 chats",
-    "2:31 AM",
+    "4:09 AM",
     "Clean up the old drafts E2E_APPROVAL_COMMAND_TRIGGER",
     "Clean up the old drafts E2E_APPROVAL_COMMAND_TRIGGER: Needs your input",
     "Running rm -rf /tmp/hermes-e2e-approval-probe",
     "rm -rf /tmp/hermes-e2e-approval-probe",
-    "v1.0.0+82818",
-    "vixi-restyle-2hSn1p"
+    "vixi-restyle-78EMlw"
   ]
 }

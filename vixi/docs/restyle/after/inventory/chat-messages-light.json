@@ -51,15 +51,14 @@
     "button: Vixi",
     "button: Vixi Market",
     "button: Voice options",
-    "button: Worked for 1s",
+    "button: Worked for 2s",
     "button: Workspace",
-    "button: v1.0.0+82818",
-    "button: vixi-restyle-DFsNt8",
+    "button: vixi-restyle-IYWIhg",
     "tab: Summarize my trip notes",
     "textbox: Message Vixi"
   ],
   "handlers": {
-    "button": 60,
+    "button": 59,
     "tab": 1,
     "textbox": 1
   },
@@ -83,11 +82,11 @@
     "codicon-settings-gear",
     "codicon-symbol-misc"
   ],
-  "svgCount": 48,
+  "svgCount": 47,
   "strings": [
     "1 chat",
-    "1s",
-    "2:28 AM",
+    "2s",
+    "4:24 AM",
     ": 3 nights near Alfama, check-in from 15:00",
     ": Toronto → Lisbon, Fri 18:40, seat 23A",
     ": renew the travel insurance before Thursday",
@@ -123,22 +122,19 @@
     "Vixi Market",
     "Vixi is working",
     "Want me to add the flight to your calendar?",
-    "Worked for 1s",
-    "placeholder: Start with a goal",
-    "v1.0.0+82818",
-    "vixi-restyle-DFsNt8",
+    "Worked for 2s",
+    "placeholder: Ask anything",
+    "vixi-restyle-IYWIhg",
     "⏱"
   ],
   "numbers": [
     "1 chat",
-    "1s",
-    "2:28 AM",
+    "2s",
+    "4:24 AM",
     ": 3 nights near Alfama, check-in from 15:00",
     ": Toronto → Lisbon, Fri 18:40, seat 23A",
     "E2E_CALL(terminal)[{\"command\":\"echo planning the Lisbon trip\"}]",
     "E2E_CALL_RESULT: {\"output\": \"planning the Lisbon trip\", \"exit_code\": 0, \"error\": null}",
-    "Worked for 1s",
-    "v1.0.0+82818",
-    "vixi-restyle-DFsNt8"
+    "Worked for 2s"
   ]
 }

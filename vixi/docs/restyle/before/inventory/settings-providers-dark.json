@@ -22,15 +22,14 @@
     "button: Vixi Market",
     "button: VixiRecommendedYour Vixi account — free plan included, paid plans for more model",
     "button: Workspace",
-    "button: v1.0.0+82805",
-    "button: vixi-restyle-FuxqRg",
+    "button: vixi-restyle-EK6zYj",
     "tab: API keys",
     "tab: Accounts",
     "tab: Custom Endpoints",
     "tab: Local Models"
   ],
   "handlers": {
-    "button": 24,
+    "button": 23,
     "tab": 4
   },
   "icons": [
@@ -51,7 +50,7 @@
     "codicon-symbol-misc",
     "img: svg%3e"
   ],
-  "svgCount": 40,
+  "svgCount": 39,
   "strings": [
     "API keys",
     "Accounts",
@@ -80,10 +79,9 @@
     "Vixi",
     "Vixi Market",
     "Your Vixi account — free plan included, paid plans for more models",
-    "v1.0.0+82805",
-    "vixi-restyle-FuxqRg"
+    "vixi-restyle-EK6zYj"
   ],
   "numbers": [
-    "v1.0.0+82805"
+    "vixi-restyle-EK6zYj"
   ]
 }

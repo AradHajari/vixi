@@ -21,8 +21,7 @@
     "button: Tasks",
     "button: Vixi Market",
     "button: Workspace",
-    "button: v1.0.0+82818",
-    "button: vixi-restyle-DFsNt8",
+    "button: vixi-restyle-78EMlw",
     "combobox: Two-note comfort",
     "switch: Approval needed",
     "switch: Approve from your phone",
@@ -37,7 +36,7 @@
     "switch: Turn failed"
   ],
   "handlers": {
-    "button": 23,
+    "button": 22,
     "switch": 11,
     "combobox": 1
   },
@@ -59,7 +58,7 @@
     "codicon-settings-gear",
     "codicon-symbol-misc"
   ],
-  "svgCount": 41,
+  "svgCount": 40,
   "strings": [
     "5",
     "A backgrounded terminal command completed.",
@@ -112,13 +111,11 @@
     "Vixi Market",
     "What this window tells Vixi about you being here. A phone notification plugin decides what to do with it.",
     "While a conversation is open in this window, Vixi is told when you last used this computer. Last input 1 hr ago.",
-    "v1.0.0+82818",
-    "vixi-restyle-DFsNt8"
+    "vixi-restyle-78EMlw"
   ],
   "numbers": [
     "5",
     "While a conversation is open in this window, Vixi is told when you last used this computer. Last input 1 hr ago.",
-    "v1.0.0+82818",
-    "vixi-restyle-DFsNt8"
+    "vixi-restyle-78EMlw"
   ]
 }

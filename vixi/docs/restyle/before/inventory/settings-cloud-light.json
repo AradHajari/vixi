@@ -28,14 +28,13 @@
     "button: Vixi Market",
     "button: Web accessOpen Vixi on this computer from your phone or another computer, signed",
     "button: Workspace",
-    "button: v1.0.0+82805",
-    "button: vixi-restyle-1KYLNx",
+    "button: vixi-restyle-EK6zYj",
     "combobox: Execution on this computer",
     "switch: At startup, return to Chats on the last-used machine",
     "switch: Encrypt saved secrets with the OS keychain"
   ],
   "handlers": {
-    "button": 30,
+    "button": 29,
     "switch": 2,
     "combobox": 1
   },
@@ -44,7 +43,6 @@
     "codicon-arrow-down",
     "codicon-bell",
     "codicon-calendar",
-    "codicon-check-all",
     "codicon-checklist",
     "codicon-chevron-down",
     "codicon-chevron-right",
@@ -59,7 +57,7 @@
     "codicon-settings-gear",
     "codicon-symbol-misc"
   ],
-  "svgCount": 47,
+  "svgCount": 45,
   "strings": [
     "*.agents.tavix.dev",
     "3",
@@ -116,15 +114,13 @@
     "Where your agents run, and the machines Vixi can reach. Agents are discovered from the machines you connect.",
     "Your computer",
     "macOS 27.2.1 · bash",
-    "v1.0.0+82805",
-    "vixi-restyle-1KYLNx",
+    "vixi-restyle-EK6zYj",
     "·"
   ],
   "numbers": [
     "3",
     "The Vixi runtime managed by this app · 1 agent",
     "macOS 27.2.1 · bash",
-    "v1.0.0+82805",
-    "vixi-restyle-1KYLNx"
+    "vixi-restyle-EK6zYj"
   ]
 }

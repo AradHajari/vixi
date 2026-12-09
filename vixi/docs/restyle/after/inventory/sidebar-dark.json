@@ -51,15 +51,14 @@
     "button: Vixi",
     "button: Vixi Market",
     "button: Voice options",
-    "button: Worked for 3s",
+    "button: Worked for 6s",
     "button: Workspace",
-    "button: v1.0.0+82818",
-    "button: vixi-restyle-DFsNt8",
+    "button: vixi-restyle-78EMlw",
     "tab: Clean up the old drafts E2E_APPROVAL_COMMAND_TRIGGER",
     "textbox: Message Vixi"
   ],
   "handlers": {
-    "button": 53,
+    "button": 52,
     "tab": 1,
     "textbox": 1
   },
@@ -83,10 +82,10 @@
     "codicon-settings-gear",
     "codicon-symbol-misc"
   ],
-  "svgCount": 44,
+  "svgCount": 43,
   "strings": [
     "2 chats",
-    "2:29 AM",
+    "4:09 AM",
     "Agents",
     "Calendar",
     "Chats",
@@ -115,18 +114,16 @@
     "Vixi",
     "Vixi Market",
     "Vixi is working",
-    "Worked for 3s",
-    "placeholder: Start with a goal",
-    "v1.0.0+82818",
-    "vixi-restyle-DFsNt8"
+    "Worked for 6s",
+    "placeholder: Describe what you need",
+    "vixi-restyle-78EMlw"
   ],
   "numbers": [
     "2 chats",
-    "2:29 AM",
+    "4:09 AM",
     "Clean up the old drafts E2E_APPROVAL_COMMAND_TRIGGER",
     "Clean up the old drafts E2E_APPROVAL_COMMAND_TRIGGER: Needs your input",
-    "Worked for 3s",
-    "v1.0.0+82818",
-    "vixi-restyle-DFsNt8"
+    "Worked for 6s",
+    "vixi-restyle-78EMlw"
   ]
 }

@@ -52,13 +52,12 @@
     "button: Vixi Market",
     "button: Voice options",
     "button: Workspace",
-    "button: v1.0.0+82818",
-    "button: vixi-restyle-11qg0S",
+    "button: vixi-restyle-EK6zYj",
     "tab: Clean up the old drafts E2E_APPROVAL_COMMAND_TRIGGER",
     "textbox: Message Vixi"
   ],
   "handlers": {
-    "button": 52,
+    "button": 51,
     "tab": 1,
     "textbox": 1
   },
@@ -82,16 +81,15 @@
     "codicon-symbol-misc",
     "codicon-terminal"
   ],
-  "svgCount": 42,
+  "svgCount": 41,
   "strings": [
     "2 chats",
-    "2:31 AM",
+    "4:14 AM",
     "Agents",
     "Always allow…",
     "Calendar",
     "Chats",
     "Clean up the old drafts E2E_APPROVAL_COMMAND_TRIGGER",
-    "Clean up the old drafts E2E_APPROVAL_COMMAND_TRIGGER: Needs your input",
     "Command",
     "Connected",
     "Connections",
@@ -118,20 +116,17 @@
     "Vixi",
     "Vixi Market",
     "Vixi is working",
-    "placeholder: Describe what you need",
+    "placeholder: What are we building?",
     "rm -rf /tmp/hermes-e2e-approval-probe",
-    "v1.0.0+82818",
-    "vixi-restyle-11qg0S",
+    "vixi-restyle-EK6zYj",
     "↵"
   ],
   "numbers": [
     "2 chats",
-    "2:31 AM",
+    "4:14 AM",
     "Clean up the old drafts E2E_APPROVAL_COMMAND_TRIGGER",
-    "Clean up the old drafts E2E_APPROVAL_COMMAND_TRIGGER: Needs your input",
     "Running rm -rf /tmp/hermes-e2e-approval-probe",
     "rm -rf /tmp/hermes-e2e-approval-probe",
-    "v1.0.0+82818",
-    "vixi-restyle-11qg0S"
+    "vixi-restyle-EK6zYj"
   ]
 }

@@ -25,7 +25,6 @@
     "button: Inbox",
     "button: Library",
     "button: Manual",
-    "button: Model · custom: mock-model",
     "button: Move to notifications",
     "button: New agent: This device",
     "button: New chat",
@@ -38,6 +37,7 @@
     "button: Settings",
     "button: Share with Vixi",
     "button: Show right sidebar",
+    "button: Switch model",
     "button: Talk to Vixi",
     "button: Tasks",
     "button: Untitled chat",
@@ -46,12 +46,11 @@
     "button: Vixi Market",
     "button: Voice options",
     "button: Workspace",
-    "button: v1.0.0+82805",
     "tab: New session",
     "textbox: Message Vixi"
   ],
   "handlers": {
-    "button": 44,
+    "button": 43,
     "tab": 1,
     "textbox": 1
   },
@@ -74,7 +73,7 @@
     "codicon-settings-gear",
     "codicon-symbol-misc"
   ],
-  "svgCount": 36,
+  "svgCount": 35,
   "strings": [
     "Agents",
     "Calendar",
@@ -88,7 +87,6 @@
     "Library",
     "Manual",
     "Med",
-    "Mock Model",
     "New chat",
     "No chats yet",
     "No thanks",
@@ -104,10 +102,7 @@
     "Vixi Market",
     "Welcome to Vixi",
     "What would you like your agent to work on?",
-    "placeholder: Give Vixi a task",
-    "v1.0.0+82805"
+    "placeholder: Give Vixi a task"
   ],
-  "numbers": [
-    "v1.0.0+82805"
-  ]
+  "numbers": []
 }

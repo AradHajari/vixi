@@ -20,11 +20,10 @@
     "button: Tasks",
     "button: Vixi Market",
     "button: Workspace",
-    "button: v1.0.0+82818",
-    "button: vixi-restyle-DFsNt8"
+    "button: vixi-restyle-78EMlw"
   ],
   "handlers": {
-    "button": 22
+    "button": 21
   },
   "icons": [
     "codicon-arrow-down",
@@ -44,7 +43,7 @@
     "codicon-symbol-misc",
     "img: svg%3e"
   ],
-  "svgCount": 39,
+  "svgCount": 38,
   "strings": [
     "Account",
     "Account & Plan",
@@ -65,11 +64,9 @@
     "Vixi",
     "Vixi Market",
     "Your Vixi account, plan and the Vixi models this agent uses.",
-    "v1.0.0+82818",
-    "vixi-restyle-DFsNt8"
+    "vixi-restyle-78EMlw"
   ],
   "numbers": [
-    "v1.0.0+82818",
-    "vixi-restyle-DFsNt8"
+    "vixi-restyle-78EMlw"
   ]
 }

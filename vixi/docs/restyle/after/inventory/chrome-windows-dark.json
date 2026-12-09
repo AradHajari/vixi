@@ -54,12 +54,11 @@
     "button: Vixi Market",
     "button: Voice options",
     "button: Workspace",
-    "button: v1.0.0+82818",
     "tab: New session",
     "textbox: Message Vixi"
   ],
   "handlers": {
-    "button": 52,
+    "button": 51,
     "tab": 1,
     "textbox": 1
   },
@@ -85,7 +84,7 @@
     "codicon-symbol-misc",
     "codicon-zap"
   ],
-  "svgCount": 45,
+  "svgCount": 44,
   "strings": [
     "2 chats",
     "A useful way to save what you learn",
@@ -129,13 +128,11 @@
     "Vixi",
     "Vixi Market",
     "Vixi is working",
-    "placeholder: Give your agent a task",
-    "v1.0.0+82818"
+    "placeholder: Give your agent a task"
   ],
   "numbers": [
     "2 chats",
     "Clean up the old drafts E2E_APPROVAL_COMMAND_TRIGGER",
-    "Clean up the old drafts E2E_APPROVAL_COMMAND_TRIGGER: Needs your input",
-    "v1.0.0+82818"
+    "Clean up the old drafts E2E_APPROVAL_COMMAND_TRIGGER: Needs your input"
   ]
 }
