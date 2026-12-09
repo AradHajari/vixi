@@ -7,11 +7,12 @@
 //   4. html:  page title and font preloads
 //   5. art:   upstream images swapped for Vixi art (assets.mjs): imports, CSS url()s and public/ files
 // Each anchor is asserted: if upstream moves one, the build fails loudly instead of shipping half a brand.
-import { copyFileSync, existsSync, readFileSync, rmSync } from 'node:fs'
+import { copyFileSync, existsSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { DROPPED, OVERRIDES, PUBLIC_OVERRIDES } from './assets.mjs'
+import { bundleNousLeaks } from './bundle-brand.mjs'
+import { DROPPED, FORBIDDEN_OUTPUT, OVERRIDES, PUBLIC_OVERRIDES, PUBLIC_RENAMES } from './assets.mjs'
 import { ELECTRON_MAIN_RULE_GROUPS, isBrandedSource, rebrandColours, rebrandSource, rebrandText } from './brand-transform.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
@@ -54,6 +55,40 @@ export function rewriteCssArt(css, file, appDir) {
   })
 }
 
+const escapeRegExp = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+/** Point source references to renamed public/ files at their Vixi name ('nous-girl.png' → 'vixi-mark.png'). */
+export function renamePublicRefs(code) {
+  let out = code
+  for (const [from, to] of PUBLIC_RENAMES) {
+    const name = escapeRegExp(from.replace(/^public\//, ''))
+    out = out.replace(new RegExp(`(?<=['"\`/])${name}(?=['"\`?#])`, 'g'), to.replace(/^public\//, ''))
+  }
+  return out
+}
+
+/** A JSON value without its `_comment` notes. */
+export function withoutComments(value) {
+  if (Array.isArray(value)) return value.map(withoutComments)
+  if (!value || typeof value !== 'object') return value
+  return Object.fromEntries(Object.entries(value).filter(([key]) => key !== '_comment').map(([key, item]) => [key, withoutComments(item)]))
+}
+
+/** Output paths (relative, posix) no Vixi build may ship: upstream mascot or Nous-named files. */
+export function forbiddenOutputs(outDir) {
+  const found = []
+  const walk = dir => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name)
+      const rel = posix(path.relative(outDir, full))
+      if (entry.isDirectory()) walk(full)
+      else if (FORBIDDEN_OUTPUT.test(rel)) found.push(rel)
+    }
+  }
+  walk(outDir)
+  return found
+}
+
 /** @param {{ appDir: string }} options */
 export function vixiBrand({ appDir }) {
   const seen = { theme: false, entry: false, surfaces: false }
@@ -80,6 +115,12 @@ export function vixiBrand({ appDir }) {
       // Dev: the URLs of replaced public files answer with the Vixi file; dropped ones are gone.
       server.middlewares.use((req, res, next) => {
         const entry = `public/${decodeURIComponent((req.url ?? '').split('?')[0]).replace(/^\/+/, '')}`
+        const renamed = [...PUBLIC_RENAMES].find(([, to]) => to === entry)?.[0]
+        if (renamed) {
+          res.setHeader('Content-Type', 'image/png')
+          res.end(readFileSync(path.join(appDir, renamed)))
+          return
+        }
         const art = PUBLIC_OVERRIDES.get(entry)
         if (art) {
           res.setHeader('Content-Type', 'image/jpeg')
@@ -104,6 +145,17 @@ export function vixiBrand({ appDir }) {
         copyFileSync(path.join(here, to), target)
       }
       for (const dropped of DROPPED) rmSync(path.join(outDir, dropped.replace(/^public\//, '')), { recursive: true, force: true })
+      for (const [from, to] of PUBLIC_RENAMES) {
+        const source = path.join(outDir, from.replace(/^public\//, ''))
+        if (!existsSync(source)) this.error(`vixi-brand: ${from} is not in the build output (upstream moved it; update vixi/desktop/assets.mjs)`)
+        copyFileSync(source, path.join(outDir, to.replace(/^public\//, '')))
+        rmSync(source, { force: true })
+      }
+      // The desktop renderer and the webapp ship no upstream mascot and no Nous-named file.
+      const forbidden = forbiddenOutputs(outDir)
+      if (forbidden.length) this.error(`vixi-brand: the build output ships upstream brand files: ${forbidden.join(', ')}`)
+      const leaks = Object.entries(bundleNousLeaks(outDir))
+      if (leaks.length) this.error(`vixi-brand: the build output names Nous: ${leaks.map(([file, found]) => `${file}: ${found[0]}`).join('; ')} (vixi/desktop/bundle-brand.mjs)`)
     },
     transform(code, id) {
       const file = posix(id.split('?')[0])
@@ -138,6 +190,9 @@ export function vixiBrand({ appDir }) {
         const branded = rebrandSource(out, file, appDir)
         if (branded !== null) out = branded
       }
+      if (/\/apps\/desktop\/src\/.*\.[mc]?[jt]sx?$/.test(file)) out = renamePublicRefs(out)
+      // The renderer reads the rule set at run time (catalog-copy.ts); its notes stay out of the bundle.
+      if (file.endsWith('/vixi/brand/copy-rules.json')) out = JSON.stringify(withoutComments(JSON.parse(out)))
       return out === code ? null : { code: out, map: null }
     },
     // 'pre': before Vite rewrites asset hrefs, so upstream's preloads still match and ours gets hashed.

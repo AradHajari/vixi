@@ -39,6 +39,17 @@ export const PUBLIC_OVERRIDES = new Map([
   ['public/ds-assets/filler-bg0.jpg', 'art/filler-bg0.jpg']
 ])
 
+/** public/ files served under a Vixi name: the bytes are already Vixi art (REPLACED below), only the upstream
+ *  file name still says Nous. Source references are rewritten, the build writes the new name and drops the
+ *  old one, and dev answers the new URL. */
+export const PUBLIC_RENAMES = new Map([
+  ['public/nous-girl.png', 'public/vixi-mark.png'],
+  ['public/nous-girl-dark.png', 'public/vixi-mark-dark.png']
+])
+
+/** Output files no Vixi build may ship (checked after every build by vite-plugin.mjs). */
+export const FORBIDDEN_OUTPUT = /(?:^|\/)[^/]*nous[^/]*$/i
+
 /** public/ files or folders left out of the build: upstream's pixel Hermes sprite, loaded by nothing. */
 export const DROPPED = ['public/hermes-frames', 'public/hermes-sprite.png']
 
