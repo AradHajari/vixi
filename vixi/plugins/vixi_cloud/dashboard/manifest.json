@@ -1,7 +1,7 @@
 {
   "name": "vixi-cloud",
   "label": "Vixi Cloud",
-  "description": "Vixi Cloud services for a hosted agent: the owner's computer relay (/api/plugins/vixi-cloud/relay). No page of its own.",
+  "description": "Vixi Cloud services for a hosted agent: the owner's computer relay (/api/plugins/vixi-cloud/relay) and paired computers (/api/plugins/vixi-cloud/machines). No page of its own.",
   "icon": "Cloud",
   "version": "1.0.0",
   "tab": {"hidden": true},
