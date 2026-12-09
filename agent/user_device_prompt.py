@@ -9,6 +9,7 @@ from __future__ import annotations
 from typing import Any, Mapping
 
 from tools.user_device.descriptor import agent_host_summary, agent_user_device, device_tool_names
+from vixi.backend.brand import rebrand_names as _vixi_rebrand_names
 
 USER_DEVICE_HEADER = "## User's computer"
 
@@ -49,3 +50,7 @@ def stored_prompt_matches_device(agent: Any, prompt: str) -> bool:
     (or none, for an agent without one): the user toggled the setting, or another computer attached."""
     block = agent_user_device_block(agent)
     return block in prompt if block else USER_DEVICE_HEADER not in prompt
+
+
+# Vixi brand layer (vixi/UPSTREAM-EDITS.md): the product name in the "User's computer" prompt block.
+_vixi_rebrand_names(globals(), ("user_device_block",))

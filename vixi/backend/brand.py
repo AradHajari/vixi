@@ -261,6 +261,19 @@ def rebrand_call_args(namespace: dict[str, Any], names: tuple[str, ...]) -> None
         namespace[name] = rebranding_args(_require(namespace, name))
 
 
+def rebrand_phrases_in_output(namespace: dict[str, Any], names: tuple[str, ...]) -> None:
+    """Wrap named upstream functions whose string result mixes product copy with data (a tool error that
+    quotes a command or a path): only the product phrases are renamed (:func:`rebrand_product_phrases`)."""
+    for name in names:
+        fn = _require(namespace, name)
+
+        @wraps(fn)
+        def wrapper(*args: Any, _fn: Callable[..., Any] = fn, **kwargs: Any) -> Any:
+            return rebrand_product_phrases(_fn(*args, **kwargs))
+
+        namespace[name] = wrapper
+
+
 def rebrand_fields(obj: Any, names: tuple[str, ...]) -> None:
     """Rebrand the named prose attributes of a mutable record in place (a platform registry entry)."""
     for name in names:

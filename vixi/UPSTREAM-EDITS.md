@@ -170,6 +170,9 @@ Each upstream module opts in from one marked line (`# Vixi brand layer`) plus an
 | `tools/registry.py` | `register()` rebrands core (non-plugin, non-MCP) schema descriptions in place | Tool descriptions; third-party text untouched |
 | `tools/schemas.py` | `_DYNAMIC_SCHEMA_REWRITERS` wrapped | Rewritten core tool descriptions (`execute_code`, …) |
 | `tools/registry.py` `tool_error` | `rebrand_product_phrases` on the message | "only available in the Hermes desktop app"-style errors; only product phrases, so quoted file names and exceptions stay |
+| `tools/user_device/dispatch.py`, `tools/user_device/schema.py`, `agent/user_device_prompt.py` | Module end: `rebrand_names` on `NOT_CONNECTED_ERROR`, `WITHDRAWN_ERROR`, `device_property`, `user_device_block`; `rebrand_phrases_in_output` on `_failure` | The paired-computer (`device="user"`) errors, parameter description and "User's computer" prompt block say "the Vixi app", which the model repeats to the owner (offline, turned off, declined) |
+| `tools/user_device/routes.py` | `DeviceRequestError.__init__` passes `message` through `rebrand_product_phrases` (1 import, 1 line) | The one chokepoint for "the Hermes Desktop app is not connected" from `gateway/user_device_bridge.py`, `tui_gateway/user_device_sidecar.py` and the device terminal backend |
+| `terminal_backends/device.py` | Literal: "[earlier output was cut by the Vixi app]" | Model-facing output prefix inside a function, no chokepoint |
 | `tools/desktop_ui.py` | Module end: `rebrand_call_args` on `emit_or_error` | The desktop-only message every GUI tool passes |
 | `tools/deferral.py` | Module end: `rebrand_names` on `out_of_scope_reason` | Missing-surface reason the model reads |
 | `gateway/local_desktop_ui.py` | Module end: `rebrand_names` on the three "no window answered" replies | Model-facing tool replies |

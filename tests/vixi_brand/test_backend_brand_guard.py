@@ -160,6 +160,26 @@ def test_model_facing_notes_are_vixi():
         assert _visible(reply) == [], reply
 
 
+def test_paired_computer_copy_is_vixi():
+    """``device="user"``: the offline, turned-off and declined errors, the parameter and the prompt block."""
+    import json
+
+    from agent.user_device_prompt import user_device_block
+    from tools.user_device import dispatch, schema
+    from tools.user_device.routes import DeviceRequestError
+
+    device = {"device_id": "dev12345", "os": "macos", "os_version": "macOS 15.2", "shell": "bash",
+              "shell_available": True, "cwd": "/Users/me"}
+    for text in (dispatch.NOT_CONNECTED_ERROR, dispatch.WITHDRAWN_ERROR, user_device_block(device),
+                 schema.device_property(device)["description"],
+                 DeviceRequestError(0, "the Hermes Desktop app is not connected").message):
+        assert _visible(text) == [], text
+        assert "Vixi app" in text, text
+    # A declined call quotes the command: only the product phrase changes.
+    refused = json.loads(dispatch._failure("declined: cat ~/Hermes.md in the Hermes Desktop app"))
+    assert refused["error"] == "declined: cat ~/Hermes.md in the Vixi app"
+
+
 def test_desktop_only_tool_errors_are_vixi_and_quoted_data_is_kept():
     import json
 

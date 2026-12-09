@@ -13,6 +13,8 @@ import threading
 import time
 from typing import Any, Callable, Optional, Protocol
 
+from vixi.backend.brand import rebrand_product_phrases as _vixi_rebrand_product_phrases
+
 
 class DeviceRequestError(Exception):
     """A ``device.*`` request the app refused or could not run (``code`` from the wire: 4403
@@ -20,7 +22,7 @@ class DeviceRequestError(Exception):
 
     def __init__(self, code: int, message: str) -> None:
         self.code = code
-        self.message = message
+        self.message = _vixi_rebrand_product_phrases(message)  # Vixi brand layer (vixi/UPSTREAM-EDITS.md)
         super().__init__(f"{code}: {message}")
 
 

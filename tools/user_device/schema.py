@@ -11,6 +11,7 @@ from __future__ import annotations
 from typing import Any, Callable, Mapping, Optional
 
 from tools.registry import registry
+from vixi.backend.brand import rebrand_names as _vixi_rebrand_names
 
 from tools.user_device.descriptor import DEVICE_TOOL_NAMES, agent_host_summary, agent_user_device, device_tool_names
 
@@ -70,3 +71,7 @@ def apply_device_parameter(agent: Any, tools: list[dict], selected: Optional[Cal
         else:
             out.append(tool)
     return out
+
+
+# Vixi brand layer (vixi/UPSTREAM-EDITS.md): the product name in the device parameter's description.
+_vixi_rebrand_names(globals(), ("device_property",))

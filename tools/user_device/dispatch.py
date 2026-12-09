@@ -22,6 +22,8 @@ from tools.terminal_tool import record_session_cwd, register_task_env_overrides,
 from tools.user_device.descriptor import device_tool_names
 from tools.user_device.binding import device_env_key, register_env_route, route_for_task
 from tools.user_device.routes import CallGrant, DeviceRequestError, current_call
+from vixi.backend.brand import rebrand_names as _vixi_rebrand_names
+from vixi.backend.brand import rebrand_phrases_in_output as _vixi_rebrand_phrases_in_output
 
 NOT_CONNECTED_ERROR = (
     "The user's computer is not connected right now: the Hermes Desktop app with \"Execution on this "
@@ -183,3 +185,8 @@ def _release(route, grant: str) -> None:
                       timeout=_RELEASE_TIMEOUT_S)
     except DeviceRequestError:
         pass  # the app forgets a once-grant on its own when it expires
+
+
+# Vixi brand layer (vixi/UPSTREAM-EDITS.md): the product name in the model-facing device errors.
+_vixi_rebrand_names(globals(), ("NOT_CONNECTED_ERROR", "WITHDRAWN_ERROR"))
+_vixi_rebrand_phrases_in_output(globals(), ("_failure",))
