@@ -673,6 +673,7 @@ import { preflightStateDb } from './updater/state-db-preflight'
 import { filenameFromUrl } from './url-filename'
 import { registerUserDeviceIpc } from './user-device/ipc'
 import { isExternalVenvHolder, isHermesOwnedVenvDaemon } from './venv-holder-select'
+import { vixiCliCommands } from './vixi-cli-commands'
 import { createWakeIndicatorWindowController } from './wake-indicator-window'
 import { dirWatchSnapshot, fileWatchSnapshot, guardedWatch } from './watch-storm-breaker'
 import { windowAcceleratorAction } from './window-accelerator'
@@ -4733,7 +4734,7 @@ async function resolveHermesBackend(backendArgs: string[], progress?: typeof adv
 
   if (payload) {
     if (shouldProvisionBundledCliLinks(payload.root, rememberLog)) {
-      provisionCliLinks(payload.commands, path.join(os.homedir(), '.local', 'bin'), rememberLog)
+      provisionCliLinks(vixiCliCommands(payload.commands), path.join(os.homedir(), '.local', 'bin'), rememberLog)
     }
 
     return {
