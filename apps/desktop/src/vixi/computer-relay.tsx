@@ -1,20 +1,24 @@
 // Sharing this computer with the owner's Vixi Cloud agent (vixi/relay, vixi/docs/computer-relay.md).
 //
-// * `ComputerShareCard` (Settings → Gateways → Vixi Cloud): the per-session consent. The owner picks
-//   their Chrome and/or this computer and starts sharing; nothing is shared until they do, and every
-//   start is a new session.
+// * `ComputerShareCard` (Settings → Gateways → Vixi Cloud): the per-session consent. The owner shares
+//   their signed-in Chrome; nothing is shared until they start, and every start is a new session. The
+//   computer itself (commands, files, screen) is upstream's "Execution on this computer", whose mode the
+//   card names (a relay started from `python -m vixi.relay --computer` still shares the screen).
 // * `ComputerRelayIndicator` (app shell): while sharing, a bar above the statusbar says the agent can use
 //   this computer, shows what it last did, and has the Stop button (the kill switch). Its status poll is
 //   also the relay's heartbeat: when no window has read it for two minutes (the app was closed or hung),
 //   the backend stops sharing on its own.
+import { useStore } from '@nanostores/react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
+import { useI18n } from '@/i18n'
 import { Globe, Loader2, Monitor, Square } from '@/lib/icons'
 import { type ButterbarItem, useButterbar } from '@/store/butterbar'
 import { notify, notifyError } from '@/store/notifications'
+import { $userDevice, loadUserDevice } from '@/store/user-device'
 
 import {
   getRelay,
@@ -170,9 +174,18 @@ export function ComputerShareCard({ agentReady }: { agentReady: boolean }) {
   const { data } = useRelayStatus()
   const status = data ?? null
   const sharing = isSharing(status)
+  // The computer itself (commands, files, screen) is upstream's "Execution on this computer"; the relay
+  // shares only the signed-in Chrome (vixi/docs/computer-relay.md § Paired computers).
   const [choice, setChoice] = useState<RelayChoice>({ browser: true, computer: false })
   const [busy, setBusy] = useState(false)
   const setData = (next: RelayStatus) => queryClient.setQueryData(RELAY_QUERY_KEY, next)
+  const { t } = useI18n()
+  const device = useStore($userDevice)
+  const deviceMode = device ? t.settings.gateway.userDevice.modes[device.mode] : null
+
+  useEffect(() => {
+    void loadUserDevice()
+  }, [])
 
   if (data === undefined) {
     return <Loader2 className="size-4 animate-spin text-muted-foreground" />
@@ -231,20 +244,15 @@ export function ComputerShareCard({ agentReady }: { agentReady: boolean }) {
               onCheckedChange={browser => setChoice(c => ({ ...c, browser }))}
             />
           </label>
-          <label className="flex items-center justify-between gap-3 text-xs">
-            <span>
+          {deviceMode && (
+            <div className="text-xs" data-vixi-relay-execution={deviceMode}>
               <span className="font-medium">{copy.computerLabel}</span>
-              <span className="block text-muted-foreground">{copy.computerHint}</span>
-            </span>
-            <Switch
-              aria-label={copy.computerLabel}
-              checked={choice.computer}
-              onCheckedChange={computer => setChoice(c => ({ ...c, computer }))}
-            />
-          </label>
+              <span className="block text-muted-foreground">{copy.executionHint(deviceMode)}</span>
+            </div>
+          )}
           <div className="flex items-center gap-2">
             <Button
-              disabled={busy || !agentReady || !(choice.browser || choice.computer)}
+              disabled={busy || !agentReady || !choice.browser}
               onClick={() => void start()}
               size="sm"
               type="button"

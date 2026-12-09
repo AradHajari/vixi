@@ -3,8 +3,9 @@
 // saves it as an ordinary remote connection (kind remote, oauth) in the connection registry, signs in
 // with the registry's remote OIDC flow and switches to it. A sleeping agent is woken first; one that is
 // still being set up is polled; an account with no agent is sent to app.tavix.dev to start one.
-// Below it, "Your computer" lets the owner share this computer's Chrome or screen with that agent
-// (computer-relay.tsx).
+// Below it, the computers paired with that agent, online or last seen (paired-computers.tsx; pairing is
+// upstream's "Execution on this computer"), and "Your computer", which shares this computer's signed-in
+// Chrome with the agent (computer-relay.tsx).
 import { useStore } from '@nanostores/react'
 import { useQuery } from '@tanstack/react-query'
 import { VIXI_HOSTS, VIXI_LINKS } from '@vixi/services'
@@ -18,13 +19,14 @@ import type { DesktopConnectionsRegistry } from '@/global'
 import { profileScopeKey } from '@/hermes'
 import { openExternalLink } from '@/lib/external-link'
 import { Cloud, ExternalLink, Loader2, LogIn, Power } from '@/lib/icons'
-import { refreshConnectionsRegistry, selectConnection } from '@/store/connections'
+import { $connectionsRegistry, refreshConnectionsRegistry, selectConnection } from '@/store/connections'
 import { notify, notifyError } from '@/store/notifications'
 import { $settingsRequestProfile } from '@/store/settings-scope'
 
 import { getVixiAgent, type VixiAgent, VixiServiceError, wakeVixiAgent } from './api'
 import { ComputerShareCard } from './computer-relay'
 import { VIXI_CLOUD_COPY as copy } from './copy'
+import { PairedComputers } from './paired-computers'
 import { useVixiAccount } from './use-vixi-account'
 
 const LABEL = 'Vixi Cloud'
@@ -145,6 +147,10 @@ export function VixiCloudPanel() {
   })
 
   const agent: null | VixiAgent = agentQuery.data ?? null
+  const registry = useStore($connectionsRegistry)
+  // The saved connection to the running agent: its paired computers are read through it (never wakes it).
+  const agentConnection =
+    agent?.status === 'running' && agent.url ? planConnection(registry, agent.url).existing : undefined
   const error = agentQuery.error ? agentQuery.error.message : null
   const load = () => void agentQuery.refetch()
 
@@ -239,6 +245,7 @@ export function VixiCloudPanel() {
           title={copy.title}
         />
       </div>
+      {agentConnection && <PairedComputers connectionId={agentConnection.id} />}
       {/* Sharing this computer: only once there is an agent to share with (a sleeping one is woken). */}
       {signedIn && (agent?.status === 'running' || agent?.status === 'sleeping') && <ComputerShareCard agentReady />}
     </SettingsCard>

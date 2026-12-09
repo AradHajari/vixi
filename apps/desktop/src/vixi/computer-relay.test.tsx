@@ -17,6 +17,7 @@ const api = vi.hoisted(() => ({
 vi.mock('./api', async importOriginal => ({ ...(await importOriginal<typeof ApiModule>()), ...api }))
 
 const { Butterbar } = await import('@/app/shell/butterbar')
+const { $userDevice } = await import('@/store/user-device')
 const { VixiUnavailableError } = await import('./api')
 const { ComputerRelayIndicator, ComputerShareCard, relayLine } = await import('./computer-relay')
 
@@ -25,6 +26,12 @@ const connected: RelayStatus = {
   browser: true,
   computer: false,
   state: 'connected'
+}
+
+function deviceState(mode: 'always' | 'ask' | 'off') {
+  return { descriptor: { device_id: 'thisdevice01', os: 'macos' }, mode } as unknown as NonNullable<
+    ReturnType<typeof $userDevice.get>
+  >
 }
 
 function renderApp() {
@@ -47,17 +54,17 @@ beforeEach(() => {
 afterEach(cleanup)
 
 describe('sharing this computer', () => {
-  it('shares only what the owner picked, shows who is using the computer, and Stop ends it', async () => {
+  it('shares the signed-in Chrome, shows who is using it, and Stop ends it', async () => {
     api.startRelay.mockResolvedValue({ ok: true, relay: connected })
     api.stopRelay.mockResolvedValue({ ok: true, relay: { state: 'stopped', stop_reason: 'stopped_by_owner' } })
     renderApp()
 
-    fireEvent.click(await screen.findByRole('switch', { name: 'This computer' }))
-    fireEvent.click(screen.getByRole('switch', { name: 'Your Chrome' }))
+    fireEvent.click(await screen.findByRole('switch', { name: 'Your Chrome' }))
     fireEvent.click(screen.getByRole('switch', { name: 'Your Chrome' }))
     fireEvent.click(screen.getByRole('button', { name: /Start sharing/ }))
 
-    await waitFor(() => expect(api.startRelay).toHaveBeenCalledWith({ browser: true, computer: true }))
+    // The computer itself is upstream's "Execution on this computer", never the relay's.
+    await waitFor(() => expect(api.startRelay).toHaveBeenCalledWith({ browser: true, computer: false }))
 
     const bar = await screen.findByRole('region')
     expect(bar.textContent).toContain('Your Vixi agent can use your Chrome')
@@ -87,6 +94,16 @@ describe('sharing this computer', () => {
 
     await waitFor(() => expect(api.startRelay).toHaveBeenCalled())
     expect(screen.queryByRole('region')).toBeNull()
+  })
+
+  it("names the paired-computer setting's mode for commands, files and the screen", async () => {
+    $userDevice.set(deviceState('always'))
+    renderApp()
+
+    const row = await screen.findByText(/Execution on this computer/)
+    expect(row.textContent).toContain('now Always allow')
+    expect(screen.queryByRole('switch', { name: 'This computer' })).toBeNull()
+    $userDevice.set(null)
   })
 
   it('shows the indicator for a session already running when the app opens', async () => {

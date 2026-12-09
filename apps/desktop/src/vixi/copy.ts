@@ -64,11 +64,14 @@ export const VIXI_RELAY_COPY = {
   title: 'Sharing with your Vixi agent',
   cardTitle: 'Your computer',
   cardBody:
-    'Let your cloud agent use your signed-in Chrome or this computer, for this session only. Risky steps still ask you first, and you can stop at any time.',
+    'Let your cloud agent use your signed-in Chrome, for this session only. Risky steps still ask you first, and you can stop at any time.',
   chromeLabel: 'Your Chrome',
   chromeHint: 'Pages, tabs and sites you are signed in to.',
   computerLabel: 'This computer',
   computerHint: 'Screen, mouse and keyboard, through computer use.',
+  // Commands, files and the screen go through "Execution on this computer" (upstream's paired computer).
+  executionHint: (mode: string) =>
+    `Commands, files and the screen: "Execution on this computer" under Your computer, now ${mode}.`,
   consent: 'Nothing is shared until you start.',
   start: 'Start sharing',
   starting: 'Starting…',
@@ -87,6 +90,18 @@ export const VIXI_RELAY_COPY = {
   startFailed: 'Could not start sharing',
   stopFailed: 'Could not stop sharing'
 }
+
+export const VIXI_PAIRED_COPY = {
+  title: 'Computers your agent can use',
+  empty:
+    'None yet. Turn on "Execution on this computer" under Your computer, then chat with your Vixi Cloud agent from this app.',
+  online: 'Online',
+  offline: 'Offline',
+  neverSeen: 'Not seen yet',
+  seen: (when: string) => `Last seen ${when}`,
+  screen: 'Screen control',
+  execution: { always: 'Always allowed', ask: 'Asks every time', off: 'Turned off' }
+} as const
 
 const plural = (n: number, one: string, many: string) => (n === 1 ? one : many.replace('#', String(n)))
 

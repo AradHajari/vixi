@@ -41,7 +41,12 @@ vi.mock('@/store/onboarding', async importOriginal => ({
   startManualProviderOAuth: effects.startManualProviderOAuth
 }))
 
+vi.mock('./paired-computers', () => ({
+  PairedComputers: ({ connectionId }: { connectionId: string }) => <div data-paired-for={connectionId} />
+}))
+
 const { planConnection, VixiCloudPanel } = await import('./cloud-panel')
+const { $connectionsRegistry } = await import('@/store/connections')
 
 const links = {
   account: 'https://app.tavix.dev/account',
@@ -103,9 +108,26 @@ beforeEach(() => {
   } as unknown as typeof window.hermesDesktop
 })
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  $connectionsRegistry.set(null)
+})
 
 describe('VixiCloudPanel', () => {
+  it("lists the running agent's paired computers through its saved connection, and never for a sleeping one", async () => {
+    $connectionsRegistry.set(registry([row({ id: 'vixi-1', label: 'Vixi Cloud', url: `${URL_}/` })]))
+    api.getVixiAgent.mockResolvedValue({ agent: { status: 'running', url: URL_ }, ok: true })
+    const { container, unmount } = renderPanel()
+
+    await waitFor(() => expect(container.querySelector('[data-paired-for="vixi-1"]')).not.toBeNull())
+    unmount()
+
+    api.getVixiAgent.mockResolvedValue({ agent: { status: 'sleeping', url: URL_ }, ok: true })
+    const sleeping = renderPanel()
+    await screen.findByRole('button', { name: /Wake agent/ })
+    expect(sleeping.container.querySelector('[data-paired-for]')).toBeNull()
+  })
+
   it('connects a running agent as a remote oauth connection, signs in, then switches to it', async () => {
     api.getVixiAgent.mockResolvedValue({ agent: { status: 'running', url: URL_ }, ok: true })
     renderPanel()
