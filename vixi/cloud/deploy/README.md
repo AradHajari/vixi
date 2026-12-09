@@ -414,6 +414,11 @@ What it needs:
   shown there; the IdP's redirect URI (OIDC) or ACS URL (SAML) is shown beside the provider. Set
   `VIXI_SSO_TRUSTED_ORIGINS` only for an IdP on a private address, and `VIXI_DNS_RESOLVER` only if
   the host's resolver can't see the organization's public DNS.
+- **Directory sync (SCIM 2.0):** nothing to configure on the server (migration `0008_scim.sql`). The
+  organization's admin creates a token in the SCIM section on `/org` (shown once, valid a year) and enters, in
+  the IdP's SCIM app: base URL `https://app.<domain>/api/auth/scim/v2` (production
+  `https://app.tavix.dev/api/auth/scim/v2`), authentication *Bearer token* with that token. Users and groups
+  the IdP pushes join or leave the organization.
 - `VIXI_ALLOWED_EMAILS`, when set, also limits who can join through an invitation or SSO.
 
 The provisioner writes each organization's skills to a `vixi-org-<id>-skills` volume (a one-shot
@@ -453,7 +458,7 @@ signs in with SSO, and reads the activity log.
 
 ## Known gaps
 
-- Teams: no SCIM provisioning, and no chats shared between members (upstream's Bot Mode and hosted
+- Teams: no chats shared between members (upstream's Bot Mode and hosted
   rooms belong to one owner's agent). A sleeping member's agent picks up a new policy when it next
   wakes.
 

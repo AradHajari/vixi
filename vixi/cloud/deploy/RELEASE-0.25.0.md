@@ -3,7 +3,8 @@
 Vixi 0.25.0 is the first release on upstream canary.20261209T001517Z-v1.0.0. On the server it means: a new agent
 image (every user's agent moves to it: new upstream, the paired-computers route
 `GET /api/plugins/vixi-cloud/machines`, a Vixi-branded sign-in page), the `retired-api` responder for the old
-desktop app's hosts, and the download links moved to 0.25.0. Accounts (no migration, no new env var), LiteLLM,
+desktop app's hosts, the download links moved to 0.25.0, and the accounts service with SCIM directory sync for
+teams (one database migration, `drizzle/0008_scim.sql`, additive: new tables only; no new env var). LiteLLM,
 Traefik, Sablier, the firewall and the monitor have no changes in this release (rebuilding them is harmless).
 
 Paired computers: the desktop declares its computer over the agent's `/api/ws` WebSocket. The agent routers the
@@ -97,7 +98,8 @@ on the reconcile schedule (every 5 minutes):
   logged in the agent's `logs/default-plugins.log`). Agents have internet access, so nothing to do; a wake on
   the new image is a few seconds slower once.
 
-To roll out now instead of within 5 minutes (best at a quiet hour):
+Step 4 restarts the provisioner too, which starts the same rollout. To roll out now instead of within 5 minutes
+(best at a quiet hour):
 
 ```sh
 C restart provisioner
@@ -114,14 +116,22 @@ After a week: `docker image prune` (dangling only; the agents' current image is 
 
 ## 4. Accounts (sign-in, provisioner, migrations)
 
-No accounts change and no new migration in 0.25.0. If the release you deploy does change `vixi/cloud/accounts`
-(device pairing, for example), this is the whole procedure: `migrate` runs the Drizzle migrations and the OIDC
-client seed to completion before `accounts-web` and `provisioner` start.
+0.25.0 changes the accounts service (SCIM for teams) and adds one migration, `drizzle/0008_scim.sql`: new
+`scim_*` tables only, nothing altered or dropped, so the running 0.24 web app keeps working while it applies.
+`migrate` runs the Drizzle migrations and the OIDC client seed to completion before `accounts-web` and
+`provisioner` start. Take a database backup first.
+
+```sh
+systemctl start vixi-pg-backup.service && journalctl -t vixi-pg-backup -n 3   # a fresh dump before the migration
+```
 
 ```sh
 C build migrate                                   # vixi/accounts: web, provisioner and migrate share it
 C up -d migrate accounts-web provisioner
-C logs migrate | tail -20                         # "migrations applied" / exit 0
+C logs migrate | tail -20                         # exit 0
+docker compose -f compose.yaml -f compose.hetzner.yaml ps -a migrate --format '{{.Status}}'   # Exited (0)
+C exec -T postgres psql -U vixi -d vixi -c '\dt scim_*'                          # the new tables
+C logs --since 5m accounts-web provisioner | grep -iE 'error|fatal' | tail
 ```
 
 ## 5. The rest
@@ -149,6 +159,7 @@ curl -s -o /dev/null -w 'site %{http_code}\n' https://tavix.dev/
 curl -s -o /dev/null -w 'downloads %{http_code}\n' https://tavix.dev/downloads
 curl -s https://app.tavix.dev/api/health; echo
 curl -s -o /dev/null -w 'models %{http_code} (401 expected)\n' https://models.tavix.dev/v1/models
+curl -s -o /dev/null -w 'scim %{http_code} (401 expected: no token)\n' https://app.tavix.dev/api/auth/scim/v2/Users
 curl -s -o /dev/null -w 'healthz %{http_code}\n' https://tavix.dev/healthz
 curl -s -o /dev/null -w 'models/healthz %{http_code}\n' https://tavix.dev/models/healthz
 # Downloads point at 0.25.0
@@ -171,6 +182,23 @@ curl -s -o /dev/null -w 'ws %{http_code}\n' --http1.1 -H 'Connection: Upgrade' -
 ```
 
 Then sign in at https://app.tavix.dev, open the agent, and send one message.
+
+## Not in 0.25.0 on the server (decided, with why)
+
+- **Cloud browser live view (upstream Bot Screen).** Needs the base image built with
+  `--build-arg HERMES_BOT_DESKTOP=1` (Xvnc, Xfce and a second Chromium: several hundred MB more per image),
+  `browser.headed: true` and `bot_desktop.auto_start` in configure.py, and about 4 GB per awake agent
+  (`VIXI_AGENT_MEMORY_MB=4096`, today 2048). The memory limit is a ceiling, not a reservation, but a host sized
+  for 2 GB agents can be pushed into swap or the OOM killer when many wake at once. Check first, on the server:
+  `free -g`, `nproc`, and the number of agents awake at the busiest hour
+  (`docker ps --filter label=vixi.managed=true -q | wc -l`); roughly, awake agents x 4 GB plus ~6 GB for the
+  platform must fit in RAM. Then enable it as its own release with a test on one agent.
+- **LibreOffice and OCR (tesseract) in the agent image.** About +700 MB per image and a longer build; the
+  `[documents]` extra already covers docx/xlsx/pptx/pdf. Own release, after the disk check (`df -h /var/lib/docker`).
+- **vixi-dlp pinned by an organization.** The agent side is ready to take it (policy.py writes the managed scope
+  `/etc/hermes/config.yaml`), but the accounts service has no DLP setting in an organization's policy yet
+  (`AgentPolicy` in `accounts/src/lib/org-policy.ts`: org, approvalFloor, disabledToolsets, skillsDir). Pinning
+  needs both: a `dlp` field there and in `/org`, then policy.py writing `plugins.enabled` + `vixi-dlp.settings`.
 
 ## Building on the server from the Mac (remote BuildKit, planned)
 
