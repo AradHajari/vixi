@@ -352,6 +352,7 @@ def _model_access(body: Any) -> dict[str, Any]:
         "api_key": api_key,
         "base_url": base_url,
         "models": normalize_models(body.get("models")),
+        "default_model": str(body.get("defaultModel") or "").strip() or None,
         "plan": _plan(body.get("plan")),
         "allowance": _scalar_dict(body.get("allowance")),
     }

@@ -1680,7 +1680,8 @@ def resolve_provider(
     try:
         from agent.bedrock_adapter import has_aws_credentials
         from hermes_cli.anon_auth import on_local_desktop_backend  # a laptop: no EC2 metadata lookup
-        if has_aws_credentials(instance_metadata=not on_local_desktop_backend()):
+        from vixi.backend.bedrock import implicit_bedrock_allowed  # Vixi (vixi/UPSTREAM-EDITS.md)
+        if implicit_bedrock_allowed() and has_aws_credentials(instance_metadata=not on_local_desktop_backend()):
             return "bedrock"
     except ImportError:
         pass  # boto3 not installed

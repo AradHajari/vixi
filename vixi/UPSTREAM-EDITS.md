@@ -208,6 +208,8 @@ The app and the `vixi` command run on `~/.vixi` (macOS, Linux) or `%LOCALAPPDATA
 | `apps/desktop/electron/fs-ipc.ts` | Plugin-files protected roots add `hermesInstallHome` | Same, for `ctx.files` grants on Windows |
 | `hermes_bootstrap.py` `_pin_launcher_home` | First calls `vixi.backend.home.pin_for_command()` | A process started as `vixi`/`vixi-acp` (pip entry point or minted launcher) defaults to Vixi's home and replaces a `HERMES_HOME` inside a Hermes install's home; `hermes` is unchanged |
 | `hermes_cli/_launchers.py` `_launcher_script` | `vixi*` launchers set `sys._vixi_command` (and pin in `--print-runtime-command`) | A POSIX launcher runs `python -c`, so `argv[0]` cannot name the command |
+| `hermes_cli/auth.py` `resolve_provider` | The implicit AWS rung also needs `vixi.backend.bedrock.implicit_bedrock_allowed()` | Host AWS credentials made a fresh home chat through Bedrock and skip first-run setup; an explicit `bedrock` still works. `tests/vixi_provider/test_first_run_defaults.py` |
+| `apps/desktop/src/components/onboarding/index.tsx` | `API_KEY_OPTIONS` leads with Anthropic (`ANTHROPIC_API_KEY`, Anthropic's own API) | First run's "your own key" offers a plain Anthropic key in the app; the Claude subscription stays the `claude-code` row. `apps/desktop/src/vixi/first-run.test.tsx` |
 
 ### Desktop updates
 
@@ -264,6 +266,7 @@ Fresh Vixi code that has to sit where upstream tooling (Tailwind, oxlint, vitest
 - `tests/fixtures/provider_wire_snapshot.json` — records the `vixi` provider's wire (regenerated with `HERMES_UPDATE_WIRE_SNAPSHOT=1`)
 
 - `apps/desktop/electron/data-paths.test.ts`, `backend-env.test.ts`, `apps/desktop/scripts/bundle-env.test.mjs`, `bundle-electron-main.test.mjs` — the default home is `~/.vixi` / `%LOCALAPPDATA%\vixi` and the registry `HERMES_HOME` is ignored (Vixi's own home, above)
+- `tests/conftest.py` — `_upstream_nous_defaults` also turns off Vixi's no-implicit-Bedrock rule (`vixi/backend/bedrock.py` `ENABLED = False`, `VIXI_NO_IMPLICIT_BEDROCK=0`) for upstream tests
 Only tests asserting replaced Nous behaviour.
 
 - `tests/conftest.py` — autouse `_upstream_nous_defaults` (skips every `tests/vixi_*` directory): upstream tests run with upstream's `nous.guest: true` and shared-metrics endpoint (consent then also sends connector correlation ids, as `tests/tools/test_connector_wire_identity.py` expects); the `tests/vixi_*` directories keep Vixi's. It also turns every Python switch on (`vixi/backend/switches.py`) and restores Remote Config's default plane, so upstream's tests cover the Nous surfaces Vixi turns off

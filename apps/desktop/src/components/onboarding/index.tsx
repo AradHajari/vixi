@@ -93,6 +93,15 @@ export interface ApiKeyOption {
 // Curated order mirrors CANONICAL_PROVIDERS: Fireworks sits #2 overall (after
 // Nous Portal OAuth), ahead of OpenRouter and the rest of the key catalog.
 const API_KEY_OPTIONS: ApiKeyOption[] = [
+  // Vixi (vixi/UPSTREAM-EDITS.md): a plain Anthropic API key leads; it runs on Anthropic's own API.
+  {
+    id: 'anthropic',
+    name: 'Anthropic',
+    envKey: 'ANTHROPIC_API_KEY',
+    docsUrl: 'https://console.anthropic.com/settings/keys',
+    short: 'Claude models',
+    description: 'Direct access to Claude on the Anthropic API.'
+  },
   {
     id: 'fireworks',
     name: 'Fireworks AI',

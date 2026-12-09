@@ -34,6 +34,7 @@ class FakeVixi:
         self.agent: dict[str, Any] = {"url": "https://ada.agents.tavix.dev", "status": "running", "plan": "pro"}
         self.wake_answer: tuple[int, dict[str, Any], dict[str, str]] | None = None
         self.model_access_status = 200
+        self.default_model: str | None = None  # the plan's ``defaultModel``; None leaves it out
         # /api/shares: what was uploaded (request bodies) and the links handed out.
         self.instance_token = "vxi_test-instance"
         self.uploads: list[dict[str, Any]] = []
@@ -212,4 +213,5 @@ class FakeVixi:
             ],
             "plan": "pro",
             "allowance": {"used": 12.5, "limit": 50, "unit": "usd", "period": "month"},
+            **({"defaultModel": self.default_model} if self.default_model else {}),
         }

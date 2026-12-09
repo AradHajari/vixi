@@ -89,14 +89,17 @@ class VixiProfile(ProviderProfile):
 
     def fetch_models(self, *, api_key: str | None = None, base_url: str | None = None,
                      timeout: float = 8.0) -> list[str] | None:
-        """The proxy's live list for this key, else the list model access returned, else the fallbacks."""
+        """The proxy's live list for this key, else the list model access returned, else the fallbacks.
+
+        The account's default model (the plan's, from model access) leads, so first-run setup and every
+        "pick a default" surface land on it."""
         state = account.load_state() or {}
         live = super().fetch_models(api_key=api_key or state.get("api_key"),
                                     base_url=base_url or state.get("base_url"), timeout=timeout)
-        if live:
-            return live
         stored = [m["id"] for m in state.get("models") or [] if isinstance(m, dict) and m.get("id")]
-        return stored or list(_FALLBACK_MODELS)
+        models = live or stored or list(_FALLBACK_MODELS)
+        default = str(state.get("default_model") or "")
+        return [default, *(m for m in models if m != default)] if default in models else models
 
     # ── Desktop API ───────────────────────────────────────────────────────────────────────────────────
 

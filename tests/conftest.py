@@ -537,6 +537,9 @@ def _upstream_nous_defaults(request, monkeypatch):
     # The processes these tests start get upstream's defaults too: no scoped memory, no default-on Vixi plugins.
     monkeypatch.setenv(memory_default.ENABLED_ENV, "0")
     monkeypatch.setenv("VIXI_DEFAULT_ON_PLUGINS", "")  # vixi/backend/bundled_plugins.py DEFAULT_ON (the planner)
+    from vixi.backend import bedrock  # host AWS credentials select Bedrock again (vixi/backend/bedrock.py)
+    monkeypatch.setattr(bedrock, "ENABLED", False)
+    monkeypatch.setenv(bedrock.ENABLED_ENV, "0")
     # Upstream's CLI text on stdout/stderr and in argparse errors, in-process and in the CLIs these tests start.
     from vixi.backend import cli_stdio
     monkeypatch.setattr(cli_stdio, "ENABLED", False)
