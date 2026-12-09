@@ -18,15 +18,14 @@ LABEL org.opencontainers.image.title="Vixi agent" \
       org.opencontainers.image.description="A hosted Vixi agent: upstream gateway with the Vixi Cloud plugin"
 
 USER root
-COPY --chown=root:root vixi/plugins/vixi_cloud/__init__.py vixi/plugins/vixi_cloud/auth.py \
-     vixi/plugins/vixi_cloud/push.py vixi/plugins/vixi_cloud/reminders.py \
-     vixi/plugins/vixi_cloud/approvals.py \
-     vixi/plugins/vixi_cloud/plugin.yaml /opt/vixi/plugins/vixi-cloud/
-# The owner's computer relay (vixi/relay; the base image's `COPY . .` has it too, this keeps the agent
-# image's copy in step with its plugins), its WebSocket route (dashboard/relay_api.py) and the
-# computer-use provider.
+# The whole plugin (every module, so a new one such as machines.py needs no edit here; its tests come along
+# and are never imported).
+COPY --chown=root:root vixi/plugins/vixi_cloud/ /opt/vixi/plugins/vixi-cloud/
+# The owner's computer relay (vixi/relay) and the plugin as the `vixi.plugins.vixi_cloud` package, which its
+# dashboard routes import (dashboard/relay_api.py: the relay WebSocket and the paired computers, machines.py).
+# The base image's `COPY . .` has both too; these keep the agent image's copies in step with its plugins.
 COPY --chown=root:root vixi/relay/ /opt/hermes/vixi/relay/
-COPY --chown=root:root vixi/plugins/vixi_cloud/dashboard/ /opt/vixi/plugins/vixi-cloud/dashboard/
+COPY --chown=root:root vixi/plugins/vixi_cloud/ /opt/hermes/vixi/plugins/vixi_cloud/
 COPY --chown=root:root vixi/plugins/vixi_computer/__init__.py vixi/plugins/vixi_computer/plugin.yaml \
      /opt/vixi/plugins/vixi-computer/
 COPY --chown=root:root vixi/cloud/images/agent/SOUL.md vixi/cloud/images/agent/configure.py \
@@ -41,7 +40,8 @@ RUN VIXI_IMAGE="$VIXI_IMAGE" /opt/hermes/.venv/bin/python3 /opt/vixi/provenance.
 RUN cd /opt/hermes && /opt/hermes/.venv/bin/python3 -c \
       "import importlib.util as u, sys; s=u.spec_from_file_location('vixi_cloud', '/opt/vixi/plugins/vixi-cloud/__init__.py', submodule_search_locations=['/opt/vixi/plugins/vixi-cloud']); m=u.module_from_spec(s); sys.modules['vixi_cloud']=m; s.loader.exec_module(m); assert callable(m.register)" \
  && /opt/hermes/.venv/bin/python3 -c "import sys; sys.path.insert(0, '/opt/hermes'); import hermes_yaml" \
- && cd /opt/hermes && /opt/hermes/.venv/bin/python3 -c "import vixi.relay.hub, vixi.relay.computer"
+ && cd /opt/hermes && /opt/hermes/.venv/bin/python3 -c "import vixi.relay.hub, vixi.relay.computer, vixi.plugins.vixi_cloud.machines" \
+ && /opt/hermes/.venv/bin/python3 -c "import importlib.util as u; s=u.spec_from_file_location('relay_api', '/opt/vixi/plugins/vixi-cloud/dashboard/relay_api.py'); m=u.module_from_spec(s); s.loader.exec_module(m); assert {r.path for r in m.router.routes} >= {'/relay', '/machines'}"
 
 EXPOSE 9120
 CMD ["gateway", "run"]
