@@ -1,7 +1,6 @@
 import './global-overviews.css'
 
 import { useStore } from '@nanostores/react'
-import { VIXI_SWITCHES } from '@vixi/services'
 import { type ComponentType, type ReactNode, useCallback, useEffect, useMemo, useRef } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router'
 
@@ -48,7 +47,7 @@ import { bindingsFor } from '@/store/keybinds'
 import { $localModelsEnabled } from '@/store/local-models-flag'
 import { $settingsScopeProfile } from '@/store/settings-scope'
 import { usePortalShell } from '@/store/shell-variant'
-import { VixiAccountSettings } from '@/vixi/account-settings'
+import { BillingSlot, useCanViewPlans } from '@/vixi/billing-slot'
 
 import { useRouteEnumParam } from '../hooks/use-route-enum-param'
 import { OverlayIconButton } from '../overlays/overlay-chrome'
@@ -60,8 +59,7 @@ import { COMMAND_CENTER_ROUTE, SETTINGS_ROUTE } from '../routes'
 import { AboutSettings } from './about-settings'
 import { AppearanceSettings } from './appearance-settings'
 import { BackupSettings } from './backup-settings'
-import { BILLING_VIEWS, BillingSettings, type BillingSubView } from './billing'
-import { deriveBillingView, useBillingState, useSubscriptionState } from './billing/use-billing-state'
+import { BILLING_VIEWS, type BillingSubView } from './billing'
 import { ConfigSettings } from './config-settings'
 import { useConfigTransfer } from './config-transfer'
 import { SECTIONS } from './constants'
@@ -444,14 +442,8 @@ export function SettingsView({ onClose, onConfigSaved, onMainModelChanged, statu
   const [providerView, setProviderView] = useRouteEnumParam<ProviderView>('pview', PROVIDER_VIEWS, 'accounts')
   const [keysView] = useRouteEnumParam<KeysView>('kview', KEYS_VIEWS, 'tools')
   const [billingView] = useRouteEnumParam<BillingSubView>('bview', BILLING_VIEWS, 'overview')
-  // Vixi: with nousBilling off (shipped) the slot shows the Vixi Account page (plans live on app.tavix.dev):
-  // no in-app plan catalog and no Nous billing read (vixi/UPSTREAM-EDITS.md).
-  const nousBilling = VIXI_SWITCHES.nousBilling === true
-  const billingState = useBillingState(nousBilling)
-  const subscriptionState = useSubscriptionState(nousBilling)
-  const billingPresentation = deriveBillingView(billingState.data, subscriptionState.data)
-  const canViewPlans =
-    nousBilling && billingPresentation.status === 'normal' && Boolean(billingPresentation.plan?.action)
+  // Vixi: Vixi Account unless VIXI_SWITCHES.nousBilling; no Nous billing read when off (vixi/UPSTREAM-EDITS.md).
+  const canViewPlans = useCanViewPlans()
 
   // Jump to a section + its sub-view in one navigate. Two sequential setters
   // would each read the same stale `search` and the second would clobber the
@@ -806,11 +798,7 @@ export function SettingsView({ onClose, onConfigSaved, onMainModelChanged, statu
   ) : activeView === 'keys' ? (
     <KeysSettings onViewChange={openKeysView} view={keysView} />
   ) : activeView === 'billing' ? (
-    nousBilling ? (
-      <BillingSettings />
-    ) : (
-      <VixiAccountSettings />
-    )
+    <BillingSlot />
   ) : RedesignSettingsPage ? (
     <RedesignSettingsPage />
   ) : activeView === 'web-access' ? (
