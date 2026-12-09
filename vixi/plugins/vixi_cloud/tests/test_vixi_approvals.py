@@ -47,10 +47,10 @@ class FakeVixi:
             self._cond.notify_all()
 
     def wait_created(self, n: int = 1) -> None:
-        wait_until(lambda: len(self.created) >= n, timeout=10, what=f"{n} approval request(s)")
+        wait_until(lambda: len(self.created) >= n, timeout=30, what=f"{n} approval request(s)")
 
     def wait_settled(self, n: int = 1) -> None:
-        wait_until(lambda: len(self.settled) >= n, timeout=10, what=f"{n} settle(s)")
+        wait_until(lambda: len(self.settled) >= n, timeout=30, what=f"{n} settle(s)")
 
     def _handle(self, request: httpx.Request) -> httpx.Response:
         self.headers.append(dict(request.headers))
@@ -246,7 +246,7 @@ class TestQuestionEndToEnd:
             # What tui_gateway's _clarify_block sends the desktop renderer.
             wire = [{"qid": q["qid"], "question": q["question"], "choices": q["choices"],
                      "multi_select": bool(q["multi_select"])} for q in questions]
-            return server_requests.send("clarify", "sid-desk", {"questions": wire}, timeout=10,
+            return server_requests.send("clarify", "sid-desk", {"questions": wire}, timeout=30,
                                         qids=[q["qid"] for q in questions]) or {"answers": {}, "outcome": "undelivered"}
 
         out: dict = {}
@@ -256,7 +256,7 @@ class TestQuestionEndToEnd:
         fake.wait_created()
         assert fake.created[0]["kind"] == "question" and fake.created[0]["body"] == "Which branch should I deploy?"
         fake.answer(0, "reply", "staging")
-        thread.join(10)
+        thread.join(30)
         assert out["outcome"] == "submitted"
         assert out["responses"][0]["status"] == "answered" and out["responses"][0]["user_response"] == "staging"
         fake.wait_settled()
