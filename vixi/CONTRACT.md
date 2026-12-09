@@ -146,9 +146,18 @@ The planner's calendar, task and mail tools (`vixi/plugins/bundled/vixi_planner/
 - Tokens are sent only to `www.googleapis.com`, `gmail.googleapis.com`, `graph.microsoft.com`, `api.todoist.com` and the user's own CalDAV URL.
 - In-process alternative: agent code can put a credential source first with `connectors.register_source(...)` (same answer shape as `Credential`).
 
+## Paired computers (desktop → cloud agent)
+
+The owner's cloud agent runs terminal, file and computer-use calls on the owner's computer through upstream's device bridge (`device="user"`; `vixi/docs/computer-relay.md` § Paired computers). Nothing here is Vixi wire protocol except the list.
+
+- **Transport and auth.** The desktop's saved Vixi Cloud connection (kind `remote`, `authMode: oauth`): browser sign-in at `https://<slug>.agents.tavix.dev/auth/login?provider=vixi` (owner only), `POST /api/auth/ws-ticket` with the session cookies, then `wss://<slug>.agents.tavix.dev/api/ws` with the ticket. The edge must pass WebSocket upgrades on `/api/ws`.
+- **Declaration.** Upstream JSON-RPC on that socket: `client.capabilities {server_requests: true}`, then, when the answer has `device_bridge: true`, `client.capabilities {device: UserDeviceDescriptor}` ("Execution on this computer" Ask or Always), `{device: {device_id, mode: "off"}}` while Off. Server→client requests `device.authorize`, `device.exec`, `device.cancel`, `device.release` go to the declaring connection only (`tui_gateway/contracts/liveness.py`, `apps/shared/src/user-device.ts`).
+- **List.** `GET /api/plugins/vixi-cloud/machines` (dashboard session, or the remote connection's credential through the desktop's `hermes:api`) → `{ machines: [{ device_id, name, os?, os_version?, arch?, app_version?, computer_use?, shell_available?, execution: "ask"|"always"|"off", online, last_seen }] }`: online first, then by `last_seen` (ISO 8601 UTC); at most 20. Never carries the home directory, user name or working directory. `DELETE /api/plugins/vixi-cloud/machines/:device_id` forgets an offline one (409 while online, 404 unknown).
+- **Offline.** A `device="user"` call while the computer is not connected returns the tool error "The user's computer is not connected right now: the Vixi app with "Execution on this computer" turned on must be open and connected to this chat…", with no request sent.
+
 ## Computer relay (desktop → cloud agent)
 
-Lets the owner's cloud agent use their Chrome and computer, from the Vixi desktop app, per sharing session (`vixi/docs/computer-relay.md`).
+Lets the owner's cloud agent use their signed-in Chrome (and, from `python -m vixi.relay --computer` or older desktops, their screen), from the Vixi desktop app, per sharing session (`vixi/docs/computer-relay.md`). The desktop card offers Chrome only; commands, files and the screen go through Paired computers above.
 
 - The desktop connects **out** to `wss://<slug>.agents.tavix.dev/api/plugins/vixi-cloud/relay` (WebSocket; nothing listens on the user's machine) with `Authorization: Bearer <vixi-desktop access token>`. The agent calls `GET {VIXI_API_URL}/api/me` with that token and admits it only when `id == VIXI_OWNER_SUB`; it re-checks every 5 minutes, and the desktop sends a fresh token (`{"t":"auth","token":…}`) every 4 minutes. The edge must pass WebSocket upgrades on this path.
 - Frames are JSON text, `{"t": kind, …}`, protocol `v: 1`. Desktop first: `hello {v, device, client, capabilities: {browser, computer}, computer_mode}`; agent: `welcome {v, session}`. Then `http`/`http_res` (CDP discovery, `/json…` only), `ws_open`/`ws_opened`/`ws_msg`/`ws_close`/`ws_closed` (DevTools sockets, `/devtools/…` only), `computer`/`computer_res` (one computer-use backend call), `bye {reason}` (sharing stopped).

@@ -1,8 +1,60 @@
-# Computer relay: the cloud agent uses the owner's computer
+# The cloud agent uses the owner's computer
 
-The owner's Vixi Cloud agent (one container per user, `<slug>.agents.tavix.dev`) can drive the owner's
-real, signed-in Chrome and, through computer use, their desktop. It only does so while the owner shares,
-from the Vixi desktop app, for that session. Wire contract: `vixi/CONTRACT.md` § Computer relay. User
+The owner's Vixi Cloud agent (one container per user, `<slug>.agents.tavix.dev`) can act on the owner's
+own Mac, Windows or Linux computer through the Vixi desktop app. Two paths do this, split by what upstream
+Hermes covers:
+
+| What | Path | Why |
+|---|---|---|
+| Commands, files (`terminal`, `read_file`, `write_file`, `patch`, `search_files`) and the screen (`computer_use`) | **Upstream's paired computer** ("Execution on this computer", `device="user"`): below | Upstream has it (`gateway/user_device_bridge.py`, `tools/user_device/`, `terminal_backends/device.py`, `tools/computer_use/cua_backend_device.py`, the desktop's consent card and Settings row). Vixi adds only copy, the paired-computers list and tests |
+| The owner's real, signed-in Chrome (browser tools over CDP) | **The Vixi relay**: the rest of this page | Upstream's device bridge has no browser tools, and its real-profile browsing (`browser.use_real_profile`) drives a profile on the machine the agent runs on, which for a cloud agent is the container |
+
+## Paired computers (upstream's device bridge)
+
+- **Pairing.** The desktop app's Settings ▸ Machines ▸ Your computer has upstream's "Execution on this
+  computer" (Off by default, Ask every time, Always allow). The Vixi Cloud card saves the agent as an
+  ordinary remote connection (`cloud-panel.tsx`), and upstream offers the declaration to every connection
+  that reaches another machine, so turning the setting on pairs this computer with the cloud agent. On each
+  connection the app sends `client.capabilities {device}` (`apps/shared/src/json-rpc-channel.ts`); the
+  agent answers `device_bridge: true` and records it on that connection.
+- **Auth.** Nothing Vixi-specific: the remote connection signs in with the agent's `vixi` OIDC provider
+  (owner only, `auth.py`), mints a ws-ticket (`POST /api/auth/ws-ticket`) and opens `/api/ws` with it.
+  The ticket's identity is what lets upstream accept a device declaration on that socket.
+- **Authorize.** Each `device="user"` call sends `device.authorize` to the declaring connection alone.
+  In Ask mode the app shows upstream's consent card ("Run on your computer?": Allow once, Allow for this
+  chat, Deny); Electron main mints the grant and refuses `device.exec` without one.
+- **Offline.** A disconnected (or Off) computer answers at once, before any request goes out, with the
+  tool error "The user's computer is not connected right now: the Vixi app with "Execution on this
+  computer" turned on must be open…", which the model relays. The brand layer renames upstream's
+  "Hermes Desktop app" in these errors, the parameter description and the prompt block
+  (`vixi/UPSTREAM-EDITS.md`).
+- **Machines.** `vixi/plugins/vixi_cloud/machines.py` reads upstream's per-connection declarations every
+  15 s and keeps each computer it saw in `$HERMES_HOME/vixi/paired-computers.json`;
+  `GET /api/plugins/vixi-cloud/machines` lists them, online or last seen (`vixi/CONTRACT.md` § Paired
+  computers). The Vixi Cloud card shows the list (`paired-computers.tsx`) with upstream's settings rows
+  and pills. The agent's own machine row in the sidebar is upstream's (the saved connection).
+- **Verify.** `HERMES_RUN_E2E=1 scripts/run_tests.sh vixi/plugins/vixi_cloud/tests/test_paired_computer_e2e.py`
+  runs a gateway configured like the cloud agent with a stand-in issuer and model, and checks: a
+  stranger is refused; the declaration is accepted and the computer is online; a terminal call and a
+  read_file call each raise a consent request and run on the "owner's computer"; after the app
+  disconnects, the same chat's next call gets the Vixi "not connected" error with no request sent, and
+  the computer is listed offline with its last-seen time. Unit: `vixi/plugins/vixi_cloud/tests/test_vixi_machines.py`;
+  renderer: `pnpm exec vitest run src/vixi/paired-computers.test.tsx src/vixi/cloud-panel.test.tsx`.
+
+## The Vixi relay (the owner's Chrome)
+
+The relay shares the owner's real, signed-in Chrome with the cloud agent while the owner shares, from the
+Vixi desktop app, for that session. It can also carry computer use (the `computer` capability below);
+the desktop card no longer offers it, because upstream's paired computer covers the screen with per-action
+consent, but `python -m vixi.relay --computer` and older desktops still use it, and the agent's
+`vixi-computer` provider still serves it.
+
+No Chrome extension is needed for "your own Chrome": an agent on the computer itself uses upstream's
+real-profile browsing (`browser.use_real_profile`: a synced snapshot of the active Chrome profile, logins
+included, launched with the real Chrome binary, which also gets past Chrome 136+'s block on debugging the
+default profile), and the cloud agent reaches that same Chrome through this relay, which shares whatever
+upstream's browser settings point at. An extension would add only driving the very window the owner is
+looking at, at the cost of a store listing and a second consent surface. Wire contract: `vixi/CONTRACT.md` § Computer relay. User
 page: `vixi/site/messages/en/docs.json` → Vixi Cloud → "Let it use your computer".
 
 ## Pieces
@@ -12,7 +64,7 @@ page: `vixi/site/messages/en/docs.json` → Vixi Cloud → "Let it use your comp
 | Desktop backend | `vixi/relay/desktop.py` | `RELAY`: start (checks first: not a cloud agent, something chosen, an agent, a Chrome, a driver), stop, status, the dead-man switch |
 | Desktop backend | `vixi/relay/client.py` | `RelayClient`: one outbound WebSocket on its own thread; reconnects (2 s → 60 s); serves CDP discovery, DevTools sockets and computer calls against this machine; keeps the activity list the indicator shows |
 | Desktop backend | `vixi/plugins/model_providers/vixi/routes.py` | `GET /api/vixi/relay`, `POST /api/vixi/relay/start`, `POST /api/vixi/relay/stop` |
-| Desktop app | `apps/desktop/src/vixi/computer-relay.tsx` | The consent card (Settings → Gateways → Vixi Cloud → Your computer) and the bar with Stop, mounted in the app shell |
+| Desktop app | `apps/desktop/src/vixi/computer-relay.tsx` | The consent card for Chrome (Settings → Gateways → Vixi Cloud → Your computer; it names the "Execution on this computer" mode for the rest) and the bar with Stop, mounted in the app shell |
 | Agent | `vixi/plugins/vixi_cloud/dashboard/relay_api.py` | The endpoint, `/api/plugins/vixi-cloud/relay` (a dashboard plugin API route, so the gateway's webapp serves it) |
 | Agent | `vixi/relay/hub.py` | `HUB`: owner check, one live connection (a newer one replaces it), the loopback CDP endpoint, computer calls, audit |
 | Agent | `vixi/plugins/vixi_computer` | Computer-use provider `vixi-computer` (`computer_use.backend`, set by the image's `configure.py`) |
