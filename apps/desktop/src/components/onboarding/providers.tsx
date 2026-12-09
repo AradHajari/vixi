@@ -169,6 +169,7 @@ export function ProviderRow({
     <RowButton className={PROVIDER_ROW_CLASS} onClick={() => onSelect(provider)}>
       <div className="min-w-0">
         <div className="flex items-center gap-2">
+          <ProviderLogo providerId={provider.id} />
           <span className="text-[length:var(--conversation-text-font-size)] font-semibold">
             {freeTier
               ? t.freeTier.providerRowTitle
