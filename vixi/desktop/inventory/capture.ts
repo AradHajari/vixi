@@ -288,7 +288,7 @@ async function captureApp() {
     await noOverlay(page)
     // The sidebar's machines and agents and the model pill load after the composer.
     await page.getByText(/this device/i).first().waitFor({ timeout: 120_000 })
-    await page.getByRole('button', { name: /^model\b/i }).first().waitFor({ timeout: 120_000 }).catch(() => console.log('  ! model name not shown'))
+    await page.getByRole('button', { name: /^model\b/i }).first().waitFor({ timeout: 300_000 }).catch(() => console.log('  ! model name not shown'))
     // The usage-stats offer joins the sidebar once the backend answers; shoot with it in place.
     await page.getByText(/share usage stats/i).first().waitFor({ timeout: 60_000 }).catch(() => console.log('  ! usage offer not shown'))
     await settle(page, 2500)
@@ -306,10 +306,15 @@ async function captureApp() {
     await page.keyboard.press(process.platform === 'darwin' ? 'Meta+A' : 'Control+A')
     await page.keyboard.press('Backspace')
 
-    // Model picker.
+    // The model picker is shot over the first chat: on a slow machine the model's name can arrive
+    // only after the first reply, and one fixed moment keeps BEFORE and AFTER comparable.
+    const pill = page.getByRole('button', { name: /^model\b/i }).first()
+
+    // A chat with a tool call and a reply.
+    await send(page, 'Summarize my trip notes')
+    await page.getByText('Want me to add the flight').first().waitFor({ timeout: 90_000 })
     if (want('model-picker')) {
-      const pill = page.getByRole('button', { name: /^model\b/i }).first()
-      if (await pill.count()) {
+      if (await pill.waitFor({ timeout: 120_000 }).then(() => true, () => false)) {
         for (const mode of MODES) {
           await setMode(page, mode)
           await pill.click()
@@ -320,10 +325,6 @@ async function captureApp() {
         }
       } else console.log('  ! model pill not found')
     }
-
-    // A chat with a tool call and a reply.
-    await send(page, 'Summarize my trip notes')
-    await page.getByText('Want me to add the flight').first().waitFor({ timeout: 90_000 })
     await send(page, 'E2E_CALL(terminal)[{"command":"echo planning the Lisbon trip"}]')
     await page.getByText(/E2E_CALL_RESULT/).first().waitFor({ timeout: 90_000 })
     await settle(page, 800)
@@ -335,6 +336,8 @@ async function captureApp() {
     await settle(page, 1200)
     await send(page, `Clean up the old drafts ${APPROVAL_COMMAND_TRIGGER}`)
     await page.getByRole('button', { name: /^(run|allow|approve)\b/i }).first().waitFor({ timeout: 90_000 })
+    // The tab takes the chat's title when the backend names it (seconds later on a busy machine).
+    await page.getByRole('tab', { name: /clean up the old drafts/i }).first().waitFor({ timeout: 60_000 }).catch(() => console.log('  ! approval tab untitled'))
     await settle(page, 800)
     await both(page, 'approval')
     await page.getByRole('button', { name: /^(reject|deny)\b/i }).first().click().catch(() => undefined)
