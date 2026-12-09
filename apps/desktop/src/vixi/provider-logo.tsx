@@ -77,7 +77,7 @@ export function ProviderLogo({ className, providerId }: { className?: string; pr
         )}
         data-provider-logo={providerId}
       >
-        <Mark className="size-3.5" />
+        <Mark className="size-3.5" title="" />
       </span>
     )
   }
