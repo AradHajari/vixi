@@ -367,6 +367,9 @@ recreated stopped and picks up the new image when it wakes. Pinned third-party i
 LiteLLM, Traefik, the Sablier plugin, Sablier, restic) change only when this file changes them.
 Postgres major upgrades need a dump and restore.
 
+The production host (`hermes-worker-1`, `compose.hetzner.yaml`) is a plain folder updated from the release
+tarball, not a git checkout: [RELEASE-0.25.0.md](RELEASE-0.25.0.md) is the full, ordered procedure.
+
 ## Local development (this Mac)
 
 Upstream's OIDC provider refuses `http` issuers outside loopback, so local dev uses https on
