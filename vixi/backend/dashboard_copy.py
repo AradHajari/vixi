@@ -10,6 +10,9 @@ Data only. Only the values of prose keys (``PROSE_KEYS``) and copyable command l
 URLs and every other value are left alone. Unlike the rest of the Python layer this also reaches plugin-written
 prose (catalog and manifest descriptions): it describes the product the user runs, which is Vixi.
 
+The sign-in pages upstream renders as HTML (``/login`` and the ``/auth/*`` notices) go through the same middleware:
+their copy and upstream's "Nous Research" wordmark (``auth_page``), so a cloud agent's sign-in page says Vixi.
+
 Two Nous-only surfaces are dropped instead of reworded, as the desktop's switches drop them
 (vixi/desktop/services.ts ``VIXI_SWITCHES.nousFreeTier``): the Nous free tier's sign-up secret on the Keys page and
 its ``nous.guest`` config field.
@@ -163,25 +166,49 @@ ROUTES: dict[str, Callable[[Any], Any]] = {
 }
 
 
-def _route(scope: dict) -> Callable[[Any], Any] | None:
-    if scope.get("type") != "http" or scope.get("method") != "GET":
-        return None
+# The sign-in pages upstream renders as HTML (hermes_cli/dashboard_auth/login_page.py): ``/login`` (a cloud agent's
+# visitor lands there when a session expires or a sign-in round trip fails) and the notice pages ``/auth/*`` answers
+# with. Upstream's wordmark is the words "Nous" and "Research" around a dot; the rest is the shared copy rules.
+_WORDMARK = re.compile(r'Nous\s*<span class="dot"></span>\s*Research')
+
+
+def auth_page(html: str) -> str:
+    """Brand one sign-in page: the wordmark, then its copy (title, subtitle, notices)."""
+    return rebrand_text(_WORDMARK.sub("Vixi", html), scopes=_SCOPES)
+
+
+def _path(scope: dict) -> str:
     path = scope.get("path", "")
     root = scope.get("root_path", "")
     if root and path.startswith(root):
         path = path[len(root):]
-    return ROUTES.get(path.rstrip("/") or "/")
+    return path.rstrip("/") or "/"
+
+
+def _route(scope: dict) -> Callable[[Any], Any] | None:
+    if scope.get("type") != "http" or scope.get("method") != "GET":
+        return None
+    return ROUTES.get(_path(scope))
+
+
+def _html_route(scope: dict) -> bool:
+    if scope.get("type") != "http" or scope.get("method") != "GET":
+        return False
+    path = _path(scope)
+    return path == "/login" or path.startswith("/auth/")
 
 
 class DashboardCopyMiddleware:
-    """Pure ASGI: buffers only the routes in ``ROUTES`` (small JSON bodies), passes everything else through."""
+    """Pure ASGI: buffers only the routes in ``ROUTES`` (small JSON bodies) and the sign-in pages (small HTML),
+    passes everything else through."""
 
     def __init__(self, app: Any) -> None:
         self.app = app
 
     async def __call__(self, scope: dict, receive: Callable, send: Callable) -> None:
         transform = _route(scope)
-        if transform is None:
+        html_page = transform is None and _html_route(scope)
+        if transform is None and not html_page:
             await self.app(scope, receive, send)
             return
 
@@ -203,7 +230,12 @@ class DashboardCopyMiddleware:
             headers = list(start.get("headers", []))
             content_type = next((v for k, v in headers if k.lower() == b"content-type"), b"")
             encoded = any(k.lower() == b"content-encoding" for k, _ in headers)
-            if start.get("status") == 200 and content_type.startswith(b"application/json") and not encoded:
+            if html_page and content_type.startswith(b"text/html") and not encoded:
+                body = auth_page(body.decode("utf-8")).encode("utf-8")
+                headers = [(k, v) for k, v in headers if k.lower() != b"content-length"]
+                headers.append((b"content-length", str(len(body)).encode("ascii")))
+            elif (transform is not None and start.get("status") == 200
+                  and content_type.startswith(b"application/json") and not encoded):
                 try:
                     body = json.dumps(transform(json.loads(body)), ensure_ascii=False,
                                       separators=(",", ":")).encode("utf-8")
