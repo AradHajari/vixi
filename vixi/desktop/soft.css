@@ -1,0 +1,416 @@
+/* Vixi "Soft": the old Vixi app's shape, depth and motion on upstream's portal shell.
+   Imported by brand.css (after upstream's stylesheets). Everything here is a token override or a
+   restyle by selector: no control, icon or text is added or removed (the inventory guard,
+   vixi/desktop/inventory/, proves it). Values follow the old design system (soft radii, capsule
+   buttons, wide low shadows, one iris accent, calm paper surfaces) rebuilt on upstream's roles.
+
+   Selectors repeat :root to outrank upstream's `:root[data-shell='portal']` blocks and its
+   `:not(.dark)` / `.dark` variants whatever the load order. */
+
+/* ── Shape: soft. Capsule actions, 10px controls, 16-20px cards, 24px panels, 28px composer. ── */
+:root:root:root[data-shell='portal'] {
+  --portal-radius-chip: 999px;
+  --portal-radius-control: 10px;
+  --portal-radius-card: 16px;
+  --portal-radius-tile: 20px;
+  --portal-radius-surface: 14px;
+  --portal-radius-floating: 16px;
+  --portal-radius-panel: 20px;
+  --portal-radius-composer: 24px;
+  --portal-radius-composer-control: 999px;
+  --portal-radius-frame: 22px;
+  --portal-radius-settings-link: 14px;
+  --portal-radius-settings-nav-row: 10px;
+  --portal-sidebar-machine-radius: 18px;
+  --portal-sidebar-agent-radius: 14px;
+  --portal-sidebar-popover-radius: 14px;
+  --portal-sidebar-count-radius: 999px;
+
+  /* Depth: three soft levels, a half-pixel edge and a wide low shadow. */
+  --vixi-shadow-1: 0 0 0 0.5px rgb(11 11 16 / 0.07), 0 1px 2px rgb(11 11 16 / 0.04), 0 10px 28px -16px rgb(11 11 16 / 0.16);
+  --vixi-shadow-2: 0 0 0 0.5px rgb(11 11 16 / 0.1), 0 2px 6px -2px rgb(11 11 16 / 0.06), 0 16px 48px -12px rgb(11 11 16 / 0.26);
+  --vixi-shadow-3: 0 0 0 0.5px rgb(11 11 16 / 0.1), 0 8px 20px -6px rgb(11 11 16 / 0.1), 0 32px 80px -16px rgb(11 11 16 / 0.34);
+  --portal-shadow-floating: var(--vixi-shadow-2);
+  --portal-shadow-workspace: var(--vixi-shadow-1);
+  --portal-shadow-workspace-highlight: none;
+  --portal-shadow-settings-link: var(--vixi-shadow-1);
+  --portal-sidebar-agent-shadow: var(--vixi-shadow-1);
+
+  /* Motion: one curve to arrive, a soft spring for small things that pop. */
+  --portal-motion-fast: 140ms;
+  --portal-motion-base: 200ms;
+  --portal-motion-slow: 320ms;
+  --portal-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --vixi-ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  /* Type: Inter Tight titles at the brand's tracking, Inter for the rest at its natural weights. */
+  --portal-weight-display: 600;
+  --portal-weight-light: 400;
+  --portal-weight-regular: 400;
+  --portal-weight-medium: 500;
+  --portal-weight-semibold: 600;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --portal-tracking-title: -0.03em;
+  --portal-tracking-overview: -0.025em;
+  --portal-tracking-display: -0.03em;
+  --portal-tracking-ui: -0.005em;
+  --portal-tracking-chip: 0.02em;
+  --portal-tracking-caption: 0.03em;
+
+  /* The focus ring: solid iris, offset so a capsule keeps its shape. */
+  --portal-focus-ring-width: 2px;
+  --portal-focus-ring-outset: 2px;
+
+  /* Machines and agents: calm iris-tinted cards, no CRT texture. */
+  --portal-sidebar-agent-texture-opacity: 0;
+  --portal-sidebar-machine-fill: var(--portal-raw-ink-3);
+}
+
+:root:root:root[data-shell='portal'].dark {
+  --vixi-shadow-1: 0 0 0 1px rgb(255 255 255 / 0.06);
+  --vixi-shadow-2: 0 0 0 1px rgb(255 255 255 / 0.08), 0 12px 32px -8px rgb(0 0 0 / 0.7);
+  --vixi-shadow-3: 0 0 0 1px rgb(255 255 255 / 0.08), 0 32px 80px -16px rgb(0 0 0 / 0.85);
+  --portal-sidebar-agent-fill: color-mix(in srgb, var(--portal-raw-accent) 10%, rgb(255 255 255 / 0.03));
+  --portal-sidebar-agent-fill-open: color-mix(in srgb, var(--portal-raw-accent) 26%, rgb(255 255 255 / 0.03));
+}
+
+:root:root:root[data-shell='portal']:not(.dark) {
+  --portal-sidebar-agent-fill: #ffffff;
+  --portal-sidebar-agent-fill-open: color-mix(in srgb, var(--portal-raw-accent) 8%, #ffffff);
+  --portal-sidebar-agent-rule: rgb(11 11 16 / 0.06);
+  --portal-sidebar-agent-rule-open: color-mix(in srgb, var(--portal-raw-accent) 40%, transparent);
+}
+
+/* ── Controls ─────────────────────────────────────────────────────────────────────────────── */
+
+/* Text actions are capsules; icon buttons keep the 10px control radius (a round 36px glyph button
+   would crowd the toolbars it sits in). */
+:root:root[data-shell='portal'] :is(button, a)[data-size][data-variant]:not([data-variant='grip']):not([data-size^='icon']):not([data-size='inline']):not([data-size='micro']):not([data-variant='text']):not([data-variant='textStrong']):not([data-variant='link']) {
+  border-radius: 999px;
+}
+
+:root:root[data-shell='portal'] :is(button, a)[data-size][data-variant] {
+  transition:
+    background-color var(--portal-motion-fast) ease,
+    color var(--portal-motion-fast) ease,
+    box-shadow var(--portal-motion-base) var(--portal-ease),
+    transform var(--portal-motion-base) var(--vixi-ease-spring),
+    opacity var(--portal-motion-fast) ease;
+}
+
+:root:root[data-shell='portal'] :is(button, a)[data-size][data-variant]:not([data-variant='grip']):active:not(:disabled) {
+  transform: scale(0.97);
+  transition-duration: 80ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:root[data-shell='portal'] :is(button, a)[data-size][data-variant] {
+    transition: none;
+  }
+  :root:root[data-shell='portal'] :is(button, a)[data-size][data-variant]:active {
+    transform: none;
+  }
+}
+
+/* ── Type in the app's chrome: Inter, sentence case ────────────────────────────────────────────
+   Upstream sets its chrome labels (eyebrows, machine status, keycaps, the status bar, row meta) in
+   the mono face, uppercase and tracked. Vixi keeps mono for what is literally code (paths, ids,
+   commands, code blocks) and speaks in Inter elsewhere. Scoped by re-pointing the faces the chrome
+   reads, so the code surfaces keep their mono. */
+:root:root[data-shell='portal'] {
+  --portal-sidebar-meta-font: var(--portal-font-body);
+  --portal-sidebar-key-font: var(--portal-font-body);
+  --portal-sidebar-caption: 0.6875rem;
+}
+
+:root:root[data-shell='portal'] :is(.discovery-welcome-eyebrow, .portal-machine-status, .portal-machine-tag) {
+  font-family: var(--portal-font-body);
+  font-weight: var(--portal-weight-medium);
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+:root:root[data-shell='portal'] .portal-sidebar .portal-kbd [data-slot='kbd'] {
+  border-radius: 6px;
+  font-weight: var(--portal-weight-medium);
+}
+
+:root:root[data-shell='portal'] [data-slot='portal-status-bar'] {
+  --portal-font-mono: var(--portal-font-body);
+}
+
+/* ── Window canvas and the workspace frame ──────────────────────────────────────────────────── */
+
+/* The frame the sidebar and the stage sit in: paper on the soft canvas, one wide low shadow. */
+:root:root[data-shell='portal'] [data-slot='layout-cover'] {
+  border-radius: var(--portal-radius-frame);
+}
+
+/* ── Sidebar: machines and agents ───────────────────────────────────────────────────────────── */
+
+/* The open machine is one calm card. */
+:root:root[data-shell='portal'] .portal-sidebar [data-slot='gateway-group'] {
+  border-radius: var(--portal-sidebar-machine-radius);
+}
+
+/* Agent cards: soft paper (light) or a quiet iris wash (dark), no CRT texture, the open one tinted. */
+:root:root[data-shell='portal'] .portal-sidebar [data-slot='agent-heading']::before {
+  display: none;
+}
+
+:root:root[data-shell='portal'] .portal-sidebar [data-slot='agent-heading'] {
+  transition: background-color var(--portal-motion-base) var(--portal-ease), box-shadow var(--portal-motion-base) var(--portal-ease);
+}
+
+/* Chat rows and nav rows: soft rounded pills. */
+:root:root[data-shell='portal'] :is(.portal-session-row, .portal-machine-row) {
+  border-radius: 12px;
+}
+
+/* ── Chat ───────────────────────────────────────────────────────────────────────────────────── */
+
+/* Your turn: a soft iris bubble (the old Vixi app's one coloured area), corner tucked toward you. */
+:root:root[data-shell='portal'] {
+  --vixi-bubble: color-mix(in srgb, var(--portal-raw-accent) 9%, #ffffff);
+  --vixi-bubble-edge: color-mix(in srgb, var(--portal-raw-accent) 16%, transparent);
+}
+
+:root:root[data-shell='portal'].dark {
+  --vixi-bubble: #28205e;
+  --vixi-bubble-edge: color-mix(in srgb, #9d90ff 22%, transparent);
+}
+
+:root:root[data-shell='portal'] .composer-human-message {
+  --portal-conversation-fill: var(--vixi-bubble);
+  --portal-stroke-control: var(--vixi-bubble-edge);
+  border-radius: 20px 20px 6px 20px;
+  padding: calc(0.5rem - 1px) calc(0.875rem - 1px);
+}
+
+:root:root[data-shell='portal'][dir='rtl'] .composer-human-message,
+:root:root[data-shell='portal'] [dir='rtl'] .composer-human-message {
+  border-radius: 20px 20px 20px 6px;
+}
+
+/* ── Composer: one soft card, an iris focus ring, the prism edge ─────────────────────────────── */
+
+:root:root[data-shell='portal'] {
+  --portal-spectrum-red: #5ec8ff;
+  --portal-spectrum-yellow: #ffb38a;
+  --vixi-prism: linear-gradient(90deg, #8b7cff 0%, #5ec8ff 36%, #5fe3b0 68%, #ffb38a 100%);
+}
+
+:root:root[data-shell='portal'] [data-redesigned-composer] [data-slot='composer-surface'] {
+  border-radius: var(--portal-radius-composer);
+  transition: box-shadow var(--portal-motion-slow) var(--portal-ease);
+}
+
+:root:root[data-shell='portal']:not(.dark) [data-redesigned-composer] [data-slot='composer-surface'] {
+  box-shadow:
+    0 0 0 0.5px rgb(11 11 16 / 0.12),
+    0 2px 4px rgb(11 11 16 / 0.04),
+    0 16px 40px -18px rgb(11 11 16 / 0.22);
+}
+
+:root:root[data-shell='portal'].dark [data-redesigned-composer] [data-slot='composer-surface'] {
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+
+:root:root[data-shell='portal'] [data-redesigned-composer] [data-slot='composer-root']:focus-within [data-slot='composer-surface'] {
+  box-shadow:
+    0 0 0 1px var(--portal-raw-accent-ink-light),
+    0 0 0 4px color-mix(in srgb, var(--portal-raw-accent) 14%, transparent),
+    0 20px 48px -18px rgb(11 11 16 / 0.28);
+}
+
+:root:root[data-shell='portal'].dark [data-redesigned-composer] [data-slot='composer-root']:focus-within [data-slot='composer-surface'] {
+  box-shadow:
+    0 0 0 1px var(--portal-raw-accent-ink-dark),
+    0 0 0 4px color-mix(in srgb, var(--portal-raw-accent-ink-dark) 18%, transparent);
+}
+
+/* The spectrum edge becomes the Vixi prism, kept inside the card's rounded corners. */
+:root:root[data-shell='portal'] .portal-composer-edge {
+  inset-inline: var(--portal-radius-composer);
+  border-radius: 999px;
+  background: var(--vixi-prism);
+}
+
+/* ── Empty states and first run: the Vixi cloud says hello ──────────────────────────────────── */
+/* Decorative art drawn by CSS (no element, no accessible name added): the landing greeting over an
+   empty chat, the first-run welcome, the setup dialog's header and the empty sidebar list. */
+
+:root:root[data-shell='portal'] .discovery-landing-greeting[data-moment]::before,
+:root:root[data-shell='portal'] .discovery-welcome::before {
+  content: '';
+  display: block;
+  width: 5.5rem;
+  height: 5.5rem;
+  margin-block-end: -0.5rem;
+  background: url('../brand/mascot/wave.webp') center / contain no-repeat;
+}
+
+:root:root[data-shell='portal'] .discovery-landing-greeting[data-moment='back']::before {
+  background-image: url('../brand/mascot/hello2.webp');
+}
+
+:root:root[data-shell='portal'] .discovery-landing-greeting[data-moment='away']::before {
+  background-image: url('../brand/mascot/peek.webp');
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:root[data-shell='portal'] .discovery-landing-greeting[data-moment]::before,
+  :root:root[data-shell='portal'] .discovery-welcome::before {
+    animation: vixi-hop 900ms var(--vixi-ease-spring) both;
+    transform-origin: 50% 100%;
+  }
+}
+
+@keyframes vixi-hop {
+  0% { opacity: 0; transform: translateY(8px) scale(0.92); }
+  60% { opacity: 1; transform: translateY(-3px) scale(1.02); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* The setup dialog's header carries the cloud at its trailing edge. */
+:root:root[data-shell='portal'] .onboarding-heading {
+  position: relative;
+  padding-inline-end: 6rem;
+}
+
+:root:root[data-shell='portal'] .onboarding-heading::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-end: 1.25rem;
+  width: 4rem;
+  height: 4rem;
+  background: url('../brand/mascot/hello2.webp') center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* "No chats yet" in the sidebar: a small cloud above the line. */
+:root:root[data-shell='portal'] .portal-sidebar-empty::before {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  margin-block-end: 0.375rem;
+  background: url('../brand/mascot/chat.webp') center / contain no-repeat;
+}
+
+/* ── Small finishing touches ────────────────────────────────────────────────────────────────── */
+
+/* Send / talk: the one accent circle in the composer (upstream draws it ink-on-paper). */
+:root:root[data-shell='portal'] [data-redesigned-composer] button.rounded-full.bg-foreground {
+  background: var(--portal-raw-accent);
+  color: #ffffff;
+  transition: background-color var(--portal-motion-fast) var(--portal-ease), transform var(--portal-motion-fast) var(--vixi-ease-spring);
+}
+
+:root:root[data-shell='portal'] [data-redesigned-composer] button.rounded-full.bg-foreground:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--portal-raw-accent) 88%, #000000);
+}
+
+:root:root[data-shell='portal'] [data-redesigned-composer] button.rounded-full.bg-foreground:disabled {
+  background: color-mix(in srgb, var(--portal-raw-accent) 35%, transparent);
+}
+
+/* The greeting's eyebrow names the agent in the brand colour, under the cloud. */
+:root:root[data-shell='portal'] .discovery-welcome-eyebrow {
+  color: var(--portal-text-brand);
+}
+
+/* Status bar items: quiet regular weight, rounded hover. */
+:root:root[data-shell='portal'] [data-slot='portal-status-bar-items'] > * {
+  border-radius: 8px;
+  font-weight: var(--portal-weight-regular);
+}
+
+/* Pane tabs: rounded like every other control. */
+:root:root[data-shell='portal'] .group\/tab {
+  border-radius: 10px;
+}
+
+/* ── First run: the welcome page and the setup dialog ───────────────────────────────────────── */
+
+/* The welcome and landing speak in Inter; nothing on them is code. */
+:root:root[data-shell='portal'] [class*='discovery-'] {
+  --portal-font-mono: var(--portal-font-body);
+}
+
+/* The setup dialog: one soft sheet with a wide low shadow. */
+:root:root[data-shell='portal'] .onboarding-v2 .onboarding-card {
+  border-radius: 24px;
+}
+
+:root:root[data-shell='portal'] .onboarding-v2 .onboarding-card > * {
+  border-radius: inherit;
+}
+
+/* Provider rows: rounded tiles with a calm hover; the recommended one keeps its moving edge, in the
+   Vixi prism. */
+:root:root[data-shell='portal'] .onboarding-v2 :is(button, [role='button']).group {
+  border-radius: 14px;
+  transition: background-color var(--portal-motion-base) var(--portal-ease), transform var(--portal-motion-fast) var(--vixi-ease-spring);
+}
+
+:root:root[data-shell='portal'] .onboarding-v2 .arc-border {
+  --arc-c1: #8b7cff;
+  --arc-c2: #5ec8ff;
+  border-radius: 14px;
+}
+
+/* "Recommended": a soft pill in sentence case (the label's own text is unchanged). */
+:root:root[data-shell='portal'] .onboarding-v2 .bg-primary.uppercase {
+  border-radius: 999px;
+  padding-inline: 0.5rem 0.625rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+:root:root[data-shell='portal'] .onboarding-v2 .bg-primary.uppercase > .dither {
+  border-radius: 999px;
+  background: currentColor;
+  -webkit-mask: none;
+  mask: none;
+  opacity: 0.85;
+}
+
+:root:root[data-shell='portal'] .onboarding-v2 :is(.bg-primary\/10) {
+  border-radius: 999px;
+}
+
+/* ── Window chrome ──────────────────────────────────────────────────────────────────────────────
+   macOS traffic lights and Windows' caption buttons are the OS's own. Linux (and WSLg) draw theirs in
+   the renderer: three soft round buttons on the canvas, close turning coral on hover. */
+:root:root[data-shell='portal'] [aria-label='Window controls'] {
+  gap: 0.375rem;
+  align-items: center;
+  padding-inline: 0.5rem 0.75rem;
+  background: transparent;
+}
+
+:root:root[data-shell='portal'] [aria-label='Window controls'] > button {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ui-text-primary) 7%, transparent);
+  transition: background-color var(--portal-motion-fast) var(--portal-ease), color var(--portal-motion-fast) var(--portal-ease);
+}
+
+:root:root[data-shell='portal'] [aria-label='Window controls'] > button:hover {
+  background: color-mix(in srgb, var(--ui-text-primary) 14%, transparent);
+}
+
+:root:root[data-shell='portal'] [aria-label='Window controls'] > button[aria-label='Close window']:hover {
+  background: #f0533f;
+  color: #ffffff;
+}
+
+:root:root[data-shell='portal'] [aria-label='Window controls'] > button:focus-visible {
+  outline: 2px solid var(--portal-text-brand);
+  outline-offset: 2px;
+}

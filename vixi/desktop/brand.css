@@ -3,6 +3,9 @@
    outrank upstream's `:root[data-shell='portal']` whatever the load order. Only primitives and faces
    change here; every role upstream derives from them follows. Values: vixi/brand/tokens.json. */
 
+/* Shape, depth, motion and the Vixi surfaces ("Soft"). */
+@import './soft.css';
+
 @font-face {
   font-family: 'Inter';
   font-style: normal;
