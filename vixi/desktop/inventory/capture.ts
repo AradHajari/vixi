@@ -145,12 +145,14 @@ function appEnv(sandbox: ReturnType<typeof createSandbox>): Record<string, strin
     if (!value) continue
     if (/_(API_KEY|TOKEN|SECRET|PASSWORD|CREDENTIALS|ACCESS_KEY|PRIVATE_KEY)$|_BASE_URL$|^AWS_/.test(key)) continue
     if (key.startsWith('HERMES_') && !key.startsWith('HERMES_DESKTOP_')) continue
+    if (key.startsWith('VIXI_')) continue
     env[key] = value
   }
   return {
     ...env,
     HOME: sandbox.root,
     HERMES_HOME: sandbox.hermesHome,
+    VIXI_HOME: sandbox.hermesHome,
     HERMES_DESKTOP_USER_DATA_DIR: sandbox.userDataDir,
     HERMES_DESKTOP_IGNORE_EXISTING: '1',
     HERMES_DESKTOP_ISOLATED_BACKEND: '1',
@@ -349,6 +351,15 @@ async function captureApp() {
       }, tab)
       await settle(page, 1200)
       await both(page, screen)
+      // Machines → Vixi Cloud: the cloud card (and its paired computers once signed in). Picking the mode
+      // only previews it; nothing is saved.
+      if (tab === 'gateway' && want('settings-cloud')) {
+        await page.getByText(/^vixi cloud$/i).first().click({ timeout: 15_000 }).catch(() => console.log('  ! cloud mode not found'))
+        await settle(page, 1500)
+        await page.locator('[data-vixi-cloud]').first().scrollIntoViewIfNeeded({ timeout: 10_000 }).catch(() => console.log('  ! cloud card not shown'))
+        await settle(page, 800)
+        await both(page, 'settings-cloud')
+      }
     }
     await page.evaluate(() => {
       window.history.pushState({}, '', '#/')

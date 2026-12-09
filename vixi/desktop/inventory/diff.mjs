@@ -24,7 +24,15 @@ export function normalize(value) {
     .replace(/\b20\d\d[-/]\d\d[-/]\d\d\b/g, '<date>')
     .replace(/\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*,?\s+[A-Z][a-z]{2,8}\s+\d{1,2}\b/g, '<date>')
     .replace(/\b[A-Z][a-z]{2}\s\d{1,2}(?:,\s\d{4})?\b/g, '<date>')
+    // The new-chat composer picks one of its prompts at random (i18n newSessionPlaceholders).
+    .replace(ROTATING_PLACEHOLDER, '$1<new-chat prompt>')
 }
+
+const ROTATING_PLACEHOLDER =
+  /^(placeholder: )(?:What are we building\?|Give (?:Vixi|Hermes) a task|What's on your mind\?|Describe what you need|What should we tackle\?|Ask anything|Start with a goal)$/
+
+// A "number" whose digits were all normalized away (a temp folder's random name) is not a number.
+const stillNumeric = (kind, value) => kind !== 'numbers' || /\d/.test(value)
 
 const load = dir =>
   Object.fromEntries(
@@ -46,8 +54,8 @@ export function diffInventories(before, after, relabels = {}) {
     }
     const row = { screen, kinds: {} }
     for (const kind of KINDS) {
-      const bs = new Set((b[kind] ?? []).map(normalize))
-      const as = new Set((a[kind] ?? []).map(normalize))
+      const bs = new Set((b[kind] ?? []).map(normalize).filter(v => stillNumeric(kind, v)))
+      const as = new Set((a[kind] ?? []).map(normalize).filter(v => stillNumeric(kind, v)))
       const removed = [...bs].filter(v => !as.has(v))
       const added = [...as].filter(v => !bs.has(v))
       const relabeled = removed.filter(v => relabels[`${kind}|${v}`])
