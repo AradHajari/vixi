@@ -9,9 +9,9 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 
 const SCREENS = [
-  ['onboarding', 'First run: preferences'],
+  ['onboarding', 'First run: setup'],
   ['onboarding-provider', 'First run: choose a model'],
-  ['onboarding-providers', 'First run: providers'],
+  ['onboarding-providers', 'First run: provider picker (Vixi recommended first)'],
   ['onboarding-providers-all', 'First run: every provider'],
   ['first-run-welcome', 'First run: welcome'],
   ['chat-empty', 'Chat, empty'],
@@ -22,7 +22,8 @@ const SCREENS = [
   ['approval', 'Approval prompt'],
   ['settings-providers', 'Settings: Providers'],
   ['settings-model', 'Settings: Models'],
-  ['settings-gateway', 'Settings: Gateways / Vixi Cloud'],
+  ['settings-gateway', 'Settings: Machines (gateways)'],
+  ['settings-cloud', 'Settings: Machines, Vixi Cloud card (paired computers list once signed in)'],
   ['settings-appearance', 'Settings: Appearance'],
   ['settings-notifications', 'Settings: Notifications (phone approvals)'],
   ['settings-billing', 'Settings: Vixi Account'],

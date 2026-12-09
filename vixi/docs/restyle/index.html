@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vixi restyle: before and after</title>
+<style>
+  :root { color-scheme: light dark; --ink: #0b0b10; --paper: #fff; --mist: #f5f5f7; --line: #e6e6eb; --muted: #6e6e73; --iris: #5b4ff5; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #f5f5f7; --paper: #000; --mist: #0f0f13; --line: #26262e; --muted: #a1a1aa; --iris: #9d90ff; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--mist); color: var(--ink); }
+  header { padding: 40px 32px 16px; max-width: 1600px; margin: 0 auto; }
+  h1 { font: 600 32px/1.15 "Inter Tight", Inter, system-ui, sans-serif; letter-spacing: -0.03em; margin: 0 0 8px; }
+  header p { color: var(--muted); margin: 0 0 12px; max-width: 70ch; }
+  .verdict { display: inline-block; padding: 4px 12px; border-radius: 999px; background: color-mix(in srgb, var(--iris) 14%, transparent); color: var(--iris); font-weight: 500; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; max-width: 1600px; margin: 0 auto; padding: 0 32px 24px; }
+  nav a { padding: 4px 12px; border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-size: 13px; box-shadow: 0 0 0 0.5px var(--line); }
+  nav a:hover { color: var(--iris); }
+  main { max-width: 1600px; margin: 0 auto; padding: 0 32px 64px; display: grid; gap: 24px; }
+  section { background: var(--paper); border-radius: 24px; padding: 20px 24px 24px; box-shadow: 0 0 0 0.5px var(--line), 0 10px 28px -16px rgb(11 11 16 / 0.16); }
+  h2 { font: 600 18px/1.3 "Inter Tight", Inter, system-ui, sans-serif; letter-spacing: -0.02em; margin: 0 0 12px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+  .pair img { display: block; width: 100%; border-radius: 12px; box-shadow: 0 0 0 0.5px var(--line); }
+  .tag { display: inline-block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .tag.after { color: var(--iris); font-weight: 500; }
+  .none { padding: 32px; border-radius: 12px; background: var(--mist); color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Vixi restyle: before and after</h1>
+  <p>Every main screen of the desktop app (the web app and the cloud agent UI share this renderer), captured from the running app against the e2e mock backend: before on unmodified main, after on the restyle. Light and dark. Click an image for full size. Window chrome shots emulate each platform's window facts; the Mac lights and Windows caption buttons are stand-ins the OS draws for real.</p>
+  <span class="verdict">Inventory diff: nothing disappeared. (<a href="inventory-diff.md">report</a>)</span>
+</header>
+<nav><a href="#onboarding">First run: setup</a><a href="#onboarding-provider">First run: choose a model</a><a href="#onboarding-providers">First run: provider picker (Vixi recommended first)</a><a href="#onboarding-providers-all">First run: every provider</a><a href="#first-run-welcome">First run: welcome</a><a href="#chat-empty">Chat, empty</a><a href="#composer">Composer with a draft</a><a href="#model-picker">Model picker open</a><a href="#chat-messages">Chat with a tool call and a reply</a><a href="#sidebar">Sidebar with machines and agents</a><a href="#approval">Approval prompt</a><a href="#settings-providers">Settings: Providers</a><a href="#settings-model">Settings: Models</a><a href="#settings-gateway">Settings: Machines (gateways)</a><a href="#settings-cloud">Settings: Machines, Vixi Cloud card (paired computers list once signed in)</a><a href="#settings-appearance">Settings: Appearance</a><a href="#settings-notifications">Settings: Notifications (phone approvals)</a><a href="#settings-billing">Settings: Vixi Account</a><a href="#chrome-mac">Window chrome: macOS</a><a href="#chrome-windows">Window chrome: Windows</a><a href="#chrome-linux">Window chrome: Linux (renderer-drawn controls)</a></nav>
+<main>
+<section id="onboarding"><h2>First run: setup</h2>
+<div class="pair"><div><span class="tag">Before · light</span><a href="before/onboarding-light.png"><img loading="lazy" src="before/onboarding-light.png" alt="First run: setup, light, before"></a></div><div><span class="tag after">After · light</span><a href="after/onboarding-light.png"><img loading="lazy" src="after/onboarding-light.png" alt="First run: setup, light, after"></a></div></div>
+<div class="pair"><div><span class="tag">Before · dark</span><a href="before/onboarding-dark.png"><img loading="lazy" src="before/onboarding-dark.png" alt="First run: setup, dark, before"></a></div><div><span class="tag after">After · dark</span><a href="after/onboarding-dark.png"><img loading="lazy" src="after/onboarding-dark.png" alt="First run: setup, dark, after"></a></div></div>
+</section>
+<section id="onboarding-provider"><h2>First run: choose a model</h2>
+<div class="pair"><div><span class="tag">Before · light</span><a href="before/onboarding-provider-light.png"><img loading="lazy" src="before/onboarding-provider-light.png" alt="First run: choose a model, light, before"></a></div><div><span class="tag after">After · light</span><a href="after/onboarding-provider-light.png"><img loading="lazy" src="after/onboarding-provider-light.png" alt="First run: choose a model, light, after"></a></div></div>
+<div class="pair"><div><span class="tag">Before · dark</span><a href="before/onboarding-provider-dark.png"><img loading="lazy" src="before/onboarding-provider-dark.png" alt="First run: choose a model, dark, before"></a></div><div><span class="tag after">After · dark</span><a href="after/onboarding-provider-dark.png"><img loading="lazy" src="after/onboarding-provider-dark.png" alt="First run: choose a model, dark, after"></a></div></div>
+</section>
+<section id="onboarding-providers"><h2>First run: provider picker (Vixi recommended first)</h2>
+<div class="pair"><div><span class="tag">Before · light</span><a href="before/onboarding-providers-light.png"><img loading="lazy" src="before/onboarding-providers-light.png" alt="First run: provider picker (Vixi recommended first), light, before"></a></div><div><span class="tag after">After · light</span><a href="after/onboarding-providers-light.png"><img loading="lazy" src="after/onboarding-providers-light.png" alt="First run: provider picker (Vixi recommended first), light, after"></a></div></div>
+<div class="pair"><div><span class="tag">Before · dark</span><a href="before/onboarding-providers-dark.png"><img loading="lazy" src="before/onboarding-providers-dark.png" alt="First run: provider picker (Vixi recommended first), dark, before"></a></div><div><span class="tag after">After · dark</span><a href="after/onboarding-providers-dark.png"><img loading="lazy" src="after/onboarding-providers-dark.png" alt="First run: provider picker (Vixi recommended first), dark, after"></a></div></div>
+</section>
+<section id="onboarding-providers-all"><h2>First run: every provider</h2>
+<div class="pair"><div><span class="tag">Before · light</span><a href="before/onboarding-providers-all-light.png"><img loading="lazy" src="before/onboarding-providers-all-light.png" alt="First run: every provider, light, before"></a></div><div><span class="tag after">After · light</span><a href="after/onboarding-providers-all-light.png"><img loading="lazy" src="after/onboarding-providers-all-light.png" alt="First run: every provider, light, after"></a></div></div>
+<div class="pair"><div><span class="tag">Before · dark</span><a href="before/onboarding-providers-all-dark.png"><img loading="lazy" src="before/onboarding-providers-all-dark.png" alt="First run: every provider, dark, before"></a></div><div><span class="tag after">After · dark</span><a href="after/onboarding-providers-all-dark.png"><img loading="lazy" src="after/onboarding-providers-all-dark.png" alt="First run: every provider, dark, after"></a></div></div>
+</section>
+<section id="first-run-welcome"><h2>First run: welcome</h2>
+<div class="pair"><div><span class="tag">Before · light</span><a href="before/first-run-welcome-light.png"><img loading="lazy" src="before/first-run-welcome-light.png" alt="First run: welcome, light, before"></a></div><div><span class="tag after">After · light</span><a href="after/first-run-welcome-light.png"><img loading="lazy" src="after/first-run-welcome-light.png" alt="First run: welcome, light, after"></a></div></div>
+<div class="pair"><div><span class="tag">Before · dark</span><a href="before/first-run-welcome-dark.png"><img loading="lazy" src="before/first-run-welcome-dark.png" alt="First run: welcome, dark, before"></a></div><div><span class="tag after">After · dark</span><a href="after/first-run-welcome-dark.png"><img loading="lazy" src="after/first-run-welcome-dark.png" alt="First run: welcome, dark, after"></a></div></div>
+</section>
+<section id="chat-empty"><h2>Chat, empty</h2>
+<div class="pair"><div><span class="tag">Before · light</span><a href="before/chat-empty-light.png"><img loading="lazy" src="before/chat-empty-light.png" alt="Chat, empty, light, before"></a></div><div><span class="tag after">After · light</span><a href="after/chat-empty-light.png"><img loading="lazy" src="after/chat-empty-light.png" alt="Chat, empty, light, after"></a></div></div>
+<div class="pair"><div><span class="tag">Before · dark</span><a href="before/chat-empty-dark.png"><img loading="lazy" src="before/chat-empty-dark.png" alt="Chat, empty, dark, before"></a></div><div><span class="tag after">After · dark</span><a href="after/chat-empty-dark.png"><img loading="lazy" src="after/chat-empty-dark.png" alt="Chat, empty, dark, after"></a></div></div>
+</section>
+<section id="composer"><h2>Composer with a draft</h2>
+<div class="pair"><div><span class="tag">Before · light</span><a href="before/composer-light.png"><img loading="lazy" src="before/composer-light.png" alt="Composer with a draft, light, before"></a></div><div><span class="tag after">After · light</span><a href="after/composer-light.png"><img loading="lazy" src="after/composer-light.png" alt="Composer with a draft, light, after"></a></div></div>
+<div class="pair"><div><span class="tag">Before · dark</span><a href="before/composer-dark.png"><img loading="lazy" src="before/composer-dark.png" alt="Composer with a draft, dark, before"></a></div><div><span class="tag after">After · dark</span><a href="after/composer-dark.png"><img loading="lazy" src="after/composer-dark.png" alt="Composer with a draft, dark, after"></a></div></div>
+</section>
+<section id="model-picker"><h2>Model picker open</h2>
+<div class="pair"><div><span class="tag">Before · light</span><a href="before/model-picker-light.png"><img loading="lazy" src="before/model-picker-light.png" alt="Model picker open, light, before"></a></div><div><span class="tag after">After · light</span><a href="after/model-picker-light.png"><img loading="lazy" src="after/model-picker-light.png" alt="Model picker open, light, after"></a></div></div>
+<div class="pair"><div><span class="tag">Before · dark</span><a href="before/model-picker-dark.png"><img loading="lazy" src="before/model-picker-dark.png" alt="Model picker open, dark, before"></a></div><div><span class="tag after">After · dark</span><a href="after/model-picker-dark.png"><img loading="lazy" src="after/model-picker-dark.png" alt="Model picker open, dark, after"></a></div></div>
+</section>
+<section id="chat-messages"><h2>Chat with a tool call and a reply</h2>
+<div class="pair"><div><span class="tag">Before · light</span><a href="before/chat-messages-light.png"><img loading="lazy" src="before/chat-messages-light.png" alt="Chat with a tool call and a reply, light, before"></a></div><div><span class="tag after">After · light</span><a href="after/chat-messages-light.png"><img loading="lazy" src="after/chat-messages-light.png" alt="Chat with a tool call and a reply, light, after"></a></div></div>
+<div class="pair"><div><span class="tag">Before · dark</span><a href="before/chat-messages-dark.png"><img loading="lazy" src="before/chat-messages-dark.png" alt="Chat with a tool call and a reply, dark, before"></a></div><div><span class="tag after">After · dark</span><a href="after/chat-messages-dark.png"><img loading="lazy" src="after/chat-messages-dark.png" alt="Chat with a tool call and a reply, dark, after"></a></div></div>
+</section>
+<section id="sidebar"><h2>Sidebar with machines and agents</h2>
+<div class="pair"><div><span class="tag">Before · light</span><a href="before/sidebar-light.png"><img loading="lazy" src="before/sidebar-light.png" alt="Sidebar with machines and agents, light, before"></a></div><div><span class="tag after">After · light</span><a href="after/sidebar-light.png"><img loading="lazy" src="after/sidebar-light.png" alt="Sidebar with machines and agents, light, after"></a></div></div>
+<div class="pair"><div><span class="tag">Before · dark</span><a href="before/sidebar-dark.png"><img loading="lazy" src="before/sidebar-dark.png" alt="Sidebar with machines and agents, dark, before"></a></div><div><span class="tag after">After · dark</span><a href="after/sidebar-dark.png"><img loading="lazy" src="after/sidebar-dark.png" alt="Sidebar with machines and agents, dark, after"></a></div></div>
+</section>
+<section id="approval"><h2>Approval prompt</h2>
+<div class="pair"><div><span class="tag">Before · light</span><a href="before/approval-light.png"><img loading="lazy" src="before/approval-light.png" alt="Approval prompt, light, before"></a></div><div><span class="tag after">After · light</span><a href="after/approval-light.png"><img loading="lazy" src="after/approval-light.png" alt="Approval prompt, light, after"></a></div></div>
+<div class="pair"><div><span class="tag">Before · dark</span><a href="before/approval-dark.png"><img loading="lazy" src="before/approval-dark.png" alt="Approval prompt, dark, before"></a></div><div><span class="tag after">After · dark</span><a href="after/approval-dark.png"><img loading="lazy" src="after/approval-dark.png" alt="Approval prompt, dark, after"></a></div></div>
+</section>
+<section id="settings-providers"><h2>Settings: Providers</h2>
+<div class="pair"><div><span class="tag">Before · light</span><a href="before/settings-providers-light.png"><img loading="lazy" src="before/settings-providers-light.png" alt="Settings: Providers, light, before"></a></div><div><span class="tag after">After · light</span><a href="after/settings-providers-light.png"><img loading="lazy" src="after/settings-providers-light.png" alt="Settings: Providers, light, after"></a></div></div>
+<div class="pair"><div><span class="tag">Before · dark</span><a href="before/settings-providers-dark.png"><img loading="lazy" src="before/settings-providers-dark.png" alt="Settings: Providers, dark, before"></a></div><div><span class="tag after">After · dark</span><a href="after/settings-providers-dark.png"><img loading="lazy" src="after/settings-providers-dark.png" alt="Settings: Providers, dark, after"></a></div></div>
+</section>
+<section id="settings-model"><h2>Settings: Models</h2>
+<div class="pair"><div><span class="tag">Before · light</span><a href="before/settings-model-light.png"><img loading="lazy" src="before/settings-model-light.png" alt="Settings: Models, light, before"></a></div><div><span class="tag after">After · light</span><a href="after/settings-model-light.png"><img loading="lazy" src="after/settings-model-light.png" alt="Settings: Models, light, after"></a></div></div>
+<div class="pair"><div><span class="tag">Before · dark</span><a href="before/settings-model-dark.png"><img loading="lazy" src="before/settings-model-dark.png" alt="Settings: Models, dark, before"></a></div><div><span class="tag after">After · dark</span><a href="after/settings-model-dark.png"><img loading="lazy" src="after/settings-model-dark.png" alt="Settings: Models, dark, after"></a></div></div>
+</section>
+<section id="settings-gateway"><h2>Settings: Machines (gateways)</h2>
+<div class="pair"><div><span class="tag">Before · light</span><a href="before/settings-gateway-light.png"><img loading="lazy" src="before/settings-gateway-light.png" alt="Settings: Machines (gateways), light, before"></a></div><div><span class="tag after">After · light</span><a href="after/settings-gateway-light.png"><img loading="lazy" src="after/settings-gateway-light.png" alt="Settings: Machines (gateways), light, after"></a></div></div>
+<div class="pair"><div><span class="tag">Before · dark</span><a href="before/settings-gateway-dark.png"><img loading="lazy" src="before/settings-gateway-dark.png" alt="Settings: Machines (gateways), dark, before"></a></div><div><span class="tag after">After · dark</span><a href="after/settings-gateway-dark.png"><img loading="lazy" src="after/settings-gateway-dark.png" alt="Settings: Machines (gateways), dark, after"></a></div></div>
+</section>
+<section id="settings-cloud"><h2>Settings: Machines, Vixi Cloud card (paired computers list once signed in)</h2>
+<div class="pair"><div><span class="tag">Before · light</span><a href="before/settings-cloud-light.png"><img loading="lazy" src="before/settings-cloud-light.png" alt="Settings: Machines, Vixi Cloud card (paired computers list once signed in), light, before"></a></div><div><span class="tag after">After · light</span><a href="after/settings-cloud-light.png"><img loading="lazy" src="after/settings-cloud-light.png" alt="Settings: Machines, Vixi Cloud card (paired computers list once signed in), light, after"></a></div></div>
+<div class="pair"><div><span class="tag">Before · dark</span><a href="before/settings-cloud-dark.png"><img loading="lazy" src="before/settings-cloud-dark.png" alt="Settings: Machines, Vixi Cloud card (paired computers list once signed in), dark, before"></a></div><div><span class="tag after">After · dark</span><a href="after/settings-cloud-dark.png"><img loading="lazy" src="after/settings-cloud-dark.png" alt="Settings: Machines, Vixi Cloud card (paired computers list once signed in), dark, after"></a></div></div>
+</section>
+<section id="settings-appearance"><h2>Settings: Appearance</h2>
+<div class="pair"><div><span class="tag">Before · light</span><a href="before/settings-appearance-light.png"><img loading="lazy" src="before/settings-appearance-light.png" alt="Settings: Appearance, light, before"></a></div><div><span class="tag after">After · light</span><a href="after/settings-appearance-light.png"><img loading="lazy" src="after/settings-appearance-light.png" alt="Settings: Appearance, light, after"></a></div></div>
+<div class="pair"><div><span class="tag">Before · dark</span><a href="before/settings-appearance-dark.png"><img loading="lazy" src="before/settings-appearance-dark.png" alt="Settings: Appearance, dark, before"></a></div><div><span class="tag after">After · dark</span><a href="after/settings-appearance-dark.png"><img loading="lazy" src="after/settings-appearance-dark.png" alt="Settings: Appearance, dark, after"></a></div></div>
+</section>
+<section id="settings-notifications"><h2>Settings: Notifications (phone approvals)</h2>
+<div class="pair"><div><span class="tag">Before · light</span><a href="before/settings-notifications-light.png"><img loading="lazy" src="before/settings-notifications-light.png" alt="Settings: Notifications (phone approvals), light, before"></a></div><div><span class="tag after">After · light</span><a href="after/settings-notifications-light.png"><img loading="lazy" src="after/settings-notifications-light.png" alt="Settings: Notifications (phone approvals), light, after"></a></div></div>
+<div class="pair"><div><span class="tag">Before · dark</span><a href="before/settings-notifications-dark.png"><img loading="lazy" src="before/settings-notifications-dark.png" alt="Settings: Notifications (phone approvals), dark, before"></a></div><div><span class="tag after">After · dark</span><a href="after/settings-notifications-dark.png"><img loading="lazy" src="after/settings-notifications-dark.png" alt="Settings: Notifications (phone approvals), dark, after"></a></div></div>
+</section>
+<section id="settings-billing"><h2>Settings: Vixi Account</h2>
+<div class="pair"><div><span class="tag">Before · light</span><a href="before/settings-billing-light.png"><img loading="lazy" src="before/settings-billing-light.png" alt="Settings: Vixi Account, light, before"></a></div><div><span class="tag after">After · light</span><a href="after/settings-billing-light.png"><img loading="lazy" src="after/settings-billing-light.png" alt="Settings: Vixi Account, light, after"></a></div></div>
+<div class="pair"><div><span class="tag">Before · dark</span><a href="before/settings-billing-dark.png"><img loading="lazy" src="before/settings-billing-dark.png" alt="Settings: Vixi Account, dark, before"></a></div><div><span class="tag after">After · dark</span><a href="after/settings-billing-dark.png"><img loading="lazy" src="after/settings-billing-dark.png" alt="Settings: Vixi Account, dark, after"></a></div></div>
+</section>
+<section id="chrome-mac"><h2>Window chrome: macOS</h2>
+<div class="pair"><div><span class="tag">Before · light</span><a href="before/chrome-mac-light.png"><img loading="lazy" src="before/chrome-mac-light.png" alt="Window chrome: macOS, light, before"></a></div><div><span class="tag after">After · light</span><a href="after/chrome-mac-light.png"><img loading="lazy" src="after/chrome-mac-light.png" alt="Window chrome: macOS, light, after"></a></div></div>
+<div class="pair"><div><span class="tag">Before · dark</span><a href="before/chrome-mac-dark.png"><img loading="lazy" src="before/chrome-mac-dark.png" alt="Window chrome: macOS, dark, before"></a></div><div><span class="tag after">After · dark</span><a href="after/chrome-mac-dark.png"><img loading="lazy" src="after/chrome-mac-dark.png" alt="Window chrome: macOS, dark, after"></a></div></div>
+</section>
+<section id="chrome-windows"><h2>Window chrome: Windows</h2>
+<div class="pair"><div><span class="tag">Before · light</span><a href="before/chrome-windows-light.png"><img loading="lazy" src="before/chrome-windows-light.png" alt="Window chrome: Windows, light, before"></a></div><div><span class="tag after">After · light</span><a href="after/chrome-windows-light.png"><img loading="lazy" src="after/chrome-windows-light.png" alt="Window chrome: Windows, light, after"></a></div></div>
+<div class="pair"><div><span class="tag">Before · dark</span><a href="before/chrome-windows-dark.png"><img loading="lazy" src="before/chrome-windows-dark.png" alt="Window chrome: Windows, dark, before"></a></div><div><span class="tag after">After · dark</span><a href="after/chrome-windows-dark.png"><img loading="lazy" src="after/chrome-windows-dark.png" alt="Window chrome: Windows, dark, after"></a></div></div>
+</section>
+<section id="chrome-linux"><h2>Window chrome: Linux (renderer-drawn controls)</h2>
+<div class="pair"><div><span class="tag">Before · light</span><a href="before/chrome-linux-light.png"><img loading="lazy" src="before/chrome-linux-light.png" alt="Window chrome: Linux (renderer-drawn controls), light, before"></a></div><div><span class="tag after">After · light</span><a href="after/chrome-linux-light.png"><img loading="lazy" src="after/chrome-linux-light.png" alt="Window chrome: Linux (renderer-drawn controls), light, after"></a></div></div>
+<div class="pair"><div><span class="tag">Before · dark</span><a href="before/chrome-linux-dark.png"><img loading="lazy" src="before/chrome-linux-dark.png" alt="Window chrome: Linux (renderer-drawn controls), dark, before"></a></div><div><span class="tag after">After · dark</span><a href="after/chrome-linux-dark.png"><img loading="lazy" src="after/chrome-linux-dark.png" alt="Window chrome: Linux (renderer-drawn controls), dark, after"></a></div></div>
+</section>
+</main>
+</body>
+</html>

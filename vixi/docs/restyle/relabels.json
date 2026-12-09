@@ -1,0 +1,6 @@
+{
+  "controls|button: Summarize my trip notes": {
+    "to": "button: Summarize my trip notes, Finished — unread",
+    "why": "Same sidebar row, not a relabel: whether the first chat is still unread when the approval prompt is shot depends on reply timing (the row then also offers Mark all as read). Seen both ways in repeated BEFORE runs; the restyle changes no copy."
+  }
+}

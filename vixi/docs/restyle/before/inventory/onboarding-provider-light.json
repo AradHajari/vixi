@@ -1,0 +1,47 @@
+{
+  "testids": [],
+  "controls": [
+    "button: Back",
+    "button: Check readiness",
+    "button: Connect a provider",
+    "button: Finish setup",
+    "button: Skip setup"
+  ],
+  "handlers": {
+    "button": 5
+  },
+  "icons": [
+    "codicon-arrow-down",
+    "codicon-bell",
+    "codicon-calendar",
+    "codicon-checklist",
+    "codicon-chevron-down",
+    "codicon-clock",
+    "codicon-close",
+    "codicon-comment-discussion",
+    "codicon-files",
+    "codicon-home",
+    "codicon-inbox",
+    "codicon-layout-sidebar-right",
+    "codicon-list-filter",
+    "codicon-plug",
+    "codicon-robot",
+    "codicon-settings-gear",
+    "codicon-symbol-misc"
+  ],
+  "svgCount": 34,
+  "strings": [
+    "A few optional preferences, then your normal chat. Setup never creates a conversation.",
+    "Back",
+    "Check readiness",
+    "Choose a model",
+    "Connect a provider",
+    "Connect a provider or use the free model before sending a message.",
+    "Connected",
+    "Finish setup",
+    "Set up your agent",
+    "Skip setup",
+    "The free model is not available here. Connect a provider or choose one later."
+  ],
+  "numbers": []
+}

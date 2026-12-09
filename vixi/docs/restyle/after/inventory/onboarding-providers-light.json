@@ -1,0 +1,48 @@
+{
+  "testids": [],
+  "controls": [
+    "button: Close",
+    "button: I have an API key",
+    "button: Other providers",
+    "button: Run models locallyNo account needed — download a model and run it on this machin",
+    "button: VixiRecommendedYour Vixi account — free plan included, paid plans for more model"
+  ],
+  "handlers": {
+    "button": 5
+  },
+  "icons": [
+    "codicon-arrow-down",
+    "codicon-bell",
+    "codicon-calendar",
+    "codicon-checklist",
+    "codicon-chevron-down",
+    "codicon-clock",
+    "codicon-close",
+    "codicon-comment-discussion",
+    "codicon-files",
+    "codicon-home",
+    "codicon-inbox",
+    "codicon-layout-sidebar-right",
+    "codicon-list-filter",
+    "codicon-plug",
+    "codicon-robot",
+    "codicon-settings-gear",
+    "codicon-symbol-misc",
+    "img: svg%3e"
+  ],
+  "svgCount": 38,
+  "strings": [
+    "Close",
+    "Connect a model provider to start chatting. Most options take one click.",
+    "Connected",
+    "I have an API key",
+    "Let's set up your agent",
+    "No account needed — download a model and run it on this machine",
+    "Other providers",
+    "Recommended",
+    "Run models locally",
+    "Vixi",
+    "Your Vixi account — free plan included, paid plans for more models"
+  ],
+  "numbers": []
+}
