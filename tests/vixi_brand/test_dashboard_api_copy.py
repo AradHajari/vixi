@@ -33,6 +33,7 @@ THIRD_PARTY = (
     "Nous Research's own Contrastive Neuron Attribution",  # a paper's authors
     "Nous Research / Vixi ecosystem",  # a feed reader's subject
     "Nous Cloud",  # the upstream maker's hosted agents, named in a plugin's known issue
+    "Nous Research's registered Desktop client configuration from the Nous Portal",  # the google plugin's data-flow disclosure
 )
 
 client = TestClient(app)

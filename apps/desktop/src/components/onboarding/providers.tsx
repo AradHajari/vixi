@@ -180,7 +180,9 @@ export function ProviderRow({
         </div>
         {loggedIn && email ? <p className="mt-0.5 truncate text-xs font-medium text-foreground/85">{email}</p> : null}
         <p className="mt-1 text-xs leading-5 text-muted-foreground">
-          {(loggedIn && provider.subtitle) || providerSubtitle(provider, t)}
+          {loggedIn || provider.id === VIXI_PROVIDER_ID
+            ? providerSubtitle(provider, t)
+            : t.onboarding.flowSubtitles[provider.flow]}
         </p>
       </div>
       <Trail className="size-4 text-muted-foreground transition group-hover:text-foreground" />

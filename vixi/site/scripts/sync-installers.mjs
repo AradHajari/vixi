@@ -58,7 +58,7 @@ function brandPrinted(text) {
   return text
     .replace(/\[hermes\](?= )/g, "[vixi]")
     .replace(/(?<![\w/.$\\-])hermes(?![\w-])/g, "vixi")
-    .replace(/(?<![\w/.$\\-])Hermes(?![\w.-])/g, "Vixi");
+    .replace(/(?<![\w/.$\\-])Hermes(?![\w-]|\.\w)/g, "Vixi");
 }
 
 function brandOutputCalls(line) {

@@ -214,6 +214,7 @@
         ["\\bShare with Nous\\b", "Share with Vixi"],
         ["\\bsends stats to Nous once a day\\b", "sends stats to the Vixi team once a day"],
         ["\\bsends them to Nous once a\\b", "sends them to Vixi once a"],
+        ["\\bsends them to\\nNous once a\\b", "sends them to\nVixi once a"],
         ["\\bsent to Nous once a day\\b", "sent to Vixi once a day"],
         ["(?<=zufälligen ID für dieses Profil )an Nous\\b", "an das Vixi-Team"],
         ["(?<=zufälligen ID für diesen Agenten )an Nous\\b", "an das Vixi-Team"],

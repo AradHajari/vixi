@@ -123,5 +123,5 @@ def test_the_terminal_offer_names_vixi():
     from vixi.backend.brand import rebrand_text
 
     assert consent.OFFER_CHOICES[0][0] == "Share with Vixi"
-    assert "Sharing sends them to Vixi once a" in consent._OFFER_DESCRIPTION and "Nous" not in consent._OFFER_DESCRIPTION
+    assert "Sharing sends them to Vixi once a" in " ".join(consent._OFFER_DESCRIPTION.split()) and "Nous" not in consent._OFFER_DESCRIPTION
     assert rebrand_text("Shared metrics sent to Nous once a day.") == "Shared metrics sent to Vixi once a day."

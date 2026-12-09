@@ -1,4 +1,5 @@
 import { randomUuid } from '@hermes/shared'
+import { VIXI_SWITCHES } from '@vixi/services'
 import { ExternalLink, Info } from 'lucide-react'
 import { type KeyboardEvent, type PointerEvent, useEffect, useId, useRef, useState } from 'react'
 
@@ -255,36 +256,39 @@ export function BenchmarkHelpPopover({ copy, onOpenChange, pickerOpenId }: Bench
           {copy.aboutTaskRankings}
         </p>
         <p className="mp-help-body">{copy.taskRankingsBody}</p>
-        <a
-          aria-label={`${copy.viewBench}${copy.opensInNewTab}`}
-          className="mp-help-link"
-          href="https://portal.nousresearch.com/bench"
-          onClick={event => {
-            const input =
-              event.detail === 0
-                ? 'keyboard'
-                : lastPointerType.current === 'touch'
-                  ? 'touch'
-                  : lastPointerType.current === 'pointer'
-                    ? 'pointer'
-                    : 'unknown'
+        {/* Vixi: the Nous Portal bench page is a Nous surface (vixi/UPSTREAM-EDITS.md). */}
+        {VIXI_SWITCHES.nousPortal ? (
+          <a
+            aria-label={`${copy.viewBench}${copy.opensInNewTab}`}
+            className="mp-help-link"
+            href="https://portal.nousresearch.com/bench"
+            onClick={event => {
+              const input =
+                event.detail === 0
+                  ? 'keyboard'
+                  : lastPointerType.current === 'touch'
+                    ? 'touch'
+                    : lastPointerType.current === 'pointer'
+                      ? 'pointer'
+                      : 'unknown'
 
-            trackModelPickerControlActivated({
-              control: 'bench_link',
-              helpOpenId: helpOpenId.current,
-              inputMethod: input,
-              pickerOpenId
-            })
-          }}
-          onPointerDown={event => {
-            lastPointerType.current = event.pointerType === 'touch' ? 'touch' : 'pointer'
-          }}
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          <span>{copy.viewBench}</span>
-          <ExternalLink aria-hidden size={14} />
-        </a>
+              trackModelPickerControlActivated({
+                control: 'bench_link',
+                helpOpenId: helpOpenId.current,
+                inputMethod: input,
+                pickerOpenId
+              })
+            }}
+            onPointerDown={event => {
+              lastPointerType.current = event.pointerType === 'touch' ? 'touch' : 'pointer'
+            }}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <span>{copy.viewBench}</span>
+            <ExternalLink aria-hidden size={14} />
+          </a>
+        ) : null}
       </ModelPickerPortal>
     </span>
   )
