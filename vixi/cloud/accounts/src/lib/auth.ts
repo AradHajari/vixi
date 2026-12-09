@@ -14,6 +14,7 @@ import { onUserDeleted } from "./account-deletion";
 import { slugExists } from "./instances";
 import { hashOAuthToken } from "./oauth-tokens";
 import { orgAuditHook, organizationPlugin, sessionCreated, ssoPlugin, ssoRegisterGuard } from "./org-auth";
+import { scimEvents, scimPlugin } from "./scim";
 import { signUpAllowed } from "./signup";
 import { vixiWebSession } from "./web-session-plugin";
 
@@ -78,7 +79,8 @@ function createAuth() {
     secret: required("BETTER_AUTH_SECRET"),
     // Plus identity providers on private addresses that SSO may call (self-hosted IdPs, the dev mock).
     trustedOrigins: [base.origin, ...ssoTrustedOrigins()],
-    database: drizzleAdapter(getDb(), { provider: "pg", schema }),
+    // Real transactions: SCIM provisioning (src/lib/scim.ts) requires them.
+    database: drizzleAdapter(getDb(), { provider: "pg", schema, transaction: true }),
     // The OAuth provider's ID tokens come from the JWT plugin; its own /token route is not needed.
     disabledPaths: ["/token"],
     session: {
@@ -87,7 +89,8 @@ function createAuth() {
       updateAge: 60 * 60 * 24,
       freshAge: 60 * 15,
     },
-    rateLimit: { enabled: true, storage: "database", window: 60, max: 100 },
+    // A directory's first sync sends a request per person and group.
+    rateLimit: { enabled: true, storage: "database", window: 60, max: 100, customRules: { "/scim/v2/*": { window: 60, max: 1200 } } },
     advanced: {
       cookiePrefix: "vixi",
       useSecureCookies: base.protocol === "https:",
@@ -202,6 +205,8 @@ function createAuth() {
       vixiWebSession(),
       organizationPlugin(),
       ssoPlugin(),
+      scimPlugin(),
+      scimEvents(),
       nextCookies(),
     ],
   });

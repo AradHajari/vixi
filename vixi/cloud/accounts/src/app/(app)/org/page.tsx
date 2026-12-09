@@ -4,9 +4,11 @@ import { AppShell, Section } from "@/components/shells";
 import { MODEL_INFO, PLANS, formatCad } from "@/lib/plans";
 import { TOOLSETS } from "@/lib/org-policy";
 import { orgView, pendingInvitesFor } from "@/lib/org-view";
+import { scimStatus } from "@/lib/scim-admin";
 import { requireSession } from "@/lib/session";
 import { AuditLog, BillingPanel, InviteForm, InvitationList, LeaveOrDelete, MemberList, PolicyForm, SkillsPanel, SsoPanel } from "./org-admin";
 import { CreateOrg, PendingInvites } from "./create-org";
+import { ScimPanel } from "./scim-panel";
 
 export const metadata: Metadata = { title: "Team" };
 export const dynamic = "force-dynamic";
@@ -123,6 +125,12 @@ export default async function OrgPage({ searchParams }: { searchParams: Promise<
       {isAdmin && view.providers ? (
         <Section title="Single sign-on" description="Let people sign in with your company's identity provider (OIDC or SAML).">
           <SsoPanel orgId={m.orgId} providers={view.providers} origin={new URL(process.env.VIXI_BASE_URL ?? "http://localhost").origin} />
+        </Section>
+      ) : null}
+
+      {isAdmin ? (
+        <Section title="Directory sync" description="Add and remove people automatically from your identity provider (SCIM 2.0).">
+          <ScimPanel initial={await scimStatus(m.orgId)} />
         </Section>
       ) : null}
 
