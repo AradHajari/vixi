@@ -29,14 +29,14 @@ export const vixiColors: DesktopTheme['colors'] = {
   ring: '#5B4FF5',
   destructive: '#C3343A',
   destructiveForeground: '#FFFFFF',
-  sidebarBackground: '#EFEFF2',
+  sidebarBackground: '#F5F5F7',
   sidebarBorder: '#E6E6EB',
   userBubble: '#ECECF0',
   userBubbleBorder: '#E6E6EB'
 }
 
 export const vixiDarkColors: NonNullable<DesktopTheme['darkColors']> = {
-  background: '#0B0B0F',
+  background: '#000000',
   foreground: '#F5F5F7',
   card: '#16161C',
   cardForeground: '#F5F5F7',
@@ -55,7 +55,7 @@ export const vixiDarkColors: NonNullable<DesktopTheme['darkColors']> = {
   ring: '#9D90FF',
   destructive: '#F2878B',
   destructiveForeground: '#0B0B10',
-  sidebarBackground: '#08080B',
+  sidebarBackground: '#000000',
   sidebarBorder: '#18181D',
   userBubble: '#16161C',
   userBubbleBorder: '#16161C'
@@ -78,10 +78,10 @@ export function applyVixiTheme(theme: DesktopTheme): void {
     :root {
       --ui-bg-chrome: var(--theme-background-seed);
       --ui-bg-elevated: var(--theme-elevated-seed);
-      --portal-skin-window: #EFEFF2;
+      --portal-skin-window: #F5F5F7;
     }
     :root.dark {
-      --portal-skin-window: #08080B;
+      --portal-skin-window: #000000;
     }
   `
 }

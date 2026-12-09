@@ -444,9 +444,9 @@
   text-transform: none;
 }
 
-/* Settings cards and the connection-mode tiles: one soft radius, a calm lift on hover. */
-:root:root[data-shell='portal'] :is([data-slot='card'], [data-slot='settings-card'], .portal-connection-panel) {
-  border-radius: var(--portal-radius-panel);
+/* Settings cards and the connection-mode tiles: the brand's 28px card radius. */
+:root:root[data-shell='portal'] :is([data-slot='card'], [data-slot='settings-card'], .portal-connection-panel, .gateway-mode-card) {
+  border-radius: 28px;
 }
 
 /* Approval card: a soft rounded panel; the command keeps its mono. */
@@ -457,6 +457,140 @@
 
 :root:root[data-shell='portal'] [data-slot='portal-status-bar'] :is(button, span) {
   font-weight: var(--portal-weight-regular);
+}
+
+/* ── Surfaces: paper on mist (the old app's depth) ──────────────────────────────────────────────
+   Light: the window and sidebar are mist, what you work on (the content panel, the thread, the
+   composer, menus, settings cards) is paper with a hairline. Dark keeps the hierarchy the old app
+   used: a black window, mist panels, cloud cards. Only with no background artwork (the default):
+   a chosen artwork keeps upstream's veils so it still shows through. */
+:root:root:root:root[data-shell='portal'] {
+  --vixi-paper: #ffffff;
+  --vixi-mist: #f5f5f7;
+  --vixi-cloud: #fbfbfd;
+  --vixi-line: #e6e6eb;
+  --vixi-hover: rgb(11 11 16 / 0.05);
+  --vixi-pressed: rgb(11 11 16 / 0.09);
+  --vixi-raised: var(--vixi-paper);
+  --vixi-window: var(--vixi-mist);
+  --vixi-panel: var(--vixi-paper);
+  --vixi-card: var(--vixi-paper);
+}
+
+:root:root:root:root[data-shell='portal'].dark {
+  --vixi-paper: #000000;
+  --vixi-mist: #0f0f13;
+  --vixi-cloud: #16161c;
+  --vixi-line: #26262e;
+  --vixi-hover: rgb(255 255 255 / 0.07);
+  --vixi-pressed: rgb(255 255 255 / 0.12);
+  --vixi-raised: var(--vixi-cloud);
+  --vixi-window: var(--vixi-paper);
+  --vixi-panel: var(--vixi-mist);
+  --vixi-card: var(--vixi-cloud);
+}
+
+:root:root:root:root[data-shell='portal']:not([data-custom-skin]):is(.dark[data-artwork-dark='none'], :not(.dark)[data-artwork-light='none']) {
+  --portal-surface-canvas: var(--vixi-window);
+  --portal-sidebar-background: var(--vixi-window);
+  --portal-sidebar-panel-background: var(--vixi-window);
+  --portal-page-sidebar-background: var(--vixi-window);
+  --portal-surface-stage-veil: var(--vixi-panel);
+  --portal-surface-stage-veil-conversation: var(--vixi-panel);
+  --portal-surface-stage: var(--vixi-panel);
+  --portal-page-background: var(--vixi-panel);
+  --artwork-panel-noise: linear-gradient(transparent);
+  --artwork-stage-noise: linear-gradient(transparent);
+}
+
+:root:root:root:root[data-shell='portal']:not([data-custom-skin]) {
+  --portal-settings-card: var(--vixi-card);
+  --portal-stroke-divider: var(--vixi-line);
+  --portal-surface-elevated: var(--vixi-card);
+  --portal-surface-floating: var(--vixi-card);
+  /* Rows: the old app's hover and pressed tints; the current row is raised (below). */
+  --portal-nav-fill-hover: var(--vixi-hover);
+  --portal-nav-fill-selected: var(--vixi-raised);
+  --portal-rail-fill-hover: var(--vixi-hover);
+  --portal-rail-fill-selected: var(--vixi-raised);
+  --portal-sidebar-hover: var(--vixi-hover);
+  --portal-sidebar-row-selected: var(--vixi-raised);
+  --portal-surface-row-hover: var(--vixi-hover);
+  --portal-radius-settings-card: 28px;
+}
+
+/* The current destination or chat: a paper row lifted off the window, medium weight, an iris glyph. */
+:root:root[data-shell='portal']
+  .portal-nav-row:is(
+    [aria-current='page'],
+    [aria-expanded='true'][data-slot='global-nav-settings'],
+    [aria-expanded='true'][data-nav-spot='notifications']
+  ) {
+  box-shadow: var(--vixi-shadow-1);
+  font-weight: var(--portal-weight-medium);
+}
+
+:root:root[data-shell='portal'] .portal-nav-row[aria-current='page'] .portal-nav-row-icon {
+  color: var(--portal-text-brand);
+}
+
+:root:root[data-shell='portal'] .portal-nav-row:active:not([aria-current='page']) {
+  background-color: var(--vixi-pressed);
+}
+
+:root:root[data-shell='portal'] .portal-session-row::after {
+  box-shadow: var(--vixi-shadow-1);
+}
+
+:root:root[data-shell='portal'] .portal-session-row[aria-current='page'] {
+  font-weight: var(--portal-weight-medium);
+}
+
+:root:root[data-shell='portal'] .portal-session-row:active:not([aria-current='page'])::before {
+  background: var(--vixi-pressed);
+}
+
+/* Settings cards and grouped lists: a 28px paper card with a hairline, not a grey slab. Their rows'
+   dividers already stop at the card's inset (the old .vc-rows). A card inside a card stays flat. */
+:root:root:root[data-shell='portal'] .portal-card,
+:root:root:root[data-shell='portal'] .gateway-mode-card {
+  background: var(--vixi-card);
+  box-shadow: inset 0 0 0 1px var(--vixi-line);
+}
+
+:root:root:root[data-shell='portal'] :is(.portal-card, .global-settings-disclosure-body) .portal-card {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Grouped rows on a panel (connections, collections): the old app's 14px tinted group. */
+:root:root:root[data-shell='portal'] {
+  --portal-radius-surface: 14px;
+}
+
+/* Floating sheets: paper with a hairline. */
+:root:root[data-shell='portal'] :is([data-slot='dropdown-menu-content'], [data-slot='popover-content'], [data-slot='context-menu-content'], [data-slot='select-content']) {
+  background-color: var(--vixi-card);
+}
+
+/* The Account page's band: its baked floor is lighter than the mist panel in dark, so it fades out
+   instead of ending on an edge. */
+:root:root[data-shell='portal'].dark .portal-page-hero[data-art='stream'] {
+  mask-image: linear-gradient(to bottom, #000 45%, transparent);
+}
+
+/* The default agent wears the Vixi mark instead of a generated orb; any avatar the person picks or
+   uploads still shows. */
+:root:root[data-shell='portal'] .portal-agent-orb[data-built-in-default='true'] {
+  background: var(--vixi-card) url('../brand/logo/vixi-mark-color.svg') center / 62% no-repeat;
+}
+
+:root:root[data-shell='portal'].dark .portal-agent-orb[data-built-in-default='true'] {
+  background-image: url('../brand/logo/vixi-mark-color-dark.svg');
+}
+
+:root:root[data-shell='portal'] .portal-agent-orb[data-built-in-default='true'] > :is(.portal-agent-orb-art, .portal-agent-orb-tint) {
+  display: none;
 }
 
 /* Phones (the mobile shell shows the web app): the setup header gives its width back to the text, and the
