@@ -4,7 +4,7 @@ Owner's brief: start over from the latest upstream Hermes Agent. Keep its UI/UX.
 
 ## Baseline
 
-- This repo is upstream `NousResearch/hermes-agent` at canary `canary.20261205T064525Z-v0.23.6`, the newest build that passed upstream's full release gate. It includes the "Portal" desktop redesign. The `upstream` remote tracks it.
+- This repo is upstream `NousResearch/hermes-agent` at canary `canary.20261209T001517Z-v1.0.0` (`98dab3df45`, merged 2026-12-09), the newest build that passed upstream's full release gate; it is newer than upstream's `v1.0.0` stable tag. Earlier base: `canary.20261205T064525Z-v0.23.6`. The `upstream` remote tracks it.
 - **Rule:** upstream files are edited only where no extension point exists. Every such edit is listed in `vixi/UPSTREAM-EDITS.md` with the reason, so a merge from upstream stays a short, reviewable diff.
 - Everything Vixi lives under `vixi/`:
 
@@ -55,14 +55,14 @@ Each phase ends shipped and verified.
 | Old Vixi feature | Upstream coverage | Plan |
 |---|---|---|
 | Chat, streaming, tools, steer, stop, attachments, model menu, approvals | Full (desktop/webapp) | Use upstream |
-| Rewind / branch, session search | Upstream sessions | Use upstream; check gaps |
+| Rewind / branch, session search | Upstream sessions | Use upstream. Open: rewinding does not roll back `vixi_scoped` memory facts, wakes or background processes from cut turns |
 | Automations, cron, Today | Routines, cron, inbox | Use upstream |
 | Personal agents, swarm | Agents, delegation, profiles | Use upstream |
 | Files, artifacts, workspace, live preview | Library, right sidebar, previews | Use upstream |
 | Code workbench (git, diff, terminal) | Right sidebar Git review and terminal | Use upstream |
 | Voice, dictation, wake word | `speech/` | Use upstream |
-| Computer use | `plugins/computer_use/cua` | Use upstream |
-| Cloud browser, live view | `browser/` and cloud backends, bot screen | Use upstream; add a Vixi cloud backend if needed |
+| Computer use | `plugins/computer_use/cua` | Use upstream, on the owner's computer too (`device="user"`) |
+| Cloud browser, live view | `browser/` and cloud backends, Bot Screen (live view, takeover) | Use upstream Bot Screen; enabling it in the agent image needs a capacity check (about 4 GB per awake agent; `vixi/cloud/deploy/RELEASE-0.25.0.md`) |
 | Messaging (WhatsApp, Telegram, Slack, Teams, email) | Platforms | Use upstream |
 | Connections (OAuth apps), vault | Capabilities → Connectors, MCP, vault | Use upstream; Vixi-hosted OAuth apps are P4 |
 | Memory v2 | Memory providers | Use upstream unless ours is shown to be better (eval in P4) |
@@ -71,13 +71,13 @@ Each phase ends shipped and verified.
 | Model proxy and budgets | None | P1 (LiteLLM) |
 | Self-host installer | Docker compose for the single agent | P1 rewrite (whole stack) |
 | Mobile app, push, biometric approve | None | P2 rewrite |
-| Paired computers ("hands" mesh) | Multi-gateway desktop; local plus cloud side by side | P4: let the cloud agent call the paired desktop as a tool host |
-| Your own Chrome (extension) | Real-browser profile on the desktop | P4: check whether the real-browser profile covers it; otherwise rewrite the extension |
+| Paired computers ("hands" mesh) | "Execution on this computer" (`device="user"`: terminal, files, computer use), machines and presence | Use upstream, over the Vixi Cloud connection. Vixi adds copy and the paired-computers list (`GET /api/plugins/vixi-cloud/machines`, Vixi Cloud card). `vixi/docs/computer-relay.md` § Paired computers |
+| Your own Chrome (extension) | Real-browser profile (`browser.use_real_profile`) on the computer | Covered without an extension: upstream real-profile browsing; the cloud agent reaches the owner's Chrome through the Vixi relay (Chrome only) |
 | Agent payments (mandates, passkey approval, ledger) | None | Built: `vixi/plugins/bundled/vixi_payments`, off by default (limits, per-purchase approval, ledger page, Duffel flights; see `vixi/docs/specialised-features.md`) |
 | Shopify store ops | None | Built: `vixi/plugins/bundled/vixi_shopify`, off by default (token / client-credentials connection; hosted OAuth install waits for connectors) |
-| Work / Teams (orgs, spaces, SSO, DLP, audit) | Bot Mode, hosted rooms; no orgs | Vixi Cloud has it: organizations, roles, invitations, OIDC and SAML SSO on DNS-verified domains, audit log, policy pinned through upstream's managed config scope, read-only team skills, per-seat Team plan (`vixi/cloud/deploy/README.md` § Teams and organizations). Not built: SCIM, chats shared across members (upstream Bot Mode and rooms belong to one owner), DLP |
+| Work / Teams (orgs, spaces, SSO, DLP, audit) | Bot Mode, hosted rooms; no orgs | Vixi Cloud has it: organizations, roles, invitations, OIDC and SAML SSO on DNS-verified domains, audit log, policy pinned through upstream's managed config scope, read-only team skills, per-seat Team plan (`vixi/cloud/deploy/README.md` § Teams and organizations). SCIM: built (official Better Auth SCIM plugin; directory sync on the Team page, rotating tokens, owners protected, one-org rule kept). DLP: built, `vixi/plugins/bundled/vixi_dlp`, off by default (redacts or blocks secrets, terms, cards, IBAN, SSN, SIN in provider and auxiliary requests and in tool calls; local hit log, `/dlp`); org-pinned DLP settings are a follow-up. Not built: chats shared across members (needs a design) |
 | Education | None | Built: `vixi/plugins/bundled/vixi_study`, off by default (student side; teacher grading not carried) |
 | Media finder (legal films, music, books) | Web/browser/file tools, Library previews | Not carried; reasons in `vixi/docs/specialised-features.md` |
-| Files service (office, OCR, STT/TTS) | Skills and tools partly | P4: fill gaps only |
+| Files service (office, OCR, STT/TTS) | Office read/edit/create, PDF, TTS, ffmpeg | Use upstream. Open: LibreOffice/OCR in the cloud image, desktop office previews, file transcription tool, safe archive extraction |
 | Admin console, uptime | None | P1/P5 rewrite (minimal) |
-| Browser extension store listing, phone capture links, share links | Partial | P4 |
+| Browser extension store listing, phone capture links, share links | Partial | Share links built; extension not needed (see Your own Chrome). Open: phone capture links |
