@@ -137,6 +137,8 @@ packaging/
 plans/
 .plans/
 .hermes/
+# Vixi: a worktree's isolated dev HERMES_HOME (gigabytes of runtime, venvs and logs)
+.dev-home/
 
 # Repo-level dotfiles that are git-only or dev-tooling config
 .envrc
