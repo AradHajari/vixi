@@ -157,6 +157,7 @@ Each upstream module opts in from one marked line (`# Vixi brand layer`) plus an
 | File | Change | Why |
 |---|---|---|
 | `pyproject.toml` | `vixi.backend`, `vixi.brand`, `vixi.relay` in `packages.find`; `copy-rules.json` and `terminal.json` as package data | Wheels ship the layer; `scripts/check_packaged_imports.py` requires it |
+| `pyproject.toml` `update-startup-files` | `vixi/backend/__init__.py`, `vixi/backend/home.py` | The launcher and `hermes_bootstrap` import `vixi.backend.home`, so `hermes update` must compile it before moving the checkout |
 | `agent/i18n.py` | `_load_bundled` returns `rebrand_catalog(...)` | Every bundled locale catalog (gateway replies, CLI, tips, TUI catalogs), all languages |
 | `agent/prompt_builder.py` | Module end: `DEFAULT_AGENT_IDENTITY = vixi_identity(...)`; `rebrand_names` on help guidance, steer note, platform hints, `hud_surface_note`, `build_environment_hints` | "You are Vixi, built by Vixi AI", spec kept verbatim; docs at tavix.dev |
 | `agent/system_prompt.py` | Module end: `rebrand_names` on `_active_profile_line` | "Active Vixi profile" |
