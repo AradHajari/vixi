@@ -259,6 +259,8 @@ export interface ResolvedPortalAgentAvatar {
   inverted: boolean
   image: null | string
   mask: PortalAgentSwatch
+  /** The default agent wearing its built-in avatar (nothing chosen or uploaded). */
+  builtInDefault?: boolean
 }
 
 /** Resolve one agent's stored appearance. Local/unscoped agents read the bare key; remote
@@ -314,5 +316,8 @@ export function resolvePortalAgentAvatar(
       : (stored?.color ?? (isRemote ? resolveProfileColor(key, {}) : (profileColors[key] ?? resolveProfileColor(key, profileColors))))
   const mask = portalAgentSwatch(resolvedColor)
 
-  return { image, index, inverted, mask }
+  const builtInDefault =
+    !image && overrides?.index === undefined && !parsedShape && stored?.index === undefined && (key === 'default' || key === 'hermes')
+
+  return { builtInDefault, image, index, inverted, mask }
 }

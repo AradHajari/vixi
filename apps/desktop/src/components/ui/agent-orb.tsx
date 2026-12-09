@@ -76,6 +76,7 @@ export function AgentOrb({
       aria-hidden
       className={cn('portal-agent-orb', className)}
       data-avatar-index={resolved.image ? undefined : resolved.index}
+      data-built-in-default={resolved.builtInDefault ? 'true' : undefined}
       data-inverted={resolved.inverted && !resolved.image ? 'true' : undefined}
       data-mask={resolved.mask.id}
       data-slot="agent-orb"
