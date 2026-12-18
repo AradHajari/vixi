@@ -77,6 +77,12 @@ export async function bundleElectronMain({ source, out, stamp, dev = false }) {
       }
     }
   }
+  const callbackFonts = ['Oswald', 'Mona Sans'].map(family => {
+    const file = join(source, 'apps/desktop/src/fonts', `${family.replace(' ', '')}.ttf`)
+    const data = readFileSync(file).toString('base64')
+    return `@font-face { font-family: "${family}"; font-weight: 100 900; src: url(data:font/ttf;base64,${data}); }`
+  }).join('\n')
+  define.__HERMES_CALLBACK_FONTS__ = JSON.stringify(callbackFonts)
   // Vixi brand layer (vixi/UPSTREAM-EDITS.md): the same copy rules as the renderer, from this script's checkout
   // (as scripts/build/tui.mjs does), so a build of a sandbox source tree brands too.
   const { vixiBrandEsbuild } = await import(new URL('../../../vixi/desktop/vite-plugin.mjs', import.meta.url).href)

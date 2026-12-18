@@ -25,6 +25,7 @@ export const OVERRIDES = new Map([
     [`src/assets/artwork-${name}-thumb.avif`, `art/artwork-${name}-thumb.webp`]
   ]),
   ['src/assets/catalog-wing-retro.svg', 'art/catalog-wing-retro.svg'],
+  ['src/assets/wing-engraved.png', 'art/wing-engraved.webp'],
   ...['cloud', 'local', 'remote', 'ssh'].map(kind => [`src/assets/gateway-mode-${kind}.avif`, `art/gateway-mode-${kind}.webp`]),
   ...['stream', 'tide', 'veil'].flatMap(kind => ['dark', 'light'].map(mode =>
     [`src/assets/page-hero-${kind}-${mode}.avif`, `art/page-hero-${kind}-${mode}.webp`])),

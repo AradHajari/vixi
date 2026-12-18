@@ -44,7 +44,7 @@ METRIC_FIX = {
 }
 
 # Vixi (vixi/UPSTREAM-EDITS.md): vixi/website is the vendored tavix.dev site monorepo, not agent code.
-PY_EXCLUDE = ("website/*", "vixi/website/*", "*/node_modules/*", "node_modules/*")
+PY_EXCLUDE = ("apps/docs/*", "vixi/website/*", "*/node_modules/*", "node_modules/*")
 TS_EXCLUDE = PY_EXCLUDE + ("*.d.ts", "*/dist/*", "*/build/*", "*/generated/*", "*.generated.ts")
 TESTS = ("tests/*", "*/tests/*", "tests-js/*", "*/conftest.py")
 # One-shot processes that serve a single profile (CI/release scripts, skill scripts run as a

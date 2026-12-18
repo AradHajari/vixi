@@ -43,4 +43,6 @@ export interface NotificationSettingsTranslations {
   completionSoundTitle: string
   completionSoundDesc: string
   completionSoundPreview: string
+  completionSoundVolumeTitle: string
+  completionSoundVolumeDesc: string
 }

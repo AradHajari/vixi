@@ -28,8 +28,8 @@ const connected: RelayStatus = {
   state: 'connected'
 }
 
-function deviceState(mode: 'always' | 'ask' | 'off') {
-  return { descriptor: { device_id: 'thisdevice01', os: 'macos' }, mode } as unknown as NonNullable<
+function deviceState() {
+  return { agents: {}, descriptor: { device_id: 'thisdevice01', os: 'macos' } } as unknown as NonNullable<
     ReturnType<typeof $userDevice.get>
   >
 }
@@ -97,11 +97,11 @@ describe('sharing this computer', () => {
   })
 
   it("names the paired-computer setting's mode for commands, files and the screen", async () => {
-    $userDevice.set(deviceState('always'))
+    $userDevice.set(deviceState())
     renderApp()
 
     const row = await screen.findByText(/Execution on this computer/)
-    expect(row.textContent).toContain('now Always allow')
+    expect(row.textContent).toContain('now on')
     expect(screen.queryByRole('switch', { name: 'This computer' })).toBeNull()
     $userDevice.set(null)
   })

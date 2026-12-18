@@ -38,7 +38,7 @@ _NON_MIRROR_DIRS = {
     "ci", "conformance", "dashboard", "desktop", "docker", "e2e", "evals",
     "fakes", "fixtures", "install", "integration", "manual",
     "monitoring", "perf_guards", "scripts", "secret_sources",
-    "security", "skills", "verify", "website", "computer_use",
+    "security", "skills", "verify", "docs_site", "computer_use",
 }
 # Vixi (vixi/UPSTREAM-EDITS.md): the Vixi suites are tests/vixi_* (a tests/vixi package would shadow the
 # vixi namespace package for tests that put tests/ first on sys.path).

@@ -21,7 +21,7 @@ from hermes_cli._parser import HermesArgumentParser
 #: say the same.
 DASHBOARD_DEPRECATION = (
     "`hermes dashboard` is deprecated: the gateway's Webapp (`hermes webapp`) and Hermes Desktop replace it. "
-    "See what a move would do with `hermes gateway migrate --backends --apply --dry-run`.")
+    "See what a move would do with `hermes gateway migrate --backends`.")
 SERVE_DEPRECATION = (
     "`hermes serve` is deprecated as a way to host chats: the gateway is the supported backend for Hermes "
     "Desktop, the Webapp and the mobile apps.")

@@ -1,7 +1,7 @@
 """The MCP OAuth client-id metadata document (CIMD) MCP servers fetch to identify the client is Vixi's.
 
 The agent presents ``https://tavix.dev/oauth/client-metadata.json`` (served from vixi/site/public); the document
-is upstream's (website/static/oauth/client-metadata.json) with only the name and URLs changed.
+is upstream's (apps/docs/public/oauth/client-metadata.json) with only the name and URLs changed.
 """
 
 from __future__ import annotations
@@ -13,7 +13,7 @@ from tools.mcp.auth import flows
 
 ROOT = Path(__file__).resolve().parents[2]
 VIXI_DOC = ROOT / "vixi/site/public/oauth/client-metadata.json"
-UPSTREAM_DOC = ROOT / "website/static/oauth/client-metadata.json"
+UPSTREAM_DOC = ROOT / "apps/docs/public/oauth/client-metadata.json"
 IDENTITY = {
     "client_id": "https://tavix.dev/oauth/client-metadata.json",
     "client_name": "Vixi",

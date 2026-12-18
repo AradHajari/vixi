@@ -13,15 +13,16 @@ import threading
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Awaitable, Callable
+from typing import Awaitable, Callable, Sequence
 
 from agent.file_safety import HOME_CREDENTIAL_DIRS, deny_key, deny_path_under
 from agent.model_metadata import CHARS_PER_TOKEN, estimate_tokens_rough
+from utils.path_containment import is_within
 from hermes_cli._subprocess_compat import (
     FILTER_DISCOVERY_FAILED,
     IS_WINDOWS,
     harden_git_argv,
-    noninteractive_repo_git_env,
+    workspace_git,
     windows_hide_flags,
 )
 from hermes_cli.sqlite_safe_read import LiveConnectionError, offline_file_access
@@ -113,6 +114,13 @@ REFERENCE_PATTERN = re.compile(
 _PLUGIN_REFERENCE_PATTERN = re.compile(
     rf"(?<![\w/])@(?P<kind>[a-zA-Z][a-zA-Z0-9_-]*):(?P<value>{_QUOTED_REFERENCE_VALUE}(?::\d+(?:-\d+)?)?|\S+)"
 )
+# Where any of the above could start, whichever plugins are loaded: the ``@`` of ``@diff``/``@staged`` or of an
+# ``@kind:`` with a value to come (non-space, or the end of a fragment: ``@file:`` ending a name). It matches
+# only up to the ``:``, so a reference inside another's value (``@file:@diff``) is found as well and every
+# character is scanned once; ``inert_references`` finds where each reference ends.
+_REFERENCE_START = re.compile(r"(?<![\w/])@(?:(?:diff|staged)(?![\w-])|[A-Za-z][\w-]*:(?=\S|$)|(?:diff|staged)\b)")
+_REFERENCE_QUOTED_VALUE = re.compile(rf"{_QUOTED_REFERENCE_VALUE}(?::\d+(?:-\d+)?)?")
+_WHITESPACE = re.compile(r"\s")
 # ``@file:`` value: quoted path or bare path, each with an optional ``:start[-end]`` range.
 _FILE_VALUE_PATTERN = re.compile(
     r'^(?:(?P<quote>`|"|\')(?P<qpath>.+?)(?P=quote)|(?P<path>.+?))(?::(?P<start>\d+)(?:-(?P<end>\d+))?)?$'
@@ -177,6 +185,61 @@ def format_reference_value(value: str) -> str:
         if quote not in value:
             return f"{quote}{value}{quote}"
     return value
+
+
+def inert_references(text: str, within: Sequence[tuple[int, int]] | None = None) -> str:
+    """``text`` with the ``@`` of every context reference made fullwidth (U+FF20): the agent still reads
+    the words, nothing expands. For text an adapter adds to the sender's message that the sender did
+    not write (a link preview, a contact card, a member's display name). ``within`` limits it to the
+    references touching those ``(start, end)`` spans: text spliced into the sender's own words, where
+    a reference can start before the splice or end after it.
+
+    Linear in ``len(text)`` plus the spans: adapters run it on the event loop over text that can hold
+    an inlined 100 KB file, where a run like ``@a:@a:…`` nests a reference start every few characters."""
+    starts = _REFERENCE_START.finditer(text)
+    if within is None:
+        hits = [match.start() for match in starts]
+    else:
+        hits = list(_starts_touching(text, starts, within))
+    if not hits:
+        return text
+    chars = list(text)
+    for start in hits:
+        chars[start] = "\uff20"
+    return "".join(chars)
+
+
+def _starts_touching(text: str, starts, within: Sequence[tuple[int, int]]):
+    """The positions of the references in ``starts`` (in text order) that overlap a ``within`` span.
+    Spans are merged and walked once; a bare value's end (its run of non-space) is found once per run."""
+    spans: list[list[int]] = []
+    for span_start, span_end in sorted(span for span in within if span[0] < span[1]):
+        if spans and span_start < spans[-1][1]:
+            spans[-1][1] = max(spans[-1][1], span_end)
+        else:
+            spans.append([span_start, span_end])
+    index, run_end = 0, -1
+    for match in starts:
+        start = match.start()
+        while index < len(spans) and spans[index][1] <= start:
+            index += 1
+        if index == len(spans):
+            return
+        if spans[index][0] <= start:  # starts inside a span
+            yield start
+            continue
+        value = match.end()
+        if text[value - 1] != ":" or value == len(text) or text[value].isspace():
+            end = value  # @diff/@staged, or a value still to come
+        elif quoted := _REFERENCE_QUOTED_VALUE.match(text, value):
+            end = quoted.end()
+        else:
+            if value >= run_end:
+                gap = _WHITESPACE.search(text, value)
+                run_end = gap.start() if gap else len(text)
+            end = run_end
+        if spans[index][0] < end:
+            yield start
 
 
 def parse_context_references(message: str, *, plugins: bool = True) -> list[ContextReference]:
@@ -484,14 +547,15 @@ def _expand_git_reference(ref: ContextReference, cwd: Path, args: list[str], lab
         return f"{ref.raw}: git is not available", None
     # The repository's named clean/smudge/process filters run during `diff` on a stat-dirty file:
     # their commands are emptied, and git is not spawned when they cannot be discovered.
-    env = noninteractive_repo_git_env(cwd)
-    if env is None:
+    guarded = workspace_git(cwd)
+    if guarded is None:
         return f"{ref.raw}: {FILTER_DISCOVERY_FAILED}", None
+    git, env = guarded
     try:
         if own_home is not None:
-            _ensure_git_repo_outside_other_profiles(cwd, env, Path(own_home))
+            _ensure_git_repo_outside_other_profiles(cwd, git, env, Path(own_home))
         # Repo-supplied config/attributes must never execute code (GHSA-7x36-8jrh-v4pw).
-        result = _run_quiet(["git", *harden_git_argv(args)], cwd, 30, env=env)
+        result = _run_quiet([git, *harden_git_argv(args)], cwd, 30, env=env)
     except subprocess.TimeoutExpired:
         return f"{ref.raw}: git command timed out (30s)", None
     if result.returncode != 0:
@@ -524,14 +588,6 @@ async def _default_url_fetcher(url: str) -> str:
     return content
 
 
-def _is_under(path: Path, root: Path) -> bool:
-    try:
-        path.relative_to(root)
-    except ValueError:
-        return False
-    return True
-
-
 # Desktop persists a large plain-text paste as a `.txt` under this Hermes-managed
 # directory (apps/desktop/electron/composer-paste.ts) and attaches it as `@file:`.
 # The chat's cwd is rarely an ancestor of it, so it is the one anchored root the
@@ -559,7 +615,7 @@ def _agent_staged_path(path: Path) -> bool:
     """
     try:
         from terminal_backends.credential_files import get_cache_directory_mounts
-        return any(_is_under(path, Path(entry["host_path"]).expanduser().resolve())
+        return any(is_within(path, Path(entry["host_path"]).expanduser().resolve())
                    for entry in get_cache_directory_mounts())
     except Exception:
         return False
@@ -572,8 +628,8 @@ def _resolve_path(cwd: Path, target: str, *, allowed_root: Path | None = None) -
     resolved = (cwd / Path(os.path.expanduser(target))).resolve()  # `/` keeps an absolute target as-is
     if (
         allowed_root is not None
-        and not _is_under(resolved, allowed_root)
-        and not any(_is_under(resolved, root) for root in _composer_paste_roots())
+        and not is_within(resolved, allowed_root)
+        and not any(is_within(resolved, root) for root in _composer_paste_roots())
         and not _agent_staged_path(resolved)
     ):
         raise ValueError("path is outside the allowed workspace")
@@ -625,12 +681,12 @@ def _ensure_own_profile_path(path: Path, own_home: Path) -> None:
         raise ValueError("path belongs to another Hermes profile and cannot be attached")
 
 
-def _ensure_git_repo_outside_other_profiles(cwd: Path, env: dict, own_home: Path) -> None:
+def _ensure_git_repo_outside_other_profiles(cwd: Path, git: str, env: dict, own_home: Path) -> None:
     """Refuse git output from a repository that holds another profile's home (a dotfiles repo
     tracking ``~/.hermes``, a linked worktree of one, a sibling's own repo): its diffs and commits
     would carry that profile's files. A bare repository or git dir has no work tree to judge."""
     def rev_parse(flag: str) -> Path | None:
-        result = _run_quiet(["git", *harden_git_argv(["rev-parse", flag])], cwd, 30, env=env)
+        result = _run_quiet([git, *harden_git_argv(["rev-parse", flag])], cwd, 30, env=env)
         return (cwd / result.stdout.strip()).resolve() if result.returncode == 0 else None
     common = rev_parse("--git-common-dir")
     if common is None:

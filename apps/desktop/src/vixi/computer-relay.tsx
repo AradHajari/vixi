@@ -8,6 +8,7 @@
 //   this computer, shows what it last did, and has the Stop button (the kill switch). Its status poll is
 //   also the relay's heartbeat: when no window has read it for two minutes (the app was closed or hung),
 //   the backend stops sharing on its own.
+import { agentUserDeviceMode } from '@hermes/shared'
 import { useStore } from '@nanostores/react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useMemo, useState } from 'react'
@@ -181,7 +182,7 @@ export function ComputerShareCard({ agentReady }: { agentReady: boolean }) {
   const setData = (next: RelayStatus) => queryClient.setQueryData(RELAY_QUERY_KEY, next)
   const { t } = useI18n()
   const device = useStore($userDevice)
-  const deviceMode = device ? t.settings.gateway.userDevice.modes[device.mode] : null
+  const deviceMode = device ? (agentUserDeviceMode(device, { connectionId: null, profile: null }) === 'on' ? t.common.on : t.common.off).toLowerCase() : null
 
   useEffect(() => {
     void loadUserDevice()

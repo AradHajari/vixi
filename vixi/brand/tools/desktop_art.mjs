@@ -32,7 +32,7 @@ const { chromium } = createRequire(path.join(repo, 'apps/desktop/package.json'))
 // [file, width, height, painter, options]. Sizes and alpha follow the upstream file each one replaces.
 const JOBS = [
   ...['ascend', 'cathedral', 'forest', 'angel', 'sword', 'throne', 'lattice', 'karborn'].flatMap(name => {
-    const size = { ascend: [1469, 1122], angel: [1740, 1107], karborn: [1338, 986] }[name] ?? [1600, 1600]
+    const size = { ascend: [2200, 1680], angel: [2400, 1527], karborn: [2048, 1509] }[name] ?? [2048, 2048]
     const thumb = [Math.round((size[0] / size[1]) * 400), 400]
     return [
       [`artwork-${name}.webp`, ...size, 'artwork', { name }],
@@ -43,15 +43,18 @@ const JOBS = [
   ['artwork-wing-thumb.webp', 400, 400, 'markWatermark', { color: 'iris', alpha: 1 }],
   ['artwork-wing-ghost.webp', 1600, 1600, 'markWatermark', { color: 'white', alpha: 0.55 }],
   ['artwork-wing-ghost-thumb.webp', 400, 400, 'markWatermark', { color: 'white', alpha: 0.55 }],
-  ['page-hero-tide-dark.webp', 1536, 804, 'hero', { kind: 'tide', mode: 'dark' }],
+  ['page-hero-tide-dark.webp', 1920, 1005, 'hero', { kind: 'tide', mode: 'dark' }],
   ['page-hero-tide-light.webp', 1024, 536, 'hero', { kind: 'tide', mode: 'light' }],
-  ['page-hero-stream-dark.webp', 1290, 492, 'hero', { kind: 'stream', mode: 'dark' }],
+  ['page-hero-stream-dark.webp', 1920, 732, 'hero', { kind: 'stream', mode: 'dark' }],
   ['page-hero-stream-light.webp', 1290, 492, 'hero', { kind: 'stream', mode: 'light' }],
-  ['page-hero-veil-dark.webp', 1290, 720, 'hero', { kind: 'veil', mode: 'dark' }],
+  ['page-hero-veil-dark.webp', 1920, 1072, 'hero', { kind: 'veil', mode: 'dark' }],
   ['page-hero-veil-light.webp', 1290, 720, 'hero', { kind: 'veil', mode: 'light' }],
-  ...['local', 'remote', 'cloud', 'ssh'].map(kind => [`gateway-mode-${kind}.webp`, 279, 194, 'gatewayMode', { kind }]),
+  ...['local', 'remote', 'cloud'].map(kind => [`gateway-mode-${kind}.webp`, 558, 388, 'gatewayMode', { kind }]),
+  ['gateway-mode-ssh.webp', 279, 194, 'gatewayMode', { kind: 'ssh' }],
+  // The boot screen's animated wing: the mark, white on clear, as upstream's engraving is.
+  ['wing-engraved.webp', 1440, 779, 'markWatermark', { color: 'white', alpha: 1 }],
   ['account-portrait.webp', 480, 268, 'accountPortrait', {}],
-  ['settings-agent-lattice.webp', 582, 582, 'latticeOrb', {}],
+  ['settings-agent-lattice.webp', 960, 960, 'latticeOrb', {}],
   ['sidebar-agent-crt.webp', 612, 1329, 'scanlines', {}],
   ['filler-bg0.jpg', 1444, 1444, 'filler', {}],
   ['agent-avatars-sheet.webp', 2560, 2560, 'avatarSheet', {}],
