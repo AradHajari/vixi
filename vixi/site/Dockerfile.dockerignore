@@ -4,8 +4,7 @@
 !vixi/brand
 !vixi/desktop/brand-transform.mjs
 !vixi/desktop/services.ts
-!website/docs
-!website/docusaurus.config.ts
+!apps/docs/content/en
 !scripts/install.sh
 !scripts/install.ps1
 !scripts/install.cmd

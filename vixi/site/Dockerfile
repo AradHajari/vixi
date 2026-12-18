@@ -1,7 +1,7 @@
 # The Vixi AI marketing site: a static export served by nginx.
 #   docker build -f vixi/site/Dockerfile -t vixi-site .      (context = the repo root: the build reads vixi/brand,
 #                                                              the brand transform in vixi/desktop, upstream's docs in
-#                                                              website/docs and the CLI installers in scripts/)
+#                                                              apps/docs/content/en and the CLI installers in scripts/)
 #   docker run --rm -p 8080:8080 vixi-site
 FROM node:22-alpine AS build
 WORKDIR /src/vixi/site
@@ -9,8 +9,7 @@ COPY vixi/site/package.json vixi/site/package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY vixi/brand /src/vixi/brand
 COPY vixi/desktop/brand-transform.mjs vixi/desktop/services.ts /src/vixi/desktop/
-COPY website/docs /src/website/docs
-COPY website/docusaurus.config.ts /src/website/
+COPY apps/docs/content/en /src/apps/docs/content/en
 COPY scripts/install.sh scripts/install.ps1 scripts/install.cmd /src/scripts/
 COPY vixi/site ./
 ENV NEXT_TELEMETRY_DISABLED=1

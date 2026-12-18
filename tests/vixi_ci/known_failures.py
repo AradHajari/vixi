@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import pytest
 
-UPSTREAM_BASE = "c3b68572a62ba8173ea554d791de0bf8dbbd3735"
+UPSTREAM_BASE = "364f6582025d4c9c85690e1030924699f175b02d"
 
 KNOWN_UPSTREAM_FAILURES: dict[str, tuple[str, str]] = {}
 

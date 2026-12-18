@@ -164,7 +164,7 @@ export async function siteRoutes() {
   for (const f of INSTALLERS) routes.add(`/${f}`)
   routes.add('/docs/llms.txt')
   routes.add('/docs/search-index.json')
-  // Reference docs (app/docs/[...slug], rendered from website/docs).
+  // Reference docs (app/docs/[...slug], rendered from apps/docs/content/en).
   const { listReferenceRoutes } = await import(pathToFileURL(path.join(SITE, 'scripts/reference-docs.mjs')).href)
   for (const r of listReferenceRoutes()) routes.add(r)
   return routes

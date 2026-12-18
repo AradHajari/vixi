@@ -54,7 +54,7 @@ export const FORBIDDEN_OUTPUT = /(?:^|\/)[^/]*nous[^/]*$/i
 /** public/ files or folders left out of the build: upstream's pixel Hermes sprite, loaded by nothing. */
 export const DROPPED = ['public/hermes-frames', 'public/hermes-sprite.png']
 
-/** Upstream path → git blob id of upstream's own bytes (merge-base c3b68572a6), now Vixi art in place. */
+/** Upstream path → git blob id of upstream's own bytes (verified at merge-base 364f658202), now Vixi art in place. */
 export const REPLACED = new Map([
   ['public/apple-touch-icon.png', '16437b7940a7a2875d86f2789aa038004f86601a'],
   ['public/hermes.png', '83a8969d6cfb6201782037309cc4fbcfcac65f0b'],

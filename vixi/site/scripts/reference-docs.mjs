@@ -24,7 +24,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const here = import.meta.dirname;
 export const SITE_DIR = path.resolve(here, "..");
 export const REPO_ROOT = path.resolve(SITE_DIR, "../..");
-export const UPSTREAM_DOCS = path.join(REPO_ROOT, "website/docs");
+export const UPSTREAM_DOCS = path.join(REPO_ROOT, "apps/docs/content/en");
 const DOCUSAURUS_CONFIG = path.join(REPO_ROOT, "website/docusaurus.config.ts");
 const OUT_DIR = path.join(SITE_DIR, ".generated");
 const LLMS_TXT = path.join(SITE_DIR, "public/docs/llms.txt");

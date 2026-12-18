@@ -25,7 +25,7 @@ Every link the apps, CLI, agent and installers ship to `tavix.dev` must be a sit
 | Path | What |
 |---|---|
 | `/docs`, `/docs/<guide>` | The site's own guides (`getting-started`, `desktop`, `mobile`, `cloud`, `self-host`, `privacy-security`) |
-| `/docs/<upstream path>` | Reference docs rendered from `website/docs` (every path upstream's docs had, e.g. `/docs/user-guide/messaging/telegram`); `/docs/llms.txt` |
+| `/docs/<upstream path>` | Reference docs rendered from `apps/docs/content/en` (every path upstream's docs had, e.g. `/docs/user-guide/messaging/telegram`); `/docs/llms.txt` |
 | `/install.sh`, `/install.ps1`, `/install.cmd` | The Vixi CLI installers (upstream's, repointed at the Vixi repository) |
 | `/status`, `/privacy`, `/terms`, `/support` | Status, legal, support |
 | `/downloads`, `/download/{mac,windows,linux,ios,android}` | Downloads (direct asset links need the release version: `Vixi-<version>-mac-arm64.dmg`, `Vixi-<version>-linux-{x86_64,arm64}.AppImage`) |
