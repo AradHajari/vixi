@@ -21,9 +21,10 @@ logger = logging.getLogger(__name__)
 
 DEFAULT_PROVIDER = "vixi_scoped"
 MARKER = Path("vixi") / "memory-default.json"
-#: Upstream's tests run with upstream's default (tests/conftest.py ``_upstream_nous_defaults`` sets this False,
-#: and :data:`ENABLED_ENV` to ``0`` for the processes those tests start).
-ENABLED = True
+#: Disabled by default so new homes use stock Hermes built-in memory (MEMORY.md/USER.md).
+#: Scoped memory remains available opt-in via ``memory.provider: vixi_scoped`` in config.yaml.
+#: ``hermes_cli/config.py`` no longer hooks :func:`with_home_default`; this module stays for reference/tests.
+ENABLED = False
 ENABLED_ENV = "VIXI_SCOPED_MEMORY_DEFAULT"
 
 

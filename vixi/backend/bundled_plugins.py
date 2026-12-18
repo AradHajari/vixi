@@ -20,7 +20,7 @@ from pathlib import Path
 
 
 #: Manifest names active without a ``plugins.enabled`` entry. Everything else is off by default.
-DEFAULT_ON: frozenset[str] = frozenset({"vixi-planner"})
+DEFAULT_ON: frozenset[str] = frozenset()
 #: Replaces :data:`DEFAULT_ON` when set: comma-separated manifest names, empty for none. Upstream's own
 #: tests run with it empty (``_upstream_nous_defaults`` in tests/conftest.py), and the processes they start inherit it.
 DEFAULT_ON_ENV = "VIXI_DEFAULT_ON_PLUGINS"

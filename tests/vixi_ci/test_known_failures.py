@@ -43,7 +43,8 @@ def test_vixi_tests_keep_vixi_defaults():
     assert os.environ.get(bundled_plugins.DEFAULT_ON_ENV) is None
     assert os.environ.get(memory_default.ENABLED_ENV) is None
     assert bundled_plugins.default_on_names() == bundled_plugins.DEFAULT_ON
-    assert memory_default.enabled()
+    assert bundled_plugins.DEFAULT_ON == frozenset()
+    assert not memory_default.enabled()
 
 
 def test_the_override_replaces_the_default_on_set(monkeypatch):

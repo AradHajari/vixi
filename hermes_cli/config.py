@@ -1,4 +1,3 @@
-# health: allow FILE_LINES -- Vixi: one import for the per-home memory default hook (vixi/backend/memory_default.py; vixi/UPSTREAM-EDITS.md)
 """Configuration management for Hermes Agent: config.yaml / .env loading, saving,
 validation, migration, and the ``hermes config`` command."""
 
@@ -562,7 +561,6 @@ def ensure_hermes_home():
 # ---- Config loading/saving ----
 
 from hermes_cli.config_defaults import DEFAULT_CONFIG, OPTIONAL_ENV_VARS
-from vixi.backend.memory_default import with_home_default as _vixi_memory_defaults  # vixi/UPSTREAM-EDITS.md
 from hermes_cli import config_provider_env as _config_provider_env
 from hermes_cli.config_provider_env import core_declared_env_names
 from hermes_cli.config_model_section import _normalize_root_model_keys  # re-exported: frozen compat name
@@ -1988,7 +1986,7 @@ def _load_config_impl(
         user_sig, cache_sig = _load_config_cache_sig(target_path, ignore_user=ignored)
         if (hit := _usable_load_hit(path_key, cache_sig, fail_closed)) is not None:
             return copy.deepcopy(hit) if want_deepcopy else hit
-        config, user_config = copy.deepcopy(_vixi_memory_defaults(DEFAULT_CONFIG, target_path.parent)), {}  # Vixi: home's memory default
+        config, user_config = copy.deepcopy(DEFAULT_CONFIG), {}
         if user_sig is not None:
             try:
                 config, user_config = _merge_user_config_into(target_path, path_key, config, write_backup)
@@ -2118,7 +2116,7 @@ def save_config(
 
             if strip_defaults:
                 effective_preserve_keys = _explicit_config_paths(_raw_for_paths) | set(preserve_keys or ())
-                normalized = _strip_default_values(normalized, _vixi_memory_defaults(DEFAULT_CONFIG, config_path.parent), preserve_keys=effective_preserve_keys)  # Vixi
+                normalized = _strip_default_values(normalized, DEFAULT_CONFIG, preserve_keys=effective_preserve_keys)
 
             _refuse_empty_read_overwrite(config_path, source_config, canonical_raw, normalized)
             note_first_stamp(config_path.parent, _raw_for_paths, normalized, preserve_keys=preserve_keys)
