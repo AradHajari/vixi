@@ -52,15 +52,20 @@ def _probe(home: Path) -> dict:
     return json.loads(out.stdout.strip().splitlines()[-1])
 
 
-def test_ships_bundled_and_on_in_a_fresh_home(tmp_path):
-    """Nothing installed or enabled: the plugin loads from vixi/plugins/bundled, its pages' API is
-    mounted, and `vixi plugins list` calls it enabled."""
-    result = _probe(_home(tmp_path / "fresh"))
-    assert all(result["tools"].values()), result
-    assert "vixi-planner:morning-brief" in result["blueprints"]
-    assert result["source"] == "bundled" and Path(result["path"]).resolve() == PLUGIN_DIR.resolve()
-    assert result["dashboard"] == ["vixi-planner"] and result["status"] == "enabled"
+def test_ships_bundled_and_off_until_enabled(tmp_path):
+    """Nothing installed or enabled: the plugin ships from vixi/plugins/bundled, stays off by
+    default (`not enabled`), and turns on cleanly when added to `plugins.enabled`."""
+    fresh = _probe(_home(tmp_path / "fresh"))
+    assert not any(fresh["tools"].values()), fresh
+    assert "vixi-planner:morning-brief" not in fresh["blueprints"]
+    assert fresh["source"] == "bundled" and Path(fresh["path"]).resolve() == PLUGIN_DIR.resolve()
+    assert fresh["dashboard"] == ["vixi-planner"] and fresh["status"] == "not enabled"
     assert not (tmp_path / "fresh" / "plugins" / "vixi-planner").exists()  # not copied into the home
+
+    enabled = _probe(_home(tmp_path / "enabled", "plugins:\n  enabled:\n    - vixi-planner\n"))
+    assert all(enabled["tools"].values()), enabled
+    assert "vixi-planner:morning-brief" in enabled["blueprints"]
+    assert enabled["status"] == "enabled"
 
 
 def test_disable_turns_it_off(tmp_path):
@@ -79,9 +84,9 @@ def api(make_planner, http):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     FakeGoogle(http)
-    planner_pkg = sys.modules["vixi_planner_dashboard_pkg.planner"]
-    connectors_pkg = sys.modules["vixi_planner_dashboard_pkg.connectors"]
-    tools_pkg = sys.modules["vixi_planner_dashboard_pkg.tools"]
+    planner_pkg = module._planner_mod
+    connectors_pkg = module._connectors_mod
+    tools_pkg = module._tools_mod
     template = make_planner()
     planner = planner_pkg.Planner(connectors=connectors_pkg.Connectors([StaticSource("google-calendar")], http),
                                   db_path=Path(str(template._db_path)).with_name("api.db"), tz=template.tz,
@@ -118,3 +123,14 @@ def test_pages_api_round_trip(api):
     assert bad.status_code == 400 and "title" in bad.json()["detail"]
     off = api.post(f"{base}/tasks/sync")
     assert off.status_code == 400 and "sync is off" in off.json()["detail"]
+
+
+def test_dashboard_api_reuses_loaded_plugin_package(plugin):
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("vixi_planner_reuse_api", PLUGIN_DIR / "dashboard" / "plugin_api.py")
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    assert module._pkg is plugin
+    assert "vixi_planner_dashboard_pkg" not in sys.modules

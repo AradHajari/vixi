@@ -8,6 +8,7 @@ clicks, so they do not go through the agent's approval gate.
 
 from __future__ import annotations
 
+import importlib
 import importlib.util
 import sys
 from pathlib import Path
@@ -20,10 +21,27 @@ _PKG_NAME = "vixi_planner_dashboard_pkg"
 
 
 def _package() -> Any:
+    init_file = (_PKG_DIR / "__init__.py").resolve()
+    # Reuse the copy PluginManager already loaded (preferring hermes_plugins.*) so module-level
+    # registries like connectors.register_source() stay shared instead of split across sys.modules.
+    fallback = None
+    for name, existing in list(sys.modules.items()):
+        existing_file = getattr(existing, "__file__", None)
+        if not existing_file:
+            continue
+        try:
+            if Path(existing_file).resolve() == init_file:
+                if name.startswith("hermes_plugins."):
+                    return existing
+                fallback = fallback or existing
+        except OSError:
+            continue
+    if fallback is not None:
+        return fallback
     mod = sys.modules.get(_PKG_NAME)
     if mod is not None:
         return mod
-    spec = importlib.util.spec_from_file_location(_PKG_NAME, _PKG_DIR / "__init__.py",
+    spec = importlib.util.spec_from_file_location(_PKG_NAME, init_file,
                                                   submodule_search_locations=[str(_PKG_DIR)])
     if spec is None or spec.loader is None:
         raise ImportError("vixi-planner package not found")
@@ -38,9 +56,9 @@ def _package() -> Any:
 
 
 _pkg = _package()
-_planner_mod = sys.modules[f"{_PKG_NAME}.planner"]
-_tools_mod = sys.modules[f"{_PKG_NAME}.tools"]
-_connectors_mod = sys.modules[f"{_PKG_NAME}.connectors"]
+_planner_mod = importlib.import_module(f"{_pkg.__name__}.planner")
+_tools_mod = importlib.import_module(f"{_pkg.__name__}.tools")
+_connectors_mod = importlib.import_module(f"{_pkg.__name__}.connectors")
 
 router = APIRouter()
 _tools_override: Optional[Any] = None
@@ -76,10 +94,10 @@ def status() -> dict[str, Any]:
         from_tasks = p.tasks().counts()
         reminders: dict[str, Any] = {"enabled": bool(p.setting("task_reminders", True))}
         try:
-            job = sys.modules[f"{_PKG_NAME}.tasks.reminders"].find_job()
+            job = importlib.import_module(f"{_pkg.__name__}.tasks.reminders").find_job()
             reminders["routine"] = {"id": job["id"], "enabled": job.get("enabled", True),
                                     "deliver": job.get("deliver")} if job else None
-        except (KeyError, OSError, ValueError):  # reminders module not loaded, or the cron store unreadable
+        except (ImportError, KeyError, OSError, ValueError):  # reminders module unavailable, or cron store unreadable
             reminders["routine"] = None
         return {"timezone": getattr(p.tz, "key", ""), "calendar": {"connected": cal.connected()},
                 "tasks": {"counts": from_tasks, "sync": p.setting("task_sync", "none"), "reminders": reminders}}

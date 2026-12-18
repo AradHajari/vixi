@@ -294,14 +294,18 @@ def without_nous_help(build_debug_parser: Callable[..., None]) -> Callable[..., 
             at = next((i for i, line in enumerate(epilog) if "debug delete" in line), len(epilog))
             epilog.insert(at, "    hermes debug share --vixi       Upload full redacted logs to private Vixi storage")
         debug_parser.epilog = "\n".join(epilog)
-        sub_action = next(a for a in debug_parser._actions if isinstance(a, argparse._SubParsersAction))
+        sub_action = next((a for a in debug_parser._actions if isinstance(a, argparse._SubParsersAction)), None)
+        if sub_action is None:
+            return
         for choice in sub_action._choices_actions:
             if choice.dest == "share":
                 choice.help = (choice.help or "").replace("(full logs: --nous)", f"(full logs: {flag})")
-        share = sub_action.choices["share"]
+        share = sub_action.choices.get("share")
+        if share is None:
+            return
         for action in share._actions:
             if "--nous" in action.option_strings:
-                if m == "vixi":
+                if m == "vixi" and "--vixi" not in share._option_string_actions:
                     share.add_argument("--vixi", dest="nous", action="store_true", help=(
                         "Upload the debug bundle to private Vixi storage instead of a public paste service: tied "
                         "to your Vixi account, viewable only by Vixi staff, deleted after "
