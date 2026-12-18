@@ -1,21 +1,23 @@
 # Specialised features (P4): payments, Shopify, education, media
 
-Each feature is a Hermes plugin under `vixi/plugins/bundled/`, Vixi's bundled-plugin root
-(`vixi/backend/bundled_plugins.py`). They ship in every source-layout install (the desktop bundle,
-`install.sh`, the cloud agent image's `COPY . .`) and are **off** until turned on per profile, from
-the desktop app's Capabilities → Plugins screen or with `hermes plugins enable <name>`. None is in
-`DEFAULT_ON`. The payments ledger page is a renderer plugin compiled into the desktop and web app
-(`vixi/desktop/plugins/vixi-payments/plugin.js`, `defaultEnabled: false`), toggled in the same
-screen. The detailed docs, including "how to verify" and what was left out, are in each plugin's
-README.
+> **Parked (2026-12-18):** `vixi_payments`, `vixi_shopify`, `vixi_study`, `vixi_dlp`, and the
+> `vixi-payments` desktop page (`vixi/desktop/plugins/vixi-payments/`) have been parked on tag
+> `pre-simplify-2026-12-18` during simplification. Restore any plugin with:
+> `git checkout pre-simplify-2026-12-18 -- vixi/plugins/bundled/<name>`
+> (plus `vixi/desktop/plugins/vixi-payments` and `apps/desktop/src/vixi/payments-page.test.tsx` for payments).
 
-| Feature | Plugin | Built | Docs |
-|---|---|---|---|
-| Agent payments, flights | `vixi-payments` | Spending limits; an approval for every purchase; a card-fill and Stripe Link guard; a ledger (desktop Payments page with limit editing, and `/payments`); Duffel flight search and booking; test mode until live is enabled | `vixi/plugins/bundled/vixi_payments/README.md` |
-| Shopify store ops | `vixi-shopify` | Admin GraphQL reads (store, orders, products, inventory, customers, any query); approval-gated writes with risk labels; change log; throttle-aware retries | `vixi/plugins/bundled/vixi_shopify/README.md` |
-| Education | `vixi-study` | Canvas and Google Classroom (read-only, behind a token-provider interface); study plans with `.ics` export; exactly-graded quizzes; FSRS-5 flashcards (imports Memento); printable sheets | `vixi/plugins/bundled/vixi_study/README.md` |
-| Data-loss rules (Teams DLP) | `vixi-dlp` | Credentials, cards, IBANs, US SSNs, Canadian SINs, emails, phones and listed words: hidden from every model request (turn and auxiliary), stopped when typed, or approval-gated in tool calls; a log without the text; `/dlp` | `vixi/plugins/bundled/vixi_dlp/README.md` |
-| Media | none | Not built; see below | — |
+Each feature was a Hermes plugin under `vixi/plugins/bundled/`, Vixi's bundled-plugin root
+(`vixi/backend/bundled_plugins.py`), **off** by default. Only `vixi-planner` remains in-tree
+(also off by default, opt-in via `plugins.enabled`). The underlying public plugin APIs
+(`ctx.request_consent(..., high_risk=...)` and `aux_llm_request` middleware) remain in core.
+
+| Feature | Plugin | Status |
+|---|---|---|
+| Agent payments, flights | `vixi-payments` | Parked at `pre-simplify-2026-12-18` (spending limits, per-purchase approval, card-fill guard, ledger page, Duffel flights) |
+| Shopify store ops | `vixi-shopify` | Parked at `pre-simplify-2026-12-18` (Admin GraphQL reads, approval-gated writes, change log, throttle-aware retries) |
+| Education | `vixi-study` | Parked at `pre-simplify-2026-12-18` (Canvas/Google Classroom read-only, study plans, quizzes, FSRS-5 flashcards) |
+| Data-loss rules (Teams DLP) | `vixi-dlp` | Parked at `pre-simplify-2026-12-18` (redaction/blocking in turn, auxiliary, and tool requests; `/dlp`) |
+| Media | none | Not built; see below |
 
 ## Approvals
 
