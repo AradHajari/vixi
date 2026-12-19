@@ -261,6 +261,8 @@ export class Bridge {
       send(status, "application/json", JSON.stringify(body));
     if (req.method === "OPTIONS") return send(204, "text/plain", "");
     if (req.method === "POST" && url.pathname === RPC_PATH) return this.serveRpc(req, res);
+    if (req.method === "GET" && url.pathname === "/health")
+      return json(200, { ok: true, pid: process.pid, online: this.live.size > 0 });
     if (req.method === "POST" && url.pathname === PAIR_PATH) {
       let body: Record<string, unknown>;
       try {

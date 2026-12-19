@@ -6,6 +6,8 @@ import {
   writePairingDraft,
 } from "../src/shared/pairing";
 import type { Status } from "../src/shared/types";
+import { type SurfaceTab, createOfferSurface } from "../src/background/offer-surface";
+import { memoryKV } from "../src/background/store";
 import { Window } from "happy-dom";
 
 describe("parsePairingInput", () => {
@@ -95,5 +97,61 @@ describe("pair offer popup", () => {
     expect(root.querySelector("#pair-code")?.getAttribute("value")).toBe("CG9Q-4NCZ");
     window.happyDOM.abort();
     vi.unstubAllGlobals();
+  });
+});
+
+describe("offer surface", () => {
+  const url = (p: string) => `chrome-extension://vixi/${p}`;
+  const setup = (popupWorks: boolean, tabs: SurfaceTab[] = []) => {
+    const kv = memoryKV();
+    const calls = { popup: 0, windows: 0, focused: [] as number[], closed: [] as number[] };
+    const surface = createOfferSurface({
+      kv,
+      url,
+      openPopup: async () => {
+        calls.popup++;
+        if (!popupWorks) throw new Error("no active window");
+      },
+      queryTabs: async () => tabs,
+      openWindow: async (u) => {
+        calls.windows++;
+        const tab = { id: 100 + calls.windows, windowId: 9, url: u };
+        tabs.push(tab);
+        return tab;
+      },
+      focus: async (t) => void calls.focused.push(t.id!),
+      closeTab: async (id) => void calls.closed.push(id),
+    });
+    return { surface, calls, kv };
+  };
+
+  it("opens the toolbar popup once for a /pair page that keeps re-offering", async () => {
+    const { surface, calls } = setup(true);
+    await Promise.all([surface.show("s A"), surface.show("s A")]);
+    await surface.show("s A");
+    expect(calls).toMatchObject({ popup: 1, windows: 0 });
+    await surface.show("s B");
+    expect(calls.popup).toBe(2);
+  });
+
+  it("falls back to one popup window, reuses it, and closes it when the offer is gone", async () => {
+    const { surface, calls, kv } = setup(false);
+    await surface.show("s A");
+    await surface.show("s B");
+    expect(calls.windows).toBe(1);
+    expect(calls.focused).toEqual([101]);
+    await surface.done();
+    expect(calls.closed).toEqual([101]);
+    expect(kv.data).toEqual({});
+    await surface.done();
+    expect(calls.closed).toEqual([101]);
+  });
+
+  it("reuses a popup.html tab that is already open instead of opening another", async () => {
+    const { surface, calls } = setup(false, [{ id: 7, windowId: 1, url: url("popup.html") }]);
+    await surface.show("s A");
+    expect(calls).toMatchObject({ windows: 0, focused: [7] });
+    await surface.done();
+    expect(calls.closed).toEqual([]);
   });
 });

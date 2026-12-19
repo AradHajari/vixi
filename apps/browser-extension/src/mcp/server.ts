@@ -1,9 +1,11 @@
 // Wires the store, bridge and chrome_* tools into one MCP handler (cli.ts runs it over stdio; tests call it in-process).
-// Every agent session spawns its own vixi-chrome: the first to bind the port owns the browser connection and writes
-// bridge.json; the others proxy chrome_* calls to its /mcp-rpc and take over the port when the owner goes away.
+// The port owner holds the browser connection and writes bridge.json; everyone else proxies chrome_* calls to its /mcp-rpc.
+// Under cli.ts the owner is a detached `cli.mjs serve` daemon, so the port outlives every agent turn (a stdio process that
+// owned it took the extension offline whenever its session ended). Without `spawnDaemon` the first process to bind owns it.
 import { randomBytes } from "node:crypto";
 import { readFileSync, renameSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
 import { request } from "node:http";
+import { connect } from "node:net";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Bridge, RPC_PATH } from "./bridge";
@@ -40,6 +42,20 @@ const isAlive = (pid: number) => {
     return (e as NodeJS.ErrnoException).code === "EPERM";
   }
 };
+
+const isListening = (port: number, timeoutMs = 500) =>
+  new Promise<boolean>((resolve) => {
+    const sock = connect({ host: "127.0.0.1", port });
+    const done = (v: boolean) => {
+      sock.destroy();
+      resolve(v);
+    };
+    sock.setTimeout(timeoutMs, () => done(false));
+    sock.once("connect", () => done(true));
+    sock.once("error", () => done(false));
+  });
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 const errorResult = (text: string): CallResult => ({
   content: [{ type: "text", text }],
@@ -114,6 +130,9 @@ export function createServer(
     port?: number;
     distPath?: string;
     log?: (m: string) => void;
+    /** Starts a detached owner (`cli.mjs serve`) instead of binding the port in this short-lived process. */
+    spawnDaemon?: () => void;
+    daemonReadyMs?: number;
   } = {},
 ) {
   const env = o.env ?? process.env;
@@ -173,20 +192,52 @@ export function createServer(
     }
   };
 
-  let claiming: Promise<void> | null = null;
-  /** Tries to bind the port; on success this process owns the browser connection, otherwise it proxies. */
-  const claim = () =>
-    (claiming ??= (async () => {
-      const st = await bridge.start();
-      if (st.kind === "listening") {
-        owner = true;
-        writeOwner();
-        log(`owning the Chrome bridge on port ${bridge.port}`);
-      } else if (st.kind === "inuse") {
-        const o = readOwner();
-        log(o ? `proxying to the vixi-chrome owner (pid ${o.pid})` : `port ${port} is in use`);
+  // A random port cannot be found by another process, so port 0 always runs in-process.
+  const spawnDaemon = port === 0 ? undefined : o.spawnDaemon;
+  const daemonReadyMs = o.daemonReadyMs ?? 4_000;
+
+  const healthyOwner = async () => {
+    const found = readOwner();
+    return found && (await isListening(found.port)) ? found : null;
+  };
+
+  /** Makes sure a live owner holds the port, starting the daemon when none does; binds in-process only as a last resort. */
+  const ensureDaemon = async (spawn: () => void) => {
+    if (await healthyOwner()) return;
+    if (!(await isListening(port))) {
+      log(`starting the vixi-chrome daemon on port ${port}`);
+      try {
+        spawn();
+      } catch (e) {
+        log(`could not start the daemon: ${(e as Error).message}`);
       }
-    })().finally(() => {
+    }
+    const deadline = Date.now() + daemonReadyMs;
+    while (Date.now() < deadline) {
+      const found = await healthyOwner();
+      if (found) return void log(`proxying to the vixi-chrome daemon (pid ${found.pid})`);
+      await sleep(100);
+    }
+    log("the daemon did not come up; owning the bridge in this process");
+    await bind();
+  };
+
+  const bind = async () => {
+    const st = await bridge.start();
+    if (st.kind === "listening") {
+      owner = true;
+      writeOwner();
+      log(`owning the Chrome bridge on port ${bridge.port}`);
+    } else if (st.kind === "inuse") {
+      const o = readOwner();
+      log(o ? `proxying to the vixi-chrome owner (pid ${o.pid})` : `port ${port} is in use`);
+    }
+  };
+
+  let claiming: Promise<void> | null = null;
+  /** Finds or becomes the port owner; afterwards this process either owns the browser connection or proxies. */
+  const claim = () =>
+    (claiming ??= (spawnDaemon ? ensureDaemon(spawnDaemon) : bind()).finally(() => {
       claiming = null;
     }));
 
@@ -285,6 +336,7 @@ export function createServer(
       return owner ? "owner" : "proxy";
     },
     start: claim,
+    hasOwner: () => readOwner() !== null,
     async close() {
       if (owner) removeOwner();
       owner = false;

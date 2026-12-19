@@ -12,6 +12,7 @@ import { HermesTabs, assertScriptable, getTab } from "./tools/tabs";
 import { GROUP_TITLE, VixiSession } from "./session";
 import { detectBrowser } from "./config";
 import { setOwnOrigins } from "./tools/policy";
+import { createOfferSurface } from "./offer-surface";
 import type { Request, Status } from "../shared/types";
 
 const WATCHDOG = "hermes-watchdog";
@@ -67,6 +68,23 @@ chrome.storage.onChanged.addListener((changes, area) => {
 
 let node: BrowserNode;
 
+const offerSurface = createOfferSurface({
+  kv: sessionKV,
+  openPopup: () => chrome.action.openPopup(),
+  url: (path) => chrome.runtime.getURL(path),
+  queryTabs: () => chrome.tabs.query({}),
+  openWindow: async (url) =>
+    (await chrome.windows.create({ url, type: "popup", width: 380, height: 640, focused: true }))
+      ?.tabs?.[0],
+  focus: async (t) => {
+    if (t.windowId != null) await chrome.windows.update(t.windowId, { focused: true });
+    if (t.id != null) await chrome.tabs.update(t.id, { active: true });
+  },
+  closeTab: (tabId) => chrome.tabs.remove(tabId),
+});
+// True at startup so a window left from before the worker restarted still closes once the offer is gone.
+let hadOffer = true;
+
 const tools = createChromeTools({
   cdp,
   hermesTabs,
@@ -106,6 +124,11 @@ node = new BrowserNode({
   WebSocket,
   setBadge,
   broadcast: (status: Status) => {
+    if (status.offer) hadOffer = true;
+    else if (hadOffer) {
+      hadOffer = false;
+      void offerSurface.done();
+    }
     chrome.runtime.sendMessage({ type: "statusChanged", status }).catch(() => undefined);
   },
   tabTitle: async (tab) => (await getTab(tab)).title ?? null,
@@ -261,7 +284,7 @@ chrome.runtime.onMessage.addListener((msg: Request, sender, sendResponse) => {
       .then(
         (offer) => {
           sendResponse({ ok: !!offer });
-          if (offer) void showOffer();
+          if (offer) void offerSurface.show(`${offer.server} ${offer.code}`);
         },
         () => sendResponse({ ok: false }),
       );
@@ -301,16 +324,6 @@ chrome.runtime.onMessage.addListener((msg: Request, sender, sendResponse) => {
   run().then(sendResponse, (e: Error) => sendResponse({ error: e.message }));
   return true;
 });
-
-async function showOffer(): Promise<void> {
-  try {
-    await chrome.action.openPopup();
-  } catch {
-    await chrome.tabs
-      .create({ url: chrome.runtime.getURL("options.html#offer") })
-      .catch(() => undefined);
-  }
-}
 
 // For tests and debugging from the service worker console.
 (globalThis as unknown as { hermes: unknown }).hermes = { node, cdp, tools, vixi };

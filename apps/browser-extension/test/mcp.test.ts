@@ -333,13 +333,73 @@ describe("several vixi-chrome processes on one port", () => {
   });
 });
 
+describe("detached daemon", () => {
+  it("starts one daemon, keeps it past the stdio process, and restarts it after a crash", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "vixi-mcp-daemon-"));
+    const port = await freePort();
+    const opts = { env: { VIXI_CHROME_HOME: dir }, port, distPath: "/x/dist" };
+    const daemons: ReturnType<typeof createServer>[] = [];
+    const spawnDaemon = () => {
+      const d = createServer(opts);
+      daemons.push(d);
+      void d.start();
+    };
+    const client = (): ReturnType<typeof createServer> =>
+      createServer({ ...opts, spawnDaemon, daemonReadyMs: 3_000 });
+    const status = async (s: ReturnType<typeof createServer>) =>
+      JSON.parse(
+        (
+          (await s.handle({
+            jsonrpc: "2.0",
+            id: ++ids,
+            method: "tools/call",
+            params: { name: "chrome_status", arguments: {} },
+          }))!.result as { content: Json[] }
+        ).content[0]!.text,
+      );
+    const first = client();
+    const second = client();
+    try {
+      // Two sessions starting at once may both spawn; `serve` exits when it loses the port, so one daemon owns it.
+      await Promise.all([first.start(), second.start()]);
+      expect(daemons.filter((d) => d.role === "owner")).toHaveLength(1);
+      const spawned = daemons.length;
+      await client().start();
+      expect(daemons).toHaveLength(spawned);
+      expect([first.role, second.role]).toEqual(["proxy", "proxy"]);
+      expect(await status(first)).toMatchObject({ bridge: "proxy" });
+
+      await first.close();
+      const health = await fetch(`http://127.0.0.1:${port}/health`);
+      expect(await health.json()).toMatchObject({ ok: true, online: false });
+
+      // The daemon dies without cleaning up bridge.json: the next call is refused, starts a new daemon and retries.
+      const crashed = daemons.find((d) => d.role === "owner")!;
+      await crashed.bridge.close();
+      expect(await status(second)).toMatchObject({ bridge: "proxy" });
+      expect(daemons).toHaveLength(spawned + 1);
+      expect(daemons.at(-1)!.role).toBe("owner");
+    } finally {
+      await first.close();
+      await second.close();
+      for (const d of daemons) await d.close();
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
 const cli = fileURLToPath(new URL("../dist-mcp/cli.mjs", import.meta.url));
 
 describe.skipIf(!existsSync(cli))("built cli.mjs", () => {
   it("answers initialize and tools/list over stdio", async () => {
     const dir = mkdtempSync(join(tmpdir(), "vixi-mcp-cli-"));
     const child = spawn(process.execPath, [cli], {
-      env: { ...process.env, VIXI_CHROME_HOME: dir, VIXI_CHROME_PORT: "0" },
+      env: {
+        ...process.env,
+        VIXI_CHROME_HOME: dir,
+        VIXI_CHROME_PORT: "0",
+        VIXI_CHROME_INPROCESS: "1",
+      },
       stdio: ["pipe", "pipe", "pipe"],
     });
     try {
