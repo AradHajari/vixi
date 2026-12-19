@@ -4,7 +4,9 @@
     "target": {
       "namespace": "android_app",
       "package_name": "dev.tavix.vixi",
-      "sha256_cert_fingerprints": []
+      "sha256_cert_fingerprints": [
+        "A7:B7:CF:4B:E4:82:95:22:C9:BE:3D:0A:CA:69:1D:2F:A5:96:F2:00:00:FE:6D:8C:D0:12:63:10:03:49:C6:AE"
+      ]
     }
   }
 ]
