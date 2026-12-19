@@ -346,7 +346,9 @@ export function NotificationsScreen() {
       </GroupedSection>
       {!isSignedIn && accountLoaded ? (
         <Note>
-          {m(msg`Sign in to ${{ product: "Vixi Connect" }} to receive notifications on this device.`)}
+          {m(
+            msg`Sign in to ${{ product: "Vixi Connect" }} to receive notifications on this device.`,
+          )}
         </Note>
       ) : null}
     </SettingsPage>

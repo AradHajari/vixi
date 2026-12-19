@@ -176,8 +176,8 @@ function ActiveSshPasswordPrompt({
               <code>
                 <Var>{target}</Var>
               </code>
-              . Vixi passes your response to the local SSH process and keeps it in memory to
-              reuse for this host. Vixi does not write it to disk.
+              . Vixi passes your response to the local SSH process and keeps it in memory to reuse
+              for this host. Vixi does not write it to disk.
             </T>
           </DialogDescription>
         </DialogHeader>

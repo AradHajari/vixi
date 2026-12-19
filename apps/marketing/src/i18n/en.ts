@@ -43,7 +43,7 @@ export const en = {
     readPost: "Learn about {handle}",
     harnessTitle: "Bring your own subscriptions, plus Vixi Hermes",
     harnessBody:
-      "Use the Claude Code, Codex, Antigravity, OpenCode, or ACP subscriptions you already pay for—and add Vixi Hermes whenever you want an always-on agent. Vixi gives every one of them the same shared tools and memory.",
+      "Use the Claude Code, Codex, Antigravity, OpenCode, or ACP subscriptions you already pay for, and add Vixi Hermes whenever you want an always-on agent. Vixi gives every one of them the same shared tools and memory.",
     googleSignIn: "Google sign-in",
     harnessPoints: [
       "Your subscriptions stay yours. No token markup.",
@@ -68,9 +68,18 @@ export const en = {
     ],
     openTitle: "Open source at the core.",
     openPoints: [
-      { lead: "Self-host or run locally.", rest: "Keep your code, memory, and device access under your control." },
-      { lead: "Add any agent or tool.", rest: "Built on MCP and ACP so new agents inherit Vixi capabilities automatically." },
-      { lead: "Multi-device out of the box.", rest: "Control laptops, desktops, and cloud boxes from desktop, web, or phone." },
+      {
+        lead: "Self-host or run locally.",
+        rest: "Keep your code, memory, and device access under your control.",
+      },
+      {
+        lead: "Add any agent or tool.",
+        rest: "Built on MCP and ACP so new agents inherit Vixi capabilities automatically.",
+      },
+      {
+        lead: "Multi-device out of the box.",
+        rest: "Control laptops, desktops, and cloud boxes from desktop, web, or phone.",
+      },
     ],
     stars: "{stars} on GitHub",
     forkOnGithub: "View on GitHub",

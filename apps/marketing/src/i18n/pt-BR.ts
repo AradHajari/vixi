@@ -33,8 +33,7 @@ export const ptBR: Messages = {
     downloadForAndroid: "Baixar para Android",
     sourceLink: "Roube nosso código (legalmente)",
     alsoOnPhone: "Também no seu celular:",
-    screenshotAlt:
-      "Vixi executando subagentes do Claude, Codex, Muse e Gemini em uma mesma thread",
+    screenshotAlt: "Vixi executando subagentes do Claude, Codex, Muse e Gemini em uma mesma thread",
     endorsementsTitle: "Tolerado por mais de {users} devs",
     endorsementsSub: "Alguns até tuitaram sobre isso.",
     endorsementsLabel: "Depoimentos de desenvolvedores",

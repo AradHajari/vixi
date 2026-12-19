@@ -32,7 +32,10 @@ const LETTERS_PATH =
 
 type Variant = "prod" | "dev" | "nightly";
 
-function buildIconSvg(_variant: Variant, options: { rounded: boolean; macInset?: boolean }): string {
+function buildIconSvg(
+  _variant: Variant,
+  options: { rounded: boolean; macInset?: boolean },
+): string {
   const { rounded, macInset = false } = options;
 
   // Canonical Vixi AI app icon: obsidian #0B0B10 rounded square, white squares, #EF4036 red star.
@@ -321,10 +324,19 @@ async function main(): Promise<void> {
 
   writeFile("apps/mobile/assets/android-icon-foreground.png", await renderPng(androidFgSvg, 1024));
   writeFile("apps/mobile/assets/android-icon-mark.png", await renderPng(androidMonoSvg, 1024));
-  writeFile("apps/mobile/assets/android-notification-icon.png", await renderPng(androidMonoSvg, 96));
+  writeFile(
+    "apps/mobile/assets/android-notification-icon.png",
+    await renderPng(androidMonoSvg, 96),
+  );
   writeFile("apps/mobile/assets/widget/T3Mark.svg", buildBareMarkSvg("#FFFFFF", "#EF4036", 16));
-  writeFile("apps/mobile/assets/splash/welcome-light.png", await renderPng(buildSplashSvg("light"), 1024));
-  writeFile("apps/mobile/assets/splash/welcome-dark.png", await renderPng(buildSplashSvg("dark"), 1024));
+  writeFile(
+    "apps/mobile/assets/splash/welcome-light.png",
+    await renderPng(buildSplashSvg("light"), 1024),
+  );
+  writeFile(
+    "apps/mobile/assets/splash/welcome-dark.png",
+    await renderPng(buildSplashSvg("dark"), 1024),
+  );
 
   const darkMarkPng = await renderPng(buildBareMarkSvg("#FFFFFF", "#EF4036", 24), 512);
   const lightMarkPng = await renderPng(buildBareMarkSvg("#0B0B10", "#EF4036", 24), 512);
@@ -390,9 +402,7 @@ async function main(): Promise<void> {
   ]) {
     const abs = path.join(ROOT, dmgFile);
     if (fs.existsSync(abs)) {
-      const updated = fs
-        .readFileSync(abs, "utf8")
-        .replaceAll("T3 Code", "Vixi");
+      const updated = fs.readFileSync(abs, "utf8").replaceAll("T3 Code", "Vixi");
       fs.writeFileSync(abs, updated);
     }
   }

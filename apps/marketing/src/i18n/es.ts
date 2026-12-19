@@ -3,8 +3,7 @@ import type { Messages } from "./en";
 export const es: Messages = {
   layout: {
     defaultTitle: "Vixi",
-    defaultDescription:
-      "Vixi. El panel de control de código abierto para agentes de programación.",
+    defaultDescription: "Vixi. El panel de control de código abierto para agentes de programación.",
     socialImageAlt:
       "Vixi: el panel de control de código abierto para agentes de programación, con Claude Code, Codex, OpenCode, Grok Build, Muse Code y Antigravity.",
     homeLabel: "Inicio de Vixi",

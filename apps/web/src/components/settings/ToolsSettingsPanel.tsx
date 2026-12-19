@@ -710,8 +710,8 @@ function RemoveMcpServer({
               ) : null}
               {source === "agent" ? (
                 <T>
-                  Agents in Vixi will stop loading this server. The original config stays in
-                  place. You can turn it back on under Found in your agents.
+                  Agents in Vixi will stop loading this server. The original config stays in place.
+                  You can turn it back on under Found in your agents.
                 </T>
               ) : source.transport.type === "http" ? (
                 <T>Vixi signs out unless another configuration uses this sign-in.</T>
@@ -1203,8 +1203,8 @@ function AgentMcpServerRows({
       title={gt`Found in your agents`}
       description={
         <T>
-          Servers from your agents' own configs. Adding one copies it to Vixi without changing
-          their files.
+          Servers from your agents' own configs. Adding one copies it to Vixi without changing their
+          files.
         </T>
       }
       headerAction={filter}

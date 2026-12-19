@@ -277,6 +277,11 @@ const EFFECT_RULES = {
 export const lintIgnorePatterns = [
   ".repos",
   ".repos/**",
+  // Files kept from the pre-T3 Vixi, outside this workspace.
+  "vixi/**",
+  ".claude/worktrees/**",
+  // A hand-run icon export script.
+  "scripts/vixi-export-icons.ts",
   "infra/task-cache/vendor/**",
   "dist",
   "dist-electron",
@@ -416,6 +421,9 @@ export default defineConfig({
       "apps/mobile-nitro/Modules/T3Highlights/lexer/Vendor/**",
       "apps/mobile-nitro/Modules/T3Highlights/lexer/generated/**",
       "*.icon/**",
+      // Files kept from the pre-T3 Vixi, outside this workspace.
+      "vixi/**",
+      ".claude/worktrees/**",
     ],
     sortPackageJson: {},
     overrides: [

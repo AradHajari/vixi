@@ -77,11 +77,7 @@ export function planProjectRemoval<
             ),
           ),
         ]
-      : [
-          resolve(
-            msg("Any archived threads are deleted from Vixi. Provider sessions are kept."),
-          ),
-        ]),
+      : [resolve(msg("Any archived threads are deleted from Vixi. Provider sessions are kept."))]),
     isWholeGroup && !hasOtherMembers
       ? resolve(msg("This removes only the project entries, not the files on disk."))
       : resolve(msg("Other entries in this grouped project are unaffected.")),
