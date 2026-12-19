@@ -210,12 +210,14 @@ jobs:
             echo "No artifacts to upload"
             exit 1
           fi
-          gh release create "${{ needs.meta.outputs.tag }}" "${files[@]}" \
-            --repo "${{ github.repository }}" \
-            --title "Vixi ${{ needs.meta.outputs.version }}" \
-            --notes "Vixi ${{ needs.meta.outputs.version }} — built on the MIT-licensed T3 Code base with Vixi AI branding across Desktop, Web, Mobile, Website, and Docs." \
-            ${{ inputs.prerelease == true && '--prerelease' || '--latest' }} \
-            --clobber || \
-          gh release upload "${{ needs.meta.outputs.tag }}" "${files[@]}" \
-            --repo "${{ github.repository }}" \
-            --clobber
+          if gh release view "${{ needs.meta.outputs.tag }}" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "${{ needs.meta.outputs.tag }}" "${files[@]}" \
+              --repo "${{ github.repository }}" \
+              --clobber
+          else
+            gh release create "${{ needs.meta.outputs.tag }}" "${files[@]}" \
+              --repo "${{ github.repository }}" \
+              --title "Vixi ${{ needs.meta.outputs.version }}" \
+              --notes "Vixi ${{ needs.meta.outputs.version }} — built on the MIT-licensed T3 Code base with Vixi AI branding across Desktop, Web, Mobile, Website, and Docs." \
+              ${{ inputs.prerelease == true && '--prerelease' || '--latest' }}
+          fi
