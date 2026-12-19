@@ -30,7 +30,7 @@ import {
   watchNewTabs,
   withCdp,
 } from "./common";
-import { jpegSizeB64 } from "./jpeg";
+import { jpegSizeB64, pngSizeB64 } from "./jpeg";
 import { modMask, parseKey } from "./keymap";
 import { agentCall, frameOf } from "./page";
 import { snapshotWithFrames, textWithFrames, toTopCoords } from "./frames";
@@ -77,6 +77,34 @@ export interface Rect {
   height: number;
 }
 
+/** A Vixi worker window can be reused only while every tab in it belongs to this Vixi session. */
+export function selectWorkerWindow(
+  windows: chrome.windows.Window[],
+  mine: Set<number>,
+): chrome.windows.Window | undefined {
+  return windows.find(
+    (w) =>
+      w.type === "normal" &&
+      !w.incognito &&
+      (w.tabs?.length ?? 0) > 0 &&
+      w.tabs!.every((tab) => tab.id != null && mine.has(tab.id)),
+  );
+}
+
+export const workerWindowCreateOptions = (url: string): chrome.windows.CreateData => ({
+  url,
+  focused: false,
+});
+
+export const workerTabCreateOptions = (
+  url: string,
+  windowId: number,
+): chrome.tabs.CreateProperties => ({
+  url,
+  windowId,
+  active: true,
+});
+
 /** `rect` is in viewport CSS pixels (as the page agent reports boxes); `fullPage` captures the whole document. */
 export async function cdpScreenshot(
   cdp: CdpManager,
@@ -90,6 +118,7 @@ export async function cdpScreenshot(
     viewport?: { w: number; h: number };
     scale?: number;
     out?: { scale: number };
+    highRes?: boolean;
   },
   signal: AbortSignal,
 ) {
@@ -128,11 +157,11 @@ export async function cdpScreenshot(
   );
   let scale = mul / dpr;
   const area = clip.width * clip.height;
-  if (area > 4_000_000) scale *= Math.sqrt(4_000_000 / area);
+  if (!o.highRes && area > 4_000_000) scale *= Math.sqrt(4_000_000 / area);
   // The live view asks for a small picture (max_w px wide, JPEG quality, at most max_b64 characters).
-  if (o.maxWidth && clip.width * scale > o.maxWidth) scale = o.maxWidth / clip.width;
-  const limit = o.maxB64 ?? MAX_SCREENSHOT_B64;
-  let quality = o.quality ?? 60;
+  if (!o.highRes && o.maxWidth && clip.width * scale > o.maxWidth) scale = o.maxWidth / clip.width;
+  const limit = o.highRes ? Number.POSITIVE_INFINITY : (o.maxB64 ?? MAX_SCREENSHOT_B64);
+  let quality = o.quality ?? 75;
   if (o.viewport) {
     o.viewport.w = Math.round(vv.clientWidth);
     o.viewport.h = Math.round(vv.clientHeight);
@@ -141,8 +170,8 @@ export async function cdpScreenshot(
   for (let i = 0; i < 6; i++) {
     if (signal.aborted) throw signal.reason;
     const r = await cdp.send<{ data: string }>(tabId, "Page.captureScreenshot", {
-      format: "jpeg",
-      quality,
+      format: o.highRes ? "png" : "jpeg",
+      ...(!o.highRes ? { quality } : {}),
       clip: { ...clip, scale },
       captureBeyondViewport: o.fullPage || !!o.rect,
       fromSurface: true,
@@ -150,7 +179,7 @@ export async function cdpScreenshot(
     data = r.data;
     if (data.length <= limit) break;
     scale *= Math.sqrt(limit / data.length) * 0.9;
-    quality = Math.max(35, quality - 8);
+    if (!o.highRes) quality = Math.max(35, quality - 8);
   }
   if (data.length > limit)
     throw new ToolError("invalid", "the screenshot is too large even after downscaling");
@@ -159,15 +188,18 @@ export async function cdpScreenshot(
 }
 
 /** Fallback without the debugger: only the visible tab of a window can be captured. */
-async function visibleTabScreenshot(t: chrome.tabs.Tab): Promise<string> {
+async function visibleTabScreenshot(t: chrome.tabs.Tab, highRes = false): Promise<string> {
   if (!t.active)
     throw new ToolError(
       "invalid",
       "without the debugger only the selected tab can be captured, and Vixi does not select tabs on the user's screen: read it with user_browser_snapshot / user_browser_text instead (or ask the user to close DevTools on that tab)",
     );
-  const url = await chrome.tabs.captureVisibleTab(t.windowId, { format: "jpeg", quality: 60 });
+  const url = await chrome.tabs.captureVisibleTab(t.windowId, {
+    format: highRes ? "png" : "jpeg",
+    ...(!highRes ? { quality: 75 } : {}),
+  });
   let b64 = url.slice(url.indexOf(",") + 1);
-  if (b64.length > MAX_SCREENSHOT_B64 && typeof OffscreenCanvas !== "undefined") {
+  if (!highRes && b64.length > MAX_SCREENSHOT_B64 && typeof OffscreenCanvas !== "undefined") {
     const blob = await (await fetch(url)).blob();
     const bmp = await createImageBitmap(blob);
     let s = Math.sqrt(MAX_SCREENSHOT_B64 / b64.length) * 0.9;
@@ -186,7 +218,7 @@ async function visibleTabScreenshot(t: chrome.tabs.Tab): Promise<string> {
       s *= 0.8;
     }
   }
-  if (b64.length > MAX_SCREENSHOT_B64)
+  if (!highRes && b64.length > MAX_SCREENSHOT_B64)
     throw new ToolError("invalid", "the screenshot is too large");
   return b64;
 }
@@ -290,29 +322,53 @@ export function createChromeTools(d: ToolDeps): Record<string, ToolFn> {
     "browser.open": async (args, ctx) => {
       const url = normalizeUrl(args.url);
       let windowId = parseTabId(args.window) ?? undefined;
-      if (windowId == null) {
+      const inCurrentWindow = args.inCurrentWindow === true || args.foreground === true;
+      let workerWindow = false;
+      let createWorkerWindow = false;
+      if (windowId == null && inCurrentWindow) {
         const w = await chrome.windows
           .getLastFocused({ windowTypes: ["normal"] })
           .catch(() => null);
-        windowId = w?.id ?? undefined;
+        windowId = w?.id;
+      } else if (windowId == null) {
+        const [windows, mine] = await Promise.all([
+          chrome.windows.getAll({ populate: true }).catch(() => []),
+          hermesTabs.ids(),
+        ]);
+        const existingWorker = selectWorkerWindow(windows, mine);
+        if (existingWorker?.id != null) {
+          windowId = existingWorker.id;
+          workerWindow = true;
+        } else if (windows.some((w) => w.type === "normal" && !w.incognito)) {
+          createWorkerWindow = typeof chrome.windows.create === "function";
+          workerWindow = createWorkerWindow;
+        }
       }
-      // Always behind the user's current tab: Vixi never takes their screen (they follow along in the app's live view and the tab's
-      // own indicator; user_browser_activate shows the tab when they ask to see it).
-      const background = true;
+      const background = !inCurrentWindow;
+      const activeInWindow = inCurrentWindow || workerWindow || createWorkerWindow;
       let created: chrome.tabs.Tab | null = null;
       const t = await navigateAndWait(
         async () => {
           try {
-            created = await chrome.tabs.create({
-              url,
-              active: !background,
-              ...(windowId != null ? { windowId } : {}),
-            });
+            if (createWorkerWindow) {
+              const w = await chrome.windows.create(workerWindowCreateOptions(url));
+              created = w.tabs?.[0] ?? null;
+              if (created?.id == null) throw new Error("Chrome did not return the new window tab");
+            } else {
+              created = await chrome.tabs.create(
+                workerWindow && windowId != null
+                  ? workerTabCreateOptions(url, windowId)
+                  : { url, active: activeInWindow, ...(windowId != null ? { windowId } : {}) },
+              );
+            }
           } catch (e) {
             throw new ToolError("invalid", `could not open ${url}: ${(e as Error).message}`);
           }
           await hermesTabs.add(created.id!);
-          await session.enter(created.id!, "browser.open", { opened: true, focus: !background });
+          await session.enter(created.id!, "browser.open", {
+            opened: true,
+            focus: inCurrentWindow,
+          });
           return created.id!;
         },
         { signal: ctx.signal },
@@ -332,9 +388,14 @@ export function createChromeTools(d: ToolDeps): Record<string, ToolFn> {
       }
       await session.pushOverlay(id);
       const group = str(args.group);
-      if (group && group !== GROUP_TITLE && id >= 0)
+      if (workerWindow && id >= 0) await joinGroup([id], GROUP_TITLE, "red").catch(() => undefined);
+      else if (group && group !== GROUP_TITLE && id >= 0)
         await joinGroup([id], group).catch(() => undefined); // like tab_action group: the named group
-      return { ...tabInfo(t, id), opened: true, ...(group ? { group } : {}) };
+      return {
+        ...tabInfo(t, id),
+        opened: true,
+        ...(workerWindow ? { group: GROUP_TITLE } : group ? { group } : {}),
+      };
     },
 
     "browser.close": tabTool(
@@ -777,14 +838,26 @@ export function createChromeTools(d: ToolDeps): Record<string, ToolFn> {
             cdpScreenshot(
               cdp,
               id,
-              { fullPage, rect, ...small, viewport, scale, out: scaleOut },
+              {
+                fullPage,
+                rect,
+                ...small,
+                viewport,
+                scale,
+                out: scaleOut,
+                highRes: args.highRes === true,
+                maxWidth: args.highRes ? undefined : live ? small.maxWidth : 1280,
+              },
               s.signal,
             ),
-          () => visibleTabScreenshot(s.t),
+          () => visibleTabScreenshot(s.t, args.highRes === true),
         );
-        const size = jpegSizeB64(data) ?? { width: 0, height: 0 };
+        const size = (args.highRes === true ? pngSizeB64(data) : jpegSizeB64(data)) ?? {
+          width: 0,
+          height: 0,
+        };
         return {
-          mime: "image/jpeg",
+          mime: args.highRes === true ? "image/png" : "image/jpeg",
           data,
           width: size.width,
           height: size.height,

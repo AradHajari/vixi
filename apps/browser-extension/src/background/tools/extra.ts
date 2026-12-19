@@ -199,7 +199,7 @@ export async function runBatch(tools: Record<string, ToolFn>, args: ToolArgs, ct
   let snapshot: unknown;
   if (args.snapshot === true && tools["browser.snapshot"]) {
     snapshot = await tools["browser.snapshot"](
-      { ...(tab != null ? { tab } : {}), interactiveOnly: args.interactiveOnly === true },
+      { ...(tab != null ? { tab } : {}), interactiveOnly: args.interactiveOnly !== false },
       { ...ctx, tool: "browser.snapshot" },
     ).catch((e: Error) => ({
       error: { code: e instanceof ToolError ? e.code : "invalid", message: e.message },

@@ -339,9 +339,13 @@ export function chromeTools(env: ToolEnv): ToolDef[] {
     {
       name: "chrome_open",
       description:
-        "Opens a URL in a new tab behind the user's current tab (the user keeps their screen). Returns the new tab id.",
-      inputSchema: schema({ ...common, url: { type: "string" } }, ["url"]),
-      run: (args) => call("browser.open", args, pick(args, ["url"]), { tabArg: false }),
+        "Opens a URL in a background Vixi window so it never steals the user's screen. Set inCurrentWindow:true only when the user specifically asks for the tab in their active window. Returns the new tab id.",
+      inputSchema: schema(
+        { ...common, url: { type: "string" }, inCurrentWindow: { type: "boolean" } },
+        ["url"],
+      ),
+      run: (args) =>
+        call("browser.open", args, pick(args, ["url", "inCurrentWindow"]), { tabArg: false }),
     },
     {
       name: "chrome_navigate",
@@ -359,13 +363,21 @@ export function chromeTools(env: ToolEnv): ToolDef[] {
     {
       name: "chrome_snapshot",
       description:
-        "Reads a tab as an accessibility snapshot with element refs (e.g. e12) to use in chrome_act. Prefer this over screenshots.",
+        "Reads a tab as an accessibility snapshot with refs for chrome_act. Default interactiveOnly:true gives a compact list and saves tokens; pass false to read full page text. Prefer this or chrome_batch with snapshot:true over screenshots or one-by-one calls.",
       inputSchema: schema({
         ...withTab,
-        interactiveOnly: { type: "boolean", description: "Only interactive elements (shorter)." },
+        interactiveOnly: {
+          type: "boolean",
+          description:
+            "Default true (compact interactive elements, saves tokens); pass false to read full page text.",
+        },
         max_chars: { type: "number" },
       }),
-      run: (args) => call("browser.snapshot", args, pick(args, ["interactiveOnly", "max_chars"])),
+      run: (args) =>
+        call("browser.snapshot", args, {
+          ...pick(args, ["interactiveOnly", "max_chars"]),
+          interactiveOnly: args.interactiveOnly !== false,
+        }),
     },
     {
       name: "chrome_act",
@@ -464,7 +476,7 @@ export function chromeTools(env: ToolEnv): ToolDef[] {
     {
       name: "chrome_batch",
       description:
-        'Runs several browser steps in one round trip, e.g. [{tool:"click",args:{ref:"e3"}},{tool:"type",args:{text:"hi",submit:true}}]. Tools are the extension\'s browser.* names (click, type, press, scroll, wait, navigate, snapshot, …). Stops at the first failure unless continueOnError.',
+        "Runs several browser steps in one round trip; use this for multi-step work and set snapshot:true to verify compactly in the same call (interactiveOnly defaults true). Tools are browser.* names (click, type, press, scroll, wait, navigate, snapshot, …). Stops at the first failure unless continueOnError.",
       inputSchema: schema(
         {
           ...withTab,
@@ -478,13 +490,26 @@ export function chromeTools(env: ToolEnv): ToolDef[] {
           },
           continueOnError: { type: "boolean" },
           snapshot: { type: "boolean", description: "Return a fresh snapshot after the steps." },
+          interactiveOnly: {
+            type: "boolean",
+            description:
+              "Snapshot defaults to interactive elements for compact output; pass false for full page text.",
+          },
         },
         ["steps"],
       ),
       run: (args) =>
-        call("browser.batch", args, pick(args, ["steps", "continueOnError", "snapshot"]), {
-          timeoutMs: toolTimeoutMs("chrome_batch", args),
-        }),
+        call(
+          "browser.batch",
+          args,
+          {
+            ...pick(args, ["steps", "continueOnError", "snapshot", "interactiveOnly"]),
+            ...(args.snapshot === true ? { interactiveOnly: args.interactiveOnly !== false } : {}),
+          },
+          {
+            timeoutMs: toolTimeoutMs("chrome_batch", args),
+          },
+        ),
     },
     {
       name: "chrome_draw",
@@ -522,10 +547,21 @@ export function chromeTools(env: ToolEnv): ToolDef[] {
     },
     {
       name: "chrome_screenshot",
-      description: "Takes a JPEG screenshot of a tab (viewport, or the full page).",
-      inputSchema: schema({ ...withTab, fullPage: { type: "boolean" } }),
+      description:
+        "Takes a compressed JPEG screenshot (default about 1280 px wide, quality 75). Use highRes:true for full-resolution PNG when pixel accuracy matters; prefer chrome_snapshot or chrome_batch snapshot:true to save vision tokens.",
+      inputSchema: schema({
+        ...withTab,
+        fullPage: { type: "boolean" },
+        highRes: {
+          type: "boolean",
+          description: "Full resolution PNG for delicate pixel accuracy.",
+        },
+      }),
       run: (args) =>
-        call("browser.screenshot", args, args.fullPage === true ? { full_page: true } : {}),
+        call("browser.screenshot", args, {
+          ...(args.fullPage === true ? { full_page: true } : {}),
+          ...(args.highRes === true ? { highRes: true } : {}),
+        }),
     },
     {
       name: "chrome_evaluate",

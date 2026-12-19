@@ -139,11 +139,13 @@ describe("vixi-chrome MCP bridge", () => {
             result: { url: "https://docs.example/", snapshot: "- button [ref=e1]" },
             truncated: false,
           }
-        : {
-            ok: false,
-            result: { error: { code: "no_tab", message: "no tab 99" } },
-            truncated: false,
-          },
+        : p.tool === "browser.batch"
+          ? { ok: true, result: { ok: true, snapshot: { snapshot: "- button [ref=e1]" } } }
+          : {
+              ok: false,
+              result: { error: { code: "no_tab", message: "no tab 99" } },
+              truncated: false,
+            },
     );
 
     const snap = await callTool("chrome_snapshot", { tab: "docs", interactiveOnly: true });
@@ -153,6 +155,20 @@ describe("vixi-chrome MCP bridge", () => {
       tool: "browser.snapshot",
       args: { tab: 7, interactiveOnly: true },
       timeout_s: 60,
+    });
+
+    await callTool("chrome_snapshot", { tab: "docs" });
+    expect(ext.invokes[1]).toMatchObject({ args: { tab: 7, interactiveOnly: true } });
+    await callTool("chrome_snapshot", { tab: "docs", interactiveOnly: false });
+    expect(ext.invokes[2]).toMatchObject({ args: { tab: 7, interactiveOnly: false } });
+    await callTool("chrome_batch", {
+      tab: "docs",
+      steps: [{ tool: "click", args: { ref: "e1" } }],
+      snapshot: true,
+    });
+    expect(ext.invokes[3]).toMatchObject({
+      tool: "browser.batch",
+      args: { tab: 7, snapshot: true, interactiveOnly: true },
     });
 
     const failed = await callTool("chrome_evaluate", { expression: "1", tab: 99 });

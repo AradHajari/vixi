@@ -41,3 +41,16 @@ export function jpegSizeB64(b64: string): { width: number; height: number } | nu
   // SOF is usually within the first few KB; fall back to the whole image.
   return jpegSize(base64ToBytes(b64, 64 * 1024)) ?? jpegSize(base64ToBytes(b64));
 }
+
+/** PNG dimensions from the IHDR header. */
+export function pngSizeB64(b64: string): { width: number; height: number } | null {
+  try {
+    const bytes = Uint8Array.from(atob(b64.slice(0, 40)), (c) => c.charCodeAt(0));
+    if (bytes[0] !== 0x89 || bytes[1] !== 0x50 || bytes[2] !== 0x4e || bytes[3] !== 0x47)
+      return null;
+    const view = new DataView(bytes.buffer);
+    return { width: view.getUint32(16), height: view.getUint32(20) };
+  } catch {
+    return null;
+  }
+}
