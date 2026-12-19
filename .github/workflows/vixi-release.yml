@@ -88,19 +88,19 @@ jobs:
       matrix:
         include:
           - label: macOS arm64
-            runner: macos-15
+            runner: macos-26
             platform: mac
             target: dmg
             arch: arm64
             rust_target: aarch64-apple-darwin
           - label: macOS x64
-            runner: macos-15-intel
+            runner: macos-26
             platform: mac
             target: dmg
             arch: x64
             rust_target: x86_64-apple-darwin
           - label: Linux x64
-            runner: ubuntu-latest
+            runner: ubuntu-24.04
             platform: linux
             target: AppImage
             arch: x64
@@ -117,6 +117,15 @@ jobs:
         with:
           node-version: "24"
       - uses: pnpm/action-setup@v4
+      - name: Select newest Xcode on macOS
+        if: matrix.platform == 'mac'
+        run: |
+          newest=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -n 1)
+          if [ -n "$newest" ]; then
+            echo "Selecting $newest"
+            sudo xcode-select -s "$newest/Contents/Developer"
+          fi
+          xcodebuild -version || true
       - name: Install Linux native build prerequisites
         if: matrix.platform == 'linux'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq build-essential libsecret-1-dev pkg-config imagemagick
