@@ -8,7 +8,9 @@
       "import": "./src/index.ts"
     }
   },
-  "scripts": {},
+  "scripts": {
+    "test": "vp test run --config ../../vite.config.ts --dir . --passWithNoTests"
+  },
   "dependencies": {
     "effect": "catalog:"
   },
