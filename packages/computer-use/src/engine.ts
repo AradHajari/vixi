@@ -411,6 +411,22 @@ export class ComputerEngine {
     return { status: "ok", result: { computer: this.consent.device, apps } };
   }
 
+  private screenshotArgs(args: Args): Args {
+    if (args.screenshot === false) return {};
+    const maxDim = int(args.max_dimension);
+    if (args.high_res === true) {
+      return {
+        screenshot_format: "png",
+        ...(maxDim !== undefined && maxDim > 0 ? { max_dimension: maxDim } : {}),
+      };
+    }
+    return {
+      screenshot_format: "jpeg",
+      screenshot_quality: 75,
+      max_dimension: maxDim !== undefined && maxDim > 0 ? maxDim : 1280,
+    };
+  }
+
   private async observe(args: Args, caller: CallerContext): Promise<ToolOutcome> {
     if (args.full_screen === true) {
       const consent = this.consent.check({
@@ -420,7 +436,7 @@ export class ComputerEngine {
         ...(caller.autoApprove !== undefined ? { autoApprove: caller.autoApprove } : {}),
       });
       if (consent) return consent;
-      const r = await this.drive(caller, "get_desktop_state", {}, true);
+      const r = await this.drive(caller, "get_desktop_state", this.screenshotArgs(args), true);
       if (r.isError) return err("driver_error", r.text);
       this.consent.audit({ type: "observe", threadId: caller.threadId, appId: "desktop" });
       return {
@@ -439,6 +455,7 @@ export class ComputerEngine {
       ...this.windowArgs(target),
       ...(str(args.query) ? { query: args.query } : {}),
       include_screenshot: args.screenshot !== false,
+      ...this.screenshotArgs(args),
     });
     if (r.isError) return err("driver_error", r.text);
     this.observations.record(caller.threadId, target.appId, target.windowId, r.text);
@@ -503,7 +520,15 @@ export class ComputerEngine {
     const batch: Args = {
       ...this.windowArgs(target),
       steps: steps.map((s) => ({ tool: s.tool, args: sanitizeStepArgs(s.args) })),
-      ...(args.look_after === true ? { observe: {} } : {}),
+      ...(args.look_after === true
+        ? {
+            observe: {
+              include_screenshot: args.screenshot !== false,
+              ...(str(args.query) ? { query: args.query } : {}),
+              ...this.screenshotArgs(args),
+            },
+          }
+        : {}),
     };
     let r = await this.drive(caller, "run_steps", batch);
     let foreground = false;
