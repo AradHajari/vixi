@@ -1,5 +1,6 @@
 import { spawn } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync, statSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";
+import { createServer as createNetServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,13 +18,13 @@ let sockets: WebSocket[] = [];
 beforeEach(async () => {
   home = mkdtempSync(join(tmpdir(), "vixi-mcp-"));
   srv = createServer({ env: { VIXI_CHROME_HOME: home }, port: 0, distPath: "/x/dist" });
-  await srv.bridge.start();
+  await srv.start();
 });
 
 afterEach(async () => {
   for (const s of sockets) s.terminate();
   sockets = [];
-  await srv.bridge.close();
+  await srv.close();
   rmSync(home, { recursive: true, force: true });
 });
 
@@ -52,9 +53,9 @@ const mintCode = async () =>
   JSON.parse((await callTool("chrome_connect")).content[0]!.text).code as string;
 
 /** A fake extension: registers, publishes tabs and answers tool.invoke with `answer`. */
-const connectExtension = (token: string, answer: (p: Json) => Json) =>
+const connectExtension = (token: string, answer: (p: Json) => Json, port = srv.bridge.port) =>
   new Promise<{ ws: WebSocket; invokes: Json[]; closed: Promise<number> }>((resolve, reject) => {
-    const ws = new WebSocket(`ws://127.0.0.1:${srv.bridge.port}/ws/browser-extension`, [
+    const ws = new WebSocket(`ws://127.0.0.1:${port}/ws/browser-extension`, [
       "vixi-browser",
       token,
     ]);
@@ -225,6 +226,94 @@ describe("vixi-chrome MCP bridge", () => {
     expect(resolveTarget({ devices: devices.slice(1), defaultDeviceId: "c" })).toEqual({
       deviceId: "b",
     });
+  });
+});
+
+const freePort = () =>
+  new Promise<number>((resolve) => {
+    const s = createNetServer().listen(0, "127.0.0.1", () => {
+      const port = (s.address() as { port: number }).port;
+      s.close(() => resolve(port));
+    });
+  });
+
+describe("several vixi-chrome processes on one port", () => {
+  it("proxies to the owner, rejects a wrong secret, and takes over when the owner exits", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "vixi-mcp-multi-"));
+    const port = await freePort();
+    const opts = { env: { VIXI_CHROME_HOME: dir }, port, distPath: "/x/dist" };
+    const first = createServer(opts);
+    const second = createServer(opts);
+    try {
+      await first.start();
+      await second.start();
+      expect(first.role).toBe("owner");
+      expect(second.role).toBe("proxy");
+      const info = JSON.parse(readFileSync(join(dir, "bridge.json"), "utf8"));
+      expect(info).toMatchObject({ pid: process.pid, port });
+      expect(statSync(join(dir, "bridge.json")).mode & 0o777).toBe(0o600);
+
+      const call = async (s: typeof first, name: string, args: Json = {}) =>
+        (await s.handle({
+          jsonrpc: "2.0",
+          id: ++ids,
+          method: "tools/call",
+          params: { name, arguments: args },
+        }))!.result as { content: Json[]; isError?: boolean };
+
+      // Pairing through the proxy: the code lives in the owner, so the extension's POST to the port works.
+      const { code } = JSON.parse((await call(second, "chrome_connect")).content[0]!.text);
+      const res = await fetch(`http://127.0.0.1:${port}/api/browser-extension/pair`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ code, label: "Chrome", browser: "chrome", extensionVersion: "1" }),
+      });
+      const { token } = (await res.json()) as { token: string };
+      const answer = () => ({
+        ok: true,
+        result: { snapshot: "- link [ref=e9]" },
+        truncated: false,
+      });
+      await connectExtension(token, answer, port);
+
+      const snap = await call(second, "chrome_snapshot");
+      expect(snap.isError).toBeUndefined();
+      expect(snap.content[0]!.text).toContain("[ref=e9]");
+      const status = JSON.parse((await call(second, "chrome_status")).content[0]!.text);
+      expect(status).toMatchObject({ bridge: "proxy", ownerPid: process.pid });
+
+      const rpc = (auth?: string) =>
+        fetch(`http://127.0.0.1:${port}/mcp-rpc`, {
+          method: "POST",
+          headers: { "content-type": "application/json", ...(auth ? { authorization: auth } : {}) },
+          body: JSON.stringify({ name: "chrome_status", arguments: {} }),
+        });
+      expect((await rpc("Bearer wrong")).status).toBe(401);
+      expect((await rpc()).status).toBe(401);
+      expect((await rpc(`Bearer ${info.token}`)).status).toBe(200);
+
+      await first.close();
+      expect(existsSync(join(dir, "bridge.json"))).toBe(false);
+
+      // The real extension reconnects through its backoff; emulate that while the proxy's next call takes over.
+      const pending = call(second, "chrome_snapshot");
+      let reconnected = false;
+      while (!reconnected) {
+        reconnected = await connectExtension(token, answer, port).then(
+          () => true,
+          () => new Promise<boolean>((r) => setTimeout(() => r(false), 20)),
+        );
+      }
+      const after = await pending;
+      expect(after.isError).toBeUndefined();
+      expect(after.content[0]!.text).toContain("[ref=e9]");
+      expect(second.role).toBe("owner");
+      expect(JSON.parse(readFileSync(join(dir, "bridge.json"), "utf8")).token).not.toBe(info.token);
+    } finally {
+      await first.close();
+      await second.close();
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
 

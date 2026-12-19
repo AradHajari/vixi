@@ -1,10 +1,11 @@
 // The extension's server side without the Vixi server: pairing over HTTP, the `/ws/browser-extension` JSON-RPC socket, and
 // tool.invoke round trips. Mirrors apps/server/src/preview/ChromeExtensionBridge.ts.
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
 import { type IncomingMessage, type Server, type ServerResponse, createServer } from "node:http";
 import { WebSocket, WebSocketServer } from "ws";
 import { type DeviceStore, type PairingCodes, normalizeCode } from "./store";
 
+export const RPC_PATH = "/mcp-rpc";
 export const PAIR_PATH = "/api/browser-extension/pair";
 export const WS_PATH = "/ws/browser-extension";
 export const SUBPROTOCOL = "vixi-browser";
@@ -12,7 +13,6 @@ export const CLOSE_UNAUTHORIZED = 4401;
 export const CLOSE_REPLACED = 4409;
 export const MAX_TIMEOUT_S = 960;
 const GRACE_MS = 5_000;
-const RETRY_LISTEN_MS = 15_000;
 
 export interface Tab {
   tabId: number;
@@ -49,7 +49,8 @@ export interface DeviceView {
 export type BridgeState =
   | { kind: "starting" }
   | { kind: "listening"; port: number }
-  | { kind: "busy"; port: number; message: string }
+  /** Another process holds the port (normally the owning vixi-chrome; server.ts then proxies to it). */
+  | { kind: "inuse"; port: number }
   | { kind: "error"; port: number; message: string };
 
 export class ToolCallError extends Error {
@@ -60,6 +61,9 @@ export class ToolCallError extends Error {
     super(message);
   }
 }
+
+const sameSecret = (a: string, b: string) =>
+  timingSafeEqual(createHash("sha256").update(a).digest(), createHash("sha256").update(b).digest());
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === "object" && v !== null && !Array.isArray(v);
@@ -124,8 +128,12 @@ export interface BridgeOptions {
   host?: string;
   distPath: string;
   log?: (msg: string) => void;
-  /** Keep retrying the port while another process holds it. */
-  retry?: boolean;
+}
+
+/** Other vixi-chrome processes (one per agent session) forward chrome_* calls to the port owner over this route. */
+export interface RpcRoute {
+  secret: string;
+  call: (name: string, args: Record<string, unknown>) => Promise<unknown>;
 }
 
 export class Bridge {
@@ -138,8 +146,8 @@ export class Bridge {
     handleProtocols: (protocols) => (protocols.has(SUBPROTOCOL) ? SUBPROTOCOL : false),
   });
   private nextId = 0;
-  private retryTimer: ReturnType<typeof setTimeout> | null = null;
-  private closed = false;
+  private rpc: RpcRoute | null = null;
+  private onlineWaiters = new Set<() => void>();
 
   constructor(private o: BridgeOptions) {
     this.server = createServer((req, res) => void this.http(req, res));
@@ -154,24 +162,20 @@ export class Bridge {
     this.o.log?.(msg);
   }
 
-  /** Resolves once listening or once the port is known to be taken (the MCP server keeps running either way). */
+  setRpc(rpc: RpcRoute) {
+    this.rpc = rpc;
+  }
+
+  /** Resolves once listening or once the port is known to be taken; may be called again to retry. */
   start(): Promise<BridgeState> {
     return new Promise((resolve) => {
       const onError = (e: NodeJS.ErrnoException) => {
         this.server.off("listening", onListening);
         this.state =
           e.code === "EADDRINUSE"
-            ? {
-                kind: "busy",
-                port: this.o.port,
-                message: `Port ${this.o.port} is in use, most likely by another vixi-chrome MCP process (another agent session). That process owns the Chrome connection; this one takes over when it exits. Set VIXI_CHROME_PORT to use a separate port (the extension must then be re-paired).`,
-              }
+            ? { kind: "inuse", port: this.o.port }
             : { kind: "error", port: this.o.port, message: e.message };
-        this.log(`bridge: ${this.state.message}`);
-        if (e.code === "EADDRINUSE" && this.o.retry && !this.closed) {
-          this.retryTimer = setTimeout(() => void this.start(), RETRY_LISTEN_MS);
-          this.retryTimer.unref();
-        }
+        if (this.state.kind === "error") this.log(`bridge: ${this.state.message}`);
         resolve(this.state);
       };
       const onListening = () => {
@@ -197,11 +201,31 @@ export class Bridge {
   }
 
   async close() {
-    this.closed = true;
-    if (this.retryTimer) clearTimeout(this.retryTimer);
-    for (const l of this.live.values()) l.ws.close(1001, "shutting down");
+    for (const l of this.live.values()) {
+      this.failPending(l, "The vixi-chrome process owning the browser connection exited.");
+      l.ws.terminate();
+    }
     this.live.clear();
-    await new Promise<void>((r) => this.server.close(() => r()));
+    if (!this.server.listening) return;
+    const closed = new Promise<void>((r) => this.server.close(() => r()));
+    this.server.closeAllConnections();
+    await closed;
+    this.state = { kind: "starting" };
+  }
+
+  /** Resolves true as soon as any browser is connected (false after `ms`). */
+  waitForOnline(ms: number): Promise<boolean> {
+    if (this.live.size) return Promise.resolve(true);
+    return new Promise((resolve) => {
+      const done = (v: boolean) => {
+        clearTimeout(timer);
+        this.onlineWaiters.delete(wake);
+        resolve(v);
+      };
+      const wake = () => done(true);
+      const timer = setTimeout(() => done(false), ms);
+      this.onlineWaiters.add(wake);
+    });
   }
 
   devices(): DeviceView[] {
@@ -235,6 +259,7 @@ export class Bridge {
     const json = (status: number, body: unknown) =>
       send(status, "application/json", JSON.stringify(body));
     if (req.method === "OPTIONS") return send(204, "text/plain", "");
+    if (req.method === "POST" && url.pathname === RPC_PATH) return this.serveRpc(req, res);
     if (req.method === "POST" && url.pathname === PAIR_PATH) {
       let body: Record<string, unknown>;
       try {
@@ -276,6 +301,30 @@ export class Bridge {
       );
     }
     return json(404, { message: "Not found" });
+  }
+
+  private async serveRpc(req: IncomingMessage, res: ServerResponse) {
+    const json = (status: number, body: unknown) => {
+      res.writeHead(status, { "content-type": "application/json", "cache-control": "no-store" });
+      res.end(JSON.stringify(body));
+    };
+    const auth = req.headers.authorization ?? "";
+    const given = auth.startsWith("Bearer ") ? auth.slice(7) : "";
+    if (!this.rpc || !sameSecret(given, this.rpc.secret))
+      return json(401, { ok: false, error: "unauthorized" });
+    let body: { name?: unknown; arguments?: unknown };
+    try {
+      body = JSON.parse(await readBody(req, 64 * 1024 * 1024)) as typeof body;
+    } catch {
+      return json(400, { ok: false, error: "invalid body" });
+    }
+    if (typeof body?.name !== "string") return json(400, { ok: false, error: "name is required" });
+    const args = isRecord(body.arguments) ? body.arguments : {};
+    try {
+      json(200, { ok: true, result: await this.rpc.call(body.name, args) });
+    } catch (e) {
+      json(200, { ok: false, error: (e as Error)?.message ?? String(e) });
+    }
   }
 
   // ------------------------------------------------------------------ WebSocket
@@ -349,7 +398,9 @@ export class Bridge {
           ...(label ? { label } : {}),
           ...(browser ? { browser } : {}),
         });
-        return reply({ result: { ok: true } });
+        reply({ result: { ok: true } });
+        for (const wake of [...this.onlineWaiters]) wake();
+        return;
       }
       if (m.method === "node.ping") return reply({ result: { ok: true } });
       return reply({ error: { code: -32601, message: `Unknown method ${m.method}` } });

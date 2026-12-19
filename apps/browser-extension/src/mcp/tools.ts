@@ -159,6 +159,28 @@ const schema = (properties: Args, required: string[] = []) => ({
   additionalProperties: false,
 });
 
+const handoffMs = (args: Args) =>
+  typeof args.timeoutMs === "number" && args.timeoutMs > 0 ? args.timeoutMs : 300_000;
+
+/** How long one chrome_* call may take in the extension (proxies add their own margin on top). */
+export function toolTimeoutMs(name: string, args: Args): number {
+  switch (name) {
+    case "chrome_batch":
+      return 180_000;
+    case "chrome_draw":
+      return 120_000;
+    case "chrome_wait": {
+      const timeout = typeof args.timeout_ms === "number" ? args.timeout_ms : 10_000;
+      const ms = typeof args.ms === "number" ? args.ms : 0;
+      return Math.min(Math.max(timeout, ms), 120_000) + 10_000;
+    }
+    case "chrome_handoff":
+      return Math.min(MAX_TIMEOUT_S, Math.ceil(handoffMs(args) / 1000) + 5) * 1000;
+    default:
+      return DEFAULT_TIMEOUT_MS;
+  }
+}
+
 export interface ToolEnv {
   bridge: Bridge;
   store: DeviceStore;
@@ -173,8 +195,10 @@ export function chromeTools(env: ToolEnv): ToolDef[] {
       ? null
       : text(
           bridge.state.kind === "starting"
-            ? "The Chrome bridge is still starting; try again."
-            : bridge.state.message,
+            ? "The Chrome bridge is not running; try again."
+            : bridge.state.kind === "inuse"
+              ? `Port ${bridge.state.port} is held by another program. Set VIXI_CHROME_PORT to a free port (the extension must then be re-paired).`
+              : bridge.state.message,
           true,
         );
 
@@ -219,10 +243,9 @@ export function chromeTools(env: ToolEnv): ToolDef[] {
     const devices = bridge.devices();
     const def = store.read().defaultDeviceId;
     return {
-      bridge: bridge.state.kind,
-      ...(bridge.state.kind === "busy" || bridge.state.kind === "error"
-        ? { message: bridge.state.message }
-        : {}),
+      bridge: bridge.state.kind === "listening" ? "owner" : bridge.state.kind,
+      pid: process.pid,
+      ...(bridge.state.kind === "error" ? { message: bridge.state.message } : {}),
       port: bridge.port,
       url: bridge.origin,
       defaultDeviceId: def,
@@ -454,7 +477,7 @@ export function chromeTools(env: ToolEnv): ToolDef[] {
       ),
       run: (args) =>
         call("browser.batch", args, pick(args, ["steps", "continueOnError", "snapshot"]), {
-          timeoutMs: 180_000,
+          timeoutMs: toolTimeoutMs("chrome_batch", args),
         }),
     },
     {
@@ -473,7 +496,7 @@ export function chromeTools(env: ToolEnv): ToolDef[] {
       }),
       run: (args) =>
         call("browser.draw", args, pick(args, ["points", "strokes", "smooth", "durationMs"]), {
-          timeoutMs: 120_000,
+          timeoutMs: toolTimeoutMs("chrome_draw", args),
         }),
     },
     {
@@ -518,16 +541,13 @@ export function chromeTools(env: ToolEnv): ToolDef[] {
         ms: { type: "number" },
         timeout_ms: { type: "number", description: "Default 10000, max 120000." },
       }),
-      run: (args) => {
-        const timeout = typeof args.timeout_ms === "number" ? args.timeout_ms : 10_000;
-        const ms = typeof args.ms === "number" ? args.ms : 0;
-        return call(
+      run: (args) =>
+        call(
           "browser.wait",
           args,
           pick(args, ["text", "selector", "gone", "url_contains", "ms", "timeout_ms"]),
-          { timeoutMs: Math.min(Math.max(timeout, ms), 120_000) + 10_000 },
-        );
-      },
+          { timeoutMs: toolTimeoutMs("chrome_wait", args) },
+        ),
     },
     {
       name: "chrome_dialog",
@@ -555,19 +575,13 @@ export function chromeTools(env: ToolEnv): ToolDef[] {
         },
         ["message"],
       ),
-      run: (args) => {
-        const ms =
-          typeof args.timeoutMs === "number" && args.timeoutMs > 0 ? args.timeoutMs : 300_000;
-        const timeoutS = Math.min(MAX_TIMEOUT_S, Math.ceil(ms / 1000) + 5);
-        return call(
+      run: (args) =>
+        call(
           "browser.handoff",
           args,
-          { message: args.message, timeoutMs: ms },
-          {
-            timeoutMs: timeoutS * 1000,
-          },
-        );
-      },
+          { message: args.message, timeoutMs: handoffMs(args) },
+          { timeoutMs: toolTimeoutMs("chrome_handoff", args) },
+        ),
     },
   ];
 }
