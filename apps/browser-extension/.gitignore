@@ -2,3 +2,4 @@ dist/
 dist-zip/
 test-results/
 playwright-report/
+dist-mcp/
