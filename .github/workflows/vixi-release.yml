@@ -166,10 +166,12 @@ jobs:
       - name: Prepare native Android project
         run: ./node_modules/.bin/vp run --filter @t3tools/mobile-nitro prepare:native
       - name: Write Firebase config if present
-        if: ${{ secrets.VIXI_ANDROID_GOOGLE_SERVICES_JSON != '' }}
         env:
           CONFIG: ${{ secrets.VIXI_ANDROID_GOOGLE_SERVICES_JSON }}
-        run: printf '%s' "$CONFIG" > apps/mobile-nitro/android/app/google-services.json
+        run: |
+          if [ -n "$CONFIG" ]; then
+            printf '%s' "$CONFIG" > apps/mobile-nitro/android/app/google-services.json
+          fi
       - name: Build Android APK
         working-directory: apps/mobile-nitro/android
         env:
