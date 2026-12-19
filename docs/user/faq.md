@@ -35,7 +35,7 @@ Your agents run wherever the Vixi server runs (desktop, server, or VPS). Run `vi
 
 ## How do I use Vixi on my phone?
 
-Install the [iOS](https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824) or [Android](https://play.google.com/store/apps/details?id=com.t3tools.t3code) app and connect it to your computer with Vixi Connect or a pairing link. The phone is a remote control—your host computer runs the agents and must stay on. See [Mobile app](./install.md#mobile-app) and [Remote access](./remote-access.md).
+Install the [Android app](https://github.com/AradHajari/vixi/releases/latest/download/Vixi-android.apk) and connect it to your computer with Vixi Connect or a pairing link. On an iPhone, use [web.tavix.dev](https://web.tavix.dev); there is no Vixi iPhone app yet. The phone is a remote control—your host computer runs the agents and must stay on. See [Mobile app](./install.md#mobile-app) and [Remote access](./remote-access.md).
 
 ## Why does Vixi Connect keep disconnecting?
 

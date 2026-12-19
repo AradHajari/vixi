@@ -75,9 +75,8 @@ Select a WSL distro in **Settings → Sharing & access** to run agents and proje
 
 ## Mobile app
 
-Install from the [App Store](https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824) or [Google Play](https://play.google.com/store/apps/details?id=com.t3tools.t3code) (QR codes are also in **Settings → About → Mobile app**). The mobile app connects to a server on another machine via [remote access](./remote-access.md).
+Android: install [Vixi-android.apk](https://github.com/AradHajari/vixi/releases/latest/download/Vixi-android.apk) from the latest release (the QR code is also in **Settings → About → Mobile app**). The mobile app connects to a server on another machine via [remote access](./remote-access.md). There is no Vixi iPhone app yet; on an iPhone, use [web.tavix.dev](https://web.tavix.dev) in the browser.
 
-- Store builds work with both Stable and Nightly servers. Optional Android beta APKs are under [Android beta releases](https://github.com/AradHajari/vixi/releases?q=android-beta-).
 - If the mobile app crashes on launch, open **Settings → Diagnostics** on the next launch to copy recent startup crash reports.
 
 ## Providers
