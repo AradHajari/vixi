@@ -69,7 +69,7 @@ export function setupActions(
     if (permission === "driver") {
       return {
         permission,
-        label: "Install cua-driver",
+        label: "Install Vixi Computer Use driver",
         url: "npx @vixi/computer-use fetch-driver",
       };
     }
@@ -77,14 +77,15 @@ export function setupActions(
       if (permission === "accessibility") {
         return {
           permission,
-          label: "Turn on CuaDriver in Privacy & Security → Accessibility",
+          label: "Turn on Vixi Computer Use in Privacy & Security → Accessibility",
           url: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility",
         };
       }
       if (permission === "screen_recording") {
         return {
           permission,
-          label: "Turn on CuaDriver in Privacy & Security → Screen & System Audio Recording",
+          label:
+            "Turn on Vixi Computer Use in Privacy & Security → Screen & System Audio Recording",
           url: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture",
         };
       }
