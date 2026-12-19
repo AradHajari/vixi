@@ -34,6 +34,15 @@ export function healthFromDriver(
   platform: HealthReport["platform"],
 ): HealthReport {
   if (!raw) return { platform, ok: false, missing: ["driver"] };
+  const refusal = raw.refusal as { readonly code?: string } | undefined;
+  if (raw.status === "refused" && refusal?.code === "permissions_pending") {
+    return {
+      platform,
+      ...(typeof raw.driver_version === "string" ? { driverVersion: raw.driver_version } : {}),
+      ok: false,
+      missing: platform === "darwin" ? ["accessibility", "screen_recording"] : ["accessibility"],
+    };
+  }
   const checks = (Array.isArray(raw.checks) ? raw.checks : []) as ReadonlyArray<{
     name?: string;
     status?: string;
