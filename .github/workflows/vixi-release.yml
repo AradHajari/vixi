@@ -39,16 +39,26 @@ jobs:
     outputs:
       version: ${{ steps.ver.outputs.version }}
       tag: ${{ steps.ver.outputs.tag }}
+      desktop_matrix: ${{ steps.ver.outputs.desktop_matrix }}
     steps:
       - id: ver
         run: |
           if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
             v="${{ inputs.version }}"
+            f="${{ inputs.desktop_filter }}"
           else
             v="${GITHUB_REF_NAME#v}"
+            f="all"
           fi
           echo "version=$v" >> "$GITHUB_OUTPUT"
           echo "tag=v$v" >> "$GITHUB_OUTPUT"
+          all='[{"label":"macOS arm64","runner":"macos-26","platform":"mac","target":"dmg","arch":"arm64","rust_target":"aarch64-apple-darwin"},{"label":"macOS x64","runner":"macos-26","platform":"mac","target":"dmg","arch":"x64","rust_target":"x86_64-apple-darwin"},{"label":"Linux x64","runner":"ubuntu-24.04","platform":"linux","target":"AppImage","arch":"x64","rust_target":"x86_64-unknown-linux-gnu"},{"label":"Windows x64","runner":"windows-latest","platform":"win","target":"nsis","arch":"x64","rust_target":"x86_64-pc-windows-msvc"}]'
+          if [[ -n "$f" && "$f" != "all" ]]; then
+            mat=$(echo "$all" | jq -c --arg p "$f" '[.[] | select(.platform == $p)]')
+          else
+            mat="$all"
+          fi
+          echo "desktop_matrix=$mat" >> "$GITHUB_OUTPUT"
 
   web-and-site:
     name: Build Web, Server, Marketing & Docs
@@ -84,38 +94,13 @@ jobs:
 
   desktop:
     name: Desktop (${{ matrix.label }})
-    if: ${{ inputs.desktop_filter == '' || inputs.desktop_filter == 'all' || inputs.desktop_filter == matrix.platform }}
     runs-on: ${{ matrix.runner }}
     needs: meta
     timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - label: macOS arm64
-            runner: macos-26
-            platform: mac
-            target: dmg
-            arch: arm64
-            rust_target: aarch64-apple-darwin
-          - label: macOS x64
-            runner: macos-26
-            platform: mac
-            target: dmg
-            arch: x64
-            rust_target: x86_64-apple-darwin
-          - label: Linux x64
-            runner: ubuntu-24.04
-            platform: linux
-            target: AppImage
-            arch: x64
-            rust_target: x86_64-unknown-linux-gnu
-          - label: Windows x64
-            runner: windows-latest
-            platform: win
-            target: nsis
-            arch: x64
-            rust_target: x86_64-pc-windows-msvc
+        include: ${{ fromJson(needs.meta.outputs.desktop_matrix) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
