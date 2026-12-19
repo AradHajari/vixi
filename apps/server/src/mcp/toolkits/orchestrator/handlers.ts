@@ -1,7 +1,9 @@
 import { OrchestratorMcpFailure } from "@t3tools/contracts";
 import { OrchestratorToolkit } from "./tools.ts";
 import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
 
+import * as ThreadCompletionWatchService from "../../../orchestration-v2/ThreadCompletionWatchService.ts";
 import * as PeerForwarding from "../../../peer/PeerForwarding.ts";
 import * as PeerLinkRequests from "../../../peer/PeerLinkRequests.ts";
 import * as PeerLinks from "../../../peer/PeerLinks.ts";
@@ -225,7 +227,27 @@ const handlers = {
         Effect.gen(function* () {
           const scope = yield* McpInvocationContext.McpInvocationContext;
           const service = yield* OrchestratorMcpService.OrchestratorMcpService;
-          return yield* service.sendToThread(scope, input);
+          const sent = yield* service.sendToThread(scope, input);
+          if (
+            input.notifyOnCompletion === true &&
+            scope.thread !== undefined &&
+            sent.taskId === undefined
+          ) {
+            const watches = yield* Effect.serviceOption(
+              ThreadCompletionWatchService.ThreadCompletionWatchService,
+            );
+            if (Option.isSome(watches)) {
+              yield* watches.value.watch({
+                callerThreadId: scope.thread.threadId,
+                callerProviderInstanceId: scope.thread.providerInstanceId,
+                targetThreadId: sent.threadId,
+                targetRunId: sent.runId,
+                targetLink: sent.link,
+                source: "send",
+              });
+            }
+          }
+          return sent;
         }),
     ),
     // There the thread's parent is here, so only this side can make a follow-up a task.
@@ -233,7 +255,28 @@ const handlers = {
       Effect.gen(function* () {
         const scope = yield* McpInvocationContext.McpInvocationContext;
         const remote = yield* RemoteDelegation.RemoteDelegation;
-        return yield* remote.followUp(scope, environmentId, input, sent);
+        const result = yield* remote.followUp(scope, environmentId, input, sent);
+        if (
+          input.notifyOnCompletion === true &&
+          scope.thread !== undefined &&
+          result.taskId === undefined
+        ) {
+          const watches = yield* Effect.serviceOption(
+            ThreadCompletionWatchService.ThreadCompletionWatchService,
+          );
+          if (Option.isSome(watches)) {
+            yield* watches.value.watch({
+              callerThreadId: scope.thread.threadId,
+              callerProviderInstanceId: scope.thread.providerInstanceId,
+              targetEnvironmentId: environmentId,
+              targetThreadId: result.threadId,
+              targetRunId: result.runId,
+              targetLink: result.link,
+              source: "send",
+            });
+          }
+        }
+        return result;
       }),
   ),
   t3_thread_wait: McpToolAccess.reads((input) =>
