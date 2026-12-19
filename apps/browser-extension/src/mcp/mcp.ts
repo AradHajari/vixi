@@ -28,7 +28,12 @@ const rpcError = (id: unknown, code: number, message: string) => ({
   error: { code, message },
 });
 
-export function createMcpHandler(o: { name: string; version: string; tools: ToolDef[] }) {
+export function createMcpHandler(o: {
+  name: string;
+  version: string;
+  tools: ToolDef[];
+  instructions?: string;
+}) {
   const byName = new Map(o.tools.map((t) => [t.name, t]));
   return async function handle(msg: unknown): Promise<Json | null> {
     const m = msg as Json;
@@ -51,6 +56,7 @@ export function createMcpHandler(o: { name: string; version: string; tools: Tool
           protocolVersion,
           capabilities: { tools: {} },
           serverInfo: { name: o.name, version: o.version },
+          ...(o.instructions ? { instructions: o.instructions } : {}),
         });
       }
       case "ping":
