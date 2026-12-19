@@ -12991,6 +12991,23 @@
   "4cb0bbfb023ca013": "Memory updated",
   "8e88b50348971297": "View",
   "db2b6aab641eef16": "Undo",
+  "c2a3620e345d59ff": "Personal memory",
+  "9d34b97cc0e90e08": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " memory"],
+        "other": [["count"], " memories"]
+      }
+    ],
+    " · ",
+    ["pinned"],
+    " pinned · ",
+    ["hot"],
+    " hot"
+  ],
+  "58802e668f9f3104": "Local only",
   "a387d89c12160aca": "Relation",
   "f9de626213701337": "Preference",
   "32c8f07416e3ad3e": "Fact",
@@ -17022,6 +17039,9 @@
   "1ee723c0197d6afc": "Loading span names...",
   "ee028b4f46a2c336": "CPU",
   "09cc0b4b5cb9b64b": "Memory",
+  "e20f5ac8d00c3e13": "Open memory map",
+  "01e782f30c3a6067": "No memories yet. Agents keep lasting facts you share, like the tools you prefer.",
+  "2dbffce6fe8482fd": "Nothing is hot right now. Memories warm up as agents recall them.",
   "eb630eef24d5c30a": "PID",
   "6d1395f41c06e0c9": "Type",
   "a2d779b25fa4a143": "Kill",
@@ -17930,6 +17950,7 @@
   "b447d6cc43e835b5": "On",
   "e0cd8da1b19a11bb": "Not yet",
   "0724ca8fcf1559b5": [["_gt_1"], " changes waiting"],
+  "6e01c8bd007c7864": "Synced",
   "e76df5c016d9e75d": "Not seen yet",
   "0653e0d93d4ec4b6": ["Last seen ", ["_gt_1"]],
   "cf6dd5eb5d624b4b": "Microphones, preferred first",

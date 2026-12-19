@@ -13189,6 +13189,24 @@
   "4cb0bbfb023ca013": "Memoria actualizada",
   "8e88b50348971297": "Ver",
   "db2b6aab641eef16": "Deshacer",
+  "c2a3620e345d59ff": "Memoria personal",
+  "9d34b97cc0e90e08": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " recuerdo"],
+        "other": [["count"], " recuerdos"]
+      }
+    ],
+    " · ",
+    ["pinned"],
+    " fijados",
+    " · ",
+    ["hot"],
+    " activos"
+  ],
+  "58802e668f9f3104": "Solo local",
   "a387d89c12160aca": "Relación",
   "f9de626213701337": "Preferencia",
   "32c8f07416e3ad3e": "Hecho",
@@ -17208,6 +17226,9 @@
   "1ee723c0197d6afc": "Cargando nombres de span...",
   "ee028b4f46a2c336": "CPU",
   "09cc0b4b5cb9b64b": "Memoria",
+  "e20f5ac8d00c3e13": "Abrir mapa de memoria",
+  "01e782f30c3a6067": "Aún no hay recuerdos. Los agentes guardan datos duraderos que compartes, como las herramientas que prefieres.",
+  "2dbffce6fe8482fd": "Nada está activo ahora. Los recuerdos se activan cuando los agentes los recuperan.",
   "eb630eef24d5c30a": "PID",
   "6d1395f41c06e0c9": "Tipo",
   "a2d779b25fa4a143": "Finalizar",
@@ -18131,6 +18152,7 @@
   "b447d6cc43e835b5": "Activada",
   "e0cd8da1b19a11bb": "Todavía no",
   "0724ca8fcf1559b5": [["_gt_1"], " cambios pendientes"],
+  "6e01c8bd007c7864": "Sincronizado",
   "e76df5c016d9e75d": "Aún no visto",
   "0653e0d93d4ec4b6": ["Visto por última vez ", ["_gt_1"]],
   "cf6dd5eb5d624b4b": "Micrófonos, el preferido primero",

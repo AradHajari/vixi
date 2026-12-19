@@ -4,6 +4,13 @@
   "private": true,
   "description": "Personal, local-first weighted graph memory shared by every coding agent: op-log, plasticity, scoped hybrid recall, encrypted sync.",
   "license": "MIT",
+  "files": [
+    "src",
+    "!src/**/*.test.ts",
+    "!src/core/testHelpers.ts",
+    "scripts",
+    "README.md"
+  ],
   "type": "module",
   "exports": {
     ".": {

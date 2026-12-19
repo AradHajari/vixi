@@ -13275,6 +13275,24 @@
   "4cb0bbfb023ca013": "Mémoire mise à jour",
   "8e88b50348971297": "Voir",
   "db2b6aab641eef16": "Annuler",
+  "c2a3620e345d59ff": "Mémoire personnelle",
+  "9d34b97cc0e90e08": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " souvenir"],
+        "other": [["count"], " souvenirs"]
+      }
+    ],
+    " · ",
+    ["pinned"],
+    " épinglés",
+    " · ",
+    ["hot"],
+    " actifs"
+  ],
+  "58802e668f9f3104": "Local uniquement",
   "a387d89c12160aca": "Relation",
   "f9de626213701337": "Préférence",
   "32c8f07416e3ad3e": "Fait",
@@ -17311,6 +17329,9 @@
   "1ee723c0197d6afc": "Chargement des noms de spans...",
   "ee028b4f46a2c336": "CPU",
   "09cc0b4b5cb9b64b": "Mémoire",
+  "e20f5ac8d00c3e13": "Ouvrir la carte mémoire",
+  "01e782f30c3a6067": "Aucun souvenir pour l'instant. Les agents retiennent les faits durables que vous partagez, comme vos outils préférés.",
+  "2dbffce6fe8482fd": "Rien n'est actif pour le moment. Les souvenirs se réchauffent quand les agents les rappellent.",
   "eb630eef24d5c30a": "PID",
   "6d1395f41c06e0c9": "Type",
   "a2d779b25fa4a143": "Tuer",
@@ -18231,6 +18252,7 @@
   "b447d6cc43e835b5": "Activée",
   "e0cd8da1b19a11bb": "Pas encore",
   "0724ca8fcf1559b5": [["_gt_1"], " modifications en attente"],
+  "6e01c8bd007c7864": "Synchronisé",
   "e76df5c016d9e75d": "Pas encore vu",
   "0653e0d93d4ec4b6": ["Vu pour la dernière fois ", ["_gt_1"]],
   "cf6dd5eb5d624b4b": "Microphones, par ordre de préférence",

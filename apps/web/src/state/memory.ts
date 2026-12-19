@@ -36,6 +36,14 @@ export const memoryEnvironment = {
     staleTimeMs: 0,
     refreshTrigger: ({ environmentId }) => revision({ environmentId, input: {} }),
   }),
+  /** The new-thread Memory card's counts and hottest memories, refetched on every revision. */
+  overview: createEnvironmentRpcQueryAtomFamily(connectionAtomRuntime, {
+    label: "environment-data:memory:overview",
+    tag: WS_METHODS.memoryList,
+    staleTimeMs: 0,
+    idleTtlMs: 30_000,
+    refreshTrigger: ({ environmentId }) => revision({ environmentId, input: {} }),
+  }),
   list: createEnvironmentRpcCommand(connectionAtomRuntime, {
     label: "environment-data:memory:list",
     tag: WS_METHODS.memoryList,

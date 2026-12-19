@@ -14306,6 +14306,25 @@
   "4cb0bbfb023ca013": "Zaktualizowano pamięć",
   "8e88b50348971297": "Pokaż",
   "db2b6aab641eef16": "Cofnij",
+  "c2a3620e345d59ff": "Pamięć osobista",
+  "9d34b97cc0e90e08": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " wspomnienie"],
+        "few": [["count"], " wspomnienia"],
+        "many": [["count"], " wspomnień"],
+        "other": [["count"], " wspomnienia"]
+      }
+    ],
+    " · ",
+    ["pinned"],
+    " przypiętych · ",
+    ["hot"],
+    " aktywnych"
+  ],
+  "58802e668f9f3104": "Tylko lokalnie",
   "a387d89c12160aca": "Relacja",
   "f9de626213701337": "Preferencja",
   "32c8f07416e3ad3e": "Fakt",
@@ -18643,6 +18662,9 @@
   "1ee723c0197d6afc": "Ładowanie nazw spanów...",
   "ee028b4f46a2c336": "CPU",
   "09cc0b4b5cb9b64b": "Pamięć",
+  "e20f5ac8d00c3e13": "Otwórz mapę pamięci",
+  "01e782f30c3a6067": "Brak wspomnień. Agenci zapamiętują trwałe fakty, którymi się dzielisz, np. preferowane narzędzia.",
+  "2dbffce6fe8482fd": "Nic nie jest teraz aktywne. Wspomnienia nabierają znaczenia, gdy agenci je przywołują.",
   "eb630eef24d5c30a": "PID",
   "6d1395f41c06e0c9": "Typ",
   "a2d779b25fa4a143": "Zabij",
@@ -19603,6 +19625,7 @@
   "b447d6cc43e835b5": "Włączona",
   "e0cd8da1b19a11bb": "Jeszcze nie",
   "0724ca8fcf1559b5": ["Oczekujące zmiany: ", ["_gt_1"]],
+  "6e01c8bd007c7864": "Zsynchronizowano",
   "e76df5c016d9e75d": "Jeszcze nie widziano",
   "0653e0d93d4ec4b6": ["Ostatnio widziano ", ["_gt_1"]],
   "cf6dd5eb5d624b4b": "Mikrofony, preferowane najpierw",

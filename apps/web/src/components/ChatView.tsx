@@ -360,6 +360,7 @@ import {
   type ComposerPromptHistory,
 } from "./chat/composerPromptHistory";
 import { DraftHeroHeadline } from "./chat/DraftHeroHeadline";
+import { MemoryHomeCard } from "./memory/MemoryHomeCard";
 import { ExpandedImageDialogHost, openExpandedImagePreview } from "./chat/ExpandedImageDialog";
 import { pendingDraftWork } from "./chat/pendingDraftWork";
 import {
@@ -4723,6 +4724,11 @@ export default function ChatView(props: ChatViewProps) {
                         // Short windows keep the notice in flow so it can use the space above.
                         <div className="absolute inset-x-0 top-full flex flex-col gap-1 pt-4 [@media(max-height:34rem)]:static">
                           <ComposerBannerStack items={composerBannerItems} detached />
+                        </div>
+                      ) : isDraftHeroState && environmentId !== null ? (
+                        // Short windows have no room under the centered composer.
+                        <div className="absolute inset-x-0 top-full pt-4 [@media(max-height:40rem)]:hidden">
+                          <MemoryHomeCard environmentId={environmentId} />
                         </div>
                       ) : null}
                     </div>

@@ -637,7 +637,11 @@ export class MapScene {
       if (this.#graph.hasNode(id)) this.#graph.mergeNodeAttributes(id, { x, y });
     }
     run.calm = moved / Math.max(1, run.free.size) < LAYOUT_CALM ? run.calm + 1 : 0;
-    if (run.calm >= 5 || performance.now() - run.startedAt > LAYOUT_CAP_MS) this.#finishLayout();
+    // Ticks fire inside the FA2 supervisor's message handler, which writes to its matrices after
+    // we return; killing it synchronously here nulls them first and throws.
+    if (run.calm >= 5 || performance.now() - run.startedAt > LAYOUT_CAP_MS) {
+      queueMicrotask(() => this.#finishLayout());
+    }
   }
 
   #finishLayout() {

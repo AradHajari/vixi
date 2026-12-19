@@ -280,9 +280,47 @@ export const diff = (change: FileChange, maxLines = 120): string => {
     ...b.slice(head, b.length - tail).map((line) => `+${line}`),
     ...b.slice(b.length - tail, b.length - tail + context).map((line) => ` ${line}`),
   ];
-  return out.length > maxLines
-    ? [...out.slice(0, maxLines), `… ${out.length - maxLines} more lines`].join("\n")
-    : out.join("\n");
+  if (out.length <= maxLines) return out.join("\n");
+  // Re-serializing a large JSON config (escapes, spacing) can widen the hunk to most of the
+  // file and push the added entry past the cut, so name what changed instead.
+  const paths = changedJsonPaths(change.before, change.after);
+  if (paths !== null) {
+    return [
+      `--- ${change.path}`,
+      `+++ ${change.path}`,
+      ...paths.map((path) => `~ ${path}`),
+      `(${out.length - 3} lines differ in formatting; only the keys above change)`,
+    ].join("\n");
+  }
+  return [...out.slice(0, maxLines), `… ${out.length - maxLines} more lines`].join("\n");
+};
+
+const changedJsonPaths = (before: string | null, after: string): ReadonlyArray<string> | null => {
+  let a: unknown;
+  let b: unknown;
+  try {
+    a = before === null ? {} : JSON.parse(before);
+    b = JSON.parse(after);
+  } catch {
+    return null;
+  }
+  const paths: Array<string> = [];
+  const isObject = (value: unknown): value is Record<string, unknown> =>
+    typeof value === "object" && value !== null && !Array.isArray(value);
+  const walk = (x: unknown, y: unknown, path: string, depth: number) => {
+    if (JSON.stringify(x) === JSON.stringify(y)) return;
+    if (depth < 3 && isObject(x) && isObject(y)) {
+      for (const key of new Set([...Object.keys(x), ...Object.keys(y)])) {
+        walk(x[key], y[key], `${path}.${key}`, depth + 1);
+      }
+      return;
+    }
+    paths.push(
+      `${path.slice(1)} ${x === undefined ? "added" : y === undefined ? "removed" : "changed"}`,
+    );
+  };
+  walk(a, b, "", 0);
+  return paths;
 };
 
 /** Read-only: which clients already have our entry. */

@@ -13324,6 +13324,24 @@
   "4cb0bbfb023ca013": "Gedächtnis aktualisiert",
   "8e88b50348971297": "Ansehen",
   "db2b6aab641eef16": "Rückgängig",
+  "c2a3620e345d59ff": "Persönliches Gedächtnis",
+  "9d34b97cc0e90e08": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " Erinnerung"],
+        "other": [["count"], " Erinnerungen"]
+      }
+    ],
+    " · ",
+    ["pinned"],
+    " angeheftet",
+    " · ",
+    ["hot"],
+    " aktiv"
+  ],
+  "58802e668f9f3104": "Nur lokal",
   "a387d89c12160aca": "Beziehung",
   "f9de626213701337": "Vorliebe",
   "32c8f07416e3ad3e": "Fakt",
@@ -17294,6 +17312,9 @@
   "1ee723c0197d6afc": "Span-Namen werden geladen...",
   "ee028b4f46a2c336": "CPU",
   "09cc0b4b5cb9b64b": "Arbeitsspeicher",
+  "e20f5ac8d00c3e13": "Gedächtniskarte öffnen",
+  "01e782f30c3a6067": "Noch keine Erinnerungen. Agenten behalten dauerhafte Fakten, die du teilst, etwa deine bevorzugten Tools.",
+  "2dbffce6fe8482fd": "Gerade ist nichts aktiv. Erinnerungen werden wärmer, wenn Agenten sie abrufen.",
   "eb630eef24d5c30a": "PID",
   "6d1395f41c06e0c9": "Typ",
   "a2d779b25fa4a143": "Beenden",
@@ -18215,6 +18236,7 @@
   "b447d6cc43e835b5": "An",
   "e0cd8da1b19a11bb": "Noch nicht",
   "0724ca8fcf1559b5": [["_gt_1"], " Änderungen ausstehend"],
+  "6e01c8bd007c7864": "Synchronisiert",
   "e76df5c016d9e75d": "Noch nicht gesehen",
   "0653e0d93d4ec4b6": ["Zuletzt gesehen ", ["_gt_1"]],
   "cf6dd5eb5d624b4b": "Mikrofone, bevorzugte zuerst",

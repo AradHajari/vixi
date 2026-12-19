@@ -13136,6 +13136,24 @@
   "4cb0bbfb023ca013": "Minnet uppdaterat",
   "8e88b50348971297": "Visa",
   "db2b6aab641eef16": "Ångra",
+  "c2a3620e345d59ff": "Personligt minne",
+  "9d34b97cc0e90e08": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " minne"],
+        "other": [["count"], " minnen"]
+      }
+    ],
+    " · ",
+    ["pinned"],
+    " fästa",
+    " · ",
+    ["hot"],
+    " heta"
+  ],
+  "58802e668f9f3104": "Endast lokalt",
   "a387d89c12160aca": "Relation",
   "f9de626213701337": "Preferens",
   "32c8f07416e3ad3e": "Fakta",
@@ -17133,6 +17151,9 @@
   "1ee723c0197d6afc": "Läser in spannamn...",
   "ee028b4f46a2c336": "CPU",
   "09cc0b4b5cb9b64b": "Minne",
+  "e20f5ac8d00c3e13": "Öppna minneskartan",
+  "01e782f30c3a6067": "Inga minnen än. Agenter sparar bestående fakta du delar, som vilka verktyg du föredrar.",
+  "2dbffce6fe8482fd": "Inget är hett just nu. Minnen värms upp när agenter hämtar dem.",
   "eb630eef24d5c30a": "PID",
   "6d1395f41c06e0c9": "Typ",
   "a2d779b25fa4a143": "Döda",
@@ -18035,6 +18056,7 @@
   "b447d6cc43e835b5": "På",
   "e0cd8da1b19a11bb": "Inte än",
   "0724ca8fcf1559b5": [["_gt_1"], " ändringar väntar"],
+  "6e01c8bd007c7864": "Synkroniserat",
   "e76df5c016d9e75d": "Inte sedd än",
   "0653e0d93d4ec4b6": ["Senast sedd ", ["_gt_1"]],
   "cf6dd5eb5d624b4b": "Mikrofoner, föredragen först",

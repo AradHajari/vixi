@@ -13231,6 +13231,24 @@
   "4cb0bbfb023ca013": "Memória atualizada",
   "8e88b50348971297": "Ver",
   "db2b6aab641eef16": "Desfazer",
+  "c2a3620e345d59ff": "Memória pessoal",
+  "9d34b97cc0e90e08": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " memória"],
+        "other": [["count"], " memórias"]
+      }
+    ],
+    " · ",
+    ["pinned"],
+    " fixadas",
+    " · ",
+    ["hot"],
+    " ativas"
+  ],
+  "58802e668f9f3104": "Somente local",
   "a387d89c12160aca": "Relação",
   "f9de626213701337": "Preferência",
   "32c8f07416e3ad3e": "Fato",
@@ -17256,6 +17274,9 @@
   "1ee723c0197d6afc": "Carregando nomes de span...",
   "ee028b4f46a2c336": "CPU",
   "09cc0b4b5cb9b64b": "Memória",
+  "e20f5ac8d00c3e13": "Abrir mapa de memória",
+  "01e782f30c3a6067": "Ainda não há memórias. Os agentes guardam fatos duradouros que você compartilha, como as ferramentas que prefere.",
+  "2dbffce6fe8482fd": "Nada está ativo agora. As memórias esquentam conforme os agentes as recuperam.",
   "eb630eef24d5c30a": "PID",
   "6d1395f41c06e0c9": "Tipo",
   "a2d779b25fa4a143": "Encerrar",
@@ -18168,6 +18189,7 @@
   "b447d6cc43e835b5": "Ativada",
   "e0cd8da1b19a11bb": "Ainda não",
   "0724ca8fcf1559b5": [["_gt_1"], " alterações pendentes"],
+  "6e01c8bd007c7864": "Sincronizado",
   "e76df5c016d9e75d": "Ainda não visto",
   "0653e0d93d4ec4b6": ["Visto pela última vez ", ["_gt_1"]],
   "cf6dd5eb5d624b4b": "Microfones, preferido primeiro",

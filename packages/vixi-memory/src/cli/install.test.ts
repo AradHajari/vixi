@@ -4,7 +4,7 @@ import * as NodePath from "node:path";
 
 import { afterEach, describe, expect, it } from "vite-plus/test";
 
-import { applyChanges, planInstall, planUninstall, type InstallTarget } from "./install.ts";
+import { applyChanges, diff, planInstall, planUninstall, type InstallTarget } from "./install.ts";
 import { main } from "./main.ts";
 
 const temps: Array<string> = [];
@@ -113,6 +113,20 @@ describe("install", () => {
     const servers = readJson(mcp).mcpServers;
     expect(Object.keys(servers)).toEqual(["personal-memory", "keep"]);
     expect(servers["personal-memory"]?.command).toBe("/usr/local/bin/node");
+  });
+
+  it("names the changed keys when re-serializing a large config would bury the entry", () => {
+    const home = fakeHome();
+    const claudeJson = NodePath.join(home, ".claude.json");
+    // Escaped non-ASCII, as Claude Code writes it, re-serializes on every line that holds it.
+    const notes = Object.fromEntries(
+      Array.from({ length: 200 }, (_, index) => [`note${index}`, "a \u2014 b"]),
+    );
+    write(claudeJson, JSON.stringify({ notes }, null, 2).replaceAll("\u2014", "\\u2014"));
+    const [change] = planInstall("claude", target(home));
+    const preview = diff(change!);
+    expect(preview).toContain("~ mcpServers added");
+    expect(preview).not.toContain("notes");
   });
 
   it("merges the Codex TOML table and removes only it", () => {
