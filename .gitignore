@@ -51,5 +51,6 @@ node_modules/
 .pnpm-store/
 
 /packages/ssh/.ssh-launcher-test-*/
+/packages/computer-use/assets/vixi-overlay
 
 .dev-home/

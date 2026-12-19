@@ -237,6 +237,14 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
       transparent calc(var(--chat-composer-attachment-overlap) + 10px)
     );
   --color-zinc-25: oklch(99.2% 0 0);
+  /* Vixi Computer Use stage and overlay tokens (matches Chrome Use overlay). */
+  --color-vixi-stage: #0b0b10;
+  --color-vixi-stage-fg: #f5f5f7;
+  --color-vixi-brand: #ef4036;
+  --color-vixi-danger: #ff6369;
+  --shadow-vixi-frame: inset 0 0 0 2.5px #ef4036, inset 0 0 24px 2px rgb(239 64 54 / 34%);
+  --shadow-vixi-dock: 0 0 0 1px rgb(255 255 255 / 10%), 0 12px 32px -8px rgb(0 0 0 / 70%);
+  --drop-shadow-vixi-cursor: 0 2px 4px rgb(0 0 0 / 45%);
   --animate-skeleton: skeleton 2.4s infinite;
   /* Duty-cycled indicator animations: long holds with stepped ramps, so the
      compositor updates discrete frames instead of every vsync. */

@@ -17,6 +17,13 @@ const NO_STREAM_ATOM = Atom.make(AsyncResult.initial<ComputerStreamFrame, never>
   Atom.withLabel("environment-data:computer:stream:none"),
 );
 
+const VIXI_ARROW_PATH =
+  "M3.6 3.1c-1.1-.4-2.1.6-1.7 1.7l6.5 19c.4 1.1 1.9 1.1 2.3 0l3.1-8.2 8.2-3.1c1.1-.4 1.1-1.9 0-2.3L3.6 3.1Z";
+const VIXI_LOGO_SQUARES =
+  "M30 0H94A30 30 0 0 1 124 30V94A30 30 0 0 1 94 124H30A30 30 0 0 1 0 94V30A30 30 0 0 1 30 0ZM322 0H386A30 30 0 0 1 416 30V94A30 30 0 0 1 386 124H322A30 30 0 0 1 292 94V30A30 30 0 0 1 322 0ZM30 292H94A30 30 0 0 1 124 322V386A30 30 0 0 1 94 416H30A30 30 0 0 1 0 386V322A30 30 0 0 1 30 292ZM322 292H386A30 30 0 0 1 416 322V386A30 30 0 0 1 386 416H322A30 30 0 0 1 292 386V322A30 30 0 0 1 322 292Z";
+const VIXI_LOGO_STAR =
+  "M145 21L197.58 177.06A11 11 0 0 0 218.42 177.06L271 21L271 94A51 51 0 0 0 322 145L395 145L238.94 197.58A11 11 0 0 0 238.94 218.42L395 271L322 271A51 51 0 0 0 271 322L271 395L218.42 238.94A11 11 0 0 0 197.58 238.94L145 395L145 322A51 51 0 0 0 94 271L21 271L177.06 218.42A11 11 0 0 0 177.06 197.58L21 145L94 145A51 51 0 0 0 145 94L145 21Z";
+
 /**
  * A live view of the window an agent is driving. It subscribes only while on screen in a visible
  * tab and not paused; the host captures only while someone is subscribed.
@@ -85,9 +92,14 @@ export function ScreenTile({
       ref={rootRef}
       role="group"
       aria-label={gt`Live view of the agent's window`}
-      className={cn("flex min-w-0 flex-col gap-2", className)}
+      className={cn("flex min-w-0 flex-col gap-2.5", className)}
     >
-      <div className="relative overflow-hidden rounded-lg border border-border bg-muted/40">
+      <div
+        className={cn(
+          "relative overflow-hidden rounded-lg border bg-muted/40",
+          streaming ? "border-vixi-brand/80" : "border-border",
+        )}
+      >
         {frame && streaming ? (
           <img
             src={`data:${frame.mime};base64,${frame.data}`}
@@ -102,17 +114,34 @@ export function ScreenTile({
             {paused ? gt`Paused` : streaming ? gt`Connecting…` : gt`Not watching`}
           </div>
         )}
+        {streaming ? (
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-vixi-frame"
+          />
+        ) : null}
         {frame && streaming && cursor && frame.cursor ? (
           <span
             aria-hidden
-            className="pointer-events-none absolute"
+            className="pointer-events-none absolute transition-[left,top] duration-200 ease-out"
             style={{ left: cursor.left, top: cursor.top }}
           >
-            <span className="absolute -top-1.5 -left-1.5 size-3 rounded-full border-2 border-white bg-primary shadow" />
+            <svg
+              viewBox="0 0 24 24"
+              className="absolute -top-0.75 -left-0.75 size-5 overflow-visible drop-shadow-vixi-cursor"
+            >
+              <path
+                d={VIXI_ARROW_PATH}
+                fill="var(--color-vixi-brand)"
+                stroke="var(--color-zinc-25)"
+                strokeWidth="1.6"
+                strokeLinejoin="round"
+              />
+            </svg>
             <span
               className={cn(
-                "absolute top-2 max-w-48 truncate rounded bg-primary px-1.5 py-0.5 text-3xs font-medium text-primary-foreground shadow",
-                cursor.labelSide === "left" ? "right-2" : "left-2",
+                "absolute top-4 max-w-52 truncate rounded-full bg-vixi-stage/92 px-2.5 py-0.5 text-3xs font-semibold text-vixi-stage-fg shadow-lg ring-1 ring-white/15",
+                cursor.labelSide === "left" ? "right-2.5" : "left-3.5",
               )}
             >
               {frame.cursor.action
@@ -122,19 +151,37 @@ export function ScreenTile({
           </span>
         ) : null}
       </div>
-      <div className="flex flex-wrap items-center justify-end gap-2">
-        <Button size="sm" variant="outline" onClick={() => setPaused(!paused)}>
-          {paused ? <PlayIcon /> : <PauseIcon />}
-          {paused ? gt`Resume view` : gt`Pause view`}
-        </Button>
-        <Button size="sm" variant="outline" disabled={!canStop} onClick={() => void stopAgent()}>
-          <SquareIcon />
-          {gt`Stop agent`}
-        </Button>
-        <Button size="sm" disabled={!canStop} onClick={() => void takeControl()}>
-          <HandIcon />
-          {gt`Take control`}
-        </Button>
+      <div className="flex justify-center">
+        <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full bg-vixi-stage/88 py-1.5 pr-1.5 pl-3 text-vixi-stage-fg shadow-vixi-dock backdrop-blur-xl">
+          <svg viewBox="0 0 416 416" aria-hidden className="size-4.5 shrink-0">
+            <path d={VIXI_LOGO_SQUARES} fill="var(--color-zinc-25)" />
+            <path d={VIXI_LOGO_STAR} fill="var(--color-vixi-brand)" />
+          </svg>
+          <div className="flex flex-wrap items-center gap-1">
+            <Button
+              size="sm-pill"
+              variant="media-action"
+              disabled={!canStop}
+              onClick={() => void takeControl()}
+            >
+              <HandIcon />
+              {gt`Take control`}
+            </Button>
+            <Button size="sm-pill" variant="media-action" onClick={() => setPaused(!paused)}>
+              {paused ? <PlayIcon /> : <PauseIcon />}
+              {paused ? gt`Resume view` : gt`Pause view`}
+            </Button>
+            <Button
+              size="sm-pill"
+              variant="media-danger"
+              disabled={!canStop}
+              onClick={() => void stopAgent()}
+            >
+              <SquareIcon />
+              {gt`Stop agent`}
+            </Button>
+          </div>
+        </div>
       </div>
     </div>
   );

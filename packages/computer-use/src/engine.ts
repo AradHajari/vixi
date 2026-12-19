@@ -27,6 +27,7 @@ import {
   secureRows,
   wrapScreenText,
 } from "./policy.ts";
+import { noopOverlay, type ComputerOverlay } from "./overlay.ts";
 import type {
   CallerContext,
   ComputerApp,
@@ -100,6 +101,33 @@ export function cursorLabel(caller: CallerContext): string {
   return caller.label ?? `agent-${caller.threadId.slice(0, 6)}`;
 }
 
+function formatStepNote(step: { tool?: string; args?: Args } | undefined): string {
+  switch (step?.tool) {
+    case "click":
+      return "Clicking";
+    case "double_click":
+      return "Double-clicking";
+    case "right_click":
+      return "Right-clicking";
+    case "type_text":
+    case "set_value":
+      return "Typing";
+    case "press_key":
+    case "hotkey":
+      return "Pressing key";
+    case "scroll":
+      return "Scrolling";
+    case "drag":
+      return "Dragging";
+    case "move_cursor":
+      return "Moving cursor";
+    case "draw":
+      return "Drawing";
+    default:
+      return "Working";
+  }
+}
+
 export function imageSize(b64: string): { width: number; height: number } {
   const buf = Buffer.from(b64.slice(0, 8192), "base64");
   if (buf.length >= 24 && buf.toString("latin1", 1, 4) === "PNG") {
@@ -167,6 +195,7 @@ interface RawApp {
 export interface EngineOptions {
   readonly driver: () => Promise<Driver>;
   readonly consent: ConsentStore;
+  readonly overlay?: ComputerOverlay;
   readonly platform?: HealthReport["platform"];
   readonly now?: () => number;
   readonly foreground?: Partial<ForegroundHooks>;
@@ -178,6 +207,7 @@ export class ComputerEngine {
   readonly leases: LeaseTable;
   readonly observations: ObservationLog;
   private readonly consent: ConsentStore;
+  private readonly overlay: ComputerOverlay;
   private readonly getDriver: () => Promise<Driver>;
   private readonly platform: HealthReport["platform"];
   private readonly gate: ForegroundGate;
@@ -185,16 +215,29 @@ export class ComputerEngine {
   private readonly penDown = new Map<string, Target>();
   private readonly cursors = new Map<number, NonNullable<StreamFrame["cursor"]>>();
   private readonly windows = new Map<number, Target>();
+  private readonly revealedWindows = new Set<string>();
+  private readonly attachedWindows = new Map<number, string>();
   private healthyUntil = 0;
   private readonly now: () => number;
 
   constructor(options: EngineOptions) {
     this.getDriver = options.driver;
     this.consent = options.consent;
+    this.overlay = options.overlay ?? noopOverlay();
     this.platform = options.platform ?? (process.platform as HealthReport["platform"]);
     this.now = options.now ?? Date.now;
     this.leases = new LeaseTable({ now: this.now });
     this.observations = new ObservationLog({ now: this.now });
+    this.overlay.onAction((event) => {
+      if (event.event === "window_closed") {
+        const owner = this.attachedWindows.get(event.windowId);
+        this.attachedWindows.delete(event.windowId);
+        if (owner) this.revealedWindows.delete(`${owner}:${event.windowId}`);
+        return;
+      }
+      const targetThread = event.threadId ?? this.attachedWindows.get(event.windowId);
+      void this.stop(targetThread);
+    });
     const system: CallerContext = { threadId: "system", label: "vixi" };
     this.gate = new ForegroundGate({
       idleMs: options.foreground?.idleMs ?? macIdleMs,
@@ -403,6 +446,69 @@ export class ComputerEngine {
     };
   }
 
+  /**
+   * Show the target window ONCE on its first write action for a thread so macOS reveals its Space
+   * and the Space-bound overlay attaches there. Subsequent actions run silently in the background.
+   */
+  private async revealWindowOnce(
+    caller: CallerContext,
+    target: Target,
+    note?: string,
+  ): Promise<void> {
+    if (target.windowId === undefined) return;
+    const key = `${caller.threadId}:${target.windowId}`;
+    if (!this.revealedWindows.has(key)) {
+      this.revealedWindows.add(key);
+      this.attachedWindows.set(target.windowId, caller.threadId);
+      if (target.pid !== undefined) {
+        await this.drive(caller, "bring_to_front", { pid: target.pid }).catch(() => undefined);
+      }
+      this.overlay.attach({
+        windowId: target.windowId,
+        app: target.name,
+        ...(note ? { note } : {}),
+        threadId: caller.threadId,
+      });
+    } else if (note) {
+      this.overlay.note({ windowId: target.windowId, note });
+    }
+  }
+
+  private emitOverlayCursor(
+    target: Target,
+    step: { tool?: string; args?: Args } | undefined,
+    label: string,
+  ): void {
+    if (target.windowId === undefined) return;
+    const x = int(step?.args?.x) ?? int(step?.args?.from_x);
+    const y = int(step?.args?.y) ?? int(step?.args?.from_y);
+    const toX = int(step?.args?.to_x);
+    const toY = int(step?.args?.to_y);
+    this.overlay.cursor({
+      windowId: target.windowId,
+      ...(x !== undefined ? { x } : {}),
+      ...(y !== undefined ? { y } : {}),
+      ...(toX !== undefined ? { toX } : {}),
+      ...(toY !== undefined ? { toY } : {}),
+      ...(step?.tool ? { action: step.tool } : {}),
+      label,
+    });
+  }
+
+  private detachThreadOverlays(threadId?: string): void {
+    for (const key of this.revealedWindows) {
+      if (threadId === undefined || key.startsWith(`${threadId}:`)) {
+        this.revealedWindows.delete(key);
+      }
+    }
+    for (const [windowId, ownerThread] of this.attachedWindows) {
+      if (threadId === undefined || ownerThread === threadId) {
+        this.attachedWindows.delete(windowId);
+        this.overlay.detach(windowId);
+      }
+    }
+  }
+
   private async list(args: Args, caller: CallerContext): Promise<ToolOutcome> {
     const filter = str(args.app ?? args.appId)?.toLowerCase();
     const apps = (await this.listing(caller)).filter(
@@ -451,6 +557,17 @@ export class ComputerEngine {
     if ("status" in target) return target;
     const blocked = this.gateTarget(target, caller, false);
     if (blocked) return blocked;
+    if (
+      target.windowId !== undefined &&
+      this.revealedWindows.has(`${caller.threadId}:${target.windowId}`)
+    ) {
+      this.overlay.note({ windowId: target.windowId, note: "Inspecting window" });
+      this.overlay.cursor({
+        windowId: target.windowId,
+        action: "move",
+        label: "Inspecting window",
+      });
+    }
     const r = await this.drive(caller, "get_window_state", {
       ...this.windowArgs(target),
       ...(str(args.query) ? { query: args.query } : {}),
@@ -516,6 +633,11 @@ export class ComputerEngine {
         };
       }
     }
+
+    const lastStep = steps[steps.length - 1];
+    const stepNote = formatStepNote(lastStep);
+    await this.revealWindowOnce(caller, target, stepNote);
+    this.emitOverlayCursor(target, lastStep, stepNote);
 
     const batch: Args = {
       ...this.windowArgs(target),
@@ -602,6 +724,20 @@ export class ComputerEngine {
     if ("status" in target) return target;
     const gated = this.gateTarget(target, caller, true);
     if (gated) return gated;
+    await this.revealWindowOnce(caller, target, "Drawing");
+    if (target.windowId !== undefined) {
+      const start = path[0]!;
+      const end = path[path.length - 1]!;
+      this.overlay.cursor({
+        windowId: target.windowId,
+        x: Math.round(start.x),
+        y: Math.round(start.y),
+        toX: Math.round(end.x),
+        toY: Math.round(end.y),
+        action: "drag",
+        label: "Drawing",
+      });
+    }
     const driver = await this.getDriver();
     this.penDown.set(caller.threadId, target);
     try {
@@ -745,6 +881,7 @@ export class ComputerEngine {
 
   private async session(args: Args, caller: CallerContext): Promise<ToolOutcome> {
     if (args.action === "release") {
+      this.detachThreadOverlays(caller.threadId);
       return { status: "ok", result: { released: this.leases.release(caller.threadId) } };
     }
     if (args.action === "stop") return { status: "ok", result: await this.stop(caller.threadId) };
@@ -784,6 +921,7 @@ export class ComputerEngine {
       }
     }
     const released = this.leases.release(threadId);
+    this.detachThreadOverlays(threadId);
     if (threadId !== undefined) {
       this.observations.forget(threadId);
       this.consent.dropThread(threadId);

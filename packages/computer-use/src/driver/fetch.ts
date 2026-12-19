@@ -60,6 +60,19 @@ export function bundledMacIconPath(): string | undefined {
   return undefined;
 }
 
+export function bundledMacOverlayPath(): string | undefined {
+  const candidates = [
+    new URL("./vixi-overlay", import.meta.url),
+    new URL("../assets/vixi-overlay", import.meta.url),
+    new URL("../../assets/vixi-overlay", import.meta.url),
+  ];
+  for (const candidate of candidates) {
+    const filePath = NodeURL.fileURLToPath(candidate);
+    if (NodeFS.existsSync(filePath)) return filePath;
+  }
+  return undefined;
+}
+
 export function driverInstallDir(version = CUA_DRIVER_VERSION): string {
   return NodePath.join(computerHome(), "driver", version);
 }
@@ -74,6 +87,7 @@ export function ensureBrandedMacApp(
   options: {
     readonly targetDir?: string;
     readonly iconPath?: string;
+    readonly overlayPath?: string;
     readonly platform?: NodeJS.Platform;
     readonly sign?: (appBundle: string) => void;
   } = {},
@@ -86,11 +100,18 @@ export function ensureBrandedMacApp(
   const brandedApp = NodePath.join(targetDir, BRANDED_MAC_APP_NAME);
   const stampPath = NodePath.join(targetDir, ".vixi-brand-stamp");
   const iconPath = options.iconPath ?? bundledMacIconPath();
+  const overlayPath = options.overlayPath ?? bundledMacOverlayPath();
   const patchedPlist = patchMacInfoPlist(NodeFS.readFileSync(sourcePlistPath, "utf8"));
   const iconBytes = iconPath && NodeFS.existsSync(iconPath) ? NodeFS.readFileSync(iconPath) : null;
+  const overlayBytes =
+    overlayPath && NodeFS.existsSync(overlayPath) ? NodeFS.readFileSync(overlayPath) : null;
 
   const hash = NodeCrypto.createHash("sha256").update(patchedPlist);
   if (iconBytes) hash.update(iconBytes);
+  if (overlayBytes) {
+    hash.update("vixi-overlay:");
+    hash.update(overlayBytes);
+  }
   const sourceExe = NodePath.join(sourceApp, "Contents", "MacOS", "cua-driver");
   try {
     const stat = NodeFS.statSync(sourceExe);
@@ -101,7 +122,8 @@ export function ensureBrandedMacApp(
   const stamp = hash.digest("hex");
 
   const brandedExe = NodePath.join(brandedApp, "Contents", "MacOS", "cua-driver");
-  if (isExecutable(brandedExe)) {
+  const brandedOverlayExe = NodePath.join(brandedApp, "Contents", "MacOS", "vixi-overlay");
+  if (isExecutable(brandedExe) && (!overlayBytes || isExecutable(brandedOverlayExe))) {
     try {
       if (NodeFS.readFileSync(stampPath, "utf8").trim() === stamp) return brandedApp;
     } catch {
@@ -131,6 +153,13 @@ export function ensureBrandedMacApp(
       const resourcesDir = NodePath.join(staging, "Contents", "Resources");
       NodeFS.mkdirSync(resourcesDir, { recursive: true });
       NodeFS.writeFileSync(NodePath.join(resourcesDir, "AppIcon.icns"), iconBytes);
+    }
+    if (overlayBytes) {
+      const macosDir = NodePath.join(staging, "Contents", "MacOS");
+      NodeFS.mkdirSync(macosDir, { recursive: true });
+      const destOverlay = NodePath.join(macosDir, "vixi-overlay");
+      NodeFS.writeFileSync(destOverlay, overlayBytes, { mode: 0o755 });
+      NodeFS.chmodSync(destOverlay, 0o755);
     }
 
     if ((options.platform ?? process.platform) === "darwin") {
@@ -261,11 +290,23 @@ export function resolveDriverCommand(): DriverCommand | undefined {
 /**
  * macOS: start the driver daemon through LaunchServices from its branded bundle (`open -a`). The daemon is then its
  * own responsible process, so Accessibility / Screen Recording are asked for and listed once, as Vixi Computer Use.
- * Passing `--no-permissions-gate` suppresses the upstream setup wizard window.
+ * Passing `--no-permissions-gate` suppresses the upstream setup wizard window, and `--no-overlay` disables
+ * cua-driver's Space-jumping cursor in favor of Vixi's Space-bound native overlay.
  */
-export async function ensureMacDaemon(cmd: DriverCommand): Promise<void> {
-  if (process.platform !== "darwin" || !cmd.appBundle) return;
-  await execFile("open", [
+export async function ensureMacDaemon(
+  cmd: DriverCommand,
+  options: {
+    readonly platform?: NodeJS.Platform;
+    readonly exec?: (
+      file: string,
+      args: ReadonlyArray<string>,
+      execOptions?: NodeChildProcess.ExecFileOptions,
+    ) => Promise<unknown>;
+  } = {},
+): Promise<void> {
+  if ((options.platform ?? process.platform) !== "darwin" || !cmd.appBundle) return;
+  const run = options.exec ?? execFile;
+  await run("open", [
     "-g",
     "-j",
     "-a",
@@ -273,10 +314,11 @@ export async function ensureMacDaemon(cmd: DriverCommand): Promise<void> {
     "--args",
     "serve",
     "--no-permissions-gate",
+    "--no-overlay",
   ]).catch(() => undefined);
   // LaunchServices returns before the app finishes binding its socket; wait briefly for readiness.
   for (let attempt = 0; attempt < 10; attempt++) {
-    const ready = await execFile(cmd.command, ["status"], { env: { ...process.env, ...cmd.env } })
+    const ready = await run(cmd.command, ["status"], { env: { ...process.env, ...cmd.env } })
       .then(() => true)
       .catch(() => false);
     if (ready) return;

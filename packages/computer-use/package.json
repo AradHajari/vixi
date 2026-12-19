@@ -52,7 +52,8 @@
     }
   },
   "scripts": {
-    "build": "vp pack src/index.ts src/protocol.ts src/client.ts src/daemon.ts src/cli.ts --dts --platform node --clean && node -e \"require('node:fs').copyFileSync('assets/AppIcon.icns', 'dist/AppIcon.icns')\"",
+    "build:overlay": "node scripts/build-overlay.mjs",
+    "build": "vp pack src/index.ts src/protocol.ts src/client.ts src/daemon.ts src/cli.ts --dts --platform node --clean && node scripts/build-overlay.mjs && node -e \"const fs=require('node:fs'); fs.copyFileSync('assets/AppIcon.icns', 'dist/AppIcon.icns'); if (fs.existsSync('assets/vixi-overlay')) fs.copyFileSync('assets/vixi-overlay', 'dist/vixi-overlay');\"",
     "test": "vp test run --config ../../vite.config.ts --dir . --passWithNoTests"
   },
   "devDependencies": {

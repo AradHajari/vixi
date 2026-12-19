@@ -7,7 +7,12 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { resample, sampleBezier } from "./canvas.ts";
 import { ConsentStore } from "./consent.ts";
-import { BRANDED_MAC_APP_NAME, ensureBrandedMacApp, patchMacInfoPlist } from "./driver/fetch.ts";
+import {
+  BRANDED_MAC_APP_NAME,
+  ensureBrandedMacApp,
+  ensureMacDaemon,
+  patchMacInfoPlist,
+} from "./driver/fetch.ts";
 import {
   McpStdioDriver,
   type ChildLike,
@@ -15,6 +20,14 @@ import {
   type DriverResult,
 } from "./driver/mcpStdio.ts";
 import { ComputerEngine, imageSize } from "./engine.ts";
+import {
+  NativeMacOverlay,
+  type ComputerOverlay,
+  type OverlayAttachParams,
+  type OverlayCursorParams,
+  type OverlayEvent,
+  type OverlayNoteParams,
+} from "./overlay.ts";
 import {
   buildElicitationParams,
   parseElicitationScope,
@@ -100,10 +113,41 @@ class FakeCuaDriver implements Driver {
   }
 }
 
+class FakeOverlay implements ComputerOverlay {
+  readonly attaches: OverlayAttachParams[] = [];
+  readonly cursors: OverlayCursorParams[] = [];
+  readonly notes: OverlayNoteParams[] = [];
+  readonly detaches: number[] = [];
+  private readonly listeners = new Set<(event: OverlayEvent) => void>();
+
+  attach(params: OverlayAttachParams): void {
+    this.attaches.push(params);
+  }
+  cursor(params: OverlayCursorParams): void {
+    this.cursors.push(params);
+  }
+  note(params: OverlayNoteParams): void {
+    this.notes.push(params);
+  }
+  detach(windowId: number): void {
+    this.detaches.push(windowId);
+  }
+  detachAll(): void {}
+  onAction(listener: (event: OverlayEvent) => void): () => void {
+    this.listeners.add(listener);
+    return () => this.listeners.delete(listener);
+  }
+  emit(event: OverlayEvent): void {
+    for (const listener of this.listeners) listener(event);
+  }
+  close(): void {}
+}
+
 function setup(options: { readonly approvalMode?: ApprovalMode } = {}) {
   let clock = 1_000_000;
   const home = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "vixi-computer-test-"));
   const driver = new FakeCuaDriver();
+  const overlay = new FakeOverlay();
   const consent = new ConsentStore({
     device: "test-mac",
     home,
@@ -113,6 +157,7 @@ function setup(options: { readonly approvalMode?: ApprovalMode } = {}) {
   const engine = new ComputerEngine({
     driver: async () => driver,
     consent,
+    overlay,
     platform: "darwin",
     now: () => clock,
     foreground: {
@@ -139,6 +184,7 @@ function setup(options: { readonly approvalMode?: ApprovalMode } = {}) {
   return {
     engine,
     driver,
+    overlay,
     consent,
     home,
     call,
@@ -475,11 +521,14 @@ describe("macOS app branding", () => {
       );
       const fakeIcon = NodePath.join(tmp, "vixi.icns");
       NodeFS.writeFileSync(fakeIcon, "vixi-icon-bytes");
+      const fakeOverlay = NodePath.join(tmp, "vixi-overlay");
+      NodeFS.writeFileSync(fakeOverlay, "#!/bin/sh\n# v1\n", { mode: 0o755 });
 
       let signCalls = 0;
       const branded = ensureBrandedMacApp(unpacked, {
         targetDir: tmp,
         iconPath: fakeIcon,
+        overlayPath: fakeOverlay,
         platform: "darwin",
         sign: () => {
           signCalls++;
@@ -498,6 +547,9 @@ describe("macOS app branding", () => {
           "utf8",
         ),
       ).toBe("vixi-icon-bytes");
+      const bundledOverlay = NodePath.join(branded!, "Contents", "MacOS", "vixi-overlay");
+      expect(NodeFS.readFileSync(bundledOverlay, "utf8")).toBe("#!/bin/sh\n# v1\n");
+      expect(NodeFS.statSync(bundledOverlay).mode & 0o111).toBeGreaterThan(0);
       expect(
         NodeFS.existsSync(NodePath.join(branded!, "Contents", "embedded.provisionprofile")),
       ).toBe(false);
@@ -508,6 +560,7 @@ describe("macOS app branding", () => {
         ensureBrandedMacApp(unpacked, {
           targetDir: tmp,
           iconPath: fakeIcon,
+          overlayPath: fakeOverlay,
           platform: "darwin",
           sign: () => {
             signCalls++;
@@ -516,6 +569,22 @@ describe("macOS app branding", () => {
       ).toBe(branded);
       expect(signCalls).toBe(1);
 
+      // Updating vixi-overlay invalidates the stamp and re-signs the bundle.
+      NodeFS.writeFileSync(fakeOverlay, "#!/bin/sh\n# v2\n", { mode: 0o755 });
+      expect(
+        ensureBrandedMacApp(unpacked, {
+          targetDir: tmp,
+          iconPath: fakeIcon,
+          overlayPath: fakeOverlay,
+          platform: "darwin",
+          sign: () => {
+            signCalls++;
+          },
+        }),
+      ).toBe(branded);
+      expect(signCalls).toBe(2);
+      expect(NodeFS.readFileSync(bundledOverlay, "utf8")).toBe("#!/bin/sh\n# v2\n");
+
       // patchMacInfoPlist also inserts missing keys cleanly.
       const minimal = patchMacInfoPlist("<plist><dict></dict></plist>");
       expect(minimal).toContain("<key>CFBundleIdentifier</key>");
@@ -523,6 +592,204 @@ describe("macOS app branding", () => {
     } finally {
       NodeFS.rmSync(tmp, { recursive: true, force: true });
     }
+  });
+
+  it("ensureMacDaemon launches the branded bundle with --no-permissions-gate and --no-overlay", async () => {
+    const calls: Array<{ file: string; args: ReadonlyArray<string> }> = [];
+    await ensureMacDaemon(
+      {
+        command: "/tmp/Vixi Computer Use.app/Contents/MacOS/cua-driver",
+        appBundle: "/tmp/Vixi Computer Use.app",
+        env: {},
+      },
+      {
+        platform: "darwin",
+        exec: async (file, args) => {
+          calls.push({ file, args });
+          return { stdout: "", stderr: "" };
+        },
+      },
+    );
+    expect(calls[0]).toEqual({
+      file: "open",
+      args: [
+        "-g",
+        "-j",
+        "-a",
+        "/tmp/Vixi Computer Use.app",
+        "--args",
+        "serve",
+        "--no-permissions-gate",
+        "--no-overlay",
+      ],
+    });
+    expect(calls[1]).toEqual({
+      file: "/tmp/Vixi Computer Use.app/Contents/MacOS/cua-driver",
+      args: ["status"],
+    });
+  });
+});
+
+describe("overlay and initial reveal", () => {
+  it("calls bring_to_front ONCE on first action for a window and never again in that session", async () => {
+    const t = setup({ approvalMode: "auto" });
+
+    // Observe before acting does not bring_to_front.
+    expect((await t.call("computer_observe", { app: "TextEdit", window_id: 1 }, A)).status).toBe(
+      "ok",
+    );
+    expect(t.driver.calls.filter((c) => c.name === "bring_to_front")).toHaveLength(0);
+    expect(t.overlay.attaches).toHaveLength(0);
+
+    // First act brings the window to front ONCE and attaches the Vixi overlay.
+    expect(
+      (await t.call("computer_act", { app: "TextEdit", window_id: 1, action: click }, A)).status,
+    ).toBe("ok");
+    expect(t.driver.calls.filter((c) => c.name === "bring_to_front")).toEqual([
+      { name: "bring_to_front", args: { pid: 10, session: "A" } },
+    ]);
+    expect(t.overlay.attaches).toEqual([
+      { windowId: 1, app: "TextEdit", note: "Clicking", threadId: "thread-a" },
+    ]);
+    expect(t.overlay.cursors).toEqual([
+      { windowId: 1, x: 5, y: 5, action: "click", label: "Clicking" },
+    ]);
+
+    // Subsequent act, observe, and draw on the same window NEVER call bring_to_front again.
+    expect(
+      (
+        await t.call(
+          "computer_act",
+          { app: "TextEdit", window_id: 1, action: { tool: "click", args: { x: 40, y: 60 } } },
+          A,
+        )
+      ).status,
+    ).toBe("ok");
+    expect((await t.call("computer_observe", { app: "TextEdit", window_id: 1 }, A)).status).toBe(
+      "ok",
+    );
+    expect(
+      (
+        await t.call(
+          "computer_draw",
+          {
+            app: "TextEdit",
+            window_id: 1,
+            points: [
+              { x: 10, y: 10 },
+              { x: 30, y: 30 },
+            ],
+          },
+          A,
+        )
+      ).status,
+    ).toBe("ok");
+
+    expect(t.driver.calls.filter((c) => c.name === "bring_to_front")).toHaveLength(1);
+    expect(t.overlay.attaches).toHaveLength(1);
+    expect(t.overlay.notes.map((n) => n.note)).toEqual([
+      "Clicking",
+      "Inspecting window",
+      "Drawing",
+    ]);
+    expect(t.overlay.cursors.at(-1)).toMatchObject({
+      windowId: 1,
+      x: 10,
+      y: 10,
+      toX: 30,
+      toY: 30,
+      action: "drag",
+      label: "Drawing",
+    });
+
+    // Releasing the session detaches the overlay and clears revealed state.
+    await t.call("computer_session", { action: "release" }, A);
+    expect(t.overlay.detaches).toEqual([1]);
+
+    // Acting again after release reveals once more.
+    expect(
+      (await t.call("computer_act", { app: "TextEdit", window_id: 1, action: click }, A)).status,
+    ).toBe("ok");
+    expect(t.driver.calls.filter((c) => c.name === "bring_to_front")).toHaveLength(2);
+  });
+
+  it("stops the thread, releases leases, and detaches overlay on stop or take_control pill events", async () => {
+    const t = setup({ approvalMode: "auto" });
+    expect(
+      (await t.call("computer_act", { app: "TextEdit", window_id: 1, action: click }, A)).status,
+    ).toBe("ok");
+    expect(t.engine.leases.heldBy(A.threadId)).toEqual(["com.apple.TextEdit#1"]);
+
+    t.overlay.emit({ event: "action", action: "take_control", windowId: 1, threadId: A.threadId });
+    // Let the async stop() microtask settle.
+    for (let i = 0; i < 5; i++) await Promise.resolve();
+
+    expect(t.engine.leases.heldBy(A.threadId)).toEqual([]);
+    expect(t.overlay.detaches).toEqual([1]);
+
+    // Also test stop event without threadId (falls back to attached window owner).
+    expect(
+      (await t.call("computer_act", { app: "TextEdit", window_id: 2, action: click }, B)).status,
+    ).toBe("ok");
+    expect(t.engine.leases.heldBy(B.threadId)).toEqual(["com.apple.TextEdit#2"]);
+
+    t.overlay.emit({ event: "action", action: "stop", windowId: 2 });
+    for (let i = 0; i < 5; i++) await Promise.resolve();
+
+    expect(t.engine.leases.heldBy(B.threadId)).toEqual([]);
+    expect(t.overlay.detaches).toEqual([1, 2]);
+  });
+
+  it("NativeMacOverlay spawns lazily on attach, exchanges NDJSON, and closes stdin cleanly", () => {
+    const stdin = new NodeStream.PassThrough();
+    const stdout = new NodeStream.PassThrough();
+    const written: string[] = [];
+    stdin.setEncoding("utf8");
+    stdin.on("data", (chunk: string) => written.push(chunk));
+
+    let spawns = 0;
+    const overlay = new NativeMacOverlay({
+      binaryPath: () => "/fake/vixi-overlay",
+      spawn: () => {
+        spawns++;
+        return {
+          stdin,
+          stdout,
+          kill: () => true,
+          once: () => undefined,
+        };
+      },
+    });
+    const events: OverlayEvent[] = [];
+    overlay.onAction((event) => events.push(event));
+
+    // cursor/detach before attach does not spawn.
+    overlay.cursor({ windowId: 1, x: 10, y: 20, action: "click", label: "Clicking" });
+    expect(spawns).toBe(0);
+
+    overlay.attach({ windowId: 1, app: "Notes", note: "Clicking", threadId: "t1" });
+    expect(spawns).toBe(1);
+    overlay.cursor({ windowId: 1, x: 10, y: 20, action: "click", label: "Clicking" });
+    overlay.note({ windowId: 1, note: "Typing" });
+    overlay.detach(1);
+
+    stdout.write('{"event":"action","action":"stop","windowId":1,"threadId":"t1"}\n');
+    expect(events).toEqual([{ event: "action", action: "stop", windowId: 1, threadId: "t1" }]);
+
+    const lines = written
+      .join("")
+      .trim()
+      .split("\n")
+      .map((line) => JSON.parse(line) as Record<string, unknown>);
+    expect(lines).toEqual([
+      { op: "attach", windowId: 1, app: "Notes", note: "Clicking", threadId: "t1" },
+      { op: "cursor", windowId: 1, x: 10, y: 20, action: "click", label: "Clicking" },
+      { op: "note", windowId: 1, note: "Typing" },
+      { op: "detach", windowId: 1 },
+    ]);
+
+    overlay.close();
+    expect(stdin.writableEnded).toBe(true);
   });
 });
 

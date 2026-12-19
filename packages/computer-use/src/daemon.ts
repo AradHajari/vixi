@@ -9,6 +9,7 @@ import { ConsentStore } from "./consent.ts";
 import { ensureMacDaemon, resolveDriverCommand } from "./driver/fetch.ts";
 import { McpStdioDriver, type Driver } from "./driver/mcpStdio.ts";
 import { ComputerEngine } from "./engine.ts";
+import { NativeMacOverlay, noopOverlay } from "./overlay.ts";
 import { computerHome } from "./paths.ts";
 import type { DaemonEvent, DaemonRequest, DaemonResponse } from "./protocol.ts";
 
@@ -77,7 +78,8 @@ export async function serve(socketPath = defaultSocketPath()): Promise<NodeNet.S
       for (const socket of connections) send(socket, { event: "consent", request });
     },
   });
-  const engine = new ComputerEngine({ driver: lazyDriver(), consent });
+  const overlay = process.platform === "darwin" ? new NativeMacOverlay() : noopOverlay();
+  const engine = new ComputerEngine({ driver: lazyDriver(), consent, overlay });
 
   const handle = async (
     socket: NodeNet.Socket,
@@ -173,6 +175,7 @@ export async function serve(socketPath = defaultSocketPath()): Promise<NodeNet.S
   const shutdown = () => {
     engine.stream.stopAll();
     void engine.stop();
+    overlay.close();
     server.close();
     if (process.platform !== "win32") NodeFS.rmSync(socketPath, { force: true });
     release();
