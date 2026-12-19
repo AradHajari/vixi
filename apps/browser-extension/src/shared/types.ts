@@ -35,6 +35,7 @@ export type Request =
   | { type: "acceptOffer" }
   | { type: "dismissOffer" }
   | { type: "pairOffer"; code: string; server: string }
+  | { type: "pairLinkOffer"; code: string; server: string; origin: string }
   | { type: "disconnect" }
   | { type: "setPaused"; paused: boolean }
   | { type: "settingsChanged" }

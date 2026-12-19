@@ -106,13 +106,14 @@ export function pairPage(input: {
     : input.devices.length
       ? "A browser is paired but not connected right now. Open Chrome with the Vixi extension."
       : "No browser paired yet.";
+  const link = input.code ? `${input.origin}/pair?code=${encodeURIComponent(input.code)}` : "";
   const codeBlock = input.code
-    ? `<p>If the extension is installed, it will ask you to confirm connecting this browser. Or open the Vixi extension popup, enter server <code>${escapeHtml(input.origin)}</code> and code:</p><p class="code">${escapeHtml(input.code)}</p>`
+    ? `<p><b>Click <strong>Connect</strong> in the Vixi extension popup — no typing needed.</b></p><button id="copy-link" type="button">Copy connection link</button><span id="copy-state" role="status" aria-live="polite"></span><p>If needed, paste the connection link into either popup field:</p><p class="code">${escapeHtml(input.code)}</p><script>document.getElementById('copy-link').addEventListener('click',async()=>{const b=document.getElementById('copy-link');try{await navigator.clipboard.writeText(${JSON.stringify(link)});b.textContent='Copied!';document.getElementById('copy-state').textContent=' Copied!';setTimeout(()=>{b.textContent='Copy connection link';document.getElementById('copy-state').textContent=''},1600)}catch{document.getElementById('copy-state').textContent=' Select and copy the link from the address bar.'}})</script>`
     : `<p>Ask your agent to call <code>chrome_connect</code> for a pairing link.</p>`;
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Connect Chrome to your agent</title>${meta}
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<style>body{font:15px/1.5 system-ui,sans-serif;max-width:620px;margin:48px auto;padding:0 20px;color:#222}
+<style>body{font:15px/1.5 system-ui,sans-serif;max-width:620px;margin:48px auto;padding:0 20px;color:#222}button{font:600 15px system-ui;padding:10px 16px;border:0;border-radius:8px;background:#5b4bdb;color:white;cursor:pointer}
 code{background:#f2f2f2;padding:1px 5px;border-radius:4px}.code{font:600 28px ui-monospace,monospace;letter-spacing:2px}
 ol li{margin:4px 0}</style></head>
 <body><h1>Connect Chrome to your agent</h1><p>${status}</p>${codeBlock}

@@ -276,6 +276,10 @@ chrome.runtime.onMessage.addListener((msg: Request, sender, sendResponse) => {
         return node.getStatus();
       case "pair":
         return node.pair(msg.server, msg.code);
+      case "pairLinkOffer": {
+        await node.offer({ server: msg.server, code: msg.code }, msg.origin);
+        return node.getStatus();
+      }
       case "acceptOffer":
         return node.acceptOffer();
       case "dismissOffer":

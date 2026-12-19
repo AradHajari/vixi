@@ -2,8 +2,22 @@
 import type { Request, Status } from "./types";
 import { STATUS_KEY } from "./types";
 import { STRINGS, type Tone, connectionView } from "./view";
+import {
+  clearPairingDraft,
+  parsePairingInput,
+  readPairingDraft,
+  writePairingDraft,
+} from "./pairing";
 
 const onLine = () => (typeof navigator === "undefined" ? true : navigator.onLine);
+let pairingDraft = { serverUrl: "", code: "" };
+let pairingDraftEdited = false;
+let latestRendered: { root: HTMLElement; status: Status; compact: boolean } | null = null;
+void readPairingDraft().then((draft) => {
+  if (!pairingDraftEdited) pairingDraft = draft;
+  if (latestRendered)
+    renderStatus(latestRendered.root, latestRendered.status, { compact: latestRendered.compact });
+});
 
 type Child = Node | string | null | undefined | false | Child[];
 
@@ -131,6 +145,7 @@ export function renderHeader(root: HTMLElement, s: Status) {
  * `compact` is the options page: no mascot, and the state badge sits in the row (the popup shows it in its header).
  */
 export function renderStatus(root: HTMLElement, s: Status, opts: { compact?: boolean } = {}) {
+  latestRendered = { root, status: s, compact: !!opts.compact };
   const busy = (btn: HTMLButtonElement, fn: () => Promise<unknown>) => async () => {
     btn.disabled = true;
     try {
@@ -167,7 +182,16 @@ export function renderStatus(root: HTMLElement, s: Status, opts: { compact?: boo
         ),
       );
     }
-    nodes.push(pairForm(s, busy, !!opts.compact));
+    if (s.offer && !opts.compact) {
+      nodes.push(
+        h(
+          "details",
+          { class: "manual-pair" },
+          h("summary", {}, "Enter server & code manually"),
+          pairForm(s, busy, false, s.offer),
+        ),
+      );
+    } else if (!s.offer) nodes.push(pairForm(s, busy, !!opts.compact));
   } else if (s.phase === "pairing") {
     nodes.push(
       h(
@@ -330,7 +354,15 @@ function offerCard(offer: { server: string }, busy: Busy): HTMLElement {
   );
   yes.addEventListener(
     "click",
-    busy(yes, () => send({ type: "acceptOffer" })),
+    busy(yes, async () => {
+      const result = await send({ type: "acceptOffer" });
+      if (result.phase === "pairing" || result.phase === "online") {
+        pairingDraft = { serverUrl: "", code: "" };
+        pairingDraftEdited = true;
+        await clearPairingDraft();
+      }
+      return result;
+    }),
   );
   const no = h(
     "button",
@@ -355,13 +387,18 @@ function offerCard(offer: { server: string }, busy: Busy): HTMLElement {
 }
 
 /** Manual pairing: the server address plus the one-time code from Vixi → Settings → Browser. */
-function pairForm(s: Status, busy: Busy, compact: boolean): HTMLElement {
+function pairForm(
+  s: Status,
+  busy: Busy,
+  compact: boolean,
+  offer?: { server: string; code: string },
+): HTMLElement {
   const server = h("input", {
     class: "input",
     type: "url",
     id: "pair-server",
-    placeholder: "http://localhost:3773",
-    value: s.server || "",
+    placeholder: "Paste connection link or server URL",
+    value: offer?.server || pairingDraft.serverUrl || s.server || "",
     "aria-label": "Vixi server address",
     autocomplete: "url",
   }) as HTMLInputElement;
@@ -369,7 +406,8 @@ function pairForm(s: Status, busy: Busy, compact: boolean): HTMLElement {
     class: "input",
     type: "text",
     id: "pair-code",
-    placeholder: "Code, e.g. VX7-K2Q9",
+    placeholder: "Paste connection link or code, e.g. VX7-K2Q9",
+    value: offer?.code || pairingDraft.code || "",
     maxlength: "32",
     "aria-label": "Pairing code",
     autocomplete: "one-time-code",
@@ -381,9 +419,29 @@ function pairForm(s: Status, busy: Busy, compact: boolean): HTMLElement {
     "Connect",
   );
   const form = h("form", { class: "stack", id: "pair-form" }, server, code, btn);
+  const persist = () => {
+    const parsed = parsePairingInput(server.value) ?? parsePairingInput(code.value);
+    if (parsed) {
+      if (parsed.server) server.value = parsed.server;
+      if (parsed.code) code.value = parsed.code;
+    }
+    pairingDraft = { serverUrl: server.value, code: code.value };
+    pairingDraftEdited = true;
+    void writePairingDraft(pairingDraft);
+  };
+  server.addEventListener("input", persist);
+  code.addEventListener("input", persist);
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    void busy(btn, () => send({ type: "pair", server: server.value, code: code.value }))();
+    void busy(btn, async () => {
+      const result = await send({ type: "pair", server: server.value, code: code.value });
+      if (result.phase === "pairing" || result.phase === "online") {
+        pairingDraft = { serverUrl: "", code: "" };
+        pairingDraftEdited = true;
+        await clearPairingDraft();
+      }
+      return result;
+    })();
   });
   return form;
 }
