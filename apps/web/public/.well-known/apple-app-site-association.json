@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "dev.tavix.vixi",
+          "dev.tavix.vixi.preview",
+          "dev.tavix.vixi.dev"
+        ],
+        "components": [{ "/": "/threads/*" }]
+      }
+    ]
+  }
+}

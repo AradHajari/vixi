@@ -1,0 +1,40 @@
+# LiteLLM for Vixi Cloud (production). Model names here are the public aliases agents and desktops
+# use; they must match MODEL_INFO in accounts/src/lib/plans.ts. Provider keys come from the
+# environment (os.environ/...), never from this file. Per-user virtual keys, with the plan's models
+# and daily budget, are created by the accounts service through the admin API.
+model_list:
+  - model_name: claude-sonnet-5-5 # default ("Best")
+    litellm_params:
+      model: anthropic/claude-sonnet-5-5
+      api_key: os.environ/ANTHROPIC_API_KEY
+  - model_name: claude-haiku-5-5 # fast
+    litellm_params:
+      model: anthropic/claude-haiku-5-5
+      api_key: os.environ/ANTHROPIC_API_KEY
+  # Gemini: update the provider model ids here when Google ships new ones; the aliases stay.
+  - model_name: gemini-pro
+    litellm_params:
+      model: gemini/gemini-2.5-pro
+      api_key: os.environ/GEMINI_API_KEY
+  - model_name: gemini-flash
+    litellm_params:
+      model: gemini/gemini-2.5-flash
+      api_key: os.environ/GEMINI_API_KEY
+
+litellm_settings:
+  drop_params: true
+  request_timeout: 600
+  num_retries: 2
+
+router_settings:
+  # A virtual key can only call the models it lists; no wildcard routes.
+  enable_pre_call_checks: true
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL
+  # Virtual keys only: requests without a known key are refused.
+  allow_requests_on_db_unavailable: false
+  disable_spend_logs: false
+  # Request and response bodies are not stored.
+  store_prompts_in_spend_logs: false

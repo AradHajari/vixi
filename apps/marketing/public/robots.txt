@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tavix.dev/sitemap.xml
+Sitemap: https://tavix.dev/docs/sitemap.xml

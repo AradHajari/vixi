@@ -1,0 +1,33 @@
+# LiteLLM for local development and the end-to-end test: the same aliases, keys, budgets and
+# routes as production, but every model answers with a canned reply (LiteLLM mock_response), so no
+# provider key is needed and nothing is billed.
+model_list:
+  - model_name: claude-sonnet-5-5
+    litellm_params:
+      model: anthropic/claude-sonnet-5-5
+      api_key: mock-no-provider-key
+      mock_response: "Hi, I'm Vixi. (This is the local mock model: no real model was called.)"
+  - model_name: claude-haiku-5-5
+    litellm_params:
+      model: anthropic/claude-haiku-5-5
+      api_key: mock-no-provider-key
+      mock_response: "Hi, I'm Vixi. (This is the local mock model: no real model was called.)"
+  - model_name: gemini-pro
+    litellm_params:
+      model: gemini/gemini-2.5-pro
+      api_key: mock-no-provider-key
+      mock_response: "Mock Gemini reply."
+  - model_name: gemini-flash
+    litellm_params:
+      model: gemini/gemini-2.5-flash
+      api_key: mock-no-provider-key
+      mock_response: "Mock Gemini reply."
+
+litellm_settings:
+  drop_params: true
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL
+  allow_requests_on_db_unavailable: false
+  store_prompts_in_spend_logs: false

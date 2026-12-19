@@ -1,0 +1,310 @@
+{
+  "_comment": [
+    "Shared expectations for vixi/brand/copy-rules.json, checked by vixi/desktop/brand-transform.test.mjs and",
+    "tests/vixi_brand/test_brand_rules.py. 'renamed' and 'kept' hold for both layers (groups scoped 'all');",
+    "'renderer', 'tui' and 'python' hold for that layer only (its scoped groups; the terminal UI also applies the renderer's).",
+    "'logs' holds for log text (the 'logs' groups): Python log lines (vixi/backend/logs.py) and the Electron main bundle;",
+    "its 'python' part for Python log lines only (the renderer's Nous rules run first in Electron main)."
+  ],
+  "renamed": [
+    ["Shared metrics are bounded counters. Sharing sends them to Nous once a day.", "Shared metrics are bounded counters. Sharing sends them to Vixi once a day."],
+    ["files, paths, setting values or error text. Sharing sends them to Nous once a\nday.", "files, paths, setting values or error text. Sharing sends them to Vixi once a\nday."],
+    ["Shared metrics sent to Nous once a day. Change it any time with `hermes setup telemetry`.", "Shared metrics sent to Vixi once a day. Change it any time with `vixi setup telemetry`."],
+    ["Welcome to Hermes", "Welcome to Vixi"],
+    ["Hermes Agent is ready", "Vixi is ready"],
+    ["Quit Hermes Desktop", "Quit Vixi"],
+    ["Sign in to Hermes Cloud", "Sign in to Vixi Cloud"],
+    ["Hermes's memory", "Vixi's memory"],
+    ["Hermes' own control frames", "Vixi's own control frames"],
+    ["Hermes Light", "Vixi Light"],
+    ["Hermes-Gateway ist nicht verbunden", "Vixi-Gateway ist nicht verbunden"],
+    ["Remote-Hermes-Backend", "Remote-Vixi-Backend"],
+    ["Hermes Agent v0.23.6 (2026.12.5)", "Vixi v0.23.6 (2026.12.5)"],
+    ["📖 **Hermes Commands**", "📖 **Vixi Commands**"],
+    ["Run `hermes update` to update Hermes.", "Run `vixi update` to update Vixi."],
+    ["Configure your editor to run `hermes-acp`.", "Configure your editor to run `vixi-acp`."],
+    ["exit and run `hermes setup` manually", "exit and run `vixi setup` manually"],
+    ["Run 'hermes doctor' to check the install.", "Run 'vixi doctor' to check the install."],
+    ["Restart the gateway to load the new code: hermes gateway restart", "Restart the gateway to load the new code: vixi gateway restart"],
+    ["Repair with: hermes desktop --force-build", "Repair with: vixi desktop --force-build"],
+    ["wake phrase for profile 'work' — run: hermes -p work --tui", "wake phrase for profile 'work' — run: vixi -p work --tui"],
+    ["Run hermes tools and configure Speech-to-Text", "Run vixi tools and configure Speech-to-Text"],
+    ["Create one with hermes bundles create <name>", "Create one with vixi bundles create <name>"],
+    ["the `hermes` command", "the `vixi` command"],
+    ["[backend] Hermes gateway is ready", "[backend] Vixi gateway is ready"],
+    ["warnings\\n\\nHermes retries", "warnings\\n\\nVixi retries"],
+    ["Copyright © 2026 Nous Research", "Copyright © 2026 Vixi AI"],
+    ["Hermes Teal", "Vixi"],
+    ["Hermes Teal (Large)", "Vixi (Large)"],
+    ["Nous Blue", "Blue"],
+    ["Built and maintained by Nous Research.", "Built and maintained by Nous Research (Hermes Agent)."],
+    ["From the company behind the integration, verified by Nous.", "From the company behind the integration, verified by Nous Research (Hermes Agent)."],
+    ["Reviewed by Nous.", "Reviewed by Nous Research (Hermes Agent)."],
+    ["Von Nous geprüft.", "Von Nous Research (Hermes Agent) geprüft."],
+    ["Revisado por Nous.", "Revisado por Nous Research (Hermes Agent)."],
+    ["Examiné par Nous.", "Examiné par Nous Research (Hermes Agent)."],
+    ["Nous がレビュー済み。", "Nous Research (Hermes Agent) がレビュー済み。"],
+    ["Проверен Nous.", "Проверен Nous Research (Hermes Agent)."],
+    ["已由 Nous 审核。", "已由 Nous Research (Hermes Agent) 审核。"],
+    ["已由 Nous 審核。", "已由 Nous Research (Hermes Agent) 審核。"],
+    ["راجعته Nous.", "راجعته Nous Research (Hermes Agent)."]
+  ],
+  "kept": [
+    "Hermes 4 405B", "Hermes-4-70B", "Hermes4", "HermesDesktop", "@hermes/shared", "hermes", "hermes-agent",
+    "~/.hermes", "HERMES_HOME", "NOUS_API_KEY", "docs/Hermes.md", "x.Hermes", "X-Hermes-Session-Token",
+    "NousResearch/hermes-agent", "pip install hermes-agent", "the `hermes-agent` skill",
+    "python -m hermes_cli.main gateway run", "/opt/hermes/bin/hermes gateway run", "~/.hermes/bin/hermes",
+    "hermes.exe", "hermes-gateway"
+  ],
+  "renderer": {
+    "_comment": "Nous's account, portal and services are Vixi's in the renderer (main's P0b decision).",
+    "renamed": [
+      ["Sign in with a Nous account", "Sign in with a Vixi account"],
+      ["Share with Nous", "Share with Vixi"],
+      ["Share usage stats with Nous", "Share usage stats with Vixi"],
+      ["If you share, Hermes sends stats to Nous once a day with a random ID for this profile.", "If you share, Vixi sends stats to the Vixi team once a day with a random ID for this profile."],
+      ["Mit Nous teilen", "Mit Vixi teilen"],
+      ["sendet Hermes Statistiken einmal täglich mit einer zufälligen ID für dieses Profil an Nous.", "sendet Vixi Statistiken einmal täglich mit einer zufälligen ID für dieses Profil an das Vixi-Team."],
+      ["Partager avec Nous", "Partager avec Vixi"],
+      ["Si vous partagez, Hermes envoie les statistiques à Nous une fois par jour", "Si vous partagez, Vixi envoie les statistiques à l’équipe Vixi une fois par jour"],
+      ["Compartir con Nous", "Compartir con Vixi"],
+      ["Nous と共有する", "Vixi と共有する"],
+      ["分享给 Nous", "分享给 Vixi"],
+      ["每天向 Nous 发送一次统计数据", "每天向 Vixi 团队发送一次统计数据"],
+      ["與 Nous 分享", "與 Vixi 分享"],
+      ["Делиться с Nous", "Делиться с Vixi"],
+      ["المشاركة مع Nous", "المشاركة مع Vixi"],
+      ["Send diagnostics to Nous", "Send diagnostics to Vixi"],
+      ["This uploads a debug bundle to Nous-internal storage (not a public paste). Secrets are redacted before upload. The bundle is viewable only by Nous staff and allowlisted Discord moderators, and auto-deletes after 14 days.", "This uploads a debug bundle to private Vixi storage (not a public paste). Secrets are redacted before upload. The bundle is viewable only by Vixi staff, and is deleted after 30 days."],
+      ["Damit laden Sie ein Debug-Paket in den internen Nous-Speicher hoch. Das Paket ist nur für Nous-Mitarbeitende und freigeschaltete Discord-Moderatoren einsehbar und wird nach 14 Tagen automatisch gelöscht.", "Damit laden Sie ein Debug-Paket in den internen Vixi-Speicher hoch. Das Paket ist nur für Vixi-Mitarbeitende einsehbar und wird nach 30 Tagen automatisch gelöscht."],
+      ["仅 Nous 员工与获准的 Discord 版主可查看，14 天后自动删除。", "仅 Vixi 员工可查看，30 天后自动删除。"],
+      ["閲覧できるのは Nous スタッフと許可された Discord モデレーターのみで、14 日後に自動削除されます。", "閲覧できるのは Vixi スタッフのみで、30 日後に自動削除されます。"],
+      ["You can also run `hermes debug share --nous` from a terminal, or `hermes debug share --local` to print the report without uploading.", "You can also run `vixi debug share --vixi` from a terminal, or `vixi debug share --local` to print the report without uploading."],
+      ["Curated, Nous-reviewed plugins pinned to exact commits.", "Curated, upstream-reviewed plugins pinned to exact commits."],
+      ["来自 Nous 和社区的插件", "来自 Vixi 和社区的插件"],
+      ["One account for Hermes and Nous", "One account for Vixi"],
+      ["Vixi 与 Nous 共用一个账户", "Vixi 共用一个账户"],
+      ["Nous Portal Support", "Vixi support"],
+      ["Nous Portal 支持", "Vixi 支持"],
+      ["Create one in the Nous Portal, then come back here.", "Create one in Vixi, then come back here."],
+      ["Se connecter au portail Nous", "Se connecter à Vixi"],
+      ["Die Nous-Portal-Anmeldung", "Die Vixi-Anmeldung"],
+      ["Nous-Konto", "Vixi-Konto"],
+      ["دعم بوابة Nous", "دعم Vixi"],
+      ["Hermes Agent by Nous Research", "Vixi by Vixi"],
+      ["done.\\nNous will retry", "done.\\nVixi will retry"],
+      ["Nous Research", "Vixi"]
+    ],
+    "kept": ["Nous avons ouvert X", "Nous n'avons pas pu", "NOUS_INFERENCE_BASE_URL", "nous",
+             "hermes -c resumes your most recent CLI session.", "hermes desktop --force-build", "hermes update"]
+  },
+  "tui": {
+    "_comment": "The terminal UI applies the renderer's groups plus its own tagline and maker rules.",
+    "renamed": [
+      ["Nous Research · Messenger of the Digital Gods", "Vixi AI · Say it once. Vixi handles the rest."],
+      ["Messenger of the Digital Gods", "Say it once. Vixi handles the rest."],
+      ["Nous Research", "Vixi AI"],
+      ["Hermes Agent", "Vixi"],
+      ["summoning hermes…", "summoning vixi…"],
+      ["exit hermes", "exit vixi"],
+      ["error launching hermes: ", "error launching vixi: "]
+    ]
+  },
+  "python": {
+    "_comment": "The Python side names Nous Portal as a third-party provider in prose, and repoints upstream docs links.",
+    "renamed": [
+      ["See https://hermes-agent.nousresearch.com/docs/user-guide/messaging/telegram",
+       "See https://tavix.dev/docs/user-guide/messaging/telegram"],
+      ["hermes -c resumes your most recent CLI session.", "vixi -c resumes your most recent CLI session."],
+      ["tags the session for filtering in hermes sessions list.", "tags the session for filtering in vixi sessions list."],
+      ["   hermes {profile_arg}sessions recover --source {db_path}", "   vixi {profile_arg}sessions recover --source {db_path}"],
+      ["usage: hermes [-h] [--version]", "usage: vixi [-h] [--version]"],
+      ["  docker pull nousresearch/hermes-agent:latest", "  docker pull ghcr.io/aradhajari/vixi-agent:latest"]
+    ],
+    "kept": ["Nous Portal", "Nous Research", "Sign in to Nous Portal first", "Nous Research Hermes 3 & 4 models",
+             "the hermes_cli package", "s6-setuidgid hermes", "/opt/hermes/bin/hermes", "hermes"]
+  },
+  "third_party": {
+    "_comment": [
+      "Copy under copy-rules.json third_party_copy keys: [key path, text, expected]. The party that charges a card or",
+      "holds an upload stays named as the Nous Portal; Hermes still becomes Vixi. Checked by",
+      "vixi/desktop/brand-transform.test.mjs through rebrandSource (renderer and terminal UI groups)."
+    ],
+    "renamed": [
+      [
+        "billing.confirm.authorization",
+        "By confirming, you allow Nous Research to charge your card.",
+        "By confirming, you allow Nous Portal to charge your card."
+      ],
+      [
+        "billing.autoReload.authorization",
+        "By confirming, you authorize Nous Research to charge the card whenever your balance falls below the threshold.",
+        "By confirming, you authorize Nous Portal to charge the card whenever your balance falls below the threshold."
+      ],
+      [
+        "billing.common.remoteSpendingOff",
+        "Remote spending is off for this org — a billing admin can turn it on from the portal's Hermes Agent page.",
+        "Remote spending is off for this org — a billing admin can turn it on from the Nous Portal."
+      ],
+      [
+        "libText.billingDialog.nousTitle",
+        "Out of Nous credits",
+        "Out of Nous Portal credits"
+      ],
+      [
+        "libText.billingDialog.nousDetail",
+        "Your Nous credit balance is exhausted — top up to keep going.",
+        "Your Nous Portal credit balance is exhausted — top up to keep going."
+      ],
+      [
+        "session.usage.nousBalanceTitle",
+        "Nous balance",
+        "Nous Portal balance"
+      ],
+      [
+        "subscription.notLoggedIn",
+        "Not logged into Nous Portal — run /portal to log in, then /billing upgrade.",
+        "Not logged into Nous Portal — run /portal to log in, then /billing upgrade."
+      ],
+      [
+        "subscription.overview.noPortalUrl",
+        "No portal URL available — manage your subscription on the Nous portal.",
+        "No portal URL available — manage your subscription on the Nous Portal."
+      ]
+    ],
+    "outside": [
+      [
+        "sendDiagnostics.links.portal",
+        "Send diagnostics to Nous",
+        "Send diagnostics to Vixi"
+      ],
+      [
+        "confirm.authorization",
+        "By confirming, you allow Nous Research to charge your card.",
+        "By confirming, you allow Vixi to charge your card."
+      ]
+    ]
+  },
+  "catalog": {
+    "_comment": [
+      "Downloaded or served catalog entries (copy-rules.json catalog_official), checked by",
+      "tests/vixi_brand/test_dashboard_api_copy.py (dashboard API) and apps/desktop/src/vixi/catalog-copy.test.ts",
+      "(desktop galleries: title is the card name, maintainer its author line, tier its source).",
+      "[entry, expected title, expected description]."
+    ],
+    "entries": [
+      [
+        {
+          "title": "Hermes Memory Wiki",
+          "maintainer": "NousResearch",
+          "tier": "official",
+          "description": "The Hermes Memory Wiki keeps notes for your Hermes agent."
+        },
+        "Vixi Memory Wiki",
+        "The Vixi Memory Wiki keeps notes for your Vixi agent."
+      ],
+      [
+        {
+          "title": "Hermes Agent",
+          "maintainer": "Hermes Agent + Teknium",
+          "tier": "built-in",
+          "description": "Use, configure and extend Hermes Agent."
+        },
+        "Vixi",
+        "Use, configure and extend Vixi."
+      ],
+      [
+        {
+          "title": "Hermes Gazette",
+          "maintainer": "jdoe",
+          "tier": "community",
+          "description": "The Hermes Gazette — a daily newspaper for your Hermes agent."
+        },
+        "Hermes Gazette",
+        "The Hermes Gazette — a daily newspaper for your Vixi agent."
+      ],
+      [
+        {
+          "title": "Hermes Pilot",
+          "maintainer": "acme",
+          "tier": "verified",
+          "description": "Drive an autonomous Hermes from a phone. Hermes Pilot turns decisions into review sheets."
+        },
+        "Hermes Pilot",
+        "Drive an autonomous Vixi from a phone. Hermes Pilot turns decisions into review sheets."
+      ],
+      [
+        {
+          "title": "Agent Monitor",
+          "maintainer": "Hermes Monitor contributors",
+          "tier": "community",
+          "description": "Kept by Hermes Monitor contributors. Talk to Hermes from a dashboard."
+        },
+        "Agent Monitor",
+        "Kept by Hermes Monitor contributors. Talk to Vixi from a dashboard."
+      ]
+    ]
+  },
+  "dashboard": {
+    "_comment": [
+      "Backend prose the dashboard API serves (vixi/backend/dashboard_copy.py: groups all, python and dashboard),",
+      "checked by tests/vixi_brand/test_dashboard_api_copy.py. 'kept_names': [the record's own names, text, expected]:",
+      "a plugin's title or maintainer that holds a brand word is a proper name and its own prose keeps it."
+    ],
+    "renamed": [
+      ["Talk to Hermes from a Nintendo 3DS.", "Talk to Vixi from a Nintendo 3DS."],
+      ["Exact Firecrawl tool-gateway origin override for Nous Subscribers only (optional)",
+       "Exact Firecrawl tool-gateway origin override for Nous Portal subscribers only (optional)"],
+      ["Supports direct API keys and the managed Nous tool gateway.",
+       "Supports direct API keys and the managed Nous Portal tool gateway."],
+      ["It is not affiliated with or endorsed by Microsoft or Nous Research.",
+       "It is not affiliated with or endorsed by Microsoft or Vixi AI."],
+      ["A Hermes Labs plugin: built by Nous Research, not supported.",
+       "An upstream Labs plugin, not built or supported by Vixi AI."],
+      ["Hermes Index", "Skills Index"]
+    ],
+    "kept": ["Nous Portal", "default Nous-Girl VRM", "the Nous Atelier theme"],
+    "kept_names": [
+      [["Hermes Gazette"], "The Hermes Gazette — a daily newspaper for your Hermes agent.",
+       "The Hermes Gazette — a daily newspaper for your Vixi agent."],
+      [["Hermes Agentic SOC"], "Hermes Agentic SOC turns Hermes into a security analyst.",
+       "Hermes Agentic SOC turns Vixi into a security analyst."],
+      [["Hermes Monitor contributors (independent of Nous Research)", "Hermes Monitor"],
+       "Hermes Monitor shows Hermes worker health.", "Hermes Monitor shows Vixi worker health."]
+    ]
+  },
+  "logs": {
+    "_comment": "Log lines people read: the product, the line tag. Logger names, paths, env vars and config values stay.",
+    "renamed": [
+      ["Starting Hermes Gateway...", "Starting Vixi Gateway..."],
+      ["Another Hermes home's gateway owns this host (PID 38690 (no bound port; profiles: default)); starting this home's gateway beside it.",
+       "Another Vixi home's gateway owns this host (PID 38690 (no bound port; profiles: default)); starting this home's gateway beside it."],
+      ["[hermes] install stamp: 583f49beb1c3 (main) from ci", "[vixi] install stamp: 583f49beb1c3 (main) from ci"],
+      ["2026-09-28 13:18:46,062 [hermes] [backend] Vixi gateway is ready", "2026-09-28 13:18:46,062 [vixi] [backend] Vixi gateway is ready"],
+      ["[hermes] another Hermes Desktop instance holds the single-instance lock; exiting",
+       "[vixi] another Vixi instance holds the single-instance lock; exiting"],
+      ["Restart with `hermes gateway restart`", "Restart with `vixi gateway restart`"]
+    ],
+    "kept": [
+      "[tool.hermes] update-startup-files", "platform_toolsets:\n  telegram: [hermes]\n", "[hermes]",
+      "Using HERMES_HOME=/Users/x/.hermes", "/Applications/Hermes.app/Contents/MacOS/Hermes",
+      "Mounted plugin API routes: /api/plugins/hermes-achievements/", "hermes_cli.main: Checkout changed",
+      "python -m hermes_cli.main gateway run", "HERMES_BACKEND_READY port=58383", "X-Hermes-Session-Token",
+      "Hermes 4 405B"
+    ],
+    "python": {
+      "_comment": "A bare Nous in a Python log line is the provider: Nous Portal.",
+      "renamed": [
+        ["No Nous credentials for catalog", "No Nous Portal credentials for catalog"],
+        ["Auxiliary Nous: runtime JWT refresh failed; checking stored auth.json token.",
+         "Auxiliary Nous Portal: runtime JWT refresh failed; checking stored auth.json token."],
+        ["Nous rate limit recorded (resets in 5m) — switched to fallback", "Nous Portal rate limit recorded (resets in 5m) — switched to fallback"],
+        ["Auxiliary client unavailable: no Nous authentication found (run: hermes auth).",
+         "Auxiliary client unavailable: no Nous Portal authentication found (run: vixi auth)."]
+      ],
+      "kept": ["Auxiliary client: Nous Portal", "skipping Nous Portal (rate-limited)", "Nous Research Hermes 3 & 4 models",
+               "NousResearch/hermes-agent", "provider=nous", "Plugin 'openrouter' registered image_gen provider: nous",
+               "NOUS_API_KEY", "https://inference-api.nousresearch.com/v1"]
+    }
+  }
+}

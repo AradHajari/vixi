@@ -1,0 +1,7 @@
+.next/
+dist/
+next-env.d.ts
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo

@@ -1,0 +1,219 @@
+#!/usr/bin/env bash
+# Encrypted logical backups of the vixi Postgres container to a restic repository (Cloudflare R2),
+# and a restore test into a throwaway container. Run as root by systemd (see README.md, "Backups").
+#
+#   vixi-pg-backup                 dump roles (pg_dumpall --globals-only) and every database
+#                                  (pg_dump -Fc) plus row counts of the core tables, back them up
+#                                  with restic (tag vixi-postgres), then forget/prune old snapshots
+#   vixi-pg-backup --restore-test  restore the latest snapshot into a throwaway postgres container
+#                                  (no network), restore every dump, compare the core table counts
+#                                  with the counts taken at backup time, remove the container
+#   vixi-pg-backup --test-alert    send a test alert through every configured channel
+#
+# Settings come from the compose .env (RESTIC_REPOSITORY, RESTIC_PASSWORD, R2_ACCESS_KEY_ID,
+# R2_SECRET_ACCESS_KEY), then the optional /etc/vixi/pg-backup.env overrides. The repository is
+# PG_RESTIC_REPOSITORY, by default the agents repository with its last path part replaced by
+# "vixi-postgres" (…/<bucket>/agents -> …/<bucket>/vixi-postgres); it is created on first run.
+#
+# Failures: journal (journalctl -t vixi-pg-backup), non-zero exit (systemctl --failed), and alerts
+# through ALERTS_ENV when set: TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID, and/or ALERT_WEBHOOK_URL
+# (+ ALERT_WEBHOOK_TOKEN, JSON POST {probe,kind,detail}). Status: /var/lib/vixi-pg-backup/*.json
+set -uo pipefail
+umask 077
+
+CONFIG=${VIXI_PG_BACKUP_CONFIG:-/etc/vixi/pg-backup.env}
+[ -r "$CONFIG" ] && { set -a; . "$CONFIG"; set +a; }
+DEPLOY_DIR=${DEPLOY_DIR:-/opt/vixi/vixi/cloud/deploy}
+ENV_FILE=${ENV_FILE:-$DEPLOY_DIR/.env}
+COMPOSE_PROJECT=${COMPOSE_PROJECT:-vixi}
+PG_USER=${PG_USER:-vixi}
+RESTIC_IMAGE=${RESTIC_IMAGE:-restic/restic:0.18.1}
+RESTIC_TAG=${RESTIC_TAG:-vixi-postgres}
+KEEP_DAILY=${KEEP_DAILY:-7}; KEEP_WEEKLY=${KEEP_WEEKLY:-4}; KEEP_MONTHLY=${KEEP_MONTHLY:-6}
+# Core tables whose row counts are recorded at backup time and checked by the restore test: db.table
+CORE_TABLES=${CORE_TABLES:-vixi.user vixi.account vixi.instance}
+HOST=${ALERT_HOST:-$(hostname)}
+STATE_DIR=/var/lib/vixi-pg-backup
+WORK=${WORK:-/var/tmp/vixi-pg-backup}
+CACHE=${CACHE:-/var/cache/vixi-pg-backup}
+mkdir -p "$STATE_DIR" "$WORK" "$CACHE"; chmod 700 "$STATE_DIR" "$WORK" "$CACHE"
+
+# Read KEY=value from the compose .env without sourcing it (values may hold shell characters).
+env_get() { # env_get <file> <key>
+  local line; line=$(grep -m1 -E "^$2=" "$1" 2>/dev/null) || return 0
+  line=${line#*=}; line=${line%$'\r'}
+  case $line in \'*\') line=${line:1:${#line}-2} ;; \"*\") line=${line:1:${#line}-2} ;; esac
+  printf '%s' "$line"
+}
+for k in RESTIC_REPOSITORY RESTIC_PASSWORD R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY; do
+  [ -n "${!k:-}" ] || printf -v "$k" '%s' "$(env_get "$ENV_FILE" "$k")"
+done
+[ -n "${ALERTS_ENV:-}" ] && [ -r "$ALERTS_ENV" ] && { set -a; . "$ALERTS_ENV"; set +a; }
+ALERT_WEBHOOK_URL=${ALERT_WEBHOOK_URL:-${UPTIME_ALERT_URL:-}}
+ALERT_WEBHOOK_TOKEN=${ALERT_WEBHOOK_TOKEN:-${UPTIME_ALERT_TOKEN:-}}
+PG_RESTIC_REPOSITORY=${PG_RESTIC_REPOSITORY:-${RESTIC_REPOSITORY%/*}/vixi-postgres}
+PG_RESTIC_PASSWORD=${PG_RESTIC_PASSWORD:-$RESTIC_PASSWORD}
+
+say() { logger -t vixi-pg-backup -p "daemon.$1" -- "$2"; [ -t 1 ] && echo "$2"; return 0; }
+alert() { # alert <down|recovered> <probe> <message>
+  local kind=$1 probe=$2 msg=$3
+  say "$([ "$kind" = down ] && echo err || echo notice)" "$msg"
+  if [ -n "${ALERT_WEBHOOK_URL:-}" ]; then
+    curl -fsS -m 10 -X POST "$ALERT_WEBHOOK_URL" ${ALERT_WEBHOOK_TOKEN:+-H "authorization: Bearer $ALERT_WEBHOOK_TOKEN"} \
+      -H 'content-type: application/json' \
+      -d "$(jq -nc --arg p "$probe" --arg k "$kind" --arg d "$msg" '{probe:$p,kind:$k,detail:$d}')" >/dev/null 2>&1 \
+      || say warning "alert webhook post failed"
+  fi
+  if [ -n "${TELEGRAM_BOT_TOKEN:-}" ] && [ -n "${TELEGRAM_CHAT_ID:-}" ]; then
+    curl -fsS -m 10 "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" --data-urlencode "chat_id=$TELEGRAM_CHAT_ID" \
+      --data-urlencode "text=$([ "$kind" = down ] && echo 'FAILED' || echo 'OK'): $msg" >/dev/null 2>&1 || say warning "telegram post failed"
+  fi
+}
+# Alert on every failure; on success only when the previous run of the same job had failed.
+finish() { # finish <job> <ok|fail> <message>
+  local job=$1 res=$2 msg=$3 prev
+  prev=$(cat "$STATE_DIR/$job.last" 2>/dev/null || echo ok)
+  if [ "$res" = fail ]; then alert down "pg-$job" "$HOST vixi postgres $job FAILED: $msg"
+  elif [ "$prev" = fail ]; then alert recovered "pg-$job" "$HOST vixi postgres $job ok again: $msg"
+  else say info "$job ok: $msg"; fi
+  echo "$res" > "$STATE_DIR/$job.last"
+  jq -nc --arg j "$job" --arg r "$res" --arg m "$msg" --arg t "$(date -u +%FT%TZ)" '{job:$j,result:$r,detail:$m,at:$t}' > "$STATE_DIR/$job.json"
+  [ "$res" = ok ]
+}
+fail() { finish "$JOB" fail "$1"; exit 1; }
+
+restic() { # restic <args>, secrets passed by name so they never show up in ps
+  RESTIC_REPOSITORY=$PG_RESTIC_REPOSITORY RESTIC_PASSWORD=$PG_RESTIC_PASSWORD \
+  AWS_ACCESS_KEY_ID=$R2_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY=$R2_SECRET_ACCESS_KEY \
+  docker run --rm -i --hostname "$HOST" -e RESTIC_REPOSITORY -e RESTIC_PASSWORD -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY \
+    -v "$CACHE:/root/.cache/restic" -v "$WORK:/backup" "$RESTIC_IMAGE" "$@"
+}
+pg_container() {
+  docker ps -q -f "label=com.docker.compose.project=$COMPOSE_PROJECT" -f label=com.docker.compose.service=postgres | head -1
+}
+# core_counts <container> <user> -> "db.table count" lines (count "missing" when the table does not exist)
+core_counts() {
+  local c=$1 u=$2 dt db t n
+  for dt in $CORE_TABLES; do
+    db=${dt%%.*}; t=${dt#*.}
+    n=$(docker exec "$c" psql -U "$u" -d "$db" -Atc "select count(*) from \"$t\"" 2>/dev/null) || n=missing
+    echo "$dt ${n:-missing}"
+  done
+}
+# table_counts <container> <user> <db...> -> "db tables" lines (tables outside the system schemas)
+table_counts() {
+  local c=$1 u=$2 db n; shift 2
+  for db in "$@"; do
+    n=$(docker exec "$c" psql -U "$u" -d "$db" -Atc "select count(*) from pg_class c join pg_namespace s on s.oid = c.relnamespace
+      where c.relkind in ('r','p') and s.nspname not in ('pg_catalog','information_schema') and s.nspname !~ '^pg_toast'" 2>/dev/null) || n=missing
+    echo "$db ${n:-missing}"
+  done
+}
+# "key value" lines -> {"key":"value"}
+to_json() { jq -Rn '[inputs | select(length>0) | split(" ") | {(.[0]): .[1]}] | add // {}'; }
+
+case "${1:-}" in --restore-test) JOB=restore-test ;; --test-alert) JOB=test-alert ;; "") JOB=backup ;;
+  *) echo "usage: $0 [--restore-test|--test-alert]" >&2; exit 2 ;; esac
+
+if [ "$JOB" = test-alert ]; then
+  alert down pg-test "TEST vixi postgres backup alert from $HOST (ignore)"
+  alert recovered pg-test "TEST vixi postgres backup alert from $HOST cleared"; exit 0
+fi
+
+exec 9>"$STATE_DIR/lock"
+flock -n 9 || { say warning "another vixi-pg-backup run holds the lock, skipping $JOB"; exit 1; }
+for k in RESTIC_REPOSITORY PG_RESTIC_PASSWORD R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY; do
+  [ -n "${!k:-}" ] || fail "$k is empty (looked in $ENV_FILE and $CONFIG)"
+done
+command -v jq >/dev/null || fail "jq is not installed"
+
+if [ "$JOB" = restore-test ]; then
+  ts=$(date -u +%Y%m%dT%H%M%SZ); name="vixi-pg-restore-test-$ts"
+  cleanup() { docker rm -f "$name" >/dev/null 2>&1; rm -rf "$WORK/restore"; }
+  trap cleanup EXIT
+  rm -rf "$WORK/restore" "$WORK/restore.err"; mkdir -p "$WORK/restore"
+  snap=$(restic snapshots --json --latest 1 --tag "$RESTIC_TAG" 2>"$WORK/restic.err" | jq -r 'max_by(.time) | .short_id // empty')
+  [ -n "$snap" ] || fail "no $RESTIC_TAG snapshot in the repository ($(tail -c 300 "$WORK/restic.err"))"
+  restic restore "$snap" --target /backup/restore >/dev/null 2>"$WORK/restic.err" \
+    || fail "restic restore $snap failed: $(tail -c 300 "$WORK/restic.err")"
+  dir=$(find "$WORK/restore" -name manifest.json -printf '%h\n' | head -1)
+  [ -n "$dir" ] || fail "snapshot $snap has no manifest.json"
+  pg_image=$(jq -r .postgres_image "$dir/manifest.json")
+  # Throwaway server: no network, trust auth inside the container only, capped resources, removed by the trap.
+  docker run -d --name "$name" --network none --memory 1g --cpus 1 --label vixi.pg-restore-test=1 \
+    -e POSTGRES_USER="$PG_USER" -e POSTGRES_DB=postgres -e POSTGRES_HOST_AUTH_METHOD=trust \
+    -v "$dir:/dump:ro" "$pg_image" >/dev/null 2>"$WORK/docker.err" || fail "could not start $pg_image: $(tail -c 300 "$WORK/docker.err")"
+  for _ in $(seq 60); do docker exec "$name" pg_isready -U "$PG_USER" -d postgres -q 2>/dev/null && break; sleep 2; done
+  # The image's init runs a temporary server first: wait until the real one is up and stays up.
+  sleep 3; docker exec "$name" pg_isready -U "$PG_USER" -d postgres -q 2>/dev/null || fail "throwaway postgres did not start"
+  # Roles first (the superuser already exists, so that line errors and is ignored).
+  docker exec "$name" psql -U "$PG_USER" -d postgres -q -f /dump/globals.sql >/dev/null 2>&1
+  errs=""
+  for db in $(jq -r '.databases[]' "$dir/manifest.json"); do
+    [ "$db" = postgres ] || docker exec "$name" createdb -U "$PG_USER" "$db" 2>>"$WORK/restore.err" || { errs="$errs $db(createdb)"; continue; }
+    docker exec "$name" pg_restore -U "$PG_USER" -d "$db" --exit-on-error "/dump/$db.dump" 2>>"$WORK/restore.err" \
+      || errs="$errs $db(pg_restore: $(tail -c 200 "$WORK/restore.err" | tr '\n' ' '))"
+  done
+  [ -z "$errs" ] || fail "restore of snapshot $snap failed:$errs"
+  report=""; ok=1
+  while read -r dt n; do
+    lo=$(jq -r --arg t "$dt" '[.counts_before[$t], .counts_after[$t]] | map(tonumber? // -1) | min' "$dir/manifest.json")
+    hi=$(jq -r --arg t "$dt" '[.counts_before[$t], .counts_after[$t]] | map(tonumber? // -1) | max' "$dir/manifest.json")
+    report="$report $dt=$n"
+    # pg_dump's snapshot lies between the two counts taken around it
+    { [ "$n" != missing ] && [ "$lo" -ge 0 ] && [ "$n" -ge "$lo" ] && [ "$n" -le "$hi" ]; } || { ok=0; report="$report(expected $lo..$hi)"; }
+  done < <(core_counts "$name" "$PG_USER")
+  [ "$ok" = 1 ] || fail "snapshot $snap restored but core table row counts differ:$report"
+  treport=""
+  while read -r db n; do
+    want=$(jq -r --arg d "$db" '.tables[$d] // "missing"' "$dir/manifest.json")
+    treport="$treport $db=$n"
+    [ "$n" = "$want" ] || fail "snapshot $snap restored but database $db has $n tables, $want at backup time"
+  done < <(mapfile -t dbl < <(jq -r '.databases[]' "$dir/manifest.json"); table_counts "$name" "$PG_USER" "${dbl[@]}")
+  created=$(jq -r .created "$dir/manifest.json")
+  cleanup; trap - EXIT
+  [ -n "$(docker ps -a -q -f "name=^$name\$")" ] && fail "throwaway container $name was not removed"
+  finish "$JOB" ok "snapshot $snap (taken $created) restored into a throwaway $pg_image; tables per db:$treport (match backup); core rows:$report (match backup); container removed"
+  exit $?
+fi
+
+# ---- backup ----
+C=$(pg_container); [ -n "$C" ] || fail "no running postgres container in compose project $COMPOSE_PROJECT"
+out="$WORK/dump"; rm -rf "$out"; mkdir -p "$out"
+trap 'rm -rf "$out"' EXIT
+dbs=$(docker exec "$C" psql -U "$PG_USER" -d postgres -Atc "select datname from pg_database where not datistemplate and datallowconn order by 1" 2>"$WORK/err") \
+  || fail "listing databases failed: $(head -c 300 "$WORK/err")"
+before=$(core_counts "$C" "$PG_USER")
+docker exec "$C" pg_dumpall -U "$PG_USER" --globals-only > "$out/globals.sql" 2>"$WORK/err" \
+  || fail "pg_dumpall --globals-only failed: $(head -c 300 "$WORK/err")"
+sizes=""
+for db in $dbs; do
+  docker exec "$C" pg_dump -U "$PG_USER" -Fc -d "$db" > "$out/$db.dump" 2>"$WORK/err" && [ -s "$out/$db.dump" ] \
+    || fail "pg_dump $db failed: $(head -c 300 "$WORK/err")"
+  sizes="$sizes $db=$(( $(stat -c %s "$out/$db.dump") / 1024 ))KiB"
+done
+after=$(core_counts "$C" "$PG_USER")
+jq -n --arg created "$(date -u +%FT%TZ)" --arg host "$HOST" --arg image "$(docker inspect -f '{{.Config.Image}}' "$C")" \
+  --arg server "$(docker exec "$C" psql -U "$PG_USER" -d postgres -Atc 'show server_version' 2>/dev/null)" \
+  --argjson dbs "$(printf '%s\n' $dbs | jq -R . | jq -s .)" \
+  --argjson b "$(to_json <<<"$before")" --argjson a "$(to_json <<<"$after")" \
+  --argjson tables "$(table_counts "$C" "$PG_USER" $dbs | to_json)" \
+  '{created:$created, host:$host, postgres_image:$image, server_version:$server, databases:$dbs, tables:$tables, counts_before:$b, counts_after:$a}' \
+  > "$out/manifest.json" || fail "writing manifest failed"
+
+# Create the repository on first use (restic exits 10 when it does not exist).
+restic cat config >/dev/null 2>"$WORK/restic.err"; rc=$?
+if [ $rc = 10 ]; then
+  restic init >/dev/null 2>"$WORK/restic.err" || fail "restic init failed: $(tail -c 300 "$WORK/restic.err")"
+  say notice "created restic repository for $RESTIC_TAG"
+elif [ $rc != 0 ]; then fail "restic repository not reachable (exit $rc): $(tail -c 300 "$WORK/restic.err")"; fi
+
+# Back up from inside /backup/dump so every snapshot has the same path (parent detection, small diffs).
+summary=$(restic backup --json --tag "$RESTIC_TAG" --host "$HOST" /backup/dump 2>"$WORK/restic.err" | jq -c 'select(.message_type=="summary")') \
+  || fail "restic backup failed: $(tail -c 300 "$WORK/restic.err")"
+snap=$(jq -r '.snapshot_id[0:8] // empty' <<<"$summary"); [ -n "$snap" ] || fail "restic backup gave no snapshot: $(tail -c 300 "$WORK/restic.err")"
+added=$(jq -r '.data_added_packed // .data_added' <<<"$summary"); total=$(jq -r '.total_bytes_processed' <<<"$summary")
+restic forget --tag "$RESTIC_TAG" --host "$HOST" --keep-daily "$KEEP_DAILY" --keep-weekly "$KEEP_WEEKLY" --keep-monthly "$KEEP_MONTHLY" \
+  --prune >/dev/null 2>"$WORK/restic.err" || fail "snapshot $snap saved, but forget/prune failed: $(tail -c 300 "$WORK/restic.err")"
+nsnap=$(restic snapshots --json --tag "$RESTIC_TAG" 2>/dev/null | jq length)
+finish "$JOB" ok "snapshot $snap: $(( total / 1024 ))KiB dumped (${sizes# }), $(( added / 1024 ))KiB new in repo (compressed), $nsnap snapshots kept (${KEEP_DAILY}d/${KEEP_WEEKLY}w/${KEEP_MONTHLY}m); core rows: $(tr '\n' ' ' <<<"$after")"

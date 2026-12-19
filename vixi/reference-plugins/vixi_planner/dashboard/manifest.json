@@ -1,0 +1,8 @@
+{
+  "name": "vixi-planner",
+  "label": "Planner",
+  "description": "Routes for Vixi's Calendar and Tasks pages",
+  "version": "1.0.0",
+  "tab": { "hidden": true },
+  "api": "plugin_api.py"
+}
