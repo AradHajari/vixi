@@ -21,7 +21,11 @@ export function normalizeOrigin(raw: string): string | null {
   const s = raw.trim();
   if (!s) return null;
   try {
-    const u = new URL(/^[a-z]+:\/\//i.test(s) ? s : `https://${s}`);
+    // No scheme: a loopback address almost always serves plain http (a local Vixi), anything else https.
+    const bare = /^(localhost|127(?:\.\d{1,3}){3}|\[::1\])(?::\d+)?(?:[/?#]|$)/i.test(s)
+      ? "http"
+      : "https";
+    const u = new URL(/^[a-z]+:\/\//i.test(s) ? s : `${bare}://${s}`);
     if (u.protocol !== "https:" && u.protocol !== "http:") return null;
     return u.origin;
   } catch {

@@ -18,6 +18,10 @@ import { type PairOffer, type Status, OFFER_KEY, SETTINGS_KEY, STATUS_KEY } from
 const PAIRED = "paired";
 /** Server close codes that mean the token is no longer valid (device removed in the Vixi app). */
 export const CLOSE_REVOKED = new Set([4401, 4403]);
+/** The server dropped this socket for a newer one from the same device: never fight it with reconnects. */
+export const CLOSE_REPLACED = 4409;
+/** Pairing codes are short-lived; an offer older than this is dropped instead of failing on Connect. */
+export const OFFER_TTL_MS = 10 * 60_000;
 /** A socket that has not opened by now is stuck (a dead network never answers the TCP handshake): drop it and retry. */
 export const CONNECT_TIMEOUT_MS = 15_000;
 
@@ -81,6 +85,8 @@ export class BrowserNode {
   private backoffMs: number;
   private nextAttemptAt = 0;
   private lastNudge = 0;
+  /** Closed with 4409: stay off until the user reconnects or pairs again (another socket now holds this device). */
+  private replaced = false;
   private activities = new Map<string, { tool: string; tabTitle: string | null }>();
   private now: () => number;
 
@@ -152,7 +158,7 @@ export class BrowserNode {
   async init(): Promise<void> {
     await this.settings();
     this.paired = (await this.d.local.get<Paired>(PAIRED)) ?? null;
-    const offer = (await this.d.session.get<PairOffer>(OFFER_KEY).catch(() => undefined)) ?? null;
+    const offer = await this.storedOffer();
     const last = await this.d.session.get<Status>(STATUS_KEY).catch(() => undefined);
     if (this.paired) {
       await this.setStatus({
@@ -176,7 +182,7 @@ export class BrowserNode {
   /** Called by the 1-minute chrome.alarms watchdog (and on worker start-up). */
   async watchdog(): Promise<void> {
     await this.settings();
-    if (this.paired && !this.conn?.isOpen && this.now() >= this.nextAttemptAt) {
+    if (this.paired && !this.replaced && !this.conn?.isOpen && this.now() >= this.nextAttemptAt) {
       this.nextAttemptAt = 0;
       void this.ensureConnected();
     }
@@ -186,11 +192,10 @@ export class BrowserNode {
   /** Exchanges a one-time code from the Vixi app (Settings → Browser) for this browser's token. */
   async pair(rawServer: string, rawCode: string): Promise<Status> {
     const server = normalizeOrigin(rawServer);
-    const code = rawCode.trim();
+    const code = rawCode.replace(/\s+/g, "").toUpperCase();
     if (!server)
       return this.pairFailed("", "Enter the Vixi server address, like http://localhost:3773.");
     if (!code) return this.pairFailed(server, "Enter the code shown in Vixi → Settings → Browser.");
-    if (this.paired) await this.forget();
     const s = await this.settings();
     await this.setStatus({ phase: "pairing", server, error: null });
     let r: Response;
@@ -221,7 +226,10 @@ export class BrowserNode {
     const j = (await r.json().catch(() => ({}))) as { deviceId?: unknown; token?: unknown };
     if (typeof j.deviceId !== "string" || typeof j.token !== "string" || !j.token)
       return this.pairFailed(server, "Vixi sent an unexpected answer.", "server");
+    // The old pairing (if any) is only dropped once the new one is in hand: a failed re-pair keeps it.
+    if (this.paired) await this.forget();
     this.paired = { server, deviceId: j.deviceId, token: j.token };
+    this.replaced = false;
     await this.d.local.set(PAIRED, this.paired);
     await this.clearOffer();
     await this.setStatus({
@@ -251,8 +259,9 @@ export class BrowserNode {
     raw: { code?: unknown; server?: unknown },
     pageOrigin: string,
   ): Promise<PairOffer | null> {
-    const offer = validateOffer(raw, pageOrigin);
-    if (!offer) return null;
+    const valid = validateOffer(raw, pageOrigin);
+    if (!valid) return null;
+    const offer: PairOffer = { ...valid, expiresAt: this.now() + OFFER_TTL_MS };
     if (this.paired?.server === offer.server && this.conn?.isOpen) return null; // already connected there
     await this.d.session.set(OFFER_KEY, offer);
     await this.setStatus({ offer });
@@ -260,8 +269,14 @@ export class BrowserNode {
   }
 
   async acceptOffer(): Promise<Status> {
-    const offer = this.status.offer ?? (await this.d.session.get<PairOffer>(OFFER_KEY)) ?? null;
-    if (!offer) return this.status;
+    const offer = await this.storedOffer();
+    if (!offer) {
+      await this.setStatus({
+        offer: null,
+        error: "That pairing link expired. Get a new one in Vixi → Settings → Browser.",
+      });
+      return this.status;
+    }
     return this.pair(offer.server, offer.code);
   }
 
@@ -269,6 +284,18 @@ export class BrowserNode {
     await this.clearOffer();
     await this.setStatus({ offer: null });
     return this.status;
+  }
+
+  private async storedOffer(): Promise<PairOffer | null> {
+    const offer =
+      this.status.offer ??
+      (await this.d.session.get<PairOffer>(OFFER_KEY).catch(() => undefined)) ??
+      null;
+    if (offer && offer.expiresAt != null && this.now() > offer.expiresAt) {
+      await this.clearOffer();
+      return null;
+    }
+    return offer;
   }
 
   private async clearOffer() {
@@ -297,6 +324,8 @@ export class BrowserNode {
     this.retryTimer = null;
     if (this.status.phase !== "online")
       await this.setStatus({ phase: "connecting", error: null, reason: null });
+    // Disconnected or re-paired while awaiting: never open a socket with a token that is no longer ours.
+    if (this.paired !== paired || this.conn) return this.conn ? undefined : this.connect();
     const conn = new Connection(
       wsUrl(paired.server),
       paired.token,
@@ -344,6 +373,20 @@ export class BrowserNode {
     if (CLOSE_REVOKED.has(info.code)) return this.onRevoked();
     if (!this.paired) return; // disconnected on purpose
     this.dispatcher.cancelRunning("the connection to Vixi dropped");
+    if (info.code === CLOSE_REPLACED) {
+      this.replaced = true;
+      if (this.retryTimer) clearTimeout(this.retryTimer);
+      this.retryTimer = null;
+      await this.setStatus({
+        phase: "offline",
+        registered: false,
+        connectedSince: null,
+        reason: null,
+        error:
+          "This browser connected to Vixi again from somewhere else. Press Reconnect to use it here.",
+      });
+      return;
+    }
     if (info.opened && this.now() - conn.openedAt > 60_000)
       this.backoffMs = this.d.minBackoffMs ?? 1000;
     await this.setStatus({
@@ -433,7 +476,7 @@ export class BrowserNode {
     const now = this.now();
     if (now - this.lastNudge < 3000) return;
     this.lastNudge = now;
-    if (!this.paired) return;
+    if (!this.paired || this.replaced) return;
     if (this.conn?.isOpen) void this.conn.probe(this.d.probeMs);
     else if (!this.conn) {
       this.backoffMs = this.d.minBackoffMs ?? 1000;
@@ -454,6 +497,7 @@ export class BrowserNode {
   }
 
   async reconnect(): Promise<Status> {
+    this.replaced = false;
     this.backoffMs = this.d.minBackoffMs ?? 1000;
     this.nextAttemptAt = 0;
     const stuck = this.conn;

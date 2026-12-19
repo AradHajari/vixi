@@ -19,11 +19,13 @@ function offer(): boolean {
   return true;
 }
 
-// The app is a SPA: the meta may appear after document_idle, so watch briefly when the URL looks like the pairing link.
+// The app is a SPA: the meta may appear after document_idle, so watch briefly when the URL looks like a pairing link (the
+// app's Settings → Browser `?pair=`, or a standalone MCP server's `/pair?code=`, which usually renders it up front).
+const q = new URLSearchParams(location.search);
 if (
   !offer() &&
-  new URLSearchParams(location.search).has("pair") &&
-  /\/settings\/browser\/?$/.test(location.pathname)
+  ((q.has("pair") && /\/settings\/browser\/?$/.test(location.pathname)) ||
+    (q.has("code") && /\/pair\/?$/.test(location.pathname)))
 ) {
   const obs = new MutationObserver(() => {
     if (offer()) obs.disconnect();

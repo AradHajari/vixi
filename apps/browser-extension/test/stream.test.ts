@@ -145,4 +145,21 @@ describe("live tab streaming", () => {
     });
     await m.stopAll("stopped");
   });
+
+  it("a start still measuring when every stream stops (socket closed) leaves nothing running", async () => {
+    const { m, listeners } = setup();
+    const starting = m.start({});
+    await m.stopAll("socket_closed");
+    await expect(starting).rejects.toMatchObject({ code: "stopped" });
+    expect(m.streams.size).toBe(0);
+    expect(listeners.size).toBe(0);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("two starts racing on one tab leave a single stream", async () => {
+    const { m } = setup();
+    const r = await Promise.allSettled([m.start({ tab: 7 }), m.start({ tab: 7 })]);
+    expect(r.map((x) => x.status)).toEqual(["rejected", "fulfilled"]);
+    expect(m.streams.size).toBe(1);
+  });
 });

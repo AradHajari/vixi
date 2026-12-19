@@ -5,6 +5,8 @@ export type Phase = "unpaired" | "pairing" | "connecting" | "online" | "offline"
 export interface PairOffer {
   code: string;
   server: string;
+  /** Epoch ms after which the offer is dropped (pairing codes are short-lived). */
+  expiresAt?: number;
 }
 
 export interface Status {

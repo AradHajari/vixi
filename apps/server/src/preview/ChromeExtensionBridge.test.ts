@@ -50,6 +50,34 @@ it.effect("refuses an expired pairing code", () =>
     yield* TestClock.adjust(BROWSER_EXTENSION_PAIRING_TTL_MS + 1);
     const expired = yield* bridge.pair(pairRequest(pairing.code)).pipe(Effect.flip);
     expect(expired.message).toContain("expired");
+    // Expiry is published, so clients stop showing a dead code.
+    expect((yield* bridge.state).pairing).toBeNull();
+  }).pipe(Effect.provide(layer)),
+);
+
+it.effect("revoking the default hands it on, and thread targets never mix devices' tab ids", () =>
+  Effect.gen(function* () {
+    const bridge = yield* ChromeExtensionBridge.ChromeExtensionBridge;
+    const first = yield* bridge.pair(
+      pairRequest((yield* bridge.createPairing({ server: "" })).code),
+    );
+    const second = yield* bridge.pair(
+      pairRequest((yield* bridge.createPairing({ server: "" })).code),
+    );
+    expect((yield* bridge.state).defaultDeviceId).toBe(first.deviceId);
+
+    yield* bridge.rememberTarget("thread-1", { deviceId: first.deviceId, tabId: 3 });
+    yield* bridge.rememberTarget("thread-1", { deviceId: second.deviceId });
+    expect((yield* bridge.state).threadTargets).toEqual({
+      "thread-1": { deviceId: second.deviceId, tabId: null },
+    });
+
+    yield* bridge.revokeDevice(first.deviceId);
+    expect((yield* bridge.state).defaultDeviceId).toBe(second.deviceId);
+    yield* bridge.revokeDevice(second.deviceId);
+    const state = yield* bridge.state;
+    expect(state.defaultDeviceId).toBeNull();
+    expect(state.threadTargets).toBeUndefined();
   }).pipe(Effect.provide(layer)),
 );
 
@@ -205,5 +233,32 @@ it.effect("streams a tab only while viewed and acks each frame once every viewer
     yield* attached.detach;
     expect((yield* Effect.flip(thirdWatch.take))._tag).toBe("ExtensionStreamEnded");
     yield* Scope.close(thirdScope, Exit.void);
+  }).pipe(Effect.provide(layer)),
+);
+
+it.effect("a viewer leaving while the stream starts still stops it once started", () =>
+  Effect.gen(function* () {
+    const bridge = yield* ChromeExtensionBridge.ChromeExtensionBridge;
+    const { deviceId } = yield* bridge.pair(
+      pairRequest((yield* bridge.createPairing({ server: "" })).code),
+    );
+    const sent = yield* Queue.unbounded<{ id?: number; method: string; params: any }>();
+    const attached = yield* bridge.attach(deviceId, {
+      send: (frame) => Queue.offer(sent, JSON.parse(frame)).pipe(Effect.asVoid),
+      close: () => Effect.void,
+    });
+    const viewer = yield* Effect.scoped(bridge.watchStream({ deviceId, tab: 3 })).pipe(
+      Effect.forkChild,
+    );
+    const start = yield* Queue.take(sent);
+    const leaving = yield* Fiber.interrupt(viewer).pipe(Effect.forkChild);
+    yield* attached.receive(
+      JSON.stringify({ jsonrpc: "2.0", id: start.id, result: { streamId: "s9", tabId: 3 } }),
+    );
+    yield* Fiber.join(leaving);
+    expect(yield* Queue.take(sent)).toMatchObject({
+      method: "stream.stop",
+      params: { streamId: "s9" },
+    });
   }).pipe(Effect.provide(layer)),
 );

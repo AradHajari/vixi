@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it } from "vite-plus/test";
-import { validateOffer } from "../src/background/config";
+import { normalizeOrigin, validateOffer } from "../src/background/config";
 import type { WsCtor } from "../src/background/connection";
 import { ToolError, type ToolFn } from "../src/background/hnp";
 import { BrowserNode } from "../src/background/node";
 import { memoryKV } from "../src/background/store";
 import { assertNotCovered } from "../src/background/tools/common";
-import { drawPath, runBatch } from "../src/background/tools/extra";
+import { drawPath, handoffs, runBatch, waitForHandoff } from "../src/background/tools/extra";
 import { FakeWebSocket, fakeFetch, flush } from "./helpers";
 
 const ctx = () => ({ callId: "c1", tool: "browser.batch", signal: new AbortController().signal });
@@ -54,6 +54,11 @@ describe("browser.batch", () => {
     expect(r.snapshot).toEqual({ snapshot: "- button [ref=e1]", interactive: true });
   });
 
+  it("accepts short tool names and echoes the batch tab", async () => {
+    const r = await runBatch(tools, { tab: "5", steps: [{ tool: "click", args: {} }] }, ctx());
+    expect(r).toMatchObject({ ok: true, tab: "5", results: [{ tool: "browser.click", ok: true }] });
+  });
+
   it("refuses nested batches", async () => {
     const r = await runBatch(
       { ...tools, "browser.batch": async () => ({}) },
@@ -61,6 +66,61 @@ describe("browser.batch", () => {
       ctx(),
     );
     expect(r.results[0]).toMatchObject({ ok: false, error: { code: "invalid" } });
+    const short = await runBatch(tools, { steps: [{ tool: "batch" }] }, ctx());
+    expect(short.results[0]).toMatchObject({ ok: false, error: { code: "invalid" } });
+  });
+});
+
+describe("browser.handoff wait", () => {
+  function fakeTabs() {
+    const ev = <F extends (...a: never[]) => void>() => {
+      const fns = new Set<F>();
+      return {
+        fns,
+        addListener: (f: F) => void fns.add(f),
+        removeListener: (f: F) => void fns.delete(f),
+        fire: (...a: Parameters<F>) => fns.forEach((f) => f(...a)),
+      };
+    };
+    return {
+      onUpdated: ev<(id: number, info: { status?: string }) => void>(),
+      onRemoved: ev<(id: number) => void>(),
+    };
+  }
+  const asTabs = (t: ReturnType<typeof fakeTabs>) =>
+    t as unknown as Parameters<typeof waitForHandoff>[4];
+
+  it("re-shows the banner after the tab reloads and resolves on Continue from the new page", async () => {
+    const tabs = fakeTabs();
+    let shown = 0;
+    const p = waitForHandoff(
+      3,
+      60_000,
+      new AbortController().signal,
+      async () => shown++,
+      asTabs(tabs),
+    );
+    tabs.onUpdated.fire(3, { status: "loading" });
+    tabs.onUpdated.fire(4, { status: "complete" });
+    tabs.onUpdated.fire(3, { status: "complete" });
+    expect(shown).toBe(1);
+    handoffs.get(3)!();
+    await expect(p).resolves.toBe("continue");
+    expect(handoffs.has(3)).toBe(false);
+    expect(tabs.onUpdated.fns.size + tabs.onRemoved.fns.size).toBe(0);
+  });
+
+  it("ends with tab_closed when the tab closes, and abort cleans up too", async () => {
+    const tabs = fakeTabs();
+    const p = waitForHandoff(3, 60_000, new AbortController().signal, async () => 0, asTabs(tabs));
+    tabs.onRemoved.fire(3);
+    await expect(p).resolves.toBe("tab_closed");
+    const ac = new AbortController();
+    const q = waitForHandoff(3, 60_000, ac.signal, async () => 0, asTabs(tabs));
+    ac.abort();
+    await expect(q).resolves.toBe("abort");
+    expect(handoffs.has(3)).toBe(false);
+    expect(tabs.onUpdated.fns.size + tabs.onRemoved.fns.size).toBe(0);
   });
 });
 
@@ -115,6 +175,29 @@ describe("covered targets", () => {
 });
 
 describe("pair offers", () => {
+  it("normalizes a typed server address (http for loopback, https otherwise)", () => {
+    expect(normalizeOrigin("localhost:3773/")).toBe("http://localhost:3773");
+    expect(normalizeOrigin("127.0.0.1:4100")).toBe("http://127.0.0.1:4100");
+    expect(normalizeOrigin("vixi.example.com/")).toBe("https://vixi.example.com");
+    expect(normalizeOrigin("http://vixi.example.com/app")).toBe("http://vixi.example.com");
+    expect(normalizeOrigin("localhost.evil.com")).toBe("https://localhost.evil.com");
+  });
+
+  it("accepts a loopback MCP server's /pair page for its own origin", () => {
+    expect(
+      validateOffer(
+        { code: "ABCD-EFGH", server: "http://127.0.0.1:4100" },
+        "http://127.0.0.1:4100",
+      ),
+    ).toEqual({ code: "ABCD-EFGH", server: "http://127.0.0.1:4100" });
+    expect(
+      validateOffer(
+        { code: "ABCD-EFGH", server: "http://127.0.0.1:4100" },
+        "http://127.0.0.1:4101",
+      ),
+    ).toBeNull();
+  });
+
   it("accepts only the page's own origin", () => {
     expect(
       validateOffer(
@@ -174,10 +257,10 @@ describe("pairing and connecting", () => {
   it("pairs with the code, stores the token and registers over the vixi-browser subprotocol", async () => {
     const { node, local, ff } = makeNode();
     await node.init();
-    await node.pair("localhost:3773", " VX7-K2Q9 ");
+    await node.pair("localhost:3773", " vx7-k2q9 ");
     expect(ff.calls[0]).toMatchObject({
       method: "POST",
-      url: "https://localhost:3773/api/browser-extension/pair",
+      url: "http://localhost:3773/api/browser-extension/pair",
       body: {
         code: "VX7-K2Q9",
         label: "Chrome on macOS",
@@ -186,13 +269,13 @@ describe("pairing and connecting", () => {
       },
     });
     expect(local.data.paired).toEqual({
-      server: "https://localhost:3773",
+      server: "http://localhost:3773",
       deviceId: "dev-1",
       token: "tok-1",
     });
     await flush();
     const ws = FakeWebSocket.last();
-    expect(ws.url).toBe("wss://localhost:3773/ws/browser-extension");
+    expect(ws.url).toBe("ws://localhost:3773/ws/browser-extension");
     expect(ws.protocols).toEqual(["vixi-browser", "tok-1"]);
     expect(ws.sent[0]).toMatchObject({
       jsonrpc: "2.0",
@@ -217,6 +300,74 @@ describe("pairing and connecting", () => {
     await flush();
     expect(node.status.phase).toBe("revoked");
     expect(local.data.paired).toBeUndefined();
+  });
+
+  it("a 4409 close (replaced by a newer socket) does not reconnect until the user asks", async () => {
+    const { node, local } = makeNode();
+    await node.init();
+    await node.pair("http://localhost:3773", "CODE1234");
+    await flush();
+    FakeWebSocket.last().serverClose(4409, "replaced");
+    await flush();
+    expect(node.status.phase).toBe("offline");
+    expect(local.data.paired).toBeDefined();
+    await node.watchdog();
+    await node.nudge();
+    await flush();
+    expect(FakeWebSocket.instances).toHaveLength(1);
+    await node.reconnect();
+    await flush();
+    expect(FakeWebSocket.instances).toHaveLength(2);
+    expect(node.status.phase).toBe("online");
+  });
+
+  it("disconnecting while a connect is starting never opens a socket with the old token", async () => {
+    const { node, local } = makeNode();
+    await local.set("paired", { server: "http://localhost:3773", deviceId: "d", token: "t" });
+    const init = node.init();
+    await node.disconnect();
+    await init;
+    await flush();
+    expect(FakeWebSocket.instances.filter((w) => w.readyState !== 3)).toHaveLength(0);
+    expect(node.status.phase).toBe("unpaired");
+  });
+
+  it("a failed re-pair keeps the existing pairing", async () => {
+    const { node, local } = makeNode(
+      fakeFetch({ "POST /api/browser-extension/pair": () => ({ status: 410, json: {} }) }),
+    );
+    const paired = { server: "http://localhost:3773", deviceId: "d", token: "t" };
+    await local.set("paired", paired);
+    await node.init();
+    await node.pair("http://localhost:3773", "BADCODE1");
+    expect(local.data.paired).toEqual(paired);
+  });
+
+  it("drops an expired pairing offer instead of pairing with it", async () => {
+    let now = 1_000;
+    const ff = fakeFetch({
+      "POST /api/browser-extension/pair": () => ({ json: { deviceId: "d", token: "t" } }),
+    });
+    const node = new BrowserNode({
+      local: memoryKV(),
+      session: memoryKV(),
+      tools: {},
+      fetch: ff.fetch,
+      WebSocket: FakeWebSocket as unknown as WsCtor,
+      setBadge: () => undefined,
+      version: "1",
+      browser: "chrome",
+      userAgent: "Chrome",
+      now: () => now,
+    });
+    await node.init();
+    expect(
+      await node.offer({ code: "ABCD-EFGH", server: "http://127.0.0.1:9" }, "http://127.0.0.1:9"),
+    ).not.toBeNull();
+    now += 11 * 60_000;
+    await node.acceptOffer();
+    expect(ff.calls).toHaveLength(0);
+    expect(node.status.offer).toBeNull();
   });
 
   it("a wrong code stays unpaired with a plain message", async () => {

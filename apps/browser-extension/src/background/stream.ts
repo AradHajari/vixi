@@ -79,6 +79,8 @@ export class StreamManager {
   readonly streams = new Map<string, Stream>();
   private unlisten: (() => void) | null = null;
   private ids = 0;
+  /** Bumped by stopAll: a start still awaiting CDP when everything stopped (socket closed, pause) must not survive it. */
+  private epoch = 0;
   private now: () => number;
 
   constructor(private d: StreamDeps) {
@@ -104,10 +106,14 @@ export class StreamManager {
 
   async start(p: Record<string, unknown>) {
     if (this.d.isPaused?.()) throw new ToolError("paused", "Vixi is paused in this browser");
+    const epoch = this.epoch;
     const tabId = await this.d.resolveTab(p.tab);
+    const viewport = await this.measure(tabId);
+    if (epoch !== this.epoch)
+      throw new ToolError("stopped", "the stream was stopped while starting");
+    // After the awaits, so two starts racing on one tab still leave a single stream.
     for (const s of [...this.streams.values()])
       if (s.tabId === tabId) await this.stop(s.id, "stopped");
-    const viewport = await this.measure(tabId);
     const quality = Math.round(clampNum(p.quality, 60, MIN_QUALITY, 100));
     const s: Stream = {
       id: `s${++this.ids}-${tabId}`,
@@ -134,10 +140,11 @@ export class StreamManager {
     try {
       await this.screencast(s);
     } catch (e) {
-      this.streams.delete(s.id);
-      this.idle();
+      if (this.streams.get(s.id) === s) await this.stop(s.id, "socket_closed");
       throw e;
     }
+    if (this.streams.get(s.id) !== s)
+      throw new ToolError("stopped", "the stream was stopped while starting");
     this.armWatchdog(s);
     return { streamId: s.id, tabId, viewport };
   }
@@ -156,6 +163,7 @@ export class StreamManager {
   }
 
   async stopAll(reason: EndReason): Promise<void> {
+    this.epoch++;
     await Promise.all([...this.streams.keys()].map((id) => this.stop(id, reason)));
   }
 

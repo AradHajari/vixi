@@ -25,6 +25,15 @@ export type ExtensionMappedOperation =
 
 export const DEFAULT_EXTENSION_TIMEOUT_MS = 30_000;
 export const HANDOFF_DEFAULT_TIMEOUT_MS = 10 * 60_000;
+/** The extension's own cap on a handoff (`MAX_HANDOFF_MS`); its tool timeout is a minute longer. */
+export const HANDOFF_MAX_TIMEOUT_MS = 15 * 60_000;
+const HANDOFF_INVOKE_SLACK_MS = 30_000;
+
+/** How long a handoff waits, and the invoke timeout that lets its own `timedOut` result win. */
+export const handoffTimeouts = (requestedMs: number | undefined) => {
+  const waitMs = Math.min(requestedMs ?? HANDOFF_DEFAULT_TIMEOUT_MS, HANDOFF_MAX_TIMEOUT_MS);
+  return { waitMs, invokeTimeoutMs: waitMs + HANDOFF_INVOKE_SLACK_MS };
+};
 
 type Args = Readonly<Record<string, unknown>>;
 
@@ -81,7 +90,13 @@ export const toExtensionCall = (
     case "evaluate":
       return { tool: "browser.evaluate", args };
     case "waitFor":
-      return { tool: "browser.wait", args };
+      return {
+        tool: "browser.wait",
+        args: {
+          ...args,
+          ...(typeof input.timeoutMs === "number" ? { timeout_ms: input.timeoutMs } : {}),
+        },
+      };
     case "dialog": {
       const { accept, promptText, ...dialog } = args;
       return {
@@ -123,15 +138,51 @@ export const BATCH_STEP_TOOLS = [
   "evaluate",
 ] as const;
 
+const BATCH_STEP_OPERATIONS: Partial<
+  Record<(typeof BATCH_STEP_TOOLS)[number], ExtensionMappedOperation>
+> = {
+  navigate: "navigate",
+  click: "click",
+  type: "type",
+  press: "press",
+  hover: "hover",
+  select: "select",
+  scroll: "scroll",
+  drag: "drag",
+  upload: "upload",
+  wait: "waitFor",
+  snapshot: "snapshot",
+  evaluate: "evaluate",
+};
+
+/** Batch steps get the same argument translation as the matching single preview tool. */
 export const toExtensionBatch = (input: {
-  readonly steps: ReadonlyArray<{ readonly tool: string; readonly args?: Args | undefined }>;
+  readonly steps: ReadonlyArray<{
+    readonly tool: (typeof BATCH_STEP_TOOLS)[number];
+    readonly args?: Args | undefined;
+  }>;
   readonly continueOnError?: boolean | undefined;
   readonly snapshot?: boolean | undefined;
-}) => ({
-  steps: input.steps.map((step) => ({ tool: step.tool, args: toExtensionArgs(step.args ?? {}) })),
-  ...(input.continueOnError === undefined ? {} : { continueOnError: input.continueOnError }),
-  ...(input.snapshot === undefined ? {} : { snapshot: input.snapshot }),
-});
+}): { readonly args: Args } | { readonly unsupported: string } => {
+  const steps: Array<{ readonly tool: string; readonly args: Args }> = [];
+  for (const [index, step] of input.steps.entries()) {
+    const operation = BATCH_STEP_OPERATIONS[step.tool];
+    if (operation === undefined) {
+      steps.push({ tool: step.tool, args: toExtensionArgs(step.args ?? {}) });
+      continue;
+    }
+    const call = toExtensionCall(operation, step.args ?? {});
+    if ("unsupported" in call) return { unsupported: `Step ${index + 1}: ${call.unsupported}` };
+    steps.push(call);
+  }
+  return {
+    args: {
+      steps,
+      ...(input.continueOnError === undefined ? {} : { continueOnError: input.continueOnError }),
+      ...(input.snapshot === undefined ? {} : { snapshot: input.snapshot }),
+    },
+  };
+};
 
 const noExtension = new OrchestratorMcpFailure({
   code: "target_required",

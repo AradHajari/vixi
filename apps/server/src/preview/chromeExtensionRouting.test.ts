@@ -43,6 +43,15 @@ describe("resolveExtensionTarget", () => {
       { _tag: "device", deviceId: "work" },
     ],
     [
+      "a numeric tab matches by id, never by digits in another tab's URL",
+      {
+        defaultDeviceId: "work",
+        requestedTab: "7",
+        devices: [device("work", true, [tab(1, "https://x.test/7")]), home],
+      },
+      { _tag: "device", deviceId: "home", tabId: 7 },
+    ],
+    [
       "explicit device by label wins over default",
       { defaultDeviceId: "work", requestedDeviceId: "HOME LAPTOP" },
       { _tag: "device", deviceId: "home" },

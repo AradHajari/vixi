@@ -109,6 +109,39 @@ export const makeStreamHub = (transport: StreamTransport) => {
     entry.viewers.clear();
   });
 
+  const startEntry = Effect.fnUntraced(function* (current: Entry, input: WatchInput) {
+    const started = yield* transport
+      .request(input.deviceId, "stream.start", {
+        ...(input.tab === undefined ? {} : { tab: String(input.tab) }),
+        ...(input.maxWidth === undefined ? {} : { maxWidth: input.maxWidth }),
+        ...(input.quality === undefined ? {} : { quality: input.quality }),
+      })
+      .pipe(
+        Effect.map((raw) => {
+          const record = isRecord(raw) ? raw : {};
+          return {
+            streamId: String(record.streamId ?? ""),
+            tabId: Number(record.tabId ?? input.tab ?? 0),
+            viewport: toViewport(record.viewport),
+          };
+        }),
+        Effect.tapError((error) => endEntry(current, error.message)),
+      );
+    // The device dropped (or the stream ended) while starting: nobody will stop it otherwise.
+    if (entries.get(current.key) !== current) {
+      return yield* transport.send(current.deviceId, "stream.stop", { streamId: started.streamId });
+    }
+    current.streamId = started.streamId;
+    byStreamId.set(started.streamId, current);
+    yield* Deferred.succeed(current.started, started);
+    // Every viewer left while the stream was starting.
+    if (current.viewers.size === 0) {
+      entries.delete(current.key);
+      byStreamId.delete(started.streamId);
+      yield* transport.send(current.deviceId, "stream.stop", { streamId: started.streamId });
+    }
+  });
+
   const watch = Effect.fn("ChromeExtensionStreams.watch")(function* (input: WatchInput) {
     const key = `${input.deviceId}:${input.tab ?? "current"}`;
     let entry = entries.get(key);
@@ -145,31 +178,9 @@ export const makeStreamHub = (transport: StreamTransport) => {
       }),
     );
     if (first) {
-      const started = yield* transport
-        .request(input.deviceId, "stream.start", {
-          ...(input.tab === undefined ? {} : { tab: String(input.tab) }),
-          ...(input.maxWidth === undefined ? {} : { maxWidth: input.maxWidth }),
-          ...(input.quality === undefined ? {} : { quality: input.quality }),
-        })
-        .pipe(
-          Effect.map((raw) => {
-            const record = isRecord(raw) ? raw : {};
-            return {
-              streamId: String(record.streamId ?? ""),
-              tabId: Number(record.tabId ?? input.tab ?? 0),
-              viewport: toViewport(record.viewport),
-            };
-          }),
-          Effect.tapError((error) => endEntry(current, error.message)),
-        );
-      current.streamId = started.streamId;
-      byStreamId.set(started.streamId, current);
-      yield* Deferred.succeed(current.started, started);
-      // Every viewer left while the stream was starting.
-      if (current.viewers.size === 0) {
-        byStreamId.delete(started.streamId);
-        yield* transport.send(current.deviceId, "stream.stop", { streamId: started.streamId });
-      }
+      // Uninterruptible: a viewer leaving mid-start must not orphan the extension's stream or leave
+      // later viewers awaiting `started` forever; the finalizer stops it once start settles.
+      yield* Effect.uninterruptible(startEntry(current, input));
     }
     const started = yield* Deferred.await(current.started);
     const take: Effect.Effect<ExtensionStreamFrame, ExtensionStreamEnded> = Effect.raceFirst(

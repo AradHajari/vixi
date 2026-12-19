@@ -16,6 +16,50 @@ const MAX_HANDOFF_MS = 900_000;
 
 /** Pending browser.handoff calls by tab: the overlay's Continue button resolves them (index.ts "handoff-continue"). */
 export const handoffs = new Map<number, () => void>();
+/** Mouse buttons browser.mouse holds down per tab (CDP bitmask), so a later move/up reports them. */
+export const heldButtons = new Map<number, number>();
+
+type TabEvents = {
+  onUpdated: typeof chrome.tabs.onUpdated;
+  onRemoved: typeof chrome.tabs.onRemoved;
+};
+
+/**
+ * Waits for the user's Continue on `tabId`, re-showing the banner whenever the page (re)loads (a navigation wipes the
+ * overlay). Every listener and timer is gone once it settles.
+ */
+export function waitForHandoff(
+  tabId: number,
+  ms: number,
+  signal: AbortSignal,
+  reshow: () => Promise<unknown>,
+  tabs: TabEvents = chrome.tabs,
+): Promise<"continue" | "timeout" | "abort" | "tab_closed"> {
+  return new Promise((resolve) => {
+    const onUpdated = (id: number, info: chrome.tabs.OnUpdatedInfo) => {
+      if (id === tabId && info.status === "complete") void reshow().catch(() => undefined);
+    };
+    const onRemoved = (id: number) => {
+      if (id === tabId) done("tab_closed");
+    };
+    const onAbort = () => done("abort");
+    const timer = setTimeout(() => done("timeout"), ms);
+    function done(outcome: "continue" | "timeout" | "abort" | "tab_closed") {
+      clearTimeout(timer);
+      tabs.onUpdated.removeListener(onUpdated);
+      tabs.onRemoved.removeListener(onRemoved);
+      signal.removeEventListener("abort", onAbort);
+      if (handoffs.get(tabId) === cont) handoffs.delete(tabId);
+      resolve(outcome);
+    }
+    const cont = () => done("continue");
+    handoffs.set(tabId, cont);
+    tabs.onUpdated.addListener(onUpdated);
+    tabs.onRemoved.addListener(onRemoved);
+    if (signal.aborted) done("abort");
+    else signal.addEventListener("abort", onAbort, { once: true });
+  });
+}
 
 /**
  * The points a stroke passes through, first and last included. Linear: straight segments. Smooth: a Catmull-Rom spline
@@ -87,7 +131,10 @@ export interface BatchStepResult {
   error?: { code: string; message: string };
 }
 
-/** browser.batch: steps in order, against the same tab unless a step names another; fail-fast unless continueOnError. */
+/**
+ * browser.batch: steps in order, fail-fast unless continueOnError. Every step runs against the batch's `tab` unless it names
+ * its own: a step that opens a new tab does not move later steps there (the result echoes the batch `tab`).
+ */
 export async function runBatch(tools: Record<string, ToolFn>, args: ToolArgs, ctx: ToolContext) {
   const steps = args.steps;
   if (!Array.isArray(steps) || steps.length === 0)
@@ -99,7 +146,7 @@ export async function runBatch(tools: Record<string, ToolFn>, args: ToolArgs, ct
     if (ctx.signal.aborted) throw ctx.signal.reason;
     const step = (raw ?? {}) as { tool?: unknown; args?: unknown };
     const named = str(step.tool);
-    const tool = named && !named.includes(".") ? `browser.${named}` : named;
+    const tool = !named || tools[named] || named.includes(".") ? named : `browser.${named}`;
     const stepArgs =
       step.args && typeof step.args === "object" && !Array.isArray(step.args)
         ? (step.args as ToolArgs)
@@ -150,7 +197,12 @@ export async function runBatch(tools: Record<string, ToolFn>, args: ToolArgs, ct
       error: { code: e instanceof ToolError ? e.code : "invalid", message: e.message },
     }));
   }
-  return { ok, results, ...(snapshot !== undefined ? { snapshot } : {}) };
+  return {
+    ok,
+    results,
+    ...(tab != null ? { tab } : {}),
+    ...(snapshot !== undefined ? { snapshot } : {}),
+  };
 }
 
 export function extraTools(d: ToolDeps, tools: Record<string, ToolFn>): Record<string, ToolFn> {
@@ -177,23 +229,13 @@ export function extraTools(d: ToolDeps, tools: Record<string, ToolFn>): Record<s
     const id = s.t.id;
     const ms = Math.min(MAX_HANDOFF_MS, Math.max(1000, num(args.timeoutMs) ?? 300_000));
     const message = str(args.message).slice(0, 300);
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    await d.session.handoff(id, true, message);
-    let outcome: "continue" | "timeout" | "abort";
-    try {
-      outcome = await new Promise((resolve) => {
-        timer = setTimeout(() => resolve("timeout"), ms);
-        handoffs.set(id, () => resolve("continue"));
-        if (s.signal.aborted) resolve("abort");
-        s.signal.addEventListener("abort", () => resolve("abort"), { once: true });
-      });
-    } finally {
-      clearTimeout(timer);
-      handoffs.delete(id);
-      await d.session.handoff(id, false).catch(() => undefined);
-    }
+    const show = () => d.session.handoff(id, true, message);
+    await show();
+    const outcome = await waitForHandoff(id, ms, s.signal, show);
+    if (outcome !== "tab_closed") await d.session.handoff(id, false).catch(() => undefined);
     if (outcome === "abort") throw s.signal.reason;
     if (outcome === "timeout") return { continued: false, timedOut: true };
+    if (outcome === "tab_closed") return { continued: false, reason: "tab_closed" };
     const t = await chrome.tabs.get(id).catch(() => null);
     return { continued: true, url: t ? tabUrl(t) : "", title: t?.title ?? "" };
   });
@@ -232,17 +274,23 @@ export function extraTools(d: ToolDeps, tools: Record<string, ToolFn>): Record<s
               const pause = duration / Math.max(1, path.length - 1);
               await mouse(id, "mouseMoved", path[0]!, "none", 0, modifiers);
               await mouse(id, "mousePressed", path[0]!, button, BUTTONS[button]!, modifiers);
-              let owed = 0;
-              for (const p of path.slice(1)) {
-                await mouse(id, "mouseMoved", p, button, BUTTONS[button]!, modifiers);
-                owed += pause;
-                if (owed >= 8) {
-                  // sleep in >= 8 ms slices: timers are not finer than that
-                  await sleep(owed, s.signal);
-                  owed = 0;
+              let at = path[0]!;
+              try {
+                let owed = 0;
+                for (const p of path.slice(1)) {
+                  await mouse(id, "mouseMoved", p, button, BUTTONS[button]!, modifiers);
+                  at = p;
+                  owed += pause;
+                  if (owed >= 8) {
+                    // sleep in >= 8 ms slices: timers are not finer than that
+                    await sleep(owed, s.signal);
+                    owed = 0;
+                  }
                 }
+              } finally {
+                // Also on abort / error: a button left down would turn the user's next move into a drag.
+                await mouse(id, "mouseReleased", at, button, 0, modifiers).catch(() => undefined);
               }
-              await mouse(id, "mouseReleased", path.at(-1)!, button, 0, modifiers);
             }
           },
           needsDebugger("browser.draw"),
@@ -272,25 +320,29 @@ export function extraTools(d: ToolDeps, tools: Record<string, ToolFn>): Record<s
               ? "mouseReleased"
               : "";
       if (!type) throw new ToolError("invalid", "action must be move, down or up");
-      const buttons = num(args.buttons) ?? (action === "down" ? BUTTONS[button]! : 0);
+      // Chrome reports `buttons` as given, so carry what earlier down/up calls left pressed (a move after down is a drag).
+      const held = heldButtons.get(id) ?? 0;
+      const after =
+        action === "down"
+          ? held | BUTTONS[button]!
+          : action === "up"
+            ? held & ~BUTTONS[button]!
+            : held;
+      const buttons = num(args.buttons) ?? after;
+      const moveButton = Object.keys(BUTTONS).find((k) => buttons & BUTTONS[k]!) ?? "none";
       await d.session.cursor(id, { action: "move", x, y }).catch(() => 0);
       await trusted(d, id, 1500, () =>
         withCdp(
           cdp,
           id,
           () =>
-            mouse(
-              id,
-              type,
-              { x, y },
-              action === "move" && !buttons ? "none" : button,
-              buttons,
-              modifiers,
-            ),
+            mouse(id, type, { x, y }, action === "move" ? moveButton : button, buttons, modifiers),
           needsDebugger("browser.mouse"),
         ),
       );
-      return { ok: true, action, x, y };
+      if (after) heldButtons.set(id, after);
+      else heldButtons.delete(id);
+      return { ok: true, action, x, y, buttons: after };
     }),
 
     // `live`: no "still working" cursor label while the user has the tab.

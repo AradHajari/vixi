@@ -37,7 +37,7 @@ import * as PreviewAutomationBroker from "../../PreviewAutomationBroker.ts";
 import * as ChromeExtensionBridge from "../../../preview/ChromeExtensionBridge.ts";
 import {
   type ExtensionMappedOperation,
-  HANDOFF_DEFAULT_TIMEOUT_MS,
+  handoffTimeouts,
   invokeExtension,
   type PreviewBrowserChoice,
   routeToExtension,
@@ -403,9 +403,14 @@ const handlers = {
   preview_wait_for: McpToolAccess.readsAsCaller((input) =>
     routed("waitFor", input, (rest) => invokeTargeted<object>("waitFor", rest, rest.timeoutMs)),
   ),
-  preview_batch: McpToolAccess.actsAsCaller((input) =>
-    extensionOnly(input, "browser.batch", toExtensionBatch(input), 120_000),
-  ),
+  preview_batch: McpToolAccess.actsAsCaller((input) => {
+    const batch = toExtensionBatch(input);
+    return "unsupported" in batch
+      ? Effect.fail(
+          new OrchestratorMcpFailure({ code: "invalid_request", message: batch.unsupported }),
+        )
+      : extensionOnly(input, "browser.batch", batch.args, 120_000);
+  }),
   preview_draw: McpToolAccess.actsAsCaller(({ deviceId: _deviceId, tabId: _tabId, ...args }) =>
     extensionOnly({ deviceId: _deviceId, tabId: _tabId }, "browser.draw", args, 60_000),
   ),
@@ -413,12 +418,12 @@ const handlers = {
     extensionOnly({ deviceId: _deviceId, tabId: _tabId }, "browser.mouse", args),
   ),
   preview_handoff: McpToolAccess.actsAsCaller(({ deviceId, tabId, timeoutMs, message }) => {
-    const waitMs = timeoutMs ?? HANDOFF_DEFAULT_TIMEOUT_MS;
+    const { waitMs, invokeTimeoutMs } = handoffTimeouts(timeoutMs);
     return extensionOnly(
       { deviceId, tabId },
       "browser.handoff",
       { message, timeoutMs: waitMs },
-      waitMs,
+      invokeTimeoutMs,
     );
   }),
   preview_connect_browser: McpToolAccess.actsAsCaller(() =>

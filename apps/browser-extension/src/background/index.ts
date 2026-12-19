@@ -7,7 +7,7 @@ import { cdpScreenshot, createChromeTools } from "./tools";
 import { StreamManager } from "./stream";
 import { isBlockedUrl } from "./tools/policy";
 import { resetEmulation } from "./tools/devtools";
-import { handoffs } from "./tools/extra";
+import { handoffs, heldButtons } from "./tools/extra";
 import { HermesTabs, assertScriptable, getTab } from "./tools/tabs";
 import { GROUP_TITLE, VixiSession } from "./session";
 import { detectBrowser } from "./config";
@@ -195,6 +195,7 @@ chrome.runtime.onInstalled.addListener((d) => {
 
 chrome.tabs.onRemoved.addListener((tabId) => {
   streams.onTabGone(tabId, "tab_closed");
+  heldButtons.delete(tabId);
   cdp.forget(tabId);
   void hermesTabs.remove(tabId);
   void vixi.onTabRemoved(tabId);

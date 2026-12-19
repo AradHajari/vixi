@@ -31,7 +31,7 @@ it.each([
     "wait for url",
     "waitFor",
     { urlIncludes: "/done", timeoutMs: 5000 },
-    { tool: "browser.wait", args: { url_contains: "/done" } },
+    { tool: "browser.wait", args: { url_contains: "/done", timeout_ms: 5000 } },
   ],
   [
     "snapshot keeps interactiveOnly",
@@ -59,14 +59,23 @@ it("maps the resolved extension tab over the preview tab id, and batch steps' lo
       steps: [
         { tool: "click", args: { locator: "aria-ref=e1" } },
         { tool: "draw", args: { points: [{ x: 1, y: 2 }] } },
+        { tool: "drag", args: { source: "aria-ref=e2", target: "#bin" } },
+        { tool: "wait", args: { urlIncludes: "/done", timeoutMs: 5000 } },
       ],
       snapshot: true,
     }),
   ).toEqual({
-    steps: [
-      { tool: "click", args: { ref: "e1" } },
-      { tool: "draw", args: { points: [{ x: 1, y: 2 }] } },
-    ],
-    snapshot: true,
+    args: {
+      steps: [
+        { tool: "browser.click", args: { ref: "e1" } },
+        { tool: "draw", args: { points: [{ x: 1, y: 2 }] } },
+        { tool: "browser.drag", args: { from: { ref: "e2" }, to: { selector: "#bin" } } },
+        { tool: "browser.wait", args: { url_contains: "/done", timeout_ms: 5000 } },
+      ],
+      snapshot: true,
+    },
+  });
+  expect(toExtensionBatch({ steps: [{ tool: "navigate", args: { target: 3000 } }] })).toEqual({
+    unsupported: expect.stringContaining("Step 1:"),
   });
 });

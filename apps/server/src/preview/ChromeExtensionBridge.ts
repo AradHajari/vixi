@@ -45,6 +45,7 @@ import {
   jsonRpcRequest,
   jsonRpcResult,
   normalizePairingCode,
+  asTabId,
   PAIRING_CODE_LENGTH,
   pairingCodeFromBytes,
   parseExtensionMessage,
@@ -60,6 +61,8 @@ const CLOSE_REPLACED = 4409;
 const MAX_FAILED_PAIR_ATTEMPTS = 10;
 // The extension enforces the tool's own timeout; this covers the round trip.
 const INVOKE_GRACE_MS = 5_000;
+/** The extension's `maxTimeoutS`; a longer `timeout_s` is clamped there. */
+export const EXTENSION_MAX_TIMEOUT_S = 960;
 const STREAM_REQUEST_TIMEOUT_MS = 15_000;
 
 export class BrowserExtensionToolError extends Schema.TaggedError<BrowserExtensionToolError>()(
@@ -236,6 +239,7 @@ export const buildStoredZip = (entries: ReadonlyArray<{ name: string; data: Uint
 };
 
 const make = Effect.gen(function* () {
+  const layerScope = yield* Effect.scope;
   const config = yield* ServerConfig.ServerConfig;
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
@@ -252,17 +256,21 @@ const make = Effect.gen(function* () {
     storeUrl: Option.getOrNull(storeUrl),
   };
 
-  let store: Store = yield* fs.readFileString(storePath).pipe(
-    Effect.map((raw) => Option.getOrElse(decodeStore(raw), () => null)),
-    Effect.orElseSucceed(() => null),
-    Effect.map((loaded) => loaded ?? { devices: [], defaultDeviceId: null }),
-  );
+  const raw = yield* fs.readFileString(storePath).pipe(Effect.option);
+  const loaded = Option.flatMap(raw, decodeStore);
+  if (Option.isSome(raw) && Option.isNone(loaded)) {
+    yield* Effect.logWarning(
+      "browser extension store is unreadable; paired browsers must pair again",
+    );
+  }
+  let store: Store = Option.getOrElse(loaded, () => ({ devices: [], defaultDeviceId: null }));
   let pairing: ActivePairing | null = null;
   const live = new Map<string, LiveConnection>();
   const lastSeen = new Map<string, string>();
   const threadTargets = new Map<string, ExtensionTarget>();
   const extensionThreads = new Map<string, { deviceId: string; tabId: number | null }>();
   let nextRpcId = 0;
+  let persistSeq = 0;
 
   const devices = (): ReadonlyArray<BrowserExtensionDevice> =>
     store.devices.map((device) => {
@@ -296,7 +304,8 @@ const make = Effect.gen(function* () {
   );
 
   const persist = Effect.gen(function* () {
-    const temporary = `${storePath}.${process.pid}.tmp`;
+    // Unique per write: two overlapping writes must not share (and truncate) one temp file.
+    const temporary = `${storePath}.${process.pid}.${++persistSeq}.tmp`;
     yield* fs.writeFileString(temporary, `${yield* encodeStore(store)}\n`, { mode: 0o600 });
     yield* fs.rename(temporary, storePath);
   }).pipe(
@@ -318,8 +327,20 @@ const make = Effect.gen(function* () {
       server,
       expiresAt: isoFromMillis(expiresAtMs),
     };
-    pairing = { code, pairing: created, expiresAtMs, failures: 0 };
+    const active: ActivePairing = { code, pairing: created, expiresAtMs, failures: 0 };
+    pairing = active;
     yield* publish;
+    // Clients show the code until state says otherwise, so expiry has to publish too.
+    yield* Effect.sleep(BROWSER_EXTENSION_PAIRING_TTL_MS).pipe(
+      Effect.andThen(
+        Effect.suspend(() => {
+          if (pairing !== active) return Effect.void;
+          pairing = null;
+          return publish;
+        }),
+      ),
+      Effect.forkIn(layerScope),
+    );
     return created;
   });
 
@@ -402,7 +423,11 @@ const make = Effect.gen(function* () {
       return yield* new BrowserExtensionError({ message: `${method} timed out.` });
     }
     if (!outcome.value.ok) {
-      const failure = outcome.value.result as { message?: unknown } | null;
+      const raw = outcome.value.result as {
+        message?: unknown;
+        error?: { message?: unknown };
+      } | null;
+      const failure = raw?.error ?? raw;
       return yield* new BrowserExtensionError({
         message: String(failure?.message ?? `${method} failed.`),
       });
@@ -522,10 +547,17 @@ const make = Effect.gen(function* () {
     if (!store.devices.some((device) => device.deviceId === deviceId)) {
       return yield* new BrowserExtensionError({ message: "That browser is not paired." });
     }
-    store = {
-      devices: store.devices.filter((device) => device.deviceId !== deviceId),
-      defaultDeviceId: store.defaultDeviceId === deviceId ? null : store.defaultDeviceId,
-    };
+    const remaining = store.devices.filter((device) => device.deviceId !== deviceId);
+    // Revoking the default hands it to another paired browser (an online one first).
+    const nextDefault =
+      store.defaultDeviceId !== deviceId
+        ? store.defaultDeviceId
+        : ((remaining.find((device) => live.has(device.deviceId)) ?? remaining[0])?.deviceId ??
+          null);
+    store = { devices: remaining, defaultDeviceId: nextDefault };
+    for (const [threadId, target] of extensionThreads) {
+      if (target.deviceId === deviceId) extensionThreads.delete(threadId);
+    }
     const connection = live.get(deviceId);
     live.delete(deviceId);
     lastSeen.delete(deviceId);
@@ -630,7 +662,10 @@ const make = Effect.gen(function* () {
           call_id: callId,
           tool: input.tool,
           args: input.args ?? {},
-          timeout_s: Math.max(1, Math.ceil(input.timeoutMs / 1000)),
+          timeout_s: Math.min(
+            EXTENSION_MAX_TIMEOUT_S,
+            Math.max(1, Math.ceil(input.timeoutMs / 1000)),
+          ),
         }),
       );
       return yield* Deferred.await(deferred).pipe(
@@ -673,10 +708,25 @@ const make = Effect.gen(function* () {
       requestedTab: input.requestedTab,
     });
     switch (resolved._tag) {
-      case "device":
+      case "device": {
+        const requestedTab = input.requestedTab;
+        // The extension addresses tabs by id only; a URL or title nobody has open cannot be sent on.
+        if (
+          resolved.tabId === undefined &&
+          requestedTab !== undefined &&
+          asTabId(requestedTab) === undefined
+        ) {
+          const label =
+            store.devices.find((device) => device.deviceId === resolved.deviceId)?.label ??
+            "the browser";
+          return yield* new BrowserExtensionError({
+            message: `No open tab in ${label} matches "${requestedTab}". preview_status lists its tabs; pass a tab id.`,
+          });
+        }
         return resolved.tabId === undefined
           ? { deviceId: resolved.deviceId }
           : { deviceId: resolved.deviceId, tabId: resolved.tabId };
+      }
       case "offline":
         return yield* new BrowserExtensionError({
           message: `${resolved.label} is offline. Ask the user to open that browser, or omit deviceId.`,
@@ -767,8 +817,10 @@ const make = Effect.gen(function* () {
         extensionThreads.delete(threadId);
         return yield* publish;
       }
-      // A call without a resolved tab keeps the tab the thread was already on.
-      const tabId = target.tabId ?? previous?.tabId ?? null;
+      // A call without a resolved tab keeps the tab the thread was already on, in that same browser:
+      // tab ids are per browser, so another device's id would name an unrelated tab.
+      const tabId =
+        target.tabId ?? (previous?.deviceId === target.deviceId ? previous.tabId : null);
       if (previous?.deviceId === target.deviceId && previous.tabId === tabId) return;
       extensionThreads.set(threadId, { deviceId: target.deviceId, tabId });
       return yield* publish;

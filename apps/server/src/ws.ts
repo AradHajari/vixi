@@ -3970,7 +3970,11 @@ const layerWsRpc = (
               Effect.andThen(scheduledTasks.setEnabled(input)),
             ),
           [WS_METHODS.homeWidgetsSubscribe]: (_input) => homeWidgets.subscribeList(),
-          [WS_METHODS.browserExtensionSubscribe]: (_input) => chromeExtension.changes,
+          // The pairing code lets any browser take over agents' real tabs: only settings writers see it.
+          [WS_METHODS.browserExtensionSubscribe]: (_input) =>
+            currentSession.scopes.includes(AuthSettingsWriteScope)
+              ? chromeExtension.changes
+              : chromeExtension.changes.pipe(Stream.map((state) => ({ ...state, pairing: null }))),
           [WS_METHODS.browserExtensionCreatePairing]: (input) =>
             chromeExtension.createPairing(input),
           [WS_METHODS.browserExtensionCancelPairing]: (_input) => chromeExtension.cancelPairing,

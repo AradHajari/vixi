@@ -21,12 +21,19 @@ export type ExtensionTargetResolution =
   | { readonly _tag: "unknown"; readonly requested: string }
   | { readonly _tag: "none" };
 
+/** Tab ids are only unique per browser, so a numeric tab matches by id alone, never by URL digits. */
+export const asTabId = (tab: string | number): number | undefined => {
+  const id =
+    typeof tab === "number" ? tab : /^\d+$/.test(tab.trim()) ? Number(tab.trim()) : Number.NaN;
+  return Number.isInteger(id) ? id : undefined;
+};
+
 const findTab = (device: BrowserExtensionDevice, tab: string | number) => {
-  if (typeof tab === "number") return device.tabs.find((candidate) => candidate.tabId === tab);
-  const needle = tab.toLowerCase();
+  const id = asTabId(tab);
+  if (id !== undefined) return device.tabs.find((candidate) => candidate.tabId === id);
+  const needle = String(tab).toLowerCase();
   return device.tabs.find(
     (candidate) =>
-      String(candidate.tabId) === tab ||
       candidate.url.toLowerCase().includes(needle) ||
       candidate.title.toLowerCase().includes(needle),
   );

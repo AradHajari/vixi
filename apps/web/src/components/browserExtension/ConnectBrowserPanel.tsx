@@ -51,11 +51,9 @@ export function useBrowserExtension(environmentId: EnvironmentId | null) {
     serverEnvironment.createBrowserExtensionPairing.permissionAtom(environmentId),
   );
   const state = query.data;
+  // Only the server's default: agents never fall back to another paired browser on their own.
   const defaultDevice =
-    state?.devices.find((device) => device.deviceId === state.defaultDeviceId) ??
-    state?.devices.find((device) => device.online) ??
-    state?.devices[0] ??
-    null;
+    state?.devices.find((device) => device.deviceId === state.defaultDeviceId) ?? null;
   return { state, error: query.error, canManage, defaultDevice };
 }
 
