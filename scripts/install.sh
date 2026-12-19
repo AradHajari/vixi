@@ -36,7 +36,7 @@ while [ "${bin_dir%/}" != "$bin_dir" ] && [ "$bin_dir" != / ]; do bin_dir="${bin
 case "$bin_dir" in /*) ;; *) bin_dir="$PWD/$bin_dir" ;; esac
 
 fail() {
-  printf '\nt3 install: %s\n' "$1" >&2
+  printf '\nvixi install: %s\n' "$1" >&2
   exit 1
 }
 
@@ -76,6 +76,8 @@ fetch() {
     attempt=1
     while :; do
       code=0; status="$(curl -sSL -H "Accept: ${3:-*/*}" -w '%{http_code}' "$1" -o "$2")" || code=$?
+      # curl reports no HTTP status for a file:// mirror.
+      case "$code:$1" in 0:file://*) status=200 ;; esac
       case "$code:$status" in 0:2??) break ;; esac
       backoff "$status" "$attempt" || break
       attempt=$((attempt + 1))
