@@ -45,6 +45,7 @@ function wrap(socket: NodeNet.Socket): DaemonClient {
   const pending = new Map<number, { resolve: (v: unknown) => void; reject: (e: Error) => void }>();
   const listeners = new Set<(event: DaemonEvent) => void>();
   const closeListeners = new Set<() => void>();
+  let closed = false;
 
   socket.setEncoding("utf8");
   socket.on("data", (chunk: string) => {
@@ -67,6 +68,7 @@ function wrap(socket: NodeNet.Socket): DaemonClient {
     }
   });
   socket.on("close", () => {
+    closed = true;
     for (const entry of pending.values()) entry.reject(new DaemonError("closed", "daemon closed"));
     pending.clear();
     for (const listener of closeListeners) listener();
@@ -76,6 +78,10 @@ function wrap(socket: NodeNet.Socket): DaemonClient {
   return {
     request: (call) =>
       new Promise((resolve, reject) => {
+        if (closed || socket.destroyed || !socket.writable) {
+          reject(new DaemonError("closed", "daemon closed"));
+          return;
+        }
         const id = nextId++;
         pending.set(id, { resolve, reject });
         socket.write(`${JSON.stringify({ ...call, id })}\n`);

@@ -138,7 +138,24 @@ export function parseElicitationScope(
 }
 
 export async function runMcpServer(): Promise<void> {
-  const daemon = await connectOrStartDaemon();
+  let daemon: DaemonClient | undefined;
+  let connecting: Promise<DaemonClient> | undefined;
+  const getDaemon = async (): Promise<DaemonClient> => {
+    if (daemon) return daemon;
+    connecting ??= connectOrStartDaemon()
+      .then((client) => {
+        daemon = client;
+        client.onClose(() => {
+          if (daemon === client) daemon = undefined;
+        });
+        return client;
+      })
+      .finally(() => {
+        connecting = undefined;
+      });
+    return connecting;
+  };
+  await getDaemon();
   const approvalMode = resolveMcpApprovalMode();
   let clientName = "agent";
   let elicitation = false;
@@ -169,15 +186,17 @@ export async function runMcpServer(): Promise<void> {
   };
 
   const callTool = async (name: ComputerToolName, args: Record<string, unknown>) => {
-    const run = () =>
-      daemon.request({
+    const run = async () =>
+      (await getDaemon()).request({
         method: "tool.call",
         params: { name, args, caller: caller() },
       }) as Promise<ToolOutcome>;
     let outcome = await run();
     if (outcome.status === "consent_required" && elicitation) {
       const scope = await elicit(outcome);
-      await daemon.request({
+      await (
+        await getDaemon()
+      ).request({
         method: "consent.respond",
         params: { requestId: outcome.requestId, scope },
       });
@@ -185,7 +204,7 @@ export async function runMcpServer(): Promise<void> {
     }
     const content = toMcpContent(outcome);
     if (outcome.status === "consent_required" || outcome.status === "setup_required") {
-      consentPage ??= await startConsentPage(daemon);
+      consentPage ??= await startConsentPage(await getDaemon());
       if (outcome.status === "setup_required") {
         consentPage.setSetup(
           `<h2>Setup needed</h2><ul>${outcome.actions.map((a) => `<li>${a.label}${a.url ? `: <code>${a.url}</code>` : ""}</li>`).join("")}</ul>`,
@@ -267,10 +286,15 @@ export async function runMcpServer(): Promise<void> {
     }
   });
   process.stdin.on("end", () => {
+    const current = daemon;
     const done = () => {
-      daemon.close();
+      current?.close();
       process.exit(0);
     };
-    daemon.request({ method: "stop", params: { threadId: caller().threadId } }).then(done, done);
+    if (!current) {
+      process.exit(0);
+      return;
+    }
+    current.request({ method: "stop", params: { threadId: caller().threadId } }).then(done, done);
   });
 }
