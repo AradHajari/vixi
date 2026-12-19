@@ -92,42 +92,52 @@ jobs:
             platform: mac
             target: dmg
             arch: arm64
+            rust_target: aarch64-apple-darwin
           - label: macOS x64
             runner: macos-15-intel
             platform: mac
             target: dmg
             arch: x64
+            rust_target: x86_64-apple-darwin
           - label: Linux x64
             runner: ubuntu-latest
             platform: linux
             target: AppImage
             arch: x64
+            rust_target: x86_64-unknown-linux-gnu
           - label: Windows x64
             runner: windows-latest
             platform: win
             target: nsis
             arch: x64
+            rust_target: x86_64-pc-windows-msvc
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
       - uses: pnpm/action-setup@v4
-      - name: Install Linux native build headers
+      - name: Install Linux native build prerequisites
         if: matrix.platform == 'linux'
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq libsecret-1-dev pkg-config
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq build-essential libsecret-1-dev pkg-config imagemagick
+      - name: Ensure Rust target
+        shell: bash
+        run: rustup target add "${{ matrix.rust_target }}"
       - name: Install dependencies
         run: pnpm install --no-frozen-lockfile
+      - name: Add workspace binaries to PATH
+        shell: bash
+        run: echo "$GITHUB_WORKSPACE/node_modules/.bin" >> "$GITHUB_PATH"
       - name: Build web, server & desktop bundles
         env:
           APP_VERSION: ${{ needs.meta.outputs.version }}
-        run: ./node_modules/.bin/vp run --filter @t3tools/web --filter t3 --filter @t3tools/desktop build
+        run: vp run --filter @t3tools/web --filter t3 --filter @t3tools/desktop build
       - name: Package desktop installer
         shell: bash
         env:
           APP_VERSION: ${{ needs.meta.outputs.version }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: node scripts/build-desktop-artifact.ts --platform "${{ matrix.platform }}" --target "${{ matrix.target }}" --arch "${{ matrix.arch }}" --version "${{ needs.meta.outputs.version }}"
+        run: node scripts/build-desktop-artifact.ts --platform "${{ matrix.platform }}" --target "${{ matrix.target }}" --arch "${{ matrix.arch }}" --build-version "${{ needs.meta.outputs.version }}" --skip-build --verbose
       - uses: actions/upload-artifact@v4
         with:
           name: desktop-${{ matrix.platform }}-${{ matrix.arch }}
@@ -160,6 +170,15 @@ jobs:
           distribution: temurin
           java-version: "17"
       - uses: pnpm/action-setup@v4
+      - name: Cache Gradle & ccache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.cache/ccache
+          key: vixi-android-gradle-ccache-${{ hashFiles('apps/mobile-nitro/android/**/*.gradle*') }}
+          restore-keys: |
+            vixi-android-gradle-ccache-
       - name: Install build tools
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ccache ninja-build
       - name: Install dependencies
@@ -194,7 +213,7 @@ jobs:
         with:
           name: android-apk
           path: android-out/Vixi-android.apk
-          if-no-files-found: warn
+          if-no-files-found: error
 
   publish:
     name: Publish GitHub Release
