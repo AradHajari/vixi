@@ -352,7 +352,7 @@ export function createChromeTools(d: ToolDeps): Record<string, ToolFn> {
           try {
             if (createWorkerWindow) {
               const w = await chrome.windows.create(workerWindowCreateOptions(url));
-              created = w.tabs?.[0] ?? null;
+              created = w?.tabs?.[0] ?? null;
               if (created?.id == null) throw new Error("Chrome did not return the new window tab");
             } else {
               created = await chrome.tabs.create(
