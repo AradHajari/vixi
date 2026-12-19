@@ -1,7 +1,15 @@
 // Tools added for the Vixi server bridge: browser.batch (many steps, one round trip), browser.draw (smooth pointer strokes),
 // browser.mouse (raw pointer primitives) and browser.handoff (hand the tab to the user until they press Continue).
 import { type ToolArgs, type ToolContext, ToolError, type ToolFn } from "../hnp";
-import { type ToolDeps, num, str, tabTool, trusted, withCdp } from "./common";
+import {
+  activateForMouseInput,
+  type ToolDeps,
+  num,
+  str,
+  tabTool,
+  trusted,
+  withCdp,
+} from "./common";
 import { modMask } from "./keymap";
 import { sleep, tabUrl } from "./tabs";
 
@@ -270,6 +278,7 @@ export function extraTools(d: ToolDeps, tools: Record<string, ToolFn>): Record<s
           cdp,
           id,
           async () => {
+            await activateForMouseInput(id);
             for (const path of paths) {
               const pause = duration / Math.max(1, path.length - 1);
               await mouse(id, "mouseMoved", path[0]!, "none", 0, modifiers);
@@ -335,8 +344,17 @@ export function extraTools(d: ToolDeps, tools: Record<string, ToolFn>): Record<s
         withCdp(
           cdp,
           id,
-          () =>
-            mouse(id, type, { x, y }, action === "move" ? moveButton : button, buttons, modifiers),
+          async () => {
+            await activateForMouseInput(id);
+            return mouse(
+              id,
+              type,
+              { x, y },
+              action === "move" ? moveButton : button,
+              buttons,
+              modifiers,
+            );
+          },
           needsDebugger("browser.mouse"),
         ),
       );

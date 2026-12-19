@@ -326,9 +326,15 @@ export function chromeTools(env: ToolEnv): ToolDef[] {
     {
       name: "chrome_tabs",
       description:
-        "Lists the open tabs (ids, titles, URLs, which is active) in the connected Chrome.",
+        "Lists the open tabs (ids, titles, URLs, which is active) in the connected Chrome. Use chrome_close to close a tab.",
       inputSchema: schema(common),
       run: (args) => call("browser.tabs", args, {}, { tabArg: false }),
+    },
+    {
+      name: "chrome_close",
+      description: "Closes the specified tab. Get its id from chrome_tabs first.",
+      inputSchema: schema(withTab, ["tab"]),
+      run: (args) => call("browser.close", args, {}),
     },
     {
       name: "chrome_open",

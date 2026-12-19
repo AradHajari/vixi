@@ -12,6 +12,7 @@ import {
   type Scope,
   type ToolDeps,
   MAX_SCREENSHOT_B64,
+  activateForMouseInput,
   assertNotCovered,
   capJson,
   cdpClick,
@@ -553,6 +554,7 @@ export function createChromeTools(d: ToolDeps): Record<string, ToolFn> {
                   if (frameId) ({ x, y } = await toTopCoords(id, frameId, x, y));
                 }
                 recorder.noteClick(id, x, y);
+                await activateForMouseInput(id);
                 await cdpClick(cdp, id, x, y, button, double, clicks, modifiers);
               },
               async () => {
