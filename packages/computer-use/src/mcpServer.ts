@@ -232,6 +232,8 @@ export async function runMcpServer(): Promise<void> {
           protocolVersion: (params.protocolVersion as string | undefined) ?? "2025-06-18",
           capabilities: { tools: {} },
           serverInfo: { name: "vixi-computer", version: "0.1.0" },
+          instructions:
+            "Vixi Computer Use controls native desktop apps in the background without stealing the user's screen or focus. Start with computer_list; prefer vixi-chrome (chrome_*) for web pages and web canvases. Be fast and token-efficient: use query and screenshot: false when the accessibility tree suffices, and batch up to 25 steps in one computer_act call with look_after: true. Use high_res: true and computer_draw (Bézier/polylines) when delicate pixel precision is needed. Never type passwords, 2FA codes, or payment details: use computer_handoff. Close temporary windows you opened when done; keep open apps or windows the user asked for or was already using.",
         };
       }
       case "ping":
