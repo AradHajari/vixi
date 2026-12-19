@@ -1,0 +1,67 @@
+# Zero-downtime Vixi Phase 0 overlay for hermes-worker-1 (tavix.dev + web.tavix.dev).
+# Joins the existing Traefik `vixi-edge` network and Cloudflare DNS-01 wildcard certresolver (`cf`)
+# without modifying accounts-web (app.tavix.dev), LiteLLM (models.tavix.dev), or Postgres.
+networks:
+  vixi-edge:
+    external: true
+
+services:
+  vixi-marketing:
+    image: nginx:1.29-alpine
+    container_name: vixi-marketing
+    runtime: runc
+    restart: unless-stopped
+    networks: [vixi-edge]
+    read_only: true
+    tmpfs: ["/var/cache/nginx", "/var/run", "/tmp"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    volumes:
+      - ./vixi-marketing-nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - /opt/vixi-static/marketing:/usr/share/nginx/html:ro
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: vixi-edge
+      traefik.http.routers.vixi-marketing.rule: Host(`tavix.dev`)
+      traefik.http.routers.vixi-marketing.priority: "150"
+      traefik.http.routers.vixi-marketing.entrypoints: websecure
+      traefik.http.routers.vixi-marketing.tls: "true"
+      traefik.http.routers.vixi-marketing.tls.certresolver: cf
+      traefik.http.routers.vixi-marketing.tls.domains[0].main: tavix.dev
+      traefik.http.routers.vixi-marketing.tls.domains[0].sans: "*.tavix.dev"
+      traefik.http.routers.vixi-marketing.service: vixi-marketing
+      traefik.http.services.vixi-marketing.loadbalancer.server.port: "8080"
+      traefik.http.routers.vixi-marketing-www.rule: Host(`www.tavix.dev`)
+      traefik.http.routers.vixi-marketing-www.priority: "150"
+      traefik.http.routers.vixi-marketing-www.entrypoints: websecure
+      traefik.http.routers.vixi-marketing-www.tls: "true"
+      traefik.http.routers.vixi-marketing-www.tls.certresolver: cf
+      traefik.http.routers.vixi-marketing-www.middlewares: vixi-marketing-www-redirect
+      traefik.http.routers.vixi-marketing-www.service: vixi-marketing
+      traefik.http.middlewares.vixi-marketing-www-redirect.redirectregex.regex: ^https://www\.(.*)
+      traefik.http.middlewares.vixi-marketing-www-redirect.redirectregex.replacement: https://$${1}
+      traefik.http.middlewares.vixi-marketing-www-redirect.redirectregex.permanent: "true"
+
+  vixi-webapp:
+    image: nginx:1.29-alpine
+    container_name: vixi-webapp
+    runtime: runc
+    restart: unless-stopped
+    networks: [vixi-edge]
+    read_only: true
+    tmpfs: ["/var/cache/nginx", "/var/run", "/tmp"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    volumes:
+      - ./vixi-web-nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - /opt/vixi-static/web:/usr/share/nginx/html:ro
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: vixi-edge
+      traefik.http.routers.vixi-webapp.rule: Host(`web.tavix.dev`)
+      traefik.http.routers.vixi-webapp.priority: "150"
+      traefik.http.routers.vixi-webapp.entrypoints: websecure
+      traefik.http.routers.vixi-webapp.tls: "true"
+      traefik.http.routers.vixi-webapp.tls.certresolver: cf
+      traefik.http.routers.vixi-webapp.service: vixi-webapp
+      traefik.http.services.vixi-webapp.loadbalancer.server.port: "8080"
