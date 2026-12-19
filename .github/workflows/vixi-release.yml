@@ -12,6 +12,11 @@ on:
         required: false
         type: boolean
         default: false
+      skip_android:
+        description: Skip Android APK build
+        required: false
+        type: boolean
+        default: false
   push:
     tags:
       - "v*"
@@ -127,17 +132,18 @@ jobs:
         with:
           name: desktop-${{ matrix.platform }}-${{ matrix.arch }}
           path: |
-            apps/desktop/release/*.dmg
-            apps/desktop/release/*.zip
-            apps/desktop/release/*.exe
-            apps/desktop/release/*.AppImage
-            apps/desktop/release/*.deb
-            apps/desktop/release/*.yml
-            apps/desktop/release/*.blockmap
-          if-no-files-found: warn
+            release/*.dmg
+            release/*.zip
+            release/*.exe
+            release/*.AppImage
+            release/*.deb
+            release/*.yml
+            release/*.blockmap
+          if-no-files-found: error
 
   android:
     name: Android APK (Nitro)
+    if: ${{ inputs.skip_android != true }}
     runs-on: ubuntu-latest
     needs: meta
     timeout-minutes: 45
