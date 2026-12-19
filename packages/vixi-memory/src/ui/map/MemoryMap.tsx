@@ -37,6 +37,10 @@ export function MemoryMap(props: MemoryMapProps) {
   const sceneRef = useRef<MapScene | null>(null);
   const [supported, setSupported] = useState(hasWebGL);
   const [picker, setPicker] = useState<PickerRequest | null>(null);
+  const [connectFrom, setConnectFrom] = useState<string | null>(null);
+  const selectedEntity = editMode && selection?.kind === "entity" ? selection.id : null;
+  const pendingConnect =
+    connectFrom !== null && connectFrom === selectedEntity ? connectFrom : null;
 
   const initialState = useEffectEvent(() => ({
     graph,
@@ -45,10 +49,16 @@ export function MemoryMap(props: MemoryMapProps) {
     selection,
     recall,
     editMode,
+    pendingConnect,
   }));
   const select = useEffectEvent((next: MemoryMapSelection) => {
     setPicker(null);
+    setConnectFrom(null);
     props.onSelect(next);
+  });
+  const requestConnect = useEffectEvent((request: PickerRequest) => {
+    setConnectFrom(null);
+    setPicker(request);
   });
   const moveEntity = useEffectEvent((position: EntityPosition) => props.onMoveEntity(position));
   const placeEntities = useEffectEvent((positions: ReadonlyArray<EntityPosition>) =>
@@ -76,7 +86,7 @@ export function MemoryMap(props: MemoryMapProps) {
         onMoveEntity: moveEntity,
         onPlaceEntities: placeEntities,
         onConnectDrag: drawLine,
-        onConnectDrop: setPicker,
+        onConnectDrop: requestConnect,
       });
     } catch {
       // oxlint-disable-next-line react/set-state-in-effect -- WebGL context creation can still fail after the capability probe passed.
@@ -95,8 +105,16 @@ export function MemoryMap(props: MemoryMapProps) {
 
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- pushes props into the imperative sigma renderer; each setter is a no-op when its input is unchanged.
   useEffect(() => {
-    sceneRef.current?.update({ graph, palette, filters, selection, recall, editMode });
-  }, [graph, palette, filters, selection, recall, editMode]);
+    sceneRef.current?.update({
+      graph,
+      palette,
+      filters,
+      selection,
+      recall,
+      editMode,
+      pendingConnect,
+    });
+  }, [graph, palette, filters, selection, recall, editMode, pendingConnect]);
 
   if (!supported) {
     return (
@@ -107,12 +125,40 @@ export function MemoryMap(props: MemoryMapProps) {
   }
 
   return (
-    <div className="vm-map">
+    <div className="vm-map" data-editing={editMode || undefined}>
       <div ref={stageRef} className="vm-map-stage" />
       <svg aria-hidden className="vm-map-overlay">
         <line ref={lineRef} className="vm-map-connect-line" style={{ visibility: "hidden" }} />
       </svg>
       {graph.entities.length === 0 ? <p className="vm-map-empty">{labels.empty}</p> : null}
+      {selectedEntity !== null && picker === null ? (
+        <div
+          className="vm-map-connect"
+          role="status"
+          data-pending={pendingConnect !== null || undefined}
+        >
+          {pendingConnect === null ? (
+            <button
+              type="button"
+              className="vm-map-picker-button"
+              onClick={() => setConnectFrom(selectedEntity)}
+            >
+              {labels.connectStart}
+            </button>
+          ) : (
+            <>
+              <span>{labels.connectHint}</span>
+              <button
+                type="button"
+                className="vm-map-picker-button"
+                onClick={() => setConnectFrom(null)}
+              >
+                {labels.cancel}
+              </button>
+            </>
+          )}
+        </div>
+      ) : null}
       <div className="vm-map-zoom">
         <button
           type="button"

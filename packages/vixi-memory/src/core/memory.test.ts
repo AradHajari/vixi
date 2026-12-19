@@ -306,6 +306,37 @@ describe("recall", () => {
   });
 });
 
+describe("recall relevance floor", () => {
+  it("keeps strong unrelated memories out and returns nothing rather than filler", () => {
+    const clock = { now: T0 };
+    const store = makeStore("deviceaa", clock);
+    const context = { threadId: "t1" };
+    for (const statement of [
+      "My dog is called Pixel",
+      "I drink coffee in the morning",
+      "I live in Lisbon",
+    ]) {
+      const { memory } = store.remember({ statement, origin: "user", importance: 1 }, context);
+      store.boost(memory.id);
+    }
+    store.remember({ statement: "I prefer pnpm over npm", origin: "user" }, context);
+    store.remember({ statement: "I run tests with Vitest", origin: "user" }, context);
+    clock.now += DAY_MS;
+
+    const result = store.explain({ query: "what package manager do I use", context, budget: 600 });
+    const texts = result.included.map((item) => item.memory.text);
+    expect(texts).toContain("I prefer pnpm over npm");
+    expect(texts).not.toContain("My dog is called Pixel");
+    expect(texts).not.toContain("I drink coffee in the morning");
+    const dog = result.candidates.find((item) => item.memory.text === "My dog is called Pixel");
+    expect(dog?.reason).toBe("low_relevance");
+
+    const nothing = store.recall({ query: "what is the weather on Mars", context, budget: 600 });
+    expect(nothing.included).toEqual([]);
+    expect(nothing.text).toBe("");
+  });
+});
+
 describe("sessions", () => {
   it("freezes a byte-identical primer per session and skips sensitive items", () => {
     const clock = { now: T0 };

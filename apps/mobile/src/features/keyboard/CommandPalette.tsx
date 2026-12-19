@@ -64,6 +64,7 @@ import { threadRuntimeCanArchive } from "@t3tools/client-runtime/state/models";
 import { threadEnvironment } from "../../state/threads";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { serverEnvironment } from "../../state/server";
+import { useMemoryAvailable } from "../../state/memory";
 import { useWorkspaceEnvironments } from "../../state/workspace";
 import { useSavedRemoteConnections } from "../../state/use-remote-environment-registry";
 import { useAppearancePreferences } from "../settings/appearance/AppearancePreferencesProvider";
@@ -104,6 +105,7 @@ const ACTION_ICONS: Record<string, AppSymbolName> = {
   toggleBoringSidebar: "folder",
   environments: "desktopcomputer",
   usage: "chart.bar.xaxis",
+  memory: "brain",
   archive: "archivebox",
   files: "doc.text",
   agents: "person.2",
@@ -261,6 +263,7 @@ export function CommandPalette(props: {
       : null,
   );
   const environments = useWorkspaceEnvironments();
+  const memoryAvailable = useMemoryAvailable();
   const { savedConnectionsById } = useSavedRemoteConnections();
   const [query, setQuery] = useState("");
   // Ranking is relative to when the palette opened, so rows do not reorder as time passes.
@@ -396,6 +399,17 @@ export function CommandPalette(props: {
         searchTerms: ["limits", "accounts", "quota"],
         run: () => openSettings(navigation, "SettingsUsage"),
       },
+      ...(memoryAvailable
+        ? [
+            {
+              key: "memory",
+              kind: "action" as const,
+              title: gt({ context: "command, opens the memory page" })`Memory`,
+              searchTerms: ["remember", "forget", "preferences", "facts"],
+              run: () => openSettings(navigation, "SettingsMemory"),
+            },
+          ]
+        : []),
       {
         key: "archive",
         kind: "action",
@@ -583,6 +597,7 @@ export function CommandPalette(props: {
     activeThread,
     activeThreadRef,
     boringSidebarEnabled,
+    memoryAvailable,
     savePreferences,
     environments.length,
     canTriage,

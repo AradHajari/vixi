@@ -1,5 +1,6 @@
-// The standalone memory UI: static files from dist-ui plus a token-guarded JSON API, on 127.0.0.1 only.
-// Any web page can send requests to localhost, so every request checks Host (DNS rebinding), Origin, and the token.
+// The standalone memory UI: static files from dist-ui plus a guarded JSON API, on 127.0.0.1 only.
+// Any web page can send requests to localhost, so every request checks Host (DNS rebinding) and
+// Origin, and the API wants the token header or a session cookie from a single-use exchange link.
 import * as NodeCrypto from "node:crypto";
 import * as NodeFS from "node:fs";
 import * as NodeHttp from "node:http";
@@ -18,6 +19,9 @@ const PORT_ATTEMPTS = 11;
 const BODY_LIMIT = 1024 * 1024;
 const POLL_MS = 1000;
 const PING_MS = 25_000;
+const EXCHANGE_TTL_MS = 60_000;
+const EXCHANGE_LIMIT = 32;
+const CSRF_HEADER = "x-memory-csrf";
 
 export interface UiSync {
   status(): MemorySyncStatus;
@@ -28,6 +32,11 @@ export interface UiServer {
   readonly url: string;
   readonly token: string;
   readonly port: number;
+  /**
+   * A link that signs one browser in with an HttpOnly session cookie: single-use, valid for
+   * 60 seconds, so it is safe to hand to an agent or print where the token must never appear.
+   */
+  exchangeUrl(): string;
   /** Tells open event streams this process wrote to the store (its own commits don't bump data_version). */
   notify(): void;
   close(): Promise<void>;
@@ -91,6 +100,24 @@ const defaultUiDir = () => {
 const digest = (value: string) => NodeCrypto.createHash("sha256").update(value).digest();
 const tokenMatches = (given: string | string[] | undefined, expected: Buffer) =>
   typeof given === "string" && NodeCrypto.timingSafeEqual(digest(given), expected);
+const digestKey = (value: string) => digest(value).toString("hex");
+const randomSecret = () => NodeCrypto.randomBytes(32).toString("base64url");
+
+const cookieValue = (header: string | undefined, name: string): string | undefined => {
+  for (const part of (header ?? "").split(";")) {
+    const index = part.indexOf("=");
+    if (index > 0 && part.slice(0, index).trim() === name) return part.slice(index + 1).trim();
+  }
+  return undefined;
+};
+
+const EXCHANGE_FAILED_PAGE = `<!doctype html>
+<meta charset="utf-8">
+<title>Link expired</title>
+<body style="font: 15px system-ui, sans-serif; max-width: 34rem; margin: 4rem auto; padding: 0 1rem">
+<h1 style="font-size: 1.2rem">This memory link expired or was already used</h1>
+<p>Links that open the memory map work once and only for a minute. Ask your agent to open the memory UI again, or run <code>memory ui</code>.</p>
+</body>`;
 
 const asRecord = (value: unknown, name: string): Record<string, unknown> => {
   if (typeof value !== "object" || value === null || Array.isArray(value)) {
@@ -138,6 +165,7 @@ export function startUiServer(options: {
   /** Scope for primer, explain and new memories. Defaults to the process cwd. */
   readonly context?: ScopeContext;
   readonly uiDir?: string;
+  readonly now?: (() => number) | undefined;
 }): Promise<UiServer> {
   if (options.host !== undefined && options.host !== "127.0.0.1") {
     return Promise.reject(new Error("The memory UI only listens on 127.0.0.1."));
@@ -145,8 +173,12 @@ export function startUiServer(options: {
   const { store } = options;
   const context = options.context ?? { cwd: process.cwd() };
   const uiDir = NodePath.resolve(options.uiDir ?? defaultUiDir());
-  const token = NodeCrypto.randomBytes(32).toString("base64url");
+  const now = options.now ?? Date.now;
+  const token = randomSecret();
   const tokenDigest = digest(token);
+  // Only digests are kept, so a heap dump or log of these maps holds no usable secret.
+  const exchangeCodes = new Map<string, number>();
+  const sessions = new Set<string>();
   const provenance = { sourceKind: "ui" as const };
   let port = 0;
 
@@ -290,6 +322,50 @@ export function startUiServer(options: {
     });
   };
 
+  const sessionCookie = () => `memory_session_${port}`;
+
+  const mintExchangeCode = () => {
+    const at = now();
+    for (const [code, expires] of exchangeCodes) if (expires <= at) exchangeCodes.delete(code);
+    while (exchangeCodes.size >= EXCHANGE_LIMIT) {
+      exchangeCodes.delete(exchangeCodes.keys().next().value!);
+    }
+    const code = randomSecret();
+    exchangeCodes.set(digestKey(code), at + EXCHANGE_TTL_MS);
+    return code;
+  };
+
+  const exchange = (res: NodeHttp.ServerResponse, code: string | null) => {
+    const key = code === null || code === "" ? null : digestKey(code);
+    const expires = key === null ? undefined : exchangeCodes.get(key);
+    if (key !== null) exchangeCodes.delete(key);
+    if (expires === undefined || expires <= now()) {
+      res.writeHead(403, {
+        ...baseHeaders,
+        "cache-control": "no-store",
+        "content-type": "text/html; charset=utf-8",
+      });
+      res.end(EXCHANGE_FAILED_PAGE);
+      return;
+    }
+    const session = randomSecret();
+    sessions.add(digestKey(session));
+    res.writeHead(303, {
+      ...baseHeaders,
+      "cache-control": "no-store",
+      "set-cookie": `${sessionCookie()}=${session}; HttpOnly; SameSite=Strict; Path=/`,
+      // Tells the page to use its cookie; carries nothing secret.
+      location: "/#session=cookie",
+    });
+    res.end();
+  };
+
+  const authenticate = (req: NodeHttp.IncomingMessage): "token" | "cookie" | null => {
+    if (tokenMatches(req.headers["x-memory-token"], tokenDigest)) return "token";
+    const session = cookieValue(req.headers.cookie, sessionCookie());
+    return session !== undefined && sessions.has(digestKey(session)) ? "cookie" : null;
+  };
+
   const allowedHosts = () => new Set([`127.0.0.1:${port}`, `localhost:${port}`]);
   const allowedOrigins = () => new Set([`http://127.0.0.1:${port}`, `http://localhost:${port}`]);
 
@@ -382,6 +458,10 @@ export function startUiServer(options: {
     } catch {
       return fail(res, 400, "Bad request.");
     }
+    if (pathname === "/auth/exchange") {
+      if (req.method !== "GET") return fail(res, 405, "Method not allowed.");
+      return exchange(res, new URL(req.url ?? "/", "http://127.0.0.1").searchParams.get("code"));
+    }
     if (!pathname.startsWith("/api/")) {
       if (req.method !== "GET" && req.method !== "HEAD")
         return fail(res, 405, "Method not allowed.");
@@ -391,8 +471,11 @@ export function startUiServer(options: {
         return fail(res, 404, "Not found.");
       }
     }
-    if (!tokenMatches(req.headers["x-memory-token"], tokenDigest)) {
-      return fail(res, 403, "Missing or wrong token.");
+    const auth = authenticate(req);
+    if (auth === null) return fail(res, 403, "Missing or wrong token.");
+    // A cookie rides along on any same-site request; a custom header needs a same-origin script.
+    if (auth === "cookie" && req.method !== "GET" && req.headers[CSRF_HEADER] !== "1") {
+      return fail(res, 403, "Missing CSRF header.");
     }
     if (pathname === "/api/events") {
       if (req.method !== "GET") return fail(res, 405, "Method not allowed.");
@@ -472,6 +555,7 @@ export function startUiServer(options: {
       url: `http://127.0.0.1:${port}/`,
       token,
       port,
+      exchangeUrl: () => `http://127.0.0.1:${port}/auth/exchange?code=${mintExchangeCode()}`,
       notify: () => {
         dirty = true;
       },

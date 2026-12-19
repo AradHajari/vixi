@@ -30,6 +30,16 @@ const PER_ENTITY_CAP = 2;
 const EXPLAIN_TOP_NODES = 48;
 const MMR_POOL = 200;
 const MIN_LINE_TOKENS = 4;
+/** bge-small-en-v1.5 puts unrelated sentence pairs around 0.4-0.6 cosine. */
+const VECTOR_RELEVANCE = 0.6;
+/** Shorter fragments match inside unrelated words ("eat" in "great"). */
+const MIN_TRIGRAM_TERM = 4;
+// Generic verbs that carry no topic: "what package manager do I use" is about package managers.
+const WEAK_QUERY_WORDS = new Set(
+  "use uses used using can could would should tell know remember get got make want need any about also just".split(
+    " ",
+  ),
+);
 
 export const SPREAD = {
   relation: 1.0,
@@ -76,6 +86,7 @@ export type ExclusionReason =
   | "scope"
   | "sensitive"
   | "excluded"
+  | "low_relevance"
   | "budget"
   | "redundant"
   | "entity_cap";
@@ -188,7 +199,7 @@ const searchVectors = (
   db: StorageAdapter,
   query: QuantizedVector,
   model: string,
-): ReadonlyArray<string> => {
+): ReadonlyArray<{ readonly id: string; readonly score: number }> => {
   const scored: Array<{ id: string; score: number }> = [];
   for (const row of db.prepare("SELECT item_id, scale, vec FROM emb WHERE model = ?").all(model)) {
     const vec = row.vec;
@@ -201,9 +212,34 @@ const searchVectors = (
   return scored
     .filter((entry) => entry.score > 0.2)
     .sort((a, b) => b.score - a.score)
-    .slice(0, SEED_LIMIT)
-    .map((entry) => entry.id);
+    .slice(0, SEED_LIMIT);
 };
+
+/** Slots the query names by label ("package manager", "name") or by a multi-word example. */
+const namedSlots = (db: StorageAdapter, query: string): ReadonlyArray<string> => {
+  const normalized = ` ${normName(query).replace(/[^\p{L}\p{N}]+/gu, " ")} `;
+  const names = (phrase: string) => normalized.includes(` ${phrase} `);
+  return db
+    .prepare("SELECT key, examples FROM slot_registry ORDER BY key")
+    .all()
+    .flatMap((row) => {
+      const key = String(row.key);
+      const label = normName(key.slice(key.indexOf(".") + 1));
+      const phrases = [label, ...parseAliases(str(row.examples)).filter((ex) => ex.includes(" "))];
+      return phrases.some((phrase) => phrase.length >= 3 && names(phrase)) ? [key] : [];
+    });
+};
+
+const slotMemories = (db: StorageAdapter, slots: ReadonlyArray<string>): ReadonlyArray<string> =>
+  slots.length === 0
+    ? []
+    : db
+        .prepare(
+          `SELECT id FROM memory WHERE state = 'active' AND slot IN (${slots.map(() => "?").join(", ")})
+           ORDER BY pinned DESC, importance DESC, id LIMIT ?`,
+        )
+        .all(...slots, SEED_LIMIT)
+        .map((row) => String(row.id));
 
 type NodeType = "memory" | "entity";
 
@@ -397,30 +433,46 @@ const REASON_DETAIL: Record<ExclusionReason, string> = {
   scope: "Its scope is outside the active scope chain (a sibling repo, project or thread).",
   sensitive: "Its sensitivity is above what this recall may return.",
   excluded: "It was already sent in this thread.",
+  low_relevance:
+    "It shares no meaningful word, named entity or slot with the query; it was only reached through the graph.",
   budget: "It ranked below the token budget cutoff.",
   redundant: "It repeats an item that was already packed.",
   entity_cap: "Two memories about the same entity were already packed.",
 };
 
 export const recall = (db: StorageAdapter, options: RecallOptions): RecallResult => {
-  const tokens = tokenize(options.query);
+  const terms = tokenize(options.query).filter((token) => !WEAK_QUERY_WORDS.has(token));
+  const vectorHits =
+    options.queryVector !== undefined && options.embModel !== undefined
+      ? searchVectors(db, options.queryVector, options.embModel)
+      : [];
+  const linkedEntities = [
+    ...(options.aroundEntityId === undefined ? [] : [options.aroundEntityId]),
+    ...linkEntities(db, options.query),
+  ];
+  const slotHits = slotMemories(db, namedSlots(db, options.query));
   const lists: Record<SeedSource, ReadonlyArray<string>> = {
-    bm25: searchFts(db, "fts", tokens),
+    bm25: searchFts(db, "fts", terms),
     trigram: searchFts(
       db,
       "fts_trigram",
-      tokens.filter((token) => token.length >= 3),
+      terms.filter((token) => token.length >= MIN_TRIGRAM_TERM),
     ),
-    vector:
-      options.queryVector !== undefined && options.embModel !== undefined
-        ? searchVectors(db, options.queryVector, options.embModel)
-        : [],
-    linker: [
-      ...(options.aroundEntityId === undefined ? [] : [options.aroundEntityId]),
-      ...linkEntities(db, options.query),
-    ],
+    vector: vectorHits.map((hit) => hit.id),
+    linker: [...linkedEntities, ...slotHits],
     sticky: options.stickyEntityIds ?? [],
   };
+  // Without this floor, budgeted packing fills up with strong but unrelated memories reached
+  // through hubs like the self entity. Sticky seeds and the self entity never count.
+  const relevant = new Set([
+    ...lists.bm25,
+    ...lists.trigram,
+    ...slotHits,
+    ...vectorHits.filter((hit) => hit.score >= VECTOR_RELEVANCE).map((hit) => hit.id),
+  ]);
+  const queryEntities = new Set(linkedEntities.filter((id) => id !== SELF_ENTITY_ID));
+  const isRelevant = (memory: MemoryView) =>
+    relevant.has(memory.id) || memory.entities.some((entity) => queryEntities.has(entity.id));
 
   const seedTypes = new Map<string, NodeType>();
   const rrf = new Map<string, number>();
@@ -483,7 +535,9 @@ export const recall = (db: StorageAdapter, options: RecallOptions): RecallResult
             ? "sensitive"
             : options.exclude?.has(id) === true
               ? "excluded"
-              : null;
+              : !isRelevant(memory)
+                ? "low_relevance"
+                : null;
     const line = memoryLine(memory);
     return [
       {
@@ -611,7 +665,12 @@ export const recall = (db: StorageAdapter, options: RecallOptions): RecallResult
       whyNot =
         candidate.reason === null
           ? { target, memoryId, reason: "included", detail: "It was included." }
-          : { target, memoryId, reason: candidate.reason, detail: REASON_DETAIL[candidate.reason] };
+          : {
+              target,
+              memoryId,
+              reason: candidate.reason === "low_relevance" ? "not_reached" : candidate.reason,
+              detail: REASON_DETAIL[candidate.reason],
+            };
     }
   }
 

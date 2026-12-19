@@ -78,6 +78,7 @@ const MemoryExclusionReason = Schema.Literals([
   "scope",
   "sensitive",
   "excluded",
+  "low_relevance",
   "budget",
   "redundant",
   "entity_cap",

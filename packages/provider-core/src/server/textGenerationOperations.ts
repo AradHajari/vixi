@@ -26,6 +26,11 @@ export const MemoryCaptureOutput = Schema.Struct({
   memories: Schema.Array(Schema.Struct({ statement: Schema.String, kind: Schema.String })),
 });
 
+export const MemoryReasoningOutput = Schema.Struct({ text: Schema.String });
+
+const MEMORY_REASONING_JSON_REPLY_INSTRUCTION =
+  'Wrap your answer in a JSON object with a single "text" string; when the task asks for JSON, put that JSON in "text" as a string. Do not include Markdown fences or commentary.';
+
 const MEMORY_CAPTURE_JSON_REPLY_INSTRUCTION =
   'Return only a JSON object of the form {"memories":[{"statement":"...","kind":"..."}]}, with an empty array when nothing is worth remembering. Do not include Markdown fences or commentary.';
 
@@ -253,6 +258,20 @@ export function fromRunner(
     });
   });
 
+  const generateMemoryReasoning: ProviderTextGeneration["generateMemoryReasoning"] = Effect.fn(
+    `${name}.generateMemoryReasoning`,
+  )(function* (input) {
+    return yield* run({
+      operation: "generateMemoryReasoning",
+      cwd: input.cwd,
+      prompt: options?.enforcesOutputSchema
+        ? input.prompt
+        : `${input.prompt}\n\n${MEMORY_REASONING_JSON_REPLY_INSTRUCTION}`,
+      outputSchema: MemoryReasoningOutput,
+      modelSelection: input.modelSelection,
+    });
+  });
+
   const generateReviewGuide: ProviderTextGeneration["generateReviewGuide"] = Effect.fn(
     `${name}.generateReviewGuide`,
   )(function* (input) {
@@ -273,5 +292,6 @@ export function fromRunner(
     generateReviewGuide,
     generateTranscriptionPostProcessing,
     generateMemoryCapture,
+    generateMemoryReasoning,
   } satisfies ProviderTextGeneration;
 }

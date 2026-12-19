@@ -120,7 +120,7 @@ export const createHttpTransport = (url: string, token?: string): SyncTransport 
   };
 };
 
-/** `peer` is provided by the host app (Vixi), which hands its transport to `SyncEngine.start`. */
+/** `peer` transports come from the host app's device links (`createPeerTransport`), not config. */
 export const createTransport = (config: MemorySyncConfig): SyncTransport => {
   switch (config.transport) {
     case "folder":

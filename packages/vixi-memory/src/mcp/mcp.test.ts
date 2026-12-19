@@ -141,6 +141,15 @@ describe("stdio MCP server", () => {
       const contents = primer.result?.contents as Array<{ text: string }>;
       expect(contents[0]?.text).toContain("pnpm");
 
+      const ui = await server.tool("memory_open_ui", { open: false });
+      const link = (ui.structuredContent as { url: string }).url;
+      expect(link).toMatch(/^http:\/\/127\.0\.0\.1:\d+\/auth\/exchange\?code=[\w-]+$/);
+      expect(JSON.stringify(ui)).not.toMatch(/token/i);
+      const first = await fetch(link, { redirect: "manual" });
+      expect(first.status).toBe(303);
+      expect(first.headers.get("set-cookie")).toMatch(/HttpOnly; SameSite=Strict/);
+      expect((await fetch(link, { redirect: "manual" })).status).toBe(403);
+
       const bad = await server.tool("memory_forget", { targetIdOrQuery: "nothing like this" });
       expect(bad.isError).toBe(true);
       const unknown = await server.call("tools/call", { name: "nope", arguments: {} });

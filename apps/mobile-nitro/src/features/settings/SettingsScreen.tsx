@@ -38,6 +38,7 @@ import { useSettingsEnvironmentMenu } from "./EnvironmentPicker.tsx";
 import { NAVIGATION_TAB_ICONS } from "./NavigationTabsScreen.tsx";
 import { filterSettingsSections } from "./settingsSearch.ts";
 import { openAccount } from "./T3ConnectProfilePage.tsx";
+import { memoryTargetsAtom } from "../memory/MemoryScreens.tsx";
 
 type Navigation = StackNavigationProp<SettingsRoutes>;
 
@@ -110,6 +111,9 @@ function selectedSettingsRowId(detail: SelectedSplitDetail | null): string | nul
     case "ScheduledTasks":
     case "ScheduledTask":
       return "scheduled-tasks";
+    case "Memory":
+    case "MemoryDetail":
+      return "memory";
     case "HomeWidgets":
       return "home-widgets";
     case "Projects":
@@ -158,6 +162,7 @@ function settingsSections(input: {
   readonly accountLabel: string;
   readonly accountLoaded: boolean;
   readonly noServerTargets: boolean;
+  readonly memorySupported: boolean;
   readonly m: MessageResolver;
 }): ReadonlyArray<SettingsListSection> {
   const m = input.m;
@@ -411,6 +416,22 @@ function settingsSections(input: {
           ],
           open: openPage("ScheduledTasks"),
         },
+        ...(input.memorySupported
+          ? [
+              {
+                id: "memory",
+                icon: "brain",
+                title: m(msg("Memory")),
+                terms: [
+                  msg({ context: "settings search keyword" })`remember`,
+                  msg({ context: "settings search keyword" })`preferences`,
+                  msg({ context: "settings search keyword" })`facts`,
+                  msg({ context: "settings search keyword" })`forget`,
+                ],
+                open: openPage("Memory"),
+              },
+            ]
+          : []),
         {
           id: "home-widgets",
           icon: "square.grid.2x2",
@@ -562,6 +583,7 @@ export function SettingsScreen() {
       : (account.email ?? m(msg("Signed in")));
   const environmentCount = catalog.entries.size;
   const noServerTargets = environmentMenu.noServerTargets;
+  const memorySupported = useAtomValue(memoryTargetsAtom).length > 0;
   const allSections = useMemo(
     () =>
       settingsSections({
@@ -570,9 +592,18 @@ export function SettingsScreen() {
         accountLabel,
         accountLoaded,
         noServerTargets,
+        memorySupported,
         m,
       }),
-    [overflowTabs, environmentCount, accountLabel, accountLoaded, noServerTargets, m],
+    [
+      overflowTabs,
+      environmentCount,
+      accountLabel,
+      accountLoaded,
+      noServerTargets,
+      memorySupported,
+      m,
+    ],
   );
   const sections = useMemo(
     () => (query.trim() === "" ? allSections : filterSettingsSections(allSections, query, m)),

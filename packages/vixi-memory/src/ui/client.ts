@@ -9,7 +9,7 @@ import type { MemorySyncStatus } from "../sync/types.ts";
 export type { MemoryActivityEntry, MemorySyncStatus };
 
 /**
- * Everything the Memory UI needs, so one `<MemoryApp>` runs inside Vixi (over its RPCs) and in
+ * Everything the Memory UI needs, so one `<MemoryApp>` runs inside a host app (over its RPCs) and in
  * the standalone localhost UI (over HTTP). Implementations must keep `explain` free of writes.
  */
 export interface MemoryClient {

@@ -14,6 +14,36 @@
   inset: 0;
 }
 
+.vm-map[data-editing] .vm-map-stage {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.vm-map-connect {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 72px);
+  font-size: 13px;
+}
+
+.vm-map-connect[data-pending] {
+  padding: 4px 4px 4px 10px;
+  border: 1px solid var(--vm-border, #d8dee4);
+  border-radius: var(--vm-radius, 8px);
+  background: var(--vm-bg, #ffffff);
+}
+
+.vm-map-connect .vm-map-picker-button {
+  background: var(--vm-bg, #ffffff);
+}
+
 .vm-map-overlay {
   position: absolute;
   inset: 0;

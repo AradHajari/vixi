@@ -1,4 +1,4 @@
-// The memory_* tools mirror Vixi's in-process toolkit (apps/server/src/mcp/toolkits/memory) so every agent behaves the same.
+// The memory_* tools mirror the host app's built-in memory toolkit so every agent behaves the same.
 import { MEMORY_KINDS, type MemoryKind } from "../core/ops.ts";
 import type { RecallResult } from "../core/retrieval.ts";
 import { scopeKind, type ScopeContext } from "../core/scope.ts";
@@ -14,8 +14,13 @@ export interface MemoryToolsOptions {
   readonly compat?: "openmemory" | undefined;
   /** Called after every write (sync push, UI refresh). */
   readonly onWrite: () => void;
-  /** Starts or reuses the local UI and returns its URL. */
-  readonly openUi: (open: boolean) => Promise<string>;
+  /**
+   * Starts or reuses the local UI. With `open`, shows it in the browser and returns its plain
+   * URL; otherwise returns a single-use sign-in link. Never returns the UI's long-lived token.
+   */
+  readonly openUi: (open: boolean) => Promise<{ readonly url: string; readonly opened: boolean }>;
+  /** `open` when the call does not say: true where a browser would reach the user. */
+  readonly openByDefault?: boolean | undefined;
 }
 
 const SCOPES = ["thread", "repo", "project", "personal", "global"] as const;
@@ -302,12 +307,18 @@ export function memoryTools(options: MemoryToolsOptions): ReadonlyArray<ToolDef>
       name: "memory_open_ui",
       title: "Open memory UI",
       description:
-        "Start the local memory map (127.0.0.1 only) and return its URL. `open: true` also opens it in the user's browser; only do that when the user asks to see their memory.",
+        "Open the local memory map (127.0.0.1 only) when the user asks to see their memory. It opens in the user's browser when this machine has a display; `open: false` returns a single-use link (valid 60 seconds) for the user to open instead.",
       inputSchema: schema({ open: { type: "boolean" } }),
-      annotations: { ...READ, idempotentHint: true },
+      annotations: { ...READ, idempotentHint: false },
       run: async (args) => {
-        const url = await options.openUi(optional(args, "open", isBoolean, "a boolean") === true);
-        return json({ url });
+        const open =
+          optional(args, "open", isBoolean, "a boolean") ?? options.openByDefault ?? false;
+        const result = await options.openUi(open);
+        if (result.opened) return plain(`Opened the memory UI at ${result.url}`);
+        return json({
+          url: result.url,
+          note: "Single-use link, valid for 60 seconds. Give it to the user to open; call again for a fresh one.",
+        });
       },
     },
   ];

@@ -4,6 +4,7 @@ import {
   buildCapturePrompt,
   captureGate,
   sanitizeCaptureItems,
+  type LlmAdapter,
   type ScopeContext,
 } from "@vixi/memory";
 import * as MemoryService from "@vixi/memory/effect";
@@ -22,6 +23,7 @@ import * as ServerSettings from "../serverSettings.ts";
 import * as TextGeneration from "../textGeneration/TextGeneration.ts";
 
 const CAPTURE_TIMEOUT = "90 seconds";
+const REASONING_TIMEOUT = "2 minutes";
 const NEARBY_BUDGET = 600;
 
 export class MemoryCapture extends Context.Service<
@@ -139,6 +141,29 @@ const make = Effect.gen(function* () {
       scope,
     );
   });
+
+  const reason = Effect.fn("MemoryCapture.reason")(
+    function* (prompt: string) {
+      const settings = yield* serverSettings.getSettings;
+      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-memory-reasoning-" });
+      const generated = yield* textGeneration.generateMemoryReasoning({
+        cwd,
+        prompt,
+        modelSelection: settings.textGenerationModelSelection,
+      });
+      return generated.text;
+    },
+    Effect.scoped,
+    Effect.timeout(REASONING_TIMEOUT),
+    Effect.tapCause((cause) => Effect.logDebug("Memory reasoning failed", { cause })),
+  );
+  // Consolidation treats a rejection (no provider, unsupported, timeout) as "use the heuristics".
+  const runPromise = Effect.runPromiseWith(yield* Effect.context<never>());
+  const llm: LlmAdapter = {
+    complete: (prompt, options) => runPromise(reason(prompt), { signal: options?.signal }),
+  };
+  yield* memory.setLlmAdapter(llm);
+  yield* Effect.addFinalizer(() => memory.setLlmAdapter(null));
 
   return MemoryCapture.of({ settleTurn, capture, events: Stream.fromPubSub(pubsub) });
 });

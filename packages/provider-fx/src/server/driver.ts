@@ -63,6 +63,7 @@ const unsupportedTextGeneration: ProviderTextGeneration = (() => {
     generateReviewGuide: () => unsupported("generateReviewGuide"),
     generateTranscriptionPostProcessing: () => unsupported("generateTranscriptionPostProcessing"),
     generateMemoryCapture: () => unsupported("generateMemoryCapture"),
+    generateMemoryReasoning: () => unsupported("generateMemoryReasoning"),
   };
 })();
 

@@ -221,7 +221,7 @@ export const resolveEntity = (db: StorageAdapter, id: string): string => {
 };
 
 const applyEntityUpsert = (db: StorageAdapter, op: Op, payload: EntityUpsertPayload) => {
-  const existing = db.prepare("SELECT id FROM entity WHERE id = ?").get(payload.id);
+  const existing = db.prepare("SELECT name FROM entity WHERE id = ?").get(payload.id);
   const aliases = JSON.stringify(payload.aliases ?? []);
   if (existing === undefined) {
     db.prepare(
@@ -264,6 +264,16 @@ const applyEntityUpsert = (db: StorageAdapter, op: Op, payload: EntityUpsertPayl
     );
   }
   ftsReplace(db, payload.id, payload.name, (payload.aliases ?? []).join(" "));
+  // Memories index their entities' names, so a rename (or an erased name) must reach them too.
+  if (existing !== undefined && str(existing.name) !== payload.name) {
+    for (const row of db
+      .prepare(
+        "SELECT m.id, m.text FROM memory_entity me JOIN memory m ON m.id = me.memory_id WHERE me.entity_id = ?",
+      )
+      .all(payload.id)) {
+      ftsReplace(db, String(row.id), entityNames(db, String(row.id)), String(row.text));
+    }
+  }
 };
 
 const slotCardinality = (db: StorageAdapter, slot: string): "one" | "many" => {
@@ -554,6 +564,30 @@ export const redactOpsFor = (db: StorageAdapter, id: string) => {
     if (Array.isArray(payload.aliases)) payload.aliases = [];
     if (typeof payload.episode === "object" && payload.episode !== null) {
       payload.episode = { ...(payload.episode as object), quote: undefined };
+    }
+    db.prepare("UPDATE op SET payload = ? WHERE hlc = ?").run(
+      JSON.stringify(payload),
+      String(row.hlc),
+    );
+  }
+};
+
+export const SELF_DEFAULT_NAME = "Me";
+
+/** Removes a name from every op that gave it to the self entity, as erasing its memory requires. */
+export const scrubSelfName = (db: StorageAdapter, name: string) => {
+  const norm = normName(name);
+  for (const row of db
+    .prepare(
+      "SELECT hlc, payload FROM op WHERE type = 'entity.upsert' AND json_extract(payload, '$.id') = ?",
+    )
+    .all(SELF_ENTITY_ID)) {
+    const payload = JSON.parse(String(row.payload)) as Record<string, unknown>;
+    if (typeof payload.name === "string" && normName(payload.name) === norm) {
+      payload.name = SELF_DEFAULT_NAME;
+    }
+    if (Array.isArray(payload.aliases)) {
+      payload.aliases = payload.aliases.filter((alias) => normName(String(alias)) !== norm);
     }
     db.prepare("UPDATE op SET payload = ? WHERE hlc = ?").run(
       JSON.stringify(payload),

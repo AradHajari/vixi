@@ -44,6 +44,10 @@ side lists and revokes it in Sharing & access like any other session, and owns i
 - **Clients read linked threads as standard thread streams.**
   [`PeerThreadRelay`](../../apps/server/src/peer/PeerThreadRelay.ts) proxies the same stream format
   read-only so there is no second transcript schema to maintain.
+- **Memory sync rides full-access links only.** [`MemoryPeerSync`](../../apps/server/src/memory/MemoryPeerSync.ts)
+  exchanges memory op-log segments that are already sealed with the vault key, so the link carries
+  ciphertext and never the key. It is limited to full-access links on both sides because memory is
+  personal and full access is how a person links their own machines.
 
 ## Hosted web is a client
 

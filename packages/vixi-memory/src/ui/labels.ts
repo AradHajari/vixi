@@ -5,7 +5,7 @@ import type { WeightTier } from "../core/plasticity.ts";
 import type { ExclusionReason, SeedSource, WhyNot } from "../core/retrieval.ts";
 import type { MemoryState } from "../core/views.ts";
 
-/** Resolves a `msg(...)` message to the active locale (Vixi: `useMessages()`; standalone: source English). */
+/** Resolves a `msg(...)` message to the active locale (host app: its locale; standalone: source English). */
 export type Translate = (message: string | Msg) => string;
 
 export const KIND_LABELS: Readonly<Record<MemoryKind, string | Msg>> = {
@@ -40,6 +40,7 @@ export const EXCLUSION_LABELS: Readonly<Record<ExclusionReason, string | Msg>> =
   scope: msg("Out of scope"),
   sensitive: msg("Too sensitive"),
   excluded: msg("Already in context"),
+  low_relevance: msg("Not relevant enough to the query"),
   budget: msg("Over token budget"),
   redundant: msg("Repeats an included memory"),
   entity_cap: msg("Too many about the same thing"),

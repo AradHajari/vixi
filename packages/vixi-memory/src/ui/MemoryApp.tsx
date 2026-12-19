@@ -36,7 +36,7 @@ export interface MemoryAppProps {
   /** Resolves a `msg(...)` message from gt-i18n to the active locale. Standalone passes a resolver returning source English. */
   readonly t: Translate;
   readonly className?: string;
-  /** Rendered at the right of the header, e.g. Vixi's modal close button. */
+  /** Rendered at the right of the header, e.g. a host modal's close button. */
   readonly headerEnd?: ReactNode;
   /** Opens the agent thread a memory came from; the source link is hidden when absent. */
   readonly onOpenThread?: (threadId: string) => void;
@@ -95,6 +95,10 @@ export function MemoryApp(props: MemoryAppProps): ReactElement {
   const labels = useMemo<MemoryMapLabels>(
     () => ({
       connectTitle: t(msg("Connect entities")),
+      connectStart: t(
+        msg({ context: "map button: link the selected entity to another" })`Connect…`,
+      ),
+      connectHint: t(msg("Now select the entity to connect it to")),
       predicatePlaceholder: t(msg("Relationship, e.g. uses")),
       connect: t(msg("Connect")),
       cancel: t(msg("Cancel")),

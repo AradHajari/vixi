@@ -218,6 +218,10 @@ export const makeLazyProviderTextGeneration = Effect.fn("ProviderTextGeneration.
         Effect.flatMap(resolve("generateMemoryCapture"), (service) =>
           service.generateMemoryCapture(input),
         ),
+      generateMemoryReasoning: (input) =>
+        Effect.flatMap(resolve("generateMemoryReasoning"), (service) =>
+          service.generateMemoryReasoning(input),
+        ),
       generateCommitMessage: (input) =>
         Effect.flatMap(resolve("generateCommitMessage"), (service) =>
           service.generateCommitMessage(input),

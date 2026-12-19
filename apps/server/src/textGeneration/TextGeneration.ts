@@ -48,7 +48,8 @@ type TextGenerationOp =
   | "generateThreadTitle"
   | "generateReviewGuide"
   | "generateTranscriptionPostProcessing"
-  | "generateMemoryCapture";
+  | "generateMemoryCapture"
+  | "generateMemoryReasoning";
 
 const resolveInstance = (
   registry: ProviderInstanceRegistry.ProviderInstanceRegistry["Service"],
@@ -224,6 +225,14 @@ export const make = Effect.gen(function* () {
         input.modelSelection,
         null,
         (service, modelSelection) => service.generateMemoryCapture({ ...input, modelSelection }),
+      );
+    }),
+    generateMemoryReasoning: Effect.fn("TextGeneration.generateMemoryReasoning")(function (input) {
+      return generate(
+        "generateMemoryReasoning",
+        input.modelSelection,
+        null,
+        (service, modelSelection) => service.generateMemoryReasoning({ ...input, modelSelection }),
       );
     }),
     generateThreadTitle: Effect.fn("TextGeneration.generateThreadTitle")(function (input) {

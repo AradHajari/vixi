@@ -396,6 +396,8 @@ export const makeManagedCodexProvider = Effect.fn("makeManagedCodexProvider")(fu
       ),
     generateMemoryCapture: (value) =>
       protect("generateMemoryCapture", nativeGeneration.generateMemoryCapture(value)),
+    generateMemoryReasoning: (value) =>
+      protect("generateMemoryReasoning", nativeGeneration.generateMemoryReasoning(value)),
   };
   return {
     instanceId,

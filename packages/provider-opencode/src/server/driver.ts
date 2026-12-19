@@ -254,6 +254,11 @@ function selectOpenCodeRuntimeTextGeneration(
         v1: v1.generateMemoryCapture(input),
         v2: v2.generateMemoryCapture(input),
       }),
+    generateMemoryReasoning: (input) =>
+      byOpenCodeRuntime(resolve, {
+        v1: v1.generateMemoryReasoning(input),
+        v2: v2.generateMemoryReasoning(input),
+      }),
   };
 }
 

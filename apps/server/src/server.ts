@@ -135,6 +135,7 @@ import * as PreviewAutomationBroker from "./mcp/PreviewAutomationBroker.ts";
 import * as ComputerService from "./computer/ComputerService.ts";
 import * as MemoryCapture from "./memory/MemoryCapture.ts";
 import * as MemoryLayer from "./memory/MemoryLayer.ts";
+import * as MemoryPeerSync from "./memory/MemoryPeerSync.ts";
 import * as DeviceService from "./device/DeviceService.ts";
 import * as DeviceHubProxy from "./device/DeviceHubProxy.ts";
 import * as PreviewManager from "./preview/Manager.ts";
@@ -1021,6 +1022,7 @@ const layerMakeRoutes = Layer.mergeAll(
     ServerHttp.layerAttachmentUploadRoute,
     GuestHttp.layer,
     LinkThreadHttp.layer,
+    MemoryPeerSync.layer,
     DeviceHubProxy.layer,
     ServerBrowserStream.routeLayer,
     PreviewTunnel.routeLayer,

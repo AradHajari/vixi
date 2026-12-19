@@ -2,7 +2,14 @@
 import type * as NodeStream from "node:stream";
 
 import type { MemoryPaths } from "../core/paths.ts";
-import { cwdContext, openInBrowser, openStore, startSync, VERSION } from "../cli/runtime.ts";
+import {
+  cwdContext,
+  hasDisplay,
+  openInBrowser,
+  openStore,
+  startSync,
+  VERSION,
+} from "../cli/runtime.ts";
 import { DEFAULT_UI_PORT, startUiServer, type UiServer } from "../server/uiServer.ts";
 import { createMcpHandler, serveStdio } from "./protocol.ts";
 import { memoryResources, memoryTools } from "./tools.ts";
@@ -37,9 +44,9 @@ export async function runMcpServer(options: {
       ui = undefined;
       throw error;
     }
-    const url = `${server.url}#token=${server.token}`;
-    if (open) openInBrowser(url);
-    return url;
+    if (!open) return { url: server.exchangeUrl(), opened: false };
+    openInBrowser(server.exchangeUrl());
+    return { url: server.url, opened: true };
   };
 
   const handle = createMcpHandler({
@@ -59,6 +66,7 @@ export async function runMcpServer(options: {
         );
       },
       openUi,
+      openByDefault: hasDisplay(),
     }),
     resources: memoryResources({ store, context }),
   });

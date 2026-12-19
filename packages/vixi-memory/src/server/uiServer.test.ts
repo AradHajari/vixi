@@ -15,7 +15,7 @@ afterEach(async () => {
   for (const step of cleanup.splice(0).reverse()) await step();
 });
 
-const setup = async () => {
+const setup = async (now?: () => number) => {
   const dir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "memory-ui-"));
   const uiDir = NodePath.join(dir, "dist-ui");
   NodeFS.mkdirSync(NodePath.join(uiDir, "assets"), { recursive: true });
@@ -23,7 +23,7 @@ const setup = async () => {
   NodeFS.writeFileSync(NodePath.join(uiDir, "assets", "app.js"), "console.log('memory')");
   const paths = memoryPathsFor(NodePath.join(dir, "memory"));
   const store = MemoryStore.open({ storage: openNodeSqlite(paths.db) });
-  const server = await startUiServer({ store, paths, port: 0, uiDir, context: { cwd: dir } });
+  const server = await startUiServer({ store, paths, port: 0, uiDir, context: { cwd: dir }, now });
   cleanup.push(() => NodeFS.rmSync(dir, { recursive: true, force: true }));
   cleanup.push(() => store.close());
   cleanup.push(() => server.close());
@@ -210,5 +210,59 @@ describe("memory UI server", () => {
     other.close();
     const data = JSON.parse(await changed) as { revision: number };
     expect(data.revision).toBeGreaterThan(0);
+  });
+
+  it("signs a browser in once with a short-lived exchange code and a cookie", async () => {
+    const clock = { now: 1_000_000 };
+    const { server } = await setup(() => clock.now);
+    const link = new URL(server.exchangeUrl());
+    expect(link.href).not.toContain(server.token);
+    const path = `${link.pathname}${link.search}`;
+
+    const signedIn = await send(server, { path, token: null });
+    expect(signedIn.status).toBe(303);
+    expect(signedIn.headers.location).toBe("/#session=cookie");
+    const cookie = String(signedIn.headers["set-cookie"]);
+    expect(cookie).toMatch(/HttpOnly/);
+    expect(cookie).toMatch(/SameSite=Strict/);
+    expect(cookie).toMatch(/Path=\//);
+    const session = cookie.split(";")[0]!;
+
+    const reused = await send(server, { path, token: null });
+    expect(reused.status).toBe(403);
+    expect(reused.headers["content-type"]).toContain("text/html");
+    expect(reused.headers["set-cookie"]).toBeUndefined();
+
+    const stale = new URL(server.exchangeUrl());
+    clock.now += 61_000;
+    expect(
+      (await send(server, { path: `${stale.pathname}${stale.search}`, token: null })).status,
+    ).toBe(403);
+    expect((await send(server, { path: "/auth/exchange?code=guess", token: null })).status).toBe(
+      403,
+    );
+
+    const list = (headers: Record<string, string>) =>
+      send(server, {
+        path: "/api/list",
+        method: "POST",
+        token: null,
+        headers: { "content-type": "application/json", ...headers },
+        body: JSON.stringify({ args: [{}] }),
+      });
+    expect((await list({ cookie: session, "x-memory-csrf": "1" })).status).toBe(200);
+    const forged = await list({ cookie: session });
+    expect(forged.status).toBe(403);
+    expect(forged.body).toContain("CSRF");
+    expect((await list({ cookie: `${session}x`, "x-memory-csrf": "1" })).status).toBe(403);
+    expect(
+      (
+        await list({
+          cookie: session,
+          "x-memory-csrf": "1",
+          origin: `http://127.0.0.1:${server.port + 1}`,
+        })
+      ).status,
+    ).toBe(403);
   });
 });

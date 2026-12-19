@@ -3,6 +3,7 @@
 //   node scripts/build.mjs --install [dir]  build, then copy both to dir (default $VIXI_TOOLS_DIR/memory or ~/.vixi/tools/memory)
 // Register the installed CLI with any MCP client as {command: "<node>", args: ["<dir>/dist/cli.mjs", "mcp", "--client", "<name>"]}.
 import * as NodeFSP from "node:fs/promises";
+import * as NodeModule from "node:module";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 import * as NodeURL from "node:url";
@@ -105,8 +106,45 @@ if (installIndex >= 0) {
     if (await exists(NodePath.join(root, dir)))
       await NodeFSP.cp(NodePath.join(root, dir), NodePath.join(target, dir), { recursive: true });
   }
+  await installOnnxRuntime(target);
   console.log(`installed to ${target}`);
   console.log(
     `register: ${JSON.stringify({ command: process.execPath, args: [NodePath.join(target, "dist/cli.mjs"), "mcp", "--client", "<client>"] })}`,
   );
+}
+
+// cli.mjs loads onnxruntime-node lazily (it stays external), so the install needs its own copy.
+// Only this platform's native binaries are copied; the npm package ships every platform (~300 MB).
+async function installOnnxRuntime(target) {
+  const modules = NodePath.join(target, "node_modules");
+  // Resolve the entry, not package.json: onnxruntime-common's exports hide its package.json.
+  const resolveDir = (from, name) => {
+    let dir;
+    try {
+      dir = NodePath.dirname(NodeModule.createRequire(from).resolve(name));
+    } catch {
+      return null;
+    }
+    while (NodePath.basename(dir) !== name && NodePath.dirname(dir) !== dir)
+      dir = NodePath.dirname(dir);
+    return NodePath.basename(dir) === name ? dir : null;
+  };
+  const ort = resolveDir(NodePath.join(root, "package.json"), "onnxruntime-node");
+  const common = ort && resolveDir(NodePath.join(ort, "package.json"), "onnxruntime-common");
+  const binaries = ort && NodePath.join(ort, "bin/napi-v6", process.platform, process.arch);
+  if (!ort || !common || !(await exists(binaries))) {
+    console.warn(
+      "skipped onnxruntime-node: not installed for this platform; embeddings fall back to keyword search",
+    );
+    return;
+  }
+  const copy = (from, to) => NodeFSP.cp(from, to, { recursive: true, dereference: true });
+  for (const name of ["onnxruntime-node", "onnxruntime-common"])
+    await NodeFSP.rm(NodePath.join(modules, name), { recursive: true, force: true });
+  const ortOut = NodePath.join(modules, "onnxruntime-node");
+  await copy(NodePath.join(ort, "package.json"), NodePath.join(ortOut, "package.json"));
+  await copy(NodePath.join(ort, "dist"), NodePath.join(ortOut, "dist"));
+  await copy(binaries, NodePath.join(ortOut, "bin/napi-v6", process.platform, process.arch));
+  await copy(common, NodePath.join(modules, "onnxruntime-common"));
+  console.log(`installed onnxruntime-node (${process.platform}-${process.arch})`);
 }

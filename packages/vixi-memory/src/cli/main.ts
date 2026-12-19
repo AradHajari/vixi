@@ -1,5 +1,5 @@
 // personal-memory CLI: the stdio MCP server, the local UI, client installers and maintenance commands.
-// One SQLite file at resolveMemoryPaths() is shared with Vixi and every other agent on the machine.
+// One SQLite file at resolveMemoryPaths() is shared with every app and agent on the machine.
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
@@ -589,7 +589,7 @@ const review = (changes: ReturnType<typeof planInstall>, apply: boolean) => {
 const printT3 = (target: InstallTarget) => {
   out(
     [
-      "T3 Code (Vixi) has memory built in; you don't need this server there.",
+      "T3 Code has memory built in; you don't need this server there.",
       "To give T3 Code agents this standalone server anyway, call t3_mcp_server_update with:",
       JSON.stringify(
         {

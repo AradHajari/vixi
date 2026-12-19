@@ -1,4 +1,4 @@
-import { isFirstPerson, spotEntities } from "./entities.ts";
+import { isFirstPerson, selfNameIn, spotEntities } from "./entities.ts";
 import {
   planArchive,
   planAssocPrune,
@@ -15,12 +15,14 @@ import { randomDeviceId, ulid } from "./ids.ts";
 import {
   ERASED_TEXT,
   MEMORY_KINDS,
+  SELF_DEFAULT_NAME,
   applyOp,
   normName,
   redactOpsFor,
   refold,
   resolveEntity,
   rowToOp,
+  scrubSelfName,
   seedStatic,
   type EpisodeInput,
   type MemoryKind,
@@ -370,7 +372,64 @@ export class MemoryStore {
         ids.add(op.payload.id);
       }
     }
-    for (const id of ids) redactOpsFor(this.db, id);
+    for (const id of ids) {
+      this.#scrubSelfNameOf(id);
+      redactOpsFor(this.db, id);
+    }
+  }
+
+  /** If this memory named the user, strips that name from the self entity's ops; returns it. */
+  #scrubSelfNameOf(memoryId: string): string | undefined {
+    const text = str(
+      this.db
+        .prepare(
+          "SELECT json_extract(payload, '$.text') AS text FROM op WHERE type = 'memory.assert' AND json_extract(payload, '$.id') = ? ORDER BY hlc DESC LIMIT 1",
+        )
+        .get(memoryId)?.text,
+    );
+    const name = text === null ? undefined : selfNameIn(text);
+    if (name !== undefined) scrubSelfName(this.db, name);
+    return name;
+  }
+
+  #selfAliases(): { readonly name: string; readonly aliases: ReadonlyArray<string> } {
+    const row = this.db
+      .prepare("SELECT name, aliases FROM entity WHERE id = ?")
+      .get(SELF_ENTITY_ID);
+    let aliases: Array<string> = [];
+    try {
+      const parsed: unknown = JSON.parse(str(row?.aliases) ?? "[]");
+      if (Array.isArray(parsed)) aliases = parsed.map(String);
+    } catch {}
+    return { name: str(row?.name) ?? SELF_DEFAULT_NAME, aliases };
+  }
+
+  /**
+   * "My name is Sam" names the self entity rather than a new person: the name becomes an alias,
+   * and the display name while it is still the default. Aliases replace on upsert, so this
+   * carries the whole list.
+   */
+  #selfNameOp(name: string): OpPayload | undefined {
+    const current = this.#selfAliases();
+    const norm = normName(name);
+    const rename = normName(current.name) === normName(SELF_DEFAULT_NAME);
+    const known = current.aliases.some((alias) => normName(alias) === norm);
+    if (known && !rename) return undefined;
+    const aliases = known ? [...current.aliases] : [...current.aliases, name];
+    if (rename && !aliases.some((alias) => normName(alias) === normName(SELF_DEFAULT_NAME))) {
+      aliases.push(SELF_DEFAULT_NAME);
+    }
+    return {
+      type: "entity.upsert",
+      payload: {
+        id: SELF_ENTITY_ID,
+        name: rename ? name : current.name,
+        etype: "person",
+        scope: PERSONAL_SCOPE,
+        domainId: "identity",
+        aliases,
+      },
+    };
   }
 
   /** Increments whenever another connection (process) commits to the database file. */
@@ -636,11 +695,19 @@ export class MemoryStore {
       return found.id;
     };
     const about = new Set<string>();
+    const selfName = kind === "relation" ? undefined : selfNameIn(text);
     const named =
       input.about?.map((name) => ({ name, etype: "topic" as const })) ??
       (kind === "relation" ? [] : spotEntities(text));
     for (const { name, etype } of named) {
-      if (name.trim() !== "") about.add(entity(name, etype));
+      if (name.trim() === "") continue;
+      if (selfName !== undefined && normName(name) === normName(selfName)) continue;
+      about.add(entity(name, etype));
+    }
+    if (selfName !== undefined) {
+      about.add(SELF_ENTITY_ID);
+      const rename = this.#selfNameOp(selfName);
+      if (rename !== undefined) ops.push(rename);
     }
     const repoEntity = scope === chain.repo ? this.#repoEntityOps(chain) : undefined;
     if (repoEntity !== undefined) {
@@ -659,7 +726,8 @@ export class MemoryStore {
       input.slot ??
       (kind === "relation" && input.predicate !== undefined
         ? `relation.${input.predicate.toUpperCase().replace(/[^A-Z0-9_]+/g, "_")}`
-        : this.#resolveSlot(kind, text));
+        : (this.#resolveSlot(kind, text) ??
+          (selfName !== undefined && kind === "fact" ? "identity.name" : undefined)));
     const id = ulid(this.now());
     const before = slot === undefined ? [] : this.#activeInSlot(slot, subjectId, scope);
     const importance =
@@ -834,12 +902,33 @@ export class MemoryStore {
   erase(id: string) {
     this.#requireMemory(id);
     const orphans = this.#entitiesOnlyNamedBy(id);
-    transaction(this.db, () => {
+    const selfName = transaction(this.db, () => {
+      const name = this.#scrubSelfNameOf(id);
       for (const item of [id, ...orphans]) redactOpsFor(this.db, item);
+      return name;
     });
-    this.#emit(
-      [...orphans, id].map((item) => ({ type: "forget" as const, payload: { id: item } })),
-    );
+    const forgets: Array<OpPayload> = [...orphans, id].map((item) => ({
+      type: "forget" as const,
+      payload: { id: item },
+    }));
+    if (selfName !== undefined) forgets.push(this.#selfWithoutName(selfName));
+    this.#emit(forgets);
+  }
+
+  #selfWithoutName(name: string): OpPayload {
+    const current = this.#selfAliases();
+    const norm = normName(name);
+    return {
+      type: "entity.upsert",
+      payload: {
+        id: SELF_ENTITY_ID,
+        name: normName(current.name) === norm ? SELF_DEFAULT_NAME : current.name,
+        etype: "person",
+        scope: PERSONAL_SCOPE,
+        domainId: "identity",
+        aliases: current.aliases.filter((alias) => normName(alias) !== norm),
+      },
+    };
   }
 
   /** Entities whose name came from this memory alone; erasing it must not leave them behind. */
@@ -1203,7 +1292,8 @@ export class MemoryStore {
     return { reinforced, associated };
   }
 
-  #runPlan(plan: () => ConsolidationPlan): number {
+  /** Emits a consolidation plan; `plan` runs inside the write transaction, so it sees fresh state. */
+  applyPlan(plan: () => ConsolidationPlan): number {
     let count = 0;
     this.#emitIn(() => {
       const planned = plan();
@@ -1213,17 +1303,9 @@ export class MemoryStore {
     return count;
   }
 
-  /**
-   * The "sleep" pass: merge duplicate entities, settle contradictions, distill episodes, archive
-   * dormant memories, prune ASSOC fan-out, then restage the primer. Returns null while another
-   * owner holds an unexpired lease.
-   */
-  consolidate(
-    options: { readonly owner?: string | undefined; readonly leaseMs?: number | undefined } = {},
-  ): ConsolidationReport | null {
-    const owner = options.owner ?? `${this.deviceId}:${process.pid}`;
-    const leaseMs = options.leaseMs ?? CONSOLIDATE_LEASE_MS;
-    const acquired = transaction(this.db, () => {
+  /** Takes or renews the consolidation lease; false while another owner holds an unexpired one. */
+  claimConsolidation(owner: string, leaseMs = CONSOLIDATE_LEASE_MS): boolean {
+    return transaction(this.db, () => {
       const held = this.#meta(CONSOLIDATE_LEASE_KEY);
       if (held !== null) {
         const split = held.lastIndexOf("|");
@@ -1234,26 +1316,56 @@ export class MemoryStore {
       this.#setMeta(CONSOLIDATE_LEASE_KEY, `${owner}|${this.now() + leaseMs}`);
       return true;
     });
-    if (!acquired) return null;
-    try {
-      const merged = this.#runPlan(() => planEntityMerges(this.db));
-      const contradictions = this.#runPlan(() => planContradictions(this.db));
-      const distilled = this.#runPlan(() =>
+  }
+
+  releaseConsolidation(owner: string): void {
+    transaction(this.db, () => {
+      if (this.#meta(CONSOLIDATE_LEASE_KEY)?.startsWith(`${owner}|`) === true) {
+        this.db.prepare("DELETE FROM kv_meta WHERE key = ?").run(CONSOLIDATE_LEASE_KEY);
+      }
+    });
+  }
+
+  defaultConsolidationOwner(): string {
+    return `${this.deviceId}:${process.pid}`;
+  }
+
+  /** Heuristic steps that settle structure: entity merges, slot contradictions, distillation. */
+  consolidateStructure(): Pick<ConsolidationReport, "merged" | "contradictions" | "distilled"> {
+    return {
+      merged: this.applyPlan(() => planEntityMerges(this.db)),
+      contradictions: this.applyPlan(() => planContradictions(this.db)),
+      distilled: this.applyPlan(() =>
         planDistillation(this.db, this.now(), () => ulid(this.now())),
-      );
-      const archived = this.#runPlan(() => planArchive(this.db, this.now()));
-      const assocPruned = this.#runPlan(() => planAssocPrune(this.db));
-      const primer = buildPrimer(this.db, scopeChain({}), this.now());
-      transaction(this.db, () =>
-        this.#setMeta(PRIMER_STAGED_KEY, JSON.stringify({ ...primer, builtAt: this.now() })),
-      );
-      return { merged, contradictions, distilled, archived, assocPruned, primerRebuilt: true };
+      ),
+    };
+  }
+
+  /** Closing steps: archive dormant memories, prune ASSOC fan-out, restage the primer. */
+  consolidateUpkeep(): Pick<ConsolidationReport, "archived" | "assocPruned" | "primerRebuilt"> {
+    const archived = this.applyPlan(() => planArchive(this.db, this.now()));
+    const assocPruned = this.applyPlan(() => planAssocPrune(this.db));
+    const primer = buildPrimer(this.db, scopeChain({}), this.now());
+    transaction(this.db, () =>
+      this.#setMeta(PRIMER_STAGED_KEY, JSON.stringify({ ...primer, builtAt: this.now() })),
+    );
+    return { archived, assocPruned, primerRebuilt: true };
+  }
+
+  /**
+   * The "sleep" pass: merge duplicate entities, settle contradictions, distill episodes, archive
+   * dormant memories, prune ASSOC fan-out, then restage the primer. Returns null while another
+   * owner holds an unexpired lease. `runConsolidation` adds the optional LLM steps.
+   */
+  consolidate(
+    options: { readonly owner?: string | undefined; readonly leaseMs?: number | undefined } = {},
+  ): ConsolidationReport | null {
+    const owner = options.owner ?? this.defaultConsolidationOwner();
+    if (!this.claimConsolidation(owner, options.leaseMs)) return null;
+    try {
+      return { ...this.consolidateStructure(), ...this.consolidateUpkeep() };
     } finally {
-      transaction(this.db, () => {
-        if (this.#meta(CONSOLIDATE_LEASE_KEY)?.startsWith(`${owner}|`) === true) {
-          this.db.prepare("DELETE FROM kv_meta WHERE key = ?").run(CONSOLIDATE_LEASE_KEY);
-        }
-      });
+      this.releaseConsolidation(owner);
     }
   }
 

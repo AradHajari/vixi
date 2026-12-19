@@ -15,6 +15,7 @@ import { IssuesScreen } from "../issues/IssuesScreen.tsx";
 import { PullRequestsScreen } from "../pull-requests/PullRequestsScreen.tsx";
 import { UsageAccountScreen } from "../usage/UsageAccountScreen.tsx";
 import { UsageScreen } from "../usage/UsageScreen.tsx";
+import { MemoryDetailScreen, MemoryScreen } from "../memory/MemoryScreens.tsx";
 import {
   AboutScreen,
   ClientStorageScreen,
@@ -84,6 +85,7 @@ const StandardIssueTrackerScreen = standardSettings(IssueTrackerScreen);
 const StandardScheduledTasksScreen = standardSettings(ScheduledTasksScreen);
 const StandardHomeWidgetsScreen = standardSettings(HomeWidgetsScreen);
 const StandardScheduledTaskScreen = standardSettings(ScheduledTaskScreen);
+const StandardMemoryDetailScreen = standardSettings(MemoryDetailScreen);
 const StandardProjectsScreen = standardSettings(ProjectsScreen);
 const StandardProjectScreen = standardSettings(ProjectScreen);
 const StandardAboutScreen = standardSettings(AboutScreen);
@@ -248,6 +250,17 @@ export function SettingsTab() {
         name="ScheduledTaskThread"
         component={ScheduledTaskThreadScreen}
         options={{ title: m(msg("Destination")) }}
+      />
+      <SettingsStack.Screen
+        name="Memory"
+        component={MemoryScreen}
+        getId={() => "Memory"}
+        options={{ title: m(msg("Memory")) }}
+      />
+      <SettingsStack.Screen
+        name="MemoryDetail"
+        component={StandardMemoryDetailScreen}
+        options={{ title: m(msg("Memory")) }}
       />
       <SettingsStack.Screen
         name="Projects"

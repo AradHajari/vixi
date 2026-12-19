@@ -116,6 +116,12 @@ const SETTINGS_SEARCH_TERMS = {
     msg({ context: "settings search keyword" })`recurring`,
     msg({ context: "settings search keyword" })`webhook`,
   ],
+  SettingsMemory: [
+    msg({ context: "settings search keyword" })`remember`,
+    msg({ context: "settings search keyword" })`preferences`,
+    msg({ context: "settings search keyword" })`facts`,
+    msg({ context: "settings search keyword" })`forget`,
+  ],
   SettingsProjectOverview: [
     msg({ context: "settings search keyword" })`project`,
     msg({ context: "settings search keyword" })`overview`,

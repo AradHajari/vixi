@@ -56,6 +56,10 @@ export interface MemoryMapProps {
 
 export interface MemoryMapLabels {
   readonly connectTitle: string;
+  /** Starts a tap-to-connect from the selected entity in edit mode (the touch path; mouse can also Alt-drag). */
+  readonly connectStart: string;
+  /** Shown while waiting for the target entity of a tap-to-connect. */
+  readonly connectHint: string;
   readonly predicatePlaceholder: string;
   readonly connect: string;
   readonly cancel: string;

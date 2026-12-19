@@ -7,7 +7,7 @@ import type { Op } from "../core/ops.ts";
 import type { MemoryStore } from "../core/store.ts";
 import type { MemoryPaths } from "../core/paths.ts";
 import { loadSyncConfig } from "./config.ts";
-import { ensureKey, keyId, open, readKey, seal } from "./crypto.ts";
+import { ensureKey, keyId, open, readKey, seal, SyncKeyError } from "./crypto.ts";
 import { createTransport } from "./transports.ts";
 import type {
   MemorySyncConfig,
@@ -24,6 +24,14 @@ const META_EPOCH = "sync_epoch";
 const META_PUSHED = "sync_pushed_seq";
 const META_FORGETS = "sync_forgets";
 
+export const MISSING_KEY_MESSAGE =
+  "This device doesn't have the memory key yet. Run `memory sync key` on a device that syncs, then `memory sync join <key>` here.";
+const KEY_MISMATCH_MESSAGE =
+  "Another device seals with a different memory key. Run `memory sync join <key>` with the key from `memory sync key` on that device.";
+
+/** The other side is asleep or unreachable: not an error, just nothing to sync right now. */
+export class SyncOfflineError extends Error {}
+
 const SEGMENT = /^ops\/([A-Za-z0-9_.-]+)\/(\d{12})-(\d{12})\.jsonl\.zst\.enc$/;
 const DEVICE_FILE = /^devices\/([A-Za-z0-9_.-]+)\.json\.enc$/;
 
@@ -38,6 +46,9 @@ const pad = (seq: number) => String(seq).padStart(12, "0");
 export const segmentKey = (deviceId: string, first: number, last: number) =>
   `ops/${deviceId}/${pad(first)}-${pad(last)}.jsonl.zst.enc`;
 const deviceKey = (deviceId: string) => `devices/${deviceId}.json.enc`;
+
+/** The only object names sync ever reads or writes. */
+export const isSyncObjectKey = (key: string) => SEGMENT.test(key) || DEVICE_FILE.test(key);
 
 const parseSegment = (key: string): Segment | null => {
   const match = SEGMENT.exec(key);
@@ -96,12 +107,18 @@ export interface SyncEngineOptions {
   readonly paths: MemoryPaths;
   /** Omitted: read from env/config.json. Null: sync disabled. */
   readonly config?: MemorySyncConfig | null | undefined;
-  /** A host-provided transport (e.g. Vixi's peer link); wins over `config`. */
+  /** A host-provided transport (e.g. a device link); wins over `config`. */
   readonly transport?: SyncTransport | undefined;
   readonly deviceName?: string | undefined;
   readonly intervalMs?: number | undefined;
   readonly debounceMs?: number | undefined;
   readonly onRemoteOps?: (() => void) | undefined;
+  /** Namespaces this engine's progress so engines over different transports can share a store. */
+  readonly stateKey?: string | undefined;
+  /** Never creates the vault key: a device without one reports that instead of forking the vault. */
+  readonly requireKey?: boolean | undefined;
+  /** Runs wait for this, e.g. the engine this one replaces finishing its last run. */
+  readonly after?: Promise<unknown> | undefined;
 }
 
 export class SyncEngine {
@@ -111,13 +128,14 @@ export class SyncEngine {
   readonly #transport: SyncTransport | null;
   #interval: ReturnType<typeof setInterval> | null = null;
   #debounce: ReturnType<typeof setTimeout> | null = null;
-  #tail: Promise<void> = Promise.resolve();
+  #tail: Promise<void>;
   #queued: Promise<void> | null = null;
   #syncing = false;
   #stopped = false;
   #announced = false;
   #lastSyncedAt: number | null = null;
   #lastError: string | null = null;
+  #offline = false;
   readonly #devices = new Map<string, { info: SyncObjectInfo; record: DeviceRecord }>();
 
   private constructor(options: SyncEngineOptions, transport: SyncTransport | null, error?: string) {
@@ -126,6 +144,10 @@ export class SyncEngine {
     this.#options = options;
     this.#transport = transport;
     this.#lastError = error ?? null;
+    this.#tail = (options.after ?? Promise.resolve()).then(
+      () => {},
+      () => {},
+    );
   }
 
   /** Never throws and never blocks: the first pull+push runs in the background. */
@@ -153,6 +175,11 @@ export class SyncEngine {
     return engine;
   }
 
+  /** The last run found the other side unreachable. */
+  get offline(): boolean {
+    return this.#offline;
+  }
+
   status(): MemorySyncStatus {
     const self = this.#store.deviceId;
     const devices = new Map<string, MemorySyncDevice>();
@@ -165,7 +192,7 @@ export class SyncEngine {
       lastSeenAt: this.#lastSyncedAt ?? devices.get(self)?.lastSeenAt ?? null,
     });
     return {
-      enabled: this.#transport !== null,
+      enabled: this.#transport !== null && !this.#dormant(),
       transport: this.#transport?.kind ?? null,
       target: this.#transport?.label ?? null,
       deviceId: self,
@@ -210,8 +237,14 @@ export class SyncEngine {
     await this.#tail;
   }
 
+  #metaKey(key: string) {
+    return this.#options.stateKey ? `${key}:${this.#options.stateKey}` : key;
+  }
+
   #meta(key: string): string | null {
-    const value = this.#store.db.prepare("SELECT value FROM kv_meta WHERE key = ?").get(key)?.value;
+    const value = this.#store.db
+      .prepare("SELECT value FROM kv_meta WHERE key = ?")
+      .get(this.#metaKey(key))?.value;
     return value === undefined || value === null ? null : String(value);
   }
 
@@ -220,7 +253,7 @@ export class SyncEngine {
       .prepare(
         "INSERT INTO kv_meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
       )
-      .run(key, value);
+      .run(this.#metaKey(key), value);
   }
 
   #head(deviceId: string): number {
@@ -245,6 +278,24 @@ export class SyncEngine {
     }
   }
 
+  /** Waiting for a key that no other device has used here yet: nothing to sync, nothing wrong. */
+  #dormant(): boolean {
+    if (!this.#options.requireKey || this.#lastError !== null) return false;
+    try {
+      return readKey(this.#paths) === null;
+    } catch {
+      return false;
+    }
+  }
+
+  async #othersWrote(transport: SyncTransport): Promise<boolean> {
+    const self = this.#store.deviceId;
+    return (await transport.list("ops/")).some((item) => {
+      const segment = parseSegment(item.key);
+      return segment !== null && segment.deviceId !== self;
+    });
+  }
+
   #forgetCount(): number {
     const row = this.#store.db
       .prepare(
@@ -257,9 +308,14 @@ export class SyncEngine {
   async #run(): Promise<void> {
     const transport = this.#transport!;
     const errors: Array<string> = [];
+    let offline = false;
     this.#syncing = true;
     try {
-      const key = ensureKey(this.#paths);
+      const key = this.#options.requireKey ? readKey(this.#paths) : ensureKey(this.#paths);
+      if (key === null) {
+        if (await this.#othersWrote(transport)) throw new Error(MISSING_KEY_MESSAGE);
+        return;
+      }
       const epoch = this.#epoch(key);
       const fresh = this.#meta(META_EPOCH) !== epoch;
       const added = await this.#pull(transport, key, errors);
@@ -273,10 +329,12 @@ export class SyncEngine {
       this.#lastSyncedAt = Date.now();
       if (added > 0) this.#options.onRemoteOps?.();
     } catch (error) {
-      errors.push(message(error));
+      if (error instanceof SyncOfflineError) offline = true;
+      else errors.push(message(error));
     } finally {
       this.#syncing = false;
-      this.#lastError = errors.length > 0 ? errors.join("; ").slice(0, 500) : null;
+      this.#offline = offline;
+      this.#lastError = offline ? null : errors.length > 0 ? errors.join("; ").slice(0, 500) : null;
     }
   }
 
@@ -308,6 +366,10 @@ export class SyncEngine {
           incoming.push(...ops.filter((op) => op.seq > head));
           head = segment.last;
         } catch (error) {
+          if (error instanceof SyncOfflineError) throw error;
+          if (error instanceof SyncKeyError && !errors.includes(KEY_MISMATCH_MESSAGE)) {
+            errors.unshift(KEY_MISMATCH_MESSAGE);
+          }
           errors.push(`Skipped ${segment.key}: ${message(error)}`);
           break;
         }
@@ -356,6 +418,7 @@ export class SyncEngine {
           await transport.put(segment.key, seal(key, segment.key, encodeOps(ops)));
           if (fresh) pushedSeq = Math.max(pushedSeq, segment.last);
         } catch (error) {
+          if (error instanceof SyncOfflineError) throw error;
           ok = false;
           errors.push(`Rewrite ${segment.key}: ${message(error)}`);
         }
@@ -429,6 +492,7 @@ export class SyncEngine {
           },
         });
       } catch (error) {
+        if (error instanceof SyncOfflineError) throw error;
         errors.push(`Skipped ${info.key}: ${message(error)}`);
       }
     }

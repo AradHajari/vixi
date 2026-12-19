@@ -131,6 +131,16 @@ export interface MemoryCaptureResult {
   memories: ReadonlyArray<{ readonly statement: string; readonly kind: string }>;
 }
 
+export interface MemoryReasoningInput {
+  cwd: string;
+  prompt: string;
+  modelSelection: ModelSelection;
+}
+
+export interface MemoryReasoningResult {
+  text: string;
+}
+
 export interface ProviderTextGeneration {
   readonly generateTranscriptionPostProcessing: (
     input: TranscriptionPostProcessingInput,
@@ -140,6 +150,11 @@ export interface ProviderTextGeneration {
   readonly generateMemoryCapture: (
     input: MemoryCaptureInput,
   ) => Effect.Effect<MemoryCaptureResult, TextGenerationError>;
+
+  /** Free-form answer for memory consolidation; the memory engine parses `text` itself. */
+  readonly generateMemoryReasoning: (
+    input: MemoryReasoningInput,
+  ) => Effect.Effect<MemoryReasoningResult, TextGenerationError>;
 
   readonly generateCommitMessage: (
     input: CommitMessageGenerationInput,

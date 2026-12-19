@@ -301,6 +301,7 @@ it.effect(
             generateTranscriptionPostProcessing: () =>
               unsupported("generateTranscriptionPostProcessing"),
             generateMemoryCapture: () => unsupported("generateMemoryCapture"),
+            generateMemoryReasoning: () => unsupported("generateMemoryReasoning"),
           } satisfies ProviderTextGeneration;
         }),
       }).pipe(

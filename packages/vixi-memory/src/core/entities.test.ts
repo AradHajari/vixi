@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { isFirstPerson, spotEntities } from "./entities.ts";
+import { isFirstPerson, selfNameIn, spotEntities } from "./entities.ts";
+import { SELF_ENTITY_ID } from "./schema.ts";
 import { memoryStore } from "./testHelpers.ts";
 
 describe("spotEntities", () => {
@@ -40,5 +41,33 @@ describe("spotted entities in the store", () => {
     const names = store.graph().entities.map((entity) => entity.name);
     expect(names).toContain("Bob");
     expect(JSON.stringify(store.ops())).not.toContain("Okafor");
+  });
+
+  it("names the self entity instead of spawning a person, and erasing the statement unnames it", () => {
+    expect(selfNameIn("I'm German and I live in Berlin")).toBeUndefined();
+    expect(selfNameIn("I am a backend developer")).toBeUndefined();
+    const store = memoryStore("deviceaa", { now: Date.UTC(2026, 0, 1) });
+    const named = store.remember(
+      { statement: "My name is Sam and I work on the Vixi app", origin: "user" },
+      {},
+    );
+    const intro = store.remember({ statement: "I'm Alex", origin: "user" }, {});
+    const self = () => store.graph().entities.find((entity) => entity.id === SELF_ENTITY_ID);
+    expect(self()?.name).toBe("Sam");
+    expect(store.graph().entities.filter((entity) => /sam|alex/i.test(entity.name))).toEqual([
+      self(),
+    ]);
+    expect(named.memory.entities.map((entity) => entity.id)).toContain(SELF_ENTITY_ID);
+    expect(intro.memory.slot).toBe("identity.name");
+
+    const recalled = store.recall({ query: "what is my name", context: {} });
+    expect(recalled.included.map((item) => item.memory.id)).toContain(intro.memory.id);
+
+    store.erase(intro.memory.id);
+    store.erase(named.memory.id);
+    expect(self()?.name).toBe("Me");
+    const ops = JSON.stringify(store.ops());
+    expect(ops).not.toContain("Sam");
+    expect(ops).not.toContain("Alex");
   });
 });

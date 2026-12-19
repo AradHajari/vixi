@@ -68,6 +68,9 @@ export class MemorySessions {
     readonly sessionKey: string;
     readonly text: string;
     readonly context: ScopeContext;
+    /** Embedding of `text`, when the caller had one in time; recall stays lexical without it. */
+    readonly queryVector?: Float32Array | undefined;
+    readonly embModel?: string | undefined;
   }): TurnMemory {
     const { state, fresh } = this.#session(input.sessionKey, input.context);
     const result = this.#store.recall({
@@ -76,6 +79,8 @@ export class MemorySessions {
       budget: RECALL_CONTEXT_TOKENS,
       maxSensitivity: INJECT_SENSITIVITY_LIMIT - 1,
       exclude: state.sent,
+      queryVector: input.queryVector,
+      embModel: input.embModel,
     });
     const seeds = new Set(result.seeds.slice(0, 12).map((seed) => seed.id));
     const shifted = fresh || jaccard(seeds, state.seeds) < TOPIC_SHIFT_JACCARD;

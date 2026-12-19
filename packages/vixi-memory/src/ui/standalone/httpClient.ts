@@ -1,10 +1,13 @@
 import type { MemoryClient } from "../client.ts";
+import { COOKIE_SESSION } from "./token.ts";
 
 export const TOKEN_HEADER = "x-memory-token";
+export const CSRF_HEADER = "x-memory-csrf";
 
 const MAX_BACKOFF_MS = 30_000;
 
 export interface HttpClientOptions {
+  /** `COOKIE_SESSION` to rely on the session cookie from an exchange link. */
   readonly token: string;
   /** Origin of the UI server; defaults to the page's own origin. */
   readonly baseUrl?: string;
@@ -29,7 +32,9 @@ export const parseSseChunk = (
 export function createHttpClient(options: HttpClientOptions): MemoryClient {
   const doFetch = options.fetch ?? globalThis.fetch.bind(globalThis);
   const base = options.baseUrl ?? "";
-  const headers = { [TOKEN_HEADER]: options.token };
+  // The cookie goes along by itself (same origin); the server wants the CSRF header with it.
+  const headers: Record<string, string> =
+    options.token === COOKIE_SESSION ? { [CSRF_HEADER]: "1" } : { [TOKEN_HEADER]: options.token };
 
   const call = async <T>(method: string, args: ReadonlyArray<unknown>): Promise<T> => {
     const response = await doFetch(`${base}/api/${method}`, {

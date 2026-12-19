@@ -36,6 +36,7 @@ import {
   placeMemories,
   type Point,
   validAt,
+  glColor,
   withAlpha,
   zoomBlend,
 } from "./layout.ts";
@@ -51,6 +52,9 @@ const LAYOUT_CAP_MS = 2000;
 const LAYOUT_CALM = 0.5;
 const SPOKE_WEIGHT = 8;
 const VIEWPORT_DEBOUNCE_MS = 140;
+const MIN_CAMERA_RATIO = 0.02;
+/** Deepest zoom, in pixels per graph unit; well past Micro so individual memories are legible. */
+const MAX_ZOOM_PX = LEVEL_THRESHOLDS.micro * 6;
 const FALLBACK_DOMAIN_COLORS = ["#6e8efb", "#36b39a", "#e0a43a", "#d9667a", "#9b7be0", "#4fa3d1"];
 const NO_DOMAIN_HUB = "hub:";
 
@@ -95,6 +99,8 @@ export interface MapSceneState {
   readonly selection: MemoryMapSelection;
   readonly recall: MemoryMapRecall | null;
   readonly editMode: boolean;
+  /** Entity awaiting a connect target: the next click on another entity requests a connection. */
+  readonly pendingConnect: string | null;
 }
 
 interface Index {
@@ -205,6 +211,7 @@ export class MapScene {
   #selection: MemoryMapSelection = null;
   #recall: MemoryMapRecall | null = null;
   #editMode = false;
+  #pendingConnect: string | null = null;
   #now = Date.now();
 
   #hubs = new Map<string, Point>();
@@ -241,13 +248,14 @@ export class MapScene {
     this.#palette = state.palette;
     this.#filters = state.filters;
     this.#editMode = state.editMode;
+    this.#pendingConnect = state.pendingConnect;
     this.#sigma = new Sigma(this.#graph, container, {
       allowInvalidContainer: true,
       itemSizesReference: "positions",
       zoomToSizeRatioFunction: (ratio) => ratio,
       zIndex: true,
       stagePadding: 24,
-      minCameraRatio: 0.02,
+      minCameraRatio: MIN_CAMERA_RATIO,
       maxCameraRatio: 4,
       defaultNodeType: "bordered",
       defaultEdgeType: "curve",
@@ -355,6 +363,7 @@ export class MapScene {
     this.setSelection(state.selection);
     this.setRecall(state.recall);
     this.setEditMode(state.editMode);
+    this.#pendingConnect = state.pendingConnect;
   }
 
   setSelection(selection: MemoryMapSelection) {
@@ -757,7 +766,7 @@ export class MapScene {
   }
 
   #queryViewport() {
-    if (this.#killed || this.#view.level !== "micro" || !this.#spatial) return;
+    if (this.#killed || this.#view.micro <= 0 || !this.#spatial) return;
     const { width, height } = this.#sigma.getDimensions();
     const corners = [
       { x: 0, y: 0 },
@@ -798,7 +807,18 @@ export class MapScene {
       this.#requestRefresh();
     }
     if (levelChanged) this.#applyEdgeEvents();
-    if (level === "micro") this.#scheduleViewportQuery(VIEWPORT_DEBOUNCE_MS);
+    // Memories start fading in below the Micro boundary, so they must already be in the graph there.
+    if (blend.micro > 0) this.#scheduleViewportQuery(VIEWPORT_DEBOUNCE_MS);
+    this.#syncZoomBounds(px);
+  }
+
+  /** The graph frame grows with the map, so a fixed min ratio could leave Micro out of reach. */
+  #syncZoomBounds(px: number) {
+    const pxAtUnitRatio = px * this.#sigma.getCamera().ratio;
+    if (!(pxAtUnitRatio > 0)) return;
+    const min = Math.min(MIN_CAMERA_RATIO, pxAtUnitRatio / MAX_ZOOM_PX);
+    const current = this.#sigma.getSetting("minCameraRatio") ?? MIN_CAMERA_RATIO;
+    if (Math.abs(min - current) > current * 0.05) this.#sigma.setSetting("minCameraRatio", min);
   }
 
   #applyEdgeEvents() {
@@ -905,13 +925,13 @@ export class MapScene {
     const output: NodeOutput = {
       ...data,
       size,
-      color: withAlpha(color, alpha),
+      color: glColor(color, alpha),
       label,
       hidden,
       forceLabel: forceLabel && !hidden,
       zIndex,
       borderSize,
-      borderColor: withAlpha(borderColor, alpha),
+      borderColor: glColor(borderColor, alpha),
     };
     return output;
   }
@@ -926,7 +946,7 @@ export class MapScene {
         ...data,
         hidden: meso > 0.97 || !this.#domainAllowed(data.from) || !this.#domainAllowed(data.to),
         size: 3 + 14 * share,
-        color: withAlpha(
+        color: glColor(
           mixHex(this.#domainColor(data.from), this.#domainColor(data.to), 0.5),
           (0.25 + 0.5 * share) * (1 - meso) * dim,
         ),
@@ -962,7 +982,7 @@ export class MapScene {
       ...data,
       hidden: meso < 0.05 || !link,
       size,
-      color: withAlpha(color, alpha),
+      color: glColor(color, alpha),
       zIndex,
     };
   }
@@ -1046,10 +1066,13 @@ export class MapScene {
     // Graph-to-viewport scale only settles once sigma has normalized the graph extent.
     sigma.on("afterProcess", () => this.#onCamera());
 
-    sigma.on("clickNode", ({ node }) => {
+    sigma.on("clickNode", ({ node, event }) => {
       if (this.#consumeSuppressedClick()) return;
       const kind = this.#kindOf(node);
-      if (kind === "hub") this.#zoomToHub(node);
+      const from = this.#editMode ? this.#pendingConnect : null;
+      if (from && kind === "entity" && node !== from) {
+        this.#callbacks.onConnectDrop({ from, to: node, x: event.x, y: event.y });
+      } else if (kind === "hub") this.#zoomToHub(node);
       else if (kind === "entity" || kind === "memory") this.#callbacks.onSelect({ kind, id: node });
     });
     sigma.on("clickStage", () => {
@@ -1070,10 +1093,17 @@ export class MapScene {
       this.#container.style.cursor = "";
     });
 
+    // Sigma's captors hit-test at the press itself and report mouse and touch alike, so this path
+    // needs no prior hover. Touch has no Alt key; it connects through the map's Connect button.
     sigma.on("downNode", ({ node, event }) => {
-      if (!this.#editMode || this.#kindOf(node) !== "entity") return;
-      if (event.original.altKey) this.#connectFrom = node;
-      else this.#drag = { node, moved: false };
+      if (!this.#editMode || this.#drag || this.#connectFrom) return;
+      if (this.#kindOf(node) !== "entity") return;
+      if (event.original.altKey) {
+        this.#connectFrom = node;
+      } else {
+        this.#drag = { node, moved: false };
+        this.#container.style.cursor = "grabbing";
+      }
     });
     sigma.on("moveBody", ({ event }) => this.#onPointerMove(event));
     sigma.on("upNode", ({ node, event }) => this.#onPointerUp(node, event));
@@ -1104,6 +1134,7 @@ export class MapScene {
     const from = this.#connectFrom;
     this.#drag = null;
     this.#connectFrom = null;
+    if (drag) this.#container.style.cursor = "";
     if (drag?.moved) {
       const current = this.#positions.get(drag.node)!;
       const point = { x: Math.round(current.x), y: Math.round(current.y) };
@@ -1112,6 +1143,7 @@ export class MapScene {
       this.#pendingMoves.set(drag.node, point);
       this.#graph.mergeNodeAttributes(drag.node, point);
       this.#afterPositionsChanged();
+      this.#scheduleViewportQuery(0);
       this.#suppressNextClick();
       this.#callbacks.onMoveEntity({ id: drag.node, ...point });
     }

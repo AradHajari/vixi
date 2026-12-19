@@ -58,6 +58,7 @@ const TOOLS = new Set([
 // Capitalized words that open sentences or name nothing.
 const NOT_NAMES = new Set([
   "i",
+  "call",
   "i'm",
   "i've",
   "my",
@@ -157,3 +158,18 @@ export const spotEntities = (text: string): ReadonlyArray<SpottedEntity> => {
 /** Statements about the speaker belong to the person, not to whichever repo they were typed in. */
 export const isFirstPerson = (text: string): boolean =>
   /^(?:i|i'm|i've|i'd|my|me)\b/i.test(text.trim()) || /\b(?:my name|call me)\b/i.test(text);
+
+// No `i` flag: it would make \p{Lu} match lowercase letters too.
+const NAMED_AS = /\b(?:[Mm]y name is|[Cc]all me)\s+(\p{Lu}[\p{L}'-]*(?:\s+\p{Lu}[\p{L}'-]*)?)/u;
+// A bare "I'm X" names the speaker only when X ends the clause: "I'm Sam." but not "I'm Sam's lead".
+const SELF_INTRO =
+  /(?:^|[.!?]\s+)(?:I am|I['’]m)\s+(\p{Lu}[\p{L}'-]*(?:\s+\p{Lu}[\p{L}'-]*)?)(?=\s*(?:$|[.,;!?]))/u;
+
+/** The name a first-person statement gives the speaker ("My name is Sam", "I'm Sam"), if any. */
+export const selfNameIn = (text: string): string | undefined => {
+  const match = NAMED_AS.exec(text) ?? SELF_INTRO.exec(text.trim());
+  const name = match?.[1]?.trim();
+  if (name === undefined || name.length < 2) return undefined;
+  const first = name.split(/\s+/)[0]!.toLowerCase();
+  return NOT_NAMES.has(first) || TOOLS.has(first) ? undefined : name;
+};

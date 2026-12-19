@@ -12,6 +12,7 @@ import {
   smoothstep,
   validAt,
   weightedCentroid,
+  glColor,
   withAlpha,
 } from "./layout.ts";
 
@@ -198,5 +199,10 @@ describe("withAlpha", () => {
   it("appends an alpha byte to 3- and 6-digit hex", () => {
     expect(withAlpha("#ff0000", 0.5)).toBe("#ff000080");
     expect(withAlpha("#0f0", 1)).toBe("#00ff00ff");
+  });
+
+  it("premultiplies for sigma's WebGL blending", () => {
+    expect(glColor("#ff8000", 0.5)).toBe("#80400080");
+    expect(glColor("#ff8000", 1)).toBe("#ff8000ff");
   });
 });

@@ -4,6 +4,7 @@ export * from "./embed.ts";
 export * from "./entities.ts";
 export * from "./hlc.ts";
 export * from "./ids.ts";
+export * from "./llm.ts";
 export * from "./ops.ts";
 export * from "./plasticity.ts";
 export * from "./primer.ts";

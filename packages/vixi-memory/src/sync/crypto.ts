@@ -55,9 +55,14 @@ export const open = (key: Uint8Array, objectKey: string, sealed: Uint8Array): Ui
   }
   const nonce = sealed.subarray(MAGIC.length, MAGIC.length + NONCE_BYTES);
   const aad = new TextEncoder().encode(objectKey);
-  const packed = xchacha20poly1305(key, nonce, aad).decrypt(
-    sealed.subarray(MAGIC.length + NONCE_BYTES),
-  );
+  let packed: Uint8Array;
+  try {
+    packed = xchacha20poly1305(key, nonce, aad).decrypt(
+      sealed.subarray(MAGIC.length + NONCE_BYTES),
+    );
+  } catch {
+    throw new SyncKeyError("Sealed with a different memory key, or modified");
+  }
   return decompress(packed);
 };
 

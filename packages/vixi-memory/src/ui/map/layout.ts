@@ -1,4 +1,5 @@
 import type { GraphDomain, GraphMemory, GraphSnapshot } from "../../core/graph.ts";
+import { SELF_ENTITY_ID } from "../../core/schema.ts";
 
 export type MapLevel = "macro" | "meso" | "micro";
 
@@ -86,14 +87,17 @@ export const domainHubPositions = (
 export const entitySize = (mass: number) => clamp(5 + 3.5 * Math.sqrt(Math.max(0, mass)), 5, 24);
 export const memorySize = (weight: number) => 1.4 + 3 * clamp(weight, 0, 1);
 
-/** Domain of every entity and memory (a memory belongs to the domain of its first entity that has one). */
+/** Domain of every entity and memory (a memory takes its first entity's domain, preferring entities other than self, as `placeMemories` does). */
 export const domainIndex = (graph: GraphSnapshot): Map<string, string> => {
   const domains = new Map<string, string>();
   for (const entity of graph.entities) {
     if (entity.domainId) domains.set(entity.id, entity.domainId);
   }
   for (const memory of graph.memories) {
-    const domain = memory.entityIds.map((id) => domains.get(id)).find(Boolean);
+    const ordered = memory.entityIds.toSorted(
+      (a, b) => Number(a === SELF_ENTITY_ID) - Number(b === SELF_ENTITY_ID),
+    );
+    const domain = ordered.map((id) => domains.get(id)).find(Boolean);
     if (domain) domains.set(memory.id, domain);
   }
   return domains;
@@ -154,7 +158,10 @@ export const placeMemories = (
   const mass = new Map(graph.entities.map((entity) => [entity.id, entity.mass]));
   const groups = new Map<string, { center: Point; start: number; members: GraphMemory[] }>();
   for (const memory of graph.memories) {
-    const placed = memory.entityIds.filter((id) => positions.has(id));
+    const linked = memory.entityIds.filter((id) => positions.has(id));
+    // "self" is on nearly every first-person memory; letting it pull them would pile them all on it.
+    const others = linked.filter((id) => id !== SELF_ENTITY_ID);
+    const placed = others.length > 0 ? others : linked;
     const key = [...new Set(placed)].sort().join("|");
     let group = groups.get(key);
     if (!group) {
@@ -264,6 +271,25 @@ export const withAlpha = (hex: string, alpha: number) => {
   if (color === undefined) {
     color = toHex([...(parseHex(hex) ?? [128, 128, 128]), byte]);
     alphaCache.set(key, color);
+  }
+  return color;
+};
+
+const glAlphaCache = new Map<string, string>();
+
+/**
+ * `withAlpha` premultiplied, for sigma reducer colors only: sigma blends with
+ * (ONE, ONE_MINUS_SRC_ALPHA) but its shaders emit straight alpha, so translucent
+ * nodes and edges otherwise render over-bright (amber turns yellow on light themes).
+ */
+export const glColor = (hex: string, alpha: number) => {
+  const byte = Math.round(clamp(alpha, 0, 1) * 255);
+  const key = `${hex}|${byte}`;
+  let color = glAlphaCache.get(key);
+  if (color === undefined) {
+    const rgb = parseHex(hex) ?? [128, 128, 128];
+    color = toHex([...rgb.map((channel) => Math.round((channel * byte) / 255)), byte]);
+    glAlphaCache.set(key, color);
   }
   return color;
 };

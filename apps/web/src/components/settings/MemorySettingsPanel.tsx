@@ -102,7 +102,7 @@ function MemorySyncSection({ environmentId }: { readonly environmentId: Environm
     <SettingsSection
       id="memory-sync"
       title={gt`Sync`}
-      description={gt`Memory syncs end-to-end encrypted through a folder you already sync, such as iCloud Drive, or an S3-compatible bucket. Only your devices hold the key.`}
+      description={gt`Memory syncs end-to-end encrypted through a folder you already sync, such as iCloud Drive, an S3-compatible bucket, or directly with linked devices that have full access. Only your devices hold the key.`}
     >
       <SettingsRow
         id="memory-sync-status"

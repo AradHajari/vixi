@@ -4,6 +4,7 @@
  * (external-change polling, sync, consolidation, embeddings) live in the layer's scope.
  */
 import * as Context from "effect/Context";
+import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
@@ -12,13 +13,14 @@ import * as Schema from "effect/Schema";
 import * as SubscriptionRef from "effect/SubscriptionRef";
 
 import { openNodeSqlite } from "../core/adapters/nodeSqlite.ts";
-import type { ConsolidationReport } from "../core/consolidate.ts";
+import { runConsolidation, type ConsolidationReport } from "../core/consolidate.ts";
 import type {
   EntityPosition,
   GraphLink,
   GraphSnapshot,
   MemoryActivityEntry,
 } from "../core/graph.ts";
+import type { LlmAdapter } from "../core/llm.ts";
 import type { MemoryPaths } from "../core/paths.ts";
 import type { Primer } from "../core/primer.ts";
 import type { RecallResult } from "../core/retrieval.ts";
@@ -38,8 +40,8 @@ import {
 } from "../core/store.ts";
 import type { MemoryView } from "../core/views.ts";
 import type { OnnxEmbedder } from "../embed-onnx/index.ts";
-import type { SyncEngine } from "../sync/engine.ts";
-import type { MemorySyncStatus } from "../sync/types.ts";
+import type { SyncHub, SyncPeer } from "../sync/hub.ts";
+import type { MemorySyncStatus, SyncTransport } from "../sync/types.ts";
 
 export class MemoryServiceError extends Schema.TaggedError<MemoryServiceError>()(
   "MemoryServiceError",
@@ -94,6 +96,8 @@ const CONSOLIDATE_FIRST = "2 minutes";
 const CONSOLIDATE_EVERY = "6 hours";
 const EMBED_BACKFILL_EVERY = "5 minutes";
 const QUERY_EMBED_TIMEOUT = "750 millis";
+/** Turn recall sits on the send path, so a cold or busy model falls back to lexical recall. */
+const TURN_EMBED_TIMEOUT = "200 millis";
 
 export class MemoryService extends Context.Service<
   MemoryService,
@@ -150,8 +154,16 @@ export class MemoryService extends Context.Service<
     ) => Result<{ readonly reinforced: number; readonly associated: number }>;
     /** Null while another process holds the consolidation lease. */
     readonly consolidate: () => Result<ConsolidationReport | null>;
+    /** Model for the judgment steps of consolidation; null keeps it heuristic-only. */
+    readonly setLlmAdapter: (adapter: LlmAdapter | null) => Effect.Effect<void>;
     readonly syncStatus: () => Result<MemorySyncStatus>;
     readonly syncNow: () => Result<MemorySyncStatus>;
+    /** Re-reads `config.json`/env and restarts the configured sync engine if the config changed. */
+    readonly reloadSync: Effect.Effect<MemorySyncStatus>;
+    /** The host's live links to the user's other devices; each syncs beside the configured transport. */
+    readonly setSyncPeers: (peers: ReadonlyArray<SyncPeer>) => Effect.Effect<void>;
+    /** The opaque segment store linked devices read and write; null when this store does not sync. */
+    readonly peerInbox: SyncTransport | null;
     /** Erases what a capture added and brings back the text of what it replaced. */
     readonly undoCapture: (items: ReadonlyArray<CapturedItem>) => Result<void>;
     /**
@@ -206,20 +218,21 @@ export const make = Effect.fn("MemoryService.make")(function* (options: MemorySe
   // Set from the sync engine's plain callback; the poll fiber turns it into a revision bump.
   let remoteOpsArrived = false;
 
-  const sync: SyncEngine | undefined = options.sync
+  const sync: SyncHub | undefined = options.sync
     ? yield* Effect.acquireRelease(
-        Effect.promise(() => import("../sync/engine.ts")).pipe(
-          Effect.map(({ SyncEngine }) =>
-            SyncEngine.start({
+        Effect.promise(() => import("../sync/hub.ts")).pipe(
+          Effect.map(({ SyncHub }) =>
+            SyncHub.start({
               store,
               paths: options.paths,
+              peerInbox: true,
               onRemoteOps: () => {
                 remoteOpsArrived = true;
               },
             }),
           ),
         ),
-        (engine) => Effect.promise(() => engine.stop()),
+        (hub) => Effect.promise(() => hub.stop()),
       )
     : undefined;
 
@@ -235,14 +248,17 @@ export const make = Effect.fn("MemoryService.make")(function* (options: MemorySe
     );
 
   // Empty when there is no embedder yet, or it is slow or failing: recall falls back to text search.
-  const queryEmbedding = Effect.fnUntraced(function* (query: string) {
+  const queryEmbedding = Effect.fnUntraced(function* (
+    query: string,
+    timeout: Duration.Input = QUERY_EMBED_TIMEOUT,
+  ) {
     const current = embedder;
     if (current === null || query.trim() === "") return {};
     const vector = yield* Effect.tryPromise({
       try: () => current.embedQuery(query),
       catch: toError,
     }).pipe(
-      Effect.timeoutOption(QUERY_EMBED_TIMEOUT),
+      Effect.timeoutOption(timeout),
       Effect.map(Option.getOrUndefined),
       Effect.orElseSucceed(() => undefined),
     );
@@ -271,8 +287,14 @@ export const make = Effect.fn("MemoryService.make")(function* (options: MemorySe
     return result;
   });
 
+  let llmAdapter: LlmAdapter | null = null;
+
   const consolidate = Effect.fn("MemoryService.consolidate")(function* () {
-    const report = yield* read(() => store.consolidate());
+    const llm = llmAdapter;
+    const report = yield* Effect.tryPromise({
+      try: () => runConsolidation(store, { llm }),
+      catch: toError,
+    });
     if (report !== null && changedAnything(report)) {
       sync?.notifyLocalWrite();
       yield* bump;
@@ -392,9 +414,25 @@ export const make = Effect.fn("MemoryService.make")(function* (options: MemorySe
     ),
     markUsed,
     consolidate,
-    syncStatus: Effect.fn("MemoryService.syncStatus")(() =>
-      Effect.sync(() => sync?.status() ?? disabledSyncStatus()),
+    setLlmAdapter: Effect.fn("MemoryService.setLlmAdapter")((adapter) =>
+      Effect.sync(() => {
+        llmAdapter = adapter;
+      }),
     ),
+    syncStatus: Effect.fn("MemoryService.syncStatus")(() =>
+      Effect.sync(() => {
+        // One stat, so a `config.json` edit shows in Settings without waiting for the poll.
+        sync?.checkConfig();
+        return sync?.status() ?? disabledSyncStatus();
+      }),
+    ),
+    reloadSync: Effect.sync(() => sync?.reload() ?? disabledSyncStatus()).pipe(
+      Effect.withSpan("MemoryService.reloadSync"),
+    ),
+    setSyncPeers: Effect.fn("MemoryService.setSyncPeers")((peers) =>
+      Effect.sync(() => sync?.setPeers(peers)),
+    ),
+    peerInbox: sync?.peerInbox ?? null,
     syncNow: Effect.fn("MemoryService.syncNow")(function* () {
       if (sync === undefined) return disabledSyncStatus();
       return yield* Effect.tryPromise({ try: () => sync.syncNow(), catch: toError });
@@ -415,7 +453,7 @@ export const make = Effect.fn("MemoryService.make")(function* (options: MemorySe
       }),
     ),
     turnContext: Effect.fn("MemoryService.turnContext")(function* (input) {
-      const vector = yield* queryEmbedding(input.text);
+      const vector = yield* queryEmbedding(input.text, TURN_EMBED_TIMEOUT);
       const turn = yield* read(() =>
         sessions.forTurn({
           sessionKey: input.sessionKey,

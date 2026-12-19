@@ -321,6 +321,7 @@ function createTextGeneration(
     generateTranscriptionPostProcessing: () =>
       Effect.succeed({ transcription: "processed transcript" }),
     generateMemoryCapture: () => Effect.succeed({ memories: [] }),
+    generateMemoryReasoning: () => Effect.succeed({ text: "" }),
     ...overrides,
   };
 
@@ -373,6 +374,7 @@ function createTextGeneration(
     generateTranscriptionPostProcessing: (input) =>
       implementation.generateTranscriptionPostProcessing(input),
     generateMemoryCapture: (input) => implementation.generateMemoryCapture(input),
+    generateMemoryReasoning: (input) => implementation.generateMemoryReasoning(input),
   };
 }
 
