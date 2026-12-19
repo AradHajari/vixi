@@ -13364,13 +13364,6 @@
     ],
     "'s tunnel"
   ],
-  "bb54c41bcdcd711b": [
-    "On ",
-    [
-      "host"
-    ],
-    ", check Settings > Sharing & access or run `t3 connect status`."
-  ],
   "d2b496b544cfbc39": "Connect this device to the internet. Vixi reconnects on its own.",
   "13affb9ea2744020": "Wait a moment. Vixi retries on its own.",
   "2004f5bddfd3d1e4": "If it keeps waiting, reload or restart Vixi on this device.",
@@ -13392,8 +13385,8 @@
     ],
     ", open Settings > Sharing & access and approve this device."
   ],
-  "f3e316ff9ac84c8f": [
-    "Or run `t3 auth connect-device approve ",
+  "a1d37f00fd9ba74e": [
+    "Or run `vixi auth connect-device approve ",
     [
       "code"
     ],
@@ -19613,12 +19606,12 @@
       "environment"
     ]
   ],
-  "063bcb497a48e505": [
+  "8ba6971ca59d8715": [
     "Create a pairing code on ",
     [
       "environment"
     ],
-    ", in its Settings → Sharing & access or with `t3 auth pairing create`, and enter it here."
+    ", in its Settings → Sharing & access or with `vixi auth pairing create`, and enter it here."
   ],
   "7faad0b047fe4aa9": "Scan QR code",
   "5aecefdf7630f733": "Tap to scan",
@@ -23815,6 +23808,13 @@
       "host"
     ],
     " did not answer"
+  ],
+  "4e4aa0b74c1becda": [
+    "On ",
+    [
+      "host"
+    ],
+    ", check Settings > Sharing & access or run `vixi connect status`."
   ],
   "296de0abdaad2844": [
     "This device's session on ",

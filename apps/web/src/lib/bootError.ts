@@ -1,6 +1,6 @@
 import type { DesktopBridge, DesktopUpdateState } from "@t3tools/contracts";
 
-const FALLBACK_TRIAGE_COMMAND = "npx t3 triage";
+const FALLBACK_TRIAGE_COMMAND = "vixi triage";
 const DOWNLOAD_URL = "https://tavix.dev/download";
 const ISSUE_URL = "https://github.com/AradHajari/vixi/issues/new";
 const LAST_FAILURE_KEY = "t3code:boot-failed-at";
@@ -31,7 +31,7 @@ export async function resolveTriageCommand(bridge: DesktopBridge | undefined) {
     if (state?.launcherPath) {
       // In WSL-only mode onPath describes the distro, not the host shell this command is pasted into.
       return state.onPath && state.wslDistro === undefined
-        ? "t3 triage"
+        ? "vixi triage"
         : `${launcherCommand(state.launcherPath)} triage`;
     }
   } catch (error) {

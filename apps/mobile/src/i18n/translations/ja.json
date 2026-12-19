@@ -11181,12 +11181,6 @@
     ],
     " のトンネルに接続できませんでした"
   ],
-  "bb54c41bcdcd711b": [
-    [
-      "host"
-    ],
-    " で [設定] > [共有とアクセス] を確認するか、`t3 connect status` を実行してください。"
-  ],
   "d2b496b544cfbc39": "このデバイスをインターネットに接続してください。Vixi は自動的に再接続します。",
   "13affb9ea2744020": "しばらくお待ちください。Vixi は自動的に再試行します。",
   "2004f5bddfd3d1e4": "待機が続く場合は、このデバイスで Vixi を再読み込みまたは再起動してください。",
@@ -11206,16 +11200,16 @@
     ],
     " に接続済みのデバイスで [設定] > [共有とアクセス] を開き、このデバイスを承認してください。"
   ],
-  "f3e316ff9ac84c8f": [
-    "または ",
-    [
-      "host"
-    ],
-    " で `t3 auth connect-device approve ",
+  "a1d37f00fd9ba74e": [
+    "Or run `vixi auth connect-device approve ",
     [
       "code"
     ],
-    "` を実行してください。"
+    "` on ",
+    [
+      "host"
+    ],
+    "."
   ],
   "2479ee9f7b81b7ac": [
     [
@@ -17041,11 +17035,12 @@
     ],
     " に接続"
   ],
-  "063bcb497a48e505": [
+  "8ba6971ca59d8715": [
+    "Create a pairing code on ",
     [
       "environment"
     ],
-    " の設定 → 共有とアクセス、または `t3 auth pairing create` でペアリングコードを作成し、ここに入力してください。"
+    ", in its Settings → Sharing & access or with `vixi auth pairing create`, and enter it here."
   ],
   "7faad0b047fe4aa9": "QR コードをスキャン",
   "5aecefdf7630f733": "タップしてスキャン",
@@ -20928,6 +20923,13 @@
       "host"
     ],
     " の Vixi が応答しませんでした"
+  ],
+  "4e4aa0b74c1becda": [
+    "On ",
+    [
+      "host"
+    ],
+    ", check Settings > Sharing & access or run `vixi connect status`."
   ],
   "296de0abdaad2844": [
     "このデバイスの ",

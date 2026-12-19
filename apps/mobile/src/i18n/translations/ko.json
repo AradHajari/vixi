@@ -11331,12 +11331,6 @@
     ],
     "의 터널에 연결할 수 없습니다"
   ],
-  "bb54c41bcdcd711b": [
-    [
-      "host"
-    ],
-    "에서 설정 > 공유 및 액세스를 확인하거나 `t3 connect status`를 실행하세요."
-  ],
   "d2b496b544cfbc39": "이 기기를 인터넷에 연결하세요. Vixi가 자동으로 다시 연결합니다.",
   "13affb9ea2744020": "잠시 기다리세요. Vixi가 자동으로 다시 시도합니다.",
   "2004f5bddfd3d1e4": "계속 대기 중이면 이 기기에서 Vixi를 새로 고치거나 다시 시작하세요.",
@@ -11356,16 +11350,16 @@
     ],
     "에 이미 연결된 기기에서 설정 > 공유 및 액세스를 열고 이 기기를 승인하세요."
   ],
-  "f3e316ff9ac84c8f": [
-    "또는 ",
-    [
-      "host"
-    ],
-    "에서 `t3 auth connect-device approve ",
+  "a1d37f00fd9ba74e": [
+    "Or run `vixi auth connect-device approve ",
     [
       "code"
     ],
-    "`를 실행하세요."
+    "` on ",
+    [
+      "host"
+    ],
+    "."
   ],
   "2479ee9f7b81b7ac": [
     [
@@ -17224,11 +17218,12 @@
     ],
     "에 연결"
   ],
-  "063bcb497a48e505": [
+  "8ba6971ca59d8715": [
+    "Create a pairing code on ",
     [
       "environment"
     ],
-    "의 설정 → 공유 및 액세스에서 또는 `t3 auth pairing create`로 페어링 코드를 만든 다음 여기에 입력하세요."
+    ", in its Settings → Sharing & access or with `vixi auth pairing create`, and enter it here."
   ],
   "7faad0b047fe4aa9": "QR 코드 스캔",
   "5aecefdf7630f733": "탭하여 스캔",
@@ -21132,6 +21127,13 @@
       "host"
     ],
     "의 Vixi가 응답하지 않았습니다"
+  ],
+  "4e4aa0b74c1becda": [
+    "On ",
+    [
+      "host"
+    ],
+    ", check Settings > Sharing & access or run `vixi connect status`."
   ],
   "296de0abdaad2844": [
     "이 기기의 ",

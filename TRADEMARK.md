@@ -15,6 +15,6 @@ If you fork and redistribute this repository publicly, replace the Vixi AI name,
 ## Official Vixi AI Channels
 
 - Website: [tavix.dev](https://tavix.dev)
-- Web app: [app.tavix.dev](https://app.tavix.dev)
+- Web app: [web.tavix.dev](https://web.tavix.dev)
 - Source repository and releases: [github.com/AradHajari/vixi](https://github.com/AradHajari/vixi)
 - Support: [support@tavix.dev](mailto:support@tavix.dev)

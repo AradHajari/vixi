@@ -12,7 +12,7 @@ export const FEEDBACK_TRACE_TURNS = 5;
 
 const reportFields = {
   kind: AgentFeedbackKind,
-  subject: Schema.String.annotate({ description: "T3 tool name, `t3` command, or `general`." }),
+  subject: Schema.String.annotate({ description: "T3 tool name, `vixi` command, or `general`." }),
   expected: FeedbackText,
   actual: FeedbackText,
   workaround: FeedbackText.annotate({ description: "What you did instead, or empty." }),
@@ -87,7 +87,7 @@ export type FeedbackSource = "mcp" | "cli";
 
 // Requested reports count when their card is shown, unprompted ones when stored.
 export const MAX_REPORTS_PER_TURN = 3;
-// Reports from no turn, such as `t3 feedback`, have no turn to count in.
+// Reports from no turn, such as `vixi feedback`, have no turn to count in.
 export const MAX_REPORTS_OUTSIDE_TURNS_PER_HOUR = 10;
 
 // One machine sends a problem (a subject and the failed call it follows) once in this long, so a
@@ -130,99 +130,99 @@ export class FeedbackStorageError extends Schema.TaggedError<FeedbackStorageErro
   }
 }
 
-/** The MCP client label `t3 feedback` signs in with, so its reports count as `cli`. */
-export const FEEDBACK_CLI_CLIENT_LABEL = "t3 feedback cli";
+/** The MCP client label `vixi feedback` signs in with, so its reports count as `cli`. */
+export const FEEDBACK_CLI_CLIENT_LABEL = "vixi feedback cli";
 
-/** Listed `t3` command paths a report may name. */
+/** Listed `vixi` command paths a report may name. */
 const T3_CLI_COMMANDS: ReadonlyArray<string> = [
-  "t3",
-  "t3 help",
-  "t3 serve",
-  "t3 app",
-  "t3 pair",
-  "t3 auth",
-  "t3 auth connect-device",
-  "t3 auth connect-device approve",
-  "t3 auth connect-device list",
-  "t3 auth connect-device revoke",
-  "t3 auth pairing",
-  "t3 auth pairing create",
-  "t3 auth pairing list",
-  "t3 auth pairing revoke",
-  "t3 auth session",
-  "t3 auth session issue",
-  "t3 auth session list",
-  "t3 auth session revoke",
-  "t3 environment",
-  "t3 environment name",
-  "t3 environment link",
-  "t3 environment list",
-  "t3 environment unlink",
-  "t3 mcp",
-  "t3 mcp url",
-  "t3 browser",
-  "t3 browser open",
-  "t3 browser setup",
-  "t3 project",
-  "t3 project add",
-  "t3 project remove",
-  "t3 project rename",
-  "t3 thread",
-  "t3 thread list",
-  "t3 thread start",
-  "t3 thread send",
-  "t3 thread show",
-  "t3 thread configure",
-  "t3 feedback",
-  "t3 feedback list",
-  "t3 workflow",
-  "t3 workflow start",
-  "t3 workflow list",
-  "t3 workflow show",
-  "t3 workflow resume",
-  "t3 workflow cancel",
-  "t3 workflow signal",
-  "t3 workflow withdraw",
-  "t3 workflow questions",
-  "t3 workflow hooks",
-  "t3 workflow store",
-  "t3 workflow store list",
-  "t3 workflow store set",
-  "t3 workflow store delete",
-  "t3 up",
-  "t3 status",
-  "t3 service",
-  "t3 service install",
-  "t3 service restart",
-  "t3 service uninstall",
-  "t3 service status",
-  "t3 service protect",
-  "t3 update",
-  "t3 install",
-  "t3 uninstall",
-  "t3 theme",
-  "t3 theme set",
-  "t3 theme clear",
-  "t3 theme show",
-  "t3 trace",
-  "t3 trace summary",
-  "t3 doctor",
-  "t3 policy",
-  "t3 policy show",
-  "t3 policy check",
-  "t3 policy templates",
-  "t3 policy settings",
-  "t3 triage",
-  "t3 connect",
-  "t3 connect link",
-  "t3 connect login",
-  "t3 connect logout",
-  "t3 connect publish",
-  "t3 connect request",
-  "t3 connect request status",
-  "t3 connect request cancel",
-  "t3 connect status",
-  "t3 connect unlink",
+  "vixi",
+  "vixi help",
+  "vixi serve",
+  "vixi app",
+  "vixi pair",
+  "vixi auth",
+  "vixi auth connect-device",
+  "vixi auth connect-device approve",
+  "vixi auth connect-device list",
+  "vixi auth connect-device revoke",
+  "vixi auth pairing",
+  "vixi auth pairing create",
+  "vixi auth pairing list",
+  "vixi auth pairing revoke",
+  "vixi auth session",
+  "vixi auth session issue",
+  "vixi auth session list",
+  "vixi auth session revoke",
+  "vixi environment",
+  "vixi environment name",
+  "vixi environment link",
+  "vixi environment list",
+  "vixi environment unlink",
+  "vixi mcp",
+  "vixi mcp url",
+  "vixi browser",
+  "vixi browser open",
+  "vixi browser setup",
+  "vixi project",
+  "vixi project add",
+  "vixi project remove",
+  "vixi project rename",
+  "vixi thread",
+  "vixi thread list",
+  "vixi thread start",
+  "vixi thread send",
+  "vixi thread show",
+  "vixi thread configure",
+  "vixi feedback",
+  "vixi feedback list",
+  "vixi workflow",
+  "vixi workflow start",
+  "vixi workflow list",
+  "vixi workflow show",
+  "vixi workflow resume",
+  "vixi workflow cancel",
+  "vixi workflow signal",
+  "vixi workflow withdraw",
+  "vixi workflow questions",
+  "vixi workflow hooks",
+  "vixi workflow store",
+  "vixi workflow store list",
+  "vixi workflow store set",
+  "vixi workflow store delete",
+  "vixi up",
+  "vixi status",
+  "vixi service",
+  "vixi service install",
+  "vixi service restart",
+  "vixi service uninstall",
+  "vixi service status",
+  "vixi service protect",
+  "vixi update",
+  "vixi install",
+  "vixi uninstall",
+  "vixi theme",
+  "vixi theme set",
+  "vixi theme clear",
+  "vixi theme show",
+  "vixi trace",
+  "vixi trace summary",
+  "vixi doctor",
+  "vixi policy",
+  "vixi policy show",
+  "vixi policy check",
+  "vixi policy templates",
+  "vixi policy settings",
+  "vixi triage",
+  "vixi connect",
+  "vixi connect link",
+  "vixi connect login",
+  "vixi connect logout",
+  "vixi connect publish",
+  "vixi connect request",
+  "vixi connect request status",
+  "vixi connect request cancel",
+  "vixi connect status",
+  "vixi connect unlink",
 ];
 
 export type FeedbackInput = typeof FeedbackInput.Type;
@@ -230,7 +230,7 @@ export type FeedbackReport = typeof FeedbackReport.Type;
 
 // The shared resolver knows the presented tools; the prefix covers the rest, such as these.
 // Codex also registers `t3-code-direct` for T3 tools it keeps out of Code Mode.
-const T3_PREFIX = /^(?:mcp[-_]{1,2})?t3[-_]?code(?:[-_]direct)?(?:_{1,2}|[.:/])/iu;
+const T3_PREFIX = /^(?:mcp[-_]{1,2})?vixi[-_]?code(?:[-_]direct)?(?:_{1,2}|[.:/])/iu;
 
 /** The bare name of a registered T3 tool however a provider prefixed it, else undefined. */
 export const resolveT3ToolName = (name: string, toolNames: ReadonlyArray<string>) => {
@@ -244,7 +244,7 @@ export const resolveT3ToolName = (name: string, toolNames: ReadonlyArray<string>
 };
 
 /**
- * The stored subject: a T3 tool, a `t3` command, or `general` for anything else. An agent names
+ * The stored subject: a T3 tool, a `vixi` command, or `general` for anything else. An agent names
  * what it had trouble with, such as a bundled CLI; refusing that loses the report, and storing it
  * would send its free text.
  */

@@ -28,7 +28,7 @@ export const config: VercelConfig = {
   redirects: [
     {
       source: "/app",
-      destination: "https://app.tavix.dev",
+      destination: "https://web.tavix.dev",
       permanent: true,
     },
     {

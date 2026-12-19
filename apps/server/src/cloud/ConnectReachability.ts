@@ -95,14 +95,14 @@ export function classifyReachability(
     fix: string,
     hint: string | null = null,
   ): Unreachable => ({ status: "unreachable", checkedAt, cause, reason, hint, fix });
-  const restart = "Restart Vixi. If it stays, run `t3 connect` again.";
+  const restart = "Restart Vixi. If it stays, run `vixi connect` again.";
 
   if (!facts.managedTunnelConfigured) {
-    // A running server reads the link `t3 connect` stores only at startup.
+    // A running server reads the link `vixi connect` stores only at startup.
     return fail(
       "not_linked",
       "The server has not set up a Vixi Connect tunnel.",
-      "Run `t3 connect`, then restart Vixi so it applies the link.",
+      "Run `vixi connect`, then restart Vixi so it applies the link.",
     );
   }
   if (connector === null) {
@@ -173,7 +173,7 @@ export function classifyReachability(
     return fail(
       "dns_failed",
       "The Vixi Connect address no longer points to this machine's tunnel (Cloudflare error 1016). Vixi Connect may have removed this environment.",
-      "Link this environment again. Turn Vixi Connect off and on in Settings > Sharing & access, or run `t3 connect link` and then restart Vixi.",
+      "Link this environment again. Turn Vixi Connect off and on in Settings > Sharing & access, or run `vixi connect link` and then restart Vixi.",
     );
   }
   if (status !== null) {

@@ -47,7 +47,7 @@ Use **one** source per machine (having both a native policy and a policy file pr
 
 ## Check what the server loaded
 
-Run `t3 policy show` as the user running Vixi to inspect the installed policy, fingerprint, and whether the running server has loaded it. After any policy change or removal, restart the desktop app or run `t3 service restart`. Removing a policy restores the user's own saved settings.
+Run `t3 policy show` as the user running Vixi to inspect the installed policy, fingerprint, and whether the running server has loaded it. After any policy change or removal, restart the desktop app or run `vixi service restart`. Removing a policy restores the user's own saved settings.
 
 > Note: Vixi **refuses to start** if a policy is unreadable, invalid, uses unknown keys from a newer version, or conflicts with another policy source. Always validate with `t3 policy check` and upgrade Vixi before deploying newer keys.
 
@@ -105,7 +105,7 @@ When `maxRuntimeMode` is set, users cannot modify provider launch settings (`bin
 
 `clients` allows any subset of `desktop`, `local-browser`, and `remote` (keep `desktop` on desktop machines).
 
-- Omitting `remote` restricts the server to loopback, revokes paired devices, disables LAN/Tailscale Serve/Vixi Connect, and refuses startup if a Tailscale Serve route still forwards to Vixi (or if a legacy service has LAN enabled—run `t3 up --no-lan`).
+- Omitting `remote` restricts the server to loopback, revokes paired devices, disables LAN/Tailscale Serve/Vixi Connect, and refuses startup if a Tailscale Serve route still forwards to Vixi (or if a legacy service has LAN enabled—run `vixi up --no-lan`).
 - Set `"connect": false` to disable Vixi Connect while allowing LAN/Tailscale remote access.
 
 ### Other capabilities
@@ -115,7 +115,7 @@ When `maxRuntimeMode` is set, users cannot modify provider launch settings (`bin
 - `previewTunnel: false`: Disables remote `localhost` tunneling and port forwarding (streams tabs instead).
 - `worktreeLayoutCommands: false`: Disables `t3.json` `worktreeLayout` `create`/`remove` commands.
 - `linkedEnvironments: false`: Disables [linked environments](remote-access.md), including existing links: Vixi stops reading, waiting on, or interrupting threads through them and stops checking whether linked machines are reachable. Users can still unlink and revoke access. Policies that lock the older `linkedEnvironmentsEnabled` setting to `false` keep working and mean the same.
-- `telemetry: false`: Disables product usage data and relay tracing for the server, desktop app, and server-opened browsers (does not control `app.tavix.dev` or mobile).
+- `telemetry: false`: Disables product usage data and relay tracing for the server, desktop app, and server-opened browsers (does not control `web.tavix.dev` or mobile).
 
 ### Providers
 

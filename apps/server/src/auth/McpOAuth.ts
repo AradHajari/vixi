@@ -629,7 +629,7 @@ export const layerMcpClientAuthenticator = Layer.effect(
     const environmentId = yield* environment.getEnvironmentId;
     const hostedAppUrl = yield* hostedAppUrlConfig.pipe(
       Effect.catch((cause) =>
-        Effect.logWarning("Outside MCP clients get app.tavix.dev thread links", { cause }).pipe(
+        Effect.logWarning("Outside MCP clients get web.tavix.dev thread links", { cause }).pipe(
           Effect.as(DEFAULT_HOSTED_APP_URL),
         ),
       ),

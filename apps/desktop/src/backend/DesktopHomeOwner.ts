@@ -228,16 +228,16 @@ export const unknownHomeOwnerMessage = (baseDir: string | null): string =>
   baseDir === null
     ? m(
         msg(
-          "Another Vixi server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `t3 update`. If the older launcher cannot update, run `t3 service uninstall` and optionally reinstall with `t3 service install` from a current CLI. Use `npx t3@latest` if `t3` is missing or outdated, and pass `--base-dir` with the service's T3 home to each command. Then reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server.",
+          "Another Vixi server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `vixi update`. If the older launcher cannot update, run `vixi service uninstall` and optionally reinstall with `vixi service install` from a current CLI. Use `vixi` if `vixi` is missing or outdated, and pass `--base-dir` with the service's T3 home to each command. Then reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server.",
         ),
       )
     : m(
-        msg`Another Vixi server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try \`t3 update\`. If the older launcher cannot update, run \`t3 service uninstall\` and optionally reinstall with \`t3 service install\` from a current CLI. Use \`npx t3@latest\` if \`t3\` is missing or outdated, and pass \`${{ flag: `--base-dir "${baseDir}"` }}\` to each command. Then reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server.`,
+        msg`Another Vixi server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try \`vixi update\`. If the older launcher cannot update, run \`vixi service uninstall\` and optionally reinstall with \`vixi service install\` from a current CLI. Use \`vixi\` if \`vixi\` is missing or outdated, and pass \`${{ flag: `--base-dir "${baseDir}"` }}\` to each command. Then reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server.`,
       );
 
 /** `baseDir` is the T3 home itself, not its `userdata` state directory. */
 export const homeOwnedMessage = (owner: Option.Option<HomeOwner>, baseDir: string): string => {
-  const uninstallCommand = `t3 service uninstall --base-dir "${baseDir}"`;
+  const uninstallCommand = `vixi service uninstall --base-dir "${baseDir}"`;
   return Option.match(owner, {
     onNone: () => unknownHomeOwnerMessage(baseDir),
     onSome: (owner) => {
@@ -257,10 +257,10 @@ export const homeOwnedMessage = (owner: Option.Option<HomeOwner>, baseDir: strin
       }
       return owner.serverVersion
         ? m(
-            msg`Another Vixi server (for example \`t3 serve\`, or one started over SSH) is using this T3 home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}, version ${{ version: variables.version }}). If a Vixi app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server.`,
+            msg`Another Vixi server (for example \`vixi serve\`, or one started over SSH) is using this T3 home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}, version ${{ version: variables.version }}). If a Vixi app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server.`,
           )
         : m(
-            msg`Another Vixi server (for example \`t3 serve\`, or one started over SSH) is using this T3 home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}). If a Vixi app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server.`,
+            msg`Another Vixi server (for example \`vixi serve\`, or one started over SSH) is using this T3 home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}). If a Vixi app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server.`,
           );
     },
   });

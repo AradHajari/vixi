@@ -77,7 +77,7 @@ const VARIANT_CONFIG = {
     scheme: "vixi-dev",
     iosBundleIdentifier: "dev.tavix.vixi.dev",
     androidPackage: "dev.tavix.vixi.dev",
-    relyingParty: "app.tavix.dev",
+    relyingParty: "web.tavix.dev",
     assets: DEVELOPMENT_ASSETS,
   },
   preview: {
@@ -85,7 +85,7 @@ const VARIANT_CONFIG = {
     scheme: "vixi-preview",
     iosBundleIdentifier: "dev.tavix.vixi.preview",
     androidPackage: "dev.tavix.vixi.preview",
-    relyingParty: "app.tavix.dev",
+    relyingParty: "web.tavix.dev",
     assets: PREVIEW_ASSETS,
   },
   production: {
@@ -93,7 +93,7 @@ const VARIANT_CONFIG = {
     scheme: "vixi",
     iosBundleIdentifier: "dev.tavix.vixi",
     androidPackage: "dev.tavix.vixi",
-    relyingParty: "app.tavix.dev",
+    relyingParty: "web.tavix.dev",
     assets: RELEASE_ASSETS,
   },
 } as const;
@@ -112,8 +112,8 @@ function resolveAppVariant(value: string | undefined): AppVariant {
 }
 
 const variant = VARIANT_CONFIG[APP_VARIANT];
-// Copied thread links open the app. app.tavix.dev/.well-known lists every variant's identifiers.
-const HOSTED_APP_HOST = "app.tavix.dev";
+// Copied thread links open the app. web.tavix.dev/.well-known lists every variant's identifiers.
+const HOSTED_APP_HOST = "web.tavix.dev";
 const iosBundleIdentifier = isIosPersonalTeamBuild
   ? personalTeamBundleIdentifier!
   : variant.iosBundleIdentifier;

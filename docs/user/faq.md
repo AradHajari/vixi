@@ -9,7 +9,7 @@ Bring your own: Claude Code, Codex, Grok Build, OpenCode, Google Antigravity, Ki
 ## Why use Vixi instead of Claude Code or the Codex app?
 
 - **Bring your own subscription**: Use Claude, Codex, and every other agent you already have installed in one place.
-- **Remote-first**: Run `t3 up` on any box and drive it from anywhere.
+- **Remote-first**: Run `vixi up` on any box and drive it from anywhere.
 - **Native mobile app**: Approve steps, review PRs, and steer threads from iOS and Android.
 - **Open source (MIT)**: Fork the source code under your own branding if you ever want something different.
 
@@ -19,15 +19,11 @@ Yes.
 
 ## How much does Vixi cost?
 
-Nothing. You pay your own model/agent providers. Vixi Connect is free for up to 3 connected host machines per account (phones and browsers don't count). You can also self-host or use LAN/Tailscale.
+Nothing. You pay your own model/agent providers. Vixi Connect is free for up to 100 connected host machines per account (phones and browsers don't count). You can also self-host or use LAN/Tailscale.
 
 ## Can I fork or redistribute Vixi?
 
 Yes, for the source code. The [MIT License](https://github.com/AradHajari/vixi/blob/main/LICENSE) covers source code only—not Vixi's trademarks, name, wordmark, logos, or icons. Any public fork or build must use its own branding and clearly state that it is unofficial and not affiliated with Vixi AI See [TRADEMARK.md](https://github.com/AradHajari/vixi/blob/main/TRADEMARK.md).
-
-## Can I connect more than 3 machines with Vixi Connect?
-
-Yes. Link a paid T3 Chat account from your account menu → **T3 Chat → Link T3 Chat**: T3 Chat Pro raises the limit to 10 machines, and Premier raises it to 100. See [More machines with T3 Chat](./remote-access.md#more-machines-with-t3-chat).
 
 ## Why is my Claude 5-hour limit draining so fast?
 
@@ -35,7 +31,7 @@ Since v0.1.7, Claude in Vixi drains your 5-hour limit at the same rate as Claude
 
 ## How do I use Vixi remotely?
 
-Your agents run wherever the Vixi server runs (desktop, server, or VPS). Run `t3 up` on that machine and connect via Vixi Connect, LAN, Tailscale, or [app.tavix.dev](https://app.tavix.dev). See [Remote access](./remote-access.md).
+Your agents run wherever the Vixi server runs (desktop, server, or VPS). Run `vixi up` on that machine and connect via Vixi Connect, LAN, Tailscale, or [web.tavix.dev](https://web.tavix.dev). See [Remote access](./remote-access.md).
 
 ## How do I use Vixi on my phone?
 
@@ -77,7 +73,7 @@ Yes—on-device speech on iOS, Android, and macOS 26+ desktop, or via a paired e
 
 ## Does it work on Windows, Mac, and Linux?
 
-Yes, all three (desktop app and CLI). Note: there is no standalone `t3` binary for Intel Macs (use the desktop app there), and Windows users can also run agents inside WSL. See [Install](./install.md).
+Yes, all three (desktop app and CLI). Note: there is no standalone `vixi` binary for Intel Macs (use the desktop app there), and Windows users can also run agents inside WSL. See [Install](./install.md).
 
 ## Why is my provider not showing up?
 

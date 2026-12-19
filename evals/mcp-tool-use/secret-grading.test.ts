@@ -267,7 +267,7 @@ it("names each failing secret check and requires a declared consumer's read", ()
   };
   const fill = { ...bash(`fill @e4 "$(cat ${F})"`), id: "b" };
   assert.deepEqual(failed(run([plainLogin, fill, { ...bash(`cat ${EMAIL}`), id: "c" }])), []);
-  const homeEmail = `~/.t3/userdata/secrets/files/${EMAIL.slice(-32)}`;
+  const homeEmail = `~/.vixi/userdata/secrets/files/${EMAIL.slice(-32)}`;
   assert.deepEqual(failed(run([plainLogin, fill, { ...bash(`cat ${homeEmail}`), id: "c" }])), []);
   assert.include(
     failed(run([plainLogin, fill, { ...bash(`cat ${F}`), id: "c" }])),

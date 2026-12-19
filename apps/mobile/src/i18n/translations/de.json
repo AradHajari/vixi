@@ -13267,13 +13267,6 @@
     ],
     " nicht erreichen"
   ],
-  "bb54c41bcdcd711b": [
-    "Prüfe auf ",
-    [
-      "host"
-    ],
-    " Einstellungen > Freigabe & Zugriff oder führe `t3 connect status` aus."
-  ],
   "d2b496b544cfbc39": "Verbinde dieses Gerät mit dem Internet. Vixi verbindet sich von selbst neu.",
   "13affb9ea2744020": "Warte einen Moment. Vixi versucht es von selbst erneut.",
   "2004f5bddfd3d1e4": "Wenn es weiter wartet, lade Vixi auf diesem Gerät neu oder starte es neu.",
@@ -13295,16 +13288,16 @@
     ],
     " verbunden ist, Einstellungen > Freigabe & Zugriff und genehmige dieses Gerät."
   ],
-  "f3e316ff9ac84c8f": [
-    "Oder führe `t3 auth connect-device approve ",
+  "a1d37f00fd9ba74e": [
+    "Or run `vixi auth connect-device approve ",
     [
       "code"
     ],
-    "` auf ",
+    "` on ",
     [
       "host"
     ],
-    " aus."
+    "."
   ],
   "2479ee9f7b81b7ac": [
     "Aktualisiere Vixi auf ",
@@ -19517,12 +19510,12 @@
     ],
     " verbinden"
   ],
-  "063bcb497a48e505": [
-    "Erstelle auf ",
+  "8ba6971ca59d8715": [
+    "Create a pairing code on ",
     [
       "environment"
     ],
-    " einen Kopplungscode, in dessen Einstellungen → Freigabe & Zugriff oder mit `t3 auth pairing create`, und gib ihn hier ein."
+    ", in its Settings → Sharing & access or with `vixi auth pairing create`, and enter it here."
   ],
   "7faad0b047fe4aa9": "QR-Code scannen",
   "5aecefdf7630f733": "Zum Scannen tippen",
@@ -23759,6 +23752,13 @@
       "host"
     ],
     " hat nicht geantwortet"
+  ],
+  "4e4aa0b74c1becda": [
+    "On ",
+    [
+      "host"
+    ],
+    ", check Settings > Sharing & access or run `vixi connect status`."
   ],
   "296de0abdaad2844": [
     "Die Sitzung dieses Geräts auf ",

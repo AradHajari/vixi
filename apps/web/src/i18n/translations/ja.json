@@ -4211,12 +4211,6 @@
     ],
     " のトンネルに接続できませんでした"
   ],
-  "bb54c41bcdcd711b": [
-    [
-      "host"
-    ],
-    " で [設定] > [共有とアクセス] を確認するか、`t3 connect status` を実行してください。"
-  ],
   "d2b496b544cfbc39": "このデバイスをインターネットに接続してください。Vixi は自動的に再接続します。",
   "13affb9ea2744020": "しばらくお待ちください。Vixi は自動的に再試行します。",
   "2004f5bddfd3d1e4": "待機が続く場合は、このデバイスで Vixi を再読み込みまたは再起動してください。",
@@ -4236,16 +4230,16 @@
     ],
     " に接続済みのデバイスで [設定] > [共有とアクセス] を開き、このデバイスを承認してください。"
   ],
-  "f3e316ff9ac84c8f": [
-    "または ",
-    [
-      "host"
-    ],
-    " で `t3 auth connect-device approve ",
+  "a1d37f00fd9ba74e": [
+    "Or run `vixi auth connect-device approve ",
     [
       "code"
     ],
-    "` を実行してください。"
+    "` on ",
+    [
+      "host"
+    ],
+    "."
   ],
   "2479ee9f7b81b7ac": [
     [
@@ -11806,15 +11800,16 @@
     ],
     "` を実行してから、いつものオプションで t3 を再起動してください。"
   ],
-  "966bdcf0e0beaf09": [
+  "0d461d86a27610b4": [
+    "Stop t3 on ",
     [
       "serverLabel"
     ],
-    " で t3 を停止してから、同じサブコマンドとオプションで `",
+    ", then relaunch with `",
     [
       "command"
     ],
-    "` を使って再起動してください。インストール済みの t3 コマンドは更新されません。"
+    "` using the same subcommand and options. This does not update an installed vixi command."
   ],
   "bb3c0629dd10fa7b": "更新コマンドをコピーできませんでした",
   "3c9fbcb3905e4cb4": [
@@ -14021,8 +14016,8 @@
   "1b97c33e42a717f1": "下書きの環境を利用できないため、文字起こしを整形できません。",
   "1db011556ef33d67": "元の文字起こしを追加しました。",
   "6efe47ed9a984825": "文字起こしの整形に失敗しました",
-  "148bdf408bc16284": "t3 コマンドを利用できません。",
-  "1fd1fd941607f813": "t3 コマンドの状態を読み込めませんでした。",
+  "803419aa2fdf138b": "The vixi command is unavailable.",
+  "fe9226378ae4711b": "Failed to load the vixi command state.",
   "9b0bc9933df21dd0": "デスクトップのネットワークアクセスを利用できません。",
   "cd762e21e23327b2": "デスクトップサーバーの公開状態を読み込めませんでした。",
   "fdc822182cb2f080": "公開されているデスクトップのエンドポイントを読み込めませんでした。",
@@ -14194,15 +14189,15 @@
   ],
   "c54cc9c75db9dc58": "自分で開始したばかりのサインインだけを承認してください。",
   "e9f4b93c4ec30453": "サインインコード",
-  "bebb7e58b41c5bd7": [
-    "[他のアプリで Vixi を使用 (MCP)]、[設定] → [共有とアクセス]、またはこのマシンで",
+  "3f66f070e312ef7c": [
+    "Get one from Use Vixi in another app (MCP), Settings → Sharing & access, or",
     " ",
     {
       "t": "code",
       "i": 1,
-      "c": "t3 auth pairing create"
+      "c": "vixi auth pairing create"
     },
-    " を実行して取得します。"
+    " on this machine."
   ],
   "49e3cf16b3ac3e5f": "アクセス",
   "9699d255b374e215": "許可する操作",
@@ -18476,7 +18471,7 @@
   "c246e33dafd359cc": "追加",
   "6e9c8c936d00accd": "承認リクエスト",
   "574d77de110f6229": "この接続リンクは不完全です",
-  "44a4ac4b96c80f53": "リンクに承認リクエストがありません。ターミナルで `t3 connect` を再実行し、新しく表示された URL を開いてください。",
+  "65de4f8f859d9020": "The link is missing its authorization request. Re-run `vixi connect` in your terminal and open the freshly printed URL.",
   "07f8d431b51259fc": "ブラウザーでの承認",
   "4875506ed308b0d1": "ターミナルを接続しています",
   "c8f32f1b1ca4e6e0": "CLI 用の Vixi Connect を承認するためにリダイレクトしています…",
@@ -23564,11 +23559,12 @@
   ],
   "92d06a062c5b5236": "環境を追加",
   "57523972fdd8efe5": "このマシンを別のアドレス (Tailscale の名前など) でもう一度ペアリングします。2 台目のマシンとして追加されるのではなく、既存のルートに加わります。",
-  "063bcb497a48e505": [
+  "8ba6971ca59d8715": [
+    "Create a pairing code on ",
     [
       "environment"
     ],
-    " の設定 → 共有とアクセス、または `t3 auth pairing create` でペアリングコードを作成し、ここに入力してください。"
+    ", in its Settings → Sharing & access or with `vixi auth pairing create`, and enter it here."
   ],
   "b8202934a70c3f04": "このクライアントに別の環境をペアリングします。",
   "6376c778fad07067": "バックエンドのホストとペアリングコードを入力してください。",
@@ -24247,12 +24243,12 @@
     ],
     " にある別の t3 が先に実行されます。Vixi の t3 を使うには、それを削除してください。"
   ],
-  "e92851868977a422": [
-    "WSL (",
+  "6fbdfd30b55bfa2a": [
+    "Run Vixi's CLI as `vixi` from any terminal in WSL (",
     [
       "distro"
     ],
-    ") のどのターミナルからでも、Vixi の CLI を `t3` として実行できるようにします。"
+    ")."
   ],
   "985671631c3dd1db": [
     "WSL (",
@@ -24265,18 +24261,18 @@
     ],
     " にインストールしました。使うには新しい WSL ターミナルを開いてください。"
   ],
-  "b5de56eab5cea1d8": [
-    "WSL (",
+  "c8019347661967c4": [
+    "Installed in WSL (",
     [
       "distro"
     ],
-    ") の ",
+    ") at ",
     [
       "path"
     ],
-    " にインストールしましたが、まだ PATH に含まれていません。`t3` を実行するには、そのフォルダーを PATH に追加してください。"
+    ", which is not on your PATH yet. Add its folder to your PATH to run `vixi`."
   ],
-  "fb8f52e1e421361a": "Vixi の CLI を、どのターミナルからでも `t3` として実行できるようにします。",
+  "c89165f5e0ae9701": "Run Vixi's CLI as `vixi` from any terminal.",
   "497204e7b2dfae2d": [
     [
       "path"
@@ -24299,14 +24295,15 @@
     ],
     " にインストールしましたが、まだ PATH に含まれていません。"
   ],
-  "06d1d1d6663b2bf2": [
+  "e2dd287445284147": [
+    "Installed at ",
     [
       "path"
     ],
-    " にインストールしましたが、まだ PATH に含まれていません。`t3` を実行するには、そのフォルダーを PATH に追加してください。"
+    ", which is not on your PATH yet. Add its folder to your PATH to run `vixi`."
   ],
-  "9fcba6ab75be131d": "削除",
-  "5a7141d30e272792": "インストール",
+  "928897e7104fdc8d": "Remove",
+  "915651bd6390723c": "Install",
   "73076e4b1abe7154": "OpenRouter のモデル",
   "3dd684fce2f7fd48": "文字起こしモデルを検索",
   "d6a83a50104ff552": "この変更を保存できませんでした。接続を確認して、もう一度お試しください。",
@@ -26513,7 +26510,7 @@
     ],
     " にフルアクセスでリンクしているため、ペアリングコードを取得します。コードの貼り付けは不要です。"
   ],
-  "d7417ba9f3a49bf5": "リンク先の「共有とアクセス」、または t3 pair から",
+  "567ef6d2e451ee79": "From Sharing & access there, or vixi pair",
   "6cb06b0b48367329": [
     [
       "target"
@@ -27959,8 +27956,8 @@
   "217b8df0fc8e3f8c": "MCP の URL をコピーする際にクリップボード API を利用できませんでした。",
   "1cd9f4b9279781b9": "MCP の URL をクリップボードにコピーできませんでした。",
   "874677ba5dd6e121": "MCP URL をコピーしました",
-  "1c2db511899e1153": [
-    "エージェントに追加してください。例: claude mcp add --transport http t3 ",
+  "defbbb8fda325a6f": [
+    "Add it to an agent, e.g. claude mcp add --transport http vixi ",
     [
       "url"
     ]
@@ -28073,8 +28070,8 @@
   "28d01b6a5e7ba889": "Vixi Connect はオンですが、他のデバイスからこの環境に到達できません。",
   "bdfec793e25aead4": "Vixi Connect はオンです。到達可能性はまだ確認されていません。",
   "58d6f58efec95b10": "Vixi Connect が同期していません。この環境はエージェントのアクティビティを公開するためだけにリンクされているため、他のデバイスは接続できません。修復するには Vixi Connect をオンにしてください。",
-  "e01346f9b425b5bb": "この環境は Vixi Connect から削除されました。再度リンクするには、ホストで `t3 connect link` を実行してください。",
-  "8bb4198539222765": "ホストで `t3 connect link` を実行してから、そこで Vixi を再起動してください。",
+  "ede6f39b92c27bb1": "This environment was removed from Vixi Connect. Run `vixi connect link` on the host to link it again.",
+  "bf10f07dabf144b1": "Run `vixi connect link` on the host, then restart Vixi there.",
   "6e2e0ba1e1976ebf": "モバイルの通知とライブアクティビティにアクティビティを送信するには、サインインしてください。",
   "c3b1627938313b11": "Vixi Connect を使わずに、モバイルの通知とライブアクティビティにアクティビティを送信します。",
   "d7034d415686736e": "エージェントのアクティビティをモバイルクライアントに公開",
@@ -31795,7 +31792,7 @@
   "87826b0c9c56666e": "非表示 ツール呼び出し コマンド 編集 検索 作業ログ アクティビティ 静か チャット zen 最終回答のみ tool calls",
   "c5fe746ec731243f": "アクセシビリティ a11y スクリーンリーダー NVDA JAWS VoiceOver Orca ナレーター 音声 読み上げ メッセージ アクティビティ ステップ accessibility",
   "6a6e92b79568d715": "アクセシビリティ a11y スクリーンリーダー NVDA JAWS VoiceOver Orca ナレーター ウィンドウタイトル タブタイトル Alt+Tab タスクバー スレッド ステータス 順序 作業中 承認 accessibility",
-  "88a0f175a2ee5030": "ベータ 共有 ゲスト 招待 リンク チームメイト 閲覧 Vixi Connect トンネル beta share guest",
+  "95529d0b8aac39f5": "beta share guest invite link teammate watch vixi connect tunnel",
   "250a9fc4b7e8bbda": "ベータ ワークフロー 永続 実行 自動化 ステップ スケジュール webhook フォルダー beta workflow",
   "ad9c3407cab83d7a": "ワークフロー 履歴 保持 削除 古い スキップ 実行 webhook workflow history retention skipped runs",
   "ab8f35e31aabf233": "ベータ 圧縮 コンテキスト コンテキストウィンドウ 要約 停止 compact Codex Claude Pi OpenCode",
@@ -31861,7 +31858,7 @@
   "d503b7b5c884e329": "生成 スレッドタイトル プロンプト カスタム スタイル 命名 名前の変更 再生成 titles",
   "4a586e2689f2d497": "情報 更新を確認 アップデート ダウンロード インストール アップグレード リリース update",
   "44d8a71d6a8af6ff": "リリース チャンネル stable latest nightly プレリリース channel",
-  "57e546f4a6e5972e": "t3 コマンド",
+  "809cd0680862d800": "vixi command",
   "53950e7deed2d40e": "CLI ターミナル シェル パス インストール コマンドライン cli",
   "91b2507cf21becbe": "モバイルアプリ",
   "9fd00997254ee3c0": "スマートフォン タブレット iPhone iPad iOS Android App Store Google Play QR mobile",
@@ -31933,15 +31930,15 @@
   "8e35418e7d8df684": "マネージドトンネル クラウド 他のデバイス リモート トンネル 上限 T3 Chat tunnel",
   "cbd886a9eb4918dc": "MCP URL",
   "7d0153532b939385": "外部 エージェント chatgpt claude codex ホスト型 ボット oauth サーバー アドレス コピー",
-  "837fdf5088c8882a": "Vixi Connect デバイス 承認 拒否 信頼 取り消し ペアリングコード セキュリティ アカウント devices",
+  "1d29decf513d7b4f": "vixi connect devices approve deny trust revoke pairing code security account",
   "8ff171e5aaff7018": "オフライン中の Webhook を保持",
-  "60669bf712200346": "Webhook オートメーション オフライン キュー メールボックス Vixi Connect webhook",
+  "2785182e2eb9f9f3": "webhook automations offline queue mailbox vixi connect",
   "2871d7ead7da3488": "モバイル プッシュ通知 ライブアクティビティ クラウド トンネル push",
   "918229b38ab2c831": "プレビュートンネル",
   "f3ad6fb1c4a347e5": "localhost ループバック ポートフォワーディング このデバイスで開く ブラウザ タブ ストリーミング セキュリティ port forwarding",
   "c9830652a255727f": "接続 サーバー バックエンド ローカル リモート アクセス 管理者 権限 スコープ ペアリングリンク QR コード 認可済みクライアント セッション 取り消し エンドポイント connections",
   "7a08bf5ecf7df3eb": "リンク ピア 別のマシン VPS エージェント そこで作業 引き継ぎ ペアリングコード link machine",
-  "e20f0878193be8ee": "追加 ペアリング バックエンド ホスト コード SSH 構成 エージェント トンネル 保存済み Vixi Connect add pair",
+  "54e8ea1b69d5260c": "add pair backend host code ssh config agent tunnel saved vixi connect",
   "4bfcc5874edbfbc4": "負荷分散",
   "71d313d6073a3f20": "自動 マシン 環境 リソース CPU メモリ 容量 優先 重み 共有 プロジェクト automatic machine",
   "27c0cd860622936f": "プルリクエストの共有",
@@ -34430,8 +34427,8 @@
   "8b883c038d6b98a6": "マシンを拒否できませんでした",
   "d87189f4efe88d9a": "しばらくしてからもう一度お試しください。",
   "cd54512f1e4f9f95": "参加を待っているマシン",
-  "84942c9892c7ea3c": [
-    "申告: ",
+  "0a2d5985082b567b": [
+    "Reported: ",
     {
       "i": 1,
       "v": "v"
@@ -34441,7 +34438,7 @@
       "i": 2,
       "v": "v"
     },
-    "、Vixi ",
+    ", Vixi ",
     {
       "i": 3,
       "v": "v"
@@ -34550,6 +34547,13 @@
       "host"
     ],
     " の Vixi が応答しませんでした"
+  ],
+  "4e4aa0b74c1becda": [
+    "On ",
+    [
+      "host"
+    ],
+    ", check Settings > Sharing & access or run `vixi connect status`."
   ],
   "296de0abdaad2844": [
     "このデバイスの ",

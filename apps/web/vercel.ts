@@ -1,9 +1,9 @@
 import { matchers, routes, type Transform, type VercelConfig } from "@vercel/config/v1";
 
-const ROUTER_HOST = "app.tavix.dev";
+const ROUTER_HOST = "web.tavix.dev";
 const HOSTED_WEB_CHANNEL_COOKIE = "vixi_web_channel";
-const LATEST_ORIGIN = "https://latest.app.tavix.dev";
-const NIGHTLY_ORIGIN = "https://nightly.app.tavix.dev";
+const LATEST_ORIGIN = "https://latest.web.tavix.dev";
+const NIGHTLY_ORIGIN = "https://nightly.web.tavix.dev";
 const CLEAN_CHANNEL_QUERY_TRANSFORMS = [
   {
     type: "request.query",

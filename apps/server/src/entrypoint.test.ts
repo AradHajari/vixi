@@ -102,7 +102,7 @@ describe("isEntrypoint", () => {
   });
 });
 
-describe("t3 CLI", () => {
+describe("vixi CLI", () => {
   it("reports an unexpected failure on stderr, so --json stdout stays empty", () => {
     const dir = makeTempDir();
     try {

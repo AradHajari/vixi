@@ -107,13 +107,13 @@
   "9691d5635e513749": "本次启动 Vixi 将使用 Windows 后端，并在下次启动应用时重试 WSL。",
   "1d2cdba7f33a334f": "WSL 后端无法启动",
   "9b06ae191da5fbcf": "正在回退到 Windows 后端，以便打开 Vixi。修复 WSL 发行版后，请在“设置 > 共享与访问”中重新启用 WSL 后端。",
-  "482327ebabce71ed": "另一个 Vixi 服务器（例如后台服务）正在使用此数据目录，或此目录已配置旧版后台服务。请停止该服务器，或尝试 `t3 update`。如果旧版启动器无法更新，请运行 `t3 service uninstall`，并可使用当前 CLI 运行 `t3 service install` 重新安装。如果 `t3` 缺失或过旧，请使用 `npx t3@latest`，并在每条命令中通过 `--base-dir` 指定该服务的 T3 主目录。然后重新打开 Vixi。你也可以设置单独的 T3CODE_HOME，并与正在运行的服务器配对。",
-  "dcdf9050633cdadd": [
-    "另一个 Vixi 服务器（例如后台服务）正在使用此数据目录，或此目录已配置旧版后台服务。请停止该服务器，或尝试 `t3 update`。如果旧版启动器无法更新，请运行 `t3 service uninstall`，并可使用当前 CLI 运行 `t3 service install` 重新安装。如果 `t3` 缺失或过旧，请使用 `npx t3@latest`，并在每条命令中传入 `",
+  "7ce830c6cb6cacb0": "Another Vixi server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `vixi update`. If the older launcher cannot update, run `vixi service uninstall` and optionally reinstall with `vixi service install` from a current CLI. Use `vixi` if `vixi` is missing or outdated, and pass `--base-dir` with the service's T3 home to each command. Then reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server.",
+  "a79593ac67e6a884": [
+    "Another Vixi server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `vixi update`. If the older launcher cannot update, run `vixi service uninstall` and optionally reinstall with `vixi service install` from a current CLI. Use `vixi` if `vixi` is missing or outdated, and pass `",
     [
       "flag"
     ],
-    "`。然后重新打开 Vixi。你也可以设置单独的 T3CODE_HOME，并与正在运行的服务器配对。"
+    "` to each command. Then reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
   "269febb8518cca01": [
     "Vixi 后台服务正在使用此 T3 主目录（PID ",
@@ -149,31 +149,31 @@
     ],
     "` 停止它，然后重新打开 Vixi。你也可以设置单独的 T3CODE_HOME 并与正在运行的服务器配对。"
   ],
-  "e644468246365c6e": [
-    "另一个 Vixi 服务器（例如 `t3 serve`，或通过 SSH 启动的服务器）正在使用此 T3 主目录（PID ",
+  "657bd7f062a718e4": [
+    "Another Vixi server (for example `vixi serve`, or one started over SSH) is using this T3 home (PID ",
     [
       "pid"
     ],
-    "，端口 ",
+    ", port ",
     [
       "port"
     ],
-    "，版本 ",
+    ", version ",
     [
       "version"
     ],
-    "）。如果是另一台机器上的 Vixi 应用通过 SSH 启动了它，该应用会重新启动它：请在那里移除或断开该 SSH 环境，或退出该应用。然后停止该服务器，并重新打开 Vixi。你也可以设置单独的 T3CODE_HOME 并与正在运行的服务器配对。"
+    "). If a Vixi app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "d4bc008aba16e591": [
-    "另一个 Vixi 服务器（例如 `t3 serve`，或通过 SSH 启动的服务器）正在使用此 T3 主目录（PID ",
+  "61f5b0fedb48097a": [
+    "Another Vixi server (for example `vixi serve`, or one started over SSH) is using this T3 home (PID ",
     [
       "pid"
     ],
-    "，端口 ",
+    ", port ",
     [
       "port"
     ],
-    "）。如果是另一台机器上的 Vixi 应用通过 SSH 启动了它，该应用会重新启动它：请在那里移除或断开该 SSH 环境，或退出该应用。然后停止该服务器，并重新打开 Vixi。你也可以设置单独的 T3CODE_HOME 并与正在运行的服务器配对。"
+    "). If a Vixi app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
   "8d0e24a49eef1cd1": "请检查开发服务器，然后重试。",
   "84da4a267b180590": "将 Web 应用构建到此文件夹。出现 index.html 后窗口会重新加载。",

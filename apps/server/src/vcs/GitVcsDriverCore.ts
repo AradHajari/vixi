@@ -1771,7 +1771,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
           });
         // cmd wrappers truncate multiline commits; leave git.cmd handling to Node lookup.
         const executable = resolved.shell ? "git" : resolved.command;
-        // Git would otherwise inherit the server's own score, which `t3 service protect` lowers.
+        // Git would otherwise inherit the server's own score, which `vixi service protect` lowers.
         const [spawnCommand, spawnCommandArgs] =
           input.raisesOomScore && hostPlatform === "linux"
             ? [

@@ -354,9 +354,9 @@ export const DesktopCliCommandStateSchema = Schema.Struct({
   installedPath: Schema.NullOr(Schema.String),
   onPath: Schema.Boolean,
   shadowedBy: Schema.optionalKey(Schema.String),
-  /** For an installed `t3` that is off PATH: the shell startup file that adds it, and whether it has. */
+  /** For an installed `vixi` that is off PATH: the shell startup file that adds it, and whether it has. */
   pathSetup: Schema.optionalKey(Schema.Struct({ file: Schema.String, added: Schema.Boolean })),
-  /** The app's bundled `t3` launcher, which runs without Node or a PATH entry. */
+  /** The app's bundled `vixi` launcher, which runs without Node or a PATH entry. */
   launcherPath: Schema.NullOr(Schema.String),
   /** In WSL-only mode the command is installed in this distro, where the app's server runs. */
   wslDistro: Schema.optionalKey(Schema.String),

@@ -103,7 +103,6 @@ function spawn(args, env, log) {
   const handle = {
     kill: (s) => {
       try {
-        // oxlint-disable-next-line typescript/no-unsafe-unary-minus -- a negative pid signals the whole process group; a child that never spawned has no pid, and the catch swallows that kill failing
         process.kill(-child.pid, s);
       } catch {}
     },
@@ -303,7 +302,7 @@ export async function openBrowser({ width = 1440, height = 720, args = [] } = {}
 }
 
 /**
- * Writes link rows straight into a stopped server's database, as if `t3 environment link` had
+ * Writes link rows straight into a stopped server's database, as if `vixi environment link` had
  * made them. The server must have started once (migrations). The map probes each row's URLs
  * live: a row is "reachable" only while something there answers as that environment.
  * Rows: { environmentId, label, urls, access = "full-access", lastError = null }.

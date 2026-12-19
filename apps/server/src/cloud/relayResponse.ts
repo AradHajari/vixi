@@ -71,7 +71,7 @@ function recoveryHint(error: RelayProtectedError): string {
     case "RelayEnvironmentLinkLimitExceededError":
       return "Unlink an unused environment in Vixi Connect, then restart Vixi on this machine.";
     case "RelayAuthInvalidError":
-      return "Run `t3 connect login` to check this machine's authorization. If the stored credential was revoked, sign out with `t3 connect logout`, then run `t3 connect` again. Restart Vixi after signing in.";
+      return "Run `vixi connect login` to check this machine's authorization. If the stored credential was revoked, sign out with `vixi connect logout`, then run `vixi connect` again. Restart Vixi after signing in.";
     case "RelayEnvironmentLinkProofInvalidError":
       if (error.reason === "environment_key_mismatch") {
         return "Vixi Connect already has this environment linked with a different key. Unlink it in Vixi Connect, then restart Vixi on this machine.";

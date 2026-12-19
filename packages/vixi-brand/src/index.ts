@@ -10,7 +10,7 @@ export const VIXI_BRAND = {
   dataDirName: ".vixi",
   domain: "tavix.dev",
   siteUrl: "https://tavix.dev",
-  appUrl: "https://app.tavix.dev",
+  appUrl: "https://web.tavix.dev",
   modelsUrl: "https://models.tavix.dev",
   relayUrl: "https://relay.tavix.dev",
   downloadUrl: "https://tavix.dev/download",

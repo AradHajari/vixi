@@ -20,7 +20,7 @@ const FAILURE_TITLES = {
   addToPath: msg("Could not add t3 to PATH"),
 } as const;
 
-/** The desktop `t3` command's state, and its actions with a toast on failure. */
+/** The desktop `vixi` command's state, and its actions with a toast on failure. */
 export function useDesktopCliCommand() {
   const m = useMessages();
   const bridge = getDesktopCliCommandBridge();
@@ -68,17 +68,17 @@ export function CliCommandSettingsRow() {
     : state.wslDistro !== undefined
       ? !installed
         ? resolve(
-            msg`Run Vixi's CLI as \`t3\` from any terminal in WSL (${{ distro: state.wslDistro }}).`,
+            msg`Run Vixi's CLI as \`vixi\` from any terminal in WSL (${{ distro: state.wslDistro }}).`,
           )
         : state.onPath
           ? resolve(
               msg`Installed in WSL (${{ distro: state.wslDistro }}) at ${{ path: state.installedPath }}. Open a new WSL terminal to use it.`,
             )
           : resolve(
-              msg`Installed in WSL (${{ distro: state.wslDistro }}) at ${{ path: state.installedPath }}, which is not on your PATH yet. Add its folder to your PATH to run \`t3\`.`,
+              msg`Installed in WSL (${{ distro: state.wslDistro }}) at ${{ path: state.installedPath }}, which is not on your PATH yet. Add its folder to your PATH to run \`vixi\`.`,
             )
       : !installed
-        ? resolve(msg("Run Vixi's CLI as `t3` from any terminal."))
+        ? resolve(msg("Run Vixi's CLI as `vixi` from any terminal."))
         : state.onPath
           ? resolve(
               msg`Installed at ${{ path: state.installedPath }}. Open a new terminal to use it.`,
@@ -92,7 +92,7 @@ export function CliCommandSettingsRow() {
                   msg`Installed at ${{ path: state.installedPath }}, which is not on your PATH yet.`,
                 )
               : resolve(
-                  msg`Installed at ${{ path: state.installedPath }}, which is not on your PATH yet. Add its folder to your PATH to run \`t3\`.`,
+                  msg`Installed at ${{ path: state.installedPath }}, which is not on your PATH yet. Add its folder to your PATH to run \`vixi\`.`,
                 );
 
   return (
@@ -113,8 +113,8 @@ export function CliCommandSettingsRow() {
             onClick={() => run(installed ? "uninstall" : "install")}
           >
             {installed
-              ? resolve(msg({ context: "verb, uninstalls the t3 command" })`Remove`)
-              : resolve(msg({ context: "verb, installs the t3 command" })`Install`)}
+              ? resolve(msg({ context: "verb, uninstalls the vixi command" })`Remove`)
+              : resolve(msg({ context: "verb, installs the vixi command" })`Install`)}
           </Button>
         </div>
       }

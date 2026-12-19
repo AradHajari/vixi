@@ -5815,13 +5815,6 @@
       "host"
     ]
   ],
-  "bb54c41bcdcd711b": [
-    "Sur ",
-    [
-      "host"
-    ],
-    ", vérifiez Paramètres > Partage et accès ou exécutez `t3 connect status`."
-  ],
   "d2b496b544cfbc39": "Connectez cet appareil à Internet. Vixi se reconnecte tout seul.",
   "13affb9ea2744020": "Patientez un instant. Vixi réessaie tout seul.",
   "2004f5bddfd3d1e4": "Si l’attente se prolonge, rechargez ou redémarrez Vixi sur cet appareil.",
@@ -5843,12 +5836,12 @@
     ],
     ", ouvrez Paramètres > Partage et accès et approuvez cet appareil."
   ],
-  "f3e316ff9ac84c8f": [
-    "Ou exécutez `t3 auth connect-device approve ",
+  "a1d37f00fd9ba74e": [
+    "Or run `vixi auth connect-device approve ",
     [
       "code"
     ],
-    "` sur ",
+    "` on ",
     [
       "host"
     ],
@@ -13797,16 +13790,16 @@
     ],
     ", puis redémarrez t3 avec vos options habituelles."
   ],
-  "966bdcf0e0beaf09": [
-    "Arrêtez t3 sur ",
+  "0d461d86a27610b4": [
+    "Stop t3 on ",
     [
       "serverLabel"
     ],
-    ", puis relancez-le avec `",
+    ", then relaunch with `",
     [
       "command"
     ],
-    "` en utilisant la même sous-commande et les mêmes options. Cela ne met pas à jour une commande t3 installée."
+    "` using the same subcommand and options. This does not update an installed vixi command."
   ],
   "bb3c0629dd10fa7b": "Impossible de copier la commande de mise à jour",
   "3c9fbcb3905e4cb4": [
@@ -16225,8 +16218,8 @@
   "1b97c33e42a717f1": "L’environnement du brouillon n’est pas disponible pour nettoyer la transcription.",
   "1db011556ef33d67": "La transcription d’origine a été ajoutée.",
   "6efe47ed9a984825": "Échec du nettoyage de la transcription",
-  "148bdf408bc16284": "La commande t3 n’est pas disponible.",
-  "1fd1fd941607f813": "Échec du chargement de l’état de la commande t3.",
+  "803419aa2fdf138b": "The vixi command is unavailable.",
+  "fe9226378ae4711b": "Failed to load the vixi command state.",
   "9b0bc9933df21dd0": "L’accès réseau de l’app desktop n’est pas disponible.",
   "cd762e21e23327b2": "Échec du chargement de l’état d’exposition du serveur desktop.",
   "fdc822182cb2f080": "Échec du chargement des points de terminaison desktop annoncés.",
@@ -16400,15 +16393,15 @@
   ],
   "c54cc9c75db9dc58": "N’approuvez qu’une connexion que vous venez de lancer.",
   "e9f4b93c4ec30453": "Code de connexion",
-  "bebb7e58b41c5bd7": [
-    "Obtenez-en un via Utiliser Vixi dans une autre app (MCP), Paramètres → Partage et accès, ou",
+  "3f66f070e312ef7c": [
+    "Get one from Use Vixi in another app (MCP), Settings → Sharing & access, or",
     " ",
     {
       "t": "code",
       "i": 1,
-      "c": "t3 auth pairing create"
+      "c": "vixi auth pairing create"
     },
-    " sur cette machine."
+    " on this machine."
   ],
   "49e3cf16b3ac3e5f": "Accès",
   "9699d255b374e215": "Ce qu’il peut faire",
@@ -20896,7 +20889,7 @@
   "c246e33dafd359cc": "Ajouter",
   "6e9c8c936d00accd": "Demande d’autorisation",
   "574d77de110f6229": "Ce lien de connexion est incomplet",
-  "44a4ac4b96c80f53": "Il manque la demande d’autorisation dans le lien. Relancez `t3 connect` dans votre terminal et ouvrez l’URL qui vient d’être affichée.",
+  "65de4f8f859d9020": "The link is missing its authorization request. Re-run `vixi connect` in your terminal and open the freshly printed URL.",
   "07f8d431b51259fc": "Autorisation dans le navigateur",
   "4875506ed308b0d1": "Connexion de votre terminal",
   "c8f32f1b1ca4e6e0": "Redirection pour autoriser Vixi Connect pour votre CLI…",
@@ -26404,12 +26397,12 @@
   ],
   "92d06a062c5b5236": "Ajouter un environnement",
   "57523972fdd8efe5": "Appairez à nouveau cette machine via une autre adresse, comme son nom Tailscale. Elle rejoint les routes existantes au lieu d’ajouter une deuxième machine.",
-  "063bcb497a48e505": [
-    "Créez un code d’appairage sur ",
+  "8ba6971ca59d8715": [
+    "Create a pairing code on ",
     [
       "environment"
     ],
-    ", dans ses Paramètres → Partage et accès ou avec `t3 auth pairing create`, puis saisissez-le ici."
+    ", in its Settings → Sharing & access or with `vixi auth pairing create`, and enter it here."
   ],
   "b8202934a70c3f04": "Appairez un autre environnement à ce client.",
   "6376c778fad07067": "Saisissez un hôte de backend et un code d’appairage.",
@@ -27137,8 +27130,8 @@
     ],
     " passe en premier dans un nouveau terminal. Supprimez-le pour utiliser celui de Vixi."
   ],
-  "e92851868977a422": [
-    "Exécutez la CLI de Vixi sous le nom `t3` depuis n’importe quel terminal dans WSL (",
+  "6fbdfd30b55bfa2a": [
+    "Run Vixi's CLI as `vixi` from any terminal in WSL (",
     [
       "distro"
     ],
@@ -27155,18 +27148,18 @@
     ],
     ". Ouvrez un nouveau terminal WSL pour l’utiliser."
   ],
-  "b5de56eab5cea1d8": [
-    "Installé dans WSL (",
+  "c8019347661967c4": [
+    "Installed in WSL (",
     [
       "distro"
     ],
-    ") dans ",
+    ") at ",
     [
       "path"
     ],
-    ", qui n’est pas encore dans votre PATH. Ajoutez son dossier à votre PATH pour exécuter `t3`."
+    ", which is not on your PATH yet. Add its folder to your PATH to run `vixi`."
   ],
-  "fb8f52e1e421361a": "Exécutez la CLI de Vixi sous le nom `t3` depuis n’importe quel terminal.",
+  "c89165f5e0ae9701": "Run Vixi's CLI as `vixi` from any terminal.",
   "497204e7b2dfae2d": [
     "Installé dans ",
     [
@@ -27192,15 +27185,15 @@
     ],
     ", qui n’est pas encore dans votre PATH."
   ],
-  "06d1d1d6663b2bf2": [
-    "Installé dans ",
+  "e2dd287445284147": [
+    "Installed at ",
     [
       "path"
     ],
-    ", qui n’est pas encore dans votre PATH. Ajoutez son dossier à votre PATH pour exécuter `t3`."
+    ", which is not on your PATH yet. Add its folder to your PATH to run `vixi`."
   ],
-  "9fcba6ab75be131d": "Supprimer",
-  "5a7141d30e272792": "Installer",
+  "928897e7104fdc8d": "Remove",
+  "915651bd6390723c": "Install",
   "73076e4b1abe7154": "Modèle OpenRouter",
   "3dd684fce2f7fd48": "Rechercher des modèles de transcription",
   "d6a83a50104ff552": "Impossible d’enregistrer cette modification. Vérifiez votre connexion et réessayez.",
@@ -29556,7 +29549,7 @@
     ],
     " en accès complet et récupère donc le code d’appairage. Aucun code à coller."
   ],
-  "d7417ba9f3a49bf5": "Depuis Partage et accès sur cette machine, ou t3 pair",
+  "567ef6d2e451ee79": "From Sharing & access there, or vixi pair",
   "6cb06b0b48367329": [
     "Associer aussi ",
     [
@@ -31082,8 +31075,8 @@
   "217b8df0fc8e3f8c": "L’API Presse-papiers n’est pas disponible pour copier l’URL MCP.",
   "1cd9f4b9279781b9": "Impossible de copier l’URL MCP dans le presse-papiers.",
   "874677ba5dd6e121": "URL MCP copiée",
-  "1c2db511899e1153": [
-    "Ajoutez-la à un agent, par ex. claude mcp add --transport http t3 ",
+  "defbbb8fda325a6f": [
+    "Add it to an agent, e.g. claude mcp add --transport http vixi ",
     [
       "url"
     ]
@@ -31202,8 +31195,8 @@
   "28d01b6a5e7ba889": "Vixi Connect est activé, mais les autres appareils ne peuvent pas joindre cet environnement.",
   "bdfec793e25aead4": "Vixi Connect est activé. L’accessibilité n’a pas encore été vérifiée.",
   "58d6f58efec95b10": "Vixi Connect est désynchronisé. Cet environnement est associé uniquement pour publier l’activité des agents, les autres appareils ne peuvent donc pas se connecter. Activez Vixi Connect pour le réparer.",
-  "e01346f9b425b5bb": "Cet environnement a été retiré de Vixi Connect. Lancez `t3 connect link` sur l’hôte pour l’associer à nouveau.",
-  "8bb4198539222765": "Lancez `t3 connect link` sur l’hôte, puis redémarrez Vixi sur cette machine.",
+  "ede6f39b92c27bb1": "This environment was removed from Vixi Connect. Run `vixi connect link` on the host to link it again.",
+  "bf10f07dabf144b1": "Run `vixi connect link` on the host, then restart Vixi there.",
   "6e2e0ba1e1976ebf": "Connectez-vous pour envoyer l’activité vers les notifications mobiles et les Live Activities.",
   "c3b1627938313b11": "Envoie l’activité vers les notifications mobiles et les Live Activities sans Vixi Connect.",
   "d7034d415686736e": "Publier l’activité des agents sur les clients mobiles",
@@ -35059,7 +35052,7 @@
   "87826b0c9c56666e": "masquer appels d’outils commandes modifications recherches journal de travail activité discussion silencieuse zen réponses finales uniquement",
   "c5fe746ec731243f": "accessibilité a11y lecteur d’écran nvda jaws voiceover orca narrateur synthèse vocale annoncer lire à voix haute messages activité étapes",
   "6a6e92b79568d715": "accessibilité a11y lecteur d’écran nvda jaws voiceover orca narrateur titre de fenêtre titre d’onglet alt tab barre des tâches statut du fil ordre en cours approbation",
-  "88a0f175a2ee5030": "bêta partager invité invitation lien coéquipier regarder t3 connect tunnel",
+  "95529d0b8aac39f5": "beta share guest invite link teammate watch vixi connect tunnel",
   "250a9fc4b7e8bbda": "bêta workflow exécutions durables automatisation étapes planification webhook dossier",
   "ad9c3407cab83d7a": "workflow historique rétention supprimer anciennes exécutions ignorées webhook history retention skipped runs",
   "ab8f35e31aabf233": "bêta compacter compactage contexte fenêtre de contexte résumer pause codex claude pi opencode",
@@ -35125,7 +35118,7 @@
   "d503b7b5c884e329": "titres de fils générés prompt style personnalisé nommage renommer régénérer",
   "4a586e2689f2d497": "à propos rechercher des mises à jour télécharger installer mettre à niveau version",
   "44d8a71d6a8af6ff": "canal de publication stable latest nightly préversion",
-  "57e546f4a6e5972e": "Commande t3",
+  "809cd0680862d800": "vixi command",
   "53950e7deed2d40e": "cli terminal shell chemin installer ligne de commande",
   "91b2507cf21becbe": "App mobile",
   "9fd00997254ee3c0": "téléphone tablette iPhone iPad iOS Android App Store Google Play QR",
@@ -35197,15 +35190,15 @@
   "8e35418e7d8df684": "tunnel géré cloud autres appareils tunnels distants limite t3 chat",
   "cbd886a9eb4918dc": "URL MCP",
   "7d0153532b939385": "agents externes chatgpt claude codex hébergé bot oauth serveur adresse copier",
-  "837fdf5088c8882a": "t3 connect appareils approuver refuser confiance révoquer code d’appairage sécurité compte",
+  "1d29decf513d7b4f": "vixi connect devices approve deny trust revoke pairing code security account",
   "8ff171e5aaff7018": "Conserver les webhooks hors ligne",
-  "60669bf712200346": "webhook automatisations file d’attente hors ligne boîte aux lettres t3 connect",
+  "2785182e2eb9f9f3": "webhook automations offline queue mailbox vixi connect",
   "2871d7ead7da3488": "mobile notifications push live activities tunnel cloud",
   "918229b38ab2c831": "Tunnel d’aperçu",
   "f3ad6fb1c4a347e5": "localhost loopback redirection de ports ouvrir sur cet appareil onglets navigateur diffusion sécurité port forwarding",
   "c9830652a255727f": "connexions serveur backend local accès distant autorisations administratives portée liens d’appairage code qr clients autorisés sessions révoquer point de terminaison",
   "7a08bf5ecf7df3eb": "associer pair autre machine vps agents y travaillent transfert code d’appairage",
-  "e20f0878193be8ee": "ajouter appairer backend hôte code ssh config agent tunnel enregistré t3 connect",
+  "54e8ea1b69d5260c": "add pair backend host code ssh config agent tunnel saved vixi connect",
   "4bfcc5874edbfbc4": "Répartition de charge",
   "71d313d6073a3f20": "automatique machine environnement ressources cpu mémoire capacité préférence poids projets partagés",
   "27c0cd860622936f": "Partage des pull requests",
@@ -38020,8 +38013,8 @@
   "8b883c038d6b98a6": "Impossible de refuser la machine",
   "d87189f4efe88d9a": "Réessayez dans un instant.",
   "cd54512f1e4f9f95": "Machines en attente d'ajout",
-  "84942c9892c7ea3c": [
-    "Indiqué : ",
+  "0a2d5985082b567b": [
+    "Reported: ",
     {
       "i": 1,
       "v": "v"
@@ -38143,6 +38136,13 @@
       "host"
     ],
     " n’a pas répondu"
+  ],
+  "4e4aa0b74c1becda": [
+    "On ",
+    [
+      "host"
+    ],
+    ", check Settings > Sharing & access or run `vixi connect status`."
   ],
   "296de0abdaad2844": [
     "La session de cet appareil sur ",

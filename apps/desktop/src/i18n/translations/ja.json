@@ -104,13 +104,13 @@
   "9691d5635e513749": "今回の起動では Windows バックエンドを使用し、次回アプリの起動時に WSL を再試行します。",
   "1d2cdba7f33a334f": "WSL バックエンドを起動できませんでした",
   "9b06ae191da5fbcf": "Vixi を開けるように Windows バックエンドに切り替えます。WSL ディストリビューションを修正したら、設定 > 共有とアクセスで WSL バックエンドを再度有効にしてください。",
-  "482327ebabce71ed": "バックグラウンドサービスなどの別の Vixi サーバーがこのデータディレクトリを使用しているか、古いバックグラウンドサービスがこのディレクトリ用に設定されています。そのサーバーを停止するか、`t3 update` を試してください。古いランチャーが更新できない場合は、`t3 service uninstall` を実行し、必要に応じて最新の CLI から `t3 service install` で再インストールしてください。`t3` がない、または古い場合は `npx t3@latest` を使い、各コマンドにサービスの T3 ホームを指定した `--base-dir` を渡してください。その後、Vixi を開き直してください。別の T3CODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。",
-  "dcdf9050633cdadd": [
-    "バックグラウンドサービスなどの別の Vixi サーバーがこのデータディレクトリを使用しているか、古いバックグラウンドサービスがこのディレクトリ用に設定されています。そのサーバーを停止するか、`t3 update` を試してください。古いランチャーが更新できない場合は、`t3 service uninstall` を実行し、必要に応じて最新の CLI から `t3 service install` で再インストールしてください。`t3` がない、または古い場合は `npx t3@latest` を使い、各コマンドに `",
+  "7ce830c6cb6cacb0": "Another Vixi server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `vixi update`. If the older launcher cannot update, run `vixi service uninstall` and optionally reinstall with `vixi service install` from a current CLI. Use `vixi` if `vixi` is missing or outdated, and pass `--base-dir` with the service's T3 home to each command. Then reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server.",
+  "a79593ac67e6a884": [
+    "Another Vixi server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `vixi update`. If the older launcher cannot update, run `vixi service uninstall` and optionally reinstall with `vixi service install` from a current CLI. Use `vixi` if `vixi` is missing or outdated, and pass `",
     [
       "flag"
     ],
-    "` を渡してください。その後、Vixi を開き直してください。別の T3CODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。"
+    "` to each command. Then reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
   "269febb8518cca01": [
     "Vixi のバックグラウンドサービスがこの T3 ホームを使用しています (PID ",
@@ -146,31 +146,31 @@
     ],
     "` で停止し、Vixi を開き直してください。別の T3CODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。"
   ],
-  "e644468246365c6e": [
-    "別の Vixi サーバー (`t3 serve` や SSH 経由で起動したものなど) がこの T3 ホームを使用しています (PID ",
+  "657bd7f062a718e4": [
+    "Another Vixi server (for example `vixi serve`, or one started over SSH) is using this T3 home (PID ",
     [
       "pid"
     ],
-    "、ポート ",
+    ", port ",
     [
       "port"
     ],
-    "、バージョン ",
+    ", version ",
     [
       "version"
     ],
-    ")。別のマシンの Vixi アプリが SSH 経由で起動した場合、そのアプリが再起動します。そのアプリで SSH 環境を削除するか切断するか、アプリを終了してください。その後サーバーを停止し、Vixi を開き直してください。別の T3CODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。"
+    "). If a Vixi app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "d4bc008aba16e591": [
-    "別の Vixi サーバー (`t3 serve` や SSH 経由で起動したものなど) がこの T3 ホームを使用しています (PID ",
+  "61f5b0fedb48097a": [
+    "Another Vixi server (for example `vixi serve`, or one started over SSH) is using this T3 home (PID ",
     [
       "pid"
     ],
-    "、ポート ",
+    ", port ",
     [
       "port"
     ],
-    ")。別のマシンの Vixi アプリが SSH 経由で起動した場合、そのアプリが再起動します。そのアプリで SSH 環境を削除するか切断するか、アプリを終了してください。その後サーバーを停止し、Vixi を開き直してください。別の T3CODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。"
+    "). If a Vixi app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
   "8d0e24a49eef1cd1": "開発サーバーを確認してから、もう一度お試しください。",
   "84da4a267b180590": "このフォルダーに Web アプリをビルドしてください。index.html が現れるとウィンドウが再読み込みされます。",

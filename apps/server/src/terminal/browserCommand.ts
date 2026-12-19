@@ -9,7 +9,7 @@ import type * as ServerConfig from "../config.ts";
 const quoteShell = (value: string) => `'${value.replaceAll("'", `'"'"'`)}'`;
 
 /**
- * Writes the script integrated terminals get as BROWSER: it runs `t3 browser open` against this
+ * Writes the script integrated terminals get as BROWSER: it runs `vixi browser open` against this
  * server. None on Windows, where a `.cmd` script re-parses the `&` in URLs; on macOS, where tools
  * hand BROWSER to `open -a` as an app name; or when the path has whitespace or quotes, since
  * tools shell-split BROWSER.

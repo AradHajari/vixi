@@ -107,13 +107,13 @@
   "9691d5635e513749": "O Vixi vai usar o backend do Windows nesta execução e tentar o WSL de novo na próxima vez que o app iniciar.",
   "1d2cdba7f33a334f": "O backend do WSL não pôde iniciar",
   "9b06ae191da5fbcf": "Usando o backend do Windows para que o Vixi possa abrir. Reative o backend do WSL em Configurações > Compartilhamento e acesso quando a distro do WSL for corrigida.",
-  "482327ebabce71ed": "Outro servidor do Vixi, como o serviço em segundo plano, está usando este diretório de dados, ou um serviço em segundo plano mais antigo está configurado para ele. Pare esse servidor ou tente `t3 update`. Se o inicializador mais antigo não conseguir atualizar, execute `t3 service uninstall` e, se quiser, reinstale com `t3 service install` a partir de uma CLI atual. Use `npx t3@latest` se o `t3` estiver ausente ou desatualizado e passe `--base-dir` com o T3 home do serviço em cada comando. Depois, reabra o Vixi. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução.",
-  "dcdf9050633cdadd": [
-    "Outro servidor do Vixi, como o serviço em segundo plano, está usando este diretório de dados, ou um serviço em segundo plano mais antigo está configurado para ele. Pare esse servidor ou tente `t3 update`. Se o inicializador mais antigo não conseguir atualizar, execute `t3 service uninstall` e, se quiser, reinstale com `t3 service install` a partir de uma CLI atual. Use `npx t3@latest` se o `t3` estiver ausente ou desatualizado e passe `",
+  "7ce830c6cb6cacb0": "Another Vixi server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `vixi update`. If the older launcher cannot update, run `vixi service uninstall` and optionally reinstall with `vixi service install` from a current CLI. Use `vixi` if `vixi` is missing or outdated, and pass `--base-dir` with the service's T3 home to each command. Then reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server.",
+  "a79593ac67e6a884": [
+    "Another Vixi server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `vixi update`. If the older launcher cannot update, run `vixi service uninstall` and optionally reinstall with `vixi service install` from a current CLI. Use `vixi` if `vixi` is missing or outdated, and pass `",
     [
       "flag"
     ],
-    "` em cada comando. Depois, reabra o Vixi. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução."
+    "` to each command. Then reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
   "269febb8518cca01": [
     "O serviço em segundo plano do Vixi está usando este T3 home (PID ",
@@ -149,31 +149,31 @@
     ],
     "` e reabra o Vixi. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução."
   ],
-  "e644468246365c6e": [
-    "Outro servidor do Vixi (por exemplo, `t3 serve` ou um iniciado por SSH) está usando este T3 home (PID ",
+  "657bd7f062a718e4": [
+    "Another Vixi server (for example `vixi serve`, or one started over SSH) is using this T3 home (PID ",
     [
       "pid"
     ],
-    ", porta ",
+    ", port ",
     [
       "port"
     ],
-    ", versão ",
+    ", version ",
     [
       "version"
     ],
-    "). Se um app do Vixi em outra máquina o iniciou por SSH, esse app o reinicia: remova ou desconecte esse ambiente SSH lá ou feche esse app. Depois, pare o servidor e reabra o Vixi. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução."
+    "). If a Vixi app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "d4bc008aba16e591": [
-    "Outro servidor do Vixi (por exemplo, `t3 serve` ou um iniciado por SSH) está usando este T3 home (PID ",
+  "61f5b0fedb48097a": [
+    "Another Vixi server (for example `vixi serve`, or one started over SSH) is using this T3 home (PID ",
     [
       "pid"
     ],
-    ", porta ",
+    ", port ",
     [
       "port"
     ],
-    "). Se um app do Vixi em outra máquina o iniciou por SSH, esse app o reinicia: remova ou desconecte esse ambiente SSH lá ou feche esse app. Depois, pare o servidor e reabra o Vixi. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução."
+    "). If a Vixi app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
   "8d0e24a49eef1cd1": "Verifique o servidor de desenvolvimento e tente novamente.",
   "84da4a267b180590": "Compile o app web nesta pasta. A janela recarrega quando o index.html aparecer.",

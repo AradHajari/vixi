@@ -13393,13 +13393,6 @@
       "host"
     ]
   ],
-  "bb54c41bcdcd711b": [
-    "Em ",
-    [
-      "host"
-    ],
-    ", verifique Configurações > Compartilhamento e acesso ou execute `t3 connect status`."
-  ],
   "d2b496b544cfbc39": "Conecte este dispositivo à internet. O Vixi se reconecta sozinho.",
   "13affb9ea2744020": "Aguarde um momento. O Vixi tenta novamente sozinho.",
   "2004f5bddfd3d1e4": "Se continuar aguardando, recarregue ou reinicie o Vixi neste dispositivo.",
@@ -13421,12 +13414,12 @@
     ],
     ", abra Configurações > Compartilhamento e acesso e aprove este dispositivo."
   ],
-  "f3e316ff9ac84c8f": [
-    "Ou execute `t3 auth connect-device approve ",
+  "a1d37f00fd9ba74e": [
+    "Or run `vixi auth connect-device approve ",
     [
       "code"
     ],
-    "` em ",
+    "` on ",
     [
       "host"
     ],
@@ -19640,12 +19633,12 @@
       "environment"
     ]
   ],
-  "063bcb497a48e505": [
-    "Crie um código de pareamento em ",
+  "8ba6971ca59d8715": [
+    "Create a pairing code on ",
     [
       "environment"
     ],
-    ", em Configurações → Compartilhamento e acesso ou com `t3 auth pairing create`, e insira-o aqui."
+    ", in its Settings → Sharing & access or with `vixi auth pairing create`, and enter it here."
   ],
   "7faad0b047fe4aa9": "Escanear QR code",
   "5aecefdf7630f733": "Toque para escanear",
@@ -23835,6 +23828,13 @@
       "host"
     ],
     " não respondeu"
+  ],
+  "4e4aa0b74c1becda": [
+    "On ",
+    [
+      "host"
+    ],
+    ", check Settings > Sharing & access or run `vixi connect status`."
   ],
   "296de0abdaad2844": [
     "A sessão deste dispositivo em ",

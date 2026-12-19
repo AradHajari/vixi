@@ -391,7 +391,7 @@ jobs:
         with:
           task-cache-read-token: ${{ secrets.T3_TASK_CACHE_READ_TOKEN }}
 
-      # No Electron setup here: `t3` (apps/server) has no Electron dependency
+      # No Electron setup here: `vixi` (apps/server) has no Electron dependency
       # and none of its tests touch the runtime. Only the non-server `test`
       # job, which covers @t3tools/desktop, needs the download.
       # Cache the pinned browser and skip apt unless shared libraries are missing.
@@ -1005,7 +1005,7 @@ jobs:
           set -euo pipefail
           cd release-assets
           shopt -s nullglob
-          archives=(t3-*.tar.gz t3-*.zip)
+          archives=(vixi-*.tar.gz vixi-*.zip)
           if [[ ${#archives[@]} -eq 0 ]]; then
             echo "No CLI archives were produced." >&2
             exit 1
@@ -1237,7 +1237,7 @@ jobs:
     if: ${{ !failure() && !cancelled() && needs.preflight.result == 'success' && needs.release.result == 'success' && needs.preflight.outputs.release_channel != 'preview' }}
     runs-on: ubuntu-24.04 # blacksmith-8vcpu-ubuntu-2404
     timeout-minutes: 15
-    # npm's trusted publisher for `t3` names this environment, which admits only
+    # npm's trusted publisher for `vixi` names this environment, which admits only
     # main and v* tags.
     environment: production
     permissions:
@@ -1393,7 +1393,7 @@ jobs:
             exit 1
           fi
 
-          router_url="${T3CODE_WEB_ROUTER_URL:-https://app.tavix.dev}"
+          router_url="${T3CODE_WEB_ROUTER_URL:-https://web.tavix.dev}"
           if [[ "${{ needs.preflight.outputs.release_channel }}" == "stable" ]]; then
             channel_name="latest"
           else
@@ -1484,9 +1484,9 @@ jobs:
             exit 1
           fi
 
-          router_url="${T3CODE_WEB_ROUTER_URL:-https://app.tavix.dev}"
-          latest_domain="${T3CODE_WEB_LATEST_DOMAIN:-latest.app.tavix.dev}"
-          nightly_domain="${T3CODE_WEB_NIGHTLY_DOMAIN:-nightly.app.tavix.dev}"
+          router_url="${T3CODE_WEB_ROUTER_URL:-https://web.tavix.dev}"
+          latest_domain="${T3CODE_WEB_LATEST_DOMAIN:-latest.web.tavix.dev}"
+          nightly_domain="${T3CODE_WEB_NIGHTLY_DOMAIN:-nightly.web.tavix.dev}"
           router_domain="${router_url#http://}"
           router_domain="${router_domain#https://}"
           router_domain="${router_domain%%/*}"

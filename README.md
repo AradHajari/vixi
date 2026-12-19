@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://tavix.dev/download"><strong>Download</strong></a> ·
-  <a href="https://app.tavix.dev">Web</a> ·
+  <a href="https://web.tavix.dev">Web</a> ·
   <a href="https://tavix.dev/docs">Docs</a> ·
   <a href="https://github.com/AradHajari/vixi/releases">Releases</a>
 </p>

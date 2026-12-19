@@ -107,13 +107,13 @@
   "9691d5635e513749": "Vixi использует бэкенд Windows при этом запуске и повторит попытку с WSL при следующем запуске приложения.",
   "1d2cdba7f33a334f": "Не удалось запустить бэкенд WSL",
   "9b06ae191da5fbcf": "Переключение на бэкенд Windows, чтобы Vixi мог открыться. Снова включите бэкенд WSL в Настройки > Общий доступ, когда дистрибутив WSL будет исправлен.",
-  "482327ebabce71ed": "Этот каталог данных использует другой сервер Vixi, например фоновая служба, или для него настроена старая фоновая служба. Остановите этот сервер или попробуйте `t3 update`. Если старый лаунчер не может обновиться, выполните `t3 service uninstall` и при необходимости переустановите командой `t3 service install` из актуального CLI. Используйте `npx t3@latest`, если `t3` отсутствует или устарел, и передавайте в каждую команду `--base-dir` с домашним каталогом T3 этой службы. Затем снова откройте Vixi. Также можно задать отдельный T3CODE_HOME и выполнить сопряжение с запущенным сервером.",
-  "dcdf9050633cdadd": [
-    "Этот каталог данных использует другой сервер Vixi, например фоновая служба, или для него настроена старая фоновая служба. Остановите этот сервер или попробуйте `t3 update`. Если старый лаунчер не может обновиться, выполните `t3 service uninstall` и при необходимости переустановите командой `t3 service install` из актуального CLI. Используйте `npx t3@latest`, если `t3` отсутствует или устарел, и передавайте в каждую команду `",
+  "7ce830c6cb6cacb0": "Another Vixi server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `vixi update`. If the older launcher cannot update, run `vixi service uninstall` and optionally reinstall with `vixi service install` from a current CLI. Use `vixi` if `vixi` is missing or outdated, and pass `--base-dir` with the service's T3 home to each command. Then reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server.",
+  "a79593ac67e6a884": [
+    "Another Vixi server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `vixi update`. If the older launcher cannot update, run `vixi service uninstall` and optionally reinstall with `vixi service install` from a current CLI. Use `vixi` if `vixi` is missing or outdated, and pass `",
     [
       "flag"
     ],
-    "`. Затем снова откройте Vixi. Также можно задать отдельный T3CODE_HOME и выполнить сопряжение с запущенным сервером."
+    "` to each command. Then reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
   "269febb8518cca01": [
     "Этот домашний каталог T3 использует фоновая служба Vixi (PID ",
@@ -149,31 +149,31 @@
     ],
     "` и снова откройте Vixi. Также можно задать отдельный T3CODE_HOME и выполнить сопряжение с запущенным сервером."
   ],
-  "e644468246365c6e": [
-    "Этот домашний каталог T3 использует другой сервер Vixi (например, `t3 serve` или запущенный через SSH) (PID ",
+  "657bd7f062a718e4": [
+    "Another Vixi server (for example `vixi serve`, or one started over SSH) is using this T3 home (PID ",
     [
       "pid"
     ],
-    ", порт ",
+    ", port ",
     [
       "port"
     ],
-    ", версия ",
+    ", version ",
     [
       "version"
     ],
-    "). Если его запустило через SSH приложение Vixi на другом компьютере, это приложение перезапустит его: удалите или отключите там это SSH-окружение либо закройте то приложение. Затем остановите сервер и снова откройте Vixi. Также можно задать отдельный T3CODE_HOME и выполнить сопряжение с запущенным сервером."
+    "). If a Vixi app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "d4bc008aba16e591": [
-    "Этот домашний каталог T3 использует другой сервер Vixi (например, `t3 serve` или запущенный через SSH) (PID ",
+  "61f5b0fedb48097a": [
+    "Another Vixi server (for example `vixi serve`, or one started over SSH) is using this T3 home (PID ",
     [
       "pid"
     ],
-    ", порт ",
+    ", port ",
     [
       "port"
     ],
-    "). Если его запустило через SSH приложение Vixi на другом компьютере, это приложение перезапустит его: удалите или отключите там это SSH-окружение либо закройте то приложение. Затем остановите сервер и снова откройте Vixi. Также можно задать отдельный T3CODE_HOME и выполнить сопряжение с запущенным сервером."
+    "). If a Vixi app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
   "8d0e24a49eef1cd1": "Проверьте сервер разработки и повторите попытку.",
   "84da4a267b180590": "Соберите веб-приложение в эту папку. Окно перезагрузится, когда появится index.html.",

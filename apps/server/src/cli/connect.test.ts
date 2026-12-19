@@ -66,7 +66,7 @@ it.effect("does not install the relay client when the user declines the managed 
 );
 
 it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer))(
-  "t3 connect unlink and status",
+  "vixi connect unlink and status",
   (it) => {
     const runConnect = (
       recordedPid: number,

@@ -21,6 +21,11 @@ on:
         description: Desktop platform filter (all, mac, linux, win)
         required: false
         default: "all"
+      publish:
+        description: Publish the GitHub release (off builds the artifacts only)
+        required: false
+        type: boolean
+        default: true
   push:
     tags:
       - "v*"
@@ -94,6 +99,7 @@ jobs:
 
   desktop:
     name: Desktop (${{ matrix.label }})
+    if: needs.meta.outputs.desktop_matrix != '[]'
     runs-on: ${{ matrix.runner }}
     needs: meta
     timeout-minutes: 40
@@ -148,6 +154,85 @@ jobs:
             release/*.deb
             release/latest*.yml
             release/*.blockmap
+          if-no-files-found: error
+
+  cli:
+    name: Server CLI (${{ matrix.key }})
+    runs-on: ${{ matrix.runner }}
+    needs: meta
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { key: linux-x64, runner: ubuntu-24.04, platform: linux, arch: x64 }
+          - { key: linux-arm64, runner: ubuntu-24.04-arm, platform: linux, arch: arm64 }
+          - { key: darwin-arm64, runner: macos-26, platform: mac, arch: arm64 }
+          - { key: win32-x64, runner: windows-latest, platform: win, arch: x64 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+      - uses: pnpm/action-setup@v4
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+      - name: Add workspace binaries to PATH
+        shell: bash
+        run: echo "$GITHUB_WORKSPACE/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Install Linux build prerequisites
+        if: matrix.platform == 'linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq build-essential libsecret-1-dev pkg-config patchelf
+      - name: Build web and server
+        env:
+          APP_VERSION: ${{ needs.meta.outputs.version }}
+          VITE_HOSTED_APP_URL: https://web.tavix.dev
+        run: vp run --filter @t3tools/web --filter t3 build
+      - name: Apply web client branding
+        shell: bash
+        run: node scripts/apply-web-brand-assets.ts production apps/server/dist/client
+      - name: Build resource monitor
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo build --locked --release --manifest-path native/resource-monitor/Cargo.toml
+          name=t3-resource-monitor
+          [[ "${{ matrix.platform }}" == "win" ]] && name="$name.exe"
+          mkdir -p "$RUNNER_TEMP/cli-resource-monitor/${{ matrix.key }}"
+          cp "native/resource-monitor/target/release/$name" "$RUNNER_TEMP/cli-resource-monitor/${{ matrix.key }}/$name"
+      - name: Build CLI executable
+        run: node apps/server/scripts/cli.ts build-exe --verbose
+      - name: Package CLI archive
+        shell: bash
+        run: |
+          node scripts/build-cli-archive.ts \
+            --platform "${{ matrix.platform }}" \
+            --arch "${{ matrix.arch }}" \
+            --version "${{ needs.meta.outputs.version }}" \
+            --resource-monitor-dir "$RUNNER_TEMP/cli-resource-monitor" \
+            --output-dir release-cli
+      - name: Smoke-test CLI archive
+        shell: bash
+        run: node scripts/smoke-cli-archive.ts --archive release-cli/* --expect-version "${{ needs.meta.outputs.version }}"
+      - name: Install through the install script
+        if: matrix.platform != 'win'
+        shell: bash
+        env:
+          VERSION: ${{ needs.meta.outputs.version }}
+        run: |
+          set -euo pipefail
+          mirror="$RUNNER_TEMP/mirror/v$VERSION"
+          mkdir -p "$mirror"
+          cp release-cli/*.tar.gz "$mirror/"
+          (cd "$mirror" && { sha256sum *.tar.gz 2>/dev/null || shasum -a 256 *.tar.gz; } > SHA256SUMS)
+          T3CODE_VERSION="$VERSION" T3CODE_RELEASE_BASE_URL="file://$RUNNER_TEMP/mirror" \
+            T3CODE_HOME="$RUNNER_TEMP/vixi-home" T3CODE_INSTALL_BIN_DIR="$RUNNER_TEMP/vixi-bin" \
+            sh scripts/install.sh
+          "$RUNNER_TEMP/vixi-bin/vixi" --version
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cli-${{ matrix.key }}
+          path: release-cli/*
           if-no-files-found: error
 
   android:
@@ -217,8 +302,8 @@ jobs:
   publish:
     name: Publish GitHub Release
     runs-on: ubuntu-latest
-    needs: [meta, web-and-site, desktop, android]
-    if: always() && needs.web-and-site.result == 'success'
+    needs: [meta, web-and-site, desktop, cli, android]
+    if: always() && needs.web-and-site.result == 'success' && needs.cli.result == 'success' && (github.event_name != 'workflow_dispatch' || inputs.publish)
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -234,6 +319,9 @@ jobs:
             echo "No artifacts to upload"
             exit 1
           fi
+          # install.sh and `vixi update` verify server archives against this file.
+          (cd all-artifacts && sha256sum vixi-[0-9]*.tar.gz vixi-[0-9]*.zip > SHA256SUMS)
+          files=(all-artifacts/*)
           if gh release view "${{ needs.meta.outputs.tag }}" --repo "${{ github.repository }}" >/dev/null 2>&1; then
             gh release upload "${{ needs.meta.outputs.tag }}" "${files[@]}" \
               --repo "${{ github.repository }}" \

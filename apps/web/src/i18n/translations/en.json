@@ -5907,13 +5907,6 @@
     ],
     "'s tunnel"
   ],
-  "bb54c41bcdcd711b": [
-    "On ",
-    [
-      "host"
-    ],
-    ", check Settings > Sharing & access or run `t3 connect status`."
-  ],
   "d2b496b544cfbc39": "Connect this device to the internet. Vixi reconnects on its own.",
   "13affb9ea2744020": "Wait a moment. Vixi retries on its own.",
   "2004f5bddfd3d1e4": "If it keeps waiting, reload or restart Vixi on this device.",
@@ -5935,8 +5928,8 @@
     ],
     ", open Settings > Sharing & access and approve this device."
   ],
-  "f3e316ff9ac84c8f": [
-    "Or run `t3 auth connect-device approve ",
+  "a1d37f00fd9ba74e": [
+    "Or run `vixi auth connect-device approve ",
     [
       "code"
     ],
@@ -13921,7 +13914,7 @@
     ],
     ", then restart t3 with your usual options."
   ],
-  "966bdcf0e0beaf09": [
+  "0d461d86a27610b4": [
     "Stop t3 on ",
     [
       "serverLabel"
@@ -13930,7 +13923,7 @@
     [
       "command"
     ],
-    "` using the same subcommand and options. This does not update an installed t3 command."
+    "` using the same subcommand and options. This does not update an installed vixi command."
   ],
   "bb3c0629dd10fa7b": "Could not copy update command",
   "3c9fbcb3905e4cb4": [
@@ -16364,8 +16357,8 @@
   "1b97c33e42a717f1": "The draft's environment is unavailable for transcript cleanup.",
   "1db011556ef33d67": "The original transcript was added.",
   "6efe47ed9a984825": "Transcript cleanup failed",
-  "148bdf408bc16284": "The t3 command is unavailable.",
-  "1fd1fd941607f813": "Failed to load the t3 command state.",
+  "803419aa2fdf138b": "The vixi command is unavailable.",
+  "fe9226378ae4711b": "Failed to load the vixi command state.",
   "9b0bc9933df21dd0": "Desktop network access is unavailable.",
   "cd762e21e23327b2": "Failed to load desktop server exposure state.",
   "fdc822182cb2f080": "Failed to load advertised desktop endpoints.",
@@ -16539,13 +16532,13 @@
   ],
   "c54cc9c75db9dc58": "Only approve a sign-in you just started.",
   "e9f4b93c4ec30453": "Sign-in code",
-  "bebb7e58b41c5bd7": [
+  "3f66f070e312ef7c": [
     "Get one from Use Vixi in another app (MCP), Settings → Sharing & access, or",
     " ",
     {
       "t": "code",
       "i": 1,
-      "c": "t3 auth pairing create"
+      "c": "vixi auth pairing create"
     },
     " on this machine."
   ],
@@ -21053,7 +21046,7 @@
   "c246e33dafd359cc": "Add",
   "6e9c8c936d00accd": "Authorization request",
   "574d77de110f6229": "This connect link is incomplete",
-  "44a4ac4b96c80f53": "The link is missing its authorization request. Re-run `t3 connect` in your terminal and open the freshly printed URL.",
+  "65de4f8f859d9020": "The link is missing its authorization request. Re-run `vixi connect` in your terminal and open the freshly printed URL.",
   "07f8d431b51259fc": "Browser authorization",
   "4875506ed308b0d1": "Connecting your terminal",
   "c8f32f1b1ca4e6e0": "Redirecting to authorize Vixi Connect for your CLI…",
@@ -26596,12 +26589,12 @@
   ],
   "92d06a062c5b5236": "Add Environment",
   "57523972fdd8efe5": "Pair this machine again over another address, such as its Tailscale name. It joins the existing routes instead of adding a second machine.",
-  "063bcb497a48e505": [
+  "8ba6971ca59d8715": [
     "Create a pairing code on ",
     [
       "environment"
     ],
-    ", in its Settings → Sharing & access or with `t3 auth pairing create`, and enter it here."
+    ", in its Settings → Sharing & access or with `vixi auth pairing create`, and enter it here."
   ],
   "b8202934a70c3f04": "Pair another environment to this client.",
   "6376c778fad07067": "Enter a backend host and pairing code.",
@@ -27333,8 +27326,8 @@
     ],
     " runs first in a new terminal. Remove it to use Vixi's."
   ],
-  "e92851868977a422": [
-    "Run Vixi's CLI as `t3` from any terminal in WSL (",
+  "6fbdfd30b55bfa2a": [
+    "Run Vixi's CLI as `vixi` from any terminal in WSL (",
     [
       "distro"
     ],
@@ -27351,7 +27344,7 @@
     ],
     ". Open a new WSL terminal to use it."
   ],
-  "b5de56eab5cea1d8": [
+  "c8019347661967c4": [
     "Installed in WSL (",
     [
       "distro"
@@ -27360,9 +27353,9 @@
     [
       "path"
     ],
-    ", which is not on your PATH yet. Add its folder to your PATH to run `t3`."
+    ", which is not on your PATH yet. Add its folder to your PATH to run `vixi`."
   ],
-  "fb8f52e1e421361a": "Run Vixi's CLI as `t3` from any terminal.",
+  "c89165f5e0ae9701": "Run Vixi's CLI as `vixi` from any terminal.",
   "497204e7b2dfae2d": [
     "Installed at ",
     [
@@ -27388,15 +27381,15 @@
     ],
     ", which is not on your PATH yet."
   ],
-  "06d1d1d6663b2bf2": [
+  "e2dd287445284147": [
     "Installed at ",
     [
       "path"
     ],
-    ", which is not on your PATH yet. Add its folder to your PATH to run `t3`."
+    ", which is not on your PATH yet. Add its folder to your PATH to run `vixi`."
   ],
-  "9fcba6ab75be131d": "Remove",
-  "5a7141d30e272792": "Install",
+  "928897e7104fdc8d": "Remove",
+  "915651bd6390723c": "Install",
   "73076e4b1abe7154": "OpenRouter model",
   "3dd684fce2f7fd48": "Search transcription models",
   "d6a83a50104ff552": "Couldn’t save this change. Check your connection and try again.",
@@ -29746,7 +29739,7 @@
     ],
     " at full access, so it gets the pairing code. No code to paste."
   ],
-  "d7417ba9f3a49bf5": "From Sharing & access there, or t3 pair",
+  "567ef6d2e451ee79": "From Sharing & access there, or vixi pair",
   "6cb06b0b48367329": [
     "Also link ",
     [
@@ -31270,8 +31263,8 @@
   "217b8df0fc8e3f8c": "Clipboard API is unavailable while copying MCP URL.",
   "1cd9f4b9279781b9": "Failed to copy MCP URL to the clipboard.",
   "874677ba5dd6e121": "MCP URL copied",
-  "1c2db511899e1153": [
-    "Add it to an agent, e.g. claude mcp add --transport http t3 ",
+  "defbbb8fda325a6f": [
+    "Add it to an agent, e.g. claude mcp add --transport http vixi ",
     [
       "url"
     ]
@@ -31390,8 +31383,8 @@
   "28d01b6a5e7ba889": "Vixi Connect is on, but other devices cannot reach this environment.",
   "bdfec793e25aead4": "Vixi Connect is on. Reachability has not been checked yet.",
   "58d6f58efec95b10": "Vixi Connect is out of sync. This environment is linked only to publish agent activity, so other devices cannot connect. Turn Vixi Connect on to repair it.",
-  "e01346f9b425b5bb": "This environment was removed from Vixi Connect. Run `t3 connect link` on the host to link it again.",
-  "8bb4198539222765": "Run `t3 connect link` on the host, then restart Vixi there.",
+  "ede6f39b92c27bb1": "This environment was removed from Vixi Connect. Run `vixi connect link` on the host to link it again.",
+  "bf10f07dabf144b1": "Run `vixi connect link` on the host, then restart Vixi there.",
   "6e2e0ba1e1976ebf": "Sign in to send activity to mobile notifications and Live Activities.",
   "c3b1627938313b11": "Send activity to mobile notifications and Live Activities without Vixi Connect.",
   "d7034d415686736e": "Publish agent activity to mobile clients",
@@ -35263,7 +35256,7 @@
   "87826b0c9c56666e": "hide tool calls commands edits searches work log activity quiet chat zen final answers only",
   "c5fe746ec731243f": "accessibility a11y screen reader nvda jaws voiceover orca narrator speech announce read aloud messages activity steps",
   "6a6e92b79568d715": "accessibility a11y screen reader nvda jaws voiceover orca narrator window title tab title alt tab taskbar thread status order working approval",
-  "88a0f175a2ee5030": "beta share guest invite link teammate watch t3 connect tunnel",
+  "95529d0b8aac39f5": "beta share guest invite link teammate watch vixi connect tunnel",
   "250a9fc4b7e8bbda": "beta workflow durable runs automation steps schedule webhook folder",
   "ad9c3407cab83d7a": "workflow history retention delete old skipped runs webhook",
   "ab8f35e31aabf233": "beta compact compaction context window summarize pause codex claude pi opencode",
@@ -35329,7 +35322,7 @@
   "d503b7b5c884e329": "generated thread titles prompt custom style naming rename regenerate",
   "4a586e2689f2d497": "about check for updates download install upgrade release",
   "44d8a71d6a8af6ff": "release channel stable latest nightly prerelease",
-  "57e546f4a6e5972e": "t3 command",
+  "809cd0680862d800": "vixi command",
   "53950e7deed2d40e": "cli terminal shell path install command line",
   "91b2507cf21becbe": "Mobile app",
   "9fd00997254ee3c0": "phone tablet iPhone iPad iOS Android App Store Google Play QR",
@@ -35401,15 +35394,15 @@
   "8e35418e7d8df684": "managed tunnel cloud other devices remote tunnels limit t3 chat",
   "cbd886a9eb4918dc": "MCP URL",
   "7d0153532b939385": "outside agents chatgpt claude codex hosted bot oauth server address copy",
-  "837fdf5088c8882a": "t3 connect devices approve deny trust revoke pairing code security account",
+  "1d29decf513d7b4f": "vixi connect devices approve deny trust revoke pairing code security account",
   "8ff171e5aaff7018": "Hold webhooks while offline",
-  "60669bf712200346": "webhook automations offline queue mailbox t3 connect",
+  "2785182e2eb9f9f3": "webhook automations offline queue mailbox vixi connect",
   "2871d7ead7da3488": "mobile push notifications live activities cloud tunnel",
   "918229b38ab2c831": "Preview tunnel",
   "f3ad6fb1c4a347e5": "localhost loopback port forwarding open on this device browser tabs stream security",
   "c9830652a255727f": "connections server backend local remote access administrative permissions scope pairing links qr code authorized clients sessions revoke endpoint",
   "7a08bf5ecf7df3eb": "link peer another machine vps agents work there handoff pairing code",
-  "e20f0878193be8ee": "add pair backend host code ssh config agent tunnel saved t3 connect",
+  "54e8ea1b69d5260c": "add pair backend host code ssh config agent tunnel saved vixi connect",
   "4bfcc5874edbfbc4": "Load balancing",
   "71d313d6073a3f20": "automatic machine environment resources cpu memory capacity preference weight shared projects",
   "27c0cd860622936f": "Pull request sharing",
@@ -38235,7 +38228,7 @@
   "8b883c038d6b98a6": "Could not reject machine",
   "d87189f4efe88d9a": "Try again in a moment.",
   "cd54512f1e4f9f95": "Machines waiting to join",
-  "84942c9892c7ea3c": [
+  "0a2d5985082b567b": [
     "Reported: ",
     {
       "i": 1,
@@ -38246,8 +38239,7 @@
       "i": 2,
       "v": "v"
     },
-    ", Vixi",
-    " ",
+    ", Vixi ",
     {
       "i": 3,
       "v": "v"
@@ -38359,6 +38351,13 @@
       "host"
     ],
     " did not answer"
+  ],
+  "4e4aa0b74c1becda": [
+    "On ",
+    [
+      "host"
+    ],
+    ", check Settings > Sharing & access or run `vixi connect status`."
   ],
   "296de0abdaad2844": [
     "This device's session on ",

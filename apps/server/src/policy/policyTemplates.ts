@@ -96,7 +96,7 @@ const policies = (): ReadonlyArray<Policy> => [
         kind: "checkbox",
         list: "Clients",
         name: "remote",
-        label: "Remote: phones, other computers, app.tavix.dev",
+        label: "Remote: phones, other computers, web.tavix.dev",
         defaultChecked: false,
       },
     ],

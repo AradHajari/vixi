@@ -48,14 +48,17 @@ export function useT3ConnectAccountPage(): {
       setTargets((current) => ({ ...current, [key]: element }));
     clerk.openUserProfile({
       __experimental_startPath: `/${page}`,
-      customPages: T3_CONNECT_ACCOUNT_PAGES.map((page) => ({
-        label: m(page.label),
-        url: page.url,
-        mount: (element: HTMLDivElement) => setTarget(`content:${page.url}`, element),
-        unmount: () => setTarget(`content:${page.url}`, undefined),
-        mountIcon: (element: HTMLDivElement) => setTarget(`icon:${page.url}`, element),
-        unmountIcon: () => setTarget(`icon:${page.url}`, undefined),
-      })),
+      // Vixi has no T3 Chat plans, so its account page stays out of the menu.
+      customPages: T3_CONNECT_ACCOUNT_PAGES.filter((page) => page.url !== "t3-chat").map(
+        (page) => ({
+          label: m(page.label),
+          url: page.url,
+          mount: (element: HTMLDivElement) => setTarget(`content:${page.url}`, element),
+          unmount: () => setTarget(`content:${page.url}`, undefined),
+          mountIcon: (element: HTMLDivElement) => setTarget(`icon:${page.url}`, element),
+          unmountIcon: () => setTarget(`icon:${page.url}`, undefined),
+        }),
+      ),
     });
   };
 

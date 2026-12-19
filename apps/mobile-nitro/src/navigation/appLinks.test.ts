@@ -4,28 +4,28 @@ import { parseAppLink } from "./appLinks.ts";
 import { notificationLinkFromBody } from "./notificationLinks.ts";
 
 describe("parseAppLink", () => {
-  it("maps apps/mobile paths across t3nitro, t3code, and https://app.t3.codes", () => {
+  it("maps apps/mobile paths across t3nitro, vixi, and https://web.tavix.dev", () => {
     expect(parseAppLink("t3nitro://threads/env%201/thread-1")).toEqual({
       kind: "thread",
       environmentId: "env 1",
       threadId: "thread-1",
     });
-    expect(parseAppLink("t3code://threads/env-1/thread-2")).toEqual({
+    expect(parseAppLink("vixi://threads/env-1/thread-2")).toEqual({
       kind: "thread",
       environmentId: "env-1",
       threadId: "thread-2",
     });
-    expect(parseAppLink("t3code-dev://threads/env-1/thread-2")).toEqual({
+    expect(parseAppLink("vixi-dev://threads/env-1/thread-2")).toEqual({
       kind: "thread",
       environmentId: "env-1",
       threadId: "thread-2",
     });
-    expect(parseAppLink("t3code-preview://threads/env-1/thread-2")).toEqual({
+    expect(parseAppLink("vixi-preview://threads/env-1/thread-2")).toEqual({
       kind: "thread",
       environmentId: "env-1",
       threadId: "thread-2",
     });
-    expect(parseAppLink("https://app.t3.codes/threads/env-1/thread-2")).toEqual({
+    expect(parseAppLink("https://web.tavix.dev/threads/env-1/thread-2")).toEqual({
       kind: "thread",
       environmentId: "env-1",
       threadId: "thread-2",
@@ -63,11 +63,11 @@ describe("parseAppLink", () => {
       kind: "settings",
       screen: { name: "NavigationTabs" },
     });
-    expect(parseAppLink("t3code://settings/navigation-tabs")).toEqual({
+    expect(parseAppLink("vixi://settings/navigation-tabs")).toEqual({
       kind: "settings",
       screen: { name: "NavigationTabs" },
     });
-    expect(parseAppLink("t3code://settings/organization")).toEqual({
+    expect(parseAppLink("vixi://settings/organization")).toEqual({
       kind: "settings",
       screen: { name: "General" },
     });
@@ -78,7 +78,7 @@ describe("parseAppLink", () => {
   });
 
   it("parses workflow runs and all thread sub-routes", () => {
-    expect(parseAppLink("https://app.t3.codes/workflows/env-1/run-9")).toEqual({
+    expect(parseAppLink("https://web.tavix.dev/workflows/env-1/run-9")).toEqual({
       kind: "workflow-run",
       environmentId: "env-1",
       runId: "run-9",
@@ -88,20 +88,20 @@ describe("parseAppLink", () => {
       environmentId: "env-1",
       threadId: "thread-1",
     });
-    expect(parseAppLink("t3code://threads/env-1/thread-1/files/src/app%20main.ts")).toEqual({
+    expect(parseAppLink("vixi://threads/env-1/thread-1/files/src/app%20main.ts")).toEqual({
       kind: "thread-file",
       environmentId: "env-1",
       threadId: "thread-1",
       path: "src/app main.ts",
     });
-    expect(parseAppLink("https://app.t3.codes/threads/env-1/thread-1/browser?tabId=tab-2")).toEqual(
-      {
-        kind: "thread-browser",
-        environmentId: "env-1",
-        threadId: "thread-1",
-        tabId: "tab-2",
-      },
-    );
+    expect(
+      parseAppLink("https://web.tavix.dev/threads/env-1/thread-1/browser?tabId=tab-2"),
+    ).toEqual({
+      kind: "thread-browser",
+      environmentId: "env-1",
+      threadId: "thread-1",
+      tabId: "tab-2",
+    });
     expect(parseAppLink("t3nitro://threads/env-1/thread-1/git")).toEqual({
       kind: "thread-git",
       environmentId: "env-1",
@@ -119,7 +119,7 @@ describe("parseAppLink", () => {
     });
     expect(
       parseAppLink(
-        "t3code://threads/env-1/thread-1/apps/item-7?conversationThreadId=child-1&revision=r2&title=Linear",
+        "vixi://threads/env-1/thread-1/apps/item-7?conversationThreadId=child-1&revision=r2&title=Linear",
       ),
     ).toEqual({
       kind: "thread-mcp-app",
@@ -130,7 +130,7 @@ describe("parseAppLink", () => {
       revision: "r2",
       title: "Linear",
     });
-    expect(parseAppLink("t3code://threads/env-1/thread-1/devices")).toEqual({
+    expect(parseAppLink("vixi://threads/env-1/thread-1/devices")).toEqual({
       kind: "thread-device",
       environmentId: "env-1",
       threadId: "thread-1",
@@ -142,15 +142,15 @@ describe("parseAppLink", () => {
       kind: "settings",
       screen: { name: "Language" },
     });
-    expect(parseAppLink("https://app.t3.codes/settings/diagnostics")).toEqual({
+    expect(parseAppLink("https://web.tavix.dev/settings/diagnostics")).toEqual({
       kind: "settings",
       screen: { name: "Diagnostics" },
     });
-    expect(parseAppLink("t3code://settings/scheduled-tasks/new")).toEqual({
+    expect(parseAppLink("vixi://settings/scheduled-tasks/new")).toEqual({
       kind: "settings",
       screen: { name: "ScheduledTaskNew" },
     });
-    expect(parseAppLink("t3code://settings/scheduled-tasks/new?environmentId=env-2")).toEqual({
+    expect(parseAppLink("vixi://settings/scheduled-tasks/new?environmentId=env-2")).toEqual({
       kind: "settings",
       screen: { name: "ScheduledTaskNew", environmentId: "env-2" },
     });
@@ -159,13 +159,13 @@ describe("parseAppLink", () => {
   it("extracts prompt-prefill query params for /new and /threads/:env/:id", () => {
     expect(
       parseAppLink(
-        "https://app.t3.codes/new?prompt=Fix+the+bug&repo=pingdotgg/t3code&provider=codex&model=gpt-5",
+        "https://web.tavix.dev/new?prompt=Fix+the+bug&repo=pingdotgg/t3code&provider=codex&model=gpt-5",
       ),
     ).toEqual({
       kind: "new-chat",
       promptSearch: "prompt=Fix+the+bug&repo=pingdotgg%2Ft3code&provider=codex&model=gpt-5",
     });
-    expect(parseAppLink("t3code://threads/env-1/thread-1?prompt=Follow+up")).toEqual({
+    expect(parseAppLink("vixi://threads/env-1/thread-1?prompt=Follow+up")).toEqual({
       kind: "thread",
       environmentId: "env-1",
       threadId: "thread-1",
@@ -183,7 +183,7 @@ describe("parseAppLink", () => {
   });
 
   it("ignores parameters in a URL fragment", () => {
-    expect(parseAppLink("https://app.t3.codes/new#prompt=foo")).toEqual({ kind: "new-chat" });
+    expect(parseAppLink("https://web.tavix.dev/new#prompt=foo")).toEqual({ kind: "new-chat" });
     expect(parseAppLink("t3nitro://connections/new#pairingUrl=https://evil.example/pair")).toEqual({
       kind: "settings",
       screen: { name: "AddEnvironment" },
@@ -199,11 +199,11 @@ describe("parseAppLink", () => {
 
   it("ignores unknown hosts, launcher URLs, and invalid paths", () => {
     expect(parseAppLink("https://example.com/threads/env/thread")).toBeNull();
-    expect(parseAppLink("t3code://expo-development-client/?url=http://localhost:8081")).toBeNull();
+    expect(parseAppLink("vixi://expo-development-client/?url=http://localhost:8081")).toBeNull();
     expect(parseAppLink("t3nitro://unknown/env/run")).toBeNull();
     expect(parseAppLink("t3nitro://workflows/env")).toBeNull();
     expect(parseAppLink("t3nitro://pull-requests/env/proj/repo/abc")).toBeNull();
-    expect(parseAppLink("t3code://settings/constructor")).toBeNull();
+    expect(parseAppLink("vixi://settings/constructor")).toBeNull();
   });
 });
 

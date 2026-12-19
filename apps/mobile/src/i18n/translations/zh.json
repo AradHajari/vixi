@@ -11411,13 +11411,6 @@
     ],
     " 的隧道"
   ],
-  "bb54c41bcdcd711b": [
-    "请在 ",
-    [
-      "host"
-    ],
-    " 上查看“设置 > 共享与访问”，或运行 `t3 connect status`。"
-  ],
   "d2b496b544cfbc39": "请将此设备连接到互联网。Vixi 会自动重新连接。",
   "13affb9ea2744020": "请稍等。Vixi 会自动重试。",
   "2004f5bddfd3d1e4": "如果一直没有进展，请在此设备上重新加载或重启 Vixi。",
@@ -11439,16 +11432,16 @@
     ],
     " 的设备上，打开“设置 > 共享与访问”，批准此设备。"
   ],
-  "f3e316ff9ac84c8f": [
-    "或在 ",
-    [
-      "host"
-    ],
-    " 上运行 `t3 auth connect-device approve ",
+  "a1d37f00fd9ba74e": [
+    "Or run `vixi auth connect-device approve ",
     [
       "code"
     ],
-    "`。"
+    "` on ",
+    [
+      "host"
+    ],
+    "."
   ],
   "2479ee9f7b81b7ac": [
     "请更新 ",
@@ -17319,12 +17312,12 @@
       "environment"
     ]
   ],
-  "063bcb497a48e505": [
-    "在 ",
+  "8ba6971ca59d8715": [
+    "Create a pairing code on ",
     [
       "environment"
     ],
-    " 的设置 → 共享与访问中或使用 `t3 auth pairing create` 创建配对码，然后在此输入。"
+    ", in its Settings → Sharing & access or with `vixi auth pairing create`, and enter it here."
   ],
   "7faad0b047fe4aa9": "扫描二维码",
   "5aecefdf7630f733": "轻点以扫描",
@@ -21236,6 +21229,13 @@
       "host"
     ],
     " 上的 Vixi 没有响应"
+  ],
+  "4e4aa0b74c1becda": [
+    "On ",
+    [
+      "host"
+    ],
+    ", check Settings > Sharing & access or run `vixi connect status`."
   ],
   "296de0abdaad2844": [
     "此设备在 ",

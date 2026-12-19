@@ -13380,13 +13380,6 @@
       "host"
     ]
   ],
-  "bb54c41bcdcd711b": [
-    "Öppna Inställningar > Delning och åtkomst på ",
-    [
-      "host"
-    ],
-    " eller kör `t3 connect status`."
-  ],
   "d2b496b544cfbc39": "Anslut den här enheten till internet. Vixi återansluter av sig själv.",
   "13affb9ea2744020": "Vänta en stund. Vixi försöker igen av sig själv.",
   "2004f5bddfd3d1e4": "Om den fortsätter att vänta, läs in igen eller starta om Vixi på den här enheten.",
@@ -13408,12 +13401,12 @@
     ],
     " och godkänn den här enheten."
   ],
-  "f3e316ff9ac84c8f": [
-    "Eller kör `t3 auth connect-device approve ",
+  "a1d37f00fd9ba74e": [
+    "Or run `vixi auth connect-device approve ",
     [
       "code"
     ],
-    "` på ",
+    "` on ",
     [
       "host"
     ],
@@ -19633,12 +19626,12 @@
       "environment"
     ]
   ],
-  "063bcb497a48e505": [
-    "Skapa en parkopplingskod på ",
+  "8ba6971ca59d8715": [
+    "Create a pairing code on ",
     [
       "environment"
     ],
-    ", i dess Inställningar → Delning och åtkomst eller med `t3 auth pairing create`, och ange den här."
+    ", in its Settings → Sharing & access or with `vixi auth pairing create`, and enter it here."
   ],
   "7faad0b047fe4aa9": "Skanna QR-kod",
   "5aecefdf7630f733": "Tryck för att skanna",
@@ -23799,6 +23792,13 @@
       "host"
     ],
     " svarade inte"
+  ],
+  "4e4aa0b74c1becda": [
+    "On ",
+    [
+      "host"
+    ],
+    ", check Settings > Sharing & access or run `vixi connect status`."
   ],
   "296de0abdaad2844": [
     "Den här enhetens session på ",

@@ -102,11 +102,11 @@ export const hostedAppUrlConfig = makePublicValueConfig(
   DEFAULT_HOSTED_APP_URL,
 ).pipe(Config.mapEffect(validateHostedAppUrl));
 
-const NIGHTLY_HOSTED_APP_URL = "https://nightly.app.tavix.dev";
+const NIGHTLY_HOSTED_APP_URL = "https://web.tavix.dev";
 
 /**
  * Where agent sign-ins on the Vixi Connect address are approved. A nightly build defaults to the
- * nightly hosted app, which ships the same approval page; app.tavix.dev serves stable.
+ * nightly hosted app, which ships the same approval page; web.tavix.dev serves stable.
  */
 export const agentApprovalAppUrlConfig = makePublicValueConfig(
   "T3CODE_HOSTED_APP_URL",
