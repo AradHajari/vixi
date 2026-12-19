@@ -32,6 +32,12 @@ const isAppLaunchUrl = (url: URL) =>
   url.hash.length === 0 &&
   [...url.searchParams.keys()].join() === "text";
 
+// Computer use links straight to the privacy panes it needs; only those exact links.
+const PERMISSION_SETTINGS_URLS = new Set<string>([
+  MAC_PERMISSION_SETTINGS_URLS.accessibility,
+  MAC_PERMISSION_SETTINGS_URLS["screen-recording"],
+]);
+
 // Zed embeds [user@]host in the path; reject passwords and ports there.
 const ZED_SSH_PATHNAME = /^\/(?:[^/@:]+@)?[^/@:]+\/.*$/;
 
@@ -59,7 +65,8 @@ export function parseSafeExternalUrl(rawUrl: unknown): Option.Option<string> {
     return SAFE_WEB_PROTOCOLS.has(url.protocol) ||
       isAppLaunchUrl(url) ||
       isRemoteEditorUrl(url) ||
-      isLocalEditorFileUrl(url)
+      isLocalEditorFileUrl(url) ||
+      PERMISSION_SETTINGS_URLS.has(url.href)
       ? Option.some(url.href)
       : Option.none();
   } catch {

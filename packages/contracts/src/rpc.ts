@@ -400,6 +400,17 @@ import {
   DeviceShutdownInput,
 } from "./device.ts";
 import {
+  ComputerAuditEntry,
+  ComputerConsentRequest,
+  ComputerConsentRespondInput,
+  ComputerError,
+  ComputerSettingsInput,
+  ComputerStatus,
+  ComputerStopInput,
+  ComputerStreamFrame,
+  ComputerStreamSubscribeInput,
+} from "./computer.ts";
+import {
   ServerConfigStreamEvent,
   DesktopUpdateCommitInput,
   OtlpEndpointCheckInput,
@@ -632,6 +643,11 @@ export const WS_METHODS = {
   previewReportStatus: "preview.reportStatus",
   previewStopLocalServer: "preview.stopLocalServer",
 
+  computerStatus: "computer.status",
+  computerSettingsUpdate: "computer.settings.update",
+  computerConsentRespond: "computer.consent.respond",
+  computerStop: "computer.stop",
+  computerAuditTail: "computer.audit.tail",
   deviceConfigure: "device.configure",
   deviceList: "device.list",
   deviceTestHost: "device.testHost",
@@ -812,6 +828,8 @@ export const WS_METHODS = {
   subscribeHtmlPreviewTheme: "subscribeHtmlPreviewTheme",
   subscribeDiscoveredLocalServers: "subscribeDiscoveredLocalServers",
   subscribeDeviceState: "subscribeDeviceState",
+  subscribeComputerConsent: "subscribeComputerConsent",
+  subscribeComputerStream: "subscribeComputerStream",
   subscribeServerConfig: "subscribeServerConfig",
   subscribeServerLifecycle: "subscribeServerLifecycle",
   subscribeAuthAccess: "subscribeAuthAccess",
@@ -2356,6 +2374,52 @@ const WsSubscribeDeviceStateRpc = Rpc.make(WS_METHODS.subscribeDeviceState, {
   stream: true,
 });
 
+const ComputerRpcError = Schema.Union([ComputerError, EnvironmentAuthorizationError]);
+
+const WsComputerStatusRpc = Rpc.make(WS_METHODS.computerStatus, {
+  payload: Schema.Struct({}),
+  success: ComputerStatus,
+  error: ComputerRpcError,
+});
+
+const WsComputerSettingsUpdateRpc = Rpc.make(WS_METHODS.computerSettingsUpdate, {
+  payload: ComputerSettingsInput,
+  success: ComputerStatus,
+  error: ComputerRpcError,
+});
+
+const WsComputerConsentRespondRpc = Rpc.make(WS_METHODS.computerConsentRespond, {
+  payload: ComputerConsentRespondInput,
+  error: ComputerRpcError,
+});
+
+const WsComputerStopRpc = Rpc.make(WS_METHODS.computerStop, {
+  payload: ComputerStopInput,
+  error: ComputerRpcError,
+});
+
+const WsComputerAuditTailRpc = Rpc.make(WS_METHODS.computerAuditTail, {
+  payload: Schema.Struct({ limit: Schema.optional(Schema.Number) }),
+  success: Schema.Array(ComputerAuditEntry),
+  error: ComputerRpcError,
+});
+
+/** Emits the full pending list on every change. */
+const WsSubscribeComputerConsentRpc = Rpc.make(WS_METHODS.subscribeComputerConsent, {
+  payload: Schema.Struct({}),
+  success: Schema.Array(ComputerConsentRequest),
+  error: ComputerRpcError,
+  stream: true,
+});
+
+/** Live frames of one window; capture runs only while at least one subscriber exists. */
+const WsSubscribeComputerStreamRpc = Rpc.make(WS_METHODS.subscribeComputerStream, {
+  payload: ComputerStreamSubscribeInput,
+  success: ComputerStreamFrame,
+  error: ComputerRpcError,
+  stream: true,
+});
+
 const WsOrchestrationV2DispatchCommandRpc = Rpc.make(ORCHESTRATION_V2_WS_METHODS.dispatchCommand, {
   payload: OrchestrationV2RpcSchemas.dispatchCommand.input,
   success: OrchestrationV2RpcSchemas.dispatchCommand.output,
@@ -3025,6 +3089,13 @@ export const WsRpcGroup = RpcGroup.make(
   WsDeviceDetailRpc,
   WsDeviceActionRpc,
   WsSubscribeDeviceStateRpc,
+  WsComputerStatusRpc,
+  WsComputerSettingsUpdateRpc,
+  WsComputerConsentRespondRpc,
+  WsComputerStopRpc,
+  WsComputerAuditTailRpc,
+  WsSubscribeComputerConsentRpc,
+  WsSubscribeComputerStreamRpc,
   WsSubscribeServerConfigRpc,
   WsSubscribeServerLifecycleRpc,
   WsSubscribeAuthAccessRpc,

@@ -575,9 +575,19 @@ export default defineConfig({
         rules: { "effecttsgo/global-json-in-effect": "off" },
       },
       {
-        // Plain JavaScript and the two Astro/docs apps are outside the Effect tsconfig.
-        files: ["**/*.{js,cjs,mjs,jsx}", "apps/marketing/**", "apps/docs/**"],
+        // Plain JavaScript, the two Astro/docs apps and the standalone (non-Effect) computer-use package.
+        files: [
+          "**/*.{js,cjs,mjs,jsx}",
+          "apps/marketing/**",
+          "apps/docs/**",
+          "packages/computer-use/**",
+        ],
         rules: Object.fromEntries(Object.keys(EFFECT_RULES).map((rule) => [rule, "off" as const])),
+      },
+      {
+        // A standalone MIT package with no Effect runtime to inject HostProcess from.
+        files: ["packages/computer-use/**"],
+        rules: { "t3code/no-global-process-runtime": "off" },
       },
       {
         // The clients have no Effect platform layer to supply these.
