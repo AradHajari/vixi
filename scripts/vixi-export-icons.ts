@@ -32,46 +32,14 @@ const LETTERS_PATH =
 
 type Variant = "prod" | "dev" | "nightly";
 
-function buildIconSvg(variant: Variant, options: { rounded: boolean; macInset?: boolean }): string {
+function buildIconSvg(_variant: Variant, options: { rounded: boolean; macInset?: boolean }): string {
   const { rounded, macInset = false } = options;
 
-  let bgDefs = "";
-  let bgLayer = "";
-  if (variant === "prod") {
-    bgLayer = `<rect width="1024" height="1024" rx="${rounded ? 230 : 0}" fill="#0B0B10"/>`;
-  } else if (variant === "dev") {
-    bgDefs = `<defs>
-      <linearGradient id="devBg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#5B4FF5"/>
-        <stop offset="100%" stop-color="#372DB8"/>
-      </linearGradient>
-      <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
-        <path d="M 64 0 L 0 0 0 64" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
-      </pattern>
-      <clipPath id="clip"><rect width="1024" height="1024" rx="${rounded ? 230 : 0}"/></clipPath>
-    </defs>`;
-    bgLayer = `<g clip-path="url(#clip)">
-      <rect width="1024" height="1024" fill="url(#devBg)"/>
-      <rect width="1024" height="1024" fill="url(#grid)"/>
-    </g>`;
-  } else {
-    bgDefs = `<defs>
-      <radialGradient id="nightBg" cx="30%" cy="22%" r="85%">
-        <stop offset="0%" stop-color="#2A205C"/>
-        <stop offset="55%" stop-color="#130E2E"/>
-        <stop offset="100%" stop-color="#070612"/>
-      </radialGradient>
-      <clipPath id="clip"><rect width="1024" height="1024" rx="${rounded ? 230 : 0}"/></clipPath>
-    </defs>`;
-    bgLayer = `<g clip-path="url(#clip)">
-      <rect width="1024" height="1024" fill="url(#nightBg)"/>
-      <circle cx="810" cy="210" r="180" fill="#8B7CFF" opacity="0.16"/>
-      <circle cx="220" cy="820" r="220" fill="#5EC8FF" opacity="0.10"/>
-    </g>`;
-  }
+  // Canonical Vixi AI app icon: obsidian #0B0B10 rounded square, white squares, #EF4036 red star.
+  const bgLayer = `<rect width="1024" height="1024" rx="${rounded ? 230 : 0}" fill="#0B0B10"/>`;
 
   const inner = `${bgLayer}
-    <g transform="translate(262 262) scale(1.2019)">
+    <g transform="translate(307.2 307.2) scale(0.9846)">
       <path fill="#FFFFFF" d="${SQUARES_PATH}"/>
       <path fill="#EF4036" d="${STAR_PATH}"/>
     </g>`;
@@ -79,7 +47,6 @@ function buildIconSvg(variant: Variant, options: { rounded: boolean; macInset?: 
   if (macInset) {
     // Classic macOS 1024x1024 canvas with 824x824 body inset 100px on every side + subtle shadow.
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-      ${bgDefs}
       <defs>
         <filter id="macShadow" x="-15%" y="-15%" width="130%" height="135%">
           <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#000000" flood-opacity="0.32"/>
@@ -92,7 +59,6 @@ function buildIconSvg(variant: Variant, options: { rounded: boolean; macInset?: 
   }
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-    ${bgDefs}
     ${inner}
   </svg>`;
 }
