@@ -204,7 +204,7 @@ function formatServiceStatus(
   if (status.otherBaseDir !== undefined) {
     return [
       "Vixi service",
-      "  Status: installed for another T3 home",
+      "  Status: installed for another Vixi home",
       `  Base dir: ${status.otherBaseDir}`,
       `  Next: Pass \`${BootService.formatBootServiceBaseDirOption(status.otherBaseDir)}\` to manage it.`,
     ].join("\n");
@@ -329,7 +329,7 @@ const serviceRestartCommand = Command.make("restart", projectLocationFlags).pipe
               : status.otherBaseDir !== undefined
                 ? `The Vixi service serves ${status.otherBaseDir}, so it was not restarted. Pass \`${BootService.formatBootServiceBaseDirOption(status.otherBaseDir)}\` to restart it.`
                 : status.installed
-                  ? `A Vixi service definition was found, but its T3 home could not be determined, so it was not restarted. Check ${status.unitPath}.`
+                  ? `A Vixi service definition was found, but its Vixi home could not be determined, so it was not restarted. Check ${status.unitPath}.`
                   : "Vixi service is not installed.",
         );
       }),

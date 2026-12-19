@@ -141,7 +141,7 @@ export const feedbackCommand = Command.make("feedback", {
   ),
   subject: Flag.String("subject").pipe(
     Flag.withDescription(
-      "The T3 tool name, vixi command such as `vixi thread send`, or `general`.",
+      "The Vixi tool name, vixi command such as `vixi thread send`, or `general`.",
     ),
   ),
   expected: Flag.String("expected").pipe(Flag.withDescription("What you expected.")),
@@ -152,7 +152,7 @@ export const feedbackCommand = Command.make("feedback", {
   ),
 }).pipe(
   Command.withDescription(
-    "Send feedback about Vixi to the T3 team. Set Agent feedback to Automatic in Settings > Maintenance to send from the CLI. To review a report first, ask your agent in a thread.",
+    "Send feedback about Vixi to the Vixi team. Set Agent feedback to Automatic in Settings > Maintenance to send from the CLI. To review a report first, ask your agent in a thread.",
   ),
   Command.withHandler(({ baseDir, kind, subject, expected, actual, workaround }) =>
     withThreadTools(

@@ -816,7 +816,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
     }),
   );
 
-  it.effect("restart and install leave a service that serves another T3 home alone", () =>
+  it.effect("restart and install leave a service that serves another Vixi home alone", () =>
     Effect.gen(function* () {
       const { service, fs, baseDir, commands, makeService } = yield* makeHarness();
       const plan = yield* service.install();
@@ -1248,7 +1248,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
     }),
   );
 
-  it.effect("puts the runtime an update installs on PATH through a symlinked T3 home", () =>
+  it.effect("puts the runtime an update installs on PATH through a symlinked Vixi home", () =>
     Effect.gen(function* () {
       const { makeService, fs, home, baseDir, runtime } = yield* makeHarness("darwin");
       const path = yield* Path.Path;

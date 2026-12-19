@@ -149,13 +149,13 @@ it.effect.each([
     expect(result.loads).toEqual([LOAD]);
     expect(result.profile).toBe(input.written);
     expect(result.output).toContain(input.said);
-    expect(result.output).toContain("This host is ready for T3's browser.");
+    expect(result.output).toContain("This host is ready for Vixi's browser.");
   }),
 );
 
 const OAUTH_URL = "https://github.com/login/device?code=AB&next=/";
 const inThread = (url: string) =>
-  `Opened in T3 Code's browser. If the page does not load, use this URL: ${url}`;
+  `Opened in Vixi's browser. If the page does not load, use this URL: ${url}`;
 const onHost = (url: string) =>
   `Opened in this host's default browser. If no page opens, use this URL: ${url}`;
 const nowhere = (url: string) => `No browser could open the page. Use this URL: ${url}`;

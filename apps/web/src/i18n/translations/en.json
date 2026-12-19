@@ -3099,7 +3099,7 @@
   "805d4132c9755233": "Versions have not been checked. Reconnect the host and check versions.",
   "ee8f10f9673d9aa2": "Update pending. Required tools will install automatically when next used. The host needs network access; an older install is not used as a fallback.",
   "97ecf466ac79272d": "Required tools are installed automatically when needed. Checking versions does not install or start anything.",
-  "6f99299bcc321604": "This environment's T3 server chooses device tool versions for itself and its SSH hosts. Update that server to receive newer tool versions; updating only your browser or mobile app does not update a remote server.",
+  "4f406998b173166d": "This environment's Vixi server chooses device tool versions for itself and its SSH hosts. Update that server to receive newer tool versions; updating only your browser or mobile app does not update a remote server.",
   "eb6ece736b73c30b": "No DPoP signer is available to authorize the environment request.",
   "1cc3606699b32265": "Could not create the environment request authorization proof.",
   "80f2e896f90df81a": "The environment is not connected.",
@@ -4383,87 +4383,87 @@
       }
     ]
   ],
-  "f07ed192005ff2e7": [
+  "fd98e6effb78cbc0": [
     [
       "status",
       "select",
       {
-        "completed": "Created T3 threads",
-        "declined": "Declined to create T3 threads",
-        "failed": "Failed to create T3 threads",
-        "inProgress": "Creating T3 threads",
-        "other": "Creating T3 threads",
-        "stopped": "Stopped creating T3 threads"
+        "completed": "Created Vixi threads",
+        "declined": "Declined to create Vixi threads",
+        "failed": "Failed to create Vixi threads",
+        "inProgress": "Creating Vixi threads",
+        "other": "Creating Vixi threads",
+        "stopped": "Stopped creating Vixi threads"
       }
     ]
   ],
-  "8cba2374c6af2325": [
+  "2bd9cb9f85817782": [
     [
       "status",
       "select",
       {
-        "completed": "Started a T3 thread",
-        "declined": "Declined to start a T3 thread",
-        "failed": "Failed to start a T3 thread",
-        "inProgress": "Starting a T3 thread",
-        "other": "Starting a T3 thread",
-        "stopped": "Stopped starting a T3 thread"
+        "completed": "Started a Vixi thread",
+        "declined": "Declined to start a Vixi thread",
+        "failed": "Failed to start a Vixi thread",
+        "inProgress": "Starting a Vixi thread",
+        "other": "Starting a Vixi thread",
+        "stopped": "Stopped starting a Vixi thread"
       }
     ]
   ],
-  "7143e444132a8d5a": [
+  "41b711e5fbb4128a": [
     [
       "status",
       "select",
       {
-        "completed": "Listed T3 threads",
-        "declined": "Declined to list T3 threads",
-        "failed": "Failed to list T3 threads",
-        "inProgress": "Listing T3 threads",
-        "other": "Listing T3 threads",
-        "stopped": "Stopped listing T3 threads"
+        "completed": "Listed Vixi threads",
+        "declined": "Declined to list Vixi threads",
+        "failed": "Failed to list Vixi threads",
+        "inProgress": "Listing Vixi threads",
+        "other": "Listing Vixi threads",
+        "stopped": "Stopped listing Vixi threads"
       }
     ]
   ],
-  "9361a5a94ab1a281": [
+  "bfa6d499c6e6627b": [
     [
       "status",
       "select",
       {
-        "completed": "Read a T3 thread",
-        "declined": "Declined to read a T3 thread",
-        "failed": "Failed to read a T3 thread",
-        "inProgress": "Reading a T3 thread",
-        "other": "Reading a T3 thread",
-        "stopped": "Stopped reading a T3 thread"
+        "completed": "Read a Vixi thread",
+        "declined": "Declined to read a Vixi thread",
+        "failed": "Failed to read a Vixi thread",
+        "inProgress": "Reading a Vixi thread",
+        "other": "Reading a Vixi thread",
+        "stopped": "Stopped reading a Vixi thread"
       }
     ]
   ],
-  "6a0a61799496d235": [
+  "d62d4dc68d3ac7fc": [
     [
       "status",
       "select",
       {
-        "completed": "Sent to a T3 thread",
-        "declined": "Declined to send to a T3 thread",
-        "failed": "Failed to send to a T3 thread",
-        "inProgress": "Sending to a T3 thread",
-        "other": "Sending to a T3 thread",
-        "stopped": "Stopped sending to a T3 thread"
+        "completed": "Sent to a Vixi thread",
+        "declined": "Declined to send to a Vixi thread",
+        "failed": "Failed to send to a Vixi thread",
+        "inProgress": "Sending to a Vixi thread",
+        "other": "Sending to a Vixi thread",
+        "stopped": "Stopped sending to a Vixi thread"
       }
     ]
   ],
-  "3632732db1ce1416": [
+  "4b65c559f3cf2386": [
     [
       "status",
       "select",
       {
-        "completed": "Waited for a T3 thread",
-        "declined": "Declined to wait for a T3 thread",
-        "failed": "Failed to wait for a T3 thread",
-        "inProgress": "Waiting for a T3 thread",
-        "other": "Waiting for a T3 thread",
-        "stopped": "Stopped waiting for a T3 thread"
+        "completed": "Waited for a Vixi thread",
+        "declined": "Declined to wait for a Vixi thread",
+        "failed": "Failed to wait for a Vixi thread",
+        "inProgress": "Waiting for a Vixi thread",
+        "other": "Waiting for a Vixi thread",
+        "stopped": "Stopped waiting for a Vixi thread"
       }
     ]
   ],
@@ -4495,17 +4495,17 @@
       }
     ]
   ],
-  "0f51af35ebc9e0b0": [
+  "ca2a15e6c7f98205": [
     [
       "status",
       "select",
       {
-        "completed": "Requested an interrupt of a T3 thread",
-        "declined": "Declined to interrupt a T3 thread",
-        "failed": "Failed to interrupt a T3 thread",
-        "inProgress": "Interrupting a T3 thread",
-        "other": "Interrupting a T3 thread",
-        "stopped": "Stopped interrupting a T3 thread"
+        "completed": "Requested an interrupt of a Vixi thread",
+        "declined": "Declined to interrupt a Vixi thread",
+        "failed": "Failed to interrupt a Vixi thread",
+        "inProgress": "Interrupting a Vixi thread",
+        "other": "Interrupting a Vixi thread",
+        "stopped": "Stopped interrupting a Vixi thread"
       }
     ]
   ],
@@ -5153,17 +5153,17 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
+  "39b571181a0dca45": [
     [
       "status",
       "select",
       {
-        "completed": "Updated T3 thread metadata",
-        "declined": "Declined to update T3 thread metadata",
-        "failed": "Failed to update T3 thread metadata",
-        "inProgress": "Updating T3 thread metadata",
-        "other": "Updating T3 thread metadata",
-        "stopped": "Stopped updating T3 thread metadata"
+        "completed": "Updated Vixi thread metadata",
+        "declined": "Declined to update Vixi thread metadata",
+        "failed": "Failed to update Vixi thread metadata",
+        "inProgress": "Updating Vixi thread metadata",
+        "other": "Updating Vixi thread metadata",
+        "stopped": "Stopped updating Vixi thread metadata"
       }
     ]
   ],
@@ -5550,7 +5550,7 @@
   "dd4c9171aa1932db": "Context handed off",
   "93518930036bf744": "Thread forked",
   "680804065f42e3a9": "Thread created",
-  "40a7e6fe2f6fce24": "Feedback for the T3 team",
+  "9f8830294b5f26d2": "Feedback for the Vixi team",
   "fd895c390f33d87d": "Move this thread",
   "804788512db53b4b": ["Link ", ["target"]],
   "3731506899160dae": "Tool call",
@@ -5713,15 +5713,15 @@
   "40c8e225eed10ca7": "Update a scheduled task",
   "0e50139ae52e8574": "Delete a scheduled task",
   "426e688beafeafb5": "Ask for a secret",
-  "65c6ae1b8c479bd9": "Create T3 threads",
-  "0bf893cf81f4d690": "Start a T3 thread",
-  "991645bf3b64de7e": "List T3 threads",
-  "fd3ad10da61be23e": "Read a T3 thread",
-  "a4ec28193a956093": "Send to a T3 thread",
-  "aff5dac41c1f2c66": "Wait for a T3 thread",
+  "49c888aff953f6d1": "Create Vixi threads",
+  "04004c233b2c70af": "Start a Vixi thread",
+  "f187090ef84e88e1": "List Vixi threads",
+  "d879c6cc49006cec": "Read a Vixi thread",
+  "1fc76a4c9ff7ed32": "Send to a Vixi thread",
+  "875cd1d9d9604452": "Wait for a Vixi thread",
   "6c0f36e93d8e8707": "Stop a workflow",
   "ad9eee7524568002": "Update background waits",
-  "19b48fcc52328f1a": "Interrupt a T3 thread",
+  "35555633c763b65e": "Interrupt a Vixi thread",
   "c2df5bdda884d8bc": "Hand off thread to a git worktree",
   "d27ed5407327d529": "Get thread worktree status",
   "fc504215ae399b8d": "Get preview browser status",
@@ -5768,7 +5768,7 @@
   "b8f026420851a65e": "Search thread content",
   "5f92fd5ae0997594": "Read thread transfers",
   "51dba0dc3fafe4af": "Organize a thread",
-  "aabc7679b1936396": "Update T3 thread metadata",
+  "62e2e25515f6ed4a": "Update Vixi thread metadata",
   "bfe15d7f26aa7012": "List workspace branches",
   "509b376752a0aaac": "List preview tabs",
   "289a225a6b746ff3": "Close a preview tab",
@@ -8564,13 +8564,13 @@
     ["label"],
     ", a different machine. Add it as its own environment instead."
   ],
-  "3f2ea6f5589103a3": [
+  "a8f2661ab3e32f72": [
     ["label"],
     " runs Vixi ",
     ["serverVersion"],
     ", but this desktop is ",
     ["appVersion"],
-    ", and that server could not accept its pairing. Restart the T3 server on ",
+    ", and that server could not accept its pairing. Restart the Vixi server on ",
     ["label"],
     " so it runs ",
     ["appVersion"],
@@ -9700,7 +9700,7 @@
   "2b36dc7c5be8ad4e": "Next media",
   "49e543f73bb88d18": "Reconnect to this environment and open the media again.",
   "d6b607cda6d4b09c": "The environment returned an invalid media URL.",
-  "4e0710d19dfc2e7e": "Send this report to the T3 team?",
+  "8ce757ef0bdb27fa": "Send this report to the Vixi team?",
   "87d0ae0723ba75d1": "This is everything that leaves your machine. Nothing is sent unless you press Send.",
   "bf19826f81484328": "Include the conversation",
   "ddb7e6f8ce99e657": "Only someone who can run agents on this machine can send or decline it.",
@@ -15522,7 +15522,7 @@
   "20f3cb39c1f669d7": "Could not disable ACP provider",
   "47d6ece51d3ebbb2": "Could not log out of ACP agent",
   "d625821545e3ae43": "Native sessions",
-  "d92270ccb20ba9fd": "Resume agent-owned conversations as T3 threads.",
+  "6941732410a57d0c": "Resume agent-owned conversations as Vixi threads.",
   "e516960215bf709e": "Add a project before importing sessions.",
   "8b3cdd5bc557db66": "Logging out",
   "5271f62a8c9e39ef": "Log out",
@@ -16289,7 +16289,7 @@
   "90f46dbf8782cfde": "Connect",
   "2c2103f711ffceb5": "Try sign-in in your browser",
   "f2400365e53495c3": "Other ways to connect",
-  "90ad13e5c4703e22": "Use T3 desktop for automatic return",
+  "a881da5be70392f5": "Use Vixi desktop for automatic return",
   "ee07cdc25d1562d0": "Update Codex",
   "c4e68ca143d1cb28": "Change account",
   "d356add77d113720": "Disconnect",
@@ -16669,7 +16669,7 @@
   "e2ac02a6e1c73828": ["Failed to send ", ["signal"], "."],
   "ce6972cd8f367f64": ["Could not send ", ["signal"]],
   "ffdd21efa04271ce": "Process already exited",
-  "9dc8e988e685158a": "The process is not a child of the T3 Server. It might already have exited.",
+  "571a3bf594a33d16": "The process is not a child of the Vixi server. It might already have exited.",
   "ed33043f6024489c": "Connect an environment to see diagnostics.",
   "09dcfad3da6317c4": "Checking diagnostics access…",
   "3eb589386105b027": "Live Processes",
@@ -16684,7 +16684,7 @@
   "d489f6ab9a0ef0cd": "Resource History",
   "2f19f17367b3ab23": "Refresh resource history",
   "cb4cf9fd738f6d4d": "CPU Time",
-  "4721d7f4ca1f7953": "Approximate active CPU time for the T3 server root process and its descendants during the selected window. It grows only while sampled processes use CPU and older samples leave as the window moves.",
+  "6629089e6410e394": "Approximate active CPU time for the Vixi server root process and its descendants during the selected window. It grows only while sampled processes use CPU and older samples leave as the window moves.",
   "683c45c1912cd9de": "Samples",
   "c3b9d0afcb711282": "In-memory process samples retained by the server. The server samples only while diagnostics is open, and this resets when the server restarts.",
   "6fc1033f8bf7f4ed": "Interval",
@@ -17394,9 +17394,6 @@
   "30744965b7824336": "Off",
   "67b629d0f2dcabdb": "When I ask",
   "7649181bd2173f19": "Automatic",
-  "a0027242afc82925": "Agents send no feedback to the T3 team.",
-  "453098c5d4f771bb": "When you ask, agents show you a short report about Vixi and send it to the T3 team if you approve.",
-  "89593677eb332f89": "Agents also report Vixi problems they hit on their own, such as a T3 tool that failed.",
   "9d32746c0e493ffb": "Beta",
   "305873990baf4738": "Group sidebar threads into project folders. Pinned threads stay on top, and Snoozed and Settled stay below the folders.",
   "36cb362e5532a52c": "Turn off boring sidebar",
@@ -17411,8 +17408,8 @@
   "76d55f86413808ad": "Group color background",
   "0fe6e693462795bc": "beta thread group tint colour background highlight sidebar",
   "8d64869059ad6f90": "Guest links",
+  "935647e02bd5c221": "Run multi-step workflows from files in the workflows folder of this server's Vixi home. Open them from the command palette. While off, nothing in that folder runs; runs wait until it is on again.",
   "1c1929d5704758d3": "Linked environments",
-  "612cd1682e2c6ea7": "Run multi-step workflows from files in the workflows folder of this server's T3 home. Open them from the command palette. While off, nothing in that folder runs; runs wait until it is on again.",
   "b43641ed4dc3539a": "Workflows",
   "1740c3938dd7faa9": "How many skipped runs each workflow keeps in its history. Older skipped runs are deleted; runs that did something are always kept.",
   "a8db80235fa5f820": "Reset skipped runs kept to default",
@@ -17424,7 +17421,7 @@
   "f8a01fc3a9618f08": "Agents reach HTTP MCP servers through Vixi, which signs them in and keeps the sign-in out of the agent's config. Servers signed in elsewhere sign in again here. Open threads switch over when their agent restarts.",
   "889c35cc22f62748": "MCP gateway",
   "a9a30551ce8c448f": "Simlock device hosts",
-  "852caba091be79ab": "On a Mac, clone new worktrees from a checkout cached in the T3 home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
+  "8224b66c9c7afd64": "On a Mac, clone new worktrees from a checkout cached in the Vixi home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
   "eaa192350a5a77de": "Fast worktree checkout",
   "c883c4e2a030429c": "The selected machines use different agent feedback modes.",
   "81db114dcfa23e26": "Agent feedback",
@@ -18253,7 +18250,7 @@
   "400a0f9306c4cf67": "Renderer",
   "c087e1da0dc9378b": "Electron utility",
   "3cbac41eddac50a5": "Monitor",
-  "82d18b1120d49c38": "T3 process",
+  "234978dc00322ae4": "Vixi process",
   "addc78bb457301d6": "Storage bytes",
   "dbcb24b060cb8669": "Logical bytes",
   "002cdca641ce0cb6": "All I/O bytes",
@@ -18389,7 +18386,7 @@
   "cd6fd6913adfa373": "Count",
   "4d05417a58dd4fc2": "No instrumented application I/O has been recorded yet.",
   "ca04162de1fbce83": "Refresh telemetry snapshot",
-  "2b067fba95e3312b": "T3 system footprint",
+  "278100dd30266673": "Vixi system footprint",
   "68adbf70a881158a": "Live native counters for the server, providers, terminals, desktop processes, and the monitor itself.",
   "d8aa38c63052c605": "Retry monitor",
   "1486685f8451aff4": "Host state",
@@ -18406,7 +18403,7 @@
     }
   ],
   "e3f32bcf2e8f7f4e": "Logical bytes by operation",
-  "1f9cf5bf4b81c465": "Native counters identify which process is reading or writing. These application-level counters identify known T3 operations so process spikes can be correlated with specific persistence and logging paths.",
+  "e0dadab308480658": "Native counters identify which process is reading or writing. These application-level counters identify known Vixi operations so process spikes can be correlated with specific persistence and logging paths.",
   "946ea8522e5f397c": "Approval for new devices is off, so a revoked device signed in to your Vixi Connect account can connect again on its own.",
   "080160002915c666": "Require approval for new devices",
   "73dd0f86f5363431": "The device has to be approved here before it can connect again.",
@@ -18432,7 +18429,7 @@
       }
     ]
   ],
-  "356a351409aa54b5": [["label"], " server"],
+  "c66cb6da5d66f3d4": [["label"], " server"],
   "7c16da895b8f6c2a": "Update",
   "b0c86b3130480d20": ["Switch off ", ["label"]],
   "84cc62623bcaa084": ["Switch on ", ["label"]],
@@ -18872,6 +18869,9 @@
   "f3941fb9826ff5bc": "Status and messages",
   "a6256e93c82bea1a": "Everything",
   "44f0287ad13c4ac1": "Never",
+  "8a36fcf82dc21fee": "Agents send no feedback to the Vixi team.",
+  "c5fda45ac6fb9cf1": "When you ask, agents show you a short report about Vixi and send it to the Vixi team if you approve.",
+  "c4c1cac7e57365b0": "Agents also report Vixi problems they hit on their own, such as a Vixi tool that failed.",
   "2fcaef7c15ea7ab2": "Could not confirm update",
   "a03f1edc7c67a30c": "Update confirmation failed.",
   "d37284be709c98cf": "Could not install update",
@@ -19972,7 +19972,7 @@
   "4d6851557ad60082": "Uncommitted changes",
   "768b9a26068535b1": "Edited tracked files",
   "80efb3b748eec039": [["counts"], " on every machine"],
-  "a075d846d0c9faef": "Folder where new worktrees are created, on any drive, such as D:\\worktrees or ~/worktrees. Existing worktrees stay where they are. Leave empty to use the T3 home folder.",
+  "6e79ef0d1a87142d": "Folder where new worktrees are created, on any drive, such as D:\\worktrees or ~/worktrees. Existing worktrees stay where they are. Leave empty to use the Vixi home folder.",
   "d8db23c37e3b4683": "Reset worktree location to default",
   "06488e13efb35ebc": "Worktree location",
   "95e2dbc011342486": ["Decrease ", ["label"]],

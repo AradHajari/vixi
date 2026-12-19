@@ -2463,7 +2463,7 @@
   "4453bd64f3953ed4": ["Folder konfiguracji, np. ", ["path"]],
   "200b118f02777c45": "Dodaj",
   "a7ddc2e3231f2462": "Odśwież środowiska",
-  "b7a9f45c51f95881": ["Zaloguj się do swojego konta T3, aby skonfigurować ", ["product"], "."],
+  "abd94184d3c40757": ["Zaloguj się do swojego konta Vixi, aby skonfigurować ", ["product"], "."],
   "ec88a8212d95fe67": "Nie pokazuj tego ponownie",
   "f340e3b7ed882d90": [
     "Pozostaje na Twoim koncie ",
@@ -2562,7 +2562,7 @@
   "20fb17df3ae85930": "Tap + to add one.",
   "ef0f6f154d1ba9dd": "Poproś agenta o widżet, np. „widżet z moimi otwartymi PR-ami”. Następnie dodaj widżet Vixi do ekranu początkowego i wybierz go.",
   "30744965b7824336": "Wyłączone",
-  "a0027242afc82925": "Agenci nie wysyłają feedbacku zespołowi T3.",
+  "8a36fcf82dc21fee": "Agenci nie wysyłają feedbacku zespołowi Vixi.",
   "67b629d0f2dcabdb": "Gdy zapytam",
   "0c642bfe7530bfda": "Gdy zapytasz, widzisz krótki raport i wysyłasz go po zatwierdzeniu.",
   "7649181bd2173f19": "Automatycznie",
@@ -2571,9 +2571,8 @@
   "84629ebbe25ce4a5": ["Informacje zwrotne agentów · ", ["label"]],
   "7f4410b72f4ab572": ["Beta: ", ["feature"]],
   "eaa192350a5a77de": "Szybki checkout worktree",
-  "852caba091be79ab": "Na Macu klonuj nowe worktree z checkoutu zapisanego w pamięci podręcznej w folderze domowym T3 zamiast zapisywać każdy plik. Używa normalnego checkoutu Gita, gdy się nie da. Wyłączenie usuwa pamięć podręczną.",
+  "8224b66c9c7afd64": "Na Macu klonuj nowe worktree z checkoutu zapisanego w pamięci podręcznej w folderze domowym Vixi zamiast zapisywać każdy plik. Używa normalnego checkoutu Gita, gdy się nie da. Wyłączenie usuwa pamięć podręczną.",
   "bfe8496c33b2169d": "Kompaktowanie w tle",
-  "6bcab932555ed08c": "Raporty trafiają do zespołu T3. Raport, o który poprosisz, jest najpierw pokazywany Tobie w karcie, wraz ze zarysami ostatnich tur. Włącz tam Dołącz rozmowę, aby dodać wiadomości tur, których dotyczy raport.",
   "e16a9dad2a2b646f": "Connect an environment to try its betas.",
   "2e9a0d339c3466d9": "The bottom bar shows the first three enabled sections alongside Settings. Remaining sections appear at the top of Settings. Hidden sections appear only here. Settings always stays last. Saved on this device.",
   "55e1dbf06069a49a": "Kolejność kart",
@@ -3002,6 +3001,7 @@
   "cc219dda86f357ab": "Wznawiaj przerwane wątki po aktualizacji lub ponownym uruchomieniu.",
   "ed2b58aa84b4ca1c": "Nie usypiaj, gdy pracują agenci",
   "6422aaf10e826a7a": "Powstrzymuj komputer przed usypianiem, gdy pracują agenci. Zamknięcie pokrywy laptopa nadal go usypia.",
+  "003042293aaaf4a1": "Raporty trafiają do zespołu Vixi. Raport, o który poprosisz, jest najpierw pokazywany Tobie w karcie, wraz ze zarysami ostatnich tur. Włącz tam Dołącz rozmowę, aby dodać wiadomości tur, których dotyczy raport.",
   "b35682794f0edef1": "Połączenia",
   "e629567149ce1724": "Konto T3",
   "d29aa6295b2ed960": "zaloguj się",
@@ -3640,8 +3640,8 @@
   "334d39ccc4da3883": "Enter values securely",
   "60bdf5a1798475b3": "Enter securely",
   "11635de46626cc0f": "Odrzuć",
-  "40a7e6fe2f6fce24": "Informacja zwrotna dla zespołu T3",
-  "04c01f2b2fd9f85e": "Wysłać ten raport do zespołu T3?",
+  "9f8830294b5f26d2": "Informacja zwrotna dla zespołu Vixi",
+  "5ee34b54ca058e94": "Wysłać ten raport do zespołu Vixi?",
   "b8cf226928423636": "To wszystko, co opuszcza Twoją maszynę. Nic nie zostanie wysłane, dopóki nie dotkniesz Wyślij.",
   "840a2c62208b6191": "Dołącz rozmowę",
   "3edaf4f782a485b3": "Tylko ktoś, kto może uruchamiać agentów na tej maszynie, może go wysłać lub odrzucić.",
@@ -8409,7 +8409,7 @@
   "805d4132c9755233": "Wersje nie zostały sprawdzone. Połącz hosta ponownie i sprawdź wersje.",
   "ee8f10f9673d9aa2": "Aktualizacja oczekuje. Wymagane narzędzia zainstalują się automatycznie przy następnym użyciu. Host potrzebuje dostępu do sieci; starsza instalacja nie jest używana jako zapas.",
   "97ecf466ac79272d": "Wymagane narzędzia instalują się automatycznie w razie potrzeby. Sprawdzanie wersji niczego nie instaluje ani nie uruchamia.",
-  "6f99299bcc321604": "Serwer T3 tego środowiska wybiera wersje narzędzi urządzeń dla siebie i swoich hostów SSH. Zaktualizuj ten serwer, aby otrzymać nowsze wersje narzędzi; aktualizacja samej przeglądarki lub aplikacji mobilnej nie aktualizuje zdalnego serwera.",
+  "4f406998b173166d": "Serwer Vixi tego środowiska wybiera wersje narzędzi urządzeń dla siebie i swoich hostów SSH. Zaktualizuj ten serwer, aby otrzymać nowsze wersje narzędzi; aktualizacja samej przeglądarki lub aplikacji mobilnej nie aktualizuje zdalnego serwera.",
   "eb6ece736b73c30b": "Brak podpisującego DPoP do autoryzacji żądania środowiska.",
   "1cc3606699b32265": "Nie udało się utworzyć dowodu autoryzacji żądania środowiska.",
   "b99d23b1147d1483": "Brak usługi autoryzacji relaya dla żądania środowiska.",
@@ -9744,87 +9744,87 @@
       }
     ]
   ],
-  "f07ed192005ff2e7": [
+  "fd98e6effb78cbc0": [
     [
       "status",
       "select",
       {
-        "completed": "Utworzono wątki T3",
-        "declined": "Odmówiono utworzenia wątków T3",
-        "failed": "Nie udało się utworzyć wątków T3",
-        "inProgress": "Tworzenie wątków T3",
-        "other": "Tworzenie wątków T3",
-        "stopped": "Zatrzymano tworzenie wątków T3"
+        "completed": "Utworzono wątki Vixi",
+        "declined": "Odmówiono utworzenia wątków Vixi",
+        "failed": "Nie udało się utworzyć wątków Vixi",
+        "inProgress": "Tworzenie wątków Vixi",
+        "other": "Tworzenie wątków Vixi",
+        "stopped": "Zatrzymano tworzenie wątków Vixi"
       }
     ]
   ],
-  "8cba2374c6af2325": [
+  "2bd9cb9f85817782": [
     [
       "status",
       "select",
       {
-        "completed": "Uruchomiono wątek T3",
-        "declined": "Odmówiono uruchomienia wątku T3",
-        "failed": "Nie udało się uruchomić wątku T3",
-        "inProgress": "Uruchamianie wątku T3",
-        "other": "Uruchamianie wątku T3",
-        "stopped": "Zatrzymano uruchamianie wątku T3"
+        "completed": "Uruchomiono wątek Vixi",
+        "declined": "Odmówiono uruchomienia wątku Vixi",
+        "failed": "Nie udało się uruchomić wątku Vixi",
+        "inProgress": "Uruchamianie wątku Vixi",
+        "other": "Uruchamianie wątku Vixi",
+        "stopped": "Zatrzymano uruchamianie wątku Vixi"
       }
     ]
   ],
-  "7143e444132a8d5a": [
+  "41b711e5fbb4128a": [
     [
       "status",
       "select",
       {
-        "completed": "Wyświetlono listę wątków T3",
-        "declined": "Odmówiono wyświetlenia listy wątków T3",
-        "failed": "Nie udało się wyświetlić listy wątków T3",
-        "inProgress": "Wyświetlanie listy wątków T3",
-        "other": "Wyświetlanie listy wątków T3",
-        "stopped": "Zatrzymano wyświetlanie listy wątków T3"
+        "completed": "Wyświetlono listę wątków Vixi",
+        "declined": "Odmówiono wyświetlenia listy wątków Vixi",
+        "failed": "Nie udało się wyświetlić listy wątków Vixi",
+        "inProgress": "Wyświetlanie listy wątków Vixi",
+        "other": "Wyświetlanie listy wątków Vixi",
+        "stopped": "Zatrzymano wyświetlanie listy wątków Vixi"
       }
     ]
   ],
-  "9361a5a94ab1a281": [
+  "bfa6d499c6e6627b": [
     [
       "status",
       "select",
       {
-        "completed": "Przeczytano wątek T3",
-        "declined": "Odmówiono przeczytania wątku T3",
-        "failed": "Nie udało się przeczytać wątku T3",
-        "inProgress": "Czytanie wątku T3",
-        "other": "Czytanie wątku T3",
-        "stopped": "Zatrzymano czytanie wątku T3"
+        "completed": "Przeczytano wątek Vixi",
+        "declined": "Odmówiono przeczytania wątku Vixi",
+        "failed": "Nie udało się przeczytać wątku Vixi",
+        "inProgress": "Czytanie wątku Vixi",
+        "other": "Czytanie wątku Vixi",
+        "stopped": "Zatrzymano czytanie wątku Vixi"
       }
     ]
   ],
-  "6a0a61799496d235": [
+  "d62d4dc68d3ac7fc": [
     [
       "status",
       "select",
       {
-        "completed": "Wysłano do wątku T3",
-        "declined": "Odmówiono wysłania do wątku T3",
-        "failed": "Nie udało się wysłać do wątku T3",
-        "inProgress": "Wysyłanie do wątku T3",
-        "other": "Wysyłanie do wątku T3",
-        "stopped": "Zatrzymano wysyłanie do wątku T3"
+        "completed": "Wysłano do wątku Vixi",
+        "declined": "Odmówiono wysłania do wątku Vixi",
+        "failed": "Nie udało się wysłać do wątku Vixi",
+        "inProgress": "Wysyłanie do wątku Vixi",
+        "other": "Wysyłanie do wątku Vixi",
+        "stopped": "Zatrzymano wysyłanie do wątku Vixi"
       }
     ]
   ],
-  "3632732db1ce1416": [
+  "4b65c559f3cf2386": [
     [
       "status",
       "select",
       {
-        "completed": "Oczekiwano na wątek T3",
-        "declined": "Odmówiono oczekiwania na wątek T3",
-        "failed": "Nie udało się doczekać na wątek T3",
-        "inProgress": "Oczekiwanie na wątek T3",
-        "other": "Oczekiwanie na wątek T3",
-        "stopped": "Zatrzymano oczekiwanie na wątek T3"
+        "completed": "Oczekiwano na wątek Vixi",
+        "declined": "Odmówiono oczekiwania na wątek Vixi",
+        "failed": "Nie udało się doczekać na wątek Vixi",
+        "inProgress": "Oczekiwanie na wątek Vixi",
+        "other": "Oczekiwanie na wątek Vixi",
+        "stopped": "Zatrzymano oczekiwanie na wątek Vixi"
       }
     ]
   ],
@@ -9856,17 +9856,17 @@
       }
     ]
   ],
-  "0f51af35ebc9e0b0": [
+  "ca2a15e6c7f98205": [
     [
       "status",
       "select",
       {
-        "completed": "Zażądano przerwania wątku T3",
-        "declined": "Odmówiono przerwania wątku T3",
-        "failed": "Nie udało się przerwać wątku T3",
-        "inProgress": "Przerywanie wątku T3",
-        "other": "Przerywanie wątku T3",
-        "stopped": "Zatrzymano przerywanie wątku T3"
+        "completed": "Zażądano przerwania wątku Vixi",
+        "declined": "Odmówiono przerwania wątku Vixi",
+        "failed": "Nie udało się przerwać wątku Vixi",
+        "inProgress": "Przerywanie wątku Vixi",
+        "other": "Przerywanie wątku Vixi",
+        "stopped": "Zatrzymano przerywanie wątku Vixi"
       }
     ]
   ],
@@ -10514,17 +10514,17 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
+  "39b571181a0dca45": [
     [
       "status",
       "select",
       {
-        "completed": "Zaktualizowano metadane wątku T3",
-        "declined": "Odmówiono zaktualizowania metadanych wątku T3",
-        "failed": "Nie udało się zaktualizować metadanych wątku T3",
-        "inProgress": "Aktualizowanie metadanych wątku T3",
-        "other": "Aktualizowanie metadanych wątku T3",
-        "stopped": "Zatrzymano aktualizowanie metadanych wątku T3"
+        "completed": "Zaktualizowano metadane wątku Vixi",
+        "declined": "Odmówiono zaktualizowania metadanych wątku Vixi",
+        "failed": "Nie udało się zaktualizować metadanych wątku Vixi",
+        "inProgress": "Aktualizowanie metadanych wątku Vixi",
+        "other": "Aktualizowanie metadanych wątku Vixi",
+        "stopped": "Zatrzymano aktualizowanie metadanych wątku Vixi"
       }
     ]
   ],
@@ -11097,15 +11097,15 @@
   "40c8e225eed10ca7": "Zaktualizuj zaplanowane zadanie",
   "0e50139ae52e8574": "Usuń zaplanowane zadanie",
   "426e688beafeafb5": "Poproś o sekret",
-  "65c6ae1b8c479bd9": "Utwórz wątki T3",
-  "0bf893cf81f4d690": "Uruchom wątek T3",
-  "991645bf3b64de7e": "Wyświetl listę wątków T3",
-  "fd3ad10da61be23e": "Przeczytaj wątek T3",
-  "a4ec28193a956093": "Wyślij do wątku T3",
-  "aff5dac41c1f2c66": "Czekaj na wątek T3",
+  "49c888aff953f6d1": "Utwórz wątki Vixi",
+  "04004c233b2c70af": "Uruchom wątek Vixi",
+  "f187090ef84e88e1": "Wyświetl listę wątków Vixi",
+  "d879c6cc49006cec": "Przeczytaj wątek Vixi",
+  "1fc76a4c9ff7ed32": "Wyślij do wątku Vixi",
+  "875cd1d9d9604452": "Czekaj na wątek Vixi",
   "6c0f36e93d8e8707": "Zatrzymaj workflowa",
   "ad9eee7524568002": "Zaktualizuj oczekiwania w tle",
-  "19b48fcc52328f1a": "Przerwij wątek T3",
+  "35555633c763b65e": "Przerwij wątek Vixi",
   "c2df5bdda884d8bc": "Przekaż wątek do worktree gita",
   "d27ed5407327d529": "Pobierz status worktree wątku",
   "fc504215ae399b8d": "Pobierz status przeglądarki podglądu",
@@ -11152,7 +11152,7 @@
   "b8f026420851a65e": "Przeszukaj treść wątku",
   "5f92fd5ae0997594": "Przeczytaj transfery wątku",
   "51dba0dc3fafe4af": "Zorganizuj wątek",
-  "aabc7679b1936396": "Zaktualizuj metadane wątku T3",
+  "62e2e25515f6ed4a": "Zaktualizuj metadane wątku Vixi",
   "bfe15d7f26aa7012": "Wyświetl listę gałęzi obszaru roboczego",
   "509b376752a0aaac": "Wyświetl listę kart podglądu",
   "289a225a6b746ff3": "Zamknij kartę podglądu",
@@ -13342,6 +13342,7 @@
   "3df28e6504fad0c4": "Użyj filtru powyżej, aby wybrać połączone środowisko.",
   "5debd2174f396089": "Wybrane checkouty projektu używają różnych wartości",
   "2e07ac73a545eb58": "Wybrane środowiska używają różnych wartości",
+  "41ba5ed1971e66e6": "Raporty trafiają do zespołu Vixi. Raport, o który poprosisz, jest najpierw pokazywany Tobie w karcie, wraz ze zarysami ostatnich tur. Włącz tam Dołącz rozmowę, aby dodać wiadomości tur, których dotyczy raport.",
   "3c65f5fcf5915911": "Mieszane",
   "373a91e6afc23b7b": [
     "Niektóre ustawienia są zarządzane przez ",
@@ -13393,7 +13394,6 @@
   "c8c52fccfab3ed12": "Dni bezczynności",
   "bd1801b4c1402c9f": "Domyślne automatyczne dokańczanie różni się",
   "a39859173ceced06": "Składaj wątki robocze i monitorujące do Sekcji roboczej. Wracają na górę listy, gdy Cię potrzebują. Gdy to jest włączone, aktywne wątki są uporządkowane według czasu i nie można ich przenosić.",
-  "3a260203f2c67208": "Raporty trafiają do zespołu T3. Raport, o który poprosisz, jest najpierw pokazywany Tobie w karcie, wraz ze zarysami ostatnich tur. Włącz tam Dołącz rozmowę, aby dodać wiadomości tur, których dotyczy raport.",
   "dd96626316161779": ["Pobrać ", ["model"], "?"],
   "99efdf5c165f63db": [
     ["environment"],
@@ -13561,7 +13561,7 @@
   ],
   "cd33167e7c49cac0": "To działanie wymaga zapisanego wątku.",
   "bd011a70a5d3a000": "Nie udało się wykonać pull",
-  "4e0710d19dfc2e7e": "Wysłać ten raport do zespołu T3?",
+  "8ce757ef0bdb27fa": "Wysłać ten raport do zespołu Vixi?",
   "bddfc683c21e1362": "To wszystko, co opuszcza Twoją maszynę. Nic nie zostanie wysłane, dopóki nie dotkniesz Wyślij.",
   "bf19826f81484328": "Dołącz rozmowę",
   "ddb7e6f8ce99e657": "Tylko ktoś, kto może uruchamiać agentów na tej maszynie, może go wysłać lub odrzucić.",

@@ -2316,7 +2316,7 @@
   "4453bd64f3953ed4": ["Konfigurationsordner, z. B. ", ["path"]],
   "200b118f02777c45": "Hinzufügen",
   "a7ddc2e3231f2462": "Umgebungen aktualisieren",
-  "b7a9f45c51f95881": ["Melde dich bei deinem T3-Konto an, um ", ["product"], " einzurichten."],
+  "abd94184d3c40757": ["Melde dich bei deinem Vixi-Konto an, um ", ["product"], " einzurichten."],
   "ec88a8212d95fe67": "Nicht mehr anzeigen",
   "f340e3b7ed882d90": [
     "Er bleibt in deinem ",
@@ -2417,7 +2417,7 @@
   "20fb17df3ae85930": "Tippe auf +, um eine hinzuzufügen.",
   "ef0f6f154d1ba9dd": "Bitte einen Agenten um ein Widget, etwa „ein Widget mit meinen offenen PRs“. Füge dann das Vixi-Widget zu deinem Home-Bildschirm hinzu und wähle es aus.",
   "30744965b7824336": "Aus",
-  "a0027242afc82925": "Agenten senden kein Feedback an das T3-Team.",
+  "8a36fcf82dc21fee": "Agenten senden kein Feedback an das Vixi-Team.",
   "67b629d0f2dcabdb": "Wenn ich darum bitte",
   "0c642bfe7530bfda": "Wenn du darum bittest, siehst du einen kurzen Bericht und sendest ihn, wenn du zustimmst.",
   "7649181bd2173f19": "Automatisch",
@@ -2426,9 +2426,8 @@
   "84629ebbe25ce4a5": ["Agenten-Feedback · ", ["label"]],
   "7f4410b72f4ab572": ["Beta: ", ["feature"]],
   "eaa192350a5a77de": "Schneller Worktree-Checkout",
-  "852caba091be79ab": "Auf einem Mac neue Worktrees aus einem im T3-Home-Ordner zwischengespeicherten Checkout klonen, statt jede Datei zu schreiben. Verwendet den normalen Git-Checkout, wenn das nicht geht. Beim Ausschalten wird der Cache gelöscht.",
+  "8224b66c9c7afd64": "Auf einem Mac neue Worktrees aus einem im Vixi-Home-Ordner zwischengespeicherten Checkout klonen, statt jede Datei zu schreiben. Verwendet den normalen Git-Checkout, wenn das nicht geht. Beim Ausschalten wird der Cache gelöscht.",
   "bfe8496c33b2169d": "Komprimierung im Hintergrund",
-  "6bcab932555ed08c": "Berichte gehen an das T3-Team. Ein von dir angeforderter Bericht wird dir zuerst in einer Karte mit einer Übersicht der letzten Runden angezeigt. Aktiviere dort „Unterhaltung mitsenden“, um die Nachrichten der Runden hinzuzufügen, um die es im Bericht geht.",
   "e16a9dad2a2b646f": "Verbinde eine Umgebung, um ihre Betas auszuprobieren.",
   "2e9a0d339c3466d9": "The bottom bar shows the first three enabled sections alongside Settings. Remaining sections appear at the top of Settings. Hidden sections appear only here. Settings always stays last. Saved on this device.",
   "55e1dbf06069a49a": "Tab-Reihenfolge",
@@ -2871,6 +2870,7 @@
   "cc219dda86f357ab": "Unterbrochene Threads nach einem Update oder Neustart fortsetzen.",
   "ed2b58aa84b4ca1c": "Wach halten, während Agenten arbeiten",
   "6422aaf10e826a7a": "Verhindern, dass der Computer in den Ruhezustand wechselt, während Agenten arbeiten. Das Zuklappen eines Laptops versetzt ihn trotzdem in den Ruhezustand.",
+  "003042293aaaf4a1": "Berichte gehen an das Vixi-Team. Ein von dir angeforderter Bericht wird dir zuerst in einer Karte mit einer Übersicht der letzten Runden angezeigt. Aktiviere dort „Unterhaltung mitsenden“, um die Nachrichten der Runden hinzuzufügen, um die es im Bericht geht.",
   "b35682794f0edef1": "Verbindungen",
   "e629567149ce1724": "T3-Konto",
   "d29aa6295b2ed960": "anmelden",
@@ -3493,8 +3493,8 @@
   "334d39ccc4da3883": "Werte sicher eingeben",
   "60bdf5a1798475b3": "Sicher eingeben",
   "11635de46626cc0f": "Ablehnen",
-  "40a7e6fe2f6fce24": "Feedback für das T3-Team",
-  "04c01f2b2fd9f85e": "Diesen Bericht an das T3-Team senden?",
+  "9f8830294b5f26d2": "Feedback für das Vixi-Team",
+  "5ee34b54ca058e94": "Diesen Bericht an das Vixi-Team senden?",
   "b8cf226928423636": "Das ist alles, was deinen Rechner verlässt. Erst wenn du auf Senden tippst, wird etwas gesendet.",
   "840a2c62208b6191": "Unterhaltung mitsenden",
   "3edaf4f782a485b3": "Nur wer auf diesem Rechner Agenten ausführen kann, kann den Bericht senden oder ablehnen.",
@@ -7689,7 +7689,7 @@
   "805d4132c9755233": "Die Versionen wurden nicht geprüft. Verbinde den Host neu und prüfe die Versionen.",
   "ee8f10f9673d9aa2": "Update ausstehend. Die erforderlichen Tools werden bei der nächsten Verwendung automatisch installiert. Der Host braucht Netzwerkzugriff; eine ältere Installation wird nicht als Ersatz verwendet.",
   "97ecf466ac79272d": "Erforderliche Tools werden bei Bedarf automatisch installiert. Das Prüfen der Versionen installiert oder startet nichts.",
-  "6f99299bcc321604": "Der T3-Server dieser Umgebung wählt die Versionen der Geräte-Tools für sich und seine SSH-Hosts selbst. Aktualisiere diesen Server, um neuere Tool-Versionen zu erhalten; ein Update nur deines Browsers oder der mobilen App aktualisiert keinen Remote-Server.",
+  "4f406998b173166d": "Der Vixi-Server dieser Umgebung wählt die Versionen der Geräte-Tools für sich und seine SSH-Hosts selbst. Aktualisiere diesen Server, um neuere Tool-Versionen zu erhalten; ein Update nur deines Browsers oder der mobilen App aktualisiert keinen Remote-Server.",
   "eb6ece736b73c30b": "Kein DPoP-Signierer verfügbar, um die Anfrage an die Umgebung zu autorisieren.",
   "1cc3606699b32265": "Der Autorisierungsnachweis für die Anfrage an die Umgebung konnte nicht erstellt werden.",
   "b99d23b1147d1483": "Kein Relay-Autorisierungsdienst für die Anfrage an die Umgebung verfügbar.",
@@ -9002,87 +9002,87 @@
       }
     ]
   ],
-  "f07ed192005ff2e7": [
+  "fd98e6effb78cbc0": [
     [
       "status",
       "select",
       {
-        "completed": "T3-Threads erstellt",
-        "declined": "Erstellen von T3-Threads abgelehnt",
-        "failed": "T3-Threads konnten nicht erstellt werden",
-        "inProgress": "T3-Threads werden erstellt",
-        "other": "T3-Threads werden erstellt",
-        "stopped": "Erstellen von T3-Threads abgebrochen"
+        "completed": "Vixi-Threads erstellt",
+        "declined": "Erstellen von Vixi-Threads abgelehnt",
+        "failed": "Vixi-Threads konnten nicht erstellt werden",
+        "inProgress": "Vixi-Threads werden erstellt",
+        "other": "Vixi-Threads werden erstellt",
+        "stopped": "Erstellen von Vixi-Threads abgebrochen"
       }
     ]
   ],
-  "8cba2374c6af2325": [
+  "2bd9cb9f85817782": [
     [
       "status",
       "select",
       {
-        "completed": "T3-Thread gestartet",
-        "declined": "Starten eines T3-Threads abgelehnt",
-        "failed": "T3-Thread konnte nicht gestartet werden",
-        "inProgress": "T3-Thread wird gestartet",
-        "other": "T3-Thread wird gestartet",
-        "stopped": "Starten eines T3-Threads abgebrochen"
+        "completed": "Vixi-Thread gestartet",
+        "declined": "Starten eines Vixi-Threads abgelehnt",
+        "failed": "Vixi-Thread konnte nicht gestartet werden",
+        "inProgress": "Vixi-Thread wird gestartet",
+        "other": "Vixi-Thread wird gestartet",
+        "stopped": "Starten eines Vixi-Threads abgebrochen"
       }
     ]
   ],
-  "7143e444132a8d5a": [
+  "41b711e5fbb4128a": [
     [
       "status",
       "select",
       {
-        "completed": "T3-Threads aufgelistet",
-        "declined": "Auflisten von T3-Threads abgelehnt",
-        "failed": "T3-Threads konnten nicht aufgelistet werden",
-        "inProgress": "T3-Threads werden aufgelistet",
-        "other": "T3-Threads werden aufgelistet",
-        "stopped": "Auflisten von T3-Threads abgebrochen"
+        "completed": "Vixi-Threads aufgelistet",
+        "declined": "Auflisten von Vixi-Threads abgelehnt",
+        "failed": "Vixi-Threads konnten nicht aufgelistet werden",
+        "inProgress": "Vixi-Threads werden aufgelistet",
+        "other": "Vixi-Threads werden aufgelistet",
+        "stopped": "Auflisten von Vixi-Threads abgebrochen"
       }
     ]
   ],
-  "9361a5a94ab1a281": [
+  "bfa6d499c6e6627b": [
     [
       "status",
       "select",
       {
-        "completed": "T3-Thread gelesen",
-        "declined": "Lesen eines T3-Threads abgelehnt",
-        "failed": "T3-Thread konnte nicht gelesen werden",
-        "inProgress": "T3-Thread wird gelesen",
-        "other": "T3-Thread wird gelesen",
-        "stopped": "Lesen eines T3-Threads abgebrochen"
+        "completed": "Vixi-Thread gelesen",
+        "declined": "Lesen eines Vixi-Threads abgelehnt",
+        "failed": "Vixi-Thread konnte nicht gelesen werden",
+        "inProgress": "Vixi-Thread wird gelesen",
+        "other": "Vixi-Thread wird gelesen",
+        "stopped": "Lesen eines Vixi-Threads abgebrochen"
       }
     ]
   ],
-  "6a0a61799496d235": [
+  "d62d4dc68d3ac7fc": [
     [
       "status",
       "select",
       {
-        "completed": "An einen T3-Thread gesendet",
-        "declined": "Senden an einen T3-Thread abgelehnt",
-        "failed": "Senden an einen T3-Thread fehlgeschlagen",
-        "inProgress": "Wird an einen T3-Thread gesendet",
-        "other": "Wird an einen T3-Thread gesendet",
-        "stopped": "Senden an einen T3-Thread abgebrochen"
+        "completed": "An einen Vixi-Thread gesendet",
+        "declined": "Senden an einen Vixi-Thread abgelehnt",
+        "failed": "Senden an einen Vixi-Thread fehlgeschlagen",
+        "inProgress": "Wird an einen Vixi-Thread gesendet",
+        "other": "Wird an einen Vixi-Thread gesendet",
+        "stopped": "Senden an einen Vixi-Thread abgebrochen"
       }
     ]
   ],
-  "3632732db1ce1416": [
+  "4b65c559f3cf2386": [
     [
       "status",
       "select",
       {
-        "completed": "Auf einen T3-Thread gewartet",
-        "declined": "Warten auf einen T3-Thread abgelehnt",
-        "failed": "Warten auf einen T3-Thread fehlgeschlagen",
-        "inProgress": "Wartet auf einen T3-Thread",
-        "other": "Wartet auf einen T3-Thread",
-        "stopped": "Warten auf einen T3-Thread abgebrochen"
+        "completed": "Auf einen Vixi-Thread gewartet",
+        "declined": "Warten auf einen Vixi-Thread abgelehnt",
+        "failed": "Warten auf einen Vixi-Thread fehlgeschlagen",
+        "inProgress": "Wartet auf einen Vixi-Thread",
+        "other": "Wartet auf einen Vixi-Thread",
+        "stopped": "Warten auf einen Vixi-Thread abgebrochen"
       }
     ]
   ],
@@ -9114,17 +9114,17 @@
       }
     ]
   ],
-  "0f51af35ebc9e0b0": [
+  "ca2a15e6c7f98205": [
     [
       "status",
       "select",
       {
-        "completed": "Unterbrechung eines T3-Threads angefordert",
-        "declined": "Unterbrechen eines T3-Threads abgelehnt",
-        "failed": "T3-Thread konnte nicht unterbrochen werden",
-        "inProgress": "T3-Thread wird unterbrochen",
-        "other": "T3-Thread wird unterbrochen",
-        "stopped": "Unterbrechen eines T3-Threads abgebrochen"
+        "completed": "Unterbrechung eines Vixi-Threads angefordert",
+        "declined": "Unterbrechen eines Vixi-Threads abgelehnt",
+        "failed": "Vixi-Thread konnte nicht unterbrochen werden",
+        "inProgress": "Vixi-Thread wird unterbrochen",
+        "other": "Vixi-Thread wird unterbrochen",
+        "stopped": "Unterbrechen eines Vixi-Threads abgebrochen"
       }
     ]
   ],
@@ -9772,17 +9772,17 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
+  "39b571181a0dca45": [
     [
       "status",
       "select",
       {
-        "completed": "Metadaten des T3-Threads aktualisiert",
-        "declined": "Aktualisieren der Metadaten des T3-Threads abgelehnt",
-        "failed": "Metadaten des T3-Threads konnten nicht aktualisiert werden",
-        "inProgress": "Metadaten des T3-Threads werden aktualisiert",
-        "other": "Metadaten des T3-Threads werden aktualisiert",
-        "stopped": "Aktualisieren der Metadaten des T3-Threads abgebrochen"
+        "completed": "Metadaten des Vixi-Threads aktualisiert",
+        "declined": "Aktualisieren der Metadaten des Vixi-Threads abgelehnt",
+        "failed": "Metadaten des Vixi-Threads konnten nicht aktualisiert werden",
+        "inProgress": "Metadaten des Vixi-Threads werden aktualisiert",
+        "other": "Metadaten des Vixi-Threads werden aktualisiert",
+        "stopped": "Aktualisieren der Metadaten des Vixi-Threads abgebrochen"
       }
     ]
   ],
@@ -10355,15 +10355,15 @@
   "40c8e225eed10ca7": "Geplante Aufgabe aktualisieren",
   "0e50139ae52e8574": "Geplante Aufgabe löschen",
   "426e688beafeafb5": "Nach einem Geheimnis fragen",
-  "65c6ae1b8c479bd9": "T3-Threads erstellen",
-  "0bf893cf81f4d690": "T3-Thread starten",
-  "991645bf3b64de7e": "T3-Threads auflisten",
-  "fd3ad10da61be23e": "T3-Thread lesen",
-  "a4ec28193a956093": "An einen T3-Thread senden",
-  "aff5dac41c1f2c66": "Auf einen T3-Thread warten",
+  "49c888aff953f6d1": "Vixi-Threads erstellen",
+  "04004c233b2c70af": "Vixi-Thread starten",
+  "f187090ef84e88e1": "Vixi-Threads auflisten",
+  "d879c6cc49006cec": "Vixi-Thread lesen",
+  "1fc76a4c9ff7ed32": "An einen Vixi-Thread senden",
+  "875cd1d9d9604452": "Auf einen Vixi-Thread warten",
   "6c0f36e93d8e8707": "Workflow stoppen",
   "ad9eee7524568002": "Hintergrund-Wartevorgänge aktualisieren",
-  "19b48fcc52328f1a": "T3-Thread unterbrechen",
+  "35555633c763b65e": "Vixi-Thread unterbrechen",
   "c2df5bdda884d8bc": "Thread an einen Git-Worktree übergeben",
   "d27ed5407327d529": "Worktree-Status des Threads abrufen",
   "fc504215ae399b8d": "Status des Vorschaubrowsers abrufen",
@@ -10410,7 +10410,7 @@
   "b8f026420851a65e": "Thread-Inhalte durchsuchen",
   "5f92fd5ae0997594": "Thread-Übertragungen lesen",
   "51dba0dc3fafe4af": "Thread organisieren",
-  "aabc7679b1936396": "Metadaten des T3-Threads aktualisieren",
+  "62e2e25515f6ed4a": "Metadaten des Vixi-Threads aktualisieren",
   "bfe15d7f26aa7012": "Branches des Arbeitsbereichs auflisten",
   "509b376752a0aaac": "Vorschau-Tabs auflisten",
   "289a225a6b746ff3": "Vorschau-Tab schließen",
@@ -12349,6 +12349,7 @@
   "3df28e6504fad0c4": "Verwende den Filter oben, um eine verbundene Umgebung auszuwählen.",
   "5debd2174f396089": "Ausgewählte Projekt-Checkouts verwenden unterschiedliche Werte",
   "2e07ac73a545eb58": "Ausgewählte Umgebungen verwenden unterschiedliche Werte",
+  "41ba5ed1971e66e6": "Berichte gehen an das Vixi-Team. Ein von dir angeforderter Bericht wird dir zuerst in einer Karte mit einer Übersicht der letzten Runden angezeigt. Aktiviere dort „Unterhaltung mitsenden“, um die Nachrichten der Runden hinzuzufügen, um die es im Bericht geht.",
   "3c65f5fcf5915911": "Gemischt",
   "373a91e6afc23b7b": [
     "Einige Einstellungen werden von ",
@@ -12400,7 +12401,6 @@
   "c8c52fccfab3ed12": "Inaktive Tage",
   "bd1801b4c1402c9f": "Standards für automatisches Erledigen unterscheiden sich",
   "a39859173ceced06": "Laufende und überwachende Threads im Bereich „In Arbeit“ bündeln. Sie rücken in der Liste wieder nach oben, sobald sie dich brauchen. Solange das aktiv ist, werden aktive Threads nach Zeit sortiert und können nicht verschoben werden.",
-  "3a260203f2c67208": "Berichte gehen an das T3-Team. Ein von dir angeforderter Bericht wird dir zuerst in einer Karte mit einer Übersicht der letzten Runden angezeigt. Aktiviere dort „Unterhaltung mitsenden“, um die Nachrichten der Runden hinzuzufügen, um die es im Bericht geht.",
   "dd96626316161779": [["model"], " herunterladen?"],
   "99efdf5c165f63db": [
     ["environment"],
@@ -12570,7 +12570,7 @@
   ],
   "cd33167e7c49cac0": "Diese Aktion braucht einen gespeicherten Thread.",
   "bd011a70a5d3a000": "Pullen fehlgeschlagen",
-  "4e0710d19dfc2e7e": "Diesen Bericht an das T3-Team senden?",
+  "8ce757ef0bdb27fa": "Diesen Bericht an das Vixi-Team senden?",
   "bddfc683c21e1362": "Das ist alles, was deinen Rechner verlässt. Erst wenn du auf Senden tippst, wird etwas gesendet.",
   "bf19826f81484328": "Unterhaltung mitsenden",
   "ddb7e6f8ce99e657": "Nur wer auf diesem Rechner Agenten ausführen kann, kann den Bericht senden oder ablehnen.",

@@ -604,29 +604,29 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
         msg`${select(
           { status },
           {
-            inProgress: "Creating T3 threads",
-            completed: "Created T3 threads",
-            failed: "Failed to create T3 threads",
-            declined: "Declined to create T3 threads",
-            stopped: "Stopped creating T3 threads",
-            other: "Creating T3 threads",
+            inProgress: "Creating Vixi threads",
+            completed: "Created Vixi threads",
+            failed: "Failed to create Vixi threads",
+            declined: "Declined to create Vixi threads",
+            stopped: "Stopped creating Vixi threads",
+            other: "Creating Vixi threads",
           },
         )}`,
     },
   ],
   [
-    "Start\nStarting\nStarted\na T3 thread",
+    "Start\nStarting\nStarted\na Vixi thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Starting a T3 thread",
-            completed: "Started a T3 thread",
-            failed: "Failed to start a T3 thread",
-            declined: "Declined to start a T3 thread",
-            stopped: "Stopped starting a T3 thread",
-            other: "Starting a T3 thread",
+            inProgress: "Starting a Vixi thread",
+            completed: "Started a Vixi thread",
+            failed: "Failed to start a Vixi thread",
+            declined: "Declined to start a Vixi thread",
+            stopped: "Stopped starting a Vixi thread",
+            other: "Starting a Vixi thread",
           },
         )}`,
     },
@@ -638,63 +638,63 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
         msg`${select(
           { status },
           {
-            inProgress: "Listing T3 threads",
-            completed: "Listed T3 threads",
-            failed: "Failed to list T3 threads",
-            declined: "Declined to list T3 threads",
-            stopped: "Stopped listing T3 threads",
-            other: "Listing T3 threads",
+            inProgress: "Listing Vixi threads",
+            completed: "Listed Vixi threads",
+            failed: "Failed to list Vixi threads",
+            declined: "Declined to list Vixi threads",
+            stopped: "Stopped listing Vixi threads",
+            other: "Listing Vixi threads",
           },
         )}`,
     },
   ],
   [
-    "Read\nReading\nRead\na T3 thread",
+    "Read\nReading\nRead\na Vixi thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Reading a T3 thread",
-            completed: "Read a T3 thread",
-            failed: "Failed to read a T3 thread",
-            declined: "Declined to read a T3 thread",
-            stopped: "Stopped reading a T3 thread",
-            other: "Reading a T3 thread",
+            inProgress: "Reading a Vixi thread",
+            completed: "Read a Vixi thread",
+            failed: "Failed to read a Vixi thread",
+            declined: "Declined to read a Vixi thread",
+            stopped: "Stopped reading a Vixi thread",
+            other: "Reading a Vixi thread",
           },
         )}`,
     },
   ],
   [
-    "Send\nSending\nSent\nto a T3 thread",
+    "Send\nSending\nSent\nto a Vixi thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Sending to a T3 thread",
-            completed: "Sent to a T3 thread",
-            failed: "Failed to send to a T3 thread",
-            declined: "Declined to send to a T3 thread",
-            stopped: "Stopped sending to a T3 thread",
-            other: "Sending to a T3 thread",
+            inProgress: "Sending to a Vixi thread",
+            completed: "Sent to a Vixi thread",
+            failed: "Failed to send to a Vixi thread",
+            declined: "Declined to send to a Vixi thread",
+            stopped: "Stopped sending to a Vixi thread",
+            other: "Sending to a Vixi thread",
           },
         )}`,
     },
   ],
   [
-    "Wait\nWaiting\nWaited\nfor a T3 thread",
+    "Wait\nWaiting\nWaited\nfor a Vixi thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Waiting for a T3 thread",
-            completed: "Waited for a T3 thread",
-            failed: "Failed to wait for a T3 thread",
-            declined: "Declined to wait for a T3 thread",
-            stopped: "Stopped waiting for a T3 thread",
-            other: "Waiting for a T3 thread",
+            inProgress: "Waiting for a Vixi thread",
+            completed: "Waited for a Vixi thread",
+            failed: "Failed to wait for a Vixi thread",
+            declined: "Declined to wait for a Vixi thread",
+            stopped: "Stopped waiting for a Vixi thread",
+            other: "Waiting for a Vixi thread",
           },
         )}`,
     },
@@ -734,18 +734,18 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
     },
   ],
   [
-    "Interrupt\nInterrupting\nRequested an interrupt of\na T3 thread",
+    "Interrupt\nInterrupting\nRequested an interrupt of\na Vixi thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Interrupting a T3 thread",
-            completed: "Requested an interrupt of a T3 thread",
-            failed: "Failed to interrupt a T3 thread",
-            declined: "Declined to interrupt a T3 thread",
-            stopped: "Stopped interrupting a T3 thread",
-            other: "Interrupting a T3 thread",
+            inProgress: "Interrupting a Vixi thread",
+            completed: "Requested an interrupt of a Vixi thread",
+            failed: "Failed to interrupt a Vixi thread",
+            declined: "Declined to interrupt a Vixi thread",
+            stopped: "Stopped interrupting a Vixi thread",
+            other: "Interrupting a Vixi thread",
           },
         )}`,
     },
@@ -1539,12 +1539,12 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
         msg`${select(
           { status },
           {
-            inProgress: "Updating T3 thread metadata",
-            completed: "Updated T3 thread metadata",
-            failed: "Failed to update T3 thread metadata",
-            declined: "Declined to update T3 thread metadata",
-            stopped: "Stopped updating T3 thread metadata",
-            other: "Updating T3 thread metadata",
+            inProgress: "Updating Vixi thread metadata",
+            completed: "Updated Vixi thread metadata",
+            failed: "Failed to update Vixi thread metadata",
+            declined: "Declined to update Vixi thread metadata",
+            stopped: "Stopped updating Vixi thread metadata",
+            other: "Updating Vixi thread metadata",
           },
         )}`,
     },

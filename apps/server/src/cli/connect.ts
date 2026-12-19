@@ -255,7 +255,7 @@ const CLOUD_CLI_LIVE_SERVER_TIMEOUT = Duration.seconds(5);
 const confirmRelayClientInstall = (version: string) =>
   Prompt.run(
     Prompt.Confirm({
-      message: `The T3 relay client is required for Vixi Connect. Download and install version ${version}?`,
+      message: `The Vixi relay client is required for Vixi Connect. Download and install version ${version}?`,
       initial: false,
     }),
   );
@@ -387,7 +387,7 @@ export const waitForReachability = Effect.fn("cloud.cli.wait_for_reachability")(
   yield* Console.error(
     formatAlertBox(
       last === null
-        ? "✕ Could not check Vixi Connect\n  The T3 server on this machine did not answer.\n  Fix: run `vixi service status`, then `vixi connect status`."
+        ? "✕ Could not check Vixi Connect\n  The Vixi server on this machine did not answer.\n  Fix: run `vixi service status`, then `vixi connect status`."
         : formatReachabilityFailure(last),
     ),
   );
@@ -481,11 +481,11 @@ const reportCloudDisconnectResults = Effect.fn("cloud.cli.report_disconnect_resu
       yield* Console.warn(
         input.clearAuthorization
           ? "Could not revoke the relay-side environment record before signing out.\nThe stored CLI authorization was still removed locally."
-          : `Could not revoke the relay-side environment record yet.\nRun \`${yield* resolveHostCliHint("connect unlink", input.baseDir)}\` again when the relay is reachable, or deregister it from the Vixi Connect page of your T3 account.`,
+          : `Could not revoke the relay-side environment record yet.\nRun \`${yield* resolveHostCliHint("connect unlink", input.baseDir)}\` again when the relay is reachable, or deregister it from the Vixi Connect page of your Vixi account.`,
       );
     } else if (input.relayResult.value.status === "not-authenticated") {
       yield* Console.warn(
-        `The relay-side environment record was not revoked.\nDeregister it from the Vixi Connect page of your T3 account, or run \`${yield* resolveHostCliHint("connect login", input.baseDir)}\` and retry.`,
+        `The relay-side environment record was not revoked.\nDeregister it from the Vixi Connect page of your Vixi account, or run \`${yield* resolveHostCliHint("connect login", input.baseDir)}\` and retry.`,
       );
     } else if (input.relayResult.value.status === "revoked") {
       yield* Console.log("Revoked the relay-side environment record.");

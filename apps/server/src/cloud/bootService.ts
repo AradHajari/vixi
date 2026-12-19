@@ -763,7 +763,7 @@ export class BootServiceBaseDirUnsupportedError extends Schema.TaggedError<BootS
   { baseDir: Schema.String },
 ) {
   override get message(): string {
-    return `systemd cannot run Vixi from ${JSON.stringify(this.baseDir)}: the path contains a quote, backslash or control character. Choose another T3 home with --base-dir.`;
+    return `systemd cannot run Vixi from ${JSON.stringify(this.baseDir)}: the path contains a quote, backslash or control character. Choose another Vixi home with --base-dir.`;
   }
 
   override get [CliError.userMessage]() {

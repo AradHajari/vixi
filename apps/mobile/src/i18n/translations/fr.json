@@ -2361,7 +2361,7 @@
   "4453bd64f3953ed4": ["Dossier de configuration, ex. ", ["path"]],
   "200b118f02777c45": "Ajouter",
   "a7ddc2e3231f2462": "Actualiser les environnements",
-  "b7a9f45c51f95881": ["Connectez-vous à votre compte T3 pour configurer ", ["product"], "."],
+  "abd94184d3c40757": ["Connectez-vous à votre compte Vixi pour configurer ", ["product"], "."],
   "ec88a8212d95fe67": "Ne plus afficher",
   "f340e3b7ed882d90": [
     "Il reste sur votre compte ",
@@ -2460,7 +2460,7 @@
   "20fb17df3ae85930": "Touchez + pour en ajouter une.",
   "ef0f6f154d1ba9dd": "Demandez un widget à un agent, par exemple « un widget avec mes PR ouvertes ». Ajoutez ensuite le widget Vixi à votre écran d’accueil et sélectionnez-le.",
   "30744965b7824336": "Désactivé",
-  "a0027242afc82925": "Les agents n'envoient aucun retour à l'équipe T3.",
+  "8a36fcf82dc21fee": "Les agents n'envoient aucun retour à l'équipe Vixi.",
   "67b629d0f2dcabdb": "À ma demande",
   "0c642bfe7530bfda": "À votre demande, un court rapport vous est présenté et vous l'envoyez si vous l'approuvez.",
   "7649181bd2173f19": "Automatique",
@@ -2469,9 +2469,8 @@
   "84629ebbe25ce4a5": ["Retours des agents · ", ["label"]],
   "7f4410b72f4ab572": ["Bêta : ", ["feature"]],
   "eaa192350a5a77de": "Checkout rapide des worktrees",
-  "852caba091be79ab": "Sur Mac, clone les nouveaux worktrees depuis une copie en cache dans le dossier T3 home au lieu d’écrire chaque fichier. Utilise le checkout Git normal quand ce n’est pas possible. La désactivation supprime le cache.",
+  "8224b66c9c7afd64": "Sur Mac, clone les nouveaux worktrees depuis une copie en cache dans le dossier Vixi home au lieu d’écrire chaque fichier. Utilise le checkout Git normal quand ce n’est pas possible. La désactivation supprime le cache.",
   "bfe8496c33b2169d": "Compactage en arrière-plan",
-  "6bcab932555ed08c": "Les rapports sont envoyés à l'équipe T3. Un rapport demandé vous est d'abord présenté dans une carte, avec un résumé des derniers tours. Activez « Inclure la conversation » dans cette carte pour ajouter les messages des tours concernés par le rapport.",
   "e16a9dad2a2b646f": "Connectez un environnement pour essayer ses bêtas.",
   "2e9a0d339c3466d9": "The bottom bar shows the first three enabled sections alongside Settings. Remaining sections appear at the top of Settings. Hidden sections appear only here. Settings always stays last. Saved on this device.",
   "55e1dbf06069a49a": "Ordre des onglets",
@@ -2918,6 +2917,7 @@
   "cc219dda86f357ab": "Reprend les fils interrompus après une mise à jour ou un redémarrage.",
   "ed2b58aa84b4ca1c": "Empêcher la mise en veille pendant que les agents travaillent",
   "6422aaf10e826a7a": "Empêche l’ordinateur de se mettre en veille pendant que les agents travaillent. Fermer le capot d’un portable le met quand même en veille.",
+  "003042293aaaf4a1": "Les rapports sont envoyés à l'équipe Vixi. Un rapport demandé vous est d'abord présenté dans une carte, avec un résumé des derniers tours. Activez « Inclure la conversation » dans cette carte pour ajouter les messages des tours concernés par le rapport.",
   "b35682794f0edef1": "Connexions",
   "e629567149ce1724": "Compte T3",
   "d29aa6295b2ed960": "se connecter",
@@ -3535,8 +3535,8 @@
   "334d39ccc4da3883": "Saisir les valeurs de façon sécurisée",
   "60bdf5a1798475b3": "Saisir de façon sécurisée",
   "11635de46626cc0f": "Refuser",
-  "40a7e6fe2f6fce24": "Retour pour l'équipe T3",
-  "04c01f2b2fd9f85e": "Envoyer ce rapport à l'équipe T3 ?",
+  "9f8830294b5f26d2": "Retour pour l'équipe Vixi",
+  "5ee34b54ca058e94": "Envoyer ce rapport à l'équipe Vixi ?",
   "b8cf226928423636": "Voici tout ce qui quitte votre machine. Rien n'est envoyé tant que vous n'appuyez pas sur Envoyer.",
   "840a2c62208b6191": "Inclure la conversation",
   "3edaf4f782a485b3": "Seule une personne autorisée à exécuter des agents sur cette machine peut l'envoyer ou le refuser.",
@@ -7718,7 +7718,7 @@
   "805d4132c9755233": "Les versions n’ont pas été vérifiées. Reconnectez l’hôte et vérifiez les versions.",
   "ee8f10f9673d9aa2": "Mise à jour en attente. Les outils requis s’installeront automatiquement à leur prochaine utilisation. L’hôte doit avoir accès au réseau ; une installation plus ancienne n’est pas utilisée en secours.",
   "97ecf466ac79272d": "Les outils requis s’installent automatiquement quand ils sont nécessaires. Vérifier les versions n’installe ni ne lance rien.",
-  "6f99299bcc321604": "Le serveur T3 de cet environnement choisit les versions des outils d’appareil pour lui-même et ses hôtes SSH. Mettez à jour ce serveur pour recevoir des versions plus récentes ; mettre à jour uniquement votre navigateur ou l’app mobile ne met pas à jour un serveur distant.",
+  "4f406998b173166d": "Le serveur Vixi de cet environnement choisit les versions des outils d’appareil pour lui-même et ses hôtes SSH. Mettez à jour ce serveur pour recevoir des versions plus récentes ; mettre à jour uniquement votre navigateur ou l’app mobile ne met pas à jour un serveur distant.",
   "eb6ece736b73c30b": "Aucun signataire DPoP n’est disponible pour autoriser la requête vers l’environnement.",
   "1cc3606699b32265": "Impossible de créer la preuve d’autorisation de la requête vers l’environnement.",
   "b99d23b1147d1483": "Aucun service d’autorisation du relais n’est disponible pour la requête vers l’environnement.",
@@ -9011,87 +9011,87 @@
       }
     ]
   ],
-  "f07ed192005ff2e7": [
+  "fd98e6effb78cbc0": [
     [
       "status",
       "select",
       {
-        "completed": "Fils T3 créés",
-        "declined": "Refus de créer des fils T3",
-        "failed": "Impossible de créer des fils T3",
-        "inProgress": "Création de fils T3",
-        "other": "Création de fils T3",
-        "stopped": "Arrêt de la création de fils T3"
+        "completed": "Fils Vixi créés",
+        "declined": "Refus de créer des fils Vixi",
+        "failed": "Impossible de créer des fils Vixi",
+        "inProgress": "Création de fils Vixi",
+        "other": "Création de fils Vixi",
+        "stopped": "Arrêt de la création de fils Vixi"
       }
     ]
   ],
-  "8cba2374c6af2325": [
+  "2bd9cb9f85817782": [
     [
       "status",
       "select",
       {
-        "completed": "Fil T3 démarré",
-        "declined": "Refus de démarrer un fil T3",
-        "failed": "Impossible de démarrer un fil T3",
-        "inProgress": "Démarrage d’un fil T3",
-        "other": "Démarrage d’un fil T3",
-        "stopped": "Arrêt du démarrage d’un fil T3"
+        "completed": "Fil Vixi démarré",
+        "declined": "Refus de démarrer un fil Vixi",
+        "failed": "Impossible de démarrer un fil Vixi",
+        "inProgress": "Démarrage d’un fil Vixi",
+        "other": "Démarrage d’un fil Vixi",
+        "stopped": "Arrêt du démarrage d’un fil Vixi"
       }
     ]
   ],
-  "7143e444132a8d5a": [
+  "41b711e5fbb4128a": [
     [
       "status",
       "select",
       {
-        "completed": "Fils T3 listés",
-        "declined": "Refus de lister les fils T3",
-        "failed": "Impossible de lister les fils T3",
-        "inProgress": "Liste des fils T3",
-        "other": "Liste des fils T3",
-        "stopped": "Arrêt de la liste des fils T3"
+        "completed": "Fils Vixi listés",
+        "declined": "Refus de lister les fils Vixi",
+        "failed": "Impossible de lister les fils Vixi",
+        "inProgress": "Liste des fils Vixi",
+        "other": "Liste des fils Vixi",
+        "stopped": "Arrêt de la liste des fils Vixi"
       }
     ]
   ],
-  "9361a5a94ab1a281": [
+  "bfa6d499c6e6627b": [
     [
       "status",
       "select",
       {
-        "completed": "Fil T3 lu",
-        "declined": "Refus de lire un fil T3",
-        "failed": "Impossible de lire un fil T3",
-        "inProgress": "Lecture d’un fil T3",
-        "other": "Lecture d’un fil T3",
-        "stopped": "Arrêt de la lecture d’un fil T3"
+        "completed": "Fil Vixi lu",
+        "declined": "Refus de lire un fil Vixi",
+        "failed": "Impossible de lire un fil Vixi",
+        "inProgress": "Lecture d’un fil Vixi",
+        "other": "Lecture d’un fil Vixi",
+        "stopped": "Arrêt de la lecture d’un fil Vixi"
       }
     ]
   ],
-  "6a0a61799496d235": [
+  "d62d4dc68d3ac7fc": [
     [
       "status",
       "select",
       {
-        "completed": "Envoyé vers un fil T3",
-        "declined": "Refus d’envoyer vers un fil T3",
-        "failed": "Impossible d’envoyer vers un fil T3",
-        "inProgress": "Envoi vers un fil T3",
-        "other": "Envoi vers un fil T3",
-        "stopped": "Arrêt de l’envoi vers un fil T3"
+        "completed": "Envoyé vers un fil Vixi",
+        "declined": "Refus d’envoyer vers un fil Vixi",
+        "failed": "Impossible d’envoyer vers un fil Vixi",
+        "inProgress": "Envoi vers un fil Vixi",
+        "other": "Envoi vers un fil Vixi",
+        "stopped": "Arrêt de l’envoi vers un fil Vixi"
       }
     ]
   ],
-  "3632732db1ce1416": [
+  "4b65c559f3cf2386": [
     [
       "status",
       "select",
       {
-        "completed": "Fil T3 attendu",
-        "declined": "Refus d’attendre un fil T3",
-        "failed": "Impossible d’attendre un fil T3",
-        "inProgress": "Attente d’un fil T3",
-        "other": "Attente d’un fil T3",
-        "stopped": "Arrêt de l’attente d’un fil T3"
+        "completed": "Fil Vixi attendu",
+        "declined": "Refus d’attendre un fil Vixi",
+        "failed": "Impossible d’attendre un fil Vixi",
+        "inProgress": "Attente d’un fil Vixi",
+        "other": "Attente d’un fil Vixi",
+        "stopped": "Arrêt de l’attente d’un fil Vixi"
       }
     ]
   ],
@@ -9123,17 +9123,17 @@
       }
     ]
   ],
-  "0f51af35ebc9e0b0": [
+  "ca2a15e6c7f98205": [
     [
       "status",
       "select",
       {
-        "completed": "Interruption d’un fil T3 demandée",
-        "declined": "Refus d’interrompre un fil T3",
-        "failed": "Impossible d’interrompre un fil T3",
-        "inProgress": "Interruption d’un fil T3",
-        "other": "Interruption d’un fil T3",
-        "stopped": "Arrêt de l’interruption d’un fil T3"
+        "completed": "Interruption d’un fil Vixi demandée",
+        "declined": "Refus d’interrompre un fil Vixi",
+        "failed": "Impossible d’interrompre un fil Vixi",
+        "inProgress": "Interruption d’un fil Vixi",
+        "other": "Interruption d’un fil Vixi",
+        "stopped": "Arrêt de l’interruption d’un fil Vixi"
       }
     ]
   ],
@@ -9781,17 +9781,17 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
+  "39b571181a0dca45": [
     [
       "status",
       "select",
       {
-        "completed": "Métadonnées du fil T3 mises à jour",
-        "declined": "Refus de mettre à jour les métadonnées d’un fil T3",
-        "failed": "Impossible de mettre à jour les métadonnées d’un fil T3",
-        "inProgress": "Mise à jour des métadonnées d’un fil T3",
-        "other": "Mise à jour des métadonnées d’un fil T3",
-        "stopped": "Arrêt de la mise à jour des métadonnées d’un fil T3"
+        "completed": "Métadonnées du fil Vixi mises à jour",
+        "declined": "Refus de mettre à jour les métadonnées d’un fil Vixi",
+        "failed": "Impossible de mettre à jour les métadonnées d’un fil Vixi",
+        "inProgress": "Mise à jour des métadonnées d’un fil Vixi",
+        "other": "Mise à jour des métadonnées d’un fil Vixi",
+        "stopped": "Arrêt de la mise à jour des métadonnées d’un fil Vixi"
       }
     ]
   ],
@@ -10364,15 +10364,15 @@
   "40c8e225eed10ca7": "Mettre à jour une tâche planifiée",
   "0e50139ae52e8574": "Supprimer une tâche planifiée",
   "426e688beafeafb5": "Demander un secret",
-  "65c6ae1b8c479bd9": "Créer des fils T3",
-  "0bf893cf81f4d690": "Démarrer un fil T3",
-  "991645bf3b64de7e": "Lister les fils T3",
-  "fd3ad10da61be23e": "Lire un fil T3",
-  "a4ec28193a956093": "Envoyer vers un fil T3",
-  "aff5dac41c1f2c66": "Attendre un fil T3",
+  "49c888aff953f6d1": "Créer des fils Vixi",
+  "04004c233b2c70af": "Démarrer un fil Vixi",
+  "f187090ef84e88e1": "Lister les fils Vixi",
+  "d879c6cc49006cec": "Lire un fil Vixi",
+  "1fc76a4c9ff7ed32": "Envoyer vers un fil Vixi",
+  "875cd1d9d9604452": "Attendre un fil Vixi",
   "6c0f36e93d8e8707": "Arrêter un workflow",
   "ad9eee7524568002": "Mettre à jour les attentes en arrière-plan",
-  "19b48fcc52328f1a": "Interrompre un fil T3",
+  "35555633c763b65e": "Interrompre un fil Vixi",
   "c2df5bdda884d8bc": "Transférer le fil vers un worktree git",
   "d27ed5407327d529": "Récupérer le statut du worktree du fil",
   "fc504215ae399b8d": "Récupérer le statut du navigateur d’aperçu",
@@ -10419,7 +10419,7 @@
   "b8f026420851a65e": "Rechercher dans le contenu des fils",
   "5f92fd5ae0997594": "Lire les transferts de fil",
   "51dba0dc3fafe4af": "Organiser un fil",
-  "aabc7679b1936396": "Mettre à jour les métadonnées d’un fil T3",
+  "62e2e25515f6ed4a": "Mettre à jour les métadonnées d’un fil Vixi",
   "bfe15d7f26aa7012": "Lister les branches de l’espace de travail",
   "509b376752a0aaac": "Lister les onglets d’aperçu",
   "289a225a6b746ff3": "Fermer un onglet d’aperçu",
@@ -12375,6 +12375,7 @@
   "3df28e6504fad0c4": "Utilisez le filtre ci-dessus pour sélectionner un environnement connecté.",
   "5debd2174f396089": "Les checkouts de projet sélectionnés utilisent des valeurs différentes",
   "2e07ac73a545eb58": "Les environnements sélectionnés utilisent des valeurs différentes",
+  "41ba5ed1971e66e6": "Les rapports sont envoyés à l'équipe Vixi. Un rapport demandé vous est d'abord présenté dans une carte, avec un résumé des derniers tours. Activez « Inclure la conversation » dans cette carte pour ajouter les messages des tours concernés par le rapport.",
   "3c65f5fcf5915911": "Mixte",
   "373a91e6afc23b7b": [
     "Certains paramètres sont gérés par ",
@@ -12426,7 +12427,6 @@
   "c8c52fccfab3ed12": "Jours d’inactivité",
   "bd1801b4c1402c9f": "Les valeurs par défaut de clôture automatique diffèrent",
   "a39859173ceced06": "Regroupe les fils en cours et en surveillance dans une section En cours. Ils reviennent en haut de la liste quand ils ont besoin de vous. Tant que l’option est activée, les fils actifs sont triés par date et ne peuvent pas être déplacés.",
-  "3a260203f2c67208": "Les rapports sont envoyés à l'équipe T3. Un rapport demandé vous est d'abord présenté dans une carte, avec un résumé des derniers tours. Activez « Inclure la conversation » dans cette carte pour ajouter les messages des tours concernés par le rapport.",
   "dd96626316161779": ["Télécharger ", ["model"], " ?"],
   "99efdf5c165f63db": [
     ["environment"],
@@ -12592,7 +12592,7 @@
   ],
   "cd33167e7c49cac0": "Cette action nécessite un fil enregistré.",
   "bd011a70a5d3a000": "Pull impossible",
-  "4e0710d19dfc2e7e": "Envoyer ce rapport à l'équipe T3 ?",
+  "8ce757ef0bdb27fa": "Envoyer ce rapport à l'équipe Vixi ?",
   "bddfc683c21e1362": "Voici tout ce qui quitte votre machine. Rien n'est envoyé tant que vous n'appuyez pas sur Envoyer.",
   "bf19826f81484328": "Inclure la conversation",
   "ddb7e6f8ce99e657": "Seule une personne autorisée à exécuter des agents sur cette machine peut l'envoyer ou le refuser.",

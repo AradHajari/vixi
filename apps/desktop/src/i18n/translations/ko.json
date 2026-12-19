@@ -1,6 +1,6 @@
 {
   "4b7485939a49714a": "Vixi를 시작하지 못했습니다",
-  "eb7a98801da6a8d7": "이 T3 홈을 사용할 수 없습니다",
+  "2ec2d950306781c3": "이 Vixi 홈을 사용할 수 없습니다",
   "a296e790f9a214aa": [["requestedApp"], "(으)로 전환하시겠습니까?"],
   "0ce4afa127b42905": [
     "전환하면 ",
@@ -49,14 +49,14 @@
   "9691d5635e513749": "이번 실행에서는 Vixi가 Windows 백엔드를 사용하고, 다음에 앱을 시작할 때 WSL을 다시 시도합니다.",
   "1d2cdba7f33a334f": "WSL 백엔드를 시작할 수 없습니다",
   "9b06ae191da5fbcf": "Vixi를 열 수 있도록 Windows 백엔드로 전환합니다. WSL 배포판을 고친 후 설정 > 공유 및 액세스에서 WSL 백엔드를 다시 켜세요.",
-  "7ce830c6cb6cacb0": "Another Vixi server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `vixi update`. If the older launcher cannot update, run `vixi service uninstall` and optionally reinstall with `vixi service install` from a current CLI. Use `vixi` if `vixi` is missing or outdated, and pass `--base-dir` with the service's T3 home to each command. Then reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server.",
+  "1e93add01c5a895d": "Another Vixi server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `vixi update`. If the older launcher cannot update, run `vixi service uninstall` and optionally reinstall with `vixi service install` from a current CLI. Use `vixi` if `vixi` is missing or outdated, and pass `--base-dir` with the service's Vixi home to each command. Then reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server.",
   "a79593ac67e6a884": [
     "Another Vixi server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `vixi update`. If the older launcher cannot update, run `vixi service uninstall` and optionally reinstall with `vixi service install` from a current CLI. Use `vixi` if `vixi` is missing or outdated, and pass `",
     ["flag"],
     "` to each command. Then reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "269febb8518cca01": [
-    "Vixi 백그라운드 서비스가 이 T3 홈을 사용 중입니다(PID ",
+  "3a81c653587adf34": [
+    "Vixi 백그라운드 서비스가 이 Vixi 홈을 사용 중입니다(PID ",
     ["pid"],
     ", 포트 ",
     ["port"],
@@ -66,8 +66,8 @@
     ["command"],
     "`로 중지한 후 Vixi를 다시 여세요. 별도의 T3CODE_HOME을 설정하고 실행 중인 서버와 페어링할 수도 있습니다."
   ],
-  "bd57447881096bfc": [
-    "Vixi 백그라운드 서비스가 이 T3 홈을 사용 중입니다(PID ",
+  "ea5604f636799fdd": [
+    "Vixi 백그라운드 서비스가 이 Vixi 홈을 사용 중입니다(PID ",
     ["pid"],
     ", 포트 ",
     ["port"],
@@ -75,8 +75,8 @@
     ["command"],
     "`로 중지한 후 Vixi를 다시 여세요. 별도의 T3CODE_HOME을 설정하고 실행 중인 서버와 페어링할 수도 있습니다."
   ],
-  "657bd7f062a718e4": [
-    "Another Vixi server (for example `vixi serve`, or one started over SSH) is using this T3 home (PID ",
+  "fbb1bfd5b7aa0ad6": [
+    "Another Vixi server (for example `vixi serve`, or one started over SSH) is using this Vixi home (PID ",
     ["pid"],
     ", port ",
     ["port"],
@@ -84,8 +84,8 @@
     ["version"],
     "). If a Vixi app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "61f5b0fedb48097a": [
-    "Another Vixi server (for example `vixi serve`, or one started over SSH) is using this T3 home (PID ",
+  "971356f391a6fe13": [
+    "Another Vixi server (for example `vixi serve`, or one started over SSH) is using this Vixi home (PID ",
     ["pid"],
     ", port ",
     ["port"],

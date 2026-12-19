@@ -394,7 +394,7 @@ describe("headlessServeOutput", () => {
       expect(text).not.toContain("oken");
       expect(text).toBe(
         [
-          "T3 Code server is ready.",
+          "Vixi server is ready.",
           "Connection string: http://127.0.0.1:3773",
           "Run `vixi pair` on this machine to connect a device.",
           "",
@@ -406,7 +406,7 @@ describe("headlessServeOutput", () => {
     ),
   );
 
-  it.effect("names the service's T3 home in the pair command when it is not the default", () =>
+  it.effect("names the service's Vixi home in the pair command when it is not the default", () =>
     Effect.gen(function* () {
       const { text } = yield* output(true, { baseDir: "/srv/t3 home" });
       expect(text).toContain("Run `vixi pair --base-dir '/srv/t3 home'` on this machine");

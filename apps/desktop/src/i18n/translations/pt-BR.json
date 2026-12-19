@@ -1,6 +1,6 @@
 {
   "4b7485939a49714a": "O Vixi não conseguiu iniciar",
-  "eb7a98801da6a8d7": "Este T3 home não está disponível",
+  "2ec2d950306781c3": "Este Vixi home não está disponível",
   "a296e790f9a214aa": ["Mudar para ", ["requestedApp"], "?"],
   "0ce4afa127b42905": [
     "Ao mudar, ",
@@ -45,14 +45,14 @@
   "9691d5635e513749": "O Vixi vai usar o backend do Windows nesta execução e tentar o WSL de novo na próxima vez que o app iniciar.",
   "1d2cdba7f33a334f": "O backend do WSL não pôde iniciar",
   "9b06ae191da5fbcf": "Usando o backend do Windows para que o Vixi possa abrir. Reative o backend do WSL em Configurações > Compartilhamento e acesso quando a distro do WSL for corrigida.",
-  "7ce830c6cb6cacb0": "Another Vixi server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `vixi update`. If the older launcher cannot update, run `vixi service uninstall` and optionally reinstall with `vixi service install` from a current CLI. Use `vixi` if `vixi` is missing or outdated, and pass `--base-dir` with the service's T3 home to each command. Then reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server.",
+  "1e93add01c5a895d": "Another Vixi server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `vixi update`. If the older launcher cannot update, run `vixi service uninstall` and optionally reinstall with `vixi service install` from a current CLI. Use `vixi` if `vixi` is missing or outdated, and pass `--base-dir` with the service's Vixi home to each command. Then reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server.",
   "a79593ac67e6a884": [
     "Another Vixi server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `vixi update`. If the older launcher cannot update, run `vixi service uninstall` and optionally reinstall with `vixi service install` from a current CLI. Use `vixi` if `vixi` is missing or outdated, and pass `",
     ["flag"],
     "` to each command. Then reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "269febb8518cca01": [
-    "O serviço em segundo plano do Vixi está usando este T3 home (PID ",
+  "3a81c653587adf34": [
+    "O serviço em segundo plano do Vixi está usando este Vixi home (PID ",
     ["pid"],
     ", porta ",
     ["port"],
@@ -62,8 +62,8 @@
     ["command"],
     "` e reabra o Vixi. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução."
   ],
-  "bd57447881096bfc": [
-    "O serviço em segundo plano do Vixi está usando este T3 home (PID ",
+  "ea5604f636799fdd": [
+    "O serviço em segundo plano do Vixi está usando este Vixi home (PID ",
     ["pid"],
     ", porta ",
     ["port"],
@@ -71,8 +71,8 @@
     ["command"],
     "` e reabra o Vixi. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução."
   ],
-  "657bd7f062a718e4": [
-    "Another Vixi server (for example `vixi serve`, or one started over SSH) is using this T3 home (PID ",
+  "fbb1bfd5b7aa0ad6": [
+    "Another Vixi server (for example `vixi serve`, or one started over SSH) is using this Vixi home (PID ",
     ["pid"],
     ", port ",
     ["port"],
@@ -80,8 +80,8 @@
     ["version"],
     "). If a Vixi app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Vixi. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "61f5b0fedb48097a": [
-    "Another Vixi server (for example `vixi serve`, or one started over SSH) is using this T3 home (PID ",
+  "971356f391a6fe13": [
+    "Another Vixi server (for example `vixi serve`, or one started over SSH) is using this Vixi home (PID ",
     ["pid"],
     ", port ",
     ["port"],

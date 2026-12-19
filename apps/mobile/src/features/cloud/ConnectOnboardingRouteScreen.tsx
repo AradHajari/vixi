@@ -98,7 +98,7 @@ function ConfiguredConnectOnboardingRouteScreen() {
         ) : (
           <View collapsable={false} className="rounded-[24px] bg-grouped-card p-5">
             <Text className="text-sm leading-normal text-foreground-muted">
-              {gt`Sign in to your T3 account to set up ${{ product: "Vixi Connect" }}.`}
+              {gt`Sign in to your Vixi account to set up ${{ product: "Vixi Connect" }}.`}
             </Text>
           </View>
         )}

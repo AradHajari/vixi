@@ -2356,7 +2356,7 @@
   "4453bd64f3953ed4": ["Pasta de configuração, ex.: ", ["path"]],
   "200b118f02777c45": "Adicionar",
   "a7ddc2e3231f2462": "Atualizar ambientes",
-  "b7a9f45c51f95881": ["Entre na sua conta T3 para configurar o ", ["product"], "."],
+  "abd94184d3c40757": ["Entre na sua conta Vixi para configurar o ", ["product"], "."],
   "ec88a8212d95fe67": "Não mostrar novamente",
   "f340e3b7ed882d90": [
     "Ele continua na sua conta ",
@@ -2455,7 +2455,7 @@
   "20fb17df3ae85930": "Toque em + para adicionar um.",
   "ef0f6f154d1ba9dd": "Peça um widget a um agente, como “um widget com meus PRs abertos”. Depois, adicione o widget do Vixi à sua Tela de Início e selecione-o.",
   "30744965b7824336": "Desativado",
-  "a0027242afc82925": "Os agentes não enviam feedback para a equipe do T3.",
+  "8a36fcf82dc21fee": "Os agentes não enviam feedback para a equipe do Vixi.",
   "67b629d0f2dcabdb": "Quando eu pedir",
   "0c642bfe7530bfda": "Quando você pede, vê um breve relatório e o envia se aprovar.",
   "7649181bd2173f19": "Automático",
@@ -2464,9 +2464,8 @@
   "84629ebbe25ce4a5": ["Feedback dos agentes · ", ["label"]],
   "7f4410b72f4ab572": ["Beta: ", ["feature"]],
   "eaa192350a5a77de": "Checkout rápido de worktree",
-  "852caba091be79ab": "No Mac, clona novos worktrees a partir de um checkout em cache na pasta T3 home em vez de gravar cada arquivo. Usa o checkout normal do Git quando não consegue. Desativar exclui o cache.",
+  "8224b66c9c7afd64": "No Mac, clona novos worktrees a partir de um checkout em cache na pasta Vixi home em vez de gravar cada arquivo. Usa o checkout normal do Git quando não consegue. Desativar exclui o cache.",
   "bfe8496c33b2169d": "Compactação em segundo plano",
-  "6bcab932555ed08c": "Os relatórios vão para a equipe do T3. Um relatório que você pede é mostrado primeiro para você em um cartão, com um resumo dos turnos recentes. Ative \"Incluir a conversa\" nele para adicionar as mensagens dos turnos de que o relatório trata.",
   "e16a9dad2a2b646f": "Conecte um ambiente para experimentar os betas dele.",
   "2e9a0d339c3466d9": "The bottom bar shows the first three enabled sections alongside Settings. Remaining sections appear at the top of Settings. Hidden sections appear only here. Settings always stays last. Saved on this device.",
   "55e1dbf06069a49a": "Ordem das abas",
@@ -2898,6 +2897,7 @@
   "cc219dda86f357ab": "Retoma as threads interrompidas após uma atualização ou reinicialização.",
   "ed2b58aa84b4ca1c": "Manter ativo enquanto os agentes trabalham",
   "6422aaf10e826a7a": "Impede que o computador entre em repouso enquanto os agentes trabalham. Fechar a tampa do notebook ainda o coloca em repouso.",
+  "003042293aaaf4a1": "Os relatórios vão para a equipe do Vixi. Um relatório que você pede é mostrado primeiro para você em um cartão, com um resumo dos turnos recentes. Ative \"Incluir a conversa\" nele para adicionar as mensagens dos turnos de que o relatório trata.",
   "b35682794f0edef1": "Conexões",
   "e629567149ce1724": "Conta T3",
   "d29aa6295b2ed960": "entrar",
@@ -3516,8 +3516,8 @@
   "334d39ccc4da3883": "Inserir valores com segurança",
   "60bdf5a1798475b3": "Inserir com segurança",
   "11635de46626cc0f": "Recusar",
-  "40a7e6fe2f6fce24": "Feedback para a equipe do T3",
-  "04c01f2b2fd9f85e": "Enviar este relatório para a equipe do T3?",
+  "9f8830294b5f26d2": "Feedback para a equipe do Vixi",
+  "5ee34b54ca058e94": "Enviar este relatório para a equipe do Vixi?",
   "b8cf226928423636": "Isto é tudo o que sai da sua máquina. Nada é enviado até você tocar em Enviar.",
   "840a2c62208b6191": "Incluir a conversa",
   "3edaf4f782a485b3": "Somente quem pode executar agentes nesta máquina pode enviar ou recusar o relatório.",
@@ -7659,7 +7659,7 @@
   "805d4132c9755233": "As versões não foram verificadas. Reconecte o host e verifique as versões.",
   "ee8f10f9673d9aa2": "Atualização pendente. As ferramentas necessárias serão instaladas automaticamente no próximo uso. O host precisa de acesso à rede; uma instalação antiga não é usada como alternativa.",
   "97ecf466ac79272d": "As ferramentas necessárias são instaladas automaticamente quando preciso. Verificar as versões não instala nem inicia nada.",
-  "6f99299bcc321604": "O servidor T3 deste ambiente escolhe as versões das ferramentas de dispositivo para si e para seus hosts SSH. Atualize esse servidor para receber versões mais novas; atualizar só o navegador ou o app móvel não atualiza um servidor remoto.",
+  "4f406998b173166d": "O servidor Vixi deste ambiente escolhe as versões das ferramentas de dispositivo para si e para seus hosts SSH. Atualize esse servidor para receber versões mais novas; atualizar só o navegador ou o app móvel não atualiza um servidor remoto.",
   "eb6ece736b73c30b": "Não há um assinante DPoP disponível para autorizar a solicitação ao ambiente.",
   "1cc3606699b32265": "Não foi possível criar a prova de autorização da solicitação ao ambiente.",
   "b99d23b1147d1483": "Não há um serviço de autorização do relay disponível para a solicitação ao ambiente.",
@@ -8964,87 +8964,87 @@
       }
     ]
   ],
-  "f07ed192005ff2e7": [
+  "fd98e6effb78cbc0": [
     [
       "status",
       "select",
       {
-        "completed": "Criou threads do T3",
-        "declined": "Recusou-se a criar threads do T3",
-        "failed": "Falha ao criar threads do T3",
-        "inProgress": "Criando threads do T3",
-        "other": "Criando threads do T3",
-        "stopped": "Parou de criar threads do T3"
+        "completed": "Criou threads do Vixi",
+        "declined": "Recusou-se a criar threads do Vixi",
+        "failed": "Falha ao criar threads do Vixi",
+        "inProgress": "Criando threads do Vixi",
+        "other": "Criando threads do Vixi",
+        "stopped": "Parou de criar threads do Vixi"
       }
     ]
   ],
-  "8cba2374c6af2325": [
+  "2bd9cb9f85817782": [
     [
       "status",
       "select",
       {
-        "completed": "Iniciou uma thread do T3",
-        "declined": "Recusou-se a iniciar uma thread do T3",
-        "failed": "Falha ao iniciar uma thread do T3",
-        "inProgress": "Iniciando uma thread do T3",
-        "other": "Iniciando uma thread do T3",
-        "stopped": "Parou de iniciar uma thread do T3"
+        "completed": "Iniciou uma thread do Vixi",
+        "declined": "Recusou-se a iniciar uma thread do Vixi",
+        "failed": "Falha ao iniciar uma thread do Vixi",
+        "inProgress": "Iniciando uma thread do Vixi",
+        "other": "Iniciando uma thread do Vixi",
+        "stopped": "Parou de iniciar uma thread do Vixi"
       }
     ]
   ],
-  "7143e444132a8d5a": [
+  "41b711e5fbb4128a": [
     [
       "status",
       "select",
       {
-        "completed": "Listou threads do T3",
-        "declined": "Recusou-se a listar threads do T3",
-        "failed": "Falha ao listar threads do T3",
-        "inProgress": "Listando threads do T3",
-        "other": "Listando threads do T3",
-        "stopped": "Parou de listar threads do T3"
+        "completed": "Listou threads do Vixi",
+        "declined": "Recusou-se a listar threads do Vixi",
+        "failed": "Falha ao listar threads do Vixi",
+        "inProgress": "Listando threads do Vixi",
+        "other": "Listando threads do Vixi",
+        "stopped": "Parou de listar threads do Vixi"
       }
     ]
   ],
-  "9361a5a94ab1a281": [
+  "bfa6d499c6e6627b": [
     [
       "status",
       "select",
       {
-        "completed": "Leu uma thread do T3",
-        "declined": "Recusou-se a ler uma thread do T3",
-        "failed": "Falha ao ler uma thread do T3",
-        "inProgress": "Lendo uma thread do T3",
-        "other": "Lendo uma thread do T3",
-        "stopped": "Parou de ler uma thread do T3"
+        "completed": "Leu uma thread do Vixi",
+        "declined": "Recusou-se a ler uma thread do Vixi",
+        "failed": "Falha ao ler uma thread do Vixi",
+        "inProgress": "Lendo uma thread do Vixi",
+        "other": "Lendo uma thread do Vixi",
+        "stopped": "Parou de ler uma thread do Vixi"
       }
     ]
   ],
-  "6a0a61799496d235": [
+  "d62d4dc68d3ac7fc": [
     [
       "status",
       "select",
       {
-        "completed": "Enviou para uma thread do T3",
-        "declined": "Recusou-se a enviar para uma thread do T3",
-        "failed": "Falha ao enviar para uma thread do T3",
-        "inProgress": "Enviando para uma thread do T3",
-        "other": "Enviando para uma thread do T3",
-        "stopped": "Parou de enviar para uma thread do T3"
+        "completed": "Enviou para uma thread do Vixi",
+        "declined": "Recusou-se a enviar para uma thread do Vixi",
+        "failed": "Falha ao enviar para uma thread do Vixi",
+        "inProgress": "Enviando para uma thread do Vixi",
+        "other": "Enviando para uma thread do Vixi",
+        "stopped": "Parou de enviar para uma thread do Vixi"
       }
     ]
   ],
-  "3632732db1ce1416": [
+  "4b65c559f3cf2386": [
     [
       "status",
       "select",
       {
-        "completed": "Aguardou uma thread do T3",
-        "declined": "Recusou-se a aguardar uma thread do T3",
-        "failed": "Falha ao aguardar uma thread do T3",
-        "inProgress": "Aguardando uma thread do T3",
-        "other": "Aguardando uma thread do T3",
-        "stopped": "Parou de aguardar uma thread do T3"
+        "completed": "Aguardou uma thread do Vixi",
+        "declined": "Recusou-se a aguardar uma thread do Vixi",
+        "failed": "Falha ao aguardar uma thread do Vixi",
+        "inProgress": "Aguardando uma thread do Vixi",
+        "other": "Aguardando uma thread do Vixi",
+        "stopped": "Parou de aguardar uma thread do Vixi"
       }
     ]
   ],
@@ -9076,17 +9076,17 @@
       }
     ]
   ],
-  "0f51af35ebc9e0b0": [
+  "ca2a15e6c7f98205": [
     [
       "status",
       "select",
       {
-        "completed": "Pediu a interrupção de uma thread do T3",
-        "declined": "Recusou-se a interromper uma thread do T3",
-        "failed": "Falha ao interromper uma thread do T3",
-        "inProgress": "Interrompendo uma thread do T3",
-        "other": "Interrompendo uma thread do T3",
-        "stopped": "Parou de interromper uma thread do T3"
+        "completed": "Pediu a interrupção de uma thread do Vixi",
+        "declined": "Recusou-se a interromper uma thread do Vixi",
+        "failed": "Falha ao interromper uma thread do Vixi",
+        "inProgress": "Interrompendo uma thread do Vixi",
+        "other": "Interrompendo uma thread do Vixi",
+        "stopped": "Parou de interromper uma thread do Vixi"
       }
     ]
   ],
@@ -9734,17 +9734,17 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
+  "39b571181a0dca45": [
     [
       "status",
       "select",
       {
-        "completed": "Atualizou os metadados da thread do T3",
-        "declined": "Recusou-se a atualizar os metadados da thread do T3",
-        "failed": "Falha ao atualizar os metadados da thread do T3",
-        "inProgress": "Atualizando os metadados da thread do T3",
-        "other": "Atualizando os metadados da thread do T3",
-        "stopped": "Parou de atualizar os metadados da thread do T3"
+        "completed": "Atualizou os metadados da thread do Vixi",
+        "declined": "Recusou-se a atualizar os metadados da thread do Vixi",
+        "failed": "Falha ao atualizar os metadados da thread do Vixi",
+        "inProgress": "Atualizando os metadados da thread do Vixi",
+        "other": "Atualizando os metadados da thread do Vixi",
+        "stopped": "Parou de atualizar os metadados da thread do Vixi"
       }
     ]
   ],
@@ -10317,15 +10317,15 @@
   "40c8e225eed10ca7": "Atualizar uma tarefa agendada",
   "0e50139ae52e8574": "Excluir uma tarefa agendada",
   "426e688beafeafb5": "Pedir um segredo",
-  "65c6ae1b8c479bd9": "Criar threads do T3",
-  "0bf893cf81f4d690": "Iniciar uma thread do T3",
-  "991645bf3b64de7e": "Listar threads do T3",
-  "fd3ad10da61be23e": "Ler uma thread do T3",
-  "a4ec28193a956093": "Enviar para uma thread do T3",
-  "aff5dac41c1f2c66": "Aguardar uma thread do T3",
+  "49c888aff953f6d1": "Criar threads do Vixi",
+  "04004c233b2c70af": "Iniciar uma thread do Vixi",
+  "f187090ef84e88e1": "Listar threads do Vixi",
+  "d879c6cc49006cec": "Ler uma thread do Vixi",
+  "1fc76a4c9ff7ed32": "Enviar para uma thread do Vixi",
+  "875cd1d9d9604452": "Aguardar uma thread do Vixi",
   "6c0f36e93d8e8707": "Parar um workflow",
   "ad9eee7524568002": "Atualizar esperas em segundo plano",
-  "19b48fcc52328f1a": "Interromper uma thread do T3",
+  "35555633c763b65e": "Interromper uma thread do Vixi",
   "c2df5bdda884d8bc": "Transferir a thread para um worktree do git",
   "d27ed5407327d529": "Obter o status do worktree da thread",
   "fc504215ae399b8d": "Obter o status do navegador de pré-visualização",
@@ -10372,7 +10372,7 @@
   "b8f026420851a65e": "Pesquisar o conteúdo das threads",
   "5f92fd5ae0997594": "Ler transferências de threads",
   "51dba0dc3fafe4af": "Organizar uma thread",
-  "aabc7679b1936396": "Atualizar os metadados da thread do T3",
+  "62e2e25515f6ed4a": "Atualizar os metadados da thread do Vixi",
   "bfe15d7f26aa7012": "Listar os branches do workspace",
   "509b376752a0aaac": "Listar as abas de pré-visualização",
   "289a225a6b746ff3": "Fechar uma aba de pré-visualização",
@@ -12308,6 +12308,7 @@
   "3df28e6504fad0c4": "Use o filtro acima para selecionar um ambiente conectado.",
   "5debd2174f396089": "Os checkouts de projeto selecionados usam valores diferentes",
   "2e07ac73a545eb58": "Os ambientes selecionados usam valores diferentes",
+  "41ba5ed1971e66e6": "Os relatórios vão para a equipe do Vixi. Um relatório que você pede é mostrado primeiro para você em um cartão, com um resumo dos turnos recentes. Ative \"Incluir a conversa\" nele para adicionar as mensagens dos turnos de que o relatório trata.",
   "3c65f5fcf5915911": "Misto",
   "373a91e6afc23b7b": [
     "Algumas configurações são gerenciadas por ",
@@ -12359,7 +12360,6 @@
   "c8c52fccfab3ed12": "Dias inativos",
   "bd1801b4c1402c9f": "Os padrões de conclusão automática diferem",
   "a39859173ceced06": "Agrupa as threads em andamento e em monitoramento em uma seção Trabalhando. Elas voltam ao topo da lista quando precisam de você. Enquanto isso estiver ativado, as threads ativas são ordenadas por tempo e não podem ser movidas.",
-  "3a260203f2c67208": "Os relatórios vão para a equipe do T3. Um relatório que você pede é mostrado primeiro para você em um cartão, com um resumo dos turnos recentes. Ative \"Incluir a conversa\" nele para adicionar as mensagens dos turnos de que o relatório trata.",
   "dd96626316161779": ["Baixar ", ["model"], "?"],
   "99efdf5c165f63db": [
     ["environment"],
@@ -12529,7 +12529,7 @@
   ],
   "cd33167e7c49cac0": "Esta ação precisa de uma thread salva.",
   "bd011a70a5d3a000": "Não foi possível fazer pull",
-  "4e0710d19dfc2e7e": "Enviar este relatório para a equipe do T3?",
+  "8ce757ef0bdb27fa": "Enviar este relatório para a equipe do Vixi?",
   "bddfc683c21e1362": "Isto é tudo o que sai da sua máquina. Nada é enviado até você tocar em Enviar.",
   "bf19826f81484328": "Incluir a conversa",
   "ddb7e6f8ce99e657": "Somente quem pode executar agentes nesta máquina pode enviar ou recusar o relatório.",
