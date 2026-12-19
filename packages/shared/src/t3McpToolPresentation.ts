@@ -363,6 +363,15 @@ const T3_MCP_TOOL_DEFINITIONS = {
     "browser",
     "browser",
   ),
+  preview_batch: tool(["Run", "Running", "Ran", "browser steps"], "browser", "browser"),
+  preview_draw: tool(["Draw", "Drawing", "Drew", "in the browser"], "browser", "browser"),
+  preview_mouse: tool(["Move", "Moving", "Moved", "the browser pointer"], "browser", "browser"),
+  preview_handoff: tool(["Hand", "Handing", "Handed", "the browser to you"], "browser", "browser"),
+  preview_connect_browser: tool(
+    ["Connect", "Connecting", "Connected", "your browser"],
+    "browser",
+    "browser",
+  ),
   device_list: tool(["List", "Listing", "Listed", "simulators and emulators"], "device", "device"),
   device_open: tool(
     ["Open", "Opening", "Opened", "a device in the Device panel"],

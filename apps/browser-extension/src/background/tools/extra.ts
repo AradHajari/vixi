@@ -1,0 +1,299 @@
+// Tools added for the Vixi server bridge: browser.batch (many steps, one round trip), browser.draw (smooth pointer strokes),
+// browser.mouse (raw pointer primitives) and browser.handoff (hand the tab to the user until they press Continue).
+import { type ToolArgs, type ToolContext, ToolError, type ToolFn } from "../hnp";
+import { type ToolDeps, num, str, tabTool, trusted, withCdp } from "./common";
+import { modMask } from "./keymap";
+import { sleep, tabUrl } from "./tabs";
+
+export interface Point {
+  x: number;
+  y: number;
+}
+
+const MAX_DRAW_MS = 10_000;
+const MAX_STEPS = 2_000;
+const MAX_HANDOFF_MS = 900_000;
+
+/** Pending browser.handoff calls by tab: the overlay's Continue button resolves them (index.ts "handoff-continue"). */
+export const handoffs = new Map<number, () => void>();
+
+/**
+ * The points a stroke passes through, first and last included. Linear: straight segments. Smooth: a Catmull-Rom spline
+ * through every point. `steps` is the number of moves after the first point (default: one per ~6 px of path).
+ */
+export function drawPath(points: Point[], o: { smooth?: boolean; steps?: number } = {}): Point[] {
+  if (points.length < 2) return points.map((p) => ({ ...p }));
+  const lens = points.slice(1).map((p, i) => Math.hypot(p.x - points[i]!.x, p.y - points[i]!.y));
+  const total = lens.reduce((a, b) => a + b, 0);
+  const steps = Math.max(
+    points.length - 1,
+    Math.min(MAX_STEPS, Math.floor(o.steps ?? Math.ceil(total / 6))),
+  );
+  const out: Point[] = [{ ...points[0]! }];
+  for (let i = 0; i < lens.length; i++) {
+    const n = Math.max(1, Math.round(total ? (steps * lens[i]!) / total : steps / lens.length));
+    const p0 = points[i - 1] ?? points[i]!;
+    const p1 = points[i]!;
+    const p2 = points[i + 1]!;
+    const p3 = points[i + 2] ?? p2;
+    for (let k = 1; k <= n; k++) {
+      const t = k / n;
+      if (!o.smooth) {
+        out.push({ x: p1.x + (p2.x - p1.x) * t, y: p1.y + (p2.y - p1.y) * t });
+        continue;
+      }
+      const t2 = t * t;
+      const t3 = t2 * t;
+      const cr = (a: number, b: number, c: number, d: number) =>
+        0.5 *
+        (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);
+      out.push({ x: cr(p0.x, p1.x, p2.x, p3.x), y: cr(p0.y, p1.y, p2.y, p3.y) });
+    }
+  }
+  const last = points[points.length - 1]!;
+  out[out.length - 1] = { ...last };
+  return out.map((p) => ({ x: Math.round(p.x * 100) / 100, y: Math.round(p.y * 100) / 100 }));
+}
+
+function parsePoints(v: unknown, what: string): Point[] {
+  if (!Array.isArray(v) || v.length < 2)
+    throw new ToolError("invalid", `${what} needs at least 2 points [{x, y}, …]`);
+  return v.map((p, i) => {
+    const x = num((p as Point | null)?.x);
+    const y = num((p as Point | null)?.y);
+    if (x == null || y == null)
+      throw new ToolError("invalid", `${what}[${i}] needs numeric x and y`);
+    return { x, y };
+  });
+}
+
+const BUTTONS: Record<string, number> = { left: 1, right: 2, middle: 4 };
+const buttonOf = (v: unknown) => {
+  const b = str(v) || "left";
+  if (!(b in BUTTONS)) throw new ToolError("invalid", "button must be left, right or middle");
+  return b;
+};
+const needsDebugger = (tool: string) => async (): Promise<never> => {
+  throw new ToolError(
+    "not_allowed",
+    `${tool} needs Chrome's debugger on this tab (it is not available right now)`,
+  );
+};
+
+export interface BatchStepResult {
+  tool: string;
+  ok: boolean;
+  result?: unknown;
+  error?: { code: string; message: string };
+}
+
+/** browser.batch: steps in order, against the same tab unless a step names another; fail-fast unless continueOnError. */
+export async function runBatch(tools: Record<string, ToolFn>, args: ToolArgs, ctx: ToolContext) {
+  const steps = args.steps;
+  if (!Array.isArray(steps) || steps.length === 0)
+    throw new ToolError("invalid", "steps must be a non-empty array of {tool, args}");
+  if (steps.length > 50) throw new ToolError("invalid", "at most 50 steps per batch");
+  const tab = args.tab;
+  const results: BatchStepResult[] = [];
+  for (const [i, raw] of steps.entries()) {
+    if (ctx.signal.aborted) throw ctx.signal.reason;
+    const step = (raw ?? {}) as { tool?: unknown; args?: unknown };
+    const named = str(step.tool);
+    const tool = named && !named.includes(".") ? `browser.${named}` : named;
+    const stepArgs =
+      step.args && typeof step.args === "object" && !Array.isArray(step.args)
+        ? (step.args as ToolArgs)
+        : {};
+    let r: BatchStepResult;
+    const fn = tools[tool];
+    if (tool === "browser.batch")
+      r = {
+        tool,
+        ok: false,
+        error: { code: "invalid", message: "browser.batch cannot be nested" },
+      };
+    else if (!fn)
+      r = {
+        tool,
+        ok: false,
+        error: { code: "unknown_tool", message: `no tool ${JSON.stringify(tool)}` },
+      };
+    else {
+      try {
+        const result = await fn(
+          { ...(tab != null ? { tab } : {}), ...stepArgs },
+          { ...ctx, callId: `${ctx.callId}#${i}`, tool },
+        );
+        r = { tool, ok: true, result };
+      } catch (e) {
+        if (ctx.signal.aborted) throw ctx.signal.reason;
+        r = {
+          tool,
+          ok: false,
+          error:
+            e instanceof ToolError
+              ? { code: e.code, message: e.message }
+              : { code: "invalid", message: (e as Error)?.message ?? String(e) },
+        };
+      }
+    }
+    results.push(r);
+    if (!r.ok && args.continueOnError !== true) break;
+  }
+  const ok = results.length === steps.length && results.every((r) => r.ok);
+  let snapshot: unknown;
+  if (args.snapshot === true && tools["browser.snapshot"]) {
+    snapshot = await tools["browser.snapshot"](
+      { ...(tab != null ? { tab } : {}), interactiveOnly: args.interactiveOnly === true },
+      { ...ctx, tool: "browser.snapshot" },
+    ).catch((e: Error) => ({
+      error: { code: e instanceof ToolError ? e.code : "invalid", message: e.message },
+    }));
+  }
+  return { ok, results, ...(snapshot !== undefined ? { snapshot } : {}) };
+}
+
+export function extraTools(d: ToolDeps, tools: Record<string, ToolFn>): Record<string, ToolFn> {
+  const { cdp } = d;
+  const mouse = (
+    tabId: number,
+    type: string,
+    p: Point,
+    button: string,
+    buttons: number,
+    modifiers: number,
+  ) =>
+    cdp.send(tabId, "Input.dispatchMouseEvent", {
+      type,
+      x: p.x,
+      y: p.y,
+      button,
+      buttons,
+      modifiers,
+      ...(type === "mouseMoved" ? {} : { clickCount: 1 }),
+    });
+
+  const handoff = tabTool(d, "browser.handoff", {}, async (args, s) => {
+    const id = s.t.id;
+    const ms = Math.min(MAX_HANDOFF_MS, Math.max(1000, num(args.timeoutMs) ?? 300_000));
+    const message = str(args.message).slice(0, 300);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    await d.session.handoff(id, true, message);
+    let outcome: "continue" | "timeout" | "abort";
+    try {
+      outcome = await new Promise((resolve) => {
+        timer = setTimeout(() => resolve("timeout"), ms);
+        handoffs.set(id, () => resolve("continue"));
+        if (s.signal.aborted) resolve("abort");
+        s.signal.addEventListener("abort", () => resolve("abort"), { once: true });
+      });
+    } finally {
+      clearTimeout(timer);
+      handoffs.delete(id);
+      await d.session.handoff(id, false).catch(() => undefined);
+    }
+    if (outcome === "abort") throw s.signal.reason;
+    if (outcome === "timeout") return { continued: false, timedOut: true };
+    const t = await chrome.tabs.get(id).catch(() => null);
+    return { continued: true, url: t ? tabUrl(t) : "", title: t?.title ?? "" };
+  });
+
+  return {
+    "browser.batch": (args, ctx) => runBatch(tools, args, ctx),
+
+    "browser.draw": tabTool(d, "browser.draw", {}, async (args, s) => {
+      const id = s.t.id;
+      const strokes = Array.isArray(args.strokes)
+        ? args.strokes.map((st, i) => parsePoints(st, `strokes[${i}]`))
+        : [parsePoints(args.points, "points")];
+      const button = buttonOf(args.button);
+      const modifiers = modMask(args.modifiers);
+      const duration = Math.min(MAX_DRAW_MS, Math.max(0, num(args.durationMs) ?? 400));
+      const paths = strokes.map((pts) =>
+        drawPath(pts, { smooth: args.smooth === true, steps: num(args.steps) }),
+      );
+      const first = paths[0]![0]!;
+      const last = paths[paths.length - 1]!.at(-1)!;
+      await d.session
+        .cursor(id, {
+          action: "drag",
+          labelKey: "dragAny",
+          x: first.x,
+          y: first.y,
+          to: { x: last.x, y: last.y },
+        })
+        .catch(() => 0);
+      await trusted(d, id, duration * paths.length + 3000, () =>
+        withCdp(
+          cdp,
+          id,
+          async () => {
+            for (const path of paths) {
+              const pause = duration / Math.max(1, path.length - 1);
+              await mouse(id, "mouseMoved", path[0]!, "none", 0, modifiers);
+              await mouse(id, "mousePressed", path[0]!, button, BUTTONS[button]!, modifiers);
+              let owed = 0;
+              for (const p of path.slice(1)) {
+                await mouse(id, "mouseMoved", p, button, BUTTONS[button]!, modifiers);
+                owed += pause;
+                if (owed >= 8) {
+                  // sleep in >= 8 ms slices: timers are not finer than that
+                  await sleep(owed, s.signal);
+                  owed = 0;
+                }
+              }
+              await mouse(id, "mouseReleased", path.at(-1)!, button, 0, modifiers);
+            }
+          },
+          needsDebugger("browser.draw"),
+        ),
+      );
+      return {
+        drawn: true,
+        strokes: paths.length,
+        points: paths.reduce((n, p) => n + p.length, 0),
+      };
+    }),
+
+    "browser.mouse": tabTool(d, "browser.mouse", {}, async (args, s) => {
+      const id = s.t.id;
+      const action = str(args.action);
+      const x = num(args.x);
+      const y = num(args.y);
+      if (x == null || y == null) throw new ToolError("invalid", "x and y are required");
+      const button = buttonOf(args.button);
+      const modifiers = modMask(args.modifiers);
+      const type =
+        action === "move"
+          ? "mouseMoved"
+          : action === "down"
+            ? "mousePressed"
+            : action === "up"
+              ? "mouseReleased"
+              : "";
+      if (!type) throw new ToolError("invalid", "action must be move, down or up");
+      const buttons = num(args.buttons) ?? (action === "down" ? BUTTONS[button]! : 0);
+      await d.session.cursor(id, { action: "move", x, y }).catch(() => 0);
+      await trusted(d, id, 1500, () =>
+        withCdp(
+          cdp,
+          id,
+          () =>
+            mouse(
+              id,
+              type,
+              { x, y },
+              action === "move" && !buttons ? "none" : button,
+              buttons,
+              modifiers,
+            ),
+          needsDebugger("browser.mouse"),
+        ),
+      );
+      return { ok: true, action, x, y };
+    }),
+
+    // `live`: no "still working" cursor label while the user has the tab.
+    "browser.handoff": (args, ctx) => handoff({ ...args, live: true }, ctx),
+  };
+}

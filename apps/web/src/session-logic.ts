@@ -55,6 +55,7 @@ import {
   type TurnDiffSummary,
 } from "./types";
 import type { MessageResolver } from "./i18n/messages";
+import { isConnectBrowserToolName } from "./components/browserExtension/connectBrowserTool";
 import * as DateTime from "effect/DateTime";
 import * as Equal from "effect/Equal";
 import { shallow } from "zustand/vanilla/shallow";
@@ -834,6 +835,21 @@ export function deriveTimelineEntriesFromVisibleTurnItems(
       entry: projectedWorkEntry(row, input.resolve ?? mSource, input.locale),
       ...attemptMetadata,
     });
+
+    // The card reads live extension state, so it only needs to know the agent asked.
+    if (
+      item.type === "dynamic_tool" &&
+      item.status === "completed" &&
+      isConnectBrowserToolName(item.toolName)
+    ) {
+      entries.push({
+        id: `browser-connect:${item.id}`,
+        kind: "event",
+        createdAt,
+        projectedItem: row,
+        ...attemptMetadata,
+      });
+    }
 
     const mcpApp = item.type === "dynamic_tool" ? mcpAppFromToolItem(item) : undefined;
     if (mcpApp !== undefined) {

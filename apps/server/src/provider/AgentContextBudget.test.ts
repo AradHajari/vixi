@@ -35,6 +35,7 @@ import * as McpHttpServer from "../mcp/McpHttpServer.ts";
 import * as McpInvocationContext from "../mcp/McpInvocationContext.ts";
 import * as McpSessionRegistryTestkit from "../mcp/McpSessionRegistry.testkit.ts";
 import * as PreviewAutomationBroker from "../mcp/PreviewAutomationBroker.ts";
+import * as ChromeExtensionBridge from "../preview/ChromeExtensionBridge.ts";
 import * as MilestoneHub from "../milestones/MilestoneHub.ts";
 import {
   CLAUDE_PROVIDER,
@@ -211,6 +212,7 @@ const layerIdentityAndStores = Layer.mergeAll(
   PreviewManager.layer,
   PreviewBrowser.layer,
   PreviewAutomationBroker.layer,
+  ChromeExtensionBridge.layer,
   DesktopBrowserChannel.layer,
   PreviewAgentActivity.layer,
   VcsProjectConfig.layer,

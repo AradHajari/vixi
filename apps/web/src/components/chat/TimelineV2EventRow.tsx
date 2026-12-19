@@ -7,6 +7,7 @@ import { FeedbackRequestCard } from "./FeedbackRequestCard";
 import { HandoffRequestCard } from "./HandoffRequestCard";
 import { LinkRequestCard } from "./LinkRequestCard";
 import { SecretRequestCard } from "./SecretRequestCard";
+import { ConnectBrowserRequestCard } from "../browserExtension/ConnectBrowserPanel";
 import { TimelineRowCtx, type TimelineRow } from "./timelineRowContext";
 
 export function V2EventTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "event" }> }) {
@@ -84,6 +85,9 @@ export function V2EventTimelineRow({ row }: { row: Extract<TimelineRow, { kind: 
         visibility={visibility}
       />
     );
+  }
+  if (item.type === "dynamic_tool") {
+    return <ConnectBrowserRequestCard environmentId={ctx.activeThreadEnvironmentId} />;
   }
   const lifecycleRow = (
     <V2LifecycleRow

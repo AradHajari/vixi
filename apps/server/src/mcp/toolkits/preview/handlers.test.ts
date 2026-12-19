@@ -18,6 +18,7 @@ import * as Stream from "effect/Stream";
 
 import { createPendingAttachmentId } from "../../../attachmentStore.ts";
 import * as ServerConfig from "../../../config.ts";
+import * as ChromeExtensionBridge from "../../../preview/ChromeExtensionBridge.ts";
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
 import * as McpToolAccess from "../../McpToolAccess.ts";
 import { liveThreadsLayer } from "../../McpToolAccess.testkit.ts";
@@ -39,9 +40,13 @@ const withPreviewScope = flow(
     issuedAt: 1,
   }),
   Effect.provide(
-    Layer.mergeAll(PreviewAutomationBroker.layer, liveThreadsLayer).pipe(
-      Layer.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
-    ),
+    Layer.mergeAll(
+      PreviewAutomationBroker.layer,
+      liveThreadsLayer,
+      ChromeExtensionBridge.layer.pipe(
+        Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "t3-preview-handlers-" })),
+      ),
+    ).pipe(Layer.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))),
   ),
 );
 

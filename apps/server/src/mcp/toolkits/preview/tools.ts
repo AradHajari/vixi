@@ -1,4 +1,6 @@
 import {
+  BrowserExtensionConnectRequest,
+  BrowserExtensionDevice,
   BrowserNavigationTarget,
   OrchestratorMcpFailure,
   ToolActivityIcon,
@@ -25,15 +27,18 @@ import * as Schema from "effect/Schema";
 import * as FileSystem from "effect/FileSystem";
 import { McpSchema, Tool, Toolkit } from "effect/ai";
 
+import * as ChromeExtensionBridge from "../../../preview/ChromeExtensionBridge.ts";
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
 import * as PreviewAutomationBroker from "../../PreviewAutomationBroker.ts";
 import * as ServerConfig from "../../../config.ts";
 import * as ThreadManagementService from "../../../orchestration-v2/ThreadManagementService.ts";
+import { BATCH_STEP_TOOLS } from "./extension.ts";
 
 const dependencies = [
   McpInvocationContext.McpInvocationContext,
   ThreadManagementService.ThreadManagementService,
   PreviewAutomationBroker.PreviewAutomationBroker,
+  ChromeExtensionBridge.ChromeExtensionBridge,
 ];
 
 const PreviewToolFailure = Schema.Union([PreviewAutomationError, OrchestratorMcpFailure]);
@@ -41,6 +46,43 @@ const PreviewToolFailure = Schema.Union([PreviewAutomationError, OrchestratorMcp
 const presentationFields = { toolIcon: Schema.optional(ToolActivityIcon) };
 
 const PreviewActionResult = Schema.Struct(presentationFields);
+
+/** Routing to the user's real browser through the Vixi extension; see `preview_status.extension`. */
+const browserRoutingFields = {
+  browser: Schema.optional(Schema.Literals(["auto", "extension", "builtin"])).annotate({
+    description: "'extension': user's real Chrome. Default 'auto': this thread's last choice.",
+  }),
+  deviceId: Schema.optional(Schema.String).annotate({
+    description: "Paired browser id or label. Default: the chosen device.",
+  }),
+};
+const extensionDeviceFields = {
+  tabId: Schema.optional(Schema.String).annotate({
+    description: "Tab id or URL/title fragment.",
+  }),
+  deviceId: browserRoutingFields.deviceId,
+};
+const withRouting = <F extends Schema.Struct.Fields>(schema: Schema.Struct<F>) =>
+  schema.mapFields((fields) => ({ ...fields, ...browserRoutingFields }), {
+    unsafePreserveChecks: true,
+  });
+
+/** What an extension-routed call returns: the extension tool's own result. */
+export const PreviewExtensionResult = Schema.Struct({
+  via: Schema.Literal("extension"),
+  deviceId: Schema.String,
+  tool: Schema.String,
+  result: Schema.Unknown,
+  truncated: Schema.optional(Schema.Boolean),
+  ...presentationFields,
+});
+
+export const PreviewStatusExtension = Schema.Struct({
+  defaultDeviceId: Schema.NullOr(Schema.String),
+  lastTarget: Schema.Literals(["extension", "builtin"]),
+  usedDeviceId: Schema.optional(Schema.String),
+  devices: Schema.Array(BrowserExtensionDevice),
+});
 
 const browserTool = <T extends Tool.Any>(tool: T): T =>
   tool
@@ -59,9 +101,12 @@ const readonlyBrowserTool = <T extends Tool.Any>(tool: T): T =>
 
 const PreviewStatusTool = Tool.make("preview_status", {
   description:
-    "Report tab state: owner, dialog, URL, title, loading and viewport. No tab (`tabId:null`): try `preview_open`. `tabs`: thread tabs; `profiles`: logins. Read any tab; act on yours or unclaimed tabs without human control.",
-  parameters: PreviewAutomationTabTargetInput,
-  success: PreviewAutomationStatus,
+    "Report tab state: owner, dialog, URL, title, loading and viewport. No tab (`tabId:null`): try `preview_open`. `tabs`: thread tabs; `profiles`: logins. Read any tab; act on yours or unclaimed tabs without human control. `extension`: the user's paired real browsers and tabs.",
+  parameters: withRouting(PreviewAutomationTabTargetInput),
+  success: Schema.Struct({
+    ...PreviewAutomationStatus.fields,
+    extension: Schema.optional(PreviewStatusExtension),
+  }),
   failure: PreviewToolFailure,
   dependencies,
 })
@@ -77,12 +122,16 @@ const EnvironmentPortTarget = BrowserNavigationTarget.members[1];
 const PreviewOpenTool = browserTool(
   Tool.make("preview_open", {
     description:
-      "Open a preview tab in this thread and show it. For a dev server, pass `target` instead of `url`. `open=false` keeps it in the background. Reuses your current tab unless `tabId` or `reuseExistingTab=false` says otherwise. Parallel subagents in one session must each use `reuseExistingTab=false`, then their own returned `tabId`.",
+      "Open a preview tab in this thread and show it. For a dev server, pass `target` instead of `url`. `open=false` keeps it in the background. Reuses your current tab unless `tabId` or `reuseExistingTab=false` says otherwise. Parallel subagents in one session must each use `reuseExistingTab=false`, then their own returned `tabId`. `browser:'extension'` uses the user's real Chrome; later calls follow.",
     parameters: PreviewAutomationOpenInput.mapFields(
-      (fields) => ({ ...fields, target: Schema.optional(EnvironmentPortTarget) }),
+      (fields) => ({
+        ...fields,
+        target: Schema.optional(EnvironmentPortTarget),
+        ...browserRoutingFields,
+      }),
       { unsafePreserveChecks: true },
     ),
-    success: PreviewAutomationStatus,
+    success: Schema.Union([PreviewAutomationStatus, PreviewExtensionResult]),
     failure: PreviewToolFailure,
     dependencies,
   })
@@ -95,7 +144,7 @@ const PreviewDialogTool = browserTool(
     description:
       "Answer `preview_status` dialogs with `promptText` for prompts. HTTP sign-in is user-only. Dismiss it with its `authChallengeId`.",
     parameters: PreviewAutomationDialogInput,
-    success: PreviewAutomationStatus,
+    success: Schema.Union([PreviewAutomationStatus, PreviewExtensionResult]),
     failure: PreviewToolFailure,
     dependencies,
   }).annotate(Tool.Title, "Resolve browser dialog"),
@@ -105,8 +154,8 @@ const PreviewNavigateTool = safeBrowserTool(
   Tool.make("preview_navigate", {
     description:
       "Navigate the chosen tab. Pass `url` for a website, or `target:{kind:'environment-port',port}` for a dev server. Exactly one of `url` and `target`.",
-    parameters: PreviewAutomationNavigateInput,
-    success: PreviewAutomationStatus,
+    parameters: withRouting(PreviewAutomationNavigateInput),
+    success: Schema.Union([PreviewAutomationStatus, PreviewExtensionResult]),
     failure: PreviewToolFailure,
     dependencies,
   }).annotate(Tool.Title, "Navigate browser preview"),
@@ -148,6 +197,12 @@ export const PreviewSnapshotTool = safeBrowserTool(
       "Use it only when the current request asks for browser work, including checking an edit in the browser. Never use it unasked to verify your own edit, or to repeat a snapshot from an earlier turn. Works on a tab the user is driving. Returns page state, elements, diagnostics, and screenshot size. Target one element with `locator='aria-ref=<ref>'` from `accessibilityTree`, even in frames. Refs die on navigation, a new snapshot, or handoff. Text caps near 20 KB; on your own or an unclaimed tab, `preview_evaluate` reads more. To show a screenshot when asked: `save=true`, then embed ![alt](screenshotPath).",
     parameters: Schema.Struct({
       ...PreviewAutomationTabTargetInput.fields,
+      ...browserRoutingFields,
+      interactiveOnly: Schema.optional(
+        Schema.Boolean.annotate({
+          description: "Extension: interactive elements only.",
+        }),
+      ),
       includeImage: Schema.optional(
         Schema.Boolean.annotate({
           description: "Default false. True only to see the page.",
@@ -159,7 +214,11 @@ export const PreviewSnapshotTool = safeBrowserTool(
         }),
       ),
     }),
-    success: Schema.Union([PreviewAutomationSnapshot, PreviewAutomationSnapshotMetadata]),
+    success: Schema.Union([
+      PreviewAutomationSnapshot,
+      PreviewAutomationSnapshotMetadata,
+      PreviewExtensionResult,
+    ]),
     failure: PreviewToolFailure,
     dependencies,
   }).annotate(Tool.Title, "Inspect browser page"),
@@ -169,9 +228,21 @@ const PreviewActTool = browserTool(
   Tool.make("preview_act", {
     description:
       "Act on the chosen tab. Target with `locator='aria-ref=<ref>'` from `preview_snapshot`; `x` and `y` go together. `timeoutMs` defaults to 15000. click: `button`, `clickCount` 1 to 3. type: literal `text`, `clear=true` replaces it. hover: shows menus or tooltips. select: `values` in one native <select>, by value or label; for a custom dropdown, click it open, then click the option. drag: `source` onto `target`. upload: absolute `paths` answer the file picker `preview_status` reports, [] cancels it, or a `locator` sets an <input type=file>. press: one `key`, such as 'Enter', with `modifiers`, to the focused element; click a field first to focus it. scroll: the tab, or one container with a locator; positive `deltaY` scrolls down, positive `deltaX` right.",
-    parameters: PreviewAutomationActInput,
+    parameters: PreviewAutomationActInput.mapFields(
+      (fields) => ({
+        ...fields,
+        ...browserRoutingFields,
+        force: Schema.optional(
+          Schema.Boolean.annotate({
+            description: "Extension: act on a covered element.",
+          }),
+        ),
+      }),
+      { unsafePreserveChecks: true },
+    ),
     success: Schema.Union([
       Schema.Struct({ ...PreviewAutomationSelectResult.fields, ...presentationFields }),
+      PreviewExtensionResult,
       PreviewActionResult,
     ]),
     failure: PreviewToolFailure,
@@ -192,7 +263,7 @@ const PreviewEvaluateTool = browserTool(
     description:
       "Run JavaScript in the page. It can change page state. Returns `{value}`, up to 64 KB. Needs your tab, or an unclaimed one. To read a tab the user drives, use `preview_snapshot`. Page tools write only on user request. Show results with `html_render`, never page tools.",
     parameters: PreviewAutomationEvaluateInput,
-    success: PreviewEvaluateResult,
+    success: Schema.Union([PreviewExtensionResult, PreviewEvaluateResult]),
     failure: PreviewToolFailure,
     dependencies,
   }).annotate(Tool.Title, "Evaluate JavaScript in preview"),
@@ -203,7 +274,7 @@ const PreviewWaitForTool = readonlyBrowserTool(
     description:
       "Wait until all given locator, selector, text, and URL conditions match in the chosen tab.",
     parameters: PreviewAutomationWaitForInput,
-    success: PreviewActionResult,
+    success: Schema.Union([PreviewExtensionResult, PreviewActionResult]),
     failure: PreviewToolFailure,
     dependencies,
   }).annotate(Tool.Title, "Wait for preview page condition"),
@@ -234,8 +305,99 @@ const PreviewRecordingStopTool = safeBrowserTool(
   }).annotate(Tool.Title, "Stop browser recording"),
 );
 
+const Point = Schema.Struct({ x: Schema.Finite, y: Schema.Finite });
+
+const PreviewBatchTool = browserTool(
+  Tool.make("preview_batch", {
+    description:
+      "User's real Chrome only. Run steps in one call; `args` as in the matching preview tool. Stops at the first failure unless `continueOnError`. `snapshot:true` ends with a snapshot.",
+    parameters: Schema.Struct({
+      ...extensionDeviceFields,
+      steps: Schema.Array(
+        Schema.Struct({
+          tool: Schema.Literals(BATCH_STEP_TOOLS),
+          args: Schema.optional(Schema.Record(Schema.String, Schema.Unknown)),
+        }),
+      ).check(Schema.isMinLength(1), Schema.isMaxLength(50)),
+      continueOnError: Schema.optional(Schema.Boolean),
+      snapshot: Schema.optional(Schema.Boolean),
+    }),
+    success: PreviewExtensionResult,
+    failure: PreviewToolFailure,
+    dependencies,
+  }).annotate(Tool.Title, "Run browser steps"),
+);
+
+const PreviewDrawTool = browserTool(
+  Tool.make("preview_draw", {
+    description:
+      "User's real Chrome only. Draw pointer strokes on a canvas: `points` is one stroke, `strokes` several, in viewport CSS pixels.",
+    parameters: Schema.Struct({
+      ...extensionDeviceFields,
+      points: Schema.optional(Schema.Array(Point)),
+      strokes: Schema.optional(Schema.Array(Schema.Array(Point))),
+      smooth: Schema.optional(Schema.Boolean),
+      durationMs: Schema.optional(Schema.Finite),
+    }),
+    success: PreviewExtensionResult,
+    failure: PreviewToolFailure,
+    dependencies,
+  }).annotate(Tool.Title, "Draw in browser"),
+);
+
+const PreviewMouseTool = browserTool(
+  Tool.make("preview_mouse", {
+    description: "User's real Chrome only. Pointer move, down or up at viewport `x`,`y`.",
+    parameters: Schema.Struct({
+      ...extensionDeviceFields,
+      action: Schema.Literals(["move", "down", "up"]),
+      x: Schema.Finite,
+      y: Schema.Finite,
+      button: Schema.optional(Schema.Literals(["left", "right", "middle"])),
+    }),
+    success: PreviewExtensionResult,
+    failure: PreviewToolFailure,
+    dependencies,
+  }).annotate(Tool.Title, "Move browser pointer"),
+);
+
+const PreviewHandoffTool = browserTool(
+  Tool.make("preview_handoff", {
+    description:
+      "User's real Chrome only. Hand the tab to the user for login, 2FA, payment or CAPTCHA; waits until they click Done.",
+    parameters: Schema.Struct({
+      ...extensionDeviceFields,
+      message: Schema.String.check(Schema.isMaxLength(500)),
+      timeoutMs: Schema.optional(
+        Schema.Int.check(Schema.isBetween({ minimum: 5_000, maximum: 30 * 60_000 })),
+      ),
+    }),
+    success: PreviewExtensionResult,
+    failure: PreviewToolFailure,
+    dependencies,
+  }).annotate(Tool.Title, "Hand browser to user"),
+);
+
+const PreviewConnectBrowserTool = safeBrowserTool(
+  Tool.make("preview_connect_browser", {
+    description:
+      "Show the user a Connect Chrome card to pair their real browser via the Vixi extension. Use when they want you in their browser and none is online.",
+    parameters: Schema.Struct({
+      reason: Schema.optional(Schema.String.check(Schema.isMaxLength(200))),
+    }),
+    success: BrowserExtensionConnectRequest,
+    failure: PreviewToolFailure,
+    dependencies,
+  }).annotate(Tool.Title, "Connect user's browser"),
+);
+
 export const PreviewToolkit = Toolkit.make(
   PreviewDialogTool,
+  PreviewBatchTool,
+  PreviewDrawTool,
+  PreviewMouseTool,
+  PreviewHandoffTool,
+  PreviewConnectBrowserTool,
   PreviewStatusTool,
   PreviewOpenTool,
   PreviewNavigateTool,
@@ -251,6 +413,11 @@ export const PreviewToolkit = Toolkit.make(
 
 export const PreviewStandardToolkit = Toolkit.make(
   PreviewDialogTool,
+  PreviewBatchTool,
+  PreviewDrawTool,
+  PreviewMouseTool,
+  PreviewHandoffTool,
+  PreviewConnectBrowserTool,
   PreviewStatusTool,
   PreviewOpenTool,
   PreviewNavigateTool,

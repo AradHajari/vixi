@@ -379,6 +379,14 @@ import {
   PreviewSessionSnapshot,
 } from "./preview.ts";
 import {
+  BrowserExtensionCreatePairingInput,
+  BrowserExtensionDeviceInput,
+  BrowserExtensionError,
+  BrowserExtensionPairing,
+  BrowserExtensionSetDefaultDeviceInput,
+  BrowserExtensionState,
+} from "./browserExtension.ts";
+import {
   DeviceActionInput,
   DeviceCloseInput,
   DeviceConfigureInput,
@@ -631,6 +639,13 @@ export const WS_METHODS = {
   previewReportProfiles: "preview.reportProfiles",
   previewReportStatus: "preview.reportStatus",
   previewStopLocalServer: "preview.stopLocalServer",
+
+  browserExtensionSubscribe: "browserExtension.subscribe",
+  browserExtensionCreatePairing: "browserExtension.createPairing",
+  browserExtensionCancelPairing: "browserExtension.cancelPairing",
+  browserExtensionRevokeDevice: "browserExtension.revokeDevice",
+  browserExtensionSetDefaultDevice: "browserExtension.setDefaultDevice",
+  browserExtensionOpenExtensionsPage: "browserExtension.openExtensionsPage",
 
   deviceConfigure: "device.configure",
   deviceList: "device.list",
@@ -2242,6 +2257,42 @@ const WsPreviewCloseRpc = Rpc.make(WS_METHODS.previewClose, {
   error: Schema.Union([PreviewError, EnvironmentAuthorizationError]),
 });
 
+const WsBrowserExtensionSubscribeRpc = Rpc.make(WS_METHODS.browserExtensionSubscribe, {
+  payload: Schema.Struct({}),
+  success: BrowserExtensionState,
+  error: Schema.Union([BrowserExtensionError, EnvironmentAuthorizationError]),
+  stream: true,
+});
+const WsBrowserExtensionCreatePairingRpc = Rpc.make(WS_METHODS.browserExtensionCreatePairing, {
+  payload: BrowserExtensionCreatePairingInput,
+  success: BrowserExtensionPairing,
+  error: Schema.Union([BrowserExtensionError, EnvironmentAuthorizationError]),
+});
+const WsBrowserExtensionCancelPairingRpc = Rpc.make(WS_METHODS.browserExtensionCancelPairing, {
+  payload: Schema.Struct({}),
+  error: Schema.Union([BrowserExtensionError, EnvironmentAuthorizationError]),
+});
+const WsBrowserExtensionRevokeDeviceRpc = Rpc.make(WS_METHODS.browserExtensionRevokeDevice, {
+  payload: BrowserExtensionDeviceInput,
+  error: Schema.Union([BrowserExtensionError, EnvironmentAuthorizationError]),
+});
+const WsBrowserExtensionSetDefaultDeviceRpc = Rpc.make(
+  WS_METHODS.browserExtensionSetDefaultDevice,
+  {
+    payload: BrowserExtensionSetDefaultDeviceInput,
+    error: Schema.Union([BrowserExtensionError, EnvironmentAuthorizationError]),
+  },
+);
+
+/** Local hosts only: reveals the unpacked folder and opens chrome://extensions with the OS launcher. */
+const WsBrowserExtensionOpenExtensionsPageRpc = Rpc.make(
+  WS_METHODS.browserExtensionOpenExtensionsPage,
+  {
+    payload: Schema.Struct({}),
+    error: Schema.Union([BrowserExtensionError, EnvironmentAuthorizationError]),
+  },
+);
+
 const WsPreviewListRpc = Rpc.make(WS_METHODS.previewList, {
   payload: PreviewListInput,
   success: PreviewListResult,
@@ -2771,6 +2822,12 @@ export class RpcScopeAuthorization extends RpcMiddleware.Service<RpcScopeAuthori
 ) {}
 
 export const WsRpcGroup = RpcGroup.make(
+  WsBrowserExtensionSubscribeRpc,
+  WsBrowserExtensionCreatePairingRpc,
+  WsBrowserExtensionCancelPairingRpc,
+  WsBrowserExtensionRevokeDeviceRpc,
+  WsBrowserExtensionSetDefaultDeviceRpc,
+  WsBrowserExtensionOpenExtensionsPageRpc,
   WsIssuesListRpc,
   WsIssuesSummariesRpc,
   WsIssuesDetailRpc,

@@ -270,6 +270,12 @@ export const RPC_REQUIRED_SCOPES = {
   [WS_METHODS.subscribeServerConfig]: AuthOrchestrationReadScope,
   [WS_METHODS.subscribeServerLifecycle]: AuthOrchestrationReadScope,
   [WS_METHODS.subscribeAuthAccess]: AuthAccessReadScope,
+  [WS_METHODS.browserExtensionSubscribe]: AuthOrchestrationReadScope,
+  [WS_METHODS.browserExtensionCreatePairing]: AuthSettingsWriteScope,
+  [WS_METHODS.browserExtensionCancelPairing]: AuthSettingsWriteScope,
+  [WS_METHODS.browserExtensionRevokeDevice]: AuthSettingsWriteScope,
+  [WS_METHODS.browserExtensionSetDefaultDevice]: AuthSettingsWriteScope,
+  [WS_METHODS.browserExtensionOpenExtensionsPage]: AuthSettingsWriteScope,
 } as const satisfies Readonly<Record<WsRpcMethod, AuthEnvironmentScope>>;
 
 export function requiredScopeForRpcMethod(method: string): AuthEnvironmentScope {

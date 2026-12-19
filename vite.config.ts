@@ -279,6 +279,8 @@ export const lintIgnorePatterns = [
   ".repos/**",
   // Files kept from the pre-T3 Vixi, outside this workspace.
   "vixi/**",
+  // The MV3 extension ported from pre-T3 Vixi: plain browser code, not Effect (its own tests cover it).
+  "apps/browser-extension/**",
   ".claude/worktrees/**",
   // A hand-run icon export script.
   "scripts/vixi-export-icons.ts",

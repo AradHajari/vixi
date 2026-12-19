@@ -157,6 +157,7 @@ import * as NativeChildWorkQuery from "./orchestration-v2/NativeChildWorkQuery.t
 import * as ServerConfig from "./config.ts";
 import * as EnvironmentTheme from "./environmentTheme.ts";
 import * as HomeWidgets from "./homeWidgets.ts";
+import * as ChromeExtensionBridge from "./preview/ChromeExtensionBridge.ts";
 import * as Keybindings from "./keybindings.ts";
 import * as ExternalLauncher from "./process/externalLauncher.ts";
 import * as ThreadManagementService from "./orchestration-v2/ThreadManagementService.ts";
@@ -3374,6 +3375,7 @@ const layerWsRpc = (
         const providerSessionManager = yield* ProviderSessionManager.ProviderSessionManagerV2;
         const scheduledTasks = yield* ScheduledTasks.ScheduledTaskService;
         const homeWidgets = yield* HomeWidgets.HomeWidgetService;
+        const chromeExtension = yield* ChromeExtensionBridge.ChromeExtensionBridge;
         const workflows = yield* Workflows.Workflows;
         const workflowDefinitions = yield* WorkflowRuntime.WorkflowDefinitions;
         // The service's messages are built from its own attributes, so they are safe to send.
@@ -3968,6 +3970,16 @@ const layerWsRpc = (
               Effect.andThen(scheduledTasks.setEnabled(input)),
             ),
           [WS_METHODS.homeWidgetsSubscribe]: (_input) => homeWidgets.subscribeList(),
+          [WS_METHODS.browserExtensionSubscribe]: (_input) => chromeExtension.changes,
+          [WS_METHODS.browserExtensionCreatePairing]: (input) =>
+            chromeExtension.createPairing(input),
+          [WS_METHODS.browserExtensionCancelPairing]: (_input) => chromeExtension.cancelPairing,
+          [WS_METHODS.browserExtensionRevokeDevice]: (input) =>
+            chromeExtension.revokeDevice(input.deviceId),
+          [WS_METHODS.browserExtensionSetDefaultDevice]: (input) =>
+            chromeExtension.setDefaultDevice(input.deviceId),
+          [WS_METHODS.browserExtensionOpenExtensionsPage]: (_input) =>
+            chromeExtension.openExtensionsPage,
           [WS_METHODS.homeWidgetsApplyEdits]: (input) =>
             Effect.annotateCurrentSpan({ "home_widget.id": input.id }).pipe(
               Effect.andThen(homeWidgets.applyEdits(input)),

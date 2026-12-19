@@ -25,6 +25,8 @@ import * as Socket from "effect/socket/Socket";
 import { authenticateMediaRequest, failEnvironmentInternal } from "../auth/http.ts";
 import * as SessionStore from "../auth/SessionStore.ts";
 import { assetResponseHeaders } from "../http.ts";
+import * as ChromeExtensionBridge from "./ChromeExtensionBridge.ts";
+import { parseExtensionStreamTab, serveExtensionViewer } from "./ChromeExtensionViewer.ts";
 import * as PreviewBrowser from "./PreviewBrowser.ts";
 import * as PreviewBrowserHost from "./PreviewBrowserHost.ts";
 import { makePreviewFrameWindow } from "./PreviewFrameWindow.ts";
@@ -113,6 +115,21 @@ const makeHandler = Effect.fnUntraced(function* (browser: ServerBrowser.ServerBr
     return HttpServerResponse.text("Not Found", { status: 404 });
   }
   const sessions = yield* SessionStore.SessionStore;
+  const extensionTab = parseExtensionStreamTab(tabId);
+  if (extensionTab !== null) {
+    const bridge = yield* Effect.serviceOption(ChromeExtensionBridge.ChromeExtensionBridge);
+    if (Option.isNone(bridge)) return HttpServerResponse.text("Not Found", { status: 404 });
+    return yield* Effect.raceFirst(
+      serveExtensionViewer(bridge.value, {
+        ...extensionTab,
+        canOperate,
+        paused,
+        maxWidth: intParam(params, "maxWidth", 1280, MAX_FRAME_WIDTH),
+        quality: intParam(params, "quality", 60, 100),
+      }),
+      sessions.awaitInvalidation(session.sessionId).pipe(Effect.as(HttpServerResponse.empty())),
+    ).pipe(Effect.orElseSucceed(() => HttpServerResponse.empty()));
+  }
   const stream = Effect.scoped(
     Effect.gen(function* () {
       const attached = yield* browser

@@ -121,6 +121,12 @@ import { useSettingsScope } from "./SettingsScopeContext";
 import { BrowserImportWizard, type WizardTarget } from "./BrowserImportWizard";
 import type { ImportOutcome } from "./browserImportWizard.logic";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
+import {
+  BrowserExtensionDevices,
+  BrowserPairLanding,
+  ConnectBrowserPanel,
+  useBrowserExtension,
+} from "../browserExtension/ConnectBrowserPanel";
 
 const FILL_VALUE = "fill";
 const RESPONSIVE_VALUE = "responsive";
@@ -1684,7 +1690,48 @@ function BrowserProfilesSetting({ disabled }: { readonly disabled: boolean }) {
   );
 }
 
-export function BrowserSettingsPanel() {
+function VixiForChromeSections({ pairCode }: { readonly pairCode: string | undefined }) {
+  const gt = useGT();
+  const environmentId = useSettingsScope().environment?.environmentId ?? null;
+  const { state, canManage } = useBrowserExtension(environmentId);
+  return (
+    <>
+      <SettingsSection
+        id="browser-extension"
+        title={gt`Vixi for Chrome`}
+        description={gt`Let agents work in tabs of your own Chrome, Edge, Brave or Arc, with your sign-ins.`}
+      >
+        <div className="flex flex-col gap-3 px-4 py-3">
+          {pairCode ? <BrowserPairLanding environmentId={environmentId} code={pairCode} /> : null}
+          {environmentId === null ? (
+            <p className="text-xs text-muted-foreground">
+              <T>Choose an environment to connect a browser to.</T>
+            </p>
+          ) : (
+            <ConnectBrowserPanel
+              environmentId={environmentId}
+              state={state}
+              canManage={canManage}
+            />
+          )}
+        </div>
+      </SettingsSection>
+      {environmentId !== null && state && state.devices.length > 0 ? (
+        <SettingsSection id="browser-extension-devices" title={gt`Paired browsers`}>
+          <div className="px-4 py-3">
+            <BrowserExtensionDevices
+              environmentId={environmentId}
+              state={state}
+              canManage={canManage}
+            />
+          </div>
+        </SettingsSection>
+      ) : null}
+    </>
+  );
+}
+
+export function BrowserSettingsPanel({ pairCode }: { readonly pairCode?: string | undefined }) {
   const searchableSetting = useSearchableSetting();
   const gt = useGT();
   const desktopOnly = !isElectron;
@@ -1692,6 +1739,7 @@ export function BrowserSettingsPanel() {
 
   return (
     <SettingsPageContainer>
+      <VixiForChromeSections pairCode={pairCode} />
       <SettingsSection id="browser-agent-access" title={gt`Agent access`}>
         <AgentBrowserAccessSetting />
       </SettingsSection>

@@ -34,6 +34,16 @@ import * as ServerConfig from "../../../config.ts";
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
 import * as McpToolAccess from "../../McpToolAccess.ts";
 import * as PreviewAutomationBroker from "../../PreviewAutomationBroker.ts";
+import * as ChromeExtensionBridge from "../../../preview/ChromeExtensionBridge.ts";
+import {
+  type ExtensionMappedOperation,
+  HANDOFF_DEFAULT_TIMEOUT_MS,
+  invokeExtension,
+  type PreviewBrowserChoice,
+  routeToExtension,
+  toExtensionBatch,
+  toExtensionCall,
+} from "./extension.ts";
 import { PreviewSnapshotToolkit, PreviewStandardToolkit, PreviewToolkit } from "./tools.ts";
 
 /** Whether a preview the agent
@@ -189,31 +199,153 @@ export const claimPreviewRecording = Effect.fn("PreviewToolkit.claimRecording")(
   return { ...recording, id: finalId, path: finalPath };
 });
 
+interface RoutingInput {
+  readonly browser?: PreviewBrowserChoice | undefined;
+  readonly deviceId?: string | undefined;
+  readonly tabId?: string | undefined;
+  readonly timeoutMs?: number | undefined;
+}
+
+/** Sends the call to the user's browser when the thread chose it, otherwise runs `builtin`. */
+const routed = Effect.fn("PreviewToolkit.routed")(function* <I extends RoutingInput, A, E, R>(
+  operation: ExtensionMappedOperation,
+  input: I,
+  builtin: (input: Omit<NoInfer<I>, "browser" | "deviceId">) => Effect.Effect<A, E, R>,
+) {
+  const { browser, deviceId, ...rest } = input;
+  const scope = yield* McpInvocationContext.requireThreadMcpCapability("preview");
+  const target = yield* routeToExtension(scope.thread.threadId, {
+    browser,
+    deviceId,
+    tabId: input.tabId,
+  });
+  if (target === null) return yield* builtin(rest);
+  const call = toExtensionCall(operation, rest, target.tabId);
+  if ("unsupported" in call) {
+    return yield* new OrchestratorMcpFailure({
+      code: "invalid_request",
+      message: call.unsupported,
+    });
+  }
+  return yield* invokeExtension(target, call.tool, call.args, input.timeoutMs);
+});
+
+/** Extension-only tools: the chosen device, or an explicit one. */
+const extensionOnly = Effect.fn("PreviewToolkit.extensionOnly")(function* (
+  input: { readonly deviceId?: string | undefined; readonly tabId?: string | undefined },
+  tool: string,
+  args: Readonly<Record<string, unknown>>,
+  timeoutMs?: number,
+) {
+  const scope = yield* McpInvocationContext.requireThreadMcpCapability("preview");
+  const target = yield* routeToExtension(
+    scope.thread.threadId,
+    { deviceId: input.deviceId, tabId: input.tabId },
+    true,
+  );
+  if (target === null) return yield* Effect.die("unreachable: extension-only routing");
+  const tab = target.tabId ?? input.tabId;
+  return yield* invokeExtension(
+    target,
+    tool,
+    { ...args, ...(tab === undefined ? {} : { tab: String(tab) }) },
+    timeoutMs,
+  );
+});
+
+const previewStatus = Effect.fn("PreviewToolkit.status")(function* (input: RoutingInput) {
+  const scope = yield* McpInvocationContext.requireThreadMcpCapability("preview");
+  const bridge = yield* ChromeExtensionBridge.ChromeExtensionBridge;
+  const { browser, deviceId, ...rest } = input;
+  const target = yield* routeToExtension(scope.thread.threadId, {
+    browser,
+    deviceId,
+    tabId: input.tabId,
+  });
+  const state = yield* bridge.state;
+  const extension = {
+    defaultDeviceId: state.defaultDeviceId,
+    lastTarget: bridge.lastTarget(scope.thread.threadId) ?? ("builtin" as const),
+    ...(target === null ? {} : { usedDeviceId: target.deviceId }),
+    devices: state.devices,
+  };
+  const builtinTabId = target === null ? rest.tabId : undefined;
+  const status = yield* invokeTargeted<PreviewAutomationStatus>(
+    "status",
+    builtinTabId === undefined ? {} : { tabId: builtinTabId },
+  ).pipe(
+    // The user's browser still answers when no built-in preview host is connected.
+    target === null && state.devices.length === 0
+      ? (effect) => effect
+      : Effect.catch(() =>
+          Effect.succeed<PreviewAutomationStatus>({
+            available: false,
+            visible: false,
+            tabId: null,
+            url: null,
+            title: null,
+            loading: false,
+          }),
+        ),
+  );
+  return { ...status, extension };
+});
+
+const builtinAct = (
+  action: keyof typeof PreviewAutomationActInputs,
+  input: { readonly modifiers?: unknown; readonly [key: string]: unknown },
+) =>
+  // The flat schema offers modifiers to every action; decoding would silently drop them.
+  (input.modifiers !== undefined && !("modifiers" in PreviewAutomationActInputs[action].fields)
+    ? Effect.fail(
+        new OrchestratorMcpFailure({
+          code: "invalid_request",
+          message: `${action} does not take modifiers; only press does.`,
+        }),
+      )
+    : decodeActInput[action](input).pipe(
+        Effect.mapError(
+          (cause) =>
+            new OrchestratorMcpFailure({ code: "invalid_request", message: cause.message }),
+        ),
+      )
+  ).pipe(
+    Effect.flatMap((decoded) =>
+      invokeTargeted<object>(
+        action,
+        decoded,
+        "timeoutMs" in decoded ? decoded.timeoutMs : undefined,
+      ),
+    ),
+  );
+
 const handlers = {
   preview_dialog: McpToolAccess.actsAsCaller((input) =>
-    invokeTargeted<PreviewAutomationStatus>("dialog", input),
+    routed("dialog", input, (rest) => invokeTargeted<PreviewAutomationStatus>("dialog", rest)),
   ),
-  preview_status: McpToolAccess.readsAsCaller((input) =>
-    invokeTargeted<PreviewAutomationStatus>("status", input ?? {}),
-  ),
+  preview_status: McpToolAccess.readsAsCaller((input) => previewStatus(input ?? {})),
   // Models often pass a dev server as both `url` and `target`; the target knows the environment.
-  preview_open: McpToolAccess.actsAsCaller(({ target, url, ...input }) =>
-    Effect.gen(function* () {
-      const opened = yield* invokeTargeted<PreviewAutomationStatus>(
-        "open",
-        normalizePreviewOpenInput(
-          target === undefined && url !== undefined ? { ...input, url } : input,
-        ),
-      );
-      if (target === undefined || opened.tabId === null) return opened;
-      return yield* invokeTargeted<PreviewAutomationStatus>("navigate", {
-        target,
-        tabId: opened.tabId,
-      });
-    }),
+  preview_open: McpToolAccess.actsAsCaller((input) =>
+    routed("open", input, ({ target, url, ...input }) =>
+      Effect.gen(function* () {
+        const opened = yield* invokeTargeted<PreviewAutomationStatus>(
+          "open",
+          normalizePreviewOpenInput(
+            target === undefined && url !== undefined ? { ...input, url } : input,
+          ),
+        );
+        if (target === undefined || opened.tabId === null) return opened;
+        return yield* invokeTargeted<PreviewAutomationStatus>("navigate", {
+          target,
+          tabId: opened.tabId,
+        });
+      }),
+    ),
   ),
   preview_navigate: McpToolAccess.actsAsCaller((input) =>
-    invokeTargeted<PreviewAutomationStatus>("navigate", input, input.timeoutMs),
+    routed("navigate", input, (rest) =>
+      invokeTargeted<PreviewAutomationStatus>("navigate", rest, rest.timeoutMs),
+    ),
   ),
   preview_resize: McpToolAccess.actsAsCaller((input) =>
     invokeTargeted<PreviewAutomationResizeResult>("resize", input, input.timeoutMs),
@@ -222,52 +354,86 @@ const handlers = {
     invokeTargeted<PreviewAutomationSetColorSchemeResult>("setColorScheme", input),
   ),
   preview_snapshot: McpToolAccess.readsAsCaller((input) => {
-    const { includeImage, save, ...operationInput } = input ?? {};
-    // The saved file is for people, so it keeps the resolution the agent's image is capped below.
-    return invokeTargeted<PreviewAutomationSnapshot | PreviewAutomationSnapshotMetadata>(
+    const { includeImage, save, interactiveOnly, ...routing } = input ?? {};
+    return routed(
       "snapshot",
-      {
-        ...operationInput,
-        ...(save === true ? { fullScreenshot: true } : {}),
-        ...(includeImage === true || save === true ? {} : { pixelsRequired: false }),
-      },
+      { ...routing, ...(interactiveOnly === undefined ? {} : { interactiveOnly }) },
+      ({ interactiveOnly: _interactiveOnly, ...operationInput }) =>
+        // The saved file is for people, so it keeps the resolution the agent's image is capped below.
+        invokeTargeted<PreviewAutomationSnapshot | PreviewAutomationSnapshotMetadata>("snapshot", {
+          ...operationInput,
+          ...(save === true ? { fullScreenshot: true } : {}),
+          ...(includeImage === true || save === true ? {} : { pixelsRequired: false }),
+        }),
     );
   }),
-  preview_act: McpToolAccess.actsAsCaller(({ action, ...input }) =>
-    // The flat schema offers modifiers to every action; decoding would silently drop them.
-    (input.modifiers !== undefined && !("modifiers" in PreviewAutomationActInputs[action].fields)
-      ? Effect.fail(
-          new OrchestratorMcpFailure({
-            code: "invalid_request",
-            message: `${action} does not take modifiers; only press does.`,
-          }),
-        )
-      : decodeActInput[action](input).pipe(
-          Effect.mapError(
-            (cause) =>
-              new OrchestratorMcpFailure({ code: "invalid_request", message: cause.message }),
-          ),
-        )
-    ).pipe(
-      Effect.flatMap((decoded) =>
-        invokeTargeted<object>(
-          action,
-          decoded,
-          "timeoutMs" in decoded ? decoded.timeoutMs : undefined,
-        ),
+  preview_act: McpToolAccess.actsAsCaller(({ action, browser, deviceId, force, ...input }) =>
+    Effect.gen(function* () {
+      const scope = yield* McpInvocationContext.requireThreadMcpCapability("preview");
+      const target = yield* routeToExtension(scope.thread.threadId, {
+        browser,
+        deviceId,
+        tabId: input.tabId,
+      });
+      if (target === null) return yield* builtinAct(action, input);
+      const call = toExtensionCall(
+        action,
+        { ...input, ...(force === undefined ? {} : { force }) },
+        target.tabId,
+      );
+      if ("unsupported" in call) {
+        return yield* new OrchestratorMcpFailure({
+          code: "invalid_request",
+          message: call.unsupported,
+        });
+      }
+      return yield* invokeExtension(target, call.tool, call.args, input.timeoutMs);
+    }),
+  ),
+  preview_evaluate: McpToolAccess.actsAsCaller((input) =>
+    routed("evaluate", input, ({ tabId, ...rest }) =>
+      invoke<unknown>("evaluate", rest, undefined, tabId).pipe(
+        Effect.map(({ result, toolIcon }) => ({
+          value: result ?? null,
+          ...(toolIcon ? { toolIcon } : {}),
+        })),
       ),
     ),
   ),
-  preview_evaluate: McpToolAccess.actsAsCaller(({ tabId, ...input }) =>
-    invoke<unknown>("evaluate", input, undefined, tabId).pipe(
-      Effect.map(({ result, toolIcon }) => ({
-        value: result ?? null,
-        ...(toolIcon ? { toolIcon } : {}),
-      })),
-    ),
-  ),
   preview_wait_for: McpToolAccess.readsAsCaller((input) =>
-    invokeTargeted<object>("waitFor", input, input.timeoutMs),
+    routed("waitFor", input, (rest) => invokeTargeted<object>("waitFor", rest, rest.timeoutMs)),
+  ),
+  preview_batch: McpToolAccess.actsAsCaller((input) =>
+    extensionOnly(input, "browser.batch", toExtensionBatch(input), 120_000),
+  ),
+  preview_draw: McpToolAccess.actsAsCaller(({ deviceId: _deviceId, tabId: _tabId, ...args }) =>
+    extensionOnly({ deviceId: _deviceId, tabId: _tabId }, "browser.draw", args, 60_000),
+  ),
+  preview_mouse: McpToolAccess.actsAsCaller(({ deviceId: _deviceId, tabId: _tabId, ...args }) =>
+    extensionOnly({ deviceId: _deviceId, tabId: _tabId }, "browser.mouse", args),
+  ),
+  preview_handoff: McpToolAccess.actsAsCaller(({ deviceId, tabId, timeoutMs, message }) => {
+    const waitMs = timeoutMs ?? HANDOFF_DEFAULT_TIMEOUT_MS;
+    return extensionOnly(
+      { deviceId, tabId },
+      "browser.handoff",
+      { message, timeoutMs: waitMs },
+      waitMs,
+    );
+  }),
+  preview_connect_browser: McpToolAccess.actsAsCaller(() =>
+    Effect.gen(function* () {
+      const bridge = yield* ChromeExtensionBridge.ChromeExtensionBridge;
+      // The web card prefixes a relative pairing URL with the origin the user reaches Vixi at.
+      return yield* bridge
+        .connectRequest({ server: "" })
+        .pipe(
+          Effect.mapError(
+            (error) =>
+              new OrchestratorMcpFailure({ code: "orchestration_error", message: error.message }),
+          ),
+        );
+    }),
   ),
   preview_recording_start: McpToolAccess.actsAsCaller((input) =>
     invokeTargeted<PreviewAutomationRecordingStatus>("recordingStart", input ?? {}).pipe(

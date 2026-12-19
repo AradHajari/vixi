@@ -10282,6 +10282,9 @@
   "984c25ffcae69300": "Добавить бэкенд",
   "08570ee0982df89d": "Сопряжение...",
   "3bbae7c96b6cbfc3": "Открыть приложение",
+  "ee7ee8d24a7918c3": ["Connected · ", ["label"]],
+  "07423ae75b0e7f46": "Waiting for your browser to pair…",
+  "aa62454f17a3ec9a": "Paired, but no browser is online",
   "4ece402ab42212cd": [["seconds"], " с"],
   "8e4c1631604e90ae": [["minutes"], " мин ", ["seconds"], " с"],
   "bd43ef78050fc7b2": [["hours"], " ч ", ["minutes"], " мин"],
@@ -13177,6 +13180,44 @@
   "31ad731a32e4dfe4": [["tool"], ": не установлен. Показать подробности"],
   "95dc8e41958f66ae": [["tool"], ": версия неизвестна. Показать подробности"],
   "0ff2465b58b32b0c": "Не установлен",
+  "71c39c3fd834a887": "Copy pairing code",
+  "1ac5a490ae0b2771": [
+    "Open the link in the browser with Vixi installed and accept its Connect prompt, or paste the code into the extension. Expires at ",
+    ["time"],
+    "."
+  ],
+  "de960f1d85b48d43": "Default browser",
+  "b1132b7a76e2e638": ["Use ", ["label"], " by default"],
+  "b9d6ddb90d2b7058": [
+    ["browser"],
+    " · Online · ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " tab"],
+        "other": [["count"], " tabs"]
+      }
+    ]
+  ],
+  "80d27675c3509f27": [["browser"], " · Offline"],
+  "01209ce789178e1a": ["Disconnect ", ["label"], "?"],
+  "bc81b0241ccc7267": "Your Chrome",
+  "416adc417da22e17": ["Your Chrome: ", ["label"]],
+  "928ff16447c89c2f": "Connect your Chrome",
+  "66bd23454171a419": "Checking for Vixi for Chrome…",
+  "412a2bf5d136e715": "1. Install the extension",
+  "d9108afb3685dede": "Add to Chrome",
+  "4cb4c6f4b01d5357": "Open chrome://extensions",
+  "3e58a4aa412dafd2": "Download zip",
+  "d789f82ea8ae5c2f": "In chrome://extensions, turn on Developer mode (top right).",
+  "8f33fa4626524e6f": "Click Load unpacked and pick the folder we just revealed (or the unzipped download).",
+  "670dee190f0f67c1": "Click Load unpacked and pick the folder above (or the unzipped download).",
+  "5e0ca3af07f3534a": "2. Connect it",
+  "fee0b8e11045d49d": "Open pairing link",
+  "e54c51248a1b15cd": "Connect another browser",
+  "cb689ff307800e8c": "Connect browser",
+  "67642145a50b2224": "This connection lacks permission to pair browsers.",
   "43958d41c4759e96": "Версия неизвестна",
   "75fbeae8ec601c58": "Версии недоступны",
   "43fcfd1dcb02d09d": "Версии",
@@ -17676,6 +17717,32 @@
   "ee07cdc25d1562d0": "Обновить Codex",
   "c4e68ca143d1cb28": "Сменить аккаунт",
   "d356add77d113720": "Отключить",
+  "304d1aa38a7d2e9d": "Agents can no longer use this browser. Pair it again to reconnect.",
+  "d7439f55bbff6268": [
+    "Click the Vixi extension's Connect prompt to pair this browser with code",
+    " ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    },
+    "."
+  ],
+  "a1eb88d9f3617249": "Connect Chrome",
+  "798da65c608b9c22": "Agents use",
+  "ffb3fb737ed1d81a": "Смотреть здесь в реальном времени",
+  "880f5b3f8a367b00": "Connect Chrome…",
+  "298dfeb8b3bfa122": "Не показывать ваш Chrome",
+  "6edc45ecfa5f7c5f": [
+    "В реальном времени в вашем Chrome: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "ad6392ce4488c5dc": "Использовать существующий CLI",
   "3258a5cb6db1d927": "Устройства Vixi Connect",
   "9cadf972da80c2d7": ["Отозвать ", ["name"], "?"],
@@ -18622,6 +18689,9 @@
   "f49e36698fbde6b1": "Удалить профиль",
   "f63f7adfba08c279": "Не удалось открыть Системные настройки",
   "973682dea38b30bc": "Откройте «Конфиденциальность и безопасность» → «Доступ к диску» вручную.",
+  "3962876cd31c62aa": "Vixi for Chrome",
+  "09436a8d5ef663e6": "Let agents work in tabs of your own Chrome, Edge, Brave or Arc, with your sign-ins.",
+  "a1b67b630a749b55": "Paired browsers",
   "6ab3d09cfcebe160": "Просмотр",
   "b67fe984ae0fbbf8": "Записи",
   "fedb5397301d3392": "По размеру панели",
@@ -18672,6 +18742,7 @@
   ],
   "e913ae62f3907911": "Вы выйдете из аккаунтов на его сайтах. Вкладки серверного браузера, открытые в этом профиле, закроются сейчас.",
   "7a4464dfc6c856e5": "Очистить данные",
+  "1ae5c1f5429909fd": "Choose an environment to connect a browser to.",
   "a7c420e54506ca34": "Issue-трекеры",
   "6098c24bf1ab71d1": "Не удалось загрузить issue-трекеры",
   "81166a3a6d78cf1e": ["Сначала введите ", ["field"], "."],

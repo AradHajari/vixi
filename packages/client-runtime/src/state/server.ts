@@ -1615,6 +1615,30 @@ export function createServerEnvironmentAtoms<R, E>(
       label: "environment-data:provider:auth-logout",
       tag: WS_METHODS.providerAuthLogout,
     }),
+    browserExtensionState: createEnvironmentRpcSubscriptionAtomFamily(runtime, {
+      label: "environment-data:browser-extension:state",
+      tag: WS_METHODS.browserExtensionSubscribe,
+    }),
+    createBrowserExtensionPairing: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:browser-extension:create-pairing",
+      tag: WS_METHODS.browserExtensionCreatePairing,
+    }),
+    cancelBrowserExtensionPairing: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:browser-extension:cancel-pairing",
+      tag: WS_METHODS.browserExtensionCancelPairing,
+    }),
+    revokeBrowserExtensionDevice: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:browser-extension:revoke-device",
+      tag: WS_METHODS.browserExtensionRevokeDevice,
+    }),
+    setDefaultBrowserExtensionDevice: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:browser-extension:set-default-device",
+      tag: WS_METHODS.browserExtensionSetDefaultDevice,
+    }),
+    openBrowserExtensionsPage: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:browser-extension:open-extensions-page",
+      tag: WS_METHODS.browserExtensionOpenExtensionsPage,
+    }),
     providerInstallState: createEnvironmentRpcSubscriptionAtomFamily(runtime, {
       label: "environment-data:provider:install-state",
       tag: WS_METHODS.providerInstallSubscribe,

@@ -69,6 +69,8 @@ export const T3_CODE_BROWSER_TOOL_INSTRUCTIONS = `
 ## Vixi browser
 
 When browser work was asked, \`preview_*\` is the browser you share with the user: \`preview_status\` first, then \`preview_open\` if no tab can be automated. Prefer snapshot locators over coordinates. Switch browsers only if the tools are absent or \`preview_open\` says unsupported, the user asks, or two preview calls fail on one step. Then quote the error and switch.
+
+The user's real, signed-in Chrome is reachable through the Vixi extension; \`preview_status.extension\` lists paired browsers and the default. When the user asks for their browser, tabs or a logged-in site, pass \`browser:"extension"\`; later calls follow. Use the default device; another only if the user names it or the tab isn't there. Otherwise stay on the built-in preview. If none is online, call \`preview_connect_browser\` and wait. There, prefer \`preview_batch\` for multi-step flows, \`preview_draw\`/\`preview_mouse\` for canvases, \`preview_handoff\` for login, 2FA, payment or CAPTCHA, and \`interactiveOnly:true\` snapshots. A covered element: close the overlay, or pass \`force:true\`.
 `;
 
 const T3_CODE_DEVICE_TOOLS = ["device_list", "device_open", "device_screenshot", "device_close"];

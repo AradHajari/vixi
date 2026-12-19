@@ -27,6 +27,12 @@ export const CLIENT_GUARDED_RPC_SCOPES = {
   [WS_METHODS.mcpGatewaySignOut]: AuthProvidersManageScope,
   [WS_METHODS.providerMcpSignInComplete]: AuthProvidersManageScope,
   [WS_METHODS.previewClose]: AuthPreviewOperateScope,
+  // Pairing a browser hands agents the user's real, signed-in tabs.
+  [WS_METHODS.browserExtensionCreatePairing]: AuthSettingsWriteScope,
+  [WS_METHODS.browserExtensionCancelPairing]: AuthSettingsWriteScope,
+  [WS_METHODS.browserExtensionRevokeDevice]: AuthSettingsWriteScope,
+  [WS_METHODS.browserExtensionSetDefaultDevice]: AuthSettingsWriteScope,
+  [WS_METHODS.browserExtensionOpenExtensionsPage]: AuthSettingsWriteScope,
   // Stopping a server signals its processes, as closing a terminal does.
   [WS_METHODS.previewStopLocalServer]: AuthTerminalOperateScope,
   [WS_METHODS.serverRunStorageCleanup]: AuthSettingsWriteScope,

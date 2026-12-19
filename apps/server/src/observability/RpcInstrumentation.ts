@@ -293,6 +293,12 @@ const RPC_AGGREGATES = {
   [WS_METHODS.subscribeServerConfig]: "server",
   [WS_METHODS.subscribeServerLifecycle]: "server",
   [WS_METHODS.subscribeAuthAccess]: "auth",
+  [WS_METHODS.browserExtensionSubscribe]: "browserExtension",
+  [WS_METHODS.browserExtensionCreatePairing]: "browserExtension",
+  [WS_METHODS.browserExtensionCancelPairing]: "browserExtension",
+  [WS_METHODS.browserExtensionRevokeDevice]: "browserExtension",
+  [WS_METHODS.browserExtensionSetDefaultDevice]: "browserExtension",
+  [WS_METHODS.browserExtensionOpenExtensionsPage]: "browserExtension",
 } as const satisfies Readonly<Record<WsRpcMethod, string>>;
 
 const RPC_SPAN_PREFIX = "ws.rpc";
