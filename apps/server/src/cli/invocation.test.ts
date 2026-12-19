@@ -36,13 +36,13 @@ it.layer(NodeServices.layer)("root CLI commands", (it) => {
 
   it.effect("keeps a user-installed Node reachable when the command runs under sudo", () =>
     Effect.gen(function* () {
-      const npx = "/home/theo/.npm/_npx/abc/node_modules/vixi/dist/bin.mjs";
+      const npx = "/home/theo/.npm/_npx/abc/node_modules/t3/dist/bin.mjs";
       expect(yield* rootCommand({ node: "/usr/bin/node", entry: npx })).toBe(
-        "sudo vixi browser setup",
+        "sudo npx vixi browser setup",
       );
       expect(
         yield* rootCommand({ node: "/home/theo/.nvm/versions/node/v24/bin/node", entry: npx }),
-      ).toBe('sudo env "PATH=$PATH" vixi browser setup');
+      ).toBe('sudo env "PATH=$PATH" npx vixi browser setup');
       expect(
         yield* rootCommand({
           node: "/home/theo/.local/node/bin/node",
@@ -107,7 +107,7 @@ it.layer(NodeServices.layer)("root CLI commands", (it) => {
       yield* fs.writeFileString(npmLauncher, "", { mode: 0o755 });
       yield* fs.writeFileString(
         path.join(prefix, "lib/node_modules/t3/package.json"),
-        `{"name":"vixi","version":"${packageJson.version}"}`,
+        `{"name":"t3","version":"${packageJson.version}"}`,
       );
       yield* fs.symlink(npmLauncher, path.join(prefix, "bin/vixi"));
       expect(
@@ -137,19 +137,19 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       yield* fs.makeDirectory(path.dirname(executable), { recursive: true });
       yield* fs.writeFileString(executable, "");
       for (const [relative, kind] of [
-        ["npm/_npx/hash/node_modules/vixi/dist/bin.mjs", "npx"],
-        ["npm/_npx/hash/node_modules/vixi/bin/t3.mjs", "npx"],
-        ["pnpm/dlx/hash/node_modules/vixi/dist/bin.mjs", "pnpm-dlx"],
-        [".bun/install/cache/vixi/dist/bin.mjs", "bunx"],
+        ["npm/_npx/hash/node_modules/t3/dist/bin.mjs", "npx"],
+        ["npm/_npx/hash/node_modules/t3/bin/t3.mjs", "npx"],
+        ["pnpm/dlx/hash/node_modules/t3/dist/bin.mjs", "pnpm-dlx"],
+        [".bun/install/cache/t3/dist/bin.mjs", "bunx"],
       ] as const) {
         const entry = path.join(root, relative);
         yield* fs.makeDirectory(path.dirname(entry), { recursive: true });
         yield* fs.writeFileString(entry, "");
         yield* fs.writeFileString(
           path.join(path.dirname(entry), "../package.json"),
-          `{"name":"vixi","version":"${packageJson.version}","bin":{"vixi":"./bin/t3.mjs"}}`,
+          `{"name":"t3","version":"${packageJson.version}","bin":{"t3":"./bin/t3.mjs"}}`,
         );
-        const launchedBy = entry.endsWith("vixi.mjs");
+        const launchedBy = entry.endsWith("t3.mjs");
         const installation = yield* resolveServerInstallation.pipe(
           Effect.provideService(HostProcess.Arguments, [launchedBy ? executable : "node", entry]),
           Effect.provideService(HostProcess.ExecutablePath, executable),
@@ -172,13 +172,13 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       const prefix = path.join(root, "bunx-tools");
       const packageRoot = path.join(prefix, "lib/node_modules/t3");
       const entry = path.join(packageRoot, "dist/bin.mjs");
-      const globalBin = path.join(prefix, "bin/vixi");
+      const globalBin = path.join(prefix, "bin/t3");
       yield* fs.makeDirectory(path.dirname(entry), { recursive: true });
       yield* fs.makeDirectory(path.dirname(globalBin), { recursive: true });
       yield* fs.writeFileString(entry, "");
       yield* fs.writeFileString(
         path.join(packageRoot, "package.json"),
-        '{"name":"vixi","version":"0.0.45","bin":{"vixi":"./dist/bin.mjs"}}',
+        '{"name":"t3","version":"0.0.45","bin":{"t3":"./dist/bin.mjs"}}',
       );
       const resolve = resolveServerInstallation.pipe(
         Effect.provideService(HostProcess.Arguments, ["node", entry]),
@@ -189,7 +189,7 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       yield* fs.symlink(entry, globalBin);
       expect(yield* resolve).toEqual({ kind: "npm-global", prefix });
       yield* fs.remove(globalBin);
-      yield* fs.writeFileString(globalBin, "an unrelated vixi command");
+      yield* fs.writeFileString(globalBin, "an unrelated t3 command");
       expect(yield* resolve).toBeNull();
       expect(yield* resolve.pipe(Effect.provideService(HostProcess.Platform, "win32"))).toBeNull();
     }),
@@ -209,7 +209,7 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       yield* fs.writeFileString(executable, "", { mode: 0o755 });
       yield* fs.writeFileString(copy, "", { mode: 0o755 });
       yield* fs.symlink(path.join(root, "data/vixi"), path.join(root, ".vixi"));
-      yield* fs.symlink(path.join(root, ".t3/runtime/versions/1.0.0/vixi"), launcher);
+      yield* fs.symlink(path.join(root, ".vixi/runtime/versions/1.0.0/vixi"), launcher);
       // Earlier PATH entries hold a directory and a non-executable file named vixi.
       yield* fs.makeDirectory(path.join(root, "shadow-dir/vixi"), { recursive: true });
       yield* fs.makeDirectory(path.join(root, "shadow-file"));
@@ -235,7 +235,7 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       yield* fs.remove(launcher);
       yield* fs.writeFileString(
         launcher,
-        posixLauncherScript(path.join(root, ".t3/runtime/versions/1.0.0/vixi")),
+        posixLauncherScript(path.join(root, ".vixi/runtime/versions/1.0.0/vixi")),
         { mode: 0o755 },
       );
       expect(yield* resolve(executable, path.join(root, "bin"))).toEqual({

@@ -50,6 +50,8 @@
         "prepare-server-compile-cache.cjs",
         "smoke-desktop-app.ts",
         "verify-windows-desktop-artifact.ts",
+        // Run by hand to redraw the Vixi app icons.
+        "vixi-export-icons.ts",
       ],
       // The `t3` npm package's files: copied into the package, never imported.
       "ignore": ["npm-launcher/**"],
@@ -125,6 +127,8 @@
       // `astro check` runs from the typecheck task in vite.config.ts, which knip does not read.
       // The build task in vite.config.ts depends on @t3tools/docs#build and copies its output.
       "ignoreDependencies": ["@astrojs/check", "@t3tools/docs"],
+      // Upstream's release-thread list, emptied for Vixi and kept so merges stay simple.
+      "ignore": ["src/lib/tweets.ts"],
     },
     "apps/mobile-nitro": {
       // A ui primitive the trial's thread and PR screens adopt next; nothing renders it yet.
@@ -176,6 +180,8 @@
       // Alchemy loads src/worker.ts as the Worker entry and reads its default export.
       "entry": ["alchemy.run.ts!", "src/persistence/schema.ts!", "src/worker.ts!"],
       "vitest": { "entry": ["{src,stories}/**/*.{test,story}.ts"] },
+      // Upstream seals deploy state with AWS KMS; Vixi does not, and keeps the manifest as upstream has it.
+      "ignoreDependencies": ["@alchemy.run/aws"],
     },
     "packages/*": {
       // These workspace packages are private to this monorepo.

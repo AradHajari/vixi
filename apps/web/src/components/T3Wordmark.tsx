@@ -15,17 +15,9 @@ export function T3Wordmark(props: SVGProps<SVGSVGElement>) {
       <path d={VIXI_LETTERS_PATH} fill="currentColor" />
       <g transform="translate(736 0)">
         <path d={VIXI_SQUARES_PATH} fill="currentColor" />
+        {/* oxlint-disable-next-line shadcn/no-raw-colors -- the red of the Vixi logo */}
         <path d={VIXI_STAR_PATH} fill="#EF4036" />
       </g>
-    </svg>
-  );
-}
-
-export function VixiMark(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg {...props} viewBox="0 0 416 416" xmlns="http://www.w3.org/2000/svg">
-      <path d={VIXI_SQUARES_PATH} fill="currentColor" />
-      <path d={VIXI_STAR_PATH} fill="#EF4036" />
     </svg>
   );
 }

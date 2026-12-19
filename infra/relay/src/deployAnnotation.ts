@@ -39,7 +39,8 @@ export const AnnotateDeploy = Alchemy.Action(
     return Effect.fn(function* (input: DeployAnnotationInput) {
       if (input.versionId === undefined) return { id: undefined };
       const commit = Option.getOrUndefined(sha);
-      const annotation = yield* create({
+      // The marker is cosmetic, so a token without annotation access must not fail the deploy.
+      return yield* create({
         type: "deploy",
         datasets: [...input.datasets],
         title: `Relay ${input.stage}${commit === undefined ? "" : ` @ ${commit.slice(0, 7)}`}`,
@@ -47,8 +48,14 @@ export const AnnotateDeploy = Alchemy.Action(
         ...(commit !== undefined && Option.isSome(repository)
           ? { url: `https://github.com/${repository.value}/commit/${commit}` }
           : {}),
-      });
-      return { id: annotation.id };
+      }).pipe(
+        Effect.map((annotation) => ({ id: annotation.id as string | undefined })),
+        Effect.catch((error) =>
+          Effect.logWarning("Skipped the deploy marker", { error: String(error) }).pipe(
+            Effect.as({ id: undefined as string | undefined }),
+          ),
+        ),
+      );
     });
   }),
 );
