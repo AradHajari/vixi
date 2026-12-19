@@ -4,6 +4,7 @@ import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtimeI
 
 import {
   T3_CODE_BROWSER_TOOL_INSTRUCTIONS,
+  T3_CODE_COMPUTER_TOOL_INSTRUCTIONS,
   T3_CODE_DEVICE_TOOL_INSTRUCTIONS,
   t3CodeOrchestrationSections,
 } from "@t3tools/provider-core/server/orchestrationInstructions";
@@ -28,6 +29,7 @@ const toolInstructions = (tools: T3CodeToolAvailability): string =>
   [
     tools.browser ? T3_CODE_BROWSER_TOOL_INSTRUCTIONS : "",
     tools.device ? T3_CODE_DEVICE_TOOL_INSTRUCTIONS : "",
+    T3_CODE_COMPUTER_TOOL_INSTRUCTIONS,
   ]
     .filter(Boolean)
     .join("\n\n");

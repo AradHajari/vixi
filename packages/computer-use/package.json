@@ -1,0 +1,61 @@
+{
+  "name": "@vixi/computer-use",
+  "version": "0.1.0",
+  "description": "Background, per-window computer use for coding agents, built on cua-driver. Works as a T3 Code extension.",
+  "license": "MIT",
+  "bin": {
+    "vixi-computer": "./dist/cli.mjs"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
+    },
+    "./protocol": {
+      "types": "./src/protocol.ts",
+      "import": "./src/protocol.ts"
+    },
+    "./client": {
+      "types": "./src/client.ts",
+      "import": "./src/client.ts"
+    },
+    "./daemon": {
+      "types": "./src/daemon.ts",
+      "import": "./src/daemon.ts"
+    }
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.mts",
+        "import": "./dist/index.mjs"
+      },
+      "./protocol": {
+        "types": "./dist/protocol.d.mts",
+        "import": "./dist/protocol.mjs"
+      },
+      "./client": {
+        "types": "./dist/client.d.mts",
+        "import": "./dist/client.mjs"
+      },
+      "./daemon": {
+        "types": "./dist/daemon.d.mts",
+        "import": "./dist/daemon.mjs"
+      }
+    }
+  },
+  "scripts": {
+    "build": "vp pack src/index.ts src/protocol.ts src/client.ts src/daemon.ts src/cli.ts --dts --platform node --clean",
+    "test": "vp test run --config ../../vite.config.ts --dir . --passWithNoTests"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}

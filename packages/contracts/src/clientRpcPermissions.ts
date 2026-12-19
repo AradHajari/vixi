@@ -33,6 +33,10 @@ export const CLIENT_GUARDED_RPC_SCOPES = {
   [WS_METHODS.browserExtensionRevokeDevice]: AuthSettingsWriteScope,
   [WS_METHODS.browserExtensionSetDefaultDevice]: AuthSettingsWriteScope,
   [WS_METHODS.browserExtensionOpenExtensionsPage]: AuthSettingsWriteScope,
+  [WS_METHODS.computerSettingsUpdate]: AuthSettingsWriteScope,
+  // Answering consent and stopping drive the user's computer, as agents' tool calls do.
+  [WS_METHODS.computerConsentRespond]: AuthOrchestrationOperateScope,
+  [WS_METHODS.computerStop]: AuthOrchestrationOperateScope,
   // Stopping a server signals its processes, as closing a terminal does.
   [WS_METHODS.previewStopLocalServer]: AuthTerminalOperateScope,
   [WS_METHODS.serverRunStorageCleanup]: AuthSettingsWriteScope,
