@@ -152,7 +152,7 @@ describe("DesktopClerk", () => {
       name: "development",
       isDevelopment: true,
       platform: "win32" as const,
-      userData: "/tmp/app-data/t3code-dev",
+      userData: "/tmp/app-data/vixi-dev",
     },
   ])(
     "creates the bridge before startup can yield to the event loop ($name)",

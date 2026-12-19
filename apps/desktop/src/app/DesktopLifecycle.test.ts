@@ -269,7 +269,7 @@ describe("DesktopLifecycle", () => {
         Effect.provideService(HostProcess.Arguments, [
           "/opt/Vixi/t3code",
           "--no-sandbox",
-          "T3CODE://pair?token=spent",
+          "VIXI://pair?token=spent",
           "vixi://new?prompt=hello",
         ]),
       );

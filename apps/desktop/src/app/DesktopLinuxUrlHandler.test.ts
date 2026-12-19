@@ -209,7 +209,7 @@ describe("DesktopLinuxUrlHandler", () => {
       const previousEntry = DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
         displayName: "Vixi (Beta)",
         execTarget: previous,
-        scheme: "t3code",
+        scheme: "vixi",
       });
       assert.equal(
         DesktopLinuxUrlHandler.replacedVersionedAppImagePath({
@@ -286,7 +286,7 @@ describe("DesktopLinuxUrlHandler", () => {
         DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
           displayName: "Vixi (Alpha)",
           execTarget: process.execPath,
-          scheme: "t3code",
+          scheme: "vixi",
           iconPath: "/home/alice/.local/share/icons/dev.tavix.vixi.desktop.png",
         }),
       );

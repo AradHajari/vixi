@@ -24,10 +24,10 @@ it.each([1])("blocks legacy launcher protocol %i with exact recovery steps", (la
   const reason = result.status === "blocked" ? result.reason : "";
   expect(reason).toMatch(new RegExp(`\\b${launcherProtocol}\\b`));
   expect(reason).toMatch(new RegExp(`\\b${SERVICE_LAUNCHER_PROTOCOL}\\b`));
-  expect(reason).toContain("curl -fsSL https://t3.codes/install.sh | T3CODE_VERSION=9.8.7 sh");
-  expect(reason).toContain("~/.local/bin/t3 service install");
+  expect(reason).toContain("curl -fsSL https://tavix.dev/install.sh | T3CODE_VERSION=9.8.7 sh");
+  expect(reason).toContain("~/.local/bin/vixi service install");
   expect(reason).toContain("vixi --version");
-  expect(reason).toContain("which -a t3");
+  expect(reason).toContain("which -a vixi");
 });
 
 // regression: #34502 every installed launcher was protocol 3, so protocol 4 blocked every remote update

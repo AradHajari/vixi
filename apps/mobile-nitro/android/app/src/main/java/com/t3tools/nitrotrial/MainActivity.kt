@@ -76,10 +76,9 @@ class MainActivity : NitroActivity() {
       if (
         url.startsWith("t3nitro://") ||
         url.startsWith("t3nitro-dev://") ||
-        url.startsWith("t3code://") ||
-        url.startsWith("t3code-dev://") ||
-        url.startsWith("t3code-preview://") ||
-        url.startsWith("https://app.t3.codes")
+        url.startsWith("vixi://") ||
+        url.startsWith("vixi-dev://") ||
+        url.startsWith("https://web.tavix.dev")
       ) {
         HybridT3Platform.handleOpenURL(url)
         consumed = true
