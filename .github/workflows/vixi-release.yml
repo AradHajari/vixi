@@ -17,6 +17,10 @@ on:
         required: false
         type: boolean
         default: false
+      desktop_filter:
+        description: Desktop platform filter (all, mac, linux, win)
+        required: false
+        default: "all"
   push:
     tags:
       - "v*"
@@ -80,6 +84,7 @@ jobs:
 
   desktop:
     name: Desktop (${{ matrix.label }})
+    if: ${{ inputs.desktop_filter == '' || inputs.desktop_filter == 'all' || inputs.desktop_filter == matrix.platform }}
     runs-on: ${{ matrix.runner }}
     needs: meta
     timeout-minutes: 40
@@ -156,7 +161,7 @@ jobs:
             release/*.exe
             release/*.AppImage
             release/*.deb
-            release/*.yml
+            release/latest*.yml
             release/*.blockmap
           if-no-files-found: error
 
