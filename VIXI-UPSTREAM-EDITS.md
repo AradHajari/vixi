@@ -23,3 +23,11 @@ Keep Vixi-specific business logic in `packages/vixi-*` and `vixi/`. Touch upstre
 - **Relay (`infra/relay/src/db.ts`, `infra/relay/alchemy.run.ts`):** single-node `PS_5` database instead of upstream's `PS_640` with replicas; no AWS KMS sealing of Alchemy state.
 - **Computer limit:** `DEFAULT_MANAGED_TUNNEL_LIMIT` is 100 (upstream 3, raised only by T3 Chat plans), and the T3 Chat account page is hidden.
 - **Hosted web app address:** `web.tavix.dev` everywhere. `app.tavix.dev` is the separate accounts site.
+
+## Vixi Memory
+
+Logic lives in `packages/vixi-memory` (a pure-TS core with no Effect or Vixi imports, plus an Effect `MemoryService`). Upstream seams:
+
+- **Contracts:** `memory.ts`; `memory.*` RPCs and `subscribeMemoryRevision` in `rpc.ts`; guarded write scopes in `clientRpcPermissions.ts`; the `memory` capability in `environment.ts`; the `memory.open` keybinding command.
+- **Server:** `MemoryLayer` in `server.ts` (store at `<stateDir>/memory/memory.db`); handlers in `ws.ts`; scopes in `RpcAuthorization.ts`; the `memory` toolkit and `memory://primer` resource in `McpHttpServer.ts`; turn context in `ProviderTurnStartService.ts`; the instruction section in `provider-core/orchestrationInstructions.ts`.
+- **Clients:** `/memory` modal route, Memory sidebar entry, command palette item, tool summaries (`t3McpToolPresentation.ts`, `t3ToolSummary.ts`), and the `memory` optional navigation entry. Mobile has no Memory screen yet.

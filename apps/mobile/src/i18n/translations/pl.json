@@ -4973,6 +4973,7 @@
   "c3ebf54d06929c29": [["label"], " wył."],
   "b1b6544a2908aef6": "Zgłoszenia",
   "883cb1fd1467ce6f": "Użycie",
+  "9a7160012020a576": "Pamięć",
   "a4656c0da1840e7b": [
     "Używanie ",
     ["names"],
@@ -15489,6 +15490,102 @@
         "few": ["Próbowano napisać ", ["count"], " raporty opinii T3"],
         "many": ["Próbowano napisać ", ["count"], " raportów opinii T3"],
         "other": ["Próbowano napisać ", ["count"], " raportu opinii T3"]
+      }
+    ]
+  ],
+  "746beb20fb3155f3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Przywołano pamięć ", ["count"], " raz"],
+        "few": ["Przywołano pamięć ", ["count"], " razy"],
+        "many": ["Przywołano pamięć ", ["count"], " razy"],
+        "other": ["Przywołano pamięć ", ["count"], " raza"]
+      }
+    ]
+  ],
+  "142c3432db79103c": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Próbowano przywołać pamięć ", ["count"], " raz"],
+        "few": ["Próbowano przywołać pamięć ", ["count"], " razy"],
+        "many": ["Próbowano przywołać pamięć ", ["count"], " razy"],
+        "other": ["Próbowano przywołać pamięć ", ["count"], " raza"]
+      }
+    ]
+  ],
+  "f3c350907a5a457f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Zapamiętano ", ["count"], " rzecz"],
+        "few": ["Zapamiętano ", ["count"], " rzeczy"],
+        "many": ["Zapamiętano ", ["count"], " rzeczy"],
+        "other": ["Zapamiętano ", ["count"], " rzeczy"]
+      }
+    ]
+  ],
+  "697c10ebb13b1c24": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Próbowano zapamiętać ", ["count"], " rzecz"],
+        "few": ["Próbowano zapamiętać ", ["count"], " rzeczy"],
+        "many": ["Próbowano zapamiętać ", ["count"], " rzeczy"],
+        "other": ["Próbowano zapamiętać ", ["count"], " rzeczy"]
+      }
+    ]
+  ],
+  "fecd71300d5b28ad": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Poprawiono ", ["count"], " wspomnienie"],
+        "few": ["Poprawiono ", ["count"], " wspomnienia"],
+        "many": ["Poprawiono ", ["count"], " wspomnień"],
+        "other": ["Poprawiono ", ["count"], " wspomnienia"]
+      }
+    ]
+  ],
+  "1b584e700c0b2c85": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Próbowano poprawić ", ["count"], " wspomnienie"],
+        "few": ["Próbowano poprawić ", ["count"], " wspomnienia"],
+        "many": ["Próbowano poprawić ", ["count"], " wspomnień"],
+        "other": ["Próbowano poprawić ", ["count"], " wspomnienia"]
+      }
+    ]
+  ],
+  "9bf928af1255423d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Zapomniano ", ["count"], " wspomnienie"],
+        "few": ["Zapomniano ", ["count"], " wspomnienia"],
+        "many": ["Zapomniano ", ["count"], " wspomnień"],
+        "other": ["Zapomniano ", ["count"], " wspomnienia"]
+      }
+    ]
+  ],
+  "422bb9054d466a38": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Próbowano zapomnieć ", ["count"], " wspomnienie"],
+        "few": ["Próbowano zapomnieć ", ["count"], " wspomnienia"],
+        "many": ["Próbowano zapomnieć ", ["count"], " wspomnień"],
+        "other": ["Próbowano zapomnieć ", ["count"], " wspomnienia"]
       }
     ]
   ],

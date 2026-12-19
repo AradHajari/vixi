@@ -1,0 +1,149 @@
+import type { MemoryKind } from "./ops.ts";
+import { weight, weightTier, type WeightTier } from "./plasticity.ts";
+import { num, str, type SqlRow, type StorageAdapter } from "./storage.ts";
+
+export type MemoryState = "active" | "superseded" | "archived";
+
+export interface EntityRef {
+  readonly id: string;
+  readonly name: string;
+  readonly role: string;
+}
+
+export interface MemoryView {
+  readonly id: string;
+  readonly kind: MemoryKind;
+  readonly text: string;
+  readonly subject: { readonly id: string; readonly name: string } | null;
+  readonly predicate: string | null;
+  readonly object: { readonly id: string; readonly name: string } | null;
+  readonly slot: string | null;
+  readonly ctxKey: string;
+  readonly scope: string;
+  readonly state: MemoryState;
+  readonly origin: string;
+  readonly pinned: boolean;
+  readonly sensitivity: number;
+  readonly importance: number;
+  readonly stability: number;
+  readonly lastAt: number;
+  readonly validFrom: number;
+  readonly validTo: number | null;
+  readonly supersededBy: string | null;
+  readonly reinforcements: number;
+  readonly weight: number;
+  readonly tier: WeightTier;
+  readonly entities: ReadonlyArray<EntityRef>;
+}
+
+export const MEMORY_COLUMNS = `m.id, m.kind, m.text, m.subject_id, m.predicate, m.object_id, m.slot, m.ctx_key, m.scope,
+  m.valid_from, m.valid_to, m.superseded_by, m.origin, m.sensitivity, m.importance, m.stab, m.last_at, m.n,
+  m.pinned, m.state, s.name AS subject_name, o.name AS object_name`;
+
+export const MEMORY_FROM = `memory m LEFT JOIN entity s ON s.id = m.subject_id LEFT JOIN entity o ON o.id = m.object_id`;
+
+export const entitiesOf = (db: StorageAdapter, memoryId: string): ReadonlyArray<EntityRef> =>
+  db
+    .prepare(
+      `SELECT e.id, e.name, me.role FROM memory_entity me JOIN entity e ON e.id = me.entity_id
+       WHERE me.memory_id = ? ORDER BY CASE me.role WHEN 'subject' THEN 0 WHEN 'object' THEN 1 ELSE 2 END, e.name`,
+    )
+    .all(memoryId)
+    .map((row) => ({ id: String(row.id), name: String(row.name), role: String(row.role) }));
+
+export const toMemoryView = (db: StorageAdapter, row: SqlRow, now: number): MemoryView => {
+  const pinned = num(row.pinned) === 1;
+  const origin = String(row.origin);
+  const importance = num(row.importance) ?? 0.5;
+  const stability = num(row.stab) ?? 1;
+  const lastAt = num(row.last_at) ?? num(row.valid_from) ?? now;
+  const w = weight({ pinned, origin, importance, stab: stability, lastAt }, now);
+  const subjectId = str(row.subject_id);
+  const objectId = str(row.object_id);
+  return {
+    id: String(row.id),
+    kind: String(row.kind) as MemoryKind,
+    text: String(row.text),
+    subject:
+      subjectId === null ? null : { id: subjectId, name: str(row.subject_name) ?? subjectId },
+    predicate: str(row.predicate),
+    object: objectId === null ? null : { id: objectId, name: str(row.object_name) ?? objectId },
+    slot: str(row.slot),
+    ctxKey: str(row.ctx_key) ?? "default",
+    scope: String(row.scope),
+    state: String(row.state) as MemoryState,
+    origin,
+    pinned,
+    sensitivity: num(row.sensitivity) ?? 0,
+    importance,
+    stability,
+    lastAt,
+    validFrom: num(row.valid_from) ?? lastAt,
+    validTo: num(row.valid_to),
+    supersededBy: str(row.superseded_by),
+    reinforcements: num(row.n) ?? 1,
+    weight: w,
+    tier: weightTier(w, pinned),
+    entities: entitiesOf(db, String(row.id)),
+  };
+};
+
+export const loadMemory = (db: StorageAdapter, id: string, now: number): MemoryView | undefined => {
+  const row = db.prepare(`SELECT ${MEMORY_COLUMNS} FROM ${MEMORY_FROM} WHERE m.id = ?`).get(id);
+  return row === undefined ? undefined : toMemoryView(db, row, now);
+};
+
+const KIND_TAG: Record<MemoryKind, string> = {
+  relation: "rel",
+  preference: "pref",
+  fact: "fact",
+  rule: "rule",
+  procedure: "proc",
+  decision: "decision",
+  insight: "insight",
+};
+
+/** Ultra-compact one-liner for prompts: `[pref] …`, `[rel] A —pred→ B`. */
+export const memoryLine = (memory: MemoryView): string => {
+  const text = memory.text.replace(/\s+/g, " ").trim();
+  if (
+    memory.kind === "relation" &&
+    memory.subject !== null &&
+    memory.object !== null &&
+    memory.predicate !== null
+  ) {
+    // oxlint-disable-next-line t3code/no-em-dash-copy -- model-facing relation notation, not UI copy
+    return `[rel] ${memory.subject.name} —${memory.predicate}→ ${memory.object.name}`;
+  }
+  return `[${KIND_TAG[memory.kind] ?? memory.kind}] ${text}`;
+};
+
+export const estimateTokens = (text: string): number => Math.ceil(text.length / 4) + 1;
+
+const WORD = /[\p{L}\p{N}][\p{L}\p{N}_.+#-]*/gu;
+const STOPWORDS = new Set(
+  "a an and are as at be but by do does for from has have how i in is it its me my of on or our so that the their them then there these they this to us was we what when where which who why will with you your".split(
+    " ",
+  ),
+);
+
+export const tokenize = (text: string): ReadonlyArray<string> =>
+  (text.toLowerCase().match(WORD) ?? [])
+    .map((token) => token.replace(/[.+#-]+$/u, ""))
+    .filter((token) => token.length > 0 && !STOPWORDS.has(token));
+
+export const jaccard = (a: ReadonlySet<string>, b: ReadonlySet<string>): number => {
+  if (a.size === 0 && b.size === 0) return 1;
+  let shared = 0;
+  for (const value of a) if (b.has(value)) shared += 1;
+  return shared / (a.size + b.size - shared);
+};
+
+export const trigrams = (text: string): ReadonlySet<string> => {
+  const normalized = ` ${text.toLowerCase().replace(/\s+/g, " ").trim()} `;
+  const grams = new Set<string>();
+  for (let index = 0; index + 3 <= normalized.length; index += 1) {
+    grams.add(normalized.slice(index, index + 3));
+  }
+  return grams;
+};

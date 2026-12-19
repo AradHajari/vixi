@@ -65,6 +65,7 @@ export * from "./browserImport.ts";
 export * from "./browserProfile.ts";
 export * from "./device.ts";
 export * from "./computer.ts";
+export * from "./memory.ts";
 export * from "./preview.ts";
 export * from "./previewAutomation.ts";
 export * from "./browserExtension.ts";

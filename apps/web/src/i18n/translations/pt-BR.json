@@ -6720,6 +6720,7 @@
   "712aded4079544d3": "Usar o Vixi em outro app (MCP)",
   "c4a57796810f295b": "Abrir workflows",
   "cb786d50180baabf": "Abrir uso",
+  "e6ed2d60342d8ba9": "Abrir memória",
   "43bf8f748f083289": "Focar a próxima área do workspace",
   "b67bb846c01caafa": "Focar a área anterior do workspace",
   "534ca1f3a56c84db": "Abrir configurações",
@@ -13173,6 +13174,69 @@
   "c437138069a08cb9": "Esta imagem é grande demais ou não tem dimensões utilizáveis. Tente salvá-la.",
   "4f4ef19ac038646d": "Não é possível copiar imagens neste navegador.",
   "d884ad0270324bcf": "Não foi possível converter a imagem para PNG.",
+  "a387d89c12160aca": "Relação",
+  "f9de626213701337": "Preferência",
+  "32c8f07416e3ad3e": "Fato",
+  "46da5bb74ef71c4e": "Regra",
+  "d696362cba1bf816": "Procedimento",
+  "dedabae2ac5161d6": "Decisão",
+  "cf152fb6e667614f": "Percepção",
+  "7bbe25d64270ca4b": "Essencial",
+  "b37ad04b8d4378e5": "Forte",
+  "b60af6e420380536": "Estável",
+  "4bbf6f1411506966": "Enfraquecendo",
+  "85824dcb5f5f97b0": "Inativa",
+  "6d923b34772c990f": "Ativas",
+  "864eaed6687c4962": "Substituídas",
+  "640e2f79c942ca6a": "Arquivadas",
+  "0ea828766829e0e4": "Conecte um ambiente para ver o que os agentes lembram.",
+  "bef491231967cdf2": "Este ambiente não oferece suporte a memória. Atualize-o para usar a Memória.",
+  "6cc36e5d7f598bd9": "Trilha de navegação da Memória",
+  "00c70cca91282195": "Buscar memórias",
+  "a0cb97c8401acd77": "Estado da memória",
+  "a3660384373e69eb": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " memória ativa"],
+        "other": [["count"], " memórias ativas"]
+      }
+    ]
+  ],
+  "1e34f598e4192282": "Nenhuma memória corresponde à sua busca.",
+  "7468a8174b805be8": "Nada lembrado ainda. Os agentes salvam preferências e decisões duradouras enquanto você trabalha, ou adicione uma acima.",
+  "d2b3edfa3d5fa305": "Nada aqui.",
+  "e337050f764eaf8a": "Memórias",
+  "c1733ea0159d99c4": "Lembre algo, por exemplo, \"Prefiro pnpm\"",
+  "4540c63a7f0f714f": "Nova memória",
+  "68f1c3064fc4bd8f": "Prévia do contexto",
+  "73aaa7d29e3bec72": "Adicionado à primeira mensagem de cada sessão de agente nesta conversa. Selecione uma memória para inspecioná-la.",
+  "7c5b7985856aba2d": "Adicionado à primeira mensagem de cada sessão de agente. Selecione uma memória para inspecioná-la.",
+  "0b94060dbf13b926": ["Cerca de ", ["tokens"], " tokens"],
+  "501b605b361622bb": "Nada forte o bastante para incluir ainda. Memórias fixadas e reforçadas com frequência aparecem aqui.",
+  "39919e952a48ef2d": "Detalhes da memória",
+  "f890d83144bdc6b0": "Memória corrigida",
+  "f0bff563986457aa": "Salvar mantém a versão antiga no histórico e a substitui a partir de agora.",
+  "1c6f90771e15650f": "Aplica-se a",
+  "dbb51569c4288f48": "Tópico",
+  "5bf5cc5ce636030a": "Força",
+  "73ae213e9dd0e4ad": "Válida",
+  "a7470f9d2ed51ed7": ["Desde ", ["from"]],
+  "5a4cc4b2181dbc38": "Reforçada",
+  "311da8a79477a8cf": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " vez"],
+        "other": [["count"], " vezes"]
+      }
+    ]
+  ],
+  "dc07962190c3e624": "Salva por",
+  "6d9a0e775daedb22": "Um agente",
+  "52cd3b692322ec7e": "Força ao longo do tempo",
   "4c55f95d7bf70897": "Não foi possível ler as configurações",
   "a88b5d1676f9a308": "Ainda conectando",
   "a57764994115b134": "Não foi possível carregar suas configurações salvas.",
@@ -17066,6 +17130,8 @@
   "1ee723c0197d6afc": "Carregando nomes de span...",
   "ee028b4f46a2c336": "CPU",
   "09cc0b4b5cb9b64b": "Memória",
+  "d32afc5aa06ee030": "Lembrar",
+  "fe245376b52fffa6": "O que os agentes veem",
   "eb630eef24d5c30a": "PID",
   "6d1395f41c06e0c9": "Tipo",
   "a2d779b25fa4a143": "Encerrar",
@@ -17636,6 +17702,7 @@
   "51bd15d8252ba5c0": "Seletor de arquivos: alternar",
   "cee9ef2f56b8a6fe": "Pesquisa no projeto: alternar",
   "f5ba039534aba954": "Uso: Mostrar ou ocultar",
+  "05d5ac04d8031c05": "Memória: Abrir",
   "29da4b42e31e8c18": "Tema: selecionar",
   "3c179a2c2a4a2564": "Aparência: alternar ciclicamente",
   "5e3be85aabbe71d4": "Editor de temas: alternar",
@@ -21769,6 +21836,15 @@
   ],
   "4b53176b7af3d87a": "Adiar thread",
   "9f20632581a1de90": "Fixar",
+  "ed87ec91ed5227fe": "Reforçar",
+  "6de9342fb7039732": "Enfraquecer",
+  "4fc630d6b2bf647f": "Restaurar",
+  "c6e1d4f94545dc5a": "Arquivar",
+  "eb7bc2e1638cc440": "Apagar",
+  "76f69e15b85306dc": "Apagar esta memória?",
+  "22a5843d973d33a6": "O texto é removido da memória deste computador e do histórico. Arquive-a se talvez quiser recuperá-la.",
+  "bc9419dbf504b966": "Fontes",
+  "1634284963571239": "Histórico",
   "fcd14f3717170dae": "Desafixar",
   "8e800a9dfe7f9487": "Concluir",
   "dd46b84dfd8849bd": "Reabrir",
@@ -23771,6 +23847,86 @@
       {
         "one": ["Tentou escrever ", ["count"], " relatório de feedback do T3"],
         "other": ["Tentou escrever ", ["count"], " relatórios de feedback do T3"]
+      }
+    ]
+  ],
+  "746beb20fb3155f3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Memória consultada ", ["count"], " vez"],
+        "other": ["Memória consultada ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "142c3432db79103c": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou consultar a memória ", ["count"], " vez"],
+        "other": ["Tentou consultar a memória ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "f3c350907a5a457f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " item lembrado"],
+        "other": [["count"], " itens lembrados"]
+      }
+    ]
+  ],
+  "697c10ebb13b1c24": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou lembrar ", ["count"], " item"],
+        "other": ["Tentou lembrar ", ["count"], " itens"]
+      }
+    ]
+  ],
+  "fecd71300d5b28ad": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " memória corrigida"],
+        "other": [["count"], " memórias corrigidas"]
+      }
+    ]
+  ],
+  "1b584e700c0b2c85": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou corrigir ", ["count"], " memória"],
+        "other": ["Tentou corrigir ", ["count"], " memórias"]
+      }
+    ]
+  ],
+  "9bf928af1255423d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " memória esquecida"],
+        "other": [["count"], " memórias esquecidas"]
+      }
+    ]
+  ],
+  "422bb9054d466a38": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou esquecer ", ["count"], " memória"],
+        "other": ["Tentou esquecer ", ["count"], " memórias"]
       }
     ]
   ],

@@ -4812,6 +4812,7 @@
   "c3ebf54d06929c29": [["label"], " aus"],
   "b1b6544a2908aef6": "Issues",
   "883cb1fd1467ce6f": "Nutzung",
+  "9a7160012020a576": "Gedächtnis",
   "a4656c0da1840e7b": [
     ["names"],
     " erfordert ",
@@ -14422,6 +14423,86 @@
       {
         "one": ["Versucht, ", ["count"], " T3-Feedbackbericht zu verfassen"],
         "other": ["Versucht, ", ["count"], " T3-Feedbackberichte zu verfassen"]
+      }
+    ]
+  ],
+  "746beb20fb3155f3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Gedächtnis ", ["count"], " Mal abgerufen"],
+        "other": ["Gedächtnis ", ["count"], " Mal abgerufen"]
+      }
+    ]
+  ],
+  "142c3432db79103c": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Gedächtnisabruf ", ["count"], " Mal versucht"],
+        "other": ["Gedächtnisabruf ", ["count"], " Mal versucht"]
+      }
+    ]
+  ],
+  "f3c350907a5a457f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " Sache gemerkt"],
+        "other": [["count"], " Dinge gemerkt"]
+      }
+    ]
+  ],
+  "697c10ebb13b1c24": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, sich ", ["count"], " Sache zu merken"],
+        "other": ["Versucht, sich ", ["count"], " Dinge zu merken"]
+      }
+    ]
+  ],
+  "fecd71300d5b28ad": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " Erinnerung korrigiert"],
+        "other": [["count"], " Erinnerungen korrigiert"]
+      }
+    ]
+  ],
+  "1b584e700c0b2c85": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, ", ["count"], " Erinnerung zu korrigieren"],
+        "other": ["Versucht, ", ["count"], " Erinnerungen zu korrigieren"]
+      }
+    ]
+  ],
+  "9bf928af1255423d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " Erinnerung vergessen"],
+        "other": [["count"], " Erinnerungen vergessen"]
+      }
+    ]
+  ],
+  "422bb9054d466a38": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, ", ["count"], " Erinnerung zu vergessen"],
+        "other": ["Versucht, ", ["count"], " Erinnerungen zu vergessen"]
       }
     ]
   ],

@@ -121,6 +121,9 @@ import * as IssuesHandlers from "./toolkits/issues/handlers.ts";
 import { IssuesToolkit } from "./toolkits/issues/tools.ts";
 import * as ComputerHandlers from "./toolkits/computer/handlers.ts";
 import { ComputerToolkit } from "./toolkits/computer/tools.ts";
+import * as MemoryService from "@vixi/memory/effect";
+import * as MemoryHandlers from "./toolkits/memory/handlers.ts";
+import { MemoryToolkit } from "./toolkits/memory/tools.ts";
 import * as DeviceHandlers from "./toolkits/device/handlers.ts";
 import {
   DeviceScreenshotTool,
@@ -1723,6 +1726,26 @@ export const layerDeviceToolkit = Layer.mergeAll(
 
 const layerComputerToolkit = servedToolkitRegistration(ComputerToolkit, ComputerHandlers.layer);
 
+const layerMemoryToolkit = Layer.mergeAll(
+  servedToolkitRegistration(MemoryToolkit, MemoryHandlers.layer),
+  // Personal and global memory for MCP clients outside a thread; threads get theirs with each turn.
+  Layer.unwrap(
+    Effect.gen(function* () {
+      const memory = yield* MemoryService.MemoryService;
+      return McpServer.resource({
+        uri: "memory://primer",
+        name: "Memory primer",
+        description: "Pinned and frequently used memories about the user, as compact lines.",
+        mimeType: "text/plain",
+        content: memory.primer({}).pipe(
+          Effect.map((primer) => primer.text),
+          Effect.orElseSucceed(() => ""),
+        ),
+      });
+    }),
+  ),
+);
+
 /**
  * `McpServer` for in-process calls, which provide `McpInvocationContext`
  * around `callTool` as the auth middleware does for each /mcp request.
@@ -1770,6 +1793,7 @@ export const layerTools = Layer.mergeAll(
   layerIssuesToolkit,
   layerDeviceToolkit,
   layerComputerToolkit,
+  layerMemoryToolkit,
   layerHtmlToolkit,
   layerMessageToolkit,
 );

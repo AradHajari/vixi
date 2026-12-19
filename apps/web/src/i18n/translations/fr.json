@@ -6761,6 +6761,7 @@
   "712aded4079544d3": "Utiliser Vixi dans une autre app (MCP)",
   "c4a57796810f295b": "Ouvrir les workflows",
   "cb786d50180baabf": "Ouvrir l’utilisation",
+  "e6ed2d60342d8ba9": "Ouvrir la mémoire",
   "43bf8f748f083289": "Activer la zone de travail suivante",
   "b67bb846c01caafa": "Activer la zone de travail précédente",
   "534ca1f3a56c84db": "Ouvrir les paramètres",
@@ -13217,6 +13218,69 @@
   "c437138069a08cb9": "Cette image est trop grande ou n’a pas de dimensions exploitables. Essayez plutôt de l’enregistrer.",
   "4f4ef19ac038646d": "La copie d’image n’est pas disponible dans ce navigateur.",
   "d884ad0270324bcf": "Impossible de convertir l’image en PNG.",
+  "a387d89c12160aca": "Relation",
+  "f9de626213701337": "Préférence",
+  "32c8f07416e3ad3e": "Fait",
+  "46da5bb74ef71c4e": "Règle",
+  "d696362cba1bf816": "Procédure",
+  "dedabae2ac5161d6": "Décision",
+  "cf152fb6e667614f": "Constat",
+  "7bbe25d64270ca4b": "Essentiel",
+  "b37ad04b8d4378e5": "Fort",
+  "b60af6e420380536": "Stable",
+  "4bbf6f1411506966": "En déclin",
+  "85824dcb5f5f97b0": "Dormant",
+  "6d923b34772c990f": "Actifs",
+  "864eaed6687c4962": "Remplacés",
+  "640e2f79c942ca6a": "Archivés",
+  "0ea828766829e0e4": "Connectez un environnement pour voir ce que retiennent les agents.",
+  "bef491231967cdf2": "Cet environnement ne prend pas en charge la mémoire. Mettez-le à jour pour utiliser Mémoire.",
+  "6cc36e5d7f598bd9": "Fil d’Ariane de Mémoire",
+  "00c70cca91282195": "Rechercher des souvenirs",
+  "a0cb97c8401acd77": "État du souvenir",
+  "a3660384373e69eb": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " souvenir actif"],
+        "other": [["count"], " souvenirs actifs"]
+      }
+    ]
+  ],
+  "1e34f598e4192282": "Aucun souvenir ne correspond à votre recherche.",
+  "7468a8174b805be8": "Rien n’est encore retenu. Les agents enregistrent les préférences et décisions durables pendant que vous travaillez, ou ajoutez-en une ci-dessus.",
+  "d2b3edfa3d5fa305": "Rien ici.",
+  "e337050f764eaf8a": "Souvenirs",
+  "c1733ea0159d99c4": "Retenez quelque chose, p. ex. « Je préfère pnpm »",
+  "4540c63a7f0f714f": "Nouveau souvenir",
+  "68f1c3064fc4bd8f": "Aperçu du contexte",
+  "73aaa7d29e3bec72": "Ajouté au premier message de chaque session d’agent dans ce fil. Sélectionnez un souvenir pour l’inspecter.",
+  "7c5b7985856aba2d": "Ajouté au premier message de chaque session d’agent. Sélectionnez un souvenir pour l’inspecter.",
+  "0b94060dbf13b926": ["Environ ", ["tokens"], " jetons"],
+  "501b605b361622bb": "Rien d’assez fort à inclure pour l’instant. Les souvenirs épinglés et souvent renforcés apparaissent ici.",
+  "39919e952a48ef2d": "Détails du souvenir",
+  "f890d83144bdc6b0": "Souvenir corrigé",
+  "f0bff563986457aa": "L’enregistrement conserve l’ancienne version dans l’historique et la remplace à partir de maintenant.",
+  "1c6f90771e15650f": "S’applique à",
+  "dbb51569c4288f48": "Sujet",
+  "5bf5cc5ce636030a": "Force",
+  "73ae213e9dd0e4ad": "Valide",
+  "a7470f9d2ed51ed7": ["Depuis le ", ["from"]],
+  "5a4cc4b2181dbc38": "Renforcé",
+  "311da8a79477a8cf": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " fois"],
+        "other": [["count"], " fois"]
+      }
+    ]
+  ],
+  "dc07962190c3e624": "Enregistré par",
+  "6d9a0e775daedb22": "Un agent",
+  "52cd3b692322ec7e": "Force au fil du temps",
   "4c55f95d7bf70897": "Impossible de lire les paramètres",
   "a88b5d1676f9a308": "Connexion en cours",
   "a57764994115b134": "Impossible de charger vos paramètres enregistrés.",
@@ -17121,6 +17185,8 @@
   "1ee723c0197d6afc": "Chargement des noms de spans...",
   "ee028b4f46a2c336": "CPU",
   "09cc0b4b5cb9b64b": "Mémoire",
+  "d32afc5aa06ee030": "Retenir",
+  "fe245376b52fffa6": "Ce que voient les agents",
   "eb630eef24d5c30a": "PID",
   "6d1395f41c06e0c9": "Type",
   "a2d779b25fa4a143": "Tuer",
@@ -17695,6 +17761,7 @@
   "51bd15d8252ba5c0": "Sélecteur de fichiers : afficher/masquer",
   "cee9ef2f56b8a6fe": "Recherche dans le projet : afficher/masquer",
   "f5ba039534aba954": "Utilisation : Afficher ou masquer",
+  "05d5ac04d8031c05": "Mémoire : Ouvrir",
   "29da4b42e31e8c18": "Thème : sélectionner",
   "3c179a2c2a4a2564": "Apparence : alterner",
   "5e3be85aabbe71d4": "Éditeur de thème : afficher/masquer",
@@ -21868,6 +21935,15 @@
   ],
   "4b53176b7af3d87a": "Reporter le fil",
   "9f20632581a1de90": "Épingler",
+  "ed87ec91ed5227fe": "Renforcer",
+  "6de9342fb7039732": "Affaiblir",
+  "4fc630d6b2bf647f": "Restaurer",
+  "c6e1d4f94545dc5a": "Archiver",
+  "eb7bc2e1638cc440": "Effacer",
+  "76f69e15b85306dc": "Effacer ce souvenir ?",
+  "22a5843d973d33a6": "Son texte est supprimé de la mémoire de cet ordinateur et de son historique. Archivez-le plutôt si vous pourriez en avoir besoin plus tard.",
+  "bc9419dbf504b966": "Sources",
+  "1634284963571239": "Historique",
   "fcd14f3717170dae": "Désépingler",
   "8e800a9dfe7f9487": "Clore",
   "dd46b84dfd8849bd": "Rouvrir",
@@ -23873,6 +23949,86 @@
       {
         "one": ["Tentative de rédaction de ", ["count"], " rapport de retour T3"],
         "other": ["Tentative de rédaction de ", ["count"], " rapports de retour T3"]
+      }
+    ]
+  ],
+  "746beb20fb3155f3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Mémoire consultée ", ["count"], " fois"],
+        "other": ["Mémoire consultée ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "142c3432db79103c": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de consultation de la mémoire ", ["count"], " fois"],
+        "other": ["Tentative de consultation de la mémoire ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "f3c350907a5a457f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " élément retenu"],
+        "other": [["count"], " éléments retenus"]
+      }
+    ]
+  ],
+  "697c10ebb13b1c24": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de retenir ", ["count"], " élément"],
+        "other": ["Tentative de retenir ", ["count"], " éléments"]
+      }
+    ]
+  ],
+  "fecd71300d5b28ad": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " souvenir corrigé"],
+        "other": [["count"], " souvenirs corrigés"]
+      }
+    ]
+  ],
+  "1b584e700c0b2c85": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de corriger ", ["count"], " souvenir"],
+        "other": ["Tentative de corriger ", ["count"], " souvenirs"]
+      }
+    ]
+  ],
+  "9bf928af1255423d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " souvenir oublié"],
+        "other": [["count"], " souvenirs oubliés"]
+      }
+    ]
+  ],
+  "422bb9054d466a38": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative d’oublier ", ["count"], " souvenir"],
+        "other": ["Tentative d’oublier ", ["count"], " souvenirs"]
       }
     ]
   ],

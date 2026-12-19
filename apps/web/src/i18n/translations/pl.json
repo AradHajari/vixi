@@ -7450,6 +7450,7 @@
   "712aded4079544d3": "Użyj Vixi w innej aplikacji (MCP)",
   "c4a57796810f295b": "Otwórz przepływy pracy",
   "cb786d50180baabf": "Otwórz użycie",
+  "e6ed2d60342d8ba9": "Otwórz pamięć",
   "43bf8f748f083289": "Przejdź do następnego obszaru workspace",
   "b67bb846c01caafa": "Przejdź do poprzedniego obszaru workspace",
   "534ca1f3a56c84db": "Otwórz ustawienia",
@@ -14248,6 +14249,73 @@
   "c437138069a08cb9": "Ten obraz jest zbyt duży lub nie ma użytecznych wymiarów. Spróbuj go zapisać.",
   "4f4ef19ac038646d": "Kopiowanie obrazów jest niedostępne w tej przeglądarce.",
   "d884ad0270324bcf": "Nie udało się przekonwertować obrazu na PNG.",
+  "a387d89c12160aca": "Relacja",
+  "f9de626213701337": "Preferencja",
+  "32c8f07416e3ad3e": "Fakt",
+  "46da5bb74ef71c4e": "Reguła",
+  "d696362cba1bf816": "Procedura",
+  "dedabae2ac5161d6": "Decyzja",
+  "cf152fb6e667614f": "Wniosek",
+  "7bbe25d64270ca4b": "Kluczowe",
+  "b37ad04b8d4378e5": "Silne",
+  "b60af6e420380536": "Stabilne",
+  "4bbf6f1411506966": "Słabnące",
+  "85824dcb5f5f97b0": "Uśpione",
+  "6d923b34772c990f": "Aktywne",
+  "864eaed6687c4962": "Zastąpione",
+  "640e2f79c942ca6a": "Zarchiwizowane",
+  "0ea828766829e0e4": "Połącz środowisko, aby zobaczyć, co pamiętają agenci.",
+  "bef491231967cdf2": "To środowisko nie obsługuje pamięci. Zaktualizuj je, aby korzystać z Pamięci.",
+  "6cc36e5d7f598bd9": "Ścieżka nawigacji Pamięci",
+  "00c70cca91282195": "Szukaj wspomnień",
+  "a0cb97c8401acd77": "Stan wspomnienia",
+  "a3660384373e69eb": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " aktywne wspomnienie"],
+        "few": [["count"], " aktywne wspomnienia"],
+        "many": [["count"], " aktywnych wspomnień"],
+        "other": [["count"], " aktywnego wspomnienia"]
+      }
+    ]
+  ],
+  "1e34f598e4192282": "Żadne wspomnienie nie pasuje do wyszukiwania.",
+  "7468a8174b805be8": "Nic jeszcze nie zapamiętano. Agenci zapisują trwałe preferencje i decyzje podczas pracy, możesz też dodać własne powyżej.",
+  "d2b3edfa3d5fa305": "Nic tu nie ma.",
+  "e337050f764eaf8a": "Wspomnienia",
+  "c1733ea0159d99c4": "Zapamiętaj coś, np. „Wolę pnpm”",
+  "4540c63a7f0f714f": "Nowe wspomnienie",
+  "68f1c3064fc4bd8f": "Podgląd kontekstu",
+  "73aaa7d29e3bec72": "Dodawane do pierwszej wiadomości każdej sesji agenta w tym wątku. Wybierz wspomnienie, aby je obejrzeć.",
+  "7c5b7985856aba2d": "Dodawane do pierwszej wiadomości każdej sesji agenta. Wybierz wspomnienie, aby je obejrzeć.",
+  "0b94060dbf13b926": ["Około ", ["tokens"], " tokenów"],
+  "501b605b361622bb": "Nic nie jest jeszcze wystarczająco silne, by to dołączyć. Tu pojawiają się przypięte i często wzmacniane wspomnienia.",
+  "39919e952a48ef2d": "Szczegóły wspomnienia",
+  "f890d83144bdc6b0": "Poprawione wspomnienie",
+  "f0bff563986457aa": "Zapisanie zachowuje starą wersję w historii i od teraz ją zastępuje.",
+  "1c6f90771e15650f": "Dotyczy",
+  "dbb51569c4288f48": "Temat",
+  "5bf5cc5ce636030a": "Siła",
+  "73ae213e9dd0e4ad": "Ważne",
+  "a7470f9d2ed51ed7": ["Od ", ["from"]],
+  "5a4cc4b2181dbc38": "Wzmocnione",
+  "311da8a79477a8cf": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " raz"],
+        "few": [["count"], " razy"],
+        "many": [["count"], " razy"],
+        "other": [["count"], " raza"]
+      }
+    ]
+  ],
+  "dc07962190c3e624": "Zapisane przez",
+  "6d9a0e775daedb22": "Agent",
+  "52cd3b692322ec7e": "Siła w czasie",
   "4c55f95d7bf70897": "Nie udało się odczytać ustawień",
   "a88b5d1676f9a308": "Nadal trwa łączenie",
   "a57764994115b134": "Nie udało się wczytać zapisanych ustawień.",
@@ -18449,6 +18517,8 @@
   "1ee723c0197d6afc": "Ładowanie nazw spanów...",
   "ee028b4f46a2c336": "CPU",
   "09cc0b4b5cb9b64b": "Pamięć",
+  "d32afc5aa06ee030": "Zapamiętaj",
+  "fe245376b52fffa6": "Co widzą agenci",
   "eb630eef24d5c30a": "PID",
   "6d1395f41c06e0c9": "Typ",
   "a2d779b25fa4a143": "Zabij",
@@ -19056,6 +19126,7 @@
   "51bd15d8252ba5c0": "Selektor plików: Przełącz",
   "cee9ef2f56b8a6fe": "Wyszukiwanie w projekcie: Przełącz",
   "f5ba039534aba954": "Użycie: Przełącznik",
+  "05d5ac04d8031c05": "Pamięć: Otwórz",
   "29da4b42e31e8c18": "Motyw: Wybierz",
   "3c179a2c2a4a2564": "Wygląd: Przełączaj",
   "5e3be85aabbe71d4": "Edytor motywów: Przełącz",
@@ -23360,6 +23431,15 @@
   ],
   "4b53176b7af3d87a": "Uśpij wątek",
   "9f20632581a1de90": "Przypnij",
+  "ed87ec91ed5227fe": "Wzmocnij",
+  "6de9342fb7039732": "Osłab",
+  "4fc630d6b2bf647f": "Przywróć",
+  "c6e1d4f94545dc5a": "Archiwizuj",
+  "eb7bc2e1638cc440": "Usuń",
+  "76f69e15b85306dc": "Usunąć to wspomnienie?",
+  "22a5843d973d33a6": "Tekst zostanie usunięty z pamięci tego komputera i z historii. Jeśli może się jeszcze przydać, zarchiwizuj go.",
+  "bc9419dbf504b966": "Źródła",
+  "1634284963571239": "Historia",
   "fcd14f3717170dae": "Odepnij",
   "8e800a9dfe7f9487": "Dokończ",
   "dd46b84dfd8849bd": "Cofnij dokończenie",
@@ -25439,6 +25519,102 @@
         "few": ["Próbowano napisać ", ["count"], " raporty opinii T3"],
         "many": ["Próbowano napisać ", ["count"], " raportów opinii T3"],
         "other": ["Próbowano napisać ", ["count"], " raportu opinii T3"]
+      }
+    ]
+  ],
+  "746beb20fb3155f3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Przywołano pamięć ", ["count"], " raz"],
+        "few": ["Przywołano pamięć ", ["count"], " razy"],
+        "many": ["Przywołano pamięć ", ["count"], " razy"],
+        "other": ["Przywołano pamięć ", ["count"], " raza"]
+      }
+    ]
+  ],
+  "142c3432db79103c": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Próbowano przywołać pamięć ", ["count"], " raz"],
+        "few": ["Próbowano przywołać pamięć ", ["count"], " razy"],
+        "many": ["Próbowano przywołać pamięć ", ["count"], " razy"],
+        "other": ["Próbowano przywołać pamięć ", ["count"], " raza"]
+      }
+    ]
+  ],
+  "f3c350907a5a457f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Zapamiętano ", ["count"], " rzecz"],
+        "few": ["Zapamiętano ", ["count"], " rzeczy"],
+        "many": ["Zapamiętano ", ["count"], " rzeczy"],
+        "other": ["Zapamiętano ", ["count"], " rzeczy"]
+      }
+    ]
+  ],
+  "697c10ebb13b1c24": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Próbowano zapamiętać ", ["count"], " rzecz"],
+        "few": ["Próbowano zapamiętać ", ["count"], " rzeczy"],
+        "many": ["Próbowano zapamiętać ", ["count"], " rzeczy"],
+        "other": ["Próbowano zapamiętać ", ["count"], " rzeczy"]
+      }
+    ]
+  ],
+  "fecd71300d5b28ad": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Poprawiono ", ["count"], " wspomnienie"],
+        "few": ["Poprawiono ", ["count"], " wspomnienia"],
+        "many": ["Poprawiono ", ["count"], " wspomnień"],
+        "other": ["Poprawiono ", ["count"], " wspomnienia"]
+      }
+    ]
+  ],
+  "1b584e700c0b2c85": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Próbowano poprawić ", ["count"], " wspomnienie"],
+        "few": ["Próbowano poprawić ", ["count"], " wspomnienia"],
+        "many": ["Próbowano poprawić ", ["count"], " wspomnień"],
+        "other": ["Próbowano poprawić ", ["count"], " wspomnienia"]
+      }
+    ]
+  ],
+  "9bf928af1255423d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Zapomniano ", ["count"], " wspomnienie"],
+        "few": ["Zapomniano ", ["count"], " wspomnienia"],
+        "many": ["Zapomniano ", ["count"], " wspomnień"],
+        "other": ["Zapomniano ", ["count"], " wspomnienia"]
+      }
+    ]
+  ],
+  "422bb9054d466a38": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Próbowano zapomnieć ", ["count"], " wspomnienie"],
+        "few": ["Próbowano zapomnieć ", ["count"], " wspomnienia"],
+        "many": ["Próbowano zapomnieć ", ["count"], " wspomnień"],
+        "other": ["Próbowano zapomnieć ", ["count"], " wspomnienia"]
       }
     ]
   ],

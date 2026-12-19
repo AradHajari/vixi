@@ -4827,6 +4827,7 @@
   "c3ebf54d06929c29": [["label"], " desactivado"],
   "b1b6544a2908aef6": "Incidencias",
   "883cb1fd1467ce6f": "Uso",
+  "9a7160012020a576": "Memoria",
   "a4656c0da1840e7b": [
     "Usar ",
     ["names"],
@@ -14385,6 +14386,86 @@
       {
         "one": ["Intentó redactar ", ["count"], " informe de comentarios de T3"],
         "other": ["Intentó redactar ", ["count"], " informes de comentarios de T3"]
+      }
+    ]
+  ],
+  "746beb20fb3155f3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Memoria consultada ", ["count"], " vez"],
+        "other": ["Memoria consultada ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "142c3432db79103c": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Se intentó consultar la memoria ", ["count"], " vez"],
+        "other": ["Se intentó consultar la memoria ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "f3c350907a5a457f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Se recordó ", ["count"], " cosa"],
+        "other": ["Se recordaron ", ["count"], " cosas"]
+      }
+    ]
+  ],
+  "697c10ebb13b1c24": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Se intentó recordar ", ["count"], " cosa"],
+        "other": ["Se intentó recordar ", ["count"], " cosas"]
+      }
+    ]
+  ],
+  "fecd71300d5b28ad": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Se corrigió ", ["count"], " recuerdo"],
+        "other": ["Se corrigieron ", ["count"], " recuerdos"]
+      }
+    ]
+  ],
+  "1b584e700c0b2c85": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Se intentó corregir ", ["count"], " recuerdo"],
+        "other": ["Se intentó corregir ", ["count"], " recuerdos"]
+      }
+    ]
+  ],
+  "9bf928af1255423d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Se olvidó ", ["count"], " recuerdo"],
+        "other": ["Se olvidaron ", ["count"], " recuerdos"]
+      }
+    ]
+  ],
+  "422bb9054d466a38": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Se intentó olvidar ", ["count"], " recuerdo"],
+        "other": ["Se intentó olvidar ", ["count"], " recuerdos"]
       }
     ]
   ],

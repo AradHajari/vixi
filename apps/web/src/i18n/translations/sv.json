@@ -6657,6 +6657,7 @@
   "712aded4079544d3": "Använd Vixi i en annan app (MCP)",
   "c4a57796810f295b": "Öppna arbetsflöden",
   "cb786d50180baabf": "Öppna användning",
+  "e6ed2d60342d8ba9": "Öppna minne",
   "43bf8f748f083289": "Fokusera nästa område i arbetsytan",
   "b67bb846c01caafa": "Fokusera föregående område i arbetsytan",
   "534ca1f3a56c84db": "Öppna inställningar",
@@ -13078,6 +13079,69 @@
   "c437138069a08cb9": "Den här bilden är för stor eller saknar användbara mått. Försök spara den i stället.",
   "4f4ef19ac038646d": "Det går inte att kopiera bilder i den här webbläsaren.",
   "d884ad0270324bcf": "Bilden kunde inte konverteras till PNG.",
+  "a387d89c12160aca": "Relation",
+  "f9de626213701337": "Preferens",
+  "32c8f07416e3ad3e": "Fakta",
+  "46da5bb74ef71c4e": "Regel",
+  "d696362cba1bf816": "Rutin",
+  "dedabae2ac5161d6": "Beslut",
+  "cf152fb6e667614f": "Insikt",
+  "7bbe25d64270ca4b": "Kärna",
+  "b37ad04b8d4378e5": "Stark",
+  "b60af6e420380536": "Stadig",
+  "4bbf6f1411506966": "Bleknar",
+  "85824dcb5f5f97b0": "Vilande",
+  "6d923b34772c990f": "Aktiva",
+  "864eaed6687c4962": "Ersatta",
+  "640e2f79c942ca6a": "Arkiverade",
+  "0ea828766829e0e4": "Anslut en miljö för att se vad agenterna minns.",
+  "bef491231967cdf2": "Den här miljön stöder inte minne. Uppdatera den för att använda Minne.",
+  "6cc36e5d7f598bd9": "Brödsmulor för Minne",
+  "00c70cca91282195": "Sök minnen",
+  "a0cb97c8401acd77": "Minnets status",
+  "a3660384373e69eb": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " aktivt minne"],
+        "other": [["count"], " aktiva minnen"]
+      }
+    ]
+  ],
+  "1e34f598e4192282": "Inga minnen matchar din sökning.",
+  "7468a8174b805be8": "Inget sparat ännu. Agenter sparar bestående preferenser och beslut medan du arbetar, eller lägg till ett ovan.",
+  "d2b3edfa3d5fa305": "Inget här.",
+  "e337050f764eaf8a": "Minnen",
+  "c1733ea0159d99c4": "Kom ihåg något, t.ex. ”Jag föredrar pnpm”",
+  "4540c63a7f0f714f": "Nytt minne",
+  "68f1c3064fc4bd8f": "Förhandsvisning av kontext",
+  "73aaa7d29e3bec72": "Läggs till i det första meddelandet i varje agentsession i den här tråden. Välj ett minne för att granska det.",
+  "7c5b7985856aba2d": "Läggs till i det första meddelandet i varje agentsession. Välj ett minne för att granska det.",
+  "0b94060dbf13b926": ["Ungefär ", ["tokens"], " token"],
+  "501b605b361622bb": "Inget är starkt nog att ta med ännu. Fästa minnen och minnen som ofta förstärks visas här.",
+  "39919e952a48ef2d": "Minnesdetaljer",
+  "f890d83144bdc6b0": "Korrigerat minne",
+  "f0bff563986457aa": "När du sparar behålls den gamla versionen i historiken och ersätts från och med nu.",
+  "1c6f90771e15650f": "Gäller",
+  "dbb51569c4288f48": "Ämne",
+  "5bf5cc5ce636030a": "Styrka",
+  "73ae213e9dd0e4ad": "Giltig",
+  "a7470f9d2ed51ed7": ["Sedan ", ["from"]],
+  "5a4cc4b2181dbc38": "Förstärkt",
+  "311da8a79477a8cf": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " gång"],
+        "other": [["count"], " gånger"]
+      }
+    ]
+  ],
+  "dc07962190c3e624": "Sparat av",
+  "6d9a0e775daedb22": "En agent",
+  "52cd3b692322ec7e": "Styrka över tid",
   "4c55f95d7bf70897": "Kunde inte läsa inställningarna",
   "a88b5d1676f9a308": "Ansluter fortfarande",
   "a57764994115b134": "Dina sparade inställningar kunde inte läsas in.",
@@ -16943,6 +17007,8 @@
   "1ee723c0197d6afc": "Läser in spannamn...",
   "ee028b4f46a2c336": "CPU",
   "09cc0b4b5cb9b64b": "Minne",
+  "d32afc5aa06ee030": "Kom ihåg",
+  "fe245376b52fffa6": "Vad agenterna ser",
   "eb630eef24d5c30a": "PID",
   "6d1395f41c06e0c9": "Typ",
   "a2d779b25fa4a143": "Döda",
@@ -17508,6 +17574,7 @@
   "51bd15d8252ba5c0": "Filväljare: växla",
   "cee9ef2f56b8a6fe": "Projektsökning: växla",
   "f5ba039534aba954": "Användning: Visa eller dölj",
+  "05d5ac04d8031c05": "Minne: Öppna",
   "29da4b42e31e8c18": "Tema: välj",
   "3c179a2c2a4a2564": "Utseende: växla mellan",
   "5e3be85aabbe71d4": "Temaredigerare: växla",
@@ -21634,6 +21701,15 @@
   ],
   "4b53176b7af3d87a": "Snooza tråd",
   "9f20632581a1de90": "Fäst",
+  "ed87ec91ed5227fe": "Förstärk",
+  "6de9342fb7039732": "Försvaga",
+  "4fc630d6b2bf647f": "Återställ",
+  "c6e1d4f94545dc5a": "Arkivera",
+  "eb7bc2e1638cc440": "Radera",
+  "76f69e15b85306dc": "Radera det här minnet?",
+  "22a5843d973d33a6": "Texten tas bort från den här datorns minne och dess historik. Arkivera den i stället om du kanske vill ha tillbaka den.",
+  "bc9419dbf504b966": "Källor",
+  "1634284963571239": "Historik",
   "fcd14f3717170dae": "Lossa",
   "8e800a9dfe7f9487": "Markera som klar",
   "dd46b84dfd8849bd": "Markera som ej klar",
@@ -23596,6 +23672,86 @@
       {
         "one": ["Försökte skriva ", ["count"], " T3-feedbackrapport"],
         "other": ["Försökte skriva ", ["count"], " T3-feedbackrapporter"]
+      }
+    ]
+  ],
+  "746beb20fb3155f3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Hämtade minnet ", ["count"], " gång"],
+        "other": ["Hämtade minnet ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "142c3432db79103c": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte hämta minnet ", ["count"], " gång"],
+        "other": ["Försökte hämta minnet ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "f3c350907a5a457f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Kom ihåg ", ["count"], " sak"],
+        "other": ["Kom ihåg ", ["count"], " saker"]
+      }
+    ]
+  ],
+  "697c10ebb13b1c24": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte komma ihåg ", ["count"], " sak"],
+        "other": ["Försökte komma ihåg ", ["count"], " saker"]
+      }
+    ]
+  ],
+  "fecd71300d5b28ad": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Korrigerade ", ["count"], " minne"],
+        "other": ["Korrigerade ", ["count"], " minnen"]
+      }
+    ]
+  ],
+  "1b584e700c0b2c85": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte korrigera ", ["count"], " minne"],
+        "other": ["Försökte korrigera ", ["count"], " minnen"]
+      }
+    ]
+  ],
+  "9bf928af1255423d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Glömde ", ["count"], " minne"],
+        "other": ["Glömde ", ["count"], " minnen"]
+      }
+    ]
+  ],
+  "422bb9054d466a38": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte glömma ", ["count"], " minne"],
+        "other": ["Försökte glömma ", ["count"], " minnen"]
       }
     ]
   ],

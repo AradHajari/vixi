@@ -6590,6 +6590,7 @@
   "712aded4079544d3": "Use Vixi in another app (MCP)",
   "c4a57796810f295b": "Open workflows",
   "cb786d50180baabf": "Open usage",
+  "e6ed2d60342d8ba9": "Open memory",
   "43bf8f748f083289": "Focus Next Workspace Area",
   "b67bb846c01caafa": "Focus Previous Workspace Area",
   "534ca1f3a56c84db": "Open settings",
@@ -12933,6 +12934,69 @@
   "c437138069a08cb9": "This image is too large or has no usable dimensions. Try saving it instead.",
   "4f4ef19ac038646d": "Image copying is unavailable in this browser.",
   "d884ad0270324bcf": "The image could not be converted to PNG.",
+  "a387d89c12160aca": "Relation",
+  "f9de626213701337": "Preference",
+  "32c8f07416e3ad3e": "Fact",
+  "46da5bb74ef71c4e": "Rule",
+  "d696362cba1bf816": "Procedure",
+  "dedabae2ac5161d6": "Decision",
+  "cf152fb6e667614f": "Insight",
+  "7bbe25d64270ca4b": "Core",
+  "b37ad04b8d4378e5": "Strong",
+  "b60af6e420380536": "Steady",
+  "4bbf6f1411506966": "Fading",
+  "85824dcb5f5f97b0": "Dormant",
+  "6d923b34772c990f": "Active",
+  "864eaed6687c4962": "Replaced",
+  "640e2f79c942ca6a": "Archived",
+  "0ea828766829e0e4": "Connect an environment to see what agents remember.",
+  "bef491231967cdf2": "This environment doesn't support memory. Update it to use Memory.",
+  "6cc36e5d7f598bd9": "Memory breadcrumb",
+  "00c70cca91282195": "Search memories",
+  "a0cb97c8401acd77": "Memory state",
+  "a3660384373e69eb": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " active memory"],
+        "other": [["count"], " active memories"]
+      }
+    ]
+  ],
+  "1e34f598e4192282": "No memories match your search.",
+  "7468a8174b805be8": "Nothing remembered yet. Agents save lasting preferences and decisions as you work, or add one above.",
+  "d2b3edfa3d5fa305": "Nothing here.",
+  "e337050f764eaf8a": "Memories",
+  "c1733ea0159d99c4": "Remember something, e.g. \"I prefer pnpm\"",
+  "4540c63a7f0f714f": "New memory",
+  "68f1c3064fc4bd8f": "Primer preview",
+  "73aaa7d29e3bec72": "Added to the first message of each agent session in this thread. Select a memory to inspect it.",
+  "7c5b7985856aba2d": "Added to the first message of each agent session. Select a memory to inspect it.",
+  "0b94060dbf13b926": ["About ", ["tokens"], " tokens"],
+  "501b605b361622bb": "Nothing strong enough to include yet. Pinned memories and ones reinforced often show up here.",
+  "39919e952a48ef2d": "Memory details",
+  "f890d83144bdc6b0": "Corrected memory",
+  "f0bff563986457aa": "Saving keeps the old version in history and replaces it from now on.",
+  "1c6f90771e15650f": "Applies to",
+  "dbb51569c4288f48": "Topic",
+  "5bf5cc5ce636030a": "Strength",
+  "73ae213e9dd0e4ad": "Valid",
+  "a7470f9d2ed51ed7": ["Since ", ["from"]],
+  "5a4cc4b2181dbc38": "Reinforced",
+  "311da8a79477a8cf": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " time"],
+        "other": [["count"], " times"]
+      }
+    ]
+  ],
+  "dc07962190c3e624": "Saved by",
+  "6d9a0e775daedb22": "An agent",
+  "52cd3b692322ec7e": "Strength over time",
   "4c55f95d7bf70897": "Could not read settings",
   "a88b5d1676f9a308": "Still connecting",
   "a57764994115b134": "Your saved settings could not be loaded.",
@@ -16832,6 +16896,8 @@
   "1ee723c0197d6afc": "Loading span names...",
   "ee028b4f46a2c336": "CPU",
   "09cc0b4b5cb9b64b": "Memory",
+  "d32afc5aa06ee030": "Remember",
+  "fe245376b52fffa6": "What agents see",
   "eb630eef24d5c30a": "PID",
   "6d1395f41c06e0c9": "Type",
   "a2d779b25fa4a143": "Kill",
@@ -17403,6 +17469,7 @@
   "51bd15d8252ba5c0": "File Picker: Toggle",
   "cee9ef2f56b8a6fe": "Project Search: Toggle",
   "f5ba039534aba954": "Usage: Toggle",
+  "05d5ac04d8031c05": "Memory: Open",
   "29da4b42e31e8c18": "Theme: Select",
   "3c179a2c2a4a2564": "Appearance: Cycle",
   "5e3be85aabbe71d4": "Theme Editor: Toggle",
@@ -21487,6 +21554,15 @@
   ],
   "4b53176b7af3d87a": "Snooze thread",
   "9f20632581a1de90": "Pin",
+  "ed87ec91ed5227fe": "Strengthen",
+  "6de9342fb7039732": "Weaken",
+  "4fc630d6b2bf647f": "Restore",
+  "c6e1d4f94545dc5a": "Archive",
+  "eb7bc2e1638cc440": "Erase",
+  "76f69e15b85306dc": "Erase this memory?",
+  "22a5843d973d33a6": "Its text is removed from this computer's memory and its history. Archive it instead if you might want it back.",
+  "bc9419dbf504b966": "Sources",
+  "1634284963571239": "History",
   "fcd14f3717170dae": "Unpin",
   "8e800a9dfe7f9487": "Settle",
   "dd46b84dfd8849bd": "Un-settle",
@@ -23463,6 +23539,86 @@
       {
         "one": ["Tried to write ", ["count"], " T3 feedback report"],
         "other": ["Tried to write ", ["count"], " T3 feedback reports"]
+      }
+    ]
+  ],
+  "746beb20fb3155f3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Recalled memory ", ["count"], " time"],
+        "other": ["Recalled memory ", ["count"], " times"]
+      }
+    ]
+  ],
+  "142c3432db79103c": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to recall memory ", ["count"], " time"],
+        "other": ["Tried to recall memory ", ["count"], " times"]
+      }
+    ]
+  ],
+  "f3c350907a5a457f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Remembered ", ["count"], " thing"],
+        "other": ["Remembered ", ["count"], " things"]
+      }
+    ]
+  ],
+  "697c10ebb13b1c24": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to remember ", ["count"], " thing"],
+        "other": ["Tried to remember ", ["count"], " things"]
+      }
+    ]
+  ],
+  "fecd71300d5b28ad": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Corrected ", ["count"], " memory"],
+        "other": ["Corrected ", ["count"], " memories"]
+      }
+    ]
+  ],
+  "1b584e700c0b2c85": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to correct ", ["count"], " memory"],
+        "other": ["Tried to correct ", ["count"], " memories"]
+      }
+    ]
+  ],
+  "9bf928af1255423d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Forgot ", ["count"], " memory"],
+        "other": ["Forgot ", ["count"], " memories"]
+      }
+    ]
+  ],
+  "422bb9054d466a38": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to forget ", ["count"], " memory"],
+        "other": ["Tried to forget ", ["count"], " memories"]
       }
     ]
   ],

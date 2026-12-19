@@ -23,6 +23,7 @@ import * as CheckpointStore from "../checkpointing/CheckpointStore.ts";
 import * as CloudManagedEndpointRuntime from "../cloud/ManagedEndpointRuntime.ts";
 import * as ServerConfig from "../config.ts";
 import * as ComputerService from "../computer/ComputerService.ts";
+import * as MemoryLayer from "../memory/MemoryLayer.ts";
 import * as DeviceService from "../device/DeviceService.ts";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import * as EnvironmentThemeService from "../environmentTheme.ts";
@@ -234,6 +235,7 @@ const layerVcs = Layer.mergeAll(
   VcsDriverRegistry.layer,
   Layer.effect(DeviceService.DeviceService, DeviceService.makeWithHosts(new Map())),
   ComputerService.layer,
+  MemoryLayer.layerTest,
   Layer.effect(
     TerminalManager.TerminalManager,
     Effect.flatMap(ServerConfig.ServerConfig, (config) =>

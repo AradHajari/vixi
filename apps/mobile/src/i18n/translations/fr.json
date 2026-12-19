@@ -4853,6 +4853,7 @@
   "c3ebf54d06929c29": [["label"], " désactivé"],
   "b1b6544a2908aef6": "Tickets",
   "883cb1fd1467ce6f": "Utilisation",
+  "9a7160012020a576": "Mémoire",
   "a4656c0da1840e7b": [
     ["names"],
     " nécessite ",
@@ -14430,6 +14431,86 @@
       {
         "one": ["Tentative de rédaction de ", ["count"], " rapport de retour T3"],
         "other": ["Tentative de rédaction de ", ["count"], " rapports de retour T3"]
+      }
+    ]
+  ],
+  "746beb20fb3155f3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Mémoire consultée ", ["count"], " fois"],
+        "other": ["Mémoire consultée ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "142c3432db79103c": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de consultation de la mémoire ", ["count"], " fois"],
+        "other": ["Tentative de consultation de la mémoire ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "f3c350907a5a457f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " élément retenu"],
+        "other": [["count"], " éléments retenus"]
+      }
+    ]
+  ],
+  "697c10ebb13b1c24": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de retenir ", ["count"], " élément"],
+        "other": ["Tentative de retenir ", ["count"], " éléments"]
+      }
+    ]
+  ],
+  "fecd71300d5b28ad": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " souvenir corrigé"],
+        "other": [["count"], " souvenirs corrigés"]
+      }
+    ]
+  ],
+  "1b584e700c0b2c85": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de corriger ", ["count"], " souvenir"],
+        "other": ["Tentative de corriger ", ["count"], " souvenirs"]
+      }
+    ]
+  ],
+  "9bf928af1255423d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " souvenir oublié"],
+        "other": [["count"], " souvenirs oubliés"]
+      }
+    ]
+  ],
+  "422bb9054d466a38": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative d’oublier ", ["count"], " souvenir"],
+        "other": ["Tentative d’oublier ", ["count"], " souvenirs"]
       }
     ]
   ],

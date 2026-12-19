@@ -4821,6 +4821,7 @@
   "c3ebf54d06929c29": [["label"], " desativado"],
   "b1b6544a2908aef6": "Issues",
   "883cb1fd1467ce6f": "Uso",
+  "9a7160012020a576": "Memória",
   "a4656c0da1840e7b": [
     "Usar ",
     ["names"],
@@ -14373,6 +14374,86 @@
       {
         "one": ["Tentou escrever ", ["count"], " relatório de feedback do T3"],
         "other": ["Tentou escrever ", ["count"], " relatórios de feedback do T3"]
+      }
+    ]
+  ],
+  "746beb20fb3155f3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Memória consultada ", ["count"], " vez"],
+        "other": ["Memória consultada ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "142c3432db79103c": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou consultar a memória ", ["count"], " vez"],
+        "other": ["Tentou consultar a memória ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "f3c350907a5a457f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " item lembrado"],
+        "other": [["count"], " itens lembrados"]
+      }
+    ]
+  ],
+  "697c10ebb13b1c24": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou lembrar ", ["count"], " item"],
+        "other": ["Tentou lembrar ", ["count"], " itens"]
+      }
+    ]
+  ],
+  "fecd71300d5b28ad": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " memória corrigida"],
+        "other": [["count"], " memórias corrigidas"]
+      }
+    ]
+  ],
+  "1b584e700c0b2c85": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou corrigir ", ["count"], " memória"],
+        "other": ["Tentou corrigir ", ["count"], " memórias"]
+      }
+    ]
+  ],
+  "9bf928af1255423d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " memória esquecida"],
+        "other": [["count"], " memórias esquecidas"]
+      }
+    ]
+  ],
+  "422bb9054d466a38": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou esquecer ", ["count"], " memória"],
+        "other": ["Tentou esquecer ", ["count"], " memórias"]
       }
     ]
   ],

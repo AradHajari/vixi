@@ -577,18 +577,19 @@ export default defineConfig({
         rules: { "effecttsgo/global-json-in-effect": "off" },
       },
       {
-        // Plain JavaScript, the two Astro/docs apps and the standalone (non-Effect) computer-use package.
+        // Plain JavaScript, the two Astro/docs apps and the standalone (non-Effect) computer-use and memory core packages.
         files: [
           "**/*.{js,cjs,mjs,jsx}",
           "apps/marketing/**",
           "apps/docs/**",
           "packages/computer-use/**",
+          "packages/vixi-memory/src/core/**",
         ],
         rules: Object.fromEntries(Object.keys(EFFECT_RULES).map((rule) => [rule, "off" as const])),
       },
       {
         // A standalone MIT package with no Effect runtime to inject HostProcess from.
-        files: ["packages/computer-use/**"],
+        files: ["packages/computer-use/**", "packages/vixi-memory/src/core/**"],
         rules: { "t3code/no-global-process-runtime": "off" },
       },
       {

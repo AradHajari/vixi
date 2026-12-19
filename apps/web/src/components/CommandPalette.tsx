@@ -66,6 +66,7 @@ import {
   ArrowLeftIcon,
   BotIcon,
   BugIcon,
+  BrainIcon,
   ChartNoAxesColumnIcon,
   CheckIcon,
   ChevronRightIcon,
@@ -152,6 +153,7 @@ import {
   useEnvironments,
   usePrimaryEnvironmentId,
 } from "../state/environments";
+import { useMemorySupported } from "../state/memory";
 import {
   readVisibleThreadShells,
   useAnyEnvironmentHiding,
@@ -610,6 +612,7 @@ function OpenCommandPaletteDialog(props: {
       )
     : undefined;
   const workflowsReachable = useWorkflowEnvironmentIds().length > 0;
+  const memorySupported = useMemorySupported(primaryEnvironmentId);
   const activeThreadServerConfig = useServerConfigs().get(
     activeThread?.environmentId ?? ("" as EnvironmentId),
   );
@@ -2128,6 +2131,20 @@ function OpenCommandPaletteDialog(props: {
       await navigate({ to: "/usage" });
     },
   });
+
+  if (memorySupported) {
+    actionItems.push({
+      kind: "action",
+      value: "action:memory",
+      searchTerms: ["memory", "remember", "forget", "preferences", "brain", "primer"],
+      title: gt`Open memory`,
+      icon: <BrainIcon className={ITEM_ICON_CLASS} />,
+      shortcutCommand: "memory.open",
+      run: async () => {
+        await navigate({ to: "/memory" });
+      },
+    });
+  }
 
   for (const direction of [1, -1] as const) {
     const title =

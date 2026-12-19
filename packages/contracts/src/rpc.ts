@@ -419,6 +419,21 @@ import {
   ComputerStreamSubscribeInput,
 } from "./computer.ts";
 import {
+  MemoryActionInput,
+  MemoryActionResult,
+  MemoryCorrectInput,
+  MemoryDetail,
+  MemoryError,
+  MemoryExplainInput,
+  MemoryExplainResult,
+  MemoryListInput,
+  MemoryListResult,
+  MemoryPrimer,
+  MemoryRememberInput,
+  MemoryRememberResult,
+  MemoryScopeInput,
+} from "./memory.ts";
+import {
   ServerConfigStreamEvent,
   DesktopUpdateCommitInput,
   OtlpEndpointCheckInput,
@@ -663,6 +678,14 @@ export const WS_METHODS = {
   computerConsentRespond: "computer.consent.respond",
   computerStop: "computer.stop",
   computerAuditTail: "computer.audit.tail",
+
+  memoryList: "memory.list",
+  memoryGet: "memory.get",
+  memoryPrimer: "memory.primer",
+  memoryExplain: "memory.explain",
+  memoryRemember: "memory.remember",
+  memoryCorrect: "memory.correct",
+  memoryAction: "memory.action",
   deviceConfigure: "device.configure",
   deviceList: "device.list",
   deviceTestHost: "device.testHost",
@@ -845,6 +868,7 @@ export const WS_METHODS = {
   subscribeDeviceState: "subscribeDeviceState",
   subscribeComputerConsent: "subscribeComputerConsent",
   subscribeComputerStream: "subscribeComputerStream",
+  subscribeMemoryRevision: "subscribeMemoryRevision",
   subscribeServerConfig: "subscribeServerConfig",
   subscribeServerLifecycle: "subscribeServerLifecycle",
   subscribeAuthAccess: "subscribeAuthAccess",
@@ -2471,6 +2495,59 @@ const WsSubscribeComputerStreamRpc = Rpc.make(WS_METHODS.subscribeComputerStream
   stream: true,
 });
 
+const MemoryRpcError = Schema.Union([MemoryError, EnvironmentAuthorizationError]);
+
+const WsMemoryListRpc = Rpc.make(WS_METHODS.memoryList, {
+  payload: MemoryListInput,
+  success: MemoryListResult,
+  error: MemoryRpcError,
+});
+
+const WsMemoryGetRpc = Rpc.make(WS_METHODS.memoryGet, {
+  payload: Schema.Struct({ id: TrimmedNonEmptyString }),
+  success: MemoryDetail,
+  error: MemoryRpcError,
+});
+
+const WsMemoryPrimerRpc = Rpc.make(WS_METHODS.memoryPrimer, {
+  payload: MemoryScopeInput,
+  success: MemoryPrimer,
+  error: MemoryRpcError,
+});
+
+/** A dry run: never writes, reinforces or decays anything. */
+const WsMemoryExplainRpc = Rpc.make(WS_METHODS.memoryExplain, {
+  payload: MemoryExplainInput,
+  success: MemoryExplainResult,
+  error: MemoryRpcError,
+});
+
+const WsMemoryRememberRpc = Rpc.make(WS_METHODS.memoryRemember, {
+  payload: MemoryRememberInput,
+  success: MemoryRememberResult,
+  error: MemoryRpcError,
+});
+
+const WsMemoryCorrectRpc = Rpc.make(WS_METHODS.memoryCorrect, {
+  payload: MemoryCorrectInput,
+  success: MemoryRememberResult,
+  error: MemoryRpcError,
+});
+
+const WsMemoryActionRpc = Rpc.make(WS_METHODS.memoryAction, {
+  payload: MemoryActionInput,
+  success: MemoryActionResult,
+  error: MemoryRpcError,
+});
+
+/** Emits a number that grows after every memory write, from any client or agent. */
+const WsSubscribeMemoryRevisionRpc = Rpc.make(WS_METHODS.subscribeMemoryRevision, {
+  payload: Schema.Struct({}),
+  success: Schema.Number,
+  error: MemoryRpcError,
+  stream: true,
+});
+
 const WsOrchestrationV2DispatchCommandRpc = Rpc.make(ORCHESTRATION_V2_WS_METHODS.dispatchCommand, {
   payload: OrchestrationV2RpcSchemas.dispatchCommand.input,
   success: OrchestrationV2RpcSchemas.dispatchCommand.output,
@@ -3153,6 +3230,14 @@ export const WsRpcGroup = RpcGroup.make(
   WsComputerAuditTailRpc,
   WsSubscribeComputerConsentRpc,
   WsSubscribeComputerStreamRpc,
+  WsMemoryListRpc,
+  WsMemoryGetRpc,
+  WsMemoryPrimerRpc,
+  WsMemoryExplainRpc,
+  WsMemoryRememberRpc,
+  WsMemoryCorrectRpc,
+  WsMemoryActionRpc,
+  WsSubscribeMemoryRevisionRpc,
   WsSubscribeServerConfigRpc,
   WsSubscribeServerLifecycleRpc,
   WsSubscribeAuthAccessRpc,

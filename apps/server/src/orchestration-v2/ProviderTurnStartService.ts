@@ -57,6 +57,7 @@ import * as ProjectSetupScriptRunner from "../project/ProjectSetupScriptRunner.t
 import * as ProviderAuthService from "../provider/ProviderAuthService.ts";
 import * as ProviderRegistry from "../provider/ProviderRegistry.ts";
 import * as ServerSettings from "../serverSettings.ts";
+import * as MemoryService from "@vixi/memory/effect";
 import {
   makeFindRemovedWorktree,
   makeRestoreMissingWorktree,
@@ -502,6 +503,8 @@ export const layer: Layer.Layer<
     const turnItemPositions = yield* TurnItemPositionStore.TurnItemPositionStoreV2;
     const backgroundCompactions = yield* BackgroundCompactionService.BackgroundCompactions;
     const serverSettings = yield* ServerSettings.ServerSettingsService;
+    // Optional so harnesses and tests without a memory store start turns unchanged.
+    const memory = Option.getOrUndefined(yield* Effect.serviceOption(MemoryService.MemoryService));
 
     // Build draining callbacks outside startup scope so they cannot retain full thread history.
     const makeRunControls = (input: {
@@ -1958,6 +1961,27 @@ export const layer: Layer.Layer<
             pullRequests: projection.thread.pullRequests,
             compactionMessageIds: compactionMessageIds(),
           });
+      // A primer frozen per provider session and compaction keeps the prompt cache warm.
+      const memoryContext =
+        memory === undefined ||
+        slashCommand ||
+        providerMessage.createdBy !== "user" ||
+        compactionMessageIds().has(run.userMessageId)
+          ? ""
+          : yield* memory
+              .turnContext({
+                sessionKey: `${projection.thread.id}:${providerSessionId}:${providerThread.id}:${compactionMessageIds().size}`,
+                text: providerMessage.text,
+                context: {
+                  threadId: projection.thread.id,
+                  projectId: projection.thread.projectId,
+                  cwd: resolvedRuntimePolicy.cwd ?? undefined,
+                },
+              })
+              .pipe(
+                Effect.map((turn) => turn.block),
+                Effect.orElseSucceed(() => ""),
+              );
       const turnContext = [
         !compactionMessageIds().has(run.userMessageId) &&
         previousTurnInterruptedOnFailure({ run, runs: projection.runs, providerTurns })
@@ -1971,6 +1995,7 @@ export const layer: Layer.Layer<
           ? ""
           : stoppedPullRequestWatchesNote(stoppedPullRequestWatches),
         scheduledContext,
+        memoryContext,
       ]
         .filter((part) => part !== "")
         .join("\n\n");

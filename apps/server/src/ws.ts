@@ -259,6 +259,7 @@ import { terminalOutputStream, withOutputWindow } from "./terminal/OutputProtoco
 import { withSocketHeartbeat } from "./socketHeartbeat.ts";
 import * as ServerBrowser from "./preview/ServerBrowser.ts";
 import * as ComputerService from "./computer/ComputerService.ts";
+import * as MemoryRpc from "./memory/MemoryRpc.ts";
 import * as DeviceService from "./device/DeviceService.ts";
 import { remoteSshDeviceHosts } from "./device/localSshDeviceHost.ts";
 import * as PreviewManager from "./preview/Manager.ts";
@@ -3393,6 +3394,7 @@ const layerWsRpc = (
         const pullRequestSync = yield* PullRequestSyncReactor.PullRequestSyncReactor;
         const deviceService = yield* DeviceService.DeviceService;
         const computerService = yield* ComputerService.ComputerService;
+        const memoryHandlers = yield* MemoryRpc.makeHandlers;
         const orchestrationEngine = yield* Orchestrator.OrchestratorV2;
         const random = yield* SecureRandom.SecureRandom;
         const serverCommandId = (tag: string) =>
@@ -5018,6 +5020,7 @@ const layerWsRpc = (
           [WS_METHODS.subscribeComputerConsent]: (_input) =>
             ComputerService.consentStream(computerService),
           [WS_METHODS.subscribeComputerStream]: (input) => computerService.streamWindow(input),
+          ...memoryHandlers,
           [WS_METHODS.previewStopLocalServer]: (input) => portDiscovery.stopServer(input),
           [WS_METHODS.subscribeDiscoveredLocalServers]: (input) =>
             Stream.callback<DiscoveredLocalServerList>((queue) =>

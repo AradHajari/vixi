@@ -1,11 +1,22 @@
 {
   "name": "@vixi/memory",
+  "version": "0.1.0",
   "private": true,
+  "description": "Local-first weighted graph memory for coding agents: op-log, plasticity, scoped hybrid recall. Works as a Vixi extension.",
+  "license": "MIT",
   "type": "module",
   "exports": {
     ".": {
-      "types": "./src/index.ts",
-      "import": "./src/index.ts"
+      "types": "./src/core/index.ts",
+      "import": "./src/core/index.ts"
+    },
+    "./node-sqlite": {
+      "types": "./src/core/adapters/nodeSqlite.ts",
+      "import": "./src/core/adapters/nodeSqlite.ts"
+    },
+    "./effect": {
+      "types": "./src/effect/MemoryService.ts",
+      "import": "./src/effect/MemoryService.ts"
     }
   },
   "scripts": {
@@ -15,6 +26,7 @@
     "effect": "catalog:"
   },
   "devDependencies": {
+    "@types/node": "catalog:",
     "vite-plus": "catalog:"
   }
 }

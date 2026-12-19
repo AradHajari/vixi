@@ -4783,6 +4783,7 @@
   "c3ebf54d06929c29": [["label"], " av"],
   "b1b6544a2908aef6": "Ärenden",
   "883cb1fd1467ce6f": "Användning",
+  "9a7160012020a576": "Minne",
   "a4656c0da1840e7b": [
     ["names"],
     " kräver ",
@@ -14242,6 +14243,86 @@
       {
         "one": ["Försökte skriva ", ["count"], " T3-feedbackrapport"],
         "other": ["Försökte skriva ", ["count"], " T3-feedbackrapporter"]
+      }
+    ]
+  ],
+  "746beb20fb3155f3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Hämtade minnet ", ["count"], " gång"],
+        "other": ["Hämtade minnet ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "142c3432db79103c": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte hämta minnet ", ["count"], " gång"],
+        "other": ["Försökte hämta minnet ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "f3c350907a5a457f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Kom ihåg ", ["count"], " sak"],
+        "other": ["Kom ihåg ", ["count"], " saker"]
+      }
+    ]
+  ],
+  "697c10ebb13b1c24": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte komma ihåg ", ["count"], " sak"],
+        "other": ["Försökte komma ihåg ", ["count"], " saker"]
+      }
+    ]
+  ],
+  "fecd71300d5b28ad": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Korrigerade ", ["count"], " minne"],
+        "other": ["Korrigerade ", ["count"], " minnen"]
+      }
+    ]
+  ],
+  "1b584e700c0b2c85": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte korrigera ", ["count"], " minne"],
+        "other": ["Försökte korrigera ", ["count"], " minnen"]
+      }
+    ]
+  ],
+  "9bf928af1255423d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Glömde ", ["count"], " minne"],
+        "other": ["Glömde ", ["count"], " minnen"]
+      }
+    ]
+  ],
+  "422bb9054d466a38": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte glömma ", ["count"], " minne"],
+        "other": ["Försökte glömma ", ["count"], " minnen"]
       }
     ]
   ],

@@ -1183,6 +1183,98 @@ export function summarizeT3ToolCalls(
           );
       break;
     }
+    case "memory-recall": {
+      const count = selected.length;
+      label = done
+        ? resolve(
+            msg`${plural(
+              { count },
+              {
+                one: part`Recalled memory ${{ count }} time`,
+                other: part`Recalled memory ${{ count }} times`,
+              },
+            )}`,
+          )
+        : resolve(
+            msg`${plural(
+              { count },
+              {
+                one: part`Tried to recall memory ${{ count }} time`,
+                other: part`Tried to recall memory ${{ count }} times`,
+              },
+            )}`,
+          );
+      break;
+    }
+    case "memory-remember": {
+      const count = selected.length;
+      label = done
+        ? resolve(
+            msg`${plural(
+              { count },
+              {
+                one: part`Remembered ${{ count }} thing`,
+                other: part`Remembered ${{ count }} things`,
+              },
+            )}`,
+          )
+        : resolve(
+            msg`${plural(
+              { count },
+              {
+                one: part`Tried to remember ${{ count }} thing`,
+                other: part`Tried to remember ${{ count }} things`,
+              },
+            )}`,
+          );
+      break;
+    }
+    case "memory-correct": {
+      const count = selected.length;
+      label = done
+        ? resolve(
+            msg`${plural(
+              { count },
+              {
+                one: part`Corrected ${{ count }} memory`,
+                other: part`Corrected ${{ count }} memories`,
+              },
+            )}`,
+          )
+        : resolve(
+            msg`${plural(
+              { count },
+              {
+                one: part`Tried to correct ${{ count }} memory`,
+                other: part`Tried to correct ${{ count }} memories`,
+              },
+            )}`,
+          );
+      break;
+    }
+    case "memory-forget": {
+      const count = selected.length;
+      label = done
+        ? resolve(
+            msg`${plural(
+              { count },
+              {
+                one: part`Forgot ${{ count }} memory`,
+                other: part`Forgot ${{ count }} memories`,
+              },
+            )}`,
+          )
+        : resolve(
+            msg`${plural(
+              { count },
+              {
+                one: part`Tried to forget ${{ count }} memory`,
+                other: part`Tried to forget ${{ count }} memories`,
+              },
+            )}`,
+          );
+      break;
+    }
     case "tool-search": {
       const count = selected.length;
       label = done

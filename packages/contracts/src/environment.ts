@@ -112,6 +112,8 @@ export const ExecutionEnvironmentCapabilities = Schema.Struct({
   issues: Schema.optionalKey(Schema.Boolean),
   /** Serves `computer.*` RPCs and `computer_*` tools for driving native desktop apps. */
   computer: Schema.optionalKey(Schema.Boolean),
+  /** Serves `memory.*` RPCs and `memory_*` tools. */
+  memory: Schema.optionalKey(Schema.Boolean),
   /** Side chats: hidden `lineage.sideChat` forks. Older servers ignore the fork flag. */
   sideChats: Schema.optionalKey(Schema.Boolean),
   vcsBranchStatus: Schema.optionalKey(Schema.Boolean),

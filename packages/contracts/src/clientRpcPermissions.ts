@@ -37,6 +37,10 @@ export const CLIENT_GUARDED_RPC_SCOPES = {
   // Answering consent and stopping drive the user's computer, as agents' tool calls do.
   [WS_METHODS.computerConsentRespond]: AuthOrchestrationOperateScope,
   [WS_METHODS.computerStop]: AuthOrchestrationOperateScope,
+  // Memory is injected into every agent's prompt, so changing it is a settings write.
+  [WS_METHODS.memoryRemember]: AuthSettingsWriteScope,
+  [WS_METHODS.memoryCorrect]: AuthSettingsWriteScope,
+  [WS_METHODS.memoryAction]: AuthSettingsWriteScope,
   // Stopping a server signals its processes, as closing a terminal does.
   [WS_METHODS.previewStopLocalServer]: AuthTerminalOperateScope,
   [WS_METHODS.serverRunStorageCleanup]: AuthSettingsWriteScope,

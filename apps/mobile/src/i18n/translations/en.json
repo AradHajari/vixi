@@ -4737,6 +4737,7 @@
   "c3ebf54d06929c29": [["label"], " Off"],
   "b1b6544a2908aef6": "Issues",
   "883cb1fd1467ce6f": "Usage",
+  "9a7160012020a576": "Memory",
   "a4656c0da1840e7b": [
     "Using ",
     ["names"],
@@ -14158,6 +14159,86 @@
       {
         "one": ["Tried to write ", ["count"], " T3 feedback report"],
         "other": ["Tried to write ", ["count"], " T3 feedback reports"]
+      }
+    ]
+  ],
+  "746beb20fb3155f3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Recalled memory ", ["count"], " time"],
+        "other": ["Recalled memory ", ["count"], " times"]
+      }
+    ]
+  ],
+  "142c3432db79103c": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to recall memory ", ["count"], " time"],
+        "other": ["Tried to recall memory ", ["count"], " times"]
+      }
+    ]
+  ],
+  "f3c350907a5a457f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Remembered ", ["count"], " thing"],
+        "other": ["Remembered ", ["count"], " things"]
+      }
+    ]
+  ],
+  "697c10ebb13b1c24": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to remember ", ["count"], " thing"],
+        "other": ["Tried to remember ", ["count"], " things"]
+      }
+    ]
+  ],
+  "fecd71300d5b28ad": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Corrected ", ["count"], " memory"],
+        "other": ["Corrected ", ["count"], " memories"]
+      }
+    ]
+  ],
+  "1b584e700c0b2c85": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to correct ", ["count"], " memory"],
+        "other": ["Tried to correct ", ["count"], " memories"]
+      }
+    ]
+  ],
+  "9bf928af1255423d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Forgot ", ["count"], " memory"],
+        "other": ["Forgot ", ["count"], " memories"]
+      }
+    ]
+  ],
+  "422bb9054d466a38": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to forget ", ["count"], " memory"],
+        "other": ["Tried to forget ", ["count"], " memories"]
       }
     ]
   ],

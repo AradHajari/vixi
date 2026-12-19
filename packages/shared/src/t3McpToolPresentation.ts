@@ -97,6 +97,10 @@ export type T3McpToolSummaryAction =
   | "html-render"
   | "send-to-user"
   | "feedback"
+  | "memory-recall"
+  | "memory-remember"
+  | "memory-correct"
+  | "memory-forget"
   | "tool-search";
 
 export interface T3McpToolDefinition {
@@ -511,6 +515,10 @@ const T3_MCP_TOOL_DEFINITIONS = {
   html_render: tool(["Render", "Rendering", "Rendered", "an HTML page"], "html-render"),
   send_to_user: tool(["Send", "Sending", "Sent", "a message"], "send-to-user"),
   t3_feedback: tool(["Write", "Writing", "Wrote", "T3 feedback"], "feedback"),
+  memory_recall: tool(["Recall", "Recalling", "Recalled", "memory"], "memory-recall"),
+  memory_remember: tool(["Remember", "Remembering", "Remembered", "a memory"], "memory-remember"),
+  memory_correct: tool(["Correct", "Correcting", "Corrected", "a memory"], "memory-correct"),
+  memory_forget: tool(["Forget", "Forgetting", "Forgot", "a memory"], "memory-forget"),
   tool_search: tool(["Search", "Searching", "Searched", "T3 tools"], "tool-search"),
 } satisfies Record<string, T3McpToolDefinition>;
 
