@@ -58,6 +58,8 @@ jobs:
         env:
           APP_VERSION: ${{ needs.meta.outputs.version }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VITE_HOSTED_APP_URL: https://web.tavix.dev
+          VITE_HOSTED_APP_CHANNEL: latest
         run: |
           ./node_modules/.bin/vp run --filter @t3tools/web --filter @t3tools/marketing build
           node scripts/apply-web-brand-assets.ts --channel latest
