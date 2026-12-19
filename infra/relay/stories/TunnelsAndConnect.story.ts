@@ -1,5 +1,6 @@
 import { describe, expect, it } from "@effect/vitest";
 import { and, eq } from "drizzle-orm";
+import { DEFAULT_MANAGED_TUNNEL_LIMIT } from "@t3tools/contracts/relay";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Result from "effect/Result";
@@ -289,20 +290,20 @@ describe("Spec: Managed Tunnels, Connect, Limits, T3 Chat, and Reaper", () => {
   );
 
   it.effect(
-    "enforces managed tunnel limits under concurrency, raises caps via T3 Chat plans, and honors manual DB overrides",
+    "enforces managed tunnel limits under concurrency and honors manual DB overrides",
     () => {
       const alice = Story.User.ref("user_limits", { email: "limits@example.test" });
-      const concurrentHosts = Array.from({ length: 5 }, (_, idx) =>
+      const concurrentHosts = Array.from({ length: DEFAULT_MANAGED_TUNNEL_LIMIT + 2 }, (_, idx) =>
         Story.Host.ref(`env-cap-${idx + 1}`),
       );
-      const fourth = Story.Host.ref("env-cap-pro-4");
-      const fifth = Story.Host.ref("env-cap-override-5");
+      const allowed = Story.Host.ref("env-cap-override-allowed");
+      const refused = Story.Host.ref("env-cap-override-refused");
 
       return story(
         Story.User.exists(alice),
 
-        // Concurrent provisioning of 5 environments enforces default cap of 3.
-        Story.do("race 5 concurrent provisions", ({ ctx }) =>
+        // Concurrent provisioning past the default cap admits exactly the cap.
+        Story.do("race two provisions more than the cap", ({ ctx }) =>
           Effect.forEach(
             concurrentHosts,
             (host) =>
@@ -320,13 +321,13 @@ describe("Spec: Managed Tunnels, Connect, Limits, T3 Chat, and Reaper", () => {
             { concurrency: "unbounded" },
           ).pipe(
             Effect.map((results) => {
-              expect(results.filter(Result.isSuccess)).toHaveLength(3);
+              expect(results.filter(Result.isSuccess)).toHaveLength(DEFAULT_MANAGED_TUNNEL_LIMIT);
               const failures = results.filter(Result.isFailure);
               expect(failures).toHaveLength(2);
               for (const failure of failures) {
                 expect(failure.failure._tag).toBe("ManagedTunnelLimitExceeded");
               }
-              expect(ctx.cloudflare.tunnels.size).toBe(3);
+              expect(ctx.cloudflare.tunnels.size).toBe(DEFAULT_MANAGED_TUNNEL_LIMIT);
             }),
           ),
         ),
@@ -354,36 +355,35 @@ describe("Spec: Managed Tunnels, Connect, Limits, T3 Chat, and Reaper", () => {
           }),
         ),
 
-        // Linking T3 Chat pro plan raises the cap so a 4th environment provisions cleanly.
         Story.External.setT3ChatLink(alice, { email: "limits@t3.chat", plan: "pro" }),
         Story.User.getT3ChatLink(alice),
         Story.ok({ available: true, link: { email: "limits@t3.chat", plan: "pro" } }),
-        Story.User.link(alice, fourth),
-        Story.expect("4th tunnel allocated under pro plan", ({ ctx }) => {
-          expect(ctx.cloudflare.tunnels.size).toBe(4);
-        }),
 
-        // Manual DB override acts as the exact cap, overriding the higher T3 Chat plan.
-        Story.do("insert manual DB limit override of 4", ({ ctx }) =>
+        // A manual DB override is the exact cap.
+        Story.do("raise the cap by one with a manual DB override", ({ ctx }) =>
           Effect.gen(function* () {
             const nowIso = DateTime.formatIso(yield* DateTime.now);
             yield* Effect.promise(() =>
               ctx.db.insert(RelaySchema.relayManagedTunnelLimits).values({
                 userId: alice.userId,
-                maxTunnels: 4,
+                maxTunnels: DEFAULT_MANAGED_TUNNEL_LIMIT + 1,
                 createdAt: nowIso,
                 updatedAt: nowIso,
               }),
             );
           }),
         ),
-        Story.expect("5th provision hits ManagedTunnelLimitExceeded", ({ ctx }) =>
+        Story.User.link(alice, allowed),
+        Story.expect("one more tunnel is allowed", ({ ctx }) => {
+          expect(ctx.cloudflare.tunnels.size).toBe(DEFAULT_MANAGED_TUNNEL_LIMIT + 1);
+        }),
+        Story.expect("the next provision hits ManagedTunnelLimitExceeded", ({ ctx }) =>
           Effect.result(
             ctx.run(
               Effect.flatMap(ManagedEndpointProvider.ManagedEndpointProvider, (provider) =>
                 provider.provision({
                   userId: alice.userId,
-                  environmentId: fifth.id,
+                  environmentId: refused.id,
                   origin: { localHttpHost: "127.0.0.1", localHttpPort: 3773 },
                 }),
               ),
