@@ -60,19 +60,6 @@ export function bundledMacIconPath(): string | undefined {
   return undefined;
 }
 
-export function bundledMacOverlayPath(): string | undefined {
-  const candidates = [
-    new URL("./vixi-overlay", import.meta.url),
-    new URL("../assets/vixi-overlay", import.meta.url),
-    new URL("../../assets/vixi-overlay", import.meta.url),
-  ];
-  for (const candidate of candidates) {
-    const filePath = NodeURL.fileURLToPath(candidate);
-    if (NodeFS.existsSync(filePath)) return filePath;
-  }
-  return undefined;
-}
-
 export function driverInstallDir(version = CUA_DRIVER_VERSION): string {
   return NodePath.join(computerHome(), "driver", version);
 }
@@ -80,14 +67,14 @@ export function driverInstallDir(version = CUA_DRIVER_VERSION): string {
 /**
  * Re-wrap the unpacked macOS CuaDriver.app as `Vixi Computer Use.app` with Vixi's Info.plist,
  * bundle identifier, AppIcon.icns, and an ad-hoc signature so macOS Privacy & Security shows
- * "Vixi Computer Use" with Vixi's logo.
+ * "Vixi Computer Use" with Vixi's logo. Keep `vixi-overlay` outside this bundle so overlay
+ * updates never change the ad-hoc CDHash or invalidate macOS Accessibility/Screen Recording TCC.
  */
 export function ensureBrandedMacApp(
   rootDir: string,
   options: {
     readonly targetDir?: string;
     readonly iconPath?: string;
-    readonly overlayPath?: string;
     readonly platform?: NodeJS.Platform;
     readonly sign?: (appBundle: string) => void;
   } = {},
@@ -100,18 +87,11 @@ export function ensureBrandedMacApp(
   const brandedApp = NodePath.join(targetDir, BRANDED_MAC_APP_NAME);
   const stampPath = NodePath.join(targetDir, ".vixi-brand-stamp");
   const iconPath = options.iconPath ?? bundledMacIconPath();
-  const overlayPath = options.overlayPath ?? bundledMacOverlayPath();
   const patchedPlist = patchMacInfoPlist(NodeFS.readFileSync(sourcePlistPath, "utf8"));
   const iconBytes = iconPath && NodeFS.existsSync(iconPath) ? NodeFS.readFileSync(iconPath) : null;
-  const overlayBytes =
-    overlayPath && NodeFS.existsSync(overlayPath) ? NodeFS.readFileSync(overlayPath) : null;
 
   const hash = NodeCrypto.createHash("sha256").update(patchedPlist);
   if (iconBytes) hash.update(iconBytes);
-  if (overlayBytes) {
-    hash.update("vixi-overlay:");
-    hash.update(overlayBytes);
-  }
   const sourceExe = NodePath.join(sourceApp, "Contents", "MacOS", "cua-driver");
   try {
     const stat = NodeFS.statSync(sourceExe);
@@ -122,8 +102,7 @@ export function ensureBrandedMacApp(
   const stamp = hash.digest("hex");
 
   const brandedExe = NodePath.join(brandedApp, "Contents", "MacOS", "cua-driver");
-  const brandedOverlayExe = NodePath.join(brandedApp, "Contents", "MacOS", "vixi-overlay");
-  if (isExecutable(brandedExe) && (!overlayBytes || isExecutable(brandedOverlayExe))) {
+  if (isExecutable(brandedExe)) {
     try {
       if (NodeFS.readFileSync(stampPath, "utf8").trim() === stamp) return brandedApp;
     } catch {
@@ -153,13 +132,6 @@ export function ensureBrandedMacApp(
       const resourcesDir = NodePath.join(staging, "Contents", "Resources");
       NodeFS.mkdirSync(resourcesDir, { recursive: true });
       NodeFS.writeFileSync(NodePath.join(resourcesDir, "AppIcon.icns"), iconBytes);
-    }
-    if (overlayBytes) {
-      const macosDir = NodePath.join(staging, "Contents", "MacOS");
-      NodeFS.mkdirSync(macosDir, { recursive: true });
-      const destOverlay = NodePath.join(macosDir, "vixi-overlay");
-      NodeFS.writeFileSync(destOverlay, overlayBytes, { mode: 0o755 });
-      NodeFS.chmodSync(destOverlay, 0o755);
     }
 
     if ((options.platform ?? process.platform) === "darwin") {

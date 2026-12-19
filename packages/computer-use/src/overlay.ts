@@ -74,10 +74,7 @@ function isExecutable(filePath: string): boolean {
 export function resolveOverlayBinaryPath(): string | undefined {
   const override = process.env.VIXI_OVERLAY_BIN;
   if (override && isExecutable(override)) return override;
-  const candidates: string[] = [
-    NodePath.join(driverInstallDir(), BRANDED_MAC_APP_NAME, "Contents", "MacOS", "vixi-overlay"),
-    NodePath.join("/Applications", BRANDED_MAC_APP_NAME, "Contents", "MacOS", "vixi-overlay"),
-  ];
+  const candidates: string[] = [];
   for (const url of [
     new URL("./vixi-overlay", import.meta.url),
     new URL("../assets/vixi-overlay", import.meta.url),
@@ -85,6 +82,10 @@ export function resolveOverlayBinaryPath(): string | undefined {
   ]) {
     candidates.push(NodeURL.fileURLToPath(url));
   }
+  candidates.push(
+    NodePath.join(driverInstallDir(), BRANDED_MAC_APP_NAME, "Contents", "MacOS", "vixi-overlay"),
+    NodePath.join("/Applications", BRANDED_MAC_APP_NAME, "Contents", "MacOS", "vixi-overlay"),
+  );
   return candidates.find(isExecutable);
 }
 

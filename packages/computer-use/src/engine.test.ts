@@ -521,14 +521,11 @@ describe("macOS app branding", () => {
       );
       const fakeIcon = NodePath.join(tmp, "vixi.icns");
       NodeFS.writeFileSync(fakeIcon, "vixi-icon-bytes");
-      const fakeOverlay = NodePath.join(tmp, "vixi-overlay");
-      NodeFS.writeFileSync(fakeOverlay, "#!/bin/sh\n# v1\n", { mode: 0o755 });
 
       let signCalls = 0;
       const branded = ensureBrandedMacApp(unpacked, {
         targetDir: tmp,
         iconPath: fakeIcon,
-        overlayPath: fakeOverlay,
         platform: "darwin",
         sign: () => {
           signCalls++;
@@ -547,9 +544,6 @@ describe("macOS app branding", () => {
           "utf8",
         ),
       ).toBe("vixi-icon-bytes");
-      const bundledOverlay = NodePath.join(branded!, "Contents", "MacOS", "vixi-overlay");
-      expect(NodeFS.readFileSync(bundledOverlay, "utf8")).toBe("#!/bin/sh\n# v1\n");
-      expect(NodeFS.statSync(bundledOverlay).mode & 0o111).toBeGreaterThan(0);
       expect(
         NodeFS.existsSync(NodePath.join(branded!, "Contents", "embedded.provisionprofile")),
       ).toBe(false);
@@ -560,7 +554,6 @@ describe("macOS app branding", () => {
         ensureBrandedMacApp(unpacked, {
           targetDir: tmp,
           iconPath: fakeIcon,
-          overlayPath: fakeOverlay,
           platform: "darwin",
           sign: () => {
             signCalls++;
@@ -568,22 +561,6 @@ describe("macOS app branding", () => {
         }),
       ).toBe(branded);
       expect(signCalls).toBe(1);
-
-      // Updating vixi-overlay invalidates the stamp and re-signs the bundle.
-      NodeFS.writeFileSync(fakeOverlay, "#!/bin/sh\n# v2\n", { mode: 0o755 });
-      expect(
-        ensureBrandedMacApp(unpacked, {
-          targetDir: tmp,
-          iconPath: fakeIcon,
-          overlayPath: fakeOverlay,
-          platform: "darwin",
-          sign: () => {
-            signCalls++;
-          },
-        }),
-      ).toBe(branded);
-      expect(signCalls).toBe(2);
-      expect(NodeFS.readFileSync(bundledOverlay, "utf8")).toBe("#!/bin/sh\n# v2\n");
 
       // patchMacInfoPlist also inserts missing keys cleanly.
       const minimal = patchMacInfoPlist("<plist><dict></dict></plist>");
