@@ -86,6 +86,7 @@ export type EnvironmentSubscriptionRpcTag =
   | typeof WS_METHODS.subscribeComputerConsent
   | typeof WS_METHODS.subscribeComputerStream
   | typeof WS_METHODS.subscribeMemoryRevision
+  | typeof WS_METHODS.subscribeMemoryCaptures
   | typeof WS_METHODS.subscribeResourceTelemetry
   | typeof WS_METHODS.pullRequestsSubscribeRefreshes
   | typeof WS_METHODS.pullRequestsSubscribeLinkedThreadRefreshes

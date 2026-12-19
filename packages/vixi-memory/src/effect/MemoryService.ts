@@ -1,14 +1,25 @@
 /**
  * Effect service over the pure core. One store per server process; SQLite calls are synchronous
- * and sub-millisecond, so each method is a plain `Effect.try` around the core.
+ * and sub-millisecond, so each method is a plain `Effect.try` around the core. Background fibers
+ * (external-change polling, sync, consolidation, embeddings) live in the layer's scope.
  */
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
+import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
 import * as SubscriptionRef from "effect/SubscriptionRef";
 
 import { openNodeSqlite } from "../core/adapters/nodeSqlite.ts";
+import type { ConsolidationReport } from "../core/consolidate.ts";
+import type {
+  EntityPosition,
+  GraphLink,
+  GraphSnapshot,
+  MemoryActivityEntry,
+} from "../core/graph.ts";
+import type { MemoryPaths } from "../core/paths.ts";
 import type { Primer } from "../core/primer.ts";
 import type { RecallResult } from "../core/retrieval.ts";
 import type { ScopeChain, ScopeContext } from "../core/scope.ts";
@@ -26,6 +37,9 @@ import {
   type RememberResult,
 } from "../core/store.ts";
 import type { MemoryView } from "../core/views.ts";
+import type { OnnxEmbedder } from "../embed-onnx/index.ts";
+import type { SyncEngine } from "../sync/engine.ts";
+import type { MemorySyncStatus } from "../sync/types.ts";
 
 export class MemoryServiceError extends Schema.TaggedError<MemoryServiceError>()(
   "MemoryServiceError",
@@ -59,11 +73,33 @@ const toError = (cause: unknown): MemoryServiceError => {
 
 type Result<A> = Effect.Effect<A, MemoryServiceError>;
 
+/** What a provider turn was given, kept until the turn ends. */
+export interface PendingTurn {
+  readonly text: string;
+  readonly context: ScopeContext;
+  readonly recalledIds: ReadonlyArray<string>;
+}
+
+/** One statement passive capture wrote, as sent to clients and handed back to undo it. */
+export interface CapturedItem {
+  readonly id: string;
+  readonly status: "added" | "superseded" | "reinforced";
+  /** Memories this one replaced; undo brings their text back. */
+  readonly supersededIds: ReadonlyArray<string>;
+}
+
+const PENDING_TURN_LIMIT = 256;
+const EXTERNAL_POLL = "1500 millis";
+const CONSOLIDATE_FIRST = "2 minutes";
+const CONSOLIDATE_EVERY = "6 hours";
+const EMBED_BACKFILL_EVERY = "5 minutes";
+const QUERY_EMBED_TIMEOUT = "750 millis";
+
 export class MemoryService extends Context.Service<
   MemoryService,
   {
     readonly deviceId: string;
-    /** Bumps after every write, so open views can refresh. */
+    /** Bumps after every write, from this process or any other one sharing the database. */
     readonly revision: SubscriptionRef.SubscriptionRef<number>;
     readonly remember: (
       input: RememberInput,
@@ -98,35 +134,210 @@ export class MemoryService extends Context.Service<
     ) => Result<RecallResult & { readonly dryRun: true; readonly chain: ScopeChain }>;
     readonly primer: (context: ScopeContext) => Result<Primer>;
     readonly stats: Result<MemoryStats>;
-    /** The `<memory_context>` block for one provider turn: frozen primer once, then recall on topic shifts. */
+    readonly graph: () => Result<GraphSnapshot>;
+    readonly activity: (
+      limit: number,
+      beforeHlc?: string,
+    ) => Result<ReadonlyArray<MemoryActivityEntry>>;
+    readonly placeEntities: (positions: ReadonlyArray<EntityPosition>) => Result<void>;
+    readonly connect: (
+      input: { readonly from: string; readonly to: string; readonly predicate: string },
+      provenance?: Provenance,
+    ) => Result<GraphLink>;
+    /** Recall strengthening and Hebbian links for memories an agent actually used. */
+    readonly markUsed: (
+      ids: ReadonlyArray<string>,
+    ) => Result<{ readonly reinforced: number; readonly associated: number }>;
+    /** Null while another process holds the consolidation lease. */
+    readonly consolidate: () => Result<ConsolidationReport | null>;
+    readonly syncStatus: () => Result<MemorySyncStatus>;
+    readonly syncNow: () => Result<MemorySyncStatus>;
+    /** Erases what a capture added and brings back the text of what it replaced. */
+    readonly undoCapture: (items: ReadonlyArray<CapturedItem>) => Result<void>;
+    /**
+     * The `<memory_context>` block for one provider turn: frozen primer once, then recall on
+     * topic shifts. With a `turnKey`, the turn is kept until `settleTurn`.
+     */
     readonly turnContext: (input: {
       readonly sessionKey: string;
       readonly text: string;
       readonly context: ScopeContext;
+      readonly turnKey?: string | undefined;
     }) => Result<TurnMemory>;
+    /** Ends a turn from `turnContext`: strengthens what it recalled and returns it, once. */
+    readonly settleTurn: (turnKey: string) => Result<PendingTurn | undefined>;
     /** The primer frozen for this provider session (what `memory://primer` returns). */
     readonly sessionPrimer: (sessionKey: string, context: ScopeContext) => Result<Primer>;
   }
 >()("@vixi/memory/effect/MemoryService") {}
 
-export const make = Effect.fn("MemoryService.make")(function* (options: {
-  readonly dbPath: string;
+export interface MemoryServiceOptions {
+  readonly paths: MemoryPaths;
+  /** Defaults to `paths.db`; `:memory:` for tests. */
+  readonly dbPath?: string | undefined;
   readonly deviceId?: string | undefined;
-}) {
+  /** Sync with the transport from env or `config.json`. Off for isolated dev and test stores. */
+  readonly sync?: boolean | undefined;
+  /** Download the local embedding model and keep vectors filled in, in the background. */
+  readonly embeddings?: boolean | undefined;
+}
+
+const changedAnything = (report: ConsolidationReport) =>
+  report.primerRebuilt ||
+  report.merged + report.contradictions + report.distilled + report.archived + report.assocPruned >
+    0;
+
+export const make = Effect.fn("MemoryService.make")(function* (options: MemoryServiceOptions) {
   const store = yield* Effect.acquireRelease(
     Effect.try({
       try: () =>
-        MemoryStore.open({ storage: openNodeSqlite(options.dbPath), deviceId: options.deviceId }),
+        MemoryStore.open({
+          storage: openNodeSqlite(options.dbPath ?? options.paths.db),
+          deviceId: options.deviceId,
+        }),
       catch: toError,
     }),
     (opened) => Effect.sync(() => opened.close()),
   );
   const sessions = new MemorySessions(store);
+  const pendingTurns = new Map<string, PendingTurn>();
   const revision = yield* SubscriptionRef.make(0);
+  const bump = SubscriptionRef.update(revision, (value) => value + 1);
+  // Set from the sync engine's plain callback; the poll fiber turns it into a revision bump.
+  let remoteOpsArrived = false;
+
+  const sync: SyncEngine | undefined = options.sync
+    ? yield* Effect.acquireRelease(
+        Effect.promise(() => import("../sync/engine.ts")).pipe(
+          Effect.map(({ SyncEngine }) =>
+            SyncEngine.start({
+              store,
+              paths: options.paths,
+              onRemoteOps: () => {
+                remoteOpsArrived = true;
+              },
+            }),
+          ),
+        ),
+        (engine) => Effect.promise(() => engine.stop()),
+      )
+    : undefined;
+
+  let embedder: OnnxEmbedder | null = null;
 
   const read = <A>(run: () => A): Result<A> => Effect.try({ try: run, catch: toError });
   const write = <A>(run: () => A): Result<A> =>
-    read(run).pipe(Effect.tap(() => SubscriptionRef.update(revision, (value) => value + 1)));
+    read(run).pipe(
+      Effect.tap(() => {
+        sync?.notifyLocalWrite();
+        return bump;
+      }),
+    );
+
+  // Empty when there is no embedder yet, or it is slow or failing: recall falls back to text search.
+  const queryEmbedding = Effect.fnUntraced(function* (query: string) {
+    const current = embedder;
+    if (current === null || query.trim() === "") return {};
+    const vector = yield* Effect.tryPromise({
+      try: () => current.embedQuery(query),
+      catch: toError,
+    }).pipe(
+      Effect.timeoutOption(QUERY_EMBED_TIMEOUT),
+      Effect.map(Option.getOrUndefined),
+      Effect.orElseSucceed(() => undefined),
+    );
+    return vector === undefined ? {} : { queryVector: vector, embModel: current.model };
+  });
+
+  const disabledSyncStatus = (): MemorySyncStatus => ({
+    enabled: false,
+    transport: null,
+    target: null,
+    deviceId: store.deviceId,
+    devices: [],
+    lastSyncedAt: null,
+    lastError: null,
+    pendingOps: 0,
+    syncing: false,
+  });
+
+  const markUsed = Effect.fn("MemoryService.markUsed")(function* (ids: ReadonlyArray<string>) {
+    if (ids.length === 0) return { reinforced: 0, associated: 0 };
+    const result = yield* read(() => store.markUsed(ids));
+    if (result.reinforced + result.associated > 0) {
+      sync?.notifyLocalWrite();
+      yield* bump;
+    }
+    return result;
+  });
+
+  const consolidate = Effect.fn("MemoryService.consolidate")(function* () {
+    const report = yield* read(() => store.consolidate());
+    if (report !== null && changedAnything(report)) {
+      sync?.notifyLocalWrite();
+      yield* bump;
+    }
+    return report;
+  });
+
+  // `PRAGMA data_version` moves only when another connection commits: the CLI, an agent's MCP
+  // server, the standalone UI, or another app. Own writes bump `revision` directly.
+  let lastDataVersion = store.dataVersion();
+  yield* Effect.forkScoped(
+    Effect.sync(() => {
+      const version = store.dataVersion();
+      const changed = version !== lastDataVersion || remoteOpsArrived;
+      lastDataVersion = version;
+      remoteOpsArrived = false;
+      return changed;
+    }).pipe(
+      Effect.flatMap((changed) => (changed ? bump : Effect.void)),
+      Effect.catchCause((cause) => Effect.logDebug("Memory change poll failed", { cause })),
+      Effect.repeat(Schedule.spaced(EXTERNAL_POLL)),
+    ),
+  );
+
+  yield* Effect.forkScoped(
+    Effect.sleep(CONSOLIDATE_FIRST).pipe(
+      Effect.andThen(
+        consolidate().pipe(
+          Effect.catchCause((cause) => Effect.logWarning("Memory consolidation failed", { cause })),
+          Effect.repeat(Schedule.spaced(CONSOLIDATE_EVERY)),
+        ),
+      ),
+    ),
+  );
+
+  if (options.embeddings) {
+    const backfill = Effect.fnUntraced(function* (current: OnnxEmbedder) {
+      const { backfillEmbeddings } = yield* Effect.promise(() => import("../embed-onnx/index.ts"));
+      const filled = yield* Effect.tryPromise({
+        try: () => backfillEmbeddings(store, current),
+        catch: toError,
+      });
+      if (filled > 0) yield* Effect.logDebug("Memory embeddings backfilled", { filled });
+    });
+    yield* Effect.forkScoped(
+      Effect.gen(function* () {
+        const { createOnnxEmbedder } = yield* Effect.promise(
+          () => import("../embed-onnx/index.ts"),
+        );
+        const created = yield* Effect.tryPromise({
+          try: () => createOnnxEmbedder({ modelsDir: options.paths.models, download: true }),
+          catch: toError,
+        });
+        if (created === null) return;
+        embedder = created;
+        yield* backfill(created).pipe(Effect.repeat(Schedule.spaced(EMBED_BACKFILL_EVERY)));
+      }).pipe(
+        Effect.catchCause((cause) =>
+          Effect.logWarning("Memory embeddings unavailable; recall keeps full-text search", {
+            cause,
+          }),
+        ),
+      ),
+    );
+  }
 
   return MemoryService.of({
     deviceId: store.deviceId,
@@ -157,22 +368,86 @@ export const make = Effect.fn("MemoryService.make")(function* (options: {
       }
       return detail;
     }),
-    recall: Effect.fn("MemoryService.recall")((request) => read(() => store.recall(request))),
-    explain: Effect.fn("MemoryService.explain")((request) => read(() => store.explain(request))),
+    recall: Effect.fn("MemoryService.recall")(function* (request) {
+      const vector = yield* queryEmbedding(request.query);
+      return yield* read(() => store.recall({ ...request, ...vector }));
+    }),
+    explain: Effect.fn("MemoryService.explain")(function* (request) {
+      const vector = yield* queryEmbedding(request.query);
+      return yield* read(() => store.explain({ ...request, ...vector }));
+    }),
     primer: Effect.fn("MemoryService.primer")((context) => read(() => store.primer(context))),
     stats: Effect.suspend(() => read(() => store.stats())).pipe(
       Effect.withSpan("MemoryService.stats"),
     ),
-    turnContext: Effect.fn("MemoryService.turnContext")((input) =>
-      read(() => sessions.forTurn(input)),
+    graph: Effect.fn("MemoryService.graph")(() => read(() => store.graph())),
+    activity: Effect.fn("MemoryService.activity")((limit, beforeHlc) =>
+      read(() => store.activity(limit, beforeHlc)),
     ),
+    placeEntities: Effect.fn("MemoryService.placeEntities")((positions) =>
+      write(() => store.placeEntities(positions)),
+    ),
+    connect: Effect.fn("MemoryService.connect")((input, provenance) =>
+      write(() => store.connect(input, provenance)),
+    ),
+    markUsed,
+    consolidate,
+    syncStatus: Effect.fn("MemoryService.syncStatus")(() =>
+      Effect.sync(() => sync?.status() ?? disabledSyncStatus()),
+    ),
+    syncNow: Effect.fn("MemoryService.syncNow")(function* () {
+      if (sync === undefined) return disabledSyncStatus();
+      return yield* Effect.tryPromise({ try: () => sync.syncNow(), catch: toError });
+    }),
+    undoCapture: Effect.fn("MemoryService.undoCapture")((items) =>
+      write(() => {
+        for (const item of items) {
+          if (item.status === "reinforced") continue;
+          const added = store.get(item.id);
+          if (added !== undefined) store.erase(item.id);
+          // The core has no un-supersede op, so the old text comes back as the user's correction.
+          for (const oldId of item.supersededIds) {
+            const old = store.get(oldId)?.memory;
+            if (old === undefined || old.state !== "superseded") continue;
+            store.correct(old.id, old.text, {}, "user", { sourceKind: "ui" });
+          }
+        }
+      }),
+    ),
+    turnContext: Effect.fn("MemoryService.turnContext")(function* (input) {
+      const vector = yield* queryEmbedding(input.text);
+      const turn = yield* read(() =>
+        sessions.forTurn({
+          sessionKey: input.sessionKey,
+          text: input.text,
+          context: input.context,
+          ...vector,
+        }),
+      );
+      if (input.turnKey !== undefined) {
+        pendingTurns.set(input.turnKey, {
+          text: input.text,
+          context: input.context,
+          recalledIds: turn.recalledIds,
+        });
+        for (const oldest of pendingTurns.keys()) {
+          if (pendingTurns.size <= PENDING_TURN_LIMIT) break;
+          pendingTurns.delete(oldest);
+        }
+      }
+      return turn;
+    }),
+    settleTurn: Effect.fn("MemoryService.settleTurn")(function* (turnKey) {
+      const pending = pendingTurns.get(turnKey);
+      if (pending === undefined) return undefined;
+      pendingTurns.delete(turnKey);
+      yield* markUsed(pending.recalledIds);
+      return pending;
+    }),
     sessionPrimer: Effect.fn("MemoryService.sessionPrimer")((sessionKey, context) =>
       read(() => sessions.primerFor(sessionKey, context)),
     ),
   });
 });
 
-export const layer = (options: {
-  readonly dbPath: string;
-  readonly deviceId?: string | undefined;
-}) => Layer.effect(MemoryService, make(options));
+export const layer = (options: MemoryServiceOptions) => Layer.effect(MemoryService, make(options));

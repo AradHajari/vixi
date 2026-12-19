@@ -11,6 +11,7 @@ import { flushSync } from "react-dom";
 import {
   CircleAlertIcon,
   ArchiveIcon,
+  BrainIcon,
   FlaskConicalIcon,
   BotIcon,
   PlugIcon,
@@ -117,6 +118,7 @@ const SETTINGS_SECTION_ICONS: Readonly<
   "/settings/browser": GlobeIcon,
   "/settings/devices": SmartphoneIcon,
   "/settings/computer": MonitorIcon,
+  "/settings/memory": BrainIcon,
   "/settings/scheduled-tasks": CalendarClockIcon,
   "/settings/source-control": GitBranchIcon,
   "/settings/worktrees": FolderTreeIcon,

@@ -25,12 +25,14 @@ export function planClaudeSkillDispatch(
   skills: ReadonlyMap<string, ClaudeSkillTarget>,
   /** Mentions before this offset, such as inline handoff history, stay plain text. */
   mentionsFrom = 0,
+  /** Mentions from this offset on, such as recalled memory, stay plain text. */
+  mentionsTo = Number.POSITIVE_INFINITY,
 ): ClaudeSkillDispatch | undefined {
   const mentions = [...prompt.matchAll(SKILL_MENTION_PATTERN)].flatMap((match) => {
     const name = match[2] ?? "";
     const skill = skills.get(name);
     const start = (match.index ?? 0) + (match[1]?.length ?? 0);
-    if (!skill || start < mentionsFrom) return [];
+    if (!skill || start < mentionsFrom || start >= mentionsTo) return [];
     return [{ name, skill, start, end: (match.index ?? 0) + match[0].length }];
   });
   const last = mentions.at(-1);

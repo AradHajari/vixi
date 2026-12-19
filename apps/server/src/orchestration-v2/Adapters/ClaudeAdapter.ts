@@ -3516,6 +3516,7 @@ export function makeClaudeUserMessage(input: {
   readonly priority?: SDKUserMessage["priority"];
   readonly skills?: ReadonlyMap<string, ClaudeSkillTarget>;
   readonly skillMentionsFrom?: number;
+  readonly skillMentionsTo?: number;
   readonly uuid?: SDKUserMessage["uuid"];
 }): SDKUserMessage {
   // Claude expands a skill only when `/name` starts the last text block.
@@ -3523,7 +3524,12 @@ export function makeClaudeUserMessage(input: {
   const dispatch =
     input.skills === undefined
       ? undefined
-      : planClaudeSkillDispatch(input.text, input.skills, input.skillMentionsFrom);
+      : planClaudeSkillDispatch(
+          input.text,
+          input.skills,
+          input.skillMentionsFrom,
+          input.skillMentionsTo,
+        );
   // Claude runs `/goal` only when it opens the prompt, so a goal stays one block.
   const isGoalCommand = parseGoalCommand({ text: input.text }) !== null;
   return {
@@ -3783,6 +3789,7 @@ const makeClaudeUserMessageWithAttachments = Effect.fnUntraced(function* (input:
   readonly pdfReservation: Effect.Success<ReturnType<typeof reserveClaudePdfBudget>>;
   readonly skills?: ReadonlyMap<string, ClaudeSkillTarget>;
   readonly skillMentionsFrom?: number;
+  readonly skillMentionsTo?: number;
 }) {
   if (input.attachments.length === 0) {
     const message = makeClaudeUserMessage({
@@ -3791,6 +3798,7 @@ const makeClaudeUserMessageWithAttachments = Effect.fnUntraced(function* (input:
       ...(input.skillMentionsFrom === undefined
         ? {}
         : { skillMentionsFrom: input.skillMentionsFrom }),
+      ...(input.skillMentionsTo === undefined ? {} : { skillMentionsTo: input.skillMentionsTo }),
       ...(input.priority === undefined ? {} : { priority: input.priority }),
       ...(input.uuid === undefined ? {} : { uuid: input.uuid }),
     });
@@ -3814,7 +3822,12 @@ const makeClaudeUserMessageWithAttachments = Effect.fnUntraced(function* (input:
   const dispatch =
     input.skills === undefined
       ? undefined
-      : planClaudeSkillDispatch(textWithAttachmentPaths, input.skills, input.skillMentionsFrom);
+      : planClaudeSkillDispatch(
+          textWithAttachmentPaths,
+          input.skills,
+          input.skillMentionsFrom,
+          input.skillMentionsTo,
+        );
   const content: Array<ClaudeUserContentBlock> = [];
   // Base64 adds a third to the payload. Leave room below Anthropic's 32 MB
   // request limit for text, instructions, and SDK framing. The SDK does not
@@ -15992,6 +16005,12 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
                               promptText.length -
                               turnInput.message.text.slice(turnInput.inlineContextLength).trimEnd()
                                 .length,
+                          }),
+                      // Recalled memory trails the user's words; its `$name` text is not an invocation.
+                      ...(turnInput.trailingContextLength === undefined
+                        ? {}
+                        : {
+                            skillMentionsTo: promptText.length - turnInput.trailingContextLength,
                           }),
                       attachments: turnInput.message.attachments,
                       attachmentsDir,

@@ -93,6 +93,7 @@ import {
   isSlashCommandMessage,
   scheduledResponseContext,
   withInlineContext,
+  withMemoryContext,
 } from "./ContextHandoffDelivery.ts";
 import { isProviderCommand, outputInstructions } from "./runOutput.ts";
 import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
@@ -1971,6 +1972,7 @@ export const layer: Layer.Layer<
           : yield* memory
               .turnContext({
                 sessionKey: `${projection.thread.id}:${providerSessionId}:${providerThread.id}:${compactionMessageIds().size}`,
+                turnKey: run.id,
                 text: providerMessage.text,
                 context: {
                   threadId: projection.thread.id,
@@ -1995,7 +1997,6 @@ export const layer: Layer.Layer<
           ? ""
           : stoppedPullRequestWatchesNote(stoppedPullRequestWatches),
         scheduledContext,
-        memoryContext,
       ]
         .filter((part) => part !== "")
         .join("\n\n");
@@ -2150,7 +2151,10 @@ export const layer: Layer.Layer<
             return handoffBudget({
               tokenCap,
               modelContextWindow,
-              userText: turnContext === "" ? userText : `${turnContext}\n\n${userText}`,
+              userText: withMemoryContext(
+                turnContext === "" ? userText : `${turnContext}\n\n${userText}`,
+                memoryContext,
+              ),
               attachments: promptAttachments,
               providerThread: budgetProviderThread,
               nativeContextEstimate:
@@ -3263,7 +3267,8 @@ export const layer: Layer.Layer<
           // A resume that must be prompted still needs a request, or the agent has nothing to do.
           const requestText =
             turnInput.resume && prompted && userText === "" ? RESUME_PROMPT : userText;
-          const text = slashCommand ? userText : withInlineContext(context, requestText);
+          const prefixed = slashCommand ? userText : withInlineContext(context, requestText);
+          const text = slashCommand ? userText : withMemoryContext(prefixed, memoryContext);
           const operation =
             turnInput.resume && !prompted
               ? (session.resumeTurn?.({ ...resumeInput, messageId: resumeMessage.messageId }) ??
@@ -3282,9 +3287,12 @@ export const layer: Layer.Layer<
                       ? {}
                       : { attachments: [...missedAttachments, ...turnInput.message.attachments] }),
                   },
-                  ...(text === userText
+                  ...(prefixed === userText
                     ? {}
-                    : { inlineContextLength: text.length - userText.length }),
+                    : { inlineContextLength: prefixed.length - userText.length }),
+                  ...(text === prefixed
+                    ? {}
+                    : { trailingContextLength: text.length - prefixed.length }),
                 });
           yield* operation.pipe(
             // Clear pending handoff markers for refused prompts so the next turn retains the native session.
@@ -3475,9 +3483,11 @@ export const layer: Layer.Layer<
               }),
         ),
       );
-      const deliverySession = carriesPendingContext
-        ? makeDeliverySession(session, startWithHandoffs)
-        : session;
+      // Memory rides along with a prompt but never makes one, so it leaves resumes native.
+      const deliverySession =
+        carriesPendingContext || memoryContext !== ""
+          ? makeDeliverySession(session, startWithHandoffs)
+          : session;
       return runExecution.startRootRun({
         commandId: CommandId.make(`command:effect:provider-turn.start:${run.id}`),
         appThread: projection.thread,

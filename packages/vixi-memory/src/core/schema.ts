@@ -4,7 +4,9 @@
  * Active slots are deliberately not UNIQUE; offline devices may both assert one, and the fold
  * closes the older.
  */
-export const SCHEMA_VERSION = 1;
+import type { StorageAdapter } from "./storage.ts";
+
+export const SCHEMA_VERSION = 2;
 
 export const SCHEMA_SQL = `
 CREATE TABLE IF NOT EXISTS domain (
@@ -78,7 +80,8 @@ CREATE TABLE IF NOT EXISTS link (
   origin TEXT NOT NULL,
   stab REAL,
   last_at INTEGER,
-  w_cache REAL
+  w_cache REAL,
+  predicate TEXT
 );
 CREATE INDEX IF NOT EXISTS link_src ON link(src);
 CREATE INDEX IF NOT EXISTS link_dst ON link(dst);
@@ -120,6 +123,7 @@ CREATE TABLE IF NOT EXISTS op (
   type TEXT NOT NULL,
   payload TEXT NOT NULL
 );
+CREATE INDEX IF NOT EXISTS op_device_seq ON op(device_id, seq);
 CREATE TABLE IF NOT EXISTS kv_meta (
   key TEXT PRIMARY KEY,
   value TEXT NOT NULL
@@ -159,3 +163,11 @@ export const SEED_SLOTS: ReadonlyArray<{
 
 /** Single synthetic entity for "the user"; the same id on every device. */
 export const SELF_ENTITY_ID = "self";
+
+/** Additive upgrades for files created by an older version. Run inside the write transaction. */
+export const migrateSchema = (db: StorageAdapter) => {
+  const linkColumns = db.prepare("PRAGMA table_info(link)").all();
+  if (!linkColumns.some((column) => column.name === "predicate")) {
+    db.exec("ALTER TABLE link ADD COLUMN predicate TEXT");
+  }
+};

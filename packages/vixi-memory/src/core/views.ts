@@ -51,13 +51,19 @@ export const entitiesOf = (db: StorageAdapter, memoryId: string): ReadonlyArray<
     .all(memoryId)
     .map((row) => ({ id: String(row.id), name: String(row.name), role: String(row.role) }));
 
-export const toMemoryView = (db: StorageAdapter, row: SqlRow, now: number): MemoryView => {
+/** Weight and tier of a `memory` row at `now`; every view of a memory uses this. */
+export const memoryWeight = (row: SqlRow, now: number) => {
   const pinned = num(row.pinned) === 1;
   const origin = String(row.origin);
   const importance = num(row.importance) ?? 0.5;
   const stability = num(row.stab) ?? 1;
   const lastAt = num(row.last_at) ?? num(row.valid_from) ?? now;
   const w = weight({ pinned, origin, importance, stab: stability, lastAt }, now);
+  return { pinned, origin, importance, stability, lastAt, weight: w, tier: weightTier(w, pinned) };
+};
+
+export const toMemoryView = (db: StorageAdapter, row: SqlRow, now: number): MemoryView => {
+  const { pinned, origin, importance, stability, lastAt, weight: w, tier } = memoryWeight(row, now);
   const subjectId = str(row.subject_id);
   const objectId = str(row.object_id);
   return {
@@ -83,7 +89,7 @@ export const toMemoryView = (db: StorageAdapter, row: SqlRow, now: number): Memo
     supersededBy: str(row.superseded_by),
     reinforcements: num(row.n) ?? 1,
     weight: w,
-    tier: weightTier(w, pinned),
+    tier,
     entities: entitiesOf(db, String(row.id)),
   };
 };

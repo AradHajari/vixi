@@ -187,6 +187,11 @@
       // These workspace packages are private to this monorepo.
       "includeEntryExports": true,
     },
+    "packages/vixi-memory": {
+      "includeEntryExports": true,
+      // scripts/build.mjs bundles the standalone UI from this entry with esbuild.
+      "entry": ["src/ui/standalone/main.tsx", "scripts/*.mjs"],
+    },
     "packages/shared": {
       "includeEntryExports": true,
       // The HTML render generator bundles these entries by path.

@@ -30,6 +30,10 @@ export const isSlashCommandMessage = (message: {
 export const withInlineContext = (context: string, userText: string): string =>
   context === "" ? userText : `${context}\n\nUser message:\n${userText}`;
 
+/** Memory context trails the prompt so the provider's cached prefix survives a new recall. */
+export const withMemoryContext = (prompt: string, memoryContext: string): string =>
+  memoryContext === "" ? prompt : `${prompt}\n\n${memoryContext}`;
+
 export const scheduledResponseContext = (response: string): string => {
   const text = response.trim();
   if (!text) return "";

@@ -133,6 +133,7 @@ import * as McpSignInNotices from "./mcp/McpSignInNotices.ts";
 import * as McpGatewayHttp from "./mcp/McpGatewayHttp.ts";
 import * as PreviewAutomationBroker from "./mcp/PreviewAutomationBroker.ts";
 import * as ComputerService from "./computer/ComputerService.ts";
+import * as MemoryCapture from "./memory/MemoryCapture.ts";
 import * as MemoryLayer from "./memory/MemoryLayer.ts";
 import * as DeviceService from "./device/DeviceService.ts";
 import * as DeviceHubProxy from "./device/DeviceHubProxy.ts";
@@ -842,6 +843,7 @@ const layerRuntimeCoreDependenciesBase = Layer.mergeAll(
       yield* (yield* OrchestrationMilestones.OrchestrationMilestones).start();
     }),
   ).pipe(Layer.provide(OrchestrationMilestones.layer), Layer.provide(ProjectionStoreV2.layer)),
+  MemoryCapture.layerReactor,
   ProviderUsageLimitsIngestion.layer,
   layerProviderInstallationRefresh,
   ProviderInstallation.layer,
@@ -883,7 +885,9 @@ const layerRuntimeCoreDependenciesBase = Layer.mergeAll(
     Layer.mergeAll(ProjectStore.layer, ThreadSearch.layer, PendingSettleScripts.layer),
   ),
   // Memory: one store for orchestration (turn context), WebSocket RPCs and MCP tools.
-  Layer.provideMerge(Layer.merge(SecretCheck.layer, MemoryLayer.layer)),
+  Layer.provideMerge(
+    MemoryCapture.layer.pipe(Layer.provideMerge(Layer.merge(SecretCheck.layer, MemoryLayer.layer))),
+  ),
   Layer.provideMerge(SecretResolver.layer),
   // Above the settings it writes when a theme is applied.
   Layer.provideMerge(Layer.merge(EnvironmentTheme.layer, HomeWidgets.layer)),

@@ -51,6 +51,10 @@ export const layer = McpToolAccess.toLayer(MemoryToolkit, {
         (candidate) =>
           input.scope === undefined || scopeKind(candidate.memory.scope) === input.scope,
       );
+      // What the agent was handed counts as used: it strengthens them and links them together.
+      yield* memory
+        .markUsed(included.map((candidate) => candidate.memory.id))
+        .pipe(Effect.orElseSucceed(() => undefined));
       return {
         memories: included.map((candidate) => line(candidate.memory)),
         text: included.map((candidate) => candidate.line).join("\n"),

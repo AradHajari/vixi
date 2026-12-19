@@ -33,6 +33,7 @@ export type SettingsPath =
   | "/settings/browser"
   | "/settings/devices"
   | "/settings/computer"
+  | "/settings/memory"
   | "/settings/scheduled-tasks"
   | "/settings/source-control"
   | "/settings/worktrees"
@@ -116,6 +117,7 @@ export const SETTINGS_SECTION_LABELS: Readonly<Record<SettingsPath, string>> = {
   "/settings/browser": msg("Browser"),
   "/settings/devices": msg("Devices"),
   "/settings/computer": msg("Computer"),
+  "/settings/memory": msg("Memory"),
   "/settings/scheduled-tasks": msg("Scheduled tasks"),
   "/settings/tools": msg("Tools"),
   "/settings/source-control": msg("Source control & issues"),
@@ -167,6 +169,7 @@ const ALL_SETTINGS_NAV_GROUPS: ReadonlyArray<SettingsNavGroup> = [
       "/settings/browser",
       "/settings/devices",
       "/settings/computer",
+      "/settings/memory",
       "/settings/scheduled-tasks",
     ],
   },
@@ -1330,6 +1333,20 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("allow disable enable open drive preview tools sessions project override")],
   },
   {
+    id: "memory-capture",
+    title: msg("Save lasting facts from your messages"),
+    to: "/settings/memory",
+    targetId: "memory-capture",
+    searchTerms: [msg("memory remember capture passive learn facts preferences undo agents")],
+  },
+  {
+    id: "memory-sync",
+    title: msg("Memory sync"),
+    to: "/settings/memory",
+    targetId: "memory-sync",
+    searchTerms: [msg("memory sync devices icloud encrypted key s3 r2 macbook")],
+  },
+  {
     id: "computer-use",
     title: msg("Computer use"),
     to: "/settings/computer",
@@ -1768,6 +1785,7 @@ const SETTINGS_CATEGORY_SCOPES: Readonly<Record<SettingsPath, SettingsSearchScop
   "/settings/browser": null,
   "/settings/devices": null,
   "/settings/computer": null,
+  "/settings/memory": null,
   "/settings/source-control": "environment-defaults",
   "/settings/worktrees": "project-defaults",
   "/settings/connections": "connections",

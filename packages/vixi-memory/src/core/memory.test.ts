@@ -281,6 +281,29 @@ describe("recall", () => {
     );
     expect(result.whyNot?.reason).toBe("not_reached");
   });
+
+  it("marks packed candidates included and does not cap first-person memories by the self entity", () => {
+    const store = makeStore("deviceaa", { now: T0 });
+    const context = { threadId: "t1" };
+    for (const statement of [
+      "I run tests with Vitest before every commit",
+      "I use TypeScript with strict mode everywhere",
+      "I prefer pnpm for every package install",
+      "I deploy the web app to Cloudflare Pages",
+    ]) {
+      store.remember({ statement, origin: "user" }, context);
+    }
+    const result = store.explain({
+      query: "I use tests pnpm TypeScript deploy",
+      context,
+      budget: 600,
+    });
+    expect(result.included.length).toBeGreaterThanOrEqual(3);
+    for (const candidate of result.included) {
+      expect(candidate.included).toBe(true);
+      expect(candidate.reason).toBeNull();
+    }
+  });
 });
 
 describe("sessions", () => {

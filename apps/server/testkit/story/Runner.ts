@@ -53,6 +53,7 @@ export interface StoryOptions extends Pick<
   | "continueThreadsAfterServerUpdate"
   | "responseStreamingMode"
   | "wrapProjectionStore"
+  | "memory"
 > {
   readonly name?: string;
   readonly defaultModel?: ModelSelection;

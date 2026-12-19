@@ -421,7 +421,17 @@ import {
 import {
   MemoryActionInput,
   MemoryActionResult,
+  MemoryActivityEntry,
+  MemoryActivityInput,
+  MemoryCaptureEvent,
+  MemoryConnectInput,
+  MemoryConsolidateResult,
   MemoryCorrectInput,
+  MemoryGraphLink,
+  MemoryGraphSnapshot,
+  MemoryPlaceEntitiesInput,
+  MemorySyncStatus,
+  MemoryUndoCaptureInput,
   MemoryDetail,
   MemoryError,
   MemoryExplainInput,
@@ -686,6 +696,14 @@ export const WS_METHODS = {
   memoryRemember: "memory.remember",
   memoryCorrect: "memory.correct",
   memoryAction: "memory.action",
+  memoryGraph: "memory.graph",
+  memoryActivity: "memory.activity",
+  memoryPlaceEntities: "memory.placeEntities",
+  memoryConnect: "memory.connect",
+  memorySyncStatus: "memory.syncStatus",
+  memorySyncNow: "memory.syncNow",
+  memoryConsolidate: "memory.consolidate",
+  memoryUndoCapture: "memory.undoCapture",
   deviceConfigure: "device.configure",
   deviceList: "device.list",
   deviceTestHost: "device.testHost",
@@ -869,6 +887,7 @@ export const WS_METHODS = {
   subscribeComputerConsent: "subscribeComputerConsent",
   subscribeComputerStream: "subscribeComputerStream",
   subscribeMemoryRevision: "subscribeMemoryRevision",
+  subscribeMemoryCaptures: "subscribeMemoryCaptures",
   subscribeServerConfig: "subscribeServerConfig",
   subscribeServerLifecycle: "subscribeServerLifecycle",
   subscribeAuthAccess: "subscribeAuthAccess",
@@ -2548,6 +2567,63 @@ const WsSubscribeMemoryRevisionRpc = Rpc.make(WS_METHODS.subscribeMemoryRevision
   stream: true,
 });
 
+/** The whole graph for the map; an on-demand read, refetched when the revision moves. */
+const WsMemoryGraphRpc = Rpc.make(WS_METHODS.memoryGraph, {
+  payload: Schema.Struct({}),
+  success: MemoryGraphSnapshot,
+  error: MemoryRpcError,
+});
+
+const WsMemoryActivityRpc = Rpc.make(WS_METHODS.memoryActivity, {
+  payload: MemoryActivityInput,
+  success: Schema.Array(MemoryActivityEntry),
+  error: MemoryRpcError,
+});
+
+const WsMemoryPlaceEntitiesRpc = Rpc.make(WS_METHODS.memoryPlaceEntities, {
+  payload: MemoryPlaceEntitiesInput,
+  success: Schema.Struct({}),
+  error: MemoryRpcError,
+});
+
+const WsMemoryConnectRpc = Rpc.make(WS_METHODS.memoryConnect, {
+  payload: MemoryConnectInput,
+  success: MemoryGraphLink,
+  error: MemoryRpcError,
+});
+
+const WsMemorySyncStatusRpc = Rpc.make(WS_METHODS.memorySyncStatus, {
+  payload: Schema.Struct({}),
+  success: MemorySyncStatus,
+  error: MemoryRpcError,
+});
+
+const WsMemorySyncNowRpc = Rpc.make(WS_METHODS.memorySyncNow, {
+  payload: Schema.Struct({}),
+  success: MemorySyncStatus,
+  error: MemoryRpcError,
+});
+
+const WsMemoryConsolidateRpc = Rpc.make(WS_METHODS.memoryConsolidate, {
+  payload: Schema.Struct({}),
+  success: MemoryConsolidateResult,
+  error: MemoryRpcError,
+});
+
+const WsMemoryUndoCaptureRpc = Rpc.make(WS_METHODS.memoryUndoCapture, {
+  payload: MemoryUndoCaptureInput,
+  success: Schema.Struct({}),
+  error: MemoryRpcError,
+});
+
+/** Emits each time passive capture writes memory from a user message, for "Memory updated · Undo". */
+const WsSubscribeMemoryCapturesRpc = Rpc.make(WS_METHODS.subscribeMemoryCaptures, {
+  payload: Schema.Struct({}),
+  success: MemoryCaptureEvent,
+  error: MemoryRpcError,
+  stream: true,
+});
+
 const WsOrchestrationV2DispatchCommandRpc = Rpc.make(ORCHESTRATION_V2_WS_METHODS.dispatchCommand, {
   payload: OrchestrationV2RpcSchemas.dispatchCommand.input,
   success: OrchestrationV2RpcSchemas.dispatchCommand.output,
@@ -3238,6 +3314,15 @@ export const WsRpcGroup = RpcGroup.make(
   WsMemoryCorrectRpc,
   WsMemoryActionRpc,
   WsSubscribeMemoryRevisionRpc,
+  WsMemoryGraphRpc,
+  WsMemoryActivityRpc,
+  WsMemoryPlaceEntitiesRpc,
+  WsMemoryConnectRpc,
+  WsMemorySyncStatusRpc,
+  WsMemorySyncNowRpc,
+  WsMemoryConsolidateRpc,
+  WsMemoryUndoCaptureRpc,
+  WsSubscribeMemoryCapturesRpc,
   WsSubscribeServerConfigRpc,
   WsSubscribeServerLifecycleRpc,
   WsSubscribeAuthAccessRpc,

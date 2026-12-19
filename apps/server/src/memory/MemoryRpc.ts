@@ -1,7 +1,11 @@
 import {
   MemoryError,
   WS_METHODS,
+  type MemoryActivityInput,
+  type MemoryConnectInput,
+  type MemoryPlaceEntitiesInput,
   type MemoryScopeInput,
+  type MemoryUndoCaptureInput,
   type ProjectId,
   type ThreadId,
 } from "@t3tools/contracts";
@@ -14,6 +18,9 @@ import * as SubscriptionRef from "effect/SubscriptionRef";
 
 import * as ThreadManagementService from "../orchestration-v2/ThreadManagementService.ts";
 import * as ProjectService from "../project/ProjectService.ts";
+import * as MemoryCapture from "./MemoryCapture.ts";
+
+const ACTIVITY_LIMIT = 500;
 
 const toMemoryError = (error: MemoryService.MemoryServiceError) =>
   new MemoryError({ reason: error.reason, detail: error.detail });
@@ -47,6 +54,7 @@ export const resolveScopeContext = Effect.fn("MemoryRpc.resolveScopeContext")(fu
 /** WebSocket handlers; each is a thin call into MemoryService. */
 export const makeHandlers = Effect.gen(function* () {
   const memory = yield* MemoryService.MemoryService;
+  const memoryCapture = yield* MemoryCapture.MemoryCapture;
   const threads = yield* ThreadManagementService.ThreadManagementService;
   const projects = yield* ProjectService.ProjectService;
   const scope = (input: MemoryScopeInput) =>
@@ -54,10 +62,7 @@ export const makeHandlers = Effect.gen(function* () {
       Effect.provideService(ThreadManagementService.ThreadManagementService, threads),
       Effect.provideService(ProjectService.ProjectService, projects),
     );
-  const stats = memory.stats.pipe(
-    Effect.map(({ deviceId: _deviceId, ...rest }) => rest),
-    Effect.mapError(toMemoryError),
-  );
+  const stats = memory.stats.pipe(Effect.mapError(toMemoryError));
   return {
     [WS_METHODS.memoryList]: (input: Parameters<typeof memory.list>[0]) =>
       Effect.all([memory.list(input).pipe(Effect.mapError(toMemoryError)), stats]).pipe(
@@ -143,5 +148,27 @@ export const makeHandlers = Effect.gen(function* () {
     },
     [WS_METHODS.subscribeMemoryRevision]: (_input: Record<string, never>) =>
       SubscriptionRef.changes(memory.revision).pipe(Stream.changes),
+    [WS_METHODS.memoryGraph]: (_input: Record<string, never>) =>
+      memory.graph().pipe(Effect.mapError(toMemoryError)),
+    [WS_METHODS.memoryActivity]: (input: MemoryActivityInput) =>
+      memory
+        .activity(
+          Math.min(Math.max(1, input.limit ?? ACTIVITY_LIMIT), ACTIVITY_LIMIT),
+          input.beforeHlc,
+        )
+        .pipe(Effect.mapError(toMemoryError)),
+    [WS_METHODS.memoryPlaceEntities]: (input: MemoryPlaceEntitiesInput) =>
+      memory.placeEntities(input.positions).pipe(Effect.as({}), Effect.mapError(toMemoryError)),
+    [WS_METHODS.memoryConnect]: (input: MemoryConnectInput) =>
+      memory.connect(input, { sourceKind: "ui" }).pipe(Effect.mapError(toMemoryError)),
+    [WS_METHODS.memorySyncStatus]: (_input: Record<string, never>) =>
+      memory.syncStatus().pipe(Effect.mapError(toMemoryError)),
+    [WS_METHODS.memorySyncNow]: (_input: Record<string, never>) =>
+      memory.syncNow().pipe(Effect.mapError(toMemoryError)),
+    [WS_METHODS.memoryConsolidate]: (_input: Record<string, never>) =>
+      memory.consolidate().pipe(Effect.mapError(toMemoryError)),
+    [WS_METHODS.memoryUndoCapture]: (input: MemoryUndoCaptureInput) =>
+      memory.undoCapture(input.items).pipe(Effect.as({}), Effect.mapError(toMemoryError)),
+    [WS_METHODS.subscribeMemoryCaptures]: (_input: Record<string, never>) => memoryCapture.events,
   };
 });

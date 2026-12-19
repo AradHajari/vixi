@@ -300,6 +300,7 @@ it.effect(
             generateReviewGuide: () => unsupported("generateReviewGuide"),
             generateTranscriptionPostProcessing: () =>
               unsupported("generateTranscriptionPostProcessing"),
+            generateMemoryCapture: () => unsupported("generateMemoryCapture"),
           } satisfies ProviderTextGeneration;
         }),
       }).pipe(

@@ -20,8 +20,6 @@ export type MemoryState = typeof MemoryState.Type;
 export const MemoryTier = Schema.Literals(["core", "hot", "warm", "cool", "dormant"]);
 export type MemoryTier = typeof MemoryTier.Type;
 
-export const MEMORY_TEXT_MAX_LENGTH = 300;
-
 const EntityRef = Schema.Struct({ id: Schema.String, name: Schema.String });
 
 export const MemoryItem = Schema.Struct({
@@ -51,7 +49,42 @@ export const MemoryItem = Schema.Struct({
 });
 export type MemoryItem = typeof MemoryItem.Type;
 
+/** Mirrors `@vixi/memory`'s `DOMAINS` and `OpType`. */
+export const MemoryDomainId = Schema.Literals([
+  "identity",
+  "work",
+  "people",
+  "tools",
+  "life",
+  "knowledge",
+]);
+export const MemoryOpType = Schema.Literals([
+  "entity.upsert",
+  "entity.place",
+  "memory.assert",
+  "memory.retract",
+  "memory.supersede",
+  "reinforce",
+  "pin",
+  "decay",
+  "merge",
+  "link.upsert",
+  "link.remove",
+  "forget",
+]);
+
+const MemoryExclusionReason = Schema.Literals([
+  "inactive",
+  "scope",
+  "sensitive",
+  "excluded",
+  "budget",
+  "redundant",
+  "entity_cap",
+]);
+
 export const MemoryStats = Schema.Struct({
+  deviceId: Schema.String,
   ops: Schema.Number,
   entities: Schema.Number,
   byState: Schema.Struct({
@@ -107,7 +140,7 @@ export const MemoryDetail = Schema.Struct({
     Schema.Struct({
       hlc: Schema.String,
       at: Schema.Number,
-      type: Schema.String,
+      type: MemoryOpType,
       deviceId: Schema.String,
       detail: Schema.String,
     }),
@@ -179,7 +212,7 @@ export const MemoryExplainResult = Schema.Struct({
         final: Schema.Number,
       }),
       included: Schema.Boolean,
-      reason: Schema.NullOr(Schema.String),
+      reason: Schema.NullOr(MemoryExclusionReason),
     }),
   ),
   budget: Schema.Struct({
@@ -193,7 +226,18 @@ export const MemoryExplainResult = Schema.Struct({
     Schema.Struct({
       target: Schema.String,
       memoryId: Schema.NullOr(Schema.String),
-      reason: Schema.String,
+      reason: Schema.Literals([
+        "not_found",
+        "inactive",
+        "scope",
+        "sensitive",
+        "not_reached",
+        "budget",
+        "redundant",
+        "entity_cap",
+        "excluded",
+        "included",
+      ]),
       detail: Schema.String,
     }),
   ),
@@ -256,3 +300,141 @@ export class MemoryError extends Schema.TaggedError<MemoryError>()("MemoryError"
     return this.detail;
   }
 }
+
+/** `ASSOC` (Hebbian), `REL` (predicate), `PART_OF`, ... between entity or memory ids. */
+export const MemoryGraphLink = Schema.Struct({
+  id: Schema.String,
+  from: Schema.String,
+  to: Schema.String,
+  type: Schema.String,
+  predicate: Schema.NullOr(Schema.String),
+  weight: Schema.Number,
+});
+export type MemoryGraphLink = typeof MemoryGraphLink.Type;
+
+/** Mirrors `GraphSnapshot` in `@vixi/memory`'s `core/graph.ts`. Fetched on demand, never pushed. */
+export const MemoryGraphSnapshot = Schema.Struct({
+  revision: Schema.Number,
+  domains: Schema.Array(
+    Schema.Struct({
+      id: MemoryDomainId,
+      name: Schema.String,
+      angle: Schema.Number,
+      colorToken: Schema.String,
+    }),
+  ),
+  entities: Schema.Array(
+    Schema.Struct({
+      id: Schema.String,
+      name: Schema.String,
+      etype: Schema.String,
+      domainId: Schema.NullOr(MemoryDomainId),
+      parentId: Schema.NullOr(Schema.String),
+      x: Schema.NullOr(Schema.Number),
+      y: Schema.NullOr(Schema.Number),
+      mass: Schema.Number,
+    }),
+  ),
+  links: Schema.Array(MemoryGraphLink),
+  memories: Schema.Array(
+    Schema.Struct({
+      id: Schema.String,
+      kind: MemoryKind,
+      text: Schema.String,
+      state: MemoryState,
+      scope: Schema.String,
+      weight: Schema.Number,
+      tier: MemoryTier,
+      pinned: Schema.Boolean,
+      validFrom: Schema.Number,
+      validTo: Schema.NullOr(Schema.Number),
+      entityIds: Schema.Array(Schema.String),
+    }),
+  ),
+});
+export type MemoryGraphSnapshot = typeof MemoryGraphSnapshot.Type;
+
+export const MemoryActivityInput = Schema.Struct({
+  limit: Schema.optional(Schema.Number),
+  /** Page back from this op. */
+  beforeHlc: Schema.optional(Schema.String),
+});
+export type MemoryActivityInput = typeof MemoryActivityInput.Type;
+
+export const MemoryActivityEntry = Schema.Struct({
+  hlc: Schema.String,
+  at: Schema.Number,
+  type: Schema.String,
+  deviceId: Schema.String,
+  memoryId: Schema.NullOr(Schema.String),
+  summary: Schema.String,
+});
+export type MemoryActivityEntry = typeof MemoryActivityEntry.Type;
+
+export const MemoryPlaceEntitiesInput = Schema.Struct({
+  positions: Schema.Array(Schema.Struct({ id: Schema.String, x: Schema.Number, y: Schema.Number })),
+});
+export type MemoryPlaceEntitiesInput = typeof MemoryPlaceEntitiesInput.Type;
+
+export const MemoryConnectInput = Schema.Struct({
+  from: TrimmedNonEmptyString,
+  to: TrimmedNonEmptyString,
+  predicate: TrimmedNonEmptyString,
+});
+export type MemoryConnectInput = typeof MemoryConnectInput.Type;
+
+/** Mirrors `MemorySyncStatus` in `@vixi/memory`'s `sync/types.ts`. */
+export const MemorySyncStatus = Schema.Struct({
+  enabled: Schema.Boolean,
+  transport: Schema.NullOr(Schema.String),
+  target: Schema.NullOr(Schema.String),
+  deviceId: Schema.String,
+  devices: Schema.Array(
+    Schema.Struct({
+      deviceId: Schema.String,
+      name: Schema.NullOr(Schema.String),
+      lastSeenAt: Schema.NullOr(Schema.Number),
+    }),
+  ),
+  lastSyncedAt: Schema.NullOr(Schema.Number),
+  lastError: Schema.NullOr(Schema.String),
+  pendingOps: Schema.Number,
+  syncing: Schema.Boolean,
+});
+export type MemorySyncStatus = typeof MemorySyncStatus.Type;
+
+/** Null when another process held the consolidation lease. */
+export const MemoryConsolidateResult = Schema.NullOr(
+  Schema.Struct({
+    merged: Schema.Number,
+    contradictions: Schema.Number,
+    distilled: Schema.Number,
+    archived: Schema.Number,
+    assocPruned: Schema.Number,
+    primerRebuilt: Schema.Boolean,
+  }),
+);
+export type MemoryConsolidateResult = typeof MemoryConsolidateResult.Type;
+
+export const MemoryCaptureItem = Schema.Struct({
+  id: Schema.String,
+  text: Schema.String,
+  status: Schema.Literals(["added", "superseded", "reinforced"]),
+  /** Memories this one replaced; undo brings their text back. */
+  supersededIds: Schema.Array(Schema.String),
+});
+export type MemoryCaptureItem = typeof MemoryCaptureItem.Type;
+
+/** Passive capture wrote memory from a user message in this thread. */
+export const MemoryCaptureEvent = Schema.Struct({
+  threadId: ThreadId,
+  items: Schema.Array(MemoryCaptureItem),
+  at: Schema.Number,
+});
+export type MemoryCaptureEvent = typeof MemoryCaptureEvent.Type;
+
+/** Hand back a capture event's items: added ones are erased, replaced ones come back. */
+export const MemoryUndoCaptureInput = Schema.Struct({
+  items: Schema.Array(MemoryCaptureItem),
+});
+export type MemoryUndoCaptureInput = typeof MemoryUndoCaptureInput.Type;

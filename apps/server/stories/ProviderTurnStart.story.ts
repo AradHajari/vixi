@@ -5,6 +5,9 @@ import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter"
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
+import * as Layer from "effect/Layer";
+import * as MemoryService from "@vixi/memory/effect";
+import { memoryPathsFor } from "@vixi/memory/paths";
 import { Provider, Story, Thread } from "../testkit/story/Story.ts";
 
 describe("Spec: Provider turn startup", () => {
@@ -38,6 +41,29 @@ describe("Spec: Provider turn startup", () => {
       );
     },
   );
+
+  it.effect("sends memory context after the user's words, not before them", () => {
+    const thread = Thread.ref("memory-tail");
+    const memory = Layer.effect(
+      MemoryService.MemoryService,
+      Effect.gen(function* () {
+        const service = yield* MemoryService.make({
+          paths: memoryPathsFor("/nonexistent-memory"),
+          dbPath: ":memory:",
+        });
+        yield* service.remember({ statement: "Prefers pnpm over npm", origin: "user" }, {});
+        return service;
+      }).pipe(Effect.orDie),
+    );
+    return Story.make({ name: "memory-tail", memory })(
+      Story.when(Thread.create(thread)),
+      Story.when(Thread.send(thread, "Install the dependencies")),
+      Story.turnStarts(
+        thread,
+        /^Install the dependencies\n\n<memory_context>[\s\S]*Prefers pnpm over npm[\s\S]*<\/memory_context>$/,
+      ),
+    );
+  });
 
   it.effect("gives actionable guidance when native resume needs a new message", () => {
     const thread = Thread.ref("resume-unsupported");

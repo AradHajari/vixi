@@ -5,6 +5,7 @@
  */
 import { cosineInt8, fromBlob, type QuantizedVector } from "./embed.ts";
 import { normName } from "./ops.ts";
+import { SELF_ENTITY_ID } from "./schema.ts";
 import { scopeFactor, type ScopeChain } from "./scope.ts";
 import { num, str, type StorageAdapter } from "./storage.ts";
 import {
@@ -33,6 +34,7 @@ const MIN_LINE_TOKENS = 4;
 export const SPREAD = {
   relation: 1.0,
   about: 0.9,
+  REL: 0.8,
   REINFORCES: 0.7,
   LEARNED_FROM: 0.7,
   ASSOC: 0.6,
@@ -233,12 +235,23 @@ const nodeType = (db: StorageAdapter, id: string): NodeType | undefined => {
   return undefined;
 };
 
-const neighbors = (
-  db: StorageAdapter,
-  id: string,
-  type: NodeType,
-): ReadonlyArray<{ id: string; type: NodeType; weight: number }> => {
-  const found: Array<{ id: string; type: NodeType; weight: number }> = [];
+type Neighbor = { id: string; type: NodeType; weight: number };
+
+const linkNeighbors = (db: StorageAdapter, id: string, found: Array<Neighbor>) => {
+  for (const row of db
+    .prepare("SELECT src, dst, type, w_cache FROM link WHERE src = ? OR dst = ?")
+    .all(id, id)) {
+    const other = String(row.src) === id ? String(row.dst) : String(row.src);
+    const linkType = String(row.type) as keyof typeof SPREAD;
+    const base = SPREAD[linkType] ?? 0;
+    const weight = linkType === "ASSOC" ? base * (num(row.w_cache) ?? 0) : base;
+    const otherType = nodeType(db, other);
+    if (otherType !== undefined) found.push({ id: other, type: otherType, weight });
+  }
+};
+
+const neighbors = (db: StorageAdapter, id: string, type: NodeType): ReadonlyArray<Neighbor> => {
+  const found: Array<Neighbor> = [];
   if (type === "memory") {
     const kind = str(db.prepare("SELECT kind FROM memory WHERE id = ?").get(id)?.kind);
     for (const row of db
@@ -254,16 +267,7 @@ const neighbors = (
         weight: structural ? SPREAD.relation : SPREAD.about,
       });
     }
-    for (const row of db
-      .prepare("SELECT src, dst, type, w_cache FROM link WHERE src = ? OR dst = ?")
-      .all(id, id)) {
-      const other = String(row.src) === id ? String(row.dst) : String(row.src);
-      const linkType = String(row.type) as keyof typeof SPREAD;
-      const base = SPREAD[linkType] ?? 0;
-      const weight = linkType === "ASSOC" ? base * (num(row.w_cache) ?? 0) : base;
-      const otherType = nodeType(db, other);
-      if (otherType !== undefined) found.push({ id: other, type: otherType, weight });
-    }
+    linkNeighbors(db, id, found);
     return found;
   }
   for (const row of db
@@ -286,6 +290,7 @@ const neighbors = (
     .all(id, id)) {
     found.push({ id: String(row.id), type: "entity", weight: SPREAD.PART_OF });
   }
+  linkNeighbors(db, id, found);
   return found;
 };
 
@@ -544,7 +549,8 @@ export const recall = (db: StorageAdapter, options: RecallOptions): RecallResult
       (chosen) =>
         jaccard(tokenSets.get(best!.memory.id)!, tokenSets.get(chosen.memory.id)!) >= 0.85,
     );
-    const primary = best.memory.entities[0]?.id;
+    // The self entity is on every first-person memory, so it would cap recall at two lines.
+    const primary = best.memory.entities.find((entity) => entity.id !== SELF_ENTITY_ID)?.id;
     if (redundant) {
       verdicts.set(best.memory.id, "redundant");
     } else if (primary !== undefined && (perEntity.get(primary) ?? 0) >= PER_ENTITY_CAP) {
@@ -561,7 +567,10 @@ export const recall = (db: StorageAdapter, options: RecallOptions): RecallResult
   }
 
   const candidates: Array<ExplainCandidate> = scored.map((candidate) => {
-    const reason = candidate.reason ?? verdicts.get(candidate.memory.id) ?? "budget";
+    const verdict = verdicts.has(candidate.memory.id)
+      ? verdicts.get(candidate.memory.id)!
+      : "budget";
+    const reason = candidate.reason ?? verdict;
     return { ...candidate, included: reason === null, reason };
   });
   const included = packed.map((candidate) =>

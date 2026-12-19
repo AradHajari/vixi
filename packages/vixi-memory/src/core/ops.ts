@@ -13,6 +13,7 @@ import {
   reinforceStability,
   retrievability,
 } from "./plasticity.ts";
+import type { EntityPosition } from "./graph.ts";
 import { DOMAINS, SEED_SLOTS, SELF_ENTITY_ID } from "./schema.ts";
 import { num, str, type StorageAdapter } from "./storage.ts";
 
@@ -33,6 +34,7 @@ export const LINK_TYPES = [
   "LEARNED_FROM",
   "ASSOC",
   "PART_OF",
+  "REL",
 ] as const;
 export type LinkType = (typeof LINK_TYPES)[number];
 
@@ -105,7 +107,19 @@ export type OpPayload =
         readonly origin: string;
         /** a_i · a_j for ASSOC co-activation. */
         readonly coactivation?: number | undefined;
+        /** Free-text label of a `REL` link, normalized by the writer. */
+        readonly predicate?: string | undefined;
+        readonly episode?: EpisodeInput | undefined;
       };
+    }
+  | { readonly type: "link.remove"; readonly payload: { readonly ids: ReadonlyArray<string> } }
+  | {
+      readonly type: "memory.supersede";
+      readonly payload: { readonly id: string; readonly by: string };
+    }
+  | {
+      readonly type: "entity.place";
+      readonly payload: { readonly positions: ReadonlyArray<EntityPosition> };
     }
   | { readonly type: "forget"; readonly payload: { readonly id: string } };
 
@@ -195,7 +209,7 @@ const insertEpisode = (
   );
 };
 
-const resolveEntity = (db: StorageAdapter, id: string): string => {
+export const resolveEntity = (db: StorageAdapter, id: string): string => {
   let current = id;
   for (let hops = 0; hops < 8; hops += 1) {
     const row = db.prepare("SELECT redirect_to FROM entity WHERE id = ?").get(current);
@@ -262,6 +276,13 @@ const closeMemory = (db: StorageAdapter, id: string, by: string, at: number) => 
   db.prepare(
     "UPDATE memory SET valid_to = ?, superseded_by = ?, state = 'superseded' WHERE id = ? AND id != ?",
   ).run(at, by, id, by);
+};
+
+const applySupersede = (db: StorageAdapter, op: Op, id: string, by: string) => {
+  const winner = db.prepare("SELECT 1 FROM memory WHERE id = ?").get(by);
+  const loser = db.prepare("SELECT state FROM memory WHERE id = ?").get(id);
+  if (winner === undefined || str(loser?.state) !== "active") return;
+  closeMemory(db, id, by, hlcWall(op.hlc));
 };
 
 const applyMemoryAssert = (db: StorageAdapter, op: Op, payload: MemoryAssertPayload) => {
@@ -339,7 +360,9 @@ const applyLinkUpsert = (
   payload: Extract<OpPayload, { type: "link.upsert" }>["payload"],
 ) => {
   const at = hlcWall(op.hlc);
-  const existing = db.prepare("SELECT w_cache FROM link WHERE id = ?").get(payload.id);
+  const existing = db
+    .prepare("SELECT w_cache, stab, last_at FROM link WHERE id = ?")
+    .get(payload.id);
   const current = num(existing?.w_cache) ?? 0;
   const next =
     payload.type === "ASSOC"
@@ -347,7 +370,7 @@ const applyLinkUpsert = (
       : Math.max(current, 1);
   if (existing === undefined) {
     db.prepare(
-      "INSERT INTO link (id, src, dst, type, origin, stab, last_at, w_cache) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+      "INSERT INTO link (id, src, dst, type, origin, stab, last_at, w_cache, predicate) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
     ).run(
       payload.id,
       payload.src,
@@ -357,10 +380,17 @@ const applyLinkUpsert = (
       initialStability(0.5),
       at,
       next,
+      payload.predicate ?? null,
     );
   } else {
-    db.prepare("UPDATE link SET w_cache = ?, last_at = ? WHERE id = ?").run(next, at, payload.id);
+    // Asserting a link again strengthens it the way a repeated statement strengthens a memory.
+    const stability = num(existing.stab) ?? initialStability(0.5);
+    const r = retrievability((at - (num(existing.last_at) ?? at)) / DAY_MS, stability);
+    db.prepare(
+      "UPDATE link SET w_cache = ?, stab = ?, last_at = MAX(IFNULL(last_at, 0), ?) WHERE id = ?",
+    ).run(next, reinforceStability(stability, r, 1), at, payload.id);
   }
+  insertEpisode(db, op, payload.id, "linked", payload.episode);
   if (payload.type !== "ASSOC") return;
   for (const node of [payload.src, payload.dst]) {
     const extra = db
@@ -373,9 +403,11 @@ const applyLinkUpsert = (
   }
 };
 
+/** Forgets a memory, or an entity that only an erased memory named. */
 const applyForget = (db: StorageAdapter, id: string) => {
   db.prepare("DELETE FROM memory WHERE id = ?").run(id);
-  db.prepare("DELETE FROM memory_entity WHERE memory_id = ?").run(id);
+  db.prepare("DELETE FROM entity WHERE id = ?").run(id);
+  db.prepare("DELETE FROM memory_entity WHERE memory_id = ? OR entity_id = ?").run(id, id);
   db.prepare("DELETE FROM link WHERE src = ? OR dst = ?").run(id, id);
   db.prepare("DELETE FROM emb WHERE item_id = ?").run(id);
   db.prepare("UPDATE memory SET superseded_by = NULL WHERE superseded_by = ?").run(id);
@@ -401,6 +433,9 @@ const applyMerge = (db: StorageAdapter, op: Op, from: string, into: string) => {
   db.prepare("UPDATE memory SET subject_id = ? WHERE subject_id = ?").run(into, from);
   db.prepare("UPDATE memory SET object_id = ? WHERE object_id = ?").run(into, from);
   db.prepare("UPDATE entity SET parent_id = ? WHERE parent_id = ?").run(into, from);
+  db.prepare("UPDATE link SET src = ? WHERE src = ?").run(into, from);
+  db.prepare("UPDATE link SET dst = ? WHERE dst = ?").run(into, from);
+  db.prepare("DELETE FROM link WHERE src = dst").run();
   db.prepare(
     "UPDATE entity SET state = 'merged', redirect_to = ?, updated_hlc = ? WHERE id = ?",
   ).run(into, op.hlc, from);
@@ -451,6 +486,20 @@ export const applyOp = (db: StorageAdapter, op: Op) => {
       return applyMerge(db, op, op.payload.from, op.payload.into);
     case "link.upsert":
       return applyLinkUpsert(db, op, op.payload);
+    case "link.remove":
+      for (const id of op.payload.ids) db.prepare("DELETE FROM link WHERE id = ?").run(id);
+      return;
+    case "memory.supersede":
+      return applySupersede(db, op, op.payload.id, op.payload.by);
+    case "entity.place":
+      for (const position of op.payload.positions) {
+        db.prepare("UPDATE entity SET pos_x = ?, pos_y = ? WHERE id = ?").run(
+          position.x,
+          position.y,
+          position.id,
+        );
+      }
+      return;
     case "forget":
       return applyForget(db, op.payload.id);
   }
@@ -489,15 +538,20 @@ export const rowToOp = (row: Record<string, unknown>): Op =>
   }) as Op;
 
 /** Text-bearing ops for an item, rewritten so an erased statement leaves no copy behind. */
+/** Op types whose payload can carry an erased item's words. */
+export const REDACTED_OP_TYPES = ["memory.assert", "reinforce", "entity.upsert"] as const;
+
 export const redactOpsFor = (db: StorageAdapter, id: string) => {
   const rows = db
     .prepare(
-      "SELECT hlc, type, payload FROM op WHERE type IN ('memory.assert', 'reinforce') AND json_extract(payload, '$.id') = ?",
+      `SELECT hlc, type, payload FROM op WHERE type IN (${REDACTED_OP_TYPES.map((type) => `'${type}'`).join(", ")}) AND json_extract(payload, '$.id') = ?`,
     )
     .all(id);
   for (const row of rows) {
     const payload = JSON.parse(String(row.payload)) as Record<string, unknown>;
     if (typeof payload.text === "string") payload.text = ERASED_TEXT;
+    if (typeof payload.name === "string") payload.name = ERASED_TEXT;
+    if (Array.isArray(payload.aliases)) payload.aliases = [];
     if (typeof payload.episode === "object" && payload.episode !== null) {
       payload.episode = { ...(payload.episode as object), quote: undefined };
     }

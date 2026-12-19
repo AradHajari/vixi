@@ -41,6 +41,11 @@ export const CLIENT_GUARDED_RPC_SCOPES = {
   [WS_METHODS.memoryRemember]: AuthSettingsWriteScope,
   [WS_METHODS.memoryCorrect]: AuthSettingsWriteScope,
   [WS_METHODS.memoryAction]: AuthSettingsWriteScope,
+  [WS_METHODS.memoryPlaceEntities]: AuthSettingsWriteScope,
+  [WS_METHODS.memoryConnect]: AuthSettingsWriteScope,
+  [WS_METHODS.memorySyncNow]: AuthSettingsWriteScope,
+  [WS_METHODS.memoryConsolidate]: AuthSettingsWriteScope,
+  [WS_METHODS.memoryUndoCapture]: AuthSettingsWriteScope,
   // Stopping a server signals its processes, as closing a terminal does.
   [WS_METHODS.previewStopLocalServer]: AuthTerminalOperateScope,
   [WS_METHODS.serverRunStorageCleanup]: AuthSettingsWriteScope,

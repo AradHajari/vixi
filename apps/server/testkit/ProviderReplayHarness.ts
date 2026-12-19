@@ -37,6 +37,7 @@ import * as ProviderInstanceRegistry from "../src/provider/ProviderInstanceRegis
 import * as ServerSettings from "../src/serverSettings.ts";
 import * as SourceControlProviderRegistry from "../src/sourceControl/SourceControlProviderRegistry.ts";
 import * as TextGeneration from "../src/textGeneration/TextGeneration.ts";
+import * as MemoryService from "@vixi/memory/effect";
 import * as VcsDriverRegistry from "../src/vcs/VcsDriverRegistry.ts";
 import * as VcsProcess from "../src/vcs/VcsProcess.ts";
 import {
@@ -220,6 +221,8 @@ export interface ProviderReplayLayerOptions {
   >;
   /** Answers title generation; a test that queues one and leaves this out fails loudly. */
   readonly textGeneration?: Partial<TextGeneration.TextGeneration["Service"]>;
+  /** A memory store for turn context; without one, turns start with no memory. */
+  readonly memory?: Layer.Layer<MemoryService.MemoryService>;
   /**
    * Provides `ProviderContinuationRequests` in place of the live queue, such as to record what the
    * orchestrator offers. It is a reference, so the layer's type cannot name it.
@@ -453,6 +456,7 @@ export function layerWithRegistry<Error>(
         McpSessionRegistryTestkit.layer,
         layerServerSettings,
         layerServerConfig,
+        options.memory ?? Layer.empty,
       ),
     ),
     Layer.provide(options.databaseLayer ?? SqlitePersistence.layerMemory),

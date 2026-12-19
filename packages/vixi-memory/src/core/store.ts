@@ -1,3 +1,15 @@
+import { isFirstPerson, spotEntities } from "./entities.ts";
+import {
+  planArchive,
+  planAssocPrune,
+  planContradictions,
+  planDistillation,
+  planEntityMerges,
+  type ConsolidationPlan,
+  type ConsolidationReport,
+} from "./consolidate.ts";
+import { quantize, toBlob } from "./embed.ts";
+import type { EntityPosition, GraphLink, GraphSnapshot, MemoryActivityEntry } from "./graph.ts";
 import { encodeHlc, hlcWall, parseHlc, receiveHlc, tickHlc, type HlcState } from "./hlc.ts";
 import { randomDeviceId, ulid } from "./ids.ts";
 import {
@@ -7,6 +19,7 @@ import {
   normName,
   redactOpsFor,
   refold,
+  resolveEntity,
   rowToOp,
   seedStatic,
   type EpisodeInput,
@@ -26,7 +39,7 @@ import {
 } from "./plasticity.ts";
 import { buildPrimer, type Primer } from "./primer.ts";
 import { recall, type RecallResult } from "./retrieval.ts";
-import { SCHEMA_SQL, SCHEMA_VERSION, SEED_SLOTS, SELF_ENTITY_ID } from "./schema.ts";
+import { SCHEMA_SQL, SCHEMA_VERSION, SEED_SLOTS, SELF_ENTITY_ID, migrateSchema } from "./schema.ts";
 import {
   PERSONAL_SCOPE,
   resolveScope,
@@ -36,6 +49,7 @@ import {
   type ScopeContext,
 } from "./scope.ts";
 import { containsSecret } from "./scrub.ts";
+import { activityLog, graphSnapshot, loadLink } from "./snapshot.ts";
 import { num, str, transaction, type StorageAdapter } from "./storage.ts";
 import {
   MEMORY_COLUMNS,
@@ -50,6 +64,12 @@ import {
 } from "./views.ts";
 
 export const MAX_MEMORY_TEXT = 300;
+export const MAX_PREDICATE_LENGTH = 40;
+/** Hebbian pairs grow quadratically, so only the first few memories used together associate. */
+export const HEBBIAN_MAX_IDS = 8;
+const CONSOLIDATE_LEASE_KEY = "consolidate_lease";
+const CONSOLIDATE_LEASE_MS = 5 * 60_000;
+export const PRIMER_STAGED_KEY = "primer_staged";
 /** Trigram Jaccard at which a new statement counts as one already known (FTS-only novelty gate). */
 const NOVELTY_JACCARD = 0.8;
 
@@ -87,7 +107,7 @@ export interface RememberResult {
 }
 
 export class MemoryInputError extends Error {
-  readonly reason: "too_long" | "empty" | "secret" | "not_found" | "ambiguous";
+  readonly reason: "too_long" | "empty" | "secret" | "not_found" | "ambiguous" | "invalid";
   constructor(reason: MemoryInputError["reason"], message: string) {
     super(message);
     this.reason = reason;
@@ -139,6 +159,9 @@ export interface RecallRequest {
   readonly aroundEntityId?: string | undefined;
   readonly exclude?: ReadonlySet<string> | undefined;
   readonly whyNot?: string | undefined;
+  /** Query embedding from the same model as the stored vectors; adds a vector seed list. */
+  readonly queryVector?: Float32Array | undefined;
+  readonly embModel?: string | undefined;
 }
 
 export interface MemoryStats {
@@ -202,6 +225,7 @@ export class MemoryStore {
     const db = options.storage;
     db.exec(SCHEMA_SQL);
     const deviceId = transaction(db, () => {
+      migrateSchema(db);
       seedStatic(db);
       const stored = str(
         db.prepare("SELECT value FROM kv_meta WHERE key = 'device_id'").get()?.value,
@@ -210,9 +234,9 @@ export class MemoryStore {
       db.prepare(
         "INSERT INTO kv_meta (key, value) VALUES ('device_id', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
       ).run(id);
-      db.prepare("INSERT OR IGNORE INTO kv_meta (key, value) VALUES ('schema_version', ?)").run(
-        String(SCHEMA_VERSION),
-      );
+      db.prepare(
+        "INSERT INTO kv_meta (key, value) VALUES ('schema_version', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+      ).run(String(SCHEMA_VERSION));
       return id;
     });
     return new MemoryStore(db, deviceId, options.clock ?? Date.now);
@@ -245,10 +269,18 @@ export class MemoryStore {
     return { wall: parsed.wall, counter: parsed.counter };
   }
 
-  /** Appends local ops and applies them. HLC and seq advance inside the same transaction. */
   #emit(payloads: ReadonlyArray<OpPayload>): ReadonlyArray<Op> {
-    if (payloads.length === 0) return [];
+    return payloads.length === 0 ? [] : this.#emitIn(() => payloads);
+  }
+
+  /**
+   * Appends local ops and applies them. `build` runs inside the write transaction, so decisions
+   * that read the tables (coalescing, consolidation plans) hold against other processes too.
+   */
+  #emitIn(build: () => ReadonlyArray<OpPayload>): ReadonlyArray<Op> {
     return transaction(this.db, () => {
+      const payloads = build();
+      if (payloads.length === 0) return [];
       let state = this.#hlcState();
       let seq = Number(this.#meta("seq") ?? "0");
       const ops: Array<Op> = [];
@@ -302,6 +334,7 @@ export class MemoryStore {
         if (Number(result.changes) > 0) added.push(op);
       }
       if (added.length === 0) return { added: 0, refolded: false };
+      this.#redactErased(added);
       added.sort((a, b) => (a.hlc < b.hlc ? -1 : a.hlc > b.hlc ? 1 : 0));
       let state = this.#hlcState();
       for (const op of added) {
@@ -320,6 +353,57 @@ export class MemoryStore {
       if (applied < newest) this.#setMeta("applied_hlc", newest);
       return { added: added.length, refolded };
     });
+  }
+
+  /** A remote erase scrubs this device's copies too, whichever op arrived first. */
+  #redactErased(added: ReadonlyArray<Op>) {
+    const forgotten = this.db.prepare(
+      "SELECT 1 FROM op WHERE type = 'forget' AND json_extract(payload, '$.id') = ? LIMIT 1",
+    );
+    const ids = new Set<string>();
+    for (const op of added) {
+      if (op.type === "forget") ids.add(op.payload.id);
+      else if (
+        (op.type === "memory.assert" || op.type === "reinforce" || op.type === "entity.upsert") &&
+        forgotten.get(op.payload.id) !== undefined
+      ) {
+        ids.add(op.payload.id);
+      }
+    }
+    for (const id of ids) redactOpsFor(this.db, id);
+  }
+
+  /** Increments whenever another connection (process) commits to the database file. */
+  dataVersion(): number {
+    return num(this.db.prepare("PRAGMA data_version").get()?.data_version) ?? 0;
+  }
+
+  /** Highest seq (and its HLC) held for every device, for sync. */
+  deviceHeads(): ReadonlyArray<{
+    readonly deviceId: string;
+    readonly seq: number;
+    readonly hlc: string;
+  }> {
+    return this.db
+      .prepare(
+        "SELECT device_id, MAX(seq) AS seq, hlc FROM op GROUP BY device_id ORDER BY device_id",
+      )
+      .all()
+      .map((row) => ({
+        deviceId: String(row.device_id),
+        seq: num(row.seq) ?? 0,
+        hlc: String(row.hlc),
+      }));
+  }
+
+  /** One device's ops after `afterSeq`, in seq order. Seq is the authoring device's, kept on ingest. */
+  opsByDevice(deviceId: string, afterSeq: number, limit = 10_000): ReadonlyArray<Op> {
+    return this.db
+      .prepare(
+        "SELECT hlc, device_id, seq, type, payload FROM op WHERE device_id = ? AND seq > ? ORDER BY seq LIMIT ?",
+      )
+      .all(deviceId, afterSeq, Math.max(0, Math.floor(limit)))
+      .map(rowToOp);
   }
 
   /** Recomputes every derived table from the op log. */
@@ -513,7 +597,11 @@ export class MemoryStore {
       (input.subject !== undefined && input.predicate !== undefined && input.object !== undefined
         ? "relation"
         : inferKind(text));
-    const scope = resolveScope(input.scope, chain, kind === "preference" ? "personal" : "repo");
+    const scope = resolveScope(
+      input.scope,
+      chain,
+      kind === "preference" || isFirstPerson(text) ? "personal" : "repo",
+    );
     const quality = this.#quality(input.origin);
     const episode = this.#episode(provenance, text);
 
@@ -533,18 +621,26 @@ export class MemoryStore {
     }
 
     const ops: Array<OpPayload> = [];
+    // Entities created in this batch are not in the table yet, so later names must find them here.
+    const created = new Map<string, string>();
     const entity = (name: string, etype: string) => {
+      const pending = created.get(normName(name));
+      if (pending !== undefined) return pending;
       const found = this.#entityOps(
         name,
         etype,
         scope.startsWith("repo:") ? scope : PERSONAL_SCOPE,
       );
       ops.push(...found.ops);
+      created.set(normName(name), found.id);
       return found.id;
     };
     const about = new Set<string>();
-    for (const name of input.about ?? []) {
-      if (name.trim() !== "") about.add(entity(name, "topic"));
+    const named =
+      input.about?.map((name) => ({ name, etype: "topic" as const })) ??
+      (kind === "relation" ? [] : spotEntities(text));
+    for (const { name, etype } of named) {
+      if (name.trim() !== "") about.add(entity(name, etype));
     }
     const repoEntity = scope === chain.repo ? this.#repoEntityOps(chain) : undefined;
     if (repoEntity !== undefined) {
@@ -737,8 +833,27 @@ export class MemoryStore {
   /** Deletes the memory and scrubs its text from this device's op log. */
   erase(id: string) {
     this.#requireMemory(id);
-    transaction(this.db, () => redactOpsFor(this.db, id));
-    this.#emit([{ type: "forget", payload: { id } }]);
+    const orphans = this.#entitiesOnlyNamedBy(id);
+    transaction(this.db, () => {
+      for (const item of [id, ...orphans]) redactOpsFor(this.db, item);
+    });
+    this.#emit(
+      [...orphans, id].map((item) => ({ type: "forget" as const, payload: { id: item } })),
+    );
+  }
+
+  /** Entities whose name came from this memory alone; erasing it must not leave them behind. */
+  #entitiesOnlyNamedBy(id: string): ReadonlyArray<string> {
+    return this.db
+      .prepare(
+        `SELECT DISTINCT e.id FROM memory_entity me JOIN entity e ON e.id = me.entity_id
+         WHERE me.memory_id = ? AND e.id != ? AND e.etype != 'repo' AND e.pinned = 0
+           AND NOT EXISTS (SELECT 1 FROM memory_entity o WHERE o.entity_id = e.id AND o.memory_id != ?)
+           AND NOT EXISTS (SELECT 1 FROM memory m WHERE m.id != ? AND (m.subject_id = e.id OR m.object_id = e.id))
+           AND NOT EXISTS (SELECT 1 FROM link l WHERE l.type = 'REL' AND (l.src = e.id OR l.dst = e.id))`,
+      )
+      .all(id, SELF_ENTITY_ID, id, id)
+      .map((row) => String(row.id));
   }
 
   list(filter: ListFilter = {}): {
@@ -893,6 +1008,11 @@ export class MemoryStore {
       aroundEntityId: request.aroundEntityId,
       exclude: request.exclude,
       whyNot: request.whyNot,
+      queryVector:
+        request.queryVector === undefined || request.embModel === undefined
+          ? undefined
+          : quantize(request.queryVector),
+      embModel: request.embModel,
     });
   }
 
@@ -948,11 +1068,251 @@ export class MemoryStore {
     };
   }
 
+  graph(): GraphSnapshot {
+    return graphSnapshot(this.db, this.now(), this.opCount());
+  }
+
+  activity(limit: number, beforeHlc?: string): ReadonlyArray<MemoryActivityEntry> {
+    return activityLog(this.db, limit, beforeHlc);
+  }
+
+  /** Persists map layout positions as one `entity.place` op. */
+  placeEntities(positions: ReadonlyArray<EntityPosition>): void {
+    const latest = new Map<string, EntityPosition>();
+    for (const position of positions) {
+      if (position.id === "" || !Number.isFinite(position.x) || !Number.isFinite(position.y)) {
+        continue;
+      }
+      latest.set(position.id, {
+        id: position.id,
+        x: Math.round(position.x * 100) / 100,
+        y: Math.round(position.y * 100) / 100,
+      });
+    }
+    if (latest.size === 0) return;
+    this.#emit([{ type: "entity.place", payload: { positions: [...latest.values()] } }]);
+  }
+
+  #requireEntity(id: string): string {
+    const resolved = resolveEntity(this.db, id);
+    const row = this.db
+      .prepare("SELECT 1 FROM entity WHERE id = ? AND state = 'active'")
+      .get(resolved);
+    if (row === undefined) throw new MemoryInputError("not_found", `No entity ${id}.`);
+    return resolved;
+  }
+
+  /** A `REL` link between two entities. Connecting the same pair and predicate again strengthens it. */
+  connect(
+    input: { readonly from: string; readonly to: string; readonly predicate: string },
+    provenance?: Provenance,
+  ): GraphLink {
+    const predicate = normalizePredicate(input.predicate);
+    if (predicate === "") throw new MemoryInputError("empty", "A link needs a predicate.");
+    if (containsSecret(predicate)) {
+      throw new MemoryInputError(
+        "secret",
+        "That looks like a credential. Memory never stores secrets.",
+      );
+    }
+    const from = this.#requireEntity(input.from);
+    const to = this.#requireEntity(input.to);
+    if (from === to) throw new MemoryInputError("invalid", "A link needs two different entities.");
+    const id = `rel:${from}|${to}|${predicate}`;
+    this.#emit([
+      {
+        type: "link.upsert",
+        payload: {
+          id,
+          src: from,
+          dst: to,
+          type: "REL",
+          origin: provenance?.sourceKind === "mcp" ? "agent" : "user",
+          predicate,
+          episode: this.#episode(provenance),
+        },
+      },
+    ]);
+    return loadLink(this.db, id)!;
+  }
+
+  /** Removes a link (the way back from `connect`). */
+  disconnect(id: string): void {
+    if (loadLink(this.db, id) === undefined) {
+      throw new MemoryInputError("not_found", `No link ${id}.`);
+    }
+    this.#emit([{ type: "link.remove", payload: { ids: [id] } }]);
+  }
+
+  /**
+   * Recall strengthening for items an agent actually used: a light reinforcement at most once per
+   * item per device per UTC day, and Hebbian `ASSOC` links between memories used together (also
+   * once per pair per day). The fold keeps every node's ASSOC fan-out within HEBBIAN_FAN_OUT.
+   */
+  markUsed(ids: ReadonlyArray<string>): {
+    readonly reinforced: number;
+    readonly associated: number;
+  } {
+    const unique = [...new Set(ids)].sort();
+    let reinforced = 0;
+    let associated = 0;
+    this.#emitIn(() => {
+      const dayStart = encodeHlc(
+        { wall: Math.floor(this.now() / DAY_MS) * DAY_MS, counter: 0 },
+        "",
+      );
+      const recalledToday = this.db.prepare(
+        `SELECT 1 FROM op WHERE hlc >= ? AND device_id = ? AND type = 'reinforce'
+           AND json_extract(payload, '$.id') = ? AND json_extract(payload, '$.q') = ? LIMIT 1`,
+      );
+      const linkedToday = this.db.prepare(
+        `SELECT 1 FROM op WHERE hlc >= ? AND device_id = ? AND type = 'link.upsert'
+           AND json_extract(payload, '$.id') = ? LIMIT 1`,
+      );
+      const payloads: Array<OpPayload> = [];
+      const memories: Array<string> = [];
+      for (const id of unique) {
+        const memory = str(this.db.prepare("SELECT state FROM memory WHERE id = ?").get(id)?.state);
+        const entity =
+          memory === null &&
+          this.db.prepare("SELECT 1 FROM entity WHERE id = ? AND state = 'active'").get(id) !==
+            undefined;
+        if (memory !== "active" && !entity) continue;
+        if (memory === "active") memories.push(id);
+        if (recalledToday.get(dayStart, this.deviceId, id, QUALITY.recalledUsed) !== undefined) {
+          continue;
+        }
+        payloads.push({ type: "reinforce", payload: { id, q: QUALITY.recalledUsed } });
+        reinforced += 1;
+      }
+      const together = memories.slice(0, HEBBIAN_MAX_IDS);
+      for (let i = 0; i < together.length; i += 1) {
+        for (let j = i + 1; j < together.length; j += 1) {
+          const [src, dst] = [together[i]!, together[j]!];
+          const id = `assoc:${src}|${dst}`;
+          if (linkedToday.get(dayStart, this.deviceId, id) !== undefined) continue;
+          payloads.push({
+            type: "link.upsert",
+            payload: { id, src, dst, type: "ASSOC", origin: "recall", coactivation: 1 },
+          });
+          associated += 1;
+        }
+      }
+      return payloads;
+    });
+    return { reinforced, associated };
+  }
+
+  #runPlan(plan: () => ConsolidationPlan): number {
+    let count = 0;
+    this.#emitIn(() => {
+      const planned = plan();
+      count = planned.count;
+      return planned.ops;
+    });
+    return count;
+  }
+
+  /**
+   * The "sleep" pass: merge duplicate entities, settle contradictions, distill episodes, archive
+   * dormant memories, prune ASSOC fan-out, then restage the primer. Returns null while another
+   * owner holds an unexpired lease.
+   */
+  consolidate(
+    options: { readonly owner?: string | undefined; readonly leaseMs?: number | undefined } = {},
+  ): ConsolidationReport | null {
+    const owner = options.owner ?? `${this.deviceId}:${process.pid}`;
+    const leaseMs = options.leaseMs ?? CONSOLIDATE_LEASE_MS;
+    const acquired = transaction(this.db, () => {
+      const held = this.#meta(CONSOLIDATE_LEASE_KEY);
+      if (held !== null) {
+        const split = held.lastIndexOf("|");
+        const holder = held.slice(0, split);
+        const expiresAt = Number(held.slice(split + 1));
+        if (holder !== owner && expiresAt > this.now()) return false;
+      }
+      this.#setMeta(CONSOLIDATE_LEASE_KEY, `${owner}|${this.now() + leaseMs}`);
+      return true;
+    });
+    if (!acquired) return null;
+    try {
+      const merged = this.#runPlan(() => planEntityMerges(this.db));
+      const contradictions = this.#runPlan(() => planContradictions(this.db));
+      const distilled = this.#runPlan(() =>
+        planDistillation(this.db, this.now(), () => ulid(this.now())),
+      );
+      const archived = this.#runPlan(() => planArchive(this.db, this.now()));
+      const assocPruned = this.#runPlan(() => planAssocPrune(this.db));
+      const primer = buildPrimer(this.db, scopeChain({}), this.now());
+      transaction(this.db, () =>
+        this.#setMeta(PRIMER_STAGED_KEY, JSON.stringify({ ...primer, builtAt: this.now() })),
+      );
+      return { merged, contradictions, distilled, archived, assocPruned, primerRebuilt: true };
+    } finally {
+      transaction(this.db, () => {
+        if (this.#meta(CONSOLIDATE_LEASE_KEY)?.startsWith(`${owner}|`) === true) {
+          this.db.prepare("DELETE FROM kv_meta WHERE key = ?").run(CONSOLIDATE_LEASE_KEY);
+        }
+      });
+    }
+  }
+
+  /** The personal primer staged by the last consolidation, if any. */
+  stagedPrimer(): Primer | null {
+    const raw = this.#meta(PRIMER_STAGED_KEY);
+    if (raw === null) return null;
+    try {
+      const { text, ids, rev, tokens } = JSON.parse(raw) as Primer;
+      return { text, ids, rev, tokens };
+    } catch {
+      return null;
+    }
+  }
+
+  /** Active memories with no vector from `model` yet. */
+  missingEmbeddings(
+    model: string,
+    limit: number,
+  ): ReadonlyArray<{ readonly id: string; readonly text: string }> {
+    return this.db
+      .prepare(
+        `SELECT m.id, m.text FROM memory m LEFT JOIN emb e ON e.item_id = m.id AND e.model = ?
+         WHERE m.state = 'active' AND e.item_id IS NULL ORDER BY m.id LIMIT ?`,
+      )
+      .all(model, Math.max(0, Math.floor(limit)))
+      .map((row) => ({ id: String(row.id), text: String(row.text) }));
+  }
+
+  /** Stores int8-quantized vectors. A local cache: not in the op log, rebuilt per device. */
+  putEmbeddings(
+    model: string,
+    rows: ReadonlyArray<{ readonly id: string; readonly vector: Float32Array }>,
+  ): void {
+    if (rows.length === 0) return;
+    transaction(this.db, () => {
+      const exists = this.db.prepare("SELECT 1 FROM memory WHERE id = ?");
+      const upsert = this.db.prepare(
+        "INSERT OR REPLACE INTO emb (item_id, model, dim, scale, vec) VALUES (?, ?, ?, ?, ?)",
+      );
+      const mark = this.db.prepare("UPDATE memory SET emb_model = ? WHERE id = ?");
+      for (const row of rows) {
+        if (exists.get(row.id) === undefined) continue;
+        const quantized = quantize(row.vector);
+        upsert.run(row.id, model, row.vector.length, quantized.scale, toBlob(quantized));
+        mark.run(model, row.id);
+      }
+    });
+  }
+
   /** Scope factor of an item for a context; exposed for callers that filter their own lists. */
   visibleFrom(memory: Pick<MemoryView, "scope">, context: ScopeContext): boolean {
     return scopeFactor(memory.scope, scopeChain(context)) > 0;
   }
 }
+
+/** Trimmed, lowercased, single-spaced, at most MAX_PREDICATE_LENGTH characters. */
+export const normalizePredicate = (predicate: string): string =>
+  predicate.replace(/\s+/g, " ").trim().toLowerCase().slice(0, MAX_PREDICATE_LENGTH).trim();
 
 export const isMemoryKind = (value: string): value is MemoryKind =>
   (MEMORY_KINDS as ReadonlyArray<string>).includes(value);
@@ -976,7 +1336,13 @@ const describeOp = (op: Op): string => {
     case "merge":
       return "Merged";
     case "link.upsert":
-      return `Linked ${op.payload.type}`;
+      return `Linked ${op.payload.predicate ?? op.payload.type}`;
+    case "link.remove":
+      return "Unlinked";
+    case "memory.supersede":
+      return "Superseded";
+    case "entity.place":
+      return "Placed";
     case "entity.upsert":
       return "Entity updated";
   }

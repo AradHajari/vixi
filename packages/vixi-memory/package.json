@@ -2,7 +2,7 @@
   "name": "@vixi/memory",
   "version": "0.1.0",
   "private": true,
-  "description": "Local-first weighted graph memory for coding agents: op-log, plasticity, scoped hybrid recall. Works as a Vixi extension.",
+  "description": "Personal, local-first weighted graph memory shared by every coding agent: op-log, plasticity, scoped hybrid recall, encrypted sync.",
   "license": "MIT",
   "type": "module",
   "exports": {
@@ -14,19 +14,72 @@
       "types": "./src/core/adapters/nodeSqlite.ts",
       "import": "./src/core/adapters/nodeSqlite.ts"
     },
+    "./paths": {
+      "types": "./src/core/paths.ts",
+      "import": "./src/core/paths.ts"
+    },
     "./effect": {
       "types": "./src/effect/MemoryService.ts",
       "import": "./src/effect/MemoryService.ts"
-    }
+    },
+    "./sync": {
+      "types": "./src/sync/index.ts",
+      "import": "./src/sync/index.ts"
+    },
+    "./embed-onnx": {
+      "types": "./src/embed-onnx/index.ts",
+      "import": "./src/embed-onnx/index.ts"
+    },
+    "./importers": {
+      "types": "./src/importers/index.ts",
+      "import": "./src/importers/index.ts"
+    },
+    "./ui": {
+      "types": "./src/ui/index.ts",
+      "import": "./src/ui/index.ts"
+    },
+    "./styles.css": "./src/ui/styles.css"
   },
   "scripts": {
+    "build": "node scripts/build.mjs",
     "test": "vp test run --config ../../vite.config.ts --dir . --passWithNoTests"
   },
   "dependencies": {
-    "effect": "catalog:"
+    "@noble/ciphers": "2.5.0",
+    "@sigma/edge-curve": "3.1.0",
+    "@sigma/node-border": "3.0.0",
+    "effect": "catalog:",
+    "flatbush": "4.10.0",
+    "graphology": "0.26.0",
+    "graphology-layout-forceatlas2": "0.10.1",
+    "gt-i18n": "12.0.0-samsara.21",
+    "sigma": "3.0.3"
   },
   "devDependencies": {
     "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "esbuild": "0.28.2",
+    "graphology-types": "0.24.8",
+    "onnxruntime-node": "1.31.1",
+    "react": "catalog:",
+    "react-dom": "catalog:",
     "vite-plus": "catalog:"
+  },
+  "peerDependencies": {
+    "onnxruntime-node": "1.31.1",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "peerDependenciesMeta": {
+    "onnxruntime-node": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
   }
 }

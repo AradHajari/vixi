@@ -1,4 +1,7 @@
+export * from "./capture.ts";
+export * from "./consolidate.ts";
 export * from "./embed.ts";
+export * from "./entities.ts";
 export * from "./hlc.ts";
 export * from "./ids.ts";
 export * from "./ops.ts";
@@ -9,6 +12,9 @@ export * from "./schema.ts";
 export * from "./scope.ts";
 export * from "./scrub.ts";
 export * from "./session.ts";
+export * from "./snapshot.ts";
 export * from "./storage.ts";
 export * from "./store.ts";
 export * from "./views.ts";
+export * from "./graph.ts";
+export * from "./paths.ts";

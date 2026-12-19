@@ -22,6 +22,13 @@ import {
 
 export const TranscriptionPostProcessingOutput = Schema.Struct({ transcription: Schema.String });
 
+export const MemoryCaptureOutput = Schema.Struct({
+  memories: Schema.Array(Schema.Struct({ statement: Schema.String, kind: Schema.String })),
+});
+
+const MEMORY_CAPTURE_JSON_REPLY_INSTRUCTION =
+  'Return only a JSON object of the form {"memories":[{"statement":"...","kind":"..."}]}, with an empty array when nothing is worth remembering. Do not include Markdown fences or commentary.';
+
 // Only for runners that decode JSON from plain text: with an enforced schema, also asking for
 // a JSON object makes some models put a JSON string inside the "transcription" field.
 const TRANSCRIPTION_JSON_REPLY_INSTRUCTION =
@@ -232,6 +239,20 @@ export function fromRunner(
       });
     });
 
+  const generateMemoryCapture: ProviderTextGeneration["generateMemoryCapture"] = Effect.fn(
+    `${name}.generateMemoryCapture`,
+  )(function* (input) {
+    return yield* run({
+      operation: "generateMemoryCapture",
+      cwd: input.cwd,
+      prompt: options?.enforcesOutputSchema
+        ? input.prompt
+        : `${input.prompt}\n\n${MEMORY_CAPTURE_JSON_REPLY_INSTRUCTION}`,
+      outputSchema: MemoryCaptureOutput,
+      modelSelection: input.modelSelection,
+    });
+  });
+
   const generateReviewGuide: ProviderTextGeneration["generateReviewGuide"] = Effect.fn(
     `${name}.generateReviewGuide`,
   )(function* (input) {
@@ -251,5 +272,6 @@ export function fromRunner(
     generateThreadTitle,
     generateReviewGuide,
     generateTranscriptionPostProcessing,
+    generateMemoryCapture,
   } satisfies ProviderTextGeneration;
 }

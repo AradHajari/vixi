@@ -121,10 +121,25 @@ export interface TranscriptionPostProcessingResult {
   transcription: string;
 }
 
+export interface MemoryCaptureInput {
+  cwd: string;
+  prompt: string;
+  modelSelection: ModelSelection;
+}
+
+export interface MemoryCaptureResult {
+  memories: ReadonlyArray<{ readonly statement: string; readonly kind: string }>;
+}
+
 export interface ProviderTextGeneration {
   readonly generateTranscriptionPostProcessing: (
     input: TranscriptionPostProcessingInput,
   ) => Effect.Effect<TranscriptionPostProcessingResult, TextGenerationError>;
+
+  /** Durable personal facts a user stated in a turn, for passive memory capture. */
+  readonly generateMemoryCapture: (
+    input: MemoryCaptureInput,
+  ) => Effect.Effect<MemoryCaptureResult, TextGenerationError>;
 
   readonly generateCommitMessage: (
     input: CommitMessageGenerationInput,

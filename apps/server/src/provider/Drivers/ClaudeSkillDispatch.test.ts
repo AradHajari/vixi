@@ -37,6 +37,14 @@ describe("planClaudeSkillDispatch", () => {
     });
   });
 
+  it("leaves mentions in trailing recalled memory as plain text", () => {
+    const user = "$review the diff";
+    const prompt = `${user}\n\n<memory_context>\nUser runs $implement after review\n</memory_context>`;
+    expect(planClaudeSkillDispatch(prompt, SKILLS, 0, user.length)?.commandText).toBe(
+      `/review${prompt.slice("$review".length)}`,
+    );
+  });
+
   it("separates punctuation typed after the last mention from the command name", () => {
     expect(planClaudeSkillDispatch("ok, run $review, then stop.", SKILLS)).toEqual({
       leadingText: "ok, run /review, then stop.",

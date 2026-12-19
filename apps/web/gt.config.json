@@ -5,7 +5,8 @@
     "src/**/*.{ts,tsx}",
     "../../packages/client-runtime/src/**/*.{ts,tsx}",
     "../../packages/shared/src/**/*.{ts,tsx}",
-    "!../../packages/{client-runtime,shared}/src/**/*.test.{ts,tsx}",
+    "../../packages/vixi-memory/src/ui/**/*.{ts,tsx}",
+    "!../../packages/{client-runtime,shared,vixi-memory}/src/**/*.test.{ts,tsx}",
     "!**/*.test.{ts,tsx}"
   ],
   "files": {

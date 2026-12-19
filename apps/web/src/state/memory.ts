@@ -17,28 +17,52 @@ const revision = createEnvironmentRpcSubscriptionAtomFamily(connectionAtomRuntim
   idleTtlMs: 30_000,
 });
 
-// Agents write memories mid-turn, so every open view refetches when the store's revision moves.
-const refreshOnRevision = ({ environmentId }: { readonly environmentId: EnvironmentId }) =>
-  revision({ environmentId, input: {} });
+const captures = createEnvironmentRpcSubscriptionAtomFamily(connectionAtomRuntime, {
+  label: "environment-data:memory:captures",
+  tag: WS_METHODS.subscribeMemoryCaptures,
+  idleTtlMs: 30_000,
+});
 
+/**
+ * The shared Memory UI fetches imperatively through its `MemoryClient`, so reads are commands
+ * too (as `threadTitlesRead` is); the revision subscription tells it when to refetch.
+ */
 export const memoryEnvironment = {
-  list: createEnvironmentRpcQueryAtomFamily(connectionAtomRuntime, {
+  revision,
+  captures,
+  syncStatus: createEnvironmentRpcQueryAtomFamily(connectionAtomRuntime, {
+    label: "environment-data:memory:sync-status",
+    tag: WS_METHODS.memorySyncStatus,
+    staleTimeMs: 0,
+    refreshTrigger: ({ environmentId }) => revision({ environmentId, input: {} }),
+  }),
+  list: createEnvironmentRpcCommand(connectionAtomRuntime, {
     label: "environment-data:memory:list",
     tag: WS_METHODS.memoryList,
-    staleTimeMs: 0,
-    refreshTrigger: refreshOnRevision,
   }),
-  get: createEnvironmentRpcQueryAtomFamily(connectionAtomRuntime, {
+  get: createEnvironmentRpcCommand(connectionAtomRuntime, {
     label: "environment-data:memory:get",
     tag: WS_METHODS.memoryGet,
-    staleTimeMs: 0,
-    refreshTrigger: refreshOnRevision,
   }),
-  primer: createEnvironmentRpcQueryAtomFamily(connectionAtomRuntime, {
+  graph: createEnvironmentRpcCommand(connectionAtomRuntime, {
+    label: "environment-data:memory:graph",
+    tag: WS_METHODS.memoryGraph,
+  }),
+  explain: createEnvironmentRpcCommand(connectionAtomRuntime, {
+    label: "environment-data:memory:explain",
+    tag: WS_METHODS.memoryExplain,
+  }),
+  primer: createEnvironmentRpcCommand(connectionAtomRuntime, {
     label: "environment-data:memory:primer",
     tag: WS_METHODS.memoryPrimer,
-    staleTimeMs: 0,
-    refreshTrigger: refreshOnRevision,
+  }),
+  activity: createEnvironmentRpcCommand(connectionAtomRuntime, {
+    label: "environment-data:memory:activity",
+    tag: WS_METHODS.memoryActivity,
+  }),
+  readSyncStatus: createEnvironmentRpcCommand(connectionAtomRuntime, {
+    label: "environment-data:memory:read-sync-status",
+    tag: WS_METHODS.memorySyncStatus,
   }),
   remember: createEnvironmentRpcCommand(connectionAtomRuntime, {
     label: "environment-data:memory:remember",
@@ -51,6 +75,22 @@ export const memoryEnvironment = {
   action: createEnvironmentRpcCommand(connectionAtomRuntime, {
     label: "environment-data:memory:action",
     tag: WS_METHODS.memoryAction,
+  }),
+  placeEntities: createEnvironmentRpcCommand(connectionAtomRuntime, {
+    label: "environment-data:memory:place-entities",
+    tag: WS_METHODS.memoryPlaceEntities,
+  }),
+  connect: createEnvironmentRpcCommand(connectionAtomRuntime, {
+    label: "environment-data:memory:connect",
+    tag: WS_METHODS.memoryConnect,
+  }),
+  syncNow: createEnvironmentRpcCommand(connectionAtomRuntime, {
+    label: "environment-data:memory:sync-now",
+    tag: WS_METHODS.memorySyncNow,
+  }),
+  undoCapture: createEnvironmentRpcCommand(connectionAtomRuntime, {
+    label: "environment-data:memory:undo-capture",
+    tag: WS_METHODS.memoryUndoCapture,
   }),
 };
 
