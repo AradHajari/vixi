@@ -86,6 +86,7 @@ export interface CallToolOptions {
   readonly threadId: string;
   readonly computerId?: string | undefined;
   readonly label?: string | undefined;
+  readonly autoApprove?: boolean | undefined;
 }
 
 export class ComputerService extends Context.Service<
@@ -377,6 +378,7 @@ export const make = Effect.fn("ComputerService.make")(function* (settingsPath: s
             caller: {
               threadId: options.threadId,
               ...(options.label === undefined ? {} : { label: options.label }),
+              ...(options.autoApprove === undefined ? {} : { autoApprove: options.autoApprove }),
             },
           },
         }).pipe(Effect.map((result) => result as ToolOutcome))

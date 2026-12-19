@@ -10,7 +10,7 @@ const USAGE = `vixi-computer <command>
   mcp            stdio MCP server (starts the daemon when needed)
   serve          run the daemon
   install        show MCP setup for T3 Code, Claude Code and Codex (--write to edit settings.json)
-  fetch-driver   download and verify cua-driver ${CUA_DRIVER_VERSION}
+  fetch-driver   download and verify the Vixi Computer Use driver (${CUA_DRIVER_VERSION})
   status         driver and permission health`;
 
 async function main(command: string | undefined, args: ReadonlyArray<string>): Promise<void> {
@@ -24,7 +24,9 @@ async function main(command: string | undefined, args: ReadonlyArray<string>): P
       process.stdout.write(`${install({ write: args.includes("--write") })}\n`);
       return;
     case "fetch-driver":
-      process.stdout.write(`cua-driver ${CUA_DRIVER_VERSION} in ${await fetchDriver()}\n`);
+      process.stdout.write(
+        `Vixi Computer Use driver ${CUA_DRIVER_VERSION} in ${await fetchDriver()}\n`,
+      );
       return;
     case "status": {
       const daemon = await connectDaemon();

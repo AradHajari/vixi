@@ -11,6 +11,7 @@ const BLOCKED = new Set([
   "t3code",
   "vixi",
   "vixi ai",
+  "vixi computer use",
   "cua-driver",
   "cuadriver",
   "cua driver",

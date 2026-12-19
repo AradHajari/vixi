@@ -4,6 +4,7 @@
 
 export const PROTOCOL_VERSION = 1;
 
+export type ApprovalMode = "auto" | "ask";
 export type ConsentScope = "once" | "session" | "always" | "deny";
 export type PermissionName = "driver" | "accessibility" | "screen_recording" | "display";
 
@@ -12,6 +13,8 @@ export interface CallerContext {
   readonly threadId: string;
   /** Short label painted on the synthetic agent cursor. */
   readonly label?: string;
+  /** Skip routine per-app approval prompts (e.g. Auto / full-access mode). */
+  readonly autoApprove?: boolean;
 }
 
 export interface WindowRef {
@@ -55,6 +58,7 @@ export type ToolOutcome<T = unknown> =
       readonly requestId: string;
       readonly device: string;
       readonly appId: string;
+      readonly appName?: string;
       readonly windowId?: number;
       readonly reason: ConsentReason;
     }
@@ -94,6 +98,7 @@ export interface ConsentRequest {
   readonly device: string;
   readonly threadId: string;
   readonly appId: string;
+  readonly appName?: string;
   readonly windowId?: number;
   readonly reason: ConsentReason;
   readonly createdAt: number;

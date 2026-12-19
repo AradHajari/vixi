@@ -124,7 +124,7 @@ function ComputerConsentCard({
     setResponding(false);
     if (outcome._tag === "Success" && scope !== "deny") onAllowed();
   };
-  const appLabel = formatComputerAppName(request.appId);
+  const appLabel = request.appName ?? formatComputerAppName(request.appId);
   const scopes = consentScopesForReason(request.reason);
   return (
     <ComposerBanner.Attachment>

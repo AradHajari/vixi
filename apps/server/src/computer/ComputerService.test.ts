@@ -113,9 +113,14 @@ describe("ComputerService", () => {
       const outcome = yield* service.callTool(
         "computer_observe",
         { appId: "com.figma.Desktop" },
-        { threadId: "t1" },
+        { threadId: "t1", autoApprove: true },
       );
-      expect(daemon.calls.filter((call) => call.method === "tool.call")).toHaveLength(1);
+      const toolCalls = daemon.calls.filter((call) => call.method === "tool.call");
+      expect(toolCalls).toHaveLength(1);
+      expect(toolCalls[0]).toMatchObject({
+        method: "tool.call",
+        params: { caller: { threadId: "t1", autoApprove: true } },
+      });
       expect(outcome).toEqual({
         status: "not_found",
         message: "No app Figma on this computer.",

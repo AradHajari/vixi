@@ -7,6 +7,7 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { resample, sampleBezier } from "./canvas.ts";
 import { ConsentStore } from "./consent.ts";
+import { BRANDED_MAC_APP_NAME, ensureBrandedMacApp, patchMacInfoPlist } from "./driver/fetch.ts";
 import {
   McpStdioDriver,
   type ChildLike,
@@ -14,7 +15,18 @@ import {
   type DriverResult,
 } from "./driver/mcpStdio.ts";
 import { ComputerEngine, imageSize } from "./engine.ts";
-import type { CallerContext, ComputerToolName, StreamFrame, ToolOutcome } from "./protocol.ts";
+import {
+  buildElicitationParams,
+  parseElicitationScope,
+  resolveMcpApprovalMode,
+} from "./mcpServer.ts";
+import type {
+  ApprovalMode,
+  CallerContext,
+  ComputerToolName,
+  StreamFrame,
+  ToolOutcome,
+} from "./protocol.ts";
 import { StreamHub } from "./stream.ts";
 
 const ok = (data: Record<string, unknown>, text = "", image?: string): DriverResult => ({
@@ -30,6 +42,8 @@ class FakeCuaDriver implements Driver {
     "list_apps",
     "list_windows",
     "get_window_state",
+    "get_desktop_state",
+    "kill_app",
     "click",
     "type_text",
     "run_steps",
@@ -57,6 +71,7 @@ class FakeCuaDriver implements Driver {
           apps: [
             { name: "TextEdit", bundle_id: "com.apple.TextEdit", pid: 10, running: true },
             { name: "1Password", bundle_id: "com.1password.1password", pid: 20, running: true },
+            { name: "Terminal", bundle_id: "com.apple.Terminal", pid: 30, running: true },
           ],
         });
       case "list_windows":
@@ -65,6 +80,7 @@ class FakeCuaDriver implements Driver {
             { window_id: 1, pid: 10, title: "a.txt" },
             { window_id: 2, pid: 10, title: "b.txt" },
             { window_id: 3, pid: 20, title: "Vault" },
+            { window_id: 4, pid: 30, title: "zsh" },
           ],
         });
       case "get_window_state":
@@ -84,11 +100,16 @@ class FakeCuaDriver implements Driver {
   }
 }
 
-function setup() {
+function setup(options: { readonly approvalMode?: ApprovalMode } = {}) {
   let clock = 1_000_000;
   const home = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "vixi-computer-test-"));
   const driver = new FakeCuaDriver();
-  const consent = new ConsentStore({ device: "test-mac", home, now: () => clock });
+  const consent = new ConsentStore({
+    device: "test-mac",
+    home,
+    ...(options.approvalMode ? { approvalMode: options.approvalMode } : {}),
+    now: () => clock,
+  });
   const engine = new ComputerEngine({
     driver: async () => driver,
     consent,
@@ -283,6 +304,225 @@ describe("consent", () => {
     expect(t.consent.revoke(["com.apple.TextEdit"])).toBe(1);
     expect(t.consent.listAlways()).toEqual([]);
     expect(t.consent.tailAudit(100).some((e) => e.type === "consent")).toBe(true);
+  });
+
+  it("applies session grants and denials across all windows of the same app in a thread", async () => {
+    const t = setup();
+    const first = await t.call("computer_act", { app: "TextEdit", window_id: 1, action: click }, A);
+    expect(first).toMatchObject({
+      status: "consent_required",
+      appId: "com.apple.TextEdit",
+      appName: "TextEdit",
+      windowId: 1,
+    });
+    expect(t.consent.respond((first as { requestId: string }).requestId, "session")).toBe(true);
+    expect(
+      (await t.call("computer_act", { app: "TextEdit", window_id: 1, action: click }, A)).status,
+    ).toBe("ok");
+    // Another window of the same app in the same thread reuses the session grant without re-prompting.
+    expect(
+      (await t.call("computer_act", { app: "TextEdit", window_id: 2, action: click }, A)).status,
+    ).toBe("ok");
+
+    // Declining one window of an app blocks other windows of that app in the same thread.
+    const denyReq = await t.call(
+      "computer_act",
+      { app: "TextEdit", window_id: 1, action: click },
+      B,
+    );
+    expect(denyReq.status).toBe("consent_required");
+    expect(t.consent.respond((denyReq as { requestId: string }).requestId, "deny")).toBe(true);
+    expect(
+      (await t.call("computer_act", { app: "TextEdit", window_id: 2, action: click }, B)).status,
+    ).toBe("blocked");
+  });
+
+  it("auto-approves routine actions in auto mode while keeping blocks, handoffs, kill_app, and protected apps guarded", async () => {
+    const t = setup({ approvalMode: "auto" });
+    expect((await t.call("computer_observe", { app: "TextEdit", window_id: 1 }, A)).status).toBe(
+      "ok",
+    );
+    expect(
+      (await t.call("computer_act", { app: "TextEdit", window_id: 2, action: click }, A)).status,
+    ).toBe("ok");
+    expect((await t.call("computer_observe", { full_screen: true }, A)).status).toBe("ok");
+
+    // Hard-blocked apps stay blocked and password fields still hand off.
+    expect((await t.call("computer_observe", { app: "1Password" }, A)).status).toBe("blocked");
+    expect(
+      (
+        await t.call(
+          "computer_act",
+          {
+            app: "TextEdit",
+            window_id: 1,
+            action: { tool: "type_text", args: { element_token: "s00000001:2", text: "secret" } },
+          },
+          A,
+        )
+      ).status,
+    ).toBe("handoff");
+
+    // Protected apps and force-kill still require explicit consent in auto mode.
+    expect(await t.call("computer_observe", { app: "Terminal", window_id: 4 }, A)).toMatchObject({
+      status: "consent_required",
+      reason: "protected_app",
+    });
+    expect(await t.call("computer_app", { app: "TextEdit", action: "kill" }, A)).toMatchObject({
+      status: "consent_required",
+      reason: "kill_app",
+    });
+
+    // An explicit per-caller autoApprove: false overrides auto mode.
+    expect(
+      await t.call(
+        "computer_act",
+        { app: "TextEdit", window_id: 1, action: click },
+        { threadId: "supervised", label: "S", autoApprove: false },
+      ),
+    ).toMatchObject({ status: "consent_required", reason: "control_app" });
+  });
+});
+
+describe("mcp elicitation", () => {
+  it("defaults normal control_app to session (no once option) and always-ask reasons to once", () => {
+    const normal = buildElicitationParams({
+      status: "consent_required",
+      requestId: "r1",
+      device: "test-mac",
+      appId: "com.apple.TextEdit",
+      appName: "TextEdit",
+      windowId: 7,
+      reason: "control_app",
+    });
+    expect(normal.message).toBe("Allow Vixi Computer Use to control TextEdit on test-mac?");
+    expect(normal._meta).toEqual({ app_name: "TextEdit", persist: ["session", "always"] });
+    const normalScope = (
+      normal.requestedSchema as {
+        properties: { scope: { default: string; oneOf: Array<{ const: string; title: string }> } };
+      }
+    ).properties.scope;
+    expect(normalScope.default).toBe("session");
+    expect(normalScope.oneOf).toEqual([
+      { const: "session", title: "Allow for this session" },
+      { const: "always", title: "Always allow" },
+    ]);
+
+    const fallback = buildElicitationParams({
+      status: "consent_required",
+      requestId: "r2",
+      device: "test-mac",
+      appId: "com.apple.Notes",
+      reason: "control_app",
+    });
+    expect(fallback.message).toBe(
+      "Allow Vixi Computer Use to control com.apple.Notes on test-mac?",
+    );
+
+    const kill = buildElicitationParams({
+      status: "consent_required",
+      requestId: "r3",
+      device: "test-mac",
+      appId: "com.apple.TextEdit",
+      appName: "TextEdit",
+      reason: "kill_app",
+    });
+    const killScope = (
+      kill.requestedSchema as {
+        properties: { scope: { default: string; oneOf: Array<{ const: string; title: string }> } };
+      }
+    ).properties.scope;
+    expect(killScope.default).toBe("once");
+    expect(killScope.oneOf).toEqual([{ const: "once", title: "Allow once" }]);
+    expect(kill._meta).toEqual({ app_name: "TextEdit" });
+
+    // Bare MCP hosts that accept without returning a scope field default cleanly.
+    expect(parseElicitationScope({ action: "accept" }, "control_app")).toBe("session");
+    expect(parseElicitationScope({ action: "accept" }, "kill_app")).toBe("once");
+    expect(parseElicitationScope({ action: "decline" }, "control_app")).toBe("deny");
+
+    expect(resolveMcpApprovalMode({})).toBe("auto");
+    expect(resolveMcpApprovalMode({ VIXI_COMPUTER_APPROVAL_MODE: "ask" })).toBe("ask");
+    expect(resolveMcpApprovalMode({ VIXI_COMPUTER_REQUIRE_APPROVAL: "1" })).toBe("ask");
+  });
+});
+
+describe("macOS app branding", () => {
+  it("patches Info.plist and re-wraps CuaDriver.app into Vixi Computer Use.app idempotently", () => {
+    const tmp = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "vixi-cu-brand-unit-"));
+    try {
+      const unpacked = NodePath.join(tmp, "cua-driver-rs-0.77.1-darwin-arm64");
+      const contents = NodePath.join(unpacked, "CuaDriver.app", "Contents");
+      NodeFS.mkdirSync(NodePath.join(contents, "MacOS"), { recursive: true });
+      NodeFS.mkdirSync(NodePath.join(contents, "Resources"), { recursive: true });
+      NodeFS.mkdirSync(NodePath.join(contents, "_CodeSignature"), { recursive: true });
+      NodeFS.writeFileSync(NodePath.join(contents, "MacOS", "cua-driver"), "#!/bin/sh\n", {
+        mode: 0o755,
+      });
+      NodeFS.writeFileSync(NodePath.join(contents, "Resources", "AppIcon.icns"), "old-icon");
+      NodeFS.writeFileSync(NodePath.join(contents, "embedded.provisionprofile"), "profile");
+      NodeFS.writeFileSync(NodePath.join(contents, "_CodeSignature", "CodeResources"), "sig");
+      NodeFS.writeFileSync(
+        NodePath.join(contents, "Info.plist"),
+        `<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+  <key>CFBundleDisplayName</key><string>Cua Driver</string>
+  <key>CFBundleName</key><string>Cua Driver</string>
+  <key>CFBundleIdentifier</key><string>com.trycua.driver</string>
+  <key>NSAppleEventsUsageDescription</key><string>Cua Driver uses Automation.</string>
+  <key>NSScreenCaptureUsageDescription</key><string>Cua Driver captures the screen.</string>
+</dict></plist>`,
+      );
+      const fakeIcon = NodePath.join(tmp, "vixi.icns");
+      NodeFS.writeFileSync(fakeIcon, "vixi-icon-bytes");
+
+      let signCalls = 0;
+      const branded = ensureBrandedMacApp(unpacked, {
+        targetDir: tmp,
+        iconPath: fakeIcon,
+        platform: "darwin",
+        sign: () => {
+          signCalls++;
+        },
+      });
+      expect(branded).toBe(NodePath.join(tmp, BRANDED_MAC_APP_NAME));
+      expect(signCalls).toBe(1);
+
+      const plist = NodeFS.readFileSync(NodePath.join(branded!, "Contents", "Info.plist"), "utf8");
+      expect(plist).toContain("<string>Vixi Computer Use</string>");
+      expect(plist).toContain("<string>dev.tavix.vixi.computer-use</string>");
+      expect(plist).not.toMatch(/Cua Driver/i);
+      expect(
+        NodeFS.readFileSync(
+          NodePath.join(branded!, "Contents", "Resources", "AppIcon.icns"),
+          "utf8",
+        ),
+      ).toBe("vixi-icon-bytes");
+      expect(
+        NodeFS.existsSync(NodePath.join(branded!, "Contents", "embedded.provisionprofile")),
+      ).toBe(false);
+      expect(NodeFS.existsSync(NodePath.join(branded!, "Contents", "_CodeSignature"))).toBe(false);
+
+      // Calling again with unchanged inputs reuses the bundle without re-signing.
+      expect(
+        ensureBrandedMacApp(unpacked, {
+          targetDir: tmp,
+          iconPath: fakeIcon,
+          platform: "darwin",
+          sign: () => {
+            signCalls++;
+          },
+        }),
+      ).toBe(branded);
+      expect(signCalls).toBe(1);
+
+      // patchMacInfoPlist also inserts missing keys cleanly.
+      const minimal = patchMacInfoPlist("<plist><dict></dict></plist>");
+      expect(minimal).toContain("<key>CFBundleIdentifier</key>");
+      expect(minimal).toContain("<string>dev.tavix.vixi.computer-use</string>");
+    } finally {
+      NodeFS.rmSync(tmp, { recursive: true, force: true });
+    }
   });
 });
 

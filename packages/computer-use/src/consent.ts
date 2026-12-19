@@ -4,6 +4,7 @@ import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 
 import type {
+  ApprovalMode,
   ConsentReason,
   ConsentRequest,
   ConsentScope,
@@ -21,6 +22,9 @@ export const ALWAYS_ASK_REASONS: ReadonlySet<ConsentReason> = new Set([
   "protected_app",
   "full_screen",
 ]);
+
+/** Reasons that still require explicit approval even in auto mode. */
+export const AUTO_ASK_REASONS: ReadonlySet<ConsentReason> = new Set(["kill_app", "protected_app"]);
 
 export function isAlwaysAskReason(reason: ConsentReason): boolean {
   return ALWAYS_ASK_REASONS.has(reason);
@@ -142,12 +146,15 @@ interface SessionGrant {
 export interface ConsentCheck {
   readonly threadId: string;
   readonly appId: string;
+  readonly appName?: string;
   readonly windowId?: number;
   readonly reason: ConsentReason;
+  readonly autoApprove?: boolean;
 }
 
 export class ConsentStore {
   readonly device: string;
+  readonly approvalMode: ApprovalMode;
   private readonly home: string;
   private readonly now: () => number;
   private readonly emit: (request: ConsentRequest) => void;
@@ -159,10 +166,12 @@ export class ConsentStore {
   constructor(options: {
     readonly device: string;
     readonly home: string;
+    readonly approvalMode?: ApprovalMode;
     readonly now?: () => number;
     readonly emit?: (request: ConsentRequest) => void;
   }) {
     this.device = options.device;
+    this.approvalMode = options.approvalMode ?? "ask";
     this.home = options.home;
     this.now = options.now ?? Date.now;
     this.emit = options.emit ?? (() => undefined);
@@ -240,6 +249,8 @@ export class ConsentStore {
       session.lastUsed = now;
       return undefined;
     }
+    const auto = c.autoApprove ?? this.approvalMode === "auto";
+    if (auto && !AUTO_ASK_REASONS.has(c.reason)) return undefined;
     if (!ALWAYS_ASK_REASONS.has(c.reason) && this.always.has(this.alwaysKey(c))) return undefined;
     const existing = [...this.pending.values()].find(
       (p) =>
@@ -253,6 +264,7 @@ export class ConsentStore {
       device: this.device,
       threadId: c.threadId,
       appId: c.appId,
+      ...(c.appName ? { appName: c.appName } : {}),
       ...(c.windowId !== undefined ? { windowId: c.windowId } : {}),
       reason: c.reason,
       createdAt: now,
@@ -266,6 +278,7 @@ export class ConsentStore {
       requestId: request.requestId,
       device: this.device,
       appId: c.appId,
+      ...(request.appName ? { appName: request.appName } : {}),
       ...(c.windowId !== undefined ? { windowId: c.windowId } : {}),
       reason: c.reason,
     };
@@ -275,13 +288,16 @@ export class ConsentStore {
     const request = this.pending.get(requestId);
     if (!request) return false;
     this.pending.delete(requestId);
-    const effective: ConsentScope =
-      ALWAYS_ASK_REASONS.has(request.reason) && scope !== "deny" ? "once" : scope;
-    const key = this.threadKey(request);
+    const alwaysAsk = ALWAYS_ASK_REASONS.has(request.reason);
+    const effective: ConsentScope = alwaysAsk && scope !== "deny" ? "once" : scope;
     const now = this.now();
-    if (effective === "once") this.once.add(key);
-    else if (effective === "session" || effective === "deny") {
-      this.sessions.set(key, { createdAt: now, lastUsed: now, deny: effective === "deny" });
+    if (effective === "once") {
+      this.once.add(this.threadKey(request));
+    } else if (effective === "session") {
+      const key = alwaysAsk ? this.threadKey(request) : this.appThreadKey(request);
+      this.sessions.set(key, { createdAt: now, lastUsed: now, deny: false });
+    } else if (effective === "deny") {
+      this.sessions.set(this.appThreadKey(request), { createdAt: now, lastUsed: now, deny: true });
     } else {
       this.always.add(this.alwaysKey(request));
       this.saveAlways();

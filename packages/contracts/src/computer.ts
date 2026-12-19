@@ -59,6 +59,7 @@ export const ComputerConsentRequest = Schema.Struct({
   computerId: Schema.String,
   threadId: Schema.String,
   appId: Schema.String,
+  appName: Schema.optional(Schema.String),
   windowId: Schema.optional(Schema.Number),
   reason: ComputerConsentReason,
   createdAt: Schema.Number,

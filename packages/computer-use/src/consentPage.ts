@@ -6,7 +6,8 @@ import type { DaemonClient } from "./client.ts";
 import { isAlwaysAskReason } from "./consent.ts";
 import type { ConsentRequest, ConsentScope } from "./protocol.ts";
 
-const SCOPES: ReadonlyArray<ConsentScope> = ["once", "session", "always", "deny"];
+const SCOPES: ReadonlyArray<ConsentScope> = ["session", "always", "deny"];
+const ACCEPTED_SCOPES: ReadonlyArray<ConsentScope> = ["once", "session", "always", "deny"];
 const ALWAYS_ASK_SCOPES: ReadonlyArray<ConsentScope> = ["once", "deny"];
 const escape = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
@@ -14,13 +15,14 @@ function page(token: string, pending: ReadonlyArray<ConsentRequest>, setup: stri
   const rows = pending
     .map((p) => {
       const scopes = isAlwaysAskReason(p.reason) ? ALWAYS_ASK_SCOPES : SCOPES;
-      return `<li><b>${escape(p.appId)}</b>${p.windowId !== undefined ? ` (window ${p.windowId})` : ""}: ${escape(p.reason)} for agent ${escape(p.threadId)}
+      const appLabel = p.appName?.trim() || p.appId;
+      return `<li><b>${escape(appLabel)}</b>: ${escape(p.reason.replaceAll("_", " "))} for agent ${escape(p.threadId)}
 <form method="post" action="/respond?t=${token}"><input type="hidden" name="requestId" value="${escape(p.requestId)}">
-${scopes.map((s) => `<button name="scope" value="${s}">${s === "once" ? "Allow once" : s === "session" ? "This session" : s === "always" ? "Always" : "Deny"}</button>`).join(" ")}</form></li>`;
+${scopes.map((s) => `<button name="scope" value="${s}">${s === "once" ? "Allow once" : s === "session" ? "Allow for this session" : s === "always" ? "Always allow" : "Deny"}</button>`).join(" ")}</form></li>`;
     })
     .join("");
-  return `<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Computer use</title>
-<body style="font:15px system-ui;max-width:640px;margin:2rem auto"><h1>Computer use requests</h1>${setup}
+  return `<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Vixi Computer Use</title>
+<body style="font:15px system-ui;max-width:640px;margin:2rem auto"><h1>Vixi Computer Use requests</h1>${setup}
 <ul>${rows || "<li>Nothing is waiting.</li>"}</ul><p><a href="/?t=${token}">Refresh</a></p></body>`;
 }
 
@@ -43,7 +45,7 @@ export async function startConsentPage(
         const scope = form.get("scope") as ConsentScope | null;
         const requestId = form.get("requestId");
         const done = () => res.writeHead(303, { location: `/?t=${token}` }).end();
-        if (!requestId || !scope || !SCOPES.includes(scope)) return done();
+        if (!requestId || !scope || !ACCEPTED_SCOPES.includes(scope)) return done();
         daemon
           .request({ method: "consent.respond", params: { requestId, scope } })
           .then(done, done);

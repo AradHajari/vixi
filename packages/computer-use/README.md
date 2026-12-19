@@ -1,18 +1,18 @@
 # @vixi/computer-use
 
 Background, per-window computer use for coding agents. Agents observe and act inside one app window at a time
-without taking your mouse or keyboard focus, so you keep working while they do. Built on
-[cua-driver](https://github.com/trycua/cua) (MIT). Works with T3 Code, Vixi, Claude Code, Codex and any MCP client.
+without taking your mouse or keyboard focus, so you keep working while they do. Works with T3 Code, Vixi, Claude
+Code, Codex and any MCP client.
 
 ## Install
 
 ```sh
 npx @vixi/computer-use install       # registers the MCP server with T3 Code / Vixi, prints Claude Code and Codex commands
-npx @vixi/computer-use fetch-driver  # downloads the pinned cua-driver and checks its sha256
+npx @vixi/computer-use fetch-driver  # downloads the Vixi Computer Use driver and checks its sha256
 ```
 
-On macOS, turn on **CuaDriver** in System Settings → Privacy & Security → Accessibility and Screen & System Audio
-Recording. The first tool call tells the agent (and you) what is missing.
+On macOS, turn on **Vixi Computer Use** in System Settings → Privacy & Security → Accessibility and Screen & System
+Audio Recording. The first tool call tells the agent (and you) what is missing.
 
 ## Tools
 

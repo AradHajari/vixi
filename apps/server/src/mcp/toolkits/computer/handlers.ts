@@ -1,4 +1,4 @@
-import { OrchestratorMcpFailure } from "@t3tools/contracts";
+import { OrchestratorMcpFailure, type RuntimeMode } from "@t3tools/contracts";
 import type { ComputerToolName, ToolOutcome } from "@vixi/computer-use/protocol";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -7,6 +7,7 @@ import * as SecureRandom from "effect/crypto/SecureRandom";
 
 import * as ComputerService from "../../../computer/ComputerService.ts";
 import * as ServerConfig from "../../../config.ts";
+import * as ThreadManagement from "../../../orchestration-v2/ThreadManagementService.ts";
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
 import * as McpToolAccess from "../../McpToolAccess.ts";
 import { ComputerToolkit } from "./tools.ts";
@@ -14,19 +15,31 @@ import { ComputerToolkit } from "./tools.ts";
 const failure = (message: string) =>
   new OrchestratorMcpFailure({ code: "orchestration_error", message });
 
+const isAutoRuntimeMode = (mode: RuntimeMode): boolean => mode === "auto" || mode === "full-access";
+
 /** Thread for leases and consent: the calling thread, or the linked environment's caller. */
 const callerThread = Effect.fn("ComputerTools.callerThread")(function* (
   args: Record<string, unknown>,
 ) {
   const scope = yield* McpInvocationContext.McpInvocationContext;
   if (scope.thread !== undefined) {
-    return { threadId: scope.thread.threadId as string, label: undefined };
+    const threads = yield* ThreadManagement.ThreadManagementService;
+    const shell = yield* threads
+      .getThreadShell(scope.thread.threadId)
+      .pipe(Effect.orElseSucceed(() => null));
+    return {
+      threadId: scope.thread.threadId as string,
+      label: undefined,
+      autoApprove: shell !== null && isAutoRuntimeMode(shell.runtimeMode),
+    };
   }
   if (scope.client?.linked === true) {
     const forwarded = typeof args.callerThreadId === "string" ? args.callerThreadId : undefined;
+    const ceiling = McpInvocationContext.clientModeCeiling(scope.client);
     return {
       threadId: `${scope.client.sessionId}:${forwarded ?? "link"}`,
       label: scope.client.label,
+      autoApprove: isAutoRuntimeMode(ceiling.runtimeMode),
     };
   }
   return yield* failure(
@@ -81,6 +94,7 @@ const execute = (name: ComputerToolName) => (input: Record<string, unknown>) =>
       threadId: caller.threadId,
       computerId,
       label: caller.label,
+      autoApprove: caller.autoApprove,
     };
     if (name === "computer_list" && args.hostOnly === true) {
       const status = yield* service.status;

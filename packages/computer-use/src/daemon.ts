@@ -48,7 +48,10 @@ export function lazyDriver(): () => Promise<Driver> {
       if (driver?.alive) return driver;
     }
     const cmd = resolveDriverCommand();
-    if (!cmd) throw new Error("cua-driver is not installed: run `vixi-computer fetch-driver`");
+    if (!cmd)
+      throw new Error(
+        "Vixi Computer Use driver is not installed: run `vixi-computer fetch-driver`",
+      );
     current = ensureMacDaemon(cmd).then(() =>
       McpStdioDriver.start({ command: cmd.command, env: cmd.env }),
     );

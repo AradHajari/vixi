@@ -1,13 +1,14 @@
 {
   "name": "@vixi/computer-use",
   "version": "0.1.0",
-  "description": "Background, per-window computer use for coding agents, built on cua-driver. Works as a T3 Code extension.",
+  "description": "Background, per-window computer use for coding agents. Works as a T3 Code and Vixi extension.",
   "license": "MIT",
   "bin": {
     "vixi-computer": "./dist/cli.mjs"
   },
   "files": [
     "dist",
+    "assets",
     "LICENSE",
     "README.md"
   ],
@@ -51,7 +52,7 @@
     }
   },
   "scripts": {
-    "build": "vp pack src/index.ts src/protocol.ts src/client.ts src/daemon.ts src/cli.ts --dts --platform node --clean",
+    "build": "vp pack src/index.ts src/protocol.ts src/client.ts src/daemon.ts src/cli.ts --dts --platform node --clean && node -e \"require('node:fs').copyFileSync('assets/AppIcon.icns', 'dist/AppIcon.icns')\"",
     "test": "vp test run --config ../../vite.config.ts --dir . --passWithNoTests"
   },
   "devDependencies": {

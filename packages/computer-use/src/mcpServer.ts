@@ -5,7 +5,14 @@ import * as NodeURL from "node:url";
 import { connectDaemon, defaultSocketPath, type DaemonClient } from "./client.ts";
 import { isAlwaysAskReason } from "./consent.ts";
 import { startConsentPage } from "./consentPage.ts";
-import type { CallerContext, ComputerToolName, ConsentScope, ToolOutcome } from "./protocol.ts";
+import type {
+  ApprovalMode,
+  CallerContext,
+  ComputerToolName,
+  ConsentReason,
+  ConsentScope,
+  ToolOutcome,
+} from "./protocol.ts";
 import { COMPUTER_TOOLS } from "./tools.ts";
 
 const CLI_PATH = NodeURL.fileURLToPath(
@@ -59,8 +66,80 @@ export function toMcpContent(outcome: ToolOutcome): Array<Record<string, unknown
   ];
 }
 
+export function resolveMcpApprovalMode(env: NodeJS.ProcessEnv = process.env): ApprovalMode {
+  if (env.VIXI_COMPUTER_REQUIRE_APPROVAL === "1") return "ask";
+  const mode = env.VIXI_COMPUTER_APPROVAL_MODE?.trim().toLowerCase();
+  if (mode === "ask") return "ask";
+  if (mode === "auto" || env.VIXI_COMPUTER_AUTO_APPROVE === "1") return "auto";
+  // Standalone MCP defaults to auto so hosts do not block every routine action behind elicitation.
+  return "auto";
+}
+
+function elicitationMessage(
+  outcome: Extract<ToolOutcome, { status: "consent_required" }>,
+  friendlyName: string,
+): string {
+  switch (outcome.reason) {
+    case "control_app":
+    case "protected_app":
+      return `Allow Vixi Computer Use to control ${friendlyName} on ${outcome.device}?`;
+    case "kill_app":
+      return `Allow Vixi Computer Use to force quit ${friendlyName} on ${outcome.device}?`;
+    case "clipboard":
+      return `Allow Vixi Computer Use to access the clipboard on ${outcome.device}?`;
+    case "full_screen":
+      return `Allow Vixi Computer Use to capture the full screen on ${outcome.device}?`;
+    case "recording":
+      return `Allow Vixi Computer Use to record ${friendlyName} on ${outcome.device}?`;
+  }
+}
+
+export function buildElicitationParams(
+  outcome: Extract<ToolOutcome, { status: "consent_required" }>,
+): Record<string, unknown> {
+  const friendlyName = outcome.appName?.trim() || outcome.appId;
+  const alwaysAsk = isAlwaysAskReason(outcome.reason);
+  const scopeField = alwaysAsk
+    ? {
+        type: "string",
+        default: "once",
+        oneOf: [{ const: "once", title: "Allow once" }],
+        title: "Allow",
+      }
+    : {
+        type: "string",
+        default: "session",
+        oneOf: [
+          { const: "session", title: "Allow for this session" },
+          { const: "always", title: "Always allow" },
+        ],
+        title: "Allow",
+      };
+  return {
+    message: elicitationMessage(outcome, friendlyName),
+    requestedSchema: {
+      type: "object",
+      properties: { scope: scopeField },
+      required: ["scope"],
+    },
+    _meta: alwaysAsk
+      ? { app_name: friendlyName }
+      : { app_name: friendlyName, persist: ["session", "always"] },
+  };
+}
+
+export function parseElicitationScope(
+  result: { action?: string; content?: { scope?: ConsentScope } } | undefined,
+  reason: ConsentReason,
+): ConsentScope {
+  if (result?.action !== "accept") return "deny";
+  if (result.content?.scope) return result.content.scope;
+  return isAlwaysAskReason(reason) ? "once" : "session";
+}
+
 export async function runMcpServer(): Promise<void> {
   const daemon = await connectOrStartDaemon();
+  const approvalMode = resolveMcpApprovalMode();
   let clientName = "agent";
   let elicitation = false;
   let nextOutgoing = 1;
@@ -69,6 +148,7 @@ export async function runMcpServer(): Promise<void> {
   const caller = (): CallerContext => ({
     threadId: process.env.VIXI_THREAD_ID ?? `mcp-${process.pid}`,
     label: process.env.VIXI_AGENT_LABEL ?? clientName,
+    autoApprove: approvalMode === "auto",
   });
   const write = (message: JsonRpc) => process.stdout.write(`${JSON.stringify(message)}\n`);
   const ask = (method: string, params: unknown) =>
@@ -81,23 +161,11 @@ export async function runMcpServer(): Promise<void> {
   const elicit = async (
     outcome: Extract<ToolOutcome, { status: "consent_required" }>,
   ): Promise<ConsentScope> => {
-    const scopes = isAlwaysAskReason(outcome.reason)
-      ? ["once", "deny"]
-      : ["once", "session", "always", "deny"];
-    const reply = await ask("elicitation/create", {
-      message: `Allow the agent to ${outcome.reason.replaceAll("_", " ")}: ${outcome.appId}${outcome.windowId !== undefined ? ` (window ${outcome.windowId})` : ""} on ${outcome.device}?`,
-      requestedSchema: {
-        type: "object",
-        properties: {
-          scope: { type: "string", enum: scopes, title: "Allow" },
-        },
-        required: ["scope"],
-      },
-    });
+    const reply = await ask("elicitation/create", buildElicitationParams(outcome));
     const result = reply.result as
       | { action?: string; content?: { scope?: ConsentScope } }
       | undefined;
-    return result?.action === "accept" && result.content?.scope ? result.content.scope : "deny";
+    return parseElicitationScope(result, outcome.reason);
   };
 
   const callTool = async (name: ComputerToolName, args: Record<string, unknown>) => {

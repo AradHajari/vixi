@@ -379,8 +379,10 @@ export class ComputerEngine {
     const consent = this.consent.check({
       threadId: caller.threadId,
       appId: target.appId,
+      appName: target.name,
       ...(target.windowId !== undefined ? { windowId: target.windowId } : {}),
       reason: isProtectedApp(target) ? "protected_app" : "control_app",
+      ...(caller.autoApprove !== undefined ? { autoApprove: caller.autoApprove } : {}),
     });
     if (consent) return consent;
     if (!write) return undefined;
@@ -415,6 +417,7 @@ export class ComputerEngine {
         threadId: caller.threadId,
         appId: "desktop",
         reason: "full_screen",
+        ...(caller.autoApprove !== undefined ? { autoApprove: caller.autoApprove } : {}),
       });
       if (consent) return consent;
       const r = await this.drive(caller, "get_desktop_state", {}, true);
@@ -620,7 +623,9 @@ export class ComputerEngine {
       const consent = this.consent.check({
         threadId: caller.threadId,
         appId: appArg,
+        ...(!appArg.includes(".") ? { appName: appArg } : {}),
         reason: isProtectedApp({ appId: appArg }) ? "protected_app" : "control_app",
+        ...(caller.autoApprove !== undefined ? { autoApprove: caller.autoApprove } : {}),
       });
       if (consent) return consent;
       const r = await this.drive(
@@ -645,7 +650,9 @@ export class ComputerEngine {
       const consent = this.consent.check({
         threadId: caller.threadId,
         appId: target.appId,
+        appName: target.name,
         reason: "kill_app",
+        ...(caller.autoApprove !== undefined ? { autoApprove: caller.autoApprove } : {}),
       });
       if (consent) return consent;
     } else {
@@ -679,6 +686,7 @@ export class ComputerEngine {
       threadId: caller.threadId,
       appId: "clipboard",
       reason: "clipboard",
+      ...(caller.autoApprove !== undefined ? { autoApprove: caller.autoApprove } : {}),
     });
     if (consent) return consent;
     const write = args.action === "write";
