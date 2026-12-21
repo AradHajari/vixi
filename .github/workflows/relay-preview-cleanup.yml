@@ -110,7 +110,7 @@ jobs:
           sparse-checkout-cone-mode: false
 
       - name: Setup Vite+
-        uses: voidzero-dev/setup-vp@250f29ce396baf5e8f24498e17c0dfdebabc26eb # v1.15.0
+        uses: voidzero-dev/setup-vp@18364cd6654b7cbd8e66ce9e864c858e19681f28 # v1.23.1
         with:
           node-version-file: package.json
           cache: true
@@ -122,7 +122,7 @@ jobs:
       # Secrets in Alchemy state are sealed with infra/state-key's KMS key; this
       # environment's role may only open its own stages.
       - name: Configure AWS credentials for Alchemy state
-        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: ${{ vars.ALCHEMY_STATE_ROLE_ARN }}
           aws-region: us-west-2
@@ -267,7 +267,7 @@ jobs:
 
       - name: Setup Vite+
         if: steps.eligible.outputs.eligible == 'yes'
-        uses: voidzero-dev/setup-vp@250f29ce396baf5e8f24498e17c0dfdebabc26eb # v1.15.0
+        uses: voidzero-dev/setup-vp@18364cd6654b7cbd8e66ce9e864c858e19681f28 # v1.23.1
         with:
           node-version-file: package.json
           cache: true
@@ -278,7 +278,7 @@ jobs:
       # Secrets in Alchemy state are sealed with infra/state-key's KMS key; this
       # environment's role may only open its own stages.
       - name: Configure AWS credentials for Alchemy state
-        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: ${{ vars.ALCHEMY_STATE_ROLE_ARN }}
           aws-region: us-west-2
