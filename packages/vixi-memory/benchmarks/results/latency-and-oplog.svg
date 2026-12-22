@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="t d">
+<title id="t">Recall latency and log growth, V1 against V2</title><desc id="d">The same three simulated years through both engines, on disk with a write-ahead log.</desc>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:#666}
+.title{font-size:18px;font-weight:600;fill:#191919}.sub{font-size:13px}
+.panel{font-size:13px;font-weight:600;fill:#191919}.strong{fill:#191919}.bold{font-weight:600}
+.num{font-variant-numeric:tabular-nums}.end{text-anchor:end}.mid{text-anchor:middle}
+.halo{paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.surface{fill:#fff}.grid{stroke:#e7e7e7}.axis{stroke:#c2c2c2}.ref{stroke:#666;stroke-width:1.5;stroke-dasharray:5 4}
+.leader{stroke:#c2c2c2;fill:none}.whisker{stroke:#191919;stroke-width:1.5}
+.line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.band{opacity:.14}.dot{stroke:#fff;stroke-width:2}
+.s1{--c:#257de0}.s2{--c:#f47230}.s3{--c:#00b894}.s4{--c:#f2a600}.s0{--c:#b9bec6}
+.fill{fill:var(--c)}.stroke{stroke:var(--c)}
+@media (prefers-color-scheme:dark){
+text{fill:#9c9c9c}.title,.panel,.strong{fill:#efefef}
+.halo{stroke:#191919}.surface{fill:#191919}.grid{stroke:#303030}.axis,.leader{stroke:#474747}.ref{stroke:#9c9c9c}
+.whisker{stroke:#efefef}.dot{stroke:#191919}
+.s1{--c:#338ced}.s2{--c:#e76624}.s3{--c:#00a888}.s4{--c:#d28e05}.s0{--c:#5b616b}
+}</style>
+<rect class="surface" width="960" height="440"/>
+<text x="32" y="38" class="title">Recall latency and log growth, V1 against V2</text>
+<text x="32" y="60" class="sub">The same three simulated years through both engines, on disk with a write-ahead log.</text>
+<rect x="32" y="79" width="12" height="10" rx="2" class="fill s3"/><text x="50" y="88" class="strong">V1</text>
+<rect x="85.2" y="79" width="12" height="10" rx="2" class="fill s1"/><text x="103.2" y="88" class="strong">GrowthRing V2</text>
+<text x="32" y="112"><tspan class="panel">Recall latency, Year 3</tspan>  ms</text>
+<line x1="72" y1="378" x2="318.7" y2="378" class="axis"/><text x="64" y="382" class="num end">0</text>
+<line x1="72" y1="315.5" x2="318.7" y2="315.5" class="grid"/><text x="64" y="319.5" class="num end">25</text>
+<line x1="72" y1="253" x2="318.7" y2="253" class="grid"/><text x="64" y="257" class="num end">50</text>
+<line x1="72" y1="190.5" x2="318.7" y2="190.5" class="grid"/><text x="64" y="194.5" class="num end">75</text>
+<line x1="72" y1="128" x2="318.7" y2="128" class="grid"/><text x="64" y="132" class="num end">100</text>
+<path class="fill s3" d="M84.1 378v-122.7q0 -4 4 -4h16q4 0 4 4v122.7z"/><text x="96.1" y="245.3" class="strong num mid halo">51</text><path class="fill s1" d="M118.1 378v-26.7q0 -4 4 -4h16q4 0 4 4v26.7z"/><text x="130.1" y="341.3" class="strong num mid halo">12</text><text x="113.1" y="396" class="mid">p50</text>
+<path class="fill s3" d="M166.3 378v-187q0 -4 4 -4h16q4 0 4 4v187z"/><text x="178.3" y="181" class="strong num mid halo">76</text><path class="fill s1" d="M200.3 378v-36.6q0 -4 4 -4h16q4 0 4 4v36.6z"/><text x="212.3" y="331.4" class="strong num mid halo">16</text><text x="195.3" y="396" class="mid">p95</text>
+<path class="fill s3" d="M248.6 378v-203.1q0 -4 4 -4h16q4 0 4 4v203.1z"/><text x="260.6" y="164.9" class="strong num mid halo">83</text><path class="fill s1" d="M282.6 378v-42q0 -4 4 -4h16q4 0 4 4v42z"/><text x="294.6" y="326" class="strong num mid halo">18</text><text x="277.6" y="396" class="mid">p99</text>
+<text x="336.7" y="112"><tspan class="panel">Operations in the log</tspan>  thousands</text>
+<line x1="376.7" y1="378" x2="623.3" y2="378" class="axis"/><text x="368.7" y="382" class="num end">0</text>
+<line x1="376.7" y1="315.5" x2="623.3" y2="315.5" class="grid"/><text x="368.7" y="319.5" class="num end">20</text>
+<line x1="376.7" y1="253" x2="623.3" y2="253" class="grid"/><text x="368.7" y="257" class="num end">40</text>
+<line x1="376.7" y1="190.5" x2="623.3" y2="190.5" class="grid"/><text x="368.7" y="194.5" class="num end">60</text>
+<line x1="376.7" y1="128" x2="623.3" y2="128" class="grid"/><text x="368.7" y="132" class="num end">80</text>
+<path class="fill s3" d="M388.8 378v-53.9q0 -4 4 -4h16q4 0 4 4v53.9z"/><text x="400.8" y="314.1" class="strong num mid halo">18.5</text><path class="fill s1" d="M422.8 378v-2.3q0 -4 4 -4h16q4 0 4 4v2.3z"/><text x="434.8" y="365.7" class="strong num mid halo">2.0</text><text x="417.8" y="396" class="mid">Year 1</text>
+<path class="fill s3" d="M471 378v-117.3q0 -4 4 -4h16q4 0 4 4v117.3z"/><text x="483" y="250.7" class="strong num mid halo">38.8</text><path class="fill s1" d="M505 378v-8.9q0 -4 4 -4h16q4 0 4 4v8.9z"/><text x="517" y="359.1" class="strong num mid halo">4.1</text><text x="500" y="396" class="mid">Year 2</text>
+<path class="fill s3" d="M553.2 378v-177q0 -4 4 -4h16q4 0 4 4v177z"/><text x="565.2" y="191" class="strong num mid halo">57.9</text><path class="fill s1" d="M587.2 378v-15q0 -4 4 -4h16q4 0 4 4v15z"/><text x="599.2" y="353" class="strong num mid halo">6.1</text><text x="582.2" y="396" class="mid">Year 3</text>
+<text x="641.3" y="112"><tspan class="panel">Rebuild from the log</tspan>  seconds</text>
+<line x1="681.3" y1="378" x2="928" y2="378" class="axis"/><text x="673.3" y="382" class="num end">0</text>
+<line x1="681.3" y1="315.5" x2="928" y2="315.5" class="grid"/><text x="673.3" y="319.5" class="num end">1</text>
+<line x1="681.3" y1="253" x2="928" y2="253" class="grid"/><text x="673.3" y="257" class="num end">2</text>
+<line x1="681.3" y1="190.5" x2="928" y2="190.5" class="grid"/><text x="673.3" y="194.5" class="num end">3</text>
+<line x1="681.3" y1="128" x2="928" y2="128" class="grid"/><text x="673.3" y="132" class="num end">4</text>
+<path class="fill s3" d="M693.4 378v-51.8q0 -4 4 -4h16q4 0 4 4v51.8z"/><text x="705.4" y="316.2" class="strong num mid halo">0.89</text><path class="fill s1" d="M727.4 378v-24.2q0 -4 4 -4h16q4 0 4 4v24.2z"/><text x="739.4" y="343.8" class="strong num mid halo">0.45</text><text x="722.4" y="396" class="mid">Year 1</text>
+<path class="fill s3" d="M775.7 378v-118.3q0 -4 4 -4h16q4 0 4 4v118.3z"/><text x="787.7" y="249.7" class="strong num mid halo">1.96</text><path class="fill s1" d="M809.7 378v-57.5q0 -4 4 -4h16q4 0 4 4v57.5z"/><text x="821.7" y="310.5" class="strong num mid halo">0.98</text><text x="804.7" y="396" class="mid">Year 2</text>
+<path class="fill s3" d="M857.9 378v-183.5q0 -4 4 -4h16q4 0 4 4v183.5z"/><text x="869.9" y="184.5" class="strong num mid halo">3.00</text><path class="fill s1" d="M891.9 378v-94.1q0 -4 4 -4h16q4 0 4 4v94.1z"/><text x="903.9" y="273.9" class="strong num mid halo">1.57</text><text x="886.9" y="396" class="mid">Year 3</text>
+<text x="32" y="422" class="">One seed, wall clock, no embeddings. 560 recalls per engine and year.</text>
+</svg>
