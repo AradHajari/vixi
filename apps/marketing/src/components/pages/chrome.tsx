@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 
+import agents from "../../data/vixi-chrome-agents.json";
 import bench from "../../data/vixi-chrome-bench.json";
 import { VIXI_CHROME_REPOSITORY_URL as repo } from "../../lib/site";
 import { withPageI18n } from "../../ui/i18n/page";
@@ -68,6 +69,37 @@ const summary = [
     show: number,
   },
   { label: "Tokens to read five public pages in full", value: pageTokens, show: number },
+].map((row) => summaryRow(servers, row));
+
+const byAgent = (server: string) => agents.find((a) => a.server === server)!;
+const agentSummary = [
+  {
+    label: `Jobs done, of ${byAgent(VIXI).jobs}`,
+    value: (s: string) => byAgent(s).done,
+    show: number,
+    more: true,
+  },
+  {
+    label: "Time for one job",
+    value: (s: string) => byAgent(s).one.seconds,
+    show: (n: number) => `${n} s`,
+  },
+  {
+    label: "Time for all eight in one go",
+    value: (s: string) => byAgent(s).all.seconds,
+    show: (n: number) => `${n} s`,
+  },
+  { label: "Calls for all eight", value: (s: string) => byAgent(s).all.calls, show: number },
+  {
+    label: "Tokens for all eight",
+    value: (s: string) => byAgent(s).all.tokens,
+    show: number,
+  },
+  {
+    label: "API cost of all eight",
+    value: (s: string) => byAgent(s).all.usd,
+    show: (n: number) => `$${n.toFixed(2)}`,
+  },
 ].map((row) => summaryRow(servers, row));
 
 const tasks = [...new Set(bench.rows.map((r) => r.task))].map((task) => ({
@@ -348,6 +380,28 @@ function Results() {
         them: <a href={source("bench/tasks.bench.ts")}>the script</a> and{" "}
         <a href={source("docs/COMPARISON.md")}>the method and its limits</a>. Tokens are counted
         with the public o200k tokenizer.
+      </p>
+
+      <Reveal className="mt-20 max-w-[720px] lg:mt-24">
+        <h3 className="text-balance font-display text-[clamp(26px,2.8vw,38px)] font-semibold leading-[1.1] tracking-[-0.028em] text-ink">
+          And with a real agent
+        </h3>
+        <p className="body-lg mt-4 text-muted">
+          Gemini Helium did the same eight jobs with each server, one at a time and all in one go.
+          It got every one of them done with all three. For one small job there is little between
+          them. The more there is to do, the more it adds up.
+        </p>
+      </Reveal>
+      <SummaryTable names={servers.map((s) => names[s])} rows={agentSummary} />
+      <p className="feature-note vc-note">
+        Medians of 27 trials for each server with Vixi 1.3.1, three of them with all eight jobs, on
+        a Mac that was busy with other work. Vixi's browser was running already, as yours is; the
+        others start theirs with the first call, which takes about 2 seconds. An earlier round
+        showed a bug of ours, which is fixed. See{" "}
+        <a href={source("docs/COMPARISON.md#with-a-real-agent")}>
+          every job, and where Vixi is no better
+        </a>
+        .
       </p>
     </Part>
   );

@@ -1,0 +1,53 @@
+[
+  {
+    "server": "vixi-chrome",
+    "jobs": 48,
+    "done": 48,
+    "one": {
+      "seconds": 25,
+      "calls": 5,
+      "tokens": 94701,
+      "usd": 0.055
+    },
+    "all": {
+      "seconds": 87,
+      "calls": 25,
+      "tokens": 488987,
+      "usd": 0.173
+    }
+  },
+  {
+    "server": "@playwright/mcp@0.0.88",
+    "jobs": 48,
+    "done": 48,
+    "one": {
+      "seconds": 31,
+      "calls": 6,
+      "tokens": 100839,
+      "usd": 0.058
+    },
+    "all": {
+      "seconds": 142,
+      "calls": 41,
+      "tokens": 1072554,
+      "usd": 0.302
+    }
+  },
+  {
+    "server": "chrome-devtools-mcp@1.17.0",
+    "jobs": 48,
+    "done": 48,
+    "one": {
+      "seconds": 30,
+      "calls": 6,
+      "tokens": 106430,
+      "usd": 0.059
+    },
+    "all": {
+      "seconds": 143,
+      "calls": 42,
+      "tokens": 935165,
+      "usd": 0.301
+    }
+  }
+]
