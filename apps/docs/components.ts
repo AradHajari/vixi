@@ -1,5 +1,5 @@
 import { defineComponents } from "blume";
 
 export default defineComponents({
-  layout: { Sidebar: "./Sidebar.astro" },
+  layout: { Sidebar: "./Sidebar.astro", PageHeader: "./ToolHero.astro" },
 });

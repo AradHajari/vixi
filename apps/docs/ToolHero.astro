@@ -1,0 +1,21 @@
+---
+// Vixi above the title of a tool's guide, in the pose it has on the tool's own page.
+import "./tool-guide.css";
+
+const POSES: Record<string, string> = {
+  "/vixi-chrome": "point",
+  "/vixi-computer": "idea",
+  "/vixi-memory": "memory",
+};
+const pose = POSES[Astro.props.route];
+const picture = (theme: string) => `https://tavix.dev/brand/${theme}/512/${pose}.avif`;
+---
+
+{
+  pose && (
+    <div class="tool-mascot">
+      <img src={picture("mascot")} width="180" height="180" alt="" />
+      <img src={picture("mascot-dark")} width="180" height="180" alt="" />
+    </div>
+  )
+}

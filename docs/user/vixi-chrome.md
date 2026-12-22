@@ -1,20 +1,63 @@
 ---
 sidebar:
   label: Guide
+mode: wide
 ---
 
 # Vixi for Chrome
 
-> From the [vixi-chrome repository](https://github.com/AradHajari/vixi-chrome/blob/main/README.md).
+<header class="tool-hero">
 
 Let coding agents work in **your own Chrome**, signed in as you, in tabs you are not looking at.
+
+<p class="tool-actions"><a href="https://github.com/AradHajari/vixi-chrome">Read the code</a><a href="#quick-start">Install it</a><a href="https://tavix.dev/chrome">Watch the demos</a></p>
 
 Vixi for Chrome is a Chrome extension and a local [MCP](https://modelcontextprotocol.io) server. Any MCP client (Claude
 Code, Codex, Cursor, VS Code, Gemini CLI and others) gets 19 `chrome_*` tools to open, read and act on pages. It needs no
 second browser profile, no remote-debugging port and no restart of Chrome. It is part of [Vixi](https://tavix.dev) and works
 on its own.
 
-<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-chrome/sheets.jpg?v=52f87a3b" src="https://tavix.dev/vixi-chrome/sheets.mp4?v=52f87a3b" aria-label="Gemini Helium looks up five cities on Wikipedia and builds a Google Sheet with formulas and a chart"><a href="https://tavix.dev/chrome">Gemini Helium looks up five cities on Wikipedia and builds a Google Sheet with formulas and a chart</a></video>
+</header>
+
+<section class="tool-part tool-benchmark">
+
+## Benchmark
+
+The same eight tasks with three tools: forms, late menus, frames from other sites, drags, new tabs, covered buttons. All three
+tools finish them. The difference is what it costs.
+
+|                                          | Vixi for Chrome | Playwright MCP | Chrome DevTools MCP |
+| ---------------------------------------- | --------------: | -------------: | ------------------: |
+| Tasks finished, of 8                     |           **8** |          **8** |               **8** |
+| Calls the model has to make              |          **21** |             38 |                  37 |
+| Time spent in the tools                  |       **6.7 s** |         11.6 s |              15.1 s |
+| Tokens in those calls and their results  |       **2,065** |          5,247 |               3,140 |
+| Tokens the model reads along the way     |     **118,986** |        203,624 |             366,313 |
+| Tokens to read five public pages in full |      **53,508** |        124,492 |             106,833 |
+
+<details>
+<summary>Every task, including the ones Vixi does not win</summary>
+
+| Task (calls / tokens / time)                 |              Vixi for Chrome |       Playwright MCP |  Chrome DevTools MCP |
+| -------------------------------------------- | ---------------------------: | -------------------: | -------------------: |
+| Fill in and send a form of 7 fields          | **2** / **390** / **0.63 s** |   6 / 1,093 / 0.67 s |     5 / 823 / 0.91 s |
+| Rename a file through a menu that opens late |     **4** / **449** / 1.08 s |     6 / 889 / 1.62 s | 7 / 515 / **1.02 s** |
+| Find one value on a long page                |         2 / **115** / 0.13 s | 2 / 255 / **0.09 s** |     2 / 145 / 0.33 s |
+| Use a form inside another site's frame       | **2** / **266** / **0.60 s** |     5 / 566 / 0.80 s |     4 / 444 / 0.66 s |
+| Drag a card to another column                |     **2** / **164** / 1.07 s |     3 / 319 / 0.63 s | 3 / 165 / **0.51 s** |
+| Follow a link into a new tab and act there   |     **4** / **298** / 1.01 s |     6 / 732 / 1.13 s | 6 / 334 / **0.64 s** |
+| Click a button under a cookie banner         | **3** / **242** / **1.69 s** |     5 / 753 / 6.11 s |     5 / 305 / 5.59 s |
+| Use a button after the list was redrawn      | **2** / **141** / **0.48 s** |     5 / 640 / 0.54 s |     5 / 409 / 5.39 s |
+
+</details>
+
+Vixi 1.3.0, Playwright MCP 0.0.88 and Chrome DevTools MCP 1.17.0, each in its own fresh headless Chromium on one Apple Silicon
+Mac, median of 3 runs. No model takes part, so this measures the tools and not a model's luck. The tasks are ours, so check them:
+[the script](https://github.com/AradHajari/vixi-chrome/blob/main/bench/tasks.bench.ts) and [the method and its limits](./vixi-chrome-comparison.md).
+
+</section>
+
+<section class="tool-part tool-cards">
 
 - **Works in the background.** Real mouse and keyboard input, screenshots and drags in hidden tabs. When a click opens a
   new tab, yours stays in front.
@@ -32,42 +75,88 @@ on its own.
   secrets are masked in what the agent reads, and uploads come only from folders you allow ([SECURITY.md](./vixi-chrome-security.md)).
 - **Several agents, one browser.** Each has its own current tab. The browser stays connected when a session ends.
 
+</section>
+
+<section class="tool-part">
+
 ## See it work
 
 Three recordings of agents using Vixi for Chrome on their own. The full videos are at
 **[tavix.dev/chrome](https://tavix.dev/chrome)**; the recorder is [`scripts/demo.mjs`](https://github.com/AradHajari/vixi-chrome/blob/main/scripts/demo.mjs).
 
-| Video                           | Model                         | Speed                 | Tokens | API cost |
-| ------------------------------- | ----------------------------- | --------------------- | -----: | -------: |
-| Five cities, one spreadsheet    | Gemini Helium                 | Original speed        |  1.58M |    $0.41 |
-| The Starry Night, by mouse      | Gemini Helium                 | Original speed        |  2.86M |    $1.07 |
-| A CPU, rebuilt from its silicon | Five Claude Sonnet 5.6 agents | Time-lapse of 2 hours | 204.6M |   $50.65 |
-
 Costs are the list prices of December 22, 2026 ([Gemini](https://aistudio.google.com/docs/pricing),
 [Claude](https://platform.claude.com/docs/en/about-claude/pricing)). Most of the tokens are the conversation, which a model reads
 again with every call: 93% of the input came from the cache in the Gemini runs, and 98% in the Claude run.
 
-**Five cities, one spreadsheet** (above). **Gemini Helium** reads population and area from five Wikipedia tabs, types them
+<div class="tool-film">
+
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-chrome/sheets.jpg?v=52f87a3b" src="https://tavix.dev/vixi-chrome/sheets.mp4?v=52f87a3b" aria-label="Gemini Helium looks up five cities on Wikipedia and builds a Google Sheet with formulas and a chart"><a href="https://tavix.dev/chrome">Gemini Helium looks up five cities on Wikipedia and builds a Google Sheet with formulas and a chart</a></video>
+
+<div>
+
+### Five cities, one spreadsheet
+
+**Gemini Helium** reads population and area from five Wikipedia tabs, types them
 into Google Sheets, adds density formulas and totals, formats and sorts the table, inserts a titled chart, moves it beside the
 table, and reads the formulas back to check them. The grid of a sheet is one canvas, so it works from pictures and
 coordinates there: 119 steps in 16 batches.
 
-**The Starry Night, by mouse** (below). **Gemini Helium** looks at Van Gogh's painting and paints it in
-[jspaint](https://jspaint.app) with the palette, the fill bucket and 1,031 brush strokes, sent in nine batches.
+<p class="tool-note">Gemini Helium · Original speed</p>
+
+</div>
+
+<dl><div><dt>Tokens</dt><dd>1.58M</dd></div><div><dt>API cost</dt><dd>$0.41</dd></div></dl>
+
+</div>
+
+<div class="tool-film">
 
 <video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-chrome/starry-night.jpg?v=2d11fdde" src="https://tavix.dev/vixi-chrome/starry-night.mp4?v=2d11fdde" aria-label="Gemini Helium paints The Starry Night in jspaint"><a href="https://tavix.dev/chrome">Gemini Helium paints The Starry Night in jspaint</a></video>
 
-**A CPU, rebuilt from its silicon** (below, a time-lapse). Five **Claude Sonnet 5.6** agents work out how the 6502, the CPU of
-the Apple II, is built from the 3,510 transistors of the real chip. They rebuild it in [CircuitVerse](https://circuitverse.org),
-a logic simulator that is one large canvas, and run a program on it.
+<div>
+
+### The Starry Night, by mouse
+
+**Gemini Helium** looks at Van Gogh's painting and paints it in
+[jspaint](https://jspaint.app) with the palette, the fill bucket and 1,031 brush strokes, sent in nine batches.
+
+<p class="tool-note">Gemini Helium · Original speed</p>
+
+</div>
+
+<dl><div><dt>Tokens</dt><dd>2.86M</dd></div><div><dt>API cost</dt><dd>$1.07</dd></div></dl>
+
+</div>
+
+<div class="tool-film">
 
 <video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-chrome/cpu6502.jpg?v=1208767d" src="https://tavix.dev/vixi-chrome/cpu6502.mp4?v=1208767d" aria-label="Claude Sonnet 5.6 rebuilds the 6502 in a logic simulator and runs a program on it"><a href="https://tavix.dev/chrome">Claude Sonnet 5.6 rebuilds the 6502 in a logic simulator and runs a program on it</a></video>
+
+<div>
+
+### A CPU, rebuilt from its silicon
+
+Five **Claude Sonnet 5.6** agents work out how the 6502, the CPU of
+the Apple II, is built from the 3,510 transistors of the real chip. They rebuild it in [CircuitVerse](https://circuitverse.org),
+a logic simulator that is one large canvas, and run a program on it.
 
 - **Time:** the agents built it in 2 hours. From the request to the published demo it took 2 hours and 24 minutes.
 - **Work:** 1,472 tool calls with 10,180 steps. Four agents built one part each: the arithmetic unit, the control unit, the registers and buses, and the program counter and flags. The fifth joined the parts and added memory and a screen.
 - **Check:** on random programs, the rebuilt CPU did the same as a simulation of the real chip in all 35,924 cycles: address, data, read or write, and every register.
 - **Limits:** no interrupts, and undocumented instructions do nothing. The contents of the control tables were loaded as data, and the parts were imported into one project.
 - **Credit:** the transistor data is by Greg James and the [Visual 6502 project](http://www.visual6502.org).
+
+<p class="tool-note">Five Claude Sonnet 5.6 agents · Time-lapse of 2 hours</p>
+
+</div>
+
+<dl><div><dt>Tokens</dt><dd>204.6M</dd></div><div><dt>API cost</dt><dd>$50.65</dd></div></dl>
+
+</div>
+
+</section>
+
+<section class="tool-part">
 
 ## Quick start
 
@@ -109,6 +198,10 @@ minute, once no agent is using a tab; the reload arrow on its card in `chrome://
 unpair all`, `node dist-mcp/cli.mjs stop`, then delete the extension, the server entry in your client and
 `~/.vixi/chrome-extension`.
 
+</section>
+
+<section class="tool-part">
+
 ## Staying in control
 
 | To                                | Use                                                                                                     |
@@ -127,6 +220,10 @@ open -a "Google Chrome" --args --silent-debugger-extension-api   # macOS
 ```
 
 The flag hides the bar for every extension that uses the debugger, so use it only if you trust all of yours.
+
+</section>
+
+<section class="tool-part">
 
 ## Tools
 
@@ -147,6 +244,10 @@ The flag hides the bar for every extension that uses the debugger, so use it onl
 
 Every tool has a strict JSON schema and MCP annotations, so clients can tell reading from acting.
 
+</section>
+
+<section class="tool-part">
+
 ## How it works
 
 ```
@@ -164,6 +265,10 @@ Chrome DevTools Protocol, and looks at what came of it.
 - **[Security](./vixi-chrome-security.md)**: what is protected, how, and what is not.
 - **[Protocol](./vixi-chrome-protocol.md)**: the messages between the server and the extension.
 - **[Comparison](./vixi-chrome-comparison.md)**: tokens and speed next to other browser MCP servers, with scripts to rerun.
+
+</section>
+
+<section class="tool-part">
 
 ## Configuration
 
@@ -185,6 +290,10 @@ Chrome DevTools Protocol, and looks at what came of it.
 | `user_stopped` or `user_took_over`    | You pressed **Stop** or **Take over**. Press **Let Vixi continue** or **Hand back** in the tab's bar |
 | "needs Chrome's debugger on this tab" | Chrome's bar was closed. The message says in how many seconds the debugger can be used again         |
 
+</section>
+
+<section class="tool-part">
+
 ## Development
 
 ```sh
@@ -198,6 +307,12 @@ npm run bench:tasks        # the same eight tasks with three servers: calls, tok
 
 [CONTRIBUTING.md](https://github.com/AradHajari/vixi-chrome/blob/main/CONTRIBUTING.md) has the setup and what a pull request needs.
 
+</section>
+
+<section class="tool-part">
+
 ## License
 
 [Apache-2.0](https://github.com/AradHajari/vixi-chrome/blob/main/LICENSE). The server bundles [ws](https://github.com/websockets/ws) (MIT); see [NOTICE](https://github.com/AradHajari/vixi-chrome/blob/main/NOTICE).
+
+</section>

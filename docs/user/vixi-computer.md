@@ -1,20 +1,62 @@
 ---
 sidebar:
   label: Guide
+mode: wide
 ---
 
 # Vixi Computer Use
 
-> From the [vixi-computer repository](https://github.com/AradHajari/vixi-computer/blob/main/README.md).
+<header class="tool-hero">
 
 Let coding agents work in **the apps on your Mac**, in windows you are not using, while you keep typing in yours.
+
+<p class="tool-actions"><a href="https://github.com/AradHajari/vixi-computer">Read the code</a><a href="#quick-start">Install it</a><a href="https://tavix.dev/computer">Watch the demos</a></p>
 
 Vixi Computer Use is a local [MCP](https://modelcontextprotocol.io) server with a native overlay. Any MCP client (Claude
 Code, Codex, Cursor, VS Code, Gemini CLI and others) gets 7 `computer_*` tools to read windows, click, type, use menus and
 draw. Underneath, [cua-driver](https://github.com/trycua/cua) delivers the input. It is the desktop counterpart of
 [Vixi for Chrome](https://github.com/AradHajari/vixi-chrome), part of [Vixi](https://tavix.dev), and works on its own.
 
-<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-computer/sheet.jpg?v=a92f6772" src="https://tavix.dev/vixi-computer/sheet.mp4?v=a92f6772" aria-label="An agent builds a spreadsheet with formulas and a chart from a PDF and a photo, while someone types in TextEdit"><a href="https://tavix.dev/computer">An agent builds a spreadsheet with formulas and a chart from a PDF and a photo, while someone types in TextEdit</a></video>
+</header>
+
+<section class="tool-part tool-benchmark">
+
+## Benchmark
+
+The same four tasks with three tools: a spreadsheet, a PDF and a photo, menus and dialogs, a brush on a canvas. All three tools
+finish them, and all three may take the front window. The difference is what it costs, and whether you can go on working meanwhile.
+
+|                                                           | Vixi Computer Use | cua-driver | Peekaboo |
+| --------------------------------------------------------- | ----------------: | ---------: | -------: |
+| Tasks finished, of 12                                     |            **12** |     **12** |   **12** |
+| Seconds for a task                                        |          **66 s** |      112 s |    169 s |
+| Calls the model has to make                               |           **9.5** |         18 |       36 |
+| Tokens the model reads and writes                         |          **238k** |       891k |    1922k |
+| API cost of a task                                        |         **$0.13** |      $0.25 |    $0.42 |
+| Tasks in which another window came to the front, of 12    |             **6** |         12 |       12 |
+| Time your window was not in front, all tasks              |          **23 s** |     1134 s |   1909 s |
+| Tasks finished while somebody types without a pause, of 3 |                 0 |      **3** |    **3** |
+| What they type that never arrives                         |          **0.3%** |        53% |      78% |
+
+<details>
+<summary>Every task, and cua-driver with its full tool list</summary>
+
+| Seconds, median (range); calls                         |                Vixi 2.0.0 |         cua-driver 0.83.0 | cua-driver 0.83.0, full tool list |           Peekaboo 4.10.0 |
+| ------------------------------------------------------ | ------------------------: | ------------------------: | --------------------------------: | ------------------------: |
+| Spreadsheet: add a formula column, sort, save          |    80 (74–87); 11 (11–12) |  101 (99–171); 17 (15–23) |         174 (159–292); 37 (31–39) | 177 (168–197); 36 (36–42) |
+| Two sources: read a PDF and a photo, write a text file |       49 (45–58); 8 (6–8) |    60 (55–63); 11 (11–11) |             59 (45–63); 11 (9–11) |    70 (65–75); 16 (15–17) |
+| Menus and dialogs: rotate a picture and export it      |       45 (37–46); 6 (5–6) |  122 (91–176); 19 (17–23) |          141 (94–199); 28 (21–36) |  125 (98–170); 35 (31–38) |
+| Canvas: trace two outlines with a brush                | 244 (202–318); 13 (13–21) | 359 (207–415); 30 (21–40) |         489 (269–575); 56 (32–92) | 461 (428–600); 88 (66–89) |
+
+</details>
+
+Medians of 12 tasks done by Gemini Helium on a MacBook Pro, each in a fresh copy of macOS, at the list prices of December 22, 2026. cua-driver is shown with its default tools. With its full list it was slower and dearer, but only 21% of the typing got lost.
+When somebody types without ever pausing, Vixi waits instead of taking the keyboard, so it did not finish those three tasks. See
+[the tasks and how they are graded](https://github.com/AradHajari/vixi-computer/blob/main/bench/tasks.mjs) and [the method and its limits](./vixi-computer-comparison.md).
+
+</section>
+
+<section class="tool-part tool-cards">
 
 - **Works in the background.** Clicks, keys and strokes go to the agent's window only. Your pointer, your keyboard and the
   window you are in stay yours. An app that puts itself in front is sent back at once.
@@ -30,41 +72,87 @@ draw. Underneath, [cua-driver](https://github.com/trycua/cua) delivers the input
 - **Careful by default.** Password managers are off limits, password fields can't be typed into, and terminals, System
   Settings, mail and the clipboard always ask ([SECURITY.md](./vixi-computer-security.md)).
 
+</section>
+
+<section class="tool-part">
+
 ## See it work
 
 Three recordings of agents using Vixi Computer Use on their own, while somebody types in TextEdit. The full videos are at
 **[tavix.dev/computer](https://tavix.dev/computer)**, at their original speed: only the waits before the first call and after the
 last one are cut. They were filmed in a macOS virtual machine by [`scripts/demo.mjs`](https://github.com/AradHajari/vixi-computer/blob/main/scripts/demo.mjs).
 
-| Video                                      | Model             | Length      | Tokens | API cost |
-| ------------------------------------------ | ----------------- | ----------- | -----: | -------: |
-| A report and a whiteboard, one spreadsheet | Gemini Helium     | 4 min 12 s  |  1.74M |    $0.46 |
-| The Starry Night, by hand                  | Gemini Helium     | 18 min 21 s |  2.80M |    $0.86 |
-| A bearing housing, from its drawing        | Claude Sonnet 5.6 | 16 min 14 s |  9.97M |    $2.31 |
-
 Costs are the list prices of December 22, 2026 ([Gemini](https://aistudio.google.com/docs/pricing),
 [Claude](https://platform.claude.com/docs/en/about-claude/pricing)). Most of the tokens are the conversation, which a model reads
 again with every call: 92 to 98% of the input came from the cache.
 
-**A report and a whiteboard, one spreadsheet** (above). **Gemini Helium** reads sales from a PDF and costs from a
+<div class="tool-film">
+
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-computer/sheet.jpg?v=a92f6772" src="https://tavix.dev/vixi-computer/sheet.mp4?v=a92f6772" aria-label="An agent builds a spreadsheet with formulas and a chart from a PDF and a photo, while someone types in TextEdit"><a href="https://tavix.dev/computer">An agent builds a spreadsheet with formulas and a chart from a PDF and a photo, while someone types in TextEdit</a></video>
+
+<div>
+
+### A report and a whiteboard, one spreadsheet
+
+**Gemini Helium** reads sales from a PDF and costs from a
 photo of a whiteboard, types them into LibreOffice Calc, adds formulas for revenue, profit and margin, sorts and formats the
 table, inserts a titled chart and saves the file. It takes 27 tool calls, 22 of them batches of steps.
 
-**The Starry Night, by hand** (below). **Gemini Helium** looks at Van Gogh's painting in Preview and paints it in
-[Krita](https://krita.org) with 682 brush strokes, in 29 tool calls.
+<p class="tool-note">Gemini Helium · 4 min 12 s</p>
+
+</div>
+
+<dl><div><dt>Tokens</dt><dd>1.74M</dd></div><div><dt>API cost</dt><dd>$0.46</dd></div></dl>
+
+</div>
+
+<div class="tool-film">
 
 <video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-computer/painting.jpg?v=21c0274a" src="https://tavix.dev/vixi-computer/painting.mp4?v=21c0274a" aria-label="Gemini Helium paints The Starry Night in Krita"><a href="https://tavix.dev/computer">Gemini Helium paints The Starry Night in Krita</a></video>
 
-**A bearing housing, from its drawing** (below). **Claude Sonnet 5.6** reads the dimensions from a technical drawing and models
+<div>
+
+### The Starry Night, by hand
+
+**Gemini Helium** looks at Van Gogh's painting in Preview and paints it in
+[Krita](https://krita.org) with 682 brush strokes, in 29 tool calls.
+
+<p class="tool-note">Gemini Helium · 18 min 21 s</p>
+
+</div>
+
+<dl><div><dt>Tokens</dt><dd>2.80M</dd></div><div><dt>API cost</dt><dd>$0.86</dd></div></dl>
+
+</div>
+
+<div class="tool-film">
+
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-computer/housing.jpg?v=a1272689" src="https://tavix.dev/vixi-computer/housing.mp4?v=a1272689" aria-label="Claude Sonnet 5.6 models a bearing housing in Blender from its technical drawing"><a href="https://tavix.dev/computer">Claude Sonnet 5.6 models a bearing housing in Blender from its technical drawing</a></video>
+
+<div>
+
+### A bearing housing, from its drawing
+
+**Claude Sonnet 5.6** reads the dimensions from a technical drawing and models
 the part in [Blender](https://www.blender.org) with the mouse and the keyboard, as a person would: a plate with a boss, a bearing
 seat and bore, two sets of holes, four ribs and the bolts. Then it gives them materials, sets up a camera and renders the picture.
 Blender says nothing about its windows to macOS, so all 671 steps go by pictures.
 
-<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-computer/housing.jpg?v=a1272689" src="https://tavix.dev/vixi-computer/housing.mp4?v=a1272689" aria-label="Claude Sonnet 5.6 models a bearing housing in Blender from its technical drawing"><a href="https://tavix.dev/computer">Claude Sonnet 5.6 models a bearing housing in Blender from its technical drawing</a></video>
-
 - **Work:** 88 tool calls, 80 of them batches of steps.
 - **Check:** a [script](https://github.com/AradHajari/vixi-computer/blob/main/scripts/demo/housing-check.py) compared the saved file with the drawing. The housing is one solid part, and all 18 checks passed, from the size of every hole to the bolts in their counterbores.
 - **Limits:** the drawing was made for this demo. No scripting was allowed, and the agent was told so.
+
+<p class="tool-note">Claude Sonnet 5.6 · 16 min 14 s</p>
+
+</div>
+
+<dl><div><dt>Tokens</dt><dd>9.97M</dd></div><div><dt>API cost</dt><dd>$2.31</dd></div></dl>
+
+</div>
+
+</section>
+
+<section class="tool-part">
 
 ## Quick start
 
@@ -104,6 +192,10 @@ npm run build:all
 **Remove:** `node dist/cli.mjs stop`, then delete the server entry in your client, `~/.vixi-computer`, and Vixi Computer Use in
 System Settings → Privacy & Security.
 
+</section>
+
+<section class="tool-part">
+
 ## Staying in control
 
 | To                                   | Use                                                                               |
@@ -116,6 +208,10 @@ System Settings → Privacy & Security.
 The bar shrinks to a dot after a moment and opens when you point at it. After 15 seconds without work the outline fades, and
 after 90 seconds everything is gone. If you put a window of your own on top, it covers the agent's cursor too. The labels
 follow your Mac's language, in 23 languages.
+
+</section>
+
+<section class="tool-part">
 
 ## Tools
 
@@ -148,6 +244,10 @@ window 165 "Q3 profit.ods" (LibreOffice), changes:
 
 Every tool has a strict JSON schema and MCP annotations, so clients can tell reading from acting.
 
+</section>
+
+<section class="tool-part">
+
 ## How it works
 
 ```
@@ -165,6 +265,10 @@ delivered to that one window as the cursor lands.
 - **[Protocol](./vixi-computer-protocol.md)**: the messages between the parts.
 - **[Comparison](./vixi-computer-comparison.md)**: the same tasks with cua-driver and Peekaboo, graded from the files they leave, and where
   the others do better.
+
+</section>
+
+<section class="tool-part">
 
 ## Configuration
 
@@ -188,6 +292,10 @@ delivered to that one window as the cursor lands.
 | `lease_busy`                                                             | Another agent is working in that window                                                                                              |
 | `no_visible_change` in a painting app                                    | Some apps don't repaint a canvas that is fully covered. Leave part of the window visible                                             |
 
+</section>
+
+<section class="tool-part">
+
 ## Development
 
 ```sh
@@ -201,6 +309,12 @@ npm run bench:schema       # tokens the tool list costs, next to other servers
 
 [CONTRIBUTING.md](https://github.com/AradHajari/vixi-computer/blob/main/CONTRIBUTING.md) has the setup and what a pull request needs.
 
+</section>
+
+<section class="tool-part">
+
 ## License
 
 [MIT](https://github.com/AradHajari/vixi-computer/blob/main/LICENSE). cua-driver is MIT too; see [NOTICE](https://github.com/AradHajari/vixi-computer/blob/main/NOTICE).
+
+</section>

@@ -6,6 +6,8 @@ import * as NodeCrypto from "node:crypto";
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 
+import { toolGuide } from "./tool-guide.mjs";
+
 const OUT = NodePath.resolve(import.meta.dirname, "../../../docs/user");
 const MEDIA = NodePath.resolve(import.meta.dirname, "../../marketing/public");
 const OWNER = "https://github.com/AradHajari";
@@ -16,6 +18,7 @@ const TOOLS = [
     repo: "vixi-chrome",
     name: "Vixi for Chrome",
     page: "https://tavix.dev/chrome",
+    install: "#quick-start",
     videos: {
       "docs/media/sheets-demo.gif": ["sheets", 1440, 900],
       "docs/media/paint-demo.gif": ["starry-night", 1440, 900],
@@ -25,7 +28,7 @@ const TOOLS = [
       "README.md": ["vixi-chrome", "Guide"],
       "docs/ARCHITECTURE.md": ["vixi-chrome-architecture", "How it works"],
       "SECURITY.md": ["vixi-chrome-security", "Security"],
-      "docs/COMPARISON.md": ["vixi-chrome-comparison", "Comparison"],
+      "docs/COMPARISON.md": ["vixi-chrome-comparison", "Benchmarks"],
       "docs/PROTOCOL.md": ["vixi-chrome-protocol", "Protocol"],
     },
   },
@@ -33,6 +36,7 @@ const TOOLS = [
     repo: "vixi-computer",
     name: "Vixi Computer Use",
     page: "https://tavix.dev/computer",
+    install: "#quick-start",
     videos: {
       "docs/media/sheet-demo.gif": ["sheet", 1440, 900],
       "docs/media/painting-demo.gif": ["painting", 1440, 900],
@@ -42,7 +46,7 @@ const TOOLS = [
       "README.md": ["vixi-computer", "Guide"],
       "docs/ARCHITECTURE.md": ["vixi-computer-architecture", "How it works"],
       "SECURITY.md": ["vixi-computer-security", "Security"],
-      "docs/COMPARISON.md": ["vixi-computer-comparison", "Comparison"],
+      "docs/COMPARISON.md": ["vixi-computer-comparison", "Benchmarks"],
       "docs/PROTOCOL.md": ["vixi-computer-protocol", "Protocol"],
     },
   },
@@ -50,6 +54,7 @@ const TOOLS = [
     repo: "vixi-memory",
     name: "Vixi Memory",
     page: "https://tavix.dev/memory",
+    install: "#install",
     videos: {
       "docs/media/demo.gif": ["demo", 1920, 1080],
     },
@@ -116,9 +121,14 @@ for (const tool of TOOLS.filter(({ repo }) => only.length === 0 || only.includes
       title.includes("Vixi") || file.endsWith("PAPER.md")
         ? title
         : `${tool.name} ${title.toLowerCase()}`;
+    const repository = `${OWNER}/${tool.repo}`;
+    const isGuide = file === "README.md";
+    const front = `---\nsidebar:\n  label: ${label}\n${isGuide ? "mode: wide\n" : ""}---\n\n# ${heading}\n\n`;
     NodeFS.writeFileSync(
       NodePath.join(OUT, `${slug}.md`),
-      `---\nsidebar:\n  label: ${label}\n---\n\n# ${heading}\n\n> From the [${tool.repo} repository](${OWNER}/${tool.repo}/blob/main/${file}).\n${text}`,
+      isGuide
+        ? front + toolGuide(text, { ...tool, repository })
+        : `${front}> From the [${tool.repo} repository](${repository}/blob/main/${file}).\n${text}`,
     );
     console.log(`${tool.repo}/${file} -> docs/user/${slug}.md`);
   }

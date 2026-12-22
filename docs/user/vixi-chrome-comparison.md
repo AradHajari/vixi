@@ -1,6 +1,6 @@
 ---
 sidebar:
-  label: Comparison
+  label: Benchmarks
 ---
 
 # Vixi for Chrome compared with other browser MCP servers

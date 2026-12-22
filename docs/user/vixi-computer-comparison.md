@@ -1,6 +1,6 @@
 ---
 sidebar:
-  label: Comparison
+  label: Benchmarks
 ---
 
 # Vixi Computer Use compared with other Mac control MCP servers

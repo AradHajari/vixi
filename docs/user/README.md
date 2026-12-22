@@ -55,16 +55,16 @@ Vixi is an open-source control plane for coding agents. It gives the coding agen
 - [Guide](./vixi-chrome.md) — Agents working in your own signed-in Chrome: install, pairing, tools, settings, and fixes.
 - [How it works](./vixi-chrome-architecture.md) — Sharing one browser between you and your agents, hidden tabs, batches, and reading pages.
 - [Security](./vixi-chrome-security.md) — What is protected, how, and what is not.
-- [Comparison](./vixi-chrome-comparison.md) — Tokens and speed next to other browser MCP servers.
+- [Benchmarks](./vixi-chrome-comparison.md) — Tokens and speed next to other browser MCP servers.
 - [Protocol](./vixi-chrome-protocol.md) — The messages between the server and the extension.
-- [Demo videos](https://tavix.dev/chrome) — Uncut recordings and benchmarks.
+- [Demo videos](https://tavix.dev/chrome) — Agents at work, and benchmarks.
 
 ### Vixi Computer Use
 
 - [Guide](./vixi-computer.md) — Agents using your desktop apps in the background: install, permissions, tools, and settings.
 - [How it works](./vixi-computer-architecture.md) — One call from start to finish, the cursor, and why your window stays in front.
 - [Security](./vixi-computer-security.md) — What is protected, how, and what is not.
-- [Comparison](./vixi-computer-comparison.md) — The same tasks with other computer-use MCP servers.
+- [Benchmarks](./vixi-computer-comparison.md) — The same tasks with other computer-use MCP servers.
 - [Protocol](./vixi-computer-protocol.md) — The messages between the client, the daemon, and the overlay.
 - [Demo videos](https://tavix.dev/computer) — Agents at work, at original speed.
 
