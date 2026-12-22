@@ -69,6 +69,7 @@ export const STATIC_PAGES = [
   { path: "/", priority: "1.0" },
   { path: "/download", priority: "0.9" },
   { path: "/chrome", priority: "0.8" },
+  { path: "/computer", priority: "0.8" },
   { path: "/legal", priority: "0.3" },
   { path: "/privacy-policy", priority: "0.3" },
   { path: "/security-policy", priority: "0.3" },

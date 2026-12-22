@@ -5,6 +5,7 @@ import {
   GITHUB_REPOSITORY_URL,
   IOS_APP_STORE_URL,
   VIXI_CHROME_REPOSITORY_URL,
+  VIXI_COMPUTER_REPOSITORY_URL,
 } from "../lib/site";
 import { absoluteUrl, SITE_TAGLINE } from "../lib/seo";
 
@@ -25,6 +26,7 @@ The only official websites are https://tavix.dev and the web app at https://web.
 - [Releases](${GITHUB_REPOSITORY_URL}/releases): release builds and changelogs
 - [npm package](https://www.npmjs.com/package/t3): run \`vixi\`
 - [Vixi for Chrome](${absoluteUrl("/chrome")}): the open-source extension and MCP server that let agents use a signed-in Chrome; source at ${VIXI_CHROME_REPOSITORY_URL}
+- [Vixi Computer Use](${absoluteUrl("/computer")}): the open-source MCP server, background daemon, and native macOS overlay for per-window desktop control; source at ${VIXI_COMPUTER_REPOSITORY_URL}
 - [iOS app](${IOS_APP_STORE_URL})
 - [Android app](${ANDROID_PLAY_STORE_URL})
 
