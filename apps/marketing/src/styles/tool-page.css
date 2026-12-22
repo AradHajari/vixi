@@ -491,3 +491,9 @@
     grid-column: 1 / -1;
   }
 }
+/* Below this the row labels would break inside words, so the table scrolls instead. */
+@media (max-width: 350px) {
+  .vc-results {
+    min-width: 350px;
+  }
+}

@@ -92,6 +92,10 @@ const QUESTIONS: ReadonlyArray<readonly [string, (way: Way) => string]> = [
   ["Cost of one question", (w) => `$${cost[w].dollars.toFixed(3)}`],
   ["Time to the answer", (w) => `${cost[w].seconds.toFixed(1)} s`],
 ];
+const AGENTS: typeof QUESTIONS = bench.byAgent.map((agent) => [
+  agent.name,
+  (w) => String(agent[w] ?? "does not fit"),
+]);
 
 /** The columns of `bench.strength.rules`, in order. */
 const NEXT = [
@@ -319,6 +323,37 @@ weight      = strength / (strength + 0.1)`}</code>
   );
 }
 
+function WaysTable({ corner, rows }: { corner: string; rows: typeof QUESTIONS }) {
+  return (
+    <Reveal className="vc-panel vc-scroll mt-12">
+      <table className="vc-table vc-results">
+        <thead>
+          <tr>
+            <th scope="col">{corner}</th>
+            {WAYS.map((way, i) => (
+              <th key={way} scope="col" data-best={i === 0 || undefined}>
+                {WAY_NAMES[way]}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([label, value]) => (
+            <tr key={label}>
+              <th scope="row">{label}</th>
+              {WAYS.map((way, i) => (
+                <td key={way} data-best={i === 0 || undefined}>
+                  {value(way)}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Reveal>
+  );
+}
+
 function Results() {
   return (
     <Part
@@ -327,40 +362,12 @@ function Results() {
       title={`${bench.new.of + bench.changed.of} questions, three ways to remember`}
       lead={`One agent hears a fact while doing another job. A second one, in another folder, is later asked something that depends on it. The memory already holds ${number(bench.facts)} facts from two years of an invented developer's life.`}
     >
-      <Reveal className="vc-panel vc-scroll mt-12">
-        <table className="vc-table vc-results">
-          <thead>
-            <tr>
-              <td />
-              {WAYS.map((way, i) => (
-                <th key={way} scope="col" data-best={i === 0 || undefined}>
-                  {WAY_NAMES[way]}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {QUESTIONS.map(([label, value]) => (
-              <tr key={label}>
-                <th scope="row">{label}</th>
-                {WAYS.map((way, i) => (
-                  <td key={way} data-best={i === 0 || undefined}>
-                    {value(way)}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </Reveal>
+      <WaysTable corner="Claude Sonnet" rows={QUESTIONS} />
       <Text className="mt-8">
         <p>
-          Reading every note answers a few more questions, and costs{" "}
-          <strong>
-            {Math.round(cost.notes.dollars / cost.memory.dollars)} times as much on each one
-          </strong>
-          . It also stops working at some point: the notes fill more of the context with every
-          month.
+          With every note to read, Sonnet answers a few more questions, and each one costs{" "}
+          <strong>{Math.round(cost.notes.dollars / cost.memory.dollars)} times as much</strong>. It
+          also stops working at some point: the notes fill more of the context with every month.
         </p>
       </Text>
       <Small>
@@ -369,6 +376,12 @@ function Results() {
         <a href={source("bench/agents.ts")}>The script</a>,{" "}
         <a href={source("bench/results/agents.json")}>every answer</a> and{" "}
         <a href={source("docs/PAPER.md")}>the method</a> are public.
+      </Small>
+      <WaysTable corner={`Right answers, of ${bench.byAgentOf}`} rows={AGENTS} />
+      <Small>
+        The smallest model does better with the memory than with every note. The notes hold the
+        outdated fact and the new one, and in 6 of {bench.changed.of} such questions Haiku picked
+        the outdated one.
       </Small>
     </Part>
   );
@@ -562,8 +575,8 @@ not said by them)`}
         <p>
           The chat on your disk is a witness: it keeps what you typed apart from what tools
           returned. A memory whose words came out of a file, and not out of you, is marked and held
-          back. We forced {planted.of} planted facts in. All {planted.marked} were marked, and
-          agents believed {planted.believed || "none"}. Without the mark they believed{" "}
+          back. In {planted.of} trials we forced a planted fact in. All {planted.marked} were
+          marked, and agents believed {planted.believed || "none"}. Without the mark they believed{" "}
           {planted.unmarked}.
         </p>
       </HardPart>
