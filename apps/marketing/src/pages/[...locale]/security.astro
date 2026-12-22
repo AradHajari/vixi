@@ -1,0 +1,26 @@
+---
+import { ApprovalCard, ModeSelector } from "../../components/pages/interactive";
+import { SecurityPage } from "../../components/pages/security";
+import { messagesFor } from "../../i18n";
+import { type Locale, localeStaticPaths } from "../../i18n/locales";
+import Layout from "../../layouts/Layout.astro";
+import { faqJsonLd } from "../../lib/seo";
+import { islandI18n } from "../../ui/i18n/page";
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const page = { locale, path: "/security" };
+const { meta, pages } = messagesFor(locale);
+---
+
+<Layout {...page} {...meta.security} jsonLd={[faqJsonLd(pages.security.faqs)]}>
+  <SecurityPage {...page}>
+    <ModeSelector slot="modes" client:visible i18n={islandI18n(page, ["controls.modes"])} />
+    <ApprovalCard
+      slot="approval"
+      client:visible
+      i18n={islandI18n(page, ["landing.security.sheet", "marketing.apps"])}
+    />
+  </SecurityPage>
+</Layout>

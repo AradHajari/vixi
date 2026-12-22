@@ -1,0 +1,15 @@
+---
+import { AboutPage } from "../../components/pages/about";
+import { messagesFor } from "../../i18n";
+import { type Locale, localeStaticPaths } from "../../i18n/locales";
+import Layout from "../../layouts/Layout.astro";
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const page = { locale, path: "/about" };
+---
+
+<Layout {...page} {...messagesFor(locale).meta.about}>
+  <AboutPage {...page} />
+</Layout>

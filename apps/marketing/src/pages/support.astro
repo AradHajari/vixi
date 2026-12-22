@@ -1,0 +1,61 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { GITHUB_REPOSITORY_URL } from "../lib/site";
+
+const email = "support@tavix.dev";
+---
+
+<Layout
+  title="Support"
+  description="Get help with Vixi: find an answer in the docs, report a bug, or write to us."
+>
+  <header class="border-b border-line">
+    <div class="container-text pb-10 pt-14 sm:pt-20 lg:pb-14">
+      <h1 class="display-1">Support</h1>
+      <p class="lead mt-5 max-w-[620px]">Most answers are in the docs. For the rest, write to us.</p>
+    </div>
+  </header>
+  <div class="container-text pb-24 pt-10 lg:pb-32 lg:pt-14">
+    <article class="prose-vixi max-w-[720px]">
+      <section id="answers">
+        <h2>Find an answer</h2>
+        <ul>
+          <li><a href="/docs/faq">Common questions</a></li>
+          <li><a href="/docs/install">Install Vixi and connect an agent</a></li>
+          <li><a href="/docs/remote-access">Reach your computer from other devices</a></li>
+          <li><a href="/docs/t3-connect-troubleshooting">Fix a problem with Vixi Connect</a></li>
+          <li><a href="/docs">All docs</a></li>
+        </ul>
+      </section>
+
+      <section id="bugs">
+        <h2>Report a bug</h2>
+        <p>
+          Open an issue on GitHub. Say what you did, what you expected and what happened, and add your
+          Vixi version. Issues are public, so leave out private code and keys.
+        </p>
+        <p>
+          <a href={`${GITHUB_REPOSITORY_URL}/issues/new/choose`} class="btn-pill btn-pill-primary"
+            >Open an issue</a
+          >
+        </p>
+      </section>
+
+      <section id="contact">
+        <h2>Write to us</h2>
+        <p>
+          For anything private, such as your account, email <a href={`mailto:${email}`}>{email}</a>.
+          Please never send passwords or keys.
+        </p>
+      </section>
+
+      <section id="security">
+        <h2>Report a security problem</h2>
+        <p>
+          Do not open an issue for it. The <a href="/security-policy#reporting">security policy</a> explains
+          how to report it in private.
+        </p>
+      </section>
+    </article>
+  </div>
+</Layout>

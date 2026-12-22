@@ -1,0 +1,550 @@
+{
+  "ui": {
+    "placeholder": "Demandez une modification",
+    "listening": "À l’écoute sur votre téléphone",
+    "spokenOnPhone": "Dit sur votre téléphone",
+    "thinking": "Réflexion…",
+    "steps": "Étapes",
+    "stepsN": "{n, plural, one {# étape} other {# étapes}}",
+    "notNow": "Plus tard",
+    "label": "Démo « {title} ». La demande : {prompt}",
+    "play": "Lire la démo",
+    "pause": "Mettre la démo en pause"
+  },
+  "pr": {
+    "checksRunning": "Vérifications en cours",
+    "checksPassed": "Vérifications réussies",
+    "merged": "Fusionnée"
+  },
+  "memoryList": {
+    "title": "Ce que vos agents retiennent",
+    "saved": "enregistré à l’instant",
+    "note": "Vous pouvez tout voir, tout modifier ou tout faire oublier."
+  },
+  "showcase": {
+    "tabs": "Démos"
+  },
+  "devices": {
+    "phone": "Votre téléphone, en déplacement",
+    "computer": "Votre ordinateur, à la maison",
+    "placeholder": "Demandez…"
+  },
+  "reel": {
+    "region": "Ce que Vixi sait faire",
+    "choose": "Choisir une démo",
+    "summary": "{label}. Vous demandez : {request} {steps}.",
+    "previous": "Démo précédente",
+    "next": "Démo suivante",
+    "play": "Lecture",
+    "pause": "Pause",
+    "films": {
+      "coding": {
+        "label": "Code",
+        "request": "Corrige le ticket #218 avec Claude Code et Codex.",
+        "steps": [
+          "Ticket #218 lu",
+          "Claude Code a commencé une correction",
+          "Codex en a commencé une autre",
+          "S’est souvenu : petites modifications",
+          "Tests exécutés sur les deux"
+        ],
+        "result": {
+          "tests": "Tests",
+          "passed": "{count} réussis",
+          "change": "Modification",
+          "pick": "Votre choix",
+          "other": "Plus de changements"
+        },
+        "approval": {
+          "kind": "Pull request",
+          "title": "L’ouvrir avec la correction de Claude Code ?",
+          "rows": [
+            ["Titre", "Stopper les doubles débits"],
+            ["Tests", "49 réussis"]
+          ],
+          "allow": "Ouvrir la pull request",
+          "done": "Pull request #219 ouverte"
+        },
+        "follow": "Liée au ticket #218"
+      },
+      "memory": {
+        "label": "Mémoire",
+        "request": "Crée un nouveau projet, configuré comme le dernier.",
+        "steps": [
+          "S’est souvenu de vos habitudes",
+          "Projet créé",
+          "Vos règles de lint ajoutées",
+          "Premiers tests exécutés",
+          "Dépôt préparé"
+        ],
+        "result": {
+          "rows": [
+            ["Utilise pnpm", "Dit à Claude Code en mai"],
+            ["Petites pull requests", "Dit à Codex la semaine dernière"]
+          ],
+          "remembered": "Retenu"
+        },
+        "approval": {
+          "kind": "GitHub",
+          "title": "Créer le dépôt ?",
+          "rows": [
+            ["Nom", "acme/storefront"],
+            ["Visibilité", "Privé"]
+          ],
+          "allow": "Créer",
+          "done": "Dépôt créé"
+        },
+        "follow": "Nouveautés gardées pour vos autres agents"
+      },
+      "pullRequests": {
+        "label": "Pull requests",
+        "request": "Relis les pull requests qui m’attendent.",
+        "steps": [
+          "Deux vous attendent",
+          "Chaque modification lue",
+          "S’est souvenu de vos règles de relecture",
+          "Tests exécutés",
+          "Commentaires rédigés"
+        ],
+        "result": {
+          "rows": [
+            ["Paniers enregistrés", "#231 · 6 fichiers", "Prêt"],
+            ["Appliquer la taxe par région", "#233 · 3 fichiers", "À modifier"]
+          ]
+        },
+        "approval": {
+          "kind": "Relecture",
+          "title": "La publier en votre nom ?",
+          "rows": [
+            ["Approuver", "#231"],
+            ["Commentaires", "2 sur #233"]
+          ],
+          "allow": "Publier la relecture",
+          "done": "Relecture publiée"
+        },
+        "follow": "Suit #233 jusqu’à la correction"
+      },
+      "chrome": {
+        "label": "Votre Chrome",
+        "request": "Télécharge mes trois dernières factures et additionne-les.",
+        "steps": [
+          "Facturation ouverte dans votre Chrome",
+          "Vous étiez déjà connecté",
+          "Trois factures trouvées",
+          "S’est souvenu où vous les rangez",
+          "Total calculé : $148.00"
+        ],
+        "result": {
+          "months": ["Septembre", "Octobre", "Novembre"]
+        },
+        "approval": {
+          "kind": "Fichiers",
+          "title": "Les enregistrer dans Finances ?",
+          "rows": [
+            ["Fichiers", "3 PDF"],
+            ["Total", "$148.00"]
+          ],
+          "allow": "Enregistrer",
+          "done": "Enregistrées dans Finances"
+        },
+        "follow": "Onglet refermé"
+      },
+      "computer": {
+        "label": "Votre ordinateur",
+        "request": "Mets ces totaux dans mon tableau de budget.",
+        "steps": [
+          "Excel trouvé, ouvert en arrière-plan",
+          "Feuille lue",
+          "S’est souvenu de vos colonnes",
+          "Nouvelle ligne saisie",
+          "Total vérifié"
+        ],
+        "result": {
+          "background": "En arrière-plan",
+          "columns": ["Sept.", "Oct.", "Nov.", "Total"]
+        },
+        "approval": {
+          "kind": "Excel",
+          "title": "Enregistrer les modifications ?",
+          "rows": [
+            ["Fichier", "Budget.xlsx"],
+            ["Modification", "Une nouvelle ligne"]
+          ],
+          "allow": "Enregistrer",
+          "done": "Enregistré"
+        },
+        "follow": "Votre curseur n’a pas bougé"
+      },
+      "phone": {
+        "label": "Votre téléphone",
+        "request": "Publie la 2.4 si les tests passent.",
+        "steps": [
+          "Connecté à votre ordinateur",
+          "Tests exécutés",
+          "S’est souvenu de vos étapes de publication",
+          "Version préparée",
+          "Notes de version rédigées"
+        ],
+        "result": {
+          "computer": ["Votre ordinateur", "312 tests réussis"],
+          "phone": ["Votre téléphone", "Prêt à publier"]
+        },
+        "approval": {
+          "kind": "Version",
+          "title": "Publier la 2.4 ?",
+          "rows": [
+            ["Tests", "312 réussis"],
+            ["Notes", "8 modifications"]
+          ],
+          "allow": "Publier",
+          "done": "Publiée"
+        },
+        "follow": "Alerte envoyée sur votre téléphone"
+      }
+    }
+  },
+  "code": {
+    "title": "Stopper les doubles débits",
+    "prompt": "Corrige le ticket #218 : certains clients sont débités deux fois.",
+    "issue": "Débité deux fois si j’appuie deux fois sur « Payer »",
+    "worktree": "Une copie à part de votre code",
+    "passed": "{count} réussis",
+    "modes": {
+      "label": "Choisir quoi regarder",
+      "compare": "Comparer"
+    },
+    "status": {
+      "read": "Lecture du ticket…",
+      "test": "Exécution des tests…",
+      "fix": "Correction des erreurs trouvées…",
+      "ask": "En attente de votre accord…",
+      "open": "Ouverture de la pull request…",
+      "merge": "En attente des vérifications…"
+    },
+    "steps": {
+      "reading": "Lecture du ticket #218…",
+      "read": "Ticket #218 lu",
+      "recalling": "Consultation de la mémoire…",
+      "recalled": "S’est souvenu : petite modification, avec un test",
+      "working": "{engine} travaille…",
+      "testing": "Exécution des tests…",
+      "fixing": "Correction…",
+      "opening": "Ouverture de la pull request…",
+      "opened": "Pull request #{number} ouverte",
+      "checking": "Vérifications en cours…",
+      "checked": "Vérifications réussies",
+      "merging": "Fusion…",
+      "merged": "Fusionnée dans main"
+    },
+    "claude": {
+      "note": "Moins de changements",
+      "files": ["PayButton.tsx", "pay.test.ts"],
+      "plan": "Deux appuis envoient deux paiements. Je donne à chaque panier sa propre clé.",
+      "edited": "2 fichiers modifiés",
+      "firstRun": "Tests : 1 échec",
+      "retry": "La clé change quand le panier est mis à jour. Je garde la première.",
+      "fixed": "Première clé conservée"
+    },
+    "codex": {
+      "note": "Test en plus",
+      "files": ["pay.ts", "orders.test.ts"],
+      "plan": "Le serveur débite sans vérifier s’il existe déjà une commande. Je vais vérifier d’abord.",
+      "edited": "4 fichiers modifiés",
+      "firstRun": "Tests : 2 échecs",
+      "retry": "Les commandes remboursées étaient ignorées par erreur. Je les mets à part.",
+      "fixed": "Commandes remboursées gérées"
+    },
+    "open": {
+      "kind": "Pull request",
+      "title": "L’ouvrir ?",
+      "change": "Modification",
+      "tests": "Tests",
+      "allow": "Ouvrir la pull request",
+      "done": "Approuvé"
+    },
+    "merge": {
+      "kind": "Fusion",
+      "title": "Fusionner quand les vérifications passent ?",
+      "pullRequest": "Pull request",
+      "change": "Modification",
+      "allow": "Fusionner",
+      "done": "Fusion dès que les vérifications passent"
+    },
+    "reply": "Corrigé. {tests} tests réussis, et la pull request #{number} est fusionnée.",
+    "done": "Terminé, fusionné",
+    "stats": {
+      "change": "Modification",
+      "tests": "Tests",
+      "files": "Fichiers",
+      "time": "Durée"
+    },
+    "compare": {
+      "title": "deux corrections",
+      "agents": "2 agents",
+      "sending": "Envoi aux deux…",
+      "sent": "Envoyé aux deux agents",
+      "running": "Les deux travaillent…",
+      "choosing": "En attente de votre choix…",
+      "result": "{engine} : {count} réussis",
+      "summary": "Les deux corrections marchent. Claude Code a changé moins de code, et Codex a ajouté un test pour les remboursements.",
+      "hint": "Choisissez une correction pour ouvrir sa pull request",
+      "working": "En cours",
+      "pick": "Choisir cette correction",
+      "picked": "Votre choix",
+      "pickLabel": "Choisir la correction de {engine}",
+      "opened": "Ouverte",
+      "merged": "Fusionnée"
+    }
+  },
+  "scenes": {
+    "memory": {
+      "tab": "Mémoire",
+      "learnMore": "En savoir plus sur Vixi Memory",
+      "title": "Mémoire",
+      "prompt": "Ajoute une date de livraison à la page de paiement.",
+      "status": {
+        "recall": "Consultation de la mémoire…",
+        "work": "Codex travaille…",
+        "ask": "En attente de votre accord…",
+        "open": "Ouverture de la pull request…"
+      },
+      "steps": [
+        ["Consultation de la mémoire…", "S’est souvenu de trois choses"],
+        ["Ajout d’un sélecteur de date…", "pnpm utilisé, pas npm"],
+        ["Création du champ…", "DatePicker.tsx modifié"],
+        ["Exécution des tests…", "61 tests réussis"]
+      ],
+      "approval": {
+        "kind": "Pull request",
+        "title": "L’ouvrir ?",
+        "change": "Modification",
+        "reviewer": "Relecture",
+        "allow": "Ouvrir la pull request",
+        "done": "Pull request #242 ouverte"
+      },
+      "reply": "C’est fait, comme vous aimez : pnpm, une petite modification, et Maya pour la relecture.",
+      "done": "Terminé",
+      "items": [
+        ["Gestionnaire de paquets", "pnpm, jamais npm"],
+        ["Pull requests", "Petites, avec un test"],
+        ["Relecture du paiement", "Maya"],
+        ["Dates", "La semaine commence le lundi"]
+      ],
+      "file": {
+        "empty": "Nouveau fichier",
+        "tests": "61 réussis"
+      }
+    },
+    "pullRequests": {
+      "tab": "Pull requests",
+      "learnMore": "En savoir plus sur les pull requests",
+      "title": "Pull requests",
+      "prompt": "Quelles pull requests m’attendent ? Relis la plus urgente.",
+      "status": {
+        "read": "Consultation de vos pull requests…",
+        "review": "Relecture de #233…",
+        "ask": "En attente de votre accord…",
+        "wait": "En attente des vérifications…"
+      },
+      "steps": [
+        ["Consultation de cinq pull requests…", "Trois vous attendent, dont une urgente"],
+        ["Lecture de la modification…", "3 fichiers lus, 1 commentaire"],
+        ["Exécution des tests…", "118 tests réussis"],
+        ["Vérifications en cours…", "Vérifications réussies"],
+        ["Fusion…", "#233 fusionnée"]
+      ],
+      "approval": {
+        "kind": "Relecture",
+        "title": "L’approuver, et fusionner quand les vérifications passent ?",
+        "pullRequest": "Pull request",
+        "tests": "Tests",
+        "passed": "118 réussis",
+        "allow": "Approuver",
+        "done": "Approuvé"
+      },
+      "reply": "#233 est fusionnée. Ensuite : #231 et #236.",
+      "done": "Terminé, fusionné",
+      "list": "Pull requests",
+      "rows": [
+        ["Appliquer la taxe par région", "Omar", "Urgente"],
+        ["Paniers enregistrés", "Lena", "Vous attend"],
+        ["Nouvel e-mail de commande", "Sam", "Vous attend"],
+        ["Mise à jour du guide", "Jo", "Approuvée"],
+        ["Connexion par clé d’accès", "Kim", "Brouillon"]
+      ],
+      "comment": "Gère les régions sans taux de taxe. Bien vu.",
+      "comments": "1 commentaire"
+    },
+    "chrome": {
+      "tab": "Chrome",
+      "learnMore": "En savoir plus sur Vixi for Chrome",
+      "title": "Votre Chrome",
+      "prompt": "Récupère les ventes de novembre dans notre tableau de bord.",
+      "status": {
+        "open": "Au travail dans votre Chrome…",
+        "pick": "Choix de novembre…",
+        "ask": "En attente de votre accord…",
+        "download": "Téléchargement…"
+      },
+      "steps": [
+        ["Ouverture du tableau de bord…", "Ouvert, déjà connecté"],
+        ["Choix de novembre…", "Novembre choisi"],
+        ["Lecture des chiffres…", "Chiffres lus"]
+      ],
+      "approval": {
+        "kind": "Téléchargement",
+        "title": "Enregistrer le rapport ?",
+        "file": "Fichier",
+        "folder": "Dossier",
+        "allow": "Télécharger",
+        "done": "Approuvé"
+      },
+      "reply": "Novembre est dans Reports : $84,210 pour 1 932 commandes, en hausse de 12 %.",
+      "done": "Terminé",
+      "page": {
+        "title": "Ventes",
+        "today": "Aujourd’hui",
+        "november": "Novembre",
+        "export": "Exporter",
+        "stats": [
+          ["Ventes", "$2,940", "$84,210"],
+          ["Commandes", "67", "1,932"],
+          ["Croissance", "+4%", "+12%"]
+        ],
+        "saved": "Enregistré dans ~/Reports"
+      }
+    },
+    "computer": {
+      "tab": "Ordinateur",
+      "learnMore": "En savoir plus sur Vixi Computer Use",
+      "title": "Votre ordinateur",
+      "prompt": "Ajoute novembre à mon tableau de budget.",
+      "status": {
+        "find": "Recherche du tableau…",
+        "type": "Saisie dans Excel…",
+        "ask": "En attente de votre accord…",
+        "save": "Enregistrement…"
+      },
+      "steps": [
+        ["Recherche dans vos applications…", "Budget.xlsx trouvé dans Excel"],
+        ["Lecture de la feuille…", "Deux mois lus"],
+        ["Saisie de la nouvelle ligne…", "Novembre ajouté"],
+        ["Vérification de la formule…", "Total vérifié"]
+      ],
+      "approval": {
+        "kind": "Excel",
+        "title": "Enregistrer les modifications ?",
+        "change": "Modification",
+        "row": "Une nouvelle ligne",
+        "left": "Reste à dépenser",
+        "allow": "Enregistrer",
+        "done": "Enregistré"
+      },
+      "reply": "Novembre est ajouté. Tout s’est fait en arrière-plan : vos notes sont restées devant.",
+      "done": "Terminé",
+      "sheet": {
+        "app": "Excel",
+        "background": "En arrière-plan",
+        "saved": "Enregistré",
+        "columns": ["Mois", "Budget", "Dépensé"],
+        "months": ["Juillet", "Août", "Septembre", "Octobre", "Novembre"],
+        "left": "Reste"
+      },
+      "notes": {
+        "title": "Notes",
+        "you": "Vous",
+        "lines": [
+          "Idées pour le lancement du printemps",
+          "Commencer par la nouvelle page de paiement et une courte démo"
+        ]
+      }
+    },
+    "handoff": {
+      "tab": "Transfert",
+      "learnMore": "En savoir plus sur les transferts",
+      "title": "Transfert",
+      "prompt": "Claude Code a atteint sa limite. Termine avec Codex.",
+      "status": {
+        "move": "Transmission à Codex…",
+        "read": "Lecture des modifications…",
+        "work": "Codex travaille…",
+        "ask": "En attente de votre accord…",
+        "open": "Ouverture de la pull request…"
+      },
+      "steps": [
+        ["Transfert de la conversation…", "Codex a la conversation"],
+        ["Lecture de ce qui est déjà fait…", "4 fichiers modifiés lus"],
+        ["Finalisation de l’API…", "API terminée"],
+        ["Exécution des tests…", "87 tests réussis"]
+      ],
+      "approval": {
+        "kind": "Pull request",
+        "title": "L’ouvrir ?",
+        "by": "Créée par",
+        "tests": "Tests",
+        "passed": "87 réussis",
+        "allow": "Ouvrir la pull request",
+        "done": "Approuvé"
+      },
+      "reply": "C’est fait. J’ai repris à l’étape trois, sans toucher à ce que vous aviez décidé.",
+      "done": "Terminé",
+      "panel": {
+        "title": "Paniers enregistrés",
+        "sub": "Une conversation, deux agents",
+        "limit": "Limite atteinte",
+        "moved": "Codex a pris le relais",
+        "items": ["L’objectif", "Vos décisions", "4 fichiers modifiés", "Ce qui reste"],
+        "tasks": [
+          "Concevoir le panier enregistré",
+          "Créer la page",
+          "Terminer l’API",
+          "Tout tester"
+        ],
+        "opened": "Pull request #251 ouverte"
+      }
+    },
+    "devices": {
+      "title": "Téléphone et ordinateur",
+      "prompt": "Lance les tests, et publie la 2.4 s’ils passent.",
+      "status": {
+        "reach": "Connexion à votre ordinateur…",
+        "test": "Exécution des tests…",
+        "build": "Préparation de la version…",
+        "ask": "En attente de votre accord…",
+        "publish": "Publication…"
+      },
+      "steps": [
+        ["Connexion à votre ordinateur…", "Au travail sur votre ordinateur"],
+        ["Exécution des tests…", "312 tests réussis"],
+        ["Préparation de la version…", "2.4.0 prête"],
+        ["Publication…", "2.4.0 publiée"]
+      ],
+      "approval": {
+        "kind": "Version",
+        "title": "Publier la 2.4 ?",
+        "tests": "Tests",
+        "passed": "312 réussis",
+        "version": "Version",
+        "allow": "Publier",
+        "done": "Approuvé sur votre téléphone"
+      },
+      "reply": "La 2.4.0 est sortie. Les 312 tests ont réussi.",
+      "done": "Terminé, publié",
+      "log": {
+        "published": "Publiée"
+      },
+      "trips": {
+        "request": "Votre demande",
+        "ask": "Votre accord requis",
+        "approved": "Approuvé",
+        "published": "Publiée"
+      },
+      "phone": {
+        "working": "En cours…",
+        "publishing": "Publication…",
+        "approved": "Approuvé",
+        "published": "Publiée"
+      }
+    }
+  }
+}

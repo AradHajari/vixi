@@ -1,0 +1,682 @@
+{
+  "brand": {
+    "tagline": "Vixiは、すべてのAIエージェントを1つにまとめるアプリです。"
+  },
+  "meta": {
+    "home": {
+      "title": "Vixi AI：すべてのAIエージェントを1つのアプリに",
+      "description": "Claude Code、Codex、OpenCodeなどを、契約中のプランのまま1つのアプリで。記憶もブラウザーもコンピューターも共有します。無料のオープンソースです。"
+    },
+    "download": {
+      "title": "Vixiをダウンロード",
+      "description": "Mac、Windows、Linux、Android向けのVixi。ターミナルからもインストールできます。無料のオープンソースです。"
+    },
+    "pricing": {
+      "title": "料金：Vixiは無料です",
+      "description": "Vixiは無料のオープンソースアプリです。エージェントは、すでに契約しているプランで動きます。"
+    },
+    "integrations": {
+      "title": "連携",
+      "description": "Vixiで使えるコーディングエージェント、コードホスティング、Issue管理、そのほかのツール。"
+    },
+    "security": {
+      "title": "セキュリティ",
+      "description": "権限モード、承認、専用カードで渡すシークレット、自分のコンピューターに残る作業内容。Vixiで主導権を握るためのしくみです。"
+    },
+    "about": {
+      "title": "Vixi AIについて",
+      "description": "Vixi AIは、すべてのAIエージェントをまとめるオープンソースアプリを作っています。記憶は、みんなで1つです。"
+    },
+    "useCases": {
+      "title": "Vixiでできること",
+      "description": "2つのエージェントで同時にバグを直す。プルリクエストをレビューする。スマホからコンピューターを動かす。"
+    },
+    "coding": {
+      "title": "Claude CodeとCodexでコーディング",
+      "description": "1つのプロンプトを複数のエージェントに送り、結果を並べて比べて、気に入ったものをマージできます。"
+    },
+    "pullRequests": {
+      "title": "プルリクエスト",
+      "description": "エージェントと一緒に、プルリクエストのレビューからコメント、マージまで。"
+    },
+    "devices": {
+      "title": "スマホとコンピューター",
+      "description": "スマホからコンピューターでの作業を始め、大事なところだけ承認。終わったら通知が届きます。"
+    },
+    "suffix": "Vixi AI",
+    "socialImageAlt": "Vixi AI：すべてのAIエージェントを1つのアプリに"
+  },
+  "common": {
+    "language": {
+      "label": "言語",
+      "button": "言語を変更。現在の言語：{language}"
+    },
+    "theme": {
+      "toDark": "ダークモードに切り替え",
+      "toLight": "ライトモードに切り替え"
+    },
+    "skipToContent": "本文へスキップ",
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "media": {
+      "pause": "アニメーションを一時停止",
+      "play": "アニメーションを再生"
+    }
+  },
+  "header": {
+    "home": "Vixi AIホーム",
+    "download": "ダウンロード",
+    "webApp": "Webアプリ",
+    "openMenu": "メニューを開く",
+    "closeMenu": "メニューを閉じる",
+    "mainNav": "メイン",
+    "mobileNav": "モバイル"
+  },
+  "nav": {
+    "features": {
+      "label": "機能",
+      "overview": "Vixiにできることすべて",
+      "shared": "全エージェントで共有",
+      "inApp": "アプリの機能",
+      "memory": {
+        "label": "Vixi Memory",
+        "line": "1つのエージェントに伝えれば、全員が覚えます。"
+      },
+      "chrome": {
+        "label": "Vixi for Chrome",
+        "line": "サインイン済みのあなたのChromeで、エージェントが作業。"
+      },
+      "computer": {
+        "label": "Vixi Computer Use",
+        "line": "デスクトップアプリを、エージェントがバックグラウンドで操作。"
+      },
+      "devices": {
+        "label": "スマホとコンピューター",
+        "line": "スマホから自分のコンピューターを動かせます。"
+      },
+      "coding": {
+        "label": "コーディング",
+        "line": "1つのプロンプトを複数のエージェントに。いちばん良い結果を採用。"
+      },
+      "pullRequests": {
+        "label": "プルリクエスト",
+        "line": "レビュー、コメント、マージを1か所で。"
+      },
+      "handoffs": {
+        "label": "引き継ぎ",
+        "line": "チャットの途中でエージェントを切り替え。"
+      },
+      "preview": {
+        "label": "内蔵ブラウザー",
+        "line": "作っているアプリを、チャットの横で確認。"
+      },
+      "feature": {
+        "title": "2つのエージェントが同じバグを直す様子を見る",
+        "cta": "デモを見る"
+      }
+    },
+    "integrations": {
+      "label": "連携",
+      "overview": "すべての連携",
+      "agents": "エージェント",
+      "code": "コードホスティング",
+      "issues": "Issue",
+      "computer": "あなたのコンピューター",
+      "tools": "ツール",
+      "note": "どのMCPサーバーでも使えます。一度追加すれば、すべてのエージェントで使えます。"
+    },
+    "security": {
+      "label": "セキュリティ",
+      "overview": "あなたが主導権を持てるしくみ",
+      "control": "主導権はあなたに",
+      "policies": "ポリシー",
+      "modes": {
+        "label": "権限モード",
+        "line": "毎回の確認からフルアクセスまで。"
+      },
+      "approvals": {
+        "label": "承認",
+        "line": "どのデバイスからでも承認・拒否。"
+      },
+      "secrets": {
+        "label": "シークレット",
+        "line": "キーはチャットではなく、専用カードに入力。"
+      },
+      "data": {
+        "label": "あなたのデータ",
+        "line": "作業内容は自分のコンピューターに残ります。"
+      },
+      "privacy": "プライバシー",
+      "terms": "利用規約",
+      "report": "問題を報告",
+      "feature": {
+        "title": "エージェントにどこまで任せるかは、あなたが決めます",
+        "cta": "4つのモードを見る"
+      }
+    },
+    "pricing": {
+      "label": "料金"
+    },
+    "download": {
+      "label": "ダウンロード",
+      "overview": "すべてのダウンロード",
+      "group": "Vixiを始める",
+      "desktop": {
+        "label": "Mac、Windows、Linux",
+        "line": "必要なものがすべて入ったデスクトップアプリ。"
+      },
+      "android": {
+        "label": "Android",
+        "line": "スマホから作業を始めて、見守って、承認。"
+      },
+      "web": {
+        "label": "Webアプリ",
+        "line": "最新のブラウザーなら、どれでもあなたのVixiを開けます。"
+      },
+      "cli": {
+        "label": "ターミナル",
+        "line": "コマンド1つで、サーバーにもノートパソコンにも。"
+      }
+    },
+    "docs": {
+      "label": "ドキュメント",
+      "overview": "すべてのドキュメント",
+      "group": "Vixiを知る",
+      "install": {
+        "label": "インストール",
+        "line": "Vixiと最初のエージェントをセットアップ。"
+      },
+      "agents": {
+        "label": "エージェント",
+        "line": "Claude CodeやCodexなどを接続。"
+      },
+      "remote": {
+        "label": "リモートアクセス",
+        "line": "どこからでも自分のコンピューターへ。"
+      },
+      "permissions": {
+        "label": "権限モード",
+        "line": "各モードが、いつ何を確認するか。"
+      },
+      "memory": {
+        "label": "記憶",
+        "line": "覚えるしくみと、編集のしかた。"
+      },
+      "github": {
+        "label": "GitHub",
+        "line": "ソースコードを読む。"
+      },
+      "feature": {
+        "title": "最初のエージェントを、数分で",
+        "cta": "ここから始める"
+      }
+    }
+  },
+  "footer": {
+    "blurb": "Vixiは、すべてのAIエージェントを1つにまとめるアプリです。エージェントは契約中のプランのままあなたのコンピューターで動き、1つの記憶を共有します。",
+    "credit": "Vixiは、<link>T3 Code</link>（MIT）をベースにした独立したオープンソースプロジェクトです。",
+    "product": "製品",
+    "shared": "共有ツール",
+    "useCases": "活用例",
+    "docs": "ドキュメント",
+    "company": "会社",
+    "help": "ヘルプ",
+    "features": "機能",
+    "integrations": "連携",
+    "pricing": "料金",
+    "download": "ダウンロード",
+    "webApp": "Webアプリ",
+    "coding": "コーディング",
+    "pullRequests": "プルリクエスト",
+    "devices": "スマホとコンピューター",
+    "allUseCases": "すべての活用例",
+    "gettingStarted": "はじめに",
+    "remoteAccess": "リモートアクセス",
+    "permissionModes": "権限モード",
+    "allDocs": "すべてのドキュメント",
+    "about": "Vixi AIについて",
+    "security": "セキュリティ",
+    "brand": "ブランドとプレス",
+    "support": "サポート",
+    "questions": "よくある質問",
+    "privacy": "プライバシー",
+    "terms": "利用規約",
+    "copyright": "© {year} Vixi AI. MITライセンス。",
+    "free": "無料のオープンソース"
+  },
+  "marketing": {
+    "learnMore": "詳しく見る",
+    "listSeparator": ", ",
+    "apps": {
+      "acp": "ACP対応エージェント",
+      "mcp": "MCPサーバー",
+      "browser": "内蔵ブラウザー",
+      "terminal": "ターミナル",
+      "computer": "デスクトップアプリ",
+      "files": "ファイル",
+      "phone": "Android",
+      "simulator": "シミュレーター"
+    }
+  },
+  "brandMark": {
+    "mascot": {
+      "wave": "手を振ってあいさつするVixi",
+      "hello2": "こんにちはと言うVixi",
+      "code": "ノートパソコンでコードを書くVixi",
+      "devices": "スマホ、ノートパソコン、腕時計とつながるVixi",
+      "memory": "あなたの好きなものを思い浮かべるVixi",
+      "branch": "コードのブランチを持つVixi",
+      "shield": "セキュリティの盾を持つVixi",
+      "read": "本を読むVixi",
+      "heart": "大きなハートを抱きしめるVixi",
+      "peek": "端からのぞき込むVixi",
+      "celebrate": "お祝いするVixi",
+      "sleep": "月の下で眠るVixi",
+      "idea": "ひらめいたVixi"
+    }
+  },
+  "downloadButton": {
+    "default": "ダウンロード",
+    "mac": "Mac用をダウンロード",
+    "windows": "Windows用をダウンロード",
+    "linux": "Linux用をダウンロード",
+    "android": "Android用をダウンロード",
+    "ios": "始める"
+  },
+  "landing": {
+    "hero": {
+      "lead": "Claude Code、Codex、OpenCodeなどを、契約中のプランのまま使えます。記憶もブラウザーもコンピューターも、みんなで共有します。",
+      "seeItWork": "動きを見る",
+      "availability": "無料 · オープンソース · Mac · Windows · Linux · Android · Web"
+    },
+    "gallery": {
+      "previous": "前へ",
+      "next": "次へ"
+    },
+    "everyday": {
+      "title": "Vixiにできること。",
+      "lead": "エージェントたちが、1つの場所で一緒に働きます。",
+      "galleryLabel": "Vixiにできること",
+      "items": {
+        "code": {
+          "name": "コーディング",
+          "line": "同じバグに2つのエージェント。良いほうの修正を残せます。",
+          "done": "プルリクエストを作成しました"
+        },
+        "memory": {
+          "name": "記憶",
+          "line": "1つのエージェントに伝えたことを、全員が知っています。",
+          "done": "すべてのエージェントが使用"
+        },
+        "chrome": {
+          "name": "あなたのChrome",
+          "line": "サインイン済みのタブで、そのまま作業します。",
+          "done": "レポートを保存しました"
+        },
+        "computer": {
+          "name": "あなたのコンピューター",
+          "line": "あなたの作業中に、バックグラウンドでデスクトップアプリを使います。",
+          "done": "12ファイルを書き出しました"
+        },
+        "phone": {
+          "name": "スマホからコンピューターへ",
+          "line": "スマホからコンピューターでの作業を始められます。",
+          "done": "テスト成功、マージできます"
+        },
+        "handoff": {
+          "name": "引き継ぎ",
+          "line": "Claudeの上限に達したら、同じチャットのままCodexで続けられます。",
+          "done": "Codexが引き継ぎました"
+        },
+        "schedule": {
+          "name": "スケジュールタスク",
+          "line": "毎朝、またはWebhookが届いたときに、プロンプトを実行します。",
+          "done": "次回は明日8:00"
+        },
+        "preview": {
+          "name": "内蔵ブラウザー",
+          "line": "気になるところを指し示すだけ。エージェントが直します。",
+          "done": "ボタンを修正しました"
+        }
+      },
+      "res": {
+        "code": {
+          "claudeTests": "テスト12件中12件",
+          "codexTests": "テスト12件中11件",
+          "best": "ベスト",
+          "pr": "決済の二重請求を修正"
+        },
+        "memory": {
+          "told": "Claude Codeに伝えたこと",
+          "fact": "このリポジトリでは必ずpnpmを使って。",
+          "f1": "Codexが使用",
+          "f2": "OpenCodeが使用"
+        },
+        "chrome": {
+          "tab": "売上ダッシュボード",
+          "step1": "先月分を表示",
+          "step2": "レポートをダウンロード"
+        },
+        "computer": {
+          "app": "写真編集アプリ",
+          "progress": "12/12を書き出し中",
+          "you": "あなたは自分のウィンドウで作業を続けられます"
+        },
+        "phone": {
+          "ask": "Macでテストを実行して。",
+          "machine": "スタジオのMac",
+          "result": "テスト148件成功"
+        },
+        "handoff": {
+          "limit": "Claude Codeが上限に達しました",
+          "sent": "会話を引き継ぎました"
+        },
+        "schedule": {
+          "title": "新しいIssueを確認",
+          "when": "平日の8:00",
+          "last": "今日：4件にラベル、1件を修正"
+        },
+        "preview": {
+          "button": "今すぐ支払う",
+          "note": "端に寄りすぎ"
+        }
+      }
+    },
+    "capabilities": {
+      "title": "Vixiにできること、すべて。",
+      "lead": "最初のプロンプトからマージまで、仕事のすべてを1つのアプリで。",
+      "docs": "ドキュメントを読む",
+      "install": "始める",
+      "items": {
+        "agents": {
+          "name": "あなたのエージェント",
+          "line": "Claude Code、Codex、OpenCode、Antigravityなど。"
+        },
+        "memory": {
+          "name": "共有の記憶",
+          "line": "全エージェントで1つの記憶を、あなたのコンピューターに。"
+        },
+        "chrome": {
+          "name": "あなたのChrome",
+          "line": "サインイン済みのタブを、そのまま使います。"
+        },
+        "computer": {
+          "name": "あなたのコンピューター",
+          "line": "デスクトップアプリのクリックも入力も、代わりにします。"
+        },
+        "worktrees": {
+          "name": "並行作業",
+          "line": "タスクごとに、コードの専用コピーを用意します。"
+        },
+        "diffs": {
+          "name": "差分",
+          "line": "変更はすべて、残す前に読めます。"
+        },
+        "pullRequests": {
+          "name": "プルリクエスト",
+          "line": "レビュー、コメント、チェックの修正、マージ。"
+        },
+        "issues": {
+          "name": "Issue",
+          "line": "GitHub、GitLab、Linear、Jiraなど。"
+        },
+        "handoffs": {
+          "name": "引き継ぎ",
+          "line": "会話はそのまま、エージェントだけ交代。"
+        },
+        "subagents": {
+          "name": "ヘルパー",
+          "line": "大きな仕事を、1つのエージェントがほかのエージェントに振り分けます。"
+        },
+        "browser": {
+          "name": "内蔵ブラウザー",
+          "line": "アプリをプレビューして、直したいところを指し示せます。"
+        },
+        "devices": {
+          "name": "シミュレーター",
+          "line": "iPhoneとAndroidのシミュレーターを見ながら操作。"
+        },
+        "remote": {
+          "name": "リモートアクセス",
+          "line": "スマホやWebから自分のコンピューターへ。"
+        },
+        "schedule": {
+          "name": "スケジュールタスク",
+          "line": "決まった時刻やWebhookでプロンプトを実行。"
+        },
+        "voice": {
+          "name": "音声入力",
+          "line": "プロンプトは、打たずに話すだけ。"
+        },
+        "tools": {
+          "name": "ツール",
+          "line": "MCPサーバーは、一度追加すれば全エージェントで使えます。"
+        }
+      }
+    },
+    "together": {
+      "title": "席を離れても、Vixiは働いています。",
+      "lead": "エージェントはコンピューターで作業を続けます。指示はスマホから。",
+      "whereItRuns": "どこでも使える。",
+      "whereLabel": "Vixiが使える場所",
+      "platforms": {
+        "desktop": "Mac、Windows、Linux",
+        "android": "Android",
+        "web": "Web",
+        "terminal": "ターミナルとサーバー"
+      },
+      "iphone": "iPhoneでは、Webアプリをお使いください。",
+      "yourAgents": "いつものエージェントと使える。",
+      "agentsLabel": "Vixiで使えるエージェントとツールの一部",
+      "download": "ダウンロード",
+      "allIntegrations": "すべての連携"
+    },
+    "demos": {
+      "title": "Vixiの仕事ぶりを見る。"
+    },
+    "developers": {
+      "label": "開発者向け",
+      "title": "エージェントは2つ。バグは1つ。\n良いほうを採用。",
+      "lead": "1つのプロンプトを、Claude CodeとCodexに送ります。それぞれがコードの専用コピーで作業し、あなたは結果を比べるだけです。",
+      "points": [
+        "契約中のプランをそのまま使えます。",
+        "タスクごとに専用のワークツリー。",
+        "比べて、それからマージ。"
+      ]
+    },
+    "openSource": {
+      "title": "オープンソース。\nあなたのマシンで動きます。",
+      "lead": "コマンド1つで、ノートパソコンにもサーバーにもインストールできます。",
+      "command": "MacとLinux",
+      "windows": "Windows（PowerShell）",
+      "copy": "インストールコマンドをコピー",
+      "licence": "VixiはMITライセンスのオープンソースで、T3 Codeをベースにしています。",
+      "github": "GitHubで見る",
+      "docs": "インストールガイド",
+      "download": "すべてのダウンロード"
+    },
+    "memory": {
+      "title": "1つのエージェントに伝えれば、全員が覚える。",
+      "lead": "Claude CodeもCodexもほかのエージェントも、1つの記憶を共有します。保存先は、あなたのコンピューターです。",
+      "now": {
+        "label": "月曜日 · Claude Code",
+        "you": "ここではnpmじゃなくてpnpmを使って。",
+        "agent": "わかりました。覚えておきます。",
+        "saved": "記憶に保存しました"
+      },
+      "later": {
+        "label": "木曜日 · Codex",
+        "you": "決済画面に日付ピッカーを追加して。",
+        "agent": "できました。pnpmで追加しています。",
+        "used": "記憶を使いました"
+      },
+      "panel": {
+        "title": "エージェントが覚えていること",
+        "items": ["npmではなくpnpmを使う", "プルリクエストは小さく", "リリースは木曜日"],
+        "edit": "編集",
+        "delete": "削除",
+        "note": "いつでも確認、編集、削除できます。"
+      }
+    },
+    "security": {
+      "title": "何を動かすかは、あなたが決める。",
+      "lead": "どこまで任せるかを、エージェントごとに選べます。変更もいつでもできます。",
+      "button": "セキュリティ",
+      "pillars": {
+        "approval": "必要なときは、先に確認します。",
+        "secrets": "キーはチャットに残りません。",
+        "local": "作業内容は自分のコンピューターの中に。",
+        "modes": "4つの権限モード。"
+      },
+      "sheet": {
+        "title": "コマンドを実行しますか？",
+        "waiting": "Claude Codeが返事を待っています",
+        "sent": "承認しました。実行しています。",
+        "notSent": "実行していません",
+        "deny": "拒否",
+        "approve": "承認",
+        "done": "承認済み",
+        "earlier": [
+          ["2ファイルを変更", "done"],
+          ["テストを実行", "done"],
+          ["古いテーブルを削除", "denied"]
+        ]
+      },
+      "secret": {
+        "title": "Codexにデプロイキーが必要です",
+        "field": "デプロイキー",
+        "save": "安全に保存",
+        "note": "値が会話に表示されることはありません。"
+      },
+      "local": {
+        "rows": [
+          ["あなたのコード", "あなたのコンピューター"],
+          ["あなたのチャット", "あなたのコンピューター"],
+          ["エージェントの記憶", "あなたのコンピューター"],
+          ["エージェントのプラン", "あなたのアカウント"]
+        ],
+        "note": "エージェントが読んだ内容は、これまでどおり、あなたが選んだモデルに送られます。"
+      }
+    },
+    "plans": {
+      "label": "あなたのプラン",
+      "eyebrow": "いつものエージェントで",
+      "title": "契約中のプランを、そのまま使う。",
+      "lead": "Vixiは、本物のClaude Code、Codex、OpenCodeを、あなたのアカウントでコンピューター上で動かします。追加で買うものはありません。",
+      "pillars": [
+        {
+          "title": "本物のエージェント",
+          "body": "コピーではありません。設定もスキルもツールも、そのまま使えます。"
+        },
+        {
+          "title": "あなたのアカウント",
+          "body": "複数追加でき、各プランの残りもわかります。"
+        },
+        {
+          "title": "いつでも切り替え",
+          "body": "やり直さずに、チャットを別のエージェントへ移せます。"
+        },
+        {
+          "title": "ACP対応ならどれでも",
+          "body": "Agent Client Protocolに対応していれば追加できます。"
+        }
+      ],
+      "cta": "すべてのエージェント",
+      "cta2": "接続のしかた",
+      "card": {
+        "title": "あなたのエージェント",
+        "left": "残り{percent}%",
+        "resets": "{hours}時間後にリセット",
+        "note": "上限は、契約中のプランで決まります。"
+      }
+    },
+    "useCases": {
+      "label": "活用例",
+      "title": "どこから始めますか。",
+      "all": "すべての活用例",
+      "items": {
+        "coding": "コーディング",
+        "pullRequests": "プルリクエスト",
+        "memory": "記憶",
+        "chrome": "あなたのChrome",
+        "computer": "あなたのコンピューター",
+        "devices": "スマホとコンピューター",
+        "handoffs": "引き継ぎ",
+        "issues": "Issue",
+        "schedule": "スケジュールタスク",
+        "tools": "自分のツール"
+      }
+    },
+    "pricingFaq": {
+      "pricingLabel": "料金",
+      "title": "Vixiは無料です。",
+      "lead": "アプリは無料のオープンソースです。払うのは、すでに使っているエージェントの料金だけ。",
+      "seePricing": "料金を見る",
+      "questionsLabel": "よくある質問",
+      "questionsTitle": "よくある質問。",
+      "faqs": [
+        {
+          "q": "Vixiとは？",
+          "a": "Claude CodeやCodexなどのコーディングエージェントを、並べて動かせるアプリです。記憶も、Chromeも、コンピューターも共有します。<link>できることを見る</link>",
+          "href": "/#capabilities"
+        },
+        {
+          "q": "アカウントは必要ですか？",
+          "a": "いいえ。ダウンロードして、いつものエージェントを接続すれば始められます。サインインが必要なのは、Vixi Connectを使ってほかのデバイスから自分のコンピューターにつなぐときだけです。<link>リモートアクセス</link>",
+          "href": "/docs/remote-access"
+        },
+        {
+          "q": "料金はかかりますか？",
+          "a": "Vixiは無料です。エージェントはあなたのプランを使い、料金はこれまでどおり各社から請求されます。<link>料金</link>",
+          "href": "/pricing"
+        },
+        {
+          "q": "コードはどこに送られますか？",
+          "a": "コードはあなたのコンピューターに残ります。選んだエージェントは、読んだ内容を自分のモデルに送ります。Vixiを使わない場合と同じです。<link>セキュリティ</link>",
+          "href": "/security"
+        },
+        {
+          "q": "スマホで使えますか？",
+          "a": "はい。Androidアプリがあります。Webアプリなら、iPhoneを含むどのスマホのブラウザーでも動きます。エージェントはコンピューターで動き、あなたはスマホから指示します。<link>ダウンロード</link>",
+          "href": "/download"
+        }
+      ]
+    },
+    "finalCta": {
+      "title": "Vixiにあいさつしましょう。",
+      "docs": "ドキュメントを読む",
+      "videoLabel": "手を振ってあいさつするVixi"
+    }
+  },
+  "controls": {
+    "modes": {
+      "label": "権限モード",
+      "examplesLabel": "このモードでエージェントが確認すること",
+      "supervised": {
+        "label": "要承認",
+        "text": "コマンドの実行やファイルの変更の前に確認します。"
+      },
+      "edits": {
+        "label": "編集を自動承認",
+        "text": "ファイルの変更は自動で進めます。コマンドの前には確認します。"
+      },
+      "auto": {
+        "label": "自動",
+        "text": "いつもの作業はエージェント自身の審査で承認し、リスクのある操作はあなたに確認します。"
+      },
+      "full": {
+        "label": "フルアクセス",
+        "text": "確認なしで作業します。信頼できるプロジェクト向けです。"
+      },
+      "examples": [
+        "プロジェクトを読む",
+        "ファイルを変更する",
+        "テストを実行する",
+        "フォルダーを削除する"
+      ],
+      "asks": "確認する",
+      "does": "そのまま実行",
+      "note": "新しいチャットはフルアクセスで始まります。デフォルトは変更できます。"
+    }
+  }
+}

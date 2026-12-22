@@ -26,15 +26,12 @@ export const config: VercelConfig = {
     },
   ],
   redirects: [
-    {
-      source: "/app",
-      destination: "https://web.tavix.dev",
-      permanent: true,
-    },
-    {
-      source: "/mobile",
-      destination: "/download#mobile",
-      permanent: false,
-    },
+    { source: "/app", destination: "https://web.tavix.dev", permanent: true },
+    { source: "/mobile", destination: "/download#phone", permanent: false },
+    // Addresses from earlier versions of the site.
+    { source: "/downloads", destination: "/download", permanent: true },
+    { source: "/privacy", destination: "/privacy-policy", permanent: true },
+    { source: "/terms", destination: "/terms-of-service", permanent: true },
+    { source: "/help", destination: "/support", permanent: true },
   ],
 };

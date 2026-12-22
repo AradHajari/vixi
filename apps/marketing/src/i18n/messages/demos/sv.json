@@ -1,0 +1,542 @@
+{
+  "ui": {
+    "placeholder": "Be om en ändring",
+    "listening": "Lyssnar i telefonen",
+    "spokenOnPhone": "Sagt på din telefon",
+    "thinking": "Tänker…",
+    "steps": "Steg",
+    "stepsN": "{n, plural, one {# steg} other {# steg}}",
+    "notNow": "Inte nu",
+    "label": "Demo: {title}. Frågan: {prompt}",
+    "play": "Spela demon",
+    "pause": "Pausa demon"
+  },
+  "pr": {
+    "checksRunning": "Kontrollerna körs",
+    "checksPassed": "Kontrollerna godkända",
+    "merged": "Mergad"
+  },
+  "memoryList": {
+    "title": "Det här minns dina agenter",
+    "saved": "sparades nyss",
+    "note": "Du kan se, ändra eller radera allt."
+  },
+  "showcase": {
+    "tabs": "Demor"
+  },
+  "devices": {
+    "phone": "Din telefon, på språng",
+    "computer": "Din dator, hemma",
+    "placeholder": "Fråga…"
+  },
+  "reel": {
+    "region": "Vad Vixi kan göra",
+    "choose": "Välj en demo",
+    "summary": "{label}. Du ber: {request} {steps}.",
+    "previous": "Föregående demo",
+    "next": "Nästa demo",
+    "play": "Spela",
+    "pause": "Pausa",
+    "films": {
+      "coding": {
+        "label": "Kodning",
+        "request": "Fixa ärende #218 med Claude Code och Codex.",
+        "steps": [
+          "Läste ärende #218",
+          "Claude Code började på en fix",
+          "Codex började på en annan",
+          "Mindes att du gillar små ändringar",
+          "Körde testerna på båda"
+        ],
+        "result": {
+          "tests": "Tester",
+          "passed": "{count} godkända",
+          "change": "Ändring",
+          "pick": "Ditt val",
+          "other": "Större ändring"
+        },
+        "approval": {
+          "kind": "Pull request",
+          "title": "Öppna den med Claude Codes fix?",
+          "rows": [
+            ["Titel", "Stoppa dubbeldebitering"],
+            ["Tester", "49 godkända"]
+          ],
+          "allow": "Öppna pull request",
+          "done": "Pull request #219 öppnad"
+        },
+        "follow": "Kopplad till ärende #218"
+      },
+      "memory": {
+        "label": "Minne",
+        "request": "Starta ett nytt projekt, upplagt som mitt förra.",
+        "steps": [
+          "Mindes hur du brukar lägga upp det",
+          "Skapade projektet",
+          "Lade till dina lintregler",
+          "Körde de första testerna",
+          "Förberedde repot"
+        ],
+        "result": {
+          "rows": [
+            ["Använder pnpm", "Du sa det till Claude Code i maj"],
+            ["Små pull requests", "Du sa det till Codex förra veckan"]
+          ],
+          "remembered": "Minns"
+        },
+        "approval": {
+          "kind": "GitHub",
+          "title": "Skapa repot?",
+          "rows": [
+            ["Namn", "acme/storefront"],
+            ["Synlighet", "Privat"]
+          ],
+          "allow": "Skapa",
+          "done": "Repot skapat"
+        },
+        "follow": "Sparade det nya till dina andra agenter"
+      },
+      "pullRequests": {
+        "label": "Pull requests",
+        "request": "Granska de pull requests som väntar på mig.",
+        "steps": [
+          "Hittade två som väntar på dig",
+          "Läste varje ändring",
+          "Mindes dina granskningsregler",
+          "Körde testerna",
+          "Skrev kommentarerna"
+        ],
+        "result": {
+          "rows": [
+            ["Sparade varukorgar", "#231 · 6 filer", "Redo"],
+            ["Moms per region", "#233 · 3 filer", "Behöver ändras"]
+          ]
+        },
+        "approval": {
+          "kind": "Granskning",
+          "title": "Posta i ditt namn?",
+          "rows": [
+            ["Godkänn", "#231"],
+            ["Kommentarer", "2 på #233"]
+          ],
+          "allow": "Posta granskning",
+          "done": "Granskningen postad"
+        },
+        "follow": "Bevakar #233 tills fixen kommer"
+      },
+      "chrome": {
+        "label": "Din Chrome",
+        "request": "Ladda ner mina tre senaste fakturor och summera dem.",
+        "steps": [
+          "Öppnade faktureringen i din Chrome",
+          "Du var redan inloggad",
+          "Hittade tre fakturor",
+          "Mindes var du sparar dem",
+          "Summerade dem: $148.00"
+        ],
+        "result": {
+          "months": ["September", "Oktober", "November"]
+        },
+        "approval": {
+          "kind": "Filer",
+          "title": "Spara dem i Ekonomi?",
+          "rows": [
+            ["Filer", "3 PDF:er"],
+            ["Totalt", "$148.00"]
+          ],
+          "allow": "Spara",
+          "done": "Sparat i Ekonomi"
+        },
+        "follow": "Stängde fliken den öppnade"
+      },
+      "computer": {
+        "label": "Din dator",
+        "request": "Lägg in summorna i mitt budgetark.",
+        "steps": [
+          "Hittade Excel öppet i bakgrunden",
+          "Läste kalkylarket",
+          "Mindes dina kolumner",
+          "Skrev in den nya raden",
+          "Kontrollerade summan"
+        ],
+        "result": {
+          "background": "I bakgrunden",
+          "columns": ["Sep", "Okt", "Nov", "Totalt"]
+        },
+        "approval": {
+          "kind": "Excel",
+          "title": "Spara ändringarna?",
+          "rows": [
+            ["Fil", "Budget.xlsx"],
+            ["Ändring", "En ny rad"]
+          ],
+          "allow": "Spara",
+          "done": "Sparat"
+        },
+        "follow": "Din egen muspekare rörde sig aldrig"
+      },
+      "phone": {
+        "label": "Din telefon",
+        "request": "Publicera 2.4 om testerna går igenom.",
+        "steps": [
+          "Nådde datorn från din telefon",
+          "Körde testerna",
+          "Mindes dina releasesteg",
+          "Byggde releasen",
+          "Skrev vad som är nytt"
+        ],
+        "result": {
+          "computer": ["Din dator", "312 tester godkända"],
+          "phone": ["Din telefon", "Redo att publicera"]
+        },
+        "approval": {
+          "kind": "Release",
+          "title": "Publicera 2.4?",
+          "rows": [
+            ["Tester", "312 godkända"],
+            ["Nyheter", "8 ändringar"]
+          ],
+          "allow": "Publicera",
+          "done": "Publicerad"
+        },
+        "follow": "Skickade en notis till telefonen"
+      }
+    }
+  },
+  "code": {
+    "title": "Stoppa dubbeldebitering",
+    "prompt": "Fixa ärende #218: vissa kunder debiteras två gånger.",
+    "issue": "Dubbel debitering vid två tryck på Betala",
+    "worktree": "Egen kopia av koden",
+    "passed": "{count} godkända",
+    "modes": {
+      "label": "Vad du vill se",
+      "compare": "Jämför"
+    },
+    "status": {
+      "read": "Läser ärendet…",
+      "test": "Kör testerna…",
+      "fix": "Fixar det testerna hittade…",
+      "ask": "Väntar på ditt OK…",
+      "open": "Öppnar pull requesten…",
+      "merge": "Väntar på kontrollerna…"
+    },
+    "steps": {
+      "reading": "Läser ärende #218…",
+      "read": "Läste ärende #218",
+      "recalling": "Kollar minnet…",
+      "recalled": "Mindes: liten ändring, med ett test",
+      "working": "{engine} jobbar…",
+      "testing": "Kör testerna…",
+      "fixing": "Fixar det…",
+      "opening": "Öppnar pull requesten…",
+      "opened": "Öppnade pull request #{number}",
+      "checking": "Kontrollerna körs…",
+      "checked": "Kontrollerna godkända",
+      "merging": "Mergar…",
+      "merged": "Mergad till main"
+    },
+    "claude": {
+      "note": "Mindre ändring",
+      "files": ["PayButton.tsx", "pay.test.ts"],
+      "plan": "Två tryck skickar två betalningar. Jag ger varje varukorg en egen nyckel.",
+      "edited": "Ändrade 2 filer",
+      "firstRun": "Tester: 1 misslyckades",
+      "retry": "Nyckeln ändras när varukorgen uppdateras. Jag behåller den första.",
+      "fixed": "Behöll den första nyckeln"
+    },
+    "codex": {
+      "note": "Extra test",
+      "files": ["pay.ts", "orders.test.ts"],
+      "plan": "Servern debiterar utan att leta efter en tidigare beställning. Jag kollar det först.",
+      "edited": "Ändrade 4 filer",
+      "firstRun": "Tester: 2 misslyckades",
+      "retry": "Återbetalda beställningar hoppades över av misstag. Jag räknar inte med dem.",
+      "fixed": "Hanterade återbetalningar"
+    },
+    "open": {
+      "kind": "Pull request",
+      "title": "Öppna den?",
+      "change": "Ändring",
+      "tests": "Tester",
+      "allow": "Öppna pull request",
+      "done": "Godkänt"
+    },
+    "merge": {
+      "kind": "Merga",
+      "title": "Merga när kontrollerna är godkända?",
+      "pullRequest": "Pull request",
+      "change": "Ändring",
+      "allow": "Merga",
+      "done": "Mergar när kontrollerna är godkända"
+    },
+    "reply": "Fixat. {tests} tester är godkända och pull request #{number} är mergad.",
+    "done": "Klart, mergad",
+    "stats": {
+      "change": "Ändring",
+      "tests": "Tester",
+      "files": "Filer",
+      "time": "Tid"
+    },
+    "compare": {
+      "title": "två fixar",
+      "agents": "2 agenter",
+      "sending": "Skickar till båda…",
+      "sent": "Skickat till båda agenterna",
+      "running": "Båda jobbar…",
+      "choosing": "Väntar på ditt val…",
+      "result": "{engine}: {count} godkända",
+      "summary": "Båda fixarna fungerar. Claude Code ändrade mindre, och Codex lade till ett test för återbetalningar.",
+      "hint": "Välj en fix för att öppna dess pull request",
+      "working": "Jobbar",
+      "pick": "Använd den här fixen",
+      "picked": "Ditt val",
+      "pickLabel": "Använd fixen från {engine}",
+      "opened": "Öppnad",
+      "merged": "Mergad"
+    }
+  },
+  "scenes": {
+    "memory": {
+      "tab": "Minne",
+      "learnMore": "Läs mer om Vixi Memory",
+      "title": "Minne",
+      "prompt": "Lägg till leveransdatum i kassan.",
+      "status": {
+        "recall": "Kollar minnet…",
+        "work": "Codex jobbar…",
+        "ask": "Väntar på ditt OK…",
+        "open": "Öppnar pull requesten…"
+      },
+      "steps": [
+        ["Kollar minnet…", "Mindes tre saker"],
+        ["Lägger till en datumväljare…", "Använde pnpm, inte npm"],
+        ["Bygger fältet…", "Ändrade DatePicker.tsx"],
+        ["Kör testerna…", "61 tester godkända"]
+      ],
+      "approval": {
+        "kind": "Pull request",
+        "title": "Öppna den?",
+        "change": "Ändring",
+        "reviewer": "Granskare",
+        "allow": "Öppna pull request",
+        "done": "Pull request #242 öppnad"
+      },
+      "reply": "Klart, som du vill ha det: pnpm, en liten ändring och Maya som granskare.",
+      "done": "Klart",
+      "items": [
+        ["Pakethanterare", "pnpm, aldrig npm"],
+        ["Pull requests", "Små, med ett test"],
+        ["Granskare för kassan", "Maya"],
+        ["Datum", "Veckan börjar på måndag"]
+      ],
+      "file": {
+        "empty": "Ny fil",
+        "tests": "61 godkända"
+      }
+    },
+    "pullRequests": {
+      "tab": "Pull requests",
+      "learnMore": "Läs mer om pull requests",
+      "title": "Pull requests",
+      "prompt": "Vilka pull requests behöver mig? Granska den brådskande.",
+      "status": {
+        "read": "Kollar dina pull requests…",
+        "review": "Granskar #233…",
+        "ask": "Väntar på ditt OK…",
+        "wait": "Väntar på kontrollerna…"
+      },
+      "steps": [
+        ["Kollar fem pull requests…", "Tre behöver dig, en är brådskande"],
+        ["Läser ändringen…", "Läste 3 filer, lämnade 1 kommentar"],
+        ["Kör testerna…", "118 tester godkända"],
+        ["Kontrollerna körs…", "Kontrollerna godkända"],
+        ["Mergar…", "Mergade #233"]
+      ],
+      "approval": {
+        "kind": "Granskning",
+        "title": "Godkänna, och merga när kontrollerna gått igenom?",
+        "pullRequest": "Pull request",
+        "tests": "Tester",
+        "passed": "118 godkända",
+        "allow": "Godkänn",
+        "done": "Godkänd"
+      },
+      "reply": "#233 är mergad. Näst på tur: #231 och #236.",
+      "done": "Klart, mergad",
+      "list": "Pull requests",
+      "rows": [
+        ["Moms per region", "Omar", "Brådskande"],
+        ["Sparade varukorgar", "Lena", "Behöver dig"],
+        ["Nytt beställningsmejl", "Sam", "Behöver dig"],
+        ["Uppdatera installationsguiden", "Jo", "Godkänd"],
+        ["Inloggning med passkey", "Kim", "Utkast"]
+      ],
+      "comment": "Hanterar regioner utan momssats. Snyggt.",
+      "comments": "1 kommentar"
+    },
+    "chrome": {
+      "tab": "Chrome",
+      "learnMore": "Läs mer om Vixi for Chrome",
+      "title": "Din Chrome",
+      "prompt": "Hämta försäljningen för november från vår säljöversikt.",
+      "status": {
+        "open": "Jobbar i din Chrome…",
+        "pick": "Väljer november…",
+        "ask": "Väntar på ditt OK…",
+        "download": "Laddar ner…"
+      },
+      "steps": [
+        ["Öppnar översikten…", "Öppnade den, redan inloggad"],
+        ["Väljer november…", "Valde november"],
+        ["Läser siffrorna…", "Läste siffrorna"]
+      ],
+      "approval": {
+        "kind": "Nedladdning",
+        "title": "Spara rapporten?",
+        "file": "Fil",
+        "folder": "Mapp",
+        "allow": "Ladda ner",
+        "done": "Godkänt"
+      },
+      "reply": "November ligger i Reports: $84,210 från 1 932 beställningar, upp 12 %.",
+      "done": "Klart",
+      "page": {
+        "title": "Försäljning",
+        "today": "I dag",
+        "november": "November",
+        "export": "Exportera",
+        "stats": [
+          ["Försäljning", "$2,940", "$84,210"],
+          ["Beställningar", "67", "1,932"],
+          ["Tillväxt", "+4%", "+12%"]
+        ],
+        "saved": "Sparat i ~/Reports"
+      }
+    },
+    "computer": {
+      "tab": "Dator",
+      "learnMore": "Läs mer om Vixi Computer Use",
+      "title": "Din dator",
+      "prompt": "Lägg till november i mitt budgetark.",
+      "status": {
+        "find": "Letar efter kalkylarket…",
+        "type": "Skriver i Excel…",
+        "ask": "Väntar på ditt OK…",
+        "save": "Sparar…"
+      },
+      "steps": [
+        ["Tittar på dina öppna program…", "Hittade Budget.xlsx i Excel"],
+        ["Läser kalkylarket…", "Läste två månader"],
+        ["Skriver in den nya raden…", "Lade till november"],
+        ["Kontrollerar formeln…", "Kontrollerade summan"]
+      ],
+      "approval": {
+        "kind": "Excel",
+        "title": "Spara ändringarna?",
+        "change": "Ändring",
+        "row": "En ny rad",
+        "left": "Kvar i budgeten",
+        "allow": "Spara",
+        "done": "Sparat"
+      },
+      "reply": "November är inlagt. Allt skedde i bakgrunden, så dina anteckningar låg kvar överst.",
+      "done": "Klart",
+      "sheet": {
+        "app": "Excel",
+        "background": "I bakgrunden",
+        "saved": "Sparat",
+        "columns": ["Månad", "Budget", "Använt"],
+        "months": ["Juli", "Augusti", "September", "Oktober", "November"],
+        "left": "Kvar"
+      },
+      "notes": {
+        "title": "Anteckningar",
+        "you": "Du",
+        "lines": ["Idéer till vårens lansering", "Börja med den nya kassan och en kort demo"]
+      }
+    },
+    "handoff": {
+      "tab": "Överlämning",
+      "learnMore": "Läs mer om överlämning",
+      "title": "Överlämning",
+      "prompt": "Claude Code nådde sin gräns. Gör klart det här med Codex.",
+      "status": {
+        "move": "Sätter in Codex i läget…",
+        "read": "Läser ändringarna…",
+        "work": "Codex jobbar…",
+        "ask": "Väntar på ditt OK…",
+        "open": "Öppnar pull requesten…"
+      },
+      "steps": [
+        ["Lämnar över konversationen…", "Codex har konversationen"],
+        ["Läser ändringarna hittills…", "Läste 4 ändrade filer"],
+        ["Gör klart API:et…", "Gjorde klart API:et"],
+        ["Kör testerna…", "87 tester godkända"]
+      ],
+      "approval": {
+        "kind": "Pull request",
+        "title": "Öppna den?",
+        "by": "Gjord av",
+        "tests": "Tester",
+        "passed": "87 godkända",
+        "allow": "Öppna pull request",
+        "done": "Godkänt"
+      },
+      "reply": "Klart. Jag tog vid på steg tre och ändrade inget du redan hade bestämt.",
+      "done": "Klart",
+      "panel": {
+        "title": "Sparade varukorgar",
+        "sub": "En konversation, två agenter",
+        "limit": "Förbrukat",
+        "moved": "Codex tog över",
+        "items": ["Målet", "Dina beslut", "4 ändrade filer", "Det som är kvar"],
+        "tasks": ["Designa varukorgen", "Bygg sidan", "Gör klart API:et", "Testa allt"],
+        "opened": "Pull request #251 öppnad"
+      }
+    },
+    "devices": {
+      "title": "Telefon och dator",
+      "prompt": "Kör testerna och publicera 2.4 om de går igenom.",
+      "status": {
+        "reach": "Ansluter till datorn…",
+        "test": "Kör testerna…",
+        "build": "Bygger releasen…",
+        "ask": "Väntar på ditt OK…",
+        "publish": "Publicerar…"
+      },
+      "steps": [
+        ["Ansluter till datorn…", "Jobbar på din dator"],
+        ["Kör testerna…", "312 tester godkända"],
+        ["Bygger releasen…", "Byggde 2.4.0"],
+        ["Publicerar…", "Publicerade 2.4.0"]
+      ],
+      "approval": {
+        "kind": "Release",
+        "title": "Publicera 2.4?",
+        "tests": "Tester",
+        "passed": "312 godkända",
+        "version": "Version",
+        "allow": "Publicera",
+        "done": "Godkänt i telefonen"
+      },
+      "reply": "2.4.0 är ute. Alla 312 tester godkända.",
+      "done": "Klart, publicerad",
+      "log": {
+        "published": "Publicerad"
+      },
+      "trips": {
+        "request": "Din förfrågan",
+        "ask": "Behöver ditt OK",
+        "approved": "Godkänt",
+        "published": "Publicerad"
+      },
+      "phone": {
+        "working": "Jobbar…",
+        "publishing": "Publicerar…",
+        "approved": "Godkänt",
+        "published": "Publicerad"
+      }
+    }
+  }
+}

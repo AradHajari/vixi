@@ -1,0 +1,673 @@
+{
+  "brand": {
+    "tagline": "认识一下 Vixi：一个应用，用上你所有的 AI 智能体。"
+  },
+  "meta": {
+    "home": {
+      "title": "Vixi AI：一个应用，用上你所有的 AI 智能体",
+      "description": "在一个应用里运行 Claude Code、Codex、OpenCode 等智能体，沿用你已有的订阅。它们共享同一份记忆、你的浏览器和你的电脑。免费开源。"
+    },
+    "download": {
+      "title": "下载 Vixi",
+      "description": "获取适用于 Mac、Windows、Linux 和 Android 的 Vixi，也可以在终端里安装。免费开源。"
+    },
+    "pricing": {
+      "title": "价格：Vixi 是免费的",
+      "description": "Vixi 免费开源。你的智能体沿用你已经在付费的订阅。"
+    },
+    "integrations": {
+      "title": "集成",
+      "description": "可以和 Vixi 一起使用的编程智能体、代码托管平台、issue 管理工具和其他工具。"
+    },
+    "security": {
+      "title": "安全",
+      "description": "Vixi 如何让你掌控一切：权限模式、批准、不进聊天的凭据，以及留在你自己电脑上的工作。"
+    },
+    "about": {
+      "title": "关于 Vixi AI",
+      "description": "Vixi AI 为你所有的 AI 智能体做了一个开源应用，它们共用一份记忆。"
+    },
+    "useCases": {
+      "title": "用 Vixi 能做什么",
+      "description": "让两个智能体同时修 bug，审查 PR，用手机操作你的电脑。"
+    },
+    "coding": {
+      "title": "用 Claude Code 和 Codex 编程",
+      "description": "把一条提示词发给多个智能体，并排对比结果，合并你喜欢的那个。"
+    },
+    "pullRequests": {
+      "title": "拉取请求（PR）",
+      "description": "和智能体一起审查、评论、合并 PR。"
+    },
+    "devices": {
+      "title": "你的手机和电脑",
+      "description": "用手机让电脑开工，重要的步骤由你批准，完成后收到通知。"
+    },
+    "suffix": "Vixi AI",
+    "socialImageAlt": "Vixi AI：一个应用，用上你所有的 AI 智能体"
+  },
+  "common": {
+    "language": {
+      "label": "语言",
+      "button": "更改语言。当前语言：{language}"
+    },
+    "theme": {
+      "toDark": "切换到深色模式",
+      "toLight": "切换到浅色模式"
+    },
+    "skipToContent": "跳到正文",
+    "copy": "复制",
+    "copied": "已复制",
+    "media": {
+      "pause": "暂停动画",
+      "play": "播放动画"
+    }
+  },
+  "header": {
+    "home": "Vixi AI 首页",
+    "download": "下载",
+    "webApp": "网页版",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单",
+    "mainNav": "主导航",
+    "mobileNav": "移动端导航"
+  },
+  "nav": {
+    "features": {
+      "label": "功能",
+      "overview": "Vixi 能做的一切",
+      "shared": "所有智能体共用",
+      "inApp": "应用内功能",
+      "memory": {
+        "label": "Vixi Memory",
+        "line": "告诉一个智能体，全都会记住。"
+      },
+      "chrome": {
+        "label": "Vixi for Chrome",
+        "line": "智能体在你已登录的 Chrome 里工作。"
+      },
+      "computer": {
+        "label": "Vixi Computer Use",
+        "line": "智能体在后台使用桌面应用。"
+      },
+      "devices": {
+        "label": "手机和电脑",
+        "line": "用手机操作你的电脑。"
+      },
+      "coding": {
+        "label": "编程",
+        "line": "一条提示词，多个智能体，选最好的结果。"
+      },
+      "pullRequests": {
+        "label": "PR",
+        "line": "审查、评论、合并，都在一处。"
+      },
+      "handoffs": {
+        "label": "移交",
+        "line": "聊到一半，也能换智能体。"
+      },
+      "preview": {
+        "label": "内置浏览器",
+        "line": "在聊天旁边预览你的应用。"
+      },
+      "feature": {
+        "title": "看两个智能体修同一个 bug",
+        "cta": "观看演示"
+      }
+    },
+    "integrations": {
+      "label": "集成",
+      "overview": "全部集成",
+      "agents": "智能体",
+      "code": "代码托管平台",
+      "issues": "Issues",
+      "computer": "你的电脑",
+      "tools": "工具",
+      "note": "任何 MCP 服务器都能用。添加一次，所有智能体都能使用。"
+    },
+    "security": {
+      "label": "安全",
+      "overview": "Vixi 如何让你掌控一切",
+      "control": "一切由你掌控",
+      "policies": "政策",
+      "modes": {
+        "label": "权限模式",
+        "line": "从每次都问，到完全访问。"
+      },
+      "approvals": {
+        "label": "批准",
+        "line": "在任何设备上批准或拒绝。"
+      },
+      "secrets": {
+        "label": "凭据",
+        "line": "密钥填在专用卡片里，不进聊天。"
+      },
+      "data": {
+        "label": "你的数据",
+        "line": "你的工作留在你的电脑上。"
+      },
+      "privacy": "隐私",
+      "terms": "条款",
+      "report": "报告问题",
+      "feature": {
+        "title": "智能体能做多少，由你决定",
+        "cta": "看看四种模式"
+      }
+    },
+    "pricing": {
+      "label": "价格"
+    },
+    "download": {
+      "label": "下载",
+      "overview": "全部下载",
+      "group": "获取 Vixi",
+      "desktop": {
+        "label": "Mac、Windows、Linux",
+        "line": "桌面应用，功能一应俱全。"
+      },
+      "android": {
+        "label": "Android",
+        "line": "用手机开始、查看和批准工作。"
+      },
+      "web": {
+        "label": "网页版",
+        "line": "在任何现代浏览器里打开你的 Vixi。"
+      },
+      "cli": {
+        "label": "终端",
+        "line": "一条命令，服务器和笔记本都适用。"
+      }
+    },
+    "docs": {
+      "label": "文档",
+      "overview": "全部文档",
+      "group": "了解 Vixi",
+      "install": {
+        "label": "安装",
+        "line": "装好 Vixi 和你的第一个智能体。"
+      },
+      "agents": {
+        "label": "智能体",
+        "line": "连接 Claude Code、Codex 等智能体。"
+      },
+      "remote": {
+        "label": "远程访问",
+        "line": "在任何地方连上你的电脑。"
+      },
+      "permissions": {
+        "label": "权限模式",
+        "line": "每种模式会问什么、什么时候问。"
+      },
+      "memory": {
+        "label": "记忆",
+        "line": "它怎么学习，又怎么编辑。"
+      },
+      "github": {
+        "label": "GitHub",
+        "line": "阅读源代码。"
+      },
+      "feature": {
+        "title": "几分钟，跑起你的第一个智能体",
+        "cta": "从这里开始"
+      }
+    }
+  },
+  "footer": {
+    "blurb": "Vixi 是一个应用，用上你所有的 AI 智能体。它们在你的电脑上运行，沿用你已有的订阅，并共享同一份记忆。",
+    "credit": "Vixi 是一个独立的开源项目，基于 <link>T3 Code</link>（MIT）构建。",
+    "product": "产品",
+    "shared": "共享工具",
+    "useCases": "使用场景",
+    "docs": "文档",
+    "company": "公司",
+    "help": "帮助",
+    "features": "功能",
+    "integrations": "集成",
+    "pricing": "价格",
+    "download": "下载",
+    "webApp": "网页版",
+    "coding": "编程",
+    "pullRequests": "PR",
+    "devices": "手机和电脑",
+    "allUseCases": "全部使用场景",
+    "gettingStarted": "快速上手",
+    "remoteAccess": "远程访问",
+    "permissionModes": "权限模式",
+    "allDocs": "全部文档",
+    "about": "关于",
+    "security": "安全",
+    "brand": "品牌与媒体",
+    "support": "支持",
+    "questions": "常见问题",
+    "privacy": "隐私",
+    "terms": "条款",
+    "copyright": "© {year} Vixi AI。以 MIT 许可开源。",
+    "free": "免费开源"
+  },
+  "marketing": {
+    "learnMore": "了解更多",
+    "listSeparator": ", ",
+    "apps": {
+      "acp": "任何 ACP 智能体",
+      "mcp": "MCP 服务器",
+      "browser": "内置浏览器",
+      "terminal": "终端",
+      "computer": "桌面应用",
+      "files": "文件",
+      "phone": "Android",
+      "simulator": "模拟器"
+    }
+  },
+  "brandMark": {
+    "mascot": {
+      "wave": "挥手打招呼的 Vixi",
+      "hello2": "说你好的 Vixi",
+      "code": "在笔记本电脑上写代码的 Vixi",
+      "devices": "连接着手机、笔记本电脑和手表的 Vixi",
+      "memory": "想着你喜欢的东西的 Vixi",
+      "branch": "拿着代码分支的 Vixi",
+      "shield": "拿着安全盾牌的 Vixi",
+      "read": "正在看书的 Vixi",
+      "heart": "抱着一颗大爱心的 Vixi",
+      "peek": "从边缘探头的 Vixi",
+      "celebrate": "正在庆祝的 Vixi",
+      "sleep": "在月亮下睡觉的 Vixi",
+      "idea": "有了好点子的 Vixi"
+    }
+  },
+  "downloadButton": {
+    "default": "下载",
+    "mac": "下载 Mac 版",
+    "windows": "下载 Windows 版",
+    "linux": "下载 Linux 版",
+    "android": "下载 Android 版",
+    "ios": "开始使用"
+  },
+  "landing": {
+    "hero": {
+      "lead": "用你已有的订阅，运行 Claude Code、Codex、OpenCode 等智能体。它们共享同一份记忆、你的浏览器和你的电脑。",
+      "seeItWork": "看看效果",
+      "availability": "免费 · 开源 · Mac · Windows · Linux · Android · 网页"
+    },
+    "gallery": {
+      "previous": "上一个",
+      "next": "下一个"
+    },
+    "everyday": {
+      "title": "Vixi 能做什么。",
+      "lead": "你的智能体，在一处协作。",
+      "galleryLabel": "Vixi 能做什么",
+      "items": {
+        "code": {
+          "name": "编程",
+          "line": "两个智能体修同一个 bug，你留下更好的那个修复。",
+          "done": "PR 已创建"
+        },
+        "memory": {
+          "name": "记忆",
+          "line": "你告诉过上一个智能体的，每个智能体都知道。",
+          "done": "所有智能体都在用"
+        },
+        "chrome": {
+          "name": "你的 Chrome",
+          "line": "在你已登录的标签页里工作。",
+          "done": "报表已保存"
+        },
+        "computer": {
+          "name": "你的电脑",
+          "line": "你忙你的，它在后台使用桌面应用。",
+          "done": "已导出 12 个文件"
+        },
+        "phone": {
+          "name": "手机到电脑",
+          "line": "用手机让电脑开工。",
+          "done": "测试通过，可以合并"
+        },
+        "handoff": {
+          "name": "移交",
+          "line": "Claude 用量到顶了？在同一个聊天里换 Codex 接着做。",
+          "done": "Codex 已接手"
+        },
+        "schedule": {
+          "name": "定时任务",
+          "line": "每天早上，或收到 webhook 时，自动运行提示词。",
+          "done": "下次运行：明天 8:00"
+        },
+        "preview": {
+          "name": "内置浏览器",
+          "line": "哪里不对就指哪里，智能体来修。",
+          "done": "按钮已修好"
+        }
+      },
+      "res": {
+        "code": {
+          "claudeTests": "12 个测试通过 12 个",
+          "codexTests": "12 个测试通过 11 个",
+          "best": "最佳",
+          "pr": "修复结账时重复扣款"
+        },
+        "memory": {
+          "told": "你告诉过 Claude Code",
+          "fact": "这个仓库一律用 pnpm。",
+          "f1": "Codex 用上了",
+          "f2": "OpenCode 用上了"
+        },
+        "chrome": {
+          "tab": "销售仪表盘",
+          "step1": "打开了上个月",
+          "step2": "下载了报表"
+        },
+        "computer": {
+          "app": "照片编辑器",
+          "progress": "正在导出 12/12",
+          "you": "你继续在自己的窗口里工作"
+        },
+        "phone": {
+          "ask": "在我的 Mac 上跑一下测试。",
+          "machine": "工作室的 Mac",
+          "result": "148 个测试通过"
+        },
+        "handoff": {
+          "limit": "Claude Code 已达到用量上限",
+          "sent": "对话已带过去"
+        },
+        "schedule": {
+          "title": "检查新的 issue",
+          "when": "工作日 8:00",
+          "last": "今天：标记 4 个，修好 1 个"
+        },
+        "preview": {
+          "button": "现在付款",
+          "note": "离边缘太近"
+        }
+      }
+    },
+    "capabilities": {
+      "title": "Vixi 能做的一切。",
+      "lead": "从第一条提示词到合并 PR，整件事都在一个应用里。",
+      "docs": "阅读文档",
+      "install": "开始使用",
+      "items": {
+        "agents": {
+          "name": "你的智能体",
+          "line": "Claude Code、Codex、OpenCode、Antigravity 等等。"
+        },
+        "memory": {
+          "name": "共享记忆",
+          "line": "所有智能体共用一份记忆，就在你的电脑上。"
+        },
+        "chrome": {
+          "name": "你的 Chrome",
+          "line": "智能体使用你已登录的标签页。"
+        },
+        "computer": {
+          "name": "你的电脑",
+          "line": "智能体替你在桌面应用里点击和输入。"
+        },
+        "worktrees": {
+          "name": "并行工作",
+          "line": "每个任务都有自己的一份代码。"
+        },
+        "diffs": {
+          "name": "差异",
+          "line": "每处改动，先看再留。"
+        },
+        "pullRequests": {
+          "name": "PR",
+          "line": "审查、评论、修复检查、合并。"
+        },
+        "issues": {
+          "name": "Issues",
+          "line": "GitHub、GitLab、Linear、Jira 等等。"
+        },
+        "handoffs": {
+          "name": "移交",
+          "line": "换智能体，对话不断。"
+        },
+        "subagents": {
+          "name": "助手",
+          "line": "一个智能体把大任务分给多个助手。"
+        },
+        "browser": {
+          "name": "内置浏览器",
+          "line": "预览你的应用，指出要改的地方。"
+        },
+        "devices": {
+          "name": "模拟器",
+          "line": "查看并操作 iPhone 和 Android 模拟器。"
+        },
+        "remote": {
+          "name": "远程访问",
+          "line": "用手机或网页连上你的电脑。"
+        },
+        "schedule": {
+          "name": "定时任务",
+          "line": "按时间或由 webhook 运行提示词。"
+        },
+        "voice": {
+          "name": "语音输入",
+          "line": "提示词不用打，说出来就行。"
+        },
+        "tools": {
+          "name": "工具",
+          "line": "MCP 服务器添加一次，所有智能体都能用。"
+        }
+      }
+    },
+    "together": {
+      "title": "你不在桌前，Vixi 还在。",
+      "lead": "智能体继续在你的电脑上工作，你用手机指挥。",
+      "whereItRuns": "在哪儿都能用。",
+      "whereLabel": "Vixi 可在哪些平台使用",
+      "platforms": {
+        "desktop": "Mac、Windows 和 Linux",
+        "android": "Android",
+        "web": "网页",
+        "terminal": "终端和服务器"
+      },
+      "iphone": "在 iPhone 上，请使用网页版。",
+      "yourAgents": "支持你的智能体。",
+      "agentsLabel": "Vixi 支持的部分智能体和工具",
+      "download": "下载",
+      "allIntegrations": "全部集成"
+    },
+    "demos": {
+      "title": "看 Vixi 怎么做事。"
+    },
+    "developers": {
+      "label": "写给开发者",
+      "title": "两个智能体，一个 bug。\n谁修得好，就用谁的。",
+      "lead": "把一条提示词同时发给 Claude Code 和 Codex。它们各自在一份独立的代码里工作，你来对比结果。",
+      "points": ["沿用你已有的订阅。", "每个任务都有自己的工作树。", "先对比，再合并。"]
+    },
+    "openSource": {
+      "title": "开源。\n在你的机器上运行。",
+      "lead": "一条命令安装 Vixi，笔记本和服务器都可以。",
+      "command": "Mac 和 Linux",
+      "windows": "Windows（PowerShell）",
+      "copy": "复制安装命令",
+      "licence": "Vixi 以 MIT 许可开源，基于 T3 Code 构建。",
+      "github": "在 GitHub 上查看",
+      "docs": "安装指南",
+      "download": "全部下载"
+    },
+    "memory": {
+      "title": "告诉一个智能体，全都会记住。",
+      "lead": "Claude Code、Codex 和其他智能体共享一份记忆，保存在你的电脑上。",
+      "now": {
+        "label": "周一 · Claude Code",
+        "you": "这里用 pnpm，别用 npm。",
+        "agent": "好的。我会记住。",
+        "saved": "已存入记忆"
+      },
+      "later": {
+        "label": "周四 · Codex",
+        "you": "给结账页加一个日期选择器。",
+        "agent": "好了。我用 pnpm 加上了。",
+        "used": "用到了你的记忆"
+      },
+      "panel": {
+        "title": "智能体记住了什么",
+        "items": ["用 pnpm，不用 npm", "PR 保持小巧", "每周四发布"],
+        "edit": "编辑",
+        "delete": "删除",
+        "note": "随时可以查看、编辑或删除任何内容。"
+      }
+    },
+    "security": {
+      "title": "运行什么，由你决定。",
+      "lead": "每个智能体能自己做多少，由你选择，随时可改。",
+      "button": "安全",
+      "pillars": {
+        "approval": "你想让它先问，它就先问。",
+        "secrets": "密钥不进聊天。",
+        "local": "你的工作留在你的电脑上。",
+        "modes": "四种权限模式。"
+      },
+      "sheet": {
+        "title": "运行这条命令？",
+        "waiting": "Claude Code 正在等你",
+        "sent": "已批准，正在运行。",
+        "notSent": "未运行",
+        "deny": "拒绝",
+        "approve": "批准",
+        "done": "已批准",
+        "earlier": [
+          ["修改 2 个文件", "done"],
+          ["运行测试", "done"],
+          ["删除旧数据表", "denied"]
+        ]
+      },
+      "secret": {
+        "title": "Codex 需要你的部署密钥",
+        "field": "部署密钥",
+        "save": "安全保存",
+        "note": "密钥内容不会出现在对话里。"
+      },
+      "local": {
+        "rows": [
+          ["你的代码", "在你的电脑上"],
+          ["你的聊天", "在你的电脑上"],
+          ["你的记忆", "在你的电脑上"],
+          ["智能体的订阅", "你自己的账户"]
+        ],
+        "note": "智能体会把读到的内容发给你选择的模型，和平时一样。"
+      }
+    },
+    "plans": {
+      "label": "你的订阅",
+      "eyebrow": "用你自己的智能体",
+      "title": "沿用你已经在付费的订阅。",
+      "lead": "Vixi 在你的电脑上运行真正的 Claude Code、Codex 和 OpenCode，用的是你自己的账户。不用再买别的。",
+      "pillars": [
+        {
+          "title": "真正的智能体",
+          "body": "不是仿制品。你的设置、技能和工具照常可用。"
+        },
+        {
+          "title": "你自己的账户",
+          "body": "可以添加多个，并查看每个订阅还剩多少用量。"
+        },
+        {
+          "title": "随时切换",
+          "body": "把聊天转给另一个智能体，不用从头再来。"
+        },
+        {
+          "title": "任何 ACP 智能体",
+          "body": "只要支持 Agent Client Protocol，就能添加。"
+        }
+      ],
+      "cta": "全部智能体",
+      "cta2": "如何连接",
+      "card": {
+        "title": "你的智能体",
+        "left": "剩余 {percent}%",
+        "resets": "{hours} 小时后重置",
+        "note": "用量上限取决于你自己的订阅。"
+      }
+    },
+    "useCases": {
+      "label": "使用场景",
+      "title": "挑一个，开始吧。",
+      "all": "全部使用场景",
+      "items": {
+        "coding": "编程",
+        "pullRequests": "PR",
+        "memory": "记忆",
+        "chrome": "你的 Chrome",
+        "computer": "你的电脑",
+        "devices": "手机和电脑",
+        "handoffs": "移交",
+        "issues": "Issues",
+        "schedule": "定时任务",
+        "tools": "你自己的工具"
+      }
+    },
+    "pricingFaq": {
+      "pricingLabel": "价格",
+      "title": "Vixi 是免费的。",
+      "lead": "应用免费开源。你只需为已经在用的智能体付费。",
+      "seePricing": "查看价格",
+      "questionsLabel": "常见问题",
+      "questionsTitle": "常见问题。",
+      "faqs": [
+        {
+          "q": "Vixi 是什么？",
+          "a": "一个应用，并排运行 Claude Code、Codex 等编程智能体。它们共享同一份记忆、你的 Chrome 和你的电脑。<link>看看它能做什么</link>",
+          "href": "/#capabilities"
+        },
+        {
+          "q": "需要注册账户吗？",
+          "a": "不需要。下载后连接你已经在用的智能体，就能开始。只有想通过 Vixi Connect 从其他设备连上你的电脑时，才需要登录。<link>远程访问</link>",
+          "href": "/docs/remote-access"
+        },
+        {
+          "q": "要花多少钱？",
+          "a": "Vixi 免费。你的智能体使用你自己的订阅，费用照旧由各家公司收取。<link>价格</link>",
+          "href": "/pricing"
+        },
+        {
+          "q": "我的代码会去哪里？",
+          "a": "留在你的电脑上。你选择的智能体会把读到的内容发给它自己的模型，和不用 Vixi 时一样。<link>安全</link>",
+          "href": "/security"
+        },
+        {
+          "q": "能在手机上用吗？",
+          "a": "可以。我们有 Android 应用，网页版也能在任何手机浏览器里用，包括 iPhone。智能体在你的电脑上运行，你用手机指挥。<link>下载</link>",
+          "href": "/download"
+        }
+      ]
+    },
+    "finalCta": {
+      "title": "跟 Vixi 打个招呼。",
+      "docs": "阅读文档",
+      "videoLabel": "Vixi 挥手打招呼"
+    }
+  },
+  "controls": {
+    "modes": {
+      "label": "权限模式",
+      "examplesLabel": "在这种模式下，智能体会问什么",
+      "supervised": {
+        "label": "需审批",
+        "text": "运行命令或修改文件前，先问你。"
+      },
+      "edits": {
+        "label": "自动接受编辑",
+        "text": "自行修改文件，运行命令前仍会问你。"
+      },
+      "auto": {
+        "label": "自动",
+        "text": "日常操作由智能体自己审核通过，有风险的步骤再问你。"
+      },
+      "full": {
+        "label": "完全访问",
+        "text": "不用询问，直接工作。适合你信任的项目。"
+      },
+      "examples": ["读取你的项目", "修改一个文件", "运行测试", "删除一个文件夹"],
+      "asks": "先问你",
+      "does": "直接做",
+      "note": "新聊天默认使用“完全访问”。你可以更改默认设置。"
+    }
+  }
+}

@@ -33,9 +33,13 @@ export default defineConfig({
   title: "Vixi Docs",
   description:
     "How to install, use, and run Vixi, the open-source workspace for all your AI coding agents.",
-  logo: { image: "/logo.svg", text: "", href: "https://tavix.dev" },
+  logo: {
+    image: { light: "/logo.svg", dark: "/logo-dark.svg", alt: "Vixi" },
+    text: "",
+    href: "https://tavix.dev",
+  },
   github: { owner: "AradHajari", repo: "vixi", dir: "apps/docs" },
-  theme: { mode: "dark", toggle: false },
+  theme: { mode: "system", toggle: true, fonts: { display: "inter-tight" } },
   content: { root: DOCS_ROOT },
   navigation: {
     sidebar: sidebarFromReadme(),

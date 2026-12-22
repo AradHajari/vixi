@@ -1,3 +1,5 @@
+import react from "@astrojs/react";
+import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
 import { LOCALES } from "./src/i18n/locales.ts";
@@ -19,6 +21,12 @@ export default defineConfig({
       !path || path === code ? code : { path, codes: [code] },
     ),
     routing: { prefixDefaultLocale: false },
+  },
+  integrations: [react()],
+  vite: {
+    plugins: [tailwindcss()],
+    // Islands import these from `@astrojs/react`, which `astro dev` does not pre-bundle under pnpm.
+    optimizeDeps: { include: ["react", "react/jsx-dev-runtime", "react-dom", "react-dom/client"] },
   },
   server: {
     port: Number(process.env.PORT ?? 4173),

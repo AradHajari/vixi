@@ -1,0 +1,32 @@
+---
+import { DemoIsland } from "../../../components/demos/demo";
+import { UseCasePage } from "../../../components/pages/use-cases";
+import { messagesFor } from "../../../i18n";
+import { type Locale, localeStaticPaths } from "../../../i18n/locales";
+import Layout from "../../../layouts/Layout.astro";
+import { breadcrumbJsonLd, faqJsonLd } from "../../../lib/seo";
+import { islandI18n } from "../../../ui/i18n/page";
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const page = { locale, path: "/use-cases/pull-requests" };
+const { meta, pages } = messagesFor(locale);
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: meta.useCases.title, path: "/use-cases" },
+    { name: meta.pullRequests.title, path: page.path },
+  ]),
+  faqJsonLd(pages.useCases.pullRequests.faqs),
+];
+---
+
+<Layout {...page} {...meta.pullRequests} jsonLd={jsonLd}>
+  <UseCasePage {...page} id="pullRequests">
+    <DemoIsland
+      client:visible={{ rootMargin: "400px" }}
+      scene="pullRequests"
+      i18n={islandI18n(page, ["demos.ui", "demos.pr", "demos.scenes.pullRequests"])}
+    />
+  </UseCasePage>
+</Layout>

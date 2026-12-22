@@ -20,11 +20,11 @@ curl -fsSL https://tavix.dev/install.sh | sh
 irm https://tavix.dev/install.ps1 | iex
 ```
 
-Set `T3CODE_CHANNEL=nightly` for nightly builds or `T3CODE_VERSION=<ver>` to pin a version. To try once without installing, run `vixi` (requires Node.js; always runs the latest stable release).
+Set `T3CODE_CHANNEL=nightly` for nightly builds or `T3CODE_VERSION=<ver>` to pin a version.
 
 | Task                          | Command                                                                   |
 | ----------------------------- | ------------------------------------------------------------------------- |
-| Start server and open web app | `vixi` (or `t3 ./my-project`)                                             |
+| Start server and open web app | `vixi` (or `vixi ./my-project`)                                           |
 | Start server without browser  | `vixi serve`                                                              |
 | Set up remote access          | `vixi up` ([Remote access](./remote-access.md))                           |
 | Run in the background         | `vixi service install` ([Background service](./background-service.md))    |
@@ -32,7 +32,7 @@ Set `T3CODE_CHANNEL=nightly` for nightly builds or `T3CODE_VERSION=<ver>` to pin
 | Reclaim database space        | `vixi doctor` ([Details](./background-service.md#reclaim-database-space)) |
 | Uninstall                     | `vixi uninstall`                                                          |
 
-If `vixi` reports a server is already running, connect with `vixi pair` or pass a separate `--base-dir`. Run `t3 --help` for all commands.
+If `vixi` reports a server is already running, connect with `vixi pair` or pass a separate `--base-dir`. Run `vixi --help` for all commands.
 
 ### Intel Macs
 
@@ -40,34 +40,31 @@ There is no standalone `vixi` binary for Intel Macs—use the desktop app, or bu
 
 ```bash
 git clone https://github.com/AradHajari/vixi
-cd t3code && vp i && vp run build:desktop
+cd vixi && vp i && vp run build:desktop
 node apps/server/dist/bin.mjs
 ```
 
 ## Desktop app
 
-Choose your installer on the [download page](https://tavix.dev/download) or install via a package manager:
+Choose your installer on the [download page](https://tavix.dev/download):
 
-| Platform                | Command                                                          |
-| ----------------------- | ---------------------------------------------------------------- |
-| macOS                   | `brew install --cask t3-code`                                    |
-| Windows                 | `winget install T3Tools.T3Code` or `scoop install extras/t3code` |
-| Debian / Ubuntu         | `sudo apt install ./T3-Code-*.deb`                               |
-| Arch Linux              | `yay -S t3code-bin` (or `yay -S t3code-nightly-bin`)             |
-| Nix (flakes, Nix 2.30+) | `nix profile add github:NixOS/nixpkgs/nixos-unstable#t3code`     |
+| Platform        | File                                  |
+| --------------- | ------------------------------------- |
+| macOS           | `.dmg` for Apple silicon or Intel     |
+| Windows         | `.exe` installer                      |
+| Debian / Ubuntu | `sudo apt install ./Vixi-*-amd64.deb` |
+| Other Linux     | `Vixi-x86_64.AppImage`                |
 
-If you haven't added the Extras bucket, run `scoop bucket add extras` before installing with Scoop.
+The `t3code` packages in Homebrew, winget, Scoop, the AUR, and Nixpkgs install T3 Code, a different app.
 
 - **Ubuntu and Debian**: Install the `.deb` package. Vixi asks for your password when it installs an update.
-- **Linux AppImage**: Make the file executable and run it directly (`chmod +x ./T3-Code-*.AppImage && ./T3-Code-*.AppImage`). Extracted copies cannot update themselves. If you already extracted the app, point your shortcut to the original AppImage. On Ubuntu or Debian, you can also install the `.deb` and use its launcher.
-- **Arch Linux**: Update AUR packages with your AUR helper (`yay -Syu`).
-- **NixOS / Home Manager**: Add `pkgs.t3code` to `environment.systemPackages` or `home.packages` (`t3code-desktop` launches the app; `vixi` is included). Update via Nix rather than the in-app updater.
+- **Linux AppImage**: Make the file executable and run it directly (`chmod +x ./Vixi-*.AppImage && ./Vixi-*.AppImage`). Extracted copies cannot update themselves. If you already extracted the app, point your shortcut to the original AppImage. On Ubuntu or Debian, you can also install the `.deb` and use its launcher.
 
 ### The `vixi` command
 
 The desktop app bundles `vixi` and sets it up on first launch (manage anytime under **Settings → About → vixi command**). Use **Add to PATH** if needed, then open a new terminal.
 
-- **Open a folder in the running desktop app**: Run `t3 app` (or `t3 app ../my-project`) from a terminal, or drag folders from your file manager onto the desktop sidebar.
+- **Open a folder in the running desktop app**: Run `vixi app` (or `vixi app ../my-project`) from a terminal, or drag folders from your file manager onto the desktop sidebar.
 
 ### Windows Subsystem for Linux
 

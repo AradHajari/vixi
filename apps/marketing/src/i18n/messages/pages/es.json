@@ -1,0 +1,583 @@
+{
+  "cta": {
+    "title": "Saluda a Vixi.",
+    "lead": "Gratis y de código abierto. No necesitas cuenta para empezar.",
+    "docs": "Leer la documentación"
+  },
+  "download": {
+    "title": "Vixi, en todas partes.",
+    "lead": "Instálalo donde vayan a trabajar tus agentes. Luego úsalo desde cualquiera de tus dispositivos.",
+    "openWeb": "Abrir la aplicación web",
+    "download": "Descargar",
+    "version": "Versión {version}",
+    "releaseNotes": "Notas de la versión",
+    "computer": {
+      "title": "En tu ordenador",
+      "lead": "La app de escritorio lo trae todo. Tus agentes usan tus propios archivos, herramientas y cuentas.",
+      "mac": "macOS, para chip de Apple e Intel",
+      "macArm": "Chip de Apple",
+      "macIntel": "También para Mac con Intel",
+      "windows": "Windows 10 o posterior, 64 bits",
+      "linux": "AppImage, 64 bits. Dale permiso de ejecución y ábrelo.",
+      "linuxDeb": "También como .deb"
+    },
+    "phone": {
+      "title": "En tu móvil",
+      "lead": "Inicia una tarea, aprueba un paso o lee un diff. El trabajo lo hace tu ordenador, así que déjalo encendido.",
+      "android": "Se instala desde un archivo APK. Puede que Android te pida permiso.",
+      "androidGet": "Descargar APK",
+      "iphone": "Abre la aplicación web en Safari y añádela a la pantalla de inicio. Todavía no hay app para iPhone."
+    },
+    "web": {
+      "title": "En la web",
+      "lead": "No hay nada que instalar en el dispositivo que tienes en la mano.",
+      "name": "Aplicación web",
+      "detail": "Funciona en cualquier navegador moderno. Inicia sesión para acceder a tus ordenadores."
+    },
+    "terminal": {
+      "title": "En tu terminal",
+      "lead": "Ideal para servidores y máquinas sin pantalla. Después ejecuta <cmd>vixi</cmd> para empezar, o <cmd>vixi up</cmd> para acceder desde otros dispositivos.",
+      "note": "En un Mac con Intel, usa la app de escritorio. <link>Guía de instalación</link>"
+    },
+    "tools": {
+      "title": "También funciona fuera de Vixi",
+      "lead": "Tres herramientas de código abierto de Vixi. Las puede usar cualquier agente compatible con MCP.",
+      "memory": {
+        "name": "Vixi Memory",
+        "line": "Una memoria para todos tus agentes."
+      },
+      "chrome": {
+        "name": "Vixi for Chrome",
+        "line": "Tu agente, en tu propio Chrome."
+      },
+      "computer": {
+        "name": "Vixi Computer Use",
+        "line": "Tu agente, en tus apps de escritorio."
+      }
+    }
+  },
+  "pricing": {
+    "title": "Vixi es gratis.",
+    "lead": "Solo pagas los agentes que ya usas, y se los pagas directamente a quienes los hacen.",
+    "app": {
+      "name": "Vixi",
+      "price": "$0",
+      "per": "para todos, en casa o en el trabajo",
+      "items": [
+        "Todas las funciones, en todos tus dispositivos",
+        "Tantos proyectos y chats como quieras",
+        "Memoria compartida, tu Chrome y tu ordenador",
+        "Vixi Connect para hasta 100 de tus ordenadores",
+        "Todo el código fuente, con licencia MIT"
+      ]
+    },
+    "agents": {
+      "name": "Tus agentes",
+      "price": "Tus propios planes",
+      "per": "te cobran las empresas que los hacen",
+      "rows": [
+        ["claude", "Suscripción a Claude o clave de API"],
+        ["codex", "Cuenta de ChatGPT o clave de API"],
+        ["antigravity", "Cuenta de Google"],
+        ["opencode", "Los proveedores que configures en él"]
+      ],
+      "note": "Vixi usa el inicio de sesión de cada agente y no añade ningún coste."
+    },
+    "always": {
+      "title": "Qué significa gratis aquí.",
+      "items": [
+        {
+          "title": "Empieza sin cuenta",
+          "body": "Descarga la app, conecta un agente y a trabajar. Solo inicias sesión para acceder a tu ordenador desde otros dispositivos con Vixi Connect."
+        },
+        {
+          "title": "Tus límites, a la vista",
+          "body": "Vixi muestra cuánto has usado de cada plan y cuándo se restablece. Si uno se agota, pásale el chat a otro agente."
+        },
+        {
+          "title": "Cámbialo a tu gusto",
+          "body": "Lee el código, ejecuta tu propia copia o accede a tu ordenador por tu propia red o con Tailscale."
+        }
+      ]
+    },
+    "faqTitle": "Preguntas sobre el coste.",
+    "faqs": [
+      {
+        "q": "¿Necesito un plan de pago para mis agentes?",
+        "a": "Depende del agente. Algunos tienen una opción gratuita y otros necesitan una suscripción o una clave de API. Vixi usa lo que tengas. <link>Configurar un agente</link>",
+        "href": "/docs/install#providers"
+      },
+      {
+        "q": "¿Vixi gasta más de mi plan que el agente solo?",
+        "a": "Vixi ejecuta el mismo agente que usarías tú. Si envías una tarea a dos agentes, cada uno usa su propio plan."
+      },
+      {
+        "q": "¿Puedo usar claves de API?",
+        "a": "Sí. Añade la clave de un agente en Ajustes y esa empresa te cobra lo que uses. <link>Proveedores</link>",
+        "href": "/docs/install#providers"
+      },
+      {
+        "q": "¿Puede usarlo mi empresa?",
+        "a": "Sí. La licencia MIT lo permite, y los administradores pueden poner reglas en todos los ordenadores que gestionan. <link>Política gestionada</link>",
+        "href": "/docs/managed-policy"
+      }
+    ]
+  },
+  "integrations": {
+    "title": "Funciona con lo que ya usas.",
+    "lead": "Trae los agentes que te gustan, el sitio donde está tu código y las herramientas que ya tienes.",
+    "search": {
+      "label": "Buscar integraciones",
+      "placeholder": "Buscar",
+      "clear": "Borrar búsqueda",
+      "filter": "Filtrar por tipo",
+      "all": "Todas",
+      "shown": "Se muestran {count}",
+      "emptyTitle": "Nada con ese nombre.",
+      "emptyBody": "Puede que funcione igualmente. Vixi ejecuta cualquier agente ACP y se conecta a cualquier servidor MCP.",
+      "showAll": "Mostrar todas",
+      "how": "Cómo se conecta: "
+    },
+    "groups": {
+      "agents": "Agentes",
+      "code": "Código e incidencias",
+      "computer": "Tu ordenador",
+      "tools": "Herramientas y secretos"
+    },
+    "groupLines": {
+      "agents": "Trabajan en tu ordenador, con tus propias cuentas.",
+      "code": "Revisa, comenta, arregla comprobaciones y fusiona desde Vixi.",
+      "computer": "Lo que tus agentes pueden abrir y usar.",
+      "tools": "Añades una y la pueden usar todos los agentes."
+    },
+    "items": {
+      "claude": [
+        "El auténtico Claude Code, con tus ajustes, skills y plugins",
+        "Sesión de Claude o clave de API"
+      ],
+      "codex": [
+        "El Codex de OpenAI, con tu propia configuración",
+        "Sesión de ChatGPT o clave de API"
+      ],
+      "opencode": ["Cualquier modelo que tengas configurado en OpenCode", "Tu sesión de OpenCode"],
+      "antigravity": [
+        "El agente de programación de Google, que Vixi instala por ti",
+        "Sesión de Google"
+      ],
+      "grok": ["El agente de programación de Grok", "Sesión con un plan de pago"],
+      "kiro": ["Kiro, con tus propios agentes y archivos de steering", "Tu sesión de Kiro"],
+      "pi": ["Pi, con tus modelos, skills y extensiones", "Tu sesión de Pi"],
+      "muse": ["El agente de programación de Meta", "Tu sesión de Muse"],
+      "fx": ["fx, con todos los backends que hayas añadido", "Tu sesión de fx"],
+      "acp": [
+        "Cualquier agente del registro ACP, o el tuyo propio",
+        "El inicio de sesión del propio agente"
+      ],
+      "github": [
+        "Pull requests, revisiones, comprobaciones e incidencias",
+        "GitHub CLI o un token"
+      ],
+      "gitlab": ["Merge requests, pipelines e incidencias", "GitLab CLI"],
+      "bitbucket": ["Pull requests y pipelines", "Token de acceso"],
+      "azure": ["Pull requests, pipelines y elementos de trabajo", "Azure CLI"],
+      "forgejo": ["Pull requests e incidencias, también en tu propio servidor", "Forgejo CLI"],
+      "gitea": ["Pull requests, también en tu propio servidor", "Gitea CLI"],
+      "linear": ["Lee, escribe y empieza a trabajar desde tus incidencias", "Clave de API"],
+      "jira": ["Lee, escribe y empieza a trabajar desde tus incidencias", "Token de API"],
+      "chrome": ["Tu propio Chrome, donde ya has iniciado sesión", "Extensión gratis de Vixi"],
+      "computer": [
+        "Hace clic y escribe en apps de Mac, Windows y Linux",
+        "Herramienta gratis de Vixi"
+      ],
+      "browser": ["Mira tu app, señala una parte y pide un cambio", "Integrado"],
+      "simulator": [
+        "Mira y usa simuladores de iPhone y dispositivos Android",
+        "Xcode o las herramientas de Android"
+      ],
+      "terminal": ["Tu propia shell, junto al chat", "Integrado"],
+      "memory": ["Una memoria compartida por todos tus agentes", "Se configura con un comando"],
+      "mcp": [
+        "Cualquier servidor MCP, añadido una vez para todos los agentes",
+        "En Ajustes, o pídeselo a un agente"
+      ],
+      "onepassword": [
+        "Las claves siguen en tu bóveda hasta que un agente necesita una",
+        "1Password CLI"
+      ]
+    },
+    "fallback": {
+      "title": "¿No está en la lista? Seguro que tiene web.",
+      "body": "Un agente puede abrir la web en tu propio Chrome, con tu sesión iniciada, y hacer el trabajo allí. Puedes mirar, tomar el control o pararlo.",
+      "cta": "Vixi for Chrome"
+    }
+  },
+  "security": {
+    "title": "Tú tienes el control.",
+    "lead": "Tus agentes trabajan en tu ordenador. Tú decides qué pueden hacer, y puedes cambiarlo en cualquier momento.",
+    "pillars": {
+      "modes": {
+        "title": "Cuatro modos",
+        "body": "Desde preguntar siempre hasta tener acceso completo."
+      },
+      "approvals": {
+        "title": "Aprobaciones",
+        "body": "Di sí o no desde cualquier dispositivo."
+      },
+      "secrets": {
+        "title": "Secretos",
+        "body": "Las claves van en una tarjeta privada."
+      },
+      "data": {
+        "title": "Tus datos",
+        "body": "Tu trabajo se queda contigo."
+      }
+    },
+    "modes": {
+      "title": "Elige cuánto permites.",
+      "body": "Cada chat tiene su propio modo. Usa uno estricto en un proyecto que te importa y uno más abierto para un experimento rápido.",
+      "checks": [
+        "Cambia el modo en mitad de un chat",
+        "Elige un modo predeterminado para los chats nuevos",
+        "Hay pequeñas diferencias entre agentes, y la documentación las explica"
+      ],
+      "link": "Modos de permisos"
+    },
+    "approvals": {
+      "title": "Míralo antes de que pase.",
+      "body": "En el modo Supervisado, el agente te muestra el comando o el cambio exacto y espera. Responde en tu ordenador, en el móvil o en el navegador.",
+      "checks": [
+        "Las peticiones de los agentes ayudantes también te llegan a ti",
+        "Recibe un aviso en el móvil cuando haya una esperando",
+        "Cada cambio aparece como un diff que puedes leer"
+      ]
+    },
+    "secrets": {
+      "title": "Las claves se quedan fuera del chat.",
+      "body": "Cuando un agente necesita una contraseña o un token, lo pide en una tarjeta privada. Lo que escribes nunca aparece en la conversación.",
+      "checks": [
+        "Puedes rechazarlo, y el agente sigue adelante",
+        "Usa una referencia de 1Password en lugar de la clave",
+        "Si un comando necesita la clave, la tarjeta te lo dice antes de guardar"
+      ],
+      "link": "Cómo funcionan los secretos"
+    },
+    "data": {
+      "title": "Tu trabajo se queda en tu ordenador.",
+      "lead": "Esto es lo que sale de él, y cuándo.",
+      "rows": [
+        {
+          "title": "Tu código y tus chats",
+          "body": "Se guardan en el ordenador donde trabajan tus agentes. El agente que elijas envía lo que lee a su propio modelo, igual que sin Vixi."
+        },
+        {
+          "title": "Tu memoria",
+          "body": "Un archivo en tu carpeta personal. Sin cuenta y sin servidor. Puedes leer, editar o borrar todo lo que contiene."
+        },
+        {
+          "title": "Acceder desde fuera",
+          "body": "Vixi Connect enlaza tus dispositivos con tu ordenador. ¿Prefieres no usarlo? Conéctate por tu propia red o con Tailscale."
+        },
+        {
+          "title": "Datos de uso",
+          "body": "Vixi envía recuentos, como qué agente se usó y cuánto tardó. No incluye tus prompts, respuestas, archivos ni claves. Puedes desactivarlo."
+        }
+      ],
+      "link": "Política de privacidad"
+    },
+    "limits": {
+      "title": "Qué debes saber antes de permitir más.",
+      "body": "Un agente con acceso completo puede hacer en ese ordenador lo mismo que tú. Además, una página web o un archivo pueden intentar engañarlo. Para el trabajo importante, usa un modo que pregunte y dale a cada tarea su propia copia del código.",
+      "report": "Informar de un problema de seguridad",
+      "source": "Leer el código fuente"
+    },
+    "faqTitle": "Preguntas sobre seguridad.",
+    "faqs": [
+      {
+        "q": "¿Puede Vixi ver mi código?",
+        "a": "No. Tus proyectos se quedan en tu ordenador y no hay ninguna copia en un servidor de Vixi. La empresa que está detrás del agente que elijas ve lo que ese agente envía a su modelo."
+      },
+      {
+        "q": "¿Qué modo usan los chats nuevos?",
+        "a": "Acceso completo, para que los agentes trabajen sin parar. Cambia el modo predeterminado en Ajustes si quieres que pregunten. <link>Modos de permisos</link>",
+        "href": "/docs/permission-modes"
+      },
+      {
+        "q": "¿Puede otra persona entrar en mi ordenador con Vixi?",
+        "a": "Solo los dispositivos que hayas emparejado o en los que hayas iniciado sesión. Puedes exigir tu aprobación para cada dispositivo nuevo y quitar cualquiera más adelante. <link>Acceso remoto</link>",
+        "href": "/docs/remote-access"
+      },
+      {
+        "q": "¿Cómo desactivo los datos de uso?",
+        "a": "Define DO_NOT_TRACK=1 en el ordenador donde se ejecuta Vixi. <link>Qué se envía</link>",
+        "href": "/docs/telemetry"
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "Sobre Vixi AI",
+    "title": "Hacemos una sola app para todos tus agentes de IA.",
+    "lead": "Hay buenos agentes de muchas empresas. Vixi los reúne en un solo sitio y les da una misma memoria.",
+    "story": {
+      "title": "Por qué lo creamos.",
+      "paragraphs": [
+        "Quizá arreglas un bug con Claude Code por la mañana y revisas una pull request con Codex después de comer. Cada uno tiene su ventana, sus costumbres y ni idea de lo que le dijiste al otro.",
+        "Vixi los pone a trabajar juntos. Recuerdan lo mismo sobre ti, trabajan en el navegador y las apps que ya usas, y pueden seguir donde otro lo dejó. Tú conservas tus planes y tu ordenador.",
+        "Todo lo que hacemos es de código abierto. La app está basada en <link>T3 Code</link>, un proyecto de código abierto al que estamos muy agradecidos."
+      ]
+    },
+    "name": {
+      "title": "De dónde viene el nombre.",
+      "symbol": {
+        "label": "El símbolo",
+        "meaning": "«la X»",
+        "body": "Nuestro icono es una X hecha con cuatro cuadrados redondeados alrededor de una estrella roja. Un día la X se puso de pie, le salieron dos ojos y una sonrisa, y empezó a ayudar."
+      },
+      "word": {
+        "label": "El nombre",
+        "meaning": "«vix» y una «i» simpática",
+        "body": "Nos quedamos con la X y le dimos un nombre que puedes decirle a un amigo. La empresa es Vixi AI. Quien te ayuda es Vixi."
+      }
+    },
+    "mascot": {
+      "title": "Vixi tiene forma de flor.",
+      "body": "Un cuerpo rojo vivo con ocho pétalos redondos, dos ojos redondos y una pequeña sonrisa. Te encontrarás a Vixi por la web y en la app.",
+      "symbol": "El símbolo de Vixi AI"
+    },
+    "principles": {
+      "title": "Lo que nos importa.",
+      "items": [
+        {
+          "title": "Tú eliges el agente",
+          "body": "El mejor modelo cambia cada pocos meses. Pasarte a otro no debería costarte nada."
+        },
+        {
+          "title": "Tu ordenador, primero",
+          "body": "Tu código, tus chats y tu memoria se quedan contigo. Conectarte a la red es decisión tuya."
+        },
+        {
+          "title": "Puedes verlo todo",
+          "body": "Cada comando, cambio y recuerdo está ahí para que lo leas, y puedes deshacerlo o borrarlo."
+        },
+        {
+          "title": "Abierto por defecto",
+          "body": "La app, la memoria, la extensión de Chrome y la herramienta para el ordenador son de código abierto."
+        }
+      ]
+    },
+    "contact": {
+      "title": "Ven a saludar.",
+      "lead": "¿Has encontrado un fallo o tienes una idea? Cuéntanoslo en GitHub.",
+      "github": "Vixi en GitHub",
+      "press": "¿Vas a escribir sobre Vixi? En la <link>página de marca</link> hay logos e imágenes."
+    }
+  },
+  "useCases": {
+    "title": "Qué puedes hacer con Vixi.",
+    "lead": "Elige algo, mira cómo se hace y pruébalo en tu propio proyecto.",
+    "seeHow": "Ver cómo",
+    "watch": "Míralo en acción.",
+    "does": "Qué hace Vixi.",
+    "stepByStep": "Paso a paso",
+    "youTitle": "Tú decides",
+    "howTitle": "Cómo empezar.",
+    "askTitle": "Qué puedes pedir.",
+    "askLead": "Copia uno, cambia los detalles y envíalo.",
+    "copyPrompt": "Copiar prompt",
+    "faqTitle": "Preguntas.",
+    "relatedTitle": "Más cosas que probar.",
+    "all": "Todos los casos de uso",
+    "cards": {
+      "coding": {
+        "title": "Programación",
+        "line": "Dos agentes van a por el mismo bug y tú te quedas con el mejor arreglo."
+      },
+      "pullRequests": {
+        "title": "Pull requests",
+        "line": "Mira cuáles te necesitan, revísalas y fusiónalas."
+      },
+      "devices": {
+        "title": "Móvil y ordenador",
+        "line": "Pides desde el móvil. Tu ordenador hace el trabajo."
+      },
+      "memory": {
+        "title": "Memoria",
+        "line": "Se lo dices a un agente y lo saben todos."
+      },
+      "chrome": {
+        "title": "Tu Chrome",
+        "line": "Trabaja en las webs donde ya has iniciado sesión."
+      },
+      "computer": {
+        "title": "Tu ordenador",
+        "line": "Usa apps de escritorio en segundo plano."
+      }
+    },
+    "coding": {
+      "eyebrow": "Programación",
+      "headline": "Dos agentes.\nUn bug.",
+      "lead": "Envía un prompt a Claude Code y a Codex. Cada uno trabaja en su propia copia de tu código. Compara los resultados y fusiona el que más te guste.",
+      "steps": [
+        "Crea una copia separada de tu proyecto para cada tarea",
+        "Pone a los agentes a trabajar a la vez y muestra cada paso",
+        "Muestra cada cambio como un diff, junto al chat",
+        "Abre la pull request y vigila sus comprobaciones"
+      ],
+      "you": [
+        "Qué agentes reciben la tarea",
+        "Qué pueden hacer sin preguntar",
+        "Con qué resultado te quedas",
+        "Cuándo se fusiona"
+      ],
+      "how": [
+        {
+          "title": "Abre un proyecto",
+          "body": "Elige una carpeta con un repositorio de Git, o clona uno."
+        },
+        {
+          "title": "Elige tus agentes",
+          "body": "En un chat nuevo, haz Mayús-clic en dos modelos de la lista."
+        },
+        {
+          "title": "Envía el prompt",
+          "body": "Cada agente tiene su propio chat y su propia copia del código."
+        },
+        {
+          "title": "Quédate con el mejor",
+          "body": "Lee los dos diffs, abre una pull request con uno y descarta el otro."
+        }
+      ],
+      "prompts": [
+        "Arregla la incidencia #218: a algunos clientes se les cobra dos veces. Añade antes un test que falle.",
+        "Averigua por qué la página de pago va lenta y hazla más rápida sin cambiar su aspecto.",
+        "Actualiza la librería de fechas en todo el proyecto y ejecuta todos los tests.",
+        "Explica cómo funciona el inicio de sesión en este proyecto, con enlaces a los archivos."
+      ],
+      "faqs": [
+        {
+          "q": "¿Se estorbarán los dos agentes?",
+          "a": "No. Cada uno trabaja en su propia copia del proyecto, llamada worktree, y en su propia rama. Los archivos que tienes abiertos no cambian."
+        },
+        {
+          "q": "¿Necesito dos suscripciones?",
+          "a": "Solo si quieres dos agentes de dos empresas. También puedes enviar una tarea a dos modelos de la misma."
+        },
+        {
+          "q": "¿Puedo seguir yo a mano?",
+          "a": "Sí. Los archivos están en tu ordenador. Ábrelos en tu editor o usa la terminal de Vixi."
+        }
+      ]
+    },
+    "pullRequests": {
+      "eyebrow": "Pull requests",
+      "headline": "Revísala.\nY fusiónala.",
+      "lead": "Mira todas las pull requests que te esperan, lee el cambio con un agente al lado y fusiónala cuando pasen las comprobaciones.",
+      "steps": [
+        "Muestra primero las pull requests que te necesitan",
+        "Reúne el cambio, los comentarios y las comprobaciones",
+        "Deja que un agente la revise, o que arregle lo que pidió un revisor",
+        "Si se lo pides, la fusiona en cuanto pasan las comprobaciones"
+      ],
+      "you": [
+        "Qué comentarios se envían, y cuándo",
+        "Si un agente puede hacer push de un arreglo",
+        "Aprobar o pedir cambios",
+        "Cuándo se fusiona"
+      ],
+      "how": [
+        {
+          "title": "Conecta tu plataforma de código",
+          "body": "Inicia sesión en GitHub, GitLab u otra plataforma en Ajustes."
+        },
+        {
+          "title": "Abre Pull requests",
+          "body": "La lista empieza por las que te esperan."
+        },
+        {
+          "title": "Lee y comenta",
+          "body": "Tus comentarios son privados hasta que envías la revisión."
+        },
+        {
+          "title": "Deja que termine",
+          "body": "Pide a un agente que vigile las comprobaciones, arregle lo que falle y fusione."
+        }
+      ],
+      "prompts": [
+        "¿Qué pull requests me necesitan hoy? Empieza por la urgente.",
+        "Busca bugs en la #233. Sé estricto con el dinero y las fechas.",
+        "Arregla la comprobación que falla en mi pull request y dime qué pasaba.",
+        "Responde a los comentarios de revisión de la #241 y haz push de los cambios."
+      ],
+      "faqs": [
+        {
+          "q": "¿Qué plataformas de código funcionan?",
+          "a": "GitHub, GitLab, Bitbucket, Azure DevOps, Forgejo, Gitea y alguna más. <link>Verlas todas</link>",
+          "href": "/integrations#code"
+        },
+        {
+          "q": "¿Publicará un agente comentarios en mi nombre?",
+          "a": "Usa tu cuenta de la plataforma, así que lo que publica lleva tu nombre. Usa un modo que pregunte si quieres leerlo antes."
+        },
+        {
+          "q": "¿Puede fusionar sin mí?",
+          "a": "Solo si se lo pides. Las reglas de tu plataforma, como las revisiones obligatorias, se siguen aplicando."
+        }
+      ]
+    },
+    "devices": {
+      "eyebrow": "Móvil y ordenador",
+      "headline": "Tu ordenador trabaja.\nTú puedes irte.",
+      "lead": "Pides algo desde el móvil y el trabajo se hace en tu ordenador de casa. Aprueba un paso desde el tren y recibe un aviso cuando termine.",
+      "steps": [
+        "Ejecuta tus agentes en tu propio ordenador o servidor",
+        "Muestra los mismos chats en el móvil, el portátil y el navegador",
+        "Te avisa cuando te necesita o cuando termina",
+        "Busca la forma más rápida de conectarse, en casa o fuera"
+      ],
+      "you": [
+        "A qué ordenadores puedes acceder",
+        "Qué dispositivos pueden conectarse",
+        "Qué necesita tu aprobación",
+        "Cuándo desconectar un dispositivo"
+      ],
+      "how": [
+        {
+          "title": "Instala Vixi en tu ordenador",
+          "body": "Déjalo encendido mientras estés fuera. También vale un servidor."
+        },
+        {
+          "title": "Activa Vixi Connect",
+          "body": "Está en Ajustes, en Compartir y acceso. Es gratis."
+        },
+        {
+          "title": "Abre Vixi en el móvil",
+          "body": "Usa la app de Android, o la aplicación web en un iPhone."
+        },
+        {
+          "title": "Inicia sesión una vez",
+          "body": "Tus ordenadores aparecen solos."
+        }
+      ],
+      "prompts": [
+        "Ejecuta los tests y publica la 2.4 si pasan.",
+        "Mira por qué falló la compilación de anoche y arréglala.",
+        "Empieza los cambios de diseño del chat de ayer.",
+        "Avísame cuando la pull request esté fusionada."
+      ],
+      "faqs": [
+        {
+          "q": "¿Tengo que iniciar sesión?",
+          "a": "Solo para Vixi Connect. En tu propia red, o con Tailscale, puedes emparejar un móvil con un enlace. <link>Acceso remoto</link>",
+          "href": "/docs/remote-access"
+        },
+        {
+          "q": "¿Hay app para iPhone?",
+          "a": "Todavía no. La aplicación web funciona en Safari en un iPhone."
+        },
+        {
+          "q": "¿Tiene que estar encendido mi ordenador?",
+          "a": "Sí. Tus agentes trabajan en él. Para que trabajen día y noche, instala Vixi en un servidor."
+        }
+      ]
+    }
+  }
+}

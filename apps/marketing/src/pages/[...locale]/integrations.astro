@@ -1,0 +1,22 @@
+---
+import { IntegrationsPage } from "../../components/pages/integrations";
+import { IntegrationsBrowserIsland } from "../../components/pages/integrations-browser";
+import { messagesFor } from "../../i18n";
+import { type Locale, localeStaticPaths } from "../../i18n/locales";
+import Layout from "../../layouts/Layout.astro";
+import { islandI18n } from "../../ui/i18n/page";
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const page = { locale, path: "/integrations" };
+---
+
+<Layout {...page} {...messagesFor(locale).meta.integrations}>
+  <IntegrationsPage {...page}>
+    <IntegrationsBrowserIsland
+      client:load
+      i18n={islandI18n(page, ["pages.integrations", "marketing.apps"])}
+    />
+  </IntegrationsPage>
+</Layout>

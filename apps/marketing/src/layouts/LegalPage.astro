@@ -1,0 +1,81 @@
+---
+import Layout from "./Layout.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  lede: string;
+  effectiveDate: string;
+  lastUpdated: string;
+  sections: ReadonlyArray<readonly [id: string, label: string]>;
+}
+
+const { title, description, heading, lede, effectiveDate, lastUpdated, sections } = Astro.props;
+const day = (date: string) =>
+  new Date(date).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
+const linkClass =
+  "flex min-h-11 items-center whitespace-nowrap rounded-full bg-mist px-4 text-[14px] tracking-[-0.01em] text-muted transition-colors duration-200 hover:text-ink aria-[current]:bg-ink aria-[current]:text-ink-fg lg:-ms-px lg:min-h-0 lg:whitespace-normal lg:rounded-none lg:border-s lg:border-transparent lg:bg-transparent lg:py-[7px] lg:pe-2 lg:ps-4 lg:aria-[current]:border-ink lg:aria-[current]:bg-transparent lg:aria-[current]:font-medium lg:aria-[current]:text-ink";
+---
+
+<Layout title={title} description={description}>
+  <div class="bg-paper">
+    <header class="border-b border-line">
+      <div class="container-text pb-10 pt-14 sm:pt-20 lg:pb-14">
+        <a href="/legal" class="eyebrow hover:underline hover:underline-offset-4">Legal</a>
+        <h1 class="display-1 mt-4 [overflow-wrap:anywhere]">{heading}</h1>
+        <p class="lead mt-6 max-w-[760px]">{lede}</p>
+        <p class="mt-6 text-[15px] text-muted">
+          Effective <time datetime={effectiveDate}>{day(effectiveDate)}</time> · Last updated{" "}
+          <time datetime={lastUpdated}>{day(lastUpdated)}</time>
+        </p>
+      </div>
+    </header>
+    <div
+      class="container-text grid grid-cols-[minmax(0,1fr)] gap-10 pb-24 pt-8 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-14 lg:pb-32 lg:pt-14"
+    >
+      <nav aria-label="On this page" class="min-w-0 lg:sticky lg:top-[88px] lg:self-start">
+        <p class="mb-3 hidden text-[13px] font-medium text-muted lg:block">On this page</p>
+        <ul
+          class="-mx-[var(--gutter)] flex gap-2 overflow-x-auto px-[var(--gutter)] pb-1 [scrollbar-width:none] lg:mx-0 lg:max-h-[calc(100vh-150px)] lg:flex-col lg:gap-0.5 lg:overflow-y-auto lg:border-s lg:border-line lg:px-0 lg:pb-0"
+        >
+          {
+            sections.map(([id, label]) => (
+              <li class="shrink-0">
+                <a href={`#${id}`} data-contents-link class={linkClass}>
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <article class="prose-vixi min-w-0">
+        <slot />
+      </article>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-contents-link]")];
+  const sections = links.map((link) => document.getElementById(link.hash.slice(1))!);
+  let frame = 0;
+
+  /** The current section is the last one to pass the top of the window, or the last at the end. */
+  const update = () => {
+    frame = 0;
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    const passed = sections.findLastIndex((section) => section.getBoundingClientRect().top <= 140);
+    const current = atEnd ? sections.length - 1 : Math.max(passed, 0);
+    for (const [i, link] of links.entries())
+      if (i === current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+  };
+  const schedule = () => {
+    frame ||= requestAnimationFrame(update);
+  };
+  update();
+  addEventListener("scroll", schedule, { passive: true });
+  addEventListener("resize", schedule);
+</script>

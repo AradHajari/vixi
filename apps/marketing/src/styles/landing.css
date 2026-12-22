@@ -1,0 +1,248 @@
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hairline card on any tone. */
+.lp-card {
+  background: var(--paper);
+  border-radius: 28px;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--line) 80%, transparent);
+}
+[data-theme="dark"] .lp-card {
+  background: var(--mist);
+}
+
+/* The dark band. On a light page it is the one black moment; on a black page it lifts to mist with a faint
+   violet glow from the top, so it still reads as its own band. */
+.lp-band {
+  background: #000;
+}
+:root[data-theme="dark"] .lp-band {
+  background: radial-gradient(60% 40% at 50% 0, rgb(139 124 255 / 0.08), transparent), #0f0f13;
+}
+
+/* Dark band cards (inside the ink section). */
+.lp-ink-card {
+  background: #0f0f13;
+  border-radius: 28px;
+  box-shadow: inset 0 0 0 1px #23232b;
+}
+:root[data-theme="dark"] .lp-ink-card {
+  background: #16161c;
+  box-shadow: inset 0 0 0 1px #26262e;
+}
+
+/* FAQ: native <details> with a + that turns into ×. */
+.lp-faq summary {
+  list-style: none;
+}
+.lp-faq summary::-webkit-details-marker {
+  display: none;
+}
+.lp-faq .lp-plus {
+  transition: transform 0.3s var(--ease-tavix);
+}
+.lp-faq details[open] .lp-plus {
+  transform: rotate(45deg);
+}
+.lp-faq summary:focus-visible {
+  outline: 2px solid var(--iris);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-faq .lp-plus {
+    transition: none;
+  }
+}
+
+/* Gallery rows bleed to the viewport edge but start aligned with the 1200 px container. */
+.lp-gallery {
+  --lp-inset: max(var(--gutter), calc((100% - 1200px) / 2));
+  padding-inline: var(--lp-inset);
+  scroll-padding-inline: var(--lp-inset);
+  /* overflow-x also clips vertically: room above for the hover lift, cancelled by the negative margin. */
+  padding-block-start: 12px;
+  margin-block-start: -12px;
+}
+
+/* Theme-specific media (e.g. a white-background video that only suits light mode). */
+[data-theme="dark"] .lp-light-only {
+  display: none;
+}
+:root:not([data-theme="dark"]) .lp-dark-only {
+  display: none;
+}
+
+/* Gallery cards (components/landing/gallery.tsx): a job as the headline over its result on a raised surface. Into view,
+   once: the surface rises in, its rows follow, and the check draws last. Hidden states need JS and motion allowed. */
+.ev-card {
+  min-height: 440px;
+  padding: 26px;
+  border-radius: 28px;
+  background: var(--mist);
+  transition:
+    transform 0.5s var(--ease-tavix),
+    box-shadow 0.5s var(--ease-tavix);
+}
+@media (min-width: 640px) {
+  .ev-card {
+    min-height: 452px;
+    padding: 30px;
+  }
+}
+[data-theme="dark"] .ev-card {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--line) 70%, transparent);
+}
+@media (hover: hover) {
+  .ev:hover .ev-card {
+    transform: translate3d(0, -4px, 0);
+  }
+  [data-theme="dark"] .ev:hover .ev-card {
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--iris) 22%, var(--line));
+  }
+}
+.ev .icon-tile {
+  --tile-ring: color-mix(in oklab, var(--line) 70%, transparent);
+}
+
+.ev-surface {
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow:
+    0 1px 2px rgb(11 11 16 / 0.04),
+    0 14px 36px -18px rgb(11 11 16 / 0.2);
+}
+[data-theme="dark"] .ev-surface {
+  background: var(--cloud);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 18px 40px -20px rgb(0 0 0 / 0.8);
+}
+[data-theme="dark"] .ev-surface .bg-mist {
+  background: color-mix(in oklab, var(--ink) 6%, var(--cloud));
+}
+[data-theme="dark"] .ev .icon-tile {
+  background: var(--cloud);
+}
+.ev-inset {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* Text on the iris tint: #4a3ee0 (5.5:1 on the tint; the plain iris is 4.37:1 there, under AA). Dark keeps the light iris. */
+.ev-focus {
+  background: color-mix(in oklab, var(--iris) 11%, transparent);
+  box-shadow: inset 2px 0 0 color-mix(in oklab, var(--iris) 80%, transparent);
+  color: #4a3ee0;
+}
+[data-theme="dark"] .ev-focus {
+  background: color-mix(in oklab, var(--iris) 18%, transparent);
+  color: var(--iris);
+}
+
+.ev-surface,
+.ev-step,
+.ev-grow,
+.ev-done {
+  transition:
+    opacity 0.5s cubic-bezier(0.25, 0.6, 0.3, 1),
+    transform 0.6s var(--ease-tavix);
+}
+.ev-surface {
+  transition-delay: 0.1s;
+}
+.ev-step {
+  transition-delay: calc(0.42s + var(--i, 0) * 90ms);
+}
+.ev-grow {
+  transform-origin: top;
+  transition-delay: calc(0.45s + var(--i, 0) * 70ms);
+}
+.ev-done {
+  transition-delay: 0.9s;
+}
+.ev-check path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.45s var(--ease-tavix) 1.05s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .ev:not(.is-in) .ev-surface {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.985);
+  }
+  .js .ev:not(.is-in) .ev-step {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  .js .ev:not(.is-in) .ev-grow {
+    transform: scaleY(0);
+  }
+  .js .ev:not(.is-in) .ev-done {
+    opacity: 0;
+  }
+  .js .ev:not(.is-in) .ev-check path {
+    stroke-dashoffset: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ev-card,
+  .ev-surface,
+  .ev-step,
+  .ev-grow,
+  .ev-done,
+  .ev-check path {
+    transition: none;
+  }
+  .ev:hover .ev-card {
+    transform: none;
+  }
+}
+
+/* Final CTA: the pause button shows the action it will do. */
+.video-toggle:not([data-paused="true"]) .video-play,
+.video-toggle[data-paused="true"] .video-pause {
+  display: none;
+}
+
+/* DownloadButton: `html[data-os]` picks one label before first paint. */
+.os-label [data-os-label]:not([data-os-label="default"]) {
+  display: none;
+}
+html[data-os="mac"] .os-label [data-os-label="mac"] {
+  display: inline;
+}
+html[data-os="windows"] .os-label [data-os-label="windows"] {
+  display: inline;
+}
+html[data-os="linux"] .os-label [data-os-label="linux"] {
+  display: inline;
+}
+html[data-os="android"] .os-label [data-os-label="android"] {
+  display: inline;
+}
+html[data-os="ios"] .os-label [data-os-label="ios"] {
+  display: inline;
+}
+html[data-os] .os-label [data-os-label="default"] {
+  display: none;
+}
+
+/* Buttons for one system (the download page's hero). "unknown" also covers visitors without JS. */
+[data-for-os]:not([data-for-os~="unknown"]) {
+  display: none;
+}
+html[data-os]:not([data-os="ios"]) [data-for-os~="unknown"] {
+  display: none;
+}
+html[data-os="mac"] [data-for-os~="mac"],
+html[data-os="windows"] [data-for-os~="windows"],
+html[data-os="linux"] [data-for-os~="linux"],
+html[data-os="android"] [data-for-os~="android"] {
+  display: inline-flex;
+}

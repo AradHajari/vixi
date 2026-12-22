@@ -1,0 +1,673 @@
+{
+  "brand": {
+    "tagline": "Vixi를 만나보세요. 모든 AI 에이전트를 앱 하나에서."
+  },
+  "meta": {
+    "home": {
+      "title": "Vixi AI: 모든 AI 에이전트를 앱 하나에서",
+      "description": "Claude Code, Codex, OpenCode 등을 이미 쓰는 구독 그대로 앱 하나에서 실행하세요. 에이전트들이 기억, 브라우저, 컴퓨터를 함께 써요. 무료 오픈 소스예요."
+    },
+    "download": {
+      "title": "Vixi 다운로드",
+      "description": "Mac, Windows, Linux, Android용 Vixi를 받거나 터미널에서 설치하세요. 무료 오픈 소스예요."
+    },
+    "pricing": {
+      "title": "요금: Vixi는 무료예요",
+      "description": "Vixi는 무료 오픈 소스예요. 에이전트는 이미 쓰고 있는 구독으로 실행돼요."
+    },
+    "integrations": {
+      "title": "연동",
+      "description": "Vixi와 함께 쓸 수 있는 코딩 에이전트, 코드 호스트, 이슈 트래커, 도구를 모았어요."
+    },
+    "security": {
+      "title": "보안",
+      "description": "권한 모드, 승인, 비공개 시크릿, 그리고 내 컴퓨터에 남는 작업까지. Vixi에서는 결정을 직접 내려요."
+    },
+    "about": {
+      "title": "Vixi AI 소개",
+      "description": "Vixi AI는 모든 AI 에이전트를 위한 오픈 소스 앱을 만들어요. 에이전트들은 기억 하나를 함께 써요."
+    },
+    "useCases": {
+      "title": "Vixi로 할 수 있는 일",
+      "description": "에이전트 둘로 동시에 버그를 고치고, 풀 리퀘스트를 검토하고, 휴대폰으로 컴퓨터에 일을 시키세요."
+    },
+    "coding": {
+      "title": "Claude Code와 Codex로 코딩하기",
+      "description": "프롬프트 하나를 여러 에이전트에게 보내고, 결과를 나란히 비교한 뒤 마음에 드는 것을 병합하세요."
+    },
+    "pullRequests": {
+      "title": "풀 리퀘스트",
+      "description": "에이전트와 함께 풀 리퀘스트를 검토하고, 댓글을 달고, 병합하세요."
+    },
+    "devices": {
+      "title": "휴대폰과 컴퓨터",
+      "description": "휴대폰으로 컴퓨터에 작업을 시키고, 중요한 것만 승인하고, 끝나면 알림을 받으세요."
+    },
+    "suffix": "Vixi AI",
+    "socialImageAlt": "Vixi AI: 모든 AI 에이전트를 앱 하나에서"
+  },
+  "common": {
+    "language": {
+      "label": "언어",
+      "button": "언어 변경. 현재 언어: {language}"
+    },
+    "theme": {
+      "toDark": "다크 모드로 전환",
+      "toLight": "라이트 모드로 전환"
+    },
+    "skipToContent": "본문으로 건너뛰기",
+    "copy": "복사",
+    "copied": "복사됨",
+    "media": {
+      "pause": "애니메이션 일시 정지",
+      "play": "애니메이션 재생"
+    }
+  },
+  "header": {
+    "home": "Vixi AI 홈",
+    "download": "다운로드",
+    "webApp": "웹 앱",
+    "openMenu": "메뉴 열기",
+    "closeMenu": "메뉴 닫기",
+    "mainNav": "메인",
+    "mobileNav": "모바일"
+  },
+  "nav": {
+    "features": {
+      "label": "기능",
+      "overview": "Vixi가 할 수 있는 모든 일",
+      "shared": "모든 에이전트가 함께 쓰는 것",
+      "inApp": "앱 안에서",
+      "memory": {
+        "label": "Vixi Memory",
+        "line": "한 에이전트에게 말하면 모두가 기억해요."
+      },
+      "chrome": {
+        "label": "Vixi for Chrome",
+        "line": "이미 로그인된 내 Chrome에서 일해요."
+      },
+      "computer": {
+        "label": "Vixi Computer Use",
+        "line": "데스크톱 앱을 백그라운드에서 써요."
+      },
+      "devices": {
+        "label": "휴대폰과 컴퓨터",
+        "line": "휴대폰으로 컴퓨터에 일을 시키세요."
+      },
+      "coding": {
+        "label": "코딩",
+        "line": "프롬프트 하나, 에이전트 여럿. 가장 좋은 결과만 남겨요."
+      },
+      "pullRequests": {
+        "label": "풀 리퀘스트",
+        "line": "검토, 댓글, 병합을 한곳에서 해요."
+      },
+      "handoffs": {
+        "label": "대화 넘기기",
+        "line": "대화 도중에 에이전트를 바꿔요."
+      },
+      "preview": {
+        "label": "내장 브라우저",
+        "line": "채팅 옆에서 내 앱을 바로 확인해요."
+      },
+      "feature": {
+        "title": "같은 버그를 고치는 두 에이전트를 지켜보세요",
+        "cta": "데모 보기"
+      }
+    },
+    "integrations": {
+      "label": "연동",
+      "overview": "모든 연동",
+      "agents": "에이전트",
+      "code": "코드 호스트",
+      "issues": "이슈",
+      "computer": "내 컴퓨터",
+      "tools": "도구",
+      "note": "어떤 MCP 서버든 돼요. 한 번 추가하면 모든 에이전트가 쓸 수 있어요."
+    },
+    "security": {
+      "label": "보안",
+      "overview": "Vixi와 함께 결정권을 지키는 방법",
+      "control": "결정은 사용자가",
+      "policies": "정책",
+      "modes": {
+        "label": "권한 모드",
+        "line": "매번 물어보기부터 전체 액세스까지."
+      },
+      "approvals": {
+        "label": "승인",
+        "line": "어느 기기에서든 승인하거나 거부하세요."
+      },
+      "secrets": {
+        "label": "시크릿",
+        "line": "키는 채팅이 아니라 비공개 카드에 입력해요."
+      },
+      "data": {
+        "label": "내 데이터",
+        "line": "작업은 내 컴퓨터에 남아요."
+      },
+      "privacy": "개인정보 처리방침",
+      "terms": "이용약관",
+      "report": "문제 신고",
+      "feature": {
+        "title": "에이전트가 어디까지 할지 직접 정하세요",
+        "cta": "네 가지 모드 보기"
+      }
+    },
+    "pricing": {
+      "label": "요금"
+    },
+    "download": {
+      "label": "다운로드",
+      "overview": "모든 다운로드",
+      "group": "Vixi 시작하기",
+      "desktop": {
+        "label": "Mac, Windows, Linux",
+        "line": "모든 기능이 들어 있는 데스크톱 앱."
+      },
+      "android": {
+        "label": "Android",
+        "line": "휴대폰으로 작업을 시작하고, 지켜보고, 승인하세요."
+      },
+      "web": {
+        "label": "웹 앱",
+        "line": "최신 브라우저라면 어디서든 내 Vixi를 열어요."
+      },
+      "cli": {
+        "label": "터미널",
+        "line": "명령 하나로 설치. 서버에도, 노트북에도."
+      }
+    },
+    "docs": {
+      "label": "문서",
+      "overview": "모든 문서",
+      "group": "Vixi 알아보기",
+      "install": {
+        "label": "설치",
+        "line": "Vixi와 첫 에이전트를 설정해요."
+      },
+      "agents": {
+        "label": "에이전트",
+        "line": "Claude Code, Codex 등을 연결해요."
+      },
+      "remote": {
+        "label": "원격 액세스",
+        "line": "어디서든 내 컴퓨터에 연결해요."
+      },
+      "permissions": {
+        "label": "권한 모드",
+        "line": "모드마다 무엇을 언제 묻는지 알아봐요."
+      },
+      "memory": {
+        "label": "기억",
+        "line": "어떻게 기억하고, 어떻게 고치는지 알아봐요."
+      },
+      "github": {
+        "label": "GitHub",
+        "line": "소스 코드를 읽어보세요."
+      },
+      "feature": {
+        "title": "몇 분이면 첫 에이전트가 일을 시작해요",
+        "cta": "여기서 시작"
+      }
+    }
+  },
+  "footer": {
+    "blurb": "Vixi는 모든 AI 에이전트를 위한 앱이에요. 에이전트는 이미 쓰는 구독으로 내 컴퓨터에서 실행되고, 기억 하나를 함께 써요.",
+    "credit": "Vixi는 <link>T3 Code</link>(MIT)를 바탕으로 만든 독립 오픈 소스 프로젝트예요.",
+    "product": "제품",
+    "shared": "함께 쓰는 도구",
+    "useCases": "활용 사례",
+    "docs": "문서",
+    "company": "회사",
+    "help": "도움말",
+    "features": "기능",
+    "integrations": "연동",
+    "pricing": "요금",
+    "download": "다운로드",
+    "webApp": "웹 앱",
+    "coding": "코딩",
+    "pullRequests": "풀 리퀘스트",
+    "devices": "휴대폰과 컴퓨터",
+    "allUseCases": "모든 활용 사례",
+    "gettingStarted": "시작하기",
+    "remoteAccess": "원격 액세스",
+    "permissionModes": "권한 모드",
+    "allDocs": "모든 문서",
+    "about": "소개",
+    "security": "보안",
+    "brand": "브랜드 및 보도 자료",
+    "support": "지원",
+    "questions": "문의",
+    "privacy": "개인정보 처리방침",
+    "terms": "이용약관",
+    "copyright": "© {year} Vixi AI. MIT 라이선스.",
+    "free": "무료 오픈 소스"
+  },
+  "marketing": {
+    "learnMore": "자세히 보기",
+    "listSeparator": ", ",
+    "apps": {
+      "acp": "모든 ACP 에이전트",
+      "mcp": "MCP 서버",
+      "browser": "내장 브라우저",
+      "terminal": "터미널",
+      "computer": "데스크톱 앱",
+      "files": "파일",
+      "phone": "Android",
+      "simulator": "시뮬레이터"
+    }
+  },
+  "brandMark": {
+    "mascot": {
+      "wave": "손을 흔들며 인사하는 Vixi",
+      "hello2": "안녕이라고 말하는 Vixi",
+      "code": "노트북으로 코딩하는 Vixi",
+      "devices": "휴대폰, 노트북, 시계와 연결된 Vixi",
+      "memory": "좋아하는 것들을 떠올리는 Vixi",
+      "branch": "코드 브랜치를 든 Vixi",
+      "shield": "보안 방패를 든 Vixi",
+      "read": "책을 읽는 Vixi",
+      "heart": "큰 하트를 안은 Vixi",
+      "peek": "가장자리 너머로 빼꼼 보는 Vixi",
+      "celebrate": "축하하는 Vixi",
+      "sleep": "달 아래에서 잠든 Vixi",
+      "idea": "좋은 아이디어가 떠오른 Vixi"
+    }
+  },
+  "downloadButton": {
+    "default": "다운로드",
+    "mac": "Mac용 다운로드",
+    "windows": "Windows용 다운로드",
+    "linux": "Linux용 다운로드",
+    "android": "Android용 다운로드",
+    "ios": "시작하기"
+  },
+  "landing": {
+    "hero": {
+      "lead": "Claude Code, Codex, OpenCode 등을 이미 쓰고 있는 구독 그대로 실행하세요. 기억도, 브라우저도, 컴퓨터도 함께 써요.",
+      "seeItWork": "작동 모습 보기",
+      "availability": "무료 · 오픈 소스 · Mac · Windows · Linux · Android · 웹"
+    },
+    "gallery": {
+      "previous": "이전",
+      "next": "다음"
+    },
+    "everyday": {
+      "title": "Vixi가 하는 일.",
+      "lead": "에이전트들이 한곳에서 함께 일해요.",
+      "galleryLabel": "Vixi가 하는 일",
+      "items": {
+        "code": {
+          "name": "코딩",
+          "line": "두 에이전트가 같은 버그를 맡아요. 더 나은 수정만 남기세요.",
+          "done": "풀 리퀘스트 열림"
+        },
+        "memory": {
+          "name": "기억",
+          "line": "한 에이전트에게 한 말을 모든 에이전트가 알아요.",
+          "done": "모든 에이전트가 사용함"
+        },
+        "chrome": {
+          "name": "내 Chrome",
+          "line": "이미 로그인된 내 탭에서 일해요.",
+          "done": "보고서 저장됨"
+        },
+        "computer": {
+          "name": "내 컴퓨터",
+          "line": "내가 일하는 동안 백그라운드에서 데스크톱 앱을 써요.",
+          "done": "파일 12개 내보냄"
+        },
+        "phone": {
+          "name": "휴대폰에서 컴퓨터로",
+          "line": "휴대폰으로 컴퓨터에 작업을 시키세요.",
+          "done": "테스트 통과, 병합 준비 완료"
+        },
+        "handoff": {
+          "name": "대화 넘기기",
+          "line": "Claude 한도가 끝났나요? 같은 채팅에서 Codex로 이어가세요.",
+          "done": "Codex가 이어받음"
+        },
+        "schedule": {
+          "name": "예약된 작업",
+          "line": "매일 아침, 또는 웹후크가 호출될 때 프롬프트를 실행해요.",
+          "done": "다음 실행: 내일 8:00"
+        },
+        "preview": {
+          "name": "내장 브라우저",
+          "line": "이상한 곳을 가리키면 에이전트가 고쳐요.",
+          "done": "버튼 수정됨"
+        }
+      },
+      "res": {
+        "code": {
+          "claudeTests": "테스트 12개 중 12개",
+          "codexTests": "테스트 12개 중 11개",
+          "best": "최고",
+          "pr": "결제 시 중복 청구 수정"
+        },
+        "memory": {
+          "told": "Claude Code에게 한 말",
+          "fact": "이 저장소에서는 항상 pnpm을 써 줘.",
+          "f1": "Codex가 사용함",
+          "f2": "OpenCode가 사용함"
+        },
+        "chrome": {
+          "tab": "매출 대시보드",
+          "step1": "지난달 선택함",
+          "step2": "보고서 다운로드함"
+        },
+        "computer": {
+          "app": "사진 편집기",
+          "progress": "12개 중 12개 내보내는 중",
+          "you": "내 창에서는 하던 일을 계속해요"
+        },
+        "phone": {
+          "ask": "내 Mac에서 테스트를 돌려 줘.",
+          "machine": "작업실 Mac",
+          "result": "테스트 148개 통과"
+        },
+        "handoff": {
+          "limit": "Claude Code 한도 도달",
+          "sent": "대화 전달됨"
+        },
+        "schedule": {
+          "title": "새 이슈 확인",
+          "when": "평일 매일 8:00",
+          "last": "오늘: 라벨 지정 4건, 수정 1건"
+        },
+        "preview": {
+          "button": "지금 결제",
+          "note": "가장자리에 너무 붙음"
+        }
+      }
+    },
+    "capabilities": {
+      "title": "Vixi가 할 수 있는 모든 일.",
+      "lead": "첫 프롬프트부터 풀 리퀘스트 병합까지, 앱 하나로 끝내세요.",
+      "docs": "문서 보기",
+      "install": "시작하기",
+      "items": {
+        "agents": {
+          "name": "내 에이전트",
+          "line": "Claude Code, Codex, OpenCode, Antigravity 등."
+        },
+        "memory": {
+          "name": "함께 쓰는 기억",
+          "line": "모든 에이전트가 쓰는 기억 하나, 내 컴퓨터에."
+        },
+        "chrome": {
+          "name": "내 Chrome",
+          "line": "에이전트가 이미 로그인된 탭을 써요."
+        },
+        "computer": {
+          "name": "내 컴퓨터",
+          "line": "에이전트가 데스크톱 앱에서 대신 클릭하고 입력해요."
+        },
+        "worktrees": {
+          "name": "동시 작업",
+          "line": "작업마다 코드 사본을 따로 써요."
+        },
+        "diffs": {
+          "name": "변경 사항",
+          "line": "반영하기 전에 바뀐 곳을 모두 읽어보세요."
+        },
+        "pullRequests": {
+          "name": "풀 리퀘스트",
+          "line": "검토하고, 댓글을 달고, 실패한 검사를 고치고, 병합해요."
+        },
+        "issues": {
+          "name": "이슈",
+          "line": "GitHub, GitLab, Linear, Jira 등."
+        },
+        "handoffs": {
+          "name": "대화 넘기기",
+          "line": "에이전트를 바꿔도 대화는 이어져요."
+        },
+        "subagents": {
+          "name": "도우미",
+          "line": "큰 작업은 한 에이전트가 여럿에게 나눠 맡겨요."
+        },
+        "browser": {
+          "name": "내장 브라우저",
+          "line": "내 앱을 미리 보면서 고칠 곳을 가리키세요."
+        },
+        "devices": {
+          "name": "시뮬레이터",
+          "line": "iPhone과 Android 시뮬레이터를 보고 조작해요."
+        },
+        "remote": {
+          "name": "원격 액세스",
+          "line": "휴대폰이나 웹에서 내 컴퓨터에 연결해요."
+        },
+        "schedule": {
+          "name": "예약된 작업",
+          "line": "정해진 시간이나 웹후크에 맞춰 프롬프트를 실행해요."
+        },
+        "voice": {
+          "name": "음성",
+          "line": "프롬프트를 입력하는 대신 말로 하세요."
+        },
+        "tools": {
+          "name": "도구",
+          "line": "MCP 서버를 한 번만 추가하면 모든 에이전트가 써요."
+        }
+      }
+    },
+    "together": {
+      "title": "자리를 비워도 Vixi가 자리를 지켜요.",
+      "lead": "에이전트는 컴퓨터에서 계속 일하고, 방향은 휴대폰으로 잡아주세요.",
+      "whereItRuns": "어디서나 쓰세요.",
+      "whereLabel": "Vixi를 사용할 수 있는 곳",
+      "platforms": {
+        "desktop": "Mac, Windows 및 Linux",
+        "android": "Android",
+        "web": "웹",
+        "terminal": "터미널과 서버"
+      },
+      "iphone": "iPhone에서는 웹 앱을 쓰세요.",
+      "yourAgents": "쓰던 에이전트 그대로.",
+      "agentsLabel": "Vixi와 함께 쓸 수 있는 에이전트와 도구",
+      "download": "다운로드",
+      "allIntegrations": "모든 연동"
+    },
+    "demos": {
+      "title": "Vixi가 일하는 모습을 보세요."
+    },
+    "developers": {
+      "label": "개발자를 위해",
+      "title": "에이전트 둘, 버그 하나.\n더 나은 수정이 이겨요.",
+      "lead": "프롬프트 하나를 Claude Code와 Codex에게 보내세요. 각자 별도의 코드 사본에서 일하고, 결과는 직접 비교하면 돼요.",
+      "points": ["이미 쓰고 있는 구독 그대로.", "작업마다 별도의 워크트리.", "비교한 다음 병합."]
+    },
+    "openSource": {
+      "title": "오픈 소스.\n내 컴퓨터에서 실행돼요.",
+      "lead": "명령 하나로 노트북이나 서버에 Vixi를 설치하세요.",
+      "command": "Mac 및 Linux",
+      "windows": "Windows(PowerShell)",
+      "copy": "설치 명령 복사",
+      "licence": "Vixi는 MIT 라이선스 오픈 소스이고, T3 Code를 바탕으로 만들었어요.",
+      "github": "GitHub에서 보기",
+      "docs": "설치 가이드",
+      "download": "모든 다운로드"
+    },
+    "memory": {
+      "title": "한 에이전트에게 말하면 모두가 기억해요.",
+      "lead": "Claude Code, Codex 등 모든 에이전트가 내 컴퓨터에 있는 기억 하나를 함께 써요.",
+      "now": {
+        "label": "월요일 · Claude Code",
+        "you": "여기서는 npm 말고 pnpm만 써 줘.",
+        "agent": "알겠어요. 기억할게요.",
+        "saved": "기억에 저장됨"
+      },
+      "later": {
+        "label": "목요일 · Codex",
+        "you": "결제 페이지에 날짜 선택기를 추가해 줘.",
+        "agent": "다 됐어요. pnpm으로 추가했어요.",
+        "used": "기억을 사용함"
+      },
+      "panel": {
+        "title": "에이전트가 기억하는 것",
+        "items": ["npm 말고 pnpm 사용", "풀 리퀘스트는 작게", "릴리스는 목요일에"],
+        "edit": "수정",
+        "delete": "삭제",
+        "note": "언제든 보고, 수정하고, 삭제할 수 있어요."
+      }
+    },
+    "security": {
+      "title": "무엇을 실행할지 직접 정하세요.",
+      "lead": "에이전트마다 어디까지 알아서 할지 정하고, 언제든 바꾸세요.",
+      "button": "보안",
+      "pillars": {
+        "approval": "원할 때는 먼저 물어봐요.",
+        "secrets": "키는 채팅에 남지 않아요.",
+        "local": "작업은 내 컴퓨터에 남아요.",
+        "modes": "네 가지 권한 모드."
+      },
+      "sheet": {
+        "title": "명령을 실행할까요?",
+        "waiting": "Claude Code가 답을 기다려요",
+        "sent": "승인했어요. 지금 실행 중이에요.",
+        "notSent": "실행 안 함",
+        "deny": "거부",
+        "approve": "승인",
+        "done": "승인됨",
+        "earlier": [
+          ["파일 2개 변경", "done"],
+          ["테스트 실행", "done"],
+          ["예전 테이블 삭제", "denied"]
+        ]
+      },
+      "secret": {
+        "title": "Codex에 배포 키가 필요해요",
+        "field": "배포 키",
+        "save": "안전하게 저장",
+        "note": "입력한 값은 대화에 나타나지 않아요."
+      },
+      "local": {
+        "rows": [
+          ["내 코드", "내 컴퓨터에"],
+          ["내 채팅", "내 컴퓨터에"],
+          ["내 기억", "내 컴퓨터에"],
+          ["내 에이전트 구독", "내 계정"]
+        ],
+        "note": "에이전트는 늘 그렇듯 읽은 내용을 선택한 모델로 보내요."
+      }
+    },
+    "plans": {
+      "label": "내 구독",
+      "eyebrow": "쓰던 에이전트 그대로",
+      "title": "이미 내고 있는 구독을 그대로 쓰세요.",
+      "lead": "Vixi는 진짜 Claude Code, Codex, OpenCode를 내 컴퓨터에서, 내 계정으로 실행해요. 따로 살 것은 없어요.",
+      "pillars": [
+        {
+          "title": "진짜 그 에이전트",
+          "body": "복제품이 아니에요. 설정, 스킬, 도구도 그대로 작동해요."
+        },
+        {
+          "title": "내 계정 그대로",
+          "body": "계정을 여러 개 추가하고, 구독마다 얼마나 남았는지 확인하세요."
+        },
+        {
+          "title": "언제든 전환",
+          "body": "처음부터 다시 시작하지 않고 채팅을 다른 에이전트로 옮겨요."
+        },
+        {
+          "title": "모든 ACP 에이전트",
+          "body": "Agent Client Protocol을 지원하는 에이전트라면 추가할 수 있어요."
+        }
+      ],
+      "cta": "모든 에이전트",
+      "cta2": "연결 방법",
+      "card": {
+        "title": "내 에이전트",
+        "left": "{percent}% 남음",
+        "resets": "{hours}시간 후 초기화",
+        "note": "한도는 내 구독을 따라요."
+      }
+    },
+    "useCases": {
+      "label": "활용 사례",
+      "title": "시작할 곳을 골라보세요.",
+      "all": "모든 활용 사례",
+      "items": {
+        "coding": "코딩",
+        "pullRequests": "풀 리퀘스트",
+        "memory": "기억",
+        "chrome": "내 Chrome",
+        "computer": "내 컴퓨터",
+        "devices": "휴대폰과 컴퓨터",
+        "handoffs": "대화 넘기기",
+        "issues": "이슈",
+        "schedule": "예약된 작업",
+        "tools": "내 도구"
+      }
+    },
+    "pricingFaq": {
+      "pricingLabel": "요금",
+      "title": "Vixi는 무료예요.",
+      "lead": "앱은 무료 오픈 소스예요. 비용은 이미 쓰고 있는 에이전트에만 들어요.",
+      "seePricing": "요금 보기",
+      "questionsLabel": "자주 묻는 질문",
+      "questionsTitle": "자주 묻는 질문.",
+      "faqs": [
+        {
+          "q": "Vixi란?",
+          "a": "Claude Code나 Codex 같은 코딩 에이전트를 나란히 실행하는 앱이에요. 에이전트들은 기억 하나와 내 Chrome, 내 컴퓨터를 함께 써요. <link>할 수 있는 일 보기</link>",
+          "href": "/#capabilities"
+        },
+        {
+          "q": "계정이 필요한가요?",
+          "a": "아니요. 다운로드해서 이미 쓰는 에이전트를 연결하면 바로 시작할 수 있어요. 로그인은 Vixi Connect로 다른 기기에서 내 컴퓨터에 연결할 때만 필요해요. <link>원격 액세스</link>",
+          "href": "/docs/remote-access"
+        },
+        {
+          "q": "비용은 얼마인가요?",
+          "a": "Vixi는 무료예요. 에이전트는 내 구독을 쓰고, 요금은 지금처럼 각 회사에 내면 돼요. <link>요금</link>",
+          "href": "/pricing"
+        },
+        {
+          "q": "내 코드는 어디로 가나요?",
+          "a": "내 컴퓨터에 그대로 있어요. 선택한 에이전트가 읽은 내용을 자기 모델로 보내는 것은 Vixi 없이 쓸 때와 똑같아요. <link>보안</link>",
+          "href": "/security"
+        },
+        {
+          "q": "휴대폰에서도 쓸 수 있나요?",
+          "a": "네. Android 앱이 있고, 웹 앱은 iPhone을 포함해 어떤 휴대폰 브라우저에서도 작동해요. 에이전트는 컴퓨터에서 일하고, 휴대폰으로는 지시만 하면 돼요. <link>다운로드</link>",
+          "href": "/download"
+        }
+      ]
+    },
+    "finalCta": {
+      "title": "Vixi에게 인사해 보세요.",
+      "docs": "문서 보기",
+      "videoLabel": "손을 흔들며 인사하는 Vixi"
+    }
+  },
+  "controls": {
+    "modes": {
+      "label": "권한 모드",
+      "examplesLabel": "이 모드에서 에이전트가 물어보는 것",
+      "supervised": {
+        "label": "감독",
+        "text": "명령을 실행하거나 파일을 바꾸기 전에 물어봐요."
+      },
+      "edits": {
+        "label": "편집 자동 수락",
+        "text": "파일은 알아서 바꿔요. 명령을 실행하기 전에는 물어봐요."
+      },
+      "auto": {
+        "label": "자동",
+        "text": "일상적인 작업은 에이전트가 스스로 검토해 승인하고, 위험한 단계는 물어봐요."
+      },
+      "full": {
+        "label": "전체 액세스",
+        "text": "묻지 않고 일해요. 믿을 수 있는 프로젝트에 좋아요."
+      },
+      "examples": ["프로젝트 읽기", "파일 변경", "테스트 실행", "폴더 삭제"],
+      "asks": "물어봄",
+      "does": "바로 함",
+      "note": "새 채팅은 전체 액세스로 시작해요. 기본값은 바꿀 수 있어요."
+    }
+  }
+}

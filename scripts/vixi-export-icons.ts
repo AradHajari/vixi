@@ -86,42 +86,6 @@ function buildWordmarkSvg(inkColor = "currentColor", starColor = "#EF4036"): str
   </svg>`;
 }
 
-function buildSocialCardSvg(): string {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-    <defs>
-      <linearGradient id="prism" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#8B7CFF"/>
-        <stop offset="35%" stop-color="#5EC8FF"/>
-        <stop offset="70%" stop-color="#5FE3B0"/>
-        <stop offset="100%" stop-color="#FFB38A"/>
-      </linearGradient>
-      <radialGradient id="halo" cx="50%" cy="42%" r="55%">
-        <stop offset="0%" stop-color="#5B4FF5" stop-opacity="0.22"/>
-        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
-      </radialGradient>
-    </defs>
-    <rect width="1200" height="630" fill="#0B0B10"/>
-    <rect width="1200" height="630" fill="url(#halo)"/>
-    <rect x="0" y="0" width="1200" height="4" fill="url(#prism)"/>
-    <g transform="translate(402 175) scale(0.3)">
-      <path fill="#FFFFFF" d="${LETTERS_PATH}"/>
-      <g transform="translate(736 0)">
-        <path fill="#FFFFFF" d="${SQUARES_PATH}"/>
-        <path fill="#EF4036" d="${STAR_PATH}"/>
-      </g>
-    </g>
-    <text x="600" y="370" text-anchor="middle" fill="#F5F5F7" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="36" font-weight="600" letter-spacing="-0.02em">
-      One workspace for all your AI agents.
-    </text>
-    <text x="600" y="422" text-anchor="middle" fill="#A1A1AA" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="400">
-      Claude Code · Codex · Antigravity · OpenCode · Vixi Hermes — shared memory, computer use &amp; devices
-    </text>
-    <text x="600" y="545" text-anchor="middle" fill="#9D90FF" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="20">
-      tavix.dev · Open Source (MIT)
-    </text>
-  </svg>`;
-}
-
 function buildSplashSvg(theme: "light" | "dark"): string {
   const bg = theme === "light" ? "#FFFFFF" : "#000000";
   const ink = theme === "light" ? "#0B0B10" : "#FFFFFF";
@@ -260,7 +224,7 @@ async function main(): Promise<void> {
     fs.copyFileSync(src, dst);
   }
 
-  // 3. Marketing public & src/assets
+  // 3. Marketing and docs public
   for (const file of [
     ["assets/prod/t3-black-web-favicon.ico", "apps/marketing/public/favicon.ico"],
     ["assets/prod/t3-black-web-favicon-16x16.png", "apps/marketing/public/favicon-16x16.png"],
@@ -271,27 +235,6 @@ async function main(): Promise<void> {
   ] as const) {
     fs.copyFileSync(path.join(ROOT, file[0]), path.join(ROOT, file[1]));
   }
-
-  const prodIconWebp = await sharp(Buffer.from(buildIconSvg("prod", { rounded: true })), {
-    density: 300,
-  })
-    .resize(512, 512)
-    .webp({ quality: 92 })
-    .toBuffer();
-  const nightlyIconWebp = await sharp(Buffer.from(buildIconSvg("nightly", { rounded: true })), {
-    density: 300,
-  })
-    .resize(512, 512)
-    .webp({ quality: 92 })
-    .toBuffer();
-  const socialCardWebp = await sharp(Buffer.from(buildSocialCardSvg()), { density: 150 })
-    .resize(1200, 630)
-    .webp({ quality: 92 })
-    .toBuffer();
-
-  writeFile("apps/marketing/src/assets/icon.webp", prodIconWebp);
-  writeFile("apps/marketing/src/assets/icon-nightly.webp", nightlyIconWebp);
-  writeFile("apps/marketing/src/assets/social-card.webp", socialCardWebp);
 
   // Copy Vixi mascot poses for marketing
   const mascotDir = path.join(ROOT, "vixi/brand/mascot");
@@ -305,8 +248,9 @@ async function main(): Promise<void> {
     }
   }
 
-  // Docs logo.svg (white/red wordmark for dark docs header)
-  writeFile("apps/docs/public/logo.svg", buildWordmarkSvg("#FFFFFF", "#EF4036"));
+  // Docs header wordmark, one per theme
+  writeFile("apps/docs/public/logo.svg", buildWordmarkSvg("#0B0B10", "#EF4036"));
+  writeFile("apps/docs/public/logo-dark.svg", buildWordmarkSvg("#FFFFFF", "#EF4036"));
 
   // 4. Mobile (Expo) assets
   const androidFgSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">

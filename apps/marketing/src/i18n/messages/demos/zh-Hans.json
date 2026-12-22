@@ -1,0 +1,542 @@
+{
+  "ui": {
+    "placeholder": "说说要改什么",
+    "listening": "正在用手机听你说",
+    "spokenOnPhone": "在手机上说的",
+    "thinking": "思考中…",
+    "steps": "步骤",
+    "stepsN": "{n, plural, other {# 个步骤}}",
+    "notNow": "暂不",
+    "label": "演示：{title}。请求：{prompt}",
+    "play": "播放演示",
+    "pause": "暂停演示"
+  },
+  "pr": {
+    "checksRunning": "检查运行中",
+    "checksPassed": "检查已通过",
+    "merged": "已合并"
+  },
+  "memoryList": {
+    "title": "智能体记住了什么",
+    "saved": "刚刚保存",
+    "note": "你可以查看、编辑或删除全部内容。"
+  },
+  "showcase": {
+    "tabs": "演示"
+  },
+  "devices": {
+    "phone": "你的手机，在外面",
+    "computer": "你的电脑，在家里",
+    "placeholder": "说说看…"
+  },
+  "reel": {
+    "region": "Vixi 能做什么",
+    "choose": "选择演示",
+    "summary": "{label}。你的请求：{request} {steps}。",
+    "previous": "上一个演示",
+    "next": "下一个演示",
+    "play": "播放",
+    "pause": "暂停",
+    "films": {
+      "coding": {
+        "label": "编程",
+        "request": "用 Claude Code 和 Codex 修复 issue #218。",
+        "steps": [
+          "读了 issue #218",
+          "Claude Code 开始修复",
+          "Codex 开始另一个修复",
+          "记得你喜欢小改动",
+          "两边都跑了测试"
+        ],
+        "result": {
+          "tests": "测试",
+          "passed": "{count} 个通过",
+          "change": "改动",
+          "pick": "你的选择",
+          "other": "改动较大"
+        },
+        "approval": {
+          "kind": "PR",
+          "title": "用 Claude Code 的修复创建 PR？",
+          "rows": [
+            ["标题", "避免重复扣款"],
+            ["测试", "49 个通过"]
+          ],
+          "allow": "创建 PR",
+          "done": "PR #219 已创建"
+        },
+        "follow": "已关联 issue #218"
+      },
+      "memory": {
+        "label": "记忆",
+        "request": "新建一个项目，设置和上一个一样。",
+        "steps": [
+          "记得你的常用设置",
+          "创建了项目",
+          "加上了你的 lint 规则",
+          "跑了第一批测试",
+          "准备好了仓库"
+        ],
+        "result": {
+          "rows": [
+            ["使用 pnpm", "你 5 月告诉过 Claude Code"],
+            ["PR 要小", "你上周告诉过 Codex"]
+          ],
+          "remembered": "已记住"
+        },
+        "approval": {
+          "kind": "GitHub",
+          "title": "创建这个仓库？",
+          "rows": [
+            ["名称", "acme/storefront"],
+            ["可见性", "私有"]
+          ],
+          "allow": "创建",
+          "done": "仓库已创建"
+        },
+        "follow": "新内容已存好，其他智能体也能用"
+      },
+      "pullRequests": {
+        "label": "PR",
+        "request": "审查等我处理的 PR。",
+        "steps": [
+          "找到 2 个等你处理的",
+          "读了每处改动",
+          "记得你的审查规则",
+          "跑了测试",
+          "写好了评论"
+        ],
+        "result": {
+          "rows": [
+            ["新增保存购物车", "#231 · 6 个文件", "就绪"],
+            ["按地区计税", "#233 · 3 个文件", "需要修改"]
+          ]
+        },
+        "approval": {
+          "kind": "审查",
+          "title": "以你的名义发布？",
+          "rows": [
+            ["批准", "#231"],
+            ["评论", "#233 上 2 条"]
+          ],
+          "allow": "发布审查",
+          "done": "审查已发布"
+        },
+        "follow": "正在等 #233 修好"
+      },
+      "chrome": {
+        "label": "你的 Chrome",
+        "request": "下载我最近三张发票，算出总额。",
+        "steps": [
+          "在你的 Chrome 里打开了账单页",
+          "你已经登录了",
+          "找到 3 张发票",
+          "记得你存放发票的地方",
+          "算出总额：$148.00"
+        ],
+        "result": {
+          "months": ["9 月", "10 月", "11 月"]
+        },
+        "approval": {
+          "kind": "文件",
+          "title": "保存到“财务”？",
+          "rows": [
+            ["文件", "3 个 PDF"],
+            ["合计", "$148.00"]
+          ],
+          "allow": "保存",
+          "done": "已保存到“财务”"
+        },
+        "follow": "关闭了它打开的标签页"
+      },
+      "computer": {
+        "label": "你的电脑",
+        "request": "把这些金额填进我的预算表。",
+        "steps": [
+          "找到了在后台打开的 Excel",
+          "读了表格",
+          "记得你的列",
+          "填好了新的一行",
+          "核对了总额"
+        ],
+        "result": {
+          "background": "在后台",
+          "columns": ["9 月", "10 月", "11 月", "合计"]
+        },
+        "approval": {
+          "kind": "Excel",
+          "title": "保存改动？",
+          "rows": [
+            ["文件", "Budget.xlsx"],
+            ["改动", "新增一行"]
+          ],
+          "allow": "保存",
+          "done": "已保存"
+        },
+        "follow": "你自己的光标没有动过"
+      },
+      "phone": {
+        "label": "你的手机",
+        "request": "测试通过就发布 2.4。",
+        "steps": [
+          "从手机连上了你的电脑",
+          "跑了测试",
+          "记得你的发布步骤",
+          "构建好了版本",
+          "写好了更新说明"
+        ],
+        "result": {
+          "computer": ["你的电脑", "312 个测试通过"],
+          "phone": ["你的手机", "可以发布了"]
+        },
+        "approval": {
+          "kind": "发布版本",
+          "title": "发布 2.4？",
+          "rows": [
+            ["测试", "312 个通过"],
+            ["更新说明", "8 处改动"]
+          ],
+          "allow": "发布",
+          "done": "已发布"
+        },
+        "follow": "已向你的手机发送通知"
+      }
+    }
+  },
+  "code": {
+    "title": "避免重复扣款",
+    "prompt": "修复 issue #218：有些客户被重复扣款。",
+    "issue": "连按两次“付款”会扣两次款",
+    "worktree": "一份独立的代码",
+    "passed": "{count} 个通过",
+    "modes": {
+      "label": "看什么",
+      "compare": "对比"
+    },
+    "status": {
+      "read": "正在读 issue…",
+      "test": "正在运行测试…",
+      "fix": "正在修复测试发现的问题…",
+      "ask": "等你点头…",
+      "open": "正在创建 PR…",
+      "merge": "正在等检查完成…"
+    },
+    "steps": {
+      "reading": "正在读 issue #218…",
+      "read": "读了 issue #218",
+      "recalling": "正在查看记忆…",
+      "recalled": "记得：改动小，带测试",
+      "working": "{engine} 正在工作…",
+      "testing": "正在运行测试…",
+      "fixing": "正在修复…",
+      "opening": "正在创建 PR…",
+      "opened": "已创建 PR #{number}",
+      "checking": "正在运行检查…",
+      "checked": "检查已通过",
+      "merging": "正在合并…",
+      "merged": "已合并到 main"
+    },
+    "claude": {
+      "note": "改动更小",
+      "files": ["PayButton.tsx", "pay.test.ts"],
+      "plan": "按两次就会发出两次付款。我会给每个购物车一个唯一标识。",
+      "edited": "修改了 2 个文件",
+      "firstRun": "测试：1 个失败",
+      "retry": "购物车一更新，标识就变了。我会保留最初的那个。",
+      "fixed": "保留了最初的标识"
+    },
+    "codex": {
+      "note": "多一个测试",
+      "files": ["pay.ts", "orders.test.ts"],
+      "plan": "服务器扣款时没有检查之前的订单。我会先检查。",
+      "edited": "修改了 4 个文件",
+      "firstRun": "测试：2 个失败",
+      "retry": "已退款的订单被误跳过了。我会把它们排除在外。",
+      "fixed": "处理了已退款的订单"
+    },
+    "open": {
+      "kind": "PR",
+      "title": "创建 PR？",
+      "change": "改动",
+      "tests": "测试",
+      "allow": "创建 PR",
+      "done": "已批准"
+    },
+    "merge": {
+      "kind": "合并",
+      "title": "检查通过后合并？",
+      "pullRequest": "PR",
+      "change": "改动",
+      "allow": "合并",
+      "done": "检查通过后就合并"
+    },
+    "reply": "修好了。{tests} 个测试通过，PR #{number} 已合并。",
+    "done": "完成，已合并",
+    "stats": {
+      "change": "改动",
+      "tests": "测试",
+      "files": "文件",
+      "time": "用时"
+    },
+    "compare": {
+      "title": "两个修复",
+      "agents": "2 个智能体",
+      "sending": "正在发给两个智能体…",
+      "sent": "已发给两个智能体",
+      "running": "两个都在工作…",
+      "choosing": "等你选择…",
+      "result": "{engine}：{count} 个通过",
+      "summary": "两个修复都有效。Claude Code 改得更少，Codex 多加了一个退款测试。",
+      "hint": "选一个修复，创建它的 PR",
+      "working": "工作中",
+      "pick": "用这个修复",
+      "picked": "你的选择",
+      "pickLabel": "使用 {engine} 的修复",
+      "opened": "已创建",
+      "merged": "已合并"
+    }
+  },
+  "scenes": {
+    "memory": {
+      "tab": "记忆",
+      "learnMore": "进一步了解 Vixi Memory",
+      "title": "记忆",
+      "prompt": "给结账页加上配送日期。",
+      "status": {
+        "recall": "正在查看记忆…",
+        "work": "Codex 正在工作…",
+        "ask": "等你点头…",
+        "open": "正在创建 PR…"
+      },
+      "steps": [
+        ["正在查看记忆…", "想起了三件事"],
+        ["正在添加日期选择器…", "用的是 pnpm，不是 npm"],
+        ["正在制作输入框…", "修改了 DatePicker.tsx"],
+        ["正在运行测试…", "61 个测试通过"]
+      ],
+      "approval": {
+        "kind": "PR",
+        "title": "创建 PR？",
+        "change": "改动",
+        "reviewer": "审查人",
+        "allow": "创建 PR",
+        "done": "PR #242 已创建"
+      },
+      "reply": "好了，按你喜欢的方式：用 pnpm，改动小，请 Maya 审查。",
+      "done": "完成",
+      "items": [
+        ["包管理器", "用 pnpm，不用 npm"],
+        ["PR", "改动小，带测试"],
+        ["结账审查人", "Maya"],
+        ["日期", "每周从周一开始"]
+      ],
+      "file": {
+        "empty": "新文件",
+        "tests": "61 个通过"
+      }
+    },
+    "pullRequests": {
+      "tab": "PR",
+      "learnMore": "进一步了解 PR",
+      "title": "PR",
+      "prompt": "哪些 PR 需要我处理？审查一下紧急的那个。",
+      "status": {
+        "read": "正在查看你的 PR…",
+        "review": "正在审查 #233…",
+        "ask": "等你点头…",
+        "wait": "正在等检查完成…"
+      },
+      "steps": [
+        ["正在检查 5 个 PR…", "3 个需要你，其中 1 个紧急"],
+        ["正在读改动…", "读了 3 个文件，留了 1 条评论"],
+        ["正在运行测试…", "118 个测试通过"],
+        ["正在运行检查…", "检查已通过"],
+        ["正在合并…", "已合并 #233"]
+      ],
+      "approval": {
+        "kind": "审查",
+        "title": "批准，并在检查通过后合并？",
+        "pullRequest": "PR",
+        "tests": "测试",
+        "passed": "118 个通过",
+        "allow": "批准",
+        "done": "已批准"
+      },
+      "reply": "#233 已合并。接下来是 #231 和 #236。",
+      "done": "完成，已合并",
+      "list": "PR",
+      "rows": [
+        ["按地区计税", "Omar", "紧急"],
+        ["新增保存购物车", "Lena", "需要你"],
+        ["新订单邮件", "Sam", "需要你"],
+        ["更新安装指南", "Jo", "已批准"],
+        ["新增通行密钥登录", "Kim", "草稿"]
+      ],
+      "comment": "没有税率的地区也处理到了，不错。",
+      "comments": "1 条评论"
+    },
+    "chrome": {
+      "tab": "Chrome",
+      "learnMore": "进一步了解 Vixi for Chrome",
+      "title": "你的 Chrome",
+      "prompt": "从仪表盘里取出 11 月的销售额。",
+      "status": {
+        "open": "正在你的 Chrome 里工作…",
+        "pick": "正在选择 11 月…",
+        "ask": "等你点头…",
+        "download": "正在下载…"
+      },
+      "steps": [
+        ["正在打开仪表盘…", "打开了，已是登录状态"],
+        ["正在选择 11 月…", "选好了 11 月"],
+        ["正在读取数据…", "读取了数据"]
+      ],
+      "approval": {
+        "kind": "下载",
+        "title": "保存这份报表？",
+        "file": "文件",
+        "folder": "文件夹",
+        "allow": "下载",
+        "done": "已批准"
+      },
+      "reply": "11 月的报表已存进 Reports：1,932 个订单，共 $84,210，增长 12%。",
+      "done": "完成",
+      "page": {
+        "title": "销售",
+        "today": "今天",
+        "november": "11 月",
+        "export": "导出",
+        "stats": [
+          ["销售额", "$2,940", "$84,210"],
+          ["订单", "67", "1,932"],
+          ["增长", "+4%", "+12%"]
+        ],
+        "saved": "已保存到 ~/Reports"
+      }
+    },
+    "computer": {
+      "tab": "电脑",
+      "learnMore": "进一步了解 Vixi Computer Use",
+      "title": "你的电脑",
+      "prompt": "把 11 月加进我的预算表。",
+      "status": {
+        "find": "正在找表格…",
+        "type": "正在 Excel 里输入…",
+        "ask": "等你点头…",
+        "save": "正在保存…"
+      },
+      "steps": [
+        ["正在查看你打开的应用…", "在 Excel 里找到 Budget.xlsx"],
+        ["正在读表格…", "读了两个月的数据"],
+        ["正在填写新的一行…", "加上了 11 月"],
+        ["正在核对公式…", "核对了总额"]
+      ],
+      "approval": {
+        "kind": "Excel",
+        "title": "保存改动？",
+        "change": "改动",
+        "row": "新增一行",
+        "left": "剩余",
+        "allow": "保存",
+        "done": "已保存"
+      },
+      "reply": "11 月已填好。它在后台工作，所以你的笔记一直在最前面。",
+      "done": "完成",
+      "sheet": {
+        "app": "Excel",
+        "background": "在后台",
+        "saved": "已保存",
+        "columns": ["月份", "预算", "支出"],
+        "months": ["7 月", "8 月", "9 月", "10 月", "11 月"],
+        "left": "剩余"
+      },
+      "notes": {
+        "title": "笔记",
+        "you": "你",
+        "lines": ["春季发布的想法", "从新的结账流程和一段简短演示开始"]
+      }
+    },
+    "handoff": {
+      "tab": "移交",
+      "learnMore": "进一步了解移交",
+      "title": "移交",
+      "prompt": "Claude Code 用量到顶了。用 Codex 把这个做完。",
+      "status": {
+        "move": "正在让 Codex 了解进度…",
+        "read": "正在读改动…",
+        "work": "Codex 正在工作…",
+        "ask": "等你点头…",
+        "open": "正在创建 PR…"
+      },
+      "steps": [
+        ["正在转交对话…", "Codex 已拿到对话"],
+        ["正在读目前的改动…", "读了 4 个改过的文件"],
+        ["正在完成 API…", "完成了 API"],
+        ["正在运行测试…", "87 个测试通过"]
+      ],
+      "approval": {
+        "kind": "PR",
+        "title": "创建 PR？",
+        "by": "完成者",
+        "tests": "测试",
+        "passed": "87 个通过",
+        "allow": "创建 PR",
+        "done": "已批准"
+      },
+      "reply": "好了。我从第三步接手，你已经定下的都没动。",
+      "done": "完成",
+      "panel": {
+        "title": "保存购物车",
+        "sub": "一个对话，两个智能体",
+        "limit": "订阅用量",
+        "moved": "Codex 已接手",
+        "items": ["目标", "你的决定", "4 个改过的文件", "剩下的工作"],
+        "tasks": ["设计保存购物车", "制作页面", "完成 API", "全部测试一遍"],
+        "opened": "PR #251 已创建"
+      }
+    },
+    "devices": {
+      "title": "手机和电脑",
+      "prompt": "运行测试，通过就发布 2.4。",
+      "status": {
+        "reach": "正在连接你的电脑…",
+        "test": "正在运行测试…",
+        "build": "正在构建版本…",
+        "ask": "等你点头…",
+        "publish": "正在发布…"
+      },
+      "steps": [
+        ["正在连接你的电脑…", "已在你的电脑上开工"],
+        ["正在运行测试…", "312 个测试通过"],
+        ["正在构建版本…", "构建好了 2.4.0"],
+        ["正在发布…", "已发布 2.4.0"]
+      ],
+      "approval": {
+        "kind": "发布版本",
+        "title": "发布 2.4？",
+        "tests": "测试",
+        "passed": "312 个通过",
+        "version": "版本",
+        "allow": "发布",
+        "done": "已在你的手机上批准"
+      },
+      "reply": "2.4.0 已发布。312 个测试全部通过。",
+      "done": "完成，已发布",
+      "log": {
+        "published": "已发布"
+      },
+      "trips": {
+        "request": "你的请求",
+        "ask": "需要你同意",
+        "approved": "已批准",
+        "published": "已发布"
+      },
+      "phone": {
+        "working": "正在工作…",
+        "publishing": "正在发布…",
+        "approved": "已批准",
+        "published": "已发布"
+      }
+    }
+  }
+}

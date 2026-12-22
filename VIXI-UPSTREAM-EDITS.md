@@ -14,7 +14,8 @@ Keep Vixi-specific business logic in `packages/vixi-*` and `vixi/`. Touch upstre
 - **Web (`apps/web/`):** Vixi wordmark/mark components, Vixi light/dark + iris accent theme tokens, `index.html`, `manifest.webmanifest`, `.well-known/*`, `vercel.ts`, user-facing copy & 11 locale catalogs.
 - **Desktop (`apps/desktop/`, `scripts/build-desktop-artifact.ts`):** Product identity (`Vixi`, `dev.tavix.vixi`, `vixi://`, `~/.vixi`), menus, update repository (`AradHajari/vixi`), Linux metainfo/GNOME extension, installer copy, and 11 locale catalogs.
 - **Mobile (`apps/mobile/`, `apps/mobile-nitro/`):** App identity (`Vixi`, `dev.tavix.vixi`, `vixi://`, `web.tavix.dev`), removed T3 Apple Team ID / EAS project ID / Clerk keys, native iOS & Android metadata/icons, copy & 11 locale catalogs.
-- **Marketing & Docs (`apps/marketing/`, `apps/docs/`, `docs/user/`):** Full Vixi AI visual identity, `tavix.dev` domain, `AradHajari/vixi` releases, plain literal Vixi copy across all 11 locales, factual MIT attribution to T3 Code.
+- **Marketing (`apps/marketing/`):** Vixi's own site, not a rebrand of upstream's: the pre-T3 Code Vixi design rebuilt on Astro. It shares no page, component or style with upstream, so keep ours on every upstream merge. Copy lives in `apps/marketing/src/i18n/messages` (11 locales).
+- **Docs (`apps/docs/`, `docs/user/`):** Vixi AI visual identity with light and dark themes, `tavix.dev` domain, `AradHajari/vixi` releases, plain literal Vixi copy, factual MIT attribution to T3 Code.
 - **Server, Contracts, Client-Runtime, Shared, Relay (`apps/server/`, `packages/{contracts,client-runtime,shared}/`, `infra/relay/`, `scripts/install.{sh,ps1}`):** CLI & server identity (`vixi`, `~/.vixi`, `tavix.dev`, `web.tavix.dev`, `AradHajari/vixi`), user-facing copy.
 - **CI/CD (`.github/workflows/`):** Re-pointed repository gates and release targets from `pingdotgg/t3code` to `AradHajari/vixi`.
 

@@ -1,0 +1,577 @@
+{
+  "cta": {
+    "title": "Säg hej till Vixi.",
+    "lead": "Gratis och öppen källkod. Du behöver inget konto för att börja.",
+    "docs": "Läs dokumentationen"
+  },
+  "download": {
+    "title": "Vixi på alla dina enheter.",
+    "lead": "Installera Vixi där agenterna ska jobba. Använd det sedan från alla dina enheter.",
+    "openWeb": "Öppna webbappen",
+    "download": "Ladda ner",
+    "version": "Version {version}",
+    "releaseNotes": "Nyheter i versionen",
+    "computer": {
+      "title": "På datorn",
+      "lead": "Datorappen har allt inbyggt. Agenterna använder dina egna filer, verktyg och inloggningar.",
+      "mac": "macOS, för Apple Silicon och Intel",
+      "macArm": "Apple Silicon",
+      "macIntel": "Även för Mac med Intel",
+      "windows": "Windows 10 eller senare, 64-bitars",
+      "linux": "AppImage, 64-bitars. Gör den körbar och öppna den.",
+      "linuxDeb": "Även som .deb"
+    },
+    "phone": {
+      "title": "På telefonen",
+      "lead": "Starta en uppgift, godkänn ett steg eller läs en diff. Datorn gör jobbet, så låt den vara på.",
+      "android": "Installeras från en APK-fil. Android kan be dig tillåta det.",
+      "androidGet": "Ladda ner APK",
+      "iphone": "Öppna webbappen i Safari och lägg till den på hemskärmen. Det finns ingen iPhone-app än."
+    },
+    "web": {
+      "title": "På webben",
+      "lead": "Inget att installera på enheten du har i handen.",
+      "name": "Webbapp",
+      "detail": "Fungerar i alla moderna webbläsare. Logga in för att nå dina egna datorer."
+    },
+    "terminal": {
+      "title": "I terminalen",
+      "lead": "Bra för servrar och datorer utan skärm. Kör sedan <cmd>vixi</cmd> för att starta, eller <cmd>vixi up</cmd> för att nå Vixi från andra enheter.",
+      "note": "Har du en Mac med Intel använder du datorappen. <link>Installationsguide</link>"
+    },
+    "tools": {
+      "title": "Fungerar även utanför Vixi",
+      "lead": "Tre verktyg från Vixi med öppen källkod. Alla agenter som talar MCP kan använda dem.",
+      "memory": {
+        "name": "Vixi Memory",
+        "line": "Ett minne för alla dina agenter."
+      },
+      "chrome": {
+        "name": "Vixi for Chrome",
+        "line": "Din agent i din egen Chrome."
+      },
+      "computer": {
+        "name": "Vixi Computer Use",
+        "line": "Din agent i datorns program."
+      }
+    }
+  },
+  "pricing": {
+    "title": "Vixi är gratis.",
+    "lead": "Du betalar bara för agenterna du redan använder, direkt till företagen som gör dem.",
+    "app": {
+      "name": "Vixi",
+      "price": "$0",
+      "per": "för alla, hemma och på jobbet",
+      "items": [
+        "Alla funktioner på alla enheter",
+        "Så många projekt och chattar du vill",
+        "Delat minne, din Chrome och din dator",
+        "Vixi Connect för upp till 100 av dina datorer",
+        "Hela källkoden, under MIT-licensen"
+      ]
+    },
+    "agents": {
+      "name": "Dina agenter",
+      "price": "Egna abonnemang",
+      "per": "du betalar till företagen som gör dem",
+      "rows": [
+        ["claude", "Claude-abonnemang eller API-nyckel"],
+        ["codex", "ChatGPT-konto eller API-nyckel"],
+        ["antigravity", "Google-konto"],
+        ["opencode", "Leverantörerna du har ställt in där"]
+      ],
+      "note": "Vixi använder varje agents egen inloggning och lägger inte på någon avgift."
+    },
+    "always": {
+      "title": "Det här betyder gratis.",
+      "items": [
+        {
+          "title": "Börja utan konto",
+          "body": "Ladda ner appen, anslut en agent och jobba. Du loggar bara in för att nå datorn från andra enheter via Vixi Connect."
+        },
+        {
+          "title": "Koll på gränserna",
+          "body": "Vixi visar hur mycket du har använt av varje abonnemang och när det nollställs. När ett tar slut lämnar du över chatten till en annan agent."
+        },
+        {
+          "title": "Ändra som du vill",
+          "body": "Läs koden, kör din egen kopia eller nå datorn via ditt eget nätverk eller Tailscale."
+        }
+      ]
+    },
+    "faqTitle": "Frågor om kostnad.",
+    "faqs": [
+      {
+        "q": "Behöver jag ett betalt abonnemang för mina agenter?",
+        "a": "Det beror på agenten. En del har en gratisnivå, andra kräver ett abonnemang eller en API-nyckel. Vixi använder det du har. <link>Ställ in en agent</link>",
+        "href": "/docs/install#providers"
+      },
+      {
+        "q": "Använder Vixi mer av mitt abonnemang än agenten själv?",
+        "a": "Vixi kör samma agent som du skulle köra själv. Skickar du en uppgift till två agenter använder de varsitt abonnemang."
+      },
+      {
+        "q": "Kan jag använda API-nycklar?",
+        "a": "Ja. Lägg till en nyckel för en agent i Inställningar, så fakturerar det företaget dig för det du använder. <link>Leverantörer</link>",
+        "href": "/docs/install#providers"
+      },
+      {
+        "q": "Kan mitt företag använda Vixi?",
+        "a": "Ja. MIT-licensen tillåter det, och administratörer kan sätta regler för alla datorer de hanterar. <link>Hanterad policy</link>",
+        "href": "/docs/managed-policy"
+      }
+    ]
+  },
+  "integrations": {
+    "title": "Fungerar med det du använder.",
+    "lead": "Ta med agenterna du gillar, platsen där din kod finns och verktygen du redan har.",
+    "search": {
+      "label": "Sök integrationer",
+      "placeholder": "Sök",
+      "clear": "Rensa sökningen",
+      "filter": "Filtrera efter typ",
+      "all": "Alla",
+      "shown": "Visar {count}",
+      "emptyTitle": "Inget med det namnet.",
+      "emptyBody": "Det kan fungera ändå. Vixi kör alla ACP-agenter och ansluter till alla MCP-servrar.",
+      "showAll": "Visa alla",
+      "how": "Så ansluter du: "
+    },
+    "groups": {
+      "agents": "Agenter",
+      "code": "Kod och ärenden",
+      "computer": "Din dator",
+      "tools": "Verktyg och hemligheter"
+    },
+    "groupLines": {
+      "agents": "De körs på din dator, med dina egna konton.",
+      "code": "Granska, kommentera, fixa kontroller och merga från Vixi.",
+      "computer": "Det dina agenter kan öppna och använda.",
+      "tools": "Lägg till en gång, så kan alla agenter använda det."
+    },
+    "items": {
+      "claude": [
+        "Riktiga Claude Code, med dina inställningar, färdigheter och plugins",
+        "Claude-inloggning eller API-nyckel"
+      ],
+      "codex": [
+        "OpenAI:s Codex, med dina egna inställningar",
+        "ChatGPT-inloggning eller API-nyckel"
+      ],
+      "opencode": ["Alla modeller du har ställt in i OpenCode", "Din OpenCode-inloggning"],
+      "antigravity": ["Googles kodagent, installeras åt dig", "Google-inloggning"],
+      "grok": ["Groks kodagent", "Inloggning med betalt abonnemang"],
+      "kiro": ["Kiro, med dina egna agenter och steering-filer", "Din Kiro-inloggning"],
+      "pi": ["Pi, med dina modeller, färdigheter och tillägg", "Din Pi-inloggning"],
+      "muse": ["Metas kodagent", "Din Muse-inloggning"],
+      "fx": ["fx, med alla backends du har lagt till", "Din fx-inloggning"],
+      "acp": ["Valfri agent från ACP-registret, eller din egen", "Agentens egen inloggning"],
+      "github": [
+        "Pull requests, granskningar, kontroller och ärenden",
+        "GitHub CLI eller en token"
+      ],
+      "gitlab": ["Merge requests, pipelines och ärenden", "GitLab CLI"],
+      "bitbucket": ["Pull requests och pipelines", "Åtkomsttoken"],
+      "azure": ["Pull requests, pipelines och arbetsobjekt", "Azure CLI"],
+      "forgejo": ["Pull requests och ärenden, även på din egen server", "Forgejo CLI"],
+      "gitea": ["Pull requests, även på din egen server", "Gitea CLI"],
+      "linear": ["Läs och skriv ärenden, och starta arbete från dem", "API-nyckel"],
+      "jira": ["Läs och skriv ärenden, och starta arbete från dem", "API-token"],
+      "chrome": ["Din egen Chrome, där du redan är inloggad", "Ett gratis Vixi-tillägg"],
+      "computer": [
+        "Klickar och skriver i program på Mac, Windows och Linux",
+        "Ett gratis Vixi-verktyg"
+      ],
+      "browser": ["Förhandsvisa din app, peka på en del av den och be om en ändring", "Inbyggt"],
+      "simulator": [
+        "Se och använd iPhone-simulatorer och Android-enheter",
+        "Xcode eller Android-verktyg"
+      ],
+      "terminal": ["Din egen terminal, bredvid chatten", "Inbyggt"],
+      "memory": ["Ett minne som alla dina agenter delar", "Ställs in med ett kommando"],
+      "mcp": [
+        "Valfri MCP-server, tillagd en gång för alla agenter",
+        "Inställningar, eller be en agent"
+      ],
+      "onepassword": [
+        "Nycklarna ligger kvar i ditt valv tills en agent behöver en",
+        "1Password CLI"
+      ]
+    },
+    "fallback": {
+      "title": "Inte med på listan? Den har en webbplats.",
+      "body": "En agent kan öppna sajten i din egen Chrome, där du är inloggad, och göra jobbet där. Du kan titta på, ta över eller stoppa den.",
+      "cta": "Vixi for Chrome"
+    }
+  },
+  "security": {
+    "title": "Du har kontrollen.",
+    "lead": "Agenterna körs på din dator. Du bestämmer vad de får göra, och du kan ändra det när som helst.",
+    "pillars": {
+      "modes": {
+        "title": "Fyra lägen",
+        "body": "Från att fråga varje gång till full åtkomst."
+      },
+      "approvals": {
+        "title": "Godkännanden",
+        "body": "Säg ja eller nej från valfri enhet."
+      },
+      "secrets": {
+        "title": "Hemligheter",
+        "body": "Nycklar skrivs in i ett privat kort."
+      },
+      "data": {
+        "title": "Din data",
+        "body": "Ditt arbete stannar hos dig."
+      }
+    },
+    "modes": {
+      "title": "Välj hur mycket du tillåter.",
+      "body": "Varje chatt har sitt eget läge. Använd ett strikt läge i ett projekt du är rädd om och ett friare för ett snabbt experiment.",
+      "checks": [
+        "Byt läge mitt i en chatt",
+        "Ange ett standardläge för nya chattar",
+        "Agenterna skiljer sig lite åt, och dokumentationen visar hur"
+      ],
+      "link": "Behörighetslägen"
+    },
+    "approvals": {
+      "title": "Se det innan det händer.",
+      "body": "I läget Övervakat visar agenten exakt vilket kommando eller vilken filändring det gäller, och väntar. Svara på datorn, i telefonen eller i webbläsaren.",
+      "checks": [
+        "Frågor från hjälpagenter kommer också till dig",
+        "Få en notis i telefonen när något väntar på svar",
+        "Varje ändring visas som en diff du kan läsa"
+      ]
+    },
+    "secrets": {
+      "title": "Nycklarna hålls utanför chatten.",
+      "body": "När en agent behöver ett lösenord eller en token frågar den i ett privat kort. Det du skriver syns aldrig i konversationen.",
+      "checks": [
+        "Avböj, så fortsätter agenten utan nyckeln",
+        "Använd en 1Password-referens i stället för nyckeln",
+        "Om ett kommando behöver nyckeln står det på kortet innan du sparar"
+      ],
+      "link": "Så fungerar hemligheter"
+    },
+    "data": {
+      "title": "Ditt arbete stannar på din dator.",
+      "lead": "Det här lämnar den, och när.",
+      "rows": [
+        {
+          "title": "Din kod och dina chattar",
+          "body": "Sparas på datorn som kör dina agenter. Agenten du väljer skickar det den läser till sin egen modell, precis som utan Vixi."
+        },
+        {
+          "title": "Ditt minne",
+          "body": "En fil i din hemmapp. Inget konto och ingen server. Du kan läsa, ändra eller radera allt i den."
+        },
+        {
+          "title": "Nå datorn utifrån",
+          "body": "Vixi Connect kopplar dina enheter till datorn. Vill du inte använda det? Anslut via ditt eget nätverk eller Tailscale."
+        },
+        {
+          "title": "Användningsdata",
+          "body": "Vixi skickar statistik, till exempel vilken agent som kördes och hur länge. Dina prompter, svar, filer och nycklar följer inte med. Du kan stänga av det."
+        }
+      ],
+      "link": "Integritetspolicy"
+    },
+    "limits": {
+      "title": "Bra att veta innan du tillåter mer.",
+      "body": "En agent med full åtkomst kan göra allt du kan göra på den datorn. En webbsida eller en fil kan också försöka lura den. När arbetet är viktigt bör du använda ett läge som frågar och ge varje uppgift en egen kopia av koden.",
+      "report": "Rapportera ett säkerhetsproblem",
+      "source": "Läs källkoden"
+    },
+    "faqTitle": "Frågor om säkerhet.",
+    "faqs": [
+      {
+        "q": "Kan Vixi se min kod?",
+        "a": "Nej. Dina projekt stannar på din dator, och det finns ingen kopia på någon Vixi-server. Företaget bakom agenten du väljer ser det som agenten skickar till sin modell."
+      },
+      {
+        "q": "Vilket läge får nya chattar?",
+        "a": "Full åtkomst, så att agenterna kan jobba utan avbrott. Byt standardläge i Inställningar om du vill att de frågar. <link>Behörighetslägen</link>",
+        "href": "/docs/permission-modes"
+      },
+      {
+        "q": "Kan någon annan komma åt min dator via Vixi?",
+        "a": "Bara enheter som du har parkopplat eller loggat in på. Du kan kräva godkännande för varje ny enhet och ta bort vilken enhet som helst senare. <link>Fjärråtkomst</link>",
+        "href": "/docs/remote-access"
+      },
+      {
+        "q": "Hur stänger jag av användningsdata?",
+        "a": "Ange DO_NOT_TRACK=1 på datorn som kör Vixi. <link>Det här skickas</link>",
+        "href": "/docs/telemetry"
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "Om Vixi AI",
+    "title": "Vi gör en app för alla dina AI-agenter.",
+    "lead": "Bra agenter kommer från många företag. Vixi samlar dem på ett ställe och ger dem ett gemensamt minne.",
+    "story": {
+      "title": "Därför byggde vi Vixi.",
+      "paragraphs": [
+        "Du kanske fixar en bugg med Claude Code på morgonen och granskar en pull request med Codex efter lunch. Var och en har sitt eget fönster, sina egna vanor och ingen aning om vad du sa till den andra.",
+        "Vixi kör dem sida vid sida. De minns samma saker om dig, jobbar i webbläsaren och programmen du redan använder och kan ta vid där en annan slutade. Du behåller dina egna abonnemang och din egen dator.",
+        "Allt vi gör har öppen källkod. Appen bygger på <link>T3 Code</link>, ett öppet projekt som vi är tacksamma för."
+      ]
+    },
+    "name": {
+      "title": "Så kom namnet till.",
+      "symbol": {
+        "label": "Symbolen",
+        "meaning": "”X:et”",
+        "body": "Vår ikon är ett X av fyra rundade rutor runt en röd stjärna. En dag reste sig X:et, fick två ögon och ett leende och började hjälpa till."
+      },
+      "word": {
+        "label": "Namnet",
+        "meaning": "”vix” och ett vänligt ”i”",
+        "body": "Vi behöll X:et och gav det ett namn du kan säga till en vän. Företaget heter Vixi AI. Den som hjälper dig heter Vixi."
+      }
+    },
+    "mascot": {
+      "title": "Vixi har formen av en blomma.",
+      "body": "En klarröd kropp med åtta runda kronblad, två runda ögon och ett litet leende. Du träffar Vixi här på webbplatsen och i appen.",
+      "symbol": "Vixi AI-symbolen"
+    },
+    "principles": {
+      "title": "Det här bryr vi oss om.",
+      "items": [
+        {
+          "title": "Du väljer agent",
+          "body": "Den bästa modellen byts ut med några månaders mellanrum. Att byta ska inte kosta dig något."
+        },
+        {
+          "title": "Din dator först",
+          "body": "Din kod, dina chattar och ditt minne finns hos dig. Du väljer själv om du vill gå online."
+        },
+        {
+          "title": "Du kan se allt",
+          "body": "Varje kommando, ändring och minne går att läsa, ångra eller radera."
+        },
+        {
+          "title": "Öppet från början",
+          "body": "Appen, minnet, Chrome-tillägget och datorverktyget har alla öppen källkod."
+        }
+      ]
+    },
+    "contact": {
+      "title": "Kom och säg hej.",
+      "lead": "Har du hittat en bugg eller fått en idé? Berätta för oss på GitHub.",
+      "github": "Vixi på GitHub",
+      "press": "Skriver du om Vixi? På <link>varumärkessidan</link> finns logotyper och bilder."
+    }
+  },
+  "useCases": {
+    "title": "Det här kan du göra med Vixi.",
+    "lead": "Välj något, se det hända och testa sedan i ditt eget projekt.",
+    "seeHow": "Se hur",
+    "watch": "Se hur det går till.",
+    "does": "Vad Vixi gör.",
+    "stepByStep": "Steg för steg",
+    "youTitle": "Du bestämmer",
+    "howTitle": "Så börjar du.",
+    "askTitle": "Saker att be om.",
+    "askLead": "Kopiera en, ändra detaljerna och skicka.",
+    "copyPrompt": "Kopiera prompten",
+    "faqTitle": "Frågor.",
+    "relatedTitle": "Mer att testa.",
+    "all": "Alla användningsområden",
+    "cards": {
+      "coding": {
+        "title": "Kodning",
+        "line": "Två agenter tar sig an samma bugg, och du behåller den bästa fixen."
+      },
+      "pullRequests": {
+        "title": "Pull requests",
+        "line": "Se vad som väntar på dig, granska och merga."
+      },
+      "devices": {
+        "title": "Telefon och dator",
+        "line": "Be från telefonen. Datorn gör jobbet."
+      },
+      "memory": {
+        "title": "Minne",
+        "line": "Säg det till en agent, så vet alla."
+      },
+      "chrome": {
+        "title": "Din Chrome",
+        "line": "Jobba på sajterna där du är inloggad."
+      },
+      "computer": {
+        "title": "Din dator",
+        "line": "Använd datorns program i bakgrunden."
+      }
+    },
+    "coding": {
+      "eyebrow": "Kodning",
+      "headline": "Två agenter.\nEn bugg.",
+      "lead": "Skicka en prompt till Claude Code och Codex. De jobbar i varsin kopia av din kod. Jämför resultaten och merga det du gillar bäst.",
+      "steps": [
+        "Gör en egen kopia av projektet för varje uppgift",
+        "Kör agenterna samtidigt och visar varje steg",
+        "Visar varje ändring som en diff, bredvid chatten",
+        "Öppnar pull requesten och bevakar kontrollerna"
+      ],
+      "you": [
+        "Vilka agenter som får uppgiften",
+        "Vad de får göra utan att fråga",
+        "Vilket resultat du behåller",
+        "När det mergas"
+      ],
+      "how": [
+        {
+          "title": "Öppna ett projekt",
+          "body": "Välj en mapp med ett Git-repo, eller klona ett."
+        },
+        {
+          "title": "Välj dina agenter",
+          "body": "Skift-klicka på två modeller i modellistan i en ny chatt."
+        },
+        {
+          "title": "Skicka prompten",
+          "body": "Varje agent får sin egen chatt och sin egen kopia av koden."
+        },
+        {
+          "title": "Behåll den bästa",
+          "body": "Läs båda diffarna, öppna en pull request från den ena och släng den andra."
+        }
+      ],
+      "prompts": [
+        "Fixa ärende #218: vissa kunder debiteras två gånger. Lägg först till ett test som misslyckas.",
+        "Ta reda på varför kassasidan är långsam och gör den snabbare utan att ändra utseendet.",
+        "Uppdatera datumbiblioteket överallt och kör alla tester.",
+        "Förklara hur inloggningen fungerar i det här projektet, med länkar till filerna."
+      ],
+      "faqs": [
+        {
+          "q": "Är inte två agenter i vägen för varandra?",
+          "a": "Nej. Var och en jobbar i sin egen kopia av projektet, en så kallad worktree, på sin egen gren. Dina öppna filer ändras inte."
+        },
+        {
+          "q": "Behöver jag två abonnemang?",
+          "a": "Bara om du vill ha två agenter från två företag. Du kan också skicka en uppgift till två modeller från samma företag."
+        },
+        {
+          "q": "Kan jag ta över själv?",
+          "a": "Ja. Filerna finns på din dator. Öppna dem i din egen editor eller använd terminalen i Vixi."
+        }
+      ]
+    },
+    "pullRequests": {
+      "eyebrow": "Pull requests",
+      "headline": "Granska först.\nMerga sedan.",
+      "lead": "Se alla pull requests som väntar på dig, läs ändringen med en agent bredvid dig och merga när kontrollerna är godkända.",
+      "steps": [
+        "Listar de pull requests som väntar på dig överst",
+        "Visar ändringen, kommentarerna och kontrollerna tillsammans",
+        "Låter en agent granska, eller fixa det en granskare bad om",
+        "Mergar av sig själv när kontrollerna är godkända, om du vill"
+      ],
+      "you": [
+        "Vilka kommentarer som skickas, och när",
+        "Om en agent får pusha en fix",
+        "Om du godkänner eller ber om ändringar",
+        "När den mergas"
+      ],
+      "how": [
+        {
+          "title": "Anslut din kodplattform",
+          "body": "Logga in på GitHub, GitLab eller en annan plattform i Inställningar."
+        },
+        {
+          "title": "Öppna Pull requests",
+          "body": "Överst ligger de som väntar på dig."
+        },
+        {
+          "title": "Läs och kommentera",
+          "body": "Dina kommentarer är privata tills du skickar granskningen."
+        },
+        {
+          "title": "Låt en agent göra klart",
+          "body": "Be den bevaka kontrollerna, fixa det som misslyckas och merga."
+        }
+      ],
+      "prompts": [
+        "Vilka pull requests behöver mig i dag? Börja med den brådskande.",
+        "Granska #233 och leta efter buggar. Var noga med pengar och datum.",
+        "Fixa kontrollen som misslyckas i min pull request och berätta vad som var fel.",
+        "Svara på granskningskommentarerna i #241 och pusha ändringarna."
+      ],
+      "faqs": [
+        {
+          "q": "Vilka kodplattformar fungerar?",
+          "a": "GitHub, GitLab, Bitbucket, Azure DevOps, Forgejo, Gitea och några till. <link>Se alla</link>",
+          "href": "/integrations#code"
+        },
+        {
+          "q": "Postar en agent kommentarer i mitt namn?",
+          "a": "Den använder ditt konto på kodplattformen, så det den postar visas med ditt namn. Vill du läsa först använder du ett läge som frågar."
+        },
+        {
+          "q": "Kan den merga utan mig?",
+          "a": "Bara om du ber den. Plattformens regler, till exempel obligatorisk granskning, gäller fortfarande."
+        }
+      ]
+    },
+    "devices": {
+      "eyebrow": "Telefon och dator",
+      "headline": "Datorn jobbar.\nDu kan gå.",
+      "lead": "Be om något från telefonen, så görs jobbet på datorn hemma. Godkänn ett steg från tåget och få en notis när det är klart.",
+      "steps": [
+        "Kör dina agenter på din egen dator eller server",
+        "Visar samma chattar i telefonen, på laptopen och i webbläsaren",
+        "Skickar en notis när den behöver dig eller är klar",
+        "Hittar det snabbaste sättet att ansluta, hemma och borta"
+      ],
+      "you": [
+        "Vilka datorer du kan nå",
+        "Vilka enheter som får ansluta",
+        "Vad som kräver ditt godkännande",
+        "När en enhet ska kopplas bort"
+      ],
+      "how": [
+        {
+          "title": "Installera Vixi på datorn",
+          "body": "Låt den vara på när du är borta. En server fungerar också."
+        },
+        {
+          "title": "Slå på Vixi Connect",
+          "body": "Det finns i Inställningar, under Delning och åtkomst. Det är gratis."
+        },
+        {
+          "title": "Öppna Vixi i telefonen",
+          "body": "Använd Android-appen, eller webbappen på iPhone."
+        },
+        {
+          "title": "Logga in en gång",
+          "body": "Dina datorer dyker upp av sig själva."
+        }
+      ],
+      "prompts": [
+        "Kör testerna och publicera 2.4 om de går igenom.",
+        "Kolla varför nattens bygge misslyckades och fixa det.",
+        "Börja med designändringarna från gårdagens chatt.",
+        "Säg till när pull requesten är mergad."
+      ],
+      "faqs": [
+        {
+          "q": "Måste jag logga in?",
+          "a": "Bara för Vixi Connect. På ditt eget nätverk, eller med Tailscale, kan du parkoppla en telefon med en länk. <link>Fjärråtkomst</link>",
+          "href": "/docs/remote-access"
+        },
+        {
+          "q": "Finns det en iPhone-app?",
+          "a": "Inte än. Webbappen fungerar i Safari på iPhone."
+        },
+        {
+          "q": "Måste datorn vara på?",
+          "a": "Ja. Agenterna körs där. För arbete dygnet runt kan du köra Vixi på en server."
+        }
+      ]
+    }
+  }
+}

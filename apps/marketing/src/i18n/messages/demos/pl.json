@@ -1,0 +1,547 @@
+{
+  "ui": {
+    "placeholder": "Poproś o zmianę",
+    "listening": "Słucham na telefonie",
+    "spokenOnPhone": "Powiedziane na telefonie",
+    "thinking": "Myślę…",
+    "steps": "Kroki",
+    "stepsN": "{n, plural, one {# krok} few {# kroki} many {# kroków} other {# kroku}}",
+    "notNow": "Nie teraz",
+    "label": "Demo: {title}. Prośba: {prompt}",
+    "play": "Odtwórz demo",
+    "pause": "Wstrzymaj demo"
+  },
+  "pr": {
+    "checksRunning": "Sprawdzenia w toku",
+    "checksPassed": "Sprawdzenia zaliczone",
+    "merged": "Scalono"
+  },
+  "memoryList": {
+    "title": "Co pamiętają twoi agenci",
+    "saved": "zapisano przed chwilą",
+    "note": "Wszystko możesz zobaczyć, zmienić lub usunąć."
+  },
+  "showcase": {
+    "tabs": "Dema"
+  },
+  "devices": {
+    "phone": "Twój telefon, w drodze",
+    "computer": "Twój komputer, w domu",
+    "placeholder": "Zapytaj…"
+  },
+  "reel": {
+    "region": "Co potrafi Vixi",
+    "choose": "Wybierz demo",
+    "summary": "{label}. Twoja prośba: {request} {steps}.",
+    "previous": "Poprzednie demo",
+    "next": "Następne demo",
+    "play": "Odtwórz",
+    "pause": "Wstrzymaj",
+    "films": {
+      "coding": {
+        "label": "Programowanie",
+        "request": "Napraw zgłoszenie #218 z Claude Code i Codex.",
+        "steps": [
+          "Przeczytano #218",
+          "Claude Code zaczął poprawkę",
+          "Codex zaczął drugą",
+          "Z pamięci: lubisz małe zmiany",
+          "Przetestowano obie"
+        ],
+        "result": {
+          "tests": "Testy",
+          "passed": "Zaliczone: {count}",
+          "change": "Zmiana",
+          "pick": "Twój wybór",
+          "other": "Większa zmiana"
+        },
+        "approval": {
+          "kind": "Pull request",
+          "title": "Otworzyć go z poprawką Claude Code?",
+          "rows": [
+            ["Tytuł", "Koniec podwójnych opłat"],
+            ["Testy", "Zaliczone: 49"]
+          ],
+          "allow": "Otwórz pull request",
+          "done": "Otwarto pull request #219"
+        },
+        "follow": "Powiązano ze zgłoszeniem #218"
+      },
+      "memory": {
+        "label": "Pamięć",
+        "request": "Zacznij nowy projekt, ustawiony tak jak ostatni.",
+        "steps": [
+          "Z pamięci: twój sposób konfiguracji",
+          "Utworzono projekt",
+          "Dodano twoje reguły lintera",
+          "Uruchomiono pierwsze testy",
+          "Przygotowano repozytorium"
+        ],
+        "result": {
+          "rows": [
+            ["Używa pnpm", "Claude Code wie od maja"],
+            ["Małe pull requesty", "Codex wie od tygodnia"]
+          ],
+          "remembered": "Zapamiętane"
+        },
+        "approval": {
+          "kind": "GitHub",
+          "title": "Utworzyć repozytorium?",
+          "rows": [
+            ["Nazwa", "acme/storefront"],
+            ["Widoczność", "Prywatne"]
+          ],
+          "allow": "Utwórz",
+          "done": "Utworzono repozytorium"
+        },
+        "follow": "Zapisano nowości dla innych agentów"
+      },
+      "pullRequests": {
+        "label": "Pull requesty",
+        "request": "Przejrzyj pull requesty, które na mnie czekają.",
+        "steps": [
+          "Dwa czekają na ciebie",
+          "Przeczytano każdą zmianę",
+          "Z pamięci: twoje zasady przeglądu",
+          "Uruchomiono testy",
+          "Napisano komentarze"
+        ],
+        "result": {
+          "rows": [
+            ["Dodaj zapisane koszyki", "#231 · 6 plików", "Gotowy"],
+            ["Nalicz podatek według regionu", "#233 · 3 pliki", "Do poprawy"]
+          ]
+        },
+        "approval": {
+          "kind": "Przegląd",
+          "title": "Opublikować w twoim imieniu?",
+          "rows": [
+            ["Zatwierdź", "#231"],
+            ["Komentarze", "2 w #233"]
+          ],
+          "allow": "Opublikuj przegląd",
+          "done": "Przegląd opublikowany"
+        },
+        "follow": "Czekam na poprawkę w #233"
+      },
+      "chrome": {
+        "label": "Twój Chrome",
+        "request": "Pobierz trzy ostatnie faktury i je zsumuj.",
+        "steps": [
+          "Otwarto rozliczenia w twoim Chrome",
+          "Konto było już zalogowane",
+          "Znaleziono trzy faktury",
+          "Z pamięci: gdzie je trzymasz",
+          "Suma: $148.00"
+        ],
+        "result": {
+          "months": ["Wrzesień", "Październik", "Listopad"]
+        },
+        "approval": {
+          "kind": "Pliki",
+          "title": "Zapisać w Finance?",
+          "rows": [
+            ["Pliki", "3 pliki PDF"],
+            ["Razem", "$148.00"]
+          ],
+          "allow": "Zapisz",
+          "done": "Zapisano w Finance"
+        },
+        "follow": "Zamknięto kartę otwartą przez agenta"
+      },
+      "computer": {
+        "label": "Twój komputer",
+        "request": "Wpisz te sumy do mojego arkusza z budżetem.",
+        "steps": [
+          "Znaleziono Excela otwartego w tle",
+          "Przeczytano arkusz",
+          "Z pamięci: twoje kolumny",
+          "Wpisano nowy wiersz",
+          "Sprawdzono sumę"
+        ],
+        "result": {
+          "background": "W tle",
+          "columns": ["Wrz", "Paź", "Lis", "Razem"]
+        },
+        "approval": {
+          "kind": "Excel",
+          "title": "Zapisać zmiany?",
+          "rows": [
+            ["Plik", "Budget.xlsx"],
+            ["Zmiana", "Jeden nowy wiersz"]
+          ],
+          "allow": "Zapisz",
+          "done": "Zapisano"
+        },
+        "follow": "Twój kursor ani drgnął"
+      },
+      "phone": {
+        "label": "Twój telefon",
+        "request": "Opublikuj 2.4, jeśli testy przejdą.",
+        "steps": [
+          "Połączono telefon z komputerem",
+          "Uruchomiono testy",
+          "Z pamięci: kroki wydania",
+          "Zbudowano wydanie",
+          "Napisano informacje o wydaniu"
+        ],
+        "result": {
+          "computer": ["Twój komputer", "Zaliczono 312 testów"],
+          "phone": ["Twój telefon", "Można publikować"]
+        },
+        "approval": {
+          "kind": "Wydanie",
+          "title": "Opublikować 2.4?",
+          "rows": [
+            ["Testy", "Zaliczone: 312"],
+            ["Opis", "8 zmian"]
+          ],
+          "allow": "Opublikuj",
+          "done": "Opublikowano"
+        },
+        "follow": "Wysłano powiadomienie na telefon"
+      }
+    }
+  },
+  "code": {
+    "title": "Koniec podwójnych opłat",
+    "prompt": "Napraw zgłoszenie #218: niektórzy klienci płacą dwa razy.",
+    "issue": "Dwa kliknięcia „Zapłać”, dwie opłaty",
+    "worktree": "Własna kopia kodu",
+    "passed": "Zaliczone: {count}",
+    "modes": {
+      "label": "Co pokazać",
+      "compare": "Porównaj"
+    },
+    "status": {
+      "read": "Czytam zgłoszenie…",
+      "test": "Uruchamiam testy…",
+      "fix": "Poprawiam to, co wykryły testy…",
+      "ask": "Czekam na twoją zgodę…",
+      "open": "Otwieram pull request…",
+      "merge": "Czekam na sprawdzenia…"
+    },
+    "steps": {
+      "reading": "Czytam zgłoszenie #218…",
+      "read": "Przeczytano #218",
+      "recalling": "Sprawdzam pamięć…",
+      "recalled": "Z pamięci: mała zmiana, z testem",
+      "working": "{engine} pracuje…",
+      "testing": "Uruchamiam testy…",
+      "fixing": "Poprawiam…",
+      "opening": "Otwieram pull request…",
+      "opened": "Otwarto pull request #{number}",
+      "checking": "Sprawdzenia w toku…",
+      "checked": "Sprawdzenia zaliczone",
+      "merging": "Scalam…",
+      "merged": "Scalono z main"
+    },
+    "claude": {
+      "note": "Mniejsza zmiana",
+      "files": ["PayButton.tsx", "pay.test.ts"],
+      "plan": "Dwa kliknięcia wysyłają dwie płatności. Dam każdemu koszykowi własny klucz.",
+      "edited": "Zmieniono 2 pliki",
+      "firstRun": "Testy: 1 niezaliczony",
+      "retry": "Klucz zmienia się razem z koszykiem. Zostawię pierwszy.",
+      "fixed": "Zachowano pierwszy klucz"
+    },
+    "codex": {
+      "note": "Dodatkowy test",
+      "files": ["pay.ts", "orders.test.ts"],
+      "plan": "Serwer pobiera opłatę, nie sprawdzając wcześniejszych zamówień. Najpierw to sprawdzę.",
+      "edited": "Zmieniono 4 pliki",
+      "firstRun": "Testy: 2 niezaliczone",
+      "retry": "Zamówienia ze zwrotem były pomijane przez pomyłkę. Nie będę ich brać pod uwagę.",
+      "fixed": "Obsłużono zamówienia ze zwrotem"
+    },
+    "open": {
+      "kind": "Pull request",
+      "title": "Otworzyć?",
+      "change": "Zmiana",
+      "tests": "Testy",
+      "allow": "Otwórz pull request",
+      "done": "Zatwierdzono"
+    },
+    "merge": {
+      "kind": "Scal",
+      "title": "Scalić po zaliczeniu sprawdzeń?",
+      "pullRequest": "Pull request",
+      "change": "Zmiana",
+      "allow": "Scal",
+      "done": "Scalę po zaliczeniu sprawdzeń"
+    },
+    "reply": "Naprawione. Zaliczone testy: {tests}. Pull request #{number} jest scalony.",
+    "done": "Gotowe, scalono",
+    "stats": {
+      "change": "Zmiana",
+      "tests": "Testy",
+      "files": "Pliki",
+      "time": "Czas"
+    },
+    "compare": {
+      "title": "dwie poprawki",
+      "agents": "2 agentów",
+      "sending": "Wysyłam do obu…",
+      "sent": "Wysłano do obu agentów",
+      "running": "Obaj pracują…",
+      "choosing": "Czekam na twój wybór…",
+      "result": "{engine}, zaliczone: {count}",
+      "summary": "Obie poprawki działają. Claude Code zmienił mniej, a Codex dodał test zwrotów.",
+      "hint": "Wybierz poprawkę, aby otworzyć jej pull request",
+      "working": "Pracuje",
+      "pick": "Użyj tej poprawki",
+      "picked": "Twój wybór",
+      "pickLabel": "Użyj poprawki od {engine}",
+      "opened": "Otwarto",
+      "merged": "Scalono"
+    }
+  },
+  "scenes": {
+    "memory": {
+      "tab": "Pamięć",
+      "learnMore": "Więcej o Vixi Memory",
+      "title": "Pamięć",
+      "prompt": "Dodaj w kasie datę dostawy.",
+      "status": {
+        "recall": "Sprawdzam pamięć…",
+        "work": "Codex pracuje…",
+        "ask": "Czekam na twoją zgodę…",
+        "open": "Otwieram pull request…"
+      },
+      "steps": [
+        ["Sprawdzam pamięć…", "Z pamięci: trzy rzeczy"],
+        ["Dodaję wybór daty…", "Użyto pnpm, nie npm"],
+        ["Tworzę pole…", "Zmieniono DatePicker.tsx"],
+        ["Uruchamiam testy…", "Zaliczono 61 testów"]
+      ],
+      "approval": {
+        "kind": "Pull request",
+        "title": "Otworzyć?",
+        "change": "Zmiana",
+        "reviewer": "Recenzent",
+        "allow": "Otwórz pull request",
+        "done": "Otwarto pull request #242"
+      },
+      "reply": "Gotowe, tak jak lubisz: pnpm, mała zmiana i Maya do przeglądu.",
+      "done": "Gotowe",
+      "items": [
+        ["Menedżer pakietów", "pnpm, nigdy npm"],
+        ["Pull requesty", "Małe, z testem"],
+        ["Przegląd kasy", "Maya"],
+        ["Daty", "Tydzień od poniedziałku"]
+      ],
+      "file": {
+        "empty": "Nowy plik",
+        "tests": "Zaliczone: 61"
+      }
+    },
+    "pullRequests": {
+      "tab": "Pull requesty",
+      "learnMore": "Więcej o pull requestach",
+      "title": "Pull requesty",
+      "prompt": "Które pull requesty czekają na mnie? Przejrzyj ten pilny.",
+      "status": {
+        "read": "Sprawdzam twoje pull requesty…",
+        "review": "Przeglądam #233…",
+        "ask": "Czekam na twoją zgodę…",
+        "wait": "Czekam na sprawdzenia…"
+      },
+      "steps": [
+        ["Sprawdzam pięć pull requestów…", "Trzy czekają na ciebie, jeden pilny"],
+        ["Czytam zmianę…", "Przeczytano 3 pliki, dodano 1 komentarz"],
+        ["Uruchamiam testy…", "Zaliczono 118 testów"],
+        ["Sprawdzenia w toku…", "Sprawdzenia zaliczone"],
+        ["Scalam…", "Scalono #233"]
+      ],
+      "approval": {
+        "kind": "Przegląd",
+        "title": "Zatwierdzić i scalić po zaliczeniu sprawdzeń?",
+        "pullRequest": "Pull request",
+        "tests": "Testy",
+        "passed": "Zaliczone: 118",
+        "allow": "Zatwierdź",
+        "done": "Zatwierdzono"
+      },
+      "reply": "#233 scalony. Następne: #231 i #236.",
+      "done": "Gotowe, scalono",
+      "list": "Pull requesty",
+      "rows": [
+        ["Nalicz podatek według regionu", "Omar", "Pilne"],
+        ["Dodaj zapisane koszyki", "Lena", "Czeka na ciebie"],
+        ["E-mail o nowym zamówieniu", "Sam", "Czeka na ciebie"],
+        ["Zaktualizuj instrukcję konfiguracji", "Jo", "Zatwierdzono"],
+        ["Dodaj logowanie kluczem dostępu", "Kim", "Szkic"]
+      ],
+      "comment": "Obsługuje regiony bez stawki podatku. Świetnie.",
+      "comments": "1 komentarz"
+    },
+    "chrome": {
+      "tab": "Chrome",
+      "learnMore": "Więcej o Vixi for Chrome",
+      "title": "Twój Chrome",
+      "prompt": "Pobierz listopadową sprzedaż z naszego panelu.",
+      "status": {
+        "open": "Pracuję w twoim Chrome…",
+        "pick": "Wybieram listopad…",
+        "ask": "Czekam na twoją zgodę…",
+        "download": "Pobieram…"
+      },
+      "steps": [
+        ["Otwieram panel…", "Otwarto, konto już zalogowane"],
+        ["Wybieram listopad…", "Wybrano listopad"],
+        ["Odczytuję liczby…", "Odczytano liczby"]
+      ],
+      "approval": {
+        "kind": "Pobieranie",
+        "title": "Zapisać raport?",
+        "file": "Plik",
+        "folder": "Folder",
+        "allow": "Pobierz",
+        "done": "Zatwierdzono"
+      },
+      "reply": "Listopad jest w Reports: $84,210 z 1932 zamówień, wzrost o 12%.",
+      "done": "Gotowe",
+      "page": {
+        "title": "Sprzedaż",
+        "today": "Dziś",
+        "november": "Listopad",
+        "export": "Eksportuj",
+        "stats": [
+          ["Sprzedaż", "$2,940", "$84,210"],
+          ["Zamówienia", "67", "1,932"],
+          ["Wzrost", "+4%", "+12%"]
+        ],
+        "saved": "Zapisano w ~/Reports"
+      }
+    },
+    "computer": {
+      "tab": "Komputer",
+      "learnMore": "Więcej o Vixi Computer Use",
+      "title": "Twój komputer",
+      "prompt": "Dodaj listopad do mojego arkusza z budżetem.",
+      "status": {
+        "find": "Szukam arkusza…",
+        "type": "Piszę w Excelu…",
+        "ask": "Czekam na twoją zgodę…",
+        "save": "Zapisuję…"
+      },
+      "steps": [
+        ["Przeglądam otwarte programy…", "Znaleziono Budget.xlsx w Excelu"],
+        ["Czytam arkusz…", "Przeczytano dwa miesiące"],
+        ["Wpisuję nowy wiersz…", "Dodano listopad"],
+        ["Sprawdzam formułę…", "Sprawdzono sumę"]
+      ],
+      "approval": {
+        "kind": "Excel",
+        "title": "Zapisać zmiany?",
+        "change": "Zmiana",
+        "row": "Jeden nowy wiersz",
+        "left": "Zostało do wydania",
+        "allow": "Zapisz",
+        "done": "Zapisano"
+      },
+      "reply": "Listopad dodany. Wszystko działo się w tle, więc twoje notatki zostały na wierzchu.",
+      "done": "Gotowe",
+      "sheet": {
+        "app": "Excel",
+        "background": "W tle",
+        "saved": "Zapisano",
+        "columns": ["Miesiąc", "Budżet", "Wydano"],
+        "months": ["Lipiec", "Sierpień", "Wrzesień", "Październik", "Listopad"],
+        "left": "Zostało"
+      },
+      "notes": {
+        "title": "Notatki",
+        "you": "Ty",
+        "lines": ["Pomysły na wiosenną premierę", "Zacząć od nowej kasy i krótkiego demo"]
+      }
+    },
+    "handoff": {
+      "tab": "Przekazanie",
+      "learnMore": "Więcej o przekazywaniu czatu",
+      "title": "Przekazanie",
+      "prompt": "Claude Code osiągnął limit. Dokończ to z Codex.",
+      "status": {
+        "move": "Wprowadzam Codex w temat…",
+        "read": "Czytam zmiany…",
+        "work": "Codex pracuje…",
+        "ask": "Czekam na twoją zgodę…",
+        "open": "Otwieram pull request…"
+      },
+      "steps": [
+        ["Przekazuję rozmowę…", "Codex zna już rozmowę"],
+        ["Czytam dotychczasowe zmiany…", "Przeczytano 4 zmienione pliki"],
+        ["Kończę API…", "Ukończono API"],
+        ["Uruchamiam testy…", "Zaliczono 87 testów"]
+      ],
+      "approval": {
+        "kind": "Pull request",
+        "title": "Otworzyć?",
+        "by": "Autorzy",
+        "tests": "Testy",
+        "passed": "Zaliczone: 87",
+        "allow": "Otwórz pull request",
+        "done": "Zatwierdzono"
+      },
+      "reply": "Gotowe. Praca ruszyła od trzeciego kroku, a twoje ustalenia zostały bez zmian.",
+      "done": "Gotowe",
+      "panel": {
+        "title": "Zapisane koszyki",
+        "sub": "Jedna rozmowa, dwóch agentów",
+        "limit": "Plan wykorzystany",
+        "moved": "Codex przejął pracę",
+        "items": ["Cel", "Twoje decyzje", "4 zmienione pliki", "Co zostało"],
+        "tasks": [
+          "Zaprojektuj zapisany koszyk",
+          "Zbuduj stronę",
+          "Dokończ API",
+          "Przetestuj całość"
+        ],
+        "opened": "Otwarto pull request #251"
+      }
+    },
+    "devices": {
+      "title": "Telefon i komputer",
+      "prompt": "Uruchom testy i opublikuj 2.4, jeśli przejdą.",
+      "status": {
+        "reach": "Łączę się z twoim komputerem…",
+        "test": "Uruchamiam testy…",
+        "build": "Buduję wydanie…",
+        "ask": "Czekam na twoją zgodę…",
+        "publish": "Publikuję…"
+      },
+      "steps": [
+        ["Łączę się z twoim komputerem…", "Praca na twoim komputerze"],
+        ["Uruchamiam testy…", "Zaliczono 312 testów"],
+        ["Buduję wydanie…", "Zbudowano 2.4.0"],
+        ["Publikuję…", "Opublikowano 2.4.0"]
+      ],
+      "approval": {
+        "kind": "Wydanie",
+        "title": "Opublikować 2.4?",
+        "tests": "Testy",
+        "passed": "Zaliczone: 312",
+        "version": "Wersja",
+        "allow": "Opublikuj",
+        "done": "Zatwierdzono na twoim telefonie"
+      },
+      "reply": "Wersja 2.4.0 już jest. Wszystkie 312 testów zaliczone.",
+      "done": "Gotowe, opublikowano",
+      "log": {
+        "published": "Opublikowano"
+      },
+      "trips": {
+        "request": "Twoja prośba",
+        "ask": "Wymaga twojej zgody",
+        "approved": "Zatwierdzono",
+        "published": "Opublikowano"
+      },
+      "phone": {
+        "working": "Pracuję…",
+        "publishing": "Publikuję…",
+        "approved": "Zatwierdzono",
+        "published": "Opublikowano"
+      }
+    }
+  }
+}

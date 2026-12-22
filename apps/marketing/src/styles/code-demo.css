@@ -1,0 +1,29 @@
+/* The code demo's own motion (D2): the gliding segment thumb, the take crossfade, button press feedback. */
+.cd-thumb {
+  transition:
+    transform 420ms var(--d-ease),
+    width 420ms var(--d-ease),
+    opacity 200ms ease;
+  will-change: transform;
+}
+@keyframes cd-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.cd-in {
+  animation: cd-in 420ms var(--d-ease) 60ms both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cd-thumb {
+    transition: none;
+  }
+  .cd-in {
+    animation: none;
+  }
+}

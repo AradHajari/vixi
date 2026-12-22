@@ -19,8 +19,19 @@ export type Locale = (typeof LOCALES)[number]["code"];
 
 export const DEFAULT_LOCALE: Locale = "en";
 
-/** Pages that exist in every locale. Legal pages, the 404, and /95 stay English-only. */
-export const LOCALIZED_PATHS = ["/", "/download"] as const;
+/** Pages that exist in every locale. The rest (legal, brand, feature pages, the 404) are English-only. */
+export const LOCALIZED_PATHS = [
+  "/",
+  "/download",
+  "/pricing",
+  "/integrations",
+  "/security",
+  "/about",
+  "/use-cases",
+  "/use-cases/coding",
+  "/use-cases/pull-requests",
+  "/use-cases/devices",
+] as const;
 
 export type LocalizedPath = (typeof LOCALIZED_PATHS)[number];
 
@@ -33,6 +44,13 @@ export const localizedHref = (locale: Locale, path: LocalizedPath): string => {
   const prefix = localeInfo(locale).path;
   if (!prefix) return path;
   return path === "/" ? `/${prefix}` : `/${prefix}${path}`;
+};
+
+/** Prefixes a site link for `locale`; external links and English-only pages pass through. */
+export const localizePath = (href: string, locale: Locale): string => {
+  const [path = "", hash] = href.split("#");
+  if (!isLocalizedPath(path)) return href;
+  return localizedHref(locale, path) + (hash === undefined ? "" : `#${hash}`);
 };
 
 /** `getStaticPaths` entries for a `[...locale]` route: English at the root, the rest prefixed. */

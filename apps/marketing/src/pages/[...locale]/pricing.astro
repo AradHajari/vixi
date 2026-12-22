@@ -1,0 +1,17 @@
+---
+import { PricingPage } from "../../components/pages/pricing";
+import { messagesFor } from "../../i18n";
+import { type Locale, localeStaticPaths } from "../../i18n/locales";
+import Layout from "../../layouts/Layout.astro";
+import { faqJsonLd } from "../../lib/seo";
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const page = { locale, path: "/pricing" };
+const { meta, pages } = messagesFor(locale);
+---
+
+<Layout {...page} {...meta.pricing} jsonLd={[faqJsonLd(pages.pricing.faqs)]}>
+  <PricingPage {...page} />
+</Layout>

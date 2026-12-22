@@ -1,0 +1,686 @@
+{
+  "brand": {
+    "tagline": "Voici Vixi, une seule app pour tous vos agents IA."
+  },
+  "meta": {
+    "home": {
+      "title": "Vixi AI : une seule app pour tous vos agents IA",
+      "description": "Claude Code, Codex, OpenCode et d’autres dans une seule app, avec vos abonnements. Ils partagent mémoire, navigateur et ordinateur. Gratuit et open source."
+    },
+    "download": {
+      "title": "Télécharger Vixi",
+      "description": "Vixi pour Mac, Windows, Linux et Android, ou à installer depuis le terminal. Gratuit et open source."
+    },
+    "pricing": {
+      "title": "Tarifs : Vixi est gratuit",
+      "description": "Vixi est gratuit et open source. Vos agents utilisent les abonnements que vous payez déjà."
+    },
+    "integrations": {
+      "title": "Intégrations",
+      "description": "Les agents de code, hébergeurs de code, gestionnaires de tickets et outils qui fonctionnent avec Vixi."
+    },
+    "security": {
+      "title": "Sécurité",
+      "description": "Comment Vixi vous laisse le contrôle : modes d’autorisation, approbations, secrets protégés, et votre travail qui reste sur votre ordinateur."
+    },
+    "about": {
+      "title": "À propos de Vixi AI",
+      "description": "Vixi AI crée une app open source pour tous vos agents IA, avec une seule mémoire pour tous."
+    },
+    "useCases": {
+      "title": "Ce que vous pouvez faire avec Vixi",
+      "description": "Corrigez un bug avec deux agents à la fois, relisez des pull requests et pilotez votre ordinateur depuis votre téléphone."
+    },
+    "coding": {
+      "title": "Coder avec Claude Code et Codex",
+      "description": "Envoyez un prompt à plusieurs agents, comparez leur travail côte à côte et fusionnez le résultat que vous préférez."
+    },
+    "pullRequests": {
+      "title": "Pull requests",
+      "description": "Relisez, commentez et fusionnez vos pull requests avec vos agents à vos côtés."
+    },
+    "devices": {
+      "title": "Votre téléphone et votre ordinateur",
+      "description": "Lancez un travail sur votre ordinateur depuis votre téléphone, approuvez ce qui compte et recevez une alerte quand c’est fini."
+    },
+    "suffix": "Vixi AI",
+    "socialImageAlt": "Vixi AI : une seule app pour tous vos agents IA"
+  },
+  "common": {
+    "language": {
+      "label": "Langue",
+      "button": "Changer de langue. Langue actuelle : {language}"
+    },
+    "theme": {
+      "toDark": "Passer en mode sombre",
+      "toLight": "Passer en mode clair"
+    },
+    "skipToContent": "Aller au contenu",
+    "copy": "Copier",
+    "copied": "Copié",
+    "media": {
+      "pause": "Mettre l’animation en pause",
+      "play": "Lire l’animation"
+    }
+  },
+  "header": {
+    "home": "Accueil Vixi AI",
+    "download": "Télécharger",
+    "webApp": "Application web",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "mainNav": "Principal",
+    "mobileNav": "Mobile"
+  },
+  "nav": {
+    "features": {
+      "label": "Fonctionnalités",
+      "overview": "Tout ce que Vixi sait faire",
+      "shared": "Partagé par tous les agents",
+      "inApp": "Dans l’app",
+      "memory": {
+        "label": "Vixi Memory",
+        "line": "Dites-le à un agent. Tous s’en souviennent."
+      },
+      "chrome": {
+        "label": "Vixi for Chrome",
+        "line": "Les agents travaillent dans votre Chrome, déjà connecté."
+      },
+      "computer": {
+        "label": "Vixi Computer Use",
+        "line": "Les agents utilisent vos applications en arrière-plan."
+      },
+      "devices": {
+        "label": "Téléphone et ordinateur",
+        "line": "Pilotez votre ordinateur depuis votre téléphone."
+      },
+      "coding": {
+        "label": "Code",
+        "line": "Un prompt, plusieurs agents, le meilleur résultat gagne."
+      },
+      "pullRequests": {
+        "label": "Pull requests",
+        "line": "Relisez, commentez et fusionnez au même endroit."
+      },
+      "handoffs": {
+        "label": "Transferts",
+        "line": "Changez d’agent en pleine conversation."
+      },
+      "preview": {
+        "label": "Navigateur intégré",
+        "line": "Voyez votre app à côté de la conversation."
+      },
+      "feature": {
+        "title": "Regardez deux agents corriger le même bug",
+        "cta": "Voir la démo"
+      }
+    },
+    "integrations": {
+      "label": "Intégrations",
+      "overview": "Toutes les intégrations",
+      "agents": "Agents",
+      "code": "Hébergeurs de code",
+      "issues": "Tickets",
+      "computer": "Votre ordinateur",
+      "tools": "Outils",
+      "note": "Tous les serveurs MCP fonctionnent. Ajoutez le vôtre une fois, et tous les agents peuvent l’utiliser."
+    },
+    "security": {
+      "label": "Sécurité",
+      "overview": "Comment Vixi vous laisse le contrôle",
+      "control": "Vous gardez le contrôle",
+      "policies": "Règles",
+      "modes": {
+        "label": "Modes d’autorisation",
+        "line": "De l’accord à chaque étape à l’accès complet."
+      },
+      "approvals": {
+        "label": "Approbations",
+        "line": "Dites oui ou non depuis n’importe quel appareil."
+      },
+      "secrets": {
+        "label": "Secrets",
+        "line": "Saisissez vos clés dans un champ privé, pas dans la conversation."
+      },
+      "data": {
+        "label": "Vos données",
+        "line": "Votre travail reste sur votre ordinateur."
+      },
+      "privacy": "Confidentialité",
+      "terms": "Conditions",
+      "report": "Signaler un problème",
+      "feature": {
+        "title": "Vous décidez jusqu’où un agent peut aller",
+        "cta": "Voir les quatre modes"
+      }
+    },
+    "pricing": {
+      "label": "Tarifs"
+    },
+    "download": {
+      "label": "Télécharger",
+      "overview": "Tous les téléchargements",
+      "group": "Obtenir Vixi",
+      "desktop": {
+        "label": "Mac, Windows, Linux",
+        "line": "L’app de bureau, avec tout inclus."
+      },
+      "android": {
+        "label": "Android",
+        "line": "Lancez, suivez et approuvez depuis votre téléphone."
+      },
+      "web": {
+        "label": "Application web",
+        "line": "Ouvrez votre Vixi dans tout navigateur récent."
+      },
+      "cli": {
+        "label": "Terminal",
+        "line": "Une commande, pour serveurs et ordinateurs portables."
+      }
+    },
+    "docs": {
+      "label": "Docs",
+      "overview": "Toute la documentation",
+      "group": "Découvrir Vixi",
+      "install": {
+        "label": "Installation",
+        "line": "Installez Vixi et votre premier agent."
+      },
+      "agents": {
+        "label": "Agents",
+        "line": "Connectez Claude Code, Codex et les autres."
+      },
+      "remote": {
+        "label": "Accès à distance",
+        "line": "Accédez à votre ordinateur de partout."
+      },
+      "permissions": {
+        "label": "Modes d’autorisation",
+        "line": "Ce que chaque mode demande, et quand."
+      },
+      "memory": {
+        "label": "Mémoire",
+        "line": "Comment elle apprend, et comment la modifier."
+      },
+      "github": {
+        "label": "GitHub",
+        "line": "Lisez le code source."
+      },
+      "feature": {
+        "title": "Votre premier agent, lancé en quelques minutes",
+        "cta": "Commencer ici"
+      }
+    }
+  },
+  "footer": {
+    "blurb": "Vixi est une seule app pour tous vos agents IA. Ils tournent sur votre ordinateur avec les abonnements que vous avez déjà, et partagent une même mémoire.",
+    "credit": "Vixi est un projet open source indépendant, basé sur <link>T3 Code</link> (MIT).",
+    "product": "Produit",
+    "shared": "Outils partagés",
+    "useCases": "Cas d’usage",
+    "docs": "Documentation",
+    "company": "Entreprise",
+    "help": "Aide",
+    "features": "Fonctionnalités",
+    "integrations": "Intégrations",
+    "pricing": "Tarifs",
+    "download": "Télécharger",
+    "webApp": "Application web",
+    "coding": "Code",
+    "pullRequests": "Pull requests",
+    "devices": "Téléphone et ordinateur",
+    "allUseCases": "Tous les cas d’usage",
+    "gettingStarted": "Premiers pas",
+    "remoteAccess": "Accès à distance",
+    "permissionModes": "Modes d’autorisation",
+    "allDocs": "Toute la documentation",
+    "about": "À propos",
+    "security": "Sécurité",
+    "brand": "Marque et presse",
+    "support": "Support",
+    "questions": "Questions",
+    "privacy": "Confidentialité",
+    "terms": "Conditions",
+    "copyright": "© {year} Vixi AI. Licence MIT.",
+    "free": "Gratuit et open source"
+  },
+  "marketing": {
+    "learnMore": "En savoir plus",
+    "listSeparator": ", ",
+    "apps": {
+      "acp": "Tout agent ACP",
+      "mcp": "Serveurs MCP",
+      "browser": "Navigateur intégré",
+      "terminal": "Terminal",
+      "computer": "Apps de bureau",
+      "files": "Fichiers",
+      "phone": "Android",
+      "simulator": "Simulateurs"
+    }
+  },
+  "brandMark": {
+    "mascot": {
+      "wave": "Vixi fait coucou",
+      "hello2": "Vixi dit bonjour",
+      "code": "Vixi code sur un ordinateur portable",
+      "devices": "Vixi relié à un téléphone, un ordinateur portable et une montre",
+      "memory": "Vixi pense à vos choses préférées",
+      "branch": "Vixi tient une branche de code",
+      "shield": "Vixi avec un bouclier de sécurité",
+      "read": "Vixi lit un livre",
+      "heart": "Vixi serre un grand cœur",
+      "peek": "Vixi jette un œil par-dessus le bord",
+      "celebrate": "Vixi fait la fête",
+      "sleep": "Vixi endormi sous la lune",
+      "idea": "Vixi a une idée lumineuse"
+    }
+  },
+  "downloadButton": {
+    "default": "Télécharger",
+    "mac": "Télécharger pour Mac",
+    "windows": "Télécharger pour Windows",
+    "linux": "Télécharger pour Linux",
+    "android": "Télécharger pour Android",
+    "ios": "Commencer"
+  },
+  "landing": {
+    "hero": {
+      "lead": "Utilisez Claude Code, Codex, OpenCode et d’autres avec les abonnements que vous avez déjà. Ils partagent une mémoire, votre navigateur et votre ordinateur.",
+      "seeItWork": "Voir Vixi à l’œuvre",
+      "availability": "Gratuit · Open source · Mac · Windows · Linux · Android · Web"
+    },
+    "gallery": {
+      "previous": "Précédent",
+      "next": "Suivant"
+    },
+    "everyday": {
+      "title": "Ce que fait Vixi.",
+      "lead": "Vos agents travaillent ensemble, au même endroit.",
+      "galleryLabel": "Ce que fait Vixi",
+      "items": {
+        "code": {
+          "name": "Code",
+          "line": "Deux agents s’attaquent au même bug. Vous gardez la meilleure correction.",
+          "done": "Pull request ouverte"
+        },
+        "memory": {
+          "name": "Mémoire",
+          "line": "Chaque agent sait ce que vous avez dit au précédent.",
+          "done": "Utilisé par tous vos agents"
+        },
+        "chrome": {
+          "name": "Votre Chrome",
+          "line": "Travaille dans vos onglets, là où vous êtes déjà connecté.",
+          "done": "Rapport enregistré"
+        },
+        "computer": {
+          "name": "Votre ordinateur",
+          "line": "Utilise vos applications en arrière-plan pendant que vous travaillez.",
+          "done": "12 fichiers exportés"
+        },
+        "phone": {
+          "name": "Du téléphone à l’ordinateur",
+          "line": "Lancez un travail sur votre ordinateur depuis votre téléphone.",
+          "done": "Tests réussis, prêt à fusionner"
+        },
+        "handoff": {
+          "name": "Transferts",
+          "line": "Limite de Claude atteinte ? Continuez avec Codex dans la même conversation.",
+          "done": "Codex a pris le relais"
+        },
+        "schedule": {
+          "name": "Tâches planifiées",
+          "line": "Lance un prompt chaque matin, ou à l’appel d’un webhook.",
+          "done": "Prochaine exécution demain à 8 h"
+        },
+        "preview": {
+          "name": "Navigateur intégré",
+          "line": "Montrez ce qui cloche. L’agent le corrige.",
+          "done": "Bouton corrigé"
+        }
+      },
+      "res": {
+        "code": {
+          "claudeTests": "12 tests sur 12",
+          "codexTests": "11 tests sur 12",
+          "best": "Meilleur",
+          "pr": "Corriger le double débit au paiement"
+        },
+        "memory": {
+          "told": "Vous avez dit à Claude Code",
+          "fact": "Utilise toujours pnpm dans ce dépôt.",
+          "f1": "Codex s’en est servi",
+          "f2": "OpenCode s’en est servi"
+        },
+        "chrome": {
+          "tab": "Tableau des ventes",
+          "step1": "Mois dernier affiché",
+          "step2": "Rapport téléchargé"
+        },
+        "computer": {
+          "app": "Éditeur photo",
+          "progress": "Export : 12 sur 12",
+          "you": "Vous continuez dans votre propre fenêtre"
+        },
+        "phone": {
+          "ask": "Lance les tests sur mon Mac.",
+          "machine": "Mac du studio",
+          "result": "148 tests réussis"
+        },
+        "handoff": {
+          "limit": "Claude Code a atteint sa limite",
+          "sent": "Conversation transférée"
+        },
+        "schedule": {
+          "title": "Vérifier les nouveaux tickets",
+          "when": "Du lundi au vendredi à 8 h",
+          "last": "Aujourd’hui : 4 étiquetés, 1 corrigé"
+        },
+        "preview": {
+          "button": "Payer",
+          "note": "Trop près du bord"
+        }
+      }
+    },
+    "capabilities": {
+      "title": "Tout ce que Vixi sait faire.",
+      "lead": "Une seule app pour tout faire, du premier prompt à la pull request fusionnée.",
+      "docs": "Lire la doc",
+      "install": "Commencer",
+      "items": {
+        "agents": {
+          "name": "Vos agents",
+          "line": "Claude Code, Codex, OpenCode, Antigravity et d’autres."
+        },
+        "memory": {
+          "name": "Mémoire partagée",
+          "line": "Une mémoire pour tous les agents, sur votre ordinateur."
+        },
+        "chrome": {
+          "name": "Votre Chrome",
+          "line": "Les agents utilisent les onglets où vous êtes connecté."
+        },
+        "computer": {
+          "name": "Votre ordinateur",
+          "line": "Les agents cliquent et écrivent pour vous dans vos applications."
+        },
+        "worktrees": {
+          "name": "Travail en parallèle",
+          "line": "Chaque tâche a sa propre copie du code."
+        },
+        "diffs": {
+          "name": "Diffs",
+          "line": "Lisez chaque modification avant de la garder."
+        },
+        "pullRequests": {
+          "name": "Pull requests",
+          "line": "Relisez, commentez, corrigez ce qui échoue et fusionnez."
+        },
+        "issues": {
+          "name": "Tickets",
+          "line": "GitHub, GitLab, Linear, Jira et d’autres."
+        },
+        "handoffs": {
+          "name": "Transferts",
+          "line": "Changez d’agent et gardez la conversation."
+        },
+        "subagents": {
+          "name": "Sous-agents",
+          "line": "Un agent répartit un gros travail entre plusieurs autres."
+        },
+        "browser": {
+          "name": "Navigateur intégré",
+          "line": "Affichez votre app et montrez ce qu’il faut changer."
+        },
+        "devices": {
+          "name": "Simulateurs",
+          "line": "Regardez et pilotez des simulateurs iPhone et Android."
+        },
+        "remote": {
+          "name": "Accès à distance",
+          "line": "Accédez à votre ordinateur depuis votre téléphone ou le web."
+        },
+        "schedule": {
+          "name": "Tâches planifiées",
+          "line": "Lancez des prompts à heure fixe ou depuis un webhook."
+        },
+        "voice": {
+          "name": "Dictée vocale",
+          "line": "Dites le prompt au lieu de le taper."
+        },
+        "tools": {
+          "name": "Outils",
+          "line": "Ajoutez un serveur MCP une fois, pour tous les agents."
+        }
+      }
+    },
+    "together": {
+      "title": "Loin de votre bureau ? Pas Vixi.",
+      "lead": "Vos agents continuent de travailler sur votre ordinateur. Vous les guidez depuis votre téléphone.",
+      "whereItRuns": "Utilisez-le partout.",
+      "whereLabel": "Où fonctionne Vixi",
+      "platforms": {
+        "desktop": "Mac, Windows et Linux",
+        "android": "Android",
+        "web": "Web",
+        "terminal": "Terminal et serveurs"
+      },
+      "iphone": "Sur iPhone, utilisez l’app web.",
+      "yourAgents": "Fonctionne avec vos agents.",
+      "agentsLabel": "Quelques-uns des agents et outils qui fonctionnent avec Vixi",
+      "download": "Télécharger",
+      "allIntegrations": "Toutes les intégrations"
+    },
+    "demos": {
+      "title": "Regardez Vixi travailler."
+    },
+    "developers": {
+      "label": "Pour les développeurs",
+      "title": "Deux agents. Un bug.\nQue le meilleur gagne.",
+      "lead": "Envoyez un même prompt à Claude Code et à Codex. Chacun travaille dans sa propre copie de votre code, et vous comparez les résultats.",
+      "points": [
+        "Utilisez les abonnements que vous avez déjà.",
+        "Chaque tâche dans son propre worktree.",
+        "Comparez, puis fusionnez."
+      ]
+    },
+    "openSource": {
+      "title": "Open source.\nSur votre machine.",
+      "lead": "Installez Vixi en une commande, sur votre ordinateur portable ou sur un serveur.",
+      "command": "Mac et Linux",
+      "windows": "Windows (PowerShell)",
+      "copy": "Copier la commande",
+      "licence": "Vixi est open source sous licence MIT, et basé sur T3 Code.",
+      "github": "Voir sur GitHub",
+      "docs": "Guide d’installation",
+      "download": "Tous les téléchargements"
+    },
+    "memory": {
+      "title": "Dites-le à un agent. Tous s’en souviennent.",
+      "lead": "Claude Code, Codex et les autres partagent une même mémoire, gardée sur votre ordinateur.",
+      "now": {
+        "label": "Lundi · Claude Code",
+        "you": "Ici, utilise pnpm, jamais npm.",
+        "agent": "Compris. Je m’en souviendrai.",
+        "saved": "Enregistré dans la mémoire"
+      },
+      "later": {
+        "label": "Jeudi · Codex",
+        "you": "Ajoute un sélecteur de date à la page de paiement.",
+        "agent": "C’est fait. Je l’ai ajouté avec pnpm.",
+        "used": "Mémoire utilisée"
+      },
+      "panel": {
+        "title": "Ce que vos agents retiennent",
+        "items": [
+          "Utilise pnpm, jamais npm",
+          "Préfère les petites pull requests",
+          "Publie le jeudi"
+        ],
+        "edit": "Modifier",
+        "delete": "Supprimer",
+        "note": "Voyez, modifiez ou supprimez tout, à tout moment."
+      }
+    },
+    "security": {
+      "title": "Vous décidez de ce qui s’exécute.",
+      "lead": "Choisissez ce que chaque agent peut faire seul, et changez d’avis à tout moment.",
+      "button": "Sécurité",
+      "pillars": {
+        "approval": "Demande d’abord votre accord, quand vous le voulez.",
+        "secrets": "Les clés restent hors de la conversation.",
+        "local": "Votre travail reste sur votre ordinateur.",
+        "modes": "Quatre modes d’autorisation."
+      },
+      "sheet": {
+        "title": "Exécuter une commande ?",
+        "waiting": "Claude Code vous attend",
+        "sent": "Approuvé. C’est en cours.",
+        "notSent": "Non exécuté",
+        "deny": "Refuser",
+        "approve": "Approuver",
+        "done": "Approuvé",
+        "earlier": [
+          ["Modifier 2 fichiers", "done"],
+          ["Exécuter les tests", "done"],
+          ["Supprimer l’ancienne table", "denied"]
+        ]
+      },
+      "secret": {
+        "title": "Codex a besoin de votre clé de déploiement",
+        "field": "Clé de déploiement",
+        "save": "Enregistrer en sécurité",
+        "note": "La valeur n’apparaît jamais dans la conversation."
+      },
+      "local": {
+        "rows": [
+          ["Votre code", "Sur votre ordinateur"],
+          ["Vos conversations", "Sur votre ordinateur"],
+          ["Votre mémoire", "Sur votre ordinateur"],
+          ["Vos abonnements", "Vos propres comptes"]
+        ],
+        "note": "Les agents envoient ce qu’ils lisent au modèle que vous choisissez, comme d’habitude."
+      }
+    },
+    "plans": {
+      "label": "Vos abonnements",
+      "eyebrow": "Venez avec vos agents",
+      "title": "Utilisez les abonnements que vous payez déjà.",
+      "lead": "Vixi fait tourner les vrais Claude Code, Codex et OpenCode sur votre ordinateur, connectés à vos comptes. Rien de plus à acheter.",
+      "pillars": [
+        {
+          "title": "Les vrais agents",
+          "body": "Pas des copies. Vos réglages, skills et outils continuent de fonctionner."
+        },
+        {
+          "title": "Vos propres comptes",
+          "body": "Ajoutez-en plusieurs, et voyez ce qui reste sur chaque abonnement."
+        },
+        {
+          "title": "Changez à tout moment",
+          "body": "Passez une conversation à un autre agent sans repartir de zéro."
+        },
+        {
+          "title": "Tout agent ACP",
+          "body": "S’il parle l’Agent Client Protocol, vous pouvez l’ajouter."
+        }
+      ],
+      "cta": "Tous les agents",
+      "cta2": "Comment les connecter",
+      "card": {
+        "title": "Vos agents",
+        "left": "{percent} % restants",
+        "resets": "renouvelé dans {hours} h",
+        "note": "Les limites viennent de vos propres abonnements."
+      }
+    },
+    "useCases": {
+      "label": "Cas d’usage",
+      "title": "Choisissez par où commencer.",
+      "all": "Tous les cas d’usage",
+      "items": {
+        "coding": "Code",
+        "pullRequests": "Pull requests",
+        "memory": "Mémoire",
+        "chrome": "Votre Chrome",
+        "computer": "Votre ordinateur",
+        "devices": "Téléphone et ordinateur",
+        "handoffs": "Transferts",
+        "issues": "Tickets",
+        "schedule": "Tâches planifiées",
+        "tools": "Vos propres outils"
+      }
+    },
+    "pricingFaq": {
+      "pricingLabel": "Tarifs",
+      "title": "Vixi est gratuit.",
+      "lead": "L’app est gratuite et open source. Vous ne payez que les agents que vous utilisez déjà.",
+      "seePricing": "Voir les tarifs",
+      "questionsLabel": "Questions",
+      "questionsTitle": "Questions.",
+      "faqs": [
+        {
+          "q": "Qu’est-ce que Vixi ?",
+          "a": "Une app qui fait tourner vos agents de code, comme Claude Code et Codex, côte à côte. Ils partagent une mémoire, votre Chrome et votre ordinateur. <link>Voir ce que Vixi sait faire</link>",
+          "href": "/#capabilities"
+        },
+        {
+          "q": "Faut-il un compte ?",
+          "a": "Non. Téléchargez l’app, connectez un agent que vous utilisez déjà et commencez. Un compte ne sert qu’à accéder à votre ordinateur depuis d’autres appareils avec Vixi Connect. <link>Accès à distance</link>",
+          "href": "/docs/remote-access"
+        },
+        {
+          "q": "Combien ça coûte ?",
+          "a": "Vixi est gratuit. Vos agents utilisent vos propres abonnements, et leurs éditeurs vous facturent comme aujourd’hui. <link>Tarifs</link>",
+          "href": "/pricing"
+        },
+        {
+          "q": "Où va mon code ?",
+          "a": "Il reste sur votre ordinateur. L’agent que vous choisissez envoie ce qu’il lit à son propre modèle, exactement comme sans Vixi. <link>Sécurité</link>",
+          "href": "/security"
+        },
+        {
+          "q": "Puis-je l’utiliser sur mon téléphone ?",
+          "a": "Oui. Il y a une app Android, et l’app web fonctionne dans le navigateur de tous les téléphones, iPhone compris. Vos agents tournent sur votre ordinateur, et vous les guidez. <link>Télécharger</link>",
+          "href": "/download"
+        }
+      ]
+    },
+    "finalCta": {
+      "title": "Dites bonjour à Vixi.",
+      "docs": "Lire la doc",
+      "videoLabel": "Vixi fait coucou"
+    }
+  },
+  "controls": {
+    "modes": {
+      "label": "Mode d’autorisation",
+      "examplesLabel": "Ce que l’agent demande dans ce mode",
+      "supervised": {
+        "label": "Supervisé",
+        "text": "Demande avant d’exécuter une commande ou de modifier un fichier."
+      },
+      "edits": {
+        "label": "Modifications",
+        "text": "Modifie les fichiers sans demander, mais pose la question avant chaque commande."
+      },
+      "auto": {
+        "label": "Auto",
+        "text": "L’agent vérifie lui-même : il approuve les tâches courantes et vous demande pour les étapes risquées."
+      },
+      "full": {
+        "label": "Accès complet",
+        "text": "Travaille sans rien demander. Idéal pour les projets de confiance."
+      },
+      "examples": [
+        "Lire votre projet",
+        "Modifier un fichier",
+        "Exécuter les tests",
+        "Supprimer un dossier"
+      ],
+      "asks": "Demande",
+      "does": "Le fait",
+      "note": "Les nouvelles conversations démarrent en Accès complet. Vous pouvez changer ce choix par défaut."
+    }
+  }
+}
