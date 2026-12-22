@@ -18,6 +18,7 @@ import type {
   EntityPosition,
   GraphLink,
   GraphSnapshot,
+  GraphSnapshotOptions,
   MemoryActivityEntry,
 } from "../core/graph.ts";
 import type { LlmAdapter } from "../core/llm.ts";
@@ -138,7 +139,7 @@ export class MemoryService extends Context.Service<
     ) => Result<RecallResult & { readonly dryRun: true; readonly chain: ScopeChain }>;
     readonly primer: (context: ScopeContext) => Result<Primer>;
     readonly stats: Result<MemoryStats>;
-    readonly graph: () => Result<GraphSnapshot>;
+    readonly graph: (options?: GraphSnapshotOptions) => Result<GraphSnapshot>;
     readonly activity: (
       limit: number,
       beforeHlc?: string,
@@ -402,7 +403,7 @@ export const make = Effect.fn("MemoryService.make")(function* (options: MemorySe
     stats: Effect.suspend(() => read(() => store.stats())).pipe(
       Effect.withSpan("MemoryService.stats"),
     ),
-    graph: Effect.fn("MemoryService.graph")(() => read(() => store.graph())),
+    graph: Effect.fn("MemoryService.graph")((options) => read(() => store.graph(options))),
     activity: Effect.fn("MemoryService.activity")((limit, beforeHlc) =>
       read(() => store.activity(limit, beforeHlc)),
     ),

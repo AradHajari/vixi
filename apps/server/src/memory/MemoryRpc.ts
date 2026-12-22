@@ -3,6 +3,7 @@ import {
   WS_METHODS,
   type MemoryActivityInput,
   type MemoryConnectInput,
+  type MemoryOpType,
   type MemoryPlaceEntitiesInput,
   type MemoryScopeInput,
   type MemoryUndoCaptureInput,
@@ -10,7 +11,7 @@ import {
   type ThreadId,
 } from "@t3tools/contracts";
 import * as MemoryService from "@vixi/memory/effect";
-import { scopeChain, type MemoryView, type ScopeContext } from "@vixi/memory";
+import { scopeChain, type MemoryView, type OpType, type ScopeContext } from "@vixi/memory";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";
@@ -24,6 +25,22 @@ const ACTIVITY_LIMIT = 500;
 
 const toMemoryError = (error: MemoryService.MemoryServiceError) =>
   new MemoryError({ reason: error.reason, detail: error.detail });
+
+/** Clients reject an op type outside `MemoryOpType`, so newer ops travel as their nearest older one. */
+const toWireOpType = (type: OpType): typeof MemoryOpType.Type => {
+  switch (type) {
+    case "use":
+    case "feedback":
+    case "scope.wake":
+      return "reinforce";
+    case "memory.compress":
+      return "memory.supersede";
+    case "scope.hibernate":
+      return "memory.retract";
+    default:
+      return type;
+  }
+};
 
 /** Thread and project ids to the folder whose repository scopes memory. */
 export const resolveScopeContext = Effect.fn("MemoryRpc.resolveScopeContext")(function* (input: {
@@ -69,7 +86,13 @@ export const makeHandlers = Effect.gen(function* () {
         Effect.map(([result, totals]) => ({ ...result, stats: totals })),
       ),
     [WS_METHODS.memoryGet]: (input: { readonly id: string }) =>
-      memory.get(input.id).pipe(Effect.mapError(toMemoryError)),
+      memory.get(input.id).pipe(
+        Effect.map((detail) => ({
+          ...detail,
+          activity: detail.activity.map((entry) => ({ ...entry, type: toWireOpType(entry.type) })),
+        })),
+        Effect.mapError(toMemoryError),
+      ),
     [WS_METHODS.memoryPrimer]: Effect.fn("MemoryRpc.primer")(function* (input: MemoryScopeInput) {
       const context = yield* scope(input);
       const primer = yield* memory.primer(context);

@@ -43,7 +43,22 @@ export function createVixiMemoryClient(input: {
         }
         throw error;
       }),
-    graph: () => run(memoryEnvironment.graph, {}),
+    // The wire snapshot does not carry the v3 fields yet.
+    graph: () =>
+      run(memoryEnvironment.graph, {}).then((graph) => ({
+        ...graph,
+        entities: graph.entities.map((entity) => ({ createdAt: 0, ...entity })),
+        memories: graph.memories.map((memory) => ({
+          retractedAt: null,
+          compressedInto: null,
+          disputed: false,
+          expiresAt: null,
+          reviewAt: null,
+          gen: 0,
+          truth: 1,
+          ...memory,
+        })),
+      })),
     // The wire omits `included` (a subset of `candidates`) to halve the payload.
     explain: (query) =>
       run(memoryEnvironment.explain, { ...scope, ...query }).then((result) => ({

@@ -14,7 +14,7 @@ import {
   retrievability,
 } from "./plasticity.ts";
 import type { EntityPosition } from "./graph.ts";
-import { DOMAINS, SEED_SLOTS, SELF_ENTITY_ID } from "./schema.ts";
+import { SEED_SLOTS, SELF_ENTITY_ID } from "./schema.ts";
 import { num, str, type StorageAdapter } from "./storage.ts";
 
 export const MEMORY_KINDS = [
@@ -77,7 +77,13 @@ export interface MemoryAssertPayload {
   /** Explicit correction: closes this memory whatever its slot. */
   readonly supersedes?: string | undefined;
   readonly episode?: EpisodeInput | undefined;
+  /** Epoch ms. */
+  readonly expiresAt?: number | undefined;
+  readonly reviewAt?: number | undefined;
 }
+
+export const FEEDBACK_VERDICTS = ["confirm", "dismiss", "override"] as const;
+export type FeedbackVerdict = (typeof FEEDBACK_VERDICTS)[number];
 
 export type OpPayload =
   | { readonly type: "entity.upsert"; readonly payload: EntityUpsertPayload }
@@ -94,7 +100,16 @@ export type OpPayload =
         readonly episode?: EpisodeInput | undefined;
       };
     }
-  | { readonly type: "pin"; readonly payload: { readonly id: string; readonly pinned: boolean } }
+  | {
+      readonly type: "pin";
+      readonly payload: {
+        readonly id: string;
+        readonly pinned: boolean;
+        /** Epoch ms. Expiry unpins the memory; it never archives it. */
+        readonly expiresAt?: number | undefined;
+        readonly reviewAt?: number | undefined;
+      };
+    }
   | { readonly type: "decay"; readonly payload: { readonly id: string; readonly factor: number } }
   | { readonly type: "merge"; readonly payload: { readonly from: string; readonly into: string } }
   | {
@@ -121,7 +136,27 @@ export type OpPayload =
       readonly type: "entity.place";
       readonly payload: { readonly positions: ReadonlyArray<EntityPosition> };
     }
-  | { readonly type: "forget"; readonly payload: { readonly id: string } };
+  | { readonly type: "forget"; readonly payload: { readonly id: string } }
+  /** One per recall: everything it surfaced. Moves `last_at`, never the evidence clock. */
+  | { readonly type: "use"; readonly payload: { readonly ids: ReadonlyArray<string> } }
+  | {
+      readonly type: "feedback";
+      readonly payload: {
+        readonly id: string;
+        readonly verdict: FeedbackVerdict;
+        readonly by: "user" | "agent";
+      };
+    }
+  /** Folds `ids` into the insight `into`; each original stays individually restorable. */
+  | {
+      readonly type: "memory.compress";
+      readonly payload: { readonly ids: ReadonlyArray<string>; readonly into: string };
+    }
+  | {
+      readonly type: "scope.hibernate";
+      readonly payload: { readonly scope: string; readonly capsule: string };
+    }
+  | { readonly type: "scope.wake"; readonly payload: { readonly scope: string } };
 
 export type OpType = OpPayload["type"];
 
@@ -141,17 +176,13 @@ export const normName = (name: string): string =>
     .trim();
 
 export const seedStatic = (db: StorageAdapter) => {
-  const domain = db.prepare(
-    "INSERT OR IGNORE INTO domain (id, name, angle, color_token) VALUES (?, ?, ?, ?)",
-  );
-  for (const entry of DOMAINS) domain.run(entry.id, entry.name, entry.angle, entry.colorToken);
   const slot = db.prepare(
     "INSERT OR IGNORE INTO slot_registry (key, cardinality, spread, examples) VALUES (?, 'one', 0.8, ?)",
   );
   for (const entry of SEED_SLOTS) slot.run(entry.key, JSON.stringify(entry.examples));
   db.prepare(
-    `INSERT OR IGNORE INTO entity (id, name, norm_name, aliases, etype, domain_id, scope, importance, created_hlc, updated_hlc)
-     VALUES (?, 'Me', 'me', '["user","my","myself"]', 'person', 'identity', 'personal', 1.0, '', '')`,
+    `INSERT OR IGNORE INTO entity (id, name, norm_name, aliases, etype, scope, importance, created_hlc, updated_hlc)
+     VALUES (?, 'Me', 'me', '["user","my","myself"]', 'person', 'personal', 1.0, '', '')`,
   ).run(SELF_ENTITY_ID);
 };
 
@@ -512,6 +543,13 @@ export const applyOp = (db: StorageAdapter, op: Op) => {
       return;
     case "forget":
       return applyForget(db, op.payload.id);
+    // Accepted and logged but not folded yet, so a refold picks up any written meanwhile.
+    case "use":
+    case "feedback":
+    case "memory.compress":
+    case "scope.hibernate":
+    case "scope.wake":
+      return;
   }
 };
 

@@ -101,7 +101,7 @@ export function createHttpClient(options: HttpClientOptions): MemoryClient {
   return {
     list: (input) => call("list", [input]),
     get: (id) => call("get", [id]),
-    graph: () => call("graph", []),
+    graph: (options) => call("graph", options === undefined ? [] : [options]),
     explain: (input) => call("explain", [input]),
     primer: () => call("primer", []),
     activity: (limit) => call("activity", [limit]),

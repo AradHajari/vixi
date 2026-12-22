@@ -22,7 +22,17 @@ const entity = (
   x: number | null,
   y: number | null,
 ) =>
-  ({ id, name: id, etype: "thing", domainId, parentId: null, x, y, mass: 1 }) satisfies GraphEntity;
+  ({
+    id,
+    name: id,
+    etype: "thing",
+    domainId,
+    parentId: null,
+    x,
+    y,
+    mass: 1,
+    createdAt: 0,
+  }) satisfies GraphEntity;
 
 const memory = (id: string, entityIds: ReadonlyArray<string>, weight = 0.5) =>
   ({
@@ -36,6 +46,13 @@ const memory = (id: string, entityIds: ReadonlyArray<string>, weight = 0.5) =>
     pinned: false,
     validFrom: 0,
     validTo: null,
+    retractedAt: null,
+    compressedInto: null,
+    disputed: false,
+    expiresAt: null,
+    reviewAt: null,
+    gen: 0,
+    truth: 1,
     entityIds,
   }) satisfies GraphMemory;
 

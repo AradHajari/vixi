@@ -40,7 +40,7 @@ describe("graph snapshot", () => {
 
     const graph = store.graph();
     expect(graph.revision).toBe(store.opCount());
-    expect(graph.domains).toHaveLength(6);
+    expect(graph.domains).toEqual([]);
     const vercel = graph.entities.find((entity) => entity.name === "Vercel")!;
     expect(vercel.x).toBeNull();
     const mentioning = graph.memories.filter(
@@ -227,12 +227,16 @@ describe("convergence", () => {
 });
 
 describe("schema migration", () => {
-  it("opens a v1 file, adds the link predicate column and keeps existing rows", () => {
+  it("opens a v1 file, adds the missing columns and keeps existing rows", () => {
     const dir = tempDir("migrate");
     try {
       const path = NodePath.join(dir, "memory.db");
-      const v1 = SCHEMA_SQL.replace("  w_cache REAL,\n  predicate TEXT\n", "  w_cache REAL\n");
-      expect(v1).not.toBe(SCHEMA_SQL);
+      const v1 = SCHEMA_SQL.replace(
+        "  w_cache REAL,\n  predicate TEXT\n",
+        "  w_cache REAL\n",
+      ).replace(/emb_model TEXT,\n  confirmed_at[^)]*compressed_into TEXT\n/, "emb_model TEXT\n");
+      expect(v1).not.toContain("  predicate TEXT\n");
+      expect(v1).not.toContain("compressed_into");
       const raw = openNodeSqlite(path);
       raw.exec(v1);
       raw.exec("INSERT INTO kv_meta (key, value) VALUES ('schema_version', '1')");
@@ -245,9 +249,13 @@ describe("schema migration", () => {
       const store = memoryStore("deviceaa", clock, path);
       const columns = store.db.prepare("PRAGMA table_info(link)").all();
       expect(columns.map((column) => column.name)).toContain("predicate");
+      const kept = store.remember({ statement: "Lunch is at noon", origin: "user" }, {}).memory.id;
+      expect(store.graph().memories).toMatchObject([
+        { id: kept, disputed: false, gen: 0, compressedInto: null, expiresAt: null },
+      ]);
       expect(
         store.db.prepare("SELECT value FROM kv_meta WHERE key = 'schema_version'").get()?.value,
-      ).toBe("2");
+      ).toBe("3");
       expect(store.graph().links).toEqual([
         { id: "old", from: "a", to: "b", type: "ASSOC", predicate: null, weight: 0.1 },
       ]);

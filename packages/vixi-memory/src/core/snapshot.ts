@@ -1,14 +1,14 @@
 /** Read models for the map and the Activity view. Pure reads over the materialized tables. */
 import type {
-  GraphDomain,
   GraphEntity,
   GraphLink,
   GraphMemory,
   GraphSnapshot,
+  GraphSnapshotOptions,
   MemoryActivityEntry,
 } from "./graph.ts";
 import { hlcWall } from "./hlc.ts";
-import { rowToOp, type MemoryKind, type Op } from "./ops.ts";
+import { rowToOp, type FeedbackVerdict, type MemoryKind, type Op } from "./ops.ts";
 import { QUALITY } from "./plasticity.ts";
 import type { DomainId } from "./schema.ts";
 import { num, str, type SqlRow, type StorageAdapter } from "./storage.ts";
@@ -30,17 +30,12 @@ export const loadLink = (db: StorageAdapter, id: string): GraphLink | undefined 
   return row === undefined ? undefined : toLink(row);
 };
 
-export const graphSnapshot = (db: StorageAdapter, now: number, revision: number): GraphSnapshot => {
-  const domains: Array<GraphDomain> = db
-    .prepare("SELECT id, name, angle, color_token FROM domain ORDER BY angle, id")
-    .all()
-    .map((row) => ({
-      id: String(row.id) as DomainId,
-      name: String(row.name),
-      angle: num(row.angle) ?? 0,
-      colorToken: String(row.color_token),
-    }));
-
+export const graphSnapshot = (
+  db: StorageAdapter,
+  now: number,
+  revision: number,
+  options: GraphSnapshotOptions = {},
+): GraphSnapshot => {
   const entityIds = new Map<string, Array<string>>();
   for (const row of db
     .prepare(
@@ -57,8 +52,9 @@ export const graphSnapshot = (db: StorageAdapter, now: number, revision: number)
   const mass = new Map<string, number>();
   const memories: Array<GraphMemory> = db
     .prepare(
-      `SELECT id, kind, text, state, scope, pinned, origin, importance, stab, last_at, valid_from, valid_to
-       FROM memory ORDER BY id`,
+      `SELECT id, kind, text, state, scope, pinned, origin, importance, stab, last_at, valid_from, valid_to,
+         retracted_hlc, compressed_into, disputed, expires_at, review_at, gen
+       FROM memory ${options.history === false ? "WHERE state = 'active'" : ""} ORDER BY id`,
     )
     .all()
     .map((row) => {
@@ -66,6 +62,7 @@ export const graphSnapshot = (db: StorageAdapter, now: number, revision: number)
       const { weight, tier, pinned, lastAt } = memoryWeight(row, now);
       const state = String(row.state) as MemoryState;
       const ids = entityIds.get(id) ?? [];
+      const retractedHlc = str(row.retracted_hlc);
       if (state === "active") {
         for (const entityId of ids) mass.set(entityId, (mass.get(entityId) ?? 0) + weight);
       }
@@ -80,13 +77,20 @@ export const graphSnapshot = (db: StorageAdapter, now: number, revision: number)
         pinned,
         validFrom: num(row.valid_from) ?? lastAt,
         validTo: num(row.valid_to),
+        retractedAt: retractedHlc === null ? null : hlcWall(retractedHlc),
+        compressedInto: str(row.compressed_into),
+        disputed: num(row.disputed) === 1,
+        expiresAt: num(row.expires_at),
+        reviewAt: num(row.review_at),
+        gen: num(row.gen) ?? 0,
+        truth: 1,
         entityIds: ids,
       };
     });
 
   const entities: Array<GraphEntity> = db
     .prepare(
-      "SELECT id, name, etype, domain_id, parent_id, pos_x, pos_y FROM entity WHERE state = 'active' ORDER BY id",
+      "SELECT id, name, etype, domain_id, parent_id, pos_x, pos_y, created_hlc FROM entity WHERE state = 'active' ORDER BY id",
     )
     .all()
     .map((row) => ({
@@ -98,10 +102,11 @@ export const graphSnapshot = (db: StorageAdapter, now: number, revision: number)
       x: num(row.pos_x),
       y: num(row.pos_y),
       mass: mass.get(String(row.id)) ?? 0,
+      createdAt: hlcWall(str(row.created_hlc) ?? ""),
     }));
 
   const links = db.prepare(`SELECT ${LINK_COLUMNS} FROM link ORDER BY id`).all().map(toLink);
-  return { revision, domains, entities, links, memories };
+  return { revision, domains: [], entities, links, memories };
 };
 
 const clip = (text: string, max = 60) =>
@@ -120,6 +125,12 @@ const labelOf = (db: StorageAdapter, id: string): string => {
 
 const isMemory = (db: StorageAdapter, id: string) =>
   db.prepare("SELECT 1 FROM memory WHERE id = ?").get(id) !== undefined;
+
+const FEEDBACK_LABEL: Record<FeedbackVerdict, string> = {
+  confirm: "Confirmed",
+  dismiss: "Dismissed",
+  override: "Disputed",
+};
 
 const summarize = (db: StorageAdapter, op: Op): { summary: string; memoryId: string | null } => {
   switch (op.type) {
@@ -185,6 +196,25 @@ const summarize = (db: StorageAdapter, op: Op): { summary: string; memoryId: str
         memoryId: null,
         summary: `Arranged ${op.payload.positions.length} ${op.payload.positions.length === 1 ? "entity" : "entities"}`,
       };
+    case "use":
+      return {
+        memoryId: null,
+        summary: `Recalled ${op.payload.ids.length} ${op.payload.ids.length === 1 ? "memory" : "memories"}`,
+      };
+    case "feedback":
+      return {
+        memoryId: op.payload.id,
+        summary: `${FEEDBACK_LABEL[op.payload.verdict]} ${labelOf(db, op.payload.id)}`,
+      };
+    case "memory.compress":
+      return {
+        memoryId: op.payload.into,
+        summary: `Compressed ${op.payload.ids.length} memories into ${labelOf(db, op.payload.into)}`,
+      };
+    case "scope.hibernate":
+      return { memoryId: null, summary: `Hibernated ${op.payload.scope}` };
+    case "scope.wake":
+      return { memoryId: null, summary: `Woke ${op.payload.scope}` };
   }
 };
 

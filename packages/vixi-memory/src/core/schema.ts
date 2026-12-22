@@ -6,7 +6,7 @@
  */
 import type { StorageAdapter } from "./storage.ts";
 
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 export const SCHEMA_SQL = `
 CREATE TABLE IF NOT EXISTS domain (
@@ -61,7 +61,15 @@ CREATE TABLE IF NOT EXISTS memory (
   n INTEGER NOT NULL DEFAULT 1,
   pinned INTEGER NOT NULL DEFAULT 0,
   state TEXT NOT NULL DEFAULT 'active',
-  emb_model TEXT
+  emb_model TEXT,
+  confirmed_at INTEGER,
+  evidence_at INTEGER,
+  expires_at INTEGER,
+  review_at INTEGER,
+  disputed INTEGER NOT NULL DEFAULT 0,
+  used_day INTEGER,
+  gen INTEGER NOT NULL DEFAULT 0,
+  compressed_into TEXT
 );
 CREATE INDEX IF NOT EXISTS memory_slot ON memory(slot, subject_id, scope, ctx_key, state);
 CREATE INDEX IF NOT EXISTS memory_state ON memory(state, scope);
@@ -128,8 +136,44 @@ CREATE TABLE IF NOT EXISTS kv_meta (
   key TEXT PRIMARY KEY,
   value TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS scope_state (
+  scope TEXT PRIMARY KEY,
+  last_at INTEGER,
+  hibernated_at INTEGER,
+  capsule TEXT
+);
+-- Local to this device, never synced and never folded from ops.
+CREATE TABLE IF NOT EXISTS layout (
+  entity_id TEXT PRIMARY KEY,
+  x REAL,
+  y REAL
+);
+CREATE TABLE IF NOT EXISTS fts_map (
+  item_id TEXT PRIMARY KEY,
+  rowid_ INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS inbox (
+  id TEXT PRIMARY KEY,
+  hash TEXT UNIQUE,
+  statement TEXT,
+  kind TEXT,
+  scope TEXT,
+  source TEXT,
+  quote TEXT,
+  sessions INTEGER,
+  score REAL,
+  state TEXT,
+  at INTEGER
+);
+CREATE TABLE IF NOT EXISTS watch_cursor (
+  path TEXT PRIMARY KEY,
+  inode INTEGER,
+  offset INTEGER,
+  mtime INTEGER
+);
 `;
 
+/** v2 only. The table stays so v2 can open the same file, but nothing seeds it any more. */
 export const DOMAINS = [
   { id: "identity", name: "Identity", angle: 0, colorToken: "prism.0" },
   { id: "work", name: "Work", angle: 60, colorToken: "prism.1" },
@@ -164,10 +208,30 @@ export const SEED_SLOTS: ReadonlyArray<{
 /** Single synthetic entity for "the user"; the same id on every device. */
 export const SELF_ENTITY_ID = "self";
 
+const MEMORY_V3_COLUMNS: ReadonlyArray<readonly [name: string, type: string]> = [
+  ["confirmed_at", "INTEGER"],
+  ["evidence_at", "INTEGER"],
+  ["expires_at", "INTEGER"],
+  ["review_at", "INTEGER"],
+  ["disputed", "INTEGER NOT NULL DEFAULT 0"],
+  ["used_day", "INTEGER"],
+  ["gen", "INTEGER NOT NULL DEFAULT 0"],
+  ["compressed_into", "TEXT"],
+];
+
 /** Additive upgrades for files created by an older version. Run inside the write transaction. */
 export const migrateSchema = (db: StorageAdapter) => {
   const linkColumns = db.prepare("PRAGMA table_info(link)").all();
   if (!linkColumns.some((column) => column.name === "predicate")) {
     db.exec("ALTER TABLE link ADD COLUMN predicate TEXT");
+  }
+  const memoryColumns = new Set(
+    db
+      .prepare("PRAGMA table_info(memory)")
+      .all()
+      .map((column) => column.name),
+  );
+  for (const [name, type] of MEMORY_V3_COLUMNS) {
+    if (!memoryColumns.has(name)) db.exec(`ALTER TABLE memory ADD COLUMN ${name} ${type}`);
   }
 };

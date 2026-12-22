@@ -9,7 +9,13 @@ import {
   type ConsolidationReport,
 } from "./consolidate.ts";
 import { quantize, toBlob } from "./embed.ts";
-import type { EntityPosition, GraphLink, GraphSnapshot, MemoryActivityEntry } from "./graph.ts";
+import type {
+  EntityPosition,
+  GraphLink,
+  GraphSnapshot,
+  GraphSnapshotOptions,
+  MemoryActivityEntry,
+} from "./graph.ts";
 import { encodeHlc, hlcWall, parseHlc, receiveHlc, tickHlc, type HlcState } from "./hlc.ts";
 import { randomDeviceId, ulid } from "./ids.ts";
 import {
@@ -1157,8 +1163,8 @@ export class MemoryStore {
     };
   }
 
-  graph(): GraphSnapshot {
-    return graphSnapshot(this.db, this.now(), this.opCount());
+  graph(options?: GraphSnapshotOptions): GraphSnapshot {
+    return graphSnapshot(this.db, this.now(), this.opCount(), options);
   }
 
   activity(limit: number, beforeHlc?: string): ReadonlyArray<MemoryActivityEntry> {
@@ -1457,6 +1463,16 @@ const describeOp = (op: Op): string => {
       return "Placed";
     case "entity.upsert":
       return "Entity updated";
+    case "use":
+      return "Recalled";
+    case "feedback":
+      return `Feedback: ${op.payload.verdict} by ${op.payload.by}`;
+    case "memory.compress":
+      return "Compressed";
+    case "scope.hibernate":
+      return "Scope hibernated";
+    case "scope.wake":
+      return "Scope woke";
   }
 };
 

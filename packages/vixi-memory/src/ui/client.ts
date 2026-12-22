@@ -1,4 +1,16 @@
-import type { EntityPosition, GraphSnapshot, MemoryActivityEntry } from "../core/graph.ts";
+import type {
+  EntityPosition,
+  GraphSnapshot,
+  GraphSnapshotOptions,
+  MemoryActivityEntry,
+} from "../core/graph.ts";
+import type {
+  BootstrapOptions,
+  BootstrapResult,
+  CheckupAction,
+  CheckupCard,
+  CheckupResult,
+} from "../core/inbox.ts";
 import type { MemoryKind } from "../core/ops.ts";
 import type { RecallResult } from "../core/retrieval.ts";
 import type { MemoryDetail, MemoryStats, RememberResult } from "../core/store.ts";
@@ -19,7 +31,7 @@ export interface MemoryClient {
     readonly stats: MemoryStats;
   }>;
   get(id: string): Promise<MemoryDetail | null>;
-  graph(): Promise<GraphSnapshot>;
+  graph(options?: GraphSnapshotOptions): Promise<GraphSnapshot>;
   explain(input: MemoryExplainQuery): Promise<RecallResult & { readonly dryRun: true }>;
   primer(): Promise<{
     readonly text: string;
@@ -37,6 +49,15 @@ export interface MemoryClient {
   moveEntity(id: string, x: number, y: number): Promise<void>;
   /** Persists many positions at once, after a layout run. */
   placeEntities(positions: ReadonlyArray<EntityPosition>): Promise<void>;
+  // Hosts implement the optional methods as they gain support; hide a feature whose method is absent.
+  /** Stores automatic layout on this device only, unlike `moveEntity`, which syncs. */
+  saveLocalLayout?(positions: ReadonlyArray<EntityPosition>): Promise<void>;
+  resetLocalLayout?(): Promise<void>;
+  /** At most `CHECKUP_MAX_CARDS` cards, most urgent first. */
+  checkup?(): Promise<ReadonlyArray<CheckupCard>>;
+  resolveCheckup?(action: CheckupAction): Promise<CheckupResult>;
+  /** Scans past chats into the inbox. Previews unless `apply` is set. */
+  bootstrap?(options?: BootstrapOptions): Promise<BootstrapResult>;
   connect(input: {
     readonly from: string;
     readonly to: string;

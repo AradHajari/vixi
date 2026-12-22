@@ -196,7 +196,10 @@ export function startUiServer(options: {
       return { ...result, stats: store.stats() };
     },
     get: ([id]) => store.get(asString(id, "id")) ?? null,
-    graph: () => store.graph(),
+    graph: ([input]) => {
+      const { history } = asRecord(input ?? {}, "options");
+      return store.graph({ history: typeof history === "boolean" ? history : undefined });
+    },
     explain: ([input]) => {
       const query = asRecord(input, "query");
       return store.explain({
