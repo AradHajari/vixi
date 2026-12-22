@@ -132,6 +132,7 @@ function ComputerPageBody() {
         lead="Vixi Computer Use is an open-source MCP server, background daemon, and native macOS overlay. Claude Code, Codex, Cursor, and other agents can inspect and drive native apps per-window in the background while you keep using your computer."
         pose="idea"
         repo={VIXI_COMPUTER_REPOSITORY_URL}
+        docsHref="/docs/vixi-computer"
         installHref="#install"
       />
       <FeatureVideos folder="vixi-computer" videos={VIDEOS} />

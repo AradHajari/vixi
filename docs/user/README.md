@@ -7,6 +7,8 @@ slug: index
 
 Welcome to Vixi. This guide explains how Vixi works, what you need before starting, what to expect, and where to find documentation for every feature.
 
+Vixi's tools also work on their own, in any agent, and have their own docs: [Vixi for Chrome](./vixi-chrome.md), [Vixi Computer Use](./vixi-computer.md), and [Vixi Memory](./vixi-memory.md).
+
 ## How Vixi works
 
 Vixi is an open-source control plane for coding agents. It gives the coding agents already installed on your computer (or server) one fast, unified interface across **desktop**, **web** (`web.tavix.dev` or local), and **mobile** (iOS and Android).
@@ -48,11 +50,31 @@ Vixi is an open-source control plane for coding agents. It gives the coding agen
 - [FAQ](./faq.md) — Common questions on pricing, subscriptions, privacy, limits, and troubleshooting.
 - [Threads from older Vixi versions](./thread-migration.md) — V1 → V2 database migration and recovery backups.
 
-### Vixi tools
+### Vixi for Chrome
 
-- [Vixi Memory](https://tavix.dev/memory) — One memory for all your agents: how it learns, finds, and keeps what you tell it.
-- [Vixi for Chrome](https://tavix.dev/chrome) — Agents working in your own signed-in Chrome: demos, design, benchmarks, and security.
-- [Vixi Computer Use](https://tavix.dev/computer) — Agents using your desktop apps in the background: demos, tools, and safety.
+- [Guide](./vixi-chrome.md) — Agents working in your own signed-in Chrome: install, pairing, tools, settings, and fixes.
+- [How it works](./vixi-chrome-architecture.md) — Sharing one browser between you and your agents, hidden tabs, batches, and reading pages.
+- [Security](./vixi-chrome-security.md) — What is protected, how, and what is not.
+- [Comparison](./vixi-chrome-comparison.md) — Tokens and speed next to other browser MCP servers.
+- [Protocol](./vixi-chrome-protocol.md) — The messages between the server and the extension.
+- [Demo videos](https://tavix.dev/chrome) — Uncut recordings and benchmarks.
+
+### Vixi Computer Use
+
+- [Guide](./vixi-computer.md) — Agents using your desktop apps in the background: install, permissions, tools, and settings.
+- [How it works](./vixi-computer-architecture.md) — One action from start to finish, the overlay, and window leases.
+- [Security](./vixi-computer-security.md) — What is protected, how, and what is not.
+- [Comparison](./vixi-computer-comparison.md) — Results next to other computer-use MCP servers.
+- [Protocol](./vixi-computer-protocol.md) — The messages between the client, the daemon, and the overlay.
+- [Demo videos](https://tavix.dev/computer) — Uncut recordings.
+
+### Vixi Memory
+
+- [Guide](./vixi-memory.md) — One memory for all your agents: install, the map, several computers, and test results.
+- [Memory in the Vixi app](./memory.md) — What your agents remember about you, shared between them, on a map you can edit.
+- [How it works](./vixi-memory-paper.md) — The design, the method, the failures, and the limits.
+- [Security](./vixi-memory-security.md) — What is protected, how, and what is not.
+- [Demo videos](https://tavix.dev/memory) — Uncut recordings.
 
 ### Everyday workflow
 
@@ -121,7 +143,6 @@ Vixi is an open-source control plane for coding agents. It gives the coding agen
 - [Running Vixi in the background](./background-service.md) — Background user service, `service.env`, Linux OOM protection, and `vixi doctor`.
 - [Updating Vixi](./updating.md) — Updating desktop, servers, providers, Stable/Nightly tracks, and restart continuation.
 - [Usage and limits](./usage.md) — Token/cost tracking, custom model pricing, pooled subscription quotas, CLIProxyAPI hubs, and HTTP quota sources.
-- [Memory](./memory.md) — What your agents remember about you, shared between them, on a map you can edit.
 - [Maintenance, power, and diagnostics](./diagnostics.md) — Background activity profiles, keep awake, Diagnostics UI, and `vixi trace`.
 - [CLI reference (`vixi`)](./cli.md) — Complete overview of `vixi` subcommands.
 - [Product usage data and diagnostics](./telemetry.md) — Telemetry opt-outs, agent feedback, mobile diagnostics, and OTLP export.

@@ -1,0 +1,175 @@
+---
+sidebar:
+  label: Guide
+---
+
+# Vixi for Chrome
+
+> From the [vixi-chrome repository](https://github.com/AradHajari/vixi-chrome/blob/main/README.md).
+
+Let coding agents work in **your own Chrome**, signed in as you, in tabs you are not looking at.
+
+Vixi for Chrome is a Chrome extension and a local [MCP](https://modelcontextprotocol.io) server. Any MCP client (Claude
+Code, Codex, Cursor, VS Code, Gemini CLI and others) gets 19 `chrome_*` tools to open, read and act on pages. It needs no
+second browser profile, no remote-debugging port and no restart of Chrome. It is part of [Vixi](https://tavix.dev) and works
+on its own.
+
+[![Gemini Helium looks up five cities on Wikipedia and builds a Google Sheet with formulas and a chart](https://raw.githubusercontent.com/AradHajari/vixi-chrome/main/docs/media/sheets-demo.gif)](https://tavix.dev/chrome)
+
+- **Works in the background.** Real mouse and keyboard input, screenshots and drags in hidden tabs. When a click opens a
+  new tab, yours stays in front.
+- **Leaves your tabs alone.** The agent's tabs sit in one red **Vixi** group, and it never picks the tab you are looking at
+  on its own. Tabs it is not using get no script (only `localhost` pages get a small one, to find the pairing link).
+- **Shows what it does, and stops when told.** The tab in use has a red border, a cursor that says what it is doing, and a
+  bar with **Take over** and **Stop**.
+- **Takes fewer calls, tokens and seconds.** On the same eight tasks an agent needs 30 calls and reads 142k tokens along the
+  way, against 38 and 204k with Playwright MCP and 37 and 366k with Chrome DevTools MCP. All three finish all eight; Vixi
+  takes 5.3 s, the others 11.4 s and 14.9 s ([method, limits and where the others win](./vixi-chrome-comparison.md)).
+- **Treats pages and local programs as hostile.** The server proves its identity before it gets the browser's token,
+  secrets are masked in what the agent reads, and uploads come only from folders you allow ([SECURITY.md](./vixi-chrome-security.md)).
+- **Several agents, one browser.** Each has its own current tab. The browser stays connected when a session ends.
+
+## See it work
+
+**Gemini Helium** did both of these on its own with Vixi for Chrome, from one written request each. The full videos are at
+**[tavix.dev/chrome](https://tavix.dev/chrome)**; the recorder is [`scripts/demo.mjs`](https://github.com/AradHajari/vixi-chrome/blob/main/scripts/demo.mjs).
+
+**Five cities, one spreadsheet** (above, at 4×). Gemini Helium reads population and area from five Wikipedia tabs, types them
+into Google Sheets, adds density formulas and totals, formats and sorts the table, inserts a titled chart, moves it beside the
+table, and reads the formulas back to check them. The grid of a sheet is one canvas, so it works from pictures and
+coordinates there: 119 steps in 16 batches.
+
+**The Starry Night, by mouse** (below, at 20×). It looks at Van Gogh's painting and paints it in
+[jspaint](https://jspaint.app) with the palette, the fill bucket and 1,031 brush strokes, sent in nine batches.
+
+![Gemini Helium paints The Starry Night in jspaint](https://raw.githubusercontent.com/AradHajari/vixi-chrome/main/docs/media/paint-demo.gif)
+
+## Quick start
+
+You need Chrome 116 or newer (or another Chromium browser) and Node.js 22 or newer.
+
+```sh
+git clone https://github.com/AradHajari/vixi-chrome.git
+cd vixi-chrome
+npm ci
+npm run build:all          # dist/ (the extension) and dist-mcp/cli.mjs (the server)
+```
+
+Or download the built zip from the [latest release](https://github.com/AradHajari/vixi-chrome/releases/latest) and unpack it
+somewhere it can stay.
+
+1. **Load the extension.** Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick `dist/`.
+2. **Add the server to your agent.** It is one command that speaks MCP over stdio:
+
+   ```sh
+   # Claude Code
+   claude mcp add vixi-chrome -- node /absolute/path/to/vixi-chrome/dist-mcp/cli.mjs
+   ```
+
+   ```toml
+   # Codex: ~/.codex/config.toml
+   [mcp_servers.vixi-chrome]
+   command = "node"
+   args = ["/absolute/path/to/vixi-chrome/dist-mcp/cli.mjs"]
+   ```
+
+   Other clients take the same command and argument in their own format.
+
+3. **Pair, once.** Ask your agent to _"connect my Chrome"_. Open the link it gives you and click **Connect** in the Vixi
+   popup. After that the browser reconnects by itself.
+
+**Update:** `git pull && npm ci && npm run build:all`, then press the reload arrow on the extension's card in
+`chrome://extensions`. **Remove:** `node dist-mcp/cli.mjs unpair all`, `node dist-mcp/cli.mjs stop`, then delete the extension,
+the server entry in your client and `~/.vixi/chrome-extension`.
+
+## Staying in control
+
+| To                                | Use                                                                                                     |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Stop the agent in one tab         | **Stop** in the bar at the bottom of that tab                                                           |
+| Use a tab the agent is working in | **Take over**, and **Hand back** when you are done. You can also just click and type: the agent is told |
+| Stop everything                   | **Pause** or **Disconnect** in the extension's toolbar popup                                            |
+
+Chrome adds a bar of its own, "Vixi for Chrome started debugging this browser", to every window while the agent works.
+Extensions cannot turn it off or limit it to one tab. It goes about two minutes after the agent's last call. Closing it
+with × does not stop the agent, but it has to do without the debugger for a minute. To run Chrome without that bar, quit
+Chrome and start it with a flag, each time:
+
+```sh
+open -a "Google Chrome" --args --silent-debugger-extension-api   # macOS
+```
+
+The flag hides the bar for every extension that uses the debugger, so use it only if you trust all of yours.
+
+## Tools
+
+| Tool                                                            | What it does                                                                                               |
+| --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `chrome_status`, `chrome_connect`, `chrome_set_default`         | Show the paired browsers, pair one, choose the default                                                     |
+| `chrome_tabs`, `chrome_open`, `chrome_close`, `chrome_navigate` | List, open and close tabs; go to an address, back, forward, reload                                         |
+| `chrome_snapshot`                                               | Read a page as an outline with a `ref` for each control; the whole page or one part of it                  |
+| `chrome_read`                                                   | Read the text (or just the article), find elements by words or description, get an element's HTML          |
+| `chrome_act`                                                    | Click, type, press keys, hover, select, scroll, drag, upload, set a field; by `ref`, CSS selector or point |
+| `chrome_batch`                                                  | Run up to 50 steps in one call                                                                             |
+| `chrome_wait`                                                   | Wait for text, an element, an address or a quiet network                                                   |
+| `chrome_screenshot`                                             | Picture of the viewport whose pixels are click coordinates; full resolution or full page on request        |
+| `chrome_devtools`                                               | Console messages, network requests with bodies, errors                                                     |
+| `chrome_evaluate`                                               | Run JavaScript in the page (can be turned off in the extension's options)                                  |
+| `chrome_dialog`, `chrome_mouse`, `chrome_draw`                  | Answer alerts and prompts; move and press the mouse directly; draw strokes                                 |
+| `chrome_handoff`                                                | Give the tab to you for a sign-in, a code or a payment, and wait until you are done                        |
+
+Every tool has a strict JSON schema and MCP annotations, so clients can tell reading from acting.
+
+## How it works
+
+```
+ agent ──stdio──▶ cli.mjs ──HTTP──▶ daemon ──WebSocket──▶ extension ──▶ your tabs
+        MCP       one per           one per               service worker, debugger,
+                  session           computer              and a script in the page
+```
+
+The agent names a control by its `ref`. A script in the page finds that element and checks that nothing covers it, and the
+extension sends a real mouse event to it through the Chrome DevTools Protocol.
+
+- **[Architecture](./vixi-chrome-architecture.md)**: the design and its reasons. How two agents and a user share one browser, how a
+  popup is told from a tab you opened, how hidden tabs stay alive, when a batch waits.
+- **[Security](./vixi-chrome-security.md)**: what is protected, how, and what is not.
+- **[Protocol](./vixi-chrome-protocol.md)**: the messages between the server and the extension.
+- **[Comparison](./vixi-chrome-comparison.md)**: tokens and speed next to other browser MCP servers, with scripts to rerun.
+
+## Configuration
+
+| Variable                   | Default                                       | Meaning                                                            |
+| -------------------------- | --------------------------------------------- | ------------------------------------------------------------------ |
+| `VIXI_CHROME_PORT`         | `19989`                                       | Port on `127.0.0.1`. Pair again after changing it                  |
+| `VIXI_CHROME_HOME`         | `~/.vixi/chrome-extension`                    | Paired browsers, the server's key and the running daemon's address |
+| `VIXI_CHROME_UPLOAD_ROOTS` | working directory, temp folder, `~/Downloads` | Folders files may be uploaded from, separated as in `PATH`         |
+
+`node dist-mcp/cli.mjs status` shows the daemon and the paired browsers; `unpair <id, label or all>` and `stop` do what they say.
+
+### If something is wrong
+
+| You see                               | Do this                                                                                              |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| The agent says no Chrome is connected | Ask it to connect Chrome and open the new link. A code lasts 10 minutes                              |
+| The popup cannot reach the server     | Any call by an agent starts it. `node dist-mcp/cli.mjs status` shows whether it runs                 |
+| "Port … is held by another program"   | Set `VIXI_CHROME_PORT` to a free port for the server, then pair again                                |
+| `user_stopped` or `user_took_over`    | You pressed **Stop** or **Take over**. Press **Let Vixi continue** or **Hand back** in the tab's bar |
+| "needs Chrome's debugger on this tab" | Chrome's bar was closed. The message says in how many seconds the debugger can be used again         |
+
+## Development
+
+```sh
+npm run typecheck && npm run format:check
+npm test                   # unit tests
+npm run test:e2e           # the built extension in a real Chromium, with the real server
+npm run bench:schema       # tokens the tool list costs, next to other servers
+npm run bench:pages        # tokens and speed on real pages
+npm run bench:tasks        # the same eight tasks with three servers: calls, tokens, time, and whether each worked
+```
+
+[CONTRIBUTING.md](https://github.com/AradHajari/vixi-chrome/blob/main/CONTRIBUTING.md) has the setup and what a pull request needs.
+
+## License
+
+[Apache-2.0](https://github.com/AradHajari/vixi-chrome/blob/main/LICENSE). The server bundles [ws](https://github.com/websockets/ws) (MIT); see [NOTICE](https://github.com/AradHajari/vixi-chrome/blob/main/NOTICE).

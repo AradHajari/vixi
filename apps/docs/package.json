@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "blume dev",
     "build": "blume build",
-    "check": "blume validate"
+    "check": "blume validate",
+    "sync-tools": "node scripts/sync-tool-docs.mjs"
   },
   "dependencies": {
     "blume": "2.2.7"

@@ -26,6 +26,7 @@ export function FeatureHero({
   pose,
   repo,
   repoLabel = "View on GitHub",
+  docsHref,
   installHref,
   children,
 }: {
@@ -34,6 +35,7 @@ export function FeatureHero({
   pose: MascotPose;
   repo: string;
   repoLabel?: string;
+  docsHref: string;
   installHref: string;
   /** A second, quieter paragraph under the buttons. */
   children?: ReactNode;
@@ -45,6 +47,9 @@ export function FeatureHero({
       </PillLink>
       <PillLink href={installHref} variant="secondary" size="lg">
         Install it
+      </PillLink>
+      <PillLink href={docsHref} variant="secondary" size="lg">
+        Read the docs
       </PillLink>
     </PageHero>
   );

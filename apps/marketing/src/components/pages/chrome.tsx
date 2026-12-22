@@ -921,6 +921,7 @@ function ChromePageBody() {
         pose="point"
         repo={repo}
         repoLabel="Read the code"
+        docsHref="/docs/vixi-chrome"
         installHref="#install"
       >
         A model pays for a browser tool twice: in tokens for everything it reads, and in seconds for

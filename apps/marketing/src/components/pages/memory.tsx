@@ -92,6 +92,7 @@ function MemoryPageBody() {
         lead="Tell Claude Code something once, and Codex, Cursor and the rest know it too. Vixi Memory is open source and works with or without Vixi. You can see everything it knows on a map, and change it."
         pose="memory"
         repo={VIXI_MEMORY_REPOSITORY_URL}
+        docsHref="/docs/vixi-memory"
         installHref="#start"
       />
       <FeatureVideos folder="vixi-memory" videos={VIDEOS} />
