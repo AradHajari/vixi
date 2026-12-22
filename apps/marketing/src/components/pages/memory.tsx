@@ -4,51 +4,15 @@ import bench from "../../data/vixi-memory-bench.json";
 import { VIXI_MEMORY_REPOSITORY_URL as repo } from "../../lib/site";
 import { YEAR, strengthChart } from "../../lib/strength";
 import { withPageI18n } from "../../ui/i18n/page";
-import { Reveal, Section } from "../marketing";
+import { Reveal } from "../marketing";
+import { DemoVideo } from "./demo-video";
 import { FeatureEnd, FeatureHero, InstallSteps } from "./feature";
 import { InfoCard, StepList } from "./parts";
-import {
-  Code,
-  Dim,
-  type Film,
-  Films,
-  HardPart,
-  type Layer,
-  Layers,
-  Part,
-  Text,
-  Threats,
-} from "./tool-page";
+import { Code, Dim, HardPart, type Layer, Layers, Part, Text, Threats } from "./tool-page";
 
 const source = (path: string) => `${repo}/blob/main/${path}`;
 const number = (n: number) => n.toLocaleString("en-US");
 const percent = (n: number) => n.toFixed(1);
-
-const FILMS: Film[] = [
-  {
-    file: "grows",
-    version: "2",
-    label: "Two years of a memory, replayed",
-    width: 1600,
-    height: 900,
-    heading: "Two years of a memory",
-    body: `${number(bench.facts)} facts about an invented developer, replayed from the first day. Projects grow while they are worked on, and shrink when they are left alone.`,
-    facts: [
-      [number(bench.facts), "facts in the graph"],
-      [`${bench.speed.search} ms`, "to search them, on an Apple M3"],
-      [`${bench.speed.megabytes} MB`, "on your disk"],
-    ],
-  },
-  {
-    file: "demo",
-    version: "2",
-    label: "One Claude Code session tells the memory something, and another one uses it",
-    width: 1920,
-    height: 1080,
-    heading: "Told once, in passing",
-    body: "Claude Code, running Sonnet 5.6, is asked to fix a chart and hears that the developer is colourblind. A second session, in another project, is asked for colours. It looks the developer up first, and leaves out red and green. The graph on the right is live.",
-  },
-];
 
 const PRESETS = [
   { name: "Once", days: [10] },
@@ -664,9 +628,25 @@ function MemoryPageBody() {
       >
         Tell Claude Code something once, and Codex, Cursor and the rest know it too.
       </FeatureHero>
-      <Section tone="mist" aria-label="Demos" className="!pt-14 sm:!pt-20">
-        <Films folder="vixi-memory" films={FILMS} />
-      </Section>
+      <Part
+        id="demo"
+        tone="mist"
+        title="See it happen"
+        lead="You tell Claude once that you are colourblind. Later, in a new chat, you ask for a chart. We asked five times each way: always red and green without the memory, always blue and orange with it."
+      >
+        <div className="mt-12">
+          <DemoVideo
+            src="/vixi-memory/demo.mp4?v=3"
+            poster="/vixi-memory/demo.jpg?v=3"
+            label="Tell Claude once, and a new chat already knows"
+            width={1920}
+            height={1080}
+          />
+        </div>
+        <Small>
+          Real answers and charts from Claude Sonnet 5.6. The chat and the graph are redrawn larger.
+        </Small>
+      </Part>
       <Strength />
       <Results />
       <Proof />

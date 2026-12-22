@@ -10,12 +10,14 @@ sidebar:
 One memory for all your coding agents. It is a graph that keeps changing weight: whatever you come back to grows stronger,
 the connections between those things grow stronger with it, and what you drop fades.
 
-<video data-demo controls muted playsinline preload="none" width="1920" height="1080" poster="https://tavix.dev/vixi-memory/demo.jpg?v=c57ae0fa" src="https://tavix.dev/vixi-memory/demo.mp4?v=c57ae0fa" aria-label="Two Claude Code sessions sharing one memory, with the graph beside them"><a href="https://tavix.dev/memory">Two Claude Code sessions sharing one memory, with the graph beside them</a></video>
+<video data-demo controls muted playsinline preload="none" width="1920" height="1080" poster="https://tavix.dev/vixi-memory/demo.jpg?v=6d66e8c6" src="https://tavix.dev/vixi-memory/demo.mp4?v=6d66e8c6" aria-label="Claude is told once that the user is colourblind. In a new chat it draws a chart in blue and orange instead of red and green"><a href="https://tavix.dev/memory">Claude is told once that the user is colourblind. In a new chat it draws a chart in blue and orange instead of red and green</a></video>
 
-Tell one agent that you are colourblind while asking it for something else. A different agent, in another project, next week,
-picks its colours accordingly. Nothing leaves your computer: the memory is one SQLite file, and agents reach it over
-[MCP](https://modelcontextprotocol.io). It works with Claude Code, Codex, Cursor, Gemini CLI, Windsurf and any other MCP
-client, alone or as part of [Vixi](https://tavix.dev).
+_Real answers and charts from Claude Sonnet 5.6, with the chat and the graph redrawn larger. We asked five times each way: always
+red and green without the memory, always blue and orange with it._
+
+Tell one agent something, and all of them know it, in every project. Nothing leaves your computer: the memory is one SQLite
+file, and agents reach it over [MCP](https://modelcontextprotocol.io). It works with Claude Code, Codex, Cursor, Gemini CLI,
+Windsurf and any other MCP client, alone or as part of [Vixi](https://tavix.dev).
 
 ![Tokens read and right answers without a memory, with Vixi Memory, and with every note in CLAUDE.md](https://raw.githubusercontent.com/AradHajari/vixi-memory/main/docs/media/cost.svg)
 
@@ -112,7 +114,7 @@ loses is kept in the history.
 
 ### The map
 
-<video data-demo controls muted playsinline preload="none" width="1600" height="900" poster="https://tavix.dev/vixi-memory/grows.jpg?v=4a03a1a6" src="https://tavix.dev/vixi-memory/grows.mp4?v=4a03a1a6" aria-label="Two years of an invented developer's memory growing"><a href="https://tavix.dev/memory">Two years of an invented developer's memory growing</a></video>
+![The map of an invented developer's memory, with large circles for the projects they work on most](https://raw.githubusercontent.com/AradHajari/vixi-memory/main/docs/media/map.jpg)
 
 `vixi-memory open` shows the graph as it is right now, with what your agents save and look up lighting up as it happens. Zoom
 in for weaker things and single memories. The replay runs through the past with everything as strong as it was at the time.

@@ -50,7 +50,6 @@ const TOOLS = [
     page: "https://tavix.dev/memory",
     videos: {
       "docs/media/demo.gif": ["demo", 1920, 1080],
-      "docs/media/grows.gif": ["grows", 1600, 900],
     },
     pages: {
       "README.md": ["vixi-memory", "Guide"],
