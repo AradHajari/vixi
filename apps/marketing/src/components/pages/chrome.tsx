@@ -86,6 +86,17 @@ const demos = [
     ],
   },
   {
+    file: "cpu6502",
+    model: "Claude Sonnet 5.6",
+    heading: "A CPU, rebuilt from its silicon",
+    body: "Five Claude Sonnet 5.6 agents work out how the 6502, the CPU of the Apple II, is built from the 3,510 transistors of the real chip, and rebuild it in a logic simulator that is one large canvas. The rebuilt CPU then runs a program. On random test programs it matches a simulation of the chip in every cycle. Interrupts and undocumented instructions are left out. Transistor data: Greg James and the Visual 6502 project.",
+    facts: [
+      ["10,180", "steps, in 1,472 tool calls"],
+      ["2 hours", "from silicon to a running program"],
+      ["35,924", "test cycles, no difference"],
+    ],
+  },
+  {
     file: "starry-night",
     model: "Gemini Helium",
     heading: "The Starry Night, by mouse",
@@ -380,8 +391,8 @@ function Demos() {
   return (
     <Part
       id="demos"
-      title="Gemini Helium at work"
-      lead="Both recordings are Gemini Helium using Vixi for Chrome on its own, from one written request each."
+      title="Agents at work"
+      lead="Three recordings of agents using Vixi for Chrome on their own. Each one names the model that did it."
     >
       <div className="mt-12 space-y-20 lg:space-y-28">
         {demos.map((demo) => (
@@ -817,7 +828,7 @@ function Tests() {
     <Part id="tests" title="How we know it works">
       <Text className="mt-8">
         <p>
-          365 unit tests cover the logic. 15 end-to-end tests run the built extension in a real
+          365 unit tests cover the logic. 16 end-to-end tests run the built extension in a real
           Chromium, paired with the real server, on every push. They check what only a browser can
           show:
         </p>

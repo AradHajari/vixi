@@ -15,6 +15,7 @@ const TOOLS = [
     videos: {
       "docs/media/sheets-demo.gif": ["sheets", 1440, 900],
       "docs/media/paint-demo.gif": ["starry-night", 1440, 900],
+      "docs/media/cpu-demo.gif": ["cpu6502", 1440, 900],
     },
     pages: {
       "README.md": ["vixi-chrome", "Guide"],

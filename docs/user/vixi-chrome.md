@@ -31,18 +31,32 @@ on its own.
 
 ## See it work
 
-**Gemini Helium** did both of these on its own with Vixi for Chrome, from one written request each. The full videos are at
+Three recordings of agents using Vixi for Chrome on their own. The full videos are at
 **[tavix.dev/chrome](https://tavix.dev/chrome)**; the recorder is [`scripts/demo.mjs`](https://github.com/AradHajari/vixi-chrome/blob/main/scripts/demo.mjs).
 
-**Five cities, one spreadsheet** (above). Gemini Helium reads population and area from five Wikipedia tabs, types them
+**Five cities, one spreadsheet** (above). **Gemini Helium** reads population and area from five Wikipedia tabs, types them
 into Google Sheets, adds density formulas and totals, formats and sorts the table, inserts a titled chart, moves it beside the
 table, and reads the formulas back to check them. The grid of a sheet is one canvas, so it works from pictures and
 coordinates there: 119 steps in 16 batches.
 
-**The Starry Night, by mouse** (below). It looks at Van Gogh's painting and paints it in
+**The Starry Night, by mouse** (below). **Gemini Helium** looks at Van Gogh's painting and paints it in
 [jspaint](https://jspaint.app) with the palette, the fill bucket and 1,031 brush strokes, sent in nine batches.
 
 <video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-chrome/starry-night.jpg" src="https://tavix.dev/vixi-chrome/starry-night.mp4" aria-label="Gemini Helium paints The Starry Night in jspaint"><a href="https://tavix.dev/chrome">Gemini Helium paints The Starry Night in jspaint</a></video>
+
+**A CPU, rebuilt from its silicon** (below, a time-lapse of two hours). Five **Claude Sonnet 5.6** agents worked out how the
+6502, the CPU of the Apple II, is built from the 3,510 transistors of the real chip, and rebuilt it in
+[CircuitVerse](https://circuitverse.org), a logic simulator that is one large canvas. Four agents took a part each (arithmetic
+unit, control unit, registers and buses, program counter and flags); the fifth joined the parts, added memory and a screen,
+and ran a 6502 program on it. That took 1,472 tool calls with 10,180 steps, 568 of the calls batches.
+
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-chrome/cpu6502.jpg" src="https://tavix.dev/vixi-chrome/cpu6502.mp4" aria-label="Claude Sonnet 5.6 rebuilds the 6502 in a logic simulator and runs a program on it"><a href="https://tavix.dev/chrome">Claude Sonnet 5.6 rebuilds the 6502 in a logic simulator and runs a program on it</a></video>
+
+The rebuilt CPU was then compared with a transistor-level simulation of the chip on random programs: address, data, read or
+write, and every register were the same in all 35,924 cycles. It has no interrupt inputs, and undocumented instructions do
+nothing. Elements were placed and wired by mouse and keyboard; the contents of the control tables were loaded as data, and the
+four parts were imported into one project. The transistor data is by Greg James and the
+[Visual 6502 project](http://www.visual6502.org).
 
 ## Quick start
 
