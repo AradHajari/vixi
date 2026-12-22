@@ -55,6 +55,13 @@ const demos = [
     facts: [["35", "tool calls"], ["119", "steps, in 16 batches"], ["5", "pages open at once"]],
   },
   {
+    file: "cpu6502",
+    model: "Claude Sonnet 5.6",
+    heading: "A CPU, rebuilt from its silicon",
+    body: "Five Claude Sonnet 5.6 agents work out how the 6502, the CPU of the Apple II, is built from the 3,510 transistors of the real chip, and rebuild it in a logic simulator that is one large canvas. The rebuilt CPU then runs a program. On random test programs it matches a simulation of the chip in every cycle. Interrupts and undocumented instructions are left out. Transistor data: Greg James and the Visual 6502 project.",
+    facts: [["10,180", "steps, in 1,472 tool calls"], ["2 hours", "from silicon to a running program"], ["35,924", "test cycles, no difference"]],
+  },
+  {
     file: "starry-night",
     model: "Gemini Helium",
     heading: "The Starry Night, by mouse",
@@ -284,9 +291,9 @@ const jsonLd = [
     </section>
 
     <section aria-labelledby="demos">
-      <h2 id="demos">Gemini Helium at work</h2>
+      <h2 id="demos">Agents at work</h2>
       <p class="intro">
-        Both recordings are Gemini Helium using Vixi for Chrome on its own, from one written request each.
+        Three recordings of agents using Vixi for Chrome on their own. Each one names the model that did it.
       </p>
       <div class="demos">
         {demos.map((demo) => (
@@ -591,7 +598,7 @@ Input.dispatchMouseEvent
       <h2 id="tests">How we know it works</h2>
       <div class="prose">
         <p>
-          365 unit tests cover the logic. 15 end-to-end tests run the built extension in a real
+          365 unit tests cover the logic. 16 end-to-end tests run the built extension in a real
           Chromium, paired with the real server, on every push. They check what only a browser can show:
         </p>
       </div>
