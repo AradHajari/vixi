@@ -4,6 +4,7 @@ Your agents can share one memory of you: your preferences, projects, people and 
 
 - **Open it**: Click **Memory** in the sidebar footer, or run **Open memory** from the command palette. It is on web and desktop, not on mobile yet.
 - **Read the map**: The biggest circles are what matters most. Zoom in for the smaller ones and for what each memory says. **Replay how it grew** shows it over time.
+- **Watch it live**: While it is open, whatever an agent saves or looks up lights up, with the agent's name.
 - **Change it**: Click anything to edit, connect, pin or forget it. The search box finds what an agent would find.
 
 ## Connect your agents

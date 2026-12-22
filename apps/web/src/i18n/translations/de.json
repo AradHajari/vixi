@@ -18136,6 +18136,8 @@
   "f871909aaf83af27": "Vergessen",
   "1afc48e87da94eda": "Vergessen",
   "13189147b8e6d508": ["Das hat nicht geklappt: ", ["reason"]],
+  "1c9bfdf64eca060d": [["agent"], " hat das gespeichert"],
+  "2f1fd07140dace17": [["agent"], " hat das nachgeschlagen"],
   "b6f1a621417a5a55": "Größer heißt stärker. Zoome hinein für mehr.",
   "82b10d50406f35b8": "Der gemeinsame Name dieser Projektgruppe in der Seitenleiste und in Thread-Listen.",
   "5c0bce378e4ca231": "Projektname auf Standard zurücksetzen",

@@ -17847,6 +17847,8 @@
   "f871909aaf83af27": "Forget",
   "1afc48e87da94eda": "Forgotten",
   "13189147b8e6d508": ["That did not work: ", ["reason"]],
+  "1c9bfdf64eca060d": [["agent"], " saved this"],
+  "2f1fd07140dace17": [["agent"], " looked this up"],
   "b6f1a621417a5a55": "Bigger means stronger. Zoom in for more.",
   "82b10d50406f35b8": "The shared name for this project group in the sidebar and thread lists.",
   "5c0bce378e4ca231": "Reset project name to default",

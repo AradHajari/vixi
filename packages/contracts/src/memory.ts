@@ -48,6 +48,13 @@ export const MemoryState = Schema.NullOr(
     memories: Schema.Array(MemoryRecord),
     things: Schema.Array(Schema.Struct({ key: Schema.String, name: Schema.String })),
     links: Schema.Array(Schema.Struct({ id: Schema.String, ...MemoryLink })),
+    reading: Schema.optionalKey(
+      Schema.Struct({
+        ids: Schema.Array(Schema.String),
+        agent: Schema.String,
+        at: Schema.Number,
+      }),
+    ),
     found: Schema.optionalKey(
       Schema.Array(Schema.Struct({ id: Schema.String, score: Schema.Number })),
     ),

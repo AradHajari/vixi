@@ -17952,6 +17952,8 @@
   "f871909aaf83af27": "Glöm",
   "1afc48e87da94eda": "Glömt",
   "13189147b8e6d508": ["Det gick inte: ", ["reason"]],
+  "1c9bfdf64eca060d": [["agent"], " sparade detta"],
+  "2f1fd07140dace17": [["agent"], " slog upp detta"],
   "b6f1a621417a5a55": "Större betyder starkare. Zooma in för mer.",
   "82b10d50406f35b8": "Det gemensamma namnet för projektgruppen i sidofältet och trådlistorna.",
   "5c0bce378e4ca231": "Återställ projektnamn till standard",
