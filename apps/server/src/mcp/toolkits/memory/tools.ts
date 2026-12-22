@@ -90,11 +90,18 @@ const MemoryRememberTool = make(
         description: "0 normal, 1 private, 2+ never injected into prompts.",
       }),
     ),
+    explicit: Schema.optional(
+      Schema.Boolean.annotate({
+        description: "Set true only when the user explicitly asked to remember this.",
+      }),
+    ),
   }),
   Schema.Struct({
-    status: Schema.Literals(["created", "reinforced", "superseded"]),
-    memory: MemoryLine,
+    status: Schema.Literals(["created", "reinforced", "superseded", "rejected"]),
+    memory: Schema.NullOr(MemoryLine),
     superseded: Schema.Array(MemoryLine),
+    reason: Schema.optional(Schema.String),
+    message: Schema.optional(Schema.String),
   }),
   { readonly: false, destructive: false },
 );

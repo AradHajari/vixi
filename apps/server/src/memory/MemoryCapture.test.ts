@@ -54,7 +54,10 @@ describe("MemoryCapture", () => {
 
   it.effect("remembers an accepted statement as extracted memory with its turn", () => {
     const { layer, prompts } = layerWith(() =>
-      Effect.succeed('{"memories":[{"statement":"Prefers pnpm over npm","kind":"preference"}]}'),
+      Effect.succeed(
+        // The store turns the first one away as passing work; the second must still be saved.
+        '{"memories":[{"statement":"Currently fixing PR #123 for the login page","kind":"fact"},{"statement":"Prefers pnpm over npm","kind":"preference"}]}',
+      ),
     );
     return Effect.gen(function* () {
       const event = yield* capture("I always use pnpm instead of npm.");

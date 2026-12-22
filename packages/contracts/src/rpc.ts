@@ -423,10 +423,16 @@ import {
   MemoryActionResult,
   MemoryActivityEntry,
   MemoryActivityInput,
+  MemoryBootstrapInput,
+  MemoryBootstrapResult,
   MemoryCaptureEvent,
+  MemoryCheckupAction,
+  MemoryCheckupCard,
+  MemoryCheckupResult,
   MemoryConnectInput,
   MemoryConsolidateResult,
   MemoryCorrectInput,
+  MemoryGraphInput,
   MemoryGraphLink,
   MemoryGraphSnapshot,
   MemoryPlaceEntitiesInput,
@@ -704,6 +710,11 @@ export const WS_METHODS = {
   memorySyncNow: "memory.syncNow",
   memoryConsolidate: "memory.consolidate",
   memoryUndoCapture: "memory.undoCapture",
+  memoryCheckup: "memory.checkup",
+  memoryResolveCheckup: "memory.resolveCheckup",
+  memoryBootstrap: "memory.bootstrap",
+  memorySaveLocalLayout: "memory.saveLocalLayout",
+  memoryResetLocalLayout: "memory.resetLocalLayout",
   deviceConfigure: "device.configure",
   deviceList: "device.list",
   deviceTestHost: "device.testHost",
@@ -2569,7 +2580,7 @@ const WsSubscribeMemoryRevisionRpc = Rpc.make(WS_METHODS.subscribeMemoryRevision
 
 /** The whole graph for the map; an on-demand read, refetched when the revision moves. */
 const WsMemoryGraphRpc = Rpc.make(WS_METHODS.memoryGraph, {
-  payload: Schema.Struct({}),
+  payload: MemoryGraphInput,
   success: MemoryGraphSnapshot,
   error: MemoryRpcError,
 });
@@ -2612,6 +2623,39 @@ const WsMemoryConsolidateRpc = Rpc.make(WS_METHODS.memoryConsolidate, {
 
 const WsMemoryUndoCaptureRpc = Rpc.make(WS_METHODS.memoryUndoCapture, {
   payload: MemoryUndoCaptureInput,
+  success: Schema.Struct({}),
+  error: MemoryRpcError,
+});
+
+/** The Checkup queue: decisions only the user can make, most urgent first. */
+const WsMemoryCheckupRpc = Rpc.make(WS_METHODS.memoryCheckup, {
+  payload: Schema.Struct({}),
+  success: Schema.Array(MemoryCheckupCard),
+  error: MemoryRpcError,
+});
+
+const WsMemoryResolveCheckupRpc = Rpc.make(WS_METHODS.memoryResolveCheckup, {
+  payload: MemoryCheckupAction,
+  success: MemoryCheckupResult,
+  error: MemoryRpcError,
+});
+
+/** Scans the user's past agent chats on this server for lasting statements. */
+const WsMemoryBootstrapRpc = Rpc.make(WS_METHODS.memoryBootstrap, {
+  payload: MemoryBootstrapInput,
+  success: MemoryBootstrapResult,
+  error: MemoryRpcError,
+});
+
+/** Automatic map layout, kept on this server only; `memory.placeEntities` syncs. */
+const WsMemorySaveLocalLayoutRpc = Rpc.make(WS_METHODS.memorySaveLocalLayout, {
+  payload: MemoryPlaceEntitiesInput,
+  success: Schema.Struct({}),
+  error: MemoryRpcError,
+});
+
+const WsMemoryResetLocalLayoutRpc = Rpc.make(WS_METHODS.memoryResetLocalLayout, {
+  payload: Schema.Struct({}),
   success: Schema.Struct({}),
   error: MemoryRpcError,
 });
@@ -3322,6 +3366,11 @@ export const WsRpcGroup = RpcGroup.make(
   WsMemorySyncNowRpc,
   WsMemoryConsolidateRpc,
   WsMemoryUndoCaptureRpc,
+  WsMemoryCheckupRpc,
+  WsMemoryResolveCheckupRpc,
+  WsMemoryBootstrapRpc,
+  WsMemorySaveLocalLayoutRpc,
+  WsMemoryResetLocalLayoutRpc,
   WsSubscribeMemoryCapturesRpc,
   WsSubscribeServerConfigRpc,
   WsSubscribeServerLifecycleRpc,

@@ -6281,6 +6281,7 @@
   "a21ec79bf42b281f": "Liste",
   "be03a1999e922740": "Chronologie",
   "7f7ecc0b30b203a4": "Activité",
+  "eedbd0aa6c7fbc39": "Bilan",
   "ed47612a69b72e12": "Relier des entités",
   "8ac844416d613bac": "Relier…",
   "10f776df38397fef": "Sélectionnez maintenant l’entité à laquelle la relier",
@@ -6488,6 +6489,9 @@
   "d0b6e2aba8a5f256": "Pourquoi pas… (texte ou id du souvenir)",
   "053a3b419d20c4a1": "Pourquoi ce souvenir n’a-t-il pas été rappelé ?",
   "372def6239177529": "Expliquer",
+  "123ba83a49e114d2": "Modèle vectoriel non installé",
+  "5b3e5b3864d34e81": "Activer",
+  "626b478ff884d250": "Le rappel ne compare que les mots. Pour chercher aussi par sens, exécutez cette commande memory sur l’ordinateur qui conserve vos souvenirs :",
   "daf0736416f1bbf0": "BM25",
   "9bc1cbf3c8eec26d": "Vecteur",
   "ce959f4dbbd86733": "PPR",
@@ -6496,6 +6500,33 @@
   "9cd33d920806403f": [["tokens"], " tok"],
   "6afd2ab5a46ff90a": "Cette page nécessite le lien d’accès fourni par la commande memory. Exécutez à nouveau `memory ui` pour l’ouvrir.",
   "a3435d5c197c7985": "Aucune activité pour l’instant.",
+  "2683dc9cf3f184cb": "Annuler",
+  "56db89462364c1fd": "Rien ne requiert votre attention.",
+  "7893fa531077fab3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " souvenir attend votre avis"],
+        "other": [["count"], " souvenirs attendent votre avis"]
+      }
+    ]
+  ],
+  "fc4fa5548bafe07a": "Souvenirs à vérifier",
+  "44d4e7a2db8ab641": "Conserver",
+  "544381eaa8c9fbf0": "Oublier",
+  "d2e12a6e52bba765": "Reporter de 30 jours",
+  "5e0a998b7943dd91": "Trouvé dans vos anciens chats. Le retenir ?",
+  "994985765c9d39a5": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " chat"],
+        "other": [["count"], " chats"]
+      }
+    ]
+  ],
   "68c3fc91482c027e": "Fermer (Esc)",
   "cfbdf75fdb0c8102": "Frontend personnalisé",
   "3fe91fa543770231": "Configurer…",
@@ -10017,7 +10048,13 @@
   "7a8be2a02eeeb420": ["Aperçu agrandi de ", ["title"]],
   "d14a69aabac45068": "Zoom arrière",
   "355888dd870327db": "Ajuster à la vue",
-  "a1f81fc3fca1cdb6": "Rien n’a encore été mémorisé. Les souvenirs et les éléments qu’ils mentionnent apparaissent ici.",
+  "766de8938030d904": "Ranger la carte",
+  "f6d18c80c284d6f3": "Annuler le rangement",
+  "cea0cf979bf50465": "Ce navigateur ne peut pas afficher la carte. Utilisez plutôt la vue Liste.",
+  "2cfdaa9ba05dfcc3": "Lecture",
+  "4339602a690419bb": "Pause",
+  "60170ec8d73e9796": "Vitesse de lecture",
+  "1fd4c555afa2c8a8": "Moment",
   "f4dee37d2c7da429": "Réinitialiser le zoom",
   "ed87d2a3b152b0c5": "Zoom avant",
   "5ccfc760cd68a2d6": "Ouvrir en plein écran",
@@ -13324,6 +13361,12 @@
   "64dd566afbd1b2cb": "Vecteur",
   "910e286eed49735f": "Lieur",
   "010651762c6e957a": "Épinglé",
+  "037c6f193dee2268": "Un élément plus récent contredit ceci. Est-ce toujours vrai ?",
+  "8c3d8fab1bb06e61": "On répète aux agents que c’est faux. Est-ce toujours vrai ?",
+  "df83d14d7659f362": "Les agents s’appuient encore sur ceci. Est-ce toujours vrai ?",
+  "78936247ef9adebe": "Vous l’avez confirmé, mais rien ne l’a utilisé depuis un moment. Le conserver ?",
+  "f80d4ff585b7b6a9": "Vous l’avez épinglé il y a longtemps. Le garder épinglé ?",
+  "da8b441474aac38a": "Vous avez épinglé plus de souvenirs que les agents n’en voient. Garder celui-ci épinglé ?",
   "6b41433c0e66b9ed": "Mémorisé",
   "4480ed17d49271bf": "Remplacé",
   "34356ca72d878ebd": "Archivé ou restauré",
@@ -13335,13 +13378,12 @@
   "7bfe6d72241ff293": "Filtres",
   "d290cf921347d28d": "Portée",
   "f1d76aa6d6ca22e1": "Toutes les portées",
-  "64ad280361a632cb": "Domaine",
-  "38b4cd745281ef6a": "Tous les domaines",
   "add8142117c88d35": "Force min.",
   "a0cb97c8401acd77": "État du souvenir",
   "6c26655d2f31f7c5": ["Au ", ["when"]],
   "59e04f7f3cf2ae7c": "Terminer la modification",
   "2b9a95d588986af1": "Modifier la disposition",
+  "28ffaa0931a8b948": "Accéléré",
   "d4b97b52f3485276": [["entities"], " entités · ", ["ops"], " ops"],
   "a3660384373e69eb": [
     [
@@ -13366,6 +13408,21 @@
   "7c5b7985856aba2d": "Ajouté au premier message de chaque session d’agent. Sélectionnez un souvenir pour l’inspecter.",
   "0b94060dbf13b926": ["Environ ", ["tokens"], " jetons"],
   "501b605b361622bb": "Rien d’assez fort à inclure pour l’instant. Les souvenirs épinglés et souvent renforcés apparaissent ici.",
+  "26e4353a53a59ea0": "Votre mémoire est vide au départ. Elle grandit avec ce que vous dites à vos agents.",
+  "685483f0b3983289": "Lecture des anciens chats…",
+  "a5f1937e6d681f6c": "Démarrer avec vos anciens chats",
+  "378d07939070c906": "Ajouter un premier souvenir",
+  "04a25606c3d8478f": "Rien ne méritait d’être retenu dans vos anciens chats.",
+  "e4c70f45e04f7254": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " souvenir possible attend votre vérification."],
+        "other": [["count"], " souvenirs possibles attendent votre vérification."]
+      }
+    ]
+  ],
   "9f61ac4b81842d26": "Simuler le rappel",
   "b87e32567c874a60": "Que rappellerait un agent pour…",
   "9a1c32ef7b4c58fa": "Requête de rappel",
@@ -13391,6 +13448,11 @@
   "ef6e27672efc1dc5": "Effacé",
   "ea3d9ce5583a2acd": "Entité mise à jour",
   "a2cca28ed07dc7ed": "Déplacé sur la carte",
+  "13725a48add40e34": "Rappelé",
+  "d810a89e253fce99": "Vérifié",
+  "938b92bade8aaba7": "Condensé",
+  "934ab97c5ea1aada": "Mis en veille",
+  "4a6c317848f9c8a2": "Réveillé",
   "f5416717675d12c3": "Relié",
   "d1fa2c8aba005a85": "Délié",
   "f665845b711c6c65": "Cette entité n’existe plus.",
@@ -21673,6 +21735,10 @@
   "bc8eac5a8919c85d": "Maintenance",
   "65be55ab7a5695a0": "Labs",
   "b9048fe222bb7936": "À propos",
+  "499489aa58521355": ["Véracité ", ["truth"], " %"],
+  "98fc1f435781d967": "Contesté",
+  "9665db9756ab802e": ["Expire le ", ["date"]],
+  "bc714fa5aacee11a": "Condensé dans une analyse",
   "c9fdb65e43b1029c": "Voix",
   "b9bb3d505fb6423f": "Versions et tickets",
   "b5833e5aa46f8faa": "Partage et accès",

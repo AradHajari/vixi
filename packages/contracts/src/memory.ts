@@ -46,10 +46,19 @@ export const MemoryItem = Schema.Struct({
   weight: Schema.Number,
   tier: MemoryTier,
   entities: Schema.Array(Schema.Struct({ ...EntityRef.fields, role: Schema.String })),
+  /** Truth in [0, 1], which only evidence renews. Being recalled does not. */
+  truth: Schema.optional(Schema.Number),
+  disputed: Schema.optional(Schema.Boolean),
+  confirmedAt: Schema.optional(Schema.NullOr(Schema.Number)),
+  evidenceAt: Schema.optional(Schema.Number),
+  expiresAt: Schema.optional(Schema.NullOr(Schema.Number)),
+  reviewAt: Schema.optional(Schema.NullOr(Schema.Number)),
+  gen: Schema.optional(Schema.Number),
+  compressedInto: Schema.optional(Schema.NullOr(Schema.String)),
 });
 export type MemoryItem = typeof MemoryItem.Type;
 
-/** Mirrors `@vixi/memory`'s `DOMAINS` and `OpType`. */
+/** Graph snapshots carry no domains since memory schema v3; decoded so the wire shape stays put. */
 export const MemoryDomainId = Schema.Literals([
   "identity",
   "work",
@@ -254,14 +263,33 @@ export const MemoryRememberInput = Schema.Struct({
   about: Schema.optional(Schema.Array(Schema.String)),
   pin: Schema.optional(Schema.Boolean),
   sensitivity: Schema.optional(Schema.Number),
+  /** The user asked for this to be remembered: only the secret check applies. */
+  explicit: Schema.optional(Schema.Boolean),
 });
 export type MemoryRememberInput = typeof MemoryRememberInput.Type;
 
-export const MemoryRememberResult = Schema.Struct({
-  status: Schema.Literals(["created", "reinforced", "superseded"]),
-  memory: MemoryItem,
-  superseded: Schema.Array(MemoryItem),
-});
+/** Why a statement is not worth keeping for years. */
+export const MemoryAdmissionReason = Schema.Literals([
+  "transient_task",
+  "code_trivia",
+  "repo_docs",
+  "uninformative",
+]);
+
+export const MemoryRememberResult = Schema.Union([
+  Schema.Struct({
+    status: Schema.Literals(["created", "reinforced", "superseded"]),
+    memory: MemoryItem,
+    superseded: Schema.Array(MemoryItem),
+  }),
+  /** Not saved. The user's own statements never end up here. */
+  Schema.Struct({
+    status: Schema.Literal("rejected"),
+    reason: MemoryAdmissionReason,
+    memory: Schema.Null,
+    superseded: Schema.Tuple([]),
+  }),
+]);
 export type MemoryRememberResult = typeof MemoryRememberResult.Type;
 
 export const MemoryCorrectInput = Schema.Struct({
@@ -302,6 +330,12 @@ export class MemoryError extends Schema.TaggedError<MemoryError>()("MemoryError"
   }
 }
 
+export const MemoryGraphInput = Schema.Struct({
+  /** Also include superseded, archived and compressed memories, as time-lapse replay needs. */
+  history: Schema.optional(Schema.Boolean),
+});
+export type MemoryGraphInput = typeof MemoryGraphInput.Type;
+
 /** `ASSOC` (Hebbian), `REL` (predicate), `PART_OF`, ... between entity or memory ids. */
 export const MemoryGraphLink = Schema.Struct({
   id: Schema.String,
@@ -312,6 +346,43 @@ export const MemoryGraphLink = Schema.Struct({
   weight: Schema.Number,
 });
 export type MemoryGraphLink = typeof MemoryGraphLink.Type;
+
+export const MemoryGraphEntity = Schema.Struct({
+  id: Schema.String,
+  name: Schema.String,
+  etype: Schema.String,
+  domainId: Schema.NullOr(MemoryDomainId),
+  parentId: Schema.NullOr(Schema.String),
+  x: Schema.NullOr(Schema.Number),
+  y: Schema.NullOr(Schema.Number),
+  mass: Schema.Number,
+  createdAt: Schema.Number,
+});
+export type MemoryGraphEntity = typeof MemoryGraphEntity.Type;
+
+export const MemoryGraphMemory = Schema.Struct({
+  id: Schema.String,
+  kind: MemoryKind,
+  text: Schema.String,
+  state: MemoryState,
+  scope: Schema.String,
+  weight: Schema.Number,
+  tier: MemoryTier,
+  pinned: Schema.Boolean,
+  validFrom: Schema.Number,
+  validTo: Schema.NullOr(Schema.Number),
+  retractedAt: Schema.NullOr(Schema.Number),
+  /** The insight that absorbed it. */
+  compressedInto: Schema.NullOr(Schema.String),
+  disputed: Schema.Boolean,
+  expiresAt: Schema.NullOr(Schema.Number),
+  reviewAt: Schema.NullOr(Schema.Number),
+  /** 0 as stated, 1 for an insight distilled from other memories. */
+  gen: Schema.Number,
+  truth: Schema.Number,
+  entityIds: Schema.Array(Schema.String),
+});
+export type MemoryGraphMemory = typeof MemoryGraphMemory.Type;
 
 /** Mirrors `GraphSnapshot` in `@vixi/memory`'s `core/graph.ts`. Fetched on demand, never pushed. */
 export const MemoryGraphSnapshot = Schema.Struct({
@@ -324,34 +395,9 @@ export const MemoryGraphSnapshot = Schema.Struct({
       colorToken: Schema.String,
     }),
   ),
-  entities: Schema.Array(
-    Schema.Struct({
-      id: Schema.String,
-      name: Schema.String,
-      etype: Schema.String,
-      domainId: Schema.NullOr(MemoryDomainId),
-      parentId: Schema.NullOr(Schema.String),
-      x: Schema.NullOr(Schema.Number),
-      y: Schema.NullOr(Schema.Number),
-      mass: Schema.Number,
-    }),
-  ),
+  entities: Schema.Array(MemoryGraphEntity),
   links: Schema.Array(MemoryGraphLink),
-  memories: Schema.Array(
-    Schema.Struct({
-      id: Schema.String,
-      kind: MemoryKind,
-      text: Schema.String,
-      state: MemoryState,
-      scope: Schema.String,
-      weight: Schema.Number,
-      tier: MemoryTier,
-      pinned: Schema.Boolean,
-      validFrom: Schema.Number,
-      validTo: Schema.NullOr(Schema.Number),
-      entityIds: Schema.Array(Schema.String),
-    }),
-  ),
+  memories: Schema.Array(MemoryGraphMemory),
 });
 export type MemoryGraphSnapshot = typeof MemoryGraphSnapshot.Type;
 
@@ -372,6 +418,7 @@ export const MemoryActivityEntry = Schema.Struct({
 });
 export type MemoryActivityEntry = typeof MemoryActivityEntry.Type;
 
+/** Where entities sit on the map: synced for a user's drag, per device for automatic layout. */
 export const MemoryPlaceEntitiesInput = Schema.Struct({
   positions: Schema.Array(Schema.Struct({ id: Schema.String, x: Schema.Number, y: Schema.Number })),
 });
@@ -439,3 +486,92 @@ export const MemoryUndoCaptureInput = Schema.Struct({
   items: Schema.Array(MemoryCaptureItem),
 });
 export type MemoryUndoCaptureInput = typeof MemoryUndoCaptureInput.Type;
+
+/** A statement found in past chats. Not memory until the user keeps it. */
+export const MemoryInboxCandidate = Schema.Struct({
+  hash: Schema.String,
+  statement: Schema.String,
+  kind: MemoryKind,
+  scope: Schema.String,
+  /** The scanner that found it, such as `claude-code` or `codex`. */
+  source: Schema.String,
+  quote: Schema.NullOr(Schema.String),
+  /** Distinct chats that said it. */
+  sessions: Schema.Number,
+  score: Schema.Number,
+  at: Schema.Number,
+});
+export type MemoryInboxCandidate = typeof MemoryInboxCandidate.Type;
+
+/** One decision only the user can make. Mirrors `CheckupCard` in `@vixi/memory`'s `core/inbox.ts`. */
+export const MemoryCheckupCard = Schema.Union([
+  Schema.Struct({
+    type: Schema.Literal("memory"),
+    id: Schema.String,
+    reason: Schema.Literals([
+      "disputed",
+      "dismissed",
+      "stale",
+      "fading",
+      "pin_due",
+      "pin_overflow",
+    ]),
+    memory: MemoryItem,
+  }),
+  Schema.Struct({
+    type: Schema.Literal("candidate"),
+    id: Schema.String,
+    item: Schema.Struct({
+      ...MemoryInboxCandidate.fields,
+      id: Schema.String,
+      state: Schema.Literals(["pending", "snoozed", "kept", "forgotten"]),
+    }),
+  }),
+]);
+export type MemoryCheckupCard = typeof MemoryCheckupCard.Type;
+
+export const MemoryCheckupAction = Schema.Union([
+  Schema.Struct({
+    type: Schema.Literals(["keep", "forget", "snooze"]),
+    id: TrimmedNonEmptyString,
+  }),
+  Schema.Struct({
+    type: Schema.Literal("edit"),
+    id: TrimmedNonEmptyString,
+    statement: TrimmedNonEmptyString,
+  }),
+  Schema.Struct({ type: Schema.Literal("undo"), undoToken: TrimmedNonEmptyString }),
+]);
+export type MemoryCheckupAction = typeof MemoryCheckupAction.Type;
+
+export const MemoryCheckupResult = Schema.Struct({
+  /** The queue after the action. */
+  cards: Schema.Array(MemoryCheckupCard),
+  memory: Schema.NullOr(MemoryItem),
+  /** Pass to `undo`; null when there is nothing to take back. */
+  undoToken: Schema.NullOr(Schema.String),
+});
+export type MemoryCheckupResult = typeof MemoryCheckupResult.Type;
+
+export const MemoryBootstrapInput = Schema.Struct({
+  /** Queues what was found for Checkup. Without it the scan is a preview and writes nothing. */
+  apply: Schema.optional(Schema.Boolean),
+  /** Scanner names; every available source when omitted. */
+  sources: Schema.optional(Schema.Array(Schema.String)),
+});
+export type MemoryBootstrapInput = typeof MemoryBootstrapInput.Type;
+
+export const MemoryBootstrapResult = Schema.Struct({
+  applied: Schema.Boolean,
+  sources: Schema.Array(
+    Schema.Struct({
+      source: Schema.String,
+      sessions: Schema.Number,
+      candidates: Schema.Number,
+    }),
+  ),
+  candidates: Schema.Array(MemoryInboxCandidate),
+  /** Items new to the queue; 0 for a preview. */
+  added: Schema.Number,
+});
+export type MemoryBootstrapResult = typeof MemoryBootstrapResult.Type;

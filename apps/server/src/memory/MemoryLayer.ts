@@ -7,6 +7,7 @@ import * as Path from "effect/Path";
 
 import * as ServerConfig from "../config.ts";
 import { resolveBaseDir } from "../os-jank.ts";
+import * as MemoryBootstrap from "./MemoryBootstrap.ts";
 
 /**
  * The personal store (`~/.memory`) is shared with the CLI and every agent's MCP server, so only
@@ -46,11 +47,15 @@ export const layer = Layer.unwrap(
       devUrl: config.devUrl,
       join: path.join,
     });
-    return MemoryService.layer({
-      paths,
-      sync: personal,
-      embeddings: personal || env.MEMORY_EMBED === "1",
-    });
+    return MemoryBootstrap.layer(paths.db).pipe(
+      Layer.provideMerge(
+        MemoryService.layer({
+          paths,
+          sync: personal,
+          embeddings: personal || env.MEMORY_EMBED === "1",
+        }),
+      ),
+    );
   }),
 );
 

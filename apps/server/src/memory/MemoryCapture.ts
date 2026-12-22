@@ -89,7 +89,7 @@ const make = Effect.gen(function* () {
           turnId: input.turnId,
         })
         .pipe(Effect.option);
-      if (Option.isNone(result)) continue;
+      if (Option.isNone(result) || result.value.status === "rejected") continue;
       const { status, memory: saved, superseded } = result.value;
       items.push({
         id: saved.id,

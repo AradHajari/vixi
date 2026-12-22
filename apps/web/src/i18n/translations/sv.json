@@ -6199,6 +6199,7 @@
   "a21ec79bf42b281f": "Lista",
   "be03a1999e922740": "Tidslinje",
   "7f7ecc0b30b203a4": "Aktivitet",
+  "eedbd0aa6c7fbc39": "Genomgång",
   "ed47612a69b72e12": "Koppla entiteter",
   "8ac844416d613bac": "Koppla…",
   "10f776df38397fef": "Välj nu entiteten att koppla den till",
@@ -6390,6 +6391,9 @@
   "d0b6e2aba8a5f256": "Varför inte… (minnestext eller id)",
   "053a3b419d20c4a1": "Varför hämtades inte det här minnet?",
   "372def6239177529": "Förklara",
+  "123ba83a49e114d2": "Vektormodellen är inte installerad",
+  "5b3e5b3864d34e81": "Aktivera",
+  "626b478ff884d250": "Hämtningen matchar bara ord. Kör det här memory-kommandot på datorn där dina minnen lagras för att även matcha på betydelse:",
   "daf0736416f1bbf0": "BM25",
   "9bc1cbf3c8eec26d": "Vektor",
   "ce959f4dbbd86733": "PPR",
@@ -6398,6 +6402,33 @@
   "9cd33d920806403f": [["tokens"], " tok"],
   "6afd2ab5a46ff90a": "Den här sidan behöver åtkomstlänken från memory-kommandot. Kör `memory ui` igen för att öppna den.",
   "a3435d5c197c7985": "Ingen aktivitet än.",
+  "2683dc9cf3f184cb": "Ångra",
+  "56db89462364c1fd": "Inget behöver din uppmärksamhet.",
+  "7893fa531077fab3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " minne behöver ditt besked"],
+        "other": [["count"], " minnen behöver ditt besked"]
+      }
+    ]
+  ],
+  "fc4fa5548bafe07a": "Minnen att granska",
+  "44d4e7a2db8ab641": "Behåll",
+  "544381eaa8c9fbf0": "Glöm",
+  "d2e12a6e52bba765": "Snooza i 30 dagar",
+  "5e0a998b7943dd91": "Hittades i dina tidigare chattar. Komma ihåg det?",
+  "994985765c9d39a5": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " chatt"],
+        "other": [["count"], " chattar"]
+      }
+    ]
+  ],
   "68c3fc91482c027e": "Stäng (Esc)",
   "cfbdf75fdb0c8102": "Anpassat gränssnitt",
   "3fe91fa543770231": "Konfigurera…",
@@ -9903,7 +9934,13 @@
   "7a8be2a02eeeb420": ["Expanderad förhandsvisning av ", ["title"]],
   "d14a69aabac45068": "Zooma ut",
   "355888dd870327db": "Anpassa till vyn",
-  "a1f81fc3fca1cdb6": "Inget har sparats än. Minnen och det de nämner visas här.",
+  "766de8938030d904": "Ordna kartan",
+  "f6d18c80c284d6f3": "Ångra ordningen",
+  "cea0cf979bf50465": "Den här webbläsaren kan inte rita kartan. Använd listvyn i stället.",
+  "2cfdaa9ba05dfcc3": "Spela upp",
+  "4339602a690419bb": "Pausa",
+  "60170ec8d73e9796": "Uppspelningshastighet",
+  "1fd4c555afa2c8a8": "Tidpunkt",
   "f4dee37d2c7da429": "Återställ zoom",
   "ed87d2a3b152b0c5": "Zooma in",
   "5ccfc760cd68a2d6": "Öppna i helskärm",
@@ -13185,6 +13222,12 @@
   "64dd566afbd1b2cb": "Vektor",
   "910e286eed49735f": "Länkare",
   "010651762c6e957a": "Fäst",
+  "037c6f193dee2268": "Något nyare motsäger detta. Stämmer det fortfarande?",
+  "8c3d8fab1bb06e61": "Agenter får gång på gång höra att det här är fel. Stämmer det fortfarande?",
+  "df83d14d7659f362": "Agenter förlitar sig fortfarande på detta. Stämmer det än?",
+  "78936247ef9adebe": "Du bekräftade detta, men inget har använt det på ett tag. Behålla det?",
+  "f80d4ff585b7b6a9": "Du fäste detta för ett tag sedan. Ha kvar det fäst?",
+  "da8b441474aac38a": "Du har fler fästa minnen än vad agenter får se. Ha kvar det här fäst?",
   "6b41433c0e66b9ed": "Sparat",
   "4480ed17d49271bf": "Ersatt",
   "34356ca72d878ebd": "Arkiverat eller återställt",
@@ -13196,13 +13239,12 @@
   "7bfe6d72241ff293": "Filter",
   "d290cf921347d28d": "Omfång",
   "f1d76aa6d6ca22e1": "Alla omfång",
-  "64ad280361a632cb": "Domän",
-  "38b4cd745281ef6a": "Alla domäner",
   "add8142117c88d35": "Min. styrka",
   "a0cb97c8401acd77": "Minnets status",
   "6c26655d2f31f7c5": ["Per ", ["when"]],
   "59e04f7f3cf2ae7c": "Klar med redigering",
   "2b9a95d588986af1": "Redigera layout",
+  "28ffaa0931a8b948": "Timelapse",
   "d4b97b52f3485276": [["entities"], " entiteter · ", ["ops"], " åtgärder"],
   "a3660384373e69eb": [
     [
@@ -13227,6 +13269,21 @@
   "7c5b7985856aba2d": "Läggs till i det första meddelandet i varje agentsession. Välj ett minne för att granska det.",
   "0b94060dbf13b926": ["Ungefär ", ["tokens"], " token"],
   "501b605b361622bb": "Inget är starkt nog att ta med ännu. Fästa minnen och minnen som ofta förstärks visas här.",
+  "26e4353a53a59ea0": "Ditt minne är tomt från början. Det växer av det du berättar för dina agenter.",
+  "685483f0b3983289": "Läser tidigare chattar…",
+  "a5f1937e6d681f6c": "Börja med tidigare chattar",
+  "378d07939070c906": "Lägg till ditt första minne",
+  "04a25606c3d8478f": "Inget värt att minnas hittades i dina tidigare chattar.",
+  "e4c70f45e04f7254": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " möjligt minne väntar på din granskning."],
+        "other": [["count"], " möjliga minnen väntar på din granskning."]
+      }
+    ]
+  ],
   "9f61ac4b81842d26": "Simulera hämtning",
   "b87e32567c874a60": "Vad skulle en agent hämta för…",
   "9a1c32ef7b4c58fa": "Hämtningsfråga",
@@ -13252,6 +13309,11 @@
   "ef6e27672efc1dc5": "Raderat",
   "ea3d9ce5583a2acd": "Entitet uppdaterad",
   "a2cca28ed07dc7ed": "Flyttat på kartan",
+  "13725a48add40e34": "Hämtat",
+  "d810a89e253fce99": "Granskat",
+  "938b92bade8aaba7": "Sammanfattat",
+  "934ab97c5ea1aada": "Försatt i vila",
+  "4a6c317848f9c8a2": "Väckt",
   "f5416717675d12c3": "Kopplat",
   "d1fa2c8aba005a85": "Frånkopplat",
   "f665845b711c6c65": "Den här entiteten finns inte längre.",
@@ -21438,6 +21500,10 @@
   "bc8eac5a8919c85d": "Underhåll",
   "65be55ab7a5695a0": "Labs",
   "b9048fe222bb7936": "Om",
+  "499489aa58521355": ["Sanning ", ["truth"], " %"],
+  "98fc1f435781d967": "Ifrågasatt",
+  "9665db9756ab802e": ["Går ut ", ["date"]],
+  "bc714fa5aacee11a": "Sammanfattat till en insikt",
   "c9fdb65e43b1029c": "Röst",
   "b9bb3d505fb6423f": "Versioner och ärenden",
   "b5833e5aa46f8faa": "Delning och åtkomst",

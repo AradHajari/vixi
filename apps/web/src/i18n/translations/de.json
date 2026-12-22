@@ -6309,6 +6309,7 @@
   "a21ec79bf42b281f": "Liste",
   "be03a1999e922740": "Zeitachse",
   "7f7ecc0b30b203a4": "Aktivität",
+  "eedbd0aa6c7fbc39": "Durchsicht",
   "ed47612a69b72e12": "Entitäten verbinden",
   "8ac844416d613bac": "Verbinden…",
   "10f776df38397fef": "Wähle jetzt die Entität aus, mit der verbunden werden soll",
@@ -6515,6 +6516,9 @@
   "d0b6e2aba8a5f256": "Warum nicht… (Erinnerungstext oder ID)",
   "053a3b419d20c4a1": "Warum wurde diese Erinnerung nicht abgerufen?",
   "372def6239177529": "Erklären",
+  "123ba83a49e114d2": "Vektormodell nicht installiert",
+  "5b3e5b3864d34e81": "Aktivieren",
+  "626b478ff884d250": "Der Abruf vergleicht nur Wörter. Um auch nach Bedeutung zu suchen, führe diesen memory-Befehl auf dem Computer aus, auf dem deine Erinnerungen gespeichert sind:",
   "daf0736416f1bbf0": "BM25",
   "9bc1cbf3c8eec26d": "Vektor",
   "ce959f4dbbd86733": "PPR",
@@ -6523,6 +6527,33 @@
   "9cd33d920806403f": [["tokens"], " tok"],
   "6afd2ab5a46ff90a": "Diese Seite benötigt den Zugriffslink aus dem memory-Befehl. Führe `memory ui` erneut aus, um sie zu öffnen.",
   "a3435d5c197c7985": "Noch keine Aktivität.",
+  "2683dc9cf3f184cb": "Rückgängig",
+  "56db89462364c1fd": "Nichts erfordert deine Aufmerksamkeit.",
+  "7893fa531077fab3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " Erinnerung braucht deine Entscheidung"],
+        "other": [["count"], " Erinnerungen brauchen deine Entscheidung"]
+      }
+    ]
+  ],
+  "fc4fa5548bafe07a": "Zu prüfende Erinnerungen",
+  "44d4e7a2db8ab641": "Behalten",
+  "544381eaa8c9fbf0": "Vergessen",
+  "d2e12a6e52bba765": "30 Tage zurückstellen",
+  "5e0a998b7943dd91": "In deinen früheren Chats gefunden. Merken?",
+  "994985765c9d39a5": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " Chat"],
+        "other": [["count"], " Chats"]
+      }
+    ]
+  ],
   "68c3fc91482c027e": "Schließen (Esc)",
   "cfbdf75fdb0c8102": "Eigenes Frontend",
   "3fe91fa543770231": "Konfigurieren…",
@@ -10038,7 +10069,13 @@
   "7a8be2a02eeeb420": ["Vergrößerte Vorschau von ", ["title"]],
   "d14a69aabac45068": "Verkleinern",
   "355888dd870327db": "An Ansicht anpassen",
-  "a1f81fc3fca1cdb6": "Noch nichts gemerkt. Erinnerungen und die Dinge, die sie erwähnen, erscheinen hier.",
+  "766de8938030d904": "Karte ordnen",
+  "f6d18c80c284d6f3": "Ordnen rückgängig machen",
+  "cea0cf979bf50465": "Dieser Browser kann die Karte nicht darstellen. Verwende stattdessen die Listenansicht.",
+  "2cfdaa9ba05dfcc3": "Abspielen",
+  "4339602a690419bb": "Pausieren",
+  "60170ec8d73e9796": "Wiedergabegeschwindigkeit",
+  "1fd4c555afa2c8a8": "Zeitpunkt",
   "f4dee37d2c7da429": "Zoom zurücksetzen",
   "ed87d2a3b152b0c5": "Vergrößern",
   "5ccfc760cd68a2d6": "Vollbild öffnen",
@@ -13373,6 +13410,12 @@
   "64dd566afbd1b2cb": "Vektor",
   "910e286eed49735f": "Verknüpfer",
   "010651762c6e957a": "Angeheftet",
+  "037c6f193dee2268": "Etwas Neueres widerspricht dem. Stimmt es noch?",
+  "8c3d8fab1bb06e61": "Agenten hören immer wieder, dass das falsch ist. Stimmt es noch?",
+  "df83d14d7659f362": "Agenten stützen sich noch darauf. Stimmt es noch?",
+  "78936247ef9adebe": "Du hast das bestätigt, aber es wurde länger nicht verwendet. Behalten?",
+  "f80d4ff585b7b6a9": "Du hast das vor längerer Zeit angeheftet. Angeheftet lassen?",
+  "da8b441474aac38a": "Du hast mehr angeheftet, als Agenten zu sehen bekommen. Diese Erinnerung angeheftet lassen?",
   "6b41433c0e66b9ed": "Gemerkt",
   "4480ed17d49271bf": "Ersetzt",
   "34356ca72d878ebd": "Archiviert oder wiederhergestellt",
@@ -13384,13 +13427,12 @@
   "7bfe6d72241ff293": "Filter",
   "d290cf921347d28d": "Bereich",
   "f1d76aa6d6ca22e1": "Alle Bereiche",
-  "64ad280361a632cb": "Domäne",
-  "38b4cd745281ef6a": "Alle Domänen",
   "add8142117c88d35": "Min. Stärke",
   "a0cb97c8401acd77": "Status der Erinnerung",
   "6c26655d2f31f7c5": ["Stand ", ["when"]],
   "59e04f7f3cf2ae7c": "Bearbeitung beenden",
   "2b9a95d588986af1": "Layout bearbeiten",
+  "28ffaa0931a8b948": "Zeitraffer",
   "d4b97b52f3485276": [["entities"], " Entitäten · ", ["ops"], " Ops"],
   "a3660384373e69eb": [
     [
@@ -13415,6 +13457,21 @@
   "7c5b7985856aba2d": "Wird der ersten Nachricht jeder Agentensitzung hinzugefügt. Wähle eine Erinnerung aus, um sie anzusehen.",
   "0b94060dbf13b926": ["Etwa ", ["tokens"], " Tokens"],
   "501b605b361622bb": "Noch nichts stark genug, um aufgenommen zu werden. Angeheftete und oft bestärkte Erinnerungen erscheinen hier.",
+  "26e4353a53a59ea0": "Dein Gedächtnis ist anfangs leer. Es wächst mit dem, was du deinen Agenten erzählst.",
+  "685483f0b3983289": "Frühere Chats werden gelesen…",
+  "a5f1937e6d681f6c": "Mit früheren Chats starten",
+  "378d07939070c906": "Erste Erinnerung hinzufügen",
+  "04a25606c3d8478f": "In deinen früheren Chats fand sich nichts Merkenswertes.",
+  "e4c70f45e04f7254": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " mögliche Erinnerung wartet auf deine Prüfung."],
+        "other": [["count"], " mögliche Erinnerungen warten auf deine Prüfung."]
+      }
+    ]
+  ],
   "9f61ac4b81842d26": "Abruf simulieren",
   "b87e32567c874a60": "Was würde ein Agent abrufen für…",
   "9a1c32ef7b4c58fa": "Abrufanfrage",
@@ -13440,6 +13497,11 @@
   "ef6e27672efc1dc5": "Gelöscht",
   "ea3d9ce5583a2acd": "Entität aktualisiert",
   "a2cca28ed07dc7ed": "Auf der Karte verschoben",
+  "13725a48add40e34": "Abgerufen",
+  "d810a89e253fce99": "Geprüft",
+  "938b92bade8aaba7": "Verdichtet",
+  "934ab97c5ea1aada": "In den Ruhezustand versetzt",
+  "4a6c317848f9c8a2": "Aufgeweckt",
   "f5416717675d12c3": "Verknüpft",
   "d1fa2c8aba005a85": "Verknüpfung entfernt",
   "f665845b711c6c65": "Diese Entität existiert nicht mehr.",
@@ -21622,6 +21684,10 @@
   "bc8eac5a8919c85d": "Wartung",
   "65be55ab7a5695a0": "Labs",
   "b9048fe222bb7936": "Info",
+  "499489aa58521355": ["Wahrheit ", ["truth"], " %"],
+  "98fc1f435781d967": "Umstritten",
+  "9665db9756ab802e": ["Läuft am ", ["date"], " ab"],
+  "bc714fa5aacee11a": "In einer Erkenntnis zusammengefasst",
   "c9fdb65e43b1029c": "Spracheingabe",
   "b9bb3d505fb6423f": "Versionskontrolle & Issues",
   "b5833e5aa46f8faa": "Freigabe & Zugriff",

@@ -2,7 +2,10 @@ import {
   MemoryError,
   WS_METHODS,
   type MemoryActivityInput,
+  type MemoryBootstrapInput,
+  type MemoryCheckupAction,
   type MemoryConnectInput,
+  type MemoryGraphInput,
   type MemoryOpType,
   type MemoryPlaceEntitiesInput,
   type MemoryScopeInput,
@@ -19,6 +22,7 @@ import * as SubscriptionRef from "effect/SubscriptionRef";
 
 import * as ThreadManagementService from "../orchestration-v2/ThreadManagementService.ts";
 import * as ProjectService from "../project/ProjectService.ts";
+import * as MemoryBootstrap from "./MemoryBootstrap.ts";
 import * as MemoryCapture from "./MemoryCapture.ts";
 
 const ACTIVITY_LIMIT = 500;
@@ -71,6 +75,7 @@ export const resolveScopeContext = Effect.fn("MemoryRpc.resolveScopeContext")(fu
 /** WebSocket handlers; each is a thin call into MemoryService. */
 export const makeHandlers = Effect.gen(function* () {
   const memory = yield* MemoryService.MemoryService;
+  const memoryBootstrap = yield* MemoryBootstrap.MemoryBootstrap;
   const memoryCapture = yield* MemoryCapture.MemoryCapture;
   const threads = yield* ThreadManagementService.ThreadManagementService;
   const projects = yield* ProjectService.ProjectService;
@@ -121,6 +126,7 @@ export const makeHandlers = Effect.gen(function* () {
         readonly about?: ReadonlyArray<string> | undefined;
         readonly pin?: boolean | undefined;
         readonly sensitivity?: number | undefined;
+        readonly explicit?: boolean | undefined;
       },
     ) {
       const context = yield* scope(input);
@@ -133,6 +139,7 @@ export const makeHandlers = Effect.gen(function* () {
           about: input.about,
           pin: input.pin,
           sensitivity: input.sensitivity,
+          explicit: input.explicit,
         },
         context,
         { sourceKind: "ui" },
@@ -171,8 +178,8 @@ export const makeHandlers = Effect.gen(function* () {
     },
     [WS_METHODS.subscribeMemoryRevision]: (_input: Record<string, never>) =>
       SubscriptionRef.changes(memory.revision).pipe(Stream.changes),
-    [WS_METHODS.memoryGraph]: (_input: Record<string, never>) =>
-      memory.graph().pipe(Effect.mapError(toMemoryError)),
+    [WS_METHODS.memoryGraph]: (input: MemoryGraphInput) =>
+      memory.graph({ history: input.history }).pipe(Effect.mapError(toMemoryError)),
     [WS_METHODS.memoryActivity]: (input: MemoryActivityInput) =>
       memory
         .activity(
@@ -192,6 +199,16 @@ export const makeHandlers = Effect.gen(function* () {
       memory.consolidate().pipe(Effect.mapError(toMemoryError)),
     [WS_METHODS.memoryUndoCapture]: (input: MemoryUndoCaptureInput) =>
       memory.undoCapture(input.items).pipe(Effect.as({}), Effect.mapError(toMemoryError)),
+    [WS_METHODS.memoryCheckup]: (_input: Record<string, never>) =>
+      memory.checkup.pipe(Effect.mapError(toMemoryError)),
+    [WS_METHODS.memoryResolveCheckup]: (input: MemoryCheckupAction) =>
+      memory.resolveCheckup(input).pipe(Effect.mapError(toMemoryError)),
+    [WS_METHODS.memoryBootstrap]: (input: MemoryBootstrapInput) =>
+      memoryBootstrap.scan(input).pipe(Effect.mapError(toMemoryError)),
+    [WS_METHODS.memorySaveLocalLayout]: (input: MemoryPlaceEntitiesInput) =>
+      memory.saveLocalLayout(input.positions).pipe(Effect.as({}), Effect.mapError(toMemoryError)),
+    [WS_METHODS.memoryResetLocalLayout]: (_input: Record<string, never>) =>
+      memory.resetLocalLayout.pipe(Effect.as({}), Effect.mapError(toMemoryError)),
     [WS_METHODS.subscribeMemoryCaptures]: (_input: Record<string, never>) => memoryCapture.events,
   };
 });

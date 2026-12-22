@@ -6,11 +6,9 @@ import * as NodeFSP from "node:fs/promises";
 import * as NodeModule from "node:module";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
-import * as NodeURL from "node:url";
-import * as esbuild from "esbuild";
 
-const root = NodePath.join(NodePath.dirname(NodeURL.fileURLToPath(import.meta.url)), "..");
-const pkg = JSON.parse(await NodeFSP.readFile(NodePath.join(root, "package.json"), "utf8"));
+import { buildCli, buildUi, pkg, root } from "./bundle.mjs";
+
 const version = `${pkg.version}+${new Date().toISOString().replace(/[-:]|\.\d+/g, "")}`;
 const exists = (path) =>
   NodeFSP.stat(path).then(
@@ -23,72 +21,15 @@ const installIndex = args.indexOf("--install");
 
 const cliOut = NodePath.join(root, "dist/cli.mjs");
 await NodeFSP.rm(NodePath.join(root, "dist"), { recursive: true, force: true });
-await esbuild.build({
-  absWorkingDir: root,
-  entryPoints: ["src/cli/main.ts"],
-  outfile: cliOut,
-  bundle: true,
-  platform: "node",
-  format: "esm",
-  target: "node24",
-  // Optional native runtime for embeddings; loaded with a dynamic import that falls back to null.
-  external: ["onnxruntime-node"],
-  banner: {
-    js: `#!/usr/bin/env node\n// personal-memory-cli ${version}\nimport { createRequire as __memoryCreateRequire } from "node:module";\nconst require = __memoryCreateRequire(import.meta.url);`,
-  },
-  define: { __MEMORY_CLI_VERSION__: JSON.stringify(version) },
-  legalComments: "none",
-  logLevel: "warning",
-});
-await NodeFSP.chmod(cliOut, 0o755);
+await buildCli({ outfile: cliOut, version });
 console.log(`built ${cliOut} (${version})`);
 
-const uiEntry = NodePath.join(root, "src/ui/standalone/main.tsx");
-const uiHtml = NodePath.join(root, "src/ui/standalone/index.html");
-const uiStyles = NodePath.join(root, "src/ui/styles.css");
-const uiOut = NodePath.join(root, "dist-ui");
 if (args.includes("--cli-only")) {
   console.log("skipped UI (--cli-only)");
-} else if ((await exists(uiEntry)) && (await exists(uiHtml))) {
-  await NodeFSP.rm(uiOut, { recursive: true, force: true });
-  const assets = NodePath.join(uiOut, "assets");
-  const loader = { ".woff2": "file", ".woff": "file", ".png": "file", ".svg": "file" };
-  const result = await esbuild.build({
-    absWorkingDir: root,
-    entryPoints: [uiEntry],
-    outfile: NodePath.join(assets, "app.js"),
-    bundle: true,
-    platform: "browser",
-    format: "esm",
-    target: "es2022",
-    jsx: "automatic",
-    minify: true,
-    loader,
-    assetNames: "[name]-[hash]",
-    define: { "process.env.NODE_ENV": '"production"' },
-    metafile: true,
-    legalComments: "none",
-    logLevel: "warning",
-  });
-  const cssOut = NodePath.join(assets, "app.css");
-  if (!Object.keys(result.metafile.outputs).some((out) => NodePath.resolve(root, out) === cssOut)) {
-    if (await exists(uiStyles)) {
-      await esbuild.build({
-        absWorkingDir: root,
-        entryPoints: [uiStyles],
-        outfile: cssOut,
-        bundle: true,
-        minify: true,
-        loader,
-        assetNames: "[name]-[hash]",
-        logLevel: "warning",
-      });
-    }
-  }
-  await NodeFSP.cp(uiHtml, NodePath.join(uiOut, "index.html"));
-  console.log(`built ${uiOut}`);
 } else {
-  console.warn(`skipped UI: ${uiEntry} or ${uiHtml} is missing`);
+  const uiOut = NodePath.join(root, "dist-ui");
+  await buildUi(uiOut);
+  console.log(`built ${uiOut}`);
 }
 
 if (installIndex >= 0) {

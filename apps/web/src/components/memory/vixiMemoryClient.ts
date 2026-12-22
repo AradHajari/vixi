@@ -43,22 +43,7 @@ export function createVixiMemoryClient(input: {
         }
         throw error;
       }),
-    // The wire snapshot does not carry the v3 fields yet.
-    graph: () =>
-      run(memoryEnvironment.graph, {}).then((graph) => ({
-        ...graph,
-        entities: graph.entities.map((entity) => ({ createdAt: 0, ...entity })),
-        memories: graph.memories.map((memory) => ({
-          retractedAt: null,
-          compressedInto: null,
-          disputed: false,
-          expiresAt: null,
-          reviewAt: null,
-          gen: 0,
-          truth: 1,
-          ...memory,
-        })),
-      })),
+    graph: (options) => run(memoryEnvironment.graph, { history: options?.history }),
     // The wire omits `included` (a subset of `candidates`) to halve the payload.
     explain: (query) =>
       run(memoryEnvironment.explain, { ...scope, ...query }).then((result) => ({
@@ -79,6 +64,16 @@ export function createVixiMemoryClient(input: {
       ),
     placeEntities: (positions) =>
       run(memoryEnvironment.placeEntities, { positions }, { write: true }).then(() => undefined),
+    // The map saves its layout by itself, so a viewer who may not write memory just goes without.
+    saveLocalLayout: async (positions) => {
+      if (!registry.get(memoryEnvironment.saveLocalLayout.permissionAtom(environmentId))) return;
+      await run(memoryEnvironment.saveLocalLayout, { positions });
+    },
+    resetLocalLayout: () =>
+      run(memoryEnvironment.resetLocalLayout, {}, { write: true }).then(() => undefined),
+    checkup: () => run(memoryEnvironment.checkup, {}),
+    resolveCheckup: (action) => run(memoryEnvironment.resolveCheckup, action, { write: true }),
+    bootstrap: (options) => run(memoryEnvironment.bootstrap, options ?? {}, { write: true }),
     connect: (value) =>
       run(memoryEnvironment.connect, value, { write: true }).then(() => undefined),
     syncStatus: () => run(memoryEnvironment.readSyncStatus, {}),

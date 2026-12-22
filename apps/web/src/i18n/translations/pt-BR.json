@@ -6246,6 +6246,7 @@
   "a21ec79bf42b281f": "Lista",
   "be03a1999e922740": "Linha do tempo",
   "7f7ecc0b30b203a4": "Atividade",
+  "eedbd0aa6c7fbc39": "Revisão",
   "ed47612a69b72e12": "Conectar entidades",
   "8ac844416d613bac": "Conectar…",
   "10f776df38397fef": "Agora selecione a entidade à qual conectá-la",
@@ -6447,6 +6448,9 @@
   "d0b6e2aba8a5f256": "Por que não… (texto ou id da memória)",
   "053a3b419d20c4a1": "Por que esta memória não foi recuperada?",
   "372def6239177529": "Explicar",
+  "123ba83a49e114d2": "Modelo vetorial não instalado",
+  "5b3e5b3864d34e81": "Ativar",
+  "626b478ff884d250": "A recuperação compara apenas palavras. Para buscar também por significado, execute este comando do memory no computador que guarda suas memórias:",
   "daf0736416f1bbf0": "BM25",
   "9bc1cbf3c8eec26d": "Vetor",
   "ce959f4dbbd86733": "PPR",
@@ -6455,6 +6459,33 @@
   "9cd33d920806403f": [["tokens"], " tok"],
   "6afd2ab5a46ff90a": "Esta página precisa do link de acesso do comando memory. Execute `memory ui` novamente para abri-la.",
   "a3435d5c197c7985": "Nenhuma atividade ainda.",
+  "2683dc9cf3f184cb": "Desfazer",
+  "56db89462364c1fd": "Nada precisa da sua atenção.",
+  "7893fa531077fab3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " memória precisa da sua decisão"],
+        "other": [["count"], " memórias precisam da sua decisão"]
+      }
+    ]
+  ],
+  "fc4fa5548bafe07a": "Memórias para revisar",
+  "44d4e7a2db8ab641": "Manter",
+  "544381eaa8c9fbf0": "Esquecer",
+  "d2e12a6e52bba765": "Adiar 30 dias",
+  "5e0a998b7943dd91": "Encontrado nos seus chats anteriores. Lembrar disto?",
+  "994985765c9d39a5": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " chat"],
+        "other": [["count"], " chats"]
+      }
+    ]
+  ],
   "68c3fc91482c027e": "Fechar (Esc)",
   "cfbdf75fdb0c8102": "Frontend personalizado",
   "3fe91fa543770231": "Configurar…",
@@ -9987,7 +10018,13 @@
   "7a8be2a02eeeb420": ["Pré-visualização expandida de ", ["title"]],
   "d14a69aabac45068": "Diminuir zoom",
   "355888dd870327db": "Ajustar à tela",
-  "a1f81fc3fca1cdb6": "Nada foi lembrado ainda. As memórias e as coisas que elas mencionam aparecem aqui.",
+  "766de8938030d904": "Organizar mapa",
+  "f6d18c80c284d6f3": "Desfazer organização",
+  "cea0cf979bf50465": "Este navegador não consegue desenhar o mapa. Use a visualização Lista.",
+  "2cfdaa9ba05dfcc3": "Reproduzir",
+  "4339602a690419bb": "Pausar",
+  "60170ec8d73e9796": "Velocidade de reprodução",
+  "1fd4c555afa2c8a8": "Momento",
   "f4dee37d2c7da429": "Redefinir zoom",
   "ed87d2a3b152b0c5": "Aumentar zoom",
   "5ccfc760cd68a2d6": "Abrir em tela cheia",
@@ -13280,6 +13317,12 @@
   "64dd566afbd1b2cb": "Vetor",
   "910e286eed49735f": "Vinculador",
   "010651762c6e957a": "Fixa",
+  "037c6f193dee2268": "Algo mais recente contradiz isto. Ainda é verdade?",
+  "8c3d8fab1bb06e61": "Os agentes sempre ouvem que isto está errado. Ainda é verdade?",
+  "df83d14d7659f362": "Os agentes ainda se baseiam nisto. Ainda é verdade?",
+  "78936247ef9adebe": "Você confirmou isto, mas nada o usa há algum tempo. Manter?",
+  "f80d4ff585b7b6a9": "Você fixou isto há algum tempo. Manter fixada?",
+  "da8b441474aac38a": "Você tem mais memórias fixadas do que os agentes veem. Manter esta fixada?",
   "6b41433c0e66b9ed": "Lembrada",
   "4480ed17d49271bf": "Substituída",
   "34356ca72d878ebd": "Arquivada ou restaurada",
@@ -13291,13 +13334,12 @@
   "7bfe6d72241ff293": "Filtros",
   "d290cf921347d28d": "Escopo",
   "f1d76aa6d6ca22e1": "Todos os escopos",
-  "64ad280361a632cb": "Domínio",
-  "38b4cd745281ef6a": "Todos os domínios",
   "add8142117c88d35": "Força mín.",
   "a0cb97c8401acd77": "Estado da memória",
   "6c26655d2f31f7c5": ["Em ", ["when"]],
   "59e04f7f3cf2ae7c": "Concluir edição",
   "2b9a95d588986af1": "Editar layout",
+  "28ffaa0931a8b948": "Time-lapse",
   "d4b97b52f3485276": [["entities"], " entidades · ", ["ops"], " operações"],
   "a3660384373e69eb": [
     [
@@ -13322,6 +13364,21 @@
   "7c5b7985856aba2d": "Adicionado à primeira mensagem de cada sessão de agente. Selecione uma memória para inspecioná-la.",
   "0b94060dbf13b926": ["Cerca de ", ["tokens"], " tokens"],
   "501b605b361622bb": "Nada forte o bastante para incluir ainda. Memórias fixadas e reforçadas com frequência aparecem aqui.",
+  "26e4353a53a59ea0": "Sua memória começa vazia. Ela cresce com o que você conta aos seus agentes.",
+  "685483f0b3983289": "Lendo chats anteriores…",
+  "a5f1937e6d681f6c": "Começar com chats anteriores",
+  "378d07939070c906": "Adicionar a primeira memória",
+  "04a25606c3d8478f": "Nada que valesse a pena lembrar apareceu nos seus chats anteriores.",
+  "e4c70f45e04f7254": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " possível memória aguarda sua revisão."],
+        "other": [["count"], " possíveis memórias aguardam sua revisão."]
+      }
+    ]
+  ],
   "9f61ac4b81842d26": "Simular recuperação",
   "b87e32567c874a60": "O que um agente recuperaria para…",
   "9a1c32ef7b4c58fa": "Consulta de recuperação",
@@ -13347,6 +13404,11 @@
   "ef6e27672efc1dc5": "Apagada",
   "ea3d9ce5583a2acd": "Entidade atualizada",
   "a2cca28ed07dc7ed": "Movida no mapa",
+  "13725a48add40e34": "Recuperada",
+  "d810a89e253fce99": "Revisada",
+  "938b92bade8aaba7": "Condensada",
+  "934ab97c5ea1aada": "Colocada em repouso",
+  "4a6c317848f9c8a2": "Reativada",
   "f5416717675d12c3": "Vinculada",
   "d1fa2c8aba005a85": "Desvinculada",
   "f665845b711c6c65": "Esta entidade não existe mais.",
@@ -21574,6 +21636,10 @@
   "bc8eac5a8919c85d": "Manutenção",
   "65be55ab7a5695a0": "Labs",
   "b9048fe222bb7936": "Sobre",
+  "499489aa58521355": ["Veracidade ", ["truth"], "%"],
+  "98fc1f435781d967": "Contestada",
+  "9665db9756ab802e": ["Expira em ", ["date"]],
+  "bc714fa5aacee11a": "Condensada em um insight",
   "c9fdb65e43b1029c": "Voz",
   "b9bb3d505fb6423f": "Versões e issues",
   "b5833e5aa46f8faa": "Compartilhamento",

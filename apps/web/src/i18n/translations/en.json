@@ -6132,6 +6132,7 @@
   "a21ec79bf42b281f": "List",
   "be03a1999e922740": "Timeline",
   "7f7ecc0b30b203a4": "Activity",
+  "eedbd0aa6c7fbc39": "Checkup",
   "ed47612a69b72e12": "Connect entities",
   "8ac844416d613bac": "Connect…",
   "10f776df38397fef": "Now select the entity to connect it to",
@@ -6323,6 +6324,9 @@
   "d0b6e2aba8a5f256": "Why not… (memory text or id)",
   "053a3b419d20c4a1": "Why was this memory not recalled?",
   "372def6239177529": "Explain",
+  "123ba83a49e114d2": "Vector model not installed",
+  "5b3e5b3864d34e81": "Enable",
+  "626b478ff884d250": "Recall is matching words only. To also match by meaning, run this memory command on the computer that stores your memories:",
   "daf0736416f1bbf0": "BM25",
   "9bc1cbf3c8eec26d": "Vector",
   "ce959f4dbbd86733": "PPR",
@@ -6331,6 +6335,33 @@
   "9cd33d920806403f": [["tokens"], " tok"],
   "6afd2ab5a46ff90a": "This page needs the access link from the memory command. Run `memory ui` again to open it.",
   "a3435d5c197c7985": "No activity yet.",
+  "2683dc9cf3f184cb": "Undo",
+  "56db89462364c1fd": "Nothing needs your attention.",
+  "7893fa531077fab3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " memory needs your word"],
+        "other": [["count"], " memories need your word"]
+      }
+    ]
+  ],
+  "fc4fa5548bafe07a": "Memories to review",
+  "44d4e7a2db8ab641": "Keep",
+  "544381eaa8c9fbf0": "Forget",
+  "d2e12a6e52bba765": "Snooze 30 days",
+  "5e0a998b7943dd91": "Found in your past chats. Remember it?",
+  "994985765c9d39a5": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " chat"],
+        "other": [["count"], " chats"]
+      }
+    ]
+  ],
   "68c3fc91482c027e": "Close (Esc)",
   "cfbdf75fdb0c8102": "Custom frontend",
   "3fe91fa543770231": "Configure…",
@@ -9798,7 +9829,13 @@
   "7a8be2a02eeeb420": ["Expanded ", ["title"], " preview"],
   "d14a69aabac45068": "Zoom out",
   "355888dd870327db": "Fit to view",
-  "a1f81fc3fca1cdb6": "Nothing remembered yet. Memories and the things they mention appear here.",
+  "766de8938030d904": "Tidy map",
+  "f6d18c80c284d6f3": "Undo tidy",
+  "cea0cf979bf50465": "This browser can't draw the map. Use the List view instead.",
+  "2cfdaa9ba05dfcc3": "Play",
+  "4339602a690419bb": "Pause",
+  "60170ec8d73e9796": "Playback speed",
+  "1fd4c555afa2c8a8": "Point in time",
   "f4dee37d2c7da429": "Reset zoom",
   "ed87d2a3b152b0c5": "Zoom in",
   "5ccfc760cd68a2d6": "Open full screen",
@@ -13039,6 +13076,12 @@
   "64dd566afbd1b2cb": "Vector",
   "910e286eed49735f": "Linker",
   "010651762c6e957a": "Sticky",
+  "037c6f193dee2268": "Something newer contradicts this. Still true?",
+  "8c3d8fab1bb06e61": "Agents keep being told this is wrong. Still true?",
+  "df83d14d7659f362": "Agents still rely on this. Still true?",
+  "78936247ef9adebe": "You confirmed this, but nothing has used it for a while. Keep it?",
+  "f80d4ff585b7b6a9": "You pinned this a while ago. Keep it pinned?",
+  "da8b441474aac38a": "You have more pins than agents are shown. Keep this one pinned?",
   "6b41433c0e66b9ed": "Remembered",
   "4480ed17d49271bf": "Replaced",
   "34356ca72d878ebd": "Archived or restored",
@@ -13050,13 +13093,12 @@
   "7bfe6d72241ff293": "Filters",
   "d290cf921347d28d": "Scope",
   "f1d76aa6d6ca22e1": "All scopes",
-  "64ad280361a632cb": "Domain",
-  "38b4cd745281ef6a": "All domains",
   "add8142117c88d35": "Min. strength",
   "a0cb97c8401acd77": "Memory state",
   "6c26655d2f31f7c5": ["As of ", ["when"]],
   "59e04f7f3cf2ae7c": "Done editing",
   "2b9a95d588986af1": "Edit layout",
+  "28ffaa0931a8b948": "Time-lapse",
   "d4b97b52f3485276": [["entities"], " entities · ", ["ops"], " ops"],
   "a3660384373e69eb": [
     [
@@ -13081,6 +13123,21 @@
   "7c5b7985856aba2d": "Added to the first message of each agent session. Select a memory to inspect it.",
   "0b94060dbf13b926": ["About ", ["tokens"], " tokens"],
   "501b605b361622bb": "Nothing strong enough to include yet. Pinned memories and ones reinforced often show up here.",
+  "26e4353a53a59ea0": "Your memory starts empty. It grows from what you tell your agents.",
+  "685483f0b3983289": "Reading past chats…",
+  "a5f1937e6d681f6c": "Bootstrap from past chats",
+  "378d07939070c906": "Add first memory",
+  "04a25606c3d8478f": "Nothing worth remembering turned up in your past chats.",
+  "e4c70f45e04f7254": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " possible memory is waiting for your review."],
+        "other": [["count"], " possible memories are waiting for your review."]
+      }
+    ]
+  ],
   "9f61ac4b81842d26": "Simulate recall",
   "b87e32567c874a60": "What would an agent recall for…",
   "9a1c32ef7b4c58fa": "Recall query",
@@ -13106,6 +13163,11 @@
   "ef6e27672efc1dc5": "Erased",
   "ea3d9ce5583a2acd": "Entity updated",
   "a2cca28ed07dc7ed": "Moved on the map",
+  "13725a48add40e34": "Recalled",
+  "d810a89e253fce99": "Reviewed",
+  "938b92bade8aaba7": "Condensed",
+  "934ab97c5ea1aada": "Put to sleep",
+  "4a6c317848f9c8a2": "Woken up",
   "f5416717675d12c3": "Linked",
   "d1fa2c8aba005a85": "Unlinked",
   "f665845b711c6c65": "This entity no longer exists.",
@@ -21296,6 +21358,10 @@
   "bc8eac5a8919c85d": "Maintenance",
   "65be55ab7a5695a0": "Labs",
   "b9048fe222bb7936": "About",
+  "499489aa58521355": ["Truth ", ["truth"], "%"],
+  "98fc1f435781d967": "Disputed",
+  "9665db9756ab802e": ["Expires ", ["date"]],
+  "bc714fa5aacee11a": "Condensed into an insight",
   "c9fdb65e43b1029c": "Voice",
   "b9bb3d505fb6423f": "Source control & issues",
   "b5833e5aa46f8faa": "Sharing & access",

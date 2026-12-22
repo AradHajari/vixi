@@ -100,6 +100,26 @@ export const memoryEnvironment = {
     label: "environment-data:memory:undo-capture",
     tag: WS_METHODS.memoryUndoCapture,
   }),
+  checkup: createEnvironmentRpcCommand(connectionAtomRuntime, {
+    label: "environment-data:memory:checkup",
+    tag: WS_METHODS.memoryCheckup,
+  }),
+  resolveCheckup: createEnvironmentRpcCommand(connectionAtomRuntime, {
+    label: "environment-data:memory:resolve-checkup",
+    tag: WS_METHODS.memoryResolveCheckup,
+  }),
+  bootstrap: createEnvironmentRpcCommand(connectionAtomRuntime, {
+    label: "environment-data:memory:bootstrap",
+    tag: WS_METHODS.memoryBootstrap,
+  }),
+  saveLocalLayout: createEnvironmentRpcCommand(connectionAtomRuntime, {
+    label: "environment-data:memory:save-local-layout",
+    tag: WS_METHODS.memorySaveLocalLayout,
+  }),
+  resetLocalLayout: createEnvironmentRpcCommand(connectionAtomRuntime, {
+    label: "environment-data:memory:reset-local-layout",
+    tag: WS_METHODS.memoryResetLocalLayout,
+  }),
 };
 
 const FALSE_ATOM = Atom.make(false).pipe(Atom.withLabel("web-memory-supported:none"));

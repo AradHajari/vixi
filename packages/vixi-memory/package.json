@@ -1,6 +1,6 @@
 {
   "name": "@vixi/memory",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Personal, local-first weighted graph memory shared by every coding agent: op-log, plasticity, scoped hybrid recall, encrypted sync.",
   "license": "MIT",
@@ -40,6 +40,10 @@
     "./importers": {
       "types": "./src/importers/index.ts",
       "import": "./src/importers/index.ts"
+    },
+    "./history": {
+      "types": "./src/history/index.ts",
+      "import": "./src/history/index.ts"
     },
     "./ui": {
       "types": "./src/ui/index.ts",

@@ -6246,6 +6246,7 @@
   "a21ec79bf42b281f": "Lista",
   "be03a1999e922740": "Cronología",
   "7f7ecc0b30b203a4": "Actividad",
+  "eedbd0aa6c7fbc39": "Revisión",
   "ed47612a69b72e12": "Conectar entidades",
   "8ac844416d613bac": "Conectar…",
   "10f776df38397fef": "Ahora selecciona la entidad con la que conectarla",
@@ -6447,6 +6448,9 @@
   "d0b6e2aba8a5f256": "¿Por qué no…? (texto o id del recuerdo)",
   "053a3b419d20c4a1": "¿Por qué no se recuperó este recuerdo?",
   "372def6239177529": "Explicar",
+  "123ba83a49e114d2": "Modelo vectorial no instalado",
+  "5b3e5b3864d34e81": "Activar",
+  "626b478ff884d250": "La recuperación solo compara palabras. Para buscar también por significado, ejecuta este comando de memory en el equipo que guarda tus recuerdos:",
   "daf0736416f1bbf0": "BM25",
   "9bc1cbf3c8eec26d": "Vector",
   "ce959f4dbbd86733": "PPR",
@@ -6455,6 +6459,33 @@
   "9cd33d920806403f": [["tokens"], " tok"],
   "6afd2ab5a46ff90a": "Esta página necesita el enlace de acceso del comando memory. Vuelve a ejecutar `memory ui` para abrirla.",
   "a3435d5c197c7985": "Aún no hay actividad.",
+  "2683dc9cf3f184cb": "Deshacer",
+  "56db89462364c1fd": "Nada requiere tu atención.",
+  "7893fa531077fab3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " recuerdo necesita tu decisión"],
+        "other": [["count"], " recuerdos necesitan tu decisión"]
+      }
+    ]
+  ],
+  "fc4fa5548bafe07a": "Recuerdos por revisar",
+  "44d4e7a2db8ab641": "Conservar",
+  "544381eaa8c9fbf0": "Olvidar",
+  "d2e12a6e52bba765": "Posponer 30 días",
+  "5e0a998b7943dd91": "Encontrado en tus chats anteriores. ¿Recordarlo?",
+  "994985765c9d39a5": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " chat"],
+        "other": [["count"], " chats"]
+      }
+    ]
+  ],
   "68c3fc91482c027e": "Cerrar (Esc)",
   "cfbdf75fdb0c8102": "Frontend personalizado",
   "3fe91fa543770231": "Configurar…",
@@ -9947,7 +9978,13 @@
   "7a8be2a02eeeb420": ["Vista previa ampliada de ", ["title"]],
   "d14a69aabac45068": "Alejar",
   "355888dd870327db": "Ajustar a la vista",
-  "a1f81fc3fca1cdb6": "Aún no hay nada recordado. Los recuerdos y lo que mencionan aparecen aquí.",
+  "766de8938030d904": "Ordenar mapa",
+  "f6d18c80c284d6f3": "Deshacer orden",
+  "cea0cf979bf50465": "Este navegador no puede dibujar el mapa. Usa la vista Lista.",
+  "2cfdaa9ba05dfcc3": "Reproducir",
+  "4339602a690419bb": "Pausar",
+  "60170ec8d73e9796": "Velocidad de reproducción",
+  "1fd4c555afa2c8a8": "Momento",
   "f4dee37d2c7da429": "Restablecer zoom",
   "ed87d2a3b152b0c5": "Acercar",
   "5ccfc760cd68a2d6": "Abrir a pantalla completa",
@@ -13238,6 +13275,12 @@
   "64dd566afbd1b2cb": "Vector",
   "910e286eed49735f": "Enlazador",
   "010651762c6e957a": "Fijado",
+  "037c6f193dee2268": "Algo más reciente lo contradice. ¿Sigue siendo cierto?",
+  "8c3d8fab1bb06e61": "A los agentes se les dice una y otra vez que esto es incorrecto. ¿Sigue siendo cierto?",
+  "df83d14d7659f362": "Los agentes siguen basándose en esto. ¿Sigue siendo cierto?",
+  "78936247ef9adebe": "Lo confirmaste, pero hace tiempo que nada lo usa. ¿Conservarlo?",
+  "f80d4ff585b7b6a9": "Lo fijaste hace tiempo. ¿Mantenerlo fijado?",
+  "da8b441474aac38a": "Tienes más recuerdos fijados de los que se muestran a los agentes. ¿Mantener fijado este?",
   "6b41433c0e66b9ed": "Recordado",
   "4480ed17d49271bf": "Reemplazado",
   "34356ca72d878ebd": "Archivado o restaurado",
@@ -13249,13 +13292,12 @@
   "7bfe6d72241ff293": "Filtros",
   "d290cf921347d28d": "Ámbito",
   "f1d76aa6d6ca22e1": "Todos los ámbitos",
-  "64ad280361a632cb": "Dominio",
-  "38b4cd745281ef6a": "Todos los dominios",
   "add8142117c88d35": "Fuerza mín.",
   "a0cb97c8401acd77": "Estado del recuerdo",
   "6c26655d2f31f7c5": ["A fecha de ", ["when"]],
   "59e04f7f3cf2ae7c": "Terminar de editar",
   "2b9a95d588986af1": "Editar diseño",
+  "28ffaa0931a8b948": "Cámara rápida",
   "d4b97b52f3485276": [["entities"], " entidades · ", ["ops"], " ops"],
   "a3660384373e69eb": [
     [
@@ -13280,6 +13322,21 @@
   "7c5b7985856aba2d": "Se añade al primer mensaje de cada sesión de agente. Selecciona un recuerdo para inspeccionarlo.",
   "0b94060dbf13b926": ["Unos ", ["tokens"], " tokens"],
   "501b605b361622bb": "Todavía no hay nada lo bastante fuerte para incluir. Aquí aparecen los recuerdos fijados y los que se refuerzan a menudo.",
+  "26e4353a53a59ea0": "Tu memoria empieza vacía. Crece con lo que les cuentas a tus agentes.",
+  "685483f0b3983289": "Leyendo chats anteriores…",
+  "a5f1937e6d681f6c": "Empezar con chats anteriores",
+  "378d07939070c906": "Añadir el primer recuerdo",
+  "04a25606c3d8478f": "No había nada que valiera la pena recordar en tus chats anteriores.",
+  "e4c70f45e04f7254": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " posible recuerdo espera tu revisión."],
+        "other": [["count"], " posibles recuerdos esperan tu revisión."]
+      }
+    ]
+  ],
   "9f61ac4b81842d26": "Simular recuperación",
   "b87e32567c874a60": "¿Qué recuperaría un agente para…?",
   "9a1c32ef7b4c58fa": "Consulta de recuperación",
@@ -13305,6 +13362,11 @@
   "ef6e27672efc1dc5": "Borrado",
   "ea3d9ce5583a2acd": "Entidad actualizada",
   "a2cca28ed07dc7ed": "Movido en el mapa",
+  "13725a48add40e34": "Recuperado",
+  "d810a89e253fce99": "Revisado",
+  "938b92bade8aaba7": "Condensado",
+  "934ab97c5ea1aada": "Puesto en reposo",
+  "4a6c317848f9c8a2": "Reactivado",
   "f5416717675d12c3": "Enlazado",
   "d1fa2c8aba005a85": "Desenlazado",
   "f665845b711c6c65": "Esta entidad ya no existe.",
@@ -21536,6 +21598,10 @@
   "bc8eac5a8919c85d": "Mantenimiento",
   "65be55ab7a5695a0": "Experimentos",
   "b9048fe222bb7936": "Acerca de",
+  "499489aa58521355": ["Veracidad ", ["truth"], " %"],
+  "98fc1f435781d967": "En duda",
+  "9665db9756ab802e": ["Caduca el ", ["date"]],
+  "bc714fa5aacee11a": "Condensado en una observación",
   "c9fdb65e43b1029c": "Voz",
   "b9bb3d505fb6423f": "Versiones e issues",
   "b5833e5aa46f8faa": "Compartir y acceso",

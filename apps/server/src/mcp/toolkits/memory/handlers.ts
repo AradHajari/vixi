@@ -1,5 +1,11 @@
 import { OrchestratorMcpFailure } from "@t3tools/contracts";
-import { scopeKind, type MemoryView, type Provenance, type ScopeContext } from "@vixi/memory";
+import {
+  scopeKind,
+  type AdmissionReason,
+  type MemoryView,
+  type Provenance,
+  type ScopeContext,
+} from "@vixi/memory";
 import * as MemoryService from "@vixi/memory/effect";
 import * as Effect from "effect/Effect";
 
@@ -22,6 +28,14 @@ const line = (memory: MemoryView) => ({
   weight: Math.round(memory.weight * 100) / 100,
   pinned: memory.pinned,
 });
+
+/** The same words `@vixi/memory`'s own MCP server answers with. */
+const rejectedMessage = (reason: AdmissionReason) =>
+  `Not saved: ${
+    reason === "transient_task"
+      ? "this looks like transient or time-bound work rather than a durable fact"
+      : "this does not look like a durable fact about the user or this work"
+  }. Do not retry or rephrase it. If the user explicitly asked to remember it, call again with explicit: true.`;
 
 /** The calling thread's scope chain; callers outside a thread see only personal and global memory. */
 const callerContext = Effect.fn("MemoryTools.callerContext")(function* () {
@@ -96,10 +110,15 @@ export const layer = McpToolAccess.toLayer(MemoryToolkit, {
           scope: input.scope,
           pin: input.pin,
           sensitivity: input.sensitivity,
+          explicit: input.explicit,
         },
         context,
         provenance,
       );
+      // An ordinary answer, not a failure: agents retry failures.
+      if (result.status === "rejected") {
+        return { ...result, message: rejectedMessage(result.reason) };
+      }
       return {
         status: result.status,
         memory: line(result.memory),
