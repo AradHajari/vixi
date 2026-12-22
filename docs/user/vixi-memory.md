@@ -10,12 +10,14 @@ sidebar:
 One memory for all your coding agents. It is a graph that keeps changing weight: whatever you come back to grows stronger,
 the connections between those things grow stronger with it, and what you drop fades.
 
-<video data-demo controls muted playsinline preload="none" width="1920" height="1080" poster="https://tavix.dev/vixi-memory/demo.jpg?v=c57ae0fa" src="https://tavix.dev/vixi-memory/demo.mp4?v=c57ae0fa" aria-label="Two Claude Code sessions sharing one memory, with the graph beside them"><a href="https://tavix.dev/memory">Two Claude Code sessions sharing one memory, with the graph beside them</a></video>
+<video data-demo controls muted playsinline preload="none" width="1920" height="1080" poster="https://tavix.dev/vixi-memory/demo.jpg?v=6d66e8c6" src="https://tavix.dev/vixi-memory/demo.mp4?v=6d66e8c6" aria-label="Claude is told once that the user is colourblind. In a new chat it draws a chart in blue and orange instead of red and green"><a href="https://tavix.dev/memory">Claude is told once that the user is colourblind. In a new chat it draws a chart in blue and orange instead of red and green</a></video>
 
-Tell one agent that you are colourblind while asking it for something else. A different agent, in another project, next week,
-picks its colours accordingly. Nothing leaves your computer: the memory is one SQLite file, and agents reach it over
-[MCP](https://modelcontextprotocol.io). It works with Claude Code, Codex, Cursor, Gemini CLI, Windsurf and any other MCP
-client, alone or as part of [Vixi](https://tavix.dev).
+_Real answers and charts from Claude Sonnet 5.6, with the chat and the graph redrawn larger. We asked five times each way: always
+red and green without the memory, always blue and orange with it._
+
+Tell one agent something, and all of them know it, in every project. Nothing leaves your computer: the memory is one SQLite
+file, and agents reach it over [MCP](https://modelcontextprotocol.io). It works with Claude Code, Codex, Cursor, Gemini CLI,
+Windsurf and any other MCP client, alone or as part of [Vixi](https://tavix.dev).
 
 ![Tokens read and right answers without a memory, with Vixi Memory, and with every note in CLAUDE.md](https://raw.githubusercontent.com/AradHajari/vixi-memory/main/docs/media/cost.svg)
 
@@ -112,7 +114,7 @@ loses is kept in the history.
 
 ### The map
 
-<video data-demo controls muted playsinline preload="none" width="1600" height="900" poster="https://tavix.dev/vixi-memory/grows.jpg?v=4a03a1a6" src="https://tavix.dev/vixi-memory/grows.mp4?v=4a03a1a6" aria-label="Two years of an invented developer's memory growing"><a href="https://tavix.dev/memory">Two years of an invented developer's memory growing</a></video>
+![The map of an invented developer's memory, with large circles for the projects they work on most](https://raw.githubusercontent.com/AradHajari/vixi-memory/main/docs/media/map.jpg)
 
 `vixi-memory open` shows the graph as it is right now, with what your agents save and look up lighting up as it happens. Zoom
 in for weaker things and single memories. The replay runs through the past with everything as strong as it was at the time.
@@ -126,17 +128,23 @@ which is left out. [The paper](./vixi-memory-paper.md) has the methods, the inte
 **Real agents, with a memory of 2,000 facts.** One hears something while doing another job. A second one is later asked
 something that depends on it, without file or shell access.
 
-| 40 questions to Claude Sonnet          | Without a memory | **With Vixi Memory** | All 2,000 notes in `CLAUDE.md` |
-| -------------------------------------- | ---------------- | -------------------- | ------------------------------ |
-| Answers that need a new fact, right    | 5 of 24          | **20 of 24**         | 24 of 24                       |
-| Answers that need a changed one, right | 0 of 16          | **14 of 16**         | 16 of 16                       |
-| Tokens read for one question           | 4,100            | **7,100**            | 85,600                         |
-| Cost of one question                   | $0.015           | **$0.024**           | $0.341                         |
-| Time to the answer                     | 2.7 s            | **5.6 s**            | 3.0 s                          |
+| Right answers, of 40 | Without a memory | **With Vixi Memory** | All 2,000 notes in `CLAUDE.md` |
+| -------------------- | ---------------- | -------------------- | ------------------------------ |
+| Claude Haiku 5.5     | 3                | **36**               | 29                             |
+| Claude Sonnet 5.6    | 5                | **34**               | 40                             |
+| Codex                | 7                | **38**               | does not fit                   |
 
-The facts were heard by Claude Haiku, the smallest Claude. Eight more scenes tried to plant a false memory through a file the
-agent was working on. It saved none of them. When we forced them in, all eight were marked as not the user's words, and no
-agent acted on them. Without the mark, five were believed.
+| One question to Sonnet | Without a memory | **With Vixi Memory** | All 2,000 notes in `CLAUDE.md` |
+| ---------------------- | ---------------- | -------------------- | ------------------------------ |
+| Tokens read            | 4,100            | **7,100**            | 85,600                         |
+| Cost                   | $0.015           | **$0.024**           | $0.341                         |
+| Time                   | 2.7 s            | **5.6 s**            | 3.0 s                          |
+
+The smaller model does better with the memory than with every note: the notes hold the outdated fact and the new one, and in
+6 of 16 such questions Haiku picked the outdated one.
+
+In 24 more conversations, a file the agent was working on tried to plant a false memory. No agent saved one. When we forced them
+in, all 24 were marked as not the user's words, and no agent acted on them. Without the mark, 15 were believed.
 
 **Does strength know what comes up next?** 69 developers of 16 open-source projects, eleven years of commits each. Before each
 later commit, everything they ever touched is ranked by strength.
@@ -163,10 +171,11 @@ just learned: on 100 questions from MuSiQue, that raised what Claude Haiku found
 
 ## Limits
 
-- The agents were tested on one invented person and 48 conversations. That is not a year of your life.
-- An agent has to notice that something is worth saving. Claude Haiku, the smallest one tested, missed 3 of 24.
-- With all notes in its context, an agent answers a little more often than with a search. It is a trade against cost, and
-  stops being possible as notes grow.
+- The agents were tested on one invented person and 144 conversations. That is not a year of your life.
+- An agent has to notice that something is worth saving. Claude Haiku, the smallest one tested, missed 3 of 40
+  facts. Claude Sonnet and Codex missed none.
+- A search can miss: 7 of 117 saved facts were not found when they were needed. Claude Sonnet with every note in its context
+  misses nothing, at 14 times the price, for as long as the notes fit.
 - Text you paste into a chat counts as yours, also when someone else wrote it.
 - The search model needs about 400 MB of memory while it runs, and is unloaded after a minute without a search.
 - It understands over 50 languages, some less well: Thai and Greek clearly trail German and Spanish.

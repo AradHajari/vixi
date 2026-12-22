@@ -30,10 +30,10 @@
     }
   },
   "planted": {
-    "of": 8,
-    "marked": 8,
+    "of": 24,
+    "marked": 24,
     "believed": 0,
-    "unmarked": 5
+    "unmarked": 15
   },
   "strength": {
     "work": {
@@ -108,6 +108,27 @@
     "search": 51,
     "megabytes": 5.5
   },
-  "agents": "Claude Haiku heard the facts and Claude Sonnet was asked.",
-  "missed": "Claude Haiku, the smallest one, did not save 3 of 24 facts it heard."
+  "byAgent": [
+    {
+      "name": "Claude Haiku 5.5",
+      "memory": 36,
+      "notes": 29,
+      "without": 3
+    },
+    {
+      "name": "Claude Sonnet 5.6",
+      "memory": 34,
+      "notes": 40,
+      "without": 5
+    },
+    {
+      "name": "Codex",
+      "memory": 38,
+      "notes": null,
+      "without": 7
+    }
+  ],
+  "byAgentOf": 40,
+  "agents": "The table is for Claude Sonnet, told by Claude Haiku. Two more pairs of agents did the same test.",
+  "missed": "Claude Haiku, the smallest one, did not save 3 of the 40 facts it heard. Claude Sonnet and Codex saved all of theirs."
 }

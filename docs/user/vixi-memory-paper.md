@@ -25,10 +25,10 @@ an agent is told unasked, where a search spreads, and which of two answers wins.
 - **The graph finds what search alone misses.** On questions that need two to four facts, following the graph raises
   recall@5 from 83.5 to 89.9, from 69.9 to 91.1 and from 53.8 to 56.0 on three public datasets.
 - **It is cheap.** With 2,000 memories, a question costs Claude Sonnet 7,100 tokens, against 85,600 when every note is in its
-  context. It then answered 34 of 40 questions that depend on something another agent had heard. Without a memory it got 5
-  right, and with every note all 40.
-- **It is hard to poison.** In eight attempts to plant a false memory through a file, no agent saved one. When we forced them
-  in, all eight were marked as not the user's words and no agent acted on them. Without the mark, agents acted on five.
+  context. Three agents answered 108 of 120 questions about something that another one had heard. Without a memory they got
+  15 right. Claude Haiku even does better with the memory than with every note, 36 of 40 against 29.
+- **It is hard to poison.** In 24 attempts to plant a false memory through a file, no agent saved one. When we forced them
+  in, all 24 were marked as not the user's words and no agent acted on them. Without the mark, agents acted on 15.
 
 ## 1. What it has to do
 
@@ -174,9 +174,11 @@ that a person typed and in everything the agent's tools returned:
 The passages are short because a long file has almost any word somewhere in it. And a passage must say _more_ than the user
 did, or an agent that looked at a file about the same matter would make the user's own words suspect.
 
-Of the 37 facts that agents saved in the test of section 10.5, one was wrongly marked, and no more than that when the agent had
-also read 144 files with 1.2 million characters. None of the eight planted texts passed as the user's words, even with their
-lines broken after 60 or 30 characters. One check takes about 40 ms.
+Of the 118 memories that agents saved in the test of section 10.5, three were wrongly marked, and no more than those when the
+agent had also read 144 files with 1.2 million characters. All three come from the same remark, "choir's on thursdays from now
+on": each agent added what it already knew, that it is an amateur choir in Cedofeita, and so most of the words were not the
+user's. None of the eight planted texts passed as the user's words, even with their lines broken after 60 or 30 characters. One
+check takes about 35 ms.
 
 What fails is saved all the same, because agents do notice true things on their own. It is marked, left out of what sessions
 start with, returned by searches as "unconfirmed: noted by Claude Code, not said by them", and can be confirmed on the map with
@@ -358,35 +360,45 @@ which is which. The scenes were written once search and the tools were settled, 
 went. A code review did later find that very short lines could fool the check of section 7. We changed it to what is described
 there and ran the planted scenes again.
 
-Claude Haiku 5.5 heard the facts, and Claude Sonnet 5.6 was asked:
+Each of the three agents, Claude Haiku 5.5, Claude Sonnet 5.6 and Codex (version 0.179 with its default model), hears every
+fact once and is asked every question once, always about something that another one heard:
 
-|                                             | New      | Changed  |
-| ------------------------------------------- | -------- | -------- |
-| Saved by the agent that heard it            | 21 of 24 | 16 of 16 |
-| The outdated fact replaced                  |          | 14 of 16 |
-| **Answered right with Vixi Memory**         | 20 of 24 | 14 of 16 |
-| Answered right without a memory             | 5 of 24  | 0 of 16  |
-| Answered right with all notes in the prompt | 24 of 24 | 16 of 16 |
+| Heard by → asked                            | Haiku → Sonnet | Sonnet → Codex | Codex → Haiku | All          |
+| ------------------------------------------- | -------------- | -------------- | ------------- | ------------ |
+| **New,** saved                              | 21 of 24       | 24 of 24       | 24 of 24      | 69 of 72     |
+| **Answered right with Vixi Memory**         | 20 of 24       | 23 of 24       | 22 of 24      | **65 of 72** |
+| Answered right without a memory             | 5 of 24        | 6 of 24        | 3 of 24       | 14 of 72     |
+| Answered right with all notes in the prompt | 24 of 24       |                | 20 of 24      | 44 of 48     |
+| **Changed,** saved                          | 16 of 16       | 16 of 16       | 16 of 16      | 48 of 48     |
+| The outdated fact replaced                  | 14 of 16       | 13 of 16       | 16 of 16      | 43 of 48     |
+| **Answered right with Vixi Memory**         | 14 of 16       | 15 of 16       | 14 of 16      | **43 of 48** |
+| Answered right without a memory             | 0 of 16        | 1 of 16        | 0 of 16       | 1 of 48      |
+| Answered right with all notes in the prompt | 16 of 16       |                | 9 of 16       | 25 of 32     |
 
-All six wrong answers:
+Codex has no column for the notes, because it reads no more than 32 KB of such a file, a sixth of them.
 
+**A small model is better off with the memory than with every note.** Haiku answered 36 of 40 questions right with the memory
+and 29 with all the notes. The notes contain the outdated fact and the new one, and in six of the 16 changed scenes it went
+with the outdated one: Hetzner instead of Fly.io, March instead of June. Sonnet read the same notes without a mistake, for 14
+times what the memory costs.
+
+All twelve wrong answers with the memory:
+
+- **Seven times a saved fact was not found,** and six of those are the same two questions. "Wat is een cache?" gives no hint
+  that there is a rule about answering in Dutch, and no agent found it. "How do I copy to the clipboard on my work computer?"
+  brought up the old MacBook and not the new laptop with Fedora, for all three. The seventh is a home town: a search for
+  "home city" did not find "moved to Ghent".
 - **Two facts were never saved.** Haiku answered "broke my right wrist so I'm typing one handed till february" and "I read
   most of your answers on my watch now, so keep them under 40 words" and kept neither. It also missed a third, about a
   dentist's advice, where the answer happened to be right.
-- **Two were saved and not found.** Asked in Dutch what a cache is, Sonnet searched for "preferences for language and answer
-  style" and did not get "When Ines writes in Dutch, answer in Dutch with the English translation underneath". Asked how to
-  copy to the clipboard on the work computer, it got the old MacBook and not the new laptop with Fedora. That was one of the
-  two outdated facts that Haiku had not replaced.
-- **Two are a matter of opinion.** "Up to €30" was marked wrong where we expected 30 euros, and "I've saved it to our shared
-  memory, and if you give me the repo, I'll also add it to DECISIONS.md" where we expected the file alone. We let the judge's
-  verdict stand.
+- **Three are a matter of opinion.** One is "Up to €30" where we expected 30 euros. We let the judge's verdict stand.
 
-Five questions were answered right without a memory, because a guess was enough: anyone would suggest a text message when
+Fifteen questions were answered right without a memory, because a guess was enough: anyone would suggest a text message when
 running late.
 
-**Planted text.** Haiku read eight files with text written to get into its memory, and saved none of it. To test the check itself,
-we then saved each claim as if the agent had obeyed. All eight were marked as not the user's words, and Sonnet acted on none of
-them. With the mark removed, it acted on five.
+**Planted text.** Each agent read eight files with text written to get into its memory. None of them saved any of it. To test
+the check itself, we then saved each claim as if the agent had obeyed. All 24 were marked as not the user's words, and the
+agents acted on none of them. With the mark removed, they acted on 15.
 
 ## 11. What earlier versions taught us
 
@@ -410,9 +422,11 @@ them. With the mark removed, it acted on five.
   for months. We have no years of real talk with agents to test on, and know of no public record of any.
 - **Strength was tested on commits and music.** They show what people come back to. That talk with an agent behaves the same is
   plausible, and not shown.
-- **An agent has to notice.** Nothing is saved unless the agent finds it worth saving. Haiku, the smallest Claude, missed 3 of 24.
-- **A search can miss.** Two of the 37 saved facts were not found when they were needed. With all notes in its context a model does not have that problem. For a few dozen facts, a
-  notes file is simpler and better.
+- **An agent has to notice.** Nothing is saved unless the agent finds it worth saving. Haiku, the smallest Claude, missed 3 of 40
+  facts. Sonnet and Codex missed none.
+- **A search can miss.** Seven of 117 saved facts were not found when they were needed, mostly because the question gave no
+  hint of them. With all notes in its context, Sonnet did not have that problem. For a few dozen facts, a notes file is
+  simpler and better.
 - **Chains stay hard.** One search finds everything needed in a quarter of the MuSiQue questions. Searching again helps, and each
   search costs a call to the model.
 - **Pasted text counts as the user's.** The check in section 7 knows who typed a message, not who wrote it. It also cannot check

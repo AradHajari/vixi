@@ -1,5 +1,6 @@
 // Copies the docs of Vixi's separate open-source tools into docs/user, so tavix.dev/docs has them too.
 // The tools' own repositories stay the source: change a page there, then run this again.
+import * as NodeChildProcess from "node:child_process";
 import * as NodeCrypto from "node:crypto";
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
@@ -49,7 +50,6 @@ const TOOLS = [
     page: "https://tavix.dev/memory",
     videos: {
       "docs/media/demo.gif": ["demo", 1920, 1080],
-      "docs/media/grows.gif": ["grows", 1600, 900],
     },
     pages: {
       "README.md": ["vixi-memory", "Guide"],
@@ -92,8 +92,14 @@ function withVideos(text, { repo, page, videos }) {
 }
 
 for (const tool of TOOLS) {
+  // By commit, because GitHub serves files of a branch from a cache that can be minutes old.
+  const [commit] = NodeChildProcess.execFileSync(
+    "git",
+    ["ls-remote", "--exit-code", `${OWNER}/${tool.repo}`, "refs/heads/main"],
+    { encoding: "utf8" },
+  ).split("\t");
   for (const [file, [slug, label]] of Object.entries(tool.pages)) {
-    const response = await fetch(`${RAW}/${tool.repo}/main/${file}`);
+    const response = await fetch(`${RAW}/${tool.repo}/${commit}/${file}`);
     if (!response.ok) throw new Error(`${tool.repo}/${file}: HTTP ${response.status}`);
     const source = await response.text();
     const [, title, body] = /^# (.+)\n([\s\S]*)$/.exec(source) ?? [];
