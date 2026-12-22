@@ -1,10 +1,12 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import { cx } from "../../ui/cx";
 import { Reveal, Section, SectionHeading, type SectionTone } from "../marketing";
 import { DemoVideo } from "./demo-video";
 
-/** The parts of a page that explains a tool in depth: Vixi for Chrome and Vixi Memory. Styles: `styles/tool-page.css`. */
+/** The parts of a page that explains one of the open-source tools in depth. Styles: `styles/tool-page.css`. */
+
+export const number = (n: number) => n.toLocaleString("en-US");
 
 export function Part({
   id,
@@ -32,6 +34,61 @@ export function Part({
 export const Text = ({ children, className }: { children: ReactNode; className?: string }) => (
   <Reveal className={cx("feature-note vc-text", className)}>{children}</Reveal>
 );
+
+export interface SummaryRow {
+  label: string;
+  cells: ReadonlyArray<{ server: string; text: string; best: boolean }>;
+}
+
+/** One row per measure, with a value for each tool. */
+export function summaryRow(
+  servers: readonly string[],
+  row: {
+    label: string;
+    value: (server: string) => number;
+    show: (n: number) => string;
+    /** Whether a larger number is the better one. */
+    more?: boolean;
+  },
+): SummaryRow {
+  const values = servers.map(row.value);
+  const best = row.more ? Math.max(...values) : Math.min(...values);
+  return {
+    label: row.label,
+    cells: values.map((v, i) => ({ server: servers[i]!, text: row.show(v), best: v === best })),
+  };
+}
+
+export function SummaryTable({ names, rows }: { names: readonly string[]; rows: SummaryRow[] }) {
+  return (
+    <Reveal className="vc-panel vc-scroll mt-12">
+      <table className="vc-table vc-results">
+        <thead>
+          <tr>
+            <td />
+            {names.map((name) => (
+              <th key={name} scope="col">
+                {name}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.label}>
+              <th scope="row">{row.label}</th>
+              {row.cells.map((cell) => (
+                <td key={cell.server} data-best={cell.best || undefined}>
+                  {cell.text}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Reveal>
+  );
+}
 
 export interface Film {
   file: string;
@@ -183,5 +240,75 @@ export function Threats({ threats }: { threats: ReadonlyArray<readonly [string, 
         </tbody>
       </table>
     </Reveal>
+  );
+}
+
+export function Outlines({
+  outlines,
+}: {
+  outlines: ReadonlyArray<{ name: string; tokens: number; text: string }>;
+}) {
+  return (
+    <div className="vc-outlines">
+      {outlines.map(({ name, tokens, text }, i) => (
+        <Reveal as="figure" key={name} index={i}>
+          <figcaption>
+            <span>{name}</span>
+            <span>{number(tokens)} tokens</span>
+          </figcaption>
+          <pre tabIndex={0} data-ours={i === 0 || undefined}>
+            <code>{text}</code>
+          </pre>
+        </Reveal>
+      ))}
+    </div>
+  );
+}
+
+export function Lanes({ lanes }: { lanes: ReadonlyArray<{ name: string; calls: number }> }) {
+  const most = Math.max(...lanes.map((lane) => lane.calls));
+  return (
+    <Reveal className="vc-panel vc-lanes">
+      <div role="img" aria-label={lanes.map((l) => `${l.name}: ${l.calls} calls`).join(", ")}>
+        {lanes.map((lane, i) => (
+          <div key={lane.name} className="vc-lane" data-ours={i === 0 || undefined}>
+            <span>{lane.name}</span>
+            <span className="vc-track" style={{ "--calls": most } as CSSProperties}>
+              {Array.from({ length: lane.calls }, (_, call) => (
+                <span key={call}>
+                  <i />
+                  <b />
+                </span>
+              ))}
+            </span>
+            <span className="text-end tabular-nums">{lane.calls} calls</span>
+          </div>
+        ))}
+      </div>
+      <p className="vc-key">
+        <span>
+          <i /> the model decides
+        </span>
+        <span>
+          <b /> the tool acts
+        </span>
+      </p>
+    </Reveal>
+  );
+}
+
+export function Others({ tools }: { tools: ReadonlyArray<{ name: string; use: string }> }) {
+  return (
+    <Part id="others" tone="mist" title="When another tool is the better choice">
+      <ul className="mt-12 grid gap-4 sm:gap-5 lg:grid-cols-3">
+        {tools.map((tool, i) => (
+          <Reveal as="li" key={tool.name} index={i} className="lp-card p-7">
+            <p className="feature-note text-[17px] leading-relaxed text-muted">
+              <strong>{tool.name}</strong> {tool.use}
+            </p>
+          </Reveal>
+        ))}
+      </ul>
+    </Part>
   );
 }

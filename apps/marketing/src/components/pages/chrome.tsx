@@ -1,4 +1,4 @@
-import { type CSSProperties, Fragment } from "react";
+import { Fragment } from "react";
 
 import bench from "../../data/vixi-chrome-bench.json";
 import { VIXI_CHROME_REPOSITORY_URL as repo } from "../../lib/site";
@@ -6,10 +6,25 @@ import { withPageI18n } from "../../ui/i18n/page";
 import { Reveal } from "../marketing";
 import { FeatureEnd, FeatureHero, InstallSteps } from "./feature";
 import { Checks, InfoCard } from "./parts";
-import { Code, Dim, type Film, Films, HardPart, Layers, Part, Text, Threats } from "./tool-page";
+import {
+  Code,
+  Dim,
+  type Film,
+  Films,
+  HardPart,
+  Lanes,
+  Layers,
+  number,
+  Others,
+  Outlines,
+  Part,
+  summaryRow,
+  SummaryTable,
+  Text,
+  Threats,
+} from "./tool-page";
 
 const source = (path: string) => `${repo}/blob/main/${path}`;
-const number = (n: number) => n.toLocaleString("en-US");
 const seconds = (ms: number) => (ms / 1000).toFixed(1);
 
 const VIXI = "vixi-chrome";
@@ -53,14 +68,7 @@ const summary = [
     show: number,
   },
   { label: "Tokens to read five public pages in full", value: pageTokens, show: number },
-].map((row) => {
-  const values = servers.map(row.value);
-  const best = row.more ? Math.max(...values) : Math.min(...values);
-  return {
-    label: row.label,
-    cells: values.map((v, i) => ({ server: servers[i]!, text: row.show(v), best: v === best })),
-  };
-});
+].map((row) => summaryRow(servers, row));
 
 const tasks = [...new Set(bench.rows.map((r) => r.task))].map((task) => ({
   task,
@@ -195,7 +203,6 @@ const lanes = servers.map((s) => ({
   calls: taskFor(form, s).calls,
   ms: taskFor(form, s).ms,
 }));
-const mostCalls = Math.max(...lanes.map((l) => l.calls));
 const covered = servers.map((s) => ({ name: names[s], ms: taskFor("Click a button under", s).ms }));
 
 const waits = [
@@ -283,32 +290,7 @@ function Results() {
       title="The same eight tasks, three tools"
       lead="Forms, late menus, frames from other sites, drags, new tabs, covered buttons. All three tools finish them. The difference is what it costs."
     >
-      <Reveal className="vc-panel vc-scroll mt-12">
-        <table className="vc-table vc-results">
-          <thead>
-            <tr>
-              <td />
-              {servers.map((s) => (
-                <th key={s} scope="col">
-                  {names[s]}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {summary.map((row) => (
-              <tr key={row.label}>
-                <th scope="row">{row.label}</th>
-                {row.cells.map((cell) => (
-                  <td key={cell.server} data-best={cell.best || undefined}>
-                    {cell.text}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </Reveal>
+      <SummaryTable names={servers.map((s) => names[s])} rows={summary} />
       <details className="vc-details mt-8">
         <summary>Every task, including the ones Vixi does not win</summary>
         <div className="vc-panel vc-scroll mt-5" tabIndex={0} role="region" aria-label="Every task">
@@ -418,19 +400,13 @@ function Tokens() {
           to the model:
         </p>
       </Text>
-      <div className="vc-outlines">
-        {servers.map((s, i) => (
-          <Reveal as="figure" key={s} index={i}>
-            <figcaption>
-              <span>{names[s]}</span>
-              <span>{number(sample[s]!.tokens)} tokens</span>
-            </figcaption>
-            <pre tabIndex={0} data-ours={s === VIXI || undefined}>
-              <code>{outline(s)}</code>
-            </pre>
-          </Reveal>
-        ))}
-      </div>
+      <Outlines
+        outlines={servers.map((s) => ({
+          name: names[s],
+          tokens: sample[s]!.tokens,
+          text: outline(s),
+        }))}
+      />
       <Text>
         <p>
           The others write down the accessibility tree, with its paragraphs, wrappers and repeated
@@ -451,37 +427,6 @@ function Tokens() {
   );
 }
 
-function Lanes() {
-  return (
-    <Reveal className="vc-panel vc-lanes">
-      <div role="img" aria-label={lanes.map((l) => `${l.name}: ${l.calls} calls`).join(", ")}>
-        {lanes.map((lane, i) => (
-          <div key={lane.name} className="vc-lane" data-ours={i === 0 || undefined}>
-            <span>{lane.name}</span>
-            <span className="vc-track" style={{ "--calls": mostCalls } as CSSProperties}>
-              {Array.from({ length: lane.calls }, (_, call) => (
-                <span key={call}>
-                  <i />
-                  <b />
-                </span>
-              ))}
-            </span>
-            <span className="text-end tabular-nums">{lane.calls} calls</span>
-          </div>
-        ))}
-      </div>
-      <p className="vc-key">
-        <span>
-          <i /> the model decides
-        </span>
-        <span>
-          <b /> the tool acts
-        </span>
-      </p>
-    </Reveal>
-  );
-}
-
 function Time() {
   return (
     <Part id="time" tone="mist" title="Why it takes less time">
@@ -492,7 +437,7 @@ function Time() {
           form again: read it, fill in seven fields, send it, read the answer.
         </p>
       </Text>
-      <Lanes />
+      <Lanes lanes={lanes} />
       <Text>
         <p>
           A batch only pays off if its steps do not wait for nothing. A fixed pause after each click
@@ -724,7 +669,7 @@ function Tests() {
   );
 }
 
-const OTHERS = [
+const others = [
   {
     name: "Chrome DevTools MCP",
     use: "records performance traces, runs Lighthouse and takes heap snapshots. Use it to find out why a page is slow.",
@@ -738,22 +683,6 @@ const OTHERS = [
     use: "is for work in the browser you already use, signed in, while you keep using it.",
   },
 ];
-
-function Others() {
-  return (
-    <Part id="others" tone="mist" title="When another tool is the better choice">
-      <ul className="mt-12 grid gap-4 sm:gap-5 lg:grid-cols-3">
-        {OTHERS.map((tool, i) => (
-          <Reveal as="li" key={tool.name} index={i} className="lp-card p-7">
-            <p className="feature-note text-[17px] leading-relaxed text-muted">
-              <strong>{tool.name}</strong> {tool.use}
-            </p>
-          </Reveal>
-        ))}
-      </ul>
-    </Part>
-  );
-}
 
 function Install() {
   return (
@@ -824,7 +753,7 @@ function ChromePageBody() {
       <HardParts />
       <Security />
       <Tests />
-      <Others />
+      <Others tools={others} />
       <Install />
       <FeatureEnd current="chrome" />
     </>

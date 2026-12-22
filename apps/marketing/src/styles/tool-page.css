@@ -344,7 +344,7 @@
   stroke: var(--border-strong);
   stroke-dasharray: 3 4;
 }
-.vc-circles polygon {
+.vc-circles :is(polygon, path) {
   stroke: var(--faint);
   stroke-width: 2.5;
   stroke-linejoin: round;
@@ -353,7 +353,7 @@
   fill: var(--faint);
   stroke: none;
 }
-.vc-circles [data-ours] polygon {
+.vc-circles [data-ours] :is(polygon, path) {
   stroke: var(--iris);
 }
 .vc-circles [data-ours] .dot {
