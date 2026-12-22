@@ -188,6 +188,10 @@ const tokenChoices = [
     "e12 is a weak reference to the element itself, not a selector or a number from the last snapshot. When the page around it changes, the agent does not have to read it all again to go on.",
   ],
   [
+    "Names instead of a look first.",
+    "The agent can say Edit, near Staging, and leave the search to Vixi. A page it has not read costs nothing.",
+  ],
+  [
     "Batches remove whole requests.",
     "A form is one request and not ten. That saves the most, because each request sends everything before it again.",
   ],
@@ -217,14 +221,14 @@ const waits = [
     "Nobody reads the page yet. It is enough to see a navigation begin.",
   ],
   [
-    "A step whose target is not there yet",
+    "A target that is not there yet",
     "up to 2 s",
-    "A menu may still be opening. The step tries again and goes on the moment it can.",
+    "A menu may still be opening. Vixi looks again and goes on the moment it can. While the page is loading, it gives it 5 seconds.",
   ],
   [
     "A target that something covers",
-    "none, on its own",
-    "The call fails at once and names what is in the way.",
+    "up to 1 s",
+    "A loading spinner goes away by itself. What stays longer is a banner, so the call fails and names it.",
   ],
 ] as const;
 
@@ -274,6 +278,7 @@ const threats = [
 ] as const;
 
 const proofs = [
+  "A click lands on the button that was meant, also while it moves, and the cursor is on it at that moment.",
   "A popup from the agent's tab is found, and the user's tab stays in front.",
   "The user's own tabs never get a script.",
   "Stop ends a batch between two steps, even one told to go on after errors.",
@@ -434,7 +439,7 @@ function Time() {
         <p>
           A click takes milliseconds. The model needs seconds to decide on the next one. So the time
           a task takes is mostly the number of times the model has to be asked. This is the sign-up
-          form again: read it, fill in seven fields, send it, read the answer.
+          form again: open and read it, fill in seven fields, send it, read the answer.
         </p>
       </Text>
       <Lanes lanes={lanes} />
@@ -457,10 +462,10 @@ function Time() {
       <Text>
         <p>
           The last row matters more than it looks. Before it clicks, Vixi asks the page what is on
-          top at that point. If a cookie banner is there, the agent hears so at once and can close
-          it. That task took {seconds(covered[0]!.ms)} seconds with Vixi, {seconds(covered[1]!.ms)}{" "}
-          with Playwright MCP and {seconds(covered[2]!.ms)} with Chrome DevTools MCP, which wait
-          about five seconds for the button to come free.
+          top at that point. If a cookie banner stays there, the agent hears so after a second and
+          can close it. That task took {seconds(covered[0]!.ms)} seconds with Vixi,{" "}
+          {seconds(covered[1]!.ms)} with Playwright MCP and {seconds(covered[2]!.ms)} with Chrome
+          DevTools MCP, which wait about five seconds for the button to come free.
         </p>
       </Text>
     </Part>
@@ -489,6 +494,37 @@ function Circles() {
 function HardParts() {
   return (
     <Part id="hard" title="The parts that were hard">
+      <HardPart
+        title="“Delete, near Staging” must never delete Production"
+        href={source("docs/ARCHITECTURE.md#finding-what-the-agent-means")}
+        link="Finding what the agent means"
+        visual={
+          <Code>
+            <Dim>Only Production's row has a Delete button</Dim>
+            {`
+click  name: "Delete", near: "Staging"
+
+`}
+            <Dim>Nothing is clicked. The answer:</Dim>
+            {`
+"Delete" is on the page, but not with
+"Staging": e4 by "Production Delete"`}
+          </Code>
+        }
+      >
+        <p>
+          Naming a button saves the agent a look at the page. It also makes a new mistake possible:
+          a click on the wrong one, reported as done. So Vixi never guesses. Names match whole
+          words, and the words nearby must be in the same row or card, or in the heading over it. If
+          two elements fit, nothing is clicked and the agent gets both to choose from.
+        </p>
+        <p>
+          Pages also move between looking and pressing. The pointer goes there first and follows the
+          element until it holds still. Then the page itself reports what the press landed on. If
+          that was something else, the agent is told so.
+        </p>
+      </HardPart>
+
       <HardPart
         title="Chrome blames the wrong tab"
         href={source("src/background/workspace.ts")}
@@ -650,7 +686,7 @@ function Tests() {
     <Part id="tests" title="How we know it works">
       <Text className="mt-8">
         <p>
-          365 unit tests cover the logic. 16 end-to-end tests run the built extension in a real
+          417 unit tests cover the logic. 49 end-to-end tests run the built extension in a real
           Chromium, paired with the real server, on every push. They check what only a browser can
           show:
         </p>
@@ -662,7 +698,7 @@ function Tests() {
         <p>
           The benchmark is held to the same standard, and it helps us too. Its first run showed that
           Vixi's search left out the value next to a match in a table, and that an empty column
-          could not be named as a place to drop a card. Both are fixed in this version.
+          could not be named as a place to drop a card. Both are fixed.
         </p>
       </Text>
     </Part>

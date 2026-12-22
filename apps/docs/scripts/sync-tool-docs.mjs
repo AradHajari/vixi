@@ -1,5 +1,6 @@
 // Copies the docs of Vixi's separate open-source tools into docs/user, so tavix.dev/docs has them too.
 // The tools' own repositories stay the source: change a page there, then run this again.
+// Give the names of repositories to copy only those, e.g. `vixi-chrome`.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeCrypto from "node:crypto";
 import * as NodeFS from "node:fs";
@@ -91,7 +92,8 @@ function withVideos(text, { repo, page, videos }) {
     );
 }
 
-for (const tool of TOOLS) {
+const only = process.argv.slice(2);
+for (const tool of TOOLS.filter(({ repo }) => only.length === 0 || only.includes(repo))) {
   // By commit, because GitHub serves files of a branch from a cache that can be minutes old.
   const [commit] = NodeChildProcess.execFileSync(
     "git",
