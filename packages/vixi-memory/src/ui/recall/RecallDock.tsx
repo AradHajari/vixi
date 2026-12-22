@@ -4,7 +4,9 @@ import { useState } from "react";
 import type { GraphSnapshot } from "../../core/graph.ts";
 import type { ExplainCandidate, RecallResult, SeedSource } from "../../core/retrieval.ts";
 import { useApp } from "../hooks.ts";
+import { Icon } from "../icons.tsx";
 import { EXCLUSION_LABELS, SEED_SOURCE_LABELS, WHY_NOT_LABELS } from "../labels.ts";
+import { Range } from "../parts.tsx";
 import { scoreSegments } from "../scores.ts";
 
 export interface RecallRun {
@@ -22,11 +24,13 @@ const SEGMENTS = ["bm25", "vector", "ppr", "weight"] as const;
 export function RecallDock({
   run,
   graph,
+  hidden,
   onRun,
   onSelectMemory,
 }: {
   readonly run: RecallRun | null;
   readonly graph: GraphSnapshot | undefined;
+  readonly hidden: boolean;
   readonly onRun: (run: RecallRun | null) => void;
   readonly onSelectMemory: (id: string) => void;
 }) {
@@ -53,7 +57,7 @@ export function RecallDock({
   };
 
   return (
-    <div className="vm-recall">
+    <div className="vm-recall" hidden={hidden} data-open={run !== null || undefined}>
       {run !== null ? (
         <RecallResults
           run={run}
@@ -66,7 +70,7 @@ export function RecallDock({
         />
       ) : null}
       <form
-        className="vm-recall-bar"
+        className="vm-recall-bar vm-glass"
         aria-label={t(msg("Simulate recall"))}
         onSubmit={(event) => {
           event.preventDefault();
@@ -74,18 +78,18 @@ export function RecallDock({
           if (trimmed !== "") void explain({ query: trimmed, budget });
         }}
       >
+        <Icon name="search" />
         <input
-          className="vm-input vm-grow"
+          className="vm-recall-input"
           type="search"
           value={query}
           placeholder={t(msg("What would an agent recall for…"))}
           aria-label={t(msg("Recall query"))}
           onChange={(event) => setQuery(event.currentTarget.value)}
         />
-        <label className="vm-inline-field">
+        <label className="vm-budget">
           <span>{t(msg("Budget"))}</span>
           <input
-            className="vm-input vm-input-number"
             type="number"
             min={20}
             max={8000}
@@ -95,9 +99,7 @@ export function RecallDock({
               setBudget(Math.max(20, Number(event.currentTarget.value) || DEFAULT_BUDGET))
             }
           />
-          <span className="vm-muted">
-            {t(msg({ context: "unit after a token budget number" })`tokens`)}
-          </span>
+          <span>{t(msg({ context: "unit after a token budget number" })`tokens`)}</span>
         </label>
         <button
           type="submit"
@@ -106,7 +108,6 @@ export function RecallDock({
         >
           {t(msg("Simulate recall"))}
         </button>
-        <span className="vm-hint">{t(msg("Dry run · no changes"))}</span>
       </form>
     </div>
   );
@@ -147,10 +148,12 @@ function RecallResults({
   const queryText = result.query;
 
   return (
-    <section className="vm-recall-results" aria-label={t(msg("Recall results"))}>
-      <header className="vm-row">
+    <section className="vm-recall-results vm-rise" aria-label={t(msg("Recall results"))}>
+      <header className="vm-row vm-recall-header">
         <h2 className="vm-heading vm-truncate">{t(msg`Recall for “${{ queryText }}”`)}</h2>
-        <span className="vm-pill">{t(msg("Dry run · no changes"))}</span>
+        <span className="vm-badge" data-tone="accent">
+          {t(msg("Dry run · no changes"))}
+        </span>
         <span className="vm-spacer" />
         <span className="vm-hint vm-tabular">
           {t(msg`${{ used }} of ${{ limit }} tokens used`)}
@@ -163,7 +166,7 @@ function RecallResults({
         <div className="vm-stack-sm">
           <h3 className="vm-subheading">{t(msg("Seeds"))}</h3>
           {result.seeds.length === 0 ? (
-            <p className="vm-muted">{t(msg("Nothing matched the query directly."))}</p>
+            <p className="vm-hint">{t(msg("Nothing matched the query directly."))}</p>
           ) : (
             <ul className="vm-plain-list vm-seeds">
               {result.seeds.map((seed) => (
@@ -188,14 +191,7 @@ function RecallResults({
                 <span>
                   {t(msg`Spreading activation, step ${{ step }} of ${{ last: steps - 1 }}`)}
                 </span>
-                <input
-                  type="range"
-                  min={0}
-                  max={steps - 1}
-                  step={1}
-                  value={step}
-                  onChange={(event) => onIteration(Number(event.currentTarget.value))}
-                />
+                <Range min={0} max={steps - 1} step={1} value={step} onChange={onIteration} />
               </label>
               <ul className="vm-plain-list">
                 {activations.map((node) => (
@@ -255,7 +251,7 @@ function RecallResults({
             </button>
           </form>
           {result.whyNot !== null ? (
-            <div className="vm-why-not" role="status">
+            <div className="vm-notice vm-why-not vm-rise" role="status">
               <strong>{t(WHY_NOT_LABELS[result.whyNot.reason])}</strong>
               <span>{result.whyNot.detail}</span>
             </div>
@@ -275,13 +271,13 @@ function VectorNote() {
   const { t } = useApp();
   const [open, setOpen] = useState(false);
   return (
-    <div className="vm-stack-xs vm-hint">
+    <div className="vm-stack-sm vm-hint">
       <p>
         {t(msg("Vector model not installed"))}
         <span aria-hidden> · </span>
         <button
           type="button"
-          className="vm-link"
+          className="vm-button vm-button-sm vm-button-ghost"
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
         >
@@ -297,7 +293,7 @@ function VectorNote() {
               ),
             )}
           </p>
-          <code className="vm-code">doctor --download-model</code>
+          <code className="vm-code vm-code-block">doctor --download-model</code>
         </>
       ) : null}
     </div>

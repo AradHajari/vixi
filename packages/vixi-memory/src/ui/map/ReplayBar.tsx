@@ -1,5 +1,6 @@
 import { useEffect, useEffectEvent, useState, useSyncExternalStore } from "react";
 
+import { Range } from "../parts.tsx";
 import { activeCountAt, type Replay, REPLAY_MS, type ReplayTimeline } from "./replay.ts";
 import type { MemoryMapLabels } from "./types.ts";
 
@@ -59,11 +60,11 @@ export function ReplayBar({
   const at = timeline.clock.timeAt(position);
   const date = new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(at);
   return (
-    <div className="vm-replay">
+    <div className="vm-replay vm-glass">
       {reducedMotion ? null : (
         <button
           type="button"
-          className="vm-map-zoom-button"
+          className="vm-replay-play"
           aria-label={running ? labels.pause : labels.play}
           onClick={() => {
             if (!running && position >= 1) setPosition(0);
@@ -71,29 +72,31 @@ export function ReplayBar({
           }}
         >
           <svg aria-hidden viewBox="0 0 16 16">
-            <path d={running ? "M5.5 3.5v9M10.5 3.5v9" : "M5 3v10l8-5z"} />
+            <path d={running ? "M4.5 3.5h2.5v9H4.5zM9 3.5h2.5v9H9z" : "M5.5 3.3v9.4l7.2-4.7z"} />
           </svg>
         </button>
       )}
       <time className="vm-replay-date" dateTime={new Date(at).toISOString()}>
         {date}
       </time>
-      <input
-        type="range"
+      <Range
         className="vm-replay-scrubber"
         min={0}
         max={STEPS}
+        step={1}
         value={Math.round(position * STEPS)}
-        aria-label={labels.scrubber}
-        aria-valuetext={date}
-        onChange={(event) => {
+        label={labels.scrubber}
+        valueText={date}
+        onChange={(value) => {
           setPlaying(false);
-          setPosition(Number(event.currentTarget.value) / STEPS);
+          setPosition(value / STEPS);
         }}
       />
-      <span className="vm-replay-count">{labels.activeMemories(activeCountAt(timeline, at))}</span>
+      <span className="vm-badge vm-replay-count">
+        {labels.activeMemories(activeCountAt(timeline, at))}
+      </span>
       {reducedMotion ? null : (
-        <div className="vm-segmented" role="group" aria-label={labels.speed}>
+        <div className="vm-segmented vm-segmented-sm" role="group" aria-label={labels.speed}>
           {SPEEDS.map((option) => (
             <button
               key={option}

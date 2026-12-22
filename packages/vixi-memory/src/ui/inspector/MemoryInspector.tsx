@@ -1,5 +1,5 @@
 import { msg, part, plural } from "gt-i18n";
-import { useState } from "react";
+import { useId, useState } from "react";
 
 import type { GraphMemory } from "../../core/graph.ts";
 import type { MemoryDetail } from "../../core/store.ts";
@@ -7,9 +7,10 @@ import type { MemoryView } from "../../core/views.ts";
 import type { MemoryAction } from "../client.ts";
 import { clamp01, MAX_MEMORY_TEXT, scopeLabel, slotLabel } from "../format.ts";
 import { useApp, useLoader } from "../hooks.ts";
-import { KIND_LABELS, TIER_LABELS } from "../labels.ts";
+import { Tile } from "../icons.tsx";
+import { KIND_ICONS, KIND_LABELS, KIND_TONES, TIER_LABELS } from "../labels.ts";
 import type { MemoryMapSelection } from "../map/types.ts";
-import { ConfirmDialog, Sparkline } from "../parts.tsx";
+import { Sparkline, useArmed } from "../parts.tsx";
 
 type Select = (selection: MemoryMapSelection) => void;
 
@@ -26,31 +27,41 @@ export function MemoryInspector({
   const { client, t, revision } = useApp();
   const detail = useLoader(() => client.get(id), [client, id, revision]);
   const [draft, setDraft] = useState<string | null>(null);
-  if (detail.error !== null) return <p className="vm-error">{detail.error}</p>;
+  if (detail.error !== null)
+    return (
+      <p className="vm-notice" data-tone="danger">
+        {detail.error}
+      </p>
+    );
   if (detail.data === undefined) return <p className="vm-muted">{t(msg("Loading…"))}</p>;
   if (detail.data === null)
     return <p className="vm-muted">{t(msg("This memory no longer exists."))}</p>;
   const { memory } = detail.data;
   return (
     <section className="vm-stack" aria-label={t(msg("Memory details"))}>
-      {draft === null ? (
-        <>
-          <p className="vm-inspector-text">{memory.text}</p>
-          {row ? <TrustBadges row={row} onSelect={onSelect} /> : null}
-          <InspectorActions
+      <div className="vm-card vm-stack-md">
+        {draft === null ? (
+          <>
+            <div className="vm-lead">
+              <Tile icon={KIND_ICONS[memory.kind]} tone={KIND_TONES[memory.kind]} />
+              <p className="vm-inspector-text">{memory.text}</p>
+            </div>
+            {row ? <TrustBadges row={row} onSelect={onSelect} /> : null}
+            <InspectorActions
+              memory={memory}
+              onEdit={() => setDraft(memory.text)}
+              onSelect={onSelect}
+            />
+          </>
+        ) : (
+          <InspectorEditor
             memory={memory}
-            onEdit={() => setDraft(memory.text)}
+            draft={draft}
+            onDraftChange={setDraft}
             onSelect={onSelect}
           />
-        </>
-      ) : (
-        <InspectorEditor
-          memory={memory}
-          draft={draft}
-          onDraftChange={setDraft}
-          onSelect={onSelect}
-        />
-      )}
+        )}
+      </div>
       <InspectorFacts detail={detail.data} />
       {memory.entities.length > 0 ? (
         <div className="vm-stack-sm">
@@ -180,14 +191,15 @@ function InspectorActions({
 }) {
   const { client, t, refresh, report } = useApp();
   const [busy, setBusy] = useState(false);
-  const [confirmErase, setConfirmErase] = useState(false);
+  const [eraseArmed, setEraseArmed] = useArmed();
+  const warningId = useId();
   const run = async (action: MemoryAction) => {
     setBusy(true);
     try {
       await client.action(memory.id, action);
       refresh();
       if (action === "erase") {
-        setConfirmErase(false);
+        setEraseArmed(false);
         onSelect(null);
       }
     } catch (error) {
@@ -200,7 +212,12 @@ function InspectorActions({
   return (
     <div className="vm-actions">
       {memory.state === "active" ? (
-        <button type="button" className="vm-button vm-button-sm" disabled={busy} onClick={onEdit}>
+        <button
+          type="button"
+          className="vm-button vm-button-sm vm-button-primary"
+          disabled={busy}
+          onClick={onEdit}
+        >
           {t(msg("Edit"))}
         </button>
       ) : null}
@@ -242,26 +259,27 @@ function InspectorActions({
       </button>
       <button
         type="button"
-        className="vm-button vm-button-sm vm-button-danger-outline"
+        className="vm-button vm-button-sm vm-button-danger"
         disabled={busy}
-        onClick={() => setConfirmErase(true)}
+        aria-describedby={eraseArmed ? warningId : undefined}
+        onClick={(event) => {
+          // A double click must not erase before the warning could be read.
+          if (event.detail > 1) return;
+          if (eraseArmed) void run("erase");
+          else setEraseArmed(true);
+        }}
       >
-        {t(msg("Erase"))}
+        {eraseArmed ? t(msg("Erase this memory?")) : t(msg("Erase"))}
       </button>
-      <ConfirmDialog
-        open={confirmErase}
-        busy={busy}
-        title={t(msg("Erase this memory?"))}
-        description={t(
-          msg(
-            "Its text is removed from this computer's memory and its history. Archive it instead if you might want it back.",
-          ),
-        )}
-        confirmLabel={t(msg("Erase"))}
-        cancelLabel={t(msg("Cancel"))}
-        onConfirm={() => void run("erase")}
-        onClose={() => setConfirmErase(false)}
-      />
+      {eraseArmed ? (
+        <p id={warningId} role="alert" className="vm-notice vm-rise" data-tone="danger">
+          {t(
+            msg(
+              "Its text is removed from this computer's memory and its history. Archive it instead if you might want it back.",
+            ),
+          )}
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -299,7 +317,7 @@ function InspectorFacts({ detail }: { readonly detail: MemoryDetail }) {
     [t(msg("Saved by")), memory.origin === "user" ? t(msg("You")) : t(msg("An agent"))],
   ];
   return (
-    <div className="vm-stack-sm">
+    <div className="vm-card vm-stack-md">
       <Sparkline series={detail.weightSeries} label={t(msg("Strength over time"))} />
       <dl className="vm-facts">
         {rows.map(([label, value]) => (
@@ -324,7 +342,7 @@ function InspectorSources({ detail }: { readonly detail: MemoryDetail }) {
   return (
     <div className="vm-stack-sm">
       <h3 className="vm-subheading">{t(msg("Sources"))}</h3>
-      <ul className="vm-sources">
+      <ul className="vm-group vm-sources">
         {sources.map((episode) => (
           <li key={episode.id}>
             <span className="vm-muted">
@@ -335,7 +353,7 @@ function InspectorSources({ detail }: { readonly detail: MemoryDetail }) {
             {episode.threadId !== null && onOpenThread !== undefined ? (
               <button
                 type="button"
-                className="vm-link"
+                className="vm-button vm-button-sm vm-button-ghost"
                 onClick={() => onOpenThread(episode.threadId!)}
               >
                 {t(msg("Open thread"))}
@@ -362,7 +380,7 @@ function InspectorHistory({
   return (
     <div className="vm-stack-sm">
       <h3 className="vm-subheading">{t(msg("History"))}</h3>
-      <ul className="vm-plain-list">
+      <ul className="vm-group">
         {others.map((entry) => (
           <li key={entry.id}>
             <button

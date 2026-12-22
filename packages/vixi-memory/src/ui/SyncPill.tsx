@@ -3,6 +3,7 @@ import { useCallback, useId, useRef, useState } from "react";
 
 import type { MemorySyncStatus } from "../sync/types.ts";
 import { relativeTime, shortDeviceId } from "./format.ts";
+import { Tile } from "./icons.tsx";
 import { useApp, useDismiss, useLoader, useNow, type AppContextValue } from "./hooks.ts";
 
 const pillText = (status: MemorySyncStatus | null, now: number, t: AppContextValue["t"]) => {
@@ -62,10 +63,15 @@ export function SyncPill() {
         {pill.text}
       </button>
       {open ? (
-        <div id={panelId} className="vm-popover" role="dialog" aria-label={t(msg("Sync"))}>
+        <div id={panelId} className="vm-popover vm-pop" role="dialog" aria-label={t(msg("Sync"))}>
           {status === null || !status.enabled ? (
             <div className="vm-stack-sm">
-              <p>{t(msg("Sync is off. Memory stays on this computer."))}</p>
+              <div className="vm-row">
+                <Tile icon="sync" tone="neutral" />
+                <p className="vm-heading">
+                  {t(msg("Sync is off. Memory stays on this computer."))}
+                </p>
+              </div>
               <p className="vm-hint">
                 {t(
                   msg(
@@ -73,7 +79,7 @@ export function SyncPill() {
                   ),
                 )}
               </p>
-              <code className="vm-code">memory sync</code>
+              <code className="vm-code vm-code-block">memory sync</code>
             </div>
           ) : (
             <div className="vm-stack-sm">
@@ -98,9 +104,13 @@ export function SyncPill() {
                   <dd className="vm-tabular">{status.pendingOps}</dd>
                 </div>
               </dl>
-              {status.lastError !== null ? <p className="vm-error">{status.lastError}</p> : null}
+              {status.lastError !== null ? (
+                <p className="vm-notice" data-tone="danger">
+                  {status.lastError}
+                </p>
+              ) : null}
               <h3 className="vm-subheading">{t(msg("Devices"))}</h3>
-              <ul className="vm-plain-list vm-devices">
+              <ul className="vm-plain-list">
                 {status.devices.map((device) => (
                   <li key={device.deviceId} className="vm-device">
                     <span className="vm-truncate">
@@ -117,16 +127,14 @@ export function SyncPill() {
               </ul>
             </div>
           )}
-          <div className="vm-row vm-row-end">
-            <button
-              type="button"
-              className="vm-button vm-button-primary"
-              disabled={busy || status === null || !status.enabled || status.syncing}
-              onClick={() => void syncNow()}
-            >
-              {busy ? t(msg("Syncing…")) : t(msg("Sync now"))}
-            </button>
-          </div>
+          <button
+            type="button"
+            className="vm-button vm-button-primary"
+            disabled={busy || status === null || !status.enabled || status.syncing}
+            onClick={() => void syncNow()}
+          >
+            {busy ? t(msg("Syncing…")) : t(msg("Sync now"))}
+          </button>
         </div>
       ) : null}
     </div>

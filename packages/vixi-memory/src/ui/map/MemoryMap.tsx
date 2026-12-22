@@ -152,14 +152,14 @@ export function MemoryMap(props: MemoryMapProps) {
       ) : null}
       {selectedEntity !== null && picker === null ? (
         <div
-          className="vm-map-connect"
+          className="vm-map-connect vm-glass"
           role="status"
           data-pending={pendingConnect !== null || undefined}
         >
           {pendingConnect === null ? (
             <button
               type="button"
-              className="vm-map-picker-button"
+              className="vm-button vm-button-sm vm-button-ghost"
               onClick={() => setConnectFrom(selectedEntity)}
             >
               {labels.connectStart}
@@ -169,7 +169,7 @@ export function MemoryMap(props: MemoryMapProps) {
               <span>{labels.connectHint}</span>
               <button
                 type="button"
-                className="vm-map-picker-button"
+                className="vm-button vm-button-sm"
                 onClick={() => setConnectFrom(null)}
               >
                 {labels.cancel}
@@ -179,11 +179,14 @@ export function MemoryMap(props: MemoryMapProps) {
         </div>
       ) : null}
       {timeline === null ? (
-        <div className="vm-map-layout">
+        <div className="vm-map-layout vm-glass">
+          {props.caption === undefined || canUndoTidy ? null : (
+            <span className="vm-map-caption">{props.caption}</span>
+          )}
           {canUndoTidy ? (
             <button
               type="button"
-              className="vm-map-picker-button"
+              className="vm-button vm-button-sm vm-button-ghost"
               onClick={() => sceneRef.current?.undoTidy()}
             >
               {labels.undoTidy}
@@ -191,14 +194,14 @@ export function MemoryMap(props: MemoryMapProps) {
           ) : null}
           <button
             type="button"
-            className="vm-map-picker-button"
+            className="vm-button vm-button-sm vm-button-plain"
             onClick={() => sceneRef.current?.tidy()}
           >
             {labels.tidy}
           </button>
         </div>
       ) : null}
-      <div className="vm-map-zoom">
+      <div className="vm-map-zoom vm-glass">
         <button
           type="button"
           className="vm-map-zoom-button"
@@ -268,12 +271,12 @@ function PredicatePicker({
 
   return (
     <div
-      className="vm-map-picker"
+      className="vm-map-picker vm-pop"
       role="dialog"
       aria-label={labels.connectTitle}
       style={{
-        left: `min(${request.x}px, calc(100% - 248px))`,
-        top: `min(${request.y}px, calc(100% - 240px))`,
+        left: `min(${request.x}px, calc(100% - 272px))`,
+        top: `min(${request.y}px, calc(100% - 260px))`,
       }}
       onKeyDown={(event) => {
         if (event.key === "Escape") {
@@ -282,10 +285,10 @@ function PredicatePicker({
         }
       }}
     >
-      <div className="vm-map-picker-title">{labels.connectTitle}</div>
+      <div className="vm-heading">{labels.connectTitle}</div>
       <input
         autoFocus
-        className="vm-map-picker-input"
+        className="vm-input"
         value={value}
         placeholder={labels.predicatePlaceholder}
         aria-label={labels.predicatePlaceholder}
@@ -326,13 +329,12 @@ function PredicatePicker({
         </ul>
       ) : null}
       <div className="vm-map-picker-actions">
-        <button type="button" className="vm-map-picker-button" onClick={onCancel}>
+        <button type="button" className="vm-button vm-button-sm" onClick={onCancel}>
           {labels.cancel}
         </button>
         <button
           type="button"
-          className="vm-map-picker-button"
-          data-primary
+          className="vm-button vm-button-sm vm-button-primary"
           disabled={!value.trim() && active < 0}
           onClick={() => confirm(suggestions[active] ?? value)}
         >

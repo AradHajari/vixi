@@ -33,7 +33,7 @@ function Standalone({ token }: { readonly token: string | null }) {
   if (client === null) {
     return (
       <div className="vm-app vm-standalone-message" data-theme={theme}>
-        <p>
+        <p className="vm-card">
           {mSource(
             msg(
               "This page needs the access link from the memory command. Run `memory ui` again to open it.",

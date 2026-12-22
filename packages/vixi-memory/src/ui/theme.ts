@@ -6,8 +6,8 @@ import type { MemoryMapPalette } from "./map/types.ts";
 const CLUSTER_TOKENS = [0, 1, 2, 3, 4, 5].map((index) => `--vm-prism-${index}`);
 
 const FALLBACK = {
-  light: { background: "#ffffff", foreground: "#1f2328", muted: "#6e7781", border: "#d0d7de" },
-  dark: { background: "#16181d", foreground: "#e6e8eb", muted: "#8b949e", border: "#30363d" },
+  light: { background: "#f2f2f5", foreground: "#0b0b10", muted: "#6e6e73", border: "#e6e6eb" },
+  dark: { background: "#000000", foreground: "#f5f5f7", muted: "#a1a1aa", border: "#33333e" },
 } as const;
 
 const hex = (value: number) => value.toString(16).padStart(2, "0");
@@ -59,7 +59,7 @@ export function resolveMapPalette(root: Element, dark: boolean): MemoryMapPalett
       muted,
       border: resolve("--vm-border", fallback.border),
       accent,
-      danger: resolve("--vm-danger", "#d1242f"),
+      danger: resolve("--vm-danger", "#e5484d"),
       clusters: CLUSTER_TOKENS.map((name) => resolve(name, accent)),
       dark,
     };

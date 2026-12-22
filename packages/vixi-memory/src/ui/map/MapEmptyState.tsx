@@ -2,6 +2,14 @@ import { msg, part, plural } from "gt-i18n";
 import { useState } from "react";
 
 import { useApp } from "../hooks.ts";
+import { RingsMark } from "../icons.tsx";
+
+/** One message holds the headline and the lead, so a translation stays whole. */
+const splitHeadline = (text: string): readonly [string, string] => {
+  const [first] = new Intl.Segmenter(undefined, { granularity: "sentence" }).segment(text);
+  const headline = first?.segment ?? text;
+  return [headline.trim().replace(/[.。]$/u, ""), text.slice(headline.length).trim()];
+};
 
 /** What a new memory looks like: nothing, and two ways to start. */
 export function MapEmptyState({
@@ -30,10 +38,18 @@ export function MapEmptyState({
     }
   };
   const count = typeof scan === "object" ? scan.found : null;
+  const [headline, lead] = splitHeadline(
+    t(msg("Your memory starts empty. It grows from what you tell your agents.")),
+  );
   return (
-    <section className="vm-map-empty">
-      <p>{t(msg("Your memory starts empty. It grows from what you tell your agents."))}</p>
-      <div className="vm-map-empty-actions">
+    <section className="vm-hero vm-card vm-rise">
+      <RingsMark size={96} />
+      <h2 className="vm-hero-title">{headline}</h2>
+      {lead === "" ? null : <p className="vm-hero-lead">{lead}</p>}
+      <div className="vm-hero-actions">
+        <button type="button" className="vm-button vm-button-primary" onClick={onAdd}>
+          {t(msg("Add first memory"))}
+        </button>
         {bootstrap ? (
           <button
             type="button"
@@ -46,12 +62,9 @@ export function MapEmptyState({
               : t(msg("Bootstrap from past chats"))}
           </button>
         ) : null}
-        <button type="button" className="vm-button vm-button-primary" onClick={onAdd}>
-          {t(msg("Add first memory"))}
-        </button>
       </div>
       {count === null ? null : (
-        <p role="status">
+        <p role="status" className="vm-notice">
           {count === 0
             ? t(msg("Nothing worth remembering turned up in your past chats."))
             : t(

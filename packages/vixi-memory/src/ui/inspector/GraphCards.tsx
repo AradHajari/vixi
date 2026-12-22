@@ -2,7 +2,9 @@ import { msg, part, plural } from "gt-i18n";
 import { useId, useState } from "react";
 
 import type { GraphEntity, GraphSnapshot } from "../../core/graph.ts";
+import { SELF_ENTITY_ID } from "../../core/schema.ts";
 import { useApp } from "../hooks.ts";
+import { Tile } from "../icons.tsx";
 import { TIER_LABELS } from "../labels.ts";
 import type { MemoryMapSelection } from "../map/types.ts";
 import { WeightBar } from "../parts.tsx";
@@ -47,9 +49,12 @@ export function EntityCard({
   const count = memories.length;
   return (
     <section className="vm-stack" aria-label={t(msg("Entity details"))}>
-      <div className="vm-stack-xs">
-        <h2 className="vm-inspector-title">{entity.name}</h2>
-        <p className="vm-muted">{entity.etype}</p>
+      <div className="vm-card vm-lead">
+        <Tile icon={id === SELF_ENTITY_ID ? "user" : "entity"} tone="teal" />
+        <div className="vm-group-text">
+          <h2 className="vm-inspector-title">{entity.name}</h2>
+          <p className="vm-group-detail">{entity.etype}</p>
+        </div>
       </div>
       <div className="vm-stack-sm">
         <h3 className="vm-subheading">
@@ -61,9 +66,9 @@ export function EntityCard({
           )}
         </h3>
         {count === 0 ? (
-          <p className="vm-muted">{t(msg("No active memories mention this yet."))}</p>
+          <p className="vm-card vm-muted">{t(msg("No active memories mention this yet."))}</p>
         ) : (
-          <ul className="vm-plain-list">
+          <ul className="vm-group">
             {memories.slice(0, MAX_LISTED).map((memory) => (
               <li key={memory.id}>
                 <button
@@ -85,7 +90,7 @@ export function EntityCard({
       {links.length > 0 ? (
         <div className="vm-stack-sm">
           <h3 className="vm-subheading">{t(msg("Connections"))}</h3>
-          <ul className="vm-plain-list">
+          <ul className="vm-group">
             {links.slice(0, MAX_LISTED).map((link) => {
               const other = link.from === id ? link.to : link.from;
               return (
@@ -129,7 +134,7 @@ function ConnectForm({
   const canSubmit = targetId !== undefined && predicate.trim() !== "" && !busy;
   return (
     <form
-      className="vm-stack-sm"
+      className="vm-card vm-stack-md"
       onSubmit={(event) => {
         event.preventDefault();
         if (!canSubmit) return;
@@ -144,7 +149,7 @@ function ConnectForm({
           .finally(() => setBusy(false));
       }}
     >
-      <h3 className="vm-subheading">{t(msg("Connect to…"))}</h3>
+      <h3 className="vm-heading">{t(msg("Connect to…"))}</h3>
       <label className="vm-field">
         <span>{t(msg("Entity"))}</span>
         <input
@@ -198,7 +203,7 @@ export function LinkCard({
     graph.entities.find((entity) => entity.id === entityId)?.name ?? entityId;
   return (
     <section className="vm-stack" aria-label={t(msg("Connection details"))}>
-      <div className="vm-link-ends">
+      <div className="vm-card vm-link-ends">
         <button
           type="button"
           className="vm-chip"
@@ -215,7 +220,7 @@ export function LinkCard({
           {name(link.to)}
         </button>
       </div>
-      <dl className="vm-facts">
+      <dl className="vm-card vm-facts">
         <div className="vm-fact">
           <dt>{t(msg("Type"))}</dt>
           <dd>{link.type === "ASSOC" ? t(msg("Learned association")) : link.type}</dd>

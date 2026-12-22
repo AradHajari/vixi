@@ -5,7 +5,10 @@ import type { CheckupAction, CheckupCard } from "../../core/inbox.ts";
 import type { MemoryClient } from "../client.ts";
 import { MAX_MEMORY_TEXT, scopeLabel } from "../format.ts";
 import { useApp, useLoader } from "../hooks.ts";
-import { CHECKUP_REASONS, KIND_LABELS } from "../labels.ts";
+import { Tile } from "../icons.tsx";
+import { CHECKUP_MARKS, CHECKUP_REASONS, KIND_LABELS } from "../labels.ts";
+import type { MemoryMapFilters } from "../map/types.ts";
+import { Key, PageHeading } from "../parts.tsx";
 
 export interface Checkup {
   /** Null when this host has no checkup; undefined while the first load is running. */
@@ -75,6 +78,11 @@ export function useCheckup(
   };
 }
 
+const passes = (card: CheckupCard, { scopes, minWeight }: MemoryMapFilters) =>
+  (scopes === null || scopes.has((card.type === "memory" ? card.memory : card.item).scope)) &&
+  // Something found in a past chat has no strength yet.
+  (card.type === "candidate" || card.memory.weight >= minWeight);
+
 const isTyping = (target: EventTarget | null) =>
   target instanceof HTMLElement &&
   (target.isContentEditable || target.closest("input, textarea, select, dialog") !== null);
@@ -82,13 +90,16 @@ const isTyping = (target: EventTarget | null) =>
 /** One short queue of memories that need the user's word, most urgent first. */
 export function CheckupView({
   checkup,
+  filters,
   onSelect,
 }: {
   readonly checkup: Checkup;
+  readonly filters: MemoryMapFilters;
   readonly onSelect: (memoryId: string) => void;
 }) {
   const { t } = useApp();
-  const { cards, resolve, undo, busy, canUndo } = checkup;
+  const { resolve, undo, busy, canUndo } = checkup;
+  const cards = checkup.cards?.filter((card) => passes(card, filters));
   const [picked, setPicked] = useState<string | null>(null);
   const [draft, setDraft] = useState<{ readonly id: string; readonly text: string } | null>(null);
   const active = cards?.find((card) => card.id === picked) ?? cards?.[0];
@@ -129,49 +140,32 @@ export function CheckupView({
 
   if (checkup.error !== null) return <p className="vm-error vm-empty">{checkup.error}</p>;
   if (!cards) return <p className="vm-empty">{t(msg("Loading…"))}</p>;
-  const undoButton = canUndo ? (
-    <button
-      type="button"
-      className="vm-button vm-button-sm"
-      disabled={busy}
-      onClick={() => void undo()}
-    >
-      {t(msg({ context: "take back the last checkup answer" })`Undo`)}
-      <Key>Z</Key>
-    </button>
-  ) : null;
-  if (cards.length === 0) {
-    return (
-      <div className="vm-empty vm-stack-sm">
-        <p>{t(msg("Nothing needs your attention."))}</p>
-        {undoButton}
-      </div>
-    );
-  }
   const count = cards.length;
+  const lead =
+    count > 0
+      ? t(
+          msg`${plural(
+            { count },
+            {
+              one: part`${{ count }} memory needs your word`,
+              other: part`${{ count }} memories need your word`,
+            },
+          )}`,
+        )
+      : checkup.cards?.length
+        ? t(msg("Nothing here."))
+        : t(msg("Nothing needs your attention."));
   return (
-    <div className="vm-scroll">
-      <div className="vm-checkup vm-stack-sm">
-        <div className="vm-row">
-          <p className="vm-hint">
-            {t(
-              msg`${plural(
-                { count },
-                {
-                  one: part`${{ count }} memory needs your word`,
-                  other: part`${{ count }} memories need your word`,
-                },
-              )}`,
-            )}
-          </p>
-          <span className="vm-spacer" />
-          {undoButton}
-        </div>
-        <ul className="vm-plain-list vm-stack-sm" aria-label={t(msg("Memories to review"))}>
+    <>
+      <div className="vm-page vm-page-narrow">
+        <PageHeading title={t(msg({ context: "memory view tab: review memories" })`Checkup`)}>
+          <p className="vm-page-lead">{lead}</p>
+        </PageHeading>
+        <ul className="vm-checkup" aria-label={t(msg("Memories to review"))}>
           {cards.map((card) => (
             <li
               key={card.id}
-              className="vm-checkup-card"
+              className="vm-card vm-checkup-card"
               data-active={card === active || undefined}
             >
               <CardBody
@@ -216,19 +210,19 @@ export function CheckupView({
                     type="button"
                     className="vm-button vm-button-sm"
                     disabled={busy}
-                    onClick={() => act("forget")}
-                  >
-                    {t(msg({ context: "checkup answer: archive the memory" })`Forget`)}
-                    <Key>F</Key>
-                  </button>
-                  <button
-                    type="button"
-                    className="vm-button vm-button-sm"
-                    disabled={busy}
                     onClick={() => act("snooze")}
                   >
                     {t(msg("Snooze 30 days"))}
                     <Key>S</Key>
+                  </button>
+                  <button
+                    type="button"
+                    className="vm-button vm-button-sm vm-button-danger"
+                    disabled={busy}
+                    onClick={() => act("forget")}
+                  >
+                    {t(msg({ context: "checkup answer: archive the memory" })`Forget`)}
+                    <Key>F</Key>
                   </button>
                 </div>
               )}
@@ -236,60 +230,75 @@ export function CheckupView({
           ))}
         </ul>
       </div>
-    </div>
+      {canUndo ? (
+        <div className="vm-toast">
+          <p className="vm-glass vm-pop" role="status">
+            {t(msg("Reviewed"))}
+            <button
+              type="button"
+              className="vm-button vm-button-sm"
+              disabled={busy}
+              onClick={() => void undo()}
+            >
+              {t(msg({ context: "take back the last checkup answer" })`Undo`)}
+              <Key>Z</Key>
+            </button>
+          </p>
+        </div>
+      ) : null}
+    </>
   );
 }
 
 const statementOf = (card: CheckupCard) =>
   card.type === "memory" ? card.memory.text : card.item.statement;
 
-function Key({ children }: { readonly children: string }) {
-  return (
-    <kbd aria-hidden className="vm-key">
-      {children}
-    </kbd>
-  );
-}
-
 function CardBody({ card, onPick }: { readonly card: CheckupCard; readonly onPick: () => void }) {
   const { t } = useApp();
   const { kind, scope } = card.type === "memory" ? card.memory : card.item;
   const sessions = card.type === "candidate" ? card.item.sessions : 0;
   const quote = card.type === "candidate" ? card.item.quote : null;
+  const mark =
+    card.type === "memory"
+      ? CHECKUP_MARKS[card.reason]
+      : ({ icon: "spark", tone: "teal" } as const);
   return (
-    <>
-      <p className="vm-hint">
-        {card.type === "memory"
-          ? t(CHECKUP_REASONS[card.reason])
-          : t(msg("Found in your past chats. Remember it?"))}
-      </p>
-      <button type="button" className="vm-checkup-pick" onClick={onPick}>
-        {statementOf(card)}
-      </button>
-      {quote !== null && quote !== statementOf(card) ? (
-        <q className="vm-checkup-quote">{quote}</q>
-      ) : null}
-      <span className="vm-meta">
-        <span className="vm-badge">{t(KIND_LABELS[kind])}</span>
-        <span className="vm-truncate">{scopeLabel(scope)}</span>
-        {card.type === "candidate" ? (
-          <>
-            <span>{card.item.source}</span>
-            <span>
-              {t(
-                msg`${plural(
-                  { count: sessions },
-                  {
-                    one: part`${{ count: sessions }} chat`,
-                    other: part`${{ count: sessions }} chats`,
-                  },
-                )}`,
-              )}
-            </span>
-          </>
+    <div className="vm-lead">
+      <Tile icon={mark.icon} tone={mark.tone} />
+      <div className="vm-checkup-body">
+        <p className="vm-hint">
+          {card.type === "memory"
+            ? t(CHECKUP_REASONS[card.reason])
+            : t(msg("Found in your past chats. Remember it?"))}
+        </p>
+        <button type="button" className="vm-checkup-pick" onClick={onPick}>
+          {statementOf(card)}
+        </button>
+        {quote !== null && quote !== statementOf(card) ? (
+          <q className="vm-checkup-quote">{quote}</q>
         ) : null}
-      </span>
-    </>
+        <span className="vm-chips">
+          <span className="vm-badge">{t(KIND_LABELS[kind])}</span>
+          <span className="vm-badge vm-truncate">{scopeLabel(scope)}</span>
+          {card.type === "candidate" ? (
+            <>
+              <span className="vm-badge">{card.item.source}</span>
+              <span className="vm-badge">
+                {t(
+                  msg`${plural(
+                    { count: sessions },
+                    {
+                      one: part`${{ count: sessions }} chat`,
+                      other: part`${{ count: sessions }} chats`,
+                    },
+                  )}`,
+                )}
+              </span>
+            </>
+          ) : null}
+        </span>
+      </div>
+    </div>
   );
 }
 

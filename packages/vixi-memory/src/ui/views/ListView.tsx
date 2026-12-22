@@ -4,9 +4,10 @@ import { useState } from "react";
 import type { MemoryState, MemoryView } from "../../core/views.ts";
 import { scopeLabel } from "../format.ts";
 import { useApp, useLoader } from "../hooks.ts";
-import { KIND_LABELS, TIER_LABELS } from "../labels.ts";
+import { Icon, Tile } from "../icons.tsx";
+import { KIND_ICONS, KIND_LABELS, KIND_TONES, TIER_LABELS } from "../labels.ts";
 import type { MemoryMapFilters } from "../map/types.ts";
-import { PinIcon, WeightBar } from "../parts.tsx";
+import { PageHeading, WeightBar } from "../parts.tsx";
 import { isValidAt } from "../timeline.ts";
 
 const PAGE = 100;
@@ -63,22 +64,26 @@ export function ListView({
   };
 
   return (
-    <div className="vm-scroll vm-list-view">
-      {list.data ? (
-        <p className="vm-hint vm-tabular">
-          {t(
-            msg`${plural(
-              { count: active },
-              {
-                one: part`${{ count: active }} active memory`,
-                other: part`${{ count: active }} active memories`,
-              },
-            )}`,
-          )}
-        </p>
-      ) : null}
+    <div className="vm-page">
+      <PageHeading title={t(msg("Memories"))}>
+        {list.data ? (
+          <p className="vm-page-lead vm-tabular">
+            {t(
+              msg`${plural(
+                { count: active },
+                {
+                  one: part`${{ count: active }} active memory`,
+                  other: part`${{ count: active }} active memories`,
+                },
+              )}`,
+            )}
+          </p>
+        ) : null}
+      </PageHeading>
       {list.error !== null ? (
-        <p className="vm-error">{list.error}</p>
+        <p className="vm-notice" data-tone="danger">
+          {list.error}
+        </p>
       ) : list.data && items.length === 0 ? (
         <p className="vm-empty">
           {query !== ""
@@ -92,7 +97,7 @@ export function ListView({
               : t(msg("Nothing here."))}
         </p>
       ) : (
-        <ul className="vm-plain-list" aria-label={t(msg("Memories"))} onKeyDown={onKeyDown}>
+        <ul className="vm-group" aria-label={t(msg("Memories"))} onKeyDown={onKeyDown}>
           {items.map((memory) => (
             <MemoryRow
               key={memory.id}
@@ -140,13 +145,18 @@ export function MemoryRow({
         data-inactive={memory.state !== "active" || undefined}
         onClick={onSelect}
       >
-        <span className="vm-memory-text">{memory.text}</span>
-        <span className="vm-meta">
-          <span className="vm-badge">{t(KIND_LABELS[memory.kind])}</span>
-          {memory.pinned ? <PinIcon /> : null}
-          <WeightBar weight={memory.weight} />
+        <Tile icon={KIND_ICONS[memory.kind]} tone={KIND_TONES[memory.kind]} />
+        <span className="vm-group-text">
+          <span className="vm-memory-text">{memory.text}</span>
+          <span className="vm-meta">
+            <span>{t(KIND_LABELS[memory.kind])}</span>
+            <span className="vm-truncate">{scopeLabel(memory.scope)}</span>
+          </span>
+        </span>
+        <span className="vm-memory-strength">
+          {memory.pinned ? <Icon name="pin" /> : null}
           <span>{t(TIER_LABELS[memory.tier])}</span>
-          <span className="vm-truncate">{scopeLabel(memory.scope)}</span>
+          <WeightBar weight={memory.weight} />
         </span>
       </button>
     </li>

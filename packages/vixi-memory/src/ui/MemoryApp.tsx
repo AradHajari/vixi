@@ -15,6 +15,7 @@ import {
 import { EntityCard, LinkCard } from "./inspector/GraphCards.tsx";
 import { MemoryInspector } from "./inspector/MemoryInspector.tsx";
 import { Overview } from "./inspector/Overview.tsx";
+import { Icon, RingsMark } from "./icons.tsx";
 import { STATE_OPTIONS, type Translate } from "./labels.ts";
 import { MapEmptyState } from "./map/MapEmptyState.tsx";
 import { MemoryMap } from "./map/index.ts";
@@ -27,6 +28,7 @@ import type {
   MemoryMapSelection,
   MemoryMapSession,
 } from "./map/types.ts";
+import { Range, Select } from "./parts.tsx";
 import { RecallDock, type RecallRun } from "./recall/RecallDock.tsx";
 import { SyncPill } from "./SyncPill.tsx";
 import { useMapPalette } from "./theme.ts";
@@ -191,6 +193,13 @@ export function MemoryApp(props: MemoryAppProps): ReactElement {
   );
   const checkup = useCheckup(client, revision, report);
   const tabs = VIEWS.filter((option) => option.value !== "checkup" || client.checkup !== undefined);
+  const caption = stats.data
+    ? t(
+        msg`${{ entities: stats.data.stats.entities }} entities · ${{ ops: stats.data.stats.ops }} ops`,
+      )
+    : undefined;
+  const mapControls = view === "map" && !empty;
+  const filterable = view === "map" ? !empty : view !== "activity";
   const selectMemory = (id: string) => setSelection({ kind: "memory", id });
 
   return (
@@ -201,18 +210,23 @@ export function MemoryApp(props: MemoryAppProps): ReactElement {
         data-theme={theme}
       >
         <header className="vm-header">
-          <h1 className="vm-title">{t(msg("Memory"))}</h1>
-          <input
-            className="vm-input vm-search"
-            type="search"
-            value={query}
-            placeholder={t(msg("Search memories"))}
-            aria-label={t(msg("Search memories"))}
-            onChange={(event) => {
-              setQuery(event.currentTarget.value);
-              if (view !== "list") setView("list");
-            }}
-          />
+          <div className="vm-header-start">
+            <RingsMark size={24} />
+            <h1 className="vm-title">{t(msg("Memory"))}</h1>
+            <label className="vm-search">
+              <Icon name="search" />
+              <input
+                type="search"
+                value={query}
+                placeholder={t(msg("Search memories"))}
+                aria-label={t(msg("Search memories"))}
+                onChange={(event) => {
+                  setQuery(event.currentTarget.value);
+                  if (view !== "list") setView("list");
+                }}
+              />
+            </label>
+          </div>
           <div className="vm-tabs" role="tablist" aria-label={t(msg("Memory views"))}>
             {tabs.map((option) => (
               <button
@@ -230,99 +244,14 @@ export function MemoryApp(props: MemoryAppProps): ReactElement {
               </button>
             ))}
           </div>
-          <span className="vm-spacer" />
-          <SyncPill />
-          {props.headerEnd}
+          <div className="vm-header-end">
+            <SyncPill />
+            {props.headerEnd}
+          </div>
         </header>
 
-        <div className="vm-filters" role="group" aria-label={t(msg("Filters"))}>
-          <label className="vm-inline-field">
-            <span>{t(msg("Scope"))}</span>
-            <select
-              className="vm-select"
-              value={scope ?? ""}
-              onChange={(event) => setScope(event.currentTarget.value || null)}
-            >
-              <option value="">{t(msg("All scopes"))}</option>
-              {scopes.map((value) => (
-                <option key={value} value={value}>
-                  {scopeLabel(value)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="vm-inline-field">
-            <span>{t(msg("Min. strength"))}</span>
-            <input
-              type="range"
-              min={0}
-              max={1}
-              step={0.05}
-              value={minWeight}
-              aria-valuetext={`${Math.round(minWeight * 100)}%`}
-              onChange={(event) => setMinWeight(Number(event.currentTarget.value))}
-            />
-            <span className="vm-tabular vm-muted">{Math.round(minWeight * 100)}%</span>
-          </label>
-          {view === "list" && asOf === null ? (
-            <div className="vm-segmented" role="group" aria-label={t(msg("Memory state"))}>
-              {STATE_OPTIONS.map((option) => (
-                <button
-                  key={option.value}
-                  type="button"
-                  aria-pressed={state === option.value}
-                  onClick={() => setState(option.value)}
-                >
-                  {t(option.label)}
-                </button>
-              ))}
-            </div>
-          ) : null}
-          {asOf !== null ? (
-            <button type="button" className="vm-chip" onClick={() => setAsOf(null)}>
-              {t(
-                msg`As of ${{ when: new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(asOf) }}`,
-              )}
-              <span aria-hidden> ×</span>
-            </button>
-          ) : null}
-          {view === "map" && !empty ? (
-            <>
-              <button
-                type="button"
-                className="vm-button vm-button-sm"
-                aria-pressed={editMode}
-                disabled={timelapse}
-                onClick={() => setEditMode((value) => !value)}
-              >
-                {editMode ? t(msg("Done editing")) : t(msg("Edit layout"))}
-              </button>
-              <button
-                type="button"
-                className="vm-button vm-button-sm"
-                aria-pressed={timelapse}
-                onClick={() => {
-                  setTimelapse((value) => !value);
-                  setEditMode(false);
-                  setAsOf(null);
-                }}
-              >
-                {t(msg({ context: "map button: replay how memory grew" })`Time-lapse`)}
-              </button>
-            </>
-          ) : null}
-          <span className="vm-spacer" />
-          {stats.data ? (
-            <span className="vm-hint vm-tabular">
-              {t(
-                msg`${{ entities: stats.data.stats.entities }} entities · ${{ ops: stats.data.stats.ops }} ops`,
-              )}
-            </span>
-          ) : null}
-        </div>
-
         {error !== null ? (
-          <div className="vm-banner" role="alert">
+          <div className="vm-banner vm-rise" role="alert">
             <span>{error}</span>
             <button type="button" className="vm-button vm-button-sm" onClick={() => setError(null)}>
               {t(msg("Dismiss"))}
@@ -332,7 +261,93 @@ export function MemoryApp(props: MemoryAppProps): ReactElement {
 
         <div className="vm-body">
           <main className="vm-main">
-            <div className="vm-view">
+            <div className="vm-view" data-view={view}>
+              {filterable ? (
+                <div
+                  className={view === "map" ? "vm-filters vm-filters-floating" : "vm-filters"}
+                  role="group"
+                  aria-label={t(msg("Filters"))}
+                >
+                  <div className={view === "map" ? "vm-filter-pill vm-glass" : "vm-filter-pill"}>
+                    <label className="vm-inline-field">
+                      <span>{t(msg("Scope"))}</span>
+                      <Select value={scope ?? ""} onChange={(value) => setScope(value || null)}>
+                        <option value="">{t(msg("All scopes"))}</option>
+                        {scopes.map((value) => (
+                          <option key={value} value={value}>
+                            {scopeLabel(value)}
+                          </option>
+                        ))}
+                      </Select>
+                    </label>
+                    <label className="vm-inline-field">
+                      <span>{t(msg("Min. strength"))}</span>
+                      <Range
+                        min={0}
+                        max={1}
+                        step={0.05}
+                        value={minWeight}
+                        valueText={`${Math.round(minWeight * 100)}%`}
+                        onChange={setMinWeight}
+                      />
+                      <span className="vm-tabular vm-percent">{Math.round(minWeight * 100)}%</span>
+                    </label>
+                  </div>
+                  {view === "list" && asOf === null ? (
+                    <div
+                      className="vm-segmented vm-segmented-sm"
+                      role="group"
+                      aria-label={t(msg("Memory state"))}
+                    >
+                      {STATE_OPTIONS.map((option) => (
+                        <button
+                          key={option.value}
+                          type="button"
+                          aria-pressed={state === option.value}
+                          onClick={() => setState(option.value)}
+                        >
+                          {t(option.label)}
+                        </button>
+                      ))}
+                    </div>
+                  ) : null}
+                  {mapControls ? (
+                    <div className="vm-filter-pill vm-glass">
+                      <button
+                        type="button"
+                        className="vm-button vm-button-sm vm-button-plain"
+                        aria-pressed={editMode}
+                        disabled={timelapse}
+                        onClick={() => setEditMode((value) => !value)}
+                      >
+                        <Icon name={editMode ? "check" : "move"} />
+                        {editMode ? t(msg("Done editing")) : t(msg("Edit layout"))}
+                      </button>
+                      <button
+                        type="button"
+                        className="vm-button vm-button-sm vm-button-plain"
+                        aria-pressed={timelapse}
+                        onClick={() => {
+                          setTimelapse((value) => !value);
+                          setEditMode(false);
+                          setAsOf(null);
+                        }}
+                      >
+                        <Icon name="clock" />
+                        {t(msg({ context: "map button: replay how memory grew" })`Time-lapse`)}
+                      </button>
+                    </div>
+                  ) : null}
+                  {asOf !== null && view !== "checkup" ? (
+                    <button type="button" className="vm-chip" onClick={() => setAsOf(null)}>
+                      {t(
+                        msg`As of ${{ when: new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(asOf) }}`,
+                      )}
+                      <Icon name="x" />
+                    </button>
+                  ) : null}
+                </div>
+              ) : null}
               {view === "map" ? (
                 graph.error !== null ? (
                   <p className="vm-error vm-empty">{graph.error}</p>
@@ -353,6 +368,7 @@ export function MemoryApp(props: MemoryAppProps): ReactElement {
                     recall={recallOverlay}
                     editMode={editMode}
                     timeline={timeline}
+                    caption={caption}
                     onSelect={setSelection}
                     onMoveEntity={onMoveEntity}
                     onPlaceEntities={onPlaceEntities}
@@ -378,7 +394,7 @@ export function MemoryApp(props: MemoryAppProps): ReactElement {
                   onSelect={selectMemory}
                 />
               ) : view === "checkup" ? (
-                <CheckupView checkup={checkup} onSelect={selectMemory} />
+                <CheckupView checkup={checkup} filters={filters} onSelect={selectMemory} />
               ) : (
                 <ActivityView
                   deviceId={stats.data?.stats.deviceId ?? null}
@@ -389,18 +405,29 @@ export function MemoryApp(props: MemoryAppProps): ReactElement {
             <RecallDock
               run={recall}
               graph={graph.data}
+              hidden={timelapse && view === "map" && recall === null}
               onRun={setRecall}
               onSelectMemory={selectMemory}
             />
           </main>
           <aside className="vm-inspector" aria-label={t(msg("Inspector"))}>
             {selection !== null ? (
-              <button type="button" className="vm-link vm-back" onClick={() => setSelection(null)}>
+              <button
+                type="button"
+                className="vm-button vm-button-sm vm-button-ghost vm-back"
+                onClick={() => setSelection(null)}
+              >
                 {t(msg("← Overview"))}
               </button>
             ) : null}
             {selection === null ? (
-              <Overview rememberRef={rememberRef} />
+              <Overview
+                rememberRef={rememberRef}
+                stats={stats.data?.stats}
+                reviewCount={checkup.cards?.length ?? null}
+                onReview={() => setView("checkup")}
+                onSelectMemory={selectMemory}
+              />
             ) : selection.kind === "memory" ? (
               <MemoryInspector
                 key={selection.id}

@@ -76,11 +76,17 @@ const VIEWPORT_DEBOUNCE_MS = 140;
 const MIN_CAMERA_RATIO = 0.02;
 /** Deepest zoom, in pixels per graph unit; well past Micro so individual memories are legible. */
 const MAX_ZOOM_PX = LEVEL_THRESHOLDS.micro * 6;
-const STAGE_PADDING = 24;
+/** Height of the controls floating over the top of the map. */
+const TOP_CONTROLS_PX = 56;
+/** Keeps the framed map clear of the controls floating over its top and bottom. */
+const STAGE_PADDING = 64;
+/** Halos glow stronger on a dark canvas, where the same alpha reads as fainter. */
+const DARK_HALO_GAIN = 1.7;
 const LABEL_CELL_PX = 120;
 /** Candidates sigma proposes per cell; `#flushLabels` then drops the ones that collide. */
 const LABELS_PER_CELL: Record<MapLevel, number> = { macro: 1, meso: 6, micro: 12 };
-const LABEL_FONT = "ui-sans-serif, system-ui, sans-serif";
+const LABEL_FONT =
+  '"Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
 /** A press that moves less than this is a click, not a pan. */
 const PAN_TOLERANCE_PX = 4;
 
@@ -113,6 +119,8 @@ interface LabelRequest {
   readonly color: string;
   readonly centered: boolean;
   readonly priority: number;
+  /** Always drawn: on the node's other side, ending here, when its usual place is taken. */
+  readonly flipX?: number;
 }
 
 export interface ConnectLine {
@@ -239,6 +247,8 @@ export class MapScene {
   readonly #halos = new HaloTexture();
   readonly #lru = new Lru<string>(MAX_MEMORY_NODES);
   readonly #textWidths = new Map<string, number>();
+  /** Palette slot per cluster id. */
+  readonly #clusterSlots = new Map<string, number>();
 
   #input: GraphSnapshot | null = null;
   #snapshot = EMPTY_GRAPH;
@@ -542,6 +552,7 @@ export class MapScene {
     const snapshot = visibleGraph(input);
     this.#snapshot = snapshot;
     this.#session.topology = buildTopology(snapshot, this.#session.topology);
+    this.#assignClusterSlots();
     const index = buildIndex(snapshot, this.#session.topology.ties);
     this.#index = index;
     this.#now = Date.now();
@@ -946,13 +957,13 @@ export class MapScene {
     // Never closer than Micro, unless the user already was.
     const target = Math.min(
       width / spanX,
-      height / spanY,
+      (height - TOP_CONTROLS_PX) / spanY,
       Math.max(LEVEL_THRESHOLDS.micro, (px * view.span) / before.span),
     );
     const to = {
       center: {
         x: (bounds.x[0] + bounds.x[1]) / 2,
-        y: (bounds.y[0] + bounds.y[1]) / 2,
+        y: (bounds.y[0] + bounds.y[1]) / 2 + TOP_CONTROLS_PX / 2 / target,
       },
       span: (view.span * px) / target,
     };
@@ -1044,9 +1055,28 @@ export class MapScene {
     return this.#matching === null || this.#replay !== null || this.#matching.has(id);
   }
 
+  /**
+   * Each cluster hashes to a hue and takes the next free one when a neighbor already has it. A
+   * cluster keeps its hue while the map is open.
+   */
+  #assignClusterSlots() {
+    const slots = this.#clusterSlots;
+    const { communities } = this.#session.topology;
+    const ids = new Set(communities.map((community) => community.id));
+    for (const id of slots.keys()) if (!ids.has(id)) slots.delete(id);
+    const count = this.#palette.clusters.length;
+    for (const { id } of communities) {
+      if (slots.has(id)) continue;
+      const taken = new Set(slots.values());
+      let slot = hashId(id) % count;
+      while (taken.has(slot) && taken.size < count) slot = (slot + 1) % count;
+      slots.set(id, slot);
+    }
+  }
+
   #clusterColor(community: Community) {
     const { clusters, accent } = this.#palette;
-    return clusters[hashId(community.id) % clusters.length] ?? accent;
+    return clusters[this.#clusterSlots.get(community.id) ?? 0] ?? accent;
   }
 
   #entityColor(id: string) {
@@ -1335,6 +1365,7 @@ export class MapScene {
         : mixHex(this.#palette.foreground, this.#palette.muted, 0.4),
       centered: false,
       priority: (forced ? 4 : entity ? 2 : 0) + data.size / 10_000,
+      ...(node === SELF_ENTITY_ID ? { flipX: data.x - data.size - 4 } : {}),
     });
   };
 
@@ -1425,13 +1456,15 @@ export class MapScene {
     context.strokeStyle = withAlpha(this.#palette.background, 0.85);
     for (const label of labels) {
       const textWidth = this.#textWidth(context, label.text, label.font);
-      const left = label.centered ? label.x - textWidth / 2 : label.x;
-      const right = left + textWidth;
+      let left = label.centered ? label.x - textWidth / 2 : label.x;
+      let right = left + textWidth;
       const top = label.y - label.height / 2 - 2;
       const bottom = label.y + label.height / 2 + 2;
       if (right < 0 || left > width || bottom < 0 || top > height) continue;
       if (drawn.some(([l, t, r, b]) => left < r + 4 && right > l - 4 && top < b && bottom > t)) {
-        continue;
+        if (label.flipX === undefined) continue;
+        right = label.flipX;
+        left = right - textWidth;
       }
       drawn.push([left, top, right, bottom]);
       context.font = label.font;
@@ -1453,17 +1486,17 @@ export class MapScene {
     const size = settings.labelSize;
     context.font = `${settings.labelWeight} ${size}px ${settings.labelFont}`;
     const width = context.measureText(text).width;
-    const x = data.x + data.size + 2;
-    const y = data.y - size / 2 - 4;
+    const height = size + 12;
+    const x = data.x + data.size + 4;
     context.beginPath();
-    context.roundRect(x, y, width + 12, size + 8, 4);
+    context.roundRect(x, data.y - height / 2, width + 20, height, height / 2);
     context.fillStyle = this.#palette.background;
     context.fill();
     context.strokeStyle = this.#palette.border;
     context.lineWidth = 1;
     context.stroke();
     context.fillStyle = this.#palette.foreground;
-    context.fillText(text, x + 6, data.y + size / 3);
+    context.fillText(text, x + 10, data.y + size / 3);
   };
 
   /** Where the cluster's visible members are drawn right now, mid-tween included. */
@@ -1503,7 +1536,9 @@ export class MapScene {
       context,
       (point) => this.#sigma.graphToViewport(point),
       this.#zoom.px,
-      haloAlpha(this.#zoom) * (this.#recallView || this.#focus ? 0.4 : 1),
+      haloAlpha(this.#zoom) *
+        (this.#palette.dark ? DARK_HALO_GAIN : 1) *
+        (this.#recallView || this.#focus ? 0.4 : 1),
     );
   }
 

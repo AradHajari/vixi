@@ -66,6 +66,8 @@ export interface MemoryMapProps {
     readonly to: string;
     readonly predicate: string;
   }) => void;
+  /** A few words about the whole map, shown beside its layout buttons. */
+  readonly caption?: string | undefined;
   /** Localized UI strings the map renders itself (predicate picker, zoom controls, replay). */
   readonly labels: MemoryMapLabels;
 }

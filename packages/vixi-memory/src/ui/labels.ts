@@ -5,6 +5,7 @@ import type { MemoryKind } from "../core/ops.ts";
 import type { WeightTier } from "../core/plasticity.ts";
 import type { ExclusionReason, SeedSource, WhyNot } from "../core/retrieval.ts";
 import type { MemoryState } from "../core/views.ts";
+import type { IconName, Tone } from "./icons.tsx";
 
 /** Resolves a `msg(...)` message to the active locale (host app: its locale; standalone: source English). */
 export type Translate = (message: string | Msg) => string;
@@ -77,25 +78,59 @@ export const CHECKUP_REASONS: Readonly<Record<CheckupReason, string | Msg>> = {
   pin_overflow: msg("You have more pins than agents are shown. Keep this one pinned?"),
 };
 
-const OP_LABELS: Readonly<Record<string, { readonly icon: string; readonly label: string | Msg }>> =
-  {
-    "memory.assert": { icon: "+", label: msg("Remembered") },
-    "memory.supersede": { icon: "✎", label: msg("Replaced") },
-    "memory.retract": { icon: "⊘", label: msg("Archived or restored") },
-    reinforce: { icon: "↑", label: msg("Reinforced") },
-    decay: { icon: "↓", label: msg("Weakened") },
-    pin: { icon: "★", label: msg("Pin changed") },
-    merge: { icon: "⇉", label: msg("Merged") },
-    forget: { icon: "×", label: msg("Erased") },
-    "entity.upsert": { icon: "◆", label: msg("Entity updated") },
-    "entity.place": { icon: "⌖", label: msg("Moved on the map") },
-    use: { icon: "◎", label: msg("Recalled") },
-    feedback: { icon: "✓", label: msg("Reviewed") },
-    "memory.compress": { icon: "⇲", label: msg("Condensed") },
-    "scope.hibernate": { icon: "☾", label: msg("Put to sleep") },
-    "scope.wake": { icon: "☀", label: msg("Woken up") },
-    "link.upsert": { icon: "⇄", label: msg("Linked") },
-    "link.remove": { icon: "⇹", label: msg("Unlinked") },
-  };
+export const CHECKUP_MARKS: Readonly<
+  Record<CheckupReason, { readonly icon: IconName; readonly tone: Tone }>
+> = {
+  disputed: { icon: "warning", tone: "warning" },
+  dismissed: { icon: "question", tone: "warning" },
+  stale: { icon: "clock", tone: "neutral" },
+  fading: { icon: "down", tone: "neutral" },
+  pin_due: { icon: "pin", tone: "accent" },
+  pin_overflow: { icon: "pin", tone: "accent" },
+};
 
-export const opLabel = (type: string) => OP_LABELS[type] ?? { icon: "•", label: type };
+const OP_LABELS: Readonly<
+  Record<string, { readonly icon: IconName; readonly tone: Tone; readonly label: string | Msg }>
+> = {
+  "memory.assert": { icon: "plus", tone: "accent", label: msg("Remembered") },
+  "memory.supersede": { icon: "edit", tone: "accent", label: msg("Replaced") },
+  "memory.retract": { icon: "archive", tone: "neutral", label: msg("Archived or restored") },
+  reinforce: { icon: "up", tone: "success", label: msg("Reinforced") },
+  decay: { icon: "down", tone: "neutral", label: msg("Weakened") },
+  pin: { icon: "pin", tone: "accent", label: msg("Pin changed") },
+  merge: { icon: "merge", tone: "teal", label: msg("Merged") },
+  forget: { icon: "x", tone: "danger", label: msg("Erased") },
+  "entity.upsert": { icon: "entity", tone: "teal", label: msg("Entity updated") },
+  "entity.place": { icon: "move", tone: "neutral", label: msg("Moved on the map") },
+  use: { icon: "target", tone: "accent", label: msg("Recalled") },
+  feedback: { icon: "check", tone: "success", label: msg("Reviewed") },
+  "memory.compress": { icon: "condense", tone: "teal", label: msg("Condensed") },
+  "scope.hibernate": { icon: "moon", tone: "neutral", label: msg("Put to sleep") },
+  "scope.wake": { icon: "sun", tone: "warning", label: msg("Woken up") },
+  "link.upsert": { icon: "link", tone: "teal", label: msg("Linked") },
+  "link.remove": { icon: "unlink", tone: "neutral", label: msg("Unlinked") },
+};
+
+export const opLabel = (type: string) =>
+  OP_LABELS[type] ?? { icon: "dot" as const, tone: "neutral" as const, label: type };
+
+export const KIND_ICONS: Readonly<Record<MemoryKind, IconName>> = {
+  relation: "link",
+  preference: "heart",
+  fact: "document",
+  rule: "shield",
+  procedure: "steps",
+  decision: "decision",
+  insight: "spark",
+};
+
+/** Kinds that steer an agent stand out from the ones that only inform it. */
+export const KIND_TONES: Readonly<Record<MemoryKind, Tone>> = {
+  relation: "teal",
+  preference: "accent",
+  fact: "neutral",
+  rule: "warning",
+  procedure: "teal",
+  decision: "success",
+  insight: "accent",
+};

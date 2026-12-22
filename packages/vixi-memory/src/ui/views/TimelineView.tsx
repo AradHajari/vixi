@@ -5,6 +5,7 @@ import type { GraphSnapshot } from "../../core/graph.ts";
 import { useApp, useNow } from "../hooks.ts";
 import { validAt } from "../map/layout.ts";
 import type { MemoryMapFilters } from "../map/types.ts";
+import { PageHeading, Range } from "../parts.tsx";
 import { bucketTimes } from "../timeline.ts";
 import { matchesFilters, MemoryRow } from "./ListView.tsx";
 
@@ -68,8 +69,30 @@ export function TimelineView({
   const count = valid.length;
 
   return (
-    <div className="vm-scroll vm-timeline-view">
-      <div className="vm-timeline">
+    <div className="vm-page">
+      <PageHeading title={t(msg({ context: "memory view tab" })`Timeline`)}>
+        <div className="vm-row">
+          <p className="vm-page-lead vm-tabular" aria-live="polite">
+            {filters.asOf === null
+              ? t(msg("Showing what is true now"))
+              : t(msg`Showing what was true on ${{ when }}`)}
+            {" · "}
+            {t(
+              msg`${plural({ count }, { one: part`${{ count }} memory`, other: part`${{ count }} memories` })}`,
+            )}
+          </p>
+          <span className="vm-spacer" />
+          <button
+            type="button"
+            className="vm-button vm-button-sm"
+            disabled={filters.asOf === null}
+            onClick={() => onAsOf(null)}
+          >
+            {t(msg({ context: "reset the timeline to the present" })`Now`)}
+          </button>
+        </div>
+      </PageHeading>
+      <div className="vm-card vm-timeline">
         <svg
           className="vm-histogram"
           viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
@@ -78,61 +101,33 @@ export function TimelineView({
         >
           <path d={bars.past} data-past />
           <path d={bars.future} />
-          <line
-            x1={position * WIDTH}
-            x2={position * WIDTH}
-            y1={0}
-            y2={HEIGHT}
-            className="vm-histogram-cursor"
-          />
         </svg>
-        <input
-          type="range"
-          className="vm-scrubber"
+        <Range
           min={buckets.start}
           max={buckets.end}
           step={Math.max(1, Math.round((buckets.end - buckets.start) / 1000))}
           value={Math.min(buckets.end, Math.max(buckets.start, asOf))}
-          aria-label={t(msg("Show memories as of"))}
-          aria-valuetext={when}
-          onChange={(event) => onAsOf(Number(event.currentTarget.value))}
+          label={t(msg("Show memories as of"))}
+          valueText={when}
+          onChange={onAsOf}
         />
-        <div className="vm-row vm-timeline-axis">
-          <span className="vm-muted">{dateFormat.format(buckets.start)}</span>
-          <span className="vm-spacer" />
-          <span className="vm-muted">{dateFormat.format(buckets.end)}</span>
+        <div className="vm-timeline-axis">
+          <span>{dateFormat.format(buckets.start)}</span>
+          <span>{dateFormat.format(buckets.end)}</span>
         </div>
       </div>
-      <div className="vm-row">
-        <p className="vm-hint" aria-live="polite">
-          {filters.asOf === null
-            ? t(msg("Showing what is true now"))
-            : t(msg`Showing what was true on ${{ when }}`)}
-          {" · "}
-          {t(
-            msg`${plural({ count }, { one: part`${{ count }} memory`, other: part`${{ count }} memories` })}`,
-          )}
-        </p>
-        <span className="vm-spacer" />
-        <button
-          type="button"
-          className="vm-button vm-button-sm"
-          disabled={filters.asOf === null}
-          onClick={() => onAsOf(null)}
-        >
-          {t(msg({ context: "reset the timeline to the present" })`Now`)}
-        </button>
-      </div>
-      <ul className="vm-plain-list" aria-label={t(msg("Memories at this time"))}>
-        {valid.slice(0, MAX_ROWS).map((memory) => (
-          <MemoryRow
-            key={memory.id}
-            memory={memory}
-            selected={memory.id === selectedId}
-            onSelect={() => onSelect(memory.id)}
-          />
-        ))}
-      </ul>
+      {count === 0 ? null : (
+        <ul className="vm-group" aria-label={t(msg("Memories at this time"))}>
+          {valid.slice(0, MAX_ROWS).map((memory) => (
+            <MemoryRow
+              key={memory.id}
+              memory={memory}
+              selected={memory.id === selectedId}
+              onSelect={() => onSelect(memory.id)}
+            />
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
