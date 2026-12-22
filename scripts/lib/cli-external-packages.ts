@@ -23,6 +23,8 @@ const CLI_RUNTIME_EXTERNAL_PREFIXES = [
   "@xmldom/xmldom",
   "commander",
   "wicked-good-xpath",
+  // It loads its WebAssembly search model runtime from beside its module.
+  "vixi-memory",
   "@napi-rs/keyring",
   "@clerk/electron-passkeys",
   "node-gyp-build",

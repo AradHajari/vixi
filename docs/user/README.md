@@ -115,6 +115,7 @@ Vixi is an open-source control plane for coding agents. It gives the coding agen
 - [Running Vixi in the background](./background-service.md) — Background user service, `service.env`, Linux OOM protection, and `vixi doctor`.
 - [Updating Vixi](./updating.md) — Updating desktop, servers, providers, Stable/Nightly tracks, and restart continuation.
 - [Usage and limits](./usage.md) — Token/cost tracking, custom model pricing, pooled subscription quotas, CLIProxyAPI hubs, and HTTP quota sources.
+- [Memory](./memory.md) — What your agents remember about you, shared between them, on a map you can edit.
 - [Maintenance, power, and diagnostics](./diagnostics.md) — Background activity profiles, keep awake, Diagnostics UI, and `vixi trace`.
 - [CLI reference (`vixi`)](./cli.md) — Complete overview of `vixi` subcommands.
 - [Product usage data and diagnostics](./telemetry.md) — Telemetry opt-outs, agent feedback, mobile diagnostics, and OTLP export.
