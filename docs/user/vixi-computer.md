@@ -16,7 +16,7 @@ Codex, Cursor, VS Code, Gemini CLI, T3 Code, ...) gets 8 focused `computer_*` to
 and drive native apps per-window while you keep working in yours. It is part of
 [Vixi](https://tavix.dev), and works on its own.
 
-<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-computer/paint-starry-night.jpg" src="https://tavix.dev/vixi-computer/paint-starry-night.mp4" aria-label="Gemini Helium paints a Starry Night landscape in native macOS Freeform with Vixi Computer Use"><a href="https://tavix.dev/computer">Gemini Helium paints a Starry Night landscape in native macOS Freeform with Vixi Computer Use</a></video>
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-computer/paint-starry-night.jpg" src="https://tavix.dev/vixi-computer/paint-starry-night.mp4?v=45538191" aria-label="Gemini Helium paints a Starry Night landscape in native macOS Freeform with Vixi Computer Use"><a href="https://tavix.dev/computer">Gemini Helium paints a Starry Night landscape in native macOS Freeform with Vixi Computer Use</a></video>
 
 - **Zero initial focus stealing.** Launching apps, reading accessibility trees, clicking, typing,
   invoking menus, drawing, and attaching the overlay all stay in the background. Your active window
@@ -56,7 +56,7 @@ switches back to Pen.
 `=C2-B2`, `=SUM(...)`), handles LibreOffice's hidden `"Use Excel 2007 Format"` confirmation dialog,
 and saves the verified `.xlsx` workbook to disk — `foreground: false` on every call.
 
-<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-computer/excel-budget.jpg" src="https://tavix.dev/vixi-computer/excel-budget.mp4" aria-label="Gemini Helium builds an Excel .xlsx budget with live formulas in LibreOffice Calc"><a href="https://tavix.dev/computer">Gemini Helium builds an Excel .xlsx budget with live formulas in LibreOffice Calc</a></video>
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-computer/excel-budget.jpg" src="https://tavix.dev/vixi-computer/excel-budget.mp4?v=2fdde102" aria-label="Gemini Helium builds an Excel .xlsx budget with live formulas in LibreOffice Calc"><a href="https://tavix.dev/computer">Gemini Helium builds an Excel .xlsx budget with live formulas in LibreOffice Calc</a></video>
 
 Additional uncut demos (`chess-demo.gif`, `calc-report-demo.gif`) are also in
 [`docs/media/`](https://github.com/AradHajari/vixi-computer/blob/main/docs/media) and on **[tavix.dev/computer](https://tavix.dev/computer)**.

@@ -10,7 +10,7 @@ sidebar:
 One memory for all your coding agents. Tell Claude Code that you use pnpm, and Codex knows it too, on every computer you
 own.
 
-<video data-demo controls muted playsinline preload="none" width="1920" height="1080" poster="https://tavix.dev/vixi-memory/demo.jpg" src="https://tavix.dev/vixi-memory/demo.mp4" aria-label="Claude Code hears two facts in passing, and Codex uses them in another project"><a href="https://tavix.dev/memory">Claude Code hears two facts in passing, and Codex uses them in another project</a></video>
+<video data-demo controls muted playsinline preload="none" width="1920" height="1080" poster="https://tavix.dev/vixi-memory/demo.jpg" src="https://tavix.dev/vixi-memory/demo.mp4?v=1b811cde" aria-label="Claude Code hears two facts in passing, and Codex uses them in another project"><a href="https://tavix.dev/memory">Claude Code hears two facts in passing, and Codex uses them in another project</a></video>
 
 _Real sessions, uncut, 98 seconds long._
 
@@ -43,7 +43,7 @@ and asks you before sending and before saving. `vixi-memory remove` disconnects 
 
 ## How it works
 
-<video data-demo controls muted playsinline preload="none" width="1600" height="896" poster="https://tavix.dev/vixi-memory/grows.jpg" src="https://tavix.dev/vixi-memory/grows.mp4" aria-label="Two years of an invented developer's memory growing, then zooming in on one project"><a href="https://tavix.dev/memory">Two years of an invented developer's memory growing, then zooming in on one project</a></video>
+<video data-demo controls muted playsinline preload="none" width="1600" height="896" poster="https://tavix.dev/vixi-memory/grows.jpg" src="https://tavix.dev/vixi-memory/grows.mp4?v=6388002d" aria-label="Two years of an invented developer's memory growing, then zooming in on one project"><a href="https://tavix.dev/memory">Two years of an invented developer's memory growing, then zooming in on one project</a></video>
 
 A **memory** is one sentence, such as "Prefers pnpm over npm because installs are faster". It is about one or more
 **things**: a person, a project, a tool. Things can have named **links**, such as "Atlas _runs on_ Postgres".

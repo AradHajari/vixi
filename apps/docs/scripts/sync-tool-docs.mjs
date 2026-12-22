@@ -1,9 +1,11 @@
 // Copies the docs of Vixi's separate open-source tools into docs/user, so tavix.dev/docs has them too.
 // The tools' own repositories stay the source: change a page there, then run this again.
+import * as NodeCrypto from "node:crypto";
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 
 const OUT = NodePath.resolve(import.meta.dirname, "../../../docs/user");
+const MEDIA = NodePath.resolve(import.meta.dirname, "../../marketing/public");
 const OWNER = "https://github.com/AradHajari";
 const RAW = "https://raw.githubusercontent.com/AradHajari";
 
@@ -75,8 +77,11 @@ function withVideos(text, { repo, page, videos }) {
       if (!videos[target]) return image;
       const [file, width, height] = videos[target];
       const media = `https://tavix.dev/${repo}/${file}`;
+      // Browsers keep a film they have; a replaced one needs another address.
+      const film = NodeFS.readFileSync(NodePath.join(MEDIA, repo, `${file}.mp4`));
+      const version = NodeCrypto.hash("sha256", film).slice(0, 8);
       const label = alt.replaceAll('"', "&quot;");
-      return `<video data-demo controls muted playsinline preload="none" width="${width}" height="${height}" poster="${media}.jpg" src="${media}.mp4" aria-label="${label}"><a href="${page}">${alt}</a></video>`;
+      return `<video data-demo controls muted playsinline preload="none" width="${width}" height="${height}" poster="${media}.jpg" src="${media}.mp4?v=${version}" aria-label="${label}"><a href="${page}">${alt}</a></video>`;
     })
     .replace(/,\s+at \d+×\)/g, ")")
     .replace(/preview\s+(above|below) at \d+×/g, "video $1")

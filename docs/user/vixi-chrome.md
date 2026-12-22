@@ -14,7 +14,7 @@ Code, Codex, Cursor, VS Code, Gemini CLI and others) gets 19 `chrome_*` tools to
 second browser profile, no remote-debugging port and no restart of Chrome. It is part of [Vixi](https://tavix.dev) and works
 on its own.
 
-<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-chrome/sheets.jpg" src="https://tavix.dev/vixi-chrome/sheets.mp4" aria-label="Gemini Helium looks up five cities on Wikipedia and builds a Google Sheet with formulas and a chart"><a href="https://tavix.dev/chrome">Gemini Helium looks up five cities on Wikipedia and builds a Google Sheet with formulas and a chart</a></video>
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-chrome/sheets.jpg" src="https://tavix.dev/vixi-chrome/sheets.mp4?v=52f87a3b" aria-label="Gemini Helium looks up five cities on Wikipedia and builds a Google Sheet with formulas and a chart"><a href="https://tavix.dev/chrome">Gemini Helium looks up five cities on Wikipedia and builds a Google Sheet with formulas and a chart</a></video>
 
 - **Works in the background.** Real mouse and keyboard input, screenshots and drags in hidden tabs. When a click opens a
   new tab, yours stays in front.
@@ -42,7 +42,7 @@ coordinates there: 119 steps in 16 batches.
 **The Starry Night, by mouse** (below). **Gemini Helium** looks at Van Gogh's painting and paints it in
 [jspaint](https://jspaint.app) with the palette, the fill bucket and 1,031 brush strokes, sent in nine batches.
 
-<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-chrome/starry-night.jpg" src="https://tavix.dev/vixi-chrome/starry-night.mp4" aria-label="Gemini Helium paints The Starry Night in jspaint"><a href="https://tavix.dev/chrome">Gemini Helium paints The Starry Night in jspaint</a></video>
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-chrome/starry-night.jpg" src="https://tavix.dev/vixi-chrome/starry-night.mp4?v=2d11fdde" aria-label="Gemini Helium paints The Starry Night in jspaint"><a href="https://tavix.dev/chrome">Gemini Helium paints The Starry Night in jspaint</a></video>
 
 **A CPU, rebuilt from its silicon** (below, a time-lapse of two hours). Five **Claude Sonnet 5.6** agents worked out how the
 6502, the CPU of the Apple II, is built from the 3,510 transistors of the real chip, and rebuilt it in
@@ -50,7 +50,10 @@ coordinates there: 119 steps in 16 batches.
 unit, control unit, registers and buses, program counter and flags); the fifth joined the parts, added memory and a screen,
 and ran a 6502 program on it. That took 1,472 tool calls with 10,180 steps, 568 of the calls batches.
 
-<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-chrome/cpu6502.jpg" src="https://tavix.dev/vixi-chrome/cpu6502.mp4" aria-label="Claude Sonnet 5.6 rebuilds the 6502 in a logic simulator and runs a program on it"><a href="https://tavix.dev/chrome">Claude Sonnet 5.6 rebuilds the 6502 in a logic simulator and runs a program on it</a></video>
+The agents built the CPU in 2 hours. From the request to the published demo it took 2 hours and 24 minutes. Reworking, testing
+and publishing the browser tool itself took about 15 and a half hours.
+
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-chrome/cpu6502.jpg" src="https://tavix.dev/vixi-chrome/cpu6502.mp4?v=027c86cc" aria-label="Claude Sonnet 5.6 rebuilds the 6502 in a logic simulator and runs a program on it"><a href="https://tavix.dev/chrome">Claude Sonnet 5.6 rebuilds the 6502 in a logic simulator and runs a program on it</a></video>
 
 The rebuilt CPU was then compared with a transistor-level simulation of the chip on random programs: address, data, read or
 write, and every register were the same in all 35,924 cycles. It has no interrupt inputs, and undocumented instructions do

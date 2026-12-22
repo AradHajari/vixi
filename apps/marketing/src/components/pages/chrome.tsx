@@ -73,9 +73,11 @@ const least = (cells: Cells, what: "calls" | "tokens" | "ms") =>
 const taskFor = (start: string, server: string) =>
   bench.rows.find((r) => r.task.startsWith(start) && r.server === server)!;
 
+/** A new film under an old name needs a new `version`, or browsers keep showing the old one. */
 const demos = [
   {
     file: "sheets",
+    version: "1.2.3",
     model: "Gemini Helium",
     heading: "Five cities, one spreadsheet",
     body: "Gemini Helium reads population and area from five Wikipedia tabs, fills in a Google Sheet, adds formulas, sorts and formats it, and makes a chart. The grid is one canvas with no elements in it, so there the model works from screenshots and coordinates.",
@@ -87,9 +89,10 @@ const demos = [
   },
   {
     file: "cpu6502",
+    version: "2",
     model: "Claude Sonnet 5.6",
     heading: "A CPU, rebuilt from its silicon",
-    body: "Five Claude Sonnet 5.6 agents work out how the 6502, the CPU of the Apple II, is built from the 3,510 transistors of the real chip, and rebuild it in a logic simulator that is one large canvas. The rebuilt CPU then runs a program. On random test programs it matches a simulation of the chip in every cycle. Interrupts and undocumented instructions are left out. Transistor data: Greg James and the Visual 6502 project.",
+    body: "Five Claude Sonnet 5.6 agents work out how the 6502, the CPU of the Apple II, is built from the 3,510 transistors of the real chip, and rebuild it in a logic simulator that is one large canvas. The rebuilt CPU then runs a program. On random test programs it matches a simulation of the chip in every cycle. Interrupts and undocumented instructions are left out. The agents built the CPU in 2 hours; from the request to the published demo it took 2 hours and 24 minutes. Reworking, testing and publishing the browser tool itself took about 15 and a half hours. Transistor data: Greg James and the Visual 6502 project.",
     facts: [
       ["10,180", "steps, in 1,472 tool calls"],
       ["2 hours", "from silicon to a running program"],
@@ -98,6 +101,7 @@ const demos = [
   },
   {
     file: "starry-night",
+    version: "1.2.3",
     model: "Gemini Helium",
     heading: "The Starry Night, by mouse",
     body: "Gemini Helium looks at Van Gogh's painting and paints it in a browser copy of MS Paint. It wrote small programs that work out the brush strokes, sent them in nine batches, and looked at the canvas after each one.",
@@ -398,7 +402,7 @@ function Demos() {
         {demos.map((demo) => (
           <figure key={demo.file}>
             <DemoVideo
-              src={`/vixi-chrome/${demo.file}.mp4?v=1.2.3`}
+              src={`/vixi-chrome/${demo.file}.mp4?v=${demo.version}`}
               poster={`/vixi-chrome/${demo.file}.jpg`}
               label={`${demo.heading}, done by ${demo.model}`}
             />
