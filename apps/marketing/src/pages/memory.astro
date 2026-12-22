@@ -3,9 +3,11 @@ import { MemoryPage } from "../components/pages/memory";
 import Layout from "../layouts/Layout.astro";
 import { breadcrumbJsonLd, toolJsonLd } from "../lib/seo";
 import { VIXI_MEMORY_REPOSITORY_URL } from "../lib/site";
+import "../styles/tool-page.css";
+import "../styles/memory.css";
 
 const description =
-  "An open-source memory shared by Claude Code, Codex, Cursor and other agents. Tell one something, and the others know. It is one file on your computer, with a map you can edit.";
+  "An open-source memory shared by all your coding agents: a graph whose memories and connections grow stronger with use and fade with time. How it works, and what we measured.";
 const jsonLd = [
   toolJsonLd({
     name: "Vixi Memory",
@@ -22,7 +24,7 @@ const jsonLd = [
 ---
 
 <Layout
-  title="Vixi Memory: one memory for all your coding agents"
+  title="Vixi Memory: a memory for coding agents that knows what matters"
   description={description}
   jsonLd={jsonLd}
 >
@@ -31,4 +33,5 @@ const jsonLd = [
 
 <script>
   import "../scripts/demo-video";
+  import "../scripts/strength-chart";
 </script>

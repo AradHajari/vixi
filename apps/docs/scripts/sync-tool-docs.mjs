@@ -49,7 +49,7 @@ const TOOLS = [
     page: "https://tavix.dev/memory",
     videos: {
       "docs/media/demo.gif": ["demo", 1920, 1080],
-      "docs/media/grows.gif": ["grows", 1600, 896],
+      "docs/media/grows.gif": ["grows", 1600, 900],
     },
     pages: {
       "README.md": ["vixi-memory", "Guide"],
@@ -81,7 +81,7 @@ function withVideos(text, { repo, page, videos }) {
       const film = NodeFS.readFileSync(NodePath.join(MEDIA, repo, `${file}.mp4`));
       const version = NodeCrypto.hash("sha256", film).slice(0, 8);
       const label = alt.replaceAll('"', "&quot;");
-      return `<video data-demo controls muted playsinline preload="none" width="${width}" height="${height}" poster="${media}.jpg" src="${media}.mp4?v=${version}" aria-label="${label}"><a href="${page}">${alt}</a></video>`;
+      return `<video data-demo controls muted playsinline preload="none" width="${width}" height="${height}" poster="${media}.jpg?v=${version}" src="${media}.mp4?v=${version}" aria-label="${label}"><a href="${page}">${alt}</a></video>`;
     })
     .replace(/,\s+at \d+×\)/g, ")")
     .replace(/preview\s+(above|below) at \d+×/g, "video $1")

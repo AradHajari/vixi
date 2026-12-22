@@ -1,4 +1,4 @@
-/* The Vixi for Chrome page: benchmark tables, layers, request lanes and code samples. */
+/* The pages of Vixi for Chrome and Vixi Memory: benchmark tables, layers, request lanes and code samples. */
 .vc-text {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -77,6 +77,13 @@
 }
 .vc-results tr > :not(:first-child) {
   width: 20%;
+}
+.vc-four tr > :not(:first-child) {
+  width: 15%;
+}
+.vc-four tr > [colspan] {
+  width: 30%;
+  padding-block-end: 0;
 }
 .vc-results td {
   font-size: 20px;
@@ -407,11 +414,51 @@
   }
   .vc-results th,
   .vc-results td {
-    padding-inline: 6px;
+    padding-inline: 5px;
+  }
+  .vc-results tr > :first-child {
+    padding-inline-start: 14px;
     overflow-wrap: anywhere;
   }
+  .vc-results tr > :last-child {
+    padding-inline-end: 12px;
+  }
+  /* The numbers take only the room they need, and never break. */
+  .vc-results tr > :not(:first-child) {
+    width: 1px;
+  }
   .vc-results td {
-    font-size: 14.5px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .vc-threats {
+    min-width: 0;
+  }
+  .vc-threats thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .vc-threats tbody tr,
+  .vc-threats tbody th,
+  .vc-threats tbody td {
+    display: block;
+    width: auto;
+  }
+  .vc-threats tbody tr {
+    padding: 16px 20px;
+  }
+  .vc-threats tbody tr:first-child {
+    border-top: 0;
+  }
+  .vc-threats tbody tr > :is(th, td) {
+    padding: 0;
+  }
+  .vc-threats tbody td {
+    margin-top: 6px;
+  }
+  .vc-code {
+    padding: 20px;
+    font-size: 12px;
   }
   .vc-layer {
     padding: 22px;

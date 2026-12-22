@@ -1,0 +1,96 @@
+/* The chart of how a memory's weight changes over a year, on the Vixi Memory page. */
+.sc-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+.sc-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sc-presets button {
+  min-height: 40px;
+  padding-inline: 16px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.sc-presets button:hover {
+  background: var(--mist);
+}
+.sc-presets button[aria-pressed="true"] {
+  background: var(--fill);
+  box-shadow: none;
+  color: var(--fill-fg);
+}
+.sc-plot {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 12px;
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.sc-plot svg {
+  display: block;
+  width: 100%;
+  fill: none;
+}
+.sc-plot path,
+.sc-plot line {
+  vector-effect: non-scaling-stroke;
+}
+.sc-weights {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-block: -6px;
+  text-align: end;
+}
+.sc-plot [data-plot] {
+  height: 280px;
+  cursor: crosshair;
+}
+.sc-plot line {
+  stroke: var(--line);
+}
+.sc-plot [data-area] {
+  fill: var(--iris);
+  opacity: 0.1;
+}
+.sc-plot [data-curve],
+.sc-plot [data-marks] {
+  stroke: var(--iris);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.sc-marks {
+  grid-column: 2;
+  height: 12px;
+  margin-top: 8px;
+}
+.sc-months {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  margin-top: 10px;
+}
+
+@media (max-width: 719px) {
+  .sc-plot [data-plot] {
+    height: 200px;
+  }
+  .sc-months {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .sc-months span:not(:nth-child(3n + 1)) {
+    display: none;
+  }
+}

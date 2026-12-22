@@ -1,13 +1,12 @@
-import { type CSSProperties, Fragment, type ReactNode } from "react";
+import { type CSSProperties, Fragment } from "react";
 
 import bench from "../../data/vixi-chrome-bench.json";
 import { VIXI_CHROME_REPOSITORY_URL as repo } from "../../lib/site";
-import { cx } from "../../ui/cx";
 import { withPageI18n } from "../../ui/i18n/page";
-import { Reveal, Section, SectionHeading, type SectionTone } from "../marketing";
-import { DemoVideo } from "./demo-video";
+import { Reveal } from "../marketing";
 import { FeatureEnd, FeatureHero, InstallSteps } from "./feature";
 import { Checks, InfoCard } from "./parts";
+import { Code, Dim, type Film, Films, HardPart, Layers, Part, Text, Threats } from "./tool-page";
 
 const source = (path: string) => `${repo}/blob/main/${path}`;
 const number = (n: number) => n.toLocaleString("en-US");
@@ -73,21 +72,11 @@ const least = (cells: Cells, what: "calls" | "tokens" | "ms") =>
 const taskFor = (start: string, server: string) =>
   bench.rows.find((r) => r.task.startsWith(start) && r.server === server)!;
 
-/** A new film under an old name needs a new `version`, or browsers keep showing the old one. */
-const demos: {
-  file: string;
-  version: string;
-  model: string;
-  heading: string;
-  body: string;
-  /** Small print under the body: limits and credits. */
-  note?: string;
-  facts: [value: string, what: string][];
-}[] = [
+const demos: Film[] = [
   {
     file: "sheets",
     version: "1.2.3",
-    model: "Gemini Helium",
+    label: "Five cities, one spreadsheet, done by Gemini Helium",
     heading: "Five cities, one spreadsheet",
     body: "Gemini Helium reads population and area from five Wikipedia tabs, fills in a Google Sheet, adds formulas, sorts and formats it, and makes a chart. The grid is one canvas with no elements in it, so there the model works from screenshots and coordinates.",
     facts: [
@@ -99,7 +88,7 @@ const demos: {
   {
     file: "cpu6502",
     version: "3",
-    model: "Claude Sonnet 5.6",
+    label: "A CPU, rebuilt from its silicon, done by Claude Sonnet 5.6",
     heading: "A CPU, rebuilt from its silicon",
     body: "Five Claude Sonnet 5.6 agents work out how the 6502, the CPU of the Apple II, is built from the 3,510 transistors of the real chip. They rebuild it in a logic simulator and run a program on it. In every test cycle it does the same as a simulation of the chip.",
     note: "2 h 24 min from the request to the published demo. The browser tool itself took about 15½ hours to rework, test and publish. No interrupts or undocumented instructions. Transistor data: Greg James and the Visual 6502 project.",
@@ -112,7 +101,7 @@ const demos: {
   {
     file: "starry-night",
     version: "1.2.3",
-    model: "Gemini Helium",
+    label: "The Starry Night, by mouse, done by Gemini Helium",
     heading: "The Starry Night, by mouse",
     body: "Gemini Helium looks at Van Gogh's painting and paints it in a browser copy of MS Paint. It wrote small programs that work out the brush strokes, sent them in nine batches, and looked at the canvas after each one.",
     facts: [
@@ -284,33 +273,6 @@ const proofs = [
   "A program squatting on the port gets neither the token nor control.",
 ];
 
-function Part({
-  id,
-  title,
-  lead,
-  tone,
-  children,
-}: {
-  id: string;
-  title: string;
-  lead?: ReactNode;
-  tone?: SectionTone;
-  children: ReactNode;
-}) {
-  return (
-    <Section id={id} tone={tone} aria-labelledby={`${id}-title`}>
-      <Reveal>
-        <SectionHeading align="left" title={<span id={`${id}-title`}>{title}</span>} lead={lead} />
-      </Reveal>
-      {children}
-    </Section>
-  );
-}
-
-const Text = ({ children, className }: { children: ReactNode; className?: string }) => (
-  <Reveal className={cx("feature-note vc-text", className)}>{children}</Reveal>
-);
-
 function Results() {
   return (
     <Part
@@ -408,37 +370,8 @@ function Demos() {
       title="Agents at work"
       lead="Three recordings of agents using Vixi for Chrome on their own. Each one names the model that did it."
     >
-      <div className="mt-12 space-y-20 lg:space-y-28">
-        {demos.map((demo) => (
-          <figure key={demo.file}>
-            <DemoVideo
-              src={`/vixi-chrome/${demo.file}.mp4?v=${demo.version}`}
-              poster={`/vixi-chrome/${demo.file}.jpg`}
-              label={`${demo.heading}, done by ${demo.model}`}
-            />
-            <figcaption className="mt-8 grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_auto]">
-              <div className="max-w-[640px]">
-                <h3 className="text-balance font-display text-[clamp(26px,2.8vw,38px)] font-semibold leading-[1.1] tracking-[-0.028em] text-ink">
-                  {demo.heading}
-                </h3>
-                <p className="body-lg mt-4 text-muted">{demo.body}</p>
-                {demo.note && (
-                  <p className="mt-4 text-[14px] leading-relaxed text-muted">{demo.note}</p>
-                )}
-              </div>
-              <dl className="grid grid-cols-3 gap-4 sm:flex sm:gap-12">
-                {demo.facts.map(([value, what]) => (
-                  <div key={what} className="flex flex-col-reverse justify-end gap-1">
-                    <dt className="max-w-[14ch] text-[14px] leading-snug text-muted">{what}</dt>
-                    <dd className="whitespace-nowrap font-display text-[clamp(28px,3vw,40px)] font-semibold leading-none tracking-[-0.03em] tabular-nums text-ink">
-                      {value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </figcaption>
-          </figure>
-        ))}
+      <div className="mt-12">
+        <Films folder="vixi-chrome" films={demos} />
       </div>
     </Part>
   );
@@ -452,27 +385,7 @@ function Architecture() {
       title="The architecture: five layers, each with one job"
       lead="A call goes down through all of them and its answer comes back up. The lines between them are borders: each layer checks what crosses from the one above."
     >
-      <ol className="mt-12">
-        {layers.map((layer) => (
-          <Reveal as="li" key={layer.name}>
-            <div className="vc-layer">
-              <div>
-                <h3 className="font-display text-[20px] font-semibold leading-tight tracking-[-0.018em] text-ink">
-                  {layer.name}
-                </h3>
-                <p className="mt-2 font-mono text-[12.5px] leading-relaxed text-muted">
-                  {layer.file}
-                </p>
-              </div>
-              <p>{layer.does}</p>
-              <p>
-                <strong>Why it is separate.</strong> {layer.why}
-              </p>
-            </div>
-            {layer.link && <p className="vc-link">{layer.link}</p>}
-          </Reveal>
-        ))}
-      </ol>
+      <Layers layers={layers} why="Why it is separate." />
       <p className="feature-note vc-note">
         The extension has no runtime dependencies, and the server has one, <code>ws</code>. Follow
         one click through the source in{" "}
@@ -607,44 +520,6 @@ function Time() {
   );
 }
 
-function HardPart({
-  title,
-  link,
-  file,
-  children,
-  visual,
-}: {
-  title: string;
-  link: string;
-  file: string;
-  children: ReactNode;
-  visual: ReactNode;
-}) {
-  return (
-    <article className="vc-hard">
-      <Reveal className="feature-note vc-text !max-w-none">
-        <h3 className="text-balance font-display text-[clamp(24px,2.5vw,32px)] font-semibold leading-[1.14] tracking-[-0.026em] text-ink">
-          {title}
-        </h3>
-        {children}
-        <p className="!text-[15px]">
-          <a href={source(file)}>{link}</a>
-        </p>
-      </Reveal>
-      <Reveal index={2} className="min-w-0">
-        {visual}
-      </Reveal>
-    </article>
-  );
-}
-
-const Code = ({ children }: { children: ReactNode }) => (
-  <pre className="vc-code" tabIndex={0}>
-    <code>{children}</code>
-  </pre>
-);
-const Dim = ({ children }: { children: ReactNode }) => <span className="vc-dim">{children}</span>;
-
 function Circles() {
   return (
     <div className="vc-circles">
@@ -669,7 +544,7 @@ function HardParts() {
     <Part id="hard" title="The parts that were hard">
       <HardPart
         title="Chrome blames the wrong tab"
-        file="src/background/workspace.ts"
+        href={source("src/background/workspace.ts")}
         link="watchPopups in workspace.ts"
         visual={
           <Code>
@@ -700,7 +575,7 @@ tabs.onActivated   the new tab`}
 
       <HardPart
         title="A quick circle became an octagon"
-        file="src/background/tools/extra.ts"
+        href={source("src/background/tools/extra.ts")}
         link="chrome_draw in extra.ts"
         visual={<Circles />}
       >
@@ -719,7 +594,7 @@ tabs.onActivated   the new tab`}
 
       <HardPart
         title="Hidden tabs stop drawing"
-        file="src/background/tools/cdp.ts"
+        href={source("src/background/tools/cdp.ts")}
         link="The debugger's life in cdp.ts"
         visual={
           <Code>
@@ -754,7 +629,7 @@ Input.dispatchMouseEvent
 
       <HardPart
         title="A call arrives while its tab is being let go"
-        file="src/background/workspace.ts"
+        href={source("src/background/workspace.ts")}
         link="release in workspace.ts"
         visual={
           <Code>
@@ -809,24 +684,7 @@ function Security() {
           </Reveal>
         ))}
       </ol>
-      <Reveal className="vc-panel vc-scroll">
-        <table className="vc-table vc-threats">
-          <thead>
-            <tr>
-              <th scope="col">What could go wrong</th>
-              <th scope="col">What stops it</th>
-            </tr>
-          </thead>
-          <tbody>
-            {threats.map(([threat, stop]) => (
-              <tr key={threat}>
-                <th scope="row">{threat}</th>
-                <td>{stop}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </Reveal>
+      <Threats threats={threats} />
       <Text className="mt-10">
         <p>
           <strong>What it cannot do</strong> is make a model immune to being misled. The agent acts
