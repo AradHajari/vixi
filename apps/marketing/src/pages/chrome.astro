@@ -9,16 +9,16 @@ const description =
 
 const demos = [
   {
-    file: "starry-night",
-    heading: "Painting The Starry Night by hand",
-    body: "The agent opens Van Gogh's painting and a browser copy of MS Paint, then paints with the mouse: palette, brush sizes, fill bucket, and hundreds of strokes. A canvas has no buttons or text to read, so this tests mouse control and seeing the page.",
-    note: "Uncut: 18 minutes of work at 5× speed, including the time the model spends thinking.",
-  },
-  {
     file: "sheets",
     heading: "Researching five cities, then building the spreadsheet",
-    body: "It reads population and area from five Wikipedia tabs, types them into Google Sheets, adds density formulas and totals, formats and sorts the table, makes a titled chart, then reads its formulas back to check them.",
-    note: "Uncut: just under 4 minutes of work at its original speed, including the time the model spends thinking.",
+    body: "The agent opens five English Wikipedia tabs in the background, reads each city's population and area, builds a formatted Google Sheet with density formulas and totals, sorts rows 2–6 by density, inserts and positions a titled column chart, and verifies every formula back through the formula bar.",
+    note: "Uncut: 9 min 6 s of work at 1× original speed, including the time the model spends thinking.",
+  },
+  {
+    file: "starry-night",
+    heading: "Painting The Starry Night by hand",
+    body: "It opens Van Gogh's painting and a browser copy of MS Paint, switches themes, resizes the canvas, and paints with the mouse: palette picks, fill bucket, brush sizes, and 578 smooth Catmull-Rom pointer strokes. A canvas has no buttons or text to read, so this tests pointer control and visual feedback.",
+    note: "Uncut: 14 min 31 s of work at 1× original speed, including the time the model spends thinking.",
   },
 ];
 
@@ -40,12 +40,12 @@ const technology = [
     body: "Chrome slows down hidden tabs, which breaks most automation. Vixi uses the debugger protocol's focus emulation, so a background tab keeps drawing and responding. Screenshots, drags and typing all work there, and your own tab stays in front.",
   },
   {
-    heading: "You can see and stop it",
-    body: "Tabs the agent uses sit in a red Vixi tab group with a thin red border, a labelled cursor, and a bar with Take over and Stop. The bar lives in a closed shadow root, so a page's styles cannot hide or move it, and the extension's own popup can always pause everything.",
+    heading: "Strict workspace isolation",
+    body: "Agent tabs open in the background inside one red Vixi tab group in Vixi's workspace window. Your own tabs have zero scripts injected, are never yanked into groups, and never lose focus when background popups open. Every tracked tab shows a subtle red border, a per-action labelled cursor, and a closed-shadow-root bar with Take over and Stop.",
   },
   {
-    heading: "One browser, many agents",
-    body: "Each agent starts its own small MCP process. They share one background service that holds the connection to Chrome, so several agents can work side by side, each in its own current tab.",
+    heading: "One browser, many isolated sessions",
+    body: "Each MCP client starts a lightweight stdio shim that shares one detached loopback daemon. The daemon tracks per-session tab affinity across devices, so multiple agents can drive Chrome concurrently without colliding on each other's active tab.",
   },
 ];
 
