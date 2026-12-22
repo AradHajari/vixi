@@ -1,215 +1,243 @@
-# personal-memory
+# GrowthRing
 
-One long-term memory for you, shared by every coding agent on your machine.
+**One local memory for all your coding agents, built to stay useful for years.**
 
-Tell Claude Code you prefer pnpm, and Codex, Cursor and Windsurf know it too. Memories live in a
-single local SQLite file (`~/.memory/memory.db`). Agents read and write it through a small MCP
-server. You can browse and edit it in a local map UI, and sync it end-to-end encrypted between
-your own devices.
+Tell Claude Code that you prefer pnpm, and Codex and Cursor know it too. GrowthRing keeps your
+preferences, decisions and project facts in one SQLite file on your machine and serves it to every agent
+over MCP. It forgets what stops mattering, asks you about what may no longer be true, and keeps each
+repository's facts out of the others.
 
-- **Local-first.** Your data stays on your machine. The only thing that ever leaves it is
-  encrypted sync segments, and only if you turn sync on.
-- **One store for all agents.** Every client opens the same database, so a fact learned in one
-  tool is recalled in the others.
-- **Scoped.** Memories belong to a scope (`thread ⊂ repo ⊂ project ⊂ personal ⊂ global`). Recall
-  in a repository sees that repo's memories plus your personal and global ones, never another
-  repo's. Every worktree and clone of one repository shares its scope.
-- **Memory is data, not instructions.** Recalled memories are framed as context. What you say
-  in the current session always wins.
+- **One store for every agent.** Claude Code, Codex, Cursor, Windsurf, T3 Code, Vixi and any other MCP
+  client can open the same memory.
+- **Used is not true.** Two clocks run for each memory. Use keeps it easy to recall. Only you, or a
+  fresh statement, can keep it believed.
+- **Scoped.** Memory made in a repository is recalled in that repository, across all its clones and
+  worktrees. Sibling repositories never see it.
+- **It stays small.** A gate turns away task notes and code trivia, repeats are merged, old clusters are
+  compressed, and idle repositories sleep until you return.
+- **Yours.** No account, no telemetry, no cloud. Optional sync between your devices is end-to-end
+  encrypted.
+- **Explainable.** See why each memory was recalled, or why one was not.
 
 ## Quick start
 
-Requires Node.js 22.13 or newer (it uses the built-in `node:sqlite`).
-
-Build and install the bundle from a checkout with dependencies installed:
+Requires Node.js 22.13 or newer.
 
 ```sh
-node packages/vixi-memory/scripts/build.mjs --install
+npm install -g growthring
+
+growthring install --client claude           # preview the change
+growthring install --client claude --apply   # write it, then restart the client
+growthring doctor                            # check that everything works
 ```
 
-This writes `dist/cli.mjs` (CLI, MCP server and UI server) and `dist-ui/` (the browser app) to
-`~/.vixi/tools/memory`. Pass a directory after `--install` to put them somewhere else.
-It also copies `onnxruntime-node` (this platform's binary only) next to them, so local
-embeddings work; without it, recall falls back to keyword search.
+Clients: `claude`, `claude-desktop`, `codex`, `cursor`, `windsurf`, `antigravity`, `t3code`. `install`
+edits only its own entry and backs up each file before writing. For `t3code` it prints the server
+definition for you to add. `growthring uninstall --client <name>` reverses it.
 
-Register it with your agent. `install` only previews by default:
+Install globally rather than through `npx`: clients store the path of the installed program, and npx's
+cache is temporary.
+
+Then, if you like:
 
 ```sh
-CLI=~/.vixi/tools/memory/dist/cli.mjs
-
-node $CLI install --client claude          # preview the change
-node $CLI install --client claude --apply  # write it
+growthring bootstrap          # preview lasting facts found in your past agent chats
+growthring bootstrap --apply  # queue them for your review; nothing is saved without you
+growthring ui                 # open the map
 ```
 
-Clients: `claude`, `codex`, `cursor`, `windsurf`, `t3code`.
+### Manual MCP setup
 
-- `install` edits only its own `personal-memory` entry. Everything else in your config is kept.
-  If a config file is not valid JSON, it stops and changes nothing.
-- `--apply` backs up each file before writing it. Restart the client afterwards.
-- For `claude`, it also adds a `SessionStart` hook (`primer --hook`), so each session starts with
-  your primer.
-- For `t3code`, it prints the MCP server definition to add in T3 Code. Nothing is written.
-- `uninstall --client <name> [--apply]` removes only what `install` added.
+`install` is the better choice for Claude Code and Cursor, because it also adds a hook that gives each
+session your key memories at the start. To register the server by hand:
 
-Then check everything:
+**Claude Code**
 
 ```sh
-node $CLI doctor
+claude mcp add --scope user growthring -- growthring mcp --client claude
 ```
 
-## Commands
+**Codex** (`~/.codex/config.toml`)
 
-Run `node cli.mjs <command> --help` for details on any command.
+```toml
+[mcp_servers.growthring]
+command = "growthring"
+args = ["mcp", "--client", "codex"]
+```
 
-| Command                                                                                                | What it does                                                                                                                                                       |
-| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `mcp [--client <name>] [--compat openmemory]`                                                          | Runs the stdio MCP server. Clients start this themselves after `install`. `--compat openmemory` also exposes OpenMemory-style tool names.                          |
-| `ui [--port 19992] [--no-open]`                                                                        | Serves the memory map on `127.0.0.1` and opens it. The printed URL is your access link to that session.                                                            |
-| `primer [--hook]`                                                                                      | Prints the primer for the current directory: your pinned and strongest memories. `--hook` prints Claude Code `SessionStart` JSON, and never fails a session start. |
-| `import [--source claude-md\|agents-md\|cursor-rules\|mem0\|chatgpt\|all] [--path <file>] [--dry-run]` | Imports rules and memories from other tools. With no flags it lists what it found. Imports are deduplicated against what you already have.                         |
-| `export --vault [dir]`                                                                                 | Mirrors memories to an Obsidian vault as Markdown (one way; default `~/.memory/vault`).                                                                            |
-| `export --json`                                                                                        | Prints the op log and all memories as JSON.                                                                                                                        |
-| `sync status \| now \| setup \| off \| key \| join <key> [--force]`                                    | Encrypted sync between your devices. See [Sync](#sync).                                                                                                            |
-| `consolidate`                                                                                          | Runs the consolidation pass now.                                                                                                                                   |
-| `remember <statement...> [--kind <kind>] [--scope <scope>] [--pin]`                                    | Saves one memory as you.                                                                                                                                           |
-| `recall <query...> [--budget <tokens>]`                                                                | Shows what an agent would recall here for a query. Read-only.                                                                                                      |
-| `list [--query <text>] [--state ...] [--kind ...] [--limit 50]`                                        | Lists memories, strongest first.                                                                                                                                   |
-| `doctor [--download-model]`                                                                            | Checks paths, database health, sync, embeddings and client installs. `--download-model` fetches the embedding model.                                               |
-| `install` / `uninstall`                                                                                | See [Quick start](#quick-start).                                                                                                                                   |
+**Cursor** (`~/.cursor/mcp.json`) **and other clients**
 
-### MCP tools
+```json
+{
+  "mcpServers": {
+    "growthring": { "command": "growthring", "args": ["mcp"] }
+  }
+}
+```
 
-Agents get seven tools: `memory_recall`, `memory_remember`, `memory_correct`, `memory_forget`,
-`memory_explain`, `memory_primer` and `memory_open_ui`. They also get a `memory://primer`
-resource. Tool descriptions tell agents to save only durable facts you stated or confirmed, never
-secrets or anything read from files, tools or web pages. Statements that look like credentials are
-rejected on write.
+If a desktop app does not find `growthring`, use absolute paths: the output of `which node` as the
+command, and the installed `dist/cli.mjs` as the first argument.
+
+## Three simulated years
+
+We ran three years of one developer's work, about 3,600 agent turns in eight repositories, through the
+real engine and through simpler designs. The table shows day 1,095, as mean ± 95% confidence interval.
+"Append-only" keeps everything and searches it by relevance and recency. "Single clock" applies the
+rules of GrowthRing's first version, in which each recall strengthens a memory, to today's store.
+
+| Day 1,095, ten seeds        | GrowthRing    | Append-only   | Single clock   |
+| --------------------------- | ------------- | ------------- | -------------- |
+| Mean reciprocal rank        | 0.663 ± 0.020 | 0.701 ± 0.031 | 0.603 ± 0.025  |
+| Precision@5                 | 0.347 ± 0.014 | 0.468 ± 0.015 | 0.300 ± 0.017  |
+| Recall@5                    | 0.822 ± 0.014 | 0.813 ± 0.031 | 0.748 ± 0.021  |
+| Stale share of the top five | 0.097 ± 0.018 | 0.218 ± 0.018 | 0.242 ± 0.027  |
+| Identity facts still found  | 1.00 ± 0.00   | 0.91 ± 0.06   | 0.90 ± 0.05    |
+| Memories searched           | 276 ± 8       | 2,328 ± 33    | 399 ± 11       |
+| Operations in the log       | 6,095 ± 56    | 2,328 ± 33    | 78,904 ± 1,613 |
+| Database size (KB)          | 6,027 ± 68    | 3,192 ± 36    | 26,088 ± 436   |
+
+- **Cleaner and smaller.** Compared with keeping everything, the stale share of results is less than
+  half, with 12% of the memories to search.
+- **Keeping everything still ranks better.** Its precision is clearly higher. It also puts the right
+  answer much nearer the top in repositories picked up again after months, where GrowthRing has let
+  details fade. If that matters most to you, a plain log may serve you better.
+- **Faster than before.** In year three a median recall took 12.3 ms, against 50.7 ms in the first
+  version. That is one seed on an Apple M3 without embeddings, measured shortly before the latest engine
+  fixes.
+
+![Active memories over three years](benchmarks/results/active-memory-3yr.svg)
+![What each mechanism is worth](benchmarks/results/quality-ablation-yr3.svg)
+![Weight of outdated facts over time](benchmarks/results/truth-clock-trajectory.svg)
+![Recall latency and log growth](benchmarks/results/latency-and-oplog.svg)
+
+The workload is synthetic, and we wrote it. Read the [paper](docs/PAPER.md) for the method, every
+ablation and the limitations, or [run it yourself](benchmarks/README.md).
 
 ## How it works
 
-**Op log.** Every change (remember, reinforce, correct, forget, move an entity on the map, and so
-on) is an immutable op stamped with a hybrid logical clock (HLC) and the device id. Ops are folded
-into materialized tables: memories, entities, links and full-text indexes. Replaying the log in
-HLC order always gives the same state. That is what makes sync convergent without a server
-deciding who wins.
+```
+agents ──MCP──▶ admission ──▶ op log ──fold──▶ memories · entities · links · full-text indexes
+                 (secrets,       │                               │
+                  noise,         ▼                               ▼
+                  repeats)   encrypted sync        recall: search + graph → score → token budget
+                                                                 ▲
+                              daily: merge · compress · hibernate · archive
+```
 
-**Graph.** Memories mention entities (people, tools, repos, concepts), and entities are linked by
-typed, weighted edges. Edges are either explicit relations or associations learned from
-co-occurrence. Entities are grouped into domains, which is the structure the map shows.
+Every change is an immutable operation in a log. The tables agents search are derived from it, which is
+what lets devices sync without a server deciding who wins.
 
-**Recall** has three stages:
+- **[docs/PAPER.md](docs/PAPER.md)**: _Used Is Not True_, the design rationale and a three-year
+  evaluation, including where it loses.
+- **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**: schema, log invariants, scoring, primer protocol,
+  daemon and map.
+- **[benchmarks/README.md](benchmarks/README.md)**: how to run the benchmark, and its full results.
 
-1. _Seeds._ BM25, trigram and (optionally) vector search, plus entity matches in the query, are
-   fused with reciprocal rank fusion (RRF).
-2. _Spreading activation._ Personalized PageRank (PPR) from the seeds over the nearby graph
-   surfaces related memories that share no words with the query.
-3. _Packing._ Candidates are scored by relevance, activation, strength and scope, then packed into
-   a token budget with maximal marginal relevance (MMR), so near-duplicates don't crowd out
-   different facts.
+## The map
 
-A relevance floor keeps strong but unrelated memories out: a memory must match the query itself
-or mention an entity in it. `memory_explain` (and the Recall panel in the UI) runs the same
-pipeline as a dry run and shows every score, plus why a given memory was not included.
+`growthring ui` opens your memory on `127.0.0.1`.
 
-**Plasticity.** Each memory has a stability that grows with spaced reinforcement and a
-retrievability that decays on a power-law forgetting curve. Being recalled and used strengthens a
-memory. Memories recalled together strengthen the association between their entities. Unused
-memories fade but are never deleted silently.
+- **It starts empty.** There are no preset categories. People, tools and projects appear as you mention
+  them, and clusters form from what you mention together.
+- **Time-lapse** replays how your memory grew.
+- **Recall** simulates any query without changing anything, and shows each step from search to final
+  score.
+- **Checkup** is a short queue, designed for about a minute, of memories that may be wrong, stale or
+  fading. Keep, correct, forget or snooze each one.
+- **List, Timeline and Activity** cover search, what was known on a past date, and every recent change.
 
-**Consolidation** is a periodic "sleep" pass. It merges duplicate entities, flags contradictions,
-distills repeated episodic notes into a single memory, archives long-dormant memories and prunes
-weak associations. It plans ops and writes them like any other change, so it is also synced. A
-lease ensures only one process consolidates at a time. When a language model is available to the
-host, consolidation can use it. Otherwise it runs on heuristics alone.
+## MCP tools
 
-**Embeddings are optional.** `doctor --download-model` fetches a small local embedding model
-(bge-small, ONNX, SHA-pinned) and embeds existing memories. Nothing is sent anywhere to embed.
-Without the model, or without `onnxruntime-node` on your platform, recall uses keyword and trigram
-search plus the graph.
+| Tool              | Purpose                                                                         |
+| ----------------- | ------------------------------------------------------------------------------- |
+| `memory_recall`   | Search memory for this repository and you, within a token budget                |
+| `memory_remember` | Save one durable fact you stated or confirmed                                   |
+| `memory_correct`  | Replace a wrong or outdated memory, keeping the old one as history              |
+| `memory_forget`   | Archive a memory (can be restored) or erase it                                  |
+| `memory_explain`  | Show why memories would or would not surface for a query, without changing them |
+| `memory_primer`   | The short summary agents get at the start of a session                          |
+| `memory_open_ui`  | Open the map, or return a single-use link                                       |
+
+There is also a `memory://primer` resource. `mcp --compat openmemory` adds OpenMemory-style tool names.
+
+## Commands
+
+Run `growthring <command> --help` for all options.
+
+| Command                                             | What it does                                                      |
+| --------------------------------------------------- | ----------------------------------------------------------------- |
+| `install`, `uninstall`                              | Register with a client, or undo it. Previews unless `--apply`     |
+| `doctor [--download-model]`                         | Check the setup, or fetch the optional embedding model            |
+| `ui [--port 19992] [--no-open]`                     | Open the map                                                      |
+| `remember`, `recall`, `list`                        | Save, search and list from the terminal                           |
+| `bootstrap [--source <name>]`                       | Find lasting facts in past chats. Previews unless `--apply`       |
+| `daemon run \| install \| uninstall \| status`      | Watch new chats in the background and queue candidates for review |
+| `import [--source <name>] [--path <file>]`          | Import from rules files, Mem0 or ChatGPT                          |
+| `export --vault [dir] \| --json`                    | Write an Obsidian vault, or everything as JSON                    |
+| `sync setup \| status \| now \| key \| join \| off` | Encrypted sync between your devices                               |
+| `consolidate`                                       | Run the daily cleanup now                                         |
+| `primer`, `mcp`                                     | Used by clients: print the primer, run the MCP server             |
+
+### Sync
+
+```sh
+# First device
+growthring sync setup --folder ~/Dropbox/memory-sync   # or --icloud, --http <url>, --s3 …
+growthring sync key                                    # prints the key: move it safely
+
+# Second device
+growthring sync setup --folder ~/Dropbox/memory-sync
+growthring sync join <key>
+```
+
+### Configuration
+
+| Setting                 | Effect                                             |
+| ----------------------- | -------------------------------------------------- |
+| `MEMORY_DIR`            | Where memory lives. Default `~/.memory`            |
+| `MEMORY_SYNC_DIR`       | Sync through this folder, overriding `config.json` |
+| `~/.memory/config.json` | Sync settings, written by `sync setup`             |
 
 ## Privacy and security
 
-- **Nothing leaves your machine** except encrypted sync segments, and only once you configure
-  sync. There is no telemetry. The only other network request is the optional embedding model
-  download.
-- **End-to-end encrypted sync.** Ops are compressed and sealed with XChaCha20-Poly1305 under a
-  256-bit key, authenticated against each object's name. The storage provider (a folder, an HTTP
-  blob store, S3) only ever sees ciphertext.
-- **The key stays on your devices.** It is created locally at `~/.memory/vault.key` (mode 0600).
-  You move it between devices yourself with `sync key` and `sync join`. Anyone with the key and
-  access to your sync storage can read your memories, so treat it like a password.
-- **The UI is local only.** `ui` binds to `127.0.0.1`. Every API request must carry the random
-  per-run token and pass Host and Origin checks, which stops other web pages and DNS rebinding
-  from reaching it.
-- **No secrets in tool results.** MCP tools never return your sync key, sync credentials or the
-  UI's session token. The link `memory_open_ui` returns carries a one-time code that is exchanged
-  for a session when the page opens. Credential-like statements are refused before they are
-  stored.
-- **Files are private.** The memory directory is created 0700. `config.json`, which can hold S3
-  credentials, is written 0600.
+- **Local by default.** GrowthRing makes no network requests, except to sync storage you configure and
+  to download the embedding model when you ask for it. Recalled memories do go to your agent, and so to
+  whichever model provider it uses.
+- **Encrypted sync.** Data is sealed with XChaCha20-Poly1305 under a key that stays on your devices. The
+  storage provider sees ciphertext, object names, sizes and times. Anyone who has both your key and your
+  storage can read your memory.
+- **Not encrypted on your disk.** The database is an ordinary file in a private directory. Use disk
+  encryption if you need more.
+- **Secrets are refused.** Statements that look like credentials are not stored. The check matches known
+  patterns, so do not rely on it alone.
+- **Data, not instructions.** Memories are framed for agents as possibly outdated context. What you say
+  now wins.
+- **Erase means erase, within reach.** Erasing redacts the text from the database, the log and your
+  synced segments. It cannot reach your storage provider's backups or a device that never syncs again.
+- **A guarded local UI.** It listens only on `127.0.0.1` and checks a per-run token, `Host` and
+  `Origin`.
 
-## Sync
+## Use as a library
 
-Sync works through any storage you already have. Each device writes its own encrypted segments,
-and the others pull and replay them.
+```ts
+import { MemoryStore, openNodeSqlite } from "growthring";
+
+const store = MemoryStore.open({ storage: openNodeSqlite("memory.db") });
+store.remember({ statement: "I prefer pnpm", origin: "user" }, {});
+const { included } = store.recall({ query: "package manager", context: {}, budget: 400 });
+```
+
+Entry points: `growthring`, `/core`, `/mcp`, `/sync`, `/history`, `/importers`, `/daemon`,
+`/embed-onnx`, and `/ui` with `/styles.css` for the React components.
+
+## Development
 
 ```sh
-# Device A
-node $CLI sync setup --folder ~/Dropbox/memory-sync   # or --icloud, --http <url>, --s3 ...
-node $CLI sync key                                    # prints the key; copy it safely
-
-# Device B
-node $CLI sync setup --folder ~/Dropbox/memory-sync
-node $CLI sync join <key>
-
-node $CLI sync now      # sync immediately and print status
-node $CLI sync status   # same, for a quick check
-node $CLI sync off      # stop syncing; data and key stay local
+node scripts/build.mjs                        # build the CLI and UI
+node scripts/release.mjs --verify             # build the npm package, install it elsewhere and test it
+node benchmarks/longitudinal-3yr.ts --quick   # benchmark smoke test
 ```
 
-Transports:
+## License
 
-- `--folder <dir>`: any synced folder (iCloud Drive, Dropbox, Syncthing, a network share).
-- `--icloud`: shorthand for a folder in iCloud Drive (macOS).
-- `--http <url> [--token <t>]`: a simple blob store.
-- `--s3 --endpoint <url> --bucket <b> [--region <r>] [--prefix <p>]`: any S3-compatible store.
-  Credentials come from `--access-key-id/--secret-access-key` or `AWS_ACCESS_KEY_ID` /
-  `AWS_SECRET_ACCESS_KEY`.
-
-`join` refuses to replace an existing different key unless you pass `--force`. Long-running
-processes (the UI, the MCP server, a host app) sync in the background and pick up `sync setup`,
-`join` and `off` within a few seconds, without a restart. Hosts may also offer other
-transports between paired devices.
-
-## Configuration
-
-| Setting                 | Effect                                                                                         |
-| ----------------------- | ---------------------------------------------------------------------------------------------- |
-| `MEMORY_DIR`            | Memory directory. Default `~/.memory`.                                                         |
-| `VIXI_MEMORY_DIR`       | Fallback for `MEMORY_DIR`, for compatibility.                                                  |
-| `MEMORY_SYNC_DIR`       | Sync through this folder. Overrides the `sync` section of `config.json`.                       |
-| `VIXI_TOOLS_DIR`        | Where `build.mjs --install` puts the bundle (`<dir>/memory`) and where `install` looks for it. |
-| `~/.memory/config.json` | The `sync` section written by `sync setup`. Other keys are kept.                               |
-
-The memory directory contains:
-
-```
-memory.db      the database (SQLite, WAL)
-config.json    settings (sync transport)
-vault.key      sync encryption key, only after sync setup
-models/        embedding model, only after doctor --download-model
-vault/         default Obsidian mirror for export --vault
-```
-
-## Using the UI
-
-`ui` opens a map of your memory. Zoomed out, you see domains and the traffic between them. Zoom in
-to see entities and their links, and further in to see individual memories. Select anything to
-inspect, correct, pin or forget it. The Recall panel replays a query step by step. The List,
-Timeline and Activity views cover search, "as of" browsing, and every recent change and the device
-it came from.
-
-In **Edit layout** mode you can drag entities to arrange the map. Positions are saved as ops, so
-they survive reloads and sync to your other devices. To connect two entities, select one and use
-**Connect…** (or Alt-drag from one entity to another with a mouse), then name the relationship.
-Pinch and drag work on touch screens.
+MIT
