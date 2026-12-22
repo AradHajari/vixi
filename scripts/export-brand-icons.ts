@@ -736,6 +736,8 @@ export const exportBrandIcons = Effect.fn("exportBrandIcons")(function* (checkOn
   }
 
   for (const override of DEVELOPMENT_PUBLIC_ICON_OVERRIDES) {
+    // Icon Composer only renders bitmaps; vixi-export-icons.ts writes the SVG favicons.
+    if (override.sourceRelativePath.endsWith(".svg")) continue;
     const sourceContents = generated.get(override.sourceRelativePath);
     if (sourceContents === undefined) {
       return yield* Effect.die(
