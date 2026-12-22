@@ -67,6 +67,7 @@ CREATE TABLE IF NOT EXISTS memory (
   expires_at INTEGER,
   review_at INTEGER,
   disputed INTEGER NOT NULL DEFAULT 0,
+  dismissals INTEGER NOT NULL DEFAULT 0,
   used_day INTEGER,
   gen INTEGER NOT NULL DEFAULT 0,
   compressed_into TEXT
@@ -214,6 +215,7 @@ const MEMORY_V3_COLUMNS: ReadonlyArray<readonly [name: string, type: string]> = 
   ["expires_at", "INTEGER"],
   ["review_at", "INTEGER"],
   ["disputed", "INTEGER NOT NULL DEFAULT 0"],
+  ["dismissals", "INTEGER NOT NULL DEFAULT 0"],
   ["used_day", "INTEGER"],
   ["gen", "INTEGER NOT NULL DEFAULT 0"],
   ["compressed_into", "TEXT"],

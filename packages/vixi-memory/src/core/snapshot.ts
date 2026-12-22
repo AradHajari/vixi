@@ -10,9 +10,9 @@ import type {
 import { hlcWall } from "./hlc.ts";
 import { rowToOp, type FeedbackVerdict, type MemoryKind, type Op } from "./ops.ts";
 import { QUALITY } from "./plasticity.ts";
-import type { DomainId } from "./schema.ts";
+import { SELF_ENTITY_ID } from "./schema.ts";
 import { num, str, type SqlRow, type StorageAdapter } from "./storage.ts";
-import { memoryWeight, type MemoryState } from "./views.ts";
+import { WEIGHT_COLUMNS, memoryWeight, type MemoryState } from "./views.ts";
 
 const toLink = (row: SqlRow): GraphLink => ({
   id: String(row.id),
@@ -50,19 +50,21 @@ export const graphSnapshot = (
   }
 
   const mass = new Map<string, number>();
+  const mentioned = new Set<string>();
   const memories: Array<GraphMemory> = db
     .prepare(
-      `SELECT id, kind, text, state, scope, pinned, origin, importance, stab, last_at, valid_from, valid_to,
-         retracted_hlc, compressed_into, disputed, expires_at, review_at, gen
-       FROM memory ${options.history === false ? "WHERE state = 'active'" : ""} ORDER BY id`,
+      `SELECT id, text, state, scope, valid_to, retracted_hlc, compressed_into, disputed, expires_at,
+         review_at, gen, ${WEIGHT_COLUMNS}
+       FROM memory ${options.history === true ? "" : "WHERE state = 'active'"} ORDER BY id`,
     )
     .all()
     .map((row) => {
       const id = String(row.id);
-      const { weight, tier, pinned, lastAt } = memoryWeight(row, now);
+      const { weight, tier, pinned, lastAt, truth } = memoryWeight(row, now);
       const state = String(row.state) as MemoryState;
       const ids = entityIds.get(id) ?? [];
       const retractedHlc = str(row.retracted_hlc);
+      for (const entityId of ids) mentioned.add(entityId);
       if (state === "active") {
         for (const entityId of ids) mass.set(entityId, (mass.get(entityId) ?? 0) + weight);
       }
@@ -83,29 +85,43 @@ export const graphSnapshot = (
         expiresAt: num(row.expires_at),
         reviewAt: num(row.review_at),
         gen: num(row.gen) ?? 0,
-        truth: 1,
+        truth,
         entityIds: ids,
       };
     });
 
+  const memoryIds = new Set(memories.map((memory) => memory.id));
+  const allLinks = db.prepare(`SELECT ${LINK_COLUMNS} FROM link ORDER BY id`).all().map(toLink);
+  const related = new Set(
+    allLinks.flatMap((link) => (link.type === "REL" ? [link.from, link.to] : [])),
+  );
+  // Nothing appears until something was said about it: no seeded self node, no leftover orphans.
   const entities: Array<GraphEntity> = db
     .prepare(
-      "SELECT id, name, etype, domain_id, parent_id, pos_x, pos_y, created_hlc FROM entity WHERE state = 'active' ORDER BY id",
+      `SELECT e.id, e.name, e.etype, e.parent_id, e.pinned, e.created_hlc,
+         IFNULL(e.pos_x, l.x) AS x, IFNULL(e.pos_y, l.y) AS y
+       FROM entity e LEFT JOIN layout l ON l.entity_id = e.id WHERE e.state = 'active' ORDER BY e.id`,
     )
     .all()
+    .filter((row) => {
+      const id = String(row.id);
+      if (mentioned.has(id)) return true;
+      return id !== SELF_ENTITY_ID && (related.has(id) || num(row.pinned) === 1);
+    })
     .map((row) => ({
       id: String(row.id),
       name: String(row.name),
       etype: String(row.etype),
-      domainId: str(row.domain_id) as DomainId | null,
+      domainId: null,
       parentId: str(row.parent_id),
-      x: num(row.pos_x),
-      y: num(row.pos_y),
+      x: num(row.x),
+      y: num(row.y),
       mass: mass.get(String(row.id)) ?? 0,
       createdAt: hlcWall(str(row.created_hlc) ?? ""),
     }));
 
-  const links = db.prepare(`SELECT ${LINK_COLUMNS} FROM link ORDER BY id`).all().map(toLink);
+  const present = new Set([...memoryIds, ...entities.map((entity) => entity.id)]);
+  const links = allLinks.filter((link) => present.has(link.from) && present.has(link.to));
   return { revision, domains: [], entities, links, memories };
 };
 

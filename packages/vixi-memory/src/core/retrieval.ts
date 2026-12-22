@@ -6,7 +6,7 @@
 import { cosineInt8, fromBlob, type QuantizedVector } from "./embed.ts";
 import { normName } from "./ops.ts";
 import { SELF_ENTITY_ID } from "./schema.ts";
-import { scopeFactor, type ScopeChain } from "./scope.ts";
+import { scopeFactor, visibleScopes, type ScopeChain } from "./scope.ts";
 import { num, str, type StorageAdapter } from "./storage.ts";
 import {
   MEMORY_COLUMNS,
@@ -16,6 +16,7 @@ import {
   memoryLine,
   tokenize,
   toMemoryView,
+  type MemoryState,
   type MemoryView,
 } from "./views.ts";
 
@@ -147,23 +148,76 @@ export interface RecallResult {
 
 const ftsPhrase = (token: string) => `"${token.replaceAll('"', '""')}"`;
 
-const searchFts = (
+type FtsTable = "fts" | "fts_trigram";
+
+const matchAny = (tokens: ReadonlyArray<string>) => tokens.map(ftsPhrase).join(" OR ");
+const placeholders = (values: ReadonlyArray<unknown>) => values.map(() => "?").join(", ");
+
+const ftsHits = (
   db: StorageAdapter,
-  table: "fts" | "fts_trigram",
+  table: FtsTable,
   tokens: ReadonlyArray<string>,
-): ReadonlyArray<string> => {
+  source: { readonly join: string; readonly where: string; readonly params: ReadonlyArray<string> },
+): ReadonlyArray<{ readonly id: string; readonly score: number }> => {
   if (tokens.length === 0) return [];
   try {
     return db
       .prepare(
-        `SELECT item_id, bm25(${table}) AS score FROM ${table} WHERE ${table} MATCH ? ORDER BY score LIMIT ?`,
+        `SELECT f.item_id, bm25(${table}) AS score FROM ${table} f JOIN ${source.join}
+         WHERE ${table} MATCH ? AND ${source.where} ORDER BY score, f.item_id LIMIT ?`,
       )
-      .all(tokens.map(ftsPhrase).join(" OR "), SEED_LIMIT)
-      .map((row) => String(row.item_id));
+      .all(matchAny(tokens), ...source.params, SEED_LIMIT)
+      .map((row) => ({ id: String(row.item_id), score: num(row.score) ?? 0 }));
   } catch {
     return [];
   }
 };
+
+/** Memories in any of `states`, wherever they live: for resolving a memory someone names. */
+export const searchMemories = (
+  db: StorageAdapter,
+  query: string,
+  states: ReadonlyArray<MemoryState>,
+): ReadonlyArray<string> => {
+  const tokens = tokenize(query);
+  const source = {
+    join: "memory m ON m.id = f.item_id",
+    where: `m.state IN (${placeholders(states)})`,
+    params: states,
+  };
+  return [
+    ...new Set(
+      (["fts", "fts_trigram"] as const).flatMap((table) =>
+        ftsHits(db, table, tokens, source).map((hit) => hit.id),
+      ),
+    ),
+  ];
+};
+
+/**
+ * Best lexical matches. Dead and out-of-scope memories are filtered before the LIMIT, or enough of
+ * them would evict every live match; entities get their own LIMIT for the same reason.
+ */
+const searchFts = (
+  db: StorageAdapter,
+  table: FtsTable,
+  tokens: ReadonlyArray<string>,
+  scopes: ReadonlyArray<string>,
+): ReadonlyArray<string> =>
+  [
+    ...ftsHits(db, table, tokens, {
+      join: "memory m ON m.id = f.item_id",
+      where: `m.state = 'active' AND m.scope IN (${placeholders(scopes)})`,
+      params: scopes,
+    }),
+    ...ftsHits(db, table, tokens, {
+      join: "entity e ON e.id = f.item_id",
+      where: "e.state = 'active'",
+      params: [],
+    }),
+  ]
+    .sort((a, b) => a.score - b.score || (a.id < b.id ? -1 : 1))
+    .map((hit) => hit.id);
 
 const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -199,9 +253,15 @@ const searchVectors = (
   db: StorageAdapter,
   query: QuantizedVector,
   model: string,
+  scopes: ReadonlyArray<string>,
 ): ReadonlyArray<{ readonly id: string; readonly score: number }> => {
   const scored: Array<{ id: string; score: number }> = [];
-  for (const row of db.prepare("SELECT item_id, scale, vec FROM emb WHERE model = ?").all(model)) {
+  for (const row of db
+    .prepare(
+      `SELECT v.item_id, v.scale, v.vec FROM emb v JOIN memory m ON m.id = v.item_id
+       WHERE v.model = ? AND m.state = 'active' AND m.scope IN (${placeholders(scopes)})`,
+    )
+    .all(model, ...scopes)) {
     const vec = row.vec;
     if (!(vec instanceof Uint8Array)) continue;
     scored.push({
@@ -211,7 +271,7 @@ const searchVectors = (
   }
   return scored
     .filter((entry) => entry.score > 0.2)
-    .sort((a, b) => b.score - a.score)
+    .sort((a, b) => b.score - a.score || (a.id < b.id ? -1 : 1))
     .slice(0, SEED_LIMIT);
 };
 
@@ -230,15 +290,20 @@ const namedSlots = (db: StorageAdapter, query: string): ReadonlyArray<string> =>
     });
 };
 
-const slotMemories = (db: StorageAdapter, slots: ReadonlyArray<string>): ReadonlyArray<string> =>
+const slotMemories = (
+  db: StorageAdapter,
+  slots: ReadonlyArray<string>,
+  scopes: ReadonlyArray<string>,
+): ReadonlyArray<string> =>
   slots.length === 0
     ? []
     : db
         .prepare(
-          `SELECT id FROM memory WHERE state = 'active' AND slot IN (${slots.map(() => "?").join(", ")})
+          `SELECT id FROM memory WHERE state = 'active' AND slot IN (${placeholders(slots)})
+             AND scope IN (${placeholders(scopes)})
            ORDER BY pinned DESC, importance DESC, id LIMIT ?`,
         )
-        .all(...slots, SEED_LIMIT)
+        .all(...slots, ...scopes, SEED_LIMIT)
         .map((row) => String(row.id));
 
 type NodeType = "memory" | "entity";
@@ -263,17 +328,31 @@ const addEdge = (graph: Graph, a: string, b: string, weight: number) => {
   }
 };
 
-const nodeType = (db: StorageAdapter, id: string): NodeType | undefined => {
-  if (db.prepare("SELECT 1 FROM memory WHERE id = ?").get(id) !== undefined) return "memory";
-  if (db.prepare("SELECT 1 FROM entity WHERE id = ? AND state = 'active'").get(id) !== undefined) {
-    return "entity";
+/** Undefined for anything recall must not reach: dead items and memories outside the chain. */
+const nodeType = (
+  db: StorageAdapter,
+  id: string,
+  scopes: ReadonlyArray<string>,
+): NodeType | undefined => {
+  const memory = db.prepare("SELECT state, scope FROM memory WHERE id = ?").get(id);
+  if (memory !== undefined) {
+    return str(memory.state) === "active" && scopes.includes(String(memory.scope))
+      ? "memory"
+      : undefined;
   }
-  return undefined;
+  return db.prepare("SELECT 1 FROM entity WHERE id = ? AND state = 'active'").get(id) === undefined
+    ? undefined
+    : "entity";
 };
 
 type Neighbor = { id: string; type: NodeType; weight: number };
 
-const linkNeighbors = (db: StorageAdapter, id: string, found: Array<Neighbor>) => {
+const linkNeighbors = (
+  db: StorageAdapter,
+  id: string,
+  scopes: ReadonlyArray<string>,
+  found: Array<Neighbor>,
+) => {
   for (const row of db
     .prepare("SELECT src, dst, type, w_cache FROM link WHERE src = ? OR dst = ?")
     .all(id, id)) {
@@ -281,12 +360,17 @@ const linkNeighbors = (db: StorageAdapter, id: string, found: Array<Neighbor>) =
     const linkType = String(row.type) as keyof typeof SPREAD;
     const base = SPREAD[linkType] ?? 0;
     const weight = linkType === "ASSOC" ? base * (num(row.w_cache) ?? 0) : base;
-    const otherType = nodeType(db, other);
+    const otherType = nodeType(db, other, scopes);
     if (otherType !== undefined) found.push({ id: other, type: otherType, weight });
   }
 };
 
-const neighbors = (db: StorageAdapter, id: string, type: NodeType): ReadonlyArray<Neighbor> => {
+const neighbors = (
+  db: StorageAdapter,
+  id: string,
+  type: NodeType,
+  scopes: ReadonlyArray<string>,
+): ReadonlyArray<Neighbor> => {
   const found: Array<Neighbor> = [];
   if (type === "memory") {
     const kind = str(db.prepare("SELECT kind FROM memory WHERE id = ?").get(id)?.kind);
@@ -303,15 +387,16 @@ const neighbors = (db: StorageAdapter, id: string, type: NodeType): ReadonlyArra
         weight: structural ? SPREAD.relation : SPREAD.about,
       });
     }
-    linkNeighbors(db, id, found);
+    linkNeighbors(db, id, scopes, found);
     return found;
   }
   for (const row of db
     .prepare(
       `SELECT me.memory_id, me.role, m.kind FROM memory_entity me JOIN memory m ON m.id = me.memory_id
-       WHERE me.entity_id = ? AND m.state = 'active' ORDER BY m.pinned DESC, m.importance DESC, m.id LIMIT ?`,
+       WHERE me.entity_id = ? AND m.state = 'active' AND m.scope IN (${placeholders(scopes)})
+       ORDER BY m.pinned DESC, m.importance DESC, m.id LIMIT ?`,
     )
-    .all(id, ENTITY_FAN_OUT)) {
+    .all(id, ...scopes, ENTITY_FAN_OUT)) {
     const structural = String(row.kind) === "relation" && String(row.role) !== "about";
     found.push({
       id: String(row.memory_id),
@@ -326,11 +411,15 @@ const neighbors = (db: StorageAdapter, id: string, type: NodeType): ReadonlyArra
     .all(id, id)) {
     found.push({ id: String(row.id), type: "entity", weight: SPREAD.PART_OF });
   }
-  linkNeighbors(db, id, found);
+  linkNeighbors(db, id, scopes, found);
   return found;
 };
 
-const buildGraph = (db: StorageAdapter, seeds: ReadonlyMap<string, NodeType>): Graph => {
+const buildGraph = (
+  db: StorageAdapter,
+  seeds: ReadonlyMap<string, NodeType>,
+  scopes: ReadonlyArray<string>,
+): Graph => {
   const graph: Graph = { types: new Map(seeds), edges: new Map() };
   let frontier = [...seeds.keys()];
   for (let hop = 0; hop < 2 && frontier.length > 0; hop += 1) {
@@ -338,7 +427,7 @@ const buildGraph = (db: StorageAdapter, seeds: ReadonlyMap<string, NodeType>): G
     for (const id of frontier) {
       const type = graph.types.get(id);
       if (type === undefined) continue;
-      for (const neighbor of neighbors(db, id, type)) {
+      for (const neighbor of neighbors(db, id, type, scopes)) {
         if (!graph.types.has(neighbor.id)) {
           if (graph.types.size >= MAX_SUBGRAPH) continue;
           graph.types.set(neighbor.id, neighbor.type);
@@ -419,13 +508,11 @@ const rankOf = (list: ReadonlyArray<string>, id: string): number | null => {
 
 const findTarget = (db: StorageAdapter, target: string): string | null => {
   if (db.prepare("SELECT 1 FROM memory WHERE id = ?").get(target) !== undefined) return target;
-  const tokens = tokenize(target);
-  for (const table of ["fts", "fts_trigram"] as const) {
-    for (const id of searchFts(db, table, tokens)) {
-      if (db.prepare("SELECT 1 FROM memory WHERE id = ?").get(id) !== undefined) return id;
-    }
-  }
-  return null;
+  return (
+    searchMemories(db, target, ["active"])[0] ??
+    searchMemories(db, target, ["superseded", "archived"])[0] ??
+    null
+  );
 };
 
 const REASON_DETAIL: Record<ExclusionReason, string> = {
@@ -442,21 +529,23 @@ const REASON_DETAIL: Record<ExclusionReason, string> = {
 
 export const recall = (db: StorageAdapter, options: RecallOptions): RecallResult => {
   const terms = tokenize(options.query).filter((token) => !WEAK_QUERY_WORDS.has(token));
+  const scopes = visibleScopes(options.chain);
   const vectorHits =
     options.queryVector !== undefined && options.embModel !== undefined
-      ? searchVectors(db, options.queryVector, options.embModel)
+      ? searchVectors(db, options.queryVector, options.embModel, scopes)
       : [];
   const linkedEntities = [
     ...(options.aroundEntityId === undefined ? [] : [options.aroundEntityId]),
     ...linkEntities(db, options.query),
   ];
-  const slotHits = slotMemories(db, namedSlots(db, options.query));
+  const slotHits = slotMemories(db, namedSlots(db, options.query), scopes);
   const lists: Record<SeedSource, ReadonlyArray<string>> = {
-    bm25: searchFts(db, "fts", terms),
+    bm25: searchFts(db, "fts", terms, scopes),
     trigram: searchFts(
       db,
       "fts_trigram",
       terms.filter((token) => token.length >= MIN_TRIGRAM_TERM),
+      scopes,
     ),
     vector: vectorHits.map((hit) => hit.id),
     linker: [...linkedEntities, ...slotHits],
@@ -479,7 +568,7 @@ export const recall = (db: StorageAdapter, options: RecallOptions): RecallResult
   const ranks = new Map<string, Partial<Record<SeedSource, number>>>();
   for (const source of Object.keys(lists) as Array<SeedSource>) {
     lists[source].forEach((id, index) => {
-      const type = seedTypes.get(id) ?? nodeType(db, id);
+      const type = seedTypes.get(id) ?? nodeType(db, id, scopes);
       if (type === undefined) return;
       seedTypes.set(id, type);
       rrf.set(id, (rrf.get(id) ?? 0) + 1 / (RRF_K + index + 1));
@@ -498,7 +587,7 @@ export const recall = (db: StorageAdapter, options: RecallOptions): RecallResult
       return { id, type, label, ranks: ranks.get(id) ?? {}, rrf: score };
     });
 
-  const graph = buildGraph(db, seedTypes);
+  const graph = buildGraph(db, seedTypes, scopes);
   let rrfTotal = 0;
   for (const value of rrf.values()) rrfTotal += value;
   const personalization = new Map<string, number>();

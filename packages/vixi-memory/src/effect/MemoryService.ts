@@ -21,8 +21,16 @@ import type {
   GraphSnapshotOptions,
   MemoryActivityEntry,
 } from "../core/graph.ts";
+import type {
+  CheckupAction,
+  CheckupCard,
+  CheckupResult,
+  InboxCandidate,
+  InboxItem,
+} from "../core/inbox.ts";
 import type { LlmAdapter } from "../core/llm.ts";
 import type { MemoryPaths } from "../core/paths.ts";
+import type { FeedbackVerdict } from "../core/ops.ts";
 import type { Primer } from "../core/primer.ts";
 import type { RecallResult } from "../core/retrieval.ts";
 import type { ScopeChain, ScopeContext } from "../core/scope.ts";
@@ -30,6 +38,8 @@ import { MemorySessions, type TurnMemory } from "../core/session.ts";
 import {
   MemoryInputError,
   MemoryStore,
+  type AcceptedMemory,
+  type CapturedMemory,
   type ListFilter,
   type MemoryDetail,
   type MemoryOrigin,
@@ -84,12 +94,12 @@ export interface PendingTurn {
 }
 
 /** One statement passive capture wrote, as sent to clients and handed back to undo it. */
-export interface CapturedItem {
-  readonly id: string;
-  readonly status: "added" | "superseded" | "reinforced";
-  /** Memories this one replaced; undo brings their text back. */
-  readonly supersededIds: ReadonlyArray<string>;
-}
+export type CapturedItem = CapturedMemory;
+
+/** The user's own statements are never turned away by admission, so theirs always has a memory. */
+type RememberedAs<Origin extends MemoryOrigin> = [Origin] extends ["user"]
+  ? AcceptedMemory
+  : RememberResult;
 
 const PENDING_TURN_LIMIT = 256;
 const EXTERNAL_POLL = "1500 millis";
@@ -106,24 +116,40 @@ export class MemoryService extends Context.Service<
     readonly deviceId: string;
     /** Bumps after every write, from this process or any other one sharing the database. */
     readonly revision: SubscriptionRef.SubscriptionRef<number>;
-    readonly remember: (
-      input: RememberInput,
+    readonly remember: <Origin extends MemoryOrigin>(
+      input: RememberInput & { readonly origin: Origin },
       context: ScopeContext,
       provenance?: Provenance,
-    ) => Result<RememberResult>;
+    ) => Result<RememberedAs<Origin>>;
     readonly correct: (
       target: string,
       replacement: string,
       context: ScopeContext,
       origin: MemoryOrigin,
       provenance?: Provenance,
-    ) => Result<RememberResult>;
+    ) => Result<AcceptedMemory>;
     readonly forget: (
       target: string,
       mode: "archive" | "erase",
       context: ScopeContext,
     ) => Result<MemoryView>;
+    /** The user's pin. Fails as `invalid`, naming the weakest pins, when every pin is taken. */
     readonly pin: (id: string, pinned: boolean) => Result<MemoryView>;
+    /** Only `by: "user"` may confirm. */
+    readonly feedback: (
+      id: string,
+      verdict: FeedbackVerdict,
+      by: "user" | "agent",
+    ) => Result<MemoryView>;
+    /** Null when the scope was awake. */
+    readonly wakeScope: (scope: string) => Result<ReturnType<MemoryStore["wakeScope"]>>;
+    readonly hibernatedScopes: Result<ReturnType<MemoryStore["hibernatedScopes"]>>;
+    /** Decisions only the user can make, most urgent first. */
+    readonly checkup: Result<ReadonlyArray<CheckupCard>>;
+    readonly resolveCheckup: (action: CheckupAction) => Result<CheckupResult>;
+    /** Queues candidates on this device; returns how many were new and not dismissed before. */
+    readonly addToInbox: (candidates: ReadonlyArray<InboxCandidate>) => Result<number>;
+    readonly pendingInbox: (limit: number) => Result<ReadonlyArray<InboxItem>>;
     readonly boost: (id: string) => Result<MemoryView>;
     readonly decay: (id: string) => Result<MemoryView>;
     readonly archive: (id: string) => Result<MemoryView>;
@@ -144,7 +170,11 @@ export class MemoryService extends Context.Service<
       limit: number,
       beforeHlc?: string,
     ) => Result<ReadonlyArray<MemoryActivityEntry>>;
+    /** Where the user dragged entities; syncs. Computed positions go in the local layout. */
     readonly placeEntities: (positions: ReadonlyArray<EntityPosition>) => Result<void>;
+    readonly localLayout: Result<ReadonlyArray<EntityPosition>>;
+    readonly saveLocalLayout: (positions: ReadonlyArray<EntityPosition>) => Result<void>;
+    readonly resetLocalLayout: Result<void>;
     readonly connect: (
       input: { readonly from: string; readonly to: string; readonly predicate: string },
       provenance?: Provenance,
@@ -197,7 +227,15 @@ export interface MemoryServiceOptions {
 
 const changedAnything = (report: ConsolidationReport) =>
   report.primerRebuilt ||
-  report.merged + report.contradictions + report.distilled + report.archived + report.assocPruned >
+  report.merged +
+    report.contradictions +
+    report.distilled +
+    report.compressed +
+    report.hibernated +
+    report.pinsExpired +
+    report.archived +
+    report.evicted +
+    report.assocPruned >
     0;
 
 export const make = Effect.fn("MemoryService.make")(function* (options: MemoryServiceOptions) {
@@ -365,8 +403,12 @@ export const make = Effect.fn("MemoryService.make")(function* (options: MemorySe
   return MemoryService.of({
     deviceId: store.deviceId,
     revision,
-    remember: Effect.fn("MemoryService.remember")((input, context, provenance) =>
-      write(() => store.remember(input, context, provenance)),
+    remember: Effect.fn("MemoryService.remember")(
+      <Origin extends MemoryOrigin>(
+        input: RememberInput & { readonly origin: Origin },
+        context: ScopeContext,
+        provenance?: Provenance,
+      ) => write(() => store.remember(input, context, provenance) as RememberedAs<Origin>),
     ),
     correct: Effect.fn("MemoryService.correct")(
       (target, replacement, context, origin, provenance) =>
@@ -376,6 +418,25 @@ export const make = Effect.fn("MemoryService.make")(function* (options: MemorySe
       write(() => store.forget(target, mode, context)),
     ),
     pin: Effect.fn("MemoryService.pin")((id, pinned) => write(() => store.pin(id, pinned))),
+    feedback: Effect.fn("MemoryService.feedback")((id, verdict, by) =>
+      write(() => store.feedback(id, verdict, by)),
+    ),
+    wakeScope: Effect.fn("MemoryService.wakeScope")((scope) => write(() => store.wakeScope(scope))),
+    hibernatedScopes: Effect.suspend(() => read(() => store.hibernatedScopes())),
+    checkup: Effect.suspend(() => read(() => store.checkup())).pipe(
+      Effect.withSpan("MemoryService.checkup"),
+    ),
+    resolveCheckup: Effect.fn("MemoryService.resolveCheckup")((action) =>
+      write(() => store.resolveCheckup(action)),
+    ),
+    addToInbox: Effect.fn("MemoryService.addToInbox")((candidates) =>
+      read(() => store.inbox.add(candidates)).pipe(
+        Effect.tap((added) => (added > 0 ? bump : Effect.void)),
+      ),
+    ),
+    pendingInbox: Effect.fn("MemoryService.pendingInbox")((limit) =>
+      read(() => store.inbox.pending(limit)),
+    ),
     boost: Effect.fn("MemoryService.boost")((id) =>
       write(() => store.boost(id, { sourceKind: "ui" })),
     ),
@@ -410,6 +471,12 @@ export const make = Effect.fn("MemoryService.make")(function* (options: MemorySe
     placeEntities: Effect.fn("MemoryService.placeEntities")((positions) =>
       write(() => store.placeEntities(positions)),
     ),
+    localLayout: Effect.suspend(() => read(() => store.getLocalLayout())),
+    // No revision bump: every open map would refetch each time one of them settles.
+    saveLocalLayout: Effect.fn("MemoryService.saveLocalLayout")((positions) =>
+      read(() => store.saveLocalLayout(positions)),
+    ),
+    resetLocalLayout: Effect.suspend(() => read(() => store.resetLocalLayout())),
     connect: Effect.fn("MemoryService.connect")((input, provenance) =>
       write(() => store.connect(input, provenance)),
     ),
@@ -439,19 +506,7 @@ export const make = Effect.fn("MemoryService.make")(function* (options: MemorySe
       return yield* Effect.tryPromise({ try: () => sync.syncNow(), catch: toError });
     }),
     undoCapture: Effect.fn("MemoryService.undoCapture")((items) =>
-      write(() => {
-        for (const item of items) {
-          if (item.status === "reinforced") continue;
-          const added = store.get(item.id);
-          if (added !== undefined) store.erase(item.id);
-          // The core has no un-supersede op, so the old text comes back as the user's correction.
-          for (const oldId of item.supersededIds) {
-            const old = store.get(oldId)?.memory;
-            if (old === undefined || old.state !== "superseded") continue;
-            store.correct(old.id, old.text, {}, "user", { sourceKind: "ui" });
-          }
-        }
-      }),
+      write(() => store.undoCapture(items)),
     ),
     turnContext: Effect.fn("MemoryService.turnContext")(function* (input) {
       const vector = yield* queryEmbedding(input.text, TURN_EMBED_TIMEOUT);

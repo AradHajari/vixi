@@ -75,11 +75,11 @@ describe("one database, several connections", () => {
       const script = `
         import { MemoryStore } from ${JSON.stringify(url("store.ts"))};
         import { openNodeSqlite } from ${JSON.stringify(url("adapters/nodeSqlite.ts"))};
-        import { fnv1a } from ${JSON.stringify(url("ids.ts"))};
+        import { distinctStatement } from ${JSON.stringify(url("testHelpers.ts"))};
         const store = MemoryStore.open({ storage: openNodeSqlite(process.argv[1]) });
         process.stdout.write("ready\\n");
         for (let i = 0; i < ${writes}; i += 1) {
-          store.remember({ statement: "Child " + fnv1a("a" + i) + " " + fnv1a("b" + i), origin: "agent", about: [] }, {});
+          store.remember({ statement: distinctStatement(i, "Child"), origin: "agent", about: [] }, {});
         }
         store.close();
       `;

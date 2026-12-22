@@ -194,6 +194,12 @@ export const scopeFactor = (scope: string, chain: ScopeChain): number => {
   return 0.0;
 };
 
+/** Every scope `scopeFactor` ranks above zero, for filtering in SQL before a LIMIT. */
+export const visibleScopes = (chain: ScopeChain): ReadonlyArray<string> =>
+  [PERSONAL_SCOPE, GLOBAL_SCOPE, chain.thread, chain.repo, chain.project].filter(
+    (scope) => scope !== undefined,
+  );
+
 /** Resolves what an agent or person writes ("repo", "personal", "repo:github.com/a/b") to an id. */
 export const resolveScope = (
   requested: string | undefined,

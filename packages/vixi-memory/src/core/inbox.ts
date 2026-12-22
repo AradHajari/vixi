@@ -1,5 +1,7 @@
 /** Candidates and memories waiting for the user's decision. Local to this device, never synced. */
-import type { MemoryKind } from "./ops.ts";
+import { fnv1a } from "./ids.ts";
+import { ERASED_TEXT, type MemoryKind } from "./ops.ts";
+import { num, str, transaction, type SqlRow, type StorageAdapter } from "./storage.ts";
 import type { MemoryView } from "./views.ts";
 
 export const CHECKUP_MAX_CARDS = 12;
@@ -34,7 +36,97 @@ export interface InboxStore {
   /** Pending items plus snoozed ones that are due, best score first. */
   pending(limit: number): ReadonlyArray<InboxItem>;
   setState(id: string, state: InboxState, at: number): void;
+  /** Puts a candidate back exactly as it was, for undo. */
+  restore(item: InboxItem): void;
+  /** Blanks candidates that say `statement`; their hashes stay, so they are not offered again. */
+  scrub(statement: string): void;
 }
+
+/** The same for statements that differ only in case, spacing or closing punctuation. */
+export const statementHash = (statement: string): string =>
+  fnv1a(
+    statement
+      .normalize("NFKC")
+      .toLowerCase()
+      .replace(/\s+/g, " ")
+      .trim()
+      .replace(/[.!\s]+$/, ""),
+  );
+
+const toItem = (row: SqlRow): InboxItem => ({
+  id: String(row.id),
+  hash: String(row.hash),
+  statement: str(row.statement) ?? "",
+  kind: (str(row.kind) ?? "fact") as MemoryKind,
+  scope: str(row.scope) ?? "personal",
+  source: str(row.source) ?? "",
+  quote: str(row.quote),
+  sessions: num(row.sessions) ?? 1,
+  score: num(row.score) ?? 0,
+  state: (str(row.state) ?? "pending") as InboxState,
+  at: num(row.at) ?? 0,
+});
+
+const COLUMNS = "id, hash, statement, kind, scope, source, quote, sessions, score, state, at";
+
+export const openInbox = (
+  db: StorageAdapter,
+  options: { readonly newId: () => string; readonly now: () => number },
+): InboxStore => ({
+  add: (candidates) =>
+    transaction(db, () => {
+      let added = 0;
+      for (const item of candidates) {
+        const { changes } = db
+          .prepare(
+            `INSERT OR IGNORE INTO inbox (${COLUMNS}) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?)`,
+          )
+          .run(
+            options.newId(),
+            item.hash,
+            item.statement,
+            item.kind,
+            item.scope,
+            item.source,
+            item.quote,
+            item.sessions,
+            item.score,
+            item.at,
+          );
+        added += Number(changes);
+      }
+      return added;
+    }),
+  get: (id) => {
+    const row = db.prepare(`SELECT ${COLUMNS} FROM inbox WHERE id = ?`).get(id);
+    return row === undefined ? undefined : toItem(row);
+  },
+  pending: (limit) =>
+    db
+      .prepare(
+        `SELECT ${COLUMNS} FROM inbox WHERE state = 'pending' OR (state = 'snoozed' AND at <= ?)
+         ORDER BY score DESC, id LIMIT ?`,
+      )
+      .all(options.now(), Math.max(0, Math.floor(limit)))
+      .map(toItem),
+  setState: (id, state, at) => {
+    db.prepare("UPDATE inbox SET state = ?, at = ? WHERE id = ?").run(state, at, id);
+  },
+  restore: (item) => {
+    db.prepare("UPDATE inbox SET statement = ?, quote = ?, state = ?, at = ? WHERE id = ?").run(
+      item.statement,
+      item.quote,
+      item.state,
+      item.at,
+      item.id,
+    );
+  },
+  scrub: (statement) => {
+    db.prepare(
+      "UPDATE inbox SET statement = ?, quote = NULL, state = 'forgotten' WHERE hash = ? OR statement = ?",
+    ).run(ERASED_TEXT, statementHash(statement), statement);
+  },
+});
 
 export type CheckupReason =
   | "disputed"
@@ -44,6 +136,7 @@ export type CheckupReason =
   | "stale"
   /** A confirmed rule or preference that would otherwise be archived. */
   | "fading"
+  /** Its review date passed: a pin, or something an agent saved with `explicit`. */
   | "pin_due"
   /** Over the global pin limit. */
   | "pin_overflow";

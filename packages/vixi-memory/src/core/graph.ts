@@ -31,7 +31,7 @@ export interface GraphEntity {
   readonly etype: string;
   readonly domainId: DomainId | null;
   readonly parentId: string | null;
-  /** Persisted layout position, null until the first layout run. */
+  /** Where the user placed it, else this device's automatic layout; null until either exists. */
   readonly x: number | null;
   readonly y: number | null;
   /** Sum of the weights of the active memories that mention it. */

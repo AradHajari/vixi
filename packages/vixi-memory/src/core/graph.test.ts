@@ -7,7 +7,7 @@ import type { Op } from "./ops.ts";
 import { DAY_MS } from "./plasticity.ts";
 import { SCHEMA_SQL } from "./schema.ts";
 import { MemoryInputError } from "./store.ts";
-import { T0, dumpTables, memoryStore, removeDir, tempDir } from "./testHelpers.ts";
+import { T0, dumpTables, memoryStore, removeDir, saved, tempDir } from "./testHelpers.ts";
 
 const WEB = "repo:github.com/acme/web";
 const API = "repo:github.com/acme/api";
@@ -17,28 +17,32 @@ describe("graph snapshot", () => {
     const clock = { now: T0 };
     const store = memoryStore("deviceaa", clock);
     const context = { repo: WEB };
-    const deploy = store.remember(
-      { statement: "The web app deploys to Vercel", origin: "agent", about: ["Vercel"] },
-      context,
+    const deploy = saved(
+      store.remember(
+        { statement: "The web app deploys to Vercel", origin: "agent", about: ["Vercel"] },
+        context,
+      ),
     );
     const preview = store.remember(
       { statement: "Preview builds run on Vercel too", origin: "user", about: ["Vercel"] },
       context,
     );
-    const staging = store.remember(
-      { statement: "Staging lives on Fly", origin: "agent", about: ["Fly"] },
-      context,
+    const staging = saved(
+      store.remember(
+        { statement: "Staging lives on Fly", origin: "agent", about: ["Fly"] },
+        context,
+      ),
     );
-    store.archive(staging.memory.id);
+    store.archive(staging.id);
     const fixed = store.correct(
-      deploy.memory.id,
+      deploy.id,
       "The web app deploys to Vercel from main",
       context,
       "user",
     );
     clock.now += 2 * DAY_MS;
 
-    const graph = store.graph();
+    const graph = store.graph({ history: true });
     expect(graph.revision).toBe(store.opCount());
     expect(graph.domains).toEqual([]);
     const vercel = graph.entities.find((entity) => entity.name === "Vercel")!;
@@ -185,9 +189,11 @@ describe("convergence", () => {
     const a = memoryStore("deviceaa", clock);
     const b = memoryStore("devicebb", clock);
     const context = { repo: WEB };
-    const x = a.remember(
-      { statement: "The web app deploys to Vercel", origin: "agent", about: ["Vercel"] },
-      context,
+    const x = saved(
+      a.remember(
+        { statement: "The web app deploys to Vercel", origin: "agent", about: ["Vercel"] },
+        context,
+      ),
     );
     clock.now += 1_000;
     const y = b.remember(
@@ -199,9 +205,9 @@ describe("convergence", () => {
     clock.now += 1_000;
     b.connect({ from: named("Fly"), to: named("Vercel"), predicate: "complements" });
     a.placeEntities([{ id: named("Vercel"), x: 4, y: 2 }]);
-    b.markUsed([x.memory.id, y.memory.id]);
+    b.markUsed([x.id, y.memory.id]);
     clock.now += DAY_MS;
-    a.markUsed([x.memory.id]);
+    a.markUsed([x.id]);
 
     const all: ReadonlyArray<Op> = [
       ...a.ops(),
@@ -256,9 +262,12 @@ describe("schema migration", () => {
       expect(
         store.db.prepare("SELECT value FROM kv_meta WHERE key = 'schema_version'").get()?.value,
       ).toBe("3");
-      expect(store.graph().links).toEqual([
-        { id: "old", from: "a", to: "b", type: "ASSOC", predicate: null, weight: 0.1 },
-      ]);
+      expect(
+        store.db.prepare("SELECT predicate, w_cache FROM link WHERE id = 'old'").get(),
+      ).toEqual({
+        predicate: null,
+        w_cache: 0.1,
+      });
       const vercel = store.upsertEntity({ name: "Vercel", etype: "tool" });
       const fly = store.upsertEntity({ name: "Fly", etype: "tool" });
       expect(store.connect({ from: fly, to: vercel, predicate: "replaces" }).predicate).toBe(
@@ -313,10 +322,9 @@ describe("embeddings and dry runs", () => {
   it("stores quantized vectors, seeds recall from a query vector, and explain writes nothing", () => {
     const clock = { now: T0 };
     const store = memoryStore("deviceaa", clock);
-    const ui = store.remember(
-      { statement: "The design system lives in packages/ui", origin: "agent" },
-      {},
-    ).memory.id;
+    const ui = saved(
+      store.remember({ statement: "The design system lives in packages/ui", origin: "agent" }, {}),
+    ).id;
     const lunch = store.remember({ statement: "Lunch is at noon on Fridays", origin: "user" }, {})
       .memory.id;
     expect(

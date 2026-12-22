@@ -202,9 +202,14 @@ describe("sync engine over a folder", () => {
     const [original] = await createFolderTransport(folder).list("ops/deviceaa/");
     const stale = NodeFS.readFileSync(NodePath.join(folder, original!.key));
 
-    // B reinforces with a quote and pushes before it hears about the erase.
+    // B quotes it, in a reinforcement and a capsule, and pushes before it hears about the erase.
     clock.now += 1_000;
     b.store.boost(memory.id, { sourceKind: "capture", quote: "Robin's birthday is in May" });
+    const capsule = { scope: "repo:github.com/acme/web", capsule: `- My ${secret}` };
+    b.store.applyPlan(() => ({
+      count: 1,
+      ops: [{ type: "scope.hibernate", payload: { ...capsule, ids: [memory.id] } }],
+    }));
     await b.engine.syncNow();
     a.store.erase(memory.id);
     b.store.erase(fromB.memory.id);

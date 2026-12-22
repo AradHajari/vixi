@@ -18,6 +18,7 @@ import { PRIMER_MAX_BYTES } from "./primer.ts";
 import { normalizeRemote, repoForCwd, scopeFactor } from "./scope.ts";
 import { MemorySessions } from "./session.ts";
 import { MemoryInputError, MemoryStore } from "./store.ts";
+import { saved } from "./testHelpers.ts";
 
 const T0 = Date.UTC(2026, 0, 1);
 
@@ -84,15 +85,21 @@ describe("op log", () => {
     a.remember({ statement: "Prefers pnpm over npm", origin: "user" }, {});
     clock.now += 1_000;
     b.remember({ statement: "Prefers yarn for installs", origin: "agent" }, {});
-    const deploy = a.remember(
-      { statement: "The web app deploys from the main branch", origin: "agent", about: ["Vercel"] },
-      context,
+    const deploy = saved(
+      a.remember(
+        {
+          statement: "The web app deploys from the main branch",
+          origin: "agent",
+          about: ["Vercel"],
+        },
+        context,
+      ),
     );
     clock.now += 1_000;
     b.remember({ statement: "Use vitest for unit tests", origin: "agent", kind: "rule" }, context);
-    a.boost(deploy.memory.id);
+    a.boost(deploy.id);
     clock.now += DAY_MS;
-    a.pin(deploy.memory.id, true);
+    a.pin(deploy.id, true);
     b.remember({ statement: "Releases are tagged every Friday", origin: "user" }, context);
 
     const all: ReadonlyArray<Op> = [...a.ops(), ...b.ops()];
@@ -157,17 +164,16 @@ describe("store", () => {
     expect(() => store.remember({ statement: "x".repeat(301), origin: "user" }, {})).toThrow(
       /under 300/,
     );
-    const first = store.remember(
-      { statement: "The API server listens on port 8787", origin: "agent" },
-      {},
+    const first = saved(
+      store.remember({ statement: "The API server listens on port 8787", origin: "agent" }, {}),
     );
     const again = store.remember(
       { statement: "The API server listens on port 8787.", origin: "agent" },
       {},
     );
     expect(again.status).toBe("reinforced");
-    expect(again.memory.id).toBe(first.memory.id);
-    expect(again.memory.reinforcements).toBe(2);
+    expect(saved(again).id).toBe(first.id);
+    expect(saved(again).reinforcements).toBe(2);
     store.remember({ statement: "I prefer npm for this repo", origin: "user" }, {});
     const switched = store.remember(
       { statement: "I prefer pnpm for this repo", origin: "user" },

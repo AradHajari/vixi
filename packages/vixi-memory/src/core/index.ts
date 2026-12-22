@@ -1,5 +1,6 @@
 export * from "./admission.ts";
 export * from "./capture.ts";
+export * from "./checkup.ts";
 export * from "./consolidate.ts";
 export * from "./embed.ts";
 export * from "./entities.ts";
@@ -10,6 +11,7 @@ export * from "./llm.ts";
 export * from "./ops.ts";
 export * from "./plasticity.ts";
 export * from "./primer.ts";
+export * from "./repoDocs.ts";
 export * from "./retrieval.ts";
 export * from "./schema.ts";
 export * from "./scope.ts";

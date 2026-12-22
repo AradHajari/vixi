@@ -4,13 +4,15 @@
  * byte-identical and cached. L1 adds a few recalled lines on the first turn or a topic shift.
  */
 import { fnv1a } from "./ids.ts";
-import { scopeFactor, type ScopeChain } from "./scope.ts";
+import { scopeFactor, visibleScopes, type ScopeChain } from "./scope.ts";
 import type { StorageAdapter } from "./storage.ts";
 import {
+  MAX_PINS,
   MEMORY_COLUMNS,
   MEMORY_FROM,
   estimateTokens,
   memoryLine,
+  rankedPins,
   toMemoryView,
   type MemoryView,
 } from "./views.ts";
@@ -35,17 +37,20 @@ export interface Primer {
 const byteLength = (text: string) => new TextEncoder().encode(text).length;
 
 export const buildPrimer = (db: StorageAdapter, chain: ScopeChain, now: number): Primer => {
+  const scopes = visibleScopes(chain);
   const rows = db
     .prepare(
       `SELECT ${MEMORY_COLUMNS} FROM ${MEMORY_FROM}
-       WHERE m.state = 'active' AND m.sensitivity < ? ORDER BY m.pinned DESC, m.id ASC LIMIT 2000`,
+       WHERE m.state = 'active' AND m.disputed = 0 AND m.sensitivity < ?
+         AND m.scope IN (${scopes.map(() => "?").join(", ")})
+       ORDER BY m.pinned DESC, m.id ASC LIMIT 2000`,
     )
-    .all(INJECT_SENSITIVITY_LIMIT);
+    .all(INJECT_SENSITIVITY_LIMIT, ...scopes);
+  const pins = new Set(rankedPins(db, now).slice(0, MAX_PINS));
   const eligible: Array<MemoryView> = [];
   for (const row of rows) {
     const memory = toMemoryView(db, row, now);
-    if (scopeFactor(memory.scope, chain) === 0) continue;
-    if (!memory.pinned && memory.weight < 0.6) continue;
+    if (memory.pinned ? !pins.has(memory.id) : memory.weight < 0.6) continue;
     eligible.push(memory);
   }
   eligible.sort(

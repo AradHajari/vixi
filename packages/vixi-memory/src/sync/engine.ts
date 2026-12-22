@@ -3,7 +3,7 @@
  * `ops/<deviceId>/<firstSeq>-<lastSeq>.jsonl.zst.enc`, so any dumb blob store works with no
  * write conflicts. Merging is the core's HLC fold.
  */
-import type { Op } from "../core/ops.ts";
+import { ERASED_TEXT, type Op } from "../core/ops.ts";
 import type { MemoryStore } from "../core/store.ts";
 import type { MemoryPaths } from "../core/paths.ts";
 import { loadSyncConfig } from "./config.ts";
@@ -444,10 +444,12 @@ export class SyncEngine {
   #redactedSeqs(): ReadonlyArray<number> {
     return this.#store.db
       .prepare(
-        `SELECT seq FROM op WHERE device_id = ? AND type IN ('memory.assert', 'reinforce', 'entity.upsert')
-         AND json_extract(payload, '$.id') IN (SELECT json_extract(payload, '$.id') FROM op WHERE type = 'forget')`,
+        `SELECT seq FROM op WHERE device_id = ? AND (
+           (type IN ('memory.assert', 'reinforce', 'entity.upsert') AND json_extract(payload, '$.id')
+             IN (SELECT json_extract(payload, '$.id') FROM op WHERE type = 'forget'))
+           OR (type = 'scope.hibernate' AND json_extract(payload, '$.capsule') = ?))`,
       )
-      .all(this.#store.deviceId)
+      .all(this.#store.deviceId, ERASED_TEXT)
       .map((row) => Number(row.seq));
   }
 

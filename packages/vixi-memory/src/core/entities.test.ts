@@ -65,7 +65,11 @@ describe("spotted entities in the store", () => {
 
     store.erase(intro.memory.id);
     store.erase(named.memory.id);
-    expect(self()?.name).toBe("Me");
+    // With nothing left about them, the user's node leaves the map too.
+    expect(self()).toBeUndefined();
+    expect(store.db.prepare("SELECT name FROM entity WHERE id = ?").get(SELF_ENTITY_ID)?.name).toBe(
+      "Me",
+    );
     const ops = JSON.stringify(store.ops());
     expect(ops).not.toContain("Sam");
     expect(ops).not.toContain("Alex");

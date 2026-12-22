@@ -11,11 +11,22 @@ import {
   dumpTables,
   memoryStore,
   removeDir,
+  saved,
   tempDir,
 } from "./testHelpers.ts";
 
 const WEB = "repo:github.com/acme/web";
-const EMPTY = { merged: 0, contradictions: 0, distilled: 0, archived: 0, assocPruned: 0 };
+const EMPTY = {
+  merged: 0,
+  contradictions: 0,
+  distilled: 0,
+  compressed: 0,
+  hibernated: 0,
+  pinsExpired: 0,
+  archived: 0,
+  evicted: 0,
+  assocPruned: 0,
+};
 
 describe("consolidate", () => {
   it("merges entities duplicated offline, then settles the slot they now share", () => {
@@ -55,17 +66,19 @@ describe("consolidate", () => {
     const store = memoryStore("deviceaa", clock);
     const context = { repo: WEB };
     const uses = (statement: string, object: string) =>
-      store.remember(
-        {
-          statement,
-          origin: "extractor",
-          kind: "relation",
-          subject: "Me",
-          predicate: "USES",
-          object,
-        },
-        context,
-      ).memory.id;
+      saved(
+        store.remember(
+          {
+            statement,
+            origin: "extractor",
+            kind: "relation",
+            subject: "Me",
+            predicate: "USES",
+            object,
+          },
+          context,
+        ),
+      ).id;
     const episodes = [
       uses("Uses pnpm to install packages", "pnpm"),
       uses("Installs dependencies with pnpm everywhere", "pnpm"),
@@ -94,7 +107,7 @@ describe("consolidate", () => {
   it("archives unpinned memories dormant for 90 days, prunes ASSOC overflow, stages the primer", () => {
     const clock = { now: T0 };
     const store = memoryStore("deviceaa", clock);
-    const faded = store.remember({ statement: distinctStatement(1), origin: "agent" }, {});
+    const faded = saved(store.remember({ statement: distinctStatement(1), origin: "agent" }, {}));
     const user = store.remember({ statement: distinctStatement(2), origin: "user" }, {});
     const pinned = store.remember(
       {
@@ -105,7 +118,7 @@ describe("consolidate", () => {
       {},
     );
     clock.now += 200 * DAY_MS;
-    const fresh = store.remember({ statement: distinctStatement(3), origin: "agent" }, {});
+    const fresh = saved(store.remember({ statement: distinctStatement(3), origin: "agent" }, {}));
 
     const insert = store.db.prepare(
       "INSERT INTO link (id, src, dst, type, origin, w_cache) VALUES (?, 'hub', ?, 'ASSOC', 'recall', ?)",
@@ -117,10 +130,10 @@ describe("consolidate", () => {
     const report = store.consolidate({ owner: "test" });
     expect(report).toMatchObject({ archived: 2, assocPruned: 2, primerRebuilt: true });
     const state = (id: string) => store.get(id)!.memory.state;
-    expect(state(faded.memory.id)).toBe("archived");
+    expect(state(faded.id)).toBe("archived");
     expect(state(user.memory.id)).toBe("archived");
     expect(state(pinned.memory.id)).toBe("active");
-    expect(state(fresh.memory.id)).toBe("active");
+    expect(state(fresh.id)).toBe("active");
     const kept = store.db
       .prepare("SELECT id FROM link WHERE src = 'hub' ORDER BY id")
       .all()
@@ -209,7 +222,11 @@ describe("consolidate", () => {
       "Is learning Rust: ownership, borrowing and lifetimes",
     ]);
     for (const episode of episodes) {
-      expect(store.get(episode.id)!.memory.supersededBy).toBe(insight[0]!.id);
+      expect(store.get(episode.id)!.memory).toMatchObject({
+        state: "archived",
+        validTo: null,
+        compressedInto: insight[0]!.id,
+      });
     }
     expect(store.get(pinned.id)!.memory.state).toBe("active");
     expect(prompts.length).toBeLessThanOrEqual(6);

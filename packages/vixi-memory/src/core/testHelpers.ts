@@ -4,7 +4,8 @@ import * as NodePath from "node:path";
 
 import { openNodeSqlite } from "./adapters/nodeSqlite.ts";
 import { fnv1a } from "./ids.ts";
-import { MemoryStore } from "./store.ts";
+import { MemoryStore, type RememberResult } from "./store.ts";
+import type { MemoryView } from "./views.ts";
 
 export const T0 = Date.UTC(2026, 0, 1);
 
@@ -16,9 +17,19 @@ export const tempDir = (prefix: string) =>
 
 export const removeDir = (dir: string) => NodeFS.rmSync(dir, { recursive: true, force: true });
 
+/** The memory a `remember` wrote; fails the test when admission turned it away. */
+export const saved = (result: RememberResult): MemoryView => {
+  if (result.memory === null) throw new Error(`rejected: ${result.reason}`);
+  return result.memory;
+};
+
+/** Hex digits as the letters g to v, so admission does not take the words for commit ids. */
+const word = (seed: string) =>
+  fnv1a(seed).replace(/./g, (digit) => String.fromCharCode(103 + Number.parseInt(digit, 16)));
+
 /** A statement no other index shares trigrams with, so the novelty gate never merges them. */
 export const distinctStatement = (index: number, prefix = "Token") =>
-  `${prefix} ${fnv1a(`a${index}`)} ${fnv1a(`b${index}`)}`;
+  `${prefix} ${word(`a${index}`)} ${word(`b${index}`)}`;
 
 /** Every materialized table, canonically ordered: equal dumps mean equal state. */
 export const dumpTables = (store: MemoryStore) => {
@@ -29,6 +40,7 @@ export const dumpTables = (store: MemoryStore) => {
     link: "SELECT * FROM link ORDER BY id",
     episode: "SELECT * FROM episode ORDER BY id",
     evidence: "SELECT * FROM evidence ORDER BY item_id, episode_id, role",
+    scope_state: "SELECT * FROM scope_state ORDER BY scope",
     slot_registry: "SELECT * FROM slot_registry ORDER BY key",
     fts: "SELECT item_id, name, text FROM fts ORDER BY item_id",
   };

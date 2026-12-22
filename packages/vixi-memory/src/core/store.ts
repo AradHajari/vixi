@@ -1,10 +1,19 @@
+import * as NodeFS from "node:fs";
+
+import { admit, type AdmissionReason } from "./admission.ts";
+import { checkupCards, resolveCheckup } from "./checkup.ts";
 import { isFirstPerson, selfNameIn, spotEntities } from "./entities.ts";
 import {
   planArchive,
   planAssocPrune,
+  planCompression,
   planContradictions,
   planDistillation,
   planEntityMerges,
+  planHibernation,
+  planPinExpiry,
+  planWorkingSet,
+  slotValues,
   type ConsolidationPlan,
   type ConsolidationReport,
 } from "./consolidate.ts";
@@ -17,13 +26,23 @@ import type {
   MemoryActivityEntry,
 } from "./graph.ts";
 import { encodeHlc, hlcWall, parseHlc, receiveHlc, tickHlc, type HlcState } from "./hlc.ts";
-import { randomDeviceId, ulid } from "./ids.ts";
+import { randomDeviceId, ulid, type Random } from "./ids.ts";
+import {
+  openInbox,
+  statementHash,
+  type CheckupAction,
+  type CheckupCard,
+  type CheckupResult,
+  type InboxStore,
+} from "./inbox.ts";
 import {
   ERASED_TEXT,
   MEMORY_KINDS,
+  PIN_REVIEW_DAYS,
   SELF_DEFAULT_NAME,
   applyOp,
   normName,
+  planUse,
   redactOpsFor,
   refold,
   resolveEntity,
@@ -31,22 +50,29 @@ import {
   scrubSelfName,
   seedStatic,
   type EpisodeInput,
+  type FeedbackVerdict,
   type MemoryKind,
   type Op,
   type OpPayload,
 } from "./ops.ts";
 import {
   DAY_MS,
+  DISMISS_FACTOR,
+  DISPUTED_STABILITY,
   IMPORTANCE,
   QUALITY,
   initialStability,
-  reinforceStability,
-  retrievability,
+  reinforce,
+  truth,
+  truthHalfLife,
+  weakenStability,
   weight,
+  type PlasticState,
   type WeightTier,
 } from "./plasticity.ts";
 import { buildPrimer, type Primer } from "./primer.ts";
-import { recall, type RecallResult } from "./retrieval.ts";
+import { repoDocPassages } from "./repoDocs.ts";
+import { recall, searchMemories, type RecallResult } from "./retrieval.ts";
 import { SCHEMA_SQL, SCHEMA_VERSION, SEED_SLOTS, SELF_ENTITY_ID, migrateSchema } from "./schema.ts";
 import {
   PERSONAL_SCOPE,
@@ -60,9 +86,14 @@ import { containsSecret } from "./scrub.ts";
 import { activityLog, graphSnapshot, loadLink } from "./snapshot.ts";
 import { num, str, transaction, type StorageAdapter } from "./storage.ts";
 import {
+  MAX_PINS,
   MEMORY_COLUMNS,
   MEMORY_FROM,
+  WEIGHT_COLUMNS,
+  containsPhrase,
   loadMemory,
+  memoryWeight,
+  rankedPins,
   tokenize,
   toMemoryView,
   trigrams,
@@ -73,8 +104,12 @@ import {
 
 export const MAX_MEMORY_TEXT = 300;
 export const MAX_PREDICATE_LENGTH = 40;
-/** Hebbian pairs grow quadratically, so only the first few memories used together associate. */
-export const HEBBIAN_MAX_IDS = 8;
+export const AGENT_PIN_DAYS = 30;
+export const EXPLICIT_REVIEW_DAYS = 30;
+const PIN_SWAP_CHOICES = 3;
+/** Set once the tables were folded by the v3 rules. `schema_version` alone cannot say that. */
+const V3_MIGRATED_KEY = "v3_migrated";
+const SNOOZED_KEY = "checkup_snoozed";
 const CONSOLIDATE_LEASE_KEY = "consolidate_lease";
 const CONSOLIDATE_LEASE_MS = 5 * 60_000;
 export const PRIMER_STAGED_KEY = "primer_staged";
@@ -106,16 +141,46 @@ export interface RememberInput {
   readonly subject?: string | undefined;
   readonly predicate?: string | undefined;
   readonly object?: string | undefined;
+  /**
+   * The user asked for this to be remembered. Skips every admission rule except the secret check,
+   * and comes up for review in 30 days.
+   */
+  readonly explicit?: boolean | undefined;
 }
 
-export interface RememberResult {
+export interface AcceptedMemory {
   readonly status: "created" | "reinforced" | "superseded";
   readonly memory: MemoryView;
   readonly superseded: ReadonlyArray<MemoryView>;
 }
 
+/** Not saved: it would not matter in a year. A plausible one waits in the Checkup inbox instead. */
+export interface RejectedMemory {
+  readonly status: "rejected";
+  readonly reason: AdmissionReason;
+  readonly memory: null;
+  readonly superseded: readonly [];
+}
+
+export type RememberResult = AcceptedMemory | RejectedMemory;
+
+/** What passive capture wrote, as handed back to undo it. */
+export interface CapturedMemory {
+  readonly id: string;
+  readonly status: "added" | "superseded" | "reinforced";
+  /** Memories this one replaced; undo brings their text back. */
+  readonly supersededIds: ReadonlyArray<string>;
+}
+
 export class MemoryInputError extends Error {
-  readonly reason: "too_long" | "empty" | "secret" | "not_found" | "ambiguous" | "invalid";
+  readonly reason:
+    | "too_long"
+    | "empty"
+    | "secret"
+    | "not_found"
+    | "ambiguous"
+    | "invalid"
+    | "pin_limit";
   constructor(reason: MemoryInputError["reason"], message: string) {
     super(message);
     this.reason = reason;
@@ -180,18 +245,6 @@ export interface MemoryStats {
   readonly byTier: Readonly<Record<WeightTier, number>>;
 }
 
-const ETYPE_DOMAIN: Record<string, string> = {
-  person: "people",
-  repo: "work",
-  project: "work",
-  module: "work",
-  org: "work",
-  tool: "tools",
-  device: "tools",
-  place: "life",
-  topic: "knowledge",
-};
-
 const inferKind = (text: string): MemoryKind => {
   const lower = text.toLowerCase();
   if (/\b(prefers?|likes?|wants?|favou?rite|rather)\b/.test(lower)) return "preference";
@@ -203,42 +256,91 @@ const inferKind = (text: string): MemoryKind => {
   return "fact";
 };
 
-const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/** `path` of the main database; empty for `:memory:`. */
+const databaseFile = (db: StorageAdapter): string =>
+  str(
+    db
+      .prepare("PRAGMA database_list")
+      .all()
+      .find((row) => row.name === "main")?.file,
+  ) ?? "";
 
-const mentions = (text: string, phrase: string) =>
-  new RegExp(`[^a-z0-9]${escapeRegExp(phrase)}[^a-z0-9]`).test(` ${text.toLowerCase()} `);
+/** One copy of the file as v2 left it. Written aside first, so a crash never leaves half of one. */
+const backupV2 = (db: StorageAdapter) => {
+  const file = databaseFile(db);
+  const backup = `${file}.v2.bak`;
+  if (file === "" || NodeFS.existsSync(backup)) return;
+  const partial = `${backup}.${process.pid}.tmp`;
+  NodeFS.rmSync(partial, { force: true });
+  db.prepare("VACUUM INTO ?").run(partial);
+  NodeFS.chmodSync(partial, NodeFS.statSync(file).mode & 0o777);
+  // Another process may have finished its backup and migrated meanwhile; the first copy is the v2 one.
+  if (NodeFS.existsSync(backup)) NodeFS.rmSync(partial, { force: true });
+  else NodeFS.renameSync(partial, backup);
+};
 
-// "prefer npm" and "prefer pnpm" look alike to trigrams but contradict, so they never merge.
-const slotValues = (text: string) =>
-  SEED_SLOTS.flatMap((slot) => slot.examples.filter((example) => mentions(text, example)))
-    .sort()
-    .join("|");
+const readMeta = (db: StorageAdapter, key: string): string | null =>
+  str(db.prepare("SELECT value FROM kv_meta WHERE key = ?").get(key)?.value);
+
+/** A v2 build opening the file resets `schema_version`, and its writes need folding again. */
+const needsV3Fold = (db: StorageAdapter): boolean =>
+  readMeta(db, V3_MIGRATED_KEY) !== "1" ||
+  readMeta(db, "schema_version") !== String(SCHEMA_VERSION);
+
+const hasOps = (db: StorageAdapter): boolean =>
+  db.prepare("SELECT 1 FROM op LIMIT 1").get() !== undefined;
+
+const allOps = (db: StorageAdapter, sinceHlc = ""): ReadonlyArray<Op> =>
+  db
+    .prepare("SELECT hlc, device_id, seq, type, payload FROM op WHERE hlc > ? ORDER BY hlc")
+    .all(sinceHlc)
+    .map(rowToOp);
 
 export class MemoryStore {
   readonly db: StorageAdapter;
   readonly deviceId: string;
+  /** Statements waiting for the user's decision. Local to this device. */
+  readonly inbox: InboxStore;
   readonly #clock: () => number;
+  readonly #random: Random | undefined;
 
-  private constructor(db: StorageAdapter, deviceId: string, clock: () => number) {
+  private constructor(
+    db: StorageAdapter,
+    deviceId: string,
+    clock: () => number,
+    random: Random | undefined,
+  ) {
     this.db = db;
     this.deviceId = deviceId;
     this.#clock = clock;
+    this.#random = random;
+    this.inbox = openInbox(db, { newId: () => this.newId(), now: clock });
   }
 
   static open(options: {
     readonly storage: StorageAdapter;
     readonly deviceId?: string | undefined;
     readonly clock?: (() => number) | undefined;
+    /** Source of ids. With a fixed clock and seed, the same calls give a bit-identical store. */
+    readonly random?: Random | undefined;
   }): MemoryStore {
     const db = options.storage;
     db.exec(SCHEMA_SQL);
+    if (needsV3Fold(db) && hasOps(db)) backupV2(db);
     const deviceId = transaction(db, () => {
       migrateSchema(db);
       seedStatic(db);
+      // Checked again under the write lock: another process may have just migrated the file.
+      if (needsV3Fold(db)) {
+        if (hasOps(db)) refold(db, allOps(db));
+        db.prepare("INSERT OR REPLACE INTO kv_meta (key, value) VALUES (?, '1')").run(
+          V3_MIGRATED_KEY,
+        );
+      }
       const stored = str(
         db.prepare("SELECT value FROM kv_meta WHERE key = 'device_id'").get()?.value,
       );
-      const id = options.deviceId ?? stored ?? randomDeviceId();
+      const id = options.deviceId ?? stored ?? randomDeviceId(options.random);
       db.prepare(
         "INSERT INTO kv_meta (key, value) VALUES ('device_id', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
       ).run(id);
@@ -247,7 +349,11 @@ export class MemoryStore {
       ).run(String(SCHEMA_VERSION));
       return id;
     });
-    return new MemoryStore(db, deviceId, options.clock ?? Date.now);
+    return new MemoryStore(db, deviceId, options.clock ?? Date.now, options.random);
+  }
+
+  newId(): string {
+    return ulid(this.now(), this.#random);
   }
 
   now(): number {
@@ -259,7 +365,7 @@ export class MemoryStore {
   }
 
   #meta(key: string): string | null {
-    return str(this.db.prepare("SELECT value FROM kv_meta WHERE key = ?").get(key)?.value);
+    return readMeta(this.db, key);
   }
 
   #setMeta(key: string, value: string) {
@@ -317,10 +423,7 @@ export class MemoryStore {
 
   /** Every op, oldest first. */
   ops(sinceHlc?: string): ReadonlyArray<Op> {
-    return this.db
-      .prepare("SELECT hlc, device_id, seq, type, payload FROM op WHERE hlc > ? ORDER BY hlc")
-      .all(sinceHlc ?? "")
-      .map(rowToOp);
+    return allOps(this.db, sinceHlc);
   }
 
   opCount(): number {
@@ -365,27 +468,40 @@ export class MemoryStore {
 
   /** A remote erase scrubs this device's copies too, whichever op arrived first. */
   #redactErased(added: ReadonlyArray<Op>) {
-    const forgotten = this.db.prepare(
-      "SELECT 1 FROM op WHERE type = 'forget' AND json_extract(payload, '$.id') = ? LIMIT 1",
+    const forgotten = new Set(
+      this.db
+        .prepare(
+          "SELECT DISTINCT json_extract(payload, '$.id') AS id FROM op WHERE type = 'forget'",
+        )
+        .all()
+        .map((row) => String(row.id)),
     );
+    if (forgotten.size === 0) return;
     const ids = new Set<string>();
     for (const op of added) {
-      if (op.type === "forget") ids.add(op.payload.id);
-      else if (
-        (op.type === "memory.assert" || op.type === "reinforce" || op.type === "entity.upsert") &&
-        forgotten.get(op.payload.id) !== undefined
-      ) {
-        ids.add(op.payload.id);
+      switch (op.type) {
+        case "forget":
+        case "memory.assert":
+        case "reinforce":
+        case "entity.upsert":
+          if (forgotten.has(op.payload.id)) ids.add(op.payload.id);
+          break;
+        case "scope.hibernate":
+          for (const id of op.payload.ids ?? []) if (forgotten.has(id)) ids.add(id);
+          break;
       }
     }
     for (const id of ids) {
-      this.#scrubSelfNameOf(id);
+      this.#scrubTextOf(id);
       redactOpsFor(this.db, id);
     }
   }
 
-  /** If this memory named the user, strips that name from the self entity's ops; returns it. */
-  #scrubSelfNameOf(memoryId: string): string | undefined {
+  /**
+   * Copies of a memory's words kept outside its own ops: a waiting candidate that said the same,
+   * and the user's name on the self entity, which is returned.
+   */
+  #scrubTextOf(memoryId: string): string | undefined {
     const text = str(
       this.db
         .prepare(
@@ -393,6 +509,7 @@ export class MemoryStore {
         )
         .get(memoryId)?.text,
     );
+    if (text !== null && text !== ERASED_TEXT) this.inbox.scrub(text);
     const name = text === null ? undefined : selfNameIn(text);
     if (name !== undefined) scrubSelfName(this.db, name);
     return name;
@@ -432,7 +549,6 @@ export class MemoryStore {
         name: rename ? name : current.name,
         etype: "person",
         scope: PERSONAL_SCOPE,
-        domainId: "identity",
         aliases,
       },
     };
@@ -501,7 +617,7 @@ export class MemoryStore {
   ): { readonly id: string; readonly ops: ReadonlyArray<OpPayload> } {
     const existing = this.#findEntity(name);
     if (existing !== undefined) return { id: existing, ops: [] };
-    const id = ulid(this.now());
+    const id = this.newId();
     return {
       id,
       ops: [
@@ -512,7 +628,6 @@ export class MemoryStore {
             name: name.trim(),
             etype,
             scope,
-            domainId: ETYPE_DOMAIN[etype] ?? "knowledge",
           },
         },
       ],
@@ -529,7 +644,7 @@ export class MemoryStore {
     if (existing !== undefined)
       return { id: String(existing.id), ops: [] as ReadonlyArray<OpPayload> };
     const name = chain.repo.slice("repo:".length).split("/").pop() ?? chain.repo;
-    const id = ulid(this.now());
+    const id = this.newId();
     return {
       id,
       ops: [
@@ -540,7 +655,6 @@ export class MemoryStore {
             name,
             etype: "repo",
             scope: chain.repo,
-            domainId: "work",
             aliases: [chain.repo.slice(5)],
           },
         },
@@ -555,7 +669,7 @@ export class MemoryStore {
     readonly aliases?: ReadonlyArray<string> | undefined;
     readonly parentId?: string | undefined;
   }): string {
-    const id = this.#findEntity(input.name) ?? ulid(this.now());
+    const id = this.#findEntity(input.name) ?? this.newId();
     this.#emit([
       {
         type: "entity.upsert",
@@ -564,7 +678,6 @@ export class MemoryStore {
           name: input.name.trim(),
           etype: input.etype,
           scope: input.scope ?? PERSONAL_SCOPE,
-          domainId: ETYPE_DOMAIN[input.etype] ?? "knowledge",
           aliases: input.aliases,
           parentId: input.parentId,
         },
@@ -580,7 +693,7 @@ export class MemoryStore {
         (kind === "preference"
           ? slot.key.startsWith("preference.")
           : !slot.key.startsWith("preference.")) &&
-        slot.examples.some((example) => mentions(text, example)),
+        slot.examples.some((example) => containsPhrase(text, example)),
     );
     return matches.length === 1 ? matches[0]!.key : undefined;
   }
@@ -654,6 +767,51 @@ export class MemoryStore {
     return trimmed;
   }
 
+  /** Wakes the scopes about to be written to or used, if they sleep. */
+  #wakeOps(scopes: Iterable<string>): ReadonlyArray<OpPayload> {
+    return [...new Set(scopes)]
+      .sort()
+      .flatMap((scope) =>
+        this.#hibernatedAt(scope) === null
+          ? []
+          : [{ type: "scope.wake" as const, payload: { scope } }],
+      );
+  }
+
+  #hibernatedAt(scope: string): number | null {
+    return num(
+      this.db.prepare("SELECT hibernated_at FROM scope_state WHERE scope = ?").get(scope)
+        ?.hibernated_at,
+    );
+  }
+
+  /** A pin is a claim on every future prompt, so an agent's lapses and a user's is asked about. */
+  #pinHorizon(by: "user" | "agent") {
+    return by === "user"
+      ? { reviewAt: this.now() + PIN_REVIEW_DAYS * DAY_MS }
+      : { expiresAt: this.now() + AGENT_PIN_DAYS * DAY_MS };
+  }
+
+  /** Runs inside the write transaction, so two processes cannot both take the last pin. */
+  #requirePinRoom(id?: string) {
+    const pins = rankedPins(this.db, this.now());
+    if (pins.length < MAX_PINS || (id !== undefined && pins.includes(id))) return;
+    const weakest = pins
+      .slice(-PIN_SWAP_CHOICES)
+      .reverse()
+      .map((pin) => `${pin} "${loadMemory(this.db, pin, this.now())!.text}"`);
+    throw new MemoryInputError(
+      "pin_limit",
+      `All ${MAX_PINS} pins are taken. Unpin one first; the weakest are: ${weakest.join("; ")}.`,
+    );
+  }
+
+  remember(
+    input: RememberInput & { readonly origin: "user" },
+    context: ScopeContext,
+    provenance?: Provenance,
+  ): AcceptedMemory;
+  remember(input: RememberInput, context: ScopeContext, provenance?: Provenance): RememberResult;
   remember(input: RememberInput, context: ScopeContext, provenance?: Provenance): RememberResult {
     const text = this.#validateText(input.statement);
     const chain = scopeChain(context);
@@ -669,15 +827,58 @@ export class MemoryStore {
     );
     const quality = this.#quality(input.origin);
     const episode = this.#episode(provenance, text);
+    const selfName = kind === "relation" ? undefined : selfNameIn(text);
+    const slot =
+      input.slot ??
+      (kind === "relation" && input.predicate !== undefined
+        ? `relation.${input.predicate.toUpperCase().replace(/[^A-Z0-9_]+/g, "_")}`
+        : (this.#resolveSlot(kind, text) ??
+          (selfName !== undefined && kind === "fact" ? "identity.name" : undefined)));
+
+    const gated = input.origin !== "user" && input.explicit !== true;
+    if (gated) {
+      const verdict = admit({
+        statement: text,
+        origin: input.origin,
+        kind,
+        slot,
+        repoDocs: repoDocPassages(context.cwd),
+      });
+      if (verdict.status !== "ok") {
+        if (verdict.status === "review") {
+          this.inbox.add([
+            {
+              hash: statementHash(text),
+              statement: text,
+              kind,
+              scope,
+              source: input.origin,
+              quote: episode?.quote ?? null,
+              sessions: 1,
+              score: 1,
+              at: this.now(),
+            },
+          ]);
+        }
+        return { status: "rejected", reason: verdict.reason, memory: null, superseded: [] };
+      }
+    }
+    const pinHorizon = this.#pinHorizon(input.origin === "user" ? "user" : "agent");
 
     const duplicate = this.#nearDuplicate(text, scope);
     if (duplicate !== undefined) {
-      this.#emit([
-        { type: "reinforce", payload: { id: duplicate, q: quality, episode } },
-        ...(input.pin === true
-          ? [{ type: "pin" as const, payload: { id: duplicate, pinned: true } }]
-          : []),
-      ]);
+      this.#emitIn(() => {
+        if (input.pin === true) this.#requirePinRoom(duplicate);
+        return [
+          ...this.#wakeOps([scope]),
+          { type: "reinforce", payload: { id: duplicate, q: quality, episode } },
+          // An agent pinning what is already pinned must not put an expiry on the user's pin.
+          ...(input.pin === true &&
+          (input.origin === "user" || !loadMemory(this.db, duplicate, this.now())!.pinned)
+            ? [{ type: "pin" as const, payload: { id: duplicate, pinned: true, ...pinHorizon } }]
+            : []),
+        ];
+      });
       return {
         status: "reinforced",
         memory: loadMemory(this.db, duplicate, this.now())!,
@@ -685,7 +886,7 @@ export class MemoryStore {
       };
     }
 
-    const ops: Array<OpPayload> = [];
+    const ops: Array<OpPayload> = [...this.#wakeOps([scope])];
     // Entities created in this batch are not in the table yet, so later names must find them here.
     const created = new Map<string, string>();
     const entity = (name: string, etype: string) => {
@@ -701,7 +902,6 @@ export class MemoryStore {
       return found.id;
     };
     const about = new Set<string>();
-    const selfName = kind === "relation" ? undefined : selfNameIn(text);
     const named =
       input.about?.map((name) => ({ name, etype: "topic" as const })) ??
       (kind === "relation" ? [] : spotEntities(text));
@@ -728,13 +928,7 @@ export class MemoryStore {
     } else if (kind === "preference" || scope === PERSONAL_SCOPE) {
       subjectId = SELF_ENTITY_ID;
     }
-    const slot =
-      input.slot ??
-      (kind === "relation" && input.predicate !== undefined
-        ? `relation.${input.predicate.toUpperCase().replace(/[^A-Z0-9_]+/g, "_")}`
-        : (this.#resolveSlot(kind, text) ??
-          (selfName !== undefined && kind === "fact" ? "identity.name" : undefined)));
-    const id = ulid(this.now());
+    const id = this.newId();
     const before = slot === undefined ? [] : this.#activeInSlot(slot, subjectId, scope);
     const importance =
       input.importance ?? (input.origin === "user" ? IMPORTANCE.user : IMPORTANCE.agent);
@@ -754,10 +948,17 @@ export class MemoryStore {
         slot,
         about: [...about],
         pinned: input.pin === true ? true : undefined,
+        ...(input.origin !== "user" && input.explicit === true
+          ? { reviewAt: this.now() + EXPLICIT_REVIEW_DAYS * DAY_MS }
+          : {}),
+        ...(input.pin === true ? pinHorizon : {}),
         episode,
       },
     });
-    this.#emit(ops);
+    this.#emitIn(() => {
+      if (input.pin === true) this.#requirePinRoom();
+      return ops;
+    });
     const superseded = before.flatMap((oldId) => {
       const view = loadMemory(this.db, oldId, this.now());
       return view !== undefined && view.state === "superseded" ? [view] : [];
@@ -797,11 +998,16 @@ export class MemoryStore {
     });
     const match = result.candidates.find(
       (candidate) =>
-        states.includes(candidate.memory.state) &&
         candidate.scores.scope > 0 &&
         (candidate.scores.bm25Rank !== null || candidate.scores.trigramRank !== null),
     );
     if (match === undefined) {
+      // Recall only knows live memories in scope; an archived one is found by its words.
+      const inactive = states.filter((state) => state !== "active");
+      const found = searchMemories(this.db, target, inactive)
+        .map((id) => loadMemory(this.db, id, now)!)
+        .find((memory) => scopeFactor(memory.scope, chain) > 0);
+      if (found !== undefined) return found;
       throw new MemoryInputError(
         "not_found",
         `No memory matches "${target}". Recall first to get its id.`,
@@ -816,11 +1022,12 @@ export class MemoryStore {
     context: ScopeContext,
     origin: MemoryOrigin,
     provenance?: Provenance,
-  ): RememberResult {
+  ): AcceptedMemory {
     const old = this.resolveTarget(target, context);
     const text = this.#validateText(replacement);
-    const id = ulid(this.now());
+    const id = this.newId();
     this.#emit([
+      ...this.#wakeOps([old.scope]),
       {
         type: "memory.assert",
         payload: {
@@ -843,6 +1050,9 @@ export class MemoryStore {
             .filter((entity) => entity.role === "about")
             .map((entity) => entity.id),
           pinned: old.pinned ? true : undefined,
+          ...(old.pinned && origin === "user"
+            ? this.#pinHorizon("user")
+            : { expiresAt: old.expiresAt ?? undefined, reviewAt: old.reviewAt ?? undefined }),
           supersedes: old.id,
           episode: this.#episode(provenance, text),
         },
@@ -862,54 +1072,118 @@ export class MemoryStore {
     return memory;
   }
 
-  #requireMemory(id: string): MemoryView {
+  requireMemory(id: string): MemoryView {
     const memory = loadMemory(this.db, id, this.now());
     if (memory === undefined) throw new MemoryInputError("not_found", `No memory ${id}.`);
     return memory;
   }
 
-  pin(id: string, pinned: boolean) {
-    this.#requireMemory(id);
-    this.#emit([{ type: "pin", payload: { id, pinned } }]);
-    return this.#requireMemory(id);
+  /** At most `MAX_PINS` across every scope; past it this throws `pin_limit` naming what to swap. */
+  pin(id: string, pinned: boolean, by: "user" | "agent" = "user") {
+    this.requireMemory(id);
+    this.#emitIn(() => {
+      if (pinned) this.#requirePinRoom(id);
+      return [{ type: "pin", payload: { id, pinned, ...(pinned ? this.#pinHorizon(by) : {}) } }];
+    });
+    return this.requireMemory(id);
+  }
+
+  /**
+   * `confirm` renews its truth and is the user's alone: an agent agreeing with memory proves
+   * nothing. `dismiss` weakens it; `override` disputes it until the user settles it in Checkup.
+   */
+  feedback(id: string, verdict: FeedbackVerdict, by: "user" | "agent") {
+    const memory = this.requireMemory(id);
+    if (verdict === "confirm" && by !== "user") {
+      throw new MemoryInputError("invalid", "Only the user can confirm a memory.");
+    }
+    this.#emit([
+      ...this.#wakeOps(verdict === "confirm" ? [memory.scope] : []),
+      { type: "feedback", payload: { id, verdict, by } },
+    ]);
+    return this.requireMemory(id);
+  }
+
+  /** Wakes a hibernated scope and returns the capsule that stood in for it; null if it was awake. */
+  wakeScope(scope: string): { readonly capsule: string; readonly hibernatedAt: number } | null {
+    const row = this.db
+      .prepare("SELECT hibernated_at, capsule FROM scope_state WHERE scope = ?")
+      .get(scope);
+    const hibernatedAt = num(row?.hibernated_at);
+    if (hibernatedAt === null) return null;
+    this.#emitIn(() => this.#wakeOps([scope]));
+    return { capsule: str(row?.capsule) ?? "", hibernatedAt };
+  }
+
+  hibernatedScopes(): ReadonlyArray<{
+    readonly scope: string;
+    readonly hibernatedAt: number;
+    readonly capsule: string;
+  }> {
+    return this.db
+      .prepare(
+        "SELECT scope, hibernated_at, capsule FROM scope_state WHERE hibernated_at IS NOT NULL ORDER BY scope",
+      )
+      .all()
+      .map((row) => ({
+        scope: String(row.scope),
+        hibernatedAt: num(row.hibernated_at)!,
+        capsule: str(row.capsule) ?? "",
+      }));
   }
 
   /** A user's explicit "this matters": a full-quality reinforcement. */
   boost(id: string, provenance?: Provenance) {
-    this.#requireMemory(id);
+    this.requireMemory(id);
     this.#emit([
       {
         type: "reinforce",
         payload: { id, q: QUALITY.userStatement, episode: this.#episode(provenance) },
       },
     ]);
-    return this.#requireMemory(id);
+    return this.requireMemory(id);
   }
 
   decay(id: string, factor = 0.5) {
-    this.#requireMemory(id);
+    this.requireMemory(id);
     this.#emit([{ type: "decay", payload: { id, factor } }]);
-    return this.#requireMemory(id);
+    return this.requireMemory(id);
   }
 
   archive(id: string) {
-    this.#requireMemory(id);
+    this.requireMemory(id);
     this.#emit([{ type: "memory.retract", payload: { id, mode: "archive" } }]);
-    return this.#requireMemory(id);
+    return this.requireMemory(id);
   }
 
   restore(id: string) {
-    this.#requireMemory(id);
-    this.#emit([{ type: "memory.retract", payload: { id, mode: "restore" } }]);
-    return this.#requireMemory(id);
+    const { scope } = this.requireMemory(id);
+    this.#emit([
+      ...this.#wakeOps([scope]),
+      { type: "memory.retract", payload: { id, mode: "restore" } },
+    ]);
+    return this.requireMemory(id);
   }
 
-  /** Deletes the memory and scrubs its text from this device's op log. */
+  /**
+   * Deletes a memory and scrubs its text from this device's op log, together with consolidation's
+   * word-for-word copies of it.
+   */
   erase(id: string) {
-    this.#requireMemory(id);
+    const { text, compressedInto, supersededBy } = this.requireMemory(id);
+    const copies = this.db
+      .prepare(
+        `SELECT id FROM memory WHERE text = ? AND id != ?
+           AND (id IN (?, ?) OR compressed_into = ? OR superseded_by = ?) ORDER BY id`,
+      )
+      .all(text, id, compressedInto ?? null, supersededBy, id, id);
+    for (const item of [id, ...copies.map((copy) => String(copy.id))]) this.#eraseOne(item);
+  }
+
+  #eraseOne(id: string) {
     const orphans = this.#entitiesOnlyNamedBy(id);
     const selfName = transaction(this.db, () => {
-      const name = this.#scrubSelfNameOf(id);
+      const name = this.#scrubTextOf(id);
       for (const item of [id, ...orphans]) redactOpsFor(this.db, item);
       return name;
     });
@@ -919,6 +1193,57 @@ export class MemoryStore {
     }));
     if (selfName !== undefined) forgets.push(this.#selfWithoutName(selfName));
     this.#emit(forgets);
+  }
+
+  /** Erases what a capture added and brings back the text of what it replaced. */
+  undoCapture(items: ReadonlyArray<CapturedMemory>) {
+    for (const item of items) {
+      if (item.status === "reinforced") continue;
+      if (loadMemory(this.db, item.id, this.now()) !== undefined) this.erase(item.id);
+      // There is no un-supersede op, so the old text comes back as the user's correction.
+      for (const oldId of item.supersededIds) {
+        const old = loadMemory(this.db, oldId, this.now());
+        if (old === undefined || old.state !== "superseded") continue;
+        this.correct(old.id, old.text, {}, "user", { sourceKind: "ui" });
+      }
+    }
+  }
+
+  /** At most `CHECKUP_MAX_CARDS` decisions only the user can make, most urgent first. */
+  checkup(): ReadonlyArray<CheckupCard> {
+    return checkupCards(this);
+  }
+
+  resolveCheckup(action: CheckupAction): CheckupResult {
+    return resolveCheckup(this, action);
+  }
+
+  #snoozes(): Record<string, number> {
+    try {
+      const parsed: unknown = JSON.parse(this.#meta(SNOOZED_KEY) ?? "{}");
+      if (typeof parsed === "object" && parsed !== null) return parsed as Record<string, number>;
+    } catch {}
+    return {};
+  }
+
+  /** Memories kept out of Checkup for now, on this device. */
+  snoozedMemories(): ReadonlySet<string> {
+    const now = this.now();
+    return new Set(
+      Object.entries(this.#snoozes()).flatMap(([id, until]) => (until > now ? [id] : [])),
+    );
+  }
+
+  /** `until` null brings the card back. */
+  snoozeMemory(id: string, until: number | null) {
+    transaction(this.db, () => {
+      const now = this.now();
+      const kept = Object.entries(this.#snoozes()).filter(
+        ([other, at]) => other !== id && at > now,
+      );
+      if (until !== null) kept.push([id, until]);
+      this.#setMeta(SNOOZED_KEY, JSON.stringify(Object.fromEntries(kept)));
+    });
   }
 
   #selfWithoutName(name: string): OpPayload {
@@ -931,7 +1256,6 @@ export class MemoryStore {
         name: normName(current.name) === norm ? SELF_DEFAULT_NAME : current.name,
         etype: "person",
         scope: PERSONAL_SCOPE,
-        domainId: "identity",
         aliases: current.aliases.filter((alias) => normName(alias) !== norm),
       },
     };
@@ -978,12 +1302,14 @@ export class MemoryStore {
         try {
           for (const row of this.db
             .prepare(
-              `SELECT item_id FROM ${table} WHERE ${table} MATCH ? ORDER BY bm25(${table}) LIMIT 500`,
+              `SELECT f.item_id FROM ${table} f JOIN memory m ON m.id = f.item_id
+               WHERE ${table} MATCH ? AND ${clauses.join(" AND ")} ORDER BY bm25(${table}) LIMIT 500`,
             )
             .all(
               usable
                 .map((token) => `"${token.replaceAll('"', '""')}"`)
                 .join(table === "fts" ? " OR " : " AND "),
+              ...params,
             )) {
             ids.add(String(row.item_id));
           }
@@ -1055,7 +1381,7 @@ export class MemoryStore {
         at: num(row.at) ?? 0,
         quote: str(row.quote),
       }));
-    const ops = this.#itemOps(id);
+    const ops = this.#itemOps(id, memory.scope);
     return {
       memory,
       history,
@@ -1073,12 +1399,18 @@ export class MemoryStore {
     };
   }
 
-  #itemOps(id: string): ReadonlyArray<Op> {
+  /** Ops that name the item, and its scope's sleeping and waking, which move its clock. */
+  #itemOps(id: string, scope: string): ReadonlyArray<Op> {
     return this.db
       .prepare(
-        "SELECT hlc, device_id, seq, type, payload FROM op WHERE json_extract(payload, '$.id') = ? OR json_extract(payload, '$.supersedes') = ? ORDER BY hlc",
+        `SELECT hlc, device_id, seq, type, payload FROM op
+         WHERE json_extract(payload, '$.id') = ? OR json_extract(payload, '$.supersedes') = ?
+           OR (type IN ('use', 'memory.compress')
+             AND EXISTS (SELECT 1 FROM json_each(op.payload, '$.ids') WHERE value = ?))
+           OR (type IN ('scope.hibernate', 'scope.wake') AND json_extract(payload, '$.scope') = ?)
+         ORDER BY hlc`,
       )
-      .all(id, id)
+      .all(id, id, id, scope)
       .map(rowToOp);
   }
 
@@ -1126,38 +1458,22 @@ export class MemoryStore {
     const now = this.now();
     const byState: Record<MemoryState, number> = { active: 0, superseded: 0, archived: 0 };
     const byTier: Record<WeightTier, number> = { core: 0, hot: 0, warm: 0, cool: 0, dormant: 0 };
-    for (const row of this.db.prepare(`SELECT ${MEMORY_COLUMNS} FROM ${MEMORY_FROM}`).all()) {
+    for (const row of this.db.prepare(`SELECT state, ${WEIGHT_COLUMNS} FROM memory`).all()) {
       const state = String(row.state) as MemoryState;
       byState[state] = (byState[state] ?? 0) + 1;
       if (state !== "active") continue;
-      const pinned = num(row.pinned) === 1;
-      const w = weight(
-        {
-          pinned,
-          origin: String(row.origin),
-          importance: num(row.importance) ?? 0.5,
-          stab: num(row.stab),
-          lastAt: num(row.last_at),
-        },
-        now,
-      );
-      const tier: WeightTier = pinned
-        ? "core"
-        : w >= 0.6
-          ? "hot"
-          : w >= 0.3
-            ? "warm"
-            : w >= 0.1
-              ? "cool"
-              : "dormant";
+      const { tier } = memoryWeight(row, now);
       byTier[tier] += 1;
     }
     return {
       deviceId: this.deviceId,
       ops: this.opCount(),
       entities:
-        num(this.db.prepare("SELECT COUNT(*) AS n FROM entity WHERE state = 'active'").get()?.n) ??
-        0,
+        num(
+          this.db
+            .prepare("SELECT COUNT(*) AS n FROM entity WHERE state = 'active' AND id != ?")
+            .get(SELF_ENTITY_ID)?.n,
+        ) ?? 0,
       byState,
       byTier,
     };
@@ -1171,8 +1487,37 @@ export class MemoryStore {
     return activityLog(this.db, limit, beforeHlc);
   }
 
-  /** Persists map layout positions as one `entity.place` op. */
+  /** Where the user dragged entities: one `entity.place` op, so it syncs. */
   placeEntities(positions: ReadonlyArray<EntityPosition>): void {
+    const placed = this.#validPositions(positions);
+    if (placed.length === 0) return;
+    this.#emit([{ type: "entity.place", payload: { positions: placed } }]);
+  }
+
+  /** This device's automatic layout. Never in the op log; a synced placement wins over it. */
+  getLocalLayout(): ReadonlyArray<EntityPosition> {
+    return this.db
+      .prepare("SELECT entity_id, x, y FROM layout ORDER BY entity_id")
+      .all()
+      .map((row) => ({ id: String(row.entity_id), x: num(row.x) ?? 0, y: num(row.y) ?? 0 }));
+  }
+
+  saveLocalLayout(positions: ReadonlyArray<EntityPosition>): void {
+    transaction(this.db, () => {
+      const upsert = this.db.prepare(
+        "INSERT INTO layout (entity_id, x, y) VALUES (?, ?, ?) ON CONFLICT(entity_id) DO UPDATE SET x = excluded.x, y = excluded.y",
+      );
+      for (const position of this.#validPositions(positions)) {
+        upsert.run(position.id, position.x, position.y);
+      }
+    });
+  }
+
+  resetLocalLayout(): void {
+    this.db.prepare("DELETE FROM layout").run();
+  }
+
+  #validPositions(positions: ReadonlyArray<EntityPosition>): ReadonlyArray<EntityPosition> {
     const latest = new Map<string, EntityPosition>();
     for (const position of positions) {
       if (position.id === "" || !Number.isFinite(position.x) || !Number.isFinite(position.y)) {
@@ -1184,8 +1529,7 @@ export class MemoryStore {
         y: Math.round(position.y * 100) / 100,
       });
     }
-    if (latest.size === 0) return;
-    this.#emit([{ type: "entity.place", payload: { positions: [...latest.values()] } }]);
+    return [...latest.values()];
   }
 
   #requireEntity(id: string): string {
@@ -1240,60 +1584,22 @@ export class MemoryStore {
   }
 
   /**
-   * Recall strengthening for items an agent actually used: a light reinforcement at most once per
-   * item per device per UTC day, and Hebbian `ASSOC` links between memories used together (also
-   * once per pair per day). The fold keeps every node's ASSOC fan-out within HEBBIAN_FAN_OUT.
+   * Records that an agent was handed these memories: one `use` op however many there are, and none
+   * when each was already used, and associated with the others, this UTC day.
    */
   markUsed(ids: ReadonlyArray<string>): {
     readonly reinforced: number;
     readonly associated: number;
   } {
-    const unique = [...new Set(ids)].sort();
     let reinforced = 0;
     let associated = 0;
     this.#emitIn(() => {
-      const dayStart = encodeHlc(
-        { wall: Math.floor(this.now() / DAY_MS) * DAY_MS, counter: 0 },
-        "",
-      );
-      const recalledToday = this.db.prepare(
-        `SELECT 1 FROM op WHERE hlc >= ? AND device_id = ? AND type = 'reinforce'
-           AND json_extract(payload, '$.id') = ? AND json_extract(payload, '$.q') = ? LIMIT 1`,
-      );
-      const linkedToday = this.db.prepare(
-        `SELECT 1 FROM op WHERE hlc >= ? AND device_id = ? AND type = 'link.upsert'
-           AND json_extract(payload, '$.id') = ? LIMIT 1`,
-      );
-      const payloads: Array<OpPayload> = [];
-      const memories: Array<string> = [];
-      for (const id of unique) {
-        const memory = str(this.db.prepare("SELECT state FROM memory WHERE id = ?").get(id)?.state);
-        const entity =
-          memory === null &&
-          this.db.prepare("SELECT 1 FROM entity WHERE id = ? AND state = 'active'").get(id) !==
-            undefined;
-        if (memory !== "active" && !entity) continue;
-        if (memory === "active") memories.push(id);
-        if (recalledToday.get(dayStart, this.deviceId, id, QUALITY.recalledUsed) !== undefined) {
-          continue;
-        }
-        payloads.push({ type: "reinforce", payload: { id, q: QUALITY.recalledUsed } });
-        reinforced += 1;
-      }
-      const together = memories.slice(0, HEBBIAN_MAX_IDS);
-      for (let i = 0; i < together.length; i += 1) {
-        for (let j = i + 1; j < together.length; j += 1) {
-          const [src, dst] = [together[i]!, together[j]!];
-          const id = `assoc:${src}|${dst}`;
-          if (linkedToday.get(dayStart, this.deviceId, id) !== undefined) continue;
-          payloads.push({
-            type: "link.upsert",
-            payload: { id, src, dst, type: "ASSOC", origin: "recall", coactivation: 1 },
-          });
-          associated += 1;
-        }
-      }
-      return payloads;
+      const planned = planUse(this.db, ids, this.now());
+      reinforced = planned.fresh.length;
+      associated = planned.pairs.length;
+      if (reinforced + associated === 0) return [];
+      const scopes = planned.active.map((id) => this.requireMemory(id).scope);
+      return [...this.#wakeOps(scopes), { type: "use", payload: { ids: planned.active } }];
     });
     return { reinforced, associated };
   }
@@ -1336,32 +1642,61 @@ export class MemoryStore {
     return `${this.deviceId}:${process.pid}`;
   }
 
-  /** Heuristic steps that settle structure: entity merges, slot contradictions, distillation. */
-  consolidateStructure(): Pick<ConsolidationReport, "merged" | "contradictions" | "distilled"> {
+  /** Compression without a model; returns how many memories were folded away. */
+  compress(): number {
+    return this.applyPlan(() => planCompression(this.db, this.now(), () => this.newId()));
+  }
+
+  /**
+   * Heuristic steps that settle structure, in order: entity merges, slot contradictions,
+   * distillation, compression. A caller with a model compresses with that instead.
+   */
+  consolidateStructure(
+    options: { readonly compress?: boolean | undefined } = {},
+  ): Pick<ConsolidationReport, "merged" | "contradictions" | "distilled" | "compressed"> {
     return {
       merged: this.applyPlan(() => planEntityMerges(this.db)),
       contradictions: this.applyPlan(() => planContradictions(this.db)),
-      distilled: this.applyPlan(() =>
-        planDistillation(this.db, this.now(), () => ulid(this.now())),
-      ),
+      distilled: this.applyPlan(() => planDistillation(this.db, this.now(), () => this.newId())),
+      compressed: options.compress === false ? 0 : this.compress(),
     };
   }
 
-  /** Closing steps: archive dormant memories, prune ASSOC fan-out, restage the primer. */
-  consolidateUpkeep(): Pick<ConsolidationReport, "archived" | "assocPruned" | "primerRebuilt"> {
+  /**
+   * Closing steps, in an order that matters: a quiet repo sleeps before archival can take it, and
+   * lapsed pins count as ordinary memories by the time anything is archived.
+   */
+  consolidateUpkeep(): Omit<
+    ConsolidationReport,
+    "merged" | "contradictions" | "distilled" | "compressed"
+  > {
+    const hibernated = this.applyPlan(() => planHibernation(this.db, this.now()));
+    const pinsExpired = this.applyPlan(() => planPinExpiry(this.db, this.now()));
     const archived = this.applyPlan(() => planArchive(this.db, this.now()));
+    const evicted = this.applyPlan(() => planWorkingSet(this.db, this.now()));
     const assocPruned = this.applyPlan(() => planAssocPrune(this.db));
     const primer = buildPrimer(this.db, scopeChain({}), this.now());
     transaction(this.db, () =>
       this.#setMeta(PRIMER_STAGED_KEY, JSON.stringify({ ...primer, builtAt: this.now() })),
     );
-    return { archived, assocPruned, primerRebuilt: true };
+    return { hibernated, pinsExpired, archived, evicted, assocPruned, primerRebuilt: true };
+  }
+
+  /** Epoch ms of the last finished consolidation, so a host can tell when one is due. */
+  lastConsolidatedAt(): number | null {
+    try {
+      const { builtAt } = JSON.parse(this.#meta(PRIMER_STAGED_KEY) ?? "{}") as {
+        builtAt?: unknown;
+      };
+      return typeof builtAt === "number" ? builtAt : null;
+    } catch {
+      return null;
+    }
   }
 
   /**
-   * The "sleep" pass: merge duplicate entities, settle contradictions, distill episodes, archive
-   * dormant memories, prune ASSOC fan-out, then restage the primer. Returns null while another
-   * owner holds an unexpired lease. `runConsolidation` adds the optional LLM steps.
+   * The "sleep" pass. Returns null while another owner holds an unexpired lease.
+   * `runConsolidation` adds the optional LLM steps.
    */
   consolidate(
     options: { readonly owner?: string | undefined; readonly leaseMs?: number | undefined } = {},
@@ -1408,7 +1743,7 @@ export class MemoryStore {
   ): void {
     if (rows.length === 0) return;
     transaction(this.db, () => {
-      const exists = this.db.prepare("SELECT 1 FROM memory WHERE id = ?");
+      const exists = this.db.prepare("SELECT 1 FROM memory WHERE id = ? AND state = 'active'");
       const upsert = this.db.prepare(
         "INSERT OR REPLACE INTO emb (item_id, model, dim, scale, vec) VALUES (?, ?, ?, ?, ?)",
       );
@@ -1486,37 +1821,74 @@ const weightSeries = (memory: MemoryView, ops: ReadonlyArray<Op>, now: number) =
     { length: SERIES_POINTS },
     (_, index) => start + ((end - start) * index) / (SERIES_POINTS - 1),
   );
-  const events = ops.filter((op) => op.type !== "memory.assert" || op.payload.id === memory.id);
-  let stab = initialStability(memory.importance);
-  let lastAt = start;
+  const halfLife = truthHalfLife(memory.kind, memory.slot);
+  let state: PlasticState = {
+    stab: initialStability(memory.importance),
+    lastAt: start,
+    evidenceAt: start,
+    confirmedAt: memory.origin === "user" ? start : null,
+  };
   let pinned = false;
+  let hibernatedAt: number | null = null;
+  const replay = (op: Op) => {
+    const at = hlcWall(op.hlc);
+    switch (op.type) {
+      case "memory.assert":
+        if (op.payload.id === memory.id) pinned = op.payload.pinned === true;
+        return;
+      case "reinforce":
+        state = reinforce(state, at, op.payload.q);
+        return;
+      case "use":
+        state = { ...state, lastAt: Math.max(state.lastAt, at) };
+        return;
+      case "feedback":
+        if (op.payload.verdict === "confirm") {
+          if (op.payload.by === "user") state = reinforce(state, at, QUALITY.userStatement);
+        } else {
+          const stab =
+            op.payload.verdict === "dismiss"
+              ? weakenStability(state.stab, DISMISS_FACTOR)
+              : Math.min(state.stab, DISPUTED_STABILITY);
+          state = { ...state, stab };
+        }
+        return;
+      case "pin":
+        pinned = op.payload.pinned;
+        return;
+      case "decay":
+        state = { ...state, stab: weakenStability(state.stab, op.payload.factor) };
+        return;
+      case "memory.retract":
+        if (op.payload.mode === "restore") state = { ...state, lastAt: at };
+        return;
+      case "scope.hibernate":
+        hibernatedAt ??= at;
+        return;
+      case "scope.wake":
+        if (hibernatedAt !== null) {
+          state = { ...state, lastAt: Math.min(at, state.lastAt + (at - hibernatedAt)) };
+        }
+        hibernatedAt = null;
+        return;
+    }
+  };
   let cursor = 0;
   return samples.map((at) => {
-    while (cursor < events.length && hlcWall(events[cursor]!.hlc) <= at) {
-      const op = events[cursor]!;
-      const opAt = hlcWall(op.hlc);
-      if (op.type === "memory.assert") {
-        pinned = op.payload.pinned === true;
-      } else if (op.type === "reinforce") {
-        stab = reinforceStability(
-          stab,
-          retrievability((opAt - lastAt) / DAY_MS, stab),
-          op.payload.q,
-        );
-        lastAt = Math.max(lastAt, opAt);
-      } else if (op.type === "pin") {
-        pinned = op.payload.pinned;
-      } else if (op.type === "decay") {
-        stab = Math.max(0.05, stab * op.payload.factor);
-      } else if (op.type === "memory.retract" && op.payload.mode === "restore") {
-        lastAt = opAt;
-      }
-      cursor += 1;
+    for (; cursor < ops.length && hlcWall(ops[cursor]!.hlc) <= at; cursor += 1) {
+      replay(ops[cursor]!);
     }
     return {
       at: Math.round(at),
       weight: weight(
-        { pinned, origin: memory.origin, importance: memory.importance, stab, lastAt },
+        {
+          pinned,
+          origin: memory.origin,
+          importance: memory.importance,
+          stab: state.stab,
+          lastAt: state.lastAt,
+          truth: truth((at - state.evidenceAt) / DAY_MS, halfLife),
+        },
         at,
       ),
     };

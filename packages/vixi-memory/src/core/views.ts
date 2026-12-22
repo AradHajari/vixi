@@ -1,5 +1,5 @@
 import type { MemoryKind } from "./ops.ts";
-import { weight, weightTier, type WeightTier } from "./plasticity.ts";
+import { DAY_MS, truth, truthHalfLife, weight, weightTier, type WeightTier } from "./plasticity.ts";
 import { num, str, type SqlRow, type StorageAdapter } from "./storage.ts";
 
 export type MemoryState = "active" | "superseded" | "archived";
@@ -34,11 +34,24 @@ export interface MemoryView {
   readonly weight: number;
   readonly tier: WeightTier;
   readonly entities: ReadonlyArray<EntityRef>;
+  // The core always sets these; a host still on the v2 wire contract omits them.
+  /** Truth V in [0, 1], which only evidence renews. Being recalled does not. */
+  readonly truth?: number | undefined;
+  readonly disputed?: boolean | undefined;
+  readonly confirmedAt?: number | null | undefined;
+  readonly evidenceAt?: number | undefined;
+  /** When an agent's pin lapses. The memory stays. */
+  readonly expiresAt?: number | null | undefined;
+  readonly reviewAt?: number | null | undefined;
+  /** 0 as stated, 1 for an insight compressed from other memories. */
+  readonly gen?: number | undefined;
+  readonly compressedInto?: string | null | undefined;
 }
 
 export const MEMORY_COLUMNS = `m.id, m.kind, m.text, m.subject_id, m.predicate, m.object_id, m.slot, m.ctx_key, m.scope,
   m.valid_from, m.valid_to, m.superseded_by, m.origin, m.sensitivity, m.importance, m.stab, m.last_at, m.n,
-  m.pinned, m.state, s.name AS subject_name, o.name AS object_name`;
+  m.pinned, m.state, m.confirmed_at, m.evidence_at, m.expires_at, m.review_at, m.disputed, m.gen, m.compressed_into,
+  s.name AS subject_name, o.name AS object_name`;
 
 export const MEMORY_FROM = `memory m LEFT JOIN entity s ON s.id = m.subject_id LEFT JOIN entity o ON o.id = m.object_id`;
 
@@ -51,6 +64,10 @@ export const entitiesOf = (db: StorageAdapter, memoryId: string): ReadonlyArray<
     .all(memoryId)
     .map((row) => ({ id: String(row.id), name: String(row.name), role: String(row.role) }));
 
+/** The columns `memoryWeight` reads. */
+export const WEIGHT_COLUMNS =
+  "kind, slot, pinned, origin, importance, stab, last_at, valid_from, evidence_at";
+
 /** Weight and tier of a `memory` row at `now`; every view of a memory uses this. */
 export const memoryWeight = (row: SqlRow, now: number) => {
   const pinned = num(row.pinned) === 1;
@@ -58,12 +75,52 @@ export const memoryWeight = (row: SqlRow, now: number) => {
   const importance = num(row.importance) ?? 0.5;
   const stability = num(row.stab) ?? 1;
   const lastAt = num(row.last_at) ?? num(row.valid_from) ?? now;
-  const w = weight({ pinned, origin, importance, stab: stability, lastAt }, now);
-  return { pinned, origin, importance, stability, lastAt, weight: w, tier: weightTier(w, pinned) };
+  const evidenceAt = num(row.evidence_at) ?? num(row.valid_from) ?? lastAt;
+  const v = truth(
+    (now - evidenceAt) / DAY_MS,
+    truthHalfLife(String(row.kind) as MemoryKind, str(row.slot)),
+  );
+  const w = weight({ pinned, origin, importance, stab: stability, lastAt, truth: v }, now);
+  return {
+    pinned,
+    origin,
+    importance,
+    stability,
+    lastAt,
+    evidenceAt,
+    truth: v,
+    weight: w,
+    tier: weightTier(w, pinned),
+  };
 };
 
+/** Pins that count: past this, only the strongest ones reach the primer. */
+export const MAX_PINS = 12;
+
+/** Active pinned memories, strongest first, ranked by what each would weigh unpinned. */
+export const rankedPins = (db: StorageAdapter, now: number): ReadonlyArray<string> =>
+  db
+    .prepare(`SELECT id, ${WEIGHT_COLUMNS} FROM memory WHERE state = 'active' AND pinned = 1`)
+    .all()
+    .map((row) => ({
+      id: String(row.id),
+      strength: memoryWeight({ ...row, pinned: 0 }, now).weight,
+    }))
+    .sort((a, b) => b.strength - a.strength || (a.id < b.id ? -1 : 1))
+    .map((pin) => pin.id);
+
 export const toMemoryView = (db: StorageAdapter, row: SqlRow, now: number): MemoryView => {
-  const { pinned, origin, importance, stability, lastAt, weight: w, tier } = memoryWeight(row, now);
+  const {
+    pinned,
+    origin,
+    importance,
+    stability,
+    lastAt,
+    evidenceAt,
+    truth: v,
+    weight: w,
+    tier,
+  } = memoryWeight(row, now);
   const subjectId = str(row.subject_id);
   const objectId = str(row.object_id);
   return {
@@ -91,6 +148,14 @@ export const toMemoryView = (db: StorageAdapter, row: SqlRow, now: number): Memo
     weight: w,
     tier,
     entities: entitiesOf(db, String(row.id)),
+    truth: v,
+    disputed: num(row.disputed) === 1,
+    confirmedAt: num(row.confirmed_at),
+    evidenceAt,
+    expiresAt: num(row.expires_at),
+    reviewAt: num(row.review_at),
+    gen: num(row.gen) ?? 0,
+    compressedInto: str(row.compressed_into),
   };
 };
 
@@ -112,6 +177,7 @@ const KIND_TAG: Record<MemoryKind, string> = {
 /** Ultra-compact one-liner for prompts: `[pref] …`, `[rel] A —pred→ B`. */
 export const memoryLine = (memory: MemoryView): string => {
   const text = memory.text.replace(/\s+/g, " ").trim();
+  const flag = memory.disputed === true ? " (disputed)" : "";
   if (
     memory.kind === "relation" &&
     memory.subject !== null &&
@@ -119,9 +185,9 @@ export const memoryLine = (memory: MemoryView): string => {
     memory.predicate !== null
   ) {
     // oxlint-disable-next-line t3code/no-em-dash-copy -- model-facing relation notation, not UI copy
-    return `[rel] ${memory.subject.name} —${memory.predicate}→ ${memory.object.name}`;
+    return `[rel] ${memory.subject.name} —${memory.predicate}→ ${memory.object.name}${flag}`;
   }
-  return `[${KIND_TAG[memory.kind] ?? memory.kind}] ${text}`;
+  return `[${KIND_TAG[memory.kind] ?? memory.kind}] ${text}${flag}`;
 };
 
 export const estimateTokens = (text: string): number => Math.ceil(text.length / 4) + 1;
@@ -153,3 +219,9 @@ export const trigrams = (text: string): ReadonlySet<string> => {
   }
   return grams;
 };
+
+/** Whether a lowercase phrase appears as whole words. */
+export const containsPhrase = (text: string, phrase: string): boolean =>
+  new RegExp(`[^a-z0-9]${phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[^a-z0-9]`).test(
+    ` ${text.toLowerCase()} `,
+  );
