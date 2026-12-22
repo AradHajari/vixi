@@ -241,7 +241,7 @@
     "questions": "Dúvidas",
     "privacy": "Privacidade",
     "terms": "Termos",
-    "copyright": "© {year} Vixi AI. Licença MIT.",
+    "copyright": "© {year} Vixi AI. Licença MITNC-1.0.",
     "free": "Grátis e de código aberto"
   },
   "marketing": {
@@ -490,7 +490,7 @@
       "command": "Mac e Linux",
       "windows": "Windows (PowerShell)",
       "copy": "Copiar comando de instalação",
-      "licence": "O Vixi é de código aberto com licença MIT e feito com base no T3 Code.",
+      "licence": "O Vixi é de código aberto com licença MIT + NO CLAUDE (MITNC-1.0) e feito com base no T3 Code.",
       "github": "Ver no GitHub",
       "docs": "Guia de instalação",
       "download": "Todos os downloads"

@@ -101,7 +101,7 @@ const DESCRIPTIONS = [
   },
   {
     title: "In a paragraph",
-    text: "Vixi is a free, open-source app for Mac, Windows, Linux, Android and the web. It runs AI coding agents such as Claude Code, Codex, OpenCode and Antigravity on your own computer, with your own accounts. The agents share one memory, can work in your browser and desktop apps, and can hand a task to one another. Vixi AI makes it under the MIT license, built on the open-source T3 Code.",
+    text: "Vixi is a free, open-source app for Mac, Windows, Linux, Android and the web. It runs AI coding agents such as Claude Code, Codex, OpenCode and Antigravity on your own computer, with your own accounts. The agents share one memory, can work in your browser and desktop apps, and can hand a task to one another. Vixi AI makes it under MIT + NO CLAUDE (MITNC-1.0), built on the open-source T3 Code.",
   },
 ];
 

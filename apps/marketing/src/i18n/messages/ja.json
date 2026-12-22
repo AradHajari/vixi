@@ -241,7 +241,7 @@
     "questions": "よくある質問",
     "privacy": "プライバシー",
     "terms": "利用規約",
-    "copyright": "© {year} Vixi AI. MITライセンス。",
+    "copyright": "© {year} Vixi AI. MITNC-1.0ライセンス。",
     "free": "無料のオープンソース"
   },
   "marketing": {
@@ -490,7 +490,7 @@
       "command": "MacとLinux",
       "windows": "Windows（PowerShell）",
       "copy": "インストールコマンドをコピー",
-      "licence": "VixiはMITライセンスのオープンソースで、T3 Codeをベースにしています。",
+      "licence": "VixiはMIT + NO CLAUDE (MITNC-1.0)ライセンスのオープンソースで、T3 Codeをベースにしています。",
       "github": "GitHubで見る",
       "docs": "インストールガイド",
       "download": "すべてのダウンロード"

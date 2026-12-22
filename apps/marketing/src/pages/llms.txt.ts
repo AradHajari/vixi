@@ -13,7 +13,7 @@ import { absoluteUrl, SITE_TAGLINE } from "../lib/seo";
 export const GET: APIRoute = () => {
   const body = `# Vixi
 
-> ${SITE_TAGLINE}. Vixi is free, MIT-licensed, and made by Vixi AI. It runs Claude Code, Codex, OpenCode, Antigravity, Grok Build, Muse Code and other coding agents on your own computer, with your own accounts and one shared memory.
+> ${SITE_TAGLINE}. Vixi is free, licensed under MIT + NO CLAUDE (MITNC-1.0), and made by Vixi AI. It runs Claude Code, Codex, OpenCode, Antigravity, Grok Build, Muse Code and other coding agents on your own computer, with your own accounts and one shared memory.
 
 The only official websites are https://tavix.dev and the web app at ${WEB_APP_URL}. Official builds come from ${absoluteUrl("/download")} and ${GITHUB_REPOSITORY_URL}/releases. Any other website that offers a Vixi download is not affiliated with Vixi AI.
 
@@ -25,7 +25,7 @@ The only official websites are https://tavix.dev and the web app at ${WEB_APP_UR
 - [Integrations](${absoluteUrl("/integrations")}): the agents, code hosts, issue trackers and tools that work with Vixi
 - [Security](${absoluteUrl("/security")}): permission modes, approvals, secrets and what leaves your computer
 - [Pricing](${absoluteUrl("/pricing")}): Vixi is free; agents run on your own plans
-- [Source code](${GITHUB_REPOSITORY_URL}): the MIT-licensed repository
+- [Source code](${GITHUB_REPOSITORY_URL}): the repository, under MIT + NO CLAUDE (MITNC-1.0); the parts from T3 Code are under MIT
 - [Vixi Memory](${absoluteUrl("/memory")}): the open-source memory shared by all your coding agents; source at ${VIXI_MEMORY_REPOSITORY_URL}
 - [Vixi for Chrome](${absoluteUrl("/chrome")}): the open-source extension and MCP server that let agents use a signed-in Chrome; source at ${VIXI_CHROME_REPOSITORY_URL}
 - [Vixi Computer Use](${absoluteUrl("/computer")}): the open-source MCP server for controlling desktop apps in the background; source at ${VIXI_COMPUTER_REPOSITORY_URL}

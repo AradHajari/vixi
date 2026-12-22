@@ -241,7 +241,7 @@
     "questions": "常见问题",
     "privacy": "隐私",
     "terms": "条款",
-    "copyright": "© {year} Vixi AI。以 MIT 许可开源。",
+    "copyright": "© {year} Vixi AI。以 MITNC-1.0 许可开源。",
     "free": "免费开源"
   },
   "marketing": {
@@ -486,7 +486,7 @@
       "command": "Mac 和 Linux",
       "windows": "Windows（PowerShell）",
       "copy": "复制安装命令",
-      "licence": "Vixi 以 MIT 许可开源，基于 T3 Code 构建。",
+      "licence": "Vixi 以 MIT + NO CLAUDE (MITNC-1.0) 许可开源，基于 T3 Code 构建。",
       "github": "在 GitHub 上查看",
       "docs": "安装指南",
       "download": "全部下载"

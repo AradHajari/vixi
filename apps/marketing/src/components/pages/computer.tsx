@@ -742,8 +742,8 @@ function Install() {
         />
         <p className="feature-note vc-note">
           Setup for Codex, Gemini CLI and other clients is in the{" "}
-          <a href={`${repo}#quick-start`}>README</a>. Vixi Computer Use is free under the MIT
-          license.
+          <a href={`${repo}#quick-start`}>README</a>. Vixi Computer Use is free under MIT + NO
+          CLAUDE (MITNC-1.0).
         </p>
       </div>
     </Part>

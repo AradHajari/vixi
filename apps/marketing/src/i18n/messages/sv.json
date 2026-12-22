@@ -241,7 +241,7 @@
     "questions": "Frågor",
     "privacy": "Integritet",
     "terms": "Villkor",
-    "copyright": "© {year} Vixi AI. MIT-licens.",
+    "copyright": "© {year} Vixi AI. Licens: MITNC-1.0.",
     "free": "Gratis och öppen källkod"
   },
   "marketing": {
@@ -490,7 +490,7 @@
       "command": "Mac och Linux",
       "windows": "Windows (PowerShell)",
       "copy": "Kopiera installationskommandot",
-      "licence": "Vixi har öppen källkod under MIT-licensen och bygger på T3 Code.",
+      "licence": "Vixi har öppen källkod under licensen MIT + NO CLAUDE (MITNC-1.0) och bygger på T3 Code.",
       "github": "Visa på GitHub",
       "docs": "Installationsguide",
       "download": "Alla nedladdningar"

@@ -1,4 +1,4 @@
-import { GITHUB_REPOSITORY_URL } from "./site";
+import { GITHUB_REPOSITORY_URL, MITNC_LICENSE_URL } from "./site";
 
 export const SITE_ORIGIN = "https://tavix.dev";
 export const SITE_NAME = "Vixi AI";
@@ -38,7 +38,7 @@ export const softwareJsonLd = (description: string): JsonLd => ({
   downloadUrl: absoluteUrl("/download"),
   applicationCategory: "DeveloperApplication",
   operatingSystem: "macOS, Windows, Linux, Android",
-  license: "https://opensource.org/license/mit",
+  license: MITNC_LICENSE_URL,
   isAccessibleForFree: true,
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   publisher: { "@id": ORGANIZATION_ID },

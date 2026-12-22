@@ -758,8 +758,8 @@ function Install() {
         />
         <p className="feature-note vc-note">
           Setup for Codex, Gemini CLI and other clients is in the{" "}
-          <a href={`${repo}#quick-start`}>README</a>. Vixi for Chrome is free under the Apache 2.0
-          license.
+          <a href={`${repo}#quick-start`}>README</a>. Vixi for Chrome is free under MIT + NO CLAUDE
+          (MITNC-1.0).
         </p>
       </div>
     </Part>

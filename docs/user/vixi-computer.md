@@ -315,6 +315,6 @@ npm run bench:schema       # tokens the tool list costs, next to other servers
 
 ## License
 
-[MIT](https://github.com/AradHajari/vixi-computer/blob/main/LICENSE). cua-driver is MIT too; see [NOTICE](https://github.com/AradHajari/vixi-computer/blob/main/NOTICE).
+[MIT + NO CLAUDE (MITNC-1.0)](https://github.com/AradHajari/vixi-computer/blob/main/LICENSE). cua-driver is MIT; see [NOTICE](https://github.com/AradHajari/vixi-computer/blob/main/NOTICE).
 
 </section>

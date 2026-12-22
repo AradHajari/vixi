@@ -313,6 +313,6 @@ npm run bench:tasks        # the same eight tasks with three servers: calls, tok
 
 ## License
 
-[Apache-2.0](https://github.com/AradHajari/vixi-chrome/blob/main/LICENSE). The server bundles [ws](https://github.com/websockets/ws) (MIT); see [NOTICE](https://github.com/AradHajari/vixi-chrome/blob/main/NOTICE).
+[MIT + NO CLAUDE (MITNC-1.0)](https://github.com/AradHajari/vixi-chrome/blob/main/LICENSE). The server bundles [ws](https://github.com/websockets/ws) (MIT); see [NOTICE](https://github.com/AradHajari/vixi-chrome/blob/main/NOTICE).
 
 </section>

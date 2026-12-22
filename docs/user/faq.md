@@ -11,7 +11,7 @@ Bring your own: Claude Code, Codex, Grok Build, OpenCode, Google Antigravity, Ki
 - **Bring your own subscription**: Use Claude, Codex, and every other agent you already have installed in one place.
 - **Remote-first**: Run `vixi up` on any box and drive it from anywhere.
 - **Native mobile app**: Approve steps, review PRs, and steer threads from iOS and Android.
-- **Open source (MIT)**: Fork the source code under your own branding if you ever want something different.
+- **Open source (MITNC-1.0)**: Fork the source code under your own branding if you ever want something different.
 
 ## Can I use Vixi with my Claude Code subscription?
 
@@ -23,7 +23,7 @@ Nothing. You pay your own model/agent providers. Vixi Connect is free for up to 
 
 ## Can I fork or redistribute Vixi?
 
-Yes, for the source code. The [MIT License](https://github.com/AradHajari/vixi/blob/main/LICENSE) covers source code only—not Vixi's trademarks, name, wordmark, logos, or icons. Any public fork or build must use its own branding and clearly state that it is unofficial and not affiliated with Vixi AI See [TRADEMARK.md](https://github.com/AradHajari/vixi/blob/main/TRADEMARK.md).
+Yes, for the source code. Vixi's own code is under [MIT + NO CLAUDE (MITNC-1.0)](https://github.com/AradHajari/vixi/blob/main/LICENSE), which gives no rights to Anthropic and has to stay with every copy. The parts from T3 Code are under MIT. Both cover source code only—not Vixi's trademarks, name, wordmark, logos, or icons. Any public fork or build must use its own branding and clearly state that it is unofficial and not affiliated with Vixi AI. See [TRADEMARK.md](https://github.com/AradHajari/vixi/blob/main/TRADEMARK.md).
 
 ## Why is my Claude 5-hour limit draining so fast?
 

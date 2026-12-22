@@ -241,7 +241,7 @@
     "questions": "Вопросы",
     "privacy": "Конфиденциальность",
     "terms": "Условия",
-    "copyright": "© {year} Vixi AI. Лицензия MIT.",
+    "copyright": "© {year} Vixi AI. Лицензия MITNC-1.0.",
     "free": "Бесплатно и с открытым кодом"
   },
   "marketing": {
@@ -490,7 +490,7 @@
       "command": "Mac и Linux",
       "windows": "Windows (PowerShell)",
       "copy": "Скопировать команду установки",
-      "licence": "Код Vixi открыт по лицензии MIT. В основе лежит T3 Code.",
+      "licence": "Код Vixi открыт по лицензии MIT + NO CLAUDE (MITNC-1.0). В основе лежит T3 Code.",
       "github": "Открыть на GitHub",
       "docs": "Как установить",
       "download": "Все загрузки"

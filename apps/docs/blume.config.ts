@@ -49,7 +49,7 @@ export default defineConfig({
     repo: false,
   },
   footer: {
-    copyright: `© ${new Date().getFullYear()} Vixi AI · MIT licensed · Built on T3 Code`,
+    copyright: `© ${new Date().getFullYear()} Vixi AI · Licensed under MITNC-1.0 · Built on T3 Code`,
     links: [
       { label: "GitHub", href: "https://github.com/AradHajari/vixi" },
       { label: "Download", href: "https://tavix.dev/download" },

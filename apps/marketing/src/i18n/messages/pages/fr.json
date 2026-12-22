@@ -68,7 +68,7 @@
         "Autant de projets et de conversations que vous voulez",
         "Mémoire partagée, votre Chrome et votre ordinateur",
         "Vixi Connect, jusqu’à 100 de vos ordinateurs",
-        "Tout le code source, sous licence MIT"
+        "Tout le code source, sous licence MIT + NO CLAUDE (MITNC-1.0)"
       ]
     },
     "agents": {
@@ -118,7 +118,7 @@
       },
       {
         "q": "Mon entreprise peut-elle l’utiliser ?",
-        "a": "Oui. La licence MIT le permet, et les administrateurs peuvent définir des règles pour tous les ordinateurs qu’ils gèrent. <link>Règles d’entreprise</link>",
+        "a": "Oui. La licence MIT + NO CLAUDE (MITNC-1.0) le permet à toutes les entreprises, sauf Anthropic et ses sociétés affiliées, et les administrateurs peuvent définir des règles pour tous les ordinateurs qu’ils gèrent. <link>Règles d’entreprise</link>",
         "href": "/docs/managed-policy"
       }
     ]

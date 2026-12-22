@@ -68,7 +68,7 @@
         "So viele Projekte und Chats, wie du willst",
         "Gemeinsames Gedächtnis, dein Chrome und dein Computer",
         "Vixi Connect für bis zu 100 deiner Computer",
-        "Der komplette Quellcode, unter der MIT-Lizenz"
+        "Der komplette Quellcode, unter der Lizenz MIT + NO CLAUDE (MITNC-1.0)"
       ]
     },
     "agents": {
@@ -118,7 +118,7 @@
       },
       {
         "q": "Darf meine Firma es nutzen?",
-        "a": "Ja. Die MIT-Lizenz erlaubt es, und Admins können Regeln für alle Computer festlegen, die sie verwalten. <link>Verwaltete Richtlinien</link>",
+        "a": "Ja. Die Lizenz MIT + NO CLAUDE (MITNC-1.0) erlaubt es allen Firmen außer Anthropic und verbundenen Unternehmen, und Admins können Regeln für alle Computer festlegen, die sie verwalten. <link>Verwaltete Richtlinien</link>",
         "href": "/docs/managed-policy"
       }
     ]

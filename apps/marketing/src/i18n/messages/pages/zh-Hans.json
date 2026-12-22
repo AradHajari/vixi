@@ -68,7 +68,7 @@
         "项目和聊天数量不限",
         "共享记忆、你的 Chrome 和你的电脑",
         "Vixi Connect 最多连接你的 100 台电脑",
-        "完整源代码，MIT 许可"
+        "完整源代码，MIT + NO CLAUDE (MITNC-1.0) 许可"
       ]
     },
     "agents": {
@@ -118,7 +118,7 @@
       },
       {
         "q": "我们公司能用吗？",
-        "a": "能。MIT 许可允许这样做，管理员还可以为自己管理的每台电脑设置规则。<link>托管策略</link>",
+        "a": "能。MIT + NO CLAUDE (MITNC-1.0) 许可允许除 Anthropic 及其关联公司以外的所有公司使用，管理员还可以为自己管理的每台电脑设置规则。<link>托管策略</link>",
         "href": "/docs/managed-policy"
       }
     ]

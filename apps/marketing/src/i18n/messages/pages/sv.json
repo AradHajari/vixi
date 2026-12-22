@@ -68,7 +68,7 @@
         "Så många projekt och chattar du vill",
         "Delat minne, din Chrome och din dator",
         "Vixi Connect för upp till 100 av dina datorer",
-        "Hela källkoden, under MIT-licensen"
+        "Hela källkoden, under licensen MIT + NO CLAUDE (MITNC-1.0)"
       ]
     },
     "agents": {
@@ -118,7 +118,7 @@
       },
       {
         "q": "Kan mitt företag använda Vixi?",
-        "a": "Ja. MIT-licensen tillåter det, och administratörer kan sätta regler för alla datorer de hanterar. <link>Hanterad policy</link>",
+        "a": "Ja. Licensen MIT + NO CLAUDE (MITNC-1.0) tillåter det för alla företag utom Anthropic och dess närstående bolag, och administratörer kan sätta regler för alla datorer de hanterar. <link>Hanterad policy</link>",
         "href": "/docs/managed-policy"
       }
     ]

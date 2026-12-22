@@ -2,7 +2,7 @@
 import { ComputerPage } from "../components/pages/computer";
 import Layout from "../layouts/Layout.astro";
 import { breadcrumbJsonLd, toolJsonLd } from "../lib/seo";
-import { VIXI_COMPUTER_REPOSITORY_URL } from "../lib/site";
+import { MITNC_LICENSE_URL, VIXI_COMPUTER_REPOSITORY_URL } from "../lib/site";
 import "../styles/tool-page.css";
 
 const description =
@@ -13,7 +13,7 @@ const jsonLd = [
     description,
     path: "/computer",
     repository: VIXI_COMPUTER_REPOSITORY_URL,
-    license: "https://opensource.org/license/mit",
+    license: MITNC_LICENSE_URL,
   }),
   breadcrumbJsonLd([
     { name: "Vixi", path: "/" },
