@@ -1,0 +1,145 @@
+{
+  "environment": {
+    "gitCommit": "08e0ad6bcc84f0fa115460c2203d0bf1a93d1665",
+    "gitDirty": false,
+    "node": "v26.13.1",
+    "sqlite": "3.54.1",
+    "platform": "darwin-arm64",
+    "cpu": "Apple M3"
+  },
+  "setup": {
+    "seed": 1,
+    "v1Commit": "e8ceea59f42",
+    "journal": "WAL, synchronous=NORMAL",
+    "recallBudgetTokens": 400,
+    "recallSamples": "evaluation queries x 5, one warm-up round dropped",
+    "writeSamples": "every write of the 180 days before the checkpoint",
+    "vectors": false
+  },
+  "starvation": {
+    "deadRows": 45,
+    "liveRows": 5,
+    "found": {
+      "v1PostFilter": 0,
+      "v2PreFilter": 5
+    }
+  },
+  "v1": [
+    {
+      "year": 1,
+      "recallMs": {
+        "samples": 560,
+        "p50": 36.297,
+        "p95": 50.158,
+        "p99": 60.267
+      },
+      "writeMs": {
+        "samples": 380,
+        "p50": 1.528,
+        "p95": 2.389,
+        "p99": 5.669
+      },
+      "ops": 18515,
+      "opsPerRecall": 15.45,
+      "dbSizeKb": 6928,
+      "refoldMs": 893.3
+    },
+    {
+      "year": 2,
+      "recallMs": {
+        "samples": 560,
+        "p50": 47.714,
+        "p95": 75.944,
+        "p99": 96.735
+      },
+      "writeMs": {
+        "samples": 439,
+        "p50": 1.874,
+        "p95": 4.809,
+        "p99": 8.244
+      },
+      "ops": 38803,
+      "opsPerRecall": 16.26,
+      "dbSizeKb": 13616,
+      "refoldMs": 1956.3
+    },
+    {
+      "year": 3,
+      "recallMs": {
+        "samples": 560,
+        "p50": 50.665,
+        "p95": 76.383,
+        "p99": 82.837
+      },
+      "writeMs": {
+        "samples": 333,
+        "p50": 2.218,
+        "p95": 3.667,
+        "p99": 6.677
+      },
+      "ops": 57911,
+      "opsPerRecall": 16.4,
+      "dbSizeKb": 19716,
+      "refoldMs": 3000.3
+    }
+  ],
+  "v2": [
+    {
+      "year": 1,
+      "recallMs": {
+        "samples": 560,
+        "p50": 8.121,
+        "p95": 10.418,
+        "p99": 11.071
+      },
+      "writeMs": {
+        "samples": 380,
+        "p50": 0.928,
+        "p95": 1.897,
+        "p99": 3.809
+      },
+      "ops": 2015,
+      "opsPerRecall": 0.94,
+      "dbSizeKb": 2328,
+      "refoldMs": 451.9
+    },
+    {
+      "year": 2,
+      "recallMs": {
+        "samples": 560,
+        "p50": 9.463,
+        "p95": 12.996,
+        "p99": 13.555
+      },
+      "writeMs": {
+        "samples": 439,
+        "p50": 1.077,
+        "p95": 2.067,
+        "p99": 4.599
+      },
+      "ops": 4131,
+      "opsPerRecall": 0.96,
+      "dbSizeKb": 4068,
+      "refoldMs": 984.6
+    },
+    {
+      "year": 3,
+      "recallMs": {
+        "samples": 560,
+        "p50": 12.266,
+        "p95": 16.233,
+        "p99": 18.408
+      },
+      "writeMs": {
+        "samples": 333,
+        "p50": 1.187,
+        "p95": 2.281,
+        "p99": 4.833
+      },
+      "ops": 6067,
+      "opsPerRecall": 0.97,
+      "dbSizeKb": 5580,
+      "refoldMs": 1570.1
+    }
+  ]
+}

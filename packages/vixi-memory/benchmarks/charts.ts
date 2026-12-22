@@ -18,6 +18,7 @@ text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fi
 .title{font-size:18px;font-weight:600;fill:#191919}.sub{font-size:13px}
 .panel{font-size:13px;font-weight:600;fill:#191919}.strong{fill:#191919}.bold{font-weight:600}
 .num{font-variant-numeric:tabular-nums}.end{text-anchor:end}.mid{text-anchor:middle}
+.halo{paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
 .surface{fill:#fff}.grid{stroke:#e7e7e7}.axis{stroke:#c2c2c2}.ref{stroke:#666;stroke-width:1.5;stroke-dasharray:5 4}
 .leader{stroke:#c2c2c2;fill:none}.whisker{stroke:#191919;stroke-width:1.5}
 .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.band{opacity:.14}.dot{stroke:#fff;stroke-width:2}
@@ -25,7 +26,7 @@ text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fi
 .fill{fill:var(--c)}.stroke{stroke:var(--c)}
 @media (prefers-color-scheme:dark){
 text{fill:#9c9c9c}.title,.panel,.strong{fill:#efefef}
-.surface{fill:#191919}.grid{stroke:#303030}.axis,.leader{stroke:#474747}.ref{stroke:#9c9c9c}
+.halo{stroke:#191919}.surface{fill:#191919}.grid{stroke:#303030}.axis,.leader{stroke:#474747}.ref{stroke:#9c9c9c}
 .whisker{stroke:#efefef}.dot{stroke:#191919}
 .s1{--c:#338ced}.s2{--c:#e76624}.s3{--c:#00a888}.s4{--c:#d28e05}.s0{--c:#5b616b}
 }`;
@@ -147,7 +148,12 @@ const lineChart = (
   axis: Axis,
   xMax: number,
   series: ReadonlyArray<Series>,
-  options: { readonly format: (value: number) => string; readonly dots: boolean },
+  options: {
+    readonly format: (value: number) => string;
+    readonly dots: boolean;
+    /** Where there is no room for names, a swatch ties each value to the legend. */
+    readonly names: boolean;
+  },
 ) => {
   const px = (x: number) => box.x + (x / xMax) * box.w;
   const py = (value: number) => box.y + box.h - (value / axis.max) * box.h;
@@ -177,10 +183,14 @@ const lineChart = (
       Math.abs(labelY - endY) > 3
         ? `<polyline class="leader" points="${at(right + 7)},${at(endY)} ${at(right + 13)},${at(labelY)} ${at(right + 16)},${at(labelY)}"/>`
         : "",
-      `<text x="${at(right + 19)}" y="${at(labelY + 4)}"><tspan class="strong bold num">${options.format(last.value.mean)}</tspan> ${escape(label)}</text>`,
+      options.names
+        ? ""
+        : `<rect class="fill ${tone}" x="${at(right + 19)}" y="${at(labelY - 4)}" width="8" height="8" rx="2"/>`,
+      `<text x="${at(right + (options.names ? 19 : 31))}" y="${at(labelY + 4)}"><tspan class="strong bold num">${options.format(last.value.mean)}</tspan>${options.names ? ` ${escape(label)}` : ""}</text>`,
     ].join("");
   });
-  return [...bands, ...lines];
+  // The first series is the one the chart is about, so it goes on top.
+  return [...bands, ...lines.toReversed()];
 };
 
 const dayAxis = (box: Box, days: ReadonlyArray<number>, xMax: number, title: string) => [
@@ -213,15 +223,21 @@ export const activeMemoryChart = (data: Results) => {
       points: trajectory[policy].map((point) => ({ x: point.day, value: point })),
     }),
   );
+  const fullest = Math.max(
+    ...data.results.runs
+      .filter(({ policy }) => policy === "full")
+      .flatMap((run) => run.trajectory.map(({ activeCount }) => activeCount)),
+  );
+  if (fullest >= workingSetCap) throw new Error("The subtitle no longer holds: V2 hit the bound.");
   const largest = Math.max(
     ...series.flatMap(({ points }) => points.map(({ value }) => value.mean + value.ci95)),
   );
   const axis = axisFor(largest);
   const capY = box.y + box.h - (workingSetCap / axis.max) * box.h;
   return document(
-    512,
+    528,
     "Active memories over three years",
-    "What recall has to search each day, with sleeping repos left out.",
+    `What recall searches each day, sleeping repos left out. V2 levels off by forgetting; no run of it reached the bound.`,
     [
       ...legend(
         MARGIN,
@@ -232,9 +248,9 @@ export const activeMemoryChart = (data: Results) => {
         })),
       ),
       ...gridlines(box, axis, integer),
-      ...lineChart(box, axis, days, series, { format: integer, dots: false }),
+      ...lineChart(box, axis, days, series, { format: integer, dots: false, names: true }),
       line(box.x, capY, box.x + box.w, capY, "ref"),
-      text(box.x + 8, capY - 8, `Working-set bound: ${workingSetCap}`, "strong"),
+      text(box.x + 8, capY - 8, `Working-set bound: ${workingSetCap}`, "strong halo"),
       ...dayAxis(box, [0, 90, 180, 365, 730, 1_095], days, "Day"),
       `<text transform="translate(${MARGIN - 6} ${box.y + box.h / 2}) rotate(-90)" class="mid">Active memories</text>`,
     ],
@@ -297,13 +313,13 @@ export const ablationChart = (data: Results) => {
               line(low, middle, high, middle, "whisker"),
               line(low, middle - 4, low, middle + 4, "whisker"),
               line(high, middle - 4, high, middle + 4, "whisker"),
-              text(high + 7, middle + 4, mean.toFixed(3), "strong num"),
+              text(high + 7, middle + 4, mean.toFixed(3), "strong num halo"),
             ].join("");
           }),
         ];
       }),
     ],
-    `Bars are means, whiskers 95% confidence intervals; ${seedNote(data)}. Variants share each seed's workload, so paired differences in results.json are tighter.`,
+    `Bars are means, whiskers 95% confidence intervals; ${seedNote(data)}.`,
   );
 };
 
@@ -311,8 +327,8 @@ export const truthClockChart = (data: Results) => {
   const { checkpoints, days } = data.config;
   const top = 128;
   const height = 270;
-  const panelWidth = 162;
-  const labelRoom = 146;
+  const panelWidth = 196;
+  const labelRoom = 105;
   const summaries = (
     pick: (point: Results["results"]["aggregate"]["full"][number]) => Summary | null,
   ) =>
@@ -337,9 +353,9 @@ export const truthClockChart = (data: Results) => {
     },
   ];
   return document(
-    top + height + 74,
+    top + height + 88,
     "Used is not true",
-    "Recalling a memory shows it is useful, not that it still holds. Truth decay keeps the two apart.",
+    "With truth decay, an outdated fact fades even while it is still recalled. The effect on the answers is small.",
     [
       ...legend(
         MARGIN,
@@ -364,6 +380,7 @@ export const truthClockChart = (data: Results) => {
           ...lineChart(box, axis, days, series, {
             format: (value) => value.toFixed(3),
             dots: true,
+            names: false,
           }),
           // 90 and 180 share the space of one label at this width.
           ...dayAxis(
@@ -423,7 +440,7 @@ export const latencyChart = (latency: Latency) => {
     "The same three simulated years through both engines, on disk with a write-ahead log.",
     [
       ...legend(MARGIN, 88, [
-        { tone: "s2", name: "V1" },
+        { tone: "s3", name: "V1" },
         { tone: "s1", name: "GrowthRing V2" },
       ]),
       ...panels.flatMap(({ title, unit, format, groups }, index) => {
@@ -447,13 +464,13 @@ export const latencyChart = (latency: Latency) => {
             const middle = box.x + slot * (order + 0.5);
             const base = box.y + box.h;
             const drawn = [
-              { value: group.v1, x: middle - bar - separation / 2, tone: "s2" },
+              { value: group.v1, x: middle - bar - separation / 2, tone: "s3" },
               { value: group.v2, x: middle + separation / 2, tone: "s1" },
             ].map(({ value, x, tone }) => {
               const tall = (value / axis.max) * box.h;
               return (
                 column(x, base, bar, tall, `fill ${tone}`) +
-                text(x + bar / 2, base - tall - 6, format(value), "strong num mid")
+                text(x + bar / 2, base - tall - 6, format(value), "strong num mid halo")
               );
             });
             return drawn.join("") + text(middle, base + 18, group.name, "mid");
@@ -461,7 +478,7 @@ export const latencyChart = (latency: Latency) => {
         ];
       }),
     ],
-    `One seed, wall clock, no embeddings. ${integer(v2.recallMs.samples)} recalls per engine and year on ${latency.v1.length} yearly snapshots.`,
+    `One seed, wall clock, no embeddings. ${integer(v2.recallMs.samples)} recalls per engine and year.`,
   );
 };
 
