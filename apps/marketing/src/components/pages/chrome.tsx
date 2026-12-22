@@ -74,7 +74,16 @@ const taskFor = (start: string, server: string) =>
   bench.rows.find((r) => r.task.startsWith(start) && r.server === server)!;
 
 /** A new film under an old name needs a new `version`, or browsers keep showing the old one. */
-const demos = [
+const demos: {
+  file: string;
+  version: string;
+  model: string;
+  heading: string;
+  body: string;
+  /** Small print under the body: limits and credits. */
+  note?: string;
+  facts: [value: string, what: string][];
+}[] = [
   {
     file: "sheets",
     version: "1.2.3",
@@ -92,7 +101,8 @@ const demos = [
     version: "2",
     model: "Claude Sonnet 5.6",
     heading: "A CPU, rebuilt from its silicon",
-    body: "Five Claude Sonnet 5.6 agents work out how the 6502, the CPU of the Apple II, is built from the 3,510 transistors of the real chip, and rebuild it in a logic simulator that is one large canvas. The rebuilt CPU then runs a program. On random test programs it matches a simulation of the chip in every cycle. Interrupts and undocumented instructions are left out. The agents built the CPU in 2 hours; from the request to the published demo it took 2 hours and 24 minutes. Reworking, testing and publishing the browser tool itself took about 15 and a half hours. Transistor data: Greg James and the Visual 6502 project.",
+    body: "Five Claude Sonnet 5.6 agents work out how the 6502, the CPU of the Apple II, is built from the 3,510 transistors of the real chip, and rebuild it in a logic simulator that is one large canvas. The rebuilt CPU then runs a program. On random test programs it matches a simulation of the chip in every cycle. The agents built the CPU in 2 hours; from the request to the published demo it took 2 hours and 24 minutes. Reworking, testing and publishing the browser tool itself took about 15 and a half hours.",
+    note: "Interrupts and undocumented instructions are left out. Transistor data: Greg James and the Visual 6502 project.",
     facts: [
       ["10,180", "steps, in 1,472 tool calls"],
       ["2 hours", "from silicon to a running program"],
@@ -412,6 +422,9 @@ function Demos() {
                   {demo.heading}
                 </h3>
                 <p className="body-lg mt-4 text-muted">{demo.body}</p>
+                {demo.note && (
+                  <p className="mt-4 text-[14px] leading-relaxed text-muted">{demo.note}</p>
+                )}
               </div>
               <dl className="flex gap-8 sm:gap-12">
                 {demo.facts.map(([value, what]) => (
