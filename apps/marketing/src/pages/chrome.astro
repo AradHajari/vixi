@@ -166,7 +166,7 @@ const proofs = [
   "A popup from the agent's tab is found, and the user's tab stays in front.",
   "The user's own tabs never get a script.",
   "Stop ends a batch between two steps, even one told to go on after errors.",
-  "A screenshot never makes the page draw at another size, checked frame by frame.",
+  "A screenshot neither makes the page draw at another size nor makes it flicker, checked frame by frame.",
   "A quick circle still comes out round.",
   "A program squatting on the port gets neither the token nor control.",
 ];
@@ -292,7 +292,7 @@ const jsonLd = [
         {demos.map((demo) => (
           <figure>
             <DemoVideo
-              src={`/vixi-chrome/${demo.file}.mp4?v=1.2.2`}
+              src={`/vixi-chrome/${demo.file}.mp4?v=1.2.3`}
               poster={`/vixi-chrome/${demo.file}.jpg`}
               label={`${demo.heading}, done by ${demo.model}`}
             />
@@ -591,7 +591,7 @@ Input.dispatchMouseEvent
       <h2 id="tests">How we know it works</h2>
       <div class="prose">
         <p>
-          362 unit tests cover the logic. 13 end-to-end tests run the built extension in a real
+          365 unit tests cover the logic. 15 end-to-end tests run the built extension in a real
           Chromium, paired with the real server, on every push. They check what only a browser can show:
         </p>
       </div>
