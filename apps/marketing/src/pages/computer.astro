@@ -1,4 +1,5 @@
 ---
+import DemoVideo from "../components/DemoVideo.astro";
 import Layout from "../layouts/Layout.astro";
 import { absoluteUrl, breadcrumbJsonLd } from "../lib/seo";
 import { VIXI_COMPUTER_REPOSITORY_URL } from "../lib/site";
@@ -162,16 +163,10 @@ const jsonLd = [
       {
         demos.map((demo) => (
           <figure>
-            <video
-              controls
-              muted
-              playsinline
-              preload="none"
-              width="1440"
-              height="900"
-              poster={`/vixi-computer/${demo.file}.jpg`}
+            <DemoVideo
               src={`/vixi-computer/${demo.file}.mp4`}
-              aria-label={demo.heading}
+              poster={`/vixi-computer/${demo.file}.jpg`}
+              label={demo.heading}
             />
             <figcaption>
               <h2>{demo.heading}</h2>

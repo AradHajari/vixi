@@ -1,75 +1,174 @@
 ---
+import DemoVideo from "../components/DemoVideo.astro";
 import Layout from "../layouts/Layout.astro";
+import bench from "../data/vixi-chrome-bench.json";
 import { absoluteUrl, breadcrumbJsonLd } from "../lib/seo";
-import { VIXI_CHROME_REPOSITORY_URL } from "../lib/site";
+import { VIXI_CHROME_REPOSITORY_URL as repo } from "../lib/site";
 
-const title = "Vixi for Chrome | Let coding agents use your real browser";
+const title = "Vixi for Chrome | Browser control built for language models";
 const description =
-  "An open-source Chrome extension and MCP server that lets Claude Code, Codex, Cursor and other agents work in your signed-in Chrome, in background tabs.";
+  "How an open-source Chrome extension and MCP server lets coding agents work in your signed-in browser with fewer calls and fewer tokens: the architecture, the measurements and the code.";
+
+const source = (path: string) => `${repo}/blob/main/${path}`;
+const number = (n: number) => n.toLocaleString("en-US");
+const seconds = (ms: number) => (ms / 1000).toFixed(1);
+
+const VIXI = "vixi-chrome";
+const PLAYWRIGHT = "@playwright/mcp@0.0.88";
+const DEVTOOLS = "chrome-devtools-mcp@1.17.0";
+const servers = [VIXI, PLAYWRIGHT, DEVTOOLS] as const;
+const names = { [VIXI]: "Vixi for Chrome", [PLAYWRIGHT]: "Playwright MCP", [DEVTOOLS]: "Chrome DevTools MCP" };
+
+const total = (server: string) => bench.totals.find((t) => t.server === server)!;
+const taskCount = bench.rows.length / servers.length;
+const pageTokens = (server: string) =>
+  bench.pages
+    .filter((p) => p.tool === server)
+    .reduce((sum, p) => sum + (p.fullTokens ?? p.tokens), 0);
+
+const summary = [
+  { label: `Tasks finished, of ${taskCount}`, value: (s: string) => total(s).tasksDone, show: number, more: true },
+  { label: "Calls the model has to make", value: (s: string) => total(s).calls, show: number },
+  { label: "Time spent in the tools", value: (s: string) => total(s).ms, show: (n: number) => `${seconds(n)} s` },
+  { label: "Tokens in those calls and their results", value: (s: string) => total(s).tokens, show: number },
+  { label: "Tokens the model reads along the way", value: (s: string) => total(s).contextRead, show: number },
+  { label: "Tokens to read five public pages in full", value: pageTokens, show: number },
+].map((row) => {
+  const values = servers.map(row.value);
+  const best = row.more ? Math.max(...values) : Math.min(...values);
+  return { label: row.label, cells: values.map((v) => ({ text: row.show(v), best: v === best })) };
+});
+
+const tasks = [...new Set(bench.rows.map((r) => r.task))].map((task) => ({
+  task,
+  cells: servers.map((s) => bench.rows.find((r) => r.task === task && r.server === s)!),
+}));
+const taskFor = (start: string, server: string) =>
+  bench.rows.find((r) => r.task.startsWith(start) && r.server === server)!;
 
 const demos = [
   {
     file: "sheets",
+    model: "Gemini Helium",
     heading: "Five cities, one spreadsheet",
-    body: "The agent reads population and area from five Wikipedia tabs, types them into Google Sheets, adds density formulas and totals, formats and sorts the table, inserts a titled chart, moves it beside the table, and reads the formulas back to check them. The grid of a sheet is one canvas with no elements in it, so there it works from pictures and coordinates.",
-    note: "1 minute 37 seconds, at its original speed. The waits before the first and the last steps are cut.",
+    body: "Gemini Helium reads population and area from five Wikipedia tabs, fills in a Google Sheet, adds formulas, sorts and formats it, and makes a chart. The grid is one canvas with no elements in it, so there the model works from screenshots and coordinates.",
+    facts: [["35", "tool calls"], ["119", "steps, in 16 batches"], ["5", "pages open at once"]],
   },
   {
     file: "starry-night",
-    heading: "The Starry Night, painted by mouse",
-    body: "The agent looks at Van Gogh's painting, then paints it in a browser copy of MS Paint: colours from the palette, the fill bucket, and 1,031 brush strokes, checking its work with screenshots. Every stroke is real mouse input sent through Chrome's debugger protocol.",
-    note: "8 minutes 20 seconds, at its original speed. The wait before the painting starts is cut; the pauses in between are the model thinking.",
+    model: "Gemini Helium",
+    heading: "The Starry Night, by mouse",
+    body: "Gemini Helium looks at Van Gogh's painting and paints it in a browser copy of MS Paint. It wrote small programs that work out the brush strokes, sent them in nine batches, and looked at the canvas after each one.",
+    facts: [["1,031", "strokes"], ["9", "batches"], ["12", "screenshots taken"]],
   },
 ];
 
-const clickSteps = [
-  ["The agent asks", "It calls chrome_act with a click on e12, a handle it got from reading the page. This is a plain MCP call, so any MCP client can make it."],
-  ["The server checks", "A small local program checks the arguments against the tool's schema, picks this agent's own tab, and passes the call to the extension. Nothing leaves your computer."],
-  ["The page is measured", "A script inside the page looks up e12, scrolls it into view, and asks the page what is on top at that point. If a cookie banner is in the way, the call fails and names it, instead of clicking the banner."],
-  ["Chrome clicks", "The extension sends a mouse event through the Chrome DevTools Protocol. The page receives trusted input, as from your own mouse, even though the tab is in the background."],
-  ["The agent hears back", "Vixi waits for the page to settle and returns a short result: what was clicked, whether the address changed, whether a new tab opened, and whether you used the tab meanwhile. Secrets are removed first."],
+const layers = [
+  {
+    name: "Your agents",
+    file: "Claude Code, Codex, Gemini CLI, Cursor, any MCP client",
+    does: "Each one starts its own copy of the server, as MCP clients do.",
+    why: "Nothing here is specific to a model or a vendor. The tools are plain JSON schemas over standard MCP.",
+    link: "MCP: JSON-RPC over stdin and stdout",
+  },
+  {
+    name: "cli.mjs, one per session",
+    file: "src/mcp/mcp.ts, upload.ts",
+    does: "Speaks MCP, checks every argument against the tool's schema, and reads the files the agent wants to upload.",
+    why: "It runs with that agent's folder and permissions, so it is the only part that opens files. It ends with the session, so it must not own anything others need.",
+    link: "HTTP on 127.0.0.1, with a secret from a file only you can read",
+  },
+  {
+    name: "The daemon, one per computer",
+    file: "src/mcp/server.ts, bridge.ts, tools.ts",
+    does: "Owns the port and the connection to Chrome. Remembers the current tab of each session.",
+    why: "Sessions come and go, and the browser should not go offline with them. Two agents share one Chrome and never each other's tab.",
+    link: "WebSocket on 127.0.0.1: the daemon proves who it is before the extension says anything",
+  },
+  {
+    name: "The extension's service worker",
+    file: "src/background/workspace.ts, tools/",
+    does: "Decides whose a tab is, whether Vixi may act on it, how input is sent, and what is hidden from the result.",
+    why: "Every rule sits in one place that a page cannot reach. Chrome stops this worker after about 30 idle seconds, so its state is saved and read back.",
+    link: "chrome.debugger for input and screenshots, chrome.scripting for the page",
+  },
+  {
+    name: "The tab",
+    file: "src/page/agent.js, overlay.ts",
+    does: "A script writes the outline, finds elements and measures them. Another draws the border, the cursor and the Stop button.",
+    why: "Only the page knows what is on top of what. The overlay lives in a closed shadow root, so page styles cannot touch it and page reads do not see it.",
+  },
+];
+
+const sample = bench.sample as Record<string, { tokens: number; text: string }>;
+/** The outline alone, without the lines around it that say which page it is, moved to the left edge. */
+const outline = (server: string) => {
+  const text = sample[server]!.text.replace(/http:\/\/localhost:\d+/g, "https://example.com");
+  const body =
+    server === PLAYWRIGHT
+      ? text.slice(text.indexOf("```yaml") + 8, text.lastIndexOf("```"))
+      : server === DEVTOOLS
+        ? text.replace(/^## Latest page snapshot\n/, "")
+        : text.slice(text.indexOf("\n\n") + 2);
+  const lines = body.split("\n").filter((line) => line.trim());
+  const indent = Math.min(...lines.map((line) => line.search(/\S/)));
+  return lines.map((line) => line.slice(indent)).join("\n");
+};
+
+const tokenChoices = [
+  ["Results say what changed.", "A click returns one line: what was hit, whether the address changed, which tab opened. The page is sent again only when the agent asks for it."],
+  ["Reads can be narrow.", "find returns the matching lines, with the rest of the table row. A handle for a named part of the page reads just that part."],
+  ["Handles outlive changes.", "e12 is a weak reference to the element itself, not a selector or a number from the last snapshot. When the page around it changes, the agent does not have to read it all again to go on."],
+  ["Batches remove whole requests.", "A form is one request and not ten. That saves the most, because each request sends everything before it again."],
+  [`The tool list is ${number(total(VIXI).toolList)} tokens.`, `It is part of every request. Playwright MCP's is ${number(total(PLAYWRIGHT).toolList)} and Chrome DevTools MCP's ${number(total(DEVTOOLS).toolList)}, which also buys performance tools that Vixi does not have.`],
 ] as const;
 
-const technology = [
-  {
-    heading: "Pages become a short outline",
-    body: "Agents pay for every token they read, and raw HTML is mostly noise. A script walks the page, including shadow DOM and iframes from other sites, and writes one line for each control with its role, name, state and a handle such as e12. The handle is a weak reference to the element itself, not a selector, so it keeps working when the page around it changes and never comes to mean another button.",
-  },
-  {
-    heading: "Hidden tabs that stay awake",
-    body: "Chrome stops animation frames and slows timers in hidden tabs, which breaks most automation. The DevTools Protocol can make a page behave as though it had the focus. The agent's tab keeps drawing, typing and taking screenshots in the background, and yours stays in front.",
-  },
-  {
-    heading: "Whose tab is it?",
-    body: "When an agent clicks a link that opens a new tab, Chrome selects that tab and reports that yours opened it. Vixi matches each new tab with the window-open event from the agent's page, takes only the ones it caused, and puts you back where you were. A tab you open at the same moment stays yours.",
-  },
-  {
-    heading: "Batches that wait only when needed",
-    body: "A model takes seconds between calls, so up to 50 steps can go in one. Between steps Vixi waits 50 milliseconds instead of a third of a second, and a step whose target is not there yet, such as an item in a menu that is still opening, tries again for up to two seconds.",
-  },
-  {
-    heading: "Several agents, one browser",
-    body: "Agents start and stop, but the browser should stay connected. The first session starts a background service that owns the connection, and later ones share it. Each session has its own current tab, so two agents can work side by side.",
-  },
-  {
-    heading: "You can take over",
-    body: "The tab in use shows a red border, a cursor that says what it is doing, and a bar with Take over and Stop. Stop ends the running call at once, even in the middle of a batch. If you click or type in the page yourself, the agent is told with its next result.",
-  },
+const form = "Fill in";
+const lanes = servers.map((s) => ({ name: names[s], calls: taskFor(form, s).calls, ms: taskFor(form, s).ms }));
+const mostCalls = Math.max(...lanes.map((l) => l.calls));
+const covered = servers.map((s) => ({ name: names[s], ms: taskFor("Click a button under", s).ms }));
+
+const waits = [
+  ["A click on its own", "350 ms", "The agent reads the result next, so the page gets time to react."],
+  ["A click between two steps of a batch", "50 ms", "Nobody reads the page yet. It is enough to see a navigation begin."],
+  ["A step whose target is not there yet", "up to 2 s", "A menu may still be opening. The step tries again and goes on the moment it can."],
+  ["A target that something covers", "none, on its own", "The call fails at once and names what is in the way."],
+] as const;
+
+// A circle of radius 80, as the page sees it: the points that keep straight lines within 1 px, and what is left when
+// Chrome merges the moves in between.
+const ring = (n: number, cx: number) =>
+  Array.from({ length: n }, (_, i) => {
+    const a = (i / n) * 2 * Math.PI - Math.PI / 2;
+    return [cx + 80 * Math.cos(a), 100 + 80 * Math.sin(a)].map((v) => v.toFixed(1));
+  });
+const circles = [
+  { label: "No waiting: moves are merged", points: ring(8, 100) },
+  { label: "Vixi: waits for the points that matter", points: ring(20, 100) },
 ];
 
-const reads = [
-  { name: "Vixi for Chrome, full text", tokens: 53891 },
-  { name: "Chrome DevTools MCP 1.17.0", tokens: 106633 },
-  { name: "Playwright MCP 0.0.88", tokens: 124801 },
-];
-const mostTokens = Math.max(...reads.map((read) => read.tokens));
+const handshake = [
+  { from: "ext", text: "Connects with a random nonce. No token yet." },
+  { from: "daemon", text: "Signs the nonce and its own port number (ECDSA P-256)." },
+  { from: "ext", text: "Checks it against the key saved when you paired. Only then sends its token." },
+  { from: "daemon", text: "Checks the token. Calls can start." },
+] as const;
 
-const protects = [
-  ["A fake server gets nothing.", "The server signs a fresh challenge, bound to its own port, with a key the extension saved when you paired. The extension sends its token only after that check passes."],
-  ["Websites cannot reach it.", "The service listens only on your computer and refuses requests that come from web pages. Pairing always needs your click."],
-  ["Secrets are masked.", "Passwords, card numbers and one-time codes are hidden from the agent, and tokens are stripped from addresses, headers and logs."],
-  ["Files stay put.", "Uploads can come only from folders you allow, never from hidden files such as SSH keys."],
-  ["Sign-ins stay yours.", "For passwords, two-factor codes, CAPTCHAs and payments, the agent hands the tab to you and waits."],
+const threats = [
+  ["A program takes the port while the daemon is off", "It cannot sign the challenge, so it never gets the token. The port number is signed too: it cannot pass the challenge on to the real daemon."],
+  ["A website tries to reach the daemon", "It listens on loopback only, refuses other host names and web origins, and sends no CORS headers. Pairing needs a click in the extension."],
+  ["The tab moves to a forbidden address between the check and the click", "The address is checked before, after, and once more inside the page by the script that does the work."],
+  ["A page asks the model to upload an SSH key", "Files come only from allowed folders, after links are resolved, and never from names that start with a dot."],
+  ["A result holds a password or a token", "One function sees every result on its way out and masks secrets, whichever tool made it. A script the agent writes itself is the exception, and can be turned off."],
+] as const;
+
+const proofs = [
+  "A popup from the agent's tab is found, and the user's tab stays in front.",
+  "The user's own tabs never get a script.",
+  "Stop ends a batch between two steps, even one told to go on after errors.",
+  "A screenshot never makes the page draw at another size, checked frame by frame.",
+  "A quick circle still comes out round.",
+  "A program squatting on the port gets neither the token nor control.",
 ];
 
 const jsonLd = [
@@ -78,7 +177,7 @@ const jsonLd = [
     name: "Vixi for Chrome",
     description,
     url: absoluteUrl("/chrome"),
-    downloadUrl: VIXI_CHROME_REPOSITORY_URL,
+    downloadUrl: repo,
     applicationCategory: "DeveloperApplication",
     operatingSystem: "macOS, Windows, Linux",
     license: "https://opensource.org/license/apache-2-0",
@@ -94,109 +193,436 @@ const jsonLd = [
 
 <Layout title={title} description={description} jsonLd={jsonLd}>
   <div class="container chrome-page">
-    <header class="hero">
-      <h1 class="display">Your agent, in your real Chrome</h1>
+    <header>
+      <h1 class="display">Browser control built for language models</h1>
       <p class="lede">
-        Vixi for Chrome is an open-source extension and MCP server. Claude Code, Codex, Cursor and
-        other agents can use the sites you are already signed in to, in background tabs, while you
-        keep working in yours.
+        Vixi for Chrome lets coding agents work in your own signed-in Chrome, in tabs you are not
+        looking at. It is an open-source extension and MCP server, so it works with Claude Code,
+        Codex, Gemini CLI, Cursor and any other MCP client.
+      </p>
+      <p class="lede">
+        A model pays for a browser tool twice: in tokens for everything it reads, and in seconds for
+        every call it makes. This page shows how Vixi keeps both low, what we measured, and the parts
+        that were hard to get right.
       </p>
       <div class="actions">
-        <a class="btn btn-primary btn-lg" href={VIXI_CHROME_REPOSITORY_URL} target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        <a class="btn btn-primary btn-lg" href={repo} target="_blank" rel="noopener noreferrer">Read the code</a>
         <a class="btn btn-ghost btn-lg" href="#install">Install it</a>
       </div>
     </header>
 
-    <section aria-label="Demos" class="demos">
-      {demos.map((demo) => (
-        <figure>
-          <video
-            controls
-            muted
-            playsinline
-            preload="none"
-            width="1440"
-            height="900"
-            poster={`/vixi-chrome/${demo.file}.jpg`}
-            src={`/vixi-chrome/${demo.file}.mp4`}
-            aria-label={demo.heading}
-          />
-          <figcaption>
-            <h2>{demo.heading}</h2>
-            <p>{demo.body}</p>
-            <p class="note">{demo.note}</p>
-          </figcaption>
-        </figure>
-      ))}
-    </section>
-
-    <section aria-labelledby="how">
-      <h2 id="how">What happens when the agent clicks</h2>
+    <section aria-labelledby="results">
+      <h2 id="results">The same eight tasks, three tools</h2>
       <p class="intro">
-        There are three parts: a local MCP server, the Chrome extension, and a script that reads the
-        page. One click passes through all of them.
+        Forms, late menus, frames from other sites, drags, new tabs, covered buttons. All three tools
+        finish them. The difference is what it costs.
       </p>
-      <ol class="steps">
-        {clickSteps.map(([name, body]) => (
-          <li>
-            <h3>{name}</h3>
-            <p>{body}</p>
-          </li>
-        ))}
-      </ol>
+      <div class="scroll">
+        <table class="results">
+          <thead>
+            <tr>
+              <td></td>
+              {servers.map((s) => <th scope="col">{names[s]}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {summary.map((row) => (
+              <tr>
+                <th scope="row">{row.label}</th>
+                {row.cells.map((cell) => <td class:list={{ best: cell.best }}>{cell.text}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <details>
+        <summary>Every task, including the ones Vixi does not win</summary>
+        <div class="scroll">
+          <table class="tasks">
+            <thead>
+              <tr>
+                <td></td>
+                {servers.map((s) => <th scope="colgroup" colspan="3">{names[s]}</th>)}
+              </tr>
+              <tr>
+                <th scope="col">Task</th>
+                {servers.map(() => (
+                  <>
+                    <th scope="col">Calls</th>
+                    <th scope="col">Tokens</th>
+                    <th scope="col">Seconds</th>
+                  </>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {tasks.map(({ task, cells }) => (
+                <tr>
+                  <th scope="row">{task}</th>
+                  {cells.map((c) => (
+                    <>
+                      <td class:list={{ best: c.calls === Math.min(...cells.map((x) => x.calls)) }}>{c.calls}</td>
+                      <td class:list={{ best: c.tokens === Math.min(...cells.map((x) => x.tokens)) }}>{number(c.tokens)}</td>
+                      <td class:list={{ best: c.ms === Math.min(...cells.map((x) => x.ms)) }}>{seconds(c.ms)}</td>
+                    </>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <p class="note">
+        Playwright MCP 0.0.88 and Chrome DevTools MCP 1.17.0, each in its own fresh headless Chromium
+        on one Apple Silicon Mac, median of {bench.rows[0]!.runs} runs. No model takes part, so this
+        measures the tools and not a model's luck. Each tool uses the shortest route we found for it,
+        with its own form filling, search and scripts. The tasks are ours, so check them:{" "}
+        <a href={source("bench/tasks.bench.ts")}>the script</a> and{" "}
+        <a href={source("docs/COMPARISON.md")}>the method and its limits</a>. Tokens are counted with
+        the public o200k tokenizer.
+      </p>
     </section>
 
-    <section aria-labelledby="technology">
-      <h2 id="technology">The technology underneath</h2>
-      <div class="topics">
-        {technology.map((topic) => (
-          <div>
-            <h3>{topic.heading}</h3>
-            <p>{topic.body}</p>
-          </div>
+    <section aria-labelledby="demos">
+      <h2 id="demos">Gemini Helium at work</h2>
+      <p class="intro">
+        Both recordings are Gemini Helium using Vixi for Chrome on its own, from one written request each.
+      </p>
+      <div class="demos">
+        {demos.map((demo) => (
+          <figure>
+            <DemoVideo
+              src={`/vixi-chrome/${demo.file}.mp4?v=1.2.2`}
+              poster={`/vixi-chrome/${demo.file}.jpg`}
+              label={`${demo.heading}, done by ${demo.model}`}
+            />
+            <figcaption>
+              <div>
+                <h3>{demo.heading}</h3>
+                <p>{demo.body}</p>
+              </div>
+              <dl>
+                {demo.facts.map(([value, what]) => (
+                  <div>
+                    <dt>{what}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </figcaption>
+          </figure>
         ))}
       </div>
     </section>
 
-    <section aria-labelledby="tokens">
-      <h2 id="tokens">About half the tokens to read the same pages</h2>
+    <section aria-labelledby="architecture">
+      <h2 id="architecture">The architecture: five layers, each with one job</h2>
       <p class="intro">
-        Tokens to read five public pages (Wikipedia, Hacker News, GitHub, MDN and BBC News), each
-        tool in its own fresh browser.
+        A call goes down through all of them and its answer comes back up. The lines between them are
+        borders: each layer checks what crosses from the one above.
       </p>
-      <dl class="bars">
-        {reads.map((read, index) => (
-          <div class:list={{ lead: index === 0 }}>
-            <dt>{read.name}</dt>
-            <dd>
-              <span class="bar" style={`width:${(read.tokens / mostTokens) * 100}%`} />
-              <span class="value">{read.tokens.toLocaleString("en-US")}</span>
-            </dd>
+      <ol class="layers">
+        {layers.map((layer) => (
+          <li>
+            <div class="layer">
+              <div>
+                <h3>{layer.name}</h3>
+                <p class="file">{layer.file}</p>
+              </div>
+              <p>{layer.does}</p>
+              <p><strong>Why it is separate.</strong> {layer.why}</p>
+            </div>
+            {layer.link && <p class="link">{layer.link}</p>}
+          </li>
+        ))}
+      </ol>
+      <p class="note">
+        The extension has no runtime dependencies, and the server has one, <code>ws</code>. Follow one
+        click through the source in <a href={source("docs/ARCHITECTURE.md")}>the architecture guide</a>.
+      </p>
+    </section>
+
+    <section aria-labelledby="tokens">
+      <h2 id="tokens">Why it takes fewer tokens</h2>
+      <div class="prose">
+        <p>
+          A model remembers nothing between requests. Its client sends the whole conversation again
+          each time: the list of tools, every call and every result. So a page read early in a task is
+          read again with every request after it. Caching makes the repeats cheaper, but they still
+          fill the context window.
+        </p>
+        <pre class="formula" tabindex="0"><code>tokens read = tool list × (calls + 1) + Σ size of result i × requests after it</code></pre>
+        <p>
+          Two things make that number small: small results, and few requests. Small results start with
+          how a page is written down. This is one sign-up form, exactly as each tool hands it to the
+          model:
+        </p>
+      </div>
+      <div class="outlines">
+        {servers.map((s) => (
+          <figure class:list={{ lead: s === VIXI }}>
+            <figcaption>
+              <span>{names[s]}</span>
+              <span class="count">{number(sample[s]!.tokens)} tokens</span>
+            </figcaption>
+            <pre tabindex="0"><code>{outline(s)}</code></pre>
+          </figure>
+        ))}
+      </div>
+      <div class="prose">
+        <p>
+          The others write down the accessibility tree, with its paragraphs, wrappers and repeated
+          labels. Vixi writes one line for each thing the agent can use, with its name, its state and a
+          handle. The structure of the page is still there when the agent asks for the full text, which
+          took {number(pageTokens(VIXI))} tokens for five public pages, against {number(pageTokens(DEVTOOLS))}{" "}
+          and {number(pageTokens(PLAYWRIGHT))}.
+        </p>
+      </div>
+      <ul class="choices">
+        {tokenChoices.map(([lead, rest]) => (
+          <li><strong>{lead}</strong> {rest}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="time">
+      <h2 id="time">Why it takes less time</h2>
+      <div class="prose">
+        <p>
+          A click takes milliseconds. The model needs seconds to decide on the next one. So the time a
+          task takes is mostly the number of times the model has to be asked. This is the sign-up form
+          again: read it, fill in seven fields, send it, read the answer.
+        </p>
+      </div>
+      <div class="lanes" role="img" aria-label={lanes.map((l) => `${l.name}: ${l.calls} calls`).join(", ")}>
+        {lanes.map((lane, i) => (
+          <div class:list={["lane", { lead: i === 0 }]}>
+            <span class="who">{lane.name}</span>
+            <span class="track" style={`grid-template-columns: repeat(${mostCalls}, 1fr)`}>
+              {Array.from({ length: lane.calls }, () => <span class="turn"><i /><b /></span>)}
+            </span>
+            <span class="sum">{lane.calls} calls</span>
+          </div>
+        ))}
+        <p class="key"><span><i /> the model decides</span><span><b /> the tool acts</span></p>
+      </div>
+      <div class="prose">
+        <p>
+          A batch only pays off if its steps do not wait for nothing. A fixed pause after each click is
+          simple and slow, and no pause breaks every menu that takes a moment to open. So how long Vixi
+          waits depends on what comes next:
+        </p>
+      </div>
+      <dl class="waits">
+        {waits.map(([what, long, why]) => (
+          <div>
+            <dt>{what}</dt>
+            <dd class="long">{long}</dd>
+            <dd>{why}</dd>
           </div>
         ))}
       </dl>
-      <p class="note">
-        This is the full text of each page. By default Vixi returns only what can be acted on, which is
-        smaller still. Playwright also drives other browsers, and Chrome DevTools MCP does performance
-        traces that Vixi does not.{" "}
-        <a href={`${VIXI_CHROME_REPOSITORY_URL}/blob/main/docs/COMPARISON.md`}>Full results, method and scripts</a>.
-      </p>
+      <div class="prose">
+        <p>
+          The last row matters more than it looks. Before it clicks, Vixi asks the page what is on top
+          at that point. If a cookie banner is there, the agent hears so at once and can close it. That
+          task took {seconds(covered[0]!.ms)} seconds with Vixi, {seconds(covered[1]!.ms)} with
+          Playwright MCP and {seconds(covered[2]!.ms)} with Chrome DevTools MCP, which wait about five
+          seconds for the button to come free.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="hard">
+      <h2 id="hard">The parts that were hard</h2>
+
+      <article>
+        <div>
+          <h3>Chrome blames the wrong tab</h3>
+          <p>
+            The agent clicks a link that opens a new tab. Chrome selects that tab, so you are suddenly
+            looking at something else, and it reports that <em>your</em> tab opened it. Trust that, and
+            the agent loses its tab. Take any tab that appears after a click, and the agent takes one
+            you just opened yourself.
+          </p>
+          <p>
+            Vixi matches two event streams. Each window-open event from the agent's page is good for one
+            new tab, and only if the address fits. The two can arrive in either order. A tab you open has
+            no such event and stays yours, and the tab you were on comes back to the front.
+          </p>
+          <p class="more"><a href={source("src/background/workspace.ts")}>watchPopups in workspace.ts</a></p>
+        </div>
+        <pre tabindex="0"><code><span class="dim">DevTools, from the agent's tab</span>
+Page.windowOpen    url: /invoice
+
+<span class="dim">Extension API, a moment before or after</span>
+tabs.onCreated     openerTabId: <em>your tab</em>
+                   url: ""
+                   active: true
+tabs.onActivated   the new tab</code></pre>
+      </article>
+
+      <article>
+        <div>
+          <h3>A quick circle became an octagon</h3>
+          <p>
+            Chrome gives a page one mouse move per frame and merges the rest. Wait for every move to be
+            answered, and a stroke meant to take 150 ms takes three seconds. Wait for none, and a quick
+            circle loses most of its points.
+          </p>
+          <p>
+            So Vixi sends each move when it is due and waits only for the ones that hold the shape: the
+            fewest points between which straight lines stay within one pixel of the path. That is the
+            Douglas-Peucker algorithm from map drawing. A straight line needs two, so it is fast. A tight
+            spiral needs many, so it is a little slower, and round.
+          </p>
+          <p class="more"><a href={source("src/background/tools/extra.ts")}>chrome_draw in extra.ts</a></p>
+        </div>
+        <div class="circles">
+          {circles.map((c, i) => (
+            <figure class:list={{ lead: i === 1 }}>
+              <svg viewBox="0 0 200 200" role="img" aria-label={c.label}>
+                <circle cx="100" cy="100" r="80" />
+                <polygon points={c.points.map((p) => p.join()).join(" ")} />
+                {c.points.map(([x, y]) => <circle class="dot" cx={x} cy={y} r="3" />)}
+              </svg>
+              <figcaption>{c.label}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </article>
+
+      <article>
+        <div>
+          <h3>Hidden tabs stop drawing</h3>
+          <p>
+            Chrome pauses animation frames, slows timers and may never finish a screenshot in a tab
+            nobody sees. Vixi attaches Chrome's own debugger and has the page behave as though it were in
+            front. Your tab stays selected, and the page gets trusted input, the same as from a real
+            mouse. Events made by a script are not trusted, and many sites ignore them.
+          </p>
+          <p>
+            The debugger has a price. Chrome shows a bar in every window while it is attached, and every
+            page is resized when the bar comes or goes. So Vixi attaches once, stays attached while the
+            model thinks, and lets go when the work has been quiet for a while, or at once when you press
+            Stop.
+          </p>
+          <p class="more"><a href={source("src/background/tools/cdp.ts")}>The debugger's life in cdp.ts</a></p>
+        </div>
+        <pre tabindex="0"><code><span class="dim">// The tab stays in the background. The page
+// draws and takes focus as if it did not.</span>
+Emulation.setFocusEmulationEnabled
+  enabled: true
+
+<span class="dim">// Arrives in the page with isTrusted: true</span>
+Input.dispatchMouseEvent
+  type: "mousePressed"
+  x: 412, y: 268, button: "left"</code></pre>
+      </article>
+
+      <article>
+        <div>
+          <h3>A call arrives while its tab is being let go</h3>
+          <p>
+            Letting go of a tab takes several messages to Chrome. If a new call comes in between, a
+            simple version removes the border and the debugger from under it.
+          </p>
+          <p>
+            JavaScript never interrupts a function between two awaits. So every change of state is made
+            before the first one, and a call that arrives later already sees it. Before the last step
+            the release looks again, and stops if someone has claimed the tab meanwhile. Work that must
+            look before it acts, such as "find the group, or make one", goes through a queue.
+          </p>
+          <p class="more"><a href={source("src/background/workspace.ts")}>release in workspace.ts</a></p>
+        </div>
+        <pre tabindex="0"><code>async release(tabId, reason = "done") &#123;
+  …
+  rec.attached = false;
+  rec.state = "idle";
+  if (!linger) await this.cdp.detach(tabId);
+
+  <span class="dim">// A call may have started on the tab during the
+  // detach: the indicator is then its own.</span>
+  if (!this.recs.get(tabId)?.attached)
+    await this.sendOverlay(tabId, &#123; …, op: "remove" &#125;);
+&#125;</code></pre>
+      </article>
     </section>
 
     <section aria-labelledby="security">
       <h2 id="security">Built for a browser that holds your accounts</h2>
-      <ul class="protects">
-        {protects.map(([lead, rest]) => (
-          <li><strong>{lead}</strong> {rest}</li>
+      <div class="prose">
+        <p>
+          Any program on your computer can listen on a port and wait for the extension to connect. So
+          the server has to prove itself first:
+        </p>
+      </div>
+      <ol class="handshake">
+        {handshake.map((step) => (
+          <li class={step.from}>
+            <span class="from">{step.from === "ext" ? "Extension" : "Daemon"}</span>
+            <p>{step.text}</p>
+          </li>
         ))}
+      </ol>
+      <div class="scroll">
+        <table class="threats">
+          <thead>
+            <tr><th scope="col">What could go wrong</th><th scope="col">What stops it</th></tr>
+          </thead>
+          <tbody>
+            {threats.map(([threat, stop]) => (
+              <tr><th scope="row">{threat}</th><td>{stop}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <p>
+          <strong>What it cannot do</strong> is make a model immune to being misled. The agent acts as
+          you on the sites it opens. Use a client that asks before risky actions, and press Stop whenever
+          you want. For passwords, two-factor codes and payments the agent hands the tab to you. The{" "}
+          <a href={source("SECURITY.md")}>security page</a> lists every protection and its limits.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="tests">
+      <h2 id="tests">How we know it works</h2>
+      <div class="prose">
+        <p>
+          362 unit tests cover the logic. 13 end-to-end tests run the built extension in a real
+          Chromium, paired with the real server, on every push. They check what only a browser can show:
+        </p>
+      </div>
+      <ul class="proofs">
+        {proofs.map((proof) => <li>{proof}</li>)}
       </ul>
-      <p class="limit">
-        <strong>What it cannot do:</strong> make a model immune to being misled. The agent acts as
-        you on the sites it opens, and a page can try to talk it into something. Use a client that
-        asks before risky actions, and press Stop whenever you want. The{" "}
-        <a href={`${VIXI_CHROME_REPOSITORY_URL}/blob/main/SECURITY.md`}>security page</a> lists every
-        protection and limit.
-      </p>
+      <div class="prose">
+        <p>
+          The benchmark is held to the same standard, and it helps us too. Its first run showed that
+          Vixi's search left out the value next to a match in a table, and that an empty column could not
+          be named as a place to drop a card. Both are fixed in this version.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="others">
+      <h2 id="others">When another tool is the better choice</h2>
+      <div class="prose">
+        <p>
+          <strong>Chrome DevTools MCP</strong> records performance traces, runs Lighthouse and takes heap
+          snapshots. Use it to find out why a page is slow.
+        </p>
+        <p>
+          <strong>Playwright MCP</strong> drives Firefox and WebKit too, and needs no extension, which
+          suits automated tests on a server.
+        </p>
+        <p>
+          <strong>Vixi for Chrome</strong> is for work in the browser you already use, signed in, while you
+          keep using it.
+        </p>
+      </div>
     </section>
 
     <section aria-labelledby="install">
@@ -225,9 +651,7 @@ npm run build:all`}</code></pre>
         </li>
       </ol>
       <p class="note">
-        Setup for Codex and other clients is in the{" "}
-        <a href={`${VIXI_CHROME_REPOSITORY_URL}#quick-start`}>README</a>, and the design is explained in{" "}
-        <a href={`${VIXI_CHROME_REPOSITORY_URL}/blob/main/docs/ARCHITECTURE.md`}>the architecture guide</a>.
+        Setup for Codex, Gemini CLI and other clients is in the <a href={`${repo}#quick-start`}>README</a>.
         Vixi for Chrome is free under the Apache 2.0 license.
       </p>
     </section>
@@ -240,33 +664,36 @@ npm run build:all`}</code></pre>
   }
 
   section {
-    margin-top: clamp(72px, 10vw, 128px);
+    margin-top: clamp(80px, 11vw, 144px);
   }
 
   h1 {
     font-size: clamp(38px, 6vw, 68px);
-    max-width: 14ch;
+    max-width: 16ch;
     text-wrap: balance;
   }
 
   h2 {
-    font-size: clamp(26px, 3.2vw, 38px);
+    max-width: 24ch;
+    font-size: clamp(28px, 3.6vw, 44px);
     font-weight: 600;
     letter-spacing: -0.03em;
-    line-height: 1.15;
+    line-height: 1.12;
     text-wrap: balance;
     scroll-margin-top: 80px;
   }
 
   h3 {
     color: var(--fg);
-    font-size: 17px;
+    font-size: 20px;
     font-weight: 600;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
   }
 
   p,
-  li {
+  li,
+  dd {
     color: var(--fg-muted);
     font-size: 16px;
     line-height: 1.6;
@@ -294,20 +721,56 @@ npm run build:all`}</code></pre>
     color: var(--fg);
   }
 
+  pre {
+    padding: 16px 18px;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-elev);
+    color: var(--fg-muted);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  pre code {
+    font-size: inherit;
+  }
+
+  pre em {
+    color: var(--vixi-star);
+    font-style: normal;
+  }
+
+  .dim {
+    color: var(--fg-dim);
+  }
+
   .lede {
     margin-top: 24px;
     max-width: 60ch;
     font-size: clamp(17px, 1.6vw, 20px);
   }
 
+  .lede + .lede {
+    margin-top: 16px;
+  }
+
   .intro {
-    margin-top: 14px;
+    margin-top: 16px;
     max-width: 64ch;
   }
 
   .note {
-    max-width: 70ch;
+    max-width: 76ch;
+    margin-top: 24px;
     font-size: 14px;
+  }
+
+  .prose {
+    display: grid;
+    gap: 16px;
+    max-width: 68ch;
+    margin-top: 16px;
   }
 
   .actions {
@@ -317,128 +780,478 @@ npm run build:all`}</code></pre>
     margin-top: 32px;
   }
 
-  .demos {
-    display: grid;
-    gap: clamp(56px, 7vw, 88px);
-    margin-top: clamp(48px, 6vw, 72px);
+  /* Tables */
+
+  .scroll {
+    overflow-x: auto;
   }
 
-  video {
-    display: block;
+  table {
     width: 100%;
-    height: auto;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius);
-    background: var(--bg-card);
-  }
-
-  figcaption {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 12px 48px;
-    margin-top: 24px;
-  }
-
-  figcaption h2 {
-    font-size: clamp(22px, 2.2vw, 28px);
-    grid-row: span 2;
-  }
-
-  .steps {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    margin-top: 40px;
-    list-style: none;
-  }
-
-  .steps li {
-    position: relative;
-    padding: 28px 24px 0 0;
-    border-top: 1px solid var(--border-strong);
-  }
-
-  .steps li::before {
-    content: "";
-    position: absolute;
-    top: -5px;
-    left: 0;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--vixi-star);
-  }
-
-  .steps p {
-    margin-top: 8px;
-    font-size: 15px;
-  }
-
-  .topics {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 40px 64px;
-    margin-top: 40px;
-  }
-
-  .topics p {
-    margin-top: 8px;
-  }
-
-  .bars {
-    display: grid;
-    gap: 20px;
-    margin: 36px 0 28px;
-  }
-
-  .bars dt {
-    color: var(--fg-muted);
-    font-size: 15px;
-  }
-
-  .bars dd {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-top: 6px;
-    padding-right: 84px;
-  }
-
-  .bar {
-    flex: none;
-    height: 26px;
-    border-radius: 4px;
-    background: #3f3f49;
-  }
-
-  .value {
-    margin-right: -84px;
-    color: var(--fg);
+    border-collapse: collapse;
     font-size: 15px;
     font-variant-numeric: tabular-nums;
   }
 
-  .lead dt {
+  th,
+  td {
+    padding: 14px 24px 14px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--fg-muted);
+    font-weight: 400;
+    line-height: 1.45;
+    text-align: left;
+    vertical-align: baseline;
+  }
+
+  th:last-child,
+  td:last-child {
+    padding-right: 0;
+  }
+
+  thead th {
+    border-bottom-color: var(--border-strong);
     color: var(--fg);
     font-weight: 600;
   }
 
-  .lead .bar {
-    background: var(--vixi-star);
+  .results {
+    margin-top: 40px;
   }
 
-  .protects {
+  .results thead th,
+  .results td {
+    width: 19%;
+  }
+
+  .results td {
+    font-size: 20px;
+    letter-spacing: -0.02em;
+  }
+
+  .best {
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  details {
+    margin-top: 24px;
+  }
+
+  summary {
+    width: fit-content;
+    color: var(--fg);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  summary::marker {
+    color: var(--fg-dim);
+  }
+
+  .tasks {
+    min-width: 900px;
+    margin-top: 16px;
+    font-size: 14px;
+  }
+
+  .tasks th,
+  .tasks td {
+    padding-block: 10px;
+  }
+
+  .tasks thead tr:last-child th {
+    color: var(--fg-muted);
+    font-weight: 400;
+  }
+
+  .tasks thead tr:first-child > * {
+    border-bottom: 0;
+  }
+
+  /* Demos */
+
+  .demos {
     display: grid;
-    gap: 16px;
-    max-width: 74ch;
-    margin-top: 32px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(56px, 7vw, 96px);
+    margin-top: 40px;
+  }
+
+  .demos figcaption {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 20px 64px;
+    margin-top: 24px;
+  }
+
+  .demos figcaption p {
+    margin-top: 8px;
+    max-width: 62ch;
+  }
+
+  .demos dl {
+    display: flex;
+    gap: 40px;
+  }
+
+  .demos dl > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+  }
+
+  .demos dt {
+    max-width: 14ch;
+    color: var(--fg-muted);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .demos dd {
+    color: var(--fg);
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Architecture */
+
+  .layers {
+    margin-top: 40px;
     list-style: none;
   }
 
-  .limit {
-    max-width: 74ch;
-    margin-top: 32px;
-    padding-top: 28px;
+  .layer {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 6fr);
+    gap: 12px 40px;
+    padding: 24px 28px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--bg-elev);
+  }
+
+  .layer p {
+    font-size: 15px;
+  }
+
+  .layer .file {
+    margin-top: 6px;
+    color: var(--fg-dim);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+  }
+
+  .link {
+    position: relative;
+    margin-left: 40px;
+    padding: 20px 0 20px 28px;
+    color: var(--fg-muted);
+    font-size: 14px;
+  }
+
+  .link::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 2px;
+    background: var(--vixi-star);
+  }
+
+  /* Tokens */
+
+  .formula {
+    color: var(--fg);
+    font-size: 14px;
+  }
+
+  .outlines {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-block: 32px;
+  }
+
+  .outlines figure {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .outlines figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 12px;
+    color: var(--fg);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .outlines .count {
+    color: var(--fg-muted);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .outlines pre {
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  .outlines .lead pre {
+    border-color: var(--vixi-star);
+  }
+
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 64px;
+    margin-top: 40px;
+    list-style: none;
+  }
+
+  /* Time */
+
+  .lanes {
+    display: grid;
+    gap: 16px;
+    margin-block: 36px 32px;
+  }
+
+  .lane {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr) 64px;
+    align-items: center;
+    gap: 20px;
+    color: var(--fg-muted);
+    font-size: 15px;
+  }
+
+  .lane.lead {
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  .track {
+    display: grid;
+    gap: 3px;
+  }
+
+  .turn {
+    display: flex;
+    gap: 3px;
+    height: 28px;
+  }
+
+  .turn i,
+  .key i {
+    flex: 1;
+    border-radius: 3px;
+    background: #33333c;
+  }
+
+  .turn b,
+  .key b {
+    flex: none;
+    width: 6px;
+    border-radius: 2px;
+    background: var(--fg-dim);
+  }
+
+  .lead .turn b,
+  .key b {
+    background: var(--vixi-star);
+  }
+
+  .sum {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .key {
+    display: flex;
+    gap: 24px;
+    padding-left: 200px;
+    font-size: 13px;
+  }
+
+  .key span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .key i {
+    flex: none;
+    width: 18px;
+  }
+
+  .key i,
+  .key b {
+    height: 12px;
+  }
+
+  .waits {
+    max-width: 960px;
+    margin-block: 32px;
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .waits > div {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 2fr) minmax(0, 6fr);
+    gap: 4px 32px;
+    padding-block: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .waits dt,
+  .waits dd {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .waits dt {
+    color: var(--fg-muted);
+  }
+
+  .waits .long {
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  /* The hard parts */
+
+  article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 28px 64px;
+    margin-top: 48px;
+    padding-top: 48px;
     border-top: 1px solid var(--border);
+  }
+
+  h2 + article {
+    margin-top: 40px;
+  }
+
+  article p {
+    margin-top: 14px;
+  }
+
+  article .more {
+    font-size: 14px;
+  }
+
+  .circles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .circles svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    fill: none;
+  }
+
+  .circles circle {
+    stroke: var(--border-strong);
+    stroke-width: 1;
+    stroke-dasharray: 3 4;
+  }
+
+  .circles polygon {
+    stroke: var(--fg-muted);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+  }
+
+  .circles .dot {
+    fill: var(--fg-muted);
+    stroke: none;
+  }
+
+  .circles .lead polygon {
+    stroke: var(--vixi-star);
+  }
+
+  .circles .lead .dot {
+    fill: var(--vixi-star);
+  }
+
+  .circles figcaption {
+    margin-top: 12px;
+    color: var(--fg-muted);
+    font-size: 14px;
+    line-height: 1.45;
+    text-align: center;
+  }
+
+  /* Security */
+
+  .handshake {
+    display: grid;
+    gap: 12px;
+    max-width: 760px;
+    margin-block: 32px 48px;
+    list-style: none;
+  }
+
+  .handshake li {
+    width: min(100%, 520px);
+    padding: 14px 18px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+  }
+
+  .handshake .daemon {
+    justify-self: end;
+    background: var(--bg-elev);
+  }
+
+  .handshake p {
+    color: var(--fg);
+    font-size: 15px;
+  }
+
+  .from {
+    color: var(--fg-dim);
+    font-size: 13px;
+  }
+
+  .threats {
+    min-width: 640px;
+    margin-bottom: 24px;
+  }
+
+  .threats tbody th {
+    width: 38%;
+    color: var(--fg);
+  }
+
+  .proofs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-block: 28px 24px;
+    column-gap: 64px;
+    list-style: none;
+  }
+
+  .proofs li {
+    padding-block: 14px;
+    border-top: 1px solid var(--border);
+    color: var(--fg);
+    font-size: 15px;
   }
 
   .install {
@@ -455,35 +1268,19 @@ npm run build:all`}</code></pre>
     font-weight: 600;
   }
 
-  pre {
+  .install pre {
     margin-top: 12px;
-    padding: 16px 18px;
-    overflow-x: auto;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    background: var(--bg-elev);
-    line-height: 1.7;
   }
 
   @media (max-width: 960px) {
-    .steps {
+    .layer,
+    .outlines,
+    article {
       grid-template-columns: minmax(0, 1fr);
-      border-left: 1px solid var(--border-strong);
-      margin-left: 5px;
     }
 
-    .steps li {
-      padding: 0 0 28px 24px;
-      border-top: 0;
-    }
-
-    .steps li:last-child {
-      padding-bottom: 0;
-    }
-
-    .steps li::before {
-      top: 9px;
-      left: -5px;
+    .demos figcaption {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
@@ -492,13 +1289,66 @@ npm run build:all`}</code></pre>
       padding-inline: 20px;
     }
 
-    figcaption,
-    .topics {
+    .choices,
+    .proofs {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .topics {
-      gap: 32px;
+    .results {
+      font-size: 13px;
+    }
+
+    .results th,
+    .results td {
+      padding-right: 10px;
+    }
+
+    .results thead th,
+    .results td {
+      width: 23%;
+    }
+
+    .results td {
+      font-size: 14px;
+    }
+
+    .outlines pre {
+      max-height: 420px;
+    }
+
+    .demos dl {
+      gap: 24px;
+    }
+
+    .layer {
+      padding: 20px;
+    }
+
+    .link {
+      margin-left: 20px;
+      padding-left: 20px;
+    }
+
+    .lane {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 6px 16px;
+    }
+
+    .track {
+      grid-row: 2;
+      grid-column: 1 / -1;
+    }
+
+    .key {
+      padding-left: 0;
+    }
+
+    .waits > div {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .waits dd:last-child {
+      grid-column: 1 / -1;
     }
   }
 </style>
