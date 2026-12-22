@@ -36,6 +36,7 @@ const sharedCapabilities = [
     tag: "Device-locked MCP Hands",
     mascot: "/brand/mascot/devices.webp",
     body: "Give Claude Code, Codex, Antigravity, or Vixi Hermes safe screen and Chrome control on any linked computer, with per-device leases and approvals.",
+    link: { href: "/chrome", label: "See Vixi for Chrome" },
   },
   {
     name: "Cross-Agent Handoffs",
@@ -172,6 +173,7 @@ const sharedCapabilities = [
               </div>
             </div>
             <p>{cap.body}</p>
+            {"link" in cap && <a class="vixi-cap-link" href={cap.link.href}>{cap.link.label}</a>}
           </div>
         ))}
       </div>
@@ -1294,6 +1296,18 @@ const sharedCapabilities = [
     font-size: 14px;
     line-height: 1.55;
     color: var(--fg-muted);
+  }
+  .vixi-cap-link {
+    align-self: flex-start;
+    margin-top: auto;
+    font-size: 14px;
+    color: var(--fg);
+    text-decoration: underline;
+    text-decoration-color: var(--fg-faint);
+    text-underline-offset: 3px;
+  }
+  .vixi-cap-link:hover {
+    text-decoration-color: currentColor;
   }
   @media (max-width: 960px) {
     .vixi-cap-grid {

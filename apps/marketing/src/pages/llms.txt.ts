@@ -1,6 +1,11 @@
 import type { APIRoute } from "astro";
 
-import { ANDROID_PLAY_STORE_URL, GITHUB_REPOSITORY_URL, IOS_APP_STORE_URL } from "../lib/site";
+import {
+  ANDROID_PLAY_STORE_URL,
+  GITHUB_REPOSITORY_URL,
+  IOS_APP_STORE_URL,
+  VIXI_CHROME_REPOSITORY_URL,
+} from "../lib/site";
 import { absoluteUrl, SITE_TAGLINE } from "../lib/seo";
 
 // https://llmstxt.org: a plain index that tells AI agents which domain and links are official.
@@ -19,6 +24,7 @@ The only official websites are https://tavix.dev and the web app at https://web.
 - [Source code](${GITHUB_REPOSITORY_URL}): the MIT-licensed repository
 - [Releases](${GITHUB_REPOSITORY_URL}/releases): release builds and changelogs
 - [npm package](https://www.npmjs.com/package/t3): run \`vixi\`
+- [Vixi for Chrome](${absoluteUrl("/chrome")}): the open-source extension and MCP server that let agents use a signed-in Chrome; source at ${VIXI_CHROME_REPOSITORY_URL}
 - [iOS app](${IOS_APP_STORE_URL})
 - [Android app](${ANDROID_PLAY_STORE_URL})
 
