@@ -692,8 +692,12 @@ export const recall = (db: StorageAdapter, options: RecallOptions): RecallResult
       (chosen) =>
         jaccard(tokenSets.get(best!.memory.id)!, tokenSets.get(chosen.memory.id)!) >= 0.85,
     );
-    // The self entity is on every first-person memory, so it would cap recall at two lines.
-    const primary = best.memory.entities.find((entity) => entity.id !== SELF_ENTITY_ID)?.id;
+    // Container entities (self, repo, project) appear on nearly every memory in their scope,
+    // so capping on them would cap an entire repo or profile at two lines.
+    const primary = best.memory.entities.find(
+      (entity) =>
+        entity.id !== SELF_ENTITY_ID && entity.etype !== "repo" && entity.etype !== "project",
+    )?.id;
     if (redundant) {
       verdicts.set(best.memory.id, "redundant");
     } else if (primary !== undefined && (perEntity.get(primary) ?? 0) >= PER_ENTITY_CAP) {

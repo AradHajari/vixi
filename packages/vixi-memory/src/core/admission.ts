@@ -33,7 +33,7 @@ const REPO_DOCS_CONTAINMENT = 0.8;
 
 const TRANSIENT: ReadonlyArray<RegExp> = [
   /\b(?:currently|in progress|next steps?|right now|at the moment|wip)\b/i,
-  /\b(?:PR|MR|pull request|merge request|issue|ticket)s?\s*#?\d+\b/i,
+  /\b(?:(?:PR|MR|pull request|merge request|issue|ticket)\s*#?\d+|(?:PR|MR|pull request|merge request|issue|ticket)s\s*#\d+)\b/i,
   // Not a six-digit hex color, and not "our #1 priority".
   /(?:^|\s)#\d{2,5}\b/,
   /\b(?:feat|feature|fix|bugfix|hotfix|chore|refactor|wip)\/[a-z0-9][\w./-]*/i,

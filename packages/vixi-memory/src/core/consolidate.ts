@@ -384,7 +384,9 @@ const NEGATIONS = ["not", "never", "no", "don't", "without", "avoid", "stop"];
  * negation. "Port 8787" and "port 3000", or "always squash" and "never squash", differ by one word.
  */
 export const claimShape = (text: string): string => {
-  const words = text.toLowerCase().match(/[\p{L}\p{N}'.]+/gu) ?? [];
+  const words = (text.toLowerCase().match(/[\p{L}\p{N}'.]+/gu) ?? []).map((word) =>
+    word.replace(/^\.+|\.+$/g, ""),
+  );
   return [
     words.filter((word) => /\d/.test(word)).sort(),
     slotValues(text),

@@ -4,6 +4,7 @@ import { admit, type AdmissionReason } from "./admission.ts";
 import { checkupCards, resolveCheckup } from "./checkup.ts";
 import { isFirstPerson, selfNameIn, spotEntities } from "./entities.ts";
 import {
+  claimShape,
   planArchive,
   planAssocPrune,
   planCompression,
@@ -13,7 +14,6 @@ import {
   planHibernation,
   planPinExpiry,
   planWorkingSet,
-  slotValues,
   type ConsolidationPlan,
   type ConsolidationReport,
 } from "./consolidate.ts";
@@ -720,7 +720,12 @@ export class MemoryStore {
   /** Active memory in this scope that says nearly the same thing, if any. */
   #nearDuplicate(text: string, scope: string): string | undefined {
     const grams = trigrams(text);
-    const values = slotValues(text);
+    const entityKey = (value: string) =>
+      spotEntities(value)
+        .map((entity) => normName(entity.name))
+        .sort()
+        .join(",");
+    const shape = `${claimShape(text)}|${entityKey(text)}`;
     const tokens = tokenize(text).filter((token) => token.length >= 3);
     if (tokens.length === 0) return undefined;
     let match: string | undefined;
@@ -737,7 +742,7 @@ export class MemoryStore {
         if (
           other !== null &&
           jaccard(grams, trigrams(other)) >= NOVELTY_JACCARD &&
-          slotValues(other) === values
+          `${claimShape(other)}|${entityKey(other)}` === shape
         ) {
           match = String(row.item_id);
           break;
@@ -1026,38 +1031,65 @@ export class MemoryStore {
     const old = this.resolveTarget(target, context);
     const text = this.#validateText(replacement);
     const id = this.newId();
-    this.#emit([
-      ...this.#wakeOps([old.scope]),
-      {
-        type: "memory.assert",
-        payload: {
-          id,
-          kind: old.kind,
-          text,
-          scope: old.scope,
-          origin,
-          importance: Math.max(
-            old.importance,
-            origin === "user" ? IMPORTANCE.user : IMPORTANCE.agent,
-          ),
-          sensitivity: old.sensitivity,
-          subjectId: old.subject?.id,
-          predicate: old.predicate ?? undefined,
-          objectId: old.object?.id,
-          slot: old.slot ?? undefined,
-          ctxKey: old.ctxKey,
-          about: old.entities
-            .filter((entity) => entity.role === "about")
-            .map((entity) => entity.id),
-          pinned: old.pinned ? true : undefined,
-          ...(old.pinned && origin === "user"
-            ? this.#pinHorizon("user")
-            : { expiresAt: old.expiresAt ?? undefined, reviewAt: old.reviewAt ?? undefined }),
-          supersedes: old.id,
-          episode: this.#episode(provenance, text),
-        },
+    const ops: Array<OpPayload> = [...this.#wakeOps([old.scope])];
+    const created = new Map<string, string>();
+    const entityScope = old.scope.startsWith("repo:") ? old.scope : PERSONAL_SCOPE;
+    const ensureEntity = (name: string, etype: string) => {
+      const pending = created.get(normName(name));
+      if (pending !== undefined) return pending;
+      const found = this.#entityOps(name, etype, entityScope);
+      ops.push(...found.ops);
+      created.set(normName(name), found.id);
+      return found.id;
+    };
+    const about = new Set<string>(
+      old.entities
+        .filter(
+          (entity) =>
+            entity.role === "about" &&
+            (entity.etype === "repo" || entity.etype === "project" || entity.id === SELF_ENTITY_ID),
+        )
+        .map((entity) => entity.id),
+    );
+    const spotted = old.kind === "relation" ? [] : spotEntities(text);
+    for (const { name, etype } of spotted) {
+      if (name.trim() !== "") about.add(ensureEntity(name, etype));
+    }
+    // If replacement introduces no named entities, preserve the previous non-container links so
+    // short edits like "actually prefer dark mode" stay attached to their topic.
+    if (spotted.length === 0) {
+      for (const entity of old.entities) {
+        if (entity.role === "about") about.add(entity.id);
+      }
+    }
+    ops.push({
+      type: "memory.assert",
+      payload: {
+        id,
+        kind: old.kind,
+        text,
+        scope: old.scope,
+        origin,
+        importance: Math.max(
+          old.importance,
+          origin === "user" ? IMPORTANCE.user : IMPORTANCE.agent,
+        ),
+        sensitivity: old.sensitivity,
+        subjectId: old.subject?.id,
+        predicate: old.predicate ?? undefined,
+        objectId: old.object?.id,
+        slot: old.slot ?? undefined,
+        ctxKey: old.ctxKey,
+        about: [...about],
+        pinned: old.pinned ? true : undefined,
+        ...(old.pinned && origin === "user"
+          ? this.#pinHorizon("user")
+          : { expiresAt: old.expiresAt ?? undefined, reviewAt: old.reviewAt ?? undefined }),
+        supersedes: old.id,
+        episode: this.#episode(provenance, text),
       },
-    ]);
+    });
+    this.#emit(ops);
     return {
       status: "superseded",
       memory: loadMemory(this.db, id, this.now())!,

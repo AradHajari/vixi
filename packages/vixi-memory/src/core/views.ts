@@ -8,6 +8,7 @@ export interface EntityRef {
   readonly id: string;
   readonly name: string;
   readonly role: string;
+  readonly etype?: string | undefined;
 }
 
 export interface MemoryView {
@@ -58,11 +59,16 @@ export const MEMORY_FROM = `memory m LEFT JOIN entity s ON s.id = m.subject_id L
 export const entitiesOf = (db: StorageAdapter, memoryId: string): ReadonlyArray<EntityRef> =>
   db
     .prepare(
-      `SELECT e.id, e.name, me.role FROM memory_entity me JOIN entity e ON e.id = me.entity_id
+      `SELECT e.id, e.name, e.etype, me.role FROM memory_entity me JOIN entity e ON e.id = me.entity_id
        WHERE me.memory_id = ? ORDER BY CASE me.role WHEN 'subject' THEN 0 WHEN 'object' THEN 1 ELSE 2 END, e.name`,
     )
     .all(memoryId)
-    .map((row) => ({ id: String(row.id), name: String(row.name), role: String(row.role) }));
+    .map((row) => ({
+      id: String(row.id),
+      name: String(row.name),
+      role: String(row.role),
+      etype: String(row.etype),
+    }));
 
 /** The columns `memoryWeight` reads. */
 export const WEIGHT_COLUMNS =
