@@ -121,7 +121,8 @@
     },
     "apps/docs": {
       // The blume CLI loads its config and component overrides by file name.
-      "entry": ["blume.config.ts!", "components.ts!"],
+      // Sidebar.astro, which components.ts names as a string, loads the video player.
+      "entry": ["blume.config.ts!", "components.ts!", "video-player.ts!"],
     },
     "apps/marketing": {
       // `astro check` runs from the typecheck task in vite.config.ts, which knip does not read.

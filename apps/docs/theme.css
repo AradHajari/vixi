@@ -247,3 +247,156 @@ nav[aria-label="Pagination"] a:hover {
 [data-blume-footer] > div > p {
   order: -1;
 }
+
+/* Demo videos: the controls lie over the picture and fade as soon as they are not needed. */
+.prose .demo-video {
+  position: relative;
+  overflow: hidden;
+  margin-block: 1.75em;
+  border-radius: 14px;
+  background: #0b0b10;
+  color: #fff;
+}
+.prose video[data-demo],
+.demo-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  cursor: pointer;
+}
+.demo-video-bar {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 36px 10px 8px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.72));
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.demo-video-bar[hidden] {
+  display: none;
+}
+.demo-video-bar,
+.demo-video-start {
+  transition: opacity 0.12s ease-out;
+}
+.demo-video[data-idle] .demo-video-bar {
+  opacity: 0;
+}
+.demo-video[data-idle] * {
+  cursor: none;
+}
+/* A mouse wakes the bar before it can press it; a finger would press what it cannot see. */
+@media (pointer: coarse) {
+  .demo-video[data-idle] .demo-video-bar {
+    pointer-events: none;
+  }
+}
+.demo-video button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  color: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.demo-video-bar button:hover {
+  background: rgb(255 255 255 / 0.18);
+}
+.demo-video :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+.demo-video svg {
+  width: 16px;
+  height: 16px;
+}
+.demo-video .demo-video-start {
+  position: absolute;
+  inset: 0;
+  width: 68px;
+  height: 68px;
+  margin: auto;
+  background: rgb(11 11 16 / 0.72);
+}
+.demo-video .demo-video-start svg {
+  width: 26px;
+  height: 26px;
+}
+.demo-video[data-playing] .demo-video-start {
+  opacity: 0;
+  pointer-events: none;
+}
+.demo-video .pause,
+.demo-video[data-playing] [data-play] .play {
+  display: none;
+}
+.demo-video[data-playing] .pause {
+  display: inline;
+}
+.demo-video output {
+  flex: none;
+  min-width: 82px;
+  text-align: end;
+}
+.demo-video input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  margin-inline: 6px;
+  background: none;
+  cursor: pointer;
+  appearance: none;
+}
+.demo-video input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    #fff var(--done, 0%),
+    rgb(255 255 255 / 0.32) var(--done, 0%)
+  );
+}
+.demo-video input::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: #fff;
+  appearance: none;
+}
+.demo-video input::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.32);
+}
+.demo-video input::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: #fff;
+}
+.demo-video input::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  background: #fff;
+}
+.demo-video:fullscreen {
+  border-radius: 0;
+}
+.demo-video:fullscreen video {
+  height: 100%;
+  object-fit: contain;
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-video-bar,
+  .demo-video-start {
+    transition: none;
+  }
+}

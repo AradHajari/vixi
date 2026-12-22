@@ -11,6 +11,11 @@ const TOOLS = [
   {
     repo: "vixi-chrome",
     name: "Vixi for Chrome",
+    page: "https://tavix.dev/chrome",
+    videos: {
+      "docs/media/sheets-demo.gif": ["sheets", 1440, 900],
+      "docs/media/paint-demo.gif": ["starry-night", 1440, 900],
+    },
     pages: {
       "README.md": ["vixi-chrome", "Guide"],
       "docs/ARCHITECTURE.md": ["vixi-chrome-architecture", "How it works"],
@@ -22,6 +27,11 @@ const TOOLS = [
   {
     repo: "vixi-computer",
     name: "Vixi Computer Use",
+    page: "https://tavix.dev/computer",
+    videos: {
+      "docs/media/paint-starry-night.gif": ["paint-starry-night", 1440, 900],
+      "docs/media/excel-budget.gif": ["excel-budget", 1440, 900],
+    },
     pages: {
       "README.md": ["vixi-computer", "Guide"],
       "docs/ARCHITECTURE.md": ["vixi-computer-architecture", "How it works"],
@@ -33,6 +43,11 @@ const TOOLS = [
   {
     repo: "vixi-memory",
     name: "Vixi Memory",
+    page: "https://tavix.dev/memory",
+    videos: {
+      "docs/media/demo.gif": ["demo", 1920, 1080],
+      "docs/media/grows.gif": ["grows", 1600, 896],
+    },
     pages: {
       "README.md": ["vixi-memory", "Guide"],
       "docs/PAPER.md": ["vixi-memory-paper", "How it works"],
@@ -52,6 +67,24 @@ function rewrite(target, file, { repo, pages }) {
   return `${OWNER}/${repo}/blob/main/${inRepo}${anchor}`;
 }
 
+/** GitHub can only show the demos as sped-up GIFs. The site has the videos, so the docs play those. */
+function withVideos(text, { repo, page, videos }) {
+  return text
+    .replace(/\[?!\[([^\]]*)\]\(([^)\s]+)\)(?:\]\([^)\s]+\))?/g, (image, alt, target) => {
+      if (!videos[target]) return image;
+      const [file, width, height] = videos[target];
+      const media = `https://tavix.dev/${repo}/${file}`;
+      const label = alt.replaceAll('"', "&quot;");
+      return `<video data-demo controls muted playsinline preload="none" width="${width}" height="${height}" poster="${media}.jpg" src="${media}.mp4" aria-label="${label}"><a href="${page}">${alt}</a></video>`;
+    })
+    .replace(/,\s+at \d+×\)/g, ")")
+    .replace(/preview\s+(above|below) at \d+×/g, "video $1")
+    .replace(
+      /at \d+× speed \((\d+ seconds) in real time\)\. \[Watch it at normal speed\]\([^)]*\)/g,
+      "$1 long",
+    );
+}
+
 for (const tool of TOOLS) {
   for (const [file, [slug, label]] of Object.entries(tool.pages)) {
     const response = await fetch(`${RAW}/${tool.repo}/main/${file}`);
@@ -59,7 +92,7 @@ for (const tool of TOOLS) {
     const source = await response.text();
     const [, title, body] = /^# (.+)\n([\s\S]*)$/.exec(source) ?? [];
     if (!title) throw new Error(`${tool.repo}/${file} does not start with a heading`);
-    const text = body.replace(
+    const text = withVideos(body, tool).replace(
       /\]\(([^)\s]+)\)/g,
       (_, target) => `](${rewrite(target, file, tool)})`,
     );

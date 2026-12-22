@@ -16,7 +16,7 @@ Codex, Cursor, VS Code, Gemini CLI, T3 Code, ...) gets 8 focused `computer_*` to
 and drive native apps per-window while you keep working in yours. It is part of
 [Vixi](https://tavix.dev), and works on its own.
 
-[![Gemini Helium paints a Starry Night landscape in native macOS Freeform with Vixi Computer Use](https://raw.githubusercontent.com/AradHajari/vixi-computer/main/docs/media/paint-starry-night.gif)](https://tavix.dev/computer)
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-computer/paint-starry-night.jpg" src="https://tavix.dev/vixi-computer/paint-starry-night.mp4" aria-label="Gemini Helium paints a Starry Night landscape in native macOS Freeform with Vixi Computer Use"><a href="https://tavix.dev/computer">Gemini Helium paints a Starry Night landscape in native macOS Freeform with Vixi Computer Use</a></video>
 
 - **Zero initial focus stealing.** Launching apps, reading accessibility trees, clicking, typing,
   invoking menus, drawing, and attaching the overlay all stay in the background. Your active window
@@ -46,18 +46,17 @@ by **Gemini Helium** completely in the background and recorded with
 [`scripts/demo.mjs`](https://github.com/AradHajari/vixi-computer/blob/main/scripts/demo.mjs), which subscribes to the local daemon's per-window stream
 and live cursor telemetry without ever capturing the rest of your desktop.
 
-**Paint a Starry Night landscape in native macOS Freeform** (424 s real time; preview above at 6×).
+**Paint a Starry Night landscape in native macOS Freeform** (424 s real time; video above).
 Gemini Helium paints 20 strokes (crescent moon + halos, swirling sky currents, stars, cypress tree,
 rolling hills, church steeple, and cottages) completely in the background (`foreground: false` on
 every call), visually inspects its own canvas, switches to the Eraser to clean up a stray line, and
 switches back to Pen.
 
-**Build an Excel `.xlsx` budget with live formulas in LibreOffice Calc** (157 s real time; preview
-below at 4×). Gemini Helium fills all 30 cells (`A1:E6`) with 12 live Excel formulas (`=B2+C2`,
+**Build an Excel `.xlsx` budget with live formulas in LibreOffice Calc** (157 s real time; video below). Gemini Helium fills all 30 cells (`A1:E6`) with 12 live Excel formulas (`=B2+C2`,
 `=C2-B2`, `=SUM(...)`), handles LibreOffice's hidden `"Use Excel 2007 Format"` confirmation dialog,
 and saves the verified `.xlsx` workbook to disk — `foreground: false` on every call.
 
-![Gemini Helium builds an Excel .xlsx budget with live formulas in LibreOffice Calc](https://raw.githubusercontent.com/AradHajari/vixi-computer/main/docs/media/excel-budget.gif)
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-computer/excel-budget.jpg" src="https://tavix.dev/vixi-computer/excel-budget.mp4" aria-label="Gemini Helium builds an Excel .xlsx budget with live formulas in LibreOffice Calc"><a href="https://tavix.dev/computer">Gemini Helium builds an Excel .xlsx budget with live formulas in LibreOffice Calc</a></video>
 
 Additional uncut demos (`chess-demo.gif`, `calc-report-demo.gif`) are also in
 [`docs/media/`](https://github.com/AradHajari/vixi-computer/blob/main/docs/media) and on **[tavix.dev/computer](https://tavix.dev/computer)**.

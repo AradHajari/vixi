@@ -10,9 +10,9 @@ sidebar:
 One memory for all your coding agents. Tell Claude Code that you use pnpm, and Codex knows it too, on every computer you
 own.
 
-[![Claude Code hears two facts in passing, and Codex uses them in another project](https://raw.githubusercontent.com/AradHajari/vixi-memory/main/docs/media/demo.gif)](https://tavix.dev/memory)
+<video data-demo controls muted playsinline preload="none" width="1920" height="1080" poster="https://tavix.dev/vixi-memory/demo.jpg" src="https://tavix.dev/vixi-memory/demo.mp4" aria-label="Claude Code hears two facts in passing, and Codex uses them in another project"><a href="https://tavix.dev/memory">Claude Code hears two facts in passing, and Codex uses them in another project</a></video>
 
-_Real sessions, uncut, at 4× speed (98 seconds in real time). [Watch it at normal speed](https://tavix.dev/memory)._
+_Real sessions, uncut, 98 seconds long._
 
 It is a small graph of plain sentences in one file on your disk. Agents reach it through
 [MCP](https://modelcontextprotocol.io), and you see and edit it as a map. It is part of [Vixi](https://tavix.dev) and works
@@ -43,7 +43,7 @@ and asks you before sending and before saving. `vixi-memory remove` disconnects 
 
 ## How it works
 
-![Two years of an invented developer's memory growing, then zooming in on one project](https://raw.githubusercontent.com/AradHajari/vixi-memory/main/docs/media/grows.gif)
+<video data-demo controls muted playsinline preload="none" width="1600" height="896" poster="https://tavix.dev/vixi-memory/grows.jpg" src="https://tavix.dev/vixi-memory/grows.mp4" aria-label="Two years of an invented developer's memory growing, then zooming in on one project"><a href="https://tavix.dev/memory">Two years of an invented developer's memory growing, then zooming in on one project</a></video>
 
 A **memory** is one sentence, such as "Prefers pnpm over npm because installs are faster". It is about one or more
 **things**: a person, a project, a tool. Things can have named **links**, such as "Atlas _runs on_ Postgres".

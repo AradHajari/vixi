@@ -14,7 +14,7 @@ Code, Codex, Cursor, VS Code, Gemini CLI and others) gets 19 `chrome_*` tools to
 second browser profile, no remote-debugging port and no restart of Chrome. It is part of [Vixi](https://tavix.dev) and works
 on its own.
 
-[![Gemini Helium looks up five cities on Wikipedia and builds a Google Sheet with formulas and a chart](https://raw.githubusercontent.com/AradHajari/vixi-chrome/main/docs/media/sheets-demo.gif)](https://tavix.dev/chrome)
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-chrome/sheets.jpg" src="https://tavix.dev/vixi-chrome/sheets.mp4" aria-label="Gemini Helium looks up five cities on Wikipedia and builds a Google Sheet with formulas and a chart"><a href="https://tavix.dev/chrome">Gemini Helium looks up five cities on Wikipedia and builds a Google Sheet with formulas and a chart</a></video>
 
 - **Works in the background.** Real mouse and keyboard input, screenshots and drags in hidden tabs. When a click opens a
   new tab, yours stays in front.
@@ -34,15 +34,15 @@ on its own.
 **Gemini Helium** did both of these on its own with Vixi for Chrome, from one written request each. The full videos are at
 **[tavix.dev/chrome](https://tavix.dev/chrome)**; the recorder is [`scripts/demo.mjs`](https://github.com/AradHajari/vixi-chrome/blob/main/scripts/demo.mjs).
 
-**Five cities, one spreadsheet** (above, at 4×). Gemini Helium reads population and area from five Wikipedia tabs, types them
+**Five cities, one spreadsheet** (above). Gemini Helium reads population and area from five Wikipedia tabs, types them
 into Google Sheets, adds density formulas and totals, formats and sorts the table, inserts a titled chart, moves it beside the
 table, and reads the formulas back to check them. The grid of a sheet is one canvas, so it works from pictures and
 coordinates there: 119 steps in 16 batches.
 
-**The Starry Night, by mouse** (below, at 20×). It looks at Van Gogh's painting and paints it in
+**The Starry Night, by mouse** (below). It looks at Van Gogh's painting and paints it in
 [jspaint](https://jspaint.app) with the palette, the fill bucket and 1,031 brush strokes, sent in nine batches.
 
-![Gemini Helium paints The Starry Night in jspaint](https://raw.githubusercontent.com/AradHajari/vixi-chrome/main/docs/media/paint-demo.gif)
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-chrome/starry-night.jpg" src="https://tavix.dev/vixi-chrome/starry-night.mp4" aria-label="Gemini Helium paints The Starry Night in jspaint"><a href="https://tavix.dev/chrome">Gemini Helium paints The Starry Night in jspaint</a></video>
 
 ## Quick start
 
