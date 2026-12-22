@@ -171,6 +171,28 @@ const jsonLd = [
         <a href={source("bench/results/agents.json")}>every answer</a> and{" "}
         <a href={source("docs/PAPER.md")}>the method</a> are public.
       </p>
+      <div class="scroll">
+        <table class="results">
+          <thead>
+            <tr>
+              <th scope="col">Right answers, of {bench.byAgentOf}</th>
+              {ways.map((w) => <th scope="col">{names[w]}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {bench.byAgent.map((agent) => (
+              <tr>
+                <th scope="row">{agent.name}</th>
+                {ways.map((w, i) => <td class:list={{ best: i === 0 }}>{agent[w] ?? "does not fit"}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        The smallest model does better with the memory than with every note. The notes hold the outdated
+        fact and the new one, and in 6 of 16 such questions Haiku picked the outdated one.
+      </p>
     </section>
 
     <section aria-labelledby="demos">
