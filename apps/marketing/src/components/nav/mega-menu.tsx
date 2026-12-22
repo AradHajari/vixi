@@ -37,15 +37,12 @@ export function useMegaMenu() {
   const path = usePagePath();
   const [open, setOpenState] = useState<string | null>(null);
   const openRef = useRef<string | null>(null);
-  const openedAt = useRef(0);
-  const viaHover = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const sheetRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
 
   const set = useCallback((id: string | null) => {
     if (openRef.current === id) return;
-    if (id && !openRef.current) openedAt.current = performance.now();
     openRef.current = id;
     setOpenState(id);
   }, []);
@@ -58,7 +55,6 @@ export function useMegaMenu() {
   const hoverOpen = useCallback(
     (id: string) => {
       clear();
-      viaHover.current = true;
       if (openRef.current) {
         set(id);
         return;
@@ -91,15 +87,11 @@ export function useMegaMenu() {
     );
   }, []);
 
-  /** Click / tap / Enter on a top item. A click right after a hover-open keeps the panel (no flicker). */
+  /** Tap or Enter on a top item. A mouse click follows its link instead: hovering already shows the panel. */
   const press = useCallback(
     (id: string, keyboard: boolean) => {
       clear();
-      const cur = openRef.current;
-      if (!keyboard && cur === id && viaHover.current && performance.now() - openedAt.current < 900)
-        return;
-      viaHover.current = false;
-      if (cur === id) {
+      if (openRef.current === id) {
         set(null);
         return;
       }
@@ -195,9 +187,13 @@ function tabBetween(m: MegaMenu, e: ReactKeyboardEvent, id: string) {
   }
 }
 
-/** The top items. Panels are buttons with aria-expanded; Pricing stays a plain link. */
+/**
+ * The top items. Each one links to its page, so a mouse click always goes somewhere, even before this script
+ * runs. Touch and the keyboard cannot hover, so there it is a button that opens the panel.
+ */
 export function MegaNav({ m, className }: { m: MegaMenu; className?: string }) {
   const t = useT("header");
+  const pointer = useRef("");
   return (
     <nav
       ref={m.navRef}
@@ -233,8 +229,9 @@ export function MegaNav({ m, className }: { m: MegaMenu; className?: string }) {
             isActive(m.path, n.overview.href);
           return (
             <li key={n.id}>
-              <button
-                type="button"
+              <Link
+                href={n.href ?? n.overview.href}
+                role="button"
                 id={`mm-t-${n.id}`}
                 data-mm-top
                 aria-expanded={expanded}
@@ -242,9 +239,23 @@ export function MegaNav({ m, className }: { m: MegaMenu; className?: string }) {
                 onPointerEnter={(e) => {
                   if (e.pointerType === "mouse") m.hoverOpen(n.id);
                 }}
-                onClick={(e) => m.press(n.id, e.detail === 0)}
+                onPointerDown={(e) => {
+                  pointer.current = e.pointerType;
+                }}
+                onClick={(e) => {
+                  const keyboard = e.detail === 0;
+                  if (!keyboard && pointer.current === "mouse") {
+                    m.close();
+                    return;
+                  }
+                  e.preventDefault();
+                  m.press(n.id, keyboard);
+                }}
                 onKeyDown={(e) => {
-                  if (e.key === "ArrowDown") {
+                  if (e.key === " ") {
+                    e.preventDefault();
+                    m.press(n.id, true);
+                  } else if (e.key === "ArrowDown") {
                     e.preventDefault();
                     if (m.open !== n.id) m.press(n.id, true);
                     else m.focusFirst(n.id);
@@ -253,7 +264,7 @@ export function MegaNav({ m, className }: { m: MegaMenu; className?: string }) {
                 className={cx("mm-top", (expanded || current) && "is-current")}
               >
                 {n.label}
-              </button>
+              </Link>
             </li>
           );
         })}
@@ -429,9 +440,9 @@ function FeatureCard({ f, i }: { f: NonNullable<NavPanel["feature"]>; i: number 
     >
       <Mascot
         pose={f.pose}
-        size={120}
+        size={104}
         alt=""
-        className="mm-card-art pointer-events-none absolute end-4 top-3 size-[120px]"
+        className="mm-card-art pointer-events-none absolute end-4 top-3 size-[104px]"
       />
       <span className="relative max-w-[200px] font-display text-[17px] font-semibold leading-[1.2] tracking-[-0.016em] text-ink">
         {f.title}

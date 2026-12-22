@@ -25,6 +25,8 @@ export interface NavPanel {
   label: string;
   /** The page that sums the panel up; also the mobile accordion's last link. */
   overview: { label: string; href: string };
+  /** Where a click on the bar's own item goes, when that is not the overview. */
+  href?: string;
   groups: NavGroup[];
   apps?: { groups: Array<{ title: string; href: string; apps: AppId[] }>; note: string };
   feature?: { title: string; href: string; cta: string; pose: MascotPose };
@@ -47,6 +49,7 @@ export function buildNav(root: Translator): NavItem[] {
     {
       id: "features",
       label: t("features.label"),
+      href: "/#features",
       overview: { label: t("features.overview"), href: "/use-cases" },
       groups: [
         {
