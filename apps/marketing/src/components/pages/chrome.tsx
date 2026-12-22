@@ -83,7 +83,7 @@ const demos: Film[] = [
     facts: [
       ["35", "tool calls"],
       ["119", "steps, in 16 batches"],
-      ["5", "pages open at once"],
+      ["$0.41", "for 1.58M tokens"],
     ],
   },
   {
@@ -91,12 +91,12 @@ const demos: Film[] = [
     version: "4",
     label: "A CPU, rebuilt from its silicon, done by Claude Sonnet 5.6",
     heading: "A CPU, rebuilt from its silicon",
-    body: "Five Claude Sonnet 5.6 agents work out how the 6502, the CPU of the Apple II, is built from the 3,510 transistors of the real chip. They rebuild it in a logic simulator and run a program on it. In every test cycle it does the same as a simulation of the chip.",
+    body: "Five Claude Sonnet 5.6 agents work out how the 6502, the CPU of the Apple II, is built from the 3,510 transistors of the real chip. They rebuild it in a logic simulator and run a program on it. In all 35,924 test cycles it does the same as a simulation of the chip.",
     note: "Time-lapse of 2 hours. 2 h 24 min from the request to the published demo. No interrupts or undocumented instructions. Transistor data: Greg James and the Visual 6502 project.",
     facts: [
       ["2 hours", "to build the CPU"],
       ["10,180", "steps, in 1,472 tool calls"],
-      ["35,924", "test cycles, no difference"],
+      ["$50.65", "for 204.6M tokens"],
     ],
   },
   {
@@ -109,7 +109,7 @@ const demos: Film[] = [
     facts: [
       ["1,031", "strokes"],
       ["9", "batches"],
-      ["12", "screenshots taken"],
+      ["$1.07", "for 2.86M tokens"],
     ],
   },
 ];
@@ -370,7 +370,7 @@ function Demos() {
     <Part
       id="demos"
       title="Agents at work"
-      lead="Three recordings of agents using Vixi for Chrome on their own. Each one names the model that did it."
+      lead="Three recordings of agents using Vixi for Chrome on their own. Costs are API list prices of December 22, 2026. Most of the tokens are the conversation, which the model reads again with every call; 93% to 98% of the input came from the cache."
     >
       <div className="mt-12">
         <Films folder="vixi-chrome" films={demos} />

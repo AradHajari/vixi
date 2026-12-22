@@ -74,7 +74,7 @@ export function Films({ folder, films }: { folder: string; films: readonly Film[
                 {film.facts.map(([value, what]) => (
                   <div key={what} className="flex flex-col-reverse justify-end gap-1">
                     <dt className="max-w-[14ch] text-[14px] leading-snug text-muted">{what}</dt>
-                    <dd className="whitespace-nowrap font-display text-[clamp(28px,3vw,40px)] font-semibold leading-none tracking-[-0.03em] tabular-nums text-ink">
+                    <dd className="whitespace-nowrap font-display text-[clamp(22px,7.6vw,28px)] sm:text-[clamp(28px,3vw,40px)] font-semibold leading-none tracking-[-0.03em] tabular-nums text-ink">
                       {value}
                     </dd>
                   </div>

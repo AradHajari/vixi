@@ -574,7 +574,7 @@ not said by them)`}
         link="brief in memory.ts"
         visual={
           <Code>
-            {"rank = weight / "}
+            {"rank = weight /\n       "}
             <em>size of the biggest subject</em>
             {" ^ ¼\n\n"}
             <Dim>{"weight  subject           rank"}</Dim>
