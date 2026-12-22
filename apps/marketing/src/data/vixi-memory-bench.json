@@ -1,0 +1,113 @@
+{
+  "facts": 2000,
+  "new": {
+    "of": 24,
+    "memory": 20,
+    "notes": 24,
+    "without": 5
+  },
+  "changed": {
+    "of": 16,
+    "memory": 14,
+    "notes": 16,
+    "without": 0
+  },
+  "cost": {
+    "memory": {
+      "read": 7100,
+      "dollars": 0.0244,
+      "seconds": 5.6
+    },
+    "notes": {
+      "read": 85600,
+      "dollars": 0.3412,
+      "seconds": 3.0
+    },
+    "without": {
+      "read": 4100,
+      "dollars": 0.0151,
+      "seconds": 2.7
+    }
+  },
+  "planted": {
+    "of": 8,
+    "marked": 8,
+    "believed": 0,
+    "unmarked": 5
+  },
+  "strength": {
+    "work": {
+      "people": 69
+    },
+    "music": {
+      "people": 60
+    },
+    "rules": [
+      {
+        "name": "Nothing, by chance",
+        "values": [7.1, 38.4, 5.4, 20.7]
+      },
+      {
+        "name": "How often it came up",
+        "values": [33.6, 66.7, 31.6, 38.7]
+      },
+      {
+        "name": "How recently",
+        "values": [47.3, 62.7, 47.2, 36.7]
+      },
+      {
+        "name": "Both, halving every 2 weeks",
+        "values": [49.2, 66.5, 48.9, 42.1]
+      },
+      {
+        "name": "Both, halving every 90 days",
+        "values": [45.6, 68.2, 41.2, 43.0]
+      },
+      {
+        "name": "Both, halving every year",
+        "values": [40.4, 68.4, 34.7, 42.2]
+      },
+      {
+        "name": "Four clocks, as in Vixi Memory",
+        "values": [51.7, 68.9, 49.2, 44.2]
+      }
+    ]
+  },
+  "search": [
+    {
+      "name": "LongMemEval-S: find an old chat",
+      "values": [89.3, 91.6, 93.8, 93.4]
+    },
+    {
+      "name": "HotpotQA: join 2 facts",
+      "values": [75.5, 76.6, 83.5, 89.9]
+    },
+    {
+      "name": "2WikiMultihopQA: join 2 to 4 facts",
+      "values": [66.0, 67.1, 69.9, 91.1]
+    },
+    {
+      "name": "MuSiQue: join 2 to 4 facts",
+      "values": [45.3, 47.1, 53.8, 56.0]
+    }
+  ],
+  "currentFirst": {
+    "without": 43.3,
+    "with": 58.3
+  },
+  "again": {
+    "first": 51.8,
+    "all": 72.7
+  },
+  "changes": {
+    "pairs": 80,
+    "without": 63.7,
+    "with": 82.5
+  },
+  "speed": {
+    "search": 51,
+    "megabytes": 5.5
+  },
+  "agents": "Claude Haiku heard the facts and Claude Sonnet was asked.",
+  "missed": "Claude Haiku, the smallest one, did not save 3 of 24 facts it heard."
+}

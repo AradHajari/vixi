@@ -1268,8 +1268,8 @@ importers:
         specifier: 8.12.4
         version: 8.12.4
       vixi-memory:
-        specifier: https://github.com/AradHajari/vixi-memory/releases/download/v1.1.0/vixi-memory-1.1.0.tgz
-        version: https://github.com/AradHajari/vixi-memory/releases/download/v1.1.0/vixi-memory-1.1.0.tgz
+        specifier: https://github.com/AradHajari/vixi-memory/releases/download/v2.0.0/vixi-memory-2.0.0.tgz
+        version: https://github.com/AradHajari/vixi-memory/releases/download/v2.0.0/vixi-memory-2.0.0.tgz
       yaml:
         specifier: ^2.9.0
         version: 2.9.0
@@ -1545,8 +1545,8 @@ importers:
         specifier: ^1.6.0
         version: 1.7.0(react@19.3.0)
       vixi-memory:
-        specifier: https://github.com/AradHajari/vixi-memory/releases/download/v1.1.0/vixi-memory-1.1.0.tgz
-        version: https://github.com/AradHajari/vixi-memory/releases/download/v1.1.0/vixi-memory-1.1.0.tgz
+        specifier: https://github.com/AradHajari/vixi-memory/releases/download/v2.0.0/vixi-memory-2.0.0.tgz
+        version: https://github.com/AradHajari/vixi-memory/releases/download/v2.0.0/vixi-memory-2.0.0.tgz
       zustand:
         specifier: ^5.0.11
         version: 5.0.14(@types/react@19.3.0)(react@19.3.0)(use-sync-external-store@1.7.0(react@19.3.0))
@@ -14964,9 +14964,9 @@ packages:
       jsdom:
         optional: true
 
-  vixi-memory@https://github.com/AradHajari/vixi-memory/releases/download/v1.1.0/vixi-memory-1.1.0.tgz:
-    resolution: {integrity: sha512-XTua4NllsFutqdPmPvz3S/QDzKOQAMF6TwzY0/XiiejLgULhh0OLU4x7Fv3sponmyM7zuOxGCyImz3sfnGm5rQ==, tarball: https://github.com/AradHajari/vixi-memory/releases/download/v1.1.0/vixi-memory-1.1.0.tgz}
-    version: 1.1.0
+  vixi-memory@https://github.com/AradHajari/vixi-memory/releases/download/v2.0.0/vixi-memory-2.0.0.tgz:
+    resolution: {integrity: sha512-zsFHq3jegSNsaO2QoCjAJRkz2WMMw30B41Td2aVRQjgo6xZJoWnBF51Ee3VY0fogemIC6Tnh7NrSxGn1ylhR0g==, tarball: https://github.com/AradHajari/vixi-memory/releases/download/v2.0.0/vixi-memory-2.0.0.tgz}
+    version: 2.0.0
     engines: {node: '>=22.16'}
     hasBin: true
 
@@ -28380,7 +28380,7 @@ snapshots:
     transitivePeerDependencies:
       - msw
 
-  vixi-memory@https://github.com/AradHajari/vixi-memory/releases/download/v1.1.0/vixi-memory-1.1.0.tgz: {}
+  vixi-memory@https://github.com/AradHajari/vixi-memory/releases/download/v2.0.0/vixi-memory-2.0.0.tgz: {}
 
   vlq@1.0.1: {}
 
