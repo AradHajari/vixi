@@ -7,12 +7,16 @@ import * as NodeHttp from "node:http";
 import * as NodePath from "node:path";
 import * as NodeURL from "node:url";
 
+import type { CliEmbedder } from "../cli/embedder.ts";
 import type { EntityPosition } from "../core/graph.ts";
+import type { BootstrapResult, CheckupAction } from "../core/inbox.ts";
 import type { MemoryPaths } from "../core/paths.ts";
 import type { ScopeContext } from "../core/scope.ts";
 import { isMemoryKind, MemoryInputError, type MemoryStore } from "../core/store.ts";
+import { bootstrapHistory, resolveSources } from "../history/index.ts";
 import type { MemorySyncStatus } from "../sync/types.ts";
 import type { MemoryAction, MemoryListQuery } from "../ui/client.ts";
+import { createCheckup } from "./checkup.ts";
 
 export const DEFAULT_UI_PORT = 19992;
 const PORT_ATTEMPTS = 11;
@@ -52,7 +56,25 @@ const ACTIONS: ReadonlyArray<MemoryAction> = [
   "erase",
 ];
 
-const READ_ONLY = new Set(["list", "get", "graph", "explain", "primer", "activity", "syncStatus"]);
+const READ_ONLY = new Set([
+  "list",
+  "get",
+  "graph",
+  "explain",
+  "primer",
+  "activity",
+  "syncStatus",
+  "checkup",
+]);
+
+/** Read-only methods that also answer GET, with their arguments taken from the query string. */
+const GET_ARGS: Record<string, (query: URLSearchParams) => ReadonlyArray<unknown>> = {
+  checkup: () => [],
+  graph: (query) => {
+    const history = query.get("history");
+    return history === null ? [] : [{ history: history === "1" }];
+  },
+};
 
 const CSP = [
   "default-src 'self'",
@@ -116,7 +138,7 @@ const EXCHANGE_FAILED_PAGE = `<!doctype html>
 <title>Link expired</title>
 <body style="font: 15px system-ui, sans-serif; max-width: 34rem; margin: 4rem auto; padding: 0 1rem">
 <h1 style="font-size: 1.2rem">This memory link expired or was already used</h1>
-<p>Links that open the memory map work once and only for a minute. Ask your agent to open the memory UI again, or run <code>memory ui</code>.</p>
+<p>Links that open the memory map work once and only for a minute. Ask your agent to open the memory UI again, or run the <code>ui</code> command.</p>
 </body>`;
 
 const asRecord = (value: unknown, name: string): Record<string, unknown> => {
@@ -144,6 +166,25 @@ const asStrings = (value: unknown, name: string): ReadonlyArray<string> | undefi
   }
   return value;
 };
+const asCheckupAction = (value: unknown): CheckupAction => {
+  const action = asRecord(value, "action");
+  switch (action.type) {
+    case "keep":
+    case "forget":
+    case "snooze":
+      return { type: action.type, id: asString(action.id, "action.id") };
+    case "edit":
+      return {
+        type: "edit",
+        id: asString(action.id, "action.id"),
+        statement: asString(action.statement, "action.statement"),
+      };
+    case "undo":
+      return { type: "undo", undoToken: asString(action.undoToken, "action.undoToken") };
+    default:
+      throw new HttpError(400, "Unknown checkup action.");
+  }
+};
 const asPositions = (value: unknown): ReadonlyArray<EntityPosition> => {
   if (!Array.isArray(value)) throw new HttpError(400, "positions must be an array.");
   return value.map((item) => {
@@ -165,6 +206,10 @@ export function startUiServer(options: {
   /** Scope for primer, explain and new memories. Defaults to the process cwd. */
   readonly context?: ScopeContext;
   readonly uiDir?: string;
+  /** Adds vector scores to explain when the local model is present. */
+  readonly embedder?: CliEmbedder | undefined;
+  /** Where past chats are looked for. Defaults to the user's home. */
+  readonly home?: string | undefined;
   readonly now?: (() => number) | undefined;
 }): Promise<UiServer> {
   if (options.host !== undefined && options.host !== "127.0.0.1") {
@@ -180,6 +225,9 @@ export function startUiServer(options: {
   const exchangeCodes = new Map<string, number>();
   const sessions = new Set<string>();
   const provenance = { sourceKind: "ui" as const };
+  const checkup = createCheckup(store);
+  // One scan at a time: they read a lot, and an apply must see what the previous one staged.
+  let scanning: Promise<unknown> = Promise.resolve();
   let port = 0;
 
   const methods: Record<string, (args: ReadonlyArray<unknown>) => unknown> = {
@@ -200,10 +248,13 @@ export function startUiServer(options: {
       const { history } = asRecord(input ?? {}, "options");
       return store.graph({ history: typeof history === "boolean" ? history : undefined });
     },
-    explain: ([input]) => {
+    explain: async ([input]) => {
       const query = asRecord(input, "query");
+      const text = asString(query.query, "query");
+      const vector = await options.embedder?.embedQuery(text);
       return store.explain({
-        query: asString(query.query, "query"),
+        ...vector,
+        query: text,
         context,
         budget: typeof query.budget === "number" ? query.budget : undefined,
         whyNot: typeof query.whyNot === "string" ? query.whyNot : undefined,
@@ -278,6 +329,27 @@ export function startUiServer(options: {
       );
       return null;
     },
+    checkup: () => checkup.checkup(),
+    "checkup/resolve": ([action]) => checkup.resolveCheckup(asCheckupAction(action)),
+    bootstrap: ([input]) => {
+      const body = asRecord(input ?? {}, "options");
+      const names = asStrings(body.sources, "sources");
+      const sources = resolveSources(names);
+      if (sources === null) throw new HttpError(400, "Unknown source.");
+      const scan = scanning.then((): Promise<BootstrapResult> =>
+        bootstrapHistory({ store, home: options.home, sources, apply: body.apply === true }),
+      );
+      scanning = scan.catch(() => {});
+      return scan;
+    },
+    layout: ([positions]) => {
+      checkup.saveLocalLayout(asPositions(positions));
+      return null;
+    },
+    "layout/reset": () => {
+      checkup.resetLocalLayout();
+      return null;
+    },
     syncStatus: () => options.sync?.status() ?? null,
     syncNow: async () => (options.sync ? await options.sync.syncNow() : null),
   };
@@ -285,26 +357,36 @@ export function startUiServer(options: {
   const streams = new Set<NodeHttp.ServerResponse>();
   let dirty = false;
   let lastData = -1;
-  let lastRevision = -1;
+  let lastSignature = "";
   let poll: ReturnType<typeof setInterval> | undefined;
   let ping: ReturnType<typeof setInterval> | undefined;
+
+  /** Ops, plus the local inbox: checkup candidates arrive without one. */
+  const signature = () => {
+    const inbox = store.db
+      .prepare(
+        "SELECT COUNT(*) AS n, TOTAL(at) AS at, GROUP_CONCAT(DISTINCT state) AS s FROM inbox",
+      )
+      .get();
+    return `${store.opCount()}:${String(inbox?.n)}:${String(inbox?.at)}:${String(inbox?.s)}`;
+  };
 
   const check = () => {
     const data = store.dataVersion();
     if (data === lastData && !dirty) return;
     lastData = data;
     dirty = false;
-    const revision = store.opCount();
-    if (revision === lastRevision) return;
-    lastRevision = revision;
-    const frame = `event: change\ndata: ${JSON.stringify({ revision })}\n\n`;
+    const current = signature();
+    if (current === lastSignature) return;
+    lastSignature = current;
+    const frame = `event: change\ndata: ${JSON.stringify({ revision: store.opCount() })}\n\n`;
     for (const stream of streams) stream.write(frame);
   };
 
   const watch = (res: NodeHttp.ServerResponse) => {
     if (streams.size === 0) {
       lastData = store.dataVersion();
-      lastRevision = store.opCount();
+      lastSignature = signature();
       dirty = false;
       poll = setInterval(() => {
         try {
@@ -420,6 +502,19 @@ export function startUiServer(options: {
       req.on("error", reject);
     });
 
+  const readArgs = async (req: NodeHttp.IncomingMessage): Promise<ReadonlyArray<unknown>> => {
+    const raw = await readBody(req);
+    let body: unknown;
+    try {
+      body = raw === "" ? {} : JSON.parse(raw);
+    } catch {
+      throw new HttpError(400, "Body must be JSON.");
+    }
+    const args = asRecord(body, "body").args ?? [];
+    if (!Array.isArray(args)) throw new HttpError(400, "args must be an array.");
+    return args;
+  };
+
   const serveStatic = (res: NodeHttp.ServerResponse, pathname: string) => {
     const relative =
       pathname === "/" || pathname === "/index.html"
@@ -456,14 +551,15 @@ export function startUiServer(options: {
       return fail(res, 403, "Forbidden origin.");
     }
     let pathname: string;
+    let query: URLSearchParams;
     try {
-      pathname = new URL(req.url ?? "/", "http://127.0.0.1").pathname;
+      ({ pathname, searchParams: query } = new URL(req.url ?? "/", "http://127.0.0.1"));
     } catch {
       return fail(res, 400, "Bad request.");
     }
     if (pathname === "/auth/exchange") {
       if (req.method !== "GET") return fail(res, 405, "Method not allowed.");
-      return exchange(res, new URL(req.url ?? "/", "http://127.0.0.1").searchParams.get("code"));
+      return exchange(res, query.get("code"));
     }
     if (!pathname.startsWith("/api/")) {
       if (req.method !== "GET" && req.method !== "HEAD")
@@ -495,18 +591,13 @@ export function startUiServer(options: {
     const name = pathname.slice("/api/".length);
     if (!Object.hasOwn(methods, name)) return fail(res, 404, "Unknown method.");
     const method = methods[name]!;
-    if (req.method !== "POST") return fail(res, 405, "Method not allowed.");
+    const fromQuery =
+      req.method === "GET" && Object.hasOwn(GET_ARGS, name) ? GET_ARGS[name] : undefined;
+    if (req.method !== "POST" && fromQuery === undefined) {
+      return fail(res, 405, "Method not allowed.");
+    }
     try {
-      const raw = await readBody(req);
-      let body: unknown;
-      try {
-        body = raw === "" ? {} : JSON.parse(raw);
-      } catch {
-        throw new HttpError(400, "Body must be JSON.");
-      }
-      const args = asRecord(body, "body").args ?? [];
-      if (!Array.isArray(args)) throw new HttpError(400, "args must be an array.");
-      const value = await method(args);
+      const value = await method(fromQuery?.(query) ?? (await readArgs(req)));
       sendJson(res, 200, { ok: true, value: value ?? null });
       if (!READ_ONLY.has(name)) dirty = true;
     } catch (error) {

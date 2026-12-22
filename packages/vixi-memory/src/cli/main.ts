@@ -1,4 +1,4 @@
-// personal-memory CLI: the stdio MCP server, the local UI, client installers and maintenance commands.
+// The GrowthRing CLI: the stdio MCP server, the local UI, client installers and maintenance commands.
 // One SQLite file at resolveMemoryPaths() is shared with every app and agent on the machine.
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";
@@ -16,6 +16,7 @@ import type { MemoryState } from "../core/views.ts";
 import type { MemorySyncConfig } from "../sync/types.ts";
 import { runMcpServer } from "../mcp/serve.ts";
 import { DEFAULT_UI_PORT, startUiServer } from "../server/uiServer.ts";
+import { createCliEmbedder } from "./embedder.ts";
 import {
   applyChanges,
   CLIENTS,
@@ -33,6 +34,7 @@ import {
   type InstallClient,
   type InstallTarget,
 } from "./install.ts";
+import { consolidateDaily } from "./upkeep.ts";
 import { cwdContext, openInBrowser, openStore, startSync, VERSION } from "./runtime.ts";
 
 type Values = Record<string, string | boolean | Array<string | boolean> | undefined>;
@@ -57,9 +59,19 @@ export const toolsDir = (env = process.env) =>
     ? NodePath.join(env.VIXI_TOOLS_DIR.trim(), "memory")
     : NodePath.join(NodeOS.homedir(), ".vixi", "tools", "memory");
 
+const isBundled = () => self().endsWith(".mjs");
+
 /** The bundled CLI registers itself; a source checkout registers the installed bundle. */
-const defaultCliPath = () =>
-  self().endsWith(".mjs") ? self() : NodePath.join(toolsDir(), "dist", "cli.mjs");
+const defaultCliPath = () => (isBundled() ? self() : NodePath.join(toolsDir(), "dist", "cli.mjs"));
+
+/** What the user typed to get here: `growthring`, or `cli.mjs` for a copied bundle. */
+const program = () => NodePath.basename(process.argv[1] ?? "") || "growthring";
+
+const installTarget = (values: Values): InstallTarget => ({
+  home: NodePath.resolve(str(values.home) ?? NodeOS.homedir()),
+  node: NodePath.resolve(str(values.node) ?? process.execPath),
+  cli: NodePath.resolve(str(values.cli) ?? defaultCliPath()),
+});
 
 const withStore = async <T>(run: (store: MemoryStore, paths: MemoryPaths) => T | Promise<T>) => {
   const memoryPaths = paths();
@@ -97,16 +109,27 @@ const waitForSignal = () =>
 
 const commands: Record<string, Command> = {
   mcp: {
-    usage: "mcp [--client <name>] [--compat openmemory]",
+    usage: "mcp [--client <name>] [--cwd <dir>] [--no-auto-primer] [--compat openmemory]",
     summary: "Run the stdio MCP server (register this with Claude Code, Codex, Cursor, ...).",
-    options: { client: { type: "string" }, compat: { type: "string" } },
+    options: {
+      client: { type: "string" },
+      compat: { type: "string" },
+      cwd: { type: "string" },
+      "auto-primer": { type: "boolean", default: true },
+    },
     run: async (values) => {
       const compat = str(values.compat);
       if (compat !== undefined && compat !== "openmemory") {
         err(`Unknown --compat ${compat}; only "openmemory" is supported.`);
         return 2;
       }
-      await runMcpServer({ paths: paths(), client: str(values.client), compat });
+      await runMcpServer({
+        paths: paths(),
+        client: str(values.client),
+        compat,
+        cwd: str(values.cwd),
+        autoPrimer: values["auto-primer"] !== false,
+      });
     },
   },
 
@@ -122,6 +145,12 @@ const commands: Record<string, Command> = {
       }
       const memoryPaths = paths();
       const store = openStore(memoryPaths);
+      try {
+        consolidateDaily(store);
+      } catch (error) {
+        err(`consolidation skipped: ${error instanceof Error ? error.message : String(error)}`);
+      }
+      const embedder = createCliEmbedder({ modelsDir: memoryPaths.models });
       let notify = () => {};
       const sync = await startSync(store, memoryPaths, () => notify(), err);
       const server = await startUiServer({
@@ -130,8 +159,10 @@ const commands: Record<string, Command> = {
         sync,
         port,
         context: cwdContext(),
+        embedder,
       });
       notify = server.notify;
+      void embedder.backfill(store);
       const url = `${server.url}#token=${server.token}`;
       out(url);
       if (values.open !== false) openInBrowser(url);
@@ -143,29 +174,38 @@ const commands: Record<string, Command> = {
   },
 
   primer: {
-    usage: "primer [--hook]",
-    summary:
-      "Print the memory primer for this directory. --hook prints Claude Code SessionStart JSON.",
-    options: { hook: { type: "boolean" } },
+    usage: "primer [--hook [--client claude|cursor]]",
+    summary: "Print the memory primer for this directory. --hook prints session-start hook JSON.",
+    options: { hook: { type: "boolean" }, client: { type: "string" } },
     run: async (values) => {
       const memoryPaths = paths();
       if (values.hook === true) {
         // Never fail a session start: no output and exit 0 on any problem.
         try {
           if (!NodeFS.existsSync(memoryPaths.db)) return 0;
+          const cursor = values.client === "cursor";
+          // Cursor runs user hooks in ~/.cursor and names the project in the environment.
+          const context = cwdContext(cursor ? (process.env.CURSOR_PROJECT_DIR ?? "/") : undefined);
           const db = openReadOnly(memoryPaths.db);
-          const primer = buildPrimer(db, scopeChain(cwdContext()), Date.now());
+          const primer = buildPrimer(db, scopeChain(context), Date.now());
           db.close();
           const block = memoryContextBlock({ primer: primer.text });
           if (block !== "") {
             out(
-              JSON.stringify({
-                hookSpecificOutput: { hookEventName: "SessionStart", additionalContext: block },
-              }),
+              JSON.stringify(
+                cursor
+                  ? { additional_context: block }
+                  : {
+                      hookSpecificOutput: {
+                        hookEventName: "SessionStart",
+                        additionalContext: block,
+                      },
+                    },
+              ),
             );
           }
         } catch (error) {
-          err(`personal-memory primer: ${error instanceof Error ? error.message : String(error)}`);
+          err(`growthring primer: ${error instanceof Error ? error.message : String(error)}`);
         }
         return 0;
       }
@@ -200,14 +240,10 @@ const commands: Record<string, Command> = {
         err(`--client must be one of ${CLIENTS.join(", ")}.`);
         return 2;
       }
-      const target: InstallTarget = {
-        home: NodePath.resolve(str(values.home) ?? NodeOS.homedir()),
-        node: NodePath.resolve(str(values.node) ?? process.execPath),
-        cli: NodePath.resolve(str(values.cli) ?? defaultCliPath()),
-      };
+      const target = installTarget(values);
       if (!NodeFS.existsSync(target.cli)) {
         err(
-          `warning: ${target.cli} does not exist yet. Build and install it first: node packages/vixi-memory/scripts/build.mjs --install`,
+          `warning: ${target.cli} does not exist yet. Build and install the CLI first (scripts/build.mjs --install).`,
         );
       }
       if (client === "t3code") return printT3(target);
@@ -241,11 +277,13 @@ const commands: Record<string, Command> = {
 
   import: {
     usage:
-      "import [--source claude-md|agents-md|cursor-rules|mem0|chatgpt|all] [--path <file>] [--dry-run]",
-    summary: "Import rules and memories from other tools. No flags: list what was found.",
+      "import [--source claude-md|agents-md|cursor-rules|mem0|chatgpt|all] [--path <file>] [--include-repo-docs] [--dry-run]",
+    summary:
+      "Import rules and memories from other tools. No flags: list what was found. Agents already load a repo's own docs, so those need --include-repo-docs.",
     options: {
       source: { type: "string" },
       path: { type: "string" },
+      "include-repo-docs": { type: "boolean" },
       "dry-run": { type: "boolean" },
     },
     run: async (values) => {
@@ -255,6 +293,7 @@ const commands: Record<string, Command> = {
       const detected = importers.detectImportSources({
         home: NodeOS.homedir(),
         cwd: process.cwd(),
+        includeRepoDocs: values["include-repo-docs"] === true,
       });
       const SOURCES = ["claude-md", "agents-md", "cursor-rules", "mem0", "chatgpt"] as const;
       type Source = (typeof SOURCES)[number];
@@ -415,6 +454,93 @@ const commands: Record<string, Command> = {
     },
   },
 
+  bootstrap: {
+    usage: "bootstrap [--source all|claude|codex|t3code|chatgpt] [--path <file>] [--apply]",
+    summary:
+      "Find lasting preferences and facts in your past agent chats. Previews unless --apply, which queues them for your review.",
+    options: {
+      source: { type: "string" },
+      path: { type: "string" },
+      apply: { type: "boolean" },
+    },
+    run: async (values) => {
+      const history = await import("../history/index.ts");
+      const source = str(values.source);
+      const path = str(values.path);
+      const sources = history.resolveSources(source === undefined ? undefined : [source]);
+      if (sources === null) {
+        err(`Unknown --source ${source}.`);
+        return 2;
+      }
+      if (path === undefined ? source === "chatgpt" : !sources.includes("chatgpt")) {
+        err("--path takes ChatGPT's conversations.json: --source chatgpt --path <file>.");
+        return 2;
+      }
+      const options = {
+        sources,
+        chatgptPath: path === undefined ? undefined : NodePath.resolve(path),
+        onError: (message: string) => err(`skipped ${message}`),
+      };
+      const memoryPaths = paths();
+      const preview = async () => {
+        // A preview writes nothing, so it must not create or migrate the database either.
+        const db = NodeFS.existsSync(memoryPaths.db) ? openReadOnly(memoryPaths.db) : null;
+        try {
+          return await history.previewHistory({ ...options, db });
+        } finally {
+          db?.close();
+        }
+      };
+      const result =
+        values.apply === true
+          ? await withStore((store) => history.bootstrapHistory({ ...options, store, apply: true }))
+          : await preview();
+      for (const entry of result.sources) {
+        out(
+          `${entry.source.padEnd(12)} ${String(entry.sessions).padStart(5)} chats ${String(entry.candidates).padStart(4)} candidates`,
+        );
+      }
+      if (result.applied) {
+        out(
+          `\n${result.added} added for review. Nothing is remembered until you keep it: open the map with \`${program()} ui\`.`,
+        );
+        return 0;
+      }
+      for (const candidate of result.candidates.slice(0, PREVIEW_CANDIDATES)) {
+        out(`  [${candidate.kind}] ${candidate.statement}`);
+      }
+      const more = result.candidates.length - PREVIEW_CANDIDATES;
+      if (more > 0) out(`  … ${more} more`);
+      out("\nPreview only; nothing was saved. Re-run with --apply to queue these for your review.");
+    },
+  },
+
+  daemon: {
+    usage: "daemon run | install [--apply] | uninstall [--apply] | status",
+    summary:
+      "Watch agent chats in the background and queue lasting facts for your review. Read-only on the chats.",
+    options: {
+      apply: { type: "boolean" },
+      home: { type: "string" },
+      node: { type: "string" },
+      cli: { type: "string" },
+    },
+    run: async (values, positionals) => {
+      switch (positionals[0]) {
+        case "run":
+          return daemonRun();
+        case "install":
+        case "uninstall":
+          return daemonService(positionals[0], values);
+        case "status":
+          return daemonStatus(values);
+        default:
+          err("Usage: daemon run | install [--apply] | uninstall [--apply] | status");
+          return 2;
+      }
+    },
+  },
+
   consolidate: {
     usage: "consolidate",
     summary: "Merge duplicates, flag contradictions, archive dormant memories, rebuild the primer.",
@@ -452,13 +578,14 @@ const commands: Record<string, Command> = {
         err(`Unknown --kind ${kind}.`);
         return 2;
       }
-      return withStore((store) => {
+      return withStore(async (store, memoryPaths) => {
         const result = store.remember(
           { statement, origin: "user", kind, scope: str(values.scope), pin: values.pin === true },
           cwdContext(),
         );
         out(`${result.status} ${result.memory.id} [${result.memory.scope}] ${result.memory.text}`);
         for (const old of result.superseded) out(`  superseded ${old.id} ${old.text}`);
+        await createCliEmbedder({ modelsDir: memoryPaths.models }).backfill(store);
         return 0;
       });
     },
@@ -474,8 +601,10 @@ const commands: Record<string, Command> = {
         err("Usage: recall <query...>");
         return 2;
       }
-      return withStore((store) => {
+      return withStore(async (store, memoryPaths) => {
+        const vector = await createCliEmbedder({ modelsDir: memoryPaths.models }).embedQuery(query);
         const result = store.recall({
+          ...vector,
           query,
           context: cwdContext(),
           budget: Number(str(values.budget) ?? 400),
@@ -517,6 +646,109 @@ const commands: Record<string, Command> = {
         return 0;
       }),
   },
+};
+
+const PREVIEW_CANDIDATES = 10;
+
+const daemonRun = async () => {
+  const { runDaemon } = await import("../daemon/run.ts");
+  const stop = new AbortController();
+  void waitForSignal().then(() => stop.abort());
+  await withStore((store, memoryPaths) =>
+    runDaemon({
+      store,
+      home: NodeOS.homedir(),
+      signal: stop.signal,
+      embedder: createCliEmbedder({ modelsDir: memoryPaths.models }),
+      log: (message) => err(`${new Date().toISOString()} ${message}`),
+    }),
+  );
+  // 0 when another daemon runs too, or the service manager would restart this one forever.
+  return 0;
+};
+
+const daemonPlan = async (values: Values) => {
+  const { planService } = await import("../daemon/service.ts");
+  const memoryPaths = paths();
+  const target = installTarget(values);
+  const plan = planService({
+    ...target,
+    platform: process.platform,
+    logFile: NodePath.join(memoryPaths.dir, "daemon.log"),
+    memoryDir:
+      memoryPaths.dir === resolveMemoryPaths({}, target.home).dir ? undefined : memoryPaths.dir,
+  });
+  return { plan, target };
+};
+
+const daemonService = async (action: "install" | "uninstall", values: Values) => {
+  const { installService, uninstallService } = await import("../daemon/service.ts");
+  const { plan, target } = await daemonPlan(values);
+  if (plan === null) {
+    err(
+      `No service support on ${process.platform}. Keep \`${program()} daemon run\` running instead.`,
+    );
+    return 1;
+  }
+  const apply = values.apply === true;
+  if (action === "uninstall") {
+    if (!apply) {
+      out(
+        NodeFS.existsSync(plan.path)
+          ? `Would stop the daemon and remove ${plan.path}. Re-run with --apply.`
+          : "The daemon is not installed.",
+      );
+      return 0;
+    }
+    out(uninstallService(plan) ? `removed ${plan.path}` : "The daemon is not installed.");
+    return 0;
+  }
+  if (!apply) {
+    out(`${plan.path}\n\n${plan.content}`);
+    out("Preview only. Re-run with --apply to write this file and start the daemon.");
+    return 0;
+  }
+  if (!NodeFS.existsSync(target.cli)) {
+    err(`${target.cli} does not exist, so the daemon could not start. Nothing was changed.`);
+    return 1;
+  }
+  await installService(plan);
+  out(`wrote ${plan.path}\nThe daemon is running. Remove it with \`daemon uninstall --apply\`.`);
+  return 0;
+};
+
+const daemonStatus = async (values: Values) => {
+  const { readLease, isHeld } = await import("../daemon/lease.ts");
+  const { POLL_MS, staleAfter } = await import("../daemon/run.ts");
+  const { plan } = await daemonPlan(values);
+  const row = (label: string, value: string) => out(`${label.padEnd(12)} ${value}`);
+  row("installed", plan !== null && NodeFS.existsSync(plan.path) ? plan.path : "no");
+  const { db: file } = paths();
+  if (!NodeFS.existsSync(file)) {
+    row("running", "no");
+    return 0;
+  }
+  const db = openReadOnly(file);
+  try {
+    const lease = readLease(db);
+    row(
+      "running",
+      lease !== null && isHeld(lease, Date.now(), staleAfter(POLL_MS))
+        ? `pid ${lease.pid}, last poll ${new Date(lease.heartbeat).toISOString()}`
+        : "no",
+    );
+    const count = (sql: string) => String(db.prepare(sql).get()?.n ?? 0);
+    try {
+      row("watching", `${count("SELECT COUNT(*) AS n FROM watch_cursor")} chats`);
+      row("for review", count("SELECT COUNT(*) AS n FROM inbox WHERE state = 'pending'"));
+    } catch {
+      // A database from before these tables: nothing was ever watched.
+      row("watching", "0 chats");
+    }
+  } finally {
+    db.close();
+  }
+  return 0;
 };
 
 const syncConfigFrom = (
@@ -565,7 +797,9 @@ const describeEntries = (client: InstallClient, target: InstallTarget) => {
   const lines = [`${SERVER_NAME} for ${client}:`];
   if (client === "codex") lines.push(codexBlock(target));
   else lines.push(JSON.stringify({ [SERVER_NAME]: serverEntry(target, client) }, null, 2));
-  if (client === "claude") lines.push(`SessionStart hook: ${hookCommand(target)}`);
+  if (client === "claude" || client === "cursor") {
+    lines.push(`session start hook: ${hookCommand(target, client)}`);
+  }
   return `${lines.join("\n")}\n`;
 };
 
@@ -695,19 +929,30 @@ const doctor = async () => {
   );
   for (const client of CLIENTS) {
     for (const path of configPaths(client, NodeOS.homedir())) {
-      if (installed.some((entry) => entry.path === path)) row("", `${client}: ${path}`);
+      const entry = installed.find((found) => found.path === path);
+      if (entry === undefined) continue;
+      if (entry.legacy) {
+        warn(
+          "",
+          `${client}: ${path} uses the old server name; run install --client ${client} --apply`,
+        );
+      } else row("", `${client}: ${path}`);
     }
   }
 
-  const installedCli = NodePath.join(toolsDir(), "dist", "cli.mjs");
-  if (!NodeFS.existsSync(installedCli)) {
-    row("installed cli", `not installed (${installedCli})`);
+  if (isBundled()) {
+    row("cli", self());
   } else {
-    const head = NodeFS.readFileSync(installedCli, "utf8").slice(0, 400);
-    const version = /personal-memory-cli (\S+)/.exec(head)?.[1] ?? "unknown";
-    if (version === VERSION || VERSION === "dev")
-      row("installed cli", `${version} (${installedCli})`);
-    else warn("installed cli", `${version} differs from this build ${VERSION} (${installedCli})`);
+    const installedCli = defaultCliPath();
+    const head = NodeFS.existsSync(installedCli)
+      ? NodeFS.readFileSync(installedCli, "utf8").slice(0, 400)
+      : null;
+    row(
+      "installed cli",
+      head === null
+        ? `not installed (${installedCli})`
+        : `${/(?:growthring|personal-memory)-cli (\S+)/.exec(head)?.[1] ?? "unknown"} (${installedCli})`,
+    );
   }
   return problems === 0 ? 0 : 1;
 };
@@ -738,13 +983,13 @@ const downloadModel = async () => {
 
 const help = () => {
   const lines = [
-    `personal-memory ${VERSION}: one local memory for every coding agent.`,
+    `growthring ${VERSION}: one local memory for every coding agent.`,
     "",
-    "Usage: cli.mjs <command> [options]   (cli.mjs <command> --help for details)",
+    `Usage: ${program()} <command> [options]   (${program()} <command> --help for details)`,
     "",
     ...Object.entries(commands).map(([name, command]) => `  ${name.padEnd(12)} ${command.summary}`),
     "",
-    `Data: ${paths().dir} (MEMORY_DIR or VIXI_MEMORY_DIR to override)`,
+    `Data: ${paths().dir} (MEMORY_DIR to override)`,
   ];
   out(lines.join("\n"));
 };
@@ -775,12 +1020,12 @@ export async function main(argv: ReadonlyArray<string>): Promise<number> {
     }) as { values: Values; positionals: Array<string> };
   } catch (error) {
     err(
-      `${error instanceof Error ? error.message : String(error)}\nUsage: cli.mjs ${command.usage}`,
+      `${error instanceof Error ? error.message : String(error)}\nUsage: ${program()} ${command.usage}`,
     );
     return 2;
   }
   if (parsed.values.help === true) {
-    out(`Usage: cli.mjs ${command.usage}\n\n${command.summary}`);
+    out(`Usage: ${program()} ${command.usage}\n\n${command.summary}`);
     return 0;
   }
   try {

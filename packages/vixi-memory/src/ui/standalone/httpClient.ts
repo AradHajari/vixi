@@ -36,12 +36,8 @@ export function createHttpClient(options: HttpClientOptions): MemoryClient {
   const headers: Record<string, string> =
     options.token === COOKIE_SESSION ? { [CSRF_HEADER]: "1" } : { [TOKEN_HEADER]: options.token };
 
-  const call = async <T>(method: string, args: ReadonlyArray<unknown>): Promise<T> => {
-    const response = await doFetch(`${base}/api/${method}`, {
-      method: "POST",
-      headers: { ...headers, "content-type": "application/json" },
-      body: JSON.stringify({ args }),
-    });
+  const send = async <T>(path: string, init: RequestInit): Promise<T> => {
+    const response = await doFetch(`${base}/api/${path}`, init);
     if (response.status === 403) options.onUnauthorized?.();
     const body = (await response.json().catch(() => null)) as
       | { readonly ok: true; readonly value: T }
@@ -51,6 +47,14 @@ export function createHttpClient(options: HttpClientOptions): MemoryClient {
     if (!body.ok) throw new Error(body.error);
     return body.value;
   };
+
+  const call = <T>(method: string, args: ReadonlyArray<unknown>): Promise<T> =>
+    send(method, {
+      method: "POST",
+      headers: { ...headers, "content-type": "application/json" },
+      body: JSON.stringify({ args }),
+    });
+  const get = <T>(path: string): Promise<T> => send(path, { method: "GET", headers });
 
   const listeners = new Set<() => void>();
   let controller: AbortController | null = null;
@@ -101,7 +105,10 @@ export function createHttpClient(options: HttpClientOptions): MemoryClient {
   return {
     list: (input) => call("list", [input]),
     get: (id) => call("get", [id]),
-    graph: (options) => call("graph", options === undefined ? [] : [options]),
+    graph: (options) =>
+      get(
+        options?.history === undefined ? "graph" : `graph?history=${options.history ? "1" : "0"}`,
+      ),
     explain: (input) => call("explain", [input]),
     primer: () => call("primer", []),
     activity: (limit) => call("activity", [limit]),
@@ -111,6 +118,15 @@ export function createHttpClient(options: HttpClientOptions): MemoryClient {
     moveEntity: (id, x, y) => call("moveEntity", [id, x, y]),
     placeEntities: (positions) => call("placeEntities", [positions]),
     connect: (input) => call("connect", [input]),
+    checkup: () => get("checkup"),
+    resolveCheckup: (action) => call("checkup/resolve", [action]),
+    bootstrap: (options) => call("bootstrap", options === undefined ? [] : [options]),
+    saveLocalLayout: async (positions) => {
+      await call("layout", [positions]);
+    },
+    resetLocalLayout: async () => {
+      await call("layout/reset", []);
+    },
     syncStatus: () => call("syncStatus", []),
     syncNow: () => call("syncNow", []),
     subscribe(onChange) {

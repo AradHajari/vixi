@@ -49,12 +49,14 @@ export const errorMessage = (error: unknown) =>
 export function createMcpHandler(options: {
   readonly name: string;
   readonly version: string;
-  readonly instructions?: string;
+  /** Called on the first `initialize`; the answer is then frozen, so prompt caches stay valid. */
+  readonly instructions?: ((clientName: string | undefined) => string) | undefined;
   readonly tools: ReadonlyArray<ToolDef>;
   readonly resources: ReadonlyArray<ResourceDef>;
 }) {
   const tools = new Map(options.tools.map((tool) => [tool.name, tool]));
   const resources = new Map(options.resources.map((resource) => [resource.uri, resource]));
+  let instructions: string | undefined;
   return async function handle(message: unknown): Promise<Json | null> {
     if (!isRecord(message) || typeof message.method !== "string") {
       return isRecord(message) && "id" in message
@@ -68,6 +70,8 @@ export function createMcpHandler(options: {
     switch (message.method) {
       case "initialize": {
         const asked = params.protocolVersion;
+        const client = isRecord(params.clientInfo) ? params.clientInfo.name : undefined;
+        instructions ??= options.instructions?.(typeof client === "string" ? client : undefined);
         return ok({
           protocolVersion:
             typeof asked === "string" && SUPPORTED_PROTOCOLS.includes(asked)
@@ -75,7 +79,7 @@ export function createMcpHandler(options: {
               : DEFAULT_PROTOCOL,
           capabilities: { tools: {}, resources: {} },
           serverInfo: { name: options.name, version: options.version },
-          ...(options.instructions === undefined ? {} : { instructions: options.instructions }),
+          ...(instructions === undefined ? {} : { instructions }),
         });
       }
       case "notifications/initialized":

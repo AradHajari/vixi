@@ -54,10 +54,14 @@ const listMdc = (dir: string): ReadonlyArray<string> => {
   }
 };
 
-/** Existence checks only, confined to `home` and `cwd`: nothing is read. */
+/**
+ * Existence checks only, confined to `home` and `cwd`: nothing is read. A repo's own docs are
+ * left out by default, because agents already load them from git.
+ */
 export const detectImportSources = (options: {
   readonly home: string;
   readonly cwd?: string | undefined;
+  readonly includeRepoDocs?: boolean | undefined;
 }): ReadonlyArray<{ readonly source: ImportSource; readonly path: string }> => {
   const found: Array<{ source: ImportSource; path: string }> = [];
   const add = (source: ImportSource, path: string) => {
@@ -66,7 +70,11 @@ export const detectImportSources = (options: {
   add("claude-md", NodePath.join(options.home, ".claude", "CLAUDE.md"));
   add("agents-md", NodePath.join(options.home, ".codex", "AGENTS.md"));
   const cwd = options.cwd;
-  if (cwd !== undefined && NodePath.resolve(cwd) !== NodePath.resolve(options.home)) {
+  if (
+    options.includeRepoDocs === true &&
+    cwd !== undefined &&
+    NodePath.resolve(cwd) !== NodePath.resolve(options.home)
+  ) {
     add("claude-md", NodePath.join(cwd, "CLAUDE.md"));
     add("claude-md", NodePath.join(cwd, ".claude", "CLAUDE.md"));
     add("agents-md", NodePath.join(cwd, "AGENTS.md"));
