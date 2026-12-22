@@ -10,7 +10,8 @@
 @import "./pages.css";
 
 /* Arial, stretched to the width and height of the web fonts, so that nothing moves when they arrive. The numbers are
-   the average width of this site's text in each font over its width in Arial, and the ascent and descent to match. */
+   the average width of this site's text in each font over its width in Arial, and the ascent and descent to match.
+   The web fonts are not preloaded on purpose: that held up the first paint by 0.15 s on a phone. */
 @font-face {
   font-family: "Inter Fallback";
   font-weight: 100 500;
