@@ -1,0 +1,198 @@
+---
+const presets = [
+  { name: "Once", days: [10] },
+  { name: "Every month", days: Array.from({ length: 12 }, (_, i) => 10 + i * 30) },
+  { name: "Weekly, in spring only", days: Array.from({ length: 7 }, (_, i) => 70 + i * 7) },
+];
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const x = (day: number) => 44 + (day / 365) * 900;
+const y = (weight: number) => 250 - weight * 220;
+---
+
+{/* The curve is worked out by the same rule as src/strength.ts in the Vixi Memory repository. */}
+<strength-chart>
+  <div class="top">
+    <p>How heavy a memory is over a year. Click the chart to mention it on that day.</p>
+    <div class="presets" role="group" aria-label="When it came up">
+      {presets.map((preset, index) => (
+        <button type="button" data-days={preset.days.join()} aria-pressed={index === 1}>{preset.name}</button>
+      ))}
+    </div>
+  </div>
+  <svg viewBox="0 0 960 306" role="img" aria-label="Weight of a memory over a year">
+    {[0, 0.5, 1].map((weight) => (
+      <>
+        <line x1="44" x2="944" y1={y(weight)} y2={y(weight)} />
+        <text x="32" y={y(weight) + 4} class="end">{weight}</text>
+      </>
+    ))}
+    {months.map((month, index) => <text x={x(index * 30.4)} y="296">{month}</text>)}
+    <path class="area"></path>
+    <path class="curve"></path>
+    <path class="marks"></path>
+  </svg>
+  <p class="sum" aria-live="polite"></p>
+</strength-chart>
+
+<script>
+  const CLOCKS = [1, 8, 64, 512];
+  const speeds = CLOCKS.map((days) => days ** -0.5);
+  const shares = speeds.map((speed) => speed / speeds.reduce((sum, one) => sum + one));
+  const strength = (days: number) =>
+    CLOCKS.reduce((sum, half, index) => sum + shares[index]! * 2 ** (-days / half), 0);
+  const x = (day: number) => 44 + (day / 365) * 900;
+  const y = (weight: number) => 250 - weight * 220;
+
+  class StrengthChart extends HTMLElement {
+    connectedCallback() {
+      const svg = this.querySelector("svg")!;
+      const buttons = [...this.querySelectorAll<HTMLButtonElement>("button")];
+      const [area, curve, marks] = ["area", "curve", "marks"].map((name) => this.querySelector(`.${name}`)!);
+      const sum = this.querySelector(".sum")!;
+      let said: number[] = [];
+
+      const weightOn = (day: number) => {
+        const total = said.filter((at) => at <= day).reduce((all, at) => all + strength(day - at), 0);
+        return total / (total + 0.1);
+      };
+      const draw = () => {
+        const points: string[] = [];
+        const first = Math.min(...said);
+        for (let day = first; day <= 365; day += 0.5) points.push(`${x(day).toFixed(1)} ${y(weightOn(day)).toFixed(1)}`);
+        curve.setAttribute("d", `M${points.join("L")}`);
+        area.setAttribute("d", `M${x(first).toFixed(1)} 250L${points.join("L")}L944 250Z`);
+        marks.setAttribute("d", said.map((day) => `M${x(day).toFixed(1)} 258v12`).join(""));
+        const times = said.length === 1 ? "one mention" : `${said.length} mentions`;
+        sum.textContent = `After ${times}, its weight at the end of the year is ${weightOn(365).toFixed(2)}.`;
+      };
+      const choose = (button: HTMLButtonElement) => {
+        said = button.dataset.days!.split(",").map(Number);
+        for (const one of buttons) one.setAttribute("aria-pressed", String(one === button));
+        draw();
+      };
+      for (const button of buttons) button.addEventListener("click", () => choose(button));
+      svg.addEventListener("click", (event) => {
+        const box = svg.getBoundingClientRect();
+        const day = ((((event.clientX - box.left) / box.width) * 960 - 44) / 900) * 365;
+        if (day < 0 || day > 365) return;
+        said = [...said, day];
+        for (const one of buttons) one.setAttribute("aria-pressed", "false");
+        draw();
+      });
+      choose(buttons[1]!);
+    }
+  }
+  customElements.define("strength-chart", StrengthChart);
+</script>
+
+<style>
+  strength-chart {
+    display: block;
+    margin-block: 32px;
+    padding: 24px 28px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--bg-elev);
+  }
+
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 32px;
+  }
+
+  p {
+    color: var(--fg-muted);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  button {
+    padding: 7px 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    color: var(--fg-muted);
+    font-size: 14px;
+  }
+
+  button:hover {
+    color: var(--fg);
+  }
+
+  button[aria-pressed="true"] {
+    border-color: var(--vixi-star);
+    color: var(--fg);
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 16px;
+    cursor: crosshair;
+  }
+
+  line {
+    stroke: var(--border);
+  }
+
+  text {
+    fill: var(--fg-dim);
+    font-size: 13px;
+  }
+
+  .end {
+    text-anchor: end;
+  }
+
+  .area {
+    fill: var(--vixi-star);
+    opacity: 0.1;
+  }
+
+  .curve {
+    fill: none;
+    stroke: var(--vixi-star);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+  }
+
+  .marks {
+    stroke: var(--vixi-star);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+
+  .sum {
+    margin-top: 12px;
+    color: var(--fg);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 720px) {
+    strength-chart {
+      padding: 18px 16px;
+    }
+
+    text {
+      font-size: 24px;
+    }
+
+    text:nth-of-type(odd):not(.end) {
+      display: none;
+    }
+  }
+</style>
