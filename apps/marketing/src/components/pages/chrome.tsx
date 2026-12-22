@@ -426,11 +426,11 @@ function Demos() {
                   <p className="mt-4 text-[14px] leading-relaxed text-muted">{demo.note}</p>
                 )}
               </div>
-              <dl className="flex gap-8 sm:gap-12">
+              <dl className="grid grid-cols-3 gap-4 sm:flex sm:gap-12">
                 {demo.facts.map(([value, what]) => (
                   <div key={what} className="flex flex-col-reverse justify-end gap-1">
                     <dt className="max-w-[14ch] text-[14px] leading-snug text-muted">{what}</dt>
-                    <dd className="font-display text-[clamp(28px,3vw,40px)] font-semibold leading-none tracking-[-0.03em] tabular-nums text-ink">
+                    <dd className="whitespace-nowrap font-display text-[clamp(28px,3vw,40px)] font-semibold leading-none tracking-[-0.03em] tabular-nums text-ink">
                       {value}
                     </dd>
                   </div>
