@@ -120,6 +120,8 @@ async function exportVariant(
     fav16: string;
     fav32: string;
     favIco: string;
+    favSvg: string;
+    favDarkSvg?: string;
     winIco: string;
     iconComposerTextSvg: string;
   },
@@ -140,6 +142,10 @@ async function exportVariant(
   const f16 = await renderPng(faviconSvg, 16);
   const f32 = await renderPng(faviconSvg, 32);
   const f48 = await renderPng(faviconSvg, 48);
+  writeFile(targets.favSvg, `${faviconSvg}\n`);
+  if (targets.favDarkSvg) {
+    writeFile(targets.favDarkSvg, `${buildBareMarkSvg("#FFFFFF", "#EF4036", 12)}\n`);
+  }
   writeFile(targets.fav16, f16);
   writeFile(targets.fav32, f32);
   writeFile(
@@ -181,6 +187,8 @@ async function main(): Promise<void> {
     fav16: BRAND_ASSET_PATHS.productionWebFavicon16Png,
     fav32: BRAND_ASSET_PATHS.productionWebFavicon32Png,
     favIco: BRAND_ASSET_PATHS.productionWebFaviconIco,
+    favSvg: BRAND_ASSET_PATHS.productionWebFaviconSvg,
+    favDarkSvg: BRAND_ASSET_PATHS.productionWebFaviconDarkSvg,
     winIco: BRAND_ASSET_PATHS.productionWindowsIconIco,
     iconComposerTextSvg: "assets/prod/app-icon.icon/Assets/text.svg",
   });
@@ -195,6 +203,7 @@ async function main(): Promise<void> {
     fav16: BRAND_ASSET_PATHS.developmentWebFavicon16Png,
     fav32: BRAND_ASSET_PATHS.developmentWebFavicon32Png,
     favIco: BRAND_ASSET_PATHS.developmentWebFaviconIco,
+    favSvg: BRAND_ASSET_PATHS.developmentWebFaviconSvg,
     winIco: BRAND_ASSET_PATHS.developmentWindowsIconIco,
     iconComposerTextSvg: "assets/dev/app-icon.icon/Assets/text.svg",
   });
@@ -209,6 +218,7 @@ async function main(): Promise<void> {
     fav16: BRAND_ASSET_PATHS.nightlyWebFavicon16Png,
     fav32: BRAND_ASSET_PATHS.nightlyWebFavicon32Png,
     favIco: BRAND_ASSET_PATHS.nightlyWebFaviconIco,
+    favSvg: BRAND_ASSET_PATHS.nightlyWebFaviconSvg,
     winIco: BRAND_ASSET_PATHS.nightlyWindowsIconIco,
     iconComposerTextSvg: "assets/nightly/app-icon.icon/Assets/text.svg",
   });
@@ -227,10 +237,14 @@ async function main(): Promise<void> {
   // 3. Marketing and docs public
   for (const file of [
     ["assets/prod/t3-black-web-favicon.ico", "apps/marketing/public/favicon.ico"],
+    ["assets/prod/t3-black-web-favicon.svg", "apps/marketing/public/favicon.svg"],
+    ["assets/prod/t3-black-web-favicon-dark.svg", "apps/marketing/public/favicon-dark.svg"],
     ["assets/prod/t3-black-web-favicon-16x16.png", "apps/marketing/public/favicon-16x16.png"],
     ["assets/prod/t3-black-web-favicon-32x32.png", "apps/marketing/public/favicon-32x32.png"],
     ["assets/prod/t3-black-web-apple-touch-180.png", "apps/marketing/public/apple-touch-icon.png"],
     ["assets/prod/t3-black-web-favicon.ico", "apps/docs/public/favicon.ico"],
+    ["assets/prod/t3-black-web-favicon.svg", "apps/docs/public/favicon.svg"],
+    ["assets/prod/t3-black-web-favicon-dark.svg", "apps/docs/public/favicon-dark.svg"],
     ["assets/prod/t3-black-web-apple-touch-180.png", "apps/docs/public/apple-touch-icon.png"],
   ] as const) {
     fs.copyFileSync(path.join(ROOT, file[0]), path.join(ROOT, file[1]));
