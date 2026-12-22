@@ -18090,6 +18090,8 @@
   "f871909aaf83af27": "Esquecer",
   "1afc48e87da94eda": "Esquecida",
   "13189147b8e6d508": ["Não deu certo: ", ["reason"]],
+  "1c9bfdf64eca060d": [["agent"], " salvou isto"],
+  "2f1fd07140dace17": [["agent"], " consultou isto"],
   "b6f1a621417a5a55": "Maior significa mais forte. Aproxime para ver mais.",
   "82b10d50406f35b8": "O nome compartilhado deste grupo de projetos na barra lateral e nas listas de threads.",
   "5c0bce378e4ca231": "Redefinir o nome do projeto para o padrão",

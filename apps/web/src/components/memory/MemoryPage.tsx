@@ -155,6 +155,12 @@ function useMemoryStrings(): Strings {
     forgotten: gt({ context: "a remembered fact was deleted" })`Forgotten`,
     undo: gt`Undo`,
     failed: gt`That did not work: ${{ reason }}`,
+    agentSaved: gt({
+      context: "shown on the map beside a remembered fact",
+    })`${{ agent }} saved this`,
+    agentRead: gt({
+      context: "shown on the map beside a remembered fact",
+    })`${{ agent }} looked this up`,
     legend: gt`Bigger means stronger. Zoom in for more.`,
   };
 }
