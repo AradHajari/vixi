@@ -3,9 +3,10 @@ import { ComputerPage } from "../components/pages/computer";
 import Layout from "../layouts/Layout.astro";
 import { breadcrumbJsonLd, toolJsonLd } from "../lib/seo";
 import { VIXI_COMPUTER_REPOSITORY_URL } from "../lib/site";
+import "../styles/tool-page.css";
 
 const description =
-  "An open-source MCP server, local daemon, and native macOS overlay that let Claude Code, Codex, Cursor and other agents operate native desktop apps in the background without stealing your focus.";
+  "How an open-source MCP server lets coding agents work in the apps on your Mac, in windows you are not using, with fewer calls and fewer tokens: the architecture, the measurements and the code.";
 const jsonLd = [
   toolJsonLd({
     name: "Vixi Computer Use",
@@ -22,7 +23,7 @@ const jsonLd = [
 ---
 
 <Layout
-  title="Vixi Computer Use: background desktop control for AI agents"
+  title="Vixi Computer Use: desktop control built for language models"
   description={description}
   jsonLd={jsonLd}
 >

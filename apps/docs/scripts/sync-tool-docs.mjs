@@ -34,8 +34,9 @@ const TOOLS = [
     name: "Vixi Computer Use",
     page: "https://tavix.dev/computer",
     videos: {
-      "docs/media/paint-starry-night.gif": ["paint-starry-night", 1440, 900],
-      "docs/media/excel-budget.gif": ["excel-budget", 1440, 900],
+      "docs/media/sheet-demo.gif": ["sheet", 1440, 900],
+      "docs/media/painting-demo.gif": ["painting", 1440, 900],
+      "docs/media/housing-demo.gif": ["housing", 1440, 900],
     },
     pages: {
       "README.md": ["vixi-computer", "Guide"],

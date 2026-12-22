@@ -7,81 +7,124 @@ sidebar:
 
 > From the [vixi-computer repository](https://github.com/AradHajari/vixi-computer/blob/main/docs/PROTOCOL.md).
 
-Wire interfaces between the MCP server, the local daemon, the OS driver, and the macOS overlay.
+The messages between Vixi's parts. All of them are one JSON object per line.
 
-## 1. MCP stdio (`vixi-computer mcp`)
+## MCP (`vixi-computer mcp`)
 
-Newline-delimited JSON-RPC 2.0 on stdin/stdout (MCP `2025-11-25`, older versions accepted).
+JSON-RPC 2.0 on stdin and stdout, MCP `2025-11-25` and older versions.
 
-- `initialize` → returns `capabilities: { tools: {} }`, `serverInfo`, and concise `instructions`.
-  Does **not** start the daemon eagerly so `initialize` and `tools/list` answer in ~1 ms.
-- `tools/list` → returns all 8 `computer_*` tools with full MCP annotations (`title`,
-  `readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`).
-- `tools/call` → validates arguments locally, connects to (or starts with a sanitized environment)
-  the daemon, and forwards `tool.call`.
-- `notifications/cancelled` → forwards `stop { threadId }` to the daemon to abort in-flight work.
-- `elicitation/create` (server → client) → used when the MCP host supports elicitation and an
-  action returns `status: "consent_required"`. Hosts without elicitation receive a one-time
-  loopback consent URL (`http://127.0.0.1:<ephemeral>/?t=<48-hex>`).
+- `initialize` and `tools/list` answer without starting the daemon.
+- `tools/call` checks the arguments, connects to the daemon (starting it if needed) and forwards the call.
+- `notifications/cancelled` stops that call, and leaves the session's other calls alone.
+- `elicitation/create` goes to clients that support it when a call needs your approval. For the others the result contains a
+  one-time link to a local page (`http://127.0.0.1:<port>/?t=<token>`) that asks the same question.
 
-## 2. Local daemon socket (`vixi-computer serve`)
+## Daemon (`vixi-computer serve`)
 
-Newline-delimited JSON over `~/.vixi-computer/daemon.sock` (mode `0600` inside a `0700` directory;
-`\\.\pipe\vixi-computer` on Windows). Maximum line buffer: 4 MiB server-side, 32 MiB client-side.
+`~/.vixi-computer/daemon.sock`, mode `0600` in a `0700` directory (`\\.\pipe\vixi-computer` on Windows). A line may be up to
+4 MiB. A client may have several requests open.
 
-### Requests (`{ id, method, params? }`)
+Requests are `{ id, method, params? }`. Answers are `{ id, ok: true, result }` or `{ id, ok: false, error }`.
 
-| Method               | Params                   | Returns                                                                  |
-| -------------------- | ------------------------ | ------------------------------------------------------------------------ |
-| `health`             | —                        | `HealthReport` (`platform`, `driverVersion`, `ok`, `missing`, `actions`) |
-| `tool.call`          | `{ name, args, caller }` | `ToolOutcome`                                                            |
-| `consent.list`       | —                        | `ConsentRequest[]`                                                       |
-| `consent.respond`    | `{ requestId, scope }`   | `{ ok: boolean }` (`scope`: `once` \| `session` \| `always` \| `deny`)   |
-| `stop`               | `{ threadId? }`          | `{ cancelled, released }`                                                |
-| `stream.subscribe`   | `{ windowId, maxFps? }`  | `{ streamId }`                                                           |
-| `stream.unsubscribe` | `{ streamId }`           | `{ ok: true }`                                                           |
-| `stream.ack`         | `{ streamId, seq }`      | `{ ok: true }`                                                           |
-| `audit.tail`         | `{ limit? }`             | recent entries from `audit.jsonl` (max 500)                              |
-| `grants.list`        | —                        | sorted `appId[]` with standing `always` grants                           |
-| `grants.revoke`      | `{ appIds }`             | `{ revoked: number }`                                                    |
-| `shutdown`           | —                        | `{ ok: true }` (drains `stop()`, closes driver/overlay, exits)           |
+| Method               | Params                            | Result                                                               |
+| -------------------- | --------------------------------- | -------------------------------------------------------------------- |
+| `version`            |                                   | `{ version }`                                                        |
+| `health`             |                                   | `{ platform, driverVersion, ok, missing, actions }`                  |
+| `tool.call`          | `{ name, args, caller, callId? }` | a tool outcome, see below                                            |
+| `tool.cancel`        | `{ threadId, callId }`            | `{ ok }`; stops that one call                                        |
+| `consent.list`       |                                   | approvals that wait for an answer                                    |
+| `consent.respond`    | `{ requestId, scope }`            | `{ ok }`; scope is `once`, `session`, `always` or `deny`             |
+| `stop`               | `{ threadId? }`                   | `{ cancelled, released }`; without a thread it stops everyone's work |
+| `stream.subscribe`   | `{ windowId, maxFps? }`           | `{ streamId }`                                                       |
+| `stream.ack`         | `{ streamId, seq }`               | `{ ok }`; frames stop until earlier ones are acknowledged            |
+| `stream.unsubscribe` | `{ streamId }`                    | `{ ok }`                                                             |
+| `audit.tail`         | `{ limit? }`                      | the last entries of `audit.jsonl`                                    |
+| `grants.list`        |                                   | apps with a standing approval                                        |
+| `grants.revoke`      | `{ appIds }`                      | `{ revoked }`                                                        |
+| `shutdown`           |                                   | `{ ok }`                                                             |
 
-### Server-pushed events (`{ event, ... }`)
+The daemon also sends `{ event: "consent", request }`, `{ event: "frame", frame }` and `{ event: "stream.ended", streamId }`.
+When a connection closes, the work of the threads it called for stops.
 
-| Event          | Payload                                                                          |
-| -------------- | -------------------------------------------------------------------------------- |
-| `frame`        | `{ frame: { streamId, seq, windowId, width, height, mime, data, cursor?, at } }` |
-| `consent`      | `{ request: ConsentRequest }`                                                    |
-| `stream.ended` | `{ streamId }`                                                                   |
+### Tool outcomes
 
-### `ToolOutcome` statuses
+Every outcome has a `status`:
 
-Every tool call returns a discriminated union on `status`:
+| Status             | Meaning                                                           |
+| ------------------ | ----------------------------------------------------------------- |
+| `ok`               | `result` holds the answer: often `screen_text` and `screenshots`  |
+| `setup_required`   | the driver or a permission is `missing`; `actions` say what to do |
+| `consent_required` | you have to approve; `requestId` identifies the question          |
+| `not_found`        | no running app or window matches                                  |
+| `blocked`          | the app is never available, or you declined it                    |
+| `handoff`          | a person has to do this, such as typing a password                |
+| `error`            | `code` is one of those below; `message` says what to do           |
 
-- `ok` — `{ status: "ok", result }`
-- `setup_required` — missing driver or OS permissions (`accessibility`, `screen_recording`, `display`) with deep links
-- `consent_required` — waiting for user approval (`requestId`, `appId`, `reason`)
-- `not_found` — no running app/window matched
-- `blocked` — permanently blocked app or user-declined app
-- `handoff` — password field detected or agent requested human takeover
-- `error` — `{ status: "error", code, message }` with `code` in:
-  `invalid`, `background_unavailable`, `no_visible_change`, `lease_busy`, `user_active`,
-  `stale_observation`, `stopped`, `driver_error`.
+`handoff` and `error` may have `seen`, with the windows as the steps left them. Over MCP an `ok` answer is only the text and
+the pictures; anything else starts with a line of JSON that has the status.
 
-## 3. Native macOS overlay (`vixi-overlay`)
+| Error code          | Meaning                                                         |
+| ------------------- | --------------------------------------------------------------- |
+| `invalid`           | wrong arguments                                                 |
+| `stale_observation` | a ref or pixel is from before the window changed: read it again |
+| `lease_busy`        | another agent is using the window                               |
+| `user_active`       | the step needs the front window and you were typing             |
+| `user_stopped`      | you pressed Stop on the window                                  |
+| `user_took_over`    | you pressed Take over on the window                             |
+| `no_visible_change` | a stroke left the window as it was                              |
+| `stopped`           | the call was cancelled                                          |
+| `driver_error`      | the step failed; the message names it                           |
 
-Newline-delimited JSON on stdin/stdout between the daemon and the Swift helper.
+## Overlay
 
-### Daemon → `vixi-overlay`
+`vixi-overlay` reads commands on stdin and writes events to stdout. It exits when stdin ends. Coordinates are points from the
+window's top-left corner.
 
-- `{"op":"attach","windowId":123,"app":"Calculator","note":"Clicking","threadId":"..."}`
-- `{"op":"cursor","windowId":123,"x":80,"y":120,"toX":160,"toY":120,"action":"click","label":"Clicking"}`
-- `{"op":"note","windowId":123,"note":"Inspecting window"}`
-- `{"op":"detach","windowId":123}`
-- `{"op":"detach_all"}`
+| Command                                      | Effect                                                                                      |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `{ op: "strings", strings }`                 | the words on the bar and banner; `strings.rtl` mirrors them                                 |
+| `{ op: "set", windowId, state, app }`        | outline and bar: `active`, `idle`, `takeover` or `stopped`                                  |
+| `{ op: "cursor", windowId, id?, cursor }`    | shows a step; with an `id` the overlay answers                                              |
+| `{ op: "handoff", windowId, open, message }` | the "Your turn" banner                                                                      |
+| `{ op: "interactive", on }`                  | whether the bar takes clicks; off while a step needs the front, so that none can land on it |
+| `{ op: "remove", windowId }`                 | takes everything off the window                                                             |
 
-### `vixi-overlay` → Daemon
+`cursor` is `{ action, label, at?, to?, ms?, up?, live? }`. `action` is `move`, `click`, `dblclick`, `rightclick`, `type`,
+`scroll`, `hover` or `drag`. Without `at` the cursor rests in the corner and shows the label. `to` and `ms` are the end and
+the length of a drag. `live` follows a moving pen without a glide.
 
-- `{"event":"action","action":"stop","windowId":123,"threadId":"..."}` — cancels the agent without changing focus.
-- `{"event":"action","action":"take_control","windowId":123,"threadId":"..."}` — cancels the agent and brings the window forward for the user.
-- `{"event":"window_closed","windowId":123}` — target window disappeared; daemon clears overlay tracking.
+| Event                                   | Meaning                                                                         |
+| --------------------------------------- | ------------------------------------------------------------------------------- |
+| `{ event: "cursor", id, ms, visible }`  | the cursor arrives in `ms`; `visible` is false when nobody could see the window |
+| `{ event: "button", windowId, action }` | `takeover`, `stop`, `handback`, `dismiss` or `handoff_continue`                 |
+| `{ event: "window_closed", windowId }`  | the window is gone                                                              |
+
+## The native app
+
+`~/.vixi-computer/app.sock`, mode `0600`, served by `Vixi Computer Use.app` to processes of the same user. One request per
+connection. `windowId` is the window server's number of a window, and coordinates are points from its top-left corner.
+
+| Request                                                          | Effect                                                                                        |
+| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `{ user: true }`                                                 | `{ idleMs, pid?, windowId? }`: how long ago you last did something, and the window you are in |
+| `{ focus: { pid, windowId } }`                                   | `{ here, password?, … }`: what has the keyboard in a window, see below                        |
+| `{ cell: { pid, windowId, at: [x, y] } }`                        | `{ cell? }`: the address of the spreadsheet cell at a point, if the app says so               |
+| `{ makeKey: { pid, windowId, again } }`                          | gives the app's keyboard to one of its windows, behind yours; `again` even if it is there     |
+| `{ keepBack: { id, pid? } }`                                     | sends an app back that puts itself in front, until the connection closes                      |
+| `{ letForward: { holdsKeys } }`                                  | lets any app have the front, and may hold back what you type, until the connection closes     |
+| `{ reopen: pid }`                                                | makes an app without a window open one, behind yours, as a click on its icon in the Dock does |
+| `{ quit: pid }`                                                  | asks an app to quit                                                                           |
+| `{ bringForward: { pid, windowId? } }`                           | puts an app in front, with one window                                                         |
+| `{ windowId, click: { at: [x, y], count, isRight, modifiers } }` | clicks in a window whose app doesn't say what is in it; a `count` of 0 only moves the mouse   |
+| `{ windowId, keys: [{ key, modifiers }, …], mouse }`             | presses keys there; `mouse` is where the last click or move was                               |
+| `{ windowId, strokes: [[x, y, x, y, …], …], ms? }`               | draws; `ms` is the time from press to release of each stroke, by default 1 s for 1,200 points |
+
+An answer is one line: what is in the table, `{ ok: true }`, or `{ code, error }`. While the pen draws there is a line
+`{ at: [x, y] }` for every move before it. Closing the connection lifts the pen where it is, and ends the typing after the
+key that is down.
+
+`here` is whether the keyboard is in that window, and `nowhere` whether nothing in the app has it. `cell` is whether it is in a
+spreadsheet cell. `password` is whether it is in a password field, and `frame` that field's
+`[x, y, width, height]`, or those of the insertion point in a text area. `fileDialog` is whether it is in an Open or Save
+dialog, which another process shows for the app. All are missing when the app doesn't say. When the keyboard is in another
+window of the app, there is only `password: true`, if it is in a password field there.

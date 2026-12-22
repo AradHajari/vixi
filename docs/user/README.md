@@ -62,11 +62,11 @@ Vixi is an open-source control plane for coding agents. It gives the coding agen
 ### Vixi Computer Use
 
 - [Guide](./vixi-computer.md) — Agents using your desktop apps in the background: install, permissions, tools, and settings.
-- [How it works](./vixi-computer-architecture.md) — One action from start to finish, the overlay, and window leases.
+- [How it works](./vixi-computer-architecture.md) — One call from start to finish, the cursor, and why your window stays in front.
 - [Security](./vixi-computer-security.md) — What is protected, how, and what is not.
-- [Comparison](./vixi-computer-comparison.md) — Results next to other computer-use MCP servers.
+- [Comparison](./vixi-computer-comparison.md) — The same tasks with other computer-use MCP servers.
 - [Protocol](./vixi-computer-protocol.md) — The messages between the client, the daemon, and the overlay.
-- [Demo videos](https://tavix.dev/computer) — Uncut recordings.
+- [Demo videos](https://tavix.dev/computer) — Agents at work, at original speed.
 
 ### Vixi Memory
 
