@@ -108,13 +108,14 @@ function MemoryMap({ environmentId }: { environmentId: EnvironmentId }) {
 /** The map fills `{when}` and the like itself, so each placeholder is passed through as it is. */
 function useMemoryStrings(): Strings {
   const gt = useGT();
-  const [when, n, project, agent, date, reason] = [
+  const [when, n, project, agent, date, reason, question] = [
     "{when}",
     "{n}",
     "{project}",
     "{agent}",
     "{date}",
     "{reason}",
+    "{question}",
   ];
   return {
     search: gt`Search your memory`,
@@ -149,6 +150,7 @@ function useMemoryStrings(): Strings {
     timesOnce: gt`Came up once, ${{ when }}`,
     times: gt`Came up ${{ n }} times, last ${{ when }}`,
     onlyIn: gt`Only used in ${{ project }}`,
+    answers: gt`Answers: ${{ question }}`,
     savedBy: gt`Saved by ${{ agent }} on ${{ date }}`,
     before: gt`It used to say`,
     forget: gt({ context: "delete a remembered fact" })`Forget`,
@@ -161,6 +163,11 @@ function useMemoryStrings(): Strings {
     agentRead: gt({
       context: "shown on the map beside a remembered fact",
     })`${{ agent }} looked this up`,
-    legend: gt`Bigger means stronger. Zoom in for more.`,
+    together: gt({
+      context: "between two names, on the map: things that are remembered together",
+    })`comes up with`,
+    unconfirmed: gt`An agent noted this, and you never said it. Others are told to ask you first.`,
+    confirm: gt({ context: "button, confirms that a remembered fact is correct" })`It is right`,
+    legend: gt`Bigger and thicker is stronger: it came up often, and lately.`,
   };
 }

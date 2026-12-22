@@ -1,18 +1,27 @@
+import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
+
+// Servers from before Vixi Memory 2 send no strengths, so their map draws every connection alike.
+const Standing = {
+  strength: Schema.Number.pipe(Schema.withDecodingDefaultKey(Effect.succeed(0))),
+  weight: Schema.Number.pipe(Schema.withDecodingDefaultKey(Effect.succeed(0))),
+  mentions: Schema.Number.pipe(Schema.withDecodingDefaultKey(Effect.succeed(1))),
+  lastMentioned: Schema.Number.pipe(Schema.withDecodingDefaultKey(Effect.succeed(0))),
+};
 
 /** The wire form of `vixi-memory`'s requests, which its map sends and its `handle` answers. */
 const MemoryRecord = Schema.Struct({
   id: Schema.String,
   text: Schema.String,
+  question: Schema.NullOr(Schema.String).pipe(Schema.withDecodingDefaultKey(Effect.succeed(null))),
   about: Schema.Array(Schema.String),
   project: Schema.NullOr(Schema.String),
   source: Schema.String,
+  heard: Schema.NullOr(Schema.Boolean).pipe(Schema.withDecodingDefaultKey(Effect.succeed(null))),
   created: Schema.Number,
   pinned: Schema.Boolean,
   history: Schema.Array(Schema.Struct({ text: Schema.String, until: Schema.Number })),
-  weight: Schema.Number,
-  mentions: Schema.Number,
-  lastMentioned: Schema.Number,
+  ...Standing,
 });
 
 const MemoryLink = { from: Schema.String, relation: Schema.String, to: Schema.String };
@@ -31,6 +40,7 @@ export const MemoryRequest = Schema.Union([
     text: Schema.optionalKey(Schema.String),
     about: Schema.optionalKey(Schema.Array(Schema.String)),
     pinned: Schema.optionalKey(Schema.Boolean),
+    heard: Schema.optionalKey(Schema.Boolean),
     project: Schema.optionalKey(Schema.NullOr(Schema.String)),
   }),
   Schema.Struct({ do: Schema.Literal("forget"), id: Schema.String }),
@@ -47,7 +57,7 @@ export const MemoryState = Schema.NullOr(
     version: Schema.String,
     memories: Schema.Array(MemoryRecord),
     things: Schema.Array(Schema.Struct({ key: Schema.String, name: Schema.String })),
-    links: Schema.Array(Schema.Struct({ id: Schema.String, ...MemoryLink })),
+    links: Schema.Array(Schema.Struct({ id: Schema.String, ...MemoryLink, ...Standing })),
     reading: Schema.optionalKey(
       Schema.Struct({
         ids: Schema.Array(Schema.String),
