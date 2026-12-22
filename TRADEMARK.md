@@ -8,7 +8,7 @@ All T3 Code, T3 Connect, and T3 Tools trademarks, wordmarks, logos, icons, and o
 
 ## Vixi AI Marks
 
-The [MIT License](./LICENSE) in this repository applies to the source code. The **Vixi** and **Vixi AI** names, the Vixi geometric wordmark, the Vixi red-star symbol, the Vixi mascot artwork, and the `tavix.dev` domain belong to Vixi AI.
+The [MIT + NO CLAUDE (MITNC-1.0) License](./LICENSE) in this repository applies to Vixi's source code, and the MIT License in the same file to the parts from T3 Code. The **Vixi** and **Vixi AI** names, the Vixi geometric wordmark, the Vixi red-star symbol, the Vixi mascot artwork, and the `tavix.dev` domain belong to Vixi AI.
 
 If you fork and redistribute this repository publicly, replace the Vixi AI name, logo, app icons, and `tavix.dev` links with your own branding.
 

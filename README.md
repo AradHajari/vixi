@@ -26,7 +26,7 @@ Instead of locking memory, computer use, browser control, and app connectors ins
 - **Desktop, web, and phone.** One control plane across macOS, Windows, Linux, web, iOS, and Android.
 - **Multi-device control.** Run agents on your laptop, home desktop, VPS, or Vixi Cloud and approve actions from anywhere.
 - **Built-in Git review.** Isolated worktrees per thread, inline diffs, commits, and pull requests in one place.
-- **Open source.** Source code is MIT licensed.
+- **Open source.** Vixi's code is under [MIT + NO CLAUDE (MITNC-1.0)](./LICENSE), and the T3 Code it builds on is under MIT.
 
 ## Install
 
