@@ -10,49 +10,57 @@ const description =
 const demos = [
   {
     file: "sheets",
-    heading: "Researching five cities, then building the spreadsheet",
-    body: "The agent opens five English Wikipedia tabs in the background, reads each city's population and area, builds a formatted Google Sheet with density formulas and totals, sorts rows 2–6 by density, inserts and positions a titled column chart, and verifies every formula back through the formula bar.",
-    note: "Uncut: 9 min 6 s of work at 1× original speed, including the time the model spends thinking.",
+    heading: "Five cities, one spreadsheet",
+    body: "The agent reads population and area from five Wikipedia tabs, types them into Google Sheets, adds density formulas and totals, formats and sorts the table, inserts a titled chart, and reads the formulas back to check them. The grid of a sheet is one canvas with no elements in it, so there it works from pictures and coordinates.",
+    note: "2 minutes 35 seconds, uncut and at its original speed, including the time the model spends thinking.",
   },
   {
     file: "starry-night",
-    heading: "Painting The Starry Night by hand",
-    body: "It opens Van Gogh's painting and a browser copy of MS Paint, switches themes, resizes the canvas, and paints with the mouse: palette picks, fill bucket, brush sizes, and 578 smooth Catmull-Rom pointer strokes. A canvas has no buttons or text to read, so this tests pointer control and visual feedback.",
-    note: "Uncut: 14 min 31 s of work at 1× original speed, including the time the model spends thinking.",
+    heading: "The Starry Night, painted by mouse",
+    body: "The agent looks at Van Gogh's painting, then paints it in a browser copy of MS Paint: colours from the palette, the fill bucket, and 1,031 brush strokes, checking its work with screenshots. Every stroke is real mouse input sent through Chrome's debugger protocol.",
+    note: "10 minutes, uncut and at its original speed, including the time the model spends thinking.",
   },
 ];
 
 const clickSteps = [
   ["The agent asks", "It calls chrome_act with a click on e12, a handle it got from reading the page. This is a plain MCP call, so any MCP client can make it."],
-  ["The server checks", "A small local program checks the arguments against the tool's schema and passes the call to the extension over a connection that never leaves your computer."],
-  ["The page is measured", "A script inside the page finds e12 as it is now, scrolls it into view, and checks that nothing covers it. If a dialog is in the way, the agent is told what it is."],
-  ["Chrome clicks", "Chrome's debugger protocol sends real mouse events to that point. Sites see the same trusted input your own mouse makes, even though the tab is in the background."],
-  ["The agent hears back", "Vixi waits for the page to settle and returns a short result: what was clicked, and whether the address changed or a new tab opened. Secrets are removed first."],
+  ["The server checks", "A small local program checks the arguments against the tool's schema, picks this agent's own tab, and passes the call to the extension. Nothing leaves your computer."],
+  ["The page is measured", "A script inside the page looks up e12, scrolls it into view, and asks the page what is on top at that point. If a cookie banner is in the way, the call fails and names it, instead of clicking the banner."],
+  ["Chrome clicks", "The extension sends a mouse event through the Chrome DevTools Protocol. The page receives trusted input, as from your own mouse, even though the tab is in the background."],
+  ["The agent hears back", "Vixi waits for the page to settle and returns a short result: what was clicked, whether the address changed, whether a new tab opened, and whether you used the tab meanwhile. Secrets are removed first."],
 ] as const;
 
 const technology = [
   {
     heading: "Pages become a short outline",
-    body: "Agents pay for every token they read, and raw HTML is mostly noise. Vixi walks the page, including shadow DOM and iframes, and writes one line for each thing that can be used, with its role, name, state and a handle such as e12. The handle stays with the element, so the agent can act without reading the page again.",
+    body: "Agents pay for every token they read, and raw HTML is mostly noise. A script walks the page, including shadow DOM and iframes from other sites, and writes one line for each control with its role, name, state and a handle such as e12. The handle is a weak reference to the element itself, not a selector, so it keeps working when the page around it changes and never comes to mean another button.",
   },
   {
-    heading: "Tabs work without being looked at",
-    body: "Chrome slows down hidden tabs, which breaks most automation. Vixi uses the debugger protocol's focus emulation, so a background tab keeps drawing and responding. Screenshots, drags and typing all work there, and your own tab stays in front.",
+    heading: "Hidden tabs that stay awake",
+    body: "Chrome stops animation frames and slows timers in hidden tabs, which breaks most automation. The DevTools Protocol can make a page behave as though it had the focus. The agent's tab keeps drawing, typing and taking screenshots in the background, and yours stays in front.",
   },
   {
-    heading: "Strict workspace isolation",
-    body: "Agent tabs open in the background inside one red Vixi tab group in Vixi's workspace window. Your own tabs have zero scripts injected, are never yanked into groups, and never lose focus when background popups open. Every tracked tab shows a subtle red border, a per-action labelled cursor, and a closed-shadow-root bar with Take over and Stop.",
+    heading: "Whose tab is it?",
+    body: "When an agent clicks a link that opens a new tab, Chrome selects that tab and reports that yours opened it. Vixi matches each new tab with the window-open event from the agent's page, takes only the ones it caused, and puts you back where you were. A tab you open at the same moment stays yours.",
   },
   {
-    heading: "One browser, many isolated sessions",
-    body: "Each MCP client starts a lightweight stdio shim that shares one detached loopback daemon. The daemon tracks per-session tab affinity across devices, so multiple agents can drive Chrome concurrently without colliding on each other's active tab.",
+    heading: "Batches that wait only when needed",
+    body: "A model takes seconds between calls, so up to 50 steps can go in one. Between steps Vixi waits 50 milliseconds instead of a third of a second, and a step whose target is not there yet, such as an item in a menu that is still opening, tries again for up to two seconds.",
+  },
+  {
+    heading: "Several agents, one browser",
+    body: "Agents start and stop, but the browser should stay connected. The first session starts a background service that owns the connection, and later ones share it. Each session has its own current tab, so two agents can work side by side.",
+  },
+  {
+    heading: "You can take over",
+    body: "The tab in use shows a red border, a cursor that says what it is doing, and a bar with Take over and Stop. Stop ends the running call at once, even in the middle of a batch. If you click or type in the page yourself, the agent is told with its next result.",
   },
 ];
 
 const reads = [
-  { name: "Vixi for Chrome, full text", tokens: 55111 },
-  { name: "Chrome DevTools MCP 1.17.0", tokens: 107290 },
-  { name: "Playwright MCP 0.0.88", tokens: 124947 },
+  { name: "Vixi for Chrome, full text", tokens: 53891 },
+  { name: "Chrome DevTools MCP 1.17.0", tokens: 106633 },
+  { name: "Playwright MCP 0.0.88", tokens: 124801 },
 ];
 const mostTokens = Math.max(...reads.map((read) => read.tokens));
 
@@ -168,8 +176,9 @@ const jsonLd = [
         ))}
       </dl>
       <p class="note">
-        By default Vixi returns only what can be acted on, which is smaller still. Playwright
-        also drives other browsers, and Chrome DevTools MCP does performance traces that Vixi does not.{" "}
+        This is the full text of each page. By default Vixi returns only what can be acted on, which is
+        smaller still. Playwright also drives other browsers, and Chrome DevTools MCP does performance
+        traces that Vixi does not.{" "}
         <a href={`${VIXI_CHROME_REPOSITORY_URL}/blob/main/docs/COMPARISON.md`}>Full results, method and scripts</a>.
       </p>
     </section>
