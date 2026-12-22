@@ -18,6 +18,7 @@ import type {
   GraphMemory,
   GraphSnapshot,
 } from "../../core/graph.ts";
+import { SELF_ENTITY_ID } from "../../core/schema.ts";
 import { arrange } from "./arrange.ts";
 import { HaloTexture } from "./halos.ts";
 import {
@@ -439,6 +440,7 @@ export class MapScene {
     if (replay?.timeline === current?.timeline && replay?.position === current?.position) return;
     this.#replay = replay;
     if (!replay || !current) this.#scheduleViewportQuery(0);
+    if (replay && !current) this.fit();
     this.#requestRefresh();
   }
 
@@ -1173,6 +1175,7 @@ export class MapScene {
       label = data.label;
       zIndex = 2;
       if (this.#index.pinnedEntities.has(node)) borderSize = 0.14;
+      if (node === SELF_ENTITY_ID) forceLabel = true;
     } else {
       const memory = this.#index.memories.get(node);
       const forced = this.#forced.has(node);
