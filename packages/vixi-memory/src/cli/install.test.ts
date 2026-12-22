@@ -4,7 +4,14 @@ import * as NodePath from "node:path";
 
 import { afterEach, describe, expect, it } from "vite-plus/test";
 
-import { applyChanges, diff, planInstall, planUninstall, type InstallTarget } from "./install.ts";
+import {
+  applyChanges,
+  configPaths,
+  diff,
+  planInstall,
+  planUninstall,
+  type InstallTarget,
+} from "./install.ts";
 import { main } from "./main.ts";
 
 const temps: Array<string> = [];
@@ -26,6 +33,8 @@ const readJson = (path: string) => JSON.parse(NodeFS.readFileSync(path, "utf8"))
 
 interface Config {
   readonly numStartups?: number;
+  readonly version?: number;
+  readonly permissions?: Record<string, ReadonlyArray<string>>;
   readonly mcpServers: Record<string, { readonly command: string }>;
   readonly hooks: {
     readonly SessionStart: ReadonlyArray<{
@@ -81,10 +90,10 @@ describe("install", () => {
     const config = readJson(claudeJson);
     expect(config.numStartups).toBe(3);
     expect(config.mcpServers.other).toEqual({ command: "other" });
-    expect(config.mcpServers["personal-memory"]).toEqual({
+    expect(config.mcpServers.growthring).toEqual({
       type: "stdio",
       command: "/usr/local/bin/node",
-      args: ["/opt/memory/dist/cli.mjs", "mcp", "--client", "claude"],
+      args: ["/opt/memory/dist/cli.mjs", "mcp", "--client", "claude", "--no-auto-primer"],
       env: {},
     });
     const hooks = readJson(settings).hooks.SessionStart;
@@ -102,18 +111,77 @@ describe("install", () => {
     expect(planUninstall("claude", home)).toEqual([]);
   });
 
-  it("updates a stale personal-memory entry in place instead of adding another", () => {
+  it("replaces the old personal-memory entry in place, keeping what the user set on it", () => {
     const home = fakeHome();
     const mcp = NodePath.join(home, ".cursor", "mcp.json");
+    const hooks = NodePath.join(home, ".cursor", "hooks.json");
+    const env = { MEMORY_DIR: "/data/memory" };
     write(
       mcp,
-      JSON.stringify({ mcpServers: { "personal-memory": { command: "old" }, keep: { url: "x" } } }),
+      JSON.stringify({
+        mcpServers: { "personal-memory": { command: "old", env }, keep: { url: "x" } },
+      }),
     );
+    const audit = { command: "./audit.sh" };
+    write(hooks, JSON.stringify({ version: 1, hooks: { sessionStart: [audit], stop: [audit] } }));
     applyChanges(planInstall("cursor", target(home)));
     const servers = readJson(mcp).mcpServers;
-    expect(Object.keys(servers)).toEqual(["personal-memory", "keep"]);
-    expect(servers["personal-memory"]?.command).toBe("/usr/local/bin/node");
+    expect(Object.keys(servers)).toEqual(["growthring", "keep"]);
+    expect(servers.growthring).toEqual({
+      command: "/usr/local/bin/node",
+      args: ["/opt/memory/dist/cli.mjs", "mcp", "--client", "cursor", "--no-auto-primer"],
+      env,
+    });
+    expect(readJson(hooks).hooks).toEqual({
+      stop: [audit],
+      sessionStart: [
+        audit,
+        {
+          command: "/usr/local/bin/node /opt/memory/dist/cli.mjs primer --hook --client cursor",
+        },
+      ],
+    });
+    expect(planInstall("cursor", target(home))).toEqual([]);
+
+    applyChanges(planUninstall("cursor", home));
+    expect(readJson(mcp).mcpServers).toEqual({ keep: { url: "x" } });
+    expect(readJson(hooks).hooks).toEqual({ stop: [audit], sessionStart: [audit] });
   });
+
+  it("carries Claude Code permission rules over to the new server name", () => {
+    const home = fakeHome();
+    const settings = NodePath.join(home, ".claude", "settings.json");
+    write(
+      settings,
+      JSON.stringify({
+        permissions: {
+          allow: ["mcp__personal-memory__memory_recall", "Bash(ls)"],
+          deny: ["mcp__personal-memory__memory_forget", "mcp__personal-memory-2__x"],
+        },
+      }),
+    );
+    applyChanges(planInstall("claude", target(home)));
+    expect(readJson(settings).permissions).toEqual({
+      allow: ["mcp__growthring__memory_recall", "Bash(ls)"],
+      deny: ["mcp__growthring__memory_forget", "mcp__personal-memory-2__x"],
+    });
+  });
+
+  it.each(["claude-desktop", "antigravity", "windsurf"] as const)(
+    "registers %s with the auto-primer on, since it has no session hook",
+    (client) => {
+      const home = fakeHome();
+      const [change] = planInstall(client, target(home));
+      applyChanges([change!]);
+      expect(change!.path).toBe(configPaths(client, home)[0]);
+      expect(readJson(change!.path).mcpServers.growthring).toEqual({
+        command: "/usr/local/bin/node",
+        args: ["/opt/memory/dist/cli.mjs", "mcp", "--client", client],
+      });
+      applyChanges(planUninstall(client, home));
+      expect(readJson(change!.path).mcpServers).toEqual({});
+    },
+  );
 
   it("names the changed keys when re-serializing a large config would bury the entry", () => {
     const home = fakeHome();
@@ -147,16 +215,59 @@ describe("install", () => {
     const installed = NodeFS.readFileSync(toml, "utf8");
     expect(installed.startsWith(original.trimEnd())).toBe(true);
     expect(installed).toContain(
-      '[mcp_servers.personal-memory]\ncommand = "/usr/local/bin/node"\nargs = ["/opt/memory/dist/cli.mjs", "mcp", "--client", "codex"]\n',
+      '[mcp_servers.growthring]\ncommand = "/usr/local/bin/node"\nargs = ["/opt/memory/dist/cli.mjs", "mcp", "--client", "codex"]\n',
     );
     expect(planInstall("codex", target(home))).toEqual([]);
 
     applyChanges(planInstall("codex", { ...target(home), node: "/opt/node" }));
     const updated = NodeFS.readFileSync(toml, "utf8");
-    expect(updated.match(/\[mcp_servers\.personal-memory\]/g)).toHaveLength(1);
+    expect(updated.match(/\[mcp_servers\.growthring\]/g)).toHaveLength(1);
     expect(updated).toContain('command = "/opt/node"');
 
     applyChanges(planUninstall("codex", home));
     expect(NodeFS.readFileSync(toml, "utf8")).toBe(original);
+  });
+
+  it("migrates an old Codex table with its settings and drops a second registration", () => {
+    const home = fakeHome();
+    const toml = NodePath.join(home, ".codex", "config.toml");
+    write(
+      toml,
+      [
+        '[mcp_servers."personal-memory"]',
+        'command = "old"',
+        "args = [",
+        '  "old.mjs",',
+        "]",
+        "startup_timeout_sec = 20",
+        "",
+        '[mcp_servers."personal-memory".env]',
+        'MEMORY_DIR = "/data"',
+        "",
+        "[mcp_servers.growthring]",
+        'command = "older"',
+        "",
+        "[profiles.fast]",
+        'model = "mini"',
+        "",
+      ].join("\n"),
+    );
+    applyChanges(planInstall("codex", target(home)));
+    expect(NodeFS.readFileSync(toml, "utf8")).toBe(
+      [
+        "[mcp_servers.growthring]",
+        'command = "/usr/local/bin/node"',
+        'args = ["/opt/memory/dist/cli.mjs", "mcp", "--client", "codex"]',
+        "startup_timeout_sec = 20",
+        "",
+        "[mcp_servers.growthring.env]",
+        'MEMORY_DIR = "/data"',
+        "",
+        "[profiles.fast]",
+        'model = "mini"',
+        "",
+      ].join("\n"),
+    );
+    expect(planInstall("codex", target(home))).toEqual([]);
   });
 });

@@ -8,6 +8,7 @@ import { afterEach, describe, expect, it } from "vite-plus/test";
 import { openNodeSqlite } from "../core/adapters/nodeSqlite.ts";
 import { memoryPathsFor } from "../core/paths.ts";
 import { MemoryStore } from "../core/store.ts";
+import { createHttpClient } from "../ui/standalone/httpClient.ts";
 import { startUiServer, type UiServer } from "./uiServer.ts";
 
 const cleanup: Array<() => unknown> = [];
@@ -23,11 +24,19 @@ const setup = async (now?: () => number) => {
   NodeFS.writeFileSync(NodePath.join(uiDir, "assets", "app.js"), "console.log('memory')");
   const paths = memoryPathsFor(NodePath.join(dir, "memory"));
   const store = MemoryStore.open({ storage: openNodeSqlite(paths.db) });
-  const server = await startUiServer({ store, paths, port: 0, uiDir, context: { cwd: dir }, now });
+  const server = await startUiServer({
+    store,
+    paths,
+    port: 0,
+    uiDir,
+    context: { cwd: dir },
+    now,
+    home: dir,
+  });
   cleanup.push(() => NodeFS.rmSync(dir, { recursive: true, force: true }));
   cleanup.push(() => store.close());
   cleanup.push(() => server.close());
-  return { store, server, paths };
+  return { store, server, paths, dir };
 };
 
 interface Reply {
@@ -179,6 +188,65 @@ describe("memory UI server", () => {
     expect((await api(server, "action", [id, "explode"])).status).toBe(400);
     expect((await api(server, "get", ["missing"])).json.value).toBeNull();
     expect((await api(server, "syncStatus")).json.value).toBeNull();
+  });
+
+  it("reviews past chats end to end: preview, queue, keep, undo, forget", async () => {
+    const { server, store, dir } = await setup();
+    const client = createHttpClient({
+      token: server.token,
+      baseUrl: server.url.replace(/\/$/, ""),
+    });
+    const project = NodePath.join(dir, ".claude", "projects", "p");
+    NodeFS.mkdirSync(project, { recursive: true });
+    const line = (content: string) =>
+      `${JSON.stringify({ type: "user", message: { content }, sessionId: "s", timestamp: "2026-11-20T10:00:00.000Z" })}\n`;
+    NodeFS.writeFileSync(
+      NodePath.join(project, "s.jsonl"),
+      line("Always squash commits before merging.") + line("I prefer dark roast coffee."),
+    );
+
+    expect(await client.bootstrap!()).toMatchObject({ applied: false, added: 0 });
+    expect(await client.checkup!()).toEqual([]);
+    expect(await client.bootstrap!({ apply: true, sources: ["claude"] })).toMatchObject({
+      applied: true,
+      added: 2,
+    });
+    const cards = await client.checkup!();
+    expect(cards.map((card) => card.type)).toEqual(["candidate", "candidate"]);
+    expect(store.list().total).toBe(0);
+
+    const kept = await client.resolveCheckup!({ type: "keep", id: cards[0]!.id });
+    expect(kept.memory?.text).toBe("Always squash commits before merging.");
+    expect(kept.cards).toHaveLength(1);
+    const undone = await client.resolveCheckup!({ type: "undo", undoToken: kept.undoToken! });
+    expect(undone.cards).toHaveLength(2);
+    expect(store.list().total).toBe(0);
+    await client.resolveCheckup!({ type: "forget", id: cards[1]!.id });
+    await client.resolveCheckup!({ type: "snooze", id: cards[0]!.id });
+    expect(await client.checkup!()).toEqual([]);
+    expect(await client.bootstrap!({ apply: true })).toMatchObject({ added: 0, candidates: [] });
+    await expect(client.bootstrap!({ sources: ["nope"] })).rejects.toThrow("Unknown source.");
+  });
+
+  it("answers read-only GETs, asks the store for history and keeps layout out of the op log", async () => {
+    const { server, store } = await setup();
+    const { memory } = store.remember({ statement: "I like Rust", origin: "user" }, {});
+    store.archive(memory.id);
+    const history = await send(server, { path: "/api/graph?history=1" });
+    expect(
+      (JSON.parse(history.body) as { value: { memories: Array<{ id: string }> } }).value.memories,
+    ).toHaveLength(1);
+    expect((await send(server, { path: "/api/checkup" })).status).toBe(200);
+    expect((await send(server, { path: "/api/checkup", token: null })).status).toBe(403);
+    expect((await send(server, { path: "/api/layout/reset" })).status).toBe(405);
+
+    const ops = store.opCount();
+    const rows = () => store.db.prepare("SELECT entity_id, x, y FROM layout").all();
+    await api(server, "layout", [[{ id: "e1", x: 1.5, y: -2 }]]);
+    expect(rows()).toEqual([{ entity_id: "e1", x: 1.5, y: -2 }]);
+    await api(server, "layout/reset");
+    expect(rows()).toEqual([]);
+    expect(store.opCount()).toBe(ops);
   });
 
   it("streams a change event when another connection writes", async () => {

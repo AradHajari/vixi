@@ -144,7 +144,7 @@ describe("parsers", () => {
     );
   });
 
-  it("detects sources by existence in home and cwd only", () => {
+  it("detects home sources, and a repo's own docs only when asked", () => {
     const home = tempDir();
     const cwd = tempDir();
     write(NodePath.join(home, ".claude", "CLAUDE.md"), "- x");
@@ -153,6 +153,9 @@ describe("parsers", () => {
     write(NodePath.join(cwd, ".cursor", "rules", "a.mdc"), "- x");
     write(NodePath.join(cwd, ".cursor", "rules", "notes.txt"), "- x");
     expect(detectImportSources({ home, cwd })).toEqual([
+      { source: "claude-md", path: NodePath.join(home, ".claude", "CLAUDE.md") },
+    ]);
+    expect(detectImportSources({ home, cwd, includeRepoDocs: true })).toEqual([
       { source: "claude-md", path: NodePath.join(home, ".claude", "CLAUDE.md") },
       { source: "agents-md", path: NodePath.join(cwd, "AGENTS.md") },
       { source: "cursor-rules", path: NodePath.join(cwd, ".cursorrules") },

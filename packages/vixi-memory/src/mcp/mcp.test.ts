@@ -6,6 +6,11 @@ import * as NodeURL from "node:url";
 
 import { afterEach, describe, expect, it } from "vite-plus/test";
 
+import { openNodeSqlite } from "../core/adapters/nodeSqlite.ts";
+import { MemoryStore } from "../core/store.ts";
+import { distinctStatement } from "../core/testHelpers.ts";
+import { memoryTools } from "./tools.ts";
+
 const PACKAGE = NodePath.resolve(NodePath.dirname(NodeURL.fileURLToPath(import.meta.url)), "../..");
 
 const temps: Array<string> = [];
@@ -22,8 +27,11 @@ afterEach(() => {
 type Response = { id: number; result?: Record<string, unknown>; error?: { message: string } };
 
 /** Spawns the stdio server against temp HOME and MEMORY_DIR; `call` sends one request and awaits its answer. */
-const spawnServer = (entry: string, extraArgs: ReadonlyArray<string> = []) => {
-  const home = tempDir();
+const spawnServer = (
+  entry: string,
+  extraArgs: ReadonlyArray<string> = [],
+  home: string = tempDir(),
+) => {
   const child = NodeChildProcess.spawn(
     process.execPath,
     [entry, "mcp", "--client", "test", ...extraArgs],
@@ -99,6 +107,128 @@ const MEMORY_TOOLS = [
   "memory_primer",
   "memory_open_ui",
 ];
+
+const MAIN = NodePath.join(PACKAGE, "src/cli/main.ts");
+
+const initialize = async (server: ReturnType<typeof spawnServer>, client = "test") => {
+  const { result } = await server.call("initialize", { clientInfo: { name: client } });
+  return result?.instructions as string;
+};
+
+describe("auto-primer", () => {
+  /** A home whose memory holds a pinned secret, a repo rule and more pins than a primer fits. */
+  const seededHome = () => {
+    const home = tempDir();
+    const repo = NodePath.join(home, "widgets");
+    NodeFS.mkdirSync(NodePath.join(repo, ".git"), { recursive: true });
+    const store = MemoryStore.open({
+      storage: openNodeSqlite(NodePath.join(home, "memory", "memory.db")),
+    });
+    const pin = { origin: "user", pin: true } as const;
+    store.remember({ ...pin, statement: "Private diagnosis nobody may see", sensitivity: 2 }, {});
+    store.remember(
+      { ...pin, statement: "Widgets ships from the release branch", scope: "repo" },
+      { cwd: repo },
+    );
+    for (let index = 0; index < 9; index += 1) {
+      const filler = distinctStatement(index).repeat(8).slice(0, 180);
+      store.remember({ ...pin, statement: filler, scope: "personal" }, {});
+    }
+    store.close();
+    return { home, repo };
+  };
+
+  it("freezes instructions of at most 2,000 characters for the process lifetime", async () => {
+    const { home, repo } = seededHome();
+    const server = spawnServer(MAIN, ["--cwd", repo], home);
+    try {
+      const first = await initialize(server);
+      expect(first.length).toBeLessThanOrEqual(2_000);
+      expect(first.length).toBeGreaterThan(1_000);
+      // Codex keeps the first 512 characters: the whole guidance has to be in them.
+      expect(first.slice(0, 512)).toContain("the user's current words win.");
+      expect(first).toContain("Widgets ships from the release branch");
+      expect(first).toMatch(/<\/memory_context>$/);
+      expect(first).not.toContain("diagnosis");
+      await server.tool("memory_remember", {
+        statement: "Name the user prefers is Zed",
+        pin: true,
+      });
+      expect(await initialize(server)).toBe(first);
+    } finally {
+      await server.close();
+    }
+  });
+
+  it("gives personal memory only when started in the home directory", async () => {
+    const { home } = seededHome();
+    const server = spawnServer(MAIN, ["--cwd", home], home);
+    try {
+      const instructions = await initialize(server);
+      expect(instructions).toContain("<memory_context>");
+      expect(instructions).not.toContain("Widgets");
+    } finally {
+      await server.close();
+    }
+  });
+
+  it("adds the primer to the first tool result only for clients that may ignore instructions", async () => {
+    const { home, repo } = seededHome();
+    const primers = async (client: string, args: ReadonlyArray<string>) => {
+      const server = spawnServer(MAIN, ["--cwd", repo, ...args], home);
+      try {
+        const instructions = await initialize(server, client);
+        const results = [
+          await server.tool("memory_forget", { targetIdOrQuery: "nothing like this" }),
+          await server.tool("memory_recall", { query: "release" }),
+          await server.tool("memory_recall", { query: "release" }),
+        ];
+        return {
+          instructions: instructions.includes("<memory_context>"),
+          results: results.map((result) => result.structuredContent?.sessionPrimer !== undefined),
+        };
+      } finally {
+        await server.close();
+      }
+    };
+    const [unknown, codex, off] = await Promise.all([
+      primers("windsurf", []),
+      primers("codex-mcp-client", []),
+      primers("windsurf", ["--no-auto-primer"]),
+    ]);
+    expect(unknown).toEqual({ instructions: true, results: [false, true, false] });
+    expect(codex).toEqual({ instructions: true, results: [false, false, false] });
+    expect(off).toEqual({ instructions: false, results: [false, false, false] });
+  });
+});
+
+describe("memory_remember", () => {
+  it("reports a rejected statement as an answer, not an error to retry", async () => {
+    const seen: Array<unknown> = [];
+    const store = {
+      remember: (input: unknown) => {
+        seen.push(input);
+        return { status: "rejected", reason: "transient_task" };
+      },
+    } as unknown as MemoryStore;
+    const tools = memoryTools({
+      store,
+      context: {},
+      onWrite: () => {},
+      openUi: async () => ({ url: "", opened: false }),
+    });
+    const result = await tools
+      .find((tool) => tool.name === "memory_remember")!
+      .run({ statement: "Currently fixing PR #12", explicit: true });
+    expect(result.isError).toBeUndefined();
+    expect(result.structuredContent).toMatchObject({
+      status: "rejected",
+      reason: "transient_task",
+      message: expect.stringContaining("Do not retry"),
+    });
+    expect(seen).toMatchObject([{ explicit: true }]);
+  });
+});
 
 describe("stdio MCP server", () => {
   it("remembers, recalls, explains without writing, and serves the primer", async () => {
@@ -208,12 +338,12 @@ describe("bundled CLI", () => {
     );
     const installed = NodePath.join(target, "dist", "cli.mjs");
     expect(NodeFS.readFileSync(installed, "utf8")).toMatch(
-      /^#!\/usr\/bin\/env node\n\/\/ personal-memory-cli /,
+      /^#!\/usr\/bin\/env node\n\/\/ (?:growthring|personal-memory)-cli /,
     );
     const server = spawnServer(installed);
     try {
       const init = await server.call("initialize", { protocolVersion: "2024-11-05" });
-      expect(init.result?.serverInfo).toMatchObject({ name: "personal-memory" });
+      expect(init.result?.serverInfo).toMatchObject({ name: "growthring" });
       const list = await server.call("tools/list");
       expect((list.result!.tools as Array<unknown>).length).toBe(MEMORY_TOOLS.length);
     } finally {
