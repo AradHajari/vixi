@@ -2,6 +2,10 @@ import { MemoryError, type MemoryRequest, type MemoryState } from "@t3tools/cont
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as NodeModule from "node:module";
+
+// It loads files from beside itself. createRequire also resolves it from a Node SEA executable.
+const requireVixiMemory = NodeModule.createRequire(import.meta.url);
 
 /**
  * The person's own memory, the same file their agents read through `vixi-memory`'s MCP server.
@@ -20,9 +24,11 @@ const toMemoryError = (cause: unknown) =>
 const make = Effect.gen(function* () {
   // Opened on first use: most sessions never look at the memory.
   const open = yield* Effect.cached(
-    Effect.tryPromise({
-      try: async () => {
-        const { handle, openMemory } = await import("vixi-memory");
+    Effect.try({
+      try: () => {
+        const { handle, openMemory } = requireVixiMemory(
+          "vixi-memory",
+        ) as typeof import("vixi-memory");
         return { handle, memory: openMemory() };
       },
       catch: toMemoryError,
