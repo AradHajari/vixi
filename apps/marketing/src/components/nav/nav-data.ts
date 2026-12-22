@@ -160,7 +160,7 @@ export function buildNav(root: Translator): NavItem[] {
     {
       id: "docs",
       label: t("docs.label"),
-      overview: { label: t("docs.overview"), href: "/docs" },
+      overview: { label: t("docs.overview"), href: "/docs/" },
       groups: [
         {
           title: t("docs.group"),

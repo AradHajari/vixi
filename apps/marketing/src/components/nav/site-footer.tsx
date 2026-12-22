@@ -47,7 +47,7 @@ function useColumns(): Column[] {
         [t("gettingStarted"), "/docs/install"],
         [t("remoteAccess"), "/docs/remote-access"],
         [t("permissionModes"), "/docs/permission-modes"],
-        [t("allDocs"), "/docs"],
+        [t("allDocs"), "/docs/"],
       ],
     },
     {

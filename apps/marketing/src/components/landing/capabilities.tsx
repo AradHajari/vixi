@@ -48,7 +48,7 @@ function CapabilitiesSection() {
       </ul>
       <Reveal className="mt-10 flex flex-wrap justify-center gap-3">
         <PillLink href="/docs/install">{t("install")}</PillLink>
-        <PillLink href="/docs" variant="secondary">
+        <PillLink href="/docs/" variant="secondary">
           {t("docs")}
         </PillLink>
       </Reveal>

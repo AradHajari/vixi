@@ -276,7 +276,7 @@ export function GetVixi({ title, lead }: { title?: string; lead?: string }) {
       <p className="lead mt-5 max-w-[560px] text-balance">{lead ?? t("lead")}</p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <DownloadButton />
-        <PillLink href="/docs" variant="secondary" size="lg" chevron>
+        <PillLink href="/docs/" variant="secondary" size="lg" chevron>
           {t("docs")}
         </PillLink>
       </div>

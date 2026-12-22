@@ -12,3 +12,12 @@ if (!NodeFS.existsSync(NodePath.join(docsDist, "index.html"))) {
 }
 NodeFS.rmSync(target, { recursive: true, force: true });
 NodeFS.cpSync(docsDist, target, { recursive: true });
+
+// `/docs` once answered with a permanent redirect to a dead address, and browsers that saw it keep it.
+// Links use `/docs/`, which they never cached.
+for (const name of NodeFS.readdirSync(target, { recursive: true })) {
+  if (!name.endsWith(".html")) continue;
+  const file = NodePath.join(target, name);
+  const html = NodeFS.readFileSync(file, "utf8");
+  NodeFS.writeFileSync(file, html.replaceAll('href="/docs"', 'href="/docs/"'));
+}

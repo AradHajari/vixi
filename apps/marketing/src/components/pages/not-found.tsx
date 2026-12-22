@@ -23,7 +23,7 @@ function NotFoundPageBody() {
         <PillLink href="/" size="lg">
           Go home
         </PillLink>
-        <PillLink href="/docs" variant="secondary" size="lg" chevron>
+        <PillLink href="/docs/" variant="secondary" size="lg" chevron>
           Read the docs
         </PillLink>
       </div>
