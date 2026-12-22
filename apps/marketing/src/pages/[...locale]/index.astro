@@ -27,9 +27,10 @@ const screenshot = await getImage({
 const sharedCapabilities = [
   {
     name: "Shared Memory",
-    tag: "User · Team · Project · Thread",
+    tag: "Preferences · Projects · People · Decisions",
     mascot: "/brand/mascot/memory.webp",
-    body: "Facts, decisions, and preferences live in Vixi, not trapped in ~/.claude or ~/.codex. Switch agents mid-project and everything transfers with you.",
+    body: "Facts, decisions, and preferences live in one file on your computer, not trapped in ~/.claude or ~/.codex. Tell one agent, and the others know. See and edit it all on a map.",
+    links: [{ href: "/memory", label: "See Vixi Memory" }],
   },
   {
     name: "Computer Use & Real Browser",
