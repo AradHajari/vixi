@@ -97,6 +97,7 @@ const demos: Film[] = [
   {
     file: "cpu6502",
     version: "4",
+    av1: true,
     label: "A CPU, rebuilt from its silicon, done by Claude Sonnet 5.6",
     heading: "A CPU, rebuilt from its silicon",
     body: "Five Claude Sonnet 5.6 agents work out how the 6502, the CPU of the Apple II, is built from the 3,510 transistors of the real chip. They rebuild it in a logic simulator and run a program on it. In all 35,924 test cycles it does the same as a simulation of the chip.",

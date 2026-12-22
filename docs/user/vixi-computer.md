@@ -88,7 +88,7 @@ again with every call: 92 to 98% of the input came from the cache.
 
 <div class="tool-film">
 
-<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-computer/sheet.jpg?v=a92f6772" src="https://tavix.dev/vixi-computer/sheet.mp4?v=a92f6772" aria-label="An agent builds a spreadsheet with formulas and a chart from a PDF and a photo, while someone types in TextEdit"><a href="https://tavix.dev/computer">An agent builds a spreadsheet with formulas and a chart from a PDF and a photo, while someone types in TextEdit</a></video>
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-computer/posters/sheet-1440.webp?v=a92f6772" src="https://tavix.dev/vixi-computer/sheet.mp4?v=a92f6772" aria-label="An agent builds a spreadsheet with formulas and a chart from a PDF and a photo, while someone types in TextEdit"><a href="https://tavix.dev/computer">An agent builds a spreadsheet with formulas and a chart from a PDF and a photo, while someone types in TextEdit</a></video>
 
 <div>
 
@@ -108,7 +108,7 @@ table, inserts a titled chart and saves the file. It takes 27 tool calls, 22 of 
 
 <div class="tool-film">
 
-<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-computer/painting.jpg?v=21c0274a" src="https://tavix.dev/vixi-computer/painting.mp4?v=21c0274a" aria-label="Gemini Helium paints The Starry Night in Krita"><a href="https://tavix.dev/computer">Gemini Helium paints The Starry Night in Krita</a></video>
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-computer/posters/painting-1440.webp?v=21c0274a" src="https://tavix.dev/vixi-computer/painting.mp4?v=21c0274a" aria-label="Gemini Helium paints The Starry Night in Krita"><a href="https://tavix.dev/computer">Gemini Helium paints The Starry Night in Krita</a></video>
 
 <div>
 
@@ -127,7 +127,7 @@ table, inserts a titled chart and saves the file. It takes 27 tool calls, 22 of 
 
 <div class="tool-film">
 
-<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-computer/housing.jpg?v=a1272689" src="https://tavix.dev/vixi-computer/housing.mp4?v=a1272689" aria-label="Claude Sonnet 5.6 models a bearing housing in Blender from its technical drawing"><a href="https://tavix.dev/computer">Claude Sonnet 5.6 models a bearing housing in Blender from its technical drawing</a></video>
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-computer/posters/housing-1440.webp?v=a1272689" src="https://tavix.dev/vixi-computer/housing.mp4?v=a1272689" aria-label="Claude Sonnet 5.6 models a bearing housing in Blender from its technical drawing"><a href="https://tavix.dev/computer">Claude Sonnet 5.6 models a bearing housing in Blender from its technical drawing</a></video>
 
 <div>
 

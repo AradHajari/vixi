@@ -10,7 +10,7 @@ sidebar:
 One memory for all your coding agents. It is a graph that keeps changing weight: whatever you come back to grows stronger,
 the connections between those things grow stronger with it, and what you drop fades.
 
-<video data-demo controls muted playsinline preload="none" width="1920" height="1080" poster="https://tavix.dev/vixi-memory/demo.jpg?v=6d66e8c6" src="https://tavix.dev/vixi-memory/demo.mp4?v=6d66e8c6" aria-label="Claude is told once that the user is colourblind. In a new chat it draws a chart in blue and orange instead of red and green"><a href="https://tavix.dev/memory">Claude is told once that the user is colourblind. In a new chat it draws a chart in blue and orange instead of red and green</a></video>
+<video data-demo controls muted playsinline preload="none" width="1920" height="1080" poster="https://tavix.dev/vixi-memory/posters/demo-1440.webp?v=6d66e8c6" src="https://tavix.dev/vixi-memory/demo.mp4?v=6d66e8c6" aria-label="Claude is told once that the user is colourblind. In a new chat it draws a chart in blue and orange instead of red and green"><a href="https://tavix.dev/memory">Claude is told once that the user is colourblind. In a new chat it draws a chart in blue and orange instead of red and green</a></video>
 
 _Real answers and charts from Claude Sonnet 5.6, with the chat and the graph redrawn larger. We asked five times each way: always
 red and green without the memory, always blue and orange with it._

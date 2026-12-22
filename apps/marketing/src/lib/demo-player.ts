@@ -3,6 +3,9 @@ const SPEEDS = [1, 2, 4, 8];
 const clock = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
 
+/** The last video started. Only one plays at a time. */
+let current: HTMLVideoElement | undefined;
+
 /** Makes a player's own controls work, in place of the browser's. The docs use it too (apps/docs/video-player.ts). */
 export function wireDemoPlayer(player: HTMLElement) {
   const video = player.querySelector("video")!;
@@ -16,6 +19,7 @@ export function wireDemoPlayer(player: HTMLElement) {
   bar.hidden = false;
 
   const show = () => {
+    if (video.currentTime) player.dataset.started = "";
     const part = video.duration ? video.currentTime / video.duration : 0;
     position.value = String(part);
     position.style.setProperty("--done", `${part * 100}%`);
@@ -33,6 +37,10 @@ export function wireDemoPlayer(player: HTMLElement) {
     play.setAttribute("aria-label", video.paused ? "Play" : "Pause");
   };
 
+  video.addEventListener("play", () => {
+    if (current !== video) current?.pause();
+    current = video;
+  });
   play.addEventListener("click", toggle);
   video.addEventListener("click", toggle);
   for (const name of ["play", "pause", "ended"]) video.addEventListener(name, playing);

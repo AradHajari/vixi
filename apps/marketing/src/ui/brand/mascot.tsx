@@ -19,6 +19,7 @@ function MascotPicture({
   theme,
   pose,
   size,
+  sizes = `${size}px`,
   className,
   ...img
 }: {
@@ -28,12 +29,7 @@ function MascotPicture({
 } & ImgHTMLAttributes<HTMLImageElement>) {
   return (
     <picture className="contents">
-      <source
-        className="hidden"
-        type="image/avif"
-        srcSet={srcSet(theme, pose)}
-        sizes={`${size}px`}
-      />
+      <source className="hidden" type="image/avif" srcSet={srcSet(theme, pose)} sizes={sizes} />
       <img
         src={`/brand/${theme}/${pose}.webp`}
         width={size}
@@ -47,17 +43,21 @@ function MascotPicture({
 
 /**
  * Vixi in a pose. Both themes render and CSS (`.mc-l` / `.mc-d`) hides one: the dark art has light
- * hands and feet, which would vanish on a white page. Pass `alt=""` when it only decorates.
+ * hands and feet, which would vanish on a white page. Always lazy, because browsers download an eager
+ * image that is hidden. Pass `alt=""` when it only decorates.
  */
 export function Mascot({
   pose,
   size,
+  sizes,
   alt,
   className,
   priority = false,
 }: {
   pose: MascotPose;
   size: number;
+  /** For the `sizes` of the picture, when CSS shows it smaller than `size` on some screens. */
+  sizes?: string;
   alt?: string;
   className?: string;
   priority?: boolean;
@@ -66,8 +66,10 @@ export function Mascot({
   const shared = {
     pose,
     size,
+    sizes,
     alt: alt ?? t(pose),
-    loading: priority ? "eager" : "lazy",
+    loading: "lazy",
+    fetchPriority: priority ? "high" : undefined,
     decoding: "async",
     draggable: false,
   } as const;

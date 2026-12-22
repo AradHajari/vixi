@@ -4,21 +4,11 @@ import type { MascotPose } from "../../ui/brand/poses";
 import { cx } from "../../ui/cx";
 import { useT } from "../../ui/i18n/provider";
 import { PillLink, Reveal, Section, SectionHeading, type SectionTone } from "../marketing";
-import { DemoVideo } from "./demo-video";
 import { GetVixi, InfoCard, LinkCard, PageHero, StepList } from "./parts";
 
 /** Shared by the three open-source tools' pages: Vixi Memory, Vixi for Chrome and Vixi Computer Use. */
 
 export type Pair = readonly [title: string, body: string];
-
-export interface FeatureVideo {
-  file: string;
-  heading: string;
-  body: string;
-  note: string;
-  width?: number;
-  height?: number;
-}
 
 export function FeatureHero({
   title,
@@ -52,35 +42,6 @@ export function FeatureHero({
         Read the docs
       </PillLink>
     </PageHero>
-  );
-}
-
-export function FeatureVideos({ folder, videos }: { folder: string; videos: FeatureVideo[] }) {
-  return (
-    <Section tone="mist" aria-label="Demos" className="!pt-14 sm:!pt-20">
-      <div className="space-y-20 lg:space-y-28">
-        {videos.map(({ file, heading, body, note, width, height }) => (
-          <figure key={file}>
-            <DemoVideo
-              src={`/${folder}/${file}.mp4`}
-              poster={`/${folder}/${file}.jpg`}
-              label={heading}
-              width={width}
-              height={height}
-            />
-            <figcaption className="mt-8 grid gap-x-16 gap-y-4 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-              <h2 className="text-balance font-display text-[clamp(26px,2.8vw,38px)] font-semibold leading-[1.1] tracking-[-0.028em] text-ink">
-                {heading}
-              </h2>
-              <div>
-                <p className="body-lg text-muted">{body}</p>
-                <Note className="!mt-4">{note}</Note>
-              </div>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </Section>
   );
 }
 

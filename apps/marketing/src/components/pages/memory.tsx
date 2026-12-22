@@ -636,8 +636,9 @@ function MemoryPageBody() {
       >
         <div className="mt-12">
           <DemoVideo
-            src="/vixi-memory/demo.mp4?v=3"
-            poster="/vixi-memory/demo.jpg?v=3"
+            folder="vixi-memory"
+            file="demo"
+            version="3"
             label="Tell Claude once, and a new chat already knows"
             width={1920}
             height={1080}

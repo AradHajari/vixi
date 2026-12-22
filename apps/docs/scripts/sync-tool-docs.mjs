@@ -6,6 +6,8 @@ import * as NodeCrypto from "node:crypto";
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 
+import { posterFile } from "../../marketing/src/lib/posters.ts";
+
 import { toolGuide } from "./tool-guide.mjs";
 
 const OUT = NodePath.resolve(import.meta.dirname, "../../../docs/user");
@@ -84,11 +86,12 @@ function withVideos(text, { repo, page, videos }) {
       if (!videos[target]) return image;
       const [file, width, height] = videos[target];
       const media = `https://tavix.dev/${repo}/${file}`;
+      const poster = `https://tavix.dev/${repo}/${posterFile(file, 1440, "webp")}`;
       // Browsers keep a film they have; a replaced one needs another address.
       const film = NodeFS.readFileSync(NodePath.join(MEDIA, repo, `${file}.mp4`));
       const version = NodeCrypto.hash("sha256", film).slice(0, 8);
       const label = alt.replaceAll('"', "&quot;");
-      return `<video data-demo controls muted playsinline preload="none" width="${width}" height="${height}" poster="${media}.jpg?v=${version}" src="${media}.mp4?v=${version}" aria-label="${label}"><a href="${page}">${alt}</a></video>`;
+      return `<video data-demo controls muted playsinline preload="none" width="${width}" height="${height}" poster="${poster}?v=${version}" src="${media}.mp4?v=${version}" aria-label="${label}"><a href="${page}">${alt}</a></video>`;
     })
     .replace(/\((?:preview\s+)?(above|below),\s+at \d+×\)/g, "($1)")
     .replace(/preview\s+(above|below) at \d+×/g, "video $1")

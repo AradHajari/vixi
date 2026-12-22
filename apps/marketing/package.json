@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "stage:install-scripts": "node scripts/stage-install-scripts.mjs",
-    "dev": "node scripts/stage-install-scripts.mjs && astro dev",
+    "dev": "node scripts/stage-install-scripts.mjs && node scripts/stage-posters.mjs && astro dev",
     "preview": "astro preview",
     "test": "vp test run"
   },

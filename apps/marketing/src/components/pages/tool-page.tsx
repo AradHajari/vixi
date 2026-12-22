@@ -94,6 +94,8 @@ export interface Film {
   file: string;
   /** A new film under an old name needs a new version, or browsers keep showing the old one. */
   version: string;
+  /** See `DemoVideo`. */
+  av1?: boolean;
   label: string;
   heading: string;
   body: string;
@@ -110,8 +112,10 @@ export function Films({ folder, films }: { folder: string; films: readonly Film[
       {films.map((film) => (
         <figure key={film.file}>
           <DemoVideo
-            src={`/${folder}/${film.file}.mp4?v=${film.version}`}
-            poster={`/${folder}/${film.file}.jpg?v=${film.version}`}
+            folder={folder}
+            file={film.file}
+            version={film.version}
+            av1={film.av1}
             label={film.label}
             width={film.width}
             height={film.height}

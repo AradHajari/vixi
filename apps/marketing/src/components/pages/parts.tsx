@@ -20,16 +20,25 @@ import {
 function HeroMascot({
   pose,
   size,
+  sizes,
   className,
 }: {
   pose: MascotPose;
   size: number;
+  sizes: string;
   className: string;
 }) {
   return (
     <div className={cx("relative flex items-center justify-center", className)}>
       <PrismGlow size="80%" className="left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" />
-      <Mascot pose={pose} size={size} alt="" priority className="relative h-auto w-full" />
+      <Mascot
+        pose={pose}
+        size={size}
+        sizes={sizes}
+        alt=""
+        priority
+        className="relative h-auto w-full"
+      />
     </div>
   );
 }
@@ -67,6 +76,7 @@ export function PageHero({
             <HeroMascot
               pose={pose}
               size={300}
+              sizes="(min-width: 1024px) 300px, (min-width: 640px) 220px, 160px"
               className="order-first mx-auto size-[160px] sm:size-[220px] lg:order-none lg:size-[300px]"
             />
           )}
@@ -77,7 +87,12 @@ export function PageHero({
     <section className="relative overflow-hidden bg-paper">
       <div className="container-text flex flex-col items-center pb-14 pt-14 text-center sm:pt-20 lg:pb-20">
         {pose && (
-          <HeroMascot pose={pose} size={180} className="mb-5 size-[150px] sm:size-[180px]" />
+          <HeroMascot
+            pose={pose}
+            size={180}
+            sizes="(min-width: 640px) 180px, 150px"
+            className="mb-5 size-[150px] sm:size-[180px]"
+          />
         )}
         {eyebrow && <Eyebrow className="mb-4">{eyebrow}</Eyebrow>}
         <h1 className="display-1 animate-rise text-balance">{title}</h1>

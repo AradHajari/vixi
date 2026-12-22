@@ -9,6 +9,49 @@
 @import "./showcase.css";
 @import "./pages.css";
 
+/* Arial, stretched to the width and height of the web fonts, so that nothing moves when they arrive. The numbers are
+   the average width of this site's text in each font over its width in Arial, and the ascent and descent to match. */
+@font-face {
+  font-family: "Inter Fallback";
+  font-weight: 100 500;
+  src: local("Arial"), local("ArialMT");
+  unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D, U+2026;
+  size-adjust: 106.86%;
+  ascent-override: 90.77%;
+  descent-override: 22.46%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Fallback";
+  font-weight: 501 900;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D, U+2026;
+  size-adjust: 101.62%;
+  ascent-override: 95.45%;
+  descent-override: 23.62%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Tight Fallback";
+  font-weight: 100 500;
+  src: local("Arial"), local("ArialMT");
+  unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D, U+2026;
+  size-adjust: 96.2%;
+  ascent-override: 100.83%;
+  descent-override: 24.95%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Tight Fallback";
+  font-weight: 501 900;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D, U+2026;
+  size-adjust: 93.93%;
+  ascent-override: 103.26%;
+  descent-override: 25.55%;
+  line-gap-override: 0%;
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -50,11 +93,12 @@
   --color-mint: var(--p-mint);
   --color-peach: var(--p-peach);
   --font-sans:
-    "Inter Variable", var(--font-cjk, "Inter Variable"), ui-sans-serif, -apple-system,
-    BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    "Inter Variable", "Inter Fallback", var(--font-cjk, "Inter Variable"), ui-sans-serif,
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display:
-    "Inter Tight Variable", "Inter Variable", var(--font-cjk, "Inter Variable"), ui-sans-serif,
-    -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    "Inter Tight Variable", "Inter Tight Fallback", "Inter Variable",
+    var(--font-cjk, "Inter Variable"), ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
   --font-mono:
     ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --ease-tavix: cubic-bezier(0.2, 0.8, 0.2, 1);

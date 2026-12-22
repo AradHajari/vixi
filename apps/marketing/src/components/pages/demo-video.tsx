@@ -1,19 +1,45 @@
+import { POSTER_WIDTHS, posterFile } from "../../lib/posters";
+
+const SIZES = "(min-width: 1248px) 1200px, calc(100vw - 32px)";
+
 /** `scripts/demo-video.ts` swaps the browser's controls, which cover the picture, for the bar below it. */
 export function DemoVideo({
-  src,
-  poster,
+  folder,
+  file,
+  version,
+  av1 = false,
   label,
   width = 1440,
   height = 900,
 }: {
-  src: string;
-  poster: string;
+  folder: string;
+  file: string;
+  version: string;
+  /** There is a smaller copy, `<file>.av1.mp4`, for browsers that play AV1. */
+  av1?: boolean;
   label: string;
   width?: number;
   height?: number;
 }) {
+  const url = (name: string) => `/${folder}/${name}?v=${version}`;
+  const poster = (format: "avif" | "webp") =>
+    POSTER_WIDTHS.map((w) => `${url(posterFile(file, w, format))} ${w}w`).join(", ");
   return (
     <div data-demo-video className="demo-video">
+      {/* Lies behind the video, which is transparent until its first frame. A `poster` has one size and never waits. */}
+      <picture>
+        <source type="image/avif" srcSet={poster("avif")} sizes={SIZES} />
+        <img
+          src={url(posterFile(file, 1120, "webp"))}
+          srcSet={poster("webp")}
+          sizes={SIZES}
+          width={width}
+          height={height}
+          loading="lazy"
+          decoding="async"
+          alt=""
+        />
+      </picture>
       <video
         controls
         muted
@@ -21,10 +47,11 @@ export function DemoVideo({
         preload="none"
         width={width}
         height={height}
-        poster={poster}
-        src={src}
         aria-label={label}
-      />
+      >
+        {av1 && <source src={url(`${file}.av1.mp4`)} type='video/mp4; codecs="av01.0.08M.10"' />}
+        <source src={url(`${file}.mp4`)} type="video/mp4" />
+      </video>
       <div className="demo-video-bar" hidden>
         <button type="button" data-play aria-label="Play">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden>

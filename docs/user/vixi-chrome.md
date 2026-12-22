@@ -90,7 +90,7 @@ again with every call: 93% of the input came from the cache in the Gemini runs, 
 
 <div class="tool-film">
 
-<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-chrome/sheets.jpg?v=52f87a3b" src="https://tavix.dev/vixi-chrome/sheets.mp4?v=52f87a3b" aria-label="Gemini Helium looks up five cities on Wikipedia and builds a Google Sheet with formulas and a chart"><a href="https://tavix.dev/chrome">Gemini Helium looks up five cities on Wikipedia and builds a Google Sheet with formulas and a chart</a></video>
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-chrome/posters/sheets-1440.webp?v=52f87a3b" src="https://tavix.dev/vixi-chrome/sheets.mp4?v=52f87a3b" aria-label="Gemini Helium looks up five cities on Wikipedia and builds a Google Sheet with formulas and a chart"><a href="https://tavix.dev/chrome">Gemini Helium looks up five cities on Wikipedia and builds a Google Sheet with formulas and a chart</a></video>
 
 <div>
 
@@ -111,7 +111,7 @@ coordinates there: 119 steps in 16 batches.
 
 <div class="tool-film">
 
-<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-chrome/starry-night.jpg?v=2d11fdde" src="https://tavix.dev/vixi-chrome/starry-night.mp4?v=2d11fdde" aria-label="Gemini Helium paints The Starry Night in jspaint"><a href="https://tavix.dev/chrome">Gemini Helium paints The Starry Night in jspaint</a></video>
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-chrome/posters/starry-night-1440.webp?v=2d11fdde" src="https://tavix.dev/vixi-chrome/starry-night.mp4?v=2d11fdde" aria-label="Gemini Helium paints The Starry Night in jspaint"><a href="https://tavix.dev/chrome">Gemini Helium paints The Starry Night in jspaint</a></video>
 
 <div>
 
@@ -130,7 +130,7 @@ coordinates there: 119 steps in 16 batches.
 
 <div class="tool-film">
 
-<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-chrome/cpu6502.jpg?v=1208767d" src="https://tavix.dev/vixi-chrome/cpu6502.mp4?v=1208767d" aria-label="Claude Sonnet 5.6 rebuilds the 6502 in a logic simulator and runs a program on it"><a href="https://tavix.dev/chrome">Claude Sonnet 5.6 rebuilds the 6502 in a logic simulator and runs a program on it</a></video>
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-chrome/posters/cpu6502-1440.webp?v=1208767d" src="https://tavix.dev/vixi-chrome/cpu6502.mp4?v=1208767d" aria-label="Claude Sonnet 5.6 rebuilds the 6502 in a logic simulator and runs a program on it"><a href="https://tavix.dev/chrome">Claude Sonnet 5.6 rebuilds the 6502 in a logic simulator and runs a program on it</a></video>
 
 <div>
 

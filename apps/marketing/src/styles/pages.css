@@ -110,6 +110,7 @@
 }
 
 .demo-video {
+  position: relative;
   overflow: hidden;
   border-radius: clamp(16px, 2.2vw, 28px);
   background: var(--surface);
@@ -117,12 +118,23 @@
     0 0 0 1px var(--line),
     var(--shadow);
 }
-.demo-video video {
+.demo-video :is(img, video) {
   display: block;
   width: 100%;
   height: auto;
-  cursor: pointer;
+}
+.demo-video picture {
+  position: absolute;
+  inset: 0 0 auto;
   background: #0b0b10;
+}
+/* A frame can be a pixel smaller than its box, and the poster would show at the edge. */
+.demo-video[data-started] img {
+  visibility: hidden;
+}
+.demo-video video {
+  position: relative;
+  cursor: pointer;
 }
 .demo-video-bar {
   display: flex;
@@ -217,6 +229,13 @@
 .demo-video:fullscreen video {
   flex: 1;
   min-height: 0;
+  object-fit: contain;
+}
+.demo-video:fullscreen picture {
+  bottom: 52px;
+}
+.demo-video:fullscreen img {
+  height: 100%;
   object-fit: contain;
 }
 .demo-video:fullscreen .demo-video-bar {

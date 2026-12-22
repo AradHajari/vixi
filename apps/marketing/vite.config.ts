@@ -6,7 +6,7 @@ export default defineConfig({
     tasks: {
       build: {
         command:
-          "node scripts/stage-install-scripts.mjs && astro build && node scripts/copy-docs.mjs",
+          "node scripts/stage-install-scripts.mjs && node scripts/stage-posters.mjs && astro build && node scripts/copy-docs.mjs && node scripts/precompress.mjs",
         dependsOn: ["@t3tools/docs#build"],
       },
       // `astro check` regenerates .astro/*.d.ts and then reads them, which
