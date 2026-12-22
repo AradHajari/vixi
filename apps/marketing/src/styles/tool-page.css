@@ -450,7 +450,7 @@
   .vc-threats tbody tr:first-child {
     border-top: 0;
   }
-  .vc-threats tbody tr > :is(th, td) {
+  .vc-threats tbody tr > :is(:first-child, :last-child) {
     padding: 0;
   }
   .vc-threats tbody td {

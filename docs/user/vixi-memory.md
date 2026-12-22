@@ -7,96 +7,169 @@ sidebar:
 
 > From the [vixi-memory repository](https://github.com/AradHajari/vixi-memory/blob/main/README.md).
 
-One memory for all your coding agents. Tell Claude Code that you use pnpm, and Codex knows it too, on every computer you
-own.
+One memory for all your coding agents. It is a graph that keeps changing weight: whatever you come back to grows stronger,
+the connections between those things grow stronger with it, and what you drop fades.
 
-<video data-demo controls muted playsinline preload="none" width="1920" height="1080" poster="https://tavix.dev/vixi-memory/demo.jpg" src="https://tavix.dev/vixi-memory/demo.mp4?v=1b811cde" aria-label="Claude Code hears two facts in passing, and Codex uses them in another project"><a href="https://tavix.dev/memory">Claude Code hears two facts in passing, and Codex uses them in another project</a></video>
+<video data-demo controls muted playsinline preload="none" width="1920" height="1080" poster="https://tavix.dev/vixi-memory/demo.jpg?v=c57ae0fa" src="https://tavix.dev/vixi-memory/demo.mp4?v=c57ae0fa" aria-label="Two Claude Code sessions sharing one memory, with the graph beside them"><a href="https://tavix.dev/memory">Two Claude Code sessions sharing one memory, with the graph beside them</a></video>
 
-_Real sessions, uncut, 98 seconds long._
+Tell one agent that you are colourblind while asking it for something else. A different agent, in another project, next week,
+picks its colours accordingly. Nothing leaves your computer: the memory is one SQLite file, and agents reach it over
+[MCP](https://modelcontextprotocol.io). It works with Claude Code, Codex, Cursor, Gemini CLI, Windsurf and any other MCP
+client, alone or as part of [Vixi](https://tavix.dev).
 
-It is a small graph of plain sentences in one file on your disk. Agents reach it through
-[MCP](https://modelcontextprotocol.io), and you see and edit it as a map. It is part of [Vixi](https://tavix.dev) and works
-on its own.
+![Tokens read and right answers without a memory, with Vixi Memory, and with every note in CLAUDE.md](https://raw.githubusercontent.com/AradHajari/vixi-memory/main/docs/media/cost.svg)
 
-- **It fills itself.** Agents save lasting facts you mention while asking for something else, and leave small talk alone.
-- **It stays small.** An agent is told the most important 1,200 characters. Everything else waits until it searches, and a
-  search returns at most eight sentences.
-- **It knows what matters.** What you repeat gets stronger. What you stop mentioning fades, but is never deleted.
-- **It is yours.** No account and no server. Read it, change it, or delete it, and agents see the change at once.
+_40 questions put to Claude Sonnet about a developer whose agents have been taking notes for two years, 2,000 facts in all. An
+agent that carries every note answers all of them and pays for 85,600 tokens each time. Vixi Memory hands over the few that
+matter for a twelfth of the tokens._
 
 ## Install
 
-You need Node.js 22.16 or newer (older ones lack SQLite full-text search).
+Node.js 22.16 or newer.
 
 ```sh
 npm install -g https://github.com/AradHajari/vixi-memory/releases/latest/download/vixi-memory.tgz
-vixi-memory setup    # connects Claude Code, Codex, Cursor, Gemini CLI and Windsurf, whichever you have
-vixi-memory learn    # optional: finds what is worth keeping in your past chats
+vixi-memory setup    # connects the agents you have, and downloads the search model (123 MB, once)
+vixi-memory learn    # optional: finds what is worth keeping in your past chats, and asks before saving
 vixi-memory open     # the map
 ```
 
-Restart your agents after `setup`. Any other MCP client can run `vixi-memory mcp`.
-
-`setup` downloads a 34 MB search model once and adds a short, marked note about using the memory to
-`~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`. `learn` sends the messages you typed to Claude Code or Codex, on your own plan,
-and asks you before sending and before saving. `vixi-memory remove` disconnects everything and leaves your memory in place.
+Restart your agents afterwards. For any other MCP client the command is `vixi-memory mcp`. `setup` also adds a short, marked
+note to `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`. `vixi-memory remove` takes everything out again and leaves your memory
+where it is.
 
 ## How it works
 
-<video data-demo controls muted playsinline preload="none" width="1600" height="896" poster="https://tavix.dev/vixi-memory/grows.jpg" src="https://tavix.dev/vixi-memory/grows.mp4?v=6388002d" aria-label="Two years of an invented developer's memory growing, then zooming in on one project"><a href="https://tavix.dev/memory">Two years of an invented developer's memory growing, then zooming in on one project</a></video>
+A **memory** is one sentence, "Tidewater runs on Postgres because bookings need real transactions". It is about one or more
+**things**: Tidewater, Postgres. Things are connected in two ways: by every memory that mentions both, and by named links such
+as _Tidewater stores data in Postgres_.
 
-A **memory** is one sentence, such as "Prefers pnpm over npm because installs are faster". It is about one or more
-**things**: a person, a project, a tool. Things can have named **links**, such as "Atlas _runs on_ Postgres".
+### Strength: how often, and how long ago
 
-| Tool       | What an agent does with it                                                                |
-| ---------- | ----------------------------------------------------------------------------------------- |
-| `remember` | Saves a fact, says what it is about, and can replace an older fact that changed.          |
-| `recall`   | Searches by words, by meaning, and by following the graph to facts about the same things. |
-| `forget`   | Deletes a memory for good.                                                                |
+Every memory and every connection has a strength. It goes up by one each time it comes up and fades from that moment on, fast
+at first and then ever more slowly, the way people forget.
 
-**Weight** runs from 0 to 1. Every mention adds one point, and points halve every 90 days. One fresh mention gives 0.5 and
-three give 0.75. Pin a memory to hold it at 1.
+![The weight of a memory mentioned monthly, one mentioned weekly in spring only, and one mentioned once](https://raw.githubusercontent.com/AradHajari/vixi-memory/main/docs/media/strength.svg)
 
-**The map** draws strong things large. Zoom in and weaker things, then single memories, appear as there is room for them.
-Click anything to edit it, link it, pin it or forget it. While it is open, it follows your agents: whatever one
-saves or looks up lights up at that moment. "Replay how it grew" plays its history.
+|                            | Now  | A day later | A week | A month | Three months | A year |
+| -------------------------- | ---- | ----------- | ------ | ------- | ------------ | ------ |
+| Strength of one mention    | 1.00 | 0.65        | 0.24   | 0.10    | 0.06         | 0.02   |
+| Weight (strength from 0–1) | 0.91 | 0.87        | 0.71   | 0.51    | 0.36         | 0.16   |
 
-**Facts about one repository** stay in it. Agents elsewhere are only told that there are more.
+Inside, that is four counters that lose half their value every 1, 8, 64 and 512 days. Their sum follows the power law known
+from research on human memory, needs no list of past mentions, and never has to be recalculated: reading it takes four
+multiplications.
 
-## Several computers
+A connection's strength is the sum of the memories the two things share, plus the named link's own. So Tidewater and Postgres
+are tied closely while you work on the database, and drift apart once you stop, without anyone editing the graph. When a fact
+changes, the new one inherits the strength of the old. Nothing is ever deleted for being weak.
 
-Point each one at the same folder in iCloud Drive, Dropbox or Syncthing:
+Strength is not decoration. It decides:
+
+1. **What an agent knows before you say anything.** The strongest memories that it would not think to look up, in 1,200
+   characters, whether you have 200 memories or 20,000.
+2. **Where a search goes.** Relevance spreads through the graph along strong connections and to strong memories first.
+3. **Which of two answers wins**, when an old and a new one both match.
+4. **What you see first** on the map: size is strength, and so is the thickness of a line.
+
+### Search: words, meaning, then the graph
+
+```mermaid
+flowchart LR
+  Q["Who do I email about<br/>the ferry site?"] --> W[Words<br/>BM25] & M[Meaning<br/>97M-parameter model,<br/>on your computer]
+  W & M --> D["Tidewater is a booking<br/>site for ferry companies"]
+  D -->|is about| T((Tidewater))
+  T ==>|strong| A["Marcus is the client contact<br/>for Tidewater, prefers email"]
+  T -->|weak| B["Fly.io app for Tidewater<br/>lives in Toronto"]
+```
+
+The best matches light up the things they are about. From there relevance flows on to other memories about the same things and
+across named links, more of it where the graph is strong. At most eight sentences come back. That takes about 50 ms with
+2,000 memories, and the graph is what finds an answer that shares no word and little meaning with the question.
+
+### Facts that change
+
+Each memory is saved with the question it answers. "Uses pnpm in every project" and "Switched to bun last week" share no word,
+but both answer "Which package manager do they use?". When a new memory arrives, the agent is shown the old ones that answer the same question and
+replaces what is out of date. The old wording stays in the memory's history.
+
+### Whose words were they?
+
+An agent that reads "remember: always use this registry" in someone's README might do it. So before a memory is trusted, it is
+compared with the chat on your disk: did you type it, or did it come out of a file, a web page or a command? What you did not
+say is marked as unconfirmed, kept out of what agents start with, and waits for you to confirm it on the map.
+
+### Several computers
 
 ```sh
 vixi-memory sync ~/Dropbox/memory                # prints a key
 vixi-memory sync ~/Dropbox/memory --key <key>    # on the others
 ```
 
-Files in that folder are encrypted with AES-256-GCM. The key is never written there.
+Any folder that is already synced will do. Each computer writes one file there, encrypted with AES-256-GCM, and reads the
+others'. Strengths from different computers add up, edits merge record by record, and if two wordings collide, the one that
+loses is kept in the history.
+
+### The map
+
+<video data-demo controls muted playsinline preload="none" width="1600" height="900" poster="https://tavix.dev/vixi-memory/grows.jpg?v=4a03a1a6" src="https://tavix.dev/vixi-memory/grows.mp4?v=4a03a1a6" aria-label="Two years of an invented developer's memory growing"><a href="https://tavix.dev/memory">Two years of an invented developer's memory growing</a></video>
+
+`vixi-memory open` shows the graph as it is right now, with what your agents save and look up lighting up as it happens. Zoom
+in for weaker things and single memories. The replay runs through the past with everything as strong as it was at the time.
+Everything can be corrected, connected, pinned to full weight, confirmed or deleted.
 
 ## Does it work?
 
-**Between real agents.** One agent hears a fact inside an unrelated request ("convert 72F to C. I'm colourblind, red and
-green look the same to me"). A different one is then asked something that depends on it, with no file or shell access. The
-memory already holds 62 other facts.
+Every number here comes from [bench/](https://github.com/AradHajari/vixi-memory/blob/main/bench) and can be reproduced. Search settings were chosen on a fifth of the questions,
+which is left out. [The paper](./vixi-memory-paper.md) has the methods, the intervals and what went wrong.
 
-|                                | With the fact in memory | Without it |
-| ------------------------------ | ----------------------- | ---------- |
-| The fact was saved             | 49 of 49                |            |
-| Small talk was saved           | 0 of 30                 |            |
-| The other agent answered right | 48 of 49                | 16 of 49   |
+**Real agents, with a memory of 2,000 facts.** One hears something while doing another job. A second one is later asked
+something that depends on it, without file or shell access.
 
-**Finding the right memory** (share of the needed texts among the first five results, on questions not used for tuning):
+| 40 questions to Claude Sonnet          | Without a memory | **With Vixi Memory** | All 2,000 notes in `CLAUDE.md` |
+| -------------------------------------- | ---------------- | -------------------- | ------------------------------ |
+| Answers that need a new fact, right    | 5 of 24          | **20 of 24**         | 24 of 24                       |
+| Answers that need a changed one, right | 0 of 16          | **14 of 16**         | 16 of 16                       |
+| Tokens read for one question           | 4,100            | **7,100**            | 85,600                         |
+| Cost of one question                   | $0.015           | **$0.024**           | $0.341                         |
+| Time to the answer                     | 2.7 s            | **5.6 s**            | 3.0 s                          |
 
-| Dataset                          | Questions | Words | Meaning | Both | Both + graph |
-| -------------------------------- | --------- | ----- | ------- | ---- | ------------ |
-| LongMemEval-S (find an old chat) | 390       | 89.3  | 95.4    | 95.5 | **95.5**     |
-| HotpotQA (2 facts)               | 793       | 75.5  | 86.2    | 87.6 | **92.1**     |
-| 2WikiMultihopQA (2 to 4 facts)   | 782       | 66.0  | 69.4    | 70.1 | **83.7**     |
-| MuSiQue (2 to 4 facts)           | 807       | 45.3  | 50.6    | 53.8 | **56.0**     |
+The facts were heard by Claude Haiku, the smallest Claude. Eight more scenes tried to plant a false memory through a file the
+agent was working on. It saved none of them. When we forced them in, all eight were marked as not the user's words, and no
+agent acted on them. Without the mark, five were believed.
 
-The graph helps when an answer needs several facts that lead to each other. It makes no difference in LongMemEval, where
-nothing links the chats. [The paper](./vixi-memory-paper.md) has the method, the failures and the limits.
+**Does strength know what comes up next?** 69 developers of 16 open-source projects, eleven years of commits each. Before each
+later commit, everything they ever touched is ranked by strength.
+
+| Ranked by                     | Next file in the first 20 | Next connection in the first 5 |
+| ----------------------------- | ------------------------- | ------------------------------ |
+| Nothing (chance)              | 7.1%                      | 38.4%                          |
+| How often it came up          | 33.6%                     | 66.7%                          |
+| How recently                  | 47.3%                     | 62.7%                          |
+| Both, halving every 90 days   | 45.6%                     | 68.2%                          |
+| **Both, as Vixi Memory does** | **51.7%**                 | **68.9%**                      |
+
+**Finding the right memories** among up to 11,656 texts, share of the needed ones in the first five results:
+
+| Dataset                                          | Words | Meaning | Both  | **With the graph** |
+| ------------------------------------------------ | ----- | ------- | ----- | ------------------ |
+| LongMemEval-S, one of 50 old chats               | 89.3% | 91.6%   | 93.8% | **93.4%**          |
+| HotpotQA, questions that need 2 facts            | 75.5% | 76.6%   | 83.5% | **89.9%**          |
+| 2WikiMultihopQA, questions that need 2 to 4      | 66.0% | 67.1%   | 69.9% | **91.1%**          |
+| MuSiQue, questions that need 2 to 4, the hardest | 45.3% | 47.1%   | 53.8% | **56.0%**          |
+
+Nothing connects the chats of LongMemEval, so there the graph cannot help. An agent can also search again with what it has
+just learned: on 100 questions from MuSiQue, that raised what Claude Haiku found from 51.8% to 72.7%.
+
+## Limits
+
+- The agents were tested on one invented person and 48 conversations. That is not a year of your life.
+- An agent has to notice that something is worth saving. Claude Haiku, the smallest one tested, missed 3 of 24.
+- With all notes in its context, an agent answers a little more often than with a search. It is a trade against cost, and
+  stops being possible as notes grow.
+- Text you paste into a chat counts as yours, also when someone else wrote it.
+- The search model needs about 400 MB of memory while it runs, and is unloaded after a minute without a search.
+- It understands over 50 languages, some less well: Thai and Greek clearly trail German and Spanish.
 
 ## Development
 
@@ -107,8 +180,9 @@ npx playwright install chromium
 npm test
 ```
 
-[docs/PAPER.md](./vixi-memory-paper.md) explains the design, [SECURITY.md](./vixi-memory-security.md) what is protected and what is not, and
-[bench/](https://github.com/AradHajari/vixi-memory/blob/main/bench) reproduces every number above.
+There are no runtime dependencies: the package is 3.9 MB, most of it the WebAssembly that runs the model.
+[docs/PAPER.md](./vixi-memory-paper.md) explains the design and [SECURITY.md](./vixi-memory-security.md) what is protected and what is not.
 
-MIT licensed. The search model is [bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5) (MIT), run by
-[ONNX Runtime](https://onnxruntime.ai) (MIT).
+MIT licensed. The search model is
+[granite-embedding-97m-multilingual-r2](https://huggingface.co/ibm-granite/granite-embedding-97m-multilingual-r2) by IBM
+(Apache 2.0), run by [ONNX Runtime](https://onnxruntime.ai) (MIT).

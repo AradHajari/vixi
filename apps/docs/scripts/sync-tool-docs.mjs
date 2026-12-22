@@ -83,7 +83,7 @@ function withVideos(text, { repo, page, videos }) {
       const label = alt.replaceAll('"', "&quot;");
       return `<video data-demo controls muted playsinline preload="none" width="${width}" height="${height}" poster="${media}.jpg?v=${version}" src="${media}.mp4?v=${version}" aria-label="${label}"><a href="${page}">${alt}</a></video>`;
     })
-    .replace(/,\s+at \d+×\)/g, ")")
+    .replace(/\((?:preview\s+)?(above|below),\s+at \d+×\)/g, "($1)")
     .replace(/preview\s+(above|below) at \d+×/g, "video $1")
     .replace(
       /at \d+× speed \((\d+ seconds) in real time\)\. \[Watch it at normal speed\]\([^)]*\)/g,

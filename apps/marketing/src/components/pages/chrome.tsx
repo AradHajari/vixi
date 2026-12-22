@@ -79,6 +79,7 @@ const demos: Film[] = [
     label: "Five cities, one spreadsheet, done by Gemini Helium",
     heading: "Five cities, one spreadsheet",
     body: "Gemini Helium reads population and area from five Wikipedia tabs, fills in a Google Sheet, adds formulas, sorts and formats it, and makes a chart. The grid is one canvas with no elements in it, so there the model works from screenshots and coordinates.",
+    note: "Done by Gemini Helium. The video plays at original speed.",
     facts: [
       ["35", "tool calls"],
       ["119", "steps, in 16 batches"],
@@ -87,11 +88,11 @@ const demos: Film[] = [
   },
   {
     file: "cpu6502",
-    version: "3",
+    version: "4",
     label: "A CPU, rebuilt from its silicon, done by Claude Sonnet 5.6",
     heading: "A CPU, rebuilt from its silicon",
     body: "Five Claude Sonnet 5.6 agents work out how the 6502, the CPU of the Apple II, is built from the 3,510 transistors of the real chip. They rebuild it in a logic simulator and run a program on it. In every test cycle it does the same as a simulation of the chip.",
-    note: "2 h 24 min from the request to the published demo. The browser tool itself took about 15½ hours to rework, test and publish. No interrupts or undocumented instructions. Transistor data: Greg James and the Visual 6502 project.",
+    note: "Time-lapse of 2 hours. 2 h 24 min from the request to the published demo. No interrupts or undocumented instructions. Transistor data: Greg James and the Visual 6502 project.",
     facts: [
       ["2 hours", "to build the CPU"],
       ["10,180", "steps, in 1,472 tool calls"],
@@ -104,6 +105,7 @@ const demos: Film[] = [
     label: "The Starry Night, by mouse, done by Gemini Helium",
     heading: "The Starry Night, by mouse",
     body: "Gemini Helium looks at Van Gogh's painting and paints it in a browser copy of MS Paint. It wrote small programs that work out the brush strokes, sent them in nine batches, and looked at the canvas after each one.",
+    note: "Done by Gemini Helium. The video plays at original speed.",
     facts: [
       ["1,031", "strokes"],
       ["9", "batches"],

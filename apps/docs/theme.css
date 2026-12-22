@@ -400,3 +400,14 @@ nav[aria-label="Pagination"] a:hover {
     transition: none;
   }
 }
+
+/* Diagrams, drawn from ```mermaid blocks. */
+.prose blume-mermaid {
+  display: block;
+  overflow-x: auto;
+  margin-block: 1.75em;
+}
+.prose blume-mermaid svg {
+  display: block;
+  margin-inline: auto;
+}
