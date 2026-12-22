@@ -9,16 +9,40 @@ const description =
 
 const demos = [
   {
-    file: "chess",
-    heading: "Playing 6 moves of native 3D macOS Chess in the background",
-    body: "Gemini Helium launches Apple Chess without activating it, reads every square and piece through the macOS accessibility tree, and plays a 6-move French Defense Winawer main line against the built-in engine while the user's own screen and keyboard stay untouched.",
-    note: "Uncut: 48 seconds of background work at original speed, recorded directly from ScreenCaptureKit window streams.",
+    file: "paint-starry-night",
+    heading: "Painting Starry Night in native macOS Freeform",
+    body: "Gemini Helium paints 20 strokes (crescent moon and halos, swirling sky currents, stars, cypress tree, rolling hills, church steeple, and cottages) in dark-mode Apple Freeform completely in the background, then visually inspects its canvas, switches to the Eraser to clean up a stray line, and returns to Pen.",
+    note: "Uncut: 7.1 minutes of background painting at 3× speed, rendered with the Vixi red frame, dock pill, and gradient cursor.",
   },
   {
-    file: "calc-report",
-    heading: "Computing metrics in Scientific Calculator, then writing the brief in TextEdit",
-    body: "In a single multi-app session, Gemini Helium launches Calculator in the background, switches it to Scientific mode through native menus, computes four metrics with batched clicks, opens a new TextEdit document, types the structured report, and enlarges the font (foreground: false on every action).",
-    note: "Uncut: 49 seconds of multi-app background work at original speed, including model thinking time.",
+    file: "excel-budget",
+    heading: "Building an Excel .xlsx budget with live formulas in LibreOffice Calc",
+    body: "Gemini Helium populates all 30 cells (A1:E6) with 12 live Excel formulas (=B2+C2, =C2-B2, and =SUM totals), dismisses LibreOffice's hidden Excel format confirmation dialog, and saves the verified .xlsx workbook to disk (foreground: false on every call).",
+    note: "Uncut: 2.6 minutes of background spreadsheet work at 2× speed; all 12 formulas and computed totals verified on disk.",
+  },
+];
+
+const overallBench = [
+  {
+    name: "Vixi Computer Use 1.0.0 (8 tools, 1,590 tokens)",
+    score: "6 / 6 (100%)",
+    focus: "0 steals",
+    detail:
+      "Passed Excel .xlsx (12/12 formulas), Freeform Paint, Scientific Calculator (16,952), TextEdit save, 3D Chess, and blocked typing into NSSecureTextField with a handoff.",
+  },
+  {
+    name: "cua-driver 0.77.1 (mcp, 4 tools, 1,725 tokens)",
+    score: "0 / 6 (0%)",
+    focus: "0 steals",
+    detail:
+      "apps {} only lists windows visible on the active macOS Space, so all 6 background apps were unreachable while the user worked in a full-screen workspace.",
+  },
+  {
+    name: "cua-driver 0.77.1 (--legacy-mcp, 63 tools, 33,778 tokens)",
+    score: "0 / 6 in host",
+    focus: "0 steals",
+    detail:
+      "63-tool schema overflowed the MCP host eager tool budget (dropping 27 core tools). When called directly, it blindly wrote all 14 password characters into NSSecureTextField.",
   },
 ];
 
@@ -192,8 +216,26 @@ const jsonLd = [
     </section>
 
     <section aria-labelledby="tokens">
-      <h2 id="tokens">21× fewer tool-list tokens, 9× smaller screenshots</h2>
+      <h2 id="tokens">6 / 6 head-to-head task score, 21× fewer tool tokens</h2>
       <p class="intro">
+        Measured head-to-head on an Apple Silicon MacBook Pro with Gemini Helium across 6
+        deterministically graded macOS tasks (Excel .xlsx formulas, Freeform painting, Scientific
+        Calculator, TextEdit file save, 3D Chess, and a native NSSecureTextField password-guard
+        test) while the user worked in a full-screen workspace.
+      </p>
+      <ul class="protects">
+        {
+          overallBench.map((row) => (
+            <li>
+              <strong>
+                {row.name}: {row.score} ({row.focus}).
+              </strong>{" "}
+              {row.detail}
+            </li>
+          ))
+        }
+      </ul>
+      <p class="intro" style="margin-top: 2rem;">
         Fixed per-request tool-list tokens (<code>o200k_base</code>) measured on Apple Silicon. Across
         Calculator, Clock, and 3D Chess, default 1280 px JPEGs also cut screenshot transfer from
         2,061 KB to 225 KB (9.2× smaller), and <code>since: &quot;latest&quot;</code> diff reads cut AX
