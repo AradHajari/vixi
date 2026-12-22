@@ -1,32 +1,35 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import type { GraphEntity, GraphLink, GraphMemory, GraphSnapshot } from "../../core/graph.ts";
+import type { GraphEntity, GraphMemory, GraphSnapshot } from "../../core/graph.ts";
+import { arrangeNow } from "./arrange.ts";
 import {
-  aggregateHighways,
-  domainHubPositions,
+  boundsOf,
+  entityAppearance,
+  FORCED_VISIBILITY,
+  frameOf,
   GOLDEN_ANGLE,
+  haloAlpha,
   levelFor,
   Lru,
+  memoryAppearance,
+  MIN_EXTENT,
   phyllotaxis,
   placeMemories,
+  type Point,
   smoothstep,
   validAt,
   weightedCentroid,
   glColor,
   withAlpha,
+  zoomAt,
 } from "./layout.ts";
 
-const entity = (
-  id: string,
-  domainId: GraphEntity["domainId"],
-  x: number | null,
-  y: number | null,
-) =>
+const entity = (id: string, x: number | null, y: number | null) =>
   ({
     id,
     name: id,
     etype: "thing",
-    domainId,
+    domainId: null,
     parentId: null,
     x,
     y,
@@ -55,9 +58,6 @@ const memory = (id: string, entityIds: ReadonlyArray<string>, weight = 0.5) =>
     truth: 1,
     entityIds,
   }) satisfies GraphMemory;
-
-const link = (id: string, from: string, to: string, weight: number) =>
-  ({ id, from, to, type: "REL", predicate: "uses", weight }) satisfies GraphLink;
 
 const snapshot = (parts: Partial<GraphSnapshot>): GraphSnapshot => ({
   revision: 1,
@@ -120,43 +120,10 @@ describe("weightedCentroid", () => {
   });
 });
 
-describe("domainHubPositions", () => {
-  it("puts hubs on a circle by angle in degrees", () => {
-    const hubs = domainHubPositions(
-      [
-        { id: "identity", name: "Identity", angle: 0, colorToken: "prism.0" },
-        { id: "people", name: "People", angle: 90, colorToken: "prism.2" },
-      ],
-      100,
-    );
-    expect(hubs.get("identity")).toEqual({ x: 100, y: 0 });
-    expect(hubs.get("people")!.x).toBeCloseTo(0);
-    expect(hubs.get("people")!.y).toBeCloseTo(100);
-  });
-});
-
-describe("aggregateHighways", () => {
-  it("sums link weights per unordered domain pair, skipping same-domain links", () => {
-    const graph = snapshot({
-      entities: [entity("a", "work", 0, 0), entity("b", "tools", 0, 0), entity("c", "work", 0, 0)],
-      memories: [memory("m", ["b"])],
-      links: [
-        link("l1", "a", "b", 0.5),
-        link("l2", "b", "c", 0.25),
-        link("l3", "a", "c", 1),
-        link("l4", "m", "a", 0.1),
-      ],
-    });
-    expect(aggregateHighways(graph)).toEqual([
-      { id: "hw:tools|work", from: "tools", to: "work", weight: 0.85, count: 3 },
-    ]);
-  });
-});
-
 describe("placeMemories", () => {
   it("spirals single-entity memories around their entity, heaviest first", () => {
     const graph = snapshot({
-      entities: [entity("a", "work", 100, 100)],
+      entities: [entity("a", 100, 100)],
       memories: [memory("light", ["a"], 0.1), memory("heavy", ["a"], 0.9)],
     });
     const placed = placeMemories(graph);
@@ -171,33 +138,102 @@ describe("placeMemories", () => {
   it("puts multi-entity memories at the mass-weighted centroid", () => {
     const graph = snapshot({
       entities: [
-        { ...entity("a", "work", 0, 0), mass: 1 },
-        { ...entity("b", "tools", 40, 0), mass: 3 },
+        { ...entity("a", 0, 0), mass: 1 },
+        { ...entity("b", 40, 0), mass: 3 },
       ],
       memories: [memory("both", ["a", "b"])],
     });
     expect(placeMemories(graph).get("both")).toEqual({ x: 30, y: 0 });
   });
 
-  it("uses override positions and places orphans around the origin", () => {
+  it("uses override positions and gathers memories about nothing below the map", () => {
     const graph = snapshot({
-      entities: [entity("a", "work", null, null)],
+      entities: [entity("a", null, null)],
       memories: [memory("orphan", ["missing"]), memory("m", ["a", "a"])],
     });
     const placed = placeMemories(graph, new Map([["a", { x: 500, y: 0 }]]));
-    expect(placed.get("orphan")).toEqual({ x: 0, y: 0 });
+    expect(placed.get("orphan")!.y).toBeLessThan(-MIN_EXTENT / 5);
     expect(Math.hypot(placed.get("m")!.x - 500, placed.get("m")!.y)).toBeGreaterThan(5);
+    const alone = placeMemories(snapshot({ memories: [memory("orphan", [])] }));
+    expect(alone.get("orphan")).toEqual({ x: 0, y: 0 });
+  });
+
+  it("keeps active memories where they are when history joins the snapshot", () => {
+    const entities = [entity("a", 0, 0)];
+    const active = [memory("m1", ["a"], 0.4), memory("m2", ["a"], 0.2)];
+    const retired = { ...memory("old", ["a"], 0.9), state: "archived" as const };
+    const now = placeMemories(snapshot({ entities, memories: active }));
+    const past = placeMemories(snapshot({ entities, memories: [retired, ...active] }));
+    for (const [id, point] of now) expect(past.get(id)).toEqual(point);
+  });
+});
+
+describe("frameOf", () => {
+  it("frames a small map in the minimum extent, which opens at Micro", () => {
+    const { span } = frameOf({ x: [-60, 60], y: [-40, 80] });
+    expect(span).toBe(MIN_EXTENT);
+    expect(levelFor(600 / span, "macro")).toBe("micro");
+    expect(frameOf({ x: [0, 1000], y: [0, 10] })).toEqual({
+      center: { x: 500, y: 5 },
+      span: 1072,
+    });
+  });
+});
+
+describe("semantic zoom", () => {
+  const overview = zoomAt(0.2);
+  const meso = zoomAt(1);
+  const micro = zoomAt(3);
+
+  it("keeps recalled memories visible at Overview, where others are hidden", () => {
+    expect(memoryAppearance(0.5, overview).alpha).toBe(0);
+    const forced = memoryAppearance(0.05, overview, FORCED_VISIBILITY);
+    expect(forced.visibility).toBe(FORCED_VISIBILITY);
+    expect(forced.alpha).toBeGreaterThan(0.3);
+    expect(forced.size * overview.px).toBeGreaterThanOrEqual(4);
+  });
+
+  it("shows memories as one-pixel dust at Meso and neurons at Micro", () => {
+    const dust = memoryAppearance(0.5, meso);
+    expect(dust.size * meso.px).toBeLessThanOrEqual(1);
+    expect(dust.alpha).toBeGreaterThan(0.1);
+    expect(memoryAppearance(0.5, micro).size).toBeCloseTo(2.9);
+  });
+
+  it("shows every entity at every zoom and dims them at Micro", () => {
+    expect(entityAppearance(0, overview).alpha).toBeGreaterThanOrEqual(0.75);
+    expect(entityAppearance(0, overview).size * overview.px).toBeGreaterThanOrEqual(3);
+    expect(entityAppearance(1, meso).alpha).toBe(1);
+    expect(entityAppearance(1, micro).alpha).toBeCloseTo(0.7);
+  });
+
+  it("fades halos with depth", () => {
+    expect([overview, meso, micro].map((zoom) => haloAlpha(zoom).toFixed(2))).toEqual([
+      "0.16",
+      "0.10",
+      "0.04",
+    ]);
   });
 });
 
 describe("validAt", () => {
+  const row = { state: "active", validFrom: 10, validTo: null, retractedAt: null } as const;
+
   it("shows a memory iff validFrom ≤ asOf < validTo, or currently valid when asOf is null", () => {
-    const old = { validFrom: 10, validTo: 20 };
+    const old = { ...row, state: "superseded", validTo: 20 } as const;
     expect(validAt(old, 15, 100)).toBe(true);
     expect(validAt(old, 20, 100)).toBe(false);
     expect(validAt(old, 5, 100)).toBe(false);
     expect(validAt(old, null, 100)).toBe(false);
-    expect(validAt({ validFrom: 10, validTo: null }, null, 100)).toBe(true);
+    expect(validAt(row, null, 100)).toBe(true);
+  });
+
+  it("shows an archived memory only before it was archived", () => {
+    const archived = { ...row, state: "archived", retractedAt: 50 } as const;
+    expect(validAt(archived, 40, 100)).toBe(true);
+    expect(validAt(archived, 50, 100)).toBe(false);
+    expect(validAt(archived, null, 100)).toBe(false);
+    expect(validAt({ ...archived, retractedAt: null }, 40, 100)).toBe(false);
   });
 });
 
@@ -221,5 +257,69 @@ describe("withAlpha", () => {
   it("premultiplies for sigma's WebGL blending", () => {
     expect(glColor("#ff8000", 0.5)).toBe("#80400080");
     expect(glColor("#ff8000", 1)).toBe("#ff8000ff");
+  });
+});
+
+describe("arrange", () => {
+  const node = (id: string, mass = 1) => ({ id, mass, radius: 24 });
+  const edge = (a: string, b: string, weight = 1) => ({ a, b, weight });
+  const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
+
+  it("places nothing for an empty graph", () => {
+    expect(arrangeNow({ nodes: [], edges: [], placed: new Map() }).size).toBe(0);
+  });
+
+  it("is deterministic, whatever order the nodes come in", () => {
+    const nodes = ["a", "b", "c", "d", "e"].map((id) => node(id));
+    const edges = [edge("a", "b"), edge("b", "c"), edge("d", "e")];
+    const once = arrangeNow({ nodes, edges, placed: new Map() });
+    const again = arrangeNow({ nodes: nodes.toReversed(), edges, placed: new Map() });
+    expect(Object.fromEntries(again)).toEqual(Object.fromEntries(once));
+  });
+
+  it("never moves a settled node and puts an arrival next to its neighbor", () => {
+    const placed = new Map([
+      ["a", { x: 0, y: 0 }],
+      ["b", { x: 60, y: 0 }],
+      ["far", { x: 900, y: 0 }],
+    ]);
+    const after = arrangeNow({
+      nodes: [node("a"), node("b"), node("far"), node("new")],
+      edges: [edge("a", "b"), edge("far", "new")],
+      placed,
+    });
+    for (const [id, point] of placed) expect(after.get(id)).toEqual(point);
+    const reach = distance(after.get("new")!, placed.get("far")!);
+    expect(reach).toBeGreaterThan(40);
+    expect(reach).toBeLessThan(200);
+  });
+
+  it("sets isolated arrivals down just outside the map, clear of each other", () => {
+    const placed = new Map([
+      ["a", { x: 0, y: 0 }],
+      ["b", { x: 60, y: 0 }],
+    ]);
+    const loose = ["x", "y", "z"];
+    const after = arrangeNow({
+      nodes: [node("a"), node("b"), ...loose.map((id) => node(id))],
+      edges: [edge("a", "b")],
+      placed,
+    });
+    const points = [...after.values()];
+    for (const id of loose) {
+      const point = after.get(id)!;
+      expect(distance(point, { x: 30, y: 0 })).toBeLessThan(200);
+      for (const other of points) {
+        if (other !== point) expect(distance(point, other)).toBeGreaterThanOrEqual(47);
+      }
+    }
+  });
+
+  it("keeps a small brain small enough to open at Micro", () => {
+    const nodes = ["a", "b", "c", "d", "e", "f"].map((id) => node(id));
+    const edges = [edge("a", "b"), edge("a", "c"), edge("b", "c"), edge("d", "e")];
+    const placed = arrangeNow({ nodes, edges, placed: new Map() });
+    const { span } = frameOf(boundsOf(placed.values()));
+    expect(levelFor(600 / span, "macro")).toBe("micro");
   });
 });

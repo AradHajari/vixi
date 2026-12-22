@@ -1,10 +1,11 @@
 import { msg, part, plural } from "gt-i18n";
 import { useState } from "react";
 
+import type { GraphMemory } from "../../core/graph.ts";
 import type { MemoryDetail } from "../../core/store.ts";
 import type { MemoryView } from "../../core/views.ts";
 import type { MemoryAction } from "../client.ts";
-import { MAX_MEMORY_TEXT, scopeLabel, slotLabel } from "../format.ts";
+import { clamp01, MAX_MEMORY_TEXT, scopeLabel, slotLabel } from "../format.ts";
 import { useApp, useLoader } from "../hooks.ts";
 import { KIND_LABELS, TIER_LABELS } from "../labels.ts";
 import type { MemoryMapSelection } from "../map/types.ts";
@@ -14,9 +15,12 @@ type Select = (selection: MemoryMapSelection) => void;
 
 export function MemoryInspector({
   id,
+  row,
   onSelect,
 }: {
   readonly id: string;
+  /** The memory's map row, which knows how far to trust it. */
+  readonly row: GraphMemory | undefined;
   readonly onSelect: Select;
 }) {
   const { client, t, revision } = useApp();
@@ -32,6 +36,7 @@ export function MemoryInspector({
       {draft === null ? (
         <>
           <p className="vm-inspector-text">{memory.text}</p>
+          {row ? <TrustBadges row={row} onSelect={onSelect} /> : null}
           <InspectorActions
             memory={memory}
             onEdit={() => setDraft(memory.text)}
@@ -67,6 +72,38 @@ export function MemoryInspector({
       <InspectorSources detail={detail.data} />
       <InspectorHistory detail={detail.data} onSelect={onSelect} />
     </section>
+  );
+}
+
+function TrustBadges({ row, onSelect }: { readonly row: GraphMemory; readonly onSelect: Select }) {
+  const { t } = useApp();
+  const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "medium" });
+  const { compressedInto, expiresAt } = row;
+  const truth = Math.round(clamp01(row.truth) * 100);
+  return (
+    <div className="vm-chips">
+      <span className="vm-badge">{t(msg`Truth ${{ truth }}%`)}</span>
+      {row.disputed ? (
+        <span className="vm-badge" data-tone="danger">
+          {t(msg({ context: "memory badge: contradicted by newer evidence" })`Disputed`)}
+        </span>
+      ) : null}
+      {expiresAt !== null ? (
+        <span className="vm-badge" data-tone="warning">
+          {t(msg`Expires ${{ date: dateFormat.format(expiresAt) }}`)}
+        </span>
+      ) : null}
+      {compressedInto !== null ? (
+        <button
+          type="button"
+          className="vm-badge vm-badge-link"
+          onClick={() => onSelect({ kind: "memory", id: compressedInto })}
+        >
+          {t(msg("Condensed into an insight"))}
+          <span aria-hidden> →</span>
+        </button>
+      ) : null}
+    </div>
   );
 }
 

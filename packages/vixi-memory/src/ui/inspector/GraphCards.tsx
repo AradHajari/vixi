@@ -40,7 +40,6 @@ export function EntityCard({
   if (entity === undefined)
     return <p className="vm-muted">{t(msg("This entity no longer exists."))}</p>;
   const names = new Map(graph.entities.map((candidate) => [candidate.id, candidate.name]));
-  const domain = graph.domains.find((candidate) => candidate.id === entity.domainId);
   const memories = graph.memories
     .filter((memory) => memory.state === "active" && memory.entityIds.includes(id))
     .toSorted((a, b) => b.weight - a.weight);
@@ -50,10 +49,7 @@ export function EntityCard({
     <section className="vm-stack" aria-label={t(msg("Entity details"))}>
       <div className="vm-stack-xs">
         <h2 className="vm-inspector-title">{entity.name}</h2>
-        <p className="vm-muted">
-          {entity.etype}
-          {domain ? ` · ${domain.name}` : ""}
-        </p>
+        <p className="vm-muted">{entity.etype}</p>
       </div>
       <div className="vm-stack-sm">
         <h3 className="vm-subheading">

@@ -1,7 +1,7 @@
-import { msg, type Msg } from "gt-i18n";
+import { msg, part, plural, type Msg } from "gt-i18n";
 import { useCallback, useMemo, useRef, useState, type ReactElement, type ReactNode } from "react";
 
-import type { EntityPosition } from "../core/graph.ts";
+import type { EntityPosition, GraphSnapshot } from "../core/graph.ts";
 import type { MemoryState } from "../core/views.ts";
 import type { MemoryClient } from "./client.ts";
 import { errorMessage, scopeLabel } from "./format.ts";
@@ -16,17 +16,22 @@ import { EntityCard, LinkCard } from "./inspector/GraphCards.tsx";
 import { MemoryInspector } from "./inspector/MemoryInspector.tsx";
 import { Overview } from "./inspector/Overview.tsx";
 import { STATE_OPTIONS, type Translate } from "./labels.ts";
+import { MapEmptyState } from "./map/MapEmptyState.tsx";
 import { MemoryMap } from "./map/index.ts";
+import { buildTimeline } from "./map/replay.ts";
+import { EMPTY_TOPOLOGY, visibleGraph } from "./map/topology.ts";
 import type {
   MemoryMapFilters,
   MemoryMapLabels,
   MemoryMapRecall,
   MemoryMapSelection,
+  MemoryMapSession,
 } from "./map/types.ts";
 import { RecallDock, type RecallRun } from "./recall/RecallDock.tsx";
 import { SyncPill } from "./SyncPill.tsx";
 import { useMapPalette } from "./theme.ts";
 import { ActivityView } from "./views/ActivityView.tsx";
+import { CheckupView, useCheckup } from "./views/CheckupView.tsx";
 import { ListView } from "./views/ListView.tsx";
 import { TimelineView } from "./views/TimelineView.tsx";
 
@@ -42,14 +47,18 @@ export interface MemoryAppProps {
   readonly onOpenThread?: (threadId: string) => void;
 }
 
-type View = "map" | "list" | "timeline" | "activity";
+type View = "map" | "list" | "timeline" | "activity" | "checkup";
 
 const VIEWS: ReadonlyArray<{ readonly value: View; readonly label: string | Msg }> = [
   { value: "map", label: msg({ context: "memory view tab" })`Map` },
   { value: "list", label: msg({ context: "memory view tab" })`List` },
   { value: "timeline", label: msg({ context: "memory view tab" })`Timeline` },
   { value: "activity", label: msg({ context: "memory view tab" })`Activity` },
+  { value: "checkup", label: msg({ context: "memory view tab: review memories" })`Checkup` },
 ];
+
+const isEmptyGraph = (graph: GraphSnapshot) =>
+  visibleGraph(graph).entities.length === 0 && graph.memories.length === 0;
 
 export function MemoryApp(props: MemoryAppProps): ReactElement {
   const { client, t, theme } = props;
@@ -66,26 +75,57 @@ export function MemoryApp(props: MemoryAppProps): ReactElement {
   const [query, setQuery] = useState("");
   const [state, setState] = useState<MemoryState>("active");
   const [scope, setScope] = useState<string | null>(null);
-  const [domain, setDomain] = useState<string | null>(null);
   const [minWeight, setMinWeight] = useState(0);
   const [asOf, setAsOf] = useState<number | null>(null);
   const [selection, setSelection] = useState<MemoryMapSelection>(null);
   const [editMode, setEditMode] = useState(false);
+  const [timelapse, setTimelapse] = useState(false);
+  const [session] = useState<MemoryMapSession>(() => ({
+    positions: new Map(),
+    stored: new Map(),
+    topology: EMPTY_TOPOLOGY,
+  }));
+  const rememberRef = useRef<HTMLTextAreaElement>(null);
   const [recall, setRecall] = useState<RecallRun | null>(null);
   const debouncedQuery = useDebounced(query.trim(), 200);
 
-  const graph = useLoader(() => client.graph(), [client, revision]);
+  const graph = useLoader(() => client.graph({ history: false }), [client, revision]);
+  const selectedId = selection?.kind === "memory" ? selection.id : null;
+  const selectedRow = graph.data?.memories.find((memory) => memory.id === selectedId);
+  // Retired memories are only loaded for the views that show them.
+  const wantsHistory =
+    timelapse ||
+    view === "timeline" ||
+    asOf !== null ||
+    (graph.data !== undefined && selectedId !== null && selectedRow === undefined);
+  const history = useLoader(
+    async () =>
+      wantsHistory
+        ? { graph: await client.graph({ history: true }), loadedAt: Date.now() }
+        : undefined,
+    [client, revision, wantsHistory],
+  );
+  const loadedHistory = wantsHistory ? history.data : undefined;
+  const past = loadedHistory?.graph;
+  const timeline = useMemo(
+    () =>
+      timelapse && loadedHistory
+        ? buildTimeline(loadedHistory.graph, loadedHistory.loadedAt)
+        : null,
+    [timelapse, loadedHistory],
+  );
+  const mapGraph = (timeline !== null || asOf !== null ? past : undefined) ?? graph.data;
+  const empty = graph.data !== undefined && isEmptyGraph(graph.data);
   const stats = useLoader(() => client.list({ limit: 1 }), [client, revision]);
   const palette = useMapPalette(rootRef, theme === "dark");
 
   const filters = useMemo<MemoryMapFilters>(
     () => ({
-      domains: domain === null ? null : new Set([domain]),
       scopes: scope === null ? null : new Set([scope]),
       minWeight,
       asOf,
     }),
-    [domain, scope, minWeight, asOf],
+    [scope, minWeight, asOf],
   );
   const scopes = useMemo(
     () => [...new Set(graph.data?.memories.map((memory) => memory.scope) ?? [])].sort(),
@@ -105,7 +145,23 @@ export function MemoryApp(props: MemoryAppProps): ReactElement {
       zoomIn: t(msg("Zoom in")),
       zoomOut: t(msg("Zoom out")),
       fit: t(msg("Fit to view")),
-      empty: t(msg("Nothing remembered yet. Memories and the things they mention appear here.")),
+      tidy: t(msg({ context: "map button: lay the whole map out again" })`Tidy map`),
+      undoTidy: t(msg({ context: "map button: take back the last tidy" })`Undo tidy`),
+      unsupported: t(msg("This browser can't draw the map. Use the List view instead.")),
+      play: t(msg({ context: "time-lapse control" })`Play`),
+      pause: t(msg({ context: "time-lapse control" })`Pause`),
+      speed: t(msg("Playback speed")),
+      scrubber: t(msg("Point in time")),
+      activeMemories: (count) =>
+        t(
+          msg`${plural(
+            { count },
+            {
+              one: part`${{ count }} active memory`,
+              other: part`${{ count }} active memories`,
+            },
+          )}`,
+        ),
     }),
     [t],
   );
@@ -121,7 +177,9 @@ export function MemoryApp(props: MemoryAppProps): ReactElement {
   );
   const onPlaceEntities = useCallback(
     (positions: ReadonlyArray<EntityPosition>) => {
-      client.placeEntities(positions).catch(report);
+      // Without device-local storage the layout is only kept while open: `placeEntities` would sync
+      // every automatic nudge to the user's other devices.
+      client.saveLocalLayout?.(positions).catch(report);
     },
     [client, report],
   );
@@ -131,8 +189,9 @@ export function MemoryApp(props: MemoryAppProps): ReactElement {
     },
     [client, refresh, report],
   );
+  const checkup = useCheckup(client, revision, report);
+  const tabs = VIEWS.filter((option) => option.value !== "checkup" || client.checkup !== undefined);
   const selectMemory = (id: string) => setSelection({ kind: "memory", id });
-  const selectedMemoryId = selection?.kind === "memory" ? selection.id : null;
 
   return (
     <AppContext value={context}>
@@ -155,7 +214,7 @@ export function MemoryApp(props: MemoryAppProps): ReactElement {
             }}
           />
           <div className="vm-tabs" role="tablist" aria-label={t(msg("Memory views"))}>
-            {VIEWS.map((option) => (
+            {tabs.map((option) => (
               <button
                 key={option.value}
                 type="button"
@@ -165,6 +224,9 @@ export function MemoryApp(props: MemoryAppProps): ReactElement {
                 onClick={() => setView(option.value)}
               >
                 {t(option.label)}
+                {option.value === "checkup" && checkup.cards?.length ? (
+                  <span className="vm-tab-count">{checkup.cards.length}</span>
+                ) : null}
               </button>
             ))}
           </div>
@@ -185,21 +247,6 @@ export function MemoryApp(props: MemoryAppProps): ReactElement {
               {scopes.map((value) => (
                 <option key={value} value={value}>
                   {scopeLabel(value)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="vm-inline-field">
-            <span>{t(msg("Domain"))}</span>
-            <select
-              className="vm-select"
-              value={domain ?? ""}
-              onChange={(event) => setDomain(event.currentTarget.value || null)}
-            >
-              <option value="">{t(msg("All domains"))}</option>
-              {graph.data?.domains.map((option) => (
-                <option key={option.id} value={option.id}>
-                  {option.name}
                 </option>
               ))}
             </select>
@@ -239,15 +286,30 @@ export function MemoryApp(props: MemoryAppProps): ReactElement {
               <span aria-hidden> ×</span>
             </button>
           ) : null}
-          {view === "map" ? (
-            <button
-              type="button"
-              className="vm-button vm-button-sm"
-              aria-pressed={editMode}
-              onClick={() => setEditMode((value) => !value)}
-            >
-              {editMode ? t(msg("Done editing")) : t(msg("Edit layout"))}
-            </button>
+          {view === "map" && !empty ? (
+            <>
+              <button
+                type="button"
+                className="vm-button vm-button-sm"
+                aria-pressed={editMode}
+                disabled={timelapse}
+                onClick={() => setEditMode((value) => !value)}
+              >
+                {editMode ? t(msg("Done editing")) : t(msg("Edit layout"))}
+              </button>
+              <button
+                type="button"
+                className="vm-button vm-button-sm"
+                aria-pressed={timelapse}
+                onClick={() => {
+                  setTimelapse((value) => !value);
+                  setEditMode(false);
+                  setAsOf(null);
+                }}
+              >
+                {t(msg({ context: "map button: replay how memory grew" })`Time-lapse`)}
+              </button>
+            </>
           ) : null}
           <span className="vm-spacer" />
           {stats.data ? (
@@ -274,16 +336,23 @@ export function MemoryApp(props: MemoryAppProps): ReactElement {
               {view === "map" ? (
                 graph.error !== null ? (
                   <p className="vm-error vm-empty">{graph.error}</p>
-                ) : graph.data === undefined || palette === null ? (
+                ) : empty ? (
+                  <MapEmptyState
+                    onAdd={() => rememberRef.current?.focus()}
+                    onReview={() => setView("checkup")}
+                  />
+                ) : mapGraph === undefined || palette === null ? (
                   <p className="vm-empty">{t(msg("Loading…"))}</p>
                 ) : (
                   <MemoryMap
-                    graph={graph.data}
+                    graph={mapGraph}
+                    session={session}
                     palette={palette}
                     filters={filters}
                     selection={selection}
                     recall={recallOverlay}
                     editMode={editMode}
+                    timeline={timeline}
                     onSelect={setSelection}
                     onMoveEntity={onMoveEntity}
                     onPlaceEntities={onPlaceEntities}
@@ -297,18 +366,19 @@ export function MemoryApp(props: MemoryAppProps): ReactElement {
                   query={debouncedQuery}
                   state={state}
                   filters={filters}
-                  graph={graph.data}
-                  selectedId={selectedMemoryId}
+                  selectedId={selectedId}
                   onSelect={selectMemory}
                 />
               ) : view === "timeline" ? (
                 <TimelineView
-                  graph={graph.data}
+                  graph={past}
                   filters={filters}
-                  selectedId={selectedMemoryId}
+                  selectedId={selectedId}
                   onAsOf={setAsOf}
                   onSelect={selectMemory}
                 />
+              ) : view === "checkup" ? (
+                <CheckupView checkup={checkup} onSelect={selectMemory} />
               ) : (
                 <ActivityView
                   deviceId={stats.data?.stats.deviceId ?? null}
@@ -330,9 +400,14 @@ export function MemoryApp(props: MemoryAppProps): ReactElement {
               </button>
             ) : null}
             {selection === null ? (
-              <Overview />
+              <Overview rememberRef={rememberRef} />
             ) : selection.kind === "memory" ? (
-              <MemoryInspector key={selection.id} id={selection.id} onSelect={setSelection} />
+              <MemoryInspector
+                key={selection.id}
+                id={selection.id}
+                row={selectedRow ?? past?.memories.find((memory) => memory.id === selection.id)}
+                onSelect={setSelection}
+              />
             ) : graph.data === undefined ? null : selection.kind === "entity" ? (
               <EntityCard
                 key={selection.id}

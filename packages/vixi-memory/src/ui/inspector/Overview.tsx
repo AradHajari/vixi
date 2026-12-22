@@ -1,5 +1,5 @@
 import { msg } from "gt-i18n";
-import { useState } from "react";
+import { useState, type RefObject } from "react";
 
 import type { MemoryKind } from "../../core/ops.ts";
 import { MAX_MEMORY_TEXT } from "../format.ts";
@@ -9,16 +9,20 @@ import { KIND_LABELS } from "../labels.ts";
 const KINDS = Object.keys(KIND_LABELS) as ReadonlyArray<MemoryKind>;
 
 /** Shown when nothing is selected: add a memory, and see the primer agents start with. */
-export function Overview() {
+export function Overview({
+  rememberRef,
+}: {
+  readonly rememberRef: RefObject<HTMLTextAreaElement | null>;
+}) {
   return (
     <div className="vm-stack">
-      <RememberForm />
+      <RememberForm inputRef={rememberRef} />
       <PrimerPreview />
     </div>
   );
 }
 
-function RememberForm() {
+function RememberForm({ inputRef }: { readonly inputRef: RefObject<HTMLTextAreaElement | null> }) {
   const { client, t, refresh, report } = useApp();
   const [statement, setStatement] = useState("");
   const [kind, setKind] = useState<MemoryKind | "auto">("auto");
@@ -49,6 +53,7 @@ function RememberForm() {
       }}
     >
       <textarea
+        ref={inputRef}
         className="vm-textarea"
         rows={2}
         value={statement}
