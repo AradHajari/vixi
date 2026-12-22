@@ -8,7 +8,7 @@ const DOCS_ROOT = NodePath.resolve(import.meta.dirname, "../../docs/user");
 // The sidebar follows the "Documentation index" section of README.md.
 function sidebarFromReadme() {
   const readme = NodeFS.readFileSync(NodePath.join(DOCS_ROOT, "README.md"), "utf8");
-  const groups: { label: string; items: string[] }[] = [];
+  const groups: { label: string; items: (string | { label: string; href: string })[] }[] = [];
   let inIndex = false;
   for (const rawLine of readme.split(/\r?\n/)) {
     const line = rawLine.trim();
@@ -25,6 +25,8 @@ function sidebarFromReadme() {
     }
     const slug = /^-\s+\[[^\]]+\]\(\.\/([^)#]+)\.md/.exec(line)?.[1];
     if (slug) groups.at(-1)?.items.push(`/${slug}`);
+    const [, label, href] = /^-\s+\[([^\]]+)\]\((https:[^)]+)\)/.exec(line) ?? [];
+    if (label && href) groups.at(-1)?.items.push({ label, href });
   }
   return ["/", ...groups];
 }

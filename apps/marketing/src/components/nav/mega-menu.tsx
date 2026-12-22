@@ -386,16 +386,7 @@ function LinkColumn({ g, col }: { g: NavGroup; col: number }) {
   return (
     <div>
       <ColTitle i={col}>{g.title}</ColTitle>
-      <ul
-        className={cx(
-          "-mx-3",
-          g.twoCol
-            ? "grid grid-flow-col grid-cols-2 grid-rows-3 gap-x-6 gap-y-0.5"
-            : g.primary
-              ? "space-y-0.5"
-              : "space-y-0",
-        )}
-      >
+      <ul className={cx("-mx-3", g.primary ? "space-y-0.5" : "space-y-0")}>
         {g.links.map((l, j) => (
           <li key={l.href + l.label} className="mm-i" style={st(col + j + 1)}>
             <Link

@@ -16,8 +16,6 @@ export interface NavGroup {
   links: NavLink[];
   /** Large type, for a panel's first column. */
   primary?: boolean;
-  /** Lays a panel's only group out in two columns. */
-  twoCol?: boolean;
 }
 
 export interface NavPanel {
@@ -166,7 +164,6 @@ export function buildNav(root: Translator): NavItem[] {
       groups: [
         {
           title: t("docs.group"),
-          twoCol: true,
           links: [
             link("docs.install", "/docs/install", "doc"),
             link("docs.agents", "/docs/providers-claude", "terminal"),
@@ -174,6 +171,14 @@ export function buildNav(root: Translator): NavItem[] {
             link("docs.permissions", "/docs/permission-modes", "shield"),
             link("docs.memory", "/docs/memory", "memory"),
             link("docs.github", GITHUB_REPOSITORY_URL, "branch"),
+          ],
+        },
+        {
+          title: t("features.shared"),
+          links: [
+            link("features.memory", "/memory", "memory"),
+            link("features.chrome", "/chrome", "browser"),
+            link("features.computer", "/computer", "computer"),
           ],
         },
       ],

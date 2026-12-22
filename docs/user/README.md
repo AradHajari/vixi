@@ -48,6 +48,12 @@ Vixi is an open-source control plane for coding agents. It gives the coding agen
 - [FAQ](./faq.md) — Common questions on pricing, subscriptions, privacy, limits, and troubleshooting.
 - [Threads from older Vixi versions](./thread-migration.md) — V1 → V2 database migration and recovery backups.
 
+### Vixi tools
+
+- [Vixi Memory](https://tavix.dev/memory) — One memory for all your agents: how it learns, finds, and keeps what you tell it.
+- [Vixi for Chrome](https://tavix.dev/chrome) — Agents working in your own signed-in Chrome: demos, design, benchmarks, and security.
+- [Vixi Computer Use](https://tavix.dev/computer) — Agents using your desktop apps in the background: demos, tools, and safety.
+
 ### Everyday workflow
 
 - [Working with threads](./thread-sidebar.md) — Starting threads, scratch threads, pinning, settling, snoozing, archiving, and side chats.
