@@ -107,6 +107,32 @@ const waitForSignal = () =>
     process.once("SIGTERM", () => resolve());
   });
 
+const readPrimerFor = (
+  memoryPaths: ReturnType<typeof paths>,
+  context: ReturnType<typeof cwdContext>,
+) => {
+  const db = openReadOnly(memoryPaths.db);
+  try {
+    return buildPrimer(db, scopeChain(context), Date.now());
+  } catch (error) {
+    // A v2 database has not yet added the v3 columns; open read-write once to migrate it.
+    if (!(error instanceof Error) || !error.message.includes("no such column")) throw error;
+    db.close();
+    const store = openStore(memoryPaths);
+    try {
+      return store.primer(context);
+    } finally {
+      store.close();
+    }
+  } finally {
+    try {
+      db.close();
+    } catch {
+      // Already closed before the migration fallback.
+    }
+  }
+};
+
 const commands: Record<string, Command> = {
   mcp: {
     usage: "mcp [--client <name>] [--cwd <dir>] [--no-auto-primer] [--compat openmemory]",
@@ -186,9 +212,7 @@ const commands: Record<string, Command> = {
           const cursor = values.client === "cursor";
           // Cursor runs user hooks in ~/.cursor and names the project in the environment.
           const context = cwdContext(cursor ? (process.env.CURSOR_PROJECT_DIR ?? "/") : undefined);
-          const db = openReadOnly(memoryPaths.db);
-          const primer = buildPrimer(db, scopeChain(context), Date.now());
-          db.close();
+          const primer = readPrimerFor(memoryPaths, context);
           const block = memoryContextBlock({ primer: primer.text });
           if (block !== "") {
             out(
@@ -213,14 +237,9 @@ const commands: Record<string, Command> = {
         err("No memories yet.");
         return 0;
       }
-      const db = openReadOnly(memoryPaths.db);
-      try {
-        const primer = buildPrimer(db, scopeChain(cwdContext()), Date.now());
-        if (primer.text === "") err("Nothing in the primer for this scope yet.");
-        else out(primer.text);
-      } finally {
-        db.close();
-      }
+      const primer = readPrimerFor(memoryPaths, cwdContext());
+      if (primer.text === "") err("Nothing in the primer for this scope yet.");
+      else out(primer.text);
     },
   },
 
