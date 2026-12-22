@@ -11,8 +11,9 @@ const STATEMENT_CACHE_LIMIT = 256;
 export const openNodeSqlite = (path: string): StorageAdapter => {
   if (path !== ":memory:") NodeFS.mkdirSync(NodePath.dirname(path), { recursive: true });
   const db = new NodeSqlite.DatabaseSync(path);
-  db.exec("PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL; PRAGMA foreign_keys = OFF;");
+  // Set busy_timeout before switching journal_mode so concurrent startups wait instead of failing.
   db.exec("PRAGMA busy_timeout = 5000;");
+  db.exec("PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL; PRAGMA foreign_keys = OFF;");
   const statements = new Map<string, NodeSqlite.StatementSync>();
   const prepared = (sql: string) => {
     const known = statements.get(sql);

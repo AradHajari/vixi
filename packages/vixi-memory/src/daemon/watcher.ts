@@ -1,4 +1,3 @@
-// oxlint-disable effecttsgo/node-builtin-import -- standalone module with no Effect runtime, like the package's CLI and core
 // Follows agent transcripts as they grow and stages what it finds in the inbox. It only ever reads
 // the transcripts, and only their new bytes.
 import * as NodeFSP from "node:fs/promises";

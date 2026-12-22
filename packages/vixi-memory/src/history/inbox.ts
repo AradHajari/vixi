@@ -1,4 +1,3 @@
-// oxlint-disable effecttsgo/node-builtin-import -- standalone module with no Effect runtime, like the package's CLI and core
 // Staging into the local `inbox` table. Nothing here becomes memory until the user keeps it.
 import * as NodeCrypto from "node:crypto";
 

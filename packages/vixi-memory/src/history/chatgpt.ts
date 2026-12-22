@@ -1,4 +1,3 @@
-// oxlint-disable effecttsgo/node-builtin-import -- standalone module with no Effect runtime, like the package's CLI and core
 import * as NodeFSP from "node:fs/promises";
 
 import type { OnMessage } from "./types.ts";

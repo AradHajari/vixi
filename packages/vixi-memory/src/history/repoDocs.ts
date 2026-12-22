@@ -1,4 +1,3 @@
-// oxlint-disable effecttsgo/node-builtin-import -- standalone module with no Effect runtime, like the package's CLI and core
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 

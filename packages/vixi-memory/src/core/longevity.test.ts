@@ -526,7 +526,12 @@ describe("local layout", () => {
         WEB,
       ),
     );
-    expect(store.graph().entities.map((entity) => entity.name)).toEqual(["Glacier", "web"]);
+    expect(
+      store
+        .graph()
+        .entities.map((entity) => entity.name)
+        .toSorted(),
+    ).toEqual(["Glacier", "web"]);
     store.archive(id);
     expect(store.graph()).toMatchObject({ entities: [], memories: [], links: [] });
   });

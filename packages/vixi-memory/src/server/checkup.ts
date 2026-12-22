@@ -39,12 +39,15 @@ export const createCheckup = (base: MemoryStore) => {
 
   const keep = (item: InboxItem, statement: string) => {
     const known = new Set(store.list({ limit: Number.MAX_SAFE_INTEGER }).items.map(({ id }) => id));
-    const { memory } = store.remember(
-      { statement, origin: "user", kind: item.kind, scope: item.scope },
+    const result = store.remember(
+      { statement, origin: "user", kind: item.kind, scope: item.scope, explicit: true },
       item.scope.startsWith("repo:") ? { repo: item.scope } : {},
       { sourceKind: "import", provider: item.source, quote: item.quote ?? undefined },
     );
-    return { memory, created: !known.has(memory.id) };
+    return {
+      memory: result.memory,
+      created: result.memory !== null && !known.has(result.memory.id),
+    };
   };
 
   const resolveCheckup = (action: CheckupAction): CheckupResult => {

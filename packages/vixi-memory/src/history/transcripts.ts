@@ -1,4 +1,3 @@
-// oxlint-disable effecttsgo/node-builtin-import -- standalone module with no Effect runtime, like the package's CLI and core
 // Claude Code and Codex write one JSONL transcript per session. Both are only ever opened for reading.
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";

@@ -1,4 +1,3 @@
-// oxlint-disable effecttsgo/node-builtin-import -- standalone module with no Effect runtime, like the package's CLI and core
 // The per-user service that keeps `daemon run` alive: a LaunchAgent on macOS, a systemd user unit on Linux.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeFS from "node:fs";

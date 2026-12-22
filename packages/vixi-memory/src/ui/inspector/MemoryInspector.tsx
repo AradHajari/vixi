@@ -131,7 +131,7 @@ function InspectorEditor({
       const result = await client.correct(memory.id, statement);
       setDraft(null);
       refresh();
-      onSelect({ kind: "memory", id: result.memory.id });
+      if (result.memory !== null) onSelect({ kind: "memory", id: result.memory.id });
     } catch (error) {
       report(error);
     } finally {

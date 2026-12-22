@@ -1,4 +1,3 @@
-// oxlint-disable effecttsgo/global-date, effecttsgo/node-builtin-import -- standalone module with no Effect runtime, like the package's CLI and core
 /**
  * Finds durable statements in the user's past agent chats. Every source is read-only, and the
  * result is a preview or rows in the local inbox: nothing becomes memory without the user.

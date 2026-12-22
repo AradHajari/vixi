@@ -57,14 +57,13 @@ const json = (value: Record<string, unknown>): CallResult => ({
 const written = (
   result: RememberResult,
 ): Record<string, unknown> & { readonly memory?: ReturnType<typeof line> } => {
-  const outcome: { readonly status: string; readonly reason?: unknown } = result;
-  if (outcome.status === "rejected" || outcome.status === "review") {
+  if (result.status === "rejected") {
     return {
-      status: outcome.status,
-      reason: outcome.reason,
+      status: result.status,
+      reason: result.reason,
       message:
-        outcome.status === "review"
-          ? "Not saved yet: it waits in the user's memory checkup. Do not retry."
+        result.reason === "transient_task"
+          ? "Not saved: this looks like transient or time-bound work rather than a durable fact. Do not retry or rephrase it. If the user explicitly asked to remember it, call again with explicit: true."
           : "Not saved: this does not look like a durable fact about the user or this work. Do not retry or rephrase it. If the user explicitly asked to remember it, call again with explicit: true.",
     };
   }

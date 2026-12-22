@@ -1,4 +1,3 @@
-// oxlint-disable effecttsgo/global-timers -- standalone module with no Effect runtime, like the package's CLI and core
 import type { CliEmbedder } from "../cli/embedder.ts";
 import { consolidateDaily } from "../cli/upkeep.ts";
 import type { MemoryStore } from "../core/store.ts";

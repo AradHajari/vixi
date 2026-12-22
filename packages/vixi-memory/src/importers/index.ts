@@ -197,6 +197,7 @@ export const importCandidates = (
         { sourceKind: "import", provider: candidate.source },
       );
       if (result.status === "reinforced") reinforced += 1;
+      else if (result.status === "rejected") skipped += 1;
       else added += 1;
     } catch (error) {
       if (!(error instanceof MemoryInputError)) throw error;

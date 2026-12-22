@@ -1,4 +1,3 @@
-// oxlint-disable effecttsgo/global-date, effecttsgo/node-builtin-import -- standalone module with no Effect runtime, like the package's CLI and core
 // T3 Code (and its Vixi build) keep chats in one SQLite file that the app may have open right now.
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";
