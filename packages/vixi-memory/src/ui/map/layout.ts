@@ -1,4 +1,4 @@
-import type { GraphDomain, GraphMemory, GraphSnapshot } from "../../core/graph.ts";
+import type { GraphMemory, GraphSnapshot } from "../../core/graph.ts";
 import { SELF_ENTITY_ID } from "../../core/schema.ts";
 
 export type MapLevel = "macro" | "meso" | "micro";
@@ -8,15 +8,12 @@ export interface Point {
   readonly y: number;
 }
 
-/** Graph-space radius of the domain hub ring; every other size is relative to it. */
-export const HUB_RING_RADIUS = 1000;
-export const HUB_SIZE = 70;
 /** Pixels per graph unit at which the map switches to Meso and Micro. */
 export const LEVEL_THRESHOLDS = { meso: 0.45, micro: 1.6 } as const;
 export const HYSTERESIS = 0.85;
 export const MEMORY_SPACING = 7;
-/** Entities closer than this to their hub would sit under its disc. */
-export const HUB_CLEARANCE = 190;
+/** Smallest graph-space span the camera frames, so a handful of memories opens large and legible. */
+export const MIN_EXTENT = 240;
 export const GOLDEN_ANGLE = (137.508 * Math.PI) / 180;
 
 const LEVELS: ReadonlyArray<MapLevel> = ["macro", "meso", "micro"];
@@ -72,66 +69,8 @@ export const weightedCentroid = (
   return { x: x / total, y: y / total };
 };
 
-/** `GraphDomain.angle` is in degrees, counter-clockwise from the positive x axis. */
-export const domainHubPositions = (
-  domains: ReadonlyArray<GraphDomain>,
-  radius = HUB_RING_RADIUS,
-): Map<string, Point> =>
-  new Map(
-    domains.map((domain) => {
-      const angle = (domain.angle * Math.PI) / 180;
-      return [domain.id, { x: radius * Math.cos(angle), y: radius * Math.sin(angle) }];
-    }),
-  );
-
 export const entitySize = (mass: number) => clamp(5 + 3.5 * Math.sqrt(Math.max(0, mass)), 5, 24);
 export const memorySize = (weight: number) => 1.4 + 3 * clamp(weight, 0, 1);
-
-/** Domain of every entity and memory (a memory takes its first entity's domain, preferring entities other than self, as `placeMemories` does). */
-export const domainIndex = (graph: GraphSnapshot): Map<string, string> => {
-  const domains = new Map<string, string>();
-  for (const entity of graph.entities) {
-    if (entity.domainId) domains.set(entity.id, entity.domainId);
-  }
-  for (const memory of graph.memories) {
-    const ordered = memory.entityIds.toSorted(
-      (a, b) => Number(a === SELF_ENTITY_ID) - Number(b === SELF_ENTITY_ID),
-    );
-    const domain = ordered.map((id) => domains.get(id)).find(Boolean);
-    if (domain) domains.set(memory.id, domain);
-  }
-  return domains;
-};
-
-export interface Highway {
-  readonly id: string;
-  readonly from: string;
-  readonly to: string;
-  readonly weight: number;
-  readonly count: number;
-}
-
-export const highwayId = (a: string, b: string) => `hw:${a}|${b}`;
-
-/** Sum of link weights between each unordered pair of distinct domains. */
-export const aggregateHighways = (
-  graph: GraphSnapshot,
-  domains: ReadonlyMap<string, string> = domainIndex(graph),
-): ReadonlyArray<Highway> => {
-  const totals = new Map<string, { from: string; to: string; weight: number; count: number }>();
-  for (const link of graph.links) {
-    const a = domains.get(link.from);
-    const b = domains.get(link.to);
-    if (!a || !b || a === b) continue;
-    const [from, to] = a < b ? [a, b] : [b, a];
-    const id = highwayId(from, to);
-    const total = totals.get(id) ?? { from, to, weight: 0, count: 0 };
-    total.weight += link.weight;
-    total.count += 1;
-    totals.set(id, total);
-  }
-  return [...totals].map(([id, total]) => ({ id, ...total }));
-};
 
 export const entityPositions = (graph: GraphSnapshot): Map<string, Point> => {
   const positions = new Map<string, Point>();
@@ -142,13 +81,21 @@ export const entityPositions = (graph: GraphSnapshot): Map<string, Point> => {
   return positions;
 };
 
-const byWeight = (a: GraphMemory, b: GraphMemory) =>
-  b.weight - a.weight || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+/** Active first, so retired memories in a history snapshot never shift the ones on the map today. */
+const byStanding = (a: GraphMemory, b: GraphMemory) =>
+  Number(b.state === "active") - Number(a.state === "active") ||
+  b.weight - a.weight ||
+  (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+
+/** Spiral index at which memories clear their entity's disc. */
+const spiralStart = (mass: number, spacing: number) =>
+  Math.ceil(((entitySize(mass) + spacing) / spacing) ** 2);
 
 /**
- * Tier-2 neuron positions. A single-entity memory sits on a phyllotaxis spiral around its entity
- * (heavier ones closer, starting just outside the entity disc); a multi-entity memory sits at the
+ * Neuron positions. A single-entity memory sits on a phyllotaxis spiral around its entity (heavier
+ * ones closer, starting just outside the entity disc); a multi-entity memory sits at the
  * mass-weighted centroid of its entities, spiralling out when several share the same entity set.
+ * Memories that mention nothing placed gather below the map.
  */
 export const placeMemories = (
   graph: GraphSnapshot,
@@ -161,17 +108,16 @@ export const placeMemories = (
     const linked = memory.entityIds.filter((id) => positions.has(id));
     // "self" is on nearly every first-person memory; letting it pull them would pile them all on it.
     const others = linked.filter((id) => id !== SELF_ENTITY_ID);
-    const placed = others.length > 0 ? others : linked;
-    const key = [...new Set(placed)].sort().join("|");
+    const placed = [...new Set(others.length > 0 ? others : linked)].sort();
+    const key = placed.join("|");
     let group = groups.get(key);
     if (!group) {
       const [only] = placed;
-      if (placed.length === 0) {
-        group = { center: { x: 0, y: 0 }, start: 0, members: [] };
-      } else if (key === only) {
-        const center = positions.get(only)!;
-        const clearance = entitySize(mass.get(only) ?? 0) + spacing;
-        group = { center, start: Math.ceil((clearance / spacing) ** 2), members: [] };
+      if (only === undefined) {
+        group = { center: looseCenter(positions), start: 0, members: [] };
+      } else if (placed.length === 1) {
+        const start = spiralStart(mass.get(only) ?? 0, spacing);
+        group = { center: positions.get(only)!, start, members: [] };
       } else {
         const center = weightedCentroid(
           placed.map((id) => ({ ...positions.get(id)!, w: Math.max(mass.get(id) ?? 0, 0.1) })),
@@ -184,7 +130,7 @@ export const placeMemories = (
   }
   const result = new Map<string, Point>();
   for (const group of groups.values()) {
-    group.members.sort(byWeight);
+    group.members.sort(byStanding);
     group.members.forEach((memory, index) => {
       const offset = phyllotaxis(group.start + index, spacing);
       result.set(memory.id, { x: group.center.x + offset.x, y: group.center.y + offset.y });
@@ -193,14 +139,116 @@ export const placeMemories = (
   return result;
 };
 
-/** Bi-temporal visibility: valid at `asOf`, or currently valid when `asOf` is null. */
+/** Moves out in coarse steps, so memories about nothing in particular hold still as the map grows. */
+const looseCenter = (positions: ReadonlyMap<string, Point>): Point => {
+  if (positions.size === 0) return { x: 0, y: 0 };
+  let lowest = Number.POSITIVE_INFINITY;
+  for (const point of positions.values()) lowest = Math.min(lowest, point.y);
+  return { x: 0, y: (Math.floor(lowest / MIN_EXTENT) - 0.25) * MIN_EXTENT };
+};
+
+/** Space each entity needs so its own memories do not spill onto its neighbors. */
+export const entityFootprints = (graph: GraphSnapshot): Map<string, number> => {
+  const solo = new Map<string, number>();
+  for (const memory of graph.memories) {
+    const others = new Set(memory.entityIds.filter((id) => id !== SELF_ENTITY_ID));
+    if (others.size > 1) continue;
+    const [only = memory.entityIds[0]] = others;
+    if (only !== undefined) solo.set(only, (solo.get(only) ?? 0) + 1);
+  }
+  return new Map(
+    graph.entities.map((entity) => {
+      const count = solo.get(entity.id) ?? 0;
+      const spiral = Math.sqrt(spiralStart(entity.mass, MEMORY_SPACING) + count) * MEMORY_SPACING;
+      return [entity.id, clamp(spiral, 24, 110)];
+    }),
+  );
+};
+
+export interface Bounds {
+  readonly x: readonly [number, number];
+  readonly y: readonly [number, number];
+}
+
+export const boundsOf = (points: Iterable<Point>): Bounds | null => {
+  let minX = Number.POSITIVE_INFINITY;
+  let maxX = Number.NEGATIVE_INFINITY;
+  let minY = Number.POSITIVE_INFINITY;
+  let maxY = Number.NEGATIVE_INFINITY;
+  for (const { x, y } of points) {
+    minX = Math.min(minX, x);
+    maxX = Math.max(maxX, x);
+    minY = Math.min(minY, y);
+    maxY = Math.max(maxY, y);
+  }
+  return minX <= maxX ? { x: [minX, maxX], y: [minY, maxY] } : null;
+};
+
+/** The square the camera frames at rest: the content plus padding, never under `MIN_EXTENT` wide. */
+export const frameOf = (
+  bounds: Bounds | null,
+  padding = 36,
+): { readonly center: Point; readonly span: number } => {
+  if (!bounds) return { center: { x: 0, y: 0 }, span: MIN_EXTENT };
+  const [minX, maxX] = bounds.x;
+  const [minY, maxY] = bounds.y;
+  return {
+    center: { x: (minX + maxX) / 2, y: (minY + maxY) / 2 },
+    span: Math.max(MIN_EXTENT, maxX - minX + 2 * padding, maxY - minY + 2 * padding),
+  };
+};
+
+/** Smallest radius, in pixels, at which a node still reads as a dot. */
+const MIN_ENTITY_PX = 3;
+/** Recalled and selected memories stay at least this visible at every zoom. */
+export const FORCED_VISIBILITY = 0.7;
+/** Replay shows each memory arrive even at Overview, where they are otherwise hidden. */
+export const REPLAY_VISIBILITY = 0.35;
+
+export interface Zoom {
+  /** Pixels per graph unit. */
+  readonly px: number;
+  readonly meso: number;
+  readonly micro: number;
+}
+
+export const zoomAt = (px: number): Zoom => ({ px, ...zoomBlend(px) });
+
+/** Radius in graph units, and opacity: every entity shows at every zoom, dimmed behind its memories. */
+export const entityAppearance = (mass: number, { px, meso, micro }: Zoom) => ({
+  size: Math.max(entitySize(mass), MIN_ENTITY_PX / px),
+  alpha: (0.75 + 0.25 * meso) * (1 - 0.3 * micro),
+});
+
+/** Nothing at Overview, one-pixel dust at Meso, a full neuron at Micro; `floor` lifts all three. */
+export const memoryAppearance = (weight: number, { px, meso, micro }: Zoom, floor = 0) => {
+  const visibility = Math.max(micro, floor);
+  const dust = 0.75 / px;
+  const neuron = (0.35 + 0.6 * clamp(weight, 0, 1)) * Math.min(1, visibility * 1.4);
+  return {
+    visibility,
+    size: Math.max(dust + (memorySize(weight) - dust) * visibility, (6 * floor) / px),
+    alpha: Math.max(neuron, 0.4 * meso * (1 - visibility)),
+  };
+};
+
+/** 0.16 at Overview, 0.10 at Meso, 0.04 at Micro. */
+export const haloAlpha = ({ meso, micro }: Zoom) => 0.16 - 0.06 * meso - 0.06 * micro;
+
+/**
+ * Bi-temporal visibility. Now: active and still valid. At a past `asOf`: valid then, and not yet
+ * archived.
+ */
 export const validAt = (
-  memory: Pick<GraphMemory, "validFrom" | "validTo">,
+  memory: Pick<GraphMemory, "validFrom" | "validTo" | "state" | "retractedAt">,
   asOf: number | null,
   now: number,
 ) => {
-  if (asOf === null) return memory.validTo === null || memory.validTo > now;
-  return memory.validFrom <= asOf && (memory.validTo === null || memory.validTo > asOf);
+  if (asOf === null) {
+    return memory.state === "active" && (memory.validTo === null || memory.validTo > now);
+  }
+  if (memory.validFrom > asOf || (memory.validTo !== null && memory.validTo <= asOf)) return false;
+  return memory.state !== "archived" || (memory.retractedAt !== null && memory.retractedAt > asOf);
 };
 
 /** Insertion-ordered set capped at `capacity`; `touch` returns the keys it evicted. */
@@ -298,14 +346,4 @@ export const mixHex = (a: string, b: string, t: number) => {
   const x = parseHex(a) ?? [128, 128, 128];
   const y = parseHex(b) ?? [128, 128, 128];
   return toHex(x.map((channel, i) => channel + (y[i]! - channel) * t));
-};
-
-/** Pushes `point` radially out of the hub's disc, keeping its angle (or a stable one if centered). */
-export const clearOfHub = (point: Point, hub: Point, min = HUB_CLEARANCE, seed = 0): Point => {
-  const dx = point.x - hub.x;
-  const dy = point.y - hub.y;
-  const distance = Math.hypot(dx, dy);
-  if (distance >= min) return point;
-  const angle = distance < 1e-6 ? seed * GOLDEN_ANGLE : Math.atan2(dy, dx);
-  return { x: hub.x + Math.cos(angle) * min, y: hub.y + Math.sin(angle) * min };
 };

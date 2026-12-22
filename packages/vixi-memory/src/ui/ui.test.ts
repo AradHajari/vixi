@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import type { ExplainCandidate } from "../core/retrieval.ts";
+import type { ExplainCandidate, ExplainSeed } from "../core/retrieval.ts";
 import { groupByDay, relativeTime } from "./format.ts";
+import { usedVectors } from "./recall/RecallDock.tsx";
 import { scoreSegments } from "./scores.ts";
 import { createHttpClient, parseSseChunk, TOKEN_HEADER } from "./standalone/httpClient.ts";
 import { takeToken, TOKEN_STORAGE_KEY } from "./standalone/token.ts";
 import { bucketTimes, isValidAt } from "./timeline.ts";
+import { matchesFilters } from "./views/ListView.tsx";
 
 const scores = (overrides: Partial<ExplainCandidate["scores"]>): ExplainCandidate["scores"] => {
   const base = {
@@ -65,6 +67,33 @@ describe("timeline", () => {
     });
     expect(bucketTimes([5_000], 3)?.counts).toEqual([1, 0, 0]);
     expect(bucketTimes([], 3)).toBeNull();
+  });
+});
+
+describe("matchesFilters", () => {
+  const memory = { scope: "personal", weight: 0.5, validFrom: 100, validTo: 200 };
+  const all = { scopes: null, minWeight: 0, asOf: null };
+
+  it("applies scope, strength and point in time together", () => {
+    expect(matchesFilters(memory, all)).toBe(true);
+    expect(matchesFilters(memory, { ...all, scopes: new Set(["repo:x"]) })).toBe(false);
+    expect(matchesFilters(memory, { ...all, minWeight: 0.6 })).toBe(false);
+    expect(matchesFilters(memory, { ...all, asOf: 150 })).toBe(true);
+    expect(matchesFilters(memory, { ...all, asOf: 200 })).toBe(false);
+  });
+});
+
+describe("usedVectors", () => {
+  it("is false only when no result carries a vector rank", () => {
+    const seed = (ranks: ExplainSeed["ranks"]): ExplainSeed => ({
+      id: "m1",
+      type: "memory",
+      label: "",
+      ranks,
+      rrf: 0,
+    });
+    expect(usedVectors({ seeds: [seed({ bm25: 1 })], candidates: [] })).toBe(false);
+    expect(usedVectors({ seeds: [seed({ vector: 1 })], candidates: [] })).toBe(true);
   });
 });
 

@@ -1,11 +1,14 @@
 import { createEdgeCurveProgram } from "@sigma/edge-curve";
 import { createNodeBorderProgram } from "@sigma/node-border";
 import Flatbush from "flatbush";
-import { MultiGraph, UndirectedGraph } from "graphology";
-import forceAtlas2Module from "graphology-layout-forceatlas2";
-import fa2WorkerModule from "graphology-layout-forceatlas2/worker.js";
+import { MultiGraph } from "graphology";
 import Sigma from "sigma";
-import type { NodeHoverDrawingFunction, NodeLabelDrawingFunction } from "sigma/rendering";
+import {
+  type EdgeProgramType,
+  EdgeRectangleProgram,
+  type NodeHoverDrawingFunction,
+  type NodeLabelDrawingFunction,
+} from "sigma/rendering";
 import type { EdgeDisplayData, MouseCoords, NodeDisplayData } from "sigma/types";
 
 import type {
@@ -15,67 +18,101 @@ import type {
   GraphMemory,
   GraphSnapshot,
 } from "../../core/graph.ts";
+import { arrange } from "./arrange.ts";
+import { HaloTexture } from "./halos.ts";
 import {
-  aggregateHighways,
+  boundsOf,
   clamp,
-  clearOfHub,
-  domainHubPositions,
-  domainIndex,
-  entitySize,
-  HUB_CLEARANCE,
-  HUB_RING_RADIUS,
-  HUB_SIZE,
+  entityAppearance,
+  entityFootprints,
+  FORCED_VISIBILITY,
+  frameOf,
+  glColor,
+  haloAlpha,
   LEVEL_THRESHOLDS,
   levelFor,
   Lru,
   type MapLevel,
-  MEMORY_SPACING,
-  memorySize,
+  memoryAppearance,
   mixHex,
-  phyllotaxis,
   placeMemories,
   type Point,
+  REPLAY_VISIBILITY,
   validAt,
-  glColor,
   withAlpha,
-  zoomBlend,
+  type Zoom,
+  zoomAt,
 } from "./layout.ts";
+import { poseAt, type Replay, type ReplayPose } from "./replay.ts";
+import {
+  buildTopology,
+  type Community,
+  hashId,
+  projectEntities,
+  type Tie,
+  tiedEntities,
+  tieId,
+  visibleGraph,
+} from "./topology.ts";
+import { tween } from "./tween.ts";
 import type {
   MemoryMapFilters,
   MemoryMapPalette,
   MemoryMapRecall,
   MemoryMapSelection,
+  MemoryMapSession,
 } from "./types.ts";
 
 export const MAX_MEMORY_NODES = 2000;
-const LAYOUT_CAP_MS = 2000;
-const LAYOUT_CALM = 0.5;
-const SPOKE_WEIGHT = 8;
+/** Main-thread time a layout may take per frame, and before the first frame. */
+const LAYOUT_SLICE_MS = 10;
+const LAYOUT_FIRST_SLICE_MS = 40;
+const TIDY_MS = 600;
+const CAMERA_MS = 420;
+const RECALL_PADDING = 0.15;
+const RECALL_SEEDS = 5;
 const VIEWPORT_DEBOUNCE_MS = 140;
 const MIN_CAMERA_RATIO = 0.02;
 /** Deepest zoom, in pixels per graph unit; well past Micro so individual memories are legible. */
 const MAX_ZOOM_PX = LEVEL_THRESHOLDS.micro * 6;
-const FALLBACK_DOMAIN_COLORS = ["#6e8efb", "#36b39a", "#e0a43a", "#d9667a", "#9b7be0", "#4fa3d1"];
-const NO_DOMAIN_HUB = "hub:";
+const STAGE_PADDING = 24;
+const LABEL_CELL_PX = 120;
+/** Candidates sigma proposes per cell; `#flushLabels` then drops the ones that collide. */
+const LABELS_PER_CELL: Record<MapLevel, number> = { macro: 1, meso: 6, micro: 12 };
+const LABEL_FONT = "ui-sans-serif, system-ui, sans-serif";
+/** A press that moves less than this is a click, not a pan. */
+const PAN_TOLERANCE_PX = 4;
 
 type NodeAttrs = {
   x: number;
   y: number;
-  kind: "hub" | "entity" | "memory";
-  ref: string;
+  kind: "entity" | "memory";
   label: string;
 };
 
 type EdgeAttrs = {
-  kind: "link" | "highway";
-  ref: string;
+  /** `tie` joins two entities; `filament` joins a memory (`from`) to an entity it mentions. */
+  kind: "tie" | "filament";
+  type: "curve" | "line";
   weight: number;
+  forest: boolean;
   curvature: number;
   from: string;
   to: string;
 };
 
 type NodeOutput = Partial<NodeDisplayData> & { borderSize: number; borderColor: string };
+
+interface LabelRequest {
+  readonly text: string;
+  readonly x: number;
+  readonly y: number;
+  readonly font: string;
+  readonly height: number;
+  readonly color: string;
+  readonly centered: boolean;
+  readonly priority: number;
+}
 
 export interface ConnectLine {
   readonly x1: number;
@@ -90,6 +127,8 @@ export interface MapSceneCallbacks {
   readonly onPlaceEntities: (positions: ReadonlyArray<EntityPosition>) => void;
   readonly onConnectDrag: (line: ConnectLine | null) => void;
   readonly onConnectDrop: (request: { from: string; to: string; x: number; y: number }) => void;
+  /** Whether the last Tidy can still be undone. */
+  readonly onUndoTidy: (available: boolean) => void;
 }
 
 export interface MapSceneState {
@@ -107,12 +146,11 @@ interface Index {
   readonly entities: Map<string, GraphEntity>;
   readonly memories: Map<string, GraphMemory>;
   readonly links: Map<string, GraphLink>;
-  readonly domains: Map<string, string>;
-  readonly domainColorTokens: Map<string, { token: string; order: number }>;
-  readonly incidence: Map<string, string[]>;
+  /** Strongest explicit link per entity pair, by `tieId`. */
+  readonly linkByTie: Map<string, GraphLink>;
+  readonly ties: Map<string, Tie>;
   readonly neighbors: Map<string, Set<string>>;
   readonly pinnedEntities: Set<string>;
-  readonly maxHighway: number;
 }
 
 interface RecallView {
@@ -122,90 +160,88 @@ interface RecallView {
   readonly included: Set<string>;
 }
 
-interface LayoutRun {
-  readonly graph: UndirectedGraph;
-  readonly supervisor: InstanceType<typeof FA2Layout> | null;
-  readonly free: Set<string>;
-  readonly startedAt: number;
-  readonly timer: ReturnType<typeof setTimeout>;
-  calm: number;
+interface WorldView {
+  readonly center: Point;
+  /** Graph units across the viewport's framed square. */
+  readonly span: number;
 }
 
-// These CJS packages type `exports.default`, but at runtime they are `module.exports = fn`.
-const interop = <T>(module: { readonly default: T }): T =>
-  (module as { readonly default?: T }).default ?? (module as unknown as T);
-const forceAtlas2 = interop(forceAtlas2Module);
-const FA2Layout = interop(fa2WorkerModule);
-
-const hubKey = (domainId: string) => `hub:${domainId}`;
+const LINK_RANK: Readonly<Record<string, number>> = { REL: 2, PART_OF: 1 };
 
 const curvatureFor = (id: string) => {
-  let hash = 0;
-  for (let i = 0; i < id.length; i += 1) hash = (hash * 31 + id.charCodeAt(i)) | 0;
-  return (hash & 1 ? 1 : -1) * (0.18 + ((hash >>> 1) % 10) / 100);
+  const hash = hashId(id);
+  return (hash & 1 ? 1 : -1) * (0.08 + ((hash >>> 1) % 10) / 100);
 };
 
 const truncate = (text: string, max = 48) =>
   text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text;
 
-const buildIndex = (graph: GraphSnapshot): Index => {
-  const entities = new Map(graph.entities.map((entity) => [entity.id, entity]));
-  const memories = new Map(graph.memories.map((memory) => [memory.id, memory]));
-  const links = new Map<string, GraphLink>();
-  const incidence = new Map<string, string[]>();
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+const buildIndex = (graph: GraphSnapshot, ties: ReadonlyArray<Tie>): Index => {
   const neighbors = new Map<string, Set<string>>();
   const connect = (a: string, b: string) => {
-    let set = neighbors.get(a);
-    if (!set) neighbors.set(a, (set = new Set()));
-    set.add(b);
-  };
-  for (const link of graph.links) {
-    if (link.from === link.to) continue;
-    links.set(link.id, link);
-    for (const end of [link.from, link.to]) {
-      const list = incidence.get(end);
-      if (list) list.push(link.id);
-      else incidence.set(end, [link.id]);
+    for (const [from, to] of [
+      [a, b],
+      [b, a],
+    ] as const) {
+      const set = neighbors.get(from);
+      if (set) set.add(to);
+      else neighbors.set(from, new Set([to]));
     }
-    connect(link.from, link.to);
-    connect(link.to, link.from);
+  };
+  for (const tie of ties) connect(tie.a, tie.b);
+  const linkByTie = new Map<string, GraphLink>();
+  for (const link of graph.links) {
+    const id = tieId(link.from, link.to);
+    const rank = (candidate: GraphLink) => (LINK_RANK[candidate.type] ?? 0) + candidate.weight;
+    const current = linkByTie.get(id);
+    if (!current || rank(link) > rank(current)) linkByTie.set(id, link);
   }
   const pinnedEntities = new Set<string>();
   for (const memory of graph.memories) {
     for (const entityId of memory.entityIds) {
       connect(memory.id, entityId);
-      connect(entityId, memory.id);
       if (memory.pinned) pinnedEntities.add(entityId);
     }
   }
   return {
-    entities,
-    memories,
-    links,
-    domains: domainIndex(graph),
-    domainColorTokens: new Map(
-      graph.domains.map((domain, order) => [domain.id, { token: domain.colorToken, order }]),
-    ),
-    incidence,
+    entities: new Map(graph.entities.map((entity) => [entity.id, entity])),
+    memories: new Map(graph.memories.map((memory) => [memory.id, memory])),
+    links: new Map(graph.links.map((link) => [link.id, link])),
+    linkByTie,
+    ties: new Map(ties.map((tie) => [tie.id, tie])),
     neighbors,
     pinnedEntities,
-    maxHighway: 0,
   };
 };
 
-const hasMoved = (a: Point | undefined, b: Point) => !a || a.x !== b.x || a.y !== b.y;
+const EMPTY_GRAPH: GraphSnapshot = {
+  revision: -1,
+  domains: [],
+  entities: [],
+  links: [],
+  memories: [],
+};
 
-/** Imperative owner of the sigma renderer, its graphology graph and the FA2 worker. */
+const storedKey = (point: Point) => `${point.x},${point.y}`;
+const roundPoint = (point: Point): Point => ({ x: Math.round(point.x), y: Math.round(point.y) });
+
+/** Imperative owner of the sigma renderer, its graphology graph and the layout. */
 export class MapScene {
   readonly #container: HTMLElement;
   readonly #callbacks: MapSceneCallbacks;
+  readonly #session: MemoryMapSession;
   readonly #graph = new MultiGraph<NodeAttrs, EdgeAttrs>({ allowSelfLoops: false });
   readonly #sigma: Sigma<NodeAttrs, EdgeAttrs>;
   readonly #haloCanvas: HTMLCanvasElement;
+  readonly #halos = new HaloTexture();
   readonly #lru = new Lru<string>(MAX_MEMORY_NODES);
+  readonly #textWidths = new Map<string, number>();
 
-  #snapshot: GraphSnapshot | null = null;
-  #index: Index = buildIndex({ revision: -1, domains: [], entities: [], links: [], memories: [] });
+  #input: GraphSnapshot | null = null;
+  #snapshot = EMPTY_GRAPH;
+  #index = buildIndex(EMPTY_GRAPH, []);
   #palette: MemoryMapPalette;
   #filters: MemoryMapFilters;
   #selection: MemoryMapSelection = null;
@@ -213,38 +249,60 @@ export class MapScene {
   #editMode = false;
   #pendingConnect: string | null = null;
   #now = Date.now();
+  #replay: Replay | null = null;
 
-  #hubs = new Map<string, Point>();
-  #halos = new Map<string, number>();
-  readonly #positions = new Map<string, Point>();
-  readonly #settled = new Set<string>();
-  readonly #pendingMoves = new Map<string, Point>();
+  readonly #positions: MemoryMapSession["positions"];
+  /** Drags sent to the store but not yet seen in a snapshot. */
+  readonly #pendingMoves = new Map<string, string>();
   #memoryPositions = new Map<string, Point>();
   #memoryIds: string[] = [];
   #spatial: Flatbush | null = null;
   #forced = new Set<string>();
   #recallView: RecallView | null = null;
   #focus: Set<string> | null = null;
-  #extent = 0;
+  /** Entities with a memory that passes the filters; null while nothing is filtered. */
+  #matching: Set<string> | null = null;
 
-  #view: { px: number; level: MapLevel; meso: number; micro: number } = {
-    px: 0,
-    level: "macro",
-    meso: 0,
-    micro: 0,
-  };
+  /** The graph-space square sigma normalizes to the viewport. */
+  #frame: { center: Point; span: number } | null = null;
+  #level: MapLevel = "macro";
+  #zoom: Zoom = { px: 0, meso: 0, micro: 0 };
   #viewKey = "";
-  #layout: LayoutRun | null = null;
+  #cameraKey = "";
+  /** Set once the user pans or zooms; until then the map keeps itself framed as it grows. */
+  #userCamera = false;
+  #recallKey: string | null = null;
+  #framingRecall = false;
+  #beforeRecall: WorldView | null = null;
+
+  #haloKey = "";
+  #haloVersion = 0;
+  #labels: LabelRequest[] = [];
+  #hovered: string | null = null;
+  #renderCount = 0;
+
+  #cancelLayout: (() => void) | null = null;
+  #cancelCamera: (() => void) | null = null;
+  #cancelMotion: (() => void) | null = null;
+  #beforeTidy: Map<string, Point> | null = null;
   #viewportTimer: ReturnType<typeof setTimeout> | null = null;
   #refreshPending = false;
   #drag: { node: string; moved: boolean } | null = null;
   #connectFrom: string | null = null;
+  #press: Point | null = null;
   #suppressClick = false;
   #killed = false;
 
-  constructor(container: HTMLElement, state: MapSceneState, callbacks: MapSceneCallbacks) {
+  constructor(
+    container: HTMLElement,
+    session: MemoryMapSession,
+    state: MapSceneState,
+    callbacks: MapSceneCallbacks,
+  ) {
     this.#container = container;
     this.#callbacks = callbacks;
+    this.#session = session;
+    this.#positions = session.positions;
     this.#palette = state.palette;
     this.#filters = state.filters;
     this.#editMode = state.editMode;
@@ -254,9 +312,10 @@ export class MapScene {
       itemSizesReference: "positions",
       zoomToSizeRatioFunction: (ratio) => ratio,
       zIndex: true,
-      stagePadding: 24,
+      stagePadding: STAGE_PADDING,
       minCameraRatio: MIN_CAMERA_RATIO,
       maxCameraRatio: 4,
+      enableCameraRotation: false,
       defaultNodeType: "bordered",
       defaultEdgeType: "curve",
       nodeProgramClasses: {
@@ -270,16 +329,19 @@ export class MapScene {
           ],
         }),
       },
-      edgeProgramClasses: { curve: createEdgeCurveProgram<NodeAttrs, EdgeAttrs>() },
-      labelFont: "ui-sans-serif, system-ui, sans-serif",
+      edgeProgramClasses: {
+        curve: createEdgeCurveProgram<NodeAttrs, EdgeAttrs>(),
+        line: EdgeRectangleProgram as EdgeProgramType<NodeAttrs, EdgeAttrs>,
+      },
+      labelFont: LABEL_FONT,
       labelSize: 12,
       labelWeight: "500",
-      labelColor: { color: state.palette.foreground },
-      labelDensity: 0.6,
-      labelRenderedSizeThreshold: 7,
+      labelDensity: LABELS_PER_CELL.macro,
+      labelGridCellSize: LABEL_CELL_PX,
+      labelRenderedSizeThreshold: 0,
       minEdgeThickness: 0.5,
       enableEdgeEvents: false,
-      defaultDrawNodeLabel: this.#drawLabel,
+      defaultDrawNodeLabel: this.#queueLabel,
       defaultDrawNodeHover: this.#drawHover,
       nodeReducer: (node, data) => this.#reduceNode(node, data),
       edgeReducer: (_edge, data) => this.#reduceEdge(data),
@@ -295,11 +357,36 @@ export class MapScene {
     this.#onCamera();
   }
 
+  /** Frames drawn since the scene was created. It must not move while nothing happens. */
+  get renderCount() {
+    return this.#renderCount;
+  }
+
+  /** Times the halo texture was repainted; panning and zooming must not move it. */
+  get haloBuilds() {
+    return this.#halos.builds;
+  }
+
+  /**
+   * Pixels per graph unit. Computed from the frame rather than read back from sigma, which only
+   * learns about a new frame on its next render.
+   */
+  get pxPerUnit() {
+    const { width, height } = this.#sigma.getDimensions();
+    return (Math.min(width, height) - 2 * STAGE_PADDING) / this.#worldView().span;
+  }
+
   kill() {
     if (this.#killed) return;
     this.#killed = true;
-    this.#stopLayout();
+    this.#cancelLayout?.();
+    this.#cancelCamera?.();
+    this.#cancelMotion?.();
     if (this.#viewportTimer) clearTimeout(this.#viewportTimer);
+    const container = this.#container;
+    container.removeEventListener("wheel", this.#onWheel, true);
+    container.removeEventListener("pointermove", this.#onPan, true);
+    container.removeEventListener("pointerdown", this.#onPress, true);
     this.#sigma.kill();
     this.#graph.clear();
   }
@@ -307,32 +394,64 @@ export class MapScene {
   resize() {
     this.#sigma.resize();
     this.#onCamera();
-    this.#sigma.refresh({ schedule: true });
+    // The recall panel opens over the bottom of the map, so its framing has to follow the new size.
+    if (this.#framingRecall) this.#frameRecall();
+    this.#requestRefresh();
   }
 
   zoomIn() {
-    void this.#sigma.getCamera().animatedZoom({ factor: 1.6, duration: 220 });
+    this.#zoomBy(1 / 1.6);
   }
 
   zoomOut() {
-    void this.#sigma.getCamera().animatedUnzoom({ factor: 1.6, duration: 220 });
+    this.#zoomBy(1.6);
   }
 
   fit() {
-    void this.#sigma.getCamera().animatedReset({ duration: 320 });
+    this.#releaseCamera();
+    this.#userCamera = false;
+    this.#reframe(true);
+    this.#fitCamera();
+  }
+
+  /** Lays the whole map out again from scratch. */
+  tidy() {
+    if (this.#positions.size === 0) return;
+    this.#cancelLayout?.();
+    const before = new Map(this.#positions);
+    this.#arrange(new Map(), (target) => {
+      this.#beforeTidy = before;
+      this.#callbacks.onUndoTidy(true);
+      this.#moveTo(target);
+    });
+  }
+
+  undoTidy() {
+    const before = this.#beforeTidy;
+    if (!before) return;
+    this.#forgetTidy();
+    // Entities that arrived after the tidy stay where they are.
+    this.#moveTo(new Map([...this.#positions, ...before]));
+  }
+
+  setReplay(replay: Replay | null) {
+    const current = this.#replay;
+    if (replay?.timeline === current?.timeline && replay?.position === current?.position) return;
+    this.#replay = replay;
+    if (!replay || !current) this.#scheduleViewportQuery(0);
+    this.#requestRefresh();
   }
 
   setPalette(palette: MemoryMapPalette) {
     if (palette === this.#palette) return;
     this.#palette = palette;
-    this.#sigma.setSetting("labelColor", { color: palette.foreground });
+    this.#haloVersion += 1;
     this.#requestRefresh();
   }
 
   setFilters(filters: MemoryMapFilters) {
     const current = this.#filters;
     if (
-      filters.domains === current.domains &&
       filters.scopes === current.scopes &&
       filters.minWeight === current.minWeight &&
       filters.asOf === current.asOf
@@ -341,6 +460,8 @@ export class MapScene {
     }
     this.#filters = filters;
     this.#now = Date.now();
+    this.#matching = this.#computeMatching();
+    this.#haloVersion += 1;
     this.#requestRefresh();
     this.#scheduleViewportQuery(0);
   }
@@ -372,6 +493,7 @@ export class MapScene {
     this.#selection = selection;
     this.#focus = this.#computeFocus();
     this.#syncForced();
+    this.#syncTies();
     this.#requestRefresh();
   }
 
@@ -382,300 +504,457 @@ export class MapScene {
     this.#recallView = recall ? this.#computeRecall(recall) : null;
     this.#syncForced();
     this.#requestRefresh();
+
+    // Stepping through iterations keeps the result, and asking "why not" repeats it: neither moves
+    // the camera.
+    const key = recall
+      ? [...this.#recallTargets(recall)].sort().join("|") + `\u0000${recall.result.query}`
+      : null;
+    if (key === this.#recallKey) return;
+    this.#recallKey = key;
+    if (key !== null) {
+      this.#beforeRecall ??= this.#worldView();
+      this.#framingRecall = true;
+      this.#frameRecall();
+    } else {
+      const previous = this.#beforeRecall;
+      this.#beforeRecall = null;
+      this.#framingRecall = false;
+      if (previous) this.#animateCamera(() => previous);
+    }
   }
 
-  setGraph(snapshot: GraphSnapshot) {
-    if (this.#snapshot && this.#snapshot.revision === snapshot.revision) return;
+  setGraph(input: GraphSnapshot) {
+    const shown = this.#input;
+    if (
+      shown === input ||
+      (shown?.revision === input.revision &&
+        shown.memories.length === input.memories.length &&
+        shown.entities.length === input.entities.length)
+    ) {
+      return;
+    }
+    this.#input = input;
+    this.#cancelMotion?.();
+    this.#cancelLayout?.();
+    const snapshot = visibleGraph(input);
     this.#snapshot = snapshot;
-    const index = buildIndex(snapshot);
-    const highways = aggregateHighways(snapshot, index.domains);
-    this.#index = { ...index, maxHighway: Math.max(0, ...highways.map((h) => h.weight)) };
-    this.#hubs = domainHubPositions(snapshot.domains);
-    const unsettled = this.#resolvePositions(snapshot);
+    this.#session.topology = buildTopology(snapshot, this.#session.topology);
+    const index = buildIndex(snapshot, this.#session.topology.ties);
+    this.#index = index;
+    this.#now = Date.now();
+    this.#adoptStoredPositions(snapshot);
 
-    const graph = this.#graph;
-    for (const node of graph.nodes()) {
-      const attrs = graph.getNodeAttributes(node);
-      const gone =
-        attrs.kind === "hub"
-          ? !this.#hubs.has(attrs.ref)
-          : attrs.kind === "entity"
-            ? !index.entities.has(attrs.ref)
-            : !index.memories.has(attrs.ref);
-      if (gone) {
-        graph.dropNode(node);
-        this.#lru.delete(node);
-      }
+    for (const node of this.#graph.nodes()) {
+      const { kind } = this.#graph.getNodeAttributes(node);
+      if (kind === "entity" ? index.entities.has(node) : index.memories.has(node)) continue;
+      this.#graph.dropNode(node);
+      this.#lru.delete(node);
     }
-    for (const domain of snapshot.domains) {
-      this.#upsertNode(hubKey(domain.id), {
-        ...this.#hubs.get(domain.id)!,
-        kind: "hub",
-        ref: domain.id,
-        label: domain.name,
-      });
-    }
-    for (const entity of snapshot.entities) {
-      this.#upsertNode(entity.id, {
-        ...this.#positions.get(entity.id)!,
-        kind: "entity",
-        ref: entity.id,
-        label: entity.name,
-      });
-    }
-
-    graph.forEachNode((node, attrs) => {
+    this.#syncEntities();
+    this.#graph.forEachNode((node, attrs) => {
       const memory = attrs.kind === "memory" ? index.memories.get(node) : undefined;
       if (memory && attrs.label !== truncate(memory.text)) {
-        graph.setNodeAttribute(node, "label", truncate(memory.text));
+        this.#graph.setNodeAttribute(node, "label", truncate(memory.text));
       }
+      if (memory) this.#syncFilaments(memory);
     });
 
-    for (const edge of graph.edges()) {
-      const attrs = graph.getEdgeAttributes(edge);
-      if (attrs.kind === "link" && !index.links.has(attrs.ref)) graph.dropEdge(edge);
-      if (attrs.kind === "highway" && !highways.some((h) => h.id === attrs.ref))
-        graph.dropEdge(edge);
-    }
-    for (const highway of highways) {
-      const attrs = {
-        kind: "highway" as const,
-        ref: highway.id,
-        weight: highway.weight,
-        curvature: 0.12,
-        from: highway.from,
-        to: highway.to,
-      };
-      if (graph.hasEdge(highway.id)) graph.replaceEdgeAttributes(highway.id, attrs);
-      else if (graph.hasNode(hubKey(highway.from)) && graph.hasNode(hubKey(highway.to))) {
-        graph.addEdgeWithKey(highway.id, hubKey(highway.from), hubKey(highway.to), attrs);
-      }
-    }
-    for (const node of graph.nodes()) this.#syncEdges(node);
-
     this.#afterPositionsChanged();
+    this.#matching = this.#computeMatching();
     this.#focus = this.#computeFocus();
     if (this.#recall) this.#recallView = this.#computeRecall(this.#recall);
     this.#syncForced();
-    const running = this.#layout?.free;
-    const sameRun = running?.size === unsettled.length && unsettled.every((id) => running.has(id));
-    if (unsettled.length > 0 && !sameRun) this.#startLayout(unsettled);
-    this.#scheduleViewportQuery(0);
+    this.#syncTies();
     this.#requestRefresh();
+    this.#placeArrivals();
   }
 
-  #resolvePositions(snapshot: GraphSnapshot): string[] {
-    const unsettled: string[] = [];
-    const perDomain = new Map<string, number>();
+  /** A stored position wins only when it changed since we last saw it, i.e. was moved elsewhere. */
+  #adoptStoredPositions(snapshot: GraphSnapshot) {
+    const { stored } = this.#session;
     const ids = new Set<string>();
-    for (const entity of snapshot.entities) {
-      const id = entity.id;
+    for (const { id, x, y } of snapshot.entities) {
       ids.add(id);
+      if (x === null || y === null) continue;
+      const key = storedKey({ x, y });
       const pending = this.#pendingMoves.get(id);
-      if (pending) {
-        if (entity.x === pending.x && entity.y === pending.y) this.#pendingMoves.delete(id);
-        this.#positions.set(id, pending);
-        this.#settled.add(id);
-        continue;
+      if (pending === key) this.#pendingMoves.delete(id);
+      if (stored.get(id) !== key && (pending === undefined || !this.#positions.has(id))) {
+        if (this.#drag?.node !== id) this.#positions.set(id, { x, y });
       }
-      if (this.#drag?.node === id) continue;
-      if (entity.x !== null && entity.y !== null) {
-        this.#positions.set(id, this.#clearHub(id, { x: entity.x, y: entity.y }));
-        this.#settled.add(id);
-        continue;
-      }
-      if (this.#settled.has(id) && this.#positions.has(id)) continue;
-      this.#settled.delete(id);
-      if (!this.#positions.has(id)) {
-        const domain = entity.domainId ?? "";
-        const k = perDomain.get(domain) ?? 0;
-        perDomain.set(domain, k + 1);
-        const hub = this.#hubs.get(domain) ?? { x: 0, y: 0 };
-        const offset = phyllotaxis(k + Math.ceil((HUB_CLEARANCE / 20) ** 2), 20);
-        this.#positions.set(id, { x: hub.x + offset.x, y: hub.y + offset.y });
-      }
-      unsettled.push(id);
+      stored.set(id, key);
     }
     for (const id of this.#positions.keys()) {
-      if (!ids.has(id)) {
-        this.#positions.delete(id);
-        this.#settled.delete(id);
-        this.#pendingMoves.delete(id);
+      if (ids.has(id)) continue;
+      this.#positions.delete(id);
+      this.#pendingMoves.delete(id);
+      stored.delete(id);
+    }
+  }
+
+  /** Puts entities without a position on the map; everything already there holds still. */
+  #placeArrivals() {
+    const arrivals = this.#snapshot.entities.filter((entity) => !this.#positions.has(entity.id));
+    if (arrivals.length === 0) return;
+    // Replay also shows entities only retired memories mention; their spots are not worth storing.
+    const active = new Set(
+      this.#snapshot.memories.flatMap((memory) =>
+        memory.state === "active" ? memory.entityIds : [],
+      ),
+    );
+    const linked = new Set(this.#snapshot.links.flatMap((link) => [link.from, link.to]));
+    this.#arrange(this.#positions, (placed) => {
+      const first = this.#positions.size === 0;
+      const saved: EntityPosition[] = [];
+      for (const { id } of arrivals) {
+        const point = roundPoint(placed.get(id)!);
+        this.#positions.set(id, point);
+        if (!active.has(id) && !linked.has(id)) continue;
+        saved.push({ id, ...point });
       }
-    }
-    return unsettled;
+      this.#syncEntities();
+      this.#syncTies();
+      for (const id of this.#graph.filterNodes((_, attrs) => attrs.kind === "memory")) {
+        this.#syncFilaments(this.#index.memories.get(id)!);
+      }
+      this.#afterPositionsChanged(first);
+      this.#syncForced();
+      this.#requestRefresh();
+      if (saved.length > 0) this.#callbacks.onPlaceEntities(saved);
+    });
   }
 
-  #upsertNode(key: string, attrs: NodeAttrs) {
-    const graph = this.#graph;
-    if (!graph.hasNode(key)) {
-      graph.addNode(key, attrs);
-      return;
-    }
-    const current = graph.getNodeAttributes(key);
-    if (current.x !== attrs.x || current.y !== attrs.y || current.label !== attrs.label) {
-      graph.replaceNodeAttributes(key, attrs);
-    }
-  }
-
-  /** Adds every snapshot link touching `node` whose other end is in the sigma graph. */
-  #syncEdges(node: string) {
-    const graph = this.#graph;
-    for (const linkId of this.#index.incidence.get(node) ?? []) {
-      const link = this.#index.links.get(linkId);
-      if (!link) continue;
-      const attrs = {
-        kind: "link" as const,
-        ref: link.id,
-        weight: link.weight,
-        curvature: curvatureFor(link.id),
-        from: link.from,
-        to: link.to,
-      };
-      if (graph.hasEdge(link.id)) {
-        if (graph.getEdgeAttribute(link.id, "weight") !== link.weight) {
-          graph.replaceEdgeAttributes(link.id, attrs);
+  /** Runs the layout in slices, on frames only while it is running. */
+  #arrange(placed: ReadonlyMap<string, Point>, onDone: (positions: Map<string, Point>) => void) {
+    const footprints = entityFootprints(this.#snapshot);
+    const run = arrange({
+      nodes: this.#snapshot.entities.map((entity) => ({
+        id: entity.id,
+        mass: entity.mass,
+        radius: footprints.get(entity.id) ?? 0,
+      })),
+      edges: projectEntities(this.#snapshot, true),
+      placed,
+    });
+    let frame = 0;
+    const slice = (budget: number) => {
+      const deadline = performance.now() + budget;
+      for (;;) {
+        const step = run.next();
+        if (step.done) {
+          this.#cancelLayout = null;
+          onDone(step.value);
+          return;
         }
-      } else if (graph.hasNode(link.from) && graph.hasNode(link.to)) {
-        graph.addEdgeWithKey(link.id, link.from, link.to, attrs);
+        if (performance.now() >= deadline) break;
+      }
+      frame = requestAnimationFrame(() => slice(LAYOUT_SLICE_MS));
+    };
+    this.#cancelLayout = () => {
+      cancelAnimationFrame(frame);
+      this.#cancelLayout = null;
+    };
+    slice(LAYOUT_FIRST_SLICE_MS);
+  }
+
+  /** Slides every entity, and the memories around it, to `target` while the camera refits. */
+  #moveTo(target: ReadonlyMap<string, Point>) {
+    this.#cancelMotion?.();
+    const graph = this.#graph;
+    const from = new Map(
+      graph.mapNodes((node, attrs) => [node, { x: attrs.x, y: attrs.y }] as const),
+    );
+    const saved: EntityPosition[] = [];
+    for (const [id, point] of target) {
+      if (!this.#index.entities.has(id)) continue;
+      const rounded = roundPoint(point);
+      this.#positions.set(id, rounded);
+      saved.push({ id, ...rounded });
+    }
+    this.#indexMemories();
+    const to = new Map([...this.#memoryPositions, ...this.#positions]);
+    this.#releaseCamera();
+    this.#userCamera = false;
+    this.#reframe(true);
+    this.#fitCamera(TIDY_MS);
+    this.#cancelMotion = tween(
+      TIDY_MS,
+      (progress) => {
+        this.#haloVersion += 1;
+        graph.updateEachNodeAttributes(
+          (node, attrs) => {
+            const a = from.get(node);
+            const b = to.get(node);
+            if (!a || !b) return attrs;
+            return { ...attrs, x: lerp(a.x, b.x, progress), y: lerp(a.y, b.y, progress) };
+          },
+          { attributes: ["x", "y"] },
+        );
+      },
+      () => {
+        this.#cancelMotion = null;
+        this.#scheduleViewportQuery(0);
+      },
+    );
+    this.#callbacks.onPlaceEntities(saved);
+  }
+
+  #forgetTidy() {
+    if (!this.#beforeTidy) return;
+    this.#beforeTidy = null;
+    this.#callbacks.onUndoTidy(false);
+  }
+
+  #syncEntities() {
+    const graph = this.#graph;
+    for (const entity of this.#snapshot.entities) {
+      const point = this.#positions.get(entity.id);
+      if (!point) continue;
+      if (!graph.hasNode(entity.id)) {
+        graph.addNode(entity.id, { ...point, kind: "entity", label: entity.name });
+        continue;
+      }
+      const { x, y, label } = graph.getNodeAttributes(entity.id);
+      if (x !== point.x || y !== point.y || label !== entity.name) {
+        graph.mergeNodeAttributes(entity.id, { ...point, label: entity.name });
       }
     }
   }
 
-  #afterPositionsChanged() {
-    const snapshot = this.#snapshot;
-    if (!snapshot) return;
-    this.#memoryPositions = placeMemories(snapshot, this.#positions, MEMORY_SPACING);
-    this.#memoryIds = [...this.#memoryPositions.keys()];
-    if (this.#memoryIds.length > 0) {
-      const spatial = new Flatbush(this.#memoryIds.length);
-      for (const id of this.#memoryIds) {
-        const point = this.#memoryPositions.get(id)!;
-        spatial.add(point.x, point.y, point.x, point.y);
+  /** Keeps the drawn ties, plus every tie of the selected entity or link, in the sigma graph. */
+  #syncTies() {
+    const graph = this.#graph;
+    const selection = this.#selection;
+    const link = selection?.kind === "link" ? this.#index.links.get(selection.id) : undefined;
+    const selectedTie = link ? tieId(link.from, link.to) : null;
+    const wanted = new Set<string>();
+    const add = (id: string, a: string, b: string, weight: number, forest: boolean) => {
+      if (!graph.hasNode(a) || !graph.hasNode(b)) return;
+      wanted.add(id);
+      const attrs: EdgeAttrs = {
+        kind: "tie",
+        type: "curve",
+        weight,
+        forest,
+        curvature: curvatureFor(id),
+        from: a,
+        to: b,
+      };
+      if (!graph.hasEdge(id)) graph.addEdgeWithKey(id, a, b, attrs);
+      else if (
+        graph.getEdgeAttribute(id, "weight") !== weight ||
+        graph.getEdgeAttribute(id, "forest") !== forest
+      ) {
+        graph.mergeEdgeAttributes(id, attrs);
       }
-      spatial.finish();
-      this.#spatial = spatial;
-    } else {
-      this.#spatial = null;
+    };
+    for (const tie of this.#index.ties.values()) {
+      const selected = tie.id === selectedTie || tie.a === selection?.id || tie.b === selection?.id;
+      if (tie.drawn || selected) add(tie.id, tie.a, tie.b, tie.weight, tie.forest);
     }
+    // A learned association has no tie of its own, but it can still be selected from a card.
+    if (link && selectedTie !== null && !wanted.has(selectedTie)) {
+      add(selectedTie, link.from, link.to, link.weight, false);
+    }
+    for (const edge of graph.edges()) {
+      if (graph.getEdgeAttribute(edge, "kind") === "tie" && !wanted.has(edge)) graph.dropEdge(edge);
+    }
+  }
+
+  #syncFilaments(memory: GraphMemory) {
+    const graph = this.#graph;
+    const tied = tiedEntities(memory);
+    const targets = new Set(tied.length > 0 ? tied : memory.entityIds);
+    for (const id of targets) {
+      const key = `${memory.id}>${id}`;
+      if (!graph.hasNode(id) || graph.hasEdge(key)) continue;
+      graph.addEdgeWithKey(key, memory.id, id, {
+        kind: "filament",
+        type: "line",
+        weight: memory.weight,
+        forest: false,
+        curvature: 0,
+        from: memory.id,
+        to: id,
+      });
+    }
+    for (const edge of graph.edges(memory.id)) {
+      if (!targets.has(graph.getEdgeAttribute(edge, "to"))) graph.dropEdge(edge);
+    }
+  }
+
+  #indexMemories() {
+    this.#memoryPositions = placeMemories(this.#snapshot, this.#positions);
+    this.#memoryIds = [...this.#memoryPositions.keys()];
+    this.#spatial = null;
+    if (this.#memoryIds.length === 0) return;
+    const spatial = new Flatbush(this.#memoryIds.length);
+    for (const id of this.#memoryIds) {
+      const point = this.#memoryPositions.get(id)!;
+      spatial.add(point.x, point.y, point.x, point.y);
+    }
+    spatial.finish();
+    this.#spatial = spatial;
+  }
+
+  #afterPositionsChanged(first = false) {
+    this.#indexMemories();
     this.#graph.forEachNode((node, attrs) => {
       if (attrs.kind !== "memory") return;
       const point = this.#memoryPositions.get(node);
-      if (point && hasMoved(attrs, point)) this.#graph.mergeNodeAttributes(node, point);
+      if (point && (point.x !== attrs.x || point.y !== attrs.y)) {
+        this.#graph.mergeNodeAttributes(node, point);
+      }
     });
-
-    this.#halos = new Map();
-    let extent = HUB_RING_RADIUS + HUB_SIZE * 2;
-    for (const [id, point] of this.#positions) {
-      extent = Math.max(extent, Math.abs(point.x) + 80, Math.abs(point.y) + 80);
-      const domain = this.#index.entities.get(id)?.domainId;
-      const hub = domain ? this.#hubs.get(domain) : undefined;
-      if (!domain || !hub) continue;
-      const reach = Math.hypot(point.x - hub.x, point.y - hub.y) + 90;
-      this.#halos.set(domain, Math.max(this.#halos.get(domain) ?? 200, reach));
-    }
-    // Grow-only: a shrinking frame would make the whole map jump while the user is looking at it.
-    if (extent > this.#extent) {
-      this.#extent = extent * 1.1;
-      this.#sigma.setCustomBBox({
-        x: [-this.#extent, this.#extent],
-        y: [-this.#extent, this.#extent],
-      });
-    }
-  }
-
-  #startLayout(unsettled: ReadonlyArray<string>) {
-    this.#stopLayout();
-    const layout = new UndirectedGraph();
-    for (const [domain, hub] of this.#hubs) layout.addNode(hubKey(domain), { ...hub, fixed: true });
-    layout.addNode(NO_DOMAIN_HUB, { x: 0, y: 0, fixed: true });
-    const free = new Set(unsettled);
-    for (const [id, entity] of this.#index.entities) {
-      layout.addNode(id, { ...this.#positions.get(id)!, fixed: !free.has(id) });
-      const hub = entity.domainId ? hubKey(entity.domainId) : NO_DOMAIN_HUB;
-      layout.mergeEdge(id, layout.hasNode(hub) ? hub : NO_DOMAIN_HUB, { weight: SPOKE_WEIGHT });
-    }
-    for (const link of this.#index.links.values()) {
-      if (!this.#index.entities.has(link.from) || !this.#index.entities.has(link.to)) continue;
-      layout.mergeEdge(link.from, link.to, { weight: clamp(link.weight, 0.05, 1) });
-    }
-    const settings = {
-      scalingRatio: 10,
-      gravity: 0,
-      slowDown: 1 + Math.log(layout.order),
-      barnesHutOptimize: layout.order > 1000,
-    };
-    let supervisor: InstanceType<typeof FA2Layout> | null = null;
-    try {
-      if (typeof Worker !== "undefined") supervisor = new FA2Layout(layout, { settings });
-    } catch {
-      supervisor = null;
-    }
-    if (!supervisor) forceAtlas2.assign(layout, { iterations: 150, settings });
-    this.#layout = {
-      graph: layout,
-      supervisor,
-      free,
-      startedAt: performance.now(),
-      timer: setTimeout(() => this.#finishLayout(), supervisor ? LAYOUT_CAP_MS : 0),
-      calm: 0,
-    };
-    if (!supervisor) return;
-    layout.on("eachNodeAttributesUpdated", () => this.#onLayoutTick());
-    supervisor.start();
-  }
-
-  #onLayoutTick() {
-    const run = this.#layout;
-    if (!run) return;
-    let moved = 0;
-    for (const id of run.free) {
-      const { x, y } = this.#clearHub(id, run.graph.getNodeAttributes(id) as Point);
-      const previous = this.#positions.get(id);
-      if (previous) moved += Math.hypot(x - previous.x, y - previous.y);
-      this.#positions.set(id, { x, y });
-      if (this.#graph.hasNode(id)) this.#graph.mergeNodeAttributes(id, { x, y });
-    }
-    run.calm = moved / Math.max(1, run.free.size) < LAYOUT_CALM ? run.calm + 1 : 0;
-    // Ticks fire inside the FA2 supervisor's message handler, which writes to its matrices after
-    // we return; killing it synchronously here nulls them first and throws.
-    if (run.calm >= 5 || performance.now() - run.startedAt > LAYOUT_CAP_MS) {
-      queueMicrotask(() => this.#finishLayout());
-    }
-  }
-
-  #finishLayout() {
-    const run = this.#layout;
-    if (!run) return;
-    this.#stopLayout();
-    const placed: EntityPosition[] = [];
-    for (const id of run.free) {
-      if (!this.#index.entities.has(id) || this.#settled.has(id)) continue;
-      const { x, y } = this.#clearHub(id, run.graph.getNodeAttributes(id) as Point);
-      const point = { x: Math.round(x), y: Math.round(y) };
-      this.#positions.set(id, point);
-      this.#settled.add(id);
-      if (this.#graph.hasNode(id)) this.#graph.mergeNodeAttributes(id, point);
-      placed.push({ id, ...point });
-    }
-    this.#afterPositionsChanged();
+    this.#haloVersion += 1;
+    const grew = this.#reframe(first);
+    if (first) this.#setCamera(this.#frame!);
+    else if (grew && !this.#userCamera && !this.#drag && !this.#framingRecall) this.#fitCamera();
     this.#scheduleViewportQuery(0);
-    if (placed.length > 0) this.#callbacks.onPlaceEntities(placed);
   }
 
-  #clearHub(id: string, point: Point): Point {
-    const domain = this.#index.entities.get(id)?.domainId;
-    const hub = domain ? this.#hubs.get(domain) : undefined;
-    return hub ? clearOfHub(point, hub, HUB_CLEARANCE, this.#settled.size + point.x) : point;
+  /**
+   * Fits sigma's reference square to the content while the picture on screen stays put. Without
+   * `exact` it only ever grows, so small edits do not rescale the zoom limits.
+   */
+  #reframe(exact = false): boolean {
+    const content = boundsOf([...this.#positions.values(), ...this.#memoryPositions.values()]);
+    const next = frameOf(content);
+    const current = this.#frame;
+    if (current && !exact && content) {
+      const half = current.span / 2;
+      const inside =
+        content.x[0] >= current.center.x - half &&
+        content.x[1] <= current.center.x + half &&
+        content.y[0] >= current.center.y - half &&
+        content.y[1] <= current.center.y + half;
+      if (inside) return false;
+    }
+    if (current && !content) return false;
+    const view = current ? this.#worldView() : null;
+    this.#frame = next;
+    const half = next.span / 2;
+    this.#sigma.setCustomBBox({
+      x: [next.center.x - half, next.center.x + half],
+      y: [next.center.y - half, next.center.y + half],
+    });
+    if (view) this.#setCamera(view);
+    this.#requestRefresh();
+    return current !== null;
   }
 
-  #stopLayout() {
-    const run = this.#layout;
-    if (!run) return;
-    this.#layout = null;
-    clearTimeout(run.timer);
-    run.supervisor?.kill();
-    run.graph.removeAllListeners();
+  #worldView(): WorldView {
+    const { x, y, ratio } = this.#sigma.getCamera().getState();
+    const { center, span } = this.#frame ?? frameOf(null);
+    return {
+      center: { x: center.x + (x - 0.5) * span, y: center.y + (y - 0.5) * span },
+      span: span * ratio,
+    };
+  }
+
+  #setCamera(view: WorldView) {
+    const { center, span } = this.#frame ?? frameOf(null);
+    this.#sigma.getCamera().setState({
+      x: 0.5 + (view.center.x - center.x) / span,
+      y: 0.5 + (view.center.y - center.y) / span,
+      ratio: view.span / span,
+    });
+  }
+
+  #animateCamera(target: () => WorldView, duration = CAMERA_MS) {
+    this.#cancelCamera?.();
+    const from = this.#worldView();
+    this.#cancelCamera = tween(
+      duration,
+      (progress) => {
+        const to = target();
+        this.#setCamera({
+          center: {
+            x: lerp(from.center.x, to.center.x, progress),
+            y: lerp(from.center.y, to.center.y, progress),
+          },
+          // Interpolating the exponent zooms at an even pace.
+          span: from.span * (to.span / from.span) ** progress,
+        });
+      },
+      () => {
+        this.#cancelCamera = null;
+      },
+    );
+  }
+
+  #fitCamera(duration = CAMERA_MS) {
+    this.#animateCamera(() => this.#frame ?? frameOf(null), duration);
+  }
+
+  #zoomBy(factor: number) {
+    this.#releaseCamera();
+    const view = this.#worldView();
+    const camera = this.#sigma.getCamera();
+    const span = this.#frame?.span ?? view.span;
+    const ratio = camera.getBoundedRatio((view.span * factor) / span);
+    this.#animateCamera(() => ({ center: view.center, span: ratio * span }), 220);
+  }
+
+  /** The user took over: stop moving the camera for them, and do not put it back later. */
+  #releaseCamera() {
+    this.#cancelCamera?.();
+    this.#cancelCamera = null;
+    this.#userCamera = true;
+    this.#framingRecall = false;
+    this.#beforeRecall = null;
+  }
+
+  readonly #onWheel = () => this.#releaseCamera();
+
+  readonly #onPress = (event: PointerEvent) => {
+    this.#press = { x: event.clientX, y: event.clientY };
+  };
+  readonly #onPan = (event: PointerEvent) => {
+    if (event.buttons === 0 || !this.#press || this.#drag || this.#connectFrom) return;
+    const { x, y } = this.#press;
+    if (Math.hypot(event.clientX - x, event.clientY - y) < PAN_TOLERANCE_PX) return;
+    this.#press = null;
+    this.#releaseCamera();
+  };
+
+  #recallTargets({ result }: MemoryMapRecall): Set<string> {
+    return new Set([
+      ...result.included.map((candidate) => candidate.memory.id),
+      ...result.seeds.slice(0, RECALL_SEEDS).map((seed) => seed.id),
+    ]);
+  }
+
+  #frameRecall() {
+    const recall = this.#recall;
+    if (!recall) return;
+    const points = [...this.#recallTargets(recall)].flatMap(
+      (id) => this.#memoryPositions.get(id) ?? this.#positions.get(id) ?? [],
+    );
+    const bounds = boundsOf(points);
+    if (!bounds) return;
+    const { width, height } = this.#sigma.getDimensions();
+    if (Math.min(width, height) <= 2 * STAGE_PADDING) return;
+    const view = this.#worldView();
+    const px = this.pxPerUnit;
+    const before = this.#beforeRecall ?? view;
+    const spanX = Math.max(1, bounds.x[1] - bounds.x[0]) * (1 + 2 * RECALL_PADDING);
+    const spanY = Math.max(1, bounds.y[1] - bounds.y[0]) * (1 + 2 * RECALL_PADDING);
+    // Never closer than Micro, unless the user already was.
+    const target = Math.min(
+      width / spanX,
+      height / spanY,
+      Math.max(LEVEL_THRESHOLDS.micro, (px * view.span) / before.span),
+    );
+    const to = {
+      center: {
+        x: (bounds.x[0] + bounds.x[1]) / 2,
+        y: (bounds.y[0] + bounds.y[1]) / 2,
+      },
+      span: (view.span * px) / target,
+    };
+    this.#animateCamera(() => to);
   }
 
   #computeFocus(): Set<string> | null {
@@ -707,6 +986,16 @@ export class MapScene {
     };
   }
 
+  #computeMatching(): Set<string> | null {
+    const { scopes, minWeight, asOf } = this.#filters;
+    if (scopes === null && minWeight === 0 && asOf === null) return null;
+    const matching = new Set<string>();
+    for (const memory of this.#index.memories.values()) {
+      if (this.#memoryPasses(memory)) for (const id of memory.entityIds) matching.add(id);
+    }
+    return matching;
+  }
+
   /** Selected and recalled memories stay in the graph even outside the viewport or the LRU. */
   #syncForced() {
     const forced = new Set<string>();
@@ -726,8 +1015,8 @@ export class MapScene {
     const memory = this.#index.memories.get(id);
     const point = this.#memoryPositions.get(id);
     if (!memory || !point) return;
-    this.#graph.addNode(id, { ...point, kind: "memory", ref: id, label: truncate(memory.text) });
-    this.#syncEdges(id);
+    this.#graph.addNode(id, { ...point, kind: "memory", label: truncate(memory.text) });
+    this.#syncFilaments(memory);
   }
 
   #dropMemoryNode(id: string) {
@@ -739,26 +1028,36 @@ export class MapScene {
     const filters = this.#filters;
     if (memory.weight < filters.minWeight) return false;
     if (filters.scopes && !filters.scopes.has(memory.scope)) return false;
-    if (!validAt(memory, filters.asOf, this.#now)) return false;
-    if (filters.domains) {
-      const domain = this.#index.domains.get(memory.id);
-      if (domain && !filters.domains.has(domain)) return false;
-    }
-    return true;
+    return this.#replay !== null || validAt(memory, filters.asOf, this.#now);
   }
 
-  #domainAllowed(domain: string | null | undefined) {
-    return !this.#filters.domains || !domain || this.#filters.domains.has(domain);
+  #poseOf(node: string): ReplayPose | null | undefined {
+    const replay = this.#replay;
+    if (!replay) return undefined;
+    const span = replay.timeline.memories.get(node) ?? replay.timeline.entities.get(node);
+    return span ? poseAt(span, replay.position) : undefined;
   }
 
-  #domainColor(domain: string | null | undefined) {
-    if (!domain) return this.#palette.muted;
-    const entry = this.#index.domainColorTokens.get(domain);
-    if (!entry) return this.#palette.muted;
-    return (
-      this.#palette.domains[entry.token] ??
-      FALLBACK_DOMAIN_COLORS[entry.order % FALLBACK_DOMAIN_COLORS.length]!
-    );
+  #entityShown(id: string) {
+    return this.#matching === null || this.#replay !== null || this.#matching.has(id);
+  }
+
+  #clusterColor(community: Community) {
+    const { clusters, accent } = this.#palette;
+    return clusters[hashId(community.id) % clusters.length] ?? accent;
+  }
+
+  #entityColor(id: string) {
+    const community = this.#session.topology.communityOf.get(id);
+    return community
+      ? this.#clusterColor(community)
+      : mixHex(this.#palette.muted, this.#palette.foreground, 0.35);
+  }
+
+  #memoryColor(memory: GraphMemory) {
+    const tied = tiedEntities(memory);
+    const clustered = tied.find((id) => this.#session.topology.communityOf.has(id));
+    return this.#entityColor(clustered ?? tied[0] ?? "");
   }
 
   #scheduleViewportQuery(delay: number) {
@@ -770,28 +1069,23 @@ export class MapScene {
   }
 
   #queryViewport() {
-    if (this.#killed || this.#view.micro <= 0 || !this.#spatial) return;
+    if (this.#killed || !this.#spatial) return;
+    if (this.#zoom.meso <= 0 && !this.#replay) return;
     const { width, height } = this.#sigma.getDimensions();
-    const corners = [
-      { x: 0, y: 0 },
-      { x: width, y: 0 },
-      { x: 0, y: height },
-      { x: width, y: height },
-    ].map((corner) => this.#sigma.viewportToGraph(corner));
-    const xs = corners.map((corner) => corner.x);
-    const ys = corners.map((corner) => corner.y);
-    const marginX = (Math.max(...xs) - Math.min(...xs)) * 0.25;
-    const marginY = (Math.max(...ys) - Math.min(...ys)) * 0.25;
+    const a = this.#sigma.viewportToGraph({ x: 0, y: 0 });
+    const b = this.#sigma.viewportToGraph({ x: width, y: height });
+    const marginX = Math.abs(b.x - a.x) * 0.25;
+    const marginY = Math.abs(b.y - a.y) * 0.25;
     let visible = this.#spatial
       .search(
-        Math.min(...xs) - marginX,
-        Math.min(...ys) - marginY,
-        Math.max(...xs) + marginX,
-        Math.max(...ys) + marginY,
+        Math.min(a.x, b.x) - marginX,
+        Math.min(a.y, b.y) - marginY,
+        Math.max(a.x, b.x) + marginX,
+        Math.max(a.y, b.y) + marginY,
       )
       .map((i) => this.#index.memories.get(this.#memoryIds[i]!)!)
       .filter((memory) => this.#memoryPasses(memory));
-    visible.sort((a, b) => a.weight - b.weight);
+    visible.sort((x, y) => x.weight - y.weight);
     if (visible.length > MAX_MEMORY_NODES) visible = visible.slice(-MAX_MEMORY_NODES);
     for (const memory of visible) {
       for (const evicted of this.#lru.touch(memory.id)) this.#dropMemoryNode(evicted);
@@ -800,33 +1094,48 @@ export class MapScene {
   }
 
   #onCamera() {
-    const px = this.#sigma.getGraphToViewportRatio();
-    const level = levelFor(px, this.#view.level);
-    const blend = zoomBlend(px);
-    const levelChanged = level !== this.#view.level;
-    this.#view = { px, level, ...blend };
-    const key = `${level}|${Math.round(blend.meso * 40)}|${Math.round(blend.micro * 40)}`;
+    const px = this.pxPerUnit;
+    if (!(px > 0) || !Number.isFinite(px)) return;
+    const level = levelFor(px, this.#level);
+    const levelChanged = level !== this.#level;
+    this.#level = level;
+    this.#zoom = zoomAt(px);
+    const { meso, micro } = this.#zoom;
+    // Sizes with a pixel floor depend on the scale itself, so refresh every ~9% of zoom too.
+    const key = [
+      Math.round(meso * 40),
+      Math.round(micro * 40),
+      Math.round(Math.log2(px) * 8),
+    ].join();
     if (key !== this.#viewKey) {
       this.#viewKey = key;
       this.#requestRefresh();
     }
-    if (levelChanged) this.#applyEdgeEvents();
-    // Memories start fading in below the Micro boundary, so they must already be in the graph there.
-    if (blend.micro > 0) this.#scheduleViewportQuery(VIEWPORT_DEBOUNCE_MS);
+    if (levelChanged) {
+      this.#applyEdgeEvents();
+      this.#sigma.setSetting("labelDensity", LABELS_PER_CELL[level]);
+    }
+    // Renders end up here too; only a camera that moved can bring new memories into view.
+    const { center, span } = this.#worldView();
+    const cameraKey = [center.x, center.y, span, px].join();
+    if (cameraKey !== this.#cameraKey) {
+      this.#cameraKey = cameraKey;
+      if (meso > 0 || this.#replay) this.#scheduleViewportQuery(VIEWPORT_DEBOUNCE_MS);
+    }
     this.#syncZoomBounds(px);
   }
 
-  /** The graph frame grows with the map, so a fixed min ratio could leave Micro out of reach. */
+  /** The frame grows with the map, so a fixed min ratio could leave Micro out of reach. */
   #syncZoomBounds(px: number) {
     const pxAtUnitRatio = px * this.#sigma.getCamera().ratio;
     if (!(pxAtUnitRatio > 0)) return;
-    const min = Math.min(MIN_CAMERA_RATIO, pxAtUnitRatio / MAX_ZOOM_PX);
+    const min = Math.min(1, pxAtUnitRatio / MAX_ZOOM_PX);
     const current = this.#sigma.getSetting("minCameraRatio") ?? MIN_CAMERA_RATIO;
     if (Math.abs(min - current) > current * 0.05) this.#sigma.setSetting("minCameraRatio", min);
   }
 
   #applyEdgeEvents() {
-    const enabled = this.#view.level === "micro" || this.#editMode;
+    const enabled = this.#level === "micro" || this.#editMode;
     if (this.#sigma.getSetting("enableEdgeEvents") !== enabled) {
       this.#sigma.setSetting("enableEdgeEvents", enabled);
     }
@@ -842,61 +1151,65 @@ export class MapScene {
   }
 
   #reduceNode(node: string, data: NodeAttrs): Partial<NodeDisplayData> {
-    const { meso, micro } = this.#view;
     const palette = this.#palette;
+    const zoom = this.#zoom;
+    const pose = this.#poseOf(node);
+    let { x, y } = data;
     let size: number;
     let alpha: number;
     let color: string;
-    let label: string | null = null;
-    let hidden = false;
+    let label: string | null;
+    let hidden = pose === null;
     let forceLabel = false;
-    let zIndex = 0;
+    let zIndex: number;
     let borderSize = 0;
     let borderColor = palette.foreground;
 
-    if (data.kind === "hub") {
-      hidden = !this.#domainAllowed(data.ref);
-      size = HUB_SIZE * (1 - 0.6 * meso);
-      alpha = (0.9 - 0.6 * micro) * (this.#recallView || this.#focus ? 0.5 : 1);
-      color = this.#domainColor(data.ref);
-      label = micro < 0.6 ? data.label : null;
-      forceLabel = micro < 0.6;
-    } else if (data.kind === "entity") {
-      const entity = this.#index.entities.get(data.ref);
-      hidden = !entity || !this.#domainAllowed(entity.domainId);
-      size = entitySize(entity?.mass ?? 0) * (0.35 + 0.65 * meso);
-      alpha = 0.35 + 0.65 * meso;
-      color = this.#domainColor(entity?.domainId);
-      label = meso > 0.5 ? data.label : null;
+    if (data.kind === "entity") {
+      const entity = this.#index.entities.get(node);
+      ({ size, alpha } = entityAppearance(entity?.mass ?? 0, zoom));
+      hidden ||= !entity || !this.#entityShown(node);
+      color = this.#entityColor(node);
+      label = data.label;
       zIndex = 2;
-      if (this.#index.pinnedEntities.has(data.ref)) borderSize = 0.14;
+      if (this.#index.pinnedEntities.has(node)) borderSize = 0.14;
     } else {
-      const memory = this.#index.memories.get(data.ref);
-      const visibility = Math.max(micro, this.#forced.has(data.ref) ? 0.7 * meso : 0);
-      hidden = !memory || visibility < 0.02 || !this.#memoryPasses(memory);
-      const weight = memory?.weight ?? 0;
-      size = memorySize(weight) * (0.4 + 0.6 * visibility);
-      alpha =
-        (0.35 + 0.6 * clamp(weight, 0, 1)) *
-        (memory?.state === "active" ? 1 : 0.35) *
-        Math.min(1, visibility * 1.4);
-      color = this.#domainColor(this.#index.domains.get(data.ref));
-      label = micro > 0.6 ? data.label : null;
+      const memory = this.#index.memories.get(node);
+      const forced = this.#forced.has(node);
+      const floor = forced ? FORCED_VISIBILITY : this.#replay ? REPLAY_VISIBILITY : 0;
+      ({ size, alpha } = memoryAppearance(memory?.weight ?? 0, zoom, floor));
+      hidden ||= !memory || alpha < 0.02 || !(forced || this.#memoryPasses(memory));
+      if (memory && memory.state !== "active" && !this.#replay) alpha *= 0.35;
+      color = memory ? this.#memoryColor(memory) : palette.muted;
+      label = zoom.micro > 0.6 ? data.label : null;
       zIndex = 1;
       if (memory?.pinned) borderSize = 0.14;
     }
 
+    if (pose) {
+      size *= Math.max(pose.scale, 0.01);
+      alpha *= pose.alpha;
+      if (pose.alpha < 1 || pose.scale < 0.5) label = null;
+      const into = pose.slide > 0 ? this.#replay?.timeline.memories.get(node)?.into : null;
+      const target = into ? this.#memoryPositions.get(into) : undefined;
+      if (target) {
+        x = lerp(x, target.x, pose.slide);
+        y = lerp(y, target.y, pose.slide);
+      }
+    }
+
     const recall = this.#recallView;
-    if (recall && data.kind !== "hub") {
+    if (recall) {
       if (!recall.inResult.has(node)) {
-        alpha *= 0.08;
+        alpha *= 0.12;
         label = null;
       } else {
         const activation = recall.activation.get(node) ?? 0;
-        size *= 1 + 1.2 * activation;
+        size *= 1 + 0.8 * activation;
         alpha = Math.max(alpha, 0.45 + 0.55 * activation);
         if (recall.included.has(node)) {
           size *= 1.25;
+          alpha = Math.max(alpha, 0.9);
           forceLabel = true;
           label = data.label;
           zIndex = 3;
@@ -910,7 +1223,7 @@ export class MapScene {
     }
 
     const focus = this.#focus;
-    if (focus && data.kind !== "hub") {
+    if (focus) {
       if (this.#selection?.id === node) {
         borderSize = 0.28;
         borderColor = palette.accent;
@@ -919,7 +1232,7 @@ export class MapScene {
         forceLabel = true;
         zIndex = 5;
       } else if (focus.has(node)) {
-        alpha = Math.max(alpha, 0.85);
+        if (alpha > 0.02) alpha = Math.max(alpha, 0.85);
       } else {
         alpha *= 0.2;
         if (!forceLabel) label = null;
@@ -928,6 +1241,8 @@ export class MapScene {
 
     const output: NodeOutput = {
       ...data,
+      x,
+      y,
       size,
       color: glColor(color, alpha),
       label,
@@ -941,75 +1256,200 @@ export class MapScene {
   }
 
   #reduceEdge(data: EdgeAttrs): Partial<EdgeDisplayData> {
-    const { meso } = this.#view;
+    const { px, meso, micro } = this.#zoom;
     const palette = this.#palette;
-    if (data.kind === "highway") {
-      const share = this.#index.maxHighway > 0 ? data.weight / this.#index.maxHighway : 0;
-      const dim = this.#recallView || this.#focus ? 0.3 : 1;
-      return {
-        ...data,
-        hidden: meso > 0.97 || !this.#domainAllowed(data.from) || !this.#domainAllowed(data.to),
-        size: 3 + 14 * share,
-        color: glColor(
-          mixHex(this.#domainColor(data.from), this.#domainColor(data.to), 0.5),
-          (0.25 + 0.5 * share) * (1 - meso) * dim,
-        ),
-        zIndex: 0,
-      };
-    }
-    const link = this.#index.links.get(data.ref);
-    const weight = clamp(link?.weight ?? 0, 0, 1);
-    let alpha = (0.12 + 0.45 * weight) * meso;
-    let size = 0.6 + 2.4 * weight;
-    let color = link?.type === "ASSOC" ? palette.muted : palette.foreground;
-    let zIndex = 1;
     const selection = this.#selection;
-    if (selection?.kind === "link" && selection.id === data.ref) {
-      color = palette.accent;
-      alpha = 1;
-      size *= 2;
-      zIndex = 3;
-    } else if (selection) {
-      alpha =
-        data.from === selection.id || data.to === selection.id
-          ? Math.max(alpha, 0.7)
-          : alpha * 0.15;
-    }
     const recall = this.#recallView;
-    if (recall) {
-      alpha =
-        recall.inResult.has(data.from) && recall.inResult.has(data.to)
-          ? Math.max(alpha, 0.5)
-          : alpha * 0.08;
+    const from = this.#poseOf(data.from);
+    const to = this.#poseOf(data.to);
+    let hidden = from === null || to === null;
+    let alpha: number;
+    let size: number;
+    let color: string;
+    let zIndex = 0;
+
+    if (data.kind === "filament") {
+      const memory = this.#index.memories.get(data.from);
+      const forced = this.#forced.has(data.from);
+      alpha = Math.max(0.3 * micro, forced ? 0.35 : 0);
+      size = 1 / px;
+      color = memory ? this.#memoryColor(memory) : palette.muted;
+      hidden ||= !memory || !(forced || this.#memoryPasses(memory)) || !this.#entityShown(data.to);
+    } else {
+      const strength = data.weight / (data.weight + 1);
+      alpha = (data.forest ? 0.12 : 0) + (0.13 + 0.45 * strength) * meso;
+      alpha *= 1 - 0.4 * micro;
+      size = Math.max(0.6 + 1.8 * strength, 1 / px);
+      color = palette.foreground;
+      zIndex = 1;
+      hidden ||= !this.#entityShown(data.from) || !this.#entityShown(data.to);
+      const link = selection?.kind === "link" ? this.#index.links.get(selection.id) : undefined;
+      if (link && tieId(link.from, link.to) === tieId(data.from, data.to)) {
+        color = palette.accent;
+        alpha = 1;
+        size = Math.max(size * 1.5, 2 / px);
+        zIndex = 3;
+      }
     }
+
+    if (selection && selection.kind !== "link") {
+      const incident = data.from === selection.id || data.to === selection.id;
+      alpha = incident ? Math.max(alpha, 0.6) : alpha * 0.15;
+    }
+    if (recall) {
+      const lit = recall.inResult.has(data.from) && recall.inResult.has(data.to);
+      alpha = lit ? Math.max(alpha, 0.4) : alpha * 0.1;
+    }
+    alpha *= Math.min(from?.alpha ?? 1, to?.alpha ?? 1, from?.scale ?? 1, to?.scale ?? 1);
     return {
       ...data,
-      hidden: meso < 0.05 || !link,
+      hidden: hidden || alpha < 0.01,
       size,
       color: glColor(color, alpha),
       zIndex,
     };
   }
 
-  #drawLabel: NodeLabelDrawingFunction<NodeAttrs, EdgeAttrs> = (context, data, settings) => {
+  /** Sigma proposes labels one node at a time; they are drawn together once their order is known. */
+  readonly #queueLabel: NodeLabelDrawingFunction<NodeAttrs, EdgeAttrs> = (
+    _context,
+    data,
+    settings,
+  ) => {
     if (!data.label) return;
-    const size = settings.labelSize;
-    context.font = `${settings.labelWeight} ${size}px ${settings.labelFont}`;
-    const x = data.x + data.size + 4;
-    const y = data.y + size / 3;
-    context.lineJoin = "round";
-    context.lineWidth = 3;
-    context.strokeStyle = withAlpha(this.#palette.background, 0.85);
-    context.strokeText(data.label, x, y);
-    context.fillStyle = this.#palette.foreground;
-    context.fillText(data.label, x, y);
+    const node = (data as typeof data & { readonly key: string }).key;
+    const forced = this.#selection?.id === node || this.#recallView?.included.has(node) === true;
+    const entity = this.#index.entities.get(node);
+    if (entity && !forced && this.#clusterLabelNames(node)) return;
+    this.#labels.push({
+      text: data.label,
+      x: data.x + data.size + 4,
+      y: data.y,
+      font: `${settings.labelWeight} ${settings.labelSize}px ${LABEL_FONT}`,
+      height: settings.labelSize,
+      color: entity
+        ? this.#palette.foreground
+        : mixHex(this.#palette.foreground, this.#palette.muted, 0.4),
+      centered: false,
+      priority: (forced ? 4 : entity ? 2 : 0) + data.size / 10_000,
+    });
   };
 
-  #drawHover: NodeHoverDrawingFunction<NodeAttrs, EdgeAttrs> = (context, data, settings) => {
-    if (!data.label) return;
+  #clusterLabelsShown() {
+    return this.#zoom.micro < 0.5 && !this.#recallView && !this.#focus;
+  }
+
+  /** At Overview the cluster label already names its heaviest entity. */
+  #clusterLabelNames(node: string) {
+    if (this.#zoom.meso > 0.5 || !this.#clusterLabelsShown()) return false;
+    return this.#session.topology.communityOf.get(node)?.members[0] === node;
+  }
+
+  #queueClusterLabels() {
+    if (!this.#clusterLabelsShown()) return;
+    for (const community of this.#session.topology.communities) {
+      if (community.label === null) continue;
+      const points = this.#shownMembers(community);
+      if (points.length < 3) continue;
+      const bounds = boundsOf(points)!;
+      const top = this.#sigma.graphToViewport({
+        x: (bounds.x[0] + bounds.x[1]) / 2,
+        y: bounds.y[1],
+      });
+      this.#labels.push({
+        text: community.label,
+        x: top.x,
+        y: top.y - 18,
+        font: `600 13px ${LABEL_FONT}`,
+        height: 13,
+        color: mixHex(this.#clusterColor(community), this.#palette.foreground, 0.35),
+        centered: true,
+        priority: 3 + points.length / 10_000,
+      });
+    }
+  }
+
+  /** Relation names along the edges of the entity under the pointer. */
+  #queuePredicates() {
+    const hovered = this.#hovered;
+    if (hovered === null || this.#zoom.meso < 0.5 || !this.#index.entities.has(hovered)) return;
+    this.#graph.forEachEdge(hovered, (edge, attrs) => {
+      const link = attrs.kind === "tie" ? this.#index.linkByTie.get(edge) : undefined;
+      if (!link || link.type !== "REL" || !link.predicate) return;
+      const a = this.#sigma.graphToViewport(this.#graph.getNodeAttributes(attrs.from));
+      const b = this.#sigma.graphToViewport(this.#graph.getNodeAttributes(attrs.to));
+      // The curve bows out by half its curvature at the midpoint.
+      const bow = attrs.curvature / 2;
+      this.#labels.push({
+        text: link.predicate,
+        x: (a.x + b.x) / 2 - (b.y - a.y) * bow,
+        y: (a.y + b.y) / 2 + (b.x - a.x) * bow,
+        font: `500 11px ${LABEL_FONT}`,
+        height: 11,
+        color: this.#palette.accent,
+        centered: true,
+        priority: 5,
+      });
+    });
+  }
+
+  #textWidth(context: CanvasRenderingContext2D, text: string, font: string) {
+    const key = `${font}\u0000${text}`;
+    let width = this.#textWidths.get(key);
+    if (width === undefined) {
+      if (this.#textWidths.size > 10_000) this.#textWidths.clear();
+      context.font = font;
+      width = context.measureText(text).width;
+      this.#textWidths.set(key, width);
+    }
+    return width;
+  }
+
+  /** Draws the queued labels, most important first, leaving out any that would overlap another. */
+  #flushLabels() {
+    this.#queueClusterLabels();
+    this.#queuePredicates();
+    const labels = this.#labels;
+    this.#labels = [];
+    const context = this.#sigma.getCanvases().labels?.getContext("2d");
+    if (!context || labels.length === 0) return;
+    labels.sort((a, b) => b.priority - a.priority);
+    const { width, height } = this.#sigma.getDimensions();
+    const drawn: Array<readonly [number, number, number, number]> = [];
+    context.lineJoin = "round";
+    context.lineWidth = 3;
+    context.textBaseline = "middle";
+    context.strokeStyle = withAlpha(this.#palette.background, 0.85);
+    for (const label of labels) {
+      const textWidth = this.#textWidth(context, label.text, label.font);
+      const left = label.centered ? label.x - textWidth / 2 : label.x;
+      const right = left + textWidth;
+      const top = label.y - label.height / 2 - 2;
+      const bottom = label.y + label.height / 2 + 2;
+      if (right < 0 || left > width || bottom < 0 || top > height) continue;
+      if (drawn.some(([l, t, r, b]) => left < r + 4 && right > l - 4 && top < b && bottom > t)) {
+        continue;
+      }
+      drawn.push([left, top, right, bottom]);
+      context.font = label.font;
+      context.strokeText(label.text, left, label.y);
+      context.fillStyle = label.color;
+      context.fillText(label.text, left, label.y);
+    }
+    context.textBaseline = "alphabetic";
+  }
+
+  readonly #drawHover: NodeHoverDrawingFunction<NodeAttrs, EdgeAttrs> = (
+    context,
+    data,
+    settings,
+  ) => {
+    const node = (data as typeof data & { readonly key: string }).key;
+    const text = data.label ?? this.#graph.getNodeAttribute(node, "label");
+    if (!text) return;
     const size = settings.labelSize;
     context.font = `${settings.labelWeight} ${size}px ${settings.labelFont}`;
-    const width = context.measureText(data.label).width;
+    const width = context.measureText(text).width;
     const x = data.x + data.size + 2;
     const y = data.y - size / 2 - 4;
     context.beginPath();
@@ -1020,8 +1460,18 @@ export class MapScene {
     context.lineWidth = 1;
     context.stroke();
     context.fillStyle = this.#palette.foreground;
-    context.fillText(data.label, x + 6, data.y + size / 3);
+    context.fillText(text, x + 6, data.y + size / 3);
   };
+
+  /** Where the cluster's visible members are drawn right now, mid-tween included. */
+  #shownMembers(community: Community): Point[] {
+    return community.members.flatMap((id) => {
+      if (!this.#graph.hasNode(id) || !this.#entityShown(id) || this.#poseOf(id) === null)
+        return [];
+      const { x, y } = this.#graph.getNodeAttributes(id);
+      return [{ x, y }];
+    });
+  }
 
   #drawHalos() {
     const canvas = this.#haloCanvas;
@@ -1035,28 +1485,23 @@ export class MapScene {
     if (!context) return;
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     context.clearRect(0, 0, width, height);
-    const strength =
-      this.#view.meso * (1 - 0.55 * this.#view.micro) * (this.#recallView || this.#focus ? 0.4 : 1);
-    if (strength < 0.01) return;
-    const px = this.#sigma.getGraphToViewportRatio();
-    for (const [domain, radius] of this.#halos) {
-      const hub = this.#hubs.get(domain);
-      if (!hub || !this.#domainAllowed(domain)) continue;
-      const center = this.#sigma.graphToViewport(hub);
-      const r = radius * px;
-      if (center.x + r < 0 || center.y + r < 0 || center.x - r > width || center.y - r > height) {
-        continue;
-      }
-      const color = this.#domainColor(domain);
-      const gradient = context.createRadialGradient(center.x, center.y, 0, center.x, center.y, r);
-      gradient.addColorStop(0, withAlpha(color, 0.16 * strength));
-      gradient.addColorStop(0.65, withAlpha(color, 0.08 * strength));
-      gradient.addColorStop(1, withAlpha(color, 0));
-      context.fillStyle = gradient;
-      context.beginPath();
-      context.arc(center.x, center.y, r, 0, Math.PI * 2);
-      context.fill();
+    const groups = this.#session.topology.communities.flatMap((community) =>
+      community.label === null
+        ? []
+        : [{ color: this.#clusterColor(community), points: this.#shownMembers(community) }],
+    );
+    // During replay, only an arrival or an exit changes the halos, not the passing of time.
+    const key = `${this.#haloVersion}|${groups.map((group) => group.points.length).join()}`;
+    if (key !== this.#haloKey) {
+      this.#haloKey = key;
+      this.#halos.rebuild(groups);
     }
+    this.#halos.draw(
+      context,
+      (point) => this.#sigma.graphToViewport(point),
+      this.#zoom.px,
+      haloAlpha(this.#zoom) * (this.#recallView || this.#focus ? 0.4 : 1),
+    );
   }
 
   #kindOf(node: string) {
@@ -1065,8 +1510,19 @@ export class MapScene {
 
   #bindEvents() {
     const sigma = this.#sigma;
+    const listener = { capture: true, passive: true };
+    this.#container.addEventListener("wheel", this.#onWheel, listener);
+    this.#container.addEventListener("pointerdown", this.#onPress, listener);
+    this.#container.addEventListener("pointermove", this.#onPan, listener);
     sigma.getCamera().on("updated", () => this.#onCamera());
-    sigma.on("afterRender", () => this.#drawHalos());
+    sigma.on("beforeRender", () => {
+      this.#labels = [];
+    });
+    sigma.on("afterRender", () => {
+      this.#renderCount += 1;
+      this.#drawHalos();
+      this.#flushLabels();
+    });
     // Graph-to-viewport scale only settles once sigma has normalized the graph extent.
     sigma.on("afterProcess", () => this.#onCamera());
 
@@ -1076,8 +1532,7 @@ export class MapScene {
       const from = this.#editMode ? this.#pendingConnect : null;
       if (from && kind === "entity" && node !== from) {
         this.#callbacks.onConnectDrop({ from, to: node, x: event.x, y: event.y });
-      } else if (kind === "hub") this.#zoomToHub(node);
-      else if (kind === "entity" || kind === "memory") this.#callbacks.onSelect({ kind, id: node });
+      } else if (kind !== null) this.#callbacks.onSelect({ kind, id: node });
     });
     sigma.on("clickStage", () => {
       if (this.#consumeSuppressedClick()) return;
@@ -1086,15 +1541,21 @@ export class MapScene {
     sigma.on("clickEdge", ({ edge }) => {
       if (this.#consumeSuppressedClick()) return;
       const attrs = this.#graph.getEdgeAttributes(edge);
-      this.#callbacks.onSelect(attrs.kind === "link" ? { kind: "link", id: attrs.ref } : null);
+      const link = this.#index.linkByTie.get(edge);
+      if (attrs.kind === "filament") this.#callbacks.onSelect({ kind: "memory", id: attrs.from });
+      else this.#callbacks.onSelect(link ? { kind: "link", id: link.id } : null);
     });
 
     sigma.on("enterNode", ({ node }) => {
       const kind = this.#kindOf(node);
       this.#container.style.cursor = this.#editMode && kind === "entity" ? "grab" : "pointer";
+      this.#hovered = node;
+      if (kind === "entity") sigma.scheduleRender();
     });
-    sigma.on("leaveNode", () => {
+    sigma.on("leaveNode", ({ node }) => {
       this.#container.style.cursor = "";
+      this.#hovered = null;
+      if (this.#kindOf(node) === "entity") sigma.scheduleRender();
     });
 
     // Sigma's captors hit-test at the press itself and report mouse and touch alike, so this path
@@ -1119,6 +1580,7 @@ export class MapScene {
       const point = this.#sigma.viewportToGraph(event);
       this.#drag.moved = true;
       this.#positions.set(this.#drag.node, point);
+      this.#haloVersion += 1;
       this.#graph.mergeNodeAttributes(this.#drag.node, point);
     } else if (this.#connectFrom) {
       const from = this.#positions.get(this.#connectFrom);
@@ -1136,21 +1598,19 @@ export class MapScene {
   #onPointerUp(node: string | null, event: MouseCoords) {
     const drag = this.#drag;
     const from = this.#connectFrom;
-    this.#drag = null;
-    this.#connectFrom = null;
     if (drag) this.#container.style.cursor = "";
     if (drag?.moved) {
-      const current = this.#positions.get(drag.node)!;
-      const point = { x: Math.round(current.x), y: Math.round(current.y) };
+      const point = roundPoint(this.#positions.get(drag.node)!);
       this.#positions.set(drag.node, point);
-      this.#settled.add(drag.node);
-      this.#pendingMoves.set(drag.node, point);
+      this.#pendingMoves.set(drag.node, storedKey(point));
       this.#graph.mergeNodeAttributes(drag.node, point);
+      this.#forgetTidy();
       this.#afterPositionsChanged();
-      this.#scheduleViewportQuery(0);
       this.#suppressNextClick();
       this.#callbacks.onMoveEntity({ id: drag.node, ...point });
     }
+    this.#drag = null;
+    this.#connectFrom = null;
     if (from) {
       this.#callbacks.onConnectDrag(null);
       this.#suppressNextClick();
@@ -1172,20 +1632,5 @@ export class MapScene {
     const suppressed = this.#suppressClick;
     this.#suppressClick = false;
     return suppressed;
-  }
-
-  #zoomToHub(node: string) {
-    const display = this.#sigma.getNodeDisplayData(node);
-    if (!display) return;
-    const camera = this.#sigma.getCamera();
-    const pxAtUnitRatio = this.#sigma.getGraphToViewportRatio() * camera.ratio;
-    void camera.animate(
-      {
-        x: display.x,
-        y: display.y,
-        ratio: camera.getBoundedRatio(pxAtUnitRatio / (LEVEL_THRESHOLDS.meso * 2)),
-      },
-      { duration: 420 },
-    );
   }
 }

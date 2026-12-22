@@ -1,7 +1,9 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import type { EntityPosition } from "../../core/graph.ts";
-import { type ConnectLine, MapScene } from "./scene.ts";
+import { type ConnectLine, MapScene, type MapSceneCallbacks } from "./scene.ts";
+import type { Replay } from "./replay.ts";
+import { ReplayBar } from "./ReplayBar.tsx";
 import type { MemoryMapLabels, MemoryMapProps, MemoryMapSelection } from "./types.ts";
 
 const PREDICATE_SUGGESTIONS = [
@@ -31,26 +33,32 @@ interface PickerRequest {
 }
 
 export function MemoryMap(props: MemoryMapProps) {
-  const { graph, palette, filters, selection, recall, editMode, labels } = props;
+  const { graph, session, palette, filters, selection, recall, editMode, timeline, labels } = props;
   const stageRef = useRef<HTMLDivElement>(null);
   const lineRef = useRef<SVGLineElement>(null);
   const sceneRef = useRef<MapScene | null>(null);
+  /** The replay bar can report before the scene exists. */
+  const replayRef = useRef<Replay | null>(null);
   const [supported, setSupported] = useState(hasWebGL);
   const [picker, setPicker] = useState<PickerRequest | null>(null);
   const [connectFrom, setConnectFrom] = useState<string | null>(null);
+  const [canUndoTidy, setCanUndoTidy] = useState(false);
   const selectedEntity = editMode && selection?.kind === "entity" ? selection.id : null;
   const pendingConnect =
     connectFrom !== null && connectFrom === selectedEntity ? connectFrom : null;
 
-  const initialState = useEffectEvent(() => ({
-    graph,
-    palette,
-    filters,
-    selection,
-    recall,
-    editMode,
-    pendingConnect,
-  }));
+  const createScene = useEffectEvent((stage: HTMLElement, callbacks: MapSceneCallbacks) => {
+    const state = {
+      graph,
+      palette,
+      filters,
+      selection,
+      recall,
+      editMode,
+      pendingConnect,
+    };
+    return new MapScene(stage, session, state, callbacks);
+  });
   const select = useEffectEvent((next: MemoryMapSelection) => {
     setPicker(null);
     setConnectFrom(null);
@@ -65,7 +73,7 @@ export function MemoryMap(props: MemoryMapProps) {
     props.onPlaceEntities(positions),
   );
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- owns the sigma WebGL renderer, FA2 worker and ResizeObserver for this stage element while mounted.
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- owns the sigma WebGL renderer and ResizeObserver for this stage element while mounted.
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage || !supported) return;
@@ -81,12 +89,13 @@ export function MemoryMap(props: MemoryMapProps) {
     };
     let scene: MapScene;
     try {
-      scene = new MapScene(stage, initialState(), {
+      scene = createScene(stage, {
         onSelect: select,
         onMoveEntity: moveEntity,
         onPlaceEntities: placeEntities,
         onConnectDrag: drawLine,
         onConnectDrop: requestConnect,
+        onUndoTidy: setCanUndoTidy,
       });
     } catch {
       // oxlint-disable-next-line react/set-state-in-effect -- WebGL context creation can still fail after the capability probe passed.
@@ -94,6 +103,7 @@ export function MemoryMap(props: MemoryMapProps) {
       return;
     }
     sceneRef.current = scene;
+    scene.setReplay(replayRef.current);
     const observer = new ResizeObserver(() => scene.resize());
     observer.observe(stage);
     return () => {
@@ -119,7 +129,7 @@ export function MemoryMap(props: MemoryMapProps) {
   if (!supported) {
     return (
       <div className="vm-map vm-map-fallback" role="status">
-        {labels.unsupported ?? labels.empty}
+        {labels.unsupported}
       </div>
     );
   }
@@ -130,7 +140,16 @@ export function MemoryMap(props: MemoryMapProps) {
       <svg aria-hidden className="vm-map-overlay">
         <line ref={lineRef} className="vm-map-connect-line" style={{ visibility: "hidden" }} />
       </svg>
-      {graph.entities.length === 0 ? <p className="vm-map-empty">{labels.empty}</p> : null}
+      {timeline !== null ? (
+        <ReplayBar
+          timeline={timeline}
+          labels={labels}
+          onReplay={(replay) => {
+            replayRef.current = replay;
+            sceneRef.current?.setReplay(replay);
+          }}
+        />
+      ) : null}
       {selectedEntity !== null && picker === null ? (
         <div
           className="vm-map-connect"
@@ -157,6 +176,26 @@ export function MemoryMap(props: MemoryMapProps) {
               </button>
             </>
           )}
+        </div>
+      ) : null}
+      {timeline === null ? (
+        <div className="vm-map-layout">
+          {canUndoTidy ? (
+            <button
+              type="button"
+              className="vm-map-picker-button"
+              onClick={() => sceneRef.current?.undoTidy()}
+            >
+              {labels.undoTidy}
+            </button>
+          ) : null}
+          <button
+            type="button"
+            className="vm-map-picker-button"
+            onClick={() => sceneRef.current?.tidy()}
+          >
+            {labels.tidy}
+          </button>
         </div>
       ) : null}
       <div className="vm-map-zoom">

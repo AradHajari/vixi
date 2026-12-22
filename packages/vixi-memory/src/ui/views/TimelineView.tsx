@@ -3,6 +3,7 @@ import { useMemo } from "react";
 
 import type { GraphSnapshot } from "../../core/graph.ts";
 import { useApp, useNow } from "../hooks.ts";
+import { validAt } from "../map/layout.ts";
 import type { MemoryMapFilters } from "../map/types.ts";
 import { bucketTimes } from "../timeline.ts";
 import { matchesFilters, MemoryRow } from "./ListView.tsx";
@@ -51,14 +52,10 @@ export function TimelineView({
   if (graph === undefined) return <p className="vm-empty">{t(msg("Loading…"))}</p>;
   if (buckets === null) return <p className="vm-empty">{t(msg("Nothing remembered yet."))}</p>;
 
-  const entityDomains = new Map(graph.entities.map((entity) => [entity.id, entity.domainId]));
   const asOf = filters.asOf ?? now;
-  const timeFilters = { ...filters, asOf };
   const valid = graph.memories
     .filter(
-      (memory) =>
-        memory.state !== "archived" &&
-        matchesFilters(memory, memory.entityIds, timeFilters, entityDomains),
+      (memory) => validAt(memory, asOf, now) && matchesFilters(memory, { ...filters, asOf: null }),
     )
     .toSorted((a, b) => b.validFrom - a.validFrom);
   const position = Math.min(1, Math.max(0, (asOf - buckets.start) / (buckets.end - buckets.start)));

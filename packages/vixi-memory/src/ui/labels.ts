@@ -1,5 +1,6 @@
 import { msg, type Msg } from "gt-i18n";
 
+import type { CheckupReason } from "../core/inbox.ts";
 import type { MemoryKind } from "../core/ops.ts";
 import type { WeightTier } from "../core/plasticity.ts";
 import type { ExclusionReason, SeedSource, WhyNot } from "../core/retrieval.ts";
@@ -67,6 +68,15 @@ export const SEED_SOURCE_LABELS: Readonly<Record<SeedSource, string | Msg>> = {
   sticky: msg({ context: "recall seed source: current repo" })`Sticky`,
 };
 
+export const CHECKUP_REASONS: Readonly<Record<CheckupReason, string | Msg>> = {
+  disputed: msg("Something newer contradicts this. Still true?"),
+  dismissed: msg("Agents keep being told this is wrong. Still true?"),
+  stale: msg("Agents still rely on this. Still true?"),
+  fading: msg("You confirmed this, but nothing has used it for a while. Keep it?"),
+  pin_due: msg("You pinned this a while ago. Keep it pinned?"),
+  pin_overflow: msg("You have more pins than agents are shown. Keep this one pinned?"),
+};
+
 const OP_LABELS: Readonly<Record<string, { readonly icon: string; readonly label: string | Msg }>> =
   {
     "memory.assert": { icon: "+", label: msg("Remembered") },
@@ -79,6 +89,11 @@ const OP_LABELS: Readonly<Record<string, { readonly icon: string; readonly label
     forget: { icon: "×", label: msg("Erased") },
     "entity.upsert": { icon: "◆", label: msg("Entity updated") },
     "entity.place": { icon: "⌖", label: msg("Moved on the map") },
+    use: { icon: "◎", label: msg("Recalled") },
+    feedback: { icon: "✓", label: msg("Reviewed") },
+    "memory.compress": { icon: "⇲", label: msg("Condensed") },
+    "scope.hibernate": { icon: "☾", label: msg("Put to sleep") },
+    "scope.wake": { icon: "☀", label: msg("Woken up") },
     "link.upsert": { icon: "⇄", label: msg("Linked") },
     "link.remove": { icon: "⇹", label: msg("Unlinked") },
   };

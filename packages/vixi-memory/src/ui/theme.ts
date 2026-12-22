@@ -2,27 +2,8 @@ import { useEffect, useState, type RefObject } from "react";
 
 import type { MemoryMapPalette } from "./map/types.ts";
 
-/** `GraphDomain.colorToken` values seeded by the core, mapped to `--vm-prism-0`, `--vm-accent-ink`, ... */
-const DOMAIN_TOKENS = [
-  "prism.0",
-  "prism.1",
-  "prism.2",
-  "prism.3",
-  "prism.4",
-  "prism.5",
-  "accent",
-  "accentInk",
-];
-
-// The core seeds Life and Knowledge with `accent`/`accentInk`; on the map they need their own
-// hues, since the accent usually equals one of the prism colors.
-const DOMAIN_ALIASES: Readonly<Record<string, string>> = {
-  accent: "prism.4",
-  accentInk: "prism.5",
-};
-
-const tokenVariable = (token: string) =>
-  `--vm-${(DOMAIN_ALIASES[token] ?? token).replaceAll(".", "-").replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`;
+/** The palette clusters are colored from, by a hash of the cluster's id. */
+const CLUSTER_TOKENS = [0, 1, 2, 3, 4, 5].map((index) => `--vm-prism-${index}`);
 
 const FALLBACK = {
   light: { background: "#ffffff", foreground: "#1f2328", muted: "#6e7781", border: "#d0d7de" },
@@ -72,10 +53,6 @@ export function resolveMapPalette(root: Element, dark: boolean): MemoryMapPalett
     const foreground = resolve("--vm-fg", fallback.foreground);
     const muted = resolve("--vm-muted", fallback.muted);
     const accent = resolve("--vm-accent", foreground);
-    const domains: Record<string, string> = {};
-    for (const domainToken of DOMAIN_TOKENS) {
-      domains[domainToken] = resolve(tokenVariable(domainToken), accent);
-    }
     return {
       background,
       foreground,
@@ -83,7 +60,7 @@ export function resolveMapPalette(root: Element, dark: boolean): MemoryMapPalett
       border: resolve("--vm-border", fallback.border),
       accent,
       danger: resolve("--vm-danger", "#d1242f"),
-      domains,
+      clusters: CLUSTER_TOKENS.map((name) => resolve(name, accent)),
       dark,
     };
   } finally {

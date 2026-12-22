@@ -1,7 +1,6 @@
 import { msg, part, plural } from "gt-i18n";
 import { useState } from "react";
 
-import type { GraphSnapshot } from "../../core/graph.ts";
 import type { MemoryState, MemoryView } from "../../core/views.ts";
 import { scopeLabel } from "../format.ts";
 import { useApp, useLoader } from "../hooks.ts";
@@ -20,32 +19,23 @@ export const matchesFilters = (
     readonly validFrom: number;
     readonly validTo: number | null;
   },
-  entityIds: ReadonlyArray<string>,
   filters: MemoryMapFilters,
-  entityDomains: ReadonlyMap<string, string | null>,
 ): boolean =>
   (filters.scopes === null || filters.scopes.has(memory.scope)) &&
   memory.weight >= filters.minWeight &&
-  (filters.asOf === null || isValidAt(memory, filters.asOf)) &&
-  (filters.domains === null ||
-    entityIds.some((id) => {
-      const domain = entityDomains.get(id);
-      return domain != null && filters.domains!.has(domain);
-    }));
+  (filters.asOf === null || isValidAt(memory, filters.asOf));
 
 /** Keyed by the parent on query/state/asOf, so "Load more" resets when the question changes. */
 export function ListView({
   query,
   state,
   filters,
-  graph,
   selectedId,
   onSelect,
 }: {
   readonly query: string;
   readonly state: MemoryState;
   readonly filters: MemoryMapFilters;
-  readonly graph: GraphSnapshot | undefined;
   readonly selectedId: string | null;
   readonly onSelect: (id: string) => void;
 }) {
@@ -56,17 +46,7 @@ export function ListView({
     () => client.list({ states, limit, offset: 0, ...(query === "" ? {} : { query }) }),
     [client, query, state, filters.asOf === null, limit, revision],
   );
-  const entityDomains = new Map(
-    graph?.entities.map((entity) => [entity.id, entity.domainId]) ?? [],
-  );
-  const items = (list.data?.items ?? []).filter((memory) =>
-    matchesFilters(
-      memory,
-      memory.entities.map((entity) => entity.id),
-      filters,
-      entityDomains,
-    ),
-  );
+  const items = (list.data?.items ?? []).filter((memory) => matchesFilters(memory, filters));
   const total = list.data?.total ?? 0;
   const loaded = list.data?.items.length ?? 0;
   const active = list.data?.stats.byState.active ?? 0;

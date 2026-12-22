@@ -168,8 +168,8 @@ function RecallResults({
             <ul className="vm-plain-list vm-seeds">
               {result.seeds.map((seed) => (
                 <li key={seed.id} className="vm-seed">
-                  <span className="vm-truncate">{seed.label}</span>
-                  <span className="vm-meta">
+                  <span className="vm-seed-label">{seed.label}</span>
+                  <span className="vm-seed-ranks">
                     {(Object.entries(seed.ranks) as Array<[SeedSource, number]>).map(
                       ([source, rank]) => (
                         <span key={source} className="vm-badge" data-source={source}>
@@ -235,6 +235,7 @@ function RecallResults({
               />
             ))}
           </ol>
+          {result.candidates.length > 0 && !usedVectors(result) ? <VectorNote /> : null}
           <form
             className="vm-row"
             onSubmit={(event) => {
@@ -262,6 +263,44 @@ function RecallResults({
         </div>
       </div>
     </section>
+  );
+}
+
+/** A vector search ranks its nearest memories however far they are, so no rank means no search. */
+export const usedVectors = (result: Pick<RecallResult, "seeds" | "candidates">) =>
+  result.seeds.some((seed) => seed.ranks.vector !== undefined) ||
+  result.candidates.some((candidate) => candidate.scores.vectorRank !== null);
+
+function VectorNote() {
+  const { t } = useApp();
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="vm-stack-xs vm-hint">
+      <p>
+        {t(msg("Vector model not installed"))}
+        <span aria-hidden> · </span>
+        <button
+          type="button"
+          className="vm-link"
+          aria-expanded={open}
+          onClick={() => setOpen((value) => !value)}
+        >
+          {t(msg({ context: "show how to turn on vector search" })`Enable`)}
+        </button>
+      </p>
+      {open ? (
+        <>
+          <p>
+            {t(
+              msg(
+                "Recall is matching words only. To also match by meaning, run this memory command on the computer that stores your memories:",
+              ),
+            )}
+          </p>
+          <code className="vm-code">doctor --download-model</code>
+        </>
+      ) : null}
+    </div>
   );
 }
 

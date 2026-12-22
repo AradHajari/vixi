@@ -10,7 +10,6 @@
   --vm-hover: color-mix(in srgb, var(--vm-fg) 6%, transparent);
   --vm-accent: var(--vm-host-accent, #0969da);
   --vm-accent-fg: var(--vm-host-accent-fg, #ffffff);
-  --vm-accent-ink: #8250df;
   --vm-danger: var(--vm-host-danger, #cf222e);
   --vm-success: var(--vm-host-success, #1a7f37);
   --vm-warning: var(--vm-host-warning, #9a6700);
@@ -38,7 +37,6 @@
   --vm-card: var(--vm-host-card, #1d2026);
   --vm-accent: var(--vm-host-accent, #4493f8);
   --vm-accent-fg: var(--vm-host-accent-fg, #0d1117);
-  --vm-accent-ink: #ab7df8;
   --vm-danger: var(--vm-host-danger, #f85149);
   --vm-success: var(--vm-host-success, #3fb950);
   --vm-warning: var(--vm-host-warning, #d29922);
@@ -287,6 +285,25 @@
   line-height: 18px;
   white-space: nowrap;
   color: var(--vm-fg);
+}
+
+.vm-badge[data-tone="danger"] {
+  color: var(--vm-danger);
+  border-color: color-mix(in srgb, var(--vm-danger) 40%, var(--vm-border));
+}
+
+.vm-badge[data-tone="warning"] {
+  color: var(--vm-warning);
+  border-color: color-mix(in srgb, var(--vm-warning) 40%, var(--vm-border));
+}
+
+.vm-badge-link {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.vm-badge-link:hover {
+  background: var(--vm-hover);
 }
 
 .vm-pill {
@@ -546,6 +563,17 @@
   color: var(--vm-fg);
 }
 
+.vm-tab-count {
+  margin-inline-start: 6px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--vm-accent);
+  color: var(--vm-accent-fg);
+  font-size: 10px;
+  line-height: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
 .vm-tab[aria-selected="true"],
 .vm-segmented > button[aria-pressed="true"] {
   background: var(--vm-bg);
@@ -770,6 +798,64 @@ button.vm-activity-row:hover {
   flex: none;
 }
 
+/* Checkup */
+
+.vm-checkup {
+  width: 100%;
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+.vm-checkup-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--vm-border);
+  border-radius: var(--vm-radius);
+}
+
+.vm-checkup-card[data-active] {
+  border-color: color-mix(in srgb, var(--vm-accent) 55%, var(--vm-border));
+  background: color-mix(in srgb, var(--vm-accent) 5%, transparent);
+}
+
+.vm-checkup-pick {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.vm-checkup-quote {
+  padding-inline-start: 10px;
+  border-inline-start: 2px solid var(--vm-border);
+  color: var(--vm-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.vm-key {
+  min-width: 16px;
+  padding: 0 4px;
+  border: 1px solid var(--vm-border);
+  border-radius: 4px;
+  color: var(--vm-muted);
+  font-family: var(--vm-mono);
+  font-size: 10px;
+  line-height: 14px;
+  text-align: center;
+}
+
+.vm-button-primary .vm-key {
+  border-color: color-mix(in srgb, currentColor 40%, transparent);
+  color: inherit;
+}
+
 /* Recall */
 
 .vm-recall {
@@ -810,7 +896,33 @@ button.vm-activity-row:hover {
   }
 }
 
-.vm-seed,
+.vm-seeds {
+  gap: 6px;
+}
+
+/* The ranks move to their own line as one group when the label needs the width. */
+.vm-seed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  font-size: 12px;
+}
+
+.vm-seed-label {
+  flex: 1 1 9rem;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vm-seed-ranks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
 .vm-activation,
 .vm-device {
   display: flex;
