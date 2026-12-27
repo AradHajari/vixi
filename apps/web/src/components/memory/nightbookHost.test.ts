@@ -1,3 +1,4 @@
+import { McpAppHostRefusal } from "@t3tools/client-runtime/mcp-apps";
 import type { NightbookRequest } from "@t3tools/contracts";
 import { expect, it, vi } from "vite-plus/test";
 
@@ -79,8 +80,9 @@ it("answers reads and changes from Nightbook, and opens links", async () => {
 });
 
 it("refuses anything else, and passes on why Nightbook could not", async () => {
+  const data = { error: "No such folder", help: "Name it", needs: "folder" };
   const { ask, request } = openWindow(async () => {
-    throw new Error("No such note. Look again");
+    throw new McpAppHostRefusal({ message: data.error, data });
   });
   const refused = { error: { message: "Not available here." } };
   expect(await ask("resources/read", { uri: "file:///etc/passwd" })).toMatchObject(refused);
@@ -88,7 +90,8 @@ it("refuses anything else, and passes on why Nightbook could not", async () => {
   const patch = { method: "PATCH", path: "/api/notes" };
   expect(await ask("tools/call", { name: "window", arguments: patch })).toMatchObject(refused);
   expect(request).not.toHaveBeenCalled();
-  expect(await ask("resources/read", { uri: "nightbook://api/state" })).toMatchObject({
-    error: { message: "No such note. Look again" },
-  });
+  const why = { error: { message: "No such folder", data } };
+  expect(await ask("resources/read", { uri: "nightbook://api/state" })).toMatchObject(why);
+  const change = { method: "POST", path: "/api/sharing/join" };
+  expect(await ask("tools/call", { name: "window", arguments: change })).toMatchObject(why);
 });

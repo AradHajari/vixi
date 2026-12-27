@@ -25,12 +25,12 @@ import { makeNightbookHost } from "./nightbookHost";
 export function NightbookWindow({
   environmentId,
   html,
-  onStop,
+  onEnd,
 }: {
   readonly environmentId: EnvironmentId;
   readonly html: string;
-  /** The page went away or never started, so it no longer gets answers. */
-  readonly onStop: () => void;
+  /** Nightbook was stopped, or the page itself broke, so it no longer gets answers. */
+  readonly onEnd: (why: "stopped" | "broken") => void;
 }) {
   const gt = useGT();
   const locale = useLocale();
@@ -44,12 +44,16 @@ export function NightbookWindow({
     const result = await send({ environmentId, input });
     if (result._tag !== "Success") {
       const error = squashAtomCommandFailure(result);
-      throw isNightbookError(error) && error.help !== null
-        ? new McpAppHostRefusal({ message: `${error.message.replace(/\.$/, "")}. ${error.help}` })
-        : error;
+      if (!isNightbookError(error)) throw error;
+      const { message, help, needs } = error;
+      throw new McpAppHostRefusal({ message, data: { error: message, help, needs } });
     }
-    if (result.value.installed) return result.value.answer;
-    throw new McpAppHostRefusal({ message: gt`Nightbook is not installed on this computer.` });
+    if (!result.value.installed) {
+      throw new McpAppHostRefusal({ message: gt`Nightbook is not installed on this computer.` });
+    }
+    if (result.value.running) return result.value.answer;
+    onEnd("stopped");
+    throw new McpAppHostRefusal({ message: gt`Nightbook is stopped.` });
   });
 
   const hostContext = useStableCallback((frame: HTMLIFrameElement): McpAppHostContext => ({
@@ -64,7 +68,12 @@ export function NightbookWindow({
   }));
 
   const attach = useStableCallback((frame: HTMLIFrameElement) => {
-    const link = attachMcpAppDocumentLink(frame, proof, (data) => host.receive(data), onStop);
+    const link = attachMcpAppDocumentLink(
+      frame,
+      proof,
+      (data) => host.receive(data),
+      () => onEnd("broken"),
+    );
     const host = makeNightbookHost({
       hostVersion: APP_VERSION,
       post: link.post,

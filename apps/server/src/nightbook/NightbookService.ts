@@ -38,6 +38,7 @@ const decodeRefusal = Schema.decodeEffect(
     Schema.Struct({
       error: Schema.String,
       help: Schema.optionalKey(Schema.NullOr(Schema.String)),
+      needs: Schema.optionalKey(Schema.NullOr(Schema.String)),
     }),
   ),
 );
@@ -46,10 +47,14 @@ const noAnswer = () =>
   new NightbookError({
     message: "Nightbook does not answer.",
     help: "Try again. If that does not help, run nightbook stop in a terminal.",
+    needs: null,
   });
 
 // These hand out the token, end the process, or never finish.
 const CLOSED = new Set(["ticket", "session", "stop", "changes"]);
+
+// The window asks this every few seconds, which must not undo a `nightbook stop`.
+const REPEATED = "/api/state";
 
 /** The path as Nightbook will read it, or null when it is not one the window may ask for. */
 function openPath(path: string): string | null {
@@ -149,8 +154,12 @@ const make = Effect.gen(function* () {
       Effect.mapError(noAnswer),
     );
     if (status < 400) return text;
-    const { error, help = null } = yield* decodeRefusal(text).pipe(Effect.mapError(noAnswer));
-    return yield* new NightbookError({ message: error, help });
+    const {
+      error,
+      help = null,
+      needs = null,
+    } = yield* decodeRefusal(text).pipe(Effect.mapError(noAnswer));
+    return yield* new NightbookError({ message: error, help, needs });
   });
 
   /** Null when Nightbook is not installed. */
@@ -164,6 +173,7 @@ const make = Effect.gen(function* () {
     return yield* new NightbookError({
       message: "Nightbook did not start.",
       help: "Run nightbook status in a terminal to see why.",
+      needs: null,
     });
   });
 
@@ -178,12 +188,16 @@ const make = Effect.gen(function* () {
         return yield* new NightbookError({
           message: "Nightbook's window may not ask for this.",
           help: null,
+          needs: null,
         });
+      }
+      if (target === REPEATED && (yield* running) === null) {
+        return { installed: true, running: false };
       }
       const text = yield* ask({ ...input, path: target });
       if (text === null) return { installed: false };
       const answer = yield* decodeAnswer(text).pipe(Effect.mapError(noAnswer));
-      return { installed: true, answer };
+      return { installed: true, running: true, answer };
     }),
   });
 });

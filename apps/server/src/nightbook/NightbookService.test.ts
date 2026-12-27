@@ -41,7 +41,7 @@ const fakeProcess = (key = TOKEN) =>
           json(401, { error: "Who are you?" });
         else if (request.url === "/embedded.html") response.end("<!doctype html><p>Window</p>");
         else if (request.url === "/api/erase")
-          json(400, { error: "No such note", help: "Look again" });
+          json(400, { error: "No such folder", help: "Name it", needs: "folder" });
         else json(200, { asked: request.url });
       });
       await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
@@ -97,7 +97,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
     Effect.gen(function* () {
       const { nightbook } = yield* setup({});
       assert.deepStrictEqual(yield* nightbook.page(), { installed: false });
-      assert.deepStrictEqual(yield* nightbook.request({ method: "GET", path: "/api/state" }), {
+      assert.deepStrictEqual(yield* nightbook.request({ method: "GET", path: "/api/map" }), {
         installed: false,
       });
     }).pipe(Effect.provide(testLayer)),
@@ -113,7 +113,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
       });
       assert.deepStrictEqual(
         yield* nightbook.request({ method: "GET", path: "/api/search?q=a%20b" }),
-        { installed: true, answer: { asked: "/api/search?q=a%20b" } },
+        { installed: true, running: true, answer: { asked: "/api/search?q=a%20b" } },
       );
       yield* nightbook.request({ method: "POST", path: "/api/notes", body: { text: "Hi" } });
       yield* nightbook.request({ method: "DELETE", path: "/api/sharing/routes/r1?clean=true" });
@@ -135,18 +135,36 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
         starts: address(port),
       });
       const answers = yield* Effect.forEach(
-        ["/api/state", "/api/map", "/api/notes"],
+        ["/api/map", "/api/notes", "/api/sharing"],
         (path) => nightbook.request({ method: "GET", path }),
         { concurrency: "unbounded" },
       );
       assert.deepStrictEqual(
         answers,
-        ["/api/state", "/api/map", "/api/notes"].map((asked) => ({
+        ["/api/map", "/api/notes", "/api/sharing"].map((asked) => ({
           installed: true,
+          running: true,
           answer: { asked },
         })),
       );
       assert.strictEqual(yield* runs, "status\n");
+    }).pipe(Effect.provide(testLayer)),
+  );
+
+  it.live("leaves a stopped process alone until the person does something", () =>
+    Effect.gen(function* () {
+      const { port } = yield* fakeProcess();
+      const { nightbook, runs } = yield* setup({ starts: address(port) });
+      const look = nightbook.request({ method: "GET", path: "/api/state" });
+      assert.deepStrictEqual(yield* look, { installed: true, running: false });
+      assert.strictEqual(yield* runs, "");
+      yield* nightbook.page();
+      assert.strictEqual(yield* runs, "status\n");
+      assert.deepStrictEqual(yield* look, {
+        installed: true,
+        running: true,
+        answer: { asked: "/api/state" },
+      });
     }).pipe(Effect.provide(testLayer)),
   );
 
@@ -172,8 +190,9 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
       const { port } = yield* fakeProcess();
       const { nightbook } = yield* setup({ found: address(port) });
       const error = yield* Effect.flip(nightbook.request({ method: "POST", path: "/api/erase" }));
-      assert.strictEqual(error.message, "No such note");
-      assert.strictEqual(error.help, "Look again");
+      assert.strictEqual(error.message, "No such folder");
+      assert.strictEqual(error.help, "Name it");
+      assert.strictEqual(error.needs, "folder");
       assert.notInclude(JSON.stringify(error), TOKEN);
     }).pipe(Effect.provide(testLayer)),
   );

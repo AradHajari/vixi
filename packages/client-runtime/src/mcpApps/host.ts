@@ -76,7 +76,11 @@ export interface McpAppCallToolResult {
 
 export class McpAppHostRefusal extends Schema.TaggedError<McpAppHostRefusal>()(
   "McpAppHostRefusal",
-  { message: Schema.String },
+  {
+    message: Schema.String,
+    /** Goes to the app as the JSON-RPC error's `data`. */
+    data: Schema.optionalKey(Schema.Unknown),
+  },
 ) {}
 
 const isMcpAppHostRefusal = Schema.is(McpAppHostRefusal);
@@ -195,8 +199,12 @@ export function makeMcpAppHost(options: McpAppHostOptions): McpAppHost {
   };
   const notify = (method: string, params: unknown) => post({ jsonrpc: "2.0", method, params });
   const respond = (id: JsonRpcId, result: unknown) => post({ jsonrpc: "2.0", id, result });
-  const fail = (id: JsonRpcId, code: number, message: string) =>
-    post({ jsonrpc: "2.0", id, error: { code, message } });
+  const fail = (id: JsonRpcId, code: number, message: string, data?: unknown) =>
+    post({
+      jsonrpc: "2.0",
+      id,
+      error: { code, message, ...(data === undefined ? {} : { data }) },
+    });
 
   const sendToolCall = () => {
     if (!initialized || toolCall === undefined || toolCallSent) return;
@@ -222,7 +230,7 @@ export function makeMcpAppHost(options: McpAppHostOptions): McpAppHost {
       },
       (error: unknown) => {
         pending -= 1;
-        fail(id, -32000, errorMessage(error));
+        fail(id, -32000, errorMessage(error), isMcpAppHostRefusal(error) ? error.data : undefined);
       },
     );
   };

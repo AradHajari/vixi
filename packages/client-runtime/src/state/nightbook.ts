@@ -11,6 +11,9 @@ export function createNightbookEnvironmentAtoms<R, E>(
     page: createEnvironmentRpcQueryAtomFamily(runtime, {
       label: "environment-data:nightbook:page",
       tag: WS_METHODS.nightbookPage,
+      // Asking for the page is what starts Nightbook, so each opening asks again.
+      staleTimeMs: 0,
+      idleTtlMs: 0,
     }),
     /** The window keeps its own state, so this is one plain request and no query cache. */
     request: createEnvironmentRpcCommand(runtime, {

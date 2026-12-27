@@ -72,37 +72,39 @@ function Nightbook({
   readonly environmentId: EnvironmentId;
   readonly windows: boolean;
 }) {
-  const page = useEnvironmentQuery(nightbookEnvironment.page({ environmentId, input: {} }));
-  const [stopped, setStopped] = useState(false);
-  const tryAgain = (
+  const [ended, setEnded] = useState<"stopped" | "broken" | null>(null);
+  // Asking for the page starts Nightbook, so once it was stopped only the person asks again.
+  const page = useEnvironmentQuery(
+    ended === null ? nightbookEnvironment.page({ environmentId, input: {} }) : null,
+  );
+  const again = (label: ReactNode) => (
     <Button
       size="sm"
       variant="outline"
       disabled={page.isPending}
-      onClick={() => {
-        setStopped(false);
-        page.refresh();
-      }}
+      onClick={() => (ended === null ? page.refresh() : setEnded(null))}
     >
-      <T>Try again</T>
+      {label}
     </Button>
   );
 
-  if (page.data?.installed && !stopped) {
+  if (ended !== null) {
     return (
-      <NightbookWindow
-        environmentId={environmentId}
-        html={page.data.html}
-        onStop={() => setStopped(true)}
-      />
+      <Notice>
+        {ended === "stopped" ? <T>Nightbook is stopped.</T> : <T>The window stopped.</T>}
+        {again(ended === "stopped" ? <T>Start</T> : <T>Try again</T>)}
+      </Notice>
     );
   }
-  if (stopped || page.error !== null) {
+  if (page.data?.installed) {
+    return <NightbookWindow environmentId={environmentId} html={page.data.html} onEnd={setEnded} />;
+  }
+  if (page.error !== null) {
     const help = isNightbookError(page.failure) ? page.failure.help : null;
     return (
       <Notice>
-        {page.error ?? <T>The window stopped.</T>} {help}
-        {tryAgain}
+        {page.error} {help}
+        {again(<T>Try again</T>)}
       </Notice>
     );
   }
@@ -123,7 +125,7 @@ function Nightbook({
         className="w-full text-start [&>span]:wrap-anywhere [&>span]:whitespace-normal"
         command={windows ? `irm ${INSTALL}.ps1 | iex` : `curl -fsSL ${INSTALL}.sh | sh`}
       />
-      {tryAgain}
+      {again(<T>Try again</T>)}
     </Notice>
   );
 }
