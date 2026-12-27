@@ -1,5 +1,5 @@
 {
-  "commit": "0fe9d8d",
+  "commit": "5131c8e",
   "limits": {
     "answerTokens": 1000,
     "readByReranker": 24,
@@ -40,9 +40,19 @@
     }
   },
   "study": {
-    "projects": null,
-    "onlyConversation": null,
-    "everything": null
+    "questions": 1143,
+    "projects": 59,
+    "onlyConversation": 37.4,
+    "everything": 38.1,
+    "everythingLessTools": 39.2,
+    "allowedLoss": 3,
+    "possibleLoss": 4.4,
+    "onlyInTools": {
+      "questions": 363,
+      "onlyConversation": 15.4,
+      "everything": 28.6
+    },
+    "space": 6
   },
   "cost": {
     "sessionTokens": 640,
@@ -86,6 +96,7 @@
     "approves-itself": "6dfabb19",
     "undo": "bb1653ae",
     "finds": "a0b75e8d",
-    "two-computers": null
+    "two-computers": "f672b8f8",
+    "the-window": "1c363ed4"
   }
 }

@@ -16,8 +16,10 @@ Arad Hajari · December 2026 · code, data and logs: this repository
 Coding agents forget everything between sessions, although their own logs hold every word. A memory built on those
 logs has to decide what to index, how to fit it into few tokens, when to say nothing, and how to reach a person's
 other computers. We take the four in turn. **(1)** A log is mostly reasoning, tool calls and tool output; the
-conversation is PENDING % of its bytes. In a preregistered study on PENDING questions about 60 public projects, an index of
-the conversation alone was PENDING than an index of everything at the same 1,000 tokens. **(2)** In 676 public questions, small models
+conversation is 4% of its bytes. In a preregistered study on 1,143 questions about 59 public projects, an index of
+the conversation alone takes 6% of the space of an index of everything. Whether it is as accurate at the same 1,000 tokens stayed
+open: it was 0.7 points worse (95% interval −3.6 to +2.1), and 1.8 worse (−4.4 to +0.8) than an index of everything that gives tool text at most half of the room,
+and we had asked for at most 3. Questions whose answer is only in tool output are its clear weakness. **(2)** In 676 public questions, small models
 that run on a laptop's CPU gain more from _what they are shown_ than from their size: a passage of an agent's
 answer read together with what the person had asked moves gold evidence into a 500-token budget for 9.9 points more of the
 questions, and a reranker many times larger adds nothing on the same text. **(3)** A gate on the reranker's score stops questions about
@@ -181,27 +183,81 @@ say "weak matches" below a second one, and tell the agent whose words it is read
 
 ## 5. Is what was said enough?
 
-PENDING: written from the preregistered analysis. Protocol: [PREREGISTRATION.md](https://github.com/AradHajari/nightbook/blob/main/bench/study/PREREGISTRATION.md).
-
 **Design.** 60 public projects with 1,058 sessions, none of them in the development data. A writer that sees only what a developer
-would remember (project, dates, first requests, names of changed files) asks 1,200 questions. A model of another family searches
-the complete log, tool output and reasoning included, for the answer and its places; a third step checks each. Then the same
-search, packing, layout and reader run over indexes that differ only in the text they hold.
+would remember (project, dates, first requests, names of changed files) asked 1,200 questions. A model of another family searched
+the complete log, tool output and reasoning included, for the answer and its places. A third model checked each answer against the log, and
+where it disagreed (146 of 1,177), a fourth decided without knowing whose answer was whose. Then the same search, packing, layout and reader ran over
+indexes that differ only in the text they hold. A grader that knew neither reader nor index compared each answer with the reference; a second one agreed on 1,235 of 1,339
+answers (κ = 0.84). Protocol, with every change and its reason: [PREREGISTRATION.md](https://github.com/AradHajari/nightbook/blob/main/bench/study/PREREGISTRATION.md). All tables:
+[RESULTS.md](https://github.com/AradHajari/nightbook/blob/main/bench/study/RESULTS.md).
 
-**Power.** Simulated before any question was written: 53% to 83%, depending on how often the two indexes disagree, if 16 of 20 questions
-can be answered. That is below the 80% we aimed for, so by our own rule the result is **exploratory**.
+**What was left.** 1,143 questions can be answered from the logs and 32 cannot. 25 were dropped before any answer was graded: three asked the same as another,
+two had no clear reference, and all 20 of one project were refused by the reference writer's provider as a "possible cybersecurity risk". So there are 59
+projects. Only the budget of 1,000 tokens was graded; the plan had four more.
+
+**Power.** If the two indexes were equally good, a study of this size would show it in 60% of cases (75% or 91% if they disagreed less often than on
+the development data). That is below the 80% we aimed for, so by our own rule the result is **exploratory**.
 
 ### 5.1 Accuracy at equal tokens
 
-PENDING
+Answerable questions answered correctly. Differences are the conversation minus that index, in points.
+
+| Indexed                            | first reader | difference           | second reader | difference           |
+| ---------------------------------- | ------------ | -------------------- | ------------- | -------------------- |
+| **the conversation**               | **37.4%**    |                      | **37.9%**     |                      |
+| everything                         | 38.1%        | −0.7 [−3.6, +2.1]    | 35.5%         | +2.4 [−0.3, +5.1]    |
+| everything, tool text at most half | 39.2%        | −1.8 [−4.4, +0.8]    | 38.1%         | −0.2 [−2.7, +2.4]    |
+| conversation and failures          | 37.2%        | +0.2 [−1.3, +1.8]    | 36.8%         | +1.1 [−0.2, +2.2]    |
+| conversation and headers           | 38.1%        | −0.7 [−2.1, +0.7]    | 37.8%         | +0.1 [−1.1, +1.3]    |
+| nothing                            | 0.0%         | +37.4 [+34.1, +40.6] | 0.0%          | +37.9 [+34.9, +40.9] |
+
+![Accuracy of each index with both readers](https://raw.githubusercontent.com/AradHajari/nightbook/main/bench/study/charts/accuracy.svg)
+
+**By our rule this is inconclusive.** We had asked that the conversation lose less than 3 points against both forms of _everything_, with the first reader and
+with 95% confidence. The lower bounds are −3.6 and −4.4. So we have not shown that the conversation is as good, nor that it is worse. With the
+second reader both bounds would have passed (−0.3 and −2.7), but the plan names the first.
+
+**The hour mattered.** The study was to end at 22:00 UTC. That would have left out the largest project by the clock alone, so the end was moved to 24:00 UTC, before
+anybody had looked at a difference. For the 47 projects that were complete at the first hour, the differences are −1.1 [−4.4, +2.1] and −3.3 [−6.2, −0.4]. The
+word is the same, inconclusive, but the second interval lies below zero: among those projects the conversation was worse than _everything, tool text at most half_.
+Whoever wants to be careful should count this against it.
+
+**Three more things to know.** No index answers even 40% of the questions from 1,000 tokens. The program's
+estimate counts tool text too low: with _everything_ the reader really got 1,138 tokens, prompt included, against 1,036 with the conversation, which,
+if anything, helps _everything_. And of the 32 questions without an answer, the first reader recognised 81% with each of the three, too few questions to compare.
 
 ### 5.2 Size
 
-PENDING
+| Index                     | text     | database, words and vectors | share    | encrypted, on a route | share |
+| ------------------------- | -------- | --------------------------- | -------- | --------------------- | ----- |
+| **the conversation**      | 47 MB    | 162 MB                      | **6.1%** | 14 MB                 | 9.4%  |
+| conversation and headers  | 48 MB    | 169 MB                      | 6.4%     | 14 MB                 | 9.7%  |
+| conversation and failures | 72 MB    | 251 MB                      | 9.5%     | 18 MB                 | 12.6% |
+| everything                | 1,129 MB | 2,636 MB                    | 100%     | 146 MB                | 100%  |
+
+![Size of each index](https://raw.githubusercontent.com/AradHajari/nightbook/main/bench/study/charts/size.svg)
+
+The limit we had set was 10% of the database, and the conversation stays below it. On a shared route the gap is smaller, because tool output repeats itself and
+compresses well.
 
 ### 5.3 Where the conversation fails
 
-PENDING: stress set, labels
+Nearly equal averages hide two opposite effects. First reader, by where the reference found the answer:
+
+| The answer is in                       | questions | conversation | everything | everything, tool text at most half | conversation minus everything |
+| -------------------------------------- | --------- | ------------ | ---------- | ---------------------------------- | ----------------------------- |
+| the conversation only                  | 298       | 51.7%        | 43.3%      | 45.0%                              | +8.4 [+3.9, +12.9]            |
+| more than one place, each enough       | 262       | 59.5%        | 56.1%      | 58.0%                              | +3.4 [−2.2, +9.1]             |
+| several places together                | 212       | 27.8%        | 25.5%      | 25.9%                              | +2.4 [−3.9, +9.0]             |
+| tool text only                         | 363       | 15.4%        | 28.6%      | 29.2%                              | −13.2 [−18.5, −8.3]           |
+| _stress set: written from tool output_ | 150       | 9.3%         | 62.0%      | 54.7%                              | −52.7 [−61.2, −43.8]          |
+
+Tool text in the index pushes the conversation out of the 1,000 tokens, and leaving it out loses what only it holds. For 363 of the 1,143 questions, about a third, the
+answer was in tool text alone, although they were written from what a developer would remember. Eight more had it only in the agent's reasoning. The stress set, whose
+questions were written from tool output on purpose, is reported apart and is not in any average: there the conversation nearly always fails.
+
+The two cheap additions do not repair this. Error lines and one header a turn raise the 15.4% to 16.8% each. In the program an agent can open
+the original log at the place that a passage came from. That was switched off here, so we do not know how much of the gap it closes.
 
 ## 6. Sharing without a server
 
@@ -243,7 +299,8 @@ the one that wrote the code found most of the failures, by writing tests, by exp
 
 **Members.** The owner's computer signs the list of members, and so does a key made from the recovery words. A new computer is added by comparing
 three numbers on two screens; the code that starts it is not a secret. Removing one changes the key. When the owner is lost, any
-computer can take over with the 24 words, and every other one then asks its user whether that was them. So stolen words cannot write in silence.
+computer can take over with the 24 words. Every computer that it keeps then asks its user whether that was them, and every other one stops and
+says what happened. So stolen words cannot write in silence.
 
 **Several routes at once.** Each route holds everything by itself, so a computer that has two of them carries news from one to the
 other without any rule for it. A computer that is only on the tailnet and one that only sees a cloud folder still hear from each other,
@@ -341,6 +398,9 @@ and the code.
 | 6       | Sharing, as a model and in the program   | `python3 bench/sharing/model.py`; `CASES=2000 cargo test --release share`                                                                                                                                                                                               |
 | 7       | The comparison                           | [bench/compare/README.md](./nightbook-comparison.md); `run.py report` makes the tables from the answers in this repository                                                                                                                                              |
 | 8       | The costs                                | `python3 bench/cost/cost.py` with the program and LongMemEval-S; it says what it needs                                                                                                                                                                                  |
+
+This repository was private until its first release and begins with one commit. So where a file of the study or of a benchmark names an older
+commit, it cannot be looked up, and the dates in the preregistration are our word. The program as the study ran it is kept as the tag `study`.
 
 Sections 5 and 7 can be computed again from what is stored here, without a model. Answers of language models come out a little different each time.
 

@@ -98,6 +98,8 @@ reads your sessions, after which it also understands meaning.
 
 ## Two computers
 
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/nightbook/posters/two-computers-1440.webp?v=f672b8f8" src="https://tavix.dev/nightbook/two-computers.mp4?v=f672b8f8" aria-label="A second computer joins with a code and knows the same"><a href="https://tavix.dev/memory">A second computer joins with a code and knows the same</a></video>
+
 1. On the first, open **Settings → Computers** and pick a way to share.
 2. Install Nightbook on the second and paste the code the first one shows.
 3. Both show the same three numbers. Say so on both.
@@ -162,9 +164,19 @@ All three are under **Settings**.
 
 <video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/nightbook/posters/a-fact-changes-1440.webp?v=eb1a2207" src="https://tavix.dev/nightbook/a-fact-changes.mp4?v=eb1a2207" aria-label="Delivery moves from Tuesday to Thursday"><a href="https://tavix.dev/memory">Delivery moves from Tuesday to Thursday</a></video>
 
-<sub>Played by Claude Opus 5.6. Waiting is cut. [Video](https://github.com/AradHajari/nightbook/blob/main/films/out/a-fact-changes.mp4)</sub>
+**A new note shows itself for a few seconds, and is approved if you say nothing**
 
-PENDING setup, the window, the small window, two computers
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/nightbook/posters/approves-itself-1440.webp?v=6dfabb19" src="https://tavix.dev/nightbook/approves-itself.mp4?v=6dfabb19" aria-label="The small window in the corner of the editor"><a href="https://tavix.dev/memory">The small window in the corner of the editor</a></video>
+
+**The window: every note, and the conversation it comes from**
+
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/nightbook/posters/the-window-1440.webp?v=1c363ed4" src="https://tavix.dev/nightbook/the-window.mp4?v=1c363ed4" aria-label="The map, a search, and where a note comes from"><a href="https://tavix.dev/memory">The map, a search, and where a note comes from</a></video>
+
+More: [setup](https://github.com/AradHajari/nightbook/blob/main/films/out/setup.mp4) · [undo what was approved by itself](https://github.com/AradHajari/nightbook/blob/main/films/out/undo.mp4) ·
+[what an agent found](https://github.com/AradHajari/nightbook/blob/main/films/out/finds.mp4)
+
+<sub>Click a film for the video. Played by Claude Opus 5.6 in a made-up shop. Waiting is cut, except in the small window's
+films, which run as fast as they were. [How they are made](https://github.com/AradHajari/nightbook/blob/main/films/README.md)</sub>
 
 </section>
 
@@ -173,6 +185,9 @@ PENDING setup, the window, the small window, two computers
 ## Good to know
 
 - **Forget** hides and can be undone. **Erase** deletes the text on all your computers, and only you can do it.
+- **What only a tool printed is not in it.** In [our study](./nightbook-paper.md#5-is-what-was-said-enough) on 1,143 questions about 59
+  public projects, an index of the conversation answered 37%, and one of the whole log, 16 times as large, 38%. That is too close
+  to call. But where only a tool had printed the answer, it was 15% against 29%. An agent can still open the original log.
 - **It cannot know what was never said.** A question about a known subject with an answer that was never given can still
   bring back passages. They are quotes, so the agent can see that they do not answer it.
 - **A new session is found by its words at once, and by its meaning within a minute or so.**

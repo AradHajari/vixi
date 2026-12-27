@@ -44,7 +44,7 @@ const FILMS: Film[] = [
 ];
 const TWO_COMPUTERS: Film = {
   file: "two-computers",
-  label: "What is said on one computer is known on the other",
+  label: "A second computer joins with a code and knows the same",
 };
 const SMALL_WINDOW: Film[] = [
   {
@@ -66,20 +66,6 @@ const SMALL_WINDOW: Film[] = [
     body: "Undo, and the note waits for your yes.",
   },
 ];
-
-/** A number from the benchmark file, or a mark in its place that nobody can overlook. */
-function Num({
-  of,
-  name,
-  children = number,
-}: {
-  of: number | null;
-  name: string;
-  children?: (n: number) => string;
-}) {
-  const value = given(of, name);
-  return value === null ? <mark className="nb-missing">not measured yet</mark> : children(value);
-}
 
 const Small = ({ children }: { children: ReactNode }) => (
   <p className="feature-note vc-note">{children}</p>
@@ -217,12 +203,18 @@ function Kept() {
       </Reveal>
       <Text className="mt-12">
         <p>
-          <strong>Is that enough?</strong> We asked questions about{" "}
-          <Num of={study.projects} name="study.projects" /> public projects. From what was said
-          alone, <Num of={study.onlyConversation} name="study.onlyConversation" /> of 100 were
-          answered. From the whole log, in as many tokens, it was{" "}
-          <Num of={study.everything} name="study.everything" />. The study is too small to settle
-          it, so we call it exploratory. <a href={source("docs/PAPER.md")}>The paper</a>
+          <strong>Is that enough?</strong> That stayed open. We asked {number(study.questions)}{" "}
+          questions about {study.projects} public projects. What was said answered{" "}
+          {study.onlyConversation}% of them. The whole log, in the same{" "}
+          {number(limits.answerTokens)} tokens, answered {study.everything}%, or{" "}
+          {study.everythingLessTools}% when tool output got at most half of the room. We wanted to
+          be 95% sure that we lose less than {study.allowedLoss} points, but it could be{" "}
+          {study.possibleLoss}. The study is exploratory.{" "}
+          <a href={source("docs/PAPER.md#5-is-what-was-said-enough")}>The paper</a>
+        </p>
+        <p>
+          <strong>What was said takes {study.space}% of the space</strong> that an index of the
+          whole log needs.
         </p>
         <p>
           <strong>Agents can also save a note:</strong> one sentence that will matter later. It says
@@ -376,6 +368,10 @@ function Sharing() {
       <div className="mt-12">
         <Play film={TWO_COMPUTERS} />
       </div>
+      <Small>
+        Played by Claude Opus 5.6. The film types the words, both computers are one Mac, and waiting
+        is cut. The coffee shop is made up.
+      </Small>
       <Facts
         facts={[
           [
@@ -476,7 +472,7 @@ function Benchmark() {
 const LIMITS = [
   [
     "Find what only a tool printed",
-    "Tool output is left out. If the answer stood nowhere else, only the agent's own log has it.",
+    `Tool output is left out. Where the answer stood nowhere else, what was said answered ${study.onlyInTools.onlyConversation}% of the questions in our study, and the whole log ${study.onlyInTools.everything}%. An agent can still open the original log.`,
   ],
   [
     "Know that an answer was never given",
@@ -493,7 +489,7 @@ const LIMITS = [
   ],
   [
     "Promise better work",
-    "We measured whether the right words come back. Whether the next task goes better, we have not measured.",
+    "We measured whether the right words come back, and whether they answer a question. Whether the next task goes better, we have not measured.",
   ],
 ] as const;
 

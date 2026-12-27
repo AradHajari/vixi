@@ -213,8 +213,8 @@ person approves on both. The code is no secret. Somebody in between who swaps a 
 too; the window says where.
 
 **The 24 words**, written down once, bring everything back on a new computer after all others are lost, and let another computer
-take over from an owner that is gone. Then every computer asks whether that was you, and goes on as before until you say
-yes. The words are replaced by new ones when they were used.
+take over from an owner that is gone. Then every computer that it keeps asks whether that was you, and goes on as before until
+you say yes. One that it leaves out stops and says what happened. The words are replaced by new ones when they were used.
 
 **Erasing** replaces the shared files that hold the text. Copies outside our reach can remain: a git host keeps
 unreachable objects for a while, and backups and switched-off computers keep more. Shared copies are encrypted, but the docs say it
@@ -257,6 +257,10 @@ It is off until the person wants it. Linux has no web view that is always there.
 - **It never disturbs.** It never takes the focus. It stays away while something fills the screen, the screen is
   mirrored or locked, and, on macOS, while somebody types. It is in screenshots and shared screens like any other
   window. The person can keep it out of them, as far as the system allows that, in its menu.
+- **It makes room for a long draft** (macOS). The box for the words grows upward, under the card. So when the person types
+  in the app it stands in, the card fades, and it is back two seconds after the last key. Its time stands still
+  meanwhile. A lookup that is away for a minute does not come back. The program asks the system how long ago a key was
+  pressed, never which one. Windows does not tell a key from the mouse, so there the card stays and has to be dragged.
 - **Everything can be reached.** What an agent saved is one list. Each note has its time, then the next one comes, and
   an answer goes on to the next at once. The arrows go back and forth, first through what the agent touched, then
   through everything else in the project. They keep their place, so they can be pressed without looking.

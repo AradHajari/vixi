@@ -132,18 +132,48 @@ const cellsOf = (line) =>
     .map((cell) => cell.trim());
 const [heads, , ...tools] = table.split("\n").map(cellsOf);
 
+// The study: docs/PAPER.md, section 5
+const [, studied, projects] = found(
+  paper,
+  /preregistered study on ([\d,]+) questions about (\d+) public projects/,
+  "The study",
+);
+const AT_EQUAL_TOKENS = "### 5.1 Accuracy";
+const BY_PLACE = "### 5.3 Where";
+const percent = (cell) => Number(found(cell, /([\d.]+)%/, "A share of the study")[1]);
+const answered = (name) => percent(row(paper, AT_EQUAL_TOKENS, name)[1]);
+const [, toolQuestions, toolConversation, toolEverything] = row(paper, BY_PLACE, "tool text only");
+const study = {
+  questions: Number(studied.replaceAll(",", "")),
+  projects: Number(projects),
+  onlyConversation: answered("**the conversation**"),
+  everything: answered("everything"),
+  everythingLessTools: answered("everything, tool text at most half"),
+  /** The loss in points that we wanted to rule out, and could not. */
+  allowedLoss: numberIn(paper, /lose less than (\d+) points/, "The limit of the study"),
+  /** How large the loss can be, at the end of the 95% interval that is worse for us. */
+  possibleLoss: Math.max(
+    ...["everything", "everything, tool text at most half"].map((name) =>
+      Number(found(row(paper, AT_EQUAL_TOKENS, name)[2], /\[−([\d.]+),/, "An interval")[1]),
+    ),
+  ),
+  onlyInTools: {
+    questions: Number(toolQuestions),
+    onlyConversation: percent(toolConversation),
+    everything: percent(toolEverything),
+  },
+  space: numberIn(paper, /takes (\d+)% of the space/, "The size of the conversation"),
+};
+found(paper, /\*\*By our rule this is inconclusive\.\*\*/, "The result of the study");
+found(paper, /by our own rule the result is \*\*exploratory\*\*/, "What kind of result it is");
+
 const bench = {
   commit: NodeChildProcess.execFileSync("git", ["-C", checkout, "rev-parse", "--short", "HEAD"], {
     encoding: "utf8",
   }).trim(),
   limits,
   search,
-  // The paper has no result yet: questions answered from the conversation alone, and from the whole log.
-  study: {
-    projects: null,
-    onlyConversation: null,
-    everything: null,
-  },
+  study,
   cost: {
     sessionTokens: numberIn(readme, /cost a session about (\d+) tokens/, "The tokens of a session"),
     question: found(
@@ -177,6 +207,7 @@ for (const film of [
   "undo",
   "finds",
   "two-computers",
+  "the-window",
 ]) {
   const source = (kind) => NodePath.resolve(films, "films/out", `${film}.${kind}`);
   const target = (kind) => NodePath.join(MEDIA, `${film}.${kind}`);

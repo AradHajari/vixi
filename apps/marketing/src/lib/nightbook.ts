@@ -6,8 +6,7 @@ export const COMPLETE = false;
 type Missing<T> = T | null;
 
 /** Made by `scripts/sync-nightbook.mjs`. What has not been measured yet is null. */
-interface Bench extends Omit<typeof json, "study" | "films"> {
-  study: Record<keyof typeof json.study, Missing<number>>;
+interface Bench extends Omit<typeof json, "films"> {
   films: Record<keyof typeof json.films, Missing<string>>;
 }
 

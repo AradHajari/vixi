@@ -40,6 +40,8 @@ Include the steps to reproduce it, your system and `nightbook --version`. You wi
   address or in the browser's history. Other people on the same computer cannot see the ticket, or cannot use it.
 - **The browser keeps nothing.** Every answer says that it must not be stored, so what you erase is not left in its files.
 - **The address is another one each time** the process starts, so nobody can wait for you at an old one.
+- **No key is read:** to stay out of the way of somebody who types, the small window on macOS asks the system how many
+  seconds ago a key was pressed, never which one, and that needs no permission.
 - **Agents get five tools**: search, read, save a note, hide an item and show the window. They cannot erase, confirm, share, or change
   settings, and hiding can be undone.
 
@@ -47,24 +49,29 @@ Include the steps to reproduce it, your system and `nightbook --version`. You wi
 
 The protocol is in [docs/SHARING.md](./nightbook-sharing.md). In short:
 
-- **Everything is encrypted before it leaves**, with [age](https://age-encryption.org) and keys that only your own computers
-  have (ML-KEM-768 with X25519, so a later quantum computer does not open it either). GitHub, a cloud folder or a bucket sees
-  sizes, times, how many computers there are and when something is erased.
-- **Every file is signed** (Ed25519) by the computer that wrote it. A changed file and a file from a stranger are ignored.
+- **Every word of your memory is encrypted before it leaves**, and so are the names of your computers, with
+  [age](https://age-encryption.org) and keys that only your own computers have (ML-KEM-768 with X25519, so a later quantum
+  computer does not open it either). GitHub, a cloud folder or a bucket sees sizes, times, how many computers there are and
+  when something is erased. It also sees public keys while you add a computer, and how often the list of computers changed.
+- **Every file with something of your memory is signed** (Ed25519) by the computer that wrote it, and the list of computers by
+  the owner's and with a key from the 24 words. A changed file and a file from a stranger are ignored. Somebody who can write
+  there can stop you from adding a computer, but not join.
 - **A computer writes and deletes only in its own folder.** So an old copy or a broken computer cannot make the others forget.
   One exception: it clears the folder of a computer that left or was removed, after it has read everything in it.
 - **A computer joins only when you approve on both sides**, after comparing three numbers. Someone who controls the
   route and swaps the keys produces different numbers.
 - **The 24 recovery words open everything that was shared, and can take over as the owner.** Keep them like the key to your home.
   Whoever has them and gets at the files can read them, and you would not notice. Nobody can use them to write or to take over
-  in silence: every computer asks you first.
+  in silence: every computer that the new owner keeps asks you first, and every other one stops and says that somebody took
+  over with the 24 words.
 
 What this does not do:
 
-- A route can hold news back. The window shows when each computer was last heard.
+- A route can hold news back. The window says so when a computer was not heard of for two days.
 - Your own computers trust each other. One that is broken into can erase and change everything until you remove it.
 - A computer you remove keeps what it already had. If it was stolen, also end its sign-in to GitHub, the folder or the
   tailnet. Until then it can see how many files there are and how big they are, but it opens nothing new.
 - Erased text can remain in copies we do not control: unreachable objects at a git host for a while, backups, a computer that
-  is switched off or has stopped sharing, a place that you stopped using and that no longer answers. In a cloud folder it goes up to an hour later, because the file that replaces it has to be uploaded first.
-  Shared copies are encrypted.
+  is switched off or has stopped sharing, a place that you stopped using and that no longer answers. In a cloud folder it goes
+  an hour later at the earliest, because the file that replaces it has to be uploaded first, and not while iCloud says that it
+  has no room for that file. Shared copies are encrypted.
