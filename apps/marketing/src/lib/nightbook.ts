@@ -15,8 +15,8 @@ interface Compared {
 
 /** Made by `scripts/sync-nightbook.mjs`. What has not been measured yet is null. */
 interface Bench extends Omit<typeof json, "study" | "cost" | "compare" | "films"> {
-  study: Record<"conversationShare" | "onlyConversation" | "everything", Missing<number>>;
-  cost: Record<"sessionTokens" | "answerTokens" | "questionMs" | "sessionKb", Missing<number>>;
+  study: Record<"onlyConversation" | "everything", Missing<number>>;
+  cost: Record<"sessionTokens" | "answerTokens" | "questionMs", Missing<number>>;
   compare: Missing<{ sets: readonly string[]; tools: readonly Compared[] }>;
   films: Record<"tell-one-ask-another" | "setup" | "a-fact-changes", Missing<string>>;
 }

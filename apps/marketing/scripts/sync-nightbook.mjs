@@ -49,10 +49,8 @@ const constant = (text, name) =>
   numberIn(text, new RegExp(`const ${name}: \\w+ = (-?[\\d_.]+)`), name);
 const limits = {
   answerTokens: constant(recall, "BUDGET"),
-  mostTokens: constant(recall, "MOST"),
   readByReranker: constant(recall, "READ"),
   passageCharacters: constant(store, "PASSAGE"),
-  questionCharacters: constant(store, "ASKED"),
   dimensions: constant(store, "DIMENSIONS"),
   standingTokens: constant(read("src/mcp.rs"), "STANDING"),
   modelsMb: numberIn(read("README.md"), /two small models \((\d+) MB\)/, "The size of the models"),
@@ -60,15 +58,9 @@ const limits = {
 
 // bench/retrieval
 const lab = read("bench/retrieval/RESULTS.md");
-const speed = read("bench/retrieval/results/speed.log");
 /** hit@8 / MRR / … / gold in 1,000 tokens. The mean of the sets comes last. */
 const means = (heading, name) => row(lab, heading, name).at(-1).split("/").map(Number);
-const step = (name, values) => ({
-  name,
-  first8: round(values[0] * 100),
-  rank: values[1],
-  inAnswer: round(values.at(-1) * 100),
-});
+const step = (name, values) => ({ name, inAnswer: round(values.at(-1) * 100) });
 const EMBEDDER = "## 1. Embedder";
 const RERANKER = "## 2. The reranker";
 const share = (cell, digits = 0) => round(Number(cell) * 100, digits);
@@ -89,46 +81,14 @@ const search = {
   sets: 6,
   steps: [
     step("words", means(EMBEDDER, "700 words only")),
-    step("meaning alone", means(EMBEDDER, "700 a8m plain whole+dense")),
     step("meaning", means(EMBEDDER, "700 a8m +Q whole+dense")),
-    step("reranker alone", means(RERANKER, "hs-rerank-1 24 alone")),
     step("reranker", means(RERANKER, "hs-rerank-1 +Q 24 alone")),
   ],
   /** At 30,000 passages: of 100 questions, how many get passages, and how many get them without a warning. */
   gate: { passes: gate("Below -2: found"), sure: gate("Below 1, the same three") },
-  rerankMs: numberIn(speed, /: (\d+) ms to rerank 24 passages/, "The time to rerank"),
   outside: {
     questions: numberIn(lab, /([\d,]+) answerable questions/, "LongMemEval's questions"),
     first5: share(sessions[0], 1),
-    first10: share(sessions[2], 1),
-  },
-};
-
-// bench/sharing
-const sharingText = read("bench/sharing/RESULTS.md");
-const secondsOf = (name, place = 1) =>
-  Number(found(row(sharingText, "| | GitHub", name)[place], /^([\d.]+) s/, name)[1]);
-const sharing = {
-  messages: numberIn(sharingText, /share ([\d,]+) made-up messages/, "The messages shared"),
-  textMb: numberIn(sharingText, /messages \(([\d.]+) MB of text\)/, "The text shared"),
-  sealedMb: Number(
-    found(
-      row(sharingText, "| | GitHub", "In the place after the first round")[1],
-      /^([\d.]+) MB/,
-      "The sealed size",
-    )[1],
-  ),
-  files: numberIn(
-    row(sharingText, "| | GitHub", "In the place after the first round")[1],
-    /, (\d+) files/,
-    "The sealed files",
-  ),
-  github: {
-    send: secondsOf("A round that sends one new note"),
-    receive: secondsOf("A round that gets it and says so"),
-    join: secondsOf("Then, until the new computer has everything"),
-    erase: secondsOf("Erasing one message, which writes all again"),
-    recover: secondsOf("Recovery with the 24 words"),
   },
 };
 
@@ -183,16 +143,14 @@ const bench = {
   }).trim(),
   limits,
   search,
-  sharing,
-  // Not in Nightbook's bench/ yet: how much of a log is conversation, and what a session takes on the disk.
-  study: { conversationShare: null, onlyConversation: null, everything: null },
+  // Not in Nightbook's bench/ yet: questions answered from the conversation alone, and from the whole log.
+  study: { onlyConversation: null, everything: null },
   cost: {
     sessionTokens:
       compared[0].sessionTokens ??
       numberIn(read("README.md"), /cost a session about (\d+) tokens/, "The tokens of a session"),
     answerTokens: compared[0].answerTokens,
     questionMs: run ? Math.round(run) : null,
-    sessionKb: null,
   },
   compare: isCompared ? { sets: SETS, tools: compared } : null,
   films: {},

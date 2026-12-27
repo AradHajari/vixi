@@ -19,7 +19,7 @@
 }
 /* The Copy button gets a row of its own where the line would run under it. */
 @media (max-width: 899px) {
-  .nb-install pre {
+  :is(.nb-install, #install) pre {
     padding: 56px 20px 20px;
   }
 }
@@ -67,12 +67,47 @@ html:not([data-os="windows"]) .nb-windows {
   min-height: 1em;
 }
 
+.nb-cost {
+  padding-top: 64px;
+  border-top: 1px solid var(--line);
+}
+.nb-cost + .nb-facts {
+  margin-top: 36px;
+}
+
+/* Two films beside each other */
+.nb-films {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 40px;
+}
+.nb-films figcaption {
+  margin-top: 24px;
+}
+.nb-films p {
+  margin-top: 10px;
+  font-size: 17px;
+  line-height: 1.5;
+  text-wrap: pretty;
+  color: var(--muted);
+}
+.nb-films h3,
+.nb-cost {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.026em;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
 /* The map. Its colours are those of the window: a night sky, or a printed chart. */
 .nb-map {
   --sky: #f4f4f0;
   position: relative;
   overflow: hidden;
-  height: clamp(480px, 60vw, 720px);
+  height: clamp(460px, 50vw, 620px);
   border-radius: clamp(16px, 2.2vw, 28px);
   background: var(--sky);
   box-shadow: 0 0 0 1px var(--line);
@@ -316,6 +351,11 @@ html:not([data-os="windows"]) .nb-windows {
     top: -40px;
   }
 }
+@media (max-width: 899px) {
+  .nb-films {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @media (max-width: 719px) {
   .nb-facts {
     grid-template-columns: minmax(0, 1fr);
@@ -325,7 +365,7 @@ html:not([data-os="windows"]) .nb-windows {
     max-width: none;
   }
   .nb-map {
-    height: 560px;
+    height: 500px;
   }
   .nb-map p {
     min-height: 116px;

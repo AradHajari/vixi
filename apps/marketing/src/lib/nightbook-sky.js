@@ -57,7 +57,7 @@ function glide(from, to, part) {
     scale: Math.exp(mix(Math.log(from.scale), Math.log(to.scale))),
   };
 }
-// ../../../../../../../../private/tmp/nb.FyxG/x2/main/web/src/sky/ink.ts
+// ../../../../../../../../private/tmp/nb.FyxG/x3/main/web/src/sky/ink.ts
 /** Light in the dark. */
 const night = {
   sky: "#080910",
@@ -94,7 +94,7 @@ const paper = {
   dim: 0.24,
   dimName: 0.62,
 };
-// ../../../../../../../../private/tmp/nb.FyxG/x2/main/web/src/sky/labels.ts
+// ../../../../../../../../private/tmp/nb.FyxG/x3/main/web/src/sky/labels.ts
 const SIDES = ["right", "left", "below", "above"];
 const GAP = 6;
 const FARTHER = [16, 32, 48];
@@ -209,7 +209,7 @@ function placeLabels(wishes, obstacles, area, before) {
   }
   return labels;
 }
-// ../../../../../../../../private/tmp/nb.FyxG/x2/main/web/src/sky/seeded.ts
+// ../../../../../../../../private/tmp/nb.FyxG/x3/main/web/src/sky/seeded.ts
 /** Random numbers that are always the same for the same name. */
 function seeded(name) {
   let state = 0x811c9dc5;
@@ -221,7 +221,7 @@ function seeded(name) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-// ../../../../../../../../private/tmp/nb.FyxG/x2/main/web/src/sky/paint.ts
+// ../../../../../../../../private/tmp/nb.FyxG/x3/main/web/src/sky/paint.ts
 const TAU = Math.PI * 2;
 const NAME_FONT = '"Inter Tight Variable", "Inter Tight", sans-serif';
 /** The faint grid of a star chart: rings and hour lines around the middle. */
@@ -367,7 +367,7 @@ function paintLabel(paint, ink, label, text, look) {
   paint.fillText(text, label.x, middle);
 }
 Math.PI * (3 - Math.sqrt(5));
-// ../../../../../../../../private/tmp/nb.FyxG/x2/main/web/src/sky/scene.ts
+// ../../../../../../../../private/tmp/nb.FyxG/x3/main/web/src/sky/scene.ts
 const EMPTY = {
   marks: [],
   bounds: {
@@ -398,7 +398,7 @@ function around(marks, margin = 34) {
     h: bottom - top + margin * 2,
   };
 }
-// ../../../../../../../../private/tmp/nb.FyxG/x2/main/web/src/sky/sky.ts
+// ../../../../../../../../private/tmp/nb.FyxG/x3/main/web/src/sky/sky.ts
 const GROW = 420;
 const LEAVE = 260;
 const DIM = 180;

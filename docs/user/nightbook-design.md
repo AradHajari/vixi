@@ -13,23 +13,28 @@ does, how, and why. The code follows it; a change to one changes the other in th
 ## 1. What is remembered
 
 **Sessions.** The words of every past session, as they were written: what the person typed and what the agent
-answered. Nothing is summarised and no language model runs when something is stored. Reasoning, tool calls and
+answered. Nothing is summarised and no language model runs when something is stored. (When an agent saves a note, the
+small search model looks for notes that say the same.) Reasoning, tool calls and
 tool output are left out. They are most of the bytes and hold few of the answers; [the paper](./nightbook-paper.md)
 measures what that costs. The agent's own log stays where it is.
 
 **Notes.** One sentence an agent saves because it will matter later: "Uses pnpm in every project". A note says
 what it is about, whether it holds in one project or everywhere, and quotes the words it came from. If that quote is
-found in something the person typed, the note keeps a link to it and shows it. That proves where the words came from,
+found in something the person typed, the note is linked to that message and shows it. That proves where the words came from,
 not that the agent understood them, so a note is _confirmed_ only when the person wrote it or approved it. Until then
 it says "unconfirmed" wherever it appears.
 
-With automatic approval, which is off until the person turns it on, a new note is shown for some seconds and then
-_accepted_ if they said nothing. Silence is weaker than a yes: an accepted note no longer says "unconfirmed", but an
-agent that hears something newer can still replace it, and it never settles a disagreement between two notes.
+With automatic approval, which is off until the person turns it on, a new note is shown in a small window for some
+seconds and then _accepted_ if they said nothing. Without that window nothing is accepted, so where there is none, on
+Linux, there is no automatic approval. Silence is weaker than a yes: an accepted note no longer says "unconfirmed", but
+an agent that hears something newer can still replace it, and it never settles a disagreement between two notes, also
+not one that comes later.
 
-**When a fact changes**, the new note names the one it replaces. Recall returns the newest and mentions the one
-before ("until 3 March: npm"). If two computers replace the same note, both stay and are marked as a conflict
-until the person chooses. Session text is never edited, only dated.
+**When a fact changes**, the new note names the one it replaces, and all that one had replaced, so that nothing older
+comes back when a note in between is erased. A note is never edited. Recall returns the newest and mentions the one
+before ("before: Uses npm"). If two computers replace the same note, or an agent disagrees with a confirmed one, both
+stay and are marked as a conflict until the person chooses. The choice hides the other side with all that led to it.
+Session text is never edited, only dated.
 
 **Forgetting** happens because someone asks, never because time passed.
 
@@ -48,13 +53,17 @@ set back. A record from after the year 9999 is refused, because nothing could ev
 erasure beats everything, whatever its time, and a session's erasure covers its messages. The rule gives the same
 result in any order and any number of times, so sharing is only a matter of getting records across.
 
-| Record    | Identity                                     | Holds                                                                                                |
-| --------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `session` | hash of agent + the agent's own session id   | project, the title its agent gave it, start                                                          |
-| `message` | hash of session + the agent's own message id | speaker, time, text                                                                                  |
-| `note`    | random                                       | sentence, subjects, project or everywhere, quote with its message and session, the notes it replaces |
-| `mark`    | target + field                               | `hidden`, `confirmed` or `accepted`, on or off                                                       |
-| `erased`  | hash of the target's identity                | nothing                                                                                              |
+| Record    | Identity                                     | Holds                                                                   |
+| --------- | -------------------------------------------- | ----------------------------------------------------------------------- |
+| `session` | hash of agent + the agent's own session id   | project, the title its agent gave it, start                             |
+| `message` | hash of session + the agent's own message id | speaker, time, text                                                     |
+| `note`    | random                                       | sentence, subjects, project or everywhere, quote, the notes it replaces |
+| `link`    | note + message                               | nothing: the quote of this note is in that message, of that session     |
+| `mark`    | target + field                               | `hidden`, `confirmed` or `accepted`, on or off                          |
+| `erased`  | hash of the target's identity                | nothing                                                                 |
+
+Links are only ever added. Two computers can find the words of a note in two messages, and erasing either message with
+its notes has to find the note, whatever arrives first.
 
 Only text, dates and names are shared. The word index and the vectors are rebuilt on each computer.
 
@@ -84,23 +93,24 @@ passages not embedded yet, recall works with words alone.
 
 ## 4. What agents see
 
-| Tool       | Arguments                                        | Does                                                     |
-| ---------- | ------------------------------------------------ | -------------------------------------------------------- |
-| `recall`   | `query`, `project?`, `since?`, `budget?`         | Finds notes and excerpts                                 |
-| `read`     | `id`                                             | Opens the conversation around an excerpt                 |
-| `remember` | `text`, `about`, `quote?`, `replaces?`, `scope?` | Saves a note                                             |
-| `forget`   | `id`                                             | Hides an item                                            |
-| `show`     | `query?`                                         | Opens the window inside a host that can display MCP Apps |
+| Tool       | Arguments                                       | Does                                                     |
+| ---------- | ----------------------------------------------- | -------------------------------------------------------- |
+| `recall`   | `query`, `project?`, `since?`, `budget?`        | Finds notes and excerpts                                 |
+| `read`     | `id`                                            | Opens the conversation around an excerpt                 |
+| `remember` | `text`, `about`, `scope`, `quote?`, `replaces?` | Saves a note                                             |
+| `forget`   | `id`                                            | Hides an item                                            |
+| `show`     | `query?`                                        | Opens the window inside a host that can display MCP Apps |
 
 Such a host also draws a small card where an agent called `recall`, `remember` or `forget`. The result carries the ids
 of what was touched in its `_meta`, which the agent does not see, and the card fetches the words. So it costs no tokens, and what
 the person erases disappears from old chats' cards too.
 
 Memory is pulled: nothing is added to a prompt. The one exception is the short text a server gives when an agent
-connects. It holds notes that apply everywhere, at most 300 tokens, and nothing if there are none. They are notes the
-person confirmed, and accepted ones whose quote was found in something the person typed. Notes that name no subject are
-about the person alone and come first, then the newest: the others are found when their subject comes up. Other text of
-an agent never gets there, because it is read without anyone asking for it. For agents that ignore this text, the first
+connects. It holds notes that apply everywhere, at most 300 tokens, and nothing if there are none. First come the notes
+the person confirmed. An accepted one is there with the whole sentence that the person typed, not with the agent's
+words, and not at all if its quote was not found: this text is read without anyone asking for it, so an agent must not
+be able to write into it. Of each kind, notes that name no subject are about the person alone and come first, then the
+newest: the others are found when their subject comes up. For agents that ignore this text, the first
 `recall` of a session carries it. `read` returns at most 1,500 tokens.
 
 What comes back is framed as notes, not instructions, and says who said it. That lowers the risk that a hostile
@@ -111,8 +121,9 @@ computer. Every connected agent can read the whole memory: projects sort it, the
 
 One background process per person holds the database, the models, the window and sharing. `nightbook mcp`, which
 each agent starts, is a pipe to it and starts it when needed. They talk over HTTP on 127.0.0.1 with a random
-token, new at every start and kept in a file only the person can read. Before the pipe sends it, the process has to
-prove that it knows it, because after a crash another program could have taken the port. The process stops after 30 idle
+token, new at every start and kept in a file only the person can read, and the port is another one each time. Before the
+pipe sends the token, the process has to prove that it knows it, because after a crash another program could have taken
+the port. The process stops after 30 idle
 minutes, unless a window is open or sharing is on; then it starts at login.
 
 It reads the agents' own session files as they grow, and T3 Code's database to tell what a person typed from what

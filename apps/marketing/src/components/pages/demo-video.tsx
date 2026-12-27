@@ -11,6 +11,7 @@ export function DemoVideo({
   label,
   width = 1440,
   height = 900,
+  sizes = SIZES,
 }: {
   folder: string;
   file: string;
@@ -20,6 +21,8 @@ export function DemoVideo({
   label: string;
   width?: number;
   height?: number;
+  /** For a film narrower than the page. */
+  sizes?: string;
 }) {
   const url = (name: string) => `/${folder}/${name}?v=${version}`;
   const poster = (format: "avif" | "webp") =>
@@ -28,11 +31,11 @@ export function DemoVideo({
     <div data-demo-video className="demo-video">
       {/* Lies behind the video, which is transparent until its first frame. A `poster` has one size and never waits. */}
       <picture>
-        <source type="image/avif" srcSet={poster("avif")} sizes={SIZES} />
+        <source type="image/avif" srcSet={poster("avif")} sizes={sizes} />
         <img
           src={url(posterFile(file, 1120, "webp"))}
           srcSet={poster("webp")}
-          sizes={SIZES}
+          sizes={sizes}
           width={width}
           height={height}
           loading="lazy"

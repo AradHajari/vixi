@@ -6,42 +6,37 @@ import { withPageI18n } from "../../ui/i18n/page";
 import { PillLink, Reveal, Section } from "../marketing";
 import { DemoVideo } from "./demo-video";
 import { CodeBlock, FeatureEnd, HairlineList, InstallSteps } from "./feature";
-import { PageHero, StepList } from "./parts";
-import { Code, Dim, type Film, Films, HardPart, number, Part, Text, Threats } from "./tool-page";
+import { PageHero } from "./parts";
+import { Code, Dim, HardPart, number, Part, Text } from "./tool-page";
 
-const { compare, cost, limits, search, sharing, study } = bench;
+const { compare, cost, limits, search, study } = bench;
 const source = (path: string) => `${repo}/blob/main/${path}`;
 
 const RAW = repo.replace("https://github.com", "https://raw.githubusercontent.com");
 const UNIX = `curl -fsSL ${RAW}/main/install.sh | sh`;
 const WINDOWS = `irm ${RAW}/main/install.ps1 | iex`;
 
-const STAGED =
-  "The words are the agents' own. The coffee shop is made up, and the waiting is cut out.";
 const FILMS = [
   {
     file: "tell-one-ask-another",
-    label: "Claude Code is told something, and Codex knows it",
+    label: "Claude Code is told never to release on a Friday, and Codex knows it",
     heading: "Tell one, ask another",
-    body: "Claude Code is told something. Codex, in a session of its own, knows it.",
-    note: STAGED,
+    body: "",
   },
   {
     file: "setup",
     label: "One line installs Nightbook, and the past sessions are already in it",
     heading: "It starts with your past",
-    body: "One line installs it. Then it reads the logs that your agents already keep on your disk, so the first question can be about last month.",
-    note: "The coffee shop and its sessions are made up, and the waiting is cut out.",
+    body: "It reads the logs your agents already keep on your disk, so the first question can be about last month.",
   },
   {
     file: "a-fact-changes",
     label: "A new fact takes the place of the old one",
     heading: "It knows what is true now",
-    body: "Delivery moves from Tuesday to Thursday. The new note takes the place of the old one, and an agent can still say what it was before.",
-    note: STAGED,
+    body: "Delivery moves from Tuesday to Thursday. Agents get the new day, and can still say what it was before.",
   },
-] as const satisfies ReadonlyArray<Omit<Film, "version">>;
-const films = FILMS.flatMap((film): Film[] => {
+] as const;
+const films = FILMS.flatMap((film) => {
   const version = given(bench.films[film.file], `the film ${film.file}`);
   return version ? [{ ...film, version }] : [];
 });
@@ -110,11 +105,40 @@ function Hero() {
             label={opening.label}
           />
           <p className="feature-note mx-auto mt-6 max-w-[620px] text-center text-[16px] leading-relaxed text-muted">
-            {opening.body} {opening.note}
+            Works with Claude Code, Codex, Gemini CLI, Antigravity, OpenCode, Pi, Cursor and every
+            other MCP client. The agents in the film and their words are real, the coffee shop is
+            made up.
           </p>
         </div>
       )}
     </>
+  );
+}
+
+function MoreFilms() {
+  return (
+    <Section id="films" aria-labelledby="films-title">
+      <h2 id="films-title" className="sr-only">
+        More films
+      </h2>
+      <div className="nb-films">
+        {otherFilms.map((film) => (
+          <figure key={film.file}>
+            <DemoVideo
+              folder="nightbook"
+              file={film.file}
+              version={film.version}
+              label={film.label}
+              sizes="(min-width: 1248px) 580px, (min-width: 900px) 46vw, calc(100vw - 32px)"
+            />
+            <figcaption>
+              <h3>{film.heading}</h3>
+              <p>{film.body}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </Section>
   );
 }
 
@@ -154,7 +178,7 @@ function Kept() {
     <Part
       id="kept"
       title="It keeps what was said"
-      lead="What you typed and what the agent answered, word for word. Reasoning, tool calls and their output stay in the agent's own log."
+      lead="What you typed and what the agent answered, word for word. No language model sums it up, so storing uses no tokens and nothing is made up."
     >
       <Reveal className="nb-log">
         <table>
@@ -170,37 +194,16 @@ function Kept() {
           </tbody>
         </table>
       </Reveal>
-      <Facts
-        facts={[
-          [
-            <Num key="share" of={study.conversationShare} name="study.conversationShare">
-              {(n) => `${n}%`}
-            </Num>,
-            "of a log is conversation",
-          ],
-          [
-            <Num key="only" of={study.onlyConversation} name="study.onlyConversation">
-              {(n) => `${n}%`}
-            </Num>,
-            "of questions answered from the conversation alone",
-          ],
-          [
-            <Num key="all" of={study.everything} name="study.everything">
-              {(n) => `${n}%`}
-            </Num>,
-            "answered from the whole log, in as many tokens",
-          ],
-        ]}
-      />
       <Text className="mt-12">
         <p>
-          <strong>No language model runs when something is stored.</strong> So storing uses no
-          tokens, and there is no summary that can leave out what you need later.
+          <strong>Is that enough?</strong> From what was said alone,{" "}
+          <Num of={study.onlyConversation} name="study.onlyConversation" /> of 100 questions could
+          be answered. From the whole log, in as many tokens, it was{" "}
+          <Num of={study.everything} name="study.everything" />.
         </p>
         <p>
-          <strong>Notes are the exception.</strong> An agent can save one sentence that will matter
-          later, with the words of yours that it comes from. The note says “unconfirmed” until you
-          approve it.
+          <strong>Agents can also save a note:</strong> one sentence that will matter later. It says
+          “unconfirmed” until you approve it, unless you turn on automatic approval.
         </p>
       </Text>
     </Part>
@@ -216,7 +219,7 @@ const STEPS = [
   },
   {
     name: "Meaning",
-    does: `A small model turns each passage of about ${limits.passageCharacters} characters into ${limits.dimensions} numbers. Passages that mean the same as the question come close to it, also in other words.`,
+    does: `A small model turns each passage of about ${limits.passageCharacters} characters into ${limits.dimensions} numbers. What means the same as the question comes close to it, also in other words.`,
     value: measured("meaning"),
   },
   {
@@ -233,7 +236,7 @@ function Finding() {
       id="finding"
       tone="mist"
       title="How an answer is found"
-      lead={`An answer has room for ${number(limits.answerTokens)} tokens. What counts is whether the right message is in it. Each step brings it in more often.`}
+      lead={`Three steps, all on your own computer. At the end, the right message is in the answer for ${measured("reranker")} of 100 questions, and the answer is at most ${number(limits.answerTokens)} tokens long.`}
     >
       <Reveal as="ol" className="nb-steps">
         {STEPS.map((step) => (
@@ -252,37 +255,11 @@ function Finding() {
         ))}
       </Reveal>
       <Small>
-        How often the right message is in the answer, after each step. {search.questions} public
-        questions in {search.sets} sets, measured in our lab with the program's models and rules.
-        The settings were chosen on these questions. On {search.outside.questions} questions of
-        LongMemEval-S, our outside check, the right session is among the first five for{" "}
-        {search.outside.first5}%. <a href={source("bench/retrieval/RESULTS.md")}>Every table</a>
+        {search.questions} public questions, in our lab with the program's models and rules. The
+        settings were chosen on these same questions. An outside check, LongMemEval-S, has the right
+        session among the first five for {search.outside.first5}% of {search.outside.questions}{" "}
+        questions. <a href={source("bench/retrieval/RESULTS.md")}>Every table</a>
       </Small>
-
-      <HardPart
-        title="“Yes, but tag it first”"
-        href={source("docs/PAPER.md#4-what-should-small-models-read")}
-        link="What should small models read?"
-        visual={
-          <Code>
-            <Dim>What you had asked</Dim>
-            {"\nQ: Can I push the fix to main?\n\n"}
-            <Dim>The passage</Dim>
-            {"\nA: Yes, but tag it first."}
-          </Code>
-        }
-      >
-        <p>
-          An agent's answer often means nothing without the question before it. So both models read
-          the first {limits.questionCharacters} characters of what you had asked, and then the
-          passage.
-        </p>
-        <p>
-          Without them, the second model was no help: {measured("meaning")}% before it and{" "}
-          {measured("reranker alone")}% after. With them it reaches{" "}
-          <strong>{measured("reranker")}%</strong>.
-        </p>
-      </HardPart>
 
       <HardPart
         title="When there is nothing, it says so"
@@ -297,49 +274,41 @@ function Finding() {
         }
       >
         <p>
-          If no passage is close enough to the question, the answer is one line. Of 100 questions
-          about something that was never a subject, {100 - passes.foreign} end there, and all but{" "}
-          {sure.foreign} of the others come with the warning “weak matches”.
-        </p>
-        <p>
-          A known subject is harder. When the subject is there and the answer is not,{" "}
-          <strong>{passes.near} of 100 still bring back passages</strong>. They are quotes with a
-          date and a name, so the agent can see that they do not answer.
+          Of 100 questions about something that was never a subject, {100 - passes.foreign} get this
+          one line. All but {sure.foreign} of the others get passages with the warning “weak
+          matches”.
         </p>
       </HardPart>
 
-      <HardPart
-        title="When a fact changes, the old one steps back"
-        href={source("docs/DESIGN.md#1-what-is-remembered")}
-        link="What is remembered"
-        visual={
-          <Code>
-            <Dim>Notes</Dim>
-            {"\n[htse756n] Harbor Coffee's delivery day\nis "}
-            <strong>Thursday</strong>
-            {
-              ". (online-store, 2026-12-27,\nunconfirmed, before: Harbor Coffee's\ndelivery day is Tuesday.)"
-            }
-          </Code>
-        }
-      >
-        <p>
-          A new note names the one it replaces. From then on an agent gets the new one, with the old
-          one behind it. An agent cannot replace a note that you approved.
-        </p>
-        <p>
-          Two computers can replace the same note while they are apart. Then both stay, marked as a
-          conflict, until you say which is right.
-        </p>
-      </HardPart>
+      <h3 className="nb-cost">What it costs</h3>
+      <Facts
+        facts={[
+          [
+            <Num key="session" of={cost.sessionTokens} name="cost.sessionTokens">
+              {(n) => `~${number(n)}`}
+            </Num>,
+            `tokens in every session, and at most ${limits.standingTokens} more for notes that hold everywhere`,
+          ],
+          [
+            <Num key="answer" of={cost.answerTokens} name="cost.answerTokens" />,
+            "tokens for a typical answer, only when an agent asks",
+          ],
+          [
+            <Num key="time" of={cost.questionMs} name="cost.questionMs">
+              {(n) => `${number(n)} ms`}
+            </Num>,
+            "for a question, on your own processor",
+          ],
+        ]}
+      />
     </Part>
   );
 }
 
 const PLACE = [
-  ["7c1e…/head", "2 KB", "09:14"],
+  ["7c1e…/head", "4 KB", "09:14"],
   ["7c1e…/b04f…", "61 KB", "09:14"],
-  ["e93a…/head", "2 KB", "08:52"],
+  ["e93a…/head", "4 KB", "08:52"],
   ["e93a…/1d7a…", "214 KB", "Monday"],
   ["roster/2", "3 KB", "Monday"],
 ] as const;
@@ -352,24 +321,7 @@ const Computer = ({ name, does }: { name: string; does: string }) => (
   </div>
 );
 
-const SHARING_RULES = [
-  {
-    title: "Nobody writes your files",
-    body: "Each computer writes only what it recorded itself, and reads the rest. So two computers can never overwrite each other.",
-  },
-  {
-    title: "Three numbers let a computer in",
-    body: "Both screens show the same three numbers, and you say so on both. If somebody in between had swapped a key, they would differ.",
-  },
-  {
-    title: "24 words bring it back",
-    body: "Write the recovery key down once. If all your computers are gone, a new one can read everything with it.",
-  },
-];
-
 function Sharing() {
-  const { github } = sharing;
-  const seconds = (n: number) => `${n.toFixed(1)} s`;
   return (
     <Part
       id="sharing"
@@ -377,7 +329,7 @@ function Sharing() {
       lead="A private GitHub repository, a cloud folder, S3, or Tailscale straight from one to the other. Use several, and each covers for the others."
     >
       <Reveal className="nb-share">
-        <Computer name="Your laptop" does="Encrypts it to the keys of your computers" />
+        <Computer name="Your laptop" does="Encrypts it before it leaves" />
         <div className="nb-place">
           <h3>What GitHub sees</h3>
           <table>
@@ -400,64 +352,17 @@ function Sharing() {
           </table>
           <span>Sizes, times, and that there are two computers</span>
         </div>
-        <Computer name="Your desktop" does="Opens it with a key that never leaves it" />
+        <Computer name="Your desktop" does="Only your computers can open it" />
       </Reveal>
-      <StepList steps={SHARING_RULES} className="mt-16 lg:!grid-cols-3" />
-      <Facts
-        facts={[
-          [
-            `${sharing.sealedMb} MB`,
-            `on GitHub for ${number(sharing.messages)} messages, ${sharing.textMb} MB of text`,
-          ],
-          [seconds(github.send), "to send a new note"],
-          [seconds(github.receive), "to fetch it on the other computer"],
-          [seconds(github.join), "until a new computer has everything"],
-        ]}
-      />
+      <Text className="mt-12">
+        <p>
+          <strong>Three numbers let a computer in.</strong> Both screens show the same three, and
+          you say so on both. If somebody in between had swapped a key, they would differ.
+        </p>
+      </Text>
       <Small>
-        The files above are an example. The times are from made-up messages in a private GitHub
-        repository, with both computers played by one busy Mac.{" "}
-        <a href={source("bench/sharing/RESULTS.md")}>The measurements</a> and{" "}
-        <a href={source("docs/SHARING.md")}>the protocol</a>
+        The files above are an example. <a href={source("docs/SHARING.md")}>The protocol</a>
       </Small>
-    </Part>
-  );
-}
-
-function Cost() {
-  return (
-    <Part
-      id="cost"
-      tone="mist"
-      title="What it costs"
-      lead="Agents ask when they need something. Nothing is added to your prompts, except notes you approved that hold everywhere."
-    >
-      <Facts
-        facts={[
-          [
-            <Num key="session" of={cost.sessionTokens} name="cost.sessionTokens">
-              {(n) => `~${number(n)}`}
-            </Num>,
-            `tokens in every session for the tools, and at most ${limits.standingTokens} for those notes`,
-          ],
-          [
-            <Num key="answer" of={cost.answerTokens} name="cost.answerTokens" />,
-            `tokens in a typical answer, and at most ${number(limits.answerTokens)} unless the agent asks for more`,
-          ],
-          [
-            <Num key="time" of={cost.questionMs} name="cost.questionMs">
-              {(n) => `${number(n)} ms`}
-            </Num>,
-            "for a question, on your own processor",
-          ],
-          [
-            <Num key="disk" of={cost.sessionKb} name="cost.sessionKb">
-              {(n) => `${number(n)} KB`}
-            </Num>,
-            "on your disk for a session",
-          ],
-        ]}
-      />
     </Part>
   );
 }
@@ -515,10 +420,9 @@ function Benchmark() {
         </p>
       )}
       <Small>
-        We made this comparison, and Nightbook's search was tuned on these question sets. The other
-        tools ran with their default settings. Some return pointers for the agent to open, which
-        this table does not count. <a href={source("bench/compare/README.md")}>All tables</a>, with
-        versions, intervals and how each tool was set up.
+        We made this comparison, and Nightbook's search was tuned on these question sets. The others
+        ran with their default settings. Some answer with pointers for the agent to open, which this
+        table does not count. <a href={source("bench/compare/README.md")}>All tables</a>
       </Small>
     </Part>
   );
@@ -531,42 +435,20 @@ const LIMITS = [
   ],
   [
     "Know that an answer was never given",
-    "A question about a known subject can bring back passages that do not answer it.",
+    `If the subject is known and the answer is not, ${search.gate.passes.near} of 100 questions still bring back passages. They are quotes with a date and a name, so the agent can see that they do not answer.`,
+  ],
+  ["Keep projects apart", "Every agent you connect can search the whole memory."],
+  [
+    "Catch every password",
+    "Known kinds of keys, tokens and passwords are replaced before anything is stored. One that looks like any other word is not found, but you can erase it.",
   ],
   [
-    "Keep projects apart",
-    "Every agent you connect can search the whole memory. Projects sort it, they do not wall it off.",
-  ],
-  [
-    "Understand a session at once",
-    `A new session is found by its words right away and by its meaning about a minute later. The first time takes longer: two models of ${limits.modelsMb} MB have to be downloaded, and all your sessions read.`,
+    "Make old text safe",
+    "A session can hold a hostile sentence that an agent once read. Results are marked as records of what was said, which lowers the risk and does not remove it. Use an agent that asks before it acts.",
   ],
   [
     "Promise better work",
     "We measured whether the right words come back. Whether the next task goes better, we have not measured.",
-  ],
-] as const;
-
-const THREATS = [
-  [
-    "An old session holds a hostile sentence",
-    "Results are marked as records of what was said, with who said it. That lowers the risk and does not remove it. Use an agent that asks before it acts.",
-  ],
-  [
-    "An agent saves something wrong",
-    "The note says “unconfirmed” until you approve it. An agent cannot hide or replace one that you approved.",
-  ],
-  [
-    "You type a key into a chat",
-    "Known kinds of keys and tokens are replaced before anything is stored. A password that looks like any other word is not found, but you can erase it.",
-  ],
-  [
-    "The shared place changes a file, or shows an old one",
-    "Every list of files is signed and counts up, so both are refused. News can be held back, and the window shows when each computer last wrote.",
-  ],
-  [
-    "A website calls the program on your computer",
-    "It listens on 127.0.0.1 only, refuses requests from other sites, and wants a token from a file that only you can read.",
   ],
 ] as const;
 
@@ -583,7 +465,7 @@ function Install() {
             },
             {
               id: "restart",
-              text: "Restart those agents, and ask one: “What did we work on last week?”",
+              text: `Restart those agents, and ask one: “What did we work on last week?” For the first minutes it searches by words only, while two small models (${limits.modelsMb} MB) are downloaded and your sessions are read.`,
             },
             {
               id: "second",
@@ -593,10 +475,9 @@ function Install() {
           ]}
         />
         <Small>
-          It reads the past sessions of Claude Code, Codex, Antigravity, Pi, OpenCode and Gemini
-          CLI. Cursor can search and save, but its past is not read. Any other MCP client runs{" "}
-          <code>nightbook mcp</code>. <code>nightbook uninstall</code> takes it out and leaves your
-          memory in <code>~/.nightbook</code>. MIT-licensed.
+          Cursor can search and save, but its past sessions are not read.{" "}
+          <code>nightbook uninstall</code> takes it out and leaves your memory in{" "}
+          <code>~/.nightbook</code>. MIT-licensed.
         </Small>
       </div>
     </Part>
@@ -607,45 +488,25 @@ function MemoryPageBody() {
   return (
     <>
       <Hero />
-      {otherFilms.length > 0 && (
-        <Section id="films" aria-labelledby="films-title">
-          <h2 id="films-title" className="sr-only">
-            More films
-          </h2>
-          <Films folder="nightbook" films={otherFilms} />
-        </Section>
-      )}
+      {otherFilms.length > 0 && <MoreFilms />}
       <Part
         id="map"
         tone="mist"
         title="You can see all of it"
-        lead="The window has a map of your projects and notes, a search, and every conversation behind them. This is that map, with the memory of somebody who does not exist."
+        lead="Your projects and notes are on a map, with every conversation behind them. This is the real one, with a made-up memory."
       >
         <SkyMap />
       </Part>
       <Kept />
       <Finding />
       <Sharing />
-      <Cost />
       <Benchmark />
-      <Part id="limits" tone="mist" title="What it cannot do">
+      <Part id="limits" tone="mist" title="What it does not do">
         <div className="mt-12 [&>dl]:!mx-0 [&>dl]:!max-w-none">
           <HairlineList rows={LIMITS} />
         </div>
-      </Part>
-      <Part id="security" tone="ink" title="It holds everything you said">
-        <Text className="mt-8">
-          <p>
-            It stays on your computer until you share it, and then it leaves encrypted. This is what
-            can still go wrong, and what we do about it.
-          </p>
-        </Text>
-        <div className="mt-12">
-          <Threats threats={THREATS} />
-        </div>
         <Small>
-          A program that runs as you can read the memory: it is not encrypted on your own disk.
-          Erased text can stay for a while in backups and in what a git host keeps, encrypted.{" "}
+          On your own disk the memory is not encrypted, so a program that runs as you can read it.{" "}
           <a href={source("SECURITY.md")}>The security page</a>
         </Small>
       </Part>

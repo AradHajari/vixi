@@ -22,8 +22,8 @@ Include the steps to reproduce it, your system and `nightbook --version`. You wi
   remove it. Use an agent that asks before it acts.
 - **Agents can save wrong notes.** A note says "unconfirmed" until you confirm it, and a confirmed note is only ever
   replaced by one you confirm. Automatic approval gives part of this up: a note you did not stop in time no longer says
-  "unconfirmed". It is off until you turn it on. Agents can still correct such a note, and every new session starts with
-  it only if its quote was found in something you typed.
+  "unconfirmed". It is off until you turn it on. Agents can still correct such a note, and of such a note every new
+  session starts only with the sentence you typed yourself, never with the agent's.
 - **A program running as you can read the database.** It is not encrypted on your own disk: the program that opens it
   would need the key at the same place. Turn on your system's disk encryption (FileVault, BitLocker, LUKS).
 - **Secrets can slip through.** Known kinds of keys, tokens and passwords are replaced before anything is stored, and
@@ -37,7 +37,8 @@ Include the steps to reproduce it, your system and `nightbook --version`. You wi
 - **The background process listens on 127.0.0.1 only.** Every request needs a token from a file only you can read, and
   requests from other websites are refused by their `Host` and `Origin`.
 - **`nightbook open` opens the window with a ticket** that works once, within a minute, so the token is never in an
-  address or in the browser's history.
+  address or in the browser's history. Other people on the same computer cannot see the ticket, or cannot use it.
+- **The address is another one each time** the process starts, so nobody can wait for you at an old one.
 - **Agents get five tools**: search, read, save a note, hide an item and show the window. They cannot erase, confirm, share, or change
   settings, and hiding can be undone.
 
