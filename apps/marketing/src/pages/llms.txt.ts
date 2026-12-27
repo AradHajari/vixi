@@ -28,7 +28,7 @@ The only official websites are https://tavix.dev and the web app at ${WEB_APP_UR
 - [Source code](${GITHUB_REPOSITORY_URL}): the repository, under MIT + NO CLAUDE (MITNC-1.0); the parts from T3 Code are under MIT
 - [Vixi Memory](${absoluteUrl("/memory")}): the open-source memory shared by all your coding agents; source at ${VIXI_MEMORY_REPOSITORY_URL}
 - [Vixi for Chrome](${absoluteUrl("/chrome")}): the open-source extension and MCP server that let agents use a signed-in Chrome; source at ${VIXI_CHROME_REPOSITORY_URL}
-- [Vixi Computer Use](${absoluteUrl("/computer")}): the open-source MCP server for controlling desktop apps in the background; source at ${VIXI_COMPUTER_REPOSITORY_URL}
+- [Vixi Computer Use](${absoluteUrl("/computer")}): the open-source MCP server for controlling desktop apps in the background on macOS 14+, Windows 10/11 and Linux (X11 and Wayland/XWayland); source at ${VIXI_COMPUTER_REPOSITORY_URL}
 - [Support](${absoluteUrl("/support")}): how to get help and report a bug
 
 ## Policies

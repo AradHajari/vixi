@@ -8,7 +8,7 @@ mode: wide
 
 <header class="tool-hero">
 
-Let coding agents work in **the apps on your Mac**, in windows you are not using, while you keep typing in yours.
+Let coding agents work in **desktop apps on macOS, Windows and Linux**, in windows you are not using, while you keep typing in yours.
 
 <p class="tool-actions"><a href="https://github.com/AradHajari/vixi-computer">Read the code</a><a href="#quick-start">Install it</a><a href="https://tavix.dev/computer">Watch the demos</a></p>
 
@@ -156,8 +156,13 @@ Blender says nothing about its windows to macOS, so all 671 steps go by pictures
 
 ## Quick start
 
-You need macOS 14 or newer, Node.js 22 or newer, and Apple's command line tools (`xcode-select --install`). On Linux and
-Windows it runs without the overlay and the pen, and is not tested as thoroughly.
+You need Node.js 22 or newer and one of these desktop setups.
+
+- **macOS 14 or newer:** Apple command line tools (`xcode-select --install`).
+- **Windows 10 or 11:** Rust with `cargo` to build the native helper and overlay.
+- **Linux (X11 or Wayland/XWayland):** System Python 3 with GTK3/Cairo and AT-SPI bindings. On Ubuntu or Debian, install
+  `python3-gi`, `python3-gi-cairo`, `gir1.2-gtk-3.0`, `gir1.2-atspi-2.0` and `libxss1`. On Wayland, general window control
+  through cua-driver covers XWayland windows. Full-screen capture is disabled.
 
 ```sh
 git clone https://github.com/AradHajari/vixi-computer.git
@@ -166,9 +171,9 @@ npm ci
 npm run build:all
 ```
 
-1. **Give it its permissions, once.** `setup` downloads the pinned cua-driver, builds **Vixi Computer Use.app** in
-   `~/.vixi-computer`, and lets macOS ask for Accessibility and Screen Recording. After that no system prompt interrupts your
-   work.
+1. **Finish platform setup.** `setup` downloads the pinned cua-driver into `~/.vixi-computer`. On macOS it also builds
+   **Vixi Computer Use.app** and asks for Accessibility and Screen Recording. On Windows and Linux, `build:all` bundles the
+   native helper, overlay and app bridges into `dist/`.
 
    ```sh
    node dist/cli.mjs setup
@@ -184,13 +189,12 @@ npm run build:all
    codex mcp add vixi-computer -- node /absolute/path/to/vixi-computer/dist/cli.mjs mcp
    ```
 
-   Other clients take the same command and arguments in their own format.
+   Run `node dist/cli.mjs install` to get commands and MCP JSON with the absolute paths for your platform.
 
 3. **Try it.** _"Open Calculator in the background and work out 128 × 64."_
 
-**Update:** `git pull && npm ci && npm run build:all`. The running server is replaced the next time an agent connects.
-**Remove:** `node dist/cli.mjs stop`, then delete the server entry in your client, `~/.vixi-computer`, and Vixi Computer Use in
-System Settings → Privacy & Security.
+**Update when agents are idle:** `git pull && npm ci && npm run build:all && node dist/cli.mjs setup`. Reconnect your MCP client afterwards.
+**Remove:** `node dist/cli.mjs stop`, then delete the server entry in your client, `~/.vixi-computer`, and, on macOS, remove Vixi Computer Use from **System Settings → Privacy & Security**.
 
 </section>
 
@@ -251,13 +255,19 @@ Every tool has a strict JSON schema and MCP annotations, so clients can tell rea
 ## How it works
 
 ```
- agent ──stdio──▶ cli.mjs ──socket──▶ daemon ─┬─▶ Vixi Computer Use.app ──▶ the agent's window
-        MCP       one per             one per  │   cua-driver: reads, clicks; pen and keys
+ agent ──stdio──▶ cli.mjs ──socket──▶ daemon ─┬─▶ desktop helper, driver and app bridges ──▶ the agent's window
+        MCP       one per             one per  │
                   session             user     └─▶ overlay: outline, cursor, bar
 ```
 
 The agent names a control by its ref. The overlay glides the cursor to it and says how long that takes, and the step is
-delivered to that one window as the cursor lands.
+delivered to that one window as the cursor lands. On all three platforms, the overlay shows a glowing red border, an animated
+labelled cursor and a Take over / Stop bar that leaves your current app active.
+
+Windows and Linux keep foreground input disabled by default. The optional Krita and LibreOffice Calc bridges let agents
+paint and edit spreadsheets in the background without moving your mouse or taking focus. See the bridge setup below.
+
+- [Set up Krita and LibreOffice Calc](https://github.com/AradHajari/vixi-computer#windows--linux)
 
 - **[Architecture](./vixi-computer-architecture.md)**: the design and its reasons. One call from start to end, how cursor and action stay
   together, why your focus stays put.
@@ -276,7 +286,8 @@ delivered to that one window as the cursor lands.
 | ----------------------------- | ------------------ | -------------------------------------------------------------------------------------------- |
 | `VIXI_COMPUTER_APPROVAL_MODE` | `auto`             | `ask` makes every app ask before its first use. In `auto` only protected apps and actions do |
 | `VIXI_COMPUTER_HOME`          | `~/.vixi-computer` | Sockets, approvals, log, driver and app (mode `0700`)                                        |
-| `VIXI_SIGN_IDENTITY`          | ad-hoc             | A code-signing identity for the app, so that permissions survive updates                     |
+| `VIXI_SIGN_IDENTITY`          | ad-hoc             | A macOS code-signing identity for the app, so that permissions survive updates               |
+| `VIXI_ALLOW_FOREGROUND`       | off                | Set to `1` to allow foreground input escalation on Windows                                   |
 | `VIXI_CUA_DRIVER`             | the pinned release | Another cua-driver binary                                                                    |
 
 `node dist/cli.mjs status` shows what works and what is missing; `grants`, `revoke <app..>` and `stop` do what they say.
@@ -301,7 +312,7 @@ delivered to that one window as the cursor lands.
 ```sh
 npm run typecheck && npm run format:check
 npm test                   # unit tests
-npm run build:all          # dist/: server, overlay and app launcher
+npm run build:all          # dist/: server and platform-specific native components
 npm run test:e2e           # macOS: the built server in real apps
 npm run bench              # the comparison, in macOS virtual machines
 npm run bench:schema       # tokens the tool list costs, next to other servers

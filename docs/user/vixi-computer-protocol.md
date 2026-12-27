@@ -21,7 +21,7 @@ JSON-RPC 2.0 on stdin and stdout, MCP `2025-11-25` and older versions.
 
 ## Daemon (`vixi-computer serve`)
 
-`~/.vixi-computer/daemon.sock`, mode `0600` in a `0700` directory (`\\.\pipe\vixi-computer` on Windows). A line may be up to
+`~/.vixi-computer/daemon.sock`, mode `0600` in a `0700` directory (`\\.\pipe\vixi-computer-<encoded-user>` on Windows). A line may be up to
 4 MiB. A client may have several requests open.
 
 Requests are `{ id, method, params? }`. Answers are `{ id, ok: true, result }` or `{ id, ok: false, error }`.
@@ -68,6 +68,8 @@ the pictures; anything else starts with a line of JSON that has the status.
 | `invalid`           | wrong arguments                                                 |
 | `stale_observation` | a ref or pixel is from before the window changed: read it again |
 | `lease_busy`        | another agent is using the window                               |
+| `mac_locked`        | the macOS session is locked or unreadable                       |
+| `desktop_locked`    | the Windows or Linux session is locked or unreadable            |
 | `user_active`       | the step needs the front window and you were typing             |
 | `user_stopped`      | you pressed Stop on the window                                  |
 | `user_took_over`    | you pressed Take over on the window                             |
@@ -77,7 +79,8 @@ the pictures; anything else starts with a line of JSON that has the status.
 
 ## Overlay
 
-`vixi-overlay` reads commands on stdin and writes events to stdout. It exits when stdin ends. Coordinates are points from the
+The daemon uses the same stdio protocol with the AppKit/Swift `vixi-overlay` on macOS, the Direct2D/DirectWrite
+`vixi-overlay.exe` on Windows and the GTK3/Cairo `vixi_linux_overlay.py` on Linux. The overlay reads commands on stdin and writes events to stdout. It exits when stdin ends. Coordinates are points from the
 window's top-left corner.
 
 | Command                                      | Effect                                                                                      |
@@ -99,7 +102,13 @@ the length of a drag. `live` follows a moving pen without a glide.
 | `{ event: "button", windowId, action }` | `takeover`, `stop`, `handback`, `dismiss` or `handoff_continue`                 |
 | `{ event: "window_closed", windowId }`  | the window is gone                                                              |
 
-## The native app
+## Native desktop helpers
+
+The Windows Rust helper (`vixi-helper.exe`) and persistent Linux Python helper (`vixi_linux_helper.py`) report lock state,
+focused controls, password and privacy information, and Z-order occlusion to the daemon. The daemon returns `desktop_locked`
+when the Windows or Linux desktop is locked or its state is unreadable. On macOS the equivalent error is `mac_locked`.
+
+### macOS native app
 
 `~/.vixi-computer/app.sock`, mode `0600`, served by `Vixi Computer Use.app` to processes of the same user. One request per
 connection. `windowId` is the window server's number of a window, and coordinates are points from its top-left corner.

@@ -15,18 +15,15 @@ that make that true, and explains the decisions that are hard to see in the code
 
 ```
  MCP client A ──stdio──▶ cli.mjs mcp ─┐
- MCP client B ──stdio──▶ cli.mjs mcp ─┤ one line of JSON per message, over ~/.vixi-computer/daemon.sock (0600)
+ MCP client B ──stdio──▶ cli.mjs mcp ─┤ one line of JSON per message over a local socket or named pipe
                                       ▼
                             cli.mjs serve (one per user)
                             who may do what, who holds which window, what to show
-                              │                    │                      │
-                              │ stdin/stdout       │ driver.sock          │ app.sock
-                              ▼                    ▼                      ▼
-                       vixi-overlay         ┌───── Vixi Computer Use.app ──────┐
-                       outline, cursor,     │  cua-driver          Vixi's own  │
-                       bar; no permissions  │  reads, clicks,      pen, focus, │
-                                            │  keys, captures      your front  │
-                                            └──────────────────────────────────┘
+                              │                    │                    │
+                              ▼                    ▼                    ▼
+                       Native overlay       Desktop helper       cua-driver / app bridges
+                       border, cursor,      lock, privacy,       reads, actions and
+                       Take over / Stop     Z-order checks       app-specific editing
 ```
 
 - **`cli.mjs mcp`** is what your MCP client starts, once per session. It checks arguments, asks you for approvals, and passes
@@ -39,9 +36,15 @@ that make that true, and explains the decisions that are hard to see in the code
   ([`native/app`](https://github.com/AradHajari/vixi-computer/blob/main/native/app)). The driver reads and operates apps that say what is in their windows. Vixi's part does what
   the driver can't: it draws, works in windows whose app says nothing, knows which window has the keyboard and moves it
   between two windows of one app, and keeps the apps agents work in behind yours.
-- **`vixi-overlay`** ([`native/overlay`](https://github.com/AradHajari/vixi-computer/blob/main/native/overlay)) draws. It has no permissions and sends no input.
-
-On Linux and Windows the daemon talks to cua-driver directly, and there is no overlay and no pen yet.
+- **`vixi-helper.exe`** on Windows and the persistent **`vixi_linux_helper.py`** process on Linux handle desktop lock,
+  privacy and password probes, and Z-order occlusion checks. The macOS app handles those checks on macOS. Lock checks fail
+  closed when the desktop state is unreadable.
+- **Native overlays** draw the glowing red border, animated labelled cursor and non-activating Take over / Stop bar.
+  macOS uses AppKit/Swift, Windows uses Rust with Direct2D/DirectWrite in `vixi-overlay.exe`, and Linux uses GTK3/Cairo in
+  `vixi_linux_overlay.py`. The Windows binary uses `#![windows_subsystem = "windows"]` and Per-Monitor DPI V2.
+- **Optional app bridges** support background editing on Windows and Linux. Krita uses a `pykrita` plugin with a per-process 256-bit token,
+  document-bound painting and in-place saves. LibreOffice Calc uses UNO over a private pipe, binds the exact window title
+  and saves only `.ods` files in a canonicalized approved folder. Both edit live documents without pointer movement or focus changes.
 
 ## 2. One call, start to end
 
@@ -82,12 +85,16 @@ The rules are those of Vixi for Chrome, so both look and behave the same:
   and the steps follow each other at once.
 - The cursor is decoration. If the overlay is slow, missing or crashes, calls go on without it.
 
-The overlay's panels sit directly above their window in the window order, not above everything. If you put your editor over
+On macOS, the overlay's panels sit directly above their window in the window order, not above everything. If you put your editor over
 the agent's window, your editor covers the outline and the cursor too. The panels can't become key, so pressing Stop does not
 take the keyboard from the app you type in. They follow a moving window at display rate and check ten times a second otherwise.
 What moves in the cursor, its halo and the dots while it types, stops when it rests or fades.
 
 ## 4. Your keyboard, pointer and front window stay yours
+
+Windows and Linux use strict background input by default (`canForeground: false`). Vixi refuses actions that require
+taking the cursor or keyboard. Windows users can opt into foreground input with `VIXI_ALLOW_FOREGROUND=1`. The rest of this
+section describes the macOS implementation.
 
 - **Reading, clicking, typing and drawing happen in the background.** The driver uses accessibility actions where an app has
   them and otherwise posts events to one process and one window. The system pointer does not move.
@@ -127,7 +134,7 @@ What moves in the cursor, its halo and the dots while it types, stops when it re
 
 ## 5. The pen, the keys, and apps that say nothing
 
-cua-driver drags in straight lines, so a curve would be many short strokes with visible joints. A `draw` step sends the
+On macOS, cua-driver drags in straight lines, so a curve would be many short strokes with visible joints. A `draw` step sends the
 whole path to the app's pen instead: one press, a move for every 4 pixels, one release. Points in between come from a
 Catmull-Rom spline when `smooth` is on. An app that is still busy with one move gets only the last of those that came
 meanwhile, because macOS makes them one, and its circles become polygons. So the pen puts an event of another kind between

@@ -3,9 +3,11 @@ sidebar:
   label: Benchmarks
 ---
 
-# Vixi Computer Use compared with other Mac control MCP servers
+# Vixi Computer Use benchmark on macOS
 
 > From the [vixi-computer repository](https://github.com/AradHajari/vixi-computer/blob/main/docs/COMPARISON.md).
+
+This benchmark covers macOS. Vixi Computer Use also supports Windows and Linux.
 
 Measured on 2026-12-22 with the scripts in [`bench/`](https://github.com/AradHajari/vixi-computer/blob/main/bench) (results in [`bench/results/`](https://github.com/AradHajari/vixi-computer/blob/main/bench/results)). The versions of
 the others are pinned in the scripts. How to rerun it is [at the end of the method](#method).
@@ -165,5 +167,5 @@ What the list of tools takes in every request to the model, with the server's in
 - **cua-driver** also runs on Windows and Linux, attaches to browsers, records what it does and takes scripts. Use it to build
   something of your own. Vixi stands on it.
 - **Peekaboo** is also a command-line tool with an agent of its own, and reaches the Dock, the menu bar and Spaces.
-- **Vixi Computer Use** is for work in the apps on your Mac while you go on using it: several agents, one cursor for each that you
+- **Vixi Computer Use** works in desktop apps on macOS, Windows and Linux while you go on using your computer: several agents, one cursor for each that you
   can follow, and a hand-off to you for passwords and payments.

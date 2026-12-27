@@ -30,9 +30,13 @@ An agent can be wrong, or be talked into something by text it reads on the scree
   after five minutes if that never comes. `VIXI_COMPUTER_APPROVAL_MODE=ask` makes every app ask
   before its first use.
 - **No typing into password fields** ([`src/passwords.ts`](https://github.com/AradHajari/vixi-computer/blob/main/src/passwords.ts)). Right before a step types, presses a shortcut or
-  picks a menu item, Vixi asks macOS what has the keyboard. If it is a password field, the agent gets a `handoff` answer and
-  nothing is sent, however the keyboard got there: a click, a Tab, or the page itself. If the app doesn't say, or on Linux and
-  Windows, nothing is typed in a window with a password field unless the agent names another field.
+  picks a menu item, Vixi checks whether the target is a password field. If it is, the agent gets a `handoff` answer and the
+  step is blocked. The native helpers probe focus and privacy on all three platforms. Where focus cannot be confirmed,
+  Vixi requires an explicitly identified safe field before typing in a window with a password field.
+- **Locked or unreadable desktops are blocked.** The native helpers check lock state on all three platforms. The daemon
+  returns `mac_locked` on macOS and `desktop_locked` on Windows or Linux if the desktop is locked or its state is unreadable.
+- **Foreground input on Windows and Linux is off by default.** With `canForeground: false`, an action that would take your
+  cursor or keyboard is refused. Windows users can opt into foreground input with `VIXI_ALLOW_FOREGROUND=1`.
 - **A step can't leave the windows that were checked.** One call may work in several windows. Each of them, and each dialog
   that opens on the way, passes the same checks as the first. The agent chooses among 12 step tools with a fixed list of
   arguments each ([`src/tools.ts`](https://github.com/AradHajari/vixi-computer/blob/main/src/tools.ts)). Anything else, such as another process, the front, or a file to write to,
@@ -74,12 +78,19 @@ An agent can be wrong, or be talked into something by text it reads on the scree
 - The app that gets the permissions is built on your Mac from that release and this repository's source.
 - There are no npm dependencies at run time.
 
+## App bridges
+
+- **Krita** uses a `pykrita` plugin that listens on loopback and requires a per-process 256-bit token. Each operation is
+  bound to the approved window's document, and the bridge can only save that document in place.
+- **LibreOffice Calc** uses UNO over a private pipe and requires an exact window-title match. The bridge can only save
+  `.ods` files inside a canonicalized approved folder (`VIXI_CALC_SAVE_DIR`, default `~/Desktop`).
+
 ## What it can't protect
 
 - **The agent acts as you** in the apps you allow. What you can do there, it can do. Marking screen text as untrusted helps a
   model to ignore instructions in it, and guarantees nothing. For anything that can't be undone, keep your MCP client's own
   confirmations on.
-- **A menu that opens can take a key.** When an agent opens a menu in a window behind yours, macOS may give your keyboard to that
+- **On macOS, a menu that opens can take a key.** When an agent opens a menu in a window behind yours, macOS may give your keyboard to that
   menu. Vixi notices within about 10 ms and sends your keys on to your app
   ([ARCHITECTURE.md](./vixi-computer-architecture.md#4-your-keyboard-pointer-and-front-window-stay-yours)). One pressed in between goes to the
   menu, and so may what you type into a password field, as macOS shows nobody those keys. Like the ones Vixi holds back while it

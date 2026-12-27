@@ -52,7 +52,7 @@
       },
       "computer": {
         "name": "Vixi Computer Use",
-        "line": "Your agent, in your desktop apps."
+        "line": "Your agent in desktop apps on macOS, Windows and Linux."
       }
     }
   },
@@ -368,7 +368,10 @@
       },
       "memory": { "title": "Memory", "line": "Tell one agent once, and they all know." },
       "chrome": { "title": "Your Chrome", "line": "Work in the sites where you are signed in." },
-      "computer": { "title": "Your computer", "line": "Use desktop apps in the background." }
+      "computer": {
+        "title": "Your computer",
+        "line": "Use macOS, Windows and Linux apps in the background."
+      }
     },
     "coding": {
       "eyebrow": "Coding",
