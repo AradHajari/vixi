@@ -155,6 +155,47 @@ const demos: Film[] = [
   },
 ];
 
+const live: Film = {
+  file: "live",
+  version: "1.5.0",
+  width: 1920,
+  height: 1080,
+  label: "The live preview in T3 Code, with work done by Claude Sonnet 5.6",
+  heading: "Not a replay. The same tab.",
+  body: "The agent compares three bakeries, orders a cake and stops at the payment. The user pays in the real tab, presses Continue, and the agent goes on.",
+  note: "Real work by Claude Sonnet 5.6 in T3 Code, with some scenes at up to 1.3× speed. The bakeries were made for this demo.",
+  facts: [
+    ["41 ms", "from the tab to the chat, median on one Mac"],
+    ["1 card", "for all tabs of a reply"],
+    ["0", "pictures while you have the tab"],
+  ],
+};
+
+const setup: Film = {
+  file: "setup",
+  version: "1.5.0",
+  width: 1920,
+  height: 1080,
+  label: "Setting up Vixi for Chrome in T3 Code",
+  heading: "Set up once, in four steps",
+  body: "Load the extension, add the server, say “Connect my browser”, and press Connect. After that the browser connects by itself. The film shows T3 Code and starts with the extension built, which is step 1 below.",
+};
+
+const liveRules = [
+  [
+    "What you see is the tab.",
+    "The pictures are the ones Chrome draws, with Vixi's border, cursor and bar in them. While things move they are light, and once the page is still you get every pixel.",
+  ],
+  [
+    "Private is private.",
+    "Take over, or open a page Vixi may not read, and the picture is gone from the chat. It returns when you hand the tab back.",
+  ],
+  [
+    "On all your devices.",
+    "Everybody who has the chat open can watch, on two computers at once too. The pictures go the way the chat does, and Vixi stores none of them.",
+  ],
+] as const;
+
 const layers = [
   {
     name: "Your agents",
@@ -319,6 +360,32 @@ const proofs = [
   "A quick circle still comes out round.",
   "A program squatting on the port gets neither the token nor control.",
 ];
+
+function Live() {
+  return (
+    <Part
+      id="live"
+      title="Watch it live, in the chat"
+      lead="In T3 Code and Vixi, the chat shows the tab your agent is in. There is nothing to turn on."
+    >
+      <div className="mt-12">
+        <Films folder="vixi-chrome" films={[live]} />
+      </div>
+      <ul className="mt-14 grid gap-4 sm:gap-5 lg:grid-cols-3">
+        {liveRules.map(([title, body], i) => (
+          <li key={title}>
+            <InfoCard title={title} body={body} index={i} />
+          </li>
+        ))}
+      </ul>
+      <p className="feature-note vc-note">
+        In both apps it works with Codex, and with Claude Code 2.1.301 or later. Not in Firefox and
+        Zen yet. <a href={source("docs/PREVIEW.md")}>How it works</a> and{" "}
+        <a href={source("SECURITY.md#the-live-preview")}>who can see it</a>.
+      </p>
+    </Part>
+  );
+}
 
 function Results() {
   return (
@@ -741,7 +808,7 @@ function Tests() {
     <Part id="tests" title="How we know it works">
       <Text className="mt-8">
         <p>
-          417 unit tests cover the logic. 49 end-to-end tests run the built extension in a real
+          541 unit tests cover the logic. 61 end-to-end tests run the built extension in a real
           Chromium, paired with the real server, on every push. They check what only a browser can
           show:
         </p>
@@ -782,7 +849,10 @@ function Install() {
       title="Install it"
       lead="You need Chrome 116 or newer (or another Chromium browser) and Node.js 22 or newer."
     >
-      <div className="mt-12 max-w-[860px]">
+      <div className="mt-12">
+        <Films folder="vixi-chrome" films={[setup]} />
+      </div>
+      <div className="mt-16 max-w-[860px]">
         <InstallSteps
           steps={[
             {
@@ -835,6 +905,7 @@ function ChromePageBody() {
         every call it makes. This page shows how Vixi keeps both low, what we measured, and the
         parts that were hard to get right.
       </FeatureHero>
+      <Live />
       <Results />
       <Demos />
       <Architecture />
