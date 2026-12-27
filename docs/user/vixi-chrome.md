@@ -331,6 +331,6 @@ npm run bench:agents       # the same, done by a real agent (needs Google's agy 
 
 ## License
 
-[MIT + NO CLAUDE (MITNC-1.0)](https://github.com/AradHajari/vixi-chrome/blob/main/LICENSE). The server bundles [ws](https://github.com/websockets/ws) (MIT); see [NOTICE](https://github.com/AradHajari/vixi-chrome/blob/main/NOTICE).
+[MIT](https://github.com/AradHajari/vixi-chrome/blob/main/LICENSE). The server bundles [ws](https://github.com/websockets/ws) (MIT); see [NOTICE](https://github.com/AradHajari/vixi-chrome/blob/main/NOTICE).
 
 </section>

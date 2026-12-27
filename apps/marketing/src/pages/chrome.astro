@@ -2,7 +2,7 @@
 import { ChromePage } from "../components/pages/chrome";
 import Layout from "../layouts/Layout.astro";
 import { breadcrumbJsonLd, toolJsonLd } from "../lib/seo";
-import { MITNC_LICENSE_URL, VIXI_CHROME_REPOSITORY_URL } from "../lib/site";
+import { VIXI_CHROME_REPOSITORY_URL } from "../lib/site";
 import "../styles/tool-page.css";
 
 const description =
@@ -13,7 +13,7 @@ const jsonLd = [
     description,
     path: "/chrome",
     repository: VIXI_CHROME_REPOSITORY_URL,
-    license: MITNC_LICENSE_URL,
+    license: "https://opensource.org/license/mit",
   }),
   breadcrumbJsonLd([
     { name: "Vixi", path: "/" },
