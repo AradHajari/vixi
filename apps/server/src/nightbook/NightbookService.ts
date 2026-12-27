@@ -26,6 +26,7 @@ import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import { resolveAttachmentPathById } from "../attachmentStore.ts";
 import * as ServerConfig from "../config.ts";
 import * as ProcessRunner from "../processRunner.ts";
+import { readOldNotes } from "./oldMemory.ts";
 
 /** What Nightbook's background process writes about itself when it starts. */
 const Address = Schema.Struct({
@@ -77,6 +78,8 @@ export class NightbookService extends Context.Service<
       input: NightbookRequestInput,
     ) => Effect.Effect<NightbookAnswer, NightbookError>;
     readonly card: (input: NightbookCardInput) => Effect.Effect<NightbookCardOwner, NightbookError>;
+    /** Hands Nightbook the notes of the memory that Vixi had before. Twice is the same as once. */
+    readonly bringOldNotes: () => Effect.Effect<void, NightbookError>;
   }
 >()("t3/nightbook/NightbookService") {}
 
@@ -169,6 +172,16 @@ const make = Effect.gen(function* () {
     return yield* new NightbookError({ message: error, help, needs });
   });
 
+  const oldNotes = readOldNotes(env.VIXI_MEMORY_DIR || path.join(home, ".vixi-memory")).pipe(
+    Effect.provideService(FileSystem.FileSystem, fileSystem),
+    Effect.provideService(Path.Path, path),
+    Effect.tapError((cause) => Effect.logWarning("The old memory cannot be read", cause)),
+    Effect.mapError(
+      () =>
+        new NightbookError({ message: "The old memory cannot be read.", help: null, needs: null }),
+    ),
+  );
+
   /** Null when Nightbook is not installed. */
   const ask = Effect.fn("NightbookService.ask")(function* (request: NightbookRequest) {
     const found = yield* running;
@@ -187,7 +200,9 @@ const make = Effect.gen(function* () {
   return NightbookService.of({
     page: Effect.fn("NightbookService.page")(function* () {
       const html = yield* ask({ method: "GET", path: "/embedded.html" });
-      return html === null ? { installed: false } : { installed: true, html };
+      if (html === null) return { installed: false };
+      const notes = yield* oldNotes.pipe(Effect.orElseSucceed(() => []));
+      return { installed: true, html, hasOldNotes: notes.length > 0 };
     }),
     request: Effect.fn("NightbookService.request")(function* ({ start: mayStart, ...input }) {
       const target = openPath(input.path);
@@ -217,6 +232,9 @@ const make = Effect.gen(function* () {
       return card.replace("<html data-call", "<html") === injectMcpAppCsp(page, undefined)
         ? "nightbook"
         : "other";
+    }),
+    bringOldNotes: Effect.fn("NightbookService.bringOldNotes")(function* () {
+      for (const body of yield* oldNotes) yield* ask({ method: "POST", path: "/api/notes", body });
     }),
   });
 });

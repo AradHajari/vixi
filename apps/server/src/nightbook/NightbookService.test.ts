@@ -1,5 +1,6 @@
 // oxlint-disable effecttsgo/node-builtin-import -- the fake Nightbook is a plain node:http server the service reaches over a real socket
 import * as NodePlatformCrypto from "@effect/platform-node/NodeCrypto";
+import * as NodeHttpClient from "@effect/platform-node/NodeHttpClient";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
 import type { NightbookRequest } from "@t3tools/contracts";
@@ -9,10 +10,10 @@ import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
-import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as NodeCrypto from "node:crypto";
 import * as NodeHttp from "node:http";
 import type * as NodeNet from "node:net";
+import * as NodeSqlite from "node:sqlite";
 
 import * as ServerConfig from "../config.ts";
 import * as ProcessRunner from "../processRunner.ts";
@@ -92,13 +93,14 @@ const setup = Effect.fn("setup")(function* (options: { found?: string; starts?: 
     NightbookService.layer.pipe(
       Layer.provideMerge(ServerConfig.layerTest(home, home)),
       Layer.provide(ProcessRunner.layer),
-      Layer.provide(FetchHttpClient.layer),
+      Layer.provide(NodeHttpClient.layerNodeHttpOptions()),
       Layer.provide(Layer.succeed(HostProcess.HomeDirectory, home)),
       Layer.provide(Layer.succeed(HostProcess.Environment, { HOME: home, PATH: "/nowhere" })),
     ),
   );
   const { attachmentsDir } = Context.get(context, ServerConfig.ServerConfig);
   return {
+    home,
     nightbook: Context.get(context, NightbookService.NightbookService),
     store: (attachmentId: string, html: string) =>
       fs.writeFileString(`${attachmentsDir}/${attachmentId}.html`, html),
@@ -125,6 +127,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
       assert.deepStrictEqual(yield* nightbook.page(), {
         installed: true,
         html: PAGE,
+        hasOldNotes: false,
       });
       assert.deepStrictEqual(
         yield* ask(nightbook, { method: "GET", path: "/api/search?q=a%20b" }),
@@ -218,6 +221,39 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
       assert.strictEqual(yield* owner(ids.leaking), "other");
       assert.strictEqual(yield* owner("../../etc/passwd"), "other");
     }).pipe(Effect.provide(testLayer)),
+  );
+
+  it.live("hands over the notes of the old memory and leaves its folder as it was", () =>
+    Effect.gen(function* () {
+      const { port, asked } = yield* fakeProcess();
+      const { home, nightbook } = yield* setup({ found: address(port) });
+      const fs = yield* FileSystem.FileSystem;
+      const folder = `${home}/.vixi-memory`;
+      yield* fs.makeDirectory(folder);
+      // Left open, as by an agent that still uses it: the notes are only in the file beside it.
+      const old = new NodeSqlite.DatabaseSync(`${folder}/memory.db`);
+      yield* Effect.addFinalizer(() => Effect.sync(() => old.close()));
+      old.exec(`PRAGMA journal_mode = WAL;
+        CREATE TABLE memory (id, text, about, project, source, created, gone);
+        CREATE TABLE thing (key, name);
+        INSERT INTO thing VALUES ('t3code', 'T3 Code'), ('you', 'You');
+        INSERT INTO memory VALUES
+          ('a', 'Uses pnpm.', '["you","t3code"]', 'owner/repo', 'claude-code', 2, 0),
+          ('b', 'Likes tea.', '["you"]', NULL, 'you', 1, 0),
+          ('c', '', '[]', NULL, 'codex', 3, 1);`);
+      const files = Effect.forEach(["memory.db", "memory.db-wal"], (name) =>
+        fs.readFile(`${folder}/${name}`),
+      );
+      const before = yield* files;
+
+      assert.include(yield* nightbook.page(), { hasOldNotes: true });
+      yield* nightbook.bringOldNotes();
+      assert.deepStrictEqual(asked.slice(1), [
+        'POST /api/notes {"text":"Likes tea.","about":[],"project":null,"agent":"import","made":1}',
+        'POST /api/notes {"text":"Uses pnpm.","about":["T3 Code"],"project":"github.com/owner/repo","agent":"claude-code","made":2}',
+      ]);
+      assert.deepStrictEqual(yield* files, before);
+    }).pipe(Effect.scoped, Effect.provide(testLayer)),
   );
 
   it.live("reports a process that does not start", () =>

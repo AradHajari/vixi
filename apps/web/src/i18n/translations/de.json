@@ -17011,6 +17011,17 @@
   "f0a0e84b2aa03ece": "Das Fenster wurde beendet.",
   "7a4e5e17bc86fd03": "Starten",
   "d1348d6186b9f2ed": "Nightbook gibt allen deinen Agenten ein gemeinsames Gedächtnis. Auf diesem Computer ist es noch nicht installiert.",
+  "9049f59d2e9399ce": [
+    "Deine Notizen aus dem alten Gedächtnis von Vixi liegen noch in ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": "~/.vixi-memory"
+    },
+    ". Nightbook kann sie übernehmen, und du bestätigst dort die richtigen."
+  ],
+  "a7d58f4eefcc01b5": "Übernehmen",
+  "b7e0f99f446f0b71": "Nein, danke",
   "d7ed7f2cd6418655": "Nightbook ist auf diesem Computer nicht installiert.",
   "dd278f3f1dd49596": "Nightbook ist gestoppt.",
   "eb630eef24d5c30a": "PID",

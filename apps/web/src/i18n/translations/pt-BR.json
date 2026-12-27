@@ -16973,6 +16973,17 @@
   "f0a0e84b2aa03ece": "A janela parou.",
   "7a4e5e17bc86fd03": "Iniciar",
   "d1348d6186b9f2ed": "O Nightbook dá a todos os seus agentes uma só memória e ainda não está instalado neste computador.",
+  "9049f59d2e9399ce": [
+    "Suas notas da antiga memória do Vixi ainda estão em ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": "~/.vixi-memory"
+    },
+    ". O Nightbook pode trazê-las, e você aprova lá as que estiverem certas."
+  ],
+  "a7d58f4eefcc01b5": "Trazer as notas",
+  "b7e0f99f446f0b71": "Não, obrigado",
   "d7ed7f2cd6418655": "O Nightbook não está instalado neste computador.",
   "dd278f3f1dd49596": "O Nightbook está parado.",
   "eb630eef24d5c30a": "PID",

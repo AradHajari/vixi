@@ -1,9 +1,13 @@
+import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
 import { isNightbookError, type EnvironmentId } from "@t3tools/contracts";
+import * as Schema from "effect/Schema";
 import { T, useGT } from "gt-react";
 import { useState, type ReactNode } from "react";
 
+import { useLocalStorage } from "../../hooks/useLocalStorage";
 import { nightbookEnvironment, useNightbookEnvironments } from "../../state/nightbook";
 import { useEnvironmentQuery } from "../../state/query";
+import { useAtomCommand } from "../../state/use-atom-command";
 import { AppRouteModal, AppRouteModalClose } from "../AppRouteModal";
 import { CommandBlock } from "../CommandBlock";
 import { Button } from "../ui/button";
@@ -97,7 +101,12 @@ function Nightbook({
     );
   }
   if (page.data?.installed) {
-    return <NightbookWindow environmentId={environmentId} html={page.data.html} onEnd={setEnded} />;
+    return (
+      <>
+        {page.data.hasOldNotes ? <OldNotes environmentId={environmentId} /> : null}
+        <NightbookWindow environmentId={environmentId} html={page.data.html} onEnd={setEnded} />
+      </>
+    );
   }
   if (page.error !== null) {
     const help = isNightbookError(page.failure) ? page.failure.help : null;
@@ -127,6 +136,50 @@ function Nightbook({
       />
       {again(<T>Try again</T>)}
     </Notice>
+  );
+}
+
+/** Offered until the person answers, because the old notes stay where they are either way. */
+function OldNotes({ environmentId }: { readonly environmentId: EnvironmentId }) {
+  const [answered, setAnswered] = useLocalStorage(
+    `vixi:old-notes-answered:${environmentId}`,
+    false,
+    Schema.Boolean,
+  );
+  const bring = useAtomCommand(nightbookEnvironment.bringOldNotes, { reportFailure: false });
+  const [isBringing, setIsBringing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  if (answered) return null;
+  return (
+    <div className="flex shrink-0 flex-wrap items-center gap-2 border-b px-5 py-2 text-sm">
+      <p className="min-w-64 flex-1">
+        {error ?? (
+          <T>
+            Your notes from Vixi's old memory are still in <code>~/.vixi-memory</code>. Nightbook
+            can take them in, and you approve the right ones there.
+          </T>
+        )}
+      </p>
+      <Button
+        size="sm"
+        disabled={isBringing}
+        onClick={async () => {
+          setIsBringing(true);
+          const result = await bring({ environmentId, input: {} });
+          setIsBringing(false);
+          if (result._tag === "Success") setAnswered(true);
+          else {
+            const cause = squashAtomCommandFailure(result);
+            setError(cause instanceof Error ? cause.message : String(cause));
+          }
+        }}
+      >
+        <T>Bring them over</T>
+      </Button>
+      <Button size="sm" variant="ghost" onClick={() => setAnswered(true)}>
+        <T>No, thanks</T>
+      </Button>
+    </div>
   );
 }
 

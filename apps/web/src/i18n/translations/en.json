@@ -16739,6 +16739,17 @@
   "f0a0e84b2aa03ece": "The window stopped.",
   "7a4e5e17bc86fd03": "Start",
   "d1348d6186b9f2ed": "Nightbook gives all your agents one memory, and it is not installed on this computer yet.",
+  "9049f59d2e9399ce": [
+    "Your notes from Vixi's old memory are still in ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": "~/.vixi-memory"
+    },
+    ". Nightbook can take them in, and you approve the right ones there."
+  ],
+  "a7d58f4eefcc01b5": "Bring them over",
+  "b7e0f99f446f0b71": "No, thanks",
   "d7ed7f2cd6418655": "Nightbook is not installed on this computer.",
   "dd278f3f1dd49596": "Nightbook is stopped.",
   "eb630eef24d5c30a": "PID",

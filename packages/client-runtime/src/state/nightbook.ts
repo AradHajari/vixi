@@ -24,5 +24,9 @@ export function createNightbookEnvironmentAtoms<R, E>(
       label: "environment-data:nightbook:card",
       tag: WS_METHODS.nightbookCard,
     }),
+    bringOldNotes: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:nightbook:bring-old-notes",
+      tag: WS_METHODS.nightbookBringOldNotes,
+    }),
   };
 }

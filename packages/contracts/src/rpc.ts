@@ -712,6 +712,7 @@ export const WS_METHODS = {
   nightbookPage: "nightbook.page",
   nightbookRequest: "nightbook.request",
   nightbookCard: "nightbook.card",
+  nightbookBringOldNotes: "nightbook.bringOldNotes",
   serverRefreshUsageRates: "server.refreshUsageRates",
 
   workflowsSubscribe: "workflows.subscribe",
@@ -1375,6 +1376,11 @@ const WsNightbookRequestRpc = Rpc.make(WS_METHODS.nightbookRequest, {
 const WsNightbookCardRpc = Rpc.make(WS_METHODS.nightbookCard, {
   payload: NightbookCardInput,
   success: NightbookCardOwner,
+  error: Schema.Union([EnvironmentAuthorizationError, NightbookError]),
+});
+
+const WsNightbookBringOldNotesRpc = Rpc.make(WS_METHODS.nightbookBringOldNotes, {
+  payload: Schema.Struct({}),
   error: Schema.Union([EnvironmentAuthorizationError, NightbookError]),
 });
 
@@ -2890,6 +2896,7 @@ export const WsRpcGroup = RpcGroup.make(
   WsNightbookPageRpc,
   WsNightbookRequestRpc,
   WsNightbookCardRpc,
+  WsNightbookBringOldNotesRpc,
   WsServerRefreshUsageRatesRpc,
   WsServerSignalProcessRpc,
   WsWorkflowsSubscribeRpc,

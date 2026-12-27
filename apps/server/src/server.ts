@@ -16,6 +16,7 @@ import * as OrchestrationMilestones from "./milestones/OrchestrationMilestones.t
 // oxlint-disable effecttsgo/node-builtin-import
 import * as NodeHttp from "node:http";
 
+import * as NodeHttpClient from "@effect/platform-node/NodeHttpClient";
 import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
@@ -968,7 +969,13 @@ const layerRuntimeDependencies = layerRuntimeCoreDependencies.pipe(
   Layer.provideMerge(ThreadViewers.layer),
   Layer.provideMerge(layerResourceDiagnostics),
   Layer.provideMerge(TraceDiagnostics.layer),
-  Layer.provideMerge(NightbookService.layer.pipe(Layer.provide(ProcessRunner.layer))),
+  Layer.provideMerge(
+    NightbookService.layer.pipe(
+      Layer.provide(ProcessRunner.layer),
+      // Unlike `fetch`, never through a proxy from the environment, which would get the token.
+      Layer.provide(NodeHttpClient.layerNodeHttpOptions()),
+    ),
+  ),
   Layer.provideMerge(TriageService.layer.pipe(Layer.provide(GitVcsDriver.layer))),
   // Layers memoize by reference, so this is the same policy the settings layer reads.
   Layer.provideMerge(AnalyticsService.layer.pipe(Layer.provide(ManagedPolicy.layer))),

@@ -15733,6 +15733,17 @@
   "f0a0e84b2aa03ece": "窗口已停止。",
   "7a4e5e17bc86fd03": "启动",
   "d1348d6186b9f2ed": "Nightbook 为你的所有智能体提供同一份记忆，这台计算机上尚未安装。",
+  "9049f59d2e9399ce": [
+    "Vixi 旧记忆中的笔记仍在 ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": "~/.vixi-memory"
+    },
+    " 中。Nightbook 可以导入它们，由你在那里批准正确的笔记。"
+  ],
+  "a7d58f4eefcc01b5": "导入",
+  "b7e0f99f446f0b71": "不用了",
   "d7ed7f2cd6418655": "这台计算机上未安装 Nightbook。",
   "dd278f3f1dd49596": "Nightbook 已停止。",
   "eb630eef24d5c30a": "PID",

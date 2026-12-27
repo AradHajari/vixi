@@ -18356,6 +18356,17 @@
   "f0a0e84b2aa03ece": "Okno przestało działać.",
   "7a4e5e17bc86fd03": "Uruchom",
   "d1348d6186b9f2ed": "Nightbook daje wszystkim Twoim agentom jedną pamięć i nie jest jeszcze zainstalowany na tym komputerze.",
+  "9049f59d2e9399ce": [
+    "Twoje notatki z dawnej pamięci Vixi są nadal w ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": "~/.vixi-memory"
+    },
+    ". Nightbook może je przejąć, a Ty zatwierdzisz tam właściwe."
+  ],
+  "a7d58f4eefcc01b5": "Przenieś je",
+  "b7e0f99f446f0b71": "Nie, dziękuję",
   "d7ed7f2cd6418655": "Nightbook nie jest zainstalowany na tym komputerze.",
   "dd278f3f1dd49596": "Nightbook jest zatrzymany.",
   "eb630eef24d5c30a": "PID",

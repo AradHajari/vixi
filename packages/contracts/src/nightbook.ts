@@ -41,7 +41,12 @@ export type NightbookAnswer = typeof NightbookAnswer.Type;
 /** Nightbook's window as one HTML file, for an app that shows it in a frame. */
 export const NightbookPage = Schema.Union([
   NotInstalled,
-  Schema.Struct({ installed: Schema.Literal(true), html: Schema.String }),
+  Schema.Struct({
+    installed: Schema.Literal(true),
+    html: Schema.String,
+    /** The memory that Vixi had before Nightbook holds notes. */
+    hasOldNotes: Schema.Boolean,
+  }),
 ]);
 export type NightbookPage = typeof NightbookPage.Type;
 
