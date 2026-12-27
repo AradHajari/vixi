@@ -1,7 +1,5 @@
 import json from "../data/nightbook-bench.json";
-
-/** Turn this on when every number is in: from then on the build fails if the page shows one that is missing. */
-export const COMPLETE = false;
+import { COMPLETE } from "./nightbook-complete";
 
 type Missing<T> = T | null;
 

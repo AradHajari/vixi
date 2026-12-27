@@ -6,6 +6,7 @@ import * as NodeCrypto from "node:crypto";
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 
+import { COMPLETE } from "../../marketing/src/lib/nightbook-complete.ts";
 import { posterFile } from "../../marketing/src/lib/posters.ts";
 
 import { toolGuide } from "./tool-guide.mjs";
@@ -127,6 +128,9 @@ for (const tool of TOOLS.filter(({ repo }) => asked.size === 0 || asked.has(repo
   };
   for (const [file, [slug, label]] of Object.entries(tool.pages)) {
     const source = await read(file);
+    const gaps = source.split("PENDING").length - 1;
+    if (gaps && COMPLETE && tool.repo === "nightbook")
+      throw new Error(`${tool.repo}/${file} still has ${gaps} × PENDING, and COMPLETE is on`);
     const [, title, body] = /^# (.+)\n([\s\S]*)$/.exec(source) ?? [];
     if (!title) throw new Error(`${tool.repo}/${file} does not start with a heading`);
     const text = withVideos(body, tool).replace(
@@ -145,7 +149,6 @@ for (const tool of TOOLS.filter(({ repo }) => asked.size === 0 || asked.has(repo
         ? front + toolGuide(text, { ...tool, repository })
         : `${front}> From the [${tool.repo} repository](${repository}/blob/main/${file}).\n${text}`,
     );
-    const gaps = source.split("PENDING").length - 1;
     console.log(
       `${tool.repo}/${file} -> docs/user/${slug}.md${gaps ? `, with ${gaps} × PENDING` : ""}`,
     );

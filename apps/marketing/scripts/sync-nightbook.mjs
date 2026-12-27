@@ -1,6 +1,6 @@
 // Brings what the Nightbook page shows from https://github.com/AradHajari/nightbook: numbers, map and films.
 //   node scripts/sync-nightbook.mjs <checkout> [<checkout of its branch `films`>]
-// What has not been measured or filmed yet is null. `COMPLETE` in src/lib/nightbook.ts makes the build refuse that.
+// What has not been measured or filmed yet is null. `COMPLETE` in src/lib/nightbook-complete.ts makes the build refuse that.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeCrypto from "node:crypto";
 import * as NodeFS from "node:fs";
