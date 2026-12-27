@@ -21,10 +21,11 @@ the conversation alone was PENDING than an index of everything at the same 1,000
 that run on a laptop's CPU gain more from _what they are shown_ than from their size: a passage of an agent's
 answer read together with what the person had asked moves gold evidence into a 500-token budget for 9.9 points more of the
 questions, and a reranker many times larger adds nothing on the same text. **(3)** A gate on the reranker's score stops questions about
-something else (AUC above 0.99) but not questions on a known subject whose answer was never given (0.87 to 0.90). **(4)** One set
-of signed, encrypted segments can be replicated over several untrusted routes at once, such as a git host, a tailnet and a
-cloud folder, with no server and no conflict. We test it with PENDING. All of it is one MIT-licensed
-program.
+something else (AUC above 0.99) but not questions on a known subject whose answer was never given (0.87 to 0.90). **(4)** An encrypted
+memory can be copied over several untrusted routes at once, such as a git host, a tailnet and a cloud folder, with no server. What decides
+whether it loses anything is one rule: a computer writes and deletes only in its own folder, which always holds its whole memory. Four designs that let
+a computer delete what another one had written lost records, on paper, in a model or in the program. PENDING: what the fifth did in the
+model and in the program. All of it is one MIT-licensed program.
 
 ## 1. Introduction
 
@@ -34,8 +35,8 @@ asks again. The explanation exists: it is in a log file, on the first computer, 
 Most memories for agents add a step between that log and the next question. A language model reads the session and writes facts, a
 graph or a summary. It costs tokens on every session, whether or not anyone ever asks, and what it leaves out is gone. Recent
 work gives reasons to doubt the step. With everything else fixed, verbatim chunks beat extracted artefacts by 15.9 and 22.0
-points on two benchmarks [1]; eleven memory systems fell below two rounds of plain retrieval with each of three
-readers [2]. The same literature is a warning to us as well: on real repository tasks, 11 of 12 pairings of a solver
+points on two benchmarks [1]; on LongMemEval-S, eleven memory systems fell below two rounds of plain retrieval with each of
+three readers [2]. The same literature is a warning to us as well: on real repository tasks, 11 of 12 pairings of a solver
 and a memory system did not beat having no memory [3].
 
 So we do not propose another way to extract. We keep the words and ask four questions that a verbatim memory for
@@ -93,14 +94,16 @@ Secrets are replaced before anything is stored. No language model runs, and no h
 each) are fused by reciprocal rank; a cross-encoder reads the best 24. The best passages are laid out by
 date until the budget is full. [DESIGN.md](./nightbook-design.md) has every rule and section 4 the reasons.
 
-**Tools.** Agents get `recall`, `read`, `remember`, `forget` and `show`. Their descriptions take PENDING tokens. A result is framed
+**Tools.** Agents get `recall`, `read`, `remember`, `forget` and `show`. Their descriptions and the instructions of the server take about 640 tokens of a session. A result is framed
 as notes, says who said it and when, and carries an id to open the conversation around it.
 
 **Notes and trust.** An agent can save one sentence and quote the words it rests on. If that quote is found in
 something the person typed, the note links to it. That proves where the words came from, not that they were understood, so the
 note stays "unconfirmed" until the person approves it, and an agent cannot replace or hide an approved one. This matters
 because memory is an injection channel that lasts: a sentence that a web page put into one session must not become an
-instruction in the next.
+instruction in the next. For the same reason only notes that the person approved reach a session without being asked for. One that
+was approved by silence, because it was shown for some seconds and nobody objected, reaches it only as the whole sentence that the
+person had typed, never in the agent's words.
 
 ## 4. What should small models read?
 
@@ -142,8 +145,23 @@ tokens. Coding answers cluster.
 for 99.8%; all of them are among the first 5 for 93.2%. This is session retrieval, not question answering, and must not be put
 beside QA scores.
 
-**In the program.** The measurements above are from the lab's Python. The shipped program, on the same questions:
-PENDING table from the lab's second run.
+**In the program.** The measurements above are from the lab's Python. The shipped program, on the same questions, with its
+own frame, headers and warnings counted in the budget. It shows what reaches its bar and the best three passages a little below:
+
+|                                   | funes-memory | sharegpt-en | sharegpt-zh | swe-chat-zh | swe-chat-pt | thomasmustier | mean  |
+| --------------------------------- | ------------ | ----------- | ----------- | ----------- | ----------- | ------------- | ----- |
+| questions                         | 240          | 100         | 100         | 100         | 36          | 100           |       |
+| hit@8                             | 0.683        | 0.970       | 0.980       | 0.830       | 0.889       | 0.780         | 0.855 |
+| MRR                               | 0.441        | 0.853       | 0.892       | 0.620       | 0.633       | 0.629         | 0.678 |
+| gold in 500 tokens                | 0.567        | 0.970       | 0.940       | 0.680       | 0.861       | 0.710         | 0.788 |
+| gold in 1,000 tokens              | 0.592        | 0.970       | 0.970       | 0.780       | 0.889       | 0.750         | 0.825 |
+| gold in 1,000, passage not cut    | 0.588        | 0.970       | 0.970       | 0.770       | 0.889       | 0.740         | 0.821 |
+| words alone: gold in 1,000 tokens | 0.517        | 0.940       | 0.750       | 0.620       | 0.778       | 0.690         | 0.716 |
+
+On LongMemEval-S a bar alone is dear: it said "Nothing relevant" to 22% of the answerable questions. With the best three
+passages below it, that is 3%, and an answering session is among the first five for 98% of the others. The price is that 67% of the questions
+about something else bring back passages, before 20%; nearly all of these answers are marked as weak. A question takes 236, 281 and 325 ms (median) with 1,000, 10,000 and 30,000
+messages, on an M5 Max that was also running other benchmarks.
 
 ### When to say nothing
 
@@ -158,7 +176,7 @@ questions of other sets (_foreign_). AUC against questions whose gold is in the 
 
 Three findings. The bar that refuses 5% of found answers moves by about 0.4 as the store grows tenfold and by up to 9 between
 kinds of question, so the _kind_ is the problem and not the size. A fitted combination of all three scores adds nothing. And no
-bar we tried separates near misses well: at the program's bar, 74% of them still get passages. We therefore refuse only below a low bar,
+bar we tried separates near misses well: at the program's bar, 74% of them still get passages. We therefore refuse only what is far below the bar,
 say "weak matches" below a second one, and tell the agent whose words it is reading, so that it can see that they do not answer.
 
 ## 5. Is what was said enough?
@@ -190,48 +208,109 @@ PENDING: stress set, labels
 **What we protect against.** A route, such as a git host or a cloud folder, may read, delay, withhold, reorder, replay and change
 anything it stores. It must not learn what was said, make a computer accept words nobody wrote, or bring back what was
 erased. We do not protect against a program running as the user, and a route does see sizes, times and the number of computers.
+Whoever has the 24 recovery words _and_ gets at the files can read them; the words are the key.
 
-**Protocol.** Each computer writes only its own records, in compressed segments encrypted to every member, and signs a head that lists
-their hashes and counts up. One owner signs the list of members. A new computer is added by comparing three numbers on two
-screens; the code that starts it is not a secret. A recovery key of 24 words can read and never write. An erasure makes each
-computer rewrite its own segments. [SHARING.md](./nightbook-sharing.md) has every rule.
+**Protocol.** The memory is a set of records whose merge does not depend on order. Each computer keeps, on its own disk, a folder of
+compressed, encrypted and signed files that together hold its whole memory. It mirrors that folder to every route, and it reads the
+folders of the others. It writes and deletes only in its own. No file ever changes, and no name is used twice. [SHARING.md](./nightbook-sharing.md) has
+every rule.
 
-**Several routes at once.** All routes hold the same blobs, named by their hash. A computer copies to each route what that route is
-missing, whoever wrote it. So a computer that is only on the tailnet and one that only sees a cloud folder still hear from each
-other, through a third that has both.
+**Why nothing is lost.** A computer deletes a file from its folder on a route only when each record of its database is packed into a file of its
+folder, and all files of that folder were seen on the route. So a record leaves a folder only when a version at least as new is in the same folder.
+The argument is about one computer and one folder. It needs no order between computers and no knowledge of what others hold. A
+computer that went back to an old backup finds files of its own that it does not know, and reads them before it deletes anything. A cloud folder confirms nothing,
+so there a file counts as seen only after an hour.
 
-**Random faults.** Three computers do up to 40 random things over three routes: write, change, hide and erase records, share, while
-routes fail and return, go back to an older state and lose bytes. After the routes behave again, all three must hold the same
-records, no erased record may be on any route, and no computer may report a problem. We ran five shapes of who uses which route, from
-all on one to a ring in which each pair shares only one: PENDING runs each, PENDING failures. Equal times need a rule
-of their own: when two records of one thing have the same time and writer, their content decides, or two computers could keep
-different ones for ever.
+**What it costs.** A record is stored once for each computer instead of once. 5,000 messages are 1.3 MB, so five computers with 100,000
+messages are about 125 MB on a route. Files with the same content have the same name on every computer, so nobody downloads the same thing twice.
 
-**Chosen faults.** One test each: a blob that is not what its name says, a forged head, an old copy of a route, a computer that signs
-two different states with the same number, a roster by somebody who is not the owner, a compressed file that grows without end, a key
-swapped during pairing, an expired and a used code, a backup restored on a computer that went on writing, a store that is
-lost while its folder remains, a removed computer, and recovery with one stale route.
+**What we tried first.** Four earlier designs stored each record once and let any computer clean up. Each looked right on paper.
 
-**Cost.** 5,000 messages, 2.9 MB of text, are 1.27 MB on a route. Two computers on one busy Mac, medians of 15 rounds or single runs:
+| Design | Who said that a file could go                                           | How it failed                                                                                                                                             |
+| ------ | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1      | Each computer's signed list of the files that count                     | A restored backup or a late answer made a list that forgot something                                                                                      |
+| 2      | Lists that are united and name what is gone                             | Two computers each declared the other's copy unneeded; a list forgot a file it had failed to read                                                         |
+| 3      | A new file names the older ones it replaces                             | A wrong or hostile name, with the database's own note of what is held where, lost records and brought erased ones back                                    |
+| 4      | Whoever sees a greater version of each of its records in a greater file | No loss in a model: 466,560 states searched completely and 280,000 random histories. As a program it had more than thirty faults, each proved with a test |
+| 5      | Only its writer                                                         | PENDING                                                                                                                                                   |
 
-|                                                       | Private GitHub repository | Folder |
-| ----------------------------------------------------- | ------------------------- | ------ |
-| A round with nothing new                              | 0.65 s                    | 0.01 s |
-| A round that sends one new note                       | 2.1 s                     | 0.04 s |
-| A new computer, from the numbers to having everything | 19 s                      | 6 s    |
-| Erasing one message, which rewrites the segments      | 2.9 s                     | 0.2 s  |
-| Recovery with the 24 words                            | 12 s                      | 0.3 s  |
+The fourth is the instructive one. Its rule was right, and the model that said so was too. But the rule made each computer reason about
+what others hold: what is greater, what was seen when, what is lost, who is a former member, who should go first. The faults sat in those
+questions and not in the rule. The fifth design does not answer them better; it does not ask them. Two language models of other families than
+the one that wrote the code found most of the failures, by writing tests, by exploring a model of the rules, and by reading them as an attacker.
 
-An erasure costs as much as writing everything again: encrypted segments cannot be edited by somebody who must not read
-them. [Details](https://github.com/AradHajari/nightbook/blob/main/bench/sharing/RESULTS.md), with what was not measured.
+**Checked on a model.** PENDING: the model of the fifth design.
+
+**Members.** The owner's computer signs the list of members, and so does a key made from the recovery words. A new computer is added by comparing
+three numbers on two screens; the code that starts it is not a secret. Removing one changes the key. When the owner is lost, any
+computer can take over with the 24 words, and every other one then asks its user whether that was them. So stolen words cannot write in silence.
+
+**Several routes at once.** Each route holds everything by itself, so a computer that has two of them carries news from one to the
+other without any rule for it. A computer that is only on the tailnet and one that only sees a cloud folder still hear from each other,
+through a third that has both.
+
+**Random faults.** PENDING: what the random runs do now, how many, and what they check.
+
+**Chosen faults.** PENDING: one test each.
+
+**Cost.** PENDING: measured with the final protocol, three computers. [Details](https://github.com/AradHajari/nightbook/blob/main/bench/sharing/RESULTS.md), with what was not measured.
 
 ## 7. Beside other tools
 
-PENDING: from bench/compare, same sessions, same questions, same reader budget
+We gave the same past sessions and the same questions to seven tools as their makers publish them, one call to the tool's search for each question, and looked whether
+a part of the message that answers came back. [The comparison](./nightbook-comparison.md) has the method, the versions, all tables with intervals, and what
+speaks for and against each tool. We made it and Nightbook is in it, so four things weigh in its favour, of which the largest is that we tuned
+its search on these question sets.
+
+Share of questions with evidence in the first 1,000 tokens of the answer and, after the stroke, in the whole answer, with its median length:
+
+|                                       | funes-memory, 235 questions | sharegpt-en, 100 | swe-chat-pt, 36 |
+| ------------------------------------- | --------------------------- | ---------------- | --------------- |
+| Nightbook                             | 61 / 61%, 966 tokens        | 97 / 97%, 910    | 83 / 83%, 994   |
+| Nightbook, asked for 4,000 tokens     | – / 77%, 3,256              | – / 97%, 985     | – / 89%, 2,784  |
+| Funes                                 | 54 / 80%, 5,336             | 94 / 99%, 3,256  | 75 / 89%, 4,386 |
+| Funes, text only                      | 56 / 81%, 5,654             | 94 / 99%, 3,256  | 81 / 92%, 4,374 |
+| MemPalace                             | 22 / 34%, 2,705             | 93 / 97%, 2,505  | 53 / 58%, 2,454 |
+| Longhand, `search`                    | 22 / 31%, 3,285             | 90 / 94%, 2,996  | 36 / 47%, 2,458 |
+| agentmemory, `memory_recall`          | 19 / 26%, 3,777             | 82 / 87%, 3,360  | 56 / 69%, 3,520 |
+| ripgrep, most words first             | 10 / 17%, 4,000             | 81 / 92%, 4,000  | 17 / 33%, 4,000 |
+| ai-memory, answers with pages to open | 0 / 0%, 1,952               | 0 / 0%, 1,918    | 0 / 0%, 2,232   |
+
+**Long coding sessions tell the tools apart, short chats do not.** On sharegpt-en six ways of asking find 92% or more, a word search over the raw files among
+them. On funes-memory the same six range from 17% to 81%.
+
+**Against Funes it is a matter of length.** In the first 1,000 tokens Nightbook is ahead by 7 points [+0, +14], against Funes with text only by 5 [−2, +11],
+which is not clear. In a whole default answer Funes is ahead by 19 [14, 25], with more than five times the tokens. Asked for 4,000 tokens, Nightbook shows no
+clear difference to it. In the first 500 tokens it is behind Funes with text only by 14 [6, 22]: Nightbook orders passages by time, so that
+an agent sees which statement is newer, and pays for it there.
+
+**Silence.** For 100 questions about something that the store does not hold, Nightbook said "Nothing relevant" to 46 to 70 and put a warning above all others but one.
+Every other tool returned passages for all 100, 1,700 to 8,300 tokens, without such a line.
+
+**What a session pays before anything is asked** for definitions and instructions: Nightbook about 640 tokens, Funes 2,724, Longhand 3,421, agentmemory 6,320,
+MemPalace 9,138, ai-memory 29,439. Agents that load definitions only when needed pay less.
 
 ## 8. What it costs to run
 
-PENDING table: store n messages, bytes, question time by hardware, memory at rest, indexing speed, tokens per session
+Conversations of LongMemEval-S, written as session files of Claude Code, on a MacBook Air (M3, 16 GB) that did nothing else:
+
+| Messages                                            | 1,006      | 10,002     | 30,013     |
+| --------------------------------------------------- | ---------- | ---------- | ---------- |
+| Their text, MB                                      | 1.0        | 9.9        | 30         |
+| Our database with both indexes, MB                  | 3.5        | 32         | 97         |
+| All found by their words after                      | 0.8 s      | 1.7 s      | 6.8 s      |
+| All found by their meaning after                    | 21 s       | 4.6 min    | 15 min     |
+| A question, median                                  | 401 ms     | 442 ms     | 416 ms     |
+| 19 of 20 questions within                           | 526 ms     | 615 ms     | 583 ms     |
+| The first question, which loads the models          | 1.3 s      | 1.1 s      | 1.3 s      |
+| Memory at rest                                      | 4 MB       | 5 MB       | 7 MB       |
+| Memory after 60 questions, until five minutes later | 520 MB     | 650 MB     | 810 MB     |
+| Of one processor core, just after use and at rest   | 0.2%, 0.1% | 0.6%, 0.1% | 1.5%, 0.3% |
+
+Nearly all of a question's time is the cross-encoder, which reads 24 passages whatever the size of the store. So it hardly grows, and a
+faster processor helps directly. Reading for meaning runs once for each new message, on up to four cores, and lets questions go first.
+The memory after questions does not follow the store: freed memory goes back to the system late, and a second run with 30,013 messages ended at
+580 MB. Storing costs no tokens. A session pays about 640 for the tools' descriptions and up to the budget for each question.
 
 ## 9. What this does not show
 
@@ -241,7 +320,7 @@ PENDING table: store n messages, bytes, question time by hardware, memory at res
 - **Development data.** Section 4 was used to choose settings. Only section 5 is a test, and it is underpowered.
 - **One person per log.** The public logs come from people who chose to publish them.
 - **Near misses** still return passages. The reader has to notice.
-- **Owner.** Only one computer can add or remove others. If it is lost, the recovery key starts a new group.
+- **Owner.** Only one computer can add or remove others, until another takes over with the recovery words.
 - **Erasure ends where our reach ends.** A git host can keep an unreachable object for a while, and a computer that never comes
   back keeps what it had.
 
@@ -255,20 +334,28 @@ and the code.
 
 ## 11. Run it again
 
-PENDING: one command each for section 4, 5, 6, 7 and 8
+| Section | What                                     | Where to begin                                                                                                                                                                                                                                                          |
+| ------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 4       | The search, in Python and in the program | [bench/retrieval/RESULTS.md](https://github.com/AradHajari/nightbook/blob/main/bench/retrieval/RESULTS.md); `cargo run --release --example recall_eval`, then `program.py`                                                                                              |
+| 5       | The study                                | [PREREGISTRATION.md](https://github.com/AradHajari/nightbook/blob/main/bench/study/PREREGISTRATION.md) and [SETTINGS.md](https://github.com/AradHajari/nightbook/blob/main/bench/study/SETTINGS.md); `analyse.py` makes every number from the grades in this repository |
+| 6       | Sharing, as a model and in the program   | `python3 bench/sharing/model.py`; `CASES=2000 cargo test --release share`                                                                                                                                                                                               |
+| 7       | The comparison                           | [bench/compare/README.md](./nightbook-comparison.md); `run.py report` makes the tables from the answers in this repository                                                                                                                                              |
+| 8       | The costs                                | `python3 bench/cost/cost.py` with the program and LongMemEval-S; it says what it needs                                                                                                                                                                                  |
+
+Sections 5 and 7 can be computed again from what is stored here, without a model. Answers of language models come out a little different each time.
 
 ## References
 
-1. [Fidelity Before Structure](https://arxiv.org/abs/2601.00821), 2025.
-2. [Memory Tax](https://arxiv.org/abs/2610.34073), 2026.
-3. [VibeMemBench](https://arxiv.org/abs/2609.23570), 2026.
-4. [Vernier](https://arxiv.org/abs/2611.40954), 2026.
-5. [AgentMemRec](https://arxiv.org/abs/2610.34673), 2026.
-6. [PACMS](https://arxiv.org/abs/2606.20047), 2026.
-7. [SmartSearch](https://arxiv.org/abs/2603.15599), 2026.
-8. [When Does Selection Replace Extraction?](https://arxiv.org/abs/2609.34227), 2026.
-9. [MoM](https://arxiv.org/abs/2609.25054), 2026.
+1. [Fidelity Before Structure: Verbatim Chunks Beat Lossy Artifact Extraction in Long-Conversation LLM Memory](https://arxiv.org/abs/2601.00821), 2025.
+2. [Memory Tax: Dissecting the Net Value of Agent Memory](https://arxiv.org/abs/2610.34073), 2026.
+3. [VibeMemBench: Evaluating Memory Systems for Coding Agents on Real Repository Coding Tasks](https://arxiv.org/abs/2609.23570), 2026.
+4. [Compare Before You Pack: Single-Pass Joint Evidence Selection for Long-Term Conversational Memory](https://arxiv.org/abs/2611.40954), 2026.
+5. [Agent Memory as Recommendation: Recommender-System Design for Long-Term Memory of LLM Agents](https://arxiv.org/abs/2610.34673), 2026.
+6. [PACMS: Submodular Context Selection as a Pluggable Engine for LLM Agents](https://arxiv.org/abs/2606.20047), 2026.
+7. [SmartSearch: How Ranking Beats Structure for Conversational Memory Retrieval](https://arxiv.org/abs/2603.15599), 2026.
+8. [When Does Selection Replace Extraction? A Pre-Registered Test of Agent Memory with a Typed Decision Model](https://arxiv.org/abs/2609.34227), 2026.
+9. [MoM: Memory of Memory](https://arxiv.org/abs/2609.25054), 2026.
 10. [The Price of Scale in Proactive Memory Recall](https://arxiv.org/abs/2610.34507), 2026.
-11. [RSCB-MC](https://arxiv.org/abs/2604.27283), 2026.
+11. [Learning When to Remember: Risk-Sensitive Contextual Bandits for Abstention-Aware Memory Retrieval in LLM-Based Coding Agents](https://arxiv.org/abs/2604.27283), 2026.
 12. [recall-eval](https://huggingface.co/datasets/huggingface/recall-eval), 2026.
-13. [LongMemEval](https://arxiv.org/abs/2410.10813), 2024.
+13. [LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory](https://arxiv.org/abs/2410.10813), 2024.

@@ -14,7 +14,8 @@ if (!checkout) throw new Error("Which checkout of Nightbook?");
 const SITE = NodePath.dirname(import.meta.dirname);
 const from = (path) => NodePath.resolve(checkout, path);
 const read = (path) => NodeFS.readFileSync(from(path), "utf8");
-const readIf = (path) => (NodeFS.existsSync(from(path)) ? read(path) : null);
+const readme = read("README.md");
+const paper = read("docs/PAPER.md");
 const writeJson = (path, value) =>
   NodeFS.writeFileSync(NodePath.join(SITE, path), `${JSON.stringify(value, null, 2)}\n`);
 const round = (n, digits = 1) => Number(n.toFixed(digits));
@@ -53,7 +54,7 @@ const limits = {
   passageCharacters: constant(store, "PASSAGE"),
   dimensions: constant(store, "DIMENSIONS"),
   standingTokens: constant(read("src/mcp.rs"), "STANDING"),
-  modelsMb: numberIn(read("README.md"), /two small models \((\d+) MB\)/, "The size of the models"),
+  modelsMb: numberIn(readme, /two small models \((\d+) MB\)/, "The size of the models"),
 };
 
 // bench/retrieval
@@ -64,16 +65,10 @@ const step = (name, values) => ({ name, inAnswer: round(values.at(-1) * 100) });
 const EMBEDDER = "## 1. Embedder";
 const RERANKER = "## 2. The reranker";
 const share = (cell, digits = 0) => round(Number(cell) * 100, digits);
-const gate = (heading) => {
-  const [refused, near, foreign] = row(
-    lab,
-    heading,
-    heading.includes("-2") ? "refuse below -2" : "call it weak below 1",
-    1,
-  )
-    .at(-1)
-    .split("/");
-  return { found: share(refused), near: share(near), foreign: share(foreign) };
+/** Of 100 questions without an answer here, how many bring something back, and how many without a warning. */
+const silence = (pattern, what) => {
+  const [, shown, unmarked] = found(lab, pattern, what);
+  return { shown: share(shown), unmarked: share(unmarked) };
 };
 const sessions = row(lab, "## 6. LongMemEval-S", "rerank 24 alone").at(-1).split("/");
 const search = {
@@ -84,58 +79,58 @@ const search = {
     step("meaning", means(EMBEDDER, "700 a8m +Q whole+dense")),
     step("reranker", means(RERANKER, "hs-rerank-1 +Q 24 alone")),
   ],
-  /** At 30,000 passages: of 100 questions, how many get passages, and how many get them without a warning. */
-  gate: { passes: gate("Below -2: found"), sure: gate("Below 1, the same three") },
+  /** The finished program on the same questions. */
+  program: share(
+    found(paper, /\| gold in 1,000 tokens \|.*\| ([\d.]+) \|\n/, "The program's result")[1],
+    1,
+  ),
+  foreign: silence(
+    /about something else ([\d.]+) now bring something back[^;]*; only ([\d.]+)\s+without the warning/,
+    "Questions about something else",
+  ),
+  near: silence(
+    /Near misses[^:]*: ([\d.]+) bring something back[^,]*, before [\d.]+, and ([\d.]+) without/,
+    "Near misses",
+  ),
   outside: {
     questions: numberIn(lab, /([\d,]+) answerable questions/, "LongMemEval's questions"),
     first5: share(sessions[0], 1),
   },
 };
 
-// bench/compare
-const SETS = ["funes-memory", "sharegpt-en", "swe-chat-pt"];
-const TOOLS = {
-  nightbook: "Nightbook",
-  funes: "Funes",
-  mempalace: "MemPalace",
-  agentmemory: "agentmemory",
-  "ai-memory": "ai-memory",
-  longhand: "Longhand",
-  "rg-best": "ripgrep, no memory",
+// bench/sharing
+const between = read("bench/sharing/RESULTS.md").split("## Between two real computers")[1];
+const [, onGit, onTailnet] = row(
+  between,
+  "| | GitHub",
+  "A new note, 14 over GitHub and 12 over Tailscale",
+);
+const times = (cell) => {
+  const [, least, most, middle] = found(
+    cell,
+    /^([\d.]+) to ([\d.]+) s, median ([\d.]+) s$/,
+    "A new note",
+  );
+  return { least: Number(least), most: Number(most), middle: Number(middle) };
 };
-const result = (tool, set, what) => {
-  const text = readIf(`bench/compare/results/${tool}.${set}.${what}.json`);
-  return text && JSON.parse(text);
-};
-const middle = (values) => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)];
-const part = (list, test) => Math.round((100 * list.filter(test).length) / list.length);
-const compared = Object.entries(TOOLS).map(([tool, name]) => {
-  const asked = SETS.map((set) => result(tool, set, "ask"));
-  const absent = SETS.map((set) => result(tool, set, "absent"));
-  const all = asked.flatMap((set) => set?.questions ?? []);
-  const strangers = absent.flatMap((set) => set?.questions ?? []);
-  const whole = (sets) => sets.every(Boolean);
-  const standing = asked.find(Boolean)?.standing;
-  return {
-    name,
-    /** Of 100 questions, how many bring the evidence back: in one call, and after opening hits up to 4,000 tokens. */
-    found: asked.map((set) => {
-      if (!set) return null;
-      const usable = set.questions.filter((question) => question.usable);
-      return {
-        once: part(usable, (question) => question.found),
-        opened: part(usable, (question) => question.open_within["4000"]),
-      };
-    }),
-    answerTokens: whole(asked) ? middle(all.map((question) => question.tokens)) : null,
-    sessionTokens: standing ? standing.definitions + standing.instructions : null,
-    /** Of 100 questions about something else, how many it answers with nothing. */
-    silent: whole(absent) ? part(strangers, (question) => question.empty) : null,
-  };
-});
-const isCompared = compared.every((tool) => tool.found.every(Boolean) && tool.silent !== null);
-const timed = SETS.map((set) => result("nightbook", set, "time")).find(Boolean);
-const run = timed && middle(timed.repeats.map((repeat) => repeat.ms_median));
+const [, arrives, leaves] = found(
+  between,
+  /took (\d+) s to reach the new computer, and (\d+) s to come from it/,
+  "The first notes of a new computer",
+);
+
+// The table in the README, word for word
+const [, asked, table] = found(
+  readme,
+  /## Benchmark\n\n(\d+) questions about long coding sessions[\s\S]*?\n(\|[\s\S]*?)\n\n/,
+  "The comparison",
+);
+const cellsOf = (line) =>
+  line
+    .split("|")
+    .slice(1, -1)
+    .map((cell) => cell.trim());
+const [heads, , ...tools] = table.split("\n").map(cellsOf);
 
 const bench = {
   commit: NodeChildProcess.execFileSync("git", ["-C", checkout, "rev-parse", "--short", "HEAD"], {
@@ -143,23 +138,49 @@ const bench = {
   }).trim(),
   limits,
   search,
-  // Not in Nightbook's bench/ yet: questions answered from the conversation alone, and from the whole log.
-  study: { onlyConversation: null, everything: null },
-  cost: {
-    sessionTokens:
-      compared[0].sessionTokens ??
-      numberIn(read("README.md"), /cost a session about (\d+) tokens/, "The tokens of a session"),
-    answerTokens: compared[0].answerTokens,
-    questionMs: run ? Math.round(run) : null,
+  // The paper has no result yet: questions answered from the conversation alone, and from the whole log.
+  study: {
+    projects: numberIn(
+      paper,
+      /\*\*Design\.\*\* (\d+) public projects/,
+      "The projects of the study",
+    ),
+    onlyConversation: null,
+    everything: null,
   },
-  compare: isCompared ? { sets: SETS, tools: compared } : null,
+  cost: {
+    sessionTokens: numberIn(readme, /cost a session about (\d+) tokens/, "The tokens of a session"),
+    question: found(
+      readme,
+      /A question takes (under half a second on a MacBook Air)/,
+      "The time",
+    )[1],
+    diskMb: numberIn(readme, /10,000 messages take about (\d+) MB/, "The size on the disk"),
+    restMb: numberIn(readme, /less than (\d+) MB of memory at rest/, "The memory at rest"),
+    searchMb: found(readme, /and (\d+ to \d+) MB while the search models work/, "The memory")[1],
+    peakGb: numberIn(readme, /up to ([\d.]+) GB for a second/, "The memory while loading"),
+  },
+  sharing: {
+    github: times(onGit),
+    tailscale: times(onTailnet),
+    arrives: Number(arrives),
+    leaves: Number(leaves),
+  },
+  compare: { questions: Number(asked), heads: heads.slice(1), tools },
   films: {},
 };
 
 // The films
 const MEDIA = NodePath.join(SITE, "public/nightbook");
 NodeFS.mkdirSync(MEDIA, { recursive: true });
-for (const film of ["tell-one-ask-another", "setup", "a-fact-changes"]) {
+for (const film of [
+  "tell-one-ask-another",
+  "setup",
+  "a-fact-changes",
+  "approves-itself",
+  "undo",
+  "finds",
+]) {
   const source = (kind) => NodePath.resolve(films, "films/out", `${film}.${kind}`);
   const target = (kind) => NodePath.join(MEDIA, `${film}.${kind}`);
   if (["mp4", "jpg"].every((kind) => NodeFS.existsSync(source(kind))))
@@ -186,44 +207,34 @@ const bundle = async (source, platform) => {
 };
 const memoryCode = await bundle(
   `export { World } from "./mock/world";
-   export { scene } from "./src/sky/scene";`,
+   export { graphOf } from "./src/sky/graph";
+   export { place } from "./src/sky/places";`,
   "node",
 );
 const temporary = from("web/.site-memory.mjs");
 NodeFS.writeFileSync(temporary, memoryCode);
 let marks;
 try {
-  const { World, scene } = await import(NodeURL.pathToFileURL(temporary).href);
-  const memory = new World("demo").handle("GET", "/map", new URLSearchParams(), {});
-  const drawn = scene(memory, { open: null, sessions: [], also: new Set() });
-  const numbers = new Map(drawn.marks.map((mark, i) => [mark.id, i]));
-  const title = new Map(
-    drawn.marks.filter((mark) => mark.kind === "project").map((mark) => [mark.id, mark.name]),
-  );
-  const projects = new Map(memory.projects.map((project) => [project.name, project]));
-  const { x, y, w, h } = drawn.bounds;
-  marks = {
-    bounds: { x: Math.round(x), y: Math.round(y), w: Math.round(w), h: Math.round(h) },
-    // Every visitor loads this, so ids are short and what goes without saying is left out.
-    marks: drawn.marks.map((mark) => {
-      const project = mark.kind === "project" ? projects.get(mark.id) : null;
-      const thread = numbers.get(mark.thread);
-      const twin = numbers.get(mark.twin);
-      return {
-        kind: mark.kind,
-        x: mark.x,
-        y: mark.y,
-        size: round(mark.size),
-        name: mark.name,
-        hint: project ? `${project.sessions} sessions, ${project.notes} notes` : mark.hint,
-        ...(mark.needs && { needs: true }),
-        ...(project && mark.bright < 1 && { bright: round(mark.bright, 2) }),
-        ...(thread !== undefined && { thread: String(thread) }),
-        ...(twin !== undefined && { twin: String(twin) }),
-        ...(!project && title.has(mark.project) && { project: title.get(mark.project) }),
-      };
-    }),
-  };
+  const { World, graphOf, place } = await import(NodeURL.pathToFileURL(temporary).href);
+  const graph = graphOf(new World("demo").handle("GET", "/map", new URLSearchParams(), {}));
+  const places = place(graph, {});
+  const all = [...graph.large, ...graph.small];
+  const numbers = new Map(all.map((mark, i) => [mark.id, String(i)]));
+  // Every visitor loads this, so ids are short and what goes without saying is left out.
+  marks = all.map((mark) => ({
+    kind: mark.kind,
+    at: places[mark.id].map(Math.round),
+    name: mark.name,
+    ...(mark.kind === "note"
+      ? { hint: mark.hint, on: mark.on.map((id) => numbers.get(id)) }
+      : // Not "Last used today.", which is true for a day.
+        { hint: mark.hint.split(". ")[0].replace(/\.$/, ""), notes: mark.notes }),
+    size: round(mark.size),
+    bright: round(mark.bright, 2),
+    ...(mark.shared && { shared: mark.shared }),
+    ...(mark.needs && { needs: true }),
+    ...(mark.twin && { twin: numbers.get(mark.twin) }),
+  }));
 } finally {
   NodeFS.rmSync(temporary);
 }

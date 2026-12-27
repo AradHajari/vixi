@@ -58,6 +58,7 @@ Vixi is an open-source control plane for coding agents. It gives the coding agen
 - [How it works](./nightbook-design.md) — What is kept, how an answer is found, and why.
 - [Sharing](./nightbook-sharing.md) — How computers join, what a place in between sees, and how something is erased.
 - [Security](./nightbook-security.md) — What is protected, how, and what is not.
+- [Benchmarks](./nightbook-comparison.md) — The same questions to Nightbook and to other memories.
 - [Paper](./nightbook-paper.md) — What a memory for coding agents must keep, and how we measured it.
 - [Demo videos](https://tavix.dev/memory) — Agents at work, and the map.
 

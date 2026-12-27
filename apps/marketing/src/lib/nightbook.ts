@@ -5,20 +5,10 @@ export const COMPLETE = false;
 
 type Missing<T> = T | null;
 
-interface Compared {
-  name: string;
-  found: ReadonlyArray<{ once: number; opened: number }>;
-  answerTokens: number;
-  sessionTokens: number;
-  silent: number;
-}
-
 /** Made by `scripts/sync-nightbook.mjs`. What has not been measured yet is null. */
-interface Bench extends Omit<typeof json, "study" | "cost" | "compare" | "films"> {
-  study: Record<"onlyConversation" | "everything", Missing<number>>;
-  cost: Record<"sessionTokens" | "answerTokens" | "questionMs", Missing<number>>;
-  compare: Missing<{ sets: readonly string[]; tools: readonly Compared[] }>;
-  films: Record<"tell-one-ask-another" | "setup" | "a-fact-changes", Missing<string>>;
+interface Bench extends Omit<typeof json, "study" | "films"> {
+  study: { projects: number } & Record<"onlyConversation" | "everything", Missing<number>>;
+  films: Record<keyof typeof json.films, Missing<string>>;
 }
 
 export const bench = json as Bench;

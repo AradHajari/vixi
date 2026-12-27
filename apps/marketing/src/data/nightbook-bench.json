@@ -1,12 +1,12 @@
 {
-  "commit": "eb74559",
+  "commit": "c6f1317",
   "limits": {
     "answerTokens": 1000,
     "readByReranker": 24,
     "passageCharacters": 700,
     "dimensions": 384,
     "standingTokens": 300,
-    "modelsMb": 360
+    "modelsMb": 325
   },
   "search": {
     "questions": 676,
@@ -25,17 +25,14 @@
         "inAnswer": 83.7
       }
     ],
-    "gate": {
-      "passes": {
-        "found": 2,
-        "near": 74,
-        "foreign": 23
-      },
-      "sure": {
-        "found": 5,
-        "near": 52,
-        "foreign": 4
-      }
+    "program": 82.5,
+    "foreign": {
+      "shown": 67,
+      "unmarked": 4
+    },
+    "near": {
+      "shown": 96,
+      "unmarked": 59
     },
     "outside": {
       "questions": 470,
@@ -43,18 +40,51 @@
     }
   },
   "study": {
+    "projects": 60,
     "onlyConversation": null,
     "everything": null
   },
   "cost": {
-    "sessionTokens": 770,
-    "answerTokens": null,
-    "questionMs": null
+    "sessionTokens": 640,
+    "question": "under half a second on a MacBook Air",
+    "diskMb": 30,
+    "restMb": 10,
+    "searchMb": "500 to 800",
+    "peakGb": 1.6
   },
-  "compare": null,
+  "sharing": {
+    "github": {
+      "least": 13,
+      "most": 54,
+      "middle": 26
+    },
+    "tailscale": {
+      "least": 0.6,
+      "most": 21,
+      "middle": 19
+    },
+    "arrives": 54,
+    "leaves": 109
+  },
+  "compare": {
+    "questions": 235,
+    "heads": ["In its first 1,000 tokens", "In the whole answer", "Tokens of the whole answer"],
+    "tools": [
+      ["**Nightbook**", "**61%**", "61%, or 77% when asked for 4,000", "966, or 3,256"],
+      ["Funes, as is and asked for text only", "54%, 56%", "80%, **81%**", "5,336, 5,654"],
+      ["MemPalace", "22%", "34%", "2,705"],
+      ["Longhand", "22%", "31%", "3,285"],
+      ["agentmemory", "19%", "26%", "3,777"],
+      ["ripgrep, without a memory", "10%", "17%", "4,000"],
+      ["ai-memory, which answers with pages to open", "0%", "0%", "1,952"]
+    ]
+  },
   "films": {
     "tell-one-ask-another": "59cbec2b",
-    "setup": "62c52d10",
-    "a-fact-changes": "eb1a2207"
+    "setup": "6ad6fccb",
+    "a-fact-changes": "eb1a2207",
+    "approves-itself": "6dfabb19",
+    "undo": "bb1653ae",
+    "finds": "ebf1b79e"
   }
 }

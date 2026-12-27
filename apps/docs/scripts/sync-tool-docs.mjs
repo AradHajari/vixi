@@ -21,12 +21,16 @@ const TOOLS = [
     name: "Nightbook",
     page: "https://tavix.dev/memory",
     install: "#quick-start",
-    videos: {},
+    videos: {
+      "films/out/tell-one-ask-another.gif": ["tell-one-ask-another", 1440, 900],
+      "films/out/a-fact-changes.gif": ["a-fact-changes", 1440, 900],
+    },
     pages: {
       "README.md": ["nightbook", "Guide"],
       "docs/DESIGN.md": ["nightbook-design", "How it works"],
       "docs/SHARING.md": ["nightbook-sharing", "Sharing"],
       "SECURITY.md": ["nightbook-security", "Security"],
+      "bench/compare/README.md": ["nightbook-comparison", "Benchmarks"],
       "docs/PAPER.md": ["nightbook-paper", "Paper"],
     },
   },

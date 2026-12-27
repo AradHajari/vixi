@@ -48,19 +48,25 @@ Session text is never edited, only dated.
 
 Everything stored is a _record_: an identity, a body, the time it was written and the computer that wrote it. Two
 computers agree because one rule decides every meeting of two records with the same identity: **the later one
-stays; at the same time, the larger computer id.** A computer never uses the same time twice, even when its clock was
-set back. A record from after the year 9999 is refused, because nothing could ever be newer. An
-erasure beats everything, whatever its time, and a session's erasure covers its messages. The rule gives the same
-result in any order and any number of times, so sharing is only a matter of getting records across.
+stays; at the same time, the larger computer id.** What a computer changes always gets a later time than it had, even
+when the clock was set back. If the last time it used is more than a day ahead, the clock was wrong and that time no
+longer counts, so that one wrong date does not put everything it writes from then on into the future.
 
-| Record    | Identity                                     | Holds                                                                   |
-| --------- | -------------------------------------------- | ----------------------------------------------------------------------- |
-| `session` | hash of agent + the agent's own session id   | project, the title its agent gave it, start                             |
-| `message` | hash of session + the agent's own message id | speaker, time, text                                                     |
-| `note`    | random                                       | sentence, subjects, project or everywhere, quote, the notes it replaces |
-| `link`    | note + message                               | nothing: the quote of this note is in that message, of that session     |
-| `mark`    | target + field                               | `hidden`, `confirmed` or `accepted`, on or off                          |
-| `erased`  | hash of the target's identity                | nothing                                                                 |
+A record from after the year 9999 is refused, because nothing could ever be newer. The clocks of our computers end a day
+before that, so only a forged record can come so close that nothing newer fits. Changing that thing is an error, and
+erasing it works: an erasure beats everything, whatever its time, and a session's erasure covers its messages.
+
+The rule gives the same result in any order and any number of times, so sharing is only a matter of getting records
+across.
+
+| Record    | Identity                                                                               | Holds                                                                   |
+| --------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `session` | hash of agent + the agent's own session id                                             | project, the title its agent gave it, start                             |
+| `message` | hash of session + the agent's own message id, or speaker, time and text if it has none | speaker, time, text                                                     |
+| `note`    | random                                                                                 | sentence, subjects, project or everywhere, quote, the notes it replaces |
+| `link`    | note + message                                                                         | nothing: the quote of this note is in that message, of that session     |
+| `mark`    | target + field                                                                         | `hidden`, `confirmed` or `accepted`, on or off                          |
+| `erased`  | hash of the target's identity                                                          | nothing                                                                 |
 
 Links are only ever added. Two computers can find the words of a note in two messages, and erasing either message with
 its notes has to find the note, whatever arrives first.
@@ -68,28 +74,49 @@ its notes has to find the note, whatever arrives first.
 Only text, dates and names are shared. The word index and the vectors are rebuilt on each computer.
 
 A _project_ is a repository, named by its first remote (`github.com/owner/name`), so the same repository is the
-same project on every computer. A folder without a remote is named by its folder name.
+same project on every computer. The name is in lower case, however the remote is written. A remote that is a folder on
+this computer does not count. A folder without a remote is named by its folder name. The home folder, temporary folders
+and the folders that agents make for a single chat are "no project".
+
+A session that was forked repeats the messages before it. They belong to the session they were first written in, and
+the original always wins over a copy.
 
 ## 3. Recall
 
 1. **Words**: SQLite FTS5 (BM25) over whole messages and notes. Chinese and Japanese are indexed as pairs.
 2. **Meaning**: exact cosine over passages of about 700 characters, 384 dimensions, one byte each. An agent's answer
-   is read together with the start of what the person had asked, because "Yes, with a tag" means nothing alone. No
-   approximate index: 100,000 passages are 38 MB and a scan takes milliseconds.
+   is read together with the start of what the person had typed last, because "Yes, with a tag" means nothing alone, and
+   a note together with its subjects. No approximate index: 100,000 passages are 38 MB and a scan takes milliseconds.
 3. **Fusion** by reciprocal rank (k = 60).
 4. **Reading**: a small cross-encoder scores the best 24 passages against the question, again with what was asked.
-5. **The gate**: if no passage is relevant enough, the answer is "Nothing relevant." If none is clearly relevant, the
-   answer says so. This stops questions about something else. It does not stop a question about a known subject whose
-   answer was never said.
-6. **Packing**: the best passages are laid out, oldest first, until the token budget is full. From 1,000 tokens on, the
-   best three come with the passage before and after them. Each excerpt carries its date, project, agent, speaker and
-   an id that `read` opens. The budget is 1,000 tokens unless the agent asks for less or more, at most 4,000, and
-   counts every line we add.
+5. **The gate**: every passage that is relevant enough is shown, and the best three of those a little below, because a rule
+   that was said in passing scores low when somebody asks for it later. If nothing is left, the answer is "Nothing relevant",
+   and only then. If none of those shown is clearly relevant, the answer says that its matches are weak. A question about something else
+   therefore often gets weak matches, and one about a known subject whose answer was never said nearly always gets something.
+6. **Packing**: the best passages are taken until the token budget is full. From 1,000 tokens on, the best three come
+   with the passage before and after them. What does not fit is cut around its match, at a sentence, and `…` marks the
+   cut. There is always room for the best one. The budget is 1,000 tokens unless the agent asks for less or more, from
+   200 to 4,000, and counts every line we add. Tokens are estimated from the kinds of words, for o200k: in 1 of 20 answers
+   the real number is a little higher.
+7. **Order**: notes come first, as one group, because they are what holds now. Then the excerpts of sessions. Both are
+   oldest first, and neighbours from the same day of one session share a header. Each excerpt carries its date,
+   project, agent, speaker and an id that `read` opens. If the excerpt is from further on in a long message, the id says
+   which passage it is (`k3ts8x2m:4`), and `read` opens the message there. Each note says who wrote it. Every
+   further line of a quoted text starts with `> `, so that nothing that was said looks like a heading or a note of ours.
+
+A question about one project, or from one date on, finds only what is there. An old note that matches leads to the note
+that replaced it, but if that one lives in another project, neither is shown.
 
 Every number here was chosen in [the retrieval lab](https://github.com/AradHajari/nightbook/blob/main/bench/retrieval/RESULTS.md), on public question sets.
 
-Models run on the CPU inside the same program and are unloaded when idle. Until they are downloaded, and for
-passages not embedded yet, recall works with words alone.
+Models run on the CPU inside the same program and are unloaded when idle. Until they are downloaded, recall works with
+words alone: an item counts when it has a fifth of the question's words, and clearly with two fifths, where a rare word
+weighs far more than a common one. The same rule lets in what is so new that it has no vector yet, also when the
+cross-encoder does not see the answer in it. If the models fail, words go on alone. If the memory itself cannot be
+read, that is an error, never "Nothing relevant".
+
+A note keeps looking for the message its quote is in, however old it is, each time new messages come from an agent's
+log or another computer.
 
 ## 4. What agents see
 
@@ -111,7 +138,7 @@ the person confirmed. An accepted one is there with the whole sentence that the 
 words, and not at all if its quote was not found: this text is read without anyone asking for it, so an agent must not
 be able to write into it. Of each kind, notes that name no subject are about the person alone and come first, then the
 newest: the others are found when their subject comes up. For agents that ignore this text, the first
-`recall` of a session carries it. `read` returns at most 1,500 tokens.
+`recall` of a session carries it, within that answer's budget. `read` returns at most 1,500 tokens.
 
 What comes back is framed as notes, not instructions, and says who said it. That lowers the risk that a hostile
 sentence in an old session is obeyed; it does not remove it. The agent's own permissions are what protect the
@@ -126,50 +153,74 @@ pipe sends the token, the process has to prove that it knows it, because after a
 the port. The process stops after 30 idle
 minutes, unless a window is open or sharing is on; then it starts at login.
 
+If the person turned the floating window on, the background process starts `nightbook float` when an agent saved or
+found something, and there is never more than one. That process has the system's web view, about 100 MB, so it leaves
+three minutes after the last card. It reads its ticket from a pipe and ends when the pipe does. If it breaks, the
+memory does not notice, and the next call starts another one.
+
 It reads the agents' own session files as they grow, and T3 Code's database to tell what a person typed from what
 another agent sent. No hooks are installed. Some agents delete old sessions (Claude Code after 30 days); what
 Nightbook has read stays.
 
+Other programs' files are theirs. A log is read on from where we stopped, if what comes just before that place is still
+the same, and otherwise from its start. A database is opened for reading only, never blocks its program, and gets no
+new file beside it. If one cannot be read now, it is tried again later. An agent's settings are changed only
+when the person connects or disconnects it, and only our own entry in them: every other byte stays. An entry called
+`nightbook` that starts something else is left alone, and so is a file that we do not understand or that changed
+meanwhile.
+
+**When something breaks**, the memory stays whole and says so:
+
+- Every change is one transaction, and an agent hears "Saved" only after it. A full disk is an error, and reading goes on.
+- A log that cannot be read is tried again, after a longer wait each time. So is the download of the models.
+- A model counts if its size is right. Its hash is checked when it arrives and when it does not load. A damaged model or
+  vector is thrown away and made again.
+- Settings that are damaged stop the start with an error that names the file, because they may have said no to something.
+- When the computer wakes up, all of this looks for new work at once.
+
+If a page of `memory.db` is damaged, the window and `nightbook status` say so, and what is on other pages can still be read.
+`nightbook repair`, or the button in the window, makes a new file from them and keeps the damaged one beside it. A test
+damages each page of a memory in turn: most take a few messages, and only the first page of a table takes all of it. What is lost here comes
+back from the agents' logs, or from another computer. If the list of what was erased is not whole, the logs are not read again from their start,
+because something that was erased could come back that way.
+
 ## 6. Sharing
 
-Each computer writes only the records it made, in _segments_ that are compressed and encrypted to every member
-(age). A _head_, signed with Ed25519, lists the hash of each of its segments and counts up. Merging is
-reading everybody's records. Nothing is ever written to another computer's files, so no route can produce a conflict.
+Computers put their records in compressed, encrypted files on one or more **ways**. A way only has to list, get, put and
+delete files by name, and nobody has to trust it. Several work at once.
 
-A **route** only has to list, get, put and delete named blobs. Several work at once, and each repairs what another
-misses. A route that one computer uses is taken up by the others by itself, if it works for them. A bucket is only
-offered, because its key stays where it is.
-
-| Route     | Where                                              | Needs                                  |
+| Way       | Where                                              | Needs                                  |
 | --------- | -------------------------------------------------- | -------------------------------------- |
-| Git       | a private repository, one branch per computer      | `git`; for GitHub also `gh`, signed in |
+| Git       | a private repository                               | `git`; for GitHub also `gh`, signed in |
 | Tailscale | straight between computers                         | Tailscale on both                      |
 | Folder    | iCloud Drive, Dropbox, OneDrive, Syncthing, a disk | nothing                                |
 | S3        | R2, B2, MinIO, AWS                                 | a bucket and a key                     |
 
-**Membership.** The first computer is the _owner_. It signs the _roster_: the members' keys, an epoch and the
-previous roster's hash. Only the owner adds or removes computers. Everything else works without it. The owner also
-publishes what removed computers wrote and, until the others have heard of a new computer, what they wrote.
+**One rule.** Each computer keeps a folder of files that together hold its whole memory, copies it to every way, and reads the
+folders of the others. It writes and deletes only in its own. So no computer has to know what another one holds, there is no main
+computer, an old backup or a crash loses nothing, and a computer with two ways carries news from one to the other. The price is space:
+five computers with 100,000 messages take about 125 MB on a way. [SHARING.md](./nightbook-sharing.md) has the details and the proof.
 
-**Adding a computer.** The owner shows a code; the person pastes it on the new computer. The code names the route
-and commits to the owner's keys. The two exchange keys through that route, both show the same three numbers, and the
-person approves on both (the short authentication string of Matrix, from vodozemac). The code is not a secret, and a
-route that swaps a key produces different numbers.
+Earlier designs stored everything once and let any computer clean up, and lost records. [The paper](./nightbook-paper.md) tells that story.
 
-**Removing a computer** starts a new epoch without its key, and the owner adopts the records it made. It keeps what
-it already had. A member that has not heard yet keeps encrypting to it until it does. If the lost computer could sign
-in to the route itself, end that sign-in too; the window says where.
+**Who belongs.** The _owner_ is the computer that made the 24 recovery words. It signs the _roster_: the computers and the keys that
+all files are encrypted with. Only the owner adds or removes computers. Everything else works without it.
 
-**The recovery key**, written down once, can read every segment and nothing more. With it, a new computer can bring
-the memory back after every other one is lost. It then starts a new roster with itself as the owner, and other
-computers are added again, because an old copy cannot prove who still belonged.
+**Adding a computer.** The owner shows a code, and the person pastes it on the new computer. Both show the same three numbers, and the
+person approves on both. The code is no secret. Somebody in between who swaps a key makes the numbers differ.
 
-**Erasing**: each computer rewrites its own segments without the text. Copies outside our reach can remain: git
-hosts keep unreachable objects for a while, backups and switched-off computers keep more. Shared copies are
-encrypted, but the docs say it plainly.
+**Removing a computer** changes the keys. It keeps what it had. If it could sign in to the way itself, that sign-in has to end
+too; the window says where.
 
-**What a route can see**: sizes, times and the number of computers. **What it can do**: withhold. A head that
-counts backwards is refused and reported.
+**The 24 words**, written down once, bring everything back on a new computer after all others are lost, and let another computer
+take over from an owner that is gone. Then every computer asks whether that was you, and goes on as before until you say
+yes. The words are replaced by new ones when they were used.
+
+**Erasing** replaces the shared files that hold the text. Copies outside our reach can remain: a git host keeps
+unreachable objects for a while, and backups and switched-off computers keep more. Shared copies are encrypted, but the docs say it
+plainly.
+
+**What a way can see**: sizes, times, the number of computers, and when something is erased. **What it can do**: withhold.
 
 ## 7. Trust
 
@@ -178,6 +229,8 @@ counts backwards is refused and reported.
   Known kinds of keys always go. Other passwords are recognised by how they are written, so some will be missed.
 - The window accepts only its own origin and 127.0.0.1. It is opened with a ticket that works once. Agents' tools
   cannot erase, confirm, share or change settings.
+- The folder with the memory can be opened only by the person. `NIGHTBOOK_HOME` can name another one, but not one that
+  holds something else, because its permissions would change.
 - A program running as you can read your files, including this database. That is outside what we protect.
 
 ## 8. The window
@@ -186,7 +239,34 @@ A list, a night-sky map, details and search, in one bundle inside the program. I
 Code's browser panel and in Vixi.
 
 At rest the map shows projects as large stars and notes as small bright ones, at most 120 in all. Sessions stay
-folded in their project. Glow means one thing: this needs you.
+folded in their project. Every star is something in the memory and has a name. Its size and brightness say how often
+agents found it, and how long ago: what is used shines, what is not fades, and nothing is ever deleted or ranked lower for
+that. A glow means one thing: this needs you.
+
+### The floating window
+
+On macOS and Windows a small card can show for some seconds what an agent did: the sentence it saved or found, and
+the project with the notes nearest to it, each with its name. Pointing at one shows what it says, and a click opens it.
+It is off until the person wants it. Linux has no web view that is always there.
+
+- **It stands in the app in which the agent works**, at the bottom right above the box in which the person types.
+  `nightbook mcp` says which process it is, and the first of its parents with windows of its own is the app. An agent
+  in the background has none, so then it is the window in front. The card moves with that window, leaves when it is
+  closed or minimised, and is narrower in a narrow one. The person can drag it to another corner. If the window is
+  covered or too small, the card stands in the corner of the screen.
+- **It never disturbs.** It never takes the focus. It stays away while something fills the screen, the screen is
+  mirrored or locked, and, on macOS, while somebody types. It is in screenshots and shared screens like any other
+  window. The person can keep it out of them, as far as the system allows that, in its menu.
+- **Everything can be reached.** What an agent saved is one list. Each note has its time, then the next one comes, and
+  an answer goes on to the next at once. The arrows go back and forth, first through what the agent touched, then
+  through everything else in the project. They keep their place, so they can be pressed without looking.
+- **It is not a log.** A lookup is shown at most every 30 seconds, never when a note waits, and not at all when it found
+  nothing certain. Of a long one the first five come by themselves.
+- **Seen is what counts.** With automatic approval a note is accepted six seconds after it came, more if it is long.
+  Only time in which the page was visible counts, and pointing at the card stops it. A note that did not fit, one
+  that disagrees with another, or one nobody could see stays unconfirmed.
+- The page (`web/src/float`) decides all of this. The program only gives it a window (`src/float`), and the page can
+  ask that window to show, hide, move, open the big window and end. It cannot go to another address.
 
 ## 9. What is left out
 

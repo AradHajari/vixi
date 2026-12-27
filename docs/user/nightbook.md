@@ -13,32 +13,50 @@ today, also on your other machine.
 
 <p class="tool-actions"><a href="https://github.com/AradHajari/nightbook">Read the code</a><a href="#quick-start">Install it</a><a href="https://tavix.dev/memory">Watch the demos</a></p>
 
-PENDING hero video
-
-Nightbook reads the sessions your agents already keep, and gives every agent a few small tools to search them and to save
-notes. One program, no account, no server, no API key. It runs on your computer, and your computers share it
-end-to-end encrypted.
-
 </header>
 
 <section class="tool-part tool-benchmark">
 
 ## Benchmark
 
-PENDING
+235 questions about long coding sessions, the same sessions for every tool, one call to its search as an agent would make it. Does the
+answer hold the evidence?
+
+|                                             | In its first 1,000 tokens |              In the whole answer | Tokens of the whole answer |
+| ------------------------------------------- | ------------------------: | -------------------------------: | -------------------------: |
+| **Nightbook**                               |                   **61%** | 61%, or 77% when asked for 4,000 |              966, or 3,256 |
+| Funes, as is and asked for text only        |                  54%, 56% |                     80%, **81%** |               5,336, 5,654 |
+| MemPalace                                   |                       22% |                              34% |                      2,705 |
+| Longhand                                    |                       22% |                              31% |                      3,285 |
+| agentmemory                                 |                       19% |                              26% |                      3,777 |
+| ripgrep, without a memory                   |                       10% |                              17% |                      4,000 |
+| ai-memory, which answers with pages to open |                        0% |                               0% |                      1,952 |
+
+Funes finds more when an agent reads a long answer, Nightbook when it reads a short one, though against Funes with text
+only that difference is not clear. On short chats most tools are close together. We tuned Nightbook's search on
+these public questions and did not tune the others, so read this with care. [The comparison](./nightbook-comparison.md) has two more
+sets, where Nightbook loses, and how everything was measured.
 
 </section>
 
 <section class="tool-part tool-cards">
 
-- **It answers, or says "Nothing relevant."** An answer is at most 1,000 tokens, quotes what was really said, and says
-  who said it and when. PENDING one number.
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/nightbook/posters/tell-one-ask-another-1440.webp?v=59cbec2b" src="https://tavix.dev/nightbook/tell-one-ask-another.mp4?v=59cbec2b" aria-label="Tell Claude Code once, and Codex knows it"><a href="https://tavix.dev/memory">Tell Claude Code once, and Codex knows it</a></video>
+
+<sub>Played by Claude Opus 5.6 and GPT-6.3. Waiting is cut. [Video](https://github.com/AradHajari/nightbook/blob/main/films/out/tell-one-ask-another.mp4)</sub>
+
+Nightbook reads the sessions your agents already keep, and gives every agent a few small tools to search them and to save
+notes. One program, no account, no server, no API key. It runs on your computer, and your computers share it
+end-to-end encrypted.
+
+- **Short answers that quote.** About 1,000 tokens of what was really said, with who said it and when. When nothing fits,
+  it says "Nothing relevant" or warns that the matches are weak. [How it compares](#benchmark).
 - **It keeps what was said, not summaries.** No language model runs when something is stored, so storing is free and
   nothing is made up.
-- **Small.** PENDING sessions = MB. Reasoning and tool output stay in your agents' own logs.
+- **Small.** 10,000 messages take about 30 MB on your disk. Reasoning and tool output stay in your agents' own logs.
 - **You decide what is true.** A note that an agent saves says "unconfirmed" until you approve it, and an agent cannot
   hide or replace one you approved.
-- **Share it the way you like**: a private GitHub repository, Tailscale, a cloud folder, S3, or several at once. They see
+- **Share it the way you like.** A private GitHub repository, Tailscale, a cloud folder, S3, or several at once. They see
   only encrypted files.
 - **You see it work.** A map of your projects and notes, a card in the chat when an agent uses the memory, and a small
   window where you approve or forget what it saved.
@@ -64,7 +82,7 @@ irm https://raw.githubusercontent.com/AradHajari/nightbook/main/install.ps1 | ie
 This downloads one program, checks it, and runs `nightbook setup`: it asks which of your agents to connect and opens the
 window. Restart those agents, and ask one "what did we work on last week?"
 
-The first minutes, search works by words only. In the background Nightbook downloads two small models (360 MB) and
+The first minutes, search works by words only. In the background Nightbook downloads two small models (325 MB) and
 reads your sessions, after which it also understands meaning.
 
 | Agent                                                     |       Past sessions       |       Memory tools        |
@@ -93,8 +111,11 @@ That is all, and it works in the terminal too: `nightbook share` on the first an
 | A folder                | iCloud Drive, Dropbox, OneDrive, Syncthing, a disk       | People who already have one                          |
 | S3                      | A bucket and a key                                       | Your own storage                                     |
 
-Turn on several and each covers for the others. Write down the recovery key, 24 words, once: with it a new computer can
-bring everything back after you lose all the others.
+While you work, a note is on the other computer within about a minute over GitHub, and within about 20 seconds over Tailscale
+([measured](https://github.com/AradHajari/nightbook/blob/main/bench/sharing/RESULTS.md#between-two-real-computers)).
+
+Turn on several, and each covers for the others. Write down the 24 recovery words once: with them a new computer brings
+everything back after you lose all the others.
 
 </section>
 
@@ -110,7 +131,7 @@ bring everything back after you lose all the others.
 | `forget`   | Hides something. You can bring it back                                  |
 | `show`     | Shows you the window, inside the chat in apps that can, such as T3 Code |
 
-Their descriptions cost a session about 770 tokens. Nothing else is added to your prompts, except notes you approved that
+Their descriptions cost a session about 640 tokens. Nothing else is added to your prompts, except notes you approved that
 hold everywhere, at most 300 tokens.
 
 </section>
@@ -120,9 +141,12 @@ hold everywhere, at most 300 tokens.
 ## What you see
 
 - **In the chat.** Apps that can show windows in a conversation, such as T3 Code and Vixi, show a card where an agent
-  found or saved something: the words, and its stars on the map.
-- **On your screen** (macOS and Windows, off until you turn it on). A small window shows for a few seconds what an agent
-  saved or found, in every app. Approve or forget it there. It never takes the focus.
+  found or saved something: the words, and its stars on the map, each with its name. A new card goes through them once
+  by itself, and its arrows lead to everything else in the project.
+- **On your screen** (macOS and Windows, off until you turn it on). For a few seconds, a small window in the bottom
+  corner of the app your agent works in shows what it saved or found, one note after the other, and what is near it.
+  Approve or forget it there, or go back and forth with the arrows. It never takes the focus, and its menu can keep it
+  out of screenshots and shared screens.
 - **Automatic approval** (off until you turn it on). Say nothing while that window shows a new note, and it is approved. An
   agent that hears something newer can still correct such a note, unlike one you approved yourself.
 
@@ -134,7 +158,13 @@ All three are under **Settings**.
 
 ## See it work
 
-PENDING demos
+**A fact changes, and the old one stays readable**
+
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/nightbook/posters/a-fact-changes-1440.webp?v=eb1a2207" src="https://tavix.dev/nightbook/a-fact-changes.mp4?v=eb1a2207" aria-label="Delivery moves from Tuesday to Thursday"><a href="https://tavix.dev/memory">Delivery moves from Tuesday to Thursday</a></video>
+
+<sub>Played by Claude Opus 5.6. Waiting is cut. [Video](https://github.com/AradHajari/nightbook/blob/main/films/out/a-fact-changes.mp4)</sub>
+
+PENDING setup, the window, the small window, two computers
 
 </section>
 
@@ -146,6 +176,9 @@ PENDING demos
 - **It cannot know what was never said.** A question about a known subject with an answer that was never given can still
   bring back passages. They are quotes, so the agent can see that they do not answer it.
 - **A new session is found by its words at once, and by its meaning within a minute or so.**
+- **It needs less than 10 MB of memory at rest**, and 500 to 800 MB while the search models work and for five minutes after.
+  While they load, it needs up to 1.6 GB for a second. A question takes under half a second on a MacBook Air.
+- **A damaged memory file** is repaired with `nightbook repair`, which saves everything that can still be read.
 - **Uninstall** with `nightbook uninstall`. Your memory stays in `~/.nightbook` until you delete that folder.
 - The whole command line: `nightbook --help`.
 
@@ -156,7 +189,7 @@ PENDING demos
 ## How it works
 
 [Design](./nightbook-design.md) · [Sharing protocol](./nightbook-sharing.md) · [Security](./nightbook-security.md) ·
-[Comparison](https://github.com/AradHajari/nightbook/blob/main/docs/COMPARISON.md) · [Paper](./nightbook-paper.md) · [Contributing](https://github.com/AradHajari/nightbook/blob/main/CONTRIBUTING.md)
+[Comparison](./nightbook-comparison.md) · [Paper](./nightbook-paper.md) · [Contributing](https://github.com/AradHajari/nightbook/blob/main/CONTRIBUTING.md)
 
 </section>
 
@@ -165,6 +198,7 @@ PENDING demos
 ## License
 
 [MIT](https://github.com/AradHajari/nightbook/blob/main/LICENSE). The search models are [bekko-embedding-v1-a8m](https://huggingface.co/hotchpotch/bekko-embedding-v1-a8m)
-and [hs-rerank-1](https://huggingface.co/hindsight-ai/hs-rerank-1), both MIT, downloaded from Hugging Face.
+and [hs-rerank-1](https://huggingface.co/hindsight-ai/hs-rerank-1), both MIT, downloaded from Hugging Face. Each release
+lists the licences of what is built in, in `THIRD-PARTY.txt`.
 
 </section>

@@ -9,23 +9,29 @@ import { CodeBlock, FeatureEnd, HairlineList, InstallSteps } from "./feature";
 import { PageHero } from "./parts";
 import { Code, Dim, HardPart, number, Part, Text } from "./tool-page";
 
-const { compare, cost, limits, search, study } = bench;
+const { compare, cost, limits, search, sharing, study } = bench;
 const source = (path: string) => `${repo}/blob/main/${path}`;
 
 const RAW = repo.replace("https://github.com", "https://raw.githubusercontent.com");
 const UNIX = `curl -fsSL ${RAW}/main/install.sh | sh`;
 const WINDOWS = `irm ${RAW}/main/install.ps1 | iex`;
 
-const FILMS = [
-  {
-    file: "tell-one-ask-another",
-    label: "Claude Code is told never to release on a Friday, and Codex knows it",
-    heading: "Tell one, ask another",
-    body: "",
-  },
+interface Film {
+  file: keyof typeof bench.films;
+  /** What it shows, for those who cannot see it. */
+  label: string;
+  heading?: string;
+  body?: string;
+}
+
+const OPENING: Film = {
+  file: "tell-one-ask-another",
+  label: "Claude Code is told never to release on a Friday, and Codex knows it",
+};
+const FILMS: Film[] = [
   {
     file: "setup",
-    label: "One line installs Nightbook, and the past sessions are already in it",
+    label: "One line installs Nightbook, and the past conversations are already in it",
     heading: "It starts with your past",
     body: "It reads the logs your agents already keep on your disk, so the first question can be about last month.",
   },
@@ -35,12 +41,27 @@ const FILMS = [
     heading: "It knows what is true now",
     body: "Delivery moves from Tuesday to Thursday. Agents get the new day, and can still say what it was before.",
   },
-] as const;
-const films = FILMS.flatMap((film) => {
-  const version = given(bench.films[film.file], `the film ${film.file}`);
-  return version ? [{ ...film, version }] : [];
-});
-const [opening, ...otherFilms] = films;
+];
+const SMALL_WINDOW: Film[] = [
+  {
+    file: "finds",
+    label: "The small window shows what an agent found, and the notes near it",
+    heading: "See what it finds",
+    body: "What the agent found, and what is near it.",
+  },
+  {
+    file: "approves-itself",
+    label: "The small window shows a new note, and it is approved when nobody says anything",
+    heading: "Say nothing",
+    body: "With automatic approval, a new note is approved if you let it be.",
+  },
+  {
+    file: "undo",
+    label: "Undo is pressed in the small window, and the note waits for a yes",
+    heading: "Or change your mind",
+    body: "Undo, and the note waits for your yes.",
+  },
+];
 
 /** A number from the benchmark file, or a mark in its place that nobody can overlook. */
 function Num({
@@ -73,6 +94,20 @@ function Facts({ facts }: { facts: ReadonlyArray<readonly [ReactNode, string]> }
   );
 }
 
+function Play({ film, sizes }: { film: Film; sizes?: string }) {
+  const version = given(bench.films[film.file], `the film ${film.file}`);
+  if (!version) return <mark className="nb-missing">The film {film.file} is not there yet</mark>;
+  return (
+    <DemoVideo
+      folder="nightbook"
+      file={film.file}
+      version={version}
+      label={film.label}
+      sizes={sizes}
+    />
+  );
+}
+
 function Hero() {
   return (
     <>
@@ -96,49 +131,31 @@ function Hero() {
           Read the docs
         </PillLink>
       </PageHero>
-      {opening && (
-        <div className="container-wide">
-          <DemoVideo
-            folder="nightbook"
-            file={opening.file}
-            version={opening.version}
-            label={opening.label}
-          />
-          <p className="feature-note mx-auto mt-6 max-w-[620px] text-center text-[16px] leading-relaxed text-muted">
-            Works with Claude Code, Codex, Gemini CLI, Antigravity, OpenCode, Pi, Cursor and every
-            other MCP client. The agents in the film and their words are real, the coffee shop is
-            made up.
-          </p>
-        </div>
-      )}
+      <div className="container-wide">
+        <Play film={OPENING} />
+        <p className="feature-note mx-auto mt-6 max-w-[620px] text-center text-[16px] leading-relaxed text-muted">
+          Played by Claude Opus 5.6 and GPT-6.3. Waiting is cut, and the coffee shop is made up.
+          Nightbook works with Claude Code, Codex, Gemini CLI, Antigravity, OpenCode, Pi, Cursor and
+          every other MCP client.
+        </p>
+      </div>
     </>
   );
 }
 
-function MoreFilms() {
+function FilmRow({ films, sizes }: { films: readonly Film[]; sizes: string }) {
   return (
-    <Section id="films" aria-labelledby="films-title">
-      <h2 id="films-title" className="sr-only">
-        More films
-      </h2>
-      <div className="nb-films">
-        {otherFilms.map((film) => (
-          <figure key={film.file}>
-            <DemoVideo
-              folder="nightbook"
-              file={film.file}
-              version={film.version}
-              label={film.label}
-              sizes="(min-width: 1248px) 580px, (min-width: 900px) 46vw, calc(100vw - 32px)"
-            />
-            <figcaption>
-              <h3>{film.heading}</h3>
-              <p>{film.body}</p>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </Section>
+    <div className="nb-films" data-films={films.length}>
+      {films.map((film) => (
+        <figure key={film.file}>
+          <Play film={film} sizes={sizes} />
+          <figcaption>
+            <h3>{film.heading}</h3>
+            <p>{film.body}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
   );
 }
 
@@ -151,13 +168,13 @@ function SkyMap() {
           data-map-keys
           role="application"
           tabIndex={0}
-          aria-label="A map of twelve made-up projects and their notes. Arrow keys move between them, Enter picks one."
+          aria-label="A map of twelve made-up projects and their notes. Arrow keys move between them, Enter opens one, Escape closes it."
         >
           <canvas aria-hidden />
         </div>
         <p data-said aria-live="polite">
-          <strong>Large stars are projects, small ones are notes.</strong> The ones that glow wait
-          for you: to approve them, or to say which of two is right.
+          <strong>Large stars are projects and subjects, small ones are notes.</strong> Pick a large
+          one to open it. The notes that glow wait for you.
         </p>
       </div>
     </Reveal>
@@ -196,10 +213,12 @@ function Kept() {
       </Reveal>
       <Text className="mt-12">
         <p>
-          <strong>Is that enough?</strong> From what was said alone,{" "}
-          <Num of={study.onlyConversation} name="study.onlyConversation" /> of 100 questions could
-          be answered. From the whole log, in as many tokens, it was{" "}
-          <Num of={study.everything} name="study.everything" />.
+          <strong>Is that enough?</strong> We asked questions about {study.projects} public
+          projects. From what was said alone,{" "}
+          <Num of={study.onlyConversation} name="study.onlyConversation" /> of 100 were answered.
+          From the whole log, in as many tokens, it was{" "}
+          <Num of={study.everything} name="study.everything" />. The study is too small to settle
+          it, so we call it exploratory. <a href={source("docs/PAPER.md")}>The paper</a>
         </p>
         <p>
           <strong>Agents can also save a note:</strong> one sentence that will matter later. It says
@@ -230,13 +249,13 @@ const STEPS = [
 ];
 
 function Finding() {
-  const { passes, sure } = search.gate;
+  const { foreign, program } = search;
   return (
     <Part
       id="finding"
       tone="mist"
       title="How an answer is found"
-      lead={`Three steps, all on your own computer. At the end, the right message is in the answer for ${measured("reranker")} of 100 questions, and the answer is at most ${number(limits.answerTokens)} tokens long.`}
+      lead={`Three steps, all on your own computer. Each one brings the right message into more of the answers, which are about ${number(limits.answerTokens)} tokens long.`}
     >
       <Reveal as="ol" className="nb-steps">
         {STEPS.map((step) => (
@@ -255,15 +274,14 @@ function Finding() {
         ))}
       </Reveal>
       <Small>
-        {search.questions} public questions, in our lab with the program's models and rules. The
-        settings were chosen on these same questions. An outside check, LongMemEval-S, has the right
-        session among the first five for {search.outside.first5}% of {search.outside.questions}{" "}
-        questions. <a href={source("bench/retrieval/RESULTS.md")}>Every table</a>
+        {search.questions} public questions, in our lab. The settings were chosen on these same
+        questions. The finished program reaches {program}%, because it counts everything it adds to
+        an answer. <a href={source("bench/retrieval/RESULTS.md")}>Every table</a>
       </Small>
 
       <HardPart
-        title="When there is nothing, it says so"
-        href={source("bench/retrieval/RESULTS.md#5-nothing-relevant")}
+        title="When it is not sure, it says so"
+        href={source("bench/retrieval/RESULTS.md#8-the-bar-again")}
         link="How the bar was set"
         visual={
           <Code>
@@ -274,9 +292,9 @@ function Finding() {
         }
       >
         <p>
-          Of 100 questions about something that was never a subject, {100 - passes.foreign} get this
-          one line. All but {sure.foreign} of the others get passages with the warning “weak
-          matches”.
+          Of 100 questions about something that was never a subject, {100 - foreign.shown} get this
+          one line. Nearly all others get passages under a warning: “Weak matches: they may not
+          answer this.” Only {foreign.unmarked} come without it.
         </p>
       </HardPart>
 
@@ -284,33 +302,30 @@ function Finding() {
       <Facts
         facts={[
           [
-            <Num key="session" of={cost.sessionTokens} name="cost.sessionTokens">
-              {(n) => `~${number(n)}`}
-            </Num>,
-            `tokens in every session, and at most ${limits.standingTokens} more for notes that hold everywhere`,
+            `~${number(cost.sessionTokens)}`,
+            `tokens in every session, and at most ${limits.standingTokens} more for notes you approved that hold everywhere`,
           ],
-          [
-            <Num key="answer" of={cost.answerTokens} name="cost.answerTokens" />,
-            "tokens for a typical answer, only when an agent asks",
-          ],
-          [
-            <Num key="time" of={cost.questionMs} name="cost.questionMs">
-              {(n) => `${number(n)} ms`}
-            </Num>,
-            "for a question, on your own processor",
-          ],
+          [`~${number(limits.answerTokens)}`, "tokens for an answer, only when an agent asks"],
+          ["< 0.5 s", "for a question on a MacBook Air"],
+          [`~${cost.diskMb} MB`, "on your disk for 10,000 messages"],
         ]}
       />
+      <Small>
+        It needs less than {cost.restMb} MB of memory at rest, and {cost.searchMb} MB while it
+        searches and for five minutes after. While its models load, it needs up to {cost.peakGb} GB
+        for a second.
+      </Small>
     </Part>
   );
 }
 
+/** An example. Both folders hold the whole memory, so the same records have the same name in both. */
 const PLACE = [
-  ["7c1e…/head", "4 KB", "09:14"],
-  ["7c1e…/b04f…", "61 KB", "09:14"],
-  ["e93a…/head", "4 KB", "08:52"],
-  ["e93a…/1d7a…", "214 KB", "Monday"],
-  ["roster/2", "3 KB", "Monday"],
+  ["7c1e…/b04f…", "214 KB", "Monday"],
+  ["7c1e…/5a2e…", "3 KB", "09:14"],
+  ["7c1e…/roster…", "3 KB", "Monday"],
+  ["e93a…/b04f…", "214 KB", "Monday"],
+  ["e93a…/5a2e…", "3 KB", "09:15"],
 ] as const;
 
 const Computer = ({ name, does }: { name: string; does: string }) => (
@@ -350,80 +365,102 @@ function Sharing() {
               ))}
             </tbody>
           </table>
-          <span>Sizes, times, and that there are two computers</span>
+          <span>Sizes, times, when something is erased, and that there are two computers</span>
         </div>
-        <Computer name="Your desktop" does="Only your computers can open it" />
+        <Computer name="Your desktop" does="Opens it with keys that only your computers have" />
       </Reveal>
+      <Facts
+        facts={[
+          [
+            `${sharing.github.middle} s`,
+            `until a new note is on the other computer over GitHub (${sharing.github.least} to ${sharing.github.most} s)`,
+          ],
+          [
+            `${sharing.tailscale.middle} s`,
+            `over Tailscale (${sharing.tailscale.least} to ${sharing.tailscale.most} s)`,
+          ],
+          [
+            `${sharing.leaves} s`,
+            "until everything from a computer that just joined is on the first one",
+          ],
+        ]}
+      />
       <Text className="mt-12">
+        <p>
+          <strong>Each computer has a folder of its own there.</strong> It holds the whole memory,
+          and only that computer writes in it. So an old copy or a broken computer cannot make the
+          others forget.
+        </p>
         <p>
           <strong>Three numbers let a computer in.</strong> Both screens show the same three, and
           you say so on both. If somebody in between had swapped a key, they would differ.
         </p>
+        <p>
+          <strong>24 words bring it all back</strong> if you lose every computer. Keep them like the
+          key to your home: whoever has them and gets at the files can read them too.
+        </p>
       </Text>
       <Small>
-        The files above are an example. <a href={source("docs/SHARING.md")}>The protocol</a>
+        The files above are an example. The times are medians from one run with a MacBook Air and a
+        MacBook Pro in one home. <a href={source("bench/sharing/RESULTS.md")}>The measurements</a>{" "}
+        and <a href={source("docs/SHARING.md")}>the protocol</a>
       </Small>
     </Part>
   );
 }
 
-const SET_NAMES: Record<string, string> = {
-  "funes-memory": "Long sessions",
-  "sharegpt-en": "Short chats",
-  "swe-chat-pt": "Portuguese",
-};
+/** In the README's table the best of a column is **bold**. */
+const Cell = ({ text }: { text: string }) =>
+  text.split("**").map((part, i) => (i % 2 ? <strong key={part}>{part}</strong> : part));
 
 function Benchmark() {
-  const results = given(compare, "compare");
   return (
     <Part
       id="benchmark"
       title="The same questions to other memories"
-      lead="Every tool got the same past sessions and was asked once, as an agent would. Did the words that answer the question come back?"
+      lead={`${compare.questions} questions about long coding sessions, the same sessions for every tool, one call to its search as an agent would make it. Does the answer hold the evidence?`}
     >
-      {results ? (
-        <Reveal className="vc-panel vc-scroll mt-12">
-          <table className="vc-table vc-results nb-compare">
-            <thead>
-              <tr>
-                <td />
-                {results.sets.map((set) => (
-                  <th key={set} scope="col">
-                    {SET_NAMES[set]}
-                  </th>
-                ))}
-                <th scope="col">Tokens an answer</th>
-                <th scope="col">Silent when it should be</th>
-              </tr>
-            </thead>
-            <tbody>
-              {results.tools.map((tool, i) => (
-                <tr key={tool.name}>
-                  <th scope="row" data-best={i === 0 || undefined}>
-                    {tool.name}
-                  </th>
-                  {tool.found.map((found, set) => (
-                    <td key={results.sets[set]} data-best={i === 0 || undefined}>
-                      {found.once}%
-                    </td>
-                  ))}
-                  <td data-best={i === 0 || undefined}>{number(tool.answerTokens)}</td>
-                  <td data-best={i === 0 || undefined}>{tool.silent}%</td>
-                </tr>
+      <Reveal className="vc-panel vc-scroll mt-12">
+        <table className="vc-table nb-compare">
+          <thead>
+            <tr>
+              <td />
+              {compare.heads.map((head) => (
+                <th key={head} scope="col">
+                  {head}
+                </th>
               ))}
-            </tbody>
-          </table>
-        </Reveal>
-      ) : (
-        <p className="mt-12">
-          <mark className="nb-missing">The comparison is not finished yet</mark>
+            </tr>
+          </thead>
+          <tbody>
+            {compare.tools.map(([name, ...cells]) => (
+              <tr key={name}>
+                <th scope="row">
+                  <Cell text={name!} />
+                </th>
+                {cells.map((cell, i) => (
+                  <td key={compare.heads[i]}>
+                    <Cell text={cell} />
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Reveal>
+      <Text className="mt-12">
+        <p>
+          <strong>Funes finds more when an agent reads a long answer,</strong> Nightbook when it
+          reads a short one, though against Funes with text only that difference is not clear. On
+          short chats most tools are close together.
         </p>
-      )}
-      <Small>
-        We made this comparison, and Nightbook's search was tuned on these question sets. The others
-        ran with their default settings. Some answer with pointers for the agent to open, which this
-        table does not count. <a href={source("bench/compare/README.md")}>All tables</a>
-      </Small>
+        <p>
+          We made this comparison. We tuned Nightbook's search on these public questions and did not
+          tune the others, so read it with care.{" "}
+          <a href={source("bench/compare/README.md")}>The comparison</a> has two more sets, where
+          Nightbook loses, and how everything was measured.
+        </p>
+      </Text>
     </Part>
   );
 }
@@ -435,7 +472,7 @@ const LIMITS = [
   ],
   [
     "Know that an answer was never given",
-    `If the subject is known and the answer is not, ${search.gate.passes.near} of 100 questions still bring back passages. They are quotes with a date and a name, so the agent can see that they do not answer.`,
+    `If the subject is known and the answer is not, ${search.near.shown} of 100 questions still bring back passages, ${search.near.unmarked} of them without a warning. They are quotes with a date and a name, so the agent can see that they do not answer.`,
   ],
   ["Keep projects apart", "Every agent you connect can search the whole memory."],
   [
@@ -488,7 +525,19 @@ function MemoryPageBody() {
   return (
     <>
       <Hero />
-      {otherFilms.length > 0 && <MoreFilms />}
+      <Section id="films" aria-labelledby="films-title">
+        <h2 id="films-title" className="sr-only">
+          More films
+        </h2>
+        <FilmRow
+          films={FILMS}
+          sizes="(min-width: 1248px) 580px, (min-width: 900px) 46vw, calc(100vw - 32px)"
+        />
+        <Small>
+          The second one is played by Claude Opus 5.6. Waiting is cut, and the coffee shop is made
+          up.
+        </Small>
+      </Section>
       <Part
         id="map"
         tone="mist"
@@ -496,6 +545,22 @@ function MemoryPageBody() {
         lead="Your projects and notes are on a map, with every conversation behind them. This is the real one, with a made-up memory."
       >
         <SkyMap />
+      </Part>
+      <Part
+        id="small-window"
+        title="And a small window while you work"
+        lead="It shows for a few seconds what an agent saved or found, in any app, and never takes the focus. It is there on macOS and Windows, and off until you turn it on."
+      >
+        <div className="mt-12">
+          <FilmRow
+            films={SMALL_WINDOW}
+            sizes="(min-width: 1248px) 380px, (min-width: 900px) 31vw, calc(100vw - 32px)"
+          />
+        </div>
+        <Small>
+          Recordings of a real screen, played by Claude Opus 5.6. They are not cut and not sped up.
+          The coffee shop is made up.
+        </Small>
       </Part>
       <Kept />
       <Finding />

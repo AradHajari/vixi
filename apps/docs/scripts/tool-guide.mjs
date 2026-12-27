@@ -97,7 +97,16 @@ ${notes.join("\n\n")}
 
 ${[
   ...benchmark.map((part) => section(part, "tool-benchmark")),
-  section(rest.join("\n\n"), "tool-cards"),
+  // In a card the bold words stand on a line of their own, so a colon after them would start the next one.
+  section(
+    rest
+      .join("\n\n")
+      .replace(
+        /^- \*\*(.+?)\*\*: (.)/gm,
+        (_, name, first) => `- **${name}.** ${first.toUpperCase()}`,
+      ),
+    "tool-cards",
+  ),
   ...others.map((part) => section(part)),
 ].join("\n\n")}
 `;

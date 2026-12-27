@@ -10,16 +10,19 @@ async function drawMap(box: HTMLElement) {
   const canvas = box.querySelector("canvas")!;
   const said = box.querySelector<HTMLElement>("[data-said]")!;
   const legend = said.innerHTML;
-  const marks = map.marks.map((mark, i): Mark => ({
+  const marks = map.map((mark, i): Mark => ({
+    shared: 0,
     needs: false,
-    bright: 1,
-    thread: null,
     twin: null,
-    project: mark.kind === "project" ? mark.name : null,
+    on: [],
+    notes: 0,
     ...mark,
     kind: mark.kind as Mark["kind"],
     id: String(i),
   }));
+  const isLarge = ({ kind }: Mark) => kind !== "note";
+  const [large, small] = [marks.filter(isLarge), marks.filter((mark) => !isLarge(mark))];
+  let open: Mark | null = null;
   let picked: Mark | null = null;
 
   const say = (mark: Mark | null) => {
@@ -28,20 +31,29 @@ async function drawMap(box: HTMLElement) {
       return;
     }
     const name = document.createElement("strong");
-    name.textContent = mark.kind === "project" ? mark.name : (mark.project ?? "Everywhere");
-    const text = mark.hint || `${mark.name}, folded to keep the map calm.`;
-    said.replaceChildren(name, ` ${text}`, mark.needs ? " Waits for you." : "");
+    // A note is said whole: on the map its name can be cut.
+    name.textContent = isLarge(mark) ? mark.name : mark.hint;
+    said.replaceChildren(
+      name,
+      isLarge(mark) ? ` ${mark.hint}` : mark.needs ? " Waits for you." : "",
+    );
   };
   const pick = (mark: Mark | null) => {
-    picked = mark?.id === picked?.id ? null : mark;
-    const project = picked?.kind === "project" ? picked.project : null;
-    const lit = project
-      ? new Set(marks.filter((other) => other.project === project).map((other) => other.id))
-      : null;
-    sky.setLook({ selected: picked?.id ?? null, lit });
-    say(picked);
+    if (!mark || isLarge(mark)) {
+      open = mark?.id === open?.id ? null : mark;
+      picked = null;
+    } else {
+      picked = mark.id === picked?.id ? null : mark;
+      if (open && !mark.on.includes(open.id)) open = null;
+    }
+    sky.setLook({ selected: picked?.id ?? null, lit: null, open: open?.id ?? null });
+    say(picked ?? open);
   };
-  const sky = new Sky(canvas, { point: (at) => say(at?.mark ?? picked), pick });
+  const sky = new Sky(
+    canvas,
+    { point: (at) => say(at?.mark ?? picked ?? open), pick, moved: () => {} },
+    false,
+  );
 
   const paint = () =>
     sky.setTheme(currentTheme(), getComputedStyle(box).getPropertyValue("--sky").trim());
@@ -52,7 +64,8 @@ async function drawMap(box: HTMLElement) {
     sky.setCovered({ left: 0, right: 0, top: 0, bottom: said.offsetHeight });
     sky.resize(canvas.clientWidth, canvas.clientHeight, devicePixelRatio);
   }).observe(canvas);
-  sky.show({ marks, bounds: map.bounds, ring: null, places: {} }, false);
+  const places = Object.fromEntries(map.map(({ at }, i) => [i, at]));
+  sky.show({ large, small }, places, [], false);
   void document.fonts.ready.then(() => sky.setFontsReady());
 
   const at = (event: MouseEvent) => {
@@ -63,7 +76,9 @@ async function drawMap(box: HTMLElement) {
     if (event.pointerType === "mouse") sky.hover(...at(event));
   });
   canvas.addEventListener("pointerleave", () => sky.point(null));
-  canvas.addEventListener("click", (event) => sky.click(...at(event)));
+  canvas.addEventListener("click", (event) =>
+    sky.click(...at(event), matchMedia("(pointer: coarse)").matches),
+  );
 
   const steps: Record<string, [number, number]> = {
     ArrowLeft: [-1, 0],
@@ -76,9 +91,9 @@ async function drawMap(box: HTMLElement) {
     if (event.metaKey || event.ctrlKey || event.altKey) return;
     const step = steps[event.key];
     if (step) sky.step(...step);
-    else if (event.key === "Enter" && sky.pointedMark) pick(sky.pointedMark);
+    else if (event.key === "Enter" && sky.pointedMark) sky.pick(sky.pointedMark);
     else if (event.key === "Escape") {
-      if (picked) pick(null);
+      if (picked ?? open) pick(null);
       sky.point(null);
     } else return;
     event.preventDefault();
