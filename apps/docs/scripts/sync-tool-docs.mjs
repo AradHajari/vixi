@@ -22,6 +22,13 @@ const TOOLS = [
     page: "https://tavix.dev/chrome",
     install: "#quick-start",
     videos: {
+      "https://github.com/user-attachments/assets/a8e94b28-70b2-4972-b219-7a86649c6a1f": [
+        "sheets",
+        1440,
+        900,
+        "Gemini Helium builds a Google Sheet from five Wikipedia pages",
+      ],
+      "docs/media/live-demo.gif": ["live", 1920, 1080],
       "docs/media/sheets-demo.gif": ["sheets", 1440, 900],
       "docs/media/paint-demo.gif": ["starry-night", 1440, 900],
       "docs/media/cpu-demo.gif": ["cpu6502", 1440, 900],
@@ -29,6 +36,7 @@ const TOOLS = [
     pages: {
       "README.md": ["vixi-chrome", "Guide"],
       "docs/ARCHITECTURE.md": ["vixi-chrome-architecture", "How it works"],
+      "docs/PREVIEW.md": ["vixi-chrome-live-preview", "Live preview"],
       "SECURITY.md": ["vixi-chrome-security", "Security"],
       "docs/COMPARISON.md": ["vixi-chrome-comparison", "Benchmarks"],
       "docs/PROTOCOL.md": ["vixi-chrome-protocol", "Protocol"],
@@ -40,6 +48,12 @@ const TOOLS = [
     page: "https://tavix.dev/computer",
     install: "#quick-start",
     videos: {
+      "https://github.com/user-attachments/assets/7d2ff36f-e967-49ca-ae2c-0f8dd500d739": [
+        "sheet",
+        1440,
+        900,
+        "Gemini Helium turns a report and a whiteboard into one spreadsheet",
+      ],
       "docs/media/sheet-demo.gif": ["sheet", 1440, 900],
       "docs/media/painting-demo.gif": ["painting", 1440, 900],
       "docs/media/housing-demo.gif": ["housing", 1440, 900],
@@ -79,9 +93,13 @@ function rewrite(target, file, { repo, pages }) {
   return `${OWNER}/${repo}/blob/main/${inRepo}${anchor}`;
 }
 
-/** GitHub can only show the demos as sped-up GIFs. The site has the videos, so the docs play those. */
+/** GitHub shows the demos as GIFs or as films of its own. The site has the videos, so the docs play those. */
 function withVideos(text, { repo, page, videos }) {
   return text
+    .replace(/^https:\/\/github\.com\/user-attachments\/\S+$/gm, (film) => {
+      if (!videos[film]) throw new Error(`${repo}: which film is ${film}?`);
+      return `![${videos[film][3]}](${film})`;
+    })
     .replace(/\[?!\[([^\]]*)\]\(([^)\s]+)\)(?:\]\([^)\s]+\))?/g, (image, alt, target) => {
       if (!videos[target]) return image;
       const [file, width, height] = videos[target];
@@ -123,7 +141,7 @@ for (const tool of TOOLS.filter(({ repo }) => only.length === 0 || only.includes
     const heading =
       title.includes("Vixi") || file.endsWith("PAPER.md")
         ? title
-        : `${tool.name} ${title.toLowerCase()}`;
+        : `${tool.name} ${title.replace(/^The /, "").toLowerCase()}`;
     const repository = `${OWNER}/${tool.repo}`;
     const isGuide = file === "README.md";
     const front = `---\nsidebar:\n  label: ${label}\n${isGuide ? "mode: wide\n" : ""}---\n\n# ${heading}\n\n`;
