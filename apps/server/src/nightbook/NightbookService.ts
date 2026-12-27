@@ -1,0 +1,191 @@
+import {
+  type NightbookAnswer,
+  NightbookError,
+  type NightbookPage,
+  type NightbookRequest,
+} from "@t3tools/contracts";
+import * as HostProcess from "@t3tools/shared/HostProcess";
+import { resolveCommandPath } from "@t3tools/shared/shell";
+import * as Context from "effect/Context";
+import * as Effect from "effect/Effect";
+import * as FileSystem from "effect/FileSystem";
+import * as Layer from "effect/Layer";
+import * as Path from "effect/Path";
+import * as Schema from "effect/Schema";
+import * as Semaphore from "effect/Semaphore";
+import * as Digest from "effect/crypto/Digest";
+import * as SecureRandom from "effect/crypto/SecureRandom";
+import * as Hex from "effect/encoding/Hex";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
+
+import * as ProcessRunner from "../processRunner.ts";
+
+/** What Nightbook's background process writes about itself when it starts. */
+const Address = Schema.Struct({
+  port: Schema.Number,
+  token: Schema.String,
+});
+type Address = typeof Address.Type;
+
+const decodeAddress = Schema.decodeEffect(Schema.fromJsonString(Address));
+const decodeHello = Schema.decodeEffect(
+  Schema.fromJsonString(Schema.Struct({ proof: Schema.String })),
+);
+const decodeAnswer = Schema.decodeEffect(Schema.fromJsonString(Schema.Unknown));
+const decodeRefusal = Schema.decodeEffect(
+  Schema.fromJsonString(
+    Schema.Struct({
+      error: Schema.String,
+      help: Schema.optionalKey(Schema.NullOr(Schema.String)),
+    }),
+  ),
+);
+
+const noAnswer = () =>
+  new NightbookError({
+    message: "Nightbook does not answer.",
+    help: "Try again. If that does not help, run nightbook stop in a terminal.",
+  });
+
+// These hand out the token, end the process, or never finish.
+const CLOSED = new Set(["ticket", "session", "stop", "changes"]);
+
+/** The path as Nightbook will read it, or null when it is not one the window may ask for. */
+function openPath(path: string): string | null {
+  const url = URL.parse(path, "http://nightbook");
+  // Plain letters only, so an encoded name cannot pass for another one.
+  const name =
+    url?.host === "nightbook" ? /^\/api\/([a-z]+)(?:\/|$)/.exec(url.pathname)?.[1] : null;
+  return url && name && !CLOSED.has(name) ? url.pathname + url.search : null;
+}
+
+/** Passes requests on to Nightbook, a separate program that keeps what the person's agents remember. */
+export class NightbookService extends Context.Service<
+  NightbookService,
+  {
+    readonly page: () => Effect.Effect<NightbookPage, NightbookError>;
+    readonly request: (input: NightbookRequest) => Effect.Effect<NightbookAnswer, NightbookError>;
+  }
+>()("t3/nightbook/NightbookService") {}
+
+const make = Effect.gen(function* () {
+  const fileSystem = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const http = yield* HttpClient.HttpClient;
+  const runner = yield* ProcessRunner.ProcessRunner;
+  const digest = yield* Digest.Digest;
+  const random = yield* SecureRandom.SecureRandom;
+  const platform = yield* HostProcess.Platform;
+  const env = yield* HostProcess.Environment;
+  const home = yield* HostProcess.HomeDirectory;
+  const starting = yield* Semaphore.make(1);
+  const folder = env.NIGHTBOOK_HOME || path.join(home, ".nightbook");
+
+  /**
+   * The running process, or null. The file of one that crashed stays, and another program can get
+   * its port, so it has to show that it knows the token before it is sent anything.
+   */
+  const running = Effect.gen(function* () {
+    const file = yield* fileSystem.readFileString(path.join(folder, "process.json"));
+    const address = yield* decodeAddress(file);
+    const nonce = Hex.encode(yield* random.randomBytes(16));
+    const hello = yield* http.get(`http://127.0.0.1:${address.port}/api/hello?nonce=${nonce}`);
+    const { proof } = yield* decodeHello(yield* hello.text);
+    const secret = new TextEncoder().encode(`nightbook ${address.token} ${nonce}`);
+    return proof === Hex.encode(yield* digest.digest(Digest.sha256, secret)) ? address : null;
+  }).pipe(
+    Effect.timeout("5 seconds"),
+    Effect.orElseSucceed(() => null),
+    Effect.withSpan("NightbookService.running"),
+  );
+
+  const findProgram = Effect.fn("NightbookService.findProgram")(
+    function* () {
+      const installed =
+        platform === "win32"
+          ? path.join(env.LOCALAPPDATA ?? "", "Programs", "Nightbook", "nightbook.exe")
+          : path.join(home, ".local", "bin", "nightbook");
+      for (const candidate of [env.NIGHTBOOK_BIN, "nightbook", installed]) {
+        const found = candidate ? yield* resolveCommandPath(candidate, { env }) : null;
+        if (found !== null) return found;
+      }
+      return null;
+    },
+    Effect.provideService(FileSystem.FileSystem, fileSystem),
+    Effect.provideService(Path.Path, path),
+  );
+
+  /** `nightbook status` starts the background process and returns once it answers. */
+  const start = Effect.fn("NightbookService.start")(function* (program: string) {
+    // The window asks for several things at once, and the first of them may have started it.
+    const already = yield* running;
+    if (already !== null) return already;
+    yield* runner
+      .run({
+        command: program,
+        args: ["status"],
+        env,
+        timeout: "30 seconds",
+        outputMode: "truncate",
+      })
+      .pipe(Effect.ignore({ log: true }));
+    return yield* running;
+  }, starting.withPermit);
+
+  const send = Effect.fn("NightbookService.send")(function* (
+    { port, token }: Address,
+    { method, path: target, body }: NightbookRequest,
+  ) {
+    const request = HttpClientRequest.make(method)(`http://127.0.0.1:${port}${target}`).pipe(
+      HttpClientRequest.bearerToken(token),
+      body === undefined ? (same) => same : HttpClientRequest.bodyJsonUnsafe(body),
+    );
+    const { status, text } = yield* http.execute(request).pipe(
+      Effect.flatMap((answer) =>
+        Effect.map(answer.text, (text) => ({ status: answer.status, text })),
+      ),
+      Effect.timeout("2 minutes"),
+      Effect.mapError(noAnswer),
+    );
+    if (status < 400) return text;
+    const { error, help = null } = yield* decodeRefusal(text).pipe(Effect.mapError(noAnswer));
+    return yield* new NightbookError({ message: error, help });
+  });
+
+  /** Null when Nightbook is not installed. */
+  const ask = Effect.fn("NightbookService.ask")(function* (request: NightbookRequest) {
+    const found = yield* running;
+    if (found !== null) return yield* send(found, request);
+    const program = yield* findProgram();
+    if (program === null) return null;
+    const started = yield* start(program);
+    if (started !== null) return yield* send(started, request);
+    return yield* new NightbookError({
+      message: "Nightbook did not start.",
+      help: "Run nightbook status in a terminal to see why.",
+    });
+  });
+
+  return NightbookService.of({
+    page: Effect.fn("NightbookService.page")(function* () {
+      const html = yield* ask({ method: "GET", path: "/embedded.html" });
+      return html === null ? { installed: false } : { installed: true, html };
+    }),
+    request: Effect.fn("NightbookService.request")(function* (input) {
+      const target = openPath(input.path);
+      if (target === null) {
+        return yield* new NightbookError({
+          message: "Nightbook's window may not ask for this.",
+          help: null,
+        });
+      }
+      const text = yield* ask({ ...input, path: target });
+      if (text === null) return { installed: false };
+      const answer = yield* decodeAnswer(text).pipe(Effect.mapError(noAnswer));
+      return { installed: true, answer };
+    }),
+  });
+});
+
+export const layer = Layer.effect(NightbookService, make);

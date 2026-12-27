@@ -56,7 +56,6 @@ irm https://tavix.dev/install.ps1 | iex
 - `apps/docs` — Documentation site (`tavix.dev/docs`)
 - `packages/vixi-brand` — Canonical Vixi AI brand tokens and identity constants
 - `packages/vixi-fabric` — Shared Capability Fabric contracts (profiles, handoffs, device leases)
-- `packages/vixi-memory` — Shared scoped memory contracts
 - `packages/vixi-provider-hermes` — Vixi Hermes provider integration
 - `vixi/` — Vixi brand source assets, `vixi/cloud` hosted services (accounts, OAuth connector broker, LiteLLM proxy, provisioning), and device relay
 

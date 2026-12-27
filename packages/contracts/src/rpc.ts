@@ -444,7 +444,7 @@ import {
   ProviderConsumeResetCreditInput,
   ProviderConsumeResetCreditResult,
 } from "./providerUsageLimits.ts";
-import { MemoryError, MemoryRequest, MemoryState } from "./memory.ts";
+import { NightbookAnswer, NightbookError, NightbookPage, NightbookRequest } from "./nightbook.ts";
 import { UsagePricing, UsageReadError, UsageSummary, UsageSummaryInput } from "./usage.ts";
 import {
   StorageCleanupReport,
@@ -702,7 +702,8 @@ export const WS_METHODS = {
   serverSignalProcess: "server.signalProcess",
   serverReportClientActivity: "server.reportClientActivity",
   serverGetUsageSummary: "server.getUsageSummary",
-  memoryRequest: "memory.request",
+  nightbookPage: "nightbook.page",
+  nightbookRequest: "nightbook.request",
   serverRefreshUsageRates: "server.refreshUsageRates",
 
   workflowsSubscribe: "workflows.subscribe",
@@ -1351,10 +1352,16 @@ const WsServerGetUsageSummaryRpc = Rpc.make(WS_METHODS.serverGetUsageSummary, {
   error: Schema.Union([EnvironmentAuthorizationError, UsageReadError]),
 });
 
-const WsMemoryRequestRpc = Rpc.make(WS_METHODS.memoryRequest, {
-  payload: MemoryRequest,
-  success: MemoryState,
-  error: Schema.Union([EnvironmentAuthorizationError, MemoryError]),
+const WsNightbookPageRpc = Rpc.make(WS_METHODS.nightbookPage, {
+  payload: Schema.Struct({}),
+  success: NightbookPage,
+  error: Schema.Union([EnvironmentAuthorizationError, NightbookError]),
+});
+
+const WsNightbookRequestRpc = Rpc.make(WS_METHODS.nightbookRequest, {
+  payload: NightbookRequest,
+  success: NightbookAnswer,
+  error: Schema.Union([EnvironmentAuthorizationError, NightbookError]),
 });
 
 const WsServerRefreshUsageRatesRpc = Rpc.make(WS_METHODS.serverRefreshUsageRates, {
@@ -2866,7 +2873,8 @@ export const WsRpcGroup = RpcGroup.make(
   WsServerListTextGeneratorModelsRpc,
   WsServerPrepareTriageRpc,
   WsServerGetUsageSummaryRpc,
-  WsMemoryRequestRpc,
+  WsNightbookPageRpc,
+  WsNightbookRequestRpc,
   WsServerRefreshUsageRatesRpc,
   WsServerSignalProcessRpc,
   WsWorkflowsSubscribeRpc,

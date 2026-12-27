@@ -7,7 +7,7 @@ slug: index
 
 Welcome to Vixi. This guide explains how Vixi works, what you need before starting, what to expect, and where to find documentation for every feature.
 
-Vixi's tools also work on their own, in any agent, and have their own docs: [Vixi for Chrome](./vixi-chrome.md), [Vixi Computer Use](./vixi-computer.md), and [Vixi Memory](./vixi-memory.md).
+Vixi's tools also work on their own, in any agent, and have their own docs: [Vixi for Chrome](./vixi-chrome.md) and [Vixi Computer Use](./vixi-computer.md).
 
 ## How Vixi works
 
@@ -68,14 +68,6 @@ Vixi is an open-source control plane for coding agents. It gives the coding agen
 - [Protocol](./vixi-computer-protocol.md) — The messages between the client, the daemon, and the overlay.
 - [Demo videos](https://tavix.dev/computer) — Agents at work, at original speed.
 
-### Vixi Memory
-
-- [Guide](./vixi-memory.md) — One memory for all your agents: install, the map, several computers, and test results.
-- [Memory in the Vixi app](./memory.md) — What your agents remember about you, shared between them, on a map you can edit.
-- [How it works](./vixi-memory-paper.md) — The design, the method, the failures, and the limits.
-- [Security](./vixi-memory-security.md) — What is protected, how, and what is not.
-- [Demo videos](https://tavix.dev/memory) — Uncut recordings.
-
 ### Everyday workflow
 
 - [Working with threads](./thread-sidebar.md) — Starting threads, scratch threads, pinning, settling, snoozing, archiving, and side chats.
@@ -96,6 +88,7 @@ Vixi is an open-source control plane for coding agents. It gives the coding agen
 - [Use Vixi as your default browser](./default-browser.md) — Opening links and HTML files in Vixi on macOS.
 - [Devices](./devices.md) — Live iOS Simulators, Android Emulators, physical Android devices, SSH device hosts, and Simlock pools.
 - [Visual replies and MCP apps](./html-renders.md) — Inline HTML charts/diagrams/mockups and interactive MCP Apps.
+- [Memory](./memory.md) — What your agents remember about you and your work, on a map you can search and change.
 - [SnapShots](./snap-shot.md) — Desktop window capture with accessibility text attached to drafts.
 - [Voice input](./voice-input.md) — On-device, environment, and cloud speech-to-text dictation and transcript cleanup.
 - [Prompt links](./prompt-links.md) — Shareable prefilled draft links and thread links.

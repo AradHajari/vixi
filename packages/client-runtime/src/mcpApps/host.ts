@@ -39,6 +39,8 @@ export interface McpAppHostContext {
     readonly left: number;
   };
   readonly toolInfo?: { readonly tool: unknown };
+  /** Not in the protocol: tells Nightbook's own window that it may change the memory. */
+  readonly nightbook?: { readonly write: boolean };
 }
 
 export type McpAppDownload =
@@ -80,7 +82,7 @@ export class McpAppHostRefusal extends Schema.TaggedError<McpAppHostRefusal>()(
 const isMcpAppHostRefusal = Schema.is(McpAppHostRefusal);
 
 export interface McpAppHostOptions {
-  readonly app: McpAppReference;
+  readonly app: Pick<McpAppReference, "csp" | "permissions">;
   readonly hostVersion: string;
   readonly post: (message: unknown) => void;
   readonly hostContext: () => McpAppHostContext;

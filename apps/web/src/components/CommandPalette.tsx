@@ -141,7 +141,7 @@ import { useAtomCommand } from "../state/use-atom-command";
 import { useOrchestrationCommand } from "../state/use-orchestration-command";
 import { useAtomQueryRunner } from "../state/use-atom-query-runner";
 import { useScratchProject } from "../hooks/useScratchProject";
-import { useMemoryEnvironments } from "../state/memory";
+import { useNightbookEnvironments } from "../state/nightbook";
 import { useWorkflowEnvironmentIds } from "./workflows/useWorkflowEnvironmentIds";
 import { useStartTriage } from "../hooks/useStartTriage";
 import { pickTriageEnvironment } from "../lib/triageTarget";
@@ -611,7 +611,7 @@ function OpenCommandPaletteDialog(props: {
           project.id === activeCopyThreadOrDraft.projectId,
       )
     : undefined;
-  const memorySupported = useMemoryEnvironments().length > 0;
+  const memorySupported = useNightbookEnvironments().length > 0;
   const workflowsReachable = useWorkflowEnvironmentIds().length > 0;
   const activeThreadServerConfig = useServerConfigs().get(
     activeThread?.environmentId ?? ("" as EnvironmentId),
@@ -2136,7 +2136,16 @@ function OpenCommandPaletteDialog(props: {
     actionItems.push({
       kind: "action",
       value: "action:memory",
-      searchTerms: ["memory", "remember", "remembered", "facts", "preferences", "graph", "map"],
+      searchTerms: [
+        "memory",
+        "nightbook",
+        "remember",
+        "remembered",
+        "facts",
+        "preferences",
+        "graph",
+        "map",
+      ],
       title: gt`Open memory`,
       icon: <BrainIcon className={ITEM_ICON_CLASS} />,
       run: async () => {

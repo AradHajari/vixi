@@ -58,6 +58,8 @@ export default defineConfig({
       { label: "Security", href: "https://tavix.dev/security-policy" },
     ],
   },
+  // Pages that are gone and that others still link to.
+  redirects: [{ from: "/vixi-memory", to: "/memory" }],
   ai: { openInChat: false },
   feedback: false,
   seo: { robots: false },

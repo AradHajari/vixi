@@ -52,20 +52,6 @@ const TOOLS = [
       "docs/PROTOCOL.md": ["vixi-computer-protocol", "Protocol"],
     },
   },
-  {
-    repo: "vixi-memory",
-    name: "Vixi Memory",
-    page: "https://tavix.dev/memory",
-    install: "#install",
-    videos: {
-      "docs/media/demo.gif": ["demo", 1920, 1080],
-    },
-    pages: {
-      "README.md": ["vixi-memory", "Guide"],
-      "docs/PAPER.md": ["vixi-memory-paper", "How it works"],
-      "SECURITY.md": ["vixi-memory-security", "Security"],
-    },
-  },
 ];
 
 /** A link in `file` as it must read in docs/user: another copied page, or the file on GitHub. */
@@ -120,10 +106,7 @@ for (const tool of TOOLS.filter(({ repo }) => only.length === 0 || only.includes
       (_, target) => `](${rewrite(target, file, tool)})`,
     );
     // "Security" alone does not say whose, in a search result or a browser tab.
-    const heading =
-      title.includes("Vixi") || file.endsWith("PAPER.md")
-        ? title
-        : `${tool.name} ${title.toLowerCase()}`;
+    const heading = title.includes("Vixi") ? title : `${tool.name} ${title.toLowerCase()}`;
     const repository = `${OWNER}/${tool.repo}`;
     const isGuide = file === "README.md";
     const front = `---\nsidebar:\n  label: ${label}\n${isGuide ? "mode: wide\n" : ""}---\n\n# ${heading}\n\n`;
