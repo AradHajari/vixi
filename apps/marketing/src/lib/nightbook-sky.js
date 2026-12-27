@@ -613,6 +613,7 @@ const PLACES = {
   calm: tries(NOTHING),
   found: orShorter(tries(NOTHING, LINES, SMALL_STARS)),
   waits: orShorter(tries(NOTHING, LINES, SMALL_STARS)),
+  disagrees: orShorter(tries(NOTHING, LINES, SMALL_STARS)),
   large: orShorter(tries(...ALL)),
   chosen: orShorter(tries(...ALL)),
 };
@@ -621,6 +622,7 @@ const MISSING = {
   calm: 0,
   found: 2e4,
   waits: 3e4,
+  disagrees: 9e4,
   large: 4e5,
   chosen: 9e5,
 };
@@ -2734,9 +2736,9 @@ var Sky = class {
       if (mark.kind === "session" || alpha < 0.5) return 1e400;
       const isFound = this.best.has(id) || this.near?.has(id);
       if (this.look.lit && !isFound && !this.look.lit.has(id)) return 1e400;
-      if (mark.needs) return left.needs-- > 0 ? 2 : 1e400;
-      if (isFound) return left.found-- > 0 ? 3 : 4;
-      return isPhone ? 1e400 : 4;
+      if (mark.needs) return left.needs-- > 0 ? (mark.twin ? 2 : 3) : 1e400;
+      if (isFound) return left.found-- > 0 ? 4 : 5;
+      return isPhone ? 1e400 : 5;
     };
     const { x, y, w, h } = this.free;
     return [...dots.values()]
@@ -2757,7 +2759,7 @@ var Sky = class {
   }
 };
 /** By the rank of `byImportance`. */
-const KINDS = ["chosen", "large", "waits", "found", "calm"];
+const KINDS = ["chosen", "large", "disagrees", "waits", "found", "calm"];
 /** The row below the last one that has room. */
 const MORE = "more";
 const lineHeight = (mark) => (isLarge(mark) ? 18 : 16);

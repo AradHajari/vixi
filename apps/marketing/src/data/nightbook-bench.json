@@ -1,5 +1,5 @@
 {
-  "commit": "c6f1317",
+  "commit": "0fe9d8d",
   "limits": {
     "answerTokens": 1000,
     "readByReranker": 24,
@@ -40,7 +40,7 @@
     }
   },
   "study": {
-    "projects": 60,
+    "projects": null,
     "onlyConversation": null,
     "everything": null
   },
@@ -85,6 +85,7 @@
     "a-fact-changes": "eb1a2207",
     "approves-itself": "6dfabb19",
     "undo": "bb1653ae",
-    "finds": "ebf1b79e"
+    "finds": "a0b75e8d",
+    "two-computers": null
   }
 }

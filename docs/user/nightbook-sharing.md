@@ -151,12 +151,12 @@ computer asks.
 
 What a computer does when it sees another list:
 
-| The other list                                        |                                                                                                                                                           |
-| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| comes after ours, with the same authority             | We go by it                                                                                                                                               |
-| comes after ours, and the words changed               | The person is asked whether that was them. Until the yes, everything goes on with the list from before. A no stops sharing here                           |
-| comes after ours, and we cannot open it               | We were removed. Sharing stops                                                                                                                            |
-| does not come after ours, and is not before it either | There are two. Sharing stops, and both are shown to the others. Taking over with the words, on a computer that sees both, makes one that comes after both |
+| The other list                                        |                                                                                                                                                                                                                                                                                             |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| comes after ours, with the same authority             | We go by it                                                                                                                                                                                                                                                                                 |
+| comes after ours, and the words changed               | The person is asked whether that was them. Until the yes, everything goes on with the list from before. A no stops sharing here                                                                                                                                                             |
+| comes after ours, and we cannot open it               | We were removed. Sharing stops                                                                                                                                                                                                                                                              |
+| does not come after ours, and is not before it either | There are two. Sharing stops, and both are shown to the others. Taking over with the words, on a computer that sees both, makes one that comes after both. If it cannot open one of them, it lacks the key of that one. Then whoever has that key encrypts its files again with the new one |
 
 Before the owner makes a list, it has to know the newest one. If all ways are Tailscale, another computer has to be on
 for removing one.

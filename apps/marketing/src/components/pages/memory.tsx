@@ -42,6 +42,10 @@ const FILMS: Film[] = [
     body: "Delivery moves from Tuesday to Thursday. Agents get the new day, and can still say what it was before.",
   },
 ];
+const TWO_COMPUTERS: Film = {
+  file: "two-computers",
+  label: "What is said on one computer is known on the other",
+};
 const SMALL_WINDOW: Film[] = [
   {
     file: "finds",
@@ -113,7 +117,7 @@ function Hero() {
     <>
       <PageHero
         title="One memory for all your coding agents"
-        lead="What you told Claude Code yesterday, Codex knows today, also on your other computer."
+        lead="With Nightbook, Codex knows today what you told Claude Code yesterday, on all your computers."
         pose="memory"
       >
         <div className="nb-install">
@@ -213,10 +217,10 @@ function Kept() {
       </Reveal>
       <Text className="mt-12">
         <p>
-          <strong>Is that enough?</strong> We asked questions about {study.projects} public
-          projects. From what was said alone,{" "}
-          <Num of={study.onlyConversation} name="study.onlyConversation" /> of 100 were answered.
-          From the whole log, in as many tokens, it was{" "}
+          <strong>Is that enough?</strong> We asked questions about{" "}
+          <Num of={study.projects} name="study.projects" /> public projects. From what was said
+          alone, <Num of={study.onlyConversation} name="study.onlyConversation" /> of 100 were
+          answered. From the whole log, in as many tokens, it was{" "}
           <Num of={study.everything} name="study.everything" />. The study is too small to settle
           it, so we call it exploratory. <a href={source("docs/PAPER.md")}>The paper</a>
         </p>
@@ -369,6 +373,9 @@ function Sharing() {
         </div>
         <Computer name="Your desktop" does="Opens it with keys that only your computers have" />
       </Reveal>
+      <div className="mt-12">
+        <Play film={TWO_COMPUTERS} />
+      </div>
       <Facts
         facts={[
           [
@@ -401,9 +408,10 @@ function Sharing() {
         </p>
       </Text>
       <Small>
-        The files above are an example. The times are medians from one run with a MacBook Air and a
-        MacBook Pro in one home. <a href={source("bench/sharing/RESULTS.md")}>The measurements</a>{" "}
-        and <a href={source("docs/SHARING.md")}>the protocol</a>
+        The files above are an example. {sharing.github.middle} s and {sharing.tailscale.middle} s
+        are medians, {sharing.leaves} s was measured once, all with a MacBook Air and a MacBook Pro
+        in one home. <a href={source("bench/sharing/RESULTS.md")}>The measurements</a> and{" "}
+        <a href={source("docs/SHARING.md")}>the protocol</a>
       </Small>
     </Part>
   );
@@ -558,8 +566,8 @@ function MemoryPageBody() {
           />
         </div>
         <Small>
-          Recordings of a real screen, played by Claude Opus 5.6. They are not cut and not sped up.
-          The coffee shop is made up.
+          Recordings of a real screen, played by Claude Opus 5.6. A script types and points. They
+          are not cut and not sped up. The coffee shop is made up.
         </Small>
       </Part>
       <Kept />

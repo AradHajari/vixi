@@ -140,11 +140,7 @@ const bench = {
   search,
   // The paper has no result yet: questions answered from the conversation alone, and from the whole log.
   study: {
-    projects: numberIn(
-      paper,
-      /\*\*Design\.\*\* (\d+) public projects/,
-      "The projects of the study",
-    ),
+    projects: null,
     onlyConversation: null,
     everything: null,
   },
@@ -180,6 +176,7 @@ for (const film of [
   "approves-itself",
   "undo",
   "finds",
+  "two-computers",
 ]) {
   const source = (kind) => NodePath.resolve(films, "films/out", `${film}.${kind}`);
   const target = (kind) => NodePath.join(MEDIA, `${film}.${kind}`);

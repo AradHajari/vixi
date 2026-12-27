@@ -7,7 +7,7 @@ type Missing<T> = T | null;
 
 /** Made by `scripts/sync-nightbook.mjs`. What has not been measured yet is null. */
 interface Bench extends Omit<typeof json, "study" | "films"> {
-  study: { projects: number } & Record<"onlyConversation" | "everything", Missing<number>>;
+  study: Record<keyof typeof json.study, Missing<number>>;
   films: Record<keyof typeof json.films, Missing<string>>;
 }
 
