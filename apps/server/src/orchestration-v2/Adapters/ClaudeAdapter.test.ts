@@ -4266,6 +4266,56 @@ describe("ClaudeAdapter skills, steering & model/selection updates", () => {
       }).pipe(Effect.provide(layerAdapterTest)),
   );
 
+  // regression: pingdotgg/t3code#64452 changed MCP servers or skills must not fail as a model change
+  it.effect.each(["renamed server", "skill turned off"] as const)(
+    "keeps background shell work when the thread's tools change (%s)",
+    (change) =>
+      Effect.gen(function* () {
+        const h = yield* makeClaudeHarness();
+        const sessions = yield* McpProviderSessions.McpProviderSessions;
+        const session = makeMcpSession(h.threadId);
+        const tools = (name: string, disabledSkills: ReadonlyArray<string>) => ({
+          servers: [
+            { name, transport: { type: "stdio", command: "files", args: [], env: [] } } as const,
+          ],
+          disabledSkills,
+          fingerprint: `${name} ${disabledSkills.join()}`,
+        });
+        const changed = change === "renamed server" ? tools("files-2", []) : tools("files", ["a"]);
+
+        yield* sessions.set({ ...session, tools: tools("files", []) });
+        yield* h.startTurn("Request 1");
+        yield* h.claude.emitAndWait(wakeTaskStarted);
+        yield* h.finishTurn();
+
+        yield* sessions.set({ ...session, tools: changed });
+        yield* h.startTurn("Request 2");
+        yield* h.finishTurn("Understood.");
+        assert.equal(h.claude.processCount(), 1);
+        assert.isTrue(yield* h.hasPendingBackgroundWork);
+
+        // With a new T3 credential the old process could no longer call T3, so that is no tool change.
+        yield* sessions.set({ ...session, tools: changed, authorizationHeader: "Bearer other" });
+        const refused = yield* h.startTurn("Request 3").pipe(Effect.flip);
+        assert.instanceOf(
+          refused.cause,
+          ClaudeAdapter.ClaudeBackgroundWorkBlocksQueryReplacementError,
+        );
+
+        // Once the work has ended, the next message starts a process with the new tools.
+        yield* sessions.set({ ...session, tools: changed });
+        yield* h.claude.emitAll([wakeNotification, F.bgTasksChanged([]), wakeTurnInit]);
+        yield* h.awaitContinuation(1);
+        yield* h.startWakeTurn(WAKE_SUMMARY);
+        yield* h.claude.emitAndWait(wakeAssistant);
+        yield* h.claude.emitAndWait(wakeResult);
+        yield* h.awaitTerminal(3);
+        yield* h.startTurn("Request 4");
+        assert.equal(h.claude.processCount(), 2);
+        yield* h.finishTurn();
+      }).pipe(Effect.provide(layerAdapterTest)),
+  );
+
   // regression: #34549 #45785 model changes sent with a steer or during a turn before a wake
   it.effect("applies a model change on a steer and before a following wake turn", () =>
     Effect.gen(function* () {
