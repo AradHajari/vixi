@@ -1,11 +1,9 @@
 import {
   mcpAppStyleVariables,
-  McpAppHostRefusal,
   type McpAppHost,
   type McpAppHostContext,
 } from "@t3tools/client-runtime/mcp-apps";
-import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import { isNightbookError, type EnvironmentId, type NightbookRequest } from "@t3tools/contracts";
+import type { EnvironmentId, NightbookRequest } from "@t3tools/contracts";
 import { injectMcpAppCsp, injectMcpAppDocumentBootstrap } from "@t3tools/shared/mcpApp";
 import { useGT, useLocale } from "gt-react";
 import { useEffect, useRef, useState } from "react";
@@ -16,11 +14,10 @@ import { isElectron } from "~/env";
 import { useHtmlRenderTheme } from "~/hooks/useHtmlRenderTheme";
 import { useStableCallback } from "~/hooks/useStableCallback";
 import { randomUUID } from "~/lib/utils";
-import { nightbookEnvironment } from "~/state/nightbook";
-import { useAtomCommand } from "~/state/use-atom-command";
 
 import { attachMcpAppDocumentLink } from "../chat/mcpAppDocumentLink";
 import { makeNightbookHost } from "./nightbookHost";
+import { useNightbookRequest } from "./useNightbook";
 
 export function NightbookWindow({
   environmentId,
@@ -36,25 +33,14 @@ export function NightbookWindow({
   const locale = useLocale();
   const theme = useHtmlRenderTheme();
   const openLink = useOpenInSystemBrowser(environmentId);
-  const send = useAtomCommand(nightbookEnvironment.request, { reportFailure: false });
   const hostRef = useRef<McpAppHost | null>(null);
   const [proof] = useState(randomUUID);
 
-  const request = useStableCallback(async (input: NightbookRequest) => {
-    const result = await send({ environmentId, input });
-    if (result._tag !== "Success") {
-      const error = squashAtomCommandFailure(result);
-      if (!isNightbookError(error)) throw error;
-      const { message, help, needs } = error;
-      throw new McpAppHostRefusal({ message, data: { error: message, help, needs } });
-    }
-    if (!result.value.installed) {
-      throw new McpAppHostRefusal({ message: gt`Nightbook is not installed on this computer.` });
-    }
-    if (result.value.running) return result.value.answer;
-    onEnd("stopped");
-    throw new McpAppHostRefusal({ message: gt`Nightbook is stopped.` });
-  });
+  const ask = useNightbookRequest(environmentId, () => onEnd("stopped"));
+  // The page repeats this one by itself, which must not undo a `nightbook stop`.
+  const request = useStableCallback((input: NightbookRequest) =>
+    ask({ ...input, start: input.path !== "/api/state" }),
+  );
 
   const hostContext = useStableCallback((frame: HTMLIFrameElement): McpAppHostContext => ({
     theme: theme.appearance,

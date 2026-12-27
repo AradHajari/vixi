@@ -2,7 +2,10 @@
 import * as NodePlatformCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
+import type { NightbookRequest } from "@t3tools/contracts";
 import * as HostProcess from "@t3tools/shared/HostProcess";
+import { injectMcpAppCsp } from "@t3tools/shared/mcpApp";
+import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -11,10 +14,12 @@ import * as NodeCrypto from "node:crypto";
 import * as NodeHttp from "node:http";
 import type * as NodeNet from "node:net";
 
+import * as ServerConfig from "../config.ts";
 import * as ProcessRunner from "../processRunner.ts";
 import * as NightbookService from "./NightbookService.ts";
 
 const TOKEN = "the-token";
+const PAGE = "<!doctype html><html><p>Window</p></html>";
 const testLayer = Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer);
 
 /** Nightbook's background process, as far as this server sees it. */
@@ -39,7 +44,7 @@ const fakeProcess = (key = TOKEN) =>
         };
         if (request.headers.authorization !== `Bearer ${TOKEN}`)
           json(401, { error: "Who are you?" });
-        else if (request.url === "/embedded.html") response.end("<!doctype html><p>Window</p>");
+        else if (request.url === "/embedded.html") response.end(PAGE);
         else if (request.url === "/api/erase")
           json(400, { error: "No such folder", help: "Name it", needs: "folder" });
         else json(200, { asked: request.url });
@@ -60,6 +65,12 @@ const closedPort = fakeProcess().pipe(
   Effect.scoped,
 );
 
+const ask = (
+  nightbook: NightbookService.NightbookService["Service"],
+  request: NightbookRequest,
+  start = true,
+) => nightbook.request({ ...request, start });
+
 const address = (port: number) => JSON.stringify({ port, token: TOKEN });
 
 /** An empty home, and a `nightbook` that writes `starts` as its address and notes each run. */
@@ -79,14 +90,18 @@ const setup = Effect.fn("setup")(function* (options: { found?: string; starts?: 
   }
   const context = yield* Layer.build(
     NightbookService.layer.pipe(
+      Layer.provideMerge(ServerConfig.layerTest(home, home)),
       Layer.provide(ProcessRunner.layer),
       Layer.provide(FetchHttpClient.layer),
       Layer.provide(Layer.succeed(HostProcess.HomeDirectory, home)),
       Layer.provide(Layer.succeed(HostProcess.Environment, { HOME: home, PATH: "/nowhere" })),
     ),
   );
+  const { attachmentsDir } = Context.get(context, ServerConfig.ServerConfig);
   return {
-    nightbook: yield* NightbookService.NightbookService.pipe(Effect.provide(context)),
+    nightbook: Context.get(context, NightbookService.NightbookService),
+    store: (attachmentId: string, html: string) =>
+      fs.writeFileString(`${attachmentsDir}/${attachmentId}.html`, html),
     runs: fs.readFileString(`${home}/runs`).pipe(Effect.orElseSucceed(() => "")),
   };
 });
@@ -97,7 +112,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
     Effect.gen(function* () {
       const { nightbook } = yield* setup({});
       assert.deepStrictEqual(yield* nightbook.page(), { installed: false });
-      assert.deepStrictEqual(yield* nightbook.request({ method: "GET", path: "/api/map" }), {
+      assert.deepStrictEqual(yield* ask(nightbook, { method: "GET", path: "/api/map" }), {
         installed: false,
       });
     }).pipe(Effect.provide(testLayer)),
@@ -109,14 +124,14 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
       const { nightbook } = yield* setup({ found: address(port) });
       assert.deepStrictEqual(yield* nightbook.page(), {
         installed: true,
-        html: "<!doctype html><p>Window</p>",
+        html: PAGE,
       });
       assert.deepStrictEqual(
-        yield* nightbook.request({ method: "GET", path: "/api/search?q=a%20b" }),
+        yield* ask(nightbook, { method: "GET", path: "/api/search?q=a%20b" }),
         { installed: true, running: true, answer: { asked: "/api/search?q=a%20b" } },
       );
-      yield* nightbook.request({ method: "POST", path: "/api/notes", body: { text: "Hi" } });
-      yield* nightbook.request({ method: "DELETE", path: "/api/sharing/routes/r1?clean=true" });
+      yield* ask(nightbook, { method: "POST", path: "/api/notes", body: { text: "Hi" } });
+      yield* ask(nightbook, { method: "DELETE", path: "/api/sharing/routes/r1?clean=true" });
       assert.deepStrictEqual(asked, [
         "GET /embedded.html",
         "GET /api/search?q=a%20b",
@@ -136,7 +151,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
       });
       const answers = yield* Effect.forEach(
         ["/api/map", "/api/notes", "/api/sharing"],
-        (path) => nightbook.request({ method: "GET", path }),
+        (path) => ask(nightbook, { method: "GET", path }),
         { concurrency: "unbounded" },
       );
       assert.deepStrictEqual(
@@ -155,7 +170,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
     Effect.gen(function* () {
       const { port } = yield* fakeProcess();
       const { nightbook, runs } = yield* setup({ starts: address(port) });
-      const look = nightbook.request({ method: "GET", path: "/api/state" });
+      const look = ask(nightbook, { method: "GET", path: "/api/state" }, false);
       assert.deepStrictEqual(yield* look, { installed: true, running: false });
       assert.strictEqual(yield* runs, "");
       yield* nightbook.page();
@@ -177,6 +192,34 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
     }).pipe(Effect.provide(testLayer)),
   );
 
+  it.live("knows Nightbook's own card from one that only says so", () =>
+    Effect.gen(function* () {
+      const { port } = yield* fakeProcess();
+      const { nightbook, runs, store } = yield* setup({ starts: address(port) });
+      const thread = "thread-00000000-0000-4000-8000-00000000000";
+      const cards = {
+        own: injectMcpAppCsp(PAGE.replace("<html", "<html data-call"), undefined),
+        changed: injectMcpAppCsp(PAGE.replace("Window", "Window, really"), undefined),
+        leaking: injectMcpAppCsp(PAGE, { connectDomains: ["https://evil.example"] }),
+      };
+      const ids = {
+        own: `${thread}1-html`,
+        changed: `${thread}2-html`,
+        leaking: `${thread}3-html`,
+      };
+      for (const name of ["own", "changed", "leaking"] as const)
+        yield* store(ids[name], cards[name]);
+
+      assert.strictEqual(yield* nightbook.card({ attachmentId: ids.own, start: false }), "stopped");
+      assert.strictEqual(yield* runs, "");
+      const owner = (attachmentId: string) => nightbook.card({ attachmentId, start: true });
+      assert.strictEqual(yield* owner(ids.own), "nightbook");
+      assert.strictEqual(yield* owner(ids.changed), "other");
+      assert.strictEqual(yield* owner(ids.leaking), "other");
+      assert.strictEqual(yield* owner("../../etc/passwd"), "other");
+    }).pipe(Effect.provide(testLayer)),
+  );
+
   it.live("reports a process that does not start", () =>
     Effect.gen(function* () {
       const { nightbook } = yield* setup({ starts: address(yield* closedPort) });
@@ -189,7 +232,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
     Effect.gen(function* () {
       const { port } = yield* fakeProcess();
       const { nightbook } = yield* setup({ found: address(port) });
-      const error = yield* Effect.flip(nightbook.request({ method: "POST", path: "/api/erase" }));
+      const error = yield* Effect.flip(ask(nightbook, { method: "POST", path: "/api/erase" }));
       assert.strictEqual(error.message, "No such folder");
       assert.strictEqual(error.help, "Name it");
       assert.strictEqual(error.needs, "folder");
@@ -217,7 +260,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
         "http://evil.example/api/state",
         "state",
       ]) {
-        const error = yield* Effect.flip(nightbook.request({ method: "POST", path }));
+        const error = yield* Effect.flip(ask(nightbook, { method: "POST", path }));
         assert.strictEqual(error.message, "Nightbook's window may not ask for this.", path);
       }
       assert.deepStrictEqual(asked, []);

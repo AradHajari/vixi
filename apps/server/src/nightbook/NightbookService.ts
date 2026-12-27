@@ -1,10 +1,14 @@
 import {
   type NightbookAnswer,
+  type NightbookCardInput,
+  type NightbookCardOwner,
   NightbookError,
   type NightbookPage,
   type NightbookRequest,
+  type NightbookRequestInput,
 } from "@t3tools/contracts";
 import * as HostProcess from "@t3tools/shared/HostProcess";
+import { injectMcpAppCsp } from "@t3tools/shared/mcpApp";
 import { resolveCommandPath } from "@t3tools/shared/shell";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -19,6 +23,8 @@ import * as Hex from "effect/encoding/Hex";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 
+import { resolveAttachmentPathById } from "../attachmentStore.ts";
+import * as ServerConfig from "../config.ts";
 import * as ProcessRunner from "../processRunner.ts";
 
 /** What Nightbook's background process writes about itself when it starts. */
@@ -53,9 +59,6 @@ const noAnswer = () =>
 // These hand out the token, end the process, or never finish.
 const CLOSED = new Set(["ticket", "session", "stop", "changes"]);
 
-// The window asks this every few seconds, which must not undo a `nightbook stop`.
-const REPEATED = "/api/state";
-
 /** The path as Nightbook will read it, or null when it is not one the window may ask for. */
 function openPath(path: string): string | null {
   const url = URL.parse(path, "http://nightbook");
@@ -70,7 +73,10 @@ export class NightbookService extends Context.Service<
   NightbookService,
   {
     readonly page: () => Effect.Effect<NightbookPage, NightbookError>;
-    readonly request: (input: NightbookRequest) => Effect.Effect<NightbookAnswer, NightbookError>;
+    readonly request: (
+      input: NightbookRequestInput,
+    ) => Effect.Effect<NightbookAnswer, NightbookError>;
+    readonly card: (input: NightbookCardInput) => Effect.Effect<NightbookCardOwner, NightbookError>;
   }
 >()("t3/nightbook/NightbookService") {}
 
@@ -81,6 +87,7 @@ const make = Effect.gen(function* () {
   const runner = yield* ProcessRunner.ProcessRunner;
   const digest = yield* Digest.Digest;
   const random = yield* SecureRandom.SecureRandom;
+  const { attachmentsDir } = yield* ServerConfig.ServerConfig;
   const platform = yield* HostProcess.Platform;
   const env = yield* HostProcess.Environment;
   const home = yield* HostProcess.HomeDirectory;
@@ -182,7 +189,7 @@ const make = Effect.gen(function* () {
       const html = yield* ask({ method: "GET", path: "/embedded.html" });
       return html === null ? { installed: false } : { installed: true, html };
     }),
-    request: Effect.fn("NightbookService.request")(function* (input) {
+    request: Effect.fn("NightbookService.request")(function* ({ start: mayStart, ...input }) {
       const target = openPath(input.path);
       if (target === null) {
         return yield* new NightbookError({
@@ -191,13 +198,25 @@ const make = Effect.gen(function* () {
           needs: null,
         });
       }
-      if (target === REPEATED && (yield* running) === null) {
+      if (!mayStart && (yield* running) === null) {
         return { installed: true, running: false };
       }
       const text = yield* ask({ ...input, path: target });
       if (text === null) return { installed: false };
       const answer = yield* decodeAnswer(text).pipe(Effect.mapError(noAnswer));
       return { installed: true, running: true, answer };
+    }),
+    card: Effect.fn("NightbookService.card")(function* ({ attachmentId, start: mayStart }) {
+      if (!mayStart && (yield* running) === null) return "stopped";
+      const page = yield* ask({ method: "GET", path: "/embedded.html" });
+      const file = resolveAttachmentPathById({ attachmentsDir, attachmentId });
+      if (page === null || file === null) return "other";
+      const card = yield* fileSystem.readFileString(file).pipe(Effect.orElseSucceed(() => ""));
+      // Nightbook marks its page as a card, and a stored card has our policy in it. A server that
+      // asked for a wider policy does not match, as it could send away what the page reads.
+      return card.replace("<html data-call", "<html") === injectMcpAppCsp(page, undefined)
+        ? "nightbook"
+        : "other";
     }),
   });
 });

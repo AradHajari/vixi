@@ -116,6 +116,7 @@ const RPC_AGGREGATES = {
   [WS_METHODS.serverGetUsageSummary]: "server",
   [WS_METHODS.nightbookPage]: "nightbook",
   [WS_METHODS.nightbookRequest]: "nightbook",
+  [WS_METHODS.nightbookCard]: "nightbook",
   [WS_METHODS.serverRefreshUsageRates]: "server",
   [WS_METHODS.serverSignalProcess]: "server",
   [WS_METHODS.serverReportClientActivity]: "server",

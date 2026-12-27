@@ -37,21 +37,33 @@ ask(3, "ui/update-model-context", { content: [{ type: "text", text: "note" }] })
 ${sizeChanged(777)}`;
 
 const asset = vi.hoisted(() => ({ html: "", proof: undefined as string | undefined }));
-const commands = vi.hoisted(() => ({ labels: [] as Array<string> }));
+const commands = vi.hoisted(() => ({
+  labels: [] as Array<string>,
+  owner: "other",
+  nightbook: [] as Array<unknown>,
+}));
 const setup = (html: string, proof: string | null = DOCUMENT_PROOF) => {
   asset.html = html;
   asset.proof = proof ?? undefined;
   commands.labels = [];
+  commands.nightbook = [];
 };
 
 vi.mock(import("~/state/use-atom-command"), () => ({
-  useAtomCommand: ((command: { readonly label: string }) => async () => {
-    commands.labels.push(command.label);
-    return {
-      _tag: "Success",
-      value: { callable: true, readOnly: true, content: [], contents: [] },
-    };
-  }) as never,
+  useAtomCommand: ((command: { readonly label: string }) =>
+    async (value: { readonly input: unknown }) => {
+      commands.labels.push(command.label);
+      if (command.label.endsWith("nightbook:card"))
+        return { _tag: "Success", value: commands.owner };
+      if (command.label.endsWith("nightbook:request")) {
+        commands.nightbook.push(value.input);
+        return { _tag: "Success", value: { installed: true, running: true, answer: null } };
+      }
+      return {
+        _tag: "Success",
+        value: { callable: true, readOnly: true, content: [], contents: [] },
+      };
+    }) as never,
 }));
 
 vi.mock(import("~/assets/longLivedAssetUrls"), () => ({
@@ -188,6 +200,61 @@ describe("McpAppFrame", () => {
       ]),
     );
   });
+
+  it.each(["nightbook", "other"])(
+    "sends the requests of a Nightbook card to Nightbook only when the page is its own: %s",
+    async (owner) => {
+      const change = { method: "POST", path: "/api/mark", body: { id: "n1" } };
+      setup(
+        injectMcpAppDocumentBootstrap(
+          `<script>
+const ask = (id, method, params) => parent.postMessage({ jsonrpc: "2.0", id, method, params }, "*");
+let answers = 0, mayWrite = false;
+addEventListener("message", (event) => {
+  if (event.data?.method === "ui/notifications/host-context-changed") mayWrite ||= event.data.params.nightbook?.write === true;
+  if (event.data?.id === 1 || event.data?.id === 2) answers += 1;
+  if (answers === 2 && mayWrite === ${owner === "nightbook"}) ${sizeChanged(222)}
+});
+ask("init", "ui/initialize", {});
+ask(undefined, "ui/notifications/initialized", {});
+ask(1, "resources/read", { uri: "nightbook://api/around?ids=n1" });
+ask(2, "tools/call", { name: "window", arguments: ${JSON.stringify(change)} });
+</script>`,
+          DOCUMENT_PROOF,
+        ),
+      );
+      commands.owner = owner;
+      await using screen = await render(
+        <McpAppFrame
+          environmentId={EnvironmentId.make("environment")}
+          threadId={ThreadId.make("thread")}
+          conversationThreadId={ThreadId.make("thread")}
+          itemId={TurnItemId.make("item")}
+          revision="1"
+          app={{
+            attachmentId: "attachment",
+            server: "nightbook",
+            tool: "recall",
+            resourceUri: "ui://nightbook/card",
+          }}
+          onSendMessage={undefined}
+        />,
+      );
+      const frame = screen.getByTitle("nightbook app").element() as HTMLIFrameElement;
+      await expect.element(frame.parentElement!.parentElement!).toHaveStyle({ height: "222px" });
+      const isOwn = owner === "nightbook";
+      // Nobody clicked, so the read must not start a Nightbook that was stopped.
+      expect(commands.nightbook).toEqual(
+        isOwn
+          ? [
+              { method: "GET", path: "/api/around?ids=n1", start: false },
+              { ...change, start: true },
+            ]
+          : [],
+      );
+      expect(commands.labels.includes("environment-command:mcp-apps:read-resource")).toBe(!isOwn);
+    },
+  );
 
   it("opens a same-environment thread link in T3 instead of a browser tab", async () => {
     const target = "https://web.tavix.dev/threads/environment/other-thread";

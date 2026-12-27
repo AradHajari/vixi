@@ -20,5 +20,9 @@ export function createNightbookEnvironmentAtoms<R, E>(
       label: "environment-data:nightbook:request",
       tag: WS_METHODS.nightbookRequest,
     }),
+    card: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:nightbook:card",
+      tag: WS_METHODS.nightbookCard,
+    }),
   };
 }

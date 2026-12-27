@@ -6,17 +6,32 @@ import {
 import { NightbookRequest } from "@t3tools/contracts";
 import * as Schema from "effect/Schema";
 
-const API = "nightbook://api/";
+// Claude Code passes on only `ui://` addresses, so the page may use either.
+const API = /^(?:nightbook:\/\/api|ui:\/\/nightbook\/api)\//;
 const isNightbookRequest = Schema.is(NightbookRequest);
 
 const refuse = async (): Promise<never> => {
   throw new McpAppHostRefusal({ message: "Not available here." });
 };
 
-/**
- * The app's side of Nightbook's window. It is an MCP App, the same page an agent shows in a chat,
- * but here its reads and changes go to Nightbook itself and no agent takes part.
- */
+/** Sends what Nightbook's page asks for to Nightbook itself, so no agent takes part. */
+export function nightbookRequests(
+  request: (input: NightbookRequest) => Promise<unknown>,
+): Pick<McpAppHostOptions, "readResource" | "callTool"> {
+  return {
+    readResource: async ({ uri }) => {
+      if (!API.test(uri)) return refuse();
+      const answer = await request({ method: "GET", path: uri.replace(API, "/api/") });
+      return { contents: [{ uri, mimeType: "application/json", text: JSON.stringify(answer) }] };
+    },
+    callTool: async ({ name, arguments: input }) =>
+      name === "window" && isNightbookRequest(input)
+        ? { content: [], structuredContent: await request(input) }
+        : refuse(),
+  };
+}
+
+/** The app's side of Nightbook's window. It is an MCP App, the same page an agent shows in a chat. */
 export function makeNightbookHost({
   request,
   ...options
@@ -25,16 +40,8 @@ export function makeNightbookHost({
 }) {
   return makeMcpAppHost({
     ...options,
+    ...nightbookRequests(request),
     app: {},
-    readResource: async ({ uri }) => {
-      if (!uri.startsWith(API)) return refuse();
-      const answer = await request({ method: "GET", path: `/api/${uri.slice(API.length)}` });
-      return { contents: [{ uri, mimeType: "application/json", text: JSON.stringify(answer) }] };
-    },
-    callTool: async ({ name, arguments: input }) =>
-      name === "window" && isNightbookRequest(input)
-        ? { content: [], structuredContent: await request(input) }
-        : refuse(),
     requestDisplayMode: async () => "fullscreen",
     sendMessage: refuse,
     updateModelContext: refuse,

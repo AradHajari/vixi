@@ -43,6 +43,7 @@ import { useTurnItemDetail } from "~/state/queries";
 import { mcpAppEnvironment } from "~/state/mcpApps";
 import { useAtomCommand } from "~/state/use-atom-command";
 import { observeResize } from "~/lib/observeResize";
+import { useNightbookCard } from "../memory/useNightbook";
 import { attachMcpAppDocumentLink } from "./mcpAppDocumentLink";
 import { useNativeTitlebarHeight } from "~/lib/windowControlsOverlay";
 import { buildThreadRouteParams } from "~/threadRoutes";
@@ -179,6 +180,7 @@ export function McpAppFrame(props: {
     reportFailure: false,
   });
 
+  const nightbook = useNightbookCard(props.environmentId, app);
   const navigate = useNavigate();
   const view = useOwnerWindow();
   // Read live values without rebuilding the host and losing the app session.
@@ -194,6 +196,7 @@ export function McpAppFrame(props: {
     updateModelContext,
     displayMode,
     toolDefinition,
+    nightbook,
   }));
   const hostRef = useRef<McpAppHost | null>(null);
 
@@ -259,6 +262,7 @@ export function McpAppFrame(props: {
         ...(current.toolDefinition === undefined
           ? {}
           : { toolInfo: { tool: current.toolDefinition } }),
+        ...(current.nightbook.isOwn ? { nightbook: { write: true } } : {}),
       };
     };
     // Return inline so approvals stay visible above the app.
@@ -274,6 +278,8 @@ export function McpAppFrame(props: {
       const { environmentId, threadId, itemId } = readLive().props;
       return { environmentId, input: { threadId, itemId } };
     };
+    const isClicked = () =>
+      document.activeElement === frameRef.current && navigator.userActivation?.isActive === true;
     const requireCurrentDocument = () => {
       if (hostRef.current !== host) {
         throw new McpAppHostRefusal({ message: "The app document was closed." });
@@ -297,6 +303,9 @@ export function McpAppFrame(props: {
       post: documentLink.post,
       hostContext,
       callTool: async ({ name, arguments: args }) => {
+        const own = await readLive().nightbook.requests(isClicked);
+        requireCurrentDocument();
+        if (own !== null) return own.callTool({ name, arguments: args });
         const { environmentId, input } = scope();
         const info = await readLive().toolInfo({ environmentId, input: { ...input, name } });
         requireCurrentDocument();
@@ -318,6 +327,8 @@ export function McpAppFrame(props: {
         return result.value;
       },
       readResource: async ({ uri }) => {
+        const own = await readLive().nightbook.requests(isClicked);
+        if (own !== null) return own.readResource({ uri });
         const { environmentId, input } = scope();
         const result = await readLive().readResource({
           environmentId,
@@ -327,7 +338,7 @@ export function McpAppFrame(props: {
         return result.value;
       },
       openLink: async (url) => {
-        if (document.activeElement !== frameRef.current || !navigator.userActivation?.isActive) {
+        if (!isClicked()) {
           throw new McpAppHostRefusal({ message: "Links open only from a click in the app." });
         }
         const { environmentId } = readLive().props;
@@ -376,7 +387,9 @@ export function McpAppFrame(props: {
           (!fullscreenSupported ||
             document.activeElement !== frameRef.current ||
             !navigator.userActivation?.isActive ||
-            performance.now() - lastPageInputAt < PAGE_ACTIVATION_MS ||
+            // Nightbook's own page asks only after a click in it.
+            (!readLive().nightbook.isOwn &&
+              performance.now() - lastPageInputAt < PAGE_ACTIVATION_MS) ||
             readLive().props.awaitingUser === true ||
             isConfirmDialogActive() ||
             (otherFullscreen !== null && otherFullscreen !== boxRef.current))
@@ -447,7 +460,7 @@ export function McpAppFrame(props: {
   useEffect(() => {
     hostRef.current?.updateHostContext();
     // oxlint-disable-next-line react/exhaustive-effect-dependencies -- Context changes trigger a resend.
-  }, [theme, width, displayMode, toolDefinition]);
+  }, [theme, width, displayMode, toolDefinition, nightbook.isOwn]);
 
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- sends the current tool call to the MCP app host, again for each new iframe document
   useEffect(() => {

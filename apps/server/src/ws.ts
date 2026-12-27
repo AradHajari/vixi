@@ -4373,6 +4373,7 @@ const layerWsRpc = (
           [WS_METHODS.serverListTextGeneratorModels]: (input) => textGenerators.listModels(input),
           [WS_METHODS.nightbookPage]: () => nightbook.page(),
           [WS_METHODS.nightbookRequest]: (input) => nightbook.request(input),
+          [WS_METHODS.nightbookCard]: (input) => nightbook.card(input),
           [WS_METHODS.serverPrepareTriage]: (input) => triage.prepare(input),
           [WS_METHODS.serverSignalProcess]: (input) => processDiagnostics.signal(input),
           [WS_METHODS.cloudGetRelayClientStatus]: (_input) => relayClient.resolve,

@@ -444,7 +444,14 @@ import {
   ProviderConsumeResetCreditInput,
   ProviderConsumeResetCreditResult,
 } from "./providerUsageLimits.ts";
-import { NightbookAnswer, NightbookError, NightbookPage, NightbookRequest } from "./nightbook.ts";
+import {
+  NightbookAnswer,
+  NightbookCardInput,
+  NightbookCardOwner,
+  NightbookError,
+  NightbookPage,
+  NightbookRequestInput,
+} from "./nightbook.ts";
 import { UsagePricing, UsageReadError, UsageSummary, UsageSummaryInput } from "./usage.ts";
 import {
   StorageCleanupReport,
@@ -704,6 +711,7 @@ export const WS_METHODS = {
   serverGetUsageSummary: "server.getUsageSummary",
   nightbookPage: "nightbook.page",
   nightbookRequest: "nightbook.request",
+  nightbookCard: "nightbook.card",
   serverRefreshUsageRates: "server.refreshUsageRates",
 
   workflowsSubscribe: "workflows.subscribe",
@@ -1359,8 +1367,14 @@ const WsNightbookPageRpc = Rpc.make(WS_METHODS.nightbookPage, {
 });
 
 const WsNightbookRequestRpc = Rpc.make(WS_METHODS.nightbookRequest, {
-  payload: NightbookRequest,
+  payload: NightbookRequestInput,
   success: NightbookAnswer,
+  error: Schema.Union([EnvironmentAuthorizationError, NightbookError]),
+});
+
+const WsNightbookCardRpc = Rpc.make(WS_METHODS.nightbookCard, {
+  payload: NightbookCardInput,
+  success: NightbookCardOwner,
   error: Schema.Union([EnvironmentAuthorizationError, NightbookError]),
 });
 
@@ -2875,6 +2889,7 @@ export const WsRpcGroup = RpcGroup.make(
   WsServerGetUsageSummaryRpc,
   WsNightbookPageRpc,
   WsNightbookRequestRpc,
+  WsNightbookCardRpc,
   WsServerRefreshUsageRatesRpc,
   WsServerSignalProcessRpc,
   WsWorkflowsSubscribeRpc,

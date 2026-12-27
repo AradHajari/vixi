@@ -60,12 +60,14 @@ it("meets the window, lets it write, and tells it about a new theme", async () =
 
 it("answers reads and changes from Nightbook, and opens links", async () => {
   const { ask, request, openLink } = openWindow(async ({ path }) => ({ path }));
-  const uri = "nightbook://api/notes?limit=5";
-  expect(await ask("resources/read", { uri })).toMatchObject({
-    result: {
-      contents: [{ uri, mimeType: "application/json", text: '{"path":"/api/notes?limit=5"}' }],
-    },
-  });
+  for (const uri of ["nightbook://api/notes?limit=5", "ui://nightbook/api/notes?limit=5"]) {
+    expect(await ask("resources/read", { uri })).toMatchObject({
+      result: {
+        contents: [{ uri, mimeType: "application/json", text: '{"path":"/api/notes?limit=5"}' }],
+      },
+    });
+  }
+  const read = { method: "GET", path: "/api/notes?limit=5" };
   const change = {
     method: "POST",
     path: "/api/mark",
@@ -74,7 +76,7 @@ it("answers reads and changes from Nightbook, and opens links", async () => {
   expect(await ask("tools/call", { name: "window", arguments: change })).toMatchObject({
     result: { structuredContent: { path: "/api/mark" } },
   });
-  expect(request.mock.calls).toEqual([[{ method: "GET", path: "/api/notes?limit=5" }], [change]]);
+  expect(request.mock.calls).toEqual([[read], [read], [change]]);
   await ask("ui/open-link", { url: "https://github.com/AradHajari/nightbook" });
   expect(openLink).toHaveBeenCalledWith("https://github.com/AradHajari/nightbook");
 });

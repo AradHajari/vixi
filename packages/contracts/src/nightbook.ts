@@ -10,6 +10,22 @@ export const NightbookRequest = Schema.Struct({
 });
 export type NightbookRequest = typeof NightbookRequest.Type;
 
+/** Nightbook starts only when the person does something, so that a `nightbook stop` lasts. */
+const start = Schema.Boolean;
+
+export const NightbookRequestInput = Schema.Struct({ ...NightbookRequest.fields, start });
+export type NightbookRequestInput = typeof NightbookRequestInput.Type;
+
+export const NightbookCardInput = Schema.Struct({ attachmentId: Schema.String, start });
+export type NightbookCardInput = typeof NightbookCardInput.Type;
+
+/**
+ * Whose page a card in a chat is. Any MCP server can call itself Nightbook, so only a page equal
+ * to the one of the running program is its own. While it is stopped, nobody knows.
+ */
+export const NightbookCardOwner = Schema.Literals(["nightbook", "other", "stopped"]);
+export type NightbookCardOwner = typeof NightbookCardOwner.Type;
+
 export const NightbookAnswer = Schema.Union([
   NotInstalled,
   /** The person stopped Nightbook, or it ended after long rest. Asking for the page starts it. */
