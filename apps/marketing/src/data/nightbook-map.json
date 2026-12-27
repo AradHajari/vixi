@@ -1,0 +1,639 @@
+{
+  "bounds": { "x": -357, "y": -353, "w": 809, "h": 769 },
+  "marks": [
+    {
+      "kind": "project",
+      "x": 181,
+      "y": -148,
+      "size": 14.9,
+      "name": "tidemark",
+      "hint": "142 sessions, 14 notes",
+      "bright": 1
+    },
+    {
+      "kind": "project",
+      "x": 218,
+      "y": 72,
+      "size": 12.5,
+      "name": "fernleaf-shop",
+      "hint": "88 sessions, 7 notes",
+      "bright": 1
+    },
+    {
+      "kind": "project",
+      "x": -145,
+      "y": 148,
+      "size": 11,
+      "name": "kettle",
+      "hint": "61 sessions, 5 notes",
+      "bright": 0.99
+    },
+    {
+      "kind": "project",
+      "x": 59,
+      "y": 183,
+      "size": 10.1,
+      "name": "inkwell-press",
+      "hint": "47 sessions, 4 notes",
+      "bright": 0.98
+    },
+    {
+      "kind": "project",
+      "x": -68,
+      "y": -180,
+      "size": 9.5,
+      "name": "greenhouse-sensors",
+      "hint": "39 sessions, 4 notes",
+      "bright": 0.99
+    },
+    {
+      "kind": "project",
+      "x": -232,
+      "y": -18,
+      "size": 9.1,
+      "name": "loopstation",
+      "hint": "34 sessions, 3 notes",
+      "bright": 0.96
+    },
+    {
+      "kind": "project",
+      "x": -244,
+      "y": -195,
+      "size": 8.4,
+      "name": "dotfiles",
+      "hint": "26 sessions, 3 notes",
+      "bright": 0.92
+    },
+    {
+      "kind": "project",
+      "x": -315,
+      "y": 151,
+      "size": 8.1,
+      "name": "contour",
+      "hint": "22 sessions, 3 notes",
+      "bright": 0.95
+    },
+    {
+      "kind": "project",
+      "x": 39,
+      "y": -312,
+      "size": 7.4,
+      "name": "recipe-box",
+      "hint": "16 sessions, 2 notes",
+      "bright": 0.89
+    },
+    {
+      "kind": "project",
+      "x": 350,
+      "y": -45,
+      "size": 6.9,
+      "name": "tidemark-watch",
+      "hint": "12 sessions, 2 notes",
+      "bright": 0.98
+    },
+    {
+      "kind": "project",
+      "x": -64,
+      "y": 307,
+      "size": 6.3,
+      "name": "thesis-figures",
+      "hint": "8 sessions, 2 notes",
+      "bright": 0.67
+    },
+    {
+      "kind": "project",
+      "x": 244,
+      "y": 251,
+      "size": 5.7,
+      "name": "scratch",
+      "hint": "5 sessions, 1 notes",
+      "bright": 0.82
+    },
+    {
+      "kind": "note",
+      "x": 115,
+      "y": -207,
+      "size": 2.6,
+      "name": "Map tiles come from a server…",
+      "hint": "Map tiles come from a server Mara runs herself, at most 40 requests a second.",
+      "needs": true,
+      "thread": "15",
+      "project": "tidemark"
+    },
+    {
+      "kind": "note",
+      "x": -52,
+      "y": 52,
+      "size": 3.2,
+      "name": "Reads diffs on a phone in the…",
+      "hint": "Reads diffs on a phone in the evening, so summaries should come before code.",
+      "needs": true,
+      "thread": "30"
+    },
+    {
+      "kind": "note",
+      "x": 211,
+      "y": 9,
+      "size": 2.6,
+      "name": "Product photos are square, on…",
+      "hint": "Product photos are square, on a pale grey background, at least 1,600 pixels.",
+      "needs": true,
+      "thread": "49",
+      "project": "fernleaf-shop"
+    },
+    {
+      "kind": "note",
+      "x": 96,
+      "y": -161,
+      "size": 2.6,
+      "name": "Version 3 ships before the…",
+      "hint": "Version 3 ships before the season starts on 1 May.",
+      "needs": true,
+      "thread": "16",
+      "project": "tidemark"
+    },
+    {
+      "kind": "note",
+      "x": 133,
+      "y": -132,
+      "size": 2.6,
+      "name": "Offline charts cover the whole…",
+      "hint": "Offline charts cover the whole coast, in lower detail.",
+      "needs": true,
+      "thread": "17",
+      "twin": "17",
+      "project": "tidemark"
+    },
+    {
+      "kind": "note",
+      "x": 146,
+      "y": -112,
+      "size": 2.6,
+      "name": "Offline charts cover 25…",
+      "hint": "Offline charts cover 25 kilometres around a harbour.",
+      "needs": true,
+      "thread": "19",
+      "twin": "16",
+      "project": "tidemark"
+    },
+    {
+      "kind": "note",
+      "x": 201,
+      "y": -99,
+      "size": 2.6,
+      "name": "The wind overlay uses metres…",
+      "hint": "The wind overlay uses metres per second. Knots are a setting.",
+      "thread": "19",
+      "project": "tidemark"
+    },
+    {
+      "kind": "note",
+      "x": 158,
+      "y": -72,
+      "size": 2.6,
+      "name": "Forecasts older than a day are…",
+      "hint": "Forecasts older than a day are shown grey with their age.",
+      "thread": "0",
+      "project": "tidemark"
+    },
+    {
+      "kind": "note",
+      "x": 403,
+      "y": -23,
+      "size": 2.6,
+      "name": "The watch refreshes at most…",
+      "hint": "The watch refreshes at most four times an hour.",
+      "thread": "23",
+      "project": "tidemark-watch"
+    },
+    {
+      "kind": "note",
+      "x": -191,
+      "y": 145,
+      "size": 2.6,
+      "name": "Releases are cut with one…",
+      "hint": "Releases are cut with one script, `just release`, from the main branch.",
+      "thread": "40",
+      "project": "kettle"
+    },
+    {
+      "kind": "note",
+      "x": 172,
+      "y": 108,
+      "size": 2.6,
+      "name": "Payments go through Klarna and…",
+      "hint": "Payments go through Klarna and cards. Swish is planned for spring.",
+      "thread": "47",
+      "project": "fernleaf-shop"
+    },
+    {
+      "kind": "note",
+      "x": 415,
+      "y": -74,
+      "size": 2.6,
+      "name": "The watch shows one number…",
+      "hint": "The watch shows one number: hours until the next low tide.",
+      "thread": "9",
+      "project": "tidemark-watch"
+    },
+    {
+      "kind": "note",
+      "x": -299,
+      "y": -146,
+      "size": 2.6,
+      "name": "Uses Ghostty with the Berkeley…",
+      "hint": "Uses Ghostty with the Berkeley Mono typeface.",
+      "thread": "51",
+      "project": "dotfiles"
+    },
+    {
+      "kind": "note",
+      "x": 286,
+      "y": 124,
+      "size": 2.6,
+      "name": "Elin packs the orders and only…",
+      "hint": "Elin packs the orders and only has a phone, so the stock page must work with one thumb.",
+      "thread": "32",
+      "project": "fernleaf-shop"
+    },
+    {
+      "kind": "note",
+      "x": -92,
+      "y": 4,
+      "size": 3.2,
+      "name": "Uses pnpm in every project",
+      "hint": "Uses pnpm in every project.",
+      "thread": "55"
+    },
+    {
+      "kind": "note",
+      "x": -86,
+      "y": -130,
+      "size": 2.6,
+      "name": "The board is an ESP32-C6. The…",
+      "hint": "The board is an ESP32-C6. The older C3 boards are retired.",
+      "thread": "36",
+      "project": "greenhouse-sensors"
+    },
+    {
+      "kind": "note",
+      "x": -271,
+      "y": 216,
+      "size": 2.6,
+      "name": "Labels never cover a summit",
+      "hint": "Labels never cover a summit.",
+      "thread": "7",
+      "project": "contour"
+    },
+    {
+      "kind": "note",
+      "x": -69,
+      "y": 130,
+      "size": 2.6,
+      "name": "Tasks run in the order they…",
+      "hint": "Tasks run in the order they are written unless one says it needs another.",
+      "thread": "54",
+      "project": "kettle"
+    },
+    {
+      "kind": "note",
+      "x": -13,
+      "y": 51,
+      "size": 3.2,
+      "name": "Uses the MacBook Pro for work…",
+      "hint": "Uses the MacBook Pro for work and the Air on the boat, often without a connection.",
+      "thread": "60"
+    },
+    {
+      "kind": "note",
+      "x": 7,
+      "y": 178,
+      "size": 2.6,
+      "name": "Posts are written in Markdown…",
+      "hint": "Posts are written in Markdown with one sentence per line.",
+      "thread": "50",
+      "project": "inkwell-press"
+    },
+    {
+      "kind": "note",
+      "x": 240,
+      "y": 120,
+      "size": 2.6,
+      "name": "Care emails go out three days…",
+      "hint": "Care emails go out three days after delivery, once per plant.",
+      "thread": "47",
+      "project": "fernleaf-shop"
+    },
+    {
+      "kind": "note",
+      "x": 288,
+      "y": 306,
+      "size": 2.6,
+      "name": "Anything in scratch can be…",
+      "hint": "Anything in scratch can be deleted after a month.",
+      "thread": "11",
+      "project": "scratch"
+    },
+    {
+      "kind": "note",
+      "x": -48,
+      "y": -30,
+      "size": 3.2,
+      "name": "Fridays are for reading and…",
+      "hint": "Fridays are for reading and tidying up, not for releases.",
+      "thread": "55"
+    },
+    {
+      "kind": "note",
+      "x": -157,
+      "y": -6,
+      "size": 2.6,
+      "name": "Loops are saved as WAV, never…",
+      "hint": "Loops are saved as WAV, never compressed.",
+      "thread": "53",
+      "project": "loopstation"
+    },
+    {
+      "kind": "note",
+      "x": -131,
+      "y": -142,
+      "size": 2.6,
+      "name": "Readings are sent by radio to…",
+      "hint": "Readings are sent by radio to the shed, not over Wi-Fi.",
+      "thread": "4",
+      "project": "greenhouse-sensors"
+    },
+    {
+      "kind": "note",
+      "x": 23,
+      "y": -48,
+      "size": 3.2,
+      "name": "Do not add a dependency…",
+      "hint": "Do not add a dependency without asking. Mara would rather read 50 lines than install a package.",
+      "thread": "44"
+    },
+    {
+      "kind": "note",
+      "x": 53,
+      "y": 115,
+      "size": 2.6,
+      "name": "Body text is set at 19 pixels…",
+      "hint": "Body text is set at 19 pixels with lines of about 65 letters.",
+      "thread": "50",
+      "project": "inkwell-press"
+    },
+    {
+      "kind": "note",
+      "x": -230,
+      "y": -71,
+      "size": 2.6,
+      "name": "Tested with a Scarlett 2i2 and…",
+      "hint": "Tested with a Scarlett 2i2 and a borrowed Launchpad.",
+      "thread": "53",
+      "project": "loopstation"
+    },
+    {
+      "kind": "note",
+      "x": -227,
+      "y": 168,
+      "size": 2.6,
+      "name": "Supports the last two stable…",
+      "hint": "Supports the last two stable versions of Rust.",
+      "thread": "2",
+      "project": "kettle"
+    },
+    {
+      "kind": "note",
+      "x": -312,
+      "y": 103,
+      "size": 2.6,
+      "name": "Elevation comes from…",
+      "hint": "Elevation comes from Lantmäteriet with a one metre grid.",
+      "thread": "45",
+      "project": "contour"
+    },
+    {
+      "kind": "note",
+      "x": 87,
+      "y": -306,
+      "size": 2.6,
+      "name": "A krm is one millilitre, a tsk…",
+      "hint": "A krm is one millilitre, a tsk five and a msk fifteen.",
+      "thread": "46",
+      "project": "recipe-box"
+    },
+    {
+      "kind": "note",
+      "x": -70,
+      "y": -227,
+      "size": 2.6,
+      "name": "Soil probes drift. They are…",
+      "hint": "Soil probes drift. They are calibrated again every spring.",
+      "thread": "4",
+      "project": "greenhouse-sensors"
+    },
+    {
+      "kind": "note",
+      "x": -14,
+      "y": -61,
+      "size": 3.2,
+      "name": "Commit messages are one plain…",
+      "hint": "Commit messages are one plain sentence, without prefixes like feat or fix.",
+      "thread": "57"
+    },
+    {
+      "kind": "note",
+      "x": -267,
+      "y": 95,
+      "size": 2.6,
+      "name": "Hill shading has the light…",
+      "hint": "Hill shading has the light from the north-west, as printed maps do.",
+      "thread": "7",
+      "project": "contour"
+    },
+    {
+      "kind": "note",
+      "x": 95,
+      "y": -266,
+      "size": 2.6,
+      "name": "Recipes keep the words they…",
+      "hint": "Recipes keep the words they were written in. Only amounts are converted.",
+      "thread": "8",
+      "project": "recipe-box"
+    },
+    {
+      "kind": "note",
+      "x": 199,
+      "y": 146,
+      "size": 2.6,
+      "name": "Large plants are never sent by…",
+      "hint": "Large plants are never sent by post. They are picked up or delivered in Gothenburg.",
+      "thread": "1",
+      "project": "fernleaf-shop"
+    },
+    {
+      "kind": "note",
+      "x": -279,
+      "y": -255,
+      "size": 2.6,
+      "name": "Secrets are kept in 1Password…",
+      "hint": "Secrets are kept in 1Password and never in the repository.",
+      "thread": "51",
+      "project": "dotfiles"
+    },
+    {
+      "kind": "note",
+      "x": 258,
+      "y": 25,
+      "size": 2.6,
+      "name": "Orders placed before two leave…",
+      "hint": "Orders placed before two leave the same day.",
+      "thread": "63",
+      "project": "fernleaf-shop"
+    },
+    {
+      "kind": "note",
+      "x": 3,
+      "y": 134,
+      "size": 2.6,
+      "name": "Drafts live in the drafts…",
+      "hint": "Drafts live in the drafts folder and never appear in the feed.",
+      "thread": "3",
+      "project": "inkwell-press"
+    },
+    {
+      "kind": "note",
+      "x": -313,
+      "y": -218,
+      "size": 2.6,
+      "name": "The setup script must be safe…",
+      "hint": "The setup script must be safe to run twice.",
+      "thread": "6",
+      "project": "dotfiles"
+    },
+    {
+      "kind": "note",
+      "x": 46,
+      "y": -14,
+      "size": 3.2,
+      "name": "Wants to see a failing test…",
+      "hint": "Wants to see a failing test before a bug fix.",
+      "thread": "60"
+    },
+    {
+      "kind": "note",
+      "x": -182,
+      "y": -72,
+      "size": 2.6,
+      "name": "Latency below 12 milliseconds…",
+      "hint": "Latency below 12 milliseconds matters more than any feature.",
+      "thread": "5",
+      "project": "loopstation"
+    },
+    {
+      "kind": "note",
+      "x": -100,
+      "y": 167,
+      "size": 2.6,
+      "name": "Error messages say what to…",
+      "hint": "Error messages say what to type next.",
+      "thread": "62",
+      "project": "kettle"
+    },
+    {
+      "kind": "note",
+      "x": -46,
+      "y": 10,
+      "size": 3.2,
+      "name": "Writes interface text in…",
+      "hint": "Writes interface text in British English and avoids exclamation marks.",
+      "thread": "57"
+    },
+    {
+      "kind": "note",
+      "x": -118,
+      "y": -235,
+      "size": 2.6,
+      "name": "Sensors wake every ten…",
+      "hint": "Sensors wake every ten minutes. A battery has to last a whole season.",
+      "thread": "4",
+      "project": "greenhouse-sensors"
+    },
+    {
+      "kind": "note",
+      "x": -10,
+      "y": -16,
+      "size": 3.2,
+      "name": "Prefers small pull requests…",
+      "hint": "Prefers small pull requests: one change, under 300 lines.",
+      "thread": "60"
+    },
+    {
+      "kind": "note",
+      "x": -98,
+      "y": 347,
+      "size": 2.6,
+      "name": "All figures are 84 mm wide…",
+      "hint": "All figures are 84 mm wide, the width of one column.",
+      "thread": "59",
+      "project": "thesis-figures"
+    },
+    {
+      "kind": "note",
+      "x": -72,
+      "y": 379,
+      "size": 2.6,
+      "name": "Figures must survive a black…",
+      "hint": "Figures must survive a black and white printer.",
+      "thread": "10",
+      "project": "thesis-figures"
+    },
+    {
+      "kind": "note",
+      "x": 18,
+      "y": 24,
+      "size": 3.2,
+      "name": "Works from Gothenburg, so…",
+      "hint": "Works from Gothenburg, so times in logs and tests are Europe/Stockholm."
+    },
+    {
+      "kind": "note",
+      "x": 133,
+      "y": 186,
+      "size": 2.6,
+      "name": "The blog must be readable…",
+      "hint": "The blog must be readable without JavaScript.",
+      "thread": "3",
+      "project": "inkwell-press"
+    },
+    {
+      "kind": "note",
+      "x": -105,
+      "y": 213,
+      "size": 2.6,
+      "name": "Kettle has no network code at…",
+      "hint": "Kettle has no network code at all, on purpose.",
+      "thread": "2",
+      "project": "kettle"
+    },
+    {
+      "kind": "note",
+      "x": 295,
+      "y": 62,
+      "size": 2.6,
+      "name": "Prices are stored without VAT…",
+      "hint": "Prices are stored without VAT. The shop adds 25 percent when it shows them.",
+      "thread": "1",
+      "project": "fernleaf-shop"
+    },
+    {
+      "kind": "more",
+      "x": 172,
+      "y": -227,
+      "size": 7,
+      "name": "8 more notes",
+      "hint": "",
+      "project": "tidemark"
+    }
+  ]
+}

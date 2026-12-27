@@ -10,4 +10,4 @@ export const VIXI_CHROME_REPOSITORY_URL = "https://github.com/AradHajari/vixi-ch
 
 export const VIXI_COMPUTER_REPOSITORY_URL = "https://github.com/AradHajari/vixi-computer";
 
-export const VIXI_MEMORY_REPOSITORY_URL = "https://github.com/AradHajari/vixi-memory";
+export const NIGHTBOOK_REPOSITORY_URL = "https://github.com/AradHajari/nightbook";

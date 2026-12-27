@@ -79,7 +79,7 @@
       "shared": "Partagé par tous les agents",
       "inApp": "Dans l’app",
       "memory": {
-        "label": "Vixi Memory",
+        "label": "Nightbook",
         "line": "Dites-le à un agent. Tous s’en souviennent."
       },
       "chrome": {
@@ -200,7 +200,7 @@
       },
       "memory": {
         "label": "Mémoire",
-        "line": "Comment elle apprend, et comment la modifier."
+        "line": "Comment elle trouve une réponse, et comment la partager."
       },
       "github": {
         "label": "GitHub",

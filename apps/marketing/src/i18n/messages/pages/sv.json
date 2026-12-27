@@ -43,7 +43,7 @@
       "title": "Fungerar även utanför Vixi",
       "lead": "Tre verktyg från Vixi med öppen källkod. Alla agenter som talar MCP kan använda dem.",
       "memory": {
-        "name": "Vixi Memory",
+        "name": "Nightbook",
         "line": "Ett minne för alla dina agenter."
       },
       "chrome": {
@@ -265,7 +265,7 @@
         },
         {
           "title": "Ditt minne",
-          "body": "En fil i din hemmapp. Inget konto och ingen server. Du kan läsa, ändra eller radera allt i den."
+          "body": "En mapp i din hemmapp. Inget konto och ingen server. Du kan söka i den, och dölja eller radera allt i den."
         },
         {
           "title": "Nå datorn utifrån",

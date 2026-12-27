@@ -1,0 +1,97 @@
+{
+  "commit": "b581f72",
+  "limits": {
+    "answerTokens": 1000,
+    "mostTokens": 4000,
+    "readByReranker": 24,
+    "passageCharacters": 700,
+    "questionCharacters": 200,
+    "dimensions": 384,
+    "standingTokens": 300,
+    "modelsMb": 360
+  },
+  "search": {
+    "questions": 676,
+    "sets": 6,
+    "steps": [
+      {
+        "name": "words",
+        "first8": 76.5,
+        "rank": 0.424,
+        "inAnswer": 74.8
+      },
+      {
+        "name": "meaning alone",
+        "first8": 79.1,
+        "rank": 0.433,
+        "inAnswer": 77.2
+      },
+      {
+        "name": "meaning",
+        "first8": 82.1,
+        "rank": 0.488,
+        "inAnswer": 81.1
+      },
+      {
+        "name": "reranker alone",
+        "first8": 83.1,
+        "rank": 0.561,
+        "inAnswer": 81.1
+      },
+      {
+        "name": "reranker",
+        "first8": 85.1,
+        "rank": 0.682,
+        "inAnswer": 83.7
+      }
+    ],
+    "gate": {
+      "passes": {
+        "found": 2,
+        "near": 74,
+        "foreign": 23
+      },
+      "sure": {
+        "found": 5,
+        "near": 52,
+        "foreign": 4
+      }
+    },
+    "rerankMs": 206,
+    "outside": {
+      "questions": 470,
+      "first5": 98.9,
+      "first10": 99.8
+    }
+  },
+  "sharing": {
+    "messages": 5000,
+    "textMb": 2.9,
+    "sealedMb": 1.27,
+    "files": 3,
+    "github": {
+      "send": 2.06,
+      "receive": 2.44,
+      "join": 18.6,
+      "erase": 2.89,
+      "recover": 11.7
+    }
+  },
+  "study": {
+    "conversationShare": null,
+    "onlyConversation": null,
+    "everything": null
+  },
+  "cost": {
+    "sessionTokens": 770,
+    "answerTokens": null,
+    "questionMs": null,
+    "sessionKb": null
+  },
+  "compare": null,
+  "films": {
+    "tell-one-ask-another": null,
+    "setup": "62c52d10",
+    "a-fact-changes": "eb1a2207"
+  }
+}

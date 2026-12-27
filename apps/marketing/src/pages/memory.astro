@@ -2,29 +2,29 @@
 import { MemoryPage } from "../components/pages/memory";
 import Layout from "../layouts/Layout.astro";
 import { breadcrumbJsonLd, toolJsonLd } from "../lib/seo";
-import { VIXI_MEMORY_REPOSITORY_URL } from "../lib/site";
+import { NIGHTBOOK_REPOSITORY_URL } from "../lib/site";
 import "../styles/tool-page.css";
-import "../styles/memory.css";
+import "../styles/nightbook.css";
 
 const description =
-  "An open-source memory shared by all your coding agents: a graph whose memories and connections grow stronger with use and fade with time. How it works, and what we measured.";
+  "Nightbook is one open-source memory for all your coding agents, on all your computers. How it keeps what was said, finds an answer and shares it encrypted, with what we measured.";
 const jsonLd = [
   toolJsonLd({
-    name: "Vixi Memory",
+    name: "Nightbook",
     description,
     path: "/memory",
-    repository: VIXI_MEMORY_REPOSITORY_URL,
+    repository: NIGHTBOOK_REPOSITORY_URL,
     license: "https://opensource.org/license/mit",
   }),
   breadcrumbJsonLd([
     { name: "Vixi", path: "/" },
-    { name: "Vixi Memory", path: "/memory" },
+    { name: "Nightbook", path: "/memory" },
   ]),
 ];
 ---
 
 <Layout
-  title="Vixi Memory: a memory for coding agents that knows what matters"
+  title="Nightbook: one memory for all your coding agents"
   description={description}
   jsonLd={jsonLd}
 >
@@ -33,5 +33,5 @@ const jsonLd = [
 
 <script>
   import "../scripts/demo-video";
-  import "../scripts/strength-chart";
+  import "../scripts/nightbook-map";
 </script>

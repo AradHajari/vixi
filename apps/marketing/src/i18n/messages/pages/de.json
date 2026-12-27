@@ -43,7 +43,7 @@
       "title": "Auch außerhalb von Vixi nützlich",
       "lead": "Drei Open-Source-Werkzeuge von Vixi. Jeder Agent, der MCP spricht, kann sie nutzen.",
       "memory": {
-        "name": "Vixi Memory",
+        "name": "Nightbook",
         "line": "Ein Gedächtnis für alle deine Agenten."
       },
       "chrome": {
@@ -274,7 +274,7 @@
         },
         {
           "title": "Das Gedächtnis",
-          "body": "Eine Datei in deinem Benutzerordner. Kein Konto, kein Server. Du kannst alles darin lesen, bearbeiten oder löschen."
+          "body": "Ein Ordner in deinem Benutzerordner. Kein Konto, kein Server. Du kannst darin suchen und alles ausblenden oder löschen."
         },
         {
           "title": "Zugriff von außen",

@@ -10,9 +10,10 @@ const dist = NodePath.join(
 );
 const TEXT = /\.(html|css|js|json|svg|xml|txt|md|mdx)$/;
 
-for (const name of NodeFS.readdirSync(dist, { recursive: true })) {
-  if (!TEXT.test(name)) continue;
-  const file = NodePath.join(dist, name);
+for (const entry of NodeFS.readdirSync(dist, { recursive: true, withFileTypes: true })) {
+  // The docs have folders with such names too: a redirect from `page.md` is `page.md/index.html`.
+  if (!entry.isFile() || !TEXT.test(entry.name)) continue;
+  const file = NodePath.join(entry.parentPath, entry.name);
   const text = NodeFS.readFileSync(file);
   if (text.length > 1000) NodeFS.writeFileSync(`${file}.gz`, NodeZlib.gzipSync(text, { level: 9 }));
 }

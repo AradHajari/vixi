@@ -43,7 +43,7 @@
       "title": "Funciona fora do Vixi também",
       "lead": "Três ferramentas de código aberto do Vixi. Qualquer agente compatível com MCP pode usar.",
       "memory": {
-        "name": "Vixi Memory",
+        "name": "Nightbook",
         "line": "Uma memória para todos os seus agentes."
       },
       "chrome": {
@@ -262,7 +262,7 @@
         },
         {
           "title": "Sua memória",
-          "body": "Um arquivo na sua pasta pessoal. Sem conta e sem servidor. Você pode ler, editar ou apagar tudo o que está nele."
+          "body": "Uma pasta dentro da sua pasta pessoal. Sem conta e sem servidor. Você pode pesquisar nela e ocultar ou apagar o que quiser."
         },
         {
           "title": "Acesso de fora",

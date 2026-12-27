@@ -79,7 +79,7 @@
       "shared": "所有智能体共用",
       "inApp": "应用内功能",
       "memory": {
-        "label": "Vixi Memory",
+        "label": "Nightbook",
         "line": "告诉一个智能体，全都会记住。"
       },
       "chrome": {
@@ -200,7 +200,7 @@
       },
       "memory": {
         "label": "记忆",
-        "line": "它怎么学习，又怎么编辑。"
+        "line": "它怎么找到答案，又怎么共享。"
       },
       "github": {
         "label": "GitHub",

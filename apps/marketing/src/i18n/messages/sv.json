@@ -79,7 +79,7 @@
       "shared": "Delas av alla agenter",
       "inApp": "I appen",
       "memory": {
-        "label": "Vixi Memory",
+        "label": "Nightbook",
         "line": "Säg det till en agent. Alla kommer ihåg."
       },
       "chrome": {
@@ -200,7 +200,7 @@
       },
       "memory": {
         "label": "Minne",
-        "line": "Hur det lär sig och hur du ändrar det."
+        "line": "Hur det hittar ett svar och hur du delar det."
       },
       "github": {
         "label": "GitHub",

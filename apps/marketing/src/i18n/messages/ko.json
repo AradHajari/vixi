@@ -79,7 +79,7 @@
       "shared": "모든 에이전트가 함께 쓰는 것",
       "inApp": "앱 안에서",
       "memory": {
-        "label": "Vixi Memory",
+        "label": "Nightbook",
         "line": "한 에이전트에게 말하면 모두가 기억해요."
       },
       "chrome": {
@@ -200,7 +200,7 @@
       },
       "memory": {
         "label": "기억",
-        "line": "어떻게 기억하고, 어떻게 고치는지 알아봐요."
+        "line": "어떻게 답을 찾고, 어떻게 공유하는지 알아봐요."
       },
       "github": {
         "label": "GitHub",

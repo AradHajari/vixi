@@ -43,7 +43,7 @@
       "title": "Works outside Vixi too",
       "lead": "Three open-source tools from Vixi. Any agent that speaks MCP can use them.",
       "memory": {
-        "name": "Vixi Memory",
+        "name": "Nightbook",
         "line": "One memory for all your agents."
       },
       "chrome": {
@@ -238,7 +238,7 @@
         },
         {
           "title": "Your memory",
-          "body": "One file in your home folder. No account and no server. You can read, edit or delete anything in it."
+          "body": "A folder in your home folder. No account and no server. You can search it, and hide or erase anything in it."
         },
         {
           "title": "Reaching it from outside",

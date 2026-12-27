@@ -13,7 +13,7 @@ const publicDir = NodePath.join(NodePath.dirname(NodePath.dirname(scriptPath)), 
 const changed = (path) => NodeFS.statSync(path, { throwIfNoEntry: false })?.mtimeMs ?? 0;
 
 for (const folder of NodeFS.readdirSync(publicDir)) {
-  if (!folder.startsWith("vixi-")) continue;
+  if (!folder.startsWith("vixi-") && folder !== "nightbook") continue;
   const dir = NodePath.join(publicDir, folder);
   const wanted = new Set();
   for (const jpg of NodeFS.readdirSync(dir).filter((file) => file.endsWith(".jpg"))) {

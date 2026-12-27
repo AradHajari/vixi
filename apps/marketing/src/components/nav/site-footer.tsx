@@ -27,7 +27,7 @@ function useColumns(): Column[] {
     {
       title: t("shared"),
       links: [
-        ["Vixi Memory", "/memory"],
+        ["Nightbook", "/memory"],
         ["Vixi for Chrome", "/chrome"],
         ["Vixi Computer Use", "/computer"],
       ],
