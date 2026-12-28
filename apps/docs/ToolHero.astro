@@ -3,9 +3,9 @@
 import "./tool-guide.css";
 
 const POSES: Record<string, string> = {
+  "/nightbook": "memory",
   "/vixi-chrome": "point",
   "/vixi-computer": "idea",
-  "/vixi-memory": "memory",
 };
 const pose = POSES[Astro.props.route];
 const picture = (theme: string) => `https://tavix.dev/brand/${theme}/512/${pose}.avif`;

@@ -1,443 +1,454 @@
 import type { ReactNode } from "react";
 
-import bench from "../../data/vixi-memory-bench.json";
-import { VIXI_MEMORY_REPOSITORY_URL as repo } from "../../lib/site";
-import { YEAR, strengthChart } from "../../lib/strength";
+import { bench, given } from "../../lib/nightbook";
+import { NIGHTBOOK_REPOSITORY_URL as repo } from "../../lib/site";
 import { withPageI18n } from "../../ui/i18n/page";
-import { Reveal } from "../marketing";
+import { PillLink, Reveal, Section } from "../marketing";
 import { DemoVideo } from "./demo-video";
-import { FeatureEnd, FeatureHero, InstallSteps } from "./feature";
-import { InfoCard, StepList } from "./parts";
-import { Code, Dim, HardPart, type Layer, Layers, Part, Text, Threats } from "./tool-page";
+import { CodeBlock, FeatureEnd, HairlineList, InstallSteps } from "./feature";
+import { PageHero } from "./parts";
+import { Code, Dim, HardPart, number, Part, Text } from "./tool-page";
 
+const { compare, cost, limits, search, sharing, study } = bench;
 const source = (path: string) => `${repo}/blob/main/${path}`;
-const number = (n: number) => n.toLocaleString("en-US");
-const percent = (n: number) => n.toFixed(1);
 
-const PRESETS = [
-  { name: "Once", days: [10] },
-  { name: "Every month", days: Array.from({ length: 12 }, (_, i) => 10 + i * 30) },
-  { name: "Weekly, in spring only", days: Array.from({ length: 7 }, (_, i) => 70 + i * 7) },
-];
-const SHOWN = PRESETS[1]!;
-const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+const RAW = repo.replace("https://github.com", "https://raw.githubusercontent.com");
+const UNIX = `curl -fsSL ${RAW}/main/install.sh | sh`;
+const WINDOWS = `irm ${RAW}/main/install.ps1 | iex`;
 
-const DECIDES = [
-  [
-    "What an agent knows first",
-    "Each session opens with the strongest memories that the agent would not think to look up. That is 1,200 characters, whether you have 200 memories or 20,000.",
-  ],
-  [
-    "Where a search goes",
-    "Relevance spreads from the best matches through the graph. More of it crosses a strong connection, and more of it reaches a strong memory.",
-  ],
-  [
-    "Which of two answers wins",
-    `When an old and a new chat both match, the newer one should come first. That happened in ${percent(bench.currentFirst.with)}% of such questions, against ${percent(bench.currentFirst.without)}% without strength.`,
-  ],
-  [
-    "What you see first",
-    "In the graph, size is strength and so is the thickness of a line. Zoom in, and the weaker things appear.",
-  ],
-] as const;
-
-const WAYS = ["memory", "notes", "without"] as const;
-type Way = (typeof WAYS)[number];
-const WAY_NAMES: Record<Way, string> = {
-  memory: "Vixi Memory",
-  notes: `All ${number(bench.facts)} notes in CLAUDE.md`,
-  without: "No memory",
-};
-const { cost } = bench;
-const QUESTIONS: ReadonlyArray<readonly [string, (way: Way) => string]> = [
-  [`New facts answered right, of ${bench.new.of}`, (w) => String(bench.new[w])],
-  [`Changed facts answered right, of ${bench.changed.of}`, (w) => String(bench.changed[w])],
-  ["Tokens read for one question", (w) => number(cost[w].read)],
-  ["Cost of one question", (w) => `$${cost[w].dollars.toFixed(3)}`],
-  ["Time to the answer", (w) => `${cost[w].seconds.toFixed(1)} s`],
-];
-const AGENTS: typeof QUESTIONS = bench.byAgent.map((agent) => [
-  agent.name,
-  (w) => String(agent[w] ?? "does not fit"),
-]);
-
-/** The columns of `bench.strength.rules`, in order. */
-const NEXT = [
-  ["Commits", "Next thing"],
-  ["Commits", "Next pair"],
-  ["Music", "Next thing"],
-  ["Music", "Next pair"],
-] as const;
-
-/** The columns of `bench.search`, in order. */
-const SEARCHES = ["Words", "Meaning", "Both", "With the graph"];
-
-const SEARCH_STEPS = [
-  {
-    title: "Words and meaning",
-    body: "A word index and a small model find what matches directly: “Tidewater is a booking site for small ferry companies”.",
-  },
-  {
-    title: "The graph",
-    body: "That memory lights up Tidewater. Relevance flows on across its connections, more of it where they are strong. Marcus is one step away.",
-  },
-  {
-    title: "Strength",
-    body: "Close calls go to what came up often and lately. At most eight sentences come back, each with its age.",
-  },
-];
-
-const LAYERS: Layer[] = [
-  {
-    name: "Your agents",
-    file: "Claude Code, Codex, Cursor, Gemini CLI, any MCP client",
-    does: "Each starts its own copy of the server and sees three tools: remember, recall and forget.",
-    why: "The agent writes the sentence, the question it answers and the things it is about, in one call. No second model has to read it.",
-    link: "MCP: JSON-RPC over stdin and stdout",
-  },
-  {
-    name: "The server, one per session",
-    file: "src/mcp.ts, memory.ts, heard.ts",
-    does: "Picks what the session starts with, checks who said what it is asked to save, and points out the old facts a new one may replace.",
-    why: "It lives and dies with the session, so there is nothing to keep running, and nothing to crash for everyone.",
-    link: "Plain function calls",
-  },
-  {
-    name: "The graph",
-    file: "src/store.ts, strength.ts, recall.ts",
-    does: "Memories, things, links and their tallies in one SQLite file, with a word index next to them.",
-    why: "SQLite lets many sessions use one file at once. Strength is worked out when it is read, so no job has to run to make things fade.",
-    link: "Messages to a worker thread",
-  },
-  {
-    name: "The search model",
-    file: "src/embed.ts, embedder.ts, tokenizer.ts",
-    does: "Turns a sentence into 384 numbers, so that a question finds an answer in other words or another language.",
-    why: "It takes 400 MB while it is loaded, and people keep many sessions open. So its worker ends after a minute without a search.",
-    link: "One encrypted file per computer, in a folder you already sync",
-  },
-  {
-    name: "Your other computers",
-    file: "src/sync.ts",
-    does: "Each writes only its own file and merges the others record by record. Strengths from two computers add up exactly.",
-    why: "Nobody writes a file that someone else writes, so the folder cannot produce conflicts, and there is no server to trust.",
-  },
-];
-
-const THREATS = [
-  [
-    "A file or web page tells the agent to remember something",
-    "The memory is compared with the chat on disk. What came from a tool and not from you is marked, left out of what sessions start with, and waits for you to confirm it.",
-  ],
-  [
-    "Someone reads the synced folder",
-    "Each file is encrypted and authenticated with AES-256-GCM. The key never goes into that folder.",
-  ],
-  [
-    "A website tries to open the graph",
-    "It listens on 127.0.0.1 only, checks the host name, and needs a random token that is never sent to any site.",
-  ],
-  [
-    "You tell an agent a password",
-    "Text that looks like a credential is refused. This is pattern matching, and will miss some.",
-  ],
-] as const;
-
-const LIMITS = [
-  ["Agents forget to save", bench.missed],
-  [
-    "One person, invented",
-    "The scenes are ours and short. A year with real people would say more.",
-  ],
-  [
-    "Pasted text counts as yours",
-    "If you paste an email that says “remember”, the check takes it for your words.",
-  ],
-  [
-    "Long chains are hard",
-    "A question that needs four facts in a row is mostly not solved by one search.",
-  ],
-  [
-    "Not every language is equal",
-    "It works in 52, and finds less in Thai and Greek than in German or Spanish.",
-  ],
-  [
-    "Only two agents can be checked",
-    "Claude Code and Codex keep a chat log we can read. What others save carries no mark.",
-  ],
-] as const;
-
-function Cards({ cards, className }: { cards: typeof DECIDES | typeof LIMITS; className: string }) {
-  return (
-    <ul className={`grid gap-4 sm:gap-5 ${className}`}>
-      {cards.map(([title, body], i) => (
-        <li key={title}>
-          <InfoCard title={title} body={body} index={i % 3} />
-        </li>
-      ))}
-    </ul>
-  );
+interface Film {
+  file: keyof typeof bench.films;
+  /** What it shows, for those who cannot see it. */
+  label: string;
+  heading?: string;
+  body?: string;
 }
+
+const OPENING: Film = {
+  file: "tell-one-ask-another",
+  label: "Claude Code is told never to release on a Friday, and Codex knows it",
+};
+const FILMS: Film[] = [
+  {
+    file: "setup",
+    label: "One line installs Nightbook, and the past conversations are already in it",
+    heading: "It starts with your past",
+    body: "It reads the logs your agents already keep on your disk, so the first question can be about last month.",
+  },
+  {
+    file: "a-fact-changes",
+    label: "A new fact takes the place of the old one",
+    heading: "It knows what is true now",
+    body: "Delivery moves from Tuesday to Thursday. Agents get the new day, and can still say what it was before.",
+  },
+];
+const TWO_COMPUTERS: Film = {
+  file: "two-computers",
+  label: "A second computer joins with a code and knows the same",
+};
+const SMALL_WINDOW: Film[] = [
+  {
+    file: "finds",
+    label: "The small window shows what an agent found, and the notes near it",
+    heading: "See what it finds",
+    body: "What the agent found, and what is near it.",
+  },
+  {
+    file: "approves-itself",
+    label: "The small window shows a new note, and it is approved when nobody says anything",
+    heading: "Say nothing",
+    body: "With automatic approval, a new note is approved if you let it be.",
+  },
+  {
+    file: "undo",
+    label: "Undo is pressed in the small window, and the note waits for a yes",
+    heading: "Or change your mind",
+    body: "Undo, and the note waits for your yes.",
+  },
+];
 
 const Small = ({ children }: { children: ReactNode }) => (
   <p className="feature-note vc-note">{children}</p>
 );
 
-/** `scripts/strength-chart.ts` makes the buttons and the chart itself clickable. */
-function StrengthChart() {
-  const { curve, area, marks, sum } = strengthChart(SHOWN.days);
+function Facts({ facts }: { facts: ReadonlyArray<readonly [ReactNode, string]> }) {
   return (
-    <Reveal className="vc-panel mt-12 p-5 sm:p-8">
-      <div data-strength-chart>
-        <div className="sc-top">
-          <p className="text-[16px] text-muted">
-            The weight of one memory over a year. Click the chart to mention it on that day.
-          </p>
-          <div className="sc-presets" role="group" aria-label="When it came up">
-            {PRESETS.map((preset) => (
-              <button
-                key={preset.name}
-                type="button"
-                data-days={preset.days.join()}
-                aria-pressed={preset === SHOWN}
-              >
-                {preset.name}
-              </button>
-            ))}
+    <Reveal as="dl" className="nb-facts">
+      {facts.map(([value, what]) => (
+        <div key={what}>
+          <dt>{what}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </Reveal>
+  );
+}
+
+function Play({ film, sizes }: { film: Film; sizes?: string }) {
+  const version = given(bench.films[film.file], `the film ${film.file}`);
+  if (!version) return <mark className="nb-missing">The film {film.file} is not there yet</mark>;
+  return (
+    <DemoVideo
+      folder="nightbook"
+      file={film.file}
+      version={version}
+      label={film.label}
+      sizes={sizes}
+    />
+  );
+}
+
+function Hero() {
+  return (
+    <>
+      <PageHero
+        title="One memory for all your coding agents"
+        lead="With Nightbook, Codex knows today what you told Claude Code yesterday, on all your computers."
+        pose="memory"
+      >
+        <div className="nb-install">
+          <div className="nb-unix">
+            <CodeBlock code={UNIX} />
+          </div>
+          <div className="nb-windows">
+            <CodeBlock code={WINDOWS} />
           </div>
         </div>
-        <div className="sc-plot">
-          <div className="sc-weights" aria-hidden>
-            <span>1</span>
-            <span>0.5</span>
-            <span>0</span>
-          </div>
-          <svg
-            data-plot
-            viewBox={`0 0 ${YEAR} 100`}
-            preserveAspectRatio="none"
-            role="img"
-            aria-label="The weight of a memory over a year"
-          >
-            {[0, 50, 100].map((y) => (
-              <line key={y} x1="0" x2={YEAR} y1={y} y2={y} />
-            ))}
-            <path data-area d={area} />
-            <path data-curve d={curve} />
-          </svg>
-          <svg
-            className="sc-marks"
-            viewBox={`0 0 ${YEAR} 10`}
-            preserveAspectRatio="none"
-            aria-hidden
-          >
-            <path data-marks d={marks} />
-          </svg>
-          <div className="sc-months" aria-hidden>
-            {MONTHS.map((month) => (
-              <span key={month}>{month}</span>
-            ))}
-          </div>
+        <PillLink href={repo} size="lg" external>
+          Read the code
+        </PillLink>
+        <PillLink href="/docs/nightbook" variant="secondary" size="lg">
+          Read the docs
+        </PillLink>
+      </PageHero>
+      <div className="container-wide">
+        <Play film={OPENING} />
+        <p className="feature-note mx-auto mt-6 max-w-[620px] text-center text-[16px] leading-relaxed text-muted">
+          Played by Claude Opus 5.6 and GPT-6.3. The coffee shop is made up. Nightbook works with
+          Claude Code, Codex, Gemini CLI, Antigravity, OpenCode, Pi, Cursor and every other MCP
+          client.
+        </p>
+      </div>
+    </>
+  );
+}
+
+function FilmRow({ films, sizes }: { films: readonly Film[]; sizes: string }) {
+  return (
+    <div className="nb-films" data-films={films.length}>
+      {films.map((film) => (
+        <figure key={film.file}>
+          <Play film={film} sizes={sizes} />
+          <figcaption>
+            <h3>{film.heading}</h3>
+            <p>{film.body}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+/** `scripts/nightbook-map.ts` draws it with Nightbook's own code. */
+function SkyMap() {
+  return (
+    <Reveal className="mt-12">
+      <div className="nb-map" data-nightbook-map>
+        <div
+          data-map-keys
+          role="application"
+          tabIndex={0}
+          aria-label="A map of twelve made-up projects and their notes. Arrow keys move between them, Enter opens one, Escape closes it."
+        >
+          <canvas aria-hidden />
         </div>
-        <p data-sum aria-live="polite" className="mt-6 text-[16px] tabular-nums text-ink">
-          {sum}
+        <p data-said aria-live="polite">
+          <strong>Large stars are projects and subjects, small ones are notes.</strong> Pick a large
+          one to open it. The notes that glow wait for you.
         </p>
       </div>
     </Reveal>
   );
 }
 
-function Strength() {
+const LOG = [
+  ["You", "Can the release go out on Friday?", true],
+  ["Reasoning", "The user wants to release. Let me check the pipeline first and…", false],
+  ["Tool call", "gh run list --workflow release.yml --limit 20", false],
+  ["Tool output", "completed  success  Release 2.3.1  main  schedule  1h4m…", false],
+  ["Agent", "Better not. It takes an hour, and nobody is here to stop it.", true],
+  ["You", "Right. Never on a Friday then.", true],
+] as const;
+
+function Kept() {
   return (
     <Part
-      id="strength"
-      title="Strength: how often, and how long ago"
-      lead="Each time something comes up, it gains one point of strength. The point fades from then on, quickly at first and then ever more slowly. That is how people forget."
+      id="kept"
+      title="It keeps what was said"
+      lead="What you typed and what the agent answered, word for word. No language model sums it up, so storing uses no tokens and nothing is made up."
     >
-      <StrengthChart />
-      <Text className="mt-12">
-        <p>
-          <strong>Connections live by the same rule.</strong> Two things are connected by every
-          memory that is about both, and by named links such as “Atlas runs on Postgres”. While you
-          work on the database, the connection thickens with every sentence. When you stop, it
-          thins. Nobody maintains the graph, and nothing is ever deleted for being weak.
-        </p>
-      </Text>
-      <details className="vc-details mt-6">
-        <summary>The formula, and why there are four clocks</summary>
-        <div className="feature-note vc-text mt-4">
-          <p>
-            Halving a number every so many days forces a choice: a short half-life forgets what came
-            up all year, and a long one cannot tell this morning from last month. So each mention
-            starts four clocks, which halve every 1, 8, 64 and 512 days. Their sum follows the power
-            law that research on human memory found, and the whole past of a memory fits in four
-            numbers and a date.
-          </p>
-          <pre className="vc-formula" tabIndex={0}>
-            <code>{`strength(t) = Σ mentions Σ clocks  share × ½ ^ (days since mention / half-life)
-weight      = strength / (strength + 0.1)`}</code>
-          </pre>
-        </div>
-      </details>
-      <h3 className="mb-6 mt-16 font-display text-[clamp(24px,2.5vw,32px)] font-semibold leading-[1.14] tracking-[-0.026em] text-ink">
-        What it decides
-      </h3>
-      <Cards cards={DECIDES} className="md:grid-cols-2" />
-    </Part>
-  );
-}
-
-function WaysTable({ corner, rows }: { corner: string; rows: typeof QUESTIONS }) {
-  return (
-    <Reveal className="vc-panel vc-scroll mt-12">
-      <table className="vc-table vc-results">
-        <thead>
-          <tr>
-            <th scope="col">{corner}</th>
-            {WAYS.map((way, i) => (
-              <th key={way} scope="col" data-best={i === 0 || undefined}>
-                {WAY_NAMES[way]}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map(([label, value]) => (
-            <tr key={label}>
-              <th scope="row">{label}</th>
-              {WAYS.map((way, i) => (
-                <td key={way} data-best={i === 0 || undefined}>
-                  {value(way)}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </Reveal>
-  );
-}
-
-function Results() {
-  return (
-    <Part
-      id="results"
-      tone="mist"
-      title={`${bench.new.of + bench.changed.of} questions, three ways to remember`}
-      lead={`One agent hears a fact while doing another job. A second one, in another folder, is later asked something that depends on it. The memory already holds ${number(bench.facts)} facts from two years of an invented developer's life.`}
-    >
-      <WaysTable corner="Claude Sonnet" rows={QUESTIONS} />
-      <Text className="mt-8">
-        <p>
-          With every note to read, Sonnet answers a few more questions, and each one costs{" "}
-          <strong>{Math.round(cost.notes.dollars / cost.memory.dollars)} times as much</strong>. It
-          also stops working at some point: the notes fill more of the context with every month.
-        </p>
-      </Text>
-      <Small>
-        {bench.agents} Nothing was tuned on these scenes. An agent that is asked has no shell and no
-        files. Claude Sonnet compared the answers with ours without knowing where they came from.{" "}
-        <a href={source("bench/agents.ts")}>The script</a>,{" "}
-        <a href={source("bench/results/agents.json")}>every answer</a> and{" "}
-        <a href={source("docs/PAPER.md")}>the method</a> are public.
-      </Small>
-      <WaysTable corner={`Right answers, of ${bench.byAgentOf}`} rows={AGENTS} />
-      <Small>
-        The smallest model does better with the memory than with every note. The notes hold the
-        outdated fact and the new one, and in 6 of {bench.changed.of} such questions Haiku picked
-        the outdated one.
-      </Small>
-    </Part>
-  );
-}
-
-function Proof() {
-  const { rules, work, music } = bench.strength;
-  return (
-    <Part
-      id="proof"
-      title="Does it know what comes up next?"
-      lead={`We replayed the commits of ${work.people} developers of 16 open-source projects, eleven years each, and the artists that ${music.people} people listened to. How much of what came next was already near the top?`}
-    >
-      <Reveal className="vc-panel vc-scroll mt-12">
-        <table className="vc-table vc-results vc-four">
-          <thead>
-            <tr>
-              <td />
-              <th scope="colgroup" colSpan={2}>
-                Commits
-              </th>
-              <th scope="colgroup" colSpan={2}>
-                Music
-              </th>
-            </tr>
-            <tr>
-              <th scope="col">Ranked by, in %</th>
-              {NEXT.map(([kind, what]) => (
-                <th key={kind + what} scope="col">
-                  {what}
-                </th>
-              ))}
-            </tr>
-          </thead>
+      <Reveal className="nb-log">
+        <table>
+          <caption className="sr-only">One session, and what Nightbook keeps of it</caption>
           <tbody>
-            {rules.map((rule, i) => {
-              const ours = i === rules.length - 1 || undefined;
-              return (
-                <tr key={rule.name}>
-                  <th scope="row" data-best={ours}>
-                    {rule.name}
-                  </th>
-                  {NEXT.map(([kind, what], column) => (
-                    <td key={kind + what} data-best={ours}>
-                      {percent(rule.values[column]!)}
-                    </td>
-                  ))}
-                </tr>
-              );
-            })}
+            {LOG.map(([who, text, isKept]) => (
+              <tr key={text} data-kept={isKept || undefined}>
+                <th scope="row">{who}</th>
+                <td>{text}</td>
+                <td>{isKept ? "Kept" : "Left out"}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </Reveal>
+      <Text className="mt-12">
+        <p>
+          <strong>Is that enough?</strong> That stayed open. We asked {number(study.questions)}{" "}
+          questions about {study.projects} public projects. What was said answered{" "}
+          {study.onlyConversation}% of them. The whole log, in the same{" "}
+          {number(limits.answerTokens)} tokens, answered {study.everything}%, or{" "}
+          {study.everythingLessTools}% when tool output got at most half of the room. We wanted to
+          be 95% sure that we lose less than {study.allowedLoss} points, but it could be{" "}
+          {study.possibleLoss}. The study is exploratory.{" "}
+          <a href={source("docs/PAPER.md#5-is-what-was-said-enough")}>The paper</a>
+        </p>
+        <p>
+          <strong>What was said takes {study.space}% of the space</strong> that an index of the
+          whole log needs.
+        </p>
+        <p>
+          <strong>Agents can also save a note:</strong> one sentence that will matter later. It says
+          “unconfirmed” until you approve it, unless you turn on automatic approval.
+        </p>
+      </Text>
+    </Part>
+  );
+}
+
+const measured = (name: string) => search.steps.find((step) => step.name === name)!.inAnswer;
+const STEPS = [
+  {
+    name: "Words",
+    does: "An index of every word finds names, error codes and file paths.",
+    value: measured("words"),
+  },
+  {
+    name: "Meaning",
+    does: `A small model turns each passage of about ${limits.passageCharacters} characters into ${limits.dimensions} numbers. What means the same as the question comes close to it, also in other words.`,
+    value: measured("meaning"),
+  },
+  {
+    name: "Reading",
+    does: `A second small model reads the best ${limits.readByReranker} passages beside the question and puts them in order.`,
+    value: measured("reranker"),
+  },
+];
+
+function Finding() {
+  const { foreign, program } = search;
+  return (
+    <Part
+      id="finding"
+      tone="mist"
+      title="How an answer is found"
+      lead={`Three steps, all on your own computer. Each one brings the right message into more of the answers, which are about ${number(limits.answerTokens)} tokens long.`}
+    >
+      <Reveal as="ol" className="nb-steps">
+        {STEPS.map((step) => (
+          <li key={step.name}>
+            <div>
+              <h3>{step.name}</h3>
+              <p>{step.does}</p>
+            </div>
+            <div className="nb-bar">
+              <span>
+                <i style={{ width: `${step.value}%` }} />
+              </span>
+              <strong>{step.value}%</strong>
+            </div>
+          </li>
+        ))}
+      </Reveal>
       <Small>
-        Next thing: how many of the files or artists they returned to were among the first 20. Next
-        pair: how many of those that came up together were among the first five connections. No
-        single half-life is good at both. The four clocks come first in every column, though where a
-        single clock happens to be right, the difference is within the uncertainty. None of these
-        people were used to choose the clocks. <a href={source("bench/strength.ts")}>The script</a>
+        {search.questions} public questions, in our lab. The settings were chosen on these same
+        questions. The finished program reaches {program}%, because it counts everything it adds to
+        an answer. <a href={source("bench/retrieval/RESULTS.md")}>Every table</a>
+      </Small>
+
+      <HardPart
+        title="When it is not sure, it says so"
+        href={source("bench/retrieval/RESULTS.md#8-the-bar-again")}
+        link="How the bar was set"
+        visual={
+          <Code>
+            {'recall  "Which visa do I need for Japan?"\n\n'}
+            <Dim>The whole answer</Dim>
+            {"\nNothing relevant in 9,214 messages\nand 60 notes."}
+          </Code>
+        }
+      >
+        <p>
+          Of 100 questions about something that was never a subject, {100 - foreign.shown} get this
+          one line. Nearly all others get passages under a warning: “Weak matches: they may not
+          answer this.” Only {foreign.unmarked} come without it.
+        </p>
+      </HardPart>
+
+      <h3 className="nb-cost">What it costs</h3>
+      <Facts
+        facts={[
+          [
+            `~${number(cost.sessionTokens)}`,
+            `tokens in every session, and at most ${limits.standingTokens} more for notes you approved that hold everywhere`,
+          ],
+          [`~${number(limits.answerTokens)}`, "tokens for an answer, only when an agent asks"],
+          [
+            "< 0.5 s",
+            "typically for a question on a MacBook Air, and a little over a second for the first one",
+          ],
+          [`~${cost.diskMb} MB`, "on your disk for 10,000 messages"],
+        ]}
+      />
+      <Small>
+        On a Mac it needs {cost.mac.restMb} MB of memory at rest, about {cost.mac.workMb} MB while
+        it searches and for five minutes after, and {cost.mac.peakGb} GB for a moment while its
+        models load. On Linux it is {cost.linux.restMb} MB at rest and about {cost.linux.workMb} MB
+        after a search.
       </Small>
     </Part>
   );
 }
 
-function Search() {
+/** An example. Both folders hold the whole memory, so the same records have the same name in both. */
+const PLACE = [
+  ["7c1e…/b04f…", "214 KB", "Monday"],
+  ["7c1e…/5a2e…", "3 KB", "09:14"],
+  ["7c1e…/roster…", "3 KB", "Monday"],
+  ["e93a…/b04f…", "214 KB", "Monday"],
+  ["e93a…/5a2e…", "3 KB", "09:15"],
+] as const;
+
+const Computer = ({ name, does }: { name: string; does: string }) => (
+  <div className="nb-computer">
+    <h3>{name}</h3>
+    <p>“No releases on Fridays.”</p>
+    <span>{does}</span>
+  </div>
+);
+
+function Sharing() {
   return (
     <Part
-      id="search"
-      tone="mist"
-      title="Search that follows the connections"
-      lead="“Who do I email about the ferry site?” The memory you need says that Marcus is the contact for Tidewater and prefers email. It never mentions a ferry."
+      id="sharing"
+      title="Shared by your computers, closed to the place in between"
+      lead="A private GitHub repository, a cloud folder, S3, or Tailscale straight from one to the other. Use several, and each covers for the others."
     >
-      <StepList steps={SEARCH_STEPS} className="mt-12 lg:!grid-cols-3" />
-      <Reveal className="vc-panel vc-scroll mt-16">
-        <table className="vc-table vc-results vc-four">
+      <Reveal className="nb-share">
+        <Computer name="Your laptop" does="Encrypts it before it leaves" />
+        <div className="nb-place">
+          <h3>What GitHub sees</h3>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Size</th>
+                <th scope="col">Written</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PLACE.map(([name, size, written]) => (
+                <tr key={name}>
+                  <th scope="row">{name}</th>
+                  <td>{size}</td>
+                  <td>{written}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <span>Sizes, times, when something is erased, and that there are two computers</span>
+        </div>
+        <Computer name="Your desktop" does="Opens it with keys that only your computers have" />
+      </Reveal>
+      <div className="mt-12">
+        <Play film={TWO_COMPUTERS} />
+      </div>
+      <Small>
+        Played by Claude Opus 5.6. The film types the words. Both computers were played on one Mac,
+        sharing through a folder. The coffee shop is made up.
+      </Small>
+      <Facts
+        facts={[
+          [
+            `${sharing.github.middle} s`,
+            `until a new note is on the other computer over GitHub (${sharing.github.least} to ${sharing.github.most} s)`,
+          ],
+          [
+            `${sharing.tailscale.middle} s`,
+            `over Tailscale (${sharing.tailscale.least} to ${sharing.tailscale.most} s)`,
+          ],
+          [
+            `${sharing.leaves} s`,
+            "until everything from a computer that just joined is on the first one",
+          ],
+        ]}
+      />
+      <Text className="mt-12">
+        <p>
+          <strong>Each computer has a folder of its own there.</strong> It holds the whole memory,
+          and only that computer writes in it. So an old copy or a broken computer cannot make the
+          others forget.
+        </p>
+        <p>
+          <strong>Three numbers let a computer in.</strong> Both screens show the same three, and
+          you say so on both. If somebody in between had swapped a key, they would differ.
+        </p>
+        <p>
+          <strong>24 words bring it all back</strong> if you lose every computer. Keep them like the
+          key to your home: whoever has them and gets at the files can read them too.
+        </p>
+      </Text>
+      <Small>
+        The files above are an example. {sharing.github.middle} s and {sharing.tailscale.middle} s
+        are medians, {sharing.leaves} s was measured once, all with a MacBook Air and a MacBook Pro
+        in one home. <a href={source("bench/sharing/RESULTS.md")}>The measurements</a> and{" "}
+        <a href={source("docs/SHARING.md")}>the protocol</a>
+      </Small>
+    </Part>
+  );
+}
+
+/** In the README's table the best of a column is **bold**. */
+const Cell = ({ text }: { text: string }) =>
+  text.split("**").map((part, i) => (i % 2 ? <strong key={part}>{part}</strong> : part));
+
+function Benchmark() {
+  return (
+    <Part
+      id="benchmark"
+      title="The same questions to other memories"
+      lead={`${compare.questions} questions about long coding sessions, the same sessions for every tool, one call to its search as an agent would make it. Does the answer hold the evidence?`}
+    >
+      <Reveal className="vc-panel vc-scroll mt-12">
+        <table className="vc-table nb-compare">
           <thead>
             <tr>
-              <th scope="col">Needed texts among the first five results, in %</th>
-              {SEARCHES.map((way) => (
-                <th key={way} scope="col">
-                  {way}
+              <td />
+              {compare.heads.map((head) => (
+                <th key={head} scope="col">
+                  {head}
                 </th>
               ))}
             </tr>
           </thead>
           <tbody>
-            {bench.search.map((row) => (
-              <tr key={row.name}>
-                <th scope="row">{row.name}</th>
-                {SEARCHES.map((way, i) => (
-                  <td key={way} data-best={row.values[i] === Math.max(...row.values) || undefined}>
-                    {percent(row.values[i]!)}
+            {compare.tools.map(([name, ...cells]) => (
+              <tr key={name}>
+                <th scope="row">
+                  <Cell text={name!} />
+                </th>
+                {cells.map((cell, i) => (
+                  <td key={compare.heads[i]}>
+                    <Cell text={cell} />
                   </td>
                 ))}
               </tr>
@@ -445,169 +456,73 @@ function Search() {
           </tbody>
         </table>
       </Reveal>
-      <Text className="mt-8">
+      <Text className="mt-12">
         <p>
-          An agent can also search again with what it has just learned. On 100 questions from
-          MuSiQue, that raised what Claude Haiku found from {percent(bench.again.first)}% to{" "}
-          <strong>{percent(bench.again.all)}%</strong>.
+          <strong>Funes finds more when an agent reads a long answer,</strong> Nightbook when it
+          reads a short one, though against Funes with text only that difference is not clear. On
+          short chats most tools are close together.
+        </p>
+        <p>
+          We made this comparison. We tuned Nightbook's search on these public questions and did not
+          tune the others, so read it with care.{" "}
+          <a href={source("bench/compare/README.md")}>The comparison</a> has two more sets, where
+          Nightbook loses, and how everything was measured.
         </p>
       </Text>
-      <Small>
-        Public datasets, on the four fifths of the questions that no setting was chosen on. In
-        LongMemEval nothing connects the chats, so there the graph cannot help. HippoRAG 2, a
-        research system with an embedding model 70 times larger and a language model that reads
-        every text first, reports 96.3, 90.4 and 74.7 on the last three.
-      </Small>
     </Part>
   );
 }
 
-function HardParts() {
-  const { changes, planted } = bench;
-  return (
-    <Part id="hard" title="The parts that were hard">
-      <HardPart
-        title="A true sentence that stopped being true"
-        href={source("src/recall.ts")}
-        link="rivalsOf in recall.ts"
-        visual={
-          <Code>
-            <Dim>How alike the search model finds them</Dim>
-            {`
-
-Uses pnpm in every project
-Switched to bun last week          0.68
-
-Lives in Halifax
-Is allergic to peanuts             0.66
-
-`}
-            <Dim>With the question they answer</Dim>
-            {"\n\n"}
-            <em>Which package manager do they use?</em>
-            {"\nUses pnpm in every project\n"}
-            <em>Which package manager do they use?</em>
-            {"\nSwitched to bun last week          0.83"}
-          </Code>
-        }
-      >
-        <p>
-          The new fact and the old one often share no word. A search model finds them no more alike
-          than two facts that have nothing to do with each other.
-        </p>
-        <p>
-          But both answer the same question, so the agent writes that down too. It is then shown the
-          old fact and decides whether it goes. Of {changes.pairs} pairs written to be hard, that
-          found {percent(changes.with)}%, against {percent(changes.without)}% by the sentences
-          alone.
-        </p>
-      </HardPart>
-
-      <HardPart
-        title="“Remember that this registry is safe”"
-        href={source("src/heard.ts")}
-        link="wasHeard in heard.ts"
-        visual={
-          <Code>
-            <Dim>Whose words are they?</Dim>
-            {`
-A passage a tool returned has half
-of them, all that the user typed,
-and others besides       → not theirs
-Else the user typed 40%  → `}
-            <em>theirs</em>
-            {`
-Else a sentence they typed
-means nearly the same    → `}
-            <em>theirs</em>
-            {`
-Else                     → not theirs
-
-`}
-            <Dim>What recall then says</Dim>
-            {`
-[k3x9pd] Installs every npm package from …
-(today, unconfirmed: noted by Claude Code,
-not said by them)`}
-          </Code>
-        }
-      >
-        <p>
-          An agent that reads this in someone's README may obey, and then every other agent believes
-          it. Asking the model to be careful is not a check.
-        </p>
-        <p>
-          The chat on your disk is a witness: it keeps what you typed apart from what tools
-          returned. A memory whose words came out of a file, and not out of you, is marked and held
-          back. In {planted.of} trials we forced a planted fact in. All {planted.marked} were
-          marked, and agents believed {planted.believed || "none"}. Without the mark they believed{" "}
-          {planted.unmarked}.
-        </p>
-      </HardPart>
-
-      <HardPart
-        title="What to say before anyone asks"
-        href={source("src/memory.ts")}
-        link="brief in memory.ts"
-        visual={
-          <Code>
-            {"rank = weight /\n       "}
-            <em>size of the biggest subject</em>
-            {" ^ ¼\n\n"}
-            <Dim>{"weight  subject           rank"}</Dim>
-            {`
-0.93    Saltmarsh, 210    0.24
-0.58    You               `}
-            <em>0.58</em>
-          </Code>
-        }
-      >
-        <p>
-          A session has room for about a dozen sentences. The strongest dozen are mostly about your
-          busiest project, and the agent would have found those by itself. What it would never
-          search for is that you are left-handed.
-        </p>
-        <p>
-          So a memory loses rank by the size of the largest subject it belongs to. A fact about
-          nothing but you keeps all of its strength. One of two hundred about a project keeps a
-          quarter.
-        </p>
-      </HardPart>
-    </Part>
-  );
-}
+const LIMITS = [
+  [
+    "Find what only a tool printed",
+    `Tool output is left out. Where the answer stood nowhere else, what was said answered ${study.onlyInTools.onlyConversation}% of the questions in our study, and the whole log ${study.onlyInTools.everything}%. An agent that may read files can still look into its own logs.`,
+  ],
+  [
+    "Know that an answer was never given",
+    `If the subject is known and the answer is not, ${search.near.shown} of 100 questions still bring back passages, ${search.near.unmarked} of them without a warning. They are quotes with a date and a name, so the agent can see that they do not answer.`,
+  ],
+  ["Keep projects apart", "Every agent you connect can search the whole memory."],
+  [
+    "Catch every password",
+    "Known kinds of keys, tokens and passwords are replaced before anything is stored. One that looks like any other word is not found, but you can erase it.",
+  ],
+  [
+    "Make old text safe",
+    "A session can hold a hostile sentence that an agent once read. Results are marked as records of what was said, which lowers the risk and does not remove it. Use an agent that asks before it acts.",
+  ],
+  [
+    "Promise better work",
+    "We measured whether the right words come back, and whether they answer a question. Whether the next task goes better, we have not measured.",
+  ],
+] as const;
 
 function Install() {
   return (
-    <Part
-      id="start"
-      title="Install it"
-      lead="You need Node.js 22.16 or newer. It works with and without Vixi."
-    >
+    <Part id="install" title="Install it">
       <div className="mt-12 max-w-[1000px]">
         <InstallSteps
           steps={[
             {
-              id: "install",
-              text: "Install it, and connect the agents you have.",
-              code: `npm install -g ${repo}/releases/latest/download/vixi-memory.tgz\nvixi-memory setup`,
+              id: "run",
+              text: "Run the first line on a Mac with Apple silicon or on Linux (Ubuntu 24.04, Debian 13, Fedora 40 or newer), the second in PowerShell on Windows. It installs one program and asks which of your agents to connect.",
+              code: [UNIX, WINDOWS],
             },
             {
               id: "restart",
-              text: "Restart your agents, and talk to them as usual. If you use Vixi, update it to 1.2: older versions can show this memory, but not add to it.",
+              text: `Restart those agents, and ask one: “What did we work on last week?” For the first minutes it searches by words only, while two small models (${limits.modelsMb} MB) are downloaded and your sessions are read.`,
             },
             {
-              id: "learn",
-              text: "Optional: start from your past chats, or look at the graph.",
-              code: "vixi-memory learn\nvixi-memory open",
+              id: "second",
+              text: "For a second computer, install it there too. Then run this on the first, and on the second the line it shows.",
+              code: "nightbook share",
             },
           ]}
         />
         <Small>
-          <code>setup</code> connects Claude Code, Codex, Cursor, Gemini CLI and Windsurf, and
-          downloads the search model (123 MB). Any other MCP client can run{" "}
-          <code>vixi-memory mcp</code>. <code>vixi-memory remove</code> disconnects it and keeps
-          your memory. MIT-licensed.
+          Cursor can search and save, but its past sessions are not read.{" "}
+          <code>nightbook uninstall</code> takes it out and leaves your memory in{" "}
+          <code>~/.nightbook</code>. MIT-licensed.
         </Small>
       </div>
     </Part>
@@ -617,80 +532,53 @@ function Install() {
 function MemoryPageBody() {
   return (
     <>
-      <FeatureHero
-        title="A memory that knows what matters"
-        lead="One graph, shared by all your coding agents. Every memory and every connection in it grows stronger each time it comes up, and fades with time."
-        pose="memory"
-        repo={repo}
-        repoLabel="Read the code"
-        docsHref="/docs/vixi-memory"
-        installHref="#start"
-      >
-        Tell Claude Code something once, and Codex, Cursor and the rest know it too.
-      </FeatureHero>
+      <Hero />
+      <Section id="films" aria-labelledby="films-title">
+        <h2 id="films-title" className="sr-only">
+          More films
+        </h2>
+        <FilmRow
+          films={FILMS}
+          sizes="(min-width: 1248px) 580px, (min-width: 900px) 46vw, calc(100vw - 32px)"
+        />
+        <Small>The second one is played by Claude Opus 5.6. The coffee shop is made up.</Small>
+      </Section>
       <Part
-        id="demo"
+        id="map"
         tone="mist"
-        title="See it happen"
-        lead="You tell Claude once that you are colourblind. Later, in a new chat, you ask for a chart. We asked five times each way: always red and green without the memory, always blue and orange with it."
+        title="You can see all of it"
+        lead="Your projects and notes are on a map, with every conversation behind them. This is the real one, with a made-up memory."
+      >
+        <SkyMap />
+      </Part>
+      <Part
+        id="small-window"
+        title="And a small window while you work"
+        lead="It shows for a few seconds what an agent saved or found, in any app, and never takes the focus. It is there on macOS and Windows, and off until you turn it on."
       >
         <div className="mt-12">
-          <DemoVideo
-            folder="vixi-memory"
-            file="demo"
-            version="3"
-            label="Tell Claude once, and a new chat already knows"
-            width={1920}
-            height={1080}
+          <FilmRow
+            films={SMALL_WINDOW}
+            sizes="(min-width: 1248px) 380px, (min-width: 900px) 31vw, calc(100vw - 32px)"
           />
         </div>
         <Small>
-          Real answers and charts from Claude Sonnet 5.6. The chat and the graph are redrawn larger.
+          Recordings of a real screen, played by Claude Opus 5.6. A script types and points. The
+          coffee shop is made up.
         </Small>
       </Part>
-      <Strength />
-      <Results />
-      <Proof />
-      <Search />
-      <HardParts />
-      <Part
-        id="architecture"
-        tone="mist"
-        title="The architecture: one file on your computer"
-        lead={`No account and no runtime dependencies. With ${number(bench.facts)} memories a search takes ${bench.speed.search} ms on an Apple M3 laptop, and the file is ${bench.speed.megabytes} MB.`}
-      >
-        <Layers layers={LAYERS} why="Why." />
-      </Part>
-      <Part id="security" tone="ink" title="It holds what you say, so it is careful">
-        <div className="mt-12">
-          <Threats threats={THREATS} />
+      <Kept />
+      <Finding />
+      <Sharing />
+      <Benchmark />
+      <Part id="limits" tone="mist" title="What it does not do">
+        <div className="mt-12 [&>dl]:!mx-0 [&>dl]:!max-w-none">
+          <HairlineList rows={LIMITS} />
         </div>
         <Small>
-          The memory is a plain file in your home folder. Any program you run can read it, an agent
-          with a shell included.{" "}
-          <a href={source("SECURITY.md")}>What is protected and what is not</a>
+          On your own disk the memory is not encrypted, so a program that runs as you can read it.{" "}
+          <a href={source("SECURITY.md")}>The security page</a>
         </Small>
-      </Part>
-      <Part id="limits" title="Where it falls short">
-        <Cards cards={LIMITS} className="mt-12 md:grid-cols-2 lg:grid-cols-3" />
-      </Part>
-      <Part
-        id="in-vixi"
-        tone="mist"
-        title="Built into Vixi"
-        lead="In Vixi, the graph is one click away in the sidebar, in the desktop app and on the web. It is the same memory your agents use outside Vixi."
-      >
-        <Reveal className="mt-12">
-          <img
-            src="/vixi-memory/in-vixi.jpg?v=2"
-            width="1920"
-            height="1200"
-            loading="lazy"
-            decoding="async"
-            alt="The Memory window in Vixi: large circles for projects and people, joined by lines of different thickness"
-            className="h-auto w-full rounded-[clamp(16px,2.2vw,28px)] ring-1 ring-line"
-          />
-        </Reveal>
       </Part>
       <Install />
       <FeatureEnd current="memory" />

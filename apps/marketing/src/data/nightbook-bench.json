@@ -1,0 +1,109 @@
+{
+  "commit": "54c2e0d",
+  "limits": {
+    "answerTokens": 1000,
+    "readByReranker": 24,
+    "passageCharacters": 700,
+    "dimensions": 384,
+    "standingTokens": 300,
+    "modelsMb": 325
+  },
+  "search": {
+    "questions": 676,
+    "sets": 6,
+    "steps": [
+      {
+        "name": "words",
+        "inAnswer": 74.8
+      },
+      {
+        "name": "meaning",
+        "inAnswer": 81.1
+      },
+      {
+        "name": "reranker",
+        "inAnswer": 83.7
+      }
+    ],
+    "program": 82.5,
+    "foreign": {
+      "shown": 67,
+      "unmarked": 4
+    },
+    "near": {
+      "shown": 96,
+      "unmarked": 59
+    },
+    "outside": {
+      "questions": 470,
+      "first5": 98.9
+    }
+  },
+  "study": {
+    "questions": 1143,
+    "projects": 59,
+    "onlyConversation": 37.4,
+    "everything": 38.1,
+    "everythingLessTools": 39.2,
+    "allowedLoss": 3,
+    "possibleLoss": 4.4,
+    "onlyInTools": {
+      "questions": 363,
+      "onlyConversation": 15.4,
+      "everything": 28.6
+    },
+    "space": 6
+  },
+  "cost": {
+    "sessionTokens": 640,
+    "question": "under half a second on a MacBook Air",
+    "diskMb": 30,
+    "mac": {
+      "restMb": "20 to 40",
+      "workMb": 500,
+      "peakGb": 1.1
+    },
+    "linux": {
+      "restMb": "50 to 120",
+      "workMb": 850
+    }
+  },
+  "sharing": {
+    "github": {
+      "least": 13,
+      "most": 54,
+      "middle": 26
+    },
+    "tailscale": {
+      "least": 0.6,
+      "most": 21,
+      "middle": 19
+    },
+    "arrives": 54,
+    "leaves": 109
+  },
+  "compare": {
+    "questions": 235,
+    "heads": ["In its first 1,000 tokens", "In the whole answer", "Tokens of the whole answer"],
+    "tools": [
+      ["**Nightbook**", "**61%**", "61%, or 77% when asked for 4,000", "966, or 3,255"],
+      ["Funes, as is and asked for text only", "54%, 56%", "80%, **81%**", "5,336, 5,654"],
+      ["MemPalace", "22%", "34%", "2,705"],
+      ["Longhand", "22%", "31%", "3,285"],
+      ["agentmemory", "19%", "26%", "3,777"],
+      ["ripgrep, without a memory", "10%", "17%", "4,000"],
+      ["ai-memory, which answers with pages to open", "0%", "0%", "1,952"]
+    ]
+  },
+  "films": {
+    "tell-one-ask-another": "3c726ac8",
+    "setup": "dadae999",
+    "a-fact-changes": "f228e88f",
+    "approves-itself": "eebea66d",
+    "undo": "7d50766c",
+    "finds": "b37be1c1",
+    "two-computers": "fbe8c80e",
+    "the-window": "3a9c1022",
+    "whole-story": "49612ec6"
+  }
+}
