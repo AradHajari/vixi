@@ -770,7 +770,7 @@ function Tests() {
     <Part id="tests" title="How we know it works">
       <Text className="mt-8">
         <p>
-          More than 470 unit tests cover the logic. 12 end-to-end tests run the built server on a
+          More than 500 unit tests cover the logic. 12 end-to-end tests run the built server on a
           Mac, in a small app that writes down everything it receives. They check what only a real
           Mac can show:
         </p>
