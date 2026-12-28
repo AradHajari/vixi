@@ -48,6 +48,8 @@ const fakeProcess = (key = TOKEN) =>
         else if (request.url === "/embedded.html") response.end(PAGE);
         else if (request.url === "/api/erase")
           json(400, { error: "No such folder", help: "Name it", needs: "folder" });
+        else if (request.url === "/api/notes/gone")
+          json(404, { error: "This note no longer exists" });
         else json(200, { asked: request.url });
       });
       await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
@@ -272,7 +274,11 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
       assert.strictEqual(error.message, "No such folder");
       assert.strictEqual(error.help, "Name it");
       assert.strictEqual(error.needs, "folder");
+      assert.isFalse(error.isNotFound);
       assert.notInclude(JSON.stringify(error), TOKEN);
+      const gone = yield* Effect.flip(ask(nightbook, { method: "GET", path: "/api/notes/gone" }));
+      assert.strictEqual(gone.message, "This note no longer exists");
+      assert.isTrue(gone.isNotFound);
     }).pipe(Effect.provide(testLayer)),
   );
 

@@ -83,8 +83,12 @@ it("answers reads and changes from Nightbook, and opens links", async () => {
 
 it("refuses anything else, and passes on why Nightbook could not", async () => {
   const data = { error: "No such folder", help: "Name it", needs: "folder" };
-  const { ask, request } = openWindow(async () => {
-    throw new McpAppHostRefusal({ message: data.error, data });
+  const { ask, request } = openWindow(async ({ path }) => {
+    throw new McpAppHostRefusal({
+      message: data.error,
+      data,
+      isNotFound: path === "/api/notes/n1",
+    });
   });
   const refused = { error: { message: "Not available here." } };
   expect(await ask("resources/read", { uri: "file:///etc/passwd" })).toMatchObject(refused);
@@ -92,8 +96,10 @@ it("refuses anything else, and passes on why Nightbook could not", async () => {
   const patch = { method: "PATCH", path: "/api/notes" };
   expect(await ask("tools/call", { name: "window", arguments: patch })).toMatchObject(refused);
   expect(request).not.toHaveBeenCalled();
-  const why = { error: { message: "No such folder", data } };
+  const why = { error: { code: -32000, message: "No such folder", data } };
   expect(await ask("resources/read", { uri: "nightbook://api/state" })).toMatchObject(why);
+  const gone = { error: { code: -32002, data } };
+  expect(await ask("resources/read", { uri: "nightbook://api/notes/n1" })).toMatchObject(gone);
   const change = { method: "POST", path: "/api/sharing/join" };
   expect(await ask("tools/call", { name: "window", arguments: change })).toMatchObject(why);
 });

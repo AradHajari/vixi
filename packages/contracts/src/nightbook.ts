@@ -57,6 +57,8 @@ export class NightbookError extends Schema.TaggedError<NightbookError>()("Nightb
   help: Schema.NullOr(Schema.String),
   /** What the person has to add before trying again, in Nightbook's own word for it. */
   needs: Schema.NullOr(Schema.String),
+  /** What was asked for does not exist, or no longer. */
+  isNotFound: Schema.optionalKey(Schema.Boolean),
 }) {}
 
 export const isNightbookError = Schema.is(NightbookError);

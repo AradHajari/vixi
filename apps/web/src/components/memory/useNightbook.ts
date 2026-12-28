@@ -25,8 +25,8 @@ export function useNightbookRequest(environmentId: EnvironmentId, onStopped?: ()
     if (result._tag !== "Success") {
       const error = squashAtomCommandFailure(result);
       if (!isNightbookError(error)) throw error;
-      const { message, help, needs } = error;
-      throw new McpAppHostRefusal({ message, data: { error: message, help, needs } });
+      const { message, help, needs, isNotFound = false } = error;
+      throw new McpAppHostRefusal({ message, data: { error: message, help, needs }, isNotFound });
     }
     if (!result.value.installed) {
       throw new McpAppHostRefusal({ message: gt`Nightbook is not installed on this computer.` });

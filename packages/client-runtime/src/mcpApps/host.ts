@@ -80,6 +80,8 @@ export class McpAppHostRefusal extends Schema.TaggedError<McpAppHostRefusal>()(
     message: Schema.String,
     /** Goes to the app as the JSON-RPC error's `data`. */
     data: Schema.optionalKey(Schema.Unknown),
+    /** MCP has a code of its own for a resource that does not exist. */
+    isNotFound: Schema.optionalKey(Schema.Boolean),
   },
 ) {}
 
@@ -230,7 +232,8 @@ export function makeMcpAppHost(options: McpAppHostOptions): McpAppHost {
       },
       (error: unknown) => {
         pending -= 1;
-        fail(id, -32000, errorMessage(error), isMcpAppHostRefusal(error) ? error.data : undefined);
+        const { data, isNotFound } = isMcpAppHostRefusal(error) ? error : {};
+        fail(id, isNotFound ? -32002 : -32000, errorMessage(error), data);
       },
     );
   };

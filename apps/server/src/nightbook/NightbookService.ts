@@ -169,7 +169,7 @@ const make = Effect.gen(function* () {
       help = null,
       needs = null,
     } = yield* decodeRefusal(text).pipe(Effect.mapError(noAnswer));
-    return yield* new NightbookError({ message: error, help, needs });
+    return yield* new NightbookError({ message: error, help, needs, isNotFound: status === 404 });
   });
 
   const oldNotes = readOldNotes(env.VIXI_MEMORY_DIR || path.join(home, ".vixi-memory")).pipe(
