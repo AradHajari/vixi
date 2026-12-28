@@ -125,7 +125,9 @@ function withVideos(text, { repo, page, videos }) {
     .replace(
       /at \d+× speed \((\d+ seconds) in real time\)\. \[Watch it at normal speed\]\([^)]*\)/g,
       "$1 long",
-    );
+    )
+    .replace(/_\*\*\d+× speed\*\*, ([^[]+) \[Full video[^\]]*\]\([^)]*\)\._/g, "_Real time. $1_")
+    .replace(/_\*\*\d+× speed\.\*\* \[Full video[^\]]*\]\([^)]*\)\._/g, "_Real time._");
 }
 
 const asked = new Map(process.argv.slice(2).map((arg) => arg.split("=")));

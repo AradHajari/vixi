@@ -139,6 +139,39 @@ const demos: Film[] = [
   },
 ];
 
+const live: Film[] = [
+  {
+    file: "live-mac",
+    version: "2.1.0",
+    width: 1920,
+    height: 1080,
+    label: "The live preview and the floating window on a Mac",
+    heading: "On a Mac",
+    body: "The agent reads a party list in TextEdit, puts one thing after the other in a shop's basket and writes each price on the list. One card in the chat shows both, and says what the agent is doing. Look away, and a small floating window comes along. Then the user takes over, adds a line of their own, and hands the list back.",
+    note: "Real work by Claude Sonnet 5.6 in T3 Code. Waiting is cut out, and some scenes run up to 1.9 times as fast. We made the shop and the list for this demo.",
+    facts: [
+      ["17–100 ms", "from the window to the chat"],
+      ["23", "tool calls, in 56 seconds"],
+      ["2", "windows in one card"],
+    ],
+  },
+];
+
+const liveRules = [
+  [
+    "What you see is the window.",
+    "Your computer draws the picture, with the window's menus, its dialogs and Vixi's border, cursor and bar in it. An app behind yours looks the same as one in front.",
+  ],
+  [
+    "Private is private.",
+    "Take over, press Stop or open a protected app, and the picture goes from the chat. It returns once Vixi goes on.",
+  ],
+  [
+    "It follows you.",
+    "When you see neither the chat nor the window, a small floating window has the picture. Click it to bring the real one to the front, or close it for this reply.",
+  ],
+] as const;
+
 const layers = [
   {
     name: "Your agents",
@@ -152,25 +185,25 @@ const layers = [
     file: "src/mcpServer.ts, tools.ts",
     does: "Speaks MCP, checks every argument, and brings you the questions that need your answer.",
     why: "It ends with the session, so it owns nothing that others need. It starts the next layer without the agent's API keys.",
-    link: "One line of JSON per message, over a socket that only you can open",
+    link: "One line of JSON per message over a local socket or named pipe",
   },
   {
     name: "cli.mjs serve, one per user",
     file: "src/desk.ts, steps.ts, reader.ts",
     does: "Decides which agent has which window, what needs your approval, how a step is sent and what the agent gets back.",
-    why: "Two agents share one Mac, and never one window. Every rule sits in one place that no agent can go around.",
-    link: "From here to two programs: one may work in your apps, the other may only draw",
+    why: "Agents on the same computer can work in separate windows. Every rule sits in one place that no agent can go around.",
+    link: "The daemon coordinates the driver, the desktop helper and the overlay",
   },
   {
-    name: "Vixi Computer Use.app",
-    file: "native/app, cua-driver",
-    does: "Reads windows and sends clicks, keys and strokes to one window. The open-source cua-driver does this for apps that describe their windows. Vixi's own part does the rest: the pen, apps that describe nothing, and keeping your window in front.",
-    why: "It is the only part that macOS gives Accessibility and Screen Recording to. It is built on your Mac, stays in one place and rarely changes, so macOS does not have to ask you again.",
+    name: "The desktop helper and driver",
+    file: "native/app, native/platform, native/linux, cua-driver",
+    does: "The driver reads and operates windows. The desktop helper checks whether the screen is locked, whether a field is private and whether another window covers the target.",
+    why: "Each platform uses its own helper: Vixi Computer Use.app on macOS, vixi-helper.exe on Windows and a persistent vixi_linux_helper.py process on Linux.",
   },
   {
     name: "The overlay",
-    file: "native/overlay",
-    does: "Draws the red outline, the cursor and the bar with Take over and Stop. They lie directly above the agent's window, so your own windows cover them.",
+    file: "native/overlay, native/platform/windows-overlay, native/linux",
+    does: "Draws the glowing red border, animated labelled cursor and Take over / Stop bar without activating the agent's window. It uses AppKit/Swift on macOS, Direct2D/DirectWrite on Windows and GTK3/Cairo on Linux.",
     why: "It has no permissions and sends no input. If it crashes, the work goes on without it.",
   },
 ];
@@ -258,11 +291,15 @@ const strokes = [
 const threats = [
   [
     "An agent wants to open your password manager",
-    "Password managers and the system's own prompts are not in the list of windows, and every tool refuses them. Vixi goes by the identifier that macOS gives an app, not by what the agent calls it.",
+    "Password managers and the system's own prompts are not in the list of windows, and every tool refuses them. Vixi checks the app’s system identity.",
   ],
   [
     "Text is about to land in a password field",
-    "Right before anything is typed, Vixi asks macOS what has the keyboard. If it is a password field, nothing is sent and the window is handed to you, whether the keyboard got there by a click, a Tab or by itself.",
+    "Vixi checks the target field before typing. If a password field has focus, the step stops and Vixi hands the window back to you.",
+  ],
+  [
+    "The desktop is locked",
+    "The native helper checks lock state on every platform. Vixi blocks desktop work if the session is locked or its state cannot be read.",
   ],
   [
     "A window holds instructions for the model",
@@ -299,9 +336,36 @@ const others = [
   },
   {
     name: "Vixi Computer Use",
-    use: "is for work in the apps on your Mac while you go on using it.",
+    use: "lets agents work in desktop apps on macOS, Windows and Linux while you keep using your computer.",
   },
 ];
+
+function Live() {
+  return (
+    <Part
+      id="live"
+      title="Watch it live, in the chat"
+      lead="In T3 Code and Vixi, the chat shows the window your agent is in. Several windows make a stack. There is nothing to turn on."
+    >
+      <div className="mt-12">
+        <Films folder="vixi-computer" films={live} />
+      </div>
+      <ul className="mt-14 grid gap-4 sm:gap-5 lg:grid-cols-3">
+        {liveRules.map(([title, body], i) => (
+          <li key={title}>
+            <InfoCard title={title} body={body} index={i} />
+          </li>
+        ))}
+      </ul>
+      <p className="feature-note vc-note">
+        On macOS and Windows, with Codex and with Claude Code 2.1.301 or later. The floating window
+        stays away while you share or record the screen, as far as Vixi can tell.{" "}
+        <a href={source("docs/ARCHITECTURE.md#9-live-preview")}>How it works</a> and{" "}
+        <a href={source("SECURITY.md#the-live-preview")}>who can see it</a>.
+      </p>
+    </Part>
+  );
+}
 
 function Results() {
   return (
@@ -399,10 +463,17 @@ function Architecture() {
     <Part
       id="architecture"
       tone="mist"
-      title="The architecture: five parts, each with one job"
+      title="How the desktop tools fit together"
       lead="A call goes down through them and its answer comes back up. What may touch your apps draws nothing, and what draws may touch nothing."
     >
       <Layers layers={layers} why="Why it is separate." />
+      <Text className="mt-10">
+        <p>
+          On macOS, Windows and Linux, the optional Krita and LibreOffice Calc bridges let agents
+          paint and edit spreadsheets in the background without moving your mouse or taking focus.
+          Windows and Linux keep foreground input disabled by default.
+        </p>
+      </Text>
       <p className="feature-note vc-note">
         There are no npm dependencies at run time. Follow one call through the source in{" "}
         <a href={source("docs/ARCHITECTURE.md")}>the architecture guide</a>.
@@ -507,7 +578,7 @@ function Strokes() {
 
 function HardParts() {
   return (
-    <Part id="hard" title="The parts that were hard">
+    <Part id="hard" title="How macOS handles background input">
       <HardPart
         title="The app that steps in front of you"
         href={source("native/app/FrontGuard.swift")}
@@ -690,9 +761,9 @@ function Tests() {
     <Part id="tests" title="How we know it works">
       <Text className="mt-8">
         <p>
-          184 unit tests cover the logic. 10 end-to-end tests run the built server on a Mac, in a
-          small app that writes down everything it receives. They check what only a real Mac can
-          show:
+          More than 500 unit tests cover the logic. 12 end-to-end tests run the built server on a
+          Mac, in a small app that writes down everything it receives. They check what only a real
+          Mac can show:
         </p>
       </Text>
       <Reveal className="mt-10">
@@ -714,25 +785,25 @@ function Install() {
     <Part
       id="install"
       title="Install it"
-      lead="You need macOS 14 or newer, Node.js 22 or newer, and Apple's command line tools. It also runs on Linux and Windows, without the cursor and the pen, and is less tested there."
+      lead="Use Node.js 22 or newer on macOS 14+, Windows 10/11 or Linux. On Wayland, cua-driver controls windows through XWayland."
     >
       <div className="mt-12 max-w-[860px]">
         <InstallSteps
           steps={[
             {
               id: "build",
-              text: "Get the code and build it.",
+              text: "Get the code and build it. You need Apple command line tools on macOS, Rust with Cargo on Windows, or system Python 3 with GTK3/Cairo and AT-SPI bindings on Linux.",
               code: `git clone ${repo}.git\ncd vixi-computer\nnpm ci\nnpm run build:all`,
             },
             {
               id: "setup",
-              text: "Give it its two permissions, once. After that no system prompt interrupts you.",
+              text: "Download the pinned driver. On macOS, grant Accessibility and Screen Recording when prompted.",
               code: "node dist/cli.mjs setup",
             },
             {
               id: "server",
-              text: "Add the MCP server to your agent. For Claude Code:",
-              code: 'claude mcp add --scope user vixi-computer -- node "$PWD/dist/cli.mjs" mcp',
+              text: "Print the MCP configuration and commands with the paths for your computer.",
+              code: "node dist/cli.mjs install",
             },
             {
               id: "try",
@@ -755,7 +826,7 @@ function ComputerPageBody() {
     <>
       <FeatureHero
         title="Desktop control built for language models"
-        lead="Vixi Computer Use lets coding agents work in the apps on your Mac, in windows you are not using, while you keep typing in yours. It is an open-source MCP server, so it works with Claude Code, Codex, Gemini CLI, Cursor and any other MCP client."
+        lead="Vixi Computer Use lets coding agents work in desktop apps on macOS, Windows and Linux while you keep typing in your own window. It is an open-source MCP server, so it works with Claude Code, Codex, Gemini CLI, Cursor and any other MCP client."
         pose="idea"
         repo={repo}
         repoLabel="Read the code"
@@ -767,6 +838,7 @@ function ComputerPageBody() {
         first low and leaves you the second, what we measured, and the parts that were hard to get
         right.
       </FeatureHero>
+      <Live />
       <Results />
       <Demos />
       <Architecture />
