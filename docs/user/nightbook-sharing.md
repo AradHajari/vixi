@@ -25,7 +25,9 @@ to know what another one holds.
 
 **No file ever changes, and no two files get the same name.** So an old list, or a cloud that brings changes late and in
 another order, can hide something for a while, but it cannot bring anything back or take anything away. A folder that
-does not fit the database of its computer is not used any more ("A computer from a backup").
+does not fit the database of its computer is not used any more ("A computer from a backup"). Only a goodbye can be
+written once more under its name, if its computer stopped or lost the connection before it noted that the goodbye is
+there. It says the same then, with the owner and the key of that moment.
 
 The price is space: a record is there once for each computer. Five computers with 100,000 messages take about 125 MB on
 a way.
@@ -43,6 +45,7 @@ what goes wrong without it.
 | `pair/<code>.<0–4>`            | Messages while a computer is added. Whoever has seen one there for an hour deletes it, so it stays until some computer has run that long |
 
 - `<join>` is a random number, new each time a computer begins to use a way. `<n>` is random too, new for each file.
+  That of a goodbye is longer: it begins with the number of the folder that it leaves.
 - `<hash>` is an HMAC-SHA-256 of the text, with a key that belongs to the vault key. So the same records have the same
   hash on every computer, and nobody downloads them twice. Only computers of the vault can say which text a hash belongs
   to.
@@ -131,6 +134,9 @@ read yet. The others read it, and then delete all of it but the goodbye. That st
 later. If the computer comes back, it begins a new folder, so nobody ever deletes where somebody writes, and a goodbye
 is always the last word in its folder. Its time is later than that of all that the computer wrote, whatever the clock
 says. So if something still later comes from it by another way, it goes on elsewhere.
+
+A computer from a backup can find its own goodbye with a key that it does not have. It knows it by the number of the folder
+in the name, which it signed, and begins a new folder too. In any other folder that number says nothing.
 
 A place that does not answer hears the goodbye later. It is encrypted only when it goes out, after a look at the lists
 there and with the newest key, because somebody may have been removed meanwhile. If the computer goes to another memory,
@@ -363,10 +369,10 @@ A place that is reached in two ways, such as a repository over https and over ss
 
 ## What a way can see
 
-How many computers there are, how many files and how big, when they change, and so also when something is erased. It
-never sees a word of the memory, or the name of a computer. The same is true for a removed computer that is still on
-your tailnet: it sees how many files the others have and how big they are, and opens nothing new. End its sign-in there
-too.
+How many computers there are, how many files and how big, when they change, and so also when something is erased, and
+when a computer stops using this way. It never sees a word of the memory, or the name of a computer. The same is true
+for a removed computer that is still on your tailnet: it sees how many files the others have and how big they are, and
+opens nothing new. End its sign-in there too.
 
 A way can hold news back, and it can show an old state to a computer that has nothing yet. The window and `nightbook
 status` say which computers have not been heard from for two days.

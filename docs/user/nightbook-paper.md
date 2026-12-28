@@ -336,10 +336,15 @@ more again, many of them about a computer of which only a part comes back from a
 then found at least seven faults that nobody had seen. One was that a computer that was the only link between two owners told neither of the other.
 Another one we first took for a mistake of the test. The last one needed two takeovers, a place that one computer had left, and an erasure after that:
 the erased text stayed in an encrypted file that nobody cleared. The file showed in one of about 3,500 histories, and 1,000 did not find the fault
-again when it was put back. It also went the other way: three times before the last run, a history failed because the test was wrong, and not the
-program.
+again when it was put back. It also went the other way: four times, the last one in the last run, a history failed because the test was wrong, and not
+the program.
 
-So we put 48 known faults back, one at a time, and ran 1,000 histories on each. The runs found 21 of them, 17 within 20 histories. Most of the others
+When 18,000 histories had passed and the program was ready to be released, the first run on GitHub's computers found one more fault, after 13
+histories. A computer had left a place and came back from a backup from before that. It could not open its own goodbye there, because that had a later
+key. So it kept showing its lists in the folder that it had left, and the others kept deleting them. Nothing was lost, but it did not end. The first
+repair had a fault of its own, which a reviewer found. The numbers above are from after both repairs.
+
+So we put 49 known faults back, one at a time, and ran 1,000 histories on each. The runs found 21 of them, 17 within 20 histories. Most of the others
 lose nothing: with them, the program says something wrong or leaves something behind.
 [Which ones](https://github.com/AradHajari/nightbook/blob/main/bench/sharing/RESULTS.md#random-histories-and-which-known-faults-they-find).
 
@@ -350,7 +355,7 @@ two of these five only by the runs that look at nothing but the lists.
 
 **Chosen faults.** More than 200 named tests cover sharing, most of them one fault each. A round and a removal are stopped after every single write.
 Routes lose, damage, withhold or bring back files; disks and cloud drives are full; a computer comes from a backup of its folder, its database or
-both, or is copied; a stranger takes over with the words. Each of the 48 known faults is found by a named test, and 27 of them by nothing else. Not
+both, or is copied; a stranger takes over with the words. Each of the 49 known faults is found by a named test, and 28 of them by nothing else. Not
 every fault that was found has a test. Two show only on a real cloud drive: the question whether a file has arrived followed a link, and no answer of
 the system counted as "waits". The third was a wrong time beside a route in the window. And a few rare ones are known and were left as they are. With
 four computers and two takeovers apart from each other, one computer can go on saying that there are two owners. If the last message of a pairing is

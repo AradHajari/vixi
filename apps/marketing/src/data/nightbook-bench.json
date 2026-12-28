@@ -1,5 +1,5 @@
 {
-  "commit": "9084ac6",
+  "commit": "54c2e0d",
   "limits": {
     "answerTokens": 1000,
     "readByReranker": 24,

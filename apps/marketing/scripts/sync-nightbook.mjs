@@ -276,7 +276,9 @@ NodeFS.writeFileSync(
   NodePath.join(SITE, "src/data/nightbook-map.json"),
   `${JSON.stringify(marks)}\n`,
 );
-const sky = await bundle(`export { Sky } from "./src/sky/sky";`, "browser");
+const sky = (await bundle(`export { Sky } from "./src/sky/sky";`, "browser"))
+  // The bundler names each file by its path from here, which is another one in every checkout.
+  .replaceAll(/^\/\/ \.\.\/.*\n/gm, "");
 NodeFS.writeFileSync(
   NodePath.join(SITE, "src/lib/nightbook-sky.js"),
   `/* oxlint-disable */\n// Made by scripts/sync-nightbook.mjs from web/src/sky in Nightbook (MIT). Change it there.\n${sky}`,

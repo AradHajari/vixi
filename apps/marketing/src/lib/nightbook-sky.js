@@ -1,6 +1,5 @@
 /* oxlint-disable */
 // Made by scripts/sync-nightbook.mjs from web/src/sky in Nightbook (MIT). Change it there.
-// ../../../../../../../../private/tmp/nb.FyxG/pub/nightbook/web/src/sky/boxes.ts
 const CELL$1 = 48;
 const overlap = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 const grow = ({ x, y, w, h }, dx, dy = dx) => ({
@@ -198,7 +197,6 @@ function glide(from, to, part) {
     apart: grow(from.apart, to.apart),
   };
 }
-// ../../../../../../../../private/tmp/nb.FyxG/pub/nightbook/web/src/sky/forces.ts
 const CELL = 64;
 const SMALL_PUSH = 230;
 const LARGE_PUSH = 420;
@@ -293,7 +291,6 @@ function push(body, dx, dy, force) {
   body.vx += dx * force;
   body.vy += dy * force;
 }
-// ../../../../../../../../private/tmp/nb.FyxG/pub/nightbook/web/src/sky/gather.ts
 const WIDEST_ROW = 46;
 /** From this height on a row has room for two lines. */
 const TWO_LINES = 40;
@@ -362,10 +359,8 @@ function gather(star, ids, free) {
   }
   return spots;
 }
-// ../../../../../../../../private/tmp/nb.FyxG/pub/nightbook/web/src/parts/row-height.ts
 /** Every row with a name is so high, so that neither a mouse nor a finger hits the one beside it. */
 const rowHeight = () => (matchMedia("(pointer: coarse)").matches ? 44 : 34);
-// ../../../../../../../../private/tmp/nb.FyxG/pub/nightbook/web/src/words.ts
 const words$1 = new Intl.Segmenter(void 0, { granularity: "word" });
 /**
  * A name whose first `shared` letters another one has too, without most of these, "Offline charts… 25 kilometres around a
@@ -396,7 +391,6 @@ const LOOSE =
 /** Whether a sentence may be cut after this piece of it. */
 const mayEnd = ({ segment, isWordLike }) =>
   isWordLike === void 0 || (isWordLike && !LOOSE.test(segment));
-// ../../../../../../../../private/tmp/nb.FyxG/pub/nightbook/web/src/sky/graph.ts
 const EMPTY = {
   large: [],
   small: [],
@@ -406,7 +400,6 @@ const keyOf = (name) => name.trim().toLowerCase();
 /** A subject goes by its name, however it is written. */
 const subjectId = (name) => `about ${keyOf(name)}`;
 subjectId("you");
-// ../../../../../../../../private/tmp/nb.FyxG/pub/nightbook/web/src/sky/ink.ts
 /** Light in the dark. */
 const night = {
   sky: "#080910",
@@ -443,7 +436,6 @@ const paper = {
   glow: 0.18,
   dim: 0.24,
 };
-// ../../../../../../../../private/tmp/nb.FyxG/pub/nightbook/web/src/sky/labels.ts
 /** The last four are above or below, but not in the middle. */
 const SIDES = [
   "right",
@@ -930,7 +922,6 @@ function leader({ x, y, r }, box) {
     by: y + (by - y) * end,
   };
 }
-// ../../../../../../../../private/tmp/nb.FyxG/pub/nightbook/web/src/sky/names.ts
 const words = new Intl.Segmenter(void 0, { granularity: "word" });
 const letters = new Intl.Segmenter();
 /** No name is longer, so nothing after it is looked at. */
@@ -1011,7 +1002,6 @@ function cut(text, widest, width) {
   }
   return `${line}…`;
 }
-// ../../../../../../../../private/tmp/nb.FyxG/pub/nightbook/web/src/sky/seeded.ts
 /** Random numbers that are always the same for the same name. */
 function seeded(name) {
   let state = 0x811c9dc5;
@@ -1023,7 +1013,6 @@ function seeded(name) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-// ../../../../../../../../private/tmp/nb.FyxG/pub/nightbook/web/src/sky/paint.ts
 const TAU = Math.PI * 2;
 const NAME_FONT = '"Inter Tight Variable", "Inter Tight", sans-serif';
 /** Whether a dot would lie on a name, or so near to it that it looks like a part of it. */
@@ -1195,7 +1184,6 @@ function paintName(paint, ink, { x, y, w, h }, { lines, font, align, colour }) {
   lines.forEach((line, i) => paint.strokeText(line, at, middle(i)));
   lines.forEach((line, i) => paint.fillText(line, at, middle(i)));
 }
-// ../../../../../../../../private/tmp/nb.FyxG/pub/nightbook/web/src/sky/places.ts
 /**
  * So many large stars are in the first view, in a small window and in a wide one: the most important ones, and those with
  * something that waits. Each group is placed as if it were alone, so that it fills the window evenly.
@@ -1305,7 +1293,6 @@ function bodiesOf({ large, small }, known) {
   };
 }
 const placesOf = (bodies) => Object.fromEntries([...bodies].map(([id, { x, y }]) => [id, [x, y]]));
-// ../../../../../../../../private/tmp/nb.FyxG/pub/nightbook/web/src/sky/sky.ts
 const GROW = 280;
 const DIM = 180;
 const MOVE = 280;
