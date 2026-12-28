@@ -14,6 +14,8 @@ client **19 tools** for Chrome, Firefox and Zen.
 
 <p class="tool-actions"><a href="https://github.com/AradHajari/vixi-chrome">Read the code</a><a href="#quick-start">Install it</a><a href="https://tavix.dev/chrome">Watch the demos</a></p>
 
+
+
 </header>
 
 <section class="tool-part tool-benchmark">
@@ -175,7 +177,7 @@ and 1,031 brush strokes, sent in nine batches.
 
 <video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-chrome/posters/starry-night-1440.webp?v=2d11fdde" src="https://tavix.dev/vixi-chrome/starry-night.mp4?v=2d11fdde" aria-label="Gemini Helium paints The Starry Night in jspaint"><a href="https://tavix.dev/chrome">Gemini Helium paints The Starry Night in jspaint</a></video>
 
-_**20× speed**, 2.86M tokens, $1.07. [Full video at 1×](https://tavix.dev/chrome)._
+_Real time. 2.86M tokens, $1.07._
 
 **A CPU, rebuilt from its silicon.** Five Claude Sonnet 5.6 agents work out the 6502, the CPU of the Apple II, from the
 3,510 transistors of the real chip. They rebuild it in [CircuitVerse](https://circuitverse.org) and run a program on it.
@@ -222,10 +224,10 @@ All agents share one local server, which drives the extension in each browser. S
 
 ## Configuration
 
-| Variable                   | Default                                                | Meaning                                                                                         |
-| -------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| `VIXI_CHROME_PORT`         | `19989`                                                | Port on `127.0.0.1`. Pair again after changing it                                               |
-| `VIXI_CHROME_HOME`         | `~/.vixi/chrome-extension`                             | Paired browsers, the server's key and the daemon's address                                      |
+| Variable                   | Default                                                | Meaning                                                                           |
+| -------------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| `VIXI_CHROME_PORT`         | `19989`                                                | Port on `127.0.0.1`. Pair again after changing it                                 |
+| `VIXI_CHROME_HOME`         | `~/.vixi/chrome-extension`                             | Paired browsers, the server's key and the daemon's address                        |
 | `VIXI_CHROME_UPLOAD_ROOTS` | eligible working directory, temp folder, `~/Downloads` | [Folders files may be uploaded from](./vixi-chrome-security.md#uploads), separated as in `PATH` |
 
 ### Agent on another machine (Tailscale / SSH)

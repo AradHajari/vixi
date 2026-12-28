@@ -35,13 +35,13 @@ card in the chat ──resources/read──▶ │ ◀── pictures ──┘
 floating window  ──look────────────▶ │
 ```
 
-| Part      | File                           | Does                                                                                                                                                                                                  |
-| --------- | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Session   | `src/preview/session.ts`       | One per MCP connection. Decides which card is live, the stack and its order, and whether a picture may be shown. One loop of captures per view, however many devices look, and none when nobody does. |
-| Host side | `src/preview/app.ts`           | The MCP Apps surface: which tools have a card, the card's document, and its questions.                                                                                                                |
-| Card      | `src/preview/card.html`        | Draws the last answer. Holds no state of its own except which view the user picked.                                                                                                                   |
-| Tabs      | `src/mcp/views.ts`             | In the process that has the browser: which tabs each connection has used.                                                                                                                             |
-| Capture   | `src/background/tools/look.ts` | In the extension: has Chrome send the frames of a tab while somebody looks, and passes on the newest.                                                                                                 |
+| Part | File | Does |
+| --- | --- | --- |
+| Session | `src/preview/session.ts` | One per MCP connection. Decides which card is live, the stack and its order, and whether a picture may be shown. One loop of captures per view, however many devices look, and none when nobody does. |
+| Host side | `src/preview/app.ts` | The MCP Apps surface: which tools have a card, the card's document, and its questions. |
+| Card | `src/preview/card.html` | Draws the last answer. Holds no state of its own except which view the user picked. |
+| Tabs | `src/mcp/views.ts` | In the process that has the browser: which tabs each connection has used. |
+| Capture | `src/background/tools/look.ts` | In the extension: has Chrome send the frames of a tab while somebody looks, and passes on the newest. |
 
 `src/preview/` is the same in Vixi for Chrome and Vixi Computer Use. With `--chrome`, one MCP server has both, and tabs and
 windows share one card.

@@ -184,11 +184,11 @@ const setup: Film = {
 const liveRules = [
   [
     "What you see is the tab.",
-    "The pictures are the ones Chrome draws, with Vixi's border, cursor and bar in them. While things move they are light, and once the page is still you get every pixel.",
+    "The pictures are the ones Chrome draws, with Vixi's border, cursor and bar in them. They are light while things move, and sharp once the page is still.",
   ],
   [
     "Private is private.",
-    "Take over, or open a page Vixi may not read, and the picture is gone from the chat. It returns when you hand the tab back.",
+    "Take over, or open a page Vixi may not read, and the picture goes from the chat. It returns once Vixi goes on.",
   ],
   [
     "On all your devices.",
@@ -857,7 +857,13 @@ function Install() {
           steps={[
             {
               id: "build",
-              text: "Get the code and build it.",
+              text: (
+                <>
+                  Download <code>vixi-chrome</code> from the{" "}
+                  <a href={`${repo}/releases/latest`}>latest release</a> and unpack it where it can
+                  stay. Or get the code and build it:
+                </>
+              ),
               code: `git clone ${repo}.git\ncd vixi-chrome\nnpm ci\nnpm run build:all`,
             },
             {
@@ -871,17 +877,23 @@ function Install() {
             },
             {
               id: "server",
-              text: "Add the MCP server to your agent. For Claude Code:",
+              text: (
+                <>
+                  Add the MCP server to your agent. In T3 Code and Vixi, that is Settings → Tools →
+                  Add server, with <code>node</code> as the command and the path of{" "}
+                  <code>dist-mcp/cli.mjs</code> as its argument. For Claude Code:
+                </>
+              ),
               code: 'claude mcp add vixi-chrome -- node "$PWD/dist-mcp/cli.mjs"',
             },
             {
               id: "connect",
-              text: "Ask your agent to “connect my Chrome”, open the link it gives you, and click Connect.",
+              text: "Ask your agent to “connect my browser”, open the link it gives you, and click Connect.",
             },
           ]}
         />
         <p className="feature-note vc-note">
-          Setup for Codex, Gemini CLI and other clients is in the{" "}
+          Setup for Codex, Gemini CLI and other clients, and for Firefox and Zen, is in the{" "}
           <a href={`${repo}#quick-start`}>README</a>. Vixi for Chrome is free under the MIT license.
         </p>
       </div>

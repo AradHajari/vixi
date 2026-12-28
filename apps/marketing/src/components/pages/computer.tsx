@@ -139,6 +139,48 @@ const demos: Film[] = [
   },
 ];
 
+const live: Film[] = [
+  {
+    file: "live-mac",
+    version: "2.1.0",
+    width: 1920,
+    height: 1080,
+    label: "The live preview and the floating window on a Mac",
+    heading: "On a Mac",
+    body: "TODO",
+  },
+  {
+    file: "live-windows",
+    version: "2.1.0",
+    width: 1920,
+    height: 1080,
+    label: "The live preview and the floating window on Windows",
+    heading: "On Windows",
+    body: "The agent pins three stops in a trip planner that is behind other windows. Look away, and a small floating window shows its work. Then the user takes over and types a note. The picture is back once they hand the window back.",
+    note: "Real work by GPT-6.3 Astra in T3 Code. We made the app for this demo, and a script played the user's part.",
+    facts: [
+      ["12–100 ms", "from the window to the chat"],
+      ["1 card", "for all windows of a reply"],
+      ["0", "pictures while you have the window"],
+    ],
+  },
+];
+
+const liveRules = [
+  [
+    "What you see is the window.",
+    "Your computer draws the picture, with the window's menus, its dialogs and Vixi's border, cursor and bar in it. An app behind yours looks the same as one in front.",
+  ],
+  [
+    "Private is private.",
+    "Take over, press Stop or open a protected app, and the picture goes from the chat. It returns once Vixi goes on.",
+  ],
+  [
+    "It follows you.",
+    "When you see neither the chat nor the window, a small floating window has the picture. Click it to bring the real one to the front, or close it for this reply.",
+  ],
+] as const;
+
 const layers = [
   {
     name: "Your agents",
@@ -306,6 +348,33 @@ const others = [
     use: "lets agents work in desktop apps on macOS, Windows and Linux while you keep using your computer.",
   },
 ];
+
+function Live() {
+  return (
+    <Part
+      id="live"
+      title="Watch it live, in the chat"
+      lead="In T3 Code and Vixi, the chat shows the window your agent is in. Several windows make a stack. There is nothing to turn on."
+    >
+      <div className="mt-12">
+        <Films folder="vixi-computer" films={live} />
+      </div>
+      <ul className="mt-14 grid gap-4 sm:gap-5 lg:grid-cols-3">
+        {liveRules.map(([title, body], i) => (
+          <li key={title}>
+            <InfoCard title={title} body={body} index={i} />
+          </li>
+        ))}
+      </ul>
+      <p className="feature-note vc-note">
+        On macOS and Windows, with Codex and with Claude Code 2.1.301 or later. The floating window
+        stays away while you share or record the screen, as far as Vixi can tell.{" "}
+        <a href={source("docs/ARCHITECTURE.md#9-live-preview")}>How it works</a> and{" "}
+        <a href={source("SECURITY.md#the-live-preview")}>who can see it</a>.
+      </p>
+    </Part>
+  );
+}
 
 function Results() {
   return (
@@ -701,9 +770,9 @@ function Tests() {
     <Part id="tests" title="How we know it works">
       <Text className="mt-8">
         <p>
-          184 unit tests cover the logic. 10 end-to-end tests run the built server on a Mac, in a
-          small app that writes down everything it receives. They check what only a real Mac can
-          show:
+          More than 470 unit tests cover the logic. 12 end-to-end tests run the built server on a
+          Mac, in a small app that writes down everything it receives. They check what only a real
+          Mac can show:
         </p>
       </Text>
       <Reveal className="mt-10">
@@ -778,6 +847,7 @@ function ComputerPageBody() {
         first low and leaves you the second, what we measured, and the parts that were hard to get
         right.
       </FeatureHero>
+      <Live />
       <Results />
       <Demos />
       <Architecture />
