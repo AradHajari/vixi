@@ -155,6 +155,21 @@ const live: Film[] = [
       ["2", "windows in one card"],
     ],
   },
+  {
+    file: "live-windows",
+    version: "2.1.0",
+    width: 1920,
+    height: 1080,
+    label: "The live preview and the floating window on Windows",
+    heading: "On Windows",
+    body: "The agent shows three stops on the coast in a trip planner, also while another window covers it. Look away, and a small floating window has the picture. One click on it opens the real window. Then the user takes over, writes a note and hands the window back, and the agent pins the stop for the evening.",
+    note: "Real work by GPT-6.3 Astra in T3 Code. Waiting is cut out, and the typing at the start is faster. We made both apps for this demo, and a script played the user's part.",
+    facts: [
+      ["0.1 s", "from the window to the chat"],
+      ["4", "clicks, all in the background"],
+      ["0", "pictures while you have the window"],
+    ],
+  },
 ];
 
 const liveRules = [
