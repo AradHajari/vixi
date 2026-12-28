@@ -147,7 +147,13 @@ const live: Film[] = [
     height: 1080,
     label: "The live preview and the floating window on a Mac",
     heading: "On a Mac",
-    body: "TODO",
+    body: "The agent reads a party list in TextEdit, puts one thing after the other in a shop's basket and writes each price on the list. One card in the chat shows both, and says what the agent is doing. Look away, and a small floating window comes along. Then the user takes over, adds a line of their own, and hands the list back.",
+    note: "Real work by Claude Sonnet 5.6 in T3 Code. Waiting is cut out, and some scenes run up to 1.9 times as fast. We made the shop and the list for this demo.",
+    facts: [
+      ["17–100 ms", "from the window to the chat"],
+      ["23", "tool calls, in 56 seconds"],
+      ["2", "windows in one card"],
+    ],
   },
   {
     file: "live-windows",
