@@ -1291,9 +1291,6 @@ importers:
       undici:
         specifier: 8.12.4
         version: 8.12.4
-      vixi-memory:
-        specifier: https://github.com/AradHajari/vixi-memory/releases/download/v2.0.0/vixi-memory-2.0.0.tgz
-        version: https://github.com/AradHajari/vixi-memory/releases/download/v2.0.0/vixi-memory-2.0.0.tgz
       yaml:
         specifier: ^2.9.0
         version: 2.9.0
@@ -1568,9 +1565,6 @@ importers:
       use-sync-external-store:
         specifier: ^1.6.0
         version: 1.7.0(react@19.3.0)
-      vixi-memory:
-        specifier: https://github.com/AradHajari/vixi-memory/releases/download/v2.0.0/vixi-memory-2.0.0.tgz
-        version: https://github.com/AradHajari/vixi-memory/releases/download/v2.0.0/vixi-memory-2.0.0.tgz
       zustand:
         specifier: ^5.0.11
         version: 5.0.14(@types/react@19.3.0)(react@19.3.0)(use-sync-external-store@1.7.0(react@19.3.0))
@@ -3014,16 +3008,6 @@ importers:
         version: 1.9.0(@astrojs/compiler-rs@0.5.1)(@types/node@24.12.4)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@volar/typescript@2.4.28(typescript@6.0.3))(esbuild@0.28.2)(jiti@2.7.0)(jsdom@30.1.0(@noble/hashes@1.8.0))(playwright@1.64.1)(terser@5.48.0)(typescript@6.0.3)(yaml@2.9.0)
 
   packages/vixi-fabric:
-    dependencies:
-      effect:
-        specifier: 4.2.0
-        version: 4.2.0(patch_hash=15c9b2ba13f36064f7632ed935b162b6be2d9ac11b85ad81bcd5cef3b667e8ca)
-    devDependencies:
-      vite-plus:
-        specifier: 1.9.0
-        version: 1.9.0(@astrojs/compiler-rs@0.5.1)(@types/node@24.12.4)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@volar/typescript@2.4.28(typescript@6.0.3))(esbuild@0.28.2)(jiti@2.7.0)(jsdom@30.1.0(@noble/hashes@1.8.0))(playwright@1.64.1)(terser@5.48.0)(typescript@6.0.3)(yaml@2.9.0)
-
-  packages/vixi-memory:
     dependencies:
       effect:
         specifier: 4.2.0
@@ -14990,12 +14974,6 @@ packages:
         optional: true
       jsdom:
         optional: true
-
-  vixi-memory@https://github.com/AradHajari/vixi-memory/releases/download/v2.0.0/vixi-memory-2.0.0.tgz:
-    resolution: {integrity: sha512-zsFHq3jegSNsaO2QoCjAJRkz2WMMw30B41Td2aVRQjgo6xZJoWnBF51Ee3VY0fogemIC6Tnh7NrSxGn1ylhR0g==, tarball: https://github.com/AradHajari/vixi-memory/releases/download/v2.0.0/vixi-memory-2.0.0.tgz}
-    version: 2.0.0
-    engines: {node: '>=22.16'}
-    hasBin: true
 
   vlq@1.0.1:
     resolution: {integrity: sha512-gQpnTgkubC6hQgdIcRdYGDSDc+SaujOdyesZQMv6JlfQee/9Mp0Qhnys6WxDWvQnL5WZdT7o2Ul187aSt0Rq+w==}
@@ -28441,8 +28419,6 @@ snapshots:
       jsdom: 30.1.0(@noble/hashes@1.8.0)
     transitivePeerDependencies:
       - msw
-
-  vixi-memory@https://github.com/AradHajari/vixi-memory/releases/download/v2.0.0/vixi-memory-2.0.0.tgz: {}
 
   vlq@1.0.1: {}
 

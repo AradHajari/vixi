@@ -39,6 +39,8 @@ export interface McpAppHostContext {
     readonly left: number;
   };
   readonly toolInfo?: { readonly tool: unknown };
+  /** Not in the protocol: tells Nightbook's own window that it may change the memory. */
+  readonly nightbook?: { readonly write: boolean };
 }
 
 export type McpAppDownload =
@@ -74,13 +76,19 @@ export interface McpAppCallToolResult {
 
 export class McpAppHostRefusal extends Schema.TaggedError<McpAppHostRefusal>()(
   "McpAppHostRefusal",
-  { message: Schema.String },
+  {
+    message: Schema.String,
+    /** Goes to the app as the JSON-RPC error's `data`. */
+    data: Schema.optionalKey(Schema.Unknown),
+    /** MCP has a code of its own for a resource that does not exist. */
+    isNotFound: Schema.optionalKey(Schema.Boolean),
+  },
 ) {}
 
 const isMcpAppHostRefusal = Schema.is(McpAppHostRefusal);
 
 export interface McpAppHostOptions {
-  readonly app: McpAppReference;
+  readonly app: Pick<McpAppReference, "csp" | "permissions">;
   readonly hostVersion: string;
   readonly post: (message: unknown) => void;
   readonly hostContext: () => McpAppHostContext;
@@ -193,8 +201,12 @@ export function makeMcpAppHost(options: McpAppHostOptions): McpAppHost {
   };
   const notify = (method: string, params: unknown) => post({ jsonrpc: "2.0", method, params });
   const respond = (id: JsonRpcId, result: unknown) => post({ jsonrpc: "2.0", id, result });
-  const fail = (id: JsonRpcId, code: number, message: string) =>
-    post({ jsonrpc: "2.0", id, error: { code, message } });
+  const fail = (id: JsonRpcId, code: number, message: string, data?: unknown) =>
+    post({
+      jsonrpc: "2.0",
+      id,
+      error: { code, message, ...(data === undefined ? {} : { data }) },
+    });
 
   const sendToolCall = () => {
     if (!initialized || toolCall === undefined || toolCallSent) return;
@@ -220,7 +232,8 @@ export function makeMcpAppHost(options: McpAppHostOptions): McpAppHost {
       },
       (error: unknown) => {
         pending -= 1;
-        fail(id, -32000, errorMessage(error));
+        const { data, isNotFound } = isMcpAppHostRefusal(error) ? error : {};
+        fail(id, isNotFound ? -32002 : -32000, errorMessage(error), data);
       },
     );
   };

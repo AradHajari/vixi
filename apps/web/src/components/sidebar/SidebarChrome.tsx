@@ -20,7 +20,7 @@ import {
   type HistoryDirection,
 } from "../../navigationHistory";
 import { hasMcpFailuresAtom } from "../../state/presentation";
-import { useMemoryEnvironments } from "../../state/memory";
+import { useNightbookEnvironments } from "../../state/nightbook";
 import { primaryServerKeybindingsAtom } from "../../state/server";
 import { cn } from "../../lib/utils";
 import { useIssuesSupported, usePullRequestsSupported } from "../../state/environments";
@@ -236,7 +236,7 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
   const hasMcpFailures = useAtomValue(hasMcpFailuresAtom);
   const pullRequestsSupported = usePullRequestsSupported();
   const issuesSupported = useIssuesSupported();
-  const memorySupported = useMemoryEnvironments().length > 0;
+  const memorySupported = useNightbookEnvironments().length > 0;
   const [hiddenEntries] = useHiddenNavigationEntries();
   const closeMobileSidebar = () => {
     if (isMobile) {

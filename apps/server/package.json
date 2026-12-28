@@ -83,7 +83,6 @@
     "tldts": "catalog:",
     "transcribe-cpp": "0.6.0",
     "undici": "catalog:",
-    "vixi-memory": "https://github.com/AradHajari/vixi-memory/releases/download/v2.0.0/vixi-memory-2.0.0.tgz",
     "yaml": "catalog:",
     "yauzl": "^3.4.0",
     "zod": "^4.6.5"

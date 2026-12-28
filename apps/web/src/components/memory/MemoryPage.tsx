@@ -1,23 +1,26 @@
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId } from "@t3tools/contracts";
-import { T, useGT, useLocale } from "gt-react";
-import { ArrowUpRightIcon } from "lucide-react";
-import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { mountMemory, type Mounted, type Request, type Strings } from "vixi-memory/ui";
+import { isNightbookError, type EnvironmentId } from "@t3tools/contracts";
+import * as Schema from "effect/Schema";
+import { T, useGT, Var } from "gt-react";
+import { useState, type ReactNode } from "react";
 
-import { useTheme } from "../../hooks/useTheme";
-import { memoryRequest, useMemoryEnvironments } from "../../state/memory";
+import { useLocalStorage } from "../../hooks/useLocalStorage";
+import { nightbookEnvironment, useNightbookEnvironments } from "../../state/nightbook";
+import { useEnvironmentQuery } from "../../state/query";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { AppRouteModal, AppRouteModalClose } from "../AppRouteModal";
+import { CommandBlock } from "../CommandBlock";
 import { Button } from "../ui/button";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
+import { Spinner } from "../ui/spinner";
+import { NightbookWindow } from "./NightbookWindow";
 
-const SETUP_URL = "https://tavix.dev/memory#start";
+const INSTALL = "https://raw.githubusercontent.com/AradHajari/nightbook/main/install";
 
 export function MemoryPage() {
   const gt = useGT();
   const title = gt({ context: "what agents remember about the user" })`Memory`;
-  const environments = useMemoryEnvironments();
+  const environments = useNightbookEnvironments();
   const [chosenId, setChosenId] = useState<EnvironmentId | null>(null);
   const shown =
     environments.find(({ environmentId }) => environmentId === chosenId) ?? environments[0];
@@ -48,126 +51,146 @@ export function MemoryPage() {
               </SelectPopup>
             </Select>
           ) : null}
-          <Button
-            size="sm"
-            variant="ghost"
-            render={<a href={SETUP_URL} target="_blank" rel="noreferrer" />}
-          >
-            <T>Connect your agents</T>
-            <ArrowUpRightIcon />
-          </Button>
           <AppRouteModalClose />
         </header>
         {shown ? (
-          <MemoryMap key={shown.environmentId} environmentId={shown.environmentId} />
+          <Nightbook
+            key={shown.environmentId}
+            environmentId={shown.environmentId}
+            computer={shown.label}
+            windows={shown.serverConfig?.environment.platform.os === "windows"}
+          />
         ) : (
-          <p className="m-auto max-w-sm p-6 text-center text-sm text-muted-foreground">
+          <Notice>
             <T>Connect to a computer whose settings you may change to see its memory.</T>
-          </p>
+          </Notice>
         )}
       </div>
     </AppRouteModal>
   );
 }
 
-function MemoryMap({ environmentId }: { environmentId: EnvironmentId }) {
-  const hostRef = useRef<HTMLDivElement>(null);
-  const mountedRef = useRef<Mounted | null>(null);
-  const { resolvedTheme } = useTheme();
-  const locale = useLocale();
-  const strings = useMemoryStrings();
-  const request = useAtomCommand(memoryRequest, { reportFailure: false });
-
-  const mount = useEffectEvent((host: HTMLElement, locale: string) =>
-    mountMemory(host, {
-      theme: resolvedTheme,
-      locale,
-      strings,
-      send: async (input: Request) => {
-        const result = await request({ environmentId, input });
-        if (result._tag === "Success") return result.value;
-        throw squashAtomCommandFailure(result);
-      },
-    }),
+function Nightbook({
+  environmentId,
+  computer,
+  windows,
+}: {
+  readonly environmentId: EnvironmentId;
+  readonly computer: string;
+  readonly windows: boolean;
+}) {
+  const [ended, setEnded] = useState<"stopped" | "broken" | null>(null);
+  // Asking for the page starts Nightbook, so once it was stopped only the person asks again.
+  const page = useEnvironmentQuery(
+    ended === null ? nightbookEnvironment.page({ environmentId, input: {} }) : null,
+  );
+  const again = (label: ReactNode) => (
+    <Button
+      size="sm"
+      variant="outline"
+      disabled={page.isPending}
+      onClick={() => (ended === null ? page.refresh() : setEnded(null))}
+    >
+      {label}
+    </Button>
   );
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- the map draws itself on a canvas and keeps its own state
-  useEffect(() => {
-    if (!hostRef.current) return;
-    const mounted = mount(hostRef.current, locale);
-    mountedRef.current = mounted;
-    return () => mounted.destroy();
-  }, [locale]);
-
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- passes the app's theme on to the canvas
-  useEffect(() => mountedRef.current?.setTheme(resolvedTheme), [resolvedTheme]);
-
-  return <div ref={hostRef} className="min-h-0 flex-1" />;
+  if (ended !== null) {
+    return (
+      <Notice>
+        {ended === "stopped" ? <T>Nightbook is stopped.</T> : <T>The window stopped.</T>}
+        {again(ended === "stopped" ? <T>Start</T> : <T>Try again</T>)}
+      </Notice>
+    );
+  }
+  if (page.data?.installed) {
+    return (
+      <>
+        {page.data.hasOldNotes ? <OldNotes environmentId={environmentId} /> : null}
+        <NightbookWindow environmentId={environmentId} html={page.data.html} onEnd={setEnded} />
+      </>
+    );
+  }
+  if (page.error !== null) {
+    const help = isNightbookError(page.failure) ? page.failure.help : null;
+    return (
+      <Notice>
+        {page.error} {help}
+        {again(<T>Try again</T>)}
+      </Notice>
+    );
+  }
+  if (page.data === null) {
+    return (
+      <Notice>
+        <Spinner />
+      </Notice>
+    );
+  }
+  return (
+    <Notice>
+      <T>
+        Nightbook gives all your agents one memory. To install it, run this in a terminal on{" "}
+        <Var>{computer}</Var>:
+      </T>
+      <CommandBlock
+        // People should see all of what they are about to run.
+        className="w-full text-start [&>span]:wrap-anywhere [&>span]:whitespace-normal"
+        command={windows ? `irm ${INSTALL}.ps1 | iex` : `curl -fsSL ${INSTALL}.sh | sh`}
+      />
+      {again(<T>Try again</T>)}
+    </Notice>
+  );
 }
 
-/** The map fills `{when}` and the like itself, so each placeholder is passed through as it is. */
-function useMemoryStrings(): Strings {
-  const gt = useGT();
-  const [when, n, project, agent, date, reason, question] = [
-    "{when}",
-    "{n}",
-    "{project}",
-    "{agent}",
-    "{date}",
-    "{reason}",
-    "{question}",
-  ];
-  return {
-    search: gt`Search your memory`,
-    everything: gt`Everything, strongest first`,
-    results: gt`What an agent would find`,
-    noResults: gt`Nothing about that is saved.`,
-    emptyTitle: gt`Nothing remembered yet`,
-    emptyBody: gt`Connect your agents once, then talk to them as usual. What they learn about you shows up here.`,
-    add: gt`Add a memory`,
-    addHint: gt`One fact, in a sentence`,
-    save: gt`Save`,
-    cancel: gt`Cancel`,
-    close: gt`Close`,
-    zoomIn: gt`Zoom in`,
-    zoomOut: gt`Zoom out`,
-    fit: gt`Show everything`,
-    replay: gt`Replay how it grew`,
-    stop: gt({ context: "stops a replay" })`Stop`,
-    name: gt`Name`,
-    strength: gt({ context: "how strongly something is remembered" })`Strength`,
-    memory: gt({ context: "one remembered fact" })`Memory`,
-    about: gt({ context: "what a remembered fact is about" })`About`,
-    addAbout: gt`Add a person, project or tool`,
-    remove: gt`Remove`,
-    connections: gt({ context: "links between remembered things" })`Connections`,
-    addConnection: gt`Add a connection`,
-    relation: gt({ context: "example of a link between two things" })`is related to`,
-    otherThing: gt`Name`,
-    memories: gt({ context: "remembered facts" })`Memories`,
-    pin: gt`Always keep strong`,
-    pinned: gt`Pinned, so it does not fade`,
-    timesOnce: gt`Came up once, ${{ when }}`,
-    times: gt`Came up ${{ n }} times, last ${{ when }}`,
-    onlyIn: gt`Only used in ${{ project }}`,
-    answers: gt`Answers: ${{ question }}`,
-    savedBy: gt`Saved by ${{ agent }} on ${{ date }}`,
-    before: gt`It used to say`,
-    forget: gt({ context: "delete a remembered fact" })`Forget`,
-    forgotten: gt({ context: "a remembered fact was deleted" })`Forgotten`,
-    undo: gt`Undo`,
-    failed: gt`That did not work: ${{ reason }}`,
-    agentSaved: gt({
-      context: "shown on the map beside a remembered fact",
-    })`${{ agent }} saved this`,
-    agentRead: gt({
-      context: "shown on the map beside a remembered fact",
-    })`${{ agent }} looked this up`,
-    together: gt({
-      context: "between two names, on the map: things that are remembered together",
-    })`comes up with`,
-    unconfirmed: gt`An agent noted this, and you never said it. Others are told to ask you first.`,
-    confirm: gt({ context: "button, confirms that a remembered fact is correct" })`It is right`,
-    legend: gt`Bigger and thicker is stronger: it came up often, and lately.`,
-  };
+/** Offered until the person answers, because the old notes stay where they are either way. */
+function OldNotes({ environmentId }: { readonly environmentId: EnvironmentId }) {
+  const [answered, setAnswered] = useLocalStorage(
+    `vixi:old-notes-answered:${environmentId}`,
+    false,
+    Schema.Boolean,
+  );
+  const bring = useAtomCommand(nightbookEnvironment.bringOldNotes, { reportFailure: false });
+  const [isBringing, setIsBringing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  if (answered) return null;
+  return (
+    <div className="flex shrink-0 flex-wrap items-center gap-2 border-b px-5 py-2 text-sm">
+      <p className="min-w-64 flex-1">
+        {error ?? (
+          <T>
+            Your notes from Vixi's old memory are still in <code>~/.vixi-memory</code>. Nightbook
+            can take them in, and you approve the right ones there.
+          </T>
+        )}
+      </p>
+      <Button
+        size="sm"
+        disabled={isBringing}
+        onClick={async () => {
+          setIsBringing(true);
+          const result = await bring({ environmentId, input: {} });
+          setIsBringing(false);
+          if (result._tag === "Success") setAnswered(true);
+          else {
+            const cause = squashAtomCommandFailure(result);
+            setError(cause instanceof Error ? cause.message : String(cause));
+          }
+        }}
+      >
+        <T>Bring them over</T>
+      </Button>
+      <Button size="sm" variant="ghost" onClick={() => setAnswered(true)}>
+        <T>No, thanks</T>
+      </Button>
+    </div>
+  );
+}
+
+function Notice({ children }: { readonly children: ReactNode }) {
+  return (
+    <div className="m-auto flex w-full max-w-lg flex-col items-center gap-4 p-6 text-center text-sm text-muted-foreground">
+      {children}
+    </div>
+  );
 }

@@ -488,9 +488,9 @@
       "types": "./src/state/unstartedThreadModel.ts",
       "default": "./src/state/unstartedThreadModel.ts"
     },
-    "./state/memory": {
-      "types": "./src/state/memory.ts",
-      "default": "./src/state/memory.ts"
+    "./state/nightbook": {
+      "types": "./src/state/nightbook.ts",
+      "default": "./src/state/nightbook.ts"
     },
     "./state/issue-trackers": {
       "types": "./src/state/issueTrackers.ts",
