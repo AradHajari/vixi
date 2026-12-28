@@ -157,7 +157,7 @@ const demos: Film[] = [
 
 const live: Film = {
   file: "live",
-  version: "1.5.0",
+  version: "1.5.1",
   width: 1920,
   height: 1080,
   label: "The live preview in T3 Code, with work done by Claude Sonnet 5.6",
@@ -173,7 +173,7 @@ const live: Film = {
 
 const setup: Film = {
   file: "setup",
-  version: "1.5.0",
+  version: "1.5.1",
   width: 1920,
   height: 1080,
   label: "Setting up Vixi for Chrome in T3 Code",
