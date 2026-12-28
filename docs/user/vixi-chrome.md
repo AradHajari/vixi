@@ -8,14 +8,11 @@ mode: wide
 
 <header class="tool-hero">
 
-Let coding agents work in **your own Chrome**, signed in as you, in tabs you are not looking at.
+Let coding agents work in **your own browser**, signed in as you, in tabs you are not looking at. A browser extension
+and a local [MCP](https://modelcontextprotocol.io) server give Claude Code, Codex, Cursor, T3 Code or any other MCP
+client **19 tools** for Chrome, Firefox and Zen.
 
 <p class="tool-actions"><a href="https://github.com/AradHajari/vixi-chrome">Read the code</a><a href="#quick-start">Install it</a><a href="https://tavix.dev/chrome">Watch the demos</a></p>
-
-Vixi for Chrome is a Chrome extension and a local [MCP](https://modelcontextprotocol.io) server. Any MCP client (Claude
-Code, Codex, Cursor, VS Code, Gemini CLI and others) gets 19 `chrome_*` tools to open, read and act on pages. It needs no
-second browser profile, no remote-debugging port and no restart of Chrome. It is part of [Vixi](https://tavix.dev) and works
-on its own.
 
 </header>
 
@@ -23,151 +20,50 @@ on its own.
 
 ## Benchmark
 
-The same eight tasks with three tools: forms, late menus, frames from other sites, drags, new tabs, covered buttons. All three
-tools finish them. The difference is what it costs.
+Three MCP servers, eight small browser tasks. All three finish all eight, at different cost.
 
-|                                          | Vixi for Chrome | Playwright MCP | Chrome DevTools MCP |
+| Scripted, no model in the loop           | Vixi for Chrome | Playwright MCP | Chrome DevTools MCP |
 | ---------------------------------------- | --------------: | -------------: | ------------------: |
-| Tasks finished, of 8                     |           **8** |          **8** |               **8** |
-| Calls the model has to make              |          **21** |             38 |                  37 |
-| Time spent in the tools                  |       **6.7 s** |         11.6 s |              15.1 s |
-| Tokens in those calls and their results  |       **2,065** |          5,247 |               3,140 |
-| Tokens the model reads along the way     |     **118,986** |        203,624 |             366,313 |
+| Tool calls                               |          **21** |             38 |                  37 |
+| Time in the tools                        |       **6.7 s** |         11.6 s |              15.1 s |
+| Tokens the model would read              |        **119k** |           204k |                366k |
 | Tokens to read five public pages in full |      **53,508** |        124,492 |             106,833 |
 
-<details>
-<summary>Every task, including the ones Vixi does not win</summary>
+| Gemini Helium, all eight in one go | Vixi for Chrome | Playwright MCP | Chrome DevTools MCP |
+| ---------------------------------- | --------------: | -------------: | ------------------: |
+| Time                               |        **87 s** |          142 s |               143 s |
+| Tool calls                         |          **25** |             41 |                  42 |
+| Tokens                             |        **489k** |         1,073k |                935k |
+| API cost                           |       **$0.17** |          $0.30 |               $0.30 |
 
-| Task (calls / tokens / time)                 |              Vixi for Chrome |       Playwright MCP |  Chrome DevTools MCP |
-| -------------------------------------------- | ---------------------------: | -------------------: | -------------------: |
-| Fill in and send a form of 7 fields          | **2** / **390** / **0.63 s** |   6 / 1,093 / 0.67 s |     5 / 823 / 0.91 s |
-| Rename a file through a menu that opens late |     **4** / **449** / 1.08 s |     6 / 889 / 1.62 s | 7 / 515 / **1.02 s** |
-| Find one value on a long page                |         2 / **115** / 0.13 s | 2 / 255 / **0.09 s** |     2 / 145 / 0.33 s |
-| Use a form inside another site's frame       | **2** / **266** / **0.60 s** |     5 / 566 / 0.80 s |     4 / 444 / 0.66 s |
-| Drag a card to another column                |     **2** / **164** / 1.07 s |     3 / 319 / 0.63 s | 3 / 165 / **0.51 s** |
-| Follow a link into a new tab and act there   |     **4** / **298** / 1.01 s |     6 / 732 / 1.13 s | 6 / 334 / **0.64 s** |
-| Click a button under a cookie banner         | **3** / **242** / **1.69 s** |     5 / 753 / 6.11 s |     5 / 305 / 5.59 s |
-| Use a button after the list was redrawn      | **2** / **141** / **0.48 s** |     5 / 640 / 0.54 s |     5 / 409 / 5.39 s |
-
-</details>
-
-Vixi 1.3.0, Playwright MCP 0.0.88 and Chrome DevTools MCP 1.17.0, each in its own fresh headless Chromium on one Apple Silicon
-Mac, median of 3 runs. No model takes part, so this measures the tools and not a model's luck. The tasks are ours, so check them:
-[the script](https://github.com/AradHajari/vixi-chrome/blob/main/bench/tasks.bench.ts) and [the method and its limits](./vixi-chrome-comparison.md).
-
-**With a real agent.** Gemini Helium did the same eight jobs with each server, one at a time and all in one go, three times each.
-It got all of them done with all three.
-
-|                                      | Vixi for Chrome | Playwright MCP | Chrome DevTools MCP |
-| ------------------------------------ | --------------: | -------------: | ------------------: |
-| Time for one job, median             |        **25 s** |           31 s |                30 s |
-| Time for all eight in one go, median |        **87 s** |          142 s |               143 s |
-| Tool calls for all eight             |          **25** |             41 |                  42 |
-| Tokens for all eight                 |        **489k** |         1,073k |                935k |
-| API cost of one job                  |      **$0.055** |         $0.058 |              $0.059 |
-| API cost of all eight                |       **$0.17** |          $0.30 |               $0.30 |
-
-For one small job there is little between them; the more there is to do, the more it adds up. Vixi 1.3.1, on a Mac that was busy
-with other work ([what was measured, and where Vixi is no better](./vixi-chrome-comparison.md#with-a-real-agent)).
+Three runs of each in headless Chromium on one Mac. Scripted totals add up the median of each task (Vixi 1.3.0); agent
+figures are medians of the three runs (Vixi 1.3.1). The five public pages were measured separately. A single small job
+costs about the same with each ($0.055 to $0.059). We wrote the tasks ourselves, so check them:
+[every task, the method and where the others win](./vixi-chrome-comparison.md).
 
 </section>
 
 <section class="tool-part tool-cards">
 
-- **Works in the background.** Real mouse and keyboard input, screenshots and drags in hidden tabs. When a click opens a
-  new tab, yours stays in front.
-- **Leaves your tabs alone.** The agent's tabs sit in one red **Vixi** group, and it never picks the tab you are looking at
-  on its own. Tabs it is not using get no script (only `localhost` pages get a small one, to find the pairing link).
-- **Shows what it does, and stops when told.** The tab in use has a red border, a cursor that says what it is doing, and a
-  bar with **Take over** and **Stop**.
-- **Takes fewer calls, tokens and seconds.** On the same eight tasks an agent needs 21 calls and reads 119k tokens along the
-  way, against 38 and 204k with Playwright MCP and 37 and 366k with Chrome DevTools MCP. All three finish all eight; Vixi
-  takes 6.7 s, the others 11.6 s and 15.1 s ([method, limits and where the others win](./vixi-chrome-comparison.md)).
-- **Does what was meant, or says why not.** An agent names a control by the words on it. Vixi waits until it is there and can
-  be clicked, never guesses between two, and answers with what came of it: the message that appeared, the request that
-  failed, the field that did not take the text.
-- **Treats pages and local programs as hostile.** The server proves its identity before it gets the browser's token,
-  secrets are masked in what the agent reads, and uploads come only from folders you allow ([SECURITY.md](./vixi-chrome-security.md)).
-- **Several agents, one browser.** Each has its own current tab. The browser stays connected when a session ends.
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-chrome/posters/sheets-1440.webp?v=52f87a3b" src="https://tavix.dev/vixi-chrome/sheets.mp4?v=52f87a3b" aria-label="Gemini Helium builds a Google Sheet from five Wikipedia pages"><a href="https://tavix.dev/chrome">Gemini Helium builds a Google Sheet from five Wikipedia pages</a></video>
 
-</section>
+**Five cities, one spreadsheet.** An agent reads population and area from five Wikipedia tabs, types them into Google
+Sheets, adds formulas and a chart, and checks its work.
 
-<section class="tool-part">
+_**1× real time**, 1 min 37 s · 119 steps in 16 batches · Gemini Helium · 1.58M tokens · $0.41.
+[More demos](https://tavix.dev/chrome)._
 
-## See it work
-
-Three recordings of agents using Vixi for Chrome on their own. The full videos are at
-**[tavix.dev/chrome](https://tavix.dev/chrome)**; the recorder is [`scripts/demo.mjs`](https://github.com/AradHajari/vixi-chrome/blob/main/scripts/demo.mjs).
-
-Costs are the list prices of December 22, 2026 ([Gemini](https://aistudio.google.com/docs/pricing),
-[Claude](https://platform.claude.com/docs/en/about-claude/pricing)). Most of the tokens are the conversation, which a model reads
-again with every call: 93% of the input came from the cache in the Gemini runs, and 98% in the Claude run.
-
-<div class="tool-film">
-
-<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-chrome/posters/sheets-1440.webp?v=52f87a3b" src="https://tavix.dev/vixi-chrome/sheets.mp4?v=52f87a3b" aria-label="Gemini Helium looks up five cities on Wikipedia and builds a Google Sheet with formulas and a chart"><a href="https://tavix.dev/chrome">Gemini Helium looks up five cities on Wikipedia and builds a Google Sheet with formulas and a chart</a></video>
-
-<div>
-
-### Five cities, one spreadsheet
-
-**Gemini Helium** reads population and area from five Wikipedia tabs, types them
-into Google Sheets, adds density formulas and totals, formats and sorts the table, inserts a titled chart, moves it beside the
-table, and reads the formulas back to check them. The grid of a sheet is one canvas, so it works from pictures and
-coordinates there: 119 steps in 16 batches.
-
-<p class="tool-note">Gemini Helium · Original speed</p>
-
-</div>
-
-<dl><div><dt>Tokens</dt><dd>1.58M</dd></div><div><dt>API cost</dt><dd>$0.41</dd></div></dl>
-
-</div>
-
-<div class="tool-film">
-
-<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-chrome/posters/starry-night-1440.webp?v=2d11fdde" src="https://tavix.dev/vixi-chrome/starry-night.mp4?v=2d11fdde" aria-label="Gemini Helium paints The Starry Night in jspaint"><a href="https://tavix.dev/chrome">Gemini Helium paints The Starry Night in jspaint</a></video>
-
-<div>
-
-### The Starry Night, by mouse
-
-**Gemini Helium** looks at Van Gogh's painting and paints it in
-[jspaint](https://jspaint.app) with the palette, the fill bucket and 1,031 brush strokes, sent in nine batches.
-
-<p class="tool-note">Gemini Helium · Original speed</p>
-
-</div>
-
-<dl><div><dt>Tokens</dt><dd>2.86M</dd></div><div><dt>API cost</dt><dd>$1.07</dd></div></dl>
-
-</div>
-
-<div class="tool-film">
-
-<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-chrome/posters/cpu6502-1440.webp?v=1208767d" src="https://tavix.dev/vixi-chrome/cpu6502.mp4?v=1208767d" aria-label="Claude Sonnet 5.6 rebuilds the 6502 in a logic simulator and runs a program on it"><a href="https://tavix.dev/chrome">Claude Sonnet 5.6 rebuilds the 6502 in a logic simulator and runs a program on it</a></video>
-
-<div>
-
-### A CPU, rebuilt from its silicon
-
-Five **Claude Sonnet 5.6** agents work out how the 6502, the CPU of
-the Apple II, is built from the 3,510 transistors of the real chip. They rebuild it in [CircuitVerse](https://circuitverse.org),
-a logic simulator that is one large canvas, and run a program on it.
-
-- **Time:** the agents built it in 2 hours. From the request to the published demo it took 2 hours and 24 minutes.
-- **Work:** 1,472 tool calls with 10,180 steps. Four agents built one part each: the arithmetic unit, the control unit, the registers and buses, and the program counter and flags. The fifth joined the parts and added memory and a screen.
-- **Check:** on random programs, the rebuilt CPU did the same as a simulation of the real chip in all 35,924 cycles: address, data, read or write, and every register.
-- **Limits:** no interrupts, and undocumented instructions do nothing. The contents of the control tables were loaded as data, and the parts were imported into one project.
-- **Credit:** the transistor data is by Greg James and the [Visual 6502 project](http://www.visual6502.org).
-
-<p class="tool-note">Five Claude Sonnet 5.6 agents · Time-lapse of 2 hours</p>
-
-</div>
-
-<dl><div><dt>Tokens</dt><dd>204.6M</dd></div><div><dt>API cost</dt><dd>$50.65</dd></div></dl>
-
-</div>
+- **No second profile, no remote-debugging port.** Agent tabs sit in a red **Vixi** group, tracked across Zen Spaces.
+- **You see it, and you can stop it.** The tab in use gets a red border, a labelled cursor, and **Take over** and
+  **Stop** buttons. `chrome_handoff` gives you the tab for passwords, 2FA and payments.
+- **Names instead of selectors, 50 steps per call.** An agent can click "Rename" next to "report.pdf" without reading
+  the page first. Pages come back as compact outlines, and actions report only what changed.
+- **Real drags and drawing.** On Chromium, strokes are continuous mouse input. One demo paints 1,031 of them.
+- **Never repeats a half-finished action.** If the debugger detaches or the tab closes after debugger input starts, Vixi
+  stops with `outcome_unknown`. A scripted action can return `invalid` or `no_tab` instead. Screenshots target one tab
+  by ID, never whatever is in front.
+- **Several agents at once.** Each session keeps its own current tab in every paired browser, across Chrome, Firefox and
+  Zen. Agents can also be on another machine, through T3 Code or SSH.
 
 </section>
 
@@ -175,45 +71,62 @@ a logic simulator that is one large canvas, and run a program on it.
 
 ## Quick start
 
-You need Chrome 116 or newer (or another Chromium browser) and Node.js 22 or newer.
+You need Node.js 22+ and Chrome 116+ (or another Chromium browser), Firefox 140+, or Zen based on Firefox 140+.
+
+**1. Get the files.** Download **`vixi-chrome-1.5.2.zip`** from the
+[latest release](https://github.com/AradHajari/vixi-chrome/releases/latest) and unpack it somewhere it can stay. It has
+both extensions and the MCP server. (`vixi-browser-firefox-1.5.2.zip` is the Firefox/Zen add-on alone, without the
+server.)
+
+Or build from source:
 
 ```sh
 git clone https://github.com/AradHajari/vixi-chrome.git
 cd vixi-chrome
-npm ci
-npm run build:all          # dist/ (the extension) and dist-mcp/cli.mjs (the server)
+npm ci && npm run build:all
 ```
 
-Or download the built zip from the [latest release](https://github.com/AradHajari/vixi-chrome/releases/latest) and unpack it
-somewhere it can stay.
+**2. Load the extension.**
 
-1. **Load the extension.** Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick `dist/`.
-2. **Add the server to your agent.** It is one command that speaks MCP over stdio:
+- **Chrome, Brave, Edge, Arc:** open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick
+  `dist/`.
+- **Firefox, Zen:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and pick
+  `dist-firefox/manifest.json` or the Firefox/Zen ZIP.
 
-   ```sh
-   # Claude Code
-   claude mcp add vixi-chrome -- node /absolute/path/to/vixi-chrome/dist-mcp/cli.mjs
-   ```
+On Firefox and Zen, reading, forms, uploads, tab groups and background screenshots all work, with four limits:
 
-   ```toml
-   # Codex: ~/.codex/config.toml
-   [mcp_servers.vixi-chrome]
-   command = "node"
-   args = ["/absolute/path/to/vixi-chrome/dist-mcp/cli.mjs"]
-   ```
+- The add-on is temporary until there is a signed one: load it again after each browser restart.
+- Input is scripted, and a site that insists on trusted events may ignore it.
+- Screenshots show the viewport only, even with `fullPage: true`.
+- The five [Chromium-only tools](#tools) and network-idle waits return `not_allowed`.
 
-   Other clients take the same command and argument in their own format.
+**3. Add the server to your agent.** In **T3 Code** or **Vixi**: **Settings → Tools → Add server**, with `node` as the
+command and `/absolute/path/to/vixi-chrome/dist-mcp/cli.mjs` as its argument. Other clients take the same command in
+their own format.
 
-3. **Pair, once.** Ask your agent to _"connect my Chrome"_. Open the link it gives you and click **Connect** in the Vixi
-   popup. After that the browser reconnects by itself.
+```sh
+# Claude Code
+claude mcp add vixi-chrome -- node /absolute/path/to/vixi-chrome/dist-mcp/cli.mjs
+```
 
-**Update:** `git pull && npm ci && npm run build:all`. The extension notices its new files and restarts within about a
-minute, once no agent is using a tab; the reload arrow on its card in `chrome://extensions` does it at once. Update while no
-agent works in Chrome: until the restart, its calls on a page fail. Keep **Developer mode** on: without it, Chrome turns the
-extension off when it restarts.
+```toml
+# Codex: ~/.codex/config.toml
+[mcp_servers.vixi-chrome]
+command = "node"
+args = ["/absolute/path/to/vixi-chrome/dist-mcp/cli.mjs"]
+```
 
-**Remove:** `node dist-mcp/cli.mjs unpair all`, `node dist-mcp/cli.mjs stop`, then delete the extension, the server entry in
-your client and `~/.vixi/chrome-extension`.
+With [Vixi Computer Use](https://github.com/AradHajari/vixi-computer) you need only its server: add
+`--chrome /absolute/path/to/vixi-chrome/dist-mcp/index.mjs` to that one, and tabs and windows share one live card.
+
+**4. Pair, once.** Ask your agent to "connect my browser", open the link it gives you and click **Connect** in the Vixi
+popup. After that the browser reconnects by itself.
+
+**Update:** while no agent is working, run `git pull && npm ci && npm run build:all` or replace the release files. Then
+reload the extension and restart your MCP client.
+
+**Remove:** run `node dist-mcp/cli.mjs unpair all` and `node dist-mcp/cli.mjs stop`. Then delete the extension, the
+server entry in your client and `~/.vixi/chrome-extension`.
 
 </section>
 
@@ -221,22 +134,71 @@ your client and `~/.vixi/chrome-extension`.
 
 ## Staying in control
 
-| To                                | Use                                                                                                     |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Stop the agent in one tab         | **Stop** in the bar at the bottom of that tab                                                           |
-| Use a tab the agent is working in | **Take over**, and **Hand back** when you are done. You can also just click and type: the agent is told |
-| Stop everything                   | **Pause** or **Disconnect** in the extension's toolbar popup                                            |
+| To                                | Use                                                                                                          |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Stop the agent in one tab         | **Stop** in the bar at the bottom of the tab. Lasts 2 minutes, or until **Let Vixi continue** or **Dismiss** |
+| Use a tab the agent is working in | **Take over**. Lasts 15 minutes, or until **Hand back to Vixi**                                              |
+| Stop everything in this browser   | **Pause** in the extension's toolbar popup, or **Disconnect** to end the pairing as well                     |
 
-Chrome adds a bar of its own, "Vixi for Chrome started debugging this browser", to every window while the agent works.
-Extensions cannot turn it off or limit it to one tab. It goes about two minutes after the agent's last call. Closing it
-with × does not stop the agent, but it has to do without the debugger for a minute. To run Chrome without that bar, quit
-Chrome and start it with a flag, each time:
+A tab that an agent opened and only read closes by itself, 5 minutes after the agent last used it, or 30 if it was the last
+one it used. It stays open if you have looked at it or the agent did anything else there, and so do all of your own.
 
-```sh
-open -a "Google Chrome" --args --silent-debugger-extension-api   # macOS
-```
+Agents touch one of your own tabs only if they name it. They still act as you on every site you are signed in to:
+[what can go wrong](./vixi-chrome-security.md#what-can-still-go-wrong).
 
-The flag hides the bar for every extension that uses the debugger, so use it only if you trust all of yours.
+Chrome shows its own "started debugging this browser" bar in every window until about two minutes after the last call.
+**Closing it does not stop the agent.** It blocks the debugger for one minute in each affected tab, where reading and
+scripted actions still work. Other tabs can go on using it.
+
+To hide the bar on macOS, quit Chrome and start it with
+`open -a "Google Chrome" --args --silent-debugger-extension-api`. That hides it for every extension, so do it only if
+you trust all of yours.
+
+</section>
+
+<section class="tool-part">
+
+## Watch it live
+
+In T3 Code and Vixi, the chat shows the tab your agent is in: the real picture, with Vixi's border, cursor and bar.
+Several tabs make a stack. Take over, or open a page Vixi may not read, and the picture goes from the card.
+
+<video data-demo controls muted playsinline preload="none" width="1920" height="1080" poster="https://tavix.dev/vixi-chrome/posters/live-1440.webp?v=c81b7dcf" src="https://tavix.dev/vixi-chrome/live.mp4?v=c81b7dcf" aria-label="Claude Sonnet 5.6 orders a cake: the tab in Chrome and the same tab in the chat, side by side"><a href="https://tavix.dev/chrome">Claude Sonnet 5.6 orders a cake: the tab in Chrome and the same tab in the chat, side by side</a></video>
+
+_Claude Sonnet 5.6 in T3 Code, some scenes at up to 1.3× speed. [Full video, and one of the setup](https://tavix.dev/chrome#live)._
+
+In these two apps there is nothing to set up. It works with Codex, and with Claude Code 2.1.301 or later. With
+[Vixi Computer Use](https://github.com/AradHajari/vixi-computer), windows of other apps are in the same stack, and a small
+floating window has the picture while you're elsewhere, on macOS and Windows. Not in Firefox and Zen yet.
+[How it works](./vixi-chrome-live-preview.md) · [Who can see it](./vixi-chrome-security.md#the-live-preview)
+
+</section>
+
+<section class="tool-part">
+
+## See it work
+
+**The Starry Night, by mouse.** Gemini Helium paints in [jspaint](https://jspaint.app) with the palette, the fill bucket
+and 1,031 brush strokes, sent in nine batches.
+
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-chrome/posters/starry-night-1440.webp?v=2d11fdde" src="https://tavix.dev/vixi-chrome/starry-night.mp4?v=2d11fdde" aria-label="Gemini Helium paints The Starry Night in jspaint"><a href="https://tavix.dev/chrome">Gemini Helium paints The Starry Night in jspaint</a></video>
+
+_Real time. 2.86M tokens, $1.07._
+
+**A CPU, rebuilt from its silicon.** Five Claude Sonnet 5.6 agents work out the 6502, the CPU of the Apple II, from the
+3,510 transistors of the real chip. They rebuild it in [CircuitVerse](https://circuitverse.org) and run a program on it.
+
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-chrome/posters/cpu6502-1440.webp?v=1208767d" src="https://tavix.dev/vixi-chrome/cpu6502.mp4?v=1208767d" aria-label="Claude Sonnet 5.6 rebuilds the 6502 in a logic simulator and runs a program on it"><a href="https://tavix.dev/chrome">Claude Sonnet 5.6 rebuilds the 6502 in a logic simulator and runs a program on it</a></video>
+
+_**Time-lapse of 2 hours** (2 h 24 min from request to published demo), 1,472 calls, 10,180 steps, 204.6M tokens,
+$50.65. [Full time-lapse video](https://tavix.dev/chrome)._
+
+On random programs it matched a simulation of the real chip in all 35,924 cycles. It has no interrupts, and undocumented
+instructions do nothing. The control tables were loaded as data and the parts imported into one project. Transistor data
+by Greg James and the [Visual 6502 project](http://www.visual6502.org).
+
+Costs are list prices of December 22, 2026. Most tokens are the conversation being re-read: 93% of the input came from
+the cache in the Gemini runs, 98% in the Claude run.
 
 </section>
 
@@ -244,44 +206,23 @@ The flag hides the bar for every extension that uses the debugger, so use it onl
 
 ## Tools
 
-| Tool                                                            | What it does                                                                                                                              |
-| --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `chrome_status`, `chrome_connect`, `chrome_set_default`         | Show the paired browsers, pair one, choose the default                                                                                    |
-| `chrome_tabs`, `chrome_open`, `chrome_close`, `chrome_navigate` | List, open and close tabs; go to an address, back, forward, reload. Opening and going can return the outline of the page in the same call |
-| `chrome_snapshot`                                               | Read a page as an outline with a `ref` for each control; the whole page or one part of it                                                 |
-| `chrome_read`                                                   | Read the text (or just the article), find elements by words or description, get an element's HTML                                         |
-| `chrome_act`                                                    | Click, type, press keys, hover, select, fill in a form, scroll, drag, upload; by the words on the element, `ref`, CSS selector or point   |
-| `chrome_batch`                                                  | Run up to 50 steps in one call, each of which waits for what it needs                                                                     |
-| `chrome_wait`                                                   | Wait for text, an element, an address or a quiet network, when that is not what the next step needs                                       |
-| `chrome_screenshot`                                             | Picture of the viewport whose pixels are click coordinates; smaller, full resolution or full page on request                              |
-| `chrome_devtools`                                               | Console messages, network requests with bodies, errors                                                                                    |
-| `chrome_evaluate`                                               | Run JavaScript in the page (can be turned off in the extension's options)                                                                 |
-| `chrome_dialog`, `chrome_mouse`, `chrome_draw`                  | Answer alerts and prompts; move and press the mouse directly; draw strokes                                                                |
-| `chrome_handoff`                                                | Give the tab to you for a sign-in, a code or a payment, and wait until you are done                                                       |
+| Tool                                                            | What it does                                                                                                      |
+| --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `chrome_status`, `chrome_connect`, `chrome_set_default`         | Show the paired browsers, pair one, choose the default                                                            |
+| `chrome_tabs`, `chrome_open`, `chrome_close`, `chrome_navigate` | List, open, close and navigate tabs                                                                               |
+| `chrome_snapshot`                                               | Read a page, or part of it, as an outline with a `ref` for each control                                           |
+| `chrome_read`                                                   | Read the text or the article, find elements, get an element's HTML                                                |
+| `chrome_act`                                                    | Click, type, press keys, hover, select, fill in a form, scroll, drag, upload                                      |
+| `chrome_batch`                                                  | Run up to 50 steps in one call                                                                                    |
+| `chrome_wait`                                                   | Wait for text, an element, an address or a quiet network                                                          |
+| `chrome_screenshot`                                             | Capture the viewport or the full page                                                                             |
+| `chrome_handoff`                                                | Give you the tab for a sign-in, a code or a payment, and wait for **Continue** (5 minutes by default, 15 at most) |
+| `chrome_devtools` (Chromium only)                               | Console messages, network requests and errors                                                                     |
+| `chrome_evaluate` (Chromium only)                               | Run JavaScript in the page. Can be turned off in the extension's options                                          |
+| `chrome_dialog`, `chrome_mouse`, `chrome_draw` (Chromium only)  | Answer dialogs, move the mouse directly, draw strokes                                                             |
 
-Every tool has a strict JSON schema and MCP annotations, so clients can tell reading from acting.
-
-</section>
-
-<section class="tool-part">
-
-## How it works
-
-```
- agent ──stdio──▶ cli.mjs ──HTTP──▶ daemon ──WebSocket──▶ extension ──▶ your tabs
-        MCP       one per           one per               service worker, debugger,
-                  session           computer              and a script in the page
-```
-
-The agent names a control by the words on it, or by its `ref` from an outline. A script in the page finds that element,
-waits until it can be used and checks that nothing covers it. The extension then sends a real mouse event to it through the
-Chrome DevTools Protocol, and looks at what came of it.
-
-- **[Architecture](./vixi-chrome-architecture.md)**: the design and its reasons. How two agents and a user share one browser, how a
-  popup is told from a tab you opened, how the right element is found, when to wait and for what.
-- **[Security](./vixi-chrome-security.md)**: what is protected, how, and what is not.
-- **[Protocol](./vixi-chrome-protocol.md)**: the messages between the server and the extension.
-- **[Comparison](./vixi-chrome-comparison.md)**: tokens and speed next to other browser MCP servers, with scripts to rerun.
+All agents share one local server, which drives the extension in each browser. See the
+[architecture](./vixi-chrome-architecture.md), [protocol](./vixi-chrome-protocol.md) and [security](./vixi-chrome-security.md) pages.
 
 </section>
 
@@ -289,23 +230,53 @@ Chrome DevTools Protocol, and looks at what came of it.
 
 ## Configuration
 
-| Variable                   | Default                                       | Meaning                                                            |
-| -------------------------- | --------------------------------------------- | ------------------------------------------------------------------ |
-| `VIXI_CHROME_PORT`         | `19989`                                       | Port on `127.0.0.1`. Pair again after changing it                  |
-| `VIXI_CHROME_HOME`         | `~/.vixi/chrome-extension`                    | Paired browsers, the server's key and the running daemon's address |
-| `VIXI_CHROME_UPLOAD_ROOTS` | working directory, temp folder, `~/Downloads` | Folders files may be uploaded from, separated as in `PATH`         |
+| Variable                   | Default                                                | Meaning                                                                                         |
+| -------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| `VIXI_CHROME_PORT`         | `19989`                                                | Port on `127.0.0.1`. Pair again after changing it                                               |
+| `VIXI_CHROME_HOME`         | `~/.vixi/chrome-extension`                             | Paired browsers, the server's key and the daemon's address                                      |
+| `VIXI_CHROME_UPLOAD_ROOTS` | eligible working directory, temp folder, `~/Downloads` | [Folders files may be uploaded from](./vixi-chrome-security.md#uploads), separated as in `PATH` |
 
-`node dist-mcp/cli.mjs status` shows the daemon and the paired browsers; `unpair <id, label or all>` and `stop` do what they say.
+### Agent on another machine (Tailscale / SSH)
 
-### If something is wrong
+Run the server on the machine with the browser. It listens only on `127.0.0.1`, so there is no port to open.
 
-| You see                               | Do this                                                                                              |
-| ------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| The agent says no Chrome is connected | Ask it to connect Chrome and open the new link. A code lasts 10 minutes                              |
-| The popup cannot reach the server     | Any call by an agent starts it. `node dist-mcp/cli.mjs status` shows whether it runs                 |
-| "Port … is held by another program"   | Set `VIXI_CHROME_PORT` to a free port for the server, then pair again                                |
-| `user_stopped` or `user_took_over`    | You pressed **Stop** or **Take over**. Press **Let Vixi continue** or **Hand back** in the tab's bar |
-| "needs Chrome's debugger on this tab" | Chrome's bar was closed. The message says in how many seconds the debugger can be used again         |
+**T3 Code:** set up Vixi on the browser machine, link that machine as an environment and delegate the browser work to
+it.
+
+**Any other client:** run the server over SSH, through Tailscale or your LAN. On the browser machine, add this line to
+`~/.ssh/authorized_keys`. The key can then start the server and nothing else:
+
+```text
+restrict,command="/abs/path/to/node /abs/path/to/vixi-chrome/dist-mcp/cli.mjs" ssh-ed25519 AAAA... agent
+```
+
+On the agent's machine, `ssh` in once by hand to accept the host key, then add the server:
+
+```sh
+claude mcp add vixi-chrome -- ssh -T -o BatchMode=yes -o IdentitiesOnly=yes -i ~/.ssh/vixi_browser you@your-mac.tailnet.ts.net
+```
+
+- Upload paths and `localhost` mean the browser machine.
+- On a custom port, put `/usr/bin/env VIXI_CHROME_PORT=20001` before the Node path.
+- The key reaches **every browser paired with that server**. For a machine you trust less, pair a separate profile with
+  a second server that has its own `VIXI_CHROME_PORT` and `VIXI_CHROME_HOME`.
+
+</section>
+
+<section class="tool-part">
+
+## Troubleshooting
+
+`node dist-mcp/cli.mjs status` shows the daemon and the paired browsers.
+
+| You see                             | Do this                                                                                                                         |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| No browser is connected             | Ask the agent to connect and open the new link (it lasts 10 minutes). On Firefox and Zen, load the add-on again after a restart |
+| The popup cannot reach the server   | Any call by an agent starts it                                                                                                  |
+| "Port … is held by another program" | Set `VIXI_CHROME_PORT` to a free port, then pair again                                                                          |
+| `user_stopped` or `user_took_over`  | Press **Let Vixi continue** or **Hand back to Vixi** in the tab's bar                                                           |
+| `not_allowed`                       | The tool is turned off, needs Chromium, or Chrome's debugging bar was just closed. The message says which                       |
+| `outcome_unknown`                   | The action may or may not have gone through. Look at the page before trying again                                               |
 
 </section>
 
@@ -314,16 +285,16 @@ Chrome DevTools Protocol, and looks at what came of it.
 ## Development
 
 ```sh
-npm run typecheck && npm run format:check
 npm test                   # unit tests
-npm run test:e2e           # the built extension in a real Chromium, with the real server
-npm run bench:schema       # tokens the tool list costs, next to other servers
-npm run bench:pages        # tokens and speed on real pages
-npm run bench:tasks        # the same eight tasks with three servers: calls, tokens, time, and whether each worked
-npm run bench:agents       # the same, done by a real agent (needs Google's agy CLI; costs about $7)
+npm run test:e2e           # end-to-end tests in Chromium, with the real server
+npm run bench:tasks        # the scripted benchmark
+npm run bench:agents       # the same with a real agent (needs Google's agy CLI; a fresh run costs about $7)
 ```
 
-[CONTRIBUTING.md](https://github.com/AradHajari/vixi-chrome/blob/main/CONTRIBUTING.md) has the setup and what a pull request needs.
+A fresh checkout already has all 81 agent trials logged, so `bench:agents` runs none until you
+[move the log aside](./vixi-chrome-comparison.md#run-it-yourself).
+
+Setup and pull request checks are in [CONTRIBUTING.md](https://github.com/AradHajari/vixi-chrome/blob/main/CONTRIBUTING.md).
 
 </section>
 
@@ -331,6 +302,9 @@ npm run bench:agents       # the same, done by a real agent (needs Google's agy 
 
 ## License
 
-[MIT](https://github.com/AradHajari/vixi-chrome/blob/main/LICENSE). The server bundles [ws](https://github.com/websockets/ws) (MIT); see [NOTICE](https://github.com/AradHajari/vixi-chrome/blob/main/NOTICE).
+Vixi for Chrome is part of [Vixi](https://tavix.dev) and works on its own.
+
+[MIT](https://github.com/AradHajari/vixi-chrome/blob/main/LICENSE). The server bundles [ws](https://github.com/websockets/ws) (MIT); see
+[NOTICE](https://github.com/AradHajari/vixi-chrome/blob/main/NOTICE).
 
 </section>
