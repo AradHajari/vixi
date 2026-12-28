@@ -511,8 +511,8 @@
   {
     "kind": "note",
     "at": [83, 271],
-    "name": "Releases are cut with one script, `just release`, from the main branch",
-    "hint": "Releases are cut with one script, `just release`, from the main branch.",
+    "name": "Releases are cut with one script, just release, from the main branch",
+    "hint": "Releases are cut with one script, just release, from the main branch.",
     "on": ["15", "2"],
     "size": 3.4,
     "bright": 0.76

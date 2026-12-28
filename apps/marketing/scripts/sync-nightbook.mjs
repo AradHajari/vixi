@@ -167,6 +167,12 @@ const study = {
 found(paper, /\*\*By our rule this is inconclusive\.\*\*/, "The result of the study");
 found(paper, /by our own rule the result is \*\*exploratory\*\*/, "What kind of result it is");
 
+const [, restMb, linuxRestMb, workMb, linuxWorkMb, peakGb] = found(
+  readme.replaceAll(/\s+/g, " "),
+  /needs (\d+ to \d+) MB of memory at rest\*\* on a Mac.*? and (\d+ to \d+) on Linux\..*? about (\d+) MB on a Mac and (\d+) on Linux, and ([\d.]+) GB for a moment while they load/,
+  "The memory",
+);
+
 const bench = {
   commit: NodeChildProcess.execFileSync("git", ["-C", checkout, "rev-parse", "--short", "HEAD"], {
     encoding: "utf8",
@@ -178,13 +184,12 @@ const bench = {
     sessionTokens: numberIn(readme, /cost a session about (\d+) tokens/, "The tokens of a session"),
     question: found(
       readme,
-      /A question takes (under half a second on a MacBook Air)/,
+      /typically\s+takes\s+(under half a second on a MacBook Air), and the first one a little over a second/,
       "The time",
     )[1],
     diskMb: numberIn(readme, /10,000 messages take about (\d+) MB/, "The size on the disk"),
-    restMb: numberIn(readme, /less than (\d+) MB of memory at rest/, "The memory at rest"),
-    searchMb: found(readme, /and (\d+ to \d+) MB while the search models work/, "The memory")[1],
-    peakGb: numberIn(readme, /up to ([\d.]+) GB for a second/, "The memory while loading"),
+    mac: { restMb, workMb: Number(workMb), peakGb: Number(peakGb) },
+    linux: { restMb: linuxRestMb, workMb: Number(linuxWorkMb) },
   },
   sharing: {
     github: times(onGit),
@@ -208,6 +213,7 @@ for (const film of [
   "finds",
   "two-computers",
   "the-window",
+  "whole-story",
 ]) {
   const source = (kind) => NodePath.resolve(films, "films/out", `${film}.${kind}`);
   const target = (kind) => NodePath.join(MEDIA, `${film}.${kind}`);

@@ -96,8 +96,8 @@ the original always wins over a copy.
 6. **Packing**: the best passages are taken until the token budget is full. From 1,000 tokens on, the best three come
    with the passage before and after them. What does not fit is cut around its match, at a sentence, and `…` marks the
    cut. There is always room for the best one. The budget is 1,000 tokens unless the agent asks for less or more, from
-   200 to 4,000, and counts every line we add. Tokens are estimated from the kinds of words, for o200k: in 1 of 20 answers
-   the real number is a little higher.
+   200 to 4,000, and counts every line we add. Tokens are estimated from the kinds of words, for o200k: in 40 of
+   the 376 answers of [the comparison](./nightbook-comparison.md) the real number was higher, 1,065 at most.
 7. **Order**: notes come first, as one group, because they are what holds now. Then the excerpts of sessions. Both are
    oldest first, and neighbours from the same day of one session share a header. Each excerpt carries its date,
    project, agent, speaker and an id that `read` opens. If the excerpt is from further on in a long message, the id says
@@ -116,7 +116,14 @@ cross-encoder does not see the answer in it. If the models fail, words go on alo
 read, that is an error, never "Nothing relevant".
 
 A note keeps looking for the message its quote is in, however old it is, each time new messages come from an agent's
-log or another computer.
+log or another computer. People type the same words in several projects, and erasing a message takes its notes along, so
+in doubt there is no link: the note of a project belongs only to a message typed there, the last one before the note was
+made, and a note that holds everywhere to one of the same day or of the only project that has it. Before something is
+erased, each link is asked for again, because a message can turn out to be from another project: a fork may be read before
+the conversation that it was copied from. The person sees the notes that go along, and those that stay although a
+sentence of theirs stands in what goes, or the other way around. A sentence of one or two words has to be a whole one in
+both. What an agent writes in words of its own is not found that way, and neither is a part of a sentence. If what goes
+changed while the question was open, nothing is erased and the person is asked again.
 
 ## 4. What agents see
 
@@ -133,12 +140,13 @@ of what was touched in its `_meta`, which the agent does not see, and the card f
 the person erases disappears from old chats' cards too.
 
 Memory is pulled: nothing is added to a prompt. The one exception is the short text a server gives when an agent
-connects. It holds notes that apply everywhere, at most 300 tokens, and nothing if there are none. First come the notes
+connects. It holds notes that apply everywhere, up to about 300 tokens, and nothing if there are none. First come the notes
 the person confirmed. An accepted one is there with the whole sentence that the person typed, not with the agent's
 words, and not at all if its quote was not found: this text is read without anyone asking for it, so an agent must not
 be able to write into it. Of each kind, notes that name no subject are about the person alone and come first, then the
 newest: the others are found when their subject comes up. For agents that ignore this text, the first
-`recall` of a session carries it, within that answer's budget. `read` returns at most 1,500 tokens.
+`recall` of a session carries it, within that answer's budget. `read` returns up to about 1,500 tokens. Both are
+estimated from the kinds of words, so the real numbers can be a little higher.
 
 What comes back is framed as notes, not instructions, and says who said it. That lowers the risk that a hostile
 sentence in an old session is obeyed; it does not remove it. The agent's own permissions are what protect the
@@ -151,7 +159,9 @@ each agent starts, is a pipe to it and starts it when needed. They talk over HTT
 token, new at every start and kept in a file only the person can read, and the port is another one each time. Before the
 pipe sends the token, the process has to prove that it knows it, because after a crash another program could have taken
 the port. The process stops after 30 idle
-minutes, unless a window is open or sharing is on; then it starts at login.
+minutes, unless a window is open or sharing is on; then it starts at login. Five minutes after the last question the
+models leave memory. macOS and Linux keep much of what a program has freed, so it asks for that back: on Linux with
+`malloc_trim`, and on macOS with a setting that is only read when a program starts, for which it starts itself once more.
 
 If the person turned the floating window on, the background process starts `nightbook float` when an agent saved or
 found something, and there is never more than one. That process has the system's web view, about 100 MB, so it leaves
@@ -176,13 +186,16 @@ meanwhile.
 - A model counts if its size is right. Its hash is checked when it arrives and when it does not load. A damaged model or
   vector is thrown away and made again.
 - Settings that are damaged stop the start with an error that names the file, because they may have said no to something.
+- If the process ends while an agent asks, for an update or because it was told to, the next one gets the question.
 - When the computer wakes up, all of this looks for new work at once.
 
 If a page of `memory.db` is damaged, the window and `nightbook status` say so, and what is on other pages can still be read.
 `nightbook repair`, or the button in the window, makes a new file from them and keeps the damaged one beside it. A test
 damages each page of a memory in turn: most take a few messages, and only the first page of a table takes all of it. What is lost here comes
-back from the agents' logs, or from another computer. If the list of what was erased is not whole, the logs are not read again from their start,
-because something that was erased could come back that way.
+back from the agents' logs, or from another computer. If the list of what was erased is not whole, nothing from before the last look
+at the logs is taken from them again, then or later, because something that was erased could come back that way. What was said
+more than two seconds after that look comes. A line that was only half written during that look stays out too, and is still in the
+agent's log.
 
 ## 6. Sharing
 
@@ -213,8 +226,8 @@ person approves on both. The code is no secret. Somebody in between who swaps a 
 too; the window says where.
 
 **The 24 words**, written down once, bring everything back on a new computer after all others are lost, and let another computer
-take over from an owner that is gone. Then every computer that it keeps asks whether that was you, and goes on as before until
-you say yes. One that it leaves out stops and says what happened. The words are replaced by new ones when they were used.
+take over from an owner that is gone. Then every computer that it keeps asks whether that was you, and sends nothing until you
+answer. One that it leaves out stops and says what happened. The words are replaced by new ones when they were used.
 
 **Erasing** replaces the shared files that hold the text. Copies outside our reach can remain: a git host keeps
 unreachable objects for a while, and backups and switched-off computers keep more. Shared copies are encrypted, but the docs say it
@@ -238,7 +251,8 @@ plainly.
 A list, a night-sky map, details and search, in one bundle inside the program. It opens in a browser, in T3
 Code's browser panel and in Vixi.
 
-At rest the map shows projects as large stars and notes as small bright ones, at most 120 in all. Sessions stay
+At rest the map shows projects as large stars and notes as small bright ones, as many as have room: about 160 in all in a
+window that fills a large screen. Sessions stay
 folded in their project. Every star is something in the memory and has a name. Its size and brightness say how often
 agents found it, and how long ago: what is used shines, what is not fades, and nothing is ever deleted or ranked lower for
 that. A glow means one thing: this needs you.
@@ -263,7 +277,7 @@ It is off until the person wants it. Linux has no web view that is always there.
   pressed, never which one. Windows does not tell a key from the mouse, so there the card stays and has to be dragged.
 - **Everything can be reached.** What an agent saved is one list. Each note has its time, then the next one comes, and
   an answer goes on to the next at once. The arrows go back and forth, first through what the agent touched, then
-  through everything else in the project. They keep their place, so they can be pressed without looking.
+  through up to 500 other notes of the project, the nearest first. They keep their place, so they can be pressed without looking.
 - **It is not a log.** A lookup is shown at most every 30 seconds, never when a note waits, and not at all when it found
   nothing certain. Of a long one the first five come by themselves.
 - **Seen is what counts.** With automatic approval a note is accepted six seconds after it came, more if it is long.

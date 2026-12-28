@@ -26,14 +26,18 @@ Include the steps to reproduce it, your system and `nightbook --version`. You wi
   session starts only with the sentence you typed yourself, never with the agent's.
 - **A program running as you can read the database.** It is not encrypted on your own disk: the program that opens it
   would need the key at the same place. Turn on your system's disk encryption (FileVault, BitLocker, LUKS).
+- **A copy of `memory.db` is a copy of your memory.** The same is true for the damaged file that `nightbook repair` keeps
+  beside the new one. Whoever has it can read your notes and conversations. It opens nothing on the places where your
+  computers share: their keys, the recovery words and the key of a bucket are only in `share/state.json`.
 - **Secrets can slip through.** Known kinds of keys, tokens and passwords are replaced before anything is stored, and
   again before anything is shown or shared. A password with no recognisable form is not found. Erase it with
   `nightbook erase <id>`, and change it.
 
 ## On your computer
 
-- **Nothing is sent anywhere** until you turn on sharing. Two downloads come from the internet: the search models, from
-  Hugging Face, each checked against a hash in the program, and the program itself.
+- **Nothing is sent anywhere** until you turn on sharing. Two downloads come from the internet: the program itself, and
+  the search models, from Hugging Face or, if they cannot be had there, from this repository's releases. Each file is
+  checked against a hash in the program.
 - **The background process listens on 127.0.0.1 only.** Every request needs a token from a file only you can read, and
   requests from other websites are refused by their `Host` and `Origin`.
 - **`nightbook open` opens the window with a ticket** that works once, within a minute, so the token is never in an
@@ -63,11 +67,12 @@ The protocol is in [docs/SHARING.md](./nightbook-sharing.md). In short:
 - **The 24 recovery words open everything that was shared, and can take over as the owner.** Keep them like the key to your home.
   Whoever has them and gets at the files can read them, and you would not notice. Nobody can use them to write or to take over
   in silence: every computer that the new owner keeps asks you first, and every other one stops and says that somebody took
-  over with the 24 words.
+  over with your recovery words. A computer on which sharing had stopped already, for example because of an old backup, may
+  not hear of it.
 
 What this does not do:
 
-- A route can hold news back. The window says so when a computer was not heard of for two days.
+- A route can hold news back. The window and `nightbook status` say which computers have not been heard from for two days.
 - Your own computers trust each other. One that is broken into can erase and change everything until you remove it.
 - A computer you remove keeps what it already had. If it was stolen, also end its sign-in to GitHub, the folder or the
   tailnet. Until then it can see how many files there are and how big they are, but it opens nothing new.

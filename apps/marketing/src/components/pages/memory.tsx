@@ -124,9 +124,9 @@ function Hero() {
       <div className="container-wide">
         <Play film={OPENING} />
         <p className="feature-note mx-auto mt-6 max-w-[620px] text-center text-[16px] leading-relaxed text-muted">
-          Played by Claude Opus 5.6 and GPT-6.3. Waiting is cut, and the coffee shop is made up.
-          Nightbook works with Claude Code, Codex, Gemini CLI, Antigravity, OpenCode, Pi, Cursor and
-          every other MCP client.
+          Played by Claude Opus 5.6 and GPT-6.3. The coffee shop is made up. Nightbook works with
+          Claude Code, Codex, Gemini CLI, Antigravity, OpenCode, Pi, Cursor and every other MCP
+          client.
         </p>
       </div>
     </>
@@ -302,14 +302,18 @@ function Finding() {
             `tokens in every session, and at most ${limits.standingTokens} more for notes you approved that hold everywhere`,
           ],
           [`~${number(limits.answerTokens)}`, "tokens for an answer, only when an agent asks"],
-          ["< 0.5 s", "for a question on a MacBook Air"],
+          [
+            "< 0.5 s",
+            "typically for a question on a MacBook Air, and a little over a second for the first one",
+          ],
           [`~${cost.diskMb} MB`, "on your disk for 10,000 messages"],
         ]}
       />
       <Small>
-        It needs less than {cost.restMb} MB of memory at rest, and {cost.searchMb} MB while it
-        searches and for five minutes after. While its models load, it needs up to {cost.peakGb} GB
-        for a second.
+        On a Mac it needs {cost.mac.restMb} MB of memory at rest, about {cost.mac.workMb} MB while
+        it searches and for five minutes after, and {cost.mac.peakGb} GB for a moment while its
+        models load. On Linux it is {cost.linux.restMb} MB at rest and about {cost.linux.workMb} MB
+        after a search.
       </Small>
     </Part>
   );
@@ -369,8 +373,8 @@ function Sharing() {
         <Play film={TWO_COMPUTERS} />
       </div>
       <Small>
-        Played by Claude Opus 5.6. The film types the words, both computers are one Mac, and waiting
-        is cut. The coffee shop is made up.
+        Played by Claude Opus 5.6. The film types the words. Both computers were played on one Mac,
+        sharing through a folder. The coffee shop is made up.
       </Small>
       <Facts
         facts={[
@@ -472,7 +476,7 @@ function Benchmark() {
 const LIMITS = [
   [
     "Find what only a tool printed",
-    `Tool output is left out. Where the answer stood nowhere else, what was said answered ${study.onlyInTools.onlyConversation}% of the questions in our study, and the whole log ${study.onlyInTools.everything}%. An agent can still open the original log.`,
+    `Tool output is left out. Where the answer stood nowhere else, what was said answered ${study.onlyInTools.onlyConversation}% of the questions in our study, and the whole log ${study.onlyInTools.everything}%. An agent that may read files can still look into its own logs.`,
   ],
   [
     "Know that an answer was never given",
@@ -537,10 +541,7 @@ function MemoryPageBody() {
           films={FILMS}
           sizes="(min-width: 1248px) 580px, (min-width: 900px) 46vw, calc(100vw - 32px)"
         />
-        <Small>
-          The second one is played by Claude Opus 5.6. Waiting is cut, and the coffee shop is made
-          up.
-        </Small>
+        <Small>The second one is played by Claude Opus 5.6. The coffee shop is made up.</Small>
       </Section>
       <Part
         id="map"
@@ -562,8 +563,8 @@ function MemoryPageBody() {
           />
         </div>
         <Small>
-          Recordings of a real screen, played by Claude Opus 5.6. A script types and points. They
-          are not cut and not sped up. The coffee shop is made up.
+          Recordings of a real screen, played by Claude Opus 5.6. A script types and points. The
+          coffee shop is made up.
         </Small>
       </Part>
       <Kept />

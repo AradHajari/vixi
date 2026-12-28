@@ -1,5 +1,5 @@
 {
-  "commit": "5131c8e",
+  "commit": "9084ac6",
   "limits": {
     "answerTokens": 1000,
     "readByReranker": 24,
@@ -58,9 +58,15 @@
     "sessionTokens": 640,
     "question": "under half a second on a MacBook Air",
     "diskMb": 30,
-    "restMb": 10,
-    "searchMb": "500 to 800",
-    "peakGb": 1.6
+    "mac": {
+      "restMb": "20 to 40",
+      "workMb": 500,
+      "peakGb": 1.1
+    },
+    "linux": {
+      "restMb": "50 to 120",
+      "workMb": 850
+    }
   },
   "sharing": {
     "github": {
@@ -90,13 +96,14 @@
     ]
   },
   "films": {
-    "tell-one-ask-another": "59cbec2b",
-    "setup": "6ad6fccb",
-    "a-fact-changes": "eb1a2207",
-    "approves-itself": "6dfabb19",
-    "undo": "bb1653ae",
-    "finds": "a0b75e8d",
-    "two-computers": "f672b8f8",
-    "the-window": "1c363ed4"
+    "tell-one-ask-another": "3c726ac8",
+    "setup": "dadae999",
+    "a-fact-changes": "f228e88f",
+    "approves-itself": "eebea66d",
+    "undo": "7d50766c",
+    "finds": "b37be1c1",
+    "two-computers": "fbe8c80e",
+    "the-window": "3a9c1022",
+    "whole-story": "49612ec6"
   }
 }

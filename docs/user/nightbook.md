@@ -24,7 +24,7 @@ answer hold the evidence?
 
 |                                             | In its first 1,000 tokens |              In the whole answer | Tokens of the whole answer |
 | ------------------------------------------- | ------------------------: | -------------------------------: | -------------------------: |
-| **Nightbook**                               |                   **61%** | 61%, or 77% when asked for 4,000 |              966, or 3,256 |
+| **Nightbook**                               |                   **61%** | 61%, or 77% when asked for 4,000 |              966, or 3,255 |
 | Funes, as is and asked for text only        |                  54%, 56% |                     80%, **81%** |               5,336, 5,654 |
 | MemPalace                                   |                       22% |                              34% |                      2,705 |
 | Longhand                                    |                       22% |                              31% |                      3,285 |
@@ -41,16 +41,17 @@ sets, where Nightbook loses, and how everything was measured.
 
 <section class="tool-part tool-cards">
 
-<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/nightbook/posters/tell-one-ask-another-1440.webp?v=59cbec2b" src="https://tavix.dev/nightbook/tell-one-ask-another.mp4?v=59cbec2b" aria-label="Tell Claude Code once, and Codex knows it"><a href="https://tavix.dev/memory">Tell Claude Code once, and Codex knows it</a></video>
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/nightbook/posters/tell-one-ask-another-1440.webp?v=3c726ac8" src="https://tavix.dev/nightbook/tell-one-ask-another.mp4?v=3c726ac8" aria-label="Tell Claude Code once, and Codex knows it"><a href="https://tavix.dev/memory">Tell Claude Code once, and Codex knows it</a></video>
 
-<sub>Played by Claude Opus 5.6 and GPT-6.3. Waiting is cut. [Video](https://github.com/AradHajari/nightbook/blob/main/films/out/tell-one-ask-another.mp4)</sub>
+<sub>Played by Claude Opus 5.6 and GPT-6.3. [Video](https://github.com/AradHajari/nightbook/blob/main/films/out/tell-one-ask-another.mp4)</sub>
 
 Nightbook reads the sessions your agents already keep, and gives every agent a few small tools to search them and to save
 notes. One program, no account, no server, no API key. It runs on your computer, and your computers share it
 end-to-end encrypted.
 
-- **Short answers that quote.** About 1,000 tokens of what was really said, with who said it and when. When nothing fits,
-  it says "Nothing relevant" or warns that the matches are weak. [How it compares](#benchmark).
+- **Short answers that quote.** About 1,000 tokens of what was really said, with who said it and when. Asked about
+  something that never came up, it says "Nothing relevant" or warns that the matches are weak, in 96 of 100 cases.
+  [How it compares](#benchmark).
 - **It keeps what was said, not summaries.** No language model runs when something is stored, so storing is free and
   nothing is made up.
 - **Small.** 10,000 messages take about 30 MB on your disk. Reasoning and tool output stay in your agents' own logs.
@@ -67,7 +68,7 @@ end-to-end encrypted.
 
 ## Quick start
 
-macOS (Apple silicon) and Linux (Ubuntu 24.04, Debian 13, Fedora 40 or newer):
+macOS (Apple silicon, not Intel) and Linux (Ubuntu 24.04, Debian 13, Fedora 40 or newer):
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/AradHajari/nightbook/main/install.sh | sh
@@ -79,8 +80,17 @@ Windows, in PowerShell:
 irm https://raw.githubusercontent.com/AradHajari/nightbook/main/install.ps1 | iex
 ```
 
-This downloads one program, checks it, and runs `nightbook setup`: it asks which of your agents to connect and opens the
-window. Restart those agents, and ask one "what did we work on last week?"
+This downloads one program, checks it, and runs `nightbook setup`: it asks which of your agents to connect and, on macOS and
+Windows, whether you want the small window described below. Then it opens the window. Restart those agents. To update, run
+the same line again.
+
+To see that it works, run `nightbook status`: it says how many conversations were read. Then ask an agent about something you remember from an
+old chat, in a word or two that only that chat had. No old chats yet? Tell one agent "We never release on a Friday. Remember that.", and
+ask another one, in the same folder, whether you can release this Friday.
+
+An agent can install it for you too: the same line, and then `nightbook setup --yes`, which connects every agent it finds
+without asking. An agent you connect can search the whole memory, and its past conversations are read into it. For one that you do not
+connect, the setup asks.
 
 The first minutes, search works by words only. In the background Nightbook downloads two small models (325 MB) and
 reads your sessions, after which it also understands meaning.
@@ -98,13 +108,16 @@ reads your sessions, after which it also understands meaning.
 
 ## Two computers
 
-<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/nightbook/posters/two-computers-1440.webp?v=f672b8f8" src="https://tavix.dev/nightbook/two-computers.mp4?v=f672b8f8" aria-label="A second computer joins with a code and knows the same"><a href="https://tavix.dev/memory">A second computer joins with a code and knows the same</a></video>
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/nightbook/posters/two-computers-1440.webp?v=fbe8c80e" src="https://tavix.dev/nightbook/two-computers.mp4?v=fbe8c80e" aria-label="A second computer joins with a code and knows the same"><a href="https://tavix.dev/memory">A second computer joins with a code and knows the same</a></video>
+
+<sub>Played by Claude Opus 5.6. Both computers were played on one Mac, sharing through a folder.
+[Video](https://github.com/AradHajari/nightbook/blob/main/films/out/two-computers.mp4)</sub>
 
 1. On the first, open **Settings → Computers** and pick a way to share.
-2. Install Nightbook on the second and paste the code the first one shows.
+2. Install Nightbook on the second, choose **I have a code**, and paste the one that the first shows.
 3. Both show the same three numbers. Say so on both.
 
-That is all, and it works in the terminal too: `nightbook share` on the first and `nightbook join <code>` on the second.
+That is all, and it works in the terminal too: `nightbook share` on the first and `nightbook join <code>` on the second. A bucket is added in the window.
 
 | Way                     | Needs                                                    | Good for                                             |
 | ----------------------- | -------------------------------------------------------- | ---------------------------------------------------- |
@@ -117,7 +130,8 @@ While you work, a note is on the other computer within about a minute over GitHu
 ([measured](https://github.com/AradHajari/nightbook/blob/main/bench/sharing/RESULTS.md#between-two-real-computers)).
 
 Turn on several, and each covers for the others. Write down the 24 recovery words once: with them a new computer brings
-everything back after you lose all the others.
+everything back after you lose all the others, from GitHub, a folder or a bucket. Tailscale alone keeps no copy, so there one of your computers
+has to be left.
 
 </section>
 
@@ -134,7 +148,7 @@ everything back after you lose all the others.
 | `show`     | Shows you the window, inside the chat in apps that can, such as T3 Code |
 
 Their descriptions cost a session about 640 tokens. Nothing else is added to your prompts, except notes you approved that
-hold everywhere, at most 300 tokens.
+hold everywhere, up to about 300 tokens.
 
 </section>
 
@@ -144,7 +158,8 @@ hold everywhere, at most 300 tokens.
 
 - **In the chat.** Apps that can show windows in a conversation, such as T3 Code and Vixi, show a card where an agent
   found or saved something: the words, and its stars on the map, each with its name. A new card goes through them once
-  by itself, and its arrows lead to everything else in the project.
+  by itself, and its arrows lead to up to 500 others in the project. In Vixi you approve there too. Other apps cannot tell
+  your click from an agent's, so there you approve in the window, which `nightbook open` opens.
 - **On your screen** (macOS and Windows, off until you turn it on). For a few seconds, a small window in the bottom
   corner of the app your agent works in shows what it saved or found, one note after the other, and what is near it.
   Approve or forget it there, or go back and forth with the arrows. It never takes the focus, and its menu can keep it
@@ -160,23 +175,27 @@ All three are under **Settings**.
 
 ## See it work
 
+**All of it in one film**, in six short chapters, from the installing to the second computer
+
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/nightbook/posters/whole-story-1440.webp?v=49612ec6" src="https://tavix.dev/nightbook/whole-story.mp4?v=49612ec6" aria-label="Nightbook from the first line to two computers"><a href="https://tavix.dev/memory">Nightbook from the first line to two computers</a></video>
+
 **A fact changes, and the old one stays readable**
 
-<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/nightbook/posters/a-fact-changes-1440.webp?v=eb1a2207" src="https://tavix.dev/nightbook/a-fact-changes.mp4?v=eb1a2207" aria-label="Delivery moves from Tuesday to Thursday"><a href="https://tavix.dev/memory">Delivery moves from Tuesday to Thursday</a></video>
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/nightbook/posters/a-fact-changes-1440.webp?v=f228e88f" src="https://tavix.dev/nightbook/a-fact-changes.mp4?v=f228e88f" aria-label="Delivery moves from Tuesday to Thursday"><a href="https://tavix.dev/memory">Delivery moves from Tuesday to Thursday</a></video>
 
 **A new note shows itself for a few seconds, and is approved if you say nothing**
 
-<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/nightbook/posters/approves-itself-1440.webp?v=6dfabb19" src="https://tavix.dev/nightbook/approves-itself.mp4?v=6dfabb19" aria-label="The small window in the corner of the editor"><a href="https://tavix.dev/memory">The small window in the corner of the editor</a></video>
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/nightbook/posters/approves-itself-1440.webp?v=eebea66d" src="https://tavix.dev/nightbook/approves-itself.mp4?v=eebea66d" aria-label="The small window in the corner of the editor"><a href="https://tavix.dev/memory">The small window in the corner of the editor</a></video>
 
 **The window: every note, and the conversation it comes from**
 
-<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/nightbook/posters/the-window-1440.webp?v=1c363ed4" src="https://tavix.dev/nightbook/the-window.mp4?v=1c363ed4" aria-label="The map, a search, and where a note comes from"><a href="https://tavix.dev/memory">The map, a search, and where a note comes from</a></video>
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/nightbook/posters/the-window-1440.webp?v=3a9c1022" src="https://tavix.dev/nightbook/the-window.mp4?v=3a9c1022" aria-label="A new note is approved, a search, and where a note comes from"><a href="https://tavix.dev/memory">A new note is approved, a search, and where a note comes from</a></video>
 
 More: [setup](https://github.com/AradHajari/nightbook/blob/main/films/out/setup.mp4) · [undo what was approved by itself](https://github.com/AradHajari/nightbook/blob/main/films/out/undo.mp4) ·
 [what an agent found](https://github.com/AradHajari/nightbook/blob/main/films/out/finds.mp4)
 
-<sub>Click a film for the video. Played by Claude Opus 5.6 in a made-up shop. Waiting is cut, except in the small window's
-films, which run as fast as they were. [How they are made](https://github.com/AradHajari/nightbook/blob/main/films/README.md)</sub>
+<sub>Click a film for the video. Played by Claude Opus 5.6, and in the long one GPT-6.3 too, in a made-up shop.
+[How they are made](https://github.com/AradHajari/nightbook/blob/main/films/README.md)</sub>
 
 </section>
 
@@ -184,15 +203,19 @@ films, which run as fast as they were. [How they are made](https://github.com/Ar
 
 ## Good to know
 
-- **Forget** hides and can be undone. **Erase** deletes the text on all your computers, and only you can do it.
+- **Forget** hides and can be undone. **Erase** deletes the text on all your computers, and only you can do it. Before it does,
+  you see which notes go along, and which still have some of the same words. A shared place that none of your computers uses any
+  more keeps what lies there, encrypted: delete that by hand.
 - **What only a tool printed is not in it.** In [our study](./nightbook-paper.md#5-is-what-was-said-enough) on 1,143 questions about 59
-  public projects, an index of the conversation answered 37%, and one of the whole log, 16 times as large, 38%. That is too close
-  to call. But where only a tool had printed the answer, it was 15% against 29%. An agent can still open the original log.
+  public projects, an index of the conversation answered 37%, and one of the whole log, 16 times as large, 38%, or 39% when
+  tool output got at most half of the room. The study was too small to say that nothing is lost. Where only a tool had printed
+  the answer, it was 15% against 29%. An agent that may read files can still look into its own logs.
 - **It cannot know what was never said.** A question about a known subject with an answer that was never given can still
   bring back passages. They are quotes, so the agent can see that they do not answer it.
 - **A new session is found by its words at once, and by its meaning within a minute or so.**
-- **It needs less than 10 MB of memory at rest**, and 500 to 800 MB while the search models work and for five minutes after.
-  While they load, it needs up to 1.6 GB for a second. A question takes under half a second on a MacBook Air.
+- **It needs 20 to 40 MB of memory at rest** on a Mac, as Activity Monitor counts it, and 50 to 120 on Linux. While the search models work and for five minutes
+  after, that is about 500 MB on a Mac and 850 on Linux, and 1.1 GB for a moment while they load. A question then typically takes
+  under half a second on a MacBook Air, and the first one a little over a second. [What it costs to run](./nightbook-paper.md#8-what-it-costs-to-run)
 - **A damaged memory file** is repaired with `nightbook repair`, which saves everything that can still be read.
 - **Uninstall** with `nightbook uninstall`. Your memory stays in `~/.nightbook` until you delete that folder.
 - The whole command line: `nightbook --help`.

@@ -10,9 +10,6 @@ sidebar:
 December 2026. The same past sessions and the same questions for every tool. When an agent asks, does the evidence come
 back, and how much does the agent have to read for it?
 
-**PENDING:** [time, memory, disk and network](#time-memory-disk-and-network) are measured last, on a quiet computer.
-Everything else here is final.
-
 **Who made this, and what follows from it.** The Nightbook project made this comparison, and Nightbook is one of the
 tools in it. Four things weigh in Nightbook's favour, so read its numbers with them in mind:
 
@@ -36,7 +33,8 @@ tools in it. Four things weigh in Nightbook's favour, so read its numbers with t
 ![Evidence found for the same tokens, swe-chat-pt](https://raw.githubusercontent.com/AradHajari/nightbook/main/bench/compare/charts/swe-chat-pt.png)
 
 - **Funes finds most in one default call.** On funes-memory it finds 80% and Nightbook 61%. Its answers there are also
-  more than five times as long: 5,336 tokens against 966 (medians). On the other two sets the difference is not clear.
+  more than five times as long: 5,336 tokens against 966 (medians over all 240 questions; the shares are
+  over the 235 whose evidence can be checked). On the other two sets the difference is not clear.
 - **For the same tokens it depends on the size.** In the first 1,000 tokens on funes-memory Nightbook finds 61%, Funes 54%
   and Funes with text only 56%; the last difference is not clear. Nightbook's default answer ends there. In 4,000
   tokens Funes finds 74% to 76%. An agent can ask Nightbook for 4,000 tokens too, and then it finds 77%: no clear
@@ -62,7 +60,12 @@ tools in it. Four things weigh in Nightbook's favour, so read its numbers with t
 - Search and then opening hits up to 4,000 tokens on funes-memory: 7 points behind Funes, 9 behind Funes with text only.
 - Whole default answers on Portuguese and short chats: no clear difference to Funes. Short chats: none to MemPalace,
   Longhand's search and ripgrep either.
-- Time and memory: PENDING.
+- Time for a question: about 120 ms on every set. MemPalace takes 10, agentmemory 5 to 18, ai-memory 21 to 37 and
+  Longhand's search 19 to 27. Funes is faster on short chats, 81, and about the same on the two sets of long sessions.
+- Taking in 2,000 short chats: 31 seconds. agentmemory takes 14 and Funes 20.
+- Memory: 979 MB resident while answering. MemPalace and ai-memory need about 400. By macOS's own count, the footprint,
+  Nightbook has 496 MB after the questions, MemPalace 357 and ai-memory 277. Six minutes later Nightbook has 31 MB, the
+  least of all, but 560 are still resident: more than ai-memory, MemPalace and Longhand.
 - Nightbook does not name the session a passage comes from. Funes, agentmemory, MemPalace, ai-memory and Longhand do.
 
 ## What was asked, and of whom
@@ -91,9 +94,10 @@ to its search, with the question and nothing else. Where a tool offers two searc
 | [Longhand](https://github.com/Wynelson94/longhand)     | 1.3.2   | `longhand ingest`                                           |
 | [ripgrep](https://github.com/BurntSushi/ripgrep)       | 16.0.0  | Nothing to do: it searches the transcripts themselves       |
 
-Nightbook 0.1.0 was measured shortly before its release, at commit `98c78c20332b606789082dc71bb832d463e3845d`. The public
-repository starts later, so that commit is not in it: install the tag `v0.1.0`. The two builds
-just before this one gave the same answers to every question, to the letter.
+Nightbook 0.1.0 was measured shortly before its release, at commit `a19d57bb8d5296344ad3a0559ad3a3a48529a57b`. The public
+repository starts later, so that commit is not in it: install the tag `v0.1.0`. Three earlier builds had answered the same
+questions. The last two of them gave the same answers, letter by letter. In the one before, 10 of the 376 default
+answers were different, because titles of sessions were not yet cut after a whole word, and no result changed.
 
 ripgrep stands for an agent without a memory tool: the question's words, without the common ones, over the raw files.
 "Most words first" puts the messages with the most different words on top, "newest first" the latest. Both stop at 4,000
@@ -102,10 +106,17 @@ tokens. A real agent would search again with better words, so this is a floor an
 ## How it was measured
 
 - **Evidence found.** We strip the answer and the gold messages to letters and digits. The evidence is there if 80 of
-  them in a row from a gold message stand in the answer. Shorter gold messages must be there whole; five with fewer than
-  25 letters and digits are not used. Pieces that also occur in several other messages do not count. This proves that a
-  part of the right message came back. It does not prove that the part holds the answer. A second table asks for 200
-  characters in a row, which is hard on tools that shorten messages.
+  them in a row from a gold message stand in the answer, and span at least five words, so that a long file path does not
+  count. Pieces that also occur in several other messages do not count either. This proves that a part of the right
+  message came back. It does not prove that the part holds the answer. A second table asks for 200 characters in a row,
+  which is hard on tools that shorten messages.
+- **An exception for short messages.** A gold message of 25 to 79 letters and digits has no 80 in a row. Without an
+  exception, 8 questions whose gold messages are all that short could not be scored. So such a message must be in the
+  answer whole, and the program does not count its words. There are 38 of them, and each has five words or more, so
+  counting would change no result. Gold messages with fewer than 25 are not used: too little to prove anything.
+- **Five questions are left out**, all of funes-memory. Their only gold message is a tool call without a word of text, so
+  there is nothing to compare. Nightbook does not keep tool calls, so leaving them out favours it a little: if another
+  tool found all five and Nightbook none, the difference between them would grow by about 2 points.
 - **One call, and opening.** Some tools return whole passages, others return pointers for the agent to open. So there are
   two tables: one default call; and the search followed by the tool's own "open" call for each hit, in the order shown,
   until 4,000 tokens have been read.
@@ -135,54 +146,56 @@ tokens. A real agent would search again with better words, so this is a floor an
 <!-- tables -->
 
 Share of the questions whose evidence came back. With intervals, for whole hits, and for other settings: [TABLES.md](https://github.com/AradHajari/nightbook/blob/main/bench/compare/TABLES.md).
+The shares are over the questions whose evidence can be checked, the median of the tokens is over all that were asked.
+Only on funes-memory do the two differ: 235 and 240.
 
 **funes-memory**
 
-| Tool                      | Default answer | Its tokens, median | Its first 1,000 tokens | Its first 4,000 tokens | With hits opened, first 4,000 | Says that it has nothing, when it has nothing |
-| ------------------------- | -------------- | ------------------ | ---------------------- | ---------------------- | ----------------------------- | --------------------------------------------- |
-| Nightbook                 | 61%            | 966                | 61%                    | 61%                    | 67%                           | 60 of 100, 39 more with a warning             |
-| Funes                     | 80%            | 5,336              | 54%                    | 74%                    | 74%                           | 0 of 100                                      |
-| Funes, text only          | 81%            | 5,654              | 56%                    | 76%                    | 76%                           | 0 of 100                                      |
-| MemPalace                 | 34%            | 2,705              | 22%                    | 34%                    | 34%                           | 0 of 100                                      |
-| agentmemory               | 26%            | 3,777              | 19%                    | 26%                    | 26%                           | 0 of 100                                      |
-| agentmemory, smart search | 12%            | 2,286              | 12%                    | 12%                    | 32%                           | 0 of 100                                      |
-| ai-memory                 | 0%             | 1,952              | 0%                     | 0%                     | 10%                           | 0 of 100                                      |
-| Longhand                  | 24%            | 4,876              | 6%                     | 14%                    | 14%                           | 0 of 100                                      |
-| Longhand, search          | 31%            | 3,285              | 22%                    | 31%                    | 32%                           | 0 of 100                                      |
-| ripgrep, most words first | 17%            | 4,000              | 10%                    | 17%                    | 17%                           | 0 of 100                                      |
-| ripgrep, newest first     | 1%             | 4,000              | 0%                     | 1%                     | 1%                            | 0 of 100                                      |
+| Tool                      | Default answer, of 235 | Its tokens, median of 240 | Its first 1,000 tokens | Its first 4,000 tokens | With hits opened, first 4,000 | Says that it has nothing, when it has nothing |
+| ------------------------- | ---------------------- | ------------------------- | ---------------------- | ---------------------- | ----------------------------- | --------------------------------------------- |
+| Nightbook                 | 61%                    | 966                       | 61%                    | 61%                    | 67%                           | 60 of 100, 39 more with a warning             |
+| Funes                     | 80%                    | 5,336                     | 54%                    | 74%                    | 74%                           | 0 of 100                                      |
+| Funes, text only          | 81%                    | 5,654                     | 56%                    | 76%                    | 76%                           | 0 of 100                                      |
+| MemPalace                 | 34%                    | 2,705                     | 22%                    | 34%                    | 34%                           | 0 of 100                                      |
+| agentmemory               | 26%                    | 3,777                     | 19%                    | 26%                    | 26%                           | 0 of 100                                      |
+| agentmemory, smart search | 12%                    | 2,286                     | 12%                    | 12%                    | 32%                           | 0 of 100                                      |
+| ai-memory                 | 0%                     | 1,952                     | 0%                     | 0%                     | 10%                           | 0 of 100                                      |
+| Longhand                  | 24%                    | 4,876                     | 6%                     | 14%                    | 14%                           | 0 of 100                                      |
+| Longhand, search          | 31%                    | 3,285                     | 22%                    | 31%                    | 32%                           | 0 of 100                                      |
+| ripgrep, most words first | 17%                    | 4,000                     | 10%                    | 17%                    | 17%                           | 0 of 100                                      |
+| ripgrep, newest first     | 1%                     | 4,000                     | 0%                     | 1%                     | 1%                            | 0 of 100                                      |
 
 **sharegpt-en**
 
-| Tool                      | Default answer | Its tokens, median | Its first 1,000 tokens | Its first 4,000 tokens | With hits opened, first 4,000 | Says that it has nothing, when it has nothing |
-| ------------------------- | -------------- | ------------------ | ---------------------- | ---------------------- | ----------------------------- | --------------------------------------------- |
-| Nightbook                 | 97%            | 910                | 97%                    | 97%                    | 100%                          | 70 of 100, 30 more with a warning             |
-| Funes                     | 99%            | 3,256              | 94%                    | 99%                    | 99%                           | 0 of 100                                      |
-| Funes, text only          | 99%            | 3,256              | 94%                    | 99%                    | 99%                           | 0 of 100                                      |
-| MemPalace                 | 97%            | 2,505              | 93%                    | 97%                    | 97%                           | 0 of 100                                      |
-| agentmemory               | 87%            | 3,360              | 82%                    | 87%                    | 87%                           | 0 of 100                                      |
-| agentmemory, smart search | 12%            | 2,234              | 12%                    | 12%                    | 89%                           | 0 of 100                                      |
-| ai-memory                 | 0%             | 1,918              | 0%                     | 0%                     | 94%                           | 0 of 100                                      |
-| Longhand                  | 61%            | 4,100              | 55%                    | 61%                    | 61%                           | 0 of 100                                      |
-| Longhand, search          | 94%            | 2,996              | 90%                    | 94%                    | 96%                           | 0 of 100                                      |
-| ripgrep, most words first | 92%            | 4,000              | 81%                    | 92%                    | 92%                           | 0 of 100                                      |
-| ripgrep, newest first     | 5%             | 4,000              | 2%                     | 5%                     | 5%                            | 0 of 100                                      |
+| Tool                      | Default answer, of 100 | Its tokens, median of 100 | Its first 1,000 tokens | Its first 4,000 tokens | With hits opened, first 4,000 | Says that it has nothing, when it has nothing |
+| ------------------------- | ---------------------- | ------------------------- | ---------------------- | ---------------------- | ----------------------------- | --------------------------------------------- |
+| Nightbook                 | 97%                    | 910                       | 97%                    | 97%                    | 100%                          | 70 of 100, 30 more with a warning             |
+| Funes                     | 99%                    | 3,256                     | 94%                    | 99%                    | 99%                           | 0 of 100                                      |
+| Funes, text only          | 99%                    | 3,256                     | 94%                    | 99%                    | 99%                           | 0 of 100                                      |
+| MemPalace                 | 97%                    | 2,505                     | 93%                    | 97%                    | 97%                           | 0 of 100                                      |
+| agentmemory               | 87%                    | 3,360                     | 82%                    | 87%                    | 87%                           | 0 of 100                                      |
+| agentmemory, smart search | 12%                    | 2,234                     | 12%                    | 12%                    | 89%                           | 0 of 100                                      |
+| ai-memory                 | 0%                     | 1,918                     | 0%                     | 0%                     | 94%                           | 0 of 100                                      |
+| Longhand                  | 61%                    | 4,100                     | 55%                    | 61%                    | 61%                           | 0 of 100                                      |
+| Longhand, search          | 94%                    | 2,996                     | 90%                    | 94%                    | 96%                           | 0 of 100                                      |
+| ripgrep, most words first | 92%                    | 4,000                     | 81%                    | 92%                    | 92%                           | 0 of 100                                      |
+| ripgrep, newest first     | 5%                     | 4,000                     | 2%                     | 5%                     | 5%                            | 0 of 100                                      |
 
 **swe-chat-pt**
 
-| Tool                      | Default answer | Its tokens, median | Its first 1,000 tokens | Its first 4,000 tokens | With hits opened, first 4,000 | Says that it has nothing, when it has nothing |
-| ------------------------- | -------------- | ------------------ | ---------------------- | ---------------------- | ----------------------------- | --------------------------------------------- |
-| Nightbook                 | 83%            | 994                | 83%                    | 83%                    | 94%                           | 46 of 100, 54 more with a warning             |
-| Funes                     | 89%            | 4,386              | 75%                    | 89%                    | 89%                           | 0 of 100                                      |
-| Funes, text only          | 92%            | 4,374              | 81%                    | 92%                    | 92%                           | 0 of 100                                      |
-| MemPalace                 | 58%            | 2,454              | 53%                    | 58%                    | 58%                           | 0 of 100                                      |
-| agentmemory               | 69%            | 3,520              | 56%                    | 69%                    | 69%                           | 0 of 100                                      |
-| agentmemory, smart search | 3%             | 2,149              | 3%                     | 3%                     | 67%                           | 0 of 100                                      |
-| ai-memory                 | 0%             | 2,232              | 0%                     | 0%                     | 19%                           | 0 of 100                                      |
-| Longhand                  | 53%            | 5,116              | 17%                    | 28%                    | 28%                           | 0 of 100                                      |
-| Longhand, search          | 47%            | 2,458              | 36%                    | 47%                    | 50%                           | 0 of 100                                      |
-| ripgrep, most words first | 33%            | 4,000              | 17%                    | 33%                    | 33%                           | 0 of 100                                      |
-| ripgrep, newest first     | 0%             | 4,000              | 0%                     | 0%                     | 0%                            | 0 of 100                                      |
+| Tool                      | Default answer, of 36 | Its tokens, median of 36 | Its first 1,000 tokens | Its first 4,000 tokens | With hits opened, first 4,000 | Says that it has nothing, when it has nothing |
+| ------------------------- | --------------------- | ------------------------ | ---------------------- | ---------------------- | ----------------------------- | --------------------------------------------- |
+| Nightbook                 | 83%                   | 994                      | 83%                    | 83%                    | 94%                           | 46 of 100, 54 more with a warning             |
+| Funes                     | 89%                   | 4,386                    | 75%                    | 89%                    | 89%                           | 0 of 100                                      |
+| Funes, text only          | 92%                   | 4,374                    | 81%                    | 92%                    | 92%                           | 0 of 100                                      |
+| MemPalace                 | 58%                   | 2,454                    | 53%                    | 58%                    | 58%                           | 0 of 100                                      |
+| agentmemory               | 69%                   | 3,520                    | 56%                    | 69%                    | 69%                           | 0 of 100                                      |
+| agentmemory, smart search | 3%                    | 2,149                    | 3%                     | 3%                     | 67%                           | 0 of 100                                      |
+| ai-memory                 | 0%                    | 2,232                    | 0%                     | 0%                     | 19%                           | 0 of 100                                      |
+| Longhand                  | 53%                   | 5,116                    | 17%                    | 28%                    | 28%                           | 0 of 100                                      |
+| Longhand, search          | 47%                   | 2,458                    | 36%                    | 47%                    | 50%                           | 0 of 100                                      |
+| ripgrep, most words first | 33%                   | 4,000                    | 17%                    | 33%                    | 33%                           | 0 of 100                                      |
+| ripgrep, newest first     | 0%                    | 4,000                    | 0%                     | 0%                     | 0%                            | 0 of 100                                      |
 
 <!-- end -->
 
@@ -191,32 +204,66 @@ Share of the questions whose evidence came back. With intervals, for whole hits,
 Measured one tool at a time on one Mac. Questions: 50 of each set, or all 36 of the Portuguese one, after ten to warm
 up, after each of three fresh starts, with no other computer reachable. Taking in: three fresh imports of the 2,000
 chats of sharegpt-en with the models already on the disk. The numbers are medians of the three. Memory is for
-funes-memory and counts every process that the tool started, also six minutes after the last question, because some
-tools give memory back when nobody asks. ripgrep's times include the small Python program that sorts its hits.
-[TABLES.md](https://github.com/AradHajari/nightbook/blob/main/bench/compare/TABLES.md) has each repeat and how busy the Mac was.
+funes-memory and counts every process that the tool started, also six minutes after 20 questions, because some tools give
+memory back when nobody asks. ripgrep's times include the small Python program that sorts its hits.
+[TABLES.md](https://github.com/AradHajari/nightbook/blob/main/bench/compare/TABLES.md) has each repeat and how busy the Mac was. In resident
+memory, what two processes of a tool share counts twice. Disk is without the models.
+
+**Nightbook was measured later than the others.** All tools were measured from 01:00 to 02:29 on 28 December 2026. That
+showed that Nightbook did not give memory back. This was changed, and Nightbook's rows were measured again on the final
+program, from 07:39 to 07:54. The rows of the other tools are from the night. The last two columns are from one more run for
+all tools, side by side, from 07:56 to 08:03. The Mac is an Apple M5 Max with 18 cores and 128 GB.
+
+It was not equally quiet. In the night another project's virtual machine ran the whole time, for every tool alike, and the
+load just before each repeat of the questions was between 2.2 and 7.9. In the morning that machine was off, two services of
+macOS used about one core, and the load was between 2.7 and 4.2. For Nightbook, which we have from both, it made little
+difference to the times. The memory differs because of the change:
+
+| Nightbook                                                     | In the night, before the change | In the morning, final |
+| ------------------------------------------------------------- | ------------------------------- | --------------------- |
+| ms a question, median: funes-memory, sharegpt-en, swe-chat-pt | 122, 118, 121                   | 123, 119, 121         |
+| Seconds to take in sharegpt-en                                | 33                              | 31                    |
+| MB resident while answering                                   | 1,059                           | 979                   |
+| MB resident six minutes later                                 | 1,056                           | 560                   |
+
+**What the memory numbers count.** Resident memory still includes what a program has freed and macOS can take at any time. The
+footprint, which Activity Monitor shows as "Memory", leaves that out, but has what the graphics processor uses: about half
+of what Funes has six minutes later.
 
 Connections were watched during the fresh imports and 20 questions after them, with usage data switched off as described
 above. A proxy wrote down which hosts a tool asked for and refused Hugging Face. Funes keeps to the proxy, so its other
 ways out were closed. For the rest we also looked at the open sockets again and again; a connection past the proxy that
 lasted less than about 50 milliseconds could have been missed.
 
+We saw no tool connect to another computer while it answered. While storing, three asked for one. Funes asks Hugging Face
+about its models although they are there, and works without an answer. Longhand asks pypi.org whether there is a newer version;
+its docs say so, and `LONGHAND_NO_UPDATE_CHECK=1` turns it off. agentmemory's engine, `iii`, connects to api.workers.iii.dev and
+to an address that we could not name, with its usage data switched off. We did not look at what it sends.
+
 <!-- times -->
 
-| Tool                      | funes-memory: ms a question, median / p95 | sharegpt-en: ms a question, median / p95 | swe-chat-pt: ms a question, median / p95 | Seconds to take in sharegpt-en | MB on disk for it | MB of memory while answering | MB six minutes later |
-| ------------------------- | ----------------------------------------- | ---------------------------------------- | ---------------------------------------- | ------------------------------ | ----------------- | ---------------------------- | -------------------- |
-| Nightbook                 | PENDING                                   | PENDING                                  | PENDING                                  | PENDING                        | PENDING           | PENDING                      | PENDING              |
-| Funes                     | PENDING                                   | PENDING                                  | PENDING                                  | PENDING                        | PENDING           | PENDING                      | PENDING              |
-| Funes, text only          | PENDING                                   | PENDING                                  | PENDING                                  | the same store                 | the same store    | PENDING                      | the same program     |
-| MemPalace                 | PENDING                                   | PENDING                                  | PENDING                                  | PENDING                        | PENDING           | PENDING                      | PENDING              |
-| agentmemory               | PENDING                                   | PENDING                                  | PENDING                                  | PENDING                        | PENDING           | PENDING                      | PENDING              |
-| agentmemory, smart search | PENDING                                   | PENDING                                  | PENDING                                  | the same store                 | the same store    | PENDING                      | the same program     |
-| ai-memory                 | PENDING                                   | PENDING                                  | PENDING                                  | PENDING                        | PENDING           | PENDING                      | PENDING              |
-| Longhand                  | PENDING                                   | PENDING                                  | PENDING                                  | PENDING                        | PENDING           | PENDING                      | PENDING              |
-| Longhand, search          | PENDING                                   | PENDING                                  | PENDING                                  | the same store                 | the same store    | PENDING                      | the same program     |
-| ripgrep, most words first | PENDING                                   | PENDING                                  | PENDING                                  | –                              | –                 | –                            | –                    |
-| ripgrep, newest first     | PENDING                                   | PENDING                                  | PENDING                                  | –                              | –                 | –                            | –                    |
+| Tool                      | funes-memory: ms a question, median / p95 | sharegpt-en: ms a question, median / p95 | swe-chat-pt: ms a question, median / p95 | Seconds to take in sharegpt-en | MB on disk for it | MB resident while answering | MB resident six minutes later | MB footprint: after the questions / six minutes later |
+| ------------------------- | ----------------------------------------- | ---------------------------------------- | ---------------------------------------- | ------------------------------ | ----------------- | --------------------------- | ----------------------------- | ----------------------------------------------------- |
+| Nightbook                 | 123 / 143                                 | 119 / 147                                | 121 / 161                                | 31                             | 19                | 979                         | 560                           | 496 / 31                                              |
+| Funes                     | 128 / 142                                 | 81 / 91                                  | 122 / 240                                | 20                             | 331               | 1,307                       | 1,298                         | 2,381 / 1,813                                         |
+| Funes, text only          | 91 / 204                                  | 77 / 88                                  | 92 / 228                                 | the same store                 | the same store    | 1,297                       | the same program              | the same program                                      |
+| MemPalace                 | 10 / 13                                   | 10 / 11                                  | 10 / 11                                  | 104                            | 91                | 422                         | 381                           | 357 / 290                                             |
+| agentmemory               | 16 / 27                                   | 6 / 7                                    | 18 / 28                                  | 14                             | 48                | 1,336                       | 1,028                         | 1,192 / 707                                           |
+| agentmemory, smart search | 14 / 26                                   | 5 / 7                                    | 17 / 24                                  | the same store                 | the same store    | 1,363                       | the same program              | the same program                                      |
+| ai-memory                 | 31 / 52                                   | 21 / 24                                  | 37 / 46                                  | 312                            | 140               | 379                         | 215                           | 277 / 158                                             |
+| Longhand                  | 154 / 244                                 | 112 / 1,083                              | 146 / 249                                | 122                            | 128               | 1,241                       | 408                           | 917 / 347                                             |
+| Longhand, search          | 27 / 127                                  | 19 / 40                                  | 24 / 128                                 | the same store                 | the same store    | 1,619                       | the same program              | the same program                                      |
+| ripgrep, most words first | 481 / 1,486                               | 52 / 67                                  | 1,647 / 2,101                            | –                              | –                 | –                           | –                             | –                                                     |
+| ripgrep, newest first     | 480 / 1,482                               | 50 / 63                                  | 1,629 / 2,095                            | –                              | –                 | –                           | –                             | –                                                     |
 
-Connections to other computers: PENDING
+| Tool        | Set         | While storing                                             | While searching |
+| ----------- | ----------- | --------------------------------------------------------- | --------------- |
+| Nightbook   | sharegpt-en | no                                                        | no              |
+| Funes       | sharegpt-en | yes: huggingface.co (refused by us)                       | no              |
+| MemPalace   | sharegpt-en | no                                                        | no              |
+| agentmemory | sharegpt-en | yes: iii → 172.64.80.1:443, iii → api.workers.iii.dev:443 | no              |
+| ai-memory   | sharegpt-en | no                                                        | no              |
+| Longhand    | sharegpt-en | yes: pypi.org                                             | no              |
 
 <!-- end -->
 
@@ -239,7 +286,11 @@ So the first fault is gone. The second is smaller but not gone: Nightbook estima
 `o200k_base`. 6, 3 and 11 answers are more than 1% over.
 
 Between the two Nightbook also began to show weak matches with a warning where it said "Nothing relevant" before.
-What all this did to the results, second round → 0.1.0:
+
+The measurement of time and memory showed one more fault. Nightbook drops its search models after five minutes without a
+question, but the memory did not go back to macOS: 1,056 MB were resident six minutes after the last question. Now it is 560.
+
+What the changes to the answers did to the results, second round → 0.1.0:
 
 |                                        | funes-memory   | sharegpt-en | swe-chat-pt |
 | -------------------------------------- | -------------- | ----------- | ----------- |

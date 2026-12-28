@@ -20,14 +20,16 @@ conversation is 4% of its bytes. In a preregistered study on 1,143 questions abo
 the conversation alone takes 6% of the space of an index of everything. Whether it is as accurate at the same 1,000 tokens stayed
 open: it was 0.7 points worse (95% interval −3.6 to +2.1), and 1.8 worse (−4.4 to +0.8) than an index of everything that gives tool text at most half of the room,
 and we had asked for at most 3. Questions whose answer is only in tool output are its clear weakness. **(2)** In 676 public questions, small models
-that run on a laptop's CPU gain more from _what they are shown_ than from their size: a passage of an agent's
-answer read together with what the person had asked moves gold evidence into a 500-token budget for 9.9 points more of the
-questions, and a reranker many times larger adds nothing on the same text. **(3)** A gate on the reranker's score stops questions about
-something else (AUC above 0.99) but not questions on a known subject whose answer was never given (0.87 to 0.90). **(4)** An encrypted
+that run on a laptop's CPU gain more from _what they are shown_ than from their size. A small reranker brings gold evidence into a
+500-token budget for 9.9 points more of the questions when it reads an agent's answer together with what the person had asked, for 4.1 points
+when it reads the answer alone, and one many times larger adds nothing on the same text. **(3)** The reranker's score tells questions about
+something else apart (AUC above 0.99), but not questions on a known subject whose answer was never given (0.87 to 0.90). A strict gate hides
+true answers, so the program lets some of both through and marks them as weak. **(4)** An encrypted
 memory can be copied over several untrusted routes at once, such as a git host, a tailnet and a cloud folder, with no server. What decides
 whether it loses anything is one rule: a computer writes and deletes only in its own folder, which always holds its whole memory. Four designs that let
-a computer delete what another one had written lost records, on paper, in a model or in the program. PENDING: what the fifth did in the
-model and in the program. All of it is one MIT-licensed program.
+a computer delete what another one had written lost records, on paper, in a model or in the program. The fifth, with that rule,
+lost nothing in 30,000 random histories of a model and 16,000 of the program. Before that, more than a hundred faults around the rule had
+to be mended in the program, and most of them were found by reviewers and not by random runs. All of it is one MIT-licensed program.
 
 ## 1. Introduction
 
@@ -82,7 +84,7 @@ is a textbook last-writer-wins map; what we add is the membership, erasure and r
  (Claude Code, Codex, …)        (SQLite)  └► vectors ──────┤
                                    ▲                       ▼
  other computers ◄─ sealed ────────┘        fusion ► reranker ► gate ► packing ──► agent
-   over git, tailnet, folder, S3            (at most 1,000 tokens)
+   over git, tailnet, folder, S3            (about 1,000 tokens)
 ```
 
 **Records.** Messages, notes and marks are records with an identity, a time and the computer that wrote them. When two meet, the
@@ -127,9 +129,10 @@ paired bootstrap intervals over questions. Full tables: [RESULTS.md](https://git
 _Read with the question_ means that a passage of the agent's answer is preceded by the first 200 characters of what the person
 had asked. "Yes, but tag it first" says nothing alone. Both models see it; the reader pays no tokens for it.
 
-**The reranker only pays inside a budget, and only with the question.** Against no reranker, it brings a gold message
-into 500 tokens for +0.099 [+0.067, +0.132] of the questions and into 1,000 for +0.036 [+0.013, +0.058]. From 2,000 tokens up
-there is no clear gain. Without the question, the gain at 1,000 is +0.006 [−0.019, +0.030].
+**The reranker pays inside a budget, and most with the question.** Against no reranker, it brings a gold message
+into 500 tokens for +0.099 [+0.067, +0.132] of the questions and into 1,000 for +0.036 [+0.013, +0.058]. When it reads the passage
+alone, these are +0.041 [+0.007, +0.075] and +0.006 [−0.019, +0.030]: at 500 tokens it helps then too, though less than half as much. From
+2,000 tokens up there is no clear gain either way.
 
 **Size matters less than text.** On the same text, bge-reranker-v2-m3 gets as many gold messages into 1,000 tokens as
 hs-rerank-1 (0.849 and 0.837). For embedding, the 8M model equals the 25M one once both read the question
@@ -145,7 +148,7 @@ tokens. Coding answers cluster.
 
 **Outside check.** On LongMemEval-S, an answering session is among the first 5 for 98.9% of 470 questions and among the first 10
 for 99.8%; all of them are among the first 5 for 93.2%. This is session retrieval, not question answering, and must not be put
-beside QA scores.
+beside QA scores. The same questions later helped to choose the bar below, so for that rule they are development data too.
 
 **In the program.** The measurements above are from the lab's Python. The shipped program, on the same questions, with its
 own frame, headers and warnings counted in the budget. It shows what reaches its bar and the best three passages a little below:
@@ -178,8 +181,18 @@ questions of other sets (_foreign_). AUC against questions whose gold is in the 
 
 Three findings. The bar that refuses 5% of found answers moves by about 0.4 as the store grows tenfold and by up to 9 between
 kinds of question, so the _kind_ is the problem and not the size. A fitted combination of all three scores adds nothing. And no
-bar we tried separates near misses well: at the program's bar, 74% of them still get passages. We therefore refuse only what is far below the bar,
-say "weak matches" below a second one, and tell the agent whose words it is reading, so that it can see that they do not answer.
+bar we tried separates near misses well: at a bar of −2, 74% of them still got passages in this experiment.
+
+**What the program does with it.** It shows what reaches −2 and the best three passages between −6 and −2, says "weak matches" when nothing
+reaches 1, and tells the agent whose words it is reading. In a later run of that whole rule, with the bar of −2 alone in brackets:
+
+| The answer is not there                        | shows something                            |
+| ---------------------------------------------- | ------------------------------------------ |
+| near misses of the six sets, answer taken out  | 96% (80%)                                  |
+| near misses of LongMemEval-S, answer taken out | 29% (6%)                                   |
+| 800 questions about something else             | 67% (20%), and 4% without the warning (4%) |
+
+That is the price of losing fewer answers that are there. The reader has to see that these passages do not answer.
 
 ## 5. Is what was said enough?
 
@@ -256,8 +269,9 @@ Tool text in the index pushes the conversation out of the 1,000 tokens, and leav
 answer was in tool text alone, although they were written from what a developer would remember. Eight more had it only in the agent's reasoning. The stress set, whose
 questions were written from tool output on purpose, is reported apart and is not in any average: there the conversation nearly always fails.
 
-The two cheap additions do not repair this. Error lines and one header a turn raise the 15.4% to 16.8% each. In the program an agent can open
-the original log at the place that a passage came from. That was switched off here, so we do not know how much of the gap it closes.
+The two cheap additions do not repair this. Error lines and one header a turn raise the 15.4% to 16.8% each. An agent that may read files
+can still look into its own logs, where the tool output is as long as the agent keeps them. Nightbook opens only what it stored. How much of the gap such a
+second look closes we did not measure.
 
 ## 6. Sharing without a server
 
@@ -268,7 +282,7 @@ Whoever has the 24 recovery words _and_ gets at the files can read them; the wor
 
 **Protocol.** The memory is a set of records whose merge does not depend on order. Each computer keeps, on its own disk, a folder of
 compressed, encrypted and signed files that together hold its whole memory. It mirrors that folder to every route, and it reads the
-folders of the others. It writes and deletes only in its own. No file ever changes, and no name is used twice. [SHARING.md](./nightbook-sharing.md) has
+folders of the others. It writes and deletes only in its own. No file ever changes, and no two files get the same name. [SHARING.md](./nightbook-sharing.md) has
 every rule.
 
 **Why nothing is lost.** A computer deletes a file from its folder on a route only when each record of its database is packed into a file of its
@@ -282,20 +296,25 @@ messages are about 125 MB on a route. Files with the same content have the same 
 
 **What we tried first.** Four earlier designs stored each record once and let any computer clean up. Each looked right on paper.
 
-| Design | Who said that a file could go                                           | How it failed                                                                                                                                             |
-| ------ | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1      | Each computer's signed list of the files that count                     | A restored backup or a late answer made a list that forgot something                                                                                      |
-| 2      | Lists that are united and name what is gone                             | Two computers each declared the other's copy unneeded; a list forgot a file it had failed to read                                                         |
-| 3      | A new file names the older ones it replaces                             | A wrong or hostile name, with the database's own note of what is held where, lost records and brought erased ones back                                    |
-| 4      | Whoever sees a greater version of each of its records in a greater file | No loss in a model: 466,560 states searched completely and 280,000 random histories. As a program it had more than thirty faults, each proved with a test |
-| 5      | Only its writer                                                         | PENDING                                                                                                                                                   |
+| Design | Who said that a file could go                                           | How it failed                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ------ | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1      | Each computer's signed list of the files that count                     | A restored backup or a late answer made a list that forgot something                                                                                                                                                                                                                                                                                                                                                                           |
+| 2      | Lists that are united and name what is gone                             | Two computers each declared the other's copy unneeded; a list forgot a file it had failed to read                                                                                                                                                                                                                                                                                                                                              |
+| 3      | A new file names the older ones it replaces                             | A wrong or hostile name, with the database's own note of what is held where, lost records and brought erased ones back                                                                                                                                                                                                                                                                                                                         |
+| 4      | Whoever sees a greater version of each of its records in a greater file | No loss in a model: 466,560 states searched completely and 280,000 random histories. As a program it had more than thirty faults, each proved with a test                                                                                                                                                                                                                                                                                      |
+| 5      | Only its writer                                                         | No loss in a model: 30,000 random histories, and none in 16,000 of the program. Before those, two reviewers and our own runs found more than a hundred faults, nearly all of them around the rule: who belongs, pairing, old backups, a full disk. At least eight could lose what somebody wrote. For example, a full cloud drive took our deletions and not our files, and twice nobody else had the key of one of two rival lists of members |
 
 The fourth is the instructive one. Its rule was right, and the model that said so was too. But the rule made each computer reason about
 what others hold: what is greater, what was seen when, what is lost, who is a former member, who should go first. The faults sat in those
 questions and not in the rule. The fifth design does not answer them better; it does not ask them. Two language models of other families than
 the one that wrote the code found most of the failures, by writing tests, by exploring a model of the rules, and by reading them as an attacker.
 
-**Checked on a model.** PENDING: the model of the fifth design.
+**Checked on a model.** A model apart from the program has three computers and two routes. They write, erase, stop in the middle, run out of
+disk, get a wrong clock, come from a backup, leave and come back, while routes show old lists, deliver in any order and damage files.
+After every step, whatever was in a folder must still be there in that version or a later one, and at the end all must have the same, with nothing
+erased on any route. 30,000 random histories pass. Each of the 18 rules can be taken out, and then a named case fails; for eight of them, 1,000 random
+histories showed nothing. The model found one fault that no test had: with a wrong clock, a computer's goodbye could look older than its last report.
+It has no keys, one owner and no cloud drive that is full, so it says nothing about those. [Details](https://github.com/AradHajari/nightbook/blob/main/bench/sharing/MODEL.md).
 
 **Members.** The owner's computer signs the list of members, and so does a key made from the recovery words. A new computer is added by comparing
 three numbers on two screens; the code that starts it is not a secret. Removing one changes the key. When the owner is lost, any
@@ -306,11 +325,43 @@ says what happened. So stolen words cannot write in silence.
 other without any rule for it. A computer that is only on the tailnet and one that only sees a cloud folder still hear from each other,
 through a third that has both.
 
-**Random faults.** PENDING: what the random runs do now, how many, and what they check.
+**Random faults.** The program runs random histories too, with its real database, files and encryption: three computers in seven arrangements of plain
+places and imitated cloud folders, and up to 59 steps of the kinds above, also with removals, takeovers and two owners at once. It checks the same as
+the model, and that a new computer gets everything by a code or with the words. The final program passed 14,000 histories, 2,000 in each arrangement,
+and 2,000 more that begin with two takeovers apart from each other. Another 2,000 passed that look only at the lists of members.
 
-**Chosen faults.** PENDING: one test each.
+Such a run finds only what its steps can reach. 3,000 histories of the program and 30,000 of the model had passed when a reviewer found nine more
+faults, because no history had these steps. With those steps about 940 more had passed when the reviewer found another five, and later reviews found
+more again, many of them about a computer of which only a part comes back from a backup. Each time we added steps that had been missing, and the runs
+then found at least seven faults that nobody had seen. One was that a computer that was the only link between two owners told neither of the other.
+Another one we first took for a mistake of the test. The last one needed two takeovers, a place that one computer had left, and an erasure after that:
+the erased text stayed in an encrypted file that nobody cleared. The file showed in one of about 3,500 histories, and 1,000 did not find the fault
+again when it was put back. It also went the other way: three times before the last run, a history failed because the test was wrong, and not the
+program.
 
-**Cost.** PENDING: measured with the final protocol, three computers. [Details](https://github.com/AradHajari/nightbook/blob/main/bench/sharing/RESULTS.md), with what was not measured.
+So we put 48 known faults back, one at a time, and ran 1,000 histories on each. The runs found 21 of them, 17 within 20 histories. Most of the others
+lose nothing: with them, the program says something wrong or leaves something behind.
+[Which ones](https://github.com/AradHajari/nightbook/blob/main/bench/sharing/RESULTS.md#random-histories-and-which-known-faults-they-find).
+
+Three repairs in a row each brought a new fault, all of them around takeovers. Two of the three came from one fact that was kept in three places, one
+of them only until the next restart: which other lists of members exist. Now it is kept once, and every decision is worked out from it. The review
+after that found no fault of this kind, but four other rare ones. Put back, five of the nine faults around two takeovers are found by the runs, and
+two of these five only by the runs that look at nothing but the lists.
+
+**Chosen faults.** More than 200 named tests cover sharing, most of them one fault each. A round and a removal are stopped after every single write.
+Routes lose, damage, withhold or bring back files; disks and cloud drives are full; a computer comes from a backup of its folder, its database or
+both, or is copied; a stranger takes over with the words. Each of the 48 known faults is found by a named test, and 27 of them by nothing else. Not
+every fault that was found has a test. Two show only on a real cloud drive: the question whether a file has arrived followed a link, and no answer of
+the system counted as "waits". The third was a wrong time beside a route in the window. And a few rare ones are known and were left as they are. With
+four computers and two takeovers apart from each other, one computer can go on saying that there are two owners. If the last message of a pairing is
+lost, a computer can be in the list twice. And if sharing stopped on a computer, a note is erased there after that, and its database is damaged later,
+the note can come back there.
+
+**Cost.** 5,000 messages, 2.9 MB of text, are 1.28 MB for each computer. Over a private GitHub repository, a round takes 0.44 s with nothing new,
+2.0 s to send a note and 3.0 s to get one; a new computer has everything 25 s after the numbers were compared, and the 24 words bring it back in 31 s. In
+a folder on the same disk these are under 0.01, 0.02, 0.02, 4.3 and 1.1 s. All of this ran on one Mac, as medians of 15 rounds or as single runs.
+Between two real computers a new note took 26 s over GitHub and 19 s over Tailscale (medians), nearly all of it waiting for the next look. How long a
+real cloud drive takes was not measured. [Details](https://github.com/AradHajari/nightbook/blob/main/bench/sharing/RESULTS.md).
 
 ## 7. Beside other tools
 
@@ -324,7 +375,7 @@ Share of questions with evidence in the first 1,000 tokens of the answer and, af
 |                                       | funes-memory, 235 questions | sharegpt-en, 100 | swe-chat-pt, 36 |
 | ------------------------------------- | --------------------------- | ---------------- | --------------- |
 | Nightbook                             | 61 / 61%, 966 tokens        | 97 / 97%, 910    | 83 / 83%, 994   |
-| Nightbook, asked for 4,000 tokens     | – / 77%, 3,256              | – / 97%, 985     | – / 89%, 2,784  |
+| Nightbook, asked for 4,000 tokens     | – / 77%, 3,255              | – / 97%, 985     | – / 89%, 2,782  |
 | Funes                                 | 54 / 80%, 5,336             | 94 / 99%, 3,256  | 75 / 89%, 4,386 |
 | Funes, text only                      | 56 / 81%, 5,654             | 94 / 99%, 3,256  | 81 / 92%, 4,374 |
 | MemPalace                             | 22 / 34%, 2,705             | 93 / 97%, 2,505  | 53 / 58%, 2,454 |
@@ -349,25 +400,30 @@ MemPalace 9,138, ai-memory 29,439. Agents that load definitions only when needed
 
 ## 8. What it costs to run
 
-Conversations of LongMemEval-S, written as session files of Claude Code, on a MacBook Air (M3, 16 GB) that did nothing else:
+Conversations of LongMemEval-S, written as session files of Claude Code, on a MacBook Air (M3, 16 GB) with nothing heavy beside it:
 
 | Messages                                            | 1,006      | 10,002     | 30,013     |
 | --------------------------------------------------- | ---------- | ---------- | ---------- |
 | Their text, MB                                      | 1.0        | 9.9        | 30         |
 | Our database with both indexes, MB                  | 3.5        | 32         | 97         |
-| All found by their words after                      | 0.8 s      | 1.7 s      | 6.8 s      |
-| All found by their meaning after                    | 21 s       | 4.6 min    | 15 min     |
-| A question, median                                  | 401 ms     | 442 ms     | 416 ms     |
-| 19 of 20 questions within                           | 526 ms     | 615 ms     | 583 ms     |
-| The first question, which loads the models          | 1.3 s      | 1.1 s      | 1.3 s      |
-| Memory at rest                                      | 4 MB       | 5 MB       | 7 MB       |
-| Memory after 60 questions, until five minutes later | 520 MB     | 650 MB     | 810 MB     |
-| Of one processor core, just after use and at rest   | 0.2%, 0.1% | 0.6%, 0.1% | 1.5%, 0.3% |
+| All found by their words after                      | 0.3 s      | 1.7 s      | 6.9 s      |
+| All found by their meaning after                    | 19 s       | 3.0 min    | 9.6 min    |
+| A question, median                                  | 385 ms     | 387 ms     | 431 ms     |
+| 19 of 20 questions within                           | 495 ms     | 541 ms     | 672 ms     |
+| The first question, which loads the models          | 1.2 s      | 1.0 s      | 1.1 s      |
+| Memory before the first question                    | 3 MB       | 4 MB       | 5 MB       |
+| At most, while the models load                      | 1.0 GB     | 1.0 GB     | 1.0 GB     |
+| Memory after 60 questions, until five minutes later | 439 MB     | 477 MB     | 531 MB     |
+| Memory six minutes after a question                 | 18 MB      | 37 MB      | 38 MB      |
+| Of one processor core, just after use and at rest   | 0.3%, 0.1% | 0.8%, 0.1% | 1.3%, 0.2% |
 
 Nearly all of a question's time is the cross-encoder, which reads 24 passages whatever the size of the store. So it hardly grows, and a
 faster processor helps directly. Reading for meaning runs once for each new message, on up to four cores, and lets questions go first.
-The memory after questions does not follow the store: freed memory goes back to the system late, and a second run with 30,013 messages ended at
-580 MB. Storing costs no tokens. A session pays about 640 for the tools' descriptions and up to the budget for each question.
+Memory is what macOS calls the footprint, the number in Activity Monitor. Resident memory is higher, because macOS leaves freed blocks with a program
+until it needs them: [the comparison](./nightbook-comparison.md#time-memory-disk-and-network) has both, for every tool. Most of the memory after
+questions is the two models. They leave after five minutes without a question. On Linux, in a container on the
+same computer, questions took about as long. There it held 850 to 870 MB after them, and 50 to 120 MB six minutes later. Storing costs no tokens. A session
+pays about 640 for the tools' descriptions and up to the budget for each question. [The numbers as they came](https://github.com/AradHajari/nightbook/blob/main/bench/cost/results.txt).
 
 ## 9. What this does not show
 
@@ -391,13 +447,13 @@ and the code.
 
 ## 11. Run it again
 
-| Section | What                                     | Where to begin                                                                                                                                                                                                                                                          |
-| ------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 4       | The search, in Python and in the program | [bench/retrieval/RESULTS.md](https://github.com/AradHajari/nightbook/blob/main/bench/retrieval/RESULTS.md); `cargo run --release --example recall_eval`, then `program.py`                                                                                              |
-| 5       | The study                                | [PREREGISTRATION.md](https://github.com/AradHajari/nightbook/blob/main/bench/study/PREREGISTRATION.md) and [SETTINGS.md](https://github.com/AradHajari/nightbook/blob/main/bench/study/SETTINGS.md); `analyse.py` makes every number from the grades in this repository |
-| 6       | Sharing, as a model and in the program   | `python3 bench/sharing/model.py`; `CASES=2000 cargo test --release share`                                                                                                                                                                                               |
-| 7       | The comparison                           | [bench/compare/README.md](./nightbook-comparison.md); `run.py report` makes the tables from the answers in this repository                                                                                                                                              |
-| 8       | The costs                                | `python3 bench/cost/cost.py` with the program and LongMemEval-S; it says what it needs                                                                                                                                                                                  |
+| Section | What                                     | Where to begin                                                                                                                                                                                                                                                                              |
+| ------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 4       | The search, in Python and in the program | [bench/retrieval/RESULTS.md](https://github.com/AradHajari/nightbook/blob/main/bench/retrieval/RESULTS.md); `cargo run --release --example recall_eval`, then `program.py`                                                                                                                  |
+| 5       | The study                                | [PREREGISTRATION.md](https://github.com/AradHajari/nightbook/blob/main/bench/study/PREREGISTRATION.md) and [SETTINGS.md](https://github.com/AradHajari/nightbook/blob/main/bench/study/SETTINGS.md); `analyse.py`, which needs NumPy, makes every number from the grades in this repository |
+| 6       | Sharing, as a model and in the program   | `python3 bench/sharing/model.py`; `CASES=2000 cargo test --release share`                                                                                                                                                                                                                   |
+| 7       | The comparison                           | [bench/compare/README.md](./nightbook-comparison.md); `run.py report` makes the tables from the answers in this repository                                                                                                                                                                  |
+| 8       | The costs                                | `python3 bench/cost/cost.py` with the program and LongMemEval-S; it says what it needs                                                                                                                                                                                                      |
 
 This repository was private until its first release and begins with one commit. So where a file of the study or of a benchmark names an older
 commit, it cannot be looked up, and the dates in the preregistration are our word. The program as the study ran it is kept as the tag `study`.

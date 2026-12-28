@@ -17,6 +17,11 @@
   margin-bottom: 12px;
   text-align: start;
 }
+/* Whole on every screen: a line that scrolls sideways looks cut off. */
+:is(.nb-install, #install) pre {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
 /* The Copy button gets a row of its own where the line would run under it. */
 @media (max-width: 899px) {
   :is(.nb-install, #install) pre {

@@ -25,6 +25,7 @@ const TOOLS = [
     videos: {
       "films/out/tell-one-ask-another.gif": ["tell-one-ask-another", 1440, 900],
       "films/out/two-computers.gif": ["two-computers", 1440, 900],
+      "films/out/whole-story.jpg": ["whole-story", 1440, 900],
       "films/out/a-fact-changes.gif": ["a-fact-changes", 1440, 900],
       "films/out/approves-itself.gif": ["approves-itself", 1440, 900],
       "films/out/the-window.gif": ["the-window", 1440, 900],
