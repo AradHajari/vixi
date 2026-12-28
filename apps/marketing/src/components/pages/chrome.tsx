@@ -157,7 +157,7 @@ const demos: Film[] = [
 
 const live: Film = {
   file: "live",
-  version: "1.5.0",
+  version: "1.5.1",
   width: 1920,
   height: 1080,
   label: "The live preview in T3 Code, with work done by Claude Sonnet 5.6",
@@ -173,7 +173,7 @@ const live: Film = {
 
 const setup: Film = {
   file: "setup",
-  version: "1.5.0",
+  version: "1.5.1",
   width: 1920,
   height: 1080,
   label: "Setting up Vixi for Chrome in T3 Code",
@@ -808,7 +808,7 @@ function Tests() {
     <Part id="tests" title="How we know it works">
       <Text className="mt-8">
         <p>
-          541 unit tests cover the logic. 61 end-to-end tests run the built extension in a real
+          570 unit tests cover the logic. 71 end-to-end tests run the built extension in a real
           Chromium, paired with the real server, on every push. They check what only a browser can
           show:
         </p>
