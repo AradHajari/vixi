@@ -1,11 +1,12 @@
 // Copies the docs of Vixi's separate open-source tools into docs/user, so tavix.dev/docs has them too.
 // The tools' own repositories stay the source: change a page there, then run this again.
-// Give the names of repositories to copy only those, e.g. `vixi-chrome`.
+// Give the names of repositories to copy only those, e.g. `vixi-chrome`, or `nightbook=/its/checkout` to copy from there.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeCrypto from "node:crypto";
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 
+import { COMPLETE } from "../../marketing/src/lib/nightbook-complete.ts";
 import { posterFile } from "../../marketing/src/lib/posters.ts";
 
 import { toolGuide } from "./tool-guide.mjs";
@@ -16,6 +17,28 @@ const OWNER = "https://github.com/AradHajari";
 const RAW = "https://raw.githubusercontent.com/AradHajari";
 
 const TOOLS = [
+  {
+    repo: "nightbook",
+    name: "Nightbook",
+    page: "https://tavix.dev/memory",
+    install: "#quick-start",
+    videos: {
+      "films/out/tell-one-ask-another.gif": ["tell-one-ask-another", 1440, 900],
+      "films/out/two-computers.gif": ["two-computers", 1440, 900],
+      "films/out/whole-story.jpg": ["whole-story", 1440, 900],
+      "films/out/a-fact-changes.gif": ["a-fact-changes", 1440, 900],
+      "films/out/approves-itself.gif": ["approves-itself", 1440, 900],
+      "films/out/the-window.gif": ["the-window", 1440, 900],
+    },
+    pages: {
+      "README.md": ["nightbook", "Guide"],
+      "docs/DESIGN.md": ["nightbook-design", "How it works"],
+      "docs/SHARING.md": ["nightbook-sharing", "Sharing"],
+      "SECURITY.md": ["nightbook-security", "Security"],
+      "bench/compare/README.md": ["nightbook-comparison", "Benchmarks"],
+      "docs/PAPER.md": ["nightbook-paper", "Paper"],
+    },
+  },
   {
     repo: "vixi-chrome",
     name: "Vixi for Chrome",
@@ -102,21 +125,33 @@ function withVideos(text, { repo, page, videos }) {
     .replace(
       /at \d+× speed \((\d+ seconds) in real time\)\. \[Watch it at normal speed\]\([^)]*\)/g,
       "$1 long",
-    );
+    )
+    .replace(/_\*\*\d+× speed\*\*, ([^[]+) \[Full video[^\]]*\]\([^)]*\)\._/g, "_Real time. $1_")
+    .replace(/_\*\*\d+× speed\.\*\* \[Full video[^\]]*\]\([^)]*\)\._/g, "_Real time._");
 }
 
-const only = process.argv.slice(2);
-for (const tool of TOOLS.filter(({ repo }) => only.length === 0 || only.includes(repo))) {
+const asked = new Map(process.argv.slice(2).map((arg) => arg.split("=")));
+for (const tool of TOOLS.filter(({ repo }) => asked.size === 0 || asked.has(repo))) {
+  const checkout = asked.get(tool.repo);
   // By commit, because GitHub serves files of a branch from a cache that can be minutes old.
-  const [commit] = NodeChildProcess.execFileSync(
-    "git",
-    ["ls-remote", "--exit-code", `${OWNER}/${tool.repo}`, "refs/heads/main"],
-    { encoding: "utf8" },
-  ).split("\t");
-  for (const [file, [slug, label]] of Object.entries(tool.pages)) {
+  const [commit] = checkout
+    ? []
+    : NodeChildProcess.execFileSync(
+        "git",
+        ["ls-remote", "--exit-code", `${OWNER}/${tool.repo}`, "refs/heads/main"],
+        { encoding: "utf8" },
+      ).split("\t");
+  const read = async (file) => {
+    if (checkout) return NodeFS.readFileSync(NodePath.join(checkout, file), "utf8");
     const response = await fetch(`${RAW}/${tool.repo}/${commit}/${file}`);
     if (!response.ok) throw new Error(`${tool.repo}/${file}: HTTP ${response.status}`);
-    const source = await response.text();
+    return response.text();
+  };
+  for (const [file, [slug, label]] of Object.entries(tool.pages)) {
+    const source = await read(file);
+    const gaps = source.split("PENDING").length - 1;
+    if (gaps && COMPLETE && tool.repo === "nightbook")
+      throw new Error(`${tool.repo}/${file} still has ${gaps} × PENDING, and COMPLETE is on`);
     const [, title, body] = /^# (.+)\n([\s\S]*)$/.exec(source) ?? [];
     if (!title) throw new Error(`${tool.repo}/${file} does not start with a heading`);
     const text = withVideos(body, tool).replace(
@@ -124,9 +159,10 @@ for (const tool of TOOLS.filter(({ repo }) => only.length === 0 || only.includes
       (_, target) => `](${rewrite(target, file, tool)})`,
     );
     // "Security" alone does not say whose, in a search result or a browser tab.
-    const heading = title.includes("Vixi")
-      ? title
-      : `${tool.name} ${title.replace(/^The /, "").toLowerCase()}`;
+    const bare = title.replace(/^The /, "");
+    const isWhole =
+      /Vixi|Nightbook/.test(title) || file.endsWith("PAPER.md") || bare.split(" ").length > 2;
+    const heading = isWhole ? title : `${tool.name} ${bare.toLowerCase()}`;
     const repository = `${OWNER}/${tool.repo}`;
     const isGuide = file === "README.md";
     const front = `---\nsidebar:\n  label: ${label}\n${isGuide ? "mode: wide\n" : ""}---\n\n# ${heading}\n\n`;
@@ -136,6 +172,8 @@ for (const tool of TOOLS.filter(({ repo }) => only.length === 0 || only.includes
         ? front + toolGuide(text, { ...tool, repository })
         : `${front}> From the [${tool.repo} repository](${repository}/blob/main/${file}).\n${text}`,
     );
-    console.log(`${tool.repo}/${file} -> docs/user/${slug}.md`);
+    console.log(
+      `${tool.repo}/${file} -> docs/user/${slug}.md${gaps ? `, with ${gaps} × PENDING` : ""}`,
+    );
   }
 }

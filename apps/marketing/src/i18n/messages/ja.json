@@ -79,7 +79,7 @@
       "shared": "全エージェントで共有",
       "inApp": "アプリの機能",
       "memory": {
-        "label": "Vixi Memory",
+        "label": "Nightbook",
         "line": "1つのエージェントに伝えれば、全員が覚えます。"
       },
       "chrome": {
@@ -200,7 +200,7 @@
       },
       "memory": {
         "label": "記憶",
-        "line": "覚えるしくみと、編集のしかた。"
+        "line": "答えを見つけるしくみと、共有のしかた。"
       },
       "github": {
         "label": "GitHub",

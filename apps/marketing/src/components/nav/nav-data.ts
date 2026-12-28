@@ -176,7 +176,7 @@ export function buildNav(root: Translator): NavItem[] {
         {
           title: t("features.shared"),
           links: [
-            link("features.memory", "/docs/vixi-memory", "memory"),
+            link("features.memory", "/docs/nightbook", "memory"),
             link("features.chrome", "/docs/vixi-chrome", "browser"),
             link("features.computer", "/docs/vixi-computer", "computer"),
           ],

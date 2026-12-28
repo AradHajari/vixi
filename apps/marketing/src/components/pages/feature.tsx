@@ -6,7 +6,7 @@ import { useT } from "../../ui/i18n/provider";
 import { PillLink, Reveal, Section, SectionHeading, type SectionTone } from "../marketing";
 import { GetVixi, InfoCard, LinkCard, PageHero, StepList } from "./parts";
 
-/** Shared by the three open-source tools' pages: Vixi Memory, Vixi for Chrome and Vixi Computer Use. */
+/** Shared by the three open-source tools' pages: Nightbook, Vixi for Chrome and Vixi Computer Use. */
 
 export type Pair = readonly [title: string, body: string];
 
@@ -150,7 +150,7 @@ export function HairlineList({ rows }: { rows: ReadonlyArray<readonly [string, s
   );
 }
 
-function CodeBlock({ code }: { code: string }) {
+export function CodeBlock({ code }: { code: string }) {
   const t = useT("common");
   return (
     <div className="relative mt-4 overflow-hidden rounded-[20px] bg-[#0B0B10] text-[#E6E6EB] ring-1 ring-white/10">
@@ -177,7 +177,8 @@ function CodeBlock({ code }: { code: string }) {
 export interface InstallStep {
   id: string;
   text: ReactNode;
-  code?: string;
+  /** Several are ways to do the same, each with its own copy button. */
+  code?: string | readonly string[];
 }
 
 export function InstallSteps({ steps }: { steps: readonly InstallStep[] }) {
@@ -193,7 +194,9 @@ export function InstallSteps({ steps }: { steps: readonly InstallStep[] }) {
           </span>
           <div className="feature-note min-w-0 pt-1">
             <p className="text-[17px] leading-relaxed text-ink">{step.text}</p>
-            {step.code && <CodeBlock code={step.code} />}
+            {[step.code ?? []].flat().map((code) => (
+              <CodeBlock key={code} code={code} />
+            ))}
           </div>
         </li>
       ))}
