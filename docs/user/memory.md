@@ -22,6 +22,8 @@ irm https://raw.githubusercontent.com/AradHajari/nightbook/main/install.ps1 | ie
 
 It asks which of your agents to connect. Restart those agents afterwards, then click **Try again** in Vixi.
 
+If you used Vixi's old memory, **Memory** then offers to bring its notes over, and you approve the right ones there. The old notes in `~/.vixi-memory` are never deleted.
+
 ## What your agents get
 
 Connected agents can search your past sessions and notes, open the conversation around a result, save a note, and hide something you want gone. An agent looks things up when it needs them. Nothing is added to your prompts, except notes you approved that hold everywhere.

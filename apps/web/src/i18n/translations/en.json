@@ -16738,7 +16738,15 @@
   "74b25466b36fc47f": "Nightbook is stopped.",
   "f0a0e84b2aa03ece": "The window stopped.",
   "7a4e5e17bc86fd03": "Start",
-  "d1348d6186b9f2ed": "Nightbook gives all your agents one memory, and it is not installed on this computer yet.",
+  "73f23c160081ea7b": [
+    "Nightbook gives all your agents one memory. To install it, run this in a terminal on",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ":"
+  ],
   "9049f59d2e9399ce": [
     "Your notes from Vixi's old memory are still in ",
     {

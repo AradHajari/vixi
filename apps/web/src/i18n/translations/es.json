@@ -16924,7 +16924,14 @@
   "74b25466b36fc47f": "Nightbook está detenido.",
   "f0a0e84b2aa03ece": "La ventana se detuvo.",
   "7a4e5e17bc86fd03": "Iniciar",
-  "d1348d6186b9f2ed": "Nightbook da a todos tus agentes una misma memoria, y todavía no está instalado en este ordenador.",
+  "73f23c160081ea7b": [
+    "Nightbook da a todos tus agentes una misma memoria. Para instalarlo, ejecuta esto en un terminal en ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ":"
+  ],
   "9049f59d2e9399ce": [
     "Tus notas de la antigua memoria de Vixi siguen en ",
     {

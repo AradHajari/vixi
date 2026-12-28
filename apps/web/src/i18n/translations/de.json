@@ -17010,7 +17010,14 @@
   "74b25466b36fc47f": "Nightbook ist gestoppt.",
   "f0a0e84b2aa03ece": "Das Fenster wurde beendet.",
   "7a4e5e17bc86fd03": "Starten",
-  "d1348d6186b9f2ed": "Nightbook gibt allen deinen Agenten ein gemeinsames Gedächtnis. Auf diesem Computer ist es noch nicht installiert.",
+  "73f23c160081ea7b": [
+    "Nightbook gibt allen deinen Agenten ein gemeinsames Gedächtnis. Führe dies zum Installieren in einem Terminal auf ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " aus:"
+  ],
   "9049f59d2e9399ce": [
     "Deine Notizen aus dem alten Gedächtnis von Vixi liegen noch in ",
     {

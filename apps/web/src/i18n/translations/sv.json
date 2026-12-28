@@ -16849,7 +16849,14 @@
   "74b25466b36fc47f": "Nightbook är stoppat.",
   "f0a0e84b2aa03ece": "Fönstret stoppades.",
   "7a4e5e17bc86fd03": "Starta",
-  "d1348d6186b9f2ed": "Nightbook ger alla dina agenter ett gemensamt minne, och det är inte installerat på den här datorn än.",
+  "73f23c160081ea7b": [
+    "Nightbook ger alla dina agenter ett gemensamt minne. Installera det genom att köra detta i en terminal på ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ":"
+  ],
   "9049f59d2e9399ce": [
     "Dina anteckningar från Vixis gamla minne finns kvar i ",
     {

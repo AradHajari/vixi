@@ -1,7 +1,7 @@
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
 import { isNightbookError, type EnvironmentId } from "@t3tools/contracts";
 import * as Schema from "effect/Schema";
-import { T, useGT } from "gt-react";
+import { T, useGT, Var } from "gt-react";
 import { useState, type ReactNode } from "react";
 
 import { useLocalStorage } from "../../hooks/useLocalStorage";
@@ -57,6 +57,7 @@ export function MemoryPage() {
           <Nightbook
             key={shown.environmentId}
             environmentId={shown.environmentId}
+            computer={shown.label}
             windows={shown.serverConfig?.environment.platform.os === "windows"}
           />
         ) : (
@@ -71,9 +72,11 @@ export function MemoryPage() {
 
 function Nightbook({
   environmentId,
+  computer,
   windows,
 }: {
   readonly environmentId: EnvironmentId;
+  readonly computer: string;
   readonly windows: boolean;
 }) {
   const [ended, setEnded] = useState<"stopped" | "broken" | null>(null);
@@ -127,7 +130,8 @@ function Nightbook({
   return (
     <Notice>
       <T>
-        Nightbook gives all your agents one memory, and it is not installed on this computer yet.
+        Nightbook gives all your agents one memory. To install it, run this in a terminal on{" "}
+        <Var>{computer}</Var>:
       </T>
       <CommandBlock
         // People should see all of what they are about to run.
