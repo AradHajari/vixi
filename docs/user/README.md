@@ -66,6 +66,7 @@ Vixi is an open-source control plane for coding agents. It gives the coding agen
 
 - [Guide](./vixi-chrome.md) — Agents working in your own signed-in Chrome: install, pairing, tools, settings, and fixes.
 - [How it works](./vixi-chrome-architecture.md) — Sharing one browser between you and your agents, hidden tabs, batches, and reading pages.
+- [Live preview](./vixi-chrome-live-preview.md) — The agent's tab in the chat: when it shows, what it never shows, and how it works.
 - [Security](./vixi-chrome-security.md) — What is protected, how, and what is not.
 - [Benchmarks](./vixi-chrome-comparison.md) — Tokens and speed next to other browser MCP servers.
 - [Protocol](./vixi-chrome-protocol.md) — The messages between the server and the extension.
