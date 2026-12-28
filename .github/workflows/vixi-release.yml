@@ -101,7 +101,7 @@ jobs:
           mkdir -p release-assets
           tar -czf release-assets/vixi-marketing-dist.tar.gz -C apps/marketing/dist .
           tar -czf release-assets/vixi-web-dist.tar.gz -C apps/web/dist .
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: static-bundles
           path: release-assets/*.tar.gz
@@ -154,7 +154,7 @@ jobs:
           APP_VERSION: ${{ needs.meta.outputs.version }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: node scripts/build-desktop-artifact.ts --platform "${{ matrix.platform }}" --target "${{ matrix.target }}" --arch "${{ matrix.arch }}" --build-version "${{ needs.meta.outputs.version }}" --skip-build --verbose
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: desktop-${{ matrix.platform }}-${{ matrix.arch }}
           path: |
@@ -242,7 +242,7 @@ jobs:
             T3CODE_HOME="$RUNNER_TEMP/vixi-home" T3CODE_INSTALL_BIN_DIR="$RUNNER_TEMP/vixi-bin" \
             sh scripts/install.sh
           "$RUNNER_TEMP/vixi-bin/vixi" --version
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: cli-${{ matrix.key }}
           path: release-cli/*
@@ -312,7 +312,7 @@ jobs:
             -PnitroVersionName=${{ needs.meta.outputs.version }}
           mkdir -p "$GITHUB_WORKSPACE/android-out"
           cp app/build/outputs/apk/release/*.apk "$GITHUB_WORKSPACE/android-out/Vixi-android.apk"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: android-apk
           path: android-out/Vixi-android.apk
