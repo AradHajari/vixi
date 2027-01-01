@@ -14,6 +14,6 @@ for (const entry of NodeFS.readdirSync(dist, { recursive: true, withFileTypes: t
   // The docs have folders with such names too: a redirect from `page.md` is `page.md/index.html`.
   if (!entry.isFile() || !TEXT.test(entry.name)) continue;
   const file = NodePath.join(entry.parentPath, entry.name);
-  const text = NodeFS.readFileSync(file);
-  if (text.length > 1000) NodeFS.writeFileSync(`${file}.gz`, NodeZlib.gzipSync(text, { level: 9 }));
+  // Small files too: an upload keeps what is on the server, and nginx would send the `.gz` of a page that is now a forward.
+  NodeFS.writeFileSync(`${file}.gz`, NodeZlib.gzipSync(NodeFS.readFileSync(file), { level: 9 }));
 }
