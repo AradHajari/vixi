@@ -43,8 +43,8 @@ Include the steps to reproduce it, your system and `vixi-memory --version`. You 
   itself, and the search models, from Hugging Face or, if they cannot be had there, from this repository's releases.
   Each file is checked against a hash in the program. What an AI app gets from the memory goes to its provider,
   with the rest of the chat.
-- **An AI app gets more than what it asks for.** With each look it gets up to 16 memories, also some that turn out not to
-  matter, and besides them up to 12 from _Me › Must know_. So do not keep in the memory what no provider may see.
+- **An AI app gets more than what it asks for.** With each look it gets 16 memories or more, most of which may not matter
+  for it, and besides them up to 12 from _Me › Must know_. So do not keep in the memory what no provider may see.
 - **The background process listens on 127.0.0.1 only.** Every request needs a token from a file only you can read, and
   requests from other websites are refused by their `Host` and `Origin`.
 - **`vixi-memory open` opens the window with a ticket** that works once, within a minute, so the token is never in an

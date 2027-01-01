@@ -130,7 +130,7 @@ lose all the others. Tailscale alone keeps no copy, so there one of your compute
 | `remember` | Saves one sentence with a title and its place on the map, or moves one                                                    |
 | `forget`   | Hides something. You can bring it back                                                                                    |
 | `read`     | Opens one of them, with your words that it comes from                                                                     |
-| `show`     | Shows you the map, inside the chat in apps that can, such as T3 Code                                                      |
+| `show`     | Shows you the map: in the chat where that works, or in your browser                                                       |
 
 Each chat begins with an outline of your map and the memories that matter most there, in at most 400 tokens. With the
 descriptions of the tools that is about 1,100. Nothing else is added to your prompts.

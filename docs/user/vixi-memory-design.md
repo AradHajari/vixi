@@ -62,8 +62,9 @@ comes with every answer, besides everything else and whatever was asked for, and
 with. No search finds "is allergic to shellfish" every time somebody asks for a place with Thai food, and here once is
 enough to do harm. The limit is 12, the approved ones first and then the newest, and both the agent that saves one more
 and the window say so. Nobody asked for these, so the rule of that text holds here too ([section 4](#4-what-agents-see)):
-what the person did not approve is there only in the words that they typed themselves, or not at all, and an agent
-can neither move out what they approved nor push it out with a thirteenth. Recognising such sentences by their meaning was tried and is not built: it missed
+what the person did not approve is there only in the words that they typed themselves, or not at all. That is so for
+one too many as well, when a question finds it. An agent can neither move out what they approved nor push it out with a
+thirteenth. Recognising such sentences by their meaning was tried and is not built: it missed
 insulin and epilepsy.
 
 The agent that saves a note puts it into its place, because it knows best what it is about. It hears which other topics
@@ -304,7 +305,10 @@ and so is a file that we do not understand or that changed meanwhile.
 **The name before.** Until version 0.2 the program was called Nightbook and kept the memory in `~/.nightbook`. The first
 start of a later one brings that folder to `~/.vixi/memory` in one step and leaves a link, because chats that are still
 open run the old program and must not begin a second memory. Windows has no such step, so there the memory stays where it
-is. Our entry in an AI app's settings gets the new name, and what the person had set on it stays.
+is, and so does a folder with any link in it: what a link means can change when the folder moves. If there is a memory under
+both names, the program goes on with one only if it is the same and its settings are the same, and otherwise says what
+to do and changes nothing. Our entry in an AI app's settings gets the new name, and what the person had set on it stays.
+If there are entries under both names and they are set differently, the person decides which one goes.
 
 **When something breaks**, the memory stays whole and says so:
 
