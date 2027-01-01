@@ -216,9 +216,8 @@ function MemoryPageBody() {
           />
         </div>
         <Small>
-          In a test with two made-up people, the answers of Vixi Memory held{" "}
-          {finds.mattering.join(" to ")}% of the memories that mattered, depending on how it was
-          asked (
+          In a test with two made-up people, the searches that Claude wrote found{" "}
+          {finds.mattering.join(" of ")} memories that mattered (
           <a href={source("bench/retrieval/RESULTS.md#10-what-matters-without-being-asked-for")}>
             how we tested
           </a>
@@ -247,7 +246,7 @@ function MemoryPageBody() {
             ],
             [
               "See it in the chat",
-              "In T3 Code and Vixi, the map shows right in the chat, with the memories that an answer used.",
+              "In T3 Code and Vixi, chats with Claude and Codex show the memories that were used. Say “Show me my memory” for the whole map. If an app cannot show it, it opens in your browser.",
             ],
           ]}
         />
@@ -290,7 +289,7 @@ function MemoryPageBody() {
             ],
             [
               "What an AI app gets",
-              `When it looks something up, it gets up to ${finds.atOnce} memories, also some that turn out not to matter, and what is in Must know. They go to its provider, like the rest of your chat.`,
+              `When it looks something up, it gets ${finds.atOnce} memories or more, and most of them may not matter for it. What is in Must know comes too. All of it goes to its provider, like the rest of your chat.`,
             ],
           ]}
         />

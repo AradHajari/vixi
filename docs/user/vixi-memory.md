@@ -17,8 +17,8 @@ it too, also on your other computer.
 > You ask Codex, on another computer: _What should I cook tonight?_
 
 It works with the desktop apps of **ChatGPT and Claude**, with **Codex, Claude Code, Gemini CLI, Cursor, T3 Code** and
-[others](#quick-start), on computers with **macOS, Windows or Linux**. In T3 Code, the AI apps that it runs share the memory, and the
-map shows right in the chat. Free, and without an account.
+[others](#quick-start), on computers with **macOS, Windows or Linux**. In T3 Code, all the AI apps that it runs share the
+memory, and with Claude and Codex the map shows right in the chat. Free, and without an account.
 
 </header>
 
@@ -34,10 +34,10 @@ topics, and at the tips the memories: each a few words, and the sentence behind 
 - **Shared across your devices.** Over GitHub, Tailscale, a cloud folder, S3, or several at once.
 - **You see all of it, and you decide what is true.** Read, edit, move or forget anything. What an AI saved has a hollow dot
   until you say yes, and it cannot hide or replace what you approved.
-- **Private.** It is on your own computers, and end-to-end encrypted between them. When an AI app looks something up, it gets up
-  to 16 memories, also some that turn out not to matter. They go to its provider, like the rest of your chat.
+- **Private.** It is on your own computers, and end-to-end encrypted between them. When an AI app looks something up, it gets
+  16 memories or more, and most of them may not matter for it. They go to its provider, like the rest of your chat.
 - **It finds what matters, also if you don't name it.** Ask "What should I cook tonight?", and your AI learns that you are
-  vegetarian. In a test with two made-up people, apps got 77 to 97% of the memories that mattered, depending on how they asked
+  vegetarian. In a test with two made-up people, the searches that Claude wrote found 9 of 10 memories that mattered
   ([how](https://github.com/AradHajari/vixi-memory/blob/main/bench/retrieval/RESULTS.md#10-what-matters-without-being-asked-for)).
 - **Few tokens.** An answer from your memories takes about 450 tokens and a third of a second.
 
@@ -103,8 +103,7 @@ chats are read.
 2. Install Vixi Memory on the second, choose **I have a code**, and paste the one that the first shows.
 3. Both show the same three numbers. Say so on both.
 
-In the terminal it is `vixi-memory share` on the first and `vixi-memory join <code>` on the second. Both need the same version, so
-update the older one first.
+In the terminal it is `vixi-memory share` on the first and `vixi-memory join <code>` on the second. Both need version 0.3 or newer.
 
 | Way                     | Needs                                                    | Good for                                             |
 | ----------------------- | -------------------------------------------------------- | ---------------------------------------------------- |
@@ -134,7 +133,7 @@ lose all the others. Tailscale alone keeps no copy, so there one of your compute
 | `show`     | Shows you the map, inside the chat in apps that can, such as T3 Code                                                      |
 
 Each chat begins with an outline of your map and the memories that matter most there, in at most 400 tokens. With the
-descriptions of the tools that is about 900. Nothing else is added to your prompts.
+descriptions of the tools that is about 1,100. Nothing else is added to your prompts.
 
 What no AI may ever miss, such as an allergy, belongs in _Me › Must know_. What you approved there, or said in your own words, comes
 with every answer, up to 12 memories.
@@ -146,8 +145,9 @@ with every answer, up to 12 memories.
 ## What you see
 
 - **The map**, with `vixi-memory open`. Zoom in and the memories say what they are called. There is a list, too.
-- **In the chat.** Apps that can show windows in a chat, such as T3 Code and [Vixi](https://tavix.dev), show a small branch of the map where your
-  AI used or saved a memory.
+- **In the chat.** Where a chat can show windows, you see a small branch of the map when your AI used or saved a memory. In T3 Code
+  and [Vixi](https://tavix.dev), a desktop app like it, that works with Claude and Codex. Ask "Show me my memory" for the whole map. An
+  app that cannot show it opens it in your browser.
 
   ![A card in a chat: the memories that were used, at their place on the map](https://raw.githubusercontent.com/AradHajari/vixi-memory/main/docs/pictures/card.png)
 

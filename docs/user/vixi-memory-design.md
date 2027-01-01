@@ -63,7 +63,7 @@ with. No search finds "is allergic to shellfish" every time somebody asks for a 
 enough to do harm. The limit is 12, the approved ones first and then the newest, and both the agent that saves one more
 and the window say so. Nobody asked for these, so the rule of that text holds here too ([section 4](#4-what-agents-see)):
 what the person did not approve is there only in the words that they typed themselves, or not at all, and an agent
-cannot move out what they approved. Recognising such sentences by their meaning was tried and is not built: it missed
+can neither move out what they approved nor push it out with a thirteenth. Recognising such sentences by their meaning was tried and is not built: it missed
 insulin and epilepsy.
 
 The agent that saves a note puts it into its place, because it knows best what it is about. It hears which other topics
@@ -175,14 +175,15 @@ Both searches work in the same way:
    "Is vegetarian" does not answer "What should I cook tonight?", so a model that looks for answers scores it low, and
    without it the dinner is wrong. Only the agent can tell which ones matter. The order comes from both, the searches and
    that model, and while there are few notes or no models yet, the newest fill up. What is in `Me › Must know` comes
-   besides these. With the bar alone, an app got 2 to 53
-   of 100 notes that matter to an everyday request, now 77 to 97
-   ([measured](https://github.com/AradHajari/vixi-memory/blob/main/bench/retrieval/RESULTS.md#10-what-matters-without-being-asked-for)). The person sees none of the
-   others, neither on a card nor in their own search, and they do not count as used. If there is no note and no chat
+   besides these. With the bar alone, the queries that Claude writes find 19
+   of 100 notes that matter to an everyday request, now 92
+   ([measured](https://github.com/AradHajari/vixi-memory/blob/main/bench/retrieval/RESULTS.md#10-what-matters-without-being-asked-for)). The person sees of the others only
+   those of the first four that probably matter, as such, and they do not count as used. If there is no note and no chat
    about it, the answer is "Nothing about this in the memory or in past chats".
 6. **Packing**: the best passages are taken until the token budget is full. From 1,000 tokens on, the best three come
    with the passage before and after them. What does not fit is cut around its match, at a sentence, and `…` marks the
-   cut. There is always room for the best one, and right after it for what is in `Me › Must know`, which is cut and not left out. If past
+   cut. There is always room for the best one. What is in `Me › Must know` comes besides the budget, right after it, each with at
+   most about 60 tokens, so that none is ever left out. If past
    chats were searched, the best of them has its room before the memories that may not matter, and all that fit if the agent asked for
    chats. The budget is 1,000 tokens unless the agent asks for less or more, from 200
    to 4,000, and counts every line we add. It is 350, and 30 more for each of the nearest others, when nobody asked for past chats, and a note
@@ -235,7 +236,11 @@ Every word of this list is read in every chat, so it is short. What else is unde
 `recall`, and `scope` of `remember`, which chats that began with 0.1 still send. Nothing fails because such a chat does not know the
 title and the place: the answer asks for them. A section that does not exist is an error that names those that do.
 
-Such a host also draws a small card where an agent called `recall`, `remember` or `forget`. The result names the memories
+Not every chat can show a window. T3 Code does it for Claude and Codex and not for its other agents, a terminal never does, and nobody
+says so beforehand, except for a host that announces it when it connects. But whoever shows the map fetches it right after `show`. If
+nobody did after four seconds, it opens in the browser of the computer with the memory. So whoever asks for the map always sees it.
+
+A chat that can show windows also draws a small card where an agent called `recall`, `remember` or `forget`. The result names the memories
 that were saved, moved or forgotten, or that were enough for an answer, each with its id, title and place, in its `_meta`,
 which the agent does not see, so it costs no tokens. The card of an old chat can ask nobody any more, and still shows what
 was used. An erasure does not reach it, as it does not reach the answer in that chat. What the program itself keeps for

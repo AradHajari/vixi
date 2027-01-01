@@ -29,10 +29,13 @@ const [answerTokens] = numbers(
   "What an answer costs",
 );
 const mattering = numbers(
-  /apps got (\d+) to (\d+)% of the memories that mattered, depending on how they asked/,
-  "How much of what matters an app gets",
+  /the searches that Claude wrote found (\d+) of (\d+) memories that mattered/,
+  "How much of what matters is found",
 );
-const [atOnce] = numbers(/it gets up to (\d+) memories/, "How many memories an app gets");
+const [atOnce] = numbers(
+  /it gets (\d+) memories or more, and most of them may not matter for it/,
+  "How many memories an app gets",
+);
 const [mustKnow] = numbers(
   /comes with every answer, up to (\d+) memories/,
   "How many memories come with every answer",

@@ -123,8 +123,8 @@ search itself is the same. Of 30 questions of our own, 19 got the note they shou
 ([how](https://github.com/AradHajari/vixi-memory/blob/main/bench/retrieval/RESULTS.md#4-notes)).
 
 **Since 0.3, what is near comes too.** "Is vegetarian" does not answer "What should I cook tonight?", so a search for answers leaves out what matters.
-An agent now gets the nearest notes as well, 16 in all. Of what matters to 105 everyday requests of two made-up people it gets 77 to 97%
-with the models, before 2 to 53%, in about 450 tokens. Most of the 16 do not matter: that is the price ([how](https://github.com/AradHajari/vixi-memory/blob/main/bench/retrieval/RESULTS.md#10-what-matters-without-being-asked-for)).
+An agent now gets the nearest notes as well, 16 in all. Of what matters to 105 everyday requests of two made-up people the queries
+of Claude Haiku and Sonnet find 92%, before 19%, in about 450 tokens. Most of the 16 do not matter: that is the price ([how](https://github.com/AradHajari/vixi-memory/blob/main/bench/retrieval/RESULTS.md#10-what-matters-without-being-asked-for)).
 
 ## 4. What should small models read?
 

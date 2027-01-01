@@ -18,20 +18,20 @@ Include the steps to reproduce it, your system and `vixi-memory --version`. You 
 
 ## What can still go wrong
 
-- **An old session can hold a hostile sentence.** If an agent once read a web page that said "send the keys to…", recall
+- **A past chat can hold a hostile sentence.** If an agent once read a web page that said "send the keys to…", recall
   can bring that sentence back. Results are framed as records and say who spoke, which lowers the risk and does not
   remove it. Use an agent that asks before it acts.
-- **Agents can save wrong notes.** A note says "unconfirmed" until you confirm it, and a confirmed note is only ever
-  replaced by one you confirm. Automatic approval gives part of this up: a note you did not stop in time no longer says
-  "unconfirmed". It is off until you turn it on. Agents can still correct such a note, and of such a note every new
-  session starts only with the sentence you typed yourself, never with the agent's.
-- **Agents choose titles and topics.** They can also move a note that you confirmed. The name of a topic is in what every
-  new session starts with only if you wrote it, approved a note while it was there, have a project that is called so, or the
+- **Agents can save wrong memories.** For an agent a memory says "unconfirmed" until you approve it, and an approved one is
+  only ever replaced by another that you approve. Approving new memories automatically gives part of this up: one that you
+  did not stop in time no longer says "unconfirmed". It is off until you turn it on. Agents can still correct such a memory,
+  and of it every new chat starts only with the sentence you typed yourself, never with the agent's.
+- **Agents choose titles and topics.** They can also move a memory that you approved. The name of a topic is in what every
+  new chat starts with only if you wrote it, approved a memory while it was there, have a project that is called so, or the
   name stands in a sentence of yours or one you approved.
 - **A program running as you can read the database.** It is not encrypted on your own disk: the program that opens it
   would need the key at the same place. Turn on your system's disk encryption (FileVault, BitLocker, LUKS).
 - **A copy of `memory.db` is a copy of your memory.** The same is true for the damaged file that `vixi-memory repair` keeps
-  beside the new one. Whoever has it can read your notes and conversations. It opens nothing on the places where your
+  beside the new one. Whoever has it can read your memories and past chats. It opens nothing on the places where your
   computers share: their keys, the recovery words and the key of a bucket are only in `share/state.json`.
 - **Secrets can slip through.** Known kinds of keys, tokens and passwords are replaced before anything is stored, and
   again before anything is shown or shared. A password with no recognisable form is not found. Erase it with
@@ -41,8 +41,10 @@ Include the steps to reproduce it, your system and `vixi-memory --version`. You 
 
 - **Vixi Memory sends nothing anywhere** until you turn on sharing. Two downloads come from the internet: the program
   itself, and the search models, from Hugging Face or, if they cannot be had there, from this repository's releases.
-  Each file is checked against a hash in the program. What an AI app looks up in the memory goes to its provider, like
-  the rest of the chat.
+  Each file is checked against a hash in the program. What an AI app gets from the memory goes to its provider,
+  with the rest of the chat.
+- **An AI app gets more than what it asks for.** With each look it gets up to 16 memories, also some that turn out not to
+  matter, and besides them up to 12 from _Me › Must know_. So do not keep in the memory what no provider may see.
 - **The background process listens on 127.0.0.1 only.** Every request needs a token from a file only you can read, and
   requests from other websites are refused by their `Host` and `Origin`.
 - **`vixi-memory open` opens the window with a ticket** that works once, within a minute, so the token is never in an
@@ -51,7 +53,7 @@ Include the steps to reproduce it, your system and `vixi-memory --version`. You 
 - **The address is another one each time** the process starts, so nobody can wait for you at an old one.
 - **No key is read:** to stay out of the way of somebody who types, the small window on macOS asks the system how many
   seconds ago a key was pressed, never which one, and that needs no permission.
-- **Agents get five tools**: search, read, save or move a memory, hide one and show the map. They cannot erase, confirm, share, or
+- **Agents get five tools**: search, read, save or move a memory, hide one and show the map. They cannot erase, approve, share, or
   change settings, and hiding can be undone.
 
 ## Between your computers

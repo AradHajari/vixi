@@ -307,6 +307,8 @@ The owner is A, the new computer is B. `infoA` and `infoB` hold public keys and 
 encrypted, because a way must not see them.
 
 1. A shows a code, good for ten minutes: the ways, the vault, a random number and the hash of `infoA`. It is no secret.
+   B has to be updated to 0.3 first: 0.2 takes only codes that begin with `nightbook1-`, and since 0.3 they begin with
+   `vixi-memory1-`. In the other direction it works, and computers that share already do not need a code.
 2. B puts `infoB`, with the hash of `infoA` in it. If B was in this memory before, it also says as whom.
 3. A takes the first `infoB`, listens to nobody else, and puts `infoA`.
 4. B checks it against the code. Both compute a shared secret, and from it three numbers that they show. If the one that

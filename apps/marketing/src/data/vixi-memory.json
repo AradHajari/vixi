@@ -1,12 +1,12 @@
 {
-  "commit": "f345399",
+  "commit": "048b6e8",
   "cost": {
     "answerTokens": 450,
     "startTokens": 400,
     "modelsMb": 325
   },
   "finds": {
-    "mattering": [77, 97],
+    "mattering": [9, 10],
     "atOnce": 16,
     "mustKnow": 12
   },
