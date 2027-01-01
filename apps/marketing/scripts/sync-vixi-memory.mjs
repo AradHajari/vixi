@@ -51,7 +51,7 @@ const [heads, , ...tools] = table.split("\n").map((line) =>
 
 /**
  * The card as a phone shows it, which Vixi Memory has no picture of. Take it again when the card looks different:
- * `/host?calls=none&width=334` of web/mock, `makeCall("recall", { query: "Release Tidemark" })`, with 12px around it.
+ * `/host?calls=none&width=334` of web/mock, `makeCall("recall", { query: "Mara is vegetarian, allergic" })`, with 12px around it.
  */
 const CARD_PHONE = NodePath.join(MEDIA, "card-phone.png");
 const cardPhone = NodeFS.readFileSync(CARD_PHONE);

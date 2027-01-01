@@ -35,6 +35,6 @@ If nothing is saved about a question, your AI can still search your past chats. 
 - What an AI saved has a hollow dot until you say yes. It cannot hide or replace what you approved.
 - The memory stays on the computer that runs the agents, not in your Vixi account. With several computers connected, pick one at the top of the window. Vixi Memory can also [share one map between them](./vixi-memory.md#two-devices), end-to-end encrypted.
 - Anyone who may change a computer's settings in Vixi can also read, change and erase its memory. Guests cannot.
-- Nightbook 0.2 works here too. It is the same program under its old name, and the install line above updates it and moves everything over.
+- Nightbook 0.2 works here too. It is the same program under its old name, and the install line above updates it and takes everything over. On Windows the memory stays in its old folder.
 
 Everything else is in the [guide to Vixi Memory](./vixi-memory.md).

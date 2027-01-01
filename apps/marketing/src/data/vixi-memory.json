@@ -1,5 +1,5 @@
 {
-  "commit": "db43de6",
+  "commit": "b79a53e",
   "cost": {
     "answerTokens": 300,
     "questions": 18,
@@ -21,10 +21,10 @@
     ]
   },
   "versions": {
-    "card-phone.png": "b962dfc4",
-    "one-map.mp4": "133d36d6",
-    "one-map.jpg": "fc3420d6",
-    "card.png": "64b57644",
-    "window.html": "72b6d04b"
+    "card-phone.png": "84548f82",
+    "one-map.mp4": "4382d448",
+    "one-map.jpg": "aade6d0d",
+    "card.png": "6826926c",
+    "window.html": "06a81ce4"
   }
 }

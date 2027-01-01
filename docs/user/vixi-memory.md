@@ -31,7 +31,7 @@ topics, and at the tips the memories: each a few words, and the sentence behind 
 
 - **Open source.** One program under the MIT license. No server, no API key.
 - **Shared across your AI providers.** The apps of Anthropic, OpenAI, Google and others use the same memory.
-- **Shared across your devices.** Over a private GitHub repository, Tailscale, a cloud folder, S3, or several at once.
+- **Shared across your devices.** Over GitHub, Tailscale, a cloud folder, S3, or several at once.
 - **You see all of it, and you decide what is true.** Read, edit, move or forget anything. What an AI saved has a hollow dot
   until you say yes, and it cannot hide or replace what you approved.
 - **Private.** It is on your own computers, and end-to-end encrypted between them. What an AI app looks up goes to its
@@ -39,8 +39,8 @@ topics, and at the tips the memories: each a few words, and the sentence behind 
 - **Few tokens.** An answer from your memories takes about 300 tokens and a third of a second (the median of 18 questions to
   a real map of 139 memories).
 
-If nothing is saved about a question, your AI can still find what was said in past chats, word for word. Those are not on the map,
-but in the settings, where you can erase them.
+If nothing is saved about a question, your AI can still search your past chats. Those are not on the map, but in the settings,
+where you can erase them.
 
 </section>
 
@@ -75,7 +75,6 @@ This downloads one program, checks it, and asks which of your AI apps to connect
 small window described below. Then it opens the map. Restart those apps. To update, run the same line again.
 
 To see that it works, tell one app "I'm vegetarian. Remember that.", and ask another one "What should I cook tonight?"
-`vixi-memory open` shows you the map.
 
 | AI app                                                    |     Shares the memory      | Its past chats can be searched |
 | --------------------------------------------------------- | :------------------------: | :----------------------------: |
@@ -88,8 +87,8 @@ An app you connect can search the whole memory, and its past chats are read. For
 AI can also install it for you: the same line, and then `vixi-memory setup --yes`, which connects every app it finds. Antigravity
 inside T3 Code needs an entry of its own, in T3 Code under **Settings → Tools**.
 
-The first minutes, search works by words only, until two small models (325 MB) are downloaded and your past chats are read. Then it
-also understands meaning.
+At first, search works by words only. It also understands meaning once two small models (325 MB) are downloaded and your past
+chats are read.
 
 </section>
 
@@ -101,8 +100,7 @@ also understands meaning.
 2. Install Vixi Memory on the second, choose **I have a code**, and paste the one that the first shows.
 3. Both show the same three numbers. Say so on both.
 
-It works in the terminal too: `vixi-memory share` on the first and `vixi-memory join <code>` on the second. A bucket is added in
-the window.
+In the terminal it is `vixi-memory share` on the first and `vixi-memory join <code>` on the second. A bucket is added in the window.
 
 | Way                     | Needs                                                    | Good for                                             |
 | ----------------------- | -------------------------------------------------------- | ---------------------------------------------------- |
@@ -114,7 +112,7 @@ the window.
 While you work, a memory is on the other computer within about a minute over GitHub, and within about 20 seconds over Tailscale
 ([measured](https://github.com/AradHajari/vixi-memory/blob/main/bench/sharing/RESULTS.md#between-two-real-computers)).
 
-Turn on several, and each covers for the others. Write down the 24 recovery words once: with them a new computer brings
+Write down the 24 recovery words once: with them a new computer brings
 everything back after you lose all the others. Tailscale alone keeps no copy, so there one of your computers has to be left.
 
 </section>
@@ -142,7 +140,7 @@ descriptions of the tools that is about 900. Nothing else is added to your promp
 
 - **The map**, with `vixi-memory open`. Zoom in and the memories say what they are called. There is a list, too.
 - **In the chat.** Apps that can show windows in a chat, such as T3 Code and Vixi, show a small branch of the map where your
-  AI used or saved a memory. If nothing is saved about it, it is one line.
+  AI used or saved a memory.
 
   ![A card in a chat: the memories that were used, at their place on the map](https://raw.githubusercontent.com/AradHajari/vixi-memory/main/docs/pictures/card.png)
 
@@ -202,7 +200,8 @@ sets, where Vixi Memory loses, and how everything was measured.
   [What it costs to run](./vixi-memory-paper.md#8-what-it-costs-to-run)
 - **A damaged memory file** is repaired with `vixi-memory repair`, which saves everything that can still be read.
 - **Uninstall** with `vixi-memory uninstall`. Your memory stays in `~/.vixi/memory` until you delete that folder.
-- **Until 0.2 it was called Nightbook.** Updating moves everything over.
+- **Until 0.2 it was called Nightbook.** Updating takes everything over. On Windows such a memory stays in its folder,
+  `~/.nightbook`.
 - The whole command line: `vixi-memory --help`.
 
 </section>

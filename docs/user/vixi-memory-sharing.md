@@ -368,12 +368,12 @@ from a computer that still has the memory helps.
 
 ## Ways
 
-| Way       | How                                                                                                                                                                                                                               |
-| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Git       | Each file is a branch of its own, `nightbook/<vault>/<folder>/<file>`, with one commit and no history. A list costs one question, and a new note uploads only itself. An empty repository first gets a `main` with a short readme |
-| Folder    | `Vixi Memory/<vault>/…`, or `Nightbook/<vault>/…` where that is there already, written beside and renamed. No symbolic link below the chosen folder is followed                                                                   |
-| S3        | `nightbook/<vault>/…`, sent with `Content-MD5`. Plain http only inside your own network                                                                                                                                           |
-| Tailscale | Each computer serves its own folder on its tailnet address, port 7433: list and get, nothing else                                                                                                                                 |
+| Way       | How                                                                                                                                                                                                                                                                                                                     |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Git       | Each file is a branch of its own, `nightbook/<vault>/<folder>/<file>`, with one commit and no history. A list costs one question, and a new note uploads only itself. An empty repository first gets a `main` with a short readme. On GitHub it is `vixi-memory-vault`, or `nightbook-vault` where version 0.2 made one |
+| Folder    | `Vixi Memory/<vault>/…`, or `Nightbook/<vault>/…` where that is there already, written beside and renamed. No symbolic link below the chosen folder is followed                                                                                                                                                         |
+| S3        | `nightbook/<vault>/…`, sent with `Content-MD5`. Plain http only inside your own network                                                                                                                                                                                                                                 |
+| Tailscale | Each computer serves its own folder on its tailnet address, port 7433: list and get, nothing else                                                                                                                                                                                                                       |
 
 **Ways spread by themselves.** A way that one computer uses is taken up by the others, if this memory is there already.
 Another computer can only suggest one: it is checked like one that a person types, is never a path for git, and has no

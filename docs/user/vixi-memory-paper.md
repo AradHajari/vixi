@@ -17,7 +17,7 @@ Arad Hajari · December 2026 · code, data and logs: this repository
 An AI forgets what it was told in another chat, and one of another provider never heard it, although the logs on the person's
 computer can hold every word. A memory built on those logs and shared by all of them has to decide what to index, how to fit it
 into few tokens, when to say nothing, and how to reach a person's other computers. We take the four in turn. The logs of our study
-are those of coding sessions, and it says nothing about other work. **(1)** The log of a coding session is mostly reasoning, tool
+are those of coding sessions, and the study says nothing about other work. **(1)** The log of a coding session is mostly reasoning, tool
 calls and tool output; the conversation is 4% of its bytes. In a preregistered study on 1,143 questions about 59 public projects, an index of
 the conversation alone takes 6% of the space of an index of everything. Whether it is as accurate at the same 1,000 tokens stayed
 open: it was 0.7 points worse (95% interval −3.6 to +2.1), and 1.8 worse (−4.4 to +0.8) than an index of everything that gives tool text at most half of the room,

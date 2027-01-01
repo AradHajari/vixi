@@ -95,12 +95,11 @@ to its search, with the question and nothing else. Where a tool offers two searc
 | [Longhand](https://github.com/Wynelson94/longhand)     | 1.3.2   | `longhand ingest`                                           |
 | [ripgrep](https://github.com/BurntSushi/ripgrep)       | 16.0.0  | Nothing to do: it searches the transcripts themselves       |
 
-Vixi Memory was called Nightbook up to version 0.2, so its adapter, its files in [results/](https://github.com/AradHajari/vixi-memory/blob/main/bench/compare/results) and the commands
-at the end say `nightbook`. Version 0.1.0 was measured shortly before its release, at commit
-`a19d57bb8d5296344ad3a0559ad3a3a48529a57b`. The public repository starts later, so that commit is not in it: install the
-tag `v0.1.0`. Three earlier builds had answered the same questions. The last two of them gave the same answers, letter
-by letter. In the one before, 10 of the 376 default answers were different, because titles of sessions were not yet cut
-after a whole word, and no result changed.
+What was measured is version 0.1.0, which was still called Nightbook. It was measured shortly before its release, at
+commit `a19d57bb8d5296344ad3a0559ad3a3a48529a57b`. The public repository starts later, so that commit is not in it:
+install the tag `v0.1.0`. Three earlier builds had answered the same questions. The last two of them gave the same
+answers, letter by letter. In the one before, 10 of the 376 default answers were different, because titles of sessions
+were not yet cut after a whole word, and no result changed.
 
 ripgrep stands for an agent without a memory tool: the question's words, without the common ones, over the raw files.
 "Most words first" puts the messages with the most different words on top, "newest first" the latest. Both stop at 4,000
@@ -374,7 +373,7 @@ uv venv ~/nbc/venv && uv pip install -p ~/nbc/venv/bin/python pyarrow tiktoken n
 git clone https://huggingface.co/datasets/huggingface/recall-eval ~/nbc/data/recall-eval   # needs git-lfs
 P=~/nbc/venv/bin/python
 
-$P run.py nightbook            # install, take in the three sets, ask, ask about something else
+$P run.py vixi-memory          # install, take in the three sets, ask, ask about something else
 $P run.py funes
 $P run.py mempalace
 $P run.py agentmemory
@@ -382,12 +381,12 @@ $P run.py ai-memory
 $P run.py longhand
 $P run.py rg-best
 # a second way of asking uses the first one's store: funes-text, agentmemory-smart, longhand-search, rg-newest,
-# nightbook-4000. Other models: mempalace-gemma, agentmemory-local, ai-memory-e5.
+# vixi-memory-4000. Other models: mempalace-gemma, agentmemory-local, ai-memory-e5.
 
-$P run.py time nightbook       # one tool at a time, on a quiet computer
-$P run.py fresh nightbook sharegpt-en
-$P run.py rest nightbook funes-memory
-$P handcheck.py nightbook      # 30 cases to read
+$P run.py time vixi-memory     # one tool at a time, on a quiet computer
+$P run.py fresh vixi-memory sharegpt-en
+$P run.py rest vixi-memory funes-memory
+$P handcheck.py vixi-memory    # 30 cases to read
 $P run.py report write         # the tables and charts above
 ```
 

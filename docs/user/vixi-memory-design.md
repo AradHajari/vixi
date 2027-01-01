@@ -271,11 +271,16 @@ another agent sent. No hooks are installed. Some agents delete old sessions (Cla
 Vixi Memory has read stays.
 
 Other programs' files are theirs. A log is read on from where we stopped, if what comes just before that place is still
-the same, and otherwise from its start. A database is opened for reading only, never blocks its program, and gets no
-new file beside it. If one cannot be read now, it is tried again later. An agent's settings are changed only
-when the person connects or disconnects it, and only our own entry in them: every other byte stays. An entry called
-`vixi-memory` that starts something else is left alone, and so is a file that we do not understand or that changed
-meanwhile.
+the same, and otherwise from its start. A database is opened for reading only, never blocks its program, and gets no new
+file beside it. If one cannot be read now, it is tried again later. An agent's settings are changed only when the person
+connects or disconnects it, or when our entry from version 0.2 gets its new name, and only our own entry in them, with
+what they say about it: every other byte stays. An entry called `vixi-memory` that starts something else is left alone,
+and so is a file that we do not understand or that changed meanwhile.
+
+**The name before.** Until version 0.2 the program was called Nightbook and kept the memory in `~/.nightbook`. The first
+start of a later one brings that folder to `~/.vixi/memory` in one step and leaves a link, because chats that are still
+open run the old program and must not begin a second memory. Windows has no such step, so there the memory stays where it
+is. Our entry in an AI app's settings gets the new name, and what the person had set on it stays.
 
 **When something breaks**, the memory stays whole and says so:
 

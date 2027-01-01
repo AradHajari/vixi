@@ -248,12 +248,12 @@ function MemoryPageBody() {
               media="(max-width: 719px)"
               srcSet={media("card-phone.png")}
               width={716}
-              height={564}
+              height={380}
             />
             <img
               src={media("card.png")}
               width={1360}
-              height={476}
+              height={292}
               loading="lazy"
               decoding="async"
               alt="A card in a chat: the memories that Claude used, each at its place on the map"
@@ -341,8 +341,12 @@ function MemoryPageBody() {
                 `An answer from your memories takes about ${cost.answerTokens} tokens and a third of a second (the median of ${cost.questions} questions to a real map of ${cost.memories} memories). Each chat begins with at most ${cost.startTokens}.`,
               ],
               [
+                "Where your memory is",
+                "In the folder .vixi/memory in your home folder. On Windows, one from version 0.2 stays in its old folder.",
+              ],
+              [
                 "Take it out again",
-                "With “vixi-memory uninstall”. Your memory stays on your computer until you delete its folder.",
+                "With “vixi-memory uninstall”. Your memory stays until you delete its folder.",
               ],
             ]}
           />
