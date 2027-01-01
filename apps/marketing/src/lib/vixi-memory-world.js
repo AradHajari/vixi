@@ -2367,7 +2367,7 @@ var World = class {
         : PRO;
     const number = scenario === "huge" ? 5e3 : Number(scenario);
     this.memory =
-      isNew || scenario === "empty"
+      isNew || scenario === "empty" || scenario === "alone"
         ? {
             sessions: [],
             notes: [],
@@ -2377,9 +2377,10 @@ var World = class {
           : memoryOf(number);
     if (scenario === "brought") this.memory.notes.forEach(bringIn);
     if (scenario === "odd") addOdd(this.memory, now());
-    const connected = !["fresh", "new", "empty"].includes(scenario);
+    const connected = !["fresh", "new", "empty", "alone"].includes(scenario);
     this.seen = scenario === "fresh" ? 0 : this.memory.sessions.length;
     this.agents = makeAgents(connected, scenario === "empty");
+    if (scenario === "alone") for (const agent of this.agents) agent.installed = false;
     this.models = {
       state: "ready",
       done: MODEL_BYTES,
@@ -2804,6 +2805,10 @@ var World = class {
             times: (note.used?.times ?? 0) + 1,
             at: did.at,
           };
+      if (!best.length && hits.length) {
+        did.near = true;
+        did.notes = hits.slice(0, 4).map(({ id }) => this.named(id));
+      }
       const lines = best.map(({ note }) => {
         const { id, place, title, text } = note;
         return `[${id.slice(0, 8)}] ${place.join(" › ")} · ${title}: ${text}`;
@@ -3918,18 +3923,25 @@ function page(items, query, time) {
   };
 }
 function makeAgents(connected, bare) {
+  const unread = ["claude-desktop", "cursor"];
   const agent = (id, name, installed, note = null) => ({
     id,
     name,
     installed,
-    connected: connected && installed && id !== "cursor",
+    connected: connected && installed && !unread.includes(id),
     sessions: 0,
     note,
-    read: id === "cursor" ? null : true,
+    read: unread.includes(id) ? null : true,
   });
   return [
     agent("claude", "Claude Code", true),
-    agent("codex", "Codex", !bare),
+    agent(
+      "claude-desktop",
+      "Claude Desktop",
+      !bare,
+      "It can use the memory. Its own chats are not read.",
+    ),
+    agent("codex", "Codex", !bare, "Also in the ChatGPT desktop app."),
     agent(
       "antigravity",
       "Antigravity",
@@ -3937,7 +3949,7 @@ function makeAgents(connected, bare) {
       "This is for Antigravity by itself. In T3 Code, add Vixi Memory under Settings, Tools.",
     ),
     agent("opencode", "OpenCode", !bare),
-    agent("cursor", "Cursor", !bare, "Cursor can use the memory. Its past chats are not read yet."),
+    agent("cursor", "Cursor", !bare, "It can use the memory. Its own chats are not read."),
     agent("gemini", "Gemini CLI", false),
     agent("pi", "Pi", false),
   ];

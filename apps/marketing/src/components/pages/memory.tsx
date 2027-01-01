@@ -8,7 +8,7 @@ import { DemoVideo } from "./demo-video";
 import { FeatureEnd, HairlineList, InstallSteps } from "./feature";
 import { Part, Text } from "./tool-page";
 
-const { compare, cost, versions } = data;
+const { compare, cost, finds, versions } = data;
 const source = (path: string) => `${repo}/blob/main/${path}`;
 const media = (file: keyof typeof versions) => `/vixi-memory/${file}?v=${versions[file]}`;
 
@@ -22,7 +22,7 @@ const Small = ({ children }: { children: ReactNode }) => (
 
 const APPS = [
   ["Claude", "Anthropic"],
-  ["Codex", "OpenAI"],
+  ["ChatGPT, Codex", "OpenAI"],
   ["Gemini CLI", "Google"],
   ["T3 Code", "every AI it runs"],
   ["Cursor, Vixi", "and more"],
@@ -46,8 +46,8 @@ function Branches({ names, out = false }: { names: number; out?: boolean }) {
 const Shared = () => (
   <div className="vm-shared animate-rise">
     <div className="vm-side">
-      <p id="your-ai">Your AI</p>
-      <ul aria-labelledby="your-ai">
+      <p id="ai-apps">AI apps</p>
+      <ul aria-labelledby="ai-apps">
         {APPS.map(([name, provider]) => (
           <li key={name}>
             <strong>{name}</strong>
@@ -62,8 +62,8 @@ const Shared = () => (
     </p>
     <Branches names={DEVICES.length} out />
     <div className="vm-side">
-      <p id="your-devices">Your devices</p>
-      <ul aria-labelledby="your-devices">
+      <p id="computers">Computers</p>
+      <ul aria-labelledby="computers">
         {DEVICES.map((name) => (
           <li key={name}>
             <strong>{name}</strong>
@@ -205,7 +205,7 @@ function MemoryPageBody() {
         id="film"
         tone="mist"
         title="Tell one, ask another"
-        lead="You tell Claude: “I’m vegetarian. Remember that.” You ask Codex: “What should I cook tonight?”"
+        lead="You tell Claude: “I’m vegetarian. Remember that.” You ask Codex: “What should I cook tonight?” Vixi Memory finds what matters, also if you don’t name it."
       >
         <div className="mt-12">
           <DemoVideo
@@ -215,6 +215,15 @@ function MemoryPageBody() {
             label="A memory is saved, found, changed and approved on one map, which a second computer then has too"
           />
         </div>
+        <Small>
+          In a test with two made-up people, the answers of Vixi Memory held{" "}
+          {finds.mattering.join(" to ")}% of the memories that mattered, depending on how it was
+          asked (
+          <a href={source("bench/retrieval/RESULTS.md#10-what-matters-without-being-asked-for")}>
+            how we tested
+          </a>
+          ).
+        </Small>
         <Small>
           Played by Claude Opus 5.6 and GPT-6.3, with a made-up memory. Both computers were played
           on one Mac, sharing through a folder.{" "}
@@ -230,11 +239,11 @@ function MemoryPageBody() {
           points={[
             [
               "It waits for your yes",
-              "What an AI saved has a hollow dot until you say yes. It cannot hide or replace what you approved.",
+              "What an AI saved has a hollow dot until you say yes. You can edit, move or forget it, and no AI can hide or replace what you approved.",
             ],
             [
-              "Change anything",
-              "Read, edit, move or forget a memory, right on the map. What you forget you can bring back.",
+              "What no AI may miss",
+              `An allergy, for example, belongs in Me › Must know. What you approved there, or said in your own words, comes with every answer, up to ${finds.mustKnow} memories.`,
             ],
             [
               "See it in the chat",
@@ -276,19 +285,19 @@ function MemoryPageBody() {
               </>,
             ],
             [
-              "Encrypted between devices",
-              "Your computers share over a private GitHub repository, a cloud folder or S3, which see only encrypted files, or straight over Tailscale.",
+              "Encrypted between computers",
+              "They share over a private GitHub repository, a cloud folder or S3, which see only encrypted files, or straight over Tailscale.",
             ],
             [
-              "One code for the next computer",
-              "Paste the code that the first one shows, and compare three numbers. That is all.",
+              "What an AI app gets",
+              `When it looks something up, it gets up to ${finds.atOnce} memories, also some that turn out not to matter, and what is in Must know. They go to its provider, like the rest of your chat.`,
             ],
           ]}
         />
         <Small>
-          What an AI app looks up in your memory goes to its provider, like the rest of your chat.
-          While you work, a memory is on the other computer within about a minute over GitHub, and
-          within about 20 seconds over Tailscale (
+          To add a computer, paste the code that the first one shows. While you work, a memory is on
+          the other computer within about a minute over GitHub, and within about 20 seconds over
+          Tailscale (
           <a href={source("bench/sharing/RESULTS.md#between-two-real-computers")}>measured</a>).{" "}
           <a href="/docs/vixi-memory-sharing">How sharing works</a>
         </Small>
@@ -322,7 +331,12 @@ function MemoryPageBody() {
             rows={[
               [
                 "Which apps",
-                "Claude Code, Claude’s desktop app, Codex, Gemini CLI, Cursor, Antigravity, OpenCode, Pi, and every other app that can start a program on your computer (MCP).",
+                <>
+                  The desktop apps of ChatGPT and Claude, Codex, Claude Code, Gemini CLI, Cursor,
+                  Antigravity, OpenCode, Pi, and every other app that can start a program on your
+                  computer (MCP). ChatGPT{" "}
+                  <a href="https://learn.chatgpt.com/docs/extend/mcp">shares Codex’s settings</a>.
+                </>,
               ],
               [
                 "In T3 Code and Vixi",
@@ -330,7 +344,7 @@ function MemoryPageBody() {
               ],
               [
                 "Not on websites and phones",
-                "The ChatGPT, Claude and Gemini websites and phone apps cannot start a program, so they do not share the memory.",
+                "The websites and phone apps of ChatGPT, Claude and Gemini cannot start a program, so they cannot use it.",
               ],
               [
                 "Which computers",
@@ -338,12 +352,13 @@ function MemoryPageBody() {
               ],
               [
                 "Few tokens",
-                `An answer from your memories takes about ${cost.answerTokens} tokens and a third of a second (the median of ${cost.questions} questions to a real map of ${cost.memories} memories). Each chat begins with at most ${cost.startTokens}.`,
+                `An answer from your memories takes about ${cost.answerTokens} tokens and a third of a second. Each chat begins with at most ${cost.startTokens}.`,
               ],
               [
                 "Where your memory is",
                 "In the folder .vixi/memory in your home folder. On Windows, one from version 0.2 stays in its old folder.",
               ],
+              ["Update it", "Run the same line again on each computer, then restart your AI apps."],
               [
                 "Take it out again",
                 "With “vixi-memory uninstall”. Your memory stays until you delete its folder.",

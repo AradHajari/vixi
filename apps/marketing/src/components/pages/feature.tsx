@@ -132,7 +132,7 @@ export function Bars({
   );
 }
 
-export function HairlineList({ rows }: { rows: ReadonlyArray<readonly [string, string]> }) {
+export function HairlineList({ rows }: { rows: ReadonlyArray<readonly [string, ReactNode]> }) {
   return (
     <dl className="mx-auto max-w-[980px] divide-y divide-line border-y border-line">
       {rows.map(([lead, rest], i) => (
@@ -144,7 +144,7 @@ export function HairlineList({ rows }: { rows: ReadonlyArray<readonly [string, s
           <dt className="text-balance font-display text-[20px] font-semibold leading-tight tracking-[-0.018em] text-ink">
             {lead}
           </dt>
-          <dd className="text-[16.5px] leading-relaxed text-muted">{rest}</dd>
+          <dd className="feature-note text-[16.5px] leading-relaxed text-muted">{rest}</dd>
         </Reveal>
       ))}
     </dl>

@@ -57,6 +57,15 @@ same without its capitals, and is written as the oldest note in it has it. Seven
 How I work, Taste, People, Work, Projects, Devices & tools. Only the person can add one, so that agents do not scatter
 the memory over names of their own.
 
+One topic has a meaning of its own: `Me › Must know`, for what no AI may ever miss, such as an allergy. What is in it
+comes with every answer, besides everything else and whatever was asked for, and first in the text that each chat begins
+with. No search finds "is allergic to shellfish" every time somebody asks for a place with Thai food, and here once is
+enough to do harm. The limit is 12, the approved ones first and then the newest, and both the agent that saves one more
+and the window say so. Nobody asked for these, so the rule of that text holds here too ([section 4](#4-what-agents-see)):
+what the person did not approve is there only in the words that they typed themselves, or not at all, and an agent
+cannot move out what they approved. Recognising such sentences by their meaning was tried and is not built: it missed
+insulin and epilepsy.
+
 The agent that saves a note puts it into its place, because it knows best what it is about. It hears which other topics
 there are if it made a new one, and moves the note by its id if one of them fits. A note that has no place, from 0.1 or
 from a chat that began before the update, is shown in the topic of its project, or as unsorted, and called by how its
@@ -156,20 +165,28 @@ Both searches work in the same way:
    note together with its title, its topics and what it is about. No approximate index: 100,000 passages are 38 MB and a
    scan takes milliseconds.
 3. **Fusion** by reciprocal rank (k = 60).
-4. **Reading**: a small cross-encoder scores the best 24 passages against the question, again with what was asked.
+4. **Reading**: a small cross-encoder scores the best 24 passages against the question, again with what was asked. Of the
+   memories these are the 24 nearest in meaning, because "What should I do tonight?" shares its words with many, and the
+   best 8 others.
 5. **The gate**: every passage that is relevant enough is shown, and the best three of those a little below, because a
    rule that was said in passing scores low when somebody asks for it later. If none of those shown is clearly relevant,
-   the answer says that its matches are weak. For notes the bar is higher, because one that is not about the question is
-   worse than none: of those a little below only the ones that are nearly as good as the best. If nothing is left at
-   all, the answer is "Nothing about this in the memory or in past chats", and only then. A question about something
-   else therefore often gets weak matches from past chats, and one about a known subject whose answer was never said
-   nearly always gets something.
+   the answer says that its matches are weak. For notes the bar is higher: of those a little below only the ones that are nearly as
+   good as the best. Then an agent gets the nearest others too, until there are 16, under "Others that may matter here".
+   "Is vegetarian" does not answer "What should I cook tonight?", so a model that looks for answers scores it low, and
+   without it the dinner is wrong. Only the agent can tell which ones matter. The order comes from both, the searches and
+   that model, and while there are few notes or no models yet, the newest fill up. What is in `Me › Must know` comes
+   besides these. With the bar alone, an app got 2 to 53
+   of 100 notes that matter to an everyday request, now 77 to 97
+   ([measured](https://github.com/AradHajari/vixi-memory/blob/main/bench/retrieval/RESULTS.md#10-what-matters-without-being-asked-for)). The person sees none of the
+   others, neither on a card nor in their own search, and they do not count as used. If there is no note and no chat
+   about it, the answer is "Nothing about this in the memory or in past chats".
 6. **Packing**: the best passages are taken until the token budget is full. From 1,000 tokens on, the best three come
    with the passage before and after them. What does not fit is cut around its match, at a sentence, and `…` marks the
-   cut. There is always room for the best one. If past chats were searched and one answers clearly, it has its room
-   before the memories that are not enough. The budget is 1,000 tokens unless the agent asks for less or more, from 200
-   to 4,000, and counts every line we add. It is 350 when nobody asked for past chats, and a note may say it already or
-   nothing in them is clearly about the question: a guess is not worth more. Tokens are estimated from the kinds of
+   cut. There is always room for the best one, and right after it for what is in `Me › Must know`, which is cut and not left out. If past
+   chats were searched, the best of them has its room before the memories that may not matter, and all that fit if the agent asked for
+   chats. The budget is 1,000 tokens unless the agent asks for less or more, from 200
+   to 4,000, and counts every line we add. It is 350, and 30 more for each of the nearest others, when nobody asked for past chats, and a note
+   may say it already or nothing in them is clearly about the question: a guess is not worth more. Tokens are estimated from the kinds of
    words, for o200k: in 40 of the 376 answers of [the comparison](./vixi-memory-comparison.md) the real number was
    higher, 1,065 at most.
 7. **Order**: notes come first, the best first, one line each: `[k3ts8x2m] Projects › Harbor · Deploys on Fridays:
@@ -227,8 +244,8 @@ the floating window goes with an erasure.
 Memory is pulled: nothing is added to a prompt. The one exception is the short text a server gives when an agent connects,
 at most about 400 tokens. After what the memory is for comes the outline of the map, at most 120 tokens, the strongest
 topics first, so that the agent knows what there is to ask for: `Map: Projects (Harbor, Kettle) · How I work (Testing) ·
-Me`. Then come the memories that matter most here: those in the topic that is called like the folder or project the agent
-runs in, then those in _How I work_ and _Me_, and what is not sorted, the strongest first. When the first `recall` carries
+Me`. Then come the memories that matter most here: those in _Me › Must know_, those in the topic that is called like the folder
+or project the agent runs in, then those in _How I work_ and _Me_, and what is not sorted, the strongest first. When the first `recall` carries
 this text, it does not repeat what it found.
 
 **This text is read without anyone asking for it, so an agent must not be able to write into it.** Of a memory that the
@@ -242,7 +259,9 @@ a topic. So when an agent moves an approved memory, the new name has none, and w
 the topics in it. Nor does an approval if an agent moved the memory while the person read it: the sentence is approved,
 and the name is not. What these rules leave out is still on the map and can be found.
 
-For agents that ignore this text, the first `recall` of a session carries it, within that answer's budget. `read`
+For agents that ignore this text, the first `recall` of a session carries it, within that answer's budget. For all of them that
+answer ends with about 110 tokens that say when to save, correct or forget before answering, because most models that looked
+saved nothing of what was said in passing. Somebody who asks for a budget does not get them. `read`
 returns up to about 1,500 tokens. Both are estimated from the kinds of words, so the real numbers can be a little
 higher.
 

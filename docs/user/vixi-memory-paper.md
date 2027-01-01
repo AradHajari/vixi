@@ -104,7 +104,7 @@ Secrets are replaced before anything is stored. No language model runs, and no h
 each) are fused by reciprocal rank; a cross-encoder reads the best 24. The best passages are laid out by
 date until the budget is full. [DESIGN.md](./vixi-memory-design.md) has every rule and section 4 the reasons.
 
-**Tools.** Agents get `recall`, `read`, `remember`, `forget` and `show`. Their descriptions and the instructions of the server take about 640 tokens of a session. A result is framed
+**Tools.** Agents get `recall`, `read`, `remember`, `forget` and `show`. Their descriptions and the instructions of the server take about 750 tokens of a session, and the first answer ends with 110 more that remind it to save what was said in passing. A result is framed
 as notes, says who said it and when, and carries an id to open the conversation around it.
 
 **Notes and trust.** An agent can save one sentence and quote the words it rests on. If that quote is found in
@@ -118,9 +118,13 @@ person had typed, never in the agent's words.
 **Since 0.2, what was saved comes first.** This paper describes and measures the search in what was said, as the first release had it, and
 sections 4 to 8 are about that search alone. In daily use, that release mostly showed old conversations, while its first user wanted to see what
 the agents know. So each note now has a title and one place on a map of sections and topics, which an agent chooses when it
-saves the note. `recall` first looks at the notes, and searches the conversations only when no note clearly fits, or when it is asked to. The
-search itself is the same. In 30 questions of our own, 23 were answered by notes alone, and the median answer took 71 tokens instead of 719. That says
-what it costs, not that it is right more often: 19 of the 30 got the note they should have.
+saves the note. `recall` first looks at the notes, and searches the conversations only when it finds no note relevant, or when it is asked to. The
+search itself is the same. Of 30 questions of our own, 19 got the note they should have, and for 16 the notes were enough
+([how](https://github.com/AradHajari/vixi-memory/blob/main/bench/retrieval/RESULTS.md#4-notes)).
+
+**Since 0.3, what is near comes too.** "Is vegetarian" does not answer "What should I cook tonight?", so a search for answers leaves out what matters.
+An agent now gets the nearest notes as well, 16 in all. Of what matters to 105 everyday requests of two made-up people it gets 77 to 97%
+with the models, before 2 to 53%, in about 450 tokens. Most of the 16 do not matter: that is the price ([how](https://github.com/AradHajari/vixi-memory/blob/main/bench/retrieval/RESULTS.md#10-what-matters-without-being-asked-for)).
 
 ## 4. What should small models read?
 
@@ -413,7 +417,7 @@ an agent sees which statement is newer, and pays for it there.
 **Silence.** For 100 questions about something that the store does not hold, Vixi Memory said "Nothing relevant" to 46 to 70 and put a warning above all others but one.
 Every other tool returned passages for all 100, 1,700 to 8,300 tokens, without such a line.
 
-**What a session pays before anything is asked** for definitions and instructions: Vixi Memory about 640 tokens, Funes 2,724, Longhand 3,421, agentmemory 6,320,
+**What a session pays before anything is asked** for definitions and instructions: Vixi Memory about 750 tokens, Funes 2,724, Longhand 3,421, agentmemory 6,320,
 MemPalace 9,138, ai-memory 29,439. Agents that load definitions only when needed pay less.
 
 ## 8. What it costs to run

@@ -16,9 +16,9 @@ it too, also on your other computer.
 > You tell Claude: _I'm vegetarian. Remember that._<br>
 > You ask Codex, on another computer: _What should I cook tonight?_
 
-It works with **Claude Code, Claude's desktop app, Codex, Gemini CLI, Cursor, T3 Code** and [others](#quick-start), on **macOS,
-Windows and Linux**. In T3 Code, the AI apps that it runs share the memory, and the map shows right in the chat. Free, and without
-an account.
+It works with the desktop apps of **ChatGPT and Claude**, with **Codex, Claude Code, Gemini CLI, Cursor, T3 Code** and
+[others](#quick-start), on computers with **macOS, Windows or Linux**. In T3 Code, the AI apps that it runs share the memory, and the
+map shows right in the chat. Free, and without an account.
 
 </header>
 
@@ -34,10 +34,12 @@ topics, and at the tips the memories: each a few words, and the sentence behind 
 - **Shared across your devices.** Over GitHub, Tailscale, a cloud folder, S3, or several at once.
 - **You see all of it, and you decide what is true.** Read, edit, move or forget anything. What an AI saved has a hollow dot
   until you say yes, and it cannot hide or replace what you approved.
-- **Private.** It is on your own computers, and end-to-end encrypted between them. What an AI app looks up goes to its
-  provider, like the rest of your chat.
-- **Few tokens.** An answer from your memories takes about 300 tokens and a third of a second (the median of 18 questions to
-  a real map of 139 memories).
+- **Private.** It is on your own computers, and end-to-end encrypted between them. When an AI app looks something up, it gets up
+  to 16 memories, also some that turn out not to matter. They go to its provider, like the rest of your chat.
+- **It finds what matters, also if you don't name it.** Ask "What should I cook tonight?", and your AI learns that you are
+  vegetarian. In a test with two made-up people, apps got 77 to 97% of the memories that mattered, depending on how they asked
+  ([how](https://github.com/AradHajari/vixi-memory/blob/main/bench/retrieval/RESULTS.md#10-what-matters-without-being-asked-for)).
+- **Few tokens.** An answer from your memories takes about 450 tokens and a third of a second.
 
 If nothing is saved about a question, your AI can still search your past chats. Those are not on the map, but in the settings,
 where you can erase them.
@@ -48,7 +50,7 @@ where you can erase them.
 
 ## In a minute and a half
 
-<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-memory/posters/one-map-1440.webp?v=133d36d6" src="https://tavix.dev/vixi-memory/one-map.mp4?v=133d36d6" aria-label="A memory is saved, found, changed and approved on one map, which a second computer then has too"><a href="https://tavix.dev/memory">A memory is saved, found, changed and approved on one map, which a second computer then has too</a></video>
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-memory/posters/one-map-1440.webp?v=4382d448" src="https://tavix.dev/vixi-memory/one-map.mp4?v=4382d448" aria-label="A memory is saved, found, changed and approved on one map, which a second computer then has too"><a href="https://tavix.dev/memory">A memory is saved, found, changed and approved on one map, which a second computer then has too</a></video>
 
 <sub>Played by Claude Opus 5.6 and GPT-6.3. Both computers were played on one Mac, sharing through a folder.
 [Video](https://github.com/AradHajari/vixi-memory/blob/main/films/out/one-map.mp4), [how it was made](https://github.com/AradHajari/vixi-memory/blob/main/films/README.md)</sub>
@@ -72,19 +74,20 @@ irm https://raw.githubusercontent.com/AradHajari/vixi-memory/main/install.ps1 | 
 ```
 
 This downloads one program, checks it, and asks which of your AI apps to connect and, on macOS and Windows, whether you want the
-small window described below. Then it opens the map. Restart those apps. To update, run the same line again.
+small window described below. Then it opens the map. Restart those apps. To update, run the same line again, and restart them too.
 
 To see that it works, tell one app "I'm vegetarian. Remember that.", and ask another one "What should I cook tonight?"
 
-| AI app                                                    |     Shares the memory      | Its past chats can be searched |
-| --------------------------------------------------------- | :------------------------: | :----------------------------: |
-| Claude Code, Codex, Gemini CLI, Antigravity, OpenCode, Pi |             ✓              |               ✓                |
-| Claude's desktop app, Cursor                              |             ✓              |               –                |
-| T3 Code                                                   | ✓ through the apps it runs |   ✓ through the apps it runs   |
-| Any other app that can start an MCP server                |     `vixi-memory mcp`      |               –                |
+| AI app                                                                                                             |     Shares the memory      | Its past chats can be searched |
+| ------------------------------------------------------------------------------------------------------------------ | :------------------------: | :----------------------------: |
+| Claude Code, Gemini CLI, Antigravity, OpenCode, Pi                                                                 |             ✓              |               ✓                |
+| Codex, and with it the ChatGPT desktop app, which [shares its settings](https://learn.chatgpt.com/docs/extend/mcp) |             ✓              |               ✓                |
+| Claude Desktop, Cursor                                                                                             |             ✓              |               –                |
+| T3 Code                                                                                                            | ✓ through the apps it runs |   ✓ through the apps it runs   |
+| Any other app that can start an MCP server                                                                         |     `vixi-memory mcp`      |               –                |
 
-An app you connect can search the whole memory, and its past chats are read. For one that you do not connect, the setup asks. Your
-AI can also install it for you: the same line, and then `vixi-memory setup --yes`, which connects every app it finds. Antigravity
+An app you connect can search the whole memory, and its past chats are read if they can be. If you do not connect one, the setup asks
+whether to read its past chats all the same. Your AI can also install it for you: the same line, and then `vixi-memory setup --yes`, which connects every app it finds. Antigravity
 inside T3 Code needs an entry of its own, in T3 Code under **Settings → Tools**.
 
 At first, search works by words only. It also understands meaning once two small models (325 MB) are downloaded and your past
@@ -94,26 +97,27 @@ chats are read.
 
 <section class="tool-part">
 
-## Two devices
+## Two computers
 
 1. On the first, open **Settings → Computers** and pick a way to share.
 2. Install Vixi Memory on the second, choose **I have a code**, and paste the one that the first shows.
 3. Both show the same three numbers. Say so on both.
 
-In the terminal it is `vixi-memory share` on the first and `vixi-memory join <code>` on the second. A bucket is added in the window.
+In the terminal it is `vixi-memory share` on the first and `vixi-memory join <code>` on the second. Both need the same version, so
+update the older one first.
 
 | Way                     | Needs                                                    | Good for                                             |
 | ----------------------- | -------------------------------------------------------- | ---------------------------------------------------- |
 | GitHub, or any git host | `git`, a private repository; for GitHub, `gh` creates it | Computers that are not on at the same time           |
 | Tailscale               | Tailscale on both                                        | Straight between computers, nothing stored elsewhere |
 | A folder                | iCloud Drive, Dropbox, OneDrive, Syncthing, a disk       | People who already have one                          |
-| S3                      | A bucket and a key                                       | Your own storage                                     |
+| S3                      | A bucket and its key, entered in the window              | Your own storage                                     |
 
 While you work, a memory is on the other computer within about a minute over GitHub, and within about 20 seconds over Tailscale
 ([measured](https://github.com/AradHajari/vixi-memory/blob/main/bench/sharing/RESULTS.md#between-two-real-computers)).
 
-Write down the 24 recovery words once: with them a new computer brings
-everything back after you lose all the others. Tailscale alone keeps no copy, so there one of your computers has to be left.
+Write down the 24 recovery words, which **Settings → Computers** shows: with them a new computer brings everything back after you
+lose all the others. Tailscale alone keeps no copy, so there one of your computers has to be left.
 
 </section>
 
@@ -121,16 +125,19 @@ everything back after you lose all the others. Tailscale alone keeps no copy, so
 
 ## What your AI gets
 
-| Tool       | What it does                                                                          |
-| ---------- | ------------------------------------------------------------------------------------- |
-| `recall`   | Finds memories. Only if none fits, or with `chats: true`, what was said in past chats |
-| `remember` | Saves one sentence with a title and its place on the map, or moves one                |
-| `forget`   | Hides something. You can bring it back                                                |
-| `read`     | Opens one of them, with your words that it comes from                                 |
-| `show`     | Shows you the map, inside the chat in apps that can, such as T3 Code                  |
+| Tool       | What it does                                                                                                              |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `recall`   | Finds memories that answer, and the nearest others. Only if none fits, or with `chats: true`, what was said in past chats |
+| `remember` | Saves one sentence with a title and its place on the map, or moves one                                                    |
+| `forget`   | Hides something. You can bring it back                                                                                    |
+| `read`     | Opens one of them, with your words that it comes from                                                                     |
+| `show`     | Shows you the map, inside the chat in apps that can, such as T3 Code                                                      |
 
 Each chat begins with an outline of your map and the memories that matter most there, in at most 400 tokens. With the
 descriptions of the tools that is about 900. Nothing else is added to your prompts.
+
+What no AI may ever miss, such as an allergy, belongs in _Me › Must know_. What you approved there, or said in your own words, comes
+with every answer, up to 12 memories.
 
 </section>
 
@@ -139,7 +146,7 @@ descriptions of the tools that is about 900. Nothing else is added to your promp
 ## What you see
 
 - **The map**, with `vixi-memory open`. Zoom in and the memories say what they are called. There is a list, too.
-- **In the chat.** Apps that can show windows in a chat, such as T3 Code and Vixi, show a small branch of the map where your
+- **In the chat.** Apps that can show windows in a chat, such as T3 Code and [Vixi](https://tavix.dev), show a small branch of the map where your
   AI used or saved a memory.
 
   ![A card in a chat: the memories that were used, at their place on the map](https://raw.githubusercontent.com/AradHajari/vixi-memory/main/docs/pictures/card.png)
@@ -183,7 +190,7 @@ sets, where Vixi Memory loses, and how everything was measured.
 ## Good to know
 
 - **Not on websites and phones.** It works with apps that can start a program on your computer (MCP). The ChatGPT, Claude and
-  Gemini websites and phone apps cannot, so your devices are computers today.
+  Gemini websites and phone apps cannot.
 - **Forget** hides and can be undone. **Erase** deletes the text on all your computers, and only you can do it. Before that,
   you see which memories go along. A shared place that none of your computers uses any more keeps what lies there, encrypted:
   delete that by hand.
@@ -201,7 +208,7 @@ sets, where Vixi Memory loses, and how everything was measured.
 - **A damaged memory file** is repaired with `vixi-memory repair`, which saves everything that can still be read.
 - **Uninstall** with `vixi-memory uninstall`. Your memory stays in `~/.vixi/memory` until you delete that folder.
 - **Until 0.2 it was called Nightbook.** Updating takes everything over. On Windows such a memory stays in its folder,
-  `~/.nightbook`.
+  `.nightbook` in your user folder.
 - The whole command line: `vixi-memory --help`.
 
 </section>

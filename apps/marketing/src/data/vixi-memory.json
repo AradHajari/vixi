@@ -1,11 +1,14 @@
 {
-  "commit": "b79a53e",
+  "commit": "f345399",
   "cost": {
-    "answerTokens": 300,
-    "questions": 18,
-    "memories": 139,
+    "answerTokens": 450,
     "startTokens": 400,
     "modelsMb": 325
+  },
+  "finds": {
+    "mattering": [77, 97],
+    "atOnce": 16,
+    "mustKnow": 12
   },
   "compare": {
     "questions": 235,
@@ -25,6 +28,6 @@
     "one-map.mp4": "4382d448",
     "one-map.jpg": "aade6d0d",
     "card.png": "6826926c",
-    "window.html": "06a81ce4"
+    "window.html": "b7f22a6b"
   }
 }

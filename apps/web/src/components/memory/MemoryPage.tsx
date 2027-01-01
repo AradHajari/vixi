@@ -175,7 +175,8 @@ function UpdateNightbook({
       <p className="w-full">
         <T>
           Nightbook is now called Vixi Memory. To update it, run this in a terminal on{" "}
-          <Var>{computer}</Var>. It takes your memory over.
+          <Var>{computer}</Var>, then restart your AI apps. It takes your memory over. Update your
+          other computers too.
         </T>
       </p>
       <CommandBlock className={`min-w-64 flex-1 ${WHOLE_COMMAND}`} command={command} />

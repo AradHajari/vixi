@@ -24,9 +24,18 @@ function found(text, pattern, what) {
 const numbers = (pattern, what) =>
   found(prose, pattern, what).map((n) => Number(n.replaceAll(",", "")));
 
-const [answerTokens, questions, memories] = numbers(
-  /takes about (\d+) tokens and a third of a second \(the median of (\d+) questions to a real map of (\d+) memories\)/,
+const [answerTokens] = numbers(
+  /takes about (\d+) tokens and a third of a second/,
   "What an answer costs",
+);
+const mattering = numbers(
+  /apps got (\d+) to (\d+)% of the memories that mattered, depending on how they asked/,
+  "How much of what matters an app gets",
+);
+const [atOnce] = numbers(/it gets up to (\d+) memories/, "How many memories an app gets");
+const [mustKnow] = numbers(
+  /comes with every answer, up to (\d+) memories/,
+  "How many memories come with every answer",
 );
 const [startTokens] = numbers(/in at most (\d+) tokens/, "What the start of a chat costs");
 const [modelsMb] = numbers(/two small models \((\d+) MB\)/, "The size of the models");
@@ -137,7 +146,8 @@ NodeFS.writeFileSync(
   `${JSON.stringify(
     {
       commit,
-      cost: { answerTokens, questions, memories, startTokens, modelsMb },
+      cost: { answerTokens, startTokens, modelsMb },
+      finds: { mattering, atOnce, mustKnow },
       compare: { questions: Number(asked), heads: heads.slice(1), tools },
       versions,
     },
