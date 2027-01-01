@@ -107,7 +107,15 @@ function Nightbook({
     return (
       <>
         {page.data.hasOldNotes ? <OldNotes environmentId={environmentId} /> : null}
-        <NightbookWindow environmentId={environmentId} html={page.data.html} onEnd={setEnded} />
+        <NightbookWindow
+          // Another version has a page of its own, and begins anew.
+          key={page.data.version}
+          environmentId={environmentId}
+          version={page.data.version}
+          html={page.data.html}
+          onUpdated={page.refresh}
+          onEnd={setEnded}
+        />
       </>
     );
   }
