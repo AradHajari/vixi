@@ -151,7 +151,7 @@ export function HairlineList({ rows }: { rows: ReadonlyArray<readonly [string, s
   );
 }
 
-export function CodeBlock({ code }: { code: string }) {
+export function CodeBlock({ code, wraps = false }: { code: string; wraps?: boolean }) {
   const t = useT("common");
   return (
     <div className="relative mt-4 overflow-hidden rounded-[20px] bg-[#0B0B10] text-[#E6E6EB] ring-1 ring-white/10">
@@ -169,7 +169,16 @@ export function CodeBlock({ code }: { code: string }) {
         tabIndex={0}
         className="overflow-x-auto p-5 pt-14 font-mono text-[13.5px] leading-[1.75] sm:pe-24 sm:pt-5"
       >
-        <code>{code}</code>
+        <code>
+          {wraps
+            ? code.split(/(?<=\/)(?!\/)/).map((part, i) => (
+                <Fragment key={part}>
+                  {i > 0 && <wbr />}
+                  {part}
+                </Fragment>
+              ))
+            : code}
+        </code>
       </pre>
     </div>
   );
@@ -180,6 +189,8 @@ export interface InstallStep {
   text: ReactNode;
   /** Several are ways to do the same, each with its own copy button. */
   code?: string | readonly string[];
+  /** The page shows all of the code, and an address goes on in the next line after a slash. */
+  wraps?: boolean;
 }
 
 export function InstallSteps({ steps }: { steps: readonly InstallStep[] }) {
@@ -196,7 +207,7 @@ export function InstallSteps({ steps }: { steps: readonly InstallStep[] }) {
           <div className="feature-note min-w-0 pt-1">
             <p className="text-[17px] leading-relaxed text-ink">{step.text}</p>
             {[step.code ?? []].flat().map((code) => (
-              <CodeBlock key={code} code={code} />
+              <CodeBlock key={code} code={code} wraps={step.wraps} />
             ))}
           </div>
         </li>
