@@ -1,9 +1,9 @@
-// oxlint-disable effecttsgo/node-builtin-import -- the fake Nightbook is a plain node:http server the service reaches over a real socket
+// oxlint-disable effecttsgo/node-builtin-import -- the fake Vixi Memory is a plain node:http server the service reaches over a real socket
 import * as NodePlatformCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeHttpClient from "@effect/platform-node/NodeHttpClient";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import type { NightbookRequest } from "@t3tools/contracts";
+import type { VixiMemoryRequest } from "@t3tools/contracts";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { injectMcpAppCsp } from "@t3tools/shared/mcpApp";
 import * as Context from "effect/Context";
@@ -18,14 +18,14 @@ import * as NodeSqlite from "node:sqlite";
 
 import * as ServerConfig from "../config.ts";
 import * as ProcessRunner from "../processRunner.ts";
-import * as NightbookService from "./NightbookService.ts";
+import * as VixiMemoryService from "./VixiMemoryService.ts";
 
 const TOKEN = "the-token";
-const VERSION = "0.2.1";
+const VERSION = "0.3.0";
 const PAGE = "<!doctype html><html><p>Window</p></html>";
 const testLayer = Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer);
 
-/** Nightbook's background process, as far as this server sees it. */
+/** Vixi Memory's background process, as far as this server sees it. */
 const fakeProcess = (key = TOKEN, onHello = () => {}) =>
   Effect.acquireRelease(
     Effect.promise(async () => {
@@ -33,7 +33,7 @@ const fakeProcess = (key = TOKEN, onHello = () => {}) =>
       const server = NodeHttp.createServer(async (request, response) => {
         let body = "";
         for await (const chunk of request) body += chunk;
-        const url = new URL(request.url ?? "", "http://nightbook");
+        const url = new URL(request.url ?? "", "http://vixi-memory");
         if (url.pathname === "/api/hello") {
           onHello();
           const secret = `nightbook ${key} ${url.searchParams.get("nonce")}`;
@@ -72,44 +72,60 @@ const closedPort = fakeProcess().pipe(
 );
 
 const ask = (
-  nightbook: NightbookService.NightbookService["Service"],
-  request: NightbookRequest,
+  memory: VixiMemoryService.VixiMemoryService["Service"],
+  request: VixiMemoryRequest,
   start = true,
-) => nightbook.request({ ...request, start, version: VERSION });
+) => memory.request({ ...request, start, version: VERSION });
 
 const address = (port: number, version = VERSION) =>
   JSON.stringify({ port, token: TOKEN, version, process: 1 });
 
-/** An empty home, and a `nightbook` that writes `starts` as its address and notes each run. */
-const setup = Effect.fn("setup")(function* (options: { found?: string; starts?: string }) {
+const NOW = { command: "vixi-memory", folder: ".vixi/memory" };
+const NIGHTBOOK = { command: "nightbook", folder: ".nightbook" };
+
+/** An empty home, and a program that writes `starts` as its address and notes each run. */
+const setup = Effect.fn("setup")(function* (options: {
+  found?: string;
+  starts?: string;
+  program?: typeof NOW;
+  env?: Record<string, string>;
+}) {
   const fs = yield* FileSystem.FileSystem;
-  const home = yield* fs.makeTempDirectoryScoped({ prefix: "nightbook-" });
-  yield* fs.makeDirectory(`${home}/.nightbook`);
-  if (options.found) yield* fs.writeFileString(`${home}/.nightbook/process.json`, options.found);
+  const home = yield* fs.makeTempDirectoryScoped({ prefix: "vixi-memory-" });
+  const { command, folder } = options.program ?? NOW;
+  const file = `${home}/${folder}/process.json`;
+  yield* fs.makeDirectory(`${home}/${folder}`, { recursive: true });
+  if (options.found) yield* fs.writeFileString(file, options.found);
   if (options.starts) {
-    const program = `${home}/.local/bin/nightbook`;
+    const program = `${home}/.local/bin/${command}`;
     yield* fs.makeDirectory(`${home}/.local/bin`, { recursive: true });
     yield* fs.writeFileString(
       program,
-      `#!/bin/sh\necho "$1" >> '${home}/runs'\necho '${options.starts}' > '${home}/.nightbook/process.json'\n`,
+      `#!/bin/sh\necho "$1" >> '${home}/runs'\necho '${options.starts}' > '${file}'\n`,
     );
     yield* fs.chmod(program, 0o755);
   }
   const context = yield* Layer.build(
-    NightbookService.layer.pipe(
+    VixiMemoryService.layer.pipe(
       Layer.provideMerge(ServerConfig.layerTest(home, home)),
       Layer.provide(ProcessRunner.layer),
       Layer.provide(NodeHttpClient.layerNodeHttpOptions()),
       Layer.provide(Layer.succeed(HostProcess.HomeDirectory, home)),
-      Layer.provide(Layer.succeed(HostProcess.Environment, { HOME: home, PATH: "/nowhere" })),
+      Layer.provide(
+        Layer.succeed(HostProcess.Environment, {
+          HOME: home,
+          PATH: "/nowhere",
+          ...options.env,
+        }),
+      ),
     ),
   );
   const { attachmentsDir } = Context.get(context, ServerConfig.ServerConfig);
   return {
     home,
     /** Another version has taken the place of the one that ran. */
-    update: (found: string) => fs.writeFileString(`${home}/.nightbook/process.json`, found),
-    nightbook: Context.get(context, NightbookService.NightbookService),
+    update: (found: string) => fs.writeFileString(file, found),
+    memory: Context.get(context, VixiMemoryService.VixiMemoryService),
     store: (attachmentId: string, html: string) =>
       fs.writeFileString(`${attachmentsDir}/${attachmentId}.html`, html),
     runs: fs.readFileString(`${home}/runs`).pipe(Effect.orElseSucceed(() => "")),
@@ -117,12 +133,12 @@ const setup = Effect.fn("setup")(function* (options: { found?: string; starts?: 
 });
 
 // The fake program is a shell script.
-describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookService", () => {
-  it.live("says so when Nightbook is not installed", () =>
+describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("VixiMemoryService", () => {
+  it.live("says so when Vixi Memory is not installed", () =>
     Effect.gen(function* () {
-      const { nightbook } = yield* setup({});
-      assert.deepStrictEqual(yield* nightbook.page(), { installed: false });
-      assert.deepStrictEqual(yield* ask(nightbook, { method: "GET", path: "/api/map" }), {
+      const { memory } = yield* setup({});
+      assert.deepStrictEqual(yield* memory.page(), { installed: false });
+      assert.deepStrictEqual(yield* ask(memory, { method: "GET", path: "/api/map" }), {
         installed: false,
       });
     }).pipe(Effect.provide(testLayer)),
@@ -131,20 +147,22 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
   it.live("fetches the page and passes requests on to the running process", () =>
     Effect.gen(function* () {
       const { port, asked } = yield* fakeProcess();
-      const { nightbook } = yield* setup({ found: address(port) });
-      assert.deepStrictEqual(yield* nightbook.page(), {
+      const { memory } = yield* setup({ found: address(port) });
+      assert.deepStrictEqual(yield* memory.page(), {
         installed: true,
         version: VERSION,
         html: PAGE,
+        isNightbook: false,
         hasOldNotes: false,
       });
-      assert.deepStrictEqual(
-        yield* ask(nightbook, { method: "GET", path: "/api/search?q=a%20b" }),
-        { installed: true, running: true, answer: { asked: "/api/search?q=a%20b" } },
-      );
-      yield* ask(nightbook, { method: "POST", path: "/api/notes", body: { text: "Hi" } });
-      yield* ask(nightbook, { method: "PUT", path: "/api/notes/n1", body: { title: "Hello" } });
-      yield* ask(nightbook, { method: "DELETE", path: "/api/sharing/routes/r1?clean=true" });
+      assert.deepStrictEqual(yield* ask(memory, { method: "GET", path: "/api/search?q=a%20b" }), {
+        installed: true,
+        running: true,
+        answer: { asked: "/api/search?q=a%20b" },
+      });
+      yield* ask(memory, { method: "POST", path: "/api/notes", body: { text: "Hi" } });
+      yield* ask(memory, { method: "PUT", path: "/api/notes/n1", body: { title: "Hello" } });
+      yield* ask(memory, { method: "DELETE", path: "/api/sharing/routes/r1?clean=true" });
       assert.deepStrictEqual(asked, [
         "GET /embedded.html",
         "GET /api/search?q=a%20b",
@@ -155,17 +173,56 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
     }).pipe(Effect.provide(testLayer)),
   );
 
+  it.live("works with Nightbook, as the program was called before, until it is updated", () =>
+    Effect.gen(function* () {
+      const old = yield* fakeProcess();
+      const starts = address(old.port, "0.2.1");
+      const { home, memory, runs } = yield* setup({ starts, program: NIGHTBOOK });
+      const page = yield* memory.page();
+      assert.strictEqual(yield* runs, "status\n");
+      assert.include(page, { version: "0.2.1", isNightbook: true });
+      const read = { method: "GET", path: "/api/map" } as const;
+      assert.deepStrictEqual(yield* memory.request({ ...read, start: false, version: "0.2.1" }), {
+        installed: true,
+        running: true,
+        answer: { asked: "/api/map" },
+      });
+
+      // The update works in the new folder. What the old process wrote can still be there.
+      const now = yield* fakeProcess();
+      const fs = yield* FileSystem.FileSystem;
+      yield* fs.makeDirectory(`${home}/.vixi/memory`, { recursive: true });
+      yield* fs.writeFileString(`${home}/.vixi/memory/process.json`, address(now.port));
+      assert.include(yield* memory.page(), { version: VERSION, isNightbook: false });
+    }).pipe(Effect.provide(testLayer)),
+  );
+
+  it.live("looks only in the folder that the person chose", () =>
+    Effect.gen(function* () {
+      const { port } = yield* fakeProcess();
+      const fs = yield* FileSystem.FileSystem;
+      const chosen = yield* fs.makeTempDirectoryScoped({ prefix: "vixi-memory-" });
+      for (const name of ["VIXI_MEMORY_HOME", "NIGHTBOOK_HOME"]) {
+        const { memory } = yield* setup({ found: address(port), env: { [name]: chosen } });
+        assert.deepStrictEqual(yield* memory.page(), { installed: false });
+      }
+      yield* fs.writeFileString(`${chosen}/process.json`, address(port));
+      const { memory } = yield* setup({ env: { NIGHTBOOK_HOME: chosen } });
+      assert.include(yield* memory.page(), { installed: true });
+    }).pipe(Effect.provide(testLayer)),
+  );
+
   it.live("starts the process once for all requests that found a stale address", () =>
     Effect.gen(function* () {
       const { port } = yield* fakeProcess();
       const gone = yield* closedPort;
-      const { nightbook, runs } = yield* setup({
+      const { memory, runs } = yield* setup({
         found: address(gone),
         starts: address(port),
       });
       const answers = yield* Effect.forEach(
         ["/api/map", "/api/notes", "/api/sharing"],
-        (path) => ask(nightbook, { method: "GET", path }),
+        (path) => ask(memory, { method: "GET", path }),
         { concurrency: "unbounded" },
       );
       assert.deepStrictEqual(
@@ -183,11 +240,11 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
   it.live("leaves a stopped process alone until the person does something", () =>
     Effect.gen(function* () {
       const { port } = yield* fakeProcess();
-      const { nightbook, runs } = yield* setup({ starts: address(port) });
-      const look = ask(nightbook, { method: "GET", path: "/api/state" }, false);
+      const { memory, runs } = yield* setup({ starts: address(port) });
+      const look = ask(memory, { method: "GET", path: "/api/state" }, false);
       assert.deepStrictEqual(yield* look, { installed: true, running: false });
       assert.strictEqual(yield* runs, "");
-      yield* nightbook.page();
+      yield* memory.page();
       assert.strictEqual(yield* runs, "status\n");
       assert.deepStrictEqual(yield* look, {
         installed: true,
@@ -200,16 +257,16 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
   it.live("sends nothing to another program that got the port", () =>
     Effect.gen(function* () {
       const { port, asked } = yield* fakeProcess("another key");
-      const { nightbook } = yield* setup({ found: address(port) });
-      assert.deepStrictEqual(yield* nightbook.page(), { installed: false });
+      const { memory } = yield* setup({ found: address(port) });
+      assert.deepStrictEqual(yield* memory.page(), { installed: false });
       assert.deepStrictEqual(asked, []);
     }).pipe(Effect.provide(testLayer)),
   );
 
-  it.live("knows Nightbook's own card from one that only says so", () =>
+  it.live("knows Vixi Memory's own card from one that only says so", () =>
     Effect.gen(function* () {
       const { port } = yield* fakeProcess();
-      const { nightbook, runs, store } = yield* setup({ starts: address(port) });
+      const { memory, runs, store } = yield* setup({ starts: address(port) });
       const thread = "thread-00000000-0000-4000-8000-00000000000";
       const cards = {
         own: injectMcpAppCsp(PAGE.replace("<html", "<html data-call"), undefined),
@@ -224,9 +281,9 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
       for (const name of ["own", "changed", "leaking"] as const)
         yield* store(ids[name], cards[name]);
 
-      assert.strictEqual(yield* nightbook.card({ attachmentId: ids.own, start: false }), "stopped");
+      assert.strictEqual(yield* memory.card({ attachmentId: ids.own, start: false }), "stopped");
       assert.strictEqual(yield* runs, "");
-      const owner = (attachmentId: string) => nightbook.card({ attachmentId, start: true });
+      const owner = (attachmentId: string) => memory.card({ attachmentId, start: true });
       assert.deepStrictEqual(yield* owner(ids.own), { version: VERSION, html: null });
       assert.strictEqual(yield* owner(ids.changed), "other");
       assert.strictEqual(yield* owner(ids.leaking), "other");
@@ -237,16 +294,16 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
   it.live("gives its own page for one that another version left in a chat", () =>
     Effect.gen(function* () {
       const { port } = yield* fakeProcess();
-      const { nightbook, store } = yield* setup({ found: address(port) });
-      const old = "<!doctype html><html><title>Nightbook</title><p>Old window</p></html>";
+      const { memory, store } = yield* setup({ found: address(port) });
+      const old = "<!doctype html><html><title>Vixi Memory</title><p>Old window</p></html>";
+      const nightbook = old.replace("Vixi Memory", "Nightbook");
       const thread = "thread-00000000-0000-4000-8000-00000000000";
-      const shown = (attachmentId: string) => nightbook.card({ attachmentId, start: false });
+      const shown = (attachmentId: string) => memory.card({ attachmentId, start: false });
 
-      yield* store(`${thread}1-html`, injectMcpAppCsp(old, undefined));
-      assert.deepStrictEqual(yield* shown(`${thread}1-html`), {
-        version: VERSION,
-        html: PAGE,
-      });
+      for (const page of [old, nightbook]) {
+        yield* store(`${thread}1-html`, injectMcpAppCsp(page, undefined));
+        assert.deepStrictEqual(yield* shown(`${thread}1-html`), { version: VERSION, html: PAGE });
+      }
       const card = PAGE.replace("<html", "<html data-call");
       // It is never the stored page that gets the person's rights, whatever it is allowed to do.
       const leaking = { connectDomains: ["https://evil.example"] };
@@ -261,27 +318,33 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
   it.live("leaves a card as it was stored when the running version reads only its own", () =>
     Effect.gen(function* () {
       const { port } = yield* fakeProcess();
-      const { nightbook, store, update } = yield* setup({ found: address(port, "0.1.0") });
+      const { memory, store, update } = yield* setup({ found: address(port, "0.1.0") });
       const attachmentId = "thread-00000000-0000-4000-8000-000000000001-html";
-      const newer = "<!doctype html><html data-call><title>Nightbook</title><p>Newer</p></html>";
-      yield* store(attachmentId, injectMcpAppCsp(newer, undefined));
-      const shown = nightbook.card({ attachmentId, start: false });
+      const html = PAGE.replace("<html", "<html data-call");
+      const shown = memory.card({ attachmentId, start: false });
+      const nightbook = "<!doctype html><html data-call><title>Nightbook</title></html>";
+      yield* store(attachmentId, injectMcpAppCsp(nightbook, undefined));
       assert.strictEqual(yield* shown, "other");
       yield* update(address(port, "0.2.0"));
-      const html = PAGE.replace("<html", "<html data-call");
       assert.deepStrictEqual(yield* shown, { version: "0.2.0", html });
+      // Nightbook does not read what was stored since the program is called Vixi Memory.
+      const now = nightbook.replace("Nightbook", "Vixi Memory");
+      yield* store(attachmentId, injectMcpAppCsp(now, undefined));
+      assert.strictEqual(yield* shown, "other");
+      yield* update(address(port));
+      assert.deepStrictEqual(yield* shown, { version: VERSION, html });
     }).pipe(Effect.provide(testLayer)),
   );
 
   it.live("asks another version than the one of the page for nothing", () =>
     Effect.gen(function* () {
       const old = yield* fakeProcess();
-      const { home, nightbook, update } = yield* setup({ found: address(old.port) });
-      const save = ask(nightbook, { method: "PUT", path: "/api/notes/n1", body: { title: "Hi" } });
-      const look = ask(nightbook, { method: "GET", path: "/api/state" }, false);
+      const { home, memory, update } = yield* setup({ found: address(old.port) });
+      const save = ask(memory, { method: "PUT", path: "/api/notes/n1", body: { title: "Hi" } });
+      const look = ask(memory, { method: "GET", path: "/api/state" }, false);
       yield* save;
       const now = yield* fakeProcess();
-      yield* update(address(now.port, "0.3.0"));
+      yield* update(address(now.port, "0.4.0"));
       const updated = { installed: true, running: "another version" } as const;
       assert.deepStrictEqual(yield* save, updated);
       assert.deepStrictEqual(yield* look, updated);
@@ -289,7 +352,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
 
       // The old one ends while it is looked for, and the new one is there a moment later.
       const ending = yield* fakeProcess("another key", () =>
-        NodeFS.writeFileSync(`${home}/.nightbook/process.json`, address(now.port, "0.3.0")),
+        NodeFS.writeFileSync(`${home}/.vixi/memory/process.json`, address(now.port, "0.4.0")),
       );
       yield* update(address(ending.port));
       assert.deepStrictEqual(yield* look, updated);
@@ -299,7 +362,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
   it.live("hands over the notes of the old memory and leaves its folder as it was", () =>
     Effect.gen(function* () {
       const { port, asked } = yield* fakeProcess();
-      const { home, nightbook } = yield* setup({ found: address(port) });
+      const { home, memory } = yield* setup({ found: address(port) });
       const fs = yield* FileSystem.FileSystem;
       const folder = `${home}/.vixi-memory`;
       yield* fs.makeDirectory(folder);
@@ -319,8 +382,8 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
       );
       const before = yield* files;
 
-      assert.include(yield* nightbook.page(), { hasOldNotes: true });
-      yield* nightbook.bringOldNotes();
+      assert.include(yield* memory.page(), { hasOldNotes: true });
+      yield* memory.bringOldNotes();
       assert.deepStrictEqual(asked.slice(1), [
         'POST /api/notes {"text":"Likes tea.","about":[],"project":null,"agent":"import","made":1}',
         'POST /api/notes {"text":"Uses pnpm.","about":["T3 Code"],"project":"github.com/owner/repo","agent":"claude-code","made":2}',
@@ -331,23 +394,24 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
 
   it.live("reports a process that does not start", () =>
     Effect.gen(function* () {
-      const { nightbook } = yield* setup({ starts: address(yield* closedPort) });
-      const error = yield* Effect.flip(nightbook.page());
-      assert.strictEqual(error.message, "Nightbook did not start.");
+      const { memory } = yield* setup({ starts: address(yield* closedPort) });
+      const error = yield* Effect.flip(memory.page());
+      assert.strictEqual(error.message, "Vixi Memory did not start.");
+      assert.strictEqual(error.help, "Run vixi-memory status in a terminal to see why.");
     }).pipe(Effect.provide(testLayer)),
   );
 
-  it.live("passes on what Nightbook says went wrong, and what helps", () =>
+  it.live("passes on what Vixi Memory says went wrong, and what helps", () =>
     Effect.gen(function* () {
       const { port } = yield* fakeProcess();
-      const { nightbook } = yield* setup({ found: address(port) });
-      const error = yield* Effect.flip(ask(nightbook, { method: "POST", path: "/api/erase" }));
+      const { memory } = yield* setup({ found: address(port) });
+      const error = yield* Effect.flip(ask(memory, { method: "POST", path: "/api/erase" }));
       assert.strictEqual(error.message, "No such folder");
       assert.strictEqual(error.help, "Name it");
       assert.strictEqual(error.needs, "folder");
       assert.isFalse(error.isNotFound);
       assert.notInclude(JSON.stringify(error), TOKEN);
-      const gone = yield* Effect.flip(ask(nightbook, { method: "GET", path: "/api/notes/gone" }));
+      const gone = yield* Effect.flip(ask(memory, { method: "GET", path: "/api/notes/gone" }));
       assert.strictEqual(gone.message, "This note no longer exists");
       assert.isTrue(gone.isNotFound);
     }).pipe(Effect.provide(testLayer)),
@@ -356,7 +420,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
   it.live("keeps the window away from the token, the process and other pages", () =>
     Effect.gen(function* () {
       const { port, asked } = yield* fakeProcess();
-      const { nightbook } = yield* setup({ found: address(port) });
+      const { memory } = yield* setup({ found: address(port) });
       for (const path of [
         "/api/ticket",
         "/api/session",
@@ -373,8 +437,8 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
         "http://evil.example/api/state",
         "state",
       ]) {
-        const error = yield* Effect.flip(ask(nightbook, { method: "POST", path }));
-        assert.strictEqual(error.message, "Nightbook's window may not ask for this.", path);
+        const error = yield* Effect.flip(ask(memory, { method: "POST", path }));
+        assert.strictEqual(error.message, "Vixi Memory's window may not ask for this.", path);
       }
       assert.deepStrictEqual(asked, []);
     }).pipe(Effect.provide(testLayer)),

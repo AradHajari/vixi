@@ -8,7 +8,7 @@ class OldMemoryError extends Schema.TaggedError<OldMemoryError>()("OldMemoryErro
   cause: Schema.Defect(),
 }) {}
 
-/** A note as Nightbook takes it in. With an agent, it waits there for the person's yes. */
+/** A note as Vixi Memory takes it in. With an agent, it waits there for the person's yes. */
 const OldNote = Schema.Struct({
   text: Schema.String,
   about: Schema.fromJsonString(Schema.Array(Schema.String)),
@@ -19,7 +19,7 @@ const OldNote = Schema.Struct({
 const decodeOldNotes = Schema.decodeUnknownEffect(Schema.Array(OldNote));
 
 // `you` stood for the person in `about`, and as the source for what they wrote themselves.
-// Projects had no host in their name, and Nightbook's have one.
+// Projects had no host in their name, and Vixi Memory's have one.
 const NOTES = `
   SELECT text, created AS made,
     iif(source = 'you', 'import', source) AS agent,
@@ -30,7 +30,7 @@ const NOTES = `
   FROM memory WHERE gone = 0 ORDER BY created`;
 
 /**
- * The notes of the memory that Vixi had before Nightbook. Even reading a SQLite file in place can
+ * The notes of an older Vixi Memory, which was another program. Even reading a SQLite file in place can
  * write beside it, and an agent may still be using this one, so a copy is read.
  */
 export const readOldNotes = Effect.fn("readOldNotes")(function* (folder: string) {

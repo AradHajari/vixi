@@ -488,9 +488,9 @@
       "types": "./src/state/unstartedThreadModel.ts",
       "default": "./src/state/unstartedThreadModel.ts"
     },
-    "./state/nightbook": {
-      "types": "./src/state/nightbook.ts",
-      "default": "./src/state/nightbook.ts"
+    "./state/vixiMemory": {
+      "types": "./src/state/vixiMemory.ts",
+      "default": "./src/state/vixiMemory.ts"
     },
     "./state/issue-trackers": {
       "types": "./src/state/issueTrackers.ts",

@@ -41,16 +41,16 @@ const asset = vi.hoisted(() => ({ html: "", proof: undefined as string | undefin
 const commands = vi.hoisted(() => ({
   labels: [] as Array<string>,
   owner: "other" as unknown,
-  /** The version of Nightbook that runs. */
+  /** The version of Vixi Memory that runs. */
   version: "0.2.1",
-  nightbook: [] as Array<unknown>,
+  memory: [] as Array<unknown>,
   item: undefined as unknown,
 }));
 const setup = (html: string, proof: string | null = DOCUMENT_PROOF) => {
   asset.html = html;
   asset.proof = proof ?? undefined;
   commands.labels = [];
-  commands.nightbook = [];
+  commands.memory = [];
   commands.version = "0.2.1";
   commands.item = undefined;
 };
@@ -59,10 +59,10 @@ vi.mock(import("~/state/use-atom-command"), () => ({
   useAtomCommand: ((command: { readonly label: string }) =>
     async (value: { readonly input: { readonly version?: string } }) => {
       commands.labels.push(command.label);
-      if (command.label.endsWith("nightbook:card"))
+      if (command.label.endsWith("vixi-memory:card"))
         return { _tag: "Success", value: commands.owner };
-      if (command.label.endsWith("nightbook:request")) {
-        commands.nightbook.push(value.input);
+      if (command.label.endsWith("vixi-memory:request")) {
+        commands.memory.push(value.input);
         return {
           _tag: "Success",
           value:
@@ -92,7 +92,7 @@ vi.mock(import("~/assets/longLivedAssetUrls"), () => ({
   }),
 }));
 
-import { NightbookWindow } from "../memory/NightbookWindow";
+import { VixiMemoryWindow } from "../memory/VixiMemoryWindow";
 import { McpAppFrame } from "./McpAppFrame";
 import { attachMcpAppDocumentLink } from "./mcpAppDocumentLink";
 
@@ -219,9 +219,13 @@ describe("McpAppFrame", () => {
     );
   });
 
-  it.each(["nightbook", "other"])(
-    "sends the requests of a Nightbook card to Nightbook only when the page is its own: %s",
-    async (owner) => {
+  it.each([
+    { name: "vixi-memory", isOwn: true },
+    { name: "nightbook", isOwn: true },
+    { name: "vixi-memory", isOwn: false },
+  ])(
+    "sends the requests of a $name card to Vixi Memory only when the page is its own: $isOwn",
+    async ({ name, isOwn }) => {
       const change = { method: "PUT", path: "/api/notes/n1", body: { title: "Tea" } };
       setup(
         injectMcpAppDocumentBootstrap(
@@ -230,19 +234,19 @@ const ask = (id, method, params) => parent.postMessage({ jsonrpc: "2.0", id, met
 let answers = 0, mayWrite = false;
 addEventListener("message", (event) => {
   const context = event.data?.id === "init" ? event.data.result.hostContext : event.data?.method === "ui/notifications/host-context-changed" ? event.data.params : {};
-  mayWrite ||= context.nightbook?.write === true;
+  mayWrite ||= context["${name}"]?.write === true;
   if (event.data?.id === 1 || event.data?.id === 2) answers += 1;
-  if (answers === 2 && mayWrite === ${owner === "nightbook"}) ${sizeChanged(222)}
+  if (answers === 2 && mayWrite === ${isOwn}) ${sizeChanged(222)}
 });
 ask("init", "ui/initialize", {});
 ask(undefined, "ui/notifications/initialized", {});
-ask(1, "resources/read", { uri: "nightbook://api/around?ids=n1" });
+ask(1, "resources/read", { uri: "ui://${name}/api/around?ids=n1" });
 ask(2, "tools/call", { name: "window", arguments: ${JSON.stringify(change)} });
 </script>`,
           DOCUMENT_PROOF,
         ),
       );
-      commands.owner = owner === "nightbook" ? { version: "0.2.1", html: null } : owner;
+      commands.owner = isOwn ? { version: "0.2.1", html: null } : "other";
       await using screen = await render(
         <McpAppFrame
           environmentId={EnvironmentId.make("environment")}
@@ -252,18 +256,17 @@ ask(2, "tools/call", { name: "window", arguments: ${JSON.stringify(change)} });
           revision="1"
           app={{
             attachmentId: "attachment",
-            server: "nightbook",
+            server: name,
             tool: "recall",
-            resourceUri: "ui://nightbook/card",
+            resourceUri: `ui://${name}/card`,
           }}
           onSendMessage={undefined}
         />,
       );
-      const frame = screen.getByTitle("nightbook app").element() as HTMLIFrameElement;
+      const frame = screen.getByTitle(`${name} app`).element() as HTMLIFrameElement;
       await expect.element(frame.parentElement!.parentElement!).toHaveStyle({ height: "222px" });
-      const isOwn = owner === "nightbook";
-      // Nobody clicked, so the read must not start a Nightbook that was stopped.
-      expect(commands.nightbook).toEqual(
+      // Nobody clicked, so the read must not start a Vixi Memory that was stopped.
+      expect(commands.memory).toEqual(
         isOwn
           ? [
               { method: "GET", path: "/api/around?ids=n1", start: false, version: "0.2.1" },
@@ -275,30 +278,35 @@ ask(2, "tools/call", { name: "window", arguments: ${JSON.stringify(change)} });
     },
   );
 
-  it("shows a card of an older Nightbook with the page of the running one", async () => {
-    const page = (height: number, more = "") => `<!doctype html><html data-call><script>
+  it("shows a card of an older Vixi Memory with the page of the running one", async () => {
+    const page = (
+      name: string,
+      height: number,
+      more = "",
+    ) => `<!doctype html><html data-call><script>
 const ask = (id, method, params) => parent.postMessage({ jsonrpc: "2.0", id, method, params }, "*");
 let mayWrite;
 addEventListener("message", (event) => {
-  if (event.data?.id === "init") mayWrite = event.data.result.hostContext.nightbook?.write === true;
+  if (event.data?.id === "init") mayWrite = event.data.result.hostContext["${name}"]?.write === true;
   // It has to hear of the call too, or it has nothing to show.
   if (event.data?.params?.content?.[0].text === "Saved as [n1]." && mayWrite === ${height === 222}) ${sizeChanged(height)}
 });
 ask("init", "ui/initialize", {});
 ask(undefined, "ui/notifications/initialized", {});
-ask(1, "resources/read", { uri: "ui://nightbook/api/around?ids=n1&from=${height}" });
+ask(1, "resources/read", { uri: "ui://${name}/api/around?ids=n1&from=${height}" });
 ${more}</script></html>`;
     // The old one asks for two things at once, and may not write with either.
     setup(
       injectMcpAppDocumentBootstrap(
         page(
+          "nightbook",
           111,
           'ask(2, "tools/call", { name: "window", arguments: { method: "POST", path: "/api/mark" } });',
         ),
         DOCUMENT_PROOF,
       ),
     );
-    commands.owner = { version: "0.2.1", html: page(222) };
+    commands.owner = { version: "0.2.1", html: page("vixi-memory", 222) };
     commands.item = {
       type: "dynamic_tool",
       input: { text: "Tea" },
@@ -326,20 +334,20 @@ ${more}</script></html>`;
       expect(frame.parentElement!.parentElement!.style.height).toBe("222px");
     });
     await vi.waitFor(() =>
-      expect(commands.nightbook).toEqual([
+      expect(commands.memory).toEqual([
         { method: "GET", path: "/api/around?ids=n1&from=222", start: false, version: "0.2.1" },
       ]),
     );
     expect(commands.labels.filter((label) => label.includes("mcp-apps:read"))).toEqual([]);
   });
 
-  it("replaces an open card once when Nightbook is updated, and never one in full screen", async () => {
+  it("replaces an open card once when Vixi Memory is updated, and never one in full screen", async () => {
     // Each page asks again when told to, as a window that looks for changes does.
     const page = (version: string) => `<!doctype html><html data-call><body style="margin:0">
 <button style="width:100%;height:100vh">${version}</button><script>
 const ask = (id, method, params) => parent.postMessage({ jsonrpc: "2.0", id, method, params }, "*");
 addEventListener("message", (event) => {
-  if (event.data === "look") ask(1, "resources/read", { uri: "ui://nightbook/api/state" });
+  if (event.data === "look") ask(1, "resources/read", { uri: "ui://vixi-memory/api/state" });
 });
 document.querySelector("button").onclick = () => ask(3, "ui/request-display-mode", { mode: "fullscreen" });
 ask("init", "ui/initialize", {});
@@ -357,23 +365,24 @@ ${sizeChanged(200)}</script></body></html>`;
         revision="1"
         app={{
           attachmentId: "attachment",
-          server: "nightbook",
+          server: "vixi-memory",
           tool: "recall",
-          resourceUri: "ui://nightbook/card",
+          resourceUri: "ui://vixi-memory/card",
         }}
         onSendMessage={undefined}
       />,
     );
-    const frame = () => screen.getByTitle("nightbook app").element() as HTMLIFrameElement;
+    const frame = () => screen.getByTitle("vixi-memory app").element() as HTMLIFrameElement;
     const box = () => frame().parentElement!;
-    const checks = () => commands.labels.filter((label) => label.endsWith("nightbook:card")).length;
-    const asked = () => commands.nightbook.map((input) => (input as { version: string }).version);
+    const checks = () =>
+      commands.labels.filter((label) => label.endsWith("vixi-memory:card")).length;
+    const asked = () => commands.memory.map((input) => (input as { version: string }).version);
     const update = (version: string) => {
       commands.version = version;
       commands.owner = { version, html: page(version) };
     };
     const look = async () => {
-      commands.nightbook = [];
+      commands.memory = [];
       frame().contentWindow!.postMessage("look", "*");
       await vi.waitFor(() => expect(asked()).toHaveLength(1));
     };
@@ -397,7 +406,7 @@ ${sizeChanged(200)}</script></body></html>`;
     expect(checks()).toBe(2);
 
     // Full screen is the whole window, in which the person may be typing.
-    await userEvent.click(screen.getByTitle("nightbook app"));
+    await userEvent.click(screen.getByTitle("vixi-memory app"));
     await vi.waitFor(() => expect(box()).toHaveAttribute("data-mcp-app-fullscreen"));
     update("0.4.0");
     await look();
@@ -409,21 +418,21 @@ ${sizeChanged(200)}</script></body></html>`;
   });
 
   it.each([false, true])(
-    "the Memory page's window goes by itself when Nightbook is updated, unless the person typed: %s",
+    "the Memory page's window goes by itself when Vixi Memory is updated, unless the person typed: %s",
     async (isTyping) => {
       setup("");
       const html = `<!doctype html><html><body style="margin:0">
 <textarea style="width:100%;height:100vh"></textarea><script>
 const ask = (id, method, params) => parent.postMessage({ jsonrpc: "2.0", id, method, params }, "*");
 addEventListener("message", (event) => {
-  if (event.data === "look") ask(1, "resources/read", { uri: "ui://nightbook/api/state" });
+  if (event.data === "look") ask(1, "resources/read", { uri: "ui://vixi-memory/api/state" });
 });
 ask("init", "ui/initialize", {});
 ask(undefined, "ui/notifications/initialized", {});
 </script></body></html>`;
       const onUpdated = vi.fn();
       await using screen = await render(
-        <NightbookWindow
+        <VixiMemoryWindow
           environmentId={EnvironmentId.make("environment")}
           version="0.2.1"
           html={html}
@@ -433,10 +442,10 @@ ask(undefined, "ui/notifications/initialized", {});
       );
       const memory = screen.getByTitle("Memory");
       const look = async () => {
-        commands.nightbook = [];
+        commands.memory = [];
         await vi.waitFor(() => {
           (memory.element() as HTMLIFrameElement).contentWindow!.postMessage("look", "*");
-          expect(commands.nightbook).not.toEqual([]);
+          expect(commands.memory).not.toEqual([]);
         });
       };
       await look();

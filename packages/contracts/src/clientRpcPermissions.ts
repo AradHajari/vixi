@@ -28,9 +28,9 @@ export const CLIENT_GUARDED_RPC_SCOPES = {
   [WS_METHODS.providerMcpSignInComplete]: AuthProvidersManageScope,
   [WS_METHODS.previewClose]: AuthPreviewOperateScope,
   // The memory is personal and shapes every agent, so even reading it takes the right to change settings.
-  [WS_METHODS.nightbookRequest]: AuthSettingsWriteScope,
-  [WS_METHODS.nightbookCard]: AuthSettingsWriteScope,
-  [WS_METHODS.nightbookBringOldNotes]: AuthSettingsWriteScope,
+  [WS_METHODS.vixiMemoryRequest]: AuthSettingsWriteScope,
+  [WS_METHODS.vixiMemoryCard]: AuthSettingsWriteScope,
+  [WS_METHODS.vixiMemoryBringOldNotes]: AuthSettingsWriteScope,
   // Stopping a server signals its processes, as closing a terminal does.
   [WS_METHODS.previewStopLocalServer]: AuthTerminalOperateScope,
   [WS_METHODS.serverRunStorageCleanup]: AuthSettingsWriteScope,

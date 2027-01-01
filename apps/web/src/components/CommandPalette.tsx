@@ -141,7 +141,7 @@ import { useAtomCommand } from "../state/use-atom-command";
 import { useOrchestrationCommand } from "../state/use-orchestration-command";
 import { useAtomQueryRunner } from "../state/use-atom-query-runner";
 import { useScratchProject } from "../hooks/useScratchProject";
-import { useNightbookEnvironments } from "../state/nightbook";
+import { useVixiMemoryEnvironments } from "../state/vixiMemory";
 import { useWorkflowEnvironmentIds } from "./workflows/useWorkflowEnvironmentIds";
 import { useStartTriage } from "../hooks/useStartTriage";
 import { pickTriageEnvironment } from "../lib/triageTarget";
@@ -611,7 +611,7 @@ function OpenCommandPaletteDialog(props: {
           project.id === activeCopyThreadOrDraft.projectId,
       )
     : undefined;
-  const memorySupported = useNightbookEnvironments().length > 0;
+  const memorySupported = useVixiMemoryEnvironments().length > 0;
   const workflowsReachable = useWorkflowEnvironmentIds().length > 0;
   const activeThreadServerConfig = useServerConfigs().get(
     activeThread?.environmentId ?? ("" as EnvironmentId),
@@ -2138,7 +2138,7 @@ function OpenCommandPaletteDialog(props: {
       value: "action:memory",
       searchTerms: [
         "memory",
-        "nightbook",
+        "vixi memory",
         "remember",
         "remembered",
         "facts",

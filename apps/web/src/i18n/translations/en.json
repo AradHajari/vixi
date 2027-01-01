@@ -16735,35 +16735,43 @@
   "ee028b4f46a2c336": "CPU",
   "09cc0b4b5cb9b64b": "Memory",
   "dfcff732f1aa39e6": "Connect to a computer whose settings you may change to see its memory.",
-  "74b25466b36fc47f": "Nightbook is stopped.",
+  "511dd3c03f52c087": "Vixi Memory is stopped.",
   "f0a0e84b2aa03ece": "The window stopped.",
   "7a4e5e17bc86fd03": "Start",
-  "73f23c160081ea7b": [
-    "Nightbook gives all your agents one memory. To install it, run this in a terminal on",
-    " ",
+  "19c5ce3e6903204f": [
+    "Vixi Memory is an open-source memory, shared across your AI providers and devices. To install it, run this in a terminal on ",
     {
       "i": 1,
       "v": "v"
     },
     ":"
   ],
-  "9049f59d2e9399ce": [
-    "Your notes from Vixi's old memory are still in ",
+  "85be74a5d066ea7e": [
+    "Nightbook is now called Vixi Memory. To update it, run this in a terminal on",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ". It takes your memory over."
+  ],
+  "2c6aa611c3028826": [
+    "There are notes from an older Vixi Memory in ",
     {
       "t": "code",
       "i": 1,
       "c": "~/.vixi-memory"
     },
-    ". Nightbook can take them in, and you approve the right ones there."
+    ". You can bring them over, and approve the right ones on the map."
   ],
   "a7d58f4eefcc01b5": "Bring them over",
   "b7e0f99f446f0b71": "No, thanks",
-  "d3bf93f9f2106cd7": "Nightbook was updated. If you typed something here that is not saved, copy it before you load the new window.",
+  "2f10907c677a06c0": "Vixi Memory was updated. If you typed something here that is not saved, copy it before you load the new window.",
   "c66ddeff7e8f893d": "Load the new window",
-  "d7ed7f2cd6418655": "Nightbook is not installed on this computer.",
-  "dd278f3f1dd49596": "Nightbook is stopped.",
-  "18a4c3afb4a9f1cd": "Nightbook was updated.",
-  "28e59874b8891a7f": "Nightbook was updated. Exit full screen to go on.",
+  "0e8e102fc13bfd7a": "Vixi Memory is not installed on this computer.",
+  "1c23f6ab99c6192a": "Vixi Memory is stopped.",
+  "50ad4a1208c26dbc": "Vixi Memory was updated.",
+  "1e92a8c5ff9b585e": "Vixi Memory was updated. Exit full screen to go on.",
   "eb630eef24d5c30a": "PID",
   "6d1395f41c06e0c9": "Type",
   "a2d779b25fa4a143": "Kill",

@@ -248,7 +248,7 @@ import * as HistoryReads from "./diagnostics/HistoryReads.ts";
 import * as HostResources from "./resourceTelemetry/HostResources.ts";
 import * as ProcessResourceMonitor from "./diagnostics/ProcessResourceMonitor.ts";
 import * as TraceDiagnostics from "./diagnostics/TraceDiagnostics.ts";
-import * as NightbookService from "./nightbook/NightbookService.ts";
+import * as VixiMemoryService from "./vixiMemory/VixiMemoryService.ts";
 import * as TriageService from "./triage/TriageService.ts";
 import * as DesktopTelemetryReceiver from "./resourceTelemetry/DesktopTelemetryReceiver.ts";
 import * as NativeTelemetryClient from "./resourceTelemetry/NativeTelemetryClient.ts";
@@ -970,7 +970,7 @@ const layerRuntimeDependencies = layerRuntimeCoreDependencies.pipe(
   Layer.provideMerge(layerResourceDiagnostics),
   Layer.provideMerge(TraceDiagnostics.layer),
   Layer.provideMerge(
-    NightbookService.layer.pipe(
+    VixiMemoryService.layer.pipe(
       Layer.provide(ProcessRunner.layer),
       // Unlike `fetch`, never through a proxy from the environment, which would get the token.
       Layer.provide(NodeHttpClient.layerNodeHttpOptions()),

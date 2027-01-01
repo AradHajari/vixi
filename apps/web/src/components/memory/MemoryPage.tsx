@@ -1,11 +1,11 @@
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import { isNightbookError, type EnvironmentId } from "@t3tools/contracts";
+import { isVixiMemoryError, type EnvironmentId } from "@t3tools/contracts";
 import * as Schema from "effect/Schema";
 import { T, useGT, Var } from "gt-react";
 import { useState, type ReactNode } from "react";
 
 import { useLocalStorage } from "../../hooks/useLocalStorage";
-import { nightbookEnvironment, useNightbookEnvironments } from "../../state/nightbook";
+import { vixiMemoryEnvironment, useVixiMemoryEnvironments } from "../../state/vixiMemory";
 import { useEnvironmentQuery } from "../../state/query";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { AppRouteModal, AppRouteModalClose } from "../AppRouteModal";
@@ -13,14 +13,17 @@ import { CommandBlock } from "../CommandBlock";
 import { Button } from "../ui/button";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
 import { Spinner } from "../ui/spinner";
-import { NightbookWindow } from "./NightbookWindow";
+import { VixiMemoryWindow } from "./VixiMemoryWindow";
 
-const INSTALL = "https://raw.githubusercontent.com/AradHajari/nightbook/main/install";
+const INSTALL = "https://raw.githubusercontent.com/AradHajari/vixi-memory/main/install";
+
+/** People should see all of what they are about to run. */
+const WHOLE_COMMAND = "text-start [&>span]:wrap-anywhere [&>span]:whitespace-normal";
 
 export function MemoryPage() {
   const gt = useGT();
   const title = gt({ context: "what agents remember about the user" })`Memory`;
-  const environments = useNightbookEnvironments();
+  const environments = useVixiMemoryEnvironments();
   const [chosenId, setChosenId] = useState<EnvironmentId | null>(null);
   const shown =
     environments.find(({ environmentId }) => environmentId === chosenId) ?? environments[0];
@@ -54,7 +57,7 @@ export function MemoryPage() {
           <AppRouteModalClose />
         </header>
         {shown ? (
-          <Nightbook
+          <MemoryMap
             key={shown.environmentId}
             environmentId={shown.environmentId}
             computer={shown.label}
@@ -70,7 +73,7 @@ export function MemoryPage() {
   );
 }
 
-function Nightbook({
+function MemoryMap({
   environmentId,
   computer,
   windows,
@@ -79,10 +82,11 @@ function Nightbook({
   readonly computer: string;
   readonly windows: boolean;
 }) {
+  const install = windows ? `irm ${INSTALL}.ps1 | iex` : `curl -fsSL ${INSTALL}.sh | sh`;
   const [ended, setEnded] = useState<"stopped" | "broken" | null>(null);
-  // Asking for the page starts Nightbook, so once it was stopped only the person asks again.
+  // Asking for the page starts Vixi Memory, so once it was stopped only the person asks again.
   const page = useEnvironmentQuery(
-    ended === null ? nightbookEnvironment.page({ environmentId, input: {} }) : null,
+    ended === null ? vixiMemoryEnvironment.page({ environmentId, input: {} }) : null,
   );
   const again = (label: ReactNode) => (
     <Button
@@ -98,7 +102,7 @@ function Nightbook({
   if (ended !== null) {
     return (
       <Notice>
-        {ended === "stopped" ? <T>Nightbook is stopped.</T> : <T>The window stopped.</T>}
+        {ended === "stopped" ? <T>Vixi Memory is stopped.</T> : <T>The window stopped.</T>}
         {again(ended === "stopped" ? <T>Start</T> : <T>Try again</T>)}
       </Notice>
     );
@@ -106,8 +110,11 @@ function Nightbook({
   if (page.data?.installed) {
     return (
       <>
+        {page.data.isNightbook ? (
+          <UpdateNightbook environmentId={environmentId} computer={computer} command={install} />
+        ) : null}
         {page.data.hasOldNotes ? <OldNotes environmentId={environmentId} /> : null}
-        <NightbookWindow
+        <VixiMemoryWindow
           // Another version has a page of its own, and begins anew.
           key={page.data.version}
           environmentId={environmentId}
@@ -120,7 +127,7 @@ function Nightbook({
     );
   }
   if (page.error !== null) {
-    const help = isNightbookError(page.failure) ? page.failure.help : null;
+    const help = isVixiMemoryError(page.failure) ? page.failure.help : null;
     return (
       <Notice>
         {page.error} {help}
@@ -138,16 +145,44 @@ function Nightbook({
   return (
     <Notice>
       <T>
-        Nightbook gives all your agents one memory. To install it, run this in a terminal on{" "}
-        <Var>{computer}</Var>:
+        Vixi Memory is an open-source memory, shared across your AI providers and devices. To
+        install it, run this in a terminal on <Var>{computer}</Var>:
       </T>
-      <CommandBlock
-        // People should see all of what they are about to run.
-        className="w-full text-start [&>span]:wrap-anywhere [&>span]:whitespace-normal"
-        command={windows ? `irm ${INSTALL}.ps1 | iex` : `curl -fsSL ${INSTALL}.sh | sh`}
-      />
+      <CommandBlock className={`w-full ${WHOLE_COMMAND}`} command={install} />
       {again(<T>Try again</T>)}
     </Notice>
+  );
+}
+
+/** It goes on as it is, so the person hears of the new name once. */
+function UpdateNightbook({
+  environmentId,
+  computer,
+  command,
+}: {
+  readonly environmentId: EnvironmentId;
+  readonly computer: string;
+  readonly command: string;
+}) {
+  const [isSeen, setIsSeen] = useLocalStorage(
+    `vixi:nightbook-update-seen:${environmentId}`,
+    false,
+    Schema.Boolean,
+  );
+  if (isSeen) return null;
+  return (
+    <div className="flex shrink-0 flex-wrap items-center gap-2 border-b px-5 py-2 text-sm">
+      <p className="w-full">
+        <T>
+          Nightbook is now called Vixi Memory. To update it, run this in a terminal on{" "}
+          <Var>{computer}</Var>. It takes your memory over.
+        </T>
+      </p>
+      <CommandBlock className={`min-w-64 flex-1 ${WHOLE_COMMAND}`} command={command} />
+      <Button size="sm" variant="ghost" onClick={() => setIsSeen(true)}>
+        <T>Not now</T>
+      </Button>
+    </div>
   );
 }
 
@@ -158,7 +193,7 @@ function OldNotes({ environmentId }: { readonly environmentId: EnvironmentId }) 
     false,
     Schema.Boolean,
   );
-  const bring = useAtomCommand(nightbookEnvironment.bringOldNotes, { reportFailure: false });
+  const bring = useAtomCommand(vixiMemoryEnvironment.bringOldNotes, { reportFailure: false });
   const [isBringing, setIsBringing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   if (answered) return null;
@@ -167,8 +202,8 @@ function OldNotes({ environmentId }: { readonly environmentId: EnvironmentId }) 
       <p className="min-w-64 flex-1">
         {error ?? (
           <T>
-            Your notes from Vixi's old memory are still in <code>~/.vixi-memory</code>. Nightbook
-            can take them in, and you approve the right ones there.
+            There are notes from an older Vixi Memory in <code>~/.vixi-memory</code>. You can bring
+            them over, and approve the right ones on the map.
           </T>
         )}
       </p>

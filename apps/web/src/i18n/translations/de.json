@@ -17007,34 +17007,42 @@
   "ee028b4f46a2c336": "CPU",
   "09cc0b4b5cb9b64b": "Arbeitsspeicher",
   "dfcff732f1aa39e6": "Verbinde dich mit einem Computer, dessen Einstellungen du ändern darfst, um sein Gedächtnis zu sehen.",
-  "74b25466b36fc47f": "Nightbook ist gestoppt.",
+  "511dd3c03f52c087": "Vixi Memory ist gestoppt.",
   "f0a0e84b2aa03ece": "Das Fenster wurde beendet.",
   "7a4e5e17bc86fd03": "Starten",
-  "73f23c160081ea7b": [
-    "Nightbook gibt allen deinen Agenten ein gemeinsames Gedächtnis. Führe dies zum Installieren in einem Terminal auf ",
+  "19c5ce3e6903204f": [
+    "Vixi Memory ist ein Open-Source-Gedächtnis, das sich deine KI-Anbieter und Geräte teilen. Führe dies zum Installieren in einem Terminal auf ",
     {
       "i": 1,
       "v": "v"
     },
     " aus:"
   ],
-  "9049f59d2e9399ce": [
-    "Deine Notizen aus dem alten Gedächtnis von Vixi liegen noch in ",
+  "85be74a5d066ea7e": [
+    "Nightbook heißt jetzt Vixi Memory. Führe dies zum Aktualisieren in einem Terminal auf ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " aus. Dein Gedächtnis wird übernommen."
+  ],
+  "2c6aa611c3028826": [
+    "In ",
     {
       "t": "code",
       "i": 1,
       "c": "~/.vixi-memory"
     },
-    ". Nightbook kann sie übernehmen, und du bestätigst dort die richtigen."
+    " liegen Notizen aus einem älteren Vixi Memory. Du kannst sie übernehmen und die richtigen auf der Karte bestätigen."
   ],
   "a7d58f4eefcc01b5": "Übernehmen",
   "b7e0f99f446f0b71": "Nein, danke",
-  "d3bf93f9f2106cd7": "Nightbook wurde aktualisiert. Falls du hier etwas getippt hast, das nicht gespeichert ist, kopiere es, bevor du das neue Fenster lädst.",
+  "2f10907c677a06c0": "Vixi Memory wurde aktualisiert. Falls du hier etwas getippt hast, das nicht gespeichert ist, kopiere es, bevor du das neue Fenster lädst.",
   "c66ddeff7e8f893d": "Neues Fenster laden",
-  "d7ed7f2cd6418655": "Nightbook ist auf diesem Computer nicht installiert.",
-  "dd278f3f1dd49596": "Nightbook ist gestoppt.",
-  "18a4c3afb4a9f1cd": "Nightbook wurde aktualisiert.",
-  "28e59874b8891a7f": "Nightbook wurde aktualisiert. Beende das Vollbild, um weiterzumachen.",
+  "0e8e102fc13bfd7a": "Vixi Memory ist auf diesem Computer nicht installiert.",
+  "1c23f6ab99c6192a": "Vixi Memory ist gestoppt.",
+  "50ad4a1208c26dbc": "Vixi Memory wurde aktualisiert.",
+  "1e92a8c5ff9b585e": "Vixi Memory wurde aktualisiert. Beende das Vollbild, um weiterzumachen.",
   "eb630eef24d5c30a": "PID",
   "6d1395f41c06e0c9": "Typ",
   "a2d779b25fa4a143": "Beenden",

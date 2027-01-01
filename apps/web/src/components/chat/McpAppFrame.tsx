@@ -43,7 +43,8 @@ import { useTurnItemDetail } from "~/state/queries";
 import { mcpAppEnvironment } from "~/state/mcpApps";
 import { useAtomCommand } from "~/state/use-atom-command";
 import { observeResize } from "~/lib/observeResize";
-import { useNightbookCard } from "../memory/useNightbook";
+import { useVixiMemoryCard } from "../memory/useVixiMemory";
+import { MAY_WRITE } from "../memory/vixiMemoryHost";
 import { attachMcpAppDocumentLink } from "./mcpAppDocumentLink";
 import { useNativeTitlebarHeight } from "~/lib/windowControlsOverlay";
 import { buildThreadRouteParams } from "~/threadRoutes";
@@ -180,12 +181,12 @@ export function McpAppFrame(props: {
     reportFailure: false,
   });
 
-  const nightbook = useNightbookCard(props.environmentId, app, displayMode === "fullscreen");
+  const vixiMemory = useVixiMemoryCard(props.environmentId, app, displayMode === "fullscreen");
   const frameDocument: {
     readonly src?: string;
     readonly srcDoc?: string;
     readonly proof: string;
-  } | null = nightbook.page ?? appDocument;
+  } | null = vixiMemory.page ?? appDocument;
   const navigate = useNavigate();
   const view = useOwnerWindow();
   // Read live values without rebuilding the host and losing the app session.
@@ -201,7 +202,7 @@ export function McpAppFrame(props: {
     updateModelContext,
     displayMode,
     toolDefinition,
-    nightbook,
+    vixiMemory,
   }));
   const hostRef = useRef<McpAppHost | null>(null);
 
@@ -267,7 +268,7 @@ export function McpAppFrame(props: {
         ...(current.toolDefinition === undefined
           ? {}
           : { toolInfo: { tool: current.toolDefinition } }),
-        ...(current.nightbook.isOwn ? { nightbook: { write: true } } : {}),
+        ...(current.vixiMemory.isOwn ? MAY_WRITE : {}),
       };
     };
     // Return inline so approvals stay visible above the app.
@@ -308,7 +309,7 @@ export function McpAppFrame(props: {
       post: documentLink.post,
       hostContext,
       callTool: async ({ name, arguments: args }) => {
-        const own = await readLive().nightbook.requests(isClicked);
+        const own = await readLive().vixiMemory.requests(isClicked);
         requireCurrentDocument();
         if (own !== null) return own.callTool({ name, arguments: args });
         const { environmentId, input } = scope();
@@ -332,7 +333,7 @@ export function McpAppFrame(props: {
         return result.value;
       },
       readResource: async ({ uri }) => {
-        const own = await readLive().nightbook.requests(isClicked);
+        const own = await readLive().vixiMemory.requests(isClicked);
         if (own !== null) return own.readResource({ uri });
         const { environmentId, input } = scope();
         const result = await readLive().readResource({
@@ -392,8 +393,8 @@ export function McpAppFrame(props: {
           (!fullscreenSupported ||
             document.activeElement !== frameRef.current ||
             !navigator.userActivation?.isActive ||
-            // Nightbook's own page asks only after a click in it.
-            (!readLive().nightbook.isOwn &&
+            // Vixi Memory's own page asks only after a click in it.
+            (!readLive().vixiMemory.isOwn &&
               performance.now() - lastPageInputAt < PAGE_ACTIVATION_MS) ||
             readLive().props.awaitingUser === true ||
             isConfirmDialogActive() ||
@@ -453,9 +454,9 @@ export function McpAppFrame(props: {
     });
     hostRef.current = host;
     if (toolCall !== undefined) host.setToolCall(toolCall);
-    // The page of an older Nightbook is replaced also if it asks for nothing by itself.
+    // The page of an older Vixi Memory is replaced also if it asks for nothing by itself.
     void readLive()
-      .nightbook.requests(() => false)
+      .vixiMemory.requests(() => false)
       .catch(() => {});
     return () => {
       hostRef.current = null;
@@ -470,7 +471,7 @@ export function McpAppFrame(props: {
   useEffect(() => {
     hostRef.current?.updateHostContext();
     // oxlint-disable-next-line react/exhaustive-effect-dependencies -- Context changes trigger a resend.
-  }, [theme, width, displayMode, toolDefinition, nightbook.isOwn]);
+  }, [theme, width, displayMode, toolDefinition, vixiMemory.isOwn]);
 
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- sends the current tool call to the MCP app host; a new frame gets it as its host is made
   useEffect(() => {

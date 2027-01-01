@@ -1,21 +1,21 @@
-import { createNightbookEnvironmentAtoms } from "@t3tools/client-runtime/state/nightbook";
+import { createVixiMemoryEnvironmentAtoms } from "@t3tools/client-runtime/state/vixiMemory";
 import { AuthSettingsWriteScope } from "@t3tools/contracts";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 import { useEnvironments } from "./environments";
 import { useEnvironmentsWithScope } from "./session";
 
-export const nightbookEnvironment = createNightbookEnvironmentAtoms(connectionAtomRuntime);
+export const vixiMemoryEnvironment = createVixiMemoryEnvironmentAtoms(connectionAtomRuntime);
 
 /** Connected computers whose memory this client may open, this computer first. */
-export function useNightbookEnvironments() {
+export function useVixiMemoryEnvironments() {
   const { environments } = useEnvironments();
   const allowed = useEnvironmentsWithScope(environments, AuthSettingsWriteScope);
   return environments
     .filter(
       ({ connection, environmentId, serverConfig }) =>
         connection.phase === "connected" &&
-        serverConfig?.environment.capabilities.nightbook === true &&
+        serverConfig?.environment.capabilities.vixiMemory === true &&
         allowed.has(environmentId),
     )
     .toSorted(
