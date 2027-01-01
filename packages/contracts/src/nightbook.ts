@@ -4,7 +4,7 @@ const NotInstalled = Schema.Struct({ installed: Schema.Literal(false) });
 
 /** One request to Nightbook's local API, which its window makes through the app and the server. */
 export const NightbookRequest = Schema.Struct({
-  method: Schema.Literals(["GET", "POST", "DELETE"]),
+  method: Schema.Literals(["GET", "POST", "PUT", "DELETE"]),
   path: Schema.String,
   body: Schema.optionalKey(Schema.Unknown),
 });
@@ -23,7 +23,11 @@ export type NightbookCardInput = typeof NightbookCardInput.Type;
  * Whose page a card in a chat is. Any MCP server can call itself Nightbook, so only a page equal
  * to the one of the running program is its own. While it is stopped, nobody knows.
  */
-export const NightbookCardOwner = Schema.Literals(["nightbook", "other", "stopped"]);
+export const NightbookCardOwner = Schema.Union([
+  Schema.Literals(["nightbook", "other", "stopped"]),
+  /** It came from another version of Nightbook. This is the page that the running one shows instead. */
+  Schema.Struct({ html: Schema.String }),
+]);
 export type NightbookCardOwner = typeof NightbookCardOwner.Type;
 
 export const NightbookAnswer = Schema.Union([

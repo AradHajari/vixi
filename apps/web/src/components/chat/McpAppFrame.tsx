@@ -181,6 +181,11 @@ export function McpAppFrame(props: {
   });
 
   const nightbook = useNightbookCard(props.environmentId, app);
+  const frameDocument: {
+    readonly src?: string;
+    readonly srcDoc?: string;
+    readonly proof: string;
+  } | null = nightbook.page ?? appDocument;
   const navigate = useNavigate();
   const view = useOwnerWindow();
   // Read live values without rebuilding the host and losing the app session.
@@ -234,7 +239,7 @@ export function McpAppFrame(props: {
   };
 
   const attachFrame = useStableCallback((frame: HTMLIFrameElement) => {
-    if (appDocument === null) return;
+    if (frameDocument === null) return;
     frameRef.current = frame;
     const hostContext = (): McpAppHostContext => {
       const current = readLive();
@@ -287,7 +292,7 @@ export function McpAppFrame(props: {
     };
     const documentLink = attachMcpAppDocumentLink(
       frame,
-      appDocument.proof,
+      frameDocument.proof,
       (data) => host.receive(data),
       (reason) => {
         hostRef.current = null;
@@ -447,6 +452,11 @@ export function McpAppFrame(props: {
       },
     });
     hostRef.current = host;
+    if (toolCall !== undefined) host.setToolCall(toolCall);
+    // The page of an older Nightbook is replaced also if it asks for nothing by itself.
+    void readLive()
+      .nightbook.requests(() => false)
+      .catch(() => {});
     return () => {
       hostRef.current = null;
       frameRef.current = null;
@@ -462,11 +472,10 @@ export function McpAppFrame(props: {
     // oxlint-disable-next-line react/exhaustive-effect-dependencies -- Context changes trigger a resend.
   }, [theme, width, displayMode, toolDefinition, nightbook.isOwn]);
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- sends the current tool call to the MCP app host, again for each new iframe document
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- sends the current tool call to the MCP app host; a new frame gets it as its host is made
   useEffect(() => {
     if (toolCall !== undefined) hostRef.current?.setToolCall(toolCall);
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- Each new document needs the call.
-  }, [toolCall, appDocument]);
+  }, [toolCall]);
 
   if (closed) {
     return (
@@ -556,10 +565,13 @@ export function McpAppFrame(props: {
               The <Var>{app.server}</Var> app left its page and was stopped
             </T>
           </p>
-        ) : appDocument !== null ? (
+        ) : frameDocument !== null ? (
           <iframe
+            // A page that takes the place of another gets a frame and a host of its own.
+            key={frameDocument.proof}
             ref={attachFrame}
-            src={appDocument.src}
+            src={frameDocument.src}
+            srcDoc={frameDocument.srcDoc}
             referrerPolicy="no-referrer"
             title={gt`${{ server: app.server }} app`}
             // Omitting allow-same-origin isolates the app from the session.

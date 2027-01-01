@@ -68,15 +68,21 @@ it("answers reads and changes from Nightbook, and opens links", async () => {
     });
   }
   const read = { method: "GET", path: "/api/notes?limit=5" };
-  const change = {
-    method: "POST",
-    path: "/api/mark",
-    body: { id: "n1", field: "hidden", on: true },
-  };
-  expect(await ask("tools/call", { name: "window", arguments: change })).toMatchObject({
-    result: { structuredContent: { path: "/api/mark" } },
-  });
-  expect(request.mock.calls).toEqual([[read], [read], [change]]);
+  const changes = [
+    {
+      method: "POST",
+      path: "/api/marks",
+      body: { marks: [{ id: "n1", field: "hidden", on: true }] },
+    },
+    { method: "PUT", path: "/api/notes/n1", body: { title: "Tea, not coffee", changed: "v1" } },
+    { method: "DELETE", path: "/api/sharing/routes/r1?anyway=false", body: null },
+  ];
+  for (const change of changes) {
+    expect(await ask("tools/call", { name: "window", arguments: change })).toMatchObject({
+      result: { structuredContent: { path: change.path } },
+    });
+  }
+  expect(request.mock.calls).toEqual([read, read, ...changes].map((input) => [input]));
   await ask("ui/open-link", { url: "https://github.com/AradHajari/nightbook" });
   expect(openLink).toHaveBeenCalledWith("https://github.com/AradHajari/nightbook");
 });
