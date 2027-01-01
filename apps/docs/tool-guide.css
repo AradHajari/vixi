@@ -220,6 +220,11 @@
   font-size: 20px;
   letter-spacing: -0.02em;
 }
+@media (max-width: 1199px) {
+  .prose .tool-benchmark > .blume-table-scroll th {
+    white-space: normal;
+  }
+}
 .prose .tool-benchmark > p:last-child {
   max-width: 760px;
   margin-top: 24px;
