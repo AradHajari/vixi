@@ -20,7 +20,7 @@ export function FeatureHero({
   installHref,
   children,
 }: {
-  title: string;
+  title: ReactNode;
   lead: string;
   pose: MascotPose;
   repo: string;

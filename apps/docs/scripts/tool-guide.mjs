@@ -1,5 +1,6 @@
 // Arranges the README of a tool as its guide in the docs. The words stay those of the README; the order and the frames
-// are those of the tool's page on tavix.dev: title, benchmark, what it does, films, then the rest. Styles: ../tool-guide.css.
+// are those of the tool's page on tavix.dev: title, benchmark, what it does, films, then the rest. With `benchmarkFirst`
+// off, the benchmark stays where the README has it. Styles: ../tool-guide.css.
 
 const isText = (block) => !/^(<|!\[|- |\||```|_)/.test(block);
 const section = (body, kind) =>
@@ -68,7 +69,10 @@ ${text.join("\n\n")}
   return [...before, ...drawn].join("\n\n");
 }
 
-export function toolGuide(readme, { repository, page, install }) {
+export function toolGuide(
+  readme,
+  { repository, page, pageLink = "Watch the demos", install, benchmarkFirst = true },
+) {
   const [intro, ...parts] = readme.trim().split(/\n(?=## )/);
   const blocks = intro.trim().split(/\n{2,}/);
   const heroLength = blocks.findIndex((block) => !isText(block));
@@ -82,21 +86,22 @@ export function toolGuide(readme, { repository, page, install }) {
     rest = rest.filter((block) => !block.startsWith("<video"));
     parts[filmsAt] = withFilms(films, videos);
   }
-  const benchmark = parts.filter((part) => part.startsWith("## Benchmark\n"));
-  const others = parts.filter((part) => !benchmark.includes(part));
+  const isBenchmark = (part) => part.startsWith("## Benchmark\n");
+  const first = benchmarkFirst ? parts.filter(isBenchmark) : [];
+  const others = parts.filter((part) => !first.includes(part));
 
   return `<header class="tool-hero">
 
 ${lead}
 
-<p class="tool-actions"><a href="${repository}">Read the code</a><a href="${install}">Install it</a><a href="${page}">Watch the demos</a></p>
+<p class="tool-actions"><a href="${repository}">Read the code</a><a href="${install}">Install it</a><a href="${page}">${pageLink}</a></p>
 
 ${notes.join("\n\n")}
 
 </header>
 
 ${[
-  ...benchmark.map((part) => section(part, "tool-benchmark")),
+  ...first.map((part) => section(part, "tool-benchmark")),
   // In a card the bold words stand on a line of their own, so a colon after them would start the next one.
   section(
     rest
@@ -107,7 +112,7 @@ ${[
       ),
     "tool-cards",
   ),
-  ...others.map((part) => section(part)),
+  ...others.map((part) => section(part, isBenchmark(part) && "tool-benchmark")),
 ].join("\n\n")}
 `;
 }

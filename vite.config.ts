@@ -421,6 +421,8 @@ export default defineConfig({
       "apps/mobile-nitro/Modules/T3Highlights/lexer/Vendor/**",
       "apps/mobile-nitro/Modules/T3Highlights/lexer/generated/**",
       "*.icon/**",
+      // Nightbook's built window, copied from its repository.
+      "apps/marketing/public/nightbook/window.html",
       // Files kept from the pre-T3 Vixi, outside this workspace.
       "vixi/**",
       ".claude/worktrees/**",

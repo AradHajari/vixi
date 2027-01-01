@@ -109,6 +109,13 @@ instruction in the next. For the same reason only notes that the person approved
 was approved by silence, because it was shown for some seconds and nobody objected, reaches it only as the whole sentence that the
 person had typed, never in the agent's words.
 
+**Since 0.2, what was saved comes first.** This paper describes and measures the search in what was said, as the first release had it, and
+sections 4 to 8 are about that search alone. In daily use, that release mostly showed old conversations, while its first user wanted to see what
+the agents know. So each note now has a title and one place on a map of sections and topics, which an agent chooses when it
+saves the note. `recall` first looks at the notes, and searches the conversations only when no note clearly fits, or when it is asked to. The
+search itself is the same. In 30 questions of our own, 23 were answered by notes alone, and the median answer took 71 tokens instead of 719. That says
+what it costs, not that it is right more often: 19 of the 30 got the note they should have.
+
 ## 4. What should small models read?
 
 **Setting.** 676 questions on six public sets of recall-eval [12]: 476 about coding sessions, 200 about chats, in English,

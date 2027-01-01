@@ -1,8 +1,8 @@
 # Memory
 
-**Memory** in the sidebar shows what your coding agents remember about you and your work: past sessions from all your agents, and the notes they saved. Search it, open any conversation, approve or correct a note, and erase what should not be there. You can also run **Open memory** from the command palette. It is on web and desktop, not on mobile yet.
+**Memory** in the sidebar shows one map of what your coding agents know about you. You are in the middle, and around you are topics with the memories your agents saved. Press a topic to read what is in it. Approve, edit, move or forget anything. You can also run **Open memory** from the command palette. It is on web and desktop, not on mobile yet.
 
-The memory is [Nightbook](https://github.com/AradHajari/nightbook), a separate open-source program, so it also works in agents you run without Vixi.
+The map is [Nightbook](./nightbook.md), a separate open-source program, so it also works in agents you run without Vixi.
 
 ## Install
 
@@ -22,15 +22,16 @@ irm https://raw.githubusercontent.com/AradHajari/nightbook/main/install.ps1 | ie
 
 It asks which of your agents to connect. Restart those agents afterwards, then click **Try again** in Vixi.
 
-If you used Vixi's old memory, **Memory** then offers to bring its notes over, and you approve the right ones there. The old notes in `~/.vixi-memory` are never deleted.
-
 ## What your agents get
 
-Connected agents can search your past sessions and notes, open the conversation around a result, save a note, and hide something you want gone. An agent looks things up when it needs them. Nothing is added to your prompts, except notes you approved that hold everywhere.
+Connected agents can find a memory, save one and put it at its place on the map, and hide one you want gone. Each chat begins with the outline of your map and the memories that matter most there, in at most 400 tokens. When an agent uses or saves a memory in Vixi, the chat shows that branch of the map.
+
+If nothing is saved about a question, an agent can still search your past sessions. You do not see those on the map, only in Nightbook's settings, where you can erase them.
 
 ## Good to know
 
-- The memory stays on the computer that runs the agents, not in your Vixi account. With several computers connected, pick one at the top of the window. Nightbook can also share one memory between them, encrypted.
+- What an agent saved has a hollow dot until you say yes. An agent cannot hide or replace what you approved.
+- The memory stays on the computer that runs the agents, not in your Vixi account. With several computers connected, pick one at the top of the window. Nightbook can also [share one map between them](./nightbook.md#two-computers), end-to-end encrypted.
 - Anyone who may change a computer's settings in Vixi can also read, change and erase its memory. Guests cannot.
 
-Everything else is in the [Nightbook docs](https://github.com/AradHajari/nightbook).
+Everything else is in the [Nightbook guide](./nightbook.md).
