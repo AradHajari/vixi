@@ -20,9 +20,10 @@ export function FeatureHero({
   installHref,
   children,
 }: {
-  title: string;
+  title: ReactNode;
   lead: string;
-  pose: MascotPose;
+  /** Without Vixi the hero is small, so that the tool itself is on the first screen. */
+  pose?: MascotPose;
   repo: string;
   repoLabel?: string;
   docsHref: string;
@@ -31,7 +32,7 @@ export function FeatureHero({
   children?: ReactNode;
 }) {
   return (
-    <PageHero title={title} lead={lead} pose={pose} note={children}>
+    <PageHero title={title} lead={lead} pose={pose} compact={!pose} note={children}>
       <PillLink href={repo} size="lg" external>
         {repoLabel}
       </PillLink>

@@ -220,6 +220,11 @@
   font-size: 20px;
   letter-spacing: -0.02em;
 }
+@media (max-width: 1199px) {
+  .prose .tool-benchmark > .blume-table-scroll th {
+    white-space: normal;
+  }
+}
 .prose .tool-benchmark > p:last-child {
   max-width: 760px;
   margin-top: 24px;
@@ -294,6 +299,18 @@
   .prose .tool-cards > ul > li:last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
+}
+
+/* A picture or a film by itself takes the whole width. */
+.tool-part > p:has(> :is(img, .demo-video):only-child) {
+  max-width: none;
+}
+.prose .tool-part p > :is(img, .demo-video):only-child {
+  margin-block: 0;
+  border-radius: clamp(14px, 2vw, 24px);
+}
+.prose .tool-cards > p:has(> img) {
+  margin-bottom: 40px;
 }
 
 /* Films, each with its text on the left and its numbers on the right */

@@ -1,0 +1,30 @@
+{
+  "commit": "db43de6",
+  "cost": {
+    "answerTokens": 300,
+    "questions": 18,
+    "memories": 139,
+    "startTokens": 400,
+    "modelsMb": 325
+  },
+  "compare": {
+    "questions": 235,
+    "heads": ["In its first 1,000 tokens", "In the whole answer", "Tokens of the whole answer"],
+    "tools": [
+      ["**Nightbook**", "**61%**", "61%, or 77% when asked for 4,000", "966, or 3,255"],
+      ["Funes, as is and asked for text only", "54%, 56%", "80%, **81%**", "5,336, 5,654"],
+      ["MemPalace", "22%", "34%", "2,705"],
+      ["Longhand", "22%", "31%", "3,285"],
+      ["agentmemory", "19%", "26%", "3,777"],
+      ["ripgrep, without a memory", "10%", "17%", "4,000"],
+      ["ai-memory, which answers with pages to open", "0%", "0%", "1,952"]
+    ]
+  },
+  "versions": {
+    "card-phone.png": "b962dfc4",
+    "one-map.mp4": "133d36d6",
+    "one-map.jpg": "fc3420d6",
+    "card.png": "64b57644",
+    "window.html": "72b6d04b"
+  }
+}

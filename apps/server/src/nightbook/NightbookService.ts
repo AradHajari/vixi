@@ -60,6 +60,9 @@ const noAnswer = () =>
 // These hand out the token, end the process, or never finish.
 const CLOSED = new Set(["ticket", "session", "stop", "changes"]);
 
+/** How Nightbook begins its page when it belongs to one call of an agent. */
+const CARD = "<html data-call";
+
 /** The path as Nightbook will read it, or null when it is not one the window may ask for. */
 function openPath(path: string): string | null {
   const url = URL.parse(path, "http://nightbook");
@@ -229,9 +232,11 @@ const make = Effect.gen(function* () {
       const card = yield* fileSystem.readFileString(file).pipe(Effect.orElseSucceed(() => ""));
       // Nightbook marks its page as a card, and a stored card has our policy in it. A server that
       // asked for a wider policy does not match, as it could send away what the page reads.
-      return card.replace("<html data-call", "<html") === injectMcpAppCsp(page, undefined)
-        ? "nightbook"
-        : "other";
+      if (card.replace(CARD, "<html") === injectMcpAppCsp(page, undefined)) return "nightbook";
+      // A chat keeps the page of its day, which asks for what this version may no longer have. This
+      // version's page reads older results too. It is its own, whoever says to be Nightbook here.
+      if (!card.includes("<title>Nightbook</title>")) return "other";
+      return { html: card.includes(CARD) ? page.replace("<html", CARD) : page };
     }),
     bringOldNotes: Effect.fn("NightbookService.bringOldNotes")(function* () {
       for (const body of yield* oldNotes) yield* ask({ method: "POST", path: "/api/notes", body });

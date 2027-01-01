@@ -39,14 +39,16 @@ ${sizeChanged(777)}`;
 const asset = vi.hoisted(() => ({ html: "", proof: undefined as string | undefined }));
 const commands = vi.hoisted(() => ({
   labels: [] as Array<string>,
-  owner: "other",
+  owner: "other" as unknown,
   nightbook: [] as Array<unknown>,
+  item: undefined as unknown,
 }));
 const setup = (html: string, proof: string | null = DOCUMENT_PROOF) => {
   asset.html = html;
   asset.proof = proof ?? undefined;
   commands.labels = [];
   commands.nightbook = [];
+  commands.item = undefined;
 };
 
 vi.mock(import("~/state/use-atom-command"), () => ({
@@ -64,6 +66,11 @@ vi.mock(import("~/state/use-atom-command"), () => ({
         value: { callable: true, readOnly: true, content: [], contents: [] },
       };
     }) as never,
+}));
+
+vi.mock(import("~/state/queries"), async (importOriginal) => ({
+  ...(await importOriginal()),
+  useTurnItemDetail: () => ({ data: { item: commands.item } }) as never,
 }));
 
 vi.mock(import("~/assets/longLivedAssetUrls"), () => ({
@@ -204,14 +211,15 @@ describe("McpAppFrame", () => {
   it.each(["nightbook", "other"])(
     "sends the requests of a Nightbook card to Nightbook only when the page is its own: %s",
     async (owner) => {
-      const change = { method: "POST", path: "/api/mark", body: { id: "n1" } };
+      const change = { method: "PUT", path: "/api/notes/n1", body: { title: "Tea" } };
       setup(
         injectMcpAppDocumentBootstrap(
           `<script>
 const ask = (id, method, params) => parent.postMessage({ jsonrpc: "2.0", id, method, params }, "*");
 let answers = 0, mayWrite = false;
 addEventListener("message", (event) => {
-  if (event.data?.method === "ui/notifications/host-context-changed") mayWrite ||= event.data.params.nightbook?.write === true;
+  const context = event.data?.id === "init" ? event.data.result.hostContext : event.data?.method === "ui/notifications/host-context-changed" ? event.data.params : {};
+  mayWrite ||= context.nightbook?.write === true;
   if (event.data?.id === 1 || event.data?.id === 2) answers += 1;
   if (answers === 2 && mayWrite === ${owner === "nightbook"}) ${sizeChanged(222)}
 });
@@ -255,6 +263,64 @@ ask(2, "tools/call", { name: "window", arguments: ${JSON.stringify(change)} });
       expect(commands.labels.includes("environment-command:mcp-apps:read-resource")).toBe(!isOwn);
     },
   );
+
+  it("shows a card of an older Nightbook with the page of the running one", async () => {
+    const page = (height: number, more = "") => `<!doctype html><html data-call><script>
+const ask = (id, method, params) => parent.postMessage({ jsonrpc: "2.0", id, method, params }, "*");
+let mayWrite;
+addEventListener("message", (event) => {
+  if (event.data?.id === "init") mayWrite = event.data.result.hostContext.nightbook?.write === true;
+  // It has to hear of the call too, or it has nothing to show.
+  if (event.data?.params?.content?.[0].text === "Saved as [n1]." && mayWrite === ${height === 222}) ${sizeChanged(height)}
+});
+ask("init", "ui/initialize", {});
+ask(undefined, "ui/notifications/initialized", {});
+ask(1, "resources/read", { uri: "ui://nightbook/api/around?ids=n1&from=${height}" });
+${more}</script></html>`;
+    // The old one asks for two things at once, and may not write with either.
+    setup(
+      injectMcpAppDocumentBootstrap(
+        page(
+          111,
+          'ask(2, "tools/call", { name: "window", arguments: { method: "POST", path: "/api/mark" } });',
+        ),
+        DOCUMENT_PROOF,
+      ),
+    );
+    commands.owner = { html: page(222) };
+    commands.item = {
+      type: "dynamic_tool",
+      input: { text: "Tea" },
+      output: { result: { content: [{ type: "text", text: "Saved as [n1]." }] } },
+    };
+    await using screen = await render(
+      <McpAppFrame
+        environmentId={EnvironmentId.make("environment")}
+        threadId={ThreadId.make("thread")}
+        conversationThreadId={ThreadId.make("thread")}
+        itemId={TurnItemId.make("item")}
+        revision="1"
+        app={{
+          attachmentId: "attachment",
+          server: "nightbook",
+          tool: "recall",
+          resourceUri: "ui://nightbook/card",
+        }}
+        onSendMessage={undefined}
+      />,
+    );
+    await vi.waitFor(() => {
+      const frame = screen.getByTitle("nightbook app").element() as HTMLIFrameElement;
+      expect(frame.srcdoc).toContain("from=222");
+      expect(frame.parentElement!.parentElement!.style.height).toBe("222px");
+    });
+    await vi.waitFor(() =>
+      expect(commands.nightbook).toEqual([
+        { method: "GET", path: "/api/around?ids=n1&from=222", start: false },
+      ]),
+    );
+    expect(commands.labels.filter((label) => label.includes("mcp-apps:read"))).toEqual([]);
+  });
 
   it("opens a same-environment thread link in T3 instead of a browser tab", async () => {
     const target = "https://web.tavix.dev/threads/environment/other-thread";

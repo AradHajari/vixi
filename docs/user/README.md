@@ -7,7 +7,7 @@ slug: index
 
 Welcome to Vixi. This guide explains how Vixi works, what you need before starting, what to expect, and where to find documentation for every feature.
 
-Your agents share one memory, [Nightbook](./nightbook.md). It is a program of its own, and also works without Vixi.
+Your agents share one map of what they know about you, [Nightbook](./nightbook.md). It is a program of its own, and also works without Vixi.
 
 Vixi's tools also work on their own, in any agent, and have their own docs: [Vixi for Chrome](./vixi-chrome.md) and [Vixi Computer Use](./vixi-computer.md).
 
@@ -54,13 +54,13 @@ Vixi is an open-source control plane for coding agents. It gives the coding agen
 
 ### Nightbook
 
-- [Guide](./nightbook.md) — One memory for all your agents, on all your computers: install, sharing, and what agents get.
-- [How it works](./nightbook-design.md) — What is kept, how an answer is found, and why.
+- [Guide](./nightbook.md) — One map of what your coding agents know about you: install, sharing, and what agents get.
+- [How it works](./nightbook-design.md) — What is remembered, where it goes on the map, how an answer is found, and why.
 - [Sharing](./nightbook-sharing.md) — How computers join, what a place in between sees, and how something is erased.
 - [Security](./nightbook-security.md) — What is protected, how, and what is not.
-- [Benchmarks](./nightbook-comparison.md) — The same questions to Nightbook and to other memories.
+- [Benchmarks](./nightbook-comparison.md) — The search in past chats, next to other tools for the same.
 - [Paper](./nightbook-paper.md) — What a memory for coding agents must keep, and how we measured it.
-- [Demo videos](https://tavix.dev/memory) — Agents at work, and the map.
+- [Try the map](https://tavix.dev/memory) — The map with an example in it, and the film.
 
 ### Vixi for Chrome
 

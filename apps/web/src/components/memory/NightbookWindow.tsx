@@ -86,8 +86,9 @@ export function NightbookWindow({
       ref={attach}
       srcDoc={injectMcpAppDocumentBootstrap(injectMcpAppCsp(html, undefined), proof)}
       title={gt({ context: "what agents remember about the user" })`Memory`}
-      // Without allow-same-origin the page cannot reach the app or its session.
-      sandbox="allow-scripts"
+      // Without allow-same-origin the page cannot reach the app or its session. Its forms cannot
+      // send anything, but without allow-forms it does not even hear that one was submitted.
+      sandbox="allow-scripts allow-forms"
       // Its copy buttons: it may write to the clipboard, not read it.
       allow="clipboard-write"
       className="block min-h-0 w-full flex-1 border-0"

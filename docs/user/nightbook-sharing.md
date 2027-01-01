@@ -226,6 +226,21 @@ The same version of a text can have different things cut out as secrets. Then bo
 version differ in any other way, no honest computer wrote both. Then what is not the same in both is cut out, and all of
 it if they are not equally long.
 
+**Update all computers before you sort or rename anything.** Version 0.1 does not know the title of a note, its place and
+the one before, and how often it was used. It leaves them out of what it reads, and shares the rest again as the same
+version. Who heard of a note only that way has it without them, and a change made there replaces what the others had.
+Each computer shares which version it has, and `/api/state` says which ones are older.
+
+Until then, of two copies of one version the one that has them counts. If two copies of one version have different ones,
+no honest computer wrote both, and nobody keeps either. Four things follow:
+
+- 0.1 takes a kind of record that it does not know for a mistake, and tells the person. So how often a note was used
+  comes as a mark on something that does not exist, which 0.1 passes over.
+- 0.1 has read the files of the others already. So the first time a newer version starts, it reads all of them again.
+- What 0.1 saves has no title and no place, also when it corrects a note that has them. It is shown as not sorted.
+- If two computers hear of each other only through one with 0.1, each sees what the other moved as not sorted until that
+  one is updated.
+
 A line that is no valid record is left out, and the window says how many. A record that is too long for a file stays on
 its computer, and the window says that too.
 

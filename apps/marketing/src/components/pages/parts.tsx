@@ -49,6 +49,7 @@ export function PageHero({
   eyebrow,
   pose,
   layout = "center",
+  compact = false,
   note,
   children,
 }: {
@@ -58,6 +59,8 @@ export function PageHero({
   pose?: MascotPose;
   /** `split` puts the text on the left and Vixi on the right. */
   layout?: "center" | "split";
+  /** Leaves a large screen to what follows a centered hero. */
+  compact?: boolean;
   /** Shown under the buttons of a centered hero. */
   note?: ReactNode;
   children?: ReactNode;
@@ -85,7 +88,12 @@ export function PageHero({
     );
   return (
     <section className="relative overflow-hidden bg-paper">
-      <div className="container-text flex flex-col items-center pb-14 pt-14 text-center sm:pt-20 lg:pb-20">
+      <div
+        className={cx(
+          "container-text flex flex-col items-center text-center",
+          compact ? "pb-10 pt-10 lg:pb-8 lg:pt-7" : "pb-14 pt-14 sm:pt-20 lg:pb-20",
+        )}
+      >
         {pose && (
           <HeroMascot
             pose={pose}
@@ -96,9 +104,21 @@ export function PageHero({
         )}
         {eyebrow && <Eyebrow className="mb-4">{eyebrow}</Eyebrow>}
         <h1 className="display-1 animate-rise text-balance">{title}</h1>
-        <p className="lead mt-6 max-w-[640px] animate-rise text-balance">{lead}</p>
+        <p
+          className={cx(
+            "lead animate-rise text-balance",
+            compact ? "mt-4 lg:text-[20px]" : "mt-6 max-w-[640px]",
+          )}
+        >
+          {lead}
+        </p>
         {children && (
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 animate-rise">
+          <div
+            className={cx(
+              "flex flex-wrap items-center justify-center gap-3 animate-rise",
+              compact ? "mt-6" : "mt-8",
+            )}
+          >
             {children}
           </div>
         )}

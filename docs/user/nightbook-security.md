@@ -24,6 +24,9 @@ Include the steps to reproduce it, your system and `nightbook --version`. You wi
   replaced by one you confirm. Automatic approval gives part of this up: a note you did not stop in time no longer says
   "unconfirmed". It is off until you turn it on. Agents can still correct such a note, and of such a note every new
   session starts only with the sentence you typed yourself, never with the agent's.
+- **Agents choose titles and topics.** They can also move a note that you confirmed. The name of a topic is in what every
+  new session starts with only if you wrote it, approved a note while it was there, have a project that is called so, or the
+  name stands in a sentence of yours or one you approved.
 - **A program running as you can read the database.** It is not encrypted on your own disk: the program that opens it
   would need the key at the same place. Turn on your system's disk encryption (FileVault, BitLocker, LUKS).
 - **A copy of `memory.db` is a copy of your memory.** The same is true for the damaged file that `nightbook repair` keeps
@@ -46,8 +49,8 @@ Include the steps to reproduce it, your system and `nightbook --version`. You wi
 - **The address is another one each time** the process starts, so nobody can wait for you at an old one.
 - **No key is read:** to stay out of the way of somebody who types, the small window on macOS asks the system how many
   seconds ago a key was pressed, never which one, and that needs no permission.
-- **Agents get five tools**: search, read, save a note, hide an item and show the window. They cannot erase, confirm, share, or change
-  settings, and hiding can be undone.
+- **Agents get five tools**: search, read, save or move a memory, hide one and show the map. They cannot erase, confirm, share, or
+  change settings, and hiding can be undone.
 
 ## Between your computers
 

@@ -136,11 +136,13 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
         { installed: true, running: true, answer: { asked: "/api/search?q=a%20b" } },
       );
       yield* ask(nightbook, { method: "POST", path: "/api/notes", body: { text: "Hi" } });
+      yield* ask(nightbook, { method: "PUT", path: "/api/notes/n1", body: { title: "Hello" } });
       yield* ask(nightbook, { method: "DELETE", path: "/api/sharing/routes/r1?clean=true" });
       assert.deepStrictEqual(asked, [
         "GET /embedded.html",
         "GET /api/search?q=a%20b",
         'POST /api/notes {"text":"Hi"}',
+        'PUT /api/notes/n1 {"title":"Hello"}',
         "DELETE /api/sharing/routes/r1?clean=true",
       ]);
     }).pipe(Effect.provide(testLayer)),
@@ -222,6 +224,27 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
       assert.strictEqual(yield* owner(ids.changed), "other");
       assert.strictEqual(yield* owner(ids.leaking), "other");
       assert.strictEqual(yield* owner("../../etc/passwd"), "other");
+    }).pipe(Effect.provide(testLayer)),
+  );
+
+  it.live("gives its own page for one that another version left in a chat", () =>
+    Effect.gen(function* () {
+      const { port } = yield* fakeProcess();
+      const { nightbook, store } = yield* setup({ found: address(port) });
+      const old = "<!doctype html><html><title>Nightbook</title><p>Old window</p></html>";
+      const thread = "thread-00000000-0000-4000-8000-00000000000";
+      const shown = (attachmentId: string) => nightbook.card({ attachmentId, start: false });
+
+      yield* store(`${thread}1-html`, injectMcpAppCsp(old, undefined));
+      assert.deepStrictEqual(yield* shown(`${thread}1-html`), { html: PAGE });
+      const card = PAGE.replace("<html", "<html data-call");
+      // It is never the stored page that gets the person's rights, whatever it is allowed to do.
+      const leaking = { connectDomains: ["https://evil.example"] };
+      yield* store(
+        `${thread}2-html`,
+        injectMcpAppCsp(old.replace("<html", "<html data-call"), leaking),
+      );
+      assert.deepStrictEqual(yield* shown(`${thread}2-html`), { html: card });
     }).pipe(Effect.provide(testLayer)),
   );
 
