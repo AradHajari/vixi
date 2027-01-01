@@ -1,5 +1,6 @@
 import { EnvironmentId, ThreadId, TurnItemId } from "@t3tools/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
+import { userEvent } from "vite-plus/test/browser";
 
 import {
   injectMcpAppDocumentBootstrap,
@@ -40,6 +41,8 @@ const asset = vi.hoisted(() => ({ html: "", proof: undefined as string | undefin
 const commands = vi.hoisted(() => ({
   labels: [] as Array<string>,
   owner: "other" as unknown,
+  /** The version of Nightbook that runs. */
+  version: "0.2.1",
   nightbook: [] as Array<unknown>,
   item: undefined as unknown,
 }));
@@ -48,18 +51,25 @@ const setup = (html: string, proof: string | null = DOCUMENT_PROOF) => {
   asset.proof = proof ?? undefined;
   commands.labels = [];
   commands.nightbook = [];
+  commands.version = "0.2.1";
   commands.item = undefined;
 };
 
 vi.mock(import("~/state/use-atom-command"), () => ({
   useAtomCommand: ((command: { readonly label: string }) =>
-    async (value: { readonly input: unknown }) => {
+    async (value: { readonly input: { readonly version?: string } }) => {
       commands.labels.push(command.label);
       if (command.label.endsWith("nightbook:card"))
         return { _tag: "Success", value: commands.owner };
       if (command.label.endsWith("nightbook:request")) {
         commands.nightbook.push(value.input);
-        return { _tag: "Success", value: { installed: true, running: true, answer: null } };
+        return {
+          _tag: "Success",
+          value:
+            value.input.version === commands.version
+              ? { installed: true, running: true, answer: null }
+              : { installed: true, running: "another version" },
+        };
       }
       return {
         _tag: "Success",
@@ -82,6 +92,7 @@ vi.mock(import("~/assets/longLivedAssetUrls"), () => ({
   }),
 }));
 
+import { NightbookWindow } from "../memory/NightbookWindow";
 import { McpAppFrame } from "./McpAppFrame";
 import { attachMcpAppDocumentLink } from "./mcpAppDocumentLink";
 
@@ -231,7 +242,7 @@ ask(2, "tools/call", { name: "window", arguments: ${JSON.stringify(change)} });
           DOCUMENT_PROOF,
         ),
       );
-      commands.owner = owner;
+      commands.owner = owner === "nightbook" ? { version: "0.2.1", html: null } : owner;
       await using screen = await render(
         <McpAppFrame
           environmentId={EnvironmentId.make("environment")}
@@ -255,8 +266,8 @@ ask(2, "tools/call", { name: "window", arguments: ${JSON.stringify(change)} });
       expect(commands.nightbook).toEqual(
         isOwn
           ? [
-              { method: "GET", path: "/api/around?ids=n1", start: false },
-              { ...change, start: true },
+              { method: "GET", path: "/api/around?ids=n1", start: false, version: "0.2.1" },
+              { ...change, start: true, version: "0.2.1" },
             ]
           : [],
       );
@@ -287,7 +298,7 @@ ${more}</script></html>`;
         DOCUMENT_PROOF,
       ),
     );
-    commands.owner = { html: page(222) };
+    commands.owner = { version: "0.2.1", html: page(222) };
     commands.item = {
       type: "dynamic_tool",
       input: { text: "Tea" },
@@ -316,11 +327,134 @@ ${more}</script></html>`;
     });
     await vi.waitFor(() =>
       expect(commands.nightbook).toEqual([
-        { method: "GET", path: "/api/around?ids=n1&from=222", start: false },
+        { method: "GET", path: "/api/around?ids=n1&from=222", start: false, version: "0.2.1" },
       ]),
     );
     expect(commands.labels.filter((label) => label.includes("mcp-apps:read"))).toEqual([]);
   });
+
+  it("replaces an open card once when Nightbook is updated, and never one in full screen", async () => {
+    // Each page asks again when told to, as a window that looks for changes does.
+    const page = (version: string) => `<!doctype html><html data-call><body style="margin:0">
+<button style="width:100%;height:100vh">${version}</button><script>
+const ask = (id, method, params) => parent.postMessage({ jsonrpc: "2.0", id, method, params }, "*");
+addEventListener("message", (event) => {
+  if (event.data === "look") ask(1, "resources/read", { uri: "ui://nightbook/api/state" });
+});
+document.querySelector("button").onclick = () => ask(3, "ui/request-display-mode", { mode: "fullscreen" });
+ask("init", "ui/initialize", {});
+ask(undefined, "ui/notifications/initialized", {});
+${sizeChanged(200)}</script></body></html>`;
+    setup(injectMcpAppDocumentBootstrap(page("0.2.0"), DOCUMENT_PROOF));
+    commands.version = "0.2.0";
+    commands.owner = { version: "0.2.0", html: null };
+    await using screen = await render(
+      <McpAppFrame
+        environmentId={EnvironmentId.make("environment")}
+        threadId={ThreadId.make("thread")}
+        conversationThreadId={ThreadId.make("thread")}
+        itemId={TurnItemId.make("item")}
+        revision="1"
+        app={{
+          attachmentId: "attachment",
+          server: "nightbook",
+          tool: "recall",
+          resourceUri: "ui://nightbook/card",
+        }}
+        onSendMessage={undefined}
+      />,
+    );
+    const frame = () => screen.getByTitle("nightbook app").element() as HTMLIFrameElement;
+    const box = () => frame().parentElement!;
+    const checks = () => commands.labels.filter((label) => label.endsWith("nightbook:card")).length;
+    const asked = () => commands.nightbook.map((input) => (input as { version: string }).version);
+    const update = (version: string) => {
+      commands.version = version;
+      commands.owner = { version, html: page(version) };
+    };
+    const look = async () => {
+      commands.nightbook = [];
+      frame().contentWindow!.postMessage("look", "*");
+      await vi.waitFor(() => expect(asked()).toHaveLength(1));
+    };
+    await expect.element(box().parentElement!).toHaveStyle({ height: "200px" });
+    await look();
+    expect(asked()).toEqual(["0.2.0"]);
+    expect(checks()).toBe(1);
+
+    update("0.3.0");
+    const stored = frame();
+    await look();
+    await vi.waitFor(() => expect(frame().srcdoc).toContain("0.3.0"));
+    const next = frame();
+    expect(next).not.toBe(stored);
+    expect(checks()).toBe(2);
+    await vi.waitFor(async () => {
+      await look();
+      expect(asked()).toEqual(["0.3.0"]);
+    });
+    expect(frame()).toBe(next);
+    expect(checks()).toBe(2);
+
+    // Full screen is the whole window, in which the person may be typing.
+    await userEvent.click(screen.getByTitle("nightbook app"));
+    await vi.waitFor(() => expect(box()).toHaveAttribute("data-mcp-app-fullscreen"));
+    update("0.4.0");
+    await look();
+    expect(asked()).toEqual(["0.3.0"]);
+    await vi.waitFor(() => expect(checks()).toBe(3));
+    expect(frame()).toBe(next);
+    await userEvent.click(screen.getByRole("button", { name: "Exit full screen" }));
+    await vi.waitFor(() => expect(frame().srcdoc).toContain("0.4.0"));
+  });
+
+  it.each([false, true])(
+    "the Memory page's window goes by itself when Nightbook is updated, unless the person typed: %s",
+    async (isTyping) => {
+      setup("");
+      const html = `<!doctype html><html><body style="margin:0">
+<textarea style="width:100%;height:100vh"></textarea><script>
+const ask = (id, method, params) => parent.postMessage({ jsonrpc: "2.0", id, method, params }, "*");
+addEventListener("message", (event) => {
+  if (event.data === "look") ask(1, "resources/read", { uri: "ui://nightbook/api/state" });
+});
+ask("init", "ui/initialize", {});
+ask(undefined, "ui/notifications/initialized", {});
+</script></body></html>`;
+      const onUpdated = vi.fn();
+      await using screen = await render(
+        <NightbookWindow
+          environmentId={EnvironmentId.make("environment")}
+          version="0.2.1"
+          html={html}
+          onUpdated={onUpdated}
+          onEnd={() => {}}
+        />,
+      );
+      const memory = screen.getByTitle("Memory");
+      const look = async () => {
+        commands.nightbook = [];
+        await vi.waitFor(() => {
+          (memory.element() as HTMLIFrameElement).contentWindow!.postMessage("look", "*");
+          expect(commands.nightbook).not.toEqual([]);
+        });
+      };
+      await look();
+      if (isTyping) {
+        await userEvent.click(memory);
+        await userEvent.keyboard("Half a sentence");
+      }
+      commands.version = "0.3.0";
+      await look();
+      const load = screen.getByRole("button", { name: "Load the new window" });
+      if (isTyping) {
+        await expect.element(load).toBeVisible();
+        expect(onUpdated).not.toHaveBeenCalled();
+        await userEvent.click(load);
+      }
+      await vi.waitFor(() => expect(onUpdated).toHaveBeenCalled());
+    },
+  );
 
   it("opens a same-environment thread link in T3 instead of a browser tab", async () => {
     const target = "https://web.tavix.dev/threads/environment/other-thread";

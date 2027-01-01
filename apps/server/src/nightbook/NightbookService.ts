@@ -9,6 +9,7 @@ import {
 } from "@t3tools/contracts";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { injectMcpAppCsp } from "@t3tools/shared/mcpApp";
+import { compareSemverVersions } from "@t3tools/shared/semver";
 import { resolveCommandPath } from "@t3tools/shared/shell";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -32,6 +33,7 @@ import { readOldNotes } from "./oldMemory.ts";
 const Address = Schema.Struct({
   port: Schema.Number,
   token: Schema.String,
+  version: Schema.String,
 });
 type Address = typeof Address.Type;
 
@@ -62,6 +64,11 @@ const CLOSED = new Set(["ticket", "session", "stop", "changes"]);
 
 /** How Nightbook begins its page when it belongs to one call of an agent. */
 const CARD = "<html data-call";
+
+/** The first version whose page shows what older ones stored in a chat, and not only its own. */
+const READS_OLDER = "0.2.0";
+
+const PAGE: NightbookRequest = { method: "GET", path: "/embedded.html" };
 
 /** The path as Nightbook will read it, or null when it is not one the window may ask for. */
 function openPath(path: string): string | null {
@@ -116,6 +123,14 @@ const make = Effect.gen(function* () {
     Effect.timeout("5 seconds"),
     Effect.orElseSucceed(() => null),
     Effect.withSpan("NightbookService.running"),
+  );
+
+  /** An update ends the old process before the new one starts, and that moment is not a stop. */
+  const stillRunning = running.pipe(
+    Effect.filterOrElse(
+      (found) => found !== null,
+      () => Effect.delay(running, "2 seconds"),
+    ),
   );
 
   const findProgram = Effect.fn("NightbookService.findProgram")(
@@ -185,14 +200,14 @@ const make = Effect.gen(function* () {
     ),
   );
 
-  /** Null when Nightbook is not installed. */
-  const ask = Effect.fn("NightbookService.ask")(function* (request: NightbookRequest) {
+  /** The running process, started if need be. Null when Nightbook is not installed. */
+  const reach = Effect.fn("NightbookService.reach")(function* () {
     const found = yield* running;
-    if (found !== null) return yield* send(found, request);
+    if (found !== null) return found;
     const program = yield* findProgram();
     if (program === null) return null;
     const started = yield* start(program);
-    if (started !== null) return yield* send(started, request);
+    if (started !== null) return started;
     return yield* new NightbookError({
       message: "Nightbook did not start.",
       help: "Run nightbook status in a terminal to see why.",
@@ -202,12 +217,17 @@ const make = Effect.gen(function* () {
 
   return NightbookService.of({
     page: Effect.fn("NightbookService.page")(function* () {
-      const html = yield* ask({ method: "GET", path: "/embedded.html" });
-      if (html === null) return { installed: false };
+      const found = yield* reach();
+      if (found === null) return { installed: false };
+      const html = yield* send(found, PAGE);
       const notes = yield* oldNotes.pipe(Effect.orElseSucceed(() => []));
-      return { installed: true, html, hasOldNotes: notes.length > 0 };
+      return { installed: true, version: found.version, html, hasOldNotes: notes.length > 0 };
     }),
-    request: Effect.fn("NightbookService.request")(function* ({ start: mayStart, ...input }) {
+    request: Effect.fn("NightbookService.request")(function* ({
+      start: mayStart,
+      version,
+      ...input
+    }) {
       const target = openPath(input.path);
       if (target === null) {
         return yield* new NightbookError({
@@ -216,30 +236,45 @@ const make = Effect.gen(function* () {
           needs: null,
         });
       }
-      if (!mayStart && (yield* running) === null) {
-        return { installed: true, running: false };
+      const found = yield* mayStart ? reach() : stillRunning;
+      if (found === null) {
+        return mayStart ? { installed: false } : { installed: true, running: false };
       }
-      const text = yield* ask({ ...input, path: target });
-      if (text === null) return { installed: false };
+      if (found.version !== version) return { installed: true, running: "another version" };
+      const text = yield* send(found, { ...input, path: target });
       const answer = yield* decodeAnswer(text).pipe(Effect.mapError(noAnswer));
       return { installed: true, running: true, answer };
     }),
     card: Effect.fn("NightbookService.card")(function* ({ attachmentId, start: mayStart }) {
-      if (!mayStart && (yield* running) === null) return "stopped";
-      const page = yield* ask({ method: "GET", path: "/embedded.html" });
+      const found = yield* mayStart ? reach() : running;
+      if (found === null) return mayStart ? "other" : "stopped";
+      const { version } = found;
+      const page = yield* send(found, PAGE);
       const file = resolveAttachmentPathById({ attachmentsDir, attachmentId });
-      if (page === null || file === null) return "other";
+      if (file === null) return "other";
       const card = yield* fileSystem.readFileString(file).pipe(Effect.orElseSucceed(() => ""));
       // Nightbook marks its page as a card, and a stored card has our policy in it. A server that
       // asked for a wider policy does not match, as it could send away what the page reads.
-      if (card.replace(CARD, "<html") === injectMcpAppCsp(page, undefined)) return "nightbook";
+      if (card.replace(CARD, "<html") === injectMcpAppCsp(page, undefined)) {
+        return { version, html: null };
+      }
       // A chat keeps the page of its day, which asks for what this version may no longer have. This
-      // version's page reads older results too. It is its own, whoever says to be Nightbook here.
-      if (!card.includes("<title>Nightbook</title>")) return "other";
-      return { html: card.includes(CARD) ? page.replace("<html", CARD) : page };
+      // version's page is its own, whoever says to be Nightbook here. It has to read what was stored
+      // with the card, though, and the first versions read only what they stored themselves.
+      if (
+        !card.includes("<title>Nightbook</title>") ||
+        compareSemverVersions(version, READS_OLDER) < 0
+      ) {
+        return "other";
+      }
+      return { version, html: card.includes(CARD) ? page.replace("<html", CARD) : page };
     }),
     bringOldNotes: Effect.fn("NightbookService.bringOldNotes")(function* () {
-      for (const body of yield* oldNotes) yield* ask({ method: "POST", path: "/api/notes", body });
+      const found = yield* reach();
+      if (found === null) return;
+      for (const body of yield* oldNotes) {
+        yield* send(found, { method: "POST", path: "/api/notes", body });
+      }
     }),
   });
 });

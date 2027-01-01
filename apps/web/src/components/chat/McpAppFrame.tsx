@@ -180,7 +180,7 @@ export function McpAppFrame(props: {
     reportFailure: false,
   });
 
-  const nightbook = useNightbookCard(props.environmentId, app);
+  const nightbook = useNightbookCard(props.environmentId, app, displayMode === "fullscreen");
   const frameDocument: {
     readonly src?: string;
     readonly srcDoc?: string;

@@ -11,6 +11,7 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as NodeCrypto from "node:crypto";
+import * as NodeFS from "node:fs";
 import * as NodeHttp from "node:http";
 import type * as NodeNet from "node:net";
 import * as NodeSqlite from "node:sqlite";
@@ -20,11 +21,12 @@ import * as ProcessRunner from "../processRunner.ts";
 import * as NightbookService from "./NightbookService.ts";
 
 const TOKEN = "the-token";
+const VERSION = "0.2.1";
 const PAGE = "<!doctype html><html><p>Window</p></html>";
 const testLayer = Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer);
 
 /** Nightbook's background process, as far as this server sees it. */
-const fakeProcess = (key = TOKEN) =>
+const fakeProcess = (key = TOKEN, onHello = () => {}) =>
   Effect.acquireRelease(
     Effect.promise(async () => {
       const asked: Array<string> = [];
@@ -33,6 +35,7 @@ const fakeProcess = (key = TOKEN) =>
         for await (const chunk of request) body += chunk;
         const url = new URL(request.url ?? "", "http://nightbook");
         if (url.pathname === "/api/hello") {
+          onHello();
           const secret = `nightbook ${key} ${url.searchParams.get("nonce")}`;
           const proof = NodeCrypto.createHash("sha256").update(secret).digest("hex");
           response.end(JSON.stringify({ proof }));
@@ -72,9 +75,10 @@ const ask = (
   nightbook: NightbookService.NightbookService["Service"],
   request: NightbookRequest,
   start = true,
-) => nightbook.request({ ...request, start });
+) => nightbook.request({ ...request, start, version: VERSION });
 
-const address = (port: number) => JSON.stringify({ port, token: TOKEN });
+const address = (port: number, version = VERSION) =>
+  JSON.stringify({ port, token: TOKEN, version, process: 1 });
 
 /** An empty home, and a `nightbook` that writes `starts` as its address and notes each run. */
 const setup = Effect.fn("setup")(function* (options: { found?: string; starts?: string }) {
@@ -103,6 +107,8 @@ const setup = Effect.fn("setup")(function* (options: { found?: string; starts?: 
   const { attachmentsDir } = Context.get(context, ServerConfig.ServerConfig);
   return {
     home,
+    /** Another version has taken the place of the one that ran. */
+    update: (found: string) => fs.writeFileString(`${home}/.nightbook/process.json`, found),
     nightbook: Context.get(context, NightbookService.NightbookService),
     store: (attachmentId: string, html: string) =>
       fs.writeFileString(`${attachmentsDir}/${attachmentId}.html`, html),
@@ -128,6 +134,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
       const { nightbook } = yield* setup({ found: address(port) });
       assert.deepStrictEqual(yield* nightbook.page(), {
         installed: true,
+        version: VERSION,
         html: PAGE,
         hasOldNotes: false,
       });
@@ -220,7 +227,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
       assert.strictEqual(yield* nightbook.card({ attachmentId: ids.own, start: false }), "stopped");
       assert.strictEqual(yield* runs, "");
       const owner = (attachmentId: string) => nightbook.card({ attachmentId, start: true });
-      assert.strictEqual(yield* owner(ids.own), "nightbook");
+      assert.deepStrictEqual(yield* owner(ids.own), { version: VERSION, html: null });
       assert.strictEqual(yield* owner(ids.changed), "other");
       assert.strictEqual(yield* owner(ids.leaking), "other");
       assert.strictEqual(yield* owner("../../etc/passwd"), "other");
@@ -236,7 +243,10 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
       const shown = (attachmentId: string) => nightbook.card({ attachmentId, start: false });
 
       yield* store(`${thread}1-html`, injectMcpAppCsp(old, undefined));
-      assert.deepStrictEqual(yield* shown(`${thread}1-html`), { html: PAGE });
+      assert.deepStrictEqual(yield* shown(`${thread}1-html`), {
+        version: VERSION,
+        html: PAGE,
+      });
       const card = PAGE.replace("<html", "<html data-call");
       // It is never the stored page that gets the person's rights, whatever it is allowed to do.
       const leaking = { connectDomains: ["https://evil.example"] };
@@ -244,7 +254,45 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("NightbookServi
         `${thread}2-html`,
         injectMcpAppCsp(old.replace("<html", "<html data-call"), leaking),
       );
-      assert.deepStrictEqual(yield* shown(`${thread}2-html`), { html: card });
+      assert.deepStrictEqual(yield* shown(`${thread}2-html`), { version: VERSION, html: card });
+    }).pipe(Effect.provide(testLayer)),
+  );
+
+  it.live("leaves a card as it was stored when the running version reads only its own", () =>
+    Effect.gen(function* () {
+      const { port } = yield* fakeProcess();
+      const { nightbook, store, update } = yield* setup({ found: address(port, "0.1.0") });
+      const attachmentId = "thread-00000000-0000-4000-8000-000000000001-html";
+      const newer = "<!doctype html><html data-call><title>Nightbook</title><p>Newer</p></html>";
+      yield* store(attachmentId, injectMcpAppCsp(newer, undefined));
+      const shown = nightbook.card({ attachmentId, start: false });
+      assert.strictEqual(yield* shown, "other");
+      yield* update(address(port, "0.2.0"));
+      const html = PAGE.replace("<html", "<html data-call");
+      assert.deepStrictEqual(yield* shown, { version: "0.2.0", html });
+    }).pipe(Effect.provide(testLayer)),
+  );
+
+  it.live("asks another version than the one of the page for nothing", () =>
+    Effect.gen(function* () {
+      const old = yield* fakeProcess();
+      const { home, nightbook, update } = yield* setup({ found: address(old.port) });
+      const save = ask(nightbook, { method: "PUT", path: "/api/notes/n1", body: { title: "Hi" } });
+      const look = ask(nightbook, { method: "GET", path: "/api/state" }, false);
+      yield* save;
+      const now = yield* fakeProcess();
+      yield* update(address(now.port, "0.3.0"));
+      const updated = { installed: true, running: "another version" } as const;
+      assert.deepStrictEqual(yield* save, updated);
+      assert.deepStrictEqual(yield* look, updated);
+      assert.deepStrictEqual(now.asked, []);
+
+      // The old one ends while it is looked for, and the new one is there a moment later.
+      const ending = yield* fakeProcess("another key", () =>
+        NodeFS.writeFileSync(`${home}/.nightbook/process.json`, address(now.port, "0.3.0")),
+      );
+      yield* update(address(ending.port));
+      assert.deepStrictEqual(yield* look, updated);
     }).pipe(Effect.provide(testLayer)),
   );
 

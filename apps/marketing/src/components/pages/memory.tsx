@@ -225,6 +225,7 @@ function MemoryPageBody() {
                 id: "run",
                 text: "Run the first line on a Mac with Apple silicon or on Linux (Ubuntu 24.04, Debian 13, Fedora 40 or newer), the second in PowerShell on Windows. It installs one program and asks which of your agents to connect.",
                 code: [UNIX, WINDOWS],
+                wraps: true,
               },
               {
                 id: "tell",

@@ -13,7 +13,12 @@ export type NightbookRequest = typeof NightbookRequest.Type;
 /** Nightbook starts only when the person does something, so that a `nightbook stop` lasts. */
 const start = Schema.Boolean;
 
-export const NightbookRequestInput = Schema.Struct({ ...NightbookRequest.fields, start });
+export const NightbookRequestInput = Schema.Struct({
+  ...NightbookRequest.fields,
+  start,
+  /** The version whose page asks. Only that one is asked, as another one may answer otherwise. */
+  version: Schema.String,
+});
 export type NightbookRequestInput = typeof NightbookRequestInput.Type;
 
 export const NightbookCardInput = Schema.Struct({ attachmentId: Schema.String, start });
@@ -24,9 +29,13 @@ export type NightbookCardInput = typeof NightbookCardInput.Type;
  * to the one of the running program is its own. While it is stopped, nobody knows.
  */
 export const NightbookCardOwner = Schema.Union([
-  Schema.Literals(["nightbook", "other", "stopped"]),
-  /** It came from another version of Nightbook. This is the page that the running one shows instead. */
-  Schema.Struct({ html: Schema.String }),
+  Schema.Literals(["other", "stopped"]),
+  Schema.Struct({
+    /** The version that runs now. */
+    version: Schema.String,
+    /** Its page, to show instead of one from another version. Null when the card has it already. */
+    html: Schema.NullOr(Schema.String),
+  }),
 ]);
 export type NightbookCardOwner = typeof NightbookCardOwner.Type;
 
@@ -34,6 +43,8 @@ export const NightbookAnswer = Schema.Union([
   NotInstalled,
   /** The person stopped Nightbook, or it ended after long rest. Asking for the page starts it. */
   Schema.Struct({ installed: Schema.Literal(true), running: Schema.Literal(false) }),
+  /** Nightbook was updated since the page that asks was loaded, so it was not asked. */
+  Schema.Struct({ installed: Schema.Literal(true), running: Schema.Literal("another version") }),
   Schema.Struct({
     installed: Schema.Literal(true),
     running: Schema.Literal(true),
@@ -47,6 +58,7 @@ export const NightbookPage = Schema.Union([
   NotInstalled,
   Schema.Struct({
     installed: Schema.Literal(true),
+    version: Schema.String,
     html: Schema.String,
     /** The memory that Vixi had before Nightbook holds notes. */
     hasOldNotes: Schema.Boolean,

@@ -21,7 +21,11 @@ import { useAtomCommand } from "~/state/use-atom-command";
 import { nightbookRequests } from "./nightbookHost";
 
 /** Asks Nightbook on this computer, and refuses in the words its page shows. */
-export function useNightbookRequest(environmentId: EnvironmentId, onStopped?: () => void) {
+export function useNightbookRequest(
+  environmentId: EnvironmentId,
+  /** Nightbook was stopped, or another version than the one of the page runs now. */
+  onGone: (why: "stopped" | "updated") => void,
+) {
   const gt = useGT();
   const send = useAtomCommand(nightbookEnvironment.request, { reportFailure: false });
   return async (input: NightbookRequestInput) => {
@@ -35,9 +39,12 @@ export function useNightbookRequest(environmentId: EnvironmentId, onStopped?: ()
     if (!result.value.installed) {
       throw new McpAppHostRefusal({ message: gt`Nightbook is not installed on this computer.` });
     }
-    if (result.value.running) return result.value.answer;
-    onStopped?.();
-    throw new McpAppHostRefusal({ message: gt`Nightbook is stopped.` });
+    if (result.value.running === true) return result.value.answer;
+    onGone(result.value.running === false ? "stopped" : "updated");
+    throw new McpAppHostRefusal({
+      message:
+        result.value.running === false ? gt`Nightbook is stopped.` : gt`Nightbook was updated.`,
+    });
   };
 }
 
@@ -47,22 +54,34 @@ function framed(html: string) {
   return { proof, srcDoc: injectMcpAppDocumentBootstrap(injectMcpAppCsp(html, undefined), proof) };
 }
 
+/** Whose page a card is, and what its frame shows. */
+interface Found {
+  readonly attachmentId: string;
+  /** The version whose page it is, or null for a page that is not Nightbook's. */
+  readonly version: string | null;
+  readonly page: ReturnType<typeof framed> | undefined;
+}
+
 /**
  * What an agent did with the memory, shown in the chat by Nightbook's own page. That page gets the
  * person's rights, as on the Memory page. One that only says it is Nightbook's stays with its agent.
  * In place of one from another version of Nightbook comes `page`, from the version that runs now.
  */
-export function useNightbookCard(environmentId: EnvironmentId, app: McpAppReference) {
+export function useNightbookCard(
+  environmentId: EnvironmentId,
+  app: McpAppReference,
+  isFullscreen: boolean,
+) {
   const gt = useGT();
-  const request = useNightbookRequest(environmentId);
   const check = useAtomCommand(nightbookEnvironment.card, { reportFailure: false });
-  const [found, setFound] = useState<{
-    readonly attachmentId: string;
-    readonly isOwn: boolean;
-    readonly page: ReturnType<typeof framed> | undefined;
-  }>();
   const { attachmentId } = app;
-  const known = found?.attachmentId === attachmentId ? found : undefined;
+  const [found, setFound] = useState<Found>();
+  const [shown, setShown] = useState(found);
+  const known = shown?.attachmentId === attachmentId ? shown : undefined;
+  // Full screen is the whole window, and the person may be typing in it. So a page that is there
+  // already stays until they leave it, even if Nightbook was updated meanwhile.
+  if (shown !== found && !(isFullscreen && known)) setShown(found);
+
   // The app asks when it opens the card, and the page a moment later. That is one question.
   const asking = useRef<{ readonly id: string; readonly answer: ReturnType<typeof check> }>(null);
   const askWhose = (start: boolean) => {
@@ -75,29 +94,42 @@ export function useNightbookCard(environmentId: EnvironmentId, app: McpAppRefere
     return answer;
   };
 
+  /** Null when this person may not change settings here. */
+  const find = async (start: boolean): Promise<Found | null> => {
+    const result = await askWhose(start);
+    if (result._tag !== "Success") return null;
+    if (result.value === "stopped") {
+      throw new McpAppHostRefusal({ message: gt`Nightbook is stopped.` });
+    }
+    const { version, html } =
+      result.value === "other" ? { version: null, html: null } : result.value;
+    const next = { attachmentId, version, page: html === null ? undefined : framed(html) };
+    // Several may have waited for this answer, and the page is replaced once.
+    setFound((now) => (now?.attachmentId === attachmentId && now.version === version ? now : next));
+    return next;
+  };
+
+  const request = useNightbookRequest(environmentId, (why) => {
+    if (why === "updated") void find(false).catch(() => {});
+  });
+
   /** Null for a page that is not Nightbook's. `clicked`: the person asks, not the page by itself. */
   const requests = useStableCallback(async (clicked: () => boolean) => {
-    if (!app.resourceUri.startsWith("ui://nightbook/") || known?.isOwn === false) return null;
-    if (known === undefined) {
-      const result = await askWhose(clicked());
-      // Also when this person may not change settings here, or the server is older.
-      if (result._tag !== "Success") return null;
-      if (result.value === "stopped") {
-        throw new McpAppHostRefusal({ message: gt`Nightbook is stopped.` });
-      }
-      const owner = result.value;
-      const page = typeof owner === "object" ? framed(owner.html) : undefined;
-      // Several may have waited for this answer, and the page is replaced once.
-      setFound((now) =>
-        now?.attachmentId === attachmentId ? now : { attachmentId, isOwn: owner !== "other", page },
-      );
-      if (page) throw new McpAppHostRefusal({ message: "The app document was closed." });
-      if (owner === "other") return null;
+    if (!app.resourceUri.startsWith("ui://nightbook/")) return null;
+    if (known && found !== shown) {
+      const message = gt`Nightbook was updated. Exit full screen to go on.`;
+      throw new McpAppHostRefusal({ message });
+    }
+    const own = known ?? (await find(clicked()));
+    const version = own?.version ?? null;
+    if (version === null) return null;
+    if (known === undefined && own?.page) {
+      throw new McpAppHostRefusal({ message: "The app document was closed." });
     }
     return nightbookRequests((input) =>
-      request({ ...input, start: input.method !== "GET" || clicked() }),
+      request({ ...input, version, start: input.method !== "GET" || clicked() }),
     );
   });
 
-  return { isOwn: known?.isOwn === true, page: known?.page, requests };
+  return { isOwn: known !== undefined && known.version !== null, page: known?.page, requests };
 }
