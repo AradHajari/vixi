@@ -43,8 +43,8 @@
       "title": "Vixi 밖에서도 쓸 수 있어요",
       "lead": "Vixi가 만든 오픈 소스 도구 세 가지예요. MCP를 지원하는 에이전트라면 모두 쓸 수 있어요.",
       "memory": {
-        "name": "Nightbook",
-        "line": "모든 에이전트를 위한 기억 하나."
+        "name": "Vixi Memory",
+        "line": "여러 AI 제공자와 기기가 함께 쓰는 기억 하나."
       },
       "chrome": {
         "name": "Vixi for Chrome",
@@ -177,7 +177,7 @@
       "browser": ["내 앱을 미리 보고, 한 부분을 가리켜 수정 요청", "기본 제공"],
       "simulator": ["iPhone 시뮬레이터와 Android 기기를 보고 조작", "Xcode 또는 Android 도구"],
       "terminal": ["채팅 옆에 있는 내 셸", "기본 제공"],
-      "memory": ["모든 에이전트가 함께 쓰는 기억 하나", "명령 하나로 설정"],
+      "memory": ["여러 AI 제공자와 기기가 함께 쓰는 기억 하나", "명령 하나로 설정"],
       "mcp": ["한 번 추가하면 모든 에이전트가 쓰는 MCP 서버", "설정에서, 또는 에이전트에게 요청"],
       "onepassword": ["에이전트가 쓸 때까지 키는 보관함에 그대로", "1Password CLI"]
     },
@@ -377,7 +377,7 @@
       },
       "memory": {
         "title": "기억",
-        "line": "한 에이전트에게 말하면 모두가 알아요."
+        "line": "한 AI에게 말하면 모두가 알아요."
       },
       "chrome": {
         "title": "내 Chrome",

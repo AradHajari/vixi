@@ -3,20 +3,22 @@ sidebar:
   label: Paper
 ---
 
-# What must a coding agent's memory keep?
+# What must a shared AI memory keep?
 
-> From the [nightbook repository](https://github.com/AradHajari/nightbook/blob/main/docs/PAPER.md).
+> From the [vixi-memory repository](https://github.com/AradHajari/vixi-memory/blob/main/docs/PAPER.md).
 
-**A preregistered comparison, and Nightbook, an open memory that is local, verbatim and shared without a server**
+**A preregistered comparison on logs of coding sessions, and Vixi Memory, an open-source memory that is local, verbatim, and shared
+across AI providers and devices without a server**
 
 Arad Hajari · December 2026 · code, data and logs: this repository
 
 ## Abstract
 
-Coding agents forget everything between sessions, although their own logs hold every word. A memory built on those
-logs has to decide what to index, how to fit it into few tokens, when to say nothing, and how to reach a person's
-other computers. We take the four in turn. **(1)** A log is mostly reasoning, tool calls and tool output; the
-conversation is 4% of its bytes. In a preregistered study on 1,143 questions about 59 public projects, an index of
+An AI forgets what it was told in another chat, and one of another provider never heard it, although the logs on the person's
+computer can hold every word. A memory built on those logs and shared by all of them has to decide what to index, how to fit it
+into few tokens, when to say nothing, and how to reach a person's other computers. We take the four in turn. The logs of our study
+are those of coding sessions, and it says nothing about other work. **(1)** The log of a coding session is mostly reasoning, tool
+calls and tool output; the conversation is 4% of its bytes. In a preregistered study on 1,143 questions about 59 public projects, an index of
 the conversation alone takes 6% of the space of an index of everything. Whether it is as accurate at the same 1,000 tokens stayed
 open: it was 0.7 points worse (95% interval −3.6 to +2.1), and 1.8 worse (−4.4 to +0.8) than an index of everything that gives tool text at most half of the room,
 and we had asked for at most 3. Questions whose answer is only in tool output are its clear weakness. **(2)** In 676 public questions, small models
@@ -33,8 +35,10 @@ to be mended in the program, and most of them were found by reviewers and not by
 
 ## 1. Introduction
 
-A developer explains to one agent why the release job must not run on a Friday. Next week another agent, on another computer,
-asks again. The explanation exists: it is in a log file, on the first computer, in the first agent's format.
+A person tells one AI that they are vegetarian. Next week they ask an AI of another provider, on another computer, what to cook, and
+it does not know. A developer explains to one why the release job must not run on a Friday, and the next one asks again. The words
+exist: they are in a log file, on the first computer, in the format of the first app. The second case is the one we could measure,
+because people publish logs of their coding sessions. So where this paper counts answers, it is mostly about those.
 
 Most memories for agents add a step between that log and the next question. A language model reads the session and writes facts, a
 graph or a summary. It costs tokens on every session, whether or not anyone ever asks, and what it leaves out is gone. Recent
@@ -43,8 +47,8 @@ points on two benchmarks [1]; on LongMemEval-S, eleven memory systems fell below
 three readers [2]. The same literature is a warning to us as well: on real repository tasks, 11 of 12 pairings of a solver
 and a memory system did not beat having no memory [3].
 
-So we do not propose another way to extract. We keep the words and ask four questions that a verbatim memory for
-_coding_ has to answer:
+So we do not propose another way to extract. We keep the words and ask four questions that a verbatim memory has to answer when
+several AI apps and computers share it, the first one for _coding_ sessions:
 
 1. **What has to be indexed?** A coding log is not a chat. Is the conversation enough, or do the answers sit in tool output?
 2. **What should a small model read** when it ranks passages, given that no large model may run?
@@ -65,7 +69,7 @@ Section 7 compares what can be compared. All of these are measured on dialogue o
 found no test of which _parts of a coding log_ a memory needs.
 
 **When extraction helps.** Raw turns are not inferior at tight budgets, but extraction is more accurate at generous
-ones [8]. Resolved state beats reading at query time on long chains of revisions [9]. Nightbook's notes, one sentence saved
+ones [8]. Resolved state beats reading at query time on long chains of revisions [9]. Vixi Memory's notes, one sentence saved
 by the agent during its normal work, are our answer to facts that change; we do not claim they win on such chains.
 
 **Silence.** The Price of Scale [10] gives a conformal gate with a bound on speaking when nothing relevant is stored, and shows
@@ -78,6 +82,8 @@ documents, not papers, and nobody who replicates one set over several untrusted 
 is a textbook last-writer-wins map; what we add is the membership, erasure and replay rules around it, and tests of them.
 
 ## 3. The system
+
+Up to version 0.2 the program was called Nightbook, also while everything here was measured.
 
 ```
  agents' own logs ──► reader ──► records ──► words (FTS5) ─┐
@@ -96,7 +102,7 @@ Secrets are replaced before anything is stored. No language model runs, and no h
 
 **Search.** Words (BM25 over whole messages) and meaning (exact cosine over 700-character passages, 384 dimensions, one byte
 each) are fused by reciprocal rank; a cross-encoder reads the best 24. The best passages are laid out by
-date until the budget is full. [DESIGN.md](./nightbook-design.md) has every rule and section 4 the reasons.
+date until the budget is full. [DESIGN.md](./vixi-memory-design.md) has every rule and section 4 the reasons.
 
 **Tools.** Agents get `recall`, `read`, `remember`, `forget` and `show`. Their descriptions and the instructions of the server take about 640 tokens of a session. A result is framed
 as notes, says who said it and when, and carries an id to open the conversation around it.
@@ -121,7 +127,7 @@ what it costs, not that it is right more often: 19 of the 30 got the note they s
 **Setting.** 676 questions on six public sets of recall-eval [12]: 476 about coding sessions, 200 about chats, in English,
 Chinese and Portuguese. A _gold_ message is one marked as holding the answer. LongMemEval-S [13] is the outside check. All choices
 of the program were made here, so these numbers describe development data, not a test. p-values are McNemar's, brackets are 95%
-paired bootstrap intervals over questions. Full tables: [RESULTS.md](https://github.com/AradHajari/nightbook/blob/main/bench/retrieval/RESULTS.md).
+paired bootstrap intervals over questions. Full tables: [RESULTS.md](https://github.com/AradHajari/vixi-memory/blob/main/bench/retrieval/RESULTS.md).
 
 **Each part, one at a time.** Means of the six sets.
 
@@ -208,8 +214,8 @@ would remember (project, dates, first requests, names of changed files) asked 1,
 the complete log, tool output and reasoning included, for the answer and its places. A third model checked each answer against the log, and
 where it disagreed (146 of 1,177), a fourth decided without knowing whose answer was whose. Then the same search, packing, layout and reader ran over
 indexes that differ only in the text they hold. A grader that knew neither reader nor index compared each answer with the reference; a second one agreed on 1,235 of 1,339
-answers (κ = 0.84). Protocol, with every change and its reason: [PREREGISTRATION.md](https://github.com/AradHajari/nightbook/blob/main/bench/study/PREREGISTRATION.md). All tables:
-[RESULTS.md](https://github.com/AradHajari/nightbook/blob/main/bench/study/RESULTS.md).
+answers (κ = 0.84). Protocol, with every change and its reason: [PREREGISTRATION.md](https://github.com/AradHajari/vixi-memory/blob/main/bench/study/PREREGISTRATION.md). All tables:
+[RESULTS.md](https://github.com/AradHajari/vixi-memory/blob/main/bench/study/RESULTS.md).
 
 **What was left.** 1,143 questions can be answered from the logs and 32 cannot. 25 were dropped before any answer was graded: three asked the same as another,
 two had no clear reference, and all 20 of one project were refused by the reference writer's provider as a "possible cybersecurity risk". So there are 59
@@ -231,7 +237,7 @@ Answerable questions answered correctly. Differences are the conversation minus 
 | conversation and headers           | 38.1%        | −0.7 [−2.1, +0.7]    | 37.8%         | +0.1 [−1.1, +1.3]    |
 | nothing                            | 0.0%         | +37.4 [+34.1, +40.6] | 0.0%          | +37.9 [+34.9, +40.9] |
 
-![Accuracy of each index with both readers](https://raw.githubusercontent.com/AradHajari/nightbook/main/bench/study/charts/accuracy.svg)
+![Accuracy of each index with both readers](https://raw.githubusercontent.com/AradHajari/vixi-memory/main/bench/study/charts/accuracy.svg)
 
 **By our rule this is inconclusive.** We had asked that the conversation lose less than 3 points against both forms of _everything_, with the first reader and
 with 95% confidence. The lower bounds are −3.6 and −4.4. So we have not shown that the conversation is as good, nor that it is worse. With the
@@ -255,7 +261,7 @@ if anything, helps _everything_. And of the 32 questions without an answer, the 
 | conversation and failures | 72 MB    | 251 MB                      | 9.5%     | 18 MB                 | 12.6% |
 | everything                | 1,129 MB | 2,636 MB                    | 100%     | 146 MB                | 100%  |
 
-![Size of each index](https://raw.githubusercontent.com/AradHajari/nightbook/main/bench/study/charts/size.svg)
+![Size of each index](https://raw.githubusercontent.com/AradHajari/vixi-memory/main/bench/study/charts/size.svg)
 
 The limit we had set was 10% of the database, and the conversation stays below it. On a shared route the gap is smaller, because tool output repeats itself and
 compresses well.
@@ -277,7 +283,7 @@ answer was in tool text alone, although they were written from what a developer 
 questions were written from tool output on purpose, is reported apart and is not in any average: there the conversation nearly always fails.
 
 The two cheap additions do not repair this. Error lines and one header a turn raise the 15.4% to 16.8% each. An agent that may read files
-can still look into its own logs, where the tool output is as long as the agent keeps them. Nightbook opens only what it stored. How much of the gap such a
+can still look into its own logs, where the tool output is as long as the agent keeps them. Vixi Memory opens only what it stored. How much of the gap such a
 second look closes we did not measure.
 
 ## 6. Sharing without a server
@@ -289,7 +295,7 @@ Whoever has the 24 recovery words _and_ gets at the files can read them; the wor
 
 **Protocol.** The memory is a set of records whose merge does not depend on order. Each computer keeps, on its own disk, a folder of
 compressed, encrypted and signed files that together hold its whole memory. It mirrors that folder to every route, and it reads the
-folders of the others. It writes and deletes only in its own. No file ever changes, and no two files get the same name. [SHARING.md](./nightbook-sharing.md) has
+folders of the others. It writes and deletes only in its own. No file ever changes, and no two files get the same name. [SHARING.md](./vixi-memory-sharing.md) has
 every rule.
 
 **Why nothing is lost.** A computer deletes a file from its folder on a route only when each record of its database is packed into a file of its
@@ -321,7 +327,7 @@ disk, get a wrong clock, come from a backup, leave and come back, while routes s
 After every step, whatever was in a folder must still be there in that version or a later one, and at the end all must have the same, with nothing
 erased on any route. 30,000 random histories pass. Each of the 18 rules can be taken out, and then a named case fails; for eight of them, 1,000 random
 histories showed nothing. The model found one fault that no test had: with a wrong clock, a computer's goodbye could look older than its last report.
-It has no keys, one owner and no cloud drive that is full, so it says nothing about those. [Details](https://github.com/AradHajari/nightbook/blob/main/bench/sharing/MODEL.md).
+It has no keys, one owner and no cloud drive that is full, so it says nothing about those. [Details](https://github.com/AradHajari/vixi-memory/blob/main/bench/sharing/MODEL.md).
 
 **Members.** The owner's computer signs the list of members, and so does a key made from the recovery words. A new computer is added by comparing
 three numbers on two screens; the code that starts it is not a secret. Removing one changes the key. When the owner is lost, any
@@ -353,7 +359,7 @@ repair had a fault of its own, which a reviewer found. The numbers above are fro
 
 So we put 49 known faults back, one at a time, and ran 1,000 histories on each. The runs found 21 of them, 17 within 20 histories. Most of the others
 lose nothing: with them, the program says something wrong or leaves something behind.
-[Which ones](https://github.com/AradHajari/nightbook/blob/main/bench/sharing/RESULTS.md#random-histories-and-which-known-faults-they-find).
+[Which ones](https://github.com/AradHajari/vixi-memory/blob/main/bench/sharing/RESULTS.md#random-histories-and-which-known-faults-they-find).
 
 Three repairs in a row each brought a new fault, all of them around takeovers. Two of the three came from one fact that was kept in three places, one
 of them only until the next restart: which other lists of members exist. Now it is kept once, and every decision is worked out from it. The review
@@ -373,21 +379,21 @@ the note can come back there.
 2.0 s to send a note and 3.0 s to get one; a new computer has everything 25 s after the numbers were compared, and the 24 words bring it back in 31 s. In
 a folder on the same disk these are under 0.01, 0.02, 0.02, 4.3 and 1.1 s. All of this ran on one Mac, as medians of 15 rounds or as single runs.
 Between two real computers a new note took 26 s over GitHub and 19 s over Tailscale (medians), nearly all of it waiting for the next look. How long a
-real cloud drive takes was not measured. [Details](https://github.com/AradHajari/nightbook/blob/main/bench/sharing/RESULTS.md).
+real cloud drive takes was not measured. [Details](https://github.com/AradHajari/vixi-memory/blob/main/bench/sharing/RESULTS.md).
 
 ## 7. Beside other tools
 
 We gave the same past sessions and the same questions to seven tools as their makers publish them, one call to the tool's search for each question, and looked whether
-a part of the message that answers came back. [The comparison](./nightbook-comparison.md) has the method, the versions, all tables with intervals, and what
-speaks for and against each tool. We made it and Nightbook is in it, so four things weigh in its favour, of which the largest is that we tuned
+a part of the message that answers came back. [The comparison](./vixi-memory-comparison.md) has the method, the versions, all tables with intervals, and what
+speaks for and against each tool. We made it and Vixi Memory is in it, so four things weigh in its favour, of which the largest is that we tuned
 its search on these question sets.
 
 Share of questions with evidence in the first 1,000 tokens of the answer and, after the stroke, in the whole answer, with its median length:
 
 |                                       | funes-memory, 235 questions | sharegpt-en, 100 | swe-chat-pt, 36 |
 | ------------------------------------- | --------------------------- | ---------------- | --------------- |
-| Nightbook                             | 61 / 61%, 966 tokens        | 97 / 97%, 910    | 83 / 83%, 994   |
-| Nightbook, asked for 4,000 tokens     | – / 77%, 3,255              | – / 97%, 985     | – / 89%, 2,782  |
+| Vixi Memory                           | 61 / 61%, 966 tokens        | 97 / 97%, 910    | 83 / 83%, 994   |
+| Vixi Memory, asked for 4,000 tokens   | – / 77%, 3,255              | – / 97%, 985     | – / 89%, 2,782  |
 | Funes                                 | 54 / 80%, 5,336             | 94 / 99%, 3,256  | 75 / 89%, 4,386 |
 | Funes, text only                      | 56 / 81%, 5,654             | 94 / 99%, 3,256  | 81 / 92%, 4,374 |
 | MemPalace                             | 22 / 34%, 2,705             | 93 / 97%, 2,505  | 53 / 58%, 2,454 |
@@ -399,15 +405,15 @@ Share of questions with evidence in the first 1,000 tokens of the answer and, af
 **Long coding sessions tell the tools apart, short chats do not.** On sharegpt-en six ways of asking find 92% or more, a word search over the raw files among
 them. On funes-memory the same six range from 17% to 81%.
 
-**Against Funes it is a matter of length.** In the first 1,000 tokens Nightbook is ahead by 7 points [+0, +14], against Funes with text only by 5 [−2, +11],
-which is not clear. In a whole default answer Funes is ahead by 19 [14, 25], with more than five times the tokens. Asked for 4,000 tokens, Nightbook shows no
-clear difference to it. In the first 500 tokens it is behind Funes with text only by 14 [6, 22]: Nightbook orders passages by time, so that
+**Against Funes it is a matter of length.** In the first 1,000 tokens Vixi Memory is ahead by 7 points [+0, +14], against Funes with text only by 5 [−2, +11],
+which is not clear. In a whole default answer Funes is ahead by 19 [14, 25], with more than five times the tokens. Asked for 4,000 tokens, Vixi Memory shows no
+clear difference to it. In the first 500 tokens it is behind Funes with text only by 14 [6, 22]: Vixi Memory orders passages by time, so that
 an agent sees which statement is newer, and pays for it there.
 
-**Silence.** For 100 questions about something that the store does not hold, Nightbook said "Nothing relevant" to 46 to 70 and put a warning above all others but one.
+**Silence.** For 100 questions about something that the store does not hold, Vixi Memory said "Nothing relevant" to 46 to 70 and put a warning above all others but one.
 Every other tool returned passages for all 100, 1,700 to 8,300 tokens, without such a line.
 
-**What a session pays before anything is asked** for definitions and instructions: Nightbook about 640 tokens, Funes 2,724, Longhand 3,421, agentmemory 6,320,
+**What a session pays before anything is asked** for definitions and instructions: Vixi Memory about 640 tokens, Funes 2,724, Longhand 3,421, agentmemory 6,320,
 MemPalace 9,138, ai-memory 29,439. Agents that load definitions only when needed pay less.
 
 ## 8. What it costs to run
@@ -432,15 +438,17 @@ Conversations of LongMemEval-S, written as session files of Claude Code, on a Ma
 Nearly all of a question's time is the cross-encoder, which reads 24 passages whatever the size of the store. So it hardly grows, and a
 faster processor helps directly. Reading for meaning runs once for each new message, on up to four cores, and lets questions go first.
 Memory is what macOS calls the footprint, the number in Activity Monitor. Resident memory is higher, because macOS leaves freed blocks with a program
-until it needs them: [the comparison](./nightbook-comparison.md#time-memory-disk-and-network) has both, for every tool. Most of the memory after
+until it needs them: [the comparison](./vixi-memory-comparison.md#time-memory-disk-and-network) has both, for every tool. Most of the memory after
 questions is the two models. They leave after five minutes without a question. On Linux, in a container on the
 same computer, questions took about as long. There it held 850 to 870 MB after them, and 50 to 120 MB six minutes later. Storing costs no tokens. A session
-pays about 640 for the tools' descriptions and up to the budget for each question. [The numbers as they came](https://github.com/AradHajari/nightbook/blob/main/bench/cost/results.txt).
+pays about 640 for the tools' descriptions and up to the budget for each question. [The numbers as they came](https://github.com/AradHajari/vixi-memory/blob/main/bench/cost/results.txt).
 
 ## 9. What this does not show
 
 - **Usefulness.** We measure whether answers can be found and read, not whether the next task goes better. Benchmarks on real
   repositories say that this gap is large [3].
+- **Other work than coding.** The study in section 5 is about coding sessions only, and so are 476 of the 676 questions in section 4.
+  Whether what was said is enough in other chats, we did not test.
 - **Real questions.** A model wrote the study's questions. They may be neater than a developer's.
 - **Development data.** Section 4 was used to choose settings. Only section 5 is a test, and it is underpowered.
 - **One person per log.** The public logs come from people who chose to publish them.
@@ -453,19 +461,19 @@ pays about 640 for the tools' descriptions and up to the budget for each questio
 
 We read only logs that their owners published. No quote from them is in this repository, because many state no licence and logs can hold
 secrets; a place is given by session, position and hash. We left out a dataset whose authors ask readers to accept terms, and the
-ungated copies of it. Models that helped are named with their versions in [MODELS.md](https://github.com/AradHajari/nightbook/blob/main/bench/study/MODELS.md). Claude wrote most
+ungated copies of it. Models that helped are named with their versions in [MODELS.md](https://github.com/AradHajari/vixi-memory/blob/main/bench/study/MODELS.md). Claude wrote most
 of the code and text of this project under the author's direction, and two models of other families reviewed the design, the protocol
 and the code.
 
 ## 11. Run it again
 
-| Section | What                                     | Where to begin                                                                                                                                                                                                                                                                              |
-| ------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 4       | The search, in Python and in the program | [bench/retrieval/RESULTS.md](https://github.com/AradHajari/nightbook/blob/main/bench/retrieval/RESULTS.md); `cargo run --release --example recall_eval`, then `program.py`                                                                                                                  |
-| 5       | The study                                | [PREREGISTRATION.md](https://github.com/AradHajari/nightbook/blob/main/bench/study/PREREGISTRATION.md) and [SETTINGS.md](https://github.com/AradHajari/nightbook/blob/main/bench/study/SETTINGS.md); `analyse.py`, which needs NumPy, makes every number from the grades in this repository |
-| 6       | Sharing, as a model and in the program   | `python3 bench/sharing/model.py`; `CASES=2000 cargo test --release share`                                                                                                                                                                                                                   |
-| 7       | The comparison                           | [bench/compare/README.md](./nightbook-comparison.md); `run.py report` makes the tables from the answers in this repository                                                                                                                                                                  |
-| 8       | The costs                                | `python3 bench/cost/cost.py` with the program and LongMemEval-S; it says what it needs                                                                                                                                                                                                      |
+| Section | What                                     | Where to begin                                                                                                                                                                                                                                                                                  |
+| ------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 4       | The search, in Python and in the program | [bench/retrieval/RESULTS.md](https://github.com/AradHajari/vixi-memory/blob/main/bench/retrieval/RESULTS.md); `cargo run --release --example recall_eval`, then `program.py`                                                                                                                    |
+| 5       | The study                                | [PREREGISTRATION.md](https://github.com/AradHajari/vixi-memory/blob/main/bench/study/PREREGISTRATION.md) and [SETTINGS.md](https://github.com/AradHajari/vixi-memory/blob/main/bench/study/SETTINGS.md); `analyse.py`, which needs NumPy, makes every number from the grades in this repository |
+| 6       | Sharing, as a model and in the program   | `python3 bench/sharing/model.py`; `CASES=2000 cargo test --release share`                                                                                                                                                                                                                       |
+| 7       | The comparison                           | [bench/compare/README.md](./vixi-memory-comparison.md); `run.py report` makes the tables from the answers in this repository                                                                                                                                                                    |
+| 8       | The costs                                | `python3 bench/cost/cost.py` with the program and LongMemEval-S; it says what it needs                                                                                                                                                                                                          |
 
 This repository was private until its first release and begins with one commit. So where a file of the study or of a benchmark names an older
 commit, it cannot be looked up, and the dates in the preregistration are our word. The program as the study ran it is kept as the tag `study`.

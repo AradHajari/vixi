@@ -43,8 +43,8 @@
       "title": "Fungerar även utanför Vixi",
       "lead": "Tre verktyg från Vixi med öppen källkod. Alla agenter som talar MCP kan använda dem.",
       "memory": {
-        "name": "Nightbook",
-        "line": "Ett minne för alla dina agenter."
+        "name": "Vixi Memory",
+        "line": "Ett minne som delas mellan dina AI-leverantörer och enheter."
       },
       "chrome": {
         "name": "Vixi for Chrome",
@@ -189,7 +189,10 @@
         "Xcode eller Android-verktyg"
       ],
       "terminal": ["Din egen terminal, bredvid chatten", "Inbyggt"],
-      "memory": ["Ett minne som alla dina agenter delar", "Ställs in med ett kommando"],
+      "memory": [
+        "Ett minne som delas mellan dina AI-leverantörer och enheter",
+        "Ställs in med ett kommando"
+      ],
       "mcp": [
         "Valfri MCP-server, tillagd en gång för alla agenter",
         "Inställningar, eller be en agent"
@@ -395,7 +398,7 @@
       },
       "memory": {
         "title": "Minne",
-        "line": "Säg det till en agent, så vet alla."
+        "line": "Säg det till en AI, så vet alla."
       },
       "chrome": {
         "title": "Din Chrome",

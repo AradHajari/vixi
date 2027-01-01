@@ -3,17 +3,18 @@ sidebar:
   label: Security
 ---
 
-# Nightbook security
+# Vixi Memory security
 
-> From the [nightbook repository](https://github.com/AradHajari/nightbook/blob/main/SECURITY.md).
+> From the [vixi-memory repository](https://github.com/AradHajari/vixi-memory/blob/main/SECURITY.md).
 
-Nightbook holds the words of all your sessions with coding agents. Whoever can read `~/.nightbook` can read them, and
-every agent you connect can search all of them.
+Vixi Memory holds what your AI saved about you, and the words of your past chats with the apps that it can read. Whoever can
+read `~/.vixi/memory` can read all of it, and every AI app you connect can search all of it. _Agent_ below means the AI in
+such an app.
 
 ## Reporting a vulnerability
 
 Report privately through **GitHub → Security → Report a vulnerability** on this repository, not in a public issue.
-Include the steps to reproduce it, your system and `nightbook --version`. You will get an answer within a week.
+Include the steps to reproduce it, your system and `vixi-memory --version`. You will get an answer within a week.
 
 ## What can still go wrong
 
@@ -29,21 +30,22 @@ Include the steps to reproduce it, your system and `nightbook --version`. You wi
   name stands in a sentence of yours or one you approved.
 - **A program running as you can read the database.** It is not encrypted on your own disk: the program that opens it
   would need the key at the same place. Turn on your system's disk encryption (FileVault, BitLocker, LUKS).
-- **A copy of `memory.db` is a copy of your memory.** The same is true for the damaged file that `nightbook repair` keeps
+- **A copy of `memory.db` is a copy of your memory.** The same is true for the damaged file that `vixi-memory repair` keeps
   beside the new one. Whoever has it can read your notes and conversations. It opens nothing on the places where your
   computers share: their keys, the recovery words and the key of a bucket are only in `share/state.json`.
 - **Secrets can slip through.** Known kinds of keys, tokens and passwords are replaced before anything is stored, and
   again before anything is shown or shared. A password with no recognisable form is not found. Erase it with
-  `nightbook erase <id>`, and change it.
+  `vixi-memory erase <id>`, and change it.
 
 ## On your computer
 
-- **Nothing is sent anywhere** until you turn on sharing. Two downloads come from the internet: the program itself, and
-  the search models, from Hugging Face or, if they cannot be had there, from this repository's releases. Each file is
-  checked against a hash in the program.
+- **Vixi Memory sends nothing anywhere** until you turn on sharing. Two downloads come from the internet: the program
+  itself, and the search models, from Hugging Face or, if they cannot be had there, from this repository's releases.
+  Each file is checked against a hash in the program. What an AI app looks up in the memory goes to its provider, like
+  the rest of the chat.
 - **The background process listens on 127.0.0.1 only.** Every request needs a token from a file only you can read, and
   requests from other websites are refused by their `Host` and `Origin`.
-- **`nightbook open` opens the window with a ticket** that works once, within a minute, so the token is never in an
+- **`vixi-memory open` opens the window with a ticket** that works once, within a minute, so the token is never in an
   address or in the browser's history. Other people on the same computer cannot see the ticket, or cannot use it.
 - **The browser keeps nothing.** Every answer says that it must not be stored, so what you erase is not left in its files.
 - **The address is another one each time** the process starts, so nobody can wait for you at an old one.
@@ -54,7 +56,7 @@ Include the steps to reproduce it, your system and `nightbook --version`. You wi
 
 ## Between your computers
 
-The protocol is in [docs/SHARING.md](./nightbook-sharing.md). In short:
+The protocol is in [docs/SHARING.md](./vixi-memory-sharing.md). In short:
 
 - **Every word of your memory is encrypted before it leaves**, and so are the names of your computers, with
   [age](https://age-encryption.org) and keys that only your own computers have (ML-KEM-768 with X25519, so a later quantum
@@ -75,7 +77,7 @@ The protocol is in [docs/SHARING.md](./nightbook-sharing.md). In short:
 
 What this does not do:
 
-- A route can hold news back. The window and `nightbook status` say which computers have not been heard from for two days.
+- A route can hold news back. The window and `vixi-memory status` say which computers have not been heard from for two days.
 - Your own computers trust each other. One that is broken into can erase and change everything until you remove it.
 - A computer you remove keeps what it already had. If it was stolen, also end its sign-in to GitHub, the folder or the
   tailnet. Until then it can see how many files there are and how big they are, but it opens nothing new.

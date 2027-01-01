@@ -1,6 +1,7 @@
-import { AppTile } from "../icons";
+import { cx } from "../../../ui/cx";
+import { Ico } from "../icons";
 import { AppWindow, ApprovalCard, CheckChip, HOLD, sendAt } from "../kit";
-import { DiffCount, DiffLines, MemoryList } from "../surfaces";
+import { MemoryList } from "../surfaces";
 import type { SceneScript } from "./types";
 
 export const memory: SceneScript = (root) => {
@@ -8,9 +9,9 @@ export const memory: SceneScript = (root) => {
   const start = sendAt(t("prompt"));
   const at = {
     recall: start + 600,
-    install: start + 2400,
-    build: start + 3700,
-    test: start + 5400,
+    find: start + 2400,
+    check: start + 3800,
+    write: start + 5100,
     approve: start + 6900,
     approved: start + 8900,
     saved: start + 9400,
@@ -26,7 +27,7 @@ export const memory: SceneScript = (root) => {
       agent: { app: "codex", name: "Codex" },
       status: [
         [at.recall, t("status.recall")],
-        [at.install, t("status.work")],
+        [at.find, t("status.work")],
         [at.approve, t("status.ask")],
         [at.approved, t("status.open")],
       ],
@@ -39,27 +40,27 @@ export const memory: SceneScript = (root) => {
               running: t("steps.0.0"),
               label: t("steps.0.1"),
               at: at.recall,
-              done: at.install - 200,
+              done: at.find - 200,
             },
             {
-              app: "terminal",
+              app: "chrome",
               running: t("steps.1.0"),
               label: t("steps.1.1"),
-              at: at.install,
-              done: at.build,
+              at: at.find,
+              done: at.check,
             },
             {
               app: "files",
               running: t("steps.2.0"),
               label: t("steps.2.1"),
-              at: at.build,
-              done: at.test,
+              at: at.check,
+              done: at.write,
             },
             {
-              app: "terminal",
+              app: "files",
               running: t("steps.3.0"),
               label: t("steps.3.1"),
-              at: at.test,
+              at: at.write,
               done: at.approve - 300,
             },
           ],
@@ -74,8 +75,8 @@ export const memory: SceneScript = (root) => {
                 kind: t("approval.kind"),
                 title: t("approval.title"),
                 rows: [
-                  [t("approval.change"), <DiffCount key="diff" add={34} del={3} />],
-                  [t("approval.reviewer"), "Maya"],
+                  [t("approval.change"), t("approval.changeValue")],
+                  [t("approval.list"), t("approval.listValue")],
                 ],
                 allow: t("approval.allow"),
                 done: t("approval.done"),
@@ -94,55 +95,64 @@ export const memory: SceneScript = (root) => {
           t={now}
           items={[
             {
-              icon: "terminal",
+              icon: "heart",
               label: t("items.0.0"),
               value: t("items.0.1"),
               usedAt: at.recall + 300,
             },
-            { icon: "pr", label: t("items.1.0"), value: t("items.1.1"), usedAt: at.recall + 700 },
+            {
+              icon: "clock",
+              label: t("items.1.0"),
+              value: t("items.1.1"),
+              usedAt: at.recall + 700,
+            },
             {
               icon: "user",
               label: t("items.2.0"),
               value: t("items.2.1"),
               usedAt: at.recall + 1100,
             },
-            { icon: "calendar", label: t("items.3.0"), value: t("items.3.1"), savedAt: at.saved },
+            { icon: "user", label: t("items.3.0"), value: t("items.3.1"), savedAt: at.saved },
           ]}
         />
         <AppWindow
           app="files"
-          title="DatePicker.tsx"
-          sub={now >= at.build ? <DiffCount add={34} del={3} /> : t("file.empty")}
+          title={now >= at.write ? t("file.title") : t("file.empty")}
           right={
             now >= at.approve - 300 && <CheckChip className="dm-pop">{t("file.tests")}</CheckChip>
           }
         >
-          <div className="flex h-full flex-col gap-2 overflow-hidden py-2">
-            {now >= at.install && (
-              <p className="dm-fade mx-3 flex items-center gap-2 rounded-[10px] bg-(--d-mist) px-3 py-2 font-mono text-[11px] @3xl:text-[12px]">
-                <AppTile app="terminal" size={18} />
-                pnpm add react-day-picker
+          {now >= at.write && (
+            <div className="dm-fade flex h-full flex-col gap-1.5 overflow-hidden px-3 py-2.5 @3xl:gap-2 @3xl:px-5 @3xl:py-5">
+              <p className="hidden text-[19px] font-semibold tracking-[-0.01em] @3xl:block">
+                {t("file.title")}
               </p>
-            )}
-            {now >= at.build && (
-              <div className="dm-fade">
-                <DiffLines
-                  lines={[
-                    ["+", 'import { DayPicker } from "react-day-picker";'],
-                    [" ", ""],
-                    [" ", "export function DeliveryDate({ value }) {"],
-                    ["-", '  return <input type="text" />;'],
-                    ["+", "  return ("],
-                    ["+", '    <DayPicker mode="single"'],
-                    ["+", "      weekStartsOn={1}"],
-                    ["+", "      selected={value} />"],
-                    ["+", "  );"],
-                    [" ", "}"],
-                  ]}
-                />
-              </div>
-            )}
-          </div>
+              <p className="text-[11.5px] text-(--d-muted) @3xl:mb-2 @3xl:text-[12.5px]">
+                {t("file.meta")}
+              </p>
+              {t.raw<string[]>("file.lines").map((line, i) => (
+                <p
+                  key={line}
+                  className={cx(
+                    "dm-t flex items-center gap-2.5 text-[12px] leading-tight @3xl:text-[13.5px]",
+                    now >= at.write + 200 + i * 220 ? "opacity-100" : "opacity-0",
+                  )}
+                >
+                  <span
+                    className={cx(
+                      "dm-t inline-flex size-4 shrink-0 items-center justify-center rounded-full @3xl:size-[18px]",
+                      now >= at.approved + i * 90
+                        ? "bg-(--d-success-soft) text-(--d-success-text)"
+                        : "bg-(--d-mist)",
+                    )}
+                  >
+                    {now >= at.approved + i * 90 && <Ico name="check" size={11} stroke={2.6} />}
+                  </span>
+                  {line}
+                </p>
+              ))}
+            </div>
+          )}
         </AppWindow>
       </div>
     ),

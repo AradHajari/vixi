@@ -6,7 +6,7 @@ import { useT } from "../../ui/i18n/provider";
 import { PillLink, Reveal, Section, SectionHeading, type SectionTone } from "../marketing";
 import { GetVixi, InfoCard, LinkCard, PageHero, StepList } from "./parts";
 
-/** Shared by the three open-source tools' pages: Nightbook, Vixi for Chrome and Vixi Computer Use. */
+/** Shared by the three open-source tools' pages: Vixi Memory, Vixi for Chrome and Vixi Computer Use. */
 
 export type Pair = readonly [title: string, body: string];
 

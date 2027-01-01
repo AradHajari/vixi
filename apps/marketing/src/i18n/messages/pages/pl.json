@@ -43,8 +43,8 @@
       "title": "Działa też poza Vixi",
       "lead": "Trzy narzędzia open source od Vixi. Może ich używać każdy agent, który obsługuje MCP.",
       "memory": {
-        "name": "Nightbook",
-        "line": "Jedna pamięć dla wszystkich agentów."
+        "name": "Vixi Memory",
+        "line": "Jedna pamięć, wspólna dla twoich dostawców AI i urządzeń."
       },
       "chrome": {
         "name": "Vixi for Chrome",
@@ -183,7 +183,10 @@
         "Xcode lub narzędzia Androida"
       ],
       "terminal": ["Twoja własna powłoka, obok czatu", "Wbudowane"],
-      "memory": ["Jedna pamięć wspólna dla wszystkich agentów", "Konfiguracja jednym poleceniem"],
+      "memory": [
+        "Jedna pamięć, wspólna dla twoich dostawców AI i urządzeń",
+        "Konfiguracja jednym poleceniem"
+      ],
       "mcp": [
         "Dowolny serwer MCP, dodany raz dla wszystkich agentów",
         "W Ustawieniach albo przez agenta"
@@ -389,7 +392,7 @@
       },
       "memory": {
         "title": "Pamięć",
-        "line": "Powiedz jednemu agentowi, a będą wiedzieć wszyscy."
+        "line": "Powiedz jednej AI, a będą wiedzieć wszystkie."
       },
       "chrome": {
         "title": "Twój Chrome",

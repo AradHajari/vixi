@@ -79,8 +79,8 @@
       "shared": "모든 에이전트가 함께 쓰는 것",
       "inApp": "앱 안에서",
       "memory": {
-        "label": "Nightbook",
-        "line": "한 에이전트에게 말하면 모두가 기억해요."
+        "label": "Vixi Memory",
+        "line": "한 AI에게 말하면 모든 AI가 알아요."
       },
       "chrome": {
         "label": "Vixi for Chrome",
@@ -305,8 +305,8 @@
         },
         "memory": {
           "name": "기억",
-          "line": "한 에이전트에게 한 말을 모든 에이전트가 알아요.",
-          "done": "모든 에이전트가 사용함"
+          "line": "한 AI에게 한 말을 다른 AI도 알아요.",
+          "done": "내가 쓰는 모든 AI가 알고 있음"
         },
         "chrome": {
           "name": "내 Chrome",
@@ -347,10 +347,10 @@
           "pr": "결제 시 중복 청구 수정"
         },
         "memory": {
-          "told": "Claude Code에게 한 말",
-          "fact": "이 저장소에서는 항상 pnpm을 써 줘.",
-          "f1": "Codex가 사용함",
-          "f2": "OpenCode가 사용함"
+          "told": "Claude에게 한 말",
+          "fact": "나는 채식을 해.",
+          "f1": "Codex도 알고 있음",
+          "f2": "Gemini도 알고 있음"
         },
         "chrome": {
           "tab": "매출 대시보드",
@@ -394,7 +394,7 @@
         },
         "memory": {
           "name": "함께 쓰는 기억",
-          "line": "모든 에이전트가 쓰는 기억 하나, 내 컴퓨터에."
+          "line": "여러 AI 제공자와 기기가 함께 쓰는 기억 하나."
         },
         "chrome": {
           "name": "내 Chrome",
@@ -492,23 +492,23 @@
       "download": "모든 다운로드"
     },
     "memory": {
-      "title": "한 에이전트에게 말하면 모두가 기억해요.",
-      "lead": "Claude Code, Codex 등 모든 에이전트가 내 컴퓨터에 있는 기억 하나를 함께 써요.",
+      "title": "한 AI에게 말하면 모든 AI가 알아요.",
+      "lead": "Vixi Memory는 여러 AI 제공자와 기기가 함께 쓰는 오픈 소스 기억이에요. 내 컴퓨터에 저장돼요.",
       "now": {
-        "label": "월요일 · Claude Code",
-        "you": "여기서는 npm 말고 pnpm만 써 줘.",
+        "label": "월요일 · Claude",
+        "you": "나는 채식을 해. 기억해 줘.",
         "agent": "알겠어요. 기억할게요.",
         "saved": "기억에 저장됨"
       },
       "later": {
         "label": "목요일 · Codex",
-        "you": "결제 페이지에 날짜 선택기를 추가해 줘.",
-        "agent": "다 됐어요. pnpm으로 추가했어요.",
+        "you": "오늘 저녁에 뭐 해 먹을까?",
+        "agent": "버섯 리소토 어때요? 채식 요리이고 40분이면 돼요.",
         "used": "기억을 사용함"
       },
       "panel": {
-        "title": "에이전트가 기억하는 것",
-        "items": ["npm 말고 pnpm 사용", "풀 리퀘스트는 작게", "릴리스는 목요일에"],
+        "title": "AI가 나에 대해 아는 것",
+        "items": ["채식을 함", "짧은 이메일을 좋아함", "npm 말고 pnpm 사용"],
         "edit": "수정",
         "delete": "삭제",
         "note": "언제든 보고, 수정하고, 삭제할 수 있어요."

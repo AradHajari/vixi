@@ -1,16 +1,16 @@
 import type { ReactNode } from "react";
 
-import nightbook from "../../data/nightbook.json";
-import { NIGHTBOOK_REPOSITORY_URL as repo } from "../../lib/site";
+import data from "../../data/vixi-memory.json";
+import { VIXI_MEMORY_REPOSITORY_URL as repo } from "../../lib/site";
 import { withPageI18n } from "../../ui/i18n/page";
-import { Reveal } from "../marketing";
+import { Eyebrow, PillLink, Reveal } from "../marketing";
 import { DemoVideo } from "./demo-video";
-import { FeatureEnd, FeatureHero, InstallSteps } from "./feature";
+import { FeatureEnd, HairlineList, InstallSteps } from "./feature";
 import { Part, Text } from "./tool-page";
 
-const { compare, cost, versions } = nightbook;
+const { compare, cost, versions } = data;
 const source = (path: string) => `${repo}/blob/main/${path}`;
-const media = (file: keyof typeof versions) => `/nightbook/${file}?v=${versions[file]}`;
+const media = (file: keyof typeof versions) => `/vixi-memory/${file}?v=${versions[file]}`;
 
 const RAW = repo.replace("https://github.com", "https://raw.githubusercontent.com");
 const UNIX = `curl -fsSL ${RAW}/main/install.sh | sh`;
@@ -20,40 +20,117 @@ const Small = ({ children }: { children: ReactNode }) => (
   <p className="feature-note vc-note">{children}</p>
 );
 
-function Hero() {
+const APPS = [
+  ["Claude", "Anthropic"],
+  ["Codex", "OpenAI"],
+  ["Gemini CLI", "Google"],
+  ["T3 Code", "every AI it runs"],
+  ["Cursor, Vixi", "and more"],
+] as const;
+const DEVICES = ["Mac", "Windows", "Linux"] as const;
+
+/** From the dot of each name to the middle, or from the middle to the dots. */
+function Branches({ names, out = false }: { names: number; out?: boolean }) {
   return (
-    <FeatureHero
-      title={<span className="nb-title">One map of what your coding agents know about you</span>}
-      lead="With Nightbook, you tell Claude Code once that you use pnpm, and Codex knows it too."
-      repo={repo}
-      repoLabel="Read the code"
-      docsHref="/docs/nightbook"
-      installHref="#install"
-    />
+    <svg className="vm-branches" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
+      {Array.from({ length: names }, (_, i) => {
+        const y = ((i + 0.5) * 100) / names;
+        const path = out ? `M0 50C50 50 50 ${y} 100 ${y}` : `M0 ${y}C50 ${y} 50 50 100 50`;
+        return <path key={y} d={path} />;
+      })}
+    </svg>
   );
 }
 
-/** `scripts/nightbook-window.ts` answers what it asks. */
+/** Which apps and devices share the one memory, as a small map. */
+const Shared = () => (
+  <div className="vm-shared animate-rise">
+    <div className="vm-side">
+      <p id="your-ai">Your AI</p>
+      <ul aria-labelledby="your-ai">
+        {APPS.map(([name, provider]) => (
+          <li key={name}>
+            <strong>{name}</strong>
+            <span>{provider}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <Branches names={APPS.length} />
+    <p className="vm-one">
+      <span>One memory</span>
+    </p>
+    <Branches names={DEVICES.length} out />
+    <div className="vm-side">
+      <p id="your-devices">Your devices</p>
+      <ul aria-labelledby="your-devices">
+        {DEVICES.map((name) => (
+          <li key={name}>
+            <strong>{name}</strong>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+);
+
+const Hero = () => (
+  <section className="relative overflow-hidden bg-paper">
+    <div className="container-wide vm-hero">
+      <div className="animate-rise vm-words">
+        <Eyebrow className="vm-name">
+          <svg viewBox="0 0 24 24" aria-hidden>
+            <path d="M6.3 7.3l4.5 9.2M17.9 7l-4.6 9.4" />
+            <circle cx="5" cy="5" r="2.4" />
+            <circle cx="12" cy="19" r="2.4" />
+            <circle cx="19" cy="5" r="1.7" />
+          </svg>
+          Vixi Memory
+        </Eyebrow>
+        <h1 className="display-1 text-balance">
+          Open-source memory, shared across your AI providers and devices
+        </h1>
+        <p className="lead text-pretty">
+          Tell Claude something once, and Codex and Gemini know it too, also on your other computer.
+        </p>
+      </div>
+      <Shared />
+      <div className="animate-rise vm-buttons">
+        <PillLink href="#install" size="lg">
+          Install it
+        </PillLink>
+        <PillLink href={repo} variant="secondary" size="lg" external>
+          Read the code
+        </PillLink>
+        <PillLink href="/docs/vixi-memory" variant="secondary" size="lg">
+          Read the docs
+        </PillLink>
+      </div>
+    </div>
+  </section>
+);
+
+/** `scripts/vixi-memory-window.ts` answers what it asks. */
 const LiveMap = () => (
-  <div className="container-wide">
-    <div className="nb-window" data-nightbook-window>
+  <div className="container-wide vm-map">
+    <div className="vm-window" data-vixi-memory-window>
       <iframe
-        title="Nightbook with a made-up memory"
+        title="Vixi Memory with a made-up memory"
         data-src={media("window.html")}
         sandbox="allow-scripts allow-forms"
       />
       <noscript>This map needs JavaScript.</noscript>
     </div>
-    <p className="nb-caption">
-      You are in the middle, and your memories are at the tips. Press a topic to read them. This is
-      the real window, with a made-up memory.
+    <p className="vm-caption">
+      One map of what your AI knows about you. You are in the middle, and your memories are at the
+      tips. Press a topic to read them. This is the real window, with a made-up memory.
     </p>
   </div>
 );
 
-function Points({ points }: { points: ReadonlyArray<readonly [string, string]> }) {
+function Points({ points }: { points: ReadonlyArray<readonly [title: string, body: ReactNode]> }) {
   return (
-    <ul className="nb-points">
+    <ul className="vm-points">
       {points.map(([title, body], i) => (
         <Reveal as="li" key={title} index={i}>
           <h3>{title}</h3>
@@ -72,11 +149,11 @@ function Benchmark() {
   return (
     <Part
       id="benchmark"
-      title="And if nothing was saved?"
-      lead={`Then an agent can still find what was said in your past chats, word for word. We asked ${compare.questions} questions about long coding sessions, the same sessions for every tool, one call to its search. Does the answer hold the evidence?`}
+      title="How well it finds what nobody saved"
+      lead={`If nothing is saved about a question, your AI can search your past chats. We measured that on long coding sessions: ${compare.questions} questions, the same for every tool, one search each. Does the answer hold the evidence?`}
     >
       <Reveal className="vc-panel vc-scroll mt-12">
-        <table className="vc-table nb-compare">
+        <table className="vc-table vm-compare">
           <thead>
             <tr>
               <td />
@@ -105,14 +182,14 @@ function Benchmark() {
       </Reveal>
       <Text className="mt-12">
         <p>
-          Funes finds more when an agent reads a long answer, Nightbook when it reads a short one,
+          Funes finds more when an AI reads a long answer, Vixi Memory when it reads a short one,
           though against Funes with text only that difference is not clear. On short chats most
           tools are close together.
         </p>
         <p>
-          We tuned Nightbook's search on these public questions and did not tune the others, so read
-          this with care. <a href={source("bench/compare/README.md")}>The comparison</a> has two
-          more sets, where Nightbook loses, and how everything was measured.
+          We tuned the search of Vixi Memory on these public questions and did not tune the others,
+          so read this with care. <a href={source("bench/compare/README.md")}>The comparison</a> has
+          two more sets, where Vixi Memory loses, and how everything was measured.
         </p>
       </Text>
     </Part>
@@ -124,33 +201,15 @@ function MemoryPageBody() {
     <>
       <Hero />
       <LiveMap />
-      <div className="container-wide nb-after-map">
-        <Points
-          points={[
-            [
-              "Only what was saved",
-              "An agent saves one sentence at a time, and puts it where it belongs. You never have to look through old chats.",
-            ],
-            [
-              "You decide what is true",
-              "What an agent saved has a hollow dot until you say yes. An agent cannot hide or replace what you approved.",
-            ],
-            [
-              "Few tokens",
-              `An answer from your memories takes about ${cost.answerTokens} tokens and a third of a second, one from past chats more. Each chat begins with at most ${cost.startTokens}.`,
-            ],
-            ["Private", "One program on your computer. No account, no server, no API key."],
-          ]}
-        />
-        <Small>
-          The cost of an answer from your memories is the median of {cost.questions} questions to a
-          real map of {cost.memories} memories.
-        </Small>
-      </div>
-      <Part id="film" tone="mist" title="In a minute and a half">
+      <Part
+        id="film"
+        tone="mist"
+        title="Tell one, ask another"
+        lead="You tell Claude: “I’m vegetarian. Remember that.” You ask Codex: “What should I cook tonight?”"
+      >
         <div className="mt-12">
           <DemoVideo
-            folder="nightbook"
+            folder="vixi-memory"
             file="one-map"
             version={versions["one-map.mp4"]}
             label="A memory is saved, found, changed and approved on one map, which a second computer then has too"
@@ -163,11 +222,27 @@ function MemoryPageBody() {
         </Small>
       </Part>
       <Part
-        id="card"
-        title="You see what an agent used"
-        lead="Apps that can show windows in a chat, such as T3 Code and Vixi, show a small branch of the map where an agent used or saved a memory."
+        id="you-decide"
+        title="You decide what is true"
+        lead="Your AI saves one sentence at a time, and puts it where it belongs. You see all of it."
       >
-        <Reveal className="nb-card">
+        <Points
+          points={[
+            [
+              "It waits for your yes",
+              "What an AI saved has a hollow dot until you say yes. It cannot hide or replace what you approved.",
+            ],
+            [
+              "Change anything",
+              "Read, edit, move or forget a memory, right on the map. What you forget you can bring back.",
+            ],
+            [
+              "See it in the chat",
+              "In T3 Code and Vixi, the map shows right in the chat, with the memories that an answer used.",
+            ],
+          ]}
+        />
+        <Reveal className="vm-card">
           <picture>
             <source
               media="(max-width: 719px)"
@@ -181,70 +256,99 @@ function MemoryPageBody() {
               height={476}
               loading="lazy"
               decoding="async"
-              alt="A card in a chat: Claude used 4 memories, each at its place on the map"
+              alt="A card in a chat: the memories that Claude used, each at its place on the map"
             />
           </picture>
         </Reveal>
-        <Text className="mt-10">
-          <p>
-            In other apps on macOS and Windows, a small window can show it for a few seconds. It
-            never takes the focus, and it is off until you turn it on.
-          </p>
-        </Text>
       </Part>
       <Part
-        id="sharing"
+        id="private"
         tone="mist"
-        title="On all your computers"
-        lead="Over a private GitHub repository, a cloud folder or S3, which see only encrypted files, or over Tailscale, straight from one computer to the other. Several at once work too."
+        title="Yours, on your own computers"
+        lead="No account, no server, no API key."
       >
         <Points
           points={[
-            ["Pick a way", "On the first computer, open Settings\u00a0→\u00a0Computers."],
             [
-              "Paste the code",
-              "Install Nightbook on the second, choose “I have a code”, and paste the one that the first shows.",
+              "Open source",
+              <>
+                MIT-licensed. Anyone can <a href={repo}>read the code</a> and check what it does.
+              </>,
             ],
-            ["Compare three numbers", "Both show the same three. Say so on both, and that is all."],
+            [
+              "Encrypted between devices",
+              "Your computers share over a private GitHub repository, a cloud folder or S3, which see only encrypted files, or straight over Tailscale.",
+            ],
+            [
+              "One code for the next computer",
+              "Paste the code that the first one shows, and compare three numbers. That is all.",
+            ],
           ]}
         />
         <Small>
+          What an AI app looks up in your memory goes to its provider, like the rest of your chat.
           While you work, a memory is on the other computer within about a minute over GitHub, and
           within about 20 seconds over Tailscale (
-          <a href={source("bench/sharing/RESULTS.md#between-two-real-computers")}>measured</a>). 24
-          recovery words bring everything back after you lose all of them, if GitHub, a folder or a
-          bucket has a copy.
+          <a href={source("bench/sharing/RESULTS.md#between-two-real-computers")}>measured</a>).{" "}
+          <a href="/docs/vixi-memory-sharing">How sharing works</a>
         </Small>
       </Part>
-      <Benchmark />
       <Part id="install" title="Install it">
         <div className="mt-12 max-w-[1000px]">
           <InstallSteps
             steps={[
               {
                 id: "run",
-                text: "Run the first line on a Mac with Apple silicon or on Linux (Ubuntu 24.04, Debian 13, Fedora 40 or newer), the second in PowerShell on Windows. It installs one program and asks which of your agents to connect.",
+                text: "On a Mac or on Linux, open Terminal and paste the first line. On Windows, open PowerShell and paste the second. It installs one program, and asks which of your AI apps to connect.",
                 code: [UNIX, WINDOWS],
                 wraps: true,
               },
               {
                 id: "tell",
-                text: "Restart those agents, and tell one: “I use pnpm in every project. Remember that.”",
+                text: "Restart those apps, and tell one: “I’m vegetarian. Remember that.”",
               },
               {
                 id: "ask",
-                text: "Ask another one which package manager you like. This shows it on the map:",
-                code: "nightbook open",
+                text: "Ask another one: “What should I cook tonight?” This shows you the map:",
+                code: "vixi-memory open",
               },
             ]}
           />
-          <Small>
-            For Claude Code, Codex, Antigravity, Pi, OpenCode, Gemini CLI, T3 Code, Cursor and every
-            other MCP client. MIT-licensed. <a href="/docs/nightbook#good-to-know">Good to know</a>{" "}
-            before you start: what it cannot do, and how to take it out.
-          </Small>
         </div>
       </Part>
+      <Part id="good-to-know" tone="mist" title="Good to know">
+        <div className="mt-12">
+          <HairlineList
+            rows={[
+              [
+                "Which apps",
+                "Claude Code, Claude’s desktop app, Codex, Gemini CLI, Cursor, Antigravity, OpenCode, Pi, and every other app that can start a program on your computer (MCP).",
+              ],
+              [
+                "In T3 Code and Vixi",
+                "Every AI that they run shares the memory. Only Antigravity inside T3 Code needs an entry of its own, under Settings → Tools.",
+              ],
+              [
+                "Not on websites and phones",
+                "The ChatGPT, Claude and Gemini websites and phone apps cannot start a program, so they do not share the memory.",
+              ],
+              [
+                "Which computers",
+                "A Mac with Apple silicon, Windows, or Linux (Ubuntu 24.04, Debian 13, Fedora 40 or newer).",
+              ],
+              [
+                "Few tokens",
+                `An answer from your memories takes about ${cost.answerTokens} tokens and a third of a second (the median of ${cost.questions} questions to a real map of ${cost.memories} memories). Each chat begins with at most ${cost.startTokens}.`,
+              ],
+              [
+                "Take it out again",
+                "With “vixi-memory uninstall”. Your memory stays on your computer until you delete its folder.",
+              ],
+            ]}
+          />
+        </div>
+      </Part>
+      <Benchmark />
       <FeatureEnd current="memory" />
     </>
   );

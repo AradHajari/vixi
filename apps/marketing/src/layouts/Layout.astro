@@ -1,6 +1,7 @@
 ---
 import "@fontsource-variable/inter";
 import "@fontsource-variable/inter-tight";
+import type { ImageMetadata } from "astro";
 import { getImage } from "astro:assets";
 
 import socialCard from "../assets/social-card.webp";
@@ -26,6 +27,8 @@ interface Props {
   jsonLd?: ReadonlyArray<JsonLd>;
   noindex?: boolean;
   legal?: boolean;
+  /** What a shared link shows, 1200x630. Without it, the card of Vixi. */
+  social?: { src: ImageMetadata; alt: string };
 }
 
 const {
@@ -35,6 +38,7 @@ const {
   jsonLd = [],
   noindex = false,
   legal = false,
+  social,
 } = Astro.props;
 const { meta, common } = messagesFor(locale);
 const title = Astro.props.title.includes(meta.suffix)
@@ -54,13 +58,14 @@ const structuredData = jsonLdGraph([organizationJsonLd(), websiteJsonLd(), ...js
 
 // Link unfurlers require a 1200x630 JPG/PNG at an absolute URL.
 const socialImage = await getImage({
-  src: socialCard,
+  src: social?.src ?? socialCard,
   width: 1200,
   height: 630,
   format: "jpg",
   quality: 90,
 });
 const socialImageUrl = new URL(socialImage.src, Astro.site);
+const socialImageAlt = social?.alt ?? meta.socialImageAlt;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -83,12 +88,12 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:image" content={socialImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={meta.socialImageAlt} />
+    <meta property="og:image:alt" content={socialImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageUrl} />
-    <meta name="twitter:image:alt" content={meta.socialImageAlt} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32" />
     <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16" />

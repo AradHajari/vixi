@@ -79,8 +79,8 @@
       "shared": "Partagé par tous les agents",
       "inApp": "Dans l’app",
       "memory": {
-        "label": "Nightbook",
-        "line": "Dites-le à un agent. Tous s’en souviennent."
+        "label": "Vixi Memory",
+        "line": "Dites-le à une IA. Toutes le savent."
       },
       "chrome": {
         "label": "Vixi for Chrome",
@@ -305,8 +305,8 @@
         },
         "memory": {
           "name": "Mémoire",
-          "line": "Chaque agent sait ce que vous avez dit au précédent.",
-          "done": "Utilisé par tous vos agents"
+          "line": "Ce que vous dites à une IA, les autres le savent aussi.",
+          "done": "Connu de toutes vos IA"
         },
         "chrome": {
           "name": "Votre Chrome",
@@ -347,10 +347,10 @@
           "pr": "Corriger le double débit au paiement"
         },
         "memory": {
-          "told": "Vous avez dit à Claude Code",
-          "fact": "Utilise toujours pnpm dans ce dépôt.",
-          "f1": "Codex s’en est servi",
-          "f2": "OpenCode s’en est servi"
+          "told": "Vous avez dit à Claude",
+          "fact": "Je ne mange pas de viande.",
+          "f1": "Codex le savait",
+          "f2": "Gemini le savait"
         },
         "chrome": {
           "tab": "Tableau des ventes",
@@ -394,7 +394,7 @@
         },
         "memory": {
           "name": "Mémoire partagée",
-          "line": "Une mémoire pour tous les agents, sur votre ordinateur."
+          "line": "Une mémoire partagée entre vos fournisseurs d’IA et vos appareils."
         },
         "chrome": {
           "name": "Votre Chrome",
@@ -496,27 +496,23 @@
       "download": "Tous les téléchargements"
     },
     "memory": {
-      "title": "Dites-le à un agent. Tous s’en souviennent.",
-      "lead": "Claude Code, Codex et les autres partagent une même mémoire, gardée sur votre ordinateur.",
+      "title": "Dites-le à une IA. Toutes le savent.",
+      "lead": "Vixi Memory est open source et partagée entre vos fournisseurs d’IA et vos appareils. Elle reste sur vos propres ordinateurs.",
       "now": {
-        "label": "Lundi · Claude Code",
-        "you": "Ici, utilise pnpm, jamais npm.",
+        "label": "Lundi · Claude",
+        "you": "Je ne mange pas de viande. Retiens-le.",
         "agent": "Compris. Je m’en souviendrai.",
         "saved": "Enregistré dans la mémoire"
       },
       "later": {
         "label": "Jeudi · Codex",
-        "you": "Ajoute un sélecteur de date à la page de paiement.",
-        "agent": "C’est fait. Je l’ai ajouté avec pnpm.",
+        "you": "Qu’est-ce que je cuisine ce soir ?",
+        "agent": "Un risotto aux champignons. Il est végétarien et prêt en 40 minutes.",
         "used": "Mémoire utilisée"
       },
       "panel": {
-        "title": "Ce que vos agents retiennent",
-        "items": [
-          "Utilise pnpm, jamais npm",
-          "Préfère les petites pull requests",
-          "Publie le jeudi"
-        ],
+        "title": "Ce que votre IA sait de vous",
+        "items": ["Ne mange pas de viande", "Aime les e-mails courts", "Utilise pnpm, jamais npm"],
         "edit": "Modifier",
         "delete": "Supprimer",
         "note": "Voyez, modifiez ou supprimez tout, à tout moment."

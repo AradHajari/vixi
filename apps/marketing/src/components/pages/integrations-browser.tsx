@@ -62,7 +62,7 @@ function IntegrationsBrowser() {
         items: GROUPS[id]
           .map((item: ItemId) => {
             const [line, how] = t.raw<[string, string]>(`items.${item}`);
-            const name = isApp(item) ? appName(root, item) : "Nightbook";
+            const name = isApp(item) ? appName(root, item) : "Vixi Memory";
             return { id: item, name, line, how };
           })
           .filter((item) => {

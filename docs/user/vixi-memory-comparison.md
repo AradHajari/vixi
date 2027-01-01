@@ -3,59 +3,60 @@ sidebar:
   label: Benchmarks
 ---
 
-# Memory tools for coding agents, compared
+# Memory tools for AI, compared
 
-> From the [nightbook repository](https://github.com/AradHajari/nightbook/blob/main/bench/compare/README.md).
+> From the [vixi-memory repository](https://github.com/AradHajari/vixi-memory/blob/main/bench/compare/README.md).
 
-December 2026. The same past sessions and the same questions for every tool. When an agent asks, does the evidence come
-back, and how much does the agent have to read for it?
+December 2026. The same past sessions and the same questions for every tool. When an AI asks, does the evidence come
+back, and how much does it have to read for it? Two of the three sets are long coding sessions, and one is short chats.
+This is about the search in past sessions, and not about what was saved as a memory.
 
-**Who made this, and what follows from it.** The Nightbook project made this comparison, and Nightbook is one of the
-tools in it. Four things weigh in Nightbook's favour, so read its numbers with them in mind:
+**Who made this, and what follows from it.** The Vixi Memory project made this comparison, and Vixi Memory is one of the
+tools in it. Four things weigh in our favour, so read its numbers with them in mind:
 
-1. **Nightbook's search was tuned on these question sets**, in [the retrieval lab](https://github.com/AradHajari/nightbook/blob/main/bench/retrieval/RESULTS.md), including
-   the point at which it says "Nothing relevant". The row "Nightbook before tuning" shows the same questions before
+1. **The search of Vixi Memory was tuned on these question sets**, in [the retrieval lab](https://github.com/AradHajari/vixi-memory/blob/main/bench/retrieval/RESULTS.md), including
+   the point at which it says "Nothing relevant". The row "Vixi Memory before tuning" shows the same questions before
    that work. The other tools were not tuned by us. The makers of Funes publish these sets, so Funes knows them too.
-2. **The questions ask for what a person or an agent said.** Nightbook keeps only that and leaves out tool output and
-   reasoning. A question whose answer stands only in tool output cannot be found in Nightbook. These sets have few.
-3. **Nightbook was changed after earlier rounds of this comparison**, and only its last version counts here. What changed
-   is under [What this comparison changed in Nightbook](#what-this-comparison-changed-in-nightbook). The other projects
+2. **The questions ask for what a person or an agent said.** Vixi Memory keeps only that and leaves out tool output and
+   reasoning. A question whose answer stands only in tool output cannot be found in Vixi Memory. These sets have few.
+3. **Vixi Memory was changed after earlier rounds of this comparison**, and only its last version counts here. What changed
+   is under [What this comparison changed in Vixi Memory](#what-this-comparison-changed-in-vixi-memory). The other projects
    had no such chance.
-4. We know our own tool best. Each adapter in [adapters/](https://github.com/AradHajari/nightbook/blob/main/bench/compare/adapters) says how a tool was set up and from which page of
+4. We know our own tool best. Each adapter in [adapters/](https://github.com/AradHajari/vixi-memory/blob/main/bench/compare/adapters) says how a tool was set up and from which page of
    its docs. If we use yours wrongly, please open an issue: one file has to change.
 
 `funes-memory`, one of the three sets, holds sessions about building Funes and was made by the makers of Funes.
 
 ## In short
 
-![Evidence found for the same tokens, funes-memory](https://raw.githubusercontent.com/AradHajari/nightbook/main/bench/compare/charts/funes-memory.png)
-![Evidence found for the same tokens, sharegpt-en](https://raw.githubusercontent.com/AradHajari/nightbook/main/bench/compare/charts/sharegpt-en.png)
-![Evidence found for the same tokens, swe-chat-pt](https://raw.githubusercontent.com/AradHajari/nightbook/main/bench/compare/charts/swe-chat-pt.png)
+![Evidence found for the same tokens, funes-memory](https://raw.githubusercontent.com/AradHajari/vixi-memory/main/bench/compare/charts/funes-memory.png)
+![Evidence found for the same tokens, sharegpt-en](https://raw.githubusercontent.com/AradHajari/vixi-memory/main/bench/compare/charts/sharegpt-en.png)
+![Evidence found for the same tokens, swe-chat-pt](https://raw.githubusercontent.com/AradHajari/vixi-memory/main/bench/compare/charts/swe-chat-pt.png)
 
-- **Funes finds most in one default call.** On funes-memory it finds 80% and Nightbook 61%. Its answers there are also
+- **Funes finds most in one default call.** On funes-memory it finds 80% and Vixi Memory 61%. Its answers there are also
   more than five times as long: 5,336 tokens against 966 (medians over all 240 questions; the shares are
   over the 235 whose evidence can be checked). On the other two sets the difference is not clear.
-- **For the same tokens it depends on the size.** In the first 1,000 tokens on funes-memory Nightbook finds 61%, Funes 54%
-  and Funes with text only 56%; the last difference is not clear. Nightbook's default answer ends there. In 4,000
-  tokens Funes finds 74% to 76%. An agent can ask Nightbook for 4,000 tokens too, and then it finds 77%: no clear
+- **For the same tokens it depends on the size.** In the first 1,000 tokens on funes-memory Vixi Memory finds 61%, Funes 54%
+  and Funes with text only 56%; the last difference is not clear. Vixi Memory's default answer ends there. In 4,000
+  tokens Funes finds 74% to 76%. An agent can ask Vixi Memory for 4,000 tokens too, and then it finds 77%: no clear
   difference.
-- **On short chats** (sharegpt-en) the default answers of Nightbook, Funes, MemPalace, Longhand's search and ripgrep are
-  close together: 92% to 99%. In the first 500 tokens Nightbook finds less than Funes there.
-- **When the store does not hold the answer,** Nightbook says "Nothing relevant" for 46 to 70 of 100 questions. For all the
+- **On short chats** (sharegpt-en) the default answers of Vixi Memory, Funes, MemPalace, Longhand's search and ripgrep are
+  close together: 92% to 99%. In the first 500 tokens Vixi Memory finds less than Funes there.
+- **When the store does not hold the answer,** Vixi Memory says "Nothing relevant" for 46 to 70 of 100 questions. For all the
   others but one it shows some passages, a median of about 420 to 570 tokens, under the line "Weak matches: they may not
   answer this." We count the two apart. Every other tool returned something for all 100, a median of about 1,700 to
   8,300 tokens. They leave that judgement to the agent; Funes shows a score with each hit. The points at which
-  Nightbook says so were tuned on these questions. The warning also stands above 19 of the 376 answers to questions that
+  Vixi Memory says so were tuned on these questions. The warning also stands above 19 of the 376 answers to questions that
   the store can answer, and 7 of those 19 hold the evidence.
 
-**Where Nightbook loses or ties:**
+**Where Vixi Memory loses or ties:**
 
 - One default call on funes-memory: 19 points behind Funes, 20 behind Funes with text only.
-- The first 4,000 tokens of the default answer on funes-memory: 13 and 15 points behind. Nightbook's has only 1,000.
+- The first 4,000 tokens of the default answer on funes-memory: 13 and 15 points behind. Vixi Memory's has only 1,000.
 - The first 500 tokens, cut at the exact token: 14 points behind Funes with text only on funes-memory, 15 behind Funes
-  on sharegpt-en. Cut at whole hits on sharegpt-en, 26 behind ripgrep. Nightbook puts passages in order of time and not
+  on sharegpt-en. Cut at whole hits on sharegpt-en, 26 behind ripgrep. Vixi Memory puts passages in order of time and not
   the best first, so that an agent sees which of two statements is the newer one. That has a price here: of the 143
-  answers on funes-memory that hold the evidence, 21 have it in their first passage. Nightbook before tuning showed
+  answers on funes-memory that hold the evidence, 21 have it in their first passage. Vixi Memory before tuning showed
   fewer passages and did better here: 89% on sharegpt-en, now 70%.
 - Search and then opening hits up to 4,000 tokens on funes-memory: 7 points behind Funes, 9 behind Funes with text only.
 - Whole default answers on Portuguese and short chats: no clear difference to Funes. Short chats: none to MemPalace,
@@ -64,9 +65,9 @@ tools in it. Four things weigh in Nightbook's favour, so read its numbers with t
   Longhand's search 19 to 27. Funes is faster on short chats, 81, and about the same on the two sets of long sessions.
 - Taking in 2,000 short chats: 31 seconds. agentmemory takes 14 and Funes 20.
 - Memory: 979 MB resident while answering. MemPalace and ai-memory need about 400. By macOS's own count, the footprint,
-  Nightbook has 496 MB after the questions, MemPalace 357 and ai-memory 277. Six minutes later Nightbook has 31 MB, the
+  Vixi Memory has 496 MB after the questions, MemPalace 357 and ai-memory 277. Six minutes later Vixi Memory has 31 MB, the
   least of all, but 560 are still resident: more than ai-memory, MemPalace and Longhand.
-- Nightbook does not name the session a passage comes from. Funes, agentmemory, MemPalace, ai-memory and Longhand do.
+- Vixi Memory does not name the session a passage comes from. Funes, agentmemory, MemPalace, ai-memory and Longhand do.
 
 ## What was asked, and of whom
 
@@ -86,7 +87,7 @@ to its search, with the question and nothing else. Where a tool offers two searc
 
 | Tool                                                   | Version | How the sessions got in                                     |
 | ------------------------------------------------------ | ------- | ----------------------------------------------------------- |
-| Nightbook                                              | 0.1.0   | It reads them by itself                                     |
+| Vixi Memory                                            | 0.1.0   | It reads them by itself                                     |
 | [Funes](https://github.com/huggingface/funes)          | 1.15.0  | The converter of its Claude integration, then `funes index` |
 | [MemPalace](https://github.com/MemPalace/mempalace)    | 3.12.1  | `mempalace mine … --mode convos`                            |
 | [agentmemory](https://github.com/rohitg00/agentmemory) | 0.9.40  | `agentmemory import-jsonl`                                  |
@@ -94,10 +95,12 @@ to its search, with the question and nothing else. Where a tool offers two searc
 | [Longhand](https://github.com/Wynelson94/longhand)     | 1.3.2   | `longhand ingest`                                           |
 | [ripgrep](https://github.com/BurntSushi/ripgrep)       | 16.0.0  | Nothing to do: it searches the transcripts themselves       |
 
-Nightbook 0.1.0 was measured shortly before its release, at commit `a19d57bb8d5296344ad3a0559ad3a3a48529a57b`. The public
-repository starts later, so that commit is not in it: install the tag `v0.1.0`. Three earlier builds had answered the same
-questions. The last two of them gave the same answers, letter by letter. In the one before, 10 of the 376 default
-answers were different, because titles of sessions were not yet cut after a whole word, and no result changed.
+Vixi Memory was called Nightbook up to version 0.2, so its adapter, its files in [results/](https://github.com/AradHajari/vixi-memory/blob/main/bench/compare/results) and the commands
+at the end say `nightbook`. Version 0.1.0 was measured shortly before its release, at commit
+`a19d57bb8d5296344ad3a0559ad3a3a48529a57b`. The public repository starts later, so that commit is not in it: install the
+tag `v0.1.0`. Three earlier builds had answered the same questions. The last two of them gave the same answers, letter
+by letter. In the one before, 10 of the 376 default answers were different, because titles of sessions were not yet cut
+after a whole word, and no result changed.
 
 ripgrep stands for an agent without a memory tool: the question's words, without the common ones, over the raw files.
 "Most words first" puts the messages with the most different words on top, "newest first" the latest. Both stop at 4,000
@@ -115,14 +118,14 @@ tokens. A real agent would search again with better words, so this is a floor an
   answer whole, and the program does not count its words. There are 38 of them, and each has five words or more, so
   counting would change no result. Gold messages with fewer than 25 are not used: too little to prove anything.
 - **Five questions are left out**, all of funes-memory. Their only gold message is a tool call without a word of text, so
-  there is nothing to compare. Nightbook does not keep tool calls, so leaving them out favours it a little: if another
-  tool found all five and Nightbook none, the difference between them would grow by about 2 points.
+  there is nothing to compare. Vixi Memory does not keep tool calls, so leaving them out favours it a little: if another
+  tool found all five and Vixi Memory none, the difference between them would grow by about 2 points.
 - **One call, and opening.** Some tools return whole passages, others return pointers for the agent to open. So there are
   two tables: one default call; and the search followed by the tool's own "open" call for each hit, in the order shown,
   until 4,000 tokens have been read.
 - **The same tokens for all.** An answer of 5,000 tokens can hold more than one of 1,000. So each answer is also cut to
   500, 1,000, 2,000 and 4,000 tokens, in two ways. _Whole hits_, as in the charts: after the last hit that fits, in the
-  tool's own order. This favours tools with short hits, such as Nightbook: the first hit of Funes on funes-memory has a
+  tool's own order. This favours tools with short hits, such as Vixi Memory: the first hit of Funes on funes-memory has a
   median of 754 tokens and one of MemPalace 604, so little of theirs fits in 500. _The exact token_: also in the middle
   of a hit. This favours tools with long hits, because half a hit counts. A table shows how long the hits are.
 - **Boilerplate does not count.** Text that Claude Code adds to messages by itself, such as which file is open, is left out
@@ -131,7 +134,7 @@ tokens. A real agent would search again with better words, so this is a floor an
   cost before anything is asked. Agents that load tool definitions only when needed pay less.
 - **Intervals** are paired bootstrap 95% intervals, 10,000 resamples of whole sessions with all their questions.
 - **Checked by hand.** We read 30 cases for each tool that is asked by default, half of them misses where there were
-  enough, and looked at what matched; for Nightbook once more after its last run. One hit in the first round was a long
+  enough, and looked at what matched; for Vixi Memory once more after its last run. One hit in the first round was a long
   file path and not evidence. Another was a note that Claude Code adds by itself. Pieces of fewer than five words and
   such notes no longer count, and everything was scored again: these two verdicts changed and no others. We found no
   other wrong one.
@@ -145,7 +148,7 @@ tokens. A real agent would search again with better words, so this is a floor an
 
 <!-- tables -->
 
-Share of the questions whose evidence came back. With intervals, for whole hits, and for other settings: [TABLES.md](https://github.com/AradHajari/nightbook/blob/main/bench/compare/TABLES.md).
+Share of the questions whose evidence came back. With intervals, for whole hits, and for other settings: [TABLES.md](https://github.com/AradHajari/vixi-memory/blob/main/bench/compare/TABLES.md).
 The shares are over the questions whose evidence can be checked, the median of the tokens is over all that were asked.
 Only on funes-memory do the two differ: 235 and 240.
 
@@ -153,7 +156,7 @@ Only on funes-memory do the two differ: 235 and 240.
 
 | Tool                      | Default answer, of 235 | Its tokens, median of 240 | Its first 1,000 tokens | Its first 4,000 tokens | With hits opened, first 4,000 | Says that it has nothing, when it has nothing |
 | ------------------------- | ---------------------- | ------------------------- | ---------------------- | ---------------------- | ----------------------------- | --------------------------------------------- |
-| Nightbook                 | 61%                    | 966                       | 61%                    | 61%                    | 67%                           | 60 of 100, 39 more with a warning             |
+| Vixi Memory               | 61%                    | 966                       | 61%                    | 61%                    | 67%                           | 60 of 100, 39 more with a warning             |
 | Funes                     | 80%                    | 5,336                     | 54%                    | 74%                    | 74%                           | 0 of 100                                      |
 | Funes, text only          | 81%                    | 5,654                     | 56%                    | 76%                    | 76%                           | 0 of 100                                      |
 | MemPalace                 | 34%                    | 2,705                     | 22%                    | 34%                    | 34%                           | 0 of 100                                      |
@@ -169,7 +172,7 @@ Only on funes-memory do the two differ: 235 and 240.
 
 | Tool                      | Default answer, of 100 | Its tokens, median of 100 | Its first 1,000 tokens | Its first 4,000 tokens | With hits opened, first 4,000 | Says that it has nothing, when it has nothing |
 | ------------------------- | ---------------------- | ------------------------- | ---------------------- | ---------------------- | ----------------------------- | --------------------------------------------- |
-| Nightbook                 | 97%                    | 910                       | 97%                    | 97%                    | 100%                          | 70 of 100, 30 more with a warning             |
+| Vixi Memory               | 97%                    | 910                       | 97%                    | 97%                    | 100%                          | 70 of 100, 30 more with a warning             |
 | Funes                     | 99%                    | 3,256                     | 94%                    | 99%                    | 99%                           | 0 of 100                                      |
 | Funes, text only          | 99%                    | 3,256                     | 94%                    | 99%                    | 99%                           | 0 of 100                                      |
 | MemPalace                 | 97%                    | 2,505                     | 93%                    | 97%                    | 97%                           | 0 of 100                                      |
@@ -185,7 +188,7 @@ Only on funes-memory do the two differ: 235 and 240.
 
 | Tool                      | Default answer, of 36 | Its tokens, median of 36 | Its first 1,000 tokens | Its first 4,000 tokens | With hits opened, first 4,000 | Says that it has nothing, when it has nothing |
 | ------------------------- | --------------------- | ------------------------ | ---------------------- | ---------------------- | ----------------------------- | --------------------------------------------- |
-| Nightbook                 | 83%                   | 994                      | 83%                    | 83%                    | 94%                           | 46 of 100, 54 more with a warning             |
+| Vixi Memory               | 83%                   | 994                      | 83%                    | 83%                    | 94%                           | 46 of 100, 54 more with a warning             |
 | Funes                     | 89%                   | 4,386                    | 75%                    | 89%                    | 89%                           | 0 of 100                                      |
 | Funes, text only          | 92%                   | 4,374                    | 81%                    | 92%                    | 92%                           | 0 of 100                                      |
 | MemPalace                 | 58%                   | 2,454                    | 53%                    | 58%                    | 58%                           | 0 of 100                                      |
@@ -206,20 +209,20 @@ up, after each of three fresh starts, with no other computer reachable. Taking i
 chats of sharegpt-en with the models already on the disk. The numbers are medians of the three. Memory is for
 funes-memory and counts every process that the tool started, also six minutes after 20 questions, because some tools give
 memory back when nobody asks. ripgrep's times include the small Python program that sorts its hits.
-[TABLES.md](https://github.com/AradHajari/nightbook/blob/main/bench/compare/TABLES.md) has each repeat and how busy the Mac was. In resident
+[TABLES.md](https://github.com/AradHajari/vixi-memory/blob/main/bench/compare/TABLES.md) has each repeat and how busy the Mac was. In resident
 memory, what two processes of a tool share counts twice. Disk is without the models.
 
-**Nightbook was measured later than the others.** All tools were measured from 01:00 to 02:29 on 28 December 2026. That
-showed that Nightbook did not give memory back. This was changed, and Nightbook's rows were measured again on the final
+**Vixi Memory was measured later than the others.** All tools were measured from 01:00 to 02:29 on 28 December 2026. That
+showed that Vixi Memory did not give memory back. This was changed, and Vixi Memory's rows were measured again on the final
 program, from 07:39 to 07:54. The rows of the other tools are from the night. The last two columns are from one more run for
 all tools, side by side, from 07:56 to 08:03. The Mac is an Apple M5 Max with 18 cores and 128 GB.
 
 It was not equally quiet. In the night another project's virtual machine ran the whole time, for every tool alike, and the
 load just before each repeat of the questions was between 2.2 and 7.9. In the morning that machine was off, two services of
-macOS used about one core, and the load was between 2.7 and 4.2. For Nightbook, which we have from both, it made little
+macOS used about one core, and the load was between 2.7 and 4.2. For Vixi Memory, which we have from both, it made little
 difference to the times. The memory differs because of the change:
 
-| Nightbook                                                     | In the night, before the change | In the morning, final |
+| Vixi Memory                                                   | In the night, before the change | In the morning, final |
 | ------------------------------------------------------------- | ------------------------------- | --------------------- |
 | ms a question, median: funes-memory, sharegpt-en, swe-chat-pt | 122, 118, 121                   | 123, 119, 121         |
 | Seconds to take in sharegpt-en                                | 33                              | 31                    |
@@ -244,7 +247,7 @@ to an address that we could not name, with its usage data switched off. We did n
 
 | Tool                      | funes-memory: ms a question, median / p95 | sharegpt-en: ms a question, median / p95 | swe-chat-pt: ms a question, median / p95 | Seconds to take in sharegpt-en | MB on disk for it | MB resident while answering | MB resident six minutes later | MB footprint: after the questions / six minutes later |
 | ------------------------- | ----------------------------------------- | ---------------------------------------- | ---------------------------------------- | ------------------------------ | ----------------- | --------------------------- | ----------------------------- | ----------------------------------------------------- |
-| Nightbook                 | 123 / 143                                 | 119 / 147                                | 121 / 161                                | 31                             | 19                | 979                         | 560                           | 496 / 31                                              |
+| Vixi Memory               | 123 / 143                                 | 119 / 147                                | 121 / 161                                | 31                             | 19                | 979                         | 560                           | 496 / 31                                              |
 | Funes                     | 128 / 142                                 | 81 / 91                                  | 122 / 240                                | 20                             | 331               | 1,307                       | 1,298                         | 2,381 / 1,813                                         |
 | Funes, text only          | 91 / 204                                  | 77 / 88                                  | 92 / 228                                 | the same store                 | the same store    | 1,297                       | the same program              | the same program                                      |
 | MemPalace                 | 10 / 13                                   | 10 / 11                                  | 10 / 11                                  | 104                            | 91                | 422                         | 381                           | 357 / 290                                             |
@@ -258,7 +261,7 @@ to an address that we could not name, with its usage data switched off. We did n
 
 | Tool        | Set         | While storing                                             | While searching |
 | ----------- | ----------- | --------------------------------------------------------- | --------------- |
-| Nightbook   | sharegpt-en | no                                                        | no              |
+| Vixi Memory | sharegpt-en | no                                                        | no              |
 | Funes       | sharegpt-en | yes: huggingface.co (refused by us)                       | no              |
 | MemPalace   | sharegpt-en | no                                                        | no              |
 | agentmemory | sharegpt-en | yes: iii → 172.64.80.1:443, iii → api.workers.iii.dev:443 | no              |
@@ -267,10 +270,10 @@ to an address that we could not name, with its usage data switched off. We did n
 
 <!-- end -->
 
-## What this comparison changed in Nightbook
+## What this comparison changed in Vixi Memory
 
-Nightbook was measured twice before its release. The second round showed two faults that were then worked on. That
-version, and the one in the rows "Nightbook before tuning", are from before Nightbook was published, so nobody else can
+Vixi Memory was measured twice before its release. The second round showed two faults that were then worked on. That
+version, and the one in the rows "Vixi Memory before tuning", are from before Vixi Memory was published, so nobody else can
 repeat those numbers.
 
 | Fault                                                                                                                                                                    | Set          | Second round             | 0.1.0                    |
@@ -282,12 +285,12 @@ repeat those numbers.
 |                                                                                                                                                                          | sharegpt-en  | 0 of 100                 | 6 of 100, at most 1,048  |
 |                                                                                                                                                                          | swe-chat-pt  | 17 of 36, at most 1,115  | 17 of 36, at most 1,065  |
 
-So the first fault is gone. The second is smaller but not gone: Nightbook estimates tokens and does not count them with
+So the first fault is gone. The second is smaller but not gone: Vixi Memory estimates tokens and does not count them with
 `o200k_base`. 6, 3 and 11 answers are more than 1% over.
 
-Between the two Nightbook also began to show weak matches with a warning where it said "Nothing relevant" before.
+Between the two Vixi Memory also began to show weak matches with a warning where it said "Nothing relevant" before.
 
-The measurement of time and memory showed one more fault. Nightbook drops its search models after five minutes without a
+The measurement of time and memory showed one more fault. Vixi Memory drops its search models after five minutes without a
 question, but the memory did not go back to macOS: 1,056 MB were resident six minutes after the last question. Now it is 560.
 
 What the changes to the answers did to the results, second round → 0.1.0:
@@ -325,7 +328,7 @@ What we had to find out, so that nobody is scored on a broken set-up.
   We ran that one on two sets. On funes-memory it was left out for lack of time: it stores about four passages a second
   here on the processor, which its README says is what to expect on a Mac. We pass `--no-llm` to `init`, which otherwise
   looks for a local Ollama.
-- **Nightbook** gives a hit an id such as `[k3ts8x2m:4]` when the match is further on in a long message; the adapter hands
+- **Vixi Memory** gives a hit an id such as `[k3ts8x2m:4]` when the match is further on in a long message; the adapter hands
   the whole id to `read`. `recall` is asked with its default budget of 1,000 tokens, and once more with its largest, 4,000.
 - **Funes** is asked in two ways: as is, and with `block_type: text`, which its skill recommends when looking for
   decisions. The Portuguese set uses `--multilingual`, as its docs say. Its first search needs the network, to download
@@ -363,7 +366,7 @@ things. The table comes from their docs in December 2026; each link goes to the 
 
 ## Repeat it
 
-macOS on Apple silicon, with [uv](https://docs.astral.sh/uv/), Node, git and, for Nightbook, Rust. Everything goes to
+macOS on Apple silicon, with [uv](https://docs.astral.sh/uv/), Node, git and, for Vixi Memory, Rust. Everything goes to
 `~/nbc` (or `$COMPARE_ROOT`).
 
 ```sh
@@ -388,5 +391,5 @@ $P handcheck.py nightbook      # 30 cases to read
 $P run.py report write         # the tables and charts above
 ```
 
-[results/](https://github.com/AradHajari/nightbook/blob/main/bench/compare/results) has a line for each question and tool: found or not, within how many tokens, and how many tokens came
+[results/](https://github.com/AradHajari/vixi-memory/blob/main/bench/compare/results) has a line for each question and tool: found or not, within how many tokens, and how many tokens came
 back. The text itself stays in `~/nbc/raw`, because it belongs to other people.

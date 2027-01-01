@@ -17,7 +17,7 @@
     "merged": "Scalono"
   },
   "memoryList": {
-    "title": "Co pamiętają twoi agenci",
+    "title": "Co twoja AI wie o tobie",
     "saved": "zapisano przed chwilą",
     "note": "Wszystko możesz zobaczyć, zmienić lub usunąć."
   },
@@ -69,30 +69,30 @@
       },
       "memory": {
         "label": "Pamięć",
-        "request": "Zacznij nowy projekt, ustawiony tak jak ostatni.",
+        "request": "Zaplanuj piątkową kolację i zrób zakupy.",
         "steps": [
-          "Z pamięci: twój sposób konfiguracji",
-          "Utworzono projekt",
-          "Dodano twoje reguły lintera",
-          "Uruchomiono pierwsze testy",
-          "Przygotowano repozytorium"
+          "Z pamięci: co jesz",
+          "Znaleziono trzy przepisy",
+          "Zapisano menu",
+          "Gotowa lista zakupów",
+          "Koszyk pełny"
         ],
         "result": {
           "rows": [
-            ["Używa pnpm", "Claude Code wie od maja"],
-            ["Małe pull requesty", "Codex wie od tygodnia"]
+            ["Bez mięsa", "Claude wie od maja"],
+            ["Bez orzechów dla Mai", "Codex wie od tygodnia"]
           ],
           "remembered": "Zapamiętane"
         },
         "approval": {
-          "kind": "GitHub",
-          "title": "Utworzyć repozytorium?",
+          "kind": "Zakupy",
+          "title": "Złożyć zamówienie?",
           "rows": [
-            ["Nazwa", "acme/storefront"],
-            ["Widoczność", "Prywatne"]
+            ["Produkty", "12"],
+            ["Dostawa", "Piątek, 16:00"]
           ],
-          "allow": "Utwórz",
-          "done": "Utworzono repozytorium"
+          "allow": "Zamów",
+          "done": "Zamówiono zakupy"
         },
         "follow": "Zapisano nowości dla innych agentów"
       },
@@ -299,40 +299,51 @@
   "scenes": {
     "memory": {
       "tab": "Pamięć",
-      "learnMore": "Więcej o Nightbook",
+      "learnMore": "Więcej o Vixi Memory",
       "title": "Pamięć",
-      "prompt": "Dodaj w kasie datę dostawy.",
+      "prompt": "Co ugotować dziś wieczorem? Przychodzi Maya. Nie może jeść orzechów.",
       "status": {
         "recall": "Sprawdzam pamięć…",
         "work": "Codex pracuje…",
         "ask": "Czekam na twoją zgodę…",
-        "open": "Otwieram pull request…"
+        "open": "Dodaję do twojej listy…"
       },
       "steps": [
         ["Sprawdzam pamięć…", "Z pamięci: trzy rzeczy"],
-        ["Dodaję wybór daty…", "Użyto pnpm, nie npm"],
-        ["Tworzę pole…", "Zmieniono DatePicker.tsx"],
-        ["Uruchamiam testy…", "Zaliczono 61 testów"]
+        ["Szukam przepisu…", "Jest risotto z grzybami"],
+        ["Sprawdzam składniki…", "Bez mięsa i orzechów"],
+        ["Zapisuję przepis…", "Zapisano przepis dla trzech osób"]
       ],
       "approval": {
-        "kind": "Pull request",
-        "title": "Otworzyć?",
-        "change": "Zmiana",
-        "reviewer": "Recenzent",
-        "allow": "Otwórz pull request",
-        "done": "Otwarto pull request #242"
+        "kind": "Lista zakupów",
+        "title": "Dodać składniki?",
+        "change": "Produkty",
+        "changeValue": "5",
+        "list": "Lista",
+        "listValue": "Zakupy",
+        "allow": "Dodaj",
+        "done": "Dodano do zakupów"
       },
-      "reply": "Gotowe, tak jak lubisz: pnpm, mała zmiana i Maya do przeglądu.",
+      "reply": "Risotto z grzybami: wegetariańskie, bez orzechów i gotowe w 40 minut.",
       "done": "Gotowe",
       "items": [
-        ["Menedżer pakietów", "pnpm, nigdy npm"],
-        ["Pull requesty", "Małe, z testem"],
-        ["Przegląd kasy", "Maya"],
-        ["Daty", "Tydzień od poniedziałku"]
+        ["Jedzenie", "Bez mięsa"],
+        ["W tygodniu", "Najwyżej 45 minut"],
+        ["W domu", "Gotuje dla dwóch osób"],
+        ["Maya", "Nie może jeść orzechów"]
       ],
       "file": {
-        "empty": "Nowy plik",
-        "tests": "Zaliczone: 61"
+        "title": "Risotto z grzybami",
+        "empty": "Nowa notatka",
+        "tests": "Bez orzechów",
+        "meta": "Dla trzech osób · 40 minut",
+        "lines": [
+          "250 g ryżu do risotta",
+          "300 g grzybów",
+          "1 cebula",
+          "Bulion warzywny",
+          "Masło i natka pietruszki"
+        ]
       }
     },
     "pullRequests": {

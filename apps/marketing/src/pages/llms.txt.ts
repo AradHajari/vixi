@@ -4,7 +4,7 @@ import {
   GITHUB_REPOSITORY_URL,
   VIXI_CHROME_REPOSITORY_URL,
   VIXI_COMPUTER_REPOSITORY_URL,
-  NIGHTBOOK_REPOSITORY_URL,
+  VIXI_MEMORY_REPOSITORY_URL,
   WEB_APP_URL,
 } from "../lib/site";
 import { absoluteUrl, SITE_TAGLINE } from "../lib/seo";
@@ -26,7 +26,7 @@ The only official websites are https://tavix.dev and the web app at ${WEB_APP_UR
 - [Security](${absoluteUrl("/security")}): permission modes, approvals, secrets and what leaves your computer
 - [Pricing](${absoluteUrl("/pricing")}): Vixi is free; agents run on your own plans
 - [Source code](${GITHUB_REPOSITORY_URL}): the MIT-licensed repository
-- [Nightbook](${absoluteUrl("/memory")}): one map of what your coding agents know about you, shared by all of them, on all your computers; open source; source at ${NIGHTBOOK_REPOSITORY_URL}
+- [Vixi Memory](${absoluteUrl("/memory")}): open-source memory, shared across your AI providers and devices; one map of what your AI knows about you, which you can read and change; works with Claude, Codex, Gemini CLI, T3 Code, Vixi and more; source at ${VIXI_MEMORY_REPOSITORY_URL}
 - [Vixi for Chrome](${absoluteUrl("/chrome")}): the open-source extension and MCP server that let agents use a signed-in Chrome; source at ${VIXI_CHROME_REPOSITORY_URL}
 - [Vixi Computer Use](${absoluteUrl("/computer")}): the open-source MCP server for controlling desktop apps in the background on macOS 14+, Windows 10/11 and Linux (X11 and Wayland/XWayland); source at ${VIXI_COMPUTER_REPOSITORY_URL}
 - [Support](${absoluteUrl("/support")}): how to get help and report a bug

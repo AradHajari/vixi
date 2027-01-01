@@ -17,7 +17,7 @@
     "merged": "Fusionnée"
   },
   "memoryList": {
-    "title": "Ce que vos agents retiennent",
+    "title": "Ce que votre IA sait de vous",
     "saved": "enregistré à l’instant",
     "note": "Vous pouvez tout voir, tout modifier ou tout faire oublier."
   },
@@ -69,30 +69,30 @@
       },
       "memory": {
         "label": "Mémoire",
-        "request": "Crée un nouveau projet, configuré comme le dernier.",
+        "request": "Prépare le dîner de vendredi et fais les courses.",
         "steps": [
-          "S’est souvenu de vos habitudes",
-          "Projet créé",
-          "Vos règles de lint ajoutées",
-          "Premiers tests exécutés",
-          "Dépôt préparé"
+          "S’est souvenu de vos goûts",
+          "Trois recettes trouvées",
+          "Menu rédigé",
+          "Liste de courses prête",
+          "Panier rempli"
         ],
         "result": {
           "rows": [
-            ["Utilise pnpm", "Dit à Claude Code en mai"],
-            ["Petites pull requests", "Dit à Codex la semaine dernière"]
+            ["Sans viande", "Dit à Claude en mai"],
+            ["Pas de noix pour Maya", "Dit à Codex la semaine dernière"]
           ],
           "remembered": "Retenu"
         },
         "approval": {
-          "kind": "GitHub",
-          "title": "Créer le dépôt ?",
+          "kind": "Courses",
+          "title": "Passer la commande ?",
           "rows": [
-            ["Nom", "acme/storefront"],
-            ["Visibilité", "Privé"]
+            ["Articles", "12"],
+            ["Livraison", "Vendredi, 16 h"]
           ],
-          "allow": "Créer",
-          "done": "Dépôt créé"
+          "allow": "Commander",
+          "done": "Courses commandées"
         },
         "follow": "Nouveautés gardées pour vos autres agents"
       },
@@ -299,40 +299,51 @@
   "scenes": {
     "memory": {
       "tab": "Mémoire",
-      "learnMore": "En savoir plus sur Nightbook",
+      "learnMore": "En savoir plus sur Vixi Memory",
       "title": "Mémoire",
-      "prompt": "Ajoute une date de livraison à la page de paiement.",
+      "prompt": "Qu’est-ce que je cuisine ce soir ? Maya vient. Elle ne mange pas de noix.",
       "status": {
         "recall": "Consultation de la mémoire…",
         "work": "Codex travaille…",
         "ask": "En attente de votre accord…",
-        "open": "Ouverture de la pull request…"
+        "open": "Ajout à votre liste…"
       },
       "steps": [
         ["Consultation de la mémoire…", "S’est souvenu de trois choses"],
-        ["Ajout d’un sélecteur de date…", "pnpm utilisé, pas npm"],
-        ["Création du champ…", "DatePicker.tsx modifié"],
-        ["Exécution des tests…", "61 tests réussis"]
+        ["Recherche d’une recette…", "Risotto aux champignons trouvé"],
+        ["Vérification des ingrédients…", "Ni viande ni noix"],
+        ["Rédaction de la recette…", "Recette écrite pour trois"]
       ],
       "approval": {
-        "kind": "Pull request",
-        "title": "L’ouvrir ?",
-        "change": "Modification",
-        "reviewer": "Relecture",
-        "allow": "Ouvrir la pull request",
-        "done": "Pull request #242 ouverte"
+        "kind": "Liste de courses",
+        "title": "Ajouter les ingrédients ?",
+        "change": "Articles",
+        "changeValue": "5",
+        "list": "Liste",
+        "listValue": "Courses",
+        "allow": "Ajouter",
+        "done": "Ajouté aux courses"
       },
-      "reply": "C’est fait, comme vous aimez : pnpm, une petite modification, et Maya pour la relecture.",
+      "reply": "Risotto aux champignons : végétarien, sans noix et prêt en 40 minutes.",
       "done": "Terminé",
       "items": [
-        ["Gestionnaire de paquets", "pnpm, jamais npm"],
-        ["Pull requests", "Petites, avec un test"],
-        ["Relecture du paiement", "Maya"],
-        ["Dates", "La semaine commence le lundi"]
+        ["Cuisine", "Végétarienne"],
+        ["En semaine", "45 minutes maximum"],
+        ["À la maison", "Cuisine pour deux"],
+        ["Maya", "Ne mange pas de noix"]
       ],
       "file": {
-        "empty": "Nouveau fichier",
-        "tests": "61 réussis"
+        "title": "Risotto aux champignons",
+        "empty": "Nouvelle note",
+        "tests": "Sans noix",
+        "meta": "Pour trois · 40 minutes",
+        "lines": [
+          "250 g de riz à risotto",
+          "300 g de champignons",
+          "1 oignon",
+          "Bouillon de légumes",
+          "Beurre et persil"
+        ]
       }
     },
     "pullRequests": {

@@ -11,11 +11,11 @@ interface Request {
 }
 
 /**
- * Nightbook's own window, with a made-up memory that lives in this page. The two talk as the window does with Vixi:
+ * The real window of Vixi Memory, with a made-up memory that lives in this page. The two talk as the window does with Vixi:
  * JSON-RPC, as MCP Apps say. As a card it leaves the wheel and the finger to the page.
  */
 async function showWindow(box: HTMLElement) {
-  const { World } = await import("../lib/nightbook-world");
+  const { World } = await import("../lib/vixi-memory-world");
   const world = new World("demo");
   const frame = box.querySelector("iframe")!;
   const post = (message: object) =>
@@ -27,7 +27,7 @@ async function showWindow(box: HTMLElement) {
       theme: currentTheme(),
       displayMode: document.fullscreenElement === box ? "fullscreen" : "inline",
       availableDisplayModes: document.fullscreenEnabled ? ["inline", "fullscreen"] : ["inline"],
-      nightbook: { write: true },
+      "vixi-memory": { write: true },
     };
   };
   const tellLook = () => post({ method: "ui/notifications/host-context-changed", params: look() });
@@ -40,7 +40,7 @@ async function showWindow(box: HTMLElement) {
     if (method === "ui/initialize")
       return { hostInfo: { name: "Vixi", version: "1" }, hostContext: look() };
     if (method === "resources/read") {
-      const text = JSON.stringify(ask("GET", params.uri!.replace("ui://nightbook", ""), {}));
+      const text = JSON.stringify(ask("GET", params.uri!, {}));
       return { contents: [{ uri: params.uri, mimeType: "application/json", text }] };
     }
     if (method === "tools/call") {
@@ -74,7 +74,7 @@ async function showWindow(box: HTMLElement) {
   frame.src = frame.dataset.src!;
 }
 
-const box = document.querySelector<HTMLElement>("[data-nightbook-window]");
+const box = document.querySelector<HTMLElement>("[data-vixi-memory-window]");
 if (box) {
   const near = new IntersectionObserver(
     ([entry]) => {

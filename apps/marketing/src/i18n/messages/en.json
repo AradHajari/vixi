@@ -79,8 +79,8 @@
       "shared": "Shared by every agent",
       "inApp": "In the app",
       "memory": {
-        "label": "Nightbook",
-        "line": "Tell one agent once. They all remember."
+        "label": "Vixi Memory",
+        "line": "Tell one AI once. They all know it."
       },
       "chrome": {
         "label": "Vixi for Chrome",
@@ -305,8 +305,8 @@
         },
         "memory": {
           "name": "Memory",
-          "line": "Every agent knows what you told the last one.",
-          "done": "Used by all your agents"
+          "line": "What you tell one AI, the others know too.",
+          "done": "Known to every AI you use"
         },
         "chrome": {
           "name": "Your Chrome",
@@ -347,10 +347,10 @@
           "pr": "Fix double charge at checkout"
         },
         "memory": {
-          "told": "You told Claude Code",
-          "fact": "Always use pnpm in this repo.",
-          "f1": "Codex used it",
-          "f2": "OpenCode used it"
+          "told": "You told Claude",
+          "fact": "I’m vegetarian.",
+          "f1": "Codex knew it",
+          "f2": "Gemini knew it"
         },
         "chrome": {
           "tab": "Sales dashboard",
@@ -394,7 +394,7 @@
         },
         "memory": {
           "name": "Shared memory",
-          "line": "One memory for every agent, on your computer."
+          "line": "One memory, shared across your AI providers and devices."
         },
         "chrome": {
           "name": "Your Chrome",
@@ -496,23 +496,23 @@
       "download": "All downloads"
     },
     "memory": {
-      "title": "Tell one agent once. They all remember.",
-      "lead": "Claude Code, Codex and the rest share one memory, kept on your computer.",
+      "title": "Tell one AI once. They all know it.",
+      "lead": "Vixi Memory is open source and shared across your AI providers and devices. It is kept on your own computers.",
       "now": {
-        "label": "Monday · Claude Code",
-        "you": "Use pnpm here, never npm.",
+        "label": "Monday · Claude",
+        "you": "I’m vegetarian. Remember that.",
         "agent": "Got it. I’ll remember that.",
         "saved": "Saved to memory"
       },
       "later": {
         "label": "Thursday · Codex",
-        "you": "Add a date picker to checkout.",
-        "agent": "Done. I added it with pnpm.",
+        "you": "What should I cook tonight?",
+        "agent": "Mushroom risotto. It’s vegetarian, and ready in 40 minutes.",
         "used": "Used your memory"
       },
       "panel": {
-        "title": "What your agents remember",
-        "items": ["Uses pnpm, never npm", "Keeps pull requests small", "Releases on Thursdays"],
+        "title": "What your AI knows about you",
+        "items": ["Is vegetarian", "Likes short emails", "Uses pnpm, never npm"],
         "edit": "Edit",
         "delete": "Delete",
         "note": "See, edit or delete anything, any time."
