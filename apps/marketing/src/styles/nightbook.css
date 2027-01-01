@@ -1,9 +1,10 @@
 /* The Nightbook page. What it shares with the other tools is in tool-page.css. */
 
-/* A long title, in two lines beside the map that follows. */
+/* A long title, in two lines above the map that follows. */
 .nb-title {
   display: block;
-  font-size: max(0.74em, 40px);
+  font-size: clamp(40px, 4vw, 56px);
+  letter-spacing: -0.036em;
   line-height: 1.06;
 }
 
@@ -24,7 +25,8 @@
   --sky: #f4f4f0;
   position: relative;
   overflow: hidden;
-  height: clamp(520px, 60vw, 720px);
+  /* Whole on a screen that is not high. */
+  height: clamp(520px, min(60vw, 84svh), 720px);
   border-radius: clamp(16px, 2.2vw, 28px);
   background: var(--sky);
   box-shadow: 0 0 0 1px var(--line);
@@ -115,15 +117,13 @@
   max-width: 820px;
   height: auto;
 }
-/* On a phone its left half, so that it can be read. */
+/* A phone gets another picture, with its own space around the card. */
 @media (max-width: 719px) {
   .nb-card {
-    padding: 12px 0 12px 8px;
+    padding: 0;
   }
   .nb-card img {
-    aspect-ratio: 660 / 476;
-    object-fit: cover;
-    object-position: left;
+    max-width: 420px;
   }
 }
 

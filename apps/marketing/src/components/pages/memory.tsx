@@ -24,8 +24,7 @@ function Hero() {
   return (
     <FeatureHero
       title={<span className="nb-title">One map of what your coding agents know about you</span>}
-      lead="Nightbook is shared by all of them, on all your computers. Tell Claude Code once that you use pnpm, and Codex knows it too."
-      pose="memory"
+      lead="With Nightbook, you tell Claude Code once that you use pnpm, and Codex knows it too."
       repo={repo}
       repoLabel="Read the code"
       docsHref="/docs/nightbook"
@@ -138,14 +137,14 @@ function MemoryPageBody() {
             ],
             [
               "Few tokens",
-              `An answer takes about ${cost.answerTokens} tokens and a third of a second. Each chat begins with at most ${cost.startTokens}.`,
+              `An answer from your memories takes about ${cost.answerTokens} tokens and a third of a second, one from past chats more. Each chat begins with at most ${cost.startTokens}.`,
             ],
             ["Private", "One program on your computer. No account, no server, no API key."],
           ]}
         />
         <Small>
-          The cost of an answer is the median of {cost.questions} questions to a real map of{" "}
-          {cost.memories} memories.
+          The cost of an answer from your memories is the median of {cost.questions} questions to a
+          real map of {cost.memories} memories.
         </Small>
       </div>
       <Part id="film" tone="mist" title="In a minute and a half">
@@ -169,14 +168,22 @@ function MemoryPageBody() {
         lead="Apps that can show windows in a chat, such as T3 Code and Vixi, show a small branch of the map where an agent used or saved a memory."
       >
         <Reveal className="nb-card">
-          <img
-            src={media("card.png")}
-            width={1360}
-            height={476}
-            loading="lazy"
-            decoding="async"
-            alt="A card in a chat: Claude used 4 memories, each at its place on the map"
-          />
+          <picture>
+            <source
+              media="(max-width: 719px)"
+              srcSet={media("card-phone.png")}
+              width={716}
+              height={564}
+            />
+            <img
+              src={media("card.png")}
+              width={1360}
+              height={476}
+              loading="lazy"
+              decoding="async"
+              alt="A card in a chat: Claude used 4 memories, each at its place on the map"
+            />
+          </picture>
         </Reveal>
         <Text className="mt-10">
           <p>
@@ -189,7 +196,7 @@ function MemoryPageBody() {
         id="sharing"
         tone="mist"
         title="On all your computers"
-        lead="Over a private GitHub repository, Tailscale, a cloud folder, S3, or several at once. They see only encrypted files."
+        lead="Over a private GitHub repository, a cloud folder or S3, which see only encrypted files, or over Tailscale, straight from one computer to the other. Several at once work too."
       >
         <Points
           points={[

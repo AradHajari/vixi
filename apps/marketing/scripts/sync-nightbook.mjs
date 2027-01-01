@@ -49,10 +49,19 @@ const [heads, , ...tools] = table.split("\n").map((line) =>
     .map((cell) => cell.trim()),
 );
 
+/**
+ * The card as a phone shows it, which Nightbook has no picture of. Take it again when the card looks different:
+ * `/host?calls=none&width=334` of web/mock, `makeCall("recall", { query: "Release Tidemark" })`, with 12px around it.
+ */
+const CARD_PHONE = NodePath.join(MEDIA, "card-phone.png");
+const cardPhone = NodeFS.readFileSync(CARD_PHONE);
+
 NodeFS.rmSync(MEDIA, { recursive: true, force: true });
 NodeFS.mkdirSync(MEDIA, { recursive: true });
+NodeFS.writeFileSync(CARD_PHONE, cardPhone);
 /** Browsers keep a file they have, so a new one needs another address. */
-const versions = {};
+const version = (file) => NodeCrypto.hash("sha256", file).slice(0, 8);
+const versions = { "card-phone.png": version(cardPhone) };
 for (const [name, source] of Object.entries({
   "one-map.mp4": "films/out/one-map.mp4",
   "one-map.jpg": "films/out/one-map.jpg",
@@ -62,7 +71,7 @@ for (const [name, source] of Object.entries({
 })) {
   const file = NodeFS.readFileSync(from(source));
   NodeFS.writeFileSync(NodePath.join(MEDIA, name), file);
-  versions[name] = NodeCrypto.hash("sha256", file).slice(0, 8);
+  versions[name] = version(file);
 }
 
 // The made-up program behind it runs in the browser here, and not in a server.
