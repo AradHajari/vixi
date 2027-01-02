@@ -80,30 +80,43 @@ const ask = (
 const address = (port: number, version = VERSION) =>
   JSON.stringify({ port, token: TOKEN, version, process: 1 });
 
-const NOW = { command: "vixi-memory", folder: ".vixi/memory" };
-const NIGHTBOOK = { command: "nightbook", folder: ".nightbook" };
+const NOW = { command: "vixi-memory", folder: ".vixi/memory", says: "vixi-memory 0.3.0" };
+const NIGHTBOOK = { command: "nightbook", folder: ".nightbook", says: "nightbook 0.2.1" };
+const PROGRAMS = [
+  [NOW, VERSION],
+  [NIGHTBOOK, "0.2.1"],
+] as const;
+
+/** A program that says this of its version, and does this when it is told anything else. */
+const install = Effect.fn("install")(function* (file: string, says: string, does: string) {
+  const fs = yield* FileSystem.FileSystem;
+  yield* fs.makeDirectory(file.slice(0, file.lastIndexOf("/")), { recursive: true });
+  const script = `#!/bin/sh\nif [ "$1" = --version ]; then echo '${says}'; exit; fi\n${does}\n`;
+  yield* fs.writeFileString(file, script);
+  yield* fs.chmod(file, 0o755);
+});
 
 /** An empty home, and a program that writes `starts` as its address and notes each run. */
 const setup = Effect.fn("setup")(function* (options: {
   found?: string;
   starts?: string;
   program?: typeof NOW;
+  /** Where the program is, if not where its installer puts it. */
+  at?: string | undefined;
   env?: Record<string, string>;
 }) {
   const fs = yield* FileSystem.FileSystem;
   const home = yield* fs.makeTempDirectoryScoped({ prefix: "vixi-memory-" });
-  const { command, folder } = options.program ?? NOW;
+  const { command, folder, says } = options.program ?? NOW;
   const file = `${home}/${folder}/process.json`;
   yield* fs.makeDirectory(`${home}/${folder}`, { recursive: true });
   if (options.found) yield* fs.writeFileString(file, options.found);
   if (options.starts) {
-    const program = `${home}/.local/bin/${command}`;
-    yield* fs.makeDirectory(`${home}/.local/bin`, { recursive: true });
-    yield* fs.writeFileString(
-      program,
-      `#!/bin/sh\necho "$1" >> '${home}/runs'\necho '${options.starts}' > '${file}'\n`,
+    yield* install(
+      options.at ?? `${home}/.local/bin/${command}`,
+      says,
+      `echo "$1" >> '${home}/runs'\necho '${options.starts}' > '${file}'`,
     );
-    yield* fs.chmod(program, 0o755);
   }
   const context = yield* Layer.build(
     VixiMemoryService.layer.pipe(
@@ -209,6 +222,76 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("VixiMemoryServ
       yield* fs.writeFileString(`${chosen}/process.json`, address(port));
       const { memory } = yield* setup({ env: { NIGHTBOOK_HOME: chosen } });
       assert.include(yield* memory.page(), { installed: true });
+    }).pipe(Effect.provide(testLayer)),
+  );
+
+  it.live("starts Nightbook where it keeps its memory, whatever folder Vixi Memory would use", () =>
+    Effect.gen(function* () {
+      const { port } = yield* fakeProcess();
+      const fs = yield* FileSystem.FileSystem;
+      const env = {
+        VIXI_MEMORY_HOME: yield* fs.makeTempDirectoryScoped({ prefix: "vixi-memory-" }),
+      };
+      const starts = address(port, "0.2.1");
+      const { home, memory } = yield* setup({ starts, program: NIGHTBOOK, env });
+      assert.include(yield* memory.page(), { version: "0.2.1" });
+
+      // Once Vixi Memory is there, the folder that the person chose counts.
+      const now = yield* fakeProcess();
+      const file = `${env.VIXI_MEMORY_HOME}/process.json`;
+      yield* install(
+        `${home}/.local/bin/vixi-memory`,
+        NOW.says,
+        `echo '${address(now.port)}' > '${file}'`,
+      );
+      assert.include(yield* memory.page(), { version: VERSION });
+    }).pipe(Effect.provide(testLayer)),
+  );
+
+  it.live("starts no other program that has the same name", () =>
+    Effect.gen(function* () {
+      const { port } = yield* fakeProcess();
+      const fs = yield* FileSystem.FileSystem;
+      const other = yield* fs.makeTempDirectoryScoped({ prefix: "other-" });
+      for (const command of ["vixi-memory", "nightbook"])
+        yield* install(`${other}/${command}`, "2.0.0", `echo "$1" >> '${other}/runs'`);
+      for (const [program, version] of PROGRAMS) {
+        // Where its installer puts it, and then behind the other one in the `PATH`.
+        for (const isOnPath of [false, true]) {
+          const place = yield* fs.makeTempDirectoryScoped({ prefix: "place-" });
+          const { memory } = yield* setup({
+            starts: address(port, version),
+            program,
+            at: isOnPath ? `${place}/${program.command}` : undefined,
+            env: { PATH: `${other}:${place}` },
+          });
+          assert.include(yield* memory.page(), { version });
+        }
+      }
+      const { memory } = yield* setup({ env: { PATH: other } });
+      assert.deepStrictEqual(yield* memory.page(), { installed: false });
+      assert.isFalse(yield* fs.exists(`${other}/runs`));
+    }).pipe(Effect.provide(testLayer)),
+  );
+
+  it.live("finds a program where the person put it", () =>
+    Effect.gen(function* () {
+      const { port } = yield* fakeProcess();
+      const fs = yield* FileSystem.FileSystem;
+      const place = yield* fs.makeTempDirectoryScoped({ prefix: "place-" });
+      for (const [program, version] of PROGRAMS) {
+        const at = `${place}/${program.command}`;
+        for (const env of [
+          { VIXI_MEMORY_BIN: at },
+          { NIGHTBOOK_BIN: at },
+          { VIXI_MEMORY_FOLDER: place },
+          { NIGHTBOOK_FOLDER: place },
+        ]) {
+          const { memory } = yield* setup({ starts: address(port, version), program, at, env });
+          assert.include(yield* memory.page(), { version }, JSON.stringify(env));
+        }
+        yield* fs.remove(at);
+      }
     }).pipe(Effect.provide(testLayer)),
   );
 
@@ -350,10 +433,13 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("VixiMemoryServ
       assert.deepStrictEqual(yield* look, updated);
       assert.deepStrictEqual(now.asked, []);
 
-      // The old one ends while it is looked for, and the new one is there a moment later.
-      const ending = yield* fakeProcess("another key", () =>
-        NodeFS.writeFileSync(`${home}/.vixi/memory/process.json`, address(now.port, "0.4.0")),
-      );
+      // The old one ends while it is looked for, and the new one is there a few looks later.
+      let looks = 0;
+      const ending = yield* fakeProcess("another key", () => {
+        looks += 1;
+        if (looks === 3)
+          NodeFS.writeFileSync(`${home}/.vixi/memory/process.json`, address(now.port, "0.4.0"));
+      });
       yield* update(address(ending.port));
       assert.deepStrictEqual(yield* look, updated);
     }).pipe(Effect.provide(testLayer)),

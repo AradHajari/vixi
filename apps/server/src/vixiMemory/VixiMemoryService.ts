@@ -10,12 +10,13 @@ import {
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { injectMcpAppCsp } from "@t3tools/shared/mcpApp";
 import { compareSemverVersions } from "@t3tools/shared/semver";
-import { resolveCommandPath } from "@t3tools/shared/shell";
+import { resolveCommandPath, resolveCommandPaths } from "@t3tools/shared/shell";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
+import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as Digest from "effect/crypto/Digest";
@@ -129,11 +130,13 @@ const make = Effect.gen(function* () {
   const env = yield* HostProcess.Environment;
   const home = yield* HostProcess.HomeDirectory;
   const starting = yield* Semaphore.make(1);
-  const chosen = env.VIXI_MEMORY_HOME || env.NIGHTBOOK_HOME;
+  // As Vixi Memory itself reads them: an empty first one still hides the second.
+  const chosen = env.VIXI_MEMORY_HOME ?? env.NIGHTBOOK_HOME;
   // An update from Nightbook brings the memory to the first folder, where the computer can do that.
   const folders = chosen
     ? [chosen]
     : [path.join(home, ".vixi", "memory"), path.join(home, ".nightbook")];
+  const nightbookFolder = env.NIGHTBOOK_HOME || path.join(home, ".nightbook");
 
   /**
    * The process that works in this folder. The file of one that crashed stays, and another program
@@ -154,42 +157,76 @@ const make = Effect.gen(function* () {
     Effect.orElseSucceed(() => null),
   );
 
-  const running = Effect.gen(function* () {
-    for (const folder of folders) {
-      const found = yield* runningIn(folder);
-      if (found !== null) return found;
-    }
-    return null;
-  });
-
-  /** An update ends the old process before the new one starts, and that moment is not a stop. */
-  const stillRunning = running.pipe(
-    Effect.filterOrElse(
-      (found) => found !== null,
-      () => Effect.delay(running, "2 seconds"),
-    ),
+  /** What Vixi Memory or Nightbook says of its version. Null for another program of that name. */
+  const versionOf = Effect.fn("VixiMemoryService.versionOf")(
+    function* (program: string) {
+      const { stdout } = yield* runner.run({
+        command: program,
+        args: ["--version"],
+        env,
+        timeout: "10 seconds",
+        outputMode: "truncate",
+      });
+      const [, name, version] = /^(\S+) (\d\S*)$/.exec(stdout.trim()) ?? [];
+      return version !== undefined && name === namesOf(version).command ? version : null;
+    },
+    Effect.orElseSucceed(() => null),
   );
 
+  /**
+   * The program to start: Vixi Memory before Nightbook, and where the installers put it before the
+   * `PATH`, in which another program of that name may come first.
+   */
   const findProgram = Effect.fn("VixiMemoryService.findProgram")(
     function* () {
-      const installed = (command: string, windowsFolder: string) =>
-        platform === "win32"
-          ? path.join(env.LOCALAPPDATA ?? "", "Programs", windowsFolder, `${command}.exe`)
-          : path.join(home, ".local", "bin", command);
-      for (const candidate of [
+      const isWindows = platform === "win32";
+      const installed = (command: string, windowsFolder: string) => {
+        const usual = isWindows
+          ? path.join(env.LOCALAPPDATA ?? "", "Programs", windowsFolder)
+          : path.join(home, ".local", "bin");
+        return [env.VIXI_MEMORY_FOLDER, env.NIGHTBOOK_FOLDER, usual].flatMap((folder) =>
+          folder ? [path.join(folder, isWindows ? `${command}.exe` : command)] : [],
+        );
+      };
+      const onPath = (command: string) => resolveCommandPaths(command, { env, until: () => false });
+      for (const candidate of new Set([
         env.VIXI_MEMORY_BIN,
-        "vixi-memory",
-        installed("vixi-memory", "vixi-memory"),
-        "nightbook",
-        installed("nightbook", "Nightbook"),
-      ]) {
-        const found = candidate ? yield* resolveCommandPath(candidate, { env }) : null;
-        if (found !== null) return found;
+        env.NIGHTBOOK_BIN,
+        ...installed("vixi-memory", "vixi-memory"),
+        ...(yield* onPath("vixi-memory")),
+        ...installed("nightbook", "Nightbook"),
+        ...(yield* onPath("nightbook")),
+      ])) {
+        const program = candidate ? yield* resolveCommandPath(candidate, { env }) : null;
+        const version = program === null ? null : yield* versionOf(program);
+        if (program !== null && version !== null) {
+          return { path: program, isNightbook: isNightbook(version) };
+        }
       }
       return null;
     },
     Effect.provideService(FileSystem.FileSystem, fileSystem),
     Effect.provideService(Path.Path, path),
+  );
+
+  const running = Effect.gen(function* () {
+    for (const folder of folders) {
+      const found = yield* runningIn(folder);
+      if (found !== null) return found;
+    }
+    if (folders.includes(nightbookFolder)) return null;
+    // Nightbook does not know the folder that was chosen for Vixi Memory, and works in its own.
+    const found = yield* runningIn(nightbookFolder);
+    return found !== null && (yield* findProgram())?.isNightbook === true ? found : null;
+  });
+
+  /** An update ends the old process before the new one starts, and that moment is not a stop. */
+  const stillRunning = running.pipe(
+    Effect.repeat({
+      schedule: Schedule.spaced("500 millis"),
+      times: 10,
+      until: (found) => found !== null,
+    }),
   );
 
   /** `vixi-memory status` starts the background process and returns once it answers. */
@@ -252,11 +289,11 @@ const make = Effect.gen(function* () {
     if (found !== null) return found;
     const program = yield* findProgram();
     if (program === null) return null;
-    const started = yield* start(program);
+    const started = yield* start(program.path);
     if (started !== null) return started;
     return yield* new VixiMemoryError({
       message: "Vixi Memory did not start.",
-      help: `Run ${path.basename(program, ".exe")} status in a terminal to see why.`,
+      help: `Run ${path.basename(program.path, ".exe")} status in a terminal to see why.`,
       needs: null,
     });
   });
