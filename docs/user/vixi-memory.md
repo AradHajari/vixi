@@ -103,7 +103,8 @@ chats are read.
 2. Install Vixi Memory on the second, choose **I have a code**, and paste the one that the first shows.
 3. Both show the same three numbers. Say so on both.
 
-In the terminal it is `vixi-memory share` on the first and `vixi-memory join <code>` on the second. Both need version 0.3 or newer.
+In the terminal it is `vixi-memory share` on the first and `vixi-memory join <code>` on the second. Both need version 0.3 or
+newer. Update all of them to 0.4: older ones do not fully know what an AI merged.
 
 | Way                     | Needs                                                    | Good for                                             |
 | ----------------------- | -------------------------------------------------------- | ---------------------------------------------------- |
@@ -157,8 +158,8 @@ with every answer, up to 12 memories.
   shows the same, with the same buttons. It never takes the focus, and its menu can keep it out of
   screenshots and shared screens.
 - **Automatic approval.** Say nothing while that window shows a new memory, and it is approved.
-- **Checkpoints.** What you undid is not lost: a single memory is under **Settings → Forgotten**, and before several change at
-  once, also by an undo, the map is kept as it was. Go back with **Settings → Checkpoints** or
+- **Checkpoints.** What you undid is not lost: a single memory is under **Settings → Forgotten**, and before each larger
+  change, also by an undo, the map is kept as it was. Go back with **Settings → Checkpoints** or
   `vixi-memory checkpoints`.
 
 The small window and automatic approval are off until you turn them on under **Settings**.

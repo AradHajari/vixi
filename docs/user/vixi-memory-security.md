@@ -22,10 +22,11 @@ Include the steps to reproduce it, your system and `vixi-memory --version`. You 
   can bring that sentence back. Results are framed as records and say who spoke, which lowers the risk and does not
   remove it. Use an agent that asks before it acts.
 - **Agents can save wrong memories.** For an agent a memory says "unconfirmed" until you approve it. They can also correct,
-  merge, move and hide memories at once, those too that you approved, and nothing waits for your yes. Only what you approved in
-  _Me › Must know_ they cannot change. You see each change in the chat or on your screen, if it can show that, and can undo it, and
-  before each change of several memories the whole map is kept: `vixi-memory checkpoints`. Approving new memories automatically gives part of this up: one that you
-  did not stop in time no longer says "unconfirmed". It is off until you turn it on. Agents can still correct such a memory,
+  merge, move and hide memories at once, those too that you approved, and nothing waits for your yes. Only in _Me › Must know_
+  they cannot change what you approved, nor take anything out. You see each change in the chat or on your screen, if it can show
+  that, and can undo it, and before each change of several memories that do not belong together the whole map is kept:
+  `vixi-memory checkpoints`. Approving new memories automatically gives part of this up: one that you did not stop in time no
+  longer says "unconfirmed". It is off until you turn it on. Agents can still correct such a memory,
   and of it every new chat starts only with the sentence you typed yourself, never with the agent's.
 - **Agents choose titles and topics.** They can also move a memory that you approved. The name of a topic is in what every
   new chat starts with only if you wrote it, approved a memory while it was there, have a project that is called so, or the

@@ -2126,7 +2126,7 @@ var Plans = class {
   }
   apply({ id, why, agent, groups }) {
     const before = structuredClone(this.ground.stored);
-    if (why) this.save(`Before “${why}”`);
+    if (isSeveral(groups)) this.save(why ? `Before “${why}”` : "Before a change");
     const { stored } = this.ground;
     const places = new Map(this.ground.live().map(({ id, place }) => [id, place]));
     for (const { from, to } of groups)
@@ -2203,7 +2203,6 @@ var Plans = class {
   }
   /** Takes back all that is left, or these groups and what needs them. What was changed since stays. */
   undo(id, wanted) {
-    this.save("Before an undo");
     const { before, after, now, isSame, groups } = this.left(id, this.one(id).groups);
     const named = groups
       .filter(({ group }) => wanted?.includes(group.n))
@@ -2213,6 +2212,10 @@ var Plans = class {
       groups.flatMap(({ group, ids }) => (!isMeant(group) || group.outdated ? ids : [])),
     );
     const topics = groups.flatMap(({ group }) => (isMeant(group) && group.to ? [group.to] : []));
+    if (
+      isSeveral(groups.flatMap(({ group }) => (isMeant(group) && !group.outdated ? [group] : [])))
+    )
+      this.save("Before an undo");
     const mine = new Set(
       groups.flatMap(({ group, ids }) => (isMeant(group) ? [...ids, ...this.behind(group)] : [])),
     );
@@ -2354,6 +2357,10 @@ const ALONE = {
   undone: false,
   outdated: false,
 };
+/** One change has its own way back. The map is kept before several. */
+const isSeveral = (groups) =>
+  groups.length > 1 ||
+  groups.some(({ count = 0, also }) => count + also.filter(({ goes }) => !goes).length > 1);
 /** Whether it changed the same memories after that one, or is in the topic that got its name with that one. */
 function needs({ before, after }, one) {
   const ids = [...one.before, ...one.after, ...one.also].map(({ id }) => id);
@@ -2984,9 +2991,7 @@ var World = class {
       throw new Refusal(DAMAGE.text, DAMAGE.help, 500);
     if (parts[0] === "sharing") return this.share(method, parts.slice(1), query, body);
     if (at === "GET state") return this.state();
-    const isForAll =
-      ["state", "map", "notes", "search", "around"].includes(parts[0]) ||
-      (parts[0] === "plans" && parts[1]);
+    const isForAll = ["state", "map", "notes", "search", "around"].includes(parts[0]);
     if (method === "GET" && query.get("viewer") === "agent" && !isForAll)
       throw new Refusal(`There is nothing at ${path}`, null, 404);
     if (at === "GET map") return { notes: this.live() };
@@ -2998,11 +3003,7 @@ var World = class {
     if (at === "GET messages") return this.messagePage(query);
     if (at === "GET search") return this.search(query);
     if (at === "GET around") return this.around(query);
-    if (at === "GET plans" && parts[1])
-      return {
-        ...this.plan(parts[1]),
-        mayChange: query.get("viewer") !== "agent",
-      };
+    if (at === "GET plans" && parts[1]) return this.plan(parts[1]);
     if (at === "POST plans") return this.undoPlan(parts[1], body);
     if (at === "GET checkpoints")
       return parts[1] ? this.wayBack(parts[1]) : { checkpoints: this.plans.checkpoints };
@@ -3313,10 +3314,7 @@ var World = class {
     if (plan.state === "undone" || mark !== plan.mark) throw changedSince({ plan });
     this.plans.undo(id, groups);
     this.tell("memory", "activity");
-    return {
-      ...this.plan(id),
-      mayChange: true,
-    };
+    return this.plan(id);
   }
   /** What a card shows, and only that, may be taken back with its key: a plan, or a memory that was saved. */
   card(id, method, path, query, body) {
@@ -3896,9 +3894,14 @@ var World = class {
       const isBack = ({ id }) => old.has(id) && !left.some((note) => note.replaces.includes(id));
       return left.filter(isBack).map(({ text }) => text);
     };
+    const say = (note) =>
+      note.text +
+      (old.has(note.id) ? " (replaced since)" : this.isForgotten(note) ? " (forgotten)" : "");
     const toll = {
-      notes: notes.filter(({ id }) => !old.has(id)).length,
-      taken: taken.map(({ id, text }) => (old.has(id) ? `${text} (replaced since)` : text)),
+      forgotten: sessions.filter((session) => this.isForgotten(session)).length,
+      notes: notes.length,
+      goes: notes.filter((note) => note.id !== id).map(say),
+      taken: taken.map(say),
       alike: [],
       again: again(notes),
       againWithNotes: again([...notes, ...taken]),

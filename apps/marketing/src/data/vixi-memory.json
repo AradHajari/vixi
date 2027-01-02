@@ -1,5 +1,5 @@
 {
-  "commit": "3546638",
+  "commit": "ebfe1f74",
   "cost": {
     "answerTokens": 450,
     "startTokens": 400,
@@ -29,7 +29,7 @@
     "one-map.jpg": "eaf0cb9a",
     "card.png": "1e69c91d",
     "card-phone.png": "33cc513d",
-    "window.html": "a8771dad"
+    "window.html": "39c902ce"
   },
   "sizes": {
     "card.png": {

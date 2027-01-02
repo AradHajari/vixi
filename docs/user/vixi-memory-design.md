@@ -49,7 +49,11 @@ dated.
 - _Erase_ deletes the text and its index on each computer as soon as that computer hears of it, and from the shared
   copies. Only the person can, in the window or on the command line. The item's identity, a one-way hash, is kept so
   that no later import brings it back. The window shows which computers have not confirmed yet. The notes taken from it
-  go with it if the person wants that, also those that arrive later from another computer.
+  go with it if the person wants that, also those that arrive later from another computer. Which ones is tried out before,
+  by what does it afterwards, so exactly those go that the question names. A sentence that the person wrote or corrected
+  themselves goes only if it was named. Otherwise it stays, without the words that it quoted. A computer that still has 0.3 takes
+  it along. If the notes stay, no agent hears the words of what was erased, as if it was forgotten,
+  also of a whole chat or project.
 
 ### The map
 
@@ -65,8 +69,10 @@ with. No search finds "is allergic to shellfish" every time somebody asks for a 
 enough to do harm. The limit is 12, the approved ones first and then the newest, and both the agent that saves one more
 and the window say so. Nobody asked for these, so the rule of that text holds here too ([section 4](#4-what-agents-see)):
 what the person did not approve is there only in the words that they typed themselves, or not at all. That is so for
-one too many as well, when a question finds it. It is the one place where agents only add, and correct what nobody approved.
-They cannot take anything out, change what the person approved there, or move more in than the 12. Recognising such sentences
+one too many as well, when a question finds it. If the person forgets those words, no AI reads what an agent made of them, in no answer and not by its id.
+It is the one place where agents only add, and correct what nobody approved. They cannot take anything out, change what the
+person approved there, forget a message on which one of these rests, or move more in than the 12. Each memory there is checked against what takes its place, and words
+that the person typed give way only to others that they typed. Recognising such sentences
 by their meaning was tried and is not built: it missed insulin and epilepsy.
 
 The agent that saves a note puts it into its place, because it knows best what it is about. It hears which other topics
@@ -80,7 +86,8 @@ approved note too, because the person asks for it in a chat ("put that under Har
 
 Who renames a topic takes along everything in it, also what is hidden or was replaced, so that the old name does not
 come back with it, and the notes that are about this topic if no other has the same name. What is hidden or was replaced
-counts for that too, because it can come back. If there is no room for it in the new place, it stays where it was.
+counts for that too, because it can come back. If an agent renames the topic, what the person approved in _Me › Must know_
+stays about what they approved. If there is no room for it in the new place, it stays where it was.
 
 **Going back** from a new name, a move or an edit brings back what was stored, also that there was no title or place,
 and what was marked. A note that was changed since stays as it is, and the person is told. A mark that somebody made
@@ -97,7 +104,8 @@ does not want to be asked back, and who is asked too often says yes without read
 **What that costs.** A web page or a file that fools an agent can make it change the memory. Nobody is asked first. What
 is there against it:
 
-- The person sees it, and undoes it. If they see it late, a checkpoint has the map from before.
+- The person sees it, and undoes it. If they see it late, what was removed is among the forgotten ones, and of a larger
+  change a checkpoint has the map from before.
 - Nothing that an agent writes counts as approved by that. So it does not get into the text that every chat gets at its
   start, and says "unconfirmed" in answers. What only moves keeps its approval.
 - An agent cannot change what the person approved in _Me › Must know_. It cannot erase, and cannot reach the settings
@@ -107,15 +115,16 @@ is there against it:
 How it works:
 
 - **One call is one step.** All of it is done in one transaction, or nothing. What it did is kept as a _plan_, in
-  groups: a merge is one, a topic with another name is one. Plans stay in the database of this computer, the last 200.
+  groups: a merge is one, a topic with another name is one, each new memory is one. Plans stay in the database of this computer, the last 200.
   What they write are ordinary records.
 - **What it did is measured and not worked out.** Before a record is written, the program notes how everything was that
   hangs together with it, and afterwards it compares. That difference is what the person sees, what the numbers count,
   and what an undo takes back. An erasure and the way back to a checkpoint say beforehand what they will do, and for
   that they are done in the same way and taken back in the same transaction.
 - **Undo takes back one plan, or one group of it**, and nothing else. Later groups of the same plan that needed it or
-  changed the same memories go with it, and the window says how many before. A group in which something was changed since stays as
-  it is, and the person is told. Who undoes it says which state of it they saw. If it is another one by now, nothing is
+  changed the same memories go with it, and the window says how many before. A group in which something was changed since
+  stays as it is, and the person is told. What the person corrected on another computer since does not come back by it, also
+  if that correction was forgotten. An edit that they took back is no correction. Who undoes it says which state of it they saw. If it is another one by now, nothing is
   done, and they see that one.
 
 **Merging and splitting.** What came of several memories, or the parts of one, name nothing that they replace, because
@@ -125,14 +134,22 @@ simply shows what was made and not what it was made of. With the mark gone, the 
 them was corrected on another computer meanwhile, that correction and the merged one are a conflict. If the person takes
 the correction, the other memories that had been merged come back. If everything that was made of them is erased, they
 come back too, in whatever order the records arrive: then the mark is still there, and a list of this computer says that
-it does not count. A memory that an undo takes back is hidden with a mark that names itself, so that it does not count
-as something that the person forgot. If two computers rearrange the same memory at the same time, both results stand and
+it does not count. Older versions do not work that out, so the next time that this computer shares, it writes for them
+what came of it. What the person forgot before it was erased stays away with all that it was made of. If the
+person had corrected the merged one on another computer before it was erased here, their correction takes the place of
+what came back as soon as it arrives. A memory that an undo takes back is hidden with a mark that names itself, so that it does not count
+as something that the person forgot, and so is the new sentence of an edit that they take back. If a split is undone on
+one computer while another one goes back to it, a part can be missing. Then the whole stands beside the rest. If two computers rearrange the same memory at the same time, both results stand and
 nothing is lost, but only the later one is known to come from it, so that is not always shown as a conflict.
 
-**Checkpoints.** Before everything that changes more than one memory, the map is kept: which memories stand, with title,
+**Checkpoints.** Before everything that changes memories which do not belong together, also by an undo, the map is kept. A
+correction or a merge is one change, and its own undo is enough. The checkpoint has which memories stand, with title,
 place, subjects and marks, without their sentences, which never change. It is a few kilobytes, only on this computer,
-and the last 50 stay. _Going back_ makes the map as it was then. What was saved since is kept, unless the person leaves
-it out. What the person corrected since stays corrected, with all that belongs to it. Going back keeps a checkpoint too,
+and the last 50 stay. What was merged, and is not any more, does not belong together. _Going back_ makes the map as it was then. What was saved since is kept, unless the person leaves
+it out. What the person corrected or approved since stays, with all that belongs to it. If that correction was forgotten,
+it comes back, and not what it corrected, for each part of a split alone. If they took that back themselves, it does
+not. Nor does anything come back from a merge
+that the person decided against since. What an agent did and is still there can still be undone. Going back keeps a checkpoint too,
 and writes ordinary records, so the other computers follow.
 
 What is erased goes from plans and checkpoints as well, with the reason that the agent gave for the plan.
@@ -176,7 +193,9 @@ across.
 | `erased`  | hash of the target's identity                                                          | nothing                                                                                                                                                                                                                                        |
 
 Links are only ever added. Two computers can find the words of a note in two messages, and erasing either message with
-its notes has to find the note, whatever arrives first.
+its notes has to find the note, whatever arrives first. A note can be merged or split on a computer that does not
+know yet which message its quote is from. So what is made of it gets a second link, to the note itself, in which message and
+session are both the hash of that note, and goes as soon as the two computers hear of each other.
 
 Only text, dates and names are shared. The word index and the vectors are rebuilt on each computer.
 
@@ -244,7 +263,7 @@ Both searches work in the same way:
    words, for o200k: in 40 of the 376 answers of [the comparison](./vixi-memory-comparison.md) the real number was
    higher, 1,065 at most.
 7. **Order**: notes come first, the best first, one line each: `[k3ts8x2m] Projects › Harbor · Deploys on Fridays:
-   Harbor is deployed on Fridays only. (said by the user, 2026-12-28)`. Then, under a heading of their own, the excerpts
+   Harbor is deployed on Fridays only. (sentence said by the user, 2026-12-28)`. Then, under a heading of their own, the excerpts
    of past chats, oldest first, and neighbours from the same day of one session share a header. Each excerpt carries its
    date, project, agent, speaker and an id that `read` opens. If the excerpt is from further on in a long message, the
    id says which passage it is (`k3ts8x2m:4`), and `read` opens the message there. Each note says whether the person
@@ -493,7 +512,7 @@ memories, one dot each. A section has its colour everywhere: on the map, in the 
   them on purpose.
 
 The map draws on a canvas, and only when something changed: 1,000 memories move at 60 frames a second, and are laid out in
-less than a tenth of a second.
+about a tenth of a second.
 
 ### The card in a chat
 
@@ -508,8 +527,9 @@ words the agent sent, except those that it saves.
 - **Two buttons.** _Undo_ takes back all that this call did, and then the card says "Undone". _View map_ opens the map in the same
   chat, before and after, with the same rows, and there one of several can be undone alone. Where an app shows nothing larger,
   the card says what to run.
-- **Undo never reverses what the person decided since.** A memory that they approved, renamed, moved or edited stays, and its row
-  says "Changed since, stays". The card sends what it showed, so if that is another thing by now, nothing is done and it shows that.
+- **Undo never reverses unseen what the person decided since.** A memory that they renamed, moved or edited stays, and its row
+  says "Changed since, stays". One that only was approved since goes with the change that made it, but not before the card has shown
+  that: the first press does nothing then. The card sends what it showed, so if that is another thing by now, nothing is done and it shows that.
 - **On that map everything that changed has the same light ring.** What became of it is said in words and not in colours.
 - **Titles come first.** The sentence is there at once for a single memory, and with a click for each of several. Of more than
   seven, six are shown.
@@ -527,34 +547,38 @@ On macOS and Windows a small card can show for some seconds what an agent did: t
 at a time to read. A click on its title opens the big window there. It is off until the person wants it. Linux has no web
 view that is always there.
 
-- **It stands in the app in which the agent works**, at the bottom right above the box in which the person types.
+- **It comes in the app in which the agent works**, at the bottom right above the box in which the person types.
   `vixi-memory mcp` says which process it is, and the first of its parents with windows of its own is the app. An agent
-  in the background has none, so then it is the window in front. The card moves with that window, leaves when it is
-  closed or minimised, and is narrower in a narrow one. The person can drag it to another corner. If the window is
-  covered or too small, the card stands in the corner of a screen that no app fills.
-- **It never disturbs.** It never takes the focus. It stays away while the screen is mirrored or locked, and, on macOS,
-  while somebody types. On a screen that an app fills it only stands in the window of the agent's app, if that is the one
-  that fills it or, on macOS, has one half of it. If it does not fit there, it is not shown at all. It leaves when
-  something else fills its screen, and then it can come on another one. Windows says only that it is busy, which can also
-  be a presentation, so there the window in front has to be the app's and fill its screen. Of an agent without an app, as
-  behind `tmux`, every app in full screen is in the way. It cannot tell a film that the app's own window shows from its
-  other contents. It is in screenshots and shared screens like any other window. The person can keep it out of them, as
-  far as the system allows that, in its menu.
-- **It makes room for a long draft** (macOS). The box for the words grows upward, under the card. So when the person types
-  in the app it stands in, the card fades, and it is back two seconds after the last key. Its time stands still
-  meanwhile. A lookup that is away for a minute does not come back. The program asks the system how long ago a key was
-  pressed, never which one. Windows does not tell a key from the mouse, so there the card stays and has to be dragged.
+  in the background has none, so then it is the window in front. It is narrower in a narrow one. If the window is
+  covered, too small or on another desktop, the card comes in the corner of the screen. The person can drag it to
+  another corner.
+- **Once it is there, it stays** until its time is over or the person closes it, whichever app, window or desktop they
+  turn to, also one in full screen. It keeps its place on the screen meanwhile. It moves in three cases only: with the
+  window it stands in, into the app of the agent when that comes to the same screen, because it must not cover the box
+  for the words, and when its screen is gone. Only a screen that is locked, dark or mirrored takes it away. Its time
+  stands still then, and it comes back.
+- **It is easy to close**: with its ×, with a swipe of two fingers to a side, or by dragging it out at its own side. It
+  goes with the hand and fades, and a swipe that was too short gives it back. That closes all that waits too, and
+  lookups are not shown for a minute. What was saved stays, and can be undone in the chat and on the map.
+- **It never disturbs.** It never takes the focus. On macOS it does not come while somebody types. It comes over an app
+  in full screen as the messages of the system do, but not where that app shows a film, presents or has a call, which is
+  when it keeps the screen from going dark, and not over a game that covers the menu bar. There it comes only in the app
+  of the agent. Windows says only that it is busy, which can also be a presentation, so there the window in front has to
+  be the app's and fill its screen. It is in screenshots and shared screens like any other window. The person can keep
+  it out of them, as far as the system allows that, in its menu.
 - **Everything can be reached.** What an agent saved together is on one card, and what it changed with one call looks as
-  on the card in the chat. All of it can be undone there. Three titles are in view, and the current one has its sentence. Each has its time, then the next one
-  comes, and an answer goes on to the next at once. The arrows go back and forth through what the agent touched, and
-  through nothing else. They keep their place, so they can be pressed without looking.
-- **It is not a log.** A lookup or a single move is shown at most every 30 seconds, never when something new waits, and not at
-  all when nothing was found. Of a long one the first five come by themselves.
+  on the card in the chat. All of it can be undone there. Three titles are in view, and the current one has its
+  sentence. Each has its time, then the next one comes, and an answer goes on to the next at once. Of many the first
+  five come by themselves, or all of them if that approves them. The arrows go back and forth through what the agent
+  touched, and through nothing else. They keep their place, so they can be pressed without looking.
+- **It is not a log.** A lookup or a single move is shown at most every 30 seconds, never when something new waits, and
+  not at all when nothing was found.
 - **Seen is what counts.** With automatic approval a memory is accepted six seconds after it came, more if it is long.
-  Only time in which the page was visible counts, and pointing at the card stops it. One that did not fit, one
-  that disagrees with another, or one nobody could see stays unconfirmed.
-- The page (`web/src/float`) decides all of this. The program only gives it a window (`src/float`), and the page can
-  ask that window to show, hide, move, open the big window and end. It cannot go to another address.
+  Only time in which the page was visible counts, and pointing at the card stops it. One that did not fit, one that
+  disagrees with another, or one nobody could see stays unconfirmed.
+- The page (`web/src/float`) decides what is shown and for how long. The program gives it a window and a place
+  (`src/float`), and the page can ask that window to show, hide, move, open the big window and end. It cannot go to
+  another address.
 
 ## 9. What is left out
 
