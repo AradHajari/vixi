@@ -83,55 +83,94 @@ function MemoryMap({
   readonly windows: boolean;
 }) {
   const install = windows ? `irm ${INSTALL}.ps1 | iex` : `curl -fsSL ${INSTALL}.sh | sh`;
-  const [ended, setEnded] = useState<"stopped" | "broken" | null>(null);
-  // Asking for the page starts Vixi Memory, so once it was stopped only the person asks again.
+  const [isBroken, setIsBroken] = useState(false);
   const page = useEnvironmentQuery(
-    ended === null ? vixiMemoryEnvironment.page({ environmentId, input: {} }) : null,
+    isBroken ? null : vixiMemoryEnvironment.page({ environmentId, input: {} }),
   );
-  const again = (label: ReactNode) => (
+  const help = isVixiMemoryError(page.failure) ? page.failure.help : null;
+  const current = page.data?.installed ? page.data : null;
+  /** The page in which the person typed something. It stays until they load another one. */
+  const [typed, setTyped] = useState<typeof current>(null);
+  const shown = typed ?? current;
+  const [stoppedAt, setStoppedAt] = useState(0);
+  const again = (
     <Button
       size="sm"
       variant="outline"
       disabled={page.isPending}
-      onClick={() => (ended === null ? page.refresh() : setEnded(null))}
+      onClick={() => (isBroken ? setIsBroken(false) : page.refresh())}
     >
-      {label}
+      <T>Try again</T>
     </Button>
   );
 
-  if (ended !== null) {
+  if (isBroken) {
     return (
       <Notice>
-        {ended === "stopped" ? <T>Vixi Memory is stopped.</T> : <T>The window stopped.</T>}
-        {again(ended === "stopped" ? <T>Start</T> : <T>Try again</T>)}
+        <T>The window stopped.</T>
+        {again}
       </Notice>
     );
   }
-  if (page.data?.installed) {
+  if (shown !== null) {
+    const isOutdated = current !== null && current.version !== shown.version;
     return (
       <>
-        {page.data.isNightbook ? (
+        {current?.isNightbook ? (
           <UpdateNightbook environmentId={environmentId} computer={computer} command={install} />
         ) : null}
-        {page.data.hasOldNotes ? <OldNotes environmentId={environmentId} /> : null}
+        {current?.hasOldNotes ? <OldNotes environmentId={environmentId} /> : null}
+        {isOutdated ? (
+          <Bar
+            action={
+              <Button size="sm" onClick={() => setTyped(null)}>
+                <T>Load the new window</T>
+              </Button>
+            }
+          >
+            <T>
+              Vixi Memory was updated. If you typed something here that is not saved, copy it before
+              you load the new window.
+            </T>
+          </Bar>
+        ) : stoppedAt > page.dataUpdatedAt ? (
+          <Bar
+            action={
+              // Asking for the page starts Vixi Memory, so once it was stopped only the person asks.
+              <Button size="sm" disabled={page.isPending} onClick={page.refresh}>
+                <T>Start</T>
+              </Button>
+            }
+          >
+            {page.error ?? <T>Vixi Memory is stopped.</T>} {help}
+          </Bar>
+        ) : null}
         <VixiMemoryWindow
           // Another version has a page of its own, and begins anew.
-          key={page.data.version}
+          key={shown.version}
           environmentId={environmentId}
-          version={page.data.version}
-          html={page.data.html}
-          onUpdated={page.refresh}
-          onEnd={setEnded}
+          version={shown.version}
+          html={shown.html}
+          onTyped={() => setTyped(shown)}
+          onAnswer={() => setStoppedAt(0)}
+          // The page goes on asking, so it notices by itself when Vixi Memory is back.
+          onGone={(why) => {
+            if (why === "stopped") setStoppedAt(Date.now());
+            else if (!isOutdated) page.refresh();
+          }}
+          onBroken={() => {
+            setTyped(null);
+            setIsBroken(true);
+          }}
         />
       </>
     );
   }
   if (page.error !== null) {
-    const help = isVixiMemoryError(page.failure) ? page.failure.help : null;
     return (
       <Notice>
         {page.error} {help}
-        {again(<T>Try again</T>)}
+        {again}
       </Notice>
     );
   }
@@ -149,7 +188,7 @@ function MemoryMap({
         install it, run this in a terminal on <Var>{computer}</Var>:
       </T>
       <CommandBlock className={`w-full ${WHOLE_COMMAND}`} command={install} />
-      {again(<T>Try again</T>)}
+      {again}
     </Notice>
   );
 }
@@ -199,34 +238,47 @@ function OldNotes({ environmentId }: { readonly environmentId: EnvironmentId }) 
   const [error, setError] = useState<string | null>(null);
   if (answered) return null;
   return (
+    <Bar
+      action={
+        <>
+          <Button
+            size="sm"
+            disabled={isBringing}
+            onClick={async () => {
+              setIsBringing(true);
+              const result = await bring({ environmentId, input: {} });
+              setIsBringing(false);
+              if (result._tag === "Success") setAnswered(true);
+              else {
+                const cause = squashAtomCommandFailure(result);
+                setError(cause instanceof Error ? cause.message : String(cause));
+              }
+            }}
+          >
+            <T>Bring them over</T>
+          </Button>
+          <Button size="sm" variant="ghost" onClick={() => setAnswered(true)}>
+            <T>No, thanks</T>
+          </Button>
+        </>
+      }
+    >
+      {error ?? (
+        <T>
+          There are notes from an older Vixi Memory in <code>~/.vixi-memory</code>. You can bring
+          them over, and approve the right ones on the map.
+        </T>
+      )}
+    </Bar>
+  );
+}
+
+/** What there is to say above the window, and what the person can do about it. */
+function Bar({ children, action }: { readonly children: ReactNode; readonly action: ReactNode }) {
+  return (
     <div className="flex shrink-0 flex-wrap items-center gap-2 border-b px-5 py-2 text-sm">
-      <p className="min-w-64 flex-1">
-        {error ?? (
-          <T>
-            There are notes from an older Vixi Memory in <code>~/.vixi-memory</code>. You can bring
-            them over, and approve the right ones on the map.
-          </T>
-        )}
-      </p>
-      <Button
-        size="sm"
-        disabled={isBringing}
-        onClick={async () => {
-          setIsBringing(true);
-          const result = await bring({ environmentId, input: {} });
-          setIsBringing(false);
-          if (result._tag === "Success") setAnswered(true);
-          else {
-            const cause = squashAtomCommandFailure(result);
-            setError(cause instanceof Error ? cause.message : String(cause));
-          }
-        }}
-      >
-        <T>Bring them over</T>
-      </Button>
-      <Button size="sm" variant="ghost" onClick={() => setAnswered(true)}>
-        <T>No, thanks</T>
-      </Button>
+      <p className="min-w-64 flex-1">{children}</p>
+      {action}
     </div>
   );
 }

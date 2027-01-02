@@ -5,7 +5,7 @@ import {
 } from "@t3tools/client-runtime/mcp-apps";
 import type { EnvironmentId, VixiMemoryRequest } from "@t3tools/contracts";
 import { injectMcpAppCsp, injectMcpAppDocumentBootstrap } from "@t3tools/shared/mcpApp";
-import { T, useGT, useLocale } from "gt-react";
+import { useGT, useLocale } from "gt-react";
 import { useEffect, useRef, useState } from "react";
 
 import { APP_VERSION } from "~/branding";
@@ -16,7 +16,6 @@ import { useStableCallback } from "~/hooks/useStableCallback";
 import { randomUUID } from "~/lib/utils";
 
 import { attachMcpAppDocumentLink } from "../chat/mcpAppDocumentLink";
-import { Button } from "../ui/button";
 import { makeVixiMemoryHost, MAY_WRITE } from "./vixiMemoryHost";
 import { useVixiMemoryRequest } from "./useVixiMemory";
 
@@ -28,16 +27,21 @@ export function VixiMemoryWindow({
   environmentId,
   version,
   html,
-  onUpdated,
-  onEnd,
+  onTyped,
+  onAnswer,
+  onGone,
+  onBroken,
 }: {
   readonly environmentId: EnvironmentId;
   readonly version: string;
   readonly html: string;
-  /** Another version runs now, and the page of this one can go. */
-  readonly onUpdated: () => void;
-  /** Vixi Memory was stopped, or the page itself broke, so it no longer gets answers. */
-  readonly onEnd: (why: "stopped" | "broken") => void;
+  /** The person typed something, which is lost when this window goes. */
+  readonly onTyped: () => void;
+  readonly onAnswer: () => void;
+  /** Vixi Memory was stopped, or another version runs now. */
+  readonly onGone: (why: "stopped" | "updated") => void;
+  /** The page itself broke, so it no longer gets answers. */
+  readonly onBroken: () => void;
 }) {
   const gt = useGT();
   const locale = useLocale();
@@ -45,18 +49,14 @@ export function VixiMemoryWindow({
   const openLink = useOpenInSystemBrowser(environmentId);
   const hostRef = useRef<McpAppHost | null>(null);
   const [proof] = useState(randomUUID);
-  const hasTyped = useRef(false);
-  const [isOutdated, setIsOutdated] = useState(false);
 
-  const ask = useVixiMemoryRequest(environmentId, (why) => {
-    if (why === "stopped") onEnd("stopped");
-    else if (hasTyped.current) setIsOutdated(true);
-    else onUpdated();
+  const ask = useVixiMemoryRequest(environmentId, onGone);
+  const request = useStableCallback(async (input: VixiMemoryRequest) => {
+    // The page repeats this one by itself, which must not undo a `vixi-memory stop`.
+    const answer = await ask({ ...input, version, start: input.path !== "/api/state" });
+    onAnswer();
+    return answer;
   });
-  // The page repeats this one by itself, which must not undo a `vixi-memory stop`.
-  const request = useStableCallback((input: VixiMemoryRequest) =>
-    ask({ ...input, version, start: input.path !== "/api/state" }),
-  );
 
   const hostContext = useStableCallback((frame: HTMLIFrameElement): McpAppHostContext => ({
     theme: theme.appearance,
@@ -74,10 +74,10 @@ export function VixiMemoryWindow({
       frame,
       proof,
       (data) => {
-        if (data === TYPED) hasTyped.current = true;
+        if (data === TYPED) onTyped();
         else host.receive(data);
       },
-      () => onEnd("broken"),
+      onBroken,
     );
     const host = makeVixiMemoryHost({
       hostVersion: APP_VERSION,
@@ -101,35 +101,17 @@ export function VixiMemoryWindow({
   }, [theme, locale]);
 
   return (
-    <>
-      {isOutdated ? (
-        <div className="flex shrink-0 flex-wrap items-center gap-2 border-b px-5 py-2 text-sm">
-          <p className="min-w-64 flex-1">
-            <T>
-              Vixi Memory was updated. If you typed something here that is not saved, copy it before
-              you load the new window.
-            </T>
-          </p>
-          <Button size="sm" onClick={onUpdated}>
-            <T>Load the new window</T>
-          </Button>
-        </div>
-      ) : null}
-      <iframe
-        ref={attach}
-        srcDoc={injectMcpAppDocumentBootstrap(
-          injectMcpAppCsp(html + TELLS_TYPING, undefined),
-          proof,
-        )}
-        title={gt({ context: "what agents remember about the user" })`Memory`}
-        // Without allow-same-origin the page cannot reach the app or its session. Its forms cannot
-        // send anything, but without allow-forms it does not even hear that one was submitted.
-        sandbox="allow-scripts allow-forms"
-        // Its copy buttons: it may write to the clipboard, not read it.
-        allow="clipboard-write"
-        className="block min-h-0 w-full flex-1 border-0"
-        style={{ colorScheme: theme.appearance }}
-      />
-    </>
+    <iframe
+      ref={attach}
+      srcDoc={injectMcpAppDocumentBootstrap(injectMcpAppCsp(html + TELLS_TYPING, undefined), proof)}
+      title={gt({ context: "what agents remember about the user" })`Memory`}
+      // Without allow-same-origin the page cannot reach the app or its session. Its forms cannot
+      // send anything, but without allow-forms it does not even hear that one was submitted.
+      sandbox="allow-scripts allow-forms"
+      // Its copy buttons: it may write to the clipboard, not read it.
+      allow="clipboard-write"
+      className="block min-h-0 w-full flex-1 border-0"
+      style={{ colorScheme: theme.appearance }}
+    />
   );
 }

@@ -1,6 +1,8 @@
-import { EnvironmentId, ThreadId, TurnItemId } from "@t3tools/contracts";
+import { EnvironmentId, ThreadId, TurnItemId, type VixiMemoryPage } from "@t3tools/contracts";
+import { Atom } from "effect/reactivity";
+import * as Effect from "effect/Effect";
 import { describe, expect, it, vi } from "vite-plus/test";
-import { userEvent } from "vite-plus/test/browser";
+import { page, userEvent } from "vite-plus/test/browser";
 
 import {
   injectMcpAppDocumentBootstrap,
@@ -41,9 +43,10 @@ const asset = vi.hoisted(() => ({ html: "", proof: undefined as string | undefin
 const commands = vi.hoisted(() => ({
   labels: [] as Array<string>,
   owner: "other" as unknown,
-  /** The version of Vixi Memory that runs. */
-  version: "0.2.1",
+  /** The version of Vixi Memory that runs, if it does. */
+  version: "0.2.1" as string | null,
   memory: [] as Array<unknown>,
+  page: undefined as unknown,
   item: undefined as unknown,
 }));
 const setup = (html: string, proof: string | null = DOCUMENT_PROOF) => {
@@ -68,7 +71,7 @@ vi.mock(import("~/state/use-atom-command"), () => ({
           value:
             value.input.version === commands.version
               ? { installed: true, running: true, answer: null }
-              : { installed: true, running: "another version" },
+              : { installed: true, running: commands.version !== null && "another version" },
         };
       }
       return {
@@ -83,6 +86,37 @@ vi.mock(import("~/state/queries"), async (importOriginal) => ({
   useTurnItemDetail: () => ({ data: { item: commands.item } }) as never,
 }));
 
+vi.mock(import("~/state/vixiMemory"), async (importOriginal) => {
+  const original = await importOriginal();
+  const page = () => commands.page as never;
+  return { ...original, vixiMemoryEnvironment: { ...original.vixiMemoryEnvironment, page } };
+});
+
+// A server from before Vixi Memory had its name.
+vi.mock(import("~/state/environments"), async (importOriginal) => ({
+  ...(await importOriginal()),
+  useEnvironments: () =>
+    ({
+      environments: [
+        {
+          environmentId: "environment",
+          label: "Mac",
+          connection: { phase: "connected" },
+          entry: { target: { _tag: "PrimaryConnectionTarget" } },
+          serverConfig: {
+            environment: { capabilities: { nightbook: true }, platform: { os: "darwin" } },
+          },
+        },
+      ],
+    }) as never,
+}));
+
+vi.mock(import("~/state/session"), async (importOriginal) => ({
+  ...(await importOriginal()),
+  useEnvironmentsWithScope: (environments) =>
+    new Set(environments.map(({ environmentId }) => environmentId)),
+}));
+
 vi.mock(import("~/assets/longLivedAssetUrls"), () => ({
   useLongLivedAssetUrl: () => ({
     _tag: "Success",
@@ -92,7 +126,7 @@ vi.mock(import("~/assets/longLivedAssetUrls"), () => ({
   }),
 }));
 
-import { VixiMemoryWindow } from "../memory/VixiMemoryWindow";
+import { MemoryPage } from "../memory/MemoryPage";
 import { McpAppFrame } from "./McpAppFrame";
 import { attachMcpAppDocumentLink } from "./mcpAppDocumentLink";
 
@@ -418,50 +452,82 @@ ${sizeChanged(200)}</script></body></html>`;
   });
 
   it.each([false, true])(
-    "the Memory page's window goes by itself when Vixi Memory is updated, unless the person typed: %s",
+    "the Memory page goes on by itself after a stop and an update, and keeps what was typed: %s",
     async (isTyping) => {
       setup("");
       const html = `<!doctype html><html><body style="margin:0">
 <textarea style="width:100%;height:100vh"></textarea><script>
 const ask = (id, method, params) => parent.postMessage({ jsonrpc: "2.0", id, method, params }, "*");
+const read = (path) => ask(1, "resources/read", { uri: "ui://vixi-memory/api/" + path });
 addEventListener("message", (event) => {
-  if (event.data === "look") ask(1, "resources/read", { uri: "ui://vixi-memory/api/state" });
+  if (event.data === "look") read("state");
+  if (event.data === "draft") read("search?q=" + document.querySelector("textarea").value);
 });
 ask("init", "ui/initialize", {});
 ask(undefined, "ui/notifications/initialized", {});
 </script></body></html>`;
-      const onUpdated = vi.fn();
-      await using screen = await render(
-        <VixiMemoryWindow
-          environmentId={EnvironmentId.make("environment")}
-          version="0.2.1"
-          html={html}
-          onUpdated={onUpdated}
-          onEnd={() => {}}
-        />,
+      let installed = "0.2.1";
+      // Asking for the page is what starts Vixi Memory.
+      commands.page = Atom.make(
+        Effect.sync((): VixiMemoryPage => {
+          commands.version = installed;
+          return {
+            installed: true,
+            version: installed,
+            html: html + installed,
+            hasOldNotes: false,
+          };
+        }),
       );
-      const memory = screen.getByTitle("Memory");
+      await using _screen = await render(<MemoryPage />);
+      const memory = page.getByTitle("Memory", { exact: true });
+      const frame = () => memory.element() as HTMLIFrameElement;
+      const tell = (message: string) => frame().contentWindow!.postMessage(message, "*");
       const look = async () => {
         commands.memory = [];
         await vi.waitFor(() => {
-          (memory.element() as HTMLIFrameElement).contentWindow!.postMessage("look", "*");
-          expect(commands.memory).not.toEqual([]);
+          tell("look");
+          // Only the person starts it again.
+          expect(commands.memory[0]).toMatchObject({ path: "/api/state", start: false });
         });
       };
+      await expect.element(memory).toBeVisible();
+      const opened = frame();
       await look();
       if (isTyping) {
         await userEvent.click(memory);
-        await userEvent.keyboard("Half a sentence");
+        await userEvent.keyboard("half");
       }
-      commands.version = "0.3.0";
+
+      const start = page.getByRole("button", { name: "Start" });
+      commands.version = null;
       await look();
-      const load = screen.getByRole("button", { name: "Load the new window" });
+      await expect.element(start).toBeVisible();
+      await userEvent.click(start);
+      await expect.element(start).not.toBeInTheDocument();
+      commands.version = null;
+      await look();
+      await expect.element(start).toBeVisible();
+      commands.version = "0.2.1";
+      await look();
+      await expect.element(start).not.toBeInTheDocument();
+      expect(frame()).toBe(opened);
+
+      commands.version = null;
+      await look();
+      commands.version = installed = "0.3.0";
+      await look();
       if (isTyping) {
+        const load = page.getByRole("button", { name: "Load the new window" });
         await expect.element(load).toBeVisible();
-        expect(onUpdated).not.toHaveBeenCalled();
+        expect(frame()).toBe(opened);
+        await vi.waitFor(() => {
+          tell("draft");
+          expect(commands.memory.at(-1)).toMatchObject({ path: "/api/search?q=half" });
+        });
         await userEvent.click(load);
       }
-      await vi.waitFor(() => expect(onUpdated).toHaveBeenCalled());
+      await vi.waitFor(() => expect(frame().srcdoc).toContain("0.3.0"));
     },
   );
 

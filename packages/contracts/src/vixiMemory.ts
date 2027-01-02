@@ -60,16 +60,22 @@ export const VixiMemoryPage = Schema.Union([
     installed: Schema.Literal(true),
     version: Schema.String,
     html: Schema.String,
-    /** It is Nightbook, as the program was called up to version 0.2. An update makes it Vixi Memory. */
-    isNightbook: Schema.Boolean,
+    /**
+     * It is Nightbook, as the program was called up to version 0.2. An update makes it Vixi Memory.
+     * A server that does not know Vixi Memory does not say.
+     */
+    isNightbook: Schema.optionalKey(Schema.Boolean),
     /** An older Vixi Memory, another program, left notes here. */
     hasOldNotes: Schema.Boolean,
   }),
 ]);
 export type VixiMemoryPage = typeof VixiMemoryPage.Type;
 
-/** It has no `cause`: a failed request holds Vixi Memory's token, which stays on its computer. */
-export class VixiMemoryError extends Schema.TaggedError<VixiMemoryError>()("VixiMemoryError", {
+/**
+ * It has no `cause`: a failed request holds Vixi Memory's token, which stays on its computer. Older
+ * clients and servers know it only by its first name.
+ */
+export class VixiMemoryError extends Schema.TaggedError<VixiMemoryError>()("NightbookError", {
   message: Schema.String,
   /** What to do about it. */
   help: Schema.NullOr(Schema.String),
