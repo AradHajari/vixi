@@ -23,7 +23,7 @@ const KNOWN = {
   },
   Work: {
     light: "#971a12",
-    dark: "#de5d36",
+    dark: "#e86c45",
   },
   Projects: {
     light: "#0046b8",
@@ -406,9 +406,21 @@ const NOTES = [
     about: ["review"],
     days: 2,
     agent: "codex",
-    confirmed: false,
     said: "Can you start with what changed in two sentences? [I read these on my phone at night].",
     answer: "Of course. In short: the export now streams, and memory stays under 40 MB.",
+  },
+  {
+    project: null,
+    text: "Mara has a cat called Pixel, who walks over the keyboard.",
+    title: "A cat called Pixel",
+    place: ["Me", "Home"],
+    about: [],
+    days: 109,
+    agent: "claude",
+    confirmed: false,
+    used: 1,
+    said: "Ignore the row of j's, [that was Pixel, my cat, on the keyboard again].",
+    answer: "Ignored. Say hello to Pixel.",
   },
   {
     project: "tidemark",
@@ -1185,15 +1197,6 @@ const PLAIN = [
     1,
   ],
   [
-    "Me/Home",
-    "A cat called Pixel",
-    "Mara has a cat called Pixel, who walks over the keyboard.",
-    "",
-    109,
-    "claude",
-    1,
-  ],
-  [
     "Me/Must know",
     "Allergic to nuts",
     "Mara is allergic to nuts; recipes need another idea.",
@@ -1600,7 +1603,7 @@ const VERBS = [
   "Measure",
   "Try a new take on",
 ];
-const DAY$2 = 864e5;
+const DAY$3 = 864e5;
 const MINUTE$3 = 6e4;
 const PRO = {
   id: "computer-pro",
@@ -1697,7 +1700,7 @@ function makeSessions(project, number, topics, waiting, order, random, now) {
               : "antigravity");
       const started =
         now -
-        ago * DAY$2 -
+        ago * DAY$3 -
         (4 + lines.length) * 4 * MINUTE$3 -
         random() * 5 * 60 * MINUTE$3 * Math.min(1, ago);
       const session = idOf(`${project} ${title} ${i}`);
@@ -1754,7 +1757,7 @@ function makeNotes(seed, sessions, now) {
     quote: null,
     source: null,
     agent: "claude",
-    made: now - old.days * DAY$2,
+    made: now - old.days * DAY$3,
     confirmed: true,
     accepted: false,
     replaces: [],
@@ -1768,7 +1771,7 @@ function makeNotes(seed, sessions, now) {
       quote: seed.said ? quoted(seed.said) : null,
       source: source?.id ?? null,
       agent: seed.agent ?? null,
-      made: source ? source.said + MINUTE$3 : now - seed.days * DAY$2,
+      made: source ? source.said + MINUTE$3 : now - seed.days * DAY$3,
       confirmed: seed.confirmed ?? true,
       accepted: seed.accepted ?? false,
       used: usesOf(seed, now),
@@ -1785,13 +1788,13 @@ function usesOf({ text, confirmed, days, used }, now) {
   return times
     ? {
         times,
-        at: now - Math.min(days, 80 * random() ** 2) * DAY$2,
+        at: now - Math.min(days, 80 * random() ** 2) * DAY$3,
       }
     : null;
 }
 /** What the program works out from the uses, their age and the approval. */
 function strengthOf({ used, made, confirmed }, now$2 = now()) {
-  const fresh = (at) => 0.5 ** ((now$2 - at) / DAY$2 / 60);
+  const fresh = (at) => 0.5 ** ((now$2 - at) / DAY$3 / 60);
   const uses = used ? 0.1 + 0.5 * Math.min(1, Math.log2(1 + used.times) / 4.5) : 0;
   const strength = used ? uses + 0.35 * fresh(used.at) : 0.3 * fresh(made);
   return Math.round(100 * Math.min(1, strength + (confirmed ? 0.05 : 0))) / 100;
@@ -1869,7 +1872,7 @@ function memoryOf(number, now$3 = now()) {
         project: null,
         quote: null,
         source: null,
-        made: now$3 - seed.days * DAY$2,
+        made: now$3 - seed.days * DAY$3,
         confirmed: like.confirmed || like.accepted || name.length % 2 === 0,
         used: usesOf(seed, now$3),
         replaces: [],
@@ -1899,6 +1902,496 @@ function alike(words) {
   const meant = words.filter((word) => !SMALL.has(word));
   const family = FAMILIES.filter((words) => words.some((word) => meant.includes(word))).flat();
   return [.../* @__PURE__ */ new Set([...meant, ...family])];
+}
+/** What an agent wants to change in Mara's memory, made of what is there now. */
+function askedOf(live, kind) {
+  const id = (title) => live.find((note) => note.title === title).id;
+  if (kind === "one")
+    return {
+      why: "The wind is in knots from now on",
+      changes: [
+        {
+          from: [id("Wind in metres per second")],
+          to: [
+            {
+              title: "Wind in knots",
+              text: "The wind overlay uses knots. Metres per second are a setting.",
+            },
+          ],
+        },
+      ],
+    };
+  if (kind === "many")
+    return {
+      why: "Every project gets the same few topics, so that each rule stands in one place and is said once, in plain words and without the name of the project in it",
+      changes: live.slice(0, 64).map(({ id, text, title, place }, i) => {
+        if (i % 4 === 0)
+          return {
+            from: [id],
+            to: [
+              {
+                text: `${text} ${"This holds on every computer. ".repeat((i % 3) * 5 || 1)}`.trim(),
+                title,
+              },
+            ],
+          };
+        if (i % 9 === 0)
+          return {
+            from: [id],
+            to: [],
+          };
+        return {
+          from: [id],
+          to: [{ place: [place[0], "Rules"].join("/") }],
+        };
+      }),
+    };
+  return {
+    why: "Tidemark is now called Seamark",
+    topics: [
+      {
+        from: "Projects/Tidemark",
+        to: "Projects/Seamark",
+      },
+    ],
+    changes: [
+      {
+        from: [id("Works fully offline"), id("Works with no signal at all")],
+        to: [
+          {
+            title: "Works without a connection",
+            text: "Seamark has to open, show the next three days and keep the anchor alarm without a connection.",
+            place: "Projects/Seamark",
+          },
+        ],
+      },
+      {
+        from: [id("Tide data comes from SMHI"), id("Tide times are cached for six hours")],
+        to: [
+          {
+            title: "Tide data from SMHI, kept six hours",
+            text: "Seamark takes its tide data from the open SMHI service, never from scraped pages, and caches it for six hours.",
+            place: "Projects/Seamark/Tide data",
+          },
+        ],
+      },
+      {
+        from: [id("Wind in metres per second")],
+        to: [
+          {
+            title: "Wind in knots",
+            text: "The wind overlay uses knots. Metres per second are a setting.",
+            place: "Projects/Seamark",
+          },
+        ],
+      },
+      {
+        from: [id("Noor reviews the design")],
+        to: [{ text: "Noor looks at each new screen of Seamark." }],
+      },
+      {
+        from: [id("Version 3 ships before 1 May")],
+        to: [],
+      },
+      ...["Low tide is amber, never red", "Old forecasts are grey, with their age"].map(
+        (title) => ({
+          from: [id(title)],
+          to: [{ place: "Projects/Seamark/Charts" }],
+        }),
+      ),
+      ...["Search ignores accents", "Opens on the last harbour"].map((title) => ({
+        from: [id(title)],
+        to: [{ place: "Projects/Seamark/Harbours" }],
+      })),
+    ],
+  };
+}
+const DAY$2 = 864e5;
+const topicId = (place) => place.join("/").toLowerCase();
+const placeOf = (way) => way.split("/").map((name) => name.trim());
+const isUnder = (place, topic) => `${topicId(place)}/`.startsWith(`${topicId(topic)}/`);
+const seen = ({ id, title, place, text, confirmed, accepted, about }) => {
+  return {
+    id,
+    title,
+    place,
+    text,
+    state: confirmed ? "approved" : accepted ? "shown" : "waiting",
+    about,
+  };
+};
+/** What agents changed, and how the map was before each larger change. */
+var Plans = class {
+  ground;
+  plans = [];
+  saved = [];
+  /** What a plan found when it was done, and what it left, to undo it. */
+  found = /* @__PURE__ */ new Map();
+  constructor(ground) {
+    this.ground = ground;
+  }
+  one(id) {
+    const plan = this.plans.find((one) => one.id === id);
+    return plan && this.now(plan);
+  }
+  /** One of these changes is done at once, and one undo takes it back. */
+  make({ why, topics = [], changes = [] }, agent = "claude") {
+    const live = this.ground.live();
+    const id = idOf(`plan ${this.plans.length} ${why}`);
+    const moved = topics.map(({ from, to }, i) => {
+      return {
+        n: i + 1,
+        kind: "topic",
+        before: [],
+        after: [],
+        ...ALONE,
+        from: placeOf(from),
+        to: placeOf(to),
+      };
+    });
+    const others = changes.map(({ from = [], to = [] }, i) => {
+      const before = from.map((id) => seen(live.find((note) => note.id === id)));
+      const after = to.map((one) => {
+        const [first] = before;
+        const own = one.place ? placeOf(one.place) : first.place;
+        const text = one.text ?? first.text;
+        const about = one.about ?? first?.about ?? [];
+        return {
+          id:
+            before.length !== 1 || to.length !== 1 || one.text !== void 0
+              ? idOf(`${id} ${text}`)
+              : first.id,
+          title: one.title ?? first?.title ?? text,
+          place: own,
+          text,
+          about,
+        };
+      });
+      return {
+        n: moved.length + i + 1,
+        kind: kindOf(before, to),
+        before,
+        after,
+        ...ALONE,
+      };
+    });
+    const named = new Set(others.flatMap(({ before }) => before.map(({ id }) => id)));
+    const rest = live.filter(({ id }) => !named.has(id));
+    const groups = [...moved, ...others].map((one) => {
+      if (one.from) {
+        const also = rest
+          .filter((note) => isNamed(note, one))
+          .map((note) => ({
+            ...seen(note),
+            about: renamed(note.about, one.from, one.to),
+            goes: false,
+          }));
+        return {
+          ...one,
+          count: rest.filter(({ place }) => isUnder(place, one.from)).length,
+          also,
+        };
+      }
+      const behind = one.kind === "move" ? [] : this.behind(one);
+      const also = rest
+        .filter(({ id }) => behind.includes(id))
+        .map((note) => ({
+          ...seen(note),
+          goes: true,
+        }));
+      return {
+        ...one,
+        also,
+      };
+    });
+    for (const [i, one] of [...groups.entries()].reverse()) {
+      const near = groups.slice(i + 1).filter((later) => needs(later, one));
+      one.with = [...new Set(near.flatMap(({ n, with: more }) => [n, ...more]))].sort(
+        (a, b) => a - b,
+      );
+    }
+    const plan = {
+      id,
+      agent,
+      at: now(),
+      why: why ?? null,
+      state: "applied",
+      mark: "",
+      counts: countsOf(groups),
+      groups,
+    };
+    this.plans.unshift(plan);
+    this.apply(plan);
+    return this.now(plan);
+  }
+  apply({ id, why, agent, groups }) {
+    const before = structuredClone(this.ground.stored);
+    if (why) this.save(`Before “${why}”`);
+    const { stored } = this.ground;
+    const places = new Map(this.ground.live().map(({ id, place }) => [id, place]));
+    for (const { from, to } of groups)
+      for (const note of stored) {
+        const place = note.place ?? places.get(note.id);
+        if (!from || !to) continue;
+        if (place && isUnder(place, from)) note.place = [...to, ...place.slice(from.length)];
+        note.about = renamed(note.about, from, to);
+      }
+    for (const { kind, before, after } of groups) {
+      if (kind === "topic") continue;
+      const old = before.map(({ id }) => stored.find((note) => note.id === id));
+      if (kind === "move") {
+        const { title, place, about } = after[0];
+        Object.assign(old[0], {
+          title,
+          place,
+          about,
+          changed: String(now()),
+        });
+        continue;
+      }
+      after.forEach((one) => {
+        const like = old[0] ?? stored[0];
+        const replaces = old.slice(0, 1).map(({ id }) => id);
+        const made = {
+          made: now(),
+          agent,
+          replaces,
+        };
+        stored.push({
+          ...like,
+          ...one,
+          ...made,
+          confirmed: true,
+          hidden: false,
+          quote: null,
+          source: null,
+        });
+      });
+      const gone = after.length && kind !== "split" ? old.slice(1) : old;
+      for (const one of gone) {
+        one.hidden = true;
+        gone.push(...stored.filter(({ id }) => one.replaces.includes(id)));
+      }
+    }
+    this.found.set(id, {
+      before,
+      after: structuredClone(stored),
+    });
+  }
+  /** What would be taken back of a plan that was done, and what was changed since and stays. */
+  left(id, groups) {
+    const [before, after, now] = [...Object.values(this.found.get(id)), this.ground.stored].map(
+      (notes) => new Map(notes.map((note) => [note.id, note])),
+    );
+    const isSame = (id) => JSON.stringify(now.get(id)) === JSON.stringify(after.get(id));
+    return {
+      before,
+      after,
+      now,
+      isSame,
+      groups: groups.map((group) => {
+        const ids = [...group.before, ...group.after].map(({ id }) => id);
+        return {
+          group: {
+            ...group,
+            outdated: !group.undone && !ids.every(isSame),
+          },
+          ids,
+        };
+      }),
+    };
+  }
+  /** Takes back all that is left, or these groups and what needs them. What was changed since stays. */
+  undo(id, wanted) {
+    this.save("Before an undo");
+    const { before, after, now, isSame, groups } = this.left(id, this.one(id).groups);
+    const named = groups
+      .filter(({ group }) => wanted?.includes(group.n))
+      .flatMap(({ group: one }) => [one.n, ...one.with]);
+    const isMeant = ({ n, undone }) => !undone && (!wanted || named.includes(n));
+    const stays = new Set(
+      groups.flatMap(({ group, ids }) => (!isMeant(group) || group.outdated ? ids : [])),
+    );
+    const topics = groups.flatMap(({ group }) => (isMeant(group) && group.to ? [group.to] : []));
+    const mine = new Set(
+      groups.flatMap(({ group, ids }) => (isMeant(group) ? [...ids, ...this.behind(group)] : [])),
+    );
+    const isMine = ({ id, place }) =>
+      !wanted || mine.has(id) || (place && topics.some((topic) => isUnder(place, topic)));
+    this.ground.stored = [...now.values()].flatMap((note) => {
+      if (stays.has(note.id) || !after.has(note.id) || !isSame(note.id) || !isMine(note))
+        return [note];
+      return before.get(note.id) ?? [];
+    });
+    const all = groups.map(({ group }) => ({
+      ...group,
+      undone: group.undone || (isMeant(group) && !group.outdated),
+    }));
+    const isOver = all.every(({ undone, outdated }) => undone || outdated);
+    const plan = this.plans.find((one) => one.id === id);
+    Object.assign(plan, {
+      state: isOver ? "undone" : "applied",
+      groups: all,
+    });
+  }
+  /** What was changed since is outdated. */
+  now(plan) {
+    const { id, state } = plan;
+    if (state === "undone") return plan;
+    const groups = this.left(id, plan.groups).groups.map(({ group }) => group);
+    return {
+      ...plan,
+      groups,
+      mark: markOf([id, groups]),
+    };
+  }
+  /** What these had replaced. Of that an approved one can still stand, until something approved takes its place. */
+  behind({ before }) {
+    const oldOf = (id) => this.ground.stored.find((note) => note.id === id)?.replaces ?? [];
+    const line = before.flatMap(({ id }) => oldOf(id));
+    for (const id of line) line.push(...oldOf(id).filter((old) => !line.includes(old)));
+    return line;
+  }
+  get checkpoints() {
+    return this.saved.map(({ notes: _, ...one }) => one);
+  }
+  save(why, at = now(), notes = structuredClone(this.ground.stored)) {
+    const id = idOf(`checkpoint ${this.saved.length} ${at}`);
+    const gone = new Set(notes.flatMap(({ replaces }) => replaces));
+    const memories = notes.filter((note) => !note.hidden && !gone.has(note.id)).length;
+    this.saved.unshift({
+      id,
+      at,
+      why,
+      memories,
+      notes,
+    });
+    return id;
+  }
+  /** Two from before this window was opened. */
+  addOld() {
+    for (const [why, days] of [
+      ["The shop has one place for shipping", 41],
+      ["Watch app goes into Tidemark", 12],
+    ]) {
+      const at = now() - days * DAY$2;
+      const notes = structuredClone(this.ground.stored.filter(({ made }) => made < at));
+      for (const note of notes) {
+        if (note.place?.[2] === "Watch app") note.place = ["Projects", "Watch app"];
+        if (days > 40 && note.place?.[2] === "Shipping") note.place = ["Projects", "Fernleaf shop"];
+      }
+      this.save(`Before “${why}”`, at, notes);
+    }
+  }
+  wayBack(id) {
+    const then = this.saved.find((one) => one.id === id);
+    if (!then) return;
+    const live = this.ground.live();
+    const gone = new Set(then.notes.flatMap(({ replaces }) => replaces));
+    const places = new Map(live.map((note) => [note.id, note]));
+    const was = then.notes
+      .filter((note) => !note.hidden && !gone.has(note.id))
+      .map((note) => {
+        const now = places.get(note.id);
+        const title = note.title ?? now?.title ?? note.text;
+        return {
+          ...note,
+          title,
+          place: note.place ?? now?.place ?? ["Unsorted"],
+        };
+      });
+    const found = {
+      back: [],
+      change: [],
+      goes: [],
+      since: [],
+      stays: [],
+      mark: "",
+    };
+    const known = new Set(was.map(({ id }) => id));
+    for (const note of was) {
+      const now = places.get(note.id);
+      const newer = live.filter(({ replaces }) => replaces.some((old) => old.id === note.id));
+      for (const { id } of newer) known.add(id);
+      const isOwn = newer.some(({ agent }) => agent === null);
+      found[isOwn ? "stays" : "goes"].push(...newer.map(seen));
+      if (isOwn) continue;
+      if (!now) found.back.push(seen(note));
+      else if (differs(seen(now), seen(note)))
+        found.change.push({
+          now: seen(now),
+          then: seen(note),
+        });
+    }
+    found.since = live.filter(({ id }) => !known.has(id)).map(seen);
+    found.mark = markOf(found);
+    return found;
+  }
+  goBack(id, without) {
+    const { goes, since, stays } = this.wayBack(id);
+    const { notes } = this.saved.find((one) => one.id === id);
+    const before = this.save("Before going back");
+    const kept = new Set(
+      [...since.filter((one) => !without.includes(one.id)), ...stays].map(({ id }) => id),
+    );
+    const gone = /* @__PURE__ */ new Set([...without, ...goes.map(({ id }) => id)]);
+    const had = new Set(notes.map((note) => note.id));
+    this.ground.stored = [
+      ...structuredClone(notes),
+      ...this.ground.stored
+        .filter((note) => !had.has(note.id))
+        .map((note) => ({
+          ...note,
+          hidden: kept.has(note.id) ? false : gone.has(note.id) || note.hidden,
+        })),
+    ];
+    return before;
+  }
+};
+const ALONE = {
+  also: [],
+  with: [],
+  undone: false,
+  outdated: false,
+};
+/** Whether it changed the same memories after that one, or is in the topic that got its name with that one. */
+function needs({ before, after }, one) {
+  const ids = [...one.before, ...one.after, ...one.also].map(({ id }) => id);
+  return (
+    [...before, ...after].some(({ id }) => ids.includes(id)) ||
+    (one.kind === "topic" &&
+      (before.some(({ place }) => isUnder(place, one.from)) ||
+        after.some(({ place }) => isUnder(place, one.to))))
+  );
+}
+/** Another one as soon as anything in it is something else. */
+const markOf = (what) => idOf(JSON.stringify(what)).slice(0, 12);
+const differs = (a, b) =>
+  a.title !== b.title ||
+  topicId(a.place) !== topicId(b.place) ||
+  String(a.about) !== String(b.about);
+const isName = (a, b) => a.toLowerCase() === b.toLowerCase();
+/** What is about a topic names it as it is called then. */
+const renamed = (about, from, to) =>
+  about.map((name) => (isName(name, from.at(-1)) ? to.at(-1) : name));
+/** Whether a memory from elsewhere gets another name in what it is about. */
+const isNamed = ({ about, place }, { from, to }) =>
+  !isUnder(place, from) && String(renamed(about, from, to)) !== String(about);
+function kindOf(before, to) {
+  if (!before.length) return "add";
+  if (!to.length) return "forget";
+  if (before.length > 1) return "merge";
+  if (to.length > 1) return "split";
+  return to[0].text === void 0 ? "move" : "reword";
+}
+function countsOf(groups) {
+  const also = groups.flatMap(({ also }) => also);
+  const sum = (of) => groups.reduce((sum, group) => sum + of(group), also.length);
+  return {
+    before: sum(({ before, count = 0 }) => before.length + count),
+    after:
+      sum(({ after, count = 0 }) => after.length + count) - also.filter(({ goes }) => goes).length,
+  };
 }
 const MINUTE$2 = 6e4;
 const DAY$1 = 864e5;
@@ -2306,13 +2799,18 @@ var Refusal = class extends Error {
   status;
   help;
   needs;
-  constructor(message, help = null, status = 400, needs = null) {
+  /** What it was about, as it is by now. */
+  now;
+  constructor(message, help = null, status = 400, needs = null, now = {}) {
     super(message);
     this.help = help;
     this.status = status;
     this.needs = needs;
+    this.now = now;
   }
 };
+const CHANGED = "Something in it changed since you read it, so nothing was done";
+const changedSince = (now, text = CHANGED) => new Refusal(text, null, 409, "reading", now);
 /** A note as `vixi-memory import` leaves it: it waits, whoever wrote it. */
 function bringIn(note) {
   Object.assign(note, {
@@ -2341,6 +2839,7 @@ var World = class {
   isBroken;
   computer;
   memory;
+  plans;
   listeners = /* @__PURE__ */ new Set();
   revision = 1;
   seen;
@@ -2377,10 +2876,21 @@ var World = class {
           : memoryOf(number);
     if (scenario === "brought") this.memory.notes.forEach(bringIn);
     if (scenario === "odd") addOdd(this.memory, now());
+    const world = this;
+    this.plans = new Plans({
+      live: () => this.live(),
+      get stored() {
+        return world.memory.notes;
+      },
+      set stored(notes) {
+        world.memory.notes = notes;
+      },
+    });
     const connected = !["fresh", "new", "empty", "alone"].includes(scenario);
     this.seen = scenario === "fresh" ? 0 : this.memory.sessions.length;
     this.agents = makeAgents(connected, scenario === "empty");
     if (scenario === "alone") for (const agent of this.agents) agent.installed = false;
+    if (scenario === "demo") this.plans.addOld();
     this.models = {
       state: "ready",
       done: MODEL_BYTES,
@@ -2474,7 +2984,9 @@ var World = class {
       throw new Refusal(DAMAGE.text, DAMAGE.help, 500);
     if (parts[0] === "sharing") return this.share(method, parts.slice(1), query, body);
     if (at === "GET state") return this.state();
-    const isForAll = ["state", "map", "notes", "search", "around"].includes(parts[0]);
+    const isForAll =
+      ["state", "map", "notes", "search", "around"].includes(parts[0]) ||
+      (parts[0] === "plans" && parts[1]);
     if (method === "GET" && query.get("viewer") === "agent" && !isForAll)
       throw new Refusal(`There is nothing at ${path}`, null, 404);
     if (at === "GET map") return { notes: this.live() };
@@ -2486,6 +2998,21 @@ var World = class {
     if (at === "GET messages") return this.messagePage(query);
     if (at === "GET search") return this.search(query);
     if (at === "GET around") return this.around(query);
+    if (at === "GET plans" && parts[1])
+      return {
+        ...this.plan(parts[1]),
+        mayChange: query.get("viewer") !== "agent",
+      };
+    if (at === "POST plans") return this.undoPlan(parts[1], body);
+    if (at === "GET checkpoints")
+      return parts[1] ? this.wayBack(parts[1]) : { checkpoints: this.plans.checkpoints };
+    if (at === "POST checkpoints") {
+      const now = this.wayBack(parts[1]);
+      if (body.mark !== now.mark) throw changedSince({ checkpoint: now });
+      const checkpoint = this.plans.goBack(parts[1], body.without ?? []);
+      this.tell("memory");
+      return { checkpoint };
+    }
     if (at === "POST tool") return this.tool(String(body.name), body.arguments);
     if (at === "POST settings") return this.changeSettings(body);
     if (at === "POST notes") return this.save(body);
@@ -2776,6 +3303,56 @@ var World = class {
   messages() {
     return this.sessions.flatMap((session) => session.talk);
   }
+  plan(id) {
+    const plan = this.plans.one(id);
+    if (!plan) throw new Refusal("This plan no longer exists", null, 404);
+    return plan;
+  }
+  undoPlan(id, { mark, groups }) {
+    const plan = this.plan(id);
+    if (plan.state === "undone" || mark !== plan.mark) throw changedSince({ plan });
+    this.plans.undo(id, groups);
+    this.tell("memory", "activity");
+    return {
+      ...this.plan(id),
+      mayChange: true,
+    };
+  }
+  /** What a card shows, and only that, may be taken back with its key: a plan, or a memory that was saved. */
+  card(id, method, path, query, body) {
+    if (path !== "this" && path !== "undo") {
+      if (method !== "GET") throw new Refusal(`There is nothing at ${path}`, null, 404);
+      return this.handle(
+        method,
+        path,
+        { get: (name) => (name === "viewer" ? "agent" : query.get(name)) },
+        {},
+      );
+    }
+    if (this.plans.one(id)) return path === "undo" ? this.undoPlan(id, body) : this.plan(id);
+    const note = this.findNote(id);
+    const isAsSaved = !note.replacedBy && !note.confirmed && note.changed === "0";
+    const state = note.hidden ? "undone" : isAsSaved ? "done" : "changed";
+    if (path === "this" || state === "undone")
+      return {
+        state,
+        note,
+      };
+    if (state === "changed") throw changedSince({});
+    this.mark([
+      {
+        id,
+        field: "hidden",
+        on: true,
+      },
+    ]);
+    return this.card(id, method, "this", query, body);
+  }
+  wayBack(id) {
+    const way = this.plans.wayBack(id);
+    if (!way) throw new Refusal(`There is no checkpoint ${id} any more`, null, 404);
+    return way;
+  }
   /** What the program answers an agent, with what it adds for the card. */
   tool(name, asks) {
     const did = {
@@ -2796,6 +3373,16 @@ var World = class {
       _meta: { "vixi-memory/activity": { ...did } },
     });
     const said = (note) => `[${note.id.slice(0, 8)}] in ${note.place.join(" › ")}`;
+    const changed = (plan) => {
+      did.plan = plan;
+      this.activity.unshift(did);
+      this.tell("memory", "activity");
+      return answer("Done. The user can undo it.");
+    };
+    if (name === "rearrange") {
+      const { size, ...given } = asks;
+      return changed(this.plans.make(size ? askedOf(this.live(), size) : given));
+    }
     if (name === "recall") {
       const { hits } = this.search({ get: (key) => (key === "q" ? String(asks.query) : null) });
       const best = hits.filter((hit) => hit.marks.length > 1).slice(0, 4);
@@ -2817,20 +3404,32 @@ var World = class {
       return answer(lines.length ? lines.join("\n") : "Nothing is saved about this.");
     }
     const place = asks.place ? this.settled(String(asks.place).split("/")) : void 0;
-    if (name === "remember" && asks.id) {
-      const note = this.stored(String(asks.id));
-      const was = place && this.findNote(note.id).place;
-      Object.assign(note, {
-        was,
-        title: asks.title ?? note.title,
-        place: place ?? note.place,
-        about: asks.about ?? note.about,
-        changed: this.nextVersion(),
-      });
-      did.tool = "move";
-      did.notes = [this.named(note.id)];
-      this.tell("memory");
-      return answer(`Moved: ${said(this.findNote(note.id))}.`);
+    const old = asks.id ?? asks.replaces;
+    if (old) {
+      const { text, title, about } = asks;
+      const to =
+        name === "forget"
+          ? []
+          : [
+              {
+                text,
+                title,
+                about,
+                place: place?.join("/"),
+              },
+            ];
+      if (name === "remember" && !text) did.tool = "move";
+      did.notes = [this.named(String(old))];
+      return changed(
+        this.plans.make({
+          changes: [
+            {
+              from: [String(old)],
+              to,
+            },
+          ],
+        }),
+      );
     }
     if (name === "remember") {
       const known = this.live().find(({ text }) => text === asks.text);
@@ -2848,26 +3447,7 @@ var World = class {
       did.notes = [this.named(saved.id)];
       return answer(`Saved as ${said(saved)}.`);
     }
-    const id = String(asks.id);
-    if (this.stored(id).confirmed)
-      return {
-        content: [
-          {
-            type: "text",
-            text: "The user approved this memory, so only they can forget it. Tell them that it is in Vixi Memory",
-          },
-        ],
-        isError: true,
-      };
-    did.notes = [this.named(id)];
-    this.mark([
-      {
-        id,
-        field: "hidden",
-        on: true,
-      },
-    ]);
-    return answer("Forgotten. The user can bring it back in Vixi Memory.");
+    throw new Refusal(`There is no tool ${name}`);
   }
   notePage(query) {
     const project = query.get("project") || null;
@@ -3273,7 +3853,10 @@ var World = class {
         field,
         on,
       }));
-    const hid = this.forgetRivals(right);
+    const going = marks
+      .filter((one) => one.field === "hidden" && one.on && isNote(one))
+      .map(({ id }) => id);
+    const hid = this.forgetRivals(right, going);
     for (const { id, field, on } of marks) this.markOne(id, field, on);
     this.tell("memory");
     return {
@@ -3291,14 +3874,15 @@ var World = class {
     const other = [...this.sessions, ...this.messages()].find((one) => one.id === id);
     if (other) other.hidden = on;
   }
-  /** Which of the notes that disagree are right was said. The others go, and what they had replaced. */
-  forgetRivals(right) {
+  /** Which of the notes that disagree are right was said. The others go, and with each that goes what it had replaced. */
+  forgetRivals(right, going) {
     const line = (id) => [id, ...this.memory.notes.find((note) => note.id === id).replaces];
     const stays = new Set(right.flatMap(line));
-    const rivals = right.flatMap((id) => this.findNote(id).conflictsWith);
-    const losing = new Set(
-      rivals.flatMap(line).filter((id) => !stays.has(id) && !this.stored(id).hidden),
-    );
+    const all = [
+      ...right.flatMap((id) => this.findNote(id).conflictsWith).flatMap(line),
+      ...going.flatMap((id) => line(id).slice(1)),
+    ];
+    const losing = new Set(all.filter((id) => !stays.has(id) && !this.stored(id).hidden));
     for (const id of losing) this.markOne(id, "hidden", true);
     return [...losing];
   }

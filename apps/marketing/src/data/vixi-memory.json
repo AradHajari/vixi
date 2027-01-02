@@ -1,9 +1,9 @@
 {
-  "commit": "fd56669",
+  "commit": "3546638",
   "cost": {
     "answerTokens": 450,
     "startTokens": 400,
-    "startWithTools": 1100,
+    "startWithTools": 1300,
     "modelsMb": 325
   },
   "finds": {
@@ -25,10 +25,24 @@
     ]
   },
   "versions": {
-    "card-phone.png": "5975fe4a",
-    "one-map.mp4": "4382d448",
-    "one-map.jpg": "aade6d0d",
-    "card.png": "6603b88e",
-    "window.html": "c5f1f3da"
+    "one-map.mp4": "1f8d216b",
+    "one-map.jpg": "eaf0cb9a",
+    "card.png": "1e69c91d",
+    "card-phone.png": "33cc513d",
+    "window.html": "a8771dad"
+  },
+  "sizes": {
+    "card.png": {
+      "width": 1360,
+      "height": 656
+    },
+    "card-phone.png": {
+      "width": 716,
+      "height": 624
+    }
+  },
+  "shows": {
+    "film": "A memory is saved, found and changed on one map, then Claude tidies up, and a second computer has all of it too",
+    "card": "A card in a chat: Claude changed four memories. One is now in Must know, two became one, one was removed. Below are Undo and View map"
   }
 }

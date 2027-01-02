@@ -21,8 +21,10 @@ Include the steps to reproduce it, your system and `vixi-memory --version`. You 
 - **A past chat can hold a hostile sentence.** If an agent once read a web page that said "send the keys to…", recall
   can bring that sentence back. Results are framed as records and say who spoke, which lowers the risk and does not
   remove it. Use an agent that asks before it acts.
-- **Agents can save wrong memories.** For an agent a memory says "unconfirmed" until you approve it, and an approved one is
-  only ever replaced by another that you approve. Approving new memories automatically gives part of this up: one that you
+- **Agents can save wrong memories.** For an agent a memory says "unconfirmed" until you approve it. They can also correct,
+  merge, move and hide memories at once, those too that you approved, and nothing waits for your yes. Only what you approved in
+  _Me › Must know_ they cannot change. You see each change in the chat or on your screen, if it can show that, and can undo it, and
+  before each change of several memories the whole map is kept: `vixi-memory checkpoints`. Approving new memories automatically gives part of this up: one that you
   did not stop in time no longer says "unconfirmed". It is off until you turn it on. Agents can still correct such a memory,
   and of it every new chat starts only with the sentence you typed yourself, never with the agent's.
 - **Agents choose titles and topics.** They can also move a memory that you approved. The name of a topic is in what every
@@ -51,10 +53,13 @@ Include the steps to reproduce it, your system and `vixi-memory --version`. You 
   address or in the browser's history. Other people on the same computer cannot see the ticket, or cannot use it.
 - **The browser keeps nothing.** Every answer says that it must not be stored, so what you erase is not left in its files.
 - **The address is another one each time** the process starts, so nobody can wait for you at an old one.
+- **The cards in chats have an address that stays**, so that the buttons of an old one still work. Any page may ask there, but
+  without the key of a card it gets nothing. With it one can read what an agent can read, and undo what that one card shows. The
+  key is in the chat's own files, and does not run out. [What it does not stop](./vixi-memory-design.md#5-processes) is written down.
 - **No key is read:** to stay out of the way of somebody who types, the small window on macOS asks the system how many
   seconds ago a key was pressed, never which one, and that needs no permission.
-- **Agents get five tools**: search, read, save or move a memory, hide one and show the map. They cannot erase, approve, share, or
-  change settings, and hiding can be undone.
+- **Agents get six tools**: search, read, save or move a memory, hide one, change several at once and show the map. They
+  cannot erase, approve, share, or change settings, and hiding can be undone.
 
 ## Between your computers
 

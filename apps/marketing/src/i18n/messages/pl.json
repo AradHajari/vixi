@@ -497,7 +497,7 @@
     },
     "memory": {
       "title": "Powiedz jednej AI. Wiedzą wszystkie.",
-      "lead": "Vixi Memory jest open source i wspólna dla twoich dostawców AI i urządzeń. Jest zapisana na twoich własnych komputerach.",
+      "lead": "Vixi Memory jest open source i wspólna dla twoich dostawców AI i urządzeń. Jest zapisana na twoich własnych komputerach. Twoja AI sama utrzymuje w niej porządek, a każdą zmianę możesz cofnąć.",
       "now": {
         "label": "Poniedziałek · Claude",
         "you": "Jem wegetariańsko. Zapamiętaj to.",

@@ -64,29 +64,44 @@ const [heads, , ...tools] = table.split("\n").map((line) =>
     .map((cell) => cell.trim()),
 );
 
-/**
- * The card as a phone shows it, which Vixi Memory has no picture of. Take it again when the card looks different:
- * `/host?calls=none&width=334` of web/mock, `makeCall("recall", { query: "Mara is vegetarian, allergic" })`, with 12px around it.
- */
-const CARD_PHONE = NodePath.join(MEDIA, "card-phone.png");
-const cardPhone = NodeFS.readFileSync(CARD_PHONE);
+/** What the README says is in a picture. */
+const inPicture = (path) =>
+  found(
+    readme,
+    new RegExp(`!\\[([^\\]]+)\\]\\(${RegExp.escape(path)}\\)`),
+    `What is in ${path}`,
+  )[0];
+const shows = {
+  film: inPicture("films/out/one-map.gif"),
+  card: inPicture("docs/pictures/card.png"),
+};
+
+// This page of Vixi's docs is written here, and not copied.
+const guide = NodeFS.readFileSync(NodePath.join(SITE, "../../docs/user/memory.md"), "utf8");
+const inGuide = `at most ${startTokens} tokens. With the descriptions of the tools that is about ${startWithTools.toLocaleString("en")}.`;
+if (!guide.includes(inGuide)) throw new Error(`docs/user/memory.md should say "${inGuide}"`);
 
 NodeFS.rmSync(MEDIA, { recursive: true, force: true });
 NodeFS.mkdirSync(MEDIA, { recursive: true });
-NodeFS.writeFileSync(CARD_PHONE, cardPhone);
 /** Browsers keep a file they have, so a new one needs another address. */
 const version = (file) => NodeCrypto.hash("sha256", file).slice(0, 8);
-const versions = { "card-phone.png": version(cardPhone) };
+const versions = {};
+/** Width and height of each card, which stand at the start of a PNG. */
+const sizes = {};
 for (const [name, source] of Object.entries({
   "one-map.mp4": "films/out/one-map.mp4",
   "one-map.jpg": "films/out/one-map.jpg",
   "card.png": "docs/pictures/card.png",
+  // The same card in a chat on a phone.
+  "card-phone.png": "docs/pictures/card-phone.png",
   // The window as one file, as Vixi and T3 Code show it in a frame.
   "window.html": "web/dist/embedded.html",
 })) {
   const file = NodeFS.readFileSync(from(source));
   NodeFS.writeFileSync(NodePath.join(MEDIA, name), file);
   versions[name] = version(file);
+  if (name.endsWith(".png"))
+    sizes[name] = { width: file.readUInt32BE(16), height: file.readUInt32BE(20) };
 }
 
 // The made-up program behind it runs in the browser here, and not in a server.
@@ -156,9 +171,16 @@ NodeFS.writeFileSync(
       finds: { mattering, atOnce, mustKnow },
       compare: { questions: Number(asked), heads: heads.slice(1), tools },
       versions,
+      sizes,
+      shows,
     },
     null,
     2,
   )}\n`,
+);
+NodeChildProcess.execFileSync(
+  NodePath.join(SITE, "../../node_modules/.bin/vp"),
+  ["fmt", "src/lib/vixi-memory-world.js", "src/data/vixi-memory.json"],
+  { cwd: SITE, stdio: ["ignore", "ignore", "inherit"] },
 );
 console.log(`The page shows Vixi Memory ${commit}`);

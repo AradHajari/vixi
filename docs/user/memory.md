@@ -26,7 +26,7 @@ Then tell one agent "I'm vegetarian. Remember that.", and ask another one "What 
 
 ## What your AI gets
 
-What you connect can find a memory, save one and put it at its place on the map, and hide one you want gone. Each chat begins with the outline of your map and the memories that matter most there, in at most 400 tokens. With the descriptions of the tools that is about 1,100. When Claude or Codex uses or saves a memory in Vixi, the chat shows that branch of the map. Ask "Show me my memory" for the whole map. With other agents, it opens in the browser of the computer that runs them.
+What you connect can find a memory, and adds, edits, moves and tidies what it knows by itself, each memory where it fits. Each chat begins with the outline of your map and the memories that matter most there, in at most 400 tokens. With the descriptions of the tools that is about 1,300. When Claude or Codex uses or changes a memory in Vixi, the chat shows that branch of the map. Ask "Show me my memory" for the whole map. With other agents, it opens in the browser of the computer that runs them.
 
 It finds what matters, also if you don't name it: ask "What should I cook tonight?", and your AI learns that you are vegetarian. What no AI may ever miss, such as an allergy, belongs in **Me › Must know**. What you approved there, or said in your own words, comes with every answer, up to 12 memories.
 
@@ -34,7 +34,7 @@ If nothing is saved about a question, your AI can still search your past chats. 
 
 ## Good to know
 
-- What an AI saved has a hollow dot until you say yes. It cannot hide or replace what you approved.
+- Every change that an AI makes has two buttons: **Undo** takes it back, and **View map** shows the map before and after. No AI can change what you approved in **Must know**.
 - The memory stays on the computer that runs the agents, not in your Vixi account. With several computers connected, pick one at the top of the window. Vixi Memory can also [share one map between them](./vixi-memory.md#two-computers), end-to-end encrypted.
 - When an AI app looks something up, it gets 16 memories or more, and most of them may not matter for it. What is in **Must know** comes too. All of it goes to its provider, like the rest of your chat.
 - Anyone who may change a computer's settings in Vixi can also read, change and erase its memory. Guests cannot.

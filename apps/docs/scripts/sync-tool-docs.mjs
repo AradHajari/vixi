@@ -166,4 +166,9 @@ for (const tool of TOOLS.filter(({ repo }) => asked.size === 0 || asked.has(repo
     );
     console.log(`${tool.repo}/${file} -> docs/user/${slug}.md`);
   }
+  NodeChildProcess.execFileSync(
+    NodePath.resolve(import.meta.dirname, "../../../node_modules/.bin/vp"),
+    ["fmt", ...Object.values(tool.pages).map(([slug]) => `${slug}.md`)],
+    { cwd: OUT, stdio: ["ignore", "ignore", "inherit"] },
+  );
 }

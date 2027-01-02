@@ -497,7 +497,7 @@
     },
     "memory": {
       "title": "Dites-le à une IA. Toutes le savent.",
-      "lead": "Vixi Memory est open source et partagée entre vos fournisseurs d’IA et vos appareils. Elle reste sur vos propres ordinateurs.",
+      "lead": "Vixi Memory est open source et partagée entre vos fournisseurs d’IA et vos appareils. Elle reste sur vos propres ordinateurs. Votre IA la tient en ordre d’elle-même, et vous pouvez annuler chaque modification.",
       "now": {
         "label": "Lundi · Claude",
         "you": "Je mange végétarien. Retiens-le.",
