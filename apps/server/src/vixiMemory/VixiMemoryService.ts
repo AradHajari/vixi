@@ -93,6 +93,9 @@ const canShow = (version: string, card: string) =>
 
 const PAGE: VixiMemoryRequest = { method: "GET", path: "/embedded.html" };
 
+/** A client may be older than this server, and then knows only the former address of the API. */
+const forEveryClient = (page: string) => page.replaceAll("ui://vixi-memory", "ui://nightbook");
+
 /** The path as Vixi Memory will read it, or null when it is not one the window may ask for. */
 function openPath(path: string): string | null {
   const url = URL.parse(path, "http://vixi-memory");
@@ -308,7 +311,7 @@ const make = Effect.gen(function* () {
       return {
         installed: true,
         version,
-        html,
+        html: forEveryClient(html),
         isNightbook: isNightbook(version),
         hasOldNotes: notes.length > 0,
       };
@@ -351,7 +354,8 @@ const make = Effect.gen(function* () {
       // A chat keeps the page of its day, which asks for what this version may no longer have. This
       // version's page is its own, whoever says to be Vixi Memory here.
       if (!canShow(version, card)) return "other";
-      return { version, html: card.includes(CARD) ? page.replace("<html", CARD) : page };
+      const html = forEveryClient(page);
+      return { version, html: card.includes(CARD) ? html.replace("<html", CARD) : html };
     }),
     bringOldNotes: Effect.fn("VixiMemoryService.bringOldNotes")(function* () {
       const found = yield* reach();

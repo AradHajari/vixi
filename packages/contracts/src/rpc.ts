@@ -709,10 +709,11 @@ export const WS_METHODS = {
   serverSignalProcess: "server.signalProcess",
   serverReportClientActivity: "server.reportClientActivity",
   serverGetUsageSummary: "server.getUsageSummary",
-  vixiMemoryPage: "vixiMemory.page",
-  vixiMemoryRequest: "vixiMemory.request",
-  vixiMemoryCard: "vixiMemory.card",
-  vixiMemoryBringOldNotes: "vixiMemory.bringOldNotes",
+  // Vixi Memory was called Nightbook, and a client may be older or newer than its server.
+  vixiMemoryPage: "nightbook.page",
+  vixiMemoryRequest: "nightbook.request",
+  vixiMemoryCard: "nightbook.card",
+  vixiMemoryBringOldNotes: "nightbook.bringOldNotes",
   serverRefreshUsageRates: "server.refreshUsageRates",
 
   workflowsSubscribe: "workflows.subscribe",

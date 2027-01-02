@@ -15,7 +15,7 @@ export function useVixiMemoryEnvironments() {
     .filter(
       ({ connection, environmentId, serverConfig }) =>
         connection.phase === "connected" &&
-        serverConfig?.environment.capabilities.vixiMemory === true &&
+        serverConfig?.environment.capabilities.nightbook === true &&
         allowed.has(environmentId),
     )
     .toSorted(

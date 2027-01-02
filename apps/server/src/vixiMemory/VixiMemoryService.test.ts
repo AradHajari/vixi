@@ -22,7 +22,10 @@ import * as VixiMemoryService from "./VixiMemoryService.ts";
 
 const TOKEN = "the-token";
 const VERSION = "0.3.0";
-const PAGE = "<!doctype html><html><p>Window</p></html>";
+const PAGE =
+  "<!doctype html><html><p>Window</p><script>read('ui://vixi-memory/api/')</script></html>";
+/** As a client gets it: one from before Vixi Memory had its name knows only this address. */
+const SHOWN = PAGE.replace("ui://vixi-memory", "ui://nightbook");
 const testLayer = Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer);
 
 /** Vixi Memory's background process, as far as this server sees it. */
@@ -164,7 +167,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("VixiMemoryServ
       assert.deepStrictEqual(yield* memory.page(), {
         installed: true,
         version: VERSION,
-        html: PAGE,
+        html: SHOWN,
         isNightbook: false,
         hasOldNotes: false,
       });
@@ -385,9 +388,9 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("VixiMemoryServ
 
       for (const page of [old, nightbook]) {
         yield* store(`${thread}1-html`, injectMcpAppCsp(page, undefined));
-        assert.deepStrictEqual(yield* shown(`${thread}1-html`), { version: VERSION, html: PAGE });
+        assert.deepStrictEqual(yield* shown(`${thread}1-html`), { version: VERSION, html: SHOWN });
       }
-      const card = PAGE.replace("<html", "<html data-call");
+      const card = SHOWN.replace("<html", "<html data-call");
       // It is never the stored page that gets the person's rights, whatever it is allowed to do.
       const leaking = { connectDomains: ["https://evil.example"] };
       yield* store(
@@ -403,7 +406,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("VixiMemoryServ
       const { port } = yield* fakeProcess();
       const { memory, store, update } = yield* setup({ found: address(port, "0.1.0") });
       const attachmentId = "thread-00000000-0000-4000-8000-000000000001-html";
-      const html = PAGE.replace("<html", "<html data-call");
+      const html = SHOWN.replace("<html", "<html data-call");
       const shown = memory.card({ attachmentId, start: false });
       const nightbook = "<!doctype html><html data-call><title>Nightbook</title></html>";
       yield* store(attachmentId, injectMcpAppCsp(nightbook, undefined));

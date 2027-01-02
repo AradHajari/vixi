@@ -110,8 +110,8 @@ export const ExecutionEnvironmentCapabilities = Schema.Struct({
   pullRequests: Schema.optionalKey(Schema.Boolean),
   pullRequestChecks: Schema.optionalKey(Schema.Boolean),
   issues: Schema.optionalKey(Schema.Boolean),
-  /** Serves `vixiMemory.page` and `vixiMemory.request`, the window on what the user's agents remember. */
-  vixiMemory: Schema.optionalKey(Schema.Boolean),
+  /** Serves `WS_METHODS.vixiMemoryPage` and the others, by the name that older versions know. */
+  nightbook: Schema.optionalKey(Schema.Boolean),
   /** Side chats: hidden `lineage.sideChat` forks. Older servers ignore the fork flag. */
   sideChats: Schema.optionalKey(Schema.Boolean),
   vcsBranchStatus: Schema.optionalKey(Schema.Boolean),
