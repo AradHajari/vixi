@@ -86,7 +86,8 @@ export function useVixiMemoryCard(
   const asking = useRef<{ readonly id: string; readonly answer: ReturnType<typeof check> }>(null);
   const askWhose = (start: boolean) => {
     if (!start && asking.current?.id === attachmentId) return asking.current.answer;
-    const answer = check({ environmentId, input: { attachmentId, start } });
+    const input = { attachmentId, start, knowsVixiMemory: true };
+    const answer = check({ environmentId, input });
     asking.current = { id: attachmentId, answer };
     void answer.then(() => {
       asking.current = null;

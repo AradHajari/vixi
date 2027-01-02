@@ -29,7 +29,7 @@ const SHOWN = PAGE.replace("ui://vixi-memory", "ui://nightbook");
 const testLayer = Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer);
 
 /** Vixi Memory's background process, as far as this server sees it. */
-const fakeProcess = (key = TOKEN, onHello = () => {}) =>
+const fakeProcess = (key = TOKEN, onHello = () => {}, page = PAGE) =>
   Effect.acquireRelease(
     Effect.promise(async () => {
       const asked: Array<string> = [];
@@ -51,7 +51,7 @@ const fakeProcess = (key = TOKEN, onHello = () => {}) =>
         };
         if (request.headers.authorization !== `Bearer ${TOKEN}`)
           json(401, { error: "Who are you?" });
-        else if (request.url === "/embedded.html") response.end(PAGE);
+        else if (request.url === "/embedded.html") response.end(page);
         else if (request.url === "/api/erase")
           json(400, { error: "No such folder", help: "Name it", needs: "folder" });
         else if (request.url === "/api/notes/gone")
@@ -377,7 +377,8 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("VixiMemoryServ
 
       assert.strictEqual(yield* memory.card({ attachmentId: ids.own, start: false }), "stopped");
       assert.strictEqual(yield* runs, "");
-      const owner = (attachmentId: string) => memory.card({ attachmentId, start: true });
+      const owner = (attachmentId: string) =>
+        memory.card({ attachmentId, start: true, knowsVixiMemory: true });
       assert.deepStrictEqual(yield* owner(ids.own), { version: id(), html: null });
       assert.strictEqual(yield* owner(ids.changed), "other");
       assert.strictEqual(yield* owner(ids.leaking), "other");
@@ -515,6 +516,44 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("VixiMemoryServ
       yield* silence(`${home}/.local/bin/vixi-memory`);
       const save = { method: "POST", path: "/api/notes" } as const;
       assert.include(yield* ask(save, true, version), { running: true });
+    }).pipe(Effect.provide(testLayer)),
+  );
+
+  it.live("gives each client a card that asks only for what this client passes on", () =>
+    Effect.gen(function* () {
+      const nightbook =
+        "<!doctype html><html><title>Nightbook</title><script>read('ui://nightbook/api/')</script></html>";
+      const forOld = nightbook.replace("Nightbook", "Vixi Memory");
+      const now = forOld.replace("ui://nightbook", "ui://vixi-memory");
+      const attachmentId = "thread-00000000-0000-4000-8000-000000000001-html";
+      for (const [runs, stored, client, shown] of [
+        ["0.2.1", nightbook, "old", nightbook],
+        ["0.2.1", nightbook, "new", nightbook],
+        // Nightbook cannot read what came after it, so that stays with its agent.
+        ["0.2.1", now, "old", "other"],
+        ["0.2.1", now, "new", "other"],
+        [VERSION, nightbook, "old", forOld],
+        [VERSION, nightbook, "new", now],
+        [VERSION, now, "old", forOld],
+        [VERSION, now, "new", now],
+      ] as const) {
+        const { port } = yield* fakeProcess(TOKEN, undefined, runs === VERSION ? now : nightbook);
+        const { memory, store } = yield* setup({ found: address(port, runs) });
+        for (const tag of ["<html", "<html data-call"]) {
+          yield* store(attachmentId, injectMcpAppCsp(stored.replace("<html", tag), undefined));
+          const card = yield* memory.card({
+            attachmentId,
+            start: false,
+            ...(client === "new" ? { knowsVixiMemory: true } : {}),
+          });
+          assert.strictEqual(
+            typeof card === "string" ? card : card.html,
+            // What the chat has already is not sent again.
+            shown === stored ? null : shown.replace("<html", tag),
+            `${runs} runs, a ${client} client shows ${tag} of ${stored}`,
+          );
+        }
+      }
     }).pipe(Effect.provide(testLayer)),
   );
 

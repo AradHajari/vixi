@@ -99,7 +99,7 @@ const canShow = (version: string, card: string) =>
 
 const PAGE: VixiMemoryRequest = { method: "GET", path: "/embedded.html" };
 
-/** A client may be older than this server, and then knows only the former address of the API. */
+/** A client from before Vixi Memory had its name passes on only what a page asks of Nightbook. */
 const forEveryClient = (page: string) => page.replaceAll("ui://vixi-memory", "ui://nightbook");
 
 /** The path as Vixi Memory will read it, or null when it is not one the window may ask for. */
@@ -361,7 +361,11 @@ const make = Effect.gen(function* () {
       const answer = yield* decodeAnswer(text).pipe(Effect.mapError(noAnswerFrom(found)));
       return { installed: true, running: true, answer };
     }),
-    card: Effect.fn("VixiMemoryService.card")(function* ({ attachmentId, start: mayStart }) {
+    card: Effect.fn("VixiMemoryService.card")(function* ({
+      attachmentId,
+      start: mayStart,
+      knowsVixiMemory = false,
+    }) {
       const found = yield* mayStart ? reach() : Effect.orElseSucceed(running(), () => null);
       if (found === null) return mayStart ? "other" : "stopped";
       const page = yield* send(found, PAGE);
@@ -370,13 +374,12 @@ const make = Effect.gen(function* () {
       const card = yield* fileSystem.readFileString(file).pipe(Effect.orElseSucceed(() => ""));
       // Vixi Memory marks its page as a card, and a stored card has our policy in it. A server that
       // asked for a wider policy does not match, as it could send away what the page reads.
-      if (card.replace(CARD, "<html") === injectMcpAppCsp(page, undefined)) {
-        return { version: found.id, html: null };
-      }
+      const isOwn = card.replace(CARD, "<html") === injectMcpAppCsp(page, undefined);
+      const html = knowsVixiMemory ? page : forEveryClient(page);
+      if (isOwn && html === page) return { version: found.id, html: null };
       // A chat keeps the page of its day, which asks for what this version may no longer have. This
       // version's page is its own, whoever says to be Vixi Memory here.
-      if (!canShow(found.version, card)) return "other";
-      const html = forEveryClient(page);
+      if (!isOwn && !canShow(found.version, card)) return "other";
       return { version: found.id, html: card.includes(CARD) ? html.replace("<html", CARD) : html };
     }),
     bringOldNotes: Effect.fn("VixiMemoryService.bringOldNotes")(function* ({ version }) {

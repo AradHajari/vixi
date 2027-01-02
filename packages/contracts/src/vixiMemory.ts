@@ -26,7 +26,12 @@ export const VixiMemoryRequestInput = Schema.Struct({
 });
 export type VixiMemoryRequestInput = typeof VixiMemoryRequestInput.Type;
 
-export const VixiMemoryCardInput = Schema.Struct({ attachmentId: Schema.String, start });
+export const VixiMemoryCardInput = Schema.Struct({
+  attachmentId: Schema.String,
+  start,
+  /** The client passes on what a page asks of `ui://vixi-memory`, and not only of its old name. */
+  knowsVixiMemory: Schema.optionalKey(Schema.Boolean),
+});
 export type VixiMemoryCardInput = typeof VixiMemoryCardInput.Type;
 
 /** An older client does not say which page offers it. */
@@ -42,7 +47,7 @@ export const VixiMemoryCardOwner = Schema.Union([
   Schema.Struct({
     /** The one that runs now. */
     version,
-    /** Its page, to show instead of one from another version. Null when the card has it already. */
+    /** Its page, to show instead of the stored one. Null when that one can be shown as it is. */
     html: Schema.NullOr(Schema.String),
   }),
 ]);
