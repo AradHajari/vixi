@@ -503,6 +503,8 @@ ask(undefined, "ui/notifications/initialized", {});
       commands.version = null;
       await look();
       await expect.element(start).toBeVisible();
+      // The window says it itself.
+      expect(page.getByText("Vixi Memory is stopped.").elements()).toEqual([]);
       await userEvent.click(start);
       await expect.element(start).not.toBeInTheDocument();
       commands.version = null;

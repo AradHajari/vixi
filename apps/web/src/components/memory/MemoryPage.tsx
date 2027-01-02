@@ -139,12 +139,13 @@ function MemoryMap({
           <Bar
             action={
               // Asking for the page starts Vixi Memory, so once it was stopped only the person asks.
+              // That it is stopped, and since when, the window says itself.
               <Button size="sm" disabled={page.isPending} onClick={page.refresh}>
                 <T>Start</T>
               </Button>
             }
           >
-            {page.error ?? <T>Vixi Memory is stopped.</T>} {help}
+            {page.error} {help}
           </Bar>
         ) : null}
         <VixiMemoryWindow
