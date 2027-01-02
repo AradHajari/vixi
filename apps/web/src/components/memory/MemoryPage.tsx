@@ -119,7 +119,7 @@ function MemoryMap({
         {current?.isNightbook ? (
           <UpdateNightbook environmentId={environmentId} computer={computer} command={install} />
         ) : null}
-        {current?.hasOldNotes ? (
+        {current?.hasOldNotes && !isOutdated ? (
           <OldNotes environmentId={environmentId} version={current.version} />
         ) : null}
         {isOutdated ? (

@@ -475,7 +475,7 @@ ask(undefined, "ui/notifications/initialized", {});
             installed: true,
             version: installed,
             html: html + installed,
-            hasOldNotes: false,
+            hasOldNotes: installed === "0.3.0",
           };
         }),
       );
@@ -523,6 +523,8 @@ ask(undefined, "ui/notifications/initialized", {});
         const load = page.getByRole("button", { name: "Load the new window" });
         await expect.element(load).toBeVisible();
         expect(frame()).toBe(opened);
+        // They would go to another memory than the one shown here.
+        expect(page.getByRole("button", { name: "Bring them over" }).elements()).toEqual([]);
         await vi.waitFor(() => {
           tell("draft");
           expect(commands.memory.at(-1)).toMatchObject({ path: "/api/search?q=half" });
@@ -530,6 +532,7 @@ ask(undefined, "ui/notifications/initialized", {});
         await userEvent.click(load);
       }
       await vi.waitFor(() => expect(frame().srcdoc).toContain("0.3.0"));
+      await expect.element(page.getByRole("button", { name: "Bring them over" })).toBeVisible();
     },
   );
 
