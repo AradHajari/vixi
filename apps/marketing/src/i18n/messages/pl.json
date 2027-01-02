@@ -348,7 +348,7 @@
         },
         "memory": {
           "told": "Claude wie od ciebie",
-          "fact": "Nie jem mięsa.",
+          "fact": "Jem wegetariańsko.",
           "f1": "Codex o tym wie",
           "f2": "Gemini o tym wie"
         },
@@ -500,7 +500,7 @@
       "lead": "Vixi Memory jest open source i wspólna dla twoich dostawców AI i urządzeń. Jest zapisana na twoich własnych komputerach.",
       "now": {
         "label": "Poniedziałek · Claude",
-        "you": "Nie jem mięsa. Zapamiętaj to.",
+        "you": "Jem wegetariańsko. Zapamiętaj to.",
         "agent": "Jasne. Zapamiętam to.",
         "saved": "Zapisano w pamięci"
       },
@@ -512,7 +512,7 @@
       },
       "panel": {
         "title": "Co twoja AI wie o tobie",
-        "items": ["Nie je mięsa", "Lubi krótkie e-maile", "Tylko pnpm, nigdy npm"],
+        "items": ["Je wegetariańsko", "Lubi krótkie e-maile", "Tylko pnpm, nigdy npm"],
         "edit": "Edytuj",
         "delete": "Usuń",
         "note": "Zobacz, edytuj lub usuń cokolwiek, kiedy chcesz."

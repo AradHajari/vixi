@@ -1194,7 +1194,7 @@ const PLAIN = [
     1,
   ],
   [
-    "Me/Health",
+    "Me/Must know",
     "Allergic to nuts",
     "Mara is allergic to nuts; recipes need another idea.",
     "Cooking",
@@ -2690,6 +2690,7 @@ var World = class {
         replacedBy,
         hidden,
         conflictsWith,
+        heard: !note.confirmed && note.place?.[1] === "Must know" ? note.quote : null,
         accepted: note.accepted && !note.confirmed && !conflictsWith.length,
       };
     });
@@ -3068,7 +3069,7 @@ var World = class {
       place: body.place ? this.settled(body.place) : (old?.place ?? null),
       about: body.about ?? old?.about ?? [],
       project: body.project ?? null,
-      quote: old?.quote ?? null,
+      quote: body.quote ? String(body.quote) : (old?.quote ?? null),
       source: old?.source ?? null,
       agent: body.agent ? String(body.agent) : null,
       computer: this.computer.id,

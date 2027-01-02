@@ -40,7 +40,10 @@ const [mustKnow] = numbers(
   /comes with every answer, up to (\d+) memories/,
   "How many memories come with every answer",
 );
-const [startTokens] = numbers(/in at most (\d+) tokens/, "What the start of a chat costs");
+const [startTokens, startWithTools] = numbers(
+  /in at most (\d+) tokens\. With the descriptions of the tools that is about ([\d,]+)\./,
+  "What the start of a chat costs",
+);
 const [modelsMb] = numbers(/two small models \((\d+) MB\)/, "The size of the models");
 found(
   prose,
@@ -149,7 +152,7 @@ NodeFS.writeFileSync(
   `${JSON.stringify(
     {
       commit,
-      cost: { answerTokens, startTokens, modelsMb },
+      cost: { answerTokens, startTokens, startWithTools, modelsMb },
       finds: { mattering, atOnce, mustKnow },
       compare: { questions: Number(asked), heads: heads.slice(1), tools },
       versions,

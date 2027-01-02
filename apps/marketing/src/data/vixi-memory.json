@@ -1,8 +1,9 @@
 {
-  "commit": "048b6e8",
+  "commit": "fd56669",
   "cost": {
     "answerTokens": 450,
     "startTokens": 400,
+    "startWithTools": 1100,
     "modelsMb": 325
   },
   "finds": {
@@ -24,10 +25,10 @@
     ]
   },
   "versions": {
-    "card-phone.png": "84548f82",
+    "card-phone.png": "5975fe4a",
     "one-map.mp4": "4382d448",
     "one-map.jpg": "aade6d0d",
-    "card.png": "6826926c",
-    "window.html": "b7f22a6b"
+    "card.png": "6603b88e",
+    "window.html": "c5f1f3da"
   }
 }

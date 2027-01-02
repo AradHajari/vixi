@@ -86,15 +86,15 @@
 .vm-side:first-child > p {
   inset-inline-end: var(--gap);
 }
-.vm-side:last-child > p {
+.vm-side:last-of-type > p {
   inset-inline-end: 0;
 }
 @media (min-width: 360px) {
-  .vm-side:last-child {
+  .vm-side:last-of-type {
     /* As wide as the words above it */
     min-width: 86px;
   }
-  .vm-side:last-child > p {
+  .vm-side:last-of-type > p {
     inset-inline: var(--gap) auto;
   }
 }
@@ -108,7 +108,7 @@
 .vm-side:first-child li {
   padding-inline-end: var(--gap);
 }
-.vm-side:last-child li {
+.vm-side:last-of-type li {
   height: calc(var(--row) * 5 / 3);
   padding-inline-start: var(--gap);
 }
@@ -133,6 +133,16 @@
     font-size: 12px;
   }
 }
+.vm-where {
+  grid-column: 1 / -1;
+  margin-top: 20px;
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: balance;
+  white-space: normal;
+  color: var(--muted);
+}
 /* The dot where a branch begins or ends, as on the map */
 .vm-side li::after {
   content: "";
@@ -146,7 +156,7 @@
 .vm-side:first-child li::after {
   inset-inline-end: 0;
 }
-.vm-side:last-child li::after {
+.vm-side:last-of-type li::after {
   inset-inline-start: 0;
 }
 .vm-shared :is(li, path):nth-child(1) {
@@ -164,7 +174,7 @@
 .vm-shared :is(li, path):nth-child(5) {
   --dot: #ff8fb8;
 }
-.vm-shared .vm-side:last-child li,
+.vm-shared .vm-side:last-of-type li,
 .vm-one + .vm-branches path {
   --dot: var(--iris);
 }

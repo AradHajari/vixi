@@ -94,7 +94,7 @@
           "allow": "Order",
           "done": "Groceries ordered"
         },
-        "follow": "Saved what’s new for your other agents"
+        "follow": "Saved what’s new for your other AI apps"
       },
       "pullRequests": {
         "label": "Pull requests",

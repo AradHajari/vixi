@@ -394,7 +394,7 @@
         },
         "memory": {
           "name": "Gemeinsames Gedächtnis",
-          "line": "Ein Gedächtnis für alle deine KI-Anbieter und Geräte."
+          "line": "Ein Gedächtnis, geteilt über alle deine KI-Anbieter und Geräte."
         },
         "chrome": {
           "name": "Dein Chrome",
@@ -497,7 +497,7 @@
     },
     "memory": {
       "title": "Einmal gesagt. Jede KI weiß es.",
-      "lead": "Vixi Memory ist Open Source und gilt für alle deine KI-Anbieter und Geräte. Es liegt auf deinen eigenen Computern.",
+      "lead": "Vixi Memory ist Open Source und wird über alle deine KI-Anbieter und Geräte geteilt. Es liegt auf deinen eigenen Computern.",
       "now": {
         "label": "Montag · Claude",
         "you": "Ich esse vegetarisch. Merk dir das.",

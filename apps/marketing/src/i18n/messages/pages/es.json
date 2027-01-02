@@ -44,7 +44,7 @@
       "lead": "Tres herramientas de código abierto de Vixi. Las puede usar cualquier agente compatible con MCP.",
       "memory": {
         "name": "Vixi Memory",
-        "line": "Una memoria común para tus proveedores de IA y tus dispositivos."
+        "line": "Una memoria compartida entre tus proveedores de IA y tus dispositivos."
       },
       "chrome": {
         "name": "Vixi for Chrome",
@@ -196,7 +196,7 @@
       ],
       "terminal": ["Tu propia shell, junto al chat", "Integrado"],
       "memory": [
-        "Una memoria común para tus proveedores de IA y tus dispositivos",
+        "Una memoria compartida entre tus proveedores de IA y tus dispositivos",
         "Se configura con un comando"
       ],
       "mcp": [

@@ -14,6 +14,8 @@ export default defineConfig({
   site: "https://tavix.dev",
   // Vercel 308s `/path/` to `/path` (see vercel.ts), so every internal link and canonical uses one form.
   trailingSlash: "never",
+  // Until 0.2 Vixi Memory was called Nightbook. vercel.ts has it too.
+  redirects: { "/nightbook": "/memory" },
   // English stays unprefixed at `/`; see src/i18n/locales.ts for each locale's URL segment.
   i18n: {
     defaultLocale: "en",

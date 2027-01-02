@@ -79,7 +79,7 @@
         ],
         "result": {
           "rows": [
-            ["Sans viande", "Dit à Claude en mai"],
+            ["Mange végétarien", "Dit à Claude en mai"],
             ["Pas de noix pour Maya", "Dit à Codex la semaine dernière"]
           ],
           "remembered": "Retenu"
@@ -94,7 +94,7 @@
           "allow": "Commander",
           "done": "Courses commandées"
         },
-        "follow": "Nouveautés gardées pour vos autres agents"
+        "follow": "Mémorisé pour vos autres apps d’IA"
       },
       "pullRequests": {
         "label": "Pull requests",
@@ -301,7 +301,7 @@
       "tab": "Mémoire",
       "learnMore": "En savoir plus sur Vixi Memory",
       "title": "Mémoire",
-      "prompt": "Qu’est-ce que je cuisine ce soir ? Maya vient. Elle ne mange pas de noix.",
+      "prompt": "Qu’est-ce que je cuisine ce soir ? Maya vient. Elle ne peut pas manger de noix.",
       "status": {
         "recall": "Consultation de la mémoire…",
         "work": "Codex travaille…",
@@ -330,7 +330,7 @@
         ["Cuisine", "Végétarienne"],
         ["En semaine", "45 minutes maximum"],
         ["À la maison", "Cuisine pour deux"],
-        ["Maya", "Ne mange pas de noix"]
+        ["Maya", "Ne peut pas manger de noix"]
       ],
       "file": {
         "title": "Risotto aux champignons",

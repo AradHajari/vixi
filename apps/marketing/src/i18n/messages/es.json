@@ -348,7 +348,7 @@
         },
         "memory": {
           "told": "Se lo dijiste a Claude",
-          "fact": "No como carne.",
+          "fact": "Sigo una dieta vegetariana.",
           "f1": "Codex lo sabía",
           "f2": "Gemini lo sabía"
         },
@@ -394,7 +394,7 @@
         },
         "memory": {
           "name": "Memoria compartida",
-          "line": "Una memoria común para tus proveedores de IA y tus dispositivos."
+          "line": "Una memoria compartida entre tus proveedores de IA y tus dispositivos."
         },
         "chrome": {
           "name": "Tu Chrome",
@@ -497,10 +497,10 @@
     },
     "memory": {
       "title": "Díselo a una IA. Lo sabrán todas.",
-      "lead": "Vixi Memory es de código abierto y la comparten tus proveedores de IA y tus dispositivos. Se guarda en tus propios ordenadores.",
+      "lead": "Vixi Memory es de código abierto y se comparte entre tus proveedores de IA y tus dispositivos. Se guarda en tus propios ordenadores.",
       "now": {
         "label": "Lunes · Claude",
-        "you": "No como carne. Recuérdalo.",
+        "you": "Sigo una dieta vegetariana. Recuérdalo.",
         "agent": "Entendido. Lo recordaré.",
         "saved": "Guardado en la memoria"
       },
@@ -512,7 +512,7 @@
       },
       "panel": {
         "title": "Lo que tu IA sabe de ti",
-        "items": ["No come carne", "Prefiere correos cortos", "Usa pnpm, nunca npm"],
+        "items": ["Dieta vegetariana", "Prefiere correos cortos", "Usa pnpm, nunca npm"],
         "edit": "Editar",
         "delete": "Borrar",
         "note": "Mira, edita o borra lo que quieras, cuando quieras."

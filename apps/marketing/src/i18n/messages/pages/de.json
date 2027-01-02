@@ -44,7 +44,7 @@
       "lead": "Drei Open-Source-Werkzeuge von Vixi. Jeder Agent, der MCP spricht, kann sie nutzen.",
       "memory": {
         "name": "Vixi Memory",
-        "line": "Ein Gedächtnis für alle deine KI-Anbieter und Geräte."
+        "line": "Ein Gedächtnis, geteilt über alle deine KI-Anbieter und Geräte."
       },
       "chrome": {
         "name": "Vixi for Chrome",
@@ -196,7 +196,7 @@
       ],
       "terminal": ["Deine eigene Shell, neben dem Chat", "Integriert"],
       "memory": [
-        "Ein Gedächtnis für alle deine KI-Anbieter und Geräte",
+        "Ein Gedächtnis, geteilt über alle deine KI-Anbieter und Geräte",
         "Mit einem Befehl eingerichtet"
       ],
       "mcp": [

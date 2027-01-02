@@ -151,10 +151,21 @@ export function HairlineList({ rows }: { rows: ReadonlyArray<readonly [string, R
   );
 }
 
-export function CodeBlock({ code, wraps = false }: { code: string; wraps?: boolean }) {
+export function CodeBlock({
+  code,
+  label,
+  wraps = false,
+}: {
+  code: string;
+  label?: string;
+  wraps?: boolean;
+}) {
   const t = useT("common");
   return (
     <div className="relative mt-4 overflow-hidden rounded-[20px] bg-[#0B0B10] text-[#E6E6EB] ring-1 ring-white/10">
+      {label && (
+        <p className="absolute start-5 top-2.5 text-[14px] leading-9 text-[#A1A1AA]">{label}</p>
+      )}
       <button
         type="button"
         data-copy={code}
@@ -167,7 +178,8 @@ export function CodeBlock({ code, wraps = false }: { code: string; wraps?: boole
       </button>
       <pre
         tabIndex={0}
-        className="overflow-x-auto p-5 pt-14 font-mono text-[13.5px] leading-[1.75] sm:pe-24 sm:pt-5"
+        aria-label={label}
+        className={`overflow-x-auto p-5 pt-14 font-mono text-[13.5px] leading-[1.75] ${label ? "" : "sm:pe-24 sm:pt-5"}`}
       >
         <code>
           {wraps
@@ -187,8 +199,8 @@ export function CodeBlock({ code, wraps = false }: { code: string; wraps?: boole
 export interface InstallStep {
   id: string;
   text: ReactNode;
-  /** Several are ways to do the same, each with its own copy button. */
-  code?: string | readonly string[];
+  /** Several are ways to do the same, each with its name above it. */
+  code?: string | Readonly<Record<string, string>>;
   /** The page shows all of the code, and an address goes on in the next line after a slash. */
   wraps?: boolean;
 }
@@ -206,9 +218,13 @@ export function InstallSteps({ steps }: { steps: readonly InstallStep[] }) {
           </span>
           <div className="feature-note min-w-0 pt-1">
             <p className="text-[17px] leading-relaxed text-ink">{step.text}</p>
-            {[step.code ?? []].flat().map((code) => (
-              <CodeBlock key={code} code={code} wraps={step.wraps} />
-            ))}
+            {typeof step.code === "string" ? (
+              <CodeBlock code={step.code} wraps={step.wraps} />
+            ) : (
+              Object.entries(step.code ?? {}).map(([label, code]) => (
+                <CodeBlock key={label} label={label} code={code} wraps={step.wraps} />
+              ))
+            )}
           </div>
         </li>
       ))}

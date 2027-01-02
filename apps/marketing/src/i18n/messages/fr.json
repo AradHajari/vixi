@@ -348,7 +348,7 @@
         },
         "memory": {
           "told": "Vous avez dit à Claude",
-          "fact": "Je ne mange pas de viande.",
+          "fact": "Je mange végétarien.",
           "f1": "Codex le savait",
           "f2": "Gemini le savait"
         },
@@ -500,7 +500,7 @@
       "lead": "Vixi Memory est open source et partagée entre vos fournisseurs d’IA et vos appareils. Elle reste sur vos propres ordinateurs.",
       "now": {
         "label": "Lundi · Claude",
-        "you": "Je ne mange pas de viande. Retiens-le.",
+        "you": "Je mange végétarien. Retiens-le.",
         "agent": "Compris. Je m’en souviendrai.",
         "saved": "Enregistré dans la mémoire"
       },
@@ -512,7 +512,7 @@
       },
       "panel": {
         "title": "Ce que votre IA sait de vous",
-        "items": ["Ne mange pas de viande", "Aime les e-mails courts", "Utilise pnpm, jamais npm"],
+        "items": ["Mange végétarien", "Aime les e-mails courts", "Utilise pnpm, jamais npm"],
         "edit": "Modifier",
         "delete": "Supprimer",
         "note": "Voyez, modifiez ou supprimez tout, à tout moment."

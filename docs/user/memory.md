@@ -26,7 +26,7 @@ Then tell one agent "I'm vegetarian. Remember that.", and ask another one "What 
 
 ## What your AI gets
 
-What you connect can find a memory, save one and put it at its place on the map, and hide one you want gone. Each chat begins with the outline of your map and the memories that matter most there, in at most 400 tokens. When Claude or Codex uses or saves a memory in Vixi, the chat shows that branch of the map. Ask "Show me my memory" for the whole map. With other agents, it opens in the browser of the computer that runs them.
+What you connect can find a memory, save one and put it at its place on the map, and hide one you want gone. Each chat begins with the outline of your map and the memories that matter most there, in at most 400 tokens. With the descriptions of the tools that is about 1,100. When Claude or Codex uses or saves a memory in Vixi, the chat shows that branch of the map. Ask "Show me my memory" for the whole map. With other agents, it opens in the browser of the computer that runs them.
 
 It finds what matters, also if you don't name it: ask "What should I cook tonight?", and your AI learns that you are vegetarian. What no AI may ever miss, such as an allergy, belongs in **Me › Must know**. What you approved there, or said in your own words, comes with every answer, up to 12 memories.
 

@@ -71,6 +71,9 @@ const Shared = () => (
         ))}
       </ul>
     </div>
+    <p className="vm-where">
+      For desktop apps and terminals, not the websites claude.ai and chatgpt.com
+    </p>
   </div>
 );
 
@@ -205,7 +208,7 @@ function MemoryPageBody() {
         id="film"
         tone="mist"
         title="Tell one, ask another"
-        lead="You tell Claude: “I’m vegetarian. Remember that.” You ask Codex: “What should I cook tonight?” Vixi Memory finds what matters, also if you don’t name it."
+        lead="You tell Claude: “Free shipping starts at 50 euros. Remember that.” You ask Codex, and it knows. You tell Codex that it is 80 now, and your other computer knows that too."
       >
         <div className="mt-12">
           <DemoVideo
@@ -215,14 +218,6 @@ function MemoryPageBody() {
             label="A memory is saved, found, changed and approved on one map, which a second computer then has too"
           />
         </div>
-        <Small>
-          In a test with two made-up people, the searches that Claude wrote found{" "}
-          {finds.mattering.join(" of ")} memories that mattered (
-          <a href={source("bench/retrieval/RESULTS.md#10-what-matters-without-being-asked-for")}>
-            how we tested
-          </a>
-          ).
-        </Small>
         <Small>
           Played by Claude Opus 5.6 and GPT-6.3, with a made-up memory. Both computers were played
           on one Mac, sharing through a folder.{" "}
@@ -268,6 +263,15 @@ function MemoryPageBody() {
             />
           </picture>
         </Reveal>
+        <Small>
+          Ask “What should I cook tonight?”, and your AI learns that you are vegetarian, though you
+          did not name it. In a test with two made-up people, the searches that Claude wrote found{" "}
+          {finds.mattering.join(" of ")} memories that mattered (
+          <a href={source("bench/retrieval/RESULTS.md#10-what-matters-without-being-asked-for")}>
+            how we tested
+          </a>
+          ).
+        </Small>
       </Part>
       <Part
         id="private"
@@ -307,8 +311,8 @@ function MemoryPageBody() {
             steps={[
               {
                 id: "run",
-                text: "On a Mac or on Linux, open Terminal and paste the first line. On Windows, open PowerShell and paste the second. It installs one program, and asks which of your AI apps to connect.",
-                code: [UNIX, WINDOWS],
+                text: "Open Terminal, or PowerShell on Windows, paste your line and press Enter. Or ask your AI to do it. Setup asks which of your AI apps to connect, and then opens the map.",
+                code: { "Mac and Linux": UNIX, "Windows (PowerShell)": WINDOWS },
                 wraps: true,
               },
               {
@@ -317,7 +321,7 @@ function MemoryPageBody() {
               },
               {
                 id: "ask",
-                text: "Ask another one: “What should I cook tonight?” This shows you the map:",
+                text: "Ask another one: “What should I cook tonight?” Later, this opens the map again:",
                 code: "vixi-memory open",
               },
             ]}
@@ -351,7 +355,7 @@ function MemoryPageBody() {
               ],
               [
                 "Few tokens",
-                `An answer from your memories takes about ${cost.answerTokens} tokens and a third of a second. Each chat begins with at most ${cost.startTokens}.`,
+                `An answer from your memories takes about ${cost.answerTokens} tokens and a third of a second. Each chat begins with an outline of at most ${cost.startTokens}, or about ${cost.startWithTools.toLocaleString("en")} with the descriptions of the tools.`,
               ],
               [
                 "Where your memory is",

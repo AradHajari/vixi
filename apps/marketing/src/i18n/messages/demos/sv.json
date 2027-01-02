@@ -94,7 +94,7 @@
           "allow": "Beställ",
           "done": "Maten är beställd"
         },
-        "follow": "Sparade det nya till dina andra agenter"
+        "follow": "Sparade det nya till dina andra AI-appar"
       },
       "pullRequests": {
         "label": "Pull requests",

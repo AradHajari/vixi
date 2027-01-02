@@ -94,7 +94,7 @@
           "allow": "Bestellen",
           "done": "Einkauf bestellt"
         },
-        "follow": "Neues für deine anderen Agenten gemerkt"
+        "follow": "Neues für deine anderen KI-Apps gemerkt"
       },
       "pullRequests": {
         "label": "Pull Requests",

@@ -348,7 +348,7 @@
         },
         "memory": {
           "told": "Você contou para o Claude",
-          "fact": "Não como carne.",
+          "fact": "Sigo uma dieta vegetariana.",
           "f1": "O Codex já sabia",
           "f2": "O Gemini já sabia"
         },
@@ -500,7 +500,7 @@
       "lead": "O Vixi Memory é de código aberto e compartilhado entre seus provedores de IA e dispositivos. Ele fica nos seus próprios computadores.",
       "now": {
         "label": "Segunda · Claude",
-        "you": "Não como carne. Lembre disso.",
+        "you": "Sigo uma dieta vegetariana. Lembre disso.",
         "agent": "Entendi. Vou lembrar disso.",
         "saved": "Salvo na memória"
       },
@@ -512,7 +512,7 @@
       },
       "panel": {
         "title": "O que sua IA sabe sobre você",
-        "items": ["Não come carne", "Gosta de e-mails curtos", "Usa pnpm, nunca npm"],
+        "items": ["Dieta vegetariana", "Gosta de e-mails curtos", "Usa pnpm, nunca npm"],
         "edit": "Editar",
         "delete": "Apagar",
         "note": "Veja, edite ou apague qualquer coisa, quando quiser."

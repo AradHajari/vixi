@@ -79,7 +79,7 @@
         ],
         "result": {
           "rows": [
-            ["Bez mięsa", "Claude wie od maja"],
+            ["Je wegetariańsko", "Claude wie od maja"],
             ["Bez orzechów dla Mai", "Codex wie od tygodnia"]
           ],
           "remembered": "Zapamiętane"
@@ -94,7 +94,7 @@
           "allow": "Zamów",
           "done": "Zamówiono zakupy"
         },
-        "follow": "Zapisano nowości dla innych agentów"
+        "follow": "Zapisano nowości dla innych aplikacji AI"
       },
       "pullRequests": {
         "label": "Pull requesty",
@@ -327,7 +327,7 @@
       "reply": "Risotto z grzybami: wegetariańskie, bez orzechów i gotowe w 40 minut.",
       "done": "Gotowe",
       "items": [
-        ["Jedzenie", "Bez mięsa"],
+        ["Jedzenie", "Wegetariańskie"],
         ["W tygodniu", "Najwyżej 45 minut"],
         ["W domu", "Gotuje dla dwóch osób"],
         ["Maya", "Nie może jeść orzechów"]

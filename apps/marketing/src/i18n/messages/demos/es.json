@@ -79,7 +79,7 @@
         ],
         "result": {
           "rows": [
-            ["Sin carne", "Se lo dijiste a Claude en mayo"],
+            ["Dieta vegetariana", "Se lo dijiste a Claude en mayo"],
             ["Sin frutos secos para Maya", "Se lo dijiste a Codex la semana pasada"]
           ],
           "remembered": "Recordado"
@@ -94,7 +94,7 @@
           "allow": "Pedir",
           "done": "Compra pedida"
         },
-        "follow": "Guardó lo nuevo para tus otros agentes"
+        "follow": "Guardó lo nuevo para tus otras apps de IA"
       },
       "pullRequests": {
         "label": "Pull requests",
@@ -327,10 +327,10 @@
       "reply": "Risotto de setas: vegetariano, sin frutos secos y listo en 40 minutos.",
       "done": "Hecho",
       "items": [
-        ["Comida", "Vegetariana"],
+        ["Comida", "Dieta vegetariana"],
         ["Entre semana", "45 minutos como mucho"],
         ["En casa", "Cocina para dos"],
-        ["Maya", "No come frutos secos"]
+        ["Maya", "No puede comer frutos secos"]
       ],
       "file": {
         "title": "Risotto de setas",

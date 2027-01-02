@@ -88,7 +88,7 @@
           "allow": "下单",
           "done": "菜已下单"
         },
-        "follow": "新内容已存好，其他智能体也能用"
+        "follow": "新内容已存好，其他 AI 应用也能用"
       },
       "pullRequests": {
         "label": "PR",

@@ -79,7 +79,7 @@
         ],
         "result": {
           "rows": [
-            ["Sem carne", "Você contou para o Claude em maio"],
+            ["Dieta vegetariana", "Você contou para o Claude em maio"],
             ["Sem nozes para a Maya", "Você contou para o Codex na semana passada"]
           ],
           "remembered": "Lembrado"
@@ -94,7 +94,7 @@
           "allow": "Pedir",
           "done": "Compras pedidas"
         },
-        "follow": "Salvou as novidades para os outros agentes"
+        "follow": "Novidades salvas para outros apps de IA"
       },
       "pullRequests": {
         "label": "Pull requests",
@@ -327,7 +327,7 @@
       "reply": "Risoto de cogumelos: vegetariano, sem nozes e pronto em 40 minutos.",
       "done": "Feito",
       "items": [
-        ["Comida", "Vegetariana"],
+        ["Comida", "Dieta vegetariana"],
         ["Dias de semana", "45 minutos no máximo"],
         ["Em casa", "Cozinha para dois"],
         ["Maya", "Não pode comer nozes"]
