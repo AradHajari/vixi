@@ -497,7 +497,7 @@
     },
     "memory": {
       "title": "Díselo a una IA. Lo sabrán todas.",
-      "lead": "Vixi Memory es de código abierto y se comparte entre tus proveedores de IA y tus dispositivos. Se guarda en tus propios ordenadores.",
+      "lead": "Vixi Memory es de código abierto y se comparte entre tus proveedores de IA y tus dispositivos. Se guarda en tus propios ordenadores. Tu IA la mantiene en orden por sí sola, y puedes deshacer cada cambio.",
       "now": {
         "label": "Lunes · Claude",
         "you": "Sigo una dieta vegetariana. Recuérdalo.",

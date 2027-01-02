@@ -497,7 +497,7 @@
     },
     "memory": {
       "title": "Einmal gesagt. Jede KI weiß es.",
-      "lead": "Vixi Memory ist Open Source und wird über alle deine KI-Anbieter und Geräte geteilt. Es liegt auf deinen eigenen Computern.",
+      "lead": "Vixi Memory ist Open Source und wird über alle deine KI-Anbieter und Geräte geteilt. Es liegt auf deinen eigenen Computern. Deine KI hält es von selbst in Ordnung, und du kannst jede Änderung rückgängig machen.",
       "now": {
         "label": "Montag · Claude",
         "you": "Ich esse vegetarisch. Merk dir das.",

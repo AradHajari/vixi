@@ -33,7 +33,7 @@ topics, and at the tips the memories: each a few words, and the sentence behind 
 - **Shared across your AI providers.** The apps of Anthropic, OpenAI, Google and others use the same memory.
 - **Shared across your devices.** Over GitHub, Tailscale, a cloud folder, S3, or several at once.
 - **You see all of it, and you decide what is true.** Read, edit, move or forget anything. What an AI saved has a hollow dot
-  until you say yes, and it cannot hide or replace what you approved.
+  until you say yes, and whatever an AI changes, one Undo takes it back.
 - **Private.** It is on your own computers, and end-to-end encrypted between them. When an AI app looks something up, it gets
   16 memories or more, and most of them may not matter for it. They go to its provider, like the rest of your chat.
 - **It finds what matters, also if you don't name it.** Ask "What should I cook tonight?", and your AI learns that you are
@@ -48,9 +48,9 @@ where you can erase them.
 
 <section class="tool-part">
 
-## In a minute and a half
+## In less than two minutes
 
-<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-memory/posters/one-map-1440.webp?v=4382d448" src="https://tavix.dev/vixi-memory/one-map.mp4?v=4382d448" aria-label="A memory is saved, found, changed and approved on one map, which a second computer then has too"><a href="https://tavix.dev/memory">A memory is saved, found, changed and approved on one map, which a second computer then has too</a></video>
+<video data-demo controls muted playsinline preload="none" width="1440" height="900" poster="https://tavix.dev/vixi-memory/posters/one-map-1440.webp?v=1f8d216b" src="https://tavix.dev/vixi-memory/one-map.mp4?v=1f8d216b" aria-label="A memory is saved, found and changed on one map, then Claude tidies up, and a second computer has all of it too"><a href="https://tavix.dev/memory">A memory is saved, found and changed on one map, then Claude tidies up, and a second computer has all of it too</a></video>
 
 <sub>Played by Claude Opus 5.6 and GPT-6.3. Both computers were played on one Mac, sharing through a folder.
 [Video](https://github.com/AradHajari/vixi-memory/blob/main/films/out/one-map.mp4), [how it was made](https://github.com/AradHajari/vixi-memory/blob/main/films/README.md)</sub>
@@ -87,8 +87,8 @@ To see that it works, tell one app "I'm vegetarian. Remember that.", and ask ano
 | Any other app that can start an MCP server                                                                         |     `vixi-memory mcp`      |               –                |
 
 An app you connect can search the whole memory, and its past chats are read if they can be. If you do not connect one, the setup asks
-whether to read its past chats all the same. Your AI can also install it for you: the same line, and then `vixi-memory setup --yes`, which connects every app it finds. Antigravity
-inside T3 Code needs an entry of its own, in T3 Code under **Settings → Tools**.
+whether to read its past chats all the same. Your AI can also install it for you: the same line, and then `vixi-memory setup --yes`, which connects every app it finds. If
+Antigravity inside T3 Code does not have it then, add it in T3 Code under **Settings → Tools**.
 
 At first, search works by words only. It also understands meaning once two small models (325 MB) are downloaded and your past
 chats are read.
@@ -103,7 +103,8 @@ chats are read.
 2. Install Vixi Memory on the second, choose **I have a code**, and paste the one that the first shows.
 3. Both show the same three numbers. Say so on both.
 
-In the terminal it is `vixi-memory share` on the first and `vixi-memory join <code>` on the second. Both need version 0.3 or newer.
+In the terminal it is `vixi-memory share` on the first and `vixi-memory join <code>` on the second. Both need version 0.3 or
+newer. Update all of them to 0.4: older ones do not fully know what an AI merged.
 
 | Way                     | Needs                                                    | Good for                                             |
 | ----------------------- | -------------------------------------------------------- | ---------------------------------------------------- |
@@ -124,16 +125,17 @@ lose all the others. Tailscale alone keeps no copy, so there one of your compute
 
 ## What your AI gets
 
-| Tool       | What it does                                                                                                              |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `recall`   | Finds memories that answer, and the nearest others. Only if none fits, or with `chats: true`, what was said in past chats |
-| `remember` | Saves one sentence with a title and its place on the map, or moves one                                                    |
-| `forget`   | Hides something. You can bring it back                                                                                    |
-| `read`     | Opens one of them, with your words that it comes from                                                                     |
-| `show`     | Shows you the map: in the chat where that works, or in your browser                                                       |
+| Tool        | What it does                                                                                                              |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `recall`    | Finds memories that answer, and the nearest others. Only if none fits, or with `chats: true`, what was said in past chats |
+| `remember`  | Saves one sentence with a title and its place on the map, or moves one                                                    |
+| `forget`    | Hides something. You can bring it back                                                                                    |
+| `rearrange` | Merges, splits, moves or renames many at once. You see what it did, and one Undo takes it back                            |
+| `read`      | Opens one of them, with your words that it comes from, or a whole topic                                                   |
+| `show`      | Shows you the map: in the chat where that works, or in your browser                                                       |
 
 Each chat begins with an outline of your map and the memories that matter most there, in at most 400 tokens. With the
-descriptions of the tools that is about 1,100. Nothing else is added to your prompts.
+descriptions of the tools that is about 1,300. Nothing else is added to your prompts.
 
 What no AI may ever miss, such as an allergy, belongs in _Me › Must know_. What you approved there, or said in your own words, comes
 with every answer, up to 12 memories.
@@ -145,19 +147,22 @@ with every answer, up to 12 memories.
 ## What you see
 
 - **The map**, with `vixi-memory open`. Zoom in and the memories say what they are called. There is a list, too.
-- **In the chat.** Where a chat can show windows, you see a small branch of the map when your AI used or saved a memory. In T3 Code
-  and [Vixi](https://tavix.dev), a desktop app like it, that works with Claude and Codex. Ask "Show me my memory" for the whole map. An
-  app that cannot show it opens it in your browser.
+- **In the chat.** Where a chat can show windows, you see a small branch of the map when your AI used, saved, changed or removed a
+  memory. A change has two buttons: **Undo**, and **View map**, which opens the map right there, before and after. They also work
+  in an old chat. In T3 Code and [Vixi](https://tavix.dev), a desktop app like it, that works with Claude and Codex. Ask "Show me my
+  memory" for the whole map. An app that cannot show it opens it in your browser.
 
-  ![A card in a chat: the memories that were used, at their place on the map](https://raw.githubusercontent.com/AradHajari/vixi-memory/main/docs/pictures/card.png)
+  ![A card in a chat: Claude changed four memories. One is now in Must know, two became one, one was removed. Below are Undo and View map](https://raw.githubusercontent.com/AradHajari/vixi-memory/main/docs/pictures/card.png)
 
 - **On your screen** (macOS and Windows). For a few seconds, a small window in the bottom corner of the app your AI works in
-  shows what it saved or used. Approve or forget it there. It never takes the focus, and its menu can keep it out of
+  shows the same, with the same buttons. It never takes the focus, and its menu can keep it out of
   screenshots and shared screens.
-- **Automatic approval.** Say nothing while that window shows a new memory, and it is approved. An AI that hears something
-  newer can still correct such a memory, unlike one you approved yourself.
+- **Automatic approval.** Say nothing while that window shows a new memory, and it is approved.
+- **Checkpoints.** What you undid is not lost: a single memory is under **Settings → Forgotten**, and before each larger
+  change, also by an undo, the map is kept as it was. Go back with **Settings → Checkpoints** or
+  `vixi-memory checkpoints`.
 
-The last two are off until you turn them on under **Settings**.
+The small window and automatic approval are off until you turn them on under **Settings**.
 
 </section>
 

@@ -8,7 +8,7 @@ import { DemoVideo } from "./demo-video";
 import { FeatureEnd, HairlineList, InstallSteps } from "./feature";
 import { Part, Text } from "./tool-page";
 
-const { compare, cost, finds, versions } = data;
+const { compare, cost, finds, shows, sizes, versions } = data;
 const source = (path: string) => `${repo}/blob/main/${path}`;
 const media = (file: keyof typeof versions) => `/vixi-memory/${file}?v=${versions[file]}`;
 
@@ -208,14 +208,14 @@ function MemoryPageBody() {
         id="film"
         tone="mist"
         title="Tell one, ask another"
-        lead="You tell Claude: “Free shipping starts at 50 euros. Remember that.” You ask Codex, and it knows. You tell Codex that it is 80 now, and your other computer knows that too."
+        lead="You tell Claude: “Free shipping starts at 50 euros. Remember that.” You ask Codex, and it knows. You tell Codex that it is 80 now. Claude tidies up what got messy, and your other computer has all of it too."
       >
         <div className="mt-12">
           <DemoVideo
             folder="vixi-memory"
             file="one-map"
             version={versions["one-map.mp4"]}
-            label="A memory is saved, found, changed and approved on one map, which a second computer then has too"
+            label={shows.film}
           />
         </div>
         <Small>
@@ -227,21 +227,21 @@ function MemoryPageBody() {
       <Part
         id="you-decide"
         title="You decide what is true"
-        lead="Your AI saves one sentence at a time, and puts it where it belongs. You see all of it."
+        lead="Your AI adds, edits, moves and tidies what it knows by itself, and puts each memory where it fits. You see all of it."
       >
         <Points
           points={[
             [
-              "It waits for your yes",
-              "What an AI saved has a hollow dot until you say yes. You can edit, move or forget it, and no AI can hide or replace what you approved.",
+              "One button undoes it",
+              "Under each change is Undo, which takes it back, and View map, which shows the map before and after. You can also edit, move or forget anything yourself.",
             ],
             [
               "What no AI may miss",
-              `An allergy, for example, belongs in Me › Must know. What you approved there, or said in your own words, comes with every answer, up to ${finds.mustKnow} memories.`,
+              `An allergy, for example, belongs in Me › Must know. What you approved there, or said in your own words, comes with every answer, up to ${finds.mustKnow} memories. No AI can change what you approved there.`,
             ],
             [
               "See it in the chat",
-              "In T3 Code and Vixi, chats with Claude and Codex show the memories that were used. Say “Show me my memory” for the whole map. If an app cannot show it, it opens in your browser.",
+              "In T3 Code and Vixi, chats with Claude and Codex show what was used or changed. For other apps, a small window on a Mac or Windows can show the same. Say “Show me my memory” for the whole map, in the chat or in your browser.",
             ],
           ]}
         />
@@ -250,16 +250,14 @@ function MemoryPageBody() {
             <source
               media="(max-width: 719px)"
               srcSet={media("card-phone.png")}
-              width={716}
-              height={380}
+              {...sizes["card-phone.png"]}
             />
             <img
               src={media("card.png")}
-              width={1360}
-              height={292}
+              {...sizes["card.png"]}
               loading="lazy"
               decoding="async"
-              alt="A card in a chat: the memories that Claude used, each at its place on the map"
+              alt={shows.card}
             />
           </picture>
         </Reveal>
@@ -343,7 +341,7 @@ function MemoryPageBody() {
               ],
               [
                 "In T3 Code and Vixi",
-                "Every AI that they run shares the memory. Only Antigravity inside T3 Code needs an entry of its own, under Settings → Tools.",
+                "Every AI that they run shares the memory. If Antigravity inside T3 Code does not have it, add it under Settings → Tools.",
               ],
               [
                 "Not on websites and phones",

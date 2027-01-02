@@ -26,7 +26,7 @@ The only official websites are https://tavix.dev and the web app at ${WEB_APP_UR
 - [Security](${absoluteUrl("/security")}): permission modes, approvals, secrets and what leaves your computer
 - [Pricing](${absoluteUrl("/pricing")}): Vixi is free; agents run on your own plans
 - [Source code](${GITHUB_REPOSITORY_URL}): the MIT-licensed repository
-- [Vixi Memory](${absoluteUrl("/memory")}): open-source memory, shared across your AI providers and devices; one map of what your AI knows about you, which you can read and change; finds what matters, also if you don’t name it; works with the desktop apps of ChatGPT and Claude, with Codex, Claude Code, Gemini CLI, Cursor, T3 Code, Vixi and others, on computers with macOS, Windows or Linux; source at ${VIXI_MEMORY_REPOSITORY_URL}
+- [Vixi Memory](${absoluteUrl("/memory")}): open-source memory, shared across your AI providers and devices; one map of what your AI knows about you, which your AI keeps in order by itself, and where you can read, change and undo anything; finds what matters, also if you don’t name it; works with the desktop apps of ChatGPT and Claude, with Codex, Claude Code, Gemini CLI, Cursor, T3 Code, Vixi and others, on computers with macOS, Windows or Linux; source at ${VIXI_MEMORY_REPOSITORY_URL}
 - [Vixi for Chrome](${absoluteUrl("/chrome")}): the open-source extension and MCP server that let agents use a signed-in Chrome; source at ${VIXI_CHROME_REPOSITORY_URL}
 - [Vixi Computer Use](${absoluteUrl("/computer")}): the open-source MCP server for controlling desktop apps in the background on macOS 14+, Windows 10/11 and Linux (X11 and Wayland/XWayland); source at ${VIXI_COMPUTER_REPOSITORY_URL}
 - [Support](${absoluteUrl("/support")}): how to get help and report a bug

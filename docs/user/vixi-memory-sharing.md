@@ -242,6 +242,9 @@ no honest computer wrote both, and nobody keeps either. Four things follow:
 - If two computers hear of each other only through one with 0.1, each sees what the other moved as not sorted until that
   one is updated.
 
+**All computers should have 0.4 before an AI merges or splits.** To 0.2 and 0.3, what was merged is only hidden. If such a
+version forgets the merged memory and erases it before it shares, the ones it was made of come back everywhere.
+
 A line that is no valid record is left out, and the window says how many. A record that is too long for a file stays on
 its computer, and the window says that too.
 

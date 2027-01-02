@@ -497,7 +497,7 @@
     },
     "memory": {
       "title": "Säg det till en AI. Alla vet det.",
-      "lead": "Vixi Memory har öppen källkod och delas mellan dina AI-leverantörer och enheter. Det finns på dina egna datorer.",
+      "lead": "Vixi Memory har öppen källkod och delas mellan dina AI-leverantörer och enheter. Det finns på dina egna datorer. Din AI håller det i ordning på egen hand, och du kan ångra varje ändring.",
       "now": {
         "label": "Måndag · Claude",
         "you": "Jag är vegetarian. Kom ihåg det.",

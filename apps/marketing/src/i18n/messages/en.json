@@ -497,7 +497,7 @@
     },
     "memory": {
       "title": "Tell one AI once. They all know it.",
-      "lead": "Vixi Memory is open source and shared across your AI providers and devices. It is kept on your own computers.",
+      "lead": "Vixi Memory is open source and shared across your AI providers and devices. It is kept on your own computers. Your AI keeps it in order by itself, and you can undo every change.",
       "now": {
         "label": "Monday · Claude",
         "you": "I’m vegetarian. Remember that.",

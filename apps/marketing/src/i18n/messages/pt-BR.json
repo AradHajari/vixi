@@ -497,7 +497,7 @@
     },
     "memory": {
       "title": "Conte para uma IA. Todas ficam sabendo.",
-      "lead": "O Vixi Memory é de código aberto e compartilhado entre seus provedores de IA e dispositivos. Ele fica nos seus próprios computadores.",
+      "lead": "O Vixi Memory é de código aberto e compartilhado entre seus provedores de IA e dispositivos. Ele fica nos seus próprios computadores. Sua IA mantém tudo em ordem por conta própria, e você pode desfazer cada mudança.",
       "now": {
         "label": "Segunda · Claude",
         "you": "Sigo uma dieta vegetariana. Lembre disso.",
