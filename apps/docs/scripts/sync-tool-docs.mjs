@@ -1,6 +1,6 @@
 // Copies the docs of Vixi's separate open-source tools into docs/user, so tavix.dev/docs has them too.
 // The tools' own repositories stay the source: change a page there, then run this again.
-// Give the names of repositories to copy only those, e.g. `vixi-chrome`, or `nightbook=/its/checkout` to copy from there.
+// Give the names of repositories to copy only those, e.g. `vixi-chrome`, or `vixi-memory=/its/checkout` to copy from there.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeCrypto from "node:crypto";
 import * as NodeFS from "node:fs";
@@ -17,20 +17,20 @@ const RAW = "https://raw.githubusercontent.com/AradHajari";
 
 const TOOLS = [
   {
-    repo: "nightbook",
-    name: "Nightbook",
+    repo: "vixi-memory",
+    name: "Vixi Memory",
     page: "https://tavix.dev/memory",
     install: "#quick-start",
     pageLink: "Try the map",
     benchmarkFirst: false,
     videos: { "films/out/one-map.gif": ["one-map", 1440, 900] },
     pages: {
-      "README.md": ["nightbook", "Guide"],
-      "docs/DESIGN.md": ["nightbook-design", "How it works"],
-      "docs/SHARING.md": ["nightbook-sharing", "Sharing"],
-      "SECURITY.md": ["nightbook-security", "Security"],
-      "bench/compare/README.md": ["nightbook-comparison", "Benchmarks"],
-      "docs/PAPER.md": ["nightbook-paper", "Paper"],
+      "README.md": ["vixi-memory", "Guide"],
+      "docs/DESIGN.md": ["vixi-memory-design", "How it works"],
+      "docs/SHARING.md": ["vixi-memory-sharing", "Sharing"],
+      "SECURITY.md": ["vixi-memory-security", "Security"],
+      "bench/compare/README.md": ["vixi-memory-comparison", "Benchmarks"],
+      "docs/PAPER.md": ["vixi-memory-paper", "Paper"],
     },
   },
   {
@@ -153,8 +153,7 @@ for (const tool of TOOLS.filter(({ repo }) => asked.size === 0 || asked.has(repo
     );
     // "Security" alone does not say whose, in a search result or a browser tab.
     const bare = title.replace(/^The /, "");
-    const isWhole =
-      /Vixi|Nightbook/.test(title) || file.endsWith("PAPER.md") || bare.split(" ").length > 2;
+    const isWhole = /Vixi/.test(title) || file.endsWith("PAPER.md") || bare.split(" ").length > 2;
     const heading = isWhole ? title : `${tool.name} ${bare.toLowerCase()}`;
     const repository = `${OWNER}/${tool.repo}`;
     const isGuide = file === "README.md";

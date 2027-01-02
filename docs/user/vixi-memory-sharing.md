@@ -5,10 +5,11 @@ sidebar:
 
 # How sharing works
 
-> From the [nightbook repository](https://github.com/AradHajari/nightbook/blob/main/docs/SHARING.md).
+> From the [vixi-memory repository](https://github.com/AradHajari/vixi-memory/blob/main/docs/SHARING.md).
 
-[DESIGN.md](./nightbook-design.md) section 6 says what sharing does. This file says exactly how, for people who check or change the
-code in `src/share/`.
+[DESIGN.md](./vixi-memory-design.md) section 6 says what sharing does. This file says exactly how, for people who check or change the
+code in `src/share/`. The format, its keys and its names on a way still say `nightbook`, the name of the program until
+0.2: with another word, nobody could open what is shared already.
 
 Computers share a memory through one or more **ways**: a git repository, a cloud folder, a bucket, or straight from one
 to the other over Tailscale. A way lists, gets, puts and deletes files by name. Nobody has to trust it.
@@ -32,7 +33,7 @@ there. It says the same then, with the owner and the key of that moment.
 The price is space: a record is there once for each computer. Five computers with 100,000 messages take about 125 MB on
 a way.
 
-[MODEL.md](https://github.com/AradHajari/nightbook/blob/main/bench/sharing/MODEL.md) describes a model of these rules, apart from the program. It shows for each rule
+[MODEL.md](https://github.com/AradHajari/vixi-memory/blob/main/bench/sharing/MODEL.md) describes a model of these rules, apart from the program. It shows for each rule
 what goes wrong without it.
 
 ## Files on a way
@@ -59,7 +60,7 @@ not signed. What makes them safe is in "Adding a computer".
 
 ## Our folder
 
-It is at `~/.nightbook/share/<vault>/`, with the same bytes as on the ways. The database knows which files are in it,
+It is at `~/.vixi/memory/share/<vault>/`, with the same bytes as on the ways. The database knows which files are in it,
 which record is in which file, and the hashes of all files that were read, whoever wrote them. That changes together
 with the records.
 
@@ -70,12 +71,12 @@ with the records.
 - Others take the place of a file when a text in it was erased or cut, when more than half of its records are outdated,
   or when there are more than 16 small ones (under 256 KB of text, or from there to 2 MB). What it still holds becomes
   loose, so it is written again before the file is deleted.
-- When Nightbook starts, it first reads the files in our folder that the database does not know. So the folder is also a
+- When Vixi Memory starts, it first reads the files in our folder that the database does not know. So the folder is also a
   backup of the database, and nothing in it is lost if sharing stops right after that. What was in them is loose then,
   and is written again with the newest key: perhaps no way has seen it.
-- The keys, the list and what else this computer has to know are in `~/.nightbook/share/state.json`. Only this file has
-  them. It has a version: a later Nightbook opens the file of an earlier one, and an earlier one leaves that of a later one
-  as it is and asks for an update.
+- The keys, the list and what else this computer has to know are in `~/.vixi/memory/share/state.json`. Only this file
+  has them. It has a version: a later program opens the file of an earlier one, and an earlier one leaves that of a
+  later one as it is and asks for an update.
 
 ## A round
 
@@ -108,7 +109,7 @@ nothing. Where nobody says it, as on Windows and Linux, the hour has to be enoug
 is filled again after an hour, because after a restart the cloud's program may still be busy.
 
 **What cannot be read** stays where it is and holds up nothing else. It is tried again when it changes, and else after
-an hour. After six hours the window says so. A file, a report or a list of a newer Nightbook is neither used nor deleted,
+an hour. After six hours the window says so. A file, a report or a list of a newer version is neither used nor deleted,
 in no folder, and the window asks for an update.
 
 **If a file of ours is missing or spoiled there**, it is put back. A place that loses the same one three times in a day
@@ -125,7 +126,7 @@ It can stop using one way, go to another memory with a code or the words, or sta
 
 **First it looks there once more** and reads what is new. It writes nothing. If there is something that it cannot read,
 the person is asked: "2 files in iCloud Drive cannot be read yet. What is in them may be missing here." The same if a way
-does not answer, or on Tailscale a computer; if a newer Nightbook shares there; and if somebody took over and the person
+does not answer, or on Tailscale a computer; if a newer version shares there; and if somebody took over and the person
 has not said yet whether that was them. They try again, or go on anyway. On Tailscale it counts who can be reached there,
 whatever that computer left on another way. One that has not said yet which ways it uses counts too.
 
@@ -306,6 +307,8 @@ The owner is A, the new computer is B. `infoA` and `infoB` hold public keys and 
 encrypted, because a way must not see them.
 
 1. A shows a code, good for ten minutes: the ways, the vault, a random number and the hash of `infoA`. It is no secret.
+   B has to be updated to 0.3 first: 0.2 takes only codes that begin with `nightbook1-`, and since 0.3 they begin with
+   `vixi-memory1-`. In the other direction it works, and computers that share already do not need a code.
 2. B puts `infoB`, with the hash of `infoA` in it. If B was in this memory before, it also says as whom.
 3. A takes the first `infoB`, listens to nobody else, and puts `infoA`.
 4. B checks it against the code. Both compute a shared secret, and from it three numbers that they show. If the one that
@@ -367,12 +370,12 @@ from a computer that still has the memory helps.
 
 ## Ways
 
-| Way       | How                                                                                                                                                                                                                               |
-| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Git       | Each file is a branch of its own, `nightbook/<vault>/<folder>/<file>`, with one commit and no history. A list costs one question, and a new note uploads only itself. An empty repository first gets a `main` with a short readme |
-| Folder    | `Nightbook/<vault>/…`, written beside and renamed. No symbolic link below the chosen folder is followed                                                                                                                           |
-| S3        | `nightbook/<vault>/…`, sent with `Content-MD5`. Plain http only inside your own network                                                                                                                                           |
-| Tailscale | Each computer serves its own folder on its tailnet address, port 7433: list and get, nothing else                                                                                                                                 |
+| Way       | How                                                                                                                                                                                                                                                                                                                     |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Git       | Each file is a branch of its own, `nightbook/<vault>/<folder>/<file>`, with one commit and no history. A list costs one question, and a new note uploads only itself. An empty repository first gets a `main` with a short readme. On GitHub it is `vixi-memory-vault`, or `nightbook-vault` where version 0.2 made one |
+| Folder    | `Vixi Memory/<vault>/…`, or `Nightbook/<vault>/…` where that is there already, written beside and renamed. No symbolic link below the chosen folder is followed                                                                                                                                                         |
+| S3        | `nightbook/<vault>/…`, sent with `Content-MD5`. Plain http only inside your own network                                                                                                                                                                                                                                 |
+| Tailscale | Each computer serves its own folder on its tailnet address, port 7433: list and get, nothing else                                                                                                                                                                                                                       |
 
 **Ways spread by themselves.** A way that one computer uses is taken up by the others, if this memory is there already.
 Another computer can only suggest one: it is checked like one that a person types, is never a path for git, and has no
@@ -389,7 +392,7 @@ when a computer stops using this way. It never sees a word of the memory, or the
 for a removed computer that is still on your tailnet: it sees how many files the others have and how big they are, and
 opens nothing new. End its sign-in there too.
 
-A way can hold news back, and it can show an old state to a computer that has nothing yet. The window and `nightbook
+A way can hold news back, and it can show an old state to a computer that has nothing yet. The window and `vixi-memory
 status` say which computers have not been heard from for two days.
 
 ## Limits we accept

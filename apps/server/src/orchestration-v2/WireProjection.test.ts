@@ -251,6 +251,21 @@ describe("orchestration V2 wire projection", () => {
     ).toBeLessThan(270_000);
   });
 
+  it("gives a card of Vixi Memory the address by which every client knows it as that", () => {
+    const t3McpApp = {
+      attachmentId: "app-html",
+      server: "vixi-memory",
+      tool: "recall",
+      resourceUri: "ui://vixi-memory/card",
+    };
+    const item = { ...base, output: { t3McpApp, result: { content: [] } } };
+    for (const project of [projectTurnItemForWire, projectTurnItemForDetail]) {
+      expect(project(item)).toMatchObject({
+        output: { t3McpApp: { ...t3McpApp, resourceUri: "ui://nightbook/card" } },
+      });
+    }
+  });
+
   it("never hands an MCP app a truncated string in place of its large tool result", () => {
     const t3McpApp = {
       attachmentId: "app-html",

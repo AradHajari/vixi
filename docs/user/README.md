@@ -7,7 +7,7 @@ slug: index
 
 Welcome to Vixi. This guide explains how Vixi works, what you need before starting, what to expect, and where to find documentation for every feature.
 
-Your agents share one map of what they know about you, [Nightbook](./nightbook.md). It is a program of its own, and also works without Vixi.
+Your agents share one memory, [Vixi Memory](./vixi-memory.md). It is open source, shared across your AI providers and devices, and also works without Vixi.
 
 Vixi's tools also work on their own, in any agent, and have their own docs: [Vixi for Chrome](./vixi-chrome.md) and [Vixi Computer Use](./vixi-computer.md).
 
@@ -52,14 +52,14 @@ Vixi is an open-source control plane for coding agents. It gives the coding agen
 - [FAQ](./faq.md) — Common questions on pricing, subscriptions, privacy, limits, and troubleshooting.
 - [Threads from older Vixi versions](./thread-migration.md) — V1 → V2 database migration and recovery backups.
 
-### Nightbook
+### Vixi Memory
 
-- [Guide](./nightbook.md) — One map of what your coding agents know about you: install, sharing, and what agents get.
-- [How it works](./nightbook-design.md) — What is remembered, where it goes on the map, how an answer is found, and why.
-- [Sharing](./nightbook-sharing.md) — How computers join, what a place in between sees, and how something is erased.
-- [Security](./nightbook-security.md) — What is protected, how, and what is not.
-- [Benchmarks](./nightbook-comparison.md) — The search in past chats, next to other tools for the same.
-- [Paper](./nightbook-paper.md) — What a memory for coding agents must keep, and how we measured it.
+- [Guide](./vixi-memory.md) — Open-source memory, shared across your AI providers and devices: install, sharing, and what your AI gets.
+- [How it works](./vixi-memory-design.md) — What is remembered, where it goes on the map, how an answer is found, and why.
+- [Sharing](./vixi-memory-sharing.md) — How computers join, what a place in between sees, and how something is erased.
+- [Security](./vixi-memory-security.md) — What is protected, how, and what is not.
+- [Benchmarks](./vixi-memory-comparison.md) — The search in past chats, measured on coding sessions, next to other tools.
+- [Paper](./vixi-memory-paper.md) — What a memory must keep, and how we measured it.
 - [Try the map](https://tavix.dev/memory) — The map with an example in it, and the film.
 
 ### Vixi for Chrome
@@ -101,7 +101,7 @@ Vixi is an open-source control plane for coding agents. It gives the coding agen
 - [Use Vixi as your default browser](./default-browser.md) — Opening links and HTML files in Vixi on macOS.
 - [Devices](./devices.md) — Live iOS Simulators, Android Emulators, physical Android devices, SSH device hosts, and Simlock pools.
 - [Visual replies and MCP apps](./html-renders.md) — Inline HTML charts/diagrams/mockups and interactive MCP Apps.
-- [Memory](./memory.md) — What your agents remember about you and your work, on a map you can search and change.
+- [Memory](./memory.md) — What your AI knows about you, on a map you can search and change.
 - [SnapShots](./snap-shot.md) — Desktop window capture with accessibility text attached to drafts.
 - [Voice input](./voice-input.md) — On-device, environment, and cloud speech-to-text dictation and transcript cleanup.
 - [Prompt links](./prompt-links.md) — Shareable prefilled draft links and thread links.

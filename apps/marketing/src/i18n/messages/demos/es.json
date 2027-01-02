@@ -17,7 +17,7 @@
     "merged": "Fusionada"
   },
   "memoryList": {
-    "title": "Lo que recuerdan tus agentes",
+    "title": "Lo que tu IA sabe de ti",
     "saved": "guardado ahora mismo",
     "note": "Puedes verlo, editarlo u olvidarlo todo."
   },
@@ -69,32 +69,32 @@
       },
       "memory": {
         "label": "Memoria",
-        "request": "Empieza un proyecto nuevo, configurado como el último.",
+        "request": "Planea la cena del viernes y haz la compra.",
         "steps": [
-          "Recordó cómo lo configuras todo",
-          "Creó el proyecto",
-          "Añadió tus reglas de lint",
-          "Ejecutó los primeros tests",
-          "Preparó el repositorio"
+          "Recordó lo que comes",
+          "Encontró tres recetas",
+          "Escribió el menú",
+          "Hizo la lista de la compra",
+          "Llenó la cesta"
         ],
         "result": {
           "rows": [
-            ["Usa pnpm", "Se lo dijiste a Claude Code en mayo"],
-            ["Pull requests pequeñas", "Se lo dijiste a Codex la semana pasada"]
+            ["Dieta vegetariana", "Se lo dijiste a Claude en mayo"],
+            ["Sin frutos secos para Maya", "Se lo dijiste a Codex la semana pasada"]
           ],
           "remembered": "Recordado"
         },
         "approval": {
-          "kind": "GitHub",
-          "title": "¿Crear el repositorio?",
+          "kind": "Compra",
+          "title": "¿Hacer el pedido?",
           "rows": [
-            ["Nombre", "acme/storefront"],
-            ["Visibilidad", "Privado"]
+            ["Productos", "12"],
+            ["Entrega", "Viernes, 16:00"]
           ],
-          "allow": "Crear",
-          "done": "Repositorio creado"
+          "allow": "Pedir",
+          "done": "Compra pedida"
         },
-        "follow": "Guardó lo nuevo para tus otros agentes"
+        "follow": "Guardó lo nuevo para tus otras apps de IA"
       },
       "pullRequests": {
         "label": "Pull requests",
@@ -299,40 +299,51 @@
   "scenes": {
     "memory": {
       "tab": "Memoria",
-      "learnMore": "Más información sobre Nightbook",
+      "learnMore": "Más información sobre Vixi Memory",
       "title": "Memoria",
-      "prompt": "Añade una fecha de entrega a la página de pago.",
+      "prompt": "¿Qué cocino esta noche? Viene Maya. No puede comer frutos secos.",
       "status": {
         "recall": "Consultando la memoria…",
         "work": "Codex está trabajando…",
         "ask": "Esperando tu visto bueno…",
-        "open": "Abriendo la pull request…"
+        "open": "Añadiendo a tu lista…"
       },
       "steps": [
         ["Consultando la memoria…", "Recordó tres cosas"],
-        ["Añadiendo un selector de fecha…", "Usó pnpm, no npm"],
-        ["Creando el campo…", "Editó DatePicker.tsx"],
-        ["Ejecutando los tests…", "61 tests superados"]
+        ["Buscando una receta…", "Encontró un risotto de setas"],
+        ["Revisando los ingredientes…", "Sin carne ni frutos secos"],
+        ["Anotándola…", "Escribió la receta para tres"]
       ],
       "approval": {
-        "kind": "Pull request",
-        "title": "¿Abrirla?",
-        "change": "Cambio",
-        "reviewer": "Revisora",
-        "allow": "Abrir pull request",
-        "done": "Pull request #242 abierta"
+        "kind": "Lista de la compra",
+        "title": "¿Añadir lo que falta?",
+        "change": "Productos",
+        "changeValue": "5",
+        "list": "Lista",
+        "listValue": "Compra",
+        "allow": "Añadir",
+        "done": "Añadido a la compra"
       },
-      "reply": "Hecho, como a ti te gusta: pnpm, un cambio pequeño y Maya para revisarlo.",
+      "reply": "Risotto de setas: vegetariano, sin frutos secos y listo en 40 minutos.",
       "done": "Hecho",
       "items": [
-        ["Gestor de paquetes", "pnpm, nunca npm"],
-        ["Pull requests", "Pequeñas, con un test"],
-        ["Revisora de pagos", "Maya"],
-        ["Fechas", "La semana empieza en lunes"]
+        ["Comida", "Dieta vegetariana"],
+        ["Entre semana", "45 minutos como mucho"],
+        ["En casa", "Cocina para dos"],
+        ["Maya", "No puede comer frutos secos"]
       ],
       "file": {
-        "empty": "Archivo nuevo",
-        "tests": "61 superados"
+        "title": "Risotto de setas",
+        "empty": "Nota nueva",
+        "tests": "Sin frutos secos",
+        "meta": "Para tres · 40 minutos",
+        "lines": [
+          "250 g de arroz para risotto",
+          "300 g de setas",
+          "1 cebolla",
+          "Caldo de verduras",
+          "Mantequilla y perejil"
+        ]
       }
     },
     "pullRequests": {

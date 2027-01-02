@@ -52,13 +52,14 @@ export const toolJsonLd = (tool: {
   path: string;
   repository: string;
   license: string;
+  category?: string;
 }): JsonLd => ({
   "@type": "SoftwareApplication",
   name: tool.name,
   description: tool.description,
   url: absoluteUrl(tool.path),
   downloadUrl: tool.repository,
-  applicationCategory: "DeveloperApplication",
+  applicationCategory: tool.category ?? "DeveloperApplication",
   operatingSystem: "macOS, Windows, Linux",
   license: tool.license,
   isAccessibleForFree: true,

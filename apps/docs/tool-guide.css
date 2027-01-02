@@ -76,6 +76,11 @@
   gap: 12px;
   margin-top: 32px;
 }
+/* The line at the side of a quote belongs to text that begins there. */
+.prose .tool-hero blockquote {
+  padding: 0;
+  border: 0;
+}
 .prose .tool-actions a {
   display: inline-flex;
   align-items: center;

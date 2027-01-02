@@ -1,4 +1,4 @@
-/** The made-up program behind the window on the Nightbook page. */
+/** The made-up program behind the window on the page of Vixi Memory. */
 export class World {
   constructor(scenario: "demo");
   /** Answers what the window asks. What it refuses it throws, with `help`, `needs` and `status`. */

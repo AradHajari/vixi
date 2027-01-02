@@ -79,8 +79,8 @@
       "shared": "所有智能体共用",
       "inApp": "应用内功能",
       "memory": {
-        "label": "Nightbook",
-        "line": "告诉一个智能体，全都会记住。"
+        "label": "Vixi Memory",
+        "line": "告诉一个 AI，所有 AI 都知道。"
       },
       "chrome": {
         "label": "Vixi for Chrome",
@@ -305,8 +305,8 @@
         },
         "memory": {
           "name": "记忆",
-          "line": "你告诉过上一个智能体的，每个智能体都知道。",
-          "done": "所有智能体都在用"
+          "line": "你告诉一个 AI 的，其他 AI 也知道。",
+          "done": "你用的每个 AI 都知道"
         },
         "chrome": {
           "name": "你的 Chrome",
@@ -347,10 +347,10 @@
           "pr": "修复结账时重复扣款"
         },
         "memory": {
-          "told": "你告诉过 Claude Code",
-          "fact": "这个仓库一律用 pnpm。",
-          "f1": "Codex 用上了",
-          "f2": "OpenCode 用上了"
+          "told": "你告诉过 Claude",
+          "fact": "我吃素。",
+          "f1": "Codex 知道",
+          "f2": "Gemini 知道"
         },
         "chrome": {
           "tab": "销售仪表盘",
@@ -394,7 +394,7 @@
         },
         "memory": {
           "name": "共享记忆",
-          "line": "所有智能体共用一份记忆，就在你的电脑上。"
+          "line": "一份记忆，各家 AI 和各台设备共用。"
         },
         "chrome": {
           "name": "你的 Chrome",
@@ -492,23 +492,23 @@
       "download": "全部下载"
     },
     "memory": {
-      "title": "告诉一个智能体，全都会记住。",
-      "lead": "Claude Code、Codex 和其他智能体共享一份记忆，保存在你的电脑上。",
+      "title": "告诉一个 AI，所有 AI 都知道。",
+      "lead": "Vixi Memory 是开源的，由你的各家 AI 和各台设备共用，保存在你自己的电脑上。",
       "now": {
-        "label": "周一 · Claude Code",
-        "you": "这里用 pnpm，别用 npm。",
+        "label": "周一 · Claude",
+        "you": "我吃素，记住这一点。",
         "agent": "好的。我会记住。",
         "saved": "已存入记忆"
       },
       "later": {
         "label": "周四 · Codex",
-        "you": "给结账页加一个日期选择器。",
-        "agent": "好了。我用 pnpm 加上了。",
+        "you": "今晚做什么菜？",
+        "agent": "蘑菇烩饭。全素，40 分钟就好。",
         "used": "用到了你的记忆"
       },
       "panel": {
-        "title": "智能体记住了什么",
-        "items": ["用 pnpm，不用 npm", "PR 保持小巧", "每周四发布"],
+        "title": "你的 AI 对你的了解",
+        "items": ["吃素", "喜欢简短的邮件", "用 pnpm，不用 npm"],
         "edit": "编辑",
         "delete": "删除",
         "note": "随时可以查看、编辑或删除任何内容。"

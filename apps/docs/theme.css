@@ -148,6 +148,13 @@
 .prose :where(img) {
   margin-inline: auto;
 }
+/* Charts are on white. On a dark page that is a sheet of paper with a margin, and not a slab. */
+:root[data-theme="dark"] .prose img[src*="/charts/"] {
+  padding: clamp(8px, 2vw, 20px);
+  border-radius: clamp(14px, 2vw, 24px);
+  background: #fff;
+  filter: brightness(0.9);
+}
 
 /* Right rail keeps the outline, Edit on GitHub, and Copy as Markdown. */
 [data-blume-scroll-top] {

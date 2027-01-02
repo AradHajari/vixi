@@ -33,5 +33,6 @@ export const config: VercelConfig = {
     { source: "/privacy", destination: "/privacy-policy", permanent: true },
     { source: "/terms", destination: "/terms-of-service", permanent: true },
     { source: "/help", destination: "/support", permanent: true },
+    { source: "/nightbook", destination: "/memory", permanent: true },
   ],
 };

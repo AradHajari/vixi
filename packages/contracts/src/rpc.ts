@@ -445,13 +445,14 @@ import {
   ProviderConsumeResetCreditResult,
 } from "./providerUsageLimits.ts";
 import {
-  NightbookAnswer,
-  NightbookCardInput,
-  NightbookCardOwner,
-  NightbookError,
-  NightbookPage,
-  NightbookRequestInput,
-} from "./nightbook.ts";
+  VixiMemoryAnswer,
+  VixiMemoryBringOldNotesInput,
+  VixiMemoryCardInput,
+  VixiMemoryCardOwner,
+  VixiMemoryError,
+  VixiMemoryPage,
+  VixiMemoryRequestInput,
+} from "./vixiMemory.ts";
 import { UsagePricing, UsageReadError, UsageSummary, UsageSummaryInput } from "./usage.ts";
 import {
   StorageCleanupReport,
@@ -709,10 +710,11 @@ export const WS_METHODS = {
   serverSignalProcess: "server.signalProcess",
   serverReportClientActivity: "server.reportClientActivity",
   serverGetUsageSummary: "server.getUsageSummary",
-  nightbookPage: "nightbook.page",
-  nightbookRequest: "nightbook.request",
-  nightbookCard: "nightbook.card",
-  nightbookBringOldNotes: "nightbook.bringOldNotes",
+  // Vixi Memory was called Nightbook, and a client may be older or newer than its server.
+  vixiMemoryPage: "nightbook.page",
+  vixiMemoryRequest: "nightbook.request",
+  vixiMemoryCard: "nightbook.card",
+  vixiMemoryBringOldNotes: "nightbook.bringOldNotes",
   serverRefreshUsageRates: "server.refreshUsageRates",
 
   workflowsSubscribe: "workflows.subscribe",
@@ -1361,27 +1363,27 @@ const WsServerGetUsageSummaryRpc = Rpc.make(WS_METHODS.serverGetUsageSummary, {
   error: Schema.Union([EnvironmentAuthorizationError, UsageReadError]),
 });
 
-const WsNightbookPageRpc = Rpc.make(WS_METHODS.nightbookPage, {
+const WsVixiMemoryPageRpc = Rpc.make(WS_METHODS.vixiMemoryPage, {
   payload: Schema.Struct({}),
-  success: NightbookPage,
-  error: Schema.Union([EnvironmentAuthorizationError, NightbookError]),
+  success: VixiMemoryPage,
+  error: Schema.Union([EnvironmentAuthorizationError, VixiMemoryError]),
 });
 
-const WsNightbookRequestRpc = Rpc.make(WS_METHODS.nightbookRequest, {
-  payload: NightbookRequestInput,
-  success: NightbookAnswer,
-  error: Schema.Union([EnvironmentAuthorizationError, NightbookError]),
+const WsVixiMemoryRequestRpc = Rpc.make(WS_METHODS.vixiMemoryRequest, {
+  payload: VixiMemoryRequestInput,
+  success: VixiMemoryAnswer,
+  error: Schema.Union([EnvironmentAuthorizationError, VixiMemoryError]),
 });
 
-const WsNightbookCardRpc = Rpc.make(WS_METHODS.nightbookCard, {
-  payload: NightbookCardInput,
-  success: NightbookCardOwner,
-  error: Schema.Union([EnvironmentAuthorizationError, NightbookError]),
+const WsVixiMemoryCardRpc = Rpc.make(WS_METHODS.vixiMemoryCard, {
+  payload: VixiMemoryCardInput,
+  success: VixiMemoryCardOwner,
+  error: Schema.Union([EnvironmentAuthorizationError, VixiMemoryError]),
 });
 
-const WsNightbookBringOldNotesRpc = Rpc.make(WS_METHODS.nightbookBringOldNotes, {
-  payload: Schema.Struct({}),
-  error: Schema.Union([EnvironmentAuthorizationError, NightbookError]),
+const WsVixiMemoryBringOldNotesRpc = Rpc.make(WS_METHODS.vixiMemoryBringOldNotes, {
+  payload: VixiMemoryBringOldNotesInput,
+  error: Schema.Union([EnvironmentAuthorizationError, VixiMemoryError]),
 });
 
 const WsServerRefreshUsageRatesRpc = Rpc.make(WS_METHODS.serverRefreshUsageRates, {
@@ -2893,10 +2895,10 @@ export const WsRpcGroup = RpcGroup.make(
   WsServerListTextGeneratorModelsRpc,
   WsServerPrepareTriageRpc,
   WsServerGetUsageSummaryRpc,
-  WsNightbookPageRpc,
-  WsNightbookRequestRpc,
-  WsNightbookCardRpc,
-  WsNightbookBringOldNotesRpc,
+  WsVixiMemoryPageRpc,
+  WsVixiMemoryRequestRpc,
+  WsVixiMemoryCardRpc,
+  WsVixiMemoryBringOldNotesRpc,
   WsServerRefreshUsageRatesRpc,
   WsServerSignalProcessRpc,
   WsWorkflowsSubscribeRpc,

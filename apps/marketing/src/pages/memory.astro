@@ -1,37 +1,43 @@
 ---
+import socialCard from "../assets/social-card-memory.webp";
 import { MemoryPage } from "../components/pages/memory";
 import Layout from "../layouts/Layout.astro";
 import { breadcrumbJsonLd, toolJsonLd } from "../lib/seo";
-import { NIGHTBOOK_REPOSITORY_URL } from "../lib/site";
+import { VIXI_MEMORY_REPOSITORY_URL } from "../lib/site";
 import "../styles/tool-page.css";
-import "../styles/nightbook.css";
+import "../styles/vixi-memory.css";
 
 const description =
-  "Nightbook is one open-source map of what your coding agents know about you, shared by all of them, on all your computers. Try the map, watch the film, and install it with one line.";
+  "Open-source memory, shared across your AI providers and devices. Tell Claude something once, and Codex and Gemini know it too, also on your other computer. Free, and without an account.";
 const jsonLd = [
   toolJsonLd({
-    name: "Nightbook",
+    name: "Vixi Memory",
     description,
     path: "/memory",
-    repository: NIGHTBOOK_REPOSITORY_URL,
+    repository: VIXI_MEMORY_REPOSITORY_URL,
     license: "https://opensource.org/license/mit",
+    category: "UtilitiesApplication",
   }),
   breadcrumbJsonLd([
     { name: "Vixi", path: "/" },
-    { name: "Nightbook", path: "/memory" },
+    { name: "Vixi Memory", path: "/memory" },
   ]),
 ];
 ---
 
 <Layout
-  title="Nightbook: one map of what your coding agents know about you"
+  title="Vixi Memory: open-source memory, shared across your AI providers and devices"
   description={description}
   jsonLd={jsonLd}
+  social={{
+    src: socialCard,
+    alt: "Vixi Memory: open-source memory, shared across your AI providers and devices",
+  }}
 >
   <MemoryPage locale="en" path="/memory" />
 </Layout>
 
 <script>
   import "../scripts/demo-video";
-  import "../scripts/nightbook-window";
+  import "../scripts/vixi-memory-window";
 </script>

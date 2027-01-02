@@ -1,5 +1,5 @@
-// Brings what the Nightbook page shows from https://github.com/AradHajari/nightbook: numbers, film, pictures and window.
-//   (cd <checkout>/web && npm ci && npm run build) && node scripts/sync-nightbook.mjs <checkout>
+// Brings what the page of Vixi Memory shows from https://github.com/AradHajari/vixi-memory: numbers, film, pictures and window.
+//   (cd <checkout>/web && npm ci && npm run build) && node scripts/sync-vixi-memory.mjs <checkout>
 // It stops when something is not where it was, so that no old number stays on the page.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeCrypto from "node:crypto";
@@ -8,10 +8,10 @@ import * as NodeModule from "node:module";
 import * as NodePath from "node:path";
 
 const [checkout] = process.argv.slice(2);
-if (!checkout) throw new Error("Which checkout of Nightbook?");
+if (!checkout) throw new Error("Which checkout of Vixi Memory?");
 
 const SITE = NodePath.dirname(import.meta.dirname);
-const MEDIA = NodePath.join(SITE, "public/nightbook");
+const MEDIA = NodePath.join(SITE, "public/vixi-memory");
 const from = (path) => NodePath.resolve(checkout, path);
 const readme = NodeFS.readFileSync(from("README.md"), "utf8");
 const prose = readme.replaceAll(/\s+/g, " ");
@@ -24,11 +24,26 @@ function found(text, pattern, what) {
 const numbers = (pattern, what) =>
   found(prose, pattern, what).map((n) => Number(n.replaceAll(",", "")));
 
-const [answerTokens, questions, memories] = numbers(
-  /takes about (\d+) tokens and a third of a second \(the median of (\d+) questions to a real map of (\d+) memories\)/,
+const [answerTokens] = numbers(
+  /takes about (\d+) tokens and a third of a second/,
   "What an answer costs",
 );
-const [startTokens] = numbers(/in at most (\d+) tokens/, "What the start of a chat costs");
+const mattering = numbers(
+  /the searches that Claude wrote found (\d+) of (\d+) memories that mattered/,
+  "How much of what matters is found",
+);
+const [atOnce] = numbers(
+  /it gets (\d+) memories or more, and most of them may not matter for it/,
+  "How many memories an app gets",
+);
+const [mustKnow] = numbers(
+  /comes with every answer, up to (\d+) memories/,
+  "How many memories come with every answer",
+);
+const [startTokens, startWithTools] = numbers(
+  /in at most (\d+) tokens\. With the descriptions of the tools that is about ([\d,]+)\./,
+  "What the start of a chat costs",
+);
 const [modelsMb] = numbers(/two small models \((\d+) MB\)/, "The size of the models");
 found(
   prose,
@@ -50,8 +65,8 @@ const [heads, , ...tools] = table.split("\n").map((line) =>
 );
 
 /**
- * The card as a phone shows it, which Nightbook has no picture of. Take it again when the card looks different:
- * `/host?calls=none&width=334` of web/mock, `makeCall("recall", { query: "Release Tidemark" })`, with 12px around it.
+ * The card as a phone shows it, which Vixi Memory has no picture of. Take it again when the card looks different:
+ * `/host?calls=none&width=334` of web/mock, `makeCall("recall", { query: "Mara is vegetarian, allergic" })`, with 12px around it.
  */
 const CARD_PHONE = NodePath.join(MEDIA, "card-phone.png");
 const cardPhone = NodeFS.readFileSync(CARD_PHONE);
@@ -103,7 +118,7 @@ const { output } = await build({
   input: "made-up-program",
   platform: "browser",
   write: false,
-  transform: { define: { "process.env.NIGHTBOOK_CLOCK": "undefined" } },
+  transform: { define: { "process.env.VIXI_MEMORY_CLOCK": "undefined" } },
   plugins: [
     {
       name: "without-node",
@@ -123,8 +138,8 @@ const world = output[0].code
   // The bundler names each file by its path from here, which is another one in every checkout.
   .replaceAll(/^\/\/ (\.\.\/|\\0).*\n/gm, "");
 NodeFS.writeFileSync(
-  NodePath.join(SITE, "src/lib/nightbook-world.js"),
-  `/* oxlint-disable */\n// Made by scripts/sync-nightbook.mjs from web/mock in Nightbook (MIT). Change it there.\n${world}`,
+  NodePath.join(SITE, "src/lib/vixi-memory-world.js"),
+  `/* oxlint-disable */\n// Made by scripts/sync-vixi-memory.mjs from web/mock in Vixi Memory (MIT). Change it there.\n${world}`,
 );
 
 const commit = NodeChildProcess.execFileSync(
@@ -133,11 +148,12 @@ const commit = NodeChildProcess.execFileSync(
   { encoding: "utf8" },
 ).trim();
 NodeFS.writeFileSync(
-  NodePath.join(SITE, "src/data/nightbook.json"),
+  NodePath.join(SITE, "src/data/vixi-memory.json"),
   `${JSON.stringify(
     {
       commit,
-      cost: { answerTokens, questions, memories, startTokens, modelsMb },
+      cost: { answerTokens, startTokens, startWithTools, modelsMb },
+      finds: { mattering, atOnce, mustKnow },
       compare: { questions: Number(asked), heads: heads.slice(1), tools },
       versions,
     },
@@ -145,4 +161,4 @@ NodeFS.writeFileSync(
     2,
   )}\n`,
 );
-console.log(`The page shows Nightbook ${commit}`);
+console.log(`The page shows Vixi Memory ${commit}`);

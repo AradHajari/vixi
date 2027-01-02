@@ -17,7 +17,7 @@
     "merged": "Gemergt"
   },
   "memoryList": {
-    "title": "Was sich deine Agenten merken",
+    "title": "Was deine KI über dich weiß",
     "saved": "gerade gespeichert",
     "note": "Du kannst alles ansehen, bearbeiten oder vergessen lassen."
   },
@@ -69,32 +69,32 @@
       },
       "memory": {
         "label": "Gedächtnis",
-        "request": "Starte ein neues Projekt, eingerichtet wie mein letztes.",
+        "request": "Plan das Essen für Freitag und kauf dafür ein.",
         "steps": [
-          "Weiß noch, wie du alles einrichtest",
-          "Projekt angelegt",
-          "Deine Lint-Regeln hinzugefügt",
-          "Erste Tests ausgeführt",
-          "Repository vorbereitet"
+          "Weiß noch, was du isst",
+          "Drei Rezepte gefunden",
+          "Menü aufgeschrieben",
+          "Einkaufsliste erstellt",
+          "Warenkorb gefüllt"
         ],
         "result": {
           "rows": [
-            ["Nutzt pnpm", "Claude Code im Mai gesagt"],
-            ["Kleine Pull Requests", "Codex letzte Woche gesagt"]
+            ["Vegetarisch", "Claude im Mai gesagt"],
+            ["Keine Nüsse für Maya", "Codex letzte Woche gesagt"]
           ],
           "remembered": "Gemerkt"
         },
         "approval": {
-          "kind": "GitHub",
-          "title": "Repository anlegen?",
+          "kind": "Einkauf",
+          "title": "Bestellung aufgeben?",
           "rows": [
-            ["Name", "acme/storefront"],
-            ["Sichtbarkeit", "Privat"]
+            ["Artikel", "12"],
+            ["Lieferung", "Freitag, 16 Uhr"]
           ],
-          "allow": "Anlegen",
-          "done": "Repository angelegt"
+          "allow": "Bestellen",
+          "done": "Einkauf bestellt"
         },
-        "follow": "Neues für deine anderen Agenten gemerkt"
+        "follow": "Neues für deine anderen KI-Apps gemerkt"
       },
       "pullRequests": {
         "label": "Pull Requests",
@@ -299,40 +299,51 @@
   "scenes": {
     "memory": {
       "tab": "Gedächtnis",
-      "learnMore": "Mehr über Nightbook",
+      "learnMore": "Mehr über Vixi Memory",
       "title": "Gedächtnis",
-      "prompt": "Füg im Checkout ein Lieferdatum hinzu.",
+      "prompt": "Was soll ich heute Abend kochen? Maya kommt. Sie verträgt keine Nüsse.",
       "status": {
         "recall": "Sehe im Gedächtnis nach …",
         "work": "Codex arbeitet …",
         "ask": "Warte auf dein OK …",
-        "open": "Öffne den Pull Request …"
+        "open": "Setze es auf deine Liste …"
       },
       "steps": [
         ["Sehe im Gedächtnis nach …", "An drei Dinge erinnert"],
-        ["Baue eine Datumsauswahl ein …", "pnpm genutzt, nicht npm"],
-        ["Baue das Feld …", "DatePicker.tsx bearbeitet"],
-        ["Tests laufen …", "61 Tests bestanden"]
+        ["Suche ein Rezept …", "Pilzrisotto gefunden"],
+        ["Prüfe die Zutaten …", "Kein Fleisch, keine Nüsse"],
+        ["Schreibe es auf …", "Rezept für drei notiert"]
       ],
       "approval": {
-        "kind": "Pull Request",
-        "title": "Öffnen?",
-        "change": "Änderung",
-        "reviewer": "Review",
-        "allow": "Pull Request öffnen",
-        "done": "Pull Request #242 geöffnet"
+        "kind": "Einkaufsliste",
+        "title": "Zutaten hinzufügen?",
+        "change": "Zutaten",
+        "changeValue": "5",
+        "list": "Liste",
+        "listValue": "Einkauf",
+        "allow": "Hinzufügen",
+        "done": "Auf der Einkaufsliste"
       },
-      "reply": "Fertig, so wie du es magst: pnpm, eine kleine Änderung, und Maya macht das Review.",
+      "reply": "Pilzrisotto: vegetarisch, ohne Nüsse und in 40 Minuten fertig.",
       "done": "Erledigt",
       "items": [
-        ["Paketmanager", "pnpm, nie npm"],
-        ["Pull Requests", "Klein, mit Test"],
-        ["Checkout-Review", "Maya"],
-        ["Datum", "Die Woche beginnt am Montag"]
+        ["Essen", "Vegetarisch"],
+        ["Unter der Woche", "Höchstens 45 Minuten"],
+        ["Zu Hause", "Kocht für zwei"],
+        ["Maya", "Verträgt keine Nüsse"]
       ],
       "file": {
-        "empty": "Neue Datei",
-        "tests": "61 bestanden"
+        "title": "Pilzrisotto",
+        "empty": "Neue Notiz",
+        "tests": "Ohne Nüsse",
+        "meta": "Für drei · 40 Minuten",
+        "lines": [
+          "250 g Risottoreis",
+          "300 g Pilze",
+          "1 Zwiebel",
+          "Gemüsebrühe",
+          "Butter und Petersilie"
+        ]
       }
     },
     "pullRequests": {

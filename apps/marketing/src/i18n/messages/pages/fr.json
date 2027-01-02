@@ -43,8 +43,8 @@
       "title": "Utiles aussi en dehors de Vixi",
       "lead": "Trois outils open source signés Vixi. Tout agent compatible MCP peut les utiliser.",
       "memory": {
-        "name": "Nightbook",
-        "line": "Une seule mémoire pour tous vos agents."
+        "name": "Vixi Memory",
+        "line": "Une mémoire partagée entre vos fournisseurs d’IA et vos appareils."
       },
       "chrome": {
         "name": "Vixi for Chrome",
@@ -192,7 +192,10 @@
         "Xcode ou outils Android"
       ],
       "terminal": ["Votre propre shell, à côté de la conversation", "Intégré"],
-      "memory": ["Une mémoire partagée par tous vos agents", "S’installe en une commande"],
+      "memory": [
+        "Une mémoire partagée entre vos fournisseurs d’IA et vos appareils",
+        "S’installe en une commande"
+      ],
       "mcp": [
         "Tous les serveurs MCP, ajoutés une fois pour tous les agents",
         "Dans les Paramètres, ou demandez à un agent"
@@ -268,7 +271,7 @@
         },
         {
           "title": "Votre mémoire",
-          "body": "Un dossier dans votre dossier personnel. Ni compte, ni serveur. Vous pouvez y chercher, et tout masquer ou effacer."
+          "body": "Un dossier dans votre dossier personnel. Ni compte, ni serveur. Vous pouvez y chercher, et tout masquer ou effacer. Ce qu’une IA y cherche part chez son fournisseur."
         },
         {
           "title": "L’accès depuis l’extérieur",
@@ -398,7 +401,7 @@
       },
       "memory": {
         "title": "Mémoire",
-        "line": "Dites-le à un agent, et tous le savent."
+        "line": "Dites-le à une IA, et toutes le savent."
       },
       "chrome": {
         "title": "Votre Chrome",

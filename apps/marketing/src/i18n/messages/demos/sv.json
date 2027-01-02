@@ -17,7 +17,7 @@
     "merged": "Mergad"
   },
   "memoryList": {
-    "title": "Det här minns dina agenter",
+    "title": "Det här vet din AI om dig",
     "saved": "sparades nyss",
     "note": "Du kan se, ändra eller radera allt."
   },
@@ -69,32 +69,32 @@
       },
       "memory": {
         "label": "Minne",
-        "request": "Starta ett nytt projekt, upplagt som mitt förra.",
+        "request": "Planera fredagens middag och handla maten.",
         "steps": [
-          "Mindes hur du brukar lägga upp det",
-          "Skapade projektet",
-          "Lade till dina lintregler",
-          "Körde de första testerna",
-          "Förberedde repot"
+          "Mindes vad du äter",
+          "Hittade tre recept",
+          "Skrev menyn",
+          "Gjorde inköpslistan",
+          "Fyllde varukorgen"
         ],
         "result": {
           "rows": [
-            ["Använder pnpm", "Du sa det till Claude Code i maj"],
-            ["Små pull requests", "Du sa det till Codex förra veckan"]
+            ["Vegetariskt", "Du sa det till Claude i maj"],
+            ["Inga nötter för Maya", "Du sa det till Codex förra veckan"]
           ],
           "remembered": "Minns"
         },
         "approval": {
-          "kind": "GitHub",
-          "title": "Skapa repot?",
+          "kind": "Matvaror",
+          "title": "Lägga beställningen?",
           "rows": [
-            ["Namn", "acme/storefront"],
-            ["Synlighet", "Privat"]
+            ["Varor", "12"],
+            ["Leverans", "Fredag 16:00"]
           ],
-          "allow": "Skapa",
-          "done": "Repot skapat"
+          "allow": "Beställ",
+          "done": "Maten är beställd"
         },
-        "follow": "Sparade det nya till dina andra agenter"
+        "follow": "Sparade det nya till dina andra AI-appar"
       },
       "pullRequests": {
         "label": "Pull requests",
@@ -299,40 +299,51 @@
   "scenes": {
     "memory": {
       "tab": "Minne",
-      "learnMore": "Läs mer om Nightbook",
+      "learnMore": "Läs mer om Vixi Memory",
       "title": "Minne",
-      "prompt": "Lägg till leveransdatum i kassan.",
+      "prompt": "Vad ska jag laga i kväll? Maya kommer. Hon tål inte nötter.",
       "status": {
         "recall": "Kollar minnet…",
         "work": "Codex jobbar…",
         "ask": "Väntar på ditt OK…",
-        "open": "Öppnar pull requesten…"
+        "open": "Lägger till i din lista…"
       },
       "steps": [
         ["Kollar minnet…", "Mindes tre saker"],
-        ["Lägger till en datumväljare…", "Använde pnpm, inte npm"],
-        ["Bygger fältet…", "Ändrade DatePicker.tsx"],
-        ["Kör testerna…", "61 tester godkända"]
+        ["Letar efter ett recept…", "Hittade svamprisotto"],
+        ["Kollar ingredienserna…", "Inget kött, inga nötter"],
+        ["Skriver ner det…", "Skrev receptet för tre"]
       ],
       "approval": {
-        "kind": "Pull request",
-        "title": "Öppna den?",
-        "change": "Ändring",
-        "reviewer": "Granskare",
-        "allow": "Öppna pull request",
-        "done": "Pull request #242 öppnad"
+        "kind": "Inköpslista",
+        "title": "Lägga till ingredienserna?",
+        "change": "Varor",
+        "changeValue": "5",
+        "list": "Lista",
+        "listValue": "Matvaror",
+        "allow": "Lägg till",
+        "done": "Tillagt i Matvaror"
       },
-      "reply": "Klart, som du vill ha det: pnpm, en liten ändring och Maya som granskare.",
+      "reply": "Svamprisotto: vegetarisk, utan nötter och klar på 40 minuter.",
       "done": "Klart",
       "items": [
-        ["Pakethanterare", "pnpm, aldrig npm"],
-        ["Pull requests", "Små, med ett test"],
-        ["Granskare för kassan", "Maya"],
-        ["Datum", "Veckan börjar på måndag"]
+        ["Mat", "Vegetariskt"],
+        ["Vardagar", "Högst 45 minuter"],
+        ["Hemma", "Lagar mat för två"],
+        ["Maya", "Tål inte nötter"]
       ],
       "file": {
-        "empty": "Ny fil",
-        "tests": "61 godkända"
+        "title": "Svamprisotto",
+        "empty": "Ny anteckning",
+        "tests": "Inga nötter",
+        "meta": "För tre · 40 minuter",
+        "lines": [
+          "250 g risottoris",
+          "300 g svamp",
+          "1 lök",
+          "Grönsaksbuljong",
+          "Smör och persilja"
+        ]
       }
     },
     "pullRequests": {

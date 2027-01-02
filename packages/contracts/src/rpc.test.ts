@@ -70,6 +70,20 @@ describe("WebSocket RPC contracts", () => {
     ).toBe(true);
   });
 
+  it("understands the memory of a server or client from before it was called Vixi Memory", () => {
+    const page = WsRpcGroup.requests.get("nightbook.page");
+    if (page === undefined) throw new Error("nightbook.page is not registered");
+    const decodeAnswer = Schema.decodeUnknownExit(page.successSchema);
+    const decodeError = Schema.decodeUnknownExit(page.errorSchema);
+    const answer = { installed: true, version: "0.2.1", html: "<html></html>", hasOldNotes: false };
+    const error = { _tag: "NightbookError", message: "No answer.", help: null, needs: null };
+    expect(Exit.isSuccess(decodeAnswer(answer))).toBe(true);
+    expect(Exit.isSuccess(decodeError(error))).toBe(true);
+    expect(WsRpcGroup.requests.has("nightbook.request")).toBe(true);
+    expect(WsRpcGroup.requests.has("nightbook.card")).toBe(true);
+    expect(WsRpcGroup.requests.has("nightbook.bringOldNotes")).toBe(true);
+  });
+
   it("lets the server pick a new worktree's folder", () => {
     const createWorktree = WsRpcGroup.requests.get(WS_METHODS.vcsCreateWorktree);
     if (createWorktree === undefined) throw new Error("vcs.createWorktree is not registered");

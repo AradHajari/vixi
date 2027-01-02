@@ -43,8 +43,8 @@
       "title": "Auch außerhalb von Vixi nützlich",
       "lead": "Drei Open-Source-Werkzeuge von Vixi. Jeder Agent, der MCP spricht, kann sie nutzen.",
       "memory": {
-        "name": "Nightbook",
-        "line": "Ein Gedächtnis für alle deine Agenten."
+        "name": "Vixi Memory",
+        "line": "Ein Gedächtnis, geteilt über alle deine KI-Anbieter und Geräte."
       },
       "chrome": {
         "name": "Vixi for Chrome",
@@ -196,7 +196,7 @@
       ],
       "terminal": ["Deine eigene Shell, neben dem Chat", "Integriert"],
       "memory": [
-        "Ein Gedächtnis, das sich alle deine Agenten teilen",
+        "Ein Gedächtnis, geteilt über alle deine KI-Anbieter und Geräte",
         "Mit einem Befehl eingerichtet"
       ],
       "mcp": [
@@ -274,7 +274,7 @@
         },
         {
           "title": "Das Gedächtnis",
-          "body": "Ein Ordner in deinem Benutzerordner. Kein Konto, kein Server. Du kannst darin suchen und alles ausblenden oder löschen."
+          "body": "Ein Ordner in deinem Benutzerordner. Kein Konto, kein Server. Du kannst darin suchen und alles ausblenden oder löschen. Was eine KI darin nachschlägt, geht an ihren Anbieter."
         },
         {
           "title": "Zugriff von außen",
@@ -404,7 +404,7 @@
       },
       "memory": {
         "title": "Gedächtnis",
-        "line": "Sag es einem Agenten, und alle wissen es."
+        "line": "Sag es einer KI, und alle wissen es."
       },
       "chrome": {
         "title": "Dein Chrome",

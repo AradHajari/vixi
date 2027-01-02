@@ -59,11 +59,10 @@ export default defineConfig({
     ],
   },
   // Pages that are gone and that others still link to.
-  redirects: [
-    { from: "/vixi-memory", to: "/nightbook" },
-    { from: "/vixi-memory-paper", to: "/nightbook-paper" },
-    { from: "/vixi-memory-security", to: "/nightbook-security" },
-  ],
+  redirects: ["", "-comparison", "-design", "-paper", "-security", "-sharing"].map((page) => ({
+    from: `/nightbook${page}`,
+    to: `/vixi-memory${page}`,
+  })),
   ai: { openInChat: false },
   feedback: false,
   seo: { robots: false },

@@ -312,7 +312,7 @@ import { commandFeatureUsage, featureUsage } from "./telemetry/FeatureUsage.ts";
 import type { TelemetryOwner } from "./telemetry/Identify.ts";
 import * as UsageService from "./usage/UsageService.ts";
 import * as TraceDiagnostics from "./diagnostics/TraceDiagnostics.ts";
-import * as NightbookService from "./nightbook/NightbookService.ts";
+import * as VixiMemoryService from "./vixiMemory/VixiMemoryService.ts";
 import * as TriageService from "./triage/TriageService.ts";
 import * as PullRequestService from "./pullRequest/PullRequestService.ts";
 import * as IssueService from "./issue/IssueService.ts";
@@ -3467,7 +3467,7 @@ const layerWsRpc = (
         );
         const processDiagnostics = yield* ProcessDiagnostics.ProcessDiagnostics;
         const triage = yield* TriageService.TriageService;
-        const nightbook = yield* NightbookService.NightbookService;
+        const vixiMemory = yield* VixiMemoryService.VixiMemoryService;
         const hostResources = yield* HostResources.HostResources;
         const processResourceMonitor = yield* ProcessResourceMonitor.ProcessResourceMonitor;
         const relayClient = yield* RelayClient.RelayClient;
@@ -4371,10 +4371,10 @@ const layerWsRpc = (
           [WS_METHODS.serverRefreshUsageRates]: (_input) => usage.refreshRates,
           [WS_METHODS.serverCheckOtlpEndpoint]: (input) => otlpEndpointCheck.check(input),
           [WS_METHODS.serverListTextGeneratorModels]: (input) => textGenerators.listModels(input),
-          [WS_METHODS.nightbookPage]: () => nightbook.page(),
-          [WS_METHODS.nightbookRequest]: (input) => nightbook.request(input),
-          [WS_METHODS.nightbookCard]: (input) => nightbook.card(input),
-          [WS_METHODS.nightbookBringOldNotes]: () => nightbook.bringOldNotes(),
+          [WS_METHODS.vixiMemoryPage]: () => vixiMemory.page(),
+          [WS_METHODS.vixiMemoryRequest]: (input) => vixiMemory.request(input),
+          [WS_METHODS.vixiMemoryCard]: (input) => vixiMemory.card(input),
+          [WS_METHODS.vixiMemoryBringOldNotes]: (input) => vixiMemory.bringOldNotes(input),
           [WS_METHODS.serverPrepareTriage]: (input) => triage.prepare(input),
           [WS_METHODS.serverSignalProcess]: (input) => processDiagnostics.signal(input),
           [WS_METHODS.cloudGetRelayClientStatus]: (_input) => relayClient.resolve,

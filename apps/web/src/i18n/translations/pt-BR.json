@@ -16969,34 +16969,41 @@
   "ee028b4f46a2c336": "CPU",
   "09cc0b4b5cb9b64b": "Memória",
   "dfcff732f1aa39e6": "Conecte-se a um computador cujas configurações você possa alterar para ver a memória dele.",
-  "74b25466b36fc47f": "O Nightbook está parado.",
   "f0a0e84b2aa03ece": "A janela parou.",
   "7a4e5e17bc86fd03": "Iniciar",
-  "73f23c160081ea7b": [
-    "O Nightbook dá a todos os seus agentes uma só memória. Para instalá-lo, execute isto em um terminal em ",
+  "19c5ce3e6903204f": [
+    "O Vixi Memory é uma memória de código aberto, compartilhada entre seus provedores de IA e dispositivos. Para instalá-lo, execute isto em um terminal em ",
     {
       "i": 1,
       "v": "v"
     },
     ":"
   ],
-  "9049f59d2e9399ce": [
-    "Suas notas da antiga memória do Vixi ainda estão em ",
+  "1d68a10cd7a7a1f9": [
+    "O Nightbook agora se chama Vixi Memory. Para atualizá-lo, execute isto em um terminal em ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " e depois reinicie seus apps de IA. Sua memória é mantida. Atualize também seus outros computadores."
+  ],
+  "2c6aa611c3028826": [
+    "Há notas de um Vixi Memory mais antigo em ",
     {
       "t": "code",
       "i": 1,
       "c": "~/.vixi-memory"
     },
-    ". O Nightbook pode trazê-las, e você aprova lá as que estiverem certas."
+    ". Você pode trazê-las e aprovar no mapa as que estiverem certas."
   ],
   "a7d58f4eefcc01b5": "Trazer as notas",
   "b7e0f99f446f0b71": "Não, obrigado",
-  "d3bf93f9f2106cd7": "O Nightbook foi atualizado. Se você digitou aqui algo que não está salvo, copie antes de carregar a nova janela.",
+  "2f10907c677a06c0": "O Vixi Memory foi atualizado. Se você digitou aqui algo que não está salvo, copie antes de carregar a nova janela.",
   "c66ddeff7e8f893d": "Carregar a nova janela",
-  "d7ed7f2cd6418655": "O Nightbook não está instalado neste computador.",
-  "dd278f3f1dd49596": "O Nightbook está parado.",
-  "18a4c3afb4a9f1cd": "O Nightbook foi atualizado.",
-  "28e59874b8891a7f": "O Nightbook foi atualizado. Saia da tela cheia para continuar.",
+  "0e8e102fc13bfd7a": "O Vixi Memory não está instalado neste computador.",
+  "1c23f6ab99c6192a": "O Vixi Memory está parado.",
+  "50ad4a1208c26dbc": "O Vixi Memory foi atualizado.",
+  "1e92a8c5ff9b585e": "O Vixi Memory foi atualizado. Saia da tela cheia para continuar.",
   "eb630eef24d5c30a": "PID",
   "6d1395f41c06e0c9": "Tipo",
   "a2d779b25fa4a143": "Encerrar",

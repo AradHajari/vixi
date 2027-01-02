@@ -1,9 +1,9 @@
 import { McpAppHostRefusal } from "@t3tools/client-runtime/mcp-apps";
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
 import {
-  isNightbookError,
+  isVixiMemoryError,
   type EnvironmentId,
-  type NightbookRequestInput,
+  type VixiMemoryRequestInput,
 } from "@t3tools/contracts";
 import {
   injectMcpAppCsp,
@@ -15,35 +15,35 @@ import { useRef, useState } from "react";
 
 import { useStableCallback } from "~/hooks/useStableCallback";
 import { randomUUID } from "~/lib/utils";
-import { nightbookEnvironment } from "~/state/nightbook";
+import { vixiMemoryEnvironment } from "~/state/vixiMemory";
 import { useAtomCommand } from "~/state/use-atom-command";
 
-import { nightbookRequests } from "./nightbookHost";
+import { vixiMemoryRequests } from "./vixiMemoryHost";
 
-/** Asks Nightbook on this computer, and refuses in the words its page shows. */
-export function useNightbookRequest(
+/** Asks Vixi Memory on this computer, and refuses in the words its page shows. */
+export function useVixiMemoryRequest(
   environmentId: EnvironmentId,
-  /** Nightbook was stopped, or another version than the one of the page runs now. */
+  /** Vixi Memory was stopped, or another version than the one of the page runs now. */
   onGone: (why: "stopped" | "updated") => void,
 ) {
   const gt = useGT();
-  const send = useAtomCommand(nightbookEnvironment.request, { reportFailure: false });
-  return async (input: NightbookRequestInput) => {
+  const send = useAtomCommand(vixiMemoryEnvironment.request, { reportFailure: false });
+  return async (input: VixiMemoryRequestInput) => {
     const result = await send({ environmentId, input });
     if (result._tag !== "Success") {
       const error = squashAtomCommandFailure(result);
-      if (!isNightbookError(error)) throw error;
+      if (!isVixiMemoryError(error)) throw error;
       const { message, help, needs, isNotFound = false } = error;
       throw new McpAppHostRefusal({ message, data: { error: message, help, needs }, isNotFound });
     }
     if (!result.value.installed) {
-      throw new McpAppHostRefusal({ message: gt`Nightbook is not installed on this computer.` });
+      throw new McpAppHostRefusal({ message: gt`Vixi Memory is not installed on this computer.` });
     }
     if (result.value.running === true) return result.value.answer;
     onGone(result.value.running === false ? "stopped" : "updated");
     throw new McpAppHostRefusal({
       message:
-        result.value.running === false ? gt`Nightbook is stopped.` : gt`Nightbook was updated.`,
+        result.value.running === false ? gt`Vixi Memory is stopped.` : gt`Vixi Memory was updated.`,
     });
   };
 }
@@ -57,36 +57,37 @@ function framed(html: string) {
 /** Whose page a card is, and what its frame shows. */
 interface Found {
   readonly attachmentId: string;
-  /** The version whose page it is, or null for a page that is not Nightbook's. */
+  /** The version whose page it is, or null for a page that is not Vixi Memory's. */
   readonly version: string | null;
   readonly page: ReturnType<typeof framed> | undefined;
 }
 
 /**
- * What an agent did with the memory, shown in the chat by Nightbook's own page. That page gets the
- * person's rights, as on the Memory page. One that only says it is Nightbook's stays with its agent.
- * In place of one from another version of Nightbook comes `page`, from the version that runs now.
+ * What an agent did with the memory, shown in the chat by Vixi Memory's own page. That page gets the
+ * person's rights, as on the Memory page. One that only says it is Vixi Memory's stays with its agent.
+ * In place of one from another version of Vixi Memory comes `page`, from the version that runs now.
  */
-export function useNightbookCard(
+export function useVixiMemoryCard(
   environmentId: EnvironmentId,
   app: McpAppReference,
   isFullscreen: boolean,
 ) {
   const gt = useGT();
-  const check = useAtomCommand(nightbookEnvironment.card, { reportFailure: false });
+  const check = useAtomCommand(vixiMemoryEnvironment.card, { reportFailure: false });
   const { attachmentId } = app;
   const [found, setFound] = useState<Found>();
   const [shown, setShown] = useState(found);
   const known = shown?.attachmentId === attachmentId ? shown : undefined;
   // Full screen is the whole window, and the person may be typing in it. So a page that is there
-  // already stays until they leave it, even if Nightbook was updated meanwhile.
+  // already stays until they leave it, even if Vixi Memory was updated meanwhile.
   if (shown !== found && !(isFullscreen && known)) setShown(found);
 
   // The app asks when it opens the card, and the page a moment later. That is one question.
   const asking = useRef<{ readonly id: string; readonly answer: ReturnType<typeof check> }>(null);
   const askWhose = (start: boolean) => {
     if (!start && asking.current?.id === attachmentId) return asking.current.answer;
-    const answer = check({ environmentId, input: { attachmentId, start } });
+    const input = { attachmentId, start, knowsVixiMemory: true };
+    const answer = check({ environmentId, input });
     asking.current = { id: attachmentId, answer };
     void answer.then(() => {
       asking.current = null;
@@ -99,7 +100,7 @@ export function useNightbookCard(
     const result = await askWhose(start);
     if (result._tag !== "Success") return null;
     if (result.value === "stopped") {
-      throw new McpAppHostRefusal({ message: gt`Nightbook is stopped.` });
+      throw new McpAppHostRefusal({ message: gt`Vixi Memory is stopped.` });
     }
     const { version, html } =
       result.value === "other" ? { version: null, html: null } : result.value;
@@ -109,15 +110,15 @@ export function useNightbookCard(
     return next;
   };
 
-  const request = useNightbookRequest(environmentId, (why) => {
+  const request = useVixiMemoryRequest(environmentId, (why) => {
     if (why === "updated") void find(false).catch(() => {});
   });
 
-  /** Null for a page that is not Nightbook's. `clicked`: the person asks, not the page by itself. */
+  /** Null for a page that is not Vixi Memory's. `clicked`: the person asks, not the page by itself. */
   const requests = useStableCallback(async (clicked: () => boolean) => {
-    if (!app.resourceUri.startsWith("ui://nightbook/")) return null;
+    if (!/^ui:\/\/(?:vixi-memory|nightbook)\//.test(app.resourceUri)) return null;
     if (known && found !== shown) {
-      const message = gt`Nightbook was updated. Exit full screen to go on.`;
+      const message = gt`Vixi Memory was updated. Exit full screen to go on.`;
       throw new McpAppHostRefusal({ message });
     }
     const own = known ?? (await find(clicked()));
@@ -126,7 +127,7 @@ export function useNightbookCard(
     if (known === undefined && own?.page) {
       throw new McpAppHostRefusal({ message: "The app document was closed." });
     }
-    return nightbookRequests((input) =>
+    return vixiMemoryRequests((input) =>
       request({ ...input, version, start: input.method !== "GET" || clicked() }),
     );
   });

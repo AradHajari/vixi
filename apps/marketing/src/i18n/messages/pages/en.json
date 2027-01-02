@@ -43,8 +43,8 @@
       "title": "Works outside Vixi too",
       "lead": "Three open-source tools from Vixi. Any agent that speaks MCP can use them.",
       "memory": {
-        "name": "Nightbook",
-        "line": "One memory for all your agents."
+        "name": "Vixi Memory",
+        "line": "One memory, shared across your AI providers and devices."
       },
       "chrome": {
         "name": "Vixi for Chrome",
@@ -180,7 +180,10 @@
         "Xcode or Android tools"
       ],
       "terminal": ["Your own shell, next to the chat", "Built in"],
-      "memory": ["One memory shared by all your agents", "One command to set up"],
+      "memory": [
+        "One memory, shared across your AI providers and devices",
+        "One command to set up"
+      ],
       "mcp": ["Any MCP server, added once for every agent", "Settings, or ask an agent"],
       "onepassword": ["Keys stay in your vault until an agent needs one", "1Password CLI"]
     },
@@ -238,7 +241,7 @@
         },
         {
           "title": "Your memory",
-          "body": "A folder in your home folder. No account and no server. You can search it, and hide or erase anything in it."
+          "body": "A folder in your home folder. No account and no server. You can search it, and hide or erase anything in it. What an AI looks up in it goes to its provider."
         },
         {
           "title": "Reaching it from outside",
@@ -366,7 +369,7 @@
         "title": "Phone and computer",
         "line": "Ask from your phone. Your computer does the work."
       },
-      "memory": { "title": "Memory", "line": "Tell one agent once, and they all know." },
+      "memory": { "title": "Memory", "line": "Tell one AI once, and they all know it." },
       "chrome": { "title": "Your Chrome", "line": "Work in the sites where you are signed in." },
       "computer": {
         "title": "Your computer",

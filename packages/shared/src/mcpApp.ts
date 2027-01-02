@@ -117,7 +117,8 @@ export function readMcpAppReference(value: unknown): McpAppReference | undefined
     attachmentId,
     server,
     tool,
-    resourceUri,
+    // By this address also a client from before Vixi Memory had its name knows the cards of it.
+    resourceUri: resourceUri.replace(/^ui:\/\/vixi-memory\//, "ui://nightbook/"),
     ...(csp === undefined ? {} : { csp }),
     ...(permissions === undefined ? {} : { permissions }),
     ...(typeof value.prefersBorder === "boolean" ? { prefersBorder: value.prefersBorder } : {}),

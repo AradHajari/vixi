@@ -79,8 +79,8 @@
       "shared": "Wspólne dla wszystkich agentów",
       "inApp": "W aplikacji",
       "memory": {
-        "label": "Nightbook",
-        "line": "Powiedz jednemu agentowi. Zapamiętają wszyscy."
+        "label": "Vixi Memory",
+        "line": "Powiedz jednej AI. Wiedzą wszystkie."
       },
       "chrome": {
         "label": "Vixi for Chrome",
@@ -305,8 +305,8 @@
         },
         "memory": {
           "name": "Pamięć",
-          "line": "Każdy agent wie to, co usłyszał poprzedni.",
-          "done": "Używają jej wszyscy agenci"
+          "line": "Co powiesz jednej AI, wiedzą też pozostałe.",
+          "done": "Wie o tym każda twoja AI"
         },
         "chrome": {
           "name": "Twój Chrome",
@@ -347,10 +347,10 @@
           "pr": "Napraw podwójne obciążenie w kasie"
         },
         "memory": {
-          "told": "Claude Code wie od ciebie",
-          "fact": "W tym repo zawsze używaj pnpm.",
-          "f1": "Codex to stosuje",
-          "f2": "OpenCode to stosuje"
+          "told": "Claude wie od ciebie",
+          "fact": "Jem wegetariańsko.",
+          "f1": "Codex o tym wie",
+          "f2": "Gemini o tym wie"
         },
         "chrome": {
           "tab": "Panel sprzedaży",
@@ -394,7 +394,7 @@
         },
         "memory": {
           "name": "Wspólna pamięć",
-          "line": "Jedna pamięć dla wszystkich agentów, na twoim komputerze."
+          "line": "Jedna pamięć, wspólna dla twoich dostawców AI i urządzeń."
         },
         "chrome": {
           "name": "Twój Chrome",
@@ -496,23 +496,23 @@
       "download": "Wszystkie pliki do pobrania"
     },
     "memory": {
-      "title": "Powiedz jednemu agentowi. Zapamiętają wszyscy.",
-      "lead": "Claude Code, Codex i pozostali mają wspólną pamięć, zapisaną na twoim komputerze.",
+      "title": "Powiedz jednej AI. Wiedzą wszystkie.",
+      "lead": "Vixi Memory jest open source i wspólna dla twoich dostawców AI i urządzeń. Jest zapisana na twoich własnych komputerach.",
       "now": {
-        "label": "Poniedziałek · Claude Code",
-        "you": "Tutaj używaj pnpm, nigdy npm.",
+        "label": "Poniedziałek · Claude",
+        "you": "Jem wegetariańsko. Zapamiętaj to.",
         "agent": "Jasne. Zapamiętam to.",
         "saved": "Zapisano w pamięci"
       },
       "later": {
         "label": "Czwartek · Codex",
-        "you": "Dodaj w kasie wybór daty.",
-        "agent": "Gotowe. Dodane przez pnpm.",
+        "you": "Co ugotować dziś wieczorem?",
+        "agent": "Risotto z grzybami. Jest wegetariańskie i gotowe w 40 minut.",
         "used": "Skorzystano z pamięci"
       },
       "panel": {
-        "title": "Co pamiętają twoi agenci",
-        "items": ["Tylko pnpm, nigdy npm", "Małe pull requesty", "Wydania w czwartki"],
+        "title": "Co twoja AI wie o tobie",
+        "items": ["Je wegetariańsko", "Lubi krótkie e-maile", "Tylko pnpm, nigdy npm"],
         "edit": "Edytuj",
         "delete": "Usuń",
         "note": "Zobacz, edytuj lub usuń cokolwiek, kiedy chcesz."

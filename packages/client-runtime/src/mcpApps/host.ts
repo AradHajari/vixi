@@ -39,7 +39,9 @@ export interface McpAppHostContext {
     readonly left: number;
   };
   readonly toolInfo?: { readonly tool: unknown };
-  /** Not in the protocol: tells Nightbook's own window that it may change the memory. */
+  /** Not in the protocol: tells Vixi Memory's own window that it may change the memory. */
+  readonly "vixi-memory"?: { readonly write: boolean };
+  /** The same for a window of before version 0.3, when it was called Nightbook. */
   readonly nightbook?: { readonly write: boolean };
 }
 

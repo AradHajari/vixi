@@ -16846,34 +16846,41 @@
   "ee028b4f46a2c336": "CPU",
   "09cc0b4b5cb9b64b": "Minne",
   "dfcff732f1aa39e6": "Anslut till en dator vars inställningar du får ändra för att se dess minne.",
-  "74b25466b36fc47f": "Nightbook är stoppat.",
   "f0a0e84b2aa03ece": "Fönstret stoppades.",
   "7a4e5e17bc86fd03": "Starta",
-  "73f23c160081ea7b": [
-    "Nightbook ger alla dina agenter ett gemensamt minne. Installera det genom att köra detta i en terminal på ",
+  "19c5ce3e6903204f": [
+    "Vixi Memory är ett minne med öppen källkod som delas mellan dina AI-leverantörer och enheter. Installera det genom att köra detta i en terminal på ",
     {
       "i": 1,
       "v": "v"
     },
     ":"
   ],
-  "9049f59d2e9399ce": [
-    "Dina anteckningar från Vixis gamla minne finns kvar i ",
+  "1d68a10cd7a7a1f9": [
+    "Nightbook heter nu Vixi Memory. Uppdatera det genom att köra detta i en terminal på ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " och starta sedan om dina AI-appar. Ditt minne följer med. Uppdatera även dina andra datorer."
+  ],
+  "2c6aa611c3028826": [
+    "Det finns anteckningar från ett äldre Vixi Memory i ",
     {
       "t": "code",
       "i": 1,
       "c": "~/.vixi-memory"
     },
-    ". Nightbook kan ta över dem, och du godkänner de rätta där."
+    ". Du kan ta över dem och godkänna de rätta på kartan."
   ],
   "a7d58f4eefcc01b5": "Ta med dem",
   "b7e0f99f446f0b71": "Nej tack",
-  "d3bf93f9f2106cd7": "Nightbook har uppdaterats. Om du har skrivit något här som inte är sparat, kopiera det innan du läser in det nya fönstret.",
+  "2f10907c677a06c0": "Vixi Memory har uppdaterats. Om du har skrivit något här som inte är sparat, kopiera det innan du läser in det nya fönstret.",
   "c66ddeff7e8f893d": "Läs in det nya fönstret",
-  "d7ed7f2cd6418655": "Nightbook är inte installerat på den här datorn.",
-  "dd278f3f1dd49596": "Nightbook är stoppat.",
-  "18a4c3afb4a9f1cd": "Nightbook har uppdaterats.",
-  "28e59874b8891a7f": "Nightbook har uppdaterats. Avsluta helskärm för att fortsätta.",
+  "0e8e102fc13bfd7a": "Vixi Memory är inte installerat på den här datorn.",
+  "1c23f6ab99c6192a": "Vixi Memory är stoppat.",
+  "50ad4a1208c26dbc": "Vixi Memory har uppdaterats.",
+  "1e92a8c5ff9b585e": "Vixi Memory har uppdaterats. Avsluta helskärm för att fortsätta.",
   "eb630eef24d5c30a": "PID",
   "6d1395f41c06e0c9": "Typ",
   "a2d779b25fa4a143": "Döda",

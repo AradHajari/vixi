@@ -252,7 +252,7 @@ export const REEL: readonly ReelFilm[] = [
   {
     id: "memory",
     pose: "memory",
-    steps: ["memory", "terminal", "files", "terminal", "github"],
+    steps: ["memory", "chrome", "files", "sheet", "chrome"],
     memory: 0,
     follow: "memory",
     result: (t, dt) => <Remembered t={t} dt={dt} />,

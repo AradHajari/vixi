@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "stage:install-scripts": "node scripts/stage-install-scripts.mjs",
-    "sync:nightbook": "node scripts/sync-nightbook.mjs",
+    "sync:vixi-memory": "node scripts/sync-vixi-memory.mjs",
     "dev": "node scripts/stage-install-scripts.mjs && node scripts/stage-posters.mjs && astro dev",
     "preview": "astro preview",
     "test": "vp test run"

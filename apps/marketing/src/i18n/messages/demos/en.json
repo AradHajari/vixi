@@ -17,7 +17,7 @@
     "merged": "Merged"
   },
   "memoryList": {
-    "title": "What your agents remember",
+    "title": "What your AI knows about you",
     "saved": "saved just now",
     "note": "You can see, edit or forget all of it."
   },
@@ -69,32 +69,32 @@
       },
       "memory": {
         "label": "Memory",
-        "request": "Start a new project, set up like my last one.",
+        "request": "Plan Friday’s dinner and get the groceries.",
         "steps": [
-          "Remembered how you set things up",
-          "Created the project",
-          "Added your lint rules",
-          "Ran the first tests",
-          "Prepared the repository"
+          "Remembered what you eat",
+          "Found three recipes",
+          "Wrote the menu",
+          "Made the shopping list",
+          "Filled your basket"
         ],
         "result": {
           "rows": [
-            ["Uses pnpm", "You told Claude Code in May"],
-            ["Small pull requests", "You told Codex last week"]
+            ["Vegetarian", "You told Claude in May"],
+            ["No nuts for Maya", "You told Codex last week"]
           ],
           "remembered": "Remembered"
         },
         "approval": {
-          "kind": "GitHub",
-          "title": "Create the repository?",
+          "kind": "Groceries",
+          "title": "Place the order?",
           "rows": [
-            ["Name", "acme/storefront"],
-            ["Visibility", "Private"]
+            ["Items", "12"],
+            ["Delivery", "Friday, 4 pm"]
           ],
-          "allow": "Create",
-          "done": "Repository created"
+          "allow": "Order",
+          "done": "Groceries ordered"
         },
-        "follow": "Saved what’s new for your other agents"
+        "follow": "Saved what’s new for your other AI apps"
       },
       "pullRequests": {
         "label": "Pull requests",
@@ -299,40 +299,51 @@
   "scenes": {
     "memory": {
       "tab": "Memory",
-      "learnMore": "Learn more about Nightbook",
+      "learnMore": "Learn more about Vixi Memory",
       "title": "Memory",
-      "prompt": "Add a delivery date to checkout.",
+      "prompt": "What should I cook tonight? Maya is coming. She can’t eat nuts.",
       "status": {
         "recall": "Checking memory…",
         "work": "Codex is working…",
         "ask": "Waiting for your OK…",
-        "open": "Opening the pull request…"
+        "open": "Adding to your list…"
       },
       "steps": [
         ["Checking memory…", "Remembered three things"],
-        ["Adding a date picker…", "Used pnpm, not npm"],
-        ["Building the field…", "Edited DatePicker.tsx"],
-        ["Running the tests…", "61 tests passed"]
+        ["Looking for a recipe…", "Found a mushroom risotto"],
+        ["Checking the ingredients…", "No meat, no nuts"],
+        ["Writing it down…", "Wrote the recipe for three"]
       ],
       "approval": {
-        "kind": "Pull request",
-        "title": "Open it?",
-        "change": "Change",
-        "reviewer": "Reviewer",
-        "allow": "Open pull request",
-        "done": "Pull request #242 opened"
+        "kind": "Shopping list",
+        "title": "Add what you need?",
+        "change": "Items",
+        "changeValue": "5",
+        "list": "List",
+        "listValue": "Groceries",
+        "allow": "Add to list",
+        "done": "Added to Groceries"
       },
-      "reply": "Done, the way you like it: pnpm, a small change, and Maya to review.",
+      "reply": "Mushroom risotto: vegetarian, no nuts, and ready in 40 minutes.",
       "done": "Done",
       "items": [
-        ["Package manager", "pnpm, never npm"],
-        ["Pull requests", "Small, with a test"],
-        ["Checkout reviewer", "Maya"],
-        ["Dates", "Weeks start on Monday"]
+        ["Food", "Vegetarian"],
+        ["Weekdays", "45 minutes at most"],
+        ["At home", "Cooks for two"],
+        ["Maya", "Can’t eat nuts"]
       ],
       "file": {
-        "empty": "New file",
-        "tests": "61 passed"
+        "title": "Mushroom risotto",
+        "empty": "New note",
+        "tests": "No nuts",
+        "meta": "For three · 40 minutes",
+        "lines": [
+          "250 g risotto rice",
+          "300 g mushrooms",
+          "1 onion",
+          "Vegetable stock",
+          "Butter and parsley"
+        ]
       }
     },
     "pullRequests": {

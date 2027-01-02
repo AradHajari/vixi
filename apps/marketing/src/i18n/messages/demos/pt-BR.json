@@ -17,7 +17,7 @@
     "merged": "Mesclado"
   },
   "memoryList": {
-    "title": "O que seus agentes lembram",
+    "title": "O que sua IA sabe sobre você",
     "saved": "salvo agora mesmo",
     "note": "Você pode ver, editar ou esquecer tudo."
   },
@@ -69,32 +69,32 @@
       },
       "memory": {
         "label": "Memória",
-        "request": "Comece um projeto novo, configurado como o último.",
+        "request": "Planeje o jantar de sexta e faça as compras.",
         "steps": [
-          "Lembrou como você configura tudo",
-          "Criou o projeto",
-          "Adicionou suas regras de lint",
-          "Rodou os primeiros testes",
-          "Preparou o repositório"
+          "Lembrou o que você come",
+          "Achou três receitas",
+          "Escreveu o cardápio",
+          "Fez a lista de compras",
+          "Encheu o carrinho"
         ],
         "result": {
           "rows": [
-            ["Usa pnpm", "Você contou para o Claude Code em maio"],
-            ["Pull requests pequenos", "Você contou para o Codex na semana passada"]
+            ["Dieta vegetariana", "Você contou para o Claude em maio"],
+            ["Sem nozes para a Maya", "Você contou para o Codex na semana passada"]
           ],
           "remembered": "Lembrado"
         },
         "approval": {
-          "kind": "GitHub",
-          "title": "Criar o repositório?",
+          "kind": "Mercado",
+          "title": "Fazer o pedido?",
           "rows": [
-            ["Nome", "acme/storefront"],
-            ["Visibilidade", "Privado"]
+            ["Itens", "12"],
+            ["Entrega", "Sexta, 16h"]
           ],
-          "allow": "Criar",
-          "done": "Repositório criado"
+          "allow": "Pedir",
+          "done": "Compras pedidas"
         },
-        "follow": "Salvou as novidades para os outros agentes"
+        "follow": "Novidades salvas para outros apps de IA"
       },
       "pullRequests": {
         "label": "Pull requests",
@@ -299,40 +299,51 @@
   "scenes": {
     "memory": {
       "tab": "Memória",
-      "learnMore": "Saiba mais sobre o Nightbook",
+      "learnMore": "Saiba mais sobre o Vixi Memory",
       "title": "Memória",
-      "prompt": "Adicione uma data de entrega ao checkout.",
+      "prompt": "O que eu cozinho hoje à noite? A Maya vem. Ela não pode comer nozes.",
       "status": {
         "recall": "Consultando a memória…",
         "work": "O Codex está trabalhando…",
         "ask": "Esperando o seu OK…",
-        "open": "Abrindo o pull request…"
+        "open": "Adicionando à sua lista…"
       },
       "steps": [
         ["Consultando a memória…", "Lembrou de três coisas"],
-        ["Adicionando um seletor de data…", "Usou pnpm, não npm"],
-        ["Criando o campo…", "Editou DatePicker.tsx"],
-        ["Rodando os testes…", "61 testes passaram"]
+        ["Procurando uma receita…", "Achou um risoto de cogumelos"],
+        ["Conferindo os ingredientes…", "Sem carne e sem nozes"],
+        ["Anotando…", "Escreveu a receita para três"]
       ],
       "approval": {
-        "kind": "Pull request",
-        "title": "Abrir?",
-        "change": "Alteração",
-        "reviewer": "Revisora",
-        "allow": "Abrir pull request",
-        "done": "Pull request #242 aberto"
+        "kind": "Lista de compras",
+        "title": "Adicionar o que falta?",
+        "change": "Itens",
+        "changeValue": "5",
+        "list": "Lista",
+        "listValue": "Mercado",
+        "allow": "Adicionar",
+        "done": "Adicionado ao mercado"
       },
-      "reply": "Pronto, do jeito que você gosta: pnpm, alteração pequena e Maya para revisar.",
+      "reply": "Risoto de cogumelos: vegetariano, sem nozes e pronto em 40 minutos.",
       "done": "Feito",
       "items": [
-        ["Gerenciador de pacotes", "pnpm, nunca npm"],
-        ["Pull requests", "Pequenos, com um teste"],
-        ["Revisora do checkout", "Maya"],
-        ["Datas", "A semana começa na segunda"]
+        ["Comida", "Dieta vegetariana"],
+        ["Dias de semana", "45 minutos no máximo"],
+        ["Em casa", "Cozinha para dois"],
+        ["Maya", "Não pode comer nozes"]
       ],
       "file": {
-        "empty": "Novo arquivo",
-        "tests": "61 passaram"
+        "title": "Risoto de cogumelos",
+        "empty": "Nova nota",
+        "tests": "Sem nozes",
+        "meta": "Para três · 40 minutos",
+        "lines": [
+          "250 g de arroz para risoto",
+          "300 g de cogumelos",
+          "1 cebola",
+          "Caldo de legumes",
+          "Manteiga e salsinha"
+        ]
       }
     },
     "pullRequests": {

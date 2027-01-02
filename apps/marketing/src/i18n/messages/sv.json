@@ -79,8 +79,8 @@
       "shared": "Delas av alla agenter",
       "inApp": "I appen",
       "memory": {
-        "label": "Nightbook",
-        "line": "Säg det till en agent. Alla kommer ihåg."
+        "label": "Vixi Memory",
+        "line": "Säg det till en AI. Alla vet det."
       },
       "chrome": {
         "label": "Vixi for Chrome",
@@ -305,8 +305,8 @@
         },
         "memory": {
           "name": "Minne",
-          "line": "Varje agent vet vad du sa till den förra.",
-          "done": "Används av alla agenter"
+          "line": "Det du säger till en AI vet de andra också.",
+          "done": "Alla dina AI:er vet det"
         },
         "chrome": {
           "name": "Din Chrome",
@@ -347,10 +347,10 @@
           "pr": "Fixa dubbeldebitering i kassan"
         },
         "memory": {
-          "told": "Du sa till Claude Code",
-          "fact": "Använd alltid pnpm i det här repot.",
-          "f1": "Codex använde det",
-          "f2": "OpenCode använde det"
+          "told": "Du sa till Claude",
+          "fact": "Jag är vegetarian.",
+          "f1": "Codex visste det",
+          "f2": "Gemini visste det"
         },
         "chrome": {
           "tab": "Säljöversikt",
@@ -394,7 +394,7 @@
         },
         "memory": {
           "name": "Delat minne",
-          "line": "Ett minne för alla agenter, på din dator."
+          "line": "Ett minne som delas mellan dina AI-leverantörer och enheter."
         },
         "chrome": {
           "name": "Din Chrome",
@@ -496,27 +496,23 @@
       "download": "Alla nedladdningar"
     },
     "memory": {
-      "title": "Säg det till en agent. Alla kommer ihåg.",
-      "lead": "Claude Code, Codex och resten delar ett minne, som finns på din dator.",
+      "title": "Säg det till en AI. Alla vet det.",
+      "lead": "Vixi Memory har öppen källkod och delas mellan dina AI-leverantörer och enheter. Det finns på dina egna datorer.",
       "now": {
-        "label": "Måndag · Claude Code",
-        "you": "Använd pnpm här, aldrig npm.",
+        "label": "Måndag · Claude",
+        "you": "Jag är vegetarian. Kom ihåg det.",
         "agent": "Uppfattat. Jag kommer ihåg det.",
         "saved": "Sparat i minnet"
       },
       "later": {
         "label": "Torsdag · Codex",
-        "you": "Lägg till en datumväljare i kassan.",
-        "agent": "Klart. Jag lade till den med pnpm.",
+        "you": "Vad ska jag laga i kväll?",
+        "agent": "Svamprisotto. Den är vegetarisk och klar på 40 minuter.",
         "used": "Använde ditt minne"
       },
       "panel": {
-        "title": "Det här minns dina agenter",
-        "items": [
-          "Använder pnpm, aldrig npm",
-          "Håller pull requests små",
-          "Släpper nytt på torsdagar"
-        ],
+        "title": "Det här vet din AI om dig",
+        "items": ["Är vegetarian", "Gillar korta mejl", "Använder pnpm, aldrig npm"],
         "edit": "Ändra",
         "delete": "Radera",
         "note": "Se, ändra eller radera vad som helst, när som helst."
