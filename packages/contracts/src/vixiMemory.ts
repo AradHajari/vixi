@@ -2,6 +2,12 @@ import * as Schema from "effect/Schema";
 
 const NotInstalled = Schema.Struct({ installed: Schema.Literal(false) });
 
+/**
+ * What a page is known by: the version and the folder of the memory that it came from. A client only
+ * gives it back. That memory alone is asked, as another one holds other notes or answers otherwise.
+ */
+const version = Schema.String;
+
 /** One request to Vixi Memory's local API, which its window makes through the app and the server. */
 export const VixiMemoryRequest = Schema.Struct({
   method: Schema.Literals(["GET", "POST", "PUT", "DELETE"]),
@@ -16,13 +22,16 @@ const start = Schema.Boolean;
 export const VixiMemoryRequestInput = Schema.Struct({
   ...VixiMemoryRequest.fields,
   start,
-  /** The version whose page asks. Only that one is asked, as another one may answer otherwise. */
-  version: Schema.String,
+  version,
 });
 export type VixiMemoryRequestInput = typeof VixiMemoryRequestInput.Type;
 
 export const VixiMemoryCardInput = Schema.Struct({ attachmentId: Schema.String, start });
 export type VixiMemoryCardInput = typeof VixiMemoryCardInput.Type;
+
+/** An older client does not say which page offers it. */
+export const VixiMemoryBringOldNotesInput = Schema.Struct({ version: Schema.optionalKey(version) });
+export type VixiMemoryBringOldNotesInput = typeof VixiMemoryBringOldNotesInput.Type;
 
 /**
  * Whose page a card in a chat is. Any MCP server can call itself Vixi Memory, so only a page equal
@@ -31,8 +40,8 @@ export type VixiMemoryCardInput = typeof VixiMemoryCardInput.Type;
 export const VixiMemoryCardOwner = Schema.Union([
   Schema.Literals(["other", "stopped"]),
   Schema.Struct({
-    /** The version that runs now. */
-    version: Schema.String,
+    /** The one that runs now. */
+    version,
     /** Its page, to show instead of one from another version. Null when the card has it already. */
     html: Schema.NullOr(Schema.String),
   }),
@@ -58,7 +67,7 @@ export const VixiMemoryPage = Schema.Union([
   NotInstalled,
   Schema.Struct({
     installed: Schema.Literal(true),
-    version: Schema.String,
+    version,
     html: Schema.String,
     /**
      * It is Nightbook, as the program was called up to version 0.2. An update makes it Vixi Memory.

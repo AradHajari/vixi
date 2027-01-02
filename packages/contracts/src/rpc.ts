@@ -446,6 +446,7 @@ import {
 } from "./providerUsageLimits.ts";
 import {
   VixiMemoryAnswer,
+  VixiMemoryBringOldNotesInput,
   VixiMemoryCardInput,
   VixiMemoryCardOwner,
   VixiMemoryError,
@@ -1381,7 +1382,7 @@ const WsVixiMemoryCardRpc = Rpc.make(WS_METHODS.vixiMemoryCard, {
 });
 
 const WsVixiMemoryBringOldNotesRpc = Rpc.make(WS_METHODS.vixiMemoryBringOldNotes, {
-  payload: Schema.Struct({}),
+  payload: VixiMemoryBringOldNotesInput,
   error: Schema.Union([EnvironmentAuthorizationError, VixiMemoryError]),
 });
 

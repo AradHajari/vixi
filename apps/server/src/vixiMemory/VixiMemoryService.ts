@@ -1,5 +1,6 @@
 import {
   type VixiMemoryAnswer,
+  type VixiMemoryBringOldNotesInput,
   type VixiMemoryCardInput,
   type VixiMemoryCardOwner,
   VixiMemoryError,
@@ -37,6 +38,11 @@ const Address = Schema.Struct({
   version: Schema.String,
 });
 type Address = typeof Address.Type;
+
+/** A running process, and the version and folder by which its pages are known. */
+interface Running extends Address {
+  readonly id: string;
+}
 
 const decodeAddress = Schema.decodeEffect(Schema.fromJsonString(Address));
 const decodeHello = Schema.decodeEffect(
@@ -117,7 +123,9 @@ export class VixiMemoryService extends Context.Service<
       input: VixiMemoryCardInput,
     ) => Effect.Effect<VixiMemoryCardOwner, VixiMemoryError>;
     /** Brings over the notes of an older Vixi Memory. Twice is the same as once. */
-    readonly bringOldNotes: () => Effect.Effect<void, VixiMemoryError>;
+    readonly bringOldNotes: (
+      input: VixiMemoryBringOldNotesInput,
+    ) => Effect.Effect<void, VixiMemoryError>;
   }
 >()("t3/vixiMemory/VixiMemoryService") {}
 
@@ -141,6 +149,13 @@ const make = Effect.gen(function* () {
     : [path.join(home, ".vixi", "memory"), path.join(home, ".nightbook")];
   const nightbookFolder = env.NIGHTBOOK_HOME || path.join(home, ".nightbook");
 
+  const notStarted = (program: string) =>
+    new VixiMemoryError({
+      message: "Vixi Memory did not start.",
+      help: `Run ${path.basename(program, ".exe")} status in a terminal to see why.`,
+      needs: null,
+    });
+
   /**
    * The process that works in this folder. The file of one that crashed stays, and another program
    * can get its port, so it has to show that it knows the token before it is sent anything.
@@ -154,27 +169,32 @@ const make = Effect.gen(function* () {
       const { proof } = yield* decodeHello(yield* hello.text);
       // The first word has stayed the same under the new name.
       const secret = new TextEncoder().encode(`nightbook ${address.token} ${nonce}`);
-      return proof === Hex.encode(yield* digest.digest(Digest.sha256, secret)) ? address : null;
+      if (proof !== Hex.encode(yield* digest.digest(Digest.sha256, secret))) return null;
+      // After the update from Nightbook two names lead to one folder.
+      const id = `${address.version} ${yield* fileSystem.realPath(folder)}`;
+      return { ...address, id } satisfies Running;
     },
     Effect.timeout("5 seconds"),
     Effect.orElseSucceed(() => null),
   );
 
-  /** What Vixi Memory or Nightbook says of its version. Null for another program of that name. */
-  const versionOf = Effect.fn("VixiMemoryService.versionOf")(
-    function* (program: string) {
-      const { stdout } = yield* runner.run({
+  /**
+   * What Vixi Memory or Nightbook says of its version. Null for another program of that name. One
+   * that does not answer may be the right one, so nothing else is started or asked in its place.
+   */
+  const versionOf = Effect.fn("VixiMemoryService.versionOf")(function* (program: string) {
+    const { stdout } = yield* runner
+      .run({
         command: program,
         args: ["--version"],
         env,
         timeout: "10 seconds",
         outputMode: "truncate",
-      });
-      const [, name, version] = /^(\S+) (\d\S*)$/.exec(stdout.trim()) ?? [];
-      return version !== undefined && name === namesOf(version).command ? version : null;
-    },
-    Effect.orElseSucceed(() => null),
-  );
+      })
+      .pipe(Effect.mapError(() => notStarted(program)));
+    const [, name, version] = /^(\S+) (\d\S*)$/.exec(stdout.trim()) ?? [];
+    return version !== undefined && name === namesOf(version).command ? version : null;
+  });
 
   /**
    * The program to start: Vixi Memory before Nightbook, and where the installers put it before the
@@ -212,30 +232,38 @@ const make = Effect.gen(function* () {
     Effect.provideService(Path.Path, path),
   );
 
-  const running = Effect.gen(function* () {
+  /**
+   * The process to ask, for the page with this id if one asks. The same version in another folder is
+   * another memory, and not an update for which the page would be loaded anew. So it is not asked.
+   */
+  const running = Effect.fn("VixiMemoryService.running")(function* (page = "") {
+    const mayAnswer = ({ id, version }: Running) => id === page || !page.startsWith(`${version} `);
     for (const folder of folders) {
       const found = yield* runningIn(folder);
-      if (found !== null) return found;
+      if (found !== null && mayAnswer(found)) return found;
     }
     if (folders.includes(nightbookFolder)) return null;
     // Nightbook does not know the folder that was chosen for Vixi Memory, and works in its own.
     const found = yield* runningIn(nightbookFolder);
-    return found !== null && (yield* findProgram())?.isNightbook === true ? found : null;
+    if (found === null || !mayAnswer(found)) return null;
+    return found.id === page || (yield* findProgram())?.isNightbook === true ? found : null;
   });
 
   /** An update ends the old process before the new one starts, and that moment is not a stop. */
-  const stillRunning = running.pipe(
-    Effect.repeat({
-      schedule: Schedule.spaced("500 millis"),
-      times: 10,
-      until: (found) => found !== null,
-    }),
-  );
+  const stillRunning = (page: string) =>
+    running(page).pipe(
+      Effect.repeat({
+        schedule: Schedule.spaced("500 millis"),
+        times: 10,
+        until: (found) => found !== null,
+      }),
+      Effect.orElseSucceed(() => null),
+    );
 
   /** `vixi-memory status` starts the background process and returns once it answers. */
-  const start = Effect.fn("VixiMemoryService.start")(function* (program: string) {
+  const start = Effect.fn("VixiMemoryService.start")(function* (program: string, page?: string) {
     // The window asks for several things at once, and the first of them may have started it.
-    const already = yield* running;
+    const already = yield* running(page);
     if (already !== null) return already;
     yield* runner
       .run({
@@ -246,7 +274,7 @@ const make = Effect.gen(function* () {
         outputMode: "truncate",
       })
       .pipe(Effect.ignore({ log: true }));
-    return yield* running;
+    return yield* running(page);
   }, starting.withPermit);
 
   const send = Effect.fn("VixiMemoryService.send")(function* (
@@ -287,18 +315,14 @@ const make = Effect.gen(function* () {
   );
 
   /** The running process, started if need be. Null when Vixi Memory is not installed. */
-  const reach = Effect.fn("VixiMemoryService.reach")(function* () {
-    const found = yield* running;
+  const reach = Effect.fn("VixiMemoryService.reach")(function* (page?: string) {
+    const found = yield* running(page);
     if (found !== null) return found;
     const program = yield* findProgram();
     if (program === null) return null;
-    const started = yield* start(program.path);
+    const started = yield* start(program.path, page);
     if (started !== null) return started;
-    return yield* new VixiMemoryError({
-      message: "Vixi Memory did not start.",
-      help: `Run ${path.basename(program.path, ".exe")} status in a terminal to see why.`,
-      needs: null,
-    });
+    return yield* notStarted(program.path);
   });
 
   return VixiMemoryService.of({
@@ -307,12 +331,11 @@ const make = Effect.gen(function* () {
       if (found === null) return { installed: false };
       const html = yield* send(found, PAGE);
       const notes = yield* oldNotes.pipe(Effect.orElseSucceed(() => []));
-      const { version } = found;
       return {
         installed: true,
-        version,
+        version: found.id,
         html: forEveryClient(html),
-        isNightbook: isNightbook(version),
+        isNightbook: isNightbook(found.version),
         hasOldNotes: notes.length > 0,
       };
     }),
@@ -329,19 +352,18 @@ const make = Effect.gen(function* () {
           needs: null,
         });
       }
-      const found = yield* mayStart ? reach() : stillRunning;
+      const found = yield* mayStart ? reach(version) : stillRunning(version);
       if (found === null) {
         return mayStart ? { installed: false } : { installed: true, running: false };
       }
-      if (found.version !== version) return { installed: true, running: "another version" };
+      if (found.id !== version) return { installed: true, running: "another version" };
       const text = yield* send(found, { ...input, path: target });
       const answer = yield* decodeAnswer(text).pipe(Effect.mapError(noAnswerFrom(found)));
       return { installed: true, running: true, answer };
     }),
     card: Effect.fn("VixiMemoryService.card")(function* ({ attachmentId, start: mayStart }) {
-      const found = yield* mayStart ? reach() : running;
+      const found = yield* mayStart ? reach() : Effect.orElseSucceed(running(), () => null);
       if (found === null) return mayStart ? "other" : "stopped";
-      const { version } = found;
       const page = yield* send(found, PAGE);
       const file = resolveAttachmentPathById({ attachmentsDir, attachmentId });
       if (file === null) return "other";
@@ -349,17 +371,24 @@ const make = Effect.gen(function* () {
       // Vixi Memory marks its page as a card, and a stored card has our policy in it. A server that
       // asked for a wider policy does not match, as it could send away what the page reads.
       if (card.replace(CARD, "<html") === injectMcpAppCsp(page, undefined)) {
-        return { version, html: null };
+        return { version: found.id, html: null };
       }
       // A chat keeps the page of its day, which asks for what this version may no longer have. This
       // version's page is its own, whoever says to be Vixi Memory here.
-      if (!canShow(version, card)) return "other";
+      if (!canShow(found.version, card)) return "other";
       const html = forEveryClient(page);
-      return { version, html: card.includes(CARD) ? html.replace("<html", CARD) : html };
+      return { version: found.id, html: card.includes(CARD) ? html.replace("<html", CARD) : html };
     }),
-    bringOldNotes: Effect.fn("VixiMemoryService.bringOldNotes")(function* () {
-      const found = yield* reach();
+    bringOldNotes: Effect.fn("VixiMemoryService.bringOldNotes")(function* ({ version }) {
+      const found = yield* reach(version);
       if (found === null) return;
+      if (version !== undefined && found.id !== version) {
+        return yield* new VixiMemoryError({
+          message: "Vixi Memory was updated.",
+          help: null,
+          needs: null,
+        });
+      }
       for (const body of yield* oldNotes) {
         yield* send(found, { method: "POST", path: "/api/notes", body });
       }

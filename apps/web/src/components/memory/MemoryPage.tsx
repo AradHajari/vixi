@@ -119,7 +119,9 @@ function MemoryMap({
         {current?.isNightbook ? (
           <UpdateNightbook environmentId={environmentId} computer={computer} command={install} />
         ) : null}
-        {current?.hasOldNotes ? <OldNotes environmentId={environmentId} /> : null}
+        {current?.hasOldNotes ? (
+          <OldNotes environmentId={environmentId} version={current.version} />
+        ) : null}
         {isOutdated ? (
           <Bar
             action={
@@ -227,7 +229,13 @@ function UpdateNightbook({
 }
 
 /** Offered until the person answers, because the old notes stay where they are either way. */
-function OldNotes({ environmentId }: { readonly environmentId: EnvironmentId }) {
+function OldNotes({
+  environmentId,
+  version,
+}: {
+  readonly environmentId: EnvironmentId;
+  readonly version: string;
+}) {
   const [answered, setAnswered] = useLocalStorage(
     `vixi:old-notes-answered:${environmentId}`,
     false,
@@ -246,7 +254,7 @@ function OldNotes({ environmentId }: { readonly environmentId: EnvironmentId }) 
             disabled={isBringing}
             onClick={async () => {
               setIsBringing(true);
-              const result = await bring({ environmentId, input: {} });
+              const result = await bring({ environmentId, input: { version } });
               setIsBringing(false);
               if (result._tag === "Success") setAnswered(true);
               else {
